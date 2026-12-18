@@ -17,7 +17,11 @@ const repoInfo = fs.existsSync(repoPath)
 
 const githubUrl = `https://github.com/${repoInfo.repo}`
 
+// GitHub Pages 项目站点部署在 /<repo>/ 子路径下；用自定义域名部署在根路径时设 DOCS_BASE=/
+const base = process.env.DOCS_BASE ?? `/${String(repoInfo.repo).split('/')[1] ?? ''}/`.replace(/\/+$/, '/')
+
 export default defineConfig({
+  base,
   lang: 'zh-CN',
   title: 'USTC 历年试卷库',
   description: '中国科学技术大学历年试卷：统一 LaTeX/TikZ 源码、文字版 PDF 与在线阅读',
