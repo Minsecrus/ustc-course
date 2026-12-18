@@ -352,6 +352,22 @@ def text_rewrites(t: str) -> str:
     t = simplify_tables(t)
     t = re.sub(r'\\fontsize\{[^{}]*\}\{[^{}]*\}\s*\\selectfont', '', t)
     t = re.sub(r'\\selectfont\b', '', t)
+    # fixed-width option boxes (\makebox[0.23\linewidth][l]{A. ...}) -> aligned option cells; marker survives pandoc
+    def _optbox(m):
+        k = m.end() - 1
+        inner, end = read_balanced_braces(t, k)
+        return ('OPTBOX' + m.group(1).replace('.', 'D') + 'S', inner, end)
+    out, pos = [], 0
+    pat = re.compile(r'\\makebox\[\s*(0?\.\d+)\s*\\(?:line|text|column)width\s*\](?:\[[lcr]\])?\s*\{')
+    while True:
+        m = pat.search(t, pos)
+        if not m:
+            out.append(t[pos:])
+            break
+        tag, inner, end = _optbox(m)
+        out.append(t[pos:m.start()] + tag + ' ' + inner + ' OPTBOXEND')
+        pos = end
+    t = ''.join(out)
     for cmd, n in (('resizebox', 2), ('scalebox', 1), ('adjustbox', 1), ('raisebox', 1), ('makebox', 0),
                    ('framebox', 0), ('parbox', 1), ('colorbox', 1), ('mbox', 0), ('hbox', 0), ('textnormal', 0)):
         t = unwrap_cmd(t, cmd, n)
@@ -762,6 +778,11 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
     h = re.sub(r'(\d{1,2})\u20dd', lambda m: CIRCLED[int(m.group(1)) - 1] if 0 < int(m.group(1)) <= 20 else m.group(0), h)
     h = h.replace('<dl>', '<dl class="exam-list">')
     h = fst.restore(h)
+    # option cells: width as a fraction of the line, min-width so they wrap on phones
+    h = re.sub(r'OPTBOX0?D(\d+)S\s*(.*?)\s*OPTBOXEND',
+               lambda m: f'<span class="opt" style="width:{float("0." + m.group(1)) * 100:.0f}%">{m.group(2)}</span>',
+               h, flags=re.S)
+    h = re.sub(r'(</span>)\s+(<span class="opt")', r'\1\2', h)  # no gap between cells (widths add up to ~100%)
     # a figure alone in a paragraph -> block figure
     h = re.sub(r'<p>\s*(<span class="tikz-fig[^"]*"><img [^<>]*/></span>)\s*</p>', r'<div class="tikz-fig-block">\1</div>', h)
     h = fix_block_in_p(h)

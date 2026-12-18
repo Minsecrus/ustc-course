@@ -35,14 +35,14 @@ title: "2008 年秋季学期概率论与数理统计期末试卷"
 <dt><span>（4）</span></dt>
 <dd>
 <p>设 <span class="tex-math">A</span>、<span class="tex-math">B</span>、<span class="tex-math">C</span> 两两独立，则 <span class="tex-math">A</span>、<span class="tex-math">B</span>、<span class="tex-math">C</span> 相互独立的充要条件为：</p>
-<p>(a) <span class="tex-math">A</span> 与 <span class="tex-math">BC</span> 独立 (b) <span class="tex-math">AB</span> 与 <span class="tex-math">(A+B)</span> 独立</p>
-<p>(c) <span class="tex-math">AB</span> 与 <span class="tex-math">AC</span> 独立 (d) <span class="tex-math">(A+B)</span> 与 <span class="tex-math">(A+C)</span> 独立</p>
+<p><span class="opt" style="width:48%">(a) <span class="tex-math">A</span> 与 <span class="tex-math">BC</span> 独立</span><span class="opt" style="width:48%">(b) <span class="tex-math">AB</span> 与 <span class="tex-math">(A+B)</span> 独立</span></p>
+<p><span class="opt" style="width:48%">(c) <span class="tex-math">AB</span> 与 <span class="tex-math">AC</span> 独立</span><span class="opt" style="width:48%">(d) <span class="tex-math">(A+B)</span> 与 <span class="tex-math">(A+C)</span> 独立</span></p>
 </dd>
 <dt><span>（5）</span></dt>
 <dd>
 <p>若 <span class="tex-math">E(XY)=E(X)E(Y)</span>，则必有：</p>
-<p>(a) <span class="tex-math">\mathrm{Var}(XY)=\mathrm{Var}(X)\mathrm{Var}(Y)</span> (b) <span class="tex-math">\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)</span></p>
-<p>(c) <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 独立 (d) <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 相关</p>
+<p><span class="opt" style="width:48%">(a) <span class="tex-math">\mathrm{Var}(XY)=\mathrm{Var}(X)\mathrm{Var}(Y)</span></span><span class="opt" style="width:48%">(b) <span class="tex-math">\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)</span></span></p>
+<p><span class="opt" style="width:48%">(c) <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 独立</span><span class="opt" style="width:48%">(d) <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 相关</span></p>
 </dd>
 <dt><span>（6）</span></dt>
 <dd>

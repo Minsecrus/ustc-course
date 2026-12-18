@@ -22,35 +22,35 @@ title: "2022 年秋季学期光学（A）期末试卷（A 卷）及参考解答"
 <dt><span>1.</span></dt>
 <dd>
 <p>自然光沿 <span class="tex-math">Z</span> 轴入射，依次经过三个检偏器，检偏器允许透过的偏振态方向在 <span class="tex-math">XY</span> 平面内，且依次为 <span class="tex-math">X</span> 轴，与 <span class="tex-math">X</span> 轴夹 <span class="tex-math">45^\circ</span>，<span class="tex-math">Y</span> 轴。三个检偏器的总透过率为（）<br />
-(A) <span class="tex-math">1/2</span>(B) <span class="tex-math">1/4</span><br />
-(C) <span class="tex-math">1/8</span>(D) <span class="tex-math">0</span></p>
+<span class="opt" style="width:34%">(A) <span class="tex-math">1/2</span></span>(B) <span class="tex-math">1/4</span><br />
+<span class="opt" style="width:34%">(C) <span class="tex-math">1/8</span></span>(D) <span class="tex-math">0</span></p>
 <p><strong>【解答】</strong> C</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
 <p>波长 <span class="tex-math">600\,\mathrm{nm}</span> 的扩展光源照射迈克尔逊干涉仪，调节装置使得一个反射镜与另一臂反射镜所成的像保持平行，二者构成等效空气层。调节一个反射镜的位置使得等效空气层的厚度增大 <span class="tex-math">600\,\mathrm{nm}</span>。则视场中心（）<br />
-(A) 冒出 <span class="tex-math">1</span> 个条纹(B) 内陷 <span class="tex-math">1</span> 个条纹<br />
-(C) 冒出 <span class="tex-math">2</span> 个条纹(D) 内陷 <span class="tex-math">2</span> 个条纹</p>
+<span class="opt" style="width:34%">(A) 冒出 <span class="tex-math">1</span> 个条纹</span>(B) 内陷 <span class="tex-math">1</span> 个条纹<br />
+<span class="opt" style="width:34%">(C) 冒出 <span class="tex-math">2</span> 个条纹</span>(D) 内陷 <span class="tex-math">2</span> 个条纹</p>
 <p><strong>【解答】</strong> C</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
 <p>入射激光的中心波长为 <span class="tex-math">500\,\mathrm{nm}</span>，线宽为 <span class="tex-math">0.834\,\mathrm{nm}</span>。照射迈克尔逊干涉仪，调节装置使得一个反射镜与另一臂反射镜所成的像重合。扫描其中一个反射镜的位置观察干涉条纹的改变。考虑时间相干性，自当前位置算起该反射镜位置可移动的最大距离为（）<br />
-(A) <span class="tex-math">0.3\,\mathrm{mm}</span>(B) <span class="tex-math">0.15\,\mathrm{mm}</span><br />
-(C) <span class="tex-math">0.3\,\mathrm{cm}</span>(D) <span class="tex-math">0.15\,\mathrm{cm}</span></p>
+<span class="opt" style="width:34%">(A) <span class="tex-math">0.3\,\mathrm{mm}</span></span>(B) <span class="tex-math">0.15\,\mathrm{mm}</span><br />
+<span class="opt" style="width:34%">(C) <span class="tex-math">0.3\,\mathrm{cm}</span></span>(D) <span class="tex-math">0.15\,\mathrm{cm}</span></p>
 <p><strong>【解答】</strong> B</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
 <p>对玻璃膜的两面镀上高反射银膜，基于多光束干涉原理可获得干涉滤光片。假设玻璃膜的折射率为 <span class="tex-math">1.5</span>，玻璃膜厚为 <span class="tex-math">0.5\,\mu\mathrm{m}</span>。正入射条件下，在可见光 <span class="tex-math">[400\,\mathrm{nm}, 760\,\mathrm{nm}]</span> 范围内透射最强的谱线有几条？（）<br />
-(A) <span class="tex-math">1</span>(B) <span class="tex-math">2</span><br />
-(C) <span class="tex-math">3</span>(D) <span class="tex-math">4</span></p>
+<span class="opt" style="width:34%">(A) <span class="tex-math">1</span></span>(B) <span class="tex-math">2</span><br />
+<span class="opt" style="width:34%">(C) <span class="tex-math">3</span></span>(D) <span class="tex-math">4</span></p>
 <p><strong>【解答】</strong> B</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
 <p>在单缝的夫琅禾费衍射实验中，对于角度为 <span class="tex-math">\theta</span> 的衍射方向，单缝恰好能被分割成 <span class="tex-math">4</span> 个半波带，那么在角度为 <span class="tex-math">\theta</span> 的衍射方向，所形成的图案为（）。<br />
-(A) 明条纹 (B) 暗条纹 (C) 非明非暗 (D) 不确定</p>
+<span class="opt" style="width:22%">(A) 明条纹</span><span class="opt" style="width:22%">(B) 暗条纹</span><span class="opt" style="width:22%">(C) 非明非暗</span> (D) 不确定</p>
 <p><strong>【解答】</strong> B</p>
 </dd>
 <dt><span>6.</span></dt>

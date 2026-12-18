@@ -17,52 +17,52 @@ title: "2009 年春季学期电子线路基础期末试卷"
 <dt><span>1.</span></dt>
 <dd>
 <p>温度升高时，二极管的反向饱和电流将：<span class="blank"></span><br />
-A. 增大 B. 不变 C. 减小 D. 不确定</p>
+<span class="opt" style="width:23%">A. 增大</span><span class="opt" style="width:23%">B. 不变</span><span class="opt" style="width:23%">C. 减小</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
 <p>纯净的半导体本征激发时，电子和空穴数目：<span class="blank"></span><br />
-A. 相等 B. 前者多于后者 C. 后者多于前者 D. 不确定</p>
+<span class="opt" style="width:23%">A. 相等</span><span class="opt" style="width:23%">B. 前者多于后者</span><span class="opt" style="width:23%">C. 后者多于前者</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
 <p>对于理想运放来说，同相端和反相端电位：<span class="blank"></span><br />
-A. 相等 B. 前者高于后者 C. 后者高于前者 D. 不确定</p>
+<span class="opt" style="width:23%">A. 相等</span><span class="opt" style="width:23%">B. 前者高于后者</span><span class="opt" style="width:23%">C. 后者高于前者</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
 <p>对于理想运放组成的线性放大电路，输出电压和负载：<span class="blank"></span><br />
-A. 无关 B. 有关 C. 输出电压决定负载大小</p>
+<span class="opt" style="width:23%">A. 无关</span><span class="opt" style="width:23%">B. 有关</span><span class="opt" style="width:45%">C. 输出电压决定负载大小</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
 <p>集成放大电路中最常见的耦合方式是：<span class="blank"></span><br />
-A. 电容耦合 B. 电感耦合 C. 直接耦合 D. 以上都不是</p>
+<span class="opt" style="width:23%">A. 电容耦合</span><span class="opt" style="width:23%">B. 电感耦合</span><span class="opt" style="width:23%">C. 直接耦合</span><span class="opt" style="width:23%">D. 以上都不是</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
 <p>放大电路级联后，其通频带会：<span class="blank"></span><br />
-A. 增大 B. 减小 C. 不变 D. 不确定</p>
+<span class="opt" style="width:23%">A. 增大</span><span class="opt" style="width:23%">B. 减小</span><span class="opt" style="width:23%">C. 不变</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
 <p>引入负反馈后，放大电路的放大倍数的稳定性：<span class="blank"></span><br />
-A. 降低了 B. 提高了 C. 不变 D. 不确定</p>
+<span class="opt" style="width:23%">A. 降低了</span><span class="opt" style="width:23%">B. 提高了</span><span class="opt" style="width:23%">C. 不变</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>8.</span></dt>
 <dd>
 <p>差动放大电路，单端输出时，输出端得到的是：<span class="blank"></span><br />
-A. 全量 B. 纯直流量 C. 纯交流量 D. 不确定</p>
+<span class="opt" style="width:23%">A. 全量</span><span class="opt" style="width:23%">B. 纯直流量</span><span class="opt" style="width:23%">C. 纯交流量</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>
 <p>单管三极管放大电路中，发射极和集电极的信号：<span class="blank"></span><br />
-A. 同相 B. 反相 C. 相等 D. 不确定</p>
+<span class="opt" style="width:23%">A. 同相</span><span class="opt" style="width:23%">B. 反相</span><span class="opt" style="width:23%">C. 相等</span><span class="opt" style="width:23%">D. 不确定</span></p>
 </dd>
 <dt><span>10.</span></dt>
 <dd>
 <p>若想要稳定放大电路的输出电流，增大输入电阻，则应该接入何种负反馈：<span class="blank"></span><br />
-A. 电压串联 B. 电压并联 C. 电流串联 D. 电流并联</p>
+<span class="opt" style="width:23%">A. 电压串联</span><span class="opt" style="width:23%">B. 电压并联</span><span class="opt" style="width:23%">C. 电流串联</span><span class="opt" style="width:23%">D. 电流并联</span></p>
 </dd>
 </dl>
 <dl class="exam-list">

@@ -78,7 +78,7 @@ title: "2003 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-body" v-pre>
 <p>两个连续时间<strong>实能量受限</strong>信号 <span class="tex-math">x_1(t)</span> 和 <span class="tex-math">x_2(t)</span>，已知 <span class="tex-math">x_1(t)</span> 的最高频率分量为 2000 Hz，<span class="tex-math">x_2(t)</span> 的最高频率分量为 1000 Hz。对于如下 <span class="tex-math">y_i(t)</span>，<span class="tex-math">i=1,2,3,4</span>，试求：</p>
-<p>a)  <span class="tex-math">y_1(t)=x_1(t)x_2(t)</span>b)  <span class="tex-math">y_2(t)=x_1(t)+x_2(t)\cos(6000\pi t)</span></p>
+<p><span class="opt" style="width:50%">a)  <span class="tex-math">y_1(t)=x_1(t)x_2(t)</span></span>b)  <span class="tex-math">y_2(t)=x_1(t)+x_2(t)\cos(6000\pi t)</span></p>
 <p>c)  <span class="tex-math">y_3(t)=R_{x_1x_2}(t)</span>，即 <span class="tex-math">y_3(t)</span> 是 <span class="tex-math">x_1(t)</span> 和 <span class="tex-math">x_2(t)</span> 的互相关函数</p>
 <p>d)  <span class="tex-math">y_4(t)=[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)</span>，其中 <span class="tex-math">h(t)=\begin{cases}4000, &amp; |t|&lt;0.125\,\mathrm{ms}\\ 0, &amp; |t|&gt;0.125\,\mathrm{ms}\end{cases}</span></p>
 <dl class="exam-list">

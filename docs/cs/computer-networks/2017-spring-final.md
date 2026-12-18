@@ -17,17 +17,16 @@ title: "2017 年春季学期计算机网络期末试卷（A 卷）"
 <dt><span>1.</span></dt>
 <dd>
 <p>写出下列缩写的全称（中英文皆可）</p>
-<p>ICMP</p>
+<p><span class="opt" style="width:50%">ICMP</span></p>
 <hr />
-<p>height -1.6pt depth 2ptCIDR</p>
-<hr />
-<p>height -1.6pt depth 2pt</p>
-<p>BGP</p>
-<hr />
-<p>height -1.6pt depth 2ptARP</p>
+<p>height -1.6pt depth 2pt</p></dd></dl>CIDR
 <hr />
 <p>height -1.6pt depth 2pt</p>
-</dd>
+<p><span class="opt" style="width:50%">BGP</span></p>
+<hr />
+<p>height -1.6pt depth 2pt</p>ARP
+<hr />
+<p>height -1.6pt depth 2pt</p>
 <dt><span>2.</span></dt>
 <dd>
 <p>IP 网络采用的交换技术是</p>
@@ -84,7 +83,6 @@ title: "2017 年春季学期计算机网络期末试卷（A 卷）"
 <hr />
 <p>height -1.6pt depth 2pt来验证签名。</p>
 </dd>
-</dl>
 </div>
 
 ## 二、不定项选择题（每题 2 分，共 20 分，答案写在试卷上）
