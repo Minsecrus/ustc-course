@@ -6,7 +6,7 @@ title: "第 5 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-05-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-05-final-nonmath-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-05-final-nonmath.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-final-nonmath.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-final-nonmath/cmc-05-final-nonmath.tex) · [🗂️ 原合集（第 72-73 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 384-388 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+阅读：**试题** / [答案](/math/cmc/cmc-05-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-05-final-nonmath-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-05-final-nonmath.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-final-nonmath.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-final-nonmath/cmc-05-final-nonmath.tex)
 
 </div>
 

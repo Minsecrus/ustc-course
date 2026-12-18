@@ -6,7 +6,7 @@ title: "2020 年春季学期电动力学期末试卷（杨焕雄班）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/electrodynamics/2020-spring-final-yhx-answers) / [试题+答案](/physics/electrodynamics/2020-spring-final-yhx-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/pdf/2020-spring-final-yhx.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2020-spring-final-yhx.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2020-spring-final-yhx/2020-spring-final-yhx.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/raw/2020-spring-final-yhx.pdf)
+阅读：**试题** / [答案](/physics/electrodynamics/2020-spring-final-yhx-answers) / [试题+答案](/physics/electrodynamics/2020-spring-final-yhx-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/pdf/2020-spring-final-yhx.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2020-spring-final-yhx.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2020-spring-final-yhx/2020-spring-final-yhx.tex)
 
 </div>
 

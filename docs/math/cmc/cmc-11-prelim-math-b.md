@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛初赛（数学类 B 卷）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-11-prelim-math-b-answers) / [试题+答案](/math/cmc/cmc-11-prelim-math-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-11-prelim-math-b.pdf) · [⬇️ 下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-b/cmc-11-prelim-math-b.tex) · [🗂️ 原合集（第 12-13 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 135-145 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+阅读：**试题** / [答案](/math/cmc/cmc-11-prelim-math-b-answers) / [试题+答案](/math/cmc/cmc-11-prelim-math-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-11-prelim-math-b.pdf) · [⬇️ 下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-b/cmc-11-prelim-math-b.tex)
 
 </div>
 

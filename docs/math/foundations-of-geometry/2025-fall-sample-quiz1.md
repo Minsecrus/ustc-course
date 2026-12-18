@@ -6,7 +6,7 @@ title: "2025 年秋季学期几何学基础第一次小测试卷（题型示例�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [⬇️ 下载 PDF（27 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-sample-quiz1/2025-fall-sample-quiz1.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/raw/2025-fall-sample-quiz1.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [⬇️ 下载 PDF（27 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-sample-quiz1/2025-fall-sample-quiz1.tex)
 
 </div>
 

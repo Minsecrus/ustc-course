@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程（A）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/equations-of-mathematical-physics/2020-spring-final-a) / **答案** / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-answers.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-a/2020-spring-final-a.tex) · [🗂️ 原合集（第 9-15 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/raw/mathphys-equations-a-collection-2015-2021.pdf)
+阅读：[试题](/math/equations-of-mathematical-physics/2020-spring-final-a) / **答案** / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-answers.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-a/2020-spring-final-a.tex)
 
 </div>
 

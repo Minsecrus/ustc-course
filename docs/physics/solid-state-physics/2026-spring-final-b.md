@@ -6,7 +6,7 @@ title: "2026 年春季学期固体物理（B）期末试卷（郑奇靖班）（
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/pdf/2026-spring-final-b.pdf) · [⬇️ 下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2026-spring-final-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2026-spring-final-b/2026-spring-final-b.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/raw/2026-spring-final-b.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/pdf/2026-spring-final-b.pdf) · [⬇️ 下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2026-spring-final-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2026-spring-final-b/2026-spring-final-b.tex)
 
 </div>
 

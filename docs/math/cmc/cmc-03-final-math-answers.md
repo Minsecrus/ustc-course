@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-03-final-math) / **答案** / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [⬇️ 下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex) · [🗂️ 原合集（第 34 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 232-237 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+阅读：[试题](/math/cmc/cmc-03-final-math) / **答案** / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [⬇️ 下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "第 6 届全国大学生数学竞赛决赛（数学类低年级组）试
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-06-final-math-lower) / **答案** / [试题+答案](/math/cmc/cmc-06-final-math-lower-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-06-final-math-lower-answers.pdf) · [⬇️ 下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-math-lower-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-math-lower/cmc-06-final-math-lower.tex) · [🗂️ 原合集（第 41 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 255-258 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+阅读：[试题](/math/cmc/cmc-06-final-math-lower) / **答案** / [试题+答案](/math/cmc/cmc-06-final-math-lower-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-06-final-math-lower-answers.pdf) · [⬇️ 下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-math-lower-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-math-lower/cmc-06-final-math-lower.tex)
 
 </div>
 

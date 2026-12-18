@@ -6,7 +6,7 @@ title: "2024 年秋季学期拓扑学（H）期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/topology/2024-fall-midterm-h) / [答案](/math/topology/2024-fall-midterm-h-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/pdf/2024-fall-midterm-h-with-answers.pdf) · [⬇️ 下载 PDF（138 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2024-fall-midterm-h-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2024-fall-midterm-h/2024-fall-midterm-h.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/raw/2024-fall-midterm-h.pdf)
+阅读：[试题](/math/topology/2024-fall-midterm-h) / [答案](/math/topology/2024-fall-midterm-h-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/pdf/2024-fall-midterm-h-with-answers.pdf) · [⬇️ 下载 PDF（138 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2024-fall-midterm-h-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2024-fall-midterm-h/2024-fall-midterm-h.tex)
 
 </div>
 

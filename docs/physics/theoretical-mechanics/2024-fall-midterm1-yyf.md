@@ -6,7 +6,7 @@ title: "2024 年秋季学期理论力学第一次期中试卷（袁业飞班）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/theoretical-mechanics/2024-fall-midterm1-yyf-answers) / [试题+答案](/physics/theoretical-mechanics/2024-fall-midterm1-yyf-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2024-fall-midterm1-yyf.pdf) · [⬇️ 下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2024-fall-midterm1-yyf.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2024-fall-midterm1-yyf/2024-fall-midterm1-yyf.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/raw/2024-fall-midterm1-yyf-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/raw/2024-fall-midterm1-yyf-2.pdf)
+阅读：**试题** / [答案](/physics/theoretical-mechanics/2024-fall-midterm1-yyf-answers) / [试题+答案](/physics/theoretical-mechanics/2024-fall-midterm1-yyf-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2024-fall-midterm1-yyf.pdf) · [⬇️ 下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2024-fall-midterm1-yyf.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2024-fall-midterm1-yyf/2024-fall-midterm1-yyf.tex)
 
 </div>
 

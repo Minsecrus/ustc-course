@@ -6,7 +6,7 @@ title: "2020 年秋季学期图论期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/graph-theory/2020-fall-final) / **答案** / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [⬇️ 下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/raw/2020-fall-final.pdf) · [🗂️ 原合集（第 2-21 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/raw/graph-theory-solutions-2018-2020-ppt.pdf) · [🗂️ 原合集（第 1-8 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/raw/graph-theory-solutions-2018-2020-md.pdf)
+阅读：[试题](/cs/graph-theory/2020-fall-final) / **答案** / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [⬇️ 下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 

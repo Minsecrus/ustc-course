@@ -6,7 +6,7 @@ title: "2023 年秋季学期计算物理（B）期末试卷（吴雨生班）（
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/computational-physics/2023-fall-final-answers) / [试题+答案](/physics/computational-physics/2023-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2023-fall-final.pdf) · [⬇️ 下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2023-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2023-fall-final/2023-fall-final.tex) · [🗂️ 原合集（第 15-21 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/computational-physics-b-final-collection-2021-2025.pdf)
+阅读：**试题** / [答案](/physics/computational-physics/2023-fall-final-answers) / [试题+答案](/physics/computational-physics/2023-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2023-fall-final.pdf) · [⬇️ 下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2023-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 

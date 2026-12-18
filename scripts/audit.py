@@ -54,8 +54,6 @@ def main():
     for u in man['units']:
         key = f"{u['course']}/{u['name']}"
         if u['action'] == 'raw-only':
-            if not u['raw']:
-                res['unit_problems'].append(f'{key}: raw-only without raw')
             continue
         if not u['tex'] or not u['pdf']:
             res['unit_problems'].append(f'{key}: missing tex/pdf')
@@ -77,15 +75,9 @@ def main():
             texts[key] = norm(t)
         except Exception as e:  # noqa
             res['unit_problems'].append(f'{key}: pdf unreadable {e}')
-    # 3 raw originals
-    for u in man['units']:
-        key = f"{u['course']}/{u['name']}"
-        need = [i for i in u['source_ids'] + u['raw_ids']]
-        have = len(u['raw']) + len(u['collection_raw'])
-        inv_by = {r['id']: r for r in inv}
-        n_nondl = len({i for i in need if inv_by.get(i, {}).get('group') != 'download'})
-        if n_nondl and have == 0:
-            res['raw_missing'].append(key)
+    # 3 original source files must never be published under courses/ (raw/ dirs are forbidden)
+    for p in ROOT.glob('courses/*/*/raw'):
+        res['raw_missing'].append(f'FORBIDDEN raw dir: {p.relative_to(ROOT).as_posix()}')
     # 4 near duplicates (title stripped: skip first 40 chars)
     keys = list(texts)
     sh = {k: shingles(texts[k][40:2500]) for k in keys}

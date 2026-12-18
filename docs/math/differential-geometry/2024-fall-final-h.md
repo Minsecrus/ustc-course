@@ -6,7 +6,7 @@ title: "2024 年秋季学期微分几何（H）期末试卷（回忆版）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/differential-geometry/2024-fall-final-h-answers) / [试题+答案](/math/differential-geometry/2024-fall-final-h-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/pdf/2024-fall-final-h.pdf) · [⬇️ 下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-final-h.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-final-h/2024-fall-final-h.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/raw/2024-fall-final-h.pdf)
+阅读：**试题** / [答案](/math/differential-geometry/2024-fall-final-h-answers) / [试题+答案](/math/differential-geometry/2024-fall-final-h-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/pdf/2024-fall-final-h.pdf) · [⬇️ 下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-final-h.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-final-h/2024-fall-final-h.tex)
 
 </div>
 

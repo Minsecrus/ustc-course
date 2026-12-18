@@ -6,7 +6,7 @@ title: "2025 年秋季学期数学分析 B1 期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b1/2025-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b1/2025-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2025-fall-final.pdf) · [⬇️ 下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2025-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2025-fall-final/2025-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/2025-fall-final.pdf)
+阅读：**试题** / [答案](/math/mathematical-analysis-b1/2025-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b1/2025-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2025-fall-final.pdf) · [⬇️ 下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2025-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 

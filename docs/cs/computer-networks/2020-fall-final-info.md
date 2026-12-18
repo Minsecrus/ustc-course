@@ -6,7 +6,7 @@ title: "2020 年秋季学期计算机网络期末试卷（信息学院，回忆�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [⬇️ 下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-info/2020-fall-final-info.tex) · [🗂️ 原合集（第 8-12 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/raw/computer-networks-collection-2017-2021.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [⬇️ 下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-info/2020-fall-final-info.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（吴雨生班）（
 
 <div class="exam-links">
 
-阅读：[试题](/physics/computational-physics/2022-fall-final-wys) / **答案** / [试题+答案](/physics/computational-physics/2022-fall-final-wys-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2022-fall-final-wys-answers.pdf) · [⬇️ 下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-wys-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-wys/2022-fall-final-wys.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/2022-fall-final-wys-1.png) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/2022-fall-final-wys-2.jpg) · [🗂️ 原合集（第 7-11 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/computational-physics-b-final-collection-2021-2025.pdf)
+阅读：[试题](/physics/computational-physics/2022-fall-final-wys) / **答案** / [试题+答案](/physics/computational-physics/2022-fall-final-wys-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2022-fall-final-wys-answers.pdf) · [⬇️ 下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-wys-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-wys/2022-fall-final-wys.tex)
 
 </div>
 

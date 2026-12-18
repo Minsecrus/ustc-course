@@ -6,7 +6,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-2-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [⬇️ 下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex) · [🗂️ 原合集（第 1-6 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/raw/atomic-physics-past-exams-collection-2004-2016.pdf)
+阅读：**试题** / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-2-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [⬇️ 下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex)
 
 </div>
 

@@ -29,8 +29,7 @@ ustc-course/
 │   ├── latex/<name>/<name>.tex   # 单一源 .tex（及图片资源）
 │   ├── pdf/<name>.pdf            # 试题
 │   ├── pdf/<name>-answers.pdf        # 纯答案（有答案时）
-│   ├── pdf/<name>-with-answers.pdf   # 试题+答案（有答案时）
-│   └── raw/                      # 原始扫描件 / 原卷备份
+│   └── pdf/<name>-with-answers.pdf   # 试题+答案（有答案时）
 ├── docs/                         # VitePress 站点（不含任何 PDF，文件直链本仓库）
 ├── scripts/                      # 构建、检查与站点生成脚本
 └── _latex_unified_preamble.tex   # 全库统一导言区
@@ -84,4 +83,4 @@ npm run docs:build    # 构建（公式由浏览器端 KaTeX 渲染）
 - [USTC 学习资料（zhangjy9610.me）](https://www.zhangjy9610.me/USTCdata.html#exams)
 - 历届同学整理的课程资料与数学分析现行版 LaTeX 试卷。
 
-> 本仓库资料仅供学习参考，请勿用于商业用途。转录难免有误，请以 `raw/` 中的原卷为准，欢迎提 Issue 指正。
+> 本仓库资料仅供学习参考，请勿用于商业用途。转录难免有误，欢迎提 Issue 指正。

@@ -6,7 +6,7 @@ title: "热学期末试卷（第二套）及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermal-physics/undated-final-set2) / [答案](/physics/thermal-physics/undated-final-set2-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [⬇️ 下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex) · [🗂️ 原合集（第 9,12,11,13 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/raw/thermal-physics-past-exams-collection-2004-2015.pdf)
+阅读：[试题](/physics/thermal-physics/undated-final-set2) / [答案](/physics/thermal-physics/undated-final-set2-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [⬇️ 下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex)
 
 </div>
 

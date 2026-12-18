@@ -6,7 +6,7 @@ title: "2015 年春季学期热学第一次测验试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermal-physics/2015-spring-test1) / **答案** / [试题+答案](/physics/thermal-physics/2015-spring-test1-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/2015-spring-test1-answers.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2015-spring-test1-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2015-spring-test1/2015-spring-test1.tex) · [🗂️ 原合集（第 23-26 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/raw/thermal-physics-past-exams-collection-2004-2015.pdf) · [🗂️ 原合集（第 27-30 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/raw/thermal-physics-past-exams-collection-2004-2015.pdf)
+阅读：[试题](/physics/thermal-physics/2015-spring-test1) / **答案** / [试题+答案](/physics/thermal-physics/2015-spring-test1-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/2015-spring-test1-answers.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2015-spring-test1-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2015-spring-test1/2015-spring-test1.tex)
 
 </div>
 

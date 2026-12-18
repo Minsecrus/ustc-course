@@ -6,7 +6,7 @@ title: "2021 年秋季学期理论力学第二次期中试卷（袁业飞班）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/theoretical-mechanics/2021-fall-midterm2-yyf-answers) / [试题+答案](/physics/theoretical-mechanics/2021-fall-midterm2-yyf-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2021-fall-midterm2-yyf.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2021-fall-midterm2-yyf.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2021-fall-midterm2-yyf/2021-fall-midterm2-yyf.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/raw/2021-fall-midterm2-yyf-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/raw/2021-fall-midterm2-yyf-2.pdf)
+阅读：**试题** / [答案](/physics/theoretical-mechanics/2021-fall-midterm2-yyf-answers) / [试题+答案](/physics/theoretical-mechanics/2021-fall-midterm2-yyf-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2021-fall-midterm2-yyf.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2021-fall-midterm2-yyf.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2021-fall-midterm2-yyf/2021-fall-midterm2-yyf.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2016 年秋季学期数学分析 B1 第三次测试试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b1/2016-fall-test3) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2016-fall-test3-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2016-fall-test3-answers.pdf) · [⬇️ 下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2016-fall-test3-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2016-fall-test3/2016-fall-test3.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/2016-fall-test3.pdf) · [🗂️ 原合集（第 18 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/mathematical-analysis-b1-sxl-handwritten-solutions.pdf) · [🗂️ 原合集（第 10 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/mathematical-analysis-b1-final-hard-problems-solutions.pdf)
+阅读：[试题](/math/mathematical-analysis-b1/2016-fall-test3) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2016-fall-test3-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2016-fall-test3-answers.pdf) · [⬇️ 下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2016-fall-test3-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2016-fall-test3/2016-fall-test3.tex)
 
 </div>
 

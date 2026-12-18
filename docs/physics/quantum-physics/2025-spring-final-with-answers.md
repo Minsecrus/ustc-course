@@ -6,7 +6,7 @@ title: "2025 年春季学期量子物理期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/quantum-physics/2025-spring-final) / [答案](/physics/quantum-physics/2025-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/pdf/2025-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（124 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-physics/pdf/2025-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/latex/2025-spring-final/2025-spring-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/raw/2025-spring-final.pdf)
+阅读：[试题](/physics/quantum-physics/2025-spring-final) / [答案](/physics/quantum-physics/2025-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/pdf/2025-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（124 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-physics/pdf/2025-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 

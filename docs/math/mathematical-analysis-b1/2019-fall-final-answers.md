@@ -6,7 +6,7 @@ title: "2019 年秋季学期数学分析 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b1/2019-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2019-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-final-answers.pdf) · [⬇️ 下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2019-fall-final/2019-fall-final.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/2019-fall-final-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/2019-fall-final-2.pdf) · [🗂️ 原合集（第 29-30 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/mathematical-analysis-b1-sxl-handwritten-solutions.pdf)
+阅读：[试题](/math/mathematical-analysis-b1/2019-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2019-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-final-answers.pdf) · [⬇️ 下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 

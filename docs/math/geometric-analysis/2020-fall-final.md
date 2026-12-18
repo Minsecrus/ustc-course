@@ -6,7 +6,7 @@ title: "2020 年秋季学期几何分析期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/geometric-analysis/pdf/2020-fall-final.pdf) · [⬇️ 下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/geometric-analysis/pdf/2020-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/geometric-analysis/latex/2020-fall-final/2020-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/geometric-analysis/raw/2020-fall-final.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/geometric-analysis/pdf/2020-fall-final.pdf) · [⬇️ 下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/geometric-analysis/pdf/2020-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/geometric-analysis/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 

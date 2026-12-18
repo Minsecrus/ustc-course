@@ -6,7 +6,7 @@ title: "2021 年春季学期数学物理方程（A）期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/equations-of-mathematical-physics/2021-spring-final-a-answers) / [试题+答案](/math/equations-of-mathematical-physics/2021-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-a.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2021-spring-final-a/2021-spring-final-a.tex) · [🗂️ 原合集（第 16-24 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/raw/mathphys-equations-a-collection-2015-2021.pdf)
+阅读：**试题** / [答案](/math/equations-of-mathematical-physics/2021-spring-final-a-answers) / [试题+答案](/math/equations-of-mathematical-physics/2021-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-a.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2021-spring-final-a/2021-spring-final-a.tex)
 
 </div>
 

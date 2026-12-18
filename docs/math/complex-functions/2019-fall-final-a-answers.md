@@ -6,7 +6,7 @@ title: "2019 年秋季学期复变函数（A）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/complex-functions/2019-fall-final-a) / **答案** / [试题+答案](/math/complex-functions/2019-fall-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/pdf/2019-fall-final-a-answers.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/raw/2019-fall-final-a.pdf)
+阅读：[试题](/math/complex-functions/2019-fall-final-a) / **答案** / [试题+答案](/math/complex-functions/2019-fall-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/pdf/2019-fall-final-a-answers.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex)
 
 </div>
 

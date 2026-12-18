@@ -6,7 +6,7 @@ title: "2022 年新生入学考试（物理）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/entrance/physics-entrance/2022-entrance-answers) / [试题+答案](/entrance/physics-entrance/2022-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/pdf/2022-entrance.pdf) · [⬇️ 下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/physics-entrance/pdf/2022-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/latex/2022-entrance/2022-entrance.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/raw/2022-entrance.pdf)
+阅读：**试题** / [答案](/entrance/physics-entrance/2022-entrance-answers) / [试题+答案](/entrance/physics-entrance/2022-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/pdf/2022-entrance.pdf) · [⬇️ 下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/physics-entrance/pdf/2022-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/latex/2022-entrance/2022-entrance.tex)
 
 </div>
 

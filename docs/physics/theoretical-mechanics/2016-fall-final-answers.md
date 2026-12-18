@@ -6,7 +6,7 @@ title: "2016 年秋季学期理论力学期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/theoretical-mechanics/2016-fall-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/2016-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2016-fall-final/2016-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/raw/2016-fall-final.pdf)
+阅读：[试题](/physics/theoretical-mechanics/2016-fall-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/2016-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2016-fall-final/2016-fall-final.tex)
 
 </div>
 

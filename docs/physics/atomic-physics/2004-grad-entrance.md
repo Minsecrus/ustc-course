@@ -6,7 +6,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/atomic-physics/2004-grad-entrance-answers) / [试题+答案](/physics/atomic-physics/2004-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2004-grad-entrance.pdf) · [⬇️ 下载 PDF（111 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2004-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2004-grad-entrance/2004-grad-entrance.tex) · [🗂️ 原合集（第 13-15 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/raw/atomic-physics-past-exams-collection-2004-2016.pdf) · [🗂️ 原合集（第 16-19 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/raw/atomic-physics-past-exams-collection-2004-2016.pdf)
+阅读：**试题** / [答案](/physics/atomic-physics/2004-grad-entrance-answers) / [试题+答案](/physics/atomic-physics/2004-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2004-grad-entrance.pdf) · [⬇️ 下载 PDF（111 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2004-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2004-grad-entrance/2004-grad-entrance.tex)
 
 </div>
 

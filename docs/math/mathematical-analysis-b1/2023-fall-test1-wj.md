@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-answers) / [试题+答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [⬇️ 下载 PDF（36 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2023-fall-test1-wj/2023-fall-test1-wj.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/raw/2023-fall-test1-wj.pdf)
+阅读：**试题** / [答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-answers) / [试题+答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [⬇️ 下载 PDF（36 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2023-fall-test1-wj/2023-fall-test1-wj.tex)
 
 </div>
 

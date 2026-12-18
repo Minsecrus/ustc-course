@@ -6,7 +6,7 @@ title: "2020 年秋季学期黎曼曲面期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemann-surfaces/pdf/2020-fall-final.pdf) · [⬇️ 下载 PDF（31 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemann-surfaces/pdf/2020-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemann-surfaces/latex/2020-fall-final/2020-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemann-surfaces/raw/2020-fall-final.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemann-surfaces/pdf/2020-fall-final.pdf) · [⬇️ 下载 PDF（31 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemann-surfaces/pdf/2020-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemann-surfaces/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 

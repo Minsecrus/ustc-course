@@ -1,7 +1,7 @@
 """Finalize: from all executed plans, write courses/<disc>/<course>/meta.json and a global manifest.
 
 Usage: python scripts/finalize_courses.py
-- Verifies each unit's tex/pdf exist; raw-only units need raw files.
+- Verifies each unit's tex/pdf exist. Original source files are never copied into courses/ (not published).
 - Removes duplicate built PDFs and preview renders inside latex/<name>/.
 - Writes .handoff/manifest.json (every unit + every source record mapping) used by the audit.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from course_map import COURSES, DISCIPLINES  # noqa: E402
-from plan_exec import load_inputs, load_plan, tex_path, pdf_path, raw_dir, course_dir  # noqa: E402
+from plan_exec import load_inputs, load_plan, tex_path, pdf_path, course_dir  # noqa: E402
 
 PLANS = ROOT / '.handoff/plans'
 
@@ -31,7 +31,6 @@ def sort_key(name):
 
 def main():
     from lint_unit import lint
-    from plan_exec import stage_raw
     courses = {}
     manifest = {'units': [], 'records': {}, 'pending_units': []}
     problems = []
@@ -39,7 +38,6 @@ def main():
         g = pf.stem
         plan = load_plan(g)
         recs = load_inputs(g)
-        coll = {c['id']: c['raw_name'] for c in plan.get('collections', [])}
         finished = set()
         for u in plan['units']:
             tp, pp = tex_path(u), pdf_path(u)
@@ -47,23 +45,11 @@ def main():
                 finished.add((u['course'], u['name']))
             elif u['action'] != 'raw-only':
                 manifest['pending_units'].append({'group': g, 'course': u['course'], 'name': u['name']})
-        stage_raw(g, only=finished)
         for u in plan['units']:
             if (u['course'], u['name']) not in finished:
                 continue
             slug = u['course']
             tp, pp = tex_path(u), pdf_path(u)
-            rd = raw_dir(u)
-            raws = sorted(p for p in rd.glob(f"{u['name']}.*")) + sorted(p for p in rd.glob(f"{u['name']}-[0-9]*.*"))
-            raws = [p for p in raws if re.fullmatch(re.escape(u['name']) + r'(-\d+)?\.[A-Za-z0-9]+', p.name)]
-            coll_raw = []
-            for s in u.get('sources', []):
-                if s['id'] in coll:
-                    cp = None
-                    for cand in course_dir(slug).parent.parent.glob(f"*/*/raw/{coll[s['id']]}"):
-                        cp = cand
-                    if cp:
-                        coll_raw.append({'file': cp.relative_to(ROOT).as_posix(), 'pages': s.get('pages', 'all')})
             has_tex = tp.exists()
             has_pdf = pp.exists()
             ans = False
@@ -78,8 +64,6 @@ def main():
                 problems.append(f'{slug}/{u["name"]}: plan has_answers=true but tex has no answers')
             if u['action'] != 'raw-only' and not (has_tex and has_pdf):
                 problems.append(f'{slug}/{u["name"]}: tex={has_tex} pdf={has_pdf}')
-            if u['action'] == 'raw-only' and not raws:
-                problems.append(f'{slug}/{u["name"]}: raw-only but no raw file')
             # cleanup intermediates that duplicate deliverables (keep only .tex + figure assets)
             ld = tp.parent
             if ld.exists():
@@ -88,19 +72,17 @@ def main():
                 for pat in ('*.pdf', '*.cut', '*.log', '*.aux', '*.out', '*.toc', '*.part', '*.synctex.gz', '*.xdv'):
                     for x in ld.glob(pat):
                         x.unlink()
+            # public meta.json: deliverables only — original source files are never published or referenced
             entry = {
-                'name': u['name'], 'title': u['title'], 'action': u['action'], 'has_answers': ans,
+                'name': u['name'], 'title': u['title'], 'has_answers': ans,
                 'tex': tp.relative_to(ROOT).as_posix() if has_tex else None,
                 'pdf': pp.relative_to(ROOT).as_posix() if has_pdf else None,
                 'pdf_answers': pdf_ans.relative_to(ROOT).as_posix() if ans and pdf_ans.exists() else None,
                 'pdf_with_answers': pdf_full.relative_to(ROOT).as_posix() if ans and pdf_full.exists() else None,
-                'raw': [p.relative_to(ROOT).as_posix() for p in raws],
-                'collection_raw': coll_raw,
-                'sources': [recs[s['id']]['path'] for s in u.get('sources', [])],
-                'notes': u.get('notes', '') if u['action'] == 'raw-only' else '',
             }
             courses.setdefault(slug, []).append(entry)
-            manifest['units'].append({'group': g, 'course': slug, **entry,
+            manifest['units'].append({'group': g, 'course': slug, 'action': u['action'], **entry,
+                                      'sources': [recs[s['id']]['path'] for s in u.get('sources', [])],
                                       'source_ids': [s['id'] for s in u.get('sources', [])],
                                       'raw_ids': list(u.get('raw', []))})
             for s in u.get('sources', []):

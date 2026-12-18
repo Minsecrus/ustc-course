@@ -6,7 +6,7 @@ title: "2021 年秋季学期计算机网络期末试卷（A 卷）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2021-fall-final.pdf) · [⬇️ 下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2021-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2021-fall-final/2021-fall-final.tex) · [🗂️ 原合集（第 13-16 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/raw/computer-networks-collection-2017-2021.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2021-fall-final.pdf) · [⬇️ 下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2021-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 

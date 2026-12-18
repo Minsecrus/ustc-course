@@ -6,7 +6,7 @@ title: "2017 年秋季学期数学分析 A3 期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-a3/2017-fall-final) / [答案](/math/mathematical-analysis-a3/2017-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/pdf/2017-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2017-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2017-fall-final/2017-fall-final.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/raw/2017-fall-final-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/raw/2017-fall-final-2.pdf)
+阅读：[试题](/math/mathematical-analysis-a3/2017-fall-final) / [答案](/math/mathematical-analysis-a3/2017-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/pdf/2017-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2017-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 

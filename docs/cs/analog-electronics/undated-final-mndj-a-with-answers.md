@@ -6,7 +6,7 @@ title: "模拟电子技术基础（1）期末试卷（A 卷）（年份不详）
 
 <div class="exam-links">
 
-阅读：[试题](/cs/analog-electronics/undated-final-mndj-a) / [答案](/cs/analog-electronics/undated-final-mndj-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [⬇️ 下载 PDF（136 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-mndj-a/undated-final-mndj-a.tex) · [🗂️ 原合集（第 22-31 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/raw/electronics-fundamentals-1-collection-2007-2013.pdf)
+阅读：[试题](/cs/analog-electronics/undated-final-mndj-a) / [答案](/cs/analog-electronics/undated-final-mndj-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [⬇️ 下载 PDF（136 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-mndj-a/undated-final-mndj-a.tex)
 
 </div>
 

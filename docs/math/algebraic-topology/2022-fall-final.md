@@ -6,7 +6,7 @@ title: "2022 年秋季学期代数拓扑期末试卷（A 卷）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-topology/pdf/2022-fall-final.pdf) · [⬇️ 下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-topology/pdf/2022-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-topology/latex/2022-fall-final/2022-fall-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-topology/raw/2022-fall-final.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-topology/pdf/2022-fall-final.pdf) · [⬇️ 下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-topology/pdf/2022-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-topology/latex/2022-fall-final/2022-fall-final.tex)
 
 </div>
 

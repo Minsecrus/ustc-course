@@ -6,7 +6,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/computer-networks/2020-fall-final-cs-answers) / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/raw/2020-fall-final-cs-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/raw/2020-fall-final-cs-2.jpg) · [🗂️ 原始文件 3](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/raw/2020-fall-final-cs-3.jpg)
+阅读：**试题** / [答案](/cs/computer-networks/2020-fall-final-cs-answers) / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex)
 
 </div>
 

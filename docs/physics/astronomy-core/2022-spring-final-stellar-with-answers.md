@@ -6,7 +6,7 @@ title: "2022 年春季学期恒星物理基础期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/astronomy-core/2022-spring-final-stellar) / [答案](/physics/astronomy-core/2022-spring-final-stellar-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/astronomy-core/pdf/2022-spring-final-stellar-with-answers.pdf) · [⬇️ 下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/astronomy-core/pdf/2022-spring-final-stellar-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/astronomy-core/latex/2022-spring-final-stellar/2022-spring-final-stellar.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/astronomy-core/raw/2022-spring-final-stellar.pdf)
+阅读：[试题](/physics/astronomy-core/2022-spring-final-stellar) / [答案](/physics/astronomy-core/2022-spring-final-stellar-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/astronomy-core/pdf/2022-spring-final-stellar-with-answers.pdf) · [⬇️ 下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/astronomy-core/pdf/2022-spring-final-stellar-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/astronomy-core/latex/2022-spring-final-stellar/2022-spring-final-stellar.tex)
 
 </div>
 

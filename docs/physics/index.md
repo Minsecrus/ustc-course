@@ -1,6 +1,6 @@
 # 物理类
 
-> 共 **13** 门课程、**146** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
+> 共 **13** 门课程、**146** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
 
 ## 普通物理
 

@@ -6,7 +6,7 @@ title: "2022 年春季学期数理逻辑期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/mathematical-logic/2022-spring-final) / [答案](/cs/mathematical-logic/2022-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/pdf/2022-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2022-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/latex/2022-spring-final/2022-spring-final.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/raw/2022-spring-final.pdf)
+阅读：[试题](/cs/mathematical-logic/2022-spring-final) / [答案](/cs/mathematical-logic/2022-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/pdf/2022-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2022-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 

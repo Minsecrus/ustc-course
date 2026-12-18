@@ -6,7 +6,7 @@ title: "2006 年春季学期原子物理学（普通物理 3）期末试卷（�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [⬇️ 下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2006-spring-final-scgy/2006-spring-final-scgy.tex) · [🗂️ 原合集（第 27-28,26 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/raw/atomic-physics-past-exams-collection-2004-2016.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [⬇️ 下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2006-spring-final-scgy/2006-spring-final-scgy.tex)
 
 </div>
 

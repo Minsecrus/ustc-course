@@ -6,7 +6,7 @@ title: "2026 年春季学期固体物理（A）期末试卷（回忆版）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/pdf/2026-spring-final-a.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2026-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2026-spring-final-a/2026-spring-final-a.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/raw/2026-spring-final-a.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/pdf/2026-spring-final-a.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2026-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2026-spring-final-a/2026-spring-final-a.tex)
 
 </div>
 

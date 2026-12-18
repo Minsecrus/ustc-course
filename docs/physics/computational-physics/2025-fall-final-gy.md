@@ -6,7 +6,7 @@ title: "2025 年秋季学期计算物理（B）期末试卷（高阳班）（回
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/computational-physics/2025-fall-final-gy-answers) / [试题+答案](/physics/computational-physics/2025-fall-final-gy-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2025-fall-final-gy.pdf) · [⬇️ 下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-fall-final-gy.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-fall-final-gy/2025-fall-final-gy.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/2025-fall-final-gy.pdf) · [🗂️ 原合集（第 29-33 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/raw/computational-physics-b-final-collection-2021-2025.pdf)
+阅读：**试题** / [答案](/physics/computational-physics/2025-fall-final-gy-answers) / [试题+答案](/physics/computational-physics/2025-fall-final-gy-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2025-fall-final-gy.pdf) · [⬇️ 下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-fall-final-gy.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-fall-final-gy/2025-fall-final-gy.tex)
 
 </div>
 

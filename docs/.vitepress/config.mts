@@ -79,7 +79,7 @@ export default defineConfig({
       { icon: 'github', link: githubUrl },
     ],
     footer: {
-      message: '本站为纯静态阅读站，PDF、LaTeX 源码与原始扫描件均托管于 GitHub 仓库，仅供学习参考。',
+      message: '本站为纯静态阅读站，PDF 与 LaTeX 源码托管于 GitHub 仓库，仅供学习参考。',
       copyright: 'USTC 历年试卷库',
     },
   },

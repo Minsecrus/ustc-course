@@ -6,7 +6,7 @@ title: "2023 年秋季学期图论期中试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/graph-theory-sms/pdf/2023-fall-midterm.pdf) · [⬇️ 下载 PDF（27 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/graph-theory-sms/pdf/2023-fall-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/graph-theory-sms/latex/2023-fall-midterm/2023-fall-midterm.tex) · [🗂️ 原始文件](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/graph-theory-sms/raw/2023-fall-midterm.pdf)
+[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/graph-theory-sms/pdf/2023-fall-midterm.pdf) · [⬇️ 下载 PDF（27 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/graph-theory-sms/pdf/2023-fall-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/graph-theory-sms/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 

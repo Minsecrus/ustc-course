@@ -6,7 +6,7 @@ title: "2020 年春季学期热力学与统计物理（A）期末试卷（B 卷�
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermodynamics-statistical-physics/2020-spring-final-b-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2020-spring-final-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2020-spring-final-b.pdf) · [⬇️ 下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2020-spring-final-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2020-spring-final-b/2020-spring-final-b.tex) · [🗂️ 原始文件 1](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/raw/2020-spring-final-b-1.pdf) · [🗂️ 原始文件 2](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/raw/2020-spring-final-b-2.pdf)
+阅读：**试题** / [答案](/physics/thermodynamics-statistical-physics/2020-spring-final-b-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2020-spring-final-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2020-spring-final-b.pdf) · [⬇️ 下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2020-spring-final-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2020-spring-final-b/2020-spring-final-b.tex)
 
 </div>
 

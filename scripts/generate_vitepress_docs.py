@@ -71,13 +71,6 @@ def header_bar(repo, branch, disc, cslug, u, mode):
         parts.append(f'[⬇️ 下载 PDF（{fmt_size(size)}）]({gh_raw(repo, branch, pdf)})')
     if u.get('tex'):
         parts.append(f'[🧾 LaTeX 源码]({gh_blob(repo, branch, u["tex"])})')
-    for i, r in enumerate(u.get('raw', []), 1):
-        lbl = '原始文件' if len(u['raw']) == 1 else f'原始文件 {i}'
-        parts.append(f'[🗂️ {lbl}]({gh_blob(repo, branch, r)})')
-    for c in u.get('collection_raw', []):
-        pg = c.get('pages', 'all')
-        parts.append(f'[🗂️ 原合集（第 {pg} 页）]({gh_blob(repo, branch, c["file"])})' if pg not in ('all', '', None)
-                     else f'[🗂️ 原合集]({gh_blob(repo, branch, c["file"])})')
     return '<div class="exam-links">\n\n' + ' · '.join(parts) + '\n\n</div>'
 
 
@@ -89,7 +82,7 @@ def build_unit_page(job):
         out_md = DOCS / disc / cslug / f'{u["name"]}.md'
         out_md.parent.mkdir(parents=True, exist_ok=True)
         bar = header_bar(repo, branch, disc, cslug, u, 'questions')
-        note = u.get('notes') or '本卷仅保留原始文件（无法转录）。'
+        note = u.get('notes') or '本卷暂无在线版本。'
         md = f'---\ntitle: "{u["title"]}"\n---\n\n# {u["title"]}\n\n{bar}\n\n::: warning 说明\n{note}\n:::\n'
         out_md.write_text(md, encoding='utf-8')
         return res
@@ -177,7 +170,7 @@ def main():
             groups.setdefault((m['group_order'], m['group']), []).append(m)
         sb = []
         idx = [f'# {dtitle}', '',
-               f'> 共 **{len(ms)}** 门课程、**{sum(len(m["units"]) for m in ms)}** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`{repo}`](https://github.com/{repo})。', '']
+               f'> 共 **{len(ms)}** 门课程、**{sum(len(m["units"]) for m in ms)}** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`{repo}`](https://github.com/{repo})。', '']
         for (_, gname), gms in sorted(groups.items()):
             gms.sort(key=lambda m: m['slug'])
             idx += [f'## {gname}', '', '| 课程 | 试卷数 | 年份范围 |', '| :--- | :---: | :---: |']
@@ -211,7 +204,7 @@ def write_course_page(repo, branch, m):
     d.mkdir(parents=True, exist_ok=True)
     lines = [f'# {m["title"]}', '',
              f'> 仓库目录：[`courses/{m["slug"]}/`]({gh_tree(repo, branch, "courses/" + m["slug"])}) · 共 **{len(m["units"])}** 份试卷，其中 **{sum(1 for u in m["units"] if u.get("has_answers"))}** 份附参考解答', '',
-             '| 试卷 | 在线阅读 | PDF | LaTeX | 原始文件 |', '| :--- | :--- | :--- | :---: | :---: |']
+             '| 试卷 | 在线阅读 | PDF | LaTeX |', '| :--- | :--- | :--- | :---: |']
     for u in m['units']:
         base = f'/{disc}/{cslug}/{u["name"]}'
         if u.get('has_answers'):
@@ -222,11 +215,8 @@ def write_course_page(repo, branch, m):
             read = f'[试题]({base})'
             pdf = f'[试题]({gh_raw(repo, branch, u["pdf"])})' if u.get('pdf') else '—'
         tex = f'[`.tex`]({gh_blob(repo, branch, u["tex"])})' if u.get('tex') else '—'
-        raws = [f'[{i}]({gh_blob(repo, branch, r)})' for i, r in enumerate(u.get('raw', []), 1)]
-        raws += [f'[合集]({gh_blob(repo, branch, c["file"])})' for c in u.get('collection_raw', [])]
-        raw = ' '.join(raws) if raws else '—'
         title = u['title'].replace('|', '\\|')
-        lines.append(f'| {title} | {read} | {pdf} | {tex} | {raw} |')
+        lines.append(f'| {title} | {read} | {pdf} | {tex} |')
     lines.append('')
     (d / 'index.md').write_text('\n'.join(lines), encoding='utf-8')
 

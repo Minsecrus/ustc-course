@@ -6,7 +6,7 @@ title: "第 2 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-02-final-nonmath) / [答案](/math/cmc/cmc-02-final-nonmath-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-02-final-nonmath-with-answers.pdf) · [⬇️ 下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-nonmath-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-nonmath/cmc-02-final-nonmath.tex) · [🗂️ 原合集（第 68 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 368-374 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+阅读：[试题](/math/cmc/cmc-02-final-nonmath) / [答案](/math/cmc/cmc-02-final-nonmath-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-02-final-nonmath-with-answers.pdf) · [⬇️ 下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-nonmath-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-nonmath/cmc-02-final-nonmath.tex)
 
 </div>
 
