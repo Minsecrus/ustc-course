@@ -6,7 +6,7 @@ title: "2021 年春季学期数学物理方程（B）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/equations-of-mathematical-physics/2021-spring-final-b) / **答案** / [试题+答案](/math/equations-of-mathematical-physics/2021-spring-final-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-b-answers.pdf) · [⬇️ 下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-b-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2021-spring-final-b/2021-spring-final-b.tex)
+[试题](/math/equations-of-mathematical-physics/2021-spring-final-b) / **答案** / [试题+答案](/math/equations-of-mathematical-physics/2021-spring-final-b-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2021-spring-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2021-spring-final-b/2021-spring-final-b.tex)
 
 </div>
 

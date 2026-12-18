@@ -6,7 +6,7 @@ title: "2024 年春季学期电动力学期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/electrodynamics/2024-spring-midterm-answers) / [试题+答案](/physics/electrodynamics/2024-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/pdf/2024-spring-midterm.pdf) · [⬇️ 下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2024-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2024-spring-midterm/2024-spring-midterm.tex)
+**试题** / [答案](/physics/electrodynamics/2024-spring-midterm-answers) / [试题+答案](/physics/electrodynamics/2024-spring-midterm-with-answers) · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2024-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2024-spring-midterm/2024-spring-midterm.tex)
 
 </div>
 

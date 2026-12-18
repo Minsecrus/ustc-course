@@ -6,7 +6,7 @@ title: "2018 年秋季学期理论力学期末试卷（A 卷）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/theoretical-mechanics/2018-fall-final-a-answers) / [试题+答案](/physics/theoretical-mechanics/2018-fall-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-a.pdf) · [⬇️ 下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2018-fall-final-a/2018-fall-final-a.tex)
+**试题** / [答案](/physics/theoretical-mechanics/2018-fall-final-a-answers) / [试题+答案](/physics/theoretical-mechanics/2018-fall-final-a-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2018-fall-final-a/2018-fall-final-a.tex)
 
 </div>
 

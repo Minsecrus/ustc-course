@@ -6,7 +6,7 @@ title: "2020 年秋季学期数学分析 B3 期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b3/2020-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-b3/2020-fall-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-midterm.pdf) · [⬇️ 下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-midterm/2020-fall-midterm.tex)
+**试题** / [答案](/math/mathematical-analysis-b3/2020-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-b3/2020-fall-midterm-with-answers) · [下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-midterm/2020-fall-midterm.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "第 16 届全国大学生数学竞赛初赛（数学 A 类）试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-16-prelim-math-a.pdf) · [⬇️ 下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-16-prelim-math-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-16-prelim-math-a/cmc-16-prelim-math-a.tex)
+[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-16-prelim-math-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-16-prelim-math-a/cmc-16-prelim-math-a.tex)
 
 </div>
 

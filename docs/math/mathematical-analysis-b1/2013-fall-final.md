@@ -6,7 +6,7 @@ title: "2013 年秋季学期数学分析 B1 期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b1/2013-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b1/2013-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2013-fall-final.pdf) · [⬇️ 下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2013-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2013-fall-final/2013-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-b1/2013-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b1/2013-fall-final-with-answers) · [下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2013-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2013-fall-final/2013-fall-final.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2020 年秋季学期图论期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/graph-theory/2020-fall-final) / [答案](/cs/graph-theory/2020-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/pdf/2020-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/cs/graph-theory/2020-fall-final) / [答案](/cs/graph-theory/2020-fall-final-answers) / **试题+答案** · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -143,7 +143,7 @@ title: "2020 年秋季学期图论期末试卷及参考解答"
 </div>
 <p>(2) 权值分布：<span class="tex-math">1,1,2,2</span>。它有如下两棵不同的 Huffman 树：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/graph-theory/2020-fall-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/graph-theory/2020-fall-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/graph-theory/2020-fall-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/graph-theory/2020-fall-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span><strong>三、</strong></span></dt>

@@ -6,7 +6,7 @@ title: "2017 年秋季学期数据结构及其算法期末试卷（A 卷）参�
 
 <div class="exam-links">
 
-阅读：[试题](/cs/data-structures/2017-fall-final) / **答案** / [试题+答案](/cs/data-structures/2017-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/pdf/2017-fall-final-answers.pdf) · [⬇️ 下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2017-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2017-fall-final/2017-fall-final.tex)
+[试题](/cs/data-structures/2017-fall-final) / **答案** / [试题+答案](/cs/data-structures/2017-fall-final-with-answers) · [下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2017-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 

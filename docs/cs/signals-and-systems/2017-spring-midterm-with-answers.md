@@ -6,7 +6,7 @@ title: "2017 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2017-spring-midterm) / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2017-spring-midterm) / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -144,7 +144,7 @@ R_{xy}(t)&amp;=\int_{-\infty}^{+\infty}[u(t+\tau)-u(t+\tau-2)]\cdot\cos(\pi\tau)
 <div class="exam-body" v-pre>
 <p>已知连续时间 LTI 系统的单位冲激响应 <span class="tex-math">h(t)</span> 如图 2 左边所示，该系统因果吗？稳定吗？并求系统对图 2 右边所示周期输入信号 <span class="tex-math">\tilde{x}(t)</span> 下的输出信号 <span class="tex-math">y(t)</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></p>
 <p>图 2</p>
 </div>
 <p><strong>【解答】</strong> 该系统是非因果的。（1分）</p>
@@ -177,7 +177,7 @@ h(t)&amp;=\pi\sin\pi t[u(t)-u(t-2)]+\pi\sin\pi(t-2)[u(t-2)-u(t-4)]+\cdots\\
 \end{aligned}</span> （6分）</p>
 <p><span class="tex-math">h(t)</span> 的波形如图 3.1 所示：（3分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></p>
 </div>
 <p>2. 当输入信号为 <span class="tex-math">x_1(t)=u(t)-u(t-1)</span> 时，可把 <span class="tex-math">x_1(t)</span> 表示为原来 <span class="tex-math">x(t)</span> 的线性组合 <span class="tex-math tex-display">x_1(t)=x(t)-x(t-1)+x(t-2)+\cdots=\sum_{l=0}^{\infty}(-1)^l x(t-l)</span> 根据线性时不变性质： <span class="tex-math tex-display">y_1(t)=y(t)-y(t-1)+y(t-2)+\cdots=\sum_{l=0}^{\infty}(-1)^l y(t-l)=\sum_{l=0}^{\infty}y(t-2l)-\sum_{l=0}^{\infty}y(t-2l-1)</span> <span class="tex-math tex-display">y_1(t)=[1-\cos\pi t]u(t)-[1-\cos\pi(t-1)]u(t-1)</span> （3分）</p>
 <p>（手写批注：<span class="tex-math">1-\cos\pi(t-1)=1+\cos\pi t</span>。）</p>

@@ -6,7 +6,7 @@ title: "2025 年秋季学期数学分析 A1 期末试卷（回忆版）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-a1/2025-fall-final-answers) / [试题+答案](/math/mathematical-analysis-a1/2025-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/pdf/2025-fall-final.pdf) · [⬇️ 下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2025-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2025-fall-final/2025-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-a1/2025-fall-final-answers) / [试题+答案](/math/mathematical-analysis-a1/2025-fall-final-with-answers) · [下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2025-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 

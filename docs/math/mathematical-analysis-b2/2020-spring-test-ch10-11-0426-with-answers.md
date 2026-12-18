@@ -6,7 +6,7 @@ title: "2020 年春季学期数学分析 B2 第 10–11 章测试试卷（4 月 
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b2/2020-spring-test-ch10-11-0426) / [答案](/math/mathematical-analysis-b2/2020-spring-test-ch10-11-0426-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch10-11-0426-with-answers.pdf) · [⬇️ 下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch10-11-0426-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-test-ch10-11-0426/2020-spring-test-ch10-11-0426.tex)
+[试题](/math/mathematical-analysis-b2/2020-spring-test-ch10-11-0426) / [答案](/math/mathematical-analysis-b2/2020-spring-test-ch10-11-0426-answers) / **试题+答案** · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch10-11-0426-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-test-ch10-11-0426/2020-spring-test-ch10-11-0426.tex)
 
 </div>
 

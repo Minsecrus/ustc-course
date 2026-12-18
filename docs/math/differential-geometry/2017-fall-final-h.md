@@ -6,7 +6,7 @@ title: "2017 年秋季学期微分几何（H）期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/pdf/2017-fall-final-h.pdf) · [⬇️ 下载 PDF（38 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2017-fall-final-h.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2017-fall-final-h/2017-fall-final-h.tex)
+[下载 PDF（38 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2017-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2017-fall-final-h/2017-fall-final-h.tex)
 
 </div>
 

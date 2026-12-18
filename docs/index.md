@@ -22,8 +22,4 @@ hero:
     - theme: alt
       text: 其他课程
       link: /other/
-
-features:
-  - title: 单一源三输出
-    details: 有答案的试卷同时提供试题、纯答案、逐题带答案三个版本，全部由同一份 .tex 编译生成。
 ---

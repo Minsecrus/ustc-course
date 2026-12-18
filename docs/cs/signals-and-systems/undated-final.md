@@ -6,7 +6,7 @@ title: "信号与系统期末试卷（年份不详，部分题目）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/undated-final-answers) / [试题+答案](/cs/signals-and-systems/undated-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/undated-final.pdf) · [⬇️ 下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-final/undated-final.tex)
+**试题** / [答案](/cs/signals-and-systems/undated-final-answers) / [试题+答案](/cs/signals-and-systems/undated-final-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-final/undated-final.tex)
 
 </div>
 

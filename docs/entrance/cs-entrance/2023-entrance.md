@@ -6,7 +6,7 @@ title: "2023 年新生入学考试（计算机）试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/cs-entrance/pdf/2023-entrance.pdf) · [⬇️ 下载 PDF（134 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/cs-entrance/pdf/2023-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/cs-entrance/latex/2023-entrance/2023-entrance.tex)
+[下载 PDF（134 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/cs-entrance/pdf/2023-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/cs-entrance/latex/2023-entrance/2023-entrance.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2021 年秋季学期数字逻辑电路期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/cs/digital-circuits/2021-fall-final) / [答案](/cs/digital-circuits/2021-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/pdf/2021-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（119 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2021-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2021-fall-final/2021-fall-final.tex)
+[试题](/cs/digital-circuits/2021-fall-final) / [答案](/cs/digital-circuits/2021-fall-final-answers) / **试题+答案** · [下载 PDF（119 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2021-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ Y_2(A,B,C,D) &amp;= \sum m(0,1,2,5,7,8,12,14)+d(3,9,10)
 <p>（3）求复合函数 <span class="tex-math">Y_1\oplus Y_2</span> 最小项之和的形式。</p>
 <p><strong>【解答】</strong> （1）（2）卡诺图如下（左为 <span class="tex-math">Y_1'</span>，右为 <span class="tex-math">Y_2</span>）：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/digital-circuits/2021-fall-final-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/digital-circuits/2021-fall-final-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/digital-circuits/2021-fall-final-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/digital-circuits/2021-fall-final-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 <p>（1）<span class="tex-math">Y_1'=A'B'C'+BD+AD</span>，故 <span class="tex-math tex-display">Y_1=(A'B'C'+BD+AD)'.</span></p>
 <p>（2）<span class="tex-math">Y_2=A'B'+AD'+A'D</span>.</p>

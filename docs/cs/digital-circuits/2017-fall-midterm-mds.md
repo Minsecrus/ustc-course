@@ -6,7 +6,7 @@ title: "2017 年秋季学期模拟与数字电路期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/pdf/2017-fall-midterm-mds.pdf) · [⬇️ 下载 PDF（31 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2017-fall-midterm-mds.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2017-fall-midterm-mds/2017-fall-midterm-mds.tex)
+[下载 PDF（31 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2017-fall-midterm-mds.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2017-fall-midterm-mds/2017-fall-midterm-mds.tex)
 
 </div>
 

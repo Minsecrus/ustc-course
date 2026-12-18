@@ -6,7 +6,7 @@ title: "第 5 届全国大学生数学竞赛初赛（非数学类）试卷参考
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-05-prelim-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-05-prelim-nonmath-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-05-prelim-nonmath-answers.pdf) · [⬇️ 下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-prelim-nonmath-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-prelim-nonmath/cmc-05-prelim-nonmath.tex)
+[试题](/math/cmc/cmc-05-prelim-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-05-prelim-nonmath-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-prelim-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-prelim-nonmath/cmc-05-prelim-nonmath.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2020 年春季学期数理方程（B）期末试卷（毕业年级重修
 
 <div class="exam-links">
 
-阅读：[试题](/math/equations-of-mathematical-physics/2020-spring-final-b-grad) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad-with-answers.pdf) · [⬇️ 下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
+[试题](/math/equations-of-mathematical-physics/2020-spring-final-b-grad) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / **试题+答案** · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
 
 </div>
 

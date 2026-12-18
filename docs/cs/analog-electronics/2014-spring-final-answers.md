@@ -6,7 +6,7 @@ title: "2014 年春季学期电子技术基础（2）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/analog-electronics/2014-spring-final) / **答案** / [试题+答案](/cs/analog-electronics/2014-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/2014-spring-final-answers.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-spring-final/2014-spring-final.tex)
+[试题](/cs/analog-electronics/2014-spring-final) / **答案** / [试题+答案](/cs/analog-electronics/2014-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-spring-final/2014-spring-final.tex)
 
 </div>
 

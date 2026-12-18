@@ -6,7 +6,7 @@ title: "2018 年秋季学期理论力学期末试卷（第二套）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-2.pdf) · [⬇️ 下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2018-fall-final-2/2018-fall-final-2.tex)
+[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2018-fall-final-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2018-fall-final-2/2018-fall-final-2.tex)
 
 </div>
 
@@ -59,7 +59,7 @@ title: "2018 年秋季学期理论力学期末试卷（第二套）"
 <dd>
 <p>（4 分）质量为 <span class="tex-math">m=1</span> 的粒子沿着 <span class="tex-math">x</span> 轴作一维运动，考察初始时刻由 <span class="tex-math">-2\le x\le2</span> 和 <span class="tex-math">-1\le p_x\le1</span> 所定义的相空间的一个区域（图中阴影部分），它代表一组可能的初始状态。如果粒子不受任何力作用，试在图 1 中画出 <span class="tex-math">t=2\,\mathrm{s}</span> 时刻可能状态所占据的区域；如果粒子运动过程中只受到恒力 <span class="tex-math">F=-x</span> 的作用，试在图 2 中画出 <span class="tex-math">t=0.5\pi</span> 时刻可能状态所占据的区域。（本题所有物理量均取国际单位制。）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2018-fall-final-2-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2018-fall-final-2-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2018-fall-final-2-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2018-fall-final-2-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>3.</span></dt>

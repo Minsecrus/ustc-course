@@ -6,7 +6,7 @@ title: "2015 年中国科学技术大学自主选拔学业能力测试数学逻�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/pdf/2015-isst-math.pdf) · [⬇️ 下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-math.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-math/2015-isst-math.tex)
+[下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-math/2015-isst-math.tex)
 
 </div>
 

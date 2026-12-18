@@ -6,7 +6,7 @@ title: "2022 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2022-spring-midterm) / [答案](/cs/signals-and-systems/2022-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2022-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2022-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2022-spring-midterm/2022-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2022-spring-midterm) / [答案](/cs/signals-and-systems/2022-spring-midterm-answers) / **试题+答案** · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2022-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2022-spring-midterm/2022-spring-midterm.tex)
 
 </div>
 
@@ -114,7 +114,7 @@ R_{xz}(t)&amp;=x(t)*z^*(-t)\\
 <dd>
 <p>对于下图所示的连续时间信号 <span class="tex-math">x_1(t)</span> 和 <span class="tex-math">x_2(t)</span>，试求它们的互相关函数 <span class="tex-math">R_{x_1x_2}(t)</span>，并概画出其波形。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{aligned}
 R_{x_1x_2}&amp;=x_1(t)*x_2^*(-t)\\
@@ -130,7 +130,7 @@ R_{x_1x_2}&amp;=x_1(t)*x_2^*(-t)\\
 <dd>
 <p>某连续时间 LTI 系统单位冲激响应 <span class="tex-math">h(t)</span> 和输入 <span class="tex-math">x(t)</span> 如下图所示，<span class="tex-math">x(t)</span> 中的每一段曲线均为<strong>半个周期的余弦曲线，且</strong> <span class="tex-math">x(t)=0;\ t&lt;0</span>。试求其输出 <span class="tex-math">y(t)</span>，并概画出它的波形。（10 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-midterm-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></p>
 </div>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{aligned}
 h'(t)*x(t)&amp;=\pi\cos(\pi t/2)[u(t)-u(t-2)]*[\delta(t)+\delta(t-2)]\\

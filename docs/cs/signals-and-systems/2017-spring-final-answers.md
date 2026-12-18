@@ -6,7 +6,7 @@ title: "2017 年春季学期信号与系统期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2017-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2017-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2017-spring-final-answers.pdf) · [⬇️ 下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-final/2017-spring-final.tex)
+[试题](/cs/signals-and-systems/2017-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2017-spring-final-with-answers) · [下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-final/2017-spring-final.tex)
 
 </div>
 
@@ -55,7 +55,7 @@ x(t)=x_0(t)+x_0(t-2)\xrightarrow{\ CFT\ }X(\omega)&amp;=X_0(\omega)+X_0(\omega)\
 &amp;=2\cos\omega\,\mathrm{e}^{-j\omega}[u(\omega+\pi/2)-u(\omega-\pi/2)]
 \end{align*}</span> 所以，<span class="tex-math">|X(\omega)|=2\cos\omega[u(\omega+\pi/2)-u(\omega-\pi/2)]</span>，<span class="tex-math">\varphi(\omega)=e^{-j\omega}</span>（原文如此）。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 <p>非零频谱范围为 <span class="tex-math">[-\pi/2,\pi/2]</span>，所以奈奎斯特间隔 <span class="tex-math">T_s=\pi/\omega_M=\dfrac{\pi}{\pi/2}=2</span>。</p>
 <p>（考点：时移性质、采样定理）</p>
@@ -115,7 +115,7 @@ x[n]&amp;=IDFT\{X[k]\}=\frac{1}{8}\sum_{k=0}^{7}X_ke^{j\frac{2k\pi}{8}n}=\frac{1
 <dd>
 <p><span class="tex-math tex-display">h_1[n]=\frac{\sin(\pi n/2)}{\pi n}\xrightarrow{\ \mathrm{DTFT}\ }H_1(\Omega)=\begin{cases}1, &amp; |\Omega|&lt;\pi/2\\ 0, &amp; |\Omega|&gt;\pi/2\end{cases}</span> <span class="tex-math tex-display">h[n]=(-1)^nh_1^2[n]=e^{j\pi n}h_1[n]\times h_1[n]\xrightarrow{\ \mathrm{DTFT}\ }H(\Omega)</span> 根据卷积性质，<span class="tex-math">H(\Omega)=\dfrac{1}{2\pi}H_1(\Omega)*H_1(\Omega)*\delta(\Omega-\pi)</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 <p>根据 DFS 的公式 <span class="tex-math">X_k=\dfrac{1}{N}\displaystyle\sum_{k=0}^{N-1}x[n]e^{-j\frac{2k\pi}{N}n}</span> 计算得到，<span class="tex-math">X_k=\dfrac{1}{8}</span>，<span class="tex-math">k=0,\pm1,\cdots</span></p>
 <p>所以，<span class="tex-math">x[n]</span> 的 DTFT 为 <span class="tex-math">X(\Omega)=\dfrac{\pi}{4}\displaystyle\sum_{k=-\infty}^{\infty}\delta(\Omega-k\pi/2)</span>， <span class="tex-math tex-display">Y(\Omega)=X(\Omega)H(\Omega)=\frac{\pi}{16}\sum_{k=-\infty}^{\infty}\delta\Bigl[\Omega-(2k-1)\frac{\pi}{2}\Bigr]+\frac{\pi}{8}\sum_{k=-\infty}^{\infty}\delta[\Omega-(2k-1)\pi]</span> 得到 <span class="tex-math">Y_0=0</span>，<span class="tex-math">Y_1=1/32</span>，<span class="tex-math">Y_2=1/16</span>，<span class="tex-math">Y_3=1/32</span>， <span class="tex-math tex-display">y[n]=\frac{1}{4}\sum_{k=0}^{3}Y_ke^{j\frac{2k\pi}{4}n}=\frac{1}{16}e^{j\pi n}+\frac{1}{32}[e^{j\pi n/2}+e^{-j\pi n/2}]

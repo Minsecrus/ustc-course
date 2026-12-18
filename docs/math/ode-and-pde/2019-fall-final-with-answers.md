@@ -6,7 +6,7 @@ title: "2019 年秋季学期微分方程 I 期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/ode-and-pde/2019-fall-final) / [答案](/math/ode-and-pde/2019-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/pdf/2019-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2019-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2019-fall-final/2019-fall-final.tex)
+[试题](/math/ode-and-pde/2019-fall-final) / [答案](/math/ode-and-pde/2019-fall-final-answers) / **试题+答案** · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2019-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 

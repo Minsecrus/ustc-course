@@ -6,7 +6,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2004-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance-answers.pdf) · [⬇️ 下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2004-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
 
 </div>
 
@@ -28,7 +28,7 @@ y(t)&amp;=y_0(t)*\big[\delta(t)-2\delta(t-T)+\delta(t-2T)\big]\\
 &amp;=y_0(t)-2y_0(t-T)+y_0(t-2T) \tag*{（2分）}
 \end{align*}</span> 它的波形如下图 (b) 所示。（2分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>2.</span></dt>
@@ -54,7 +54,7 @@ y(t)&amp;=y_0(t)*\big[\delta(t)-2\delta(t-T)+\delta(t-2T)\big]\\
 <p><span class="tex-math tex-display">h(t)=h_0(t-1),\qquad h_0(t)=\frac{\sin\omega_0 t}{\pi t}\cdot\frac{\sin 2\omega_0 t}{\pi t} \tag*{（2分）}</span> <span class="tex-math">H(\omega)=H_0(\omega)\mathrm{e}^{-\mathrm{j}\omega}</span>，利用频域卷积性质，可求得 <span class="tex-math">h_0(t)</span> 的傅里叶变换，即 <span class="tex-math">H_0(\omega)=\dfrac{1}{2\pi}H_1(\omega)*H_2(\omega)</span>，其中 <span class="tex-math tex-display">H_1(\omega)=\mathscr{F}\Big\{\frac{\sin\omega_0 t}{\pi t}\Big\}=\begin{cases}1, &amp; |\omega|&lt;\omega_0\\ 0, &amp; |\omega|&gt;\omega_0\end{cases},\qquad
 H_2(\omega)=\mathscr{F}\Big\{\frac{\sin 2\omega_0 t}{\pi t}\Big\}=\begin{cases}1, &amp; |\omega|&lt;2\omega_0\\ 0, &amp; |\omega|&gt;2\omega_0\end{cases}</span> 它们分别为截止频率为 <span class="tex-math">\omega_0</span> 和 <span class="tex-math">2\omega_0</span> 的理想低通滤波器，分别如下图所示。（6分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 <p>利用图解法求卷积，可以求得 <span class="tex-math tex-display">H_0(\omega)=\begin{cases}
 (\omega+3\omega_0)/2\pi, &amp; -3\omega_0\le\omega\le-\omega_0\\
@@ -63,7 +63,7 @@ H_2(\omega)=\mathscr{F}\Big\{\frac{\sin 2\omega_0 t}{\pi t}\Big\}=\begin{cases}1
 0, &amp; |\omega|&gt;3\omega_0
 \end{cases} \tag*{（4分）}</span> 系统的频率响应 <span class="tex-math">H(\omega)</span> 为 <span class="tex-math tex-display">H(\omega)=\mathscr{F}\{h(t)\}=\mathscr{F}\{h_0(t-1)\}=H_0(\omega)\mathrm{e}^{-\mathrm{j}\omega} \tag*{（1分）}</span> 故幅频响应 <span class="tex-math">|H(\omega)|=H_0(\omega)</span>，相频响应为 <span class="tex-math">\varphi(\omega)=-\omega</span>，它们的图形如下图所示。（每图 1 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-05.svg" alt="图 5" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-05.svg" alt="图 5" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>2.</span></dt>
@@ -114,7 +114,7 @@ H(\omega)&amp;=\frac{1}{2}H_{\mathrm{LP}}(\omega)\Big[1+2\mathrm{e}^{-\mathrm{j}
 &amp;\varphi(\omega)=-\frac{\omega T}{2}
 \end{aligned}\right\}\text{（1分）}</span> 幅频响应 <span class="tex-math">|H(\omega)|</span> 和相频响应 <span class="tex-math">\varphi(\omega)</span> 的图形如下图所示（每图 1 分），它是一个具有线性相位的升余弦低通滤波器。（2分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>2.</span></dt>
@@ -145,7 +145,7 @@ H(\omega)&amp;=\frac{1}{2}H_{\mathrm{LP}}(\omega)\Big[1+2\mathrm{e}^{-\mathrm{j}
 &amp;\text{相频响应为 } \tilde\varphi(\Omega)=-2\Omega
 \end{aligned}\right\}\text{（1分）}</span> 它们的图形如下图所示（每图 1 分）。可见该数字滤波器是线性相位的低通滤波器。（1分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>3.</span></dt>

@@ -6,7 +6,7 @@ title: "2020 年春季学期数学分析 B2 第 8–9 章测试试卷参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b2/2020-spring-test-ch8-9) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2020-spring-test-ch8-9-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch8-9-answers.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch8-9-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-test-ch8-9/2020-spring-test-ch8-9.tex)
+[试题](/math/mathematical-analysis-b2/2020-spring-test-ch8-9) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2020-spring-test-ch8-9-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-test-ch8-9-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-test-ch8-9/2020-spring-test-ch8-9.tex)
 
 </div>
 

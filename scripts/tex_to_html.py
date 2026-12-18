@@ -391,7 +391,7 @@ def stash_math(t: str, st: Stash) -> str:
         r'|\$\$.*?\$\$'
         r'|(?<!\\)\\\[.*?\\\]'
         r'|(?<!\\)\\\(.*?\\\)'
-        r'|(?<!\\)\$(?:\\.|[^$\\])+?\$', re.S)
+        r'|(?<!(?<!\\)\\)\$(?:\\.|[^$\\])+?\$', re.S)
     return pat.sub(lambda m: st.put(m.group(0)), t)
 
 
@@ -733,6 +733,11 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
     if r.returncode != 0:
         raise RuntimeError(f'pandoc failed: {r.stderr[-500:]}')
     stats['pandoc_warnings'] = [ln for ln in r.stderr.splitlines() if 'Skipped' in ln or 'WARNING' in ln][:50]
+    # pandoc silently drops a whole environment it cannot parse (e.g. unbalanced \begin/\end): fail loudly
+    # (a skipped multi-line '\begin{env}\n...' means the whole block was lost, not just one token)
+    dropped = re.findall(r"Skipped '\\begin\{(description|center|tabular|minipage|figure|quote)\}[^'\n]*\n", r.stderr)
+    if dropped:
+        raise RuntimeError(f'pandoc dropped a \\begin{{{dropped[0]}}} block (unparsable input)')
     h = r.stdout
 
     # ---- HTML post-processing
@@ -751,7 +756,7 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
     h = h.replace('<dl>', '<dl class="exam-list">')
     h = fst.restore(h)
     # a figure alone in a paragraph -> block figure
-    h = re.sub(r'<p>\s*(<span class="tikz-fig">.*?</span>)\s*</p>', r'<div class="tikz-fig-block">\1</div>', h, flags=re.S)
+    h = re.sub(r'<p>\s*(<span class="tikz-fig[^"]*"><img [^<>]*/></span>)\s*</p>', r'<div class="tikz-fig-block">\1</div>', h)
     h = fix_block_in_p(h)
 
     # ---- title

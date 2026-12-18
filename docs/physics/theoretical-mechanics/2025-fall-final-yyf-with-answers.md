@@ -6,7 +6,7 @@ title: "2025 年秋季学期理论力学期末试卷（袁业飞班）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/physics/theoretical-mechanics/2025-fall-final-yyf) / [答案](/physics/theoretical-mechanics/2025-fall-final-yyf-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2025-fall-final-yyf-with-answers.pdf) · [⬇️ 下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2025-fall-final-yyf-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2025-fall-final-yyf/2025-fall-final-yyf.tex)
+[试题](/physics/theoretical-mechanics/2025-fall-final-yyf) / [答案](/physics/theoretical-mechanics/2025-fall-final-yyf-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2025-fall-final-yyf-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2025-fall-final-yyf/2025-fall-final-yyf.tex)
 
 </div>
 

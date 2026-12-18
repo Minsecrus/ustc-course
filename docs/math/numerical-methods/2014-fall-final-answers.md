@@ -6,7 +6,7 @@ title: "2014 年秋季学期计算方法（B）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/numerical-methods/2014-fall-final) / **答案** / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/pdf/2014-fall-final-answers.pdf) · [⬇️ 下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
+[试题](/math/numerical-methods/2014-fall-final) / **答案** / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
 
 </div>
 

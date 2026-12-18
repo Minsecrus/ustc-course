@@ -6,7 +6,7 @@ title: "2024 年秋季学期代数学基础期中试卷（第一套）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/math/basic-algebra/2024-fall-midterm-1) / [答案](/math/basic-algebra/2024-fall-midterm-1-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/pdf/2024-fall-midterm-1-with-answers.pdf) · [⬇️ 下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2024-fall-midterm-1-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2024-fall-midterm-1/2024-fall-midterm-1.tex)
+[试题](/math/basic-algebra/2024-fall-midterm-1) / [答案](/math/basic-algebra/2024-fall-midterm-1-answers) / **试题+答案** · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2024-fall-midterm-1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2024-fall-midterm-1/2024-fall-midterm-1.tex)
 
 </div>
 

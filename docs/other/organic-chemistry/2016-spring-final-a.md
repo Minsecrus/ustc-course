@@ -6,7 +6,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/other/organic-chemistry/2016-spring-final-a-answers) / [试题+答案](/other/organic-chemistry/2016-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2016-spring-final-a.pdf) · [⬇️ 下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
+**试题** / [答案](/other/organic-chemistry/2016-spring-final-a-answers) / [试题+答案](/other/organic-chemistry/2016-spring-final-a-with-answers) · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
 
 </div>
 
@@ -61,7 +61,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 <dd>
 <p>下面反应优先形成的产物是（）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad 加热\quad}}\;</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad 加热\quad}}\;</span></p>
 </div>
 <p>(A) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-36.svg" alt="图 36" loading="lazy" /></span> (B) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-37.svg" alt="图 37" loading="lazy" /></span> (C) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-38.svg" alt="图 38" loading="lazy" /></span></p>
 <p>(D) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-39.svg" alt="图 39" loading="lazy" /></span></p>
@@ -141,28 +141,28 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 <dd>
 <p>用苯肼、苯和不超过三个碳的有机化合物以及其它化合物为原料，利用 Fisher 合成法制备如下化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-62.svg" alt="图 62" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-62.svg" alt="图 62" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
 <p>用四氢吡咯和苯甲酸以及不超过三个碳的有机化合物以及其它原料合成下列化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-63.svg" alt="图 63" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-63.svg" alt="图 63" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
 <p>用乙酰乙酸乙酯、异丙基苯和其它不超过三个碳的有机化合物以及其它原料合成如下化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-64.svg" alt="图 64" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-64.svg" alt="图 64" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
 <p>用不大于 6 个碳原子的有机原料及必要的有机、无机试剂合成下列化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-65.svg" alt="图 65" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-fig-65.svg" alt="图 65" loading="lazy" /></span></div>
 </div>
 </dd>
 </dl>

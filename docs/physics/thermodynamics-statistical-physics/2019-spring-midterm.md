@@ -6,7 +6,7 @@ title: "2019 年春季学期热力学与统计物理（A）期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermodynamics-statistical-physics/2019-spring-midterm-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2019-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2019-spring-midterm.pdf) · [⬇️ 下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2019-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2019-spring-midterm/2019-spring-midterm.tex)
+**试题** / [答案](/physics/thermodynamics-statistical-physics/2019-spring-midterm-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2019-spring-midterm-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2019-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2019-spring-midterm/2019-spring-midterm.tex)
 
 </div>
 

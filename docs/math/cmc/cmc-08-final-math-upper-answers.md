@@ -6,7 +6,7 @@ title: "第 8 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-08-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-08-final-math-upper-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-08-final-math-upper-answers.pdf) · [⬇️ 下载 PDF（119 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-math-upper-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-math-upper/cmc-08-final-math-upper.tex)
+[试题](/math/cmc/cmc-08-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-08-final-math-upper-with-answers) · [下载 PDF（119 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-math-upper-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-math-upper/cmc-08-final-math-upper.tex)
 
 </div>
 

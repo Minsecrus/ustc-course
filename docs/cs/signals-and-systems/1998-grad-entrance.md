@@ -6,7 +6,7 @@ title: "1998 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/1998-grad-entrance.pdf) · [⬇️ 下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1998-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1998-grad-entrance/1998-grad-entrance.tex)
+[下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1998-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1998-grad-entrance/1998-grad-entrance.tex)
 
 </div>
 
@@ -65,7 +65,7 @@ title: "1998 年硕士研究生入学考试信号与系统试卷"
 <dd>
 <p>如下图所示的连续时间 LTI 系统，试求或写、画出该系统的：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1998-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1998-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1998-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1998-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 <dl class="exam-list">
 <dt><span>1、</span></dt>

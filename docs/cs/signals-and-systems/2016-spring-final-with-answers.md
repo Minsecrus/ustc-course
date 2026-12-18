@@ -6,7 +6,7 @@ title: "2016 年春季学期信号与系统期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2016-spring-final) / [答案](/cs/signals-and-systems/2016-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2016-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（118 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
+[试题](/cs/signals-and-systems/2016-spring-final) / [答案](/cs/signals-and-systems/2016-spring-final-answers) / **试题+答案** · [下载 PDF（118 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -106,7 +106,7 @@ F\{[x(t)*y(t)]@[x(t)*y(t)]\}&amp;=F\{[x(t)*y(t)]\}\bullet F\{[x(t)*y(t)]\}^{*}\\
 <p><strong>【解答】</strong> (1) <span class="tex-math tex-display">H(z)=\frac{1+3z^{-1}}{1+0.75z^{-1}+0.125z^{-2}}=\frac{1+3z^{-1}}{(1+0.5z^{-1})(1+0.25z^{-1})}
 \tag*{（2 分）}</span> <span class="tex-math">|z|&gt;0.5</span>（1 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> （2 分）
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> （2 分）</p>
 </div>
 <p>(2) 对方程的两边分别取单边 Z 变换，并用单边 Z 变换的时移性质（见 (7.2.27) 和 (7.2.28) 式），则有 <span class="tex-math tex-display">Y_u(z)+\frac{3}{4}\big(Y_u(z)z^{-1}+y[-1]\big)+\frac{1}{8}\big(Y_u(z)z^{-2}+y[-1]z^{-1}+y[-2]\big)=X_u(z)+3X_u(z)z^{-1}
 \tag*{（2 分）}</span> 整理后得到 <span class="tex-math tex-display">Y_u(z)=\frac{1+3z^{-1}}{1+\frac{3}{4}z^{-1}+\frac{1}{8}z^{-2}}X_u(z)-\frac{\frac{3}{4}y[-1]+\frac{1}{8}y[-2]+\frac{1}{8}y[-1]z^{-1}}{1+\frac{3}{4}z^{-1}+\frac{1}{8}z^{-2}}
@@ -118,7 +118,7 @@ F\{[x(t)*y(t)]@[x(t)*y(t)]\}&amp;=F\{[x(t)*y(t)]\}\bullet F\{[x(t)*y(t)]\}^{*}\\
 \tag*{（1 分）}</span> 和 <span class="tex-math tex-display">Y_{uzi}(s)=\frac{3}{1+\frac{1}{4}z^{-1}}-\frac{3}{1+\frac{1}{2}z^{-1}}
 \tag*{（1 分）}</span> 分别求单边拉氏反变换，得到零状态响应 <span class="tex-math">y_{zs}[n]</span> 和零输入响应 <span class="tex-math">y_{zi}[n]</span> 如下： <span class="tex-math tex-display">y_{zs}[n]=\frac{7}{3}\Big(\frac{1}{2}\Big)^n u[n]-5\Big(-\frac{1}{2}\Big)^n u[n]+\frac{11}{3}\Big(-\frac{1}{4}\Big)^n u[n]
 \tag*{（1 分）}</span> 和 <span class="tex-math tex-display">y_{zi}[n]=3\Big(-\frac{1}{4}\Big)^n-3\Big(-\frac{1}{2}\Big)^n,\quad n\ge0
-\tag*{（1 分）}</span></p></div>
+\tag*{（1 分）}</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
@@ -182,13 +182,13 @@ H_1(s)&amp;=\frac{1/3}{s+2} \qquad\text{(3)\qquad（3 分）}
 \tag*{（1 分）}</span> (2) <span class="tex-math tex-display">y[n]-0.25y[n-2]=3/4\,x[n-2]
 \tag*{（2 分）}</span> (3) 有多种组合可能，只要合理，都对</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> （2 分）
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> （2 分）</p>
 </div>
 <div class="center">
 <p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> 分</p>
 </div>
 <p>(4) <span class="tex-math tex-display">h[n]=-3\delta[n]+1.5\Big(\frac{1}{2}\Big)^n u[n]+1.5\Big(-\frac{1}{2}\Big)^n u[n]
-\tag*{（3 分）}</span></p></div>
+\tag*{（3 分）}</span></p>
 </dd>
 <dt><span>五、</span></dt>
 <dd>
@@ -215,14 +215,14 @@ H_1(s)&amp;=\frac{1/3}{s+2} \qquad\text{(3)\qquad（3 分）}
 <p><strong>【解答】</strong> (1) <span class="tex-math tex-display">F\{\delta(t+k\pi)\}=e^{jk\pi\omega}</span> <span class="tex-math tex-display">f(t)=\sum_{k=-\infty}^{\infty}\delta(t-k\pi)
 \tag*{（2 分）}</span> <span class="tex-math">f(t)</span> 就是 <span class="tex-math">T_s=\pi</span> 的冲激串，也就是 <span class="tex-math">\omega_s=2</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> （1 分）
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> （1 分）</p>
 </div>
 <p><span class="tex-math tex-display">F(\omega)=\omega_s\sum_{k=-\infty}^{\infty}\delta(\omega-k\omega_s)
-\tag*{（1 分）}</span></p></div>
+\tag*{（1 分）}</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> （1 分）
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-final-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> （1 分）</p>
 </div>
-<p>注：只要全部画图正确也给分，但是要标记出 <span class="tex-math">T_s=\pi</span>，<span class="tex-math">\omega_s=2</span></p></div>
+<p>注：只要全部画图正确也给分，但是要标记出 <span class="tex-math">T_s=\pi</span>，<span class="tex-math">\omega_s=2</span></p>
 <p>(2) <span class="tex-math">\omega_M\le1</span>，只写小于也对（2 分）</p>
 <p>(3)</p>
 <div class="center">

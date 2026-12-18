@@ -6,7 +6,7 @@ title: "2019 年秋季学期概率论与数理统计（A）期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/probability-and-statistics/2019-fall-final-a-answers) / [试题+答案](/math/probability-and-statistics/2019-fall-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/pdf/2019-fall-final-a.pdf) · [⬇️ 下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-a/2019-fall-final-a.tex)
+**试题** / [答案](/math/probability-and-statistics/2019-fall-final-a-answers) / [试题+答案](/math/probability-and-statistics/2019-fall-final-a-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-a/2019-fall-final-a.tex)
 
 </div>
 

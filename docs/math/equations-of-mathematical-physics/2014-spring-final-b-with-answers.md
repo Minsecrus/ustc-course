@@ -6,7 +6,7 @@ title: "2014 年春季学期数学物理方程（B）期末试卷（回忆版）
 
 <div class="exam-links">
 
-阅读：[试题](/math/equations-of-mathematical-physics/2014-spring-final-b) / [答案](/math/equations-of-mathematical-physics/2014-spring-final-b-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2014-spring-final-b-with-answers.pdf) · [⬇️ 下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2014-spring-final-b-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2014-spring-final-b/2014-spring-final-b.tex)
+[试题](/math/equations-of-mathematical-physics/2014-spring-final-b) / [答案](/math/equations-of-mathematical-physics/2014-spring-final-b-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2014-spring-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2014-spring-final-b/2014-spring-final-b.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "第 4 届全国大学生数学竞赛初赛（数学类）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-04-prelim-math-answers) / [试题+答案](/math/cmc/cmc-04-prelim-math-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-04-prelim-math.pdf) · [⬇️ 下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-prelim-math.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-prelim-math/cmc-04-prelim-math.tex)
+**试题** / [答案](/math/cmc/cmc-04-prelim-math-answers) / [试题+答案](/math/cmc/cmc-04-prelim-math-with-answers) · [下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-prelim-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-prelim-math/cmc-04-prelim-math.tex)
 
 </div>
 

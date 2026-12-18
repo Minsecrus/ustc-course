@@ -6,7 +6,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/other/organic-chemistry/2017-spring-final-a-answers) / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2017-spring-final-a.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
+**试题** / [答案](/other/organic-chemistry/2017-spring-final-a-answers) / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 
@@ -99,11 +99,11 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 <dt><span>4.</span></dt>
 <dd>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-60.svg" alt="图 60" loading="lazy" /></span> <span class="tex-math">+</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-61.svg" alt="图 61" loading="lazy" /></span> <span class="tex-math">+</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-62.svg" alt="图 62" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{H$^+$}}</span>  <span class="tex-math">\xrightarrow[\text{2. heat}]{\text{1. CH$_3$I}}</span> </p>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{CH$_3$I（足量）}}</span> <span class="tex-math">\xrightarrow[\text{2) $\Delta$}]{\text{1) Ag$_2$O/H$_2$O}}</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{CH$_3$I（足量）}}</span> <span class="tex-math">\xrightarrow[\text{2) $\Delta$}]{\text{1) Ag$_2$O/H$_2$O}}</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -131,7 +131,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 </dd>
 <dt><span>12.</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{Na - Hg / EtOH}}</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{Na - Hg / EtOH}}</span></p>
 </dd>
 </dl>
 </div>
@@ -144,7 +144,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 <dd>
 <p>从三个碳或三个碳以下的有机物起始合成</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-69.svg" alt="图 69" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-69.svg" alt="图 69" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>2.</span></dt>
@@ -159,7 +159,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）"
 <dd>
 <p>用 Skraup 合成法从苯和其它必要试剂合成如下喹啉衍生物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-70.svg" alt="图 70" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-fig-70.svg" alt="图 70" loading="lazy" /></span></div>
 </div>
 </dd>
 </dl>

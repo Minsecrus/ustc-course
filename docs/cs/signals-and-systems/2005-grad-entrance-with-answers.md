@@ -6,7 +6,7 @@ title: "2005 年硕士研究生入学考试信号与系统试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2005-grad-entrance) / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance-with-answers.pdf) · [⬇️ 下载 PDF（179 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2005-grad-entrance) / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / **试题+答案** · [下载 PDF（179 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
 
 </div>
 

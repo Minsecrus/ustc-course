@@ -6,7 +6,7 @@ title: "2024 年春季学期代数结构期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/pdf/2024-spring-final.pdf) · [⬇️ 下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2024-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2024-spring-final/2024-spring-final.tex)
+[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2024-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 

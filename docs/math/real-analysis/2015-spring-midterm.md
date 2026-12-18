@@ -6,7 +6,7 @@ title: "2015 年春季学期实分析期中试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/pdf/2015-spring-midterm.pdf) · [⬇️ 下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2015-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2015-spring-midterm/2015-spring-midterm.tex)
+[下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2015-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2015-spring-midterm/2015-spring-midterm.tex)
 
 </div>
 

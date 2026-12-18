@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛决赛（非数学类）试卷参考
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-03-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-03-final-nonmath-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-03-final-nonmath-answers.pdf) · [⬇️ 下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-nonmath-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-nonmath/cmc-03-final-nonmath.tex)
+[试题](/math/cmc/cmc-03-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-03-final-nonmath-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-nonmath/cmc-03-final-nonmath.tex)
 
 </div>
 

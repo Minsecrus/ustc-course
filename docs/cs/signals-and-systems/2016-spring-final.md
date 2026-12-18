@@ -6,7 +6,7 @@ title: "2016 年春季学期信号与系统期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/2016-spring-final-answers) / [试题+答案](/cs/signals-and-systems/2016-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2016-spring-final.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
+**试题** / [答案](/cs/signals-and-systems/2016-spring-final-answers) / [试题+答案](/cs/signals-and-systems/2016-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 

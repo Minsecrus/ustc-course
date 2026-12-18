@@ -6,7 +6,7 @@ title: "2022 年秋季学期光学（A）期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/optics/2022-fall-final-a) / **答案** / [试题+答案](/physics/optics/2022-fall-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/pdf/2022-fall-final-a-answers.pdf) · [⬇️ 下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2022-fall-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2022-fall-final-a/2022-fall-final-a.tex)
+[试题](/physics/optics/2022-fall-final-a) / **答案** / [试题+答案](/physics/optics/2022-fall-final-a-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2022-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2022-fall-final-a/2022-fall-final-a.tex)
 
 </div>
 

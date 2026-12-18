@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期末试卷（杨焕雄班）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / [试题+答案](/physics/quantum-mechanics/2024-fall-final-yhx-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx.pdf) · [⬇️ 下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
+**试题** / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / [试题+答案](/physics/quantum-mechanics/2024-fall-final-yhx-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "电子电路期末试卷（回忆版，年份不详）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/undated-final-elec-recall.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-elec-recall.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-elec-recall/undated-final-elec-recall.tex)
+[下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-elec-recall.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-elec-recall/undated-final-elec-recall.tex)
 
 </div>
 
@@ -98,7 +98,7 @@ title: "电子电路期末试卷（回忆版，年份不详）"
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 <p>图 3：3-(1) 电路</p>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 <p>图 4：3-(2) 电路及输入信号波形</p>
 </div>
 </dd>
@@ -120,7 +120,7 @@ title: "电子电路期末试卷（回忆版，年份不详）"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-elec-recall-fig-07.svg" alt="图 7" loading="lazy" /></span></p>
 <p>图 5：BJT 放大电路</p>
 </div>
 </dd>

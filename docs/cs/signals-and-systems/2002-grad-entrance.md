@@ -6,7 +6,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2002-grad-entrance.pdf) · [⬇️ 下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2002-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2002-grad-entrance/2002-grad-entrance.tex)
+[下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2002-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2002-grad-entrance/2002-grad-entrance.tex)
 
 </div>
 
@@ -31,11 +31,11 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 </dl>
 <p>（16 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2002-grad-entrance-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2002-grad-entrance-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
 <span class="tex-math">h_1(t)=\delta(t-1)</span><br />
-图（1）
+图（1）</p>
 </div>
-</div></dd>
+</dd>
 <dt><span>二、</span></dt>
 <dd>
 <p>设 <span class="tex-math">f(t)</span> 为升余弦脉冲信号，即： <span class="tex-math tex-display">f(t)=\begin{cases}
@@ -97,5 +97,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>用经典法或 z 变换法求解下面差分方程。（18 分） <span class="tex-math tex-display">y(n)-\frac{3}{4}y(n-1)+\frac{1}{8}y(n-2)=2\sin\frac{n\pi}{2}</span> <span class="tex-math tex-display">y(-1)=2,\qquad y(-2)=4</span></p></dd></dl>
+<p>用经典法或 z 变换法求解下面差分方程。（18 分） <span class="tex-math tex-display">y(n)-\frac{3}{4}y(n-1)+\frac{1}{8}y(n-2)=2\sin\frac{n\pi}{2}</span> <span class="tex-math tex-display">y(-1)=2,\qquad y(-2)=4</span></p>
+</dd>
+</dl>
 </div>

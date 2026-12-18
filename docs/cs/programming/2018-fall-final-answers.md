@@ -6,7 +6,7 @@ title: "2018 年秋季学期计算机程序设计期末试卷（A 卷）参考�
 
 <div class="exam-links">
 
-阅读：[试题](/cs/programming/2018-fall-final) / **答案** / [试题+答案](/cs/programming/2018-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/programming/pdf/2018-fall-final-answers.pdf) · [⬇️ 下载 PDF（24 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/programming/pdf/2018-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/programming/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/cs/programming/2018-fall-final) / **答案** / [试题+答案](/cs/programming/2018-fall-final-with-answers) · [下载 PDF（24 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/programming/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/programming/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 

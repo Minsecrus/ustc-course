@@ -6,7 +6,7 @@ title: "2021 年秋季学期模拟与数字电路期中试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/digital-circuits/2021-fall-midterm-mds) / **答案** / [试题+答案](/cs/digital-circuits/2021-fall-midterm-mds-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/pdf/2021-fall-midterm-mds-answers.pdf) · [⬇️ 下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2021-fall-midterm-mds-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2021-fall-midterm-mds/2021-fall-midterm-mds.tex)
+[试题](/cs/digital-circuits/2021-fall-midterm-mds) / **答案** / [试题+答案](/cs/digital-circuits/2021-fall-midterm-mds-with-answers) · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2021-fall-midterm-mds-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2021-fall-midterm-mds/2021-fall-midterm-mds.tex)
 
 </div>
 

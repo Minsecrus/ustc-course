@@ -6,7 +6,7 @@ title: "2017 年春季学期计算方法（B）期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/math/numerical-methods/2017-spring-final-a) / [答案](/math/numerical-methods/2017-spring-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/pdf/2017-spring-final-a-with-answers.pdf) · [⬇️ 下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2017-spring-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2017-spring-final-a/2017-spring-final-a.tex)
+[试题](/math/numerical-methods/2017-spring-final-a) / [答案](/math/numerical-methods/2017-spring-final-a-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2017-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 

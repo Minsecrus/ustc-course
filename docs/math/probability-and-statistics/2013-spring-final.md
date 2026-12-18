@@ -6,7 +6,7 @@ title: "2013 年春季学期概率论与数理统计期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/probability-and-statistics/2013-spring-final-answers) / [试题+答案](/math/probability-and-statistics/2013-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/pdf/2013-spring-final.pdf) · [⬇️ 下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-spring-final/2013-spring-final.tex)
+**试题** / [答案](/math/probability-and-statistics/2013-spring-final-answers) / [试题+答案](/math/probability-and-statistics/2013-spring-final-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-spring-final/2013-spring-final.tex)
 
 </div>
 

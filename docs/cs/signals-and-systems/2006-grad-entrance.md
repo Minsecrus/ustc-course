@@ -6,7 +6,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/2006-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2006-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance.pdf) · [⬇️ 下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
+**试题** / [答案](/cs/signals-and-systems/2006-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2006-grad-entrance-with-answers) · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
 
 </div>
 
@@ -86,7 +86,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷"
 <dd>
 <p>某因果数字滤波器的零、极点如图 5(a)所示，并已知其 <span class="tex-math">\tilde{H}(\pi)=-1</span>。试求：（共 15 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
@@ -117,7 +117,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>

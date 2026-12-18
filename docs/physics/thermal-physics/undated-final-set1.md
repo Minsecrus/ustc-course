@@ -6,7 +6,7 @@ title: "热学期末试卷（第一套）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermal-physics/undated-final-set1-answers) / [试题+答案](/physics/thermal-physics/undated-final-set1-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/undated-final-set1.pdf) · [⬇️ 下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
+**试题** / [答案](/physics/thermal-physics/undated-final-set1-answers) / [试题+答案](/physics/thermal-physics/undated-final-set1-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
 
 </div>
 

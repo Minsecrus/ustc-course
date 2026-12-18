@@ -6,7 +6,7 @@ title: "2020 年秋季学期微分几何期中试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/differential-geometry/2020-fall-midterm) / **答案** / [试题+答案](/math/differential-geometry/2020-fall-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/pdf/2020-fall-midterm-answers.pdf) · [⬇️ 下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2020-fall-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2020-fall-midterm/2020-fall-midterm.tex)
+[试题](/math/differential-geometry/2020-fall-midterm) / **答案** / [试题+答案](/math/differential-geometry/2020-fall-midterm-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2020-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2020-fall-midterm/2020-fall-midterm.tex)
 
 </div>
 

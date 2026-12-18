@@ -6,7 +6,7 @@ title: "第 7 届全国大学生数学竞赛决赛（数学类低年级组）试
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-07-final-math-lower-answers) / [试题+答案](/math/cmc/cmc-07-final-math-lower-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-07-final-math-lower.pdf) · [⬇️ 下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-math-lower.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-math-lower/cmc-07-final-math-lower.tex)
+**试题** / [答案](/math/cmc/cmc-07-final-math-lower-answers) / [试题+答案](/math/cmc/cmc-07-final-math-lower-with-answers) · [下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-math-lower.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-math-lower/cmc-07-final-math-lower.tex)
 
 </div>
 

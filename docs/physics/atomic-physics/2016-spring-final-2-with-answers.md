@@ -6,7 +6,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）及参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/physics/atomic-physics/2016-spring-final-2) / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2016-spring-final-2-with-answers.pdf) · [⬇️ 下载 PDF（132 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex)
+[试题](/physics/atomic-physics/2016-spring-final-2) / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / **试题+答案** · [下载 PDF（132 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex)
 
 </div>
 

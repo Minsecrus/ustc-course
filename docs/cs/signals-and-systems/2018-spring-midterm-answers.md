@@ -6,7 +6,7 @@ title: "2018 年春季学期信号与系统期中试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2018-spring-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/2018-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2018-spring-midterm-answers.pdf) · [⬇️ 下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2018-spring-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/2018-spring-midterm-with-answers) · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -91,19 +91,19 @@ y_{zi}[3]=\frac{1}{16}</span></p>
 <dd>
 <p>解：该系统的 <span class="tex-math">h(t)</span> 的波形如图 2.1 所示。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-midterm-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> 图 2.1
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-midterm-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> 图 2.1</p>
 </div>
 <p>可以判定该系统是因果的，稳定的。 （4 分）</p>
-<p>用时域图解卷积的方法：<span class="tex-math">y(t)=x(t)*h(t)=\displaystyle\int_{-\infty}^{\infty}x(\tau)h(t-\tau)\mathrm{d}\tau</span></p></div>
+<p>用时域图解卷积的方法：<span class="tex-math">y(t)=x(t)*h(t)=\displaystyle\int_{-\infty}^{\infty}x(\tau)h(t-\tau)\mathrm{d}\tau</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-midterm-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> 图 2.2
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-midterm-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> 图 2.2</p>
 </div>
 <p>图 2.2 中画出了 <span class="tex-math">x(\tau)</span> 和 <span class="tex-math">h(t-\tau)</span> 的函数图形和卷积示意图。<span class="tex-math">y(t)</span> 就是被积函数 <span class="tex-math">x(\tau)h(t-\tau)</span> 曲线下的面积。根据 <span class="tex-math">h(t-\tau)</span> 与 <span class="tex-math">x(\tau)</span> 图形关系，可以发现：对于任意的 <span class="tex-math">t</span>，上述卷积积分的值均为 2。因此，求得系统在 <span class="tex-math">x(t)</span> 输入时的输出是常数信号，即 <span class="tex-math tex-display">y(t)=2</span> （8 分）</p>
 <p>补充（另一种解法）： <span class="tex-math tex-display">\begin{aligned}
 &amp;x(t)*h''(t)=0\Rightarrow x(t)*h'(t)\equiv \mathrm{const}\\
 &amp;x(t)*h'(t)|_{t=0}=0\Rightarrow x(t)*h'(t)\equiv 0 \Rightarrow x(t)*h(t)\equiv \mathrm{const}\\
 &amp;x(t)*h(t)|_{t=0}=2\Rightarrow y(t)\equiv 2
-\end{aligned}</span></p></div>
+\end{aligned}</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>

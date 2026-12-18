@@ -6,7 +6,7 @@ title: "信号与系统期末试卷（年份不详，部分题目）及参考解
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/undated-final) / [答案](/cs/signals-and-systems/undated-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/undated-final-with-answers.pdf) · [⬇️ 下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-final/undated-final.tex)
+[试题](/cs/signals-and-systems/undated-final) / [答案](/cs/signals-and-systems/undated-final-answers) / **试题+答案** · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-final/undated-final.tex)
 
 </div>
 
@@ -75,7 +75,7 @@ X''(j\omega)&amp;=\delta(\omega+1)-2\delta(\omega)+\delta(\omega-1)\xrightarrow{
 <p>概画该系统的幅频响应特性曲线和相频响应特性曲线；（6 分）</p>
 <p><strong>【解答】</strong> 系统的两对零极点 <span class="tex-math">\{z_1=-4,\ p_1=-\frac14\}</span>，<span class="tex-math">\{z_2=2,\ p_2=\frac12\}</span> 都是关于原点（单位圆）成反比例对称，所以系统是一个全通系统，<span class="tex-math">|H(\mathrm e^{j\Omega})|=1</span>。利用几何求值法，<span class="tex-math">\Omega=0</span> 时 <span class="tex-math">\varphi(\Omega)=\pi</span>，<span class="tex-math">\Omega=\pi</span> 时 <span class="tex-math">\varphi(\Omega)=-\pi</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-final-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-final-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>3.</span></dt>

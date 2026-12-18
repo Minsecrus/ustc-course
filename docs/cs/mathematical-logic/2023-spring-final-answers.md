@@ -6,7 +6,7 @@ title: "2023 年春季学期数理逻辑期末试卷（回忆版）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/mathematical-logic/2023-spring-final) / **答案** / [试题+答案](/cs/mathematical-logic/2023-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/pdf/2023-spring-final-answers.pdf) · [⬇️ 下载 PDF（25 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2023-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/latex/2023-spring-final/2023-spring-final.tex)
+[试题](/cs/mathematical-logic/2023-spring-final) / **答案** / [试题+答案](/cs/mathematical-logic/2023-spring-final-with-answers) · [下载 PDF（25 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2023-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 

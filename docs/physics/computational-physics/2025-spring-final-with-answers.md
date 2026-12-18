@@ -6,7 +6,7 @@ title: "2025 年春季学期计算物理（B）期末试卷（张志勇班）及
 
 <div class="exam-links">
 
-阅读：[试题](/physics/computational-physics/2025-spring-final) / [答案](/physics/computational-physics/2025-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2025-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（154 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-spring-final/2025-spring-final.tex)
+[试题](/physics/computational-physics/2025-spring-final) / [答案](/physics/computational-physics/2025-spring-final-answers) / **试题+答案** · [下载 PDF（154 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 

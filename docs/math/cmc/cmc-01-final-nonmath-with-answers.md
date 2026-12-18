@@ -6,7 +6,7 @@ title: "第 1 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-01-final-nonmath) / [答案](/math/cmc/cmc-01-final-nonmath-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-01-final-nonmath-with-answers.pdf) · [⬇️ 下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-nonmath-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-nonmath/cmc-01-final-nonmath.tex)
+[试题](/math/cmc/cmc-01-final-nonmath) / [答案](/math/cmc/cmc-01-final-nonmath-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-nonmath/cmc-01-final-nonmath.tex)
 
 </div>
 

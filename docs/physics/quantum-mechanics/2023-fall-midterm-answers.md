@@ -6,7 +6,7 @@ title: "2023 年秋季学期量子力学（A）期中试卷（杨焕雄班）参
 
 <div class="exam-links">
 
-阅读：[试题](/physics/quantum-mechanics/2023-fall-midterm) / **答案** / [试题+答案](/physics/quantum-mechanics/2023-fall-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2023-fall-midterm-answers.pdf) · [⬇️ 下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2023-fall-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[试题](/physics/quantum-mechanics/2023-fall-midterm) / **答案** / [试题+答案](/physics/quantum-mechanics/2023-fall-midterm-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2014 年新生入学考试（数学）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/entrance/math-entrance/2014-entrance-answers) / [试题+答案](/entrance/math-entrance/2014-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/pdf/2014-entrance.pdf) · [⬇️ 下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
+**试题** / [答案](/entrance/math-entrance/2014-entrance-answers) / [试题+答案](/entrance/math-entrance/2014-entrance-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
 
 </div>
 

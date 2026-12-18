@@ -6,7 +6,7 @@ title: "2025 年春季学期电动力学期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/electrodynamics/2025-spring-final) / [答案](/physics/electrodynamics/2025-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/pdf/2025-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（143 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2025-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2025-spring-final/2025-spring-final.tex)
+[试题](/physics/electrodynamics/2025-spring-final) / [答案](/physics/electrodynamics/2025-spring-final-answers) / **试题+答案** · [下载 PDF（143 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2025-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 

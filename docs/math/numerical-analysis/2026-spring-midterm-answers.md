@@ -6,7 +6,7 @@ title: "2026 年春季学期数值分析期中试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/numerical-analysis/2026-spring-midterm) / **答案** / [试题+答案](/math/numerical-analysis/2026-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-analysis/pdf/2026-spring-midterm-answers.pdf) · [⬇️ 下载 PDF（28 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-analysis/pdf/2026-spring-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-analysis/latex/2026-spring-midterm/2026-spring-midterm.tex)
+[试题](/math/numerical-analysis/2026-spring-midterm) / **答案** / [试题+答案](/math/numerical-analysis/2026-spring-midterm-with-answers) · [下载 PDF（28 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-analysis/pdf/2026-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-analysis/latex/2026-spring-midterm/2026-spring-midterm.tex)
 
 </div>
 

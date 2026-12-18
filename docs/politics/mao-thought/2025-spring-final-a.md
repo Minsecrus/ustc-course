@@ -6,7 +6,7 @@ title: "2025 年春季学期毛泽东思想和中国特色社会主义理论体�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/mao-thought/pdf/2025-spring-final-a.pdf) · [⬇️ 下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/mao-thought/pdf/2025-spring-final-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/mao-thought/latex/2025-spring-final-a/2025-spring-final-a.tex)
+[下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/mao-thought/pdf/2025-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/mao-thought/latex/2025-spring-final-a/2025-spring-final-a.tex)
 
 </div>
 

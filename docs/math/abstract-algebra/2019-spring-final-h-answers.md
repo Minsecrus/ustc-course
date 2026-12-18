@@ -6,7 +6,7 @@ title: "2019 年春季学期近世代数（H）期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/abstract-algebra/2019-spring-final-h) / **答案** / [试题+答案](/math/abstract-algebra/2019-spring-final-h-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/pdf/2019-spring-final-h-answers.pdf) · [⬇️ 下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/abstract-algebra/pdf/2019-spring-final-h-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/latex/2019-spring-final-h/2019-spring-final-h.tex)
+[试题](/math/abstract-algebra/2019-spring-final-h) / **答案** / [试题+答案](/math/abstract-algebra/2019-spring-final-h-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/abstract-algebra/pdf/2019-spring-final-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/latex/2019-spring-final-h/2019-spring-final-h.tex)
 
 </div>
 

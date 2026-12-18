@@ -6,7 +6,7 @@ title: "2025 年秋季学期计算物理（B）期末试卷（魏逸丰班）（
 
 <div class="exam-links">
 
-阅读：[试题](/physics/computational-physics/2025-fall-final-wyf) / [答案](/physics/computational-physics/2025-fall-final-wyf-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2025-fall-final-wyf-with-answers.pdf) · [⬇️ 下载 PDF（133 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-fall-final-wyf-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-fall-final-wyf/2025-fall-final-wyf.tex)
+[试题](/physics/computational-physics/2025-fall-final-wyf) / [答案](/physics/computational-physics/2025-fall-final-wyf-answers) / **试题+答案** · [下载 PDF（133 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2025-fall-final-wyf-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2025-fall-final-wyf/2025-fall-final-wyf.tex)
 
 </div>
 

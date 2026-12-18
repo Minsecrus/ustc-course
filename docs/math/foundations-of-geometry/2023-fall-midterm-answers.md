@@ -6,7 +6,7 @@ title: "2023 年秋季学期几何学基础期中试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/foundations-of-geometry/2023-fall-midterm) / **答案** / [试题+答案](/math/foundations-of-geometry/2023-fall-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/pdf/2023-fall-midterm-answers.pdf) · [⬇️ 下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2023-fall-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[试题](/math/foundations-of-geometry/2023-fall-midterm) / **答案** / [试题+答案](/math/foundations-of-geometry/2023-fall-midterm-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 

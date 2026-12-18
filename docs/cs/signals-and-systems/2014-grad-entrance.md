@@ -6,7 +6,7 @@ title: "2014 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2014-grad-entrance.pdf) · [⬇️ 下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2014-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2014-grad-entrance/2014-grad-entrance.tex)
+[下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2014-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2014-grad-entrance/2014-grad-entrance.tex)
 
 </div>
 
@@ -110,7 +110,7 @@ title: "2014 年硕士研究生入学考试信号与系统试卷"
 <p>对于如图 5(a) 所示的正交多路复用系统和图 5(b) 所示的解复用系统，两路输入信号 <span class="tex-math">x_1(t)</span>、<span class="tex-math">x_2(t)</span> 都是带限于 <span class="tex-math">\omega_M</span> 的信号，即当 <span class="tex-math">|\omega|&gt;\omega_M</span>，<span class="tex-math">X_1(\omega)=X_2(\omega)=0</span>，其中 <span class="tex-math">X_1(\omega)</span>、<span class="tex-math">X_2(\omega)</span> 分别是 <span class="tex-math">x_1(t)</span>、<span class="tex-math">x_2(t)</span> 的傅里叶频谱。设载波频率 <span class="tex-math">\omega_c</span> 远大于 <span class="tex-math">\omega_M</span>。试证明：</p>
 <p><span class="tex-math">y_1(t)=x_1(t)</span>，<span class="tex-math">y_2(t)=x_2(t)</span>。（15 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2014-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>

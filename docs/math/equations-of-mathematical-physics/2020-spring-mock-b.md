@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程（B）模拟试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b.pdf) · [⬇️ 下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
+**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
 
 </div>
 

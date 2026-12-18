@@ -6,7 +6,7 @@ title: "2008 年春季学期原子物理测验试卷（选择题）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2008-spring-quiz.pdf) · [⬇️ 下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2008-spring-quiz.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2008-spring-quiz/2008-spring-quiz.tex)
+[下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2008-spring-quiz.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2008-spring-quiz/2008-spring-quiz.tex)
 
 </div>
 

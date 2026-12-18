@@ -6,7 +6,7 @@ title: "2026 年秋季学期理论力学第二次期中试卷（杨睿智班）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2026-fall-midterm2.pdf) · [⬇️ 下载 PDF（38 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2026-fall-midterm2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2026-fall-midterm2/2026-fall-midterm2.tex)
+[下载 PDF（38 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2026-fall-midterm2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2026-fall-midterm2/2026-fall-midterm2.tex)
 
 </div>
 

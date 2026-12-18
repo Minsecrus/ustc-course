@@ -6,7 +6,7 @@ title: "2021 年秋季学期电子技术基础期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/analog-electronics/2021-fall-final-answers) / [试题+答案](/cs/analog-electronics/2021-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/2021-fall-final.pdf) · [⬇️ 下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2021-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2021-fall-final/2021-fall-final.tex)
+**试题** / [答案](/cs/analog-electronics/2021-fall-final-answers) / [试题+答案](/cs/analog-electronics/2021-fall-final-with-answers) · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2021-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 
@@ -45,27 +45,28 @@ title: "2021 年秋季学期电子技术基础期末试卷"
 <p><strong>（10 分）</strong>电路如下图(a)所示。设所有电容对交流均视为短路，<span class="tex-math">V_{\mathrm{BEQ}}=0.7\,\mathrm V</span>，<span class="tex-math">\beta=50</span>。（1）估算该电路的静态工作点 <span class="tex-math">Q</span>；（2）若 <span class="tex-math">u_{\mathrm o}</span> 出现如下图（b）所示的失真现象，请问是截止失真还是饱和失真？为消除此失真，应该调整电路中哪个元件，如何调整？</p>
 <div class="center">
 <div class="minipage">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-05.svg" alt="图 5" loading="lazy" /></span><br />
-(a)
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-05.svg" alt="图 5" loading="lazy" /></span><br />
+(a)</p>
 </div>
 <div class="minipage">
 <p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-06.svg" alt="图 6" loading="lazy" /></span><br />
 (b)</p>
 </div>
 </div>
-</div></dd>
+</dd>
 <dt><span>6、</span></dt>
 <dd>
 <p><strong>（12 分）</strong>下图所示场效应管工作于放大状态，<span class="tex-math">r_{\mathrm{ds}}</span> 为无穷大，电容对交流视为短路。互导为 <span class="tex-math">g_{\mathrm m}=1\,\mathrm{mS}</span>。（1）画出电路的小信号等效电路；（2）求小信号电压增益 <span class="tex-math">A_v</span> 和源电压增益 <span class="tex-math">A_{vs}</span>；（3）求输入电阻 <span class="tex-math">R_{\mathrm i}</span> 和输出电阻 <span class="tex-math">R_{\mathrm o}</span>；（4）图中源极电阻有何作用？</p>
 <div class="center">
-<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-07.svg" alt="图 7" loading="lazy" /></span></p></div>
-</dd></dl>
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
+</div>
+</dd>
 <dt><span>7、</span></dt>
 <dd>
 <p><strong>（12 分）</strong>电路如下图(a)所示，（1）求 <span class="tex-math">Z</span> 的最简与或式；（2）用与非门实现该电路；（3）用 4 选 1 的数据选择器实现该电路。4 选 1 数据选择器的框图和功能表见图(b)、图(c)。（注：要求 <span class="tex-math">A_1=A</span>，<span class="tex-math">A_0=B</span>）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-08.svg" alt="图 8" loading="lazy" /></span><br />
-(a)
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-08.svg" alt="图 8" loading="lazy" /></span><br />
+(a)</p>
 <div class="minipage">
 <p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-09.svg" alt="图 9" loading="lazy" /></span><br />
 (b)</p>
@@ -117,7 +118,7 @@ title: "2021 年秋季学期电子技术基础期末试卷"
 (c)</p>
 </div>
 </div>
-</div></dd>
+</dd>
 <dt><span>8、</span></dt>
 <dd>
 <p><strong>（8 分）</strong>电路如下图(a)(b)所示，图中均为 CMOS 门电路，写出 <span class="tex-math">X</span>、<span class="tex-math">Y</span> 的表达式。</p>
@@ -365,7 +366,8 @@ title: "2021 年秋季学期电子技术基础期末试卷"
 </tr>
 </tbody>
 </table>
-<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-12.svg" alt="图 12" loading="lazy" /></span></p></div>
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-12.svg" alt="图 12" loading="lazy" /></span></div>
+</div>
 </dd>
 <dt><span>10、</span></dt>
 <dd>
@@ -374,4 +376,5 @@ title: "2021 年秋季学期电子技术基础期末试卷"
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-fig-13.svg" alt="图 13" loading="lazy" /></span></div>
 </div>
 </dd>
+</dl>
 </div>

@@ -6,7 +6,7 @@ title: "2018 年春季学期热力学与统计物理（A）期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermodynamics-statistical-physics/2018-spring-final-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2018-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2018-spring-final.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2018-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2018-spring-final/2018-spring-final.tex)
+**试题** / [答案](/physics/thermodynamics-statistical-physics/2018-spring-final-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2018-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2018-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2018-spring-final/2018-spring-final.tex)
 
 </div>
 

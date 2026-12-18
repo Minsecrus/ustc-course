@@ -6,7 +6,7 @@ title: "2016 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2016-spring-midterm) / [答案](/cs/signals-and-systems/2016-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2016-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-midterm/2016-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2016-spring-midterm) / [答案](/cs/signals-and-systems/2016-spring-midterm-answers) / **试题+答案** · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-midterm/2016-spring-midterm.tex)
 
 </div>
 
@@ -167,7 +167,7 @@ R_{xy}(t)&amp;=x(t)*y(-t)\\
 <dd>
 <p>连续时间 LTI 系统的单位冲激响应 <span class="tex-math">h(t)</span> 和输入的周期方波信号 <span class="tex-math">\tilde{x}(t)</span> 如图 4 所示，试用卷积积分方法求该系统的输出 <span class="tex-math">y(t)</span>，并概画出它的波形；（10 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-midterm-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-midterm-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-midterm-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2016-spring-midterm-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 <p>图 4</p>
 </div>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{aligned}

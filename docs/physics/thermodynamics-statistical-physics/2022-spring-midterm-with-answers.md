@@ -6,7 +6,7 @@ title: "2022 年春季学期热力学与统计物理（A）期中试卷及参考
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermodynamics-statistical-physics/2022-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2022-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2022-spring-midterm/2022-spring-midterm.tex)
+[试题](/physics/thermodynamics-statistical-physics/2022-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2022-spring-midterm-answers) / **试题+答案** · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2022-spring-midterm/2022-spring-midterm.tex)
 
 </div>
 

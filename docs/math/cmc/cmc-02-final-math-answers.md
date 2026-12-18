@@ -6,7 +6,7 @@ title: "第 2 届全国大学生数学竞赛决赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-02-final-math) / **答案** / [试题+答案](/math/cmc/cmc-02-final-math-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-02-final-math-answers.pdf) · [⬇️ 下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-math-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-math/cmc-02-final-math.tex)
+[试题](/math/cmc/cmc-02-final-math) / **答案** / [试题+答案](/math/cmc/cmc-02-final-math-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-math/cmc-02-final-math.tex)
 
 </div>
 

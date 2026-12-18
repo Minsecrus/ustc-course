@@ -6,7 +6,7 @@ title: "2000 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2000-grad-entrance.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2000-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2000-grad-entrance/2000-grad-entrance.tex)
+[下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2000-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2000-grad-entrance/2000-grad-entrance.tex)
 
 </div>
 
@@ -63,7 +63,7 @@ title: "2000 年硕士研究生入学考试信号与系统试卷"
 </dl>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2000-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2000-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2000-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2000-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2000-grad-entrance-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>四、</span></dt>

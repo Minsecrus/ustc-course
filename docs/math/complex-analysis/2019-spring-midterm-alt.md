@@ -6,7 +6,7 @@ title: "2019 年春季学期复分析期中试卷（第二套）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/pdf/2019-spring-midterm-alt.pdf) · [⬇️ 下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-alt.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-alt/2019-spring-midterm-alt.tex)
+[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-alt.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-alt/2019-spring-midterm-alt.tex)
 
 </div>
 

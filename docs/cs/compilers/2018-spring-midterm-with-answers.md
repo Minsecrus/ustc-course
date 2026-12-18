@@ -6,7 +6,7 @@ title: "2018 年春季学期编译原理期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/compilers/2018-spring-midterm) / [答案](/cs/compilers/2018-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/pdf/2018-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[试题](/cs/compilers/2018-spring-midterm) / [答案](/cs/compilers/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -239,7 +239,7 @@ S&amp;\underset{lm}{\Rightarrow}aB\underset{lm}{\Rightarrow}aaBB\underset{lm}{\R
 &amp;\underset{lm}{\Rightarrow}aababB\underset{lm}{\Rightarrow}aababbS\underset{lm}{\Rightarrow}aababb
 \end{align*}</span> 对应的两棵语法树（另一份答卷所画）：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/compilers/2018-spring-midterm-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/compilers/2018-spring-midterm-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/compilers/2018-spring-midterm-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/compilers/2018-spring-midterm-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></p>
 </div>
 <p>(2)</p>
 <p><span class="tex-math">I_0</span>：<span class="tex-math">S\to\cdot aBS</span>，<span class="tex-math">S\to\cdot bAS</span>，<span class="tex-math">S\to\cdot</span></p>

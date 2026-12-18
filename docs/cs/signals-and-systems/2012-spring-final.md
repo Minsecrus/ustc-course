@@ -6,7 +6,7 @@ title: "2012 年春季学期信号与系统期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2012-spring-final.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2012-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2012-spring-final/2012-spring-final.tex)
+[下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2012-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2012-spring-final/2012-spring-final.tex)
 
 </div>
 
@@ -108,7 +108,7 @@ title: "2012 年春季学期信号与系统期末试卷"
 <dd>
 <p>对于左下图所示的相乘器或调制器，假设输入信号 <span class="tex-math">x(t)</span> 的频谱 <span class="tex-math">X(\omega)</span> 如右下图所示。试求下列小题：（共 12 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
@@ -158,7 +158,7 @@ title: "2012 年春季学期信号与系统期末试卷"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2012-spring-final-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </div>
 <p>提醒：本题各小题所求结果均与 1. 小题的结果有关，务必弄清题意，正确求出 <span class="tex-math">H(z)</span>。</p>
 </dd>

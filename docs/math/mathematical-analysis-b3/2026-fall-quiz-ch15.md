@@ -6,7 +6,7 @@ title: "2026 年秋季学期数学分析 B3 第 15 章课堂小测验试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/pdf/2026-fall-quiz-ch15.pdf) · [⬇️ 下载 PDF（39 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2026-fall-quiz-ch15.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2026-fall-quiz-ch15/2026-fall-quiz-ch15.tex)
+[下载 PDF（39 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2026-fall-quiz-ch15.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2026-fall-quiz-ch15/2026-fall-quiz-ch15.tex)
 
 </div>
 

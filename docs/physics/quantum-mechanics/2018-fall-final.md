@@ -6,7 +6,7 @@ title: "2018 年秋季学期量子力学（A）期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/quantum-mechanics/2018-fall-final-answers) / [试题+答案](/physics/quantum-mechanics/2018-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2018-fall-final.pdf) · [⬇️ 下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2018-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2018-fall-final/2018-fall-final.tex)
+**试题** / [答案](/physics/quantum-mechanics/2018-fall-final-answers) / [试题+答案](/physics/quantum-mechanics/2018-fall-final-with-answers) · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 

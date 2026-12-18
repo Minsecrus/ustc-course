@@ -6,7 +6,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/other/organic-chemistry/2016-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2016-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-answers.pdf) · [⬇️ 下载 PDF（302 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
+[试题](/other/organic-chemistry/2016-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2016-spring-final-a-with-answers) · [下载 PDF（302 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
 
 </div>
 
@@ -59,15 +59,15 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -75,7 +75,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -83,7 +83,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></div>
 </dd>
 <dt><span>9.</span></dt>
 <dd>
@@ -91,19 +91,19 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>10.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-15.svg" alt="图 15" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-15.svg" alt="图 15" loading="lazy" /></span></div>
 </dd>
 <dt><span>11.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-16.svg" alt="图 16" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-16.svg" alt="图 16" loading="lazy" /></span></div>
 </dd>
 <dt><span>12.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-17.svg" alt="图 17" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-17.svg" alt="图 17" loading="lazy" /></span></div>
 </dd>
 <dt><span>13.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></div>
 </dd>
 <dt><span>14.</span></dt>
 <dd>
@@ -207,7 +207,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 <dt><span>1.</span></dt>
 <dd>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-83.svg" alt="图 83" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-answers-fig-83.svg" alt="图 83" loading="lazy" /></span></div>
 </div>
 <p>IR：3106 cm<span class="tex-math">^{-1}</span>，强，尖，N–H 伸缩振动；</p>
 <p>3100–3000 cm<span class="tex-math">^{-1}</span>，弱，苯环上 C–H 伸缩振动；</p>

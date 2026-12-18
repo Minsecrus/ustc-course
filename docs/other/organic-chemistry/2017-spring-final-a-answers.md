@@ -6,7 +6,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/other/organic-chemistry/2017-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-answers.pdf) · [⬇️ 下载 PDF（964 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
+[试题](/other/organic-chemistry/2017-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [下载 PDF（964 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 
@@ -67,7 +67,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -75,7 +75,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -83,7 +83,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-13.svg" alt="图 13" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-13.svg" alt="图 13" loading="lazy" /></span></div>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -99,11 +99,12 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 </dd>
 <dt><span>9.</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-02.svg" alt="图 2" loading="lazy" /></span>（dl 或 <span class="tex-math">\pm</span>）
-</div></dd>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-02.svg" alt="图 2" loading="lazy" /></span>（dl 或 <span class="tex-math">\pm</span>）</p>
+</dd>
 <dt><span>10.</span></dt>
 <dd>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-21.svg" alt="图 21" loading="lazy" /></span></p></dd></dl>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-21.svg" alt="图 21" loading="lazy" /></span></div>
+</dd>
 <dt><span>11.</span></dt>
 <dd>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-22.svg" alt="图 22" loading="lazy" /></span>， <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-23.svg" alt="图 23" loading="lazy" /></span></p>
@@ -112,6 +113,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 <dd>
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </dd>
+</dl>
 </div>
 
 ## 三、合成题（每小题 5 分，共 4×5=20 分）

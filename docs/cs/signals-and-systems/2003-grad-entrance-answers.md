@@ -6,7 +6,7 @@ title: "2003 年硕士研究生入学考试信号与系统试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2003-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance-answers.pdf) · [⬇️ 下载 PDF（170 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2003-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [下载 PDF（170 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
 
 </div>
 
@@ -35,7 +35,7 @@ y_{zs}[3]&amp;=\delta[3]-\delta[1]+0.5(y_{zs}[2]+y_{zs}[1])=0-0+0.5(-0.25+0.5)=0
 <p>系统的频率响应 <span class="tex-math">H(\omega)</span>（即 <span class="tex-math">h(t)</span> 的傅里叶变换）可以用多种方法求，这里举出两种方法的求解：</p>
 <p>方法 1：对图 1.2-1 所示的 <span class="tex-math">h(t)</span> 波形求它的一次微分 <span class="tex-math">h'(t)</span> 和二次微分 <span class="tex-math">h''(t)</span>，得到 <span class="tex-math">h'(t)</span> 和 <span class="tex-math">h''(t)</span> 的波形分别如图 1.2-2 和图 1.2-3 所示。（画对 <span class="tex-math">h'(t)</span> 和 <span class="tex-math">h''(t)</span> 的波形共得 4 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 <p>由图 1.1-3 可以写出 <span class="tex-math">h''(t)</span> 的表达式如下： <span class="tex-math tex-display">h''(t)=(\pi/T)[\delta(t+T)+2\delta(t)+\delta(t-T)]-(\pi^2/T^2)h(t)\tag*{(1.2-1)\qquad（得 2 分）}</span> 对上式等号两边取傅里叶变换，并利用傅里叶变换的微分性质，则有 <span class="tex-math tex-display">(\mathrm{j}\omega)^2H(\omega)=(\pi/T)[\mathrm{e}^{\mathrm{j}\omega T}+2+\mathrm{e}^{-\mathrm{j}\omega T}]-(\pi^2/T^2)H(\omega)\tag*{(1.2-2)\qquad（得 3 分）}</span> 由上式，进一步可得到 <span class="tex-math tex-display">\begin{align*}
 H(\omega)&amp;=\frac{(\pi/T)[\mathrm{e}^{\mathrm{j}\omega T}+2+\mathrm{e}^{-\mathrm{j}\omega T}]}{(\pi/T)^2-\omega^2}
@@ -206,7 +206,7 @@ x[n]=x_1[n]+\mathrm{j}x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)&amp;=
 <dd>
 <p>该稳定 LTI 系统的系统函数为 <span class="tex-math">H(s)=\dfrac{3s-0.5}{(s-1)(s+1.5)}\mathrm{e}^{-2s}</span>，它的零、极点如图 2.1-1 所示，由于系统稳定，系统函数的收敛域必须包含虚轴，故 <span class="tex-math">H(s)</span> 的收敛域 <span class="tex-math">R_h</span> 为图 2.1-1 中灰色区域，即 <span class="tex-math">-1.5&lt;\operatorname{Re}\{s\}&lt;1</span>。（到此得 3 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-09.svg" alt="图 9" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-10.svg" alt="图 10" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-09.svg" alt="图 9" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-10.svg" alt="图 10" loading="lazy" /></span></p>
 </div>
 <p>系统的单位冲激响应 <span class="tex-math">h(t)</span> 是 <span class="tex-math">\{H(s),\ R_h\}</span> 的反拉氏变换可以写成 <span class="tex-math tex-display">H(s)=H_0(s)\mathrm{e}^{-2s}\text{，}\ -1.5&lt;\operatorname{Re}\{s\}&lt;1\text{ 其中，}\mathrm{e}^{-2s}\text{ 的反拉氏变换是 }\delta(t-2)\text{，}\tag*{（得 1 分）}</span> <span class="tex-math">H_0(s)=\dfrac{3s-0.5}{(s-1)(s+1.5)}</span>，<span class="tex-math">-1.5&lt;\operatorname{Re}\{s\}&lt;1</span> 的反拉氏变换 <span class="tex-math">h_0(t)</span> 可以用部分分式展开法求， <span class="tex-math tex-display">\begin{align*}
 H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{s\}&lt;1\Bigr\}\\
@@ -222,7 +222,7 @@ H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{
 <p>由 (2.1-1) 式可知，<span class="tex-math">h(t)\ne 0</span>，<span class="tex-math">t&lt;0</span>，故这个连续时间 LTI 系统非因果，也就不可能用三种连续时间基本单元（相加器、数乘器和积分器）来实现。（得 1 分）</p>
 <p>只要把图 2.1-1 中的 <span class="tex-math">s=1</span> 的一阶极点移到 <span class="tex-math">s=-1</span>，收敛域改成 <span class="tex-math">\operatorname{Re}\{s\}&gt;1</span>，如图 2.1-2 所示，就设计出与原系统幅频特性完全相同、且既因果又稳定，这个因果稳定滤波器的系统函数为 <span class="tex-math tex-display">H_1(s)=\frac{3s-0.5}{(s+1)(s+1.5)}\text{，}\quad \operatorname{Re}\{s\}&gt;1\tag*{(2.1-2)\qquad（得 3 分）}</span> 为了要把 <span class="tex-math">H_1(s)</span> 用并联结构实现，需将上式的 <span class="tex-math">H_1(s)</span> 部分分式展开成 <span class="tex-math tex-display">H_1(s)=\frac{10}{s+1.5}-\frac{7}{s+1}\tag*{(2.1-3)\qquad（得 2 分）}</span> 按照上式，本小题所要求的滤波器用连续时间数乘器、相加器和经济区（原文如此）组成的并联结构实现的，方框图或信号流图分别如图 2.2-1 或图 2.2-2 所示，（只要画对其中一个得 4 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>
@@ -267,7 +267,7 @@ H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{
 <dd>
 <p>令：<span class="tex-math">x_1(t)</span> 和 <span class="tex-math">x_2(t)</span> 的带限频谱分别为 <span class="tex-math">X_1(\omega)</span> 和 <span class="tex-math">X_2(\omega)</span>，且有 <span class="tex-math">X_1(\omega)=0</span>，<span class="tex-math">|\omega|&gt;2\pi f_{M1}</span>，和 <span class="tex-math">X_2(\omega)=0</span>，<span class="tex-math">|\omega|&gt;2\pi f_{M2}</span>，其中，<span class="tex-math">f_{M1}=2000</span> Hz，和 <span class="tex-math">f_{M2}=1000</span> Hz，</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-17.svg" alt="图 17" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-17.svg" alt="图 17" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></p>
 </div>
 <p>在本题下面的解题中，假设 <span class="tex-math">X_1(\omega)</span> 和 <span class="tex-math">X_2(\omega)</span> 分别具有图 4.1-1 所示的三角和半圆形频谱。</p>
 <p>a) 对于 <span class="tex-math">y_1(t)=x_1(t)x_2(t)</span>，根据傅里叶变换的频域卷积性质，它的频谱 <span class="tex-math">Y_1(\omega)</span> 也是带限频谱， <span class="tex-math tex-display">Y_1(\omega)=(1/2\pi)X_1(\omega)*X_2(\omega)=0\text{，}\ |\omega|&gt;2\pi(f_{M1}+f_{M2})=6000\pi\tag*{(4.1-1)\qquad（得 2 分）}</span> 因此，对 <span class="tex-math">y_1(t)</span> 抽样不产生混叠的最大抽样间隔 <span class="tex-math">T_{1\max}=1/(2\times 3000)=1/6</span> ms（得 1 分）</p>
@@ -282,7 +282,7 @@ H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{
 <p><span class="tex-math">X_0(\omega)=X_1(\omega)H(\omega)</span>，其中 <span class="tex-math">H(\omega)=\mathrm{Sa}(0.25\times 10^{-3}\omega)</span> 是 <span class="tex-math">h(t)</span> 的傅里叶变换，（得 1 分）</p>
 <p><span class="tex-math">H(\omega)</span> 和 <span class="tex-math">X_0(\omega)</span> 分别如图 4.1-3 和图 4.1-4 所示。（<span class="tex-math">H(\omega)</span> 和 <span class="tex-math">X_0(\omega)</span> 画对得 1 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-20.svg" alt="图 20" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-21.svg" alt="图 21" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-20.svg" alt="图 20" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-21.svg" alt="图 21" loading="lazy" /></span></p>
 </div>
 <p>由此，并根据傅里叶变换的调制性质，<span class="tex-math">y_4(t)</span> 的 <span class="tex-math">Y_4(\omega)</span> 为（下式写对得 2 分） <span class="tex-math tex-display">Y_4(\omega)=0.5[X_0(\omega+8000\pi)+X_0(\omega-8000\pi)]+\mathrm{j}[X_2(\omega+8000\pi)-X_2(\omega+8000\pi)]\tag*{(4.1-6)}</span> 上式中的实部和虚部分别如图 4.1-5 和图 4.1-6 所示，（画对得 1 分）</p>
 <div class="center">

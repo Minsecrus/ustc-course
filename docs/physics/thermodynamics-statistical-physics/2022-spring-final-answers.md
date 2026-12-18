@@ -6,7 +6,7 @@ title: "2022 年春季学期热力学与统计物理（A）期末试卷参考解
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermodynamics-statistical-physics/2022-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2022-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-final-answers.pdf) · [⬇️ 下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2022-spring-final/2022-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2022-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2022-spring-final-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2022-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -41,7 +41,7 @@ Stirling 公式：当 <span class="tex-math">N</span> 很大时，<span class="t
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/thermodynamics-statistical-physics/2022-spring-final-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/thermodynamics-statistical-physics/2022-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/physics/thermodynamics-statistical-physics/2022-spring-final-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/thermodynamics-statistical-physics/2022-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>二、</span></dt>

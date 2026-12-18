@@ -6,7 +6,7 @@ title: "热学期中试卷（物理系第一套）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermal-physics/undated-midterm-set1-answers) / [试题+答案](/physics/thermal-physics/undated-midterm-set1-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/undated-midterm-set1.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-midterm-set1.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-midterm-set1/undated-midterm-set1.tex)
+**试题** / [答案](/physics/thermal-physics/undated-midterm-set1-answers) / [试题+答案](/physics/thermal-physics/undated-midterm-set1-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-midterm-set1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-midterm-set1/undated-midterm-set1.tex)
 
 </div>
 

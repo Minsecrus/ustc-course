@@ -6,7 +6,7 @@ title: "2026 年春季学期现代原子与分子物理导论期末试卷及参�
 
 <div class="exam-links">
 
-阅读：[试题](/physics/intro-atomic-molecular-physics/2026-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2026-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/pdf/2026-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（382 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2026-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2026-spring-final/2026-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2026-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2026-spring-final-answers) / **试题+答案** · [下载 PDF（382 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2026-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 

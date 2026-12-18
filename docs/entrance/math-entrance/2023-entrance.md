@@ -6,7 +6,7 @@ title: "2023 年新生入学考试（数学）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/entrance/math-entrance/2023-entrance-answers) / [试题+答案](/entrance/math-entrance/2023-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/pdf/2023-entrance.pdf) · [⬇️ 下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2023-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2023-entrance/2023-entrance.tex)
+**试题** / [答案](/entrance/math-entrance/2023-entrance-answers) / [试题+答案](/entrance/math-entrance/2023-entrance-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2023-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2023-entrance/2023-entrance.tex)
 
 </div>
 

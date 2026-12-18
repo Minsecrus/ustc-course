@@ -6,7 +6,7 @@ title: "2026 年秋季学期数学分析 A3 期中试卷（回忆版）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-a3/2026-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-a3/2026-fall-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/pdf/2026-fall-midterm.pdf) · [⬇️ 下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2026-fall-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2026-fall-midterm/2026-fall-midterm.tex)
+**试题** / [答案](/math/mathematical-analysis-a3/2026-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-a3/2026-fall-midterm-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2026-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2026-fall-midterm/2026-fall-midterm.tex)
 
 </div>
 

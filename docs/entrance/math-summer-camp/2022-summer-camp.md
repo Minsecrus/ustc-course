@@ -6,7 +6,7 @@ title: "2022 年数学学院保研夏令营试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-summer-camp/pdf/2022-summer-camp.pdf) · [⬇️ 下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-summer-camp/pdf/2022-summer-camp.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-summer-camp/latex/2022-summer-camp/2022-summer-camp.tex)
+[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-summer-camp/pdf/2022-summer-camp.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-summer-camp/latex/2022-summer-camp/2022-summer-camp.tex)
 
 </div>
 

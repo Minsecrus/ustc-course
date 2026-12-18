@@ -6,7 +6,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2006-grad-entrance) / [答案](/cs/signals-and-systems/2006-grad-entrance-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance-with-answers.pdf) · [⬇️ 下载 PDF（154 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2006-grad-entrance) / [答案](/cs/signals-and-systems/2006-grad-entrance-answers) / **试题+答案** · [下载 PDF（154 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
 
 </div>
 
@@ -24,7 +24,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷及参考解答"
 <p>然后，用时域方法、即卷积的方法求系统的输出 <span class="tex-math">y(t)</span> 为 <span class="tex-math tex-display">y(t)=x(t)*h(t)=\mathrm{e}^{-2t}u(t)*[u(t)-u(t-2)]=\frac{1-\mathrm{e}^{-2t}}{2}u(t)-\frac{1-\mathrm{e}^{-2(t-2)}}{2}u(t-2)
 \tag*{（6 分）}</span> <span class="tex-math">x(t)</span> 和 <span class="tex-math">y(t)</span> 的波形概画如下：（2分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 <p><strong>如果本题用变换域方法求出正确结果得一半分（5 分）</strong></p>
 </dd>
@@ -114,14 +114,14 @@ s(t)&amp;=\int_{-\infty}^{t}h(\tau)\,d\tau=h(t)*u(t)=\mathrm{e}^{-t}u(t)*u(t)-\m
 </dl>
 <p><strong>【解答】</strong> <span class="tex-math">x(t)</span>、<span class="tex-math">y(t)</span> 和 <span class="tex-math">x_1(t)</span> 的波形如下图所示。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></p>
 </div>
 <p>1. 先求系统的单位阶跃响应 <span class="tex-math">s(t)</span>，再对 <span class="tex-math">s(t)</span> 微分得到其单位冲激响应 <span class="tex-math">h(t)</span>。</p>
 <p>由上图的 <span class="tex-math">x(t)</span> 可得 <span class="tex-math">u(t)=\sum\limits_{k=0}^{\infty}x(t-2k)</span>，根据 LTI 系统的性质，对应输出 <span class="tex-math">s(t)</span> 为： <span class="tex-math tex-display">s(t)=\sum_{k=0}^{\infty}y(t-2k)=\sum_{k=0}^{\infty}\sin\pi(t-k)u(t-k)
 \tag*{（6 分）}</span> <span class="tex-math tex-display">h(t)=\frac{\mathrm{d}s(t)}{\mathrm{d}t}=\sum_{k=0}^{\infty}\pi\cos[\pi(t-k)]u(t-k)
 \tag*{（3 分）}</span> <span class="tex-math">h(t)</span> 的波形如左下图所示：（1分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-10.svg" alt="图 10" loading="lazy" /></span></p>
 </div>
 <p><strong>说明：本小题也可以用拉氏变换方法做，得到同样结果。</strong></p>
 <p>2. 根据上面 <span class="tex-math">x_1(t)</span> 和 <span class="tex-math">x(t)</span> 的波形，<span class="tex-math">x_1(t)</span> 可以写成 <span class="tex-math">x(t)</span> 的如下时移线性组合： <span class="tex-math tex-display">x_1(t)=x(t)-x(t-1)+x(t-2)-x(t-3)+\cdots=\sum_{k=0}^{\infty}(-1)^{k}x(t-k)
@@ -150,14 +150,14 @@ s(t)&amp;=\int_{-\infty}^{t}h(\tau)\,d\tau=h(t)*u(t)=\mathrm{e}^{-t}u(t)*u(t)-\m
 \tag*{（2 分）}</span> 对上面方程两边取 Z 变换，得到 <span class="tex-math tex-display">\left(1+\frac{1}{4}z^{-1}-\frac{1}{8}z^{-2}\right)Y(z)=\left(1-z^{-1}-\frac{\frac{3}{4}z^{-1}}{1-\frac{1}{2}z^{-1}}\right)X(z)</span> 则有： <span class="tex-math tex-display">H(z)=\frac{Y(z)}{X(z)}=\frac{1-2z^{-1}}{(1-\frac{1}{2}z^{-1})(1+\frac{1}{2}z^{-1})}\text{，收敛域为：}|z|&gt;\frac{1}{2}
 \tag*{（5 分）}</span> 其零极点如左下图所示。（1 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></p>
 </div>
 <p>2. 因为收敛域包含单位圆，该滤波器稳定。（1分）</p>
 <p>该系统相当于一个一阶全通滤波器 <span class="tex-math">H_{1\mathrm{AP}}(z)=\dfrac{1-2z^{-1}}{1-\frac{1}{2}z^{-1}}</span> 与一个一阶高通滤波器 <span class="tex-math">H_2(z)=\dfrac{1}{1+\frac{1}{2}z^{-1}}</span> 的级联，因此，它是一个高通滤波器。（2分）</p>
 <p>它的幅频响应为 <span class="tex-math">\bigl|\tilde{H}(\Omega)\bigr|=\tilde{H}_{1\mathrm{AP}}(\Omega)\tilde{H}_2(\Omega)=2\left|\dfrac{1}{1+\mathrm{e}^{-\mathrm{j}\Omega}}\right|</span>（原文如此），其图形如右上图所示。（3分）</p>
 <p>3. 该系统的级联实现结构的方框图或信号流图如下：（6分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-13.svg" alt="图 13" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-14.svg" alt="图 14" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-13.svg" alt="图 13" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-14.svg" alt="图 14" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>四、</span></dt>
@@ -178,7 +178,7 @@ y_{\text{稳态}}(t)&amp;=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)\} \qquad
 <dd>
 <p>某因果数字滤波器的零、极点如图 5(a)所示，并已知其 <span class="tex-math">\tilde{H}(\pi)=-1</span>。试求：（共 15 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-15.svg" alt="图 15" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-16.svg" alt="图 16" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-15.svg" alt="图 15" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-16.svg" alt="图 16" loading="lazy" /></span></p>
 </div>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
@@ -219,14 +219,14 @@ y_{\text{稳态}}(t)&amp;=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)\} \qquad
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-17.svg" alt="图 17" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-17.svg" alt="图 17" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></p>
 </div>
 <p><strong>【解答】</strong> 1. 输入信号 <span class="tex-math">x(t)=\dfrac{\sin^2(4\pi\times 10^3 t)}{\pi^2t^2}=\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\times\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}</span>，</p>
 <p>由于 <span class="tex-math">\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\xleftrightarrow{\ \text{CFT}\ }R_{2W}(\omega)=\begin{cases}1, &amp; |\omega|&lt;2\times 10^3\\ 0, &amp; |\omega|&gt;2\times 10^3\end{cases}</span>（如左下图所示）（3分）</p>
 <p>利用傅里叶变换的频域卷积性质，可求得 <span class="tex-math">x(t)</span> 的频谱 <span class="tex-math">X(\omega)</span> 为 <span class="tex-math tex-display">X(\omega)=\frac{1}{2\pi}R_{2W}(\omega)*R_{2W}(\omega)\text{，频谱图形如右下狱（原文如此）所示。}
 \tag*{（3 分）}</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-19.svg" alt="图 19" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-20.svg" alt="图 20" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-19.svg" alt="图 19" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-20.svg" alt="图 20" loading="lazy" /></span></p>
 </div>
 <p>由于抽样间隔 <span class="tex-math">T=10^{-4}</span>，<span class="tex-math">x_{\mathrm{p}}(t)</span> 的频谱 <span class="tex-math">X_{\mathrm{p}}(\omega)=\dfrac{1}{T}\sum\limits_{k=-\infty}^{\infty}X(\omega-k\times 2\pi\times 10^4)</span>，</p>
 <p>其图形如下：（3分）</p>
@@ -240,7 +240,7 @@ y_{\text{稳态}}(t)&amp;=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)\} \qquad
 <p>2. 由上图看出 <span class="tex-math">y(t)</span> 的频谱 <span class="tex-math">Y(\omega)</span> 是 <span class="tex-math">x(t)</span> 正弦调制后的频谱，它可以写成 <span class="tex-math tex-display">Y(\omega)=2\times 10^4\frac{1}{2\pi}X(\omega)*\pi[\delta(\omega+2\pi\times 10^4)+\delta(\omega-2\pi\times 10^4)]
 \tag*{（2 分）}</span> 因此，可用正弦调制的相干解调恢复出 <span class="tex-math">x(t)</span>，这个恢复系统的方框图如左下图所示，其中的 <span class="tex-math">H_{\mathrm{L}}(\omega)</span> 是一个理想低通滤波器，其滤波特性如右下图所示。（6分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-23.svg" alt="图 23" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-24.svg" alt="图 24" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-23.svg" alt="图 23" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-with-answers-fig-24.svg" alt="图 24" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>

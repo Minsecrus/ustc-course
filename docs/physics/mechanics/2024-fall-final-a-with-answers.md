@@ -6,7 +6,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）及参考解
 
 <div class="exam-links">
 
-阅读：[试题](/physics/mechanics/2024-fall-final-a) / [答案](/physics/mechanics/2024-fall-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/pdf/2024-fall-final-a-with-answers.pdf) · [⬇️ 下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
+[试题](/physics/mechanics/2024-fall-final-a) / [答案](/physics/mechanics/2024-fall-final-a-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
 
 </div>
 

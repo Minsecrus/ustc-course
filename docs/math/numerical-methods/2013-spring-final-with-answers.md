@@ -6,7 +6,7 @@ title: "2013 年春季学期计算方法（B）期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/numerical-methods/2013-spring-final) / [答案](/math/numerical-methods/2013-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/pdf/2013-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2013-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2013-spring-final/2013-spring-final.tex)
+[试题](/math/numerical-methods/2013-spring-final) / [答案](/math/numerical-methods/2013-spring-final-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2013-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2013-spring-final/2013-spring-final.tex)
 
 </div>
 

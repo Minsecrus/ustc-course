@@ -6,7 +6,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final.pdf) · [⬇️ 下载 PDF（918 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
+**试题** / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [下载 PDF（918 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 

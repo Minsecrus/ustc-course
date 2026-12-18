@@ -6,7 +6,7 @@ title: "2005 年春季学期原子物理学（普通物理 3）期末试卷（3 
 
 <div class="exam-links">
 
-阅读：[试题](/physics/atomic-physics/2005-spring-final) / [答案](/physics/atomic-physics/2005-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/pdf/2005-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2005-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2005-spring-final/2005-spring-final.tex)
+[试题](/physics/atomic-physics/2005-spring-final) / [答案](/physics/atomic-physics/2005-spring-final-answers) / **试题+答案** · [下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2005-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2005-spring-final/2005-spring-final.tex)
 
 </div>
 

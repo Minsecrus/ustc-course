@@ -6,7 +6,7 @@ title: "第 1 届全国大学生数学竞赛初赛（非数学类）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-01-prelim-nonmath-answers) / [试题+答案](/math/cmc/cmc-01-prelim-nonmath-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-01-prelim-nonmath.pdf) · [⬇️ 下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-prelim-nonmath.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-prelim-nonmath/cmc-01-prelim-nonmath.tex)
+**试题** / [答案](/math/cmc/cmc-01-prelim-nonmath-answers) / [试题+答案](/math/cmc/cmc-01-prelim-nonmath-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-prelim-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-prelim-nonmath/cmc-01-prelim-nonmath.tex)
 
 </div>
 

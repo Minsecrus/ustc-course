@@ -6,7 +6,7 @@ title: "2021 年秋季学期概率论与数理统计期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/probability-and-statistics/2021-fall-final-answers) / [试题+答案](/math/probability-and-statistics/2021-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/pdf/2021-fall-final.pdf) · [⬇️ 下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2021-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2021-fall-final/2021-fall-final.tex)
+**试题** / [答案](/math/probability-and-statistics/2021-fall-final-answers) / [试题+答案](/math/probability-and-statistics/2021-fall-final-with-answers) · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2021-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 

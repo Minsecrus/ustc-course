@@ -6,7 +6,7 @@ title: "2022 年秋季学期复变函数（B）期末试卷（回忆版）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/pdf/2022-fall-final-b.pdf) · [⬇️ 下载 PDF（35 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2022-fall-final-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2022-fall-final-b/2022-fall-final-b.tex)
+[下载 PDF（35 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2022-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2022-fall-final-b/2022-fall-final-b.tex)
 
 </div>
 

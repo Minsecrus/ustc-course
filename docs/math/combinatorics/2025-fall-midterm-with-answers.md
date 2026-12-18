@@ -6,7 +6,7 @@ title: "2025 年秋季学期组合学期中试卷（回忆版）及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/combinatorics/2025-fall-midterm) / [答案](/math/combinatorics/2025-fall-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/combinatorics/pdf/2025-fall-midterm-with-answers.pdf) · [⬇️ 下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/combinatorics/pdf/2025-fall-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/combinatorics/latex/2025-fall-midterm/2025-fall-midterm.tex)
+[试题](/math/combinatorics/2025-fall-midterm) / [答案](/math/combinatorics/2025-fall-midterm-answers) / **试题+答案** · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/combinatorics/pdf/2025-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/combinatorics/latex/2025-fall-midterm/2025-fall-midterm.tex)
 
 </div>
 

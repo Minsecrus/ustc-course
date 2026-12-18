@@ -6,7 +6,7 @@ title: "2017 年春季学期信号与系统期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / [试题+答案](/cs/signals-and-systems/2017-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
+**试题** / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / [试题+答案](/cs/signals-and-systems/2017-spring-midterm-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ title: "2017 年春季学期信号与系统期中试卷"
 <div class="exam-body" v-pre>
 <p>已知连续时间 LTI 系统的单位冲激响应 <span class="tex-math">h(t)</span> 如图 2 左边所示，该系统因果吗？稳定吗？并求系统对图 2 右边所示周期输入信号 <span class="tex-math">\tilde{x}(t)</span> 下的输出信号 <span class="tex-math">y(t)</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 <p>图 2</p>
 </div>
 </div>

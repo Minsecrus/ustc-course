@@ -6,7 +6,7 @@ title: "2024 年春季学期热力学与统计物理（A）第二次小测验试
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermodynamics-statistical-physics/2024-spring-quiz2) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2024-spring-quiz2-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-quiz2-answers.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-quiz2-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-quiz2/2024-spring-quiz2.tex)
+[试题](/physics/thermodynamics-statistical-physics/2024-spring-quiz2) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2024-spring-quiz2-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-quiz2-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-quiz2/2024-spring-quiz2.tex)
 
 </div>
 

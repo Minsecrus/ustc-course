@@ -6,7 +6,7 @@ title: "第 12 届全国大学生数学竞赛初赛（数学类 B 卷）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-12-prelim-math-b-answers) / [试题+答案](/math/cmc/cmc-12-prelim-math-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-12-prelim-math-b.pdf) · [⬇️ 下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-prelim-math-b.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-prelim-math-b/cmc-12-prelim-math-b.tex)
+**试题** / [答案](/math/cmc/cmc-12-prelim-math-b-answers) / [试题+答案](/math/cmc/cmc-12-prelim-math-b-with-answers) · [下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-prelim-math-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-prelim-math-b/cmc-12-prelim-math-b.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "信号与系统期中试卷（年份不详）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/undated-midterm-answers) / [试题+答案](/cs/signals-and-systems/undated-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/undated-midterm.pdf) · [⬇️ 下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-midterm/undated-midterm.tex)
+**试题** / [答案](/cs/signals-and-systems/undated-midterm-answers) / [试题+答案](/cs/signals-and-systems/undated-midterm-with-answers) · [下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-midterm/undated-midterm.tex)
 
 </div>
 
@@ -81,7 +81,7 @@ title: "信号与系统期中试卷（年份不详）"
 <dd>
 <p>某系统如图 4（a）所示。试求： （共 12 分）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-midterm-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-midterm-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-midterm-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/undated-midterm-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 <p>图 4</p>
 </div>
 <dl class="exam-list">

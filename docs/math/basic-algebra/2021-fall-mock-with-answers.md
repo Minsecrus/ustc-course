@@ -6,7 +6,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/basic-algebra/2021-fall-mock) / [答案](/math/basic-algebra/2021-fall-mock-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/pdf/2021-fall-mock-with-answers.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
+[试题](/math/basic-algebra/2021-fall-mock) / [答案](/math/basic-algebra/2021-fall-mock-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
 
 </div>
 

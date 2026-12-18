@@ -6,7 +6,7 @@ title: "2021 年秋季学期量子力学（A）期末试卷（杨焕雄班）参
 
 <div class="exam-links">
 
-阅读：[试题](/physics/quantum-mechanics/2021-fall-final) / **答案** / [试题+答案](/physics/quantum-mechanics/2021-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2021-fall-final-answers.pdf) · [⬇️ 下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2021-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2021-fall-final/2021-fall-final.tex)
+[试题](/physics/quantum-mechanics/2021-fall-final) / **答案** / [试题+答案](/physics/quantum-mechanics/2021-fall-final-with-answers) · [下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2021-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 

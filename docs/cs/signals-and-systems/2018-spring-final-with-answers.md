@@ -6,7 +6,7 @@ title: "2018 年春季学期信号与系统期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2018-spring-final) / [答案](/cs/signals-and-systems/2018-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2018-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-final/2018-spring-final.tex)
+[试题](/cs/signals-and-systems/2018-spring-final) / [答案](/cs/signals-and-systems/2018-spring-final-answers) / **试题+答案** · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-final/2018-spring-final.tex)
 
 </div>
 
@@ -46,7 +46,7 @@ X(\omega)=\frac{1}{2\pi}F(\omega)*F(\omega)=\frac{1}{2\pi}\big\{&amp;(\omega+10\
 &amp;+(-\omega+10\pi)[u(\omega)-u(\omega-10\pi)]\big\}
 \end{aligned}</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 <p><span class="tex-math">\omega_M=10\pi\Rightarrow\omega_s</span>，<span class="tex-math">T_s</span> 易求。</p>
 </dd>
@@ -136,7 +136,7 @@ Y(z)&amp;=H(z)X(z)-\frac{0.75y[-1]+0.125y[-2]+0.125y[-1]z^{-1}}{1+0.75z^{-1}+0.1
 <p>画出整个系统频率响应 <span class="tex-math">H(e^{j\Omega})</span> 的频率响应特性曲线，并判断它是什么类型（低通、高通、带通等）的滤波器；（5 分）</p>
 <p><strong>【解答】</strong> <span class="tex-math">h_1[n]=\pi\cdot\dfrac{\sin(n\pi/3)}{\pi n}\cdot\dfrac{\sin(n\pi/6)}{\pi n}</span>，记 <span class="tex-math">\tilde{F}_1(\Omega)=\mathscr{F}\left\{\dfrac{\sin(n\pi/3)}{\pi n}\right\}</span>，<span class="tex-math">\tilde{F}_2(\Omega)=\mathscr{F}\left\{\dfrac{\sin(n\pi/6)}{\pi n}\right\}</span>，则 <span class="tex-math tex-display">\tilde{H}_1(\Omega)=\frac{\pi}{2\pi}\tilde{F}_1(\Omega)\circledast\tilde{F}_2(\Omega)</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2018-spring-final-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></p>
 </div>
 <p><span class="tex-math tex-display">(-1)^n=\cos(n\pi)=\frac{e^{jn\pi}+e^{-jn\pi}}{2},</span> <span class="tex-math tex-display">\begin{aligned}
 \mathscr{F}\{\cos(n\pi)\}&amp;=2\pi\sum_{m=-\infty}^{+\infty}\frac12\big[\delta(\Omega-\pi-2m\pi)+\delta(\Omega+\pi-2m\pi)\big]\\

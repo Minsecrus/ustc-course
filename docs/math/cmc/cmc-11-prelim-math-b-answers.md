@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛初赛（数学类 B 卷）试卷�
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-11-prelim-math-b) / **答案** / [试题+答案](/math/cmc/cmc-11-prelim-math-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-11-prelim-math-b-answers.pdf) · [⬇️ 下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-b-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-b/cmc-11-prelim-math-b.tex)
+[试题](/math/cmc/cmc-11-prelim-math-b) / **答案** / [试题+答案](/math/cmc/cmc-11-prelim-math-b-with-answers) · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-b/cmc-11-prelim-math-b.tex)
 
 </div>
 

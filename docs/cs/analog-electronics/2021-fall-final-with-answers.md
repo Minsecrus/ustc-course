@@ -6,7 +6,7 @@ title: "2021 年秋季学期电子技术基础期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/analog-electronics/2021-fall-final) / [答案](/cs/analog-electronics/2021-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/2021-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（136 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2021-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2021-fall-final/2021-fall-final.tex)
+[试题](/cs/analog-electronics/2021-fall-final) / [答案](/cs/analog-electronics/2021-fall-final-answers) / **试题+答案** · [下载 PDF（136 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2021-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 
@@ -73,8 +73,8 @@ U_o=\frac{R_1U_1+R_2U_2}{R_1}.</span></p>
 <p><strong>（10 分）</strong>电路如下图(a)所示。设所有电容对交流均视为短路，<span class="tex-math">V_{\mathrm{BEQ}}=0.7\,\mathrm V</span>，<span class="tex-math">\beta=50</span>。（1）估算该电路的静态工作点 <span class="tex-math">Q</span>；（2）若 <span class="tex-math">u_{\mathrm o}</span> 出现如下图（b）所示的失真现象，请问是截止失真还是饱和失真？为消除此失真，应该调整电路中哪个元件，如何调整？</p>
 <div class="center">
 <div class="minipage">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span><br />
-(a)
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span><br />
+(a)</p>
 </div>
 <div class="minipage">
 <p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span><br />
@@ -86,7 +86,7 @@ I_{\mathrm{BQ}}=\frac{12\,\mathrm V-0.7\,\mathrm V}{300\,\mathrm{k}\Omega}=0.037
 U_{\mathrm{CQ}}=12\,\mathrm V-3\,\mathrm{k}\Omega\times1.88\,\mathrm{mA}=6.36\,\mathrm V.</span> （2）截止失真；减小 <span class="tex-math">R_{\mathrm{b1}}</span>。</p>
 <p><span class="tex-math tex-display">U_{\mathrm{CC}}=R_{\mathrm{b1}}i_{\mathrm B}+U_{\mathrm{BE}}\ \Longrightarrow\ i_{\mathrm B}=\frac{-U_{\mathrm{BE}}+U_{\mathrm{CC}}}{R_{\mathrm{b1}}}</span> （原卷示意图如下。）</p>
 <div class="center">
-<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></p></div>
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>6、</span></dt>
@@ -107,8 +107,8 @@ A_{vs}=\frac{R_{\mathrm i}}{R_{\mathrm i}+R_{\mathrm S}}\cdot A_v\approx-\frac{1
 <dd>
 <p><strong>（12 分）</strong>电路如下图(a)所示，（1）求 <span class="tex-math">Z</span> 的最简与或式；（2）用与非门实现该电路；（3）用 4 选 1 的数据选择器实现该电路。4 选 1 数据选择器的框图和功能表见图(b)、图(c)。（注：要求 <span class="tex-math">A_1=A</span>，<span class="tex-math">A_0=B</span>）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span><br />
-(a)
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span><br />
+(a)</p>
 <div class="minipage">
 <p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-12.svg" alt="图 12" loading="lazy" /></span><br />
 (b)</p>
@@ -160,7 +160,7 @@ A_{vs}=\frac{R_{\mathrm i}}{R_{\mathrm i}+R_{\mathrm S}}\cdot A_v\approx-\frac{1
 (c)</p>
 </div>
 </div>
-<p><strong>【解答】</strong> （1）<span class="tex-math">Z=AB+BC+AC</span></p></div>
+<p><strong>【解答】</strong> （1）<span class="tex-math">Z=AB+BC+AC</span></p>
 <p>（2）<span class="tex-math">Z=\big((AB)'(BC)'(AC)'\big)'</span>，图略。</p>
 <p>（3） <span class="tex-math tex-display">\begin{aligned}
 Y&amp;=A_1'A_0'D_0+A_1'A_0D_1+A_1A_0'D_2+A_1A_0D_3,\\
@@ -175,8 +175,8 @@ Z&amp;=A'B'\cdot0+A'B\cdot C+AB'\cdot C+AB\cdot1 .
 <p><strong>（8 分）</strong>电路如下图(a)(b)所示，图中均为 CMOS 门电路，写出 <span class="tex-math">X</span>、<span class="tex-math">Y</span> 的表达式。</p>
 <div class="center">
 <div class="minipage">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-14.svg" alt="图 14" loading="lazy" /></span><br />
-(a)
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-14.svg" alt="图 14" loading="lazy" /></span><br />
+(a)</p>
 </div>
 <div class="minipage">
 <p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2021-fall-final-with-answers-fig-15.svg" alt="图 15" loading="lazy" /></span><br />
@@ -192,7 +192,7 @@ X&amp;=\big((A'C'+B'C)+0\big)'\\
 \begin{aligned}
 Y&amp;=\big(A(AB)'\big)'\big(B(AB)'\big)'\\
 &amp;=A\odot B
-\end{aligned}</span></p></div>
+\end{aligned}</span></p>
 </dd>
 <dt><span>9、</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/other/organic-chemistry/2016-spring-final-a) / [答案](/other/organic-chemistry/2016-spring-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-with-answers.pdf) · [⬇️ 下载 PDF（359 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
+[试题](/other/organic-chemistry/2016-spring-final-a) / [答案](/other/organic-chemistry/2016-spring-final-a-answers) / **试题+答案** · [下载 PDF（359 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2016-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2016-spring-final-a/2016-spring-final-a.tex)
 
 </div>
 
@@ -68,7 +68,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>下面反应优先形成的产物是（）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad 加热\quad}}\;</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad 加热\quad}}\;</span></p>
 </div>
 <p>(A) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-38.svg" alt="图 38" loading="lazy" /></span> (B) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-39.svg" alt="图 39" loading="lazy" /></span> (C) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-40.svg" alt="图 40" loading="lazy" /></span></p>
 <p>(D) <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-41.svg" alt="图 41" loading="lazy" /></span></p>
@@ -164,7 +164,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>用苯肼、苯和不超过三个碳的有机化合物以及其它化合物为原料，利用 Fisher 合成法制备如下化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-84.svg" alt="图 84" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-84.svg" alt="图 84" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> 参考路线：</p>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-85.svg" alt="图 85" loading="lazy" /></span> + <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-86.svg" alt="图 86" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad $\Delta$\quad}]{\text{\quad {\text{$\ce{AlCl3-HCl}$}}, {\text{$\ce{O2}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-87.svg" alt="图 87" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad {\text{$\ce{MeI}$}}, {\text{$\ce{K2CO3}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-88.svg" alt="图 88" loading="lazy" /></span></p>
@@ -176,7 +176,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>用四氢吡咯和苯甲酸以及不超过三个碳的有机化合物以及其它原料合成下列化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-100.svg" alt="图 100" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-100.svg" alt="图 100" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> 参考路线：</p>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-101.svg" alt="图 101" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad {\text{$\ce{SOCl2}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-102.svg" alt="图 102" loading="lazy" /></span></p>
@@ -188,7 +188,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>用乙酰乙酸乙酯、异丙基苯和其它不超过三个碳的有机化合物以及其它原料合成如下化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-114.svg" alt="图 114" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-114.svg" alt="图 114" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> 参考路线：</p>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-115.svg" alt="图 115" loading="lazy" /></span> + <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-116.svg" alt="图 116" loading="lazy" /></span> + <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-117.svg" alt="图 117" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad {\text{$\ce{AlCl3}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-118.svg" alt="图 118" loading="lazy" /></span></p>
@@ -201,7 +201,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>用不大于 6 个碳原子的有机原料及必要的有机、无机试剂合成下列化合物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-128.svg" alt="图 128" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-128.svg" alt="图 128" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> 参考路线：</p>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-129.svg" alt="图 129" loading="lazy" /></span> + <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-130.svg" alt="图 130" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad {\text{$\ce{FeBr3}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-131.svg" alt="图 131" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad THF\quad}]{\text{\quad Mg\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-132.svg" alt="图 132" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad {\text{$\ce{H+}$}}\quad}]{\text{\quad {\text{$\ce{CO2}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-133.svg" alt="图 133" loading="lazy" /></span> <span class="tex-math">\;\xrightarrow[\text{\quad \quad}]{\text{\quad {\text{$\ce{SOCl2}$}}\quad}}\;</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-134.svg" alt="图 134" loading="lazy" /></span></p>
@@ -286,7 +286,7 @@ title: "2016 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <p>某未知化合物 A（<span class="tex-math">\text{$\ce{C11H15NO}$}</span>），不溶于水和稀酸，在 NaOH 溶液中回流水解得到产物 B，B 为对甲基苯胺。已知 A 的红外光谱图为：3106 cm<span class="tex-math">^{-1}</span> 强，尖；3100–3000 cm<span class="tex-math">^{-1}</span>，弱；1660 cm<span class="tex-math">^{-1}</span>，强；1600–1500 cm<span class="tex-math">^{-1}</span>，中强；820 cm<span class="tex-math">^{-1}</span>，强。核磁共振谱：<span class="tex-math">\delta</span> 7.7（1H，宽），<span class="tex-math">\delta</span> 7.05–7.5（4H，m），<span class="tex-math">\delta</span> 2.4（3H，s），<span class="tex-math">\delta</span> 2.3（2H，t），<span class="tex-math">\delta</span> 1.7（2H，m），<span class="tex-math">\delta</span> 1.0（3H，t）；请推测化合物 A 的结构，并对红外和核磁的谱峰进行归属。</p>
 <p><strong>【解答】</strong> </p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-154.svg" alt="图 154" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2016-spring-final-a-with-answers-fig-154.svg" alt="图 154" loading="lazy" /></span></div>
 </div>
 <p>IR：3106 cm<span class="tex-math">^{-1}</span>，强，尖，N–H 伸缩振动；</p>
 <p>3100–3000 cm<span class="tex-math">^{-1}</span>，弱，苯环上 C–H 伸缩振动；</p>

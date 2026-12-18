@@ -6,7 +6,7 @@ title: "2020 年春季学期博士生资格考试代数试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-algebra.pdf) · [⬇️ 下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-algebra.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/latex/2020-spring-qual-algebra/2020-spring-qual-algebra.tex)
+[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-algebra.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/latex/2020-spring-qual-algebra/2020-spring-qual-algebra.tex)
 
 </div>
 

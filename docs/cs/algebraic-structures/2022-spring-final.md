@@ -6,7 +6,7 @@ title: "2022 年春季学期代数结构期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/pdf/2022-spring-final.pdf) · [⬇️ 下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2022-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2022-spring-final/2022-spring-final.tex)
+[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 

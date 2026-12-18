@@ -6,7 +6,7 @@ title: "2014 年秋季学期线性电子线路（B）期末试卷（A 卷）参�
 
 <div class="exam-links">
 
-阅读：[试题](/cs/analog-electronics/2014-fall-final-b) / **答案** / [试题+答案](/cs/analog-electronics/2014-fall-final-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/pdf/2014-fall-final-b-answers.pdf) · [⬇️ 下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-fall-final-b-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-fall-final-b/2014-fall-final-b.tex)
+[试题](/cs/analog-electronics/2014-fall-final-b) / **答案** / [试题+答案](/cs/analog-electronics/2014-fall-final-b-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-fall-final-b/2014-fall-final-b.tex)
 
 </div>
 
@@ -117,7 +117,7 @@ title: "2014 年秋季学期线性电子线路（B）期末试卷（A 卷）参�
 <div class="exam-body" v-pre>
 <p>1）幅频波特图与相频波特图（原卷手绘）：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2014-fall-final-b-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/2014-fall-final-b-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2014-fall-final-b-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/analog-electronics/2014-fall-final-b-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 <p>2）<span class="tex-math">F_{\max} = 10^{-3}</span>；</p>
 <p>（原卷手写演算： <span class="tex-math tex-display">\begin{gather*}

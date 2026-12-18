@@ -6,7 +6,7 @@ title: "2020 年秋季学期数学分析 B3 期末试卷（回忆版）及参考
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b3/2020-fall-final) / [答案](/math/mathematical-analysis-b3/2020-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/math/mathematical-analysis-b3/2020-fall-final) / [答案](/math/mathematical-analysis-b3/2020-fall-final-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 

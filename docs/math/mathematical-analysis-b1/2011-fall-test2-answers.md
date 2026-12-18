@@ -6,7 +6,7 @@ title: "2011 年秋季学期数学分析 B1 第二次测试试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b1/2011-fall-test2) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2011-fall-test2-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2011-fall-test2-answers.pdf) · [⬇️ 下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2011-fall-test2-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2011-fall-test2/2011-fall-test2.tex)
+[试题](/math/mathematical-analysis-b1/2011-fall-test2) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2011-fall-test2-with-answers) · [下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2011-fall-test2-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2011-fall-test2/2011-fall-test2.tex)
 
 </div>
 

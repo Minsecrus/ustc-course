@@ -6,7 +6,7 @@ title: "2008 年秋季学期数学分析 B1 期末试卷（B 卷）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-b1/2008-fall-final-b) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2008-fall-final-b-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2008-fall-final-b-answers.pdf) · [⬇️ 下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2008-fall-final-b-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2008-fall-final-b/2008-fall-final-b.tex)
+[试题](/math/mathematical-analysis-b1/2008-fall-final-b) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2008-fall-final-b-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2008-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2008-fall-final-b/2008-fall-final-b.tex)
 
 </div>
 

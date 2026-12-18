@@ -6,7 +6,7 @@ title: "2014 年春季学期数学分析 B2 第一次测试试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b2/2014-spring-test1-answers) / [试题+答案](/math/mathematical-analysis-b2/2014-spring-test1-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2014-spring-test1.pdf) · [⬇️ 下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2014-spring-test1.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2014-spring-test1/2014-spring-test1.tex)
+**试题** / [答案](/math/mathematical-analysis-b2/2014-spring-test1-answers) / [试题+答案](/math/mathematical-analysis-b2/2014-spring-test1-with-answers) · [下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2014-spring-test1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2014-spring-test1/2014-spring-test1.tex)
 
 </div>
 

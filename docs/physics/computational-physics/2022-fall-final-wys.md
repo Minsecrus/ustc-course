@@ -6,7 +6,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（吴雨生班）（
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/computational-physics/2022-fall-final-wys-answers) / [试题+答案](/physics/computational-physics/2022-fall-final-wys-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2022-fall-final-wys.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-wys.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-wys/2022-fall-final-wys.tex)
+**试题** / [答案](/physics/computational-physics/2022-fall-final-wys-answers) / [试题+答案](/physics/computational-physics/2022-fall-final-wys-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-wys.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-wys/2022-fall-final-wys.tex)
 
 </div>
 

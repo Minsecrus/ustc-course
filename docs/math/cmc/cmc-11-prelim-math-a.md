@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛初赛（数学类 A 卷）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-11-prelim-math-a-answers) / [试题+答案](/math/cmc/cmc-11-prelim-math-a-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-11-prelim-math-a.pdf) · [⬇️ 下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-a/cmc-11-prelim-math-a.tex)
+**试题** / [答案](/math/cmc/cmc-11-prelim-math-a-answers) / [试题+答案](/math/cmc/cmc-11-prelim-math-a-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-a/cmc-11-prelim-math-a.tex)
 
 </div>
 

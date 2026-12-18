@@ -6,7 +6,7 @@ title: "2020 年秋季学期理论力学期末试卷（潘海俊班）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-phj.pdf) · [⬇️ 下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-phj.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2020-fall-final-phj/2020-fall-final-phj.tex)
+[下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-phj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2020-fall-final-phj/2020-fall-final-phj.tex)
 
 </div>
 
@@ -42,10 +42,10 @@ title: "2020 年秋季学期理论力学期末试卷（潘海俊班）"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2020-fall-final-phj-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
-图 1：Problem 3 图
+<p><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2020-fall-final-phj-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
+图 1：Problem 3 图</p>
 </div>
-</div></dd>
+</dd>
 <dt><span>Problem 4</span></dt>
 <dd>
 <p>某粒子在有心力作用下运动时的轨道方程为 <span class="tex-math">r=r_0\exp(a\theta)</span>，当 <span class="tex-math">\theta=0</span> 时，粒子的速度为 <span class="tex-math">v_0</span> 求：</p>
@@ -60,7 +60,10 @@ title: "2020 年秋季学期理论力学期末试卷（潘海俊班）"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>无穷远处所吸收的粒子的截面 <span class="tex-math">\sigma</span></p></dd></dl></dd></dl>
+<p>无穷远处所吸收的粒子的截面 <span class="tex-math">\sigma</span></p>
+</dd>
+</dl>
+</dd>
 <dt><span>Problem 5</span></dt>
 <dd>
 <p>已知 Hamilton 量描述的体系为 <span class="tex-math tex-display">H=\frac{1}{2m}(p^2+m^2\omega^2q^2)\cos(\Omega t)</span> 用 Hamilton-Jacobi 方法求解 <span class="tex-math">p(t),q(t)</span>，其中 <span class="tex-math">p(0)=p_0</span>，<span class="tex-math">q(0)=0</span></p>
@@ -72,4 +75,5 @@ title: "2020 年秋季学期理论力学期末试卷（潘海俊班）"
 <p>(2) 粒子在竖直向下的重力场中做一维运动</p>
 <p>证明初始时刻四个相空间的点 <span class="tex-math">(0,0)</span>，<span class="tex-math">(x,0)</span>，<span class="tex-math">(0,p)</span>，<span class="tex-math">(x,p)</span> 在经演化后面积不变</p>
 </dd>
+</dl>
 </div>

@@ -6,7 +6,7 @@ title: "2019 年春季学期数学分析 B2 期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b2/2019-spring-midterm-answers) / [试题+答案](/math/mathematical-analysis-b2/2019-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-midterm.pdf) · [⬇️ 下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-midterm/2019-spring-midterm.tex)
+**试题** / [答案](/math/mathematical-analysis-b2/2019-spring-midterm-answers) / [试题+答案](/math/mathematical-analysis-b2/2019-spring-midterm-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-midterm/2019-spring-midterm.tex)
 
 </div>
 

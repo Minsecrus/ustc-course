@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程期末试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-final-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final.pdf) · [⬇️ 下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final/2020-spring-final.tex)
+**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-final-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 

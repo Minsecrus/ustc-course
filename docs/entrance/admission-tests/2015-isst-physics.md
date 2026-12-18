@@ -6,7 +6,7 @@ title: "2015 年中国科学技术大学自主选拔学业能力测试物理探�
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/pdf/2015-isst-physics.pdf) · [⬇️ 下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-physics.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-physics/2015-isst-physics.tex)
+[下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-physics.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-physics/2015-isst-physics.tex)
 
 </div>
 

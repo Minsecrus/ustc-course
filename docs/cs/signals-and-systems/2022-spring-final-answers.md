@@ -6,7 +6,7 @@ title: "2022 年春季学期信号与系统期末试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2022-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2022-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2022-spring-final-answers.pdf) · [⬇️ 下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2022-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2022-spring-final/2022-spring-final.tex)
+[试题](/cs/signals-and-systems/2022-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2022-spring-final-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2022-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -63,7 +63,7 @@ X[3]&amp;=1-2+2j=-1+2j
 =\frac{z^2-\frac12z-3}{z^2+\frac16z-\frac13}
 =\frac{(z-2)(z+\frac32)}{(z-\frac12)(z+\frac23)}</span> 零极点图与幅频响应（<span class="tex-math">z=e^{j\Omega}</span>）如下，为全通系统：</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-final-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2022-spring-final-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>

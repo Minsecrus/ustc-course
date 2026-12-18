@@ -6,7 +6,7 @@ title: "2004 年春季学期热学期中试卷（物理系 1、2 班及材料系
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/thermal-physics/2004-spring-midterm-answers) / [试题+答案](/physics/thermal-physics/2004-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/2004-spring-midterm.pdf) · [⬇️ 下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-midterm/2004-spring-midterm.tex)
+**试题** / [答案](/physics/thermal-physics/2004-spring-midterm-answers) / [试题+答案](/physics/thermal-physics/2004-spring-midterm-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-midterm/2004-spring-midterm.tex)
 
 </div>
 

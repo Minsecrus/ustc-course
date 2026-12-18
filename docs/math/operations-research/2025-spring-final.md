@@ -6,7 +6,7 @@ title: "2025 年春季学期运筹学基础期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/operations-research/pdf/2025-spring-final.pdf) · [⬇️ 下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/operations-research/pdf/2025-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/operations-research/latex/2025-spring-final/2025-spring-final.tex)
+[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/operations-research/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/operations-research/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 

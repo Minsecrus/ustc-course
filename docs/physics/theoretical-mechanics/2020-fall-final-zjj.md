@@ -6,7 +6,7 @@ title: "2020 年秋季学期理论力学期末试卷（朱界杰班）"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-zjj.pdf) · [⬇️ 下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-zjj.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2020-fall-final-zjj/2020-fall-final-zjj.tex)
+[下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2020-fall-final-zjj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2020-fall-final-zjj/2020-fall-final-zjj.tex)
 
 </div>
 
@@ -66,10 +66,10 @@ title: "2020 年秋季学期理论力学期末试卷（朱界杰班）"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2020-fall-final-zjj-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
-图 1：Problem 3 图
+<p><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2020-fall-final-zjj-fig-01.svg" alt="图 1" loading="lazy" /></span><br />
+图 1：Problem 3 图</p>
 </div>
-</div></dd>
+</dd>
 <dt><span>五、</span></dt>
 <dd>
 <p>用广义坐标 <span class="tex-math">(\theta,\phi)</span> 描述摆长为 <span class="tex-math">l</span>，摆球质量为 <span class="tex-math">m</span> 的球面摆（<span class="tex-math">\theta</span> 为摆线与铅锤方向的夹角，<span class="tex-math">\phi</span> 为摆球相对于悬挂点在水平面投影的方位角）。</p>
@@ -80,7 +80,8 @@ title: "2020 年秋季学期理论力学期末试卷（朱界杰班）"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>使用 <em>Routh</em> 变换得出等效拉氏量 <span class="tex-math">\widetilde L(\theta,\dot\theta)</span></p></dd></dl></dd></dl>
+<p>使用 <em>Routh</em> 变换得出等效拉氏量 <span class="tex-math">\widetilde L(\theta,\dot\theta)</span></p>
+</dd>
 <dt><span>(3)</span></dt>
 <dd>
 <p>对等效拉氏量 <span class="tex-math">\widetilde L(\theta,\dot\theta)</span> 用 <em>Legendre</em> 变换求出等效 Hamilton 量 <span class="tex-math">\widetilde H(\theta,p_\theta)</span></p>
@@ -89,8 +90,11 @@ title: "2020 年秋季学期理论力学期末试卷（朱界杰班）"
 <dd>
 <p>用 <em>Hamilton–Jacobi</em> 方法求出等效 Hamilton 量 <span class="tex-math">\widetilde H(\theta,p_\theta)</span> 的主函数 <span class="tex-math">S(t,\theta)</span></p>
 </dd>
+</dl>
+</dd>
 <dt><span>六、</span></dt>
 <dd>
 <p>某粒子在一无限深方势阱中运动，初始动量为 <span class="tex-math">T_0</span>，势阱宽度为 <span class="tex-math">a</span>。现将势阱宽度由 <span class="tex-math">a</span> 缓慢变化为 <span class="tex-math">2a</span>，求其末态动能 <span class="tex-math">T</span>。其势阱势能分布如下： <span class="tex-math tex-display">V=\begin{cases}0 &amp; 0&lt;x&lt;a\\ \infty &amp; x&lt;0,\ x&gt;a\end{cases}</span></p>
 </dd>
+</dl>
 </div>

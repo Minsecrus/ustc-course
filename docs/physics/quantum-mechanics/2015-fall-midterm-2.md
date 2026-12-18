@@ -6,7 +6,7 @@ title: "2015 年秋季学期量子力学（A）期中试卷（石名俊班）（
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2015-fall-midterm-2.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2015-fall-midterm-2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2015-fall-midterm-2/2015-fall-midterm-2.tex)
+[下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2015-fall-midterm-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2015-fall-midterm-2/2015-fall-midterm-2.tex)
 
 </div>
 
@@ -92,7 +92,7 @@ title: "2015 年秋季学期量子力学（A）期中试卷（石名俊班）（
 <dd>
 <p><strong>(MZ 干涉仪)</strong> 考虑双值量子系统经过 MZ 干涉仪的过程. 其中的分束器都是 <span class="tex-math">50:50</span> 类型的, 也就是我们说的 Hadamard 变换.</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2015-fall-midterm-2-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 <dl class="exam-list">
 <dt><span>•</span></dt>

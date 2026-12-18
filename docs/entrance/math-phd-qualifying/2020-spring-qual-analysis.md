@@ -6,7 +6,7 @@ title: "2020 年春季学期博士生资格考试分析试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-analysis.pdf) · [⬇️ 下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-analysis.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/latex/2020-spring-qual-analysis/2020-spring-qual-analysis.tex)
+[下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-phd-qualifying/pdf/2020-spring-qual-analysis.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-phd-qualifying/latex/2020-spring-qual-analysis/2020-spring-qual-analysis.tex)
 
 </div>
 

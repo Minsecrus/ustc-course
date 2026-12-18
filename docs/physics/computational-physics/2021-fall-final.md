@@ -6,7 +6,7 @@ title: "2021 年秋季学期计算物理（B）期末试卷（回忆版）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/physics/computational-physics/2021-fall-final-answers) / [试题+答案](/physics/computational-physics/2021-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/pdf/2021-fall-final.pdf) · [⬇️ 下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2021-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2021-fall-final/2021-fall-final.tex)
+**试题** / [答案](/physics/computational-physics/2021-fall-final-answers) / [试题+答案](/physics/computational-physics/2021-fall-final-with-answers) · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2021-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 

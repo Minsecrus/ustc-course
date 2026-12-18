@@ -6,7 +6,7 @@ title: "2022 年春季学期最优化算法期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/optimization-algorithms/pdf/2022-spring-final.pdf) · [⬇️ 下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/optimization-algorithms/pdf/2022-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/optimization-algorithms/latex/2022-spring-final/2022-spring-final.tex)
+[下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/optimization-algorithms/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/optimization-algorithms/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 

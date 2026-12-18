@@ -6,7 +6,7 @@ title: "2021 年春季学期微分方程 II（H）期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/modern-pde/2021-spring-midterm-h) / [答案](/math/modern-pde/2021-spring-midterm-h-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/pdf/2021-spring-midterm-h-with-answers.pdf) · [⬇️ 下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
+[试题](/math/modern-pde/2021-spring-midterm-h) / [答案](/math/modern-pde/2021-spring-midterm-h-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
 
 </div>
 

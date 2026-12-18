@@ -6,7 +6,7 @@ title: "2020 年秋季学期数字逻辑电路期末模拟试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/digital-circuits/2020-fall-mock) / **答案** / [试题+答案](/cs/digital-circuits/2020-fall-mock-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/pdf/2020-fall-mock-answers.pdf) · [⬇️ 下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2020-fall-mock-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2020-fall-mock/2020-fall-mock.tex)
+[试题](/cs/digital-circuits/2020-fall-mock) / **答案** / [试题+答案](/cs/digital-circuits/2020-fall-mock-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2020-fall-mock-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2020-fall-mock/2020-fall-mock.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "第 6 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-阅读：[试题](/math/cmc/cmc-06-final-math-upper) / [答案](/math/cmc/cmc-06-final-math-upper-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-06-final-math-upper-with-answers.pdf) · [⬇️ 下载 PDF（135 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-math-upper-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-math-upper/cmc-06-final-math-upper.tex)
+[试题](/math/cmc/cmc-06-final-math-upper) / [答案](/math/cmc/cmc-06-final-math-upper-answers) / **试题+答案** · [下载 PDF（135 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-math-upper-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-math-upper/cmc-06-final-math-upper.tex)
 
 </div>
 

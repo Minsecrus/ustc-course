@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 A3 期末试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-a3/2023-fall-final) / [答案](/math/mathematical-analysis-a3/2023-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/pdf/2023-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2023-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2023-fall-final/2023-fall-final.tex)
+[试题](/math/mathematical-analysis-a3/2023-fall-final) / [答案](/math/mathematical-analysis-a3/2023-fall-final-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a3/pdf/2023-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a3/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 

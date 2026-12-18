@@ -6,7 +6,7 @@ title: "第 1 届全国大学生数学竞赛决赛（数学类）试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/cmc/cmc-01-final-math-answers) / [试题+答案](/math/cmc/cmc-01-final-math-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-01-final-math.pdf) · [⬇️ 下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-math.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-math/cmc-01-final-math.tex)
+**试题** / [答案](/math/cmc/cmc-01-final-math-answers) / [试题+答案](/math/cmc/cmc-01-final-math-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-math/cmc-01-final-math.tex)
 
 </div>
 

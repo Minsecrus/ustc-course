@@ -6,7 +6,7 @@ title: "2018 年春季学期编译原理期中试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/compilers/2018-spring-midterm-answers) / [试题+答案](/cs/compilers/2018-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/pdf/2018-spring-midterm.pdf) · [⬇️ 下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
+**试题** / [答案](/cs/compilers/2018-spring-midterm-answers) / [试题+答案](/cs/compilers/2018-spring-midterm-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 

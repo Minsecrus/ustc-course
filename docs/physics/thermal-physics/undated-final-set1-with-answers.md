@@ -6,7 +6,7 @@ title: "热学期末试卷（第一套）及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermal-physics/undated-final-set1) / [答案](/physics/thermal-physics/undated-final-set1-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/pdf/undated-final-set1-with-answers.pdf) · [⬇️ 下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
+[试题](/physics/thermal-physics/undated-final-set1) / [答案](/physics/thermal-physics/undated-final-set1-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
 
 </div>
 
@@ -70,7 +70,7 @@ H=U+pV \qquad\text{(5)}
 </div>
 <p><strong>【解答】</strong> （原卷解答仅给出下列两图）</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/thermal-physics/undated-final-set1-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/thermal-physics/undated-final-set1-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/physics/thermal-physics/undated-final-set1-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/physics/thermal-physics/undated-final-set1-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></p>
 </div>
 </dd>
 </dl>

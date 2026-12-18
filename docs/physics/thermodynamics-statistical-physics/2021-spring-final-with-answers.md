@@ -6,7 +6,7 @@ title: "2021 年春季学期热力学与统计物理（A）期末试卷及参考
 
 <div class="exam-links">
 
-阅读：[试题](/physics/thermodynamics-statistical-physics/2021-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2021-spring-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/pdf/2021-spring-final-with-answers.pdf) · [⬇️ 下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2021-spring-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2021-spring-final/2021-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2021-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2021-spring-final-answers) / **试题+答案** · [下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2021-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 

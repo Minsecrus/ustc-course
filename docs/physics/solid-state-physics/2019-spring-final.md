@@ -6,7 +6,7 @@ title: "2019 年春季学期固体物理（A）期末试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/pdf/2019-spring-final.pdf) · [⬇️ 下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2019-spring-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2019-spring-final/2019-spring-final.tex)
+[下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/solid-state-physics/pdf/2019-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/solid-state-physics/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 

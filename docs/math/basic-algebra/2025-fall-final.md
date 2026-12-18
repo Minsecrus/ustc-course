@@ -6,7 +6,7 @@ title: "2025 年秋季学期代数学基础期末试卷（A 卷）"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/basic-algebra/2025-fall-final-answers) / [试题+答案](/math/basic-algebra/2025-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/pdf/2025-fall-final.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2025-fall-final/2025-fall-final.tex)
+**试题** / [答案](/math/basic-algebra/2025-fall-final-answers) / [试题+答案](/math/basic-algebra/2025-fall-final-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 

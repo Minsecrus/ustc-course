@@ -6,7 +6,7 @@ title: "2023 年春季学期信号与系统期中试卷参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2023-spring-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/2023-spring-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-answers.pdf) · [⬇️ 下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2023-spring-midterm/2023-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2023-spring-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/2023-spring-midterm-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2023-spring-midterm/2023-spring-midterm.tex)
 
 </div>
 
@@ -25,12 +25,12 @@ title: "2023 年春季学期信号与系统期中试卷参考解答"
 &amp;=(t+1)u(t+1)+tu(t)-(t-1)u(t-1)-(t-2)u(t-2).
 \end{aligned}</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 <p>3. <span class="tex-math">\sum_{k=-\infty}^{n}x[k]</span>：<span class="tex-math">n=-2,-1,0,1,2,3</span> 时依次为 <span class="tex-math">1,3,6,9,12,14</span>，<span class="tex-math">n\geqslant 4</span> 时恒为 <span class="tex-math">15</span>，<span class="tex-math">n&lt;-2</span> 时为 <span class="tex-math">0</span>；</p>
 <p><span class="tex-math">\Delta x[n]=x[n]-x[n-1]</span>：<span class="tex-math">n=-2,-1,0</span> 时为 <span class="tex-math">1</span>，<span class="tex-math">n=3,4,5</span> 时为 <span class="tex-math">-1</span>，其余为 <span class="tex-math">0</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>二、</span></dt>

@@ -62,15 +62,14 @@ def header_bar(repo, branch, disc, cslug, u, mode):
         tabs = []
         for m, suf, _, lbl in VARIANTS:
             tabs.append(f'**{lbl}**' if m == mode else f'[{lbl}](/{disc}/{cslug}/{u["name"]}{suf})')
-        parts.append('阅读：' + ' / '.join(tabs))
+        parts.append(' / '.join(tabs))
     pdfkey = next(k for m, _, k, _ in VARIANTS if m == mode)
     pdf = u.get(pdfkey) or u.get('pdf')
     if pdf:
         size = (ROOT / pdf).stat().st_size
-        parts.append(f'[📄 查看 PDF]({gh_blob(repo, branch, pdf)})')
-        parts.append(f'[⬇️ 下载 PDF（{fmt_size(size)}）]({gh_raw(repo, branch, pdf)})')
+        parts.append(f'[下载 PDF（{fmt_size(size)}）]({gh_raw(repo, branch, pdf)})')
     if u.get('tex'):
-        parts.append(f'[🧾 LaTeX 源码]({gh_blob(repo, branch, u["tex"])})')
+        parts.append(f'[LaTeX 源码]({gh_blob(repo, branch, u["tex"])})')
     return '<div class="exam-links">\n\n' + ' · '.join(parts) + '\n\n</div>'
 
 
@@ -169,8 +168,7 @@ def main():
         for m in ms:
             groups.setdefault((m['group_order'], m['group']), []).append(m)
         sb = []
-        idx = [f'# {dtitle}', '',
-               f'> 共 **{len(ms)}** 门课程、**{sum(len(m["units"]) for m in ms)}** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`{repo}`](https://github.com/{repo})。', '']
+        idx = [f'# {dtitle}', '']
         for (_, gname), gms in sorted(groups.items()):
             gms.sort(key=lambda m: m['slug'])
             idx += [f'## {gname}', '', '| 课程 | 试卷数 | 年份范围 |', '| :--- | :---: | :---: |']
@@ -203,13 +201,12 @@ def write_course_page(repo, branch, m):
     d = DOCS / disc / cslug
     d.mkdir(parents=True, exist_ok=True)
     lines = [f'# {m["title"]}', '',
-             f'> 仓库目录：[`courses/{m["slug"]}/`]({gh_tree(repo, branch, "courses/" + m["slug"])}) · 共 **{len(m["units"])}** 份试卷，其中 **{sum(1 for u in m["units"] if u.get("has_answers"))}** 份附参考解答', '',
              '| 试卷 | 在线阅读 | PDF | LaTeX |', '| :--- | :--- | :--- | :---: |']
     for u in m['units']:
         base = f'/{disc}/{cslug}/{u["name"]}'
         if u.get('has_answers'):
-            read = f'[试题]({base}) · [答案]({base}-answers) · [试题+答案]({base}-with-answers)'
-            pdf = ' · '.join(f'[{lbl}]({gh_raw(repo, branch, u[k])})' for k, lbl in
+            read = f'[试题]({base})<br>[答案]({base}-answers)<br>[试题+答案]({base}-with-answers)'
+            pdf = '<br>'.join(f'[{lbl}]({gh_raw(repo, branch, u[k])})' for k, lbl in
                              (('pdf', '试题'), ('pdf_answers', '答案'), ('pdf_with_answers', '试题+答案')) if u.get(k))
         else:
             read = f'[试题]({base})'

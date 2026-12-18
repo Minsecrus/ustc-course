@@ -6,7 +6,7 @@ title: "2021 年秋季学期理论力学期末试卷（潘海俊班）参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/physics/theoretical-mechanics/2021-fall-final-phj) / **答案** / [试题+答案](/physics/theoretical-mechanics/2021-fall-final-phj-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/2021-fall-final-phj-answers.pdf) · [⬇️ 下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2021-fall-final-phj-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2021-fall-final-phj/2021-fall-final-phj.tex)
+[试题](/physics/theoretical-mechanics/2021-fall-final-phj) / **答案** / [试题+答案](/physics/theoretical-mechanics/2021-fall-final-phj-with-answers) · [下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2021-fall-final-phj-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2021-fall-final-phj/2021-fall-final-phj.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/math/time-series-analysis/2017-fall-final-a) / [答案](/math/time-series-analysis/2017-fall-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/pdf/2017-fall-final-a-with-answers.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
+[试题](/math/time-series-analysis/2017-fall-final-a) / [答案](/math/time-series-analysis/2017-fall-final-a-answers) / **试题+答案** · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
 
 </div>
 

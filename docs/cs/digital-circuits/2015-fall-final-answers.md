@@ -6,7 +6,7 @@ title: "2015 年秋季学期数字逻辑电路期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/cs/digital-circuits/2015-fall-final) / **答案** / [试题+答案](/cs/digital-circuits/2015-fall-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/pdf/2015-fall-final-answers.pdf) · [⬇️ 下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2015-fall-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2015-fall-final/2015-fall-final.tex)
+[试题](/cs/digital-circuits/2015-fall-final) / **答案** / [试题+答案](/cs/digital-circuits/2015-fall-final-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/digital-circuits/pdf/2015-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/digital-circuits/latex/2015-fall-final/2015-fall-final.tex)
 
 </div>
 

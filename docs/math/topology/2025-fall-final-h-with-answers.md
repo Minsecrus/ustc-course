@@ -6,7 +6,7 @@ title: "2025 年秋季学期拓扑学（H）期末试卷（A 卷）及参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/math/topology/2025-fall-final-h) / [答案](/math/topology/2025-fall-final-h-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/pdf/2025-fall-final-h-with-answers.pdf) · [⬇️ 下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2025-fall-final-h-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2025-fall-final-h/2025-fall-final-h.tex)
+[试题](/math/topology/2025-fall-final-h) / [答案](/math/topology/2025-fall-final-h-answers) / **试题+答案** · [下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2025-fall-final-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2025-fall-final-h/2025-fall-final-h.tex)
 
 </div>
 

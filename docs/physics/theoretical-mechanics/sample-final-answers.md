@@ -6,7 +6,7 @@ title: "理论力学期末试卷（样卷）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/theoretical-mechanics/sample-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/sample-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/sample-final-answers.pdf) · [⬇️ 下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/sample-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/sample-final/sample-final.tex)
+[试题](/physics/theoretical-mechanics/sample-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/sample-final-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/sample-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/sample-final/sample-final.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2023 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/2023-spring-midterm) / [答案](/cs/signals-and-systems/2023-spring-midterm-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-with-answers.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2023-spring-midterm/2023-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2023-spring-midterm) / [答案](/cs/signals-and-systems/2023-spring-midterm-answers) / **试题+答案** · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2023-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2023-spring-midterm/2023-spring-midterm.tex)
 
 </div>
 
@@ -33,7 +33,7 @@ title: "2023 年春季学期信号与系统期中试卷及参考解答"
 </dd>
 </dl>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 <p><strong>【解答】</strong> 1. <span class="tex-math">x(t)=u(t+1)-u(t)+2u(t)-2u(t-1)+u(t-1)-u(t-2)=u(t+1)+u(t)-u(t-1)-u(t-2)</span>；</p>
 <p><span class="tex-math">x[n]=u[n+2]+u[n+1]+u[n]-u[n-3]-u[n-4]-u[n-5]</span>。</p>
@@ -43,12 +43,12 @@ title: "2023 年春季学期信号与系统期中试卷及参考解答"
 &amp;=(t+1)u(t+1)+tu(t)-(t-1)u(t-1)-(t-2)u(t-2).
 \end{aligned}</span></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></p>
 </div>
 <p>3. <span class="tex-math">\sum_{k=-\infty}^{n}x[k]</span>：<span class="tex-math">n=-2,-1,0,1,2,3</span> 时依次为 <span class="tex-math">1,3,6,9,12,14</span>，<span class="tex-math">n\geqslant 4</span> 时恒为 <span class="tex-math">15</span>，<span class="tex-math">n&lt;-2</span> 时为 <span class="tex-math">0</span>；</p>
 <p><span class="tex-math">\Delta x[n]=x[n]-x[n-1]</span>：<span class="tex-math">n=-2,-1,0</span> 时为 <span class="tex-math">1</span>，<span class="tex-math">n=3,4,5</span> 时为 <span class="tex-math">-1</span>，其余为 <span class="tex-math">0</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>二、</span></dt>
@@ -176,7 +176,7 @@ title: "2023 年春季学期信号与系统期中试卷及参考解答"
 <dd>
 <p>某连续时间 LTI 系统单位冲激响应 <span class="tex-math">h(t)</span> 和输入 <span class="tex-math">\tilde x(t)</span> 如下图所示，试求其输出 <span class="tex-math">y(t)</span>，并概画出它的波形。<strong>（12 分）</strong></p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2023-spring-midterm-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></p>
 </div>
 <p><strong>【解答】</strong> <span class="tex-math">h'(t)=\dfrac1T[u(t)-u(t-T)]-\dfrac1T[u(t-T)-u(t-2T)]</span>， <span class="tex-math">h''(t)=\dfrac1T\delta(t)-\dfrac2T\delta(t-T)+\dfrac1T\delta(t-2T)</span>。</p>
 <p>由于 <span class="tex-math">\tilde x(t)</span> 以 <span class="tex-math">T</span> 为周期， <span class="tex-math tex-display">\tilde x(t)*h''(t)=\frac1T\bigl[\tilde x(t)-2\tilde x(t-T)+\tilde x(t-2T)\bigr]=0

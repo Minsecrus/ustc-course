@@ -6,7 +6,7 @@ title: "理论力学期中试卷（样卷）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/physics/theoretical-mechanics/sample-midterm) / **答案** / [试题+答案](/physics/theoretical-mechanics/sample-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/pdf/sample-midterm-answers.pdf) · [⬇️ 下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/sample-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/sample-midterm/sample-midterm.tex)
+[试题](/physics/theoretical-mechanics/sample-midterm) / **答案** / [试题+答案](/physics/theoretical-mechanics/sample-midterm-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/sample-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/sample-midterm/sample-midterm.tex)
 
 </div>
 

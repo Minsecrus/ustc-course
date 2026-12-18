@@ -6,7 +6,7 @@ title: "第 17 届全国大学生数学竞赛决赛（非数学 A 类）试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-17-final-nonmath-a.pdf) · [⬇️ 下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-17-final-nonmath-a.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-17-final-nonmath-a/cmc-17-final-nonmath-a.tex)
+[下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-17-final-nonmath-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-17-final-nonmath-a/cmc-17-final-nonmath-a.tex)
 
 </div>
 

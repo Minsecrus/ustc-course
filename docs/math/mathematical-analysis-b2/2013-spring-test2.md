@@ -6,7 +6,7 @@ title: "2013 年春季学期数学分析 B2 第二次测试试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b2/2013-spring-test2-answers) / [试题+答案](/math/mathematical-analysis-b2/2013-spring-test2-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2013-spring-test2.pdf) · [⬇️ 下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2013-spring-test2.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2013-spring-test2/2013-spring-test2.tex)
+**试题** / [答案](/math/mathematical-analysis-b2/2013-spring-test2-answers) / [试题+答案](/math/mathematical-analysis-b2/2013-spring-test2-with-answers) · [下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2013-spring-test2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2013-spring-test2/2013-spring-test2.tex)
 
 </div>
 

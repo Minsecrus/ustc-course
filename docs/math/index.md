@@ -1,7 +1,5 @@
 # 数学类
 
-> 共 **38** 门课程、**401** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
-
 ## 分析与方程
 
 | 课程 | 试卷数 | 年份范围 |

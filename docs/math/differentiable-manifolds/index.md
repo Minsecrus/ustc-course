@@ -1,7 +1,5 @@
 # 微分流形
 
-> 仓库目录：[`courses/math/differentiable-manifolds/`](https://github.com/Minsecrus/ustc-course/tree/main/courses/math/differentiable-manifolds) · 共 **10** 份试卷，其中 **0** 份附参考解答
-
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2025 年秋季学期微分流形期末试卷 | [试题](/math/differentiable-manifolds/2025-fall-final) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differentiable-manifolds/pdf/2025-fall-final.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differentiable-manifolds/latex/2025-fall-final/2025-fall-final.tex) |

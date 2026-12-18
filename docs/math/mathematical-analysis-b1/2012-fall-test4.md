@@ -6,7 +6,7 @@ title: "2012 年秋季学期数学分析 B1 第四次测试试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/math/mathematical-analysis-b1/2012-fall-test4-answers) / [试题+答案](/math/mathematical-analysis-b1/2012-fall-test4-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/pdf/2012-fall-test4.pdf) · [⬇️ 下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2012-fall-test4.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2012-fall-test4/2012-fall-test4.tex)
+**试题** / [答案](/math/mathematical-analysis-b1/2012-fall-test4-answers) / [试题+答案](/math/mathematical-analysis-b1/2012-fall-test4-with-answers) · [下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2012-fall-test4.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2012-fall-test4/2012-fall-test4.tex)
 
 </div>
 

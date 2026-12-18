@@ -6,7 +6,7 @@ title: "2003 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-阅读：**试题** / [答案](/cs/signals-and-systems/2003-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance.pdf) · [⬇️ 下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
+**试题** / [答案](/cs/signals-and-systems/2003-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2003 年硕士研究生入学考试信号与系统试卷"
 <dd>
 <p>某数字滤波器的方框图如下图<strong>左图</strong>所示，试求它的系统函数 <span class="tex-math">H(z)</span> 及其收敛域，写出系统零、极点，并回答它是 <strong>IIR</strong>、还是 <strong>FIR</strong> 滤波器？进一步，求出它对下图<strong>右图所示的周期输入信号</strong> <span class="tex-math">\tilde{x}[n]</span> 的响应或输出 <span class="tex-math">y[n]</span>。</p>
 <div class="center">
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
+<p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
 </dd>
 <dt><span>4.</span></dt>

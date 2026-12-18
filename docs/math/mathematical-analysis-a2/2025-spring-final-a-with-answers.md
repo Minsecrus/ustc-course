@@ -6,7 +6,7 @@ title: "2025 年春季学期数学分析 A2 期末试卷（A 卷）及参考解�
 
 <div class="exam-links">
 
-阅读：[试题](/math/mathematical-analysis-a2/2025-spring-final-a) / [答案](/math/mathematical-analysis-a2/2025-spring-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/pdf/2025-spring-final-a-with-answers.pdf) · [⬇️ 下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2025-spring-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2025-spring-final-a/2025-spring-final-a.tex)
+[试题](/math/mathematical-analysis-a2/2025-spring-final-a) / [答案](/math/mathematical-analysis-a2/2025-spring-final-a-answers) / **试题+答案** · [下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2025-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2025-spring-final-a/2025-spring-final-a.tex)
 
 </div>
 

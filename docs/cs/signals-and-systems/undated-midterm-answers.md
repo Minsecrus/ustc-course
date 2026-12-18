@@ -6,7 +6,7 @@ title: "信号与系统期中试卷（年份不详）参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/signals-and-systems/undated-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/undated-midterm-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/pdf/undated-midterm-answers.pdf) · [⬇️ 下载 PDF（30 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-midterm-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-midterm/undated-midterm.tex)
+[试题](/cs/signals-and-systems/undated-midterm) / **答案** / [试题+答案](/cs/signals-and-systems/undated-midterm-with-answers) · [下载 PDF（30 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/undated-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/undated-midterm/undated-midterm.tex)
 
 </div>
 

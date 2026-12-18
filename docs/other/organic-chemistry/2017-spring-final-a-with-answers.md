@@ -6,7 +6,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-阅读：[试题](/other/organic-chemistry/2017-spring-final-a) / [答案](/other/organic-chemistry/2017-spring-final-a-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-with-answers.pdf) · [⬇️ 下载 PDF（1017 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
+[试题](/other/organic-chemistry/2017-spring-final-a) / [答案](/other/organic-chemistry/2017-spring-final-a-answers) / **试题+答案** · [下载 PDF（1017 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 
@@ -113,12 +113,12 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dt><span>4.</span></dt>
 <dd>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-69.svg" alt="图 69" loading="lazy" /></span> <span class="tex-math">+</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-70.svg" alt="图 70" loading="lazy" /></span> <span class="tex-math">+</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-71.svg" alt="图 71" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{H$^+$}}</span>  <span class="tex-math">\xrightarrow[\text{2. heat}]{\text{1. CH$_3$I}}</span> </p>
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
 <p><strong>【解答】</strong> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-72.svg" alt="图 72" loading="lazy" /></span>， <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-73.svg" alt="图 73" loading="lazy" /></span>， <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-74.svg" alt="图 74" loading="lazy" /></span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{CH$_3$I（足量）}}</span> <span class="tex-math">\xrightarrow[\text{2) $\Delta$}]{\text{1) Ag$_2$O/H$_2$O}}</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{CH$_3$I（足量）}}</span> <span class="tex-math">\xrightarrow[\text{2) $\Delta$}]{\text{1) Ag$_2$O/H$_2$O}}</span></p>
 <p><strong>【解答】</strong> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-75.svg" alt="图 75" loading="lazy" /></span></p>
 </dd>
 <dt><span>6.</span></dt>
@@ -153,7 +153,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 </dd>
 <dt><span>12.</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{Na - Hg / EtOH}}</span></div>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{Na - Hg / EtOH}}</span></p>
 <p><strong>【解答】</strong> <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></p>
 </dd>
 </dl>
@@ -167,7 +167,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>从三个碳或三个碳以下的有机物起始合成</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-92.svg" alt="图 92" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-92.svg" alt="图 92" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-93.svg" alt="图 93" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{Mg-Hg}}</span> <span class="tex-math">\xrightarrow[\text{}]{\text{H$_2$O}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-94.svg" alt="图 94" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{$\triangle$}]{\text{Al$_2$O$_3$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-95.svg" alt="图 95" loading="lazy" /></span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-96.svg" alt="图 96" loading="lazy" /></span></p>
 <p><span class="tex-math">\xrightarrow[\text{EtONa}]{\text{CH$_2$(COOEt)$_2$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-97.svg" alt="图 97" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{OH$^-$}]{\text{H$_2$O}}</span> <span class="tex-math">\xrightarrow[\text{$\triangle$}]{\text{H$^+$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-98.svg" alt="图 98" loading="lazy" /></span></p>
@@ -194,7 +194,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）及参考�
 <dd>
 <p>用 Skraup 合成法从苯和其它必要试剂合成如下喹啉衍生物：</p>
 <div class="center">
-<p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-106.svg" alt="图 106" loading="lazy" /></span></p>
+<div class="tikz-fig-block"><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-106.svg" alt="图 106" loading="lazy" /></span></div>
 </div>
 <p><strong>【解答】</strong> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-107.svg" alt="图 107" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{Fe}]{\text{Cl$_2$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-108.svg" alt="图 108" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{H$_2$SO$_4$}]{\text{HNO$_3$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-109.svg" alt="图 109" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{H$^+$}]{\text{Fe}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-110.svg" alt="图 110" loading="lazy" /></span></p>
 <p><span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-08.svg" alt="图 8" loading="lazy" /></span> <span class="tex-math">\xrightarrow[\text{}]{\text{$p$-ClC$_6$H$_4$NO$_2$}}</span> <span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-with-answers-fig-111.svg" alt="图 111" loading="lazy" /></span></p>

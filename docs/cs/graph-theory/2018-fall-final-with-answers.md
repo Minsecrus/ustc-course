@@ -6,7 +6,7 @@ title: "2018 年秋季学期图论期末试卷（回忆版）及参考解答"
 
 <div class="exam-links">
 
-阅读：[试题](/cs/graph-theory/2018-fall-final) / [答案](/cs/graph-theory/2018-fall-final-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/pdf/2018-fall-final-with-answers.pdf) · [⬇️ 下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2018-fall-final-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/cs/graph-theory/2018-fall-final) / [答案](/cs/graph-theory/2018-fall-final-answers) / **试题+答案** · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2018-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 

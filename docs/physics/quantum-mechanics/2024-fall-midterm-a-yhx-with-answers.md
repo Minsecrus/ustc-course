@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期中试卷（A 卷）（杨焕�
 
 <div class="exam-links">
 
-阅读：[试题](/physics/quantum-mechanics/2024-fall-midterm-a-yhx) / [答案](/physics/quantum-mechanics/2024-fall-midterm-a-yhx-answers) / **试题+答案** · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-a-yhx-with-answers.pdf) · [⬇️ 下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-a-yhx-with-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-a-yhx/2024-fall-midterm-a-yhx.tex)
+[试题](/physics/quantum-mechanics/2024-fall-midterm-a-yhx) / [答案](/physics/quantum-mechanics/2024-fall-midterm-a-yhx-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-a-yhx-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-a-yhx/2024-fall-midterm-a-yhx.tex)
 
 </div>
 

@@ -6,7 +6,7 @@ title: "2021 年秋季学期有机化学 A(I) 期中试卷"
 
 <div class="exam-links">
 
-[📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/pdf/2021-fall-midterm.pdf) · [⬇️ 下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2021-fall-midterm.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2021-fall-midterm/2021-fall-midterm.tex)
+[下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2021-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2021-fall-midterm/2021-fall-midterm.tex)
 
 </div>
 
@@ -24,8 +24,8 @@ title: "2021 年秋季学期有机化学 A(I) 期中试卷"
 </dd>
 <dt><span>2）</span></dt>
 <dd>
-<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-01.svg" alt="图 1" loading="lazy" /></span> （<span class="blank"></span>）
-</div></dd>
+<p><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-01.svg" alt="图 1" loading="lazy" /></span> （<span class="blank"></span>）</p>
+</dd>
 <dt><span>3）</span></dt>
 <dd>
 <p><span class="tex-math">(3E)</span>-4-环己基-3-甲基辛-3-烯-5-炔（<span class="blank"></span>）</p>
@@ -59,7 +59,8 @@ title: "2021 年秋季学期有机化学 A(I) 期中试卷"
 <dt><span>4.</span></dt>
 <dd>
 <p>化合物 <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-04.svg" alt="图 4" loading="lazy" /></span> 在 <span class="tex-math">\mathrm{Na/NH_3(l)}</span> 作用下的产物是（）</p>
-<p>A. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-05.svg" alt="图 5" loading="lazy" /></span> B. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-06.svg" alt="图 6" loading="lazy" /></span> C. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-07.svg" alt="图 7" loading="lazy" /></span> D. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-08.svg" alt="图 8" loading="lazy" /></span></p></dd></dl>
+<p>A. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-05.svg" alt="图 5" loading="lazy" /></span> B. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-06.svg" alt="图 6" loading="lazy" /></span> C. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-07.svg" alt="图 7" loading="lazy" /></span> D. <span class="tikz-fig"><img src="/assets/other/organic-chemistry/2021-fall-midterm-fig-08.svg" alt="图 8" loading="lazy" /></span></p>
+</dd>
 <dt><span>5.</span></dt>
 <dd>
 <p>下列化合物中不具有芳香性的是（）</p>
@@ -138,6 +139,7 @@ title: "2021 年秋季学期有机化学 A(I) 期中试卷"
 <p>下列化合物与 2 当量的氢气反应，氢化热绝对值最小的是（）</p>
 <p>A. 己-1-炔 B. 己-3-炔 C. <span class="tex-math">(2E,4E)</span>-己-2,4-二烯 D. <span class="tex-math">(3E)</span>-己-1,3-二烯</p>
 </dd>
+</dl>
 </div>
 
 ## 二、完成下列反应，写出主要产物，注意立体化学信息（每空 1 分，共 20 分）
