@@ -10,26 +10,59 @@ title: "2015 年秋季学期数学分析 B1 第一次测试试卷"
 
 </div>
 
-1. （10 分）用函数极限的定义证明：$\displaystyle\lim_{x\to1}\left(\frac1{x-1}-\frac{x^2+x+2}{x^3+x^2-x-1}\right)=\frac14$。
-
-2. （10 分）数列 $\{\sqrt n(\sqrt{n+(-1)^n}-\sqrt n)\}$ 是否收敛？说明理由。
-
-3. （20 分，每小题 10 分）求下面数列的极限：
-
-   - (1) $\displaystyle\lim_{n\to\infty}\frac{(n!)^k}{n^n}$（$k\in\mathbb N^*$）；
-
-   - (2) $\displaystyle\lim_{n\to\infty}\left(1+2\sin\frac1n\right)^n$。
-
-4. （20 分，每小题 10 分）求下面函数的极限：
-
-   - (1) $\displaystyle\lim_{x\to1}\frac{x^2+2x-3}{2x^2+8x-10}$；
-
-   - (2) $\displaystyle\lim_{x\to0}\frac{\cos x-\cos2x}{x^2}$。
-
-5. （10 分）函数 $x\sin x$ 在 $(0,+\infty)$ 是否有界，当 $x\to+\infty$ 时是否为无穷大量？说明理由。
-
-6. （10 分）求数列 $\left\{\dfrac{n+1}{2n-1}\sin\dfrac{n\pi}2\right\}$ 的上极限和下极限。
-
-7. （10 分）设数列 $\{a_n\}$ 由 $a_1=1$，$a_{n+1}=a_n+\dfrac1{a_n}$（$n\geqslant1$）定义。判断数列 $\left\{\dfrac{a_n}{\sqrt n}\right\}$ 是否收敛，若收敛，则求其极限。
-
-8. （10 分）设 $a_1=1$，$a_2=2$，$\displaystyle a_{n+1}=\frac{3n-1}{2n}a_n-\frac{n-1}{2n}a_{n-1}$（$n=2,3,\cdots$）。求证：数列 $\{a_n\}$ 收敛。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（10 分）用函数极限的定义证明：<span class="tex-math">\displaystyle\lim_{x\to1}\left(\frac1{x-1}-\frac{x^2+x+2}{x^3+x^2-x-1}\right)=\frac14</span>。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（10 分）数列 <span class="tex-math">\{\sqrt n(\sqrt{n+(-1)^n}-\sqrt n)\}</span> 是否收敛？说明理由。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（20 分，每小题 10 分）求下面数列的极限：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{(n!)^k}{n^n}</span>（<span class="tex-math">k\in\mathbb N^*</span>）；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\left(1+2\sin\frac1n\right)^n</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（20 分，每小题 10 分）求下面函数的极限：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to1}\frac{x^2+2x-3}{2x^2+8x-10}</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{\cos x-\cos2x}{x^2}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（10 分）函数 <span class="tex-math">x\sin x</span> 在 <span class="tex-math">(0,+\infty)</span> 是否有界，当 <span class="tex-math">x\to+\infty</span> 时是否为无穷大量？说明理由。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（10 分）求数列 <span class="tex-math">\left\{\dfrac{n+1}{2n-1}\sin\dfrac{n\pi}2\right\}</span> 的上极限和下极限。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>（10 分）设数列 <span class="tex-math">\{a_n\}</span> 由 <span class="tex-math">a_1=1</span>，<span class="tex-math">a_{n+1}=a_n+\dfrac1{a_n}</span>（<span class="tex-math">n\geqslant1</span>）定义。判断数列 <span class="tex-math">\left\{\dfrac{a_n}{\sqrt n}\right\}</span> 是否收敛，若收敛，则求其极限。</p>
+</dd>
+<dt><span>8.</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">a_1=1</span>，<span class="tex-math">a_2=2</span>，<span class="tex-math">\displaystyle a_{n+1}=\frac{3n-1}{2n}a_n-\frac{n-1}{2n}a_{n-1}</span>（<span class="tex-math">n=2,3,\cdots</span>）。求证：数列 <span class="tex-math">\{a_n\}</span> 收敛。</p>
+</dd>
+</dl>
+</div>

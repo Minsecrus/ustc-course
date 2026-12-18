@@ -10,42 +10,78 @@ title: "2025 年秋季学期量子力学（B）期中试卷（易为班）（回
 
 </div>
 
-1. 已知 $\hat{x}=\sqrt{\dfrac{\hbar}{2m\omega} }\left(\hat{a}+\hat{a}^\dagger\right)$, $\hat{p}=-i\sqrt{\dfrac{m\omega\hbar}{2} }\left(\hat{a}-\hat{a}^\dagger\right)$。
-
-   - (1) 写出量子态 $|\psi\rangle$ 在正交完备归一基组 $\{|\psi_n\rangle\}$ 上的展开形式，并写出展开系数和量子态 $|\psi\rangle$ 对应的位置空间波函数之间的关系。
-   - (2) 已知 $\hat{A}|1\rangle=|1\rangle+\sqrt{2}\,i|2\rangle-|3\rangle$, $\hat{A}|2\rangle=-\sqrt{2}\,i|1\rangle-i|3\rangle$, $\hat{A}|3\rangle=-|1\rangle+i|2\rangle+2|3\rangle$，写出 $\hat{A}$ 在正交归一基组 $\{|1\rangle,|2\rangle,|3\rangle\}$ 下的矩阵表示，并判断 $\hat{A}$ 是否是厄米算符。
-   - (3) 假设某个表象的基是 $\{|\psi_n\rangle\}$，在坐标表象下写出这组基的正交归一完备性关系。
-   - (4) 假设 $t=0$ 时刻体系的归一化量子态是 $|\psi\rangle=\alpha|E_1\rangle+\beta|E_2\rangle$，其中 $\alpha$, $\beta$ 均为复数，$|E_1\rangle$, $|E_2\rangle$ 是体系哈密顿量的归一化本征态，对应本征值 $E_1$, $E_2$，写出 $t>0$ 任意时刻动量期望值的表达式，并且分析什么情况下该期望值不随时间演化。
-
-2. （本题缺失）只能判断是和两个粒子的体系相关。
-
-3. 一维谐振子，记其能量本征态为 $|n\rangle$。
-
-   - (1) 求 $\langle n|\hat{T}|n\rangle$ 及 $\langle n|\hat{V}|n\rangle$，其中 $\hat{T}=\dfrac{\hat{p}^2}{2m}$, $\hat{V}=\dfrac12 m\omega^2\hat{x}^2$。
-   - (2) 若在 $t=0$ 时刻，谐振子处于叠加态 $|\psi(0)\rangle=\dfrac{1}{\sqrt{2} }\left(|n=0\rangle+|n=2\rangle\right)$，求 $t>0$ 时刻的状态，并计算此时的期望值 $\langle\hat{V}\rangle$。
-
-4. 设某三维希尔伯特空间的一组正交归一完备基为 $\{|1\rangle,|2\rangle,|3\rangle\}$，已知体系哈密顿量作用于三个基矢如下：
-
-   $$
-   \hat{H}|1\rangle=i\hbar|2\rangle,\quad \hat{H}|2\rangle=-i\hbar|1\rangle,\quad \hat{H}|3\rangle=2\hbar|3\rangle.
-   $$
-
-   - (1) 写出 $\hat{H}$ 的矩阵表示；
-   - (2) 写出时间演化算符 $\hat{U}(t)$ 的矩阵形式；
-   - (3) 若归一化初态为 $|\psi(0)\rangle=\alpha|1\rangle+\beta|3\rangle$，求体系在 $t>0$ 时刻的状态 $|\psi(t)\rangle$ 在基底 $\{|1\rangle,|2\rangle,|3\rangle\}$ 上的矩阵表示。
-
-5.
-
-   - (1) 在海森堡绘景下，求一维简谐振子问题的对易子
-
-     $$
-     [\hat{x}(0),\hat{p}(t)],\quad \text{其中 } t>0.
-     $$
-
-   - (2) 考虑质量为 $m$ 的一维自由粒子，其哈密顿量为 $\hat{H}=\dfrac{\hat{p}^2}{2m}$。已知在 $t=0$ 时，
-
-     $$
-     a=\langle\hat{p}^2\rangle_{t=0},\quad b=\langle\hat{x}\hat{p}+\hat{p}\hat{x}\rangle_{t=0},\quad c=\langle\hat{x}^2\rangle_{t=0},
-     $$
-
-     求 $\langle\hat{x}^2\rangle$ 随时间 $t$ 演化的形式（$t>0$）。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>已知 <span class="tex-math">\hat{x}=\sqrt{\dfrac{\hbar}{2m\omega}}\left(\hat{a}+\hat{a}^\dagger\right)</span>, <span class="tex-math">\hat{p}=-i\sqrt{\dfrac{m\omega\hbar}{2}}\left(\hat{a}-\hat{a}^\dagger\right)</span>。</p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>写出量子态 <span class="tex-math">|\psi\rangle</span> 在正交完备归一基组 <span class="tex-math">\{|\psi_n\rangle\}</span> 上的展开形式，并写出展开系数和量子态 <span class="tex-math">|\psi\rangle</span> 对应的位置空间波函数之间的关系。</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>已知 <span class="tex-math">\hat{A}|1\rangle=|1\rangle+\sqrt{2}\,i|2\rangle-|3\rangle</span>, <span class="tex-math">\hat{A}|2\rangle=-\sqrt{2}\,i|1\rangle-i|3\rangle</span>, <span class="tex-math">\hat{A}|3\rangle=-|1\rangle+i|2\rangle+2|3\rangle</span>，写出 <span class="tex-math">\hat{A}</span> 在正交归一基组 <span class="tex-math">\{|1\rangle,|2\rangle,|3\rangle\}</span> 下的矩阵表示，并判断 <span class="tex-math">\hat{A}</span> 是否是厄米算符。</p>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>假设某个表象的基是 <span class="tex-math">\{|\psi_n\rangle\}</span>，在坐标表象下写出这组基的正交归一完备性关系。</p>
+</dd>
+<dt><span>（4）</span></dt>
+<dd>
+<p>假设 <span class="tex-math">t=0</span> 时刻体系的归一化量子态是 <span class="tex-math">|\psi\rangle=\alpha|E_1\rangle+\beta|E_2\rangle</span>，其中 <span class="tex-math">\alpha</span>, <span class="tex-math">\beta</span> 均为复数，<span class="tex-math">|E_1\rangle</span>, <span class="tex-math">|E_2\rangle</span> 是体系哈密顿量的归一化本征态，对应本征值 <span class="tex-math">E_1</span>, <span class="tex-math">E_2</span>，写出 <span class="tex-math">t&gt;0</span> 任意时刻动量期望值的表达式，并且分析什么情况下该期望值不随时间演化。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（本题缺失）只能判断是和两个粒子的体系相关。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>一维谐振子，记其能量本征态为 <span class="tex-math">|n\rangle</span>。</p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>求 <span class="tex-math">\langle n|\hat{T}|n\rangle</span> 及 <span class="tex-math">\langle n|\hat{V}|n\rangle</span>，其中 <span class="tex-math">\hat{T}=\dfrac{\hat{p}^2}{2m}</span>, <span class="tex-math">\hat{V}=\dfrac12 m\omega^2\hat{x}^2</span>。</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>若在 <span class="tex-math">t=0</span> 时刻，谐振子处于叠加态 <span class="tex-math">|\psi(0)\rangle=\dfrac{1}{\sqrt{2}}\left(|n=0\rangle+|n=2\rangle\right)</span>，求 <span class="tex-math">t&gt;0</span> 时刻的状态，并计算此时的期望值 <span class="tex-math">\langle\hat{V}\rangle</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>设某三维希尔伯特空间的一组正交归一完备基为 <span class="tex-math">\{|1\rangle,|2\rangle,|3\rangle\}</span>，已知体系哈密顿量作用于三个基矢如下： <span class="tex-math tex-display">\hat{H}|1\rangle=i\hbar|2\rangle,\quad \hat{H}|2\rangle=-i\hbar|1\rangle,\quad \hat{H}|3\rangle=2\hbar|3\rangle.</span></p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>写出 <span class="tex-math">\hat{H}</span> 的矩阵表示；</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>写出时间演化算符 <span class="tex-math">\hat{U}(t)</span> 的矩阵形式；</p>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>若归一化初态为 <span class="tex-math">|\psi(0)\rangle=\alpha|1\rangle+\beta|3\rangle</span>，求体系在 <span class="tex-math">t&gt;0</span> 时刻的状态 <span class="tex-math">|\psi(t)\rangle</span> 在基底 <span class="tex-math">\{|1\rangle,|2\rangle,|3\rangle\}</span> 上的矩阵表示。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>在海森堡绘景下，求一维简谐振子问题的对易子 <span class="tex-math tex-display">[\hat{x}(0),\hat{p}(t)],\quad \text{其中 } t&gt;0.</span></p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>考虑质量为 <span class="tex-math">m</span> 的一维自由粒子，其哈密顿量为 <span class="tex-math">\hat{H}=\dfrac{\hat{p}^2}{2m}</span>。已知在 <span class="tex-math">t=0</span> 时， <span class="tex-math tex-display">a=\langle\hat{p}^2\rangle_{t=0},\quad b=\langle\hat{x}\hat{p}+\hat{p}\hat{x}\rangle_{t=0},\quad c=\langle\hat{x}^2\rangle_{t=0},</span> 求 <span class="tex-math">\langle\hat{x}^2\rangle</span> 随时间 <span class="tex-math">t</span> 演化的形式（<span class="tex-math">t&gt;0</span>）。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

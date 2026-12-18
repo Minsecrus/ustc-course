@@ -10,153 +10,90 @@ title: "2023 年春季学期黎曼几何期末试卷参考解答"
 
 </div>
 
-All Riemannian manifolds are assumed to be connected.
-
-1. {（以下参考解答为 Junhan Tian 手写的 Reference Answer for RG Final Exam (2023)。）}
-
-   (i) $\gamma\left(\dfrac{\pi}{\sqrt{k} }\right)$   (ii) $\dim M_k-1$   (iii) $\dfrac{\pi}{\sqrt{k} }$
-
-2. By Bochner formula:
-
-   $$
-   \frac12\Delta|\nabla f|^2=|\nabla^2f|^2+\langle\nabla\Delta f,\nabla f\rangle+\Ric(\nabla f).
-   $$
-
-   Given $\Ric\ge0$, $\Delta f=0$ and $|\nabla f|\equiv\text{Constant}$, we know
-
-   $$
-   0=|\nabla^2f|^2+\Ric(\nabla f)\ge|\nabla^2f|^2\implies\nabla^2f=0,
-   $$
-
-   that is: ``$\nabla f$ is parallel''.
-
-3. By Hopf--Rinow: $(M,g)$ complete $\iff\forall\,p\in M,\ v\in T_pM$, $\exp_p(tv)$ is well-defined on $[0,+\infty)$.
-
-   Let $\pi:\widetilde{M}\to M$ be the covering map. We know $\pi$ is a local isometry, which means that $\pi$ preserves geodesics. Thus ``$\gamma:[0,+\infty)\to M$'' $\iff$ ``$\tilde\gamma:[0,+\infty)\to\widetilde{M}$''.
-
-   So $(M,g)$ is complete $\iff(\widetilde{M},\widetilde{g})$ is complete. (Detail elision)
-
-4. Choose a sequence $\{q_i\}$, $q_i\in N$, s.t. $\lim_{i\to\infty}d(q_i,p_0)=d(p_0,N)$.
-
-   By compactness of $N$, $\exists\,q_0\in N$ s.t. $d(q_0,q_i)\to0$ as $i\to+\infty$.
-
-   By continuity of the distance function, $d(q_i,p_0)\to d(q_0,p_0)$ as $i\to+\infty$, thus $d(q_0,p_0)=d(p_0,N)$.
-
-   Moreover, if $\exists\,V\in T_{q_0}N$ s.t. $g(\dot\gamma(b),V)<0$, consider the following ODE:
-
-   $$
-   \begin{cases}
-   \nabla_T\nabla_TU+R(U,T)T=0,\\
-   U(a)=0,\quad U(b)=V,
-   \end{cases}
-   $$
-
-   the unique solution ``$U$'' is a Jacobi vector field.
-
-   Let $\gamma_s(t)=\exp_{p_0}\bigl((t-a)(\dot\gamma(a)+sV)\bigr)$. By the First Variation of Length,
-
-   $$
-   \begin{aligned}
-   \left.\frac{d}{ds}L(\gamma_s)\right|_{s=0}&=-\int_a^b\langle V(t),\nabla_{\dot\gamma}\dot\gamma\rangle\,dt+\langle V(b),\dot\gamma(b)\rangle-\langle V(a),\dot\gamma(a)\rangle\\
-   &=\langle V(b),\dot\gamma(b)\rangle<0.
-   \end{aligned}
-   $$
-
-   That means $\exists\,s>0$ s.t. $L(\gamma_s)<L(\gamma_0)$, then $d(p_0,N)\le L(\gamma_s)<L(\gamma_0)=d(p_0,N)$. Contradiction!
-
-5.
-
-   - (i) Let $(E_1(t)=\dot\gamma(t),E_2,\dots,E_n)$ be a parallel orthonormal frame along $\gamma$. Then $U(t)=f^iE_i(t)$; the Jacobi equation tells us:
-
-     $$
-     \nabla_{E_1}\nabla_{E_1}U+R(U,E_1)E_1=0,
-     $$
-
-     that is, $\ddot f^i+kf^i=0$ and $f^i(0)=0$, the solution is:
-
-     $$
-     f^i(t)=\begin{cases}
-     c^i\cdot\sin\sqrt{k}\,t, & k>0,\\
-     c^i\cdot t, & k=0,\\
-     c^i\cdot\sinh\sqrt{-k}\,t, & k<0,
-     \end{cases}
-     \qquad(\text{assume }c^2\ne0).
-     $$
-
-     Then:
-
-     $$
-     \frac{1}{f^2(t)}\cdot U(t)=\frac{1}{c^2}\bigl(c^i\cdot E_i(t)\bigr),\qquad\nabla\left(\frac{1}{f^2(t)}\cdot U(t)\right)=\frac{c^i}{c^2}\nabla E_i(t)=0.
-     $$
-
-     $U(t)$ is almost parallel.
-
-   - (ii) In polar coordinates $(s,\theta_1,\dots,\theta_{n-1})$, we know
-
-     $$
-     dV=dy_1\cdots dy_n=s\cdot ds\,d\theta_1\cdots d\theta_{n-1}
-     \qquad\text{(Remark: 第一次答案中少乘了一个 $s$)},
-     $$
-
-     where $(y_1,\dots,y_n)$ is the standard metric with $g_{ij}=\dfrac{4}{\left(1-\left(\sum y_i^2\right)\right)^2}\cdot\delta_{ij}$.
-
-     The normal geodesic is given by $r(s)=\dfrac{e^s-1}{e^s+1}$, $r:[0,+\infty)\to H^n\simeq B_n$.
-
-     Then
-
-     $$
-     \begin{aligned}
-     \Vol(S^{n-1})&=\Vol_0(S^{n-1})\cdot\sqrt{\det\left(g_{ij}\cdot\frac1r\right)}=\frac{2\pi^{n/2} }{\Gamma\left(\frac n2\right)}\cdot\left(\frac{2}{1-|r|^2}\cdot\frac1r\right)^{n-1}\\
-     &=\frac{2\pi^{n/2} }{\Gamma\left(\frac n2\right)}\cdot\sinh(s)^{n-1}.
-     \end{aligned}
-     $$
-
-     Then
-
-     $$
-     \begin{aligned}
-     B(0,R)&=\int_0^R\frac{2\cdot\pi^{n/2} }{\Gamma\left(\frac n2\right)}\cdot\sinh(s)^{n-1}\,ds\\
-     &=\frac{2\cdot\pi^{n/2} }{n\cdot\Gamma\left(\frac n2\right)}\cdot\cosh(R)\cdot\operatorname{sech}(R)\cdot\sinh(R)^n\cdot F_1\left(\frac12,\frac n2,\frac{n+2}{2},-\sinh(R)^2\right),
-     \end{aligned}
-     $$
-
-     where $F_1$ is the hypergeometric function.
-
-6.
-
-   - (i) By noncompactness of $M$, we can find $\{p_i\}$ s.t. $d(p_i,q)\to+\infty$. Let $\gamma_i$ be the shortest curve from $q$ to $p_i$. Then $\{\dot\gamma_i(0)\}$ has a subsequence converging in $T_qM$ to $v\in T_qM$. Let $\gamma(t)=\exp_q(tv)$; the subsequence converges on every bounded set $\gamma([0,T])$, which means $d(\gamma(0),\gamma(T))=T$ for each $T\ge0$.
-
-   - (ii) Claim: $b^\gamma(x)=\lim_{t\to+\infty}\bigl(t-d(x,\gamma(t))\bigr)$ is convex, i.e.
-
-     $$
-     \lambda_1b^\gamma(\xi(t_1))+\lambda_2b^\gamma(\xi(t_2))\ge b^\gamma\bigl(\xi(\lambda_1t_1+\lambda_2t_2)\bigr).
-     $$
-
-     We will prove this claim later.
-
-     By convexity, there exists a line below $b^\gamma(x)$ at $\xi((-a,a))$: that is,
-
-     $$
-     b^\gamma(p)+kt\le b^\gamma(\xi(t)).
-     $$
-
-     Let $g_\epsilon(\xi(t))=-\epsilon t^2+b^\gamma(p)+kt$, then $\dfrac{d}{dt}\,g_\epsilon(\xi(t))=-\epsilon\ge-\epsilon$.
-
-     We prove the claim by the following Toponogov comparison theorem.
-
-     Let $(M,g)$ be a Riemannian manifold with $\sec\ge0$. Then for any three points $A_1,A_2,A_3$ with $d(A_i,A_{i+1})=L_{i+2}$ (index $\operatorname{mod}3$), let $p$ be a point on line $\overline{A_2A_3}$.
-
-     <div class="tikz-fig"><img src="/assets/math/riemannian-geometry/2023-spring-final-answers-fig-01.svg" alt="图 1" /></div>
-
-     with $d(A_2,p)=\lambda_2L_1$, $d(A_3,p)=\lambda_3\cdot L_1$. We also choose the counterpart in $\mathbb{R}^2$, then $d(A_1,p)\ge d(\bar{A}_1,\bar{p})$.
-
-     By this comparison, we have:
-
-     $$
-     \begin{aligned}
-     &\lambda_1b^\gamma(\xi(t_1))+\lambda_2b^\gamma(\xi(t_2))-b^\gamma\bigl(\xi(\lambda_1t_1+\lambda_2t_2)\bigr)\\
-     &\quad=\lim_{t\to\infty}\Bigl(d\bigl(\xi(\lambda_1t_1+\lambda_2t_2),\gamma(t)\bigr)-\lambda_1d\bigl(\xi(t_1),\gamma(t)\bigr)-\lambda_2d\bigl(\xi(t_2),\gamma(t)\bigr)\Bigr)\\
-     &\quad\ge\lim_{t\to\infty}\Bigl(\bar{d}\bigl(\xi(\lambda_1t_1+\lambda_2t_2),\gamma(t)\bigr)-\lambda_1d\bigl(\xi(t_1),\gamma(t)\bigr)-\lambda_2d\bigl(\xi(t_2),\gamma(t)\bigr)\Bigr)\\
-     &\quad=0.
-     \end{aligned}
-     $$
+<div class="exam-body" v-pre>
+<p>All Riemannian manifolds are assumed to be connected.</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><span><em>（以下参考解答为 Junhan Tian 手写的 Reference Answer for RG Final Exam (2023)。）</em></span></p>
+<p>(i) <span class="tex-math">\gamma\left(\dfrac{\pi}{\sqrt{k}}\right)</span> (ii) <span class="tex-math">\dim M_k-1</span> (iii) <span class="tex-math">\dfrac{\pi}{\sqrt{k}}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>By Bochner formula: <span class="tex-math tex-display">\frac12\Delta|\nabla f|^2=|\nabla^2f|^2+\langle\nabla\Delta f,\nabla f\rangle+\operatorname{Ric}(\nabla f).</span> Given <span class="tex-math">\operatorname{Ric}\ge0</span>, <span class="tex-math">\Delta f=0</span> and <span class="tex-math">|\nabla f|\equiv\text{Constant}</span>, we know <span class="tex-math tex-display">0=|\nabla^2f|^2+\operatorname{Ric}(\nabla f)\ge|\nabla^2f|^2\implies\nabla^2f=0,</span> that is: “<span class="tex-math">\nabla f</span> is parallel”.</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>By Hopf–Rinow: <span class="tex-math">(M,g)</span> complete <span class="tex-math">\iff\forall\,p\in M,\ v\in T_pM</span>, <span class="tex-math">\exp_p(tv)</span> is well-defined on <span class="tex-math">[0,+\infty)</span>.</p>
+<p>Let <span class="tex-math">\pi:\widetilde{M}\to M</span> be the covering map. We know <span class="tex-math">\pi</span> is a local isometry, which means that <span class="tex-math">\pi</span> preserves geodesics. Thus “<span class="tex-math">\gamma:[0,+\infty)\to M</span>” <span class="tex-math">\iff</span> “<span class="tex-math">\tilde\gamma:[0,+\infty)\to\widetilde{M}</span>”.</p>
+<p>So <span class="tex-math">(M,g)</span> is complete <span class="tex-math">\iff(\widetilde{M},\widetilde{g})</span> is complete. (Detail elision)</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>Choose a sequence <span class="tex-math">\{q_i\}</span>, <span class="tex-math">q_i\in N</span>, s.t. <span class="tex-math">\lim_{i\to\infty}d(q_i,p_0)=d(p_0,N)</span>.</p>
+<p>By compactness of <span class="tex-math">N</span>, <span class="tex-math">\exists\,q_0\in N</span> s.t. <span class="tex-math">d(q_0,q_i)\to0</span> as <span class="tex-math">i\to+\infty</span>.</p>
+<p>By continuity of the distance function, <span class="tex-math">d(q_i,p_0)\to d(q_0,p_0)</span> as <span class="tex-math">i\to+\infty</span>, thus <span class="tex-math">d(q_0,p_0)=d(p_0,N)</span>.</p>
+<p>Moreover, if <span class="tex-math">\exists\,V\in T_{q_0}N</span> s.t. <span class="tex-math">g(\dot\gamma(b),V)&lt;0</span>, consider the following ODE: <span class="tex-math tex-display">\begin{cases}
+\nabla_T\nabla_TU+R(U,T)T=0,\\
+U(a)=0,\quad U(b)=V,
+\end{cases}</span> the unique solution “<span class="tex-math">U</span>” is a Jacobi vector field.</p>
+<p>Let <span class="tex-math">\gamma_s(t)=\exp_{p_0}\bigl((t-a)(\dot\gamma(a)+sV)\bigr)</span>. By the First Variation of Length, <span class="tex-math tex-display">\begin{align*}
+\left.\frac{d}{ds}L(\gamma_s)\right|_{s=0}&amp;=-\int_a^b\langle V(t),\nabla_{\dot\gamma}\dot\gamma\rangle\,dt+\langle V(b),\dot\gamma(b)\rangle-\langle V(a),\dot\gamma(a)\rangle\\
+&amp;=\langle V(b),\dot\gamma(b)\rangle&lt;0.
+\end{align*}</span> That means <span class="tex-math">\exists\,s&gt;0</span> s.t. <span class="tex-math">L(\gamma_s)&lt;L(\gamma_0)</span>, then <span class="tex-math">d(p_0,N)\le L(\gamma_s)&lt;L(\gamma_0)=d(p_0,N)</span>. Contradiction!</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(i)</span></dt>
+<dd>
+<p>Let <span class="tex-math">(E_1(t)=\dot\gamma(t),E_2,\dots,E_n)</span> be a parallel orthonormal frame along <span class="tex-math">\gamma</span>. Then <span class="tex-math">U(t)=f^iE_i(t)</span>; the Jacobi equation tells us: <span class="tex-math tex-display">\nabla_{E_1}\nabla_{E_1}U+R(U,E_1)E_1=0,</span> that is, <span class="tex-math">\ddot f^i+kf^i=0</span> and <span class="tex-math">f^i(0)=0</span>, the solution is: <span class="tex-math tex-display">f^i(t)=\begin{cases}
+c^i\cdot\sin\sqrt{k}\,t, &amp; k&gt;0,\\
+c^i\cdot t, &amp; k=0,\\
+c^i\cdot\sinh\sqrt{-k}\,t, &amp; k&lt;0,
+\end{cases}
+\qquad(\text{assume }c^2\ne0).</span> Then: <span class="tex-math tex-display">\frac{1}{f^2(t)}\cdot U(t)=\frac{1}{c^2}\bigl(c^i\cdot E_i(t)\bigr),\qquad\nabla\left(\frac{1}{f^2(t)}\cdot U(t)\right)=\frac{c^i}{c^2}\nabla E_i(t)=0.</span> <span class="tex-math">U(t)</span> is almost parallel.</p>
+</dd>
+<dt><span>(ii)</span></dt>
+<dd>
+<p>In polar coordinates <span class="tex-math">(s,\theta_1,\dots,\theta_{n-1})</span>, we know <span class="tex-math tex-display">dV=dy_1\cdots dy_n=s\cdot ds\,d\theta_1\cdots d\theta_{n-1}
+\qquad\text{(Remark: 第一次答案中少乘了一个 $s$)},</span> where <span class="tex-math">(y_1,\dots,y_n)</span> is the standard metric with <span class="tex-math">g_{ij}=\dfrac{4}{\left(1-\left(\sum y_i^2\right)\right)^2}\cdot\delta_{ij}</span>.</p>
+<p>The normal geodesic is given by <span class="tex-math">r(s)=\dfrac{e^s-1}{e^s+1}</span>, <span class="tex-math">r:[0,+\infty)\to H^n\simeq B_n</span>.</p>
+<p>Then <span class="tex-math tex-display">\begin{align*}
+\operatorname{Vol}(S^{n-1})&amp;=\operatorname{Vol}_0(S^{n-1})\cdot\sqrt{\det\left(g_{ij}\cdot\frac1r\right)}=\frac{2\pi^{n/2}}{\Gamma\left(\frac n2\right)}\cdot\left(\frac{2}{1-|r|^2}\cdot\frac1r\right)^{n-1}\\
+&amp;=\frac{2\pi^{n/2}}{\Gamma\left(\frac n2\right)}\cdot\sinh(s)^{n-1}.
+\end{align*}</span> Then <span class="tex-math tex-display">\begin{align*}
+B(0,R)&amp;=\int_0^R\frac{2\cdot\pi^{n/2}}{\Gamma\left(\frac n2\right)}\cdot\sinh(s)^{n-1}\,ds\\
+&amp;=\frac{2\cdot\pi^{n/2}}{n\cdot\Gamma\left(\frac n2\right)}\cdot\cosh(R)\cdot\operatorname{sech}(R)\cdot\sinh(R)^n\cdot F_1\left(\frac12,\frac n2,\frac{n+2}{2},-\sinh(R)^2\right),
+\end{align*}</span> where <span class="tex-math">F_1</span> is the hypergeometric function.</p>
+</dd>
+</dl>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(i)</span></dt>
+<dd>
+<p>By noncompactness of <span class="tex-math">M</span>, we can find <span class="tex-math">\{p_i\}</span> s.t. <span class="tex-math">d(p_i,q)\to+\infty</span>. Let <span class="tex-math">\gamma_i</span> be the shortest curve from <span class="tex-math">q</span> to <span class="tex-math">p_i</span>. Then <span class="tex-math">\{\dot\gamma_i(0)\}</span> has a subsequence converging in <span class="tex-math">T_qM</span> to <span class="tex-math">v\in T_qM</span>. Let <span class="tex-math">\gamma(t)=\exp_q(tv)</span>; the subsequence converges on every bounded set <span class="tex-math">\gamma([0,T])</span>, which means <span class="tex-math">d(\gamma(0),\gamma(T))=T</span> for each <span class="tex-math">T\ge0</span>.</p>
+</dd>
+<dt><span>(ii)</span></dt>
+<dd>
+<p>Claim: <span class="tex-math">b^\gamma(x)=\lim_{t\to+\infty}\bigl(t-d(x,\gamma(t))\bigr)</span> is convex, i.e. <span class="tex-math tex-display">\lambda_1b^\gamma(\xi(t_1))+\lambda_2b^\gamma(\xi(t_2))\ge b^\gamma\bigl(\xi(\lambda_1t_1+\lambda_2t_2)\bigr).</span> We will prove this claim later.</p>
+<p>By convexity, there exists a line below <span class="tex-math">b^\gamma(x)</span> at <span class="tex-math">\xi((-a,a))</span>: that is, <span class="tex-math tex-display">b^\gamma(p)+kt\le b^\gamma(\xi(t)).</span> Let <span class="tex-math">g_\epsilon(\xi(t))=-\epsilon t^2+b^\gamma(p)+kt</span>, then <span class="tex-math">\dfrac{d}{dt}\,g_\epsilon(\xi(t))=-\epsilon\ge-\epsilon</span>.</p>
+<p>We prove the claim by the following Toponogov comparison theorem.</p>
+<p>Let <span class="tex-math">(M,g)</span> be a Riemannian manifold with <span class="tex-math">\sec\ge0</span>. Then for any three points <span class="tex-math">A_1,A_2,A_3</span> with <span class="tex-math">d(A_i,A_{i+1})=L_{i+2}</span> (index <span class="tex-math">\operatorname{mod}3</span>), let <span class="tex-math">p</span> be a point on line <span class="tex-math">\overline{A_2A_3}</span>.</p>
+<div class="center">
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/math/riemannian-geometry/2023-spring-final-answers-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
+</div>
+<p>with <span class="tex-math">d(A_2,p)=\lambda_2L_1</span>, <span class="tex-math">d(A_3,p)=\lambda_3\cdot L_1</span>. We also choose the counterpart in <span class="tex-math">\mathbb{R}^2</span>, then <span class="tex-math">d(A_1,p)\ge d(\bar{A}_1,\bar{p})</span>.</p>
+<p>By this comparison, we have: <span class="tex-math tex-display">\begin{align*}
+&amp;\lambda_1b^\gamma(\xi(t_1))+\lambda_2b^\gamma(\xi(t_2))-b^\gamma\bigl(\xi(\lambda_1t_1+\lambda_2t_2)\bigr)\\
+&amp;\quad=\lim_{t\to\infty}\Bigl(d\bigl(\xi(\lambda_1t_1+\lambda_2t_2),\gamma(t)\bigr)-\lambda_1d\bigl(\xi(t_1),\gamma(t)\bigr)-\lambda_2d\bigl(\xi(t_2),\gamma(t)\bigr)\Bigr)\\
+&amp;\quad\ge\lim_{t\to\infty}\Bigl(\bar{d}\bigl(\xi(\lambda_1t_1+\lambda_2t_2),\gamma(t)\bigr)-\lambda_1d\bigl(\xi(t_1),\gamma(t)\bigr)-\lambda_2d\bigl(\xi(t_2),\gamma(t)\bigr)\Bigr)\\
+&amp;\quad=0.
+\end{align*}</span></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

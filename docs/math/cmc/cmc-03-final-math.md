@@ -12,68 +12,53 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷"
 
 ## 一、（本题 15 分）
 
-设有空间中五点
-
-$$
-A(1,0,1),\ B(1,1,2),\ C(1,-1,-2),\ D(3,1,0),\ E(3,1,2).
-$$
-
-试求过点 $E$ 且与 $A,B,C$ 所在平面 $\Sigma$ 平行而与直线 $AD$ 垂直的直线方程.
+<div class="exam-body" v-pre>
+<p>设有空间中五点 <span class="tex-math tex-display">A(1,0,1),\ B(1,1,2),\ C(1,-1,-2),\ D(3,1,0),\ E(3,1,2).</span> 试求过点 <span class="tex-math">E</span> 且与 <span class="tex-math">A,B,C</span> 所在平面 <span class="tex-math">\Sigma</span> 平行而与直线 <span class="tex-math">AD</span> 垂直的直线方程.</p>
+</div>
 
 ## 二、（本题 15 分）
 
-设 $f(x)$ 在 $[a,b]$ 上有两阶导数，且 $f''(x)$ 在 $[a,b]$ 上黎曼可积. 证明：
-
-$$
-f(x)=f(a)+f'(a)(x-a)+\int_a^x (x-t)f''(t)\,\mathrm{d} t,\quad \forall x\in[a,b].
-$$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上有两阶导数，且 <span class="tex-math">f''(x)</span> 在 <span class="tex-math">[a,b]</span> 上黎曼可积. 证明： <span class="tex-math tex-display">f(x)=f(a)+f'(a)(x-a)+\int_a^x (x-t)f''(t)\,\mathrm{d}t,\quad \forall x\in[a,b].</span></p>
+</div>
 
 ## 三、（本题 10 分）
 
-设 $k_0<k_1<\cdots<k_n$ 为给定的正整数，$A_1,A_2,\cdots,A_n$ 为实参数，指出函数
-
-$$
-f(x)=\sin k_0x+A_1\sin k_1x+\cdots+A_n\sin k_nx
-$$
-
-在 $[0,2\pi]$ 上零点的个数（当 $A_1,A_2,\cdots,A_n$ 变化时）的最小可能值并加以证明.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">k_0&lt;k_1&lt;\cdots&lt;k_n</span> 为给定的正整数，<span class="tex-math">A_1,A_2,\cdots,A_n</span> 为实参数，指出函数 <span class="tex-math tex-display">f(x)=\sin k_0x+A_1\sin k_1x+\cdots+A_n\sin k_nx</span> 在 <span class="tex-math">[0,2\pi]</span> 上零点的个数（当 <span class="tex-math">A_1,A_2,\cdots,A_n</span> 变化时）的最小可能值并加以证明.</p>
+</div>
 
 ## 四、（本题 10 分）
 
-设正数列 $a_n$ 满足
+<div class="exam-body" v-pre>
+<p>设正数列 <span class="tex-math">a_n</span> 满足 <span class="tex-math tex-display">\lim_{n\to\infty}a_n=1,\quad \lim_{n\to\infty}a_n&lt;+\infty,\quad \lim_{n\to\infty}\sqrt[n]{a_1a_2\cdots a_n}=1.</span> 求证：<span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=1</span>.</p>
+<p><span>（原文如此。按题意及解答，前两式应分别为下极限 <span class="tex-math">\varliminf\limits_{n\to\infty}a_n=1</span> 与上极限 <span class="tex-math">\varlimsup\limits_{n\to\infty}a_n&lt;+\infty</span>，原排版中极限号上、下的横线缺失。）</span></p>
+</div>
 
-$$
-\lim_{n\to\infty}a_n=1,\quad \lim_{n\to\infty}a_n<+\infty,\quad \lim_{n\to\infty}\sqrt[n]{a_1a_2\cdots a_n}=1.
-$$
-
-求证：$\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=1$.
-**（原文如此。按题意及解答，前两式应分别为下极限 $\varliminf\limits_{n\to\infty}a_n=1$ 与上极限 $\varlimsup\limits_{n\to\infty}a_n<+\infty$，原排版中极限号上、下的横线缺失。）**
 ## 五、（本题 15 分）
 
-设 $A,B$ 分别是 $3\times 2$，$2\times 3$ 实矩阵，若有
-
-$$
-AB=\begin{pmatrix} 8 & 0 & -4\\[2pt] -\dfrac32 & 9 & -6\\[2pt] -2 & 0 & 1\end{pmatrix},
-$$
-
-求 $BA$.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">A,B</span> 分别是 <span class="tex-math">3\times 2</span>，<span class="tex-math">2\times 3</span> 实矩阵，若有 <span class="tex-math tex-display">AB=\begin{pmatrix} 8 &amp; 0 &amp; -4\\[2pt] -\dfrac32 &amp; 9 &amp; -6\\[2pt] -2 &amp; 0 &amp; 1\end{pmatrix},</span> 求 <span class="tex-math">BA</span>.</p>
+</div>
 
 ## 六、（本题 20 分）
 
-设 $\{A_i\}_{i\in I}$，$\{B_i\}_{i\in I}$ 是数域 $F$ 上两个矩阵几何（原文如此），称他们在 $F$ 上相似，如果存在 $F$ 上与 $i\in I$ 无关的可逆矩阵 $P$，使得 $P^{-1}A_iP=B_i$，$\forall i\in I$. 证明：有理数域 $Q$ 上两个矩阵集合 $\{A_i\}_{i\in I}$，$\{B_i\}_{i\in I}$，如果它们在实数域 $R$ 上相似，则它们在有理数域 $Q$ 上也相似.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span> 是数域 <span class="tex-math">F</span> 上两个矩阵几何（原文如此），称他们在 <span class="tex-math">F</span> 上相似，如果存在 <span class="tex-math">F</span> 上与 <span class="tex-math">i\in I</span> 无关的可逆矩阵 <span class="tex-math">P</span>，使得 <span class="tex-math">P^{-1}A_iP=B_i</span>，<span class="tex-math">\forall i\in I</span>. 证明：有理数域 <span class="tex-math">Q</span> 上两个矩阵集合 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span>，如果它们在实数域 <span class="tex-math">R</span> 上相似，则它们在有理数域 <span class="tex-math">Q</span> 上也相似.</p>
+</div>
 
 ## 七、（本题 15 分）
 
-设 $F(x),G(x)$ 是 $[0,+\infty)$ 上的两个非负单调递减函数，
-
-$$
-\lim_{x\to+\infty}x\bigl(F(x)+G(x)\bigr)=0.
-$$
-
-- (1) 证明：$\forall\varepsilon>0$，$\displaystyle\lim_{x\to+\infty}\int_\varepsilon^{+\infty}xF(xt)\cos t\,\mathrm{d} t=0$.
-
-- (2) 若进一步有 $\displaystyle\lim_{n\to\infty}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos\frac{t}{n}\,\mathrm{d} t=0$，证明
-
-  $$
-  \lim_{x\to 0}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos(xt)\,\mathrm{d} t=0.
-  $$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">F(x),G(x)</span> 是 <span class="tex-math">[0,+\infty)</span> 上的两个非负单调递减函数， <span class="tex-math tex-display">\lim_{x\to+\infty}x\bigl(F(x)+G(x)\bigr)=0.</span></p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\forall\varepsilon&gt;0</span>，<span class="tex-math">\displaystyle\lim_{x\to+\infty}\int_\varepsilon^{+\infty}xF(xt)\cos t\,\mathrm{d}t=0</span>.</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>若进一步有 <span class="tex-math">\displaystyle\lim_{n\to\infty}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos\frac{t}{n}\,\mathrm{d}t=0</span>，证明 <span class="tex-math tex-display">\lim_{x\to 0}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos(xt)\,\mathrm{d}t=0.</span></p>
+</dd>
+</dl>
+</div>

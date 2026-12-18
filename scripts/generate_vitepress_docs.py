@@ -82,9 +82,9 @@ def header_bar(repo, branch, disc, cslug, u, mode):
 
 
 def build_unit_page(job):
-    from tex_to_md import convert_tex_to_markdown
+    from tex_to_html import convert_tex_to_page
     repo, branch, disc, cslug, u = job
-    res = {'name': u['name'], 'tikz_rendered': 0, 'tikz_failed': 0, 'img_copied': 0}
+    res = {'name': u['name'], 'tikz_rendered': 0, 'tikz_failed': 0, 'img_copied': 0, 'error': None}
     if not u.get('tex'):
         out_md = DOCS / disc / cslug / f'{u["name"]}.md'
         out_md.parent.mkdir(parents=True, exist_ok=True)
@@ -98,12 +98,18 @@ def build_unit_page(job):
     for mode, suf, _, _ in variants:
         out_md = DOCS / disc / cslug / f'{u["name"]}{suf}.md'
         out_md.parent.mkdir(parents=True, exist_ok=True)
-        md, st = convert_tex_to_markdown(
-            ROOT / u['tex'], assets_out_dir=assets, assets_url_prefix=f'/assets/{disc}/{cslug}',
-            tikz_cache_dir=TIKZ_CACHE, fallback_title=u['title'],
-            header_bar=header_bar(repo, branch, disc, cslug, u, mode), mode=mode,
-            svg_prefix=f'{u["name"]}{suf}',
-        )
+        try:
+            md, st = convert_tex_to_page(
+                ROOT / u['tex'], mode=mode, assets_out_dir=assets, assets_url_prefix=f'/assets/{disc}/{cslug}',
+                tikz_cache_dir=TIKZ_CACHE, fallback_title=u['title'],
+                header_bar=header_bar(repo, branch, disc, cslug, u, mode), svg_prefix=f'{u["name"]}{suf}',
+            )
+        except Exception as e:  # noqa
+            res['error'] = f'{mode}: {e}'[:300]
+            bar = header_bar(repo, branch, disc, cslug, u, mode)
+            md = (f'---\ntitle: "{u["title"]}"\n---\n\n# {u["title"]}\n\n{bar}\n\n'
+                  '::: warning 说明\n本页在线版本生成失败，请查看 PDF。\n:::\n')
+            st = {}
         out_md.write_text(md, encoding='utf-8')
         for k in ('tikz_rendered', 'tikz_failed', 'img_copied'):
             res[k] += st.get(k, 0)
@@ -144,6 +150,7 @@ def main():
             jobs.append((repo, branch, disc, cslug, u))
     stats = {'tikz_rendered': 0, 'tikz_failed': 0, 'img_copied': 0}
     failed_pages = []
+    errors = []
     if not a.skip_pages:
         with ProcessPoolExecutor(max_workers=a.jobs) as ex:
             for job, res in zip(jobs, ex.map(build_unit_page, jobs, chunksize=4)):
@@ -151,6 +158,8 @@ def main():
                     stats[k] += res.get(k, 0)
                 if res.get('tikz_failed'):
                     failed_pages.append(f'{job[2]}/{job[3]}/{job[4]["name"]}')
+                if res.get('error'):
+                    errors.append(f'{job[2]}/{job[3]}/{job[4]["name"]}: {res["error"]}')
 
     # course pages, discipline indexes, sidebar
     sidebar = {}
@@ -193,7 +202,7 @@ def main():
                                    encoding='utf-8')
     pdfs_in_docs = [p for p in DOCS.rglob('*.pdf') if 'node_modules' not in p.parts]
     print(json.dumps({'courses': len(metas), 'units': total_units, **stats, 'pages_with_failed_tikz': failed_pages[:50],
-                      'pdfs_in_docs': len(pdfs_in_docs)}, ensure_ascii=False, indent=1))
+                      'page_errors': errors[:50], 'pdfs_in_docs': len(pdfs_in_docs)}, ensure_ascii=False, indent=1))
 
 
 def write_course_page(repo, branch, m):

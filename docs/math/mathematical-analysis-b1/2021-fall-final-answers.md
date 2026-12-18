@@ -10,180 +10,88 @@ title: "2021 年秋季学期数学分析 B1 期末试卷参考解答"
 
 </div>
 
-1. **解**  (1) 因为 $f(x)$ 连续，所以可积。(2) 因为 $f(x)$ 无界，所以不可积。
-
-   注意，每小题 5 分，结果 3 分，理由 2 分。
-
-2. **解**  (1) 用洛比塔法则，可得极限为 $6$。
-
-   (2) 记 $a_n=\dfrac1{n^2}\displaystyle\prod_{k=1}^n\left(n^2+k^2\right)^{\frac1n}$。则
-
-   $$
-   \ln a_n=\frac1n\sum_{k=1}^n\ln\left(1+\left(\frac kn\right)^2\right)\to\int_0^1\ln(1+x^2)\,\mathrm{d} x=\ln2-2+\frac\pi2\ (n\to\infty).
-   $$
-
-   故，$\displaystyle\lim_{n\to\infty}a_n=2e^{\frac\pi2-2}$。
-
-3. **解**  (1) 因为 $x\sqrt{4-x^2}$ 是奇函数，所以
-
-   $$
-   \begin{aligned}
-   \int_{-2}^2(x+1)\sqrt{4-x^2}\,\mathrm{d} x&=\int_{-2}^2\sqrt{4-x^2}\,\mathrm{d} x=2\int_{-1}^1\sqrt{4-4x^2}\,\mathrm{d} t\\
-   &=8\int_0^1\sqrt{1-x^2}\,\mathrm{d} x=8\int_0^{\frac\pi2}\cos^2x\,\mathrm{d} x\\
-   &=2\pi.
-   \end{aligned}
-   $$
-
-   (2) $\displaystyle\int_0^1\frac1{e^x+e^{-x} }\,\mathrm{d} x=\int_0^1\frac{e^x}{e^{2x}+1}\,\mathrm{d} x=\int_1^e\frac1{t^2+1}\,\mathrm{d} t=\arctan e-\frac\pi4$。
-
-   (3)
-
-   $$
-   \begin{aligned}
-   \int_0^2x\cdot|\sin(\pi x)|\,\mathrm{d} x&=\int_0^1x\sin(\pi x)\,\mathrm{d} x-\int_1^2x\sin(\pi x)\,\mathrm{d} x\\
-   &=\int_0^1x\sin(\pi x)\,\mathrm{d} x-\int_0^1(x+1)\sin(\pi x+\pi)\,\mathrm{d} x\\
-   &=\int_0^1x\sin(\pi x)\,\mathrm{d} x+\int_0^1(x+1)\sin(\pi x)\,\mathrm{d} x\\
-   &=\int_0^1(2x+1)\sin(\pi x)\,\mathrm{d} x\\
-   &=-(2x+1)\frac{\cos\pi x}\pi\bigg|_0^1+2\int_0^1\frac{\cos\pi x}\pi\,\mathrm{d} x\\
-   &=\frac4\pi.
-   \end{aligned}
-   $$
-
-   (4)
-
-   $$
-   \begin{aligned}
-   \int\frac{\arctan x}{x^2(1+x^2)}\,\mathrm{d} x&=\int\left(\frac{\arctan x}{x^2}-\frac{\arctan x}{1+x^2}\right)\,\mathrm{d} x\\
-   &=\left(-\frac1x\arctan x+\int\frac1{x(1+x^2)}\,\mathrm{d} t\right)-\frac12(\arctan x)^2\\
-   &=-\frac{\arctan x}x+\frac12\int\left(\frac1{x^2}-\frac1{1+x^2}\right)\,\mathrm{d} x^2-\frac12(\arctan x)^2\\
-   &=-\frac{\arctan x}x+\frac12\ln\frac{x^2}{1+x^2}-\frac12(\arctan x)^2+C.
-   \end{aligned}
-   $$
-
-   注意，若遗漏常数 $C$ 扣 1 分。
-
-4. **解**  该微分方程的特征方程 $\lambda^2+3\lambda+2=0$ 有两个实根 $\lambda_1=-1$，$\lambda_2=-2$。因此齐次方程 $y''+3y'+2y=0$ 的通解为 $y(x)=C_1e^{-x}+C_2e^{-2x}$。（4 分）
-
-   设 $y_0=a+bx$ 是非齐次方程 $y''+3y'+2y=2x$ 一个特解，将 $y_0$ 代入此方程可得
-
-   $$
-   3b+2(a+bx)=2x,
-   $$
-
-   比较系数可得 $b=1$，$a=-\frac32$。故，原方程的通解为
-
-   $$
-   y(x)=C_1e^{-x}+C_2e^{-2x}+x-\frac32.
-   $$
-
-   （6 分）
-
-5. **解**
-
-   $$
-   \begin{aligned}
-   \sum_{n=1}^\infty\frac{\cos\left(n+\frac1n\right)}n&=\sum_{n=1}^\infty\frac{\cos n\cos\frac1n-\sin n\sin\frac1n}n\\
-   &=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{\cos n\left(1-\cos\frac1n\right)}n-\frac{\sin n\sin\frac1n}n\right)\\
-   &=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{2\cos n\sin^2\frac2n}n-\frac{\sin n\sin\frac1n}n\right)
-   \end{aligned}
-   $$
-
-   因为
-
-   $$
-   \left|\frac{2\cos n\sin^2\frac2n}n\right|\leqslant\frac8{n^3},\qquad\left|\frac{\sin n\sin\frac1n}n\right|\leqslant\frac1{n^2},
-   $$
-
-   所以 $\displaystyle\sum_{n=1}^\infty\left(\frac{2\cos n\sin^2\frac2n}n+\frac{\sin n\sin\frac1n}n\right)$ 绝对收敛。由书上例题可知 $\displaystyle\sum_{n=1}^\infty\frac{\cos n}n$ 条件收敛。故，$\displaystyle\sum_{n=1}^\infty\frac{\cos\left(n+\frac1n\right)}n$ 是条件收敛的。
-
-   （式中 $\sin^2\frac2n$ 原文如此；由 $1-\cos\frac1n=2\sin^2\frac1{2n}$，应为 $\sin^2\frac1{2n}$。）
-
-   注意，仅得出收敛给 6 分，再得出条件收敛给 10 分。若不加证明直接指出收敛给 2 分，直接指出条件收敛给 3 分。
-
-6. **解**  由条件可证明 $a_n=\frac1{n+1}$，（2 分）。因此 $\lim\limits_{n\to\infty}\frac{a_{n+1} }{a_n}=1$。故，该级数的收敛半径为 $1$，（2 分）。该级数在 $-1$ 收敛，在 $1$ 发散，故收敛域为 $[-1,1)$（2 分）。设和函数为 $f(x)$ $(|x|<1)$。则 $xf(x)=\displaystyle\sum_{n=0}^\infty\frac{x^{n+1} }{n+1}$。因此
-
-   $$
-   (x(f(x)))'=\sum_{n=0}^\infty x^n=\frac1{1-x}.
-   $$
-
-   积分可得 $xf(x)=-\ln(1-x)$。于是 $f(x)=-\frac1x\ln(1-x)$ $(0\ne x\in[-1,1))$，$f(0)=a_0=1$。（4 分）
-
-7. **证明**  (1) 因为 $\varphi(x)$ 连续，所以 $G(x)$ 是 $\varphi(x)$ 的一个原函数。对于任意 $x$ 有
-
-   $$
-   \begin{aligned}
-   G(x+1)&=\int_0^x\varphi(t)\,\mathrm{d} t+\int_x^{x+1}\varphi(t)\,\mathrm{d} t\\
-   &=G(x)+\int_0^1\varphi(t)\,\mathrm{d} t=G(x).
-   \end{aligned}
-   $$
-
-   故，$G(x)$ 也是以 $1$ 为周期的连续函数。因此 $G(x)$ 有界。（5 分）
-
-   (2) 因为 $G(n)=G(0)=0$，所以根据分部积分
-
-   $$
-   \begin{aligned}
-   a_n=\int_0^1f(x)\varphi(nx)\,\mathrm{d} x&=f(x)\cdot\frac1nG(nx)\Big|_0^1-\frac1n\int_0^1f'(x)G(nx)\,\mathrm{d} x\\
-   &=-\frac1n\int_0^1f'(x)G(nx)\,\mathrm{d} x,
-   \end{aligned}
-   $$
-
-   又因为 $f'(x)$ 在 $[0,1]$ 上有界，$G(x)$ 在 $\mathbb R$ 上有界，存在 $M>0$ 使得
-
-   $$
-   |f'(x)G(nx)|\leqslant M,\quad x\in[0,1].
-   $$
-
-   故，$a_n^2\leqslant\frac{M^2}{n^2}$。因而 $\displaystyle\sum_{n=1}^\infty a_n^2$ 收敛。（5 分）
-
-8. **证明**  (1) 由条件可设 $\displaystyle\int_{a_1}^{+\infty}\frac1{xf(x)}\,\mathrm{d} x<M$。因此
-
-   $$
-   \sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}=\sum_{n=1}^m\int_{a_n}^{a_{n+1} }\frac1{a_{n+1}f(a_{n+1})}\,\mathrm{d} x\leqslant\sum_{n=1}^m\int_{a_n}^{a_{n+1} }\frac1{xf(x)}\,\mathrm{d} x=\int_{a_1}^{a_{n+1} }\frac1{xf(x)}\,\mathrm{d} x<M.
-   $$
-
-   （末项积分上限原文如此，应为 $a_{m+1}$。）因此级数 $\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}$ 收敛。（5 分）
-
-   (2) 由于
-
-   $$
-   \begin{aligned}
-   \sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_n)}&=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1} }\left(\frac1{f(a_{n+1})}+\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
-   &=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}+\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1} }\left(\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
-   &\leqslant M+\sum_{n=1}^m\left(\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
-   &\leqslant M+\frac1{f(a_1)}.
-   \end{aligned}
-   $$
-
-   故，级数 $\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_n)}$ 收敛。（5 分）
-
-9. **证明**  (1) 因为 $|a_n\cos nx|\leqslant|a_n|$，由 Weierstrass 判别法，可知 $\displaystyle\sum_{n=1}^\infty a_n\cos nx$ 在 $(-\infty,+\infty)$ 上一致收敛。（4 分）
-
-   (2) 设 $f(x)=\displaystyle\sum_{n=1}^\infty a_n\cos nx$，则 $f(x)$ 是以 $2\pi$ 为周期的函数。记 $M=\max\limits_{x\in[0,2\pi]}|f(x)|$。因为
-
-   $$
-   \int_0^\pi\cos nx\cos x\,\mathrm{d} x=0,\quad n=2,3,\cdots,
-   $$
-
-   所以利用逐项积分性质可得
-
-   $$
-   \begin{aligned}
-   4M=M\int_0^{2\pi}|\cos x|\,\mathrm{d} x&\geqslant\int_0^{2\pi}|f(x)\cos x|\,\mathrm{d} x\\
-   &\geqslant\int_0^{2\pi}f(x)\cos x\,\mathrm{d} x=\int_0^{2\pi}\cos^2x\,\mathrm{d} x=\pi.
-   \end{aligned}\tag{1}
-   $$
-
-   于是 $M\geqslant\frac\pi4$。若 $M=\frac\pi4$，则
-
-   $$
-   \int_0^{2\pi}(M-|f(x)|)|\cos x|\,\mathrm{d} x=0.
-   $$
-
-   因此由 $f(x)$ 的连续性，有 $f(x)\equiv M$ 或 $f(x)\equiv-M$。此时有
-
-   $$
-   \int_0^{2\pi}f(x)\cos x\,\mathrm{d} x=0\ne\pi.
-   $$
-
-   这与 (1) 矛盾！故，$M>\frac\pi4$。（6 分）
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p><strong>解</strong>(1) 因为 <span class="tex-math">f(x)</span> 连续，所以可积。(2) 因为 <span class="tex-math">f(x)</span> 无界，所以不可积。</p>
+<p>注意，每小题 5 分，结果 3 分，理由 2 分。</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p><strong>解</strong>(1) 用洛比塔法则，可得极限为 <span class="tex-math">6</span>。</p>
+<p>(2) 记 <span class="tex-math">a_n=\dfrac1{n^2}\displaystyle\prod_{k=1}^n\left(n^2+k^2\right)^{\frac1n}</span>。则 <span class="tex-math tex-display">\ln a_n=\frac1n\sum_{k=1}^n\ln\left(1+\left(\frac kn\right)^2\right)\to\int_0^1\ln(1+x^2)\,\mathrm{d}x=\ln2-2+\frac\pi2\ (n\to\infty).</span> 故，<span class="tex-math">\displaystyle\lim_{n\to\infty}a_n=2e^{\frac\pi2-2}</span>。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p><strong>解</strong>(1) 因为 <span class="tex-math">x\sqrt{4-x^2}</span> 是奇函数，所以 <span class="tex-math tex-display">\begin{aligned}
+\int_{-2}^2(x+1)\sqrt{4-x^2}\,\mathrm{d}x&amp;=\int_{-2}^2\sqrt{4-x^2}\,\mathrm{d}x=2\int_{-1}^1\sqrt{4-4x^2}\,\mathrm{d}t\\
+&amp;=8\int_0^1\sqrt{1-x^2}\,\mathrm{d}x=8\int_0^{\frac\pi2}\cos^2x\,\mathrm{d}x\\
+&amp;=2\pi.
+\end{aligned}</span></p>
+<p>(2) <span class="tex-math">\displaystyle\int_0^1\frac1{e^x+e^{-x}}\,\mathrm{d}x=\int_0^1\frac{e^x}{e^{2x}+1}\,\mathrm{d}x=\int_1^e\frac1{t^2+1}\,\mathrm{d}t=\arctan e-\frac\pi4</span>。</p>
+<p>(3) <span class="tex-math tex-display">\begin{aligned}
+\int_0^2x\cdot|\sin(\pi x)|\,\mathrm{d}x&amp;=\int_0^1x\sin(\pi x)\,\mathrm{d}x-\int_1^2x\sin(\pi x)\,\mathrm{d}x\\
+&amp;=\int_0^1x\sin(\pi x)\,\mathrm{d}x-\int_0^1(x+1)\sin(\pi x+\pi)\,\mathrm{d}x\\
+&amp;=\int_0^1x\sin(\pi x)\,\mathrm{d}x+\int_0^1(x+1)\sin(\pi x)\,\mathrm{d}x\\
+&amp;=\int_0^1(2x+1)\sin(\pi x)\,\mathrm{d}x\\
+&amp;=-(2x+1)\frac{\cos\pi x}\pi\bigg|_0^1+2\int_0^1\frac{\cos\pi x}\pi\,\mathrm{d}x\\
+&amp;=\frac4\pi.
+\end{aligned}</span></p>
+<p>(4) <span class="tex-math tex-display">\begin{aligned}
+\int\frac{\arctan x}{x^2(1+x^2)}\,\mathrm{d}x&amp;=\int\left(\frac{\arctan x}{x^2}-\frac{\arctan x}{1+x^2}\right)\,\mathrm{d}x\\
+&amp;=\left(-\frac1x\arctan x+\int\frac1{x(1+x^2)}\,\mathrm{d}t\right)-\frac12(\arctan x)^2\\
+&amp;=-\frac{\arctan x}x+\frac12\int\left(\frac1{x^2}-\frac1{1+x^2}\right)\,\mathrm{d}x^2-\frac12(\arctan x)^2\\
+&amp;=-\frac{\arctan x}x+\frac12\ln\frac{x^2}{1+x^2}-\frac12(\arctan x)^2+C.
+\end{aligned}</span> 注意，若遗漏常数 <span class="tex-math">C</span> 扣 1 分。</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p><strong>解</strong>该微分方程的特征方程 <span class="tex-math">\lambda^2+3\lambda+2=0</span> 有两个实根 <span class="tex-math">\lambda_1=-1</span>，<span class="tex-math">\lambda_2=-2</span>。因此齐次方程 <span class="tex-math">y''+3y'+2y=0</span> 的通解为 <span class="tex-math">y(x)=C_1e^{-x}+C_2e^{-2x}</span>。（4 分）</p>
+<p>设 <span class="tex-math">y_0=a+bx</span> 是非齐次方程 <span class="tex-math">y''+3y'+2y=2x</span> 一个特解，将 <span class="tex-math">y_0</span> 代入此方程可得 <span class="tex-math tex-display">3b+2(a+bx)=2x,</span> 比较系数可得 <span class="tex-math">b=1</span>，<span class="tex-math">a=-\frac32</span>。故，原方程的通解为 <span class="tex-math tex-display">y(x)=C_1e^{-x}+C_2e^{-2x}+x-\frac32.</span> （6 分）</p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p><strong>解</strong> <span class="tex-math tex-display">\begin{aligned}
+\sum_{n=1}^\infty\frac{\cos\left(n+\frac1n\right)}n&amp;=\sum_{n=1}^\infty\frac{\cos n\cos\frac1n-\sin n\sin\frac1n}n\\
+&amp;=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{\cos n\left(1-\cos\frac1n\right)}n-\frac{\sin n\sin\frac1n}n\right)\\
+&amp;=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{2\cos n\sin^2\frac2n}n-\frac{\sin n\sin\frac1n}n\right)
+\end{aligned}</span> 因为 <span class="tex-math tex-display">\left|\frac{2\cos n\sin^2\frac2n}n\right|\leqslant\frac8{n^3},\qquad\left|\frac{\sin n\sin\frac1n}n\right|\leqslant\frac1{n^2},</span> 所以 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\left(\frac{2\cos n\sin^2\frac2n}n+\frac{\sin n\sin\frac1n}n\right)</span> 绝对收敛。由书上例题可知 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\cos n}n</span> 条件收敛。故，<span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\cos\left(n+\frac1n\right)}n</span> 是条件收敛的。</p>
+<p>（式中 <span class="tex-math">\sin^2\frac2n</span> 原文如此；由 <span class="tex-math">1-\cos\frac1n=2\sin^2\frac1{2n}</span>，应为 <span class="tex-math">\sin^2\frac1{2n}</span>。）</p>
+<p>注意，仅得出收敛给 6 分，再得出条件收敛给 10 分。若不加证明直接指出收敛给 2 分，直接指出条件收敛给 3 分。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p><strong>解</strong>由条件可证明 <span class="tex-math">a_n=\frac1{n+1}</span>，（2 分）。因此 <span class="tex-math">\lim\limits_{n\to\infty}\frac{a_{n+1}}{a_n}=1</span>。故，该级数的收敛半径为 <span class="tex-math">1</span>，（2 分）。该级数在 <span class="tex-math">-1</span> 收敛，在 <span class="tex-math">1</span> 发散，故收敛域为 <span class="tex-math">[-1,1)</span>（2 分）。设和函数为 <span class="tex-math">f(x)</span> <span class="tex-math">(|x|&lt;1)</span>。则 <span class="tex-math">xf(x)=\displaystyle\sum_{n=0}^\infty\frac{x^{n+1}}{n+1}</span>。因此 <span class="tex-math tex-display">(x(f(x)))'=\sum_{n=0}^\infty x^n=\frac1{1-x}.</span> 积分可得 <span class="tex-math">xf(x)=-\ln(1-x)</span>。于是 <span class="tex-math">f(x)=-\frac1x\ln(1-x)</span> <span class="tex-math">(0\ne x\in[-1,1))</span>，<span class="tex-math">f(0)=a_0=1</span>。（4 分）</p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p><strong>证明</strong>(1) 因为 <span class="tex-math">\varphi(x)</span> 连续，所以 <span class="tex-math">G(x)</span> 是 <span class="tex-math">\varphi(x)</span> 的一个原函数。对于任意 <span class="tex-math">x</span> 有 <span class="tex-math tex-display">\begin{aligned}
+G(x+1)&amp;=\int_0^x\varphi(t)\,\mathrm{d}t+\int_x^{x+1}\varphi(t)\,\mathrm{d}t\\
+&amp;=G(x)+\int_0^1\varphi(t)\,\mathrm{d}t=G(x).
+\end{aligned}</span> 故，<span class="tex-math">G(x)</span> 也是以 <span class="tex-math">1</span> 为周期的连续函数。因此 <span class="tex-math">G(x)</span> 有界。（5 分）</p>
+<p>(2) 因为 <span class="tex-math">G(n)=G(0)=0</span>，所以根据分部积分 <span class="tex-math tex-display">\begin{aligned}
+a_n=\int_0^1f(x)\varphi(nx)\,\mathrm{d}x&amp;=f(x)\cdot\frac1nG(nx)\Big|_0^1-\frac1n\int_0^1f'(x)G(nx)\,\mathrm{d}x\\
+&amp;=-\frac1n\int_0^1f'(x)G(nx)\,\mathrm{d}x,
+\end{aligned}</span> 又因为 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[0,1]</span> 上有界，<span class="tex-math">G(x)</span> 在 <span class="tex-math">\mathbb R</span> 上有界，存在 <span class="tex-math">M&gt;0</span> 使得 <span class="tex-math tex-display">|f'(x)G(nx)|\leqslant M,\quad x\in[0,1].</span> 故，<span class="tex-math">a_n^2\leqslant\frac{M^2}{n^2}</span>。因而 <span class="tex-math">\displaystyle\sum_{n=1}^\infty a_n^2</span> 收敛。（5 分）</p>
+</dd>
+<dt><span>八、</span></dt>
+<dd>
+<p><strong>证明</strong>(1) 由条件可设 <span class="tex-math">\displaystyle\int_{a_1}^{+\infty}\frac1{xf(x)}\,\mathrm{d}x&lt;M</span>。因此 <span class="tex-math tex-display">\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}=\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{a_{n+1}f(a_{n+1})}\,\mathrm{d}x\leqslant\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x=\int_{a_1}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x&lt;M.</span> （末项积分上限原文如此，应为 <span class="tex-math">a_{m+1}</span>。）因此级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}</span> 收敛。（5 分）</p>
+<p>(2) 由于 <span class="tex-math tex-display">\begin{aligned}
+\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_n)}&amp;=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}}\left(\frac1{f(a_{n+1})}+\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
+&amp;=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}+\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}}\left(\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
+&amp;\leqslant M+\sum_{n=1}^m\left(\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
+&amp;\leqslant M+\frac1{f(a_1)}.
+\end{aligned}</span> 故，级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_n)}</span> 收敛。（5 分）</p>
+</dd>
+<dt><span>九、</span></dt>
+<dd>
+<p><strong>证明</strong>(1) 因为 <span class="tex-math">|a_n\cos nx|\leqslant|a_n|</span>，由 Weierstrass 判别法，可知 <span class="tex-math">\displaystyle\sum_{n=1}^\infty a_n\cos nx</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 上一致收敛。（4 分）</p>
+<p>(2) 设 <span class="tex-math">f(x)=\displaystyle\sum_{n=1}^\infty a_n\cos nx</span>，则 <span class="tex-math">f(x)</span> 是以 <span class="tex-math">2\pi</span> 为周期的函数。记 <span class="tex-math">M=\max\limits_{x\in[0,2\pi]}|f(x)|</span>。因为 <span class="tex-math tex-display">\int_0^\pi\cos nx\cos x\,\mathrm{d}x=0,\quad n=2,3,\cdots,</span> 所以利用逐项积分性质可得 <span class="tex-math tex-display">\begin{aligned}
+4M=M\int_0^{2\pi}|\cos x|\,\mathrm{d}x&amp;\geqslant\int_0^{2\pi}|f(x)\cos x|\,\mathrm{d}x\\
+&amp;\geqslant\int_0^{2\pi}f(x)\cos x\,\mathrm{d}x=\int_0^{2\pi}\cos^2x\,\mathrm{d}x=\pi.
+\end{aligned}\tag{1}</span> 于是 <span class="tex-math">M\geqslant\frac\pi4</span>。若 <span class="tex-math">M=\frac\pi4</span>，则 <span class="tex-math tex-display">\int_0^{2\pi}(M-|f(x)|)|\cos x|\,\mathrm{d}x=0.</span> 因此由 <span class="tex-math">f(x)</span> 的连续性，有 <span class="tex-math">f(x)\equiv M</span> 或 <span class="tex-math">f(x)\equiv-M</span>。此时有 <span class="tex-math tex-display">\int_0^{2\pi}f(x)\cos x\,\mathrm{d}x=0\ne\pi.</span> 这与 (1) 矛盾！故，<span class="tex-math">M&gt;\frac\pi4</span>。（6 分）</p>
+</dd>
+</dl>
+</div>

@@ -10,34 +10,79 @@ title: "2013 年秋季学期数学分析 B1 期末试卷"
 
 </div>
 
-1. （10 分）计算下面的导数：
-
-   - (1) $\bigl(\ln(1+e^{x\sin x})\bigr)'$；
-
-   - (2) $\bigl((x^2+1)\sin x\bigr)^{(n)}$。
-
-2. （20 分）计算下面的极限：
-
-   - (1) $\displaystyle\lim_{n\to+\infty}\int_{n^2}^{n^2+n}\frac{\arctan x}x\,\mathrm{d} x$；
-
-   - (2) $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{\sqrt{n^2+n-k^2} }$。
-
-3. （20 分）计算下面的不定积分和积分：
-
-   - (1) $\displaystyle\int(x+1)e^x\ln x\,\mathrm{d} x$；
-
-   - (2) $\displaystyle\int_{-1}^1x^2\sqrt{1-x^2}\,\mathrm{d} x$。
-
-4. （10 分）求解微分方程 $y\cos x-y'\sin x=y^2(1-\sin x)\cos x$。
-
-5. （10 分）讨论函数项级数 $\displaystyle\sum_{n=1}^\infty\frac{xe^{-nx} }{\sqrt n}$ 在区间 $[0,+\infty)$ 上的一致收敛性。
-
-6. （10 分）求幂级数 $\displaystyle\sum_{n=1}^\infty\frac{x^n}{n(n+1)}$ 的收敛区域及和函数。
-
-7. （10 分）求证：对任意 $x>0$，$y>0$ 有 $e^x+e^y+xy<e^{x+y}+1$。
-
-8. （10 分）设 $f(x)$ 在 $\mathbb R$ 上有二阶导函数，$f(x),f'(x),f''(x)$ 都大于 $0$，假设存在正数 $a,b$，使得 $f''(x)\leqslant af(x)+bf'(x)$ 对一切 $x\in\mathbb R$ 成立。求证：
-
-   - (1) $\displaystyle\lim_{x\to-\infty}f'(x)=0$；
-
-   - (2) 存在常数 $c$，使得 $f'(x)\leqslant cf(x)$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（10 分）计算下面的导数：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\bigl(\ln(1+e^{x\sin x})\bigr)'</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\bigl((x^2+1)\sin x\bigr)^{(n)}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（20 分）计算下面的极限：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to+\infty}\int_{n^2}^{n^2+n}\frac{\arctan x}x\,\mathrm{d}x</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{\sqrt{n^2+n-k^2}}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（20 分）计算下面的不定积分和积分：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int(x+1)e^x\ln x\,\mathrm{d}x</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int_{-1}^1x^2\sqrt{1-x^2}\,\mathrm{d}x</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（10 分）求解微分方程 <span class="tex-math">y\cos x-y'\sin x=y^2(1-\sin x)\cos x</span>。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（10 分）讨论函数项级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{xe^{-nx}}{\sqrt n}</span> 在区间 <span class="tex-math">[0,+\infty)</span> 上的一致收敛性。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（10 分）求幂级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{x^n}{n(n+1)}</span> 的收敛区域及和函数。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>（10 分）求证：对任意 <span class="tex-math">x&gt;0</span>，<span class="tex-math">y&gt;0</span> 有 <span class="tex-math">e^x+e^y+xy&lt;e^{x+y}+1</span>。</p>
+</dd>
+<dt><span>8.</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">\mathbb R</span> 上有二阶导函数，<span class="tex-math">f(x),f'(x),f''(x)</span> 都大于 <span class="tex-math">0</span>，假设存在正数 <span class="tex-math">a,b</span>，使得 <span class="tex-math">f''(x)\leqslant af(x)+bf'(x)</span> 对一切 <span class="tex-math">x\in\mathbb R</span> 成立。求证：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to-\infty}f'(x)=0</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>存在常数 <span class="tex-math">c</span>，使得 <span class="tex-math">f'(x)\leqslant cf(x)</span>。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

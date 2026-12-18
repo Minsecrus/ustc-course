@@ -10,239 +10,110 @@ title: "2021 年春季学期数学分析 A2 期末试卷参考解答"
 
 </div>
 
-1. 令 $u=xy,v=\dfrac{y^2}x$，$\dfrac{\partial u}{\partial x}=y,\dfrac{\partial u}{\partial y}=x,\dfrac{\partial v}{\partial x}=-\dfrac{y^2}{x^2},\dfrac{\partial v}{\partial y}=\dfrac{2y}x$。
-
-   $$
-   \begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=\frac{3y^2}x=3v.
-   $$
-
-   $$
-   \frac{2x}{xy^3+y^2}=\frac{2x}{xv(1+xy)}=\frac2{v(1+xy)}=\frac2{(1+u)v}.
-   $$
-
-   $$
-   \begin{aligned}
-   \text{原式}&=\iint_{[1,3]^2}\frac2{(1+u)v}\times\frac1{3v}\,\mathrm{d} u\,\mathrm{d} v
-   =\int_1^3\frac2{3v^2}\,\mathrm{d} v\int_1^3\frac1{1+u}\,\mathrm{d} u\\
-   &=\frac23\left.\left(-\frac1v\right)\right|_1^3\left.\ln(1+u)\right|_1^3
-   =\frac23\times\frac23\times\ln2=\frac49\ln2.
-   \end{aligned}
-   $$
-
-2. 记 $\operatorname{grad}=\nabla$。
-
-   $$
-   \frac{\partial u}{\partial x}=-\frac{\partial F/\partial x}{\partial F/\partial u}
-   =+\frac{\dfrac{2x}{a^2+u} }{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2}.
-   $$
-
-   同理
-
-   $$
-   \begin{gathered}
-   \frac{\partial u}{\partial y}=\frac{\dfrac{2y}{b^2+u} }{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2},\\
-   |\nabla u|^2=\frac4{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2}.
-   \end{gathered}
-   $$
-
-   则 $|\operatorname{grad}u|^2=2\vec r\cdot\operatorname{grad}u$。
-
-3. $L$ 的参数为 $x=t,y=\dfrac bat,z=\dfrac cat$，$t:0\to a$。
-
-   $$
-   \begin{aligned}
-   \text{原式}&=\int_0^a\left(\frac{bc}{a^2}t^2+\frac ca t^2\times\frac ba+\frac ba t^2\times\frac ca\right)\,\mathrm{d} t\\
-   &=\int_0^a\frac{3bc}{a^2}t^2\,\mathrm{d} t=abc.
-   \end{aligned}
-   $$
-
-   即 $a^2+\dfrac{b^2}3+\dfrac{c^2}6=1$ 时，求 $abc$ 最大值，即求 $a^2(\dfrac b{\sqrt3})^2(\dfrac c{\sqrt6})^2$ 最大。
-
-   $$
-   x+y+z=1\ge3\sqrt[3]{xyz},\quad xyz\le\frac1{27},\quad a\frac b{\sqrt3}\frac c{\sqrt6}\le\frac1{3\sqrt3},\quad abc\le\frac{\sqrt6}3.
-   $$
-
-   当且仅当 $a=\dfrac b{\sqrt3}=\dfrac c{\sqrt6}=\dfrac1{\sqrt3}$ 时，最大值取到。
-
-4. $F(x,y,z)=x^2+y^2+z^2-yz-1=0$，$F_x=2x,F_y=2y-z,F_z=2z-y$。
-   则切平面为
-
-   $$
-   (x-x_0,y-y_0,z-z_0)\cdot(2x_0,2y_0-z_0,2z_0-y_0)=0,
-   $$
-
-   即 $2x_0(x-x_0)+(2y_0-z_0)(y-y_0)+(2z_0-y_0)(z-z_0)=0$。
-
-   $$
-   (0,0,1)\cdot(2x_0,2y_0-z_0,2z_0-y_0)=0.
-   $$
-
-   即 $2z_0=y_0$，轨迹为 $y=2z$。
-   $\begin{cases}x^2+y^2+z^2-yz=1,\\y=2z\end{cases}$ 为 $L$ 的表达式。
-
-   $$
-   \iint_\Sigma\frac{(x+3)|y-2z|}{\sqrt{4+y^2+z^2-4yz} }\,\mathrm{d}\sigma
-   =\iint_\Sigma\frac{(x+3)(2z-y)}{\sqrt{4+y^2+z^2-4yz} }\,\mathrm{d}\sigma.
-   $$
-
-   且
-
-   $$
-   \begin{aligned}
-   \sqrt{4x_0^2+(2y_0-z_0)^2+(2z_0-y_0)^2}
-   &=\sqrt{4x_0^2+4y_0^2+4z_0^2+y_0^2+z_0^2-8y_0z_0}\\
-   &=\sqrt{4+y_0^2+z_0^2-4y_0z_0},
-   \end{aligned}
-   $$
-
-   即为外法向的长度。
-
-   $$
-   \vec n=\frac1{\sqrt{4+y_0^2+z_0^2-4y_0z_0} }(2x_0,2y_0-z_0,2z_0-y_0).
-   $$
-
-   则记 $\vec F=(0,0,x+3)$，$\displaystyle\vec F\cdot\vec n=\frac{(x+3)(2z_0-y_0)}{\sqrt{4+y_0^2+z_0^2-4y_0z_0} }$。
-
-   $$
-   \text{原式}=\iint_\Sigma\vec F\cdot\vec n\,\mathrm{d}\sigma=\iint_\Sigma(x+3)\,\mathrm{d} x\,\mathrm{d} y.
-   $$
-
-   且 $\begin{cases}x^2+y^2+z^2-yz=1,\\y=2z,\end{cases}$，代入得 $x^2+\dfrac34y^2=1$。
-
-   $$
-   \text{原式}=3\iint_\Delta\,\mathrm{d} x\,\mathrm{d} y=3\times\pi\times1\times\frac2{\sqrt3}=2\sqrt3\pi.
-   $$
-
-5. （原解答注：取外向为正。）
-
-   法一：将现有曲面补成封闭曲面。$\Sigma':\begin{cases}x^2+y^2\le1,\\z=e.\end{cases}$
-
-   $$
-   \begin{aligned}
-   &\iint_{\Sigma+\Sigma'}4xz\,\mathrm{d} y\,\mathrm{d} z-2yz\,\mathrm{d} z\,\mathrm{d} x+(x^2-z^2)\,\mathrm{d} x\,\mathrm{d} y\\
-   &=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z=0.
-   \end{aligned}
-   $$
-
-   且
-
-   $$
-   \begin{aligned}
-   &\iint_{\Sigma'}4xz\,\mathrm{d} y\,\mathrm{d} z-2yz\,\mathrm{d} z\,\mathrm{d} x+(x^2-z^2)\,\mathrm{d} x\,\mathrm{d} y\\
-   &=\iint_{\Sigma'}(x^2-z^2)\,\mathrm{d} x\,\mathrm{d} y=\iint_{\Sigma'}x^2\,\mathrm{d} x\,\mathrm{d} y-e^2\pi.
-   \end{aligned}
-   $$
-
-   $x=r\cos\theta,y=r\sin\theta,\theta\in[0,2\pi],r\in[0,1]$，$\left|\dfrac{\partial(x,y)}{\partial(r,\theta)}\right|=r$。
-
-   $$
-   \iint_{\Sigma'}x^2\,\mathrm{d} x\,\mathrm{d} y=\iint_{[0,1]\times[0,2\pi]}r^2\cos^2\theta\times r\,\mathrm{d} r\,\mathrm{d}\theta=\frac14\pi.
-   $$
-
-   则 $\displaystyle\iint_\Sigma4xz\,\mathrm{d} y\,\mathrm{d} z-2yz\,\mathrm{d} z\,\mathrm{d} x+(x^2-z^2)\,\mathrm{d} x\,\mathrm{d} y=(e^2-\frac14)\pi$。
-
-   法二，直接法：曲面的参数形式为 $x=r\cos\theta,y=r\sin\theta,z=e^r$。
-
-   $$
-   \begin{array}{lll}
-   \dfrac{\partial x}{\partial\theta}=-r\sin\theta,&\dfrac{\partial y}{\partial\theta}=r\cos\theta,&\dfrac{\partial z}{\partial\theta}=0,\\[5pt]
-   \dfrac{\partial x}{\partial r}=\cos\theta,&\dfrac{\partial y}{\partial r}=\sin\theta,&\dfrac{\partial z}{\partial r}=e^r.
-   \end{array}
-   $$
-
-   $r_\theta\times r_r$ 是正向。
-
-   $$
-   \begin{aligned}
-   \text{原式}&=\iint_{[0,1]\times[0,2\pi]}\left[4re^r\cos\theta\frac{\partial(y,z)}{\partial(\theta,r)}-2re^r\sin\theta\frac{\partial(z,x)}{\partial(\theta,r)}\right.\\
-   & \left.+(r^2\cos^2\theta-e^{2r})\frac{\partial(x,y)}{\partial(\theta,r)}\right]\,\mathrm{d} r\,\mathrm{d}\theta\\
-   &=\iint_{[0,1]\times[0,2\pi]}[4r^2e^{2r}\cos^2\theta-2r^2e^{2r}\sin^2\theta-r^3\cos^2\theta+re^{2r}]\,\mathrm{d} r\,\mathrm{d}\theta\\
-   &=\iint_\Delta[4r^2e^{2r}\cos^2\theta-2r^2e^{2r}+2r^2e^{2r}\cos^2\theta-r^3\cos^2\theta+re^{2r}]\,\mathrm{d} r\,\mathrm{d}\theta\\
-   &=\iint_\Delta[6r^2e^{2r}\cos^2\theta-2r^2e^{2r}-r^3\cos^2\theta+re^{2r}]\,\mathrm{d} r\,\mathrm{d}\theta\\
-   &=\int_0^1\,\mathrm{d} r\int_0^{2\pi}[6r^2e^{2r}\cos^2\theta-2r^2e^{2r}-r^3\cos^2\theta+re^{2r}]\,\mathrm{d}\theta\\
-   &=\int_0^1[6\pi r^2e^{2r}-4\pi r^2e^{2r}-\pi r^3+2\pi re^{2r}]\,\mathrm{d} r\\
-   &=\int_0^1[2\pi r^2e^{2r}+2\pi re^{2r}-\pi r^3]\,\mathrm{d} r\\
-   &=2\pi\int_0^1(r^2e^{2r}+re^{2r})\,\mathrm{d} r-\frac14\pi.
-   \end{aligned}
-   $$
-
-   $$
-   \begin{aligned}
-   \int_0^1re^{2r}\,\mathrm{d} r&=\frac12\int_0^1e^{2r}\,\mathrm{d}(r^2)
-   =\frac12\left(\left.e^{2r}r^2\right|_0^1-\int_0^1r^2\,\mathrm{d}(e^{2r})\right)\\
-   &=\frac12\left(e^2-2\int_0^1r^2e^{2r}\,\mathrm{d} r\right)
-   =\frac12e^2-\int_0^1r^2e^{2r}\,\mathrm{d} r.
-   \end{aligned}
-   $$
-
-   则原式 $=(e^2-\frac14)\pi$。
-
-6. $\displaystyle V=\iiint_\Omega1\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z$。
-
-   $$
-   V=\iiint_\Omega1\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z=48\iiint_{\substack{x,y,z\ge0\\x\ge y\ge z\\x^2+y^2\le a^2} }1\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z.
-   $$
-
-   其中 $y\le\sqrt{a^2-x^2}$ 与 $y\le x$。
-
-   $$
-   \begin{aligned}
-   V&=48\int_0^a\,\mathrm{d} x\int_0^{\min\{x,\sqrt{a^2-x^2}\} }\,\mathrm{d} y\int_0^y\,\mathrm{d} z\\
-   &=48\int_0^{(\sqrt2/2)a}\,\mathrm{d} x\int_0^x\,\mathrm{d} y\int_0^y\,\mathrm{d} z
-   +48\int_{(\sqrt2/2)a}^a\,\mathrm{d} x\int_0^{\sqrt{a^2-x^2} }\,\mathrm{d} y\int_0^y\,\mathrm{d} z\\
-   &=48\int_0^{(\sqrt2/2)a}\,\mathrm{d} x\int_0^xy\,\mathrm{d} y
-   +48\int_{(\sqrt2/2)a}^a\,\mathrm{d} x\int_0^{\sqrt{a^2-x^2} }y\,\mathrm{d} y\\
-   &=48\int_0^{(\sqrt2/2)a}\frac12x^2\,\mathrm{d} x+24\int_{(\sqrt2/2)a}^a(a^2-x^2)\,\mathrm{d} x\\
-   &=8(2-\sqrt2)a^3.
-   \end{aligned}
-   $$
-
-7. 设 $\Omega$ 是 $L$ 围成的区域，则其闭包仍在上半平面内。先按 $L$ 为正向讨论，反向积分仅改变符号。由 $f(tx,ty)=t^{-2}f(x,y)$，对 $t$ 求导
-
-   $$
-   xf_x(tx,ty)+yf_y(tx,ty)=-2t^{-3}f(x,y).
-   $$
-
-   代入 $t=1$，$x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}=-2f(x,y)$。
-
-   $$
-   \begin{aligned}
-   \oint_Lyf(x,y)\,\mathrm{d} x-xf(x,y)\,\mathrm{d} y
-   &\overset{\text{Green公式} }=\iint_\Omega\left[\frac{\partial(-xf(x,y))}{\partial x}-\frac{\partial(yf(x,y))}{\partial y}\right]\,\mathrm{d} x\,\mathrm{d} y\\
-   &=\iint_\Omega\left[-f(x,y)-x\frac{\partial f}{\partial x}-f(x,y)-y\frac{\partial f}{\partial y}\right]\,\mathrm{d} x\,\mathrm{d} y\\
-   &=\iint_\Omega0\,\mathrm{d} x\,\mathrm{d} y=0,\quad\text{得证。}\quad\square
-   \end{aligned}
-   $$
-
-8.
-
-   - (1) 
-
-   $$
-   \begin{aligned}
-   g&=\int_0^1f(y)K(x,y)\,\mathrm{d} y=\int_0^1g(y)\frac fgK(x,y)\,\mathrm{d} y\\
-   &\le\int_0^1Mg(y)K(x,y)\,\mathrm{d} y=Mf.
-   \end{aligned}
-   $$
-
-     即 $M\ge\dfrac gf$ 对 $\forall x$ 成立，$\dfrac fg\ge\dfrac1M$ 对 $\forall x$ 成立，即 $m\ge\dfrac1M,Mm\ge1$。
-
-     $$
-     \begin{aligned}
-     f&=\int_0^1g(y)K(x,y)\,\mathrm{d} y=\int_0^1f(y)\left(\frac fg\right)^{-1}K(x,y)\,\mathrm{d} y\\
-     &\le\frac1m\int_0^1f(y)K(x,y)\,\mathrm{d} y=\frac1mg.
-     \end{aligned}
-     $$
-
-     $\dfrac fg\le\dfrac1m$ 对 $\forall x$ 成立，即 $M\le\dfrac1m,Mm\le1$。故 $Mm=1$。
-
-   - (2) 令 $h=\dfrac fg$，
-
-     $$
-     \begin{cases}\displaystyle\int_0^1g(y)h(y)K(x,y)\,\mathrm{d} y=g(x),\\[5pt]\displaystyle\int_0^1g(y)K(x,y)\,\mathrm{d} y=g(x)h(x).\end{cases}
-     $$
-
-     $\displaystyle g\ge m\int_0^1g(y)K(x,y)\,\mathrm{d} y$，则 $\displaystyle Mg(x)\ge\int_0^1g(y)K(x,y)\,\mathrm{d} y=g(x)h(x)$。
-     当 $x$ 使得 $h(x)$ 最大时，$Mg(x)=g(x)h(x)$。
-     若 $h(y)\not\equiv m$，则 $\displaystyle g>m\int_0^1g(y)K(x,y)\,\mathrm{d} y$，即 $Mg(x)>g(x)h(x)$，矛盾。
-     故 $h(y)\equiv m,M=m$，则 $M=m=1$。即 $f=g$，证毕。$\square$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>令 <span class="tex-math">u=xy,v=\dfrac{y^2}x</span>，<span class="tex-math">\dfrac{\partial u}{\partial x}=y,\dfrac{\partial u}{\partial y}=x,\dfrac{\partial v}{\partial x}=-\dfrac{y^2}{x^2},\dfrac{\partial v}{\partial y}=\dfrac{2y}x</span>。 <span class="tex-math tex-display">\begin{vmatrix}u_x&amp;u_y\\v_x&amp;v_y\end{vmatrix}=\frac{3y^2}x=3v.</span> <span class="tex-math tex-display">\frac{2x}{xy^3+y^2}=\frac{2x}{xv(1+xy)}=\frac2{v(1+xy)}=\frac2{(1+u)v}.</span> <span class="tex-math tex-display">\begin{aligned}
+\text{原式}&amp;=\iint_{[1,3]^2}\frac2{(1+u)v}\times\frac1{3v}\,\mathrm{d}u\,\mathrm{d}v
+=\int_1^3\frac2{3v^2}\,\mathrm{d}v\int_1^3\frac1{1+u}\,\mathrm{d}u\\
+&amp;=\frac23\left.\left(-\frac1v\right)\right|_1^3\left.\ln(1+u)\right|_1^3
+=\frac23\times\frac23\times\ln2=\frac49\ln2.
+\end{aligned}</span></p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>记 <span class="tex-math">\operatorname{grad}=\nabla</span>。 <span class="tex-math tex-display">\frac{\partial u}{\partial x}=-\frac{\partial F/\partial x}{\partial F/\partial u}
+=+\frac{\dfrac{2x}{a^2+u}}{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2}.</span> 同理 <span class="tex-math tex-display">\begin{gather*}
+\frac{\partial u}{\partial y}=\frac{\dfrac{2y}{b^2+u}}{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2},\\
+|\nabla u|^2=\frac4{\left(\dfrac{x}{a^2+u}\right)^2+\left(\dfrac{y}{b^2+u}\right)^2+\left(\dfrac{z}{c^2+u}\right)^2}.
+\end{gather*}</span> 则 <span class="tex-math">|\operatorname{grad}u|^2=2\vec r\cdot\operatorname{grad}u</span>。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p><span class="tex-math">L</span> 的参数为 <span class="tex-math">x=t,y=\dfrac bat,z=\dfrac cat</span>，<span class="tex-math">t:0\to a</span>。 <span class="tex-math tex-display">\begin{aligned}
+\text{原式}&amp;=\int_0^a\left(\frac{bc}{a^2}t^2+\frac ca t^2\times\frac ba+\frac ba t^2\times\frac ca\right)\,\mathrm{d}t\\
+&amp;=\int_0^a\frac{3bc}{a^2}t^2\,\mathrm{d}t=abc.
+\end{aligned}</span> 即 <span class="tex-math">a^2+\dfrac{b^2}3+\dfrac{c^2}6=1</span> 时，求 <span class="tex-math">abc</span> 最大值，即求 <span class="tex-math">a^2(\dfrac b{\sqrt3})^2(\dfrac c{\sqrt6})^2</span> 最大。 <span class="tex-math tex-display">x+y+z=1\ge3\sqrt[3]{xyz},\quad xyz\le\frac1{27},\quad a\frac b{\sqrt3}\frac c{\sqrt6}\le\frac1{3\sqrt3},\quad abc\le\frac{\sqrt6}3.</span> 当且仅当 <span class="tex-math">a=\dfrac b{\sqrt3}=\dfrac c{\sqrt6}=\dfrac1{\sqrt3}</span> 时，最大值取到。</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p><span class="tex-math">F(x,y,z)=x^2+y^2+z^2-yz-1=0</span>，<span class="tex-math">F_x=2x,F_y=2y-z,F_z=2z-y</span>。 则切平面为 <span class="tex-math tex-display">(x-x_0,y-y_0,z-z_0)\cdot(2x_0,2y_0-z_0,2z_0-y_0)=0,</span> 即 <span class="tex-math">2x_0(x-x_0)+(2y_0-z_0)(y-y_0)+(2z_0-y_0)(z-z_0)=0</span>。 <span class="tex-math tex-display">(0,0,1)\cdot(2x_0,2y_0-z_0,2z_0-y_0)=0.</span> 即 <span class="tex-math">2z_0=y_0</span>，轨迹为 <span class="tex-math">y=2z</span>。 <span class="tex-math">\begin{cases}x^2+y^2+z^2-yz=1,\\y=2z\end{cases}</span> 为 <span class="tex-math">L</span> 的表达式。 <span class="tex-math tex-display">\iint_\Sigma\frac{(x+3)|y-2z|}{\sqrt{4+y^2+z^2-4yz}}\,\mathrm{d}\sigma
+=\iint_\Sigma\frac{(x+3)(2z-y)}{\sqrt{4+y^2+z^2-4yz}}\,\mathrm{d}\sigma.</span> 且 <span class="tex-math tex-display">\begin{aligned}
+\sqrt{4x_0^2+(2y_0-z_0)^2+(2z_0-y_0)^2}
+&amp;=\sqrt{4x_0^2+4y_0^2+4z_0^2+y_0^2+z_0^2-8y_0z_0}\\
+&amp;=\sqrt{4+y_0^2+z_0^2-4y_0z_0},
+\end{aligned}</span> 即为外法向的长度。 <span class="tex-math tex-display">\vec n=\frac1{\sqrt{4+y_0^2+z_0^2-4y_0z_0}}(2x_0,2y_0-z_0,2z_0-y_0).</span> 则记 <span class="tex-math">\vec F=(0,0,x+3)</span>，<span class="tex-math">\displaystyle\vec F\cdot\vec n=\frac{(x+3)(2z_0-y_0)}{\sqrt{4+y_0^2+z_0^2-4y_0z_0}}</span>。 <span class="tex-math tex-display">\text{原式}=\iint_\Sigma\vec F\cdot\vec n\,\mathrm{d}\sigma=\iint_\Sigma(x+3)\,\mathrm{d}x\,\mathrm{d}y.</span> 且 <span class="tex-math">\begin{cases}x^2+y^2+z^2-yz=1,\\y=2z,\end{cases}</span>，代入得 <span class="tex-math">x^2+\dfrac34y^2=1</span>。 <span class="tex-math tex-display">\text{原式}=3\iint_\Delta\,\mathrm{d}x\,\mathrm{d}y=3\times\pi\times1\times\frac2{\sqrt3}=2\sqrt3\pi.</span></p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>（原解答注：取外向为正。）</p>
+<p>法一：将现有曲面补成封闭曲面。<span class="tex-math">\Sigma':\begin{cases}x^2+y^2\le1,\\z=e.\end{cases}</span> <span class="tex-math tex-display">\begin{aligned}
+&amp;\iint_{\Sigma+\Sigma'}4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(x^2-z^2)\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=0.
+\end{aligned}</span> 且 <span class="tex-math tex-display">\begin{aligned}
+&amp;\iint_{\Sigma'}4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(x^2-z^2)\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\iint_{\Sigma'}(x^2-z^2)\,\mathrm{d}x\,\mathrm{d}y=\iint_{\Sigma'}x^2\,\mathrm{d}x\,\mathrm{d}y-e^2\pi.
+\end{aligned}</span> <span class="tex-math">x=r\cos\theta,y=r\sin\theta,\theta\in[0,2\pi],r\in[0,1]</span>，<span class="tex-math">\left|\dfrac{\partial(x,y)}{\partial(r,\theta)}\right|=r</span>。 <span class="tex-math tex-display">\iint_{\Sigma'}x^2\,\mathrm{d}x\,\mathrm{d}y=\iint_{[0,1]\times[0,2\pi]}r^2\cos^2\theta\times r\,\mathrm{d}r\,\mathrm{d}\theta=\frac14\pi.</span> 则 <span class="tex-math">\displaystyle\iint_\Sigma4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(x^2-z^2)\,\mathrm{d}x\,\mathrm{d}y=(e^2-\frac14)\pi</span>。</p>
+<p>法二，直接法：曲面的参数形式为 <span class="tex-math">x=r\cos\theta,y=r\sin\theta,z=e^r</span>。 <span class="tex-math tex-display">\begin{array}{lll}
+\dfrac{\partial x}{\partial\theta}=-r\sin\theta,&amp;\dfrac{\partial y}{\partial\theta}=r\cos\theta,&amp;\dfrac{\partial z}{\partial\theta}=0,\\[5pt]
+\dfrac{\partial x}{\partial r}=\cos\theta,&amp;\dfrac{\partial y}{\partial r}=\sin\theta,&amp;\dfrac{\partial z}{\partial r}=e^r.
+\end{array}</span> <span class="tex-math">r_\theta\times r_r</span> 是正向。 <span class="tex-math tex-display">\begin{aligned}
+\text{原式}&amp;=\iint_{[0,1]\times[0,2\pi]}\left[4re^r\cos\theta\frac{\partial(y,z)}{\partial(\theta,r)}-2re^r\sin\theta\frac{\partial(z,x)}{\partial(\theta,r)}\right.\\
+&amp;\hspace{40mm}\left.+(r^2\cos^2\theta-e^{2r})\frac{\partial(x,y)}{\partial(\theta,r)}\right]\,\mathrm{d}r\,\mathrm{d}\theta\\
+&amp;=\iint_{[0,1]\times[0,2\pi]}[4r^2e^{2r}\cos^2\theta-2r^2e^{2r}\sin^2\theta-r^3\cos^2\theta+re^{2r}]\,\mathrm{d}r\,\mathrm{d}\theta\\
+&amp;=\iint_\Delta[4r^2e^{2r}\cos^2\theta-2r^2e^{2r}+2r^2e^{2r}\cos^2\theta-r^3\cos^2\theta+re^{2r}]\,\mathrm{d}r\,\mathrm{d}\theta\\
+&amp;=\iint_\Delta[6r^2e^{2r}\cos^2\theta-2r^2e^{2r}-r^3\cos^2\theta+re^{2r}]\,\mathrm{d}r\,\mathrm{d}\theta\\
+&amp;=\int_0^1\,\mathrm{d}r\int_0^{2\pi}[6r^2e^{2r}\cos^2\theta-2r^2e^{2r}-r^3\cos^2\theta+re^{2r}]\,\mathrm{d}\theta\\
+&amp;=\int_0^1[6\pi r^2e^{2r}-4\pi r^2e^{2r}-\pi r^3+2\pi re^{2r}]\,\mathrm{d}r\\
+&amp;=\int_0^1[2\pi r^2e^{2r}+2\pi re^{2r}-\pi r^3]\,\mathrm{d}r\\
+&amp;=2\pi\int_0^1(r^2e^{2r}+re^{2r})\,\mathrm{d}r-\frac14\pi.
+\end{aligned}</span> <span class="tex-math tex-display">\begin{aligned}
+\int_0^1re^{2r}\,\mathrm{d}r&amp;=\frac12\int_0^1e^{2r}\,\mathrm{d}(r^2)
+=\frac12\left(\left.e^{2r}r^2\right|_0^1-\int_0^1r^2\,\mathrm{d}(e^{2r})\right)\\
+&amp;=\frac12\left(e^2-2\int_0^1r^2e^{2r}\,\mathrm{d}r\right)
+=\frac12e^2-\int_0^1r^2e^{2r}\,\mathrm{d}r.
+\end{aligned}</span> 则原式 <span class="tex-math">=(e^2-\frac14)\pi</span>。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle V=\iiint_\Omega1\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z</span>。 <span class="tex-math tex-display">V=\iiint_\Omega1\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=48\iiint_{\substack{x,y,z\ge0\\x\ge y\ge z\\x^2+y^2\le a^2}}1\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.</span> 其中 <span class="tex-math">y\le\sqrt{a^2-x^2}</span> 与 <span class="tex-math">y\le x</span>。 <span class="tex-math tex-display">\begin{aligned}
+V&amp;=48\int_0^a\,\mathrm{d}x\int_0^{\min\{x,\sqrt{a^2-x^2}\}}\,\mathrm{d}y\int_0^y\,\mathrm{d}z\\
+&amp;=48\int_0^{(\sqrt2/2)a}\,\mathrm{d}x\int_0^x\,\mathrm{d}y\int_0^y\,\mathrm{d}z
++48\int_{(\sqrt2/2)a}^a\,\mathrm{d}x\int_0^{\sqrt{a^2-x^2}}\,\mathrm{d}y\int_0^y\,\mathrm{d}z\\
+&amp;=48\int_0^{(\sqrt2/2)a}\,\mathrm{d}x\int_0^xy\,\mathrm{d}y
++48\int_{(\sqrt2/2)a}^a\,\mathrm{d}x\int_0^{\sqrt{a^2-x^2}}y\,\mathrm{d}y\\
+&amp;=48\int_0^{(\sqrt2/2)a}\frac12x^2\,\mathrm{d}x+24\int_{(\sqrt2/2)a}^a(a^2-x^2)\,\mathrm{d}x\\
+&amp;=8(2-\sqrt2)a^3.
+\end{aligned}</span></p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>设 <span class="tex-math">\Omega</span> 是 <span class="tex-math">L</span> 围成的区域，则其闭包仍在上半平面内。先按 <span class="tex-math">L</span> 为正向讨论，反向积分仅改变符号。由 <span class="tex-math">f(tx,ty)=t^{-2}f(x,y)</span>，对 <span class="tex-math">t</span> 求导 <span class="tex-math tex-display">xf_x(tx,ty)+yf_y(tx,ty)=-2t^{-3}f(x,y).</span> 代入 <span class="tex-math">t=1</span>，<span class="tex-math">x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}=-2f(x,y)</span>。 <span class="tex-math tex-display">\begin{aligned}
+\oint_Lyf(x,y)\,\mathrm{d}x-xf(x,y)\,\mathrm{d}y
+&amp;\overset{\text{Green公式}}=\iint_\Omega\left[\frac{\partial(-xf(x,y))}{\partial x}-\frac{\partial(yf(x,y))}{\partial y}\right]\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\iint_\Omega\left[-f(x,y)-x\frac{\partial f}{\partial x}-f(x,y)-y\frac{\partial f}{\partial y}\right]\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\iint_\Omega0\,\mathrm{d}x\,\mathrm{d}y=0,\quad\text{得证。}\quad\square
+\end{aligned}</span></p>
+</dd>
+<dt><span>八、</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\begin{aligned}
+g&amp;=\int_0^1f(y)K(x,y)\,\mathrm{d}y=\int_0^1g(y)\frac fgK(x,y)\,\mathrm{d}y\\
+&amp;\le\int_0^1Mg(y)K(x,y)\,\mathrm{d}y=Mf.
+\end{aligned}</span> 即 <span class="tex-math">M\ge\dfrac gf</span> 对 <span class="tex-math">\forall x</span> 成立，<span class="tex-math">\dfrac fg\ge\dfrac1M</span> 对 <span class="tex-math">\forall x</span> 成立，即 <span class="tex-math">m\ge\dfrac1M,Mm\ge1</span>。 <span class="tex-math tex-display">\begin{aligned}
+f&amp;=\int_0^1g(y)K(x,y)\,\mathrm{d}y=\int_0^1f(y)\left(\frac fg\right)^{-1}K(x,y)\,\mathrm{d}y\\
+&amp;\le\frac1m\int_0^1f(y)K(x,y)\,\mathrm{d}y=\frac1mg.
+\end{aligned}</span> <span class="tex-math">\dfrac fg\le\dfrac1m</span> 对 <span class="tex-math">\forall x</span> 成立，即 <span class="tex-math">M\le\dfrac1m,Mm\le1</span>。故 <span class="tex-math">Mm=1</span>。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>令 <span class="tex-math">h=\dfrac fg</span>， <span class="tex-math tex-display">\begin{cases}\displaystyle\int_0^1g(y)h(y)K(x,y)\,\mathrm{d}y=g(x),\\[5pt]\displaystyle\int_0^1g(y)K(x,y)\,\mathrm{d}y=g(x)h(x).\end{cases}</span> <span class="tex-math">\displaystyle g\ge m\int_0^1g(y)K(x,y)\,\mathrm{d}y</span>，则 <span class="tex-math">\displaystyle Mg(x)\ge\int_0^1g(y)K(x,y)\,\mathrm{d}y=g(x)h(x)</span>。 当 <span class="tex-math">x</span> 使得 <span class="tex-math">h(x)</span> 最大时，<span class="tex-math">Mg(x)=g(x)h(x)</span>。 若 <span class="tex-math">h(y)\not\equiv m</span>，则 <span class="tex-math">\displaystyle g&gt;m\int_0^1g(y)K(x,y)\,\mathrm{d}y</span>，即 <span class="tex-math">Mg(x)&gt;g(x)h(x)</span>，矛盾。 故 <span class="tex-math">h(y)\equiv m,M=m</span>，则 <span class="tex-math">M=m=1</span>。即 <span class="tex-math">f=g</span>，证毕。<span class="tex-math">\square</span></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

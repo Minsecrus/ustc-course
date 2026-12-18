@@ -10,137 +10,96 @@ title: "2012 年春季学期计算方法（B）期末试卷（第一套）参考
 
 </div>
 
-说明：计算结果保留 4 位小数。
+<div class="exam-body" v-pre>
+<p>说明：计算结果保留 4 位小数。</p>
+</div>
 
 ## 一、填空
 
-- (1) （说明：本卷解答转录自原卷照片上考生的手写作答，并非官方答案；部分题目未作答或未写完，按原样转录。）
-
-  近似值为 $0.7153$；相对误差为 $6.73497\times10^{-5}$.
-
-- (2) $\|A\|_1=8$（空内原字有涂改，上方另写 $8$），$\|A\|_\infty=8$.
-
-- (3) $2n-1$；Gauss-Legendre 积分.
-
-- (4) Newton 迭代法格式（分子处有涂改后重写）：
-
-  $$
-  x_{n+1}=x_n-\frac{x_n^3+x_n-1}{3x_n^2+1};
-  $$
-
-  弦截法格式：
-
-  $$
-  x_{n+1}=x_n-\frac{x_n^3+x_n-1}{x_n^3+x_n-x_{n-1}^3-x_{n-1} }\cdot(x_n-x_{n-1}).
-  $$
-
-- (5) 原卷仅在 $U$ 的第 1 行第 1 列填写了 $-2$，其余各空未填。
-
-- (6) $a_{ii}^{(k)}\neq 0$；$O(n^3)$.
-
-- (7)
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>（说明：本卷解答转录自原卷照片上考生的手写作答，并非官方答案；部分题目未作答或未写完，按原样转录。）</p>
+<p>近似值为 <span class="tex-math">0.7153</span>；相对误差为 <span class="tex-math">6.73497\times10^{-5}</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\|A\|_1=8</span>（空内原字有涂改，上方另写 <span class="tex-math">8</span>），<span class="tex-math">\|A\|_\infty=8</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">2n-1</span>；Gauss-Legendre 积分.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Newton 迭代法格式（分子处有涂改后重写）： <span class="tex-math tex-display">x_{n+1}=x_n-\frac{x_n^3+x_n-1}{3x_n^2+1};</span> 弦截法格式： <span class="tex-math tex-display">x_{n+1}=x_n-\frac{x_n^3+x_n-1}{x_n^3+x_n-x_{n-1}^3-x_{n-1}}\cdot(x_n-x_{n-1}).</span></p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>原卷仅在 <span class="tex-math">U</span> 的第 1 行第 1 列填写了 <span class="tex-math">-2</span>，其余各空未填。</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p><span class="tex-math">a_{ii}^{(k)}\neq 0</span>；<span class="tex-math">O(n^3)</span>.</p>
+</dd>
+<dt><span>(7)</span></dt>
+<dd>
+</dd>
+</dl>
+</div>
 
 ## 二、解答题
 
-1.
-2. 原卷仅写出如下式子，未写完：
-
-   $$
-   \begin{pmatrix}1 & 1\\ 1 & 2\\ 1 & 3\\ 1 & 4\end{pmatrix}
-   \begin{pmatrix}a\\ b\end{pmatrix}
-   =\left(\begin{array}{c}2.96\\ \phantom{0}\\ \phantom{0}\\ \phantom{0}\end{array}\right.
-   $$
-
-   （系数矩阵第 1 行第 2 列原写 $4$，划去后改为 $1$；右端只写了左括号和 $2.96$。）
-
-3. 奇偶分别收敛于相反的向量。
-
-   按模最大的特征值只有一个，为负实数。
-
-   特征向量
-
-   $$
-   (4.0,\ -1.200,\ 0.8000)
-   $$
-
-   $$
-   \lambda_1=4.0
-   $$
-
-   $$
-   \lambda_1\approx\|x^{(k)}\|_\infty
-   $$
-
-4. （原卷只写了 Jacobi 迭代部分，且未写完；Gauss-Seidel 迭代未作答。）
-
-   $$
-   \begin{aligned}
-   x_1+2x_2-2x_3&=1\\
-   x_1+x_2+x_3&=2\\
-   2x_1+x_2+x_3&=3\quad\text{（原文如此）}
-   \end{aligned}
-   $$
-
-   Jacobi：
-
-   $$
-   \begin{aligned}
-   x_1^{(k+1)}&=-2x_2^{(k)}+2x_3^{(k)}+1\\
-   x_2^{(k+1)}&=-x_1^{(k)}-x_3^{(k)}+2\\
-   x_3^{(k+1)}&=-2x_1^{(k)}-x_2^{(k)}+3
-   \end{aligned}
-   $$
-
-   $R=I-D^{-1}A$，
-
-   $$
-   R=\begin{pmatrix}0 & -2 & 2\\ -1 & 0 & -1\\ -2 & -2 & 0\end{pmatrix},\qquad S=-\ \text{（未写完）}
-   $$
-
-   $$
-   \begin{aligned}
-   \begin{vmatrix}\lambda & 2 & -2\\ 1 & \lambda & 1\\ 2 & 2 & \lambda\end{vmatrix}
-   &=\lambda\begin{vmatrix}\lambda & 1\\ 2 & \lambda\end{vmatrix}
-   -2\begin{vmatrix}1 & 1\\ 2 & \lambda\end{vmatrix}
-   -2\begin{vmatrix}1 & \lambda\\ 2 & 2\end{vmatrix}\\
-   &=\lambda^3-2\lambda-2\lambda+\cancel{4}-\cancel{4}+4\lambda\\
-   &=\lambda^3,\qquad \lambda=0,\quad \rho\ \text{（未写完）}
-   \end{aligned}
-   $$
-
-5. （原卷作答未完成，按原样转录。）
-
-   $$
-   y_{n+1}=y_{n-p}+\int_{x_{n-p} }^{x_{n+1} }f(x,y)\,\mathrm{d} x
-   $$
-
-   积分节点 $\{x_n,\ x_{n-1},\ x_{n-2}\}$，
-
-   $$
-   \int_{x_{n-1} }^{x_{n+1} }f(x,y)\,\mathrm{d} x
-   $$
-
-   $$
-   l_0(x)=\frac{(x-x_{n-1})(x-x_{n-2})}{(x_n-x_{n-1})(x_n-x_{n-2})}=\frac{(x-x_{n-1})(x-x_{n-2})}{2h^2}
-   $$
-
-   （旁注：Simpson 公式；另写 $y_{n+1}=y_{n-1}+$，有涂改，未写完。）
-
-   $$
-   \begin{aligned}
-   \int_{x_{n-1} }^{x_{n+1} }l_0(x)\,\mathrm{d} x
-   &=\int_{x_{n-1} }^{x_{n+1} }\frac{(x-x_{n-1})(x-x_{n-2})}{2h^2}\,\mathrm{d} x
-   \qquad\left(\frac{x-x_{n-1} }{4h^2}\,\mathrm{d}(x-x_{n-2})^2\right)\\
-   &=\left.\frac{(x-x_{n-1})(x-x_{n-2})^2}{4h^2}\right|_{x_{n-1} }^{x_{n+1} }
-   -\int_{x_{n-1} }^{x_{n+1} }\frac{(x-x_{n-2})^2}{4h^2}\,\mathrm{d} x\\
-   &=\left(\frac{2h\cdot(3h)^2}{4h^2}-0\right)-\frac{1}{12h^2}\left[(3h)^3-h^3\right]\\
-   &=\frac{9}{2}h-\frac{13}{6}h\\
-   &=\frac{14}{6}\qquad\boxed{\frac{7}{3}h}\ \text{（原卷圈出）}
-   \end{aligned}
-   $$
-
-   （页边草算：$26$，$\frac{26}{12}$，$\frac{13}{6}$，$27-13$；下方另写 $-\frac{2}{3}h$。）
-
-   $$
-   T_n(x)=f'\ \text{（未写完）}
-   $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>二、</span></dt>
+<dd>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>原卷仅写出如下式子，未写完： <span class="tex-math tex-display">\begin{pmatrix}1 &amp; 1\\ 1 &amp; 2\\ 1 &amp; 3\\ 1 &amp; 4\end{pmatrix}
+\begin{pmatrix}a\\ b\end{pmatrix}
+=\left(\begin{array}{c}2.96\\ \phantom{0}\\ \phantom{0}\\ \phantom{0}\end{array}\right.</span> （系数矩阵第 1 行第 2 列原写 <span class="tex-math">4</span>，划去后改为 <span class="tex-math">1</span>；右端只写了左括号和 <span class="tex-math">2.96</span>。）</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>奇偶分别收敛于相反的向量。</p>
+<p>按模最大的特征值只有一个，为负实数。</p>
+<p>特征向量 <span class="tex-math tex-display">(4.0,\ -1.200,\ 0.8000)</span> <span class="tex-math tex-display">\lambda_1=4.0</span> <span class="tex-math tex-display">\lambda_1\approx\|x^{(k)}\|_\infty</span></p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>（原卷只写了 Jacobi 迭代部分，且未写完；Gauss-Seidel 迭代未作答。） <span class="tex-math tex-display">\begin{aligned}
+x_1+2x_2-2x_3&amp;=1\\
+x_1+x_2+x_3&amp;=2\\
+2x_1+x_2+x_3&amp;=3\quad\text{（原文如此）}
+\end{aligned}</span> Jacobi： <span class="tex-math tex-display">\begin{aligned}
+x_1^{(k+1)}&amp;=-2x_2^{(k)}+2x_3^{(k)}+1\\
+x_2^{(k+1)}&amp;=-x_1^{(k)}-x_3^{(k)}+2\\
+x_3^{(k+1)}&amp;=-2x_1^{(k)}-x_2^{(k)}+3
+\end{aligned}</span> <span class="tex-math">R=I-D^{-1}A</span>， <span class="tex-math tex-display">R=\begin{pmatrix}0 &amp; -2 &amp; 2\\ -1 &amp; 0 &amp; -1\\ -2 &amp; -2 &amp; 0\end{pmatrix},\qquad S=-\ \text{（未写完）}</span> <span class="tex-math tex-display">\begin{aligned}
+\begin{vmatrix}\lambda &amp; 2 &amp; -2\\ 1 &amp; \lambda &amp; 1\\ 2 &amp; 2 &amp; \lambda\end{vmatrix}
+&amp;=\lambda\begin{vmatrix}\lambda &amp; 1\\ 2 &amp; \lambda\end{vmatrix}
+-2\begin{vmatrix}1 &amp; 1\\ 2 &amp; \lambda\end{vmatrix}
+-2\begin{vmatrix}1 &amp; \lambda\\ 2 &amp; 2\end{vmatrix}\\
+&amp;=\lambda^3-2\lambda-2\lambda+\cancel{4}-\cancel{4}+4\lambda\\
+&amp;=\lambda^3,\qquad \lambda=0,\quad \rho\ \text{（未写完）}
+\end{aligned}</span></p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>（原卷作答未完成，按原样转录。） <span class="tex-math tex-display">y_{n+1}=y_{n-p}+\int_{x_{n-p}}^{x_{n+1}}f(x,y)\,\mathrm{d}x</span> 积分节点 <span class="tex-math">\{x_n,\ x_{n-1},\ x_{n-2}\}</span>， <span class="tex-math tex-display">\int_{x_{n-1}}^{x_{n+1}}f(x,y)\,\mathrm{d}x</span> <span class="tex-math tex-display">l_0(x)=\frac{(x-x_{n-1})(x-x_{n-2})}{(x_n-x_{n-1})(x_n-x_{n-2})}=\frac{(x-x_{n-1})(x-x_{n-2})}{2h^2}</span> （旁注：Simpson 公式；另写 <span class="tex-math">y_{n+1}=y_{n-1}+</span>，有涂改，未写完。） <span class="tex-math tex-display">\begin{aligned}
+\int_{x_{n-1}}^{x_{n+1}}l_0(x)\,\mathrm{d}x
+&amp;=\int_{x_{n-1}}^{x_{n+1}}\frac{(x-x_{n-1})(x-x_{n-2})}{2h^2}\,\mathrm{d}x
+\qquad\left(\frac{x-x_{n-1}}{4h^2}\,\mathrm{d}(x-x_{n-2})^2\right)\\
+&amp;=\left.\frac{(x-x_{n-1})(x-x_{n-2})^2}{4h^2}\right|_{x_{n-1}}^{x_{n+1}}
+-\int_{x_{n-1}}^{x_{n+1}}\frac{(x-x_{n-2})^2}{4h^2}\,\mathrm{d}x\\
+&amp;=\left(\frac{2h\cdot(3h)^2}{4h^2}-0\right)-\frac{1}{12h^2}\left[(3h)^3-h^3\right]\\
+&amp;=\frac{9}{2}h-\frac{13}{6}h\\
+&amp;=\frac{14}{6}\qquad\boxed{\frac{7}{3}h}\ \text{（原卷圈出）}
+\end{aligned}</span> （页边草算：<span class="tex-math">26</span>，<span class="tex-math">\frac{26}{12}</span>，<span class="tex-math">\frac{13}{6}</span>，<span class="tex-math">27-13</span>；下方另写 <span class="tex-math">-\frac{2}{3}h</span>。）</p>
+<p><span class="tex-math tex-display">T_n(x)=f'\ \text{（未写完）}</span></p>
+</dd>
+</dl>
+</div>

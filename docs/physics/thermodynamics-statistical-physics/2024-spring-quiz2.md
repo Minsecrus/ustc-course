@@ -10,12 +10,27 @@ title: "2024 年春季学期热力学与统计物理（A）第二次小测验试
 
 </div>
 
-1. red{[原题缺失，仅存参考答案]}
-
-2. red{[原题缺失，仅存参考答案]}
-
-3. red{[原题缺失，仅存参考答案]}
-
-4. red{[原题缺失，仅存参考答案]}
-
-5. red{[原题缺失，仅存参考答案]}
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><span style="color: red">[原题缺失，仅存参考答案]</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><span style="color: red">[原题缺失，仅存参考答案]</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><span style="color: red">[原题缺失，仅存参考答案]</span></p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><span style="color: red">[原题缺失，仅存参考答案]</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><span style="color: red">[原题缺失，仅存参考答案]</span></p>
+</dd>
+</dl>
+</div>

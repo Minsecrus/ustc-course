@@ -10,630 +10,194 @@ title: "第 9 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 </div>
 
-（前 4 大题为必答题，从 5--10 大题中任选三题）
+<div class="exam-body" v-pre>
+<div class="center">
+<p>（前 4 大题为必答题，从 5–10 大题中任选三题）</p>
+</div>
+</div>
 
 ## 一、填空题（本题满分 20 分，每小题 5 分）
 
-- (1) $10$.
-
-  $H_n$ 是 $m=2^n$ 阶对称方阵，存在正交方阵 $P$ 使得 $P^{-1}H_nP=D$ 是对角方阵. 从而，
-
-  $$
-  H_{n+1}=\begin{pmatrix}P&O\\O&P\end{pmatrix}\begin{pmatrix}D&I\\I&D\end{pmatrix}\begin{pmatrix}P&O\\O&P\end{pmatrix}^{-1}
-  $$
-
-  与 $\begin{pmatrix}D&I\\I&D\end{pmatrix}$ 相似. 设 $H_n$ 的所有特征值是 $\lambda_1,\lambda_2,\cdots,\lambda_m$，则 $H_{n+1}$ 的所有特征值是
-
-  $$
-  \lambda_1+1,\ \lambda_1-1,\ \lambda_2+1,\ \lambda_2-1,\ \cdots,\ \lambda_m+1,\ \lambda_m-1.
-  $$
-
-  利用数学归纳法容易证明：$H_n$ 的所有不同特征值 $\{n-2k\mid k=0,1,\cdots,n\}$，并且每个特征值 $n-2k$ 的代数重数为 $C_n^k=\dfrac{n!}{k!(n-k)!}$. 因此，$\operatorname{rank}(H_4)=2^4-C_4^2=10$.
-
-- (2) $\dfrac12$.
-
-  $$
-  \text{原式}=\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
-  $$
-
-- (3) $-2$.
-
-  考虑直接法计算，直接代入参数表达式，得定积分被积函数为
-
-  $$
-  \begin{aligned}
-  f(t)=2\cos(2t)\cos(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac t2\right)}\Bigl[&\frac12\pi\cos\frac t2\cos\Bigl(\pi\sin\frac t2\Bigr)\cos(t-\sin t)\\
-  &-\sin(t-\sin t)(1-\cos t)\Bigr]
-  \end{aligned}
-  $$
-
-  可得原函数为
-
-  $$
-  F(t)=\sin(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac t2\right)}\cos(t-\sin t),
-  $$
-
-  所以原积分 $=\displaystyle\int_0^\pi f(t)\,\mathrm{d} t=\bigl[F(t)\bigr]_0^\pi=-2$.
-
-- (4) $((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2$.
-
-  只需求出 $A$ 全部特征值即可. 显然 $A+(a-1)I$ 的秩 $\le 1$. 故 $A+(a-1)I$ 的零空间的维数为 $\ge n-1$，从而可设 $A$ 的 $n$ 个特征值为 $\lambda_1=1-a,\lambda_2=1-a,\cdots,\lambda_{n-1}=1-a,\lambda_n$. 注意到 $\operatorname{tr}A=n$，故得 $\lambda_n=(n-1)a+1$. 结果，$f$ 在正交变换下的标准形为
-
-  $$
-  ((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2.
-  $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">10</span>.</p>
+<p><span class="tex-math">H_n</span> 是 <span class="tex-math">m=2^n</span> 阶对称方阵，存在正交方阵 <span class="tex-math">P</span> 使得 <span class="tex-math">P^{-1}H_nP=D</span> 是对角方阵. 从而， <span class="tex-math tex-display">H_{n+1}=\begin{pmatrix}P&amp;O\\O&amp;P\end{pmatrix}\begin{pmatrix}D&amp;I\\I&amp;D\end{pmatrix}\begin{pmatrix}P&amp;O\\O&amp;P\end{pmatrix}^{-1}</span> 与 <span class="tex-math">\begin{pmatrix}D&amp;I\\I&amp;D\end{pmatrix}</span> 相似. 设 <span class="tex-math">H_n</span> 的所有特征值是 <span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_m</span>，则 <span class="tex-math">H_{n+1}</span> 的所有特征值是 <span class="tex-math tex-display">\lambda_1+1,\ \lambda_1-1,\ \lambda_2+1,\ \lambda_2-1,\ \cdots,\ \lambda_m+1,\ \lambda_m-1.</span> 利用数学归纳法容易证明：<span class="tex-math">H_n</span> 的所有不同特征值 <span class="tex-math">\{n-2k\mid k=0,1,\cdots,n\}</span>，并且每个特征值 <span class="tex-math">n-2k</span> 的代数重数为 <span class="tex-math">C_n^k=\dfrac{n!}{k!(n-k)!}</span>. 因此，<span class="tex-math">\operatorname{rank}(H_4)=2^4-C_4^2=10</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\dfrac12</span>. <span class="tex-math tex-display">\text{原式}=\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.</span></p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">-2</span>.</p>
+<p>考虑直接法计算，直接代入参数表达式，得定积分被积函数为 <span class="tex-math tex-display">\begin{aligned}
+f(t)=2\cos(2t)\cos(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac t2\right)}\Bigl[&amp;\frac12\pi\cos\frac t2\cos\Bigl(\pi\sin\frac t2\Bigr)\cos(t-\sin t)\\
+&amp;-\sin(t-\sin t)(1-\cos t)\Bigr]
+\end{aligned}</span> 可得原函数为 <span class="tex-math tex-display">F(t)=\sin(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac t2\right)}\cos(t-\sin t),</span> 所以原积分 <span class="tex-math">=\displaystyle\int_0^\pi f(t)\,\mathrm{d}t=\bigl[F(t)\bigr]_0^\pi=-2</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2</span>.</p>
+<p>只需求出 <span class="tex-math">A</span> 全部特征值即可. 显然 <span class="tex-math">A+(a-1)I</span> 的秩 <span class="tex-math">\le 1</span>. 故 <span class="tex-math">A+(a-1)I</span> 的零空间的维数为 <span class="tex-math">\ge n-1</span>，从而可设 <span class="tex-math">A</span> 的 <span class="tex-math">n</span> 个特征值为 <span class="tex-math">\lambda_1=1-a,\lambda_2=1-a,\cdots,\lambda_{n-1}=1-a,\lambda_n</span>. 注意到 <span class="tex-math">\operatorname{tr}A=n</span>，故得 <span class="tex-math">\lambda_n=(n-1)a+1</span>. 结果，<span class="tex-math">f</span> 在正交变换下的标准形为 <span class="tex-math tex-display">((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2.</span></p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题 15 分）
 
-**【思路一】**因为 $A$ 在 $S$ 的外部，故有
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1>0 \tag{1}
-$$
-
-对于任意的 $M(x,y,z)\in S\cap\Sigma$，连接 $A,M$ 的直线记为 $l_M$，其参数方程可设为
-
-$$
-\begin{cases}
+<div class="exam-body" v-pre>
+<p><strong>【思路一】</strong>因为 <span class="tex-math">A</span> 在 <span class="tex-math">S</span> 的外部，故有 <span class="tex-math tex-display">\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1&gt;0 \tag{1}</span> 对于任意的 <span class="tex-math">M(x,y,z)\in S\cap\Sigma</span>，连接 <span class="tex-math">A,M</span> 的直线记为 <span class="tex-math">l_M</span>，其参数方程可设为 <span class="tex-math tex-display">\begin{cases}
 \tilde x=x+t(x-x_0)\\
 \tilde y=y+t(y-y_0)\\
 \tilde z=z+t(z-z_0)
-\end{cases}\ (-\infty<t<+\infty) \tag{2}
-$$
-
-代入椭球面的方程得 $\dfrac{(x+t(x-x_0))^2}{a^2}+\dfrac{(y+t(y-y_0))^2}{b^2}+\dfrac{(z+t(z-z_0))^2}{c^2}=1$，整理得
-
-$$
-\begin{gathered}
+\end{cases}\ (-\infty&lt;t&lt;+\infty) \tag{2}</span> 代入椭球面的方程得 <span class="tex-math">\dfrac{(x+t(x-x_0))^2}{a^2}+\dfrac{(y+t(y-y_0))^2}{b^2}+\dfrac{(z+t(z-z_0))^2}{c^2}=1</span>，整理得 <span class="tex-math tex-display">\begin{gathered}
 \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}+t^2\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-2\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)\\
 +2t\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)=1
-\end{gathered}
-$$
-
-因为点 $M$ 在椭球面 $S$ 上，$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$. 上式化为
-
-$$
-\begin{gathered}
+\end{gathered}</span> 因为点 <span class="tex-math">M</span> 在椭球面 <span class="tex-math">S</span> 上，<span class="tex-math">\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1</span>. 上式化为 <span class="tex-math tex-display">\begin{gathered}
 t^2\left(1+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-2\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)\\
 +2t\left(1-\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)=0
-\end{gathered} \tag{3}
-$$
-
-由于 $l_M$ 与 $S$ 在 $M$ 点相切，方程（3）有一个二重根 $t=0$. 故有
-
-$$
-\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0 \tag{4}
-$$
-
-此时由（1）知，方程（3）的首项系数化为
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1>0
-$$
-
-特别地，(4) 的系数均不为零因而是一个平面方程，确定的平面记为 $\Pi$. 上述的推导证明了 $S\cap\Sigma\subset\Pi$，从而证明了 $S\cap\Sigma\subset S\cap\Pi$.
-
-反之，对于截线 $S\cap\Pi$ 上的任一点 $M(x,y,z)$，由（3）、（4）两式即知，由 $A,M$ 两点确定的直线 $l_M$ 一定在点 $M$ 与 $S$ 相切. 故由定义，$l_M$ 在锥面 $\Sigma$ 上. 特别地 $M\in\Sigma$，由 $M$ 的任意性，$S\cap\Pi\subset S\cap\Sigma$.
-
-**【思路二】**因为 $A$ 在 $S$ 的外部，故有
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}>1>0 \tag{5}
-$$
-
-对于任意的 $M(x_1,y_1,z_1)\in S\cap\Sigma$，椭球面 $S$ 在 $M$ 点的切平面方程可以写为
-
-$$
-\frac{x_1}{a^2}x+\frac{y_1}{b^2}y+\frac{z_1}{c^2}z-1=0
-$$
-
-因为连接 $M$ 和 $A$ 两点的直线是 $S$ 在点 $M$ 的切线，所以 $A$ 点在上述切平面上. 故
-
-$$
-\frac{x_1}{a^2}x_0+\frac{y_1}{b^2}y_0+\frac{z_1}{c^2}z_0-1=0
-$$
-
-于是，点 $M(x_1,y_1,z_1)$ 在平面（注意，由（6）式，$x_0,y_0,z_0$ 不全为 $0$）
-
-$$
-\Pi:\ \frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0
-$$
-
-上，即 $M\in S\cap\Pi$. 反之，对于任意 $M(x_1,y_1,z_1)\in S\cap\Pi$，有
-
-$$
-\frac{x_0}{a^2}x_1+\frac{y_0}{b^2}y_1+\frac{z_0}{c^2}z_1-1=0
-$$
-
-则 $S$ 在 $M$ 点的切平面 $\dfrac{x_1}{a^2}x+\dfrac{y_1}{b^2}y+\dfrac{z_1}{c^2}z-1=0$ 通过点 $A(x_0,y_0,z_0)$，因而 $M,A$ 的连线在点 $M$ 和椭球面 $S$ 相切，它在锥面 $\Sigma$ 上. 故 $M\in S\cap\Sigma$. 结论得证.
+\end{gathered} \tag{3}</span> 由于 <span class="tex-math">l_M</span> 与 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点相切，方程（3）有一个二重根 <span class="tex-math">t=0</span>. 故有 <span class="tex-math tex-display">\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0 \tag{4}</span> 此时由（1）知，方程（3）的首项系数化为 <span class="tex-math tex-display">\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1&gt;0</span> 特别地，(4) 的系数均不为零因而是一个平面方程，确定的平面记为 <span class="tex-math">\Pi</span>. 上述的推导证明了 <span class="tex-math">S\cap\Sigma\subset\Pi</span>，从而证明了 <span class="tex-math">S\cap\Sigma\subset S\cap\Pi</span>.</p>
+<p>反之，对于截线 <span class="tex-math">S\cap\Pi</span> 上的任一点 <span class="tex-math">M(x,y,z)</span>，由（3）、（4）两式即知，由 <span class="tex-math">A,M</span> 两点确定的直线 <span class="tex-math">l_M</span> 一定在点 <span class="tex-math">M</span> 与 <span class="tex-math">S</span> 相切. 故由定义，<span class="tex-math">l_M</span> 在锥面 <span class="tex-math">\Sigma</span> 上. 特别地 <span class="tex-math">M\in\Sigma</span>，由 <span class="tex-math">M</span> 的任意性，<span class="tex-math">S\cap\Pi\subset S\cap\Sigma</span>.</p>
+<p><strong>【思路二】</strong>因为 <span class="tex-math">A</span> 在 <span class="tex-math">S</span> 的外部，故有 <span class="tex-math tex-display">\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}&gt;1&gt;0 \tag{5}</span></p>
+<p>对于任意的 <span class="tex-math">M(x_1,y_1,z_1)\in S\cap\Sigma</span>，椭球面 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点的切平面方程可以写为 <span class="tex-math tex-display">\frac{x_1}{a^2}x+\frac{y_1}{b^2}y+\frac{z_1}{c^2}z-1=0</span> 因为连接 <span class="tex-math">M</span> 和 <span class="tex-math">A</span> 两点的直线是 <span class="tex-math">S</span> 在点 <span class="tex-math">M</span> 的切线，所以 <span class="tex-math">A</span> 点在上述切平面上. 故 <span class="tex-math tex-display">\frac{x_1}{a^2}x_0+\frac{y_1}{b^2}y_0+\frac{z_1}{c^2}z_0-1=0</span> 于是，点 <span class="tex-math">M(x_1,y_1,z_1)</span> 在平面（注意，由（6）式，<span class="tex-math">x_0,y_0,z_0</span> 不全为 <span class="tex-math">0</span>） <span class="tex-math tex-display">\Pi:\ \frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0</span> 上，即 <span class="tex-math">M\in S\cap\Pi</span>. 反之，对于任意 <span class="tex-math">M(x_1,y_1,z_1)\in S\cap\Pi</span>，有 <span class="tex-math tex-display">\frac{x_0}{a^2}x_1+\frac{y_0}{b^2}y_1+\frac{z_0}{c^2}z_1-1=0</span> 则 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点的切平面 <span class="tex-math">\dfrac{x_1}{a^2}x+\dfrac{y_1}{b^2}y+\dfrac{z_1}{c^2}z-1=0</span> 通过点 <span class="tex-math">A(x_0,y_0,z_0)</span>，因而 <span class="tex-math">M,A</span> 的连线在点 <span class="tex-math">M</span> 和椭球面 <span class="tex-math">S</span> 相切，它在锥面 <span class="tex-math">\Sigma</span> 上. 故 <span class="tex-math">M\in S\cap\Sigma</span>. 结论得证.</p>
+</div>
 
 ## 三、（本题 15 分）
 
-(1) 设 $C$ 的不同特征值为 $\lambda_1,\dots,\lambda_k$，不妨设 $C$ 具有 Jordan 标准型：$C=\operatorname{diag}(J_1,\dots,J_k)$，其中 $J_i$ 为特征值 $\lambda_i$ 对应的 Jordan 块. 对矩阵 $B$ 做与 $C$ 相同的分块，$B=(B_{ij})_{k\times k}$，由 $BC=CB$ 可得 $J_iB_{ij}=B_{ij}J_j$，$i,j=1,2,\dots,k$.
-
-这样对任意多项式 $p$ 有 $p(J_i)B_{ij}=B_{ij}p(J_j)$. 取 $p$ 为 $J_i$ 的最小多项式，则得
-
-$$
-B_{ij}p(J_j)=0.
-$$
-
-当 $i\neq j$ 时，$p(J_j)$ 可逆，从而 $B_{ij}=0$. 因此，$B=\operatorname{diag}(B_{11},\dots,B_{kk})$.
-
-同理，$A=\operatorname{diag}(A_{11},\dots,A_{kk})$，由 $AB-BA=C$ 得
-
-$$
-A_{ii}B_{ii}-B_{ii}A_{ii}=J_i,\quad i=1,\dots,k.
-$$
-
-故 $\operatorname{Tr}(J_i)=\operatorname{Tr}(A_{ii}B_{ii}-B_{ii}A_{ii})=0$，$i=1,2,\dots,k$. 从而 $\lambda_i=0$，即 $C$ 为幂零方阵.
-
-(2) 令 $V_0=\left\{v\in\mathbb{C}^n\mid Cv=0\right\}$. 对任意 $v\in V_0$，由于 $C(Av)=A(Cv)=0$，因此
-
-$$
-AV_0\subseteq V_0,\ \text{同理，}\ BV_0\subseteq V_0.
-$$
-
-于是存在 $0\neq v\in V_0$ 和 $\lambda\in\mathbb{C}$ 使得 $Av=\lambda v$，记 $V_1=\{v\mid Av=\lambda v\}\subseteq V_0$，由 $AB-BA=C$ 知，对任意 $u\in V_1$，$A(Bu)=B(Au)+Cu=\lambda Bu$. 故 $BV_1\subseteq V_1$. 从而存在 $0\neq v_1\in V_1$ 及 $\mu\in\mathbb{C}$ 使得 $Bv_1=\mu v_1$，同时有 $Av_1=\lambda_1v_1$，$Cv_1=0$.
-
-将 $v_1$ 扩充为 $\mathbb{C}^n$ 的一组基 $\left\{v_1,v_2,\dots,v_n\right\}$，令 $P=(v_1,\dots,v_n)$，则
-
-$$
-AP=P\begin{pmatrix}\lambda&x\\0&A_1\end{pmatrix},\quad
-BP=P\begin{pmatrix}\mu&y\\0&B_1\end{pmatrix},\quad
-CP=P\begin{pmatrix}0&z\\0&C_1\end{pmatrix}
-$$
-
-并且 $A_1,B_1,C_1$ 满足 $A_1B_1-B_1A_1=C_1$，$A_1C_1=C_1A_1$，$B_1C_1=C_1B_1$.
-由数学归纳法即可得知，$A,B,C$ 同时相似于上三角阵.
-
-(3) 当 $n\ge 3$ 时，取 $A=E_{12}$，$B=E_{23}$，$C=E_{13}$，则 $A,B,C$ 满足题意. 对 $n=2$，不妨设 $C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，则有 $AC=CA$，得 $A=\begin{pmatrix}a_1&a_2\\0&a_1\end{pmatrix}$. 类似由有 $BC=CB$ 得 $B=\begin{pmatrix}b_1&b_2\\0&b_1\end{pmatrix}$. 于是
-
-$$
-AB-BA=0,
-$$
-
-这与 $AB-BA=C$ 矛盾！故满足 $C\neq0$ 的 $n$ 最小为 $3$.
+<div class="exam-body" v-pre>
+<p>(1) 设 <span class="tex-math">C</span> 的不同特征值为 <span class="tex-math">\lambda_1,\dots,\lambda_k</span>，不妨设 <span class="tex-math">C</span> 具有 Jordan 标准型：<span class="tex-math">C=\operatorname{diag}(J_1,\dots,J_k)</span>，其中 <span class="tex-math">J_i</span> 为特征值 <span class="tex-math">\lambda_i</span> 对应的 Jordan 块. 对矩阵 <span class="tex-math">B</span> 做与 <span class="tex-math">C</span> 相同的分块，<span class="tex-math">B=(B_{ij})_{k\times k}</span>，由 <span class="tex-math">BC=CB</span> 可得 <span class="tex-math">J_iB_{ij}=B_{ij}J_j</span>，<span class="tex-math">i,j=1,2,\dots,k</span>.</p>
+<p>这样对任意多项式 <span class="tex-math">p</span> 有 <span class="tex-math">p(J_i)B_{ij}=B_{ij}p(J_j)</span>. 取 <span class="tex-math">p</span> 为 <span class="tex-math">J_i</span> 的最小多项式，则得 <span class="tex-math tex-display">B_{ij}p(J_j)=0.</span> 当 <span class="tex-math">i\neq j</span> 时，<span class="tex-math">p(J_j)</span> 可逆，从而 <span class="tex-math">B_{ij}=0</span>. 因此，<span class="tex-math">B=\operatorname{diag}(B_{11},\dots,B_{kk})</span>.</p>
+<p>同理，<span class="tex-math">A=\operatorname{diag}(A_{11},\dots,A_{kk})</span>，由 <span class="tex-math">AB-BA=C</span> 得 <span class="tex-math tex-display">A_{ii}B_{ii}-B_{ii}A_{ii}=J_i,\quad i=1,\dots,k.</span> 故 <span class="tex-math">\operatorname{Tr}(J_i)=\operatorname{Tr}(A_{ii}B_{ii}-B_{ii}A_{ii})=0</span>，<span class="tex-math">i=1,2,\dots,k</span>. 从而 <span class="tex-math">\lambda_i=0</span>，即 <span class="tex-math">C</span> 为幂零方阵.</p>
+<p>(2) 令 <span class="tex-math">V_0=\left\{v\in\mathbb{C}^n\mid Cv=0\right\}</span>. 对任意 <span class="tex-math">v\in V_0</span>，由于 <span class="tex-math">C(Av)=A(Cv)=0</span>，因此 <span class="tex-math tex-display">AV_0\subseteq V_0,\ \text{同理，}\ BV_0\subseteq V_0.</span> 于是存在 <span class="tex-math">0\neq v\in V_0</span> 和 <span class="tex-math">\lambda\in\mathbb{C}</span> 使得 <span class="tex-math">Av=\lambda v</span>，记 <span class="tex-math">V_1=\{v\mid Av=\lambda v\}\subseteq V_0</span>，由 <span class="tex-math">AB-BA=C</span> 知，对任意 <span class="tex-math">u\in V_1</span>，<span class="tex-math">A(Bu)=B(Au)+Cu=\lambda Bu</span>. 故 <span class="tex-math">BV_1\subseteq V_1</span>. 从而存在 <span class="tex-math">0\neq v_1\in V_1</span> 及 <span class="tex-math">\mu\in\mathbb{C}</span> 使得 <span class="tex-math">Bv_1=\mu v_1</span>，同时有 <span class="tex-math">Av_1=\lambda_1v_1</span>，<span class="tex-math">Cv_1=0</span>.</p>
+<p>将 <span class="tex-math">v_1</span> 扩充为 <span class="tex-math">\mathbb{C}^n</span> 的一组基 <span class="tex-math">\left\{v_1,v_2,\dots,v_n\right\}</span>，令 <span class="tex-math">P=(v_1,\dots,v_n)</span>，则 <span class="tex-math tex-display">AP=P\begin{pmatrix}\lambda&amp;x\\0&amp;A_1\end{pmatrix},\quad
+BP=P\begin{pmatrix}\mu&amp;y\\0&amp;B_1\end{pmatrix},\quad
+CP=P\begin{pmatrix}0&amp;z\\0&amp;C_1\end{pmatrix}</span> 并且 <span class="tex-math">A_1,B_1,C_1</span> 满足 <span class="tex-math">A_1B_1-B_1A_1=C_1</span>，<span class="tex-math">A_1C_1=C_1A_1</span>，<span class="tex-math">B_1C_1=C_1B_1</span>. 由数学归纳法即可得知，<span class="tex-math">A,B,C</span> 同时相似于上三角阵.</p>
+<p>(3) 当 <span class="tex-math">n\ge 3</span> 时，取 <span class="tex-math">A=E_{12}</span>，<span class="tex-math">B=E_{23}</span>，<span class="tex-math">C=E_{13}</span>，则 <span class="tex-math">A,B,C</span> 满足题意. 对 <span class="tex-math">n=2</span>，不妨设 <span class="tex-math">C=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span>，则有 <span class="tex-math">AC=CA</span>，得 <span class="tex-math">A=\begin{pmatrix}a_1&amp;a_2\\0&amp;a_1\end{pmatrix}</span>. 类似由有 <span class="tex-math">BC=CB</span> 得 <span class="tex-math">B=\begin{pmatrix}b_1&amp;b_2\\0&amp;b_1\end{pmatrix}</span>. 于是 <span class="tex-math tex-display">AB-BA=0,</span> 这与 <span class="tex-math">AB-BA=C</span> 矛盾！故满足 <span class="tex-math">C\neq0</span> 的 <span class="tex-math">n</span> 最小为 <span class="tex-math">3</span>.</p>
+</div>
 
 ## 四、（本题 20 分）
 
-设 $M=\max\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_1)\right|$，$m=\min\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_0)\right|$，则有
-
-$$
-\int_0^1\left|f''(x)\right|\,\mathrm{d} x\ge\left|\int_{x_0}^{x_1}f''(x)\,\mathrm{d} x\right|=\left|f'(x_1)-f'(x_0)\right|\ge M-m
-$$
-
-另一方面，有 $\displaystyle\int_0^1\left|f'(x)\right|\,\mathrm{d} x\le M\int_0^1\,\mathrm{d} x=M$. 故，只需证明 $\displaystyle m\le 2\int_0^1|f(x)|\,\mathrm{d} x$.
-
-若 $f'(x)$ 在 $[0,1]$ 中有零点，则 $m=0$. 此时（2）显然成立. 现在假设 $f'(x)$ 在 $[0,1]$ 上无零点，不妨设 $f'(x)>0$，因而 $f(x)$ 严格递增. 下面分两种情形讨论.
-
-**情形 1**  $f(0)\ge0$. 此时 $f(x)\ge0\ (x\in[0,1])$. 由 $f'(x)=\left|f'(x)\right|\ge m$，得
-
-$$
-\begin{aligned}
-\int_0^1|f(x)|\,\mathrm{d} x&=\int_0^1f(x)\,\mathrm{d} x=\int_0^1(f(x)-f(0))\,\mathrm{d} x+f(0)\\
-&\ge\int_0^1(f(x)-f(0))\,\mathrm{d} x=\int_0^1f'(\xi)x\,\mathrm{d} x\ge\int_0^1mx\,\mathrm{d} x=\frac12m
-\end{aligned}
-$$
-
-故，（2）成立.
-
-**情形 2**  $f(0)<0$. 此时有 $f(1)\le0$，根据 $f$ 的递增性，有 $f(x)\le0\ (x\in[0,1])$
-
-$$
-\begin{aligned}
-\int_0^1|f(x)|\,\mathrm{d} x&=-\int_0^1f(x)\,\mathrm{d} x=\int_0^1(f(1)-f(x))\,\mathrm{d} x-f(1)\\
-&\ge\int_0^1|f(1)-f(x)|\,\mathrm{d} x=\int_0^1\left|f'(\xi)\right|(1-x)\,\mathrm{d} x\ge\int_0^1m(1-x)\,\mathrm{d} x=\frac12m
-\end{aligned}
-$$
-
-此时，（2）也成立. 注：由 $f(0)f(1)\ge0$，可不妨设 $f(x)\ge0$，$x\in[0,1]$. 可只考虑情形 1.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">M=\max\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_1)\right|</span>，<span class="tex-math">m=\min\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_0)\right|</span>，则有 <span class="tex-math tex-display">\int_0^1\left|f''(x)\right|\,\mathrm{d}x\ge\left|\int_{x_0}^{x_1}f''(x)\,\mathrm{d}x\right|=\left|f'(x_1)-f'(x_0)\right|\ge M-m</span> 另一方面，有 <span class="tex-math">\displaystyle\int_0^1\left|f'(x)\right|\,\mathrm{d}x\le M\int_0^1\,\mathrm{d}x=M</span>. 故，只需证明 <span class="tex-math">\displaystyle m\le 2\int_0^1|f(x)|\,\mathrm{d}x</span>.</p>
+<p>若 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[0,1]</span> 中有零点，则 <span class="tex-math">m=0</span>. 此时（2）显然成立. 现在假设 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[0,1]</span> 上无零点，不妨设 <span class="tex-math">f'(x)&gt;0</span>，因而 <span class="tex-math">f(x)</span> 严格递增. 下面分两种情形讨论.</p>
+<p><strong>情形 1</strong><span class="tex-math">f(0)\ge0</span>. 此时 <span class="tex-math">f(x)\ge0\ (x\in[0,1])</span>. 由 <span class="tex-math">f'(x)=\left|f'(x)\right|\ge m</span>，得 <span class="tex-math tex-display">\begin{aligned}
+\int_0^1|f(x)|\,\mathrm{d}x&amp;=\int_0^1f(x)\,\mathrm{d}x=\int_0^1(f(x)-f(0))\,\mathrm{d}x+f(0)\\
+&amp;\ge\int_0^1(f(x)-f(0))\,\mathrm{d}x=\int_0^1f'(\xi)x\,\mathrm{d}x\ge\int_0^1mx\,\mathrm{d}x=\frac12m
+\end{aligned}</span> 故，（2）成立.</p>
+<p><strong>情形 2</strong><span class="tex-math">f(0)&lt;0</span>. 此时有 <span class="tex-math">f(1)\le0</span>，根据 <span class="tex-math">f</span> 的递增性，有 <span class="tex-math">f(x)\le0\ (x\in[0,1])</span> <span class="tex-math tex-display">\begin{aligned}
+\int_0^1|f(x)|\,\mathrm{d}x&amp;=-\int_0^1f(x)\,\mathrm{d}x=\int_0^1(f(1)-f(x))\,\mathrm{d}x-f(1)\\
+&amp;\ge\int_0^1|f(1)-f(x)|\,\mathrm{d}x=\int_0^1\left|f'(\xi)\right|(1-x)\,\mathrm{d}x\ge\int_0^1m(1-x)\,\mathrm{d}x=\frac12m
+\end{aligned}</span> 此时，（2）也成立. 注：由 <span class="tex-math">f(0)f(1)\ge0</span>，可不妨设 <span class="tex-math">f(x)\ge0</span>，<span class="tex-math">x\in[0,1]</span>. 可只考虑情形 1.</p>
+</div>
 
 ## 五、（本题 10 分）（抽象代数）
 
-先证 $x^2y=yx^2$. 事实上有 $x^2y=((xy^{-1})y)^2y=(y(xy^{-1}))^2y=yxy^{-1}yx=yx^2$.
-
-再证 $x^{-1}y^{-1}x=xy^{-1}x^{-1}$，这可由 $x^{-1}y^{-1}x=x(x^{-1})^2y^{-1}x=xy^{-1}(x^{-1})^2x=xy^{-1}x^{-1}$ 看出.
-
-最后验证 $(xyx^{-1}y^{-1})^2=e$. 这是因为
-
-$$
-\begin{aligned}
-&(xyx^{-1}y^{-1})^2=xy(x^{-1}y^{-1}x)yx^{-1}y^{-1}=xy(xy^{-1}x^{-1})yx^{-1}y^{-1}\\
-&=(xyx)(y^{-1}x^{-1}y)x^{-1}y^{-1}=xyx(yx^{-1}y^{-1})x^{-1}y^{-1}=(xy)^2(x^{-1}y^{-1})^2=(xy)^2(xy)^{-2}=e
-\end{aligned}
-$$
-
-证毕.
+<div class="exam-body" v-pre>
+<p>先证 <span class="tex-math">x^2y=yx^2</span>. 事实上有 <span class="tex-math">x^2y=((xy^{-1})y)^2y=(y(xy^{-1}))^2y=yxy^{-1}yx=yx^2</span>.</p>
+<p>再证 <span class="tex-math">x^{-1}y^{-1}x=xy^{-1}x^{-1}</span>，这可由 <span class="tex-math">x^{-1}y^{-1}x=x(x^{-1})^2y^{-1}x=xy^{-1}(x^{-1})^2x=xy^{-1}x^{-1}</span> 看出.</p>
+<p>最后验证 <span class="tex-math">(xyx^{-1}y^{-1})^2=e</span>. 这是因为 <span class="tex-math tex-display">\begin{aligned}
+&amp;(xyx^{-1}y^{-1})^2=xy(x^{-1}y^{-1}x)yx^{-1}y^{-1}=xy(xy^{-1}x^{-1})yx^{-1}y^{-1}\\
+&amp;=(xyx)(y^{-1}x^{-1}y)x^{-1}y^{-1}=xyx(yx^{-1}y^{-1})x^{-1}y^{-1}=(xy)^2(x^{-1}y^{-1})^2=(xy)^2(xy)^{-2}=e
+\end{aligned}</span> 证毕.</p>
+</div>
 
 ## 六、（本题 10 分）（实变函数）
 
-先证任取 $F\subset E$ 有
-
-$$
-\lim_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d} t=\int_F|f(t)|^2\,\mathrm{d} t \tag{$*$}
-$$
-
-由 Fatou 引理
-
-$$
-\begin{aligned}
-\int_F|f(t)|^2\,\mathrm{d} t&=\int_F\liminf_{k\to\infty}\left|f_k(t)\right|^2\,\mathrm{d} t
-\le\liminf_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d} t\le\limsup_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d} t\\
-&=\limsup_{k\to\infty}\left[\int_E\left|f_k(t)\right|^2\,\mathrm{d} t-\int_{E\setminus F}\left|f_k(t)\right|^2\,\mathrm{d} t\right]\\
-&\le\limsup_{k\to\infty}\int_E\left|f_k(t)\right|^2\,\mathrm{d} t-\liminf_{k\to\infty}\int_{E\setminus F}\left|f_k(t)\right|^2\,\mathrm{d} t\\
-&\le\int_E|f(t)|^2\,\mathrm{d} t-\int_{E\setminus F}\liminf_{k\to\infty}\left|f_k(t)\right|^2\,\mathrm{d} t\\
-&=\int_E|f(t)|^2\,\mathrm{d} t-\int_{E\setminus F}|f(t)|^2\,\mathrm{d} t=\int_F|f(t)|^2\,\mathrm{d} t
-\end{aligned}
-$$
-
-因此（$*$）成立.
-
-由于 $|f|^2$ 可积，任给 $\epsilon>0$，存在 $\delta>0$ 使得任取可测集 $F\subset E$ 满足 $m(F)<\delta$ 时，有
-
-$$
-\int_F|f(t)|^2\,\mathrm{d} t<\frac{\epsilon}{12} \tag{$**$}
-$$
-
-由叶果洛夫定理，存在 $E_\delta\subset E$，使得 $m(E\setminus E_\delta)<\delta$，且在 $E_\delta$ 上 $f_k$ 一致地收敛到 $f$. 因此存在 $N_1$，任取 $k\ge N_1$，$t\in E_\delta$，有
-
-$$
-\left|f_k(t)-f(t)\right|\le\left[\frac{\epsilon}{3(1+m(E))}\right]^{1/2}
-$$
-
-由于 $m(E\setminus E_\delta)<\delta$，利用（$**$）我们有
-
-$$
-\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d} t<\frac{\epsilon}{12}
-$$
-
-由（$*$）我们有
-
-$$
-\lim_{k\to\infty}\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d} t=\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d} t
-$$
-
-故存在 $N_2$，使得任取 $k\ge N_2$ 有
-
-$$
-\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d} t<\frac{\epsilon}{12}
-$$
-
-令 $N=\max(N_1,N_2)$，则 $k\ge N$ 当，有
-
-$$
-\begin{aligned}
-&\int_E\left|f_k(t)-f(t)\right|^2\,\mathrm{d} t=\int_{E_\delta}\left|f_k(t)-f(t)\right|^2\,\mathrm{d} t+\int_{E\setminus E_\delta}\left|f_k(t)-f(t)\right|^2\,\mathrm{d} t\\
-&\le\frac{\epsilon}{3(1+m(E))}m(E_\delta)+4\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d} t+4\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d} t\\
-&<\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}=\epsilon
-\end{aligned}
-$$
+<div class="exam-body" v-pre>
+<p>先证任取 <span class="tex-math">F\subset E</span> 有 <span class="tex-math tex-display">\lim_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d}t=\int_F|f(t)|^2\,\mathrm{d}t \tag{$*$}</span> 由 Fatou 引理 <span class="tex-math tex-display">\begin{aligned}
+\int_F|f(t)|^2\,\mathrm{d}t&amp;=\int_F\liminf_{k\to\infty}\left|f_k(t)\right|^2\,\mathrm{d}t
+\le\liminf_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d}t\le\limsup_{k\to\infty}\int_F\left|f_k(t)\right|^2\,\mathrm{d}t\\
+&amp;=\limsup_{k\to\infty}\left[\int_E\left|f_k(t)\right|^2\,\mathrm{d}t-\int_{E\setminus F}\left|f_k(t)\right|^2\,\mathrm{d}t\right]\\
+&amp;\le\limsup_{k\to\infty}\int_E\left|f_k(t)\right|^2\,\mathrm{d}t-\liminf_{k\to\infty}\int_{E\setminus F}\left|f_k(t)\right|^2\,\mathrm{d}t\\
+&amp;\le\int_E|f(t)|^2\,\mathrm{d}t-\int_{E\setminus F}\liminf_{k\to\infty}\left|f_k(t)\right|^2\,\mathrm{d}t\\
+&amp;=\int_E|f(t)|^2\,\mathrm{d}t-\int_{E\setminus F}|f(t)|^2\,\mathrm{d}t=\int_F|f(t)|^2\,\mathrm{d}t
+\end{aligned}</span> 因此（<span class="tex-math">*</span>）成立.</p>
+<p>由于 <span class="tex-math">|f|^2</span> 可积，任给 <span class="tex-math">\epsilon&gt;0</span>，存在 <span class="tex-math">\delta&gt;0</span> 使得任取可测集 <span class="tex-math">F\subset E</span> 满足 <span class="tex-math">m(F)&lt;\delta</span> 时，有 <span class="tex-math tex-display">\int_F|f(t)|^2\,\mathrm{d}t&lt;\frac{\epsilon}{12} \tag{$**$}</span> 由叶果洛夫定理，存在 <span class="tex-math">E_\delta\subset E</span>，使得 <span class="tex-math">m(E\setminus E_\delta)&lt;\delta</span>，且在 <span class="tex-math">E_\delta</span> 上 <span class="tex-math">f_k</span> 一致地收敛到 <span class="tex-math">f</span>. 因此存在 <span class="tex-math">N_1</span>，任取 <span class="tex-math">k\ge N_1</span>，<span class="tex-math">t\in E_\delta</span>，有 <span class="tex-math tex-display">\left|f_k(t)-f(t)\right|\le\left[\frac{\epsilon}{3(1+m(E))}\right]^{1/2}</span> 由于 <span class="tex-math">m(E\setminus E_\delta)&lt;\delta</span>，利用（<span class="tex-math">**</span>）我们有 <span class="tex-math tex-display">\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d}t&lt;\frac{\epsilon}{12}</span> 由（<span class="tex-math">*</span>）我们有 <span class="tex-math tex-display">\lim_{k\to\infty}\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d}t=\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d}t</span> 故存在 <span class="tex-math">N_2</span>，使得任取 <span class="tex-math">k\ge N_2</span> 有 <span class="tex-math tex-display">\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d}t&lt;\frac{\epsilon}{12}</span> 令 <span class="tex-math">N=\max(N_1,N_2)</span>，则 <span class="tex-math">k\ge N</span> 当，有 <span class="tex-math tex-display">\begin{aligned}
+&amp;\int_E\left|f_k(t)-f(t)\right|^2\,\mathrm{d}t=\int_{E_\delta}\left|f_k(t)-f(t)\right|^2\,\mathrm{d}t+\int_{E\setminus E_\delta}\left|f_k(t)-f(t)\right|^2\,\mathrm{d}t\\
+&amp;\le\frac{\epsilon}{3(1+m(E))}m(E_\delta)+4\int_{E\setminus E_\delta}\left|f_k(t)\right|^2\,\mathrm{d}t+4\int_{E\setminus E_\delta}|f(t)|^2\,\mathrm{d}t\\
+&amp;&lt;\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}=\epsilon
+\end{aligned}</span></p>
+</div>
 
 ## 七、（本题 10 分）（微分几何）
 
-(1) 求 $S$ 上任意测地线的方程
-
-**【思路一】**$\mathbf r_u=\{-a\sin u,b\cos u,0\}$，$\mathbf r_v=\{0,0,1\}$.
-
-所以，$S$ 的单位法向量为
-
-$$
-\begin{aligned}
-\mathbf n&=\frac{\mathbf r_u\times\mathbf r_v}{\left|\mathbf r_u\times\mathbf r_v\right|}\\
-&=\left(a^2\sin^2u+b^2\cos^2u\right)^{-\frac12}\{b\cos u,a\sin u,0\}
-\end{aligned} \tag{1}
-$$
-
-设 $\gamma$ 是 $S$ 上的任意测地线，其曲纹坐标参数方程暂设为
-
-$$
-u=u(t),\quad v=v(t),\quad t\in\mathbb{R} \tag{2}
-$$
-
-首先，由于任意曲面上的直线（如果存在的话）都是测地线，$S$ 上的直母线（即 $u=$ 常数）均为测地线. 于是只需求满足条件 $u'(t)\neq0$ 的测地线. 此时，可作 $\gamma$ 的参数变换使得它可以用显式函数 $v=f(u)\ (u\in[-\pi,\pi])$ 来表示. 于是，$\gamma$ 的向量式参数方程化为
-
-$$
-\mathbf r(u)=\{a\cos u,b\sin u,f(u)\},\quad u\in[-\pi,\pi] \tag{3}
-$$
-
-关于参数 $u$ 求导，得
-
-$$
-\begin{aligned}
-\mathbf r'(u)&=\left\{-a\sin u,b\cos u,f'(u)\right\},\\
-\mathbf r''(u)&=\left\{-a\cos u,-b\sin u,f''(u)\right\}
-\end{aligned} \tag{4}
-$$
-
-所以，$\gamma$ 的单位切向量为
-
-$$
-\begin{aligned}
-\mathbf T(u)&=\left|\mathbf r'(u)\right|^{-1}\mathbf r'(u)\\
-&=\left|\mathbf r'\right|^{-1}\left\{-a\sin u,b\cos u,f'(u)\right\}
-\end{aligned} \tag{5}
-$$
-
-如果 $s$ 是曲线 $\gamma$ 的弧长，则有 $\dfrac{\,\mathrm{d} s}{\,\mathrm{d} u}=\left|\mathbf r'(u)\right|$. 于是曲率向量为
-
-$$
-\begin{aligned}
-\frac{\mathrm d\mathbf T}{\,\mathrm{d} s}&=\frac{\mathrm d\mathbf T}{\,\mathrm{d} t}\cdot\frac{\,\mathrm{d} t}{\,\mathrm{d} s}=\left(\mathbf r''\left|\mathbf r'(u)\right|^{-1}+\mathbf r'\frac{\mathrm d}{\mathrm dt}\left(\left|\mathbf r'\right|^{-1}\right)\right)\frac{\,\mathrm{d} t}{\,\mathrm{d} s}\\
-&=\mathbf r''\left|\mathbf r'\right|^{-2}-\mathbf r'\left|\mathbf r'\right|^{-3}\cdot\left|\mathbf r'\right|'
-\end{aligned} \tag{6}
-$$
-
-因此，曲线 $\gamma$ 在曲面 $S$ 上的测地曲率为
-
-$$
-\kappa_g=\left(\frac{\mathrm d\mathbf T}{\,\mathrm{d} s},\mathbf n,\mathbf T\right)=\left|\mathbf r'\right|^{-2}\left(\mathbf r'',\mathbf n,\mathbf T\right)
-$$
-
-所以，$\gamma$ 是测地线当且仅当 $\left(\mathbf r'',\mathbf n,\mathbf T\right)\equiv0$. 再由（1），（4）和（5），此式等价于
-
-$$
-\begin{vmatrix}
--a\cos u&-b\sin u&f''(u)\\
-b\cos u&a\sin u&0\\
--a\sin u&b\cos u&f'(u)
-\end{vmatrix}\equiv0
-$$
-
-上式等价于
-
-$$
-f''\left(a^2\sin^2u+b^2\cos^2u\right)=f'\left(a^2-b^2\right)\sin u\cos u \tag{12}
-$$
-
-1) $f'\equiv0$，则 $v=f(u)\equiv c$ 是常数，曲线 $\gamma$ 是 $S$ 上的正截线，即椭圆
-
-$$
-\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\quad z=c
-$$
-
-2) $f'\neq0$，则（7）等价于微分方程
-
-$$
-\begin{aligned}
-\left(\log\left|f'\right|\right)'&=\frac{f''}{f'}=\frac{\left(a^2-b^2\right)\sin u\cos u}{a^2\sin^2u+b^2\cos^2u}=\frac12\cdot\frac{\left(a^2-b^2\right)\left(\sin^2u\right)'}{\left(a^2-b^2\right)\sin^2u+b^2}\\
-&=\left(\log\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\right)'
-\end{aligned}
-$$
-
-两边关于 $u$ 进行积分，得
-
-$$
-f'=c\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12},\quad 0\neq c\in\mathbb{R}.
-$$
-
-再积分即得
-
-$$
-f=c\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u,\quad 0\neq c\in\mathbb{R} \tag{13}
-$$
-
-所以，$S$ 上的测地线为如下三类曲线：
-
-(i) $S$ 上的直母线（$v=$ 常数）；
-
-(ii) $S$ 上的横截椭圆（$u=$ 常数）；
-
-(iii) 曲线（3），其中函数 $f$ 由（8）确定.
-
-**【思路二】**把椭圆柱面沿一条直母线剪开展为平面上的一个带形区域：
-
-$$
-s_1<s<s_2,\quad -\infty<v<+\infty
-$$
-
-其中 $s=s(u)$ 是椭圆
-
-$$
-\mathbf r(u)=\{a\cos u,b\sin u,0\},\quad -\pi\le u\le\pi
-$$
-
-的弧长函数.
-
-因为把柱面展开为平面对应的变换保持曲面上曲线的弧长不变，而保长变换（即等距）把测地线变为测地线，所以已知椭圆柱面上的测地线对应于上述带形区域中的测地线即直线.
-
-根据平面上直线的方程，带形区域中直线方程为
-
-$$
-As+Bv+C=0
-$$
-
-另一方面，由弧长微分公式知：
-
-$$
-\,\mathrm{d} s=\left|\mathbf r'(u)\right|\,\mathrm{d} u=\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u
-$$
-
-故得
-
-$$
-s=\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u
-$$
-
-所以，已知椭球面上所求的测地线方程为
-
-$$
-A\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u+Bv+C=0,
-$$
-
-$A,B$ 不全为 $0$.
-
-i) 如果 $A=0$，则有 $v=$ 常数，对应椭圆柱面上的横截椭圆；
-
-ii) 如果 $B=0$，则有 $\displaystyle\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u=$ 常数；
-
-iii) 如果 $A\neq0$，$B\neq0$，则有
-
-$$
-v\equiv f(u)=c\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d} u,\quad c\neq0
-$$
-
-(2) 由于 $b=a$，由（8）确定的测地线方程（3）简化为
-
-$$
-\mathbf r(u)=\left\{a\cos u,a\sin u,c_1u+c_2\right\},\quad c_1,c_2\in\mathbb{R},\ c_1\neq0 \tag{9}
-$$
-
-因此，对于给定的点 $Q\left(a\cos u_0,a\sin u_0,v_0\right)$
-
-i) 如果 $u_0=0$，则所求的最短曲线为连接 $P,Q$ 的直母线段：$0\le v\le v_0$；
-
-ii) 如果 $u_0=0$（原文如此），则所求的最短曲线为连接 $P,Q$ 的正截椭圆劣弧段：
-$u_0\le u\le0$（如果 $u_0<0$）或 $0\le u\le u_0$（如果 $u_0>0$）；
-
-iii) 如果 $u_0\neq0$，$v_0\neq0$，则当测地线通过点 $P$ 时，可设 $c_2=0$. 再令 $c_1u_0=v_0$ 得 $c_1=u_0^{-1}v_0$. 从而所求的最短曲线方程为 $\mathbf r(u)=\left\{a\cos u,a\sin u,\left(u_0^{-1}v_0\right)u\right\}$，其中当 $u_0<0$ 时，$u\in\left[u_0,0\right]$；当 $u_0>0$ 时，$u\in\left[0,u_0\right]$.
+<div class="exam-body" v-pre>
+<p>(1) 求 <span class="tex-math">S</span> 上任意测地线的方程</p>
+<p><strong>【思路一】</strong><span class="tex-math">\mathbf r_u=\{-a\sin u,b\cos u,0\}</span>，<span class="tex-math">\mathbf r_v=\{0,0,1\}</span>.</p>
+<p>所以，<span class="tex-math">S</span> 的单位法向量为 <span class="tex-math tex-display">\begin{aligned}
+\mathbf n&amp;=\frac{\mathbf r_u\times\mathbf r_v}{\left|\mathbf r_u\times\mathbf r_v\right|}\\
+&amp;=\left(a^2\sin^2u+b^2\cos^2u\right)^{-\frac12}\{b\cos u,a\sin u,0\}
+\end{aligned} \tag{1}</span> 设 <span class="tex-math">\gamma</span> 是 <span class="tex-math">S</span> 上的任意测地线，其曲纹坐标参数方程暂设为 <span class="tex-math tex-display">u=u(t),\quad v=v(t),\quad t\in\mathbb{R}\tag{2}</span> 首先，由于任意曲面上的直线（如果存在的话）都是测地线，<span class="tex-math">S</span> 上的直母线（即 <span class="tex-math">u=</span> 常数）均为测地线. 于是只需求满足条件 <span class="tex-math">u'(t)\neq0</span> 的测地线. 此时，可作 <span class="tex-math">\gamma</span> 的参数变换使得它可以用显式函数 <span class="tex-math">v=f(u)\ (u\in[-\pi,\pi])</span> 来表示. 于是，<span class="tex-math">\gamma</span> 的向量式参数方程化为 <span class="tex-math tex-display">\mathbf r(u)=\{a\cos u,b\sin u,f(u)\},\quad u\in[-\pi,\pi] \tag{3}</span> 关于参数 <span class="tex-math">u</span> 求导，得 <span class="tex-math tex-display">\begin{aligned}
+\mathbf r'(u)&amp;=\left\{-a\sin u,b\cos u,f'(u)\right\},\\
+\mathbf r''(u)&amp;=\left\{-a\cos u,-b\sin u,f''(u)\right\}
+\end{aligned} \tag{4}</span> 所以，<span class="tex-math">\gamma</span> 的单位切向量为 <span class="tex-math tex-display">\begin{aligned}
+\mathbf T(u)&amp;=\left|\mathbf r'(u)\right|^{-1}\mathbf r'(u)\\
+&amp;=\left|\mathbf r'\right|^{-1}\left\{-a\sin u,b\cos u,f'(u)\right\}
+\end{aligned} \tag{5}</span> 如果 <span class="tex-math">s</span> 是曲线 <span class="tex-math">\gamma</span> 的弧长，则有 <span class="tex-math">\dfrac{\,\mathrm{d}s}{\,\mathrm{d}u}=\left|\mathbf r'(u)\right|</span>. 于是曲率向量为 <span class="tex-math tex-display">\begin{aligned}
+\frac{\mathrm d\mathbf T}{\,\mathrm{d}s}&amp;=\frac{\mathrm d\mathbf T}{\,\mathrm{d}t}\cdot\frac{\,\mathrm{d}t}{\,\mathrm{d}s}=\left(\mathbf r''\left|\mathbf r'(u)\right|^{-1}+\mathbf r'\frac{\mathrm d}{\mathrm dt}\left(\left|\mathbf r'\right|^{-1}\right)\right)\frac{\,\mathrm{d}t}{\,\mathrm{d}s}\\
+&amp;=\mathbf r''\left|\mathbf r'\right|^{-2}-\mathbf r'\left|\mathbf r'\right|^{-3}\cdot\left|\mathbf r'\right|'
+\end{aligned} \tag{6}</span> 因此，曲线 <span class="tex-math">\gamma</span> 在曲面 <span class="tex-math">S</span> 上的测地曲率为 <span class="tex-math tex-display">\kappa_g=\left(\frac{\mathrm d\mathbf T}{\,\mathrm{d}s},\mathbf n,\mathbf T\right)=\left|\mathbf r'\right|^{-2}\left(\mathbf r'',\mathbf n,\mathbf T\right)</span> 所以，<span class="tex-math">\gamma</span> 是测地线当且仅当 <span class="tex-math">\left(\mathbf r'',\mathbf n,\mathbf T\right)\equiv0</span>. 再由（1），（4）和（5），此式等价于 <span class="tex-math tex-display">\begin{vmatrix}
+-a\cos u&amp;-b\sin u&amp;f''(u)\\
+b\cos u&amp;a\sin u&amp;0\\
+-a\sin u&amp;b\cos u&amp;f'(u)
+\end{vmatrix}\equiv0</span> 上式等价于 <span class="tex-math tex-display">f''\left(a^2\sin^2u+b^2\cos^2u\right)=f'\left(a^2-b^2\right)\sin u\cos u \tag{12}</span> 1) <span class="tex-math">f'\equiv0</span>，则 <span class="tex-math">v=f(u)\equiv c</span> 是常数，曲线 <span class="tex-math">\gamma</span> 是 <span class="tex-math">S</span> 上的正截线，即椭圆 <span class="tex-math tex-display">\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\quad z=c</span> 2) <span class="tex-math">f'\neq0</span>，则（7）等价于微分方程 <span class="tex-math tex-display">\begin{aligned}
+\left(\log\left|f'\right|\right)'&amp;=\frac{f''}{f'}=\frac{\left(a^2-b^2\right)\sin u\cos u}{a^2\sin^2u+b^2\cos^2u}=\frac12\cdot\frac{\left(a^2-b^2\right)\left(\sin^2u\right)'}{\left(a^2-b^2\right)\sin^2u+b^2}\\
+&amp;=\left(\log\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\right)'
+\end{aligned}</span> 两边关于 <span class="tex-math">u</span> 进行积分，得 <span class="tex-math tex-display">f'=c\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12},\quad 0\neq c\in\mathbb{R}.</span> 再积分即得 <span class="tex-math tex-display">f=c\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u,\quad 0\neq c\in\mathbb{R}\tag{13}</span> 所以，<span class="tex-math">S</span> 上的测地线为如下三类曲线：</p>
+<p>(i) <span class="tex-math">S</span> 上的直母线（<span class="tex-math">v=</span> 常数）；</p>
+<p>(ii) <span class="tex-math">S</span> 上的横截椭圆（<span class="tex-math">u=</span> 常数）；</p>
+<p>(iii) 曲线（3），其中函数 <span class="tex-math">f</span> 由（8）确定.</p>
+<p><strong>【思路二】</strong>把椭圆柱面沿一条直母线剪开展为平面上的一个带形区域： <span class="tex-math tex-display">s_1&lt;s&lt;s_2,\quad -\infty&lt;v&lt;+\infty</span> 其中 <span class="tex-math">s=s(u)</span> 是椭圆 <span class="tex-math tex-display">\mathbf r(u)=\{a\cos u,b\sin u,0\},\quad -\pi\le u\le\pi</span> 的弧长函数.</p>
+<p>因为把柱面展开为平面对应的变换保持曲面上曲线的弧长不变，而保长变换（即等距）把测地线变为测地线，所以已知椭圆柱面上的测地线对应于上述带形区域中的测地线即直线.</p>
+<p>根据平面上直线的方程，带形区域中直线方程为 <span class="tex-math tex-display">As+Bv+C=0</span> 另一方面，由弧长微分公式知： <span class="tex-math tex-display">\,\mathrm{d}s=\left|\mathbf r'(u)\right|\,\mathrm{d}u=\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u</span> 故得 <span class="tex-math tex-display">s=\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u</span> 所以，已知椭球面上所求的测地线方程为 <span class="tex-math tex-display">A\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u+Bv+C=0,</span> <span class="tex-math">A,B</span> 不全为 <span class="tex-math">0</span>.</p>
+<p>i) 如果 <span class="tex-math">A=0</span>，则有 <span class="tex-math">v=</span> 常数，对应椭圆柱面上的横截椭圆；</p>
+<p>ii) 如果 <span class="tex-math">B=0</span>，则有 <span class="tex-math">\displaystyle\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u=</span> 常数；</p>
+<p>iii) 如果 <span class="tex-math">A\neq0</span>，<span class="tex-math">B\neq0</span>，则有 <span class="tex-math tex-display">v\equiv f(u)=c\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u,\quad c\neq0</span> (2) 由于 <span class="tex-math">b=a</span>，由（8）确定的测地线方程（3）简化为 <span class="tex-math tex-display">\mathbf r(u)=\left\{a\cos u,a\sin u,c_1u+c_2\right\},\quad c_1,c_2\in\mathbb{R},\ c_1\neq0 \tag{9}</span> 因此，对于给定的点 <span class="tex-math">Q\left(a\cos u_0,a\sin u_0,v_0\right)</span></p>
+<p>i) 如果 <span class="tex-math">u_0=0</span>，则所求的最短曲线为连接 <span class="tex-math">P,Q</span> 的直母线段：<span class="tex-math">0\le v\le v_0</span>；</p>
+<p>ii) 如果 <span class="tex-math">u_0=0</span>（原文如此），则所求的最短曲线为连接 <span class="tex-math">P,Q</span> 的正截椭圆劣弧段： <span class="tex-math">u_0\le u\le0</span>（如果 <span class="tex-math">u_0&lt;0</span>）或 <span class="tex-math">0\le u\le u_0</span>（如果 <span class="tex-math">u_0&gt;0</span>）；</p>
+<p>iii) 如果 <span class="tex-math">u_0\neq0</span>，<span class="tex-math">v_0\neq0</span>，则当测地线通过点 <span class="tex-math">P</span> 时，可设 <span class="tex-math">c_2=0</span>. 再令 <span class="tex-math">c_1u_0=v_0</span> 得 <span class="tex-math">c_1=u_0^{-1}v_0</span>. 从而所求的最短曲线方程为 <span class="tex-math">\mathbf r(u)=\left\{a\cos u,a\sin u,\left(u_0^{-1}v_0\right)u\right\}</span>，其中当 <span class="tex-math">u_0&lt;0</span> 时，<span class="tex-math">u\in\left[u_0,0\right]</span>；当 <span class="tex-math">u_0&gt;0</span> 时，<span class="tex-math">u\in\left[0,u_0\right]</span>.</p>
+</div>
 
 ## 八、（本题 10 分）（数值分析）
 
-考虑 $n$ 阶线性方程组 $Ax=b$，这里 $A$ 为 $n$ 阶实对称正定方阵，$b$ 为 $n$ 维列向量. 求解该方程组等价于求二次函数 $f(x):=\dfrac12x^TAx-b^Tx$ 的最小值. 迭代法求解该问题的一般格式为：
-
-$$
-x_{i+1}=x_i+\alpha_i\mathbf d_i,\quad i=0,1,2,\dots
-$$
-
-其中 $x_0$ 为给定初值，$x_i$ 是 $x$ 的第 $i$ 步迭代值，$\mathbf d_i$ 是第 $i$ 步前进方向，$\alpha_i$ 为步长. 选取 $\alpha_i$ 使得 $f\left(x_i+\alpha_i\mathbf d_i\right)$ 达到最下，易得
-
-$$
-\alpha_i=\frac{\mathbf d_i^T\mathbf r_i}{\mathbf d_i^TA\mathbf d_i}
-$$
-
-其中 $\mathbf r_i=b-Ax_i$ 为残差. 显然残差满足递推关系
-
-$$
-\mathbf r_{i+1}=b-A\left(x_i+\alpha_i\mathbf d_i\right)=\mathbf r_i-\alpha_iA\mathbf d_i
-$$
-
-在共扼梯度法中，我们要求迭代方向彼此 $A$-正交，即 $\mathbf d_i^TA\mathbf d_j=0$，$i\neq j$，并且 $\mathbf r_i$ 与 $\mathbf r_j\,(i\neq j)$ 彼此正交，因此，可以构造共轭方向 $\mathbf d_i$ 如下：
-
-$$
-\mathbf d_0=\mathbf r_0,\quad \mathbf d_{i+1}=\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i,\quad i=0,1,2,\dots
-$$
-
-由 $\mathbf d_i$ 与 $\mathbf d_{i+1}$ $A$-正交得
-
-$$
-\mathbf d_i^TA\mathbf d_{i+1}=\mathbf d_i^TA\left(\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i\right)=0,\quad i=0,1,2,\dots
-$$
-
-故 $\beta_{i+1}=-\dfrac{\mathbf d_i^TA\mathbf r_{i+1} }{\mathbf d_i^TA\mathbf d_i}$. 由于
-
-$$
-\mathbf d_i^TA\mathbf r_{i+1}=\mathbf r_{i+1}^TA\mathbf d_i=\frac{1}{\alpha_i}\mathbf r_{i+1}^T\left(\mathbf r_i-\mathbf r_{i+1}\right)=-\frac{1}{\alpha_i}\mathbf r_{i+1}^T\mathbf r_{i+1}
-$$
-
-以及 $\mathbf d_i^T\mathbf r_i=\left(\mathbf r_i+\beta_i\mathbf d_{i-1}\right)^T\mathbf r_i=\mathbf r_i^T\mathbf r_i$，其中用到了 $\mathbf d_{i-1}^T\mathbf r_i=0$. 将以上两式代入 $\beta_{i+1}$ 的表达式即可得
-
-$$
-\beta_{i+1}=\frac{\mathbf r_{i+1}^T\mathbf r_{i+1} }{\mathbf r_i^T\mathbf r_i}
-$$
-
-于是求解线性方程组 $Ax=b$ 的共扼梯度法如下：
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p>考虑 <span class="tex-math">n</span> 阶线性方程组 <span class="tex-math">Ax=b</span>，这里 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶实对称正定方阵，<span class="tex-math">b</span> 为 <span class="tex-math">n</span> 维列向量. 求解该方程组等价于求二次函数 <span class="tex-math">f(x):=\dfrac12x^TAx-b^Tx</span> 的最小值. 迭代法求解该问题的一般格式为： <span class="tex-math tex-display">x_{i+1}=x_i+\alpha_i\mathbf d_i,\quad i=0,1,2,\dots</span> 其中 <span class="tex-math">x_0</span> 为给定初值，<span class="tex-math">x_i</span> 是 <span class="tex-math">x</span> 的第 <span class="tex-math">i</span> 步迭代值，<span class="tex-math">\mathbf d_i</span> 是第 <span class="tex-math">i</span> 步前进方向，<span class="tex-math">\alpha_i</span> 为步长. 选取 <span class="tex-math">\alpha_i</span> 使得 <span class="tex-math">f\left(x_i+\alpha_i\mathbf d_i\right)</span> 达到最下，易得 <span class="tex-math tex-display">\alpha_i=\frac{\mathbf d_i^T\mathbf r_i}{\mathbf d_i^TA\mathbf d_i}</span> 其中 <span class="tex-math">\mathbf r_i=b-Ax_i</span> 为残差. 显然残差满足递推关系 <span class="tex-math tex-display">\mathbf r_{i+1}=b-A\left(x_i+\alpha_i\mathbf d_i\right)=\mathbf r_i-\alpha_iA\mathbf d_i</span> 在共扼梯度法中，我们要求迭代方向彼此 <span class="tex-math">A</span>-正交，即 <span class="tex-math">\mathbf d_i^TA\mathbf d_j=0</span>，<span class="tex-math">i\neq j</span>，并且 <span class="tex-math">\mathbf r_i</span> 与 <span class="tex-math">\mathbf r_j\,(i\neq j)</span> 彼此正交，因此，可以构造共轭方向 <span class="tex-math">\mathbf d_i</span> 如下： <span class="tex-math tex-display">\mathbf d_0=\mathbf r_0,\quad \mathbf d_{i+1}=\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i,\quad i=0,1,2,\dots</span> 由 <span class="tex-math">\mathbf d_i</span> 与 <span class="tex-math">\mathbf d_{i+1}</span> <span class="tex-math">A</span>-正交得 <span class="tex-math tex-display">\mathbf d_i^TA\mathbf d_{i+1}=\mathbf d_i^TA\left(\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i\right)=0,\quad i=0,1,2,\dots</span> 故 <span class="tex-math">\beta_{i+1}=-\dfrac{\mathbf d_i^TA\mathbf r_{i+1}}{\mathbf d_i^TA\mathbf d_i}</span>. 由于 <span class="tex-math tex-display">\mathbf d_i^TA\mathbf r_{i+1}=\mathbf r_{i+1}^TA\mathbf d_i=\frac{1}{\alpha_i}\mathbf r_{i+1}^T\left(\mathbf r_i-\mathbf r_{i+1}\right)=-\frac{1}{\alpha_i}\mathbf r_{i+1}^T\mathbf r_{i+1}</span> 以及 <span class="tex-math">\mathbf d_i^T\mathbf r_i=\left(\mathbf r_i+\beta_i\mathbf d_{i-1}\right)^T\mathbf r_i=\mathbf r_i^T\mathbf r_i</span>，其中用到了 <span class="tex-math">\mathbf d_{i-1}^T\mathbf r_i=0</span>. 将以上两式代入 <span class="tex-math">\beta_{i+1}</span> 的表达式即可得 <span class="tex-math tex-display">\beta_{i+1}=\frac{\mathbf r_{i+1}^T\mathbf r_{i+1}}{\mathbf r_i^T\mathbf r_i}</span> 于是求解线性方程组 <span class="tex-math">Ax=b</span> 的共扼梯度法如下： <span class="tex-math tex-display">\begin{gathered}
 \mathbf d_0=\mathbf r_0=b-Ax_0,\quad \alpha_i=\frac{\mathbf r_i^T\mathbf r_i}{\mathbf d_i^TA\mathbf d_i}\\
 x_{i+1}=x_i+\alpha_i\mathbf d_i,\quad \mathbf r_{i+1}=\mathbf r_i-\alpha_iA\mathbf d_i\\
-\beta_{i+1}=\frac{\mathbf r_{i+1}^T\mathbf r_{i+1} }{\mathbf r_i^T\mathbf r_i},\quad \mathbf d_{i+1}=\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i
-\end{gathered}
-$$
-
-$i=0,1,2,\dots,n$
-
-下面证明，共梯度法最多在 $n$ 步得到解的精确值.
-
-实际上，由 $Ax_{i+1}=Ax_i+\alpha_iA\mathbf d_i$；有，
-
-$$
-Ax_n=Ax_0+\alpha_1A\mathbf d_1+\dots+\alpha_{n-1}A\mathbf d_{n-1}
-$$
-
-这样
-
-$$
-\mathbf d_i^T\left(Ax_n-\mathbf b\right)=\mathbf d_i^T\left(Ax_0-\mathbf b\right)+\alpha_i\mathbf d_i^TA\mathbf d_i,\quad i=0,1,\dots,n-1
-$$
-
-下面我们说明上式右边为零. 实际上，
-
-$$
-\begin{aligned}
-&\alpha_i\mathbf d_i^TA\mathbf d_i=\mathbf d_i^T\left(b-Ax^i\right)=\mathbf d_i^T\left(b-Ax_0\right)+\sum_{k=1}^{i}\mathbf d_i^T\left(Ax_{k-1}-Ax_k\right)\\
-&=\mathbf d_i^T\left(b-Ax_0\right)-\sum_{k=1}^{i}\alpha_{k-1}\mathbf d_i^TA\mathbf d_{k-1}=\mathbf d_i^T\left(b-Ax_0\right)
-\end{aligned}
-$$
-
-也就是说，$Ax_n-b$ 与所有 $\mathbf d_i$ 正交，$i=0,1,\dots,n-1$. 从而 $Ax_n=b$.
+\beta_{i+1}=\frac{\mathbf r_{i+1}^T\mathbf r_{i+1}}{\mathbf r_i^T\mathbf r_i},\quad \mathbf d_{i+1}=\mathbf r_{i+1}+\beta_{i+1}\mathbf d_i
+\end{gathered}</span> <span class="tex-math">i=0,1,2,\dots,n</span></p>
+<p>下面证明，共梯度法最多在 <span class="tex-math">n</span> 步得到解的精确值.</p>
+<p>实际上，由 <span class="tex-math">Ax_{i+1}=Ax_i+\alpha_iA\mathbf d_i</span>；有， <span class="tex-math tex-display">Ax_n=Ax_0+\alpha_1A\mathbf d_1+\dots+\alpha_{n-1}A\mathbf d_{n-1}</span> 这样 <span class="tex-math tex-display">\mathbf d_i^T\left(Ax_n-\mathbf b\right)=\mathbf d_i^T\left(Ax_0-\mathbf b\right)+\alpha_i\mathbf d_i^TA\mathbf d_i,\quad i=0,1,\dots,n-1</span> 下面我们说明上式右边为零. 实际上， <span class="tex-math tex-display">\begin{aligned}
+&amp;\alpha_i\mathbf d_i^TA\mathbf d_i=\mathbf d_i^T\left(b-Ax^i\right)=\mathbf d_i^T\left(b-Ax_0\right)+\sum_{k=1}^{i}\mathbf d_i^T\left(Ax_{k-1}-Ax_k\right)\\
+&amp;=\mathbf d_i^T\left(b-Ax_0\right)-\sum_{k=1}^{i}\alpha_{k-1}\mathbf d_i^TA\mathbf d_{k-1}=\mathbf d_i^T\left(b-Ax_0\right)
+\end{aligned}</span> 也就是说，<span class="tex-math">Ax_n-b</span> 与所有 <span class="tex-math">\mathbf d_i</span> 正交，<span class="tex-math">i=0,1,\dots,n-1</span>. 从而 <span class="tex-math">Ax_n=b</span>.</p>
+</div>
 
 ## 九、（本题 10 分）（复变函数）
 
-因函数 $f(z)$ 在单位圆 $|z|<1$ 内解析，在 $|z|=1$ 上 $|f(z)|=1$，则 $f(z)$ 在单位圆 $|z|<1$ 内的零点只有有限多个，设为 $z_1,z_2,\dots,z_n$（$k$ 重零点算 $k$ 个单零点）.
-
-做变换 $f_k(z)=\mathrm{e}^{\mathrm{i}\alpha_k}\dfrac{z-z_k}{1-\bar z_kz}\ (1\le k\le n)$，$\alpha_k$ 为实数，则 $f_k(z)$ 把 $|z|<1$ 保形映射为 $\left|f_k(z)\right|<1$，且当 $|z|=1$ 时，$|f(z)|=1$，$f_k\left(z_k\right)=0\ (1\le k\le n)$. 作函数
-
-$$
-F(z)=\Pi_{k=1}^nf_k^{-1}(z)f(z)=f(z)\mathrm{e}^{-\mathrm{i}\alpha}\Pi_{k=1}^n\frac{1-\bar z_kz}{z-z_k}
-$$
-
-其中 $\alpha=\sum\limits_{k=1}^n\alpha_k$. 则函数 $F(z)$ 在单位圆 $|z|<1$ 内解析，没有零点，在 $|z|=1$ 上 $|F(z)|=1$.
-
-由解析函数的最大最小模原理，在在 $|z|\le1$ 上 $F(z)=C$（常数），且 $|C|=1$. 于是
-
-$$
-f(z)=C\mathrm{e}^{\mathrm{i}\alpha}\Pi_{k=1}^n\frac{z-z_k}{1-\bar z_kz}=C'\Pi_{k=1}^n\frac{z-z_k}{1-\bar z_kz}
-$$
-
-为有理函数.
+<div class="exam-body" v-pre>
+<p>因函数 <span class="tex-math">f(z)</span> 在单位圆 <span class="tex-math">|z|&lt;1</span> 内解析，在 <span class="tex-math">|z|=1</span> 上 <span class="tex-math">|f(z)|=1</span>，则 <span class="tex-math">f(z)</span> 在单位圆 <span class="tex-math">|z|&lt;1</span> 内的零点只有有限多个，设为 <span class="tex-math">z_1,z_2,\dots,z_n</span>（<span class="tex-math">k</span> 重零点算 <span class="tex-math">k</span> 个单零点）.</p>
+<p>做变换 <span class="tex-math">f_k(z)=\mathrm{e}^{\mathrm{i}\alpha_k}\dfrac{z-z_k}{1-\bar z_kz}\ (1\le k\le n)</span>，<span class="tex-math">\alpha_k</span> 为实数，则 <span class="tex-math">f_k(z)</span> 把 <span class="tex-math">|z|&lt;1</span> 保形映射为 <span class="tex-math">\left|f_k(z)\right|&lt;1</span>，且当 <span class="tex-math">|z|=1</span> 时，<span class="tex-math">|f(z)|=1</span>，<span class="tex-math">f_k\left(z_k\right)=0\ (1\le k\le n)</span>. 作函数 <span class="tex-math tex-display">F(z)=\Pi_{k=1}^nf_k^{-1}(z)f(z)=f(z)\mathrm{e}^{-\mathrm{i}\alpha}\Pi_{k=1}^n\frac{1-\bar z_kz}{z-z_k}</span> 其中 <span class="tex-math">\alpha=\sum\limits_{k=1}^n\alpha_k</span>. 则函数 <span class="tex-math">F(z)</span> 在单位圆 <span class="tex-math">|z|&lt;1</span> 内解析，没有零点，在 <span class="tex-math">|z|=1</span> 上 <span class="tex-math">|F(z)|=1</span>.</p>
+<p>由解析函数的最大最小模原理，在在 <span class="tex-math">|z|\le1</span> 上 <span class="tex-math">F(z)=C</span>（常数），且 <span class="tex-math">|C|=1</span>. 于是 <span class="tex-math tex-display">f(z)=C\mathrm{e}^{\mathrm{i}\alpha}\Pi_{k=1}^n\frac{z-z_k}{1-\bar z_kz}=C'\Pi_{k=1}^n\frac{z-z_k}{1-\bar z_kz}</span> 为有理函数.</p>
+</div>
 
 ## 十、（本题 10 分）（概率统计）
 
-(1) 记 $\left(X_{n1},X_{nn}\right)$ 的联合分布函数为 $F_{X_{n1}X_{nn} }(x,y)$，若 $x<y$，则
-
-$$
-\begin{aligned}
-F_{X_{n1}X_{nn} }(x,y)&=P\left(X_{n1}\le x,X_{nn}\le y\right)=P\left(X_{nn}\le y\right)-P\left(X_{n1}>x,X_{nn}\le y\right)\\
-&=P\left(X_1\le y,X_2\le y,\cdots,X_n\le y\right)-P\left(x<X_1\le y,x<X_2\le y,\cdots,x<X_n\le y\right)\\
-&=[F(y)]^n-[F(y)-F(x)]^n
-\end{aligned}
-$$
-
-若 $x\ge y$，则
-
-$$
-F_{X_{n1}X_{nn} }(x,y)=P\left(X_{n1}\le x,X_{nn}\le y\right)=P\left(X_{nn}\le y\right)=[F(y)]^n
-$$
-
-故 $\left(X_{n1},X_{nn}\right)$ 的联合密度函数为
-
-$$
-f_{1n}(x,y)=\begin{cases}
-n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y), & x<y\\
-0, & \text{其他}
-\end{cases}
-$$
-
-(2) 由于 $X_i$ 服从区间 $[0,1]$ 上的均匀分布，所以
-
-$$
-f(x)=\begin{cases}1, & 0<x<1\\ 0, & \text{其他}\end{cases},\qquad
-F(x)=\begin{cases}0, & x\le0\\ x, & 0<x<1\\ 1, & x\ge1\end{cases}
-$$
-
-于是由 (1) 得的联合密度函数为
-
-$$
-f_{1n}(x,y)=\begin{cases}
-n(n-1)(y-x)^{n-2}, & 0<x<y<1\\
-0, & \text{其他}
-\end{cases}
-$$
-
-**【思路一】**记 $v=x_{nn}-x_{n1}$，则
-
-$$
-\begin{cases}
+<div class="exam-body" v-pre>
+<p>(1) 记 <span class="tex-math">\left(X_{n1},X_{nn}\right)</span> 的联合分布函数为 <span class="tex-math">F_{X_{n1}X_{nn}}(x,y)</span>，若 <span class="tex-math">x&lt;y</span>，则 <span class="tex-math tex-display">\begin{aligned}
+F_{X_{n1}X_{nn}}(x,y)&amp;=P\left(X_{n1}\le x,X_{nn}\le y\right)=P\left(X_{nn}\le y\right)-P\left(X_{n1}&gt;x,X_{nn}\le y\right)\\
+&amp;=P\left(X_1\le y,X_2\le y,\cdots,X_n\le y\right)-P\left(x&lt;X_1\le y,x&lt;X_2\le y,\cdots,x&lt;X_n\le y\right)\\
+&amp;=[F(y)]^n-[F(y)-F(x)]^n
+\end{aligned}</span> 若 <span class="tex-math">x\ge y</span>，则 <span class="tex-math tex-display">F_{X_{n1}X_{nn}}(x,y)=P\left(X_{n1}\le x,X_{nn}\le y\right)=P\left(X_{nn}\le y\right)=[F(y)]^n</span> 故 <span class="tex-math">\left(X_{n1},X_{nn}\right)</span> 的联合密度函数为 <span class="tex-math tex-display">f_{1n}(x,y)=\begin{cases}
+n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y), &amp; x&lt;y\\
+0, &amp; \text{其他}
+\end{cases}</span> (2) 由于 <span class="tex-math">X_i</span> 服从区间 <span class="tex-math">[0,1]</span> 上的均匀分布，所以 <span class="tex-math tex-display">f(x)=\begin{cases}1, &amp; 0&lt;x&lt;1\\ 0, &amp; \text{其他}\end{cases},\qquad
+F(x)=\begin{cases}0, &amp; x\le0\\ x, &amp; 0&lt;x&lt;1\\ 1, &amp; x\ge1\end{cases}</span> 于是由 (1) 得的联合密度函数为 <span class="tex-math tex-display">f_{1n}(x,y)=\begin{cases}
+n(n-1)(y-x)^{n-2}, &amp; 0&lt;x&lt;y&lt;1\\
+0, &amp; \text{其他}
+\end{cases}</span> <strong>【思路一】</strong>记 <span class="tex-math">v=x_{nn}-x_{n1}</span>，则 <span class="tex-math tex-display">\begin{cases}
 u=x_{nn}+x_{n1}\\
 v=x_{nn}-x_{n1}
 \end{cases}
@@ -641,63 +205,27 @@ v=x_{nn}-x_{n1}
 \begin{cases}
 x_{n1}=\dfrac{u-v}{2}\\[2mm]
 x_{nn}=\dfrac{u+v}{2}
-\end{cases},
-$$
-
-该变换雅可比行列式 $J=\dfrac{\partial\left(x_{n1},x_{nn}\right)}{\partial(u,v)}=\dfrac12$，则由 $\left(X_{n1},X_{nn}\right)$ 的联合密度得 $(U,V)$ 的联合密度为
-
-$$
-\begin{aligned}
-f_{UV}(u,v)&=f_{1n}\left(\frac{u-v}{2},\frac{u+v}{2}\right)|J|\\
-&=\begin{cases}
-\dfrac{n(n-1)}{2}v^{n-2}, & 0<v<1,\ 0<u-v<2,\ 0<u+v<2\\
-0, & \text{其他}
+\end{cases},</span> 该变换雅可比行列式 <span class="tex-math">J=\dfrac{\partial\left(x_{n1},x_{nn}\right)}{\partial(u,v)}=\dfrac12</span>，则由 <span class="tex-math">\left(X_{n1},X_{nn}\right)</span> 的联合密度得 <span class="tex-math">(U,V)</span> 的联合密度为 <span class="tex-math tex-display">\begin{aligned}
+f_{UV}(u,v)&amp;=f_{1n}\left(\frac{u-v}{2},\frac{u+v}{2}\right)|J|\\
+&amp;=\begin{cases}
+\dfrac{n(n-1)}{2}v^{n-2}, &amp; 0&lt;v&lt;1,\ 0&lt;u-v&lt;2,\ 0&lt;u+v&lt;2\\
+0, &amp; \text{其他}
 \end{cases}
-\end{aligned}
-$$
-
-则 $U=X_{nn}+X_{n1}$ 的密度函数
-
-$$
-f_U(u)=\int_{-\infty}^{\infty}f_{UV}(u,v)\,\mathrm{d} v=
+\end{aligned}</span> 则 <span class="tex-math">U=X_{nn}+X_{n1}</span> 的密度函数 <span class="tex-math tex-display">f_U(u)=\int_{-\infty}^{\infty}f_{UV}(u,v)\,\mathrm{d}v=
 \begin{cases}
-\dfrac{n(n-1)}{2}\displaystyle\int_0^uv^{n-2}dv=\frac n2u^{n-1}, & 0<u<1\\[3mm]
-\dfrac{n(n-1)}{2}\displaystyle\int_0^{2-u}v^{n-2}dv=\frac n2(2-u)^{n-1}, & 1<u<2\\[3mm]
-0, & \text{其他}
-\end{cases}
-$$
-
-**【思路二】**求 $U$ 的分布函数 $F_U(u)$. 显然 $U$ 的取值范围是 $[0,2]$. 所以，当 $u\le0$ 时，
-
-$$
-F_U(u)=P(U\le u)=0;
-$$
-
-当 $u\ge2$ 时，$F_U(u)=1$；当 $0<u<1$ 时，
-
-$$
-\begin{aligned}
-F_U(u)&=P(U\le u)=\iint_{x+y\le u}f_{1n}(x,y)\,\mathrm{d} x\,\mathrm{d} y\\
-&=\int_0^{u/2}\,\mathrm{d} x\int_x^{u-x}n(n-1)(y-x)^{n-2}\,\mathrm{d} y=\frac12u^n
-\end{aligned}
-$$
-
-当 $1<u<2$ 时，
-
-$$
-\begin{aligned}
-F_U(u)&=P(U\le u)=\iint_{x+y\le u}f_{1n}(x,y)\,\mathrm{d} x\,\mathrm{d} y\\
-&=\int_0^{u-1}\,\mathrm{d} x\int_x^1n(n-1)(y-x)^{n-2}\,\mathrm{d} y+\int_{u-1}^{u/2}\,\mathrm{d} x\int_x^{u-x}n(n-1)(y-x)^{n-2}\,\mathrm{d} y\\
-&=1-\frac12(2-u)^n
-\end{aligned}
-$$
-
-故 $U=X_{nn}+X_{n1}$ 的密度函数
-
-$$
-f_U(u)=\begin{cases}
-nu^{n-1}/2, & 0<u<1\\
-n(2-u)^{n-1}/2, & 1<u<2\\
-0, & \text{其他}
-\end{cases}
-$$
+\dfrac{n(n-1)}{2}\displaystyle\int_0^uv^{n-2}dv=\frac n2u^{n-1}, &amp; 0&lt;u&lt;1\\[3mm]
+\dfrac{n(n-1)}{2}\displaystyle\int_0^{2-u}v^{n-2}dv=\frac n2(2-u)^{n-1}, &amp; 1&lt;u&lt;2\\[3mm]
+0, &amp; \text{其他}
+\end{cases}</span> <strong>【思路二】</strong>求 <span class="tex-math">U</span> 的分布函数 <span class="tex-math">F_U(u)</span>. 显然 <span class="tex-math">U</span> 的取值范围是 <span class="tex-math">[0,2]</span>. 所以，当 <span class="tex-math">u\le0</span> 时， <span class="tex-math tex-display">F_U(u)=P(U\le u)=0;</span> 当 <span class="tex-math">u\ge2</span> 时，<span class="tex-math">F_U(u)=1</span>；当 <span class="tex-math">0&lt;u&lt;1</span> 时， <span class="tex-math tex-display">\begin{aligned}
+F_U(u)&amp;=P(U\le u)=\iint_{x+y\le u}f_{1n}(x,y)\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\int_0^{u/2}\,\mathrm{d}x\int_x^{u-x}n(n-1)(y-x)^{n-2}\,\mathrm{d}y=\frac12u^n
+\end{aligned}</span> 当 <span class="tex-math">1&lt;u&lt;2</span> 时， <span class="tex-math tex-display">\begin{aligned}
+F_U(u)&amp;=P(U\le u)=\iint_{x+y\le u}f_{1n}(x,y)\,\mathrm{d}x\,\mathrm{d}y\\
+&amp;=\int_0^{u-1}\,\mathrm{d}x\int_x^1n(n-1)(y-x)^{n-2}\,\mathrm{d}y+\int_{u-1}^{u/2}\,\mathrm{d}x\int_x^{u-x}n(n-1)(y-x)^{n-2}\,\mathrm{d}y\\
+&amp;=1-\frac12(2-u)^n
+\end{aligned}</span> 故 <span class="tex-math">U=X_{nn}+X_{n1}</span> 的密度函数 <span class="tex-math tex-display">f_U(u)=\begin{cases}
+nu^{n-1}/2, &amp; 0&lt;u&lt;1\\
+n(2-u)^{n-1}/2, &amp; 1&lt;u&lt;2\\
+0, &amp; \text{其他}
+\end{cases}</span></p>
+</div>

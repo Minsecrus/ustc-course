@@ -10,94 +10,207 @@ title: "2017 年春季学期计算方法（B）期末试卷（A 卷）"
 
 </div>
 
-（所有计算保留 4 位小数）
+<div class="exam-body" v-pre>
+<p>（所有计算保留 4 位小数）</p>
+</div>
 
 ## 一．填空题（36 分）
 
-1. 写出 $x=0.000714247$ 的五位有效数字的近似值 [3cm]。
-
-2. 已知 $A=\begin{pmatrix} 1 & 7 & -9\\ 0 & -13 & -10\\ 0 & 21 & 16\end{pmatrix}$，则 $\|A\|_1=\blank$，$\|A\|_\infty=\blank$，$\rho(A)=\blank$。
-
-3. 计算矩阵按模最大特征值的方法是，计算矩阵按模最小特征值的方法是，计算实对称矩阵全部特征值的方法是。
-
-4. 设 $l_0(x),l_1(x),l_2(x),l_3(x)$ 是以互异的 $x_0,x_1,x_2,x_3$ 为节点的 Lagrange 插值基函数则
-
-   $$
-   \sum_{i=0}^{3} l_i(x)(x_i+2)^3=\blank[3cm]
-   $$
-
-5. 设 $f(x)$ 为 n 次多项式，$n>5$，由数据 $f(0),\ f'(0),\ f(1),\ f'(1),\ f''(1)$，构造插值多项式的插值余项为[3.5cm]。
-
-6. n 个节点的数值积分公式至多可以达到 阶代数精度。
-
-7. 完成下列差商表
-
-   1.5
-
-   | $i$ | $x_i$ | $f(x_i)$ | $f[x_{i-1},x_i]$ | $f[x_{i-2},x_{i-1},x_i]$ | $f[x_{i-3},x_{i-2},x_{i-1},x_i]$ |
-   | --- | --- | --- | --- | --- | --- |
-   | 0 | $-1$ | $-5$ |  |  |  |
-   | 1 | $0$ | $-7$ |  |  |  |
-   | 2 | $1$ | $-3$ |  |  |  |
-   | 3 | $2$ | $13$ |  |  |  |
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>写出 <span class="tex-math">x=0.000714247</span> 的五位有效数字的近似值 <span class="blank"></span>。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>已知 <span class="tex-math">A=\begin{pmatrix} 1 &amp; 7 &amp; -9\\ 0 &amp; -13 &amp; -10\\ 0 &amp; 21 &amp; 16\end{pmatrix}</span>，则 <span class="tex-math">\|A\|_1=\underline{\hspace{2cm}}</span>，<span class="tex-math">\|A\|_\infty=\underline{\hspace{2cm}}</span>，<span class="tex-math">\rho(A)=\underline{\hspace{2cm}}</span>。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>计算矩阵按模最大特征值的方法是<span class="blank"></span>，计算矩阵按模最小特征值的方法是<span class="blank"></span>，计算实对称矩阵全部特征值的方法是<span class="blank"></span>。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>设 <span class="tex-math">l_0(x),l_1(x),l_2(x),l_3(x)</span> 是以互异的 <span class="tex-math">x_0,x_1,x_2,x_3</span> 为节点的 Lagrange 插值基函数则 <span class="tex-math tex-display">\sum_{i=0}^{3} l_i(x)(x_i+2)^3=\underline{\hspace{3cm}}</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>设 <span class="tex-math">f(x)</span> 为 n 次多项式，<span class="tex-math">n&gt;5</span>，由数据 <span class="tex-math">f(0),\ f'(0),\ f(1),\ f'(1),\ f''(1)</span>，构造插值多项式的插值余项为<span class="blank"></span>。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>n 个节点的数值积分公式至多可以达到<span class="blank"></span>阶代数精度。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>完成下列差商表</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">i</span></th>
+<th style="text-align: center;"><span class="tex-math">x_i</span></th>
+<th style="text-align: center;"><span class="tex-math">f(x_i)</span></th>
+<th style="text-align: center;"><span class="tex-math">f[x_{i-1},x_i]</span></th>
+<th style="text-align: center;"><span class="tex-math">f[x_{i-2},x_{i-1},x_i]</span></th>
+<th style="text-align: center;"><span class="tex-math">f[x_{i-3},x_{i-2},x_{i-1},x_i]</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="tex-math">-1</span></td>
+<td style="text-align: center;"><span class="tex-math">-5</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="tex-math">0</span></td>
+<td style="text-align: center;"><span class="tex-math">-7</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="tex-math">1</span></td>
+<td style="text-align: center;"><span class="tex-math">-3</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="tex-math">2</span></td>
+<td style="text-align: center;"><span class="tex-math">13</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</div>
 
 ## 二．（12 分）
 
-给出下列数据
-
-1.5
-
-| $x_i$ | 1.10 | 1.20 | 1.30 | 1.50 |
-| --- | --- | --- | --- | --- |
-| $y_i$ | 1.21 | 2.37 | 3.52 | 4.29 |
-| $\ln(y_i)$ | 0.19 | 0.86 | 1.26 | 1.46 |
-
-用最小二乘法求形如 $y(x)=ae^{bx}$ 的经验公式。
+<div class="exam-body" v-pre>
+<p>给出下列数据</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">x_i</span></th>
+<th style="text-align: center;">1.10</th>
+<th style="text-align: center;">1.20</th>
+<th style="text-align: center;">1.30</th>
+<th style="text-align: center;">1.50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="tex-math">y_i</span></td>
+<td style="text-align: center;">1.21</td>
+<td style="text-align: center;">2.37</td>
+<td style="text-align: center;">3.52</td>
+<td style="text-align: center;">4.29</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="tex-math">\ln(y_i)</span></td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.86</td>
+<td style="text-align: center;">1.26</td>
+<td style="text-align: center;">1.46</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>用最小二乘法求形如 <span class="tex-math">y(x)=ae^{bx}</span> 的经验公式。</p>
+</div>
 
 ## 三．（12 分）
 
-设函数由下表给出
-
-1.4
-
-| $x$ | 1.20 | 1.25 | 1.30 | 1.50 | 1.70 | 1.75 | 1.80 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| $f(x)$ | 3.90 | 4.20 | 3.70 | 4.30 | 5.10 | 5.60 | 4.90 |
-
-写出复化 Simpson（辛普森）公式，并用复化辛普森公式计算 $\displaystyle\int_{1.2}^{1.8} f(x)\,dx$。
+<div class="exam-body" v-pre>
+<p>设函数由下表给出</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">x</span></th>
+<th style="text-align: center;">1.20</th>
+<th style="text-align: center;">1.25</th>
+<th style="text-align: center;">1.30</th>
+<th style="text-align: center;">1.50</th>
+<th style="text-align: center;">1.70</th>
+<th style="text-align: center;">1.75</th>
+<th style="text-align: center;">1.80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="tex-math">f(x)</span></td>
+<td style="text-align: center;">3.90</td>
+<td style="text-align: center;">4.20</td>
+<td style="text-align: center;">3.70</td>
+<td style="text-align: center;">4.30</td>
+<td style="text-align: center;">5.10</td>
+<td style="text-align: center;">5.60</td>
+<td style="text-align: center;">4.90</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>写出复化 Simpson（辛普森）公式，并用复化辛普森公式计算 <span class="tex-math">\displaystyle\int_{1.2}^{1.8} f(x)\,dx</span>。</p>
+</div>
 
 ## 四．（15 分）
 
-已知方程组
-
-$$
-\begin{pmatrix} 1 & -1 & \alpha\\ 1 & 1 & 0\\ \alpha & 0 & 1\end{pmatrix}
+<div class="exam-body" v-pre>
+<p>已知方程组 <span class="tex-math tex-display">\begin{pmatrix} 1 &amp; -1 &amp; \alpha\\ 1 &amp; 1 &amp; 0\\ \alpha &amp; 0 &amp; 1\end{pmatrix}
 \begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}
-=\begin{pmatrix} b_1\\ b_2\\ b_3\end{pmatrix}
-$$
-
-- (1) 写出解方程组 Jacobi 迭代格式；
-- (2) 写出解方程组 Gauss-Seidel 迭代格式；
-- (3) 求出 Gauss-Seidel 迭代矩阵；
-- (4) 讨论 Gauss-Seidel 迭代收敛的充要条件.
+=\begin{pmatrix} b_1\\ b_2\\ b_3\end{pmatrix}</span></p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>写出解方程组 Jacobi 迭代格式；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>写出解方程组 Gauss-Seidel 迭代格式；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>求出 Gauss-Seidel 迭代矩阵；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>讨论 Gauss-Seidel 迭代收敛的充要条件.</p>
+</dd>
+</dl>
+</div>
 
 ## 五．（15 分）
 
-常微分方程初值问题
-
-$$
-\left\{\begin{aligned}
-&\frac{dy}{dx}=f(x,y),\quad (a\le x\le b)\\
-&y(a)=y_0
-\end{aligned}\right.
-$$
-
-用线性多步法构造 $p=3,\ q=2$ 的显式格式的求解公式。
+<div class="exam-body" v-pre>
+<p>常微分方程初值问题 <span class="tex-math tex-display">\left\{\begin{aligned}
+&amp;\frac{dy}{dx}=f(x,y),\quad (a\le x\le b)\\
+&amp;y(a)=y_0
+\end{aligned}\right.</span> 用线性多步法构造 <span class="tex-math">p=3,\ q=2</span> 的显式格式的求解公式。</p>
+</div>
 
 ## 六．（5 分）
 
-推导用 Doolittle 分解求解线性方程组 $Ax=b$ 的公式，其中 $A$ 是 $n$ 阶方阵，$A=LU$，$L$ 是单位下三角阵，$U$ 是上三角阵。
+<div class="exam-body" v-pre>
+<p>推导用 Doolittle 分解求解线性方程组 <span class="tex-math">Ax=b</span> 的公式，其中 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶方阵，<span class="tex-math">A=LU</span>，<span class="tex-math">L</span> 是单位下三角阵，<span class="tex-math">U</span> 是上三角阵。</p>
+</div>
 
 ## 七．（5 分）
 
-证明：求非线性方程 $f(x)=0$ 的根的牛顿迭代法是二阶方法。
+<div class="exam-body" v-pre>
+<p>证明：求非线性方程 <span class="tex-math">f(x)=0</span> 的根的牛顿迭代法是二阶方法。</p>
+</div>

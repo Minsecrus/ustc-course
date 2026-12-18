@@ -12,120 +12,68 @@ title: "2021 年秋季学期数学分析 A1 期末试卷参考解答"
 
 ### 一、（15分）
 
-积分在零附近被界定，且被积函数在无穷远处为 $O(x^{-5})$，故收敛。令 $I$ 为所求积分，作代换 $x=1/t$，得
-
-$$
-I=\int_0^\infty\frac{t^3}{(1+t^2)(1+t^3)}\,\mathrm dt.
-$$
-
-与原式相加，得
-
-$$
-2I=\int_0^\infty\frac{1+t^3}{(1+t^2)(1+t^3)}\,\mathrm dt
-=\int_0^\infty\frac{\mathrm dt}{1+t^2}=\frac{\pi}{2}.
-$$
-
-故 $I=\pi/4$。
+<div class="exam-body" v-pre>
+<p>积分在零附近被界定，且被积函数在无穷远处为 <span class="tex-math">O(x^{-5})</span>，故收敛。令 <span class="tex-math">I</span> 为所求积分，作代换 <span class="tex-math">x=1/t</span>，得 <span class="tex-math tex-display">I=\int_0^\infty\frac{t^3}{(1+t^2)(1+t^3)}\,\mathrm dt.</span> 与原式相加，得 <span class="tex-math tex-display">2I=\int_0^\infty\frac{1+t^3}{(1+t^2)(1+t^3)}\,\mathrm dt
+=\int_0^\infty\frac{\mathrm dt}{1+t^2}=\frac{\pi}{2}.</span> 故 <span class="tex-math">I=\pi/4</span>。</p>
+</div>
 
 ### 二、（15分）
 
-对数要求 $x,y>0$，围成区域由左端式不超过 $1$ 给出。
-
-对 $e^{-1}\le x\le1$，纵向范围是 $1/(ex)\le y\le ex$。对 $1\le x\le e$，纵向范围是 $x/e\le y\le e/x$。故面积为
-
-$$
-\begin{aligned}
-&\int_{1/e}^{1}\left(ex-\frac1{ex}\right)\,dx+
+<div class="exam-body" v-pre>
+<p>对数要求 <span class="tex-math">x,y&gt;0</span>，围成区域由左端式不超过 <span class="tex-math">1</span> 给出。</p>
+<p>对 <span class="tex-math">e^{-1}\le x\le1</span>，纵向范围是 <span class="tex-math">1/(ex)\le y\le ex</span>。对 <span class="tex-math">1\le x\le e</span>，纵向范围是 <span class="tex-math">x/e\le y\le e/x</span>。故面积为 <span class="tex-math tex-display">\begin{aligned}
+&amp;\int_{1/e}^{1}\left(ex-\frac1{ex}\right)\,dx+
 \int_1^e\left(\frac ex-\frac xe\right)\,dx\\
-&\qquad=\left(\frac e2-\frac{3}{2e}\right)+\left(\frac e2+\frac1{2e}\right)
+&amp;\qquad=\left(\frac e2-\frac{3}{2e}\right)+\left(\frac e2+\frac1{2e}\right)
 =e-e^{-1}.
-\end{aligned}
-$$
+\end{aligned}</span></p>
+</div>
 
 ### 三、（15分）
 
-设 $h=f-g$。令 $x=0$ 得 $h^{(k)}(0)=0$，$k=0,1,\ldots$。固定 $x\in(-1,1)\setminus\{0\}$，对任意整数 $n\ge1$，Taylor 公式给出介于 $0,x$ 之间的 $\xi_n$，使
-
-$$
-h(x)=\frac{h^{(n)}(\xi_n)}{n!}x^n,\qquad
-|h(x)|\le|\xi_n||x|^n\le|x|^{n+1}.
-$$
-
-令 $n\to\infty$ 得 $h(x)=0$；零点处也成立。因此 $f\equiv g$。
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">h=f-g</span>。令 <span class="tex-math">x=0</span> 得 <span class="tex-math">h^{(k)}(0)=0</span>，<span class="tex-math">k=0,1,\ldots</span>。固定 <span class="tex-math">x\in(-1,1)\setminus\{0\}</span>，对任意整数 <span class="tex-math">n\ge1</span>，Taylor 公式给出介于 <span class="tex-math">0,x</span> 之间的 <span class="tex-math">\xi_n</span>，使 <span class="tex-math tex-display">h(x)=\frac{h^{(n)}(\xi_n)}{n!}x^n,\qquad
+|h(x)|\le|\xi_n||x|^n\le|x|^{n+1}.</span> 令 <span class="tex-math">n\to\infty</span> 得 <span class="tex-math">h(x)=0</span>；零点处也成立。因此 <span class="tex-math">f\equiv g</span>。</p>
+</div>
 
 ### 四、（15分）
 
-置 $s=a-1-\ln b$，则
-
-$$
-e^{a-1}+b\ln b-ab=b(e^s-1-s)\ge0.
-$$
-
-最后一步由指数函数的凸性，或由 $e^s-1-s$ 在 $s=0$ 取得最小值 $0$ 得到。故题设不等式成立。
-
-等号条件：由指数函数的严格凸性，$e^s-1-s=0$ 当且仅当 $s=0$。又 $b>0$，所以原不等式取等号当且仅当 $a=1+\ln b$，即 $(a,b)=(1+\ln b,b)$ 且 $b\ge1$。
+<div class="exam-body" v-pre>
+<p>置 <span class="tex-math">s=a-1-\ln b</span>，则 <span class="tex-math tex-display">e^{a-1}+b\ln b-ab=b(e^s-1-s)\ge0.</span> 最后一步由指数函数的凸性，或由 <span class="tex-math">e^s-1-s</span> 在 <span class="tex-math">s=0</span> 取得最小值 <span class="tex-math">0</span> 得到。故题设不等式成立。</p>
+<p>等号条件：由指数函数的严格凸性，<span class="tex-math">e^s-1-s=0</span> 当且仅当 <span class="tex-math">s=0</span>。又 <span class="tex-math">b&gt;0</span>，所以原不等式取等号当且仅当 <span class="tex-math">a=1+\ln b</span>，即 <span class="tex-math">(a,b)=(1+\ln b,b)</span> 且 <span class="tex-math">b\ge1</span>。</p>
+</div>
 
 ### 五、（10分）
 
-定义 $F(0)=0$，在 $0<x\le1$ 时令 $F(x)=x^2\sin(1/x)$。取 $f(0)=0$，在 $0<x\le1$ 时令 $f(x)=2x\sin(1/x)-\cos(1/x)$。
-
-(i) 此 $f$ 有界，并在 $(0,1]$ 连续；对任意 $\delta>0$，它在 $[\delta,1]$ 可积，而 $[0,\delta]$ 上振幅乘区间长不超过 $2\delta\sup|f|$。由黎曼可积判据，$f\in R[0,1]$。
-
-(ii) 沿 $x_n=(2\pi n)^{-1}$，有 $f(x_n)=-1$；沿 $y_n=((2n+1)\pi)^{-1}$，有 $f(y_n)=1$。两列都趋于 $0^+$，所以 $f$ 在 $0$ 处不连续，即 $f\notin C[0,1]$。
-
-(iii) 在正点直接求导得 $F'=f$，其中 $x=1$ 取左导数。在 $0$ 处有
-
-$$
-F'_+(0)=\lim_{x\downarrow0}\frac{x^2\sin(1/x)}x=0=f(0).
-$$
-
-故该 $F$ 是同一 $f$ 在 $[0,1]$ 上的原函数，三项同时满足。
+<div class="exam-body" v-pre>
+<p>定义 <span class="tex-math">F(0)=0</span>，在 <span class="tex-math">0&lt;x\le1</span> 时令 <span class="tex-math">F(x)=x^2\sin(1/x)</span>。取 <span class="tex-math">f(0)=0</span>，在 <span class="tex-math">0&lt;x\le1</span> 时令 <span class="tex-math">f(x)=2x\sin(1/x)-\cos(1/x)</span>。</p>
+<p>(i) 此 <span class="tex-math">f</span> 有界，并在 <span class="tex-math">(0,1]</span> 连续；对任意 <span class="tex-math">\delta&gt;0</span>，它在 <span class="tex-math">[\delta,1]</span> 可积，而 <span class="tex-math">[0,\delta]</span> 上振幅乘区间长不超过 <span class="tex-math">2\delta\sup|f|</span>。由黎曼可积判据，<span class="tex-math">f\in R[0,1]</span>。</p>
+<p>(ii) 沿 <span class="tex-math">x_n=(2\pi n)^{-1}</span>，有 <span class="tex-math">f(x_n)=-1</span>；沿 <span class="tex-math">y_n=((2n+1)\pi)^{-1}</span>，有 <span class="tex-math">f(y_n)=1</span>。两列都趋于 <span class="tex-math">0^+</span>，所以 <span class="tex-math">f</span> 在 <span class="tex-math">0</span> 处不连续，即 <span class="tex-math">f\notin C[0,1]</span>。</p>
+<p>(iii) 在正点直接求导得 <span class="tex-math">F'=f</span>，其中 <span class="tex-math">x=1</span> 取左导数。在 <span class="tex-math">0</span> 处有 <span class="tex-math tex-display">F'_+(0)=\lim_{x\downarrow0}\frac{x^2\sin(1/x)}x=0=f(0).</span> 故该 <span class="tex-math">F</span> 是同一 <span class="tex-math">f</span> 在 <span class="tex-math">[0,1]</span> 上的原函数，三项同时满足。</p>
+</div>
 
 ### 六、（10分）
 
-按经典解释，$f$ 在开区间可导且 $(f')^2$ 黎曼可积（或更一般地，$f$ 绝对连续且 $f'\in L^2$），答案为 $4/\pi^2$。经典解释下导数有界，中值定理保证 $f$ 为 Lipschitz 函数，因而也属后一类。将 $f$ 关于 $1$ 偶反射到 $[0,2]$ 得绝对连续函数 $g$，且 $g(0)=g(2)=0$。由两端零值的 Wirtinger 不等式，
-
-$$
-2\int_0^1 f^2=\int_0^2g^2\le (2/\pi)^2\int_0^2(g')^2=(2/\pi)^2\,2\int_0^1(f')^2 .
-$$
-
-取 $f(x)=\tfrac{2\sqrt2}{\pi}\sin(\pi x/2)$ 时导数平方积分等于 $1$ 且取等号。
-
-若只要求连续，并按几乎处处导数的 Lebesgue 积分解释约束，而不要求绝对连续，答案为 $+\infty$：取任意正常数乘以 Cantor 函数，零点值为零、几乎处处导数为零，但平方积分可任意大。
+<div class="exam-body" v-pre>
+<p>按经典解释，<span class="tex-math">f</span> 在开区间可导且 <span class="tex-math">(f')^2</span> 黎曼可积（或更一般地，<span class="tex-math">f</span> 绝对连续且 <span class="tex-math">f'\in L^2</span>），答案为 <span class="tex-math">4/\pi^2</span>。经典解释下导数有界，中值定理保证 <span class="tex-math">f</span> 为 Lipschitz 函数，因而也属后一类。将 <span class="tex-math">f</span> 关于 <span class="tex-math">1</span> 偶反射到 <span class="tex-math">[0,2]</span> 得绝对连续函数 <span class="tex-math">g</span>，且 <span class="tex-math">g(0)=g(2)=0</span>。由两端零值的 Wirtinger 不等式， <span class="tex-math tex-display">2\int_0^1 f^2=\int_0^2g^2\le (2/\pi)^2\int_0^2(g')^2=(2/\pi)^2\,2\int_0^1(f')^2 .</span> 取 <span class="tex-math">f(x)=\tfrac{2\sqrt2}{\pi}\sin(\pi x/2)</span> 时导数平方积分等于 <span class="tex-math">1</span> 且取等号。</p>
+<p>若只要求连续，并按几乎处处导数的 Lebesgue 积分解释约束，而不要求绝对连续，答案为 <span class="tex-math">+\infty</span>：取任意正常数乘以 Cantor 函数，零点值为零、几乎处处导数为零，但平方积分可任意大。</p>
+</div>
 
 ### 七、（10分）
 
-对 $x\in[0,1]$，置
-
-$$
-G(x,t)=\begin{cases}t(1-x),&0\le t\le x,\\x(1-t),&x\le t\le1.\end{cases}
-$$
-
-由分部积分及 $f(0)=f(1)=0$，
-
-$$
-\begin{aligned}
+<div class="exam-body" v-pre>
+<p>对 <span class="tex-math">x\in[0,1]</span>，置 <span class="tex-math tex-display">G(x,t)=\begin{cases}t(1-x),&amp;0\le t\le x,\\x(1-t),&amp;x\le t\le1.\end{cases}</span> 由分部积分及 <span class="tex-math">f(0)=f(1)=0</span>， <span class="tex-math tex-display">\begin{aligned}
 -\int_0^1G(x,t)f''(t)\,\mathrm dt
-&=-(1-x)\bigl[xf'(x)-f(x)\bigr]
+&amp;=-(1-x)\bigl[xf'(x)-f(x)\bigr]
 -x\bigl[-(1-x)f'(x)-f(x)\bigr]\\
-&=f(x).
-\end{aligned}
-$$
-
-又 $0\le G(x,t)\le x(1-x)\le1/4$，所以
-
-$$
-|f(x)|\le\int_0^1G(x,t)|f''(t)|\,\mathrm dt
-\le\frac14\int_0^1|f''(t)|\,\mathrm dt.
-$$
+&amp;=f(x).
+\end{aligned}</span> 又 <span class="tex-math">0\le G(x,t)\le x(1-x)\le1/4</span>，所以 <span class="tex-math tex-display">|f(x)|\le\int_0^1G(x,t)|f''(t)|\,\mathrm dt
+\le\frac14\int_0^1|f''(t)|\,\mathrm dt.</span></p>
+</div>
 
 ### 八、（10分）
 
-令 $h(t)=f(t)/t$（$t>0$），并令 $h(0)=\lim_{t\downarrow0}f(t)/t$，则 $h$ 在 $[0,1]$ 连续有界。先在正下端点处作代换 $t=x^n$，再令下端点趋于 $0$，得到
-
-$$
-n\int_0^1g(x)f(x^n)\,\mathrm dx
-=\int_0^1g(t^{1/n})h(t)t^{1/n}\,\mathrm dt.
-$$
-
-对任意 $0<\delta<1$，$t^{1/n}\to1$ 在 $[\delta,1]$ 一致成立，故该区间的被积函数一致趋于 $g(1)h(t)$。在 $[0,\delta]$ 上，两个被积函数的积分差的绝对值不超过 $2\|g\|_\infty\|h\|_\infty\delta$。先令 $n\to\infty$，再令 $\delta\downarrow0$，即得极限 $g(1)\int_0^1 f(t)/t\,\mathrm dt$。
+<div class="exam-body" v-pre>
+<p>令 <span class="tex-math">h(t)=f(t)/t</span>（<span class="tex-math">t&gt;0</span>），并令 <span class="tex-math">h(0)=\lim_{t\downarrow0}f(t)/t</span>，则 <span class="tex-math">h</span> 在 <span class="tex-math">[0,1]</span> 连续有界。先在正下端点处作代换 <span class="tex-math">t=x^n</span>，再令下端点趋于 <span class="tex-math">0</span>，得到 <span class="tex-math tex-display">n\int_0^1g(x)f(x^n)\,\mathrm dx
+=\int_0^1g(t^{1/n})h(t)t^{1/n}\,\mathrm dt.</span> 对任意 <span class="tex-math">0&lt;\delta&lt;1</span>，<span class="tex-math">t^{1/n}\to1</span> 在 <span class="tex-math">[\delta,1]</span> 一致成立，故该区间的被积函数一致趋于 <span class="tex-math">g(1)h(t)</span>。在 <span class="tex-math">[0,\delta]</span> 上，两个被积函数的积分差的绝对值不超过 <span class="tex-math">2\|g\|_\infty\|h\|_\infty\delta</span>。先令 <span class="tex-math">n\to\infty</span>，再令 <span class="tex-math">\delta\downarrow0</span>，即得极限 <span class="tex-math">g(1)\int_0^1 f(t)/t\,\mathrm dt</span>。</p>
+</div>

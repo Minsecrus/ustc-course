@@ -12,52 +12,68 @@ title: "第 7 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 ## 一、填空题（共 5 小题，每小题 6 分，共 30 分）
 
-- (1) 微分方程 $y''-(y')^3=0$ 的通解是 ______ .
-
-- (2) 设 $D: 1\le x^2+y^2\le 4$，则 $I=\displaystyle\iint_D\bigl(x+y^2\bigr)e^{-(x^2+y^2-4)}\,\mathrm{d} x\,\mathrm{d} y$ 的值是 ______ .
-
-- (3) 设 $f(t)$ 二阶连续可导，且 $f(t)\ne 0$，若 $\begin{cases}x=\displaystyle\int_0^t f(s)\,\mathrm{d} s,\\ y=f(t),\end{cases}$ 则 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\underline{ }$.
-
-- (4) 设 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $n$ 阶方阵 $A$ 的特征值，$f(x)$ 为多项式，则矩阵 $f(A)$ 的行列式的值为 ______ .
-
-- (5) 极限 $\displaystyle\lim_{n\to\infty}\bigl[n\sin(\pi n!\,e)\bigr]$ 的值为 ______
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>微分方程 <span class="tex-math">y''-(y')^3=0</span> 的通解是<span class="blank"></span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">D: 1\le x^2+y^2\le 4</span>，则 <span class="tex-math">I=\displaystyle\iint_D\bigl(x+y^2\bigr)e^{-(x^2+y^2-4)}\,\mathrm{d}x\,\mathrm{d}y</span> 的值是<span class="blank"></span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>设 <span class="tex-math">f(t)</span> 二阶连续可导，且 <span class="tex-math">f(t)\ne 0</span>，若 <span class="tex-math">\begin{cases}x=\displaystyle\int_0^t f(s)\,\mathrm{d}s,\\ y=f(t),\end{cases}</span> 则 <span class="tex-math">\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\underline{\hspace{2cm}}</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>设 <span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_n</span> 是 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的特征值，<span class="tex-math">f(x)</span> 为多项式，则矩阵 <span class="tex-math">f(A)</span> 的行列式的值为<span class="blank"></span>.</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>极限 <span class="tex-math">\displaystyle\lim_{n\to\infty}\bigl[n\sin(\pi n!\,e)\bigr]</span> 的值为<span class="blank"></span></p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题满分 14 分）
 
-设 $f(u,v)$ 在全平面上有连续的偏导数，证明：曲面 $f\left(\dfrac{x-a}{z-c},\dfrac{y-b}{z-c}\right)=0$ 的所有切平面都交于点 $(a,b,c)$.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">f(u,v)</span> 在全平面上有连续的偏导数，证明：曲面 <span class="tex-math">f\left(\dfrac{x-a}{z-c},\dfrac{y-b}{z-c}\right)=0</span> 的所有切平面都交于点 <span class="tex-math">(a,b,c)</span>.</p>
+</div>
 
 ## 三、（本题满分 14 分）
 
-设 $f(x)$ 在 $[a,b]$ 上连续，证明：
-
-$$
-2\int_a^b f(x)\left(\int_x^b f(t)\,\mathrm{d} t\right)\,\mathrm{d} x=\left(\int_a^b f(x)\,\mathrm{d} x\right)^2.
-$$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上连续，证明： <span class="tex-math tex-display">2\int_a^b f(x)\left(\int_x^b f(t)\,\mathrm{d}t\right)\,\mathrm{d}x=\left(\int_a^b f(x)\,\mathrm{d}x\right)^2.</span></p>
+</div>
 
 ## 四、（本题满分 14 分）
 
-设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times p$ 矩阵，$C$ 是 $p\times q$ 矩阵.
-
-证明：$R(AB)+R(BC)-R(B)\le R(ABC)$，其中 $R(X)$ 表示矩阵 $X$ 的秩.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">m\times n</span> 矩阵，<span class="tex-math">B</span> 是 <span class="tex-math">n\times p</span> 矩阵，<span class="tex-math">C</span> 是 <span class="tex-math">p\times q</span> 矩阵.</p>
+<p>证明：<span class="tex-math">R(AB)+R(BC)-R(B)\le R(ABC)</span>，其中 <span class="tex-math">R(X)</span> 表示矩阵 <span class="tex-math">X</span> 的秩.</p>
+</div>
 
 ## 五、（本题满分 14 分）
 
-设 $I_n=\displaystyle\int_0^{\pi/4}\tan^n x\,\mathrm{d} x$，其中 $n$ 为正整数.
-
-- (1) 若 $n\ge 2$，计算 $I_n+I_{n-2}$；
-
-- (2) 设 $p$ 为实数，讨论级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^nI_n^p$ 的绝对收敛性和条件收敛性.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">I_n=\displaystyle\int_0^{\pi/4}\tan^n x\,\mathrm{d}x</span>，其中 <span class="tex-math">n</span> 为正整数.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>若 <span class="tex-math">n\ge 2</span>，计算 <span class="tex-math">I_n+I_{n-2}</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">p</span> 为实数，讨论级数 <span class="tex-math">\displaystyle\sum_{n=1}^{\infty}(-1)^nI_n^p</span> 的绝对收敛性和条件收敛性.</p>
+</dd>
+</dl>
+</div>
 
 ## 六、（本题 14 分）
 
-设 $P(x,y,z)$ 和 $R(x,y,z)$ 在空间上有连续偏导数，设上半球面
-
-$$
-S: z=z_0+\sqrt{r^2-(x-x_0)^2-(y-y_0)^2},\quad\text{方向向上，}
-$$
-
-若对任何点 $(x_0,y_0,z_0)$ 和 $r>0$，第二型曲面积分 $\displaystyle\iint_S P\,\mathrm{d} y\,\mathrm{d} z+R\,\mathrm{d} x\,\mathrm{d} y=0$. 证明：
-
-$$
-\frac{\partial P}{\partial x}\equiv 0.
-$$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">P(x,y,z)</span> 和 <span class="tex-math">R(x,y,z)</span> 在空间上有连续偏导数，设上半球面 <span class="tex-math tex-display">S: z=z_0+\sqrt{r^2-(x-x_0)^2-(y-y_0)^2},\quad\text{方向向上，}</span> 若对任何点 <span class="tex-math">(x_0,y_0,z_0)</span> 和 <span class="tex-math">r&gt;0</span>，第二型曲面积分 <span class="tex-math">\displaystyle\iint_S P\,\mathrm{d}y\,\mathrm{d}z+R\,\mathrm{d}x\,\mathrm{d}y=0</span>. 证明： <span class="tex-math tex-display">\frac{\partial P}{\partial x}\equiv 0.</span></p>
+</div>

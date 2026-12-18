@@ -10,42 +10,81 @@ title: "2007 年秋季学期数学分析 B1 期中试卷"
 
 </div>
 
-1. **（10分）**叙述题。
-
-   - (1) 用 $\varepsilon-\delta$ 语言表述“函数 $f(x)$ 在区间 $I$ 上不一致连续”。
-
-   - (2) 叙述用来判断数列 $\{a_n\}$ 是否收敛的 Cauchy 收敛准则。
-
-2. **（20分，每小题5分）**求下列极限：
-
-   - (1) $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{(n^3+n-k)^{\frac13} }$；
-
-   - (2) $\displaystyle\lim_{x\to0}\frac{x^3\sin^2\frac1x}{1-\cos x}$；
-
-   - (3) $\displaystyle\lim_{x\to+\infty}\left(\frac{x+1}{x-1}\right)^x$；
-
-   - (4) $\displaystyle\lim_{x\to0}\frac{e^x-1-x-\frac12x^2}{x^2\ln(x+1)}$。
-
-3. **（20分）**计算下面的导数：
-
-   - (1) $(2^x\sin x+\ln(x^2+1))'$；
-
-   - (2) $(|x|(e^x-1))'$；
-
-   - (3) $\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'$；
-
-   - (4) $(x\sin x)^{(n)}$。
-
-4. **（20分）**求函数 $f(x)=\cos^2x\sin x+\cos x\sin^2x$ 在区间 $\left[0,\dfrac\pi2\right]$ 上的最大值。
-
-5. **（10分）**设函数 $f(x)$ 在区间 $[a,b]$ 上可导且满足 $f(a)=f(b)=0$ 及不等式 $f'(x)\ge2xf(x)$，$x\in[a,b]$。求证：$f(x)\equiv0$。
-
-6. **（10分）**设 $f(x)$ 在实轴 $\mathbb{R}$ 上有二阶导数，且满足方程
-
-   $$
-   2f(x)+f''(x)=-xf'(x).
-   $$
-
-   求证：$f(x)$ 和 $f'(x)$ 都在 $\mathbb{R}$ 上有界。
-
-7. **（10分）**证明：对任意自然数 $n$，方程 $x+x^n=1$ 恰有一个正根 $x_n$。进一步证明数列 $\{x_n\}$ 收敛，并求其极限。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><strong>（10分）</strong>叙述题。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>用 <span class="tex-math">\varepsilon-\delta</span> 语言表述“函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">I</span> 上不一致连续”。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>叙述用来判断数列 <span class="tex-math">\{a_n\}</span> 是否收敛的 Cauchy 收敛准则。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><strong>（20分，每小题5分）</strong>求下列极限：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{(n^3+n-k)^{\frac13}}</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{x^3\sin^2\frac1x}{1-\cos x}</span>；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to+\infty}\left(\frac{x+1}{x-1}\right)^x</span>；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{e^x-1-x-\frac12x^2}{x^2\ln(x+1)}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><strong>（20分）</strong>计算下面的导数：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">(2^x\sin x+\ln(x^2+1))'</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">(|x|(e^x-1))'</span>；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'</span>；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">(x\sin x)^{(n)}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><strong>（20分）</strong>求函数 <span class="tex-math">f(x)=\cos^2x\sin x+\cos x\sin^2x</span> 在区间 <span class="tex-math">\left[0,\dfrac\pi2\right]</span> 上的最大值。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><strong>（10分）</strong>设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">[a,b]</span> 上可导且满足 <span class="tex-math">f(a)=f(b)=0</span> 及不等式 <span class="tex-math">f'(x)\ge2xf(x)</span>，<span class="tex-math">x\in[a,b]</span>。求证：<span class="tex-math">f(x)\equiv0</span>。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p><strong>（10分）</strong>设 <span class="tex-math">f(x)</span> 在实轴 <span class="tex-math">\mathbb{R}</span> 上有二阶导数，且满足方程 <span class="tex-math tex-display">2f(x)+f''(x)=-xf'(x).</span> 求证：<span class="tex-math">f(x)</span> 和 <span class="tex-math">f'(x)</span> 都在 <span class="tex-math">\mathbb{R}</span> 上有界。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p><strong>（10分）</strong>证明：对任意自然数 <span class="tex-math">n</span>，方程 <span class="tex-math">x+x^n=1</span> 恰有一个正根 <span class="tex-math">x_n</span>。进一步证明数列 <span class="tex-math">\{x_n\}</span> 收敛，并求其极限。</p>
+</dd>
+</dl>
+</div>

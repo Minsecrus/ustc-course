@@ -10,29 +10,81 @@ title: "2023 年春季学期代数拓扑期中试卷"
 
 </div>
 
-1. (30 分) 填空：
-
-   - (a) 求同调群 $H_1(M_2, \mathbb{Z}) = \blank[4.2cm]$;
-   - (b) $G$ 为交换群，求同调群 $\tilde{H}_n(S^n, G) = \blank[4.2cm]$;
-   - (c) 求同调群 $H_3(RP^7 \vee S^3, \mathbb{Z}) = \blank[4.2cm]$;
-   - (d) 求同调群 $H_1(N_3, \mathbb{Z}) = \blank[4.2cm]$;
-   - (e) 求同调群 $H_k(RP^n, \mathbb{Z}_2) = \blank[4.2cm]$;
-   - (f) 求同调群 $H_k(CP^n, \mathbb{Z}) = \blank[4.2cm]$;
-   - (g) $M$ 为 $7$ 维流型，$x \in M$，$H_k(M, M \setminus \{x\}) = \blank[4.2cm]$;
-   - (h) 求 $S^n \times S^m$ 的欧拉示性数 [4.2cm];
-   - (i) 找两个拓扑空间，其同调群相同，但不同伦等价：[4.2cm];
-   - (j) 求 $H_{k-1}(RP^k \setminus \{x\})$ [4.2cm];
-
-2. (10 分) 证明：$f : RP^{2n} \to RP^{2n}$ 有不动点。
-
-3. (10 分) 设 $X = RP^3 \times S^1$，构造一个 $X$ 的 CW 复型结构并利用这个 CW 复型结构求 $X$ 的同调群。
-
-4. (10 分) 证明：$S^\infty$ 是可缩的。
-
-5. (10 分) 证明：$\tilde{H}_n(X) \cong \tilde{H}_{n+1}(SX)$。
-
-6. (10 分) $G$ 为交换群，若 $A$ 是 $X$ 的收缩 (retract)，证明：$H_n(X; G) \cong H_n(A; G) \oplus H_n(X, A; G)$。
-
-7. (10 分) 若 $F$ 是域，证明：$H^k(X, F) = \operatorname{Hom}_F(H_k(X, F), F)$。
-
-8. (10 分) 设 $f : S^2 \to S^2$，$\deg f = k$，$T_f = S^2 \times I / \sim$，这里 $(x, 0) \sim (f(x), 1)$，求 $H_n(T_f)$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>(30 分) 填空：</p>
+<dl class="exam-list">
+<dt><span>(a)</span></dt>
+<dd>
+<p>求同调群 <span class="tex-math">H_1(M_2, \mathbb{Z}) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(b)</span></dt>
+<dd>
+<p><span class="tex-math">G</span> 为交换群，求同调群 <span class="tex-math">\tilde{H}_n(S^n, G) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(c)</span></dt>
+<dd>
+<p>求同调群 <span class="tex-math">H_3(RP^7 \vee S^3, \mathbb{Z}) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(d)</span></dt>
+<dd>
+<p>求同调群 <span class="tex-math">H_1(N_3, \mathbb{Z}) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(e)</span></dt>
+<dd>
+<p>求同调群 <span class="tex-math">H_k(RP^n, \mathbb{Z}_2) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(f)</span></dt>
+<dd>
+<p>求同调群 <span class="tex-math">H_k(CP^n, \mathbb{Z}) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(g)</span></dt>
+<dd>
+<p><span class="tex-math">M</span> 为 <span class="tex-math">7</span> 维流型，<span class="tex-math">x \in M</span>，<span class="tex-math">H_k(M, M \setminus \{x\}) = \underline{\hspace{4.2cm}}</span>;</p>
+</dd>
+<dt><span>(h)</span></dt>
+<dd>
+<p>求 <span class="tex-math">S^n \times S^m</span> 的欧拉示性数 <span class="blank"></span>;</p>
+</dd>
+<dt><span>(i)</span></dt>
+<dd>
+<p>找两个拓扑空间，其同调群相同，但不同伦等价：<span class="blank"></span>;</p>
+</dd>
+<dt><span>(j)</span></dt>
+<dd>
+<p>求 <span class="tex-math">H_{k-1}(RP^k \setminus \{x\})</span> <span class="blank"></span>;</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>(10 分) 证明：<span class="tex-math">f : RP^{2n} \to RP^{2n}</span> 有不动点。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>(10 分) 设 <span class="tex-math">X = RP^3 \times S^1</span>，构造一个 <span class="tex-math">X</span> 的 CW 复型结构并利用这个 CW 复型结构求 <span class="tex-math">X</span> 的同调群。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>(10 分) 证明：<span class="tex-math">S^\infty</span> 是可缩的。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>(10 分) 证明：<span class="tex-math">\tilde{H}_n(X) \cong \tilde{H}_{n+1}(SX)</span>。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>(10 分) <span class="tex-math">G</span> 为交换群，若 <span class="tex-math">A</span> 是 <span class="tex-math">X</span> 的收缩 (retract)，证明：<span class="tex-math">H_n(X; G) \cong H_n(A; G) \oplus H_n(X, A; G)</span>。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>(10 分) 若 <span class="tex-math">F</span> 是域，证明：<span class="tex-math">H^k(X, F) = \operatorname{Hom}_F(H_k(X, F), F)</span>。</p>
+</dd>
+<dt><span>8.</span></dt>
+<dd>
+<p>(10 分) 设 <span class="tex-math">f : S^2 \to S^2</span>，<span class="tex-math">\deg f = k</span>，<span class="tex-math">T_f = S^2 \times I / \sim</span>，这里 <span class="tex-math">(x, 0) \sim (f(x), 1)</span>，求 <span class="tex-math">H_n(T_f)</span>。</p>
+</dd>
+</dl>
+</div>

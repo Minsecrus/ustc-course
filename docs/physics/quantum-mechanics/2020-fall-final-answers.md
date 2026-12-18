@@ -12,514 +12,147 @@ title: "2020 年秋季学期量子力学（A）期末试卷（杨焕雄班）参
 
 ## 一、必做题（共 3 题，总分 52）
 
-1. 在球坐标系中，轨道角动量第三分量算符表达为 $\hat L_3=-i\hbar\partial_\phi$，其本征值和属于本征值的归一化本征函数分别为 $m\hbar$ 与
-
-   $$
-   \Phi_m(\phi)=\frac{1}{\sqrt{2\pi} }\exp(im\phi),\qquad m=0,\ \pm1,\ \pm2,\ \cdots
-   $$
-
-   题设的波函数可表为：
-
-   $$
-   \psi(\vec r)=\frac{1}{\sqrt2}F(r)\left[\sin\theta\,\Phi_1(\phi)+\cos\theta\,\Phi_0(\phi)\right]
-   $$
-
-   所以，
-
-   1 在 $\psi(\vec r)$ 态下 $L_3$ 有两个可能的测量值，$\hbar$ 和 $0$。$\hbar$ 出现的概率是：
-
-   $$
-   P_1=\int_0^\infty dr\,r^2\int_0^\pi\sin\theta d\theta\left[\frac{1}{\sqrt2}F(r)\sin\theta\right]^2=\frac12\int_0^\pi\sin^3\theta d\theta=\frac23\approx0.67
-   $$
-
-   而 $0$ 出现的概率为：
-
-   $$
-   P_0=\int_0^\infty dr\,r^2\int_0^\pi\sin\theta d\theta\left[\frac{1}{\sqrt2}F(r)\cos\theta\right]^2=\frac12\int_0^\pi\cos^2\theta\sin\theta d\theta=\frac13\approx0.33
-   $$
-
-   2 $\psi(\vec r)$ 态下 $L_3$ 的系综平均值为：
-
-   $$
-   \langle L_3\rangle=P_1\hbar+P_0 0=\frac23\hbar
-   $$
-
-   此结果也可以通过标准步骤得到：
-
-   $$
-   \begin{aligned}
-   \langle L_3\rangle&=\int d^3x\,\psi(\vec r)\left[-i\hbar\frac{\partial\psi(\vec r)}{\partial\phi}\right]\\
-   &=\frac{\hbar}{4\pi}\int_0^{2\pi}d\phi\int_0^\pi d\theta\ \sin^2\theta\left[\sin\theta+\cos\theta\exp(i\phi)\right]\\
-   &=\frac{\hbar}{2}\int_0^\pi\sin^3\theta\,d\theta=\frac23\hbar
-   \end{aligned}
-   $$
-
-2. 1 按照量子力学基本对易关系 $[x_i,\ p_j]=i\hbar\delta_{ij}$，我们有：
-
-   $$
-   \begin{aligned}
-   [L_3,\ (p_x+qBy/2)^2]&=(p_x+qBy/2)\,[xp_y,\ p_x+qBy/2]\\
-   &\qquad+[xp_y,\ p_x+qBy/2]\,(p_x+qBy/2)\\
-   &=i\hbar\left[\begin{aligned}&(p_x+qBy/2)\,(p_y-qBx/2)\\&\qquad+(p_y-qBx/2)\,(p_x+qBy/2)\end{aligned}\right]\\
-   [L_3,\ (p_y-qBx/2)^2]&=-(p_y-qBx/2)\,[yp_x,\ p_y-qBx/2]\\
-   &\qquad-[yp_x,\ p_y-qBx/2]\,(p_y-qBx/2)\\
-   &=-i\hbar\left[\begin{aligned}&(p_y-qBx/2)\,(p_x+qBy/2)\\&\qquad+(p_x+qBy/2)\,(p_y-qBx/2)\end{aligned}\right]
-   \end{aligned}
-   $$
-
-   把以上二式相加并注意到
-
-   $$
-   H=\frac{1}{2m}\left[(p_x+qBy/2)^2+(p_y-qBx/2)^2\right]
-   $$
-
-   即得：
-
-   $$
-   [L_3,\ H]=0\tag{1}
-   $$
-
-   2 此问题解法不唯一，命题者张扬老师提供了两种解法（见后面的英文页面）。这里列出第三种。引入复坐标 $z=x+iy$ 和 $\bar z=x-iy$，我们有：
-
-   $$
-   \frac{\partial}{\partial x}=\frac{\partial}{\partial z}+\frac{\partial}{\partial\bar z},\qquad\frac{\partial}{\partial y}=i\left(\frac{\partial}{\partial z}-\frac{\partial}{\partial\bar z}\right)
-   $$
-
-   注意到 $z$ 和 $\bar z$ 是彼此独立的复坐标，如下对易关系成立：
-
-   $$
-   \left[\frac{\partial}{\partial z},\ z\right]=\left[\frac{\partial}{\partial\bar z},\ \bar z\right]=1,\qquad\left[\frac{\partial}{\partial z},\ \bar z\right]=\left[\frac{\partial}{\partial\bar z},\ z\right]=0\tag{2}
-   $$
-
-   如此，哈密顿算符在位置表象中可表为：
-
-   $$
-   \begin{aligned}
-   H&=\frac{1}{2m}\left(-i\hbar\frac{\partial}{\partial x}+\frac{qB}{2}y\right)^2+\frac{1}{2m}\left(-i\hbar\frac{\partial}{\partial y}-\frac{qB}{2}x\right)^2\\
-   &=-\frac{\hbar^2}{2m}\left[\left(\frac{\partial}{\partial z}-\frac{qB}{4\hbar}\bar z\right)+\left(\frac{\partial}{\partial\bar z}+\frac{qB}{4\hbar}z\right)\right]^2\\
-   &\qquad+\frac{\hbar^2}{2m}\left[\left(\frac{\partial}{\partial z}-\frac{qB}{4\hbar}\bar z\right)-\left(\frac{\partial}{\partial\bar z}+\frac{qB}{4\hbar}z\right)\right]^2
-   \end{aligned}
-   $$
-
-   引入辅助算符
-
-   $$
-   a^\dagger=\sqrt2\left(\sqrt{\frac{\hbar}{qB} }\frac{\partial}{\partial z}-\frac14\sqrt{\frac{qB}{\hbar} }\,\bar z\right)\tag{3}
-   $$
-
-   我们看到：
-
-   $$
-   a=\sqrt2\left(-\sqrt{\frac{\hbar}{qB} }\frac{\partial}{\partial\bar z}-\frac14\sqrt{\frac{qB}{\hbar} }\,z\right),\qquad[a,\ a^\dagger]=1\tag{4}
-   $$
-
-   哈密顿算符可重新表为：
-
-   $$
-   \begin{aligned}
-   H&=-\frac{\hbar^2}{2m}\left[\sqrt{\frac{qB}{2\hbar} }(a^\dagger-a)\right]^2+\frac{\hbar^2}{2m}\left[\sqrt{\frac{qB}{2\hbar} }(a^\dagger+a)\right]^2\\
-   &=\frac{\hbar qB}{2m}(a^\dagger a+aa^\dagger)\\
-   &=\frac{\hbar qB}{m}\left(a^\dagger a+\frac12\right)
-   \end{aligned}\tag{5}
-   $$
-
-   这是一个标准的简谐振子的哈密顿算符。题目中所说的量子态 $|\psi\rangle$ 实际上是 $H$ 的最低本征态 $\psi_0$：$a\psi_0(z,\ \bar z)=0$. 换言之，
-
-   $$
-   \frac{\partial\psi_0(z,\ \bar z)}{\partial\bar z}+\frac{qB}{4\hbar}z\,\psi_0(z,\ \bar z)=0\tag{6}
-   $$
-
-   显然，(6) 式在复平面上各处收敛的解有无穷多：
-
-   $$
-   {\psi_0}^{(m)}(z,\ \bar z)=c_mz^m\exp\left(-\frac{qB}{4\hbar}z\bar z\right);\qquad m=0,\ 1,\ 2,\ \cdots\tag{7}
-   $$
-
-   或等价地表为：
-
-   $$
-   {\psi_0}^{(m)}(x,\ y)=c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right];\qquad m=0,\ 1,\ 2,\ \cdots\tag{8}
-   $$
-
-   我们猜测 ${\psi_0}^{(m)}(x,\ y)$ 实际上是 $H$ 与 $L_3$ 的一个共同本征态。事实上，
-
-   $$
-   \begin{aligned}
-   L_3{\psi_0}^{(m)}&=-i\hbar\left(x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x}\right)c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\\
-   &=m\hbar\,c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\\
-   &=m\hbar{\psi_0}^{(m)}
-   \end{aligned}
-   $$
-
-   所以，题目中指定的量子态 $|\psi\rangle$ 在位置表象中的波函数是：
-
-   $$
-   \psi(x,\ y)={\psi_0}^{(1)}(x,\ y)\propto(x+iy)\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\tag{9}
-   $$
-
-   **另解（命题者张扬老师提供的解答，原文为英文，附于原卷末）**
-
-   **Solution**
-
-   1. By an explicit computation,
-
-      $$
-      \begin{aligned}
-      H&=\frac{1}{2m}(p_x^2+p_y^2)+\frac{1}{8m}q^2B^2(x^2+y^2)+\frac{qB}{2m}(yp_x-xp_y)\\
-      &=\frac{1}{2m}(p_x^2+p_y^2)+\frac{1}{8m}q^2B^2(x^2+y^2)-\frac{qB}{2m}L_3
-      \end{aligned}\tag{1}
-      $$
-
-      It is clear that $p_x^2+p_y^2$, $x^2+y^2$ are rotationally invariant under the $z$-axis rotation. Therefore,
-
-      $$
-      [H,L_3]=0\tag{2}
-      $$
-
-   2.
-
-      - (Method 1) In polar coordinates,
-
-        $$
-        H=-\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial r^2}+\frac1r\frac{\partial}{\partial r}+\frac{1}{r^2}\frac{\partial^2}{\partial\phi^2}\right)+\frac{q^2B^2}{8m}r^2-\frac{qB}{2m}\Bigl(-i\hbar\frac{\partial}{\partial\phi}\Bigr)\tag{3}
-        $$
-
-        Let $\psi(x,y)=f(r)g(\phi)$. From $L_3|\psi\rangle=\hbar|\psi\rangle$, $g(\phi)=e^{i\phi}$. The equation $H|\psi\rangle=\frac{qB\hbar}{2m}|\psi\rangle$ reads,
-
-        $$
-        -\frac{\hbar^2}{2m}\left(\frac{\partial^2f}{\partial r^2}+\frac1r\frac{\partial f}{\partial r}-\frac{1}{r^2}f\right)+\frac{q^2B^2}{8m}r^2f-\frac{qB\hbar}{m}f=0\,.\tag{4}
-        $$
-
-        From the characteristic length of Landau levels, we make an Ansatz
-
-        $$
-        f(r)=F(r)e^{-\frac{qBr^2}{4\hbar} },\tag{5}
-        $$
-
-        and get the differential equation for $F$,
-
-        $$
-        \hbar r^2F''(r)+(\hbar-Bqr^2)\Bigl(rF'(r)-F(r)\Bigr)=0\tag{6}
-        $$
-
-        Then from the series analysis, we can get one solution,
-
-        $$
-        F(r)\propto r\tag{7}
-        $$
-
-        The unnormalized wave function is then,
-
-        $$
-        \psi(x,y)\propto re^{-\frac{qBr^2}{4\hbar} }e^{i\phi}\tag{8}
-        $$
-
-      - (Method 2) It is known that the ground state of Landau level with zero $L_3$ eigenvalue is,
-
-        $$
-        \psi_{0,0}(x,y)\propto e^{-\frac{qBr^2}{4\hbar} }\tag{9}
-        $$
-
-        The $L_3$ raising operator is
-
-        $$
-        Q_+=\frac{1}{2\sqrt2l_B}\left(x-i\frac{2}{m\omega}p_x+iy+\frac{2}{m\omega}p_y\right)
-        $$
-
-        with the characteristic length $l_B=\sqrt{\hbar/(qB)}$ and the classical frequency $\omega=qB/m$. Act $Q_+$ on $\psi_{0,0}$ and we get,
-
-        $$
-        \psi(x,y)\propto(x+iy)e^{-\frac{qBr^2}{4\hbar} }\tag{10}
-        $$
-
-3. （以下解答中的 123 依次对应题中小问 345。）
-
-   1 波函数的时间演化算符是 $U=\exp(-iHt/\hbar)$，
-
-   $$
-   \begin{aligned}
-   \psi(x,\ t)&=U\psi(x,0)\\
-   &=\exp\left(-\frac{it}{\hbar}H\right)\left[\cos\alpha\ \psi_0(x)+i\sin\alpha\ \psi_1(x)\right]\\
-   &=\cos\alpha\ \psi_0(x)\exp\left(-\frac{it}{\hbar}E_0\right)+i\sin\alpha\ \psi_1(x)\exp\left(-\frac{it}{\hbar}E_1\right)
-   \end{aligned}\tag{10}
-   $$
-
-   因为：
-
-   $$
-   \begin{gathered}
-   E_0=\frac12\hbar\omega,\qquad E_1=\frac32\hbar\omega,\qquad\psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\exp\left(-\frac{m\omega}{2\hbar}x^2\right),\\
-   \psi_1(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\sqrt{\frac{2m\omega}{\hbar} }\ x\ \exp\left(-\frac{m\omega}{2\hbar}x^2\right).
-   \end{gathered}
-   $$
-
-   把这些资料代入到 (10) 式，知：
-
-   $$
-   \begin{gathered}
-   \psi(x,\ t)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\exp\left(-\frac{m\omega}{2\hbar}x^2\right)\exp(-i\omega t/2)\\
-   \times\left[\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar} }\ x\ \exp(-i\omega t)\right]\qquad\text{(11)}
-   \end{gathered}
-   $$
-
-   2 振子位置坐标在 $\psi(x,\ t)$ 态下的平均值为：
-
-   $$
-   \begin{aligned}
-   \langle x(t)\rangle&=\int_{-\infty}^\infty dx\ \psi^*(x,\ t)x\psi(x,t)\\
-   &=\sqrt{\frac{m\omega}{\pi\hbar} }\int_{-\infty}^\infty dx\ \exp\left(-\frac{m\omega}{\hbar}x^2\right)x\left[\cos\alpha-i\sin\alpha\sqrt{\frac{2m\omega}{\hbar} }\ x\ \exp(i\omega t)\right]\\
-   &\qquad\qquad\left[\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar} }\ x\ \exp(-i\omega t)\right]
-   \end{aligned}
-   $$
-
-   而动量的平均值为：
-
-   $$
-   \begin{aligned}
-   \langle p(t)\rangle&=-i\hbar\int_{-\infty}^\infty dx\ \psi^*(x,\ t)\psi'(x,t)\\
-   &=-i\hbar\sqrt{\frac{m\omega}{\pi\hbar} }\int_{-\infty}^\infty dx\ \exp\left(-\frac{m\omega}{\hbar}x^2\right)\left[\cos\alpha-i\sin\alpha\sqrt{\frac{2m\omega}{\hbar} }\ x\ \exp(i\omega t)\right]\\
-   &\qquad\left[-\frac{m\omega}{\hbar}x\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar} }\left(1-\frac{m\omega}{\hbar}x^2\right)\exp(-i\omega t)\right]
-   \end{aligned}
-   $$
-
-   完成上述积分red{（这个过程特别繁琐，建议阅卷时考生能写出上面二式的正确表达式就可以得本小题的满分）}，结果为：
-
-   $$
-   \langle x(t)\rangle=\sqrt{\frac{\hbar}{2m\omega} }\sin(2\alpha)\sin(\omega t),\quad\langle p(t)\rangle=\sqrt{\frac{m\hbar\omega}{2} }\sin(2\alpha)\cos(\omega t)\tag{12}
-   $$
-
-   从 (12) 式知，倘若 $\alpha=\pi/4$，则随着时间的演化，振子位置坐标和动量交替达到各自的最大值 $x_{max}=\sqrt{\dfrac{\hbar}{2m\omega} }$ 和 $p_{max}=\sqrt{\dfrac{m\hbar\omega}{2} }$.
-
-   3 简谐振子的位置坐标和动量无确定的测量值。但它们的系综平均值随时间做周期性的振荡。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>在球坐标系中，轨道角动量第三分量算符表达为 <span class="tex-math">\hat L_3=-i\hbar\partial_\phi</span>，其本征值和属于本征值的归一化本征函数分别为 <span class="tex-math">m\hbar</span> 与 <span class="tex-math tex-display">\Phi_m(\phi)=\frac{1}{\sqrt{2\pi}}\exp(im\phi),\qquad m=0,\ \pm1,\ \pm2,\ \cdots</span> 题设的波函数可表为： <span class="tex-math tex-display">\psi(\vec r)=\frac{1}{\sqrt2}F(r)\left[\sin\theta\,\Phi_1(\phi)+\cos\theta\,\Phi_0(\phi)\right]</span> 所以，</p>
+<p>① 在 <span class="tex-math">\psi(\vec r)</span> 态下 <span class="tex-math">L_3</span> 有两个可能的测量值，<span class="tex-math">\hbar</span> 和 <span class="tex-math">0</span>。<span class="tex-math">\hbar</span> 出现的概率是： <span class="tex-math tex-display">P_1=\int_0^\infty dr\,r^2\int_0^\pi\sin\theta d\theta\left[\frac{1}{\sqrt2}F(r)\sin\theta\right]^2=\frac12\int_0^\pi\sin^3\theta d\theta=\frac23\approx0.67</span> 而 <span class="tex-math">0</span> 出现的概率为： <span class="tex-math tex-display">P_0=\int_0^\infty dr\,r^2\int_0^\pi\sin\theta d\theta\left[\frac{1}{\sqrt2}F(r)\cos\theta\right]^2=\frac12\int_0^\pi\cos^2\theta\sin\theta d\theta=\frac13\approx0.33</span></p>
+<p>② <span class="tex-math">\psi(\vec r)</span> 态下 <span class="tex-math">L_3</span> 的系综平均值为： <span class="tex-math tex-display">\langle L_3\rangle=P_1\hbar+P_0 0=\frac23\hbar</span> 此结果也可以通过标准步骤得到： <span class="tex-math tex-display">\begin{align*}
+\langle L_3\rangle&amp;=\int d^3x\,\psi(\vec r)\left[-i\hbar\frac{\partial\psi(\vec r)}{\partial\phi}\right]\\
+&amp;=\frac{\hbar}{4\pi}\int_0^{2\pi}d\phi\int_0^\pi d\theta\ \sin^2\theta\left[\sin\theta+\cos\theta\exp(i\phi)\right]\\
+&amp;=\frac{\hbar}{2}\int_0^\pi\sin^3\theta\,d\theta=\frac23\hbar
+\end{align*}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>① 按照量子力学基本对易关系 <span class="tex-math">[x_i,\ p_j]=i\hbar\delta_{ij}</span>，我们有： <span class="tex-math tex-display">\begin{align*}
+[L_3,\ (p_x+qBy/2)^2]&amp;=(p_x+qBy/2)\,[xp_y,\ p_x+qBy/2]\\
+&amp;\qquad+[xp_y,\ p_x+qBy/2]\,(p_x+qBy/2)\\
+&amp;=i\hbar\left[\begin{aligned}&amp;(p_x+qBy/2)\,(p_y-qBx/2)\\&amp;\qquad+(p_y-qBx/2)\,(p_x+qBy/2)\end{aligned}\right]\\
+[L_3,\ (p_y-qBx/2)^2]&amp;=-(p_y-qBx/2)\,[yp_x,\ p_y-qBx/2]\\
+&amp;\qquad-[yp_x,\ p_y-qBx/2]\,(p_y-qBx/2)\\
+&amp;=-i\hbar\left[\begin{aligned}&amp;(p_y-qBx/2)\,(p_x+qBy/2)\\&amp;\qquad+(p_x+qBy/2)\,(p_y-qBx/2)\end{aligned}\right]
+\end{align*}</span> 把以上二式相加并注意到 <span class="tex-math tex-display">H=\frac{1}{2m}\left[(p_x+qBy/2)^2+(p_y-qBx/2)^2\right]</span> 即得： <span class="tex-math tex-display">[L_3,\ H]=0\tag{1}</span></p>
+<p>② 此问题解法不唯一，命题者张扬老师提供了两种解法（见后面的英文页面）。这里列出第三种。引入复坐标 <span class="tex-math">z=x+iy</span> 和 <span class="tex-math">\bar z=x-iy</span>，我们有： <span class="tex-math tex-display">\frac{\partial}{\partial x}=\frac{\partial}{\partial z}+\frac{\partial}{\partial\bar z},\qquad\frac{\partial}{\partial y}=i\left(\frac{\partial}{\partial z}-\frac{\partial}{\partial\bar z}\right)</span> 注意到 <span class="tex-math">z</span> 和 <span class="tex-math">\bar z</span> 是彼此独立的复坐标，如下对易关系成立： <span class="tex-math tex-display">\left[\frac{\partial}{\partial z},\ z\right]=\left[\frac{\partial}{\partial\bar z},\ \bar z\right]=1,\qquad\left[\frac{\partial}{\partial z},\ \bar z\right]=\left[\frac{\partial}{\partial\bar z},\ z\right]=0\tag{2}</span> 如此，哈密顿算符在位置表象中可表为： <span class="tex-math tex-display">\begin{align*}
+H&amp;=\frac{1}{2m}\left(-i\hbar\frac{\partial}{\partial x}+\frac{qB}{2}y\right)^2+\frac{1}{2m}\left(-i\hbar\frac{\partial}{\partial y}-\frac{qB}{2}x\right)^2\\
+&amp;=-\frac{\hbar^2}{2m}\left[\left(\frac{\partial}{\partial z}-\frac{qB}{4\hbar}\bar z\right)+\left(\frac{\partial}{\partial\bar z}+\frac{qB}{4\hbar}z\right)\right]^2\\
+&amp;\qquad+\frac{\hbar^2}{2m}\left[\left(\frac{\partial}{\partial z}-\frac{qB}{4\hbar}\bar z\right)-\left(\frac{\partial}{\partial\bar z}+\frac{qB}{4\hbar}z\right)\right]^2
+\end{align*}</span> 引入辅助算符 <span class="tex-math tex-display">a^\dagger=\sqrt2\left(\sqrt{\frac{\hbar}{qB}}\frac{\partial}{\partial z}-\frac14\sqrt{\frac{qB}{\hbar}}\,\bar z\right)\tag{3}</span> 我们看到： <span class="tex-math tex-display">a=\sqrt2\left(-\sqrt{\frac{\hbar}{qB}}\frac{\partial}{\partial\bar z}-\frac14\sqrt{\frac{qB}{\hbar}}\,z\right),\qquad[a,\ a^\dagger]=1\tag{4}</span> 哈密顿算符可重新表为： <span class="tex-math tex-display">\begin{aligned}
+H&amp;=-\frac{\hbar^2}{2m}\left[\sqrt{\frac{qB}{2\hbar}}(a^\dagger-a)\right]^2+\frac{\hbar^2}{2m}\left[\sqrt{\frac{qB}{2\hbar}}(a^\dagger+a)\right]^2\\
+&amp;=\frac{\hbar qB}{2m}(a^\dagger a+aa^\dagger)\\
+&amp;=\frac{\hbar qB}{m}\left(a^\dagger a+\frac12\right)
+\end{aligned}\tag{5}</span> 这是一个标准的简谐振子的哈密顿算符。题目中所说的量子态 <span class="tex-math">|\psi\rangle</span> 实际上是 <span class="tex-math">H</span> 的最低本征态 <span class="tex-math">\psi_0</span>：<span class="tex-math">a\psi_0(z,\ \bar z)=0</span>. 换言之， <span class="tex-math tex-display">\frac{\partial\psi_0(z,\ \bar z)}{\partial\bar z}+\frac{qB}{4\hbar}z\,\psi_0(z,\ \bar z)=0\tag{6}</span> 显然，(6) 式在复平面上各处收敛的解有无穷多： <span class="tex-math tex-display">{\psi_0}^{(m)}(z,\ \bar z)=c_mz^m\exp\left(-\frac{qB}{4\hbar}z\bar z\right);\qquad m=0,\ 1,\ 2,\ \cdots\tag{7}</span> 或等价地表为： <span class="tex-math tex-display">{\psi_0}^{(m)}(x,\ y)=c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right];\qquad m=0,\ 1,\ 2,\ \cdots\tag{8}</span> 我们猜测 <span class="tex-math">{\psi_0}^{(m)}(x,\ y)</span> 实际上是 <span class="tex-math">H</span> 与 <span class="tex-math">L_3</span> 的一个共同本征态。事实上， <span class="tex-math tex-display">\begin{align*}
+L_3{\psi_0}^{(m)}&amp;=-i\hbar\left(x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x}\right)c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\\
+&amp;=m\hbar\,c_m(x+iy)^m\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\\
+&amp;=m\hbar{\psi_0}^{(m)}
+\end{align*}</span> 所以，题目中指定的量子态 <span class="tex-math">|\psi\rangle</span> 在位置表象中的波函数是： <span class="tex-math tex-display">\psi(x,\ y)={\psi_0}^{(1)}(x,\ y)\propto(x+iy)\exp\left[-\frac{qB}{4\hbar}(x^2+y^2)\right]\tag{9}</span></p>
+<p><strong>另解（命题者张扬老师提供的解答，原文为英文，附于原卷末）</strong></p>
+<div class="center">
+<p><strong>Solution</strong></p>
+</div>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>By an explicit computation, <span class="tex-math tex-display">\begin{aligned}
+H&amp;=\frac{1}{2m}(p_x^2+p_y^2)+\frac{1}{8m}q^2B^2(x^2+y^2)+\frac{qB}{2m}(yp_x-xp_y)\\
+&amp;=\frac{1}{2m}(p_x^2+p_y^2)+\frac{1}{8m}q^2B^2(x^2+y^2)-\frac{qB}{2m}L_3
+\end{aligned}\tag{1}</span> It is clear that <span class="tex-math">p_x^2+p_y^2</span>, <span class="tex-math">x^2+y^2</span> are rotationally invariant under the <span class="tex-math">z</span>-axis rotation. Therefore, <span class="tex-math tex-display">[H,L_3]=0\tag{2}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>•</span></dt>
+<dd>
+<p>(Method 1) In polar coordinates, <span class="tex-math tex-display">H=-\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial r^2}+\frac1r\frac{\partial}{\partial r}+\frac{1}{r^2}\frac{\partial^2}{\partial\phi^2}\right)+\frac{q^2B^2}{8m}r^2-\frac{qB}{2m}\Bigl(-i\hbar\frac{\partial}{\partial\phi}\Bigr)\tag{3}</span> Let <span class="tex-math">\psi(x,y)=f(r)g(\phi)</span>. From <span class="tex-math">L_3|\psi\rangle=\hbar|\psi\rangle</span>, <span class="tex-math">g(\phi)=e^{i\phi}</span>. The equation <span class="tex-math">H|\psi\rangle=\frac{qB\hbar}{2m}|\psi\rangle</span> reads, <span class="tex-math tex-display">-\frac{\hbar^2}{2m}\left(\frac{\partial^2f}{\partial r^2}+\frac1r\frac{\partial f}{\partial r}-\frac{1}{r^2}f\right)+\frac{q^2B^2}{8m}r^2f-\frac{qB\hbar}{m}f=0\,.\tag{4}</span> From the characteristic length of Landau levels, we make an Ansatz <span class="tex-math tex-display">f(r)=F(r)e^{-\frac{qBr^2}{4\hbar}},\tag{5}</span> and get the differential equation for <span class="tex-math">F</span>, <span class="tex-math tex-display">\hbar r^2F''(r)+(\hbar-Bqr^2)\Bigl(rF'(r)-F(r)\Bigr)=0\tag{6}</span> Then from the series analysis, we can get one solution, <span class="tex-math tex-display">F(r)\propto r\tag{7}</span> The unnormalized wave function is then, <span class="tex-math tex-display">\psi(x,y)\propto re^{-\frac{qBr^2}{4\hbar}}e^{i\phi}\tag{8}</span></p>
+</dd>
+<dt><span>•</span></dt>
+<dd>
+<p>(Method 2) It is known that the ground state of Landau level with zero <span class="tex-math">L_3</span> eigenvalue is, <span class="tex-math tex-display">\psi_{0,0}(x,y)\propto e^{-\frac{qBr^2}{4\hbar}}\tag{9}</span> The <span class="tex-math">L_3</span> raising operator is <span class="tex-math tex-display">Q_+=\frac{1}{2\sqrt2l_B}\left(x-i\frac{2}{m\omega}p_x+iy+\frac{2}{m\omega}p_y\right)</span> with the characteristic length <span class="tex-math">l_B=\sqrt{\hbar/(qB)}</span> and the classical frequency <span class="tex-math">\omega=qB/m</span>. Act <span class="tex-math">Q_+</span> on <span class="tex-math">\psi_{0,0}</span> and we get, <span class="tex-math tex-display">\psi(x,y)\propto(x+iy)e^{-\frac{qBr^2}{4\hbar}}\tag{10}</span></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（以下解答中的 ①②③ 依次对应题中小问 ③④⑤。）</p>
+<p>① 波函数的时间演化算符是 <span class="tex-math">U=\exp(-iHt/\hbar)</span>， <span class="tex-math tex-display">\begin{aligned}
+\psi(x,\ t)&amp;=U\psi(x,0)\\
+&amp;=\exp\left(-\frac{it}{\hbar}H\right)\left[\cos\alpha\ \psi_0(x)+i\sin\alpha\ \psi_1(x)\right]\\
+&amp;=\cos\alpha\ \psi_0(x)\exp\left(-\frac{it}{\hbar}E_0\right)+i\sin\alpha\ \psi_1(x)\exp\left(-\frac{it}{\hbar}E_1\right)
+\end{aligned}\tag{10}</span> 因为： <span class="tex-math tex-display">\begin{gather*}
+E_0=\frac12\hbar\omega,\qquad E_1=\frac32\hbar\omega,\qquad\psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\exp\left(-\frac{m\omega}{2\hbar}x^2\right),\\
+\psi_1(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\sqrt{\frac{2m\omega}{\hbar}}\ x\ \exp\left(-\frac{m\omega}{2\hbar}x^2\right).
+\end{gather*}</span> 把这些资料代入到 (10) 式，知： <span class="tex-math tex-display">\begin{gathered}
+\psi(x,\ t)=\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\exp\left(-\frac{m\omega}{2\hbar}x^2\right)\exp(-i\omega t/2)\\
+\times\left[\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar}}\ x\ \exp(-i\omega t)\right]\tag{11}
+\end{gathered}</span></p>
+<p>② 振子位置坐标在 <span class="tex-math">\psi(x,\ t)</span> 态下的平均值为： <span class="tex-math tex-display">\begin{align*}
+\langle x(t)\rangle&amp;=\int_{-\infty}^\infty dx\ \psi^*(x,\ t)x\psi(x,t)\\
+&amp;=\sqrt{\frac{m\omega}{\pi\hbar}}\int_{-\infty}^\infty dx\ \exp\left(-\frac{m\omega}{\hbar}x^2\right)x\left[\cos\alpha-i\sin\alpha\sqrt{\frac{2m\omega}{\hbar}}\ x\ \exp(i\omega t)\right]\\
+&amp;\qquad\qquad\left[\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar}}\ x\ \exp(-i\omega t)\right]
+\end{align*}</span> 而动量的平均值为： <span class="tex-math tex-display">\begin{align*}
+\langle p(t)\rangle&amp;=-i\hbar\int_{-\infty}^\infty dx\ \psi^*(x,\ t)\psi'(x,t)\\
+&amp;=-i\hbar\sqrt{\frac{m\omega}{\pi\hbar}}\int_{-\infty}^\infty dx\ \exp\left(-\frac{m\omega}{\hbar}x^2\right)\left[\cos\alpha-i\sin\alpha\sqrt{\frac{2m\omega}{\hbar}}\ x\ \exp(i\omega t)\right]\\
+&amp;\qquad\left[-\frac{m\omega}{\hbar}x\cos\alpha+i\sin\alpha\sqrt{\frac{2m\omega}{\hbar}}\left(1-\frac{m\omega}{\hbar}x^2\right)\exp(-i\omega t)\right]
+\end{align*}</span> 完成上述积分<span style="color: red">（这个过程特别繁琐，建议阅卷时考生能写出上面二式的正确表达式就可以得本小题的满分）</span>，结果为： <span class="tex-math tex-display">\langle x(t)\rangle=\sqrt{\frac{\hbar}{2m\omega}}\sin(2\alpha)\sin(\omega t),\quad\langle p(t)\rangle=\sqrt{\frac{m\hbar\omega}{2}}\sin(2\alpha)\cos(\omega t)\tag{12}</span> 从 (12) 式知，倘若 <span class="tex-math">\alpha=\pi/4</span>，则随着时间的演化，振子位置坐标和动量交替达到各自的最大值 <span class="tex-math">x_{max}=\sqrt{\dfrac{\hbar}{2m\omega}}</span> 和 <span class="tex-math">p_{max}=\sqrt{\dfrac{m\hbar\omega}{2}}</span>.</p>
+<p>③ 简谐振子的位置坐标和动量无确定的测量值。但它们的系综平均值随时间做周期性的振荡。</p>
+</dd>
+</dl>
+</div>
 
 ## 二、选做题（请在如下 4 题中任选 3 题进行解答，每题 16 分，共 48 分）
 
-1. 鉴于势场的势能不含轨道、自旋耦合项，体系的哈密顿算符及其本征函数可分别表为：
-
-   $$
-   H=H_{\text{space} }\otimes\mathbb{I}_{\text{spin} }+\mathbb{I}_{\text{space} }\otimes H_{\text{spin} }
-   $$
-
-   和 $\psi(x_1,\ x_2,\ s_{1z},\ s_{2z})=\psi(x_1,\ x_2)\otimes\chi(s_{1z},\ s_{2z})$. 按题设，二粒子之间仅存在自旋角动量的耦合且在势阱内部，
-
-   $$
-   H_{\text{space} }=\frac{p_1^2}{2m}+\frac{p_2^2}{2m},\qquad H_{\text{spin} }=-\alpha\frac{4\pi^2}{ma^2}\vec s_1\cdot\vec s_2
-   $$
-
-   倘若引入体系的总自旋角动量算符，$\vec S=\vec s_1+\vec s_2$，我们可以把 $H_{\text{spin} }$ 等价地表为：
-
-   $$
-   H_{\text{spin} }=-\alpha\frac{2\pi^2}{ma^2}\left(\vec S^2-\vec s_1^{\,2}-\vec s_2^{\,2}\right)=-\alpha\frac{\pi^2}{ma^2}\left(2\vec S^2-3\hbar^2\right)
-   $$
-
-   显然，$[H_{\text{spin} },\ S_z]=0$. 按题设，$t=0$ 时刻体系处在 $S_z$ 属于本征值为 $\hbar$ 的本征态，即
-
-   $$
-   \chi(s_{1z},\ s_{2z})=\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
-   $$
-
-   它实际上也是 $H_{\text{spin} }$ 的本征态：
-
-   $$
-   H_{\text{spin} }\chi(s_{1z},\ s_{2z})=-\alpha\frac{\pi^2\hbar^2}{ma^2}\chi(s_{1z},\ s_{2z})
-   $$
-
-   请注意 $\chi(s_{1z},\ s_{2z})$ 关于二粒子自由度的交换是对称的。
-
-   计及全同性原理的限制，空间波函数 $\psi(x_1,x_2)$ 必须具有关于二粒子自由度交换的反对称性：
-
-   $$
-   \psi(x_1,x_2)=\frac{1}{\sqrt2}\left[\varphi_1(x_1)\varphi_2(x_2)-\varphi_2(x_1)\varphi_1(x_2)\right]
-   $$
-
-   式中的两个因子波函数均满足定解条件：
-
-   $$
-   -\frac{\hbar^2}{2m}\frac{d^2\varphi_i(x)}{dx^2}=E_i\varphi_i(x),\ 0<x<a;\quad\varphi_i(x)|_{x\le0}=\varphi_i(x)|_{x\ge a}=0.
-   $$
-
-   其解为：
-
-   $$
-   \begin{aligned}
-   &\varphi_i(x)=\varphi_{n_i}(x)=\sqrt{\frac2a}\sin\left(\frac{n_i\pi}{a}x\right);\quad n_i=1,\ 2,\ 3,\ \cdots;\quad0<x<a\\
-   &E_i=E_{n_i}=\frac{n_i^2\pi^2\hbar^2}{2ma^2}
-   \end{aligned}
-   $$
-
-   综合起来，$t=0$ 时刻体系完整的基态波函数是：
-
-   $$
-   \Psi_G(t=0)=\frac{\sqrt2}{a}\left[\sin\left(\frac{\pi x_1}{a}\right)\sin\left(\frac{2\pi x_2}{a}\right)-\sin\left(\frac{2\pi x_1}{a}\right)\sin\left(\frac{\pi x_2}{a}\right)\right]\otimes\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
-   $$
-
-   基态能量是：
-
-   $$
-   E_G=\frac{\pi^2\hbar^2}{ma^2}\left(\frac52-\alpha\right)
-   $$
-
-2. 1 把辅助哈密顿算符写作 $\hat H_0=\hbar\omega\left(\hat a^\dagger\hat a+\dfrac12\right)$，不难看出可取：
-
-   $$
-   \hat a=\frac{\hat p}{\sqrt{2\mu\hbar\omega} }-i\sqrt{\frac{\mu\omega}{2\hbar} }\,\hat x,\quad\hat a^\dagger=\frac{\hat p}{\sqrt{2\mu\hbar\omega} }+i\sqrt{\frac{\mu\omega}{2\hbar} }\,\hat x,\quad[\hat a,\ \hat a^\dagger]=1\tag{13}
-   $$
-
-   从而，
-
-   $$
-   \hat x=i\sqrt{\frac{\hbar}{2\mu\omega} }\,(\hat a-\hat a^\dagger)\tag{14}
-   $$
-
-   注意到升降算符对 $\hat H_0$ 本征态 $|n\rangle$ 的作用法则是
-
-   $$
-   \hat a|n\rangle=\sqrt n\,|n-1\rangle,\quad\hat a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle,\quad\hat a^\dagger\hat a|n\rangle=n|n\rangle\tag{15}
-   $$
-
-   我们有：
-
-   $$
-   \begin{aligned}
-   \langle m|\hat x^3|n\rangle&=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)^3|n\rangle\\
-   &=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)^2\left[\sqrt n\,|n-1\rangle-\sqrt{n+1}\,|n+1\rangle\right]\\
-   &=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)\left[\begin{gathered}\sqrt{n(n-1)}\,|n-2\rangle-(2n+1)|n\rangle\\+\sqrt{(n+1)(n+2)}\,|n+2\rangle\end{gathered}\right]\\
-   &=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\left[\begin{gathered}\sqrt{n(n-1)(n-2)}\,\delta_{m,n-3}-3n\sqrt n\,\delta_{m,n-1}\\+3(n+1)\sqrt{n+1}\,\delta_{m,n+1}-\sqrt{(n+1)(n+2)(n+3)}\,\delta_{m,n+3}\end{gathered}\right]
-   \end{aligned}
-   $$
-
-   需要说明的是，矩阵元 $\langle m|\hat x^3|n\rangle$ 的具体表达式强烈地依赖着升降算符的选择。red{如果选择了别的升降算符，该矩阵元的表达式可以与上式不同。只要上式右端各项均出现且各项的绝对值一致，则可以认为计算结果正确。}显然，
-
-   $$
-   \langle n|\hat x^3|n\rangle=0\tag{16}
-   $$
-
-   2 设 $\hat H=\hat H_0+\alpha\hat W$，
-
-   $$
-   \hat W=\sqrt{\frac{8\mu^3\omega^5}{\hbar} }\ \hat x^3
-   $$
-
-   从而 $\langle n|\hat W|n\rangle=0$ 且：
-
-   $$
-   \langle m|\hat W|n\rangle=-i\,\hbar\omega\left[\begin{gathered}\sqrt{n(n-1)(n-2)}\,\delta_{m,n-3}-3n\sqrt n\,\delta_{m,n-1}\\+3(n+1)\sqrt{n+1}\,\delta_{m,n+1}-\sqrt{(n+1)(n+2)(n+3)}\,\delta_{m,n+3}\end{gathered}\right]\tag{17}
-   $$
-
-   几个特例是：
-
-   $$
-   \begin{aligned}
-   \langle m|\hat W|0\rangle&=-i\hbar\omega\left(3\delta_{m,1}-\sqrt6\,\delta_{m,3}\right)\\
-   \langle m|\hat W|1\rangle&=-i\hbar\omega\left(-3\delta_{m,0}+6\sqrt2\,\delta_{m,2}-2\sqrt6\,\delta_{m,4}\right)\\
-   \langle m|\hat W|2\rangle&=-i\hbar\omega\left(-6\sqrt2\,\delta_{m,1}+9\sqrt3\,\delta_{m,3}-2\sqrt{15}\,\delta_{m,5}\right)
-   \end{aligned}
-   $$
-
-   按照非简并微扰论，$\hat H$ 的第 $n$ 个本征值近似表为：
-
-   $$
-   E_n\approx\left(n+\frac12\right)\hbar\omega-\frac{\alpha^2}{\hbar\omega}\sideset{}{'}\sum\frac{\left|\langle m|\hat W|n\rangle\right|^2}{(m-n)}
-   $$
-
-   具体地，
-
-   $$
-   \begin{aligned}
-   &E_0\approx\left(\frac12-11\alpha^2\right)\hbar\omega,\quad E_1\approx\left(\frac32-71\alpha^2\right)\hbar\omega,\\
-   &E_2\approx\left(\frac52-191\alpha^2\right)\hbar\omega
-   \end{aligned}\tag{18}
-   $$
-
-   对于 $n\ge3$，
-
-   $$
-   \begin{aligned}
-   E_n&\approx\left(n+\frac12\right)\hbar\omega-\alpha^2\hbar\omega\left[\begin{gathered}-\frac13n(n-1)(n-2)-9n^3+9(n+1)^3\\+\frac13(n+1)(n+2)(n+3)\end{gathered}\right]\\
-   &=\left(n+\frac12\right)\hbar\omega-\alpha^2\hbar\omega(30n^2+30n+11)
-   \end{aligned}\tag{19}
-   $$
-
-   实际上，(18) 式可以纳入到 (19) 式不必单独讨论。
-
-3. 在波恩一级近似中，散射振幅的计算公式是：
-
-   $$
-   f(q)=-\frac{2m}{\hbar^2q}\int_0^\infty dr\ r\ \sin(qr)V(r)\tag{20}
-   $$
-
-   这里 $q=2k\sin(\theta/2)$，$k=\sqrt{2mE}/\hbar$，$\theta$ 为散射角。把题设的势场代入到 (20) 式，我们有：
-
-   $$
-   \begin{aligned}
-   f(q)&=-\frac{2mV_0}{\hbar^2q\alpha}\int_0^\infty dr\ \sin(qr)\exp(-\alpha r)\\
-   &=-\frac{2mV_0}{\hbar^2q\alpha}\Im\left[\int_0^\infty dr\ \exp[-(\alpha-iq)r]\right]\\
-   &=-\frac{2mV_0}{\hbar^2q\alpha}\Im\left[\frac{1}{\alpha-iq}\right]\\
-   &=-\frac{2mV_0}{\hbar^2\alpha}\frac{1}{\alpha^2+q^2}
-   \end{aligned}\tag{21}
-   $$
-
-   微分散射截面为：
-
-   $$
-   \sigma(\theta)=|f(q)|^2=\left(\frac{2mV_0}{\hbar^2\alpha}\right)^2\frac{1}{(\alpha^2+q^2)^2}\tag{22}
-   $$
-
-4. 本题的关键是要把 $S_x+S_z$ 在测量过程中从整体上看作是一个物理量。设 $O=S_x+S_z$，则在泡利表象中：
-
-   $$
-   O=\frac{\hbar}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\tag{23}
-   $$
-
-   1 $O$ 的本征值方程
-
-   $$
-   O\chi=\lambda\hbar\chi,\qquad\chi=\begin{bmatrix}a\\b\end{bmatrix}\tag{24}
-   $$
-
-   在泡利表象中可表为：
-
-   $$
-   \begin{bmatrix}1-2\lambda&1\\1&-1-2\lambda\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=0
-   $$
-
-   因此，无量纲本征值 $\lambda$ 的定解方程及其解分别是：
-
-   $$
-   \begin{vmatrix}1-2\lambda&1\\1&-1-2\lambda\end{vmatrix}=0,\qquad\lambda=\pm\frac{1}{\sqrt2}\tag{25}
-   $$
-
-   (25) 式表明 $S_x+S_z$ 可能的测量值有两个，即 $\pm\hbar/\sqrt2$.
-
-   2 因为，
-
-   $$
-   \begin{aligned}
-   O\psi_1&=\frac{\hbar}{4}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}\\
-   &=\frac{\hbar}{4}\begin{pmatrix}\sqrt{2+\sqrt2}+\sqrt{2-\sqrt2}\\\sqrt{2+\sqrt2}-\sqrt{2-\sqrt2}\end{pmatrix}\\
-   &=\frac{\hbar}{4}\begin{pmatrix}\sqrt{4+2\sqrt2}\\\sqrt{4-2\sqrt2}\end{pmatrix}\\
-   &=\frac{\hbar}{2\sqrt2}\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}=\frac{\hbar}{\sqrt2}\psi_1
-   \end{aligned}\tag{26}
-   $$
-
-   $\psi_1$ 是 $S_x+S_z$ 属于本征值 $\hbar/\sqrt2$ 的本征态。所以，当体系处在 $\psi_1$ 态上后，$S_x+S_z$ 的测量值是 $\dfrac{\hbar}{\sqrt2}$.
-
-   3 $S_z$ 属于本征值 $\pm\hbar/2$ 的本征态分别是 $\chi_\uparrow=\begin{pmatrix}1\\0\end{pmatrix}$ 和 $\chi_\downarrow=\begin{pmatrix}0\\1\end{pmatrix}$. 注意到
-
-   $$
-   \psi_1=\frac12\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}=\frac{\sqrt{2+\sqrt2} }{2}\chi_\uparrow+\frac{\sqrt{2-\sqrt2} }{2}\chi_\downarrow\tag{27}
-   $$
-
-   倘若在 $\psi_1$ 态上测量 $S_z$，将以概率
-
-   $$
-   P(\uparrow)=\left(\frac{\sqrt{2+\sqrt2} }{2}\right)^2=\frac{2+\sqrt2}{4}=0.853553\tag{28}
-   $$
-
-   得到测量值 $\dfrac{\hbar}{2}$，以概率
-
-   $$
-   P(\downarrow)=\left(\frac{\sqrt{2-\sqrt2} }{2}\right)^2=\frac{2-\sqrt2}{4}=0.146447\tag{29}
-   $$
-
-   得到测量值 $-\dfrac{\hbar}{2}$.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>4.</span></dt>
+<dd>
+<p>鉴于势场的势能不含轨道、自旋耦合项，体系的哈密顿算符及其本征函数可分别表为： <span class="tex-math tex-display">H=H_{\text{space}}\otimes\mathbb{I}_{\text{spin}}+\mathbb{I}_{\text{space}}\otimes H_{\text{spin}}</span> 和 <span class="tex-math">\psi(x_1,\ x_2,\ s_{1z},\ s_{2z})=\psi(x_1,\ x_2)\otimes\chi(s_{1z},\ s_{2z})</span>. 按题设，二粒子之间仅存在自旋角动量的耦合且在势阱内部， <span class="tex-math tex-display">H_{\text{space}}=\frac{p_1^2}{2m}+\frac{p_2^2}{2m},\qquad H_{\text{spin}}=-\alpha\frac{4\pi^2}{ma^2}\vec s_1\cdot\vec s_2</span> 倘若引入体系的总自旋角动量算符，<span class="tex-math">\vec S=\vec s_1+\vec s_2</span>，我们可以把 <span class="tex-math">H_{\text{spin}}</span> 等价地表为： <span class="tex-math tex-display">H_{\text{spin}}=-\alpha\frac{2\pi^2}{ma^2}\left(\vec S^2-\vec s_1^{\,2}-\vec s_2^{\,2}\right)=-\alpha\frac{\pi^2}{ma^2}\left(2\vec S^2-3\hbar^2\right)</span> 显然，<span class="tex-math">[H_{\text{spin}},\ S_z]=0</span>. 按题设，<span class="tex-math">t=0</span> 时刻体系处在 <span class="tex-math">S_z</span> 属于本征值为 <span class="tex-math">\hbar</span> 的本征态，即 <span class="tex-math tex-display">\chi(s_{1z},\ s_{2z})=\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}</span> 它实际上也是 <span class="tex-math">H_{\text{spin}}</span> 的本征态： <span class="tex-math tex-display">H_{\text{spin}}\chi(s_{1z},\ s_{2z})=-\alpha\frac{\pi^2\hbar^2}{ma^2}\chi(s_{1z},\ s_{2z})</span> 请注意 <span class="tex-math">\chi(s_{1z},\ s_{2z})</span> 关于二粒子自由度的交换是对称的。</p>
+<p>计及全同性原理的限制，空间波函数 <span class="tex-math">\psi(x_1,x_2)</span> 必须具有关于二粒子自由度交换的反对称性： <span class="tex-math tex-display">\psi(x_1,x_2)=\frac{1}{\sqrt2}\left[\varphi_1(x_1)\varphi_2(x_2)-\varphi_2(x_1)\varphi_1(x_2)\right]</span> 式中的两个因子波函数均满足定解条件： <span class="tex-math tex-display">-\frac{\hbar^2}{2m}\frac{d^2\varphi_i(x)}{dx^2}=E_i\varphi_i(x),\ 0&lt;x&lt;a;\quad\varphi_i(x)|_{x\le0}=\varphi_i(x)|_{x\ge a}=0.</span> 其解为： <span class="tex-math tex-display">\begin{align*}
+&amp;\varphi_i(x)=\varphi_{n_i}(x)=\sqrt{\frac2a}\sin\left(\frac{n_i\pi}{a}x\right);\quad n_i=1,\ 2,\ 3,\ \cdots;\quad0&lt;x&lt;a\\
+&amp;E_i=E_{n_i}=\frac{n_i^2\pi^2\hbar^2}{2ma^2}
+\end{align*}</span> 综合起来，<span class="tex-math">t=0</span> 时刻体系完整的基态波函数是： <span class="tex-math tex-display">\Psi_G(t=0)=\frac{\sqrt2}{a}\left[\sin\left(\frac{\pi x_1}{a}\right)\sin\left(\frac{2\pi x_2}{a}\right)-\sin\left(\frac{2\pi x_1}{a}\right)\sin\left(\frac{\pi x_2}{a}\right)\right]\otimes\begin{pmatrix}1\\0\\0\\0\end{pmatrix}</span> 基态能量是： <span class="tex-math tex-display">E_G=\frac{\pi^2\hbar^2}{ma^2}\left(\frac52-\alpha\right)</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>① 把辅助哈密顿算符写作 <span class="tex-math">\hat H_0=\hbar\omega\left(\hat a^\dagger\hat a+\dfrac12\right)</span>，不难看出可取： <span class="tex-math tex-display">\hat a=\frac{\hat p}{\sqrt{2\mu\hbar\omega}}-i\sqrt{\frac{\mu\omega}{2\hbar}}\,\hat x,\quad\hat a^\dagger=\frac{\hat p}{\sqrt{2\mu\hbar\omega}}+i\sqrt{\frac{\mu\omega}{2\hbar}}\,\hat x,\quad[\hat a,\ \hat a^\dagger]=1\tag{13}</span> 从而， <span class="tex-math tex-display">\hat x=i\sqrt{\frac{\hbar}{2\mu\omega}}\,(\hat a-\hat a^\dagger)\tag{14}</span> 注意到升降算符对 <span class="tex-math">\hat H_0</span> 本征态 <span class="tex-math">|n\rangle</span> 的作用法则是 <span class="tex-math tex-display">\hat a|n\rangle=\sqrt n\,|n-1\rangle,\quad\hat a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle,\quad\hat a^\dagger\hat a|n\rangle=n|n\rangle\tag{15}</span> 我们有： <span class="tex-math tex-display">\begin{align*}
+\langle m|\hat x^3|n\rangle&amp;=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)^3|n\rangle\\
+&amp;=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)^2\left[\sqrt n\,|n-1\rangle-\sqrt{n+1}\,|n+1\rangle\right]\\
+&amp;=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\langle m|(\hat a-\hat a^\dagger)\left[\begin{gathered}\sqrt{n(n-1)}\,|n-2\rangle-(2n+1)|n\rangle\\+\sqrt{(n+1)(n+2)}\,|n+2\rangle\end{gathered}\right]\\
+&amp;=-i\left(\frac{\hbar}{2\mu\omega}\right)^{\frac32}\left[\begin{gathered}\sqrt{n(n-1)(n-2)}\,\delta_{m,n-3}-3n\sqrt n\,\delta_{m,n-1}\\+3(n+1)\sqrt{n+1}\,\delta_{m,n+1}-\sqrt{(n+1)(n+2)(n+3)}\,\delta_{m,n+3}\end{gathered}\right]
+\end{align*}</span> 需要说明的是，矩阵元 <span class="tex-math">\langle m|\hat x^3|n\rangle</span> 的具体表达式强烈地依赖着升降算符的选择。<span style="color: red">如果选择了别的升降算符，该矩阵元的表达式可以与上式不同。只要上式右端各项均出现且各项的绝对值一致，则可以认为计算结果正确。</span>显然， <span class="tex-math tex-display">\langle n|\hat x^3|n\rangle=0\tag{16}</span></p>
+<p>② 设 <span class="tex-math">\hat H=\hat H_0+\alpha\hat W</span>， <span class="tex-math tex-display">\hat W=\sqrt{\frac{8\mu^3\omega^5}{\hbar}}\ \hat x^3</span> 从而 <span class="tex-math">\langle n|\hat W|n\rangle=0</span> 且： <span class="tex-math tex-display">\langle m|\hat W|n\rangle=-i\,\hbar\omega\left[\begin{gathered}\sqrt{n(n-1)(n-2)}\,\delta_{m,n-3}-3n\sqrt n\,\delta_{m,n-1}\\+3(n+1)\sqrt{n+1}\,\delta_{m,n+1}-\sqrt{(n+1)(n+2)(n+3)}\,\delta_{m,n+3}\end{gathered}\right]\tag{17}</span> 几个特例是： <span class="tex-math tex-display">\begin{align*}
+\langle m|\hat W|0\rangle&amp;=-i\hbar\omega\left(3\delta_{m,1}-\sqrt6\,\delta_{m,3}\right)\\
+\langle m|\hat W|1\rangle&amp;=-i\hbar\omega\left(-3\delta_{m,0}+6\sqrt2\,\delta_{m,2}-2\sqrt6\,\delta_{m,4}\right)\\
+\langle m|\hat W|2\rangle&amp;=-i\hbar\omega\left(-6\sqrt2\,\delta_{m,1}+9\sqrt3\,\delta_{m,3}-2\sqrt{15}\,\delta_{m,5}\right)
+\end{align*}</span> 按照非简并微扰论，<span class="tex-math">\hat H</span> 的第 <span class="tex-math">n</span> 个本征值近似表为： <span class="tex-math tex-display">E_n\approx\left(n+\frac12\right)\hbar\omega-\frac{\alpha^2}{\hbar\omega}\sum'\frac{\left|\langle m|\hat W|n\rangle\right|^2}{(m-n)}</span> 具体地， <span class="tex-math tex-display">\begin{aligned}
+&amp;E_0\approx\left(\frac12-11\alpha^2\right)\hbar\omega,\quad E_1\approx\left(\frac32-71\alpha^2\right)\hbar\omega,\\
+&amp;E_2\approx\left(\frac52-191\alpha^2\right)\hbar\omega
+\end{aligned}\tag{18}</span> 对于 <span class="tex-math">n\ge3</span>， <span class="tex-math tex-display">\begin{aligned}
+E_n&amp;\approx\left(n+\frac12\right)\hbar\omega-\alpha^2\hbar\omega\left[\begin{gathered}-\frac13n(n-1)(n-2)-9n^3+9(n+1)^3\\+\frac13(n+1)(n+2)(n+3)\end{gathered}\right]\\
+&amp;=\left(n+\frac12\right)\hbar\omega-\alpha^2\hbar\omega(30n^2+30n+11)
+\end{aligned}\tag{19}</span> 实际上，(18) 式可以纳入到 (19) 式不必单独讨论。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>在波恩一级近似中，散射振幅的计算公式是： <span class="tex-math tex-display">f(q)=-\frac{2m}{\hbar^2q}\int_0^\infty dr\ r\ \sin(qr)V(r)\tag{20}</span> 这里 <span class="tex-math">q=2k\sin(\theta/2)</span>，<span class="tex-math">k=\sqrt{2mE}/\hbar</span>，<span class="tex-math">\theta</span> 为散射角。把题设的势场代入到 (20) 式，我们有： <span class="tex-math tex-display">\begin{aligned}
+f(q)&amp;=-\frac{2mV_0}{\hbar^2q\alpha}\int_0^\infty dr\ \sin(qr)\exp(-\alpha r)\\
+&amp;=-\frac{2mV_0}{\hbar^2q\alpha}\Im\left[\int_0^\infty dr\ \exp[-(\alpha-iq)r]\right]\\
+&amp;=-\frac{2mV_0}{\hbar^2q\alpha}\Im\left[\frac{1}{\alpha-iq}\right]\\
+&amp;=-\frac{2mV_0}{\hbar^2\alpha}\frac{1}{\alpha^2+q^2}
+\end{aligned}\tag{21}</span> 微分散射截面为： <span class="tex-math tex-display">\sigma(\theta)=|f(q)|^2=\left(\frac{2mV_0}{\hbar^2\alpha}\right)^2\frac{1}{(\alpha^2+q^2)^2}\tag{22}</span></p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>本题的关键是要把 <span class="tex-math">S_x+S_z</span> 在测量过程中从整体上看作是一个物理量。设 <span class="tex-math">O=S_x+S_z</span>，则在泡利表象中： <span class="tex-math tex-display">O=\frac{\hbar}{2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\tag{23}</span> ① <span class="tex-math">O</span> 的本征值方程 <span class="tex-math tex-display">O\chi=\lambda\hbar\chi,\qquad\chi=\begin{bmatrix}a\\b\end{bmatrix}\tag{24}</span> 在泡利表象中可表为： <span class="tex-math tex-display">\begin{bmatrix}1-2\lambda&amp;1\\1&amp;-1-2\lambda\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=0</span> 因此，无量纲本征值 <span class="tex-math">\lambda</span> 的定解方程及其解分别是： <span class="tex-math tex-display">\begin{vmatrix}1-2\lambda&amp;1\\1&amp;-1-2\lambda\end{vmatrix}=0,\qquad\lambda=\pm\frac{1}{\sqrt2}\tag{25}</span> (25) 式表明 <span class="tex-math">S_x+S_z</span> 可能的测量值有两个，即 <span class="tex-math">\pm\hbar/\sqrt2</span>.</p>
+<p>② 因为， <span class="tex-math tex-display">\begin{aligned}
+O\psi_1&amp;=\frac{\hbar}{4}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}\\
+&amp;=\frac{\hbar}{4}\begin{pmatrix}\sqrt{2+\sqrt2}+\sqrt{2-\sqrt2}\\\sqrt{2+\sqrt2}-\sqrt{2-\sqrt2}\end{pmatrix}\\
+&amp;=\frac{\hbar}{4}\begin{pmatrix}\sqrt{4+2\sqrt2}\\\sqrt{4-2\sqrt2}\end{pmatrix}\\
+&amp;=\frac{\hbar}{2\sqrt2}\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}=\frac{\hbar}{\sqrt2}\psi_1
+\end{aligned}\tag{26}</span> <span class="tex-math">\psi_1</span> 是 <span class="tex-math">S_x+S_z</span> 属于本征值 <span class="tex-math">\hbar/\sqrt2</span> 的本征态。所以，当体系处在 <span class="tex-math">\psi_1</span> 态上后，<span class="tex-math">S_x+S_z</span> 的测量值是 <span class="tex-math">\dfrac{\hbar}{\sqrt2}</span>.</p>
+<p>③ <span class="tex-math">S_z</span> 属于本征值 <span class="tex-math">\pm\hbar/2</span> 的本征态分别是 <span class="tex-math">\chi_\uparrow=\begin{pmatrix}1\\0\end{pmatrix}</span> 和 <span class="tex-math">\chi_\downarrow=\begin{pmatrix}0\\1\end{pmatrix}</span>. 注意到 <span class="tex-math tex-display">\psi_1=\frac12\begin{pmatrix}\sqrt{2+\sqrt2}\\\sqrt{2-\sqrt2}\end{pmatrix}=\frac{\sqrt{2+\sqrt2}}{2}\chi_\uparrow+\frac{\sqrt{2-\sqrt2}}{2}\chi_\downarrow\tag{27}</span> 倘若在 <span class="tex-math">\psi_1</span> 态上测量 <span class="tex-math">S_z</span>，将以概率 <span class="tex-math tex-display">P(\uparrow)=\left(\frac{\sqrt{2+\sqrt2}}{2}\right)^2=\frac{2+\sqrt2}{4}=0.853553\tag{28}</span> 得到测量值 <span class="tex-math">\dfrac{\hbar}{2}</span>，以概率 <span class="tex-math tex-display">P(\downarrow)=\left(\frac{\sqrt{2-\sqrt2}}{2}\right)^2=\frac{2-\sqrt2}{4}=0.146447\tag{29}</span> 得到测量值 <span class="tex-math">-\dfrac{\hbar}{2}</span>.</p>
+</dd>
+</dl>
+</div>

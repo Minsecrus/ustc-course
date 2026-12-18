@@ -10,32 +10,71 @@ title: "2012 年秋季学期数学分析 B1 第一次测试试卷"
 
 </div>
 
-1. （20 分，每小题 5 分）判断下列命题的真伪，并说明理由。
-
-   - (1) 若对任意 $\varepsilon>0$，存在无穷多个 $n$，使得 $|a_n-a|<\varepsilon$，则数列 $\{a_n\}$ 收敛于 $a$；
-
-   - (2) 若对任意 $\varepsilon>0$，存在正整数 $N$，当 $n>N$ 时，$|a_n-a_N|<\varepsilon$，则数列 $\{a_n\}$ 收敛；
-
-   - (3) 若 $f:[-2,2]\to[-1,1]$ 连续，则存在 $x_0\in[-2,2]$ 使得 $f(x_0)=x_0$；
-
-   - (4) 若 $f:\mathbb{R}\to\mathbb{R}$ 一致连续，则 $f$ 有界。
-
-2. （32 分，每小题 8 分）计算下列极限。
-
-   - (1) $\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^{\frac1n}$；
-
-   - (2) $\displaystyle\lim_{n\to\infty}\left(n-(n-1)\sqrt{1-\frac1n}\right)$；
-
-   - (3) $\displaystyle\lim_{x\to+\infty}\left(\frac{x+3}{x+1}\right)^{2x}$；
-
-   - (4) $\displaystyle\lim_{x\to0}\frac{\tan x(\sqrt{1+\sin x}-1)}{1-\cos(\sin x)}$。
-
-3. （10 分）设 $\displaystyle f(x)=\lim_{n\to\infty}\frac{1+x^2\mathrm{e}^{nx} }{x+\mathrm{e}^{nx} }$。求 $f(x)$，并研究其连续性。
-
-4. （10 分）设函数 $f:(0,+\infty)\to(-\infty,+\infty)$ 满足：对任意 $x\in(0,\infty)$，$f(x)=f(x^2)$。若 $f(x)$ 在 $x=1$ 处连续，证明 $f(x)$ 为常值函数。
-
-5. （12 分）设 $\alpha>1$，$x_1>0$，$\displaystyle x_{n+1}=\frac{\alpha(1+x_n)}{\alpha+x_n}$（$n=1,2,\cdots$）。求 $\displaystyle\lim_{n\to\infty}x_n$。
-
-6. （8 分）设 $\displaystyle a_n=\sum_{k=1}^n\frac{(-1)^{k-1} }k$，判断数列 $\{a_n\}$ 的收敛性。
-
-7. （8 分）设数列 $\{a_n\}$ 满足 $\displaystyle\lim_{n\to\infty}\frac{a_n}n=0$，证明：$\displaystyle\lim_{n\to\infty}\frac1n\max_{1\le k\le n}\{a_k\}=0$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（20 分，每小题 5 分）判断下列命题的真伪，并说明理由。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>若对任意 <span class="tex-math">\varepsilon&gt;0</span>，存在无穷多个 <span class="tex-math">n</span>，使得 <span class="tex-math">|a_n-a|&lt;\varepsilon</span>，则数列 <span class="tex-math">\{a_n\}</span> 收敛于 <span class="tex-math">a</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>若对任意 <span class="tex-math">\varepsilon&gt;0</span>，存在正整数 <span class="tex-math">N</span>，当 <span class="tex-math">n&gt;N</span> 时，<span class="tex-math">|a_n-a_N|&lt;\varepsilon</span>，则数列 <span class="tex-math">\{a_n\}</span> 收敛；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>若 <span class="tex-math">f:[-2,2]\to[-1,1]</span> 连续，则存在 <span class="tex-math">x_0\in[-2,2]</span> 使得 <span class="tex-math">f(x_0)=x_0</span>；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>若 <span class="tex-math">f:\mathbb{R}\to\mathbb{R}</span> 一致连续，则 <span class="tex-math">f</span> 有界。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（32 分，每小题 8 分）计算下列极限。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^{\frac1n}</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\left(n-(n-1)\sqrt{1-\frac1n}\right)</span>；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to+\infty}\left(\frac{x+3}{x+1}\right)^{2x}</span>；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{\tan x(\sqrt{1+\sin x}-1)}{1-\cos(\sin x)}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">\displaystyle f(x)=\lim_{n\to\infty}\frac{1+x^2\mathrm{e}^{nx}}{x+\mathrm{e}^{nx}}</span>。求 <span class="tex-math">f(x)</span>，并研究其连续性。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（10 分）设函数 <span class="tex-math">f:(0,+\infty)\to(-\infty,+\infty)</span> 满足：对任意 <span class="tex-math">x\in(0,\infty)</span>，<span class="tex-math">f(x)=f(x^2)</span>。若 <span class="tex-math">f(x)</span> 在 <span class="tex-math">x=1</span> 处连续，证明 <span class="tex-math">f(x)</span> 为常值函数。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（12 分）设 <span class="tex-math">\alpha&gt;1</span>，<span class="tex-math">x_1&gt;0</span>，<span class="tex-math">\displaystyle x_{n+1}=\frac{\alpha(1+x_n)}{\alpha+x_n}</span>（<span class="tex-math">n=1,2,\cdots</span>）。求 <span class="tex-math">\displaystyle\lim_{n\to\infty}x_n</span>。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（8 分）设 <span class="tex-math">\displaystyle a_n=\sum_{k=1}^n\frac{(-1)^{k-1}}k</span>，判断数列 <span class="tex-math">\{a_n\}</span> 的收敛性。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>（8 分）设数列 <span class="tex-math">\{a_n\}</span> 满足 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{a_n}n=0</span>，证明：<span class="tex-math">\displaystyle\lim_{n\to\infty}\frac1n\max_{1\le k\le n}\{a_k\}=0</span>。</p>
+</dd>
+</dl>
+</div>

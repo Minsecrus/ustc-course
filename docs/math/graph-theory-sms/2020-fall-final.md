@@ -10,50 +10,68 @@ title: "2020 年秋季学期图论期末试卷"
 
 </div>
 
-1. （10 分）证明 Ramsey 数 $R(3,3)=6$.
-
-2. （10 分）设图 $G$ 的最小度 $\delta(G)\geq 2$，证明图 $G$ 必含长至少为 $\delta(G)+1$ 的圈.
-
-3. （12 分）证明阶数 $n\geq 3$ 的 2 部简单平面图至多有 $2n-4$ 条边，并举例说明该上界是紧的.
-
-4. （12 分）设 $N=(D_{xy},c)$，$f$ 是 $N$ 中 $(x,y)$ 流. $C$ 为 $N$ 中指定正向的圈，用 $C^{+}$ 和 $C^{-}$ 分别表示 $E(C)$ 中与 $C$ 的正向和反向一致的边集. 令
-
-   $$
-   \sigma(a)=
-   \begin{cases}
-   c(a)-f(a), & a\in C^{+},\\
-   \hfill f(a), & a\in C^{-}.
-   \end{cases}
-   $$
-
-   并令
-
-   $$
-   \sigma=\min\{\sigma(a): a\in E(C)\}.
-   $$
-
-   定义
-
-   $$
-   \overline{f}(a)=
-   \begin{cases}
-   f(a)+\sigma, & a\in C^{+},\\
-   f(a)-\sigma, & a\in C^{-},\\
-   \hfill f(a), & \hfill o.w.\hfill
-   \end{cases}
-   $$
-
-   证明：$\overline{f}$ 是 $N$ 中 $(x,y)$ 流且流值不变.
-
-5. （12 分）图 $G$ 的色多项式（chromatic polynomial）$\pi_k(G)$ 是 $G$ 中不同点 $k$ 染色的数目，
-
-   - (1) 若 $G$ 是简单图，则对任何 $e\in E(G)$，均有 $\pi_k(G)=\pi_k(G-e)-\pi_k(G\cdot e)$；
-   - (2) 求 $n$ 阶树的色多项式.
-
-6. （12 分）设 $\mathscr{A}=\{A_1,A_2,\cdots,A_n\}$ 是 $X=\{1,2,\cdots,n\}$ 的子集族. 证明存在 $x\in X$ 使得 $A_1\bigcup\{x\},A_2\bigcup\{x\},\cdots,A_n\bigcup\{x\}$ 互不相同.
-
-7. （10 分）设图 $G$ 为 $n$ 个顶点 $m$ 条边的简单图，证明 $G$ 有一个边数至少为 $\frac{m}{2}$ 的边割集.
-
-8. （10 分）证明：3 正则 Hamiltonian 图可以 3 边染色.
-
-9. （12 分）设 $n\geq 2s$. 用 $P_n$ 表示 $n$ 个点的路，$I_1,I_2,\cdots,I_s$ 是 $P_n$ 的 $s$ 个 $s$ 元独立集. 证明：存在 $P_n$ 的 $s$ 元独立集 $I$ 使得 $|I\bigcap I_i|\geq 1$ 对每一个 $1\leq i\leq s$ 成立.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（10 分）证明 Ramsey 数 <span class="tex-math">R(3,3)=6</span>.</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（10 分）设图 <span class="tex-math">G</span> 的最小度 <span class="tex-math">\delta(G)\geq 2</span>，证明图 <span class="tex-math">G</span> 必含长至少为 <span class="tex-math">\delta(G)+1</span> 的圈.</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（12 分）证明阶数 <span class="tex-math">n\geq 3</span> 的 2 部简单平面图至多有 <span class="tex-math">2n-4</span> 条边，并举例说明该上界是紧的.</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（12 分）设 <span class="tex-math">N=(D_{xy},c)</span>，<span class="tex-math">f</span> 是 <span class="tex-math">N</span> 中 <span class="tex-math">(x,y)</span> 流. <span class="tex-math">C</span> 为 <span class="tex-math">N</span> 中指定正向的圈，用 <span class="tex-math">C^{+}</span> 和 <span class="tex-math">C^{-}</span> 分别表示 <span class="tex-math">E(C)</span> 中与 <span class="tex-math">C</span> 的正向和反向一致的边集. 令 <span class="tex-math tex-display">\begin{equation}
+\sigma(a)=
+\begin{cases}
+c(a)-f(a), &amp; a\in C^{+},\\
+ f(a), &amp; a\in C^{-}.
+\end{cases}
+\end{equation}</span> 并令 <span class="tex-math tex-display">\begin{equation}
+\sigma=\min\{\sigma(a): a\in E(C)\}.
+\end{equation}</span> 定义 <span class="tex-math tex-display">\begin{equation}
+\overline{f}(a)=
+\begin{cases}
+f(a)+\sigma, &amp; a\in C^{+},\\
+f(a)-\sigma, &amp; a\in C^{-},\\
+ f(a), &amp;  o.w.
+\end{cases}
+\end{equation}</span> 证明：<span class="tex-math">\overline{f}</span> 是 <span class="tex-math">N</span> 中 <span class="tex-math">(x,y)</span> 流且流值不变.</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（12 分）图 <span class="tex-math">G</span> 的色多项式（chromatic polynomial）<span class="tex-math">\pi_k(G)</span> 是 <span class="tex-math">G</span> 中不同点 <span class="tex-math">k</span> 染色的数目，</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>若 <span class="tex-math">G</span> 是简单图，则对任何 <span class="tex-math">e\in E(G)</span>，均有 <span class="tex-math">\pi_k(G)=\pi_k(G-e)-\pi_k(G\cdot e)</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求 <span class="tex-math">n</span> 阶树的色多项式.</p>
+</dd>
+</dl>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（12 分）设 <span class="tex-math">\mathscr{A}=\{A_1,A_2,\cdots,A_n\}</span> 是 <span class="tex-math">X=\{1,2,\cdots,n\}</span> 的子集族. 证明存在 <span class="tex-math">x\in X</span> 使得 <span class="tex-math">A_1\bigcup\{x\},A_2\bigcup\{x\},\cdots,A_n\bigcup\{x\}</span> 互不相同.</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>（10 分）设图 <span class="tex-math">G</span> 为 <span class="tex-math">n</span> 个顶点 <span class="tex-math">m</span> 条边的简单图，证明 <span class="tex-math">G</span> 有一个边数至少为 <span class="tex-math">\frac{m}{2}</span> 的边割集.</p>
+</dd>
+<dt><span>8.</span></dt>
+<dd>
+<p>（10 分）证明：3 正则 Hamiltonian 图可以 3 边染色.</p>
+</dd>
+<dt><span>9.</span></dt>
+<dd>
+<p>（12 分）设 <span class="tex-math">n\geq 2s</span>. 用 <span class="tex-math">P_n</span> 表示 <span class="tex-math">n</span> 个点的路，<span class="tex-math">I_1,I_2,\cdots,I_s</span> 是 <span class="tex-math">P_n</span> 的 <span class="tex-math">s</span> 个 <span class="tex-math">s</span> 元独立集. 证明：存在 <span class="tex-math">P_n</span> 的 <span class="tex-math">s</span> 元独立集 <span class="tex-math">I</span> 使得 <span class="tex-math">|I\bigcap I_i|\geq 1</span> 对每一个 <span class="tex-math">1\leq i\leq s</span> 成立.</p>
+</dd>
+</dl>
+</div>

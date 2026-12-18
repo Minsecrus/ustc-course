@@ -12,145 +12,84 @@ title: "2022 年春季学期数学分析 A2 第二次单元测试试卷参考解
 
 ## 一、改换累次积分的次序（每小题 10 分）
 
-- (1) 原内层下限不小于上限，因此原积分是区域
-
-  $$
-  E=\{0\le x\le2a,\ \sqrt{2ax-x^2}\le y\le\sqrt{2ax}\}
-  $$
-
-  上积分的相反数。水平截线满足 $x\ge y^2/(2a)$ 及 $(x-a)^2+y^2\ge a^2$。当 $0\le y\le a$ 时，
-
-  $$
-  \frac{y^2}{2a}\le a-\sqrt{a^2-y^2},
-  $$
-
-  因为 $a-\sqrt{a^2-y^2}=y^2/(a+\sqrt{a^2-y^2})$。所以
-
-  $$
-  \boxed{\begin{aligned}
-  I={}&-\int_0^a\,\mathrm{d} y\int_{y^2/(2a)}^{a-\sqrt{a^2-y^2} }f(x,y)\,\,\mathrm{d} x\\
-  &-\int_0^a\,\mathrm{d} y\int_{a+\sqrt{a^2-y^2} }^{2a}f(x,y)\,\,\mathrm{d} x\\
-  &-\int_a^{2a}\,\mathrm{d} y\int_{y^2/(2a)}^{2a}f(x,y)\,\,\mathrm{d} x.
-  \end{aligned} }
-  $$
-
-  此处按题面给出的有向上下限计算。
-
-- (2) 原区域等价于
-
-  $$
-  0\le z\le1,\qquad x^2+y^2\le z^2,
-  $$
-
-  因为这些条件也蕴含 $x^2+y^2\le1$。固定 $z$ 后截面为半径 $z$ 的圆盘，故所求次序为
-
-  $$
-  \boxed{\int_0^1\,\mathrm{d} z\int_{-z}^{z}\,\mathrm{d} y
-  \int_{-\sqrt{z^2-y^2} }^{\sqrt{z^2-y^2} }f(x,y,z)\,\,\mathrm{d} x}.
-  $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>原内层下限不小于上限，因此原积分是区域 <span class="tex-math tex-display">E=\{0\le x\le2a,\ \sqrt{2ax-x^2}\le y\le\sqrt{2ax}\}</span> 上积分的相反数。水平截线满足 <span class="tex-math">x\ge y^2/(2a)</span> 及 <span class="tex-math">(x-a)^2+y^2\ge a^2</span>。当 <span class="tex-math">0\le y\le a</span> 时， <span class="tex-math tex-display">\frac{y^2}{2a}\le a-\sqrt{a^2-y^2},</span> 因为 <span class="tex-math">a-\sqrt{a^2-y^2}=y^2/(a+\sqrt{a^2-y^2})</span>。所以 <span class="tex-math tex-display">\boxed{\begin{aligned}
+I={}&amp;-\int_0^a\,\mathrm{d}y\int_{y^2/(2a)}^{a-\sqrt{a^2-y^2}}f(x,y)\,\,\mathrm{d}x\\
+&amp;-\int_0^a\,\mathrm{d}y\int_{a+\sqrt{a^2-y^2}}^{2a}f(x,y)\,\,\mathrm{d}x\\
+&amp;-\int_a^{2a}\,\mathrm{d}y\int_{y^2/(2a)}^{2a}f(x,y)\,\,\mathrm{d}x.
+\end{aligned}}</span> 此处按题面给出的有向上下限计算。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>原区域等价于 <span class="tex-math tex-display">0\le z\le1,\qquad x^2+y^2\le z^2,</span> 因为这些条件也蕴含 <span class="tex-math">x^2+y^2\le1</span>。固定 <span class="tex-math">z</span> 后截面为半径 <span class="tex-math">z</span> 的圆盘，故所求次序为 <span class="tex-math tex-display">\boxed{\int_0^1\,\mathrm{d}z\int_{-z}^{z}\,\mathrm{d}y
+\int_{-\sqrt{z^2-y^2}}^{\sqrt{z^2-y^2}}f(x,y,z)\,\,\mathrm{d}x}.</span></p>
+</dd>
+</dl>
+</div>
 
 ## 二、（10 分）
 
-取 $S=\mathbb Q^2\cap[0,1]^2$。它可数，故为二维 Lebesgue 零测集。若有限个矩形覆盖 $S$，取各矩形的闭包不会改变面积；其有限并是闭集，必覆盖 $\overline S=[0,1]^2$。所以这些矩形面积之和至少为 $1$，不能任意小。故 $S$ 不是零面积集（这里零面积指 Jordan 外面积为零）。
+<div class="exam-body" v-pre>
+<p>取 <span class="tex-math">S=\mathbb Q^2\cap[0,1]^2</span>。它可数，故为二维 Lebesgue 零测集。若有限个矩形覆盖 <span class="tex-math">S</span>，取各矩形的闭包不会改变面积；其有限并是闭集，必覆盖 <span class="tex-math">\overline S=[0,1]^2</span>。所以这些矩形面积之和至少为 <span class="tex-math">1</span>，不能任意小。故 <span class="tex-math">S</span> 不是零面积集（这里零面积指 Jordan 外面积为零）。</p>
+</div>
 
 ## 三、（10 分）
 
-分母要求 $a,b\ne0$。取 $x=|a|r\cos\theta,\ y=|b|r\sin\theta$，其中 $0\le r\le1,\ 0\le\theta\le\pi/2$。雅可比绝对值为 $|ab|r$，被积函数为 $r$，故原积分为
-
-$$
-|ab|\cdot\frac{\pi}{2}\int_0^1r^2\,\,\mathrm{d} r=\boxed{\frac{\pi|ab|}{6} }.
-$$
+<div class="exam-body" v-pre>
+<p>分母要求 <span class="tex-math">a,b\ne0</span>。取 <span class="tex-math">x=|a|r\cos\theta,\ y=|b|r\sin\theta</span>，其中 <span class="tex-math">0\le r\le1,\ 0\le\theta\le\pi/2</span>。雅可比绝对值为 <span class="tex-math">|ab|r</span>，被积函数为 <span class="tex-math">r</span>，故原积分为 <span class="tex-math tex-display">|ab|\cdot\frac{\pi}{2}\int_0^1r^2\,\,\mathrm{d}r=\boxed{\frac{\pi|ab|}{6}}.</span></p>
+</div>
 
 ## 四、（10 分）
 
-由右端导数条件 $f'(0)=1,\ f(0)=0$，有 $f(\rho)=\rho+\rho\eta(\rho)$，其中 $\eta(\rho)\to0$。对 $0<r\le1$ 用极坐标：
-
-$$
-\iint_{x^2+y^2\le r^2}f(\sqrt{x^2+y^2})\,\,\mathrm{d} x\,\mathrm{d} y
-=2\pi\int_0^rf(\rho)\rho\,\,\mathrm{d}\rho.
-$$
-
-令 $\varepsilon(r)=\sup_{0<\rho\le r}|\eta(\rho)|\to0$，则
-
-$$
-\left|\int_0^rf(\rho)\rho\,\,\mathrm{d}\rho-\frac{r^3}{3}\right|
-\le\varepsilon(r)\frac{r^3}{3}.
-$$
-
-因此所求极限为 $\boxed{2\pi/3}$。
+<div class="exam-body" v-pre>
+<p>由右端导数条件 <span class="tex-math">f'(0)=1,\ f(0)=0</span>，有 <span class="tex-math">f(\rho)=\rho+\rho\eta(\rho)</span>，其中 <span class="tex-math">\eta(\rho)\to0</span>。对 <span class="tex-math">0&lt;r\le1</span> 用极坐标： <span class="tex-math tex-display">\iint_{x^2+y^2\le r^2}f(\sqrt{x^2+y^2})\,\,\mathrm{d}x\,\mathrm{d}y
+=2\pi\int_0^rf(\rho)\rho\,\,\mathrm{d}\rho.</span> 令 <span class="tex-math">\varepsilon(r)=\sup_{0&lt;\rho\le r}|\eta(\rho)|\to0</span>，则 <span class="tex-math tex-display">\left|\int_0^rf(\rho)\rho\,\,\mathrm{d}\rho-\frac{r^3}{3}\right|
+\le\varepsilon(r)\frac{r^3}{3}.</span> 因此所求极限为 <span class="tex-math">\boxed{2\pi/3}</span>。</p>
+</div>
 
 ## 五、（10 分）
 
-取 $(x,y,z)=(a r\sin\theta\cos\varphi,\ b r\sin\theta\sin\varphi,\ c r\cos\theta)$，雅可比行列式为 $abc\,r^2\sin\theta$。题给上叶锥面与椭球上部围成的区域对应 $0\le r\le1,\ 0\le\theta\le\pi/4,\ 0\le\varphi\le2\pi$。体积为
-
-$$
-2\pi abc\int_0^1 r^2\,\,\mathrm{d} r\int_0^{\pi/4}\sin\theta\,\,\mathrm{d}\theta
-=\boxed{\frac{\pi abc}{3}(2-\sqrt2)}.
-$$
-
-若取椭球内该上锥以外的另一部分，则由椭球总体积相减得 $\pi abc(2+\sqrt2)/3$；若还取 $z\ge0$ 截断锥外部分，则为 $\sqrt2\pi abc/3$，并多出赤道平面的边界。
+<div class="exam-body" v-pre>
+<p>取 <span class="tex-math">(x,y,z)=(a r\sin\theta\cos\varphi,\ b r\sin\theta\sin\varphi,\ c r\cos\theta)</span>，雅可比行列式为 <span class="tex-math">abc\,r^2\sin\theta</span>。题给上叶锥面与椭球上部围成的区域对应 <span class="tex-math">0\le r\le1,\ 0\le\theta\le\pi/4,\ 0\le\varphi\le2\pi</span>。体积为 <span class="tex-math tex-display">2\pi abc\int_0^1 r^2\,\,\mathrm{d}r\int_0^{\pi/4}\sin\theta\,\,\mathrm{d}\theta
+=\boxed{\frac{\pi abc}{3}(2-\sqrt2)}.</span> 若取椭球内该上锥以外的另一部分，则由椭球总体积相减得 <span class="tex-math">\pi abc(2+\sqrt2)/3</span>；若还取 <span class="tex-math">z\ge0</span> 截断锥外部分，则为 <span class="tex-math">\sqrt2\pi abc/3</span>，并多出赤道平面的边界。</p>
+</div>
 
 ## 六、（10 分）
 
-该有界区域为 $x,y,z\ge0$、$1\le x+y+2z\le2$。在其内部作变量替换 $(x,y,z)\mapsto(x,y,t)$，其中 $t=x+y+2z$，体积元为 $\frac12\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} t$。对固定 $t\in[1,2]$，投影为 $x,y\ge0$、$x+y\le t$ 的直角三角形，面积 $t^2/2$。因此
-
-$$
-\iiint_\Omega\frac{\,\mathrm{d} V}{(x+y+2z)^2}
-=\frac12\int_1^2\frac{t^2/2}{t^2}\,\,\mathrm{d} t
-=\boxed{\frac14}.
-$$
+<div class="exam-body" v-pre>
+<p>该有界区域为 <span class="tex-math">x,y,z\ge0</span>、<span class="tex-math">1\le x+y+2z\le2</span>。在其内部作变量替换 <span class="tex-math">(x,y,z)\mapsto(x,y,t)</span>，其中 <span class="tex-math">t=x+y+2z</span>，体积元为 <span class="tex-math">\frac12\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}t</span>。对固定 <span class="tex-math">t\in[1,2]</span>，投影为 <span class="tex-math">x,y\ge0</span>、<span class="tex-math">x+y\le t</span> 的直角三角形，面积 <span class="tex-math">t^2/2</span>。因此 <span class="tex-math tex-display">\iiint_\Omega\frac{\,\mathrm{d}V}{(x+y+2z)^2}
+=\frac12\int_1^2\frac{t^2/2}{t^2}\,\,\mathrm{d}t
+=\boxed{\frac14}.</span></p>
+</div>
 
 ## 七、（10 分）
 
-原积分域为 $0\le x_n\le x_{n-1}\le\cdots\le x_1\le1$。固定 $x_n=t$，其余变量位于 $[t,1]^{n-1}$ 的一个有序部分。立方体按各坐标排列分成 $(n-1)!$ 个体积相等的部分，重合边界零测，所以截体积为 $(1-t)^{n-1}/(n-1)!$。由连续性可交换积分次序，得到
-
-$$
-\boxed{I_n=\frac1{(n-1)!}\int_0^1f(t)(1-t)^{n-1}\,\,\mathrm{d} t}.
-$$
-
-$n=1$ 时该式同样成立。
+<div class="exam-body" v-pre>
+<p>原积分域为 <span class="tex-math">0\le x_n\le x_{n-1}\le\cdots\le x_1\le1</span>。固定 <span class="tex-math">x_n=t</span>，其余变量位于 <span class="tex-math">[t,1]^{n-1}</span> 的一个有序部分。立方体按各坐标排列分成 <span class="tex-math">(n-1)!</span> 个体积相等的部分，重合边界零测，所以截体积为 <span class="tex-math">(1-t)^{n-1}/(n-1)!</span>。由连续性可交换积分次序，得到 <span class="tex-math tex-display">\boxed{I_n=\frac1{(n-1)!}\int_0^1f(t)(1-t)^{n-1}\,\,\mathrm{d}t}.</span> <span class="tex-math">n=1</span> 时该式同样成立。</p>
+</div>
 
 ## 八、（12 分）
 
-取极坐标，记 $c=\cos\theta+\sin\theta$。则
-
-$$
-I=\int_{-\pi/4}^{7\pi/4}A(c(\theta))\,\,\mathrm{d}\theta,\qquad
-A(c)=\int_0^1r^2|r-c|\,\,\mathrm{d} r
+<div class="exam-body" v-pre>
+<p>取极坐标，记 <span class="tex-math">c=\cos\theta+\sin\theta</span>。则 <span class="tex-math tex-display">I=\int_{-\pi/4}^{7\pi/4}A(c(\theta))\,\,\mathrm{d}\theta,\qquad
+A(c)=\int_0^1r^2|r-c|\,\,\mathrm{d}r
 =\begin{cases}
-1/4-c/3,&c\le0,\\
-1/4-c/3+c^4/6,&0\le c\le1,\\
-c/3-1/4,&c\ge1.
-\end{cases}
-$$
-
-$c\ge1$ 的区间为 $[0,\pi/2]$，贡献 $2/3-\pi/8$；
-$c\le0$ 的区间为 $[3\pi/4,7\pi/4]$，贡献 $\pi/4+2\sqrt2/3$。
-其余两个区间对称，均可令 $c=\cos t-\sin t$，$0\le t\le\pi/4$。其中
-
-$$
-\int_0^{\pi/4}c\,\,\mathrm{d} t=\sqrt2-1,\qquad
-\int_0^{\pi/4}c^4\,\,\mathrm{d} t=\int_0^{\pi/4}(1-\sin2t)^2\,\,\mathrm{d} t
-=\frac{3\pi}{8}-1.
-$$
-
-两侧贡献合计
-
-$$
-2\left[\frac{\pi}{16}-\frac{\sqrt2-1}{3}
+1/4-c/3,&amp;c\le0,\\
+1/4-c/3+c^4/6,&amp;0\le c\le1,\\
+c/3-1/4,&amp;c\ge1.
+\end{cases}</span> <span class="tex-math">c\ge1</span> 的区间为 <span class="tex-math">[0,\pi/2]</span>，贡献 <span class="tex-math">2/3-\pi/8</span>； <span class="tex-math">c\le0</span> 的区间为 <span class="tex-math">[3\pi/4,7\pi/4]</span>，贡献 <span class="tex-math">\pi/4+2\sqrt2/3</span>。 其余两个区间对称，均可令 <span class="tex-math">c=\cos t-\sin t</span>，<span class="tex-math">0\le t\le\pi/4</span>。其中 <span class="tex-math tex-display">\int_0^{\pi/4}c\,\,\mathrm{d}t=\sqrt2-1,\qquad
+\int_0^{\pi/4}c^4\,\,\mathrm{d}t=\int_0^{\pi/4}(1-\sin2t)^2\,\,\mathrm{d}t
+=\frac{3\pi}{8}-1.</span> 两侧贡献合计 <span class="tex-math tex-display">2\left[\frac{\pi}{16}-\frac{\sqrt2-1}{3}
 +\frac16\left(\frac{3\pi}{8}-1\right)\right]
-=\frac\pi4+\frac13-\frac{2\sqrt2}{3}.
-$$
-
-相加得 $\boxed{I=1+3\pi/8}$。
+=\frac\pi4+\frac13-\frac{2\sqrt2}{3}.</span> 相加得 <span class="tex-math">\boxed{I=1+3\pi/8}</span>。</p>
+</div>
 
 ## 九、（8 分）
 
-交换 $x,y$ 保持区域与体积不变。由奇性，
-
-$$
-2I=\iiint_\Omega [f(x-y+z)+f(y-x+z)]\,\,\mathrm{d} V
-=\iiint_\Omega [f(x-y+z)-f(x-y-z)]\,\,\mathrm{d} V.
-$$
-
-由 $f$ 严格递增，差在 $z\ge0$ 上非负，在 $z>0$ 的非空内部严格正。由于被积函数连续，故 $\boxed{I>0}$。
+<div class="exam-body" v-pre>
+<p>交换 <span class="tex-math">x,y</span> 保持区域与体积不变。由奇性， <span class="tex-math tex-display">2I=\iiint_\Omega [f(x-y+z)+f(y-x+z)]\,\,\mathrm{d}V
+=\iiint_\Omega [f(x-y+z)-f(x-y-z)]\,\,\mathrm{d}V.</span> 由 <span class="tex-math">f</span> 严格递增，差在 <span class="tex-math">z\ge0</span> 上非负，在 <span class="tex-math">z&gt;0</span> 的非空内部严格正。由于被积函数连续，故 <span class="tex-math">\boxed{I&gt;0}</span>。</p>
+</div>

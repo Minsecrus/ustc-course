@@ -10,152 +10,104 @@ title: "2023 年秋季学期数学分析 B1 期中试卷参考解答"
 
 </div>
 
-1. 证明：$\forall\varepsilon>0$，由 $\lim\limits_{n\to\infty}a_n=c$ 知，$\exists N_1\in\mathbb{N}$，s.t. $c-\varepsilon<a_n<c+\varepsilon$ $(n>N_1)$。
-   由 $\lim\limits_{n\to\infty}b_n=c$ 知，$\exists N_2\in\mathbb{N}$，s.t. $c-\varepsilon<b_n<c+\varepsilon$ $(n>N_2)$。（3分）
-
-   于是取 $N=\max\{N_1,N_2\}$，则当 $n>N$ 时，$c-\varepsilon<\max\{a_n,b_n\}<c+\varepsilon$。故有 $\lim\limits_{n\to\infty}\max\{a_n,b_n\}=c$。（6分）
-
-2. （每小题 6 分，共 36 分）
-
-   1. 令 $\dfrac{2}{n-1}=\dfrac1t$，则
-
-      $$
-      \begin{aligned}
-      \text{原式}&=\lim_{n\to\infty}\left(1+\frac{2}{n-1}\right)^n
-      =\lim_{t\to+\infty}\left(1+\frac1t\right)^{2t+1}\\
-      &=\left(\lim_{t\to+\infty}\left(1+\frac1t\right)^t\right)^2\cdot
-      \lim_{t\to\infty}\left(1+\frac1t\right)=\mathrm{e}^2.
-      \end{aligned}
-      $$
-
-   2. 
-
-   $$
-   \text{原式}=\lim_{n\to\infty}n^k\left(\left(1+\frac1n\right)^k-1\right)
-   =\lim_{n\to\infty}n^k\left(1+\frac kn+o\left(\frac1n\right)-1\right)
-   =\lim_{n\to\infty}\frac{k}{n^{1-k} }=0.
-   $$
-
-   3. 
-
-   $$
-   \text{原式}=\lim_{x\to0}\frac{1+\frac{x+x^2}{4}+o(x)-1}{2x}=\frac18.
-   $$
-
-   4. 
-
-   $$
-   \text{原式}=\lim_{x\to0}\frac{1-\frac{x^2}{2}+\frac{x^4}{4!}+o(x^4)-\left(1-\frac{x^2}{2}+\frac12\left(-\frac{x^2}{2}\right)^2+o(x^4)\right)}{x^4}=-\frac1{12}.
-   $$
-
-   5. 
-
-   $$
-   \text{原式}=\mathrm{e}^{\lim\limits_{x\to a}\frac{\ln\frac{\sin x}{\sin a} }{x-a} }
-   =\mathrm{e}^{\lim\limits_{x\to a}\frac{\sin a}{\sin x}\cdot\frac{\cos x}{\sin a} }=\mathrm{e}^{\cot a}.
-   $$
-
-   6. 
-
-   $$
-   \begin{aligned}
-   f(x)=\ln(\cos x)&=\ln\left(1-\frac12x^2+\frac1{4!}x^4+o(x^4)\right)\\
-   &=-\frac12x^2+\frac1{4!}x^4+o(x^4)
-   -\frac12\left(-\frac12x^2+\frac1{4!}x^4+o(x^4)\right)^2+o(x^4)\\
-   &=-\frac12x^2-\frac1{12}x^4+o(x^4).
-   \end{aligned}
-   $$
-
-      注：每题 6 分，可能有多种做法。
-
-3. （每小题 8 分，共 16 分）
-
-   1. 参数 $t$ 对应的点处切线的斜率为
-
-      $$
-      k(t)=\frac{\,\mathrm{d} y}{\,\mathrm{d} x}=\frac{\mathrm{d}(t\sin t)}{\mathrm{d}(t\cos t)}=\frac{t\cos t+\sin t}{-t\sin t+\cos t}.
-      $$
-
-      点 $\left(0,\dfrac\pi2\right)$ 处对应的参数值为 $t=\dfrac\pi2$，代入得斜率为 $k\left(\dfrac\pi2\right)=-\dfrac2\pi$。（4分）
-
-      故切线方程为 $y=\dfrac\pi2-\dfrac2\pi x$。（6分）
-
-   2. $\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}(x^2+x+1)=1$，$\lim\limits_{x\to0^-}f(x)=\lim\limits_{x\to0^-}(a\sin x+b)=b$，$f(0)=1$。故当 $b=1$ 时，$f(x)$ 连续。（3分）
-
-      $$
-      f'_+(0)=\lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^+}\frac{x^2+x}{x}=1,
-      $$
-
-      $$
-      f'_-(0)=\lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^-}\frac{a\sin x+b-1}{x}=a.
-      $$
-
-      故 $a=1$，$b=1$ 时，$f(x)$ 在 $(-\infty,+\infty)$ 上可导。（6分）
-
-      $f(x)$ 可导时，它在 $x=0$ 处的微分为 $\mathrm{d}f|_{x=0}=f'(0)\,\mathrm{d} x=\mathrm{d}x$。（8分）
-
-4. (1) 由 $f'(x)=2\cos2x-1=0$ 得驻点为 $x=\pm\dfrac\pi6$。（2分）
-
-   所求最值必在
-
-   $$
-   \left\{f\left(-\frac\pi2\right),f\left(\frac\pi2\right),f\left(-\frac\pi6\right),f\left(\frac\pi6\right)\right\}
-   =\left\{\frac\pi2,-\frac\pi2,\frac\pi6-\frac{\sqrt3}{2},\frac{\sqrt3}{2}-\frac\pi6\right\}
-   $$
-
-   中，故最大值为 $f\left(-\frac\pi2\right)=\frac\pi2$，最小值为 $f\left(\frac\pi2\right)=-\frac\pi2$。（6分）
-
-   (2) 由 $f''(x)=-4\sin2x=0$ 得 $x=0$。（2分）
-
-   在 $\left(-\frac\pi2,0\right)$ 上 $f''(x)>0$，故 $f(x)$ 凸；在 $\left(0,\frac\pi2\right)$ 上 $f''(x)<0$，故 $f(x)$ 凹。故曲线有唯一的拐点为 $(0,0)$。（6分）
-
-5. 证明：不妨设 $f(a)>0$（$f(a)<0$ 的情形类似可证），则
-
-   $$
-   f(b)>0,\quad f\left(\frac{a+b}{2}\right)<0.
-   $$
-
-   （2分）
-
-   由零点定理，$\exists\,\xi_1\in\left(a,\frac{a+b}{2}\right)$ 和 $\xi_2\in\left(\frac{a+b}{2},b\right)$ 使得 $f(\xi_1)=0=f(\xi_2)$。（4分）
-
-   令 $F(x)=\mathrm{e}^{-x}\cdot f(x)$，则 $F(\xi_1)=F(\xi_2)=0$。（6分）
-
-   由 Rolle 中值定理知，存在 $\xi\in(\xi_1,\xi_2)$ 使得 $F'(\xi)=\mathrm{e}^{-\xi}\bigl(f'(\xi)-f(\xi)\bigr)=0$，即 $f'(\xi)=f(\xi)$。（10分）
-
-6. 证明：(1) 首先，$f(x)$ 在 $[a,b]$ 上连续：$\forall x\in[a,b]$，由 $|f(y)-f(x)|<k|y-x|\to0$ $(y\to x)$ 知，$\lim\limits_{y\to x}\bigl(f(y)-f(x)\bigr)=0$，即 $f$ 在 $x$ 处连续。（2分）
-
-   设 $F(x)=f(x)-x$，则 $F(a)=f(a)-a\ge0$，$F(b)=f(b)-b\le0$。由连续函数零点定理知，$\exists\,x^*$，s.t. $F(x^*)=0$，即 $f(x^*)=x^*$，故不动点存在。（4分）
-
-   又若 $x^{**}$ 也是不动点，则 $|x^{**}-x^*|=|f(x^{**})-f(x^*)|\le k|x^{**}-x^*|$，由 $k<1$ 知 $x^{**}=x^*$。即不动点存在且唯一。（6分）
-
-   (2) $|x_{n+1}-x^*|=|f(x_n)-f(x^*)|\le k|x_n-x^*|\le\cdots\le k^n|x_1-x^*|\to0$，$n\to\infty$。故 $\{x_n\}$ 收敛于 $f(x)$ 的不动点 $x^*$。（12分）
-
-7. 证明：$\forall x,y\in[0,1]$，$\exists\,\xi\in(0,1)$，s.t.
-
-   $$
-   f(y)=f(x)+f'(x)(y-x)+\frac{f''(\xi)}{2}(y-x)^2.
-   $$
-
-   （2分）
-
-   分别代入 $y=0$ 和 $y=1$ 得
-
-   $$
-   \begin{cases}
-   f(0)=f(x)+f'(x)(-x)+\dfrac{f''(\xi_1)}{2}x^2,\\[6pt]
-   f(1)=f(x)+f'(x)(1-x)+\dfrac{f''(\xi_2)}{2}(1-x)^2.
-   \end{cases}
-   $$
-
-   （4分）
-
-   两式相减得：$f'(x)=\dfrac{f''(\xi_1)}{2}x^2-\dfrac{f''(\xi_2)}{2}(1-x)^2$。（6分）
-
-   故得
-
-   $$
-   |f'(x)|\le\left|\frac{f''(\xi_1)}{2}\right|x^2+\left|\frac{f''(\xi_2)}{2}\right|(1-x)^2\le x^2+(1-x)^2\le1,\quad\forall x\in[0,1].
-   $$
-
-   （8分）
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\forall\varepsilon&gt;0</span>，由 <span class="tex-math">\lim\limits_{n\to\infty}a_n=c</span> 知，<span class="tex-math">\exists N_1\in\mathbb{N}</span>，s.t. <span class="tex-math">c-\varepsilon&lt;a_n&lt;c+\varepsilon</span> <span class="tex-math">(n&gt;N_1)</span>。 由 <span class="tex-math">\lim\limits_{n\to\infty}b_n=c</span> 知，<span class="tex-math">\exists N_2\in\mathbb{N}</span>，s.t. <span class="tex-math">c-\varepsilon&lt;b_n&lt;c+\varepsilon</span> <span class="tex-math">(n&gt;N_2)</span>。（3分）</p>
+<p>于是取 <span class="tex-math">N=\max\{N_1,N_2\}</span>，则当 <span class="tex-math">n&gt;N</span> 时，<span class="tex-math">c-\varepsilon&lt;\max\{a_n,b_n\}&lt;c+\varepsilon</span>。故有 <span class="tex-math">\lim\limits_{n\to\infty}\max\{a_n,b_n\}=c</span>。（6分）</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>（每小题 6 分，共 36 分）</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>令 <span class="tex-math">\dfrac{2}{n-1}=\dfrac1t</span>，则 <span class="tex-math tex-display">\begin{align*}
+\text{原式}&amp;=\lim_{n\to\infty}\left(1+\frac{2}{n-1}\right)^n
+=\lim_{t\to+\infty}\left(1+\frac1t\right)^{2t+1}\\
+&amp;=\left(\lim_{t\to+\infty}\left(1+\frac1t\right)^t\right)^2\cdot
+\lim_{t\to\infty}\left(1+\frac1t\right)=\mathrm{e}^2.
+\end{align*}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\text{原式}=\lim_{n\to\infty}n^k\left(\left(1+\frac1n\right)^k-1\right)
+=\lim_{n\to\infty}n^k\left(1+\frac kn+o\left(\frac1n\right)-1\right)
+=\lim_{n\to\infty}\frac{k}{n^{1-k}}=0.</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\text{原式}=\lim_{x\to0}\frac{1+\frac{x+x^2}{4}+o(x)-1}{2x}=\frac18.</span></p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\text{原式}=\lim_{x\to0}\frac{1-\frac{x^2}{2}+\frac{x^4}{4!}+o(x^4)-\left(1-\frac{x^2}{2}+\frac12\left(-\frac{x^2}{2}\right)^2+o(x^4)\right)}{x^4}=-\frac1{12}.</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\text{原式}=\mathrm{e}^{\lim\limits_{x\to a}\frac{\ln\frac{\sin x}{\sin a}}{x-a}}
+=\mathrm{e}^{\lim\limits_{x\to a}\frac{\sin a}{\sin x}\cdot\frac{\cos x}{\sin a}}=\mathrm{e}^{\cot a}.</span></p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">\begin{align*}
+f(x)=\ln(\cos x)&amp;=\ln\left(1-\frac12x^2+\frac1{4!}x^4+o(x^4)\right)\\
+&amp;=-\frac12x^2+\frac1{4!}x^4+o(x^4)
+-\frac12\left(-\frac12x^2+\frac1{4!}x^4+o(x^4)\right)^2+o(x^4)\\
+&amp;=-\frac12x^2-\frac1{12}x^4+o(x^4).
+\end{align*}</span> 注：每题 6 分，可能有多种做法。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>（每小题 8 分，共 16 分）</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>参数 <span class="tex-math">t</span> 对应的点处切线的斜率为 <span class="tex-math tex-display">k(t)=\frac{\,\mathrm{d}y}{\,\mathrm{d}x}=\frac{\mathrm{d}(t\sin t)}{\mathrm{d}(t\cos t)}=\frac{t\cos t+\sin t}{-t\sin t+\cos t}.</span> 点 <span class="tex-math">\left(0,\dfrac\pi2\right)</span> 处对应的参数值为 <span class="tex-math">t=\dfrac\pi2</span>，代入得斜率为 <span class="tex-math">k\left(\dfrac\pi2\right)=-\dfrac2\pi</span>。（4分）</p>
+<p>故切线方程为 <span class="tex-math">y=\dfrac\pi2-\dfrac2\pi x</span>。（6分）</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><span class="tex-math">\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}(x^2+x+1)=1</span>，<span class="tex-math">\lim\limits_{x\to0^-}f(x)=\lim\limits_{x\to0^-}(a\sin x+b)=b</span>，<span class="tex-math">f(0)=1</span>。故当 <span class="tex-math">b=1</span> 时，<span class="tex-math">f(x)</span> 连续。（3分）</p>
+<p><span class="tex-math tex-display">f'_+(0)=\lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^+}\frac{x^2+x}{x}=1,</span> <span class="tex-math tex-display">f'_-(0)=\lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^-}\frac{a\sin x+b-1}{x}=a.</span> 故 <span class="tex-math">a=1</span>，<span class="tex-math">b=1</span> 时，<span class="tex-math">f(x)</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 上可导。（6分）</p>
+<p><span class="tex-math">f(x)</span> 可导时，它在 <span class="tex-math">x=0</span> 处的微分为 <span class="tex-math">\mathrm{d}f|_{x=0}=f'(0)\,\mathrm{d}x=\mathrm{d}x</span>。（8分）</p>
+</dd>
+</dl>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>(1) 由 <span class="tex-math">f'(x)=2\cos2x-1=0</span> 得驻点为 <span class="tex-math">x=\pm\dfrac\pi6</span>。（2分）</p>
+<p>所求最值必在 <span class="tex-math tex-display">\left\{f\left(-\frac\pi2\right),f\left(\frac\pi2\right),f\left(-\frac\pi6\right),f\left(\frac\pi6\right)\right\}
+=\left\{\frac\pi2,-\frac\pi2,\frac\pi6-\frac{\sqrt3}{2},\frac{\sqrt3}{2}-\frac\pi6\right\}</span> 中，故最大值为 <span class="tex-math">f\left(-\frac\pi2\right)=\frac\pi2</span>，最小值为 <span class="tex-math">f\left(\frac\pi2\right)=-\frac\pi2</span>。（6分）</p>
+<p>(2) 由 <span class="tex-math">f''(x)=-4\sin2x=0</span> 得 <span class="tex-math">x=0</span>。（2分）</p>
+<p>在 <span class="tex-math">\left(-\frac\pi2,0\right)</span> 上 <span class="tex-math">f''(x)&gt;0</span>，故 <span class="tex-math">f(x)</span> 凸；在 <span class="tex-math">\left(0,\frac\pi2\right)</span> 上 <span class="tex-math">f''(x)&lt;0</span>，故 <span class="tex-math">f(x)</span> 凹。故曲线有唯一的拐点为 <span class="tex-math">(0,0)</span>。（6分）</p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>证明：不妨设 <span class="tex-math">f(a)&gt;0</span>（<span class="tex-math">f(a)&lt;0</span> 的情形类似可证），则 <span class="tex-math tex-display">f(b)&gt;0,\quad f\left(\frac{a+b}{2}\right)&lt;0.</span>（2分）</p>
+<p>由零点定理，<span class="tex-math">\exists\,\xi_1\in\left(a,\frac{a+b}{2}\right)</span> 和 <span class="tex-math">\xi_2\in\left(\frac{a+b}{2},b\right)</span> 使得 <span class="tex-math">f(\xi_1)=0=f(\xi_2)</span>。（4分）</p>
+<p>令 <span class="tex-math">F(x)=\mathrm{e}^{-x}\cdot f(x)</span>，则 <span class="tex-math">F(\xi_1)=F(\xi_2)=0</span>。（6分）</p>
+<p>由 Rolle 中值定理知，存在 <span class="tex-math">\xi\in(\xi_1,\xi_2)</span> 使得 <span class="tex-math">F'(\xi)=\mathrm{e}^{-\xi}\bigl(f'(\xi)-f(\xi)\bigr)=0</span>，即 <span class="tex-math">f'(\xi)=f(\xi)</span>。（10分）</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>证明：(1) 首先，<span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上连续：<span class="tex-math">\forall x\in[a,b]</span>，由 <span class="tex-math">|f(y)-f(x)|&lt;k|y-x|\to0</span> <span class="tex-math">(y\to x)</span> 知，<span class="tex-math">\lim\limits_{y\to x}\bigl(f(y)-f(x)\bigr)=0</span>，即 <span class="tex-math">f</span> 在 <span class="tex-math">x</span> 处连续。（2分）</p>
+<p>设 <span class="tex-math">F(x)=f(x)-x</span>，则 <span class="tex-math">F(a)=f(a)-a\ge0</span>，<span class="tex-math">F(b)=f(b)-b\le0</span>。由连续函数零点定理知，<span class="tex-math">\exists\,x^*</span>，s.t. <span class="tex-math">F(x^*)=0</span>，即 <span class="tex-math">f(x^*)=x^*</span>，故不动点存在。（4分）</p>
+<p>又若 <span class="tex-math">x^{**}</span> 也是不动点，则 <span class="tex-math">|x^{**}-x^*|=|f(x^{**})-f(x^*)|\le k|x^{**}-x^*|</span>，由 <span class="tex-math">k&lt;1</span> 知 <span class="tex-math">x^{**}=x^*</span>。即不动点存在且唯一。（6分）</p>
+<p>(2) <span class="tex-math">|x_{n+1}-x^*|=|f(x_n)-f(x^*)|\le k|x_n-x^*|\le\cdots\le k^n|x_1-x^*|\to0</span>，<span class="tex-math">n\to\infty</span>。故 <span class="tex-math">\{x_n\}</span> 收敛于 <span class="tex-math">f(x)</span> 的不动点 <span class="tex-math">x^*</span>。（12分）</p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\forall x,y\in[0,1]</span>，<span class="tex-math">\exists\,\xi\in(0,1)</span>，s.t. <span class="tex-math tex-display">f(y)=f(x)+f'(x)(y-x)+\frac{f''(\xi)}{2}(y-x)^2.</span>（2分）</p>
+<p>分别代入 <span class="tex-math">y=0</span> 和 <span class="tex-math">y=1</span> 得 <span class="tex-math tex-display">\begin{cases}
+f(0)=f(x)+f'(x)(-x)+\dfrac{f''(\xi_1)}{2}x^2,\\[6pt]
+f(1)=f(x)+f'(x)(1-x)+\dfrac{f''(\xi_2)}{2}(1-x)^2.
+\end{cases}</span>（4分）</p>
+<p>两式相减得：<span class="tex-math">f'(x)=\dfrac{f''(\xi_1)}{2}x^2-\dfrac{f''(\xi_2)}{2}(1-x)^2</span>。（6分）</p>
+<p>故得 <span class="tex-math tex-display">|f'(x)|\le\left|\frac{f''(\xi_1)}{2}\right|x^2+\left|\frac{f''(\xi_2)}{2}\right|(1-x)^2\le x^2+(1-x)^2\le1,\quad\forall x\in[0,1].</span>（8分）</p>
+</dd>
+</dl>
+</div>

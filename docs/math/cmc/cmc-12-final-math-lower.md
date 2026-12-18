@@ -12,78 +12,70 @@ title: "第 12 届全国大学生数学竞赛决赛（数学类低年级组）�
 
 ## 一、填空题（本题 20 分，每小题 5 分）
 
-1. 设 $\Omega:(x-2)^2+(y-3)^2+(z-4)^2\le 1$，则积分
-
-   $$
-   \iiint_{\Omega}\left(x^2+2y^2+3z^2\right)\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z=\underline{ }.
-   $$
-
-2. 设 $x_n=\displaystyle\sum_{k=1}^{n}\frac{e^{k^2} }{k}$，$y_n=\displaystyle\int_0^n e^{x^2}\,\mathrm{d} x$，则 $\displaystyle\lim_{n\to\infty}\frac{x_n}{y_n}=$ ______ .
-
-3. 矩阵 $\begin{pmatrix}
-   1&0&1&0&0\\
-   0&1&0&1&0\\
-   0&0&1&0&1\\
-   0&0&0&1&0\\
-   0&0&0&0&1
-   \end{pmatrix}$ 的 Jordan 标准型为 ______ .
-
-4. 设 $A$ 为 $2021$ 阶对称矩阵，$A$ 的每一行均为 $1,2,\cdots,2021$ 的一个排列，则 $A$ 的迹 $\operatorname{tr}A=$ ______ .
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1、</span></dt>
+<dd>
+<p>设 <span class="tex-math">\Omega:(x-2)^2+(y-3)^2+(z-4)^2\le 1</span>，则积分 <span class="tex-math tex-display">\iiint_{\Omega}\left(x^2+2y^2+3z^2\right)\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=\underline{\hspace{2cm}}.</span></p>
+</dd>
+<dt><span>2、</span></dt>
+<dd>
+<p>设 <span class="tex-math">x_n=\displaystyle\sum_{k=1}^{n}\frac{e^{k^2}}{k}</span>，<span class="tex-math">y_n=\displaystyle\int_0^n e^{x^2}\,\mathrm{d}x</span>，则 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{x_n}{y_n}=</span><span class="blank"></span>.</p>
+</dd>
+<dt><span>3、</span></dt>
+<dd>
+<p>矩阵 <span class="tex-math">\begin{pmatrix}
+1&amp;0&amp;1&amp;0&amp;0\\
+0&amp;1&amp;0&amp;1&amp;0\\
+0&amp;0&amp;1&amp;0&amp;1\\
+0&amp;0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;0&amp;1
+\end{pmatrix}</span> 的 Jordan 标准型为<span class="blank"></span>.</p>
+</dd>
+<dt><span>4、</span></dt>
+<dd>
+<p>设 <span class="tex-math">A</span> 为 <span class="tex-math">2021</span> 阶对称矩阵，<span class="tex-math">A</span> 的每一行均为 <span class="tex-math">1,2,\cdots,2021</span> 的一个排列，则 <span class="tex-math">A</span> 的迹 <span class="tex-math">\operatorname{tr}A=</span><span class="blank"></span>.</p>
+</dd>
+</dl>
+</div>
 
 ## 二、（15 分）
 
-给定 $yOz$ 平面上的圆 $C:y=\sqrt{3}+\cos\theta,\ z=1+\sin\theta\ (\theta\in[0,2\pi])$.
-
-1、求 $C$ 绕 $z$ 轴旋转所得到的环面 $S$ 的隐式方程.
-
-2、设 $z_0\ge 0$，以 $M(0,0,z_0)$ 为顶点的两个锥面 $S_1$ 和 $S_2$ 的半顶角之差为 $\pi/3$，且均与环面 $S$ 相切（每条母线都与环面相切），求 $z_0$ 和 $S_1,S_2$ 的隐式方程.
+<div class="exam-body" v-pre>
+<p>给定 <span class="tex-math">yOz</span> 平面上的圆 <span class="tex-math">C:y=\sqrt{3}+\cos\theta,\ z=1+\sin\theta\ (\theta\in[0,2\pi])</span>.</p>
+<p>1、求 <span class="tex-math">C</span> 绕 <span class="tex-math">z</span> 轴旋转所得到的环面 <span class="tex-math">S</span> 的隐式方程.</p>
+<p>2、设 <span class="tex-math">z_0\ge 0</span>，以 <span class="tex-math">M(0,0,z_0)</span> 为顶点的两个锥面 <span class="tex-math">S_1</span> 和 <span class="tex-math">S_2</span> 的半顶角之差为 <span class="tex-math">\pi/3</span>，且均与环面 <span class="tex-math">S</span> 相切（每条母线都与环面相切），求 <span class="tex-math">z_0</span> 和 <span class="tex-math">S_1,S_2</span> 的隐式方程.</p>
+</div>
 
 ## 三、（15 分）
 
-设 $n$ 阶复方阵 $A_1,\cdots,A_{2n}$ 均相似于对角阵，$\mathbb{C}^n$ 表示复 $n$ 维列向量空间. 证明：
-
-1、$\mathbb{C}^n=\ker A_k\oplus\operatorname{Im}A_k$. 这里
-
-$$
-\ker A_k=\left\{\alpha\mid A_k\alpha=0,\alpha\in\mathbb{C}^n\right\},\quad \operatorname{Im}A_k=\left\{A_k\beta\mid\beta\in\mathbb{C}^n\right\}\ (k=1,\dots,2n).
-$$
-
-2、若对所有的 $k<j$ 皆有 $A_kA_j=0\ (k,j=1,2,\cdots,2n)$，则 $A_1,\cdots,A_{2n}$ 中至少有 $n$ 个矩阵为零矩阵.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">n</span> 阶复方阵 <span class="tex-math">A_1,\cdots,A_{2n}</span> 均相似于对角阵，<span class="tex-math">\mathbb{C}^n</span> 表示复 <span class="tex-math">n</span> 维列向量空间. 证明：</p>
+<p>1、<span class="tex-math">\mathbb{C}^n=\ker A_k\oplus\operatorname{Im}A_k</span>. 这里 <span class="tex-math tex-display">\ker A_k=\left\{\alpha\mid A_k\alpha=0,\alpha\in\mathbb{C}^n\right\},\quad \operatorname{Im}A_k=\left\{A_k\beta\mid\beta\in\mathbb{C}^n\right\}\ (k=1,\dots,2n).</span></p>
+<p>2、若对所有的 <span class="tex-math">k&lt;j</span> 皆有 <span class="tex-math">A_kA_j=0\ (k,j=1,2,\cdots,2n)</span>，则 <span class="tex-math">A_1,\cdots,A_{2n}</span> 中至少有 <span class="tex-math">n</span> 个矩阵为零矩阵.</p>
+</div>
 
 ## 四、（20 分）
 
-称实函数 $f$ 满足条件 $(P)$：若 $f$ 在 $[0,1]$ 上非负连续，
-
-$$
-f(1)>f(0)=0,\quad \int_0^1\frac{1}{f(x)}\,\mathrm{d} x=+\infty,
-$$
-
-且对任何 $x_1,x_2\in[0,1]$ 成立 $f\left(\dfrac{x_1+x_2}{2}\right)\ge\dfrac{f(x_1)+f(x_2)}{2}$.
-
-1、令 $c>0$，对于 $f_1(x)=cx$ 和 $f_2(x)=\sqrt{x}$，分别验证 $f_1,f_2$ 是否满足条件 $(P)$，并计算 $\displaystyle\lim_{x\to0^+}\left(f_1(x)-xf_1'(x)\right)^me^{f_1'(x)}$ 和 $\displaystyle\lim_{x\to0^+}\left(f_2(x)-xf_2'(x)\right)^me^{f_2'(x)}$.
-
-2、证明：$\forall m\ge 1$，存在满足条件 $(P)$ 的函数 $f$ 以及趋于零的正数列 $\{x_n\}$，使得 $f$ 在每一点 $x_n$ 可导，且 $\displaystyle\lim_{n\to+\infty}\left(f(x_n)-x_nf'(x_n)\right)^me^{f'(x_n)}=+\infty$.
+<div class="exam-body" v-pre>
+<p>称实函数 <span class="tex-math">f</span> 满足条件 <span class="tex-math">(P)</span>：若 <span class="tex-math">f</span> 在 <span class="tex-math">[0,1]</span> 上非负连续， <span class="tex-math tex-display">f(1)&gt;f(0)=0,\quad \int_0^1\frac{1}{f(x)}\,\mathrm{d}x=+\infty,</span> 且对任何 <span class="tex-math">x_1,x_2\in[0,1]</span> 成立 <span class="tex-math">f\left(\dfrac{x_1+x_2}{2}\right)\ge\dfrac{f(x_1)+f(x_2)}{2}</span>.</p>
+<p>1、令 <span class="tex-math">c&gt;0</span>，对于 <span class="tex-math">f_1(x)=cx</span> 和 <span class="tex-math">f_2(x)=\sqrt{x}</span>，分别验证 <span class="tex-math">f_1,f_2</span> 是否满足条件 <span class="tex-math">(P)</span>，并计算 <span class="tex-math">\displaystyle\lim_{x\to0^+}\left(f_1(x)-xf_1'(x)\right)^me^{f_1'(x)}</span> 和 <span class="tex-math">\displaystyle\lim_{x\to0^+}\left(f_2(x)-xf_2'(x)\right)^me^{f_2'(x)}</span>.</p>
+<p>2、证明：<span class="tex-math">\forall m\ge 1</span>，存在满足条件 <span class="tex-math">(P)</span> 的函数 <span class="tex-math">f</span> 以及趋于零的正数列 <span class="tex-math">\{x_n\}</span>，使得 <span class="tex-math">f</span> 在每一点 <span class="tex-math">x_n</span> 可导，且 <span class="tex-math">\displaystyle\lim_{n\to+\infty}\left(f(x_n)-x_nf'(x_n)\right)^me^{f'(x_n)}=+\infty</span>.</p>
+</div>
 
 ## 五、（15 分）
 
-设 $\alpha,\beta,\alpha_1,\alpha_2,\beta_1,\beta_2$ 和 $A$ 均为实数. 回答以下问题：
-
-1、$\displaystyle\lim_{n\to\infty}\sin(n\alpha+\beta)=A$ 成立的充要条件是什么？
-
-2、$\displaystyle\lim_{n\to\infty}\left(\sin\left(n\alpha_1+\beta_1\right)+\sin\left(n\alpha_2+\beta_2\right)\right)=0$ 成立的充要条件是什么？
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\alpha,\beta,\alpha_1,\alpha_2,\beta_1,\beta_2</span> 和 <span class="tex-math">A</span> 均为实数. 回答以下问题：</p>
+<p>1、<span class="tex-math">\displaystyle\lim_{n\to\infty}\sin(n\alpha+\beta)=A</span> 成立的充要条件是什么？</p>
+<p>2、<span class="tex-math">\displaystyle\lim_{n\to\infty}\left(\sin\left(n\alpha_1+\beta_1\right)+\sin\left(n\alpha_2+\beta_2\right)\right)=0</span> 成立的充要条件是什么？</p>
+</div>
 
 ## 六、（15 分）
 
-设 $g$ 为 $\mathbb{R}$ 上恒正的连续函数，对于正整数 $n$ 以及 $x_0,y_0\in\mathbb{R}$，考怨（原文如此）微分方程
-
-$$
-\begin{cases}y'(x)=y^{\frac{1}{2n+1} }(x)g(x),\\ y\left(x_0\right)=y_0.\end{cases}\tag{1}
-$$
-
-证明：
-
-1、方程 (1) 有定义在整个 $\mathbb{R}$ 上的解（称为**全局解**）；
-
-2、若 $y_0=0$ 则方程 (1) 有无穷多个全局解；
-
-3、若 $y=y(x)$ 是方程 (1) 的解，则 $y$ 在 $\mathbb{R}$ 上非负，或在 $\mathbb{R}$ 上非正.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">g</span> 为 <span class="tex-math">\mathbb{R}</span> 上恒正的连续函数，对于正整数 <span class="tex-math">n</span> 以及 <span class="tex-math">x_0,y_0\in\mathbb{R}</span>，考怨（原文如此）微分方程 <span class="tex-math tex-display">\begin{cases}y'(x)=y^{\frac{1}{2n+1}}(x)g(x),\\ y\left(x_0\right)=y_0.\end{cases}\tag{1}</span> 证明：</p>
+<p>1、方程 (1) 有定义在整个 <span class="tex-math">\mathbb{R}</span> 上的解（称为<strong>全局解</strong>）；</p>
+<p>2、若 <span class="tex-math">y_0=0</span> 则方程 (1) 有无穷多个全局解；</p>
+<p>3、若 <span class="tex-math">y=y(x)</span> 是方程 (1) 的解，则 <span class="tex-math">y</span> 在 <span class="tex-math">\mathbb{R}</span> 上非负，或在 <span class="tex-math">\mathbb{R}</span> 上非正.</p>
+</div>

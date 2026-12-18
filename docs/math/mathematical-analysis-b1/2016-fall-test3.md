@@ -10,40 +10,73 @@ title: "2016 年秋季学期数学分析 B1 第三次测试试卷"
 
 </div>
 
-1. （10 分）用 $\varepsilon$--$\delta$ 语言写出函数 $f(x)$ 在闭区间 $[a,b]$ 上黎曼可积的定义。
-
-2. （14 分）求不定积分
-
-   - (1) $\displaystyle\int(1+\sqrt x)^{100}\,dx$；
-
-   - (2) $\displaystyle\int\frac{\arcsin x}{\sqrt{1-x^2} }\cdot\frac{1+x^2}{x^2}\,dx$。
-
-3. （24 分）求积分：
-
-   - (1) $\displaystyle\int_0^{n\pi}x|\sin x|\,dx$，$n$ 是正整数；
-
-   - (2) $\displaystyle\int_0^2\frac{x}{e^x+e^{2-x} }\,dx$；
-
-   - (3) $\displaystyle\int_{-1}^1\frac{dx}{(2-x^2)\sqrt{1-x^2} }$。
-
-4. （8 分）设 $f(x)$ 在 $(0,1]$ 上单调，在 $x=0$ 的邻域无界，且瑕积分 $\displaystyle\int_0^1f(x)\,dx$ 收敛。求证：
-
-   $$
-   \lim_{n\to+\infty}\sum_{k=1}^nf\left(\frac kn\right)\cdot\frac1n=\int_0^1f(x)\,dx.
-   $$
-
-5. （12 分）设 $\displaystyle F(x)=\int_0^xt\sin\frac1t\,dt$，$\displaystyle G(x)=\int_0^x\cos\frac1t\,dt$。求 $F'(0)$，$G'(0)$。
-
-6. （14 分）回答问题并简要说明理由：
-
-   - (1) $f(x)$ 在 $[a,b]$ 上可积，问 $f(x)$ 在 $[a,b]$ 上是否一定有原函数？
-
-   - (2) $f(x)$ 在 $[a,b]$ 上可导，问 $f'(x)$ 在 $[a,b]$ 上是否一定可积？
-
-7. （8 分）设 $n$ 是正整数，计算积分 $\displaystyle\int_0^\pi\cos^nx\cdot\cos nx\,dx$。
-
-8. （10 分）设 $f(x)$ 在 $[0,1]$ 上有连续的一阶导数，$f(0)=0$，$f(1)=1$，且 $f'(x)-f(x)$ 在 $[0,1]$ 上不变号。证明：
-
-   $$
-   \int_0^1\bigl(f'(x)-f(x)\bigr)\,dx>\frac1e.
-   $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>（10 分）用 <span class="tex-math">\varepsilon</span>–<span class="tex-math">\delta</span> 语言写出函数 <span class="tex-math">f(x)</span> 在闭区间 <span class="tex-math">[a,b]</span> 上黎曼可积的定义。</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>（14 分）求不定积分</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int(1+\sqrt x)^{100}\,dx</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int\frac{\arcsin x}{\sqrt{1-x^2}}\cdot\frac{1+x^2}{x^2}\,dx</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>（24 分）求积分：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int_0^{n\pi}x|\sin x|\,dx</span>，<span class="tex-math">n</span> 是正整数；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int_0^2\frac{x}{e^x+e^{2-x}}\,dx</span>；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\int_{-1}^1\frac{dx}{(2-x^2)\sqrt{1-x^2}}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>（8 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">(0,1]</span> 上单调，在 <span class="tex-math">x=0</span> 的邻域无界，且瑕积分 <span class="tex-math">\displaystyle\int_0^1f(x)\,dx</span> 收敛。求证： <span class="tex-math tex-display">\lim_{n\to+\infty}\sum_{k=1}^nf\left(\frac kn\right)\cdot\frac1n=\int_0^1f(x)\,dx.</span></p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>（12 分）设 <span class="tex-math">\displaystyle F(x)=\int_0^xt\sin\frac1t\,dt</span>，<span class="tex-math">\displaystyle G(x)=\int_0^x\cos\frac1t\,dt</span>。求 <span class="tex-math">F'(0)</span>，<span class="tex-math">G'(0)</span>。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>（14 分）回答问题并简要说明理由：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上可积，问 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上是否一定有原函数？</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上可导，问 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[a,b]</span> 上是否一定可积？</p>
+</dd>
+</dl>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>（8 分）设 <span class="tex-math">n</span> 是正整数，计算积分 <span class="tex-math">\displaystyle\int_0^\pi\cos^nx\cdot\cos nx\,dx</span>。</p>
+</dd>
+<dt><span>八、</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上有连续的一阶导数，<span class="tex-math">f(0)=0</span>，<span class="tex-math">f(1)=1</span>，且 <span class="tex-math">f'(x)-f(x)</span> 在 <span class="tex-math">[0,1]</span> 上不变号。证明： <span class="tex-math tex-display">\int_0^1\bigl(f'(x)-f(x)\bigr)\,dx&gt;\frac1e.</span></p>
+</dd>
+</dl>
+</div>

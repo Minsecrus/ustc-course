@@ -10,299 +10,125 @@ title: "2019 年秋季学期微分几何期中试卷参考解答"
 
 </div>
 
-1. *Proof.* 计算可知
-
-   $$
-   \mathbf{r}_u = (1, 0, f_u),\quad \mathbf{r}_v = (0, 1, f_v),\quad \mathbf{n} = \frac{(-f_u, -f_v, 1)}{\sqrt{1 + f_u^2 + f_v^2} },
-   $$
-
-   $$
-   \mathbf{r}_{uu} = (0, 0, f_{uu}),\quad \mathbf{r}_{uv} = (0, 0, f_{uv}),\quad \mathbf{r}_{vv} = (0, 0, f_{vv}).
-   $$
-
-   从而得出第一基本量：
-
-   $$
-   \begin{aligned}
-   E &= \langle \mathbf{r}_u, \mathbf{r}_u \rangle = 1 + f_u^2, \\
-     F &= \langle \mathbf{r}_u, \mathbf{r}_v \rangle = f_u f_v, \\
-     G &= \langle \mathbf{r}_v, \mathbf{r}_v \rangle = 1 + f_v^2 \quad\cdots\cdots\ (5')
-   \end{aligned}
-   $$
-
-   第二基本量：
-
-   $$
-   \begin{aligned}
-   L &= \langle \mathbf{r}_{uu}, \mathbf{n} \rangle = \frac{f_{uu} }{\sqrt{1 + f_u^2 + f_v^2} }, \\
-     M &= \langle \mathbf{r}_{uv}, \mathbf{n} \rangle = \frac{f_{uv} }{\sqrt{1 + f_u^2 + f_v^2} }, \\
-     N &= \langle \mathbf{r}_{vv}, \mathbf{n} \rangle = \frac{f_{vv} }{\sqrt{1 + f_u^2 + f_v^2} } \quad\cdots\cdots\ (5')
-   \end{aligned}
-   $$
-
-   Gauss 曲率为：
-
-   $$
-   K = \frac{LN - M^2}{EG - F^2} = \frac{f_{uu} f_{vv} - f_{uv}^2}{(1 + f_u^2 + f_v^2)^2} \quad\cdots\cdots\ (5')
-   $$
-
-   平均曲率为：
-
-   $$
-   H = \frac{1}{2}\,\frac{LG - 2MF + NE}{EG - F^2} = \frac{f_{uu}(1 + f_v^2) + f_{vv}(1 + f_u^2) - 2 f_{uv} f_u f_v}{2(1 + f_u^2 + f_v^2)^{\frac{3}{2} } } \quad\cdots\cdots\ (5')
-   $$
-
-   **其中平均曲率 $H$ 少 $1/2$ 的扣 1 分。**
-
-2. *Proof.* (i) $(8')$ 带入 1 中的计算可得：
-
-   $$
-   \begin{aligned}
-   E &= 1 + f_u^2 = \frac{1}{\cos^2 u}; \\
-     F &= f_u f_v = -\tan u \tan v; \\
-     G &= 1 + f_v^2 = \frac{1}{\cos^2 v}; \\
-     L &= \frac{f_{uu} }{\sqrt{1 + f_u^2 + f_v^2} } = -\frac{1}{\cos^2 u}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v} }; \\
-     M &= \frac{f_{uv} }{\sqrt{1 + f_u^2 + f_v^2} } = 0; \\
-     N &= \frac{f_{vv} }{\sqrt{1 + f_u^2 + f_v^2} } = \frac{1}{\cos^2 v}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v} }.
-   \end{aligned}
-   $$
-
-   于是第一基本形式为：
-
-   $$
-   \mathbf{I} = \frac{1}{\cos^2 u}\,du\,du - 2\tan u \tan v\,du\,dv + \frac{1}{\cos^2 v}\,dv\,dv \quad\cdots\cdots\ (4')
-   $$
-
-   第二基本形式为：
-
-   $$
-   \mathbf{II} = \frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v} }\Bigl(-\frac{1}{\cos^2 u}\,du\,du + \frac{1}{\cos^2 v}\,dv\,dv\Bigr) \quad\cdots\cdots\ (4')
-   $$
-
-   (ii) $(12')$
-
-   $$
-   \begin{aligned}
-   H &= \frac{1}{2}\,\frac{LG - 2MF + NE}{EG - F^2} \\
-       &= \frac{1}{2}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v}\,(EG - F^2)}\Bigl(-\frac{1}{\cos^2 u}\,\frac{1}{\cos^2 v} + \frac{1}{\cos^2 v}\,\frac{1}{\cos^2 u}\Bigr) \\
-       &= 0 \quad\cdots\cdots\ (12')
-   \end{aligned}
-   $$
-
-3. *Proof.* 记
-
-   $$
-   \bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr) = \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
-     \begin{pmatrix}
-       \cos\ThDiff & -\sin\ThDiff \\
-       \sin\ThDiff & \cos\ThDiff
-     \end{pmatrix}.
-   $$
-
-   对 $s_2$ 求导有：
-
-   $$
-   \begin{aligned}
-   \frac{d\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)}{ds_2}
-     &= \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
-     \begin{pmatrix}
-       -\sin\ThDiff\,\dot\theta(s_2) & -\cos\ThDiff\,\dot\theta(s_2) \\
-       \cos\ThDiff\,\dot\theta(s_2) & -\sin\ThDiff\,\dot\theta(s_2)
-     \end{pmatrix} \\
-     &= \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
-     \begin{pmatrix}
-       \cos\ThDiff & -\sin\ThDiff \\
-       \sin\ThDiff & \cos\ThDiff
-     \end{pmatrix}
-     \begin{pmatrix}
-       0 & -\kappa(s_2) \\
-       \kappa(s_2) & 0
-     \end{pmatrix} \\
-     &= \bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)
-     \begin{pmatrix}
-       0 & -\kappa(s_2) \\
-       \kappa(s_2) & 0
-     \end{pmatrix}
-   \end{aligned}
-   $$
-
-   且 $\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)\big|_{s_2 = s_1} = \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)$。
-
-   由微分方程解的唯一性，知
-
-   $$
-   \bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr) = \bigl(\vec{t}(s_2), \vec{n}(s_2)\bigr).
-   $$
-
-   **ps.（除解方程和利用常微分方程存在唯一性等方法。知道要证明 $\theta$ 是旋转角度 3 分，标架方程 3 分，剩余过程 9 分酌情给分，所有作不严谨的近似不可以作为证明。）**
-
-4. *Proof.* (i) $(5')$ 由 $\vec{r} = \vec{r}(s)$ 落在半径为 $R$ 的球面上知，存在 $\vec{r}_0$ 使得
-
-   $$
-   \langle \vec{r}(s) - \vec{r}_0, \vec{r}(s) - \vec{r}_0 \rangle = R^2 \quad \forall s \in (a, b).
-   $$
-
-   求导可得
-
-   $$
-   \langle \dot{\vec{r} }, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.1}
-   $$
-
-   再求导可知：
-
-   $$
-   \langle \ddot{\vec{r} }, \vec{r} - \vec{r}_0 \rangle + \langle \dot{\vec{r} }, \dot{\vec{r} } \rangle = 0 \tag{4.2}
-   $$
-
-   由 $s$ 为弧长参数可知 $\langle \dot{\vec{r} }, \dot{\vec{r} } \rangle = 1$，而 $\ddot{\vec{r} } = \kappa(s)\vec{n}(s)$，故由 (4.2) 可知，$\kappa(s)$ 处处非零。
-
-   (ii) $(10')$ 对 (4.2) 求导有：
-
-   $$
-   \langle \dddot{\vec{r} }, \vec{r} - \vec{r}_0 \rangle + 3\langle \ddot{r}, \dot{r} \rangle = 0
-   $$
-
-   也就是：
-
-   $$
-   \langle \dddot{\vec{r} }, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.3}
-   $$
-
-   从而
-
-   $$
-   \begin{aligned}
-   0 &= \langle (\kappa(s)\vec{n}(s))', \vec{r} - \vec{r}_0 \rangle \\
-       &= \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)(-\kappa(s)\vec{t}(s) + \tau(s)\vec{b}(s)), \vec{r} - \vec{r}_0 \rangle \\
-       &\overset{(4.1)}{=\!=\!=} \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{r} - \vec{r}_0 \rangle
-   \end{aligned}
-   $$
-
-   于是
-
-   $$
-   \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.4}
-   $$
-
-   再对 (4.4) 求导可知
-
-   $$
-   \begin{aligned}
-   0 &= \langle (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s))', \vec{r} - \vec{r}_0 \rangle + \langle \kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{t}(s) \rangle \\
-       &= \langle (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s))', \vec{r} - \vec{r}_0 \rangle \\
-       &= \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b} - \dot\kappa\kappa\vec{t}, \vec{r} - \vec{r}_0 \rangle \\
-       &\overset{(4.1)}{=\!=\!=} \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}, \vec{r} - \vec{r}_0 \rangle
-   \end{aligned}
-   $$
-
-   从而
-
-   $$
-   \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.5}
-   $$
-
-   结合 (4.1),(4.4),(4.5) 可知
-
-   $$
-   \vec{t}(s),\quad \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s),\quad (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}
-   $$
-
-   均与 $\vec{r} - \vec{r}_0$ 垂直，故其应在同一个平面上，混合积为 0。也就是
-
-   $$
-   \begin{aligned}
-     0 &= \langle \vec{t}(s) \wedge (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s)), (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b} \rangle \\
-       &= -\kappa\tau(\ddot\kappa - \kappa\tau^2) + \dot\kappa(2\dot\kappa\tau + \kappa\dot\tau)
-     \end{aligned} \tag{4.6}
-   $$
-
-   另一方面，
-
-   $$
-   \frac{d}{ds}\Bigl(\frac{1}{\kappa^2\tau}\frac{d\kappa}{ds}\Bigr)
-     = \frac{\ddot\kappa(\kappa^2\tau) - \dot\kappa(2\kappa\dot\kappa\tau + \kappa^2\dot\tau)}{(\kappa^2\tau)^2}
-     = \frac{\ddot\kappa\kappa\tau - 2\dot\kappa^2\tau - \kappa\dot\kappa\dot\tau}{\kappa^3\tau^2}
-   $$
-
-   结合 (4.6) 可知，$\ddot\kappa\kappa\tau - 2\dot\kappa^2\tau - \kappa\dot\kappa\dot\tau = \kappa^2\tau^3$，故
-
-   $$
-   \frac{\kappa}{\tau}\frac{d}{ds}\Bigl(\frac{1}{\kappa^2\tau}\frac{d\kappa}{ds}\Bigr) = 1.
-   $$
-
-   **ps.（第一问我们知道 $\kappa = 0$ 的时候，不能定义标架，题目本身有些问题，基本都给了分，同样，所有称在附近为直线的这样的描述是不能作为证明的。第二问对球面曲线方程求导，并得到曲率挠率关系 3 分，过程正确 6 分，结果常数算出为 1 满分）**
-
-5. *Proof.* (i) $(8')$ 记 $\vec{T}(u)$ 为曲线 $C$ 的切向量。则
-
-   $$
-   \begin{aligned}
-   \mathbf{r}_u &= \mathbf{T}(u) + a(-\kappa(u)\mathbf{T}(u) + \tau(u)\mathbf{B}(u))\cos v + a(-\tau(u)\mathbf{N}(u))\sin v \\
-     &= (1 - a\kappa(u)\cos v)\mathbf{T}(u) - a\tau(u)\sin v\,\mathbf{N}(u) + a\tau(u)\cos v\,\mathbf{B}(u) \quad\cdots\cdots\ (2') \\
-     \mathbf{r}_v &= -a\mathbf{N}(u)\sin v + a\mathbf{B}(u)\cos v \quad\cdots\cdots\ (2')
-   \end{aligned}
-   $$
-
-   从而 $\mathbf{r}_u \wedge \mathbf{r}_v = -a(1 - a\kappa(u)\cos v)(\cos v\,\mathbf{N}(u) + \sin v\,\mathbf{B}(u))$，$v \in (0, 2\pi)$ $\cdots\cdots\ (2')$
-
-   由 $\kappa(u) < 1/a$ 可知 $\mathbf{r}_u \wedge \mathbf{r}_v \ne 0$。$\cdots\cdots\ (2')$
-
-   从而 $S$ 为正则曲面（可微性显然）。
-
-   **ps.（凡得出 $\mathbf{r}_u \wedge \mathbf{r}_v \ne 0$ 的均可得 8 分，未得出者按步骤给分）**
-
-   (ii) $(12')$
-
-   $$
-   \mathbf{n} = \frac{\mathbf{r}_u \wedge \mathbf{r}_v}{|\mathbf{r}_u \wedge \mathbf{r}_v|} = -\cos v\,\mathbf{N}(u) - \sin v\,\mathbf{B}(u) \quad\cdots\cdots\ (1')
-   $$
-
-   从而可知：
-
-   $$
-   \begin{aligned}
-   -\mathbf{n}_u &= -\kappa(u)\cos v\,\mathbf{T}(u) + \tau(u)\cos v\,\mathbf{B}(u) - \tau(u)\sin v\,\mathbf{N}(u) \quad\cdots\cdots\ (1') \\
-     -\mathbf{n}_v &= \frac{1}{a}\mathbf{r}_v \quad\cdots\cdots\ (1')
-   \end{aligned}
-   $$
-
-   于是 $\mathcal{W}(r_v) = -\mathbf{n}_v = \frac{1}{a}\mathbf{r}_v$，可得 $r_v$ 为主方向 $\cdots\cdots\ (1')$
-
-   **ps.（凡得出 $r_v$ 为主方向的均可以得到上述 4 分，未得出者按步骤给分）**
-
-   下面来考察 $\mathbf{r}_u$：
-
-   $$
-   \mathbf{n}_u \text{ 为主方向} \Leftrightarrow \exists \lambda(u, v)\ \text{s.t.}\ \mathcal{W}(r_u) = -\mathbf{n}_u = \lambda\mathbf{r}_u
-     \iff
-     \begin{cases}
-       \lambda(1 - a\kappa(u)\cos v) = -\kappa(u)\cos v \\
-       -a\lambda\tau(u)\sin v = -\tau(u)\sin v \\
-       a\lambda\tau(u)\cos v = \tau(u)\cos v
-     \end{cases} \tag{5.1}
-   $$
-
-   情形 1：在 $(u, v)$ 处有 $\tau(u) = 0$，则
-
-   $$
-   \lambda = \frac{\kappa(u)\cos v}{a\kappa(u)\cos v - 1}
-   $$
-
-   此时 $r_u$ 为主方向 $\cdots\cdots\ (4')$
-
-   情形 2：在 $(u, v)$ 处有 $\tau(u) \ne 0$，则 $\lambda = 1/a$（由式 (5.1) 的 2，3 两式），再代入 1 式可得 $\frac{1}{a} = -\dfrac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v} \Leftrightarrow \frac{1}{a} = 0$，这是不可能的。从而此时 $r_u$ 不为主方向 $\cdots\cdots\ (4')$
-
-   **ps.（凡是用 $\langle r_u, r_v \rangle = 0$ 判断主方向的：得出 $\tau = 0$ 时，$r_u, r_v$ 为主方向得 4 分；认为 $\langle r_u, r_v \rangle \ne 0$ 得出 $r_u, r_v$ 均非主方向的不得分。此外按步骤给分）**
-
-   (iii) $(10')$ 此时 $\tau(u) = 0$，对应情形 1。$\cdots\cdots\ (2')$
-
-   **ps.（第二问没有算对的同学，得出第一、第二基本量得 2 分）**
-
-   从而主曲率为 $-\dfrac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v}$，$\dfrac{1}{a}$ $\cdots\cdots\ (4')$
-
-   平均曲率为：
-
-   $$
-   H = \frac{1}{2}\Bigl(\frac{1}{a} - \frac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v}\Bigr) \quad\cdots\cdots\ (2')
-   $$
-
-   而 $H = 0 \Leftrightarrow \cos v = \dfrac{1}{2a\kappa(u)}$，$\forall (u, v)$，这是不可能的，故非极小曲面 $\cdots\cdots\ (2')$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><em>Proof.</em> 计算可知 <span class="tex-math tex-display">\mathbf{r}_u = (1, 0, f_u),\quad \mathbf{r}_v = (0, 1, f_v),\quad \mathbf{n} = \frac{(-f_u, -f_v, 1)}{\sqrt{1 + f_u^2 + f_v^2}},</span> <span class="tex-math tex-display">\mathbf{r}_{uu} = (0, 0, f_{uu}),\quad \mathbf{r}_{uv} = (0, 0, f_{uv}),\quad \mathbf{r}_{vv} = (0, 0, f_{vv}).</span> 从而得出第一基本量： <span class="tex-math tex-display">\begin{align*}
+  E &amp;= \langle \mathbf{r}_u, \mathbf{r}_u \rangle = 1 + f_u^2, \\
+  F &amp;= \langle \mathbf{r}_u, \mathbf{r}_v \rangle = f_u f_v, \\
+  G &amp;= \langle \mathbf{r}_v, \mathbf{r}_v \rangle = 1 + f_v^2 \quad\cdots\cdots\ (5')
+\end{align*}</span> 第二基本量： <span class="tex-math tex-display">\begin{align*}
+  L &amp;= \langle \mathbf{r}_{uu}, \mathbf{n} \rangle = \frac{f_{uu}}{\sqrt{1 + f_u^2 + f_v^2}}, \\
+  M &amp;= \langle \mathbf{r}_{uv}, \mathbf{n} \rangle = \frac{f_{uv}}{\sqrt{1 + f_u^2 + f_v^2}}, \\
+  N &amp;= \langle \mathbf{r}_{vv}, \mathbf{n} \rangle = \frac{f_{vv}}{\sqrt{1 + f_u^2 + f_v^2}} \quad\cdots\cdots\ (5')
+\end{align*}</span> Gauss 曲率为： <span class="tex-math tex-display">K = \frac{LN - M^2}{EG - F^2} = \frac{f_{uu} f_{vv} - f_{uv}^2}{(1 + f_u^2 + f_v^2)^2} \quad\cdots\cdots\ (5')</span> 平均曲率为： <span class="tex-math tex-display">H = \frac{1}{2}\,\frac{LG - 2MF + NE}{EG - F^2} = \frac{f_{uu}(1 + f_v^2) + f_{vv}(1 + f_u^2) - 2 f_{uv} f_u f_v}{2(1 + f_u^2 + f_v^2)^{\frac{3}{2}}} \quad\cdots\cdots\ (5')</span> <strong>其中平均曲率 <span class="tex-math">H</span> 少 <span class="tex-math">1/2</span> 的扣 1 分。</strong></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><em>Proof.</em> (i) <span class="tex-math">(8')</span> 带入 1 中的计算可得： <span class="tex-math tex-display">\begin{align*}
+  E &amp;= 1 + f_u^2 = \frac{1}{\cos^2 u}; \\
+  F &amp;= f_u f_v = -\tan u \tan v; \\
+  G &amp;= 1 + f_v^2 = \frac{1}{\cos^2 v}; \\
+  L &amp;= \frac{f_{uu}}{\sqrt{1 + f_u^2 + f_v^2}} = -\frac{1}{\cos^2 u}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v}}; \\
+  M &amp;= \frac{f_{uv}}{\sqrt{1 + f_u^2 + f_v^2}} = 0; \\
+  N &amp;= \frac{f_{vv}}{\sqrt{1 + f_u^2 + f_v^2}} = \frac{1}{\cos^2 v}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v}}.
+\end{align*}</span> 于是第一基本形式为： <span class="tex-math tex-display">\mathbf{I} = \frac{1}{\cos^2 u}\,du\,du - 2\tan u \tan v\,du\,dv + \frac{1}{\cos^2 v}\,dv\,dv \quad\cdots\cdots\ (4')</span> 第二基本形式为： <span class="tex-math tex-display">\mathbf{II} = \frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v}}\Bigl(-\frac{1}{\cos^2 u}\,du\,du + \frac{1}{\cos^2 v}\,dv\,dv\Bigr) \quad\cdots\cdots\ (4')</span></p>
+<p>(ii) <span class="tex-math">(12')</span> <span class="tex-math tex-display">\begin{align*}
+  H &amp;= \frac{1}{2}\,\frac{LG - 2MF + NE}{EG - F^2} \\
+    &amp;= \frac{1}{2}\,\frac{1}{\sqrt{1 + \tan^2 u + \tan^2 v}\,(EG - F^2)}\Bigl(-\frac{1}{\cos^2 u}\,\frac{1}{\cos^2 v} + \frac{1}{\cos^2 v}\,\frac{1}{\cos^2 u}\Bigr) \\
+    &amp;= 0 \quad\cdots\cdots\ (12')
+\end{align*}</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><em>Proof.</em> 记 <span class="tex-math tex-display">\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr) = \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
+  \begin{pmatrix}
+    \cos\bigl(\theta(s_2) - \theta(s_1)\bigr)&amp; -\sin\bigl(\theta(s_2) - \theta(s_1)\bigr)\\
+    \sin\bigl(\theta(s_2) - \theta(s_1)\bigr)&amp; \cos\bigl(\theta(s_2) - \theta(s_1)\bigr)
+  \end{pmatrix}.</span> 对 <span class="tex-math">s_2</span> 求导有： <span class="tex-math tex-display">\begin{align*}
+  \frac{d\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)}{ds_2}
+  &amp;= \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
+  \begin{pmatrix}
+    -\sin\bigl(\theta(s_2) - \theta(s_1)\bigr)\,\dot\theta(s_2) &amp; -\cos\bigl(\theta(s_2) - \theta(s_1)\bigr)\,\dot\theta(s_2) \\
+    \cos\bigl(\theta(s_2) - \theta(s_1)\bigr)\,\dot\theta(s_2) &amp; -\sin\bigl(\theta(s_2) - \theta(s_1)\bigr)\,\dot\theta(s_2)
+  \end{pmatrix} \\
+  &amp;= \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)
+  \begin{pmatrix}
+    \cos\bigl(\theta(s_2) - \theta(s_1)\bigr)&amp; -\sin\bigl(\theta(s_2) - \theta(s_1)\bigr)\\
+    \sin\bigl(\theta(s_2) - \theta(s_1)\bigr)&amp; \cos\bigl(\theta(s_2) - \theta(s_1)\bigr)
+  \end{pmatrix}
+  \begin{pmatrix}
+    0 &amp; -\kappa(s_2) \\
+    \kappa(s_2) &amp; 0
+  \end{pmatrix} \\
+  &amp;= \bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)
+  \begin{pmatrix}
+    0 &amp; -\kappa(s_2) \\
+    \kappa(s_2) &amp; 0
+  \end{pmatrix}
+\end{align*}</span> 且 <span class="tex-math">\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr)\big|_{s_2 = s_1} = \bigl(\vec{t}(s_1), \vec{n}(s_1)\bigr)</span>。</p>
+<p>由微分方程解的唯一性，知 <span class="tex-math tex-display">\bigl(\vec{x}(s_2), \vec{y}(s_2)\bigr) = \bigl(\vec{t}(s_2), \vec{n}(s_2)\bigr).</span> <strong>ps.（除解方程和利用常微分方程存在唯一性等方法。知道要证明 <span class="tex-math">\theta</span> 是旋转角度 3 分，标架方程 3 分，剩余过程 9 分酌情给分，所有作不严谨的近似不可以作为证明。）</strong></p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><em>Proof.</em> (i) <span class="tex-math">(5')</span> 由 <span class="tex-math">\vec{r} = \vec{r}(s)</span> 落在半径为 <span class="tex-math">R</span> 的球面上知，存在 <span class="tex-math">\vec{r}_0</span> 使得 <span class="tex-math tex-display">\langle \vec{r}(s) - \vec{r}_0, \vec{r}(s) - \vec{r}_0 \rangle = R^2 \quad \forall s \in (a, b).</span> 求导可得 <span class="tex-math tex-display">\begin{equation}
+  \langle \dot{\vec{r}}, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.1}
+\end{equation}</span> 再求导可知： <span class="tex-math tex-display">\begin{equation}
+  \langle \ddot{\vec{r}}, \vec{r} - \vec{r}_0 \rangle + \langle \dot{\vec{r}}, \dot{\vec{r}} \rangle = 0 \tag{4.2}
+\end{equation}</span> 由 <span class="tex-math">s</span> 为弧长参数可知 <span class="tex-math">\langle \dot{\vec{r}}, \dot{\vec{r}} \rangle = 1</span>，而 <span class="tex-math">\ddot{\vec{r}} = \kappa(s)\vec{n}(s)</span>，故由 (4.2) 可知，<span class="tex-math">\kappa(s)</span> 处处非零。</p>
+<p>(ii) <span class="tex-math">(10')</span> 对 (4.2) 求导有： <span class="tex-math tex-display">\langle \dddot{\vec{r}}, \vec{r} - \vec{r}_0 \rangle + 3\langle \ddot{r}, \dot{r} \rangle = 0</span> 也就是： <span class="tex-math tex-display">\begin{equation}
+  \langle \dddot{\vec{r}}, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.3}
+\end{equation}</span> 从而 <span class="tex-math tex-display">\begin{align*}
+  0 &amp;= \langle (\kappa(s)\vec{n}(s))', \vec{r} - \vec{r}_0 \rangle \\
+    &amp;= \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)(-\kappa(s)\vec{t}(s) + \tau(s)\vec{b}(s)), \vec{r} - \vec{r}_0 \rangle \\
+    &amp;\overset{(4.1)}{=\!=\!=} \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{r} - \vec{r}_0 \rangle
+\end{align*}</span> 于是 <span class="tex-math tex-display">\begin{equation}
+  \langle \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.4}
+\end{equation}</span> 再对 (4.4) 求导可知 <span class="tex-math tex-display">\begin{align*}
+  0 &amp;= \langle (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s))', \vec{r} - \vec{r}_0 \rangle + \langle \kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s), \vec{t}(s) \rangle \\
+    &amp;= \langle (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s))', \vec{r} - \vec{r}_0 \rangle \\
+    &amp;= \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b} - \dot\kappa\kappa\vec{t}, \vec{r} - \vec{r}_0 \rangle \\
+    &amp;\overset{(4.1)}{=\!=\!=} \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}, \vec{r} - \vec{r}_0 \rangle
+\end{align*}</span> 从而 <span class="tex-math tex-display">\begin{equation}
+  \langle (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}, \vec{r} - \vec{r}_0 \rangle = 0 \tag{4.5}
+\end{equation}</span> 结合 (4.1),(4.4),(4.5) 可知 <span class="tex-math tex-display">\vec{t}(s),\quad \dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s),\quad (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b}</span> 均与 <span class="tex-math">\vec{r} - \vec{r}_0</span> 垂直，故其应在同一个平面上，混合积为 0。也就是 <span class="tex-math tex-display">\begin{equation}
+  \begin{aligned}
+  0 &amp;= \langle \vec{t}(s) \wedge (\dot\kappa(s)\vec{n}(s) + \kappa(s)\tau(s)\vec{b}(s)), (\ddot\kappa - \kappa\tau^2)\vec{n} + (2\dot\kappa\tau + \kappa\dot\tau)\vec{b} \rangle \\
+    &amp;= -\kappa\tau(\ddot\kappa - \kappa\tau^2) + \dot\kappa(2\dot\kappa\tau + \kappa\dot\tau)
+  \end{aligned} \tag{4.6}
+\end{equation}</span> 另一方面， <span class="tex-math tex-display">\frac{d}{ds}\Bigl(\frac{1}{\kappa^2\tau}\frac{d\kappa}{ds}\Bigr)
+  = \frac{\ddot\kappa(\kappa^2\tau) - \dot\kappa(2\kappa\dot\kappa\tau + \kappa^2\dot\tau)}{(\kappa^2\tau)^2}
+  = \frac{\ddot\kappa\kappa\tau - 2\dot\kappa^2\tau - \kappa\dot\kappa\dot\tau}{\kappa^3\tau^2}</span> 结合 (4.6) 可知，<span class="tex-math">\ddot\kappa\kappa\tau - 2\dot\kappa^2\tau - \kappa\dot\kappa\dot\tau = \kappa^2\tau^3</span>，故 <span class="tex-math tex-display">\frac{\kappa}{\tau}\frac{d}{ds}\Bigl(\frac{1}{\kappa^2\tau}\frac{d\kappa}{ds}\Bigr) = 1.</span> <strong>ps.（第一问我们知道 <span class="tex-math">\kappa = 0</span> 的时候，不能定义标架，题目本身有些问题，基本都给了分，同样，所有称在附近为直线的这样的描述是不能作为证明的。第二问对球面曲线方程求导，并得到曲率挠率关系 3 分，过程正确 6 分，结果常数算出为 1 满分）</strong></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><em>Proof.</em> (i) <span class="tex-math">(8')</span> 记 <span class="tex-math">\vec{T}(u)</span> 为曲线 <span class="tex-math">C</span> 的切向量。则 <span class="tex-math tex-display">\begin{align*}
+  \mathbf{r}_u &amp;= \mathbf{T}(u) + a(-\kappa(u)\mathbf{T}(u) + \tau(u)\mathbf{B}(u))\cos v + a(-\tau(u)\mathbf{N}(u))\sin v \\
+  &amp;= (1 - a\kappa(u)\cos v)\mathbf{T}(u) - a\tau(u)\sin v\,\mathbf{N}(u) + a\tau(u)\cos v\,\mathbf{B}(u) \quad\cdots\cdots\ (2') \\
+  \mathbf{r}_v &amp;= -a\mathbf{N}(u)\sin v + a\mathbf{B}(u)\cos v \quad\cdots\cdots\ (2')
+\end{align*}</span> 从而 <span class="tex-math">\mathbf{r}_u \wedge \mathbf{r}_v = -a(1 - a\kappa(u)\cos v)(\cos v\,\mathbf{N}(u) + \sin v\,\mathbf{B}(u))</span>，<span class="tex-math">v \in (0, 2\pi)</span> <span class="tex-math">\cdots\cdots\ (2')</span></p>
+<p>由 <span class="tex-math">\kappa(u) &lt; 1/a</span> 可知 <span class="tex-math">\mathbf{r}_u \wedge \mathbf{r}_v \ne 0</span>。<span class="tex-math">\cdots\cdots\ (2')</span></p>
+<p>从而 <span class="tex-math">S</span> 为正则曲面（可微性显然）。</p>
+<p><strong>ps.（凡得出 <span class="tex-math">\mathbf{r}_u \wedge \mathbf{r}_v \ne 0</span> 的均可得 8 分，未得出者按步骤给分）</strong></p>
+<p>(ii) <span class="tex-math">(12')</span> <span class="tex-math tex-display">\mathbf{n} = \frac{\mathbf{r}_u \wedge \mathbf{r}_v}{|\mathbf{r}_u \wedge \mathbf{r}_v|} = -\cos v\,\mathbf{N}(u) - \sin v\,\mathbf{B}(u) \quad\cdots\cdots\ (1')</span> 从而可知： <span class="tex-math tex-display">\begin{align*}
+  -\mathbf{n}_u &amp;= -\kappa(u)\cos v\,\mathbf{T}(u) + \tau(u)\cos v\,\mathbf{B}(u) - \tau(u)\sin v\,\mathbf{N}(u) \quad\cdots\cdots\ (1') \\
+  -\mathbf{n}_v &amp;= \frac{1}{a}\mathbf{r}_v \quad\cdots\cdots\ (1')
+\end{align*}</span> 于是 <span class="tex-math">\mathcal{W}(r_v) = -\mathbf{n}_v = \frac{1}{a}\mathbf{r}_v</span>，可得 <span class="tex-math">r_v</span> 为主方向 <span class="tex-math">\cdots\cdots\ (1')</span></p>
+<p><strong>ps.（凡得出 <span class="tex-math">r_v</span> 为主方向的均可以得到上述 4 分，未得出者按步骤给分）</strong></p>
+<p>下面来考察 <span class="tex-math">\mathbf{r}_u</span>： <span class="tex-math tex-display">\mathbf{n}_u \text{ 为主方向} \Leftrightarrow \exists \lambda(u, v)\ \text{s.t.}\ \mathcal{W}(r_u) = -\mathbf{n}_u = \lambda\mathbf{r}_u
+  \iff
+  \begin{cases}
+    \lambda(1 - a\kappa(u)\cos v) = -\kappa(u)\cos v \\
+    -a\lambda\tau(u)\sin v = -\tau(u)\sin v \\
+    a\lambda\tau(u)\cos v = \tau(u)\cos v
+  \end{cases} \tag{5.1}</span> 情形 1：在 <span class="tex-math">(u, v)</span> 处有 <span class="tex-math">\tau(u) = 0</span>，则 <span class="tex-math tex-display">\lambda = \frac{\kappa(u)\cos v}{a\kappa(u)\cos v - 1}</span> 此时 <span class="tex-math">r_u</span> 为主方向 <span class="tex-math">\cdots\cdots\ (4')</span></p>
+<p>情形 2：在 <span class="tex-math">(u, v)</span> 处有 <span class="tex-math">\tau(u) \ne 0</span>，则 <span class="tex-math">\lambda = 1/a</span>（由式 (5.1) 的 2，3 两式），再代入 1 式可得 <span class="tex-math">\frac{1}{a} = -\dfrac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v} \Leftrightarrow \frac{1}{a} = 0</span>，这是不可能的。从而此时 <span class="tex-math">r_u</span> 不为主方向 <span class="tex-math">\cdots\cdots\ (4')</span></p>
+<p><strong>ps.（凡是用 <span class="tex-math">\langle r_u, r_v \rangle = 0</span> 判断主方向的：得出 <span class="tex-math">\tau = 0</span> 时，<span class="tex-math">r_u, r_v</span> 为主方向得 4 分；认为 <span class="tex-math">\langle r_u, r_v \rangle \ne 0</span> 得出 <span class="tex-math">r_u, r_v</span> 均非主方向的不得分。此外按步骤给分）</strong></p>
+<p>(iii) <span class="tex-math">(10')</span> 此时 <span class="tex-math">\tau(u) = 0</span>，对应情形 1。<span class="tex-math">\cdots\cdots\ (2')</span></p>
+<p><strong>ps.（第二问没有算对的同学，得出第一、第二基本量得 2 分）</strong></p>
+<p>从而主曲率为 <span class="tex-math">-\dfrac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v}</span>，<span class="tex-math">\dfrac{1}{a}</span> <span class="tex-math">\cdots\cdots\ (4')</span></p>
+<p>平均曲率为： <span class="tex-math tex-display">H = \frac{1}{2}\Bigl(\frac{1}{a} - \frac{\kappa(u)\cos v}{1 - a\kappa(u)\cos v}\Bigr) \quad\cdots\cdots\ (2')</span> 而 <span class="tex-math">H = 0 \Leftrightarrow \cos v = \dfrac{1}{2a\kappa(u)}</span>，<span class="tex-math">\forall (u, v)</span>，这是不可能的，故非极小曲面 <span class="tex-math">\cdots\cdots\ (2')</span></p>
+</dd>
+</dl>
+</div>

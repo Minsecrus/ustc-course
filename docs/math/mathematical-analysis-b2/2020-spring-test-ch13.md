@@ -10,14 +10,33 @@ title: "2020 年春季学期数学分析 B2 第 13 章测试试卷"
 
 </div>
 
-1. 计算无穷积分 $\displaystyle I=\int_1^{+\infty}t^2e^{t(2-t)}\,\mathrm{d} t$。
-
-2. 设 $\displaystyle F(t)=\int_0^{+\infty}\frac{\sin tx}{1+x^2}\,\mathrm{d} x$。求证：
-
-   1. $F(t)$ 在 $(0,+\infty)$ 上连续；
-
-   2. $F(t)$ 在 $(0,+\infty)$ 上可导；
-
-   3. $F(t)$ 在 $(0,+\infty)$ 上二阶可导且满足方程 $\displaystyle F''(t)-F(t)=-\frac1t$。
-
-3. 设 $|\alpha|\ne1$，证明积分 $\displaystyle\int_0^{+\infty}\frac{\sin x\sin\alpha x}{x}\,\mathrm{d} x$ 收敛，并求其值。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>计算无穷积分 <span class="tex-math">\displaystyle I=\int_1^{+\infty}t^2e^{t(2-t)}\,\mathrm{d}t</span>。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>设 <span class="tex-math">\displaystyle F(t)=\int_0^{+\infty}\frac{\sin tx}{1+x^2}\,\mathrm{d}x</span>。求证：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">F(t)</span> 在 <span class="tex-math">(0,+\infty)</span> 上连续；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">F(t)</span> 在 <span class="tex-math">(0,+\infty)</span> 上可导；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">F(t)</span> 在 <span class="tex-math">(0,+\infty)</span> 上二阶可导且满足方程 <span class="tex-math">\displaystyle F''(t)-F(t)=-\frac1t</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">|\alpha|\ne1</span>，证明积分 <span class="tex-math">\displaystyle\int_0^{+\infty}\frac{\sin x\sin\alpha x}{x}\,\mathrm{d}x</span> 收敛，并求其值。</p>
+</dd>
+</dl>
+</div>

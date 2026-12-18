@@ -10,168 +10,87 @@ title: "2021 年秋季学期数学分析 B1 期中试卷参考解答"
 
 </div>
 
-1. **证明**  对任意 $\varepsilon>0$，取 $\delta=\varepsilon^2$，则当 $x\in(0,\delta)$ 时，有
-
-   $$
-   \left|\sqrt x\sin\frac1x-0\right|\leqslant\sqrt\delta=\varepsilon.
-   $$
-
-   故，根据极限的定义 $\displaystyle\lim_{x\to0^+}\sqrt x\sin\frac1x=0$。
-
-2. （24 分）求下面的极限：
-
-   1. $e$。
-
-   2. $1$。
-
-   3. $\dfrac54$。
-
-   4. $\dfrac1{24}$。
-
-3. **解**  当 $x\ne0$ 时，
-
-   $$
-   f'(x)=\frac{xe^x-(e^x-1)}{x^2}=\frac{(x-1)e^x+1}{x^2}.\tag*{（6 分）}
-   $$
-
-   $$
-   \begin{aligned}
-   \lim_{x\to0}\frac{f(x)-f(0)}x
-   &=\lim_{x\to0}\frac{\frac{e^x-1}x-1}x=\lim_{x\to0}\frac{e^x-1-x}{x^2}\\
-   &=\lim_{x\to0}\frac{\frac{x^2}2+o(x^2)}{x^2}=\frac12.
-   \end{aligned}
-   $$
-
-   故，$f'(0)=\frac12$。 ……（12 分）
-
-4. **解**
-
-   $$
-   \begin{aligned}
-   y^{(n)}(x)&=\sum_{k=0}^n\binom{k}{n}(x^2)^{(k)}(e^{-x})^{(n-k)}\\
-   &=(-1)^nx^2e^{-x}+(-1)^{n-1}2nxe^{-x}+(-1)^{n-2}n(n-1)e^{-x}\\
-   &=(-1)^ne^{-x}\bigl(x^2-2nx+n(n-1)\bigr).
-   \end{aligned}\tag*{（……8 分）}
-   $$
-
-   （第一行组合数原文如此，应为 $\binom nk$。）
-
-   因此
-
-   $$
-   \begin{aligned}
-   f(x)&=xy^{(n+1)}(x)+(n+x-2)y^{(n)}(x)+ny^{(n-1)}(x)\\
-   &=x\Bigl((-1)^{n+1}e^{-x}\bigl(x^2-2(n+1)x+n(n+1)\bigr)\Bigr)\\
-   &\quad+(n+x-2)\Bigl((-1)^ne^{-x}\bigl(x^2-2nx+n(n-1)\bigr)\Bigr)\\
-   &\quad+n\Bigl((-1)^{n-1}e^{-x}\bigl(x^2-2(n-1)x+(n-2)(n-1)\bigr)\Bigr)\\
-   &=0.
-   \end{aligned}\tag*{（……12 分）}
-   $$
-
-5. **解**  当 $x\ne0$ 时，有
-
-   $$
-   f'(x)=\frac53x^{-\frac13}(x-1).
-   $$
-
-   由此 $f(x)$ 在 $(-\infty,0)$ 单调递增，在 $(0,1)$ 单调递减，在 $(1,+\infty)$ 上单调递增。故，$f(0)=0$ 是 $f(x)$ 的极大值；$f(1)=-\frac32$ 是 $f(x)$ 的极小值。
-
-   注：求得驻点 $x=1$ 给 4 分。指出 $f(0)=0$ 是 $f(x)$ 的极大值给 4 分。指出 $f(1)=-\frac32$ 是 $f(x)$ 的极小值给 4 分。
-
-6. **解**  该隐函数就是函数 $f(x)=e^{-x}(x-1)$ 的反函数。显然 $f(x)$ 可导，且 $f'(1)=e^{-1}<0$（原文如此，应为 $>0$）。故，$y(x)$ 在 $f(1)=0$ 附近可导，且 $y'(0)=e$。于是，在点 $(0,1)$ 处，函数 $y(x)$ 的切线方程为
-
-   $$
-   y=ex+1.
-   $$
-
-7. **证明**  (1) 由条件 $|f(x)-f(y)|<|x-y|$ 可知
-
-   $$
-   x_{n+1}-x_n=\frac12\bigl(x_n-x_{n-1}+f(x_n)-f(x_{n-1})\bigr)
-   $$
-
-   与 $x_n-x_{n-1}$ 同号，因而与 $x_2-x_1$ 同号。故，$\{x_n\}$ 是单调数列。 …………（4 分）
-
-   (2) 因为 $x_n\in[a,b]$ 且 $\{x_n\}$ 单调，所以 $\{x_n\}$ 收敛。设 $\displaystyle\lim_{n\to\infty}x_n=c$，则 $c\in[a,b]$。由
-
-   $$
-   |f(x)-f(y)|<|x-y|
-   $$
-
-   可知 $f(x)$ 在 $[a,b]$ 上连续。在
-
-   $$
-   x_{n+1}=\frac12\bigl(x_n+f(x_n)\bigr)
-   $$
-
-   令 $n\to\infty$，得 $c=\frac12\bigl(c+f(c)\bigr)$。即，$f(c)=c$。 …………（7 分）
-
-   (3) 若另有 $c_1\in[a,b]$，$c_1\ne c$ 使得 $f(c_1)=c_1$，则
-
-   $$
-   |c-c_1|=|f(c)-f(c_1)|<|c-c_1|.
-   $$
-
-   这不可能。故，满足 $f(x)=x$ 的 $x$ 是唯一的。 …………（10 分）
-
-8. **证明**  (1) 对于 $x\in(0,+\infty)$ 根据 Taylor 公式，存在 $\theta\in(0,1)$ 使得
-
-   $$
-   f(x)=f(0)+f'(0)x+\frac{f''(\theta x)}2x^2.
-   $$
-
-   于是由条件可得
-
-   $$
-   f(x)\leqslant f'(0)x+\frac\alpha2x^2.
-   $$
-
-   由于 $\alpha<0$，当 $x>-\frac{2f'(0)}\alpha$ 时，$f(x)<0$。又 $f'(0)>0$。由导数的定义可知存在 $\delta>0$ 使得 $f(x)>f(0)=0$，$x\in(0,\delta)$。根据介值定理可知存在 $a>0$ 使得 $f(a)=0$。再由 Rolle 定理可知存在 $x_0\in(0,a)$ 使得 $f'(x_0)=0$。 ……（4 分）
-
-   (2) 若 $f(x)=0$ $(0,+\infty)$ 内有不同的实根 $x_1,x_2$，不妨设 $0<x_1<x_2$。由 Rolle 定理，存在 $b_1\in(0,x_1)$ 和 $b_2\in(x_1,x_2)$ 使得
-
-   $$
-   f'(b_1)=f'(b_2)=0.
-   $$
-
-   再根据 Rolle 定理，存在 $c\in(b_1,b_2)$ 使得 $f''(c)=0$。这与条件 $f''(x)\leqslant\alpha<0\ (x>0)$ 矛盾！故，$f(x)=0$ 在 $(0,+\infty)$ 内有唯一的实根。 ……（8 分）
-
-9. **证明**  由 $|f^{(n)}(x)|\leqslant n!\,|x|$ 可知对任意自然数 $n$ 有 $f^{(n)}(0)=0$。对于 $x\in(-1,1)$ 根据 Taylor 展开存在 $\theta\in(0,1)$ 使得
-
-   $$
-   f(x)=f(0)+f'(0)x+\cdots+\frac{f^{(n-1)}(0)}{(n-1)!}x^{n-1}+\frac{f^{(n)}(\theta x)}{n!}x^n=\frac{f^{(n)}(\theta x)}{n!}x^n.\tag*{（1 分）}
-   $$
-
-   因此
-
-   $$
-   |f(x)|\leqslant|\theta x|\cdot|x|^n\leqslant|x|^{n+1}.
-   $$
-
-   在此式中令 $n\to\infty$ 得 $f(x)=0$ $(x\in(-1,1))$。由连续性可知
-
-   $$
-   f(x)=0,\quad x\in[-1,1].\tag*{（4 分）}
-   $$
-
-   假设 $f(x)=0$，$x\in[-k,k]$。令 $g(x)=f(x+k)$，$h(x)=f(x-k)$。则 $g(x)$ 和 $h(x)$ 在 $0$ 点的任意阶导数为 $0$。根据 Taylor 展开存在 $\theta_1,\theta_2\in(0,1)$ 使得
-
-   $$
-   \begin{aligned}
-   g(x)&=\frac{g^{(n)}(\theta_1x)}{n!}x^n=\frac{f^{(n)}(\theta_1x+k)}{n!}x^n,\\
-   h(x)&=\frac{h^{(n)}(\theta_2x)}{n!}x^n=\frac{f^{(n)}(\theta_2x-k)}{n!}x^n.
-   \end{aligned}
-   $$
-
-   因此
-
-   $$
-   \begin{aligned}
-   |g(x)|&\leqslant|\theta_1x+k|\cdot|x|^n,\\
-   |h(x)|&\leqslant|\theta_2x+k|\cdot|x|^n.
-   \end{aligned}
-   $$
-
-   （第二式原文如此，应为 $|\theta_2x-k|$。）
-
-   令 $n\to\infty$ 得 $g(x)=0$，$h(x)=0$，$x\in(-1,1)$。于是 $f(x)=0$，$x\in[-k-1,k+1]$。根据归纳原理可知 $f(x)=0$，$x\in\mathbb R$。 （7 分）
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p><strong>证明</strong>对任意 <span class="tex-math">\varepsilon&gt;0</span>，取 <span class="tex-math">\delta=\varepsilon^2</span>，则当 <span class="tex-math">x\in(0,\delta)</span> 时，有 <span class="tex-math tex-display">\left|\sqrt x\sin\frac1x-0\right|\leqslant\sqrt\delta=\varepsilon.</span> 故，根据极限的定义 <span class="tex-math">\displaystyle\lim_{x\to0^+}\sqrt x\sin\frac1x=0</span>。</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>（24 分）求下面的极限：</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><span class="tex-math">e</span>。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><span class="tex-math">1</span>。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><span class="tex-math">\dfrac54</span>。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><span class="tex-math">\dfrac1{24}</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p><strong>解</strong>当 <span class="tex-math">x\ne0</span> 时， <span class="tex-math tex-display">f'(x)=\frac{xe^x-(e^x-1)}{x^2}=\frac{(x-1)e^x+1}{x^2}.\tag*{（6 分）}</span> <span class="tex-math tex-display">\begin{aligned}
+\lim_{x\to0}\frac{f(x)-f(0)}x
+&amp;=\lim_{x\to0}\frac{\frac{e^x-1}x-1}x=\lim_{x\to0}\frac{e^x-1-x}{x^2}\\
+&amp;=\lim_{x\to0}\frac{\frac{x^2}2+o(x^2)}{x^2}=\frac12.
+\end{aligned}</span> 故，<span class="tex-math">f'(0)=\frac12</span>。 ……（12 分）</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p><strong>解</strong> <span class="tex-math tex-display">\begin{aligned}
+y^{(n)}(x)&amp;=\sum_{k=0}^n\binom{k}{n}(x^2)^{(k)}(e^{-x})^{(n-k)}\\
+&amp;=(-1)^nx^2e^{-x}+(-1)^{n-1}2nxe^{-x}+(-1)^{n-2}n(n-1)e^{-x}\\
+&amp;=(-1)^ne^{-x}\bigl(x^2-2nx+n(n-1)\bigr).
+\end{aligned}\tag*{（……8 分）}</span> （第一行组合数原文如此，应为 <span class="tex-math">\binom nk</span>。）</p>
+<p>因此 <span class="tex-math tex-display">\begin{aligned}
+f(x)&amp;=xy^{(n+1)}(x)+(n+x-2)y^{(n)}(x)+ny^{(n-1)}(x)\\
+&amp;=x\Bigl((-1)^{n+1}e^{-x}\bigl(x^2-2(n+1)x+n(n+1)\bigr)\Bigr)\\
+&amp;\quad+(n+x-2)\Bigl((-1)^ne^{-x}\bigl(x^2-2nx+n(n-1)\bigr)\Bigr)\\
+&amp;\quad+n\Bigl((-1)^{n-1}e^{-x}\bigl(x^2-2(n-1)x+(n-2)(n-1)\bigr)\Bigr)\\
+&amp;=0.
+\end{aligned}\tag*{（……12 分）}</span></p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p><strong>解</strong>当 <span class="tex-math">x\ne0</span> 时，有 <span class="tex-math tex-display">f'(x)=\frac53x^{-\frac13}(x-1).</span> 由此 <span class="tex-math">f(x)</span> 在 <span class="tex-math">(-\infty,0)</span> 单调递增，在 <span class="tex-math">(0,1)</span> 单调递减，在 <span class="tex-math">(1,+\infty)</span> 上单调递增。故，<span class="tex-math">f(0)=0</span> 是 <span class="tex-math">f(x)</span> 的极大值；<span class="tex-math">f(1)=-\frac32</span> 是 <span class="tex-math">f(x)</span> 的极小值。</p>
+<p>注：求得驻点 <span class="tex-math">x=1</span> 给 4 分。指出 <span class="tex-math">f(0)=0</span> 是 <span class="tex-math">f(x)</span> 的极大值给 4 分。指出 <span class="tex-math">f(1)=-\frac32</span> 是 <span class="tex-math">f(x)</span> 的极小值给 4 分。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p><strong>解</strong>该隐函数就是函数 <span class="tex-math">f(x)=e^{-x}(x-1)</span> 的反函数。显然 <span class="tex-math">f(x)</span> 可导，且 <span class="tex-math">f'(1)=e^{-1}&lt;0</span>（原文如此，应为 <span class="tex-math">&gt;0</span>）。故，<span class="tex-math">y(x)</span> 在 <span class="tex-math">f(1)=0</span> 附近可导，且 <span class="tex-math">y'(0)=e</span>。于是，在点 <span class="tex-math">(0,1)</span> 处，函数 <span class="tex-math">y(x)</span> 的切线方程为 <span class="tex-math tex-display">y=ex+1.</span></p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p><strong>证明</strong>(1) 由条件 <span class="tex-math">|f(x)-f(y)|&lt;|x-y|</span> 可知 <span class="tex-math tex-display">x_{n+1}-x_n=\frac12\bigl(x_n-x_{n-1}+f(x_n)-f(x_{n-1})\bigr)</span> 与 <span class="tex-math">x_n-x_{n-1}</span> 同号，因而与 <span class="tex-math">x_2-x_1</span> 同号。故，<span class="tex-math">\{x_n\}</span> 是单调数列。 …………（4 分）</p>
+<p>(2) 因为 <span class="tex-math">x_n\in[a,b]</span> 且 <span class="tex-math">\{x_n\}</span> 单调，所以 <span class="tex-math">\{x_n\}</span> 收敛。设 <span class="tex-math">\displaystyle\lim_{n\to\infty}x_n=c</span>，则 <span class="tex-math">c\in[a,b]</span>。由 <span class="tex-math tex-display">|f(x)-f(y)|&lt;|x-y|</span> 可知 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上连续。在 <span class="tex-math tex-display">x_{n+1}=\frac12\bigl(x_n+f(x_n)\bigr)</span> 令 <span class="tex-math">n\to\infty</span>，得 <span class="tex-math">c=\frac12\bigl(c+f(c)\bigr)</span>。即，<span class="tex-math">f(c)=c</span>。 …………（7 分）</p>
+<p>(3) 若另有 <span class="tex-math">c_1\in[a,b]</span>，<span class="tex-math">c_1\ne c</span> 使得 <span class="tex-math">f(c_1)=c_1</span>，则 <span class="tex-math tex-display">|c-c_1|=|f(c)-f(c_1)|&lt;|c-c_1|.</span> 这不可能。故，满足 <span class="tex-math">f(x)=x</span> 的 <span class="tex-math">x</span> 是唯一的。 …………（10 分）</p>
+</dd>
+<dt><span>八、</span></dt>
+<dd>
+<p><strong>证明</strong>(1) 对于 <span class="tex-math">x\in(0,+\infty)</span> 根据 Taylor 公式，存在 <span class="tex-math">\theta\in(0,1)</span> 使得 <span class="tex-math tex-display">f(x)=f(0)+f'(0)x+\frac{f''(\theta x)}2x^2.</span> 于是由条件可得 <span class="tex-math tex-display">f(x)\leqslant f'(0)x+\frac\alpha2x^2.</span> 由于 <span class="tex-math">\alpha&lt;0</span>，当 <span class="tex-math">x&gt;-\frac{2f'(0)}\alpha</span> 时，<span class="tex-math">f(x)&lt;0</span>。又 <span class="tex-math">f'(0)&gt;0</span>。由导数的定义可知存在 <span class="tex-math">\delta&gt;0</span> 使得 <span class="tex-math">f(x)&gt;f(0)=0</span>，<span class="tex-math">x\in(0,\delta)</span>。根据介值定理可知存在 <span class="tex-math">a&gt;0</span> 使得 <span class="tex-math">f(a)=0</span>。再由 Rolle 定理可知存在 <span class="tex-math">x_0\in(0,a)</span> 使得 <span class="tex-math">f'(x_0)=0</span>。 ……（4 分）</p>
+<p>(2) 若 <span class="tex-math">f(x)=0</span> <span class="tex-math">(0,+\infty)</span> 内有不同的实根 <span class="tex-math">x_1,x_2</span>，不妨设 <span class="tex-math">0&lt;x_1&lt;x_2</span>。由 Rolle 定理，存在 <span class="tex-math">b_1\in(0,x_1)</span> 和 <span class="tex-math">b_2\in(x_1,x_2)</span> 使得 <span class="tex-math tex-display">f'(b_1)=f'(b_2)=0.</span> 再根据 Rolle 定理，存在 <span class="tex-math">c\in(b_1,b_2)</span> 使得 <span class="tex-math">f''(c)=0</span>。这与条件 <span class="tex-math">f''(x)\leqslant\alpha&lt;0\ (x&gt;0)</span> 矛盾！故，<span class="tex-math">f(x)=0</span> 在 <span class="tex-math">(0,+\infty)</span> 内有唯一的实根。 ……（8 分）</p>
+</dd>
+<dt><span>九、</span></dt>
+<dd>
+<p><strong>证明</strong>由 <span class="tex-math">|f^{(n)}(x)|\leqslant n!\,|x|</span> 可知对任意自然数 <span class="tex-math">n</span> 有 <span class="tex-math">f^{(n)}(0)=0</span>。对于 <span class="tex-math">x\in(-1,1)</span> 根据 Taylor 展开存在 <span class="tex-math">\theta\in(0,1)</span> 使得 <span class="tex-math tex-display">f(x)=f(0)+f'(0)x+\cdots+\frac{f^{(n-1)}(0)}{(n-1)!}x^{n-1}+\frac{f^{(n)}(\theta x)}{n!}x^n=\frac{f^{(n)}(\theta x)}{n!}x^n.\tag*{（1 分）}</span> 因此 <span class="tex-math tex-display">|f(x)|\leqslant|\theta x|\cdot|x|^n\leqslant|x|^{n+1}.</span> 在此式中令 <span class="tex-math">n\to\infty</span> 得 <span class="tex-math">f(x)=0</span> <span class="tex-math">(x\in(-1,1))</span>。由连续性可知 <span class="tex-math tex-display">f(x)=0,\quad x\in[-1,1].\tag*{（4 分）}</span> 假设 <span class="tex-math">f(x)=0</span>，<span class="tex-math">x\in[-k,k]</span>。令 <span class="tex-math">g(x)=f(x+k)</span>，<span class="tex-math">h(x)=f(x-k)</span>。则 <span class="tex-math">g(x)</span> 和 <span class="tex-math">h(x)</span> 在 <span class="tex-math">0</span> 点的任意阶导数为 <span class="tex-math">0</span>。根据 Taylor 展开存在 <span class="tex-math">\theta_1,\theta_2\in(0,1)</span> 使得 <span class="tex-math tex-display">\begin{aligned}
+g(x)&amp;=\frac{g^{(n)}(\theta_1x)}{n!}x^n=\frac{f^{(n)}(\theta_1x+k)}{n!}x^n,\\
+h(x)&amp;=\frac{h^{(n)}(\theta_2x)}{n!}x^n=\frac{f^{(n)}(\theta_2x-k)}{n!}x^n.
+\end{aligned}</span> 因此 <span class="tex-math tex-display">\begin{aligned}
+|g(x)|&amp;\leqslant|\theta_1x+k|\cdot|x|^n,\\
+|h(x)|&amp;\leqslant|\theta_2x+k|\cdot|x|^n.
+\end{aligned}</span> （第二式原文如此，应为 <span class="tex-math">|\theta_2x-k|</span>。）</p>
+<p>令 <span class="tex-math">n\to\infty</span> 得 <span class="tex-math">g(x)=0</span>，<span class="tex-math">h(x)=0</span>，<span class="tex-math">x\in(-1,1)</span>。于是 <span class="tex-math">f(x)=0</span>，<span class="tex-math">x\in[-k-1,k+1]</span>。根据归纳原理可知 <span class="tex-math">f(x)=0</span>，<span class="tex-math">x\in\mathbb R</span>。 （7 分）</p>
+</dd>
+</dl>
+</div>

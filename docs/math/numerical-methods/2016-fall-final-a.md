@@ -10,91 +10,133 @@ title: "2016 年秋季学期计算方法（B）期末试卷（A 卷）"
 
 </div>
 
-注：计算结果保留 4 位小数。
+<div class="exam-body" v-pre>
+<p>注：计算结果保留 4 位小数。</p>
+</div>
 
 ## 一、（30 分）填空
 
-- (1) （9 分）用规范的幂法求矩阵 $A$ 的特征值。若 $A$ 的按模最大特征值只有一个，则序列表现为
-
-  ______
-
-  ______
-
-  若 $A$ 的按模最大特征值是互为反号的两个实数，则序列表现为
-
-  ______
-
-- (2) （6 分）解非线性方程 $f(x)=0$ 的 Newton 迭代格式为 ______
-
-  若已知方程的根是 3 重根，则格式应该改为 ______ ，
-
-  才能保证格式具有 2 阶收敛速度。
-
-- (3) （3 分）6 个点的数值积分公式至多可以到 ______ 阶代数精度。
-
-- (4) （6 分）矩阵 $A=\begin{pmatrix}1&-5&2\\-1&3&2\\4&8&-2\end{pmatrix}$，则 $\|A\|_1=\underline{ }$，$\|A\|_\infty=\underline{ }$
-
-- (5) （6 分）已知 $f(1)=0.12,\ f(2)=0.25,\ f(3)=0.20$，则用 Simpson 公式得到的函数 $f(x)$ 在 $[1,3]$ 上的数值积分为 ______ ，差商 $f[1,2,3]=\underline{ }$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>（9 分）用规范的幂法求矩阵 <span class="tex-math">A</span> 的特征值。若 <span class="tex-math">A</span> 的按模最大特征值只有一个，则序列表现为</p>
+<p><span class="blank"></span></p>
+<p><span class="blank"></span></p>
+<p>若 <span class="tex-math">A</span> 的按模最大特征值是互为反号的两个实数，则序列表现为</p>
+<p><span class="blank"></span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>（6 分）解非线性方程 <span class="tex-math">f(x)=0</span> 的 Newton 迭代格式为<span class="blank"></span></p>
+<p>若已知方程的根是 3 重根，则格式应该改为<span class="blank"></span>，</p>
+<p>才能保证格式具有 2 阶收敛速度。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>（3 分）6 个点的数值积分公式至多可以到<span class="blank"></span>阶代数精度。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>（6 分）矩阵 <span class="tex-math">A=\begin{pmatrix}1&amp;-5&amp;2\\-1&amp;3&amp;2\\4&amp;8&amp;-2\end{pmatrix}</span>，则 <span class="tex-math">\|A\|_1=\underline{\hspace{1.5cm}}</span>，<span class="tex-math">\|A\|_\infty=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>（6 分）已知 <span class="tex-math">f(1)=0.12,\ f(2)=0.25,\ f(3)=0.20</span>，则用 Simpson 公式得到的函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[1,3]</span> 上的数值积分为<span class="blank"></span>，差商 <span class="tex-math">f[1,2,3]=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+</dl>
+</div>
 
 ## 二、（10 分）
 
-用 Courant 分解求解线性方程组
-
-$$
-\begin{cases}
+<div class="exam-body" v-pre>
+<p>用 Courant 分解求解线性方程组 <span class="tex-math tex-display">\begin{cases}
 x_1+5x_2-2x_3=13\\
 3x_1+2x_2-x_3=-12\\
 3x_1-4x_2+5x_3=-54
-\end{cases}
-$$
-
-提示：$A=LU$，其中 $U$ 为单位上三角阵，$L$ 为下三角阵，称为 $A$ 的 Courant 分解。
+\end{cases}</span> 提示：<span class="tex-math">A=LU</span>，其中 <span class="tex-math">U</span> 为单位上三角阵，<span class="tex-math">L</span> 为下三角阵，称为 <span class="tex-math">A</span> 的 Courant 分解。</p>
+</div>
 
 ## 三、（12 分）
 
-按下列数据，用最小二乘法做出 $f(x)=a+bx^2$ 形式的拟合函数。
-
-| $x_i$ | $-1$ | 0 | 0.5 | 2 | 2.5 |
-| --- | --- | --- | --- | --- | --- |
-| $y_i$ | 0.60 | 0.71 | 0.75 | 0.8 | 1.0 |
+<div class="exam-body" v-pre>
+<p>按下列数据，用最小二乘法做出 <span class="tex-math">f(x)=a+bx^2</span> 形式的拟合函数。</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">x_i</span></th>
+<th style="text-align: center;"><span class="tex-math">-1</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">0.5</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">2.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="tex-math">y_i</span></td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;">0.71</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">1.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 
 ## 四、（12 分）
 
-确定下面求积分公式中的待定参数 $A$，使其代数精度尽可能高，写出公式并指出该求积公式所具有的代数精度：
-
-$$
-\int_0^h f(x)\,dx\approx\frac{h}{2}\bigl(f(0)+f(h)\bigr)+Ah^2\bigl(f'(0)-f'(h)\bigr)
-$$
+<div class="exam-body" v-pre>
+<p>确定下面求积分公式中的待定参数 <span class="tex-math">A</span>，使其代数精度尽可能高，写出公式并指出该求积公式所具有的代数精度： <span class="tex-math tex-display">\int_0^h f(x)\,dx\approx\frac{h}{2}\bigl(f(0)+f(h)\bigr)+Ah^2\bigl(f'(0)-f'(h)\bigr)</span></p>
+</div>
 
 ## 五、（12 分）
 
-给定线性方程组 $Ax=b$，其中 $A=\begin{pmatrix}3&2\\1&2\end{pmatrix}$，$b=\begin{pmatrix}3\\-1\end{pmatrix}$。若使用迭代公式
-
-$$
-x^{(k+1)}=x^{(k)}+\alpha\bigl(b-Ax^{(k)}\bigr),\quad\alpha\in\mathbb{R}
-$$
-
-求解方程。
-
-1. 写出迭代公式的迭代矩阵；
-2. 求出 $\alpha$ 的取值范围，使得迭代收敛，并指出 $\alpha$ 取何值时迭代收敛速度最快。
+<div class="exam-body" v-pre>
+<p>给定线性方程组 <span class="tex-math">Ax=b</span>，其中 <span class="tex-math">A=\begin{pmatrix}3&amp;2\\1&amp;2\end{pmatrix}</span>，<span class="tex-math">b=\begin{pmatrix}3\\-1\end{pmatrix}</span>。若使用迭代公式 <span class="tex-math tex-display">x^{(k+1)}=x^{(k)}+\alpha\bigl(b-Ax^{(k)}\bigr),\quad\alpha\in\mathbb{R}</span> 求解方程。</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>写出迭代公式的迭代矩阵；</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>求出 <span class="tex-math">\alpha</span> 的取值范围，使得迭代收敛，并指出 <span class="tex-math">\alpha</span> 取何值时迭代收敛速度最快。</p>
+</dd>
+</dl>
+</div>
 
 ## 六、（12 分）
 
-函数 $f(x)$ 足够光滑，以点 $2.0,4.0,6.0,8.0$ 为节点构造的 Lagrange 插值多项式为 $l_1(x)$；以 $4.0,6.0,8.0,10.0$ 为插值节点的插值多项式为 $l_2(x)$，若 $l_1(7.0)=0.325$，$l_2(7.0)=0.315$，
-
-1. 用事后估计方法，估计 $l_1(7.0)$ 处的误差；
-2. $l(x)$ 是以 $2.0,4.0,6.0,8.0,10.0$ 为节点的插值多项式，试计算 $l(7.0)$ 的值。给出计算公式，并证明。
+<div class="exam-body" v-pre>
+<p>函数 <span class="tex-math">f(x)</span> 足够光滑，以点 <span class="tex-math">2.0,4.0,6.0,8.0</span> 为节点构造的 Lagrange 插值多项式为 <span class="tex-math">l_1(x)</span>；以 <span class="tex-math">4.0,6.0,8.0,10.0</span> 为插值节点的插值多项式为 <span class="tex-math">l_2(x)</span>，若 <span class="tex-math">l_1(7.0)=0.325</span>，<span class="tex-math">l_2(7.0)=0.315</span>，</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>用事后估计方法，估计 <span class="tex-math">l_1(7.0)</span> 处的误差；</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><span class="tex-math">l(x)</span> 是以 <span class="tex-math">2.0,4.0,6.0,8.0,10.0</span> 为节点的插值多项式，试计算 <span class="tex-math">l(7.0)</span> 的值。给出计算公式，并证明。</p>
+</dd>
+</dl>
+</div>
 
 ## 七、（12 分）
 
-对常微分方程 $\begin{cases}y'=f(x,y)\\y(a)=b\end{cases}$，在等距节点下构造如下的线性多步格式
-
-$$
-y_{n+1}+(\alpha-1)y_n-\alpha y_{n-1}=\frac{h}{4}\bigl[(\alpha+3)f_{n+1}+(3\alpha+1)f_{n-1}\bigr]
-$$
-
-假定节点间距为 $h$
-
-1. 证明 $\alpha\neq-1$ 时格式是二阶精度的（即格式的局部截断误差为 $O(h^3)$），当 $\alpha=-1$ 时格式是三阶精度的。
-2. 当 $\alpha=-1$ 时，说明格式是几步几阶显式还是隐式格式。
+<div class="exam-body" v-pre>
+<p>对常微分方程 <span class="tex-math">\begin{cases}y'=f(x,y)\\y(a)=b\end{cases}</span>，在等距节点下构造如下的线性多步格式 <span class="tex-math tex-display">y_{n+1}+(\alpha-1)y_n-\alpha y_{n-1}=\frac{h}{4}\bigl[(\alpha+3)f_{n+1}+(3\alpha+1)f_{n-1}\bigr]</span> 假定节点间距为 <span class="tex-math">h</span></p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>证明 <span class="tex-math">\alpha\neq-1</span> 时格式是二阶精度的（即格式的局部截断误差为 <span class="tex-math">O(h^3)</span>），当 <span class="tex-math">\alpha=-1</span> 时格式是三阶精度的。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>当 <span class="tex-math">\alpha=-1</span> 时，说明格式是几步几阶显式还是隐式格式。</p>
+</dd>
+</dl>
+</div>

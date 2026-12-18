@@ -10,43 +10,86 @@ title: "2017 年秋季学期数学分析 A3 期末试卷"
 
 </div>
 
-1. 判断题（简述原因）
-
-   1. 级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛是否蕴含 $\lim_{n\to\infty}a_n=0$？
-
-   2. 积分 $\displaystyle\int_1^{+\infty}f(x)\,\mathrm{d} x$ 收敛是否蕴含 $\lim_{x\to+\infty}f(x)=0$？
-
-2. 请叙述含参反常积分 $\displaystyle\int_a^{+\infty}f(x,u)\,\mathrm{d} x$ 关于 $u\in I$（$I$ 是区间）上一致收敛的定义与柯西收敛原理。
-
-3. 计算题
-
-   1. $\displaystyle\lim_{a\to0}\int_0^1x^2\cos(ax)\,\mathrm{d} x$。
-
-   2. 计算极限 $\displaystyle\lim_{n\to\infty}\int_0^{+\infty}e^{-x^n}\,\mathrm{d} x$。
-
-   3. 令含参积分 $\displaystyle\phi(u):=\int_0^u\frac{\ln(1+ux)}x\,\mathrm{d} x$，$(u\in\mathbb R)$，求 $\phi'(u)$。
-
-   4. 计算 $e^{-\beta x}$ 的正弦傅立叶变换，其中 $\beta,x>0$。
-
-4.
-
-   - (1) 证明：反常积分 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x^u}\,\mathrm{d} x$ 在 $u\in(0,1]$ 上条件收敛。
-
-   - (2) 证明：$\displaystyle\phi(a):=\int_0^{+\infty}e^{-ax}\frac{\sin x}{x}\,\mathrm{d} x$ 关于 $a\in[0,+\infty)$ 一致收敛。
-
-   - (3) 计算(2)中的 $\phi(a)$ 的导数，并借此求出 $\phi(a)$ 的表达式，其中 $a\ge0$。
-
-5. 求 $f(x)=\operatorname{sgn}(x)$，$|x|\le\pi$ 的傅立叶级数，并借此计算 $\displaystyle\sum_{n=0}^{\infty}\frac1{(2n+1)^2}$ 和 $\displaystyle\sum_{n=0}^{\infty}\frac1{(2n+1)^4}$。
-
-6. 令积分核
-
-   $$
-   K_n(x,t):=\begin{cases}n,&t\in[x-\frac1{2n},x+\frac1{2n}],\\0,&t\in(-\infty,x-\frac1{2n})\cup(x+\frac1{2n},+\infty).\end{cases}
-   $$
-
-   设 $f\in C(\mathbb R)$ 且 $|x|\ge1$ 时 $f(x)=0$。令 $\displaystyle f_n(x):=\int_{\mathbb R}f(t)K_n(x,t)\,\mathrm{d} t$。证明：$f_n(x)$ 在 $\mathbb R$ 一致收敛于 $f(x)$。
-
-7. 令 $\displaystyle\phi(u):=\int_1^{+\infty}\frac{\cos ux}{1+x^2}\,\mathrm{d} x$，其中 $u$ 是非负实数。（原卷勘误：$\phi(u)$ 的积分式应该是从 $x=1$ 开始积分，而不是 $x=0$ 开始。）
-
-   - (1) 证明：$\phi(u)$ 关于 $u\in[0,+\infty)$ 是一致收敛的。
-   - (2) 证明：$\phi(u)$ 在 $[0,\pi]$ 上至少有一个零点。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>判断题（简述原因）</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>级数 <span class="tex-math">\displaystyle\sum_{n=1}^{\infty}a_n</span> 收敛是否蕴含 <span class="tex-math">\lim_{n\to\infty}a_n=0</span>？</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>积分 <span class="tex-math">\displaystyle\int_1^{+\infty}f(x)\,\mathrm{d}x</span> 收敛是否蕴含 <span class="tex-math">\lim_{x\to+\infty}f(x)=0</span>？</p>
+</dd>
+</dl>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>请叙述含参反常积分 <span class="tex-math">\displaystyle\int_a^{+\infty}f(x,u)\,\mathrm{d}x</span> 关于 <span class="tex-math">u\in I</span>（<span class="tex-math">I</span> 是区间）上一致收敛的定义与柯西收敛原理。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>计算题</p>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{a\to0}\int_0^1x^2\cos(ax)\,\mathrm{d}x</span>。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>计算极限 <span class="tex-math">\displaystyle\lim_{n\to\infty}\int_0^{+\infty}e^{-x^n}\,\mathrm{d}x</span>。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>令含参积分 <span class="tex-math">\displaystyle\phi(u):=\int_0^u\frac{\ln(1+ux)}x\,\mathrm{d}x</span>，<span class="tex-math">(u\in\mathbb R)</span>，求 <span class="tex-math">\phi'(u)</span>。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>计算 <span class="tex-math">e^{-\beta x}</span> 的正弦傅立叶变换，其中 <span class="tex-math">\beta,x&gt;0</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明：反常积分 <span class="tex-math">\displaystyle\int_0^{+\infty}\frac{\sin x}{x^u}\,\mathrm{d}x</span> 在 <span class="tex-math">u\in(0,1]</span> 上条件收敛。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\displaystyle\phi(a):=\int_0^{+\infty}e^{-ax}\frac{\sin x}{x}\,\mathrm{d}x</span> 关于 <span class="tex-math">a\in[0,+\infty)</span> 一致收敛。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>计算(2)中的 <span class="tex-math">\phi(a)</span> 的导数，并借此求出 <span class="tex-math">\phi(a)</span> 的表达式，其中 <span class="tex-math">a\ge0</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>求 <span class="tex-math">f(x)=\operatorname{sgn}(x)</span>，<span class="tex-math">|x|\le\pi</span> 的傅立叶级数，并借此计算 <span class="tex-math">\displaystyle\sum_{n=0}^{\infty}\frac1{(2n+1)^2}</span> 和 <span class="tex-math">\displaystyle\sum_{n=0}^{\infty}\frac1{(2n+1)^4}</span>。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>令积分核 <span class="tex-math tex-display">K_n(x,t):=\begin{cases}n,&amp;t\in[x-\frac1{2n},x+\frac1{2n}],\\0,&amp;t\in(-\infty,x-\frac1{2n})\cup(x+\frac1{2n},+\infty).\end{cases}</span> 设 <span class="tex-math">f\in C(\mathbb R)</span> 且 <span class="tex-math">|x|\ge1</span> 时 <span class="tex-math">f(x)=0</span>。令 <span class="tex-math">\displaystyle f_n(x):=\int_{\mathbb R}f(t)K_n(x,t)\,\mathrm{d}t</span>。证明：<span class="tex-math">f_n(x)</span> 在 <span class="tex-math">\mathbb R</span> 一致收敛于 <span class="tex-math">f(x)</span>。</p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>令 <span class="tex-math">\displaystyle\phi(u):=\int_1^{+\infty}\frac{\cos ux}{1+x^2}\,\mathrm{d}x</span>，其中 <span class="tex-math">u</span> 是非负实数。（原卷勘误：<span class="tex-math">\phi(u)</span> 的积分式应该是从 <span class="tex-math">x=1</span> 开始积分，而不是 <span class="tex-math">x=0</span> 开始。）</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\phi(u)</span> 关于 <span class="tex-math">u\in[0,+\infty)</span> 是一致收敛的。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\phi(u)</span> 在 <span class="tex-math">[0,\pi]</span> 上至少有一个零点。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

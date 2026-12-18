@@ -12,146 +12,276 @@ title: "2024 年秋季学期拓扑学（H）期中试卷"
 
 ## Problem 1 (3 points each, 30 points in total)
 
-Reading comprehension. Here is a part from our course notes:
-
-black!55{white{ 定理 2.9.6. 【LCH空间的Tietze扩张定理】} }
-
-设 $X$ 为LCH空间, $K$ 为 $X$ 的紧子集, 则任意连续函数 $f : K \to [-1, 1]$ 都可被扩张为 具有紧支集 的连续函数 $\tilde{f} : X \to [-1, 1]$.
-
-{black!65{证明} }  证明跟定理 2.8.9 非常类似, 即取开集 $V$ 使得 $\overline{V}$ 是紧集, 且 $K \subset V \subset \overline{V} \subset X$然后对子空间 $\overline{V}$ [3.8cm] 应用 <u>Tietze扩张定理</u>：$K \cup (\overline{V} \setminus V)$ 是 $\overline{V}$ 中的闭集, 函数
-$f_1(x) = \begin{cases} f(x), & x \in K \\ 0, & x \in \overline{V} \setminus V \end{cases}$
-是定义在该闭集上的连续函数, 从而可以被扩张为连续函数 $\tilde{f}_1 : \overline{V} \to [-1, 1]$. 最后将 $\tilde{f}_1$ 做零扩张得到函数 $\tilde{f} : X \to [-1, 1]$. 由 <u>粘接引理</u>, $\tilde{f}$ 是连续函数, 而且$\operatorname{supp}(f)$ $\subset \overline{V}$ 是 [2.0cm], 从而也是紧集.$\square$
-
-- (1) $(5 \times 3')$ Write down the definitions of LCH空间, 连续映射, 零扩张, $\operatorname{supp}(f)$.
-- (2) $(1 \times 3')$ Write down the full statement of the usual <u>Tietze扩张定理</u>.
-- (3) $(1 \times 3')$ Write down the <u>粘接引理</u> that we used above.
-- (4) $(1 \times 3')$ Under what condition, we may 取开集 $V$ 使得 $\overline{V}$ 是紧集，且 $K \subset V \subset \overline{V} \subset X$?
-- (5) $(1 \times 3')$ Explain why: $K \cup (\overline{V} \setminus V)$ 是 $\overline{V}$ 中的闭集.
-- (6) $(2 \times 3')$ Two sentences were painted black with ink by the DAMN PROFESSOR ROCKET who teach you topology. The first one explains why we can apply Tietze extension theorem in $\overline{V}$, and the second one explains why $\operatorname{supp}(f)$ is compact. Recover the reason.
-
-2pt
-
-(1) $\bullet$ LCH空间 means <u>Locally compact</u> and <u>Hausdorff</u>, where
-
-- $X$ is <u>Locally compact</u> means
-- $X$ is <u>Hausdorff</u> means
-
-- $f : X \to Y$ is a 连续映射 means
-**(Answers to Problem 1 -- continued)**
-- For $A \subset X$, the 零扩张 of $f : A \to \mathbb{R}$ means
-- Given $f : X \to \mathbb{R}$, $\operatorname{supp}(f)$ $=$
-
-<u>(2) Tietze扩张定理:</u>
-
-(3) There are many different <u>粘接引理</u>. What we used is:
-
-(4) The condition under which we can 取开集 $V$ 使得 $\overline{V}$ 是紧集，且 $K \subset V \subset \overline{V} \subset X$
-
-(5) $K \cup (\overline{V} \setminus V)$ 是 $\overline{V}$ 中的闭集 because:
-
-(6)
-
-- We can't apply Tietze extension theorem in $X$ directly, but we can apply Tietze extension theorem in $\overline{V}$, because:
-- $\operatorname{supp}(f)$ is compact because:
+<div class="exam-body" v-pre>
+<p>Reading comprehension. Here is a part from our course notes:</p>
+<blockquote>
+<p><span style="color: white"><strong>定理 2.9.6. 【LCH空间的Tietze扩张定理】</strong></span></p>
+<p>设 <span class="tex-math">X</span> 为, <span class="tex-math">K</span> 为 <span class="tex-math">X</span> 的紧子集, 则任意 <span class="tex-math">f : K \to [-1, 1]</span> 都可被扩张为的连续函数 <span class="tex-math">\tilde{f} : X \to [-1, 1]</span>.</p>
+<p><span><span style="color: black!65">证明</span></span>证明跟定理 2.8.9 非常类似, 即然后对子空间 <span class="tex-math">\overline{V}</span> 应用<u>Tietze扩张定理</u>：, 函数 <span class="tex-math">f_1(x) = \begin{cases} f(x), &amp; x \in K \\ 0, &amp; x \in \overline{V} \setminus V \end{cases}</span> 是定义在该闭集上的连续函数, 从而可以被扩张为连续函数 <span class="tex-math">\tilde{f}_1 : \overline{V} \to [-1, 1]</span>. 最后将 <span class="tex-math">\tilde{f}_1</span> 做得到函数 <span class="tex-math">\tilde{f} : X \to [-1, 1]</span>. 由<u>粘接引理</u>, <span class="tex-math">\tilde{f}</span> 是连续函数, 而且 <span class="tex-math">\subset \overline{V}</span> 是 , 从而也是紧集. <span class="tex-math">\square</span></p>
+</blockquote>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">(5 \times 3')</span> Write down the definitions of , , , .</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">(1 \times 3')</span> Write down the full statement of the usual <u>Tietze扩张定理</u>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">(1 \times 3')</span> Write down the <u>粘接引理</u> that we .</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">(1 \times 3')</span> Under what condition, we may ?</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p><span class="tex-math">(1 \times 3')</span> Explain why: .</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p><span class="tex-math">(2 \times 3')</span> Two sentences were painted black with ink by the DAMN PROFESSOR ROCKET who teach you topology. The first one explains why we can apply Tietze extension theorem in <span class="tex-math">\overline{V}</span>, and the second one explains why <span class="tex-math">\operatorname{supp}(f)</span> is compact. Recover the reason.</p>
+</dd>
+</dl>
+<p><span class="blank"></span></p>
+<p>(1) <span class="tex-math">\bullet</span>  means <u>Locally compact</u> and <u>Hausdorff</u>, where</p>
+<dl class="exam-list">
+<dt><span>–</span></dt>
+<dd>
+<p><span class="tex-math">X</span> is <u>Locally compact</u> means</p>
+</dd>
+<dt><span>–</span></dt>
+<dd>
+<p><span class="tex-math">X</span> is <u>Hausdorff</u> means</p>
+</dd>
+</dl>
+<dl class="exam-list">
+<dt><span><span class="tex-math">\bullet</span></span></dt>
+<dd>
+<p><span class="tex-math">f : X \to Y</span> is a means</p>
+</dd>
+</dl>
+<p><span>(Answers to Problem 1 – continued)</span></p>
+<dl class="exam-list">
+<dt><span><span class="tex-math">\bullet</span></span></dt>
+<dd>
+<p>For <span class="tex-math">A \subset X</span>, the of <span class="tex-math">f : A \to \mathbb{R}</span> means</p>
+</dd>
+<dt><span><span class="tex-math">\bullet</span></span></dt>
+<dd>
+<p>Given <span class="tex-math">f : X \to \mathbb{R}</span>, <span class="tex-math">=</span></p>
+</dd>
+</dl>
+<p><u>(2) Tietze扩张定理:</u></p>
+<p>(3) There are many different <u>粘接引理</u>. What we used is:</p>
+<p>(4) The condition under which we can</p>
+<p>(5) because:</p>
+<p>(6)</p>
+<dl class="exam-list">
+<dt><span>–</span></dt>
+<dd>
+<p>We can’t apply Tietze extension theorem in <span class="tex-math">X</span> directly, but we can apply Tietze extension theorem in <span class="tex-math">\overline{V}</span>, because:</p>
+</dd>
+<dt><span>–</span></dt>
+<dd>
+<p><span class="tex-math">\operatorname{supp}(f)</span> is compact because:</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 2 (2 points each, 20 points in total)
 
-Which of the following statements are correct? Write a ``T'' before each correct statement, and write an ``F'' before each wrong statement.
-
-1. If $f : [a, b] \to \mathbb{R}$ is continuous, and $f([a, b]) \supset [a, b]$, then there exists $p \in [a, b]$ such that $f(p) = p$.
-
-2. For any subset $A \subset (X, d)$, define $d_A(x) = \inf_{a \in A} d(x, a)$. Then $d_A(x) = 0$ if and only if $x \in A$.
-
-3. Let $\mathcal{B}$ be a basis of a topological space $(X, \mathscr{T})$, then $\mathcal{B}(x) = \{B \in \mathcal{B} \mid x \in B\}$ is a neighborhood basis at $x$.
-
-4. For any subset $A$ in a metric space $(X, d)$, the derived set $A'$ must be closed.
-
-5. If $A, B$ are compact subsets of $(X, \mathscr{T})$, then $A \cap B$ is compact.
-
-6. For the Cantor set $C$, we have $C' = C$.
-
-7. Any non-compact metric space admits a completion.
-
-8. The set $\mathbb{Q}$ (endow with the standard metric topology) is locally compact.
-
-9. The product of $2024$ $\sigma$-compact spaces is still $\sigma$-compact.
-
-10. If $f$ is a continuous function on $[0, 1]$ and $\int_0^1 f(x) e^{3kx} \, dx = 0$ holds for all $k \in \mathbb{N}$, then $f \equiv 0$.
-
-11. Any subspace of a (T4) space is still a (T4) space.
+<div class="exam-body" v-pre>
+<p>Which of the following statements are correct? Write a “T” before each correct statement, and write an “F” before each wrong statement.</p>
+<dl class="exam-list">
+<dt><span>1. ()</span></dt>
+<dd>
+<p>If <span class="tex-math">f : [a, b] \to \mathbb{R}</span> is continuous, and <span class="tex-math">f([a, b]) \supset [a, b]</span>, then there exists <span class="tex-math">p \in [a, b]</span> such that <span class="tex-math">f(p) = p</span>.</p>
+</dd>
+<dt><span>2. ()</span></dt>
+<dd>
+<p>For any subset <span class="tex-math">A \subset (X, d)</span>, define <span class="tex-math">d_A(x) = \inf_{a \in A} d(x, a)</span>. Then <span class="tex-math">d_A(x) = 0</span> if and only if <span class="tex-math">x \in A</span>.</p>
+</dd>
+<dt><span>3. ()</span></dt>
+<dd>
+<p>Let <span class="tex-math">\mathcal{B}</span> be a basis of a topological space <span class="tex-math">(X, \mathscr{T})</span>, then <span class="tex-math">\mathcal{B}(x) = \{B \in \mathcal{B} \mid x \in B\}</span> is a neighborhood basis at <span class="tex-math">x</span>.</p>
+</dd>
+<dt><span>4. ()</span></dt>
+<dd>
+<p>For any subset <span class="tex-math">A</span> in a metric space <span class="tex-math">(X, d)</span>, the derived set <span class="tex-math">A'</span> must be closed.</p>
+</dd>
+<dt><span>5. ()</span></dt>
+<dd>
+<p>If <span class="tex-math">A, B</span> are compact subsets of <span class="tex-math">(X, \mathscr{T})</span>, then <span class="tex-math">A \cap B</span> is compact.</p>
+</dd>
+<dt><span>6. ()</span></dt>
+<dd>
+<p>For the Cantor set <span class="tex-math">C</span>, we have <span class="tex-math">C' = C</span>.</p>
+</dd>
+<dt><span>7. ()</span></dt>
+<dd>
+<p>Any non-compact metric space admits a completion.</p>
+</dd>
+<dt><span>8. ()</span></dt>
+<dd>
+<p>The set <span class="tex-math">\mathbb{Q}</span> (endow with the standard metric topology) is locally compact.</p>
+</dd>
+<dt><span>9. ()</span></dt>
+<dd>
+<p>The product of <span class="tex-math">2024</span> <span class="tex-math">\sigma</span>-compact spaces is still <span class="tex-math">\sigma</span>-compact.</p>
+</dd>
+<dt><span>10. ()</span></dt>
+<dd>
+<p>If <span class="tex-math">f</span> is a continuous function on <span class="tex-math">[0, 1]</span> and <span class="tex-math">\int_0^1 f(x) e^{3kx} \, dx = 0</span> holds for all <span class="tex-math">k \in \mathbb{N}</span>, then <span class="tex-math">f \equiv 0</span>.</p>
+</dd>
+<dt><span>11. ()</span></dt>
+<dd>
+<p>Any subspace of a (T4) space is still a (T4) space.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 3 (20 points)
 
-Consider the following topologies on $\mathbb{R}^2$:
-
-- $\mathscr{T}_1 =$ the cofinite topology
-- $\mathscr{T}_2 =$ the topology generated by the metric $d((x_1, x_2), (y_1, y_2)) = \min\{1, |x_1 - y_1| + |x_2 - y_2|\}$
-- $\mathscr{T}_3 =$ the topology generated by the basis $\{[m, m+1) \times [n, n+1) \mid m, n \in \mathbb{Z}\}$
-- $\mathscr{T}_4 =$ the topology generated by the sub-basis $\{l \mid l \text{ is a line in } \mathbb{R}^2\}$
-
-- (1) Show that $(\mathbb{R}^2, \mathscr{T}_1)$ is compact.
-- (2) $(\mathbb{R}^2, \mathscr{T}_2)$ is second countable. Write down a countable basis { (No proof is needed)}.
-- (3) Is $(\mathbb{R}^2, \mathscr{T}_3)$ (T2)? (T3)? (T4)? (A1)? Separable? { (No proof is needed)}.
-- (4) $\mathscr{T}_4$ is a topology that we are familiar with. What is it? Explain why.
+<div class="exam-body" v-pre>
+<p>Consider the following topologies on <span class="tex-math">\mathbb{R}^2</span>:</p>
+<dl class="exam-list">
+<dt><span>•</span></dt>
+<dd>
+<p><span class="tex-math">\mathscr{T}_1 =</span> the cofinite topology</p>
+</dd>
+<dt><span>•</span></dt>
+<dd>
+<p><span class="tex-math">\mathscr{T}_2 =</span> the topology generated by the metric <span class="tex-math">d((x_1, x_2), (y_1, y_2)) = \min\{1, |x_1 - y_1| + |x_2 - y_2|\}</span></p>
+</dd>
+<dt><span>•</span></dt>
+<dd>
+<p><span class="tex-math">\mathscr{T}_3 =</span> the topology generated by the basis <span class="tex-math">\{[m, m+1) \times [n, n+1) \mid m, n \in \mathbb{Z}\}</span></p>
+</dd>
+<dt><span>•</span></dt>
+<dd>
+<p><span class="tex-math">\mathscr{T}_4 =</span> the topology generated by the sub-basis <span class="tex-math">\{l \mid l \text{ is a line in } \mathbb{R}^2\}</span></p>
+</dd>
+</dl>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Show that <span class="tex-math">(\mathbb{R}^2, \mathscr{T}_1)</span> is compact.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">(\mathbb{R}^2, \mathscr{T}_2)</span> is second countable. Write down a countable basis <span>(No proof is needed)</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Is <span class="tex-math">(\mathbb{R}^2, \mathscr{T}_3)</span> (T2)? (T3)? (T4)? (A1)? Separable? <span>(No proof is needed)</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\mathscr{T}_4</span> is a topology that we are familiar with. What is it? Explain why.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 4 (20分)
 
-Consider the topology $\mathscr{T}$ on $\mathbb{R}$ given by
-
-$$
-\mathscr{T} = \{\emptyset, \mathbb{R}\} \cup \{(a, +\infty), [a, \infty) \mid a \in \mathbb{R}\}.
-$$
-
-- (1) What is the closure of $(0, 1)$? Prove your conclusion.
-- (2) Prove: If $f : \mathbb{R} \to \mathbb{R}$ is increasing 【i.e. $a < b \Rightarrow f(a) \le f(b)$】, then $f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T})$ is continuous.
-- (3) Prove: If $f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T})$ is continuous, then $f : \mathbb{R} \to \mathbb{R}$ is increasing.
-- (4) Let $\mathscr{T}_0$ the usual topology on $\mathbb{R}$. Find all continuous maps $f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T}_0)$ and prove your conclusion.
+<div class="exam-body" v-pre>
+<p>Consider the topology <span class="tex-math">\mathscr{T}</span> on <span class="tex-math">\mathbb{R}</span> given by <span class="tex-math tex-display">\mathscr{T} = \{\emptyset, \mathbb{R}\} \cup \{(a, +\infty), [a, \infty) \mid a \in \mathbb{R}\}.</span></p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>What is the closure of <span class="tex-math">(0, 1)</span>? Prove your conclusion.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Prove: If <span class="tex-math">f : \mathbb{R}\to \mathbb{R}</span> is increasing 【i.e. <span class="tex-math">a &lt; b \Rightarrow f(a) \le f(b)</span>】, then <span class="tex-math">f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T})</span> is continuous.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Prove: If <span class="tex-math">f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T})</span> is continuous, then <span class="tex-math">f : \mathbb{R}\to \mathbb{R}</span> is increasing.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Let <span class="tex-math">\mathscr{T}_0</span> the usual topology on <span class="tex-math">\mathbb{R}</span>. Find all continuous maps <span class="tex-math">f : (\mathbb{R}, \mathscr{T}) \to (\mathbb{R}, \mathscr{T}_0)</span> and prove your conclusion.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 5 (15 points)
 
-Let $f : X_1 \to Y_1$ and $f_2 : X_2 \to Y_2$ be maps between topological spaces. Define
-
-$$
-f_1 \times f_2 : X_1 \times X_2 \to Y_1 \times Y_2, \quad (f_1 \times f_2)(x_1, x_2) = (f_1(x_1), f_2(x_2)).
-$$
-
-Endow the product spaces with the product topology. Prove:
-
-- (1) If $f_1, f_2$ are continuous, so is $f_1 \times f_2$.
-- (2) If $f_1, f_2$ are open maps, so is $f_1 \times f_2$.
-- (3) Find an example (with explanation) so that $f_1, f_2$ are closed, but $f_1 \times f_2$ is not closed.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">f : X_1 \to Y_1</span> and <span class="tex-math">f_2 : X_2 \to Y_2</span> be maps between topological spaces. Define <span class="tex-math tex-display">f_1 \times f_2 : X_1 \times X_2 \to Y_1 \times Y_2, \quad (f_1 \times f_2)(x_1, x_2) = (f_1(x_1), f_2(x_2)).</span> Endow the product spaces with the product topology. Prove:</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>If <span class="tex-math">f_1, f_2</span> are continuous, so is <span class="tex-math">f_1 \times f_2</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>If <span class="tex-math">f_1, f_2</span> are open maps, so is <span class="tex-math">f_1 \times f_2</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Find an example (with explanation) so that <span class="tex-math">f_1, f_2</span> are closed, but <span class="tex-math">f_1 \times f_2</span> is not closed.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 6 (25分)
 
-- (1) Show that if $(X, d)$ is a locally compact metric space, then for any $x \in X$, there exists $r > 0$ so that the closed ball $\overline{B(x, r)}$ is compact.
-- (2) We learned in class that any compact metric space is complete. But convergence is a local property. So it is natural to write and prove the following ``generalization'':
-
-  **Theorem:** Any locally compact metric space $(X, d)$ is complete.
-
-  *证明.* Let $(x_n)$ be any Cauchy sequence in $(X, d)$. By definition of Cauchy sequence, for $n, m$ large enough, the distance $d(x_n, x_m)$ can be as small as we want. So we take $r > 0$ so that $\overline{B(x_n, r)}$ is compact, and $d(x_n, x_m) < r$ for $m > n$. Since $\overline{B(x_n, r)}$ is compact, $(x_m)_{m > n}$ has a subsequence that converges to $a \in \overline{B(x_n, r)}$. So $(x_n)$ has a convergent subsequence, i.e. $X$ is complete.$\square$
-
-  Explain the mistake in the proof.
-- (3) Write down { (with explaination)} a locally compact metric space $(X, d)$ that is not complete.
-- (4) Suppose $(X, d)$ is a locally compact metric space, such that for any $x, y \in X$ there is an isometry $f : (X, d) \to (X, d)$ so that $f(x) = y$. Prove: $(X, d)$ is complete.
-- (5) Let $(X, d)$ be a locally compact metric space, so that any closed ball $\overline{B(x, r)}$ is compact. Prove: The isometry group $\operatorname{Isom}(X, d)$ is locally compact in $(\mathcal{C}(X, X), \mathscr{T}_{c.o.})$.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Show that if <span class="tex-math">(X, d)</span> is a locally compact metric space, then for any <span class="tex-math">x \in X</span>, there exists <span class="tex-math">r &gt; 0</span> so that the closed ball <span class="tex-math">\overline{B(x, r)}</span> is compact.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>We learned in class that any compact metric space is complete. But convergence is a local property. So it is natural to write and prove the following “generalization”:</p>
+<blockquote>
+<p><strong>Theorem:</strong> Any locally compact metric space <span class="tex-math">(X, d)</span> is complete.</p>
+<p><em>证明.</em> Let <span class="tex-math">(x_n)</span> be any Cauchy sequence in <span class="tex-math">(X, d)</span>. By definition of Cauchy sequence, for <span class="tex-math">n, m</span> large enough, the distance <span class="tex-math">d(x_n, x_m)</span> can be as small as we want. So we take <span class="tex-math">r &gt; 0</span> so that <span class="tex-math">\overline{B(x_n, r)}</span> is compact, and <span class="tex-math">d(x_n, x_m) &lt; r</span> for <span class="tex-math">m &gt; n</span>. Since <span class="tex-math">\overline{B(x_n, r)}</span> is compact, <span class="tex-math">(x_m)_{m &gt; n}</span> has a subsequence that converges to <span class="tex-math">a \in \overline{B(x_n, r)}</span>. So <span class="tex-math">(x_n)</span> has a convergent subsequence, i.e. <span class="tex-math">X</span> is complete. <span class="tex-math">\square</span></p>
+</blockquote>
+<p>Explain the mistake in the proof.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Write down <span>(with explaination)</span> a locally compact metric space <span class="tex-math">(X, d)</span> that is not complete.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Suppose <span class="tex-math">(X, d)</span> is a locally compact metric space, such that for any <span class="tex-math">x, y \in X</span> there is an isometry <span class="tex-math">f : (X, d) \to (X, d)</span> so that <span class="tex-math">f(x) = y</span>. Prove: <span class="tex-math">(X, d)</span> is complete.</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>Let <span class="tex-math">(X, d)</span> be a locally compact metric space, so that any closed ball <span class="tex-math">\overline{B(x, r)}</span> is compact. Prove: The isometry group <span class="tex-math">\operatorname{Isom}(X, d)</span> is locally compact in <span class="tex-math">(\mathcal{C}(X, X), \mathscr{T}_{c.o.})</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 7 (10 points)
 
-On $\mathbb{R}^n$, consider the Euclidean metric $d_0$ and the $l^\infty$ metric $d_\infty$.  
-**(i.e. $d_\infty((x_i), (y_i)) = \sup\limits_{1 \le i \le n} \{|x_i - y_i|\}$)**
-- (1) On the set $X = \{u, s, t, c\}$, consider the metric $d$ given by
-
-  $$
-  d(u, c) = d(s, c) = d(t, c) = 1, \qquad d(u, s) = d(u, t) = d(s, t) = 2.
-  $$
-
-  Show that there is no isometric embedding $f : (X, d) \to (\mathbb{R}^n, d_0)$.
-
-- (2) Let $(Y, d)$ be a metric space that consists of exactly $n$ points. Prove: $(Y, d)$ can be isometrically embedded into $(\mathbb{R}^n, d_\infty)$.
+<div class="exam-body" v-pre>
+<p>On <span class="tex-math">\mathbb{R}^n</span>, consider the Euclidean metric <span class="tex-math">d_0</span> and the <span class="tex-math">l^\infty</span> metric <span class="tex-math">d_\infty</span>.<br />
+<span>(i.e. <span class="tex-math">d_\infty((x_i), (y_i)) = \sup\limits_{1 \le i \le n} \{|x_i - y_i|\}</span>)</span></p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>On the set <span class="tex-math">X = \{u, s, t, c\}</span>, consider the metric <span class="tex-math">d</span> given by <span class="tex-math tex-display">d(u, c) = d(s, c) = d(t, c) = 1, \qquad d(u, s) = d(u, t) = d(s, t) = 2.</span> Show that there is no isometric embedding <span class="tex-math">f : (X, d) \to (\mathbb{R}^n, d_0)</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Let <span class="tex-math">(Y, d)</span> be a metric space that consists of exactly <span class="tex-math">n</span> points. Prove: <span class="tex-math">(Y, d)</span> can be isometrically embedded into <span class="tex-math">(\mathbb{R}^n, d_\infty)</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 8 (10 points)
 
-Let $X$ be compact Hausdorff topological space, and $f : X \to X$ be a continuous map.  
-
-Prove: there exsits a closed subset $A \subset X$ so that $f(A) = A$.
-**[It seems to me that part of this problem is harder than others.]**
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">X</span> be compact Hausdorff topological space, and <span class="tex-math">f : X \to X</span> be a continuous map.<br />
+Prove: there exsits a closed subset <span class="tex-math">A \subset X</span> so that <span class="tex-math">f(A) = A</span>.</p>
+<p><span>[It seems to me that part of this problem is harder than others.]</span></p>
+</div>

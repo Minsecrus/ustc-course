@@ -10,92 +10,48 @@ title: "2026 年秋季学期数学分析 A3 期中试卷（回忆版）"
 
 </div>
 
-## T1  正项级数与相邻项几何平均数
+## T1正项级数与相邻项几何平均数
 
-设数列 $\{a_n\}$ 满足 $a_n>0$（$n\ge 1$），且正项级数 $\sum_{n=1}^{\infty}a_n$ 收敛。证明级数
+<div class="exam-body" v-pre>
+<p>设数列 <span class="tex-math">\{a_n\}</span> 满足 <span class="tex-math">a_n&gt;0</span>（<span class="tex-math">n\ge 1</span>），且正项级数 <span class="tex-math">\sum_{n=1}^{\infty}a_n</span> 收敛。证明级数 <span class="tex-math tex-display">\sum_{n=1}^{\infty}\sqrt{a_na_{n+1}}</span> 也收敛。并说明反向命题不成立，即 <span class="tex-math">\sum\sqrt{a_na_{n+1}}</span> 收敛不能推出 <span class="tex-math">\sum a_n</span> 收敛。</p>
+</div>
 
-$$
-\sum_{n=1}^{\infty}\sqrt{a_na_{n+1} }
-$$
+## T2交错级数的敛散性
 
-也收敛。并说明反向命题不成立，即 $\sum\sqrt{a_na_{n+1} }$ 收敛不能推出 $\sum a_n$ 收敛。
+<div class="exam-body" v-pre>
+<p>对参数 <span class="tex-math">\alpha&gt;0</span>，讨论级数 <span class="tex-math tex-display">\sum_{n=1}^{\infty}(-1)^n\bigl(\sqrt[n]{n}-1\bigr)^{\alpha}</span> 的敛散性，并判断它何时绝对收敛、何时条件收敛。</p>
+</div>
 
-## T2  交错级数的敛散性
+## T3反正切复合函数的幂级数展开
 
-对参数 $\alpha>0$，讨论级数
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math tex-display">f(x)=\arctan\frac{2x}{1-x^2},\qquad -1&lt;x&lt;1,</span> 其中 <span class="tex-math">\arctan</span> 取主值。求 <span class="tex-math">f(x)</span> 在 <span class="tex-math">x=0</span> 处的麦克劳林展开。</p>
+</div>
 
-$$
-\sum_{n=1}^{\infty}(-1)^n\bigl(\sqrt[n]{n}-1\bigr)^{\alpha}
-$$
+## T4幂级数的收敛区间与和函数
 
-的敛散性，并判断它何时绝对收敛、何时条件收敛。
+<div class="exam-body" v-pre>
+<p>求幂级数 <span class="tex-math tex-display">\sum_{n=1}^{\infty}\frac{(-1)^n}{n(2n-1)}x^{2n}</span> 的收敛区间，并求其和函数。</p>
+</div>
 
-## T3  反正切复合函数的幂级数展开
+## T5非一致收敛级数的逐项积分
 
-设
+<div class="exam-body" v-pre>
+<p>对 <span class="tex-math">0&lt;x&lt;1</span>，定义 <span class="tex-math tex-display">S_1(x)=\sum_{n=1}^{\infty}x^{2n}\ln x.</span></p>
+<p>（1）证明该级数在 <span class="tex-math">(0,1)</span> 上逐点收敛但不一致收敛；</p>
+<p>（2）计算广义积分 <span class="tex-math tex-display">\int_0^1 S_1(x)\,dx,</span> 并通过计算各项的原函数、证明所得函数项级数一致收敛，说明逐项积分的合法性。</p>
+</div>
 
-$$
-f(x)=\arctan\frac{2x}{1-x^2},\qquad -1<x<1,
-$$
+## T6函数列的一致有界性与连续函数复合
 
-其中 $\arctan$ 取主值。求 $f(x)$ 在 $x=0$ 处的麦克劳林展开。
+<div class="exam-body" v-pre>
+<p>设函数列 <span class="tex-math">\{f_n\}</span> 中每个 <span class="tex-math">f_n</span> 都在紧区间 <span class="tex-math">[-a,a]</span> 上连续，并且 <span class="tex-math tex-display">f_n\longrightarrow f</span> 在 <span class="tex-math">[-a,a]</span> 上一致收敛。</p>
+<p>（1）证明函数列 <span class="tex-math">\{f_n\}</span> 一致有界，即存在常数 <span class="tex-math">M&gt;0</span>，使得对任意 <span class="tex-math">n\ge 1</span> 及 <span class="tex-math">x\in[-a,a]</span>，均有 <span class="tex-math tex-display">|f_n(x)|\le M.</span></p>
+<p>（2）设 <span class="tex-math">g</span> 在包含所有 <span class="tex-math">f_n(x)</span> 和 <span class="tex-math">f(x)</span> 取值的某个闭有界区间 <span class="tex-math">[-M,M]</span> 上连续。证明 <span class="tex-math tex-display">g(f_n(x))\longrightarrow g(f(x))</span> 在 <span class="tex-math">[-a,a]</span> 上一致收敛。</p>
+</div>
 
-## T4  幂级数的收敛区间与和函数
+## T7递增数列有界性与级数收敛的等价关系
 
-求幂级数
-
-$$
-\sum_{n=1}^{\infty}\frac{(-1)^n}{n(2n-1)}x^{2n}
-$$
-
-的收敛区间，并求其和函数。
-
-## T5  非一致收敛级数的逐项积分
-
-对 $0<x<1$，定义
-
-$$
-S_1(x)=\sum_{n=1}^{\infty}x^{2n}\ln x.
-$$
-
-（1）证明该级数在 $(0,1)$ 上逐点收敛但不一致收敛；
-
-（2）计算广义积分
-
-$$
-\int_0^1 S_1(x)\,dx,
-$$
-
-并通过计算各项的原函数、证明所得函数项级数一致收敛，说明逐项积分的合法性。
-
-## T6  函数列的一致有界性与连续函数复合
-
-设函数列 $\{f_n\}$ 中每个 $f_n$ 都在紧区间 $[-a,a]$ 上连续，并且
-
-$$
-f_n\longrightarrow f
-$$
-
-在 $[-a,a]$ 上一致收敛。
-
-（1）证明函数列 $\{f_n\}$ 一致有界，即存在常数 $M>0$，使得对任意 $n\ge 1$ 及 $x\in[-a,a]$，均有
-
-$$
-|f_n(x)|\le M.
-$$
-
-（2）设 $g$ 在包含所有 $f_n(x)$ 和 $f(x)$ 取值的某个闭有界区间 $[-M,M]$ 上连续。证明
-
-$$
-g(f_n(x))\longrightarrow g(f(x))
-$$
-
-在 $[-a,a]$ 上一致收敛。
-
-## T7  递增数列有界性与级数收敛的等价关系
-
-设数列 $\{a_n\}$ 严格递增且 $a_1>1$。证明
-
-$$
-\{a_n\}\text{ 有界}\quad\Longleftrightarrow\quad\sum_{n=1}^{\infty}\frac{a_{n+1}-a_n}{a_n\ln a_{n+1} }\text{ 收敛}.
-$$
+<div class="exam-body" v-pre>
+<p>设数列 <span class="tex-math">\{a_n\}</span> 严格递增且 <span class="tex-math">a_1&gt;1</span>。证明 <span class="tex-math tex-display">\{a_n\}\text{ 有界}\quad\Longleftrightarrow\quad\sum_{n=1}^{\infty}\frac{a_{n+1}-a_n}{a_n\ln a_{n+1}}\text{ 收敛}.</span></p>
+</div>

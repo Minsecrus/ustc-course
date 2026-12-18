@@ -10,118 +10,48 @@ title: "2024 年春季学期数学分析 A2 第三次小测试卷参考解答"
 
 </div>
 
-1. 若 $R\ne0$，球面与平面的交线为圆，圆心及半径分别为
-
-   $$
-   \mathbf c=(R/3,R/3,R/3),\qquad \rho=\sqrt{2/3}\,|R|.
-   $$
-
-   取平面内的正交单位向量 $\mathbf e_1=(1,-1,0)/\sqrt2$ 和 $\mathbf e_2=(-1,-1,2)/\sqrt6$。令
-   $\mathbf r(t)=\mathbf c+\rho(\mathbf e_1\cos t+\mathbf e_2\sin t)$，$0\le t\le2\pi$，则 $\,\mathrm{d} s=\rho\,\mathrm{d} t$，且
-   $z(t)=R/3+(2|R|/3)\sin t$。
-   由此 $z$ 在一周上的平均值为 $R/3$，而 $z^2$ 的平均值为 $R^2/9+(4R^2/9)/2=R^2/3$。
-   利用球面等式 $x^2+y^2=R^2-z^2$，可得
-
-   $$
-   \int_\Gamma(x^2+y^2+z)\,\mathrm{d} s
-   =2\pi\rho\left(R^2-\frac{R^2}{3}+\frac R3\right)
-   =\frac{2\sqrt6\,\pi}{9}|R|(2R^2+R).
-   $$
-
-   若 $R=0$，交集只剩原点，没有非退化的积分曲线；若约定对长度为零的常值参数曲线计算弧长积分，则积分为零。
-
-2. 由 $z^2=2x$ 和 $(x-1)^2+y^2=1$，整条有向曲线可取
-
-   $$
-   x=1-\cos t,\quad y=\sin t,\quad z=2\sin(t/2),\qquad 0\le t\le 2\pi.
-   $$
-
-   $t$ 取小正数时三坐标均正，故方向正确。在反射 $t\mapsto 2\pi-t$ 下，$x,z$ 不变，$y$ 反号，且 $x',z'$ 反号，所以 $(y^2+z^2)x'$ 和 $(x^2+y^2)z'$ 各自积分为零。余下
-
-   $$
-   \int_0^{2\pi}\bigl[(1-\cos t)^2+2(1-\cos t)\bigr]\cos t\,\mathrm{d} t=-4\pi,
-   $$
-
-   因为 $\cos t$、$\cos^3t$ 整周期积分为零且 $\int_0^{2\pi}\cos^2t\,\mathrm{d} t=\pi$。故所求积分为 $-4\pi$。
-
-3. 曲面上 $\mathbf n=(1,1,1)/\sqrt3$，故 $(x,y,z)\cdot\mathbf n=1/\sqrt3$。三角形三边长均为 $\sqrt2$，面积为 $\sqrt3/2$，故通量为 $(1/\sqrt3)(\sqrt3/2)=1/2$。
-
-4. 被积形式的自然定义域为 $xy\ne0$，两端点同在分支 $x>0,y>0$ 中，任何允许的连续路径都在这一分支内。在该分支上取
-
-   $$
-   U(x,y,z)=\arctan\frac zx-\frac{z}{xy}.
-   $$
-
-   直接微分得
-
-   $$
-   \,\mathrm{d} U=z\left(\frac1{x^2y}-\frac1{x^2+z^2}\right)\,\mathrm{d} x+
-   \frac{z}{xy^2}\,\mathrm{d} y+\left(\frac{x}{x^2+z^2}-\frac1{xy}\right)\,\mathrm{d} z,
-   $$
-
-   故积分与路径无关（良定），对任意连接两端点的分段光滑路径，积分都等于
-
-   $$
-   U(2,4,6)-U(1,3,5)=\frac{11}{12}+\arctan 3-\arctan 5
-   =\frac{11}{12}-\arctan\frac18.
-   $$
-
-   最后一步用到两反正切之差在 $(-\pi/2,0)$ 内。
-
-5. 1. 对 $\mathbf F=(z,x,y)$，
-
-   $$
-   \nabla\times\mathbf F
-   =(\partial_y y-\partial_z x,\ \partial_z z-\partial_x y,\ \partial_x x-\partial_y z)=(1,1,1)\ne\mathbf 0.
-   $$
-
-   光滑有势场的旋度必须为零，故该场不是有势场。
-
-   2. 是旋度场（$\nabla\cdot\mathbf F=0$）。取
-
-   $$
-   \mathbf A(x,y,z)=\left(-\frac{y^2}{2},-\frac{z^2}{2},-\frac{x^2}{2}\right).
-   $$
-
-   按旋度的分量定义，$\nabla\times\mathbf A=(z,x,y)$。故给定场为旋度场，上式是一个向量势。
-
-6. 记 $r^2=x^2+y^2$。投影区域由 $r^2+r^4\le2$ 给出，即单位圆盘 $D$，面积元为 $\sqrt{1+r^2}\,\mathrm{d} x\,\mathrm{d} y$。设 $A=1+r^2+x+y$，$B=1+r^2$。因
-
-   $$
-   A\ge 1+r^2-\sqrt2\,r=\Bigl(r-\frac1{\sqrt2}\Bigr)^2+\frac12>0,
-   $$
-
-   由算术--几何均值不等式，$\sqrt{AB}\le 1+r^2+(x+y)/2$。在 $D$ 上积分，线性项由中心对称抵消，故
-
-   $$
-   \iint_\Sigma\sqrt{x+y+2z+1}\,\mathrm{d}\sigma
-   \le\int_0^{2\pi}\int_0^1(1+r^2)r\,\mathrm{d} r\,\mathrm{d}\theta
-   =\frac{3\pi}{2}.
-   $$
-
-7. 任取球心 $p$，记半径 $r$ 的上半球体为 $V_r$，赤道圆盘为 $E_r$。半球面的通量为零，而赤道圆盘的外法向向下，故由 Gauss 公式，
-
-   $$
-   \iiint_{V_r}(P_x+Q_y+R_z)\,\mathrm{d} V=-\iint_{E_r}R\,\mathrm{d} x\,\mathrm{d} y.
-   $$
-
-   在 $p$ 的固定小邻域内散度有界，左侧为 $O(r^3)$；右侧由连续性为 $-\pi r^2R(p)+o(r^2)$。两边除以 $r^2$ 并令 $r\to0^+$，得 $R(p)=0$。球心任意，所以 $R\equiv0$，亦有 $R_z\equiv0$。于是
-
-   $$
-   \iiint_{V_r}(P_x+Q_y)\,\mathrm{d} V=0.
-   $$
-
-   再除以 $|V_r|=2\pi r^3/3$，由 $P_x+Q_y$ 连续，左边平均值趋于 $(P_x+Q_y)(p)$，故它为零。综上，在 $\mathbb{R}^3$ 中处处有
-
-   $$
-   R\equiv0,\qquad \frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\equiv0.
-   $$
-
-8. 所围立体是锥内的上半球壳，球坐标范围为 $1\le r\le\sqrt2,\ 0\le\theta\le\pi/4$，方位角取满周。散度为 $3r^2+xf'(xy)+yf'(yz)$。$f'$ 为偶函数，后二项的积分分别由关于 $x=0$ 和 $y=0$ 的反射对称性消失。以外法向用 Gauss 公式，通量为
-
-   $$
-   6\pi\int_1^{\sqrt2}r^4\,\mathrm{d} r\int_0^{\pi/4}\sin\theta\,\mathrm{d}\theta
-   =\frac{3\pi}{5}(9\sqrt2-10).
-   $$
-
-   **注：**若把立体理解为锥面外侧的上半球壳（$\pi/4\le\theta\le\pi/2$），则还需添加赤道平面上的环带作为边界，此时全表面外侧通量为 $\dfrac{6\pi}{5}(4\sqrt2-1)\cos\dfrac\pi4$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>若 <span class="tex-math">R\ne0</span>，球面与平面的交线为圆，圆心及半径分别为 <span class="tex-math tex-display">\mathbf c=(R/3,R/3,R/3),\qquad \rho=\sqrt{2/3}\,|R|.</span> 取平面内的正交单位向量 <span class="tex-math">\mathbf e_1=(1,-1,0)/\sqrt2</span> 和 <span class="tex-math">\mathbf e_2=(-1,-1,2)/\sqrt6</span>。令 <span class="tex-math">\mathbf r(t)=\mathbf c+\rho(\mathbf e_1\cos t+\mathbf e_2\sin t)</span>，<span class="tex-math">0\le t\le2\pi</span>，则 <span class="tex-math">\,\mathrm{d}s=\rho\,\mathrm{d}t</span>，且 <span class="tex-math">z(t)=R/3+(2|R|/3)\sin t</span>。 由此 <span class="tex-math">z</span> 在一周上的平均值为 <span class="tex-math">R/3</span>，而 <span class="tex-math">z^2</span> 的平均值为 <span class="tex-math">R^2/9+(4R^2/9)/2=R^2/3</span>。 利用球面等式 <span class="tex-math">x^2+y^2=R^2-z^2</span>，可得 <span class="tex-math tex-display">\int_\Gamma(x^2+y^2+z)\,\mathrm{d}s
+=2\pi\rho\left(R^2-\frac{R^2}{3}+\frac R3\right)
+=\frac{2\sqrt6\,\pi}{9}|R|(2R^2+R).</span> 若 <span class="tex-math">R=0</span>，交集只剩原点，没有非退化的积分曲线；若约定对长度为零的常值参数曲线计算弧长积分，则积分为零。</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>由 <span class="tex-math">z^2=2x</span> 和 <span class="tex-math">(x-1)^2+y^2=1</span>，整条有向曲线可取 <span class="tex-math tex-display">x=1-\cos t,\quad y=\sin t,\quad z=2\sin(t/2),\qquad 0\le t\le 2\pi.</span> <span class="tex-math">t</span> 取小正数时三坐标均正，故方向正确。在反射 <span class="tex-math">t\mapsto 2\pi-t</span> 下，<span class="tex-math">x,z</span> 不变，<span class="tex-math">y</span> 反号，且 <span class="tex-math">x',z'</span> 反号，所以 <span class="tex-math">(y^2+z^2)x'</span> 和 <span class="tex-math">(x^2+y^2)z'</span> 各自积分为零。余下 <span class="tex-math tex-display">\int_0^{2\pi}\bigl[(1-\cos t)^2+2(1-\cos t)\bigr]\cos t\,\mathrm{d}t=-4\pi,</span> 因为 <span class="tex-math">\cos t</span>、<span class="tex-math">\cos^3t</span> 整周期积分为零且 <span class="tex-math">\int_0^{2\pi}\cos^2t\,\mathrm{d}t=\pi</span>。故所求积分为 <span class="tex-math">-4\pi</span>。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>曲面上 <span class="tex-math">\mathbf n=(1,1,1)/\sqrt3</span>，故 <span class="tex-math">(x,y,z)\cdot\mathbf n=1/\sqrt3</span>。三角形三边长均为 <span class="tex-math">\sqrt2</span>，面积为 <span class="tex-math">\sqrt3/2</span>，故通量为 <span class="tex-math">(1/\sqrt3)(\sqrt3/2)=1/2</span>。</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>被积形式的自然定义域为 <span class="tex-math">xy\ne0</span>，两端点同在分支 <span class="tex-math">x&gt;0,y&gt;0</span> 中，任何允许的连续路径都在这一分支内。在该分支上取 <span class="tex-math tex-display">U(x,y,z)=\arctan\frac zx-\frac{z}{xy}.</span> 直接微分得 <span class="tex-math tex-display">\,\mathrm{d}U=z\left(\frac1{x^2y}-\frac1{x^2+z^2}\right)\,\mathrm{d}x+
+\frac{z}{xy^2}\,\mathrm{d}y+\left(\frac{x}{x^2+z^2}-\frac1{xy}\right)\,\mathrm{d}z,</span> 故积分与路径无关（良定），对任意连接两端点的分段光滑路径，积分都等于 <span class="tex-math tex-display">U(2,4,6)-U(1,3,5)=\frac{11}{12}+\arctan 3-\arctan 5
+=\frac{11}{12}-\arctan\frac18.</span> 最后一步用到两反正切之差在 <span class="tex-math">(-\pi/2,0)</span> 内。</p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>1. 对 <span class="tex-math">\mathbf F=(z,x,y)</span>， <span class="tex-math tex-display">\nabla\times\mathbf F
+=(\partial_y y-\partial_z x,\ \partial_z z-\partial_x y,\ \partial_x x-\partial_y z)=(1,1,1)\ne\mathbf 0.</span> 光滑有势场的旋度必须为零，故该场不是有势场。</p>
+<p>2. 是旋度场（<span class="tex-math">\nabla\cdot\mathbf F=0</span>）。取 <span class="tex-math tex-display">\mathbf A(x,y,z)=\left(-\frac{y^2}{2},-\frac{z^2}{2},-\frac{x^2}{2}\right).</span> 按旋度的分量定义，<span class="tex-math">\nabla\times\mathbf A=(z,x,y)</span>。故给定场为旋度场，上式是一个向量势。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>记 <span class="tex-math">r^2=x^2+y^2</span>。投影区域由 <span class="tex-math">r^2+r^4\le2</span> 给出，即单位圆盘 <span class="tex-math">D</span>，面积元为 <span class="tex-math">\sqrt{1+r^2}\,\mathrm{d}x\,\mathrm{d}y</span>。设 <span class="tex-math">A=1+r^2+x+y</span>，<span class="tex-math">B=1+r^2</span>。因 <span class="tex-math tex-display">A\ge 1+r^2-\sqrt2\,r=\Bigl(r-\frac1{\sqrt2}\Bigr)^2+\frac12&gt;0,</span> 由算术–几何均值不等式，<span class="tex-math">\sqrt{AB}\le 1+r^2+(x+y)/2</span>。在 <span class="tex-math">D</span> 上积分，线性项由中心对称抵消，故 <span class="tex-math tex-display">\iint_\Sigma\sqrt{x+y+2z+1}\,\mathrm{d}\sigma
+\le\int_0^{2\pi}\int_0^1(1+r^2)r\,\mathrm{d}r\,\mathrm{d}\theta
+=\frac{3\pi}{2}.</span></p>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>任取球心 <span class="tex-math">p</span>，记半径 <span class="tex-math">r</span> 的上半球体为 <span class="tex-math">V_r</span>，赤道圆盘为 <span class="tex-math">E_r</span>。半球面的通量为零，而赤道圆盘的外法向向下，故由 Gauss 公式， <span class="tex-math tex-display">\iiint_{V_r}(P_x+Q_y+R_z)\,\mathrm{d}V=-\iint_{E_r}R\,\mathrm{d}x\,\mathrm{d}y.</span> 在 <span class="tex-math">p</span> 的固定小邻域内散度有界，左侧为 <span class="tex-math">O(r^3)</span>；右侧由连续性为 <span class="tex-math">-\pi r^2R(p)+o(r^2)</span>。两边除以 <span class="tex-math">r^2</span> 并令 <span class="tex-math">r\to0^+</span>，得 <span class="tex-math">R(p)=0</span>。球心任意，所以 <span class="tex-math">R\equiv0</span>，亦有 <span class="tex-math">R_z\equiv0</span>。于是 <span class="tex-math tex-display">\iiint_{V_r}(P_x+Q_y)\,\mathrm{d}V=0.</span> 再除以 <span class="tex-math">|V_r|=2\pi r^3/3</span>，由 <span class="tex-math">P_x+Q_y</span> 连续，左边平均值趋于 <span class="tex-math">(P_x+Q_y)(p)</span>，故它为零。综上，在 <span class="tex-math">\mathbb{R}^3</span> 中处处有 <span class="tex-math tex-display">R\equiv0,\qquad \frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\equiv0.</span></p>
+</dd>
+<dt><span>八、</span></dt>
+<dd>
+<p>所围立体是锥内的上半球壳，球坐标范围为 <span class="tex-math">1\le r\le\sqrt2,\ 0\le\theta\le\pi/4</span>，方位角取满周。散度为 <span class="tex-math">3r^2+xf'(xy)+yf'(yz)</span>。<span class="tex-math">f'</span> 为偶函数，后二项的积分分别由关于 <span class="tex-math">x=0</span> 和 <span class="tex-math">y=0</span> 的反射对称性消失。以外法向用 Gauss 公式，通量为 <span class="tex-math tex-display">6\pi\int_1^{\sqrt2}r^4\,\mathrm{d}r\int_0^{\pi/4}\sin\theta\,\mathrm{d}\theta
+=\frac{3\pi}{5}(9\sqrt2-10).</span> <strong>注：</strong>若把立体理解为锥面外侧的上半球壳（<span class="tex-math">\pi/4\le\theta\le\pi/2</span>），则还需添加赤道平面上的环带作为边界，此时全表面外侧通量为 <span class="tex-math">\dfrac{6\pi}{5}(4\sqrt2-1)\cos\dfrac\pi4</span>。</p>
+</dd>
+</dl>
+</div>

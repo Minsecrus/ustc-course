@@ -12,79 +12,108 @@ title: "第 17 届全国大学生数学竞赛决赛（非数学 A 类）试卷"
 
 ## 一、填空题（本题满分 30 分，每小题 6 分）
 
-- (1) 函数 $f(x)=\dfrac{\ln|1+x|}{(\mathrm{e}^x-1)(x-1)}$ 有  ______  个第二类间断点（填阿拉伯数字）.
-
-- (2) 极限 $\displaystyle\lim_{x\to 0}\frac{\mathrm{e}^{\sin 2x-2\sin x}-1}{x^3(\cos 3x-3\cos x)}=\underline{ }$.
-
-- (3) 设函数 $z=z(x,y)$ 由方程 $x+\dfrac{1}{2}z=\mathrm{e}^{3y-z}$ 确定，则 $3\dfrac{\partial z}{\partial x}-2\dfrac{\partial z}{\partial y}=\underline{ }$.
-
-- (4) 设 $L$ 为平面曲线 $y=\sqrt{2x-x^2}\ (0\le x\le 1)$，方向为 $x$ 增加的方向，则曲线积分
-
-  $$
-  I=\int_L \frac{1}{2}y^2\,\mathrm{d} x + xy\,\mathrm{d} y = \underline{ }.
-  $$
-
-- (5) 积分 $\displaystyle\int_{-\frac{\pi}{3} }^{\frac{\pi}{3} } \frac{\,\mathrm{d} x}{5+2\cos x-2\sqrt{3}\sin x}=\underline{ }$.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>函数 <span class="tex-math">f(x)=\dfrac{\ln|1+x|}{(\mathrm{e}^x-1)(x-1)}</span> 有 <span class="blank"></span> 个第二类间断点（填阿拉伯数字）.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>极限 <span class="tex-math">\displaystyle\lim_{x\to 0}\frac{\mathrm{e}^{\sin 2x-2\sin x}-1}{x^3(\cos 3x-3\cos x)}=\underline{\hspace{2.5cm}}</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>设函数 <span class="tex-math">z=z(x,y)</span> 由方程 <span class="tex-math">x+\dfrac{1}{2}z=\mathrm{e}^{3y-z}</span> 确定，则 <span class="tex-math">3\dfrac{\partial z}{\partial x}-2\dfrac{\partial z}{\partial y}=\underline{\hspace{2.5cm}}</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>设 <span class="tex-math">L</span> 为平面曲线 <span class="tex-math">y=\sqrt{2x-x^2}\ (0\le x\le 1)</span>，方向为 <span class="tex-math">x</span> 增加的方向，则曲线积分 <span class="tex-math tex-display">I=\int_L \frac{1}{2}y^2\,\mathrm{d}x + xy\,\mathrm{d}y = \underline{\hspace{2.5cm}}.</span></p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>积分 <span class="tex-math">\displaystyle\int_{-\frac{\pi}{3}}^{\frac{\pi}{3}} \frac{\,\mathrm{d}x}{5+2\cos x-2\sqrt{3}\sin x}=\underline{\hspace{2.5cm}}</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题满分 10 分）
 
-设函数 $f(x)=2\ln x+\dfrac{1}{x^2}+1$.
-
-- (1) 求 $f(x)$ 的最小值；
-- (2) 求曲线 $y=\ln(x+f(x))$ 在点 $(1,y(1))$ 处的法线方程.
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)=2\ln x+\dfrac{1}{x^2}+1</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求 <span class="tex-math">f(x)</span> 的最小值；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求曲线 <span class="tex-math">y=\ln(x+f(x))</span> 在点 <span class="tex-math">(1,y(1))</span> 处的法线方程.</p>
+</dd>
+</dl>
+</div>
 
 ## 三、（本题满分 12 分）
 
-设 $a(t), b(t)$ 为 $\mathbb{R}$ 上恒正的连续函数，$\beta$ 为有限实数，且
-
-$$
-\lim_{t\to+\infty}\mathrm{e}^{\int_0^t a(s)\,\mathrm{d} s}=+\infty, \qquad \lim_{t\to+\infty}\frac{a(t)}{b(t)}=\beta.
-$$
-
-证明：微分方程 $y'(t)=y(t)\bigl(a(t)-b(t)y(t)\bigr)$ 的任一正解 $y(t)$ 满足 $\displaystyle\lim_{t\to+\infty} y(t)=\beta$.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">a(t), b(t)</span> 为 <span class="tex-math">\mathbb{R}</span> 上恒正的连续函数，<span class="tex-math">\beta</span> 为有限实数，且 <span class="tex-math tex-display">\lim_{t\to+\infty}\mathrm{e}^{\int_0^t a(s)\,\mathrm{d}s}=+\infty, \qquad \lim_{t\to+\infty}\frac{a(t)}{b(t)}=\beta.</span> 证明：微分方程 <span class="tex-math">y'(t)=y(t)\bigl(a(t)-b(t)y(t)\bigr)</span> 的任一正解 <span class="tex-math">y(t)</span> 满足 <span class="tex-math">\displaystyle\lim_{t\to+\infty} y(t)=\beta</span>.</p>
+</div>
 
 ## 四、（本题满分 10 分）
 
-求曲面积分 $\displaystyle\iint_{\Sigma}\frac{z}{2x^2+y^2+z^2}\,\mathrm{d} x\,\mathrm{d} y$，其中 $\Sigma$ 是柱面 $y^2+z^2=2$ 夹在两平面 $x=-1,\, x=1$ 之间的部分，方向取外侧.
+<div class="exam-body" v-pre>
+<p>求曲面积分 <span class="tex-math">\displaystyle\iint_{\Sigma}\frac{z}{2x^2+y^2+z^2}\,\mathrm{d}x\,\mathrm{d}y</span>，其中 <span class="tex-math">\Sigma</span> 是柱面 <span class="tex-math">y^2+z^2=2</span> 夹在两平面 <span class="tex-math">x=-1,\, x=1</span> 之间的部分，方向取外侧.</p>
+</div>
 
 ## 五、（本题满分 14 分）
 
-已知曲面
-
-$$
-S_1:\ 17x^2+17y^2+8z^2+30xy+34x+30y-16z-7=0
-$$
-
-所围成的区域被曲面
-
-$$
-S_2:\ 17x^2+17y^2+30xy+34x+30y-32z+57=0
-$$
-
-分成上下两部分，计算上下两部分区域的体积之比.
+<div class="exam-body" v-pre>
+<p>已知曲面 <span class="tex-math tex-display">S_1:\ 17x^2+17y^2+8z^2+30xy+34x+30y-16z-7=0</span> 所围成的区域被曲面 <span class="tex-math tex-display">S_2:\ 17x^2+17y^2+30xy+34x+30y-32z+57=0</span> 分成上下两部分，计算上下两部分区域的体积之比.</p>
+</div>
 
 ## 六、（本题满分 12 分）
 
-考虑在 $\mathbb{R}$ 上定义的无穷次可导函数 $f(x)$，$f^{(k)}(x)$ 表示 $f(x)$ 的 $k$ 阶导数，约定 $f^{(0)}(x)=f(x)$. 若存在实数 $0=x_0<x_1<x_2<\cdots<x_n<+\infty$ 使得：
-
-- (i) $f^{(k)}(x_{k+1})=0,\ 0\le k\le n$；
-- (ii) 当 $0\le k\le n-1$ 时，$f^{(k)}(x)$ 在 $(x_k,x_{k+1})$ 上无零点；
-- (iii) $f^{(n)}(x)$ 在 $(x_n,+\infty)$ 上无零点；
-
-则称 $f(x)$ 的零点指标为 $n$. 若 $f(x)$ 本身无正零点，则称其零点指标为 $0$.
-
-- (1) 给定实数 $v_1<v_2$. 证明：若 $v_2>0$，则对于任意不全为零的实数 $\alpha,\beta$，函数 $f(x)=\alpha x^{v_1}+\beta x^{v_2}$ 的零点指标不超过 $1$；
-- (2) 给定实数 $v_1<v_2<v_3$. 证明：若 $v_3>1$ 且 $v_2>0$，则对于任意不全为零的实数 $\alpha,\beta,\gamma$，函数 $f(x)=\alpha x^{v_1}+\beta x^{v_2}+\gamma x^{v_3}$ 的零点指标不超过 $2$.
+<div class="exam-body" v-pre>
+<p>考虑在 <span class="tex-math">\mathbb{R}</span> 上定义的无穷次可导函数 <span class="tex-math">f(x)</span>，<span class="tex-math">f^{(k)}(x)</span> 表示 <span class="tex-math">f(x)</span> 的 <span class="tex-math">k</span> 阶导数，约定 <span class="tex-math">f^{(0)}(x)=f(x)</span>. 若存在实数 <span class="tex-math">0=x_0&lt;x_1&lt;x_2&lt;\cdots&lt;x_n&lt;+\infty</span> 使得：</p>
+<dl class="exam-list">
+<dt><span>(i)</span></dt>
+<dd>
+<p><span class="tex-math">f^{(k)}(x_{k+1})=0,\ 0\le k\le n</span>；</p>
+</dd>
+<dt><span>(ii)</span></dt>
+<dd>
+<p>当 <span class="tex-math">0\le k\le n-1</span> 时，<span class="tex-math">f^{(k)}(x)</span> 在 <span class="tex-math">(x_k,x_{k+1})</span> 上无零点；</p>
+</dd>
+<dt><span>(iii)</span></dt>
+<dd>
+<p><span class="tex-math">f^{(n)}(x)</span> 在 <span class="tex-math">(x_n,+\infty)</span> 上无零点；</p>
+</dd>
+</dl>
+<p>则称 <span class="tex-math">f(x)</span> 的零点指标为 <span class="tex-math">n</span>. 若 <span class="tex-math">f(x)</span> 本身无正零点，则称其零点指标为 <span class="tex-math">0</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>给定实数 <span class="tex-math">v_1&lt;v_2</span>. 证明：若 <span class="tex-math">v_2&gt;0</span>，则对于任意不全为零的实数 <span class="tex-math">\alpha,\beta</span>，函数 <span class="tex-math">f(x)=\alpha x^{v_1}+\beta x^{v_2}</span> 的零点指标不超过 <span class="tex-math">1</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>给定实数 <span class="tex-math">v_1&lt;v_2&lt;v_3</span>. 证明：若 <span class="tex-math">v_3&gt;1</span> 且 <span class="tex-math">v_2&gt;0</span>，则对于任意不全为零的实数 <span class="tex-math">\alpha,\beta,\gamma</span>，函数 <span class="tex-math">f(x)=\alpha x^{v_1}+\beta x^{v_2}+\gamma x^{v_3}</span> 的零点指标不超过 <span class="tex-math">2</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## 七、（本题满分 12 分）
 
-设 $a_1>0,\ \alpha>0$，数列 $\{a_n\}$ 由如下递推公式定义
-
-$$
-a_{n+1}=a_n+\left(\frac{n}{S_n}\right)^{\alpha},\qquad n=1,2,\cdots,
-$$
-
-其中 $S_n=a_1+a_2+\cdots+a_n$，$\displaystyle\lim_{n\to\infty}\frac{n a_n}{S_n}$ 收敛.
-
-- (1) 证明：$\displaystyle\lim_{n\to\infty}\frac{a_n^{\alpha+1} }{n}$ 收敛；
-- (2) 求 $\displaystyle\lim_{n\to\infty}\frac{n a_n}{S_n}$.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">a_1&gt;0,\ \alpha&gt;0</span>，数列 <span class="tex-math">\{a_n\}</span> 由如下递推公式定义 <span class="tex-math tex-display">a_{n+1}=a_n+\left(\frac{n}{S_n}\right)^{\alpha},\qquad n=1,2,\cdots,</span> 其中 <span class="tex-math">S_n=a_1+a_2+\cdots+a_n</span>，<span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{n a_n}{S_n}</span> 收敛.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明：<span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{a_n^{\alpha+1}}{n}</span> 收敛；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{n a_n}{S_n}</span>.</p>
+</dd>
+</dl>
+</div>

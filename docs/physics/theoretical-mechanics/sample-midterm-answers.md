@@ -10,372 +10,111 @@ title: "理论力学期中试卷（样卷）参考解答"
 
 </div>
 
-- **一、** 取水平方向为 $x$ 轴，人站立点为坐标原点。设最远地面的坐标为 $(a,0)$，光线轨迹为
-
-  $$
-  y=y(x),\qquad x\in[0,a]
-  $$
-
-  满足边界条件
-
-  $$
-  y(0)=h=1.6\,\mathrm{m},\qquad y(a)=0,\qquad y'(a)=0
-  $$
-
-  由费马原理，
-
-  $$
-  \delta\int_0^a n(y)\sqrt{1+y'^2}\,dx=0
-  $$
-
-  广义能量积分为常数，
-
-  $$
-  n(y)\frac{y'^2}{\sqrt{1+y'^2} }-n(y)\sqrt{1+y'^2}=-\frac{n(y)}{\sqrt{1+y'^2} }=c_1,
-  \qquad n^2=c_1^2(1+y'^2)
-  $$
-
-  由 $x=a$ 处的边界条件得 $c_1^2=n_0^2$。解出一阶导数，
-
-  $$
-  y'=-\sqrt{(1+Ay)^2-1}\quad(\because y'\le0),\qquad
-  dx=-\frac{dy}{\sqrt{(1+Ay)^2-1} }\approx-\frac{dy}{\sqrt{2Ay} }
-  $$
-
-  积分得
-
-  $$
-  x=-\sqrt{2y/A}+c_2\Longrightarrow y=\frac{A}{2}(x-c_2)^2
-  $$
-
-  由 $x=0$ 处的边界条件，
-
-  $$
-  c_2=\sqrt{2h/A},\qquad y=\left(\sqrt h-\sqrt{A/2}\,x\right)^2
-  $$
-
-  能看到的最远距离
-
-  $$
-  a=\sqrt{2h/A}=2\times10^3\,\mathrm{m}
-  $$
-
-**cyan!60!black评分标准：写出方程 15 分；求解方程 3 分；答案正确 2 分。**
-- **二、** 坐标原点取在两个悬挂点的正中间，设两个单摆与垂直方向的偏角分别为 $\theta_1,\theta_2$。系统的动能为
-
-  $$
-  T=\frac12ml^2\left(\dot\theta_1^2+\dot\theta_2^2\right)
-  $$
-
-  势能
-
-  $$
-  V(\theta_1,\theta_2)=-mgl(\cos\theta_2+\cos\theta_1)+\frac{Q^2}{4\pi\varepsilon_0}
-  \frac{1}{\sqrt{(l\sin\theta_2-l\sin\theta_1+d)^2+(l\cos\theta_2-l\cos\theta_1)^2} }
-  $$
-
-  只保留到二阶项，
-
-  $$
-  V(\theta_1,\theta_2)\sim\frac12mgl(\theta_1^2+\theta_2^2)+\frac{Q^2}{4\pi\varepsilon_0d}
-  \frac{1}{\sqrt{\left(1+\dfrac ld(\theta_2-\theta_1)\right)^2} }
-  $$
-
-  得刚度矩阵（与广义坐标选取有关）
-
-  $$
-  K=\begin{pmatrix}
-  mgl+\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3} & -\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3}\\[2ex]
-  -\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3} & mgl+\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3}
-  \end{pmatrix}
-  $$
-
-  惯性矩阵
-
-  $$
-  M=\begin{pmatrix}ml^2&0\\0&ml^2\end{pmatrix}
-  $$
-
-  自然频率满足
-
-  $$
-  \det(-\omega^2M+K)=0,\qquad
-  \omega_1^2=\frac gl,\qquad \omega_2^2=\frac gl+\frac{Q^2}{\pi\varepsilon_0md^3}
-  $$
-
-  模态矢量为
-
-  $$
-  \vec a_1=(1,1)^T,\qquad \vec a_2=(-1,1)^T
-  $$
-
-  归一化后得模态矩阵为（与广义坐标选取有关）
-
-  $$
-  A=(\vec a_1,\vec a_2)=\frac{1}{\sqrt{2ml^2} }\begin{pmatrix}1&-1\\1&1\end{pmatrix}
-  $$
-
-**cyan!60!black评分标准：整体思路 10 分；计算结果 $M,K,\omega_1\omega_2,A$ 各 2 分。**
-- **三、** （1）考虑无穷小的变换，
-
-  $$
-  \lambda=1+\epsilon,\qquad \Delta t=2\epsilon t,\qquad \Delta\vec r=\epsilon\vec r
-  $$
-
-  $$
-  \begin{aligned}
-  L'dt'&=\frac12m\lambda^{-2}\dot{\vec r}^{\,2}\lambda^2dt-\lambda^{a+2}q\varphi(\vec r)dt+\lambda^{b-1+2}q\vec A(\vec r)\cdot\dot{\vec r}dt\\
-  &=Ldt-\epsilon(a+2)q\varphi(\vec r)dt+\epsilon(b+1)q\vec A(\vec r)\cdot\dot{\vec r}dt
-  \end{aligned}
-  $$
-
-  准对称变换的等价条件为
-
-  $$
-  -(a+2)q\varphi(\vec r)dt+(b+1)q\vec A(\vec r)\cdot d\vec r
-  $$
-
-  是时空坐标的全微分。即
-
-  $$
-  \frac{\partial}{\partial r_j}\{-(a+2)\varphi(\vec r)\}=0\Longleftrightarrow
-  \begin{cases}a+2=0\\ \text{或}\ \varphi(\vec r)=c_1,\ a=0\end{cases}
-  $$
-
-  且
-
-  $$
-  \nabla\times\left\{(b+1)\vec A(\vec r)\right\}=0\Longleftrightarrow
-  \begin{cases}b+1=0\\ \text{或}\ \vec A(\vec r)=\nabla\Phi(\vec r)\end{cases}
-  $$
-
-  共有四种情况满足条件，
-
-  - (a) 既有电场，$a=-2$；又有磁场，$b=-1$；规范项为
-
-    $$
-    df(t,\vec r,\epsilon)=-\epsilon(a+2)q\varphi(\vec r)dt+\epsilon(b+1)q\vec A(\vec r)\cdot\dot{\vec r}dt=0
-    $$
-
-  - (b) 有电场，$a=-2$；无磁场，$\vec A(\vec r)=\nabla\Phi(\vec r)$，$\vec B=\nabla\times\vec A=\vec 0$；
-
-    $$
-    df(t,\vec r,\epsilon)=\epsilon(b+1)q\nabla\Phi(\vec r)\cdot\dot{\vec r}dt=\epsilon(b+1)qd\Phi(\vec r)
-    $$
-
-  - (c) 无电场，$\vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t}=\vec 0$；有磁场，$b=-1$；
-
-    $$
-    df(t,\vec r,\epsilon)=\epsilon d\{2qc_1t\}
-    $$
-
-  - (d) 无电场，也无磁场。
-
-    $$
-    \begin{aligned}
-    df(t,\vec r,\epsilon)&=-\epsilon2qc_1dt+\epsilon(b+1)q\nabla\Phi(\vec r)\cdot\dot{\vec r}dt=-\epsilon2qc_1dt+\epsilon(b+1)qd\Phi(\vec r)\\
-    &=\epsilon d\{-2qc_1t+(b+1)q\Phi(\vec r)\}
-    \end{aligned}
-    $$
-
-  （2）广义动量
-
-  $$
-  \vec p=\frac{\partial L}{\partial\dot{\vec r} }=m\dot{\vec r}+q\vec A(\vec r)
-  $$
-
-  广义能量
-
-  $$
-  H=\vec p\cdot\dot{\vec r}-L=\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\dot{\vec r}
-  -\left\{\frac12m\dot{\vec r}^{\,2}-q\varphi(\vec r)+q\vec A(\vec r)\cdot\dot{\vec r}\right\}
-  =\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)
-  $$
-
-  - (a) 既有电场，又有磁场
-
-    $$
-    -H\Delta t+\vec p\cdot\Delta\vec r-df(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\epsilon\vec r
-    $$
-
-    守恒量为
-
-    $$
-    -m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r+q\vec A(\vec r)\cdot\vec r
-    $$
-
-  - (b) 有电场，$a=-2$；无磁场，$\vec A(\vec r)=\nabla\Phi(\vec r)$，$\vec B=\nabla\times\vec A=\vec 0$
-
-    $$
-    -H\Delta t+\vec p\cdot\Delta\vec r-f(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\epsilon\vec r-\epsilon(b+1)q\Phi(\vec r)
-    $$
-
-    守恒量为
-
-    $$
-    \begin{aligned}
-    &-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\vec r-(b+1)q\Phi(\vec r)\\
-    ={}&-m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r+(b+1)q\Phi(\vec r)-(b+1)q\Phi(\vec r)\\
-    ={}&-m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r
-    \end{aligned}
-    $$
-
-  - (c) 无电场，$\vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t}=\vec 0$；有磁场，$b=-1$
-
-    $$
-    -H\Delta t+\vec p\cdot\Delta\vec r-f(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\epsilon\vec r-\epsilon\{2qc_1t\}
-    $$
-
-    守恒量为
-
-    $$
-    \begin{aligned}
-    &-\left\{\frac12m\dot{\vec r}^{\,2}+qc_1\right\}2t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\vec r-\{2qc_1t\}\\
-    ={}&-m\dot{\vec r}^{\,2}t+m\dot{\vec r}\cdot\vec r+q\vec A(\vec r)\cdot\vec r
-    \end{aligned}
-    $$
-
-  - (d) 无电场，也无磁场
-
-    $$
-    \begin{multlined}
-    -H\Delta t+\vec p\cdot\Delta\vec r-df(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t\\
-    +\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\epsilon\vec r-\epsilon\{-2qc_1t+(b+1)q\Phi(\vec r)\}
-    \end{multlined}
-    $$
-
-    守恒量为
-
-    $$
-    \begin{aligned}
-    &-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\vec r-\{-2qc_1t+(b+1)q\Phi(\vec r)\}\\
-    ={}&-m\dot{\vec r}^{\,2}t+m\dot{\vec r}\cdot\vec r
-    \end{aligned}
-    $$
-
-**cyan!60!black评分标准：证明是准对称变换 12 分；诺特守恒量 8 分。**
-- **四、** （1）作用量为
-
-  $$
-  S=\int_{t=t_1}^{t=t_2}L(t,q,\dot q)dt
-  =\int_{\tau=\tau_1}^{\tau=\tau_2}L\left(q_0,q_\alpha,\frac{dq_\alpha}{dq_0}\right)\frac{dq_0}{d\tau}d\tau
-  =\int_{\tau=\tau_1}^{\tau=\tau_2}L\left(q_0,q_\alpha,\frac{dq_\alpha}{d\tau}\Big/\frac{dq_0}{d\tau}\right)\frac{dq_0}{d\tau}d\tau
-  $$
-
-  所以以参数为变量时，拉格朗日函数
-
-  $$
-  \Lambda\left(\tau,q,\frac{dq}{d\tau}\right)=L\left(q_0,q,\frac{dq_\alpha}{d\tau}\Big/\frac{dq_0}{d\tau}\right)\frac{dq_0}{d\tau}
-  $$
-
-  （2）拉格朗日方程
-
-  $$
-  \frac{d}{d\tau}\frac{\partial\Lambda}{\partial\left(\dfrac{dq_\mu}{d\tau}\right)}-\frac{\partial\Lambda}{\partial q_\mu}=0
-  $$
-
-  逐个计算：$\mu=0$ 时，方程为
-
-  $$
-  \frac{d}{d\tau}\left\{L+\frac{\partial L}{\partial\dot q_\alpha}\frac{-\dfrac{dq_\alpha}{d\tau} }{\left(\dfrac{dq_0}{d\tau}\right)^2}\frac{dq_0}{d\tau}\right\}-\frac{\partial L}{\partial t}\frac{dq_0}{d\tau}=0
-  $$
-
-  $$
-  \frac{d}{d\tau}\left\{L-\frac{\partial L}{\partial\dot q_\alpha}\dot q_\alpha\right\}-\frac{\partial L}{\partial t}\frac{dq_0}{d\tau}=0
-  $$
-
-  此即 Beltrami identity，
-
-  $$
-  \frac{dH}{dt}=-\frac{\partial L}{\partial t}
-  $$
-
-  $\mu=\alpha=1,\cdots,n$ 时，
-
-  $$
-  \frac{d}{d\tau}\left\{\frac{\partial L}{\partial\dot q_\alpha}\frac{1}{\dfrac{dq_0}{d\tau} }\frac{dq_0}{d\tau}\right\}-\frac{\partial L}{\partial q_\alpha}\frac{dq_0}{d\tau}=0,
-  \qquad
-  \frac{d}{d\tau}\frac{\partial L}{\partial\dot q_\alpha}-\frac{\partial L}{\partial q_\alpha}\frac{dq_0}{d\tau}=0
-  $$
-
-  （3）广义动量
-
-  $$
-  p_\mu=\frac{\partial\Lambda}{\partial q_\mu}
-  $$
-
-  $$
-  \Longrightarrow p_0=L+\frac{\partial L}{\partial\dot q_\alpha}\frac{-\dfrac{dq_\alpha}{d\tau} }{\left(\dfrac{dq_0}{d\tau}\right)^2}\frac{dq_0}{d\tau}
-  =L-\frac{\partial L}{\partial\dot q_\alpha}\frac{\dfrac{dq_\alpha}{d\tau} }{\dfrac{dq_0}{d\tau} }=H
-  $$
-
-  $$
-  p_\alpha=\frac{\partial L}{\partial\dot q_\alpha}\frac{1}{\dfrac{dq_0}{d\tau} }\frac{dq_0}{d\tau}=\frac{\partial L}{\partial\dot q_\alpha}
-  $$
-
-  广义能量积分
-
-  $$
-  \begin{aligned}
-  E&=p_\mu\frac{dq_\mu}{d\tau}-\Lambda
-  =\left(L-\frac{\partial L}{\partial\dot q_\alpha}\frac{\dfrac{dq_\alpha}{d\tau} }{\dfrac{dq_0}{d\tau} }\right)\frac{dq_0}{d\tau}+p_\alpha\frac{dq_\alpha}{d\tau}-L\frac{dq_0}{d\tau}\\
-  &=L\frac{dq_0}{d\tau}-\frac{\partial L}{\partial\dot q_\alpha}\frac{dq_\alpha}{d\tau}+\frac{\partial L}{\partial\dot q_\alpha}\frac{dq_\alpha}{d\tau}-L\frac{dq_0}{d\tau}\equiv0
-  \end{aligned}
-  $$
-
-**cyan!60!black评分标准：拉格朗日函数 6 分；方程 8 分；广义能量积分 6 分。**
-- **五、** 动能
-
-  $$
-  T=\int_0^l\frac12\rho\left(\frac{\partial\vec r}{\partial t}\right)^2ds
-  $$
-
-  势能
-
-  $$
-  V=\int_0^l\rho gz\,ds
-  $$
-
-  无弹性约束
-
-  $$
-  \left(\frac{\partial\vec r}{\partial s}\right)^2-1=0,\qquad (t,s)\in[t_1,t_2]\times[0,l]
-  $$
-
-  强迫运动约束
-
-  $$
-  \vec r(t,0)=\vec a(t),\qquad t\in[t_1,t_2]
-  $$
-
-  引进拉氏乘子 $\alpha(t,s)$，$\vec\beta(t)$，得扩展作用量
-
-  $$
-  \begin{multlined}
-  S[\vec r]=\int_{t_1}^{t_2}dt\int_0^l\left\{\frac12\rho\left(\frac{\partial\vec r}{\partial t}\right)^2-\rho gz+\alpha(t,s)\left(\left(\frac{\partial\vec r}{\partial s}\right)^2-1\right)\right\}ds\\
-  +\int_{t_1}^{t_2}\vec\beta(t)\cdot\left(\vec r(t,0)-\vec a(t)\right)dt
-  \end{multlined}
-  $$
-
-  利用哈密顿原理，
-
-  $$
-  \delta\vec r(t_1,s)=\delta\vec r(t_2,s)=0,\qquad \delta S=0
-  $$
-
-  得方程
-
-  $$
-  \rho\frac{\partial^2x}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial x}{\partial s}=0,\qquad
-  \rho\frac{\partial^2y}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial y}{\partial s}=0,\qquad
-  \rho\frac{\partial^2z}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial z}{\partial s}+\rho g=0
-  $$
-
-  和边界条件
-
-  $$
-  -2\alpha\frac{\partial\vec r}{\partial s}\bigg|_{s=0}+\vec\beta(t)=\vec 0,\qquad
-  2\alpha\frac{\partial\vec r}{\partial s}\bigg|_{s=l}=\vec 0
-  $$
-
-**cyan!60!black评分标准：作用量和拉氏乘子 8 分；变分 2 分；运动方程 6 分；自然边界条件 4 分。**
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>取水平方向为 <span class="tex-math">x</span> 轴，人站立点为坐标原点。设最远地面的坐标为 <span class="tex-math">(a,0)</span>，光线轨迹为 <span class="tex-math tex-display">y=y(x),\qquad x\in[0,a]</span> 满足边界条件 <span class="tex-math tex-display">y(0)=h=1.6\,\mathrm{m},\qquad y(a)=0,\qquad y'(a)=0</span> 由费马原理， <span class="tex-math tex-display">\delta\int_0^a n(y)\sqrt{1+y'^2}\,dx=0</span> 广义能量积分为常数， <span class="tex-math tex-display">n(y)\frac{y'^2}{\sqrt{1+y'^2}}-n(y)\sqrt{1+y'^2}=-\frac{n(y)}{\sqrt{1+y'^2}}=c_1,
+\qquad n^2=c_1^2(1+y'^2)</span> 由 <span class="tex-math">x=a</span> 处的边界条件得 <span class="tex-math">c_1^2=n_0^2</span>。解出一阶导数， <span class="tex-math tex-display">y'=-\sqrt{(1+Ay)^2-1}\quad(\because y'\le0),\qquad
+dx=-\frac{dy}{\sqrt{(1+Ay)^2-1}}\approx-\frac{dy}{\sqrt{2Ay}}</span> 积分得 <span class="tex-math tex-display">x=-\sqrt{2y/A}+c_2\Longrightarrow y=\frac{A}{2}(x-c_2)^2</span> 由 <span class="tex-math">x=0</span> 处的边界条件， <span class="tex-math tex-display">c_2=\sqrt{2h/A},\qquad y=\left(\sqrt h-\sqrt{A/2}\,x\right)^2</span> 能看到的最远距离 <span class="tex-math tex-display">a=\sqrt{2h/A}=2\times10^3\,\mathrm{m}</span> <span>评分标准：写出方程 15 分；求解方程 3 分；答案正确 2 分。</span></p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>坐标原点取在两个悬挂点的正中间，设两个单摆与垂直方向的偏角分别为 <span class="tex-math">\theta_1,\theta_2</span>。系统的动能为 <span class="tex-math tex-display">T=\frac12ml^2\left(\dot\theta_1^2+\dot\theta_2^2\right)</span> 势能 <span class="tex-math tex-display">V(\theta_1,\theta_2)=-mgl(\cos\theta_2+\cos\theta_1)+\frac{Q^2}{4\pi\varepsilon_0}
+\frac{1}{\sqrt{(l\sin\theta_2-l\sin\theta_1+d)^2+(l\cos\theta_2-l\cos\theta_1)^2}}</span> 只保留到二阶项， <span class="tex-math tex-display">V(\theta_1,\theta_2)\sim\frac12mgl(\theta_1^2+\theta_2^2)+\frac{Q^2}{4\pi\varepsilon_0d}
+\frac{1}{\sqrt{\left(1+\dfrac ld(\theta_2-\theta_1)\right)^2}}</span> 得刚度矩阵（与广义坐标选取有关） <span class="tex-math tex-display">K=\begin{pmatrix}
+mgl+\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3} &amp; -\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3}\\[2ex]
+-\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3} &amp; mgl+\dfrac{Q^2l^2}{2\pi\varepsilon_0d^3}
+\end{pmatrix}</span> 惯性矩阵 <span class="tex-math tex-display">M=\begin{pmatrix}ml^2&amp;0\\0&amp;ml^2\end{pmatrix}</span> 自然频率满足 <span class="tex-math tex-display">\det(-\omega^2M+K)=0,\qquad
+\omega_1^2=\frac gl,\qquad \omega_2^2=\frac gl+\frac{Q^2}{\pi\varepsilon_0md^3}</span> 模态矢量为 <span class="tex-math tex-display">\vec a_1=(1,1)^T,\qquad \vec a_2=(-1,1)^T</span> 归一化后得模态矩阵为（与广义坐标选取有关） <span class="tex-math tex-display">A=(\vec a_1,\vec a_2)=\frac{1}{\sqrt{2ml^2}}\begin{pmatrix}1&amp;-1\\1&amp;1\end{pmatrix}</span> <span>评分标准：整体思路 10 分；计算结果 <span class="tex-math">M,K,\omega_1\omega_2,A</span> 各 2 分。</span></p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>（1）考虑无穷小的变换， <span class="tex-math tex-display">\lambda=1+\epsilon,\qquad \Delta t=2\epsilon t,\qquad \Delta\vec r=\epsilon\vec r</span> <span class="tex-math tex-display">\begin{aligned}
+L'dt'&amp;=\frac12m\lambda^{-2}\dot{\vec r}^{\,2}\lambda^2dt-\lambda^{a+2}q\varphi(\vec r)dt+\lambda^{b-1+2}q\vec A(\vec r)\cdot\dot{\vec r}dt\\
+&amp;=Ldt-\epsilon(a+2)q\varphi(\vec r)dt+\epsilon(b+1)q\vec A(\vec r)\cdot\dot{\vec r}dt
+\end{aligned}</span> 准对称变换的等价条件为 <span class="tex-math tex-display">-(a+2)q\varphi(\vec r)dt+(b+1)q\vec A(\vec r)\cdot d\vec r</span> 是时空坐标的全微分。即 <span class="tex-math tex-display">\frac{\partial}{\partial r_j}\{-(a+2)\varphi(\vec r)\}=0\Longleftrightarrow
+\begin{cases}a+2=0\\ \text{或}\ \varphi(\vec r)=c_1,\ a=0\end{cases}</span> 且 <span class="tex-math tex-display">\nabla\times\left\{(b+1)\vec A(\vec r)\right\}=0\Longleftrightarrow
+\begin{cases}b+1=0\\ \text{或}\ \vec A(\vec r)=\nabla\Phi(\vec r)\end{cases}</span> 共有四种情况满足条件，</p>
+<dl class="exam-list">
+<dt><span>a)</span></dt>
+<dd>
+<p>既有电场，<span class="tex-math">a=-2</span>；又有磁场，<span class="tex-math">b=-1</span>；规范项为 <span class="tex-math tex-display">df(t,\vec r,\epsilon)=-\epsilon(a+2)q\varphi(\vec r)dt+\epsilon(b+1)q\vec A(\vec r)\cdot\dot{\vec r}dt=0</span></p>
+</dd>
+<dt><span>b)</span></dt>
+<dd>
+<p>有电场，<span class="tex-math">a=-2</span>；无磁场，<span class="tex-math">\vec A(\vec r)=\nabla\Phi(\vec r)</span>，<span class="tex-math">\vec B=\nabla\times\vec A=\vec 0</span>； <span class="tex-math tex-display">df(t,\vec r,\epsilon)=\epsilon(b+1)q\nabla\Phi(\vec r)\cdot\dot{\vec r}dt=\epsilon(b+1)qd\Phi(\vec r)</span></p>
+</dd>
+<dt><span>c)</span></dt>
+<dd>
+<p>无电场，<span class="tex-math">\vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t}=\vec 0</span>；有磁场，<span class="tex-math">b=-1</span>； <span class="tex-math tex-display">df(t,\vec r,\epsilon)=\epsilon d\{2qc_1t\}</span></p>
+</dd>
+<dt><span>d)</span></dt>
+<dd>
+<p>无电场，也无磁场。 <span class="tex-math tex-display">\begin{aligned}
+df(t,\vec r,\epsilon)&amp;=-\epsilon2qc_1dt+\epsilon(b+1)q\nabla\Phi(\vec r)\cdot\dot{\vec r}dt=-\epsilon2qc_1dt+\epsilon(b+1)qd\Phi(\vec r)\\
+&amp;=\epsilon d\{-2qc_1t+(b+1)q\Phi(\vec r)\}
+\end{aligned}</span></p>
+</dd>
+</dl>
+<p>（2）广义动量 <span class="tex-math tex-display">\vec p=\frac{\partial L}{\partial\dot{\vec r}}=m\dot{\vec r}+q\vec A(\vec r)</span> 广义能量 <span class="tex-math tex-display">H=\vec p\cdot\dot{\vec r}-L=\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\dot{\vec r}
+-\left\{\frac12m\dot{\vec r}^{\,2}-q\varphi(\vec r)+q\vec A(\vec r)\cdot\dot{\vec r}\right\}
+=\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)</span></p>
+<dl class="exam-list">
+<dt><span>a)</span></dt>
+<dd>
+<p>既有电场，又有磁场 <span class="tex-math tex-display">-H\Delta t+\vec p\cdot\Delta\vec r-df(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\epsilon\vec r</span> 守恒量为 <span class="tex-math tex-display">-m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r+q\vec A(\vec r)\cdot\vec r</span></p>
+</dd>
+<dt><span>b)</span></dt>
+<dd>
+<p>有电场，<span class="tex-math">a=-2</span>；无磁场，<span class="tex-math">\vec A(\vec r)=\nabla\Phi(\vec r)</span>，<span class="tex-math">\vec B=\nabla\times\vec A=\vec 0</span> <span class="tex-math tex-display">-H\Delta t+\vec p\cdot\Delta\vec r-f(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\epsilon\vec r-\epsilon(b+1)q\Phi(\vec r)</span> 守恒量为 <span class="tex-math tex-display">\begin{aligned}
+&amp;-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\vec r-(b+1)q\Phi(\vec r)\\
+={}&amp;-m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r+(b+1)q\Phi(\vec r)-(b+1)q\Phi(\vec r)\\
+={}&amp;-m\dot{\vec r}^{\,2}t-2q\varphi(\vec r)t+m\dot{\vec r}\cdot\vec r
+\end{aligned}</span></p>
+</dd>
+<dt><span>c)</span></dt>
+<dd>
+<p>无电场，<span class="tex-math">\vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t}=\vec 0</span>；有磁场，<span class="tex-math">b=-1</span> <span class="tex-math tex-display">-H\Delta t+\vec p\cdot\Delta\vec r-f(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\epsilon\vec r-\epsilon\{2qc_1t\}</span> 守恒量为 <span class="tex-math tex-display">\begin{aligned}
+&amp;-\left\{\frac12m\dot{\vec r}^{\,2}+qc_1\right\}2t+\left\{m\dot{\vec r}+q\vec A(\vec r)\right\}\cdot\vec r-\{2qc_1t\}\\
+={}&amp;-m\dot{\vec r}^{\,2}t+m\dot{\vec r}\cdot\vec r+q\vec A(\vec r)\cdot\vec r
+\end{aligned}</span></p>
+</dd>
+<dt><span>d)</span></dt>
+<dd>
+<p>无电场，也无磁场 <span class="tex-math tex-display">\begin{gathered}
+-H\Delta t+\vec p\cdot\Delta\vec r-df(t,\vec r,\epsilon)=-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2\epsilon t\\
++\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\epsilon\vec r-\epsilon\{-2qc_1t+(b+1)q\Phi(\vec r)\}
+\end{gathered}</span> 守恒量为 <span class="tex-math tex-display">\begin{aligned}
+&amp;-\left\{\frac12m\dot{\vec r}^{\,2}+q\varphi(\vec r)\right\}2t+\left\{m\dot{\vec r}+q\nabla\Phi(\vec r)\right\}\cdot\vec r-\{-2qc_1t+(b+1)q\Phi(\vec r)\}\\
+={}&amp;-m\dot{\vec r}^{\,2}t+m\dot{\vec r}\cdot\vec r
+\end{aligned}</span></p>
+</dd>
+</dl>
+<p><span>评分标准：证明是准对称变换 12 分；诺特守恒量 8 分。</span></p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>（1）作用量为 <span class="tex-math tex-display">S=\int_{t=t_1}^{t=t_2}L(t,q,\dot q)dt
+=\int_{\tau=\tau_1}^{\tau=\tau_2}L\left(q_0,q_\alpha,\frac{dq_\alpha}{dq_0}\right)\frac{dq_0}{d\tau}d\tau
+=\int_{\tau=\tau_1}^{\tau=\tau_2}L\left(q_0,q_\alpha,\frac{dq_\alpha}{d\tau}\Big/\frac{dq_0}{d\tau}\right)\frac{dq_0}{d\tau}d\tau</span> 所以以参数为变量时，拉格朗日函数 <span class="tex-math tex-display">\Lambda\left(\tau,q,\frac{dq}{d\tau}\right)=L\left(q_0,q,\frac{dq_\alpha}{d\tau}\Big/\frac{dq_0}{d\tau}\right)\frac{dq_0}{d\tau}</span> （2）拉格朗日方程 <span class="tex-math tex-display">\frac{d}{d\tau}\frac{\partial\Lambda}{\partial\left(\dfrac{dq_\mu}{d\tau}\right)}-\frac{\partial\Lambda}{\partial q_\mu}=0</span> 逐个计算：<span class="tex-math">\mu=0</span> 时，方程为 <span class="tex-math tex-display">\frac{d}{d\tau}\left\{L+\frac{\partial L}{\partial\dot q_\alpha}\frac{-\dfrac{dq_\alpha}{d\tau}}{\left(\dfrac{dq_0}{d\tau}\right)^2}\frac{dq_0}{d\tau}\right\}-\frac{\partial L}{\partial t}\frac{dq_0}{d\tau}=0</span> <span class="tex-math tex-display">\frac{d}{d\tau}\left\{L-\frac{\partial L}{\partial\dot q_\alpha}\dot q_\alpha\right\}-\frac{\partial L}{\partial t}\frac{dq_0}{d\tau}=0</span> 此即 Beltrami identity， <span class="tex-math tex-display">\frac{dH}{dt}=-\frac{\partial L}{\partial t}</span> <span class="tex-math">\mu=\alpha=1,\cdots,n</span> 时， <span class="tex-math tex-display">\frac{d}{d\tau}\left\{\frac{\partial L}{\partial\dot q_\alpha}\frac{1}{\dfrac{dq_0}{d\tau}}\frac{dq_0}{d\tau}\right\}-\frac{\partial L}{\partial q_\alpha}\frac{dq_0}{d\tau}=0,
+\qquad
+\frac{d}{d\tau}\frac{\partial L}{\partial\dot q_\alpha}-\frac{\partial L}{\partial q_\alpha}\frac{dq_0}{d\tau}=0</span> （3）广义动量 <span class="tex-math tex-display">p_\mu=\frac{\partial\Lambda}{\partial q_\mu}</span> <span class="tex-math tex-display">\Longrightarrow p_0=L+\frac{\partial L}{\partial\dot q_\alpha}\frac{-\dfrac{dq_\alpha}{d\tau}}{\left(\dfrac{dq_0}{d\tau}\right)^2}\frac{dq_0}{d\tau}
+=L-\frac{\partial L}{\partial\dot q_\alpha}\frac{\dfrac{dq_\alpha}{d\tau}}{\dfrac{dq_0}{d\tau}}=H</span> <span class="tex-math tex-display">p_\alpha=\frac{\partial L}{\partial\dot q_\alpha}\frac{1}{\dfrac{dq_0}{d\tau}}\frac{dq_0}{d\tau}=\frac{\partial L}{\partial\dot q_\alpha}</span> 广义能量积分 <span class="tex-math tex-display">\begin{aligned}
+E&amp;=p_\mu\frac{dq_\mu}{d\tau}-\Lambda
+=\left(L-\frac{\partial L}{\partial\dot q_\alpha}\frac{\dfrac{dq_\alpha}{d\tau}}{\dfrac{dq_0}{d\tau}}\right)\frac{dq_0}{d\tau}+p_\alpha\frac{dq_\alpha}{d\tau}-L\frac{dq_0}{d\tau}\\
+&amp;=L\frac{dq_0}{d\tau}-\frac{\partial L}{\partial\dot q_\alpha}\frac{dq_\alpha}{d\tau}+\frac{\partial L}{\partial\dot q_\alpha}\frac{dq_\alpha}{d\tau}-L\frac{dq_0}{d\tau}\equiv0
+\end{aligned}</span> <span>评分标准：拉格朗日函数 6 分；方程 8 分；广义能量积分 6 分。</span></p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>动能 <span class="tex-math tex-display">T=\int_0^l\frac12\rho\left(\frac{\partial\vec r}{\partial t}\right)^2ds</span> 势能 <span class="tex-math tex-display">V=\int_0^l\rho gz\,ds</span> 无弹性约束 <span class="tex-math tex-display">\left(\frac{\partial\vec r}{\partial s}\right)^2-1=0,\qquad (t,s)\in[t_1,t_2]\times[0,l]</span> 强迫运动约束 <span class="tex-math tex-display">\vec r(t,0)=\vec a(t),\qquad t\in[t_1,t_2]</span> 引进拉氏乘子 <span class="tex-math">\alpha(t,s)</span>，<span class="tex-math">\vec\beta(t)</span>，得扩展作用量 <span class="tex-math tex-display">\begin{gathered}
+S[\vec r]=\int_{t_1}^{t_2}dt\int_0^l\left\{\frac12\rho\left(\frac{\partial\vec r}{\partial t}\right)^2-\rho gz+\alpha(t,s)\left(\left(\frac{\partial\vec r}{\partial s}\right)^2-1\right)\right\}ds\\
++\int_{t_1}^{t_2}\vec\beta(t)\cdot\left(\vec r(t,0)-\vec a(t)\right)dt
+\end{gathered}</span> 利用哈密顿原理， <span class="tex-math tex-display">\delta\vec r(t_1,s)=\delta\vec r(t_2,s)=0,\qquad \delta S=0</span> 得方程 <span class="tex-math tex-display">\rho\frac{\partial^2x}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial x}{\partial s}=0,\qquad
+\rho\frac{\partial^2y}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial y}{\partial s}=0,\qquad
+\rho\frac{\partial^2z}{\partial t^2}+2\frac{\partial}{\partial s}\alpha(t,s)\frac{\partial z}{\partial s}+\rho g=0</span> 和边界条件 <span class="tex-math tex-display">-2\alpha\frac{\partial\vec r}{\partial s}\bigg|_{s=0}+\vec\beta(t)=\vec 0,\qquad
+2\alpha\frac{\partial\vec r}{\partial s}\bigg|_{s=l}=\vec 0</span> <span>评分标准：作用量和拉氏乘子 8 分；变分 2 分；运动方程 6 分；自然边界条件 4 分。</span></p>
+</dd>
+</dl>
+</div>

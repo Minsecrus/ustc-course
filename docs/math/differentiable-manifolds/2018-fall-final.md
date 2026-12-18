@@ -12,161 +12,267 @@ title: "2018 年秋季学期微分流形期末试卷"
 
 ## Problem 1 (20 points, 4 points each)
 
-Write down the definitions of the following conceptions.
-
-- (1) A <u>topological manifold</u> is a topological space $M$ such that 
-- (2) A <u>partition of unity</u> subordinate to a locally finite covering $\{U_i\}$ of $M$ is a family of smooth functions $\{\rho_i\}$ such that 
-- (3) An <u>immersion</u> $f\colon M\to N$ is a smooth map such that 
-- (4) A <u>Lie group</u> is a smooth manifold $G$ such that 
-- (5) An <u>integral curve</u> of a smooth vector field $X$ is a map $\gamma\colon I\to M$ such that 
-- (6) A <u>vector bundle</u> of rank $r$ is a triple $\{\pi,E,M\}$ where $\pi\colon E\to M$ is a smooth surjective map such that 
+<div class="exam-body" v-pre>
+<p>Write down the definitions of the following conceptions.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>A <u>topological manifold</u> is a topological space <span class="tex-math">M</span> such that …</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>A <u>partition of unity</u> subordinate to a locally finite covering <span class="tex-math">\{U_i\}</span> of <span class="tex-math">M</span> is a family of smooth functions <span class="tex-math">\{\rho_i\}</span> such that …</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>An <u>immersion</u> <span class="tex-math">f\colon M\to N</span> is a smooth map such that …</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>A <u>Lie group</u> is a smooth manifold <span class="tex-math">G</span> such that …</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>An <u>integral curve</u> of a smooth vector field <span class="tex-math">X</span> is a map <span class="tex-math">\gamma\colon I\to M</span> such that …</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p>A <u>vector bundle</u> of rank <span class="tex-math">r</span> is a triple <span class="tex-math">\{\pi,E,M\}</span> where <span class="tex-math">\pi\colon E\to M</span> is a smooth surjective map such that …</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 2 (20 points, 2 points each)
 
-TRUE or FALSE.
-
-- If $f\colon M\to N$ is a smooth map, and $Z$ is a smooth submanifold of $N$, then $f^{-1}(Z)$ is a smooth submanifold of $M$;
-- $\mathbb{T}^2$ can be embedded into $\mathbb{R}^3$;
-- There exists a smooth vector field $X$ on $S^{2n+1}$ so that $X_p\neq 0$, $\forall p\in S^{2n+1}$;
-- The exponential map $\exp\colon\mathfrak{g}\to G$ is always surjective;
-- Any compact smooth manifold is orientable;
-- For any smooth vector field $X$ and any smooth $k$-form $\omega$, one has $d\mathcal{L}_X\omega=\mathcal{L}_X d\omega$;
-- If $w\in B^k(M)$ is compactly supported, then $w\in B^k_c(M)$;
-- $S^2$ is a Lie Group;
-- For any integer $k$, one can find a smooth map $f\colon S^1\to S^1$ whose degree equals $k$;
-- The Euler characteristic of $\mathbb{T}^5\times S^6$ is 0;
-- If $M,N$ are compact, then $H^k_{dR}(M\times N)=H^k_{dR}(M)\times H^k_{dR}(N)$.
+<div class="exam-body" v-pre>
+<p>TRUE or FALSE.</p>
+<dl class="exam-list">
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">f\colon M\to N</span> is a smooth map, and <span class="tex-math">Z</span> is a smooth submanifold of <span class="tex-math">N</span>, then <span class="tex-math">f^{-1}(Z)</span> is a smooth submanifold of <span class="tex-math">M</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p><span class="tex-math">\mathbb{T}^2</span> can be embedded into <span class="tex-math">\mathbb{R}^3</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>There exists a smooth vector field <span class="tex-math">X</span> on <span class="tex-math">S^{2n+1}</span> so that <span class="tex-math">X_p\neq 0</span>, <span class="tex-math">\forall p\in S^{2n+1}</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>The exponential map <span class="tex-math">\exp\colon\mathfrak{g}\to G</span> is always surjective;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>Any compact smooth manifold is orientable;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>For any smooth vector field <span class="tex-math">X</span> and any smooth <span class="tex-math">k</span>-form <span class="tex-math">\omega</span>, one has <span class="tex-math">d\mathcal{L}_X\omega=\mathcal{L}_X d\omega</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">w\in B^k(M)</span> is compactly supported, then <span class="tex-math">w\in B^k_c(M)</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p><span class="tex-math">S^2</span> is a Lie Group;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>For any integer <span class="tex-math">k</span>, one can find a smooth map <span class="tex-math">f\colon S^1\to S^1</span> whose degree equals <span class="tex-math">k</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>The Euler characteristic of <span class="tex-math">\mathbb{T}^5\times S^6</span> is 0;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">M,N</span> are compact, then <span class="tex-math">H^k_{dR}(M\times N)=H^k_{dR}(M)\times H^k_{dR}(N)</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 3 (15 points, 3 points each)
 
-Write down the inclusion relation:
-
-- (1) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ smooth manifolds \},  B=\{ Lie Groups \},  C=\{ orientable manifolds \};
-- (2) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ tensor fields on $M$ \},  B=\{ differential forms on $M$ \},  C=\{ volume forms on $M$ \};
-- (3) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ $f\colon M\to N$ is a submersion \}, B=\{ $f\colon M\to N$ is a smooth map \}, C=\{ $f\colon M\to N$ is a local diffeomorphism \};
-- (4) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ vector bundles \},  B=\{ distributions \},  C=\{ tangent bundles \};
-- (5) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ manifolds with finite Betti numbers \},  B=\{ compact manifolds \},  C=\{ manifolds with finite good cover \};
-- (6) ______ ${}\subset{}$ ______ ${}\subset{}$ ______   
-
-  A=\{ $f\colon M\to N$ is a diffeomorphism \}, B=\{ $f\colon M\to N$ is a homeoporphism \}, C=\{ $f\colon M\to N$ is a homotopy equivalence \}.
+<div class="exam-body" v-pre>
+<p>Write down the inclusion relation:</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ smooth manifolds },B={ Lie Groups },C={ orientable manifolds };</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ tensor fields on <span class="tex-math">M</span> },B={ differential forms on <span class="tex-math">M</span> },C={ volume forms on <span class="tex-math">M</span> };</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ <span class="tex-math">f\colon M\to N</span> is a submersion }, B={ <span class="tex-math">f\colon M\to N</span> is a smooth map }, C={ <span class="tex-math">f\colon M\to N</span> is a local diffeomorphism };</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ vector bundles },B={ distributions },C={ tangent bundles };</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ manifolds with finite Betti numbers },B={ compact manifolds },C={ manifolds with finite good cover };</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><span class="tex-math">{}\subset{}</span><span class="blank"></span><br />
+A={ <span class="tex-math">f\colon M\to N</span> is a diffeomorphism }, B={ <span class="tex-math">f\colon M\to N</span> is a homeoporphism }, C={ <span class="tex-math">f\colon M\to N</span> is a homotopy equivalence }.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 4 (20 points, 4 points each)
 
-Let $M=\mathbb{R}^4$ with coordinate $\{x,y,z,w\}$. Let
-
-$$
-X=w\partial_x+y\partial_z,\quad Y=x^2\partial_y-\partial_z+\sin x\,\partial_w
-$$
-
-be vector fields on $M$. Let
-
-$$
-\omega=2x\,dx+e^y\,dz-y\,dw,\quad \eta=dy\wedge dz-dx\wedge dw
-$$
-
-be differential forms on $M$. Let
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M=\mathbb{R}^4</span> with coordinate <span class="tex-math">\{x,y,z,w\}</span>. Let <span class="tex-math tex-display">X=w\partial_x+y\partial_z,\quad Y=x^2\partial_y-\partial_z+\sin x\,\partial_w</span> be vector fields on <span class="tex-math">M</span>. Let <span class="tex-math tex-display">\omega=2x\,dx+e^y\,dz-y\,dw,\quad \eta=dy\wedge dz-dx\wedge dw</span> be differential forms on <span class="tex-math">M</span>. Let <span class="tex-math tex-display">\begin{gather*}
 \phi\colon\mathbb{R}^2\to\mathbb{R}^4,\quad (t,s)\mapsto(x,y,z,w)=(t^2,s,\cos t\sin t),\\
 \psi\colon\mathbb{R}^4\to\mathbb{R}^2,\quad (x,y,z,w)\mapsto(x,y,z,w)=(u,v)=(x+y^2,z-e^w)
-\end{gathered}
-$$
-
-be smooth maps. Compute the following:
-
-- (1) $[X,Y]=\underline{ }$
-- (2) $d\omega=\underline{ }$
-- (3) $\omega\wedge\eta=\underline{ }$
-- (4) $\iota_X\eta=\underline{ }$
-- (5) $\phi^*\omega=\underline{ }$
-- (6) $d\psi_{(1,1,0,0)}(Y)=\underline{ }$.
+\end{gather*}</span> be smooth maps. Compute the following:</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">[X,Y]=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">d\omega=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\omega\wedge\eta=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\iota_X\eta=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p><span class="tex-math">\phi^*\omega=\underline{\hspace{1.5cm}}</span></p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p><span class="tex-math">d\psi_{(1,1,0,0)}(Y)=\underline{\hspace{1.5cm}}</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 5 (15 points)
 
-Let $M$ be a smooth manifold, and $\theta\in\Omega^1(M)$ be an <u>exact</u> 1-form.
-
-- (1) $\forall k$, define $d_\theta\colon\Omega^k(M)\to\Omega^{k+1}(M)$ by $d_\theta(\omega)=d\omega+\theta\wedge\omega$. Prove that
-
-  $$
-  d_\theta(d_\theta(\omega))=0\quad\forall\omega\in\Omega^k(M).
-  $$
-
-- (2) Consider the complex
-
-  $$
-  0\to\Omega^0(M)\xrightarrow{d_\theta}\Omega^1(M)\xrightarrow{d_\theta}\cdots\xrightarrow{d_\theta}\Omega^{n-1}(M)\xrightarrow{d_\theta}\Omega^n(M)\to 0.
-  $$
-
-  Please define $Z^k_\theta(M)$, $B^k_\theta(M)$, $H^k_\theta(M)$.
-- (3) Prove that $H^k_\theta(M)$ is isomorphic to $H^k_{dR}(M)$.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M</span> be a smooth manifold, and <span class="tex-math">\theta\in\Omega^1(M)</span> be an <u>exact</u> 1-form.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\forall k</span>, define <span class="tex-math">d_\theta\colon\Omega^k(M)\to\Omega^{k+1}(M)</span> by <span class="tex-math">d_\theta(\omega)=d\omega+\theta\wedge\omega</span>. Prove that <span class="tex-math tex-display">d_\theta(d_\theta(\omega))=0\quad\forall\omega\in\Omega^k(M).</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Consider the complex <span class="tex-math tex-display">0\to\Omega^0(M)\xrightarrow{d_\theta}\Omega^1(M)\xrightarrow{d_\theta}\cdots\xrightarrow{d_\theta}\Omega^{n-1}(M)\xrightarrow{d_\theta}\Omega^n(M)\to 0.</span> Please define <span class="tex-math">Z^k_\theta(M)</span>, <span class="tex-math">B^k_\theta(M)</span>, <span class="tex-math">H^k_\theta(M)</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Prove that <span class="tex-math">H^k_\theta(M)</span> is isomorphic to <span class="tex-math">H^k_{dR}(M)</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 6 (10 points)
 
-Consider $M=\mathbb{R}^3$ with standard coordinates $\{x,y,z\}$. Consider the distribution $\mathcal{V}=Ker(y\,dx-dz)$.
-
-- (1) Find vector fields $X,Y$ so that $\mathcal{V}_p=Span(X_p,Y_p)$ for all $p$;
-- (2) Is $\mathcal{V}$ integrable? Justify your answer.
+<div class="exam-body" v-pre>
+<p>Consider <span class="tex-math">M=\mathbb{R}^3</span> with standard coordinates <span class="tex-math">\{x,y,z\}</span>. Consider the distribution <span class="tex-math">\mathcal{V}=Ker(y\,dx-dz)</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Find vector fields <span class="tex-math">X,Y</span> so that <span class="tex-math">\mathcal{V}_p=Span(X_p,Y_p)</span> for all <span class="tex-math">p</span>;</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Is <span class="tex-math">\mathcal{V}</span> integrable? Justify your answer.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 7 (15 points)
 
-Let
-
-$$
-X=S^4=\{(x,y,z,u,v)\in\mathbb{R}^5 : x^2+y^2+z^2+u^2+v^2=1\}
-$$
-
-be the standard 4-sphere in $\mathbb{R}^5$, and let
-
-$$
-Y=\{(x,y,z,u,v)\in\mathbb{R}^5-\{0\} : x^2+y^2+z^2=u^2+v^2\}.
-$$
-
-- (1) Prove $Y$ is a smooth submanifold of $\mathbb{R}^5$;
-- (2) Prove that $X,Y$ intersects transversally;
-- (3) Let $M=X\cap Y$. Compute all the de Rham cohomology groups of $M$.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math tex-display">X=S^4=\{(x,y,z,u,v)\in\mathbb{R}^5 : x^2+y^2+z^2+u^2+v^2=1\}</span> be the standard 4-sphere in <span class="tex-math">\mathbb{R}^5</span>, and let <span class="tex-math tex-display">Y=\{(x,y,z,u,v)\in\mathbb{R}^5-\{0\} : x^2+y^2+z^2=u^2+v^2\}.</span></p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Prove <span class="tex-math">Y</span> is a smooth submanifold of <span class="tex-math">\mathbb{R}^5</span>;</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Prove that <span class="tex-math">X,Y</span> intersects transversally;</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Let <span class="tex-math">M=X\cap Y</span>. Compute all the de Rham cohomology groups of <span class="tex-math">M</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 8 (15 points)
 
-Let $G$ be a compact Lie group.
-
-- (1) Let $Inv\colon G\to G$ be the inversion $g\mapsto g^{-1}$. Prove that one has $(Inv^*\omega)_e=(-1)^k\omega_e$ $\forall\omega\in\Omega^k(G)$; (Hint: first prove $k=1$.)
-- (2) Define the ``left-invariant $k$-form'' on $G$: Let $\omega\in\Omega^k(G)$ be a smooth $k$-form on $G$, we say $\omega$ is left-invariant if 
-- (3) Prove that $d\omega=0$ if $\omega\in\Omega^k(G)$ is both left/right-invariant.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">G</span> be a compact Lie group.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Let <span class="tex-math">Inv\colon G\to G</span> be the inversion <span class="tex-math">g\mapsto g^{-1}</span>. Prove that one has <span class="tex-math">(Inv^*\omega)_e=(-1)^k\omega_e</span> <span class="tex-math">\forall\omega\in\Omega^k(G)</span>; (Hint: first prove <span class="tex-math">k=1</span>.)</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Define the “left-invariant <span class="tex-math">k</span>-form” on <span class="tex-math">G</span>: Let <span class="tex-math">\omega\in\Omega^k(G)</span> be a smooth <span class="tex-math">k</span>-form on <span class="tex-math">G</span>, we say <span class="tex-math">\omega</span> is left-invariant if …</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Prove that <span class="tex-math">d\omega=0</span> if <span class="tex-math">\omega\in\Omega^k(G)</span> is both left/right-invariant.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 9 (20 points)
 
-Let $M$ be the extended complex plane $M=\mathbb{C}\cup\{\infty\}$.
-
-- (1) How to identify $M$ with $S^2$? (So $M$ is a compact, connected, orientable manifold.)
-- (2) Let $a_1,\cdots,a_n\in\mathbb{C}$. Consider the map $F\colon M\to M$ defined by
-
-  $$
-  F(z)=\begin{cases}
-  z^n+a_1z^{n-1}+\cdots, & z\in\mathbb{C}\\
-  \infty, & z=\infty.
-  \end{cases}
-  $$
-
-  Prove that $F$ is a smooth map.
-- (3) Prove $F$ is homotopic to
-
-  $$
-  F_0(z)=\begin{cases}
-  z^n, & z\in\mathbb{C}\\
-  \infty, & z=\infty.
-  \end{cases}
-  $$
-
-- (4) Find the degree of $F$.
-- (5) Expalin why your results above imply the fundamental theorem of algebra: Any polynomial equation has at least one complex solution.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M</span> be the extended complex plane <span class="tex-math">M=\mathbb{C}\cup\{\infty\}</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>How to identify <span class="tex-math">M</span> with <span class="tex-math">S^2</span>? (So <span class="tex-math">M</span> is a compact, connected, orientable manifold.)</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Let <span class="tex-math">a_1,\cdots,a_n\in\mathbb{C}</span>. Consider the map <span class="tex-math">F\colon M\to M</span> defined by <span class="tex-math tex-display">F(z)=\begin{cases}
+z^n+a_1z^{n-1}+\cdots, &amp; z\in\mathbb{C}\\
+\infty, &amp; z=\infty.
+\end{cases}</span> Prove that <span class="tex-math">F</span> is a smooth map.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Prove <span class="tex-math">F</span> is homotopic to <span class="tex-math tex-display">F_0(z)=\begin{cases}
+z^n, &amp; z\in\mathbb{C}\\
+\infty, &amp; z=\infty.
+\end{cases}</span></p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Find the degree of <span class="tex-math">F</span>.</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>Expalin why your results above imply the fundamental theorem of algebra: Any polynomial equation has at least one complex solution.</p>
+</dd>
+</dl>
+</div>

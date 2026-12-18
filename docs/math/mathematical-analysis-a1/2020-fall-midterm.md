@@ -12,63 +12,60 @@ title: "2020 年秋季学期数学分析 A1 期中试卷"
 
 ### 一、（10分）
 
-假设 $\displaystyle\lim_{n\to\infty}(|a_1|+|a_2|+\cdots+|a_n|)=1$。证明极限 $\displaystyle\lim_{n\to\infty}(a_1+a_2+\cdots+a_n)$ 存在。
+<div class="exam-body" v-pre>
+<p>假设 <span class="tex-math">\displaystyle\lim_{n\to\infty}(|a_1|+|a_2|+\cdots+|a_n|)=1</span>。证明极限 <span class="tex-math">\displaystyle\lim_{n\to\infty}(a_1+a_2+\cdots+a_n)</span> 存在。</p>
+</div>
 
 ### 二、（10分）
 
-已知 $\displaystyle\lim_{x\to0}\left(1+x+\frac{f(x)}x\right)^{1/x}=e^3$。求极限 $\displaystyle\lim_{x\to0}\frac{f(x)}{x^2}$。
+<div class="exam-body" v-pre>
+<p>已知 <span class="tex-math">\displaystyle\lim_{x\to0}\left(1+x+\frac{f(x)}x\right)^{1/x}=e^3</span>。求极限 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{f(x)}{x^2}</span>。</p>
+</div>
 
 ### 三、（10分）
 
-证明：函数 $\sqrt x$ 在 $(0,+\infty)$ 一致连续；函数 $\dfrac1{\sqrt x}\sin\dfrac1x$ 在 $(0,+\infty)$ 非一致连续。
+<div class="exam-body" v-pre>
+<p>证明：函数 <span class="tex-math">\sqrt x</span> 在 <span class="tex-math">(0,+\infty)</span> 一致连续；函数 <span class="tex-math">\dfrac1{\sqrt x}\sin\dfrac1x</span> 在 <span class="tex-math">(0,+\infty)</span> 非一致连续。</p>
+</div>
 
 ### 四、（10分）
 
-Riemann 函数
-
-$$
-R(x)=\begin{cases}1,&x=0,\\\dfrac1q,&x=\dfrac pq\ (q>0,p,q\text{为互素整数}),\\0,&x\text{为无理数},\end{cases}
-$$
-
-是周期为1的函数。证明：$R(x)$ 处处不可导。
+<div class="exam-body" v-pre>
+<p>Riemann 函数 <span class="tex-math tex-display">R(x)=\begin{cases}1,&amp;x=0,\\\dfrac1q,&amp;x=\dfrac pq\ (q&gt;0,p,q\text{为互素整数}),\\0,&amp;x\text{为无理数},\end{cases}</span> 是周期为1的函数。证明：<span class="tex-math">R(x)</span> 处处不可导。</p>
+</div>
 
 ### 五、（10分）
 
-设 $f\in C^2(\mathbb R)$，$f$ 具有反函数 $g$，而且 $f(0)=0,\ f'(0)=2$。设 $F(x)=g(x^2)$，求 $F''(0)$。
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">f\in C^2(\mathbb R)</span>，<span class="tex-math">f</span> 具有反函数 <span class="tex-math">g</span>，而且 <span class="tex-math">f(0)=0,\ f'(0)=2</span>。设 <span class="tex-math">F(x)=g(x^2)</span>，求 <span class="tex-math">F''(0)</span>。</p>
+</div>
 
 ### 六、（10分）
 
-设 $A=\{\alpha\in\mathbb R:f_\alpha\in C^1(\mathbb R)\}$，其中
-
-$$
-f_\alpha(x)=\begin{cases}x^\alpha\sin\dfrac1x,&x\ne0,\\0,&x=0.\end{cases}
-$$
-
-求出集合 $A$（需说明理由）。
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">A=\{\alpha\in\mathbb R:f_\alpha\in C^1(\mathbb R)\}</span>，其中 <span class="tex-math tex-display">f_\alpha(x)=\begin{cases}x^\alpha\sin\dfrac1x,&amp;x\ne0,\\0,&amp;x=0.\end{cases}</span> 求出集合 <span class="tex-math">A</span>（需说明理由）。</p>
+</div>
 
 ### 七、（10分）
 
-设函数 $f(x)$ 在区间 $(0,1)$ 内连续，且存在两两互异的点 $x_1,x_2,x_3,x_4\in(0,1)$，使得
-
-$$
-\alpha=\frac{f(x_1)-f(x_2)}{x_1-x_2}<\frac{f(x_3)-f(x_4)}{x_3-x_4}=\beta.
-$$
-
-证明：对任意 $\lambda\in(\alpha,\beta)$，存在互异的点 $x_5,x_6\in(0,1)$，使得 $\displaystyle\lambda=\frac{f(x_5)-f(x_6)}{x_5-x_6}$。
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">(0,1)</span> 内连续，且存在两两互异的点 <span class="tex-math">x_1,x_2,x_3,x_4\in(0,1)</span>，使得 <span class="tex-math tex-display">\alpha=\frac{f(x_1)-f(x_2)}{x_1-x_2}&lt;\frac{f(x_3)-f(x_4)}{x_3-x_4}=\beta.</span> 证明：对任意 <span class="tex-math">\lambda\in(\alpha,\beta)</span>，存在互异的点 <span class="tex-math">x_5,x_6\in(0,1)</span>，使得 <span class="tex-math">\displaystyle\lambda=\frac{f(x_5)-f(x_6)}{x_5-x_6}</span>。</p>
+</div>
 
 ### 八、（10分）
 
-设 $f\in C^2(\mathbb R)$ 是凸函数，证明
-
-$$
-f(x)\ge f(x_0)+f'(x_0)(x-x_0),\quad\forall x,x_0\in\mathbb R.
-$$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">f\in C^2(\mathbb R)</span> 是凸函数，证明 <span class="tex-math tex-display">f(x)\ge f(x_0)+f'(x_0)(x-x_0),\quad\forall x,x_0\in\mathbb R.</span></p>
+</div>
 
 ### 九、（10分）
 
-设函数 $f(x)$ 在区间 $[0,2]$ 上有二阶连续导数，$f'(0)=1,\ f''(0)\ne0$，且 $0<f(x)<x,\ \forall x\in(0,2)$。
-令 $x_{n+1}=f(x_n),\ x_1\in(0,2)$。求数列 $\{nx_n\}_{n=1}^\infty$ 的极限。
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">[0,2]</span> 上有二阶连续导数，<span class="tex-math">f'(0)=1,\ f''(0)\ne0</span>，且 <span class="tex-math">0&lt;f(x)&lt;x,\ \forall x\in(0,2)</span>。 令 <span class="tex-math">x_{n+1}=f(x_n),\ x_1\in(0,2)</span>。求数列 <span class="tex-math">\{nx_n\}_{n=1}^\infty</span> 的极限。</p>
+</div>
 
 ### 十、（10分）
 
-设 $\alpha>1$，函数 $f:(0,+\infty)\to(0,+\infty)$ 可微，求证存在趋于无穷的正数列 $\{x_n\}_{n=1}^\infty$，使得 $f'(x_n)<f(\alpha x_n)$。
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\alpha&gt;1</span>，函数 <span class="tex-math">f:(0,+\infty)\to(0,+\infty)</span> 可微，求证存在趋于无穷的正数列 <span class="tex-math">\{x_n\}_{n=1}^\infty</span>，使得 <span class="tex-math">f'(x_n)&lt;f(\alpha x_n)</span>。</p>
+</div>

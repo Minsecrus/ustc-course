@@ -12,387 +12,144 @@ title: "第 5 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 ## 一、（本题 15 分）
 
-设 $l$ 是过 $P$ 点的抛物面 $S$ 的一条切线，它的方向向量为 $V=(u,v,w)$，则切点可以表示为
-
-$$
-Q=P+tV=(a+tu,b+tv,c+tw),
-$$
-
-其中 $t$ 是二次方程 $2(c+tw)=(a+tu)^2+(b+tv)^2$，也就是
-
-$$
-\left(u^2+v^2\right)t^2+2(au+bv-w)t+\left(a^2+b^2-2c\right)=0
-$$
-
-的唯一重根.
-
-这时，$(au+bv-w)^2=\left(u^2+v^2\right)\left(a^2+b^2-2c\right)$，得 $t=\dfrac{w-au-bv}{u^2+v^2}=\dfrac{a^2+b^2-2c}{w-au-bv}$. 于是切点 $Q=(X,Y,Z)=(a+tu,b+tv,c+tw)$ 满足
-
-$$
-aX+bY-Z=\left(a^2+b^2-c\right)+t(au+bv-w)=c.
-$$
-
-于是所有切点 $Q$ 落在平面 $ax+by-z=c$ 上.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">l</span> 是过 <span class="tex-math">P</span> 点的抛物面 <span class="tex-math">S</span> 的一条切线，它的方向向量为 <span class="tex-math">V=(u,v,w)</span>，则切点可以表示为 <span class="tex-math tex-display">Q=P+tV=(a+tu,b+tv,c+tw),</span> 其中 <span class="tex-math">t</span> 是二次方程 <span class="tex-math">2(c+tw)=(a+tu)^2+(b+tv)^2</span>，也就是 <span class="tex-math tex-display">\left(u^2+v^2\right)t^2+2(au+bv-w)t+\left(a^2+b^2-2c\right)=0</span> 的唯一重根.</p>
+<p>这时，<span class="tex-math">(au+bv-w)^2=\left(u^2+v^2\right)\left(a^2+b^2-2c\right)</span>，得 <span class="tex-math">t=\dfrac{w-au-bv}{u^2+v^2}=\dfrac{a^2+b^2-2c}{w-au-bv}</span>. 于是切点 <span class="tex-math">Q=(X,Y,Z)=(a+tu,b+tv,c+tw)</span> 满足 <span class="tex-math tex-display">aX+bY-Z=\left(a^2+b^2-c\right)+t(au+bv-w)=c.</span> 于是所有切点 <span class="tex-math">Q</span> 落在平面 <span class="tex-math">ax+by-z=c</span> 上.</p>
+</div>
 
 ## 二、（本题 15 分）
 
-(1) 由于 $\operatorname{tr}(A)$ 是 $A$ 的特征值之和，得 $\lambda_1$ 的代数重数也是 3，而 $A$ 的另一特征值 $\lambda_2=0$，且 $\lambda_2=0$ 的代数重数为 1. 结果 $A$ 有四个线性无关的特征向量. 故 $A$ 可对角化.
-
-(2) 由于 $\lambda_1=2$ 的重数为 3，故有
-
-$$
-\mathit{rank}(A-2E)=\mathit{rank}\begin{pmatrix}0&2&2&-2\\a&-2&b&c\\d&e&-2&f\\g&h&k&2\end{pmatrix}.
-$$
-
-进而 $a/0=-2/2=b/2=c/-2$，得 $a=0,b=-2,c=2$;
-
-$d/0=e/2=-2/2=f/-2$，得 $d=0,e=-2,f=2$;
-
-$g/0=h/2=k/2=2/-2$，得 $g=0,h=-2,k=-2$，
-
-于是 $A=\begin{pmatrix}2&2&2&-2\\0&0&-2&2\\0&-2&0&2\\0&-2&-2&4\end{pmatrix}$. 注意到 $f(x_1,x_2,x_3,x_4)=x^TAx=x^TBx$，其中
-
-$$
-B=\frac{A+A^T}{2},\quad B=\begin{pmatrix}2&1&1&-1\\1&0&-2&0\\1&-2&0&0\\-1&0&0&4\end{pmatrix}.
-$$
-
-$B$ 的特征值为 $\lambda_1=2$（二重），$\lambda_{1,2}=1\pm2\sqrt3$（一重）. 故 $f(x_1,x_2,x_3,x_4)$ 在正交变换下的标准型为 $2y_1^2+2y_2^2+\left(1+2\sqrt3\right)y_3^2+\left(1-2\sqrt3\right)y_4^2$.
+<div class="exam-body" v-pre>
+<p>(1) 由于 <span class="tex-math">\operatorname{tr}(A)</span> 是 <span class="tex-math">A</span> 的特征值之和，得 <span class="tex-math">\lambda_1</span> 的代数重数也是 3，而 <span class="tex-math">A</span> 的另一特征值 <span class="tex-math">\lambda_2=0</span>，且 <span class="tex-math">\lambda_2=0</span> 的代数重数为 1. 结果 <span class="tex-math">A</span> 有四个线性无关的特征向量. 故 <span class="tex-math">A</span> 可对角化.</p>
+<p>(2) 由于 <span class="tex-math">\lambda_1=2</span> 的重数为 3，故有 <span class="tex-math tex-display">\mathit{rank}(A-2E)=\mathit{rank}\begin{pmatrix}0&amp;2&amp;2&amp;-2\\a&amp;-2&amp;b&amp;c\\d&amp;e&amp;-2&amp;f\\g&amp;h&amp;k&amp;2\end{pmatrix}.</span> 进而 <span class="tex-math">a/0=-2/2=b/2=c/-2</span>，得 <span class="tex-math">a=0,b=-2,c=2</span>;</p>
+<p><span class="tex-math">d/0=e/2=-2/2=f/-2</span>，得 <span class="tex-math">d=0,e=-2,f=2</span>;</p>
+<p><span class="tex-math">g/0=h/2=k/2=2/-2</span>，得 <span class="tex-math">g=0,h=-2,k=-2</span>，</p>
+<p>于是 <span class="tex-math">A=\begin{pmatrix}2&amp;2&amp;2&amp;-2\\0&amp;0&amp;-2&amp;2\\0&amp;-2&amp;0&amp;2\\0&amp;-2&amp;-2&amp;4\end{pmatrix}</span>. 注意到 <span class="tex-math">f(x_1,x_2,x_3,x_4)=x^TAx=x^TBx</span>，其中 <span class="tex-math tex-display">B=\frac{A+A^T}{2},\quad B=\begin{pmatrix}2&amp;1&amp;1&amp;-1\\1&amp;0&amp;-2&amp;0\\1&amp;-2&amp;0&amp;0\\-1&amp;0&amp;0&amp;4\end{pmatrix}.</span> <span class="tex-math">B</span> 的特征值为 <span class="tex-math">\lambda_1=2</span>（二重），<span class="tex-math">\lambda_{1,2}=1\pm2\sqrt3</span>（一重）. 故 <span class="tex-math">f(x_1,x_2,x_3,x_4)</span> 在正交变换下的标准型为 <span class="tex-math">2y_1^2+2y_2^2+\left(1+2\sqrt3\right)y_3^2+\left(1-2\sqrt3\right)y_4^2</span>.</p>
+</div>
 
 ## 三、（本题 20 分）
 
-令 $g(t)=\left(\displaystyle\int_0^t f(x)\,\mathrm{d} x\right)^{\beta}-\displaystyle\int_0^t f^{\alpha}(x)\,\mathrm{d} x$，则 $g(t)$ 可导，
-
-$$
-g'(t)=f(t)\left[\beta\left(\int_0^t f(x)\,\mathrm{d} x\right)^{\beta-1}-f^{\alpha-1}(t)\right].
-$$
-
-令 $h(t)=\beta^{\frac{1}{\beta-1} }\displaystyle\int_0^t f(x)\,\mathrm{d} x-f^2(t)$，则有 $h'(t)=f(t)\left[\beta^{\frac{1}{\beta-1} }-2f'(t)\right]$.
-
-由于 $\beta>1$，$f'(x)\le\dfrac12$，我们有 $h'(t)\ge0$. 这说明 $h(t)$ 单调递增，从 $h(0)=0$，得 $h(t)\ge0$. 因而 $g'(t)\ge0$. 从 $g(0)=0$，得 $g(t)\ge0$，即
-
-$$
-\int_0^t f^{\alpha}(x)\,\mathrm{d} x\le\left(\int_0^t f(x)\,\mathrm{d} x\right)^{\beta}.
-$$
-
-令 $t\to+\infty$，即得所证.
+<div class="exam-body" v-pre>
+<p>令 <span class="tex-math">g(t)=\left(\displaystyle\int_0^t f(x)\,\mathrm{d}x\right)^{\beta}-\displaystyle\int_0^t f^{\alpha}(x)\,\mathrm{d}x</span>，则 <span class="tex-math">g(t)</span> 可导， <span class="tex-math tex-display">g'(t)=f(t)\left[\beta\left(\int_0^t f(x)\,\mathrm{d}x\right)^{\beta-1}-f^{\alpha-1}(t)\right].</span> 令 <span class="tex-math">h(t)=\beta^{\frac{1}{\beta-1}}\displaystyle\int_0^t f(x)\,\mathrm{d}x-f^2(t)</span>，则有 <span class="tex-math">h'(t)=f(t)\left[\beta^{\frac{1}{\beta-1}}-2f'(t)\right]</span>.</p>
+<p>由于 <span class="tex-math">\beta&gt;1</span>，<span class="tex-math">f'(x)\le\dfrac12</span>，我们有 <span class="tex-math">h'(t)\ge0</span>. 这说明 <span class="tex-math">h(t)</span> 单调递增，从 <span class="tex-math">h(0)=0</span>，得 <span class="tex-math">h(t)\ge0</span>. 因而 <span class="tex-math">g'(t)\ge0</span>. 从 <span class="tex-math">g(0)=0</span>，得 <span class="tex-math">g(t)\ge0</span>，即 <span class="tex-math tex-display">\int_0^t f^{\alpha}(x)\,\mathrm{d}x\le\left(\int_0^t f(x)\,\mathrm{d}x\right)^{\beta}.</span> 令 <span class="tex-math">t\to+\infty</span>，即得所证.</p>
+</div>
 
 ## 四、（本题 20 分）
 
-$C_{\max}=\sqrt{1-\dfrac2n}$. 不妨设 $f(x)$ 的最小实根为 0，最大实根为 $a$. 设
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p><span class="tex-math">C_{\max}=\sqrt{1-\dfrac2n}</span>. 不妨设 <span class="tex-math">f(x)</span> 的最小实根为 0，最大实根为 <span class="tex-math">a</span>. 设 <span class="tex-math tex-display">\begin{gathered}
 f(x)=(x-x_1)(x-x_2)\cdots(x-x_n),\\
 0=x_1\le x_2\le\cdots\le x_n=a.
-\end{gathered}
-$$
-
-先证以下引理：
-
-***引理***：若存在 $2\le k,m\le n-1$ 使得 $x_k<x_m$，令 $x_k<x_k'\le x_m'<x_m$ 满足 $x_k+x_m=x_k'+x_m'$，令
-
-$$
-f_1(x)=(x-x_1')(x-x_2')\cdots(x-x_n'),\quad x_i'=x_i,\ i\ne k,m.
-$$
-
-则 $\mathrm{d}(f_1')\le\mathrm{d}(f')$.
-
-***证明***：注意到 $f(x)=f_1(x)-\delta F(x)$，其中
-
-$$
-F(x)=\frac{f_1(x)}{(x-x_k')(x-x_m')},\quad \delta=x_k'x_m'-x_kx_m>0.
-$$
-
-设 $\alpha,\beta$ 分别为 $f_1'(x)$ 的最大最小实根，则有 $f_1(\alpha)\le0$，$f_1(\beta)(-1)^n\le0$. 由罗尔定理 $\alpha\ge x_m$，$\beta\le x_k$，并且
-
-$$
-f'(\alpha)=\delta\frac{(2\alpha-x_k'-x_m')}{(\alpha-x_k')^2(\alpha-x_m')^2}f_1(\alpha).
-$$
-
-则 $f'(\alpha)f_1(\alpha)\ge0$，故 $f'(\alpha)\le0$. 这表明 $f'(x)=0$ 的最大实根大于或等于 $\alpha$. 同理，$f'(x)=0$ 最小实根小于或等于 $\beta$. 引理证毕. 令
-
-$$
-g(x)=x(x-a)(x-b)^{n-2},\quad b=\frac{x_2+x_3+\cdots+x_{n-1} }{n-2}.
-$$
-
-由引理得到 $\mathrm{d}(f')\ge\mathrm{d}(g')$. 由于
-
-$$
-\begin{gathered}
+\end{gathered}</span> 先证以下引理：</p>
+<p><strong><em>引理</em></strong>：若存在 <span class="tex-math">2\le k,m\le n-1</span> 使得 <span class="tex-math">x_k&lt;x_m</span>，令 <span class="tex-math">x_k&lt;x_k'\le x_m'&lt;x_m</span> 满足 <span class="tex-math">x_k+x_m=x_k'+x_m'</span>，令 <span class="tex-math tex-display">f_1(x)=(x-x_1')(x-x_2')\cdots(x-x_n'),\quad x_i'=x_i,\ i\ne k,m.</span> 则 <span class="tex-math">\mathrm{d}(f_1')\le\mathrm{d}(f')</span>.</p>
+<p><strong><em>证明</em></strong>：注意到 <span class="tex-math">f(x)=f_1(x)-\delta F(x)</span>，其中 <span class="tex-math tex-display">F(x)=\frac{f_1(x)}{(x-x_k')(x-x_m')},\quad \delta=x_k'x_m'-x_kx_m&gt;0.</span> 设 <span class="tex-math">\alpha,\beta</span> 分别为 <span class="tex-math">f_1'(x)</span> 的最大最小实根，则有 <span class="tex-math">f_1(\alpha)\le0</span>，<span class="tex-math">f_1(\beta)(-1)^n\le0</span>. 由罗尔定理 <span class="tex-math">\alpha\ge x_m</span>，<span class="tex-math">\beta\le x_k</span>，并且 <span class="tex-math tex-display">f'(\alpha)=\delta\frac{(2\alpha-x_k'-x_m')}{(\alpha-x_k')^2(\alpha-x_m')^2}f_1(\alpha).</span> 则 <span class="tex-math">f'(\alpha)f_1(\alpha)\ge0</span>，故 <span class="tex-math">f'(\alpha)\le0</span>. 这表明 <span class="tex-math">f'(x)=0</span> 的最大实根大于或等于 <span class="tex-math">\alpha</span>. 同理，<span class="tex-math">f'(x)=0</span> 最小实根小于或等于 <span class="tex-math">\beta</span>. 引理证毕. 令 <span class="tex-math tex-display">g(x)=x(x-a)(x-b)^{n-2},\quad b=\frac{x_2+x_3+\cdots+x_{n-1}}{n-2}.</span> 由引理得到 <span class="tex-math">\mathrm{d}(f')\ge\mathrm{d}(g')</span>. 由于 <span class="tex-math tex-display">\begin{gathered}
 g'(x)=(x-b)^{n-3}\Big(nx^2-\big((n-1)a+2b\big)x+ab\Big),\\
 \mathrm{d}(g')=\sqrt{a^2-\frac{2a^2}{n}+\left(\frac{a-2b}{n}\right)^2}\ge\sqrt{1-\frac2n}\,a.
-\end{gathered}
-$$
-
-于是 $C$ 的最大值 $C_{\max}\ge\sqrt{1-\dfrac2n}$，且当 $f(x)=x(x-a)\left(x-\dfrac a2\right)^{n-2}$ 时，
-
-$$
-\mathrm{d}(f')=\sqrt{1-\frac2n}\,\mathrm{d}(f).
-$$
+\end{gathered}</span> 于是 <span class="tex-math">C</span> 的最大值 <span class="tex-math">C_{\max}\ge\sqrt{1-\dfrac2n}</span>，且当 <span class="tex-math">f(x)=x(x-a)\left(x-\dfrac a2\right)^{n-2}</span> 时， <span class="tex-math tex-display">\mathrm{d}(f')=\sqrt{1-\frac2n}\,\mathrm{d}(f).</span></p>
+</div>
 
 ## 五、（常微分方程 15 分）
 
-用反证法. 设存在 $x_0\in[a,b]$ 使得 $z(x_0)>y(x_0)$.
-
-令 $M=\{x\in[a,b]\mid z(x)>y(x)\}$，则 $M$ 为 $[a,b]$ 的非空开子集. 故存在开区间 $(\alpha,\beta)\subset M$ 满足
-
-$$
-y(\alpha)=z(\alpha),\ z(x)>y(x),\ x\in(\alpha,\beta).
-$$
-
-这推出 $z(x)-y(x)$ 单调不增，故 $z(x)-y(x)\le z(a)-y(a)=0$. 矛盾.
+<div class="exam-body" v-pre>
+<p>用反证法. 设存在 <span class="tex-math">x_0\in[a,b]</span> 使得 <span class="tex-math">z(x_0)&gt;y(x_0)</span>.</p>
+<p>令 <span class="tex-math">M=\{x\in[a,b]\mid z(x)&gt;y(x)\}</span>，则 <span class="tex-math">M</span> 为 <span class="tex-math">[a,b]</span> 的非空开子集. 故存在开区间 <span class="tex-math">(\alpha,\beta)\subset M</span> 满足 <span class="tex-math tex-display">y(\alpha)=z(\alpha),\ z(x)&gt;y(x),\ x\in(\alpha,\beta).</span> 这推出 <span class="tex-math">z(x)-y(x)</span> 单调不增，故 <span class="tex-math">z(x)-y(x)\le z(a)-y(a)=0</span>. 矛盾.</p>
+</div>
 
 ## 六、（复变函数 15 分）
 
-因为当 $|z|=1$ 时，$|f(z)|=1$，所以根据极大模原理，在 $D$ 上 $|f(z)|<1$，即 $f(D)\subset D$.
-
-若存在 $a\in D$ 使得 $a\notin f(D)$，则函数 $g(z)=\dfrac{1-\bar af(z)}{f(z)-a}$ 以及 $1/g(z)$ 在 $D$ 上解析，并容易验证当 $|z|=1$ 时，$|g(z)|=1$. 因此，根据极大模原理，在 $D$ 上有 $|g(z)|\le1$，$|1/g(z)|\le1$，这说明在 $D$ 上有 $|g(z)|=1$. 因为模为常数的解析函数是常数，所以 $g(z)$ 在 $D$ 上为常数，从而 $f(z)$ 在 $D$ 上为常数，这与题设矛盾. 这就证明了 $f(D)=D$.
+<div class="exam-body" v-pre>
+<p>因为当 <span class="tex-math">|z|=1</span> 时，<span class="tex-math">|f(z)|=1</span>，所以根据极大模原理，在 <span class="tex-math">D</span> 上 <span class="tex-math">|f(z)|&lt;1</span>，即 <span class="tex-math">f(D)\subset D</span>.</p>
+<p>若存在 <span class="tex-math">a\in D</span> 使得 <span class="tex-math">a\notin f(D)</span>，则函数 <span class="tex-math">g(z)=\dfrac{1-\bar af(z)}{f(z)-a}</span> 以及 <span class="tex-math">1/g(z)</span> 在 <span class="tex-math">D</span> 上解析，并容易验证当 <span class="tex-math">|z|=1</span> 时，<span class="tex-math">|g(z)|=1</span>. 因此，根据极大模原理，在 <span class="tex-math">D</span> 上有 <span class="tex-math">|g(z)|\le1</span>，<span class="tex-math">|1/g(z)|\le1</span>，这说明在 <span class="tex-math">D</span> 上有 <span class="tex-math">|g(z)|=1</span>. 因为模为常数的解析函数是常数，所以 <span class="tex-math">g(z)</span> 在 <span class="tex-math">D</span> 上为常数，从而 <span class="tex-math">f(z)</span> 在 <span class="tex-math">D</span> 上为常数，这与题设矛盾. 这就证明了 <span class="tex-math">f(D)=D</span>.</p>
+</div>
 
 ## 七、（实变函数 15 分）
 
-1) $A=\varlimsup\limits_{k\to\infty}E_k=\bigcap_{n=1}^{\infty}\bigcup_{k=n}^{\infty}E_k=\bigcap_{n=1}^{\infty}F_n$. 其中 $F_n=\bigcup_{k=n}^{\infty}E_k$，则
-
-$$
-F_1\supset F_2\supset\cdots\supset F_n\supset F_{n+1}\supset\cdots
-$$
-
-因为 $f\in L_{\left(\bigcup_{k=1}^{\infty}E_k\right)}\Rightarrow f\in L_{F_n},\ \forall n\ge1\Rightarrow f\in L_A$. 令
-
-$$
-f_n(x)=\begin{cases}f(x),&x\in F_n,\\0,&x\notin F_n.\end{cases}
-$$
-
-i) $f_n(x)$ 可测，$\forall n\ge1$;
-
-ii) $\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)$，$x\in R$;  $x\in R$，若 $x\in A$，则 $f(x)\chi_A(x)=f(x)$，又
-
-$$
-x\in A=\bigcap\nolimits_{n=1}^{\infty}F_n,\ \forall n\ge1,\ f_n(x)=f(x).
-$$
-
-故 $\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)$.
-
-若 $x\notin A$，$f(x)\chi_A(x)=0$. 而
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p>1) <span class="tex-math">A=\varlimsup\limits_{k\to\infty}E_k=\bigcap_{n=1}^{\infty}\bigcup_{k=n}^{\infty}E_k=\bigcap_{n=1}^{\infty}F_n</span>. 其中 <span class="tex-math">F_n=\bigcup_{k=n}^{\infty}E_k</span>，则 <span class="tex-math tex-display">F_1\supset F_2\supset\cdots\supset F_n\supset F_{n+1}\supset\cdots</span> 因为 <span class="tex-math">f\in L_{\left(\bigcup_{k=1}^{\infty}E_k\right)}\Rightarrow f\in L_{F_n},\ \forall n\ge1\Rightarrow f\in L_A</span>. 令 <span class="tex-math tex-display">f_n(x)=\begin{cases}f(x),&amp;x\in F_n,\\0,&amp;x\notin F_n.\end{cases}</span> i) <span class="tex-math">f_n(x)</span> 可测，<span class="tex-math">\forall n\ge1</span>;</p>
+<p>ii) <span class="tex-math">\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)</span>，<span class="tex-math">x\in R</span>;<span class="tex-math">x\in R</span>，若 <span class="tex-math">x\in A</span>，则 <span class="tex-math">f(x)\chi_A(x)=f(x)</span>，又 <span class="tex-math tex-display">x\in A=\bigcap\nolimits_{n=1}^{\infty}F_n,\ \forall n\ge1,\ f_n(x)=f(x).</span> 故 <span class="tex-math">\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)</span>.</p>
+<p>若 <span class="tex-math">x\notin A</span>，<span class="tex-math">f(x)\chi_A(x)=0</span>. 而 <span class="tex-math tex-display">\begin{gathered}
 x\notin A=\bigcap\nolimits_{n=1}^{\infty}F_n,\ \exists n_0,\ x\notin F_{n_0},\quad \{F_n\}\downarrow,\ \forall n\ge n_0,\ x\notin F_n,\\
 f_n(x)=0,\ \text{即}\ \lim_{n\to\infty}f_n(x)=f(x)\chi_A(x).
-\end{gathered}
-$$
-
-故 $\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)$.
-
-iii) $|f_n(x)|\le|f(x)|\chi_{F_1}(x),\ \forall n\ge1$，且 $|f(x)|\chi_{F_1}(x)\in L_R$.
-
-由控制收敛定理，$\displaystyle\lim_{n\to\infty}\int_R f_n(x)\,\mathrm{d} m=\int_R\lim_{n\to\infty}f_n(x)\,\mathrm{d} m$. 即
-
-$$
-\begin{aligned}
-\lim_{n\to\infty}\int_{\bigcup_{k=n}^{\infty}E_k}f(x)\,\mathrm{d} m&=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d} m\\
-&=\int_R f(x)\chi_A(x)\,\mathrm{d} m=\int_A f(x)\,\mathrm{d} m
-\end{aligned}
-$$
-
-2) $B=\varliminf\limits_{k\to\infty}E_k=\bigcup_{n=1}^{\infty}\bigcap_{k=n}^{\infty}E_k=\bigcup_{n=1}^{\infty}F_n$. 其中 $F_n=\bigcap_{k=n}^{\infty}E_k$，则
-
-$$
-\begin{aligned}
-&F_1\subset F_2\subset\cdots\subset F_n\subset F_{n+1}\subset\cdots f\in L_{\left(\bigcup_{k=1}^{\infty}E_k\right)}\\
-&\Rightarrow f\in L_{F_n},\ \forall n\ge1\Rightarrow f\in L_B.
-\end{aligned}
-$$
-
-令 $f_n(x)=\begin{cases}f(x),&x\in F_n,\\0,&x\notin F_n.\end{cases}$
-
-i) $f_n(x)$ 可测，$\forall n\ge1$;
-
-ii) $\lim\limits_{n\to\infty}f_n(x)=f(x),\ x\in B$;
-
-iii) $|f_n(x)|\le|f(x)|,\ x\in B$ 且 $|f(x)|\chi_{F_1}(x)\in L_R$.
-
-由控制收敛定理，$\displaystyle\lim_{n\to\infty}\int_B f_n(x)\,\mathrm{d} m=\int_B f(x)\,\mathrm{d} m$. 即
-
-$$
-\begin{aligned}
-\lim_{n\to\infty}\int_{\bigcap_{k=n}^{\infty}E_k}f(x)\,\mathrm{d} m&=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d} m\\
-&=\lim_{n\to\infty}\int_B f_n(x)\,\mathrm{d} m=\int_B f(x)\,\mathrm{d} m.
-\end{aligned}
-$$
-
-3) 若 $\{E_k\}\uparrow\Rightarrow\lim\limits_{k\to\infty}E_k=\varlimsup\limits_{k\to\infty}E_k=\varliminf\limits_{k\to\infty}E_k=\bigcup_{k=1}^{\infty}E_k=E$. 由 2)，$F_n=\bigcap_{k=n}^{\infty}E_k=E_n$，
-
-$$
-\int_E f(x)\,\mathrm{d} m=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d} m=\lim_{n\to\infty}\int_{E_n}f(x)\,\mathrm{d} m.
-$$
-
-若 $\{E_k\}\downarrow\Rightarrow\lim\limits_{k\to\infty}E_k=\varlimsup\limits_{k\to\infty}E_k=\varliminf\limits_{k\to\infty}E_k=\bigcap_{k=1}^{\infty}E_k=E$. 由 1) $F_n=\bigcup_{k=n}^{\infty}E_k=E_n$，
-
-$$
-\int_E f(x)\,\mathrm{d} m=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d} m=\lim_{n\to\infty}\int_{E_n}f(x)\,\mathrm{d} m.
-$$
+\end{gathered}</span> 故 <span class="tex-math">\lim\limits_{n\to\infty}f_n(x)=f(x)\chi_A(x)</span>.</p>
+<p>iii) <span class="tex-math">|f_n(x)|\le|f(x)|\chi_{F_1}(x),\ \forall n\ge1</span>，且 <span class="tex-math">|f(x)|\chi_{F_1}(x)\in L_R</span>.</p>
+<p>由控制收敛定理，<span class="tex-math">\displaystyle\lim_{n\to\infty}\int_R f_n(x)\,\mathrm{d}m=\int_R\lim_{n\to\infty}f_n(x)\,\mathrm{d}m</span>. 即 <span class="tex-math tex-display">\begin{aligned}
+\lim_{n\to\infty}\int_{\bigcup_{k=n}^{\infty}E_k}f(x)\,\mathrm{d}m&amp;=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d}m\\
+&amp;=\int_R f(x)\chi_A(x)\,\mathrm{d}m=\int_A f(x)\,\mathrm{d}m
+\end{aligned}</span></p>
+<p>2) <span class="tex-math">B=\varliminf\limits_{k\to\infty}E_k=\bigcup_{n=1}^{\infty}\bigcap_{k=n}^{\infty}E_k=\bigcup_{n=1}^{\infty}F_n</span>. 其中 <span class="tex-math">F_n=\bigcap_{k=n}^{\infty}E_k</span>，则 <span class="tex-math tex-display">\begin{aligned}
+&amp;F_1\subset F_2\subset\cdots\subset F_n\subset F_{n+1}\subset\cdots f\in L_{\left(\bigcup_{k=1}^{\infty}E_k\right)}\\
+&amp;\Rightarrow f\in L_{F_n},\ \forall n\ge1\Rightarrow f\in L_B.
+\end{aligned}</span> 令 <span class="tex-math">f_n(x)=\begin{cases}f(x),&amp;x\in F_n,\\0,&amp;x\notin F_n.\end{cases}</span></p>
+<p>i) <span class="tex-math">f_n(x)</span> 可测，<span class="tex-math">\forall n\ge1</span>;</p>
+<p>ii) <span class="tex-math">\lim\limits_{n\to\infty}f_n(x)=f(x),\ x\in B</span>;</p>
+<p>iii) <span class="tex-math">|f_n(x)|\le|f(x)|,\ x\in B</span> 且 <span class="tex-math">|f(x)|\chi_{F_1}(x)\in L_R</span>.</p>
+<p>由控制收敛定理，<span class="tex-math">\displaystyle\lim_{n\to\infty}\int_B f_n(x)\,\mathrm{d}m=\int_B f(x)\,\mathrm{d}m</span>. 即 <span class="tex-math tex-display">\begin{aligned}
+\lim_{n\to\infty}\int_{\bigcap_{k=n}^{\infty}E_k}f(x)\,\mathrm{d}m&amp;=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d}m\\
+&amp;=\lim_{n\to\infty}\int_B f_n(x)\,\mathrm{d}m=\int_B f(x)\,\mathrm{d}m.
+\end{aligned}</span></p>
+<p>3) 若 <span class="tex-math">\{E_k\}\uparrow\Rightarrow\lim\limits_{k\to\infty}E_k=\varlimsup\limits_{k\to\infty}E_k=\varliminf\limits_{k\to\infty}E_k=\bigcup_{k=1}^{\infty}E_k=E</span>. 由 2)，<span class="tex-math">F_n=\bigcap_{k=n}^{\infty}E_k=E_n</span>， <span class="tex-math tex-display">\int_E f(x)\,\mathrm{d}m=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d}m=\lim_{n\to\infty}\int_{E_n}f(x)\,\mathrm{d}m.</span> 若 <span class="tex-math">\{E_k\}\downarrow\Rightarrow\lim\limits_{k\to\infty}E_k=\varlimsup\limits_{k\to\infty}E_k=\varliminf\limits_{k\to\infty}E_k=\bigcap_{k=1}^{\infty}E_k=E</span>. 由 1) <span class="tex-math">F_n=\bigcup_{k=n}^{\infty}E_k=E_n</span>， <span class="tex-math tex-display">\int_E f(x)\,\mathrm{d}m=\lim_{n\to\infty}\int_{F_n}f(x)\,\mathrm{d}m=\lim_{n\to\infty}\int_{E_n}f(x)\,\mathrm{d}m.</span></p>
+</div>
 
 ## 八、（微分几何 15 分）
 
-在空间选取坐标系，使得准线 $l$ 为 $z$-轴，抛物线 $\Gamma$ 落在 $Oxz$ 平面上，且抛下顶点为 $P=(p,0,0)$，焦点为 $F=(2p,0,0)$. 由于抛物线上的任意点 $X=(x,0,z)$ 满足 $|XF|=x$，我们得到 $(x-2p)^2+z^2=x^2$. 故抛物线方程为 $x=p+\dfrac{1}{4p}z^2$. 记 $f(z)=p+\dfrac{1}{4p}z^2$，这是旋转面 $S$ 的方程可表示为
-
-$$
-\begin{aligned}
-\gamma&=\gamma(z,\theta)=\big(f(z)\cos\theta,f(z)\sin\theta,z\big),\ \theta\in[0,2\pi],\ z\in R\\
-\gamma_\theta&=\big(-f(z)\sin\theta,f(z)\cos\theta,0\big),\\
-\gamma_z&=\big(f'(z)\cos\theta,f'(z)\sin\theta,1\big),
-\end{aligned}
-$$
-
-则 $S$ 的单位法向量为
-
-$$
-\begin{aligned}
-\vec n&=\frac{1}{\sqrt{f'(z)^2+1} }\big(\cos\theta,\sin\theta,-f'(z)\big),\\
-\gamma_{\theta\theta}&=\big(-f(z)\cos\theta,-f(z)\sin\theta,0\big),\\
-\gamma_{\theta z}&=\big(-f'(z)\sin\theta,f'(z)\cos\theta,0\big),\\
-\gamma_{zz}&=\big(f''(z)\cos\theta,f''(z)\sin\theta,0\big),
-\end{aligned}
-$$
-
-于是，旋转面的第一基本形式 $I=E\,\mathrm{d}\theta^2+2F\,\mathrm{d}\theta\,\mathrm{d} z+G\,\mathrm{d} z^2$ 和第二基本形式 $\mathit{II}=L\,\mathrm{d}\theta^2+2M\,\mathrm{d}\theta\,\mathrm{d} z+N\,\mathrm{d} z^2$ 为
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p>在空间选取坐标系，使得准线 <span class="tex-math">l</span> 为 <span class="tex-math">z</span>-轴，抛物线 <span class="tex-math">\Gamma</span> 落在 <span class="tex-math">Oxz</span> 平面上，且抛下顶点为 <span class="tex-math">P=(p,0,0)</span>，焦点为 <span class="tex-math">F=(2p,0,0)</span>. 由于抛物线上的任意点 <span class="tex-math">X=(x,0,z)</span> 满足 <span class="tex-math">|XF|=x</span>，我们得到 <span class="tex-math">(x-2p)^2+z^2=x^2</span>. 故抛物线方程为 <span class="tex-math">x=p+\dfrac{1}{4p}z^2</span>. 记 <span class="tex-math">f(z)=p+\dfrac{1}{4p}z^2</span>，这是旋转面 <span class="tex-math">S</span> 的方程可表示为 <span class="tex-math tex-display">\begin{aligned}
+\gamma&amp;=\gamma(z,\theta)=\big(f(z)\cos\theta,f(z)\sin\theta,z\big),\ \theta\in[0,2\pi],\ z\in R\\
+\gamma_\theta&amp;=\big(-f(z)\sin\theta,f(z)\cos\theta,0\big),\\
+\gamma_z&amp;=\big(f'(z)\cos\theta,f'(z)\sin\theta,1\big),
+\end{aligned}</span> 则 <span class="tex-math">S</span> 的单位法向量为 <span class="tex-math tex-display">\begin{aligned}
+\vec n&amp;=\frac{1}{\sqrt{f'(z)^2+1}}\big(\cos\theta,\sin\theta,-f'(z)\big),\\
+\gamma_{\theta\theta}&amp;=\big(-f(z)\cos\theta,-f(z)\sin\theta,0\big),\\
+\gamma_{\theta z}&amp;=\big(-f'(z)\sin\theta,f'(z)\cos\theta,0\big),\\
+\gamma_{zz}&amp;=\big(f''(z)\cos\theta,f''(z)\sin\theta,0\big),
+\end{aligned}</span> 于是，旋转面的第一基本形式 <span class="tex-math">I=E\,\mathrm{d}\theta^2+2F\,\mathrm{d}\theta\,\mathrm{d}z+G\,\mathrm{d}z^2</span> 和第二基本形式 <span class="tex-math">\mathit{II}=L\,\mathrm{d}\theta^2+2M\,\mathrm{d}\theta\,\mathrm{d}z+N\,\mathrm{d}z^2</span> 为 <span class="tex-math tex-display">\begin{gathered}
 E=f(x)^2,\ F=0,\ G=f'(z)^2+1\\
-L=-\frac{f(z)}{\sqrt{f'(z)^2+1} },\ M=0,\ N=\frac{f''(z)}{\sqrt{f'(z)^2+1} }
-\end{gathered}
-$$
-
-因为 $k_1=L/E$，$k_2=N/G$，我们得到
-
-$$
-\frac{k_1}{k_2}=LG/EN=-\frac{f'(z)^2+1}{f(z)f''(z)}=-2.
-$$
-
-**【注】**根据 $k_1,k_2$ 的不同排序，也可以是 $\dfrac{k_1}{k_2}=-\dfrac12$.
+L=-\frac{f(z)}{\sqrt{f'(z)^2+1}},\ M=0,\ N=\frac{f''(z)}{\sqrt{f'(z)^2+1}}
+\end{gathered}</span> 因为 <span class="tex-math">k_1=L/E</span>，<span class="tex-math">k_2=N/G</span>，我们得到 <span class="tex-math tex-display">\frac{k_1}{k_2}=LG/EN=-\frac{f'(z)^2+1}{f(z)f''(z)}=-2.</span> <strong>【注】</strong>根据 <span class="tex-math">k_1,k_2</span> 的不同排序，也可以是 <span class="tex-math">\dfrac{k_1}{k_2}=-\dfrac12</span>.</p>
+</div>
 
 ## 九、（概率统计 15 分）
 
-这个问题可以看作是一种等待时间问题. 我们等待第 $r$ 张新票券出现. 以 $\xi_1,\xi_2,\cdots$ 依次表示对一张新票券的等待时间. 因为第一次抽到的总是新的，所以 $\xi_1=1$. 于是 $\xi_2$ 就是抽到任一张不同于第一张抽出的那张票券的等待时间. 由于这次抽时仍有 $N$ 张票券，但新的只有 $N-1$ 张，因此成功的概率为 $p=\dfrac{N-1}{N}$. 于是 $\xi_2$ 的分布列为
-
-$$
-P(\xi_2=n)=\frac{N-1}{N}\left(\frac1N\right)^{n-1},\ n=1,2,\cdots
-$$
-
-从而 $E\xi_2=\displaystyle\sum_{n=1}^{\infty}n\frac{N-1}{N}\left(\frac1N\right)^{n-1}=\left(1-\frac1N\right)\cdot\frac{1}{\left(1-\frac1N\right)^2}=\frac{N}{N-1}$.
-
-在收集到这两张不同的票券之后，对第三张新票券的等待时间其成功的概率为 $p=\dfrac{N-2}{N}$. 因此
-
-$$
-E\xi_3=\frac{N}{N-2}.
-$$
-
-以此类推，对 $1\le r\le N$，有
-
-$$
-\begin{aligned}
-E(\xi_1+\cdots+\xi_r)&=\frac NN+\frac{N}{N-1}+\cdots+\frac{N}{N-r+1}\\
-&=N\left(\frac1N+\cdots+\frac{1}{N-r+1}\right).
-\end{aligned}
-$$
-
-特别，若 $r=N$ 时，则
-
-$$
-E(\xi_1+\cdots+\xi_N)=N\left(1+\frac12+\cdots+\frac1N\right)
-$$
-
-当 $N$ 时偶数，$r=N/2$ 时，则
-
-$$
-E\left(\xi_1+\cdots+\xi_{\frac N2}\right)=N\left(\frac{1}{\frac N2+1}+\cdots+\frac1N\right)
-$$
-
-由欧拉公式 $1+\dfrac12+\cdots+\dfrac1N=\ln N+C+\varepsilon_N$，其中 $C$ 是欧拉常数，$\varepsilon_N$ 为 $N$ 趋于无穷时的无穷小量. 由于 $\displaystyle\lim_{N\to\infty}\frac{1}{\ln N}\left(1+\frac12+\cdots+\frac1N\right)=1$. 于是当 $N$ 充分大时，我们可以近似公式
-
-$$
-1+\frac12+\cdots+\frac1N\approx\ln N.
-$$
-
-因而 $E(\xi_1+\cdots+\xi_N)=N\left(1+\dfrac12+\cdots+\dfrac1N\right)\approx N\ln N$.
-
-$$
-\begin{aligned}
-E\left(\xi_1+\cdots+\xi_{\frac N2}\right)&=N\left(\frac{1}{\frac N2+1}+\cdots+\frac1N\right)\\
-&=2r\left(\frac{1}{r+1}+\cdots+\frac{1}{2r}+1+\frac12+\cdots+\frac1r\right)-2r\left(1+\frac12+\cdots+\frac1r\right)\\
-&\approx2r\ln2r-2r\ln r=N\ln2,
-\end{aligned}
-$$
-
-即 $E\left(\xi_1+\cdots+\xi_{\frac N2}\right)\approx N\ln2\approx0.69315N$. 这说明如果只要收集一半票券，或只要稍多于票半数的抽取次数即可.
+<div class="exam-body" v-pre>
+<p>这个问题可以看作是一种等待时间问题. 我们等待第 <span class="tex-math">r</span> 张新票券出现. 以 <span class="tex-math">\xi_1,\xi_2,\cdots</span> 依次表示对一张新票券的等待时间. 因为第一次抽到的总是新的，所以 <span class="tex-math">\xi_1=1</span>. 于是 <span class="tex-math">\xi_2</span> 就是抽到任一张不同于第一张抽出的那张票券的等待时间. 由于这次抽时仍有 <span class="tex-math">N</span> 张票券，但新的只有 <span class="tex-math">N-1</span> 张，因此成功的概率为 <span class="tex-math">p=\dfrac{N-1}{N}</span>. 于是 <span class="tex-math">\xi_2</span> 的分布列为 <span class="tex-math tex-display">P(\xi_2=n)=\frac{N-1}{N}\left(\frac1N\right)^{n-1},\ n=1,2,\cdots</span> 从而 <span class="tex-math">E\xi_2=\displaystyle\sum_{n=1}^{\infty}n\frac{N-1}{N}\left(\frac1N\right)^{n-1}=\left(1-\frac1N\right)\cdot\frac{1}{\left(1-\frac1N\right)^2}=\frac{N}{N-1}</span>.</p>
+<p>在收集到这两张不同的票券之后，对第三张新票券的等待时间其成功的概率为 <span class="tex-math">p=\dfrac{N-2}{N}</span>. 因此 <span class="tex-math tex-display">E\xi_3=\frac{N}{N-2}.</span></p>
+<p>以此类推，对 <span class="tex-math">1\le r\le N</span>，有 <span class="tex-math tex-display">\begin{aligned}
+E(\xi_1+\cdots+\xi_r)&amp;=\frac NN+\frac{N}{N-1}+\cdots+\frac{N}{N-r+1}\\
+&amp;=N\left(\frac1N+\cdots+\frac{1}{N-r+1}\right).
+\end{aligned}</span> 特别，若 <span class="tex-math">r=N</span> 时，则 <span class="tex-math tex-display">E(\xi_1+\cdots+\xi_N)=N\left(1+\frac12+\cdots+\frac1N\right)</span> 当 <span class="tex-math">N</span> 时偶数，<span class="tex-math">r=N/2</span> 时，则 <span class="tex-math tex-display">E\left(\xi_1+\cdots+\xi_{\frac N2}\right)=N\left(\frac{1}{\frac N2+1}+\cdots+\frac1N\right)</span> 由欧拉公式 <span class="tex-math">1+\dfrac12+\cdots+\dfrac1N=\ln N+C+\varepsilon_N</span>，其中 <span class="tex-math">C</span> 是欧拉常数，<span class="tex-math">\varepsilon_N</span> 为 <span class="tex-math">N</span> 趋于无穷时的无穷小量. 由于 <span class="tex-math">\displaystyle\lim_{N\to\infty}\frac{1}{\ln N}\left(1+\frac12+\cdots+\frac1N\right)=1</span>. 于是当 <span class="tex-math">N</span> 充分大时，我们可以近似公式 <span class="tex-math tex-display">1+\frac12+\cdots+\frac1N\approx\ln N.</span> 因而 <span class="tex-math">E(\xi_1+\cdots+\xi_N)=N\left(1+\dfrac12+\cdots+\dfrac1N\right)\approx N\ln N</span>. <span class="tex-math tex-display">\begin{aligned}
+E\left(\xi_1+\cdots+\xi_{\frac N2}\right)&amp;=N\left(\frac{1}{\frac N2+1}+\cdots+\frac1N\right)\\
+&amp;=2r\left(\frac{1}{r+1}+\cdots+\frac{1}{2r}+1+\frac12+\cdots+\frac1r\right)-2r\left(1+\frac12+\cdots+\frac1r\right)\\
+&amp;\approx2r\ln2r-2r\ln r=N\ln2,
+\end{aligned}</span> 即 <span class="tex-math">E\left(\xi_1+\cdots+\xi_{\frac N2}\right)\approx N\ln2\approx0.69315N</span>. 这说明如果只要收集一半票券，或只要稍多于票半数的抽取次数即可.</p>
+</div>
 
 ## 十、（抽象代数 15 分）
 
-(a) 在(a)的条件下，要证明结论，既要证明
-
-$$
-x^{-1}y^{-1}xyaba^{-1}b^{-1}y^{-1}x^{-1}yx=aba^{-1}b^{-1}.
-$$
-
-由已知 $AB=BA$ 可得，存在 $A$ 中的元素 $a^*,x^*$，$B$ 中的元素 $b^*,y^*$ 使得 $ya=a^*y^*$，$xb=b^*x^*$. 于是有
-
-$$
-\begin{aligned}
-(1)\ yaba^{-1}b^{-1}y^{-1}&=a^*y^*ba^{-1}b^{-1}y^{-1}\quad(\text{由 }ya=a^*y^*)\\
-&=a^*by^*a^{-1}b^{-1}y^{-1}=a^*ba^{*-1}yb^{-1}y^{-1}\quad(\text{由 }y^*a^{-1}=a^{*-1}y)\\
-&=a^*ba^{*-1}b^{-1}=[a^*,b].
-\end{aligned}
-$$
-
-(2) 类似可证：$x[a^*,b]x^{-1}=[a^*,b^*]$， $y^{-1}[a^*,b^*]y=[a,b^*]$，$x^{-1}[a,b^*]x=[a,b]$. 如所需(a)获证.
-
-(b) 任取 $G$ 的一个换位子 $[a_1b_1,b_2a_2]$，$a_i\in A$，$b_i\in B$，$i=1,2$，有
-
-$$
-\begin{aligned}
-[a_1b_1,b_2a_2]&=a_1b_1b_2a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}=a_1b_1\underbrace{a_1^{-1}b_1^{-1} }\,\underbrace{b_1a_1}\,b_2a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
-&=[a_1,b_1]b_1a_1b_2\underbrace{a_1^{-1}b_2^{-1}b_2a_1}\,a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
-&=[a_1,b_1]b_1a_1b_2a_1^{-1}b_2^{-1}\underbrace{b_1^{-1}b_1}\,b_2a_1a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
-&=[a_1,b_1][a_1^*,b_2]\underbrace{b_1b_2a_1a_2b_1^{-1} }\,a_1^{-1}a_2^{-1}b_2^{-1}\\
-&=[a_1,b_1][a_1^*,b_2]\underbrace{b_1b_2a_1a_2b_1^{-1}a_2^{-1}a_1^{-1}b_1b_1^{-1}b_2^{-1} }\\
-&=[a_1,b_1][a_1^*,b_2]\left[(a_1a_2)^*,b_1^{-1}\right]
-\end{aligned}
-$$
-
-其中 $(a_1a_2)^*$ 为 $A$ 中的某元. 这样，$G'=\big\langle\{[a,b]:a\in A,b\in B\}\big\rangle$，从而由(a)可知，$G'$ 为 Abel 群.
+<div class="exam-body" v-pre>
+<p>(a) 在(a)的条件下，要证明结论，既要证明 <span class="tex-math tex-display">x^{-1}y^{-1}xyaba^{-1}b^{-1}y^{-1}x^{-1}yx=aba^{-1}b^{-1}.</span> 由已知 <span class="tex-math">AB=BA</span> 可得，存在 <span class="tex-math">A</span> 中的元素 <span class="tex-math">a^*,x^*</span>，<span class="tex-math">B</span> 中的元素 <span class="tex-math">b^*,y^*</span> 使得 <span class="tex-math">ya=a^*y^*</span>，<span class="tex-math">xb=b^*x^*</span>. 于是有 <span class="tex-math tex-display">\begin{aligned}
+(1)\ yaba^{-1}b^{-1}y^{-1}&amp;=a^*y^*ba^{-1}b^{-1}y^{-1}\quad(\text{由 }ya=a^*y^*)\\
+&amp;=a^*by^*a^{-1}b^{-1}y^{-1}=a^*ba^{*-1}yb^{-1}y^{-1}\quad(\text{由 }y^*a^{-1}=a^{*-1}y)\\
+&amp;=a^*ba^{*-1}b^{-1}=[a^*,b].
+\end{aligned}</span> (2) 类似可证：<span class="tex-math">x[a^*,b]x^{-1}=[a^*,b^*]</span>， <span class="tex-math">y^{-1}[a^*,b^*]y=[a,b^*]</span>，<span class="tex-math">x^{-1}[a,b^*]x=[a,b]</span>. 如所需(a)获证.</p>
+<p>(b) 任取 <span class="tex-math">G</span> 的一个换位子 <span class="tex-math">[a_1b_1,b_2a_2]</span>，<span class="tex-math">a_i\in A</span>，<span class="tex-math">b_i\in B</span>，<span class="tex-math">i=1,2</span>，有 <span class="tex-math tex-display">\begin{aligned}
+[a_1b_1,b_2a_2]&amp;=a_1b_1b_2a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}=a_1b_1\underbrace{a_1^{-1}b_1^{-1}}\,\underbrace{b_1a_1}\,b_2a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
+&amp;=[a_1,b_1]b_1a_1b_2\underbrace{a_1^{-1}b_2^{-1}b_2a_1}\,a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
+&amp;=[a_1,b_1]b_1a_1b_2a_1^{-1}b_2^{-1}\underbrace{b_1^{-1}b_1}\,b_2a_1a_2b_1^{-1}a_1^{-1}a_2^{-1}b_2^{-1}\\
+&amp;=[a_1,b_1][a_1^*,b_2]\underbrace{b_1b_2a_1a_2b_1^{-1}}\,a_1^{-1}a_2^{-1}b_2^{-1}\\
+&amp;=[a_1,b_1][a_1^*,b_2]\underbrace{b_1b_2a_1a_2b_1^{-1}a_2^{-1}a_1^{-1}b_1b_1^{-1}b_2^{-1}}\\
+&amp;=[a_1,b_1][a_1^*,b_2]\left[(a_1a_2)^*,b_1^{-1}\right]
+\end{aligned}</span> 其中 <span class="tex-math">(a_1a_2)^*</span> 为 <span class="tex-math">A</span> 中的某元. 这样，<span class="tex-math">G'=\big\langle\{[a,b]:a\in A,b\in B\}\big\rangle</span>，从而由(a)可知，<span class="tex-math">G'</span> 为 Abel 群.</p>
+</div>
 
 ## 十一、（数值分析 15 分）
 
-(1) 用归纳法. 当 $n=0,1$ 时，结论显然成立.
-
-设 $n\le k$ 时，$T_n(x)=\cos(n\arccos x)$. 当 $n=k+1$ 时，令 $x=\cos\theta$，则
-
-$$
-\begin{aligned}
-T_{k+1}(x)&=2xT_k(x)-T_{k-1}(x)=2\cos\theta\cos(k\theta)-\cos\big((k-1)\theta\big)\\
-&=\cos\big((k+1)\theta\big)=\cos\big((k+1)\arccos x\big)
-\end{aligned}
-$$
-
-(2) $\langle T_n(x),T_m(x)\rangle=\displaystyle\int_{-1}^{1}\frac{T_n(x)T_m(x)}{\sqrt{1-x^2} }\,\mathrm{d} x$. 令 $x=\cos\theta$，上述积分化为
-
-$$
-\int_{\pi}^{0}\frac{\cos(n\theta)\cos(m\theta)}{\sin\theta}\,\mathrm{d}(\cos\theta)=\int_0^{\pi}\cos(n\theta)\cos(m\theta)\,\mathrm{d}\theta
-$$
-
-当 $n\ne m$ 时，上述积分为 0.
-
-(3) 注意以下事实：$T_n(x)$ 是首项系数为 $2^{n-1}$ 的 $n$ 次多项式，$\|T_n(x)\|_\infty=1$，且 $T_n(x)$ 在 $x_k=\cos\left(\dfrac{k\pi}{n}\right)$ 处达到极值，即 $T_n(x_k)=(-1)^k$，$k=0,1,\cdots,n$.
-
-现假设 $\|p(x)\|_\infty<\dfrac{1}{2^{n-1} }$，考虑函数 $q(x)=p(x)-\dfrac{1}{2^{n-1} }T_n(x)$，则 $q(x)$ 在 $x_k$ 处的符号与 $T_n(x)$ 在 $x_k$ 处的符号相反，即为 $(-1)^{k+1}$，$k=0,1,\cdots,n$. 于是 $q(x)$ 至少有 $n$ 个零点. 但 $q(x)$ 次数小于 $n$，这是不可能的！因此，
-
-$$
-\|p(x)\|_\infty\ge\frac{1}{2^{n-1} }.
-$$
-
-当 $\|p(x)\|_\infty=\dfrac{1}{2^{n-1} }$ 时，可证 $q(z)$ 至少有 $n$ 个零点，从而 $q(x)\equiv0$，即
-
-$$
-p(x)=\frac{1}{2^{n-1} }T_n(x).
-$$
+<div class="exam-body" v-pre>
+<p>(1) 用归纳法. 当 <span class="tex-math">n=0,1</span> 时，结论显然成立.</p>
+<p>设 <span class="tex-math">n\le k</span> 时，<span class="tex-math">T_n(x)=\cos(n\arccos x)</span>. 当 <span class="tex-math">n=k+1</span> 时，令 <span class="tex-math">x=\cos\theta</span>，则 <span class="tex-math tex-display">\begin{aligned}
+T_{k+1}(x)&amp;=2xT_k(x)-T_{k-1}(x)=2\cos\theta\cos(k\theta)-\cos\big((k-1)\theta\big)\\
+&amp;=\cos\big((k+1)\theta\big)=\cos\big((k+1)\arccos x\big)
+\end{aligned}</span></p>
+<p>(2) <span class="tex-math">\langle T_n(x),T_m(x)\rangle=\displaystyle\int_{-1}^{1}\frac{T_n(x)T_m(x)}{\sqrt{1-x^2}}\,\mathrm{d}x</span>. 令 <span class="tex-math">x=\cos\theta</span>，上述积分化为 <span class="tex-math tex-display">\int_{\pi}^{0}\frac{\cos(n\theta)\cos(m\theta)}{\sin\theta}\,\mathrm{d}(\cos\theta)=\int_0^{\pi}\cos(n\theta)\cos(m\theta)\,\mathrm{d}\theta</span> 当 <span class="tex-math">n\ne m</span> 时，上述积分为 0.</p>
+<p>(3) 注意以下事实：<span class="tex-math">T_n(x)</span> 是首项系数为 <span class="tex-math">2^{n-1}</span> 的 <span class="tex-math">n</span> 次多项式，<span class="tex-math">\|T_n(x)\|_\infty=1</span>，且 <span class="tex-math">T_n(x)</span> 在 <span class="tex-math">x_k=\cos\left(\dfrac{k\pi}{n}\right)</span> 处达到极值，即 <span class="tex-math">T_n(x_k)=(-1)^k</span>，<span class="tex-math">k=0,1,\cdots,n</span>.</p>
+<p>现假设 <span class="tex-math">\|p(x)\|_\infty&lt;\dfrac{1}{2^{n-1}}</span>，考虑函数 <span class="tex-math">q(x)=p(x)-\dfrac{1}{2^{n-1}}T_n(x)</span>，则 <span class="tex-math">q(x)</span> 在 <span class="tex-math">x_k</span> 处的符号与 <span class="tex-math">T_n(x)</span> 在 <span class="tex-math">x_k</span> 处的符号相反，即为 <span class="tex-math">(-1)^{k+1}</span>，<span class="tex-math">k=0,1,\cdots,n</span>. 于是 <span class="tex-math">q(x)</span> 至少有 <span class="tex-math">n</span> 个零点. 但 <span class="tex-math">q(x)</span> 次数小于 <span class="tex-math">n</span>，这是不可能的！因此， <span class="tex-math tex-display">\|p(x)\|_\infty\ge\frac{1}{2^{n-1}}.</span> 当 <span class="tex-math">\|p(x)\|_\infty=\dfrac{1}{2^{n-1}}</span> 时，可证 <span class="tex-math">q(z)</span> 至少有 <span class="tex-math">n</span> 个零点，从而 <span class="tex-math">q(x)\equiv0</span>，即 <span class="tex-math tex-display">p(x)=\frac{1}{2^{n-1}}T_n(x).</span></p>
+</div>

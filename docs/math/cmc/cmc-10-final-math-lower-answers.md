@@ -12,188 +12,78 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类低年级组）�
 
 ## 一、填空题（本题满分 20 分，每小题 5 分）
 
-- (1) $\begin{pmatrix}1&0&1\\0&-4&2\\1&2&0\end{pmatrix}$  or $\begin{pmatrix}3/2&1&1\\1&2&0\\1&0&1\end{pmatrix}$.
-
-- (2) $-\pi$.
-
-- (3) $\dfrac{\sqrt{\pi} }{8}$.
-
-- (4) $0$.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\begin{pmatrix}1&amp;0&amp;1\\0&amp;-4&amp;2\\1&amp;2&amp;0\end{pmatrix}</span>  or <span class="tex-math">\begin{pmatrix}3/2&amp;1&amp;1\\1&amp;2&amp;0\\1&amp;0&amp;1\end{pmatrix}</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">-\pi</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\dfrac{\sqrt{\pi}}{8}</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">0</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题 15 分）
 
-(1) **【思路一】**直线 $l_1$ 的参数方程为 $x=0,y=0,z=s$；$l_2$ 的参数方程为
-
-$$
-x=-1+t,\ y=t,\ z=t
-$$
-
-设动直线 $l$ 与 $l_1,l_2$ 分别交于点 $(0,0,s)$ 与 $(-1+t,t,t)$，则的 $l$ 方向为 $(-1+t,t,t-s)$.
-
-由于 $l$ 与平面 $z=0$ 平行，故 $t=s$，从而动直线 $l$ 的方程为：
-
-$$
-x=(t-1)u,\quad y=tu,\quad z=t
-$$
-
-消去 $t$，$u$ 得动直线构成的曲面 $S$ 的方程为 $xz-yz+y=0$.
-
-**【思路二】**过直线 $l_1$ 的平面簇为 $\pi_1:(1-\lambda)x+\lambda y=0$，这里 $\lambda$ 为参数；同理过直线 $l_2$ 的平面簇为
-
-$$
-\pi_2:(1-\mu)(x-y+1)+\mu(y-z)=0,\ \mu\text{ 为参数}
-$$
-
-动直线 $l$ 是平面簇 $\pi_1$ 与 $\pi_2$ 的交线，故直线 $l$ 的方向为
-
-$$
-\begin{aligned}
-n&=(1-\lambda,\lambda,0)\times(1-\mu,2\mu-1,-\mu)\\
-&=(-\lambda\mu,\mu(1-\lambda),-1+2\mu-\lambda\mu)
-\end{aligned}
-$$
-
-由直线 $l$ 与平面 $z=0$ 平行，故 $-1+2\mu-\lambda\mu=0$. 由 $\pi_1$ 与 $\pi_2$ 的方程知
-
-$$
-\lambda=\frac{x}{x-y},\quad \mu=\frac{x-y+1}{x-2y+z+1}
-$$
-
-将上式代入 $-1+2\mu-\lambda\mu=0$，即得动直线 $l$ 生成的曲面的方程为 $xz-yz+y=0$.
-
-(2) 做可逆线性变换 $\begin{cases}x=x'-y'-z'\\ y=-z'\\ z=x'+y'\end{cases}$  曲面 $S$ 的原方程化为 $z'=x'^2-y'^2$. 因此，$S$ 为马鞍面.
+<div class="exam-body" v-pre>
+<p>(1) <strong>【思路一】</strong>直线 <span class="tex-math">l_1</span> 的参数方程为 <span class="tex-math">x=0,y=0,z=s</span>；<span class="tex-math">l_2</span> 的参数方程为 <span class="tex-math tex-display">x=-1+t,\ y=t,\ z=t</span> 设动直线 <span class="tex-math">l</span> 与 <span class="tex-math">l_1,l_2</span> 分别交于点 <span class="tex-math">(0,0,s)</span> 与 <span class="tex-math">(-1+t,t,t)</span>，则的 <span class="tex-math">l</span> 方向为 <span class="tex-math">(-1+t,t,t-s)</span>.</p>
+<p>由于 <span class="tex-math">l</span> 与平面 <span class="tex-math">z=0</span> 平行，故 <span class="tex-math">t=s</span>，从而动直线 <span class="tex-math">l</span> 的方程为： <span class="tex-math tex-display">x=(t-1)u,\quad y=tu,\quad z=t</span> 消去 <span class="tex-math">t</span>，<span class="tex-math">u</span> 得动直线构成的曲面 <span class="tex-math">S</span> 的方程为 <span class="tex-math">xz-yz+y=0</span>.</p>
+<p><strong>【思路二】</strong>过直线 <span class="tex-math">l_1</span> 的平面簇为 <span class="tex-math">\pi_1:(1-\lambda)x+\lambda y=0</span>，这里 <span class="tex-math">\lambda</span> 为参数；同理过直线 <span class="tex-math">l_2</span> 的平面簇为 <span class="tex-math tex-display">\pi_2:(1-\mu)(x-y+1)+\mu(y-z)=0,\ \mu\text{ 为参数}</span> 动直线 <span class="tex-math">l</span> 是平面簇 <span class="tex-math">\pi_1</span> 与 <span class="tex-math">\pi_2</span> 的交线，故直线 <span class="tex-math">l</span> 的方向为 <span class="tex-math tex-display">\begin{align*}
+n&amp;=(1-\lambda,\lambda,0)\times(1-\mu,2\mu-1,-\mu)\\
+&amp;=(-\lambda\mu,\mu(1-\lambda),-1+2\mu-\lambda\mu)
+\end{align*}</span> 由直线 <span class="tex-math">l</span> 与平面 <span class="tex-math">z=0</span> 平行，故 <span class="tex-math">-1+2\mu-\lambda\mu=0</span>. 由 <span class="tex-math">\pi_1</span> 与 <span class="tex-math">\pi_2</span> 的方程知 <span class="tex-math tex-display">\lambda=\frac{x}{x-y},\quad \mu=\frac{x-y+1}{x-2y+z+1}</span> 将上式代入 <span class="tex-math">-1+2\mu-\lambda\mu=0</span>，即得动直线 <span class="tex-math">l</span> 生成的曲面的方程为 <span class="tex-math">xz-yz+y=0</span>.</p>
+<p>(2) 做可逆线性变换 <span class="tex-math">\begin{cases}x=x'-y'-z'\\ y=-z'\\ z=x'+y'\end{cases}</span>曲面 <span class="tex-math">S</span> 的原方程化为 <span class="tex-math">z'=x'^2-y'^2</span>. 因此，<span class="tex-math">S</span> 为马鞍面.</p>
+</div>
 
 ## 三、（满分 15 分）
 
-先证明一个引理.
-
-**引理**  设 $A$ 是 $n$ 阶实方阵且满足 $\tr(A)=0$，则存在可逆实方阵 $P$，使得 $P^{-1}AP$ 的对角元素都是 $0$.
-
-对 $n$ 进行归纳. 当 $n=1$ 时，$A=(0)$，结论显然成立. 下设 $n\geq 2$，考虑两种情形.
-
-**情形一：**$\mathbb{R}^n$ 中的所有非零向量都是 $A$ 的特征向量. 由所有基本向量 $e_i,i=1,2,\ldots,n$ 都是特征向量可知，存在特征值 $\lambda_i,i=1,2,\ldots,n$ 使得 $Ae_i=\lambda_ie_i,i=1,2,\ldots,n$. 因此，$A=\operatorname{diag}\left(\lambda_1,\lambda_2,\ldots,\lambda_n\right)$. 再由所有 $e_i+e_j$ 都是特征向量有，存在 $\mu_{ij}$ 使得
-
-$$
-A\left(e_i+e_j\right)=\lambda_ie_i+\lambda_je_j=\mu_{ij}\left(e_i+e_j\right)
-$$
-
-于是 $\mu_{ij}=\lambda_i=\lambda_j$，因此 $A$ 为纯量方阵. 由 $\tr(A)=0$ 知 $A=0$.
-
-**情形二：**存在 $\mathbb{R}^n$ 中的非零向量 $\alpha$ 不是 $A$ 的特征向量. 则 $\alpha$，$A\alpha$ 线性无关，因而存在可逆实方阵
-
-$$
-Q=(\alpha,A\alpha,*,\cdots,*)\text{ 满足 }AQ=Q\begin{pmatrix}0&*\\ *&B\end{pmatrix},
-$$
-
-或者等价地
-
-$$
-Q^{-1}AQ=\begin{pmatrix}0&*\\ *&B\end{pmatrix},\ \text{其中 $B$ 为 $n-1$ 阶实方阵.}
-$$
-
-由 $\tr(A)=0$，得 $\tr(B)=0$. 由归纳假设，存在可逆实方阵 $R$，使得 $R^{-1}BR$ 的对角元素都是 $0$. 令 $P=Q\operatorname{diag}(1,R)$，则 $P^{-1}AP$ 的对角元素都是 $0$. 引理获证.
-
-现在对于任意 $n$ 阶实方阵 $A$，令 $A_0=\dfrac{\tr(A)}{n}I$，则 $\tr\left(A-A_0\right)=0$. 根据引理，存在可逆实方阵 $P$，使得 $B=P^{-1}\left(A-A_0\right)P$ 的对角元素都是 $0$. 设 $B=L+U$，$L,U$ 分别是严格下、上三角方阵，则 $L,U$ 都是幂零方阵. 于是 $A=A_0+PBP^{-1}=A_0+A_1+A_2$，其中 $A_0$ 是纯量方阵，$A_1=PLP^{-1}$ 和 $A_2=PUP^{-1}$ 都是幂零方阵. 证毕.
+<div class="exam-body" v-pre>
+<p>先证明一个引理.</p>
+<p><strong>引理</strong>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶实方阵且满足 <span class="tex-math">\operatorname{tr}(A)=0</span>，则存在可逆实方阵 <span class="tex-math">P</span>，使得 <span class="tex-math">P^{-1}AP</span> 的对角元素都是 <span class="tex-math">0</span>.</p>
+<p>对 <span class="tex-math">n</span> 进行归纳. 当 <span class="tex-math">n=1</span> 时，<span class="tex-math">A=(0)</span>，结论显然成立. 下设 <span class="tex-math">n\geq 2</span>，考虑两种情形.</p>
+<p><strong>情形一：</strong><span class="tex-math">\mathbb{R}^n</span> 中的所有非零向量都是 <span class="tex-math">A</span> 的特征向量. 由所有基本向量 <span class="tex-math">e_i,i=1,2,\ldots,n</span> 都是特征向量可知，存在特征值 <span class="tex-math">\lambda_i,i=1,2,\ldots,n</span> 使得 <span class="tex-math">Ae_i=\lambda_ie_i,i=1,2,\ldots,n</span>. 因此，<span class="tex-math">A=\operatorname{diag}\left(\lambda_1,\lambda_2,\ldots,\lambda_n\right)</span>. 再由所有 <span class="tex-math">e_i+e_j</span> 都是特征向量有，存在 <span class="tex-math">\mu_{ij}</span> 使得 <span class="tex-math tex-display">A\left(e_i+e_j\right)=\lambda_ie_i+\lambda_je_j=\mu_{ij}\left(e_i+e_j\right)</span> 于是 <span class="tex-math">\mu_{ij}=\lambda_i=\lambda_j</span>，因此 <span class="tex-math">A</span> 为纯量方阵. 由 <span class="tex-math">\operatorname{tr}(A)=0</span> 知 <span class="tex-math">A=0</span>.</p>
+<p><strong>情形二：</strong>存在 <span class="tex-math">\mathbb{R}^n</span> 中的非零向量 <span class="tex-math">\alpha</span> 不是 <span class="tex-math">A</span> 的特征向量. 则 <span class="tex-math">\alpha</span>，<span class="tex-math">A\alpha</span> 线性无关，因而存在可逆实方阵 <span class="tex-math tex-display">Q=(\alpha,A\alpha,*,\cdots,*)\text{ 满足 }AQ=Q\begin{pmatrix}0&amp;*\\ *&amp;B\end{pmatrix},</span> 或者等价地 <span class="tex-math tex-display">Q^{-1}AQ=\begin{pmatrix}0&amp;*\\ *&amp;B\end{pmatrix},\ \text{其中 $B$ 为 $n-1$ 阶实方阵.}</span> 由 <span class="tex-math">\operatorname{tr}(A)=0</span>，得 <span class="tex-math">\operatorname{tr}(B)=0</span>. 由归纳假设，存在可逆实方阵 <span class="tex-math">R</span>，使得 <span class="tex-math">R^{-1}BR</span> 的对角元素都是 <span class="tex-math">0</span>. 令 <span class="tex-math">P=Q\operatorname{diag}(1,R)</span>，则 <span class="tex-math">P^{-1}AP</span> 的对角元素都是 <span class="tex-math">0</span>. 引理获证.</p>
+<p>现在对于任意 <span class="tex-math">n</span> 阶实方阵 <span class="tex-math">A</span>，令 <span class="tex-math">A_0=\dfrac{\operatorname{tr}(A)}{n}I</span>，则 <span class="tex-math">\operatorname{tr}\left(A-A_0\right)=0</span>. 根据引理，存在可逆实方阵 <span class="tex-math">P</span>，使得 <span class="tex-math">B=P^{-1}\left(A-A_0\right)P</span> 的对角元素都是 <span class="tex-math">0</span>. 设 <span class="tex-math">B=L+U</span>，<span class="tex-math">L,U</span> 分别是严格下、上三角方阵，则 <span class="tex-math">L,U</span> 都是幂零方阵. 于是 <span class="tex-math">A=A_0+PBP^{-1}=A_0+A_1+A_2</span>，其中 <span class="tex-math">A_0</span> 是纯量方阵，<span class="tex-math">A_1=PLP^{-1}</span> 和 <span class="tex-math">A_2=PUP^{-1}</span> 都是幂零方阵. 证毕.</p>
+</div>
 
 ## 四、（满分 20 分）
 
-(1) 由 $f^{(n)}(0)=0\ (\forall n\geq 0)$ 以及 Taylor 展式可得，对于任何固定的 $k$，成立 $f(x)=o\left(x^k\right),\ x\to 0^+$. 特别 $\displaystyle\lim_{x\to 0^+}\frac{f(x)}{x^{2C} }=0$.
-
-另一方面，由假设可得 $\forall x\in(0,1]$，
-
-$$
-\left(x^{-2C}f^2(x)\right)'=2x^{-2C-1}\left(xf(x)f'(x)-Cf^2(x)\right)\leq 0,
-$$
-
-从而 $x^{-2C}f^2(x)$ 在 $(0,1]$ 上单调减少. 因此
-
-$$
-x^{-2C}f^2(x)\leq\lim_{t\to 0^+}t^{-2C}f^2(t)=0,\quad \forall x\in(0,1]
-$$
-
-因此，在 $[0,1]$ 上成立 $f(x)\equiv 0$.
-
-(2) 取 $f(x):=\begin{cases}\mathrm{e}^{-x^{1-\alpha} }, & x\in(0,1]\\ 0, & x=0\end{cases}$，则容易验证 $f(x)$ 满足假设条件，但 $f(x)\neq 0$.
+<div class="exam-body" v-pre>
+<p>(1) 由 <span class="tex-math">f^{(n)}(0)=0\ (\forall n\geq 0)</span> 以及 Taylor 展式可得，对于任何固定的 <span class="tex-math">k</span>，成立 <span class="tex-math">f(x)=o\left(x^k\right),\ x\to 0^+</span>. 特别 <span class="tex-math">\displaystyle\lim_{x\to 0^+}\frac{f(x)}{x^{2C}}=0</span>.</p>
+<p>另一方面，由假设可得 <span class="tex-math">\forall x\in(0,1]</span>， <span class="tex-math tex-display">\left(x^{-2C}f^2(x)\right)'=2x^{-2C-1}\left(xf(x)f'(x)-Cf^2(x)\right)\leq 0,</span> 从而 <span class="tex-math">x^{-2C}f^2(x)</span> 在 <span class="tex-math">(0,1]</span> 上单调减少. 因此 <span class="tex-math tex-display">x^{-2C}f^2(x)\leq\lim_{t\to 0^+}t^{-2C}f^2(t)=0,\quad \forall x\in(0,1]</span> 因此，在 <span class="tex-math">[0,1]</span> 上成立 <span class="tex-math">f(x)\equiv 0</span>.</p>
+<p>(2) 取 <span class="tex-math">f(x):=\begin{cases}\mathrm{e}^{-x^{1-\alpha}}, &amp; x\in(0,1]\\ 0, &amp; x=0\end{cases}</span>，则容易验证 <span class="tex-math">f(x)</span> 满足假设条件，但 <span class="tex-math">f(x)\neq 0</span>.</p>
+</div>
 
 ## 五、（满分 15 分）
 
-记 $f(x)=c\left(1-x^2\right)\ (x\in[0,1])$，则 $f(x)\in[0,1]$. 所以在题设条件下 $\left\{x_n\right\}$ 有界. 另一方面，$f(x)=x$ 在 $[0,1]$ 内只有唯一解 $\bar{x}=\dfrac{-1+\sqrt{1+4c^2} }{2c}$.
-
-进一步，由于 $f(x)=x$ 在 $[0,1]$ 上严格单调递减，因此 $f(x)=x$ 在 $[0,1]$ 上只有唯一解 $\bar{x}$，所以题设条件下 $x_n\neq\bar{x}\ (n\geq 1)$.
-
-**【思路一】**设 $L=\varlimsup\limits_{n\to+\infty}x_n$，$\ell=\varliminf\limits_{n\to+\infty}x_n$，则 $L=c\left(1-\ell^2\right)$，$\ell=c\left(1-L^2\right)$. 从而
-
-$$
-L-\ell=c(L-\ell)(L+\ell).
-$$
-
-当 $c\in\left(0,\dfrac{\sqrt{3} }{2}\right]$ 时，若 $\left\{x_n\right\}$ 发散，则 $L\neq\ell$，则 $L+\ell=\dfrac{1}{c}$，从而 $s=L,\ell$ 是满足方程 $cs^2-s+\dfrac{1}{c}-c=0$ 的两个不同的实根，所以 $1-4c\left(\dfrac{1}{c}-c\right)>0$，即 $4c^2>3$，矛盾. 因此 $\left\{x_n\right\}$ 收敛.
-
-当 $c\in\left(\dfrac{\sqrt{3} }{2},1\right)$ 时，若 $\left\{x_n\right\}$ 收敛，则必有 $\lim\limits_{n\to+\infty}x_n=\bar{x}$. 由于 $f'(\bar{x})=-2c\bar{x}=1-\sqrt{1+4c^2}<-1$. 因此存在 $\delta>0$ 使得当 $|x-\bar{x}|<\delta$ 时，成立 $\left|f'(x)\right|>1$，而对上述 $\delta>0$，有 $N\geq 1$，使得当 $n\geq N$ 时，$\left|x_n-\bar{x}\right|<\delta$. 于是由微分中值定理，可得
-
-$$
-\left|x_{n+1}-\bar{x}\right|=\left|f\left(x_n\right)-f(\bar{x})\right|\geq\left|x_n-\bar{x}\right|
-$$
-
-结合 $x_n\neq\bar{x}$ 知 $\left\{x_n\right\}$ 不可能收敛到 $\bar{x}$. 因此，$\left\{x_n\right\}$ 发散.
-
-**【思路二】**考虑 $g(x)=f\left(f(x)\right)$，有
-
-$$
-g'(x)=f'(f(x))f'(x)=4c^3x\left(1-x^2\right)
-$$
-
-当 $c\in\left(0,\dfrac{\sqrt{3} }{2}\right)$ 时，若 $x\in[0,1]$，则 $0\leq g'(x)\leq r_c\equiv\dfrac{8c^3\sqrt{3} }{9}<1$，从而
-
-$$
-\left|x_{n+2}-\bar{x}\right|=\left|g\left(x_n\right)-g(\bar{x})\right|\leq r\left|x_n-\bar{x}\right|
-$$
-
-由此立即得到 $\lim\limits_{n\to+\infty}x_n=\bar{x}$.
-
-当 $c=\dfrac{\sqrt{3} }{2}$ 时，若 $x\in[0,1]$，且 $x\neq\bar{x}$，则 $0\leq g'(x)<1$，从而
-
-$$
-\left|x_{n+2}-\bar{x}\right|=\left|g\left(x_n\right)-g(\bar{x})\right|<\left|x_n-\bar{x}\right|
-$$
-
-由此可得 $\left\{\left|x_{2n}-\bar{x}\right|\right\}$ 和 $\left\{\left|x_{2n+1}-\bar{x}\right|\right\}$ 收敛. 设极限为 $\mathrm{d}$ 和 $t$. 由致密性定理，存在 $\left\{x_{2n}\right\}$ 的子列 $\left\{x_{2n_k}\right\}$ 收敛. 设极限为 $\xi$，此时 $\left\{g\left(x_{2n_k}\right)\right\}$ 收敛于 $g(\xi)$. 从而
-
-$$
-|g(\xi)-\bar{x}|=\lim_{n\to+\infty}\left|x_{2n_k+2}-\bar{x}\right|=\mathrm{d}=\lim_{n\to+\infty}\left|x_{2n_k}-\bar{x}\right|=|\xi-\bar{x}|
-$$
-
-因此 $\xi=\bar{x}$，即 $\mathrm{d}=0$. 同理，$t=0$. 因此 $\lim\limits_{n\to+\infty}x_n=\bar{x}$.
-
-当 $c\in\left(\dfrac{\sqrt{3} }{2},1\right)$ 时，若 $\left\{x_n\right\}$ 收敛，则必有 $\lim\limits_{n\to+\infty}x_n=\bar{x}$. 由于
-
-$$
-f'(\bar{x})=-2c\bar{x}=1-\sqrt{1+4c^2}<-1
-$$
-
-因此存在 $\delta>0$ 使得当 $|x-\bar{x}|<\delta$ 时，成立 $\left|f'(x)\right|>1$，而对上述 $\delta>0$，有 $N\geq 1$，使得当 $n\geq N$ 时，$\left|x_n-\bar{x}\right|<\delta$. 于是由微分中值定理，可得
-
-$$
-\left|x_{n+1}-\bar{x}\right|=\left|f\left(x_n\right)-f(\bar{x})\right|\geq\left|x_n-\bar{x}\right|
-$$
-
-结合 $x_n\neq\bar{x}$ 知 $\left\{x_n\right\}$ 不可能收敛到 $\bar{x}$. 因此，$\left\{x_n\right\}$ 发散.
+<div class="exam-body" v-pre>
+<p>记 <span class="tex-math">f(x)=c\left(1-x^2\right)\ (x\in[0,1])</span>，则 <span class="tex-math">f(x)\in[0,1]</span>. 所以在题设条件下 <span class="tex-math">\left\{x_n\right\}</span> 有界. 另一方面，<span class="tex-math">f(x)=x</span> 在 <span class="tex-math">[0,1]</span> 内只有唯一解 <span class="tex-math">\bar{x}=\dfrac{-1+\sqrt{1+4c^2}}{2c}</span>.</p>
+<p>进一步，由于 <span class="tex-math">f(x)=x</span> 在 <span class="tex-math">[0,1]</span> 上严格单调递减，因此 <span class="tex-math">f(x)=x</span> 在 <span class="tex-math">[0,1]</span> 上只有唯一解 <span class="tex-math">\bar{x}</span>，所以题设条件下 <span class="tex-math">x_n\neq\bar{x}\ (n\geq 1)</span>.</p>
+<p><strong>【思路一】</strong>设 <span class="tex-math">L=\varlimsup\limits_{n\to+\infty}x_n</span>，<span class="tex-math">\ell=\varliminf\limits_{n\to+\infty}x_n</span>，则 <span class="tex-math">L=c\left(1-\ell^2\right)</span>，<span class="tex-math">\ell=c\left(1-L^2\right)</span>. 从而 <span class="tex-math tex-display">L-\ell=c(L-\ell)(L+\ell).</span> 当 <span class="tex-math">c\in\left(0,\dfrac{\sqrt{3}}{2}\right]</span> 时，若 <span class="tex-math">\left\{x_n\right\}</span> 发散，则 <span class="tex-math">L\neq\ell</span>，则 <span class="tex-math">L+\ell=\dfrac{1}{c}</span>，从而 <span class="tex-math">s=L,\ell</span> 是满足方程 <span class="tex-math">cs^2-s+\dfrac{1}{c}-c=0</span> 的两个不同的实根，所以 <span class="tex-math">1-4c\left(\dfrac{1}{c}-c\right)&gt;0</span>，即 <span class="tex-math">4c^2&gt;3</span>，矛盾. 因此 <span class="tex-math">\left\{x_n\right\}</span> 收敛.</p>
+<p>当 <span class="tex-math">c\in\left(\dfrac{\sqrt{3}}{2},1\right)</span> 时，若 <span class="tex-math">\left\{x_n\right\}</span> 收敛，则必有 <span class="tex-math">\lim\limits_{n\to+\infty}x_n=\bar{x}</span>. 由于 <span class="tex-math">f'(\bar{x})=-2c\bar{x}=1-\sqrt{1+4c^2}&lt;-1</span>. 因此存在 <span class="tex-math">\delta&gt;0</span> 使得当 <span class="tex-math">|x-\bar{x}|&lt;\delta</span> 时，成立 <span class="tex-math">\left|f'(x)\right|&gt;1</span>，而对上述 <span class="tex-math">\delta&gt;0</span>，有 <span class="tex-math">N\geq 1</span>，使得当 <span class="tex-math">n\geq N</span> 时，<span class="tex-math">\left|x_n-\bar{x}\right|&lt;\delta</span>. 于是由微分中值定理，可得 <span class="tex-math tex-display">\left|x_{n+1}-\bar{x}\right|=\left|f\left(x_n\right)-f(\bar{x})\right|\geq\left|x_n-\bar{x}\right|</span> 结合 <span class="tex-math">x_n\neq\bar{x}</span> 知 <span class="tex-math">\left\{x_n\right\}</span> 不可能收敛到 <span class="tex-math">\bar{x}</span>. 因此，<span class="tex-math">\left\{x_n\right\}</span> 发散.</p>
+<p><strong>【思路二】</strong>考虑 <span class="tex-math">g(x)=f\left(f(x)\right)</span>，有 <span class="tex-math tex-display">g'(x)=f'(f(x))f'(x)=4c^3x\left(1-x^2\right)</span> 当 <span class="tex-math">c\in\left(0,\dfrac{\sqrt{3}}{2}\right)</span> 时，若 <span class="tex-math">x\in[0,1]</span>，则 <span class="tex-math">0\leq g'(x)\leq r_c\equiv\dfrac{8c^3\sqrt{3}}{9}&lt;1</span>，从而 <span class="tex-math tex-display">\left|x_{n+2}-\bar{x}\right|=\left|g\left(x_n\right)-g(\bar{x})\right|\leq r\left|x_n-\bar{x}\right|</span> 由此立即得到 <span class="tex-math">\lim\limits_{n\to+\infty}x_n=\bar{x}</span>.</p>
+<p>当 <span class="tex-math">c=\dfrac{\sqrt{3}}{2}</span> 时，若 <span class="tex-math">x\in[0,1]</span>，且 <span class="tex-math">x\neq\bar{x}</span>，则 <span class="tex-math">0\leq g'(x)&lt;1</span>，从而 <span class="tex-math tex-display">\left|x_{n+2}-\bar{x}\right|=\left|g\left(x_n\right)-g(\bar{x})\right|&lt;\left|x_n-\bar{x}\right|</span> 由此可得 <span class="tex-math">\left\{\left|x_{2n}-\bar{x}\right|\right\}</span> 和 <span class="tex-math">\left\{\left|x_{2n+1}-\bar{x}\right|\right\}</span> 收敛. 设极限为 <span class="tex-math">\mathrm{d}</span> 和 <span class="tex-math">t</span>. 由致密性定理，存在 <span class="tex-math">\left\{x_{2n}\right\}</span> 的子列 <span class="tex-math">\left\{x_{2n_k}\right\}</span> 收敛. 设极限为 <span class="tex-math">\xi</span>，此时 <span class="tex-math">\left\{g\left(x_{2n_k}\right)\right\}</span> 收敛于 <span class="tex-math">g(\xi)</span>. 从而 <span class="tex-math tex-display">|g(\xi)-\bar{x}|=\lim_{n\to+\infty}\left|x_{2n_k+2}-\bar{x}\right|=\mathrm{d}=\lim_{n\to+\infty}\left|x_{2n_k}-\bar{x}\right|=|\xi-\bar{x}|</span> 因此 <span class="tex-math">\xi=\bar{x}</span>，即 <span class="tex-math">\mathrm{d}=0</span>. 同理，<span class="tex-math">t=0</span>. 因此 <span class="tex-math">\lim\limits_{n\to+\infty}x_n=\bar{x}</span>.</p>
+<p>当 <span class="tex-math">c\in\left(\dfrac{\sqrt{3}}{2},1\right)</span> 时，若 <span class="tex-math">\left\{x_n\right\}</span> 收敛，则必有 <span class="tex-math">\lim\limits_{n\to+\infty}x_n=\bar{x}</span>. 由于 <span class="tex-math tex-display">f'(\bar{x})=-2c\bar{x}=1-\sqrt{1+4c^2}&lt;-1</span> 因此存在 <span class="tex-math">\delta&gt;0</span> 使得当 <span class="tex-math">|x-\bar{x}|&lt;\delta</span> 时，成立 <span class="tex-math">\left|f'(x)\right|&gt;1</span>，而对上述 <span class="tex-math">\delta&gt;0</span>，有 <span class="tex-math">N\geq 1</span>，使得当 <span class="tex-math">n\geq N</span> 时，<span class="tex-math">\left|x_n-\bar{x}\right|&lt;\delta</span>. 于是由微分中值定理，可得 <span class="tex-math tex-display">\left|x_{n+1}-\bar{x}\right|=\left|f\left(x_n\right)-f(\bar{x})\right|\geq\left|x_n-\bar{x}\right|</span> 结合 <span class="tex-math">x_n\neq\bar{x}</span> 知 <span class="tex-math">\left\{x_n\right\}</span> 不可能收敛到 <span class="tex-math">\bar{x}</span>. 因此，<span class="tex-math">\left\{x_n\right\}</span> 发散.</p>
+</div>
 
 ## 六、（满分 15 分）
 
-至多两个 $2\pi$ 周期解. 例如 $a(x)\equiv b(x)\equiv 1,c(x)=0$，方程只有两个 $2\pi$ 周期解 $y_1\equiv 0,y_2\equiv -1$.
-
-现设 $y_1(x),y_2(x)$ 是两个 $2\pi$ 周期解，则由存在唯一性定理 $y_1(x)\neq y_2(x),\forall x\in R$.
-
-令 $y=\left(y_1(x)-y_2(x)\right)z+y_2(x)$，则 $\dfrac{\,\mathrm{d} z}{\,\mathrm{d} x}=a(x)\left(y_1(x)-y_2(x)\right)z(z-1)$.
-
-若方程除了两个 $2\pi$ 周期解 $z\equiv 0,z\equiv 1$ 外还有一个 $2\pi$ 周期解 $z=z_1(x)$，则
-
-$$
-\begin{aligned}
-F(x)&=\int_0^x a(x)\left(y_1(x)-y_2(x)\right)x\\
-&=\int_0^x\frac{\,\mathrm{d} z_1(x)}{z_1(x)\left(z_1(x)-1\right)}=\ln\left|\frac{z_1(x)-1}{z_1(x)}\right|\Bigg|_0^z
-\end{aligned}
-$$
-
-是 $x$ 的 $2\pi$ 周期函数. 由方程通解表达式得 $z(x)=\dfrac{1}{1-C\mathrm{e}^{F(x)} }$ 得到方程有无穷多个解是 $2\pi$ 周期的，矛盾.
+<div class="exam-body" v-pre>
+<p>至多两个 <span class="tex-math">2\pi</span> 周期解. 例如 <span class="tex-math">a(x)\equiv b(x)\equiv 1,c(x)=0</span>，方程只有两个 <span class="tex-math">2\pi</span> 周期解 <span class="tex-math">y_1\equiv 0,y_2\equiv -1</span>.</p>
+<p>现设 <span class="tex-math">y_1(x),y_2(x)</span> 是两个 <span class="tex-math">2\pi</span> 周期解，则由存在唯一性定理 <span class="tex-math">y_1(x)\neq y_2(x),\forall x\in R</span>.</p>
+<p>令 <span class="tex-math">y=\left(y_1(x)-y_2(x)\right)z+y_2(x)</span>，则 <span class="tex-math">\dfrac{\,\mathrm{d}z}{\,\mathrm{d}x}=a(x)\left(y_1(x)-y_2(x)\right)z(z-1)</span>.</p>
+<p>若方程除了两个 <span class="tex-math">2\pi</span> 周期解 <span class="tex-math">z\equiv 0,z\equiv 1</span> 外还有一个 <span class="tex-math">2\pi</span> 周期解 <span class="tex-math">z=z_1(x)</span>，则 <span class="tex-math tex-display">\begin{align*}
+F(x)&amp;=\int_0^x a(x)\left(y_1(x)-y_2(x)\right)x\\
+&amp;=\int_0^x\frac{\,\mathrm{d}z_1(x)}{z_1(x)\left(z_1(x)-1\right)}=\ln\left|\frac{z_1(x)-1}{z_1(x)}\right|\Bigg|_0^z
+\end{align*}</span> 是 <span class="tex-math">x</span> 的 <span class="tex-math">2\pi</span> 周期函数. 由方程通解表达式得 <span class="tex-math">z(x)=\dfrac{1}{1-C\mathrm{e}^{F(x)}}</span> 得到方程有无穷多个解是 <span class="tex-math">2\pi</span> 周期的，矛盾.</p>
+</div>

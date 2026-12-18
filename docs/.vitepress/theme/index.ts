@@ -23,6 +23,16 @@ const macros = {
   '\\supp': '\\operatorname{supp}',
   '\\Span': '\\operatorname{span}',
   '\\Tr': '\\operatorname{Tr}',
+  // packages KaTeX lacks
+  '\\mathds': '\\mathbb{#1}',
+  '\\dddot': '\\overset{\\boldsymbol{\\cdots}}{#1}',
+  '\\cnum': '\\text{\\textcircled{#1}}',
+  '\\xLongrightarrow': '\\xRightarrow',
+  '\\xLongleftarrow': '\\xLeftarrow',
+  '\\xLongleftrightarrow': '\\xLeftrightarrow',
+  '\\dbar': '\\text{đ}',
+  '\\RP': '\\mathbb{RP}',
+  '\\CP': '\\mathbb{CP}',
 }
 
 function renderMath() {

@@ -10,84 +10,71 @@ title: "2017 年秋季学期数学分析 B3 期末试卷（A 卷）参考解答"
 
 </div>
 
-注意：
-
-- **$\star$** $\mathbb Z_{>0}$，$\mathbb Z$，$\mathbb R$与$\mathbb R^d$分别指全体正整数的集合，全体整数的集合，全体实数的集合与$d$维欧氏空间。
-- **$\star$** 除第一题之外，所有问题之解答须有完整过程。
-
-1. 每问4分，给分为0，4分，共两档。
-
-   1a. $6\pi$；  1b. $M_1\ni(x_1,x_2)\mapsto(x_1,0)\in M_2$；  1c. $6$；
-   1d. $\displaystyle\frac1{x_0}\sum_{n=0}^{\infty}(-1)^n\left(\frac{x-x_0}{x_0}\right)^n$；  1e. $0$。
-
-2. 每问6分，给分为0--6分，共7档。
-
-   (1)$\Longrightarrow$(2) 由(1)以及闭集的余集为开集，我们知道任意$N$的开子集$U$在$f$下的原像$f^{-1}(U)$为$M$中的开子集。（2分）设$p_n\to p$ in $M$，利用反证法证明$f(p_n)\to f(p)$。若不然，通过取子列的方法，我们可以不妨设存在$\epsilon_0>0$：$d\bigl(f(p_n),f(p)\bigr)\ge\epsilon_0$ for all $n$。（2分）记$B$为$N$中以$f(p)$为中心，以$\epsilon_0$为半径的开球。由于$f^{-1}(B)$为$M$的包含$p$的开集以及$p_n\to p$，当$n$充分大时，$p_n\in f^{-1}(B)$，从而$f(p_n)\in B$。矛盾！（2分）
-
-   (2)$\Longrightarrow$(1) 任取$N$的闭子集$A$，任取$f^{-1}(A)$中的收敛点列$p_n$，设$p_n\to p\in M$。由条件(2)，$f(p_n)$在$N$中收敛。（2分）对收敛于$p$的新混合点列$p_1,p,p_2,p,\cdots$运用条件(2)，（2分）得$f(p_n)\to f(p)$。由于$f(p_n)$属于闭集$A$，所以$f(p)\in A$，从而$p\in f^{-1}(A)$。得证$f^{-1}(A)$为闭集。（2分）
-
-3. 给分为0--8分，共9档。
-
-   由于$y$是$E$的下界的极限，$y$亦为$E$的下界。（4分）任给$E$的下界$z$，由于$x_n\ge z$，取极限得$y\ge z$。从而得到$y$是$E$的最大下界。（4分）
-
-4. 给分为0--10分共11档。这个题中的“紧致”条件是多余的，命题对于一般的区间都成立。
-
-   任取$\epsilon>0$，对于任意$x\in I$，存在$I$中的包含$x$的开集$U_x$，任给$y\in U_x$，任给$k$，都有$|f_k(x)-f_k(y)|<\frac\epsilon3$。由于$\{f_n\}$逐点有界，利用对角线证法，可以不妨设$\{f_n\}$在$I$的一个可数稠密子集$\{a_1,a_2,\cdots\}$上逐点收敛。
-
-   任取$x\in I$，由稠密性不妨设$a_1$属于$U_x$。由于$\{f_n(a_1)\}$收敛，那么存在$N$，当$k,\ell\ge N$时，$|f_k(a_1)-f_\ell(a_1)|<\frac\epsilon3$。此时，再由第一段中的不等式和三角不等式，成立
-
-   $$
-   |f_k(x)-f_\ell(x)|\le|f_k(x)-f_k(a_1)|+|f_k(a_1)-f_\ell(a_1)|+|f_\ell(a_1)-f_\ell(x)|<3\cdot\frac\epsilon3.
-   $$
-
-   即证$\{f_n\}$逐点收敛。
-
-5. 5A为9分，给分为0--9分共10档。5B为3分，给分为0--3分共4档。
-
-   **5A** 分两步证明命题。
-
-   *Step 1.* 若$f$在$x_0$连续，那么必定成立$\lim_{N\to\infty}\sigma_Nf(x_0)=f(x_0)$。（6分）这是一道作业题，过程略。
-
-   *Step 2.* $f$一定有连续点。（3分）事实上，只需证明$f|_{[-\pi,\pi]}$在区间内部$(-\pi,\pi)$一定有连续点。由于$f$在该区间上黎曼可积，由第六章的定理知：任给$\epsilon>0$，存在开区间列$I_n$，使得$f$在$[-\pi,\pi]$上的不连续点集合可以包含于并集$\bigcup_nI_n$，并且$\sum_n|I_n|<\epsilon$。若$f$在$(\pi,\pi)$（原文如此，应为$(-\pi,\pi)$）上任意点都不连续，那么任给$1>\epsilon>0$，存在开区间列$I_n$，$[-\pi,\pi]\subset\bigcup_nI_n$，并且$\sum_n|I_n|<\epsilon$。由于$[-\pi,\pi]$紧致，所以它包含于有限个长度之和小于1的开区间，矛盾！
-
-   **5B** $f$在$(-\pi,\pi)$上的连续点集合不可数。若不然，任给$\epsilon>0$，可数集合会包含于一列长度和小于$\epsilon$的开区间之并，再由Step 2的推理即得证。（3分）
-
-   **补充（Step 1 的过程，原参考答案从略）**：$K_N(y)=(N+1)^{-1}\bigl|\sum_{k=0}^Ne^{iky}\bigr|^2\ge0$，展开后积分知$\int_{-\pi}^{\pi}K_N=2\pi$。给定$\varepsilon>0$，取$0<\delta<\pi$使$|y|<\delta$时$|f(x_0-y)-f(x_0)|<\varepsilon$。函数有界，设$M=\sup|f|$。将卷积分割为近段与远段，近段差的贡献至多$\varepsilon$；远段因$K_N\le[(N+1)\sin^2(\delta/2)]^{-1}$，贡献至多$2M/[(N+1)\sin^2(\delta/2)]\to0$。
-
-6. 分为0--8分共9档。定义映射$f:\mathrm{Mat}_n\to\mathrm{Mat}_n$为$f(X)=X^{2018}-X^{2017}+X$。将$\mathrm{Mat}_n$与$\mathbb R^{n\times n}$等同起来，那么$f(X)$的每个分量都为$X$的分量们的多项式函数，从而$f\in C^1$。（2分）由于
-
-   $$
-   f(I_n+B)-f(I_n)=(I_n+B)^{2018}-(I_n+B)^{2017}+(I_n+B)-I_n=2B+r(B),\qquad\lim_{|B|\to0}\frac{|r(B)|}{|B|}=0,
-   $$
-
-   所以$df_{I_n}(B)=2B$，从而$df_{I_n}$可逆。（4分）利用逆映射定理得证。（2分）
-
-7. 每问10分，分为0--10分共11档。
-
-   **7A** $f^\sharp$的良定性是一道习题。（4分）
-
-   **补充（良定性，原参考答案从略）**：$f$乘余弦在有界球上连续；在$|x|\ge1$时其绝对值不超过$C|x|^{-d-1}$，极坐标积分的尾部由$C|S^{d-1}|\int_1^\infty r^{-2}\,\mathrm{d} r<\infty$控制。故对每个$\xi$积分绝对收敛，$f^\sharp$定义良好。
-
-   下证它一致连续。任给$\epsilon>0$，取$N$充分大使得$\int_{|x|>N}|f(x)|\,\mathrm{d} x<\frac\epsilon2$（原文如此；为使下式第一项不超过$\frac\epsilon2$，此处应取$\frac\epsilon4$）。（2分）任意取定$\xi,\eta,x\in\mathbb R^d$，定义区间$[0,1]$上的函数$\phi(t):=\cos\bigl((t\eta+(1-t)\xi)\cdot x\bigr)$。由微分中值定理，链式法则以及Cauchy-Schwarz不等式，存在$s\in(0,1)$使得
-
-   $$
-   |\cos\xi\cdot x-\cos\eta\cdot x|=|\phi(0)-\phi(1)|=|\phi'(s)|=\bigl|\sin\bigl((s\eta+(1-s)\xi)\cdot x\bigr)\bigr|\cdot|(\xi-\eta)\cdot x|\le|\xi-\eta|\cdot|x|.
-   $$
-
-   （2分）于是，当$|\xi-\eta|\ll1$时，我们有
-
-   $$
-   \begin{aligned}
-   |f^\sharp(\xi)-f^\sharp(\eta)|&\le\int_{|x|>N}2|f(x)|\,\mathrm{d} x+\int_{|x|\le N}|\cos(\xi\cdot x)-\cos(\eta\cdot x)|\cdot|f(x)|\,\mathrm{d} x\\
-   &\le\frac\epsilon2+\int_{|x|\le N}\frac{C|\xi-\eta||x|}{1+|x|^{n+1} }\,\mathrm{d} x\\
-   &\le\frac\epsilon2+C2^dN^d|\xi-\eta|<\epsilon.\qquad\text{(2 points)}
-   \end{aligned}
-   $$
-
-   **7B** 设$R:\mathbb R^d\to\mathbb R^d$为正交变换。对于一个适当衰减函数$f:\mathbb R^d\to\mathbb R$，记$Rf(x):=f(Rx)$。那么利用$x\cdot\xi=(Rx)\cdot(R\xi)$，$\det R=\pm1$以及积分换元公式，得到$(Rf)^\sharp(\xi)=(Rf^\sharp)(\xi)$。（6分）当$f$还是径向函数时，对于任意的正交变换$R$，成立$Rf=f$，由前面的关系式得$f^\sharp=Rf^\sharp$。（2分）任给两个长度相同的向量$\xi,\eta\in\mathbb R^d$，由线性代数，存在正交变换$R$将$\xi$映到$\eta$，因此$f^\sharp$亦为径向函数。（2分）
-
-8. 取平面$V\subset\mathbb R^3$的单位法向量$\xi$。我们断言：$\mathbb R^3$上$C^1$函数$f(x)=x\cdot\xi$在紧致$C^1$曲面$M$上一定不取常值。用反证法。假设$M$含于某个平面$H=\{x\in\mathbb R^3:x\cdot\xi=\mathrm{const}\}$，那么$M\subset H$。因为$M$是二维曲面，任给$p\in M$，存在$H$中包含$p$的$U$，使得$U\cap M$为一个$H$的开集，通过适当缩小开集$U$使得$p\in U\subset M$。于是$M$为$H$的开集。另一方面，由于$M$为$\mathbb R^3$的闭子集，从而$M=M\cap H$为$H$的闭集。由于$H$连通，$M=H$。这与$M$紧致矛盾。（4分）
-
-   由于$f$在紧致曲面$M$不取常值，从而$f$在$M$上不同的两点$p,q$分别取到最大值与最小值。（2分）
-
-   于是通过Lagrange乘数法论证，$\xi$同时是曲面$M$上$p,q$处$M$的法向量。（4分）
+<div class="exam-body" v-pre>
+<p>注意：</p>
+<dl class="exam-list">
+<dt><span><span class="tex-math">\star</span></span></dt>
+<dd>
+<p><span class="tex-math">\mathbb Z_{&gt;0}</span>，<span class="tex-math">\mathbb Z</span>，<span class="tex-math">\mathbb R</span>与<span class="tex-math">\mathbb R^d</span>分别指全体正整数的集合，全体整数的集合，全体实数的集合与<span class="tex-math">d</span>维欧氏空间。</p>
+</dd>
+<dt><span><span class="tex-math">\star</span></span></dt>
+<dd>
+<p>除第一题之外，所有问题之解答须有完整过程。</p>
+</dd>
+</dl>
+<dl class="exam-list">
+<dt><span>问题一</span></dt>
+<dd>
+<p>每问4分，给分为0，4分，共两档。</p>
+<p>1a. <span class="tex-math">6\pi</span>；1b. <span class="tex-math">M_1\ni(x_1,x_2)\mapsto(x_1,0)\in M_2</span>；1c. <span class="tex-math">6</span>； 1d. <span class="tex-math">\displaystyle\frac1{x_0}\sum_{n=0}^{\infty}(-1)^n\left(\frac{x-x_0}{x_0}\right)^n</span>；1e. <span class="tex-math">0</span>。</p>
+</dd>
+<dt><span>问题二</span></dt>
+<dd>
+<p>每问6分，给分为0–6分，共7档。</p>
+<p>(1)<span class="tex-math">\Longrightarrow</span>(2) 由(1)以及闭集的余集为开集，我们知道任意<span class="tex-math">N</span>的开子集<span class="tex-math">U</span>在<span class="tex-math">f</span>下的原像<span class="tex-math">f^{-1}(U)</span>为<span class="tex-math">M</span>中的开子集。（2分）设<span class="tex-math">p_n\to p</span> in <span class="tex-math">M</span>，利用反证法证明<span class="tex-math">f(p_n)\to f(p)</span>。若不然，通过取子列的方法，我们可以不妨设存在<span class="tex-math">\epsilon_0&gt;0</span>：<span class="tex-math">d\bigl(f(p_n),f(p)\bigr)\ge\epsilon_0</span> for all <span class="tex-math">n</span>。（2分）记<span class="tex-math">B</span>为<span class="tex-math">N</span>中以<span class="tex-math">f(p)</span>为中心，以<span class="tex-math">\epsilon_0</span>为半径的开球。由于<span class="tex-math">f^{-1}(B)</span>为<span class="tex-math">M</span>的包含<span class="tex-math">p</span>的开集以及<span class="tex-math">p_n\to p</span>，当<span class="tex-math">n</span>充分大时，<span class="tex-math">p_n\in f^{-1}(B)</span>，从而<span class="tex-math">f(p_n)\in B</span>。矛盾！（2分）</p>
+<p>(2)<span class="tex-math">\Longrightarrow</span>(1) 任取<span class="tex-math">N</span>的闭子集<span class="tex-math">A</span>，任取<span class="tex-math">f^{-1}(A)</span>中的收敛点列<span class="tex-math">p_n</span>，设<span class="tex-math">p_n\to p\in M</span>。由条件(2)，<span class="tex-math">f(p_n)</span>在<span class="tex-math">N</span>中收敛。（2分）对收敛于<span class="tex-math">p</span>的新混合点列<span class="tex-math">p_1,p,p_2,p,\cdots</span>运用条件(2)，（2分）得<span class="tex-math">f(p_n)\to f(p)</span>。由于<span class="tex-math">f(p_n)</span>属于闭集<span class="tex-math">A</span>，所以<span class="tex-math">f(p)\in A</span>，从而<span class="tex-math">p\in f^{-1}(A)</span>。得证<span class="tex-math">f^{-1}(A)</span>为闭集。（2分）</p>
+</dd>
+<dt><span>问题三</span></dt>
+<dd>
+<p>给分为0–8分，共9档。</p>
+<p>由于<span class="tex-math">y</span>是<span class="tex-math">E</span>的下界的极限，<span class="tex-math">y</span>亦为<span class="tex-math">E</span>的下界。（4分）任给<span class="tex-math">E</span>的下界<span class="tex-math">z</span>，由于<span class="tex-math">x_n\ge z</span>，取极限得<span class="tex-math">y\ge z</span>。从而得到<span class="tex-math">y</span>是<span class="tex-math">E</span>的最大下界。（4分）</p>
+</dd>
+<dt><span>问题四</span></dt>
+<dd>
+<p>给分为0–10分共11档。这个题中的“紧致”条件是多余的，命题对于一般的区间都成立。</p>
+<p>任取<span class="tex-math">\epsilon&gt;0</span>，对于任意<span class="tex-math">x\in I</span>，存在<span class="tex-math">I</span>中的包含<span class="tex-math">x</span>的开集<span class="tex-math">U_x</span>，任给<span class="tex-math">y\in U_x</span>，任给<span class="tex-math">k</span>，都有<span class="tex-math">|f_k(x)-f_k(y)|&lt;\frac\epsilon3</span>。由于<span class="tex-math">\{f_n\}</span>逐点有界，利用对角线证法，可以不妨设<span class="tex-math">\{f_n\}</span>在<span class="tex-math">I</span>的一个可数稠密子集<span class="tex-math">\{a_1,a_2,\cdots\}</span>上逐点收敛。</p>
+<p>任取<span class="tex-math">x\in I</span>，由稠密性不妨设<span class="tex-math">a_1</span>属于<span class="tex-math">U_x</span>。由于<span class="tex-math">\{f_n(a_1)\}</span>收敛，那么存在<span class="tex-math">N</span>，当<span class="tex-math">k,\ell\ge N</span>时，<span class="tex-math">|f_k(a_1)-f_\ell(a_1)|&lt;\frac\epsilon3</span>。此时，再由第一段中的不等式和三角不等式，成立 <span class="tex-math tex-display">|f_k(x)-f_\ell(x)|\le|f_k(x)-f_k(a_1)|+|f_k(a_1)-f_\ell(a_1)|+|f_\ell(a_1)-f_\ell(x)|&lt;3\cdot\frac\epsilon3.</span> 即证<span class="tex-math">\{f_n\}</span>逐点收敛。</p>
+</dd>
+<dt><span>问题五</span></dt>
+<dd>
+<p>5A为9分，给分为0–9分共10档。5B为3分，给分为0–3分共4档。</p>
+<p><strong>5A</strong> 分两步证明命题。</p>
+<p><em>Step 1.</em> 若<span class="tex-math">f</span>在<span class="tex-math">x_0</span>连续，那么必定成立<span class="tex-math">\lim_{N\to\infty}\sigma_Nf(x_0)=f(x_0)</span>。（6分）这是一道作业题，过程略。</p>
+<p><em>Step 2.</em> <span class="tex-math">f</span>一定有连续点。（3分）事实上，只需证明<span class="tex-math">f|_{[-\pi,\pi]}</span>在区间内部<span class="tex-math">(-\pi,\pi)</span>一定有连续点。由于<span class="tex-math">f</span>在该区间上黎曼可积，由第六章的定理知：任给<span class="tex-math">\epsilon&gt;0</span>，存在开区间列<span class="tex-math">I_n</span>，使得<span class="tex-math">f</span>在<span class="tex-math">[-\pi,\pi]</span>上的不连续点集合可以包含于并集<span class="tex-math">\bigcup_nI_n</span>，并且<span class="tex-math">\sum_n|I_n|&lt;\epsilon</span>。若<span class="tex-math">f</span>在<span class="tex-math">(\pi,\pi)</span>（原文如此，应为<span class="tex-math">(-\pi,\pi)</span>）上任意点都不连续，那么任给<span class="tex-math">1&gt;\epsilon&gt;0</span>，存在开区间列<span class="tex-math">I_n</span>，<span class="tex-math">[-\pi,\pi]\subset\bigcup_nI_n</span>，并且<span class="tex-math">\sum_n|I_n|&lt;\epsilon</span>。由于<span class="tex-math">[-\pi,\pi]</span>紧致，所以它包含于有限个长度之和小于1的开区间，矛盾！</p>
+<p><strong>5B</strong> <span class="tex-math">f</span>在<span class="tex-math">(-\pi,\pi)</span>上的连续点集合不可数。若不然，任给<span class="tex-math">\epsilon&gt;0</span>，可数集合会包含于一列长度和小于<span class="tex-math">\epsilon</span>的开区间之并，再由Step 2的推理即得证。（3分）</p>
+<p><strong>补充（Step 1 的过程，原参考答案从略）</strong>：<span class="tex-math">K_N(y)=(N+1)^{-1}\bigl|\sum_{k=0}^Ne^{iky}\bigr|^2\ge0</span>，展开后积分知<span class="tex-math">\int_{-\pi}^{\pi}K_N=2\pi</span>。给定<span class="tex-math">\varepsilon&gt;0</span>，取<span class="tex-math">0&lt;\delta&lt;\pi</span>使<span class="tex-math">|y|&lt;\delta</span>时<span class="tex-math">|f(x_0-y)-f(x_0)|&lt;\varepsilon</span>。函数有界，设<span class="tex-math">M=\sup|f|</span>。将卷积分割为近段与远段，近段差的贡献至多<span class="tex-math">\varepsilon</span>；远段因<span class="tex-math">K_N\le[(N+1)\sin^2(\delta/2)]^{-1}</span>，贡献至多<span class="tex-math">2M/[(N+1)\sin^2(\delta/2)]\to0</span>。</p>
+</dd>
+<dt><span>问题六</span></dt>
+<dd>
+<p>分为0–8分共9档。定义映射<span class="tex-math">f:\mathrm{Mat}_n\to\mathrm{Mat}_n</span>为<span class="tex-math">f(X)=X^{2018}-X^{2017}+X</span>。将<span class="tex-math">\mathrm{Mat}_n</span>与<span class="tex-math">\mathbb R^{n\times n}</span>等同起来，那么<span class="tex-math">f(X)</span>的每个分量都为<span class="tex-math">X</span>的分量们的多项式函数，从而<span class="tex-math">f\in C^1</span>。（2分）由于 <span class="tex-math tex-display">f(I_n+B)-f(I_n)=(I_n+B)^{2018}-(I_n+B)^{2017}+(I_n+B)-I_n=2B+r(B),\qquad\lim_{|B|\to0}\frac{|r(B)|}{|B|}=0,</span> 所以<span class="tex-math">df_{I_n}(B)=2B</span>，从而<span class="tex-math">df_{I_n}</span>可逆。（4分）利用逆映射定理得证。（2分）</p>
+</dd>
+<dt><span>问题七</span></dt>
+<dd>
+<p>每问10分，分为0–10分共11档。</p>
+<p><strong>7A</strong> <span class="tex-math">f^\sharp</span>的良定性是一道习题。（4分）</p>
+<p><strong>补充（良定性，原参考答案从略）</strong>：<span class="tex-math">f</span>乘余弦在有界球上连续；在<span class="tex-math">|x|\ge1</span>时其绝对值不超过<span class="tex-math">C|x|^{-d-1}</span>，极坐标积分的尾部由<span class="tex-math">C|S^{d-1}|\int_1^\infty r^{-2}\,\mathrm{d}r&lt;\infty</span>控制。故对每个<span class="tex-math">\xi</span>积分绝对收敛，<span class="tex-math">f^\sharp</span>定义良好。</p>
+<p>下证它一致连续。任给<span class="tex-math">\epsilon&gt;0</span>，取<span class="tex-math">N</span>充分大使得<span class="tex-math">\int_{|x|&gt;N}|f(x)|\,\mathrm{d}x&lt;\frac\epsilon2</span>（原文如此；为使下式第一项不超过<span class="tex-math">\frac\epsilon2</span>，此处应取<span class="tex-math">\frac\epsilon4</span>）。（2分）任意取定<span class="tex-math">\xi,\eta,x\in\mathbb R^d</span>，定义区间<span class="tex-math">[0,1]</span>上的函数<span class="tex-math">\phi(t):=\cos\bigl((t\eta+(1-t)\xi)\cdot x\bigr)</span>。由微分中值定理，链式法则以及Cauchy-Schwarz不等式，存在<span class="tex-math">s\in(0,1)</span>使得 <span class="tex-math tex-display">|\cos\xi\cdot x-\cos\eta\cdot x|=|\phi(0)-\phi(1)|=|\phi'(s)|=\bigl|\sin\bigl((s\eta+(1-s)\xi)\cdot x\bigr)\bigr|\cdot|(\xi-\eta)\cdot x|\le|\xi-\eta|\cdot|x|.</span> （2分）于是，当<span class="tex-math">|\xi-\eta|\ll1</span>时，我们有 <span class="tex-math tex-display">\begin{align*}
+|f^\sharp(\xi)-f^\sharp(\eta)|&amp;\le\int_{|x|&gt;N}2|f(x)|\,\mathrm{d}x+\int_{|x|\le N}|\cos(\xi\cdot x)-\cos(\eta\cdot x)|\cdot|f(x)|\,\mathrm{d}x\\
+&amp;\le\frac\epsilon2+\int_{|x|\le N}\frac{C|\xi-\eta||x|}{1+|x|^{n+1}}\,\mathrm{d}x\\
+&amp;\le\frac\epsilon2+C2^dN^d|\xi-\eta|&lt;\epsilon.\qquad\text{(2 points)}
+\end{align*}</span></p>
+<p><strong>7B</strong> 设<span class="tex-math">R:\mathbb R^d\to\mathbb R^d</span>为正交变换。对于一个适当衰减函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span>，记<span class="tex-math">Rf(x):=f(Rx)</span>。那么利用<span class="tex-math">x\cdot\xi=(Rx)\cdot(R\xi)</span>，<span class="tex-math">\det R=\pm1</span>以及积分换元公式，得到<span class="tex-math">(Rf)^\sharp(\xi)=(Rf^\sharp)(\xi)</span>。（6分）当<span class="tex-math">f</span>还是径向函数时，对于任意的正交变换<span class="tex-math">R</span>，成立<span class="tex-math">Rf=f</span>，由前面的关系式得<span class="tex-math">f^\sharp=Rf^\sharp</span>。（2分）任给两个长度相同的向量<span class="tex-math">\xi,\eta\in\mathbb R^d</span>，由线性代数，存在正交变换<span class="tex-math">R</span>将<span class="tex-math">\xi</span>映到<span class="tex-math">\eta</span>，因此<span class="tex-math">f^\sharp</span>亦为径向函数。（2分）</p>
+</dd>
+<dt><span>问题八</span></dt>
+<dd>
+<p>取平面<span class="tex-math">V\subset\mathbb R^3</span>的单位法向量<span class="tex-math">\xi</span>。我们断言：<span class="tex-math">\mathbb R^3</span>上<span class="tex-math">C^1</span>函数<span class="tex-math">f(x)=x\cdot\xi</span>在紧致<span class="tex-math">C^1</span>曲面<span class="tex-math">M</span>上一定不取常值。用反证法。假设<span class="tex-math">M</span>含于某个平面<span class="tex-math">H=\{x\in\mathbb R^3:x\cdot\xi=\mathrm{const}\}</span>，那么<span class="tex-math">M\subset H</span>。因为<span class="tex-math">M</span>是二维曲面，任给<span class="tex-math">p\in M</span>，存在<span class="tex-math">H</span>中包含<span class="tex-math">p</span>的<span class="tex-math">U</span>，使得<span class="tex-math">U\cap M</span>为一个<span class="tex-math">H</span>的开集，通过适当缩小开集<span class="tex-math">U</span>使得<span class="tex-math">p\in U\subset M</span>。于是<span class="tex-math">M</span>为<span class="tex-math">H</span>的开集。另一方面，由于<span class="tex-math">M</span>为<span class="tex-math">\mathbb R^3</span>的闭子集，从而<span class="tex-math">M=M\cap H</span>为<span class="tex-math">H</span>的闭集。由于<span class="tex-math">H</span>连通，<span class="tex-math">M=H</span>。这与<span class="tex-math">M</span>紧致矛盾。（4分）</p>
+<p>由于<span class="tex-math">f</span>在紧致曲面<span class="tex-math">M</span>不取常值，从而<span class="tex-math">f</span>在<span class="tex-math">M</span>上不同的两点<span class="tex-math">p,q</span>分别取到最大值与最小值。（2分）</p>
+<p>于是通过Lagrange乘数法论证，<span class="tex-math">\xi</span>同时是曲面<span class="tex-math">M</span>上<span class="tex-math">p,q</span>处<span class="tex-math">M</span>的法向量。（4分）</p>
+</dd>
+</dl>
+</div>

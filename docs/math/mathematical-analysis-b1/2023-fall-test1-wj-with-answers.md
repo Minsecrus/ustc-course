@@ -10,74 +10,39 @@ title: "2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健
 
 </div>
 
-1. （20 分）数列 $\{x_n\}$ 满足 $x_1=1$，$x_{n+1}=\sqrt{2x_n}$，求证：$\{x_n\}$ 收敛，并计算 $\lim\limits_{n\to\infty}x_n$。
-
-   **【解答】** **收敛性：**初值 $x_1=1\in(0,2)$；若 $0<x_n<2$，则 $0<x_{n+1}=\sqrt{2x_n}<2$。故归纳得到全部项有定义且在 $(0,2)$ 内。又
-   $x_n^2<2x_n=x_{n+1}^2$，由正性知 $x_n<x_{n+1}$。因此数列递增且上有界，由单调有界定理收敛。
-
-   **求极限：**设极限为 $L$。由 $1\le x_n<2$ 得 $1\le L\le2$。递推式取极限得
-   $L=\sqrt{2L}$，所以 $L(L-2)=0$。由 $L\ge1$，得 $\boxed{L=2}$。
-
-2. （20 分）计算极限：$\displaystyle\lim_{x\to0}\frac{1}{\sin^3x}\left(\left(\frac{2+\cos x}{3}\right)^x-1\right)$。
-
-   **【解答】** 令 $u=(\cos x-1)/3$，则 $u\sim-x^2/6$，且 $1+u>0$。于是
-
-   $$
-   x\ln(1+u)\sim xu\sim-\frac{x^3}{6}\to0,
-   $$
-
-   从而
-
-   $$
-   (1+u)^x-1=\mathrm{e}^{x\ln(1+u)}-1\sim-\frac{x^3}{6}.
-   $$
-
-   又 $\sin^3x\sim x^3$，故所求双侧极限为 $\boxed{-1/6}$。
-
-3. （20 分）设 $f(x)=\dfrac{1+\tan x}{\sin x}-\dfrac{1}{\tan x}$，计算 $\lim\limits_{x\to0}f(x)$。
-
-   **【解答】** 对充分接近零的非零 $x$，原式化为
-
-   $$
-   \sec x+\frac{1-\cos x}{\sin x}=\sec x+\tan(x/2).
-   $$
-
-   两侧趋近均给出 $1$，即 $\lim\limits_{x\to0}f(x)=1$。
-
-4. （20 分）设 $f(x)$ 在为一个（原文如此）$[a,b]$ $(a>0)$ 上单调递增且恒取正值的连续函数，证明：$\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)$。
-
-   **【解答】** 令 $G(x)=2x^2f(x)$、$C=a^2f(b)+b^2f(a)$。由 $f(b)\ge f(a)>0$ 和 $b>a>0$，
-
-   $$
-   C-G(a)=a^2(f(b)-f(a))+(b^2-a^2)f(a)>0,
-   $$
-
-   $$
-   G(b)-C=(b^2-a^2)f(b)+b^2(f(b)-f(a))>0.
-   $$
-
-   $G$ 连续，故由介值定理存在 $\xi\in(a,b)$，使
-   $\boxed{2\xi^2f(\xi)=a^2f(b)+b^2f(a)}$。
-
-5. （20 分）设 $f(x)$ 在 $x=1$ 处可导，且 $\displaystyle\lim_{x\to0}\frac{f(\mathrm{e}^{x^2})-3f(1+\sin^2x)}{x^2}=2$。求 $f'(1)$。
-
-   **【解答】** 设 $A=f(1)$、$B=f'(1)$。可导性给出 $f(1+h)=A+Bh+o(h)$。由于
-   $\mathrm{e}^{x^2}-1=x^2+o(x^2)$、$\sin^2x=x^2+o(x^2)$，
-
-   $$
-   \frac{f(\mathrm{e}^{x^2})-3f(1+\sin^2x)}{x^2}
-   =-\frac{2A}{x^2}-2B+o(1).
-   $$
-
-   极限有限迫使 $A=0$；随后极限等于 $-2B=2$，故 $\boxed{f'(1)=-1}$。
-
-6. （20 分）设 $a,b$ 满足 $\mathrm{e}<a<b<\mathrm{e}^2$。求证：$\ln^2b-\ln^2a>\dfrac{4}{\mathrm{e}^2}(b-a)$。
-
-   **【解答】** 对 $g(x)=\ln^2x$ 用中值定理，存在 $c\in(a,b)$，使
-
-   $$
-   \ln^2b-\ln^2a=\frac{2\ln c}{c}(b-a).
-   $$
-
-   函数 $h(x)=\ln x/x$ 在 $x>\mathrm{e}$ 时有 $h'(x)=(1-\ln x)/x^2<0$。由 $\mathrm{e}<c<\mathrm{e}^2$，
-   $2h(c)>2h(\mathrm{e}^2)=4/\mathrm{e}^2$。因 $b-a>0$，得所求严格不等式。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>（20 分）数列 <span class="tex-math">\{x_n\}</span> 满足 <span class="tex-math">x_1=1</span>，<span class="tex-math">x_{n+1}=\sqrt{2x_n}</span>，求证：<span class="tex-math">\{x_n\}</span> 收敛，并计算 <span class="tex-math">\lim\limits_{n\to\infty}x_n</span>。</p>
+<p><strong>【解答】</strong> <strong>收敛性：</strong>初值 <span class="tex-math">x_1=1\in(0,2)</span>；若 <span class="tex-math">0&lt;x_n&lt;2</span>，则 <span class="tex-math">0&lt;x_{n+1}=\sqrt{2x_n}&lt;2</span>。故归纳得到全部项有定义且在 <span class="tex-math">(0,2)</span> 内。又 <span class="tex-math">x_n^2&lt;2x_n=x_{n+1}^2</span>，由正性知 <span class="tex-math">x_n&lt;x_{n+1}</span>。因此数列递增且上有界，由单调有界定理收敛。</p>
+<p><strong>求极限：</strong>设极限为 <span class="tex-math">L</span>。由 <span class="tex-math">1\le x_n&lt;2</span> 得 <span class="tex-math">1\le L\le2</span>。递推式取极限得 <span class="tex-math">L=\sqrt{2L}</span>，所以 <span class="tex-math">L(L-2)=0</span>。由 <span class="tex-math">L\ge1</span>，得 <span class="tex-math">\boxed{L=2}</span>。</p>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>（20 分）计算极限：<span class="tex-math">\displaystyle\lim_{x\to0}\frac{1}{\sin^3x}\left(\left(\frac{2+\cos x}{3}\right)^x-1\right)</span>。</p>
+<p><strong>【解答】</strong> 令 <span class="tex-math">u=(\cos x-1)/3</span>，则 <span class="tex-math">u\sim-x^2/6</span>，且 <span class="tex-math">1+u&gt;0</span>。于是 <span class="tex-math tex-display">x\ln(1+u)\sim xu\sim-\frac{x^3}{6}\to0,</span> 从而 <span class="tex-math tex-display">(1+u)^x-1=\mathrm{e}^{x\ln(1+u)}-1\sim-\frac{x^3}{6}.</span> 又 <span class="tex-math">\sin^3x\sim x^3</span>，故所求双侧极限为 <span class="tex-math">\boxed{-1/6}</span>。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>（20 分）设 <span class="tex-math">f(x)=\dfrac{1+\tan x}{\sin x}-\dfrac{1}{\tan x}</span>，计算 <span class="tex-math">\lim\limits_{x\to0}f(x)</span>。</p>
+<p><strong>【解答】</strong> 对充分接近零的非零 <span class="tex-math">x</span>，原式化为 <span class="tex-math tex-display">\sec x+\frac{1-\cos x}{\sin x}=\sec x+\tan(x/2).</span> 两侧趋近均给出 <span class="tex-math">1</span>，即 <span class="tex-math">\lim\limits_{x\to0}f(x)=1</span>。</p>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>（20 分）设 <span class="tex-math">f(x)</span> 在为一个（原文如此）<span class="tex-math">[a,b]</span> <span class="tex-math">(a&gt;0)</span> 上单调递增且恒取正值的连续函数，证明：<span class="tex-math">\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)</span>。</p>
+<p><strong>【解答】</strong> 令 <span class="tex-math">G(x)=2x^2f(x)</span>、<span class="tex-math">C=a^2f(b)+b^2f(a)</span>。由 <span class="tex-math">f(b)\ge f(a)&gt;0</span> 和 <span class="tex-math">b&gt;a&gt;0</span>， <span class="tex-math tex-display">C-G(a)=a^2(f(b)-f(a))+(b^2-a^2)f(a)&gt;0,</span> <span class="tex-math tex-display">G(b)-C=(b^2-a^2)f(b)+b^2(f(b)-f(a))&gt;0.</span> <span class="tex-math">G</span> 连续，故由介值定理存在 <span class="tex-math">\xi\in(a,b)</span>，使 <span class="tex-math">\boxed{2\xi^2f(\xi)=a^2f(b)+b^2f(a)}</span>。</p>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>（20 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">x=1</span> 处可导，且 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{f(\mathrm{e}^{x^2})-3f(1+\sin^2x)}{x^2}=2</span>。求 <span class="tex-math">f'(1)</span>。</p>
+<p><strong>【解答】</strong> 设 <span class="tex-math">A=f(1)</span>、<span class="tex-math">B=f'(1)</span>。可导性给出 <span class="tex-math">f(1+h)=A+Bh+o(h)</span>。由于 <span class="tex-math">\mathrm{e}^{x^2}-1=x^2+o(x^2)</span>、<span class="tex-math">\sin^2x=x^2+o(x^2)</span>， <span class="tex-math tex-display">\frac{f(\mathrm{e}^{x^2})-3f(1+\sin^2x)}{x^2}
+=-\frac{2A}{x^2}-2B+o(1).</span> 极限有限迫使 <span class="tex-math">A=0</span>；随后极限等于 <span class="tex-math">-2B=2</span>，故 <span class="tex-math">\boxed{f'(1)=-1}</span>。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>（20 分）设 <span class="tex-math">a,b</span> 满足 <span class="tex-math">\mathrm{e}&lt;a&lt;b&lt;\mathrm{e}^2</span>。求证：<span class="tex-math">\ln^2b-\ln^2a&gt;\dfrac{4}{\mathrm{e}^2}(b-a)</span>。</p>
+<p><strong>【解答】</strong> 对 <span class="tex-math">g(x)=\ln^2x</span> 用中值定理，存在 <span class="tex-math">c\in(a,b)</span>，使 <span class="tex-math tex-display">\ln^2b-\ln^2a=\frac{2\ln c}{c}(b-a).</span> 函数 <span class="tex-math">h(x)=\ln x/x</span> 在 <span class="tex-math">x&gt;\mathrm{e}</span> 时有 <span class="tex-math">h'(x)=(1-\ln x)/x^2&lt;0</span>。由 <span class="tex-math">\mathrm{e}&lt;c&lt;\mathrm{e}^2</span>， <span class="tex-math">2h(c)&gt;2h(\mathrm{e}^2)=4/\mathrm{e}^2</span>。因 <span class="tex-math">b-a&gt;0</span>，得所求严格不等式。</p>
+</dd>
+</dl>
+</div>

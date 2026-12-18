@@ -10,29 +10,67 @@ title: "2020 年春季学期复几何期末试卷"
 
 </div>
 
-1. (15 分) 设 $\eta$ 是 $\mathbf{C}^n$ 上的全纯函数，$f$ 是 $\mathbf{C}^n$ 上的多重次调和函数，证明：
-
-   - (1) $e^{|\eta|^2}$ 必是 $\mathbf{C}^n$ 上的多重次调和函数；
-   - (2) $f$ 必是 $\mathbf{C}^n$ 上的次调和函数。
-
-2. (10 分) 设 $M$，$N$ 是两个复流形，$f : M \to N$ 是全纯映照。证明：如果 $\theta$ 是 $N$ 上的 $(1,1)$-形式，则拉回形式 $f^*\theta$ 必也是 $M$ 上的 $(1,1)$-形式。
-
-3. (10 分) 令 $M$ 是一复流形，证明：其上必自然诱导一近复结构 $J$，并且其 Nijenhuis-张量消失。（$N^J(X,Y) = [X,Y] + J[JX,Y] + J[X,JY] - [JX,JY]$，for all $X, Y \in \Gamma(TM)$.）
-
-4. (30 分) 设 $(M, J, g)$ 是一紧致无边 Kähler 流形，记 $\omega$ 是其 Kähler 形式，$\nabla$ 是其黎曼联络。证明：
-
-   - (1) 设 $(z^1, \cdots, z^n)$ 是局部复坐标，则 $\nabla_{\frac{\partial}{\partial z^i} } \frac{\partial}{\partial \bar{z}^j} = 0$；
-   - (2) 设 $X \in \Gamma(T^{1,0}M)$ 是一全纯向量场，假设 $g$ 的 Ricci 曲率处处非正，则 $X$ 必是平行向量场；
-   - (3) 假设 $c_1(M) = 0$，如果 $g$ 的数量曲率为常数，则其 Ricci 曲率必恒为零.
-
-5. (35 分) 设 $(M, \omega)$ 是一紧致无边 Kähler 流形，$E$ 是其上复向量丛。
-
-   - (1) 设 $D$ 是 $E$ 上的一个联络，证明 $D$ 是平坦的（i.e. $F_D = D^2 = 0$）当且仅当对任何点 $p \in M$ 必存在一领域 $U$ ($x \in U$) 和其上 $E$ 的局部基 $\{e_i\}_{i=1}^r$ 满足 $De_i = 0$，$i = 1, \cdots, r$。
-   - (2) 设 $(E, \bar{\partial}_E)$ 是一全纯丛（i.e. $\bar{\partial}_E^2 = 0$），$H$ 是 $E$ 上一 Hermitian 度量。证明必 $E$ 上存在唯一的联络 $D_H$，使得其和度量 $H$ 相容并且 $D_H^{0,1} = \bar{\partial}_E$.
-   - (3) 设 $(E, \bar{\partial}_E)$ 是一 $\omega$-稳定的全纯丛，令 $H_1$ 和 $H_2$ 是 $E$ 上两 Hermitian 度量并满足：
-
-     $$
-     \sqrt{-1}\Lambda_\omega F_{H_i} = f_i \mathit{Id}_E, \quad i = 1, \quad 2,
-     $$
-
-     这里 $F_{H_i}$ 是对应于度量 $H_i$ 陈联络的曲率，$f_i$ 是实值函数。证明：必存在 $M$ 上的实值函数 $\varphi$ 使得 $H_2 = e^{\varphi} H_1$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>(15 分) 设 <span class="tex-math">\eta</span> 是 <span class="tex-math">\mathbf{C}^n</span> 上的全纯函数，<span class="tex-math">f</span> 是 <span class="tex-math">\mathbf{C}^n</span> 上的多重次调和函数，证明：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">e^{|\eta|^2}</span> 必是 <span class="tex-math">\mathbf{C}^n</span> 上的多重次调和函数；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">f</span> 必是 <span class="tex-math">\mathbf{C}^n</span> 上的次调和函数。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>(10 分) 设 <span class="tex-math">M</span>，<span class="tex-math">N</span> 是两个复流形，<span class="tex-math">f : M \to N</span> 是全纯映照。证明：如果 <span class="tex-math">\theta</span> 是 <span class="tex-math">N</span> 上的 <span class="tex-math">(1,1)</span>-形式，则拉回形式 <span class="tex-math">f^*\theta</span> 必也是 <span class="tex-math">M</span> 上的 <span class="tex-math">(1,1)</span>-形式。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>(10 分) 令 <span class="tex-math">M</span> 是一复流形，证明：其上必自然诱导一近复结构 <span class="tex-math">J</span>，并且其 Nijenhuis-张量消失。（<span class="tex-math">N^J(X,Y) = [X,Y] + J[JX,Y] + J[X,JY] - [JX,JY]</span>，for all <span class="tex-math">X, Y \in \Gamma(TM)</span>.）</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>(30 分) 设 <span class="tex-math">(M, J, g)</span> 是一紧致无边 Kähler 流形，记 <span class="tex-math">\omega</span> 是其 Kähler 形式，<span class="tex-math">\nabla</span> 是其黎曼联络。证明：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>设 <span class="tex-math">(z^1, \cdots, z^n)</span> 是局部复坐标，则 <span class="tex-math">\nabla_{\frac{\partial}{\partial z^i}} \frac{\partial}{\partial \bar{z}^j} = 0</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">X \in \Gamma(T^{1,0}M)</span> 是一全纯向量场，假设 <span class="tex-math">g</span> 的 Ricci 曲率处处非正，则 <span class="tex-math">X</span> 必是平行向量场；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>假设 <span class="tex-math">c_1(M) = 0</span>，如果 <span class="tex-math">g</span> 的数量曲率为常数，则其 Ricci 曲率必恒为零.</p>
+</dd>
+</dl>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>(35 分) 设 <span class="tex-math">(M, \omega)</span> 是一紧致无边 Kähler 流形，<span class="tex-math">E</span> 是其上复向量丛。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>设 <span class="tex-math">D</span> 是 <span class="tex-math">E</span> 上的一个联络，证明 <span class="tex-math">D</span> 是平坦的（i.e. <span class="tex-math">F_D = D^2 = 0</span>）当且仅当对任何点 <span class="tex-math">p \in M</span> 必存在一领域 <span class="tex-math">U</span> (<span class="tex-math">x \in U</span>) 和其上 <span class="tex-math">E</span> 的局部基 <span class="tex-math">\{e_i\}_{i=1}^r</span> 满足 <span class="tex-math">De_i = 0</span>，<span class="tex-math">i = 1, \cdots, r</span>。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">(E, \bar{\partial}_E)</span> 是一全纯丛（i.e. <span class="tex-math">\bar{\partial}_E^2 = 0</span>），<span class="tex-math">H</span> 是 <span class="tex-math">E</span> 上一 Hermitian 度量。证明必 <span class="tex-math">E</span> 上存在唯一的联络 <span class="tex-math">D_H</span>，使得其和度量 <span class="tex-math">H</span> 相容并且 <span class="tex-math">D_H^{0,1} = \bar{\partial}_E</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>设 <span class="tex-math">(E, \bar{\partial}_E)</span> 是一 <span class="tex-math">\omega</span>-稳定的全纯丛，令 <span class="tex-math">H_1</span> 和 <span class="tex-math">H_2</span> 是 <span class="tex-math">E</span> 上两 Hermitian 度量并满足： <span class="tex-math tex-display">\begin{equation}
+\sqrt{-1}\Lambda_\omega F_{H_i} = f_i \mathit{Id}_E, \quad i = 1, \quad 2,
+\end{equation}</span> 这里 <span class="tex-math">F_{H_i}</span> 是对应于度量 <span class="tex-math">H_i</span> 陈联络的曲率，<span class="tex-math">f_i</span> 是实值函数。证明：必存在 <span class="tex-math">M</span> 上的实值函数 <span class="tex-math">\varphi</span> 使得 <span class="tex-math">H_2 = e^{\varphi} H_1</span></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

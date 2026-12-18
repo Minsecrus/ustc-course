@@ -10,36 +10,63 @@ title: "2011 年秋季学期数学分析 B1 第二次测试试卷"
 
 </div>
 
-1. （50 分）计算题。
-
-   - (1) 求函数 $f(x)=x\mathrm{e}^{-x^2}$ 在 $\mathbb{R}$ 上的最大值，最小值和凸凹区间。
-
-   - (2) 计算极限 $\displaystyle\lim_{x\to+\infty}\left(1+\frac1x\right)^{x^2}\mathrm{e}^{-x}$。
-
-   - (3) 计算极限 $\displaystyle\lim_{x\to0}\frac{2\cos x-\sqrt{1+6x}-\mathrm{e}^{-3x} }{\ln(1-x^2)}$。
-
-   - (4) 计算 $\sqrt[4]2$，精确到 $10^{-3}$（注意：要求给出计算过程，不允许使用计算器）。
-
-   - (5) 水果公司在对其最新电子产品 iDayDream 售前市场调研发现，如以 3000 元的价格出售 iDayDream，会有一百万顾客有购买意向，此时每台 iDayDream 会有 1000 元的利润；而每当价格提升或降低 100 元，潜在顾客会在原来基础上降低或增加 $5\,\%$。试求对水果公司而言 iDayDream 的最佳定价以及此时的利润。（在计算中，你可以使用：当 $x$ 靠近 0 时，$\ln(1+x)\approx x$）
-
-2. （10 分）设多项式 $\displaystyle f(x)=\prod_{i=1}^k(x-x_i)^{n_i}$，其中 $k\ge2$，$n_1,\cdots,n_k$ 为正整数，且 $\displaystyle\sum_{i=1}^k n_i=n$，$x_1<x_2<\cdots<x_k$。证明：对于 $1\le i\le k-1$，存在 $x_i<\xi_i<x_{i+1}$，使得
-
-   $$
-   f'(x)=n\prod_{i=1}^k(x-x_i)^{n_i-1}\prod_{i=1}^{k-1}(x-\xi_i).
-   $$
-
-3. （10 分）设 $p,q$ 为正实数且 $\dfrac1p+\dfrac1q=1$。求证：对于 $x_1,x_2>0$，$\displaystyle x_1x_2\le\frac{x_1^p}p+\frac{x_2^q}q$。
-
-4. （10 分）设函数 $f(x)$ 在区间 $[-A,A]$（$A$ 为正常数）上满足 $f''=-f$。证明：
-
-   $$
-   f(x)=f(0)\cos x+f'(0)\sin x.
-   $$
-
-5. （20 分）设 $f(x)$ 在 $[a,b]$ 上一阶可导，在 $(a,b)$ 内二阶可导，且 $f(a)=f(b)=0$，$f'(a)f'(b)>0$。证明：
-
-   - (1) 存在 $\xi\in(a,b)$，$f(\xi)=0$；
-
-   - (2) 存在 $a<\xi_1<\xi_2<b$，$f'(\xi_1)=f(\xi_1)$，$f'(\xi_2)=f(\xi_2)$；
-
-   - (3) 存在 $\eta\in(a,b)$，$f''(\eta)=f(\eta)$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（50 分）计算题。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求函数 <span class="tex-math">f(x)=x\mathrm{e}^{-x^2}</span> 在 <span class="tex-math">\mathbb{R}</span> 上的最大值，最小值和凸凹区间。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>计算极限 <span class="tex-math">\displaystyle\lim_{x\to+\infty}\left(1+\frac1x\right)^{x^2}\mathrm{e}^{-x}</span>。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>计算极限 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{2\cos x-\sqrt{1+6x}-\mathrm{e}^{-3x}}{\ln(1-x^2)}</span>。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>计算 <span class="tex-math">\sqrt[4]2</span>，精确到 <span class="tex-math">10^{-3}</span>（注意：要求给出计算过程，不允许使用计算器）。</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>水果公司在对其最新电子产品 iDayDream 售前市场调研发现，如以 3000 元的价格出售 iDayDream，会有一百万顾客有购买意向，此时每台 iDayDream 会有 1000 元的利润；而每当价格提升或降低 100 元，潜在顾客会在原来基础上降低或增加 <span class="tex-math">5\,\%</span>。试求对水果公司而言 iDayDream 的最佳定价以及此时的利润。（在计算中，你可以使用：当 <span class="tex-math">x</span> 靠近 0 时，<span class="tex-math">\ln(1+x)\approx x</span>）</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（10 分）设多项式 <span class="tex-math">\displaystyle f(x)=\prod_{i=1}^k(x-x_i)^{n_i}</span>，其中 <span class="tex-math">k\ge2</span>，<span class="tex-math">n_1,\cdots,n_k</span> 为正整数，且 <span class="tex-math">\displaystyle\sum_{i=1}^k n_i=n</span>，<span class="tex-math">x_1&lt;x_2&lt;\cdots&lt;x_k</span>。证明：对于 <span class="tex-math">1\le i\le k-1</span>，存在 <span class="tex-math">x_i&lt;\xi_i&lt;x_{i+1}</span>，使得 <span class="tex-math tex-display">f'(x)=n\prod_{i=1}^k(x-x_i)^{n_i-1}\prod_{i=1}^{k-1}(x-\xi_i).</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">p,q</span> 为正实数且 <span class="tex-math">\dfrac1p+\dfrac1q=1</span>。求证：对于 <span class="tex-math">x_1,x_2&gt;0</span>，<span class="tex-math">\displaystyle x_1x_2\le\frac{x_1^p}p+\frac{x_2^q}q</span>。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（10 分）设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">[-A,A]</span>（<span class="tex-math">A</span> 为正常数）上满足 <span class="tex-math">f''=-f</span>。证明： <span class="tex-math tex-display">f(x)=f(0)\cos x+f'(0)\sin x.</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（20 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上一阶可导，在 <span class="tex-math">(a,b)</span> 内二阶可导，且 <span class="tex-math">f(a)=f(b)=0</span>，<span class="tex-math">f'(a)f'(b)&gt;0</span>。证明：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>存在 <span class="tex-math">\xi\in(a,b)</span>，<span class="tex-math">f(\xi)=0</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>存在 <span class="tex-math">a&lt;\xi_1&lt;\xi_2&lt;b</span>，<span class="tex-math">f'(\xi_1)=f(\xi_1)</span>，<span class="tex-math">f'(\xi_2)=f(\xi_2)</span>；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>存在 <span class="tex-math">\eta\in(a,b)</span>，<span class="tex-math">f''(\eta)=f(\eta)</span>。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

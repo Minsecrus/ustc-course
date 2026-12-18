@@ -10,26 +10,31 @@ title: "2014 年春季学期数学分析 B2 第三次测试试卷"
 
 </div>
 
-1. （15分）求向量场 $\boldsymbol v=(y,z,x)$ 沿曲线 $\boldsymbol r(t)=(a\cos t,a\sin t,bt)$（$t\in[0,2\pi]$）的第二型曲线积分，$t$ 是曲线的正向参数，$a,b$ 为正常数。
-
-2. （15分）计算积分 $\displaystyle\iint_\Sigma |y|\sqrt z\,\mathrm{d} S$，其中 $\Sigma$ 为曲面 $z=x^2+y^2$（$z\le1$）。
-
-3. （20分）已知向量场 $\boldsymbol v=(x^2-2yz,y^2-2xz,3z^2-2xy-1)$，判断：$\boldsymbol v$ 是否是一个保守场？若是，求出 $\boldsymbol v$ 的一个势函数。
-
-4. （20分）计算曲线积分 $\displaystyle\int_L\frac{x\,\mathrm{d} y-y\,\mathrm{d} x}{x^2+y^2}$，其中 $L$ 是沿曲线 $x^2=2(y+2)$ 从点 $A(-2\sqrt2,2)$ 到点 $B(2\sqrt2,2)$ 的一段。
-
-5. （20分）设矢量 $\boldsymbol r=x\boldsymbol i+y\boldsymbol j+z\boldsymbol k$，并记 $r=|\boldsymbol r|$。证明：
-
-   $$
-   \iiint_\Omega r^2\,\mathrm{d} V=\frac15\iint_S r^2\boldsymbol r\cdot\boldsymbol n\,\mathrm{d} S,
-   $$
-
-   其中 $\Omega$ 是由闭曲面 $S$ 所包围的不含原点的空间区域，$\boldsymbol n$ 是曲面 $S$ 的单位外法向。
-
-6. （10分）设 $\Omega\subset\mathbb{R}^3$ 是有界闭区域，其边界 $\partial\Omega$ 为光滑闭曲面，$\boldsymbol n$ 是 $\partial\Omega$ 的单位外法向。设光滑函数 $u$ 是 $\Omega$ 上的调和函数，且满足边界条件
-
-   $$
-   \left.\left[\alpha u+\frac{\partial u}{\partial\boldsymbol n}\right]\right|_{\partial\Omega}=0,
-   $$
-
-   其中 $\alpha>0$ 为常数。证明：$u$ 在 $\Omega$ 上恒为零。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（15分）求向量场 <span class="tex-math">\boldsymbol v=(y,z,x)</span> 沿曲线 <span class="tex-math">\boldsymbol r(t)=(a\cos t,a\sin t,bt)</span>（<span class="tex-math">t\in[0,2\pi]</span>）的第二型曲线积分，<span class="tex-math">t</span> 是曲线的正向参数，<span class="tex-math">a,b</span> 为正常数。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（15分）计算积分 <span class="tex-math">\displaystyle\iint_\Sigma |y|\sqrt z\,\mathrm{d}S</span>，其中 <span class="tex-math">\Sigma</span> 为曲面 <span class="tex-math">z=x^2+y^2</span>（<span class="tex-math">z\le1</span>）。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（20分）已知向量场 <span class="tex-math">\boldsymbol v=(x^2-2yz,y^2-2xz,3z^2-2xy-1)</span>，判断：<span class="tex-math">\boldsymbol v</span> 是否是一个保守场？若是，求出 <span class="tex-math">\boldsymbol v</span> 的一个势函数。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（20分）计算曲线积分 <span class="tex-math">\displaystyle\int_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{x^2+y^2}</span>，其中 <span class="tex-math">L</span> 是沿曲线 <span class="tex-math">x^2=2(y+2)</span> 从点 <span class="tex-math">A(-2\sqrt2,2)</span> 到点 <span class="tex-math">B(2\sqrt2,2)</span> 的一段。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（20分）设矢量 <span class="tex-math">\boldsymbol r=x\boldsymbol i+y\boldsymbol j+z\boldsymbol k</span>，并记 <span class="tex-math">r=|\boldsymbol r|</span>。证明： <span class="tex-math tex-display">\iiint_\Omega r^2\,\mathrm{d}V=\frac15\iint_S r^2\boldsymbol r\cdot\boldsymbol n\,\mathrm{d}S,</span> 其中 <span class="tex-math">\Omega</span> 是由闭曲面 <span class="tex-math">S</span> 所包围的不含原点的空间区域，<span class="tex-math">\boldsymbol n</span> 是曲面 <span class="tex-math">S</span> 的单位外法向。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（10分）设 <span class="tex-math">\Omega\subset\mathbb{R}^3</span> 是有界闭区域，其边界 <span class="tex-math">\partial\Omega</span> 为光滑闭曲面，<span class="tex-math">\boldsymbol n</span> 是 <span class="tex-math">\partial\Omega</span> 的单位外法向。设光滑函数 <span class="tex-math">u</span> 是 <span class="tex-math">\Omega</span> 上的调和函数，且满足边界条件 <span class="tex-math tex-display">\left.\left[\alpha u+\frac{\partial u}{\partial\boldsymbol n}\right]\right|_{\partial\Omega}=0,</span> 其中 <span class="tex-math">\alpha&gt;0</span> 为常数。证明：<span class="tex-math">u</span> 在 <span class="tex-math">\Omega</span> 上恒为零。</p>
+</dd>
+</dl>
+</div>

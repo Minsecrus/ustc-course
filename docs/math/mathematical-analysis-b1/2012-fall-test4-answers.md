@@ -10,135 +10,85 @@ title: "2012 年秋季学期数学分析 B1 第四次测试试卷参考解答"
 
 </div>
 
-1.
-
-   - (1) $\dfrac{dy}{dx}=\dfrac{x+y}{y-2}-1=\dfrac{x+2}{y-2}$，故 $(y-2)\,\mathrm{d} y=(x+2)\,\mathrm{d} x$，通解为
-
-     $$
-     \frac12y^2-2y=\frac12x^2+2x+C.
-     $$
-
-   - (2) 由 $\begin{cases}x+y+2=0,\\x-y+4=0\end{cases}$ 得 $x_0=-3$，$y_0=1$。置 $u=x+3$，$v=y-1$，原式化为 $\dfrac{dv}{du}=\dfrac{u+v}{u-v}$。令 $r=(u^2+v^2)^{1/2}>0$，沿任一解取连续极角 $\theta$，使 $u=r\cos\theta$，$v=r\sin\theta$。由原方程算得
-
-     $$
-     \frac{d\ln r}{du}=\frac{u+vv'}{u^2+v^2}=\frac1{u-v},
-     \qquad \frac{d\theta}{du}=\frac{uv'-v}{u^2+v^2}=\frac1{u-v}.
-     $$
-
-     所以 $r=Ae^\theta$，$A>0$。全部解可写成参数形式
-
-     $$
-     x=-3+Ae^\theta\cos\theta,\qquad y=1+Ae^\theta\sin\theta,
-     $$
-
-     在 $\cos\theta-\sin\theta\ne0$ 的任一连通分支上取图像。反向求导，$dx/d\theta=Ae^\theta(\cos\theta-\sin\theta)\ne0$，$dy/dx=(\sin\theta+\cos\theta)/(\cos\theta-\sin\theta)$，正是原式。这个写法允许穿过 $x=-3$，而分母为零的直线及平移原点均不属于原方程定义域。
-
-2. 令 $z=y'$，$z'=y''$，则 $z'-xz-x^3z^3=0$，$z^{-3}z'-xz^{-2}=x^3$。
-   令 $u=z^{-2}$，得
-
-   $$
-   \frac{du}{dx}+2xu=-2x^3.\tag{$*$}
-   $$
-
-   先解 $du/dx=-2xu$，写 $du/u=-2x\,\mathrm{d} x$，得 $\ln u=-x^2+C$；由 $y'(0)=1$ 得 $u=e^{-x^2}$。
-   将 $u=ve^{-x^2}$ 代入（$*$），得
-
-   $$
-   \frac{dv}{dx}e^{-x^2}=-2x^3,\qquad dv=-x^2e^{x^2}\,\mathrm{d}(x^2)=-e^t t\,\mathrm{d} t\quad(t=x^2).
-   $$
-
-   $$
-   v=-\int t\,\mathrm{d} e^t=-te^t+\int e^t\,\mathrm{d} t=(1-t)e^t+C,\qquad u=1-x^2+Ce^{-x^2}.
-   $$
-
-   由 $y'(0)=1$，$u=1-x^2$，$z=1/\sqrt{1-x^2}$。故
-
-   $$
-   \frac{dy}{dx}=\frac1{\sqrt{1-x^2} },\quad y=\int\frac{dx}{\sqrt{1-x^2} }=\int\frac{d\sin t}{\sqrt{1-\sin^2t} }=\int dt=\arcsin x+C.
-   $$
-
-   $y(0)=0\Rightarrow y=\arcsin x$，$-1<x<1$。
-
-3.
-
-   - (1) 由 Stirling 公式，$\dfrac{n!}{n^n}\sim\dfrac{\sqrt{2n\pi} }{e^n}$，而 $\displaystyle\sum_{n=1}^\infty\frac{\sqrt{2n\pi} }{e^n}$ 收敛，故原级数收敛。
-
-   - (2) 由积分判别法，$\displaystyle\int_2^{+\infty}\frac{dx}{x(\ln x)^2}=\left.-\frac1{\ln x}\right|_2^{+\infty}=\frac1{\ln2}$，收敛。
-
-   - (3) $\displaystyle\sum_{n=1}^\infty\frac{\ln(n+1)}{2^n}<\sum_{n=1}^\infty\frac n{2^n}$，后者收敛，故原级数收敛。
-
-   - (4) 偶数项为零，奇数项给出 $\displaystyle\sum_{k=1}^{\infty}\frac{(-1)^k}{[\ln(2k+1)]^3}$。其绝对项单调趋零，故交错级数收敛。又 $[\ln(2k+1)]^3\le k$ 对充分大的 $k$ 成立，绝对值级数与调和级数比较发散。因此是条件收敛。
-
-   - (5) 记 $a_n=(2n-1)!!/(2n)!!$。由 $a_n=\prod_{k=1}^n\left(1-\frac1{2k}\right)$ 和 $\ln(1-t)\le-t$ 得 $\ln a_n\le-\frac12\sum_{k=1}^n\frac1k\to-\infty$，故 $a_n$ 单调趋零，交错级数收敛。又
-
-     $$
-     a_n\ge\frac{(2n-2)!!}{(2n)!!}=\frac1{2n},
-     $$
-
-     故 $\sum a_n$ 发散，原级数为条件收敛。在 $0\le x<1$ 上，$(1+x)^{-1/2}=1+\sum_{n\ge1}(-1)^na_nx^n$；由 Abel 定理令 $x\uparrow1$，得原级数的和为 $\dfrac1{\sqrt2}-1$。
-
-4.
-
-   - (1) $\displaystyle\lim_{n\to\infty}f_n(0)=0$；当 $0<x\le1$，$\displaystyle\lim_{n\to\infty}f_n(x)=0$。故对任意 $\alpha\in\mathbb R$，$\{f_n(x)\}$ 在 $[0,1]$ 上收敛（极限函数为 $0$）。
-
-   - (2) 用求导找最值：$f_n'(x)=n^\alpha(2xe^{-nx}-nx^2e^{-nx})=n^\alpha xe^{-nx}(2-nx)$，故 $n\ge2$ 时
-
-     $$
-     \sup_{x\in[0,1]}f_n(x)=f_n\left(\frac2n\right)=n^{\alpha-2}\frac4{e^2}.
-     $$
-
-     所以 $\displaystyle\lim_{n\to\infty}\sup_{x\in[0,1]}|f_n(x)-0|=0\Longleftrightarrow\alpha<2$，即 $\alpha<2$ 时一致收敛。
-
-   - (3) 先写 $\mathrm{RHS}=0$，
-
-     $$
-     \mathrm{LHS}=0\Longleftrightarrow\forall\varepsilon>0,\exists N>0,\forall n>N,\quad\int_0^1f_n(x)\,\mathrm{d} x<\varepsilon\Longleftrightarrow\int_0^1|f_n(x)|\,\mathrm{d} x<\varepsilon.
-     $$
-
-     直接积分得
-
-     $$
-     \begin{aligned}
-     \int_0^1n^\alpha x^2e^{-nx}\,\mathrm{d} x
-     &=-\frac{n^\alpha}{n}\int_0^1x^2\,\mathrm{d} e^{-nx}\\
-     &=-n^{\alpha-1}\left(\left.x^2e^{-nx}\right|_0^1-\int_0^1e^{-nx}\,\mathrm{d}(x^2)\right)\\
-     &=-n^{\alpha-1}\left(e^{-n}-2\int_0^1xe^{-nx}\,\mathrm{d} x\right)\\
-     &=-n^{\alpha-1}\left(e^{-n}+\frac2n\int_0^1x\,\mathrm{d} e^{-nx}\right)\\
-     &=-n^{\alpha-1}\left(e^{-n}+\left.\frac2nxe^{-nx}\right|_0^1-\frac2n\int_0^1e^{-nx}\,\mathrm{d} x\right)\\
-     &=-n^{\alpha-1}\left[\left(\frac2n+1\right)e^{-n}+\left.\frac2{n^2}e^{-nx}\right|_0^1\right]\\
-     &=-n^{\alpha-1}\left[\left(\frac2n+1\right)e^{-n}+\frac2{n^2}(e^{-n}-1)\right]\sim\frac2{n^{3-\alpha} }.
-     \end{aligned}
-     $$
-
-     所以 $\alpha<3$ 时等式成立。
-
-5. $\displaystyle\lim_{n\to\infty}\frac{a_{n+1} }{a_n}=\lim_{n\to\infty}\frac{n+2}{n+3}=1$，故收敛半径 $R=1$。$x=1$ 时发散，$x=-1$ 时由交错级数判别法收敛（条件收敛），收敛域为 $[-1,1)$。当 $0<|x|<1$，
-
-   $$
-   x^2\sum_{n=0}^{\infty}\frac{x^n}{n+2}
-   =\sum_{k=2}^\infty\frac{x^k}{k}=-\ln(1-x)-x,
-   $$
-
-   其中对几何级数逐项积分即可得到对数式。$x=0$ 时和为 $\tfrac12$。在 $-1\le x\le0$，交错余项统一有界于 $1/(N+3)$，故 $x=-1$ 的和等于右极限 $1-\ln2$，也由同一闭式给出。综上，
-
-   $$
-   S(x)=\begin{cases}\dfrac{-\ln(1-x)-x}{x^2},&x\in[-1,1)\setminus\{0\},\\[6pt]\dfrac12,&x=0.\end{cases}
-   $$
-
-6. $y=\arctan\dfrac{3x-1}{3x+1}$，$\tan y=\dfrac{3x-1}{3x+1}\Rightarrow y=\arctan3x-\dfrac\pi4$（$x>-\frac13$）。由
-
-   $$
-   \arctan x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1} }{2n+1}\quad(-1\le x\le1),
-   $$
-
-   得
-
-   $$
-   y=\sum_{n=0}^\infty\frac{(-1)^n(3x)^{2n+1} }{2n+1}-\frac\pi4\quad\left(-\frac13<x\le\frac13\right).
-   $$
-
-   在 $\arctan x$ 的展开式中令 $x=1$，得
-
-   $$
-   \sum_{n=0}^\infty\frac{(-1)^n}{2n+1}=\arctan1=\frac\pi4.
-   $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\dfrac{dy}{dx}=\dfrac{x+y}{y-2}-1=\dfrac{x+2}{y-2}</span>，故 <span class="tex-math">(y-2)\,\mathrm{d}y=(x+2)\,\mathrm{d}x</span>，通解为 <span class="tex-math tex-display">\frac12y^2-2y=\frac12x^2+2x+C.</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>由 <span class="tex-math">\begin{cases}x+y+2=0,\\x-y+4=0\end{cases}</span> 得 <span class="tex-math">x_0=-3</span>，<span class="tex-math">y_0=1</span>。置 <span class="tex-math">u=x+3</span>，<span class="tex-math">v=y-1</span>，原式化为 <span class="tex-math">\dfrac{dv}{du}=\dfrac{u+v}{u-v}</span>。令 <span class="tex-math">r=(u^2+v^2)^{1/2}&gt;0</span>，沿任一解取连续极角 <span class="tex-math">\theta</span>，使 <span class="tex-math">u=r\cos\theta</span>，<span class="tex-math">v=r\sin\theta</span>。由原方程算得 <span class="tex-math tex-display">\frac{d\ln r}{du}=\frac{u+vv'}{u^2+v^2}=\frac1{u-v},
+\qquad \frac{d\theta}{du}=\frac{uv'-v}{u^2+v^2}=\frac1{u-v}.</span> 所以 <span class="tex-math">r=Ae^\theta</span>，<span class="tex-math">A&gt;0</span>。全部解可写成参数形式 <span class="tex-math tex-display">x=-3+Ae^\theta\cos\theta,\qquad y=1+Ae^\theta\sin\theta,</span> 在 <span class="tex-math">\cos\theta-\sin\theta\ne0</span> 的任一连通分支上取图像。反向求导，<span class="tex-math">dx/d\theta=Ae^\theta(\cos\theta-\sin\theta)\ne0</span>，<span class="tex-math">dy/dx=(\sin\theta+\cos\theta)/(\cos\theta-\sin\theta)</span>，正是原式。这个写法允许穿过 <span class="tex-math">x=-3</span>，而分母为零的直线及平移原点均不属于原方程定义域。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>令 <span class="tex-math">z=y'</span>，<span class="tex-math">z'=y''</span>，则 <span class="tex-math">z'-xz-x^3z^3=0</span>，<span class="tex-math">z^{-3}z'-xz^{-2}=x^3</span>。 令 <span class="tex-math">u=z^{-2}</span>，得 <span class="tex-math tex-display">\frac{du}{dx}+2xu=-2x^3.\tag{$*$}</span> 先解 <span class="tex-math">du/dx=-2xu</span>，写 <span class="tex-math">du/u=-2x\,\mathrm{d}x</span>，得 <span class="tex-math">\ln u=-x^2+C</span>；由 <span class="tex-math">y'(0)=1</span> 得 <span class="tex-math">u=e^{-x^2}</span>。 将 <span class="tex-math">u=ve^{-x^2}</span> 代入（<span class="tex-math">*</span>），得 <span class="tex-math tex-display">\frac{dv}{dx}e^{-x^2}=-2x^3,\qquad dv=-x^2e^{x^2}\,\mathrm{d}(x^2)=-e^t t\,\mathrm{d}t\quad(t=x^2).</span> <span class="tex-math tex-display">v=-\int t\,\mathrm{d}e^t=-te^t+\int e^t\,\mathrm{d}t=(1-t)e^t+C,\qquad u=1-x^2+Ce^{-x^2}.</span> 由 <span class="tex-math">y'(0)=1</span>，<span class="tex-math">u=1-x^2</span>，<span class="tex-math">z=1/\sqrt{1-x^2}</span>。故 <span class="tex-math tex-display">\frac{dy}{dx}=\frac1{\sqrt{1-x^2}},\quad y=\int\frac{dx}{\sqrt{1-x^2}}=\int\frac{d\sin t}{\sqrt{1-\sin^2t}}=\int dt=\arcsin x+C.</span> <span class="tex-math">y(0)=0\Rightarrow y=\arcsin x</span>，<span class="tex-math">-1&lt;x&lt;1</span>。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>由 Stirling 公式，<span class="tex-math">\dfrac{n!}{n^n}\sim\dfrac{\sqrt{2n\pi}}{e^n}</span>，而 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\sqrt{2n\pi}}{e^n}</span> 收敛，故原级数收敛。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>由积分判别法，<span class="tex-math">\displaystyle\int_2^{+\infty}\frac{dx}{x(\ln x)^2}=\left.-\frac1{\ln x}\right|_2^{+\infty}=\frac1{\ln2}</span>，收敛。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\ln(n+1)}{2^n}&lt;\sum_{n=1}^\infty\frac n{2^n}</span>，后者收敛，故原级数收敛。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>偶数项为零，奇数项给出 <span class="tex-math">\displaystyle\sum_{k=1}^{\infty}\frac{(-1)^k}{[\ln(2k+1)]^3}</span>。其绝对项单调趋零，故交错级数收敛。又 <span class="tex-math">[\ln(2k+1)]^3\le k</span> 对充分大的 <span class="tex-math">k</span> 成立，绝对值级数与调和级数比较发散。因此是条件收敛。</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>记 <span class="tex-math">a_n=(2n-1)!!/(2n)!!</span>。由 <span class="tex-math">a_n=\prod_{k=1}^n\left(1-\frac1{2k}\right)</span> 和 <span class="tex-math">\ln(1-t)\le-t</span> 得 <span class="tex-math">\ln a_n\le-\frac12\sum_{k=1}^n\frac1k\to-\infty</span>，故 <span class="tex-math">a_n</span> 单调趋零，交错级数收敛。又 <span class="tex-math tex-display">a_n\ge\frac{(2n-2)!!}{(2n)!!}=\frac1{2n},</span> 故 <span class="tex-math">\sum a_n</span> 发散，原级数为条件收敛。在 <span class="tex-math">0\le x&lt;1</span> 上，<span class="tex-math">(1+x)^{-1/2}=1+\sum_{n\ge1}(-1)^na_nx^n</span>；由 Abel 定理令 <span class="tex-math">x\uparrow1</span>，得原级数的和为 <span class="tex-math">\dfrac1{\sqrt2}-1</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}f_n(0)=0</span>；当 <span class="tex-math">0&lt;x\le1</span>，<span class="tex-math">\displaystyle\lim_{n\to\infty}f_n(x)=0</span>。故对任意 <span class="tex-math">\alpha\in\mathbb R</span>，<span class="tex-math">\{f_n(x)\}</span> 在 <span class="tex-math">[0,1]</span> 上收敛（极限函数为 <span class="tex-math">0</span>）。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>用求导找最值：<span class="tex-math">f_n'(x)=n^\alpha(2xe^{-nx}-nx^2e^{-nx})=n^\alpha xe^{-nx}(2-nx)</span>，故 <span class="tex-math">n\ge2</span> 时 <span class="tex-math tex-display">\sup_{x\in[0,1]}f_n(x)=f_n\left(\frac2n\right)=n^{\alpha-2}\frac4{e^2}.</span> 所以 <span class="tex-math">\displaystyle\lim_{n\to\infty}\sup_{x\in[0,1]}|f_n(x)-0|=0\Longleftrightarrow\alpha&lt;2</span>，即 <span class="tex-math">\alpha&lt;2</span> 时一致收敛。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>先写 <span class="tex-math">\mathrm{RHS}=0</span>， <span class="tex-math tex-display">\mathrm{LHS}=0\Longleftrightarrow\forall\varepsilon&gt;0,\exists N&gt;0,\forall n&gt;N,\quad\int_0^1f_n(x)\,\mathrm{d}x&lt;\varepsilon\Longleftrightarrow\int_0^1|f_n(x)|\,\mathrm{d}x&lt;\varepsilon.</span> 直接积分得 <span class="tex-math tex-display">\begin{align*}
+\int_0^1n^\alpha x^2e^{-nx}\,\mathrm{d}x
+&amp;=-\frac{n^\alpha}{n}\int_0^1x^2\,\mathrm{d}e^{-nx}\\
+&amp;=-n^{\alpha-1}\left(\left.x^2e^{-nx}\right|_0^1-\int_0^1e^{-nx}\,\mathrm{d}(x^2)\right)\\
+&amp;=-n^{\alpha-1}\left(e^{-n}-2\int_0^1xe^{-nx}\,\mathrm{d}x\right)\\
+&amp;=-n^{\alpha-1}\left(e^{-n}+\frac2n\int_0^1x\,\mathrm{d}e^{-nx}\right)\\
+&amp;=-n^{\alpha-1}\left(e^{-n}+\left.\frac2nxe^{-nx}\right|_0^1-\frac2n\int_0^1e^{-nx}\,\mathrm{d}x\right)\\
+&amp;=-n^{\alpha-1}\left[\left(\frac2n+1\right)e^{-n}+\left.\frac2{n^2}e^{-nx}\right|_0^1\right]\\
+&amp;=-n^{\alpha-1}\left[\left(\frac2n+1\right)e^{-n}+\frac2{n^2}(e^{-n}-1)\right]\sim\frac2{n^{3-\alpha}}.
+\end{align*}</span> 所以 <span class="tex-math">\alpha&lt;3</span> 时等式成立。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=\lim_{n\to\infty}\frac{n+2}{n+3}=1</span>，故收敛半径 <span class="tex-math">R=1</span>。<span class="tex-math">x=1</span> 时发散，<span class="tex-math">x=-1</span> 时由交错级数判别法收敛（条件收敛），收敛域为 <span class="tex-math">[-1,1)</span>。当 <span class="tex-math">0&lt;|x|&lt;1</span>， <span class="tex-math tex-display">x^2\sum_{n=0}^{\infty}\frac{x^n}{n+2}
+=\sum_{k=2}^\infty\frac{x^k}{k}=-\ln(1-x)-x,</span> 其中对几何级数逐项积分即可得到对数式。<span class="tex-math">x=0</span> 时和为 <span class="tex-math">\tfrac12</span>。在 <span class="tex-math">-1\le x\le0</span>，交错余项统一有界于 <span class="tex-math">1/(N+3)</span>，故 <span class="tex-math">x=-1</span> 的和等于右极限 <span class="tex-math">1-\ln2</span>，也由同一闭式给出。综上， <span class="tex-math tex-display">S(x)=\begin{cases}\dfrac{-\ln(1-x)-x}{x^2},&amp;x\in[-1,1)\setminus\{0\},\\[6pt]\dfrac12,&amp;x=0.\end{cases}</span></p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p><span class="tex-math">y=\arctan\dfrac{3x-1}{3x+1}</span>，<span class="tex-math">\tan y=\dfrac{3x-1}{3x+1}\Rightarrow y=\arctan3x-\dfrac\pi4</span>（<span class="tex-math">x&gt;-\frac13</span>）。由 <span class="tex-math tex-display">\arctan x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}\quad(-1\le x\le1),</span> 得 <span class="tex-math tex-display">y=\sum_{n=0}^\infty\frac{(-1)^n(3x)^{2n+1}}{2n+1}-\frac\pi4\quad\left(-\frac13&lt;x\le\frac13\right).</span> 在 <span class="tex-math">\arctan x</span> 的展开式中令 <span class="tex-math">x=1</span>，得 <span class="tex-math tex-display">\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}=\arctan1=\frac\pi4.</span></p>
+</dd>
+</dl>
+</div>

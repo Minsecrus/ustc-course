@@ -10,195 +10,120 @@ title: "2006 年秋季学期数学分析 B1 期中试卷及参考解答"
 
 </div>
 
-1. **（20分，每小题5分）**叙述题。
-
-   - (1) 用 $\varepsilon-N$ 语言表述“实数 $a$ 不是数列 $\{a_n\}$ 的极限”。
-
-     **【解答】** 
-
-     $$
-     \exists\varepsilon_0>0,\ \forall N\in\mathbb N,\ \exists n\ge N:
-     \quad |a_n-a|\ge\varepsilon_0.
-     $$
-
-     这就是“$a$ 不是数列的极限”。
-
-   - (2) 叙述“函数 $f(x)$ 当 $x\to+\infty$ 时以实数 $l$ 为极限”的定义。
-
-     **【解答】** 设 $f$ 在某个右半轴上有定义。$\lim_{x\to+\infty}f(x)=l$ 指
-
-     $$
-     \forall\varepsilon>0,\ \exists M>0,\ \forall x>M:
-     \quad |f(x)-l|<\varepsilon.
-     $$
-
-     其中可将 $M$ 增大，使相关右半轴都在定义域内。
-
-   - (3) 叙述用来判断数列 $\{a_n\}$ 是否收敛的 Cauchy 收敛准则。
-
-     **【解答】** 实数列 $\{a_n\}$ 收敛，当且仅当
-
-     $$
-     \forall\varepsilon>0,\ \exists N\in\mathbb N,\
-     \forall m,n\ge N:\quad |a_m-a_n|<\varepsilon.
-     $$
-
-   - (4) 叙述“函数 $f(x)$ 在区间 $I$ 上一致连续”的定义。
-
-     **【解答】** $f$ 在 $I$ 上一致连续，指
-
-     $$
-     \forall\varepsilon>0,\ \exists\delta>0,\ \forall x,y\in I:
-     \quad |x-y|<\delta\Longrightarrow |f(x)-f(y)|<\varepsilon.
-     $$
-
-     对固定的函数，$\delta$ 与所选点 $x,y$ 无关。
-
-2. **（20分，每小题5分）**求下列极限：
-
-   - (1) $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{(n^3+k)^{\frac13} }$；
-
-     **【解答】** 对 $1\le k\le n$，$n^3\le n^3+k\le n^3+n$，所以
-
-     $$
-     (1+n^{-2})^{-1/3}
-     =\frac n{(n^3+n)^{1/3} }
-     \le\sum_{k=1}^n\frac1{(n^3+k)^{1/3} }\le1.
-     $$
-
-     两侧趋于 $1$，故极限为 $1$。
-
-   - (2) $\displaystyle\lim_{x\to0}\frac{x^2\sin^2\frac1x}{e^x-1}$；
-
-     **【解答】** 
-
-     $$
-     \left|\frac{x^2\sin^2(1/x)}{e^x-1}\right|
-     \le\frac{x^2}{|e^x-1|}
-     =|x|\left|\frac{x}{e^x-1}\right|\longrightarrow0.
-     $$
-
-     因此极限为零，无需振荡因子自身收敛。
-
-   - (3) $\displaystyle\lim_{x\to+\infty}\left(\frac{x+1}{x-1}\right)^x$；
-
-     **【解答】** 对 $x>1$ 取对数。令 $t=2/(x-1)$，有
-
-     $$
-     x\ln\frac{x+1}{x-1}=xt\,\frac{\ln(1+t)}t\longrightarrow2,
-     $$
-
-     因为 $xt\to2$，$\ln(1+t)/t\to1$。因此原极限为 $e^2$。
-
-   - (4) $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x\ln(x+1)}$。
-
-     **【解答】** 
-
-     $$
-     e^x-1-x=\frac{x^2}{2}+O(x^3),\qquad
-     x\ln(1+x)=x^2+O(x^3).
-     $$
-
-     故商的极限为 $1/2$。
-
-3. **（20分，每小题5分）**计算下面的导数：
-
-   - (1) $\displaystyle(2^x\sin x+\ln(x^2+1))'$；
-
-     **【解答】** 
-
-     $$
-     (2^x\sin x+\ln(x^2+1))'
-     =2^x(\ln2\,\sin x+\cos x)+\frac{2x}{x^2+1}
-     \qquad(x\in\mathbb R).
-     $$
-
-   - (2) $\displaystyle(|x|\sin x)'$；
-
-     **【解答】** 对 $x\ne0$，分段求导得
-
-     $$
-     (|x|\sin x)'=\operatorname{sgn}(x)(\sin x+x\cos x).
-     $$
-
-     在零点，
-     $\displaystyle\lim_{h\to0}\frac{|h|\sin h}{h}
-     =\lim_{h\to0}|h|\frac{\sin h}{h}=0$。
-     故零点导数为零。
-
-   - (3) $\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'$；
-
-     **【解答】** 令 $u=(1-x^2)/(1+x^2)$，则
-
-     $$
-     u'=-\frac{4x}{(1+x^2)^2},\qquad
-     1+u^2=\frac{2(1+x^4)}{(1+x^2)^2}.
-     $$
-
-     所以
-     $\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'
-     =-\frac{2x}{1+x^4}$，对全部实数成立。
-
-   - (4) $\displaystyle(xe^x)^{(n)}$。
-
-     **【解答】** 对 $n\ge1$，$x$ 的二阶以上导数为零，由 Leibniz 公式
-
-     $$
-     (xe^x)^{(n)}=x(e^x)^{(n)}+n(e^x)^{(n-1)}=(x+n)e^x.
-     $$
-
-     $n=0$ 时该形式同样成立。
-
-4. **（10分）**求函数 $f(x)=x^i(1-x)^{n-i}\ (0<i<n)$ 在区间 $[0,1]$ 上的最大值。
-
-   **【解答】** 端点处 $f(0)=f(1)=0$，在 $0<x<1$ 有
-
-   $$
-   f'(x)=x^{i-1}(1-x)^{n-i-1}(i-nx).
-   $$
-
-   因此函数在 $i/n$ 左侧严格增、右侧严格减，唯一最大点为 $x=i/n$，最大值为
-
-   $$
-   f\Bigl(\frac in\Bigr)=\Bigl(\frac in\Bigr)^i\Bigl(1-\frac in\Bigr)^{n-i}=\frac{i^i(n-i)^{n-i} }{n^n}.
-   $$
-
-5. **（10分）**设 $f(x)$ 是定义在实轴 $\mathbb{R}$ 上的函数，且存在常数 $L$ 和 $\alpha>1$ 使得
-
-   $$
-   |f(x)-f(y)|\le L|x-y|^\alpha,\qquad x,y\in\mathbb{R}.
-   $$
-
-   求证：$f(x)$ 是常数。
-
-   **【解答】** 固定 $x<y$，把 $[x,y]$ 等分为 $N$ 段，记分点 $x_j=x+j(y-x)/N$。由三角不等式和题设，
-
-   $$
-   |f(y)-f(x)|\le \sum_{j=1}^N|f(x_j)-f(x_{j-1})|
-   \le L(y-x)^\alpha N^{1-\alpha}.
-   $$
-
-   由于 $\alpha>1$，令 $N\to\infty$，右端趋于零，故 $f(y)=f(x)$，从而 $f$ 为常数。
-
-6. **（10分）**求证：在区间 $(0,1]$ 上不等式 $\sin^2x<\sin x^2$ 成立。
-
-   **【解答】** 在 $0<t\le1$，令 $h(t)=\sin t-t\cos t$。有 $h(0)=0$、$h'(t)=t\sin t>0$，所以
-
-   $$
-   \left(\frac{\sin t}{t}\right)'=-\frac{h(t)}{t^2}<0.
-   $$
-
-   对 $0<x\le1$，$0<x^2\le x$，故
-   $\sin(x^2)/x^2\ge\sin x/x$，即 $\sin(x^2)\ge x\sin x$。
-   又 $0<\sin x<x$，所以 $x\sin x>\sin^2x$。合并得
-   $\sin^2x<\sin(x^2)$，包括 $x=1$。
-
-7. **（10分）**设函数 $f(x)$ 在 $[0,1]$ 上可微且满足 $f(0)=0$ 及 $|f'(x)|\le|f(x)|,\ x\in[0,1]$。求证：在 $[0,1]$ 上，$f(x)\equiv0$。
-
-   **【解答】** 令 $H(x)=e^{-2x}f(x)^2$。在 $(0,1)$ 内，
-
-   $$
-   H'(x)=2e^{-2x}\bigl(f(x)f'(x)-f(x)^2\bigr)\le0,
-   $$
-
-   这由 $|f'|\le|f|$ 得到。由中值定理，$H$ 在 $[0,1]$ 上不增，且 $H(0)=0$ 与 $H\ge0$，所以 $H\equiv0$，即 $f\equiv0$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><strong>（20分，每小题5分）</strong>叙述题。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>用 <span class="tex-math">\varepsilon-N</span> 语言表述“实数 <span class="tex-math">a</span> 不是数列 <span class="tex-math">\{a_n\}</span> 的极限”。</p>
+<p><strong>【解答】</strong> <span class="tex-math tex-display">\exists\varepsilon_0&gt;0,\ \forall N\in\mathbb N,\ \exists n\ge N:
+\quad |a_n-a|\ge\varepsilon_0.</span> 这就是“<span class="tex-math">a</span> 不是数列的极限”。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>叙述“函数 <span class="tex-math">f(x)</span> 当 <span class="tex-math">x\to+\infty</span> 时以实数 <span class="tex-math">l</span> 为极限”的定义。</p>
+<p><strong>【解答】</strong> 设 <span class="tex-math">f</span> 在某个右半轴上有定义。<span class="tex-math">\lim_{x\to+\infty}f(x)=l</span> 指 <span class="tex-math tex-display">\forall\varepsilon&gt;0,\ \exists M&gt;0,\ \forall x&gt;M:
+\quad |f(x)-l|&lt;\varepsilon.</span> 其中可将 <span class="tex-math">M</span> 增大，使相关右半轴都在定义域内。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>叙述用来判断数列 <span class="tex-math">\{a_n\}</span> 是否收敛的 Cauchy 收敛准则。</p>
+<p><strong>【解答】</strong> 实数列 <span class="tex-math">\{a_n\}</span> 收敛，当且仅当 <span class="tex-math tex-display">\forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\
+\forall m,n\ge N:\quad |a_m-a_n|&lt;\varepsilon.</span></p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>叙述“函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">I</span> 上一致连续”的定义。</p>
+<p><strong>【解答】</strong> <span class="tex-math">f</span> 在 <span class="tex-math">I</span> 上一致连续，指 <span class="tex-math tex-display">\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x,y\in I:
+\quad |x-y|&lt;\delta\Longrightarrow |f(x)-f(y)|&lt;\varepsilon.</span> 对固定的函数，<span class="tex-math">\delta</span> 与所选点 <span class="tex-math">x,y</span> 无关。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><strong>（20分，每小题5分）</strong>求下列极限：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{(n^3+k)^{\frac13}}</span>；</p>
+<p><strong>【解答】</strong> 对 <span class="tex-math">1\le k\le n</span>，<span class="tex-math">n^3\le n^3+k\le n^3+n</span>，所以 <span class="tex-math tex-display">(1+n^{-2})^{-1/3}
+=\frac n{(n^3+n)^{1/3}}
+\le\sum_{k=1}^n\frac1{(n^3+k)^{1/3}}\le1.</span> 两侧趋于 <span class="tex-math">1</span>，故极限为 <span class="tex-math">1</span>。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{x^2\sin^2\frac1x}{e^x-1}</span>；</p>
+<p><strong>【解答】</strong> <span class="tex-math tex-display">\left|\frac{x^2\sin^2(1/x)}{e^x-1}\right|
+\le\frac{x^2}{|e^x-1|}
+=|x|\left|\frac{x}{e^x-1}\right|\longrightarrow0.</span> 因此极限为零，无需振荡因子自身收敛。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to+\infty}\left(\frac{x+1}{x-1}\right)^x</span>；</p>
+<p><strong>【解答】</strong> 对 <span class="tex-math">x&gt;1</span> 取对数。令 <span class="tex-math">t=2/(x-1)</span>，有 <span class="tex-math tex-display">x\ln\frac{x+1}{x-1}=xt\,\frac{\ln(1+t)}t\longrightarrow2,</span> 因为 <span class="tex-math">xt\to2</span>，<span class="tex-math">\ln(1+t)/t\to1</span>。因此原极限为 <span class="tex-math">e^2</span>。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x\ln(x+1)}</span>。</p>
+<p><strong>【解答】</strong> <span class="tex-math tex-display">e^x-1-x=\frac{x^2}{2}+O(x^3),\qquad
+x\ln(1+x)=x^2+O(x^3).</span> 故商的极限为 <span class="tex-math">1/2</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><strong>（20分，每小题5分）</strong>计算下面的导数：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle(2^x\sin x+\ln(x^2+1))'</span>；</p>
+<p><strong>【解答】</strong> <span class="tex-math tex-display">(2^x\sin x+\ln(x^2+1))'
+=2^x(\ln2\,\sin x+\cos x)+\frac{2x}{x^2+1}
+\qquad(x\in\mathbb R).</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle(|x|\sin x)'</span>；</p>
+<p><strong>【解答】</strong> 对 <span class="tex-math">x\ne0</span>，分段求导得 <span class="tex-math tex-display">(|x|\sin x)'=\operatorname{sgn}(x)(\sin x+x\cos x).</span> 在零点， <span class="tex-math">\displaystyle\lim_{h\to0}\frac{|h|\sin h}{h}
+=\lim_{h\to0}|h|\frac{\sin h}{h}=0</span>。 故零点导数为零。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'</span>；</p>
+<p><strong>【解答】</strong> 令 <span class="tex-math">u=(1-x^2)/(1+x^2)</span>，则 <span class="tex-math tex-display">u'=-\frac{4x}{(1+x^2)^2},\qquad
+1+u^2=\frac{2(1+x^4)}{(1+x^2)^2}.</span> 所以 <span class="tex-math">\displaystyle\left(\arctan\frac{1-x^2}{1+x^2}\right)'
+=-\frac{2x}{1+x^4}</span>，对全部实数成立。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle(xe^x)^{(n)}</span>。</p>
+<p><strong>【解答】</strong> 对 <span class="tex-math">n\ge1</span>，<span class="tex-math">x</span> 的二阶以上导数为零，由 Leibniz 公式 <span class="tex-math tex-display">(xe^x)^{(n)}=x(e^x)^{(n)}+n(e^x)^{(n-1)}=(x+n)e^x.</span> <span class="tex-math">n=0</span> 时该形式同样成立。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p><strong>（10分）</strong>求函数 <span class="tex-math">f(x)=x^i(1-x)^{n-i}\ (0&lt;i&lt;n)</span> 在区间 <span class="tex-math">[0,1]</span> 上的最大值。</p>
+<p><strong>【解答】</strong> 端点处 <span class="tex-math">f(0)=f(1)=0</span>，在 <span class="tex-math">0&lt;x&lt;1</span> 有 <span class="tex-math tex-display">f'(x)=x^{i-1}(1-x)^{n-i-1}(i-nx).</span> 因此函数在 <span class="tex-math">i/n</span> 左侧严格增、右侧严格减，唯一最大点为 <span class="tex-math">x=i/n</span>，最大值为 <span class="tex-math tex-display">f\Bigl(\frac in\Bigr)=\Bigl(\frac in\Bigr)^i\Bigl(1-\frac in\Bigr)^{n-i}=\frac{i^i(n-i)^{n-i}}{n^n}.</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p><strong>（10分）</strong>设 <span class="tex-math">f(x)</span> 是定义在实轴 <span class="tex-math">\mathbb{R}</span> 上的函数，且存在常数 <span class="tex-math">L</span> 和 <span class="tex-math">\alpha&gt;1</span> 使得 <span class="tex-math tex-display">|f(x)-f(y)|\le L|x-y|^\alpha,\qquad x,y\in\mathbb{R}.</span> 求证：<span class="tex-math">f(x)</span> 是常数。</p>
+<p><strong>【解答】</strong> 固定 <span class="tex-math">x&lt;y</span>，把 <span class="tex-math">[x,y]</span> 等分为 <span class="tex-math">N</span> 段，记分点 <span class="tex-math">x_j=x+j(y-x)/N</span>。由三角不等式和题设， <span class="tex-math tex-display">|f(y)-f(x)|\le \sum_{j=1}^N|f(x_j)-f(x_{j-1})|
+\le L(y-x)^\alpha N^{1-\alpha}.</span> 由于 <span class="tex-math">\alpha&gt;1</span>，令 <span class="tex-math">N\to\infty</span>，右端趋于零，故 <span class="tex-math">f(y)=f(x)</span>，从而 <span class="tex-math">f</span> 为常数。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p><strong>（10分）</strong>求证：在区间 <span class="tex-math">(0,1]</span> 上不等式 <span class="tex-math">\sin^2x&lt;\sin x^2</span> 成立。</p>
+<p><strong>【解答】</strong> 在 <span class="tex-math">0&lt;t\le1</span>，令 <span class="tex-math">h(t)=\sin t-t\cos t</span>。有 <span class="tex-math">h(0)=0</span>、<span class="tex-math">h'(t)=t\sin t&gt;0</span>，所以 <span class="tex-math tex-display">\left(\frac{\sin t}{t}\right)'=-\frac{h(t)}{t^2}&lt;0.</span> 对 <span class="tex-math">0&lt;x\le1</span>，<span class="tex-math">0&lt;x^2\le x</span>，故 <span class="tex-math">\sin(x^2)/x^2\ge\sin x/x</span>，即 <span class="tex-math">\sin(x^2)\ge x\sin x</span>。 又 <span class="tex-math">0&lt;\sin x&lt;x</span>，所以 <span class="tex-math">x\sin x&gt;\sin^2x</span>。合并得 <span class="tex-math">\sin^2x&lt;\sin(x^2)</span>，包括 <span class="tex-math">x=1</span>。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p><strong>（10分）</strong>设函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上可微且满足 <span class="tex-math">f(0)=0</span> 及 <span class="tex-math">|f'(x)|\le|f(x)|,\ x\in[0,1]</span>。求证：在 <span class="tex-math">[0,1]</span> 上，<span class="tex-math">f(x)\equiv0</span>。</p>
+<p><strong>【解答】</strong> 令 <span class="tex-math">H(x)=e^{-2x}f(x)^2</span>。在 <span class="tex-math">(0,1)</span> 内， <span class="tex-math tex-display">H'(x)=2e^{-2x}\bigl(f(x)f'(x)-f(x)^2\bigr)\le0,</span> 这由 <span class="tex-math">|f'|\le|f|</span> 得到。由中值定理，<span class="tex-math">H</span> 在 <span class="tex-math">[0,1]</span> 上不增，且 <span class="tex-math">H(0)=0</span> 与 <span class="tex-math">H\ge0</span>，所以 <span class="tex-math">H\equiv0</span>，即 <span class="tex-math">f\equiv0</span>。</p>
+</dd>
+</dl>
+</div>

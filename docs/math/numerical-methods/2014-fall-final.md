@@ -10,90 +10,158 @@ title: "2014 年秋季学期计算方法（B）期末试卷"
 
 </div>
 
-说明：计算结果保留 4 位小数。
+<div class="exam-body" v-pre>
+<p>说明：计算结果保留 4 位小数。</p>
+</div>
 
 ## 一、填空题（本题有 6 小题，每小题 6 分，共 36 分）
 
-- (1) 设 $\sqrt{20}$ 的近似值 $\bar{x}$ 相对误差为 $0.1\%$，则 $\bar{x}$ 的绝对误差限为，有 位有效数字。
-
-- (2) 设 $A=\begin{pmatrix}1 & 1\\ 3 & 1\end{pmatrix}$，则范数 $\|A\|_2=$，谱半径 $\rho(A)=$。
-
-- (3) 设 $f(x)=8x^8-x^6+3$，则差商 $f[0,1]=$，$f[2^0,2^1,\cdots,2^8]=$。
-
-- (4) 设三次样条函数
-
-  $$
-  S(x)=\begin{cases}
-  x^3, & 0\le x\le 1,\\[2pt]
-  \frac12(x-1)^3+a(x-1)^2+b(x-1)+c, & 1\le x\le 2,
-  \end{cases}
-  $$
-
-  则 $a=$，$b=$，$c=$。
-
-- (5) 设对称矩阵 $A=\begin{pmatrix}0 & 0 & 1\\ 0 & 1 & 0\\ 1 & 0 & 0\end{pmatrix}$，则 Givens 变换
-
-  $$
-  Q(1,3,\theta)=\underline{\left(\vphantom{\begin{matrix}0\\0\\0\end{matrix} } \right)},
-  $$
-
-  使得 $Q(1,3,\theta)^TAQ(1,3,\theta)=\begin{pmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}$。
-
-- (6) 设 $f(x)\in C^4[0,1]$，则满足 $h(0)=f(0)=1$，$h'(0)=f'(0)=3$，$h''(0)=f''(0)=-4$，$h(1)=f(1)=3$ 的最低次插值多项式 $h(x)$ 为[4cm]，插值余项为[4cm]。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>设 <span class="tex-math">\sqrt{20}</span> 的近似值 <span class="tex-math">\bar{x}</span> 相对误差为 <span class="tex-math">0.1\%</span>，则 <span class="tex-math">\bar{x}</span> 的绝对误差限为<span class="blank"></span>，有<span class="blank"></span>位有效数字。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">A=\begin{pmatrix}1 &amp; 1\\ 3 &amp; 1\end{pmatrix}</span>，则范数 <span class="tex-math">\|A\|_2=</span><span class="blank"></span>，谱半径 <span class="tex-math">\rho(A)=</span><span class="blank"></span>。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>设 <span class="tex-math">f(x)=8x^8-x^6+3</span>，则差商 <span class="tex-math">f[0,1]=</span><span class="blank"></span>，<span class="tex-math">f[2^0,2^1,\cdots,2^8]=</span><span class="blank"></span>。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>设三次样条函数 <span class="tex-math tex-display">S(x)=\begin{cases}
+x^3, &amp; 0\le x\le 1,\\[2pt]
+\frac12(x-1)^3+a(x-1)^2+b(x-1)+c, &amp; 1\le x\le 2,
+\end{cases}</span> 则 <span class="tex-math">a=</span><span class="blank"></span>，<span class="tex-math">b=</span><span class="blank"></span>，<span class="tex-math">c=</span><span class="blank"></span>。</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>设对称矩阵 <span class="tex-math">A=\begin{pmatrix}0 &amp; 0 &amp; 1\\ 0 &amp; 1 &amp; 0\\ 1 &amp; 0 &amp; 0\end{pmatrix}</span>，则 Givens 变换 <span class="tex-math tex-display">Q(1,3,\theta)=\underline{\left(\vphantom{\begin{matrix}0\\0\\0\end{matrix}}\hspace{2.5cm}\right)},</span> 使得 <span class="tex-math">Q(1,3,\theta)^TAQ(1,3,\theta)=\begin{pmatrix}1 &amp; 0 &amp; 0\\ 0 &amp; 1 &amp; 0\\ 0 &amp; 0 &amp; 1\end{pmatrix}</span>。</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p>设 <span class="tex-math">f(x)\in C^4[0,1]</span>，则满足 <span class="tex-math">h(0)=f(0)=1</span>，<span class="tex-math">h'(0)=f'(0)=3</span>，<span class="tex-math">h''(0)=f''(0)=-4</span>，<span class="tex-math">h(1)=f(1)=3</span> 的最低次插值多项式 <span class="tex-math">h(x)</span> 为<span class="blank"></span>，插值余项为<span class="blank"></span>。</p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题 10 分）
 
-用 Courant 分解法求解线性方程组：
-
-$$
-\begin{pmatrix}1 & -3 & 0\\ -3 & 7 & -4\\ 0 & -1 & 2\end{pmatrix}
+<div class="exam-body" v-pre>
+<p>用 Courant 分解法求解线性方程组： <span class="tex-math tex-display">\begin{pmatrix}1 &amp; -3 &amp; 0\\ -3 &amp; 7 &amp; -4\\ 0 &amp; -1 &amp; 2\end{pmatrix}
 \begin{pmatrix}x_1\\ x_2\\ x_3\end{pmatrix}
-=\begin{pmatrix}-11\\ 29\\ -6\end{pmatrix}
-$$
+=\begin{pmatrix}-11\\ 29\\ -6\end{pmatrix}</span></p>
+</div>
 
 ## 三、（本题 10 分）
 
-下表为 $f(x)=e^{2x}$ 在 $[0,1]$ 区间某些等分点上的函数值，分别用复化梯形积分公式和复化 Simpson 积分公式计算 $\displaystyle\int_0^1 e^{2x}\,\mathrm{d} x$。
-
-| $x$ | 0 | 0.125 | 0.25 | 0.375 | 0.5 | 0.675 | 0.75 | 0.875 | 1 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| $f(x)$ | 1 | 1.2840 | 1.6487 | 2.1170 | 2.7183 | 3.4903 | 4.4817 | 5.7546 | 7.3891 |
-
-（表中 0.675 原文如此。）
+<div class="exam-body" v-pre>
+<p>下表为 <span class="tex-math">f(x)=e^{2x}</span> 在 <span class="tex-math">[0,1]</span> 区间某些等分点上的函数值，分别用复化梯形积分公式和复化 Simpson 积分公式计算 <span class="tex-math">\displaystyle\int_0^1 e^{2x}\,\mathrm{d}x</span>。</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">x</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">0.125</th>
+<th style="text-align: center;">0.25</th>
+<th style="text-align: center;">0.375</th>
+<th style="text-align: center;">0.5</th>
+<th style="text-align: center;">0.675</th>
+<th style="text-align: center;">0.75</th>
+<th style="text-align: center;">0.875</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="tex-math">f(x)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1.2840</td>
+<td style="text-align: center;">1.6487</td>
+<td style="text-align: center;">2.1170</td>
+<td style="text-align: center;">2.7183</td>
+<td style="text-align: center;">3.4903</td>
+<td style="text-align: center;">4.4817</td>
+<td style="text-align: center;">5.7546</td>
+<td style="text-align: center;">7.3891</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>（表中 0.675 原文如此。）</p>
+</div>
 
 ## 四、（本题 10 分）
 
-用最小二乘法原理求一个形如 $y=a+bx^2$ 的经验公式，使其与下列数据相拟合：
-
-| $x$ | 3 | 4 | 5 | 6 | 7 |
-| --- | --- | --- | --- | --- | --- |
-| $y$ | 19.0 | 32.3 | 49.0 | 73.3 | 97.8 |
+<div class="exam-body" v-pre>
+<p>用最小二乘法原理求一个形如 <span class="tex-math">y=a+bx^2</span> 的经验公式，使其与下列数据相拟合：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">x</span></th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="tex-math">y</span></td>
+<td style="text-align: center;">19.0</td>
+<td style="text-align: center;">32.3</td>
+<td style="text-align: center;">49.0</td>
+<td style="text-align: center;">73.3</td>
+<td style="text-align: center;">97.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 
 ## 五、（本题 12 分）
 
-已知方程 $x^3-x^2-1=0$ 在 $x=1.5$ 附近有实根，
-
-- (1) 用牛顿迭代法求根，取初值 $x_0=1.5$，计算到 $|x_{k+1}-x_k|<0.05$ 时停止；
-
-- (2) 判断迭代序列：$x_{k+1}=1+\dfrac{1}{x_k^2}$ 对初值 $x_0=1.5$ 的收敛性，并简述理由。
+<div class="exam-body" v-pre>
+<p>已知方程 <span class="tex-math">x^3-x^2-1=0</span> 在 <span class="tex-math">x=1.5</span> 附近有实根，</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>用牛顿迭代法求根，取初值 <span class="tex-math">x_0=1.5</span>，计算到 <span class="tex-math">|x_{k+1}-x_k|&lt;0.05</span> 时停止；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>判断迭代序列：<span class="tex-math">x_{k+1}=1+\dfrac{1}{x_k^2}</span> 对初值 <span class="tex-math">x_0=1.5</span> 的收敛性，并简述理由。</p>
+</dd>
+</dl>
+</div>
 
 ## 六、（本题 12 分）
 
-用迭代法解线性方程组 $\begin{pmatrix}1 & 1\\ a & 1\end{pmatrix}\begin{pmatrix}x_1\\ x_2\end{pmatrix}=\begin{pmatrix}b_1\\ b_2\end{pmatrix}$，其中实数 $a\neq 1$。
-
-- (1) 分别写出 Jacobi 迭代公式、Gauss-Seidel 迭代公式及松弛因子为 $\omega$ 的松弛迭代公式；
-
-- (2) 写出 Gauss-Seidel 的迭代矩阵，并求 $a$ 的取值范围使得 Gauss-Seidel 迭代收敛。
+<div class="exam-body" v-pre>
+<p>用迭代法解线性方程组 <span class="tex-math">\begin{pmatrix}1 &amp; 1\\ a &amp; 1\end{pmatrix}\begin{pmatrix}x_1\\ x_2\end{pmatrix}=\begin{pmatrix}b_1\\ b_2\end{pmatrix}</span>，其中实数 <span class="tex-math">a\neq 1</span>。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>分别写出 Jacobi 迭代公式、Gauss-Seidel 迭代公式及松弛因子为 <span class="tex-math">\omega</span> 的松弛迭代公式；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>写出 Gauss-Seidel 的迭代矩阵，并求 <span class="tex-math">a</span> 的取值范围使得 Gauss-Seidel 迭代收敛。</p>
+</dd>
+</dl>
+</div>
 
 ## 七、（本题 10 分）
 
-设有线性多步格式：$y_{n+1}=y_n+h[Af(x_n,y_n)+Bf(x_{n-2},y_{n-2})+Cf(x_{n-4},y_{n-4})]$，$n\geqslant 4$，其中 $A,B,C\in\mathbb{R}$ 是常数。当该数值格式应用于常微分方程初值问题
-
-$$
-\begin{cases}
+<div class="exam-body" v-pre>
+<p>设有线性多步格式：<span class="tex-math">y_{n+1}=y_n+h[Af(x_n,y_n)+Bf(x_{n-2},y_{n-2})+Cf(x_{n-4},y_{n-4})]</span>，<span class="tex-math">n\geqslant 4</span>，其中 <span class="tex-math">A,B,C\in\mathbb{R}</span> 是常数。当该数值格式应用于常微分方程初值问题 <span class="tex-math tex-display">\begin{cases}
 \dfrac{dy}{dx}=a+bx+cx^2,\ x\in[x_0,+\infty)\\[6pt]
 y(x_0)=y_0.
-\end{cases}
-$$
-
-时，对于任意给定的 $a,b,c\in\mathbb{R}$ 可以得到该方程的精确解（假定计算过程中无舍入误差），试确定常数 $A,B,C$。
+\end{cases}</span> 时，对于任意给定的 <span class="tex-math">a,b,c\in\mathbb{R}</span> 可以得到该方程的精确解（假定计算过程中无舍入误差），试确定常数 <span class="tex-math">A,B,C</span>。</p>
+</div>

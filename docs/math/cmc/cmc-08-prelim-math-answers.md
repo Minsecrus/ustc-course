@@ -12,182 +12,63 @@ title: "第 8 届全国大学生数学竞赛初赛（数学类）试卷参考解
 
 ## 一、（本题 15 分）
 
-**【证明 1】**：在空间中取直角坐标系，记椭球面 $S$ 的方程为：
-
-$$
-\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\quad V=(\alpha,\beta,\gamma).
-$$
-
-设 $(x,y,z)\in\Gamma$，则光束中的光线
-
-$$
-l(t)=(x+y+z)+t(\alpha,\beta,\gamma),\quad t\in R\quad\text{（原文如此）}
-$$
-
-是椭球面 $S$ 的切线.
-
-由于每条切线与椭球面有且仅有一个交点，故 $t=0$ 是方程
-
-$$
-\frac{(x+t\alpha)^2}{a^2}+\frac{(y+t\beta)^2}{b^2}+\frac{(z+t\gamma)^2}{c^2}=1
-$$
-
-的唯一解. 由于 $(x,y,z)\in\Gamma\subset S$，上述方程化为
-
-$$
-\left(\frac{\alpha^2}{a^2}+\frac{\beta^2}{b^2}+\frac{\gamma^2}{c^2}\right)t^2+2\left(\frac{\alpha}{a^2}x+\frac{\beta}{b^2}y+\frac{\gamma}{c^2}z\right)t=0
-$$
-
-这个方程只有 $t=0$ 的唯一解，当且仅当 $\dfrac{\alpha}{a^2}x+\dfrac{\beta}{b^2}y+\dfrac{\gamma}{c^2}z=0$. 这是一个过原点的平面方程，故 $\gamma$（原文如此）落在过椭球面中心的一张平面上.
-
-**【证明 2】**：在空间中做仿射变换，将椭球面映成圆球面. 这时平行光束映成平行光束，切线映成切线，切点映成切点，椭球中心映成球面中心.
-
-由于平行光束照圆球面的所有切线的切点是一个大圆，它落在过球心的平面上，而放射变换将平面映成平面，故 $\Gamma$ 落在一张椭球面中心的平面上.
+<div class="exam-body" v-pre>
+<p><strong>【证明 1】</strong>：在空间中取直角坐标系，记椭球面 <span class="tex-math">S</span> 的方程为： <span class="tex-math tex-display">\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\quad V=(\alpha,\beta,\gamma).</span> 设 <span class="tex-math">(x,y,z)\in\Gamma</span>，则光束中的光线 <span class="tex-math tex-display">l(t)=(x+y+z)+t(\alpha,\beta,\gamma),\quad t\in R\quad\text{（原文如此）}</span> 是椭球面 <span class="tex-math">S</span> 的切线.</p>
+<p>由于每条切线与椭球面有且仅有一个交点，故 <span class="tex-math">t=0</span> 是方程 <span class="tex-math tex-display">\frac{(x+t\alpha)^2}{a^2}+\frac{(y+t\beta)^2}{b^2}+\frac{(z+t\gamma)^2}{c^2}=1</span> 的唯一解. 由于 <span class="tex-math">(x,y,z)\in\Gamma\subset S</span>，上述方程化为 <span class="tex-math tex-display">\left(\frac{\alpha^2}{a^2}+\frac{\beta^2}{b^2}+\frac{\gamma^2}{c^2}\right)t^2+2\left(\frac{\alpha}{a^2}x+\frac{\beta}{b^2}y+\frac{\gamma}{c^2}z\right)t=0</span> 这个方程只有 <span class="tex-math">t=0</span> 的唯一解，当且仅当 <span class="tex-math">\dfrac{\alpha}{a^2}x+\dfrac{\beta}{b^2}y+\dfrac{\gamma}{c^2}z=0</span>. 这是一个过原点的平面方程，故 <span class="tex-math">\gamma</span>（原文如此）落在过椭球面中心的一张平面上.</p>
+<p><strong>【证明 2】</strong>：在空间中做仿射变换，将椭球面映成圆球面. 这时平行光束映成平行光束，切线映成切线，切点映成切点，椭球中心映成球面中心.</p>
+<p>由于平行光束照圆球面的所有切线的切点是一个大圆，它落在过球心的平面上，而放射变换将平面映成平面，故 <span class="tex-math">\Gamma</span> 落在一张椭球面中心的平面上.</p>
+</div>
 
 ## 二、（本题 15 分）
 
-**【证明】**：由秩不等式 $\operatorname{rank} A+\operatorname{rank} B\le\operatorname{rank}(BA)+n$，得 $\operatorname{rank} A+\operatorname{rank} B\le n$. 结果
-
-$$
-\operatorname{rank} A\le\frac n2\ \text{或}\ \operatorname{rank} B\le\frac n2.
-$$
-
-注意到 $n$ 为奇数，故有 $\operatorname{rank} A<\dfrac n2$ 或 $\operatorname{rank} B<\dfrac n2$ 成立.
-
-若 $\operatorname{rank} A<\dfrac n2$，则 $\operatorname{rank}(A+J_A)\le\operatorname{rank} A+\operatorname{rank} J_A<n$，故 $0\in S_1$；
-
-或 $\operatorname{rank} B<\dfrac n2$，则 $\operatorname{rank}(B+J_B)\le\operatorname{rank} B+\operatorname{rank} J_B<n$，故 $0\in S_2$.
-
-所以最终有 $0\in S_1\cup S_2$.
+<div class="exam-body" v-pre>
+<p><strong>【证明】</strong>：由秩不等式 <span class="tex-math">\operatorname{rank}A+\operatorname{rank}B\le\operatorname{rank}(BA)+n</span>，得 <span class="tex-math">\operatorname{rank}A+\operatorname{rank}B\le n</span>. 结果 <span class="tex-math tex-display">\operatorname{rank}A\le\frac n2\ \text{或}\ \operatorname{rank}B\le\frac n2.</span> 注意到 <span class="tex-math">n</span> 为奇数，故有 <span class="tex-math">\operatorname{rank}A&lt;\dfrac n2</span> 或 <span class="tex-math">\operatorname{rank}B&lt;\dfrac n2</span> 成立.</p>
+<p>若 <span class="tex-math">\operatorname{rank}A&lt;\dfrac n2</span>，则 <span class="tex-math">\operatorname{rank}(A+J_A)\le\operatorname{rank}A+\operatorname{rank}J_A&lt;n</span>，故 <span class="tex-math">0\in S_1</span>；</p>
+<p>或 <span class="tex-math">\operatorname{rank}B&lt;\dfrac n2</span>，则 <span class="tex-math">\operatorname{rank}(B+J_B)\le\operatorname{rank}B+\operatorname{rank}J_B&lt;n</span>，故 <span class="tex-math">0\in S_2</span>.</p>
+<p>所以最终有 <span class="tex-math">0\in S_1\cup S_2</span>.</p>
+</div>
 
 ## 三、（本题 20 分）
 
-**【证明】**：记 $A_1=\left(p_1^{(1)},\cdots,p_{2016}^{(1)}\right),\cdots,A_{2017}=\left(p_1^{(2017)},\cdots,p_{2016}^{(2017)}\right)$. 考虑线性方程组
-
-$$
-x_1p_1^{(1)}+\cdots+x_{2017}p_1^{(2017)}=0.
-$$
-
-由于未知数个数大于方程个数，故该线性方程组必有非零解 $(c_1,\cdots,c_{2017})$. 从而 $c_1A_1+\cdots+c_{2017}A_{2017}$ 的第一列为 0，更有
-
-$$
-\det\left(c_1A_1+\cdots+c_{2017}A_{2017}\right)=0.
-$$
+<div class="exam-body" v-pre>
+<p><strong>【证明】</strong>：记 <span class="tex-math">A_1=\left(p_1^{(1)},\cdots,p_{2016}^{(1)}\right),\cdots,A_{2017}=\left(p_1^{(2017)},\cdots,p_{2016}^{(2017)}\right)</span>. 考虑线性方程组 <span class="tex-math tex-display">x_1p_1^{(1)}+\cdots+x_{2017}p_1^{(2017)}=0.</span> 由于未知数个数大于方程个数，故该线性方程组必有非零解 <span class="tex-math">(c_1,\cdots,c_{2017})</span>. 从而 <span class="tex-math">c_1A_1+\cdots+c_{2017}A_{2017}</span> 的第一列为 0，更有 <span class="tex-math tex-display">\det\left(c_1A_1+\cdots+c_{2017}A_{2017}\right)=0.</span></p>
+</div>
 
 ## 四、（本题 20 分）
 
-**【证明】**：因为
-
-$$
-\begin{aligned}
-&\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x-\int_0^1\frac{f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x\\
-={}&\int_0^1\frac{f_1^2(x)-f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x=\int_0^1f_1(x)\,\mathrm{d} x-\int_0^1f_0(x)\,\mathrm{d} x\ge0.
-\end{aligned}
-$$
-
-所以
-
-$$
-\begin{aligned}
-a_2-a_1&=2\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x-\int_0^1f_1(x)\,\mathrm{d} x\\
-&=\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x-\int_0^1\frac{f_1(x)f_0(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x\\
-&\ge\frac12\int_0^1\frac{f_1^2(x)+f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x-\int_0^1\frac{f_1(x)f_0(x)}{f_1(x)+f_0(x)}\,\mathrm{d} x\\
-&=\int_0^1\frac{\left[f_1(x)-f_0(x)\right]^2}{2\left[f_1(x)+f_0(x)\right]}\,\mathrm{d} x\ge0.
-\end{aligned}
-$$
-
-归纳地可以证明 $a_{n+1}\ge a_n$，$n=1,2,\cdots$.
-
-由于 $f_0,f_0$（原文如此）为正的连续函数，可取常数 $k\ge1$，使得 $f_1\le kf_0$. 设 $c_1=k$. 根据递推关系式可以归纳证明
-
-$$
+<div class="exam-body" v-pre>
+<p><strong>【证明】</strong>：因为 <span class="tex-math tex-display">\begin{align*}
+&amp;\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x-\int_0^1\frac{f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x\\
+={}&amp;\int_0^1\frac{f_1^2(x)-f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x=\int_0^1f_1(x)\,\mathrm{d}x-\int_0^1f_0(x)\,\mathrm{d}x\ge0.
+\end{align*}</span> 所以 <span class="tex-math tex-display">\begin{align*}
+a_2-a_1&amp;=2\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x-\int_0^1f_1(x)\,\mathrm{d}x\\
+&amp;=\int_0^1\frac{f_1^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x-\int_0^1\frac{f_1(x)f_0(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x\\
+&amp;\ge\frac12\int_0^1\frac{f_1^2(x)+f_0^2(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x-\int_0^1\frac{f_1(x)f_0(x)}{f_1(x)+f_0(x)}\,\mathrm{d}x\\
+&amp;=\int_0^1\frac{\left[f_1(x)-f_0(x)\right]^2}{2\left[f_1(x)+f_0(x)\right]}\,\mathrm{d}x\ge0.
+\end{align*}</span> 归纳地可以证明 <span class="tex-math">a_{n+1}\ge a_n</span>，<span class="tex-math">n=1,2,\cdots</span>.</p>
+<p>由于 <span class="tex-math">f_0,f_0</span>（原文如此）为正的连续函数，可取常数 <span class="tex-math">k\ge1</span>，使得 <span class="tex-math">f_1\le kf_0</span>. 设 <span class="tex-math">c_1=k</span>. 根据递推关系式可以归纳证明 <span class="tex-math tex-display">\begin{equation*}
 f_n(x)\le c_nf_{n-1}(x),\tag{1}
-$$
-
-其中 $c_{n+1}=\dfrac{2c_n}{c_n+1}$，$n=0,1,\cdots$. 容易证明 $\{c_n\}$ 单调递减且趋于 1，且
-
-$$
-\frac{c_n}{c_n+1}\le\frac{k}{k+1}.
-$$
-
-以下证明 $\{a_n\}$ 收敛. 由 (1) 可得 $a_{n+1}\le c_{n+1}a_n$. 因此
-
-$$
-c_{n+1}a_{n+1}\le\frac{2c_{n+1} }{c_n+1}c_na_n=\frac{4c_n}{(c_n+1)^2}c_na_n\le c_na_n.
-$$
-
-这就说明 $\{c_na_n\}$ 是正单调递减数列，因而收敛. 注意到 $\{c_n\}$ 收敛到 1，可知 $\{a_n\}$ 收敛，且有 $\displaystyle\lim_{n\to\infty}a_n\le c_1a_1=ka_1$.
+\end{equation*}</span> 其中 <span class="tex-math">c_{n+1}=\dfrac{2c_n}{c_n+1}</span>，<span class="tex-math">n=0,1,\cdots</span>. 容易证明 <span class="tex-math">\{c_n\}</span> 单调递减且趋于 1，且 <span class="tex-math tex-display">\frac{c_n}{c_n+1}\le\frac{k}{k+1}.</span> 以下证明 <span class="tex-math">\{a_n\}</span> 收敛. 由 (1) 可得 <span class="tex-math">a_{n+1}\le c_{n+1}a_n</span>. 因此 <span class="tex-math tex-display">c_{n+1}a_{n+1}\le\frac{2c_{n+1}}{c_n+1}c_na_n=\frac{4c_n}{(c_n+1)^2}c_na_n\le c_na_n.</span> 这就说明 <span class="tex-math">\{c_na_n\}</span> 是正单调递减数列，因而收敛. 注意到 <span class="tex-math">\{c_n\}</span> 收敛到 1，可知 <span class="tex-math">\{a_n\}</span> 收敛，且有 <span class="tex-math">\displaystyle\lim_{n\to\infty}a_n\le c_1a_1=ka_1</span>.</p>
+</div>
 
 ## 五、（本题 15 分）
 
-**【证明】**：若 $f(x)$ 是这样的函数，则 $f'(x)>0$. 因此 $f(x)$ 是严格递增函数. （1）可以表示为
-
-$$
-\left(\frac{1}{\alpha-1}f^{1-\alpha}(x)+x\right)'\le0.
-$$
-
-这说明 $\dfrac{1}{\alpha-1}f^{1-\alpha}(x)+x$ 是单调递减函数. 因而
-
-$$
-\frac{1}{\alpha-1}f^{1-\alpha}(x+1)+(x+1)\le\frac{1}{\alpha-1}f^{1-\alpha}(x)+x,
-$$
-
-即 $\alpha-1\le f^{1-\alpha}(x)-f^{1-\alpha}(x+1)<f^{1-\alpha}(x)$. 因此有 $f^{\alpha-1}(x)<\dfrac{1}{\alpha-1}$. 从而 $f(x)$ 是有界函数.
-
-从 $f(x)$ 的严格递增性，可知 $\displaystyle\lim_{x\to+\infty}f(x)$ 收敛. 由微分中值定理，存在 $\xi\in(x,x+1)$，使得
-
-$$
-f(x+1)-f(x)=f'(\xi)\ge f^{\alpha}(x)\le f^{\alpha}(0)>0.\quad\text{（原文如此）}
-$$
-
-令 $x\to+\infty$，上式左端趋于 0，可得矛盾！
+<div class="exam-body" v-pre>
+<p><strong>【证明】</strong>：若 <span class="tex-math">f(x)</span> 是这样的函数，则 <span class="tex-math">f'(x)&gt;0</span>. 因此 <span class="tex-math">f(x)</span> 是严格递增函数. （1）可以表示为 <span class="tex-math tex-display">\left(\frac{1}{\alpha-1}f^{1-\alpha}(x)+x\right)'\le0.</span> 这说明 <span class="tex-math">\dfrac{1}{\alpha-1}f^{1-\alpha}(x)+x</span> 是单调递减函数. 因而 <span class="tex-math tex-display">\frac{1}{\alpha-1}f^{1-\alpha}(x+1)+(x+1)\le\frac{1}{\alpha-1}f^{1-\alpha}(x)+x,</span> 即 <span class="tex-math">\alpha-1\le f^{1-\alpha}(x)-f^{1-\alpha}(x+1)&lt;f^{1-\alpha}(x)</span>. 因此有 <span class="tex-math">f^{\alpha-1}(x)&lt;\dfrac{1}{\alpha-1}</span>. 从而 <span class="tex-math">f(x)</span> 是有界函数.</p>
+<p>从 <span class="tex-math">f(x)</span> 的严格递增性，可知 <span class="tex-math">\displaystyle\lim_{x\to+\infty}f(x)</span> 收敛. 由微分中值定理，存在 <span class="tex-math">\xi\in(x,x+1)</span>，使得 <span class="tex-math tex-display">f(x+1)-f(x)=f'(\xi)\ge f^{\alpha}(x)\le f^{\alpha}(0)&gt;0.\quad\text{（原文如此）}</span> 令 <span class="tex-math">x\to+\infty</span>，上式左端趋于 0，可得矛盾！</p>
+</div>
 
 ## 六、（本题 15 分）
 
-**【证明】**：由于 $f,g$ 可用单调阶梯函数逼近，故可不妨设它们都是单调增的阶梯函数. 令 $h(x)=f(x)-g(x)$，则对 $\forall x,y\in[0,1]$，有 $\bigl|h(x)-g(x)\bigr|\le1$（原文如此）.
-
-事实上，对 $x\ge y$，我们有
-
-$$
-\begin{aligned}
--1\le-\bigl(g(x)-g(y)\bigr)&\le h(x)-h(y)\\
-&=f(x)-f(y)-\bigl(g(x)-g(y)\bigr)\le f(x)-f(y)\le1
-\end{aligned}
-$$
-
-对 $x<y$，有
-
-$$
--1\le f(x)-f(y)\le h(x)-h(y)\le g(y)-g(x)\le1.
-$$
-
-现记
-
-$$
-C_1=\bigl\{x\in[0,1]\bigm| f(x)\ge g(x)\bigr\},\quad C_2=\bigl\{x\in[0,1]\bigm| f(x)<g(x)\bigr\},
-$$
-
-则 $C_1,C_2$ 分别为有限个互不相交区间的并，且由 $\displaystyle\int_0^1f\,\mathrm{d} x=\int_0^1g\,\mathrm{d} x$，有
-
-$$
-\int_{C_1}h\,\mathrm{d} x=-\int_{C_2}h\,\mathrm{d} x.
-$$
-
-让 $|C_i|\ (i=1,2)$ 表示 $C_i$ 所含的那些区间的长度之和，则
-
-$$
-|C_1|+|C_2|=1.
-$$
-
-于是
-
-$$
-\begin{aligned}
-2\int_0^1|f-g|\,\mathrm{d} x&=2\left(\int_{C_1}h\,\mathrm{d} x-\int_{C_2}h\,\mathrm{d} x\right)\\
-&\le\left(\frac{|C_2|}{|C_1|}\int_{C_1}h\,\mathrm{d} x+\frac{|C_1|}{|C_2|}\int_{C_2}(-h)\,\mathrm{d} x\right)+\int_{C_1}h\,\mathrm{d} x-\int_{C_2}h\,\mathrm{d} x\\
-&=\left(\frac{1}{|C_1|}\int_{C_1}h\,\mathrm{d} x+\frac{1}{|C_2|}\int_{C_2}(-h)\,\mathrm{d} x\right)\\
-&\le\sup_{C_1}h+\sup_{C_2}(-h)\le1.
-\end{aligned}
-$$
-
-注意，上式中最后一个不等式来自 $\bigl|h(x)-h(y)\bigr|\le1$，另外，若有某个 $|C_i|$ 等于 0，则结论显然成立.
+<div class="exam-body" v-pre>
+<p><strong>【证明】</strong>：由于 <span class="tex-math">f,g</span> 可用单调阶梯函数逼近，故可不妨设它们都是单调增的阶梯函数. 令 <span class="tex-math">h(x)=f(x)-g(x)</span>，则对 <span class="tex-math">\forall x,y\in[0,1]</span>，有 <span class="tex-math">\bigl|h(x)-g(x)\bigr|\le1</span>（原文如此）.</p>
+<p>事实上，对 <span class="tex-math">x\ge y</span>，我们有 <span class="tex-math tex-display">\begin{align*}
+-1\le-\bigl(g(x)-g(y)\bigr)&amp;\le h(x)-h(y)\\
+&amp;=f(x)-f(y)-\bigl(g(x)-g(y)\bigr)\le f(x)-f(y)\le1
+\end{align*}</span> 对 <span class="tex-math">x&lt;y</span>，有 <span class="tex-math tex-display">-1\le f(x)-f(y)\le h(x)-h(y)\le g(y)-g(x)\le1.</span> 现记 <span class="tex-math tex-display">C_1=\bigl\{x\in[0,1]\bigm| f(x)\ge g(x)\bigr\},\quad C_2=\bigl\{x\in[0,1]\bigm| f(x)&lt;g(x)\bigr\},</span> 则 <span class="tex-math">C_1,C_2</span> 分别为有限个互不相交区间的并，且由 <span class="tex-math">\displaystyle\int_0^1f\,\mathrm{d}x=\int_0^1g\,\mathrm{d}x</span>，有 <span class="tex-math tex-display">\int_{C_1}h\,\mathrm{d}x=-\int_{C_2}h\,\mathrm{d}x.</span> 让 <span class="tex-math">|C_i|\ (i=1,2)</span> 表示 <span class="tex-math">C_i</span> 所含的那些区间的长度之和，则 <span class="tex-math tex-display">|C_1|+|C_2|=1.</span> 于是 <span class="tex-math tex-display">\begin{align*}
+2\int_0^1|f-g|\,\mathrm{d}x&amp;=2\left(\int_{C_1}h\,\mathrm{d}x-\int_{C_2}h\,\mathrm{d}x\right)\\
+&amp;\le\left(\frac{|C_2|}{|C_1|}\int_{C_1}h\,\mathrm{d}x+\frac{|C_1|}{|C_2|}\int_{C_2}(-h)\,\mathrm{d}x\right)+\int_{C_1}h\,\mathrm{d}x-\int_{C_2}h\,\mathrm{d}x\\
+&amp;=\left(\frac{1}{|C_1|}\int_{C_1}h\,\mathrm{d}x+\frac{1}{|C_2|}\int_{C_2}(-h)\,\mathrm{d}x\right)\\
+&amp;\le\sup_{C_1}h+\sup_{C_2}(-h)\le1.
+\end{align*}</span> 注意，上式中最后一个不等式来自 <span class="tex-math">\bigl|h(x)-h(y)\bigr|\le1</span>，另外，若有某个 <span class="tex-math">|C_i|</span> 等于 0，则结论显然成立.</p>
+</div>

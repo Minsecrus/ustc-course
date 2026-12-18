@@ -10,12 +10,19 @@ title: "2020 年春季学期数学分析 B2 第 12 章测试试卷"
 
 </div>
 
-1. 求函数 $y=|x|,\ x\in[-\pi,\pi]$ 的 Fourier 级数。
-
-2. 求级数的和：$\displaystyle\frac4\pi\sum_{n=0}^{+\infty}\frac{\sin(2n+1)x}{(2n+1)^3},\ x\in[-\pi,\pi]$。
-
-3. 设 $\{b_n\}$ 是单调下降且非负数列，且级数 $\displaystyle\sum_{n=1}^{+\infty}b_n\sin nx$ 在 $[-\pi,\pi]$ 一致收敛。证明：
-
-   $$
-   \lim_{n\to\infty}nb_n=0.
-   $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>求函数 <span class="tex-math">y=|x|,\ x\in[-\pi,\pi]</span> 的 Fourier 级数。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>求级数的和：<span class="tex-math">\displaystyle\frac4\pi\sum_{n=0}^{+\infty}\frac{\sin(2n+1)x}{(2n+1)^3},\ x\in[-\pi,\pi]</span>。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">\{b_n\}</span> 是单调下降且非负数列，且级数 <span class="tex-math">\displaystyle\sum_{n=1}^{+\infty}b_n\sin nx</span> 在 <span class="tex-math">[-\pi,\pi]</span> 一致收敛。证明： <span class="tex-math tex-display">\lim_{n\to\infty}nb_n=0.</span></p>
+</dd>
+</dl>
+</div>

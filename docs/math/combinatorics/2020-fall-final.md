@@ -10,25 +10,38 @@ title: "2020 年秋季学期组合学期末试卷"
 
 </div>
 
-1. 设 $a_1, a_2, \cdots, a_n \in [n]$，且 $\forall I \in 2^{[n]}$，$\displaystyle\sum_{i \in I} a_i$ 都不是 $n+1$ 的倍数，证明：$a_1 = a_2 = \cdots = a_n$。（注：原件第 1 题中 $I$ 与 $\in 2^{[n]}$ 之间有一处涂改，按题意 $I$ 应为非空子集。）
-
-2. 设 $A_i \subseteq [n]$，$i = 1, 2, \cdots, N$，且 $\exists\, t > 0$，$\mathrm{s.t.}\ \dfrac{1}{N}\displaystyle\sum_{i=1}^{N} |A_i| \geqslant \frac{n}{t}$。当 $N \geqslant 2t^2$ 时，证明：$\exists\, i \ne j$，$\mathrm{s.t.}$
-
-   $$
-   |A_i \cap A_j| \geqslant \frac{n}{2t^2}.
-   $$
-
-3. 设 $\vec{v}_1, \vec{v}_2, \cdots, \vec{v}_n \in \mathbb{R}^n$，且 $|\vec{v}_i| \leqslant 1$，对 $\vec{w} = \displaystyle\sum_{i=1}^{n} p_i \vec{v}_i$，其中 $p_i \in [0, 1]$。证明：$\exists\, \varepsilon_i \in \{0, 1\}$，$\mathrm{s.t.}$
-
-   $$
-   \left|\sum_{i=1}^{n} \varepsilon_i \vec{v}_i - \vec{w}\right| \leqslant \frac{\sqrt{n} }{2}.
-   $$
-
-4. （原卷缺第 4 题。）
-
-5. 设 $A \subseteq \{0, 1, 2\}^n$，对 $A$ 中任两个不同的 $\vec{a} = (a_1, a_2, \cdots, a_n)$，$\vec{b} = (b_1, b_2, \cdots, b_n)$，$\exists\, i$，$\mathrm{s.t.}$ $a_i - b_i \equiv 1 \pmod{3}$。证明：$|A| \leqslant 2^n$。
-
-6. 在有限射影平面中，$P = (\mathcal{X}, \mathcal{C})$，一个集合 $A$ 称为 blocking 集，当且仅当 $\mathcal{C}$ 中任一条线与 $A$ 有至少一个交点。试证：在一个 order 为 $q$ 的有限射影平面 (FPP) 中一个大小为 $q+1$ 的集合是 blocking 集当且仅当它是一条线。
-
-**附加题：**
-若一个树有 $2k$ 个点的度数是奇数，证明它可以被拆分为 $k$ 个边不交的路的并集。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>设 <span class="tex-math">a_1, a_2, \cdots, a_n \in [n]</span>，且 <span class="tex-math">\forall I \in 2^{[n]}</span>，<span class="tex-math">\displaystyle\sum_{i \in I} a_i</span> 都不是 <span class="tex-math">n+1</span> 的倍数，证明：<span class="tex-math">a_1 = a_2 = \cdots = a_n</span>。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A_i \subseteq [n]</span>，<span class="tex-math">i = 1, 2, \cdots, N</span>，且 <span class="tex-math">\exists\, t &gt; 0</span>，<span class="tex-math">\mathrm{s.t.}\ \dfrac{1}{N}\displaystyle\sum_{i=1}^{N} |A_i| \geqslant \frac{n}{t}</span>。当 <span class="tex-math">N \geqslant 2t^2</span> 时，证明：<span class="tex-math">\exists\, i \ne j</span>，<span class="tex-math">\mathrm{s.t.}</span> <span class="tex-math tex-display">|A_i \cap A_j| \geqslant \frac{n}{2t^2}.</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">\vec{v}_1, \vec{v}_2, \cdots, \vec{v}_n \in \mathbb{R}^n</span>，且 <span class="tex-math">|\vec{v}_i| \leqslant 1</span>，对 <span class="tex-math">\vec{w} = \displaystyle\sum_{i=1}^{n} p_i \vec{v}_i</span>，其中 <span class="tex-math">p_i \in [0, 1]</span>。证明：<span class="tex-math">\exists\, \varepsilon_i \in \{0, 1\}</span>，<span class="tex-math">\mathrm{s.t.}</span> <span class="tex-math tex-display">\left|\sum_{i=1}^{n} \varepsilon_i \vec{v}_i - \vec{w}\right| \leqslant \frac{\sqrt{n}}{2}.</span></p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（原卷缺第 4 题。）</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A \subseteq \{0, 1, 2\}^n</span>，对 <span class="tex-math">A</span> 中任两个不同的 <span class="tex-math">\vec{a} = (a_1, a_2, \cdots, a_n)</span>，<span class="tex-math">\vec{b} = (b_1, b_2, \cdots, b_n)</span>，<span class="tex-math">\exists\, i</span>，<span class="tex-math">\mathrm{s.t.}</span> <span class="tex-math">a_i - b_i \equiv 1 \pmod{3}</span>。证明：<span class="tex-math">|A| \leqslant 2^n</span>。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>在有限射影平面中，<span class="tex-math">P = (\mathcal{X}, \mathcal{C})</span>，一个集合 <span class="tex-math">A</span> 称为 blocking 集，当且仅当 <span class="tex-math">\mathcal{C}</span> 中任一条线与 <span class="tex-math">A</span> 有至少一个交点。试证：在一个 order 为 <span class="tex-math">q</span> 的有限射影平面 (FPP) 中一个大小为 <span class="tex-math">q+1</span> 的集合是 blocking 集当且仅当它是一条线。</p>
+</dd>
+</dl>
+<p><strong>附加题：</strong> 若一个树有 <span class="tex-math">2k</span> 个点的度数是奇数，证明它可以被拆分为 <span class="tex-math">k</span> 个边不交的路的并集。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>原件第 1 题中 <span class="tex-math">I</span> 与 <span class="tex-math">\in 2^{[n]}</span> 之间有一处涂改，按题意 <span class="tex-math">I</span> 应为非空子集。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</div>

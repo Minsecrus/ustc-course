@@ -10,53 +10,40 @@ title: "2019 年春季学期数学分析 B2 期中试卷"
 
 </div>
 
-1. （10分）设有空间直线 $L_1$ 与 $L_2$ 分别由如下的方程组定义：
-
-   $$
-   L_1:\begin{cases}x=y\\x+y+z=1\end{cases}\qquad
-   L_2:\begin{cases}2x+y=1\\x+z=0.\end{cases}
-   $$
-
-   求一个平面与它们平行而且到它们的距离相等。
-
-2. （10分）设有一条曲线由如下方程组定义：
-
-   $$
-   \begin{cases}x=yz\\x^2+y^2+z^2=2.\end{cases}
-   $$
-
-   请判断这条曲线在不在一个平面上，并给出理由。
-
-3. （10分）设方程 $y=2x\arctan\frac yx$ 决定了光滑的隐式函数 $y(x)$。求：$\frac{\,\mathrm{d}^2y}{\,\mathrm{d} x^2}$。
-
-4. （15分）求函数 $f(x,y)=x^2+xy^2-x$ 在区域
-
-   $$
-   D=\left\{(x,y)\,\middle|\,x^2+y^2\le2\right\}
-   $$
-
-   上的最大最小值。
-
-5. （15分）设 $C>0$ 是一个常数，又设函数 $f(x,y)$ 满足：对于任何平面上的点 $(x,y)$，存在 $a(x,y),b(x,y)$ 使得对于任何实数 $h,k$ 满足 $|h|+|k|\le1$，有
-
-   $$
-   |f(x+h,y+k)-f(x,y)-a(x,y)h-b(x,y)k|\le C(|h|+|k|)^{3/2}.
-   $$
-
-   求证：$f$ 有一致连续的偏导数。
-
-6. （15分）求椭球
-
-   $$
-   \frac{x^2}2+\frac{y^2}3+\frac{z^2}4=1
-   $$
-
-   被平面 $x+y+z=1$ 分割得到的两块中，体积较小的那一块的体积。
-
-7. （10分）设 $m$ 是自然数。求积分
-
-   $$
-   \iint_{|x|+|y|\le1}(x^2-y^2)^m\,\mathrm{d} x\,\mathrm{d} y.
-   $$
-
-8. （15分）设 $D=\{(x,y,z)\mid x,y,z\in[0,1]\}$ 和 $E=\left\{(x,y,z)\,\middle|\,x^2+y^2+z^2\le a\right\}$。若 $a\in(1,2)$，求 $D\cap E$ 的体积。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>（10分）设有空间直线 <span class="tex-math">L_1</span> 与 <span class="tex-math">L_2</span> 分别由如下的方程组定义： <span class="tex-math tex-display">L_1:\begin{cases}x=y\\x+y+z=1\end{cases}\qquad
+L_2:\begin{cases}2x+y=1\\x+z=0.\end{cases}</span> 求一个平面与它们平行而且到它们的距离相等。</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>（10分）设有一条曲线由如下方程组定义： <span class="tex-math tex-display">\begin{cases}x=yz\\x^2+y^2+z^2=2.\end{cases}</span> 请判断这条曲线在不在一个平面上，并给出理由。</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>（10分）设方程 <span class="tex-math">y=2x\arctan\frac yx</span> 决定了光滑的隐式函数 <span class="tex-math">y(x)</span>。求：<span class="tex-math">\frac{\,\mathrm{d}^2y}{\,\mathrm{d}x^2}</span>。</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>（15分）求函数 <span class="tex-math">f(x,y)=x^2+xy^2-x</span> 在区域 <span class="tex-math tex-display">D=\left\{(x,y)\,\middle|\,x^2+y^2\le2\right\}</span> 上的最大最小值。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>（15分）设 <span class="tex-math">C&gt;0</span> 是一个常数，又设函数 <span class="tex-math">f(x,y)</span> 满足：对于任何平面上的点 <span class="tex-math">(x,y)</span>，存在 <span class="tex-math">a(x,y),b(x,y)</span> 使得对于任何实数 <span class="tex-math">h,k</span> 满足 <span class="tex-math">|h|+|k|\le1</span>，有 <span class="tex-math tex-display">|f(x+h,y+k)-f(x,y)-a(x,y)h-b(x,y)k|\le C(|h|+|k|)^{3/2}.</span> 求证：<span class="tex-math">f</span> 有一致连续的偏导数。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（15分）求椭球 <span class="tex-math tex-display">\frac{x^2}2+\frac{y^2}3+\frac{z^2}4=1</span> 被平面 <span class="tex-math">x+y+z=1</span> 分割得到的两块中，体积较小的那一块的体积。</p>
+</dd>
+<dt><span>7.</span></dt>
+<dd>
+<p>（10分）设 <span class="tex-math">m</span> 是自然数。求积分 <span class="tex-math tex-display">\iint_{|x|+|y|\le1}(x^2-y^2)^m\,\mathrm{d}x\,\mathrm{d}y.</span></p>
+</dd>
+<dt><span>8.</span></dt>
+<dd>
+<p>（15分）设 <span class="tex-math">D=\{(x,y,z)\mid x,y,z\in[0,1]\}</span> 和 <span class="tex-math">E=\left\{(x,y,z)\,\middle|\,x^2+y^2+z^2\le a\right\}</span>。若 <span class="tex-math">a\in(1,2)</span>，求 <span class="tex-math">D\cap E</span> 的体积。</p>
+</dd>
+</dl>
+</div>

@@ -10,338 +10,60 @@ title: "2021 年秋季学期理论力学第二次期中试卷（袁业飞班）�
 
 </div>
 
-<div class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2021-fall-midterm2-yyf-answers-fig-01.svg" alt="图 1" /></div>
-
-**图 1：第 3 题：粒子分别入射到半无限大平面吸引势场以及球形吸引势场中。第 4 题：耦合双单摆。**
-1. 
-
-   $$
-   p_x=\frac{\partial L}{\partial\dot x}=m\dot x-\frac{eB}{2c}y,\quad
-   p_y=\frac{\partial L}{\partial\dot y}=m\dot y+\frac{eB}{2c}x,\quad
-   p_z=\frac{\partial L}{\partial\dot z}=m\dot z
-   $$
-
-   (a) 作如下操作：沿着任一方向 $(\alpha,\beta,\gamma)$ 平行移动，即：
-
-   $$
-   x_\epsilon=x+\alpha\epsilon,\quad y_\epsilon=y+\beta\epsilon,\quad z_\epsilon=z+\gamma\epsilon
-   $$
-
-   因此：
-
-   $$
-   \delta x=\alpha,\quad \delta y=\beta,\quad \delta z=\gamma,\quad \delta\dot x=\delta\dot y=\delta\dot z=0
-   $$
-
-   在此平行移动操作下，
-
-   $$
-   \delta L=\frac{d}{dt}\frac{eB}{2c}\left(\alpha y-\beta x\right)\equiv\frac{d}{dt}l
-   $$
-
-   最终 Noether 荷为：
-
-   $$
-   Q=p_x\delta x+p_y\delta y+p_z\delta z-l=\left(m\dot x-\frac{eB}{c}y\right)\alpha+\left(m\dot y+\frac{eB}{c}x\right)\beta+m\dot z\gamma
-   $$
-
-   因为 $(\alpha,\beta,\gamma)$ 任意，因此：
-
-   $$
-   m\dot x-\frac{eB}{c}y=const.,\quad m\dot y+\frac{eB}{c}x=const.,\quad m\dot z=const.
-   $$
-
-   (b) 绕 $z$ 轴作转动操作，即：
-
-   $$
-   x_\epsilon=x\cos\epsilon+y\sin\epsilon,\quad y_\epsilon=-x\sin\epsilon+y\cos\epsilon,\quad z_\epsilon=z
-   $$
-
-   则：
-
-   $$
-   \delta x=y,\quad\delta y=-x,\quad\delta z=0;\quad \delta\dot x=\dot y,\quad\delta\dot y=-\dot x,\quad\delta\dot z=0.
-   $$
-
-   易证，在此转动操作下，
-
-   $$
-   \delta L=m(\dot x\delta\dot x+\dot y\delta\dot y+\dot z\delta\dot z)+\frac{eB}{2c}\left(\delta x\dot y+x\delta\dot y-\delta y\dot x-y\delta\dot x\right)=0
-   $$
-
-   最终 Noether 荷为：
-
-   $$
-   Q=p_x\delta x+p_y\delta y+p_z\delta z=m(x\dot y-x\dot y)-\frac{eB}{2c}(x^2+y^2)
-   $$
-
-2. (a)
-
-   $$
-   \theta-\theta_0=\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{2mV(r)}{L^2} } }
-   =\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{m^2\omega^2r^2}{L^2} } }
-   $$
-
-   令：$u=1/r$，
-
-   $$
-   \begin{aligned}
-   \theta-\theta_0&=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{2mE}{L^2}u^2-u^4-\frac{m^2\omega^2}{L^2} } }\\
-   &=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{m^2E^2}{L^4}\left(1-\frac{\omega^2L^2}{E^2}\right)-\left(u^2-\frac{mE}{L^2}\right)^2} }
-   \end{aligned}
-   $$
-
-   令：
-
-   $$
-   u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2} }\cos\Theta
-   $$
-
-   易得：
-
-   $$
-   \theta-\theta_0=\frac12(\Theta-\Theta_0)
-   $$
-
-   因此：
-
-   $$
-   u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2} }\cos 2(\theta-\theta_0)
-   $$
-
-   注意，其中 $\Theta_0$ 已经吸收到 $\theta_0$ 中去了。进一步整理得：
-
-   $$
-   \frac{L^2}{mE}\frac{1}{r^2}=1+\sqrt{1-\frac{\omega^2L^2}{E^2} }\cos 2(\theta-\theta_0)
-   $$
-
-   (b) 在上式中，令：
-
-   $$
-   x=r\cos(\theta-\theta_0),\quad y=r\sin(\theta-\theta_0)
-   $$
-
-   则轨道方程改写为：
-
-   $$
-   \frac{L^2}{mE}=\left[1+\sqrt{1-\frac{\omega^2L^2}{E^2} }\right]x^2+\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2} }\right]y^2
-   $$
-
-   显然，该方程为椭圆方程，椭圆的半长轴和半短轴分别为：
-
-   $$
-   a^2=\frac{L^2/mE}{1-\sqrt{1-\omega^2L^2/E^2} },\quad
-   b^2=\frac{L^2/mE}{1+\sqrt{1-\omega^2L^2/E^2} }
-   $$
-
-   易得：
-
-   $$
-   a^2b^2=\frac{L^2}{m^2\omega^2},\quad \frac{1}{a^2}+\frac{1}{b^2}=\frac{2mE}{L^2}
-   $$
-
-   因此：
-
-   $$
-   E=\frac12 m\omega^2(a^2+b^2),\quad L=m\omega ab
-   $$
-
-   (c) 根据开普勒第二定律，即角动量守恒定律有（$T$ 为轨道周期）：
-
-   $$
-   \frac{\pi ab}{T}=\frac{L}{2m}=\frac{m\omega ab}{2m}=\frac{\omega ab}{2}
-   $$
-
-   因此：
-
-   $$
-   T=\frac{2\pi}{\omega}
-   $$
-
-   $$
-   t-t_0=\int_{r_0}^{r}\frac{dr}{v}=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m}-\frac{L^2}{m^2r^2}-\omega^2r^2} }
-   $$
-
-   无量纲化，即：
-
-   $$
-   2\omega(t-t_0)=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m\omega^2}-\frac{L^2}{m^2\omega^2r^2}-r^2} }
-   =\int_{r_0}^{r}\frac{dr}{\sqrt{(a^2+b^2)^2-\frac{a^2b^2}{r^2}-r^2} }
-   $$
-
-   令：$s=r^2$，整理得：
-
-   $$
-   2\omega(t-t_0)=\int_{s_0}^{s}\frac{ds}{\sqrt{\frac14(a^2-b^2)^2-[s-\frac12(a^2+b^2)]^2} }
-   $$
-
-   令：
-
-   $$
-   s-\frac12(a^2+b^2)=-\frac12\cos\Theta
-   $$
-
-   积分上式得到：
-
-   $$
-   2\omega(t-t_0)=\Theta-\Theta_0
-   $$
-
-   因此，得到（$\Theta_0$ 已吸收到 $t_0$ 中）：
-
-   $$
-   \begin{aligned}
-   r^2&=\frac12(a^2+b^2)-\frac12\cos 2\omega(t-t_0)\\
-   &=\frac{E}{m\omega^2}\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2} }\cos 2\omega\left(t-t_0\right)\right]
-   \end{aligned}
-   $$
-
-3. (a) 水平方向的动量守恒给出：
-
-   $$
-   v_0\sin\theta_0=v_1\sin\theta_1
-   $$
-
-   垂直方向的能量守恒给出：
-
-   $$
-   E=\frac12 mv_0^2=\frac12 mv_1^2-V_1
-   $$
-
-   根据上两式，易得：
-
-   $$
-   \frac{\sin\theta_0}{\sin\theta_1}=\frac{v_1}{v_0}=\sqrt{1+\frac{V_1}{E} }\equiv n
-   $$
-
-   (b) 根据“折射定律”有：
-
-   $$
-   \sin\theta_0=\frac{b}{a},\quad \sin\theta_1=\frac1n\sin\theta_0=\frac{b}{na}
-   $$
-
-   散射角 $\Theta$ 为：
-
-   $$
-   \Theta=2(\theta_0-\theta_1)
-   $$
-
-   即：
-
-   $$
-   \begin{aligned}
-   \cos(\Theta/2)&=\cos\theta_0\cos\theta_1+\sin\theta_0\sin\theta_1\\
-   &-\sqrt{1-\frac{b^2}{a^2} }\sqrt{1-\frac{b^2}{n^2a^2} }+\frac{b^2}{na^2}.
-   \end{aligned}
-   $$
-
-   根据上式，整理得到：
-
-   $$
-   \frac{b^2}{a^2}=\frac{n^2\sin^2\Theta/2}{n^2+1-2n\cos\Theta/2}
-   $$
-
-   (c) 微分散射截面的定义为：
-
-   $$
-   \frac{d\sigma}{d\Omega}=\frac{b}{\sin\Theta}\left|\frac{db}{d\Theta}\right|
-   $$
-
-   最终得到：
-
-   $$
-   \frac{d\sigma}{d\Omega}=\frac{n^2a^2}{4\cos(\Theta/2)}\frac{(n\cos(\Theta/2)-1)(n-\cos(\Theta/2))}{\left(n^2+1-2n\cos(\Theta/2)\right)^2}
-   $$
-
-4. 如图所示，选用 $(\theta_1,\theta_2)$ 为广义坐标，则近似到二阶小量，系统的动能和势能分别为：
-
-   $$
-   \begin{aligned}
-   T&=\frac12 ml^2(\dot\theta_1^{\,2}+\dot\theta_2^{\,2})\\
-   V&=\frac12 mgl(\theta_1^2+\theta_2^2)+\frac12 kl^2(\theta_1-\theta_2)^2
-   \end{aligned}
-   $$
-
-   动力学方程为：
-
-   $$
-   \begin{bmatrix} ml^2 & 0\\ 0 & ml^2\end{bmatrix}
-   \begin{bmatrix}\ddot\theta_1\\ \ddot\theta_2\end{bmatrix}
-   +\begin{bmatrix} mgl+kl^2 & -kl^2\\ -kl^2 & mgl+kl^2\end{bmatrix}
-   \begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=0
-   $$
-
-   假设试探解的形式为：
-
-   $$
-   \begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=\begin{bmatrix}c_1\\ c_2\end{bmatrix}\cos(\omega t+\varphi)
-   $$
-
-   代入到动力学方程中，得到本征的振动频率为：
-
-   $$
-   \omega_1=\sqrt{\frac{g}{l} },\quad \omega_2=\sqrt{\frac{g}{l}+\frac{2k}{m} }
-   $$
-
-   以及最终的振动解为：
-
-   $$
-   \begin{aligned}
-   \theta_1(t)&=a\cos\left(\omega_1t+\varphi_1\right)+b\cos\left(\omega_2t+\varphi_2\right)\\
-   \theta_2(t)&=a\cos\left(\omega_1t+\varphi_1\right)-b\cos\left(\omega_2t+\varphi_2\right)
-   \end{aligned}
-   $$
-
-   进一步得到简正坐标：
-
-   $$
-   \begin{aligned}
-   a\cos\left(\omega_1t+\varphi_1\right)&=\frac12\left(\theta_1+\theta_2\right)\equiv\xi_1(t)\\
-   b\cos\left(\omega_2t+\varphi_2\right)&=\frac12\left(\theta_1-\theta_2\right)\equiv\xi_2(t)
-   \end{aligned}
-   $$
-
-5. 第一次期中考试的时候，我们得到粒子的动能：
-
-   $$
-   L=T=\frac12 m\left(\dot x^2+\dot y^2\right)=\frac12 m\left[R^2\omega^2+2R\ell\omega(\omega+\dot\theta)\cos\theta+\ell^2(\omega+\dot\theta)^2\right]
-   $$
-
-   正则动量为：
-
-   $$
-   p_\theta=\frac{\partial L}{\partial\dot\theta}=mR\ell\omega\cos\theta+m\ell^2(\omega+\dot\theta)
-   $$
-
-   反解得：
-
-   $$
-   \dot\theta=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega
-   $$
-
-   经过勒让德变换，得到系统的哈密顿量：
-
-   $$
-   H=P_\theta\dot\theta-L=\frac{P_\theta^2}{2ml}-\left(\frac{R}{l}\cos\theta+1\right)\omega P_\theta+\frac12 m\omega^2R^2(\cos^2\theta-1)
-   $$
-
-   代入哈密顿正则方程，得到：
-
-   $$
-   \begin{aligned}
-   \dot\theta&=\frac{\partial H}{\partial p_\theta}=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega\\
-   \dot p_\theta&=-\frac{\partial H}{\partial\theta}=-mR\omega^2l\sin\theta-mR\omega l\sin\theta\,\dot\theta
-   \end{aligned}
-   $$
-
-   两式联立得：
-
-   $$
-   ml^2\ddot\theta=-mR\omega^2l\sin\theta
-   $$
-
-   次方程与单摆运动方程一致，等价的重力加速度为：
-
-   $$
-   g=R\omega^2
-   $$
+<div class="exam-body" v-pre>
+<div class="center">
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/theoretical-mechanics/2021-fall-midterm2-yyf-answers-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
+<p><span>图 1：第 3 题：粒子分别入射到半无限大平面吸引势场以及球形吸引势场中。第 4 题：耦合双单摆。</span></p>
+</div>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><span class="tex-math tex-display">p_x=\frac{\partial L}{\partial\dot x}=m\dot x-\frac{eB}{2c}y,\quad
+p_y=\frac{\partial L}{\partial\dot y}=m\dot y+\frac{eB}{2c}x,\quad
+p_z=\frac{\partial L}{\partial\dot z}=m\dot z</span> (a) 作如下操作：沿着任一方向 <span class="tex-math">(\alpha,\beta,\gamma)</span> 平行移动，即： <span class="tex-math tex-display">x_\epsilon=x+\alpha\epsilon,\quad y_\epsilon=y+\beta\epsilon,\quad z_\epsilon=z+\gamma\epsilon</span> 因此： <span class="tex-math tex-display">\delta x=\alpha,\quad \delta y=\beta,\quad \delta z=\gamma,\quad \delta\dot x=\delta\dot y=\delta\dot z=0</span> 在此平行移动操作下， <span class="tex-math tex-display">\delta L=\frac{d}{dt}\frac{eB}{2c}\left(\alpha y-\beta x\right)\equiv\frac{d}{dt}l</span> 最终 Noether 荷为： <span class="tex-math tex-display">Q=p_x\delta x+p_y\delta y+p_z\delta z-l=\left(m\dot x-\frac{eB}{c}y\right)\alpha+\left(m\dot y+\frac{eB}{c}x\right)\beta+m\dot z\gamma</span> 因为 <span class="tex-math">(\alpha,\beta,\gamma)</span> 任意，因此： <span class="tex-math tex-display">m\dot x-\frac{eB}{c}y=const.,\quad m\dot y+\frac{eB}{c}x=const.,\quad m\dot z=const.</span> (b) 绕 <span class="tex-math">z</span> 轴作转动操作，即： <span class="tex-math tex-display">x_\epsilon=x\cos\epsilon+y\sin\epsilon,\quad y_\epsilon=-x\sin\epsilon+y\cos\epsilon,\quad z_\epsilon=z</span> 则： <span class="tex-math tex-display">\delta x=y,\quad\delta y=-x,\quad\delta z=0;\quad \delta\dot x=\dot y,\quad\delta\dot y=-\dot x,\quad\delta\dot z=0.</span> 易证，在此转动操作下， <span class="tex-math tex-display">\delta L=m(\dot x\delta\dot x+\dot y\delta\dot y+\dot z\delta\dot z)+\frac{eB}{2c}\left(\delta x\dot y+x\delta\dot y-\delta y\dot x-y\delta\dot x\right)=0</span> 最终 Noether 荷为： <span class="tex-math tex-display">Q=p_x\delta x+p_y\delta y+p_z\delta z=m(x\dot y-x\dot y)-\frac{eB}{2c}(x^2+y^2)</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>(a) <span class="tex-math tex-display">\theta-\theta_0=\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{2mV(r)}{L^2}}}
+=\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{m^2\omega^2r^2}{L^2}}}</span> 令：<span class="tex-math">u=1/r</span>， <span class="tex-math tex-display">\begin{aligned}
+\theta-\theta_0&amp;=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{2mE}{L^2}u^2-u^4-\frac{m^2\omega^2}{L^2}}}\\
+&amp;=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{m^2E^2}{L^4}\left(1-\frac{\omega^2L^2}{E^2}\right)-\left(u^2-\frac{mE}{L^2}\right)^2}}
+\end{aligned}</span> 令： <span class="tex-math tex-display">u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos\Theta</span> 易得： <span class="tex-math tex-display">\theta-\theta_0=\frac12(\Theta-\Theta_0)</span> 因此： <span class="tex-math tex-display">u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2(\theta-\theta_0)</span> 注意，其中 <span class="tex-math">\Theta_0</span> 已经吸收到 <span class="tex-math">\theta_0</span> 中去了。进一步整理得： <span class="tex-math tex-display">\frac{L^2}{mE}\frac{1}{r^2}=1+\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2(\theta-\theta_0)</span> (b) 在上式中，令： <span class="tex-math tex-display">x=r\cos(\theta-\theta_0),\quad y=r\sin(\theta-\theta_0)</span> 则轨道方程改写为： <span class="tex-math tex-display">\frac{L^2}{mE}=\left[1+\sqrt{1-\frac{\omega^2L^2}{E^2}}\right]x^2+\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2}}\right]y^2</span> 显然，该方程为椭圆方程，椭圆的半长轴和半短轴分别为： <span class="tex-math tex-display">a^2=\frac{L^2/mE}{1-\sqrt{1-\omega^2L^2/E^2}},\quad
+b^2=\frac{L^2/mE}{1+\sqrt{1-\omega^2L^2/E^2}}</span> 易得： <span class="tex-math tex-display">a^2b^2=\frac{L^2}{m^2\omega^2},\quad \frac{1}{a^2}+\frac{1}{b^2}=\frac{2mE}{L^2}</span> 因此： <span class="tex-math tex-display">E=\frac12 m\omega^2(a^2+b^2),\quad L=m\omega ab</span> (c) 根据开普勒第二定律，即角动量守恒定律有（<span class="tex-math">T</span> 为轨道周期）： <span class="tex-math tex-display">\frac{\pi ab}{T}=\frac{L}{2m}=\frac{m\omega ab}{2m}=\frac{\omega ab}{2}</span> 因此： <span class="tex-math tex-display">T=\frac{2\pi}{\omega}</span> <span class="tex-math tex-display">t-t_0=\int_{r_0}^{r}\frac{dr}{v}=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m}-\frac{L^2}{m^2r^2}-\omega^2r^2}}</span> 无量纲化，即： <span class="tex-math tex-display">2\omega(t-t_0)=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m\omega^2}-\frac{L^2}{m^2\omega^2r^2}-r^2}}
+=\int_{r_0}^{r}\frac{dr}{\sqrt{(a^2+b^2)^2-\frac{a^2b^2}{r^2}-r^2}}</span> 令：<span class="tex-math">s=r^2</span>，整理得： <span class="tex-math tex-display">2\omega(t-t_0)=\int_{s_0}^{s}\frac{ds}{\sqrt{\frac14(a^2-b^2)^2-[s-\frac12(a^2+b^2)]^2}}</span> 令： <span class="tex-math tex-display">s-\frac12(a^2+b^2)=-\frac12\cos\Theta</span> 积分上式得到： <span class="tex-math tex-display">2\omega(t-t_0)=\Theta-\Theta_0</span> 因此，得到（<span class="tex-math">\Theta_0</span> 已吸收到 <span class="tex-math">t_0</span> 中）： <span class="tex-math tex-display">\begin{aligned}
+r^2&amp;=\frac12(a^2+b^2)-\frac12\cos 2\omega(t-t_0)\\
+&amp;=\frac{E}{m\omega^2}\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2\omega\left(t-t_0\right)\right]
+\end{aligned}</span></p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>(a) 水平方向的动量守恒给出： <span class="tex-math tex-display">v_0\sin\theta_0=v_1\sin\theta_1</span> 垂直方向的能量守恒给出： <span class="tex-math tex-display">E=\frac12 mv_0^2=\frac12 mv_1^2-V_1</span> 根据上两式，易得： <span class="tex-math tex-display">\frac{\sin\theta_0}{\sin\theta_1}=\frac{v_1}{v_0}=\sqrt{1+\frac{V_1}{E}}\equiv n</span> (b) 根据“折射定律”有： <span class="tex-math tex-display">\sin\theta_0=\frac{b}{a},\quad \sin\theta_1=\frac1n\sin\theta_0=\frac{b}{na}</span> 散射角 <span class="tex-math">\Theta</span> 为： <span class="tex-math tex-display">\Theta=2(\theta_0-\theta_1)</span> 即： <span class="tex-math tex-display">\begin{aligned}
+\cos(\Theta/2)&amp;=\cos\theta_0\cos\theta_1+\sin\theta_0\sin\theta_1\\
+&amp;-\sqrt{1-\frac{b^2}{a^2}}\sqrt{1-\frac{b^2}{n^2a^2}}+\frac{b^2}{na^2}.
+\end{aligned}</span> 根据上式，整理得到： <span class="tex-math tex-display">\frac{b^2}{a^2}=\frac{n^2\sin^2\Theta/2}{n^2+1-2n\cos\Theta/2}</span> (c) 微分散射截面的定义为： <span class="tex-math tex-display">\frac{d\sigma}{d\Omega}=\frac{b}{\sin\Theta}\left|\frac{db}{d\Theta}\right|</span> 最终得到： <span class="tex-math tex-display">\frac{d\sigma}{d\Omega}=\frac{n^2a^2}{4\cos(\Theta/2)}\frac{(n\cos(\Theta/2)-1)(n-\cos(\Theta/2))}{\left(n^2+1-2n\cos(\Theta/2)\right)^2}</span></p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>如图所示，选用 <span class="tex-math">(\theta_1,\theta_2)</span> 为广义坐标，则近似到二阶小量，系统的动能和势能分别为： <span class="tex-math tex-display">\begin{aligned}
+T&amp;=\frac12 ml^2(\dot\theta_1^{\,2}+\dot\theta_2^{\,2})\\
+V&amp;=\frac12 mgl(\theta_1^2+\theta_2^2)+\frac12 kl^2(\theta_1-\theta_2)^2
+\end{aligned}</span> 动力学方程为： <span class="tex-math tex-display">\begin{bmatrix} ml^2 &amp; 0\\ 0 &amp; ml^2\end{bmatrix}
+\begin{bmatrix}\ddot\theta_1\\ \ddot\theta_2\end{bmatrix}
++\begin{bmatrix} mgl+kl^2 &amp; -kl^2\\ -kl^2 &amp; mgl+kl^2\end{bmatrix}
+\begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=0</span> 假设试探解的形式为： <span class="tex-math tex-display">\begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=\begin{bmatrix}c_1\\ c_2\end{bmatrix}\cos(\omega t+\varphi)</span> 代入到动力学方程中，得到本征的振动频率为： <span class="tex-math tex-display">\omega_1=\sqrt{\frac{g}{l}},\quad \omega_2=\sqrt{\frac{g}{l}+\frac{2k}{m}}</span> 以及最终的振动解为： <span class="tex-math tex-display">\begin{aligned}
+\theta_1(t)&amp;=a\cos\left(\omega_1t+\varphi_1\right)+b\cos\left(\omega_2t+\varphi_2\right)\\
+\theta_2(t)&amp;=a\cos\left(\omega_1t+\varphi_1\right)-b\cos\left(\omega_2t+\varphi_2\right)
+\end{aligned}</span> 进一步得到简正坐标： <span class="tex-math tex-display">\begin{aligned}
+a\cos\left(\omega_1t+\varphi_1\right)&amp;=\frac12\left(\theta_1+\theta_2\right)\equiv\xi_1(t)\\
+b\cos\left(\omega_2t+\varphi_2\right)&amp;=\frac12\left(\theta_1-\theta_2\right)\equiv\xi_2(t)
+\end{aligned}</span></p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>第一次期中考试的时候，我们得到粒子的动能： <span class="tex-math tex-display">L=T=\frac12 m\left(\dot x^2+\dot y^2\right)=\frac12 m\left[R^2\omega^2+2R\ell\omega(\omega+\dot\theta)\cos\theta+\ell^2(\omega+\dot\theta)^2\right]</span> 正则动量为： <span class="tex-math tex-display">p_\theta=\frac{\partial L}{\partial\dot\theta}=mR\ell\omega\cos\theta+m\ell^2(\omega+\dot\theta)</span> 反解得： <span class="tex-math tex-display">\dot\theta=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega</span> 经过勒让德变换，得到系统的哈密顿量： <span class="tex-math tex-display">H=P_\theta\dot\theta-L=\frac{P_\theta^2}{2ml}-\left(\frac{R}{l}\cos\theta+1\right)\omega P_\theta+\frac12 m\omega^2R^2(\cos^2\theta-1)</span> 代入哈密顿正则方程，得到： <span class="tex-math tex-display">\begin{aligned}
+\dot\theta&amp;=\frac{\partial H}{\partial p_\theta}=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega\\
+\dot p_\theta&amp;=-\frac{\partial H}{\partial\theta}=-mR\omega^2l\sin\theta-mR\omega l\sin\theta\,\dot\theta
+\end{aligned}</span> 两式联立得： <span class="tex-math tex-display">ml^2\ddot\theta=-mR\omega^2l\sin\theta</span> 次方程与单摆运动方程一致，等价的重力加速度为： <span class="tex-math tex-display">g=R\omega^2</span></p>
+</dd>
+</dl>
+</div>

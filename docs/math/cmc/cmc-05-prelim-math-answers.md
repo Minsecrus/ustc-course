@@ -12,179 +12,68 @@ title: "第 5 届全国大学生数学竞赛初赛（数学类）试卷参考解
 
 ## 一、（本题 15 分）
 
-以 $C_1$ 为圆心，$O$ 为原点建立直角坐标系，使得初始切点 $P=(0,r)$. 将圆 $C_2$ 沿 $C_1$ 的圆周滚动到 $Q$ 点，记角 $\angle POQ=\theta$，则 $Q=(r\sin\theta,r\cos\theta)$. 令 $l_Q$ 为 $C_1$ 在 $Q$ 点的切线，它的单位法向量为 $\vec{n}=(\sin\theta,\cos\theta)$. 这时，$P$ 点运动到 $P$ 关于直线 $l_Q$ 的对称点 $P'=P(\theta)$ 处.
-
-于是，有 $\overrightarrow{OP'}=\overrightarrow{OP}+\overrightarrow{PP'}=\overrightarrow{OP}-2\bigl(\overrightarrow{QP}\cdot\vec{n}\bigr)\vec{n}$. 故 $P$ 点的运动轨迹曲线（心脏线）为
-
-$$
-P(\theta)=P'=\bigl(2r(1-\cos\theta)\sin\theta,\ r+2r(1-\cos\theta)\cos\theta\bigr),\quad 0\le\theta\le 2\pi.
-$$
-
-容易得到，圆 $C$ 的反演变换的坐标表示为
-
-$$
-(\tilde{x},\tilde{y})=(0,r)+\frac{R^2}{x^2+(y-r)^2}(x,\,y-r).
-$$
-
-将 $(x,y)=P(\theta)$ 代入，得到
-
-$$
-(\tilde{x},\tilde{y})=\left(\frac{R^2\sin\theta}{2r(1-\cos\theta)},\ \frac{R^2\cos\theta}{2r(1-\cos\theta)}+r\right).
-$$
-
-直接计算，得到抛物线方程为
-
-$$
-\tilde{y}=\frac{r}{R^2}\tilde{x}^2+\left(r-\frac{R^2}{4r}\right).
-$$
+<div class="exam-body" v-pre>
+<p>以 <span class="tex-math">C_1</span> 为圆心，<span class="tex-math">O</span> 为原点建立直角坐标系，使得初始切点 <span class="tex-math">P=(0,r)</span>. 将圆 <span class="tex-math">C_2</span> 沿 <span class="tex-math">C_1</span> 的圆周滚动到 <span class="tex-math">Q</span> 点，记角 <span class="tex-math">\angle POQ=\theta</span>，则 <span class="tex-math">Q=(r\sin\theta,r\cos\theta)</span>. 令 <span class="tex-math">l_Q</span> 为 <span class="tex-math">C_1</span> 在 <span class="tex-math">Q</span> 点的切线，它的单位法向量为 <span class="tex-math">\vec{n}=(\sin\theta,\cos\theta)</span>. 这时，<span class="tex-math">P</span> 点运动到 <span class="tex-math">P</span> 关于直线 <span class="tex-math">l_Q</span> 的对称点 <span class="tex-math">P'=P(\theta)</span> 处.</p>
+<p>于是，有 <span class="tex-math">\overrightarrow{OP'}=\overrightarrow{OP}+\overrightarrow{PP'}=\overrightarrow{OP}-2\bigl(\overrightarrow{QP}\cdot\vec{n}\bigr)\vec{n}</span>. 故 <span class="tex-math">P</span> 点的运动轨迹曲线（心脏线）为 <span class="tex-math tex-display">P(\theta)=P'=\bigl(2r(1-\cos\theta)\sin\theta,\ r+2r(1-\cos\theta)\cos\theta\bigr),\quad 0\le\theta\le 2\pi.</span> 容易得到，圆 <span class="tex-math">C</span> 的反演变换的坐标表示为 <span class="tex-math tex-display">(\tilde{x},\tilde{y})=(0,r)+\frac{R^2}{x^2+(y-r)^2}(x,\,y-r).</span> 将 <span class="tex-math">(x,y)=P(\theta)</span> 代入，得到 <span class="tex-math tex-display">(\tilde{x},\tilde{y})=\left(\frac{R^2\sin\theta}{2r(1-\cos\theta)},\ \frac{R^2\cos\theta}{2r(1-\cos\theta)}+r\right).</span> 直接计算，得到抛物线方程为 <span class="tex-math tex-display">\tilde{y}=\frac{r}{R^2}\tilde{x}^2+\left(r-\frac{R^2}{4r}\right).</span></p>
+</div>
 
 ## 二、（本题 10 分）
 
-设 $B(t)$ 的第 $i$ 列为 $B_i(t),\ i=1,2,\cdots,n$.
-
-断言：$t-t_0$ 是 $d(t),d_1(t),\cdots,d_n(t)$ 的公因式.
-
-反证. 不失一般性，设 $d_1(t_0)\neq 0$，于是
-
-$$
-\text{秩}\bigl[B(t_0),b(t_0)\bigr]=n,\quad \text{因为 } d_1(t_0)\neq 0.
-$$
-
-注意到秩 $B(t_0)\le n-1$，结果
-
-$$
-\text{增广阵}\bigl[B(t_0),b(t_0)\bigr]\text{的秩}\neq B(t_0)\text{的秩},
-$$
-
-从而 $B(t_0)X=b(t_0)$ 不相容. 矛盾.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">B(t)</span> 的第 <span class="tex-math">i</span> 列为 <span class="tex-math">B_i(t),\ i=1,2,\cdots,n</span>.</p>
+<p>断言：<span class="tex-math">t-t_0</span> 是 <span class="tex-math">d(t),d_1(t),\cdots,d_n(t)</span> 的公因式.</p>
+<p>反证. 不失一般性，设 <span class="tex-math">d_1(t_0)\neq 0</span>，于是 <span class="tex-math tex-display">\text{秩}\bigl[B(t_0),b(t_0)\bigr]=n,\quad \text{因为 } d_1(t_0)\neq 0.</span> 注意到秩 <span class="tex-math">B(t_0)\le n-1</span>，结果 <span class="tex-math tex-display">\text{增广阵}\bigl[B(t_0),b(t_0)\bigr]\text{的秩}\neq B(t_0)\text{的秩},</span> 从而 <span class="tex-math">B(t_0)X=b(t_0)</span> 不相容. 矛盾.</p>
+</div>
 
 ## 三、（本题 15 分）
 
-(1) 由条件 $0<x_2=f(x_1)<x_1$，归纳可证得 $0<x_{n+1}<x_n$，于是 $\{x_n\}$ 有极限，设为 $x_0$. 由 $f$ 的连续性及 $x_{n+1}=f(x_n)$，得 $x_0=f(x_0)$. 又因为当 $x>0$ 时，$f(x)>x$（原文如此），所以只有 $x_0=0$，即 $\lim\limits_{n\to\infty}x_n=0$.
-
-(2) 由 Stolz 定理和 L'Hospital 法则，
-
-$$
-\begin{aligned}
-\lim_{n\to\infty}nx_n
-  &=\lim_{n\to\infty}\frac{n}{1/x_n}=\lim_{n\to\infty}\frac{1}{1/x_{n+1}-1/x_n}\\
-  &=\lim_{n\to\infty}\frac{x_nx_{n+1} }{x_n-x_{n+1} }=\lim_{n\to\infty}\frac{x_nf(x_n)}{x_n-f(x_n)}=\lim_{x\to 0}\frac{xf(x)}{x-f(x)}\\
-  &=\lim_{x\to 0}\frac{f(x)+xf'(x)}{1-f'(x)}=\lim_{x\to 0}\frac{2f'(x)+xf''(x)}{-f''(x)}=-\frac{2}{f''(0)}.
-\end{aligned}
-$$
+<div class="exam-body" v-pre>
+<p>(1) 由条件 <span class="tex-math">0&lt;x_2=f(x_1)&lt;x_1</span>，归纳可证得 <span class="tex-math">0&lt;x_{n+1}&lt;x_n</span>，于是 <span class="tex-math">\{x_n\}</span> 有极限，设为 <span class="tex-math">x_0</span>. 由 <span class="tex-math">f</span> 的连续性及 <span class="tex-math">x_{n+1}=f(x_n)</span>，得 <span class="tex-math">x_0=f(x_0)</span>. 又因为当 <span class="tex-math">x&gt;0</span> 时，<span class="tex-math">f(x)&gt;x</span>（原文如此），所以只有 <span class="tex-math">x_0=0</span>，即 <span class="tex-math">\lim\limits_{n\to\infty}x_n=0</span>.</p>
+<p>(2) 由 Stolz 定理和 L’Hospital 法则， <span class="tex-math tex-display">\begin{align*}
+  \lim_{n\to\infty}nx_n
+  &amp;=\lim_{n\to\infty}\frac{n}{1/x_n}=\lim_{n\to\infty}\frac{1}{1/x_{n+1}-1/x_n}\\
+  &amp;=\lim_{n\to\infty}\frac{x_nx_{n+1}}{x_n-x_{n+1}}=\lim_{n\to\infty}\frac{x_nf(x_n)}{x_n-f(x_n)}=\lim_{x\to 0}\frac{xf(x)}{x-f(x)}\\
+  &amp;=\lim_{x\to 0}\frac{f(x)+xf'(x)}{1-f'(x)}=\lim_{x\to 0}\frac{2f'(x)+xf''(x)}{-f''(x)}=-\frac{2}{f''(0)}.
+\end{align*}</span></p>
+</div>
 
 ## 四、（本题 15 分）
 
-若结论不对，则存在 $x_0>0$ 使得当 $x\ge x_0$ 时，有
-
-$$
-f'(x)\ge f(ax)>0.
-$$
-
-于是当 $x>x_0$ 时，$f(x)$ 严格递增，且由微分中值定理，有
-
-$$
-f(ax)-f(x)=f'(\xi)(a-1)x\ge f(a\xi)(a-1)x>f(ax)(a-1)x.
-$$
-
-但这对于 $x>\dfrac{1}{a-1}$ 是不能成立的.
+<div class="exam-body" v-pre>
+<p>若结论不对，则存在 <span class="tex-math">x_0&gt;0</span> 使得当 <span class="tex-math">x\ge x_0</span> 时，有 <span class="tex-math tex-display">f'(x)\ge f(ax)&gt;0.</span> 于是当 <span class="tex-math">x&gt;x_0</span> 时，<span class="tex-math">f(x)</span> 严格递增，且由微分中值定理，有 <span class="tex-math tex-display">f(ax)-f(x)=f'(\xi)(a-1)x\ge f(a\xi)(a-1)x&gt;f(ax)(a-1)x.</span> 但这对于 <span class="tex-math">x&gt;\dfrac{1}{a-1}</span> 是不能成立的.</p>
+</div>
 
 ## 五、（本题 20 分）
 
-由于 $f$ 为偶函数，可得 $\displaystyle\int_{-1}^{1}f(x)g(x)\,\mathrm{d} x=\int_{-1}^{1}f(x)g(-x)\,\mathrm{d} x$. 因而
-
-$$
-\begin{aligned}
-    2\int_{-1}^{1}f(x)g(x)\,\mathrm{d} x&=\int_{-1}^{1}f(x)\bigl(g(x)+g(-x)\bigr)\,\mathrm{d} x\\
-    &=2\int_{0}^{1}f(x)\bigl(g(x)+g(-x)\bigr)\,\mathrm{d} x.
-  \end{aligned}\tag{1}
-$$
-
-因为 $g$ 是 $[-1,1]$ 上的凸函数，所以函数 $h(x)=g(x)+g(-x)$ 在 $[0,1]$ 上递增，故对任意 $x,y\in[0,1]$，有 $\bigl(f(x)-f(y)\bigr)\bigl(h(x)-h(y)\bigr)\ge 0$. 因而
-
-$$
-\int_0^1\!\!\int_0^1\bigl(f(x)-f(y)\bigr)\bigl(h(x)-h(y)\bigr)\,\mathrm{d} x\,\mathrm{d} y\ge 0.
-$$
-
-由此可得
-
-$$
-\begin{aligned}
-2\int_0^1 f(x)h(x)\,\mathrm{d} x&\ge 2\int_0^1 f(x)\,\mathrm{d} x\cdot\int_0^1 h(x)\,\mathrm{d} x\\
-  &=\frac12\int_{-1}^{1}f(x)\,\mathrm{d} x\cdot\int_{-1}^{1}h(x)\,\mathrm{d} x=\int_{-1}^{1}f(x)\,\mathrm{d} x\cdot\int_{-1}^{1}g(x)\,\mathrm{d} x.
-\end{aligned}
-$$
-
-结合 (1) 即得结论.
+<div class="exam-body" v-pre>
+<p>由于 <span class="tex-math">f</span> 为偶函数，可得 <span class="tex-math">\displaystyle\int_{-1}^{1}f(x)g(x)\,\mathrm{d}x=\int_{-1}^{1}f(x)g(-x)\,\mathrm{d}x</span>. 因而 <span class="tex-math tex-display">\begin{aligned}
+    2\int_{-1}^{1}f(x)g(x)\,\mathrm{d}x&amp;=\int_{-1}^{1}f(x)\bigl(g(x)+g(-x)\bigr)\,\mathrm{d}x\\
+    &amp;=2\int_{0}^{1}f(x)\bigl(g(x)+g(-x)\bigr)\,\mathrm{d}x.
+  \end{aligned}\tag{1}</span> 因为 <span class="tex-math">g</span> 是 <span class="tex-math">[-1,1]</span> 上的凸函数，所以函数 <span class="tex-math">h(x)=g(x)+g(-x)</span> 在 <span class="tex-math">[0,1]</span> 上递增，故对任意 <span class="tex-math">x,y\in[0,1]</span>，有 <span class="tex-math">\bigl(f(x)-f(y)\bigr)\bigl(h(x)-h(y)\bigr)\ge 0</span>. 因而 <span class="tex-math tex-display">\int_0^1\!\!\int_0^1\bigl(f(x)-f(y)\bigr)\bigl(h(x)-h(y)\bigr)\,\mathrm{d}x\,\mathrm{d}y\ge 0.</span> 由此可得 <span class="tex-math tex-display">\begin{align*}
+  2\int_0^1 f(x)h(x)\,\mathrm{d}x&amp;\ge 2\int_0^1 f(x)\,\mathrm{d}x\cdot\int_0^1 h(x)\,\mathrm{d}x\\
+  &amp;=\frac12\int_{-1}^{1}f(x)\,\mathrm{d}x\cdot\int_{-1}^{1}h(x)\,\mathrm{d}x=\int_{-1}^{1}f(x)\,\mathrm{d}x\cdot\int_{-1}^{1}g(x)\,\mathrm{d}x.
+\end{align*}</span> 结合 (1) 即得结论.</p>
+</div>
 
 ## 六、（本题 25 分）
 
-(1) $\forall A,B\in\Gamma_r$ 表明 $A$ 可以表示为 $A=PBQ$，其中 $P,Q$ 可逆. 结果 $\phi(A)=\phi(P)\phi(B)\phi(Q)$，从而秩 $\phi(A)\le$ 秩 $\phi(B)$；对称地有，秩 $\phi(B)\le$ 秩 $\phi(A)$；即有秩 $\phi(A)=$ 秩 $\phi(B)$ 成立.
-
-(2) 考察矩阵集合 $\bigl\{\phi(E_{ij})\mid i,j=1,2,\cdots,n\bigr\}$. 考察 $\phi(E_{11}),\cdots,\phi(E_{nn})$. 由 (1) 知 $\phi(E_{ij})$ 为非零阵，特别地，$\phi(E_{ii})$ 为非零幂等阵，故存在单位特征向量 $w_i$ 使得
-
-$$
-\phi(E_{ii})w_i=w_i,\quad i=1,2,\cdots,n.
-$$
-
-从而得向量值 $w_1,w_2,\cdots,w_n$.
-
-此向量组有如下性质：
-
-a) $\phi(E_{ii})w_k=\begin{cases}\phi(E_{ii})\phi(E_{kk})w_k=\phi(E_{ii}E_{kk})w_k=0, & k\neq i,\\ w_i, & k=i.\end{cases}$
-
-b) $w_1,w_2,\cdots,w_n$ 线性无关，从而构成 $R^n$ 的基，矩阵 $W=[w_1,w_2,\cdots,w_n]$ 为可逆矩阵.
-
-事实上，$x_1w_1+x_2w_2+\cdots+x_nw_n=0$，则在两边用 $\phi(E_{ii})$ 作用之，得
-
-$$
-x_i=0,\quad i=1,2,\cdots,n.
-$$
-
-c) 当 $k\neq j$ 时，$\phi(E_{ij})w_k=\phi(E_{ij})\phi(E_{kk})w_k=\phi(E_{ij}E_{kk})w_k=0$；
-
-当 $k=j$ 时，$\phi(E_{ij})w_k=b_{1j}w_1+\cdots+b_{ij}w_i+\cdots+b_{nj}w_n$.
-
-两边分别用 $\phi(E_{11}),\cdots,\phi(E_{i-1,i-1}),\phi(E_{i+1,i+1}),\cdots,\phi(E_{nn})$ 作用，得
-
-$$
-\begin{aligned}
-0&=\phi(E_{11}E_{ij})w_j=\phi(E_{11})\phi(E_{ij})w_k=b_{1j}w_1,\ \cdots,\\
-  0&=\phi(E_{nn}E_{ij})w_j=\phi(E_{nn})\bigl(b_{1j}w_1+\cdots+b_{ij}w_i+\cdots+b_{nj}w_n\bigr)=b_{nj}w_n,
-\end{aligned}
-$$
-
-即有 $b_{1j}=\cdots=b_{i-1,j}=b_{i+1,j}=\cdots=b_{nj}=0$. 从而 $\phi(E_{ij})w_j=b_{ij}w_i$.
-
-进一步，$b_{ij}\neq 0$，否则有 $\phi(E_{ij})[w_1,w_2,\cdots,w_n]=0$，导致 $\phi(E_{ij})$ 为零阵，不可能.
-这样通过计算 $\phi(E_{ij})w_j,\ i,j=1,2,\cdots,n$，我们得到 $n^2$ 个非零的实数：
-
-$$
-\begin{matrix}
-    b_{11} & \cdots & b_{1n}\\
-    \vdots & \vdots & \vdots\\
-    b_{n1} & \cdots & b_{nn}
-  \end{matrix}
-$$
-
-注意到 $E_{mr}E_{rs}=E_{ms}$，从而有
-
-$$
-b_{ms}w_m=\phi(E_{ms})w_s=\phi(E_{mr})\phi(E_{rs})w_s=\phi(E_{mr})b_{rs}w_r=b_{rs}b_{mr}w_m,
-$$
-
-因此有 $b_{mr}b_{rs}=b_{ms}$.
-
-最后，令 $v_i=b_{i1}w_i,\ i=1,2,\cdots,n$，则有
-
-$$
-\phi(E_{ij})v_k=\begin{cases}\phi(E_{ij})b_{j1}w_j=b_{j1}b_{ij}w_i=b_{i1}w_i=v_i, & k=j,\\ 0, & k\neq j.\end{cases}
-$$
-
-令 $R=[v_1,\cdots,v_n]$，则 $R=[w_1,\cdots,w_n]\begin{pmatrix}b_{11} & & \\ & \ddots & \\ & & b_{n1}\end{pmatrix}$ 为可逆矩阵，且
-
-$$
-\phi(E_{ij})R=\phi(E_{ij})[v_1,\cdots,v_n]=[0,\cdots,0,v_i,0,\cdots,0]=[v_1,\cdots,v_n]E_{ij},
-$$
-
-即 $\phi(E_{ij})=RE_{ij}R^{-1}$.
+<div class="exam-body" v-pre>
+<p>(1) <span class="tex-math">\forall A,B\in\Gamma_r</span> 表明 <span class="tex-math">A</span> 可以表示为 <span class="tex-math">A=PBQ</span>，其中 <span class="tex-math">P,Q</span> 可逆. 结果 <span class="tex-math">\phi(A)=\phi(P)\phi(B)\phi(Q)</span>，从而秩 <span class="tex-math">\phi(A)\le</span> 秩 <span class="tex-math">\phi(B)</span>；对称地有，秩 <span class="tex-math">\phi(B)\le</span> 秩 <span class="tex-math">\phi(A)</span>；即有秩 <span class="tex-math">\phi(A)=</span> 秩 <span class="tex-math">\phi(B)</span> 成立.</p>
+<p>(2) 考察矩阵集合 <span class="tex-math">\bigl\{\phi(E_{ij})\mid i,j=1,2,\cdots,n\bigr\}</span>. 考察 <span class="tex-math">\phi(E_{11}),\cdots,\phi(E_{nn})</span>. 由 (1) 知 <span class="tex-math">\phi(E_{ij})</span> 为非零阵，特别地，<span class="tex-math">\phi(E_{ii})</span> 为非零幂等阵，故存在单位特征向量 <span class="tex-math">w_i</span> 使得 <span class="tex-math tex-display">\phi(E_{ii})w_i=w_i,\quad i=1,2,\cdots,n.</span> 从而得向量值 <span class="tex-math">w_1,w_2,\cdots,w_n</span>.</p>
+<p>此向量组有如下性质：</p>
+<p>a) <span class="tex-math">\phi(E_{ii})w_k=\begin{cases}\phi(E_{ii})\phi(E_{kk})w_k=\phi(E_{ii}E_{kk})w_k=0, &amp; k\neq i,\\ w_i, &amp; k=i.\end{cases}</span></p>
+<p>b) <span class="tex-math">w_1,w_2,\cdots,w_n</span> 线性无关，从而构成 <span class="tex-math">R^n</span> 的基，矩阵 <span class="tex-math">W=[w_1,w_2,\cdots,w_n]</span> 为可逆矩阵.</p>
+<p>事实上，<span class="tex-math">x_1w_1+x_2w_2+\cdots+x_nw_n=0</span>，则在两边用 <span class="tex-math">\phi(E_{ii})</span> 作用之，得 <span class="tex-math tex-display">x_i=0,\quad i=1,2,\cdots,n.</span></p>
+<p>c) 当 <span class="tex-math">k\neq j</span> 时，<span class="tex-math">\phi(E_{ij})w_k=\phi(E_{ij})\phi(E_{kk})w_k=\phi(E_{ij}E_{kk})w_k=0</span>；</p>
+<p>当 <span class="tex-math">k=j</span> 时，<span class="tex-math">\phi(E_{ij})w_k=b_{1j}w_1+\cdots+b_{ij}w_i+\cdots+b_{nj}w_n</span>.</p>
+<p>两边分别用 <span class="tex-math">\phi(E_{11}),\cdots,\phi(E_{i-1,i-1}),\phi(E_{i+1,i+1}),\cdots,\phi(E_{nn})</span> 作用，得 <span class="tex-math tex-display">\begin{align*}
+  0&amp;=\phi(E_{11}E_{ij})w_j=\phi(E_{11})\phi(E_{ij})w_k=b_{1j}w_1,\ \cdots,\\
+  0&amp;=\phi(E_{nn}E_{ij})w_j=\phi(E_{nn})\bigl(b_{1j}w_1+\cdots+b_{ij}w_i+\cdots+b_{nj}w_n\bigr)=b_{nj}w_n,
+\end{align*}</span> 即有 <span class="tex-math">b_{1j}=\cdots=b_{i-1,j}=b_{i+1,j}=\cdots=b_{nj}=0</span>. 从而 <span class="tex-math">\phi(E_{ij})w_j=b_{ij}w_i</span>.</p>
+<p>进一步，<span class="tex-math">b_{ij}\neq 0</span>，否则有 <span class="tex-math">\phi(E_{ij})[w_1,w_2,\cdots,w_n]=0</span>，导致 <span class="tex-math">\phi(E_{ij})</span> 为零阵，不可能. 这样通过计算 <span class="tex-math">\phi(E_{ij})w_j,\ i,j=1,2,\cdots,n</span>，我们得到 <span class="tex-math">n^2</span> 个非零的实数： <span class="tex-math tex-display">\begin{matrix}
+    b_{11} &amp; \cdots &amp; b_{1n}\\
+    \vdots &amp; \vdots &amp; \vdots\\
+    b_{n1} &amp; \cdots &amp; b_{nn}
+  \end{matrix}</span> 注意到 <span class="tex-math">E_{mr}E_{rs}=E_{ms}</span>，从而有 <span class="tex-math tex-display">b_{ms}w_m=\phi(E_{ms})w_s=\phi(E_{mr})\phi(E_{rs})w_s=\phi(E_{mr})b_{rs}w_r=b_{rs}b_{mr}w_m,</span> 因此有 <span class="tex-math">b_{mr}b_{rs}=b_{ms}</span>.</p>
+<p>最后，令 <span class="tex-math">v_i=b_{i1}w_i,\ i=1,2,\cdots,n</span>，则有 <span class="tex-math tex-display">\phi(E_{ij})v_k=\begin{cases}\phi(E_{ij})b_{j1}w_j=b_{j1}b_{ij}w_i=b_{i1}w_i=v_i, &amp; k=j,\\ 0, &amp; k\neq j.\end{cases}</span> 令 <span class="tex-math">R=[v_1,\cdots,v_n]</span>，则 <span class="tex-math">R=[w_1,\cdots,w_n]\begin{pmatrix}b_{11} &amp; &amp; \\ &amp; \ddots &amp; \\ &amp; &amp; b_{n1}\end{pmatrix}</span> 为可逆矩阵，且 <span class="tex-math tex-display">\phi(E_{ij})R=\phi(E_{ij})[v_1,\cdots,v_n]=[0,\cdots,0,v_i,0,\cdots,0]=[v_1,\cdots,v_n]E_{ij},</span> 即 <span class="tex-math">\phi(E_{ij})=RE_{ij}R^{-1}</span>.</p>
+</div>

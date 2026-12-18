@@ -12,74 +12,46 @@ title: "2024 年秋季学期理论力学第一次期中试卷（袁业飞班）�
 
 ## 一、变分法与莫陪督原理（25 分）
 
-将 $V=mgy$ 代入作用量，发现作用量仅为 $y$ 坐标的泛函：
-
-$$
-S[y]=\int_A^B\sqrt{2m(E-mgy)}\,\mathrm{d} s
-$$
-
-故其变分可以表示为
-
-$$
-\begin{aligned}
-\delta S&=S[y+\delta y]-S[y]\\
-&=\int_A^B\Bigl[\sqrt{2m(E-mgy)}-\sqrt{2m\bigl(E-mg(y+\delta y)\bigr)}\Bigr]\,\mathrm{d} s\\
-&=\int_A^B\left(\frac{\mathrm{d} }{\mathrm{d}y}\sqrt{2m(E-mgy)}\right)\delta y\,\mathrm{d} s\\
-&=\int_A^B\left(-mg\sqrt{\frac{m}{2(E-mgy)} }\right)\delta y\,\mathrm{d} s
-\end{aligned}
-$$
-
-（原卷所附解答至此为止。）
+<div class="exam-body" v-pre>
+<p>将 <span class="tex-math">V=mgy</span> 代入作用量，发现作用量仅为 <span class="tex-math">y</span> 坐标的泛函： <span class="tex-math tex-display">S[y]=\int_A^B\sqrt{2m(E-mgy)}\,\mathrm{d}s</span> 故其变分可以表示为 <span class="tex-math tex-display">\begin{align*}
+\delta S&amp;=S[y+\delta y]-S[y]\\
+&amp;=\int_A^B\Bigl[\sqrt{2m(E-mgy)}-\sqrt{2m\bigl(E-mg(y+\delta y)\bigr)}\Bigr]\,\mathrm{d}s\\
+&amp;=\int_A^B\left(\frac{\mathrm{d}}{\mathrm{d}y}\sqrt{2m(E-mgy)}\right)\delta y\,\mathrm{d}s\\
+&amp;=\int_A^B\left(-mg\sqrt{\frac{m}{2(E-mgy)}}\right)\delta y\,\mathrm{d}s
+\end{align*}</span> （原卷所附解答至此为止。）</p>
+</div>
 
 ## 二、最小作用量原理（25 分）
 
-直接对作用量 $S$ 进行变分：
-
-$$
-\begin{aligned}
-\delta S&=\int_{t_0}^{t_1}\Bigl\{(\dot q_\alpha+\delta\dot q_\alpha)(p_\alpha+\delta p_\alpha)-H(q_\alpha+\delta q_\alpha,p_\alpha+\delta p_\alpha,t)-\bigl[\dot q_\alpha p_\alpha-H(q_\alpha,p_\alpha,t)\bigr]\Bigr\}\,\mathrm{d} t\\
-&=\int_{t_0}^{t_1}\left[\left(-\dot p_\alpha-\frac{\partial H}{\partial q_\alpha}\right)\delta q_\alpha+\left[q_\alpha-\frac{\partial H}{\partial p_\alpha}\right]\delta p_\alpha+\frac{\mathrm{d} }{\mathrm{d}t}(\delta q_\alpha p_\alpha)\right]\,\mathrm{d} t
-\end{aligned}
-$$
-
-考虑边界条件 $\delta q_\alpha(t_0)=0$, $\delta q_\alpha(t_1)=0$，最终得到：
-
-$$
-\delta S\simeq\int_{t_0}^{t_1}\left[\left(-\dot p_\alpha-\frac{\partial H}{\partial q_\alpha}\right)\delta q_\alpha+q_\alpha-\frac{\partial H}{\partial p_\alpha}\delta p_\alpha\right]\,\mathrm{d} t
-$$
-
-为满足 $\delta S=0$，应有：
-
-$$
-\begin{cases}
+<div class="exam-body" v-pre>
+<p>直接对作用量 <span class="tex-math">S</span> 进行变分： <span class="tex-math tex-display">\begin{align*}
+\delta S&amp;=\int_{t_0}^{t_1}\Bigl\{(\dot q_\alpha+\delta\dot q_\alpha)(p_\alpha+\delta p_\alpha)-H(q_\alpha+\delta q_\alpha,p_\alpha+\delta p_\alpha,t)-\bigl[\dot q_\alpha p_\alpha-H(q_\alpha,p_\alpha,t)\bigr]\Bigr\}\,\mathrm{d}t\\
+&amp;=\int_{t_0}^{t_1}\left[\left(-\dot p_\alpha-\frac{\partial H}{\partial q_\alpha}\right)\delta q_\alpha+\left[q_\alpha-\frac{\partial H}{\partial p_\alpha}\right]\delta p_\alpha+\frac{\mathrm{d}}{\mathrm{d}t}(\delta q_\alpha p_\alpha)\right]\,\mathrm{d}t
+\end{align*}</span> 考虑边界条件 <span class="tex-math">\delta q_\alpha(t_0)=0</span>, <span class="tex-math">\delta q_\alpha(t_1)=0</span>，最终得到： <span class="tex-math tex-display">\delta S\simeq\int_{t_0}^{t_1}\left[\left(-\dot p_\alpha-\frac{\partial H}{\partial q_\alpha}\right)\delta q_\alpha+q_\alpha-\frac{\partial H}{\partial p_\alpha}\delta p_\alpha\right]\,\mathrm{d}t</span> 为满足 <span class="tex-math">\delta S=0</span>，应有： <span class="tex-math tex-display">\begin{cases}
 \dfrac{\partial H}{\partial q_\alpha}=-\dot p_\alpha\\[2ex]
 \dfrac{\partial H}{\partial p_\alpha}=q_\alpha
-\end{cases}
-$$
-
-$\delta S$ 的被积函数中对时间的全导数项（边界项）为 $\delta q_\alpha p_\alpha$，故无需考虑 $\delta p_\alpha$ 的边界条件.
+\end{cases}</span> <span class="tex-math">\delta S</span> 的被积函数中对时间的全导数项（边界项）为 <span class="tex-math">\delta q_\alpha p_\alpha</span>，故无需考虑 <span class="tex-math">\delta p_\alpha</span> 的边界条件.</p>
+</div>
 
 ## 三、拉格朗日力学（25 分）
 
-1. 考虑在球坐标 $\{r,\phi,\theta\}$ 中描述行星的运动，则行星的拉格朗日量：
-
-   $$
-   \begin{aligned}
-   \mathcal{L}&=\frac12 m\left(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\right)-mV(r)\\
-   &=\frac12 m\left(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\right)+\frac{GmM_\odot}{r-\frac{2GM_\odot}{c^2} }
-   \end{aligned}
-   $$
-
-   Euler-Lagrange Eq.:
-
-   $$
-   \begin{gathered}
-   \frac{\mathrm{d} }{\mathrm{d}t}\frac{\partial\mathcal{L} }{\partial\dot r}=\frac{\partial\mathcal{L} }{\partial r}\Longrightarrow\ddot r=r(\dot\theta^2+\sin^2\theta\,\dot\phi^2)-\frac{GM_\odot}{(r-R_s)^2}\\
-   \frac{\mathrm{d} }{\mathrm{d}t}\frac{\partial\mathcal{L} }{\partial\dot\theta}=\frac{\partial\mathcal{L} }{\partial\theta}\Longrightarrow 2r\dot r\dot\theta+r^2\ddot\theta=r^2\dot\phi^2\sin\theta\cos\theta\\
-   \frac{\mathrm{d} }{\mathrm{d}t}\frac{\partial\mathcal{L} }{\partial\dot\phi}=\frac{\partial\mathcal{L} }{\partial\phi}\Longrightarrow\frac{\mathrm{d}(r^2\sin^2\theta\,\dot\phi)}{\mathrm{d}t}=0
-   \end{gathered}
-   $$
-
-2.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>考虑在球坐标 <span class="tex-math">\{r,\phi,\theta\}</span> 中描述行星的运动，则行星的拉格朗日量： <span class="tex-math tex-display">\begin{align*}
+\mathcal{L}&amp;=\frac12 m\left(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\right)-mV(r)\\
+&amp;=\frac12 m\left(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\right)+\frac{GmM_\odot}{r-\frac{2GM_\odot}{c^2}}
+\end{align*}</span> Euler-Lagrange Eq.: <span class="tex-math tex-display">\begin{gather*}
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot r}=\frac{\partial\mathcal{L}}{\partial r}\Longrightarrow\ddot r=r(\dot\theta^2+\sin^2\theta\,\dot\phi^2)-\frac{GM_\odot}{(r-R_s)^2}\\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot\theta}=\frac{\partial\mathcal{L}}{\partial\theta}\Longrightarrow 2r\dot r\dot\theta+r^2\ddot\theta=r^2\dot\phi^2\sin\theta\cos\theta\\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot\phi}=\frac{\partial\mathcal{L}}{\partial\phi}\Longrightarrow\frac{\mathrm{d}(r^2\sin^2\theta\,\dot\phi)}{\mathrm{d}t}=0
+\end{gather*}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+</dd>
+</dl>
+</div>
 
 ## 四、运动积分与对称性（25 分）

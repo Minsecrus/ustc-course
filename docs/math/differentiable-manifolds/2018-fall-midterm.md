@@ -12,124 +12,198 @@ title: "2018 年秋季学期微分流形期中试卷"
 
 ## Problem 1 (20 points, 4 points each)
 
-Let $M$ be a smooth manifold. Write down the definitions of the following conceptions.
-
-- (1) What does a <u>smooth function</u> i $f\colon M\to\mathbb{R}$ mean?
-- (2) What does a <u>smooth map</u> i $f\colon M\to M$ mean?
-- (3) When we say $N$ is a <u>smooth submanifold</u> of $M$, what do we mean?
-- (4) When we say $X$ is a <u>smooth vector field</u> on $M$, what do we mean?
-- (5) A <u>smooth $k$-dimensional distribution $\mathcal{V}$</u> on $M$ is
-- (6) A <u>smooth action</u> of a Lie group $G$ on $M$ $\tau\colon G\to\mathrm{Diff}(M)$ is
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M</span> be a smooth manifold. Write down the definitions of the following conceptions.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>What does a <u>smooth function</u> i <span class="tex-math">f\colon M\to\mathbb{R}</span> mean?</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>What does a <u>smooth map</u> i <span class="tex-math">f\colon M\to M</span> mean?</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>When we say <span class="tex-math">N</span> is a <u>smooth submanifold</u> of <span class="tex-math">M</span>, what do we mean?</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>When we say <span class="tex-math">X</span> is a <u>smooth vector field</u> on <span class="tex-math">M</span>, what do we mean?</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>A <u>smooth <span class="tex-math">k</span>-dimensional distribution <span class="tex-math">\mathcal{V}</span></u> on <span class="tex-math">M</span> is…</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p>A <u>smooth action</u> of a Lie group <span class="tex-math">G</span> on <span class="tex-math">M</span> <span class="tex-math">\tau\colon G\to\mathrm{Diff}(M)</span> is…</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 2 (20 points, 2 points each)
 
-TRUE or FALSE.
-
-- If a smooth manifold $M$ is connected, it must be path-connected;
-- If $(\phi,U,V)$ is a smooth chart on a smooth manifold $M$, then $\phi\colon U\to V$ is a diffeomorphism;
-- If $N$ is a smooth submanifold of $M$ and $S$ is a smooth submanifold of $N$, then $S$ is a smooth submanifold of $M$;
-- The set of critical values of any smooth map is of measure zero;
-- If $M_1,M_2$ are smooth submanifold of $M$, then so is $N_1\cap M_2$;
-- $S^2\times S^2$ cannot be embedded into $\mathbb{R}^5$;
-- Any smooth vector field on $\mathbb{R} P^n$ is complete;
-- If $f\colon M\to N$ is a submersion, then $\mathcal{V}_p:=\ker(df_p)$ defines an involutive distribution on $M$;
-- Each smooth manifold admits at most one Lie group structure;
-- If a Lie group $G$ acts on $M$ smoothly, then any orbit $G\cdot m$ is an immersed submanifold of $M$;
-- Let $X,Y\in\Gamma^\infty(TM)$ be complete vector fields on $M$. If the Lie derivative of $X$ along $Y$ is zero, then the Lie derivative of $Y$ along $X$ is also zero.
+<div class="exam-body" v-pre>
+<p>TRUE or FALSE.</p>
+<dl class="exam-list">
+<dt><span>()</span></dt>
+<dd>
+<p>If a smooth manifold <span class="tex-math">M</span> is connected, it must be path-connected;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">(\phi,U,V)</span> is a smooth chart on a smooth manifold <span class="tex-math">M</span>, then <span class="tex-math">\phi\colon U\to V</span> is a diffeomorphism;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">N</span> is a smooth submanifold of <span class="tex-math">M</span> and <span class="tex-math">S</span> is a smooth submanifold of <span class="tex-math">N</span>, then <span class="tex-math">S</span> is a smooth submanifold of <span class="tex-math">M</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>The set of critical values of any smooth map is of measure zero;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">M_1,M_2</span> are smooth submanifold of <span class="tex-math">M</span>, then so is <span class="tex-math">N_1\cap M_2</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p><span class="tex-math">S^2\times S^2</span> cannot be embedded into <span class="tex-math">\mathbb{R}^5</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>Any smooth vector field on <span class="tex-math">\mathbb{R}P^n</span> is complete;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If <span class="tex-math">f\colon M\to N</span> is a submersion, then <span class="tex-math">\mathcal{V}_p:=\ker(df_p)</span> defines an involutive distribution on <span class="tex-math">M</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>Each smooth manifold admits at most one Lie group structure;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>If a Lie group <span class="tex-math">G</span> acts on <span class="tex-math">M</span> smoothly, then any orbit <span class="tex-math">G\cdot m</span> is an immersed submanifold of <span class="tex-math">M</span>;</p>
+</dd>
+<dt><span>()</span></dt>
+<dd>
+<p>Let <span class="tex-math">X,Y\in\Gamma^\infty(TM)</span> be complete vector fields on <span class="tex-math">M</span>. If the Lie derivative of <span class="tex-math">X</span> along <span class="tex-math">Y</span> is zero, then the Lie derivative of <span class="tex-math">Y</span> along <span class="tex-math">X</span> is also zero.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 3 (20 points, 4 points each)
 
-Write down the solutions. No detail is needed.
-
-- (1) Let $f\colon\mathbb{R}^2\to\mathbb{R}^2$ be the map $f(x,y)=(x^3-y,\,xy^2)$, then $df_{(x,y)}=$ ______ ;
-- (2) All the critical points of $f\colon\mathbb{R}^2\to\mathbb{R}^2$ defined by $f(x,y)=(x^3-y,\,xy^2)$ is  ______ ;
-- (3) Let $X=e^x\partial_x$ is a vector field on $\mathbb{R}$. Find the equation of the maximal integral curve $\gamma$ of $X$ with $\gamma(0)=0$: ______ ;
-- (4) Let $X=y\partial_z-x^2y^2\partial_x,\ Y=z\partial_y$ be vector fields on $\mathbb{R}^3$, then $[X,Y]=$ ______ ;
-- (5) The lie algebra $\mathfrak{h}$ of the Heisenberg group
-
-  $$
-  H=\left\{\begin{bmatrix}1&a&b\\0&1&c\\0&0&1\end{bmatrix} : a,b,c\in\mathbb{R}\right\}
-  $$
-
-  is  ______ ;
+<div class="exam-body" v-pre>
+<p>Write down the solutions. No detail is needed.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Let <span class="tex-math">f\colon\mathbb{R}^2\to\mathbb{R}^2</span> be the map <span class="tex-math">f(x,y)=(x^3-y,\,xy^2)</span>, then <span class="tex-math">df_{(x,y)}=</span><span class="blank"></span>;</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>All the critical points of <span class="tex-math">f\colon\mathbb{R}^2\to\mathbb{R}^2</span> defined by <span class="tex-math">f(x,y)=(x^3-y,\,xy^2)</span> is <span class="blank"></span>;</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Let <span class="tex-math">X=e^x\partial_x</span> is a vector field on <span class="tex-math">\mathbb{R}</span>. Find the equation of the maximal integral curve <span class="tex-math">\gamma</span> of <span class="tex-math">X</span> with <span class="tex-math">\gamma(0)=0</span>:<span class="blank"></span>;</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Let <span class="tex-math">X=y\partial_z-x^2y^2\partial_x,\ Y=z\partial_y</span> be vector fields on <span class="tex-math">\mathbb{R}^3</span>, then <span class="tex-math">[X,Y]=</span><span class="blank"></span>;</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>The lie algebra <span class="tex-math">\mathfrak{h}</span> of the Heisenberg group <span class="tex-math tex-display">H=\left\{\begin{bmatrix}1&amp;a&amp;b\\0&amp;1&amp;c\\0&amp;0&amp;1\end{bmatrix} : a,b,c\in\mathbb{R}\right\}</span> is <span class="blank"></span>;</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 4 (15 points)
 
-Let $M$ be a smooth manifold and $f\in C^\infty(M)$. Suppose $\mathcal{L}_Xf=0$ holds for alll $X\in\Gamma^\infty(TM)$. Can we conclude that $f$ is a constant function? Prove your conclusion.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M</span> be a smooth manifold and <span class="tex-math">f\in C^\infty(M)</span>. Suppose <span class="tex-math">\mathcal{L}_Xf=0</span> holds for alll <span class="tex-math">X\in\Gamma^\infty(TM)</span>. Can we conclude that <span class="tex-math">f</span> is a constant function? Prove your conclusion.</p>
+</div>
 
 ## Problem 5 (15 points)
 
-Let $S^n=\{(x^1,\cdots,x^{n+1}) : \sum_{i=1}^{n+1}(x^i)^2=1\}$ be the unit sphere in $\mathbb{R}^{n+1}$. Define a function $f$ on $S^n$ by
-
-$$
-f(x^1,\cdots,x^{n+1})=\sum_{i=1}^{n+1}a_i(x^i)^2,
-$$
-
-where $a_1,\cdots a_{n+1}\in\mathbb{R}$.
-
-- (1) Prove $f$ is a smooth function on $S^n$;
-- (2) Find all the critical values of $f$;
-- (3) Suppose $a_1=\cdots=a_k-a<b=a_{k+1}=\cdots=a_{n+1}$. Take any $c\in(a,b)$. What is the manifold $f^{-1}(c)$? Descirbe it in a geometric way: What manifold that we are familiar with is it diffeomorphic to?
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">S^n=\{(x^1,\cdots,x^{n+1}) : \sum_{i=1}^{n+1}(x^i)^2=1\}</span> be the unit sphere in <span class="tex-math">\mathbb{R}^{n+1}</span>. Define a function <span class="tex-math">f</span> on <span class="tex-math">S^n</span> by <span class="tex-math tex-display">f(x^1,\cdots,x^{n+1})=\sum_{i=1}^{n+1}a_i(x^i)^2,</span> where <span class="tex-math">a_1,\cdots a_{n+1}\in\mathbb{R}</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Prove <span class="tex-math">f</span> is a smooth function on <span class="tex-math">S^n</span>;</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Find all the critical values of <span class="tex-math">f</span>;</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Suppose <span class="tex-math">a_1=\cdots=a_k-a&lt;b=a_{k+1}=\cdots=a_{n+1}</span>. Take any <span class="tex-math">c\in(a,b)</span>. What is the manifold <span class="tex-math">f^{-1}(c)</span>? Descirbe it in a geometric way: What manifold that we are familiar with is it diffeomorphic to?</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 6 (20 points)
 
-For a smooth map $f\colon M\to M$, a point $p\in M$ satisfying $f(p)=p$ is said to be a <u>fixed point</u> of $f$. We say $f$ is a <u>Lefschetz map</u> if for each $p\in\mathrm{Fix}(f)$, 1 is not an eigenvalue of $df_p\colon T_pM\to T_pM$. For such an $f$, we define its <u>local Lefschetz number</u> $L_p(f)$ at $p\in\mathrm{Fix}(p)$ to be $\mathrm{sgn}(\det(df_p-Id))$.
-
-Answer the follwiong questions:
-
-- (1) Let $r_\theta\colon S^2\to S^2$ be the map ``rotate $S^2$ by angle $\theta\neq 2k\pi$'', defined by
-
-  $$
-  r_\theta(x^1,x^2,x^3)=(x^1\cos\theta-x^2\sin\theta,\,x^1\sin\theta+x^2\cos\theta,\,x^3).
-  $$
-
-  Prove that $r_\theta$ is a Lefschetz map.
-- (2) Let $V$ be a vector space and $L\colon V\to V$ is a linear map. Let $\Delta=\{(v,v) : v\in C\}$ be the diagonal in $V\times V$, and $\Gamma_L:=\{(v,Lv) : v\in V\}$ be the graph of $L$. Prove that $\Gamma_L$ intersects $\Delta$ transversally iff 1 is not an eignvalue of $L$.
-- (3) If $M$ is compact and $f$ is a Lefschetz map. Show that $\mathrm{Fix}(f)$ is finite.
-- (4) Define the Lefschetz numebr of $f$ by
-
-  $$
-  L(f)=\sum_{p\in\mathrm{Fix}(p)}L_p(f).
-  $$
-
-  Compute $L(r_\theta)$.
+<div class="exam-body" v-pre>
+<p>For a smooth map <span class="tex-math">f\colon M\to M</span>, a point <span class="tex-math">p\in M</span> satisfying <span class="tex-math">f(p)=p</span> is said to be a <u>fixed point</u> of <span class="tex-math">f</span>. We say <span class="tex-math">f</span> is a <u>Lefschetz map</u> if for each <span class="tex-math">p\in\mathrm{Fix}(f)</span>, 1 is not an eigenvalue of <span class="tex-math">df_p\colon T_pM\to T_pM</span>. For such an <span class="tex-math">f</span>, we define its <u>local Lefschetz number</u> <span class="tex-math">L_p(f)</span> at <span class="tex-math">p\in\mathrm{Fix}(p)</span> to be <span class="tex-math">\mathrm{sgn}(\det(df_p-Id))</span>.</p>
+<p>Answer the follwiong questions:</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Let <span class="tex-math">r_\theta\colon S^2\to S^2</span> be the map “rotate <span class="tex-math">S^2</span> by angle <span class="tex-math">\theta\neq 2k\pi</span>”, defined by <span class="tex-math tex-display">r_\theta(x^1,x^2,x^3)=(x^1\cos\theta-x^2\sin\theta,\,x^1\sin\theta+x^2\cos\theta,\,x^3).</span> Prove that <span class="tex-math">r_\theta</span> is a Lefschetz map.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Let <span class="tex-math">V</span> be a vector space and <span class="tex-math">L\colon V\to V</span> is a linear map. Let <span class="tex-math">\Delta=\{(v,v) : v\in C\}</span> be the diagonal in <span class="tex-math">V\times V</span>, and <span class="tex-math">\Gamma_L:=\{(v,Lv) : v\in V\}</span> be the graph of <span class="tex-math">L</span>. Prove that <span class="tex-math">\Gamma_L</span> intersects <span class="tex-math">\Delta</span> transversally iff 1 is not an eignvalue of <span class="tex-math">L</span>.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>If <span class="tex-math">M</span> is compact and <span class="tex-math">f</span> is a Lefschetz map. Show that <span class="tex-math">\mathrm{Fix}(f)</span> is finite.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>Define the Lefschetz numebr of <span class="tex-math">f</span> by <span class="tex-math tex-display">L(f)=\sum_{p\in\mathrm{Fix}(p)}L_p(f).</span> Compute <span class="tex-math">L(r_\theta)</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 7 (15 points)
 
-Let $M$ be a connected smooth manifold. Prove that for any $p,q\in M$, there is a $\phi\in\mathrm{Diff}(M)$ so that $\phi(p)=q$.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M</span> be a connected smooth manifold. Prove that for any <span class="tex-math">p,q\in M</span>, there is a <span class="tex-math">\phi\in\mathrm{Diff}(M)</span> so that <span class="tex-math">\phi(p)=q</span>.</p>
+</div>
 
 ## Problem 8 (15 points)
 
-Let $M,N$ be smooth manifolds.
-
-- (1) Write down the definition of <u>submersion</u>;
-- (2) Let $\phi\colon M\to N$ be a smooth map. Write down the definition of ``<u>$X\in\Gamma^\infty(TM)$ is $\phi$-related</u> <u>to $Y\in\Gamma^\infty(TN)$</u>''.
-- (3) Suppose $\phi\colon M\to N$ is a submersion. Prove that for any $Y\in\Gamma^\infty(TN)$, there exists $X\in\Gamma^\infty(TM)$ which is $\phi$-related to $Y$.
+<div class="exam-body" v-pre>
+<p>Let <span class="tex-math">M,N</span> be smooth manifolds.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>Write down the definition of <u>submersion</u>;</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>Let <span class="tex-math">\phi\colon M\to N</span> be a smooth map. Write down the definition of “<u><span class="tex-math">X\in\Gamma^\infty(TM)</span> is <span class="tex-math">\phi</span>-related</u> <u>to <span class="tex-math">Y\in\Gamma^\infty(TN)</span></u>”.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>Suppose <span class="tex-math">\phi\colon M\to N</span> is a submersion. Prove that for any <span class="tex-math">Y\in\Gamma^\infty(TN)</span>, there exists <span class="tex-math">X\in\Gamma^\infty(TM)</span> which is <span class="tex-math">\phi</span>-related to <span class="tex-math">Y</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## Problem 9 (20 points)
 
-In what follows we cite a proof of **Cartan's closed subgroup Theorem**. Find the mistakes (maybe more than one) in this proof and your brief explanation.
-
-**Theorem** Any closed subgroup $H$ of a Lie group $G$ is a Lir subgroup.
-
-**Proof:** W.L.O.G we assume $H$ is connected. Then
-
-$$
-\mathfrak{h}:=\{X\in\mathfrak{g}\mid \exp_G(tX)\in H\ \forall t\in\mathbb{R}\}
-$$
-
-is a vector subspace of $\mathfrak{g}$. $\mathfrak{h}$ is a Lie subalgebra of $\mathfrak{g}$ since (the formula below is correct)
-
-$$
-\exp_G(tX)\exp_G(tY)\exp_G(-tX)\exp_G(-tY)=\exp_G(t^2[X,Y]+O(t^3)).
-$$
-
-So there is a unique connected Lie subgroup $H'\le G$ with Lie algebra $\mathfrak{h}$. Let $\mathfrak{s}$ be a complememntary subspace of $\mathfrak{h}$ in $\mathfrak{g}$ such that $\mathfrak{g}=\mathfrak{h}\oplus\mathfrak{s}$. Let $U,V$ be twp sufficiently small convex neighbourhood of 0 in $\mathfrak{h}$ and in $\mathfrak{s}$ respectively, such that $\exp_G|_{U\times V}$ is a diffeomorphsim to its image.
-
-We claim that $H\cap\exp_G(U\times V)=\exp_g U$. In fact, suppose $\exp_G(X+Y)\in H$, $X\in U$ and $Y\in V$. Then
-
-$$
-\exp_G(Y)=\lim_{n\to\infty}\left(\exp_G\frac{X+Y}{n}\exp_G\frac{-X}{n}\right)^n
-$$
-
-is in $H$ since $H$ is closed. Hence $Y\in\mathfrak{h}\cap\mathfrak{s}=\{0\}$. Consequently, $\exp_G U$ is an open set in $H$. On the other hand, $\exp_G U$ is an open set in $H'$ since $\exp_G|_{\mathfrak{h} }=\exp_{H'}$. Therefore $H=\cup_n(\exp_G U)^n=H'$ as both are connected.
+<div class="exam-body" v-pre>
+<p>In what follows we cite a proof of <strong>Cartan’s closed subgroup Theorem</strong>. Find the mistakes (maybe more than one) in this proof and your brief explanation.</p>
+<p><strong>Theorem</strong> Any closed subgroup <span class="tex-math">H</span> of a Lie group <span class="tex-math">G</span> is a Lir subgroup.</p>
+<p><strong>Proof:</strong> W.L.O.G we assume <span class="tex-math">H</span> is connected. Then <span class="tex-math tex-display">\mathfrak{h}:=\{X\in\mathfrak{g}\mid \exp_G(tX)\in H\ \forall t\in\mathbb{R}\}</span> is a vector subspace of <span class="tex-math">\mathfrak{g}</span>. <span class="tex-math">\mathfrak{h}</span> is a Lie subalgebra of <span class="tex-math">\mathfrak{g}</span> since (the formula below is correct) <span class="tex-math tex-display">\exp_G(tX)\exp_G(tY)\exp_G(-tX)\exp_G(-tY)=\exp_G(t^2[X,Y]+O(t^3)).</span> So there is a unique connected Lie subgroup <span class="tex-math">H'\le G</span> with Lie algebra <span class="tex-math">\mathfrak{h}</span>. Let <span class="tex-math">\mathfrak{s}</span> be a complememntary subspace of <span class="tex-math">\mathfrak{h}</span> in <span class="tex-math">\mathfrak{g}</span> such that <span class="tex-math">\mathfrak{g}=\mathfrak{h}\oplus\mathfrak{s}</span>. Let <span class="tex-math">U,V</span> be twp sufficiently small convex neighbourhood of 0 in <span class="tex-math">\mathfrak{h}</span> and in <span class="tex-math">\mathfrak{s}</span> respectively, such that <span class="tex-math">\exp_G|_{U\times V}</span> is a diffeomorphsim to its image.</p>
+<p>We claim that <span class="tex-math">H\cap\exp_G(U\times V)=\exp_g U</span>. In fact, suppose <span class="tex-math">\exp_G(X+Y)\in H</span>, <span class="tex-math">X\in U</span> and <span class="tex-math">Y\in V</span>. Then <span class="tex-math tex-display">\exp_G(Y)=\lim_{n\to\infty}\left(\exp_G\frac{X+Y}{n}\exp_G\frac{-X}{n}\right)^n</span> is in <span class="tex-math">H</span> since <span class="tex-math">H</span> is closed. Hence <span class="tex-math">Y\in\mathfrak{h}\cap\mathfrak{s}=\{0\}</span>. Consequently, <span class="tex-math">\exp_G U</span> is an open set in <span class="tex-math">H</span>. On the other hand, <span class="tex-math">\exp_G U</span> is an open set in <span class="tex-math">H'</span> since <span class="tex-math">\exp_G|_{\mathfrak{h}}=\exp_{H'}</span>. Therefore <span class="tex-math">H=\cup_n(\exp_G U)^n=H'</span> as both are connected.</p>
+</div>

@@ -12,64 +12,73 @@ title: "第 1 届全国大学生数学竞赛初赛（数学类）试卷"
 
 ## 第一题（15 分）
 
-求经过三平行直线 $L_1: x=y=z$，$L_2: x-1=y=z+1$，$L_3: x=y+1=z-1$ 的圆柱面的方程.
+<div class="exam-body" v-pre>
+<p>求经过三平行直线 <span class="tex-math">L_1: x=y=z</span>，<span class="tex-math">L_2: x-1=y=z+1</span>，<span class="tex-math">L_3: x=y+1=z-1</span> 的圆柱面的方程.</p>
+</div>
 
 ## 第二题（20 分）
 
-设 $C^{n\times n}$ 是 $n\times n$ 复矩阵全体在通常的运算下所构成的复数域 $C$ 上的线性空间，
-
-$$
-F=\begin{pmatrix}
-0 & 0 & \vdots & 0 & -a_n\\
-1 & 0 & \vdots & 0 & -a_{n-1}\\
-0 & 1 & \vdots & 0 & -a_{n-2}\\
-\vdots & \vdots & \vdots & \vdots & \vdots\\
-0 & 0 & \vdots & 1 & -a_1
-\end{pmatrix}.
-$$
-
-- (1) 假设 $A=\begin{pmatrix}
-  a_{11} & a_{12} & \cdots & a_{1n}\\
-  a_{21} & a_{22} & \cdots & a_{2n}\\
-  \cdots & \cdots & \cdots & \cdots\\
-  a_{n1} & a_{n2} & \cdots & a_{nn}
-  \end{pmatrix}$，若 $AF=FA$，证明：
-
-  $$
-  A=a_{n1}F^{n-1}+a_{n-1\,1}F^{n-2}+\cdots+a_{21}F+a_{11}E;
-  $$
-
-- (2) 求 $C^{n\times n}$ 的子空间 $C(F)=\left\{X\in C^{n\times n}\mid FX=XF\right\}$ 的维数.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">C^{n\times n}</span> 是 <span class="tex-math">n\times n</span> 复矩阵全体在通常的运算下所构成的复数域 <span class="tex-math">C</span> 上的线性空间， <span class="tex-math tex-display">F=\begin{pmatrix}
+0 &amp; 0 &amp; \vdots &amp; 0 &amp; -a_n\\
+1 &amp; 0 &amp; \vdots &amp; 0 &amp; -a_{n-1}\\
+0 &amp; 1 &amp; \vdots &amp; 0 &amp; -a_{n-2}\\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots\\
+0 &amp; 0 &amp; \vdots &amp; 1 &amp; -a_1
+\end{pmatrix}.</span></p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>假设 <span class="tex-math">A=\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\cdots &amp; \cdots &amp; \cdots &amp; \cdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{pmatrix}</span>，若 <span class="tex-math">AF=FA</span>，证明： <span class="tex-math tex-display">A=a_{n1}F^{n-1}+a_{n-1\,1}F^{n-2}+\cdots+a_{21}F+a_{11}E;</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求 <span class="tex-math">C^{n\times n}</span> 的子空间 <span class="tex-math">C(F)=\left\{X\in C^{n\times n}\mid FX=XF\right\}</span> 的维数.</p>
+</dd>
+</dl>
+</div>
 
 ## 第三题（15 分）
 
-假设 $V$ 是复数域 $C$ 上 $n$ 维线性空间（$n>0$），$f,g$ 是 $V$ 上的线性变换. 如果 $fg-gf=f$，证明：$f$ 的特征值都是 $0$，且 $f,g$ 有公共特征向量.
+<div class="exam-body" v-pre>
+<p>假设 <span class="tex-math">V</span> 是复数域 <span class="tex-math">C</span> 上 <span class="tex-math">n</span> 维线性空间（<span class="tex-math">n&gt;0</span>），<span class="tex-math">f,g</span> 是 <span class="tex-math">V</span> 上的线性变换. 如果 <span class="tex-math">fg-gf=f</span>，证明：<span class="tex-math">f</span> 的特征值都是 <span class="tex-math">0</span>，且 <span class="tex-math">f,g</span> 有公共特征向量.</p>
+</div>
 
 ## 第四题（10 分）
 
-设 $\left\{f_n(x)\right\}$ 是定义在 $[a,b]$ 上的无穷次可微的函数序列且逐点收敛，并在 $[a,b]$ 上满足 $\left|f_n'(x)\right|\le M$.
-
-- (1) 证明 $\left\{f_n(x)\right\}$ 在 $[a,b]$ 上一致收敛；
-- (2) 设 $f(x)=\lim\limits_{n\to\infty}f_n(x)$，问 $f(x)$ 是否一定在 $[a,b]$ 上处处可导，为什么？
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\left\{f_n(x)\right\}</span> 是定义在 <span class="tex-math">[a,b]</span> 上的无穷次可微的函数序列且逐点收敛，并在 <span class="tex-math">[a,b]</span> 上满足 <span class="tex-math">\left|f_n'(x)\right|\le M</span>.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明 <span class="tex-math">\left\{f_n(x)\right\}</span> 在 <span class="tex-math">[a,b]</span> 上一致收敛；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设 <span class="tex-math">f(x)=\lim\limits_{n\to\infty}f_n(x)</span>，问 <span class="tex-math">f(x)</span> 是否一定在 <span class="tex-math">[a,b]</span> 上处处可导，为什么？</p>
+</dd>
+</dl>
+</div>
 
 ## 第五题（10 分）
 
-设 $\displaystyle a_n=\int_0^{\frac{\pi}{2} }t\left|\frac{\sin nt}{\sin t}\right|^3\,\mathrm{d} t$，证明 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{a_n}$ 发散.
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\displaystyle a_n=\int_0^{\frac{\pi}{2}}t\left|\frac{\sin nt}{\sin t}\right|^3\,\mathrm{d}t</span>，证明 <span class="tex-math">\displaystyle\sum_{n=1}^{\infty}\frac{1}{a_n}</span> 发散.</p>
+</div>
 
 ## 第六题（15 分）
 
-$f(x,y)$ 是 $\left\{(x,y)\mid x^2+y^2\le 1\right\}$ 上二次连续可微函数，满足
-
-$$
-\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=x^2y^2,
-$$
-
-计算积分
-
-$$
-I=\iint_{x^2+y^2\le 1}\left(\frac{x}{\sqrt{x^2+y^2} }\frac{\partial f}{\partial x}+\frac{y}{\sqrt{x^2+y^2} }\frac{\partial f}{\partial y}\right)\,\mathrm{d} x\,\mathrm{d} y.
-$$
+<div class="exam-body" v-pre>
+<p><span class="tex-math">f(x,y)</span> 是 <span class="tex-math">\left\{(x,y)\mid x^2+y^2\le 1\right\}</span> 上二次连续可微函数，满足 <span class="tex-math tex-display">\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=x^2y^2,</span> 计算积分 <span class="tex-math tex-display">I=\iint_{x^2+y^2\le 1}\left(\frac{x}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial x}+\frac{y}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial y}\right)\,\mathrm{d}x\,\mathrm{d}y.</span></p>
+</div>
 
 ## 第七题（15 分）
 
-假设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内二阶可导，过点 $A(0,f(0))$，与点 $B(1,f(1))$ 的直线与曲线 $y=f(x)$ 相交于点 $C(c,f(c))$，其中 $0<c<1$. 证明：在 $(0,1)$ 内至少存在一点 $\xi$，使 $f''(\xi)=0$.
+<div class="exam-body" v-pre>
+<p>假设函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上连续，在 <span class="tex-math">(0,1)</span> 内二阶可导，过点 <span class="tex-math">A(0,f(0))</span>，与点 <span class="tex-math">B(1,f(1))</span> 的直线与曲线 <span class="tex-math">y=f(x)</span> 相交于点 <span class="tex-math">C(c,f(c))</span>，其中 <span class="tex-math">0&lt;c&lt;1</span>. 证明：在 <span class="tex-math">(0,1)</span> 内至少存在一点 <span class="tex-math">\xi</span>，使 <span class="tex-math">f''(\xi)=0</span>.</p>
+</div>

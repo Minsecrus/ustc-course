@@ -12,247 +12,119 @@ title: "第 9 届全国大学生数学竞赛决赛（数学类低年级组）试
 
 ## 一、填空题（满分 20 分，每小题 5 分）
 
-- (1) 答案：$10$.
-
-  $H_n$ 是 $m=2^n$ 阶对称方阵，存在正交方阵 $P$ 使得 $P^{-1}H_nP=D$ 是对角方阵. 从而，
-
-  $$
-  H_{n+1}=\begin{pmatrix}P&O\\O&P\end{pmatrix}\begin{pmatrix}D&I\\I&D\end{pmatrix}\begin{pmatrix}P&O\\O&P\end{pmatrix}^{-1}
-  $$
-
-  与 $\begin{pmatrix}D&I\\I&D\end{pmatrix}$ 相似. 设 $H_n$ 的所有特征值是 $\lambda_1,\lambda_2,\cdots,\lambda_m$，则 $H_{n+1}$ 的所有特征值是
-
-  $$
-  \lambda_1+1,\ \lambda_1-1,\ \lambda_2+1,\ \lambda_2-1,\ \cdots,\ \lambda_m+1,\ \lambda_m-1
-  $$
-
-  利用数学归纳法容易证明：$H_n$ 的所有不同特征值 $\{n-2k\mid k=0,1,\cdots,n\}$，并且每个特征值 $n-2k$ 的代数重数为 $C_n^k=\dfrac{n!}{k!(n-k)!}$. 因此，$\operatorname{rank}\left(H_4\right)=2^4-C_4^2=10$.
-
-- (2) 答案：$\dfrac{1}{2}$.
-
-  $$
-  \text{原式}=\lim_{x\to 0}\frac{\tan x-\sin x}{x^3}=\lim_{x\to 0}\frac{1-\cos x}{x^2}=\frac{1}{2}
-  $$
-
-- (3) 答案：$-2$.
-
-  考虑直接法计算，直接代入参数表达式，得定积分被积函数为
-
-  $$
-  \begin{gathered}
-  f\left(t\right)=2\cos(2t)\cos(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac{t}{2}\right)}\left[\frac{1}{2}\pi\cos\frac{t}{2}\cos\left(\pi\sin\frac{t}{2}\right)\cos(t-\sin t)\right.\\
-  \left.{}-\sin(t-\sin t)(1-\cos t)\right]
-  \end{gathered}
-  $$
-
-  可得原函数为
-
-  $$
-  F\left(t\right)=\sin(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac{t}{2}\right)}\cos(t-\sin t),
-  $$
-
-  所以原积分 $\displaystyle=\int_0^\pi f\left(t\right)\,\mathrm{d} t=\Bigl[F\left(t\right)\Bigr]_0^\pi=-2$.
-
-- (4) 答案：$((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2$.
-
-  只需要求出 $A$ 的全部特征值即可. 显然 $A+(a-1)I$ 的秩 $\leq 1$，所以 $A+(a-1)I$ 的零空间的维数为 $\geq n-1$，从而可设 $A$ 的 $n$ 个特征值为 $\lambda_1=1-a,\lambda_2=1-a,\cdots,\lambda_{n-1}=1-a,\lambda_n$. 注意到 $\operatorname{tr}A=n$，所以得 $\lambda_n=(n-1)a+1$. 结果就是 $f$ 在正交变换下的标准形为
-
-  $$
-  ((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2
-  $$
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>答案：<span class="tex-math">10</span>.</p>
+<p><span class="tex-math">H_n</span> 是 <span class="tex-math">m=2^n</span> 阶对称方阵，存在正交方阵 <span class="tex-math">P</span> 使得 <span class="tex-math">P^{-1}H_nP=D</span> 是对角方阵. 从而， <span class="tex-math tex-display">H_{n+1}=\begin{pmatrix}P&amp;O\\O&amp;P\end{pmatrix}\begin{pmatrix}D&amp;I\\I&amp;D\end{pmatrix}\begin{pmatrix}P&amp;O\\O&amp;P\end{pmatrix}^{-1}</span> 与 <span class="tex-math">\begin{pmatrix}D&amp;I\\I&amp;D\end{pmatrix}</span> 相似. 设 <span class="tex-math">H_n</span> 的所有特征值是 <span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_m</span>，则 <span class="tex-math">H_{n+1}</span> 的所有特征值是 <span class="tex-math tex-display">\lambda_1+1,\ \lambda_1-1,\ \lambda_2+1,\ \lambda_2-1,\ \cdots,\ \lambda_m+1,\ \lambda_m-1</span> 利用数学归纳法容易证明：<span class="tex-math">H_n</span> 的所有不同特征值 <span class="tex-math">\{n-2k\mid k=0,1,\cdots,n\}</span>，并且每个特征值 <span class="tex-math">n-2k</span> 的代数重数为 <span class="tex-math">C_n^k=\dfrac{n!}{k!(n-k)!}</span>. 因此，<span class="tex-math">\operatorname{rank}\left(H_4\right)=2^4-C_4^2=10</span>.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>答案：<span class="tex-math">\dfrac{1}{2}</span>. <span class="tex-math tex-display">\text{原式}=\lim_{x\to 0}\frac{\tan x-\sin x}{x^3}=\lim_{x\to 0}\frac{1-\cos x}{x^2}=\frac{1}{2}</span></p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>答案：<span class="tex-math">-2</span>.</p>
+<p>考虑直接法计算，直接代入参数表达式，得定积分被积函数为 <span class="tex-math tex-display">\begin{gathered}
+f\left(t\right)=2\cos(2t)\cos(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac{t}{2}\right)}\left[\frac{1}{2}\pi\cos\frac{t}{2}\cos\left(\pi\sin\frac{t}{2}\right)\cos(t-\sin t)\right.\\
+\left.{}-\sin(t-\sin t)(1-\cos t)\right]
+\end{gathered}</span> 可得原函数为 <span class="tex-math tex-display">F\left(t\right)=\sin(\sin(2t))+\mathrm{e}^{\sin\left(\pi\sin\frac{t}{2}\right)}\cos(t-\sin t),</span> 所以原积分 <span class="tex-math">\displaystyle=\int_0^\pi f\left(t\right)\,\mathrm{d}t=\Bigl[F\left(t\right)\Bigr]_0^\pi=-2</span>.</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>答案：<span class="tex-math">((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2</span>.</p>
+<p>只需要求出 <span class="tex-math">A</span> 的全部特征值即可. 显然 <span class="tex-math">A+(a-1)I</span> 的秩 <span class="tex-math">\leq 1</span>，所以 <span class="tex-math">A+(a-1)I</span> 的零空间的维数为 <span class="tex-math">\geq n-1</span>，从而可设 <span class="tex-math">A</span> 的 <span class="tex-math">n</span> 个特征值为 <span class="tex-math">\lambda_1=1-a,\lambda_2=1-a,\cdots,\lambda_{n-1}=1-a,\lambda_n</span>. 注意到 <span class="tex-math">\operatorname{tr}A=n</span>，所以得 <span class="tex-math">\lambda_n=(n-1)a+1</span>. 结果就是 <span class="tex-math">f</span> 在正交变换下的标准形为 <span class="tex-math tex-display">((n-1)a+1)y_1^2-(a-1)y_2^2-\cdots-(a-1)y_n^2</span></p>
+</dd>
+</dl>
+</div>
 
 ## 二、（本题 15 分）
 
-**【思路一】**因为 $A$ 在 $S$ 的外部，故有
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1>0 \tag{1}
-$$
-
-对于任意的 $M(x,y,z)\in S\cap\Sigma$，连接 $A,M$ 的直线记为 $l_M$，其参数方程可设为
-
-$$
+<div class="exam-body" v-pre>
+<p><strong>【思路一】</strong>因为 <span class="tex-math">A</span> 在 <span class="tex-math">S</span> 的外部，故有 <span class="tex-math tex-display">\begin{equation*}
+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1&gt;0 \tag{1}
+\end{equation*}</span> 对于任意的 <span class="tex-math">M(x,y,z)\in S\cap\Sigma</span>，连接 <span class="tex-math">A,M</span> 的直线记为 <span class="tex-math">l_M</span>，其参数方程可设为 <span class="tex-math tex-display">\begin{equation*}
 \begin{cases}
 \tilde x=x+t(x-x_0)\\
 \tilde y=y+t(y-y_0)\\
 \tilde z=z+t(z-z_0)
 \end{cases}
-\quad\left(-\infty<t<+\infty\right) \tag{2}
-$$
-
-代入椭球面的方程得
-
-$$
-\frac{(x+t(x-x_0))^2}{a^2}+\frac{(y+t(y-y_0))^2}{b^2}+\frac{(z+t(z-z_0))^2}{c^2}=1
-$$
-
-整理得
-
-$$
-\begin{gathered}
+\quad\left(-\infty&lt;t&lt;+\infty\right) \tag{2}
+\end{equation*}</span> 代入椭球面的方程得 <span class="tex-math tex-display">\frac{(x+t(x-x_0))^2}{a^2}+\frac{(y+t(y-y_0))^2}{b^2}+\frac{(z+t(z-z_0))^2}{c^2}=1</span> 整理得 <span class="tex-math tex-display">\begin{gathered}
 \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}+t^2\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-2\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)\\
 +2t\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)=1
-\end{gathered}
-$$
-
-因点 $M$ 在椭球面 $S$ 上，$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$. 所以上式化为
-
-$$
+\end{gathered}</span> 因点 <span class="tex-math">M</span> 在椭球面 <span class="tex-math">S</span> 上，<span class="tex-math">\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1</span>. 所以上式化为 <span class="tex-math tex-display">\begin{equation*}
 \begin{gathered}
 t^2\left(1+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-2\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)\\
 +2t\left(1-\left(\frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z\right)\right)=0
 \end{gathered}
 \tag{3}
-$$
-
-由于 $l_M$ 与 $S$ 在 $M$ 点相切，方程（3）有一个二重根 $t=0$. 故有
-
-$$
+\end{equation*}</span> 由于 <span class="tex-math">l_M</span> 与 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点相切，方程（3）有一个二重根 <span class="tex-math">t=0</span>. 故有 <span class="tex-math tex-display">\begin{equation*}
 \frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0 \tag{4}
-$$
-
-此时由（1）知，方程（3）的首项系数化为
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1>0
-$$
-
-特别地，(4) 的系数均不为零因而是一个平面方程，确定的平面记为 $\Pi$. 上述的推导证明了 $S\cap\Sigma\subset\Pi$，从而证明了 $S\cap\Sigma\subset S\cap\Pi$.
-
-反之，对于截线 $S\cap\Pi$ 上的任一点 $M(x,y,z)$，由 (3)、(4) 两式即知，由 $A,M$ 两点确定的直线 $l_M$ 一定在点 $M$ 与 $S$ 相切. 故由定义，$l_M$ 在锥面 $\Sigma$ 上. 特别地 $M\in\Sigma$，由 $M$ 的任意性，$S\cap\Pi\subset S\cap\Sigma$.
-
-**【思路二】**因为 $A$ 在 $S$ 的外部，故有
-
-$$
-\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}>1>0 \tag{5}
-$$
-
-对于任意的 $M(x_1,y_1,z_1)\in S\cap\Sigma$，椭球面 $S$ 在 $M$ 点的切平面方程可以写为
-
-$$
-\frac{x_1}{a^2}x+\frac{y_1}{b^2}y+\frac{z_1}{c^2}z-1=0
-$$
-
-因为连接 $M$ 和 $A$ 两点的直线是 $S$ 在点 $M$ 的切线，所以 $A$ 点在上述切平面上. 故
-
-$$
-\frac{x_1}{a^2}x_0+\frac{y_1}{b^2}y_0+\frac{z_1}{c^2}z_0-1=0
-$$
-
-于是，点 $M(x_1,y_1,z_1)$ 在平面（注意，由（6）式（原文如此），$x_0,y_0,z_0$ 不全为 $0$）
-
-$$
-\Pi:\ \frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0
-$$
-
-上，即 $M\in S\cap\Pi$. 反之，对于任意的 $M(x_1,y_1,z_1)\in S\cap\Pi$，有 $\dfrac{x_0}{a^2}x_1+\dfrac{y_0}{b^2}y_1+\dfrac{z_0}{c^2}z_1-1=0$，则 $S$ 在 $M$ 点的切平面 $\dfrac{x_1}{a^2}x+\dfrac{y_1}{b^2}y+\dfrac{z_1}{c^2}z-1=0$ 通过点 $A(x_0,y_0,z_0)$，因而 $M,A$ 的连线在点 $M$ 和椭球面 $S$ 相切，它在锥面 $\Sigma$ 上. 故 $M\in S\cap\Sigma$. 结论得证.
+\end{equation*}</span> 此时由（1）知，方程（3）的首项系数化为 <span class="tex-math tex-display">\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}-1&gt;0</span> 特别地，(4) 的系数均不为零因而是一个平面方程，确定的平面记为 <span class="tex-math">\Pi</span>. 上述的推导证明了 <span class="tex-math">S\cap\Sigma\subset\Pi</span>，从而证明了 <span class="tex-math">S\cap\Sigma\subset S\cap\Pi</span>.</p>
+<p>反之，对于截线 <span class="tex-math">S\cap\Pi</span> 上的任一点 <span class="tex-math">M(x,y,z)</span>，由 (3)、(4) 两式即知，由 <span class="tex-math">A,M</span> 两点确定的直线 <span class="tex-math">l_M</span> 一定在点 <span class="tex-math">M</span> 与 <span class="tex-math">S</span> 相切. 故由定义，<span class="tex-math">l_M</span> 在锥面 <span class="tex-math">\Sigma</span> 上. 特别地 <span class="tex-math">M\in\Sigma</span>，由 <span class="tex-math">M</span> 的任意性，<span class="tex-math">S\cap\Pi\subset S\cap\Sigma</span>.</p>
+<p><strong>【思路二】</strong>因为 <span class="tex-math">A</span> 在 <span class="tex-math">S</span> 的外部，故有 <span class="tex-math tex-display">\begin{equation*}
+\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}&gt;1&gt;0 \tag{5}
+\end{equation*}</span> 对于任意的 <span class="tex-math">M(x_1,y_1,z_1)\in S\cap\Sigma</span>，椭球面 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点的切平面方程可以写为 <span class="tex-math tex-display">\frac{x_1}{a^2}x+\frac{y_1}{b^2}y+\frac{z_1}{c^2}z-1=0</span> 因为连接 <span class="tex-math">M</span> 和 <span class="tex-math">A</span> 两点的直线是 <span class="tex-math">S</span> 在点 <span class="tex-math">M</span> 的切线，所以 <span class="tex-math">A</span> 点在上述切平面上. 故 <span class="tex-math tex-display">\frac{x_1}{a^2}x_0+\frac{y_1}{b^2}y_0+\frac{z_1}{c^2}z_0-1=0</span> 于是，点 <span class="tex-math">M(x_1,y_1,z_1)</span> 在平面（注意，由（6）式（原文如此），<span class="tex-math">x_0,y_0,z_0</span> 不全为 <span class="tex-math">0</span>） <span class="tex-math tex-display">\Pi:\ \frac{x_0}{a^2}x+\frac{y_0}{b^2}y+\frac{z_0}{c^2}z-1=0</span> 上，即 <span class="tex-math">M\in S\cap\Pi</span>. 反之，对于任意的 <span class="tex-math">M(x_1,y_1,z_1)\in S\cap\Pi</span>，有 <span class="tex-math">\dfrac{x_0}{a^2}x_1+\dfrac{y_0}{b^2}y_1+\dfrac{z_0}{c^2}z_1-1=0</span>，则 <span class="tex-math">S</span> 在 <span class="tex-math">M</span> 点的切平面 <span class="tex-math">\dfrac{x_1}{a^2}x+\dfrac{y_1}{b^2}y+\dfrac{z_1}{c^2}z-1=0</span> 通过点 <span class="tex-math">A(x_0,y_0,z_0)</span>，因而 <span class="tex-math">M,A</span> 的连线在点 <span class="tex-math">M</span> 和椭球面 <span class="tex-math">S</span> 相切，它在锥面 <span class="tex-math">\Sigma</span> 上. 故 <span class="tex-math">M\in S\cap\Sigma</span>. 结论得证.</p>
+</div>
 
 ## 三、（本题 15 分）
 
-- (1) 设 $C$ 的不同特征值为 $\lambda_1,\ldots,\lambda_k$，不妨设 $C$ 具有 Jordan 标准型：$C=\operatorname{diag}\left(J_1,\ldots,J_k\right)$，其中 $J_i$ 为特征值 $\lambda_i$ 对应的 Jordan 块. 对矩阵 $B$ 做与 $C$ 相同的分块，$B=\left(B_{ij}\right)_{k\times k}$，由 $BC=CB$ 可得 $J_iB_{ij}=B_{ij}J_j$，$i,j=1,2,\ldots,k$.
-
-  这样对任意多项式 $p$ 有 $p\left(J_i\right)B_{ij}=B_{ij}p\left(J_j\right)$. 取 $p$ 为 $J_i$ 的最小多项式，则得 $B_{ij}p\left(J_j\right)=0$.
-
-  当 $i\neq j$ 时，$p\left(J_j\right)$ 可逆，从而 $B_{ij}=0$. 因此，$B=\operatorname{diag}\left(B_{11},\ldots,B_{kk}\right)$.
-
-  同理，$A=\operatorname{diag}\left(A_{11},\ldots,A_{kk}\right)$，由 $AB-BA=C$ 得
-
-  $$
-  A_{ii}B_{ii}-B_{ii}A_{ii}=J_i,\quad i=1,\ldots,k.
-  $$
-
-  故 $\operatorname{Tr}\left(J_i\right)=\operatorname{Tr}(A_{ii}B_{ii}-B_{ii}A_{ii})=0$，$i=1,2,\ldots,k$. 从而 $\lambda_i=0$，即 $C$ 为幂零方阵.
-
-- (2) 令 $V_0=\left\{v\in\mathbb{C}^n\mid Cv=0\right\}$. 对任意 $v\in V_0$，由于 $C(Av)=A(Cv)=0$，因此 $AV_0\subseteq V_0$，同理，$BV_0\subseteq V_0$.
-
-  于是存在 $0\neq v\in V_0$ 和 $\lambda\in\mathbb{C}$ 使得 $Av=\lambda v$，记 $V_1=\{v\mid Av=\lambda v\}\subseteq V_0$，由 $AB-BA=C$ 知，对任意 $u\in V_1$，$A(Bu)=B(Au)+Cu=\lambda Bu$. 故 $BV_1\subseteq V_1$. 从而存在 $0\neq v_1\in V_1$ 及 $\mu\in\mathbb{C}$ 使得 $Bv_1=\mu v_1$，同时有 $Av_1=\lambda_1v_1$，$Cv_1=0$. 将 $v_1$ 扩充为 $\mathbb{C}^n$ 的一组基 $\left\{v_1,v_2,\ldots,v_n\right\}$，令 $P=\left(v_1,\ldots,v_n\right)$，则
-
-  $$
-  AP=P\begin{pmatrix}\lambda&x\\0&A_1\end{pmatrix},\quad
-  BP=P\begin{pmatrix}\mu&y\\0&B_1\end{pmatrix},\quad
-  CP=P\begin{pmatrix}0&z\\0&C_1\end{pmatrix}
-  $$
-
-  并且 $A_1,B_1,C_1$ 满足 $A_1B_1-B_1A_1=C_1$，$A_1C_1=C_1A_1$，$B_1C_1=C_1B_1$. 由数学归纳法即可得知，$A,B,C$ 同时相似于上三角阵.
-
-- (3) 当 $n\geq 3$ 时，取 $A=E_{12}$，$B=E_{23}$，$C=E_{13}$，则 $A,B,C$ 满足题意.
-
-  对 $n=2$，不妨设 $C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，则有 $AC=CA$，得 $A=\begin{pmatrix}a_1&a_2\\0&a_1\end{pmatrix}$. 类似有 $BC=CB$ 得 $B=\begin{pmatrix}b_1&b_2\\0&b_1\end{pmatrix}$. 于是 $AB-BA=0$，这与 $AB-BA=C$ 矛盾！故满足 $C\neq 0$ 的 $n$ 最小为 $3$.
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>设 <span class="tex-math">C</span> 的不同特征值为 <span class="tex-math">\lambda_1,\ldots,\lambda_k</span>，不妨设 <span class="tex-math">C</span> 具有 Jordan 标准型：<span class="tex-math">C=\operatorname{diag}\left(J_1,\ldots,J_k\right)</span>，其中 <span class="tex-math">J_i</span> 为特征值 <span class="tex-math">\lambda_i</span> 对应的 Jordan 块. 对矩阵 <span class="tex-math">B</span> 做与 <span class="tex-math">C</span> 相同的分块，<span class="tex-math">B=\left(B_{ij}\right)_{k\times k}</span>，由 <span class="tex-math">BC=CB</span> 可得 <span class="tex-math">J_iB_{ij}=B_{ij}J_j</span>，<span class="tex-math">i,j=1,2,\ldots,k</span>.</p>
+<p>这样对任意多项式 <span class="tex-math">p</span> 有 <span class="tex-math">p\left(J_i\right)B_{ij}=B_{ij}p\left(J_j\right)</span>. 取 <span class="tex-math">p</span> 为 <span class="tex-math">J_i</span> 的最小多项式，则得 <span class="tex-math">B_{ij}p\left(J_j\right)=0</span>.</p>
+<p>当 <span class="tex-math">i\neq j</span> 时，<span class="tex-math">p\left(J_j\right)</span> 可逆，从而 <span class="tex-math">B_{ij}=0</span>. 因此，<span class="tex-math">B=\operatorname{diag}\left(B_{11},\ldots,B_{kk}\right)</span>.</p>
+<p>同理，<span class="tex-math">A=\operatorname{diag}\left(A_{11},\ldots,A_{kk}\right)</span>，由 <span class="tex-math">AB-BA=C</span> 得 <span class="tex-math tex-display">A_{ii}B_{ii}-B_{ii}A_{ii}=J_i,\quad i=1,\ldots,k.</span> 故 <span class="tex-math">\operatorname{Tr}\left(J_i\right)=\operatorname{Tr}(A_{ii}B_{ii}-B_{ii}A_{ii})=0</span>，<span class="tex-math">i=1,2,\ldots,k</span>. 从而 <span class="tex-math">\lambda_i=0</span>，即 <span class="tex-math">C</span> 为幂零方阵.</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>令 <span class="tex-math">V_0=\left\{v\in\mathbb{C}^n\mid Cv=0\right\}</span>. 对任意 <span class="tex-math">v\in V_0</span>，由于 <span class="tex-math">C(Av)=A(Cv)=0</span>，因此 <span class="tex-math">AV_0\subseteq V_0</span>，同理，<span class="tex-math">BV_0\subseteq V_0</span>.</p>
+<p>于是存在 <span class="tex-math">0\neq v\in V_0</span> 和 <span class="tex-math">\lambda\in\mathbb{C}</span> 使得 <span class="tex-math">Av=\lambda v</span>，记 <span class="tex-math">V_1=\{v\mid Av=\lambda v\}\subseteq V_0</span>，由 <span class="tex-math">AB-BA=C</span> 知，对任意 <span class="tex-math">u\in V_1</span>，<span class="tex-math">A(Bu)=B(Au)+Cu=\lambda Bu</span>. 故 <span class="tex-math">BV_1\subseteq V_1</span>. 从而存在 <span class="tex-math">0\neq v_1\in V_1</span> 及 <span class="tex-math">\mu\in\mathbb{C}</span> 使得 <span class="tex-math">Bv_1=\mu v_1</span>，同时有 <span class="tex-math">Av_1=\lambda_1v_1</span>，<span class="tex-math">Cv_1=0</span>. 将 <span class="tex-math">v_1</span> 扩充为 <span class="tex-math">\mathbb{C}^n</span> 的一组基 <span class="tex-math">\left\{v_1,v_2,\ldots,v_n\right\}</span>，令 <span class="tex-math">P=\left(v_1,\ldots,v_n\right)</span>，则 <span class="tex-math tex-display">AP=P\begin{pmatrix}\lambda&amp;x\\0&amp;A_1\end{pmatrix},\quad
+BP=P\begin{pmatrix}\mu&amp;y\\0&amp;B_1\end{pmatrix},\quad
+CP=P\begin{pmatrix}0&amp;z\\0&amp;C_1\end{pmatrix}</span> 并且 <span class="tex-math">A_1,B_1,C_1</span> 满足 <span class="tex-math">A_1B_1-B_1A_1=C_1</span>，<span class="tex-math">A_1C_1=C_1A_1</span>，<span class="tex-math">B_1C_1=C_1B_1</span>. 由数学归纳法即可得知，<span class="tex-math">A,B,C</span> 同时相似于上三角阵.</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>当 <span class="tex-math">n\geq 3</span> 时，取 <span class="tex-math">A=E_{12}</span>，<span class="tex-math">B=E_{23}</span>，<span class="tex-math">C=E_{13}</span>，则 <span class="tex-math">A,B,C</span> 满足题意.</p>
+<p>对 <span class="tex-math">n=2</span>，不妨设 <span class="tex-math">C=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span>，则有 <span class="tex-math">AC=CA</span>，得 <span class="tex-math">A=\begin{pmatrix}a_1&amp;a_2\\0&amp;a_1\end{pmatrix}</span>. 类似有 <span class="tex-math">BC=CB</span> 得 <span class="tex-math">B=\begin{pmatrix}b_1&amp;b_2\\0&amp;b_1\end{pmatrix}</span>. 于是 <span class="tex-math">AB-BA=0</span>，这与 <span class="tex-math">AB-BA=C</span> 矛盾！故满足 <span class="tex-math">C\neq 0</span> 的 <span class="tex-math">n</span> 最小为 <span class="tex-math">3</span>.</p>
+</dd>
+</dl>
+</div>
 
 ## 四、（本题 20 分）
 
-设 $M=\max\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_1)\right|$，$m=\min\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_0)\right|$，则有
-
-$$
-\int_0^1\left|f''(x)\right|\,\mathrm{d} x\geq\left|\int_{x_0}^{x_1}f''(x)\,\mathrm{d} x\right|=\left|f'\left(x_1\right)-f'\left(x_0\right)\right|\geq M-m
-$$
-
-另一方面，有 $\displaystyle\int_0^1\left|f'(x)\right|\,\mathrm{d} x\leq M\int_0^1\,\mathrm{d} x=M$ 故，只需证明 $\displaystyle m\leq 2\int_0^1|f(x)|\,\mathrm{d} x$.
-
-若 $f'(x)$ 在 $[0,1]$ 中有零点，则 $m=0$. 此时（2）显然成立. 现在假设 $f'(x)$ 在 $[0,1]$ 上无零点，不妨设 $f'(x)>0$，因而 $f(x)$ 严格递增. 下面分两种情形讨论.
-
-**情形 1**  $f(0)\geq 0$ 此时 $f(x)\geq 0\ (x\in[0,1])$. 由 $f'(x)=\left|f'(x)\right|\geq m$，得
-
-$$
-\begin{aligned}
-&\int_0^1|f(x)|\,\mathrm{d} x=\int_0^1f(x)\,\mathrm{d} x=\int_0^1(f(x)-f(0))\,\mathrm{d} x+f(0)\\
-\geq{}&\int_0^1(f(x)-f(0))\,\mathrm{d} x=\int_0^1f'(\xi)x\,\mathrm{d} x\geq\int_0^1mx\,\mathrm{d} x=\frac{1}{2}m
-\end{aligned}
-$$
-
-故，（2）成立.
-
-**情形 2**  $f(0)<0$. 此时有 $f(1)\leq 0$，根据 $f$ 的递增性，有 $f(x)\leq 0\ (x\in[0,1])$
-
-$$
-\begin{aligned}
-&\int_0^1|f(x)|\,\mathrm{d} x=-\int_0^1f(x)\,\mathrm{d} x=\int_0^1(f(1)-f(x))\,\mathrm{d} x-f(1)\\
-\geq{}&\int_0^1|f(1)-f(x)|\,\mathrm{d} x=\int_0^1\left|f'(\xi)\right|(1-x)\,\mathrm{d} x\geq\int_0^1m(1-x)\,\mathrm{d} x=\frac{1}{2}m
-\end{aligned}
-$$
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">M=\max\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_1)\right|</span>，<span class="tex-math">m=\min\limits_{x\in[0,1]}\left|f'(x)\right|=\left|f'(x_0)\right|</span>，则有 <span class="tex-math tex-display">\int_0^1\left|f''(x)\right|\,\mathrm{d}x\geq\left|\int_{x_0}^{x_1}f''(x)\,\mathrm{d}x\right|=\left|f'\left(x_1\right)-f'\left(x_0\right)\right|\geq M-m</span> 另一方面，有 <span class="tex-math">\displaystyle\int_0^1\left|f'(x)\right|\,\mathrm{d}x\leq M\int_0^1\,\mathrm{d}x=M</span> 故，只需证明 <span class="tex-math">\displaystyle m\leq 2\int_0^1|f(x)|\,\mathrm{d}x</span>.</p>
+<p>若 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[0,1]</span> 中有零点，则 <span class="tex-math">m=0</span>. 此时（2）显然成立. 现在假设 <span class="tex-math">f'(x)</span> 在 <span class="tex-math">[0,1]</span> 上无零点，不妨设 <span class="tex-math">f'(x)&gt;0</span>，因而 <span class="tex-math">f(x)</span> 严格递增. 下面分两种情形讨论.</p>
+<p><strong>情形 1</strong><span class="tex-math">f(0)\geq 0</span> 此时 <span class="tex-math">f(x)\geq 0\ (x\in[0,1])</span>. 由 <span class="tex-math">f'(x)=\left|f'(x)\right|\geq m</span>，得 <span class="tex-math tex-display">\begin{align*}
+&amp;\int_0^1|f(x)|\,\mathrm{d}x=\int_0^1f(x)\,\mathrm{d}x=\int_0^1(f(x)-f(0))\,\mathrm{d}x+f(0)\\
+\geq{}&amp;\int_0^1(f(x)-f(0))\,\mathrm{d}x=\int_0^1f'(\xi)x\,\mathrm{d}x\geq\int_0^1mx\,\mathrm{d}x=\frac{1}{2}m
+\end{align*}</span> 故，（2）成立.</p>
+<p><strong>情形 2</strong><span class="tex-math">f(0)&lt;0</span>. 此时有 <span class="tex-math">f(1)\leq 0</span>，根据 <span class="tex-math">f</span> 的递增性，有 <span class="tex-math">f(x)\leq 0\ (x\in[0,1])</span> <span class="tex-math tex-display">\begin{align*}
+&amp;\int_0^1|f(x)|\,\mathrm{d}x=-\int_0^1f(x)\,\mathrm{d}x=\int_0^1(f(1)-f(x))\,\mathrm{d}x-f(1)\\
+\geq{}&amp;\int_0^1|f(1)-f(x)|\,\mathrm{d}x=\int_0^1\left|f'(\xi)\right|(1-x)\,\mathrm{d}x\geq\int_0^1m(1-x)\,\mathrm{d}x=\frac{1}{2}m
+\end{align*}</span></p>
+</div>
 
 ## 五、（本题 15 分）
 
-$A$ 为幂零矩阵，所以 $A^n=0$. 记 $f(x)=(1-x)^\alpha$，当 $j>k$ 时，记 $C_k^j=0$，则
-
-$$
-G(x)=\sum_{k=0}^\infty a_k(xI+A)^k=\sum_{j=0}^{n-1}\sum_{k=0}^\infty a_kC_k^jx^{k-j}A^j=\sum_{j=0}^{n-1}\frac{f^{(j)}(x)}{j!}A^j,\quad x\in(-1,1)
-$$
-
-若有 $2<m<n$ 使得 $A^m\neq 0$，$A^{m+1}=0$，则
-
-$$
-\lim_{x\to 1^-}(1-x)^{m-\alpha}G(x)=\frac{\alpha(\alpha-1)\ldots(\alpha-m+1)}{m!}A^m
-$$
-
-若 $m\geq 3$，则 $m-\alpha>1$，此时 $\displaystyle\int_0^1G(x)\,\mathrm{d} x$ 发散. 另一方面，若 $m\leq 2$，则 $m-\alpha<1$，此时 $\displaystyle\int_0^1G(x)\,\mathrm{d} x$ 收敛. 总之，使得对于 $1\leq i,j\leq n$，积分 $\displaystyle\int_0^1g_{ij}(x)\,\mathrm{d} x$ 均存在的充分必要条件是 $A^3=0$.
+<div class="exam-body" v-pre>
+<p><span class="tex-math">A</span> 为幂零矩阵，所以 <span class="tex-math">A^n=0</span>. 记 <span class="tex-math">f(x)=(1-x)^\alpha</span>，当 <span class="tex-math">j&gt;k</span> 时，记 <span class="tex-math">C_k^j=0</span>，则 <span class="tex-math tex-display">G(x)=\sum_{k=0}^\infty a_k(xI+A)^k=\sum_{j=0}^{n-1}\sum_{k=0}^\infty a_kC_k^jx^{k-j}A^j=\sum_{j=0}^{n-1}\frac{f^{(j)}(x)}{j!}A^j,\quad x\in(-1,1)</span> 若有 <span class="tex-math">2&lt;m&lt;n</span> 使得 <span class="tex-math">A^m\neq 0</span>，<span class="tex-math">A^{m+1}=0</span>，则 <span class="tex-math tex-display">\lim_{x\to 1^-}(1-x)^{m-\alpha}G(x)=\frac{\alpha(\alpha-1)\ldots(\alpha-m+1)}{m!}A^m</span> 若 <span class="tex-math">m\geq 3</span>，则 <span class="tex-math">m-\alpha&gt;1</span>，此时 <span class="tex-math">\displaystyle\int_0^1G(x)\,\mathrm{d}x</span> 发散. 另一方面，若 <span class="tex-math">m\leq 2</span>，则 <span class="tex-math">m-\alpha&lt;1</span>，此时 <span class="tex-math">\displaystyle\int_0^1G(x)\,\mathrm{d}x</span> 收敛. 总之，使得对于 <span class="tex-math">1\leq i,j\leq n</span>，积分 <span class="tex-math">\displaystyle\int_0^1g_{ij}(x)\,\mathrm{d}x</span> 均存在的充分必要条件是 <span class="tex-math">A^3=0</span>.</p>
+</div>
 
 ## 六、（本题 15 分）
 
-**【思路一】**令 $y=\dfrac{x'(t)}{x(t)}$，则 $y$ 定号. 不妨设 $y\left(t\right)\geq 0$（否则考虑 $t\to -t$）.
-
-下证结论对于 $C_1=1$，$C_2=\sqrt{3}$ 成立. 若存在 $t_0$，$y\left(t_0\right)>\sqrt{3}$，则
-
-$$
-y'(t)=\frac{x''(t)x(t)-x'(t)^2}{x^2(t)}=g(t)-y^2<2-y^2<-1,\quad t<t_0
-$$
-
-则 $\displaystyle y'(t)\Big|_{t<t_0}<0\Rightarrow\frac{y'}{y^2-2}<-1,\ t<t_0\Rightarrow\int_t^{t_0}\frac{y'\,\mathrm{d} s}{y^2-2}<t-t_0,\ t<t_0$，即
-
-$$
-t>t_0+\frac{1}{2\sqrt{2} }\ln\frac{y(s)-2}{y(s)+2}\bigg|_t^{t_0}>-L>-\infty,
-$$
-
-其中 $L>0$ 为一个常数. 这与 $y\left(t\right)$ 在 $\mathbf{R}$ 上有定义矛盾.
-
-若存在 $t_0$，$y\left(t_0\right)<1$，则 $y'=g(t)-y^2>\delta>0$，$t<t_0$，也就 $\exists\,t_1<t_0$，$y\left(t_1\right)<0$. 矛盾.
-
-**【思路二】**不妨设 $x\left(t\right)$ 递增（否则考虑方程 $\ddot x=g(-t)x$）. 注意到 $\ddot x=g(t)x>0$，则 $x(-\infty)=\dot x(-\infty)=0$. 于是 $\dot x\ddot x=g(t)x\dot x$，则
-
-$$
-\begin{aligned}
-&\Rightarrow\frac{1}{2}\dot x(t)^2=\int_{-\infty}^t\dot x\ddot x\,\mathrm{d} s=\int_{-\infty}^tg(s)x\dot x\,\mathrm{d} s\\
-&\Rightarrow\int_{-\infty}^tx\dot x\,\mathrm{d} s<\frac{1}{2}\dot x(t)^2<2\int_{-\infty}^tx\dot x\,\mathrm{d} s\\
-&\Rightarrow\frac{1}{2}x(t)^2<\frac{1}{2}\dot x(t)^2<x(t)^2\Rightarrow x(t)<\dot x(t)<\sqrt{2}x(t)
-\end{aligned}
-$$
+<div class="exam-body" v-pre>
+<p><strong>【思路一】</strong>令 <span class="tex-math">y=\dfrac{x'(t)}{x(t)}</span>，则 <span class="tex-math">y</span> 定号. 不妨设 <span class="tex-math">y\left(t\right)\geq 0</span>（否则考虑 <span class="tex-math">t\to -t</span>）.</p>
+<p>下证结论对于 <span class="tex-math">C_1=1</span>，<span class="tex-math">C_2=\sqrt{3}</span> 成立. 若存在 <span class="tex-math">t_0</span>，<span class="tex-math">y\left(t_0\right)&gt;\sqrt{3}</span>，则 <span class="tex-math tex-display">y'(t)=\frac{x''(t)x(t)-x'(t)^2}{x^2(t)}=g(t)-y^2&lt;2-y^2&lt;-1,\quad t&lt;t_0</span> 则 <span class="tex-math">\displaystyle y'(t)\Big|_{t&lt;t_0}&lt;0\Rightarrow\frac{y'}{y^2-2}&lt;-1,\ t&lt;t_0\Rightarrow\int_t^{t_0}\frac{y'\,\mathrm{d}s}{y^2-2}&lt;t-t_0,\ t&lt;t_0</span>，即 <span class="tex-math tex-display">t&gt;t_0+\frac{1}{2\sqrt{2}}\ln\frac{y(s)-2}{y(s)+2}\bigg|_t^{t_0}&gt;-L&gt;-\infty,</span> 其中 <span class="tex-math">L&gt;0</span> 为一个常数. 这与 <span class="tex-math">y\left(t\right)</span> 在 <span class="tex-math">\mathbf{R}</span> 上有定义矛盾.</p>
+<p>若存在 <span class="tex-math">t_0</span>，<span class="tex-math">y\left(t_0\right)&lt;1</span>，则 <span class="tex-math">y'=g(t)-y^2&gt;\delta&gt;0</span>，<span class="tex-math">t&lt;t_0</span>，也就 <span class="tex-math">\exists\,t_1&lt;t_0</span>，<span class="tex-math">y\left(t_1\right)&lt;0</span>. 矛盾.</p>
+<p><strong>【思路二】</strong>不妨设 <span class="tex-math">x\left(t\right)</span> 递增（否则考虑方程 <span class="tex-math">\ddot x=g(-t)x</span>）. 注意到 <span class="tex-math">\ddot x=g(t)x&gt;0</span>，则 <span class="tex-math">x(-\infty)=\dot x(-\infty)=0</span>. 于是 <span class="tex-math">\dot x\ddot x=g(t)x\dot x</span>，则 <span class="tex-math tex-display">\begin{align*}
+&amp;\Rightarrow\frac{1}{2}\dot x(t)^2=\int_{-\infty}^t\dot x\ddot x\,\mathrm{d}s=\int_{-\infty}^tg(s)x\dot x\,\mathrm{d}s\\
+&amp;\Rightarrow\int_{-\infty}^tx\dot x\,\mathrm{d}s&lt;\frac{1}{2}\dot x(t)^2&lt;2\int_{-\infty}^tx\dot x\,\mathrm{d}s\\
+&amp;\Rightarrow\frac{1}{2}x(t)^2&lt;\frac{1}{2}\dot x(t)^2&lt;x(t)^2\Rightarrow x(t)&lt;\dot x(t)&lt;\sqrt{2}x(t)
+\end{align*}</span></p>
+</div>

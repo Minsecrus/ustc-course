@@ -53,8 +53,12 @@ MACRO_EXPANSIONS = [
 ]
 
 def expand_math_macros(s: str) -> str:
-    # Convert \underline{\hspace*{...}} inside math to crisp \underline{\qquad}
-    s = re.sub(r'\\underline\{\s*\\hspace\*?\{[^}]*\}\s*\}', r'\\underline{\\qquad}', s)
+    # Fill-in blanks inside math -> a fixed-width underline KaTeX can draw
+    s = re.sub(r'\\underline\{\s*(?:\\hspace\*?\{[^{}]*\}|\\makebox\[[^\]]*\](?:\[[^\]]*\])?\{\s*\}|\\qquad|\\quad|~+|\s)+\s*\}',
+               r'\\underline{\\hspace{4em}}', s)
+    s = re.sub(r'\\rule(?:\[[^\]]*\])?\{[^{}]*\}\{[^{}]*\}', r'\\underline{\\hspace{4em}}', s)
+    s = re.sub(r'\\hspace\*?\{(?!4em\})[^{}]*\}', r'\\quad ', s)
+    s = re.sub(r'\\(?:mbox|textnormal)\{', r'\\text{', s)
     for pat, rep in MACRO_EXPANSIONS:
         s = re.sub(pat, rep, s)
     # Vue's template compiler treats "{{" / "}}" as interpolation even inside rendered math source;
@@ -225,6 +229,132 @@ def extract_exam_title(body: str):
     return inner.strip(), body[:m.start()] + body[end:]
 
 
+def parse_unit_macros(extra_pre: str) -> dict:
+    """Parse \\newcommand / \\renewcommand / \\providecommand / \\DeclareMathOperator definitions
+    from a unit's extra preamble. Returns name -> (nargs, default_opt_or_None, body)."""
+    macros = {}
+    s = strip_comments(extra_pre)
+    pat = re.compile(r'\\(newcommand|renewcommand|providecommand|DeclareMathOperator)(\*?)\s*')
+    pos = 0
+    while True:
+        m = pat.search(s, pos)
+        if not m:
+            break
+        i = m.end()
+        # name: {\foo} or \foo
+        if i < len(s) and s[i] == '{':
+            name_raw, i = read_balanced_braces(s, i)
+            name = name_raw.strip().lstrip('\\')
+        else:
+            mm = re.match(r'\\([A-Za-z@]+)', s[i:])
+            if not mm:
+                pos = i
+                continue
+            name = mm.group(1)
+            i += mm.end()
+        if m.group(1) == 'DeclareMathOperator':
+            while i < len(s) and s[i] in ' \t\n':
+                i += 1
+            if i < len(s) and s[i] == '{':
+                op, i = read_balanced_braces(s, i)
+                star = m.group(2) == '*'
+                macros[name] = (0, None, f'\\operatorname{"*" if star else ""}{{{op}}}')
+            pos = i
+            continue
+        nargs, default = 0, None
+        while i < len(s) and s[i] in ' \t\n':
+            i += 1
+        if i < len(s) and s[i] == '[':
+            j = s.find(']', i)
+            nargs = int(s[i + 1:j].strip() or 0)
+            i = j + 1
+            while i < len(s) and s[i] in ' \t\n':
+                i += 1
+            if i < len(s) and s[i] == '[':
+                # balanced [...] for default value
+                depth, j = 0, i
+                while j < len(s):
+                    if s[j] == '[':
+                        depth += 1
+                    elif s[j] == ']':
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                default = s[i + 1:j]
+                i = j + 1
+        while i < len(s) and s[i] in ' \t\n':
+            i += 1
+        if i < len(s) and s[i] == '{':
+            body, i = read_balanced_braces(s, i)
+            if name not in macros or m.group(1) != 'providecommand':
+                macros[name] = (nargs, default, body)
+        pos = i
+    return macros
+
+
+_DRAWING = re.compile(r'\\(?:draw|fill|node|path|begin\{(?:tikzpicture|circuitikz|scope)\}|pic|foreach|coordinate|shade|clip)\b')
+
+
+def expand_unit_macros(text: str, macros: dict, max_passes: int = 4) -> str:
+    """Expand the unit's own macros in body text. Drawing macros (TikZ code) are skipped —
+    they only occur inside TikZ blocks, which are rendered with the unit preamble."""
+    usable = {k: v for k, v in macros.items() if not _DRAWING.search(v[2]) and k not in ('score', 'thefootnote')}
+    if not usable:
+        return text
+    names = sorted(usable, key=len, reverse=True)
+    pat = re.compile(r'\\(' + '|'.join(re.escape(n) for n in names) + r')(?![A-Za-z@])')
+    for _ in range(max_passes):
+        changed = False
+        out, pos = [], 0
+        for m in pat.finditer(text):
+            if m.start() < pos:
+                continue
+            nargs, default, body = usable[m.group(1)]
+            i = m.end()
+            args = []
+            if default is not None:
+                k = i
+                while k < len(text) and text[k] in ' \t':
+                    k += 1
+                if k < len(text) and text[k] == '[':
+                    e = text.find(']', k)
+                    if e == -1:
+                        continue
+                    args.append(text[k + 1:e])
+                    i = e + 1
+                else:
+                    args.append(default)
+            ok = True
+            while len(args) < nargs:
+                k = i
+                while k < len(text) and text[k] in ' \t\n':
+                    k += 1
+                if k < len(text) and text[k] == '{':
+                    a, i = read_balanced_braces(text, k)
+                    args.append(a)
+                elif k < len(text) and text[k] not in '}':
+                    args.append(text[k])  # single-token argument
+                    i = k + 1
+                else:
+                    ok = False
+                    break
+            if not ok:
+                continue
+            rep = body
+            for n in range(len(args), 0, -1):
+                rep = rep.replace(f'#{n}', args[n - 1])
+            out.append(text[pos:m.start()])
+            out.append(rep)
+            pos = i
+            changed = True
+        out.append(text[pos:])
+        text = ''.join(out)
+        if not changed:
+            break
+    return text
+
+
 def convert_tex_to_markdown(
     tex_path: Path,
     assets_out_dir: Path | None = None,
@@ -291,6 +421,16 @@ def convert_tex_to_markdown(
         return stash(f'\n\n> [图 {fig_idx}：TikZ 矢量图]\n\n')
 
     body = tikz_pat.sub(handle_tikz, body)
+
+    # 1b. Expand the unit's own macros (\blank, \pts, \ket, \Ric, ...) everywhere outside TikZ,
+    # so neither KaTeX nor the text pass ever sees an unknown command.
+    unit_macros = parse_unit_macros(extra_pre)
+    body = expand_unit_macros(body, unit_macros)
+    # Macros that expand to TikZ drawings used directly in the body (e.g. \FigTwo) -> render as figure
+    for name, (nargs, default, mbody) in unit_macros.items():
+        if nargs == 0 and _DRAWING.search(mbody) and re.search(r'\\begin\{(?:tikzpicture|circuitikz)\}', mbody):
+            body = re.sub(r'\\' + re.escape(name) + r'(?![A-Za-z@])',
+                          lambda m, b=mbody: tikz_pat.sub(handle_tikz, b), body)
 
     # 2. Handle \includegraphics[...]{path}
     inc_pat = re.compile(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}')
@@ -422,6 +562,10 @@ def convert_tex_to_markdown(
     body = re.sub(r'\\underline\{\s*\\hspace\*?\{[^}]*\}\s*\}', ' ______ ', body)
     body = re.sub(r'\\underline\{\s*\}', ' ______ ', body)
     body = re.sub(r'\\ansbox(?:\{\})?(?![A-Za-z])', '（　　）', body)
+    # fill-in blanks: \underline{\hspace{..}}, \underline{\makebox[..]{}}, \rule{..}{..}
+    body = re.sub(r'\\underline\{\s*(?:\\hspace\*?\{[^{}]*\}|\\makebox\[[^\]]*\](?:\[[^\]]*\])?\{\s*\}|\\qquad|\\quad|~+|\s)+\s*\}', ' ______ ', body)
+    body = re.sub(r'\\rule(?:\[[^\]]*\])?\{[^{}]*\}\{[^{}]*\}', ' ______ ', body)
+    body = re.sub(r'\\(?:hspace|vspace)\*?\{[^{}]*\}', ' ', body)
     body = replace_command_1arg(body, 'score', lambda x: f'（{x.strip()}分）')
     body = replace_command_1arg(body, 'textbf', lambda x: f'**{x.strip()}**')
     body = replace_command_1arg(body, 'emph', lambda x: f'*{x.strip()}*')

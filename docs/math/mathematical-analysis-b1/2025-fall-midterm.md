@@ -10,44 +10,109 @@ title: "2025 年秋季学期数学分析 B1 期中试卷"
 
 </div>
 
-1. （每小题 6 分，共 48 分）计算下列各题。
-
-   - (1) 用极限定义计算 $\displaystyle\lim_{x\to1}x^2$。
-
-   - (2) 求 $\displaystyle\lim_{n\to\infty}\left(1+\frac2n+\frac3{n^2}\right)^n$。
-
-   - (3) $\displaystyle\lim_{n\to\infty}(2^n+3^n+5^n)^{\frac1n}$。
-
-   - (4) $\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)$。
-
-   - (5) $\displaystyle\lim_{x\to1}\frac{x-x^x}{1-x+\ln x}$。
-
-   - (6) 求参数曲线 $\begin{cases}x=t^2\\y=2t^3\end{cases}$ 上点 $(\frac14,\frac14)$ 处切线的直角坐标方程。
-
-   - (7) 求 $(x^2e^x)^{(20)}$。
-
-   - (8) $f(x)=\begin{cases}\dfrac\pi2+\ln(1+\sin x),&x\le0\\[4pt]2\arctan(e^x),&x>0\end{cases}$，求 $f'(x)$。
-
-2. （8 分）求 $f(x)=\sqrt[3]{\sin(x^3)}$ 的带 Peano 余项的 7 阶 Maclaurin 公式，并求 $f^{(7)}(0)$。
-
-3. （8 分）设函数 $f(x)=\begin{cases}x^2\sin\frac1x,&x<0\\ax+b,&x\ge0\end{cases}$。
-
-   - (1) 确定 $a,b$，使得 $f(x)$ 在 $\mathbb R$ 上可导；
-   - (2) 当 $f(x)$ 在 $\mathbb R$ 上可导时，分析其导函数的连续性，如有间断点指明其类型。
-
-4. （10 分）已知函数 $f(x)=2x^3-3x^2$ $\bigl(x\in[-2,2]\bigr)$。
-
-   - (1) 求 $f(x)$ 的单调区间、凹凸区间；
-   - (2) 求 $f(x)$ 的最值。
-
-5. （8 分）函数 $f(x)$ 在 $[-1,1]$ 上连续，$(-1,1)$ 内可导，且 $f(-1)=f(1)$。证明：存在 $\xi\in(-1,1)$ 使得 $\xi f(\xi)+f'(\xi)=0$。
-
-6. （10 分）设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$f(0)=f(1)=0$ 且 $f(x)$ 不恒为 $0$。记 $M=\displaystyle\max_{0\le x\le1}|f(x)|$。
-
-   - (1) 证明：存在 $\xi\in(0,1)$，使得 $|f'(\xi)|\ge2M$；
-   - (2) 进一步证明，存在 $\eta\in(0,1)$，使得 $|f'(\eta)|>2M$。
-
-7. （8 分）设 $f(x)$ 在 $[0,+\infty)$ 上 2 阶可导，$\displaystyle\lim_{x\to+\infty}f(x)$ 和 $\displaystyle\lim_{x\to+\infty}f''(x)$ 存在且有限。证明：
-
-   - (1) $\displaystyle\lim_{x\to+\infty}f''(x)=0$。
-   - (2) $\displaystyle\lim_{x\to+\infty}f'(x)=0$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>一、</span></dt>
+<dd>
+<p>（每小题 6 分，共 48 分）计算下列各题。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>用极限定义计算 <span class="tex-math">\displaystyle\lim_{x\to1}x^2</span>。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求 <span class="tex-math">\displaystyle\lim_{n\to\infty}\left(1+\frac2n+\frac3{n^2}\right)^n</span>。</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{n\to\infty}(2^n+3^n+5^n)^{\frac1n}</span>。</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)</span>。</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to1}\frac{x-x^x}{1-x+\ln x}</span>。</p>
+</dd>
+<dt><span>(6)</span></dt>
+<dd>
+<p>求参数曲线 <span class="tex-math">\begin{cases}x=t^2\\y=2t^3\end{cases}</span> 上点 <span class="tex-math">(\frac14,\frac14)</span> 处切线的直角坐标方程。</p>
+</dd>
+<dt><span>(7)</span></dt>
+<dd>
+<p>求 <span class="tex-math">(x^2e^x)^{(20)}</span>。</p>
+</dd>
+<dt><span>(8)</span></dt>
+<dd>
+<p><span class="tex-math">f(x)=\begin{cases}\dfrac\pi2+\ln(1+\sin x),&amp;x\le0\\[4pt]2\arctan(e^x),&amp;x&gt;0\end{cases}</span>，求 <span class="tex-math">f'(x)</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>二、</span></dt>
+<dd>
+<p>（8 分）求 <span class="tex-math">f(x)=\sqrt[3]{\sin(x^3)}</span> 的带 Peano 余项的 7 阶 Maclaurin 公式，并求 <span class="tex-math">f^{(7)}(0)</span>。</p>
+</dd>
+<dt><span>三、</span></dt>
+<dd>
+<p>（8 分）设函数 <span class="tex-math">f(x)=\begin{cases}x^2\sin\frac1x,&amp;x&lt;0\\ax+b,&amp;x\ge0\end{cases}</span>。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>确定 <span class="tex-math">a,b</span>，使得 <span class="tex-math">f(x)</span> 在 <span class="tex-math">\mathbb R</span> 上可导；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>当 <span class="tex-math">f(x)</span> 在 <span class="tex-math">\mathbb R</span> 上可导时，分析其导函数的连续性，如有间断点指明其类型。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>四、</span></dt>
+<dd>
+<p>（10 分）已知函数 <span class="tex-math">f(x)=2x^3-3x^2</span> <span class="tex-math">\bigl(x\in[-2,2]\bigr)</span>。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求 <span class="tex-math">f(x)</span> 的单调区间、凹凸区间；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>求 <span class="tex-math">f(x)</span> 的最值。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>五、</span></dt>
+<dd>
+<p>（8 分）函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[-1,1]</span> 上连续，<span class="tex-math">(-1,1)</span> 内可导，且 <span class="tex-math">f(-1)=f(1)</span>。证明：存在 <span class="tex-math">\xi\in(-1,1)</span> 使得 <span class="tex-math">\xi f(\xi)+f'(\xi)=0</span>。</p>
+</dd>
+<dt><span>六、</span></dt>
+<dd>
+<p>（10 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上连续，在 <span class="tex-math">(0,1)</span> 内可导，<span class="tex-math">f(0)=f(1)=0</span> 且 <span class="tex-math">f(x)</span> 不恒为 <span class="tex-math">0</span>。记 <span class="tex-math">M=\displaystyle\max_{0\le x\le1}|f(x)|</span>。</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明：存在 <span class="tex-math">\xi\in(0,1)</span>，使得 <span class="tex-math">|f'(\xi)|\ge2M</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>进一步证明，存在 <span class="tex-math">\eta\in(0,1)</span>，使得 <span class="tex-math">|f'(\eta)|&gt;2M</span>。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>七、</span></dt>
+<dd>
+<p>（8 分）设 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,+\infty)</span> 上 2 阶可导，<span class="tex-math">\displaystyle\lim_{x\to+\infty}f(x)</span> 和 <span class="tex-math">\displaystyle\lim_{x\to+\infty}f''(x)</span> 存在且有限。证明：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to+\infty}f''(x)=0</span>。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">\displaystyle\lim_{x\to+\infty}f'(x)=0</span>。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

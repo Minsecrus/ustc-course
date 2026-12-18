@@ -10,44 +10,23 @@ title: "2020 年春季学期数学分析 B2 第 10–11 章测试试卷（4 月 
 
 </div>
 
-1. 被积函数在 $0<x\le\pi/6$ 非负。区域为 $0\le y\le x\le\pi/6$。用 Tonelli 定理或先截断后单调取极限，
-
-   $$
-   I=\int_0^{\pi/6}\frac{\cos x}{x}
-    \left(\int_0^x\mathrm dy\right)\mathrm dx
-    =\int_0^{\pi/6}\cos x\,\mathrm dx=\frac12.
-   $$
-
-   原累次积分内层在 $y=0$ 发散，但外层按端点广义积分理解，以上有限结果证明其收敛。
-
-2. 用球坐标 $x=r\sin\theta\cos\phi,y=r\sin\theta\sin\phi,z=r\cos\theta$。除原点外，
-
-   $$
-   r=\sin\theta\sqrt{\sin2\phi},\qquad0<\theta<\pi,\quad0<\phi<\pi/2.
-   $$
-
-   该开矩形一一覆盖曲面除原点。令 $q=\sin2\phi$，则
-   $r_\theta=\cos\theta\sqrt q$，$r_\phi=\sin\theta\cos2\phi/\sqrt q$。
-   径向曲面的面积元为
-
-   $$
-   r\sin\theta\sqrt{r^2+r_\theta^2+r_\phi^2/\sin^2\theta}\,
-    \mathrm d\theta\,\mathrm d\phi.
-   $$
-
-   根号内 $=q+\cos^22\phi/q=1/q$，故面积元为 $\sin^2\theta\,\mathrm d\theta\,\mathrm d\phi$。取开矩形的递增紧子域积分并取极限，得
-
-   $$
-   |S|=\int_0^{\pi/2}\int_0^\pi\sin^2\theta\,\mathrm d\theta\,\mathrm d\phi
-    =\frac{\pi^2}{4}.
-   $$
-
-   遗漏的原点面积为零。
-
-3. 将 $L$ 取正向，则沿弧长参数单位切向量 $(\mathrm dx/\mathrm ds,\mathrm dy/\mathrm ds)$ 右转四分之一周为单位外法向量。因此 $(\boldsymbol v\cdot\boldsymbol n)\,\mathrm ds=P\,\mathrm dy-Q\,\mathrm dx$。对 $(-Q,P)$ 应用 Green 公式，得
-
-   $$
-   \int_L (P\,\mathrm dy-Q\,\mathrm dx)=\iint_D(P_x+Q_y)\,\mathrm dx\,\mathrm dy.
-   $$
-
-   注：原题的 $C^1(D)$ 若仅指开域内部，未保证边界值存在；这里按使用 Green 公式所需的正则性理解，即 $\boldsymbol v$ 在含 $\overline D$ 的开邻域上为 $C^1$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>4.</span></dt>
+<dd>
+<p>被积函数在 <span class="tex-math">0&lt;x\le\pi/6</span> 非负。区域为 <span class="tex-math">0\le y\le x\le\pi/6</span>。用 Tonelli 定理或先截断后单调取极限， <span class="tex-math tex-display">I=\int_0^{\pi/6}\frac{\cos x}{x}
+ \left(\int_0^x\mathrm dy\right)\mathrm dx
+ =\int_0^{\pi/6}\cos x\,\mathrm dx=\frac12.</span> 原累次积分内层在 <span class="tex-math">y=0</span> 发散，但外层按端点广义积分理解，以上有限结果证明其收敛。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>用球坐标 <span class="tex-math">x=r\sin\theta\cos\phi,y=r\sin\theta\sin\phi,z=r\cos\theta</span>。除原点外， <span class="tex-math tex-display">r=\sin\theta\sqrt{\sin2\phi},\qquad0&lt;\theta&lt;\pi,\quad0&lt;\phi&lt;\pi/2.</span> 该开矩形一一覆盖曲面除原点。令 <span class="tex-math">q=\sin2\phi</span>，则 <span class="tex-math">r_\theta=\cos\theta\sqrt q</span>，<span class="tex-math">r_\phi=\sin\theta\cos2\phi/\sqrt q</span>。 径向曲面的面积元为 <span class="tex-math tex-display">r\sin\theta\sqrt{r^2+r_\theta^2+r_\phi^2/\sin^2\theta}\,
+ \mathrm d\theta\,\mathrm d\phi.</span> 根号内 <span class="tex-math">=q+\cos^22\phi/q=1/q</span>，故面积元为 <span class="tex-math">\sin^2\theta\,\mathrm d\theta\,\mathrm d\phi</span>。取开矩形的递增紧子域积分并取极限，得 <span class="tex-math tex-display">|S|=\int_0^{\pi/2}\int_0^\pi\sin^2\theta\,\mathrm d\theta\,\mathrm d\phi
+ =\frac{\pi^2}{4}.</span> 遗漏的原点面积为零。</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>将 <span class="tex-math">L</span> 取正向，则沿弧长参数单位切向量 <span class="tex-math">(\mathrm dx/\mathrm ds,\mathrm dy/\mathrm ds)</span> 右转四分之一周为单位外法向量。因此 <span class="tex-math">(\boldsymbol v\cdot\boldsymbol n)\,\mathrm ds=P\,\mathrm dy-Q\,\mathrm dx</span>。对 <span class="tex-math">(-Q,P)</span> 应用 Green 公式，得 <span class="tex-math tex-display">\int_L (P\,\mathrm dy-Q\,\mathrm dx)=\iint_D(P_x+Q_y)\,\mathrm dx\,\mathrm dy.</span> 注：原题的 <span class="tex-math">C^1(D)</span> 若仅指开域内部，未保证边界值存在；这里按使用 Green 公式所需的正则性理解，即 <span class="tex-math">\boldsymbol v</span> 在含 <span class="tex-math">\overline D</span> 的开邻域上为 <span class="tex-math">C^1</span>。</p>
+</dd>
+</dl>
+</div>

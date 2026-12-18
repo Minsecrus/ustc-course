@@ -10,21 +10,41 @@ title: "2023 年秋季学期组合学期中试卷"
 
 </div>
 
-1. 证明：（20分）
-
-   $$
-   n\binom{2n-1}{n-1} = \sum_{k=1}^{n} k\binom{n}{k}^{2}.
-   $$
-
-2. 命数列 $\{h(n)\}$ 为长 $n$ 的、完全由 $A, B, C$ 组成的字符串的个数，且其中没有任何的 $B$ 紧跟在 $A$ 后面（即不存在字段 $AB$）。求 $h(n)$ 的闭式生成函数。（20分）
-
-3. 设 $G$ 是简单图，$K_n$ 是 $n-$ 完全图。（20分）
-
-   - (1) 若 $|V(G)| = 5$，证明 $G$ 或其补图至少有一个有圈。
-   - (2) 对 $K_n$ 的边集以红蓝两色染色，证明其存在纯色的生成树。
-
-4. 对 $[n]$ 的一排列 $p \in S_n$，称 $p$ 在第 $i$ 个位置上“下降”，当且仅当 $p(i) > p(i+1)$。给定 $1 \leqslant a_1 < a_2 < \cdots < a_m \leqslant n$，利用**容斥原理**计算 $[n]$ 的在且仅在所有 $a_i$ 处“下降”排列的数量。（20分）
-
-5. 回忆：Konig 定理指的是在二部图 $G$ 中，最大的匹配数等于最小的顶点覆盖数。用 Hall 定理证明 Konig 定理。（20分）
-
-6. （Bonus，10 分）集合 $P \subseteq S_n$ 称为是**逐对完备**的，若任意的二元组 $(i, j)$，$i \neq j$，$i, j \in [n]$，都存在 $\sigma \in P$ 使得在 $\sigma$ 的循环表示中，$i$ 在 $j$ 前面。（$i$ 在 $j$ 前面的意思指的是，比如 $(1324) \in S_4$，则 $3$ 在 $2$ 前面，$4$ 在 $1$ 前面）进一步，$P$ 称为极小的，若 $P$ 的任意真子集不是逐对完备的。证明：对任意的极小逐对完备集合 $P \subseteq S_n$，有 $|P| \leqslant \left\lfloor \dfrac{n^2}{4} \right\rfloor$，$\forall n \geqslant 4$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>证明：（20分） <span class="tex-math tex-display">n\binom{2n-1}{n-1} = \sum_{k=1}^{n} k\binom{n}{k}^{2}.</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>命数列 <span class="tex-math">\{h(n)\}</span> 为长 <span class="tex-math">n</span> 的、完全由 <span class="tex-math">A, B, C</span> 组成的字符串的个数，且其中没有任何的 <span class="tex-math">B</span> 紧跟在 <span class="tex-math">A</span> 后面（即不存在字段 <span class="tex-math">AB</span>）。求 <span class="tex-math">h(n)</span> 的闭式生成函数。（20分）</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">G</span> 是简单图，<span class="tex-math">K_n</span> 是 <span class="tex-math">n-</span> 完全图。（20分）</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>若 <span class="tex-math">|V(G)| = 5</span>，证明 <span class="tex-math">G</span> 或其补图至少有一个有圈。</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>对 <span class="tex-math">K_n</span> 的边集以红蓝两色染色，证明其存在纯色的生成树。</p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>对 <span class="tex-math">[n]</span> 的一排列 <span class="tex-math">p \in S_n</span>，称 <span class="tex-math">p</span> 在第 <span class="tex-math">i</span> 个位置上“下降”，当且仅当 <span class="tex-math">p(i) &gt; p(i+1)</span>。给定 <span class="tex-math">1 \leqslant a_1 &lt; a_2 &lt; \cdots &lt; a_m \leqslant n</span>，利用<strong>容斥原理</strong>计算 <span class="tex-math">[n]</span> 的在且仅在所有 <span class="tex-math">a_i</span> 处“下降”排列的数量。（20分）</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>回忆：Konig 定理指的是在二部图 <span class="tex-math">G</span> 中，最大的匹配数等于最小的顶点覆盖数。用 Hall 定理证明 Konig 定理。（20分）</p>
+</dd>
+<dt><span>6.</span></dt>
+<dd>
+<p>（Bonus，10 分）集合 <span class="tex-math">P \subseteq S_n</span> 称为是<strong>逐对完备</strong>的，若任意的二元组 <span class="tex-math">(i, j)</span>，<span class="tex-math">i \neq j</span>，<span class="tex-math">i, j \in [n]</span>，都存在 <span class="tex-math">\sigma \in P</span> 使得在 <span class="tex-math">\sigma</span> 的循环表示中，<span class="tex-math">i</span> 在 <span class="tex-math">j</span> 前面。（<span class="tex-math">i</span> 在 <span class="tex-math">j</span> 前面的意思指的是，比如 <span class="tex-math">(1324) \in S_4</span>，则 <span class="tex-math">3</span> 在 <span class="tex-math">2</span> 前面，<span class="tex-math">4</span> 在 <span class="tex-math">1</span> 前面）进一步，<span class="tex-math">P</span> 称为极小的，若 <span class="tex-math">P</span> 的任意真子集不是逐对完备的。证明：对任意的极小逐对完备集合 <span class="tex-math">P \subseteq S_n</span>，有 <span class="tex-math">|P| \leqslant \left\lfloor \dfrac{n^2}{4} \right\rfloor</span>，<span class="tex-math">\forall n \geqslant 4</span>。</p>
+</dd>
+</dl>
+</div>

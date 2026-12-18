@@ -12,74 +12,95 @@ title: "2019 年秋季学期数学分析 A1 期中试卷"
 
 ### 一、（10分）
 
-设实数 $q$ 属于开区间 $(-1,1)$。请用 $\epsilon$--$N$ 语言证明 $\lim_{n\to\infty}q^n=0$。
+<div class="exam-body" v-pre>
+<p>设实数 <span class="tex-math">q</span> 属于开区间 <span class="tex-math">(-1,1)</span>。请用 <span class="tex-math">\epsilon</span>–<span class="tex-math">N</span> 语言证明 <span class="tex-math">\lim_{n\to\infty}q^n=0</span>。</p>
+</div>
 
 ### 二、（10分）
 
-请用 $\epsilon$--$\delta$ 语言证明 $\lim_{x\to3}(x^2+4x)=21$。
+<div class="exam-body" v-pre>
+<p>请用 <span class="tex-math">\epsilon</span>–<span class="tex-math">\delta</span> 语言证明 <span class="tex-math">\lim_{x\to3}(x^2+4x)=21</span>。</p>
+</div>
 
 ### 三、（10分）
 
-设 $\mu$ 为正常数，请问函数
-
-$$
-f(x)=\begin{cases}|x|^{1+\mu}\cos\dfrac1x,&x\ne0,\\0,&x=0,\end{cases}
-$$
-
-是否在 $x=0$ 处可导？并说明理由。
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">\mu</span> 为正常数，请问函数 <span class="tex-math tex-display">f(x)=\begin{cases}|x|^{1+\mu}\cos\dfrac1x,&amp;x\ne0,\\0,&amp;x=0,\end{cases}</span> 是否在 <span class="tex-math">x=0</span> 处可导？并说明理由。</p>
+</div>
 
 ### 四、（共30分，每题6分）要求完整解答过程。
 
-- (1) 求函数极限 $\displaystyle\lim_{x\to+\infty}\left(\frac{2^{1/x}+8^{1/x} }2\right)^x$；
-
-- (2) 设函数 $f(x)>0$ 且在定义域内二阶可导，求函数 $\ln(f(x))$ 的二阶导数；
-
-- (3) 求数列极限 $\displaystyle\lim_{n\to\infty}\left(1-\frac1{2^2}\right)\left(1-\frac1{3^2}\right)\cdots\left(1-\frac1{n^2}\right)$；
-
-- (4) 求数列极限 $\displaystyle\lim_{n\to\infty}\left(\cos\frac\theta2\cos\frac\theta{2^2}\cdots\cos\frac\theta{2^n}\right)$；
-
-- (5) 求函数极限 $\displaystyle\lim_{x\to0}\frac{\cos(\sin x)-\cos x}{x^4}$。
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求函数极限 <span class="tex-math">\displaystyle\lim_{x\to+\infty}\left(\frac{2^{1/x}+8^{1/x}}2\right)^x</span>；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>设函数 <span class="tex-math">f(x)&gt;0</span> 且在定义域内二阶可导，求函数 <span class="tex-math">\ln(f(x))</span> 的二阶导数；</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>求数列极限 <span class="tex-math">\displaystyle\lim_{n\to\infty}\left(1-\frac1{2^2}\right)\left(1-\frac1{3^2}\right)\cdots\left(1-\frac1{n^2}\right)</span>；</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>求数列极限 <span class="tex-math">\displaystyle\lim_{n\to\infty}\left(\cos\frac\theta2\cos\frac\theta{2^2}\cdots\cos\frac\theta{2^n}\right)</span>；</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>求函数极限 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{\cos(\sin x)-\cos x}{x^4}</span>。</p>
+</dd>
+</dl>
+</div>
 
 ### 五、（8分）
 
-设函数 $f(x)$ 在 $[a,b]$ 上连续，对于任意的 $x_1,x_2\in[a,b]$ 满足
-
-$$
-|f(x_1)-f(x_2)|\le(x_1-x_2)^2.
-$$
-
-证明：$f(x)$ 在 $[a,b]$ 上是常值函数。
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上连续，对于任意的 <span class="tex-math">x_1,x_2\in[a,b]</span> 满足 <span class="tex-math tex-display">|f(x_1)-f(x_2)|\le(x_1-x_2)^2.</span> 证明：<span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上是常值函数。</p>
+</div>
 
 ### 六、（8分）
 
-设函数 $f(x)$ 在 $[0,1]$ 内连续，$(0,1)$ 上可导，且 $f(1)=2f(0)$。证明：存在 $\xi\in(0,1)$ 使得 $(1+\xi)f'(\xi)=f(\xi)$。
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 内连续，<span class="tex-math">(0,1)</span> 上可导，且 <span class="tex-math">f(1)=2f(0)</span>。证明：存在 <span class="tex-math">\xi\in(0,1)</span> 使得 <span class="tex-math">(1+\xi)f'(\xi)=f(\xi)</span>。</p>
+</div>
 
 ### 七、（8分）
 
-设函数 $f$ 在 $(0,1)$ 上连续，证明：$f$ 在 $(0,1)$ 上一致连续当且仅当 $f(0^+)$ 与 $f(1^-)$ 都存在且有限。
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f</span> 在 <span class="tex-math">(0,1)</span> 上连续，证明：<span class="tex-math">f</span> 在 <span class="tex-math">(0,1)</span> 上一致连续当且仅当 <span class="tex-math">f(0^+)</span> 与 <span class="tex-math">f(1^-)</span> 都存在且有限。</p>
+</div>
 
 ### 八、（8分）
 
-设函数 $f(x)$ 在 $(a,b)$ 上二阶可导，且存在 $\xi\in(a,b)$ 使得 $f''(\xi)\ne0$。证明：在区间 $(a,b)$ 中可以找出两个值 $x_1$ 和 $x_2$ 满足
-
-$$
-\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi).
-$$
+<div class="exam-body" v-pre>
+<p>设函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">(a,b)</span> 上二阶可导，且存在 <span class="tex-math">\xi\in(a,b)</span> 使得 <span class="tex-math">f''(\xi)\ne0</span>。证明：在区间 <span class="tex-math">(a,b)</span> 中可以找出两个值 <span class="tex-math">x_1</span> 和 <span class="tex-math">x_2</span> 满足 <span class="tex-math tex-display">\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi).</span></p>
+</div>
 
 ### 九、（8分）
 
-称形如 $g(x)=ax+b$（其中 $a,b$ 为常数）的函数为一次函数。证明：定义在区间 $I$ 上的函数 $f$ 为凸函数的充分必要条件是：对于任意 $I$ 的内部的点 $x_0$，存在一次函数 $g$ 使得在 $I$ 上 $g\le f$ 恒成立并且 $f(x_0)=g(x_0)$。
+<div class="exam-body" v-pre>
+<p>称形如 <span class="tex-math">g(x)=ax+b</span>（其中 <span class="tex-math">a,b</span> 为常数）的函数为一次函数。证明：定义在区间 <span class="tex-math">I</span> 上的函数 <span class="tex-math">f</span> 为凸函数的充分必要条件是：对于任意 <span class="tex-math">I</span> 的内部的点 <span class="tex-math">x_0</span>，存在一次函数 <span class="tex-math">g</span> 使得在 <span class="tex-math">I</span> 上 <span class="tex-math">g\le f</span> 恒成立并且 <span class="tex-math">f(x_0)=g(x_0)</span>。</p>
+</div>
 
 ### 附加题、（12分）
 
-称实数 $x$ 为函数 $f:\mathbb R\to\mathbb R$ 的可去不连续点，是指 $f$ 在 $x$ 处的极限存在有限但不等于 $f(x)$。称 $|f(x)-\lim_{y\to x}f(y)|$ 为 $f$ 的可去不连续点 $x$ 的跳跃。
-
-1. 设 $x$ 为 $f$ 的可去不连续点，且其跳跃大于等于某个正数 $\delta$。证明：存在 $x$ 的邻域 $U_x$ 使得对于任意 $y,z\in U_x-\{x\}$ 都有
-
-   $$
-   |f(y)-f(z)|<\delta/8,\qquad|f(y)-f(x)|>\delta/2.
-   $$
-
-2. 在A1的设定下，证明：除了 $x$ 之外，在 $U_x$ 中不存在其他跳跃 $\ge\delta$ 的可去不连续点。
-
-3. 证明 $f$ 的可去不连续点全体为至多可数集合。
+<div class="exam-body" v-pre>
+<p>称实数 <span class="tex-math">x</span> 为函数 <span class="tex-math">f:\mathbb R\to\mathbb R</span> 的可去不连续点，是指 <span class="tex-math">f</span> 在 <span class="tex-math">x</span> 处的极限存在有限但不等于 <span class="tex-math">f(x)</span>。称 <span class="tex-math">|f(x)-\lim_{y\to x}f(y)|</span> 为 <span class="tex-math">f</span> 的可去不连续点 <span class="tex-math">x</span> 的跳跃。</p>
+<dl class="exam-list">
+<dt><span>A1.</span></dt>
+<dd>
+<p>设 <span class="tex-math">x</span> 为 <span class="tex-math">f</span> 的可去不连续点，且其跳跃大于等于某个正数 <span class="tex-math">\delta</span>。证明：存在 <span class="tex-math">x</span> 的邻域 <span class="tex-math">U_x</span> 使得对于任意 <span class="tex-math">y,z\in U_x-\{x\}</span> 都有 <span class="tex-math tex-display">|f(y)-f(z)|&lt;\delta/8,\qquad|f(y)-f(x)|&gt;\delta/2.</span></p>
+</dd>
+<dt><span>A2.</span></dt>
+<dd>
+<p>在A1的设定下，证明：除了 <span class="tex-math">x</span> 之外，在 <span class="tex-math">U_x</span> 中不存在其他跳跃 <span class="tex-math">\ge\delta</span> 的可去不连续点。</p>
+</dd>
+<dt><span>A3.</span></dt>
+<dd>
+<p>证明 <span class="tex-math">f</span> 的可去不连续点全体为至多可数集合。</p>
+</dd>
+</dl>
+</div>

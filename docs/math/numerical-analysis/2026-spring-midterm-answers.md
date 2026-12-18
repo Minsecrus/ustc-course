@@ -18,32 +18,30 @@ title: "2026 年春季学期数值分析期中试卷参考解答"
 
 ## 第四题
 
-提示（试卷上没有这个提示，它是我整理试题时加的）：
-
-$$
-\begin{gathered}
+<div class="exam-body" v-pre>
+<p>提示（试卷上没有这个提示，它是我整理试题时加的）： <span class="tex-math tex-display">\begin{gathered}
 \left(
 \begin{pmatrix}
-1^2 & 2^2 & 3^2 & 4^2 & 5^2 & 6^2 & 7^2 & 8^2\\
-1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
-1 & 1 & 1 & 1 & 1 & 1 & 1 & 1
+1^2 &amp; 2^2 &amp; 3^2 &amp; 4^2 &amp; 5^2 &amp; 6^2 &amp; 7^2 &amp; 8^2\\
+1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8\\
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1
 \end{pmatrix}
 \begin{pmatrix}
-1^2 & 1 & 1\\
-2^2 & 2 & 1\\
-3^2 & 3 & 1\\
-4^2 & 4 & 1\\
-5^2 & 5 & 1\\
-6^2 & 6 & 1\\
-7^2 & 7 & 1\\
-8^2 & 8 & 1
+1^2 &amp; 1 &amp; 1\\
+2^2 &amp; 2 &amp; 1\\
+3^2 &amp; 3 &amp; 1\\
+4^2 &amp; 4 &amp; 1\\
+5^2 &amp; 5 &amp; 1\\
+6^2 &amp; 6 &amp; 1\\
+7^2 &amp; 7 &amp; 1\\
+8^2 &amp; 8 &amp; 1
 \end{pmatrix}
 \right)^{-1}\\
 \cdot
 \begin{pmatrix}
-1^2 & 2^2 & 3^2 & 4^2 & 5^2 & 6^2 & 7^2 & 8^2\\
-1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
-1 & 1 & 1 & 1 & 1 & 1 & 1 & 1
+1^2 &amp; 2^2 &amp; 3^2 &amp; 4^2 &amp; 5^2 &amp; 6^2 &amp; 7^2 &amp; 8^2\\
+1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8\\
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1
 \end{pmatrix}
 \begin{pmatrix}
 6-1^3\\
@@ -61,10 +59,8 @@ $$
 \frac{9353}{168}\\[4pt]
 -\frac{2855}{56}
 \end{pmatrix}.
-\end{gathered}
-$$
-
-即 $a=-\dfrac{2335}{168}$，$b=\dfrac{9353}{168}$，$c=-\dfrac{2855}{56}$。
+\end{gathered}</span> 即 <span class="tex-math">a=-\dfrac{2335}{168}</span>，<span class="tex-math">b=\dfrac{9353}{168}</span>，<span class="tex-math">c=-\dfrac{2855}{56}</span>。</p>
+</div>
 
 ## 第五题
 
