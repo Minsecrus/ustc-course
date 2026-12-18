@@ -68,21 +68,28 @@ def expand_math_macros(s: str) -> str:
     return s
 
 def strip_comments(tex: str) -> str:
+    """Drop % comments. A line that is only a comment is removed entirely (in TeX it produces
+    no blank line), so that e.g. a brace-less \\foreach body is not cut off by a \\par."""
     out_lines = []
     for ln in tex.splitlines():
         # Strip unescaped %
         i = 0
         res = []
+        had_comment = False
         while i < len(ln):
             if ln[i] == '\\' and i + 1 < len(ln):
                 res.append(ln[i:i+2])
                 i += 2
             elif ln[i] == '%':
+                had_comment = True
                 break
             else:
                 res.append(ln[i])
                 i += 1
-        out_lines.append(''.join(res).rstrip())
+        s = ''.join(res).rstrip()
+        if had_comment and not s.strip():
+            continue
+        out_lines.append(s)
     return '\n'.join(out_lines)
 
 def render_tikz_to_svg(tikz_code: str, out_svg: Path, cache_dir: Path | None = None, extra_preamble: str = '') -> bool:

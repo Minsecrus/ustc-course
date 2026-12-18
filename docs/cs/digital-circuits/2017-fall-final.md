@@ -206,7 +206,7 @@ title: "2017 年秋季学期数字逻辑电路期末试卷"
 <div class="exam-body" v-pre>
 <p>电路如图 4-1(a) 所示，（1）已知 <span class="tex-math">v_I</span> 的波形如图 4-1(b) 所示，求 <span class="tex-math">v_{O1}</span> 输出脉冲的宽度并画出 <span class="tex-math">v_{O1}</span> 的波形；（2）若 555 定时器输出的高电平为 14 V，输出电阻可忽略不计，求 <span class="tex-math">v_{O1}</span> 为高电平时 <span class="tex-math">v_{O2}</span> 输出波形的周期。</p>
 <div class="center">
-<p><span class="tikz-missing">［图 11：见 PDF］</span></p>
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/digital-circuits/2017-fall-final-fig-11.svg" alt="图 11" loading="lazy" /></span></div>
 <p>图 4-1(a)</p>
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/digital-circuits/2017-fall-final-fig-12.svg" alt="图 12" loading="lazy" /></span></div>
 <p>图 4-1(b)</p>

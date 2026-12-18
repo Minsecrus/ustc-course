@@ -368,7 +368,7 @@ title: "2020 年秋季学期数字逻辑电路期末试卷"
 </dd>
 </dl>
 <div class="center">
-<p><span class="tikz-missing">［图 8：见 PDF］</span></p>
+<div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/digital-circuits/2020-fall-final-fig-08.svg" alt="图 8" loading="lazy" /></span></div>
 </div>
 </dd>
 <dt><span>11、</span></dt>
