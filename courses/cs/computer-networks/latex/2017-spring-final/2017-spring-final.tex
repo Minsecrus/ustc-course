@@ -1,0 +1,365 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\usetikzlibrary{shapes.geometric}
+\newcommand{\blank}[1][3cm]{\hspace{0pt}\mbox{}\leaders\hrule height -1.6pt depth 2pt\hskip #1 plus 3cm\mbox{}}
+\newcommand{\fouropts}[4]{\par\noindent\makebox[0.25\linewidth][l]{A）#1}\makebox[0.25\linewidth][l]{B）#2}\makebox[0.25\linewidth][l]{C）#3}\makebox[0.25\linewidth][l]{D）#4}\par}
+\newcommand{\twoopts}[4]{\par\noindent\makebox[0.5\linewidth][l]{A）#1}\makebox[0.5\linewidth][l]{B）#2}\par\noindent\makebox[0.5\linewidth][l]{C）#3}\makebox[0.5\linewidth][l]{D）#4}\par}
+\tikzset{router/.style={ellipse,draw=blue!60!black,fill=blue!25,minimum width=11mm,minimum height=6mm,inner sep=1pt,font=\scriptsize}}
+\begin{document}
+\ExamTitle{2017 年春季学期计算机网络期末试卷（A 卷）}
+
+\section*{一、填空题（每空 1 分，共 20 分，答案写在试卷上）}
+\begin{enumerate}
+\item
+\begin{examq}
+写出下列缩写的全称（中英文皆可）
+
+\makebox[0.5\linewidth][l]{ICMP\blank[5cm]}CIDR\blank[5cm]
+
+\makebox[0.5\linewidth][l]{BGP\blank[5.2cm]}ARP\blank[5.2cm]
+\end{examq}
+
+\item
+\begin{examq}
+IP 网络采用的交换技术是\blank[4cm]，而传统电话网络采用的交换技术是\blank[4cm]。
+\end{examq}
+
+\item
+\begin{examq}
+计算机网络中的链路分为两种类型，分别是\blank[3cm]和\blank[3cm]。
+\end{examq}
+
+\item
+\begin{examq}
+在 OSI 参考模型中，数据链路层的功能主要包括\blank[4cm]、\blank[4cm]、\blank[4cm]等。
+\end{examq}
+
+\item
+\begin{examq}
+在面向连接的套接字通信中，服务器端在建立连接时按顺序执行的套接字（即函数）为：socket、\blank[3cm]、\blank[3cm]、\blank[3cm]。
+\end{examq}
+
+\item
+\begin{examq}
+源主机通过网络向目的主机发送分组，这时端到端时延的组成包括\blank[3cm]、\blank[3cm]、\blank[3cm]和\blank[3cm]。
+\end{examq}
+
+\item
+\begin{examq}
+在非对称密钥体制（也称为公钥密码体制）中，用户拥有的密钥分为公钥和私钥，加密应用时发送用户使用\blank[4cm]对数据进行加密，数字签名应用时接收用户使用\blank[4cm]来验证签名。
+\end{examq}
+\end{enumerate}
+
+\section*{二、不定项选择题（每题 2 分，共 20 分，答案写在试卷上）}
+\begin{enumerate}
+\item
+\begin{examq}
+TCP/IP 协议由下列哪个标准化组织规范：
+\fouropts{ITU-T}{IETF}{ISO}{IEEE}
+\end{examq}
+
+\item
+\begin{examq}
+关于分组交换和电路交换，下列哪个或者哪些叙述是正确的：
+\par\noindent A）分组交换都是无连接的
+\par\noindent B）电路交换占用固定的线路资源（时隙或者频带）
+\par\noindent C）电路交换数据传输质量更差
+\par\noindent D）通信流量突发情况下，分组交换网络效率更高
+\end{examq}
+
+\item
+\begin{examq}
+路由器对 IP 分组进行转发时可能执行的操作包括：
+\fouropts{TTL 值减一}{分段重组}{加密}{重新计算校验和}
+\end{examq}
+
+\item
+\begin{examq}
+通常标识一个数据流的五元组包含下列哪些元素：
+\twoopts{源/目的 MAC 地址}{源/目的 IP 地址}{源/目的端口号}{传输层协议类型}
+\end{examq}
+
+\item
+\begin{examq}
+当一台主机从一个网络移到另一个网络时，以下说法正确的是：
+\par\noindent A）必须改变它的 IP 地址和 MAC 地址
+\par\noindent B）必须改变它的 IP 地址，但不需改动 MAC 地址
+\par\noindent C）必须改变它的 MAC 地址，但不需改动 IP 地址
+\par\noindent D）MAC 地址、IP 地址都不需改动
+\end{examq}
+
+\item
+\begin{examq}
+ping 应用软件的实现基于以下哪个协议：
+\fouropts{IGMP}{TCP}{UDP}{ICMP}
+\end{examq}
+
+\item
+\begin{examq}
+关于 IP 的叙述，下列哪个或者哪些说法是正确的：
+\twoopts{IP 是面向连接的}{IP 分组总是有序到达接收主机}{IP 分组可能被丢弃}{IP 提供尽力服务}
+\end{examq}
+
+\item
+\begin{examq}
+一个网络的子网掩码为 255.255.225.224（原文如此），该网络最多能有多少台主机？
+\fouropts{62}{16}{30}{32}
+\end{examq}
+
+\item
+\begin{examq}
+在滑动窗口机制中，设帧序列号的（编码）长度为 3 比特，采用选择重传（SR）协议，则发送窗口最大为：
+\fouropts{8}{6}{7}{4}
+\end{examq}
+
+\item
+\begin{examq}
+在 TCP 中，通过三步握手，通信双方协商的连接参数包括：
+\twoopts{初始序列号}{初始（接收）窗口大小}{端口号}{传输带宽}
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（每题 5 分，共 20 分，答案写在试卷上）}
+\begin{enumerate}
+\item
+\begin{examq}
+某数据链路层发送数据位流（即位串）为 101110，若采用 CRC 校验方法，生成多项式为 $x^3+x+1$（对应位串为 1011），给出应添加在数据后面的校验码，并分析该 CRC 编码的检错性能。
+\end{examq}
+
+\item
+\begin{examq}
+设 A、B 两站位于长 1km 双绞线的两端，信号传播速率为 200m/us，若 A 向 B 发送 800bit 的数据帧。由于 B 随时可能发送数据而导致冲突，为检测到冲突，求 A 的最大发送速率。
+\end{examq}
+
+\item
+\begin{examq}
+一个文档长度为 3000 个字节，在传输层被 UDP 封装成一个数据报后发送，网络能够传输的最大 IP 分组长度为 1520 字节，请问需要分为几个段（片），每个段（片）的段偏移设置为多少？（UDP 头标/首部长度为 8 字节，IP 头标/首部长度为 20 字节，段偏移以 8 字节为单位）
+\end{examq}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{0.46\linewidth}
+考虑链路状态路由算法，网络拓扑和链路代价见右图，源节点为 E，按照 Dijkstra 算法计算从 E 到所有其他节点的最优路径（即最短路径），并给出 E 的路由表（内容为目的、下一跳）。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.north)]
+\node[router] (A) at (0.4,3.75) {};
+\node[router] (B) at (3.1,4.85) {};
+\node[router] (C) at (5.6,4.35) {};
+\node[router] (G) at (3.35,2.6) {};
+\node[router] (D) at (6.85,2.4) {};
+\node[router] (F) at (0.9,1.15) {};
+\node[router] (E) at (4.35,0) {};
+\node[above left=0pt of A] {A};
+\node[above=1pt of B] {B};
+\node[above right=0pt of C] {C};
+\node[above right=0pt of G] {G};
+\node[right=2pt of D] {D};
+\node[below left=0pt of F] {F};
+\node[below right=0pt of E] {E};
+\draw (A) -- node[pos=0.5,below,font=\small] {8} (B);
+\draw (B) -- node[above,font=\small] {5} (C);
+\draw (B) -- node[right,font=\small] {2} (G);
+\draw (A) -- node[pos=0.5,below,font=\small] {6} (G);
+\draw (C) -- node[above right,font=\small] {4} (D);
+\draw (G) -- node[above,font=\small] {1} (D);
+\draw (A) -- node[left,font=\small] {1} (F);
+\draw (F) -- node[pos=0.5,above,font=\small] {4} (G);
+\draw (F) -- node[pos=0.55,below,font=\small] {9} (D);
+\draw (F) -- node[below,font=\small] {5} (E);
+\draw (E) -- node[below right,font=\small] {3} (D);
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+\end{enumerate}
+
+\section*{四、问答题（每题 8 分，共 40 分，答案写答题纸上）}
+\begin{enumerate}
+\item
+\begin{examq}
+说说 CSMA/CD 的工作原理。为什么以太网使用 CSMA/CD 而不是 CSMA？
+\end{examq}
+
+\item
+\begin{examq}
+Internet 中的数据传输涉及到 IP 地址和 MAC 地址（也称为物理地址），请回答以下问题：
+
+（1）IP 地址和 MAC 地址的区别。
+
+（2）假设主机 1 和主机 2 处于同一局域网（主机 1 的 IP 地址是 172.16.22.101，主机 2 的 IP 地址是 172.16.22.110），简述主机 1 获得主机 2 的 MAC 的过程。
+\end{examq}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{0.46\linewidth}
+右图给出了 TCP 发送端在发送数据时的拥塞控制过程，回答下面问题。
+
+（1）TCP 拥塞控制算法包括哪几个阶段？对每个阶段写出图中对应的传输回合。
+
+（2）在第 8 个传输回合之后，若出现报文段（也称为数据段）由于超时而重传。给出第 9 个传输回合时拥塞窗口的大小和 ssthresh（阈值）的值。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+  width=8cm,height=6.5cm,
+  xmin=0,xmax=10.4,ymin=0,ymax=16.4,
+  xtick={0,1,...,10},ytick={0,2,...,16},
+  axis lines=left,
+  xlabel={传输回合},
+  ylabel={拥塞窗口（以报文段计）},
+  tick label style={font=\small},
+]
+\addplot[thick,mark=*,mark size=1.6pt] coordinates {(1,1) (2,2) (3,4) (4,8) (5,9) (6,10) (7,11) (8,12)};
+\draw[dashed] (axis cs:0,8) -- (axis cs:4,8);
+\draw[dashed,thick] (axis cs:0,12) -- (axis cs:8,12);
+\draw[dashed] (axis cs:8,0) -- (axis cs:8,12);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+
+\item
+\begin{examq}
+如下图所示网络拓扑，R1、R2 和 R3 为路由器，e0、e1、e2、e3 表示路由器的各个端口，各个网络的网络前缀信息如图中所示。请给出路由器 R3 的完整路由表（格式为目的网络、下一跳）。要求：1）如果下一跳是路由器，请先根据需要配置正确的 IP 地址，然后在路由表中用 IP 地址来表示下一跳。2）路由表表项数量最少。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  net/.style={ellipse,draw=blue!50!black,minimum width=2.6cm,minimum height=1.5cm},
+  vnet/.style={ellipse,draw=blue!50!black,minimum width=1.1cm,minimum height=1.6cm,align=center},
+  rt/.style={ellipse,draw=blue!60!black,fill=blue!25,minimum width=1.4cm,minimum height=0.8cm,font=\tiny\bfseries}]
+\node[net] (I) at (0,0) {Internet};
+\node[rt] (R1) at (2.05,0) {ROUTER};
+\node[net,minimum width=2.8cm] (NE) at (4.3,0) {网络E};
+\node[rt] (R3) at (6.6,0) {ROUTER};
+\node[vnet] (ND) at (8.2,0) {网\\络\\D};
+\node[rt] (R2) at (4.3,-1.9) {ROUTER};
+\node[vnet] (NA) at (2.85,-3.9) {网\\络\\A};
+\node[vnet] (NB) at (4.3,-3.9) {网\\络\\B};
+\node[vnet] (NC) at (5.75,-3.9) {网\\络\\C};
+\node[below=1pt of R1] {R1};
+\node[below=1pt of R3] {R3};
+\node[left=1pt of R2] {R2};
+\draw (I) -- (R1) -- (NE) -- (R3) -- (ND);
+\draw (NE) -- (R2);
+\draw (R2) -- (NA.north);
+\draw (R2) -- (NB.north);
+\draw (R2) -- (NC.north);
+\node at (1.25,0.45) {e1};
+\node at (2.9,0.45) {e0};
+\node at (5.75,0.45) {e0};
+\node at (7.35,0.45) {e1};
+\node at (4.6,-1.25) {e0};
+\node at (3.4,-2.55) {e1};
+\node at (4.55,-2.65) {e2};
+\node at (5.25,-2.25) {e3};
+\node at (-0.2,-2.9) {%
+\begin{tabular}{|l|l|}
+\hline
+\textbf{网络A} & \textbf{156.1.128.0/22}\\ \hline
+\textbf{网络B} & 156.1.136.0/22\\ \hline
+\textbf{网络C} & 156.1.140.0/22\\ \hline
+\textbf{网络D} & 156.1.132.0/22\\ \hline
+\textbf{网络E} & 156.1.148.0/22\\ \hline
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+给出一台计算机访问 www.microsoft.com 的 DNS 解析过程。
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,346 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2006 年春季学期原子物理学（普通物理 3）期末试卷（少年班）}
+
+\textbf{物理学常数：}
+
+\begin{tabular}{@{\hspace{2em}}l}
+电子电荷 $e=1.60\times10^{-19}\,\mathrm{C}=3.0\times10^{-10}$ c.g.s.e.（原文如此）\\
+电子质量 $m_e=9.11\times10^{-31}\,\mathrm{kg}=9.11\times10^{-28}\,\mathrm{g}=0.511\,\mathrm{MeV}/c^2$\\
+Planck 常数 $h=6.63\times10^{-34}\,\mathrm{J\cdot s}=6.63\times10^{-27}\,\mathrm{erg\cdot s}$\\
+真空光速 $c=3.00\times10^{8}\,\mathrm{m/s}=3.00\times10^{10}\,\mathrm{cm/s}$\\
+真空介电常数 $\varepsilon_0=8.85\times10^{-12}\,\mathrm{C^2/(J\cdot m)}$\quad（SI 单位制）\\
+原子质量单位 $\mathrm{u}=931\,\mathrm{MeV}/c^2$\\
+Rydberg 常数 $R_\infty=10973731\,\mathrm{m^{-1}}$\\
+Bohr 磁子 $\mu_B=0.92732\times10^{-23}\,\mathrm{A\cdot m^2}$\\
+精细结构常数 $\alpha=1/137.036$
+\end{tabular}
+
+\textbf{组合常数：}
+
+\[
+\frac{e^2}{4\pi\varepsilon_0}=1.44\,\mathrm{MeV\cdot fm},\quad mc^2=0.511\,\mathrm{MeV},\quad \hbar c=197\,\mathrm{fm\cdot MeV},\quad hc=12.4\,\mathrm{keV}\cdot\text{\AA}
+\]
+
+\section*{第一部分\quad 单项选择题（每题 3 分，共 45 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+Rutherford 是基于以下实验事实否定了 Thomson 的原子模型
+
+(a) $\alpha$ 粒子很容易穿透金箔\qquad
+(b) 散射后的 $\alpha$ 粒子没有损失动能\\
+(c) 大约有 1/8000 的 $\alpha$ 粒子的散射角大于 $90^\circ$\qquad
+(d) $\alpha$ 粒子没有将金原子中的正电荷打出来
+\end{examq}
+
+\item
+\begin{examq}
+Rutherford 的 $\alpha$ 粒子散射理论中，关于微分散射截面（有效散射截面）的正确表述是
+
+(a) 金箔的面积\qquad
+(b) 金箔被 $\alpha$ 粒子轰击的面积\qquad
+(c) 金箔中每一个原子的横截面积\\
+(d) 一个 Rutherfold（原文如此）原子附近的圆环的面积，凡是瞄向该圆环的 $\alpha$ 粒子，都将被散射到某一空间立体角中。
+\end{examq}
+
+\item
+\begin{examq}
+实验测得某光谱线系可以表示为 $\tilde\nu=R\left[\dfrac{1}{(m/3)^2}-\dfrac{1}{(n/3)^2}\right]$，则可以判断光谱来自于（其中 $R$ 为 Rydberg 常数，$m$，$n$ 为整数）
+
+(a) $H^+$\qquad\qquad
+(b) $Li^{2+}$\qquad\qquad
+(c) $He^+$\qquad\qquad
+(d) $Be^{3+}$
+\end{examq}
+
+\item
+\begin{examq}
+Urey 发现氢的同位素（氘）的理论依据是
+
+(a) 两者质量密度不同\quad
+(b) 两者里德堡常数不同\quad
+(c) 两者磁矩不同\quad
+(d) 两者角动量不同
+\end{examq}
+
+\item
+\begin{examq}
+波粒二象性是物质的普遍属性，但宏观物体的波动性却难以体现，这是由于
+
+(a) 其 de Broglie 波长太长\qquad
+(b) 其 de Broglie 波长太短\qquad
+(c) 只有微观物质才有波粒二象性\\
+(d) 宏观物体只有处于束缚态时才有波动性
+\end{examq}
+
+\item
+\begin{examq}
+我们在 X 射线管上加上电压做 X 射线实验时，发现 X 射线的连续谱有一确定的短波极限。这个极限
+
+(a) 只取决于加在管子上的电压，而与靶的材料无关。
+
+(b) 取决于加在管子上的电压，也取决于靶的材料。
+
+(c) 只取决于靶的材料，而与加在管子上的电压无关。
+
+(d) 取决于靶原子的电离能。
+\end{examq}
+
+\item
+\begin{examq}
+钠原子的部分能级如下图。下面哪个光跃迁是不允许的
+
+(a) 5s-3p\qquad\qquad
+(b) 4p-3s\qquad\qquad
+(c) 4p-4s\qquad\qquad
+(d) 4d-3s
+
+\begin{center}
+\begin{tikzpicture}[yscale=0.75,xscale=0.9]
+\draw (0,0) -- (0,5.3);
+\node[above] at (0,5.3) {$E$(eV)};
+\foreach \y in {0,...,5} {\draw (-0.1,\y) -- (0,\y); \node[left] at (-0.1,\y) {\small \y};}
+\foreach \x/\t in {1/S,2/P,3/D,4/F} \node at (\x,5) {\small \t};
+\foreach \x/\y/\t in {1/0.05/3s,1/3.15/4s,1/4.1/5s,2/2.05/3p,2/3.45/4p,2/4.2/5p,3/3.0/3d,3/4.15/4d,4/4.15/4f}
+  {\draw[thick] (\x-0.3,\y) -- (\x+0.3,\y); \node[above] at (\x,\y-0.05) {\footnotesize \t};}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Fe 原子（$Z=26$）的基态电子组态是 $[\mathrm{Ar}]4s^2 3d^6$，其原子基态为
+
+(a) ${}^1D_2$\qquad\qquad
+(b) ${}^5D_4$\qquad\qquad
+(c) ${}^5D_0$\qquad\qquad
+(d) ${}^1F_3$
+\end{examq}
+
+\item
+\begin{examq}
+基态氢原子半径的数量级为
+
+(a) $10^{-4}$ cm\qquad\qquad
+(b) $10^{-6}$ cm\qquad\qquad
+(c) $10^{-7}$ cm\qquad\qquad
+(d) $10^{-8}$ cm
+\end{examq}
+
+\item
+\begin{examq}
+Pauli 不相容原理说：
+
+(a) 自旋为整数和半整数的粒子不能处在同一态中
+
+(b) 自旋为整数的粒子不能处在同一态中
+
+(c) 自旋为半整数的粒子能处在同一态中
+
+(d) 自旋为半整数的粒子不能处在同一态中
+\end{examq}
+
+\item
+\begin{examq}
+量子数为 $\ell_1=3$ 和 $\ell_2=2$ 的双电子原子的总轨道角动量量子数的不同取值为
+
+(a) 5，4，3，2，1\qquad
+(b) $\pm5$，$\pm1$\qquad
+(c) $\pm5$，$\pm4$，$\pm3$，$\pm2$，$\pm1$\qquad
+(d) 5，1
+\end{examq}
+
+\item
+\begin{examq}
+在 Stern-Gerlach 实验中处于基态的银原子束分裂成两条，以此判断下列哪一项可能是银原子的基态
+
+(a) ${}^1S_0$\qquad\qquad
+(b) ${}^2P_{3/2}$\qquad\qquad
+(c) ${}^2S_{1/2}$\qquad\qquad
+(d) ${}^1P_1$
+\end{examq}
+
+\item
+\begin{examq}
+如果 $L$ 是一个原子中电子的总轨道角动量量子数，$S$ 是总自旋角动量量子数，$J$ 是总角动量量子数。则由自旋—轨道耦合引起能级分裂，对给定的 $L$ 和 $S$，相邻能级间的间隔与这两个能级的 $J$ 值间的关系是
+
+(a) 与两个 $J$ 值中较大的值成正比
+
+(b) 与两个 $J$ 值中较小的值成正比
+
+(c) 与 $J(J+1)$ 成正比，$J$ 是两个值中较大的
+
+(d) 与 $J(J+1)$ 成正比，$J$ 是两个值中较小的
+\end{examq}
+
+\item
+\begin{examq}
+Zeeman 效应的经典理论预言：在磁场中给定的一条光谱线将分裂成三个分量。有些谱线分裂成多于三个分量的事实已成功地得到量子力学的解释，这基本上是由于：
+
+(a) 在磁场的作用下，选择定则 $\Delta M=0,\pm1$ 不再成立
+
+(b) Lande $g$ 因子随不同能级而改变
+
+(c) 电子受到非平方反比的静电力的作用
+
+(d) 参与形成谱线跃迁的电子不止一个
+\end{examq}
+
+\item
+\begin{examq}
+Hund 定则告诉我们，由同一电子组态经 $LS$ 耦合所形成的能级中，
+
+(a) $L$ 相同，$S$ 大能级高；$S$ 相同，$L$ 大能级低
+
+(b) $L$ 相同，$S$ 大能级低；$S$ 相同，$L$ 大能级低
+
+(c) $L$ 相同，$S$ 大能级高；$S$ 相同，$L$ 大能级高
+
+(d) $L$ 相同，$S$ 大能级低；$S$ 相同，$L$ 大能级高
+\end{examq}
+\end{enumerate}
+
+\section*{第二部分\quad 简答题（每题 5 分，共 15 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+写出 Bohr 氢原子模型的三个基本假设：
+\end{examq}
+
+\item
+\begin{examq}
+Rydberg 常数是否可以完全从 Bohr 假设导出？（只须回答“是”或“否”）
+\end{examq}
+
+\item
+\begin{examq}
+从波粒二象性出发，通过对波包的分析，说明不确定关系。（只需作定性解释即可）
+\end{examq}
+\end{enumerate}
+
+\section*{第三部分（共 40 分）}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*]
+\item
+\begin{examq}
+（10 分）写出下列原子的基态
+\begin{enumerate}[label=（\arabic*）]
+\item Ce（铈，$Z=58$），基态电子组态为 $[\mathrm{Xe}]4f^1 5d^1 6s^2$；
+\item Cr（铬，$Z=24$），基态电子组态为 $[\mathrm{Ar}]3d^5 4s^1$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）基态 Zn（锌，$Z=30$）原子的电子组态为 $[\mathrm{Ar}]3d^{10}4s^2$。其中一个 4s 电子可以被激发到 4p、5s、4d、5p 等次壳层，从而形成一系列激发态能级。
+\begin{enumerate}[label=（\arabic*）]
+\item 写出 Zn 的基态和一个 4s 电子被激发到上述次壳层时，按 $LS$ 耦合可以形成的激发态，并画出有关的能级图；
+\item 如果电子从 5p 次壳层向低能态跃迁，可以产生哪些光谱线？在图上画出相应的跃迁；指出其中第二辅线系（锐线系，$S\to P$ 跃迁）的单线和三线；
+\item 讨论上述第二辅线系的三线在外磁场中（磁感应强度为 $B$）进一步分裂的情况（在垂直于磁场方向上观察），通过计算得出分裂后的光谱线数目及谱线间的裂距。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）金属 W（$Z=74$）的 $\mathrm{L_I}$，$\mathrm{L_{II}}$，$\mathrm{L_{III}}$ 吸收限分别是 0.1021 nm，0.1071 nm 和 0.1211 nm，
+\begin{enumerate}[label=（\arabic*）]
+\item 画出 W 的 K，L，M 电离态能级，准确标出能级符号及能级高低次序；
+\item 计算 W 的 K，L 各电离态能级相对于基态的能量
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

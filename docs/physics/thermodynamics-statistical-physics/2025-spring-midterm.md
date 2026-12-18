@@ -53,7 +53,7 @@ title: "2025 年春季学期热力学与统计物理（A）期中试卷"
 </div>
 <p>其中 <span class="tex-math">\alpha=\frac1V\left(\frac{\partial V}{\partial T}\right)_p</span>，<span class="tex-math">\kappa_T=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T</span> 和 <span class="tex-math">\kappa_S=-\frac1V\left(\frac{\partial V}{\partial p}\right)_S</span> 分别是膨胀系数，等温压缩系数和绝热压缩系数。</p>
 </dd>
-<dt>三、</dt>
+<dt><span>三、</span></dt>
 <dd>
 <p>在 <span class="tex-math">T</span>-<span class="tex-math">p</span> 相图上，气液相变的边界线终止于临界点 <span class="tex-math">T_c,p_c</span>。临界点之外的区间（<span class="tex-math">T&gt;T_c</span>，<span class="tex-math">p&gt;p_c</span>）称为超临界区，通常认为在超临界区气体和液体不可区分，统称为超临界流体。最近有物理学家提出在超临界区还可以进一步分为类气体和类液体区间，二者的边界被称为 Widom 线，由等压热容的极大值决定。利用 van der Waals（vdW）流体来研究 Widom 线。假设一摩尔 vdW 流体的状态方程为 <span class="tex-math tex-display">\Big(p+\frac{a}{V^2}\Big)(V-b)=RT</span></p>
 <dl class="exam-list">

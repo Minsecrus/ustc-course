@@ -94,6 +94,147 @@ title: "2019 年春季学期拓扑学（H）期末试卷"
 
 ## 三、填空题（15 分，第一题 8 分，第二题 7 分）
 
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>给出以下 9 组拓扑空间，其中 (1)(2)(4)(5)(7)(8) 是图像，它们均带有最常见的那种拓扑：</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">(1) A, B;</td>
+<td style="text-align: left;">(2) E, F;</td>
+<td style="text-align: left;">(3) <span class="tex-math">S^2, S^3</span>;</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4) O, P;</td>
+<td style="text-align: left;">(5) U, W;</td>
+<td style="text-align: left;">(6) <span class="tex-math">\mathbb{R}^2, \mathbb{R}^3</span>;</td>
+</tr>
+<tr>
+<td style="text-align: left;">(7) 4, 5;</td>
+<td style="text-align: left;">(8)  , </td>
+<td style="text-align: left;">(9) <span class="tex-math">\mathbb{Z}^2, \mathbb{Z}^3</span></td>
+</tr>
+</tbody>
+</table>
+<p>哪组的两个拓扑空间：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>同胚：</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>不同胚但同伦等价：</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>不同伦等价但基本群相同：</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>基本群不同：</p>
+</dd>
+</dl>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>给出以下 8 个拓扑空间，它们均带有最常见的那种拓扑：</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">(1) <span class="tex-math">\mathbb{T}^2 \sharp \mathbb{T}^2,</span></td>
+<td style="text-align: left;">(2) <span class="tex-math">\{(x, y) \mid x = 0 \text{ or } y = \sin(1/x),\; x &gt; 0\},</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(3) <span class="tex-math">B(0, 1),</span></td>
+<td style="text-align: left;">(4) <span class="tex-math">\{(x, y) \mid y = 0 \text{ or } x \in \mathbb{N}\},</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(5) <span class="tex-math">S^2 \wedge S^2,</span></td>
+<td style="text-align: left;">(6) <span class="tex-math">\mathbb{R}^2 \setminus C</span>，<span class="tex-math">C</span> 为一段弧,</td>
+</tr>
+<tr>
+<td style="text-align: left;">(7) <span class="tex-math">\mathbb{R}P^2 \sharp \mathbb{R}P^2,</span></td>
+<td style="text-align: left;">(8) <span class="tex-math">\mathbb{R}^2 \setminus J</span>，<span class="tex-math">J</span> 为一段约当曲线。</td>
+</tr>
+</tbody>
+</table>
+<p>满足如下性质的分别有：</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>可缩：</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>单连通但不可缩：</p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>道路连通但不单连通：</p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>连通但不道路连通：</p>
+</dd>
+<dt><span>(5)</span></dt>
+<dd>
+<p>不连通：</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>
+
+## 四、举例子（每题 3 分，共 15 分）
+
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>第一可数但不第二可数的拓扑空间</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>极限点紧（limit point compact）但不紧的空间</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p><span class="tex-math">\mathbb{R}^n</span> 的局部有限的球覆盖</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>构造度量空间中的一个闭球 <span class="tex-math">B</span> 和连续映射 <span class="tex-math">f : B \to B</span> 使得 <span class="tex-math">f</span> 没有不动点。</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>具有相同欧拉示性数但不同胚的两个紧曲面。</p>
+</dd>
+</dl>
+</div>
+
+## 五、（15 分）
+
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">X \subset \mathbb{R}^n</span> 是非空的中心对称子集，即 <span class="tex-math">x \in X \Leftrightarrow -x \in X.</span> 定义 <span class="tex-math">d : X \times X \to \mathbb{R}</span> 如下： <span class="tex-math tex-display">d(x, y) \le \max\{d_E(x, y),\, d_E(-x, y),\, d_E(x, -y) d_E(-x, -y)\},</span> 其中 <span class="tex-math">d_E</span> 是指欧氏度量下的距离函数。</p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p><span class="tex-math">d</span> 是否为 <span class="tex-math">X</span> 上的度量？证明你的结论。</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>设 <span class="tex-math">\mathcal{T}</span> 是 <span class="tex-math">X</span> 上由集合族 <span class="tex-math">\{B_r(x) := \{y \mid d(x, y) &lt; r\}\}</span> 生成的拓扑，问 <span class="tex-math">\mathcal{T}</span> 是否第二可数？是否 Hausdorff？证明你的结论。</p>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>在 <span class="tex-math">X</span> 上定义等价关系 <span class="tex-math">x \sim y \Leftrightarrow d(x, y) = 0.</span> 定义商空间 <span class="tex-math">X_0 := X / \sim</span> 赋予商拓扑 <span class="tex-math">\mathcal{T}_0.</span> 请构造 <span class="tex-math">X_0</span> 上的度量，使其生成的度量拓扑正好是 <span class="tex-math">\mathcal{T}_0.</span></p>
+</dd>
+</dl>
+</div>
+
 ## 六、（20 分）
 
 <div class="exam-body" v-pre>

@@ -1,0 +1,309 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年春季学期恒星物理基础期末试卷}
+
+\section*{一、（20 分）}
+\begin{examq}
+对于主序恒星内部的化学组分非均匀的区域，物态方程应写为 $\rho = \rho(P, T, \mu)$，其中 $\mu$ 为平均分子量，$P$ 为总压强，$T$ 为温度，$\rho$ 为气体的质量密度。1）若气体压强占总压强的比重为 $\beta$，请导出 $\mathrm{d}\ln\rho$ 的表达式？2）若辐射压可以忽略，请导出 $\mathrm{d}\ln\rho$ 的具体表达式？3）忽略电离能，请写出单位质量气体的总的比内能的表达式？摩尔气体常量为 $\mathcal{R}$，黑体辐射常量为 $a$。
+\end{examq}
+\begin{examans}
+\textcolor{red}{（答案和评分标准仅供参考）}
+
+已知 $P_{\mathrm{gas}} = \beta P$，求 $\mathrm{d}\ln\rho$。
+
+\textcircled{\small 1} 物态方程 $\rho = \rho(T, P, \mu)$。
+
+物态方程：
+\[
+P = \frac{\mathcal{R}}{\mu}\rho T + \frac{1}{3}aT^4. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+因此
+\begin{align*}
+\rho &= \frac{\mu}{\mathcal{R}}\frac{1}{T}\left(P - \frac{1}{3}aT^4\right) \\
+&= \frac{\mu}{\mathcal{R}}\frac{1}{T}\beta P, \\
+\therefore\ \ln\rho &= \ln\mu + \ln\beta + \ln P - \ln T - \ln\mathcal{R}.
+\end{align*}
+\textcolor{red}{（评分说明：题目已给出 $\rho = \rho(P, T, \mu)$，需写成 $\mathrm{d}\ln\rho = A\,\mathrm{d}\ln P + B\,\mathrm{d}\ln T + C\,\mathrm{d}\ln\mu$ 形式。）}
+
+因此
+\[
+\mathrm{d}\ln\rho = \mathrm{d}(\ln\mu) + \mathrm{d}(\ln\beta) + \mathrm{d}(\ln P) - \mathrm{d}(\ln T).
+\]
+\textcolor{red}{其中}
+\[
+\textcolor{red}{\frac{\partial\ln\beta}{\partial\ln P} = -\frac{P}{\beta}\frac{\partial(1-\beta)}{\partial P} = \frac{1-\beta}{\beta}, \qquad
+\frac{\partial\ln\beta}{\partial\ln T} = -\frac{T}{\beta}\frac{\partial(1-\beta)}{\partial T} = \frac{4(\beta-1)}{\beta}.}
+\]
+故
+\begin{align*}
+\mathrm{d}\ln\rho &= \left[1 + \left(\frac{\partial\ln\beta}{\partial\ln P}\right)_T\right]\mathrm{d}\ln P \\
+&\quad - \left[1 - \left(\frac{\partial\ln\beta}{\partial\ln T}\right)_P\right]\mathrm{d}\ln T + \mathrm{d}\ln\mu \qquad \textcolor{red}{\text{（4 分）}} \\
+&= \frac{1}{\beta}\,\mathrm{d}\ln P - \frac{4-3\beta}{\beta}\,\mathrm{d}\ln T + \mathrm{d}\ln\mu. \qquad \textcolor{red}{\text{（4 分）}}
+\end{align*}
+
+\textcircled{\small 2} 若 $\beta = 0$（原文如此），则
+\[
+\mathrm{d}\ln\rho = \mathrm{d}\ln P - \mathrm{d}\ln T + \mathrm{d}\ln\mu \quad \text{（perfect gas）}. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+
+\textcircled{\small 3}
+\begin{align*}
+u &= \frac{3}{2}\frac{\mathcal{R}}{\mu}T + \frac{1}{\rho}aT^4 \qquad \textcolor{red}{\text{（4 分）}} \\
+&= \frac{\mathcal{R}T}{\mu}\left[\frac{3}{2} + \frac{3(1-\beta)}{\beta}\right].
+\end{align*}
+此处，
+\[
+\frac{aT^4}{\rho} = \frac{3P_R}{\rho} = \frac{3(1-\beta)}{\rho}P = \frac{3(1-\beta)}{\beta}\frac{\mathcal{R}T}{\mu}.
+\]
+\end{examans}
+
+\section*{二、（20 分）}
+\begin{examq}
+通过星际分子云的引力收缩，形成了一颗球状等温的原恒星。原恒星的质量为 $M$，半径为 $R$，温度为 $T$，表面的压强不为零，大小为 $P_f$。原恒星的平均分子量为 $\mu$，内部质量分布为 $m(r)$。万有引力常量为 $G$，摩尔气体常量为 $\mathcal{R}$。设原恒星系统满足位力定理。请导出表面压强 $P_f$ 的表达式？
+\end{examq}
+\begin{examans}
+由流体静力平衡方程
+\[
+\frac{\partial P}{\partial m(r)} = -\frac{Gm(r)}{4\pi r^4}.
+\]
+\textcolor{red}{（评分说明：等同维里定律的推导过程，只是边界条件不为 $0$。）}
+
+对等式两边乘以 $4\pi r^3$ 并从 $0$ 到 $M$ 积分，有
+\[
+\int_0^M 4\pi r^3 \frac{\mathrm{d}P}{\mathrm{d}m}\,\mathrm{d}m = \bigl[4\pi r^3 P\bigr]_0^M - \int_0^M 12\pi r^2 \frac{\mathrm{d}r}{\mathrm{d}m}P\,\mathrm{d}m, \qquad \textcolor{red}{\text{（5 分）}}
+\]
+即
+\[
+\int_0^M -\frac{Gm}{r}\,\mathrm{d}m = \bigl[4\pi r^3 P\bigr]_0^M - \int_0^M 12\pi r^2 \frac{\mathrm{d}r}{\mathrm{d}m}P\,\mathrm{d}m.
+\]
+又由质量守恒关系
+\[
+\frac{\mathrm{d}r}{\mathrm{d}m} = \frac{1}{4\pi r^2 \rho},
+\]
+可得
+\[
+\int_0^M 12\pi r^2 \frac{1}{4\pi r^2 \rho}P\,\mathrm{d}m = \int_0^M \frac{3P}{\rho}\,\mathrm{d}m. \qquad \textcolor{red}{\text{（5 分）}}
+\]
+因此
+\begin{align*}
+\bigl[4\pi r^3 P\bigr]_0^M - \int_0^M \frac{3P}{\rho}\,\mathrm{d}m &= -\int_0^M \frac{Gm}{r}\,\mathrm{d}m \\
+\Rightarrow\ 4\pi R^3 P_f - \int_0^M \frac{3P}{\rho}\,\mathrm{d}m &= -\int_0^M \frac{GM}{r}\,\mathrm{d}m\,\text{（原文如此）}.
+\end{align*}
+对等温、理想气体：
+\begin{align*}
+P &= \frac{\mathcal{R}}{\mu}\rho T, \qquad \textcolor{red}{\text{（5 分）}} \\
+\therefore\ \frac{3P}{\rho} &= \frac{3\mathcal{R}T}{\mu}.
+\end{align*}
+故
+\begin{align*}
+4\pi R^3 P_f - \int_0^M \frac{3\mathcal{R}T}{\mu}\,\mathrm{d}m
+&= 4\pi R^3 P_f - 3\frac{M\mathcal{R}}{\mu}T \\
+&= -\int_0^M \frac{GM}{r}\,\mathrm{d}m\,\text{（原文如此）}. \qquad \textcolor{red}{\text{（5 分）}}
+\end{align*}
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+设白矮星的质量为 $M$，半径为 $R$，处于流体静力平衡状态。1）若内部的物态是非相对论性简并电子气，请利用流体静力平衡方程，尝试导出白矮星的质量和半径之间满足的关系？2）若内部的物态是极端相对论性简并电子气，请利用流体静力平衡方程，证明此时白矮星的质量是和半径无关的常数。3）白矮星表面热辐射的等效黑体温度为 $T_{\mathrm{eff}}$，热辐射光度为 $L$。请导出 $L$ 和等效温度 $T_{\mathrm{eff}}$、质量 $M$ 之间的关系？
+\end{examq}
+\begin{examans}
+流体静力平衡方程为
+\[
+\frac{\mathrm{d}P}{\mathrm{d}r} = -\rho\frac{GM}{r^2}. \qquad \textcolor{red}{\text{（2 分）}}
+\]
+
+\textcircled{\small 1} 非相对论简并电子气：
+\begin{align*}
+P &\propto \rho^{5/3} \simeq \frac{M^{5/3}}{R^5}, \qquad \textcolor{red}{\text{（3 分）}} \\
+\frac{\mathrm{d}P}{\mathrm{d}r} &\simeq \frac{M^{5/3}}{R^6}. \qquad \textcolor{red}{\text{（2 分）}}
+\end{align*}
+
+\textcircled{\small 2} 相对论完全简并：
+\begin{align*}
+P &\propto \rho^{4/3} \simeq \frac{M^{4/3}}{R^4}, \qquad \textcolor{red}{\text{（3 分）}} \\
+\frac{\mathrm{d}P}{\mathrm{d}r} &\simeq \frac{M^{4/3}}{R^5}. \qquad \textcolor{red}{\text{（2 分）}}
+\end{align*}
+又
+\[
+\rho\frac{GM}{r^2} \simeq \frac{M^2}{R^5}.
+\]
+\textcolor{red}{（评分说明：题目要求从平衡方程出发。）}
+
+由此可得：
+\begin{itemize}
+\item[\textcircled{\small 1}] $\therefore\ M^{1/3}R = \mathrm{const}$，
+\item[\textcircled{\small 2}] $M = \mathrm{const}$。\textcolor{red}{（以上两式共 2 分）}
+\end{itemize}
+
+\textcolor{red}{（放宽标准……）或解 $n = \frac{3}{2}$ 与 $n = 3$ 时的 Lane-Emden 方程（需要看到这两个表达式）：}
+\[
+\textcolor{red}{(\xi_n / R)^2 = \frac{4\pi G}{K(1+n)}\rho_c^{(n-1)/n}, \qquad
+M = 4\pi R^3 \rho_c \left[-\frac{1}{\xi}\frac{\mathrm{d}u}{\mathrm{d}\xi}\right]_{\xi_n}.}
+\]
+
+\textcircled{\small 3}
+\[
+M \sim R^{-3}, \qquad L = T_{\mathrm{eff}}^4 R^2\,\text{（原文如此）}, \qquad \textcolor{red}{\text{（2 分）}}
+\]
+\[
+\therefore\ \lg\frac{L}{L_\odot} = 4\lg\frac{T_{\mathrm{eff}}}{T_\odot} - \frac{2}{3}\lg\left(\frac{M}{M_\odot}\right) + C. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+\end{examans}
+
+\section*{四、（20 分）}
+\begin{examq}
+设恒星的质量为 $M$，半径为 $R$，万有引力常量为 $G$。1）若扰动的形式是向外的压力远小于自引力，请导出自由落体时标的表达式？2）某脉动变星内部的流体元受到扰动后在平衡位置附近进行径向脉动。脉动周期为 $T$，气体平均密度为 $\bar{\rho}$，请导出这两个物理量之间满足的近似关系？
+\end{examq}
+\begin{examans}
+\textcolor{red}{（评分说明：至少要有推导过程。直接写 $t \propto R^{\frac{3}{2}}M^{-\frac{1}{2}}$ 或 $t = \frac{1}{\sqrt{G\rho}}$ 不得分。）}
+
+\textcircled{\small 1} 运动方程：
+\[
+\ddot{r} = -\frac{Gm}{r^2} - \frac{1}{\rho}\,\frac{\mathrm{d}P}{\mathrm{d}r}. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+对表面 $R$ 附近列方程：
+\[
+\ddot{R} = -\frac{GM}{R^2} - \frac{1}{\rho}\,\frac{\mathrm{d}P}{\mathrm{d}R}. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+若 $\dfrac{1}{\rho}\,\dfrac{\mathrm{d}P}{\mathrm{d}R} \ll \dfrac{GM}{R^2}$\textcolor{red}{（设 $\ddot{R}$ 不变）}，则
+\[
+-\ddot{R} = \frac{GM}{R^2}, \qquad R = \frac{1}{2}\ddot{R}\,t_{\mathrm{dy}}^2, \qquad \textcolor{red}{\text{（4 分）}}
+\]
+自由落体时标：
+\[
+t_{\mathrm{free}} = \left(\frac{2R^3}{GM}\right)^{\frac{1}{2}}. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+\textcolor{red}{（注：亦可使用开普勒第三定律得到精确解：）}
+\[
+\textcolor{red}{\sqrt{\frac{1}{8}}\,\frac{\pi}{\sqrt{GM/R^3}}.}
+\]
+
+\textcircled{\small 2}
+\[
+T \cdot \sqrt{\bar{\rho}} = \mathrm{const}. \qquad \textcolor{red}{\text{（4 分）}}
+\]
+\textcolor{red}{（评分说明：\textcircled{\small 2} 若用波动方程需列出方程具体形式；有 $t_{\mathrm{free}} \simeq \sqrt{\frac{R^3}{GM}} \cdot A$ 即可；亦能以微扰形式做严格解。）}
+\end{examans}
+
+\section*{五、（20 分）}
+\begin{examq}
+请从恒星的结构演化方程组出发，导出爱丁顿光度的表达式？
+\end{examq}
+\begin{examans}
+由恒星结构方程：
+\[
+\begin{cases}
+\dfrac{\mathrm{d}P}{\mathrm{d}r} = -\rho\dfrac{Gm}{r^2}, & \textcolor{red}{\text{（3 分）}} \\[12pt]
+\dfrac{\mathrm{d}T}{\mathrm{d}r} = -\dfrac{3}{4ac}\cdot\dfrac{\kappa\rho}{T^3}\dfrac{F}{4\pi r^2}. & \textcolor{red}{\text{（3 分）}}
+\end{cases}
+\]
+又辐射压
+\[
+P_{\mathrm{rad}} = \frac{1}{3}aT^4. \qquad \textcolor{red}{\text{（2 分）}}
+\]
+联立上两式，得
+\[
+\Rightarrow\ \frac{\mathrm{d}P_{\mathrm{rad}}}{\mathrm{d}r} = -\frac{\kappa\rho}{c}\frac{F}{4\pi r^2}. \qquad \textcolor{red}{\text{（5 分）}}
+\]
+与流体静力平衡方程相除，得
+\[
+\frac{\mathrm{d}P_{\mathrm{rad}}}{\mathrm{d}P} = \frac{\kappa F}{4\pi cGm}. \qquad \textcolor{red}{\text{（5 分）}}
+\]
+当 $P_{\mathrm{rad}} \to P$（原文作 when $P_{\mathrm{rad}} \to P$），
+\[
+\Rightarrow\ F. \qquad \textcolor{red}{\text{（2 分）}}
+\]
+\end{examans}
+
+\end{document}

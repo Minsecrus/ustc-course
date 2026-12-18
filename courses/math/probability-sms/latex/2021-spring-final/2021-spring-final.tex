@@ -1,0 +1,164 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2021 年春季学期概率论期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.8em, topsep=0.4em]
+\item
+\begin{examq}
+（15分）设 $\{X_k : 1 \le k \le n\}$ 独立同分布且方差有限的随机变量列，记
+\[
+\overline{X} = \frac{1}{n} \sum_{k=1}^{n} X_k,
+\]
+求协方差 $\operatorname{Cov}(\overline{X}, X_k - \overline{X})$。
+\end{examq}
+
+\item
+\begin{examq}
+（15分）$(X, Y)$ 联合密度为
+\[
+f(x, y) = c x (y - x) \e^{-y}, \quad 0 \le x \le y < \infty.
+\]
+求常数 $c$，条件密度 $f_{X|Y}(x|y)$ 与条件期望 $\mathbb{E}(Y|X)$。
+\end{examq}
+
+\item
+\begin{examq}
+（15分）设 $U, V$ 为独立地均匀地取自 $n$ 维单位超立方体上两点，$X_n$ 表示两点欧氏距离。证明
+\[
+\mathbb{E}(X_n)/\sqrt{n} \to 1/\sqrt{6}, \quad n \to \infty.
+\]
+（注：另一版本作『单位超立方体内部两点』。）
+\end{examq}
+
+\item
+\begin{examq}
+（15分）设 $\{X_k\}$ 相互独立且服从指数分布，$\mathbb{E}(X_k) = \mu_k$。证明若
+\[
+\lim_{n \to \infty} \frac{\max\{\mu_1, \dots, \mu_n\}}{\sum_{k=1}^{n} \mu_k} = 0,
+\]
+则
+\[
+\frac{1}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} \sum_{k=1}^{n} (X_k - \mu_k) \xrightarrow{\mathrm{D}} N(0, 1).
+\]
+（注：另一版本附勘误：条件改为 $\displaystyle \lim_{n \to +\infty} \frac{\max\{\mu_1, \cdots, \mu_n\}}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} = 0$。）
+\end{examq}
+
+\item
+\begin{examq}
+（15分）对所有取正整数值的随机变量 $X$，若给定 $\mathbb{E}(X) = 1/p$（$p \in (0, 1)$），问何时 $X$ 的熵最大？并求最大熵。
+\end{examq}
+
+\item
+\begin{examq}
+（10分）对某概率空间上随机变量 $X, X_n$ 和 $N_k$，其中 $N_k$ 服从参数为正整数 $k$ 的 Poisson 分布。若 $X_n \xrightarrow{\mathrm{D}} X$ 且 $\{X_n\}$ 与 $N_k$ 独立，试证明
+\[
+X_{N_k} \xrightarrow{\mathrm{D}} X, \quad k \to \infty.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（15分）高斯随机矩阵定义为 $A_n = (a_{ij}^{(n)})_{i,j=1}^{2}$，其中 $\{a_{ij}^{(n)} : 1 \le i, j \le 2,\, n = 1, 2, \dots\}$ 为独立同标椎（原文如此）正态分布随机变量列。$|\mathbf{x}|$ 表示 $2$ 维列向量 $\mathbf{x}$ 的标准欧氏范数，试回答
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt, topsep=4pt]
+\item 若非零随机向量 $\mathbf{x}$（可能退化为一固定向量）与 $A_1$ 独立，则 $|A_1 \mathbf{x}|$ 与 $\mathbf{x}$ 独立；
+\item 任给非零 $2$ 维向量 $\mathbf{x}$，试证明
+\[
+\frac{1}{n} \log \left( \frac{|A_n A_{n-1} \cdots A_1 \mathbf{x}|}{|\mathbf{x}|} \right)
+\]
+的极限存在且与 $\mathbf{x}$ 无关（不必求出精确的值）。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

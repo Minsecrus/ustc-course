@@ -1,0 +1,286 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\newcommand{\cellsym}[1]{% 电池符号：左侧细长板，右侧粗短板，中心位于 #1
+  \fill[white] ($#1+(-0.08,-0.3)$) rectangle ($#1+(0.08,0.3)$);
+  \draw[line width=0.6pt] ($#1+(-0.06,-0.28)$) -- ($#1+(-0.06,0.28)$);
+  \draw[line width=2.4pt] ($#1+(0.06,-0.15)$) -- ($#1+(0.06,0.15)$);}
+\newcommand{\vres}[1]{\draw[fill=white] ($#1+(-0.13,-0.38)$) rectangle ($#1+(0.13,0.38)$);}
+\newcommand{\hres}[1]{\draw[fill=white] ($#1+(-0.38,-0.12)$) rectangle ($#1+(0.38,0.12)$);}
+\begin{document}
+\ExamTitle{2021 年秋季学期电磁学（C）期中试卷}
+
+\section*{一、简答题}
+\begin{enumerate}[label=\arabic*)]
+\item
+\begin{examq}
+请写出介质中静电场基本定理（高斯和环路定理），并简述其物理意义。（6 分）
+\end{examq}
+
+\item
+\begin{examq}
+请简述极化电荷和自由电荷之间的异同？（6 分）
+\end{examq}
+
+\item
+\begin{examq}
+请简述电势定义与静电场基本定理的关系。（5 分）
+\end{examq}
+
+\item
+\begin{examq}
+请简述电动势的定义及其作用。（5 分）
+\end{examq}
+\end{enumerate}
+
+\begin{enumerate}[leftmargin=2.5em,labelsep=0.3em]
+\item[二、]
+\begin{examq}
+若下图中均匀带电球体的电荷密度为 $\rho$，球体中心到空腔中心的距离为 $a$。求空腔中的电场强度。（10 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\fill[pattern=north east lines] (0,0) circle (1.5);
+\draw (0,0) circle (1.5);
+\draw[fill=white] (0.6,0.5) circle (0.55);
+\draw (0,0) -- (0.6,0.5);
+\fill (0,0) circle (0.03) node[below=1pt,fill=white,inner sep=1pt] {$O$};
+\fill (0.6,0.5) circle (0.03) node[right=1pt] {$O'$};
+\node at (0.33,0.52) {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[三、]
+\begin{examq}
+一无限长均匀带电导线，导线上的线电荷密度为 $\lambda$，一部分弯成半圆形，其余部分为两条无穷长平行直导线，两直线都与半圆的直径 $AB$ 垂直，求圆心 $O$ 的电场强度。（10 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (0,0.9) arc (90:270:0.9);
+\draw (0,0.9) -- (2.5,0.9);
+\draw[dashed] (2.5,0.9) -- (3.3,0.9);
+\draw (0,-0.9) -- (2.5,-0.9);
+\draw[dashed] (2.5,-0.9) -- (3.3,-0.9);
+\draw[dashed] (0,0) -- (135:0.9);
+\node at (-0.25,0.58) {$R$};
+\fill (0,0) circle (0.03) node[right] {$O$};
+\node[below right] at (0,0.9) {$A$};
+\node[above right] at (0,-0.9) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[四、]
+\begin{examq}
+导体 $A$ 内有两个球形空腔。$A$ 上的总电量为 0，两个空腔中心处分别带有 $+q_1$ 和 $+q_2$ 的点电荷，在与球相距 $r$（远远大于导体 $A$ 的几何尺度）有一个点电荷，电量为 $+q_3$。求导体 $A$ 受到的静电力。（12 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\fill[pattern=north east lines] (0,0) circle (1.0);
+\draw (0,0) circle (1.0);
+\node at (0,1.25) {$A$};
+\draw[fill=white] (-0.42,-0.33) circle (0.26);
+\fill (-0.42,-0.28) circle (0.025);
+\node[font=\small] at (-0.42,-0.48) {$q_1$};
+\draw[fill=white] (0.35,0.42) circle (0.28);
+\fill (0.35,0.47) circle (0.025);
+\node[font=\small] at (0.35,0.28) {$q_2$};
+\draw (0,0) -- (4.5,-0.07);
+\fill (4.5,-0.07) circle (0.03) node[below=2pt] {$q_3$};
+\node[above] at (2.6,-0.03) {$r$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+平行板电容器间充满极化率为 $\chi$ 的均匀线性各向同性介质，电容器极板上的自由电荷面密度为 $\sigma$，极板面积为 $S$，板间距为 $d$，求介质的极化电荷、总电场强度和电容器电容。（12 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[gray!55] (0.3,0) rectangle (1.9,3.4);
+\draw (0,0) rectangle (0.3,3.4);
+\draw (1.9,0) rectangle (2.2,3.4);
+\foreach \y in {0.2,0.6,1.0,1.4,1.8,2.2,2.6,3.0} {
+  \node[font=\small\bfseries] at (0.15,\y) {$+$};
+  \node[font=\small\bfseries] at (2.05,\y) {$-$};}
+\foreach \y in {0.3,1.0,1.7,2.4,3.1} {
+  \node[font=\small\bfseries] at (0.45,\y) {$-$};
+  \node[font=\small\bfseries,white] at (1.75,\y) {$+$};}
+\draw[-{Stealth[length=2.5mm]},thick] (0.7,2.75) -- (1.6,2.75);
+\node at (1.1,3.0) {$\bm{P}$};
+\draw[-{Stealth[length=2.5mm]},thick] (1.6,1.85) -- (0.6,1.85);
+\node at (1.1,2.1) {$\bm{E}'$};
+\draw[-{Stealth[length=2.5mm]},thick] (0.7,1.25) -- (1.6,1.25);
+\node at (1.1,1.0) {$\bm{E}$};
+\node at (0.6,3.65) {$-\sigma_{\mathrm{e}}'$};
+\node at (1.65,3.65) {$+\sigma_{\mathrm{e}}'$};
+\draw[-{Stealth[length=2.5mm]},thick] (0.3,-0.25) -- (1.9,-0.25);
+\node at (1.1,-0.55) {$\bm{E}_0$};
+\draw (-0.2,-0.8) -- (2.4,-0.8);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+（原卷此题题号与上题重复，均为“五”，原文如此）
+
+（1）把平行板电容器的两极板接到电源上（接通 $K$），然后在电容器的左半区域放入介电常量为 $\varepsilon$ 的电介质。计算 $A$，$B$ 两点的场强以及电容器中能量。
+
+（2）对电容器充电后，先将 $K$ 开关断开，再在左半区放入介电常量为 $\varepsilon$ 的电介质，此时 $A$、$B$ 处的电场强度相比于（1）有何变化？（12）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[pattern=north east lines] (0,0) rectangle (1.2,1.0);
+\draw (0,0) rectangle (1.2,1.0);
+\draw (1.2,1.0) -- (2.4,1.0);
+\draw (1.2,0) -- (2.4,0);
+\node at (0.55,0.5) {$A$};
+\node at (1.7,0.45) {$B$};
+\draw (1.7,1.0) -- (1.7,2.0) -- (2.85,2.0) -- (3.55,2.35);
+\draw (3.6,2.0) -- (4.2,2.0) -- (4.2,1.12);
+\draw[line width=0.8pt] (3.95,1.12) -- (4.45,1.12);
+\draw[line width=0.8pt] (4.07,0.95) -- (4.33,0.95);
+\draw (4.2,0.95) -- (4.2,-0.6) -- (1.7,-0.6) -- (1.7,0);
+\node at (3.2,2.45) {$K$};
+\node at (3.7,1.0) {$V$};
+\node at (4.6,1.3) {$+$};
+\node at (4.55,0.8) {$-$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[六、]
+\begin{examq}
+一个半径为 $R$ 的带点球（原文如此），电荷体密度在球内随球心距离 $r$ 成正比，即 $\rho=Ar$（$A$ 为常数）。求：
+
+（1）球内球外各处电场；
+
+（2）球内球外各处电势；
+
+（3）球体等效电容。
+
+（原卷本题未标分值）
+\end{examq}
+
+\item[七、]
+\begin{examq}
+一电路图如图所示。已知 $\varepsilon_1=12\,\mathrm{V}$，$\varepsilon_2=10\,\mathrm{V}$，$\varepsilon_3=8\,\mathrm{V}$，$r_1=r_2=r_3=1\,\Omega$，$R_1=R_3=R_4=R_5=2\,\Omega$，$R_2=3\,\Omega$，求通过 $R_1$ 的电流（10 分）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw (0,0) rectangle (3,4);
+\draw (0,2) -- (3,2);
+\fill (0,2) circle (0.05);
+\fill (3,2) circle (0.05);
+\cellsym{(1.5,4)}
+\node at (1.65,4.55) {$\varepsilon_1,r_1$};
+\cellsym{(1.2,2)}
+\node at (1.1,2.55) {$\varepsilon_2,r_2$};
+\hres{(2.1,2)}
+\node at (2.1,2.45) {$R_2$};
+\cellsym{(1.5,0)}
+\node at (1.5,0.55) {$\varepsilon_3,r_3$};
+\vres{(0,3)}
+\node at (-0.45,3) {$R_1$};
+\vres{(0,1)}
+\node at (-0.45,1) {$R_3$};
+\vres{(3,3)}
+\node at (3.45,3) {$R_5$};
+\vres{(3,1)}
+\node at (3.45,1) {$R_4$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,193 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2018 年秋季学期图论期末试卷（回忆版）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+给了一个带权有向图，求最大流并找一个最小截；把有向边改成无向边，再求一棵最小生成树。
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考最大流算法，最大流最小截相等；求最小生成树（Kruskal 算法、Prime 算法（原文如此））。
+
+\smallskip
+助教复习课讲义所附最小生成树示例图（图 2.10：$G$）：
+\begin{center}
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+  \tikzset{vtx/.style={circle, draw, fill=white, inner sep=1.8pt}}
+  \node[vtx, label=above:$v_1$] (v1) at (0, 2.0) {};
+  \node[vtx, label=left:$v_2$]  (v2) at (-1.6, 1.0) {};
+  \node[vtx, label=right:$v_6$] (v6) at (1.6, 1.0) {};
+  \node[vtx, label=left:$v_3$]  (v3) at (-1.6, -1.0) {};
+  \node[vtx, label=right:$v_5$] (v5) at (1.6, -1.0) {};
+  \node[vtx, label=below:$v_4$] (v4) at (0, -2.0) {};
+
+  \draw (v1) -- node[above left] {1} (v2);
+  \draw (v1) -- node[above right] {2} (v6);
+  \draw (v2) -- node[above] {2} (v6);
+  \draw (v2) -- node[left] {3} (v3);
+  \draw (v3) -- node[above left, pos=0.45] {3} (v6);
+  \draw (v6) -- node[right] {5} (v5);
+  \draw (v3) -- node[below left] {4} (v4);
+  \draw (v4) -- node[below right] {5} (v5);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+  \item 已知一个图有 $1$ 个 $8$ 次顶、$6$ 个 $6$ 次顶、$8$ 个 $4$ 次顶，证明它不是平面图。
+  \item 举出一个 $5$ 个顶的图，使得它添加任意一条边都是 Euler 图。（这题有问题）
+  \item 证明 $n \ge 5$ 时，圈 $C_n$ 的补图是 Hamilton 图。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}（针对 (1)、(3)）：考平面图的性质，Hamilton 图的判定。
+\begin{itemize}
+  \item 定理 6.5 (Dirac)：设 $G$ 是简单图，且 $\nu(G) \ge 3$，$\delta(G) \ge \nu(G)/2$，则 $G$ 是 Hamilton 图。
+  \item 引理 6.1：设 $G = (V, E)$ 是简单图，$u, v$ 是 $G$ 的两个不相邻的顶点且 $\deg(u) + \deg(v) \ge \nu(G)$，则 $G$ 是 Hamilton 图，当且仅当 $G + uv$ 是 Hamilton 图。
+  \item 定理 6.6：简单图 $G$ 是 Hamilton 图，当且仅当他的（原文如此）闭包 $c(G)$ 是 Hamilton 图。
+  \item 定理 6.7：设 $\nu(G) \ge 3$，对 $G$ 的任意一对顶点，若 $\deg(u) + \deg(v) \ge \nu(G)$，则 $G$ 是 Hamilton 图。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+课本例 1.11。
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+  \item 设树的 $2, 3, \dots, k$ 次顶的个数为 $n_2, n_3, \dots, n_k$，求一次顶的个数。
+  \item $n$ 个顶的树的最大度数 $\Delta$ 最小是多少？最大是多少？并求出最小和最大时对应什么树。
+  \item 证明树的最长轨的端点为叶。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考树的性质。
+\end{examans}
+
+\item
+\begin{examq}
+已知有 $8$ 种药品要用容器运输，给出它们的互斥关系（互斥的药品不能放在同一个容器内），问最少用几个容器？建立图论模型并使用图论知识解决问题。
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：点着色模型。
+\end{examans}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+  \item 二分图 $G$ 满足 $|X| = |Y| = n$，且最小度数 $\delta \ge n/2$，证明 $G$ 有完备匹配。
+  \item 证明：$G$ 中任意一条边都包含于 $G$ 的一个完备匹配，当且仅当对 $X$ 的任一非空真子集 $S$，$|N(S)| \ge |S| + 1$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考二分图的完备匹配，Hall 定理。
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{证明}：任取 $S \subseteq X$，若 $|S| \le n/2$，则 $|N(S)| \ge n/2 \ge |S|$；若 $|S| > n/2$，则 $Y$ 中的点均与 $S$ 相邻，否则该点的度数小于 $\delta$，即 $|N(S)| = n \ge |S|$。由 Hall 定理，得 $G$ 有完备匹配。
+  \item \textbf{证明}：
+
+  “$\Leftarrow$”：任取 $e = uv \in G$，令 $G' = G - \{u, v\}$。只需证 $G'$ 有完备匹配即可。在 $G'$ 中任取 $S \subset X'$，$N'(S)$ 表示 $G'$ 中 $S$ 的邻顶集合，$|N'(S)| \ge |N(S)| - 1 \ge |S|$，由 Hall 定理得 $G'$ 有完备匹配。即 $G$ 中任意一条边都包含于 $G$ 的一个完备匹配。
+
+  “$\Rightarrow$”：$G$ 中任意一条边都包含于 $G$ 的一个完备匹配，即任取 $e = uv \in G$，令 $G' = G - \{u, v\}$，$G'$ 也有完备匹配。因为 $G$ 有完备匹配，在 $G$ 中任取 $S \subset X$，$|N(S)| \ge |S|$，在图中去掉 $\{u, v\}$ 后，$S$ 变为 $S'$，$N(S)$ 变为 $N'(S')$，有四种变化可能：$|S| = |S'|$，$|N(S)| = N'(S')$；或 $|S'| = |S|$，$|N'(S')| = N(S) - 1$；或 $|S'| = |S| - 1$，$|N'(S')| = N(S)$；或 $|S'| = |S| - 1$，$|N'(S')| = N(S) - 1$（原文如此）。因为 $G'$ 有完备匹配，应有 $|N'(S')| \ge |S'|$，对上述四种情况均满足，所以 $|N(S)| \ge |S| + 1$。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

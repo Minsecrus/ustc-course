@@ -1,0 +1,353 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\newcommand{\opts}[4]{\par\noindent\hspace*{1em}\makebox[1.6em][l]{A.}#1\par\noindent\hspace*{1em}\makebox[1.6em][l]{B.}#2\par\noindent\hspace*{1em}\makebox[1.6em][l]{C.}#3\par\noindent\hspace*{1em}\makebox[1.6em][l]{D.}#4\par}
+\newcommand{\INF}{$\infty$}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年秋季学期计算机网络期末试卷（计算机学院）}
+
+\section*{一、单选题（10×2）}
+\begin{enumerate}
+\item
+\begin{examq}
+（\qquad）是关于循环冗余码（CRC）正确的描述
+\opts{CRC 可以用于前向纠错}{CRC 的检错能力取决于生成多项式}{依靠 CRC 就可以实现从发送方到接收方的正确传送}{CRC 不能检测突发型错误}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+以太网中二进制指数后退（BEB）算法的主要功能是（\qquad）
+\opts{竞争检测}{竞争避让}{阻塞信道}{流量控制}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+（\qquad）是关于 IEEE 802.11 MAC 协议的错误描述
+\opts{可以采用非竞争的方法分配信道}{解决了隐藏站（终端）问题}{解决了暴露站（终端）问题}{不检测冲突}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+IPv4 首部标识字段的作用是（\qquad）
+\opts{序列号}{区分服务}{分片}{网络标识}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+在 IPv4 和 IPv6 中，IP 地址的长度分别是（\qquad）
+\opts{16 比特、48 比特}{32 比特、48 比特}{32 比特、64 比特}{32 比特、128 比特}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+采用 NAT 技术解决 IPv4 地址不足的最主要依据是（\qquad）
+\opts{网络通信是通过物理地址完成的，IP 地址对网络互连作用不大}{NAT 路由器有全球 IP 地址}{数据包转发时主要考虑将数据包转发到目的网络}{本地网络将主机的物理地址与内网 IP 地址作为全球 IP 地址}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+（\qquad）是关于无分类编址路由表最长前缀匹配的错误描述
+\opts{可降低路由查找算法的时间复杂度}{可能需要遍历整个路由表}{前缀长的网络地址虽然在前缀短的网络地址空间中，但可能并不在前缀短的网络中}{同一个 IP 地址中的网络地址可能不相同}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+ICMP 协议中（\qquad）在报告差错时不将数据包丢弃
+\opts{重定向}{源抑制}{超时}{目的地不可达}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+（\qquad）是网络安全的目标
+\opts{可用性}{完整性}{机密性}{以上均是}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+MD5 算法摘要长度是（\qquad）
+\opts{64}{128}{256}{512}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（5×8）}
+\begin{enumerate}
+\item
+\begin{examq}
+分析 RIP 协议存在不足。
+\end{examq}
+\begin{examans}
+(1) 定期更新周期过于频繁（或过小或 30S）；(2) 缺少分层，对大规模网络无法适用；(3) RIP1 存在收敛性问题（或坏消息传的慢）；(4) 用跳数表示距离（或未使用实际代价表示距离）。4 个要点各 2 分。
+\end{examans}
+
+\item
+\begin{examq}
+分析 OSPF 协议存在的不足。
+\end{examq}
+\begin{examans}
+(1) 采用可靠（或带确认）洪泛（或广播）开销过大；(2) 协议复杂（或多种链路状态、多种链路）。2 个要点各 4 分。
+\end{examans}
+
+\item
+\begin{examq}
+IEEE 802.3 与 802.11 MAC 协议解决冲突的区别。
+\end{examq}
+\begin{examans}
+(1) 802.3：冲突检测；(2) 02.11（原文如此）：冲突避免。2 个要点各 4 分。
+\end{examans}
+
+\item
+\begin{examq}
+BGP 协议 AS 边界路由器交换信息主要内容。
+\end{examq}
+\begin{examans}
+(1) 可达性；(2) 撤销路由（或不可达性）；(3) 路径属性。第 1 个要点 4 分，其他两个要点各 2 分。
+\end{examans}
+
+\item
+\begin{examq}
+数据报（例如 RIP）网络与虚电路（例如 MPLS）网络转发路由表的区别。
+\end{examq}
+\begin{examans}
+(1) 顺序表，查找时间复杂度为 $O(N)$；(2) 索引表或 Hash 表，查找时间复杂度为 $O(1)$。2 个要点各 4 分。
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算题（4×10）}
+\begin{enumerate}
+\item
+\begin{examq}
+一个子网 IP 地址为 $10.80.0.0$，子网掩码为 $225.224.0.0$（原文如此）的网络，它的网络地址、广播地址、最小用户地址、最大用户地址分别是？
+\end{examq}
+\begin{examans}
+网络地址：10.64.0.0（2.5 分）
+
+广播地址：10.95.255.255（2.5 分）
+
+最小用户地址：10.64.0.1（2.5 分）
+
+最大用户地址：10.95.255.254（2.5 分）
+\end{examans}
+
+\item
+\begin{examq}
+生成多项式 $G(x)=x^5+x^4+x^2+1\ (110101)$，试计算 $100110101101$ 的循环冗余码（CRC）。
+\end{examq}
+\begin{examans}
+11100
+\end{examans}
+
+\item
+\begin{examq}
+假定图中的节点为网络路由器、直线为相邻节点间的通信链路、直线上的数字为相邻节点间的通信距离，并且每个路由器至其它路由器的初始值均为 $\infty$，请使用若干表（每次的一个表对应路由器间交换的路由表）来说明每个路由器（基于距离向量算法）是如何获知至其他路由器的路由表。当距离相同时选用 IP 地址小的节点（假定 IP 地址顺序为 $A<B<C<D<E<F$）。例如当 $A\to B\to C$ 与 $A\to E\to C$ 地址相同（原文如此）时，选用 $A\to B\to C$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\bfseries,
+  dot/.style={circle,fill=blue!65!black!75,draw=blue!50!black,inner sep=0pt,minimum size=5pt},
+  lk/.style={draw=orange!85!black,thick}]
+\node[dot,label=above left:A] (A) at (0,0) {};
+\node[dot,label=above left:B] (B) at (1.6,1.25) {};
+\node[dot,label=above:C] (C) at (4.2,1.25) {};
+\node[dot,label=above right:D] (D) at (6,0) {};
+\node[dot,label=below:E] (E) at (1.6,-1.3) {};
+\node[dot,label=below right:F] (F) at (4.2,-1.3) {};
+\draw[lk] (A) -- node[above left] {4} (B);
+\draw[lk] (A) -- node[below left] {5} (E);
+\draw[lk] (B) -- node[above] {2} (C);
+\draw[lk] (C) -- node[above right] {3} (D);
+\draw[lk] (F) -- node[below right] {7} (D);
+\draw[lk] (E) -- node[below] {8} (F);
+\draw[lk] (B) -- node[pos=0.72,above right] {6} (F);
+\draw[lk] (C) -- node[pos=0.72,above left] {1} (E);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+第一次交换：3 分
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+ & A & B & C & D & E & F \\ \hline
+A & - & (B,4) & \INF & \INF & (E,5) & \INF \\ \hline
+B & (A,4) & - & (C,2) & \INF & \INF & (F,6) \\ \hline
+C & \INF & (B,2) & - & (D,3) & (E,1) & \INF \\ \hline
+D & \INF & \INF & (C,3) & - & \INF & (F,7) \\ \hline
+E & (A,5) & \INF & (C,1) & \INF & - & (F,8) \\ \hline
+F & \INF & (B,6) & \INF & (D,7) & (E,8) & - \\ \hline
+\end{tabular}
+\end{center}
+
+第二次交换：3 分
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+ & A & B & C & D & E & F \\ \hline
+A & - & (B,4) & (B,6) & \INF & (E,5) & (B,10) \\ \hline
+B & (A,4) & - & (C,2) & (C,5) & (C,3) & (F,6) \\ \hline
+C & (B,6) & (B,2) & - & (D,3) & (E,1) & (B,8) \\ \hline
+D & \INF & (C,5) & (C,3) & - & (C,4) & (F,7) \\ \hline
+E & (A,5) & (C,3) & (C,1) & (C,4) & - & (F,8) \\ \hline
+F & (B,10) & (B,6) & (B,8) & (D,7) & (E,8) & - \\ \hline
+\end{tabular}
+\end{center}
+
+第三次交换：4 分
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+ & A & B & C & D & E & F \\ \hline
+A & - & (B,4) & (B,6) & (B,9) & (E,5) & (B,10) \\ \hline
+B & (A,4) & - & (C,2) & (C,5) & (C,3) & (F,6) \\ \hline
+C & (B,6) & (B,2) & - & (D,3) & (E,1) & (B,8) \\ \hline
+D & (C,9) & (C,5) & (C,3) & - & (C,4) & (F,7) \\ \hline
+E & (A,5) & (C,3) & (C,1) & (C,4) & - & (F,8) \\ \hline
+F & (B,10) & (B,6) & (B,8) & (D,7) & (E,8) & - \\ \hline
+\end{tabular}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+如果传送的明文信息为 $m$，散列函数为 $H(.)$，发送方鉴别用 $RSA$ 私钥为 $(e,n)$、公钥为 $(d,n)$，对称加密算法、解密算法、密钥分别为 $E(.)$、$D(.)$、$K$。请给出发送方、接收方保证报文信息机密性和完整性的机制（或过程）。（机密性 4 分、完整性 6 分）
+\end{examq}
+\begin{examans}
+(1) 机密性：
+
+发送方：（2 分）加密：$p=E_K(m)$
+
+接收方：（2 分）解密：$m'=D_K(p)$
+
+(2) 完整性：
+
+（2 分）发送方：$[H(m)]^e \bmod n$
+
+（2 分）接收方：$[H(m')]^d \bmod n$（$m'$ 为解密后的明文报文）
+
+（2 分）比较上述两个结果是否一致。
+
+说明：公式中的 $H(m)$ 代表 $H(m)$ 的数值。
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,165 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2021 年秋季学期代数学基础期中模拟试卷（迫真版）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.8em, topsep=0.4em]
+\item
+\begin{examq}
+记 $\theta(x) = \sum_{p \le x} \log p$，这里 $p$ 为质数。$\psi(x) = \sum_{p^m \le x} \log p$（$p$ 为质数，$m \in \N^*$）。证明：
+\begin{enumerate}[label=\textcircled{\small\arabic*}, leftmargin=2.2em, itemsep=5pt, topsep=4pt]
+\item $\displaystyle \psi(x) = \sum_{m=1}^{\infty} \theta(x^{1/m})$。
+\item $\psi(x) = \theta(x) + O\bigl(x^{1/2}(\log x)^2\bigr)$。
+\item $\exists A_1, A_2, B_1, B_2$ 使 $A_1 x \le \theta(x) \le A_2 x$，$B_1 x \le \psi(x) \le B_2 x$。
+\item $\exists C$ 使 $\forall x \in \N^*$，$\exists$ 质数 $p$ 使 $x < p \le Cx$。
+\end{enumerate}
+附加：\textcircled{\small 4} 中可取 $C = 2$。
+\end{examq}
+
+\item
+\begin{examq}
+定义：$F_n$ 是全体分母不超过 $n$ 的最简分数（$0$--$1$ 之间）按从小至大排列（$0 = \frac{0}{1}$，$1 = \frac{1}{1}$）。
+\begin{enumerate}[label=\textcircled{\small\arabic*}, leftmargin=2.2em, itemsep=5pt, topsep=4pt]
+\item 写出 $F_5$；
+\item 已知 $h/k,\, h'/k'$ 是相邻两项，证明：$h'k - hk' = 1$；
+\item 已知 $h/k,\, h'/k',\, h''/k''$ 是相邻三项，证明：$\dfrac{h'}{k'} = \dfrac{h + h''}{k + k''}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+请写出一位助教的姓{}名，与任课教师的姓{}名，完整写出（至少三个）包含人名的定理或定义。（本门课中出现的）（如 Newton-Leibniz 公式）
+\end{examq}
+
+\item
+\begin{examq}
+$I$ 是交换环 $R$ 的理想，定义：
+\[
+\sqrt{I} = \{ r \in R : \exists n \ge 1,\ r^n \in I \}.
+\]
+证明：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=4pt, topsep=4pt]
+\item $\sqrt{I} \triangleleft R$；
+\item $\sqrt{I} = R \Leftrightarrow I = R$；
+\item $\sqrt{\sqrt{I}} = \sqrt{I}$；
+\item $\sqrt{I + J} = \sqrt{\sqrt{I} + \sqrt{J}}$，$\sqrt{I \cap J} = \sqrt{I} \cap \sqrt{J} = \sqrt{IJ}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$R$ 是交换环，$f(x) = \sum_{k=0}^{n} a_k x^n \in R[x]$（原文如此），证明：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=4pt, topsep=4pt]
+\item $f(x)$ 可逆 $\Leftrightarrow a_0$ 可逆，且 $\forall i \in \{1, 2, \cdots, n\}$，$\exists m_i > 0$ 使 $a_i^{m_i} = 0$；
+\item $\exists m > 0$ 使 $f^m(x) = 0 \Leftrightarrow \forall i \in \{0, 1, \cdots, n\}$，$\exists m_i > 0$ 使 $a_i^{m_i} = 0$；
+\item $\exists y(x) \ne 0$ 使 $f(x)y(x) = 0 \Leftrightarrow \exists\, 0 \ne a \in R$，使 $af(x) = 0$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+当 $2 \nmid n$ 时，证明 $D_{2n} \simeq D_n \times \{0, 1\} \simeq D_n \times \Z/2\Z$。并举例 $2 \mid n$ 不成立。
+\end{examq}
+
+\item
+\begin{examq}
+记 $\operatorname{Inn}(G) = \{ \varphi \in \operatorname{Aut} G : \exists x \in G \,\text{使}\, \forall g,\ \varphi(g) = x g x^{-1} \}$，证明 $\operatorname{Inn}(G) \triangleleft \operatorname{Aut}(G)$。
+\end{examq}
+
+\item
+\begin{examq}
+$A, B, H \le G$，且 $H \subseteq A \cup B$。证明 $H \subseteq A$ 或 $H \subseteq B$。
+\end{examq}
+\end{enumerate}
+
+\end{document}

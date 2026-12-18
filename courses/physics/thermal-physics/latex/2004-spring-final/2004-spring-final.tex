@@ -1,0 +1,326 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2004 年春季学期热学期末试卷（物理系 1、2 班及材料系）}
+
+\begin{enumerate}[leftmargin=3em]
+\item[（一）]
+\begin{examq}
+（1）有人说，准静态绝热膨胀与向真空自由膨胀及焦耳—汤姆孙膨胀即节流膨胀都是绝热的．同样是绝热膨胀，怎么会出现三种截然不同的过程？每一种过程的初态和末态之间分别有什么物理量相等？\hfill 本小题总共 10 分
+\end{examq}
+\begin{examans}
+答：对于体积可以变化的单元系，它的独立变量是两个．仅仅附加上一个条件“绝热膨胀”并不能确定它的末态，必须再加上另一个条件．例如准静态的绝热膨胀、的（自由）膨胀（原文如此）、（节流）膨胀（即焦耳-汤姆孙效应）．\hfill 4 分
+
+\begin{tabular}{@{}lll@{}}
+准静态的绝热膨胀 & 等熵 & 2 分\\
+（节流）膨胀 & 等焓 & 2 分\\
+自由）膨胀（原文如此） & 等内能 & 2 分
+\end{tabular}
+\end{examans}
+
+\begin{examq}
+（2）在蒸气压缩式制冷机中，从冷凝器流出的液体经节流后温度降低，同时会使部分液体蒸发，既然温度降低，液体应更冷，怎么会气化呢？说明理由．\hfill 本小题总共 10 分
+\end{examq}
+\begin{examans}
+答：节流过程是等焓过程，\hfill 2 分
+
+即 $U_1+p_1V_1=U_2+p_2V_2$，\hfill 2 分
+
+其中下标‘1’表示初态，下标‘2’表示末态．
+
+已知液体经节流以后温度降低，内能减小．\hfill 2 分
+
+而节流膨胀后压强显著减小，\hfill 2 分
+
+要维持焓的不变只能显著地增加体积．部份液体的气化能显著增加系统的总体积，以维持焓的不变，所以必然有部分液体蒸发．\hfill 2 分
+\end{examans}
+
+\item[（二）]
+\begin{examq}
+试在 $T$--$S$ 图、$T$--$U$ 图、$H$--$V$ 图上定性地画出理想气体的可逆卡诺热机循环图线．
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% dashed reference lines across all panels
+\draw[dashed] (0,2.0) -- (7.5,2.0);
+\draw[dashed] (0,0.5) -- (8.4,0.5);
+% T-S
+\draw[->] (0,0) -- (3.0,0) node[below] {$S$};
+\draw[->] (0,0) -- (0,2.7) node[left] {$T$};
+\draw[thick] (0.6,2.0) -- (2.0,2.0) -- (2.0,0.5) -- (0.6,0.5) -- cycle;
+\node[above] at (0.6,2.0) {$A$};
+\node[above] at (2.0,2.0) {$B$};
+\node[below] at (0.6,0.5) {$D$};
+\node[below] at (2.0,0.5) {$C$};
+% T-U
+\begin{scope}[xshift=3.6cm]
+\draw[->] (0,0) -- (3.0,0) node[below] {$U$};
+\draw[->] (0,0) -- (0,2.7) node[left] {$T$};
+\draw[dashed] (0,0) -- (0.45,0.5);
+\draw[thick] (0.45,0.5) -- (1.8,2.0);
+\node[above left] at (1.8,2.0) {$A$};
+\node[above right] at (1.75,2.0) {$B$};
+\node[above left] at (0.45,0.5) {$D$};
+\node[above right] at (0.4,0.5) {$C$};
+\end{scope}
+% T-V (as drawn in the original)
+\begin{scope}[xshift=7.2cm]
+\draw[->] (0,0) -- (3.3,0) node[below] {$V$};
+\draw[->] (0,0) -- (0,2.7) node[left] {$T$};
+\draw[thick] (0.3,2.0) -- (0.7,2.0);
+\draw[thick] plot[domain=0.3:1.2,samples=40] (\x,{0.6/\x});
+\draw[thick] plot[domain=0.7:2.8,samples=60] (\x,{1.4/\x});
+\draw[thick] (1.2,0.5) -- (2.8,0.5);
+\node[above] at (0.3,2.0) {$A$};
+\node[above] at (0.75,2.0) {$B$};
+\node[below] at (1.2,0.5) {$D$};
+\node[below] at (2.8,0.5) {$C$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+答：每小题 4 分，都需要标出 A，B，C，D，循环方向标错一扣分．
+\end{examans}
+
+\item[（三）]
+\begin{examq}
+一摩尔单原子理想气体经历如右图所示的可逆循环．其中联结 $c$--$a$ 两点的曲线方程为 $p=(V^2/V_0^2)p_0$，$a$ 点的温度为 $T_0$．试以 $T_0$、$R$ 表示：（1）在 $a\to b$、$b\to c$、$c\to a$ 过程中传输的热量；（2）此循环效率．\hfill 总共 18 分
+
+\textcolor{red}{[据上下文补]}（原卷未附此图；下图按解答中的状态 $a(V_0,p_0)$、$b(V_0,9p_0)$、$c(3V_0,9p_0)$ 重绘．）
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,xscale=1.2,yscale=0.32]
+\draw[->] (0,0) -- (4,0) node[below] {$V$};
+\draw[->] (0,0) -- (0,10.5) node[left] {$p$};
+\draw[thick,->] (1,1) -- (1,5.2);
+\draw[thick] (1,5) -- (1,9);
+\draw[thick,->] (1,9) -- (2.1,9);
+\draw[thick] (2,9) -- (3,9);
+\draw[thick,->] plot[domain=3:2,samples=30] (\x,{\x*\x});
+\draw[thick] plot[domain=2.05:1,samples=30] (\x,{\x*\x});
+\fill (1,1) circle (1.5pt) node[below right] {$a$};
+\fill (1,9) circle (1.5pt) node[above left] {$b$};
+\fill (3,9) circle (1.5pt) node[above right] {$c$};
+\draw[dotted] (0,1) node[left] {$p_0$} -- (1,1);
+\draw[dotted] (0,9) node[left] {$9p_0$} -- (1,9);
+\draw[dotted] (1,0) node[below] {$V_0$} -- (1,1);
+\draw[dotted] (3,0) node[below] {$3V_0$} -- (3,9);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+答：（1）对于 $a\to b$ 的等体过程，有
+\begin{align*}
+T_b&=(p_b/p_a)\cdot T_a=(9p_0/p_0)\cdot T_0=9T_0 \tag*{2 分}\\
+Q_1&=C_{V,m}(T_b-T_a)=(3R/2)\cdot(9T_0-T_0)=12RT_0 \tag*{2 分}
+\end{align*}
+对于 $b\to c$ 的等压过程，
+\begin{align*}
+&V_c=3V_0,\qquad T_c=(V_c/V_b)\cdot T_b=27T_0 \tag*{2 分}\\
+&Q_2=C_{p,m}(T_c-T_b)=(5R/2)\cdot(27T_0-9T_0)=45RT_0 \tag*{2 分}
+\end{align*}
+对于 $c\to a$ 的 $p=(V^2/V_0^2)\cdot p_0$ 的多方过程，其多方指数 $n=-2$．而多方过程热容
+\begin{align*}
+C_{n,m}&=C_{V,m}\cdot\frac{\gamma-n}{1-n}=\frac{11}{6}R \tag*{4 分}\\
+Q_3&=C_{n,m}(T_a-T_c)=-47.7RT_0\quad\text{\textcolor{red}{[据上下文补]}} \tag*{2 分}
+\end{align*}
+（2）这一循环的循环效率
+\[
+\eta=\frac{|Q_1+Q_2|-|Q_3|}{|Q_1+Q_2|}=\frac{12+45-47.7}{12+45}=16.4\% \tag*{4 分}
+\]
+\end{examans}
+
+\item[（四）]
+\begin{examq}
+某固态物质的物态方程为 $V=V_0-Ap+BT$，内能 $U=CT-BpT+\left(\dfrac{1}{2}\right)Ap^2$\textcolor{red}{[据上下文补]}，其中 $A$，$B$，$C$ 及 $V_0$ 均为常数．试求其定体热容 $C_V$ 及定压热容 $C_p$．\hfill 总共 15 分
+\end{examq}
+\begin{examans}
+答：
+\[
+C_V=\left[\frac{\partial U}{\partial T}\right]_V,\qquad
+C_V=\left[\frac{\partial(CT-BpT+Ap^2/2)}{\partial T}\right] \tag*{2 分}
+\]
+因为
+\[
+p=-\frac{V-V_0-BT}{A}
+\]
+可以得到
+\[
+C_V=C-\frac{B^2}{A}T \tag*{6 分}
+\]
+\[
+C_p=\left[\frac{\partial H}{\partial T}\right]_p,\qquad H=U+pV \tag*{2 分}
+\]
+将 $U$ 的表达式和（2）式代入（4）、（5）式，可以得到
+\[
+C_p=C \tag*{5 分}
+\]
+\end{examans}
+
+\item[（五）]
+\begin{examq}
+两个表面张力系数都为 $\sigma$ 的肥皂泡，半径分别为 $a$ 和 $b$，它们都处在相同大气中，泡中气体都可看作理想气体．若将它们在等温下聚合为一个泡，泡的半径为 $c$（这时外界压强仍未变化）．试求出泡外气体压强的数值．\hfill 总共 15 分
+\end{examq}
+\begin{examans}
+【解】设聚合前肥皂泡内气体压强分别为 $p_{\mathrm{A}}$、$p_{\mathrm{B}}$，大气压强为 $p_0$，肥皂泡 $a$、$b$ 内物质的量分别为 $\nu_1$、$\nu_2$．聚合后肥皂泡内的气体压强为 $p_{\mathrm{C}}$．由于弯曲液面有附加压强，所以
+\begin{gather*}
+p_{\mathrm{A}}-p_0=4\sigma/a,\qquad p_{\mathrm{B}}-p_0=4\sigma/b,\qquad p_{\mathrm{C}}-p_0=4\sigma/c \tag*{6 分}\\
+p_{\mathrm{A}}V_{\mathrm{A}}=\nu_1RT,\qquad p_{\mathrm{B}}V_{\mathrm{B}}=\nu_2RT,\qquad p_{\mathrm{C}}V_{\mathrm{C}}=(\nu_1+\nu_2)RT \tag*{4 分}
+\end{gather*}
+将（1）式中的各式分别代入对应的（2）式中，可以得到
+\[
+p_0=4\sigma\frac{c^2-a^2-b^2}{a^3+b^3-c^3}\quad\text{\textcolor{red}{[据上下文补]}} \tag*{5 分}
+\]
+（原卷此式与上一行文字重叠，分母 $a^3+b^3-c^3$ 可辨，分子各项及其符号被遮挡．）
+\end{examans}
+
+\item[（六）]
+\begin{examq}
+\begin{minipage}[t]{0.68\linewidth}
+过冷蒸汽在 $p$--$T$ 相图上表示时它处在液体区域中．已经知道在温度和压强分别为 $T_1$，$p$ 时的状态由右图中相图上的 $A$ 点表示，它的熵为 $S_{\mathrm{g}}(T_1,p)$．而在 $A$ 点的液体状态的熵为 $S_{\mathrm{l}}(T_1,p)$．设已知该液体和蒸汽的比热容分别为 $C_{p,\mathrm{g}}$ 和 $C_{p,\mathrm{l}}$．在压强为 $p$ 时的饱和蒸汽（其状态在右图中以 $B$ 点表示）的温度为 $T_0$，它转变为液体时所释放的凝结热为 $L(T_0,p)$．试问：（1）由熵来表示在 $p$，$T_0$ 时的凝结热 $L(T_0,p)$．（2）$A$ 点的过冷蒸汽转变为相同温度、相同压强下的液体的熵变是多少？提示：您可以设想这样的变化路径：1，$A$ 点的气体改变为 $B$ 点的气体；2，$B$ 点的气体变为 $B$ 点的液体；3，$B$ 点的液体变为 $A$ 点的液体．整个过程中的熵变应该等于上述三个过程中的熵变之和．\hfill 总共 15 分
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0) -- (3.4,0) node[below right] {$T$};
+\draw[->] (0,0) -- (0,3.1) node[left] {$p$};
+\node[below left] at (0,0) {$0$};
+\draw[thick] plot[domain=0:1.9,samples=60] (\x,{0.35*(exp(1.15*\x)-1)});
+\draw[dashed] (0,1.9) node[left] {$p$} -- (2.4,1.9);
+\draw[dotted,thick] (1.0,1.9) -- (1.0,0) node[below] {$T_1$};
+\draw[dotted,thick] (1.62,1.9) -- (1.62,0) node[below] {$T_0$};
+\draw[dotted,thick] (2.4,1.9) -- (2.4,0) node[below] {$T_2$};
+\node[above] at (1.0,1.9) {$A$};
+\node[above left] at (1.62,1.9) {$B$};
+\node[above] at (2.4,1.9) {$C$};
+\node at (0.6,2.6) {液};
+\node at (2.0,1.2) {气};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{examq}
+\begin{examans}
+解：（1）
+\[
+L(T_0,p)=T_0[S_{\mathrm{g}}(T_C,p)-S_{\mathrm{l}}(T_0,p)]\text{（原文如此）} \tag*{3 分}
+\]
+（2）
+\begin{align*}
+S_{\mathrm{l}}(T_1,p)-S_{\mathrm{g}}(T_1,p)&=[S_{\mathrm{l}}(T_1,p)-S_{\mathrm{l}}(T_0,p)]\\
+&\quad+[S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)]+[S_{\mathrm{g}}(T_0,p)-S_{\mathrm{g}}(T_1,p)] \tag*{3 分}
+\end{align*}
+由于在等压过程中吸收的热量 $C_p\,\mathrm{d}T=(\mathrm{d}Q)_{\text{可逆}}=T\,\mathrm{d}S$，所以
+\[
+\mathrm{d}S=C_p\,\mathrm{d}T/T
+\]
+\[
+S_{\mathrm{l}}(T_1,p)-S_{\mathrm{l}}(T_0,p)=\int_{T_0}^{T_1}C_{p,\mathrm{l}}\cdot\mathrm{d}T/T=-C_{p,\mathrm{l}}\cdot\ln(T_0/T_1) \tag*{3 分}
+\]
+而
+\[
+T_0[S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)]=-L(T_0,p)
+\]
+其中 $L(T_0,p)$ 是正常沸点时的相变潜热．由于已假设它大于零，而从液体变为气体是放热的（原文如此），所以加上一个负号．则
+\[
+S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)=-L(T_0,p)/T_0 \tag*{3 分}
+\]
+又
+\[
+S_{\mathrm{g}}(T_0,p)-S_{\mathrm{g}}(T_1,p)=\int_{T_1}^{T_0}C_{p,\mathrm{g}}\cdot\mathrm{d}T/T=C_{p,\mathrm{g}}\cdot\ln(T_0/T_1)
+\]
+即可求得整个过程中熵的改变
+\[
+S_{\mathrm{l}}(T_1,p)-S_{\mathrm{g}}(T_1,p)=C_{p,\mathrm{l}}\cdot\ln\frac{T_1}{T_0}-\frac{L(T_0,p)}{T_0}+C_{p,\mathrm{g}}\ln\frac{T_0}{T_1}\ \text{\textcolor{red}{[据上下文补]}} \tag*{3 分}
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,495 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\newcommand{\term}[3]{\ensuremath{{}^{#1}\mathrm{#2}_{#3}}}
+\newcommand{\blank}[1][2.5cm]{\allowbreak\hbox{}\nobreak\leaders\hrule height -1.6pt depth 2pt\hskip #1 minus 0.4\dimexpr#1\relax\hbox{}}
+\newcommand{\pref}{\dfrac{1}{4\pi\varepsilon_0}\dfrac{Ze^2}{2m_e^2c^2r^3}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2016 年春季学期原子物理期末试卷（第二套）}
+
+\section*{一、选择题（每题 3 分，共 30 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+卢瑟福根据 $\alpha$ 粒子散射实验的结果提出了原子的核式结构模型，否定了“葡萄干布丁模型”，主要依据是（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+A．$\alpha$ 粒子很容易穿透金属箔 & B．实验中应用了盖革计数器
+\end{tabular}
+
+C．只有集中在很小空间范围内的正电荷才能使 $\alpha$ 粒子产生大角散射
+
+D．只有在金属箔中经过多次散射的 $\alpha$ 粒子才可能有大于 $90^\circ$ 的散射角
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+根据玻尔模型，若记氦（He）的里德伯常数为 $R_A$，则正一价氦离子（He$^+$）从第一激发态向基态跃迁，发出的光谱线的波长为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{4em}}l@{\hspace{4em}}l@{}}
+A．$\dfrac{4}{3R_A}$ & B．$\dfrac{1}{3R_A}$ & C．$\dfrac{1}{2R_A}$ & D．$\dfrac{1}{R_A}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+根据玻尔模型，正二价锂离子的电子在 $n=3$ 的轨道，其角动量为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{4em}}l@{\hspace{4em}}l@{}}
+A．$3\hbar$ & B．$\hbar$ & C．$\dfrac{\hbar}{3}$ & D．$\dfrac{\hbar}{9}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+弗兰克-赫兹实验中，当加速电压为 4.9\,V 时，回路中的电流强度显著下降，这时若做光谱测量，能够测得光谱线的波长为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{3em}}l@{\hspace{3em}}l@{\hspace{3em}}l@{}}
+A．184.9\,nm & B．120.9\,nm & C．253.7\,nm & D．108.6\,nm
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+在斯特恩-格拉赫实验中，若使 1 束具有相同速度的基态的氦原子通过有梯度的磁场（原子速度方向与磁场梯度方向垂直），会发现通过磁场的原子（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{3em}}l@{\hspace{3em}}l@{\hspace{3em}}l@{}}
+A．均匀散开 & B．仍为 1 束 & C．分为 2 束 & D．分为 3 束
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+Li（锂）原子能量最低的两个能级的原子态为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{3em}}l@{\hspace{3em}}l@{\hspace{3em}}l@{}}
+A．\term{1}{S}{0}，\term{1}{P}{1} & B．\term{2}{S}{1/2}，\term{2}{P}{1/2} & C．\term{2}{S}{1/2}，\term{2}{P}{3/2} & D．\term{1}{S}{0}，\term{3}{P}{2}
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+Ba（钡）原子的 6s6p 电子组态按照 LS 耦合的方式形成原子态，其能量从低到高的次序为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{5em}}l@{}}
+A．\term{1}{P}{1}，\term{3}{P}{0}，\term{3}{P}{1}，\term{3}{P}{2} & B．\term{3}{P}{0}，\term{3}{P}{1}，\term{3}{P}{2}，\term{1}{P}{1} \\
+C．\term{3}{P}{2}，\term{3}{P}{1}，\term{3}{P}{0}，\term{1}{P}{1} & D．\term{1}{P}{1}，\term{3}{P}{2}，\term{3}{P}{1}，\term{3}{P}{0}
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+氢原子电子的波函数为
+\[
+\psi(r,\theta,\varphi)=\frac{1}{54\sqrt{\pi}}\Bigl(\frac{1}{a_1}\Bigr)^{\frac32}\Bigl(\frac{r}{a_1}\Bigr)^2\e^{-\frac{r}{3a_1}}\sin^2\theta\,\e^{\ii 2\varphi},
+\]
+式中 $a_1$ 为第一玻尔半径．则该电子的轨道角动量在 $z$ 方向的分量为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{4em}}l@{\hspace{4em}}l@{}}
+A．$2h$ & B．$\sqrt{6}h$ & C．$h$ & D．$\sqrt{2}h$
+\end{tabular}
+
+（选项中的 $h$ 原卷如此印刷，应为 $\hbar$，原文如此）
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+基态 Ca（钙）原子核外电子组态为 [Ar]4s$^2$，其中的 1 个 4s 可被激发到 4p、3d、5s 等轨道，从而形成单重态和三重态。若 Ca 的某一个三重态能级比基态能级分别高 20335.4\,cm$^{-1}$，20349.3\,cm$^{-1}$，20371.0\,cm$^{-1}$，则形成该三重态的电子组态为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{4em}}l@{\hspace{4em}}l@{}}
+A．4s$^2$ & B．4s4p & C．4s3d & D．4s5s
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+Zn（锌）原子的电子组态从 4s4d 跃迁到 4s4p，发出的波长不同的光谱线的数目为（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{5em}}l@{\hspace{5em}}l@{\hspace{5em}}l@{}}
+A．6 & B．7 & C．8 & D．9
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（每空 3 分，共 30 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{基态}碳原子，核外电子组态为 1s$^2$2s$^2$2p$^2$，其中的电子进行 LS 耦合，所能够形成的原子态用符号表示为\blank[6cm]．
+\end{examq}
+\begin{examans}
+$2\,\term{1}{S}{0}$，$2\,\term{3}{P}{2,1,0}$，$2\,\term{1}{D}{2}$．
+
+评分说明：答 \term{3}{P}{0} 也可以。多写扣 1 分。
+\end{examans}
+
+\item
+\begin{examq}
+考虑能级的精细结构，氢原子的核外电子在 $n=3$ 的壳层，所形成的原子态为\blank[5cm]；在 $n=2$ 的壳层，所形成的原子态为\blank[4cm]．若不考虑兰姆移位，电子从 $n=3$ 的壳层向 $n=2$ 的壳层跃迁，能够发出的波长不同的光谱线的数目为\blank．
+\end{examq}
+\begin{examans}
+$n=3$：$3\,\term{2}{S}{1/2}$，$3\,\term{2}{P}{1/2}$，$3\,\term{2}{P}{3/2}$，$3\,\term{2}{D}{3/2}$，$3\,\term{2}{D}{5/2}$；
+
+$n=2$：$2\,\term{2}{S}{1/2}$，$2\,\term{2}{P}{1/2}$，$2\,\term{2}{P}{3/2}$；
+
+谱线数目：5．
+\end{examans}
+
+\item
+\begin{examq}
+电子自旋的朗德因子 $g_s=$\blank，轨道的朗德因子 $g_l=$\blank．
+\end{examq}
+\begin{examans}
+$g_s=2$，$g_l=1$．
+\end{examans}
+
+\item
+\begin{examq}
+若阴极射线管的电压为 10\,kV，管中电子的 de Broglie（德布罗意）波长最短为\blank\,nm；若电子撞击阳极的瞬间，将其动能全部转化为电磁辐射，则所发出的电磁波最短波长为\blank\,nm．（不考虑相对论效应）
+\end{examq}
+\begin{examans}
+0.0123\,nm；0.124\,nm．
+
+评分说明：数量级错扣 1 分，两个空写反扣 3 分。
+\end{examans}
+
+\item
+\begin{examq}
+黑体在加热过程中，其辐射本领最大的波长，由 0.60\,$\mu$m 变成了了（原文如此）0.40\,$\mu$m．则总辐射本领增加了\blank 倍．
+\end{examq}
+\begin{examans}
+4.0625．
+
+评分说明：或 65/16．未减 1 扣 1 分；(3/2)\^{}4 扣 1 分。
+\end{examans}
+
+\item
+\begin{examq}
+波长为 2000\,\AA{} 的光照在铝表面上．已知铝的脱出功为 4.2\,eV，则光电效应的遏止电压为\blank．
+\end{examq}
+\begin{examans}
+2\,V．
+
+评分说明：$-2$\,V 扣 1 分；2\,eV 扣 1 分。
+\end{examans}
+\end{enumerate}
+
+\section*{三、（10\%）}
+\begin{examq}
+自旋轨道耦合能
+\[
+\widehat{W}=-\hat{\vec{\mu}}_s\cdot\hat{\vec{B}}=\frac{1}{4\pi\varepsilon_0}\frac{Ze^2}{2m_e^2c^2r^3}\,\hat{\vec{s}}\cdot\hat{\vec{L}}
+\]
+计算此力学量与总角动量算符 $\hat{J}_k$ 以及轨道角动量算符 $\hat{L}_k$ 的对易子，
+\[
+\bigl[\hat{J}_k,\widehat{W}\bigr]=?\qquad \bigl[\hat{L}_k,\widehat{W}\bigr]=?
+\]
+\end{examq}
+\begin{examans}
+\begin{align*}
+\bigl[\hat{J}_k,f(r)\bigr]&=\bigl[\hat{L}_k,f(r)\bigr]=\Bigl[-\ii\hbar\varepsilon_{klm}r_k\frac{\partial}{\partial r_m},f(r)\Bigr]=-\ii\hbar\varepsilon_{klm}r_k\Bigl[\frac{\partial}{\partial r_m},r\Bigr]\\
+&=-\ii\hbar\varepsilon_{klm}r_k\frac{r_m}{r}=0
+\end{align*}
+\begin{align*}
+\bigl[\hat{J}_k,\widehat{W}\bigr]&=\Bigl[\hat{J}_k,\pref\,\hat{\vec{s}}\cdot\hat{\vec{L}}\Bigr]=\pref\Bigl[\hat{J}_k,\hat{\vec{s}}\cdot\hat{\vec{L}}\Bigr]=\\
+&=\pref\Bigl(\hat{s}_l\bigl[\hat{J}_k,\hat{L}_l\bigr]+\bigl[\hat{J}_k,\hat{s}_l\bigr]\hat{L}_l\Bigr)\\
+&=\pref\bigl(\hat{s}_l\,\ii\varepsilon_{klm}\hat{L}_m+\ii\varepsilon_{klm}\hat{s}_m\hat{L}_l\bigr)\\
+&=\pref\,\ii\bigl(\varepsilon_{klm}\hat{s}_l\hat{L}_m+\varepsilon_{klm}\hat{s}_m\hat{L}_l\bigr)=0
+\end{align*}
+\begin{align*}
+\bigl[\hat{L}_k,\widehat{W}\bigr]&=\Bigl[\hat{L}_k,\pref\,\hat{\vec{s}}\cdot\hat{\vec{L}}\Bigr]=\pref\Bigl[\hat{L}_k,\hat{\vec{s}}\cdot\hat{\vec{L}}\Bigr]\\
+&=\pref\,\hat{s}_l\bigl[\hat{L}_k,\hat{L}_l\bigr]=\pref\,\hat{s}_l\,\ii\varepsilon_{klm}\hat{L}_m\\
+&=\pref\,\ii\bigl(\hat{\vec{s}}\times\hat{\vec{L}}\bigr)_k
+\end{align*}
+\end{examans}
+
+\section*{四、（10\%）}
+\begin{examq}
+考虑宽度为 $a$ 的一维无限深势阱
+\[
+V(x)=\begin{cases}0, & \text{if } |x|<\dfrac{a}{2};\\[6pt] +\infty, & \text{if } |x|\geqslant\dfrac{a}{2}.\end{cases}
+\]
+$t=0$ 时在 $x=0$ 处释放一个点粒子．
+\begin{enumerate}[label=（\arabic*）]
+\item 求粒子处于第二激发态和基态的几率之比．
+\item 这个比值是否会随时间改变？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+基态波函数
+\[
+u_1(x)=\begin{cases}0, & \text{if } |x|\geqslant\dfrac{a}{2};\\[6pt] \sqrt{\dfrac{2}{a}}\cos\dfrac{\pi}{a}x, & \text{if } |x|<\dfrac{a}{2}.\end{cases}
+\]
+第二激发态波函数
+\[
+u_3(x)=\begin{cases}0, & \text{if } |x|\geqslant\dfrac{a}{2};\\[6pt] \sqrt{\dfrac{2}{a}}\cos\dfrac{3\pi}{a}x, & \text{if } |x|<\dfrac{a}{2}.\end{cases}
+\]
+初态
+\[
+\psi(x,t=0)=\delta(x)
+\]
+处于基态的几率幅为
+\[
+A_1=(u_1,\psi)=\int_{-\infty}^{+\infty}u_1^*(x)\delta(x)\dd x=u_1^*(0)=\sqrt{\frac{2}{a}}
+\]
+处于第二激发态的几率幅为
+\[
+A_3=(u_3,\psi)=u_3^*(0)=\sqrt{\frac{2}{a}}
+\]
+几率之比为 $\Bigl|\dfrac{A_1}{A_3}\Bigr|^2=1$．
+
+比值不随时间变化，原因是 $t$ 时刻的波函数为
+\[
+\psi(x,t)=\sum_{n=1}^{+\infty}A_nu_n(x)\e^{-\frac{\ii E_nt}{\hbar}}
+\]
+几率幅不变。
+\end{examans}
+
+\section*{五、（10\%）}
+\begin{examq}
+钠原子从 $3\,\term{2}{P}{1/2}\to3\,\term{2}{S}{1/2}$ 跃迁的光谱线波长为 589.6\,nm，在 $B=2.5\,\mathrm{T}$ 的磁场中发生塞曼分裂．问从垂直于磁场的方向观察，其分裂为多少条谱线，并给出各谱线波长．
+\end{examq}
+\begin{examans}
+P168 4.14
+\[
+g=1+(g_s-1)\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)}
+\]
+\[
+h\nu'=E_2'-E_1'=\bigl(E_2+g_2\mu_BB_0M_{J_2}\bigr)-\bigl(E_1+g_1\mu_BB_0M_{J_1}\bigr)=h\nu+\mu_BB_0\bigl(g_2M_{J_2}-g_1M_{J_1}\bigr)
+\]
+\[
+g_2:\ L=0,\ S=\frac12,\ J=\frac12\Longrightarrow g_2=2
+\]
+\[
+g_1:\ L=1,\ S=\frac12,\ J=\frac12\Longrightarrow g_1=\frac23
+\]
+\[
+\Delta\frac{1}{\lambda}=\bigl(g_2M_{J_2}-g_1M_{J_1}\bigr)\frac{\mu_BB_0}{hc}=\Bigl(\pm1\pm\frac13\Bigr)\frac{eB_0}{4\pi m_ec}
+\]
+\begin{align*}
+\Delta\lambda&=\bigl(g_2M_{J_2}-g_1M_{J_1}\bigr)\frac{\mu_BB_0}{hc}\lambda^2=\Bigl(\pm1\pm\frac13\Bigr)\times0.0406\,\mathrm{nm}\\
+&=589.546,\ 589.573,\ 589.627,\ 589.654\,\mathrm{nm}
+\end{align*}
+4 条，589.546\,nm，589.573\,nm，589.627\,nm，589.654\,nm．
+\end{examans}
+
+\section*{六、（10\%）}
+\begin{examq}
+能量为 0.41\,MeV 的 X 射线光子，与静止的自由电子碰撞，反冲电子的速度为光速的 0.6 倍．求散射光的波长以及散射角．
+\end{examq}
+\begin{examans}
+由能量守恒
+\[
+h\nu_0+m_0c^2=h\nu+mc^2,\qquad m=\frac{m_0}{\sqrt{1-v^2/c^2}}=\frac{m_0}{\sqrt{1-0.6^2}}=1.25m_0
+\]
+得散射光子能量
+\[
+h\nu=h\nu_0+m_0c^2-mc^2=0.41\,\mathrm{MeV}+0.511\,\mathrm{MeV}\times(1-1.25)=0.28\,\mathrm{MeV}
+\]
+散射光波长为
+\[
+\lambda=\frac{c}{\nu}=\frac{hc}{h\nu}=\frac{1.24\times10^{-6}\,\mathrm{m\cdot eV}}{0.28\,\mathrm{MeV}}=0.044\,\text{\AA}
+\]
+动量守恒
+\[
+\frac{h\nu_0}{c}\vec{k}_0=\frac{h\nu}{c}\vec{k}+m\vec{v}
+\]
+其中 $\vec{k}_0$，$\vec{k}$ 为单位矢量，是光的入射方向和出射方向。可得
+\[
+\Bigl(\frac{h\nu_0}{c}\vec{k}_0-\frac{h\nu}{c}\vec{k}\Bigr)^2=m^2\vec{v}^2
+\]
+\[
+(h\nu_0)^2+(h\nu)^2-2h\nu_0h\nu\cos\theta=\frac{m_0^2c^2v^2}{1-v^2/c^2}=m_0c^2mc^2\frac{v^2/c^2}{\sqrt{1-v^2/c^2}}
+\]
+\[
+0.41^2+0.28225^2-2\times0.41\times0.28225\times\cos\theta=0.511^2\times1.25\times\frac{0.6^2}{0.8}
+\]
+\[
+\cos\theta=0.436,\qquad\theta=1.12=64^\circ
+\]
+\end{examans}
+
+\begin{examq}
+\section*{可能会用到的公式及物理常数}
+光速 $c=2.99792458\times10^{8}\,\mathrm{m/s}$\quad Planck 常数 $h=6.626069\times10^{-34}\,\mathrm{J\cdot s}$
+
+$\hbar=h/2\pi=1.0545716\times10^{-34}\,\mathrm{J\cdot s}=6.58212\times10^{-22}\,\mathrm{MeV\cdot s}$
+
+$\hbar c=197.3\,\mathrm{MeV\cdot fm}$\qquad $hc=1.24\times10^{-6}\,\mathrm{m\cdot eV}$
+
+真空磁导率 $\mu_0=4\pi\times10^{-7}\,\mathrm{N\cdot A^{-2}}$\quad 真空介电常数 $\varepsilon_0=8.85\times10^{-12}\,\mathrm{C^2\cdot J^{-1}\cdot m^{-1}}$
+
+阿伏伽德罗常数 $N_A=6.022\times10^{23}\,\mathrm{mol^{-1}}$\quad 玻尔兹曼常数 $k=8.62\times10^{-5}\,\mathrm{eV\cdot K^{-1}}$
+
+电荷单位 $e=1.602\times10^{-19}\,\mathrm{C}$\quad 原子单位 $1\,\mathrm{u}=1.66\times10^{27}\,\mathrm{kg}$（原文如此）$=931.5\,\mathrm{MeV}/c^2$
+
+电子质量 $m_e=0.511\,\mathrm{MeV}/c^2=9.11\times10^{-31}\,\mathrm{kg}$
+
+电子的经典半径 $r_e=e^2/(4\pi\varepsilon_0m_ec^2)=2.818\times10^{-15}\,\mathrm{m}$
+
+精细结构常数 $\alpha=e^2/(4\pi\varepsilon_0\hbar c)\approx1/137.036$
+
+Stefan-Boltzmann 常数 $\sigma=5.67\times10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$
+
+Wien 位移定律常数 $b=2.898\times10^{-3}\,\mathrm{m\cdot K}$
+
+类氢原子能级的精细结构修正 $\Delta E_{nj}=E_n\dfrac{\alpha^2Z^2}{n^2}\Bigl(\dfrac{n}{j+1/2}-\dfrac34\Bigr)$
+
+物质波 de Broglie 关系 $E=h\nu$，$\vec{p}=\hbar\vec{k}$，$p=h/\lambda$
+
+Einstein 质能关系 $E=mc^2$，$E^2=p^2c^2+m_0^2c^4$
+
+轨道角动量算符
+\[
+\hat{\vec{L}}=-\ii\hbar\vec{r}\times\nabla,\qquad
+\hat{\vec{L}}^2=-\hbar^2\left\{\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\Bigl(\sin\theta\frac{\partial}{\partial\theta}\Bigr)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right\}
+\]
+
+薛定谔方程 $\ii\hbar\dfrac{\partial}{\partial t}\psi=\widehat{H}\psi$
+
+单粒子定态薛定谔方程 $\Bigl(-\dfrac{\hbar^2}{2m}\nabla^2+V(\vec{r})\Bigr)u(\vec{r})=Eu(\vec{r})$
+
+力学量随时间的演化 $\dfrac{\dd\hat{A}(t)}{\dd t}=\dfrac{\partial\hat{A}(t)}{\partial t}+\dfrac{1}{\ii\hbar}\bigl[\hat{A}(t),\widehat{H}\bigr]$
+
+测不准关系 $\Delta x\Delta p_x\geqslant\hbar/2$
+
+Bohr 半径 $a_\infty=\dfrac{4\pi\varepsilon_0\hbar^2}{m_ee^2}=r_e\alpha^{-2}=0.529\times10^{-10}\,\mathrm{m}$
+
+Bohr 磁子 $\mu_B=\dfrac{e\hbar}{2m_e}=0.927\times10^{-23}\,\mathrm{J\cdot T^{-1}}=5.788\times10^{-5}\,\mathrm{eV\cdot T^{-1}}$
+
+Rydberg 能量 $hcR_\infty=m_ec^2\alpha^2/2=13.6\,\mathrm{eV}$
+
+Rydberg 常数 $R_\infty=1.0973731534(13)\times10^{7}\,\mathrm{m^{-1}}$
+
+单光子跃迁选择定则 $\Delta l_i=\pm1$，$\Delta m_i=0,\pm1$，$\Delta l_{j\neq i}=0$
+
+多电子原子 LS 耦合跃迁选择定则
+\[
+\Delta S=0;\ \Delta L=0,\pm1;\ \Delta J=0,\pm1\ (J=0\to J=0\ \text{除外});\ \Delta M_J=0,\pm1
+\]
+
+朗德间隔定则 $E_{J+1}-E_J=\hbar^2\zeta(L,S)(J+1)$
+
+塞曼效应能级修正 $E^{(1)}_{mag}=g_J\mu_BB_0M_J$，$g=1+(g_s-1)\dfrac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)}$
+\end{examq}
+\end{document}

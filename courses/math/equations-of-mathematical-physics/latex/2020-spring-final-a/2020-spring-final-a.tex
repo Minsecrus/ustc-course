@@ -1,0 +1,501 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期数学物理方程（A）期末试卷}
+
+\section*{一、（10 分）}
+\begin{examq}
+求解定解问题
+\[
+\begin{cases}
+u_{xx} + 3u_{xy} - 4u_{yy} = 0, \\
+u(x,0) = \sin 3x,\quad u_y(x,0) = 2x.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+特征线方程为：
+\[
+\left(\frac{\dd y}{\dd x}\right)^2 - 3\frac{\dd y}{\dd x} - 4 = 0
+\]
+得到两个首次积分：
+\[
+x + y = c_1,\quad y - 4x = c_2.
+\]
+作变换 $\xi = x + y,\ \eta = y - 4x$，方程化为：
+\[
+u_{\xi\eta} = 0 \Longrightarrow u = f(\xi) + g(\eta) = f(x+y) + g(y-4x) \tag*{（5分）}
+\]
+代入定解条件得到：
+\[
+f(x) + g(-4x) = \sin 3x,\quad f'(x) + g'(-4x) = 2x
+\]
+解得：
+\[
+f(x) = \frac{1}{5}(\sin 3x + 4x^2 + 4c),\quad g(-4x) = \frac{1}{5}(4\sin 3x - 4x^2 - 4c)
+\]
+即：
+\[
+f(x) = \frac{1}{5}(\sin 3x + 4x^2 + 4c),\quad g(x) = \frac{1}{5}\left(-4\sin\frac{3}{4}x - \frac{1}{4}x^2 - 4c\right)
+\]
+所以，原定解问题解为：
+\begin{align*}
+u &= \frac{1}{5}\left(\sin 3(x+y) + 4(x+y)^2 + 4c\right) + \frac{1}{5}\left(-4\sin\frac{3}{4}(y-4x) - \frac{1}{4}(y-4x)^2 - 4c\right) \\
+  &= \frac{1}{5}\sin(3x+3y) + \frac{4}{5}\sin\left(3x - \frac{3}{4}y\right) + \frac{3}{4}y^2 + 2xy. \tag*{（10分）}
+\end{align*}
+\end{examans}
+
+\section*{二、（12 分）}
+\begin{examq}
+考虑如下形式的一阶线性方程：考虑如下形式的一阶线性方程：（原文如此）
+\[
+\frac{\partial u}{\partial x} - y\frac{\partial u}{\partial y} = f(x,y)
+\]
+\begin{enumerate}[label=\arabic*)]
+\item 在 $f(x,y) = 0$ 时，求方程通解。
+\item 在 $f(x,y) = xy$ 时，求满足 $u(0,y) = y$ 的特解。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1) 在 $f(x,y) = 0$ 时，方程为：
+\[
+\frac{\partial u}{\partial x} - y\frac{\partial u}{\partial y} = 0.
+\]
+其特征线方程为：
+\[
+\frac{\dd x}{1} = \frac{\dd y}{-y} \Longrightarrow y\e^x = c
+\]
+作变量替换：$\xi = \e^x y,\ \eta = y$，方程化为 $\dfrac{\partial u}{\partial \eta} = 0$。解得通解：
+\[
+u = F(\e^x y) \tag*{（6分）}
+\]
+
+2) 在 $f(x,y) = xy$ 时，仍使用变换：$\xi = \e^x y,\ \eta = y$
+\[
+-\eta\frac{\partial u}{\partial \eta} = (\ln\xi - \ln\eta)\eta \Longrightarrow \frac{\partial u}{\partial \eta} = \ln\eta - \ln\xi
+\]
+解得：
+\[
+u = \eta\ln\eta - \eta - \eta\ln\xi + \varphi(\xi) = \varphi(\e^x y) - y - xy \tag*{（10分）}
+\]
+这样 $u(0,y) = \varphi(y) - y = y$，即 $\varphi(y) = 2y$，最后得到
+\[
+u(x,y) = 2\e^x y - y - xy. \tag*{（12分）}
+\]
+\end{examans}
+
+\section*{三、（12 分）}
+\begin{examq}
+求以下固有值问题的固有值和固有函数。
+\[
+\begin{cases}
+y'' + \lambda y = 0,\quad (0 < x < 20) \\
+y(0) = 0,\quad y'(20) = 0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+直接讨论或根据 Strum-Liouville（原文如此）定理，固有值 $\lambda > 0$，故可令 $\lambda = \omega^2$，代入方程得到
+\[
+y(x) = A\cos\omega x + B\sin\omega x \tag*{（6分）}
+\]
+由 $y(0) = 0$，得出 $A = 0$，因此 $y(x) = B\sin\omega x$。再由另一边界条件 $y'(20) = B\omega\cos 20\omega = 0$，得出 $\cos 20\omega = 0$，即
+\[
+20\omega = n\pi + \frac{\pi}{2} \Longrightarrow \omega_n = \frac{n\pi + \frac{\pi}{2}}{20},\quad n = 0, 1, 2, \dots
+\]
+\[
+\text{固有值：}\lambda_n = \left(\frac{n\pi + \frac{\pi}{2}}{20}\right)^2,\qquad \text{固有函数：}y_n(x) = \sin\frac{n\pi + \frac{\pi}{2}}{20}x \tag*{（12分）}
+\]
+\end{examans}
+
+\section*{四、（14 分）}
+\begin{examq}
+求解定解问题：
+\[
+\begin{cases}
+u_{tt} = 4u_{xx} - 3u,\quad (t > 0,\ 0 < x < 5) \\
+u(t,0) = u(t,5) = 0, \\
+u(0,x) = \varphi(x),\quad u_t(0,x) = 0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+利用分离变量，令 $u = T(t)X(x)$，代入方程得到
+\[
+\frac{X''(x)}{X(x)} - \frac{3}{4} = \frac{1}{4}\frac{T''(t)}{T(t)} = -\lambda
+\]
+并利用边界条件，得到固有值问题：
+\[
+\begin{cases}
+X'' + \left(\lambda - \dfrac{3}{4}\right)X = 0,\quad (0 < x < 5) \\
+X(0) = 0,\quad X(5) = 0.
+\end{cases}
+\]
+并相应有 $T(t)$ 的方程：$T''(t) + 4\lambda T = 0$。解固有值问题得到：
+\[
+\lambda_n = \left(\frac{n\pi}{5}\right)^2 + \frac{3}{4},\quad X_n(x) = \sin\frac{n\pi}{5}x,\quad n = 1, 2, \dots \tag*{（7分）}
+\]
+相应地
+\[
+T_n(t) = C_n\cos\left(\sqrt{\frac{4n^2\pi^2}{25} + 3}\right)t + D_n\sin\left(\sqrt{\frac{4n^2\pi^2}{25} + 3}\right)t
+\]
+利用叠加原理，设
+\[
+u = \sum_{n=1}^{+\infty}\left[C_n\cos\left(\sqrt{\frac{4n^2\pi^2}{25} + 3}\right)t + D_n\sin\left(\sqrt{\frac{4n^2\pi^2}{25} + 3}\right)t\right]\sin\frac{n\pi}{5}x
+\]
+最后利用初值条件：
+\[
+u(0,x) = \sum_{n=1}^{+\infty} C_n\sin\frac{n\pi}{5}x = \varphi(x) \Longrightarrow C_n = \frac{2}{5}\int_0^5 \varphi(\xi)\sin\frac{n\pi}{5}\xi\dd\xi
+\]
+以及 $u_t(0,x) = 0$ 得出 $D_n = 0$。最后求得
+\[
+u = \sum_{n=1}^{+\infty}\left(\frac{2}{5}\int_0^5 \varphi(\xi)\sin\frac{n\pi}{5}\xi\dd\xi\right)\cos\left(\sqrt{\frac{4n^2\pi^2}{25} + 3}\right)t \cdot \sin\frac{n\pi}{5}x \tag*{（14分）}
+\]
+\end{examans}
+
+\section*{五、（14 分）}
+\begin{examq}
+考虑如下定解问题：
+\[
+\begin{cases}
+u_t = a^2\Delta_3 u,\quad (t > 0,\ x^2 + y^2 < R^2,\ -\infty < z < +\infty) \\
+u\big|_{x^2 + y^2 = R^2} = u_1, \\
+u\big|_{t=0} = u_1 + R^2 - x^2 - y^2,
+\end{cases}
+\]
+其中 $a, R, u_1$ 均为给定的常数，且 $a > 0,\ R > 0$。
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $u_1 = 0$ 时，求解上述定解问题。
+\item 当 $u_1 = 1$ 时，求解上述定解问题。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 由于 $z$ 方向无限长并且定解条件只与 $r$ 有关，故借助柱坐标方程化为：
+\[
+u_t = a^2\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial u}{\partial r}\right)\right]
+\]
+作分离变量，令 $u = T(t)H(r)$，得到
+\[
+\frac{T'}{a^2 T} = \frac{H'' + \frac{1}{r}H'}{H} = -\lambda
+\]
+结合边界条件，得零阶 Bessel 方程国有值（原文如此）问题：
+\[
+\begin{cases}
+r^2 H'' + r H' + \lambda r^2 H = 0 \\
+H(0)\ \text{有界},\quad H(R) = 0
+\end{cases}
+\]
+和方程
+\[
+T' + \lambda a^2 T = 0.
+\]
+解固有值问题得到：固有值：$\lambda_n = \omega_n^2$，固有函数 $J_0(\omega_n r)$，而 $\omega_n$ 是 $J_0(\omega R) = 0$ 的第 $n$ 个正根。相应地：$T_n(t) = \e^{-a^2\omega_n^2 t}$。设
+\[
+u(t,r) = \sum_{n=1}^{+\infty} C_n \e^{-a^2\omega_n^2 t} J_0(\omega_n r) \tag*{（7分）}
+\]
+再由初值条件：
+\[
+u\big|_{t=0} = \sum_{n=1}^{+\infty} C_n J_0(\omega_n r) = R^2 - r^2
+\]
+根据 Bessel 函数系数确定公式
+\begin{align*}
+C_n &= \frac{\displaystyle\int_0^R r(R^2 - r^2)J_0(\omega_n r)\dd r}{N_{01n}^2}
+     = \frac{1}{N_{01n}^2}\frac{1}{\omega_n^2}\int_0^{\omega_n R} t\left(R^2 - \frac{t^2}{\omega_n^2}\right)J_0(t)\dd t \\
+    &= \frac{1}{N_{01n}^2\omega_n^2}\left[\left.\left(R^2 - \frac{t^2}{\omega_n^2}\right)t J_1(t)\right|_0^{\omega_n R} + \frac{2}{\omega_n^2}\int_0^{\omega_n R} t^2 J_1(t)\dd t\right] \\
+    &= \frac{2}{R^2 J_1^2(\omega_n R)\omega_n^2}\cdot \frac{2}{\omega_n^2}\cdot \omega_n^2 R^2 J_2(\omega_n R)
+     = \frac{4 J_2(\omega_n R)}{\omega_n^2 J_1^2(\omega_n R)}
+     = \frac{8}{\omega_n^3 R J_1(\omega_n R)}
+\end{align*}
+所以得到解
+\[
+u = \sum_{n=1}^{+\infty} \frac{8}{\omega_n^3 R J_1(\omega_n R)}\e^{-a^2\omega_n^2 t} J_0(\omega_n r) \tag*{（12分）}
+\]
+
+(2) 当 $u_1 = 1$ 时，作变换 $V = u - u_1$，则 $V$ 的定解问题同情形 (1)，因此这时
+\[
+u = u_1 + V = 1 + \sum_{n=1}^{+\infty} \frac{8}{\omega_n^3 R J_1(\omega_n R)}\e^{-a^2\omega_n^2 t} J_0(\omega_n r) \tag*{（14分）}
+\]
+\end{examans}
+
+\section*{六、（12 分）}
+\begin{examq}
+$(r,\theta,\varphi)$ 为球坐标，考虑如下定解问题：
+\[
+\begin{cases}
+\Delta_3 u = 0,\quad r < 2, \\
+u\big|_{r=2} = f(\theta).
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $f(\theta) = 1 + \cos^2\theta$ 时，求解上述定解问题。
+\item 当 $f(\theta) = \begin{cases} 4, & 0 \le \theta \le \alpha, \\ 0, & \alpha < \theta \le \pi \end{cases}$ 时，求解上述定解问题。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 由于是球内问题，因此
+\[
+u(r,\theta) = \sum_{n=0}^{+\infty} A_n r^n P_n(\cos\theta). \tag*{（4分）}
+\]
+而
+\[
+u\big|_{r=2} = \sum_{n=0}^{+\infty} A_n 2^n P_n(\cos\theta) = 1 + \cos^2\theta \Longrightarrow \sum_{n=0}^{+\infty} A_n 2^n P_n(x) = 1 + x^2.
+\]
+比较得到：$A_0 P_0(x) + 4 A_2 P_2(x) = 1 + x^2 \Longrightarrow A_0 + 4 A_2 \times \dfrac{1}{2}(3x^2 - 1) = 1 + x^2$。比较系数，易得：$A_0 = \dfrac{4}{3},\ A_2 = \dfrac{1}{6}$。这样
+\[
+u(r,\theta) = \frac{4}{3} + \frac{1}{6}r^2 P_2(\cos\theta),\quad \left(\text{或 } u(r,\theta) = \frac{4}{3} + r^2\left(\frac{1}{4}\cos^2\theta - \frac{1}{12}\right)\right). \tag*{（8分）}
+\]
+
+(2) 同样
+\[
+u(r,\theta) = \sum_{n=0}^{+\infty} A_n r^n P_n(\cos\theta).
+\]
+而
+\[
+u\big|_{r=2} = \sum_{n=0}^{+\infty} A_n 2^n P_n(\cos\theta) = f(\theta) = \begin{cases} 4, & 0 \le \theta \le \alpha, \\ 0, & \alpha < \theta \le \pi. \end{cases}
+\]
+因此
+\[
+A_0 = \frac{1}{2}\int_0^\pi f(\theta) P_0(\cos\theta)\sin\theta\dd\theta
+    = \frac{4}{2}\int_0^\alpha P_0(\cos\theta)\sin\theta\dd\theta
+    = 2\int_0^\alpha \sin\theta\dd\theta
+    = 2(1 - \cos\alpha).
+\]
+$n \ge 1$ 时，
+\begin{align*}
+A_n 2^n &= \frac{2n+1}{2}\int_0^\pi f(\theta) P_n(\cos\theta)\sin\theta\dd\theta
+         = \frac{2n+1}{2}\int_0^\alpha 4 P_n(\cos\theta)\sin\theta\dd\theta \\
+        &= 2\int_{\cos\alpha}^1 (2n+1) P_n(x)\dd x
+         = 2\int_{\cos\alpha}^1 \left(P'_{n+1}(x) - P'_{n-1}(x)\right)\dd x \\
+        &= 2\left(P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)\right),
+\end{align*}
+即
+\[
+A_n = \frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}},\quad n \ge 1
+\]
+因此
+\[
+u(r,\theta) = 2(1-\cos\alpha) + \sum_{n=1}^{+\infty} \left[\frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}}\right] r^n P_n(\cos\theta). \tag*{（14分，原文如此）}
+\]
+\end{examans}
+
+\section*{七、（12 分）}
+\begin{examq}
+求解初值问题：
+\[
+\begin{cases}
+u_t = u_{xx} + 20u_x + u,\quad (t > 0,\ -\infty < x < +\infty) \\
+u\big|_{t=0} = \delta(x-2) + 3\e^{-x^2}.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+记 $\delta(x-2) + 3\e^{-x^2} = \varphi(x)$，并令 $\widehat{u}(t,\lambda) = \displaystyle\int_{-\infty}^{+\infty} u(t,x)\e^{-\ii\lambda x}\dd x$，再作 Fourier 变换得：
+\[
+\begin{cases}
+\widehat{u}_t = -\lambda^2 \widehat{u} + 20\ii\lambda \widehat{u} + \widehat{u}, \\
+\widehat{u}\big|_{t=0} = \widehat{\varphi}(\lambda)
+\end{cases}
+\]
+解得：
+\[
+\widehat{u} = \widehat{\varphi}(\lambda)\e^{(-\lambda^2 + 20\ii\lambda + 1)t}. \tag*{（5分）}
+\]
+因此
+\begin{align*}
+u(t,x) &= \frac{1}{2\pi}\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\e^{(-\lambda^2 + 20\ii\lambda + 1)t}\e^{\ii\lambda x}\dd\lambda \\
+       &= \e^t \times \frac{1}{2\pi}\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\e^{-\lambda^2 t}\e^{\ii\lambda(x+20t)}\dd\lambda
+\end{align*}
+记 $h(x) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\e^{-\lambda^2 t}\e^{\ii\lambda x}\dd x$（原文如此），则由上式知：$u(t,x) = \e^t h(x+20t)$，而
+\[
+h(x) = F^{-1}\left[\widehat{\varphi}(\lambda)\e^{-\lambda^2 t}\right]
+     = \varphi(x) * \frac{1}{2\sqrt{\pi t}}\exp\left\{-\frac{x^2}{4t}\right\}
+     = \frac{1}{2\sqrt{\pi t}}\int_{-\infty}^{+\infty} \varphi(\xi)\exp\left\{-\frac{(x-\xi)^2}{4t}\right\}\dd\xi
+\]
+而
+\[
+\delta(x-2) * \frac{1}{2\sqrt{\pi t}}\exp\left(-\frac{x^2}{4t}\right) = \frac{1}{2\sqrt{\pi t}}\exp\left(-\frac{(x-2)^2}{4t}\right)
+\]
+\[
+\e^{-x^2} * \frac{1}{2\sqrt{\pi t}}\exp\left\{-\frac{x^2}{4t}\right\} = \frac{1}{\sqrt{1+4t}}\e^{-\frac{1}{1+4t}x^2}
+\]
+这样
+\[
+u(t,x) = \e^t h(x+20t) = \frac{\e^t}{2\sqrt{\pi t}}\exp\left(-\frac{(x-2+20t)^2}{4t}\right) + \frac{3\e^t}{\sqrt{1+4t}}\e^{-\frac{1}{1+4t}(x+20t)^2} \tag*{（12分）}
+\]
+\end{examans}
+
+\section*{八、（14 分）}
+\begin{examq}
+已知空间区域 $V = \{(x,y,z) \mid x > 0,\ y > 0,\ -\infty < z < +\infty\}$，求 $V$ 内 Poisson 方程第一边值问题的格林函数，并求解边值问题
+\[
+\begin{cases}
+\Delta_3 u = 0,\quad (x,y,z) \in V \\
+u = \begin{cases}
+\varphi(x,z), & \text{当 } y = 0,\ x \ge 0 \\
+g(y,z), & \text{当 } x = 0,\ y > 0
+\end{cases}
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+1) 记 $M_0 = (\xi,\eta,\zeta)$，利用镜像法，在 $M_0 = (\xi,\eta,\zeta)$ 放 $+\epsilon$ 点电荷，在 $M_1 = (-\xi,\eta,\zeta)$ 放 $-\epsilon$ 点电荷，在 $M_2 = (\xi,-\eta,\zeta)$ 放 $-\epsilon$ 点电荷，$M_3 = (-\xi,-\eta,\zeta)$ 放 $+\epsilon$ 点电荷。产生的电场的势函数叠加即为格林函数：
+\[
+G = \frac{1}{4\pi r(M,M_0)} - \frac{1}{4\pi r(M,M_1)} - \frac{1}{4\pi r(M,M_2)} + \frac{1}{4\pi r(M,M_3)}
+\]
+其中
+\begin{gather*}
+r(M,M_0) = \sqrt{(x-\xi)^2 + (y-\eta)^2 + (z-\zeta)^2},\quad r(M,M_1) = \sqrt{(x+\xi)^2 + (y-\eta)^2 + (z-\zeta)^2} \\
+r(M,M_2) = \sqrt{(x-\xi)^2 + (y+\eta)^2 + (z-\zeta)^2},\quad r(M,M_3) = \sqrt{(x+\xi)^2 + (y+\eta)^2 + (z-\zeta)^2} \tag*{（7分）}
+\end{gather*}
+
+2) 对于区域在 $y = 0$ 的边界，其外法方向 $\vec{n}_0 = (0,-1,0)$，则
+\[
+\left.\frac{\partial G}{\partial \vec{n}_0}\right|_{\eta=0} = -\left.\frac{\partial G}{\partial \eta}\right|_{\eta=0}
+\]
+\begin{align*}
+\left.\frac{\partial G}{\partial \eta}\right|_{\eta=0}
+&= \left.\frac{1}{4\pi}\left(\frac{y-\eta}{[(x-\xi)^2+(y-\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}} + \frac{y+\eta}{[(x-\xi)^2+(y+\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}}\right)\right|_{\eta=0} \\
+&\quad + \left.\frac{1}{4\pi}\left(-\frac{y-\eta}{[(x+\xi)^2+(y-\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}} - \frac{y+\eta}{[(x+\xi)^2+(y+\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}}\right)\right|_{\eta=0} \\
+&= \frac{1}{2\pi}\left(\frac{y}{[(x-\xi)^2+y^2+(z-\zeta)^2]^{\frac{3}{2}}} - \frac{y}{[(x+\xi)^2+y^2+(z-\zeta)^2]^{\frac{3}{2}}}\right)
+\end{align*}
+同理
+\[
+\left.\frac{\partial G}{\partial \xi}\right|_{\xi=0} = \frac{1}{2\pi}\left(\frac{x}{[x^2+(y-\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}} - \frac{x}{[x^2+(y+\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}}\right).
+\]
+最后
+\begin{align*}
+& u(x,y,z) = \int_{\substack{\xi=0\\(\eta>0)}} g(\eta,\zeta)\frac{\partial G}{\partial \xi}\dd S_0 + \int_{\substack{\eta=0\\(\xi>0)}} \varphi(\xi,\zeta)\frac{\partial G}{\partial \eta}\dd S_0 \\
+&= \frac{1}{2\pi}\int_{-\infty}^{+\infty}\dd\zeta \int_0^{+\infty}\left(\frac{y}{[(x-\xi)^2+y^2+(z-\zeta)^2]^{\frac{3}{2}}} - \frac{y}{[(x+\xi)^2+y^2+(z-\zeta)^2]^{\frac{3}{2}}}\right)\varphi(\xi,\zeta)\dd\xi \\
+&\quad + \frac{1}{2\pi}\int_{-\infty}^{+\infty}\dd\zeta \int_0^{+\infty}\left(\frac{x}{[x^2+(y-\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}} - \frac{x}{[x^2+(y+\eta)^2+(z-\zeta)^2]^{\frac{3}{2}}}\right)g(\eta,\zeta)\dd\eta \tag*{（14分）}
+\end{align*}
+\end{examans}
+
+\begin{examq}
+\section*{参考公式}
+\begin{enumerate}[label=\arabic*)]
+\item 直角坐标系：$\Delta_3 u = \dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}$，柱坐标系：$\Delta_3 u = \dfrac{1}{r}\dfrac{\partial}{\partial r}\left(r\dfrac{\partial u}{\partial r}\right) + \dfrac{1}{r^2}\dfrac{\partial^2 u}{\partial \theta^2} + \dfrac{\partial^2 u}{\partial z^2}$，
+
+球坐标系：$\Delta_3 u = \dfrac{1}{r^2}\dfrac{\partial}{\partial r}\left(r^2\dfrac{\partial u}{\partial r}\right) + \dfrac{1}{r^2\sin\theta}\dfrac{\partial}{\partial \theta}\left(\sin\theta\dfrac{\partial u}{\partial \theta}\right) + \dfrac{1}{r^2\sin^2\theta}\dfrac{\partial^2 u}{\partial \varphi^2}$。
+
+\item Bessel 函数在三类边界条件下的模平方分别为：
+\[
+N_{\nu 1n}^2 = \frac{a^2}{2} J_{\nu+1}^2(\omega_{1n}a),
+\]
+\[
+N_{\nu 2n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2}\right] J_\nu^2(\omega_{2n}a),\qquad
+N_{\nu 3n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{3n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\right] J_\nu^2(\omega_{3n}a).
+\]
+Bessel 函数有递推公式：
+\begin{align*}
+(x^\nu J_\nu)' &= x^\nu J_{\nu-1}, & (x^{-\nu} J_\nu)' &= -x^{-\nu} J_{\nu+1}, \\
+2 J'_\nu &= J_{\nu-1} - J_{\nu+1}, & 2\nu x^{-1} J_\nu &= J_{\nu-1} + J_{\nu+1}.
+\end{align*}
+
+\item $n$ 阶 Legendre 多项式：$P_n(x) = \dfrac{1}{2^n n!}\dfrac{\dd^n}{\dd x^n}(x^2 - 1)^n,\ n = 0, 1, 2, 3, \dots$；递推公式：
+\begin{enumerate}[label=\arabic*.]
+\item $(n+1)P_{n+1}(x) - (2n+1)x P_n(x) + n P_{n-1}(x) = 0$，
+\item $n P_n(x) - x P'_n(x) + P'_{n-1}(x) = 0$，
+\item $n P_{n-1}(x) - P'_n(x) + x P'_{n-1}(x) = 0$，
+\item $P'_{n+1}(x) - P'_{n-1}(x) = (2n+1)P_n(x)$。
+\end{enumerate}
+
+\item $\dfrac{1}{\pi}\displaystyle\int_0^{+\infty} \e^{-a^2\lambda^2 t}\cos\lambda x\dd\lambda = \dfrac{1}{2a\sqrt{\pi t}}\exp\left(-\dfrac{x^2}{4a^2 t}\right)$
+
+\item 由 $V$ 内 Poisson 方程第一边值问题的格林函数 $G(M; M_0)$，求相应问题解 $u(M)$ 的公式：
+\[
+u(M) = \iiint_V f(M_0) G(M; M_0)\dd M_0 - \iint_S \varphi(M_0)\frac{\partial G}{\partial \vec{n}_0}(M; M_0)\dd S_0.
+\]
+\end{enumerate}
+\end{examq}
+
+\end{document}

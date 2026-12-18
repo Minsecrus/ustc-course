@@ -95,6 +95,136 @@ title: "2019 年春季学期拓扑学（H）期中试卷"
 
 ## 三、双项选择题（15 分，每题 3 分）
 
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>任何度量空间 <span class="tex-math">(X, d)</span> 是<span class="blank"></span>的。</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 第二可数</td>
+<td style="text-align: left;">B. Hausdorff</td>
+<td style="text-align: left;">C. 第一可数</td>
+<td style="text-align: left;">D. 连通</td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>“若 <span class="tex-math">X, Y</span> 都有性质（P），则 <span class="tex-math">X \times Y</span> 也具有性质（P）”这句话若成立，则性质（P）可以是<span class="blank"></span>.</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 第二可数</td>
+<td style="text-align: left;">B. Hausdorff</td>
+<td style="text-align: left;">C. 仿紧</td>
+<td style="text-align: left;">D. 正规（normal）</td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>“若 <span class="tex-math">X</span> 具有性质 <span class="tex-math">P</span>，则任何子集 <span class="tex-math">Y \subseteq X</span> 也具有性质（P）”这句话若成立，则性质（P）可以是<span class="blank"></span>.</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 第二可数</td>
+<td style="text-align: left;">B. 紧</td>
+<td style="text-align: left;">C. 可度量化</td>
+<td style="text-align: left;">D. 道路连通</td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><span>（4）</span></dt>
+<dd>
+<p><span class="tex-math">\mathbb{R}</span> 上的 Sorgenfrey 拓扑是<span class="blank"></span>的。</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 第二可数</td>
+<td style="text-align: left;">B. Hausdorff</td>
+<td style="text-align: left;">C. 第一可数</td>
+<td style="text-align: left;">D. 可度量化</td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><span>（5）</span></dt>
+<dd>
+<p><span class="tex-math">[0, 1]^{\mathbb{R}}</span> 上的乘积拓扑是<span class="blank"></span>的。</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 可度量化</td>
+<td style="text-align: left;">B. 紧</td>
+<td style="text-align: left;">C. 完全不连通（totally disconnected）</td>
+<td style="text-align: left;">D. Hausdorff</td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><span>（6）</span></dt>
+<dd>
+<p>以下哪些集合是 <span class="tex-math">C([0, 1] \to \mathbb{R}, \|\cdot\|_\infty)</span> 的稠密子集？</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. <span class="tex-math">\Bigl\{\sum_{k=0}^{n} a_k x^k : n \in \mathbb{N}, a_k \in \mathbb{R}\Bigr\}</span></td>
+<td style="text-align: left;">B. <span class="tex-math">\Bigl\{\sum_{k=1}^{n} a_k x^k : n \in \mathbb{N}, a_k \in \mathbb{R}\Bigr\}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C. <span class="tex-math">\Bigl\{\sum_{k=0}^{n} a_k e^{kx} : n \in \mathbb{N}, a_k \in \mathbb{R}\Bigr\}</span></td>
+<td style="text-align: left;">D. <span class="tex-math">\Bigl\{\sum_{k=0}^{n} a_k \cos(2k\pi x) : n \in \mathbb{N}, a_k \in \mathbb{R}\Bigr\}</span>.</td>
+</tr>
+</tbody>
+</table>
+</dd>
+</dl>
+</div>
+
+## 四、（15 分）
+
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>什么是闭映射？</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>投影映射 <span class="tex-math">\pi : \mathbb{R} \times \mathbb{R} \to \mathbb{R},\ (x, y) \mapsto y</span> 是不是闭映射？</p>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>投影映射 <span class="tex-math">\pi : [0, 1] \times [0, 1] \to [0, 1],\ (x, y) \mapsto y</span> 是不是闭映射？</p>
+</dd>
+</dl>
+</div>
+
+## 五、（15 分）
+
+<div class="exam-body" v-pre>
+<p>度量空间 <span class="tex-math">(X, d)</span> 被称作“超度量空间”是指下式成立： <span class="tex-math tex-display">d(x, y) \le \max\{d(x, z), d(z, y)\}, \quad \forall x, y, z \in X.</span></p>
+<dl class="exam-list">
+<dt><span>（1）</span></dt>
+<dd>
+<p>证明：任意超度量空间中，每个开球都是闭集；</p>
+</dd>
+<dt><span>（2）</span></dt>
+<dd>
+<p>设 <span class="tex-math">aA \subseteq X</span>（原文如此）至少含有两个点，证明 <span class="tex-math">A</span> 不连通；</p>
+</dd>
+<dt><span>（3）</span></dt>
+<dd>
+<p>证明：超度量空间中 <span class="tex-math">\{x_n\}</span> 是柯西列，当且仅当 <span class="tex-math">d(x_n, x_{n+1}) \to 0</span> as <span class="tex-math">n \to \infty</span>.</p>
+</dd>
+</dl>
+</div>
+
 ## 六、（15 分）
 
 <div class="exam-body" v-pre>

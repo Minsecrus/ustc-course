@@ -1,0 +1,192 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2020 年春季学期力学与热学期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+如图一所示，一个半径为 $R$，质量为 $M$ 的半球放在光滑水平台面上。在半球顶部放有一个质量为 $m$ 的小物块，其受扰动后下滑。设物块在 $\theta=60^\circ$ 时脱离半球，求 $M/m$ 的值。（20 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (-1.7,0) -- (1.7,0);
+\draw (1.3,0) arc (0:180:1.3);
+\draw[-{Stealth[length=2.5mm]}] (0,0) -- (130:1.3) node[midway,above right=-1pt] {$R$};
+\draw[dashed] (0,0) -- (60:1.85);
+\draw[rotate=60] (1.3,-0.14) rectangle (1.58,0.14);
+\draw (0.45,0) arc (0:60:0.45);
+\node at (25:0.68) {$\theta$};
+\node at (0,-0.4) {图一};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+从下面两题中选一题作答（20 分）：
+
+2a.\ 合肥约在北纬 30 度，如果在科大做傅科摆实验，分析傅科摆的运动方程并求出其运动周期。
+
+2b.\ 卡文迪许实验，作出实验原理图、描述实验原理，并解释原始的实验是如何测得地球密度。
+\end{examq}
+
+\item
+\begin{examq}
+如图二所示，设地球半径为 $R$，密度为 $\rho$，在地球纬度为 $\theta$ 的位置开一通道，连接 $A$ 与 $B$ 两点。若在 $A$ 处放一小球，并给其扰动让其向 $B$ 处运动。写出其之后的运动方程和运动周期。引力常数用 $G$ 表示。（10 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (0,0) circle (1.3);
+\coordinate (A) at (140:1.3);
+\coordinate (B) at (40:1.3);
+\draw ($(A)+(0.03,0)$) -- ($(B)+(-0.03,0)$);
+\draw ($(A)+(0.06,0.08)$) -- ($(B)+(-0.06,0.08)$);
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\draw[-{Stealth[length=2.5mm]}] (0,0) -- (163:1.3) node[midway,below] {$R$};
+\draw[dashed] (0,0) -- (B);
+\draw[dashed] (0,0) -- (1.9,0);
+\draw (0.35,0) arc (0:40:0.35);
+\node at (20:0.58) {$\theta$};
+\node at (0,-1.7) {图二};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+如图三所示，足球的质量为 $m$，半径为 $R$，在地面上作无滑动滚动，球心速度为 $\omega_0$（原文如此）。设地面的摩擦系数为 $\mu$，求球与光滑墙壁作完全弹性碰撞后的运动随时间的变化。（20 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (-1.6,0) -- (1.6,0) -- (1.6,2.2);
+\foreach \x in {-1.5,-1.25,...,1.5} \draw (\x,0) -- (\x-0.15,-0.18);
+\draw (0,0.6) circle (0.6);
+\draw[-{Stealth[length=2.2mm]}] (0,0.6) -- ($(0,0.6)+(40:0.6)$);
+\node at (0.05,0.98) {$R$};
+\draw[-{Stealth[length=2.2mm]}] ($(0,0.6)+(85:0.85)$) arc (85:25:0.85);
+\node at ($(0,0.6)+(62:1.18)$) {$\omega_0$};
+\node at (0,-0.45) {图三};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+请分析大质量平台用来隔振的工作原理。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+图四中展示了利用多普勒效应测血流速度的应用。探头发射频率为 $\nu$，波速为 $\bm{u}$ 的超声波，经流动速度为 $\bm{v}$ 的红细胞反射后，由探头附近的接收头重新探测到，$\bm{u}$ 与 $\bm{v}$ 夹角为 $\theta$。求接收端接收到的超声波的频率 $\nu'$。（15 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw (-1.0,0) -- (1.0,0);
+\foreach \y/\s in {-0.15/0, -0.3/0.08, -0.45/0, -0.6/0.08}
+  \draw[dashed] (-0.9+\s,\y) -- (0.9,\y);
+\draw[-{Stealth[length=2mm]}] (0.15,-0.75) -- (0.7,-0.75) node[below,pos=0.4] {$v$};
+\begin{scope}[shift={(0.1,0)},rotate=140]
+\draw[dashed] (0,0) -- (0.6,0);
+\draw (0.6,0) -- (0.72,0);
+\draw (0.72,-0.11) rectangle (1.75,0.11);
+\draw[dashed] (0.95,0) -- (1.5,0);
+\end{scope}
+\draw ($(0.1,0)+(180:0.3)$) arc (180:140:0.3);
+\node at ($(0.1,0)+(160:0.5)$) {$\theta$};
+\node at (0,-1.3) {图四};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

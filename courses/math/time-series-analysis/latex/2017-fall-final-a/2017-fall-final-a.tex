@@ -1,0 +1,471 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷追加宏定义
+\newcommand{\blank}[1][2.8cm]{\allowbreak\underline{\hspace{#1}}}
+\newcommand{\WN}{\mathrm{WN}}
+\newcommand{\Var}{\mathit{Var}}
+\newcommand{\Cov}{\mathit{Cov}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年秋季学期时间序列分析期末试卷（A 卷）}
+
+\section*{一、填空题（每空 2 分，答题请写在试卷上）}
+\begin{enumerate}
+\item
+\begin{examq}
+已知 $\mathrm{AR}(1)$ 模型：$X_t = 0.5 + 0.8 X_{t-1} + \epsilon_t$，$\epsilon_t \sim \WN(0, \sigma^2)$. $EX_t = \blank$，自相关系数 $\rho_1 = \blank$，偏相关系数 $\phi_{11} = \blank$.
+\end{examq}
+\begin{examans}
+$2.5$；\quad $0.8$；\quad $0.8$.
+\end{examans}
+
+\item
+\begin{examq}
+写出季节模型 $\mathrm{ARIMA}(0,0,1)\times(0,0,1)_{12}$ 的表达式 \blank[5.2cm]，并计算 $\rho_1 = \blank$，$\rho_{12} = \blank$，$\rho_{13} = \blank$.
+\end{examq}
+\begin{examans}
+$X_t = (1-\theta_1 B)(1-\theta_{12} B)\varepsilon_t$（原文如此，$B$ 应为 $B^{12}$），$\varepsilon_t \sim \WN(0,\sigma^2)$；
+\[
+\rho_1=\frac{-\theta_1}{1+\theta_1^2},\qquad
+\rho_{12}=\frac{-\theta_{12}}{1+\theta_{12}^2},\qquad
+\rho_{13}=\frac{\theta_1\theta_{12}}{(1+\theta_{12}^2)(1+\theta_1^2)}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $U$ 与 $V$ 独立同分布，且二阶矩存在. 令 $X_t = U + Vt,\ t \in T$，则序列 $\{X_t, t \in T\}$ 的自相关函数 $\rho(s, t) = \blank[3.8cm]$.
+\end{examq}
+\begin{examans}
+$\dfrac{1+ts}{\sqrt{(1+t^2)(1+s^2)}}$.
+\end{examans}
+
+\item
+\begin{examq}
+某一观测值序列 $t$ 期的附近观测值为 $x_{t-2} = 5$，$x_{t-1} = 5.4$，$x_t = 5.8$，$x_{t+1} = 6.2$，$x_{t+2} = 6.3$，使用 $4$ 期中心移动平均法估计 $\hat{x}_t = \blank[4.2cm]$.
+\end{examq}
+\begin{examans}
+$5.7625$.
+\end{examans}
+
+\item
+\begin{examq}
+平稳 $\mathrm{ARMA}(2, q)$ 模型
+\[
+  X_t = \phi_0 + \phi_1 X_{t-1} + \phi_2 X_{t-2} + \epsilon_t + \theta_1 \epsilon_{t-1} + \cdots \theta_q \epsilon_{t-q}
+\]
+平稳域为 \blank[4.6cm]，均值为 \blank[4.4cm].
+\end{examq}
+\begin{examans}
+$\{(\phi_1,\phi_2): |\phi_2| \le 1,\ \phi_2 \pm \phi_1 \le 1\}$；\quad $\dfrac{\phi_0}{1-\phi_1-\phi_2}$.
+\end{examans}
+
+\item
+\begin{examq}
+$X_t \sim \mathrm{ARIMA}(0, 1, 0)$，把 $X_t$ 称为 \blank[3.0cm]，其序列 $X_t$ 的的（原文如此）自相关函数 $\rho(s, t)$ 为 \blank[2.6cm]. 为了检验序列是否是此 ARIMA $(0,1,0)$ 序列，我们会对序列进行 \blank[2.4cm] 检验，该检验的备择假设为 \blank[3.4cm].
+\end{examq}
+\begin{examans}
+随机游动；\quad $\sqrt{\dfrac{\min\{t,s\}}{\max\{t,s\}}}$；\quad 单位根；\quad 是个平稳过程.
+\end{examans}
+
+\item
+\begin{examq}
+设平稳 $\mathrm{AR}(p)$ 模型
+\[
+  X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p} + \epsilon_t
+\]
+的传递形式为 $X_t = \mu + \sum_{k=0}^{\infty} \psi_k \epsilon_{t-k}$，则 $\sum_{k=0}^{\infty} \psi_k = \blank[4.2cm]$.（假设 $\phi_0, \phi_1, \dots, \phi_p$ 已知）
+\end{examq}
+\begin{examans}
+$\dfrac{1}{1-\phi_1-\cdots-\phi_p}$.
+\end{examans}
+
+\item
+\begin{examq}
+对于满足平稳 $\mathrm{AR}(p)$ 模型
+\[
+  X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p}
+\]
+（原文如此，式中无 $\epsilon_t$ 项）的序列 $\{X_t, t = 0, \pm 1, \pm 2, \dots\}$ 来说，已知 $X_t, X_{t-1}, \dots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$ 的预测误差 $e_t(l)$ 的均方误差 $E e_t(l)^2$ 趋于 \blank[4.2cm]，$l \to \infty$.（用 $X_t$ 的协方差函数表示）
+\end{examq}
+\begin{examans}
+$\gamma_X(0)$.
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20 分）}
+\begin{examq}
+考虑如下的时间序列模型 $\mathrm{ARMA}(1, 2)$
+\[
+  X_t = 0.8 X_{t-1} + \epsilon_t + 0.7 \epsilon_{t-1} + 0.6 \epsilon_{t-2}, \qquad \epsilon_t \sim \WN(0, \sigma^2),
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+求出 $k$ 阶自相关系数 $\rho_k,\ k \ge 0$ 满足的递推式.
+\end{examq}
+\begin{examans}
+\[
+Y_t = 0.8Y_{t-1} + \varepsilon_t + 0.7\varepsilon_{t-1} + 0.6\varepsilon_{t-2},
+\]
+两边都乘以 $Y_{t-k}$，再取期望
+\begin{align*}
+\gamma_k &= 0.8\gamma_{k-1}, \quad k \ge 3,\\
+\gamma_2 &= 0.8\gamma_1 + 0.6\sigma^2, \quad k = 2,\\
+\gamma_1 &= 0.8\gamma_0 + 0.7\sigma^2 + 0.6EY_{t-1}\varepsilon_{t-2}, \quad k = 1.
+\end{align*}
+计算 $EY_{t-1}\varepsilon_{t-2} = 1.5\sigma^2$，代入上式有
+\[
+\gamma_1 = 0.8\gamma_0 + 2.2\sigma^2
+\]
+于是得到 $\rho_k$ 的递推式
+\begin{align*}
+\rho_k &= 0.8\rho_{k-1}, \quad k \ge 3,\\
+\rho_2 &= 0.8\rho_1 + 0.6\sigma^2/\gamma_0,\\
+\rho_1 &= 0.8 + 2.2\sigma^2/\gamma_0
+\end{align*}
+注：$\rho_1 = 0.8 + 1.6\sigma^2/\gamma_0$
+\end{examans}
+
+\item
+\begin{examq}
+写出该模型的简便形式，并说明该序列的平稳性和可逆性.
+\end{examq}
+\begin{examans}
+\[
+(1-0.8B)X_t = (1+0.7B+0.6B^2)\varepsilon_t
+\]
+因为 $0.8<1$，所以是平稳的，又因为 $0.6<1,\ -0.6\pm(-0.7)<1$，所以是可逆的.
+\end{examans}
+
+\item
+\begin{examq}
+如果是平稳的，写出该模型的传递形式.
+\end{examq}
+\begin{examans}
+传递形式为
+\[
+(1-0.8B)X_t = (1+0.7B+0.6B^2)\varepsilon_t
+\]
+于是
+\begin{align*}
+X_t &= \frac{1+0.7B+0.6B^2}{1-0.8B}\varepsilon_t
+ = \sum_{j=0}^{\infty} 0.8^j B^j (1+0.7B+0.6B^2)\varepsilon_t\\
+&= \sum_{j=0}^{\infty} 0.8^j \varepsilon_{t-j} + 0.7\sum_{j=0}^{\infty} 0.8^j \varepsilon_{t-j-1} + 0.6\sum_{j=0}^{\infty} 0.8^j \varepsilon_{t-j-2}.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\section*{三、（15 分）}
+\begin{examq}
+考虑 $\mathrm{ARMA}(1, 1)$ 序列
+\[
+  X_t = \theta_0 + \theta_1 X_{t-1} + \epsilon_t + \theta_2 \epsilon_{t-1},\quad \epsilon_t \sim \WN(0, 1),
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+参数 $\theta_0, \theta_1, \theta_2$ 满足什么条件序列是平稳可逆的序列？
+\end{examq}
+\begin{examans}
+$|\theta_1|<1,\ |\theta_2|<1$ 时，序列是平稳可逆的.
+\end{examans}
+
+\item
+\begin{examq}
+求 $\theta_0, \theta_1, \theta_2$ 的矩估计，给出推导过程.
+\end{examq}
+\begin{examans}
+利用 Yule--Walker 方程
+\begin{align*}
+&E(X_t) = \theta_0 + \theta_1 E(X_{t-1}) + 0\\
+\Rightarrow\ & E(X_t) = \frac{\theta_0}{1-\theta_1}
+\end{align*}
+\begin{align*}
+\Var(X_t) &= \Var(\theta_0 + \theta_1 X_{t-1} + Z_t + \theta_2 Z_{t-1})\\
+&= \theta_1^2\Var(X_{t-1}) + \Var(Z_t) + \theta_2^2\Var(Z_{t-1}) + 2\theta_1\theta_2\Cov(X_{t-1}, Z_{t-1})\\
+&= \theta_1^2\Var(X_t) + 1 + \theta_2^2 + 2\theta_1\theta_2\\
+\Rightarrow\ \Var(X_t) &= \frac{1+\theta_2^2+2\theta_1\theta_2}{1-\theta_1^2}
+\end{align*}
+\begin{align*}
+\gamma(1) &= \Cov(X_t, X_{t-1})\\
+&= \Cov(\theta_0 + \theta_1 X_{t-1} + Z_T + \theta_2 Z_{T-1}, X_{t-1})\ \text{（原文如此）}\\
+&= \theta_1\Var(X_t) + \theta_2\Cov(Z_{t-1}, X_{t-1})\\
+&= \theta_1\gamma(0) + \theta_2 * 1
+\end{align*}
+So we get:
+\[
+\rho(1) = \frac{\gamma(1)}{\gamma(0)} = \theta_1 + \theta_2 * \frac{1-\theta_1^2}{1+\theta_2^2+2\theta_1\theta_2}
+\]
+\[
+\begin{cases}
+E(X_t) = \dfrac{\theta_0}{1-\theta_1} = \bar{X}\\[2ex]
+\Var(X_t) = \dfrac{1+\theta_2^2+2\theta_1\theta_2}{1-\theta_1^2} = S^2 = \dfrac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n}\\[2ex]
+\rho(1) = \theta_1 + \theta_2 * \dfrac{1-\theta_1^2}{1+\theta_2^2+2\theta_1\theta_2} = \hat{\rho}(1) = \dfrac{\sum_{i=1}^{n-1}(x_i-\bar{x})(x_{i+1}-\bar{x})}{\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\end{cases}
+\]
+解这个方程，我们就得到 $\theta_0, \theta_1, \theta_2$ 的矩估计.
+\end{examans}
+
+\item
+\begin{examq}
+给定时间序列 $\{X_t, t \le T\}$，给出均方误差（MSE）最小准则的 $k$ 步线性预测 $\hat{X}_{T+k}$.
+\end{examq}
+\begin{examans}
+\begin{align*}
+X_{T+1} &= \theta_0 + \theta_1 X_T + Z_{T+1} + \theta_2 Z_T = \theta_0 + \theta_1 X_T + \theta_2 Z_T + Z_{T+1}\\
+X_{T+2} &= \theta_0 + \theta_1 X_{T+1} + Z_{T+2} + \theta_2 Z_{T+1}\\
+&= \theta_0 + \theta_1(\theta_0 + \theta_1 X_T + Z_{T+1} + \theta_2 Z_T) + Z_{T+1} + \theta_2 Z_T\ \text{（原文如此）}\\
+&= \theta_0(1+\theta_1) + \theta_1(\theta_1 X_T + \theta_2 Z_T) + (\theta_1+\theta_2)Z_{T+1} + Z_{T+2}\\
+X_{T+3} &= \theta_0 + \theta_1 X_{T+2} + Z_{T+3} + \theta_2 Z_{T+2}\\
+&= \theta_0(1+\theta_1+\theta_1^2) + \theta_1^3 X_T + \theta_1^2\theta_2 Z_T + \theta_1(\theta_1+\theta_2)Z_{T+1} + (\theta_1+\theta_2)Z_{T+2} + Z_{T+3}\\
+&= \theta_0(1+\theta_1+\theta_1^2) + \theta_1^2(\theta_1 X_T + \theta_2 Z_T) + (\theta_1+\theta_2)(\theta_1 Z_{T+1} + Z_{T+2}) + Z_{T+3}
+\end{align*}
+类推可得
+\begin{align*}
+X_{T+k} = {}&\theta_0\bigl(1+\theta_1+\theta_1^2+\cdots+\theta_1^{k-1}\bigr) + \theta_1^{k-1}(\theta_1 X_T + \theta_2 Z_T) + Z_{T+k}\\
+&+ (\theta_1+\theta_2)\bigl(\theta_1^{k-2}Z_{T+1} + \theta_1^{k-3}Z_{T+2} + \cdots + Z_{T+k-1}\bigr)
+\end{align*}
+于是
+\[
+X_{T+1,T} = E(X_{T+1}\,|\,I_T) = E(\theta_0 + \theta_1 X_T + \theta_2 Z_T + Z_{T+1}\,|\,I_T) = \theta_0 + \theta_1 X_T + \theta_2 Z_T
+\]
+\begin{align*}
+X_{T+k,T} &= E(X_{T+k}\,|\,I_T)\\
+&= E\Bigl(\theta_0\bigl(1+\theta_1+\theta_1^2+\cdots+\theta_1^{k-1}\bigr) + \theta_1^{k-1}(\theta_1 X_T + \theta_2 Z_T) + Z_{T+k}\\
+&\qquad + (\theta_1+\theta_2)\bigl(\theta_1^{k-2}Z_{T+1} + \theta_1^{k-3}Z_{T+2} + \cdots + Z_{T+k-1}\bigr)\,\big|\,I_T\Bigr)\ \text{\textcolor{red}{[据上下文补]}}\\
+&= \theta_0\bigl(1+\theta_1+\theta_1^2+\cdots+\theta_1^{k-1}\bigr) + \theta_1^{k-1}(\theta_1 X_T + \theta_2 Z_T)\\
+&= \frac{\theta_0\bigl(1-\theta_1^k\bigr)}{1-\theta_1} + \theta_1^{k-1}(\theta_1 X_T + \theta_2 Z_T)
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+计算 (3) 式的预测的误差 $e_{T+k} = X_{T+k} - \hat{X}_{T+k}$ 的均值和方差.
+\end{examq}
+\begin{examans}
+Based on the direct deviation in part (c), we can also easily derive the forecast error as:
+\[
+e_{T+1,T} = X_{T+1} - X_{T+1,T} = Z_{T+1}
+\]
+In general, for $k \ge 2$, we have:
+\begin{align*}
+e_{T+K,T}\ \text{（原文如此）} &= X_{T+k} - X_{T+k,T}\\
+&= Z_{T+k} + (\theta_1+\theta_2)\bigl(\theta_1^{k-2}Z_{T+1} + \theta_1^{k-3}Z_{T+2} + \cdots + Z_{T+k-1}\bigr)\\
+&= Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}
+\end{align*}
+Therefore, the mean of $e_{T+k,T}$ is
+\[
+E\bigl[e_{T+k,T}\bigr] = E[Z_{T+1}] = 0\ \text{（原文如此，此处应为 } k=1\text{ 的情形）}
+\]
+For $k \ge 2$, we have:
+\[
+E\bigl[e_{T+k,T}\bigr] = E\Biggl[Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}\Biggr] = 0
+\]
+The variance of $e_{T+k,T}$ is
+\begin{align*}
+\Var\bigl[e_{T+k,T}\bigr] &= \Var\Biggl[Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}\Biggr]\\
+&= \Var[Z_{T+k}] + (\theta_1+\theta_2)^2\sum_{i=0}^{k-2}\theta_1^{2i}\Var[Z_{T+k-i-1}]\\
+&= 1 + (\theta_1+\theta_2)^2\,\frac{1-\theta_1^{2(k-1)}}{1-\theta_1^2}
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\section*{四、（15 分）}
+\begin{examq}
+下列样本的自相关系数和偏相关系数是基于零均值的平稳序列（样本量为 $500$）计算得到的，样本方差为 $2.997$，
+
+ACF: $0.340$; $0.321$; $0.370$; $0.106$; $0.139$; $0.171$; $0.081$; $0.049$; $0.124$; $0.088$; $0.009$;
+
+PACF: $0.340$; $0.494$; $0.058$; $0.086$; $0.040$; $0.008$; $0.063$; $0.025$; $0.030$; $0.032$; $0.038$
+
+根据所给的信息，给出模型的初步确定，并且根据自己得到的模型给出相应的参数估计，要求写出计算过程.
+\end{examq}
+\begin{examans}
+观察数据认为 PACF 二阶截尾，ACF 拖尾，故考虑 ARMA$(2,0)$ 模型拟合.
+
+均值为零，模型即为 $X_T - \beta_1 X_{T-1} - \beta_2 X_{T-2} = \varepsilon_T$，$\varepsilon_T \sim \WN(0, \sigma^2)$.
+
+由数据 $\hat{\rho}_1 = 0.340$，$\hat{\rho}_2 = 0.321$，故由 Y-W 方程有
+\[
+\hat{\beta}_1 = \frac{1-\hat{\rho}_2}{1-\hat{\rho}_1^{\,2}}\,\hat{\rho}_1 = 0.261;\qquad
+\hat{\beta}_2 = \frac{\hat{\rho}_2-\hat{\rho}_1^{\,2}}{1-\hat{\rho}_1^{\,2}} = 0.232
+\]
+\[
+\hat{\sigma}^2 = \hat{\gamma}_0\bigl(1-\hat{\beta}_1\hat{\rho}_1-\hat{\beta}_2\hat{\rho}_2\bigr) = 2.508
+\]
+\end{examans}
+
+\section*{五、（20 分）}
+\begin{examq}
+考虑如下平稳时间序列模型
+\[
+  X_t = \epsilon_t - 0.4 \epsilon_{t-1} + 0.6 \epsilon_{t-2},\quad \epsilon_t \sim \WN(0, 3)
+\]
+令 $U_t = X_t + X_{t+1}$，
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+仅依赖于 $X_{t-1}$ 和 $X_t$ 对 $U_{t+1}$ 做最佳线性预测，给出表达式，并计算均方误差；
+\end{examq}
+\begin{examans}
+Now
+\[
+\Gamma = \begin{pmatrix} \mathrm{Cov}(X_t,X_t) & \mathrm{Cov}(X_t,X_{t-1})\\ \mathrm{Cov}(X_{t-1},X_t) & \mathrm{Cov}(X_{t-1},X_{t-1}) \end{pmatrix}
+= \begin{pmatrix} \gamma(0) & \gamma(1)\\ \gamma(1) & \gamma(0) \end{pmatrix}
+= \begin{pmatrix} 1.52 & -0.64\\ -0.64 & 1.52 \end{pmatrix}\sigma^2,
+\]
+and
+\begin{align*}
+\bm{\beta} &= \begin{pmatrix} \mathrm{Cov}(X_t,U)\\ \mathrm{Cov}(X_{t-1},U) \end{pmatrix}
+= \begin{pmatrix} \mathrm{Cov}(X_t,X_{t+1}+X_{t+2})\\ \mathrm{Cov}(X_{t-1},X_{t+1}+X_{t+2}) \end{pmatrix}\\
+&= \begin{pmatrix} \gamma(1)+\gamma(2)\\ \gamma(2)+\gamma(3) \end{pmatrix}
+= \begin{pmatrix} -0.04\\ 0.6 \end{pmatrix}\sigma^2.
+\end{align*}
+\[
+\bm{a} = \Gamma^{-1}\bm{\beta} = \frac{1}{1.52^2-0.64^2}\begin{pmatrix} 1.52 & 0.64\\ 0.64 & 1.52 \end{pmatrix}\begin{pmatrix} -0.04\\ 0.6 \end{pmatrix} = \begin{pmatrix} 0.1700\\ 0.4663 \end{pmatrix}
+\]
+于是此时的最佳预测为
+\[
+0.1700X_t + 0.4663X_{t-1}
+\]
+误差为
+\begin{align*}
+\mathrm{Var}(U) - \bm{\beta}^T\Gamma^{-1}\bm{\beta}
+&= \mathrm{Var}(X_{t+1}+X_{t+2}) - (-0.04\ \ 0.6)\begin{pmatrix} 0.1700\\ 0.4663 \end{pmatrix}\sigma^2\\
+&= \mathrm{Var}(X_{t+1}) + \mathrm{Var}(X_{t+2}) + 2\,\mathrm{Cov}(X_{t+1},X_{t+2}) - 0.2730\sigma^2\\
+&= 2\gamma(0) + 2\gamma(1) - 0.2730\sigma^2 = 1.76\sigma^2 - 0.2730\sigma^2 = 1.4870\sigma^2 = 4.461.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+$X_t$ 是可逆的 MA 序列吗？写出逆转形式.
+\end{examq}
+\begin{examans}
+$-0.6+0.4<1$，$-0.6-0.4<1$，所以可逆.
+
+逆转形式把两个虚根解出来，$\lambda_1, \lambda_1$（原文如此）$= \dfrac{0.4\pm\sqrt{-0.08}}{2}$
+\begin{align*}
+X_t &= (1-\lambda_1 B)(1-\lambda_2 B)\varepsilon_t\\
+\varepsilon_t &= \frac{1}{(1-\lambda_1 B)(1-\lambda_2 B)}X_t\\
+&= \Bigl(\frac{\lambda_2/(\lambda_2-\lambda_1)}{1-\lambda_1 B} - \frac{\lambda_1/(\lambda_2-\lambda_1)}{1-\lambda_2 B}\Bigr)X_t\\
+&= \frac{\lambda_2}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_1^k X_{t-j} - \frac{\lambda_1}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_2^k X_{t-j}\ \text{（原文如此）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+基于 $t$ 之前历史信息 $\{X_s, s \le t\}$ 预测 $U_{t+1}$，则最佳的线性预测是多少（求出表达式）？均方误差是多少？与 (1) 相比谁更优？
+\end{examq}
+\begin{examans}
+基于所有历史信息
+\begin{align*}
+X_{t+2} + X_{t+1} &= Z_{t+2} - 0.4Z_{t+1} + 0.6Z_t + Z_{t+1} - 0.4Z_t + 0.6Z_{t-1}\\
+&= (Z_{t+2} + 0.6Z_{t+1}) + 0.2Z_t + 0.6Z_{t-1}.
+\end{align*}
+于是
+\[
+\mathcal{P}_t(X_{t+2} + X_{t+1}) = 0.2Z_t + 0.6Z_{t-1},
+\]
+预测方差为
+\[
+\sigma^2 + 0.6^2\sigma^2 = 1.36\sigma^2 = 4.08
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

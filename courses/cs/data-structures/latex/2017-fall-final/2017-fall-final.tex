@@ -1,0 +1,640 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\usepackage{listings}
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4
+}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2017 年秋季学期数据结构及其算法期末试卷（A 卷）}
+
+\section*{一、选择题（共 20 分，1--6 每题 1 分，其余每题 2 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+从逻辑上可以把数据结构分为（\qquad）两大类。
+
+A. 动态结构、静态结构 \qquad B. 顺序结构、链式结构 \\
+C. 线性结构、非线性结构 \qquad D. 基本结构、构造型结构
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+若某线性表最常用的操作是存取任一指定序号的元素和在最后进行插入和删除运算，则利用（\qquad）存储方式最节省时间。
+
+A. 顺序表 \qquad B. 双链表 \qquad C. 带头结点的双循环链表 \qquad D. 单循环链表
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+若允许表达式内多种括号混合嵌套，则为检查表达式中括号是否正确配对的算法，通常选用的辅助结构是（\qquad）。
+
+A. 栈 \qquad\qquad B. 线性表 \qquad\qquad C. 队列 \qquad\qquad D. 二叉排序树
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+对于顺序存储的线性表，访问结点和增加/删除结点的时间复杂度为（\qquad）。
+
+A. $O(n)$，$O(n)$ \qquad B. $O(n)$，$O(1)$ \qquad C. $O(1)$，$O(n)$ \qquad D. $O(1)$，$O(1)$
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+栈和队列的共同特点是（\qquad）。
+
+A. 只允许在端点处插入和删除元素 \qquad B. 都是先进后出 \\
+C. 都是先进先出 \qquad\qquad\qquad\qquad\quad\ D. 没有共同点
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+10.（原文如此）设有 6 个结点的无向连通图，该图至少应有（\qquad）条边。
+
+A. 5 \qquad\qquad B. 6 \qquad\qquad C. 7 \qquad\qquad D. 8
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+在关键字序列 $(12, 23, 34, 45, 56, 67, 78, 89, 91)$ 中二分查找关键字为 45 结点时，所需进行的比较次数分别为（\qquad）。
+
+A. 3 \qquad\qquad B. 4 \qquad\qquad C. 5 \qquad\qquad D. 6
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下列序列中，（\qquad）是执行第一趟快速排序后得到的序列。
+
+A. \texttt{[da,ax,eb,de,bb]ff[ha,gc]} \qquad B. \texttt{[cd,eb,ax,da]ff[ha,gc,bb]} \\
+C. \texttt{[gc,ax,eb,cd,bb]ff[da,ha]} \qquad D. \texttt{[ax,bb,cd,da]ff[eb,gc,ha]}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+一个有 500 个顶点、500 条边的有向图的邻接矩阵有（\qquad）个非零元素？
+
+A. 500 \qquad\qquad B. 400 \qquad\qquad C. 300 \qquad\qquad D. 200
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+算术表达式 \texttt{a+b*(c+d/e)} 转为后缀表达式后为（\qquad）。
+
+A. \texttt{ab+cde/*} \qquad B. \texttt{abcde/+*+} \qquad C. \texttt{abcde/*++} \qquad D. \texttt{abcde*/++}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+在一棵三叉树中度为 3 的结点数为 2 个，度为 2 的结点数为 1 个，度为 1 的结点数为 2 个，则度为 0 的结点数为（\qquad）个。
+
+A. 4 \qquad\qquad B. 5 \qquad\qquad C. 6 \qquad\qquad D. 7
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下面的序列中能构成最小堆（小根堆）的是（\qquad）。
+
+A. $10, 60, 20, 50, 30, 26, 35, 40$ \qquad B. $70, 40, 36, 30, 20, 16, 28, 10$ \\
+C. $20, 60, 50, 40, 30, 10, 8, 72$ \qquad\ \ D. $10, 30, 20, 50, 40, 26, 35, 60$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+下列各种排序算法中平均时间复杂度为 $O(n^2)$ 是（\qquad）。
+
+A. 快速排序 \qquad B. 堆排序 \qquad C. 归并排序 \qquad D. 冒泡排序
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+设有向无环图 $G$ 中的有向边集合 $E = \{\langle 1,2\rangle, \langle 2,3\rangle, \langle 3,4\rangle, \langle 1,4\rangle\}$，则下列属于该有向无环图 $G$ 的一种拓扑排序序列是（\qquad）。
+
+A. $1,2,3,4$ \qquad B. $2,3,4,1$ \qquad C. $1,4,2,3$ \qquad D. $1,2,4,3$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（共 20 分，1--4 每题 1 分，其余每空 2 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+$L$ 是一个带有头结点的单链表的头指针，则该链表为空的判断条件是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+\texttt{L==NULL}
+\end{examans}
+
+\item
+\begin{examq}
+在希尔、快速、归并、堆、基数排序中，平均时间复杂度为 $O(n \log n)$ 并且稳定的排序方法是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+归并
+\end{examans}
+
+\item
+\begin{examq}
+设字符串 \texttt{S="Tree \& Graph"}，则字符串 \texttt{S} 的存储长度为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$13$
+\end{examans}
+
+\item
+\begin{examq}
+求无向图的最小生成树的两种算法中，\underline{\hspace{2cm}} 更适合稀疏图。
+\end{examq}
+\begin{examans}
+\texttt{Kruskal}
+\end{examans}
+
+\item
+\begin{examq}
+程序段 \texttt{j=2; while (j+2 < n) ++j;} 的时间复杂度是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$O(n)$
+\end{examans}
+
+\item
+\begin{examq}
+设有一个按行优先次序存储的三维数组 \texttt{A[3][4][5]}，已知其首元素 \texttt{A[0][0][0]} 的地址为 1000，元素 \texttt{A[1][2][1]} 的地址为 1186，每个数组元素占 \underline{\hspace{2cm}} 字节数；存储地址为 1342 的数组元素的下标是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$6$；\texttt{A[2][3][2]}
+\end{examans}
+
+\item
+\begin{examq}
+写出 \texttt{ReplaceAll("ababababa","aba","XY")} 的结果串 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+\texttt{XYbXYba}
+\end{examans}
+
+\item
+\begin{examq}
+若对有向图执行拓扑排序算法，不能成功，则该图存在 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+环
+\end{examans}
+
+\item
+\begin{examq}
+二叉树中两个结点 $m$ 和 $n$ 互为兄弟，后序遍历该二叉树时 $m$ 在 $n$ 之后，则先序遍历时 $m$ 在 $n$ \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+之后
+\end{examans}
+
+\item
+\begin{examq}
+对一个长度为 9 的有序表进行二分查找，查找成功时的最多比较次数是 \underline{\hspace{2cm}} 次。
+\end{examq}
+\begin{examans}
+$4$
+\end{examans}
+
+\item
+\begin{examq}
+一个循环队列存放在长度为 $n$ 的数组中，不加队空或队满的标记，且只记录队头指针 \texttt{front} 和队列长度 \texttt{length}，则循环队列的长度最大为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$n$
+\end{examans}
+\end{enumerate}
+
+\section*{三、应用题（共 40 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+由 2017 个结点构成的完全二叉树 $T$，从根结点开始，自上而下，从左向右连续编号 $0, 1\cdots$，其左、右子树分别为 $TL, TR$。结点 $S$ 编号为 2016。回答下面问题：（$3\times 3 = 9$ 分）
+\begin{enumerate}[label=(\arabic*)]
+\item $S$ 在 $TL$ 还是 $TR$ 上？
+\item $S$ 在其所在的子树上，位于其左侧的叶子结点有多少个？
+\item 若 $S$ 在 $Tx$ 子树上，且 $Tx$ 的层次数为 4，画出 $Tx$ 子树。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{TR}
+\item $480$
+\item 略
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+已知关键字序列 $(11, 41, 31, 22, 46, 30, 13, 01, 70)$，哈希函数 $H(\text{key}) = \text{key} \bmod 11$，表长 $m = 11$，试用线性探测法解决冲突，构建哈希表。（$3\times 3 = 9$ 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 画出构建的哈希表 HT 示意图。
+\item 若在 HT 中删除关键字 22，求此时哈希表 HT 的关键字查找成功的平均查找长度（假设所有关键字等概率）。
+\item 求删除关键字 22 后哈希表查找不成功的平均查找长度。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.7cm]
+  \node[anchor=east,font=\bfseries\small] at (-0.2, 0.5) {HT};
+  \foreach \i in {0,...,10} {
+    \draw (\i, 0) rectangle (\i+1, 1);
+    \node[above,font=\small] at (\i+0.5, 1.05) {\i};
+  }
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 哈希表 HT 示意图如下：
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.7cm]
+  \node[anchor=east,font=\bfseries\small] at (-0.2, 0.5) {HT};
+  \foreach \i/\v in {0/11,1/22,2/46,3/13,4/1,5/70,6/,7/,8/41,9/31,10/30} {
+    \draw (\i, 0) rectangle (\i+1, 1);
+    \node[above,font=\small] at (\i+0.5, 1.05) {\i};
+    \node[font=\small] at (\i+0.5, 0.5) {\v};
+  }
+\end{tikzpicture}
+\end{center}
+\item $\dfrac{1+1+1+1+3+2+4+2}{8} = \dfrac{15}{8}$
+\item $\dfrac{2+1+5+4+3+2+1+1+5+4+3}{11} = \dfrac{31}{11}$
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+对序列 $(34, 85, 43, 72, 95, 40, 49, 58, 65, 20)$ 进行下列排序算法的：（$3\times 3 = 9$ 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 堆排序，排出一个最大值后重新调整为堆的状态；
+\item 2 路归并排序，两趟以后的结果；
+\item 增量为 3 的希尔排序一趟以后的结果。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{85,72,49,65,20,40,43,34,58,95}
+\item \texttt{34,85,43,72,95,40,49,20,58,65}
+\item \texttt{20,58,40,34,85,43,49,95,65,72}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+一特殊矩阵 \texttt{A[n][n]} 如下，将其进行压缩存储到 \texttt{B[0..2n-2]} 中，若 \texttt{A[i][j]} 存储在 \texttt{B[k]} 中，试写出 $k$ 与 $(i, j)$ 的函数关系。（7 分）
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Left and right rounded brackets
+  \draw[line width=0.8pt] (0.35, 3.6) .. controls (-0.05, 3.55) and (-0.1, 3.35) .. (-0.1, 3.0)
+    -- (-0.1, 0.6) .. controls (-0.1, 0.25) and (-0.05, 0.05) .. (0.35, 0.0);
+  \draw[line width=0.8pt] (5.45, 3.6) .. controls (5.85, 3.55) and (5.9, 3.35) .. (5.9, 3.0)
+    -- (5.9, 0.6) .. controls (5.9, 0.25) and (5.85, 0.05) .. (5.45, 0.0);
+
+  % Zero regions
+  \node[font=\Huge] at (1.1, 2.75) {$0$};
+  \node[font=\Huge] at (4.4, 1.35) {$0$};
+
+  % Matrix elements
+  \node (a0) at (5.05, 3.25) {$a_{0,n-1}$};
+  \node (a12) at (3.75, 2.55) {$a_{1,n-2}$};
+  \node (a11) at (5.05, 2.55) {$a_{1,n-1}$};
+  \node (an0) at (0.65, 0.25) {$a_{n-1,0}$};
+  \node (an1) at (1.85, 0.25) {$a_{n-1,1}$};
+
+  % Parallel dashed anti-diagonals
+  \draw[dashed, line width=0.8pt] (an0.north east) -- (a12.south west);
+  \draw[dashed, line width=0.8pt] (an1.north east) -- (a11.south west);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\texttt{k=i==0?0:i*3+j-n}
+\end{examans}
+
+\item
+\begin{examq}
+（6 分）已知某图的存储如下，从顶点 $V_0$ 出发，使用 Dijkstra 算法求解从 $V_0$ 到其他顶点的最短路径。当求出 $V_0$ 到 $V_2$ 的最短路径后，请写出此时 \texttt{S}，\texttt{D} 和 \texttt{P} 数组相应的状态。
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  % G.vexs
+  \node[anchor=east,font=\bfseries\small] at (-0.1, 5.1) {G.vexs};
+  \foreach \j in {0,...,5} {
+    \node at (\j*0.85+0.425, 5.55) {\j};
+    \draw[fill=gray!12] (\j*0.85, 4.75) rectangle (\j*0.85+0.85, 5.35);
+    \node at (\j*0.85+0.425, 5.05) {V\j};
+  }
+  % G.arcs
+  \node[anchor=east,font=\bfseries\small] at (-0.1, 3.95) {G.arcs};
+  \foreach \j in {0,...,5} {
+    \node at (\j*0.85+0.425, 3.95) {\j};
+  }
+  \foreach \i in {0,...,5} {
+    \node[anchor=east] at (-0.1, 3.3 - \i*0.6) {\i};
+  }
+  \def\arcsdata{%
+    0/0/$\infty$, 0/1/28, 0/2/30, 0/3/10, 0/4/$\infty$, 0/5/$\infty$,
+    1/0/$\infty$, 1/1/$\infty$, 1/2/10, 1/3/$\infty$, 1/4/$\infty$, 1/5/$\infty$,
+    2/0/$\infty$, 2/1/$\infty$, 2/2/$\infty$, 2/3/$\infty$, 2/4/$\infty$, 2/5/$\infty$,
+    3/0/$\infty$, 3/1/15, 3/2/$\infty$, 3/3/$\infty$, 3/4/7, 3/5/$\infty$,
+    4/0/$\infty$, 4/1/3, 4/2/2, 4/3/$\infty$, 4/4/$\infty$, 4/5/8,
+    5/0/$\infty$, 5/1/$\infty$, 5/2/$\infty$, 5/3/6, 5/4/$\infty$, 5/5/$\infty$%
+  }
+  \foreach \r/\c/\val in \arcsdata {
+    \draw[fill=gray!12] (\c*0.85, 3.0 - \r*0.6) rectangle (\c*0.85+0.85, 3.6 - \r*0.6);
+    \node at (\c*0.85+0.425, 3.3 - \r*0.6) {\val};
+  }
+
+  % Empty S array
+  \node[font=\bfseries\small] at (6.55, 3.95) {S};
+  \foreach \i in {0,...,5} {
+    \draw (6.15, 3.0 - \i*0.6) rectangle (6.95, 3.6 - \i*0.6);
+  }
+
+  % Empty D array
+  \node[font=\bfseries\small] at (8.05, 3.95) {D};
+  \foreach \i in {0,...,5} {
+    \draw (7.65, 3.0 - \i*0.6) rectangle (8.45, 3.6 - \i*0.6);
+  }
+
+  % Empty P 6x6 array
+  \node[font=\bfseries\small] at (9.55, 3.95) {P};
+  \foreach \r in {0,...,5} {
+    \foreach \c in {0,...,5} {
+      \draw (9.15 + \c*0.78, 3.0 - \r*0.6) rectangle (9.15 + \c*0.78 + 0.78, 3.6 - \r*0.6);
+    }
+  }
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  % Row labels
+  \foreach \i in {0,...,5} {
+    \node[anchor=east] at (-0.15, 3.3 - \i*0.6) {V\i};
+  }
+  % S array
+  \node[font=\bfseries\small] at (0.4, 3.95) {S};
+  \foreach \i/\v in {0/1, 1/0, 2/1, 3/1, 4/1, 5/0} {
+    \draw (0.0, 3.0 - \i*0.6) rectangle (0.8, 3.6 - \i*0.6);
+    \node at (0.4, 3.3 - \i*0.6) {\v};
+  }
+  % D array
+  \node[font=\bfseries\small] at (1.9, 3.95) {D};
+  \foreach \i/\v in {0/0, 1/20, 2/19, 3/10, 4/17, 5/25} {
+    \draw (1.5, 3.0 - \i*0.6) rectangle (2.3, 3.6 - \i*0.6);
+    \node at (1.9, 3.3 - \i*0.6) {\v};
+  }
+  % P 6x6 array
+  \node[font=\bfseries\small] at (3.4, 3.95) {P};
+  \foreach \r in {0,...,5} {
+    \foreach \c in {0,...,5} {
+      \draw (3.0 + \c*0.78, 3.0 - \r*0.6) rectangle (3.0 + \c*0.78 + 0.78, 3.6 - \r*0.6);
+    }
+  }
+  \def\pdata{%
+    0/0/0,
+    1/0/0, 1/1/3, 1/2/4, 1/3/1,
+    2/0/0, 2/1/3, 2/2/4, 2/3/2,
+    3/0/0, 3/1/3,
+    4/0/0, 4/1/3, 4/2/4,
+    5/0/0, 5/1/3, 5/2/4, 5/3/5%
+  }
+  \foreach \r/\c/\val in \pdata {
+    \node at (3.0 + \c*0.78 + 0.39, 3.3 - \r*0.6) {\val};
+  }
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{四、算法设计（共 20 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+现有一个带有头结点的单链表，该链表的头结点指针为 \texttt{pHead}（每个结点两个分量：\texttt{val} 值和 \texttt{next} 指针），编写一个函数完成以下任务：（3 分和 5 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 利用数组 \texttt{A}，$n$ 个整数，建立数组的链表。
+\item 完成该链表内容的颠倒。（如：\texttt{4, 3, 5 => 5, 3, 4}）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{lstlisting}
+template<class T>void createList(Listnode*& pHead,T* A,int n){
+    if(!pHead)pHead=new Listnode;
+    pHead->next=NULL;
+    if(n<=0)return;
+    Listnode* cur=pHead;
+    for(int i=0;i<n;i++){
+        Listnode* tmp=new Listnode;
+        tmp->next=cur->next;
+        tmp->val=A[i];
+        cur->next=tmp;
+        cur=tmp;
+    }
+}
+\end{lstlisting}
+\item
+\begin{lstlisting}
+void reverseList(Listnode* pHead){
+    if(!pHead||!pHead->next||!pHead->next->next)return;
+    Listnode *cur=pHead->next,*i=cur->next,*j;
+    cur->next=NULL;
+    while(i){
+        j=i->next;
+        i->next=cur;
+        cur=i;
+        i=j;
+    }
+    pHead->next=cur;
+}
+\end{lstlisting}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+现有一个二叉树根结点指针 \texttt{pBTree}，编程完成以下任务：（5 分和 7 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 判断该二叉树是否为一个二叉检索树
+\item 计算该二叉检索树关键字等概率情况下的 ASL。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{lstlisting}
+bool Check(Treenode* pBTree){
+    if(!pBTree)return 1;
+    if(pBTree->lChild&&pBTree->lChild->val>pBTree->val)return 0;
+    if(pBTree->rChild&&pBTree->rChild->val<pBTree->val)return 0;
+    return Check(pBTree->lChild)&&Check(pBTree->rChild);
+}
+\end{lstlisting}
+\item
+\begin{lstlisting}
+void dfs(const Treenode* pBTree,int& sum,int& nodeNum,int dep=1){
+    if(!pBTree)return;
+    nodeNum++;
+    sum+=dep++;
+    dfs(pBTree->lChild,sum,nodeNum,dep);
+    dfs(pBTree->rChild,sum,nodeNum,dep);
+}
+double ASL(const Treenode* pBTree){
+    if(!pBTree)return 0;
+    int sum=0,nodeNum=0;
+    dfs(pBTree,sum,nodeNum);
+    return sum/nodeNum;
+}
+\end{lstlisting}
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

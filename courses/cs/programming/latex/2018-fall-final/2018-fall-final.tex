@@ -1,0 +1,600 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\usepackage{listings}
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4,
+  upquote=true,
+  showstringspaces=false
+}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2018 年秋季学期计算机程序设计期末试卷（A 卷）}
+
+\section*{一、选择（共 20 分，每空 1 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+C 语言运算操作数必须是整型的运算符是（\qquad）
+
+A) \texttt{\&\&}\qquad B) \texttt{>}\qquad C) \texttt{\%}\qquad D) \texttt{+}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+定义 \texttt{int a=20}，则表达式 \texttt{a++*1/3} 的值是（\qquad）
+
+A) 0\qquad B) 6\qquad C) 7\qquad D) 8
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下列用户自定义标识符正确的（\qquad）
+
+A) \texttt{\_xyz}\qquad B) \texttt{u\#stc}\qquad C) \texttt{2no}\qquad D) \texttt{k*bu}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+下面叙述正确的是（\qquad）。
+
+A) 一个函数由函数的声明部分和执行部分组成。
+
+B) 字符串常量表达式的值是地址。
+
+C) 在 C 语言的编译过程中可以发现注释中的拼写错误。
+
+D) 编辑程序的功能是调试程序。
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+有两个 \texttt{float} 型变量 \texttt{x} 和 \texttt{y}，则表达式 \verb|"x=3/2,y=x+5.0/2"| 值是（\qquad）
+
+A) 3.0\qquad B) 4.0\qquad C) 3.5\qquad D) 2.5
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+字符串常量 \verb|“a\\student\125ustc\n ”| 含有的字符个数是（\qquad）
+
+A) 15\qquad B) 16\qquad C) 17\qquad D) 18
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下面定义二维数组不正确的选项是（\qquad）
+
+A) \verb|int b[2][ ]={{4,6},[5,7]};|
+
+B) \verb|int b[ ][2]={5,6,2,3};|
+
+C) \verb|int b[2][2]={{4},{6}};|
+
+D) \verb|int b[2][2]={{4},5,6};|
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+定义 \texttt{char a=127, b;} 计算 \texttt{b=a++;} 后，\texttt{a}、\texttt{b} 的值分别为（\qquad）
+
+A) \texttt{a=127; b=127;}\qquad B) \texttt{a=128; b=128;}
+
+C) \texttt{a=-127; b=128;}\qquad D) \verb|int b[2][2]={{4},5,6};|（原文如此）
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+变量的有效范围与其定义位置有关，（\qquad），其作用域在整个源程序文件中都有效。
+
+A) 在第一个函数中定义的变量
+
+B) 在定义第一个函数之前所定义的变量
+
+C) 在主函数中定义的变量
+
+D) 在函数中定义的静态变量
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+当 \texttt{c} 的值不为 0 时，下列选项中能将 \texttt{c} 的值赋给变量 \texttt{a}、\texttt{b} 的是（\qquad）
+
+A) \verb|c=b=a;|\qquad B) \verb#(a=c)||(b=c);#
+
+C) \verb|(a=c)&&(b=c);|\qquad D) \verb|a=c=b;|
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下定义中，\texttt{p} 不是指针变量的是（\qquad）。
+
+A) \verb|int *p;|\qquad B) \verb|int (*p)[2];|\qquad C) \verb|int **p;|\qquad D) \verb|int *p[2]|
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+已知 \verb|char b[5], *p=b;| 则正确的赋值语句是（\qquad）。
+
+A) \verb|b=“abcd”;|\qquad B) \verb|*b=“abcd”;|
+
+C) \verb|p=“abcd”;|\qquad D) \verb|*p=“abcd”;|
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下程序（\qquad）。
+\begin{lstlisting}
+int x =-1;
+do{
+    x = x*x;
+}while(!x);
+\end{lstlisting}
+
+A) 是死循环\qquad B) 循环执行 2 次
+
+C) 循环执行 1 次\qquad D) 循环执行 0 次
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下不同进制数中值最大的是（\qquad）。
+
+A) $(1101111)_{2}$\qquad B) $(65)_{8}$\qquad C) $(54)_{10}$\qquad D) $(43)_{16}$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+C 语言程序从（\qquad）开始执行。
+
+A) 程序中第一条可执行语句\qquad B) 程序中第一个函数
+
+C) 程序中的 \texttt{main} 函数\qquad D) 包含文件中的第一个函数
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+若在定义函数时未说明函数的类型，则缺省的函数类型是（\qquad）
+
+A) \texttt{char}\qquad B) \texttt{int}\qquad C) \texttt{void}\qquad D) \texttt{double}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+以下运算符是按优先级从高到低排列的是（\qquad）。
+
+A) \verb|+ && <=|\qquad B) \verb|<= + &&|\qquad C) \verb|+<= &&|\qquad D) \verb|<= && +|
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+若有定义 \verb|int a[3][4];| 则对 \texttt{a} 数组元素不正确的引用是（\qquad）。
+
+A) \verb|a[0][2*1]|\qquad B) \verb|a[1][3]|\qquad C) \verb|a[0][4]|\qquad D) \verb|a[4-2][0]|
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列关于 \texttt{return} 语句的表述中（\qquad）是正确的。
+
+A) 在函数体内 \texttt{return} 语句至少要出现 1 次
+
+B) 在函数体内 \texttt{return} 语句只能出现 1 次
+
+C) 函数返回值的数据类型取决于 \texttt{return} 语句所带的表达式的数据类型
+
+D) 在函数体内 \texttt{return} 语句可以出现 0 次或多次。
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+定义 \verb|FILE *fp;| 下列语句中打开文件后不能修改其中内容的是（\qquad）。
+
+A) \verb|fp=fopen(“myfile”, “w”);|
+
+B) \verb|fp=fopen(“myfile”, “rb”);|
+
+C) \verb|fp=fopen(“myfile”, “ab”);|
+
+D) \verb|fp=fopen(“myfile”, “r+”);|
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空（共 20 分，每空 1 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+定义 \verb|char a='B';| 语句 \verb|printf{" c", a-'A'+'a');|（原文如此）的执行结果是\underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+设有定义：\verb|int a[2][3]={1,2,3,4,5,6},(*p)[3]=a;| 则 \verb|*(*a+1)| 的值为\underline{\hspace{2cm}}，\verb|*(*(a+1))| 的值为\underline{\hspace{2cm}}，\verb|*p[1]| 的值为\underline{\hspace{2cm}}，\verb|(*p)[1]| 值为\underline{\hspace{2cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+以下程序在降序数组中进行二分查找，请补充完成该程序。
+\begin{lstlisting}
+#include<stdio.h>
+int binarysearch(______________________________){
+    int low=________________, mid, high=______________;
+    while(low>=high){
+        mid=(low+high)/2;
+        if(key<r[mid]) high=mid+1;
+        else if(key==r[mid]) return(mid);
+            else______________;
+    }
+    ______________;
+}
+main(){
+    int a[11]={92,88,80,75,64,56,37,21,19,13,5};
+    int i, k;
+    scanf("%d", &k);
+    i=binarysearch(a,11,k);
+    if(i!=-1) printf("a[%d]=%d\n", i, a[i])
+    else printf("not found! \n");
+}
+\end{lstlisting}
+（\verb|if(i!=-1) printf(...)| 一行末尾缺分号，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+以下程序中，主函数接受一个字符串到数组 \texttt{s}，调用函数 \texttt{reverse} 将数组中的字符串逆序存放，再输出。请补充完成该程序。
+\begin{lstlisting}
+#include <stdio.h>
+void reverse(________________str) {
+    Int len, j;
+    char c;
+    for (len=0; ________________; len++);
+    for (j=0; j<________________; j++) {
+        c = str[j];
+        str[j] = str{len-1-j] = c;
+    }
+}
+int main() {
+    char s[256];
+    scanf(________________, s);
+    reverse(________________);
+    puts(s);
+    return O;
+}
+\end{lstlisting}
+（\verb|Int|、\verb|str{len-1-j] = c;|、\verb|return O;| 均按原卷照录，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+以下程序中，主函数循环输入数值 \texttt{n}（直至 $\texttt{n}\le 0$ 结束），调用函数 \texttt{printstar} 打印 \texttt{n} 次 \texttt{*}，在函数里计数并显示这是第几次打印。请补充完成该程序。
+\begin{lstlisting}
+#include <stdio.h>
+void________________________________
+int main() {
+    Int n=1;
+    do {
+        printfstar(n);
+        scanf("%d", ______________);
+    }________________________
+}
+void printfstar(int a) {
+    ________________________
+    int i;
+    printf("这是第%2d 次打印：", n++);
+    for (i=0; ______________i++) printf("*");
+    printf("\n");
+}
+\end{lstlisting}
+（题干中函数名为 \texttt{printstar}，程序中为 \texttt{printfstar}；\verb|Int| 均按原卷照录，原文如此。）
+\end{examq}
+\end{enumerate}
+
+\section*{三\textcolor{red}{[据上下文补]}、阅读程序，写出程序运行结果（共 25 分，每题 5 分）}
+\begin{enumerate}[label=第 \arabic* 题]
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+#define N  3
+#define M  N+2
+#define PLUS(a,b)  a+(b)
+Int main(){
+    Int x=3, y=3;
+    printf("%d, %d\n", M, N);
+    printf("%d\n", M*N);
+    printf("%d\n", M+N);
+    printf("%d\n", PLUS(M, N));
+    y *=PLUS(x, y+1);
+    printf("%d\n", y~~
+}
+\end{lstlisting}
+（\verb|Int| 及末行 \verb|printf("%d\n", y~~| 均按原卷照录，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+int main() {
+    int i, j, n;
+    for(i=0; i<=2; i++) {
+        for(j=0; j<=2; j++) {
+            n=i+j;
+            If(n<=1) break;
+            printf("i+j=%d\n", n);
+            if (n! =3) continue;
+            printf("%d: %d, %d\n, n, 1, j);
+        }
+    }
+}
+\end{lstlisting}
+（\verb|If|、\verb|n! =3| 及最后一个 \texttt{printf} 中格式串缺右引号均按原卷照录，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+void main() {
+char s[10]="abcde", i;
+    for(i=0:; i<5; i++) {
+        switch( i ) {
+        case 2: printf("B, ");
+        case 3: printf("%c", s[i]);  break;
+        default:  printf("%d: %c\n", i, s[i]);
+        case 4: printf("%c", s[i]); break;
+        }
+    }
+}
+\end{lstlisting}
+（\verb|for(i=0:; ...)| 按原卷照录，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+void recurse{int *a, int k) {
+    if(a[k] ==) return;
+    recurse(a, k*2);
+    printf("%d\n", a[k]);
+}
+main() {
+    Int b[15]={0, 1, 2,3,4,5};
+    recurse(b, 1);
+}
+\end{lstlisting}
+（\verb|recurse{int *a, int k)|、\verb|if(a[k] ==)|、\verb|Int| 均按原卷照录，原文如此。）
+\end{examq}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+void swap1(int *a, int *b) {
+    int *t;
+    t=a; a=b; b=t;
+}
+void swap2(int *a, int *b) {
+    int t;
+    t=*a; a=*b; *b=t;
+}
+main() {
+    int a=3, b=4, *pa=&a, *pb=&b;
+    swap1{&a,&b};
+    printf("%d, %d\n", a, b);
+    swap2(pa, pb);
+    printf("%d, %d\n", a, b);
+    swap3(pa, &pb);
+    printf("%d, %d, %d, %d\n", a, b, *pa, *pb);
+}
+\end{lstlisting}
+（\verb|swap1{&a,&b};|、\texttt{swap2} 中的 \verb|a=*b;| 均按原卷照录；原卷未给出 \texttt{swap3} 的定义，原文如此。）
+\end{examq}
+\end{enumerate}
+
+\section*{四\textcolor{red}{[据上下文补]}、编程应用题（共 35 分，空间不够可写在答题纸背面并注明）}
+\begin{enumerate}[label=第 \arabic* 题]
+\item
+\begin{examq}
+（7 分）定义函数 \texttt{num}，通过形参传入双精度浮点数数组 \texttt{a}（数组中所有元素值不重复且已单调增排序），返回最接近且小于等于所有元素平均值的元素值。
+
+如：\verb|a[5]={0.1,0.2,0.3,0.4,0.5}| 返回 0.3
+\end{examq}
+
+\item
+\begin{examq}
+（8 分）规定一串密码由 8--15 个字符组成，其中至少有一个大写字母，至少一个小写字母，至少一个 0--9 的数字字符，定义一个函数，判断形参 \texttt{s} 的长度和字符是否符合上述要求，长度不符输出 $-1$，字符不符输出 0，全部符合输出 1.
+
+函数原型说明：\verb|int isPassword(char *s);| 其中长度计算不允许调用库函数。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）编程实现从键盘循环输入学生成绩信息（如：\texttt{pb16001091 林子涵 87}）并按学号顺序插入链表和写入文件中，部分程序见题后，补充完整的程序，要求：
+\begin{enumerate}[label=\arabic*]
+\item 在 \texttt{main} 函数中每输入一个学生成绩信息创建一个新结点并调用 \texttt{SortInsert} 函数将该结点插入链表中，结束循环（输入学号为 \verb|" 0 "|）后将链表的每个结点作为一行（学号，姓名，成绩之间以空格分隔）写入文件 \verb|"d:\temp\grade.dat"| 中；
+\item 自定义字符串比较函数 \texttt{ustrcmp}，按 ASCII 码顺序比较字符串的大小；
+\item 定义 \texttt{SortInsert} 函数，该函数调用字符串比较函数 \texttt{ustrcmp}，将新结点按学号递增的顺序插入链表并返回链表头指针。
+\end{enumerate}
+\begin{lstlisting}
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct student {
+    char num [11];
+    char name [20];
+    Int score;
+    struct student *next;
+};
+Int ustrcmp(char *a, char *b);
+struct student *SortInsert(struct student *head, struct student *ps);
+main( ) {//无需抄写 main( )以上的=语句
+    struct student s, *ps=NULL, *head  =NULL;
+    FILE *fp
+    Scanf("%s", s.num);    }
+\end{lstlisting}
+（\verb|Int|、\verb|Scanf|、\verb|FILE *fp| 后缺分号及注释中的“=”均按原卷照录，原文如此。）
+\end{examq}
+\end{enumerate}
+\end{document}

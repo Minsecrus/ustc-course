@@ -105,10 +105,16 @@ Y&amp;=XQ_1^nQ_0^n.
 <p>给定两个加法器（普通 4 位二进制加法器）和一个 4 位二选一选择器，设计电路，实现 4 位原码的加法器（尽可能少的门电路）。设两个输入分别为 <span class="tex-math">x_3x_2x_1x_0</span> 和 <span class="tex-math">y_3y_2y_1y_0</span>。</p>
 <p><strong>方法一：</strong></p>
 <p>思路：第一个加法器 ADD(1) 计算 <span class="tex-math">|x|-|y|</span>，那么我们就可以根据第一个加法器的计算结果判断出 <span class="tex-math">|x|</span> 和 <span class="tex-math">|y|</span> 谁大谁小。经过第一个加法器后，我们掌握的信息仅仅是 <span class="tex-math">|x|-|y|</span> 计算结果的补码形式，我们还需要解决的问题有两个：</p>
-<ol>
-<li><p><strong>如何将 <span class="tex-math">|x|-|y|</span> 的补码形式转化为原码形式；</strong></p></li>
-<li><p><strong>如何计算 <span class="tex-math">|x|+|y|</span>（因为本质上来讲计算 <span class="tex-math">|x|-|y|</span> 是为了解决异号的情况，而计算 <span class="tex-math">|x|+|y|</span> 是为了解决同号的情况）。</strong></p></li>
-</ol>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p><strong>如何将 <span class="tex-math">|x|-|y|</span> 的补码形式转化为原码形式；</strong></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p><strong>如何计算 <span class="tex-math">|x|+|y|</span>（因为本质上来讲计算 <span class="tex-math">|x|-|y|</span> 是为了解决异号的情况，而计算 <span class="tex-math">|x|+|y|</span> 是为了解决同号的情况）。</strong></p>
+</dd>
+</dl>
 <p>由于我们已经运用了一个加法器 ADD(1) 了，上述问题<strong>“只能通过”</strong>一个加法器 ADD(2) 来实现。</p>
 <p>首先我们考虑面临的问题结构（<strong>本质上来讲，我们所面临的问题是由两个分支问题构成的</strong>）：如果“为了解决 <span class="tex-math">|x|-|y|</span> 的补码形式转化为原码形式”这个分支问题，我们应该对 ADD(2) 的输入有一种设置方式；如果“为了解决计算 <span class="tex-math">|x|+|y|</span>”这个分支问题，我们应该对 ADD(2) 的输入有另外一种设置方式。或者说，它如果用 C 语言来表示的话，会是这样子的形式：</p>
 <blockquote>

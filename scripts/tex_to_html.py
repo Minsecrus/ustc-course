@@ -47,6 +47,8 @@ def cn_number(n: int) -> str:
         return CN_NUM[n]
     if n < 20:
         return '十' + (CN_NUM[n - 10] if n > 10 else '')
+    if n >= 100:
+        return str(n)
     t, u = divmod(n, 10)
     return CN_NUM[t] + '十' + (CN_NUM[u] if u else '')
 
@@ -344,8 +346,8 @@ def stash_math(t: str, st: Stash) -> str:
     pat = re.compile(
         r'\\begin\{(' + envs + r')\}.*?\\end\{\1\}'
         r'|\$\$.*?\$\$'
-        r'|\\\[.*?\\\]'
-        r'|\\\(.*?\\\)'
+        r'|(?<!\\)\\\[.*?\\\]'
+        r'|(?<!\\)\\\(.*?\\\)'
         r'|(?<!\\)\$(?:\\.|[^$\\])+?\$', re.S)
     return pat.sub(lambda m: st.put(m.group(0)), t)
 
@@ -384,6 +386,9 @@ def fix_math(tex: str) -> str:
     s = re.sub(r'\\(?:mbox|textnormal|hbox|textup)\{', r'\\text{', s)
     s = re.sub(r'\\intertext\{', r'\\text{', s)
     s = re.sub(r'\\ensuremath\{', '{', s)
+    # KaTeX arrays don't support @{..} / !{..} column glue
+    s = re.sub(r'(\\begin\{(?:array|tabular)\}\{)([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}',
+               lambda m: m.group(1) + re.sub(r'[@!]\{[^{}]*\}', '', m.group(2)) + '}', s)
     s = s.replace('\\textcelsius', '^\\circ\\mathrm{C}')
     # xcolor mixes ("red!75!black") are not valid KaTeX colors
     s = re.sub(r'\\(textcolor|color)\{([^{}]*)\}', lambda m: f'\\{m.group(1)}{{{_xcolor(m.group(2))}}}', s)
@@ -582,6 +587,11 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
     body = re.sub(r'\\begin\{(' + venv + r')\}(?:\[[^\]]*\])?.*?\\end\{\1\}', lambda m: vst.put(m.group(0)), body, flags=re.S)
     body = re.sub(r'\\verb(\S)(.*?)\1', lambda m: vst.put(m.group(0)), body)
     body = strip_comments(body)
+    # unit-defined list wrappers: \newenvironment{stmts}{\begin{enumerate}[...]}{\end{enumerate}}
+    for en, bopen, bclose in re.findall(
+            r'\\newenvironment\{(\w+)\}\{(\\begin\{(?:enumerate|itemize)\}(?:\[[^\]]*\])?)\}\{(\\end\{(?:enumerate|itemize)\})\}',
+            extra_pre):
+        body = body.replace('\\begin{' + en + '}', bopen).replace('\\end{' + en + '}', bclose)
     body = apply_exam_mode(body, mode, has_ans)
     if mode == 'full':
         body = body.replace('\\textbf{【解答】}', '\\textbf{【解答】}\\ ')

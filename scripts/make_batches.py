@@ -16,6 +16,8 @@ def main():
     ap.add_argument('--max-pages', type=float, default=14)
     ap.add_argument('--max-units', type=int, default=5)
     ap.add_argument('--groups', default='')
+    ap.add_argument('--only-pending', action='store_true', help='skip units whose .tex already exists')
+    ap.add_argument('--prefix', default='', help='batch id prefix, e.g. S -> G14S-01 (avoid clobbering old batches)')
     a = ap.parse_args()
     batches = []
     want = set(a.groups.split(',')) if a.groups else None
@@ -25,6 +27,9 @@ def main():
             continue
         plan = json.load(open(pf, encoding='utf-8'))
         units = sorted(plan['units'], key=lambda u: (u['course'], u['name']))
+        if a.only_pending:
+            units = [u for u in units if u['action'] != 'raw-only' and not (
+                ROOT / 'courses' / u['course'] / 'latex' / u['name'] / f"{u['name']}.tex").exists()]
         cur, w = [], 0.0
         for u in units:
             if u['action'] == 'raw-only':
@@ -43,7 +48,7 @@ def main():
         for b in batches:
             if b['group'] == g:
                 k += 1
-                b['batch'] = f'{g.split("-")[0]}-{k:02d}'
+                b['batch'] = f'{g.split("-")[0]}{a.prefix}-{k:02d}'
     # merge with batches of other groups already on disk (stable ids per group)
     merged = batches
     # per-batch spec files with resolved targets + source records

@@ -1,0 +1,693 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\usepackage{listings}
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4
+}
+\usetikzlibrary{shapes.geometric}
+\newcommand{\blank}{\underline{\hspace{2cm}}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2018 年秋季学期数据结构及其算法期末试卷（A 卷）}
+
+\section*{一、选择题（共 15 分，1--11 每题 1 分，其余 2 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+若长度为 $n$ 的线性表采用顺序存储结构，在其第 $i$ 个位置插入一个新元素的算法的时间复杂度为（\qquad）$(1\le i\le n+1)$。
+
+A. $O(0)$ \qquad\qquad B. $O(1)$ \qquad\qquad C. $O(n)$ \qquad\qquad D. $O(n^2)$
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+设森林 F 中有三棵树，第一、第二、第三棵树的结点个数分别为 M1、M2 和 M3。与森林 F 对应的二叉树根结点的右子树上的结点个数是（\qquad）。
+
+A. M1 \qquad\qquad B. M1+M2 \qquad\qquad C. M3 \qquad\qquad D. M2+M3
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+将有关二叉树的概念推广到三叉树，则一棵有 244 个结点的完全三叉树的高度（\qquad）。
+
+A. 4 \qquad\qquad B. 5 \qquad\qquad C. 6 \qquad\qquad D. 7
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下说法中，正确的是（\qquad）。
+
+A. 堆是一种完全二叉树\\
+B. 用顺序表来存储大顶堆，表头元素最大，表尾元素最小\\
+C. 堆排序的时间复杂度最高可以达到 $O(n^2)$\\
+D. 堆排序的空间复杂度是 $O(\log n)$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+$n$ 个结点的完全有向图含有边的数目（\qquad）。
+
+A. $n*n$ \qquad\qquad B. $n(n+1)$ \qquad\qquad C. $n/2$ \qquad\qquad D. $n*(n-1)$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+下面关于求关键路径的说法不正确的是（\qquad）。
+
+A. 求关键路径是以拓扑排序为基础的\\
+B. 一个事件的最早开始时间同以该事件为尾的弧的活动最早开始时间相同\\
+C. 一个事件的最迟开始时间为以该事件为尾的弧的活动最迟开始时间与该活动的持续时间的差\\
+D. 关键活动一定位于关键路径上
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列哪一种图的邻接矩阵是对称矩阵？（\qquad）。
+
+A. 有向图 \qquad\qquad B. 无向图 \qquad\qquad C. AOV 网 \qquad\qquad D. AOE 网
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+在用邻接表表示图时，拓扑排序算法时间复杂度为（\qquad）。
+
+A. $O(n)$ \qquad\qquad B. $O(n+e)$ \qquad\qquad C. $O(n^2)$ \qquad\qquad D. $O(n^3)$
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+若串 \texttt{S = "software"}，其子串的数目为（\qquad）。
+
+A. 16 \qquad\qquad B. 26 \qquad\qquad C. 36 \qquad\qquad D. 46
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列基于排序码比较的排序算法中，（\qquad）算法的最坏情况下的时间复杂度不高于 $O(n\log n)$。
+
+A. 起泡排序 \qquad\qquad B. 希尔排序 \qquad\qquad C. 归并排序 \qquad\qquad D. 快速排序
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下方法中，平均查找长度与表长无关的方法是（\qquad）。
+
+A. 顺序查找 \qquad\qquad B. 折半查找 \qquad\qquad C. 哈希查找 \qquad\qquad D. 二叉平衡树查找
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+已知一棵二叉树的前序遍历序列为 ABCDEF，中序遍历序列为 CBAEDF，则后序遍历的结果为（\qquad）。
+
+A. CBEFDA \qquad\qquad B. FEDCBA \qquad\qquad C. CBEDFA \qquad\qquad D. 不定
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+下列序列中，（\qquad）是执行第一趟快速排序后得到的序列。
+
+A. \texttt{[da, ax, eb, de, bb]ff[ha, gc]} \qquad B. \texttt{[cd, eb, ax, da]ff[ha, gc, bb]}\\
+C. \texttt{[gc, ax, eb, cd, bb]ff[da, ha]} \qquad D. \texttt{[ax, bb, cd, da]ff[eb, gc, ha]}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（共 15 分，1--5 每题 1 分，其余 2 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\texttt{S} 是一个不带头结点的链栈的栈顶指针，判断栈为空的条件是\blank。
+\end{examq}
+\begin{examans}
+\texttt{S==NULL}
+\end{examans}
+
+\item
+\begin{examq}
+在希尔、快速、归并、堆、基数排序中，平均时间复杂度为\blank 的排序方法是基数排序。
+\end{examq}
+\begin{examans}
+$O(d(n+rd))$
+\end{examans}
+
+\item
+\begin{examq}
+设一个无向图有 $n$ 个顶点和 $e$ 条边，则用邻接矩阵存储该无向图的空间复杂度是\blank。
+\end{examq}
+\begin{examans}
+$O(n^2)$
+\end{examans}
+
+\item
+\begin{examq}
+一棵二叉树有 $n$ 个结点，用普通二叉链表表示时，链表中有\blank 个空指针，用中序线索二叉链表表示时，链表中有\blank 个空指针。
+\end{examq}
+\begin{examans}
+$n+1$；$2$
+\end{examans}
+
+\item
+\begin{examq}
+程序段 \texttt{i=0; while (i*i<=n) s+=(i++);} 的时间复杂度是\blank。
+\end{examq}
+\begin{examans}
+$o(\sqrt{n})$（原文如此）
+\end{examans}
+
+\item
+\begin{examq}
+一棵度为 4 的树中，如果度为 4 的结点有 2 个，度为 3 的结点有 1 个，没有度为 2 的结点，度为 1 的结点有 5 个，则度为 0 的结点有\blank 个。
+\end{examq}
+\begin{examans}
+$9$
+\end{examans}
+
+\item
+\begin{examq}
+一棵完全二叉树有 2018 个结点，则根的右子树有\blank 个结点。
+\end{examq}
+\begin{examans}
+$994$
+\end{examans}
+
+\item
+\begin{examq}
+有 10 个顶点的有向图，它不是强连通的，则图中最多有\blank 条边。
+\end{examq}
+\begin{examans}
+$81$
+\end{examans}
+
+\item
+\begin{examq}
+如果一棵深度为 5 的二叉树的先序遍历序列与中序遍历序列相同，则该二叉树的结点数为\blank。
+\end{examq}
+\begin{examans}
+$5$
+\end{examans}
+
+\item
+\begin{examq}
+在关键字序列（13, 35, 57, 79, 91, 123, 234, 345, 456）中二分查找关键字 123 时，进行了\blank 次比较。
+\end{examq}
+\begin{examans}
+$3$
+\end{examans}
+\end{enumerate}
+
+\section*{三、应用题（共 50 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设有数组 \texttt{a[5][4][x]}，按行优先次序存储。已知 \texttt{a[0][0][0]} 的地址是 1000，\texttt{a[1][2][3]} 的地址是 1180，\texttt{a[2][3][4]} 的地址是 1324，求：（4+2+3=9 分）
+\begin{enumerate}[label=\arabic*)]
+\item 数组 \texttt{a} 的第三维长度 $x$；
+\item 每个数组元素的长度；
+\item 如果采用列优先次序存储，给出元素 \texttt{a[2][3][4]} 的地址。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1)、2)
+\[
+\begin{cases}4x+2x+3=\dfrac{180}{V}\\[2mm] 8x+3x+4=\dfrac{324}{V}\end{cases}\Rightarrow\begin{cases}x=7\\ V=4\end{cases}
+\]
+
+3) $1000+(20\times4+5\times3+2)\times V=1388$
+\end{examans}
+
+\item
+\begin{examq}
+已知关键字序列 (33, 19, 20, 11, 35, 30, 13, 01, 48)，取哈希函数 $H(\mathit{key})=\mathit{key}\bmod 11$，表长 $m=11$，试用线性探测法 $p(i,k)=i$ 解决冲突，填写构建后的哈希表，并计算删除关键字 35 以后的关键字查找成功的平均查找长度（3+3=6 分）
+
+\begin{center}
+\begin{tabular}{*{11}{|p{0.9cm}}|}
+\multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7} & \multicolumn{1}{c}{8} & \multicolumn{1}{c}{9} & \multicolumn{1}{c}{10} \\ \hline
+ & & & & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+哈希表：
+
+\begin{center}
+\begin{tabular}{|*{11}{c|}}
+\hline
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+33 & 11 & 35 & 13 & 1 & 48 & & & 19 & 20 & 30 \\ \hline
+\end{tabular}
+\end{center}
+
+删除 35 后查找成功的平均查找长度：$\dfrac{1+2+2+4+2+1+1+3}{8}=2$
+\end{examans}
+
+\item
+\begin{examq}
+已知一个完全二叉树 T 有 2018 个结点，从根节点开始自上往下自左向右，从 1 开始编号，考虑编号为 2018 的结点 S1，编号为 1013 的结点 S2：（2+3+4=9 分）
+\begin{enumerate}[label=\arabic*)]
+\item 求 S1 和 S2 结点共同的最近的祖先结点 S3 的编号是多少？
+\item 由 S1 到 S3、S2 到 S3 两条路径及经过的结点（含首尾结点）构成的二叉树记作 T1，结点编号作为 data 域，对 T1 进行中序遍历的，写出中序遍历序列；
+\item 将 2）中中序遍历序列依次插入一颗新的空二叉树查找树 T2，在插入过程中使用旋转平衡，保持 T2 是一颗平衡二叉树，画出二叉树 T2 的最终状态
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1) 两条路径如下（箭头由子结点指向父结点，L/R 表示该结点是父结点的左/右孩子），交于 126：
+
+\begin{center}
+\begin{tikzpicture}[
+  n/.style={draw,circle,minimum size=0.9cm,inner sep=1pt,font=\small},
+  level distance=1.2cm,
+  level 1/.style={sibling distance=3.2cm},
+  level 2/.style={sibling distance=1.8cm},
+  level 3/.style={sibling distance=1.6cm},
+  level 4/.style={sibling distance=1.4cm},
+  edge from parent/.style={draw,{Stealth}-}]
+\node[n] {126}
+  child {node[n] {252}
+    child {node[n] {504}
+      child[missing]
+      child {node[n] {1009}
+        child {node[n] {2018} edge from parent node[left,font=\scriptsize] {L}}
+        child[missing]
+        edge from parent node[right,font=\scriptsize] {R}}
+      edge from parent node[left,font=\scriptsize] {L}}
+    child[missing]
+    edge from parent node[above left,font=\scriptsize] {L}}
+  child {node[n] {253}
+    child {node[n] {506}
+      child[missing]
+      child {node[n] {1013} edge from parent node[right,font=\scriptsize] {R}}
+      edge from parent node[left,font=\scriptsize] {L}}
+    child[missing]
+    edge from parent node[above right,font=\scriptsize] {R}};
+\end{tikzpicture}
+\end{center}
+
+2) \texttt{504,2018,1009,252,126,506,1013,253}
+
+3) 略
+\end{examans}
+
+\item
+\begin{examq}
+AOE 网 G 如题图，求：（3+4+4+3=14 分）
+\begin{enumerate}[label=\arabic*)]
+\item 写出从 V1 出发的 DFS 序列，并画出相应的 DFS 生成树；
+\item 计算每个顶点的最早发生时间和最迟发生时间；
+\item 计算每条边的最早开始时间和最迟开始时间；
+\item 给出 G 的所有关键路径。
+\end{enumerate}
+题 1）和题 2）答题要求：当有若干个顶点同时可选时，优先选取序号最小的顶点。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  v/.style={draw,ellipse,minimum width=1.1cm,minimum height=0.75cm,font=\bfseries\small},
+  lab/.style={font=\small,inner sep=1.5pt}]
+\node[v] (1) at (0,0) {V1};
+\node[v] (4) at (3,1.5) {V4};
+\node[v] (2) at (3,-1.5) {V2};
+\node[v] (3) at (5.6,0) {V3};
+\node[v] (8) at (8.2,1.5) {V8};
+\node[v] (7) at (8.2,-1.5) {V7};
+\node[v] (6) at (11,1.5) {V6};
+\node[v] (5) at (11,-1.5) {V5};
+\draw[->] (1) -- node[lab,below left] {$a_1=6$} (2);
+\draw[->] (1) -- node[lab,above left] {$a_2=5$} (4);
+\draw[->] (2) -- node[lab,left] {$a_3=3$} (4);
+\draw[->] (2) -- node[lab,above left] {$a_4=8$} (3);
+\draw[->] (4) -- node[lab,below left] {$a_5=4$} (3);
+\draw[->] (4) -- node[lab,above] {$a_6=7$} (8);
+\draw[->] (3) -- node[lab,above left] {$a_7=5$} (8);
+\draw[->] (3) -- node[lab,below left] {$a_8=4$} (7);
+\draw[->] (2) -- node[lab,below] {$a_9=12$} (7);
+\draw[->] (7) -- node[lab,left] {$a_{10}=2$} (8);
+\draw[->] (8) -- node[lab,above] {$a_{11}=5$} (6);
+\draw[->] (7) -- node[lab,above left,pos=0.55] {$a_{12}=7$} (6);
+\draw[->] (7) -- node[lab,below] {$a_{13}=9$} (5);
+\draw[->] (6) -- node[lab,right] {$a_{14}=4$} (5);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular}{r*{8}{|p{0.8cm}}|}
+\multicolumn{1}{r}{} & \multicolumn{1}{c}{V1} & \multicolumn{1}{c}{V2} & \multicolumn{1}{c}{V3} & \multicolumn{1}{c}{V4} & \multicolumn{1}{c}{V5} & \multicolumn{1}{c}{V6} & \multicolumn{1}{c}{V7} & \multicolumn{1}{c}{V8} \\ \cline{2-9}
+顶点最早发生时间 VE & & & & & & & & \\ \cline{2-9}
+顶点最迟发生时间 VL & & & & & & & & \\ \cline{2-9}
+\end{tabular}
+
+\medskip
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r*{14}{|p{0.62cm}}|}
+\multicolumn{1}{r}{} & \multicolumn{1}{c}{$a_1$} & \multicolumn{1}{c}{$a_2$} & \multicolumn{1}{c}{$a_3$} & \multicolumn{1}{c}{$a_4$} & \multicolumn{1}{c}{$a_5$} & \multicolumn{1}{c}{$a_6$} & \multicolumn{1}{c}{$a_7$} & \multicolumn{1}{c}{$a_8$} & \multicolumn{1}{c}{$a_9$} & \multicolumn{1}{c}{$a_{10}$} & \multicolumn{1}{c}{$a_{11}$} & \multicolumn{1}{c}{$a_{12}$} & \multicolumn{1}{c}{$a_{13}$} & \multicolumn{1}{c}{$a_{14}$} \\ \cline{2-15}
+活动最早开始时间 $e(i)$ & & & & & & & & & & & & & & \\ \cline{2-15}
+活动最迟开始时间 $l(i)$ & & & & & & & & & & & & & & \\ \cline{2-15}
+\end{tabular}}
+\end{center}
+\end{examq}
+\begin{examans}
+1) DFS 生成树：
+
+\begin{center}
+\begin{tikzpicture}[
+  n/.style={draw,circle,minimum size=0.85cm,inner sep=1pt,font=\small},
+  level distance=1.1cm,
+  level 2/.style={sibling distance=2.6cm},
+  level 4/.style={sibling distance=1.3cm},
+  edge from parent/.style={draw,-{Stealth}}]
+\node[n] {V1}
+  child {node[n] {V2}
+    child {node[n] {V3}
+      child {node[n] {V7}
+        child {node[n] {V5}}
+        child {node[n] {V6}}
+        child {node[n] {V8}}}}
+    child {node[n] {V4}}};
+\end{tikzpicture}
+\end{center}
+
+2)
+\begin{center}
+\begin{tabular}{|l|*{8}{c|}}
+\hline
+ & V1 & V2 & V3 & V4 & V5 & V6 & V7 & V8 \\ \hline
+最早开始时间 & 0 & 6 & 14 & 9 & 29 & 25 & 18 & 20 \\ \hline
+最晚开始时间 & 0 & 6 & 14 & 10 & 29 & 25 & 18 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+3)
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|*{14}{c|}}
+\hline
+ & $a_1$ & $a_2$ & $a_3$ & $a_4$ & $a_5$ & $a_6$ & $a_7$ & $a_8$ & $a_9$ & $a_{10}$ & $a_{11}$ & $a_{12}$ & $a_{13}$ & $a_{14}$ \\ \hline
+最早开始时间 & 0 & 0 & 6 & 6 & 9 & 9 & 14 & 14 & 6 & 18 & 20 & 18 & 18 & 25 \\ \hline
+最晚开始时间 & 0 & 5 & 7 & 6 & 10 & 13 & 15 & 14 & 6 & 18 & 20 & 18 & 20 & 25 \\ \hline
+\end{tabular}}
+\end{center}
+
+4) \texttt{V1-V2-V7-V8-V6-V5}；\texttt{V1-V2-V7-V6-V5}；\texttt{V1-V2-V3-V7-V8-V6-V5}；\texttt{V1-V2-V3-V7-V6-V5}
+\end{examans}
+
+\item
+\begin{examq}
+数组 A 中存放了 12 个关键字，对 A 按升序进行堆排序，求：（6 分）
+
+\begin{center}
+\begin{tabular}{c*{12}{|c}|}
+\cline{2-13}
+A & 38 & 23 & 31 & 41 & 17 & 40 & 25 & 53 & 47 & 35 & 27 & 56 \\ \cline{2-13}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7} & \multicolumn{1}{c}{8} & \multicolumn{1}{c}{9} & \multicolumn{1}{c}{10} & \multicolumn{1}{c}{11} \\
+\end{tabular}
+\end{center}
+
+1）用筛选算法将 A 建成大顶堆，写出 A 的数据状态。
+
+\begin{center}
+\begin{tabular}{c*{12}{|p{0.6cm}}|}
+\cline{2-13}
+A & & & & & & & & & & & & \\ \cline{2-13}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7} & \multicolumn{1}{c}{8} & \multicolumn{1}{c}{9} & \multicolumn{1}{c}{10} & \multicolumn{1}{c}{11} \\
+\end{tabular}
+\end{center}
+
+2）现将 A 中堆顶元素排序到位，并将其他元素调整成大顶堆，写出 A 的数据状态。
+
+\begin{center}
+\begin{tabular}{c*{12}{|p{0.6cm}}|}
+\cline{2-13}
+A & & & & & & & & & & & & \\ \cline{2-13}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7} & \multicolumn{1}{c}{8} & \multicolumn{1}{c}{9} & \multicolumn{1}{c}{10} & \multicolumn{1}{c}{11} \\
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+1)
+\begin{center}
+\begin{tabular}{|*{12}{c|}}
+\hline
+56 & 53 & 40 & 47 & 35 & 38 & 25 & 41 & 23 & 17 & 27 & 31 \\ \hline
+\end{tabular}
+\end{center}
+
+2)
+\begin{center}
+\begin{tabular}{|*{12}{c|}}
+\hline
+53 & 47 & 40 & 41 & 35 & 38 & 25 & 31 & 23 & 17 & 27 & 56 \\ \hline
+\end{tabular}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+读下列一段代码，写出实参调用 \texttt{func(list,0,4)} 的输出结果。（6 分）
+\begin{lstlisting}
+int list[4]={1,2,3,4};
+void Swap(int &a,int &b){int t=a;a=b;b=t;}
+void func (int a[],int k,int n){
+   int i,state;
+   if (k == n-1)  {
+      state=0;
+      for(i=0;i<n;i++)
+         if(a[i]%2!=(i+1)%2){state=1;break;};
+      if(!state){
+         for(i=0;i<n;i++) printf("%d",list[i]);
+         printf("\n");
+      };
+      return;
+   }
+   for(i=k;i<n;i++)  {
+      Swap(a[k],a[i]);
+      func(a,k+1,n);
+      Swap(a[k],a[i]);
+   }
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+1234
+1432
+3214
+3412
+\end{verbatim}
+\end{examans}
+\end{enumerate}
+
+\section*{四、算法设计（共 20 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+现有一个带有头结点的单链表，该链表的头结点指针为 \texttt{pHead}（每个结点两个分量：\texttt{val} 值和 \texttt{next} 指针），编写一个函数完成以下任务：（3+7=10 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 编写一个函数 \texttt{GetMinVal(NODE *pHead, int \&minx)}，获取该链表当前最小值，放到 \texttt{minx} 中；
+\item 编写一个链表排序函数 \texttt{SortLinkedList(NODE *pHead)}，使用选择法完成链表内容的排序。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{lstlisting}
+void GetMinVal(NODE* pHead,int& minx){
+    return minx=pHead->next?min(minx,min(GetMinVal(pHead->next),pHead->next->val)):pHead->val;
+}
+\end{lstlisting}
+（参考答案代码原文如此：\texttt{void} 函数带返回值，递归调用缺少参数。）
+\item
+\begin{lstlisting}
+void SortLinkedList(NODE* pHead){
+    for(NODE* i=pHead->next,k;i;i=i->next){
+        k=i;
+        for(NODE* j=i->next;j;j=j->next)
+            if(j->val<k->val)j=k;
+        if(i!=k)swap(i->val,k->val);
+    }
+}
+\end{lstlisting}
+（参考答案代码原文如此：\texttt{k} 应声明为 \texttt{NODE*}，\texttt{j=k} 应为 \texttt{k=j}。）
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+现有一个二叉树根结点指针 \texttt{pBTree}，编程完成以下任务：（4+6=10 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 判断该二叉树是否为一个二叉检索树
+\item 计算该二叉检索树查找成功的平均查找长度。（提示：每个结点层次值之和除以结点总数）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{lstlisting}
+bool Check(const node* pBTree){
+    if(!pBTree)return 1;
+    if(pBTree->lChild&&pBTree->lChild->val>pBTree->val)return 0;
+    if(pBTree->rChild&&pBTree->rChild->val<pBTree->val)return 0;
+    return Check(pBTree->lChild)&&Check(pBTree->rChild);
+}
+\end{lstlisting}
+\item
+\begin{lstlisting}
+void Calc(const node* p,int& nodeNum,int& sum,int dep=1){
+    if(!p)return;
+    sum+=dep++;
+    nodeNum++;
+    Check(p->lChild,nodeNum,sum,dep);
+    Check(p->rChild,nodeNum,sum,dep);
+}
+double ASL(const node* p){
+    if(!p)return 0;
+    int nodeNum=0,sum=0;
+    Calc(p,nodeNum,sum);
+    return (double)sum/nodeNum;
+}
+\end{lstlisting}
+（参考答案代码原文如此：\texttt{Calc} 中的两处递归调用写成了 \texttt{Check}。）
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

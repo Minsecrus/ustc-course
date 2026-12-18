@@ -82,7 +82,9 @@ l&amp;=\int_0^{\pi/2}3c^2\sin t\cos t\sqrt{\frac{\sin^2t}{b^2}+\frac{\cos^2t}{a^
 
 <div class="exam-body" v-pre>
 <p>分值：(1) 7分；(2) 3分。</p>
-<div class="description">
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
 <p><span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上 Riemann 可积 <span class="tex-math">\Longleftrightarrow</span> <span class="tex-math">f(x)</span> 有界且 <span class="tex-math">f(x)</span> 的不连续点集为零测集（3分）。</p>
 <p>而 <span class="tex-math">f(x)</span> 在 <span class="tex-math">(0,1]</span> 上连续（1分），故 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上 Riemann 可积 <span class="tex-math">\Longleftrightarrow f(x)</span> 有界。</p>
 <p>当 <span class="tex-math">\alpha\ge0</span> 时，<span class="tex-math">\forall x\in[0,1]</span>，<span class="tex-math">|f(x)|\le1</span>，有界（1分）；</p>
@@ -144,6 +146,9 @@ l&amp;=\int_0^{\pi/2}3c^2\sin t\cos t\sqrt{\frac{\sin^2t}{b^2}+\frac{\cos^2t}{a^
 </table>
 </div>
 <p>（表中红色 <span class="tex-math">\checkmark/\times</span> 为原卷批注。）</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
 <p><span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上有原函数，则 <span class="tex-math">\exists F(x)</span> 在 <span class="tex-math">[0,1]</span> 上可导（1分），且 <span class="tex-math">F'(x)=f(x)</span>，故 <span class="tex-math">f(x)</span> 具有介值性。<span>（不满足：<span class="tex-math">\times</span>）</span></p>
 <p>而若 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[0,1]</span> 上连续，则 <span class="tex-math">f</span> 必有原函数<span>（<span class="tex-math">\checkmark</span>）</span>（1分）。故上述 <span class="tex-math">\beta\le0</span> 的情况已全部被确定（1分）。</p>
 <p>当 <span class="tex-math">\beta&gt;0,\ \alpha\le0</span> 时，令 <span class="tex-math tex-display">G(x)=\begin{cases}-\displaystyle\int_x^1f(t)\,\mathrm{d}t,&amp;0&lt;x\le1,\\[8pt]-\displaystyle\lim_{y\to0^+}\int_y^1f(t)\,\mathrm{d}t,&amp;x=0.\end{cases}</span> 只需说明：① <span class="tex-math">G(0)</span> 存在？② 当 <span class="tex-math">\beta&gt;0,\ \alpha\le0</span> 时，<span class="tex-math">G'_+(0)</span> 是否为 <span class="tex-math">0</span>，i.e. 是否有 <span class="tex-math tex-display">\begin{aligned}
@@ -168,7 +173,8 @@ l&amp;=\int_0^{\pi/2}3c^2\sin t\cos t\sqrt{\frac{\sin^2t}{b^2}+\frac{\cos^2t}{a^
 <p>对于 ②，可以尝试 Method 2 的思路。</p>
 <p><strong>补充解答。</strong>充要条件为 <span class="tex-math">\alpha+|\beta|&gt;0</span>，端点 <span class="tex-math">0</span> 取右导数。先看 <span class="tex-math">\beta\le0</span>。<span class="tex-math">\beta&lt;0</span> 时 <span class="tex-math">f(x)\sim x^{\alpha-\beta}</span>；<span class="tex-math">\beta=0</span> 时 <span class="tex-math">f(x)=(\sin1)x^\alpha</span>。指数为正时 <span class="tex-math">f</span> 连续，积分即给出原函数；指数不正时，<span class="tex-math">f(x)\ge c&gt;0</span> 在充分小的正邻域成立，若有原函数，由中值定理 <span class="tex-math">[F(x)-F(0)]/x\ge c</span>，与 <span class="tex-math">F'_+(0)=0</span> 矛盾。</p>
 <p>设 <span class="tex-math">\beta&gt;0</span>。若 <span class="tex-math">\alpha+\beta&gt;0</span>，令 <span class="tex-math">s=(\alpha+\beta+1)/\beta&gt;0</span>。分部积分并以 <span class="tex-math">\int_U^\infty t^{-s-1}\,\mathrm dt</span> 估计，得 <span class="tex-math">\int_U^\infty t^{-s}\sin t\,\mathrm dt=O(U^{-s})</span>。故 <span class="tex-math tex-display">F(x)=\frac1\beta\int_{x^{-\beta}}^\infty t^{-s}\sin t\,\mathrm dt=O(x^{\alpha+\beta+1})</span> 在 <span class="tex-math">x&gt;0</span> 满足 <span class="tex-math">F'=f</span>，取 <span class="tex-math">F(0)=0</span> 即有 <span class="tex-math">F'_+(0)=0</span>。反之，若有原函数，减常数可设 <span class="tex-math">F(0)=0</span>，于是 <span class="tex-math">F(x)=o(x)</span>。取 <span class="tex-math">u_k=2k\pi+\pi/6,\ v_k=2k\pi+5\pi/6</span>，则 <span class="tex-math tex-display">F(u_k^{-1/\beta})-F(v_k^{-1/\beta})=\frac1\beta\int_{u_k}^{v_k}t^{-s}\sin t\,\mathrm dt\ge c_\beta' u_k^{-s}</span> （因 <span class="tex-math">v_k/u_k\to1</span> 且 <span class="tex-math">\sin t\ge1/2</span>，常数可依赖 <span class="tex-math">\alpha,\beta</span>）。左边却为 <span class="tex-math">o(u_k^{-1/\beta})</span>，必有 <span class="tex-math">s&gt;1/\beta</span>，即 <span class="tex-math">\alpha+\beta&gt;0</span>。</p>
-</div>
+</dd>
+</dl>
 </div>
 
 ### 四、（10分）

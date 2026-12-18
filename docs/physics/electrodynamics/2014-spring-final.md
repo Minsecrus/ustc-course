@@ -71,7 +71,9 @@ title: "2014 年春季学期电动力学期末试卷"
 
 <div class="exam-body" v-pre>
 <p>假设（电中性）<span class="tex-math">yz</span> 平面上载有随时间变化的均匀面电流 <span class="tex-math">K(t)\hat z</span>。</p>
-<div class="description">
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
 <p>利用推迟势计算 <span class="tex-math">yz</span> 平面上方高度为 <span class="tex-math">x</span> 处的电磁场：</p>
 <table>
 <tbody>
@@ -85,9 +87,16 @@ title: "2014 年春季学期电动力学期末试卷"
 </tr>
 </tbody>
 </table>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
 <p>证明：在一般情形下推迟矢量势可以表示为如下形式 <span class="tex-math tex-display">\vec A(x,t)=\hat z\,\frac{\mu_0 c}{2}\int_0^{\infty}K\left(t-\frac{x}{c}-u\right)du</span> 由此关系确定在条件 <span class="tex-math">K(-\infty)=0</span> 下的 <span class="tex-math">\vec E</span> 和 <span class="tex-math">\vec B</span>；</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
 <p>由 (2) 的结论证明：单位面积电流的辐射功率为 <span class="tex-math">\dfrac{\mu_0 c}{2}\left[K(t)\right]^2</span>。</p>
-</div>
+</dd>
+</dl>
 </div>
 
 ## 三、辐射（20 分）

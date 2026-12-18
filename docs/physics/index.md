@@ -1,6 +1,16 @@
 # 物理类
 
-> 共 **7** 门课程、**122** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
+> 共 **13** 门课程、**146** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
+
+## 普通物理
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [原子物理](/physics/atomic-physics/) | 8 | 2004–2016 |
+| [电磁学（A/B/C/H）](/physics/electromagnetism/) | 1 | 2021–2021 |
+| [力学（A/B/H）](/physics/mechanics/) | 2 | 2020–2024 |
+| [光学](/physics/optics/) | 1 | 2022–2022 |
+| [热学](/physics/thermal-physics/) | 11 | 2004–2015 |
 
 ## 四大力学
 
@@ -13,4 +23,10 @@
 | [固体物理](/physics/solid-state-physics/) | 5 | 2019–2026 |
 | [理论力学](/physics/theoretical-mechanics/) | 32 | 2016–2026 |
 | [热力学与统计物理](/physics/thermodynamics-statistical-physics/) | 21 | 2016–2026 |
+
+## 天文学
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [天文学专业必修课](/physics/astronomy-core/) | 1 | 2022–2022 |
 

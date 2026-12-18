@@ -1,0 +1,457 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\tikzset{gv/.style={circle,draw,fill=white,inner sep=1.8pt},
+  hn/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small}}
+% 第六题网络：参数依次为 SV1, SV3, V1V2, V1V3, V4V1, V3V4, V4V2, V2T, V4T 上的流量（红色）
+\newcommand{\FlowNet}[9]{%
+\begin{tikzpicture}[scale=1.0,>=Stealth,every node/.style={font=\small}]
+  \node[gv,label=left:$S$]   (S)  at (0,0) {};
+  \node[gv,label=above:$V_1$] (V1) at (2.2,1.6) {};
+  \node[gv,label=above:$V_2$] (V2) at (5.4,1.6) {};
+  \node[gv,label=below:$V_3$] (V3) at (2.2,-1.6) {};
+  \node[gv,label=below:$V_4$] (V4) at (5.4,-1.6) {};
+  \node[gv,label=right:$T$]  (T)  at (7.6,0) {};
+  \draw[->] (S) -- node[above left] {$3$\ \textcolor{red}{#1}} (V1);
+  \draw[->] (S) -- node[below left] {$3$\ \textcolor{red}{#2}} (V3);
+  \draw[->] (V1) -- node[above] {$1$\ \textcolor{red}{#3}} (V2);
+  \draw[->] (V1) -- node[right] {$20$\ \textcolor{red}{#4}} (V3);
+  \draw[->] (V4) -- node[above right,pos=0.45] {$1$\ \textcolor{red}{#5}} (V1);
+  \draw[->] (V3) -- node[below] {$10$\ \textcolor{red}{#6}} (V4);
+  \draw[->] (V4) -- node[right] {$2$\ \textcolor{red}{#7}} (V2);
+  \draw[->] (V2) -- node[above right] {$3$\ \textcolor{red}{#8}} (T);
+  \draw[->] (V4) -- node[below right] {$13$\ \textcolor{red}{#9}} (T);
+\end{tikzpicture}}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2020 年秋季学期图论期末试卷}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item[\textbf{一、}]
+\begin{examq}
+六个城市 $c_1,c_2,c_3,c_4,c_5,c_6$ 之间距离由下侧矩阵给出，其中矩阵的 $(i,j)$ 号元素为 $c_i$ 到 $c_j$ 之间的距离。请用 Dijkstra 算法求 $c_1$ 到其余城市的最短路径。
+\[
+\begin{pmatrix}
+0 & 50 & \infty & 40 & 25 & 10\\
+50 & 0 & 15 & 20 & \infty & 25\\
+\infty & 15 & 0 & 10 & 20 & \infty\\
+40 & 20 & 10 & 0 & 10 & 25\\
+25 & \infty & 20 & 10 & 0 & 55\\
+10 & 25 & \infty & 25 & 55 & 0
+\end{pmatrix}
+\]
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考最短路径算法，Dijkstra 算法。
+
+转化为图模型：在下图（图二）中求 $c_1$ 到其他顶点的最短路径。
+\begin{center}
+\begin{tikzpicture}[scale=1.5,every node/.style={font=\small}]
+  \tikzset{dv/.style={circle,fill=black,inner sep=1.5pt}}
+  \node[dv,label=left:$c_1$]  (c1) at (0,0) {};
+  \node[dv,label=above:$c_2$] (c2) at (1.83,2.0) {};
+  \node[dv,label=right:$c_3$] (c3) at (3.48,0.15) {};
+  \node[dv,label={[xshift=4pt]above right:$c_4$}] (c4) at (2.1,0) {};
+  \node[dv,label=below:$c_5$] (c5) at (1.66,-1.16) {};
+  \node[dv,label={[xshift=2pt]above:$c_6$}] (c6) at (1.45,0.49) {};
+  \draw (c1) -- node[above left,pos=0.5] {50} (c2);
+  \draw (c1) -- node[below,pos=0.4,fill=white,inner sep=1pt] {40} (c4);
+  \draw (c1) -- node[below left,pos=0.5] {25} (c5);
+  \draw (c1) -- node[above,pos=0.55] {10} (c6);
+  \draw (c2) -- node[above right,pos=0.5] {15} (c3);
+  \draw (c2) -- node[right,pos=0.35] {20} (c4);
+  \draw (c2) -- node[left,pos=0.35] {25} (c6);
+  \draw (c3) -- node[above,pos=0.45] {10} (c4);
+  \draw (c3) -- node[below right,pos=0.5] {20} (c5);
+  \draw (c4) -- node[right,pos=0.5] {10} (c5);
+  \draw (c4) -- node[above right,pos=0.45] {25} (c6);
+  \draw (c5) -- node[left,pos=0.65] {55} (c6);
+\end{tikzpicture}
+
+图二.
+\end{center}
+
+以 $c_1$ 为起点在图二上跑 Dijkstra 算法（$v_i$ 即 $c_i$）。
+\begin{center}
+\begin{tabular}{c|ccccc|l}
+\hline
+迭代次数 $i$ & $l(v_2)$ & $l(v_3)$ & $l(v_4)$ & $l(v_5)$ & $l(v_6)$ & $S$\\
+\hline
+0 & 50 & $\infty$ & 40 & 25 & 10 & $v_1$\\
+1 & 50（原文如此） & $\infty$ & 50（原文如此） & 25 & 10 & $v_1,v_6$\\
+2 & 35 & 45 & 35 & 25 & 10 & $v_1,v_5,v_6$\\
+3 & 35 & 45 & 35 & 25 & 10 & $v_1,v_2,v_5,v_6$\\
+4 & 35 & 45 & 35 & 25 & 10 & $v_1,v_2,v_4,v_5,v_6$\\
+5 & 35 & 45 & 35 & 25 & 10 & $v_1,v_2,v_3,v_4,v_5,v_6$\\
+\hline
+\end{tabular}
+\end{center}
+路径的答案不止一种：
+\begin{itemize}
+  \item $v_2$：$v_1\to v_6\to v_2$
+  \item $v_3$：$v_1\to v_5\to v_3$；或 $v_1\to v_5\to v_4\to v_3$；或 $v_1\to v_6\to v_4\to v_3$
+  \item $v_4$：$v_1\to v_5\to v_4$；或 $v_1\to v_6\to v_4$
+  \item $v_5$：$v_1\to v_5$
+  \item $v_6$：$v_1\to v_6$
+\end{itemize}
+\end{examans}
+
+\item[\textbf{二、}]
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+  \item 给定 $0.05,0.05,0.1,0.1,0.15,0.15,0.2,0.2$，请求出 Huffman 树；
+  \item 举例说明，存在权值分布，使得 Huffman 树不唯一。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考 Huffman 算法，构造 Huffman 树。
+
+(1)
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \node[hn] (r) at (0,0) {};
+  \node[hn] (a) at (-2.2,-1.3) {};
+  \node[hn] (b) at (2.2,-1.3) {};
+  \node[hn] (l1) at (-3.4,-2.6) {0.2};
+  \node[hn] (c) at (-1.6,-2.6) {};
+  \node[hn] (l2) at (-2.6,-3.9) {0.1};
+  \node[hn] (d) at (-1.0,-3.9) {};
+  \node[hn] (l3) at (-1.6,-5.2) {0.05};
+  \node[hn] (l4) at (-0.4,-5.2) {0.05};
+  \node[hn] (e) at (1.2,-2.6) {};
+  \node[hn] (f) at (3.4,-2.6) {};
+  \node[hn] (l5) at (0.6,-3.9) {0.1};
+  \node[hn] (l6) at (1.8,-3.9) {0.15};
+  \node[hn] (l7) at (3.0,-3.9) {0.15};
+  \node[hn] (l8) at (4.2,-3.9) {0.2};
+  \draw (r)--(a) (r)--(b) (a)--(l1) (a)--(c) (c)--(l2) (c)--(d) (d)--(l3) (d)--(l4)
+        (b)--(e) (b)--(f) (e)--(l5) (e)--(l6) (f)--(l7) (f)--(l8);
+\end{tikzpicture}
+\end{center}
+(2) 权值分布：$1,1,2,2$。它有如下两棵不同的 Huffman 树：
+\begin{center}
+\begin{tikzpicture}[scale=0.95,baseline=(r.north)]
+  \node[hn] (r) at (0,0) {};
+  \node[hn] (a) at (-1,-1.3) {};
+  \node[hn] (b) at (1,-1.3) {};
+  \node[hn] (x1) at (-1.6,-2.6) {1};
+  \node[hn] (x2) at (-0.5,-2.6) {1};
+  \node[hn] (x3) at (0.5,-2.6) {2};
+  \node[hn] (x4) at (1.6,-2.6) {2};
+  \draw (r)--(a) (r)--(b) (a)--(x1) (a)--(x2) (b)--(x3) (b)--(x4);
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=0.95,baseline=(r.north)]
+  \node[hn] (r) at (0,0) {};
+  \node[hn] (y1) at (-0.8,-1.3) {2};
+  \node[hn] (p) at (0.8,-1.3) {};
+  \node[hn] (y2) at (0,-2.6) {2};
+  \node[hn] (q) at (1.6,-2.6) {};
+  \node[hn] (y3) at (0.8,-3.9) {1};
+  \node[hn] (y4) at (2.4,-3.9) {1};
+  \draw (r)--(y1) (r)--(p) (p)--(y2) (p)--(q) (q)--(y3) (q)--(y4);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item[\textbf{三、}]
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+  \item 证明：若 $G$ 是 $k$ 边连通图，$E'$ 是 $G$ 中 $k$ 条边集合，则有 $\omega(G-E')\le 2$；
+  \item 给出一个 $k$ 连通图，及 $G$ 中 $k$ 个定点（原文如此）集合 $V'$，使得 $\omega(g-V')>2$（原文如此）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考顶连通和边连通。
+
+1. 证明：反证法：假设 $w(G-E')\ge 3$，则 $G-E'$ 至少存在三个连通片 $G_1,G_2,G_3$。由于 $G$ 是 $k$ 边连通的。所以子图 $G_1$ 与 $G-G_1$ 之间至少有 $k$ 条边。又因为 $|E'|=k$，所以 $E'$ 中的边必与 $G_1$ 相邻，才能使 $G_1$ 是一个联通片。所以除 $G_1$ 外其它连通片之间无边，且 $G_1$ 与其他联通片之间均有边。同理分析 $G_2$，除 $G_2$ 外其它连通片之间无边，$G_2$ 与其他联通片之间均有边。矛盾。
+
+2. 示例：
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \tikzset{dv/.style={circle,fill=black,inner sep=1.5pt}}
+  \node[dv] (tl) at (0,0) {};
+  \node[dv] (tm) at (1.52,0) {};
+  \node[dv] (tr) at (3.04,0) {};
+  \node[dv] (ml) at (0.76,-1.52) {};
+  \node[dv] (mr) at (2.28,-1.52) {};
+  \node[dv] (bt) at (1.52,-3.04) {};
+  \draw (tl)--(tm)--(tr) (tm)--(bt) (tl)--(ml)--(bt) (tr)--(mr)--(bt) (tl)--(mr) (tr)--(ml);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item[\textbf{四、}]
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+  \item 偶圈可以 2-边正常着色；
+  \item 对于不是奇圈的欧拉图，存在 2-边着色方案，使得两种颜色，在所有顶点出（原文如此）都出现。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考边着色。
+\begin{itemize}
+  \item $k$-边着色，正常 $k$-边着色，边色数，最佳 $k$-边着色；
+  \item 定理 7.3：若 $G$ 是二分图，则 $\chi'(G)=\Delta(G)$；
+  \item 定理 7.4（Vizing）：若 $G$ 是简单图，则 $\chi'(G)=\Delta(G)$ 或 $\chi'(G)=\Delta(G)+1$。
+\end{itemize}
+
+1. 证明：设偶圈 $C$ 有 $2n$ 条边，将偶圈上的边按顺时针从 $1\sim 2n$ 编号。奇序号和偶序号的边各着一种颜色。由编号规则知，无相邻边同奇偶，即无相邻边同色。所以偶圈可以 2-边正常着色。
+
+2. 证明：$G$ 是欧拉图，则 $G$ 可以表示成若干个无公共边的圈之并。
+
+（1）若 $G$ 没有度数大于等于 $4$ 的点，则 $G$ 是一个圈，且是偶圈。由第一问的着色方法，可以证明。
+
+（2）若 $G$ 有度数大于等于 $4$ 的点 $v_i$。则从该顶点开始，选择一个该顶点所在的圈 $C_i$，使用两种颜色，交替边着色。若 $C_i$ 是偶圈，则 $C_i$ 上的顶点已满足条件。若 $C_i$ 是奇圈，则 $C_i$ 中只有 $v_i$ 目前只有一种颜色。
+
+（3）对剩余的圈，从圈上一个度数大于 $4$ 的顶点开始交替着色。若该顶点未被着色，起始色任选；若该顶点已满足条件，起始色任选；若该顶点临边只有一种颜色，则其实色（原文如此）使用另一种颜色。
+\end{examans}
+
+\item[\textbf{五、}]
+\begin{examq}
+若 $G$ 是连通平面图，没有奇圈，且顶点数大于等于 $3$，证明：$\epsilon\le 2v-4$（提示：$\sum_{f\in F}\deg(f)=2\epsilon$ 和 $v-\epsilon+\varphi=2$）。
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考平面图性质。
+\begin{itemize}
+  \item 定理 4.3：任给平面图 $G$，$\sum_{f\in F(G)}\deg(f)=2|E(G)|$；
+  \item 定理 4.4：设 $G$ 是连通平图，$\nu-\epsilon+\phi=2$；
+  \item 推论 4.2：若 $G$ 是 $v\ge 3$ 的连通简单平面图，则 $\epsilon\le 3v-6$；
+  \item 推论 4.3：若 $G$ 是连通简单平面图，则 $\delta\le 5$；
+  \item 推论：$K_{3,3}$，$K_5$ 是非平面图。
+\end{itemize}
+
+证明：（类比书上定理）
+
+$G$ 是平面图，所以 $\sum_{f\in F}\deg(f)=2\epsilon$，且 $v-\epsilon+\varphi=2$。
+
+$G$ 没有奇圈，所以 $\forall f\in F$，$\deg(f)\ge 4$。
+
+所以 $2\epsilon\ge 4\varphi$，$\varphi=2+\epsilon-v$，
+
+得 $\epsilon\le 2v-4$。
+\end{examans}
+
+\item[\textbf{六、}]
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+  \item 求下网络的最大流；
+  \item 假定每条有向变（原文如此）的容量都大于 $0$，证明：网络中存在从源 $s$ 到汇 $t$ 的有向轨道，等价于最大流量大于 $0$。
+\end{enumerate}
+% 原卷 PDF 中第六、七题的配图互换了位置；此处按解答资料改为正确配对。
+\begin{center}
+\FlowNet{}{}{}{}{}{}{}{}{}
+\end{center}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考网络流算法，2F 算法。
+\begin{itemize}
+  \item 无向轨道 $P(s,t)$，正向边，反向边；
+  \item $e$ 的可增载量 $l(e)=\begin{cases} c(e)-f(e), & e \text{ 是正向边},\\ f(e), & e \text{ 是反向边};\end{cases}$
+  \item $P$ 的可增载量 $l(P)=\min_{e\in E(P)} l(e)$；
+  \item 可增载轨道。
+\end{itemize}
+
+1. 2F 算法（图中黑色数字为容量，红色数字为流量）：
+
+取初始流函数 $f_0$：
+\begin{center}
+\FlowNet{1}{0}{1}{0}{0}{0}{0}{1}{0}
+\end{center}
+计算出一条可增载轨道 $P_0(S,T)=Sv_3v_4T$，且 $l(P_0)=3$。
+
+更新流函数得 $f_1$：
+\begin{center}
+\FlowNet{1}{3}{1}{0}{0}{3}{0}{1}{3}
+\end{center}
+计算出一条可增载轨道 $P_1(S,T)=Sv_1v_3v_4v_2T$，且 $l(P_1)=2$。
+
+更新流函数得 $f_2$：
+\begin{center}
+\FlowNet{3}{3}{1}{2}{0}{5}{2}{3}{3}
+\end{center}
+此时无可增载轨道。得 $Var(f^*)=Var(f_2)=6$。
+
+2. 证明：
+
+网络中存在从源 $s$ 到汇 $t$ 的有向轨道 $\Longrightarrow$ 最大流量大于 $0$：
+
+网络中存在从源 $s$ 到汇 $t$ 的有向轨道 $P(s,t)$，设轨道上的边的容量的最小值为 $b$，则 $b>0$。设 $f_0$ 表示每条边载量为 $0$ 的流函数，$Var(f_0)=0$，$l(P)\ge b$，所以将 $P(s,t)$ 上每条边增载 $b$ 之后得流函数 $f_1$，有 $Var(f^*)\ge Var(f_1)=b>0$。即最大流量大于 $0$。
+
+最大流量大于 $0$ $\Longrightarrow$ 网络中存在从源 $s$ 到汇 $t$ 的有向轨道：
+
+使用反证法：假设网络中不存在存在从源 $s$ 到汇 $t$ 的有向轨道。设 $f_0$ 表示每条边载量为 $0$ 的流函数，对于任意一条无向轨道 $P(s,t)$，存在反向边 $e_0$，且 $f_0(e_0)=0$，所以 $l(P)\le l(e_0)=f(e_0)=0$。所以无可增载轨道。所以 $Var(f^*)=Var(f_0)=0$，这与最大流量大于零矛盾。
+\end{examans}
+
+\item[\textbf{七、}]
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+  \item 给出下图的邻接矩阵，并通过邻接矩阵求出可达矩阵，由此给出该图的强连通片；
+  \item 假设有向图 $D$ 是单向连通图。证明：任给 $S\subseteq V(D)$，$S\neq\varnothing$，都存在顶点 $v\in S$，使得 $v$ 可达 $S$ 中的任意一个顶点。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \node[gv,label=above:$v_1$] (v1) at (0,2.6) {};
+  \node[gv,label=above:$v_3$] (v3) at (3,2.6) {};
+  \node[gv,label=below:$v_2$] (v2) at (0,0) {};
+  \node[gv,label=below:$v_4$] (v4) at (3,0) {};
+  \draw[->] (v1) -- (v2);
+  \draw[->] (v2) -- (v3);
+  \draw[->] (v3) -- (v4);
+  \draw[->] (v2) -- (v4);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考邻接矩阵的表示，可达性算法，可达性矩阵含义。
+
+解答资料所附图中，$v_2$ 与 $v_4$ 之间的边被用红笔改为由 $v_4$ 指向 $v_2$（如下图），以下邻接矩阵按此计算：
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \node[gv,label=above:$v_1$] (v1) at (0,2.6) {};
+  \node[gv,label=above:$v_3$] (v3) at (3,2.6) {};
+  \node[gv,label=below:$v_2$] (v2) at (0,0) {};
+  \node[gv,label=below:$v_4$] (v4) at (3,0) {};
+  \draw[->] (v1) -- (v2);
+  \draw[->] (v2) -- (v3);
+  \draw[->] (v3) -- (v4);
+  \draw (v4) -- (v2);
+  \draw[->,red,thick] (0.8,0) -- (v2);
+\end{tikzpicture}
+\end{center}
+
+1. 邻接矩阵：$\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&1&0&0\end{pmatrix}$。
+
+Warshall 算法计算可达性矩阵：$\nu=4$。
+\[
+R^0=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&1&0&0\end{pmatrix},\ \text{计算 } R_1 \text{ 得，}\
+R^1=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&1&0&0\end{pmatrix},\ \text{计算 } R^2 \text{ 得 }
+R^2=\begin{pmatrix}0&1&1&0\\0&0&1&0\\0&0&0&1\\0&1&1&0\end{pmatrix},
+\]
+再计算 $R^3$ 得
+\[
+R^3=\begin{pmatrix}0&1&1&1\\0&0&1&1\\0&0&0&1\\0&1&1&1\end{pmatrix},\ \text{再计算 } R^4 \text{ 得 }
+R^4=\begin{pmatrix}0&1&1&1\\0&1&1&1\\0&1&1&1\\0&1&1&1\end{pmatrix}.
+\]
+即可达性矩阵为 $R(D)=\begin{pmatrix}0&1&1&1\\0&1&1&1\\0&1&1&1\\0&1&1&1\end{pmatrix}$。
+
+强连通片为 $v_2,v_3,v_4$ 的顶点导出子图。
+
+2. 证明：由于有向图 $D$ 是单向连通图，所以可达性矩阵满足 $r_{ij}\vee r_{ji}=1$。
+
+不妨设 $S=\{v_1,v_2,\dots,v_s\}$。下面只考虑可达性矩阵的前 $s$ 行的前 $s$ 列即可，记为 $A$。
+
+证明存在顶点 $v\in S$，使得 $v$ 可达 $S$ 中的任意一个顶点。即证，$A$ 中存在一行，除对角线位置外全为 $1$。
+
+考虑第 $i$ 行，若除对角线位置外全为 $1$，得证。否则不妨设 $a_{ij}=0$，则 $v_i$ 可达的顶点，均不可达 $v_j$，即若 $a_{ix}=1$ 则 $a_{xj}=0$，则 $a_{jx}=1$。又 $\because a_{ij}=0$，$\therefore a_{ji}=1$。至此得到第 $j$ 行的 $1$ 至少比第 $i$ 行多一个。若第 $j$ 行不是除对角线位置外全为 $1$，则可重复上述分析，找到比第 $j$ 行还多的行，依次类推，$s-1$ 步之内可得必有一行除对角线位置外全为 $1$。得证。
+\end{examans}
+
+\item[\textbf{八、}]
+\begin{examq}
+若 $M$ 与 $M'$ 都是图 $G$ 的完备匹配，则边导出子图 $G[M\oplus M']$ 的每个连通片都是 $M$ 与 $M'$ 交替出现的偶圈。
+\end{examq}
+\begin{examans}
+\textbf{助教复习提要}：考匹配，完备匹配的含义。
+
+证明：考虑 $G$ 的子图 $G'=M\cup M'$。在 $G'$ 中对边着色，属于 $M$ 中的边着红色，$M'$ 中的边着蓝色，去掉染了两种颜色的边，再去掉度数为 $0$ 的点，得到的图即是 $G[M\oplus M']$。
+
+在 $M$ 中每个点的度数均为 $1$，即每个点只有一条邻边。在 $M'$ 中同样。所以在 $G'$ 中每个点的邻边最多为 $2$，即 $G'$ 中顶点度数最大为 $2$。
+
+不妨设 $\deg_{G'}(u)=1$，$u$ 关联的边为 $e=uv$。则 $e\in M$ 且 $e\in M'$，$\therefore \deg_{G'}(v)=1$，$e$ 被着两种颜色，所以 $u,v,e$ 被从 $G'$ 中去掉。由 $u$ 的任意性。所以 $G[M\oplus M']$ 中点的度数均为 $2$，所以 $G[M\oplus M']$ 的每个连通片均是圈。
+
+由于 $G[M\oplus M']$ 中每个顶点的两个邻边分别来自 $M,M'$，所以被染了两种不同颜色。所以 $G[M\oplus M']$ 可以 2-边正常着色，所以 $G[M\oplus M']$ 不含奇圈，所以 $G[M\oplus M']$ 的每个连通片均是偶圈。
+
+又由染色结果可知，$G[M\oplus M']$ 的每个连通片都是 $M$ 与 $M'$ 交替出现的偶圈。
+\end{examans}
+\end{enumerate}
+\end{document}

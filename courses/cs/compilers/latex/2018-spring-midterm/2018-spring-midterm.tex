@@ -1,0 +1,653 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷追加：自动机/项目集作图
+\usetikzlibrary{automata}
+\tikzset{
+  every state/.style={draw, circle, minimum size=7mm, inner sep=0pt, font=\small},
+  itm/.style={draw, rectangle, align=center, font=\footnotesize, inner sep=3pt},
+  fa/.style={->, >=Stealth, auto, initial text=},
+}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期编译原理期中试卷}
+
+\begin{enumerate}[label=\arabic*、]
+
+% ---------------------------------------------------------------- 1
+\item
+\begin{examq}
+共（15 分）
+
+构造识别正规式 $10\mid(0\mid 11)0^{*}1$ 的极小化 DFA M。
+\end{examq}
+\begin{examans}
+首先构造识别该正规式的 NFA：
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial] (s0) at (0,0) {$S_0$};
+\node[state] (s1) at (2.6,1.5) {$S_1$};
+\node[state,accepting] (s6) at (7.2,1.5) {$S_6$};
+\node[state] (s2) at (1,-1.5) {$S_2$};
+\node[state] (s3) at (3.4,-1.5) {$S_3$};
+\node[state] (s4) at (5.5,-1.5) {$S_4$};
+\node[state] (s5) at (7.2,-0.2) {$S_5$};
+\path (s0) edge node {1} (s1)
+      (s1) edge node {0} (s6)
+      (s0) edge node[swap] {1} (s2)
+      (s0) edge node {0} (s3)
+      (s2) edge node[swap] {1} (s3)
+      (s3) edge node[swap] {$\varepsilon$} (s4)
+      (s4) edge[loop above] node {0} ()
+      (s4) edge node[swap] {$\varepsilon$} (s5)
+      (s5) edge node[swap] {1} (s6);
+\end{tikzpicture}
+\end{center}
+
+用子集构造法构造对应 DFA：
+\begin{center}
+\begin{tabular}{cc}
+子集 & DFA 状态\\
+$\{S_0\}$ & $S_0$\\
+$\{S_3,S_4,S_5\}$ & $S_1$\\
+$\{S_1,S_2\}$ & $S_2$\\
+$\{S_4,S_5\}$ & $S_3$\\
+$\{S_6\}$ & $S_4$
+\end{tabular}
+\qquad
+\begin{tikzpicture}[fa,baseline=(t0.base)]
+\node[state,initial] (t0) at (0,0) {$S_0$};
+\node[state] (t1) at (2,1.2) {$S_1$};
+\node[state] (t2) at (2,-1.2) {$S_2$};
+\node[state] (t3) at (4.5,1.2) {$S_3$};
+\node[state,accepting] (t4) at (4.5,-1.2) {$S_4$};
+\path (t0) edge node {0} (t1)
+      (t0) edge node[swap] {1} (t2)
+      (t1) edge node {0} (t3)
+      (t3) edge[loop right] node {0} ()
+      (t3) edge node {1} (t4)
+      (t1) edge node[pos=0.35] {1} (t4)
+      (t2) edge node {1} (t1)
+      (t2) edge node[swap] {0} (t4);
+\end{tikzpicture}
+\end{center}
+
+对该 DFA 应用极小化方法：
+
+有划分 $I_0=\{0,1,2,3\}$，$I_4=\{4\}$；
+
+$\xrightarrow{0}$：$I_0=\{0,1,3\}$，$I_2=\{2\}$，$I_4=\{4\}$；
+
+$\xrightarrow{1}$：$I_0=\{0\}$，$I_1=\{1,3\}$，$I_2=\{2\}$，$I_4=\{4\}$。
+
+得极小化 DFA M：
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial] (m0) at (0,0) {$S_0$};
+\node[state] (m1) at (2,1.4) {$S_1$};
+\node[state] (m2) at (2,-1.4) {$S_2$};
+\node[state,accepting] (m4) at (4,0) {$S_4$};
+\path (m0) edge node {0} (m1)
+      (m0) edge node[swap] {1} (m2)
+      (m1) edge[loop above] node {0} ()
+      (m1) edge node {1} (m4)
+      (m2) edge node {1} (m1)
+      (m2) edge node[swap] {0} (m4);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+% ---------------------------------------------------------------- 2
+\item
+\begin{examq}
+共（10 分）
+
+针对正规集 $L=\{$0 和 1 的个数均为偶数的 0-1 串$\}$：
+\begin{enumerate}[label=(\arabic*)]
+\item 先直接给出识别 $L$ 的极小化 DFA M；
+\item 再给出描述 $L$ 的正规式 R。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 先构造 NFA：
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial,accepting,label=above:{偶 0 偶 1}] (q1) at (0,0) {1};
+\node[state,label=above:{奇 0 偶 1}] (q2) at (3.2,1.6) {2};
+\node[state,label=below:{偶 0 奇 1}] (q3) at (3.2,-1.6) {3};
+\node[state,label=right:{奇 0 奇 1}] (q4) at (6.4,0) {4};
+\path (q1) edge[bend left=15] node {0} (q2)
+      (q2) edge[bend left=15] node {0} (q1)
+      (q2) edge[bend left=15] node {1} (q4)
+      (q4) edge[bend left=15] node {1} (q2)
+      (q1) edge[bend left=15] node {1} (q3)
+      (q3) edge[bend left=15] node {1} (q1)
+      (q3) edge[bend left=15] node {0} (q4)
+      (q4) edge[bend left=15] node {0} (q3);
+\end{tikzpicture}
+\end{center}
+已为 DFA。
+
+极小化：终态集合 $I_0=\{1\}$，非终态集合 $I_1=\{2,3,4\}$。
+
+$2\xrightarrow{0}1\in I_0$，$3\xrightarrow{0}4\in I_1$，$4\xrightarrow{0}3\in I_1$，
+
+$\therefore$ $I_1$ 分为 $I_2=\{2\}$，$I_3=\{3,4\}$。
+
+又 $\because$ $3\xrightarrow{1}1\in I_0$，$4\xrightarrow{1}2\in I_2$，
+
+$\therefore$ $I_3$ 划分为 $I_4=\{3\}$，$I_5=\{4\}$。
+
+$\therefore$ M 为
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial,accepting] (q1) at (0,0) {1};
+\node[state] (q2) at (3.2,1.6) {2};
+\node[state] (q3) at (3.2,-1.6) {3};
+\node[state] (q4) at (6.4,0) {4};
+\path (q1) edge[bend left=15] node {0} (q2)
+      (q2) edge[bend left=15] node {0} (q1)
+      (q2) edge[bend left=15] node {1} (q4)
+      (q4) edge[bend left=15] node {1} (q2)
+      (q1) edge[bend left=15] node {1} (q3)
+      (q3) edge[bend left=15] node {1} (q1)
+      (q3) edge[bend left=15] node {0} (q4)
+      (q4) edge[bend left=15] node {0} (q3);
+\end{tikzpicture}
+\end{center}
+
+(2) 添加新的开始和接受状态后，先去掉状态 2，得
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial] (s) at (0,0) {};
+\node[state] (q1) at (2,0) {1};
+\node[state,accepting] (f) at (0.4,-1.5) {};
+\node[state] (q4) at (6,0) {4};
+\node[state] (q3) at (4,-2.6) {3};
+\path (s) edge node {$\varepsilon$} (q1)
+      (q1) edge node {$\varepsilon$} (f)
+      (q1) edge[loop above] node {00} ()
+      (q4) edge[bend right=12] node[swap] {10} (q1)
+      (q1) edge[bend right=12] node[swap] {01} (q4)
+      (q4) edge[loop above] node {11} ()
+      (q1) edge[bend left=15] node {1} (q3)
+      (q3) edge[bend left=15] node {1} (q1)
+      (q3) edge[bend left=15] node {0} (q4)
+      (q4) edge[bend left=15] node {0} (q3);
+\end{tikzpicture}
+\end{center}
+再去掉状态 3，得
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial] (s) at (0,0) {};
+\node[state] (q1) at (2,0) {1};
+\node[state,accepting] (f) at (0.4,-1.5) {};
+\node[state] (q4) at (5.5,0) {4};
+\path (s) edge node {$\varepsilon$} (q1)
+      (q1) edge node {$\varepsilon$} (f)
+      (q1) edge[loop above] node {00} ()
+      (q1) edge[loop below] node {11} ()
+      (q1) edge[bend left=12] node {$10\mid 01$} (q4)
+      (q4) edge[bend left=12] node {$10\mid 01$} (q1)
+      (q4) edge[loop above] node {11} ()
+      (q4) edge[loop below] node {00} ();
+\end{tikzpicture}
+\end{center}
+再去掉状态 4，得正规式为
+\[
+\bigl\{(11\mid 00)^{*}\,[(10\mid 01)(11\mid 00)^{*}(10\mid 01)]^{*}\bigr\}^{*}
+\]
+即
+\[
+[(11\mid 00)\mid(10\mid 01)(11\mid 00)^{*}(10\mid 01)]^{*}
+\]
+（式中 $11\mid 00$ 两侧的括号为批改者红笔所加。）
+
+\medskip
+\textbf{另一份答卷的解法：}
+
+(1) 极小化 DFA：
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial,accepting] (p0) at (0,0) {$S_0$};
+\node[state] (p1) at (2.2,1.4) {$S_1$};
+\node[state] (p2) at (2.2,-1.4) {$S_2$};
+\node[state] (p3) at (4.4,0) {$S_3$};
+\path (p0) edge[bend left=12] node {0} (p1)
+      (p1) edge[bend left=12] node {0} (p0)
+      (p1) edge[bend left=12] node {1} (p3)
+      (p3) edge[bend left=12] node {1} (p1)
+      (p0) edge[bend left=12] node {1} (p2)
+      (p2) edge[bend left=12] node {1} (p0)
+      (p2) edge[bend left=12] node {0} (p3)
+      (p3) edge[bend left=12] node {0} (p2);
+\end{tikzpicture}
+\end{center}
+
+(2) 增加新的开始状态 S 和终止状态 T，它们分别经 $\varepsilon$ 指向 $S_0$ 和经 $\varepsilon$ 离开 $S_0$。
+
+删去 $S_3$：$S_1$ 上得自环 11，$S_2$ 上得自环 00，$S_1$ 与 $S_2$ 之间得到标记为 10 和 01 的两条边。
+
+删去 $S_2$：$S_0$ 上得自环 $1(00)^{*}1$；$S_1$ 上除自环 11 外又得自环 $10(00)^{*}01$；$S_0$ 与 $S_1$ 之间除原有的两条 0 边外，又得到标记为 $10(00)^{*}1$ 和 $1(00)^{*}01$ 的两条边。
+
+删去 $S_1$：$S_0$ 上得自环 $1(00)^{*}1$ 与 $(0\mid 1(00)^{*}01)(11\mid 10(00)^{*}01)(0\mid 1(00)^{*}01)$，其中最后一个因子里的 $1(00)^{*}01$ 被批改者红笔划去，改为 $10(00)^{*}1$。
+
+得正规式：
+\[
+\bigl(\,((0\mid 1(00)^{*}01)(11\mid 10(00)^{*}01)(0\mid 10(00)^{*}1))\mid(1(00)^{*}1)\,\bigr)^{*}
+\]
+（其中 $10(00)^{*}1$ 为红笔更正；中间因子 $(11\mid 10(00)^{*}01)$ 后缺少 ${}^{*}$，原文如此。）
+\end{examans}
+
+% ---------------------------------------------------------------- 3
+\item
+\begin{examq}
+共（20 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 给出产生可被 5 整除的二进制串集（含空串）的上下文无关文法 G0；
+\item 并针对 G0，给出 First 与 Follow 集合，LL(1) 分析表；
+\item 为 G0 设计相应的递归下降分析程序。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1)
+\[
+\begin{aligned}
+S&\to 0S\mid 1A\mid\varepsilon\\
+A&\to 0B\mid 1C\\
+B&\to 1S\mid 0D\\
+C&\to 0A\mid 1B\\
+D&\to 0C\mid 1D
+\end{aligned}
+\]
+（对应 DFA：批改者在 $S,A,B,C,D$ 旁用红笔标注了余数 0、1、2、3、4。）
+\begin{center}
+\begin{tikzpicture}[fa]
+\node[state,initial,accepting] (S) at (0,0) {$S$};
+\node[state] (B) at (3,0) {$B$};
+\node[state] (D) at (6,0) {$D$};
+\node[state] (A) at (1.5,-1.8) {$A$};
+\node[state] (C) at (4.5,-1.8) {$C$};
+\path (S) edge[loop above] node {0} ()
+      (S) edge node[swap] {1} (A)
+      (B) edge node[swap] {1} (S)
+      (A) edge node {0} (B)
+      (B) edge node {0} (D)
+      (D) edge[loop above] node {1} ()
+      (D) edge node {0} (C)
+      (C) edge node[swap] {1} (B)
+      (A) edge[bend right=15] node[swap] {1} (C)
+      (C) edge[bend right=15] node[swap] {0} (A);
+\end{tikzpicture}
+\end{center}
+
+(2) $\mathrm{First}(S)=\{0,1,\varepsilon\}$，
+
+$\mathrm{First}(A)=\mathrm{First}(B)=\mathrm{First}(C)=\mathrm{First}(D)=\{0,1\}$，
+
+$\mathrm{Follow}(S)=\mathrm{Follow}(A)=\mathrm{Follow}(B)=\mathrm{Follow}(C)=\mathrm{Follow}(D)=\{\$\}$。
+
+LL(1) 分析表：
+\begin{center}
+\begin{tabular}{c|ccc}
+ & 0 & 1 & \$\\\hline
+$S$ & $S\to 0S$ & $S\to 1A$ & $S\to\varepsilon$\\
+$A$ & $A\to 0B$ & $A\to 1C$ & \\
+$B$ & $B\to 0D$ & $B\to 1S$ & \\
+$C$ & $C\to 0A$ & $C\to 1B$ & \\
+$D$ & $D\to 0C$ & $D\to 1D$ &
+\end{tabular}
+\end{center}
+
+(3)
+\begin{verbatim}
+void match(terminal t){
+    if(lookahead == t) lookahead = nextToken();
+    else error();
+}
+void S(){
+    if(lookahead == '0'){ match('0'); S(); }
+    else if(lookahead == '1'){ match('1'); A(); }
+    else if(lookahead == '$'){ succeed(); }
+    else error();
+}
+void A(){
+    if(lookahead == '0'){ match('0'); B(); }
+    else if(lookahead == '1'){ match('1'); C(); }
+    else error();
+}
+void B(){
+    if(lookahead == '0'){ match('0'); D(); }
+    else if(lookahead == '1'){ match('1'); S(); }
+    else error();
+}
+void C(){
+    if(lookahead == '0'){ match('0'); A(); }
+    else if(lookahead == '1'){ match('1'); B(); }
+    else error();
+}
+void D(){
+    if(lookahead == '0'){ match('0'); C(); }
+    else if(lookahead == '1'){ match('1'); D(); }
+    else error();
+}
+\end{verbatim}
+\end{examans}
+
+% ---------------------------------------------------------------- 4
+\item
+\begin{examq}
+共（20 分）
+
+文法 G1 和 G2 中有一个是二义性文法，另一个是非二义性文法。
+\begin{center}
+\fbox{\begin{minipage}{0.4\textwidth}
+文法 G1，S 为开始符号。\\
+$S\to aBS\mid bAS$\\
+$S\to\varepsilon$\\
+$A\to a\mid bAA$\\
+$B\to b\mid aBB$
+\end{minipage}}\hfill
+\fbox{\begin{minipage}{0.4\textwidth}
+文法 G2，S 为开始符号。\\
+$S\to aB\mid bA$\\
+$S\to\varepsilon$\\
+$A\to aS\mid bAA$\\
+$B\to bS\mid aBB$
+\end{minipage}}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 针对其中的二义性文法，用串 abaabb（答卷上均手写更正为 aababb）证明其二义性；
+\item 针对其中的非二义性文法，给出读过活前缀 aBaaBB 经过的所有 LR(0) 项目集簇。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 文法 G2 是二义的，因为它对 aababb 有两个最左推导：
+\begin{align*}
+S&\underset{lm}{\Rightarrow}aB\underset{lm}{\Rightarrow}aaBB\underset{lm}{\Rightarrow}aabSB\underset{lm}{\Rightarrow}aabB\underset{lm}{\Rightarrow}aabaBB\underset{lm}{\Rightarrow}aababSB\\
+&\underset{lm}{\Rightarrow}aababB\underset{lm}{\Rightarrow}aababbS\underset{lm}{\Rightarrow}aababb\\[4pt]
+S&\underset{lm}{\Rightarrow}aB\underset{lm}{\Rightarrow}aaBB\underset{lm}{\Rightarrow}aabSB\underset{lm}{\Rightarrow}aabaBB\underset{lm}{\Rightarrow}aababSB\\
+&\underset{lm}{\Rightarrow}aababB\underset{lm}{\Rightarrow}aababbS\underset{lm}{\Rightarrow}aababb
+\end{align*}
+对应的两棵语法树（另一份答卷所画）：
+\begin{center}
+\begin{tikzpicture}[level distance=9mm,
+  level 1/.style={sibling distance=20mm},
+  level 2/.style={sibling distance=20mm},
+  level 3/.style={sibling distance=11mm},
+  level 4/.style={sibling distance=6mm}]
+\node {$S$}
+  child {node {$a$}}
+  child {node {$B$}
+    child {node {$a$}}
+    child {node {$B$}
+      child {node {$b$}}
+      child {node {$S$} child {node {$\varepsilon$}}}}
+    child {node {$B$}
+      child {node {$a$}}
+      child {node {$B$}
+        child {node {$b$}}
+        child {node {$S$} child {node {$\varepsilon$}}}}
+      child {node {$B$}
+        child {node {$b$}}
+        child {node {$S$} child {node {$\varepsilon$}}}}}};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[level distance=9mm,
+  level 1/.style={sibling distance=14mm},
+  level 2/.style={sibling distance=14mm},
+  level 3/.style={sibling distance=9mm},
+  level 4/.style={sibling distance=9mm}]
+\node {$S$}
+  child {node {$a$}}
+  child {node {$B$}
+    child {node {$a$}}
+    child {node {$B$}
+      child {node {$b$}}
+      child {node {$S$}
+        child {node {$a$}}
+        child {node {$B$}
+          child {node {$b$}}
+          child {node {$S$} child {node {$\varepsilon$}}}}}}
+    child {node {$B$}
+      child {node {$b$}}
+      child {node {$S$} child {node {$\varepsilon$}}}}};
+\end{tikzpicture}
+\end{center}
+
+(2)
+
+$I_0$：$S\to\cdot aBS$，$S\to\cdot bAS$，$S\to\cdot$
+
+$I_1$：$S\to a\cdot BS$，$B\to\cdot b$，$B\to\cdot aBB$
+
+$I_2$：$S\to aB\cdot S$，$S\to\cdot aBS$，$S\to\cdot bAS$，$S\to\cdot$
+
+$I_3$：$B\to a\cdot BB$，$B\to\cdot b$，$B\to\cdot aBB$
+
+$I_4$：$B\to aB\cdot B$，$B\to\cdot b$，$B\to\cdot aBB$
+
+$I_5$：$B\to aBB\cdot$
+
+其中有转换关系：
+\begin{center}
+\begin{tikzpicture}[->,>=Stealth]
+\node[itm] (I0) at (0,0) {$S\to\cdot aBS$\\ $S\to\cdot bAS$\\ $S\to\cdot$\\ $I_0$};
+\node[itm] (I1) at (4,0) {$S\to a\cdot BS$\\ $B\to\cdot b$\\ $B\to\cdot aBB$\\ $I_1$};
+\node[itm] (I2) at (8.5,-0.4) {$S\to aB\cdot S$\\ $S\to\cdot aBS$\\ $S\to\cdot bAS$\\ $S\to\cdot$\\ $I_2$};
+\node[itm] (I3) at (4,-3.2) {$B\to a\cdot BB$\\ $B\to\cdot b$\\ $B\to\cdot aBB$\\ $I_3$};
+\node[itm] (I4) at (8.5,-3.6) {$B\to aB\cdot B$\\ $B\to\cdot b$\\ $B\to\cdot aBB$\\ $I_4$};
+\node[itm] (I5) at (8.5,-6) {$B\to aBB\cdot$\\ $I_5$};
+\draw (I0) -- node[above] {$a$} (I1);
+\draw (I1) -- node[above] {$B$} (I2);
+\draw (I2) to[bend left=30] node[below] {$a$} (I1);
+\draw (I1) -- node[left] {$a$} (I3);
+\draw (I3) -- node[above] {$B$} (I4);
+\draw (I4) -- node[right] {$B$} (I5);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+% ---------------------------------------------------------------- 5
+\item
+\begin{examq}
+共（20 分）
+
+针对右图中的文法 G3，
+\begin{center}
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}[label=(\arabic*)]
+\item 给出 LR(1) 项目集簇；
+\item G3 是否为 SLR(1) 文法？
+\item G3 是否为 LALR(1) 文法？
+\item G3 是否为 LR(1) 文法？
+\end{enumerate}
+\end{minipage}\hfill
+\fbox{\begin{minipage}[t]{0.35\textwidth}
+文法 G3，S 为开始符号。\\
+$S\to A$\\
+$A\to bB$\\
+$B\to cC$\\
+$B\to cCe$\\
+$C\to dA$\\
+$A\to a$
+\end{minipage}}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) LR(1) 项目集簇如下（取自一份答卷；$S'\to\cdot S,\ \$$ 为批改者在 $I_0$ 上红笔补加，其 $S$ 转移取自另一份答卷；另一份答卷在与 $I_{14}$ 对应的项目集上方标有 ($*$)）：
+\begin{center}
+\begin{tikzpicture}[->,>=Stealth]
+\node[itm] (I0) at (0,0) {$S'\to\cdot S,\ \$$\\ $S\to\cdot A,\ \$$\\ $A\to\cdot bB,\ \$$\\ $A\to\cdot a,\ \$$\\ $I_0$};
+\node[itm] (Sp) at (4.4,1.3) {$S'\to S\cdot,\ \$$};
+\node[itm] (I1) at (4.4,0) {$S\to A\cdot,\ \$$\\ $I_1$};
+\node[itm] (I3) at (4.4,-1.3) {$A\to a\cdot,\ \$$\\ $I_3$};
+\node[itm] (I2) at (0,-3.3) {$A\to b\cdot B,\ \$$\\ $B\to\cdot cC,\ \$$\\ $B\to\cdot cCe,\ \$$\\ $I_2$};
+\node[itm] (I4) at (4.4,-3.3) {$A\to bB\cdot,\ \$$\\ $I_4$};
+\node[itm] (I5) at (0,-6.3) {$B\to c\cdot C,\ \$$\\ $B\to c\cdot Ce,\ \$$\\ $C\to\cdot dA,\ \$/e$\\ $I_5$};
+\node[itm] (I6) at (4.4,-6.3) {$B\to cC\cdot,\ \$$\\ $B\to cC\cdot e,\ \$$\\ $I_6$};
+\node[itm] (I8) at (8.6,-6.3) {$B\to cCe\cdot,\ \$$\\ $I_8$};
+\node[itm] (I7) at (0,-9.3) {$C\to d\cdot A,\ \$/e$\\ $A\to\cdot bB,\ \$/e$\\ $A\to\cdot a,\ \$/e$\\ $I_7$};
+\node[itm] (I9) at (4.4,-8.7) {$C\to dA\cdot,\ \$/e$\\ $I_9$};
+\node[itm] (I11) at (4.4,-10.1) {$A\to a\cdot,\ \$/e$\\ $I_{11}$};
+\node[itm] (I10) at (0,-12.3) {$A\to b\cdot B,\ \$/e$\\ $B\to\cdot cC,\ \$/e$\\ $B\to\cdot cCe,\ \$/e$\\ $I_{10}$};
+\node[itm] (I12) at (4.4,-12.3) {$A\to bB\cdot,\ \$/e$\\ $I_{12}$};
+\node[itm] (I13) at (0,-15.3) {$B\to c\cdot C,\ \$/e$\\ $B\to c\cdot Ce,\ \$/e$\\ $C\to\cdot dA,\ \$/e$\\ $I_{13}$};
+\node[itm] (I14) at (4.4,-15.3) {$B\to cC\cdot,\ \$/e$\\ $B\to cC\cdot e,\ \$/e$\\ $I_{14}$};
+\node[itm] (I15) at (8.6,-15.3) {$B\to cCe\cdot,\ \$/e$\\ $I$\textcolor{red}{[原卷字迹不清]}};
+\draw (I0.east) -- node[above,font=\small] {$S$} (Sp.west);
+\draw (I0) -- node[above,font=\small] {$A$} (I1);
+\draw (I0.east) -- node[below,font=\small] {$a$} (I3.west);
+\draw (I0) -- node[left,font=\small] {$b$} (I2);
+\draw (I2) -- node[above,font=\small] {$B$} (I4);
+\draw (I2) -- node[left,font=\small] {$c$} (I5);
+\draw (I5) -- node[above,font=\small] {$C$} (I6);
+\draw (I6) -- node[above,font=\small] {$e$} (I8);
+\draw (I5) -- node[left,font=\small] {$d$} (I7);
+\draw (I7.east) -- node[above,font=\small] {$A$} (I9.west);
+\draw (I7.east) -- node[below,font=\small] {$a$} (I11.west);
+\draw (I7) -- node[left,font=\small] {$b$} (I10);
+\draw (I10) -- node[above,font=\small] {$B$} (I12);
+\draw (I10) -- node[left,font=\small] {$c$} (I13);
+\draw (I13) -- node[above,font=\small] {$C$} (I14);
+\draw (I14) -- node[above,font=\small] {$e$} (I15);
+\draw (I13.west) -- ++(-0.7,0) |- node[pos=0.25,left,font=\small] {$d$} (I7.west);
+\end{tikzpicture}
+\end{center}
+
+(2)(3)(4) \textcolor{red}{[原卷字迹不清]}（此处有一块被涂抹遮盖）
+
+在 LR(1) 项目集 $I_{14}$ 中，$B\to cC\cdot,\ \$/e$ 和 $B\to cC\cdot e,\ \$/e$ 存在移进—归约冲突，所以文法 G3 不是 LR(1) 文法，因此也绝不是 LALR(1)、SLR(1) 文法。
+
+\medskip
+另一份答卷：这个文法不是 SLR(1) 文法，不是 LALR(1) 文法，不是 LR(1) 文法。对串 bcdbcdae 的分析，有
+\begin{gather*}
+S\Rightarrow A\Rightarrow bB\Rightarrow bcC\Rightarrow bcdA\Rightarrow bcdbB\Rightarrow bcdbcCe\Rightarrow bcdbcdAe\Rightarrow bcdbcdae\\
+S\Rightarrow A\Rightarrow bB\Rightarrow bcCe\Rightarrow bcdAe\Rightarrow bcdbBe\Rightarrow bcdbcCe\Rightarrow bcdbcdAe\Rightarrow bcdbcdae
+\end{gather*}
+故这个文法是二义性文法，故不是 LR(1)、LALR(1)、SLR(1) 文法。
+
+同样，对 ($*$) 式，不论是 LR(1)、LALR(1)、SLR(1) 文法，都不能判断对于输入的 $e$ 是归约还是移进，存在归约—移进冲突，故不是 LR(1)、LALR(1)、SLR(1) 文法。
+\end{examans}
+
+% ---------------------------------------------------------------- 6
+\item
+\begin{examq}
+共（15 分）
+
+针对以下 C/C++ 程序：
+\begin{verbatim}
+int j,a[10];
+void main()
+{
+        int *p = a;
+        for(j=0; j<10 ;++j) a[j] = 0; //语句1
+        for(j=0; j<10 ;++j) _______________;//语句2
+        for(j=0; j<10 ;++j) cout << a[j] << "  ";//语句3
+}
+\end{verbatim}
+在语句 2 的下划线处，分别进行如下三种操作：
+
+(1) \verb|*p++ = j * 10|\qquad (2) \verb|++*p = j * 10|\qquad (3) \verb|++*p++ = j * 10|
+
+试分别给出语句 3 的输出结果。
+\end{examq}
+\begin{examans}
+\begin{tabular}{l*{10}{c}}
+(1) & 0 & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90\\
+(2) & 90 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+(3) & 0 & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90
+\end{tabular}
+\end{examans}
+
+\end{enumerate}
+\end{document}

@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义：选项排版
+\newcommand{\fourch}[4]{\par\noindent\makebox[0.24\linewidth][l]{A.~#1}\makebox[0.24\linewidth][l]{B.~#2}\makebox[0.24\linewidth][l]{C.~#3}\makebox[0.24\linewidth][l]{D.~#4}\par}
+\newcommand{\twoch}[4]{\par\noindent\makebox[0.48\linewidth][l]{A.~#1}\makebox[0.48\linewidth][l]{B.~#2}\par\noindent\makebox[0.48\linewidth][l]{C.~#3}\makebox[0.48\linewidth][l]{D.~#4}\par}
+\begin{document}
+\ExamTitle{2008 年春季学期原子物理测验试卷（选择题）}
+
+\begin{flushright}2008/05/21\end{flushright}
+
+\section*{选择题}
+\begin{enumerate}
+\item
+\begin{examq}
+Li 原子（$Z=3$）从 3P 态向基态跃迁时，能产生的谱线条数为（不考虑精细结构）：
+\fourch{1 条；}{3 条；}{4 条；}{6 条。}
+\end{examq}
+\item
+\begin{examq}
+假定氢原子中的电子向较大半径的轨道跃迁，则下面各量的变化情况为：
+\begin{enumerate}[label=\Alph*.]
+\item 角动量、总能量、动能及旋转频率都增加；
+\item 角动量、总能量及动能增加，而旋转频率减少；
+\item 角动量、总能量及旋转频率增加，而动能减少；
+\item 角动量及总能量增加，而动能及旋转频率减少。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+如果氢原子中质子与电子的电荷值都加倍，则由 $n=2$ 跃迁到 $n=1$ 所产生的辐射光子能量将乘以下列哪个数？
+\fourch{1；}{32；}{4；}{16。}
+\end{examq}
+\item
+\begin{examq}
+氢原子和氦原子的里德伯态从 $n=109$ 到 $n=108$ 的跃迁发出的光子波长之比 $\lambda_{\mathrm{H}}/\lambda_{\mathrm{He}}$ 约等于：
+\fourch{1/4；}{1/2；}{1；}{4。}
+\end{examq}
+\item
+\begin{examq}
+已知里德伯原子的结合能 $|E_n|$ 正比于 $n^{-2}$，而相邻能级间隔 $\Delta E_n$ 则正比于：
+\fourch{$n^{-2}$；}{$n^{-3}$；}{$n^{-1}$；}{$n$。}
+\end{examq}
+\item
+\begin{examq}
+正电子与电子相遇可形成一种类氢结构的“电子偶素”。其电离能等于：
+\fourch{13.6\,eV；}{10.2\,eV；}{6.8\,eV；}{5.1\,eV。}
+\end{examq}
+\item
+\begin{examq}
+密立根是通过以下方法来测定电子电荷的：
+\begin{enumerate}[label=\Alph*.]
+\item 测量电子束在电场和磁场中的偏转；
+\item 利用威尔逊云室，测定过饱和蒸汽雾滴的数目和总电量；
+\item 测量极小带电油滴在重力、空气浮力和阻力以及已知电场作用下运动时的收尾速率；
+\item 采用电解方法测量电解一定量物质所需要的电量。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+在卢瑟福的 $\alpha$ 粒子散射实验中，碰撞参数 $b$ 与 $\alpha$ 粒子的散射角 $\theta$ 相对应，则截面 $2\pi b|\mathrm{d}b|$ 表示：
+\begin{enumerate}[label=\Alph*.]
+\item 单位面积靶内一个原子使 $\alpha$ 粒子散射、且散射角等于 $\theta$ 的概率；
+\item 单位面积靶内一个原子使 $\alpha$ 粒子散射、且散射角介于 $\theta\to\theta-\mathrm{d}\theta$ 之间的概率；
+\item 单位面积靶内一个原子使 $\alpha$ 粒子散射、且散射角大于或等于 $\theta$ 的概率；
+\item 单位面积靶内一个原子使 $\alpha$ 粒子散射至 $\theta$ 方向单位立体角内的概率。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+原子核式结构模型的提出是为了解释 $\alpha$ 粒子散射实验中：
+\begin{enumerate}[label=\Alph*.]
+\item 绝大多数散射角近 $180^\circ$；
+\item $\alpha$ 粒子只偏 $2^\circ\sim3^\circ$；
+\item 以小角散射为主，也存在大角散射；
+\item 以大角散射为主，也存在小角散射。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+关于原子光谱的特点，下面哪个说法是错误的？
+\begin{enumerate}[label=\Alph*.]
+\item 光谱是线状的，谱线有确定的波长值；
+\item 每一谱线的波数都可以表示成两个光谱项的差；
+\item 不同原子的光谱项的具体形式有所不同；
+\item 同一谱线系中的谱线可以有共同的光谱项；而同一原子不同谱线系中的谱线则没有共同的光谱项。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+若赖曼系、帕邢系和巴耳末系第一条谱线的波长分别为 $\lambda_{\text{赖}}$、$\lambda_{\text{帕}}$ 和 $\lambda_{\text{巴}}$，则它们之间满足：
+\twoch{$\lambda_{\text{赖}}>\lambda_{\text{帕}}>\lambda_{\text{巴}}$；}{$\lambda_{\text{赖}}<\lambda_{\text{帕}}<\lambda_{\text{巴}}$；}{$\lambda_{\text{赖}}<\lambda_{\text{巴}}<\lambda_{\text{帕}}$；}{$\lambda_{\text{巴}}<\lambda_{\text{赖}}<\lambda_{\text{帕}}$。}
+\end{examq}
+\item
+\begin{examq}
+基于德布罗意假设得出的公式 $\lambda=\dfrac{1.226}{\sqrt{U}}\,\mathrm{nm}$ 的适用条件是：
+\twoch{自由电子，非相对论近似；}{一切实物粒子，非相对论近似；}{被电场束缚的电子，相对论结果；}{带电的任何自由粒子，非相对论近似。}
+\end{examq}
+\item
+\begin{examq}
+电子的狭缝衍射实验直到 1961 年才实现，其原因是：
+\twoch{人们怀疑电子具有波动性；}{人们不关心这类实验；}{电子的德布罗意波长太短；}{电子的德布罗意波长太长。}
+\end{examq}
+\item
+\begin{examq}
+不确定关系是微观物质的客观规律，它来源于：
+\twoch{在微观范围轨道概念不适用；}{实物粒子具有波粒二象性；}{对微观体系，目前实验精度不够；}{实验上发现能级有一定宽度。}
+\end{examq}
+\item
+\begin{examq}
+对波函数 $\psi$ 的下列描述，其中不正确的是：
+\begin{enumerate}[label=\Alph*.]
+\item 波函数是对概率密度的一种描述；
+\item 波函数是对粒子统计行为的一种描述；
+\item 波函数必须是有限、连续、单值的；
+\item 由于粒子在整个空间找到的概率为 1，因而波函数绝对值不能大于一。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+在一般情况下，波函数 $\psi$ 本身是
+\begin{enumerate}[label=\Alph*.]
+\item 可以被测量到的；
+\item 不可以被测量到的，能被测量到的只是波函数的实部；
+\item 不可以被测量到的，能被测量到的只是波函数的虚部；
+\item 不可以被测量到的，能被测量到的只是波函数的模方或 $|\psi|^2$。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

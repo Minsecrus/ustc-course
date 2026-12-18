@@ -1,6 +1,6 @@
 # 数学类
 
-> 共 **25** 门课程、**332** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
+> 共 **30** 门课程、**343** 份试卷。每份试卷提供在线阅读页，PDF / LaTeX 源码 / 原始文件均直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
 
 ## 几何与拓扑
 
@@ -16,6 +16,19 @@
 | [黎曼几何](/math/riemannian-geometry/) | 11 | 2016–2026 |
 | [多复变函数论](/math/several-complex-variables/) | 2 | 2020–2021 |
 | [拓扑学（含 H）](/math/topology/) | 20 | 2016–2025 |
+
+## 概率与统计
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [概率论（数院）](/math/probability-sms/) | 1 | 2021–2021 |
+| [时间序列分析](/math/time-series-analysis/) | 1 | 2017–2017 |
+
+## 代数与数论
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [代数学基础](/math/basic-algebra/) | 2 | 2021–2021 |
 
 ## 应数、计算与图论组合
 
@@ -34,6 +47,8 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
+| [复变函数（A/B）](/math/complex-functions/) | 3 | 2019–2022 |
+| [数学物理方程（A/B）](/math/equations-of-mathematical-physics/) | 4 | 2016–2021 |
 | [数学分析 A1](/math/mathematical-analysis-a1/) | 17 | 2015–2026 |
 | [数学分析 A2](/math/mathematical-analysis-a2/) | 23 | 2016–2026 |
 | [数学分析 A3](/math/mathematical-analysis-a3/) | 13 | 2016–2026 |

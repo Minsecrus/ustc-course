@@ -36,7 +36,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 图（1）
 </div>
 </div></dd>
-<dt>二、</dt>
+<dt><span>二、</span></dt>
 <dd>
 <p>设 <span class="tex-math">f(t)</span> 为升余弦脉冲信号，即： <span class="tex-math tex-display">f(t)=\begin{cases}
 \dfrac{1}{2}(1+\cos\pi t), &amp; |t|\le 1\\[6pt]
@@ -68,7 +68,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 </div>
 </div>
 </dd>
-<dt>四、</dt>
+<dt><span>四、</span></dt>
 <dd>
 <p>设： <span class="tex-math tex-display">Z(z)=\frac{z^2-6z-18.5}{z^3+1.5z^2-8.5z-15}</span> 它的三个极点分别为， <span class="tex-math tex-display">z_1=\rho_1\mathrm{e}^{\mathrm{j}\theta_1},\quad z_2=\rho_2\mathrm{e}^{\mathrm{j}\theta_2},\quad z_3=\rho_3\mathrm{e}^{\mathrm{j}\theta_3}</span> 且：<span class="tex-math">\rho_1&gt;\rho_2&gt;\rho_3</span>。就收敛域的下面四种可能情况，</p>
 <div class="center">
@@ -87,7 +87,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 </div>
 <p>分别求 <span class="tex-math">x(n)</span>，并指出哪些是因果序列，哪些不是因果序列。（16 分）</p>
 </dd>
-<dt>五、</dt>
+<dt><span>五、</span></dt>
 <dd>
 <p>试用 Laplace 变换计算图（5）中电容的电压。电压源提供的是单位阶跃电压信号。（18 分）</p>
 <div class="center">
@@ -95,7 +95,7 @@ title: "2002 年硕士研究生入学考试信号与系统试卷"
 图（5）</p>
 </div>
 </dd>
-<dt>六、</dt>
+<dt><span>六、</span></dt>
 <dd>
 <p>用经典法或 z 变换法求解下面差分方程。（18 分） <span class="tex-math tex-display">y(n)-\frac{3}{4}y(n-1)+\frac{1}{8}y(n-2)=2\sin\frac{n\pi}{2}</span> <span class="tex-math tex-display">y(-1)=2,\qquad y(-2)=4</span></p></dd></dl>
 </div>

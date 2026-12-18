@@ -1,0 +1,304 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\usetikzlibrary{shapes.geometric}
+\newcommand{\blank}[1][3cm]{\allowbreak\null\leaders\hrule height -2pt depth 2.4pt\hskip #1 minus 1.2cm\kern0pt\relax}
+\begin{document}
+\ExamTitle{2020 年秋季学期计算机网络期末试卷（信息学院，回忆版）}
+
+（注：此试卷适用于信息学院自底向上的课程；填空题的题干有删减，但保留了关键信息；选择题因为选项太长，有些只有题干没有选项，请当成填空题）
+
+\section*{一、填空题（每空 1 分，一共 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+写出下面协议的全称（中英文皆可），并写出他们在那个层？
+
+ICMP\blank[5cm]，属于\blank[2.5cm]层；
+
+UDP\blank[5cm]，属于\blank[2.5cm]层；
+
+SMTP\blank[5cm]，属于\blank[2.5cm]层。
+\end{examq}
+\item
+\begin{examq}
+计算机网络的链路类型有\blank[3.5cm]，\blank[3.5cm]。它的功能有\blank[3.5cm]，流量控制，\blank[3.5cm]，\blank[3.5cm]。
+\end{examq}
+\item
+\begin{examq}
+802.11 协议支持 2 种操作模式，分别是分布式协调功能 DCF 和\blank[3.5cm]。采用 DCF 时，媒体访问控制协议是\blank[3cm]。
+\end{examq}
+\item
+\begin{examq}
+路由器对 IP 分组进行转发的时候，执行的操作有\blank[3.5cm]、\blank[3.5cm]、\blank[3.5cm]。
+\end{examq}
+\item
+\begin{examq}
+指示网络服务质量的参量有\blank[3.5cm]、\blank[3.5cm]、延迟抖动、\blank[3.5cm]。
+\end{examq}
+\item
+\begin{examq}
+TCP 在数据传输阶段会维持多种定时器，\blank[2cm]定时器超时后，TCP 重发数据段。
+\end{examq}
+\end{enumerate}
+
+\section*{二、选择题（每题 2 分，一共 20 分。前 5 题单选，后 5 题不定项选择）}
+\begin{enumerate}
+\item
+\begin{examq}
+802.11 由哪个标准化组织规范？
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+A、IETF & B、ISO & C、IEEE & D、ITU
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+网络号长 26 比特，则该网络可供主机或路由器端口的 IP 地址有多少？
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+A、62 & B、64 & C、30 & D、32
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+关于二层交换机，下列叙述正确的是：
+\end{examq}
+\item
+\begin{examq}
+802.3 提供的服务是：
+
+\begin{tabular}{@{}*{2}{p{0.45\textwidth}}@{}}
+A、无连接无确认的服务 & B、无连接有确认的服务 \\
+C、有连接的服务 & D、高质量的服务
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+socket( ) -{}-{}-{}-> bind( ) -{}-{}-{}-> listen( )，这是哪个服务器的哪种传输模式？
+
+\begin{tabular}{@{}*{2}{p{0.45\textwidth}}@{}}
+A、客户端的 TCP 传输模式 & B、服务器端的 TCP 传输模式 \\
+C、客户端的 UDP 传输模式 & D、服务器端的 UDP 传输模式
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+关于 IP 地址和 MAC 地址下列说法正确的是：
+
+A、IP 地址和 MAC 地址都是分配的
+
+B、在局域网中，所有主机的 IP 地址必须不一样，而 MAC 地址可以相同
+
+C、只要在链路范围内，MAC 地址唯一就可以
+
+D、更换网络后，MAC 地址不变但 IP 地址可能变化
+\end{examq}
+\item
+\begin{examq}
+……
+\end{examq}
+\item
+\begin{examq}
+采用距离矢量路由算法的协议有哪些？
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+A、OSPF & B、RIP & C、EGP & D、BGP
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+非对称加密相比对称加密的优势有哪些？
+\end{examq}
+\item
+\begin{examq}
+下列说法正确的有：
+
+\begin{tabular}{@{}*{2}{p{0.45\textwidth}}@{}}
+A、IPSec 是传输层协议 & B、IPSes（原文如此）是网络层协议 \\
+C、3DES 是对称加密算法 & D、3DES 是非对称加密算法
+\end{tabular}
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（每题 6 分，一共 24 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+带宽为 3\,kHz 的二进制信道，信噪比为 30\,dB，则最大数字带宽为多少？
+\end{examq}
+\item
+\begin{examq}
+数据链路层多采用 CRC 检错。假设原始的比特流为 10101010，待除的多项式为 $x^3+1$。（1）求加了检验序列的帧；（2）求能检测出突发长度大于 4 的概率。
+\end{examq}
+\item
+\begin{examq}
+某个公司拥有网络 14.28.34.0/24，该公司需要 3 个子网，A 网有 120 台主机，B 网有 60 台主机，C 网有 10 台主机。试分配网络（即给出各个子网的起止网络地址），要求按需节约地址且方便后续添加新的子网。
+\end{examq}
+\item
+\begin{examq}
+网络层收到 60000 字节的数据，现在要发往目的端。途径 8 个路段，每个路段的传播延迟为 5 毫秒。IP 分组长 1500 字节，每条线路的传输速率为 10\,Mb/s。求数据全部收发完成的总延迟。
+\end{examq}
+\end{enumerate}
+
+\section*{四、简答题（共 36 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+虚电路和电路交换都是面向连接的，但为什么前者的线路利用率比后者高？（8 分）
+\end{examq}
+\item
+\begin{examq}
+简述 ARP 的作用和工作原理（8 分）
+\end{examq}
+\item
+\begin{examq}
+（10 分）TCP 传输过程中，拥塞窗口大小随时间变化的表格如下：
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l*{13}{c}}
+\toprule
+\textbf{n} & \textbf{01} & \textbf{02} & \textbf{03} & \textbf{04} & \textbf{05} & \textbf{06} & \textbf{07} & \textbf{08} & \textbf{09} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} \\
+\midrule
+\textbf{cwnd} & 1 & 2 & 4 & 8 & 16 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 \\
+\midrule
+\textbf{n} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} & \textbf{22} & \textbf{23} & \textbf{24} & \textbf{25} & \textbf{26} \\
+\midrule
+\textbf{cwnd} & 40 & 41 & 42 & 1 & 2 & 4 & 8 & 16 & 21 & 22 & 23 & 24 & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+（1）哪个时间段是慢启动？
+
+（2）哪个时间段是拥塞控制？
+
+（3）拐点（或者不连续点）处，发生了什么？
+
+（4）第 1 轮的 ssthresh 是多少？第 2 轮的 ssthresh 是多少？
+\end{examq}
+\item
+\begin{examq}
+（10 分）如下图的网络，H 是主机，N 是域名服务器，W 是 WWW 服务器，地址为 www.ustc.edu.cn。R1 和 R2 是路由器。
+
+（1）配置 R1 和 R2 的 e0 及其 N 的 IP 地址；
+
+（2）根据（1）配置 H 的路由表；
+
+（3）在 H 的浏览器中输入 http://www.utstc.edu.cn（原文如此）后，为了让数据包能够到达 H 的下一跳，H 除了要配置路由表外，还要配置什么（写出具体的参数）？H 要执行什么操作？
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw,thick,minimum width=0.9cm,minimum height=1.4cm},
+  net/.style={draw,thick,ellipse,minimum width=2.9cm,minimum height=1.6cm},
+  rt/.style={draw,thick,circle,minimum size=0.9cm}]
+\node[box] (N) at (0,3.8) {N};
+\node[net] (n27) at (3,3.8) {114.1.1.64/27};
+\node[rt] (R2) at (3,1.9) {R2};
+\node[box] (H) at (0,0) {H};
+\node[net] (n26) at (3,0) {114.1.1.64/26};
+\node[rt] (R1) at (6,0) {R1};
+\node[net] (I) at (9,0) {Internet};
+\node[box] (W) at (9,2.5) {W};
+\draw[thick] (N) -- (n27);
+\draw[thick] (n27) -- (R2);
+\draw[thick] (R2) -- node[right,font=\small,pos=0.25] {e0} (n26);
+\draw[thick] (H) -- (n26);
+\draw[thick] (n26) -- (R1);
+\node[font=\small] at ($(R1.west)+(-0.25,-0.18)$) {e0};
+\draw[thick] (R1) -- (I);
+\draw[thick] (W) -- (I);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

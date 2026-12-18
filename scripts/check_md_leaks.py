@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 MATH_SPAN = re.compile(r'<span class="tex-math[^"]*">(.*?)</span>', re.S)
-PRE = re.compile(r'<pre\b.*?</pre>', re.S)
+PRE = re.compile(r'<pre\b.*?</pre>|<code\b.*?</code>', re.S)
 TAG = re.compile(r'<[^>]+>')
 DIM_RE = re.compile(r'[\[{]\s*-?\d+(?:\.\d+)?\s*(?:cm|mm|em|ex|pt|in)\s*[\]}]')
 CMD_RE = re.compile(r'\\[A-Za-z@]+')
