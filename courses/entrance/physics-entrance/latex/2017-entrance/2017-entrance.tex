@@ -1,0 +1,341 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加定义 ===
+\newcommand{\ansbox}{\unskip\nobreak\hfill\allowbreak\hspace*{\fill}\mbox{（\hspace{2.2em}）}}
+
+\begin{document}
+\ExamTitle{2017 年新生入学考试（物理）试卷}
+
+\section*{一、单项选择题（每题 3 分，共 30 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=8pt, topsep=4pt]
+\item
+\begin{examq}
+质点沿轨道 $AB$ 作曲线运动，速率逐渐减小，图中哪一种情况正确地表示了质点在 $C$ 处的加速度？\ansbox
+
+\vspace{0.25em}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.90]
+  % (A)
+  \begin{scope}[xshift=0cm]
+    \draw[thick] (1.55,-0.25) ++(168:1.55) coordinate (A)
+      arc[start angle=168, end angle=105, radius=1.55] coordinate (B);
+    \path (1.55,-0.25) ++(136:1.55) coordinate (C);
+    \draw[thick, ->] (C) -- ++(0, 0.72) node[midway, left=1pt] {$\vec{a}_C$};
+    \node[below right=-1pt] at (A) {$A$};
+    \node[right=1pt] at (B) {$B$};
+    \node[below right=-1pt] at (C) {$C$};
+    \node at (0.65, -0.72) {(A)};
+  \end{scope}
+
+  % (B)
+  \begin{scope}[xshift=3.8cm]
+    \draw[thick] (1.55,-0.25) ++(168:1.55) coordinate (A)
+      arc[start angle=168, end angle=105, radius=1.55] coordinate (B);
+    \path (1.55,-0.25) ++(136:1.55) coordinate (C);
+    \draw[thick, ->] (C) -- ++(0.76, 0) node[right=1pt] {$\vec{a}_C$};
+    \node[below right=-1pt] at (A) {$A$};
+    \node[right=1pt] at (B) {$B$};
+    \node[below=2pt] at ($(C)+(0.08,0)$) {$C$};
+    \node at (0.65, -0.72) {(B)};
+  \end{scope}
+
+  % (C)
+  \begin{scope}[xshift=7.6cm]
+    \draw[thick] (1.55,-0.25) ++(168:1.55) coordinate (A)
+      arc[start angle=168, end angle=105, radius=1.55] coordinate (B);
+    \path (1.55,-0.25) ++(136:1.55) coordinate (C);
+    \draw[thick, ->] (C) -- ++(0, -0.74) node[midway, right=2pt] {$\vec{a}_C$};
+    \node[below right=-1pt] at (A) {$A$};
+    \node[right=1pt] at (B) {$B$};
+    \node[above left=-1pt] at (C) {$C$};
+    \node at (0.65, -0.72) {(C)};
+  \end{scope}
+
+  % (D)
+  \begin{scope}[xshift=11.4cm]
+    \draw[thick] (1.55,-0.25) ++(168:1.55) coordinate (A)
+      arc[start angle=168, end angle=105, radius=1.55] coordinate (B);
+    \path (1.55,-0.25) ++(136:1.55) coordinate (C);
+    \draw[thick, ->] (C) -- ++(208:0.72) node[below left=-2pt] {$\vec{a}_C$};
+    \node[below right=-1pt] at (A) {$A$};
+    \node[right=1pt] at (B) {$B$};
+    \node[below right=-1pt] at (C) {$C$};
+    \node at (0.65, -0.72) {(D)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+某人骑自行车的速率 $v$，向正西方向行驶，遇到由北向南的风（设风速的大小也为 $v$），则他感到风是从\ansbox
+
+\noindent
+(A) 东北方向吹来；\hfill
+(B) 东南方向吹来；\hfill
+(C) 西北方向吹来；\hfill
+(D) 西南方向吹来。
+\end{examq}
+\item
+\begin{examq}
+一质点在几个外力同时作用下运动时，下述哪种说法正确？\ansbox
+
+\begin{itemize}[leftmargin=2.2em, label={}, itemsep=0.08em, topsep=0.15em]
+  \item (A) 质点的动量改变时，质点的动能一定改变；
+  \item (B) 质点的动能不变时，质点的动量也一定不变；
+  \item (C) 外力的冲量是零，外力的功一定为零；
+  \item (D) 外力的功为零，外力的冲量一定为零。
+\end{itemize}
+\end{examq}
+\item
+\begin{examq}
+水平地面上放一物体 $A$，它与地面间的滑动摩擦系数为 $\mu$。现加一恒力 $\vec{F}$ 如图所示，欲使物体 $A$ 有最大加速度，则恒力 $\vec{F}$ 与水平方向夹角 $\theta$ 应满足\ansbox
+
+\vspace{0.15em}
+\noindent
+\begin{minipage}[c]{0.58\textwidth}
+  \begin{tabular}{@{}p{4.3cm}p{4.3cm}@{}}
+    (A) $\sin\theta = \mu$； & (B) $\cos\theta = \mu$； \\[0.4em]
+    (C) $\operatorname{tg}\theta = \mu$； & (D) $\operatorname{ctg}\theta = \mu$。
+  \end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.38\textwidth}
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.88]
+    % Ground
+    \draw[thick] (-1.0, 0) -- (2.6, 0);
+    \fill[pattern=north east lines] (-0.9, -0.18) rectangle (2.4, 0);
+    % Block A
+    \draw[thick, fill=white] (0, 0) rectangle (1.15, 0.72);
+    \node at (0.575, 0.36) {$A$};
+    % Reference horizontal line and force vector F
+    \coordinate (O) at (1.15, 0.72);
+    \coordinate (H) at (2.45, 0.72);
+    \coordinate (P) at ($(O)+(36:1.35)$);
+    \draw[thin] (O) -- (H);
+    \draw[thick, ->] (O) -- (P) node[right=2pt] {$F$};
+    \pic[draw, angle radius=0.52cm, angle eccentricity=1.35, "$\theta$"] {angle = H--O--P};
+  \end{tikzpicture}
+\end{minipage}
+\end{examq}
+\item
+\begin{examq}
+如图，滑轮、绳子质量及运动中的摩擦阻力都忽略不计，物体 $A$ 的质量 $m_1$ 大于物体 $B$ 的质量 $m_2$。在 $A$、$B$ 运动过程中弹簧秤 $S$ 的读数是\ansbox
+
+\vspace{0.15em}
+\noindent
+\begin{minipage}[c]{0.60\textwidth}
+  \begin{tabular}{@{}p{4.4cm}p{4.4cm}@{}}
+    (A) $(m_1 + m_2)g$； & (B) $(m_1 - m_2)g$； \\[1.0em]
+    (C) $\dfrac{2m_1 m_2}{m_1 + m_2}\,g$； & (D) $\dfrac{4m_1 m_2}{m_1 + m_2}\,g$。
+  \end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.36\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.76]
+    % Ceiling
+    \draw[thick] (-0.95, 0) -- (0.95, 0);
+    \fill[pattern=north east lines] (-0.95, 0) rectangle (0.95, 0.18);
+    % Top link
+    \draw[thick] (0, 0) -- (0, -0.18);
+    % Spring scale S
+    \draw[thick] (-0.28, -0.18) rectangle (0.28, -1.55);
+    \draw[thin] (0, -0.32) -- (0, -1.42);
+    \foreach \y in {-0.42, -0.60, -0.78, -0.96, -1.14, -1.32} {
+      \draw[thin] (-0.12, \y) -- (0.08, \y);
+    }
+    \node[right=2pt] at (0.28, -0.86) {$S$};
+    % Hook & pulley (wider radius for clean separation between B and A)
+    \draw[thick] (0, -1.55) -- (0, -1.98);
+    \draw[thick, fill=white] (0, -1.98) circle (0.36);
+    \fill (0, -1.98) circle (0.05);
+    % String left -> Block B (m_2)
+    \draw[thick] (-0.36, -1.98) -- (-0.36, -2.90);
+    \draw[thick, fill=white] (-0.62, -2.90) rectangle (-0.10, -3.32);
+    \node[left=2pt] at (-0.62, -3.11) {$B$};
+    \node[below=1pt] at (-0.36, -3.32) {\small $m_2$};
+    % String right -> Block A (m_1)
+    \draw[thick] (0.36, -1.98) -- (0.36, -3.55);
+    \draw[thick, fill=white] (0.10, -3.55) rectangle (0.62, -4.00);
+    \node[right=2pt] at (0.62, -3.77) {$A$};
+    \node[below=1pt] at (0.36, -4.00) {\small $m_1$};
+  \end{tikzpicture}
+\end{minipage}
+\end{examq}
+\end{enumerate}
+
+\noindent{\small\color{gray}【注：原扫描件此处缺第 6 至 11 题】}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=8pt, topsep=6pt]
+\item[12.]
+\begin{examq}
+（13 分）在 $xoy$ 平面内，{$x > 0$}, {$y > 0$} 区域内存在匀强电场，场强大小 $E = 100\,\mathrm{V/m}$，{$x > 0$}, {$y < 3\,\mathrm{m}$} 区域内存在垂直于 $xoy$ 平面的匀强磁场。现有一带电的粒子，电量 $q = 2 \times 10^{-7}\,\mathrm{C}$，质量 $m = 2 \times 10^{-6}\,\mathrm{kg}$，从原点 $O$ 以一定的初速度射出，经过点 $P(4\,\mathrm{m},\ 3\,\mathrm{m})$ 时动能变为初动能的 $0.2$ 倍且速度方向平行于 $y$ 轴，最后从点 $M(0,\ 5\,\mathrm{m})$ 射出，此时动能变为过 $O$ 点时初动能的 $0.52$ 倍。（1）写出在线段 $OP$ 上与 $M$ 点等势点 $Q$ 的坐标。（2）求粒子从 $P$ 点运动到 $M$ 点的时间。粒子重力不计。
+\end{examq}
+\end{enumerate}
+
+\noindent{\small\color{gray}【注：原扫描件此处缺第 13 题】}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=8pt, topsep=6pt]
+\item[14.]
+\begin{examq}
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+  \vspace{0pt}
+  （30 分）爱丽丝是一个住在空间站的宇航员，空间站是个半径为 $R$ 的巨大转轮，转轮绕其自身中轴旋转，从而为宇航员提供了一个人造的重力，宇航员生活在转轮的内部边缘处。空间站质量很轻，万有引力可忽略，空间站地上的曲率可忽略。
+
+  \vspace{0.5em}
+  （1）空间站以多大角频率 $\omega_{ss}$ 旋转，可以使宇航员感受到与在地表相同的重力加速度 $g_E$？
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.33\textwidth}
+  \vspace{0pt}
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.86]
+    % Space station ring
+    \draw[thick] (0,0) circle (1.65);
+    % Center dot and radius R
+    \fill (0,0) circle (0.07);
+    \draw[thick] (0,0) -- (-8:1.65);
+    \node[above=1pt] at (-8:0.85) {$R$};
+    % Rotation arrow outside right rim
+    \draw[thick, ->] (-14:1.95) arc[start angle=-14, end angle=22, radius=1.95];
+    \node[right=2pt] at (4:1.95) {$\omega_{ss}$};
+    % Two tiny astronaut figures standing on the inner bottom rim
+    \begin{scope}[shift={(-0.28, -1.62)}, rotate=-10, scale=0.38]
+      \fill (0, 0.85) circle (0.16);
+      \draw[thick] (0, 0.69) -- (0, 0.25);
+      \draw[thick] (-0.25, 0.55) -- (0.25, 0.55);
+      \draw[thick] (0, 0.25) -- (-0.18, 0);
+      \draw[thick] (0, 0.25) -- (0.18, 0);
+    \end{scope}
+    \begin{scope}[shift={(0.20, -1.63)}, rotate=7, scale=0.38]
+      \fill (0, 0.85) circle (0.16);
+      \draw[thick] (0, 0.69) -- (0, 0.25);
+      \draw[thick] (-0.25, 0.55) -- (0.25, 0.55);
+      \draw[thick] (0, 0.25) -- (-0.18, 0);
+      \draw[thick] (0, 0.25) -- (0.18, 0);
+    \end{scope}
+    % Caption
+    \node[below=4pt] at (0, -1.68) {\small 图：空间站};
+  \end{tikzpicture}
+\end{minipage}
+
+\vspace{0.55em}
+
+\noindent
+（2）假设是在地球上实验，重力加速度 $g_E$ 是恒定的，地球上的人可测得上述振动的角频率 $\omega_0$ 为多大？
+
+\vspace{0.35em}
+\noindent
+（3）爱丽丝在空间站做实验，测得的角频率 $\omega$ 为多大？
+
+\vspace{0.35em}
+\noindent
+（4）爱丽丝确信她的实验结果能够证明他们生活在一个旋转的空间站，但鲍勃仍保持怀疑，他声称当考虑地球表面以外引力随空间的变化，仍可得到类似现象。接下来我们探究为何鲍勃是对的，推导地球表面附近高度 $h$ 为小量处的重力加速度 $g_E(h)$ 的表达式并求出振动角频率 $\omega_E$（线性近似足矣）。已知地球半径为 $R_E$，忽略地球自转。
+
+\vspace{0.35em}
+\noindent
+（5）空间站的半径 $R$ 为多大时，空间站的振动角频率 $\omega$ 和地球上的 $\omega_E$ 相一致？结果用 $R_E$ 表示。
+
+\vspace{0.35em}
+\noindent
+（6）被鲍勃的顽固所激怒，爱丽丝想到了一个实验来证明她的观点，为此她爬到距空间站地面高为 $H$ 的塔顶并下放了一个物体。这个实验可以理解为在一转动参照系中，也可以理解为在一惯性参照系中进行。在一匀速转动参照系中，宇航员会感受到一个称作科里奥利力的力 $\vec{F}_{\mathrm{cor}}$。在角速度为 $\omega_{ss}$ 转动参照系中，作用于质量为 $m$，以速度 $\vec{v}$ 运动的物体上的科里奥利力 $\vec{F}_{\mathrm{cor}}$ 表示为：$\vec{F}_{\mathrm{cor}} = 2m\vec{v}\times\vec{\omega}_{ss}$，也可以用标量表示为：$F_{\mathrm{cor}} = 2mv\omega_{ss}\sin\varphi$。计算物体落到地面时的水平方向速度 $v_x$ 和水平方向上的位移 $d_x$（相对于塔基，在垂直于塔的方向上的位移）。假定 $H$ 较小能够保证整个下落过程中加速度不变，并假定 $d_x \ll H$。
+
+\vspace{0.35em}
+\noindent
+（7）为得到一个更好的结果，爱丽丝决定在一个更高的塔实施实验，让她惊讶的是，这一次重物竟然落在了塔基处，即 $d_x = 0$。求出发生上述现象（即 $d_x = 0$）时塔的最小高度。
+\end{examq}
+\end{enumerate}
+
+\end{document}

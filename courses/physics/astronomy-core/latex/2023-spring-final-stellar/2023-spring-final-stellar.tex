@@ -1,0 +1,176 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\uncheckedbox}{
+  \tikz[baseline=-0.1ex]\draw[line width=0.65pt] (0,0) rectangle (0.9em,0.9em);
+}
+\newcommand{\checkedbox}{
+  \tikz[baseline=-0.1ex]{
+    \draw[line width=0.65pt] (0,0) rectangle (0.9em,0.9em);
+    \draw[line width=0.95pt, line cap=round, line join=round]
+      (0.16em,0.44em) -- (0.39em,0.18em) -- (0.80em,0.78em);
+  }
+}
+\newcommand{\ulfield}[2][4.5cm]{\underline{\makebox[#1][l]{\hspace{0.4em}#2}}}
+\begin{document}
+\ExamTitle{2023 年春季学期恒星物理基础期末试卷}
+
+姓\quad 名：\ulfield[4.2cm]{} \qquad 学\quad 号：\ulfield[4.6cm]{}
+
+\vspace{0.9em}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{|c|*{5}{>{\centering\arraybackslash}p{1.35cm}|}>{\centering\arraybackslash}p{1.55cm}|}
+    \hline
+    题\quad 号 & 一 & 二 & 三 & 四 & 五 & 总\quad 分 \\
+    \hline
+    得\quad 分 & & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{1.2em}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=8pt]
+\item
+\begin{examq}
+\noindent\textbf{一、（20分）}（1）某主序星的质量为 $M$，半径为 $R$。a)\,若其内部的气体密度为均匀的常量 $\rho_0$，请导出恒星的自引力势能 $\Omega_S$ 的表达式？取无穷远处为零势能面。b)\,若恒星内部的密度分布为 ${\rho = \rho_c \left[1 - \left(\frac{r}{R}\right)^2\right]}$，其中 $\rho_c$ 为常量，$r$ 为距离中心点的径向距离，请导出恒星的自引力势能 $\Omega_S$ 的表达式？
+
+（2）设恒星内部的物态是单原子理想气体，热力学等效分子质量是 $\mu m_{\mathrm{H}}$，玻尔兹曼常数为 $k$。内部的密度分布为 $\rho(r)$，温度分布为 $T(r)$。恒星的半径为 $R$。请利用这些物理量导出恒星的总的内能 $U$ 的表达式？只需要写出积分的式子即可。
+
+（3）设主序星的自引力势能 $\Omega_S$ 和体积 $V$（球状近似）是已知的，请利用上述物理量导出恒星内部的平均压强 $\langle P \rangle$ 的表达式？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{二、（20分）}设恒星内部的气体是充分电离的离子和电子组成的混和理想气体。某主序星的化学丰度组成是已知的，即氢的丰度是 $X$，氦的丰度是 $Y$，比氦更重的其它元素的丰度是 $Z$。同时近似假设，比氢更重的原子核拥有相等数量的质子和中子，即这些原子核的核电荷数 $Z_i$ 是其质量数 $A_i$ 的一半。请利用上述丰度的物理量导出恒星内部气体热力学等效分子量 $\mu$ 的表达式？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{三、（20分）}请写出 Lane--Emden 方程的形式。然后分别在指数 $n = 1$ 和 $n = 2$ 两种情形下解析求解该方程？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{四、（20分）}（1）某主序星内部气体为经典、非相对论理想气体状态，满足 $\beta = P_{\mathrm{gas}} / P$。若 $\beta$ 为常量，请证明关于系统总能量、自引力势能和气体内能之间的关系满足下面的公式：
+\[
+  E_{\mathrm{tot}} = \frac{\beta}{2} \Omega_s = -\frac{\beta}{2 - \beta} U
+\]
+进一步，请分别具体讨论 $\beta \to 1$ 和 $\beta \to 0$ 时系统会发生什么情况？
+
+（2）请证明爱丁顿标准模型里的如下公式成立：
+\[
+  P = \left( \frac{3 \mathcal{R}^4}{a \mu^4} \frac{1 - \beta}{\beta^4} \right)^{1/3} \rho^{4/3}
+\]
+
+（3）设 $K$ 为多方气体球物态方程的常系数。请证明，该系数适当条件下可以变化，和 $\beta$ 以及气体平均分子量之间满足以下关系：
+\[
+  K = \frac{2.67 \times 10^{15}}{\mu^{4/3}} \left( \frac{1 - \beta}{\beta^4} \right)^{1/3}
+\]
+
+（4）利用以上的结果，以及 $n = 3$ 时多方气体球的质量可以由 $K$ 决定，请导出质量的具体表达式 $M = M(\beta, \mu)$？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{五、（20分）}（1）请利用恒星结构方程组和理想气体物态方程导出恒星内部的对流稳定性条件？（2）请具体比较、讨论对流稳定性条件和流体静力平衡条件哪个更容易被破坏？
+\end{examq}
+\end{enumerate}
+
+\end{document}

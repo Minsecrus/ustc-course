@@ -1,0 +1,198 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\uncheckedbox}{
+  \tikz[baseline=-0.1ex]\draw[line width=0.65pt] (0,0) rectangle (0.9em,0.9em);
+}
+\newcommand{\checkedbox}{
+  \tikz[baseline=-0.1ex]{
+    \draw[line width=0.65pt] (0,0) rectangle (0.9em,0.9em);
+    \draw[line width=0.95pt, line cap=round, line join=round]
+      (0.16em,0.44em) -- (0.39em,0.18em) -- (0.80em,0.78em);
+  }
+}
+\newcommand{\ulfield}[2][4.5cm]{\underline{\makebox[#1][l]{\hspace{0.4em}#2}}}
+\begin{document}
+\ExamTitle{2024 年春季学期恒星物理基础期末试卷}
+
+姓\quad 名：\ulfield[3.2cm]{} \quad 学\quad 号：\ulfield[3.4cm]{} \quad 专\quad 业：\ulfield[3.4cm]{}
+
+\vspace{0.9em}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{|c|*{5}{>{\centering\arraybackslash}p{1.35cm}|}>{\centering\arraybackslash}p{1.55cm}|}
+    \hline
+    题\quad 号 & 一 & 二 & 三 & 四 & 五 & 总\quad 分 \\
+    \hline
+    得\quad 分 & & & & & & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{0.8em}
+
+\begin{center}
+  （以下为试卷正文）
+\end{center}
+
+\vspace{0.6em}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=8pt]
+\item
+\begin{examq}
+\noindent\textbf{一、（10分）}某氢主序星的外部某区域是一个薄球壳，可视为一个热力学子系统。球壳内温度 ${T = 6500\,\mathrm{K}}$，氢原子的电离度为 ${x = 0.5}$。已知玻尔兹曼常量 $k = 1.381 \times 10^{-16}\,\mathrm{erg/K}$，氢原子的电离能为 ${\chi = 13.6\,\mathrm{eV}}$。${1\,\mathrm{eV} = 1.602 \times 10^{-12}\,\mathrm{erg}}$。（1）请计算该球壳的绝热指数 $\gamma_a$ 的数值？（2）请判断该球壳的动力学稳定性如何？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{二、（20分）}如果将太阳近似为一个直径为 $10^6\,\mathrm{km}$，温度为 $6000\,\mathrm{K}$ 的黑体，请计算它在波长 $3\,\mathrm{cm}$ 处，频率带宽为 $1\,\mathrm{MHz}$ 内辐射的微波射电功率是多少？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{三、（30分）}白矮星是由电子的简并压力支持着的致密星。作为一个简化模型，我们考虑一个由电子和完全电离的硅（$\mathrm{Si}^{28}$）离子组成的、密度均匀的理想气体球。令 $n_i$ 表示硅离子的数密度，$n_e = 14 n_i$ 表示电子的数密度（硅的原子序数是 $14$）。
+
+（1）求单个简并电子的平均动能 $\overline{E}_e$ 和电子数密度 $n_e$ 之间的关系。设电子的数密度大到使电子为极端相对论的，即电子的静能和总能相比可以忽略。可能用到普朗克常量 $h = 6.626 \times 10^{-27}\,\mathrm{erg}\cdot\mathrm{s}$，真空中的光速 $c = 2.998 \times 10^{10}\,\mathrm{cm/s}$。
+
+（2）如果白矮星内部气体的静质量密度为 $\rho = 10^9\,\mathrm{g/cm^3}$，求 $\overline{E}_e$ 的大小（用 $\mathrm{MeV}$ 表示）。并求白矮星内部单个硅离子的平均能量 $\overline{E}_i$ 的大小（用 $\mathrm{MeV}$ 表示）。设离子气体温度 $T = 10^8\,\mathrm{K}$，离子气体可以用麦克斯韦--玻尔兹曼统计来处理。进一步请验证 $\overline{E}_e \gg \overline{E}_i$。
+
+（3）如果 $M$ 为白矮星的质量，$R$ 为它的半径，其自引力势能为
+\[
+  U_G = \frac{3 G M^2}{5 R}.
+\]
+在内能主要是极端相对论电子的运动动能的情况下，由位力定理有，气体的内能近似等于自引力势能。设电子的质量对白矮星质量的贡献可以忽略，请导出白矮星质量用一些基本物理常量描述的表达式？可能用到的常量：万有引力常量 $G = 6.672 \times 10^{-8}\,\mathrm{dyn}\cdot\mathrm{cm}^2\cdot\mathrm{g}^{-2}$，氢原子质量单位（质子的静质量）$m_p = 1.673 \times 10^{-24}\,\mathrm{g}$。请给出 $M$ 的具体数值，并和太阳质量做比较？已知 $M_\odot = 2 \times 10^{33}\,\mathrm{g}$。提示：由于忽略了气体球由中心向外的密度单调下降，该简化模型估算的白矮星质量比钱德拉极限要大一些。
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{四、（20分）}某氢主序星的质量和半径与太阳类似，$M = 1.989 \times 10^{33}\,\mathrm{g}$，$R = 6.96 \times 10^{10}\,\mathrm{cm}$。当前阶段，该恒星刚好通过氢烧反应耗尽了内部的氢燃料，经过引力收缩，在核区处于电子气体的非相对论性量子简并态，暂未触发氦烧。已知电子的静质量为 $m_e = 9.11 \times 10^{-28}\,\mathrm{g}$。
+
+（1）请写出该恒星内核区电子气体满足的多方物态方程的具体形式？比例系数和多方指数都要给出具体的数值。
+
+（2）下面是多方气体球模型用到的一些无量纲参数的表格：
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{12pt}
+  \begin{tabular}{S[table-format=1.1] S[table-format=3.3] S[table-format=1.2] S[table-format=1.2] S[table-format=1.3]}
+    \hline\hline
+    {$n$} & {$D_n$} & {$M_n$} & {$R_n$} & {$B_n$} \\
+    \hline
+    1.0 & 3.290 & 3.14 & 3.14 & 0.233 \\
+    1.5 & 5.991 & 2.71 & 3.65 & 0.206 \\
+    2.0 & 11.40 & 2.41 & 4.35 & 0.185 \\
+    2.5 & 23.41 & 2.19 & 5.36 & 0.170 \\
+    3.0 & 54.18 & 2.02 & 6.90 & 0.157 \\
+    3.5 & 152.9 & 1.89 & 9.54 & 0.145 \\
+    \hline\hline
+  \end{tabular}
+\end{center}
+\noindent 请计算恒星中心点的密度 $\rho_c$ 的大小？
+
+（3）请计算中心点气体的压强 $P_c$ 的大小？
+
+（4）引入特征距离 $\alpha$ 将径向距离 $r$ 进行无量纲化，即 $r = \alpha \xi$，请计算 $\alpha$ 的大小？
+
+\vspace{1.0em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{五、（20分）}请利用多方气体球理论，设法导出白矮星的质量上限（钱德拉极限）$M_{\mathrm{Ch}}$ 的表达式？
+\end{examq}
+\end{enumerate}
+
+\end{document}

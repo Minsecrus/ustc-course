@@ -1,0 +1,644 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2016 年春季学期原子物理学（A）期末试卷}
+
+\textbf{物理学常数：}
+
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{1em}}p{0.50\textwidth}@{}}
+电子电荷 $e = 1.60 \times 10^{-19}\,\mathrm{C}$， &
+电子质量 $m_{\mathrm{e}} = 9.11 \times 10^{-31}\,\mathrm{kg} = 0.511\,\mathrm{MeV}/c^2$ \\[4pt]
+Planck 常数 $h = 6.63 \times 10^{-34}\,\mathrm{J\cdot s}$， &
+真空光速 $c = 3.00 \times 10^8\,\mathrm{m\cdot s^{-1}}$ \\[4pt]
+真空磁导率 $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{N\cdot A^{-2}}$， &
+真空介电常数 $\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{C^2\cdot J^{-1}\cdot m^{-1}}$ \\[4pt]
+Rydberg 常数 $R_\infty = 10973731\,\mathrm{m^{-1}}$， &
+原子质量单位 $\mathrm{u} = 1.66 \times 10^{-27}\,\mathrm{kg} = 931\,\mathrm{MeV}/c^2$ \\[4pt]
+玻尔半径 $a_1 = 0.529 \times 10^{-10}\,\mathrm{m}$， &
+阿伏伽德罗常数 $N_{\mathrm{A}} = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}$ \\[4pt]
+玻尔兹曼常数 $k = 8.62 \times 10^{-5}\,\mathrm{eV\cdot K^{-1}}$ &
+\end{tabular}
+
+\vspace{4pt}
+精细结构常数 $\alpha = \dfrac{e^2}{4\pi\varepsilon_0}\dfrac{1}{\hbar c} = \dfrac{1}{137.036}$，\quad Bohr 磁子 $\mu_B = \dfrac{e\hbar}{2m_{\mathrm{e}}} = 0.927 \times 10^{-23}\,\mathrm{J\cdot T^{-1}}$
+
+\vspace{3pt}
+\textbf{组合常数：}
+\[
+\frac{e^2}{4\pi\varepsilon_0} = 1.44\,\mathrm{fm\cdot MeV}, \qquad m_{\mathrm{e}}c^2 = 0.511\,\mathrm{MeV}, \qquad hc = 1.240\,\mathrm{nm\cdot keV}
+\]
+
+\section*{一、选择题（每题 3 分，共 30 分）}
+
+\begin{enumerate}[label=\arabic*.]
+  \item
+\begin{examq}
+在一次使用金箔做 $\alpha$ 粒子散射实验的过程中，探测器分别在散射角 $120^\circ$ 和 $90^\circ$ 处，相同时间内测量到的粒子数之比为（\qquad）
+
+  A.\ $2:3$ \qquad B.\ $4:9$ \qquad C.\ $9:16$ \qquad D.\ $16:9$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+  \item
+\begin{examq}
+导致碱金属原子能级精细结构劈裂的原因是（\qquad）
+
+  \begin{tabular}{@{}p{0.44\textwidth}p{0.46\textwidth}@{}}
+    A.\ 原子实的极化和轨道贯穿 & B.\ 运动的相对论效应 \\
+    C.\ 自旋-轨道相互作用 & D.\ 以上三者都是
+  \end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+  \item
+\begin{examq}
+在弗兰克-赫兹实验中，观测到 $\mathrm{Hg}$ 原子发出的波长为 $184.9\,\mathrm{nm}$ 的光谱线，若不考虑反冲，使 $\mathrm{Hg}$ 原子发出该谱线的电子的动能应当为（\qquad）
+
+  A.\ $4.68\,\mathrm{eV}$ \qquad B.\ $4.9\,\mathrm{eV}$ \qquad C.\ $5.78\,\mathrm{eV}$ \qquad D.\ $6.73\,\mathrm{eV}$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+  \item
+\begin{examq}
+在戴维逊-革末实验中，通过测量被 $\mathrm{Ni}$ 晶体散射的电子束在空间的分布特征，（\qquad）
+
+  \begin{tabular}{@{}p{0.44\textwidth}p{0.46\textwidth}@{}}
+    A.\ 确定了 $e/m$ 的值 & B.\ 证实了电子的波动性 \\
+    C.\ 认定了光电效应的确实性 & D.\ 测量了 $\mathrm{Ni}$ 原子的大小
+  \end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+  \item
+\begin{examq}
+基态氧原子核外电子的排布为 $1\mathrm{s}^2 2\mathrm{s}^2 2\mathrm{p}^4$，依据泡利原理和洪德定则，其能量最低的原子态为（\qquad）
+
+  A.\ $2{}^1\mathrm{S}_0$ \qquad B.\ $2{}^3\mathrm{P}_0$ \qquad C.\ $2{}^3\mathrm{P}_2$ \qquad D.\ $2{}^3\mathrm{S}_1$
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+  \item
+\begin{examq}
+$\mathrm{Be}$ 为周期表中第 $4$ 号元素，在基态和激发态，其价电子按 $LS$ 耦合的方式形成原子态。若将 $\mathrm{Be}$ 原子激发为 $2\mathrm{s}3\mathrm{p}$ 的电子组态，通过电偶极跃迁能够发出的光谱线的数目为（\qquad）
+
+  A.\ $4$ \qquad B.\ $9$ \qquad C.\ $10$ \qquad D.\ $6$
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+  \item
+\begin{examq}
+基态 $\mathrm{Sc}$ 原子（原子序数为 $21$）核外电子排布为 $[\mathrm{Ar}]3\mathrm{d}4\mathrm{s}^2$，一束基态的 $\mathrm{Sc}$ 原子通过斯特恩-格拉赫磁场后将成为（\qquad）
+
+  A.\ $2$ 束 \qquad B.\ $3$ 束 \qquad C.\ $4$ 束 \qquad D.\ $6$ 束
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+  \item
+\begin{examq}
+根据能级多重性的交替规律，周期表中第二主族的锶原子（$Z=38$）能级多重结构是（\qquad）
+
+  A.\ 双重 \qquad B.\ 一、三重 \qquad C.\ 单重 \qquad D.\ 二、四重
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+  \item
+\begin{examq}
+基态氢原子在波导腔中，当微波发生器频率调到 $1.40 \times 10^{10}\,\mathrm{Hz}$ 时，发生了顺磁共振。此时恒定磁场的 $B$ 值应为（\qquad）
+
+  A.\ $0.02\,\mathrm{T}$ \qquad B.\ $0.500\,\mathrm{T}$ \qquad C.\ $5.00\,\mathrm{T}$ \qquad D.\ $1.40\,\mathrm{T}$
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+  \item
+\begin{examq}
+电子组态 $2\mathrm{p}3\mathrm{d}$ 可形成 ${}^3\mathrm{D}_{3,2,1}$，$2\mathrm{s}2\mathrm{p}$ 可形成 ${}^3\mathrm{P}_{2,1,0}$，${}^3\mathrm{D}_{3,2,1} \to {}^3\mathrm{P}_{2,1,0}$ 电偶极辐射跃迁所产生的光谱线的数为（\qquad）
+
+  A.\ $9$ \qquad B.\ $7$ \qquad C.\ $6$ \qquad D.\ $0$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（每空 2 分，共 30 分）}
+
+\begin{enumerate}[label=\arabic*.]
+  \item
+\begin{examq}
+按照玻尔的氢原子模型，电子从 $n=5$ 的轨道向 $n=2$ 的轨道跃迁，发出的光谱线的波长为 \underline{\hspace{2cm}}$\,\mathrm{nm}$，跃迁后原子的角动量为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$434.1$（$\mathrm{nm}$）；$2\hbar$。
+\end{examans}
+
+  \item
+\begin{examq}
+氢原子亚稳态 $2{}^2\mathrm{S}_{1/2}$ 的寿命为 $10^{-1}\,\mathrm{s}$，激发态 $2{}^2\mathrm{P}_{1/2}$ 的寿命为 $10^{-9}\,\mathrm{s}$，这两个能级的自然宽度相差 \underline{\hspace{2cm}} 倍。
+\end{examq}
+\begin{examans}
+$10^8$。
+\end{examans}
+
+  \item
+\begin{examq}
+处于 ${}^3\mathrm{P}_0$ 态的镁原子，在弱磁场中将分裂为 \underline{\hspace{1.6cm}} 个能级。而处于 ${}^3\mathrm{P}_2$ 态的镁原子，在弱磁场中将分裂为 \underline{\hspace{1.6cm}} 个能级。
+\end{examq}
+\begin{examans}
+$1$；$5$。
+\end{examans}
+
+  \item
+\begin{examq}
+$\mathrm{Ti}$ 原子 $3\mathrm{d}^3 4\mathrm{s}$ 组态形成的 $5$ 重态能级相对于基态分别高出 $6556.833\,\mathrm{cm}^{-1}$、$6598.764\,\mathrm{cm}^{-1}$、$6661.004\,\mathrm{cm}^{-1}$、$6742.755\,\mathrm{cm}^{-1}$、$6842.965.0\,\mathrm{cm}^{-1}$（原文如此），该 $5$ 重态为 \underline{\hspace{2.2cm}}，其中能量最低能级的总角动量量子数 $J =$ \underline{\hspace{1.6cm}}。
+\end{examq}
+\begin{examans}
+${}^5\mathrm{F}_{12345}$；$1$。
+\end{examans}
+
+  \item
+\begin{examq}
+钕原子的电子组态为 $[\mathrm{Xe}]4\mathrm{f}^4 6\mathrm{s}^2$，基态能级为 \underline{\hspace{2cm}}，铒原子的电子组态为 $[\mathrm{Xe}]4\mathrm{f}^{12} 6\mathrm{s}^2$，基态能级为 \underline{\hspace{2cm}}。已知上述两原子中的电子均以 $LS$ 方式耦合。
+\end{examq}
+\begin{examans}
+${}^5\mathrm{I}_4$；${}^3\mathrm{H}_6$。
+\end{examans}
+
+  \item
+\begin{examq}
+$\mathrm{Hg}$ 原子的电子组态为 $6\mathrm{s}6\mathrm{d}$，按 $jj$ 耦合方式，形成的能级数为 \underline{\hspace{1.6cm}}，\\
+耦合结果表示为 \underline{\hspace{4.5cm}}。
+\end{examq}
+\begin{examans}
+$4$；$\left(\dfrac{1}{2},\dfrac{3}{2}\right)_{1,2},\ \left(\dfrac{1}{2},\dfrac{5}{2}\right)_{2,3}$。
+\end{examans}
+
+  \item
+\begin{examq}
+从 $\mathrm{X}$ 射线管发出的 $\mathrm{K}\alpha$ 线的波长为 $0.071\,\mathrm{nm}$，该射线管阳极靶材料的原子序数为 \underline{\hspace{1.6cm}}。$\mathrm{K}\alpha$ $\mathrm{X}$ 射线是由 \underline{\hspace{4cm}} 跃迁产生的，实际上包含 \underline{\hspace{1.6cm}} 条波长很接近的谱线。
+\end{examq}
+\begin{examans}
+$42$；$2\mathrm{p}\to 1\mathrm{s}$ 或 ${}^2\mathrm{S}_{1/2}\to {}^2\mathrm{P}_{1/2}$；$2$。
+\end{examans}
+
+  \item
+\begin{examq}
+由实验测得 ${}^1\mathrm{H}{}^{35}\mathrm{Cl}$ 分子的转动常数 $B = 10.397\,\mathrm{cm}^{-1}$，该分子的约化质量为 $1.63 \times 10^{-27}\,\mathrm{kg}$，则 $\mathrm{HCl}$ 分子中两原子的平衡距离为 \underline{\hspace{2cm}}$\,\mathrm{nm}$。
+\end{examq}
+\begin{examans}
+$0.129$（$\mathrm{nm}$）。
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算题（共 40 分）}
+
+\begin{enumerate}[label=\arabic*.]
+  \item
+\begin{examq}
+\textbf{（10 分）} 氢原子中电子的波函数为 $\psi_{211} = \dfrac{1}{8\sqrt{\pi}} \left(\dfrac{1}{a_1}\right)^{\frac{3}{2}} \left(\dfrac{r}{a_1}\right) \e^{-\frac{r}{2a_1}} \sin\theta\,\e^{\ii\varphi}$，其中 $a_1$ 为第一玻尔半径。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 计算电子沿径向分布的几率密度；
+    \item 求出电子沿径向出现几率极大的壳层的半径；
+    \item 这一状态的电子，轨道角动量是多少？该角动量在 $z$ 方向的分量是多少？
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 沿径向分布的几率密度为
+\begin{align*}
+  R_{21}^2 r^2
+  &= r^2 \iint |\psi_{211}|^2 \sin\theta \dd\theta \dd\varphi
+   = \frac{1}{64\pi} \left(\frac{1}{a_1}\right)^3 \left(\frac{r}{a_1}\right)^2 \e^{-\frac{r}{a_1}} r^2 \int_0^\pi \sin^2\theta \dd\theta \int_0^{2\pi} \dd\varphi \\
+  &= \frac{2\pi}{64\pi} \left(\frac{1}{a_1}\right)^3 \left(\frac{r}{a_1}\right)^2 \e^{-\frac{r}{a_1}} r^2 \int_0^\pi \frac{1-\cos 2\theta}{2} \dd\theta
+   = \frac{\pi}{64} \left(\frac{1}{a_1}\right)^3 \left(\frac{r}{a_1}\right)^2 r^2 \e^{-\frac{r}{a_1}} \\
+  &= \frac{\pi}{64} \left(\frac{1}{a_1}\right)^5 r^4 \e^{-\frac{r}{a_1}}
+\end{align*}
+
+(2)
+\begin{align*}
+  \frac{\dd(R_{21}^2 r^2)}{\dd r}
+  &= \frac{\pi}{64}\left(\frac{1}{a_1}\right)^5 \frac{\dd\bigl(r^4 \e^{-\frac{r}{a_1}}\bigr)}{\dd r}
+   = \frac{\pi}{64}\left(\frac{1}{a_1}\right)^5 \left(4r^3 \e^{-\frac{r}{a_1}} - \frac{1}{a_1} r^4 \e^{-\frac{r}{a_1}}\right) \\
+  &= \frac{\pi}{64}\left(\frac{1}{a_1}\right)^5 \left(\frac{4}{r} - \frac{1}{a_1}\right) r^4 \e^{-\frac{r}{a_1}}
+\end{align*}
+$r = 0$，$r = 4a_1$ 导数为零，取极大值的条件为 $r = 4a_1$。
+
+(3) 轨道角动量 $p_l = \sqrt{1(1+1)}\hbar = \sqrt{2}\hbar$
+
+轨道角动量在 $z$ 方向的分量 $p_{lz} = +1\hbar$
+\end{examans}
+
+  \item
+\begin{examq}
+\textbf{（8 分）} 右表为 $\mathrm{Na}$ 原子的几个能量较低的能级与基态能级的差值。
+
+  \begin{minipage}[t]{0.55\linewidth}
+    \begin{enumerate}[label=(\arabic*)]
+      \item $\mathrm{Na}$ 原子是单个价电子的原子；原子态为双重态，但某些双重态只有单一能级，为什么？
+      \item 将表中的电子组态（只需要写出价电子态即可）和原子态填写完整；
+      \item 若原子被激发到 $29172.889\,\mathrm{cm}^{-1}$ 的能级，向低能级跃迁能够产生哪些电偶极辐射？
+      \item 若原子被激发到 $30272.58\,\mathrm{cm}^{-1}$ 的能级，向低能级跃迁能够产生哪些电偶极辐射？
+    \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+    \vspace{0pt}
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|c|c|}
+      \hline
+      电子组态 & 原子态 & 能级($\mathrm{cm}^{-1}$) \\
+      \hline
+      \hspace{1.2cm} & \hspace{1.4cm} & $0.000$ \\
+      \hline
+       &  & $16956.172$ \\
+      \hline
+       &  & $16973.368$ \\
+      \hline
+       &  & $25739.991$ \\
+      \hline
+       &  & $29172.839$ \\
+      \hline
+       &  & $29172.889$ \\
+      \hline
+       &  & $30266.99$ \\
+      \hline
+       &  & $30272.58$ \\
+      \hline
+    \end{tabular}
+  \end{minipage}
+\end{examq}
+\begin{examans}
+(1) $\mathrm{S}$ 能级是单层的，因为轨道角动量为 $0$，没有自旋-轨道相互作用，因而不会导致能级分裂。或者，总角动量量子数只能取单一的 $1/2$，因而能级是单层的。
+
+(2) 见下表：
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+  \hline
+  电子组态 & 原子态 & 能级($\mathrm{cm}^{-1}$) \\
+  \hline
+  $3\mathrm{s}$ & $3{}^2\mathrm{S}_{1/2}$ & $0.000$ \\
+  \hline
+  $3\mathrm{p}$ & $3{}^2\mathrm{P}_{1/2}$ & $16956.172$ \\
+  \hline
+  $3\mathrm{p}$ & $3{}^2\mathrm{P}_{3/2}$ & $16973.368$ \\
+  \hline
+  $4\mathrm{s}$ & $4{}^2\mathrm{S}_{1/2}$ & $25739.991$ \\
+  \hline
+  $3\mathrm{d}$ & $3{}^2\mathrm{D}_{3/2}$ & $29172.839$ \\
+  \hline
+  $3\mathrm{d}$ & $3{}^2\mathrm{D}_{5/2}$ & $\mathbf{29172.889}$ \\
+  \hline
+  $4\mathrm{p}$ & $4{}^2\mathrm{P}_{1/2}$ & $30266.99$ \\
+  \hline
+  $4\mathrm{p}$ & $4{}^2\mathrm{P}_{3/2}$ & $30272.58$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+(3) 这一能级的原子态为 $3{}^2\mathrm{D}_{5/2}$，可能的电偶极跃迁为 $3{}^2\mathrm{D}_{5/2} \to 3{}^2\mathrm{P}_{3/2}$，以及 $3{}^2\mathrm{P}_{3/2} \to 3{}^2\mathrm{S}_{1/2}$
+
+(4) （原卷未附解答）
+\end{examans}
+
+  \item
+\begin{examq}
+\textbf{（8 分）} $\mathrm{Ge}$ 原子基态的电子组态为 $4\mathrm{s}^2 4\mathrm{p}^2$，某一激发态的电子组态为 $4\mathrm{s}^2 4\mathrm{p}5\mathrm{s}$，电子按 $LS$ 方式耦合成原子态。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $4\mathrm{s}^2 4\mathrm{p}^2$ 能形成哪些能级，基态能级是什么？
+    \item $4\mathrm{s}^2 4\mathrm{p}5\mathrm{s}$ 能形成哪些能级？
+    \item 从组态 $4\mathrm{s}^2 4\mathrm{p}5\mathrm{s}$ 向组态 $4\mathrm{s}^2 4\mathrm{p}^2$ 的电偶极辐射跃迁有哪些？能够发出多少条光谱线？
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+（原卷未附解答）
+\end{examans}
+
+  \item
+\begin{examq}
+\textbf{（8 分）} 钇原子（$\mathrm{Y}$）的波长为 $407.7359\,\mathrm{nm}$ 的谱线是 ${}^2\mathrm{F}_{5/2} \to {}^2\mathrm{D}_{3/2}$ 跃迁发出的，在 $1\,\mathrm{T}$ 的弱外磁场中，该谱线将产生塞曼分裂。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 分别计算上述相关能级的朗德因子；
+    \item 画图表示相关能级在外磁场中的分裂情况；
+    \item 上述光谱线分裂为几条谱线？计算分裂后的谱线相对于原谱线移动的波数；
+    \item 在垂直于磁场方向能观察到几条谱线？在平行于磁场方向能观察到几条谱线？
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+(1)
+\[
+  g_{LS} = 1 + \frac{J^{*2} - L^{*2} + S^{*2}}{2J^{*2}} = 1 + \frac{J(J+1) - L(L+1) + S(S+1)}{2J \times (J+1)}
+\]
+${}^2\mathrm{F}_{5/2}$ 能级
+\[
+  g_2 = 1 + \frac{5/2 \times (5/2+1) - 3 \times 4 + 1/2 \times (1/2+1)}{2 \times 5/2 \times (5/2+1)^2} = \frac{6}{7}
+\]
+${}^2\mathrm{D}_{3/2}$ 能级（原件两处分母 $(J+1)$ 均多印平方）
+\[
+  g_1 = 1 + \frac{3/2 \times (3/2+1) - 2 \times 3 + 1/2 \times (1/2+1)}{2 \times 3/2 \times (3/2+1)^2} = \frac{4}{5}
+\]
+
+(2) ${}^2\mathrm{F}_{5/2}$ 能级分裂为 $6$ 个能级，${}^2\mathrm{D}_{3/2}$ 能级分裂为 $4$ 个能级。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+  % Upper level 2F_{5/2}
+  \node[anchor=east] at (0.0, 4.50) {${}^2\mathrm{F}_{5/2}$};
+  \draw[line width=0.6pt] (0.15, 4.50) -- (2.00, 4.50);
+
+  % 6 upper sublevels: y = 5.55, 5.13, 4.71, 4.29, 3.87, 3.45
+  \node[anchor=south] at (7.95, 5.78) {$M$};
+  \foreach \y/\lab in {
+    5.55/{$5/2$},
+    5.13/{$3/2$},
+    4.71/{$1/2$},
+    4.29/{$-1/2$},
+    3.87/{$-3/2$},
+    3.45/{$-5/2$}
+  }{
+    \draw[dashed, dash pattern=on 3pt off 2pt, line width=0.5pt] (2.00, 4.50) -- (3.20, \y);
+    \draw[line width=0.6pt] (3.30, \y) -- (7.30, \y);
+    \node[anchor=west, font=\small] at (7.55, \y) {\lab};
+  }
+
+  % Lower level 2D_{3/2}
+  \node[anchor=east] at (0.0, 0.70) {${}^2\mathrm{D}_{3/2}$};
+  \draw[line width=0.6pt] (0.15, 0.70) -- (2.00, 0.70);
+
+  % 4 lower sublevels: y = 1.27, 0.89, 0.51, 0.13
+  \foreach \y/\lab in {
+    1.27/{$3/2$},
+    0.89/{$1/2$},
+    0.51/{$-1/2$},
+    0.13/{$-3/2$}
+  }{
+    \draw[dashed, dash pattern=on 3pt off 2pt, line width=0.5pt] (2.00, 0.70) -- (3.20, \y);
+    \draw[line width=0.6pt] (3.30, \y) -- (7.30, \y);
+    \node[anchor=west, font=\small] at (7.55, \y) {\lab};
+  }
+
+  % 12 downward transition arrows grouped by upper M_2
+  % M2 = 5/2 -> 3/2
+  \draw[->, line width=0.55pt] (3.55, 5.55) -- (3.55, 1.27);
+  % M2 = 3/2 -> 3/2, 1/2
+  \draw[->, line width=0.55pt] (3.95, 5.13) -- (3.95, 1.27);
+  \draw[->, line width=0.55pt] (4.20, 5.13) -- (4.20, 0.89);
+  % M2 = 1/2 -> 3/2, 1/2, -1/2
+  \draw[->, line width=0.55pt] (4.60, 4.71) -- (4.60, 1.27);
+  \draw[->, line width=0.55pt] (4.85, 4.71) -- (4.85, 0.89);
+  \draw[->, line width=0.55pt] (5.10, 4.71) -- (5.10, 0.51);
+  % M2 = -1/2 -> 1/2, -1/2, -3/2
+  \draw[->, line width=0.55pt] (5.50, 4.29) -- (5.50, 0.89);
+  \draw[->, line width=0.55pt] (5.75, 4.29) -- (5.75, 0.51);
+  \draw[->, line width=0.55pt] (6.00, 4.29) -- (6.00, 0.13);
+  % M2 = -3/2 -> -1/2, -3/2
+  \draw[->, line width=0.55pt] (6.40, 3.87) -- (6.40, 0.51);
+  \draw[->, line width=0.55pt] (6.65, 3.87) -- (6.65, 0.13);
+  % M2 = -5/2 -> -3/2
+  \draw[->, line width=0.55pt] (7.05, 3.45) -- (7.05, 0.13);
+\end{tikzpicture}
+\end{center}
+
+(3) $\Delta \tilde{\nu}' = (M_2 g_2 - M_1 g_1)\dfrac{\mu_B B}{hc} = (M_2 g_2 - M_1 g_1) L$
+
+$L = \dfrac{\mu_B B}{hc} = 0.467\,\mathrm{cm}^{-1}$
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+  % Column x-positions: 4.85, 6.35, 7.85, 9.35, 10.85, 12.35
+  % Row 1: M
+  \node[anchor=west] at (2.40, 3.60) {$M$};
+  \node at (4.85, 3.60) {$5/2$};
+  \node at (6.35, 3.60) {$3/2$};
+  \node at (7.85, 3.60) {$1/2$};
+  \node at (9.35, 3.60) {$-1/2$};
+  \node at (10.85, 3.60) {$-3/2$};
+  \node at (12.35, 3.60) {$-5/2$};
+
+  % Row 2: M_2 g_2
+  \node[anchor=west] at (0.00, 2.70) {$g_2 = 6/7$};
+  \node[anchor=west] at (2.40, 2.70) {$M_2 g_2$};
+  \node (u1) at (4.85, 2.70) {$15/7$};
+  \node (u2) at (6.35, 2.70) {$9/7$};
+  \node (u3) at (7.85, 2.70) {$3/7$};
+  \node (u4) at (9.35, 2.70) {$-3/7$};
+  \node (u5) at (10.85, 2.70) {$-9/7$};
+  \node (u6) at (12.35, 2.70) {$-15/7$};
+
+  % Row 3: M_1 g_1
+  \node[anchor=west] at (0.00, 1.15) {$g_2 = 4/5$};
+  \node[anchor=west] at (2.40, 1.15) {$M_1 g_1$};
+  \node (d1) at (6.35, 1.15) {$6/5$};
+  \node (d2) at (7.85, 1.15) {$2/5$};
+  \node (d3) at (9.35, 1.15) {$-2/5$};
+  \node (d4) at (10.85, 1.15) {$-6/5$};
+
+  % Arrows: black (\Delta M = +1), blue (\Delta M = 0), red (\Delta M = -1)
+  \draw[->, black, line width=0.55pt] (u1.south) -- ([xshift=-3pt]d1.north);
+  \draw[->, black, line width=0.55pt] (u2.south) -- ([xshift=-3pt]d2.north);
+  \draw[->, black, line width=0.55pt] (u3.south) -- ([xshift=-3pt]d3.north);
+  \draw[->, black, line width=0.55pt] (u4.south) -- ([xshift=-3pt]d4.north);
+
+  \draw[->, blue, line width=0.55pt] (u2.south) -- (d1.north);
+  \draw[->, blue, line width=0.55pt] (u3.south) -- (d2.north);
+  \draw[->, blue, line width=0.55pt] (u4.south) -- (d3.north);
+  \draw[->, blue, line width=0.55pt] (u5.south) -- (d4.north);
+
+  \draw[->, red, line width=0.55pt] (u3.south) -- ([xshift=3pt]d1.north);
+  \draw[->, red, line width=0.55pt] (u4.south) -- ([xshift=3pt]d2.north);
+  \draw[->, red, line width=0.55pt] (u5.south) -- ([xshift=3pt]d3.north);
+  \draw[->, red, line width=0.55pt] (u6.south) -- ([xshift=3pt]d4.north);
+
+  % Horizontal divider
+  \draw[line width=0.55pt] (2.10, 0.55) -- (12.85, 0.55);
+
+  % Shift rows
+  \node[anchor=west] at (0.00, -0.80) {$M_2 g_2 - M_1 g_1$};
+
+  \node[anchor=west] at (2.40, -0.05) {$\Delta M = +1$};
+  \node at (4.85, -0.05) {$\sigma^+$};
+  \node at (6.35, -0.05) {$33/35$};
+  \node at (7.85, -0.05) {$31/35$};
+  \node at (9.35, -0.05) {$29/35$};
+  \node at (10.85, -0.05) {$27/35$};
+
+  \node[anchor=west] at (2.40, -0.80) {$\Delta M = 0$};
+  \node at (4.85, -0.80) {$\pi$};
+  \node at (6.35, -0.80) {$3/35$};
+  \node at (7.85, -0.80) {$1/35$};
+  \node at (9.35, -0.80) {$-1/35$};
+  \node at (10.85, -0.80) {$-3/35$};
+
+  \node[anchor=west] at (2.40, -1.55) {$\Delta M = -1$};
+  \node at (4.85, -1.55) {$\sigma^-$};
+  \node at (6.35, -1.55) {$-27/35$};
+  \node at (7.85, -1.55) {$-29/35$};
+  \node at (9.35, -1.55) {$-31/35$};
+  \node at (10.85, -1.55) {$-33/35$};
+\end{tikzpicture}
+\end{center}
+（注：图中左下 $g_2 = 4/5$ 为原件所印，意为 $g_1 = 4/5$。）
+
+共分裂为 $12$ 条，移动的波数分别为
+\begin{align*}
+  &\frac{33}{35}L,\ \frac{31}{35}L,\ \frac{29}{35}L,\ \frac{27}{35}L,\ \frac{3}{35}L,\ \frac{1}{35}L, \\
+  &{-\frac{1}{35}}L,\ -\frac{3}{35}L,\ -\frac{27}{35}L,\ -\frac{29}{35}L,\ -\frac{31}{35}L,\ -\frac{33}{35}L \\
+  ={}& 0.440\,\mathrm{cm}^{-1},\ 0.414\,\mathrm{cm}^{-1},\ 0.387\,\mathrm{cm}^{-1},\ 0.360\,\mathrm{cm}^{-1},\ 0.040\,\mathrm{cm}^{-1},\ 0.013\,\mathrm{cm}^{-1}, \\
+  &{-0.013}\,\mathrm{cm}^{-1},\ -0.040\,\mathrm{cm}^{-1},\ -0.360\,\mathrm{cm}^{-1},\ -0.387\,\mathrm{cm}^{-1},\ -0.414\,\mathrm{cm}^{-1},\ -0.440\,\mathrm{cm}^{-1}
+\end{align*}
+
+(4) 在垂直于磁场方向上观察到 $12$ 条，平行于磁场方向上观察到 $8$ 条。
+\end{examans}
+
+  \item
+\begin{examq}
+\textbf{（6 分）} ${}^{12}\mathrm{C}{}^{18}\mathrm{O}$ 分子的键长 $R_0 = 0.1128\,\mathrm{nm}$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 该分子纯转动谱线的间隔是多少？
+    \item 若测量该分子的拉曼散射，计算小拉曼位移光谱线的间隔以及第一条反斯托克斯线与第一条斯托克斯线之间的波数差。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 跃迁的选择定则为 $\Delta J = \pm 1$，纯转动谱线波数 $\tilde{\nu}_r = \dfrac{h}{8\pi^2 I c} 2J_2 = 2BJ_2$，
+
+相邻谱线间隔 $\Delta\tilde{\nu}_r = \dfrac{h}{8\pi^2 I c}\bigl[2J_2 - 2(J_2 - 1)\bigr] = \dfrac{2h}{8\pi^2 I c} = 2B$，其中 $B = \dfrac{h}{8\pi^2 I c}$
+
+转动惯量
+\begin{align*}
+  I = \mu R_0^2 &= \frac{m_1 m_2}{m_1 + m_2} R_0^2 = \frac{12 \times 18}{12 + 18} \times 1.66 \times 10^{-27} \times (0.1128 \times 10^{-9})^2\,\mathrm{kg\cdot m^2} \\
+  &= 1.521 \times 10^{-46}\,\mathrm{kg\cdot m^2}
+\end{align*}
+
+转动常数 $B = \dfrac{h}{8\pi^2 I c} = 184.0\,\mathrm{m}^{-1} = 1.840\,\mathrm{cm}^{-1}$
+
+或 $I = \mu R_0^2 = \dfrac{m_1 m_2}{m_1 + m_2} R_0^2 = \dfrac{12 \times 18}{12 + 18}\,\mathrm{u} \times (0.1128\,\mathrm{nm})^2 = 0.09161\,\mathrm{u\cdot nm^2}$
+
+\[
+  B = \frac{hc}{8\pi^2 I c^2} = \frac{1.24\,\mathrm{nm\cdot keV}}{8\pi^2 \times 0.0916 \times 931 \times 10^3\,\mathrm{keV\cdot nm^2}} = 1.842 \times 10^{-7}\,\mathrm{nm}^{-1} = 1.842\,\mathrm{cm}^{-1}
+\]
+
+于是 $\Delta\tilde{\nu}_r = 2B = 3.680\,\mathrm{cm}^{-1}$ 或 $\Delta\tilde{\nu}_r = 2B = 3.683\,\mathrm{cm}^{-1}$
+
+(2) 小拉曼散射位移是在转动能级上产生的，选择定则为 $\Delta J_R = 0, \pm 2$。
+
+于是小拉曼位移光谱线的间隔为
+\[
+  \tilde{\nu}_{J+1} - \tilde{\nu}_J = 4B = 7.360\,\mathrm{cm}^{-1} \quad\text{或}\quad \tilde{\nu}_{J+1} - \tilde{\nu}_J = 4B = 7.365\,\mathrm{cm}^{-1}
+\]
+
+第 $1$ 条斯托克斯线和第 $1$ 条反斯托克斯线之间
+\[
+  \tilde{\nu}_{J=0} - \tilde{\nu}_{J'=0} = 12B = 22.08\,\mathrm{cm}^{-1} \quad\text{或}\quad \tilde{\nu}_{J=0} - \tilde{\nu}_{J'=0} = 12B = 22.10\,\mathrm{cm}^{-1}
+\]
+\end{examans}
+\end{enumerate}
+
+\end{document}

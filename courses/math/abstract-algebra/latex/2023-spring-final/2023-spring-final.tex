@@ -1,0 +1,405 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\definecolor{handink}{RGB}{24,48,88}
+\definecolor{redpen}{RGB}{185,28,28}
+\newcommand{\cnum}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=circle,draw=redpen,text=redpen,inner sep=0.8pt,font=\scriptsize] (char) {#1};%
+  }%
+}
+\newcommand{\redinline}[1]{\textcolor{redpen}{#1}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期近世代数期末试卷（B 卷）}
+
+\section*{1. 判断题(30分) 如果结论正确请写“Y”，否则请写“N”.}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=5pt]
+  \item
+\begin{examq}
+在一个群中两个正规子群的乘积是一个正规子群.（\qquad）
+\end{examq}
+\begin{examans}
+Y
+\end{examans}
+
+  \item
+\begin{examq}
+循环群的商群还是循环群.（\qquad）
+\end{examq}
+\begin{examans}
+Y
+\end{examans}
+
+  \item
+\begin{examq}
+如果一个群由有限个元素生成，而且这些生成元都是有限阶的，那么这个群一定是有限群.（\qquad）
+\end{examq}
+\begin{examans}
+N
+\end{examans}
+
+  \item
+\begin{examq}
+正交群$O(n,\mathbb{R})$(实数域上$n$阶正交矩阵集合)是一般线性群$GL(n,\mathbb{R})$(实数域上$n$阶可逆矩阵集合)的正规子群.（\qquad）
+\end{examq}
+\begin{examans}
+N
+\end{examans}
+
+  \item
+\begin{examq}
+12阶群一定是交换群.（\qquad）
+\end{examq}
+\begin{examans}
+N
+\end{examans}
+
+  \item
+\begin{examq}
+设$R$是区间$(0,1)$上的连续可积函数集合，这个集合在函数的乘法和加法运算下构成一个环.（\qquad）
+\end{examq}
+\begin{examans}
+Y\ \redinline{or N.} {\small\redinline{（原件红笔批注：于“连续可积”处引出箭头并注“Riemann, Lesbegue..”，答案旁添注“or N.”。）}}
+\end{examans}
+
+  \item
+\begin{examq}
+在一个环中两个理想的交是一个理想.（\qquad）
+\end{examq}
+\begin{examans}
+Y
+\end{examans}
+
+  \item
+\begin{examq}
+设$L/K$是一个域扩张，$\alpha \in L$是$K$上的代数元，$f(x) \in K[x]$，那么$f(\alpha)$是$K$上的代数元.（\qquad）
+\end{examq}
+\begin{examans}
+Y
+\end{examans}
+
+  \item
+\begin{examq}
+包含无穷多个元素的域特征为0.（\qquad）
+\end{examq}
+\begin{examans}
+N
+\end{examans}
+
+  \item
+\begin{examq}
+域的代数扩张一定是有限扩张.（\qquad）
+\end{examq}
+\begin{examans}
+N
+\end{examans}
+\end{enumerate}
+
+\section*{2. (30分) 简答题.}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=8pt]
+  \item
+\begin{examq}
+设$R$是唯一因式分解整环，陈述判定$R[x]$中一个本原多项式不可约的Eisentein(爱森斯坦因)判别法.\footnote{原件印作 Eisentein，手写于此处补“s”作 Eisenstein。}
+\end{examq}
+\begin{examans}
+设 $f = x^n + a_1 x^{n-1} + \cdots + a_n \in R[x]$. 若存在 $p \in R$ 为素元，且
+\[
+  \begin{cases}
+    p \mid a_i, & 1 \le i \le n, \\
+    p^2 \nmid a_n,
+  \end{cases}
+\]
+则 $f$ 不可约.
+\end{examans}
+
+  \item
+\begin{examq}
+构造有理数域$\mathbb{Q}$的一个5次扩域，并简要解释其为什么符合要求.
+\end{examq}
+\begin{examans}
+令 $K = \mathbb{Q}[x]/(x^5-2)$.\\
+由 Eisenstein 判别法，$x^5 - 2$ 在 $\mathbb{Q}$ 上不可约.（及 Gauss 引理）\\
+进而 $K$ 为 $\mathbb{Q}$ 的 $5$ 次扩域（$\bar{1}, \bar{x}, \bar{x}^2, \bar{x}^3, \bar{x}^4$ 为基）.
+\end{examans}
+
+  \item
+\begin{examq}
+写出$S_5$中两个6阶子群，一个是交换的，一个是非交换的.
+\end{examq}
+\begin{examans}
+交换的：$\langle (12), (345) \rangle$\\
+非交换的：$\{\sigma \in S_5,\ \sigma(4)=4,\ \sigma(5)=5\} \cong S_3$.
+\end{examans}
+
+  \item
+\begin{examq}
+写出$\sqrt{2}+\sqrt{3}$分别在域$\mathbb{Q}$上和域$\mathbb{Q}[\sqrt{6}]$上的极小多项式.
+\end{examq}
+\begin{examans}
+$\mathbb{Q}$ 上：$x^4 - 10x^2 + 1 = 0$\\
+$\mathbb{Q}[\sqrt{6}]$ 上：$x^2 - 5 - 2\sqrt{6} = 0$
+\end{examans}
+
+  \item
+\begin{examq}
+求正整数$k < 17$使得$20^{17} \equiv k \pmod{17}$，并用群的观点简要解释.
+\end{examq}
+\begin{examans}
+$k = 3$. $(\mathbb{F}_{17})^\times$ 是 $16$ 阶循环群，故 $\overline{20}^{17} = \overline{20} = \overline{3}$.
+\end{examans}
+
+  \item
+\begin{examq}
+设$K$是域，$x$是一个未定元，视$K(x^2+x+1)$为$K(x)$的子域. 请问$K(x)/K(x^2+x+1)$是否是代数扩张？如果是，请问扩张次数次数为多少.（原文如此）
+\end{examq}
+\begin{examans}
+注意到 $x$ 满足方程 $T^2 + T - (x^2+x) = 0$. \redinline{（红笔于方程旁注：需证不可约）}\\
+而后者在 $K(x^2+x+1)$ 上无根进而不可约（计算次数即可），故 $K(x)/K(x^2+x+1)$ 是 $2$ 次代数扩张.
+
+\medskip
+\textit{（原件向下引出补充证明）}：设 $\dfrac{P(x^2+x+1)}{Q(x^2+x+1)}$ 满足方程，$P, Q \in K[T]$ 互素.
+则 $\dfrac{P(Y)}{Q(Y)}$ 满足 $T^2 + T - (Y-1) = 0$.
+\[
+  \Rightarrow Q(Y) \mid 1,\quad P(Y) \mid Y - 1
+  \;\Rightarrow\; \frac{P(x^2+x+1)}{Q(x^2+x+1)} \in K[x^2+x+1].
+\]
+故 $\left(\dfrac{P}{Q}\right)^2 + \left(\dfrac{P}{Q}\right)$ 至少为 $4$ 次（或 $0$ 次），不能等于 $x^2 + x$. \hfill $\square$
+
+\par\smallskip\noindent{\bfseries\color{redpen}【红笔批注】}\quad\textcolor{redpen}{方法二：只需证明 $x \notin K(x^2+x+1)$. 若 $x = \dfrac{P(x^2+x+1)}{Q(x^2+x+1)}$，比较次数得到矛盾.}
+\end{examans}
+\end{enumerate}
+
+\section*{3. (20分)}
+\begin{examq}
+设$\mathbb{F}_3 = \mathbb{Z}/3\mathbb{Z}$为3元域，$\mathbb{F}_3^n$为取值$\mathbb{F}_3$的$n$元列向量. 考虑一般线性群$GL(2,\mathbb{F}_3)$(2阶可逆矩阵集合)和特殊线性群$SL(2,\mathbb{F}_3)$(行列式为1的矩阵集合)在$\mathbb{F}_3^2$上的左乘作用.
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=4pt]
+  \item 列举$GL(2,\mathbb{F}_3)$在$\mathbb{F}_3^2$上作用的轨道以及轨道长度.
+  \item 列举$SL(2,\mathbb{F}_3)$在$\mathbb{F}_3^2$上作用的轨道以及轨道长度，计算向量$(1,0)^T$在$SL(2,\mathbb{F}_3)$作用下的固定子群以及阶数.
+  \item 计算$SL(2,\mathbb{F}_3)$的阶数.
+  \item 可以用上面的思想归纳计算$SL(n,\mathbb{F}_3)$的阶数以及$GL(n,\mathbb{F}_3)$的阶数，写一个递推公式(不需要过程).
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=4pt]
+  \item 轨道：$\{0\},\ \mathbb{F}_3^2 \setminus \{0\}$\\
+  长度：$1,\ 3^2 - 1 = 8$
+
+  \item 同上. $\mathrm{Stab}_{SL(2,\mathbb{F}_3)}((1,0)^T) = \left\{\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}\right\}$.\\
+  阶数为 $3$.
+
+  \item $|SL(2,\mathbb{F}_3)| = |\mathrm{Stab}_{SL(2,\mathbb{F}_3)}((1,0)^T)| \times 8 = 24$.
+
+  \item $\dfrac{|GL(n,\mathbb{F}_3)|}{|GL(n-1,\mathbb{F}_3)| \cdot 3^{n-1}} = 3^n - 1$.
+\end{enumerate}
+
+\par\smallskip\noindent{\bfseries\color{redpen}【红笔批注（第(4)问推导）】}\quad\textcolor{redpen}{\cnum{1} $GL(n,\mathbb{F}_3)$ 在 $\mathbb{F}_3^n \setminus \{0\}$ 上作用传递.\qquad
+\cnum{2} $\left(\begin{smallmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{smallmatrix}\right)$ 的固定子群
+\[
+  H = \left\{
+    \left(\begin{array}{c|c}
+      1 & a_2 \cdots a_n \\ \hline
+      \begin{matrix} 0 \\ \vdots \\ 0 \end{matrix} & \boxed{B}
+    \end{array}\right)
+    \;\middle|\; B \in GL(n-1,\mathbb{F}_3)
+  \right\},
+  \qquad |H| = |GL(n-1,\mathbb{F}_3)| \cdot 3^{n-1}.
+\]
+\cnum{1} $+$ \cnum{2} $\Rightarrow$ $3^n - 1 = \dfrac{|GL(n,\mathbb{F}_3)|}{|GL(n-1,\mathbb{F}_3)| \cdot 3^{n-1}}$.}
+\end{examans}
+
+\section*{4. (25分)}
+\begin{examq}
+设$R = \mathbb{Z}[\sqrt{2}i] = \{a + b\sqrt{2}i \mid a,b \in \mathbb{Z}\}$复数域$\mathbb{C}$的子环，并视$\mathbb{Z}$为$R$的子环，以下设$p$是一个素数，记有限域$\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$.
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=4pt]
+  \item 证明环同构$R \cong \mathbb{Z}[x]/(x^2+2)$和
+  \[
+    R/(p) \cong \mathbb{Z}[x]/(p, x^2+2) \cong \mathbb{F}_p[x]/(x^2+\bar{2}).
+  \]
+  \item 证明$R$为欧氏整环.
+  \item 列举$\mathbb{Z}[\sqrt{2}i]$中的单位，判断9和7是否是可约的(需要说明理由)，如果可约对其做一个不可约分解(只需结果即可).
+  \item 在环$x \in \mathbb{Z}[\sqrt{2}i]$中，判断同余方程$x \equiv \sqrt{2}i \pmod{9}$, $x \equiv 1 \pmod{7}$是否可解，如果可解请列举所有满足上述同余方程的解.
+  \item 证明存在整数$a,b$使得$p = a^2 + 2b^2$当且仅当在环$\mathbb{F}_p[x]$中多项式$x^2+\bar{2}$可约.
+  \item 由前面的结论已知理想$(7)$是$R = \mathbb{Z}[\sqrt{2}i]$的极大理想. 记商域$L = R/(7)$，视$K = \mathbb{F}_7$为$L$的子域.
+  \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item[(6.1)] 求元素$2\overline{\sqrt{2}i}$在$K$上的极小多项式.
+    \item[(6.2)] 证明$K[x]$上的一个三次不可约多项式$f(x)$在$L[x]$上也是不可约的.
+  \end{itemize}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=7pt]
+  \item 易知 $x^2+2$ 是 $\sqrt{2}i$ 的零化多项式，且在 $\mathbb{Q}$ 上不可约（Eisenstein）.\\
+  故 $\varphi: \mathbb{Z}[x] \to R$（$x \mapsto \sqrt{2}i$）的 $\mathrm{Kernel}$ 为 $(x^2+2)$. 易知 $\varphi$ 满，由同态基本定理知 $R \cong \mathbb{Z}[x]/(x^2+2)$.
+  \[
+    R/(p) = \frac{\mathbb{Z}[x]/(x^2+2)}{(p, x^2+2)/(x^2+2)} \cong \mathbb{Z}[x]/(p, x^2+2) \cong \mathbb{F}_p[x]/(x^2+2). \tag*{$\square$}
+  \]
+
+  \item 只需证明 $N: a + b\sqrt{2}i \mapsto a^2 + 2b^2$ 是欧氏赋值.\\
+  易知 $\forall \gamma \in \mathbb{C},\ \exists s \in R$ 使得 $|\gamma - s| < 1$.\\
+  进而 $\forall \alpha, \beta \in R$（$\beta \ne 0$），取 $s \in R$ 使得 $\left|\dfrac{\alpha}{\beta} - s\right| < 1$，令 $t = \alpha - s\beta$，则
+  \[
+    |t| = |\beta| \cdot \left|\frac{\alpha}{\beta} - s\right| < |\beta|. \tag*{$\square$}
+  \]
+  进而 $N(\cdot) = |\cdot|^2$ 是欧氏赋值.
+
+  \item $a + b\sqrt{2}i \in R^\times \Leftrightarrow N(a+b\sqrt{2}i) = 1 \Leftrightarrow a^2 + 2b^2 = 1 \Leftrightarrow a + b\sqrt{2}i = \pm 1$.\\
+  易得 $9 = (1+\sqrt{2}i)^2(1-\sqrt{2}i)^2$ 从而可约.\\
+  而 $R/(7) \overset{(1)}{\cong} \mathbb{F}_7[x]/(x^2+2)$. 由于
+  \[
+    \left(\frac{-2}{7}\right) = \left(\frac{-1}{7}\right) \cdot \left(\frac{2}{7}\right) = -1 \cdot 1 = -1,
+  \]
+  后者为整环，故 $7 \in R$ 不可约. \hfill $\square$
+
+  \item 易得
+  \[
+    \begin{cases} 28 \equiv 1\ [9], \\ 28 \equiv 0\ [7], \end{cases}
+    \qquad
+    \begin{cases} 36 \equiv 0\ [9], \\ 36 \equiv 1\ [7]. \end{cases}
+  \]
+  故 $\alpha = 28\sqrt{2}i + 36$ 为一解. 若 $\beta \in R$ 也为解
+  \begin{align*}
+    &\Leftrightarrow \alpha - \beta \equiv 0\ [9],\ [7] \\
+    &\xLeftrightarrow[\text{$R$中$9$和$7$互素}]{(3)} \alpha - \beta \equiv 0\ [63] \\
+    &\Leftrightarrow \beta = \alpha + 63\gamma,\quad \gamma \in R. \tag*{$\square$}
+  \end{align*}
+
+  \item 存在 $a, b \in \mathbb{Z}$ 使 $p = a^2 + 2b^2$
+  \begin{align*}
+    &\Leftrightarrow p \text{ 在 } R \text{ 中可约} \\
+    &\quad\text{（“$\Rightarrow$”：显然；“$\Leftarrow$”：若 $p = \alpha \cdot \beta,\ \alpha, \beta \notin R^\times$，则 $p^2 = N(\alpha)N(\beta)$} \\
+    &\quad\text{$\Rightarrow N(\alpha) = p = N(\beta) \xrightarrow{\alpha = a+b\sqrt{2}i} p = a^2 + 2b^2$）} \\
+    &\Leftrightarrow R/(p) \text{ 不是整环} \\
+    &\xLeftrightarrow{(1)} \mathbb{F}_p[x]/(x^2+2) \text{ 不是整环} \\
+    &\Leftrightarrow x^2 + 2 \text{ 在 } \mathbb{F}_p \text{ 上可约.} \tag*{$\square$}
+  \end{align*}
+
+  \item
+  (6.1) 由 $\overline{\sqrt{2}i}$ 极小多项式为 $x^2 + 2$，故 $2\overline{\sqrt{2}i}$ 极小多项式为 $x^2 + 1$.
+
+  \smallskip
+  (6.2) 假设 $f$ 在 $L$ 上可约，取 $f$ 的不可约因子 $f_0 \in L[x]$，则
+  \begin{center}
+  \begin{tikzpicture}[
+    >=stealth,
+    every node/.style={text=handink, font=\small},
+    line/.style={draw=handink, thick}
+  ]
+    \node (top) at (0, 2.2) {$L[x]/(f_0)$};
+    \node (L)   at (-1.2, 1.1) {$L$};
+    \node (Kf)  at (1.5, 1.1) {$K[x]/(f)$};
+    \node (K)   at (0, 0) {$K$};
+
+    \draw[line] (K) -- node[below left, inner sep=2pt] {$2$} (L);
+    \draw[line] (K) -- node[below right, inner sep=2pt] {$3$} (Kf);
+    \draw[line] (L) -- (top);
+    \draw[line] (Kf) -- (top);
+
+    \node (lt3) at (-2.4, 1.95) {$<3$};
+    \draw[->, draw=handink, semithick] (lt3) -- (-0.75, 1.65);
+
+    \node[anchor=west] at (2.8, 1.0)
+      {矛盾 $\bigl(3 \mid 2 \cdot [L[x]/(f_0) : L] \Rightarrow \deg f_0 \ge 3\bigr)$\ $\square$};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\par\smallskip\noindent{\bfseries\color{redpen}【红笔批注（第(6.2)问另解）】}\quad\textcolor{redpen}{(6.2)也可反证：若 $f$ 在 $L$ 上可约，则有根 $u \in L$. $u$ 在 $K$ 上三次，矛盾.}
+\end{examans}
+
+\end{document}

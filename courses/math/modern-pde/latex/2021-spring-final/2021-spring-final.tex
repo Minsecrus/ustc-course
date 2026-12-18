@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\hwnote}[1]{{\color{blue!70!black}\small 【#1】}}
+
+\begin{document}
+\ExamTitle{2021 年春季学期微分方程 II 期末试卷}
+
+\hspace{2em}除特别说明外，试卷中的 $U$ 均为 $\mathbb{R}^n$ 中的有界区域，$\partial U \in C^{\infty}$. 对于给定的 $T > 0$，$U_T = U \times (0, T]$.
+
+\textbf{1. (15 分)} 设 $u \in C_1^2(U_T)$ 为方程
+\[
+  u_t - \Delta u = 0 \quad \text{in } U_T
+\]
+的解，$u > 0\ \text{in } U_T$. 设 $V \subset\subset U$ 连通，证明：对于任意 $0 < t_1 < t_2 \le T$，存在常数 $C$，使得
+\[
+  \sup_V u(\cdot, t_1) \le C \inf_V u(\cdot, t_2),
+\]
+其中 $C$ 仅依赖于 $n, V, t_1, t_2$.
+
+\textbf{2. (15 分)} 给定 $0 < \rho < R$，设 $u \in C_1^2(K_{R+\rho}) \cap C(\overline{K_{R+\rho}})$ 满足方程
+\[
+  u_t - \Delta u = 0 \quad \text{in } K_{R+\rho},
+\]
+其中 $K_R := \{(x, t) : |x|^2 + |t| < R^2,\ t < 0\}$，证明
+\[
+  \sup_{K_R} |\nabla u| \le \frac{C}{\rho} \sup_{K_{R+\rho}} |u|,
+\]
+其中 $C$ 仅依赖于 $n, R$.（提示：考虑辅助函数 $\varphi = [(R+\rho)^2 - |x|^2 + t]^2 |\nabla u|^2 + \alpha u^2$）
+
+\textbf{3. (10 分)} 设 $u(x, t)$ 是 $[0, 2] \times \overline{\mathbb{R}}_+$ 中初边值问题
+\[
+  \begin{cases}
+    u_t = u_{xx}, \\
+    u_x|_{x=0} = 1,\ u_x|_{x=2} = 13, \\
+    u|_{t=0} = x^3 + x
+  \end{cases}
+\]
+的解. 问：$\displaystyle\lim_{t\to +\infty} u(x, t)$ 是否存在？若是请求出，否则说明理由.
+
+\textbf{4. (25 分)} 设 $u \in C_2^3(U_T) \cap C(\overline{U_T})$ 满足方程
+\[
+  \begin{cases}
+    u_t - \displaystyle\sum_{i,j=1}^{n} \left(a^{ij} u_{x_i}\right)_{x_j} = f & \text{in } U_T, \\
+    u = 0 & \text{on } \partial U \times [0, T], \\
+    u = g & \text{on } U \times \{t = 0\},
+  \end{cases}
+\]
+其中 $a^{ij}, f \in C^{\infty}(\overline{U_T}),\ g \in C^{\infty}(U),\ a^{ij} = a^{ji}$，存在常数 $0 < \lambda \le \Lambda < +\infty$ 使得对于几乎处处的 $(x, t) \in U_T$，$\xi \in \mathbb{R}^n$，$\displaystyle\lambda |\xi|^2 \le \sum_{i,j=1}^{n} a^{ij}(x, t) \xi_i \xi_j \le \Lambda |\xi|^2$，证明：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.45em]
+\item
+\begin{examq}
+$\|\mathbf{u}\|_{L^{\infty}(0,T; L^2(U))} + \|\mathbf{u}\|_{L^2(0,T; H_0^1(U))} \le C\left(\|\mathbf{f}\|_{L^2(0,T; L^2(U))} + \|g\|_{L^2(U)}\right)$,
+\end{examq}
+\item
+\begin{examq}
+$\|\mathbf{u}\|_{L^{\infty}(0,T; H_0^1(U))} + \|\mathbf{u}'\|_{L^2(0,T; L^2(U))} \le C\left(\|\mathbf{f}\|_{L^2(0,T; L^2(U))} + \|g\|_{H_0^1(U)}\right)$,
+\end{examq}
+\item
+\begin{examq}
+$\|\mathbf{u}'\|_{L^{\infty}(0,T; L^2(U))} + \|\mathbf{u}'\|_{L^2(0,T; H_0^1(U))} \le C\left(\|\mathbf{f}\|_{H^1(0,T; L^2(U))} + \|g\|_{H^2(U)}\right)$，其中 $C$ 仅依赖于 $U, T$ 及 $L$ 的系数.
+\end{examq}
+\end{enumerate}
+
+\textbf{5. (15 分)} 设 $u$ 为方程 $\displaystyle u_{tt} - \sum_{i,j=1}^{n} a^{ij} u_{x_i x_j} = 0\ \text{in } \mathbb{R}^n \times (0, +\infty)$ 的光滑解，其中 $a^{ij} := a^{ij}(x) \in C^{\infty}(\mathbb{R}^n)$. 取 $q$ 为满足方程
+\[
+  \begin{cases}
+    \displaystyle\sum_{i,j=1}^{n} a^{ij} q_{x_i} q_{x_j} = 1,\ q > 0 & \text{in } \mathbb{R}^n - \{x_0\}, \\
+    q(x_0) = 0
+  \end{cases}
+\]
+的光滑解，定义特征锥 $K := \{(x, t) : q(x) < t_0 - t\}$，$K_t := \{x \mid q(x) < t_0 - t\}$. 证明：若 $u \equiv u_t \equiv 0\ \text{on } K_0$，则 $u \equiv 0\ \text{in } K$.
+
+\textbf{6. (10 分)} 设 $u(x, t)$ 是 $[0, 1] \times \overline{\mathbb{R}}_+$ 中初边值问题
+\[
+  \begin{cases}
+    u_{tt} = u_{xx}, \\
+    u|_{x=0} = u|_{x=1} = 0, \\
+    u|_{t=0} = 0,\ u_t|_{t=0} = x^2(1 - x)
+  \end{cases}
+\]
+的解. 求 $\displaystyle\lim_{t\to +\infty} \int_0^1 \left[u_t^2(x, t) + u_x^2(x, t)\right] dx$.
+
+\textbf{7. (10 分)} 设 $U = B_1^2(0)$，$u(x, y)$ 是方程
+\[
+  \begin{cases}
+    \Delta u = xy & \text{in } U, \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+的解，求 $u(0, 0)$.
+
+\textbf{8. (10 分)} 设 $u \in C^2(U) \cap C^0(\overline{U})$ 满足方程
+\[
+  \begin{cases}
+    \Delta u = f & \text{in } U, \\
+    u = g & \text{on } \partial U,
+  \end{cases}
+\]
+其中 $f, g \in C^0(\overline{U})$，证明：
+\[
+  \|u\|_{L^{\infty}(\overline{U})} \le C\left(\|f\|_{L^{\infty}(\overline{U})} + \|g\|_{L^{\infty}(\partial U)}\right),
+\]
+其中 $C$ 仅依赖于 $\mathrm{diam}(U)$.
+
+\textbf{9. (10 分)} 设 $U$ 为有界凸区域，证明：方程
+\[
+  \begin{cases}
+    \Delta u + u^{\frac{n+2}{n-2}} = 0 & \text{in } U, \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+的正解 $u \in C^{\infty}(U)$ 不存在.
+
+\hwnote{原卷手写修改标注：题干中“$U$”被斜线划去并在下方手写“$\mathbb{R}^n$”；方程中指数“$\frac{n+2}{n-2}$”被斜线划去并在上方手写“$\frac{n}{n-2}$”。}
+
+\end{document}

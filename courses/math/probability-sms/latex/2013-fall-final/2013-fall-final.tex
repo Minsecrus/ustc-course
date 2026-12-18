@@ -1,0 +1,165 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2013 年秋季学期概率论期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=0.45em,topsep=0.2em]
+
+\item
+\begin{examq}
+\textbf{(15分)} 设 $(X,Y)$ 的联合密度为
+\[
+  f(x,y) = C(x-y)^2 \exp\left[-\frac{1}{2}(x^2 + y^2)\right], \qquad -\infty < x,y < \infty,
+\]
+试求常数 $C$、边缘密度 $f_X(x)$ 及条件期望 $\mathbb{E}(Y|X)$.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10分)} 若 $X, Y$ 为相互独立且参数均为 $1$ 的指数随机变量，试求
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0.25em,topsep=0.25em]
+  \item $U = X + Y,\, V = X/(X+Y)$ 的联合密度函数；
+  \item $W = \sin^{-1} V$ 的密度函数.
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10分)} 若 $X_1, X_2, \ldots, X_n$ 相互独立，均服从 $N(0,1)$，记
+\[
+  Y_1 = \sum_{k=1}^{n} a_k X_k, \qquad Y_2 = \sum_{k=1}^{n} b_k X_k.
+\]
+证明 $Y_1$ 与 $Y_2$ 独立当且仅当 $\sum\limits_{k=1}^{n} a_k b_k = 0$.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10分)} 设 $G_1$ 与 $G_2$ 为某两个随机变量的母函数，$0 \le \alpha \le 1$. 证明 $G_1 G_2$ 与 $\alpha G_1 + (1-\alpha) G_2$ 均是概率母函数.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10分)} 设 $X_1, X_2, \ldots, X_{12}$ 为相互独立的随机变量，且均服从 $(0,1)$ 上均匀分布，利用中心极限定理求 $P\Bigl(\sum\limits_{k=1}^{12} X_k > 6\Bigr)$ 的近似值.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设随机变量列 $\{X_n\}$ 依分布收敛到 $X$. 若 $X$ 为常数 $c$，证明 $\{X_n\}$ 依概率收敛到 $c$. 若 $X$ 不为常数，举例说明结论一般不成立.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设 $X$ 服从密度为 $f(x) = x^{s-1} e^{-x}/\Gamma(s)\ (x \ge 0)$ 的 $\Gamma$ 分布，这里 $s$ 为正整数. 给定 $X = x$ 时随机变量 $Y$ 服从参数为 $x$ 的 $\mathrm{Poisson}$ 分布. 试求 $Y$ 的特征函数，并证明当 $s \to \infty$ 时
+\[
+  \frac{Y - \mathbb{E}(Y)}{\sqrt{\operatorname{var}(Y)}}
+\]
+依分布收敛到 $N(0,1)$.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设 $X_1, X_2, \ldots$ 为相互独立且服从相同分布的随机变量，且满足 $\mathbb{E}(X_1) = 0$ 和 $\mathbb{E}(X_1^4) < \infty$，记 $S_n = \sum\limits_{i=1}^{n} X_i$，证明
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0.25em,topsep=0.25em]
+  \item 任给 $\epsilon > 0$，存在常数 $C$ 使 $P(|S_n| > n\epsilon) \le \dfrac{C}{\epsilon^4 n^2}$；
+  \item 当 $n \to \infty$ 时有 $n^{-1} S_n \xrightarrow{\mathrm{a.s.}} 0$.
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(附加题，10分)} 设随机变量 $U, Y, Z$ 相互独立，$U$ 服从 $[0,1]$ 上均匀分布. 若 $X = U(Y+Z)$，问 $X, Y, Z$ 是否可能具有相同的分布？若是，请举例（$X = Y = Z = 0$ 情形除外）；若不是，请证明.
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

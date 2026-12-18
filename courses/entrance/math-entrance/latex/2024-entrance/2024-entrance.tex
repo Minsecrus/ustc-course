@@ -1,0 +1,234 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\DeclareRobustCommand{\cnum}[1]{%
+  \text{\tikz[baseline=(char.base)]{%
+    \node[shape=circle,draw,line width=0.45pt,inner sep=0.65pt,font=\scriptsize] (char) {#1};%
+  }}%
+}
+\newcommand{\cblank}[1]{\underline{\hspace{1.1em}\raisebox{0.15ex}{\cnum{#1}}\hspace{1.1em}}}
+\newcommand{\pts}[1]{\hfill(#1\text{ 分})}
+
+\begin{document}
+\ExamTitle{2024 年新生入学考试（数学）试卷}
+
+\section*{一、填空题（每空 5 分，共 40 分．结果须化简，写在答题纸上．）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.55em, topsep=0.5em]
+  \item
+\begin{examq}
+用 $\operatorname{card}(X)$ 表示有限集 $X$ 中元素的个数．若 $\operatorname{card}(A\cup B)=30$，$\operatorname{card}(A\cup C)=40$，$\operatorname{card}(B\cup C)=50$，则 $\operatorname{card}(A\cup B\cup C)$ 的取值范围是 \cblank{1}．
+\end{examq}
+\begin{examans}
+$[50,70]$（原卷更正：$\{50,51,\dots,60\}$）
+\end{examans}
+
+  \item
+\begin{examq}
+平面区域 $\{(x,y)\mid xy\geqslant 0 \text{ 并且 } |x-1|+|y-1|\leqslant 2\}$ 的面积是 \cblank{2}．
+\end{examq}
+\begin{examans}
+$6$
+\end{examans}
+
+  \item
+\begin{examq}
+设函数 $f(x)=ax^2+x+1-\mathrm{e}^x$ 在区间 $(0,1)$ 内有唯一零点，则实数 $a$ 的取值范围是 \cblank{3}．
+\end{examq}
+\begin{examans}
+$\left(\dfrac{1}{2},\,\mathrm{e}-2\right)$
+\end{examans}
+
+  \item
+\begin{examq}
+设复数 $z,w$ 满足 $z+w=1$ 且 $zw=\mathrm{i}$，其中 $\mathrm{i}$ 是虚数单位，则 $z^5+w^5=$\cblank{4}．
+\end{examq}
+\begin{examans}
+$-4-5\mathrm{i}$
+\end{examans}
+
+  \item
+\begin{examq}
+设正四棱锥铁块的每个侧面都是边长 $1$ 的正三角形，将此铁块磨制成半径 $r$ 的球，则 $r$ 的最大值是 \cblank{5}．
+\end{examq}
+\begin{examans}
+$\dfrac{\sqrt{6}-\sqrt{2}}{2}$（原卷更正：$(\sqrt{6}-\sqrt{2})/4$）
+\end{examans}
+
+  \item
+\begin{examq}
+已知数列 $\{n^{10}\}$ ($n\in\mathbb{N}^*$) 的前 $n$ 项和公式为 $S_n=c_0+c_1 n+c_2 n^2+\cdots+c_{11} n^{11}$，则 $c_{10}=$\cblank{6}．
+\end{examq}
+\begin{examans}
+$\dfrac{1}{2}$
+\end{examans}
+
+  \item
+\begin{examq}
+设 $(x+24)^{2024}$ 的展开式的 $x^m$ 项系数最大，则 $m=$\cblank{7}．
+\end{examq}
+\begin{examans}
+$81$（原卷更正：$80\text{或}81$）
+\end{examans}
+
+  \item
+\begin{examq}
+设随机变量 $X\sim N(0,1)$，$Y=\max\{0,X\}$．已知 $|X|$ 的均值 $E(|X|)=\sqrt{\dfrac{2}{\pi}}$，则 $Y$ 的方差 $D(Y)=$\cblank{8}．
+\end{examq}
+\begin{examans}
+$\dfrac{\pi-1}{2\pi}$
+\end{examans}
+\end{enumerate}
+
+\section*{二、解答题（每题 20 分，共 60 分．须写出必要的计算和证明过程．）}
+
+\begin{enumerate}[label=\arabic*., start=9, leftmargin=2.2em, itemsep=0.7em, topsep=0.5em]
+  \item
+\begin{examq}
+设 $L_1,L_2$ 是双曲线 $H:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\ (a>0,\ b>0)$ 的渐近线，$O$ 是原点，$A$ 是 $H$ 上动点，点 $B$ 在 $L_1$ 上使得 $AB\mathbin{//} L_2$．求证：$\triangle OAB$ 的面积是定值．
+\end{examq}
+\begin{examans}
+\textbf{解法一：}不妨设 $L_1:y=\dfrac{b}{a}x$，$L_2:y=-\dfrac{b}{a}x$，$A(x,y)$，$B(at,bt)$．\pts{5}
+
+由 $AB\mathbin{//} L_2$，得 $bt-y=-\dfrac{b}{a}(at-x)$，故 $2t=\dfrac{x}{a}+\dfrac{y}{b}$．\pts{5}
+
+$\triangle OAB$ 的面积 $=\dfrac{1}{2}\overrightarrow{OA}\times\overrightarrow{OB}=\dfrac{t}{2}(bx-ay)=\dfrac{ab}{4}$．\pts{10}
+
+\textbf{解法二：}作坐标变换，化双曲线方程为 $xy=1$，结论显然成立．
+\end{examans}
+
+  \item
+\begin{examq}
+设圆 $x^2+y^2=1$ 的内接正 $n$ 边形的面积为 $A_n$，记 $Q_n=\dfrac{A_{4n}-A_{2n}}{A_{2n}-A_n}$，$n\geqslant 3$．
+
+求证：$\dfrac{1}{4}<Q_n<\dfrac{1}{3}$ 并且 $\pi<\dfrac{A_{2n}-Q_n A_n}{1-Q_n}$．
+\end{examq}
+\begin{examans}
+$A_n=\dfrac{n}{2}\sin\dfrac{2\pi}{n}$，$A_{2n}-A_n=2n\sin\dfrac{\pi}{n}\sin^2\dfrac{\pi}{2n}$，$Q_n=2\dfrac{\sin\frac{\pi}{2n}}{\sin\frac{\pi}{n}}\dfrac{\sin^2\frac{\pi}{4n}}{\sin^2\frac{\pi}{2n}}$．\pts{5}
+
+注意到 $f(\theta)=\dfrac{\sin\frac{\theta}{2}}{\sin\theta}=\dfrac{1}{2\cos\frac{\theta}{2}}$ 在 $(0,\pi)$ 单调增并且 $f(\theta)>\dfrac{1}{2}$．\pts{5}
+
+由此可得 $Q_n>\dfrac{1}{4}$，$Q_{2n}<Q_n$，$Q_n\leqslant Q_3=\dfrac{4}{\sqrt{3}}-2<\dfrac{1}{3}$．\pts{5}
+
+\begin{flalign*}
+  &\text{故}\;\pi = A_n+(A_{2n}-A_n)+(A_{4n}-A_{2n})+(A_{8n}-A_{4n})+\cdots && \\
+  &\phantom{\text{故}\;\pi} < A_n+(A_{2n}-A_n)(1+Q_n+Q_n^2+\cdots)=\frac{A_{2n}-Q_n A_n}{1-Q_n}. && \text{(5 分)}
+\end{flalign*}
+\end{examans}
+
+  \item
+\begin{examq}
+设 $a_1,a_2,a_3,b_1,b_2,b_3$ 都是正数，并且
+\[
+  \frac{a_1^{2025}}{b_1^{2024}}+\frac{a_2^{2025}}{b_2^{2024}}+\frac{a_3^{2025}}{b_3^{2024}}
+  =a_1+a_2+a_3=b_1+b_2+b_3=1.
+\]
+求证：$a_1=b_1$，$a_2=b_2$，$a_3=b_3$．
+\end{examq}
+\begin{examans}
+首先证明引理：$\forall x,y\in(0,1)$，$\dfrac{x^{2025}}{y^{2024}}+\dfrac{(1-x)^{2025}}{(1-y)^{2024}}\geqslant 1$．\pts{5}
+
+设 $f(x)=\dfrac{x^{2025}}{y^{2024}}+\dfrac{(1-x)^{2025}}{(1-y)^{2024}}$，则 $f'(x)=2025\left[\left(\dfrac{x}{y}\right)^{2024}-\left(\dfrac{1-x}{1-y}\right)^{2024}\right]$．
+
+当 $0<x<y$ 时，$\dfrac{x}{y}<1$，$\dfrac{1-x}{1-y}>1$，$f'(x)<0$．
+
+当 $y<x<1$ 时，$\dfrac{x}{y}>1$，$\dfrac{1-x}{1-y}<1$，$f'(x)>0$．故 $f(x)$ 的最小值 $f(y)=1$．\pts{5}
+
+由引理可得 $\dfrac{a_1^{2025}}{b_1^{2024}}+\dfrac{a_2^{2025}}{b_2^{2024}}+\dfrac{a_3^{2025}}{b_3^{2024}}\geqslant \dfrac{(a_1+a_2)^{2025}}{(b_1+b_2)^{2024}}+\dfrac{a_3^{2025}}{b_3^{2024}}\geqslant \dfrac{(a_1+a_2+a_3)^{2025}}{(b_1+b_2+b_3)^{2024}}$．\pts{5}
+
+上式等号成立 $\Leftrightarrow \dfrac{a_1}{b_1}=\dfrac{a_2}{b_2}=\dfrac{a_3}{b_3} \Leftrightarrow a_i=b_i,\ \forall i$．\pts{5}
+\end{examans}
+\end{enumerate}
+
+\end{document}

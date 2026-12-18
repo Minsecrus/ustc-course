@@ -1,0 +1,238 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2025 年春季学期现代偏微分方程第一次测验试卷}
+
+\textbf{$\nu$ always stands for the unit outward normal vector on the boundary, and $U$ is always a bounded $C^1$ domain in $\mathbb{R}^n$.}
+
+\vspace{4pt}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=8pt]
+\item
+\begin{examq}
+\textbf{1.(Sobolev space)}
+
+\textbf{(a)(10 Marks)} Suppose $B_1(0) \subset \mathbb{R}^n$, for what values of $\alpha$ does $|x|^\alpha \in W^{1,2}(B_1(0))$?
+
+\textbf{(b)(10 Marks)} Denote $\Omega = \{(x,y) : 0 < x < 1, 0 < y < x^2\}$, $p > 6$. Then for what values of $\alpha$ does $v(x,y) = x^\alpha \in W^{1,2}(\Omega) \setminus L^p(\Omega)$?
+
+\vspace{4pt}
+\end{examq}
+\item
+\begin{examq}
+\textbf{2.(Integration by parts)}
+
+\textbf{(a)(10 Marks)} Consider
+\[
+  \Delta u = f \quad \text{a.e. in } U
+\]
+where $u \in W^{2,2}(U)$, $f \in L^2(U)$. Prove that: for any $V \Subset U$, we have $\int_V |\nabla u|^2\,dx \le C \int_U (u^2 + f^2)\,dx$, where $C$ depends only on $n, \operatorname{dist}(V, \partial U)$.
+
+\textbf{Hint:} Multiply $u\xi^2$.
+
+\textbf{(b)(10 Marks)} Suppose $\alpha \in \mathbb{R}$ and $u \in C^2(\mathbb{R}^n)$ be a positive solution to $\Delta u + u^\alpha = 0$ in $\mathbb{R}^n$. Denote $\eta \in C_0^\infty(B_{2R}(0))$ such that $\eta = 1$ in $B_R(0)$, $0 \le \eta \le 1$ and $|\nabla \eta| \le \frac{C_n}{R}$. For any $a \in \mathbb{R}$, $p > 4$, prove that
+\[
+  \int u^{a+2\alpha}\eta^p\,dx \le C_1 \int u^{a-2}|\nabla u|^4\eta^p\,dx + \frac{C_2}{R^4} \int u^{a+2}\eta^{p-4}\,dx
+\]
+where $C_1, C_2$ depends only on $n, a, \alpha, p$.
+
+\textbf{Hint:} Multiply $u^{a+\alpha}\eta^p$.
+
+\vspace{4pt}
+\end{examq}
+\item
+\begin{examq}
+\textbf{3.(Properties of harmonic function)}
+
+Suppose $u \in C^\infty(B_R)$ is a solution to $\Delta u = 0$ in $B_R \subseteq \mathbb{R}^n$.
+
+\textbf{(a)(10 Marks)} Prove that $\displaystyle \sup_{B_{\frac{R}{2}}} |Du| \le \frac{C_n}{R} \sup_{B_R} |u|$.
+
+\textbf{(b)(10 Marks)} Assume additionally $u > 0$ in $B_R$, prove that $\displaystyle \sup_{B_{\frac{R}{2}}} |\nabla \log u| \le \frac{C_n}{R}$.
+
+\textbf{(c)(10 Marks)} Consider equation
+\[
+  \begin{cases}
+    \Delta u(x,y) = xy & \text{in } B_1(0) \subseteq \mathbb{R}^2, \\
+    u = 0 & \text{on } \partial B_1(0).
+  \end{cases}
+\]
+Compute $u(0)$.
+
+\vspace{2pt}
+\end{examq}
+\item
+\begin{examq}
+\textbf{4.(Strong maximum principle)}\par\nopagebreak
+
+\textbf{(a)(5 Marks)} Suppose $u \in C^2(U) \cap C^1(\bar{U})$ is a solution to
+\[
+  \begin{cases}
+    \Delta u = -2 & \text{in } U \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+Prove that $u > 0$ in $U$ and $\frac{\partial u}{\partial \nu} < 0$ on $\partial U$.
+
+\textbf{(b)(10 Marks)} Suppose $\Omega \subseteq \mathbb{R}^2$ is a connected domain and $u \in C^4(\Omega)$ satisfies $\Delta u = f > 0$ in $\Omega \subseteq \mathbb{R}^2$. If $f \in C^2(\Omega)$ and $\frac{1}{f(x)}$ is convex, prove that $\operatorname{Rank}(D^2 u) \equiv \mathrm{Constant}$ in $\Omega$.
+
+\vspace{2pt}
+\end{examq}
+\item
+\begin{examq}
+\textbf{5.($C^0$ estimate)}\par\nopagebreak
+
+\textbf{(a)(10 Marks)} Suppose $u \in C^2(U) \cap C(\bar{U})$ is a solution to
+\[
+  \begin{cases}
+    \Delta u = f & \text{in } U \subseteq \mathbb{R}^n \\
+    u = \phi & \text{on } \partial U
+  \end{cases}
+\]
+where $f \in C(\bar{U})$, $\phi \in C(\partial U)$. Prove that $\sup\limits_{\bar{U}} |u| \le \sup\limits_{\partial U} |\phi| + \frac{d^2}{2n} \sup\limits_{\bar{U}} |f|$, where $d = \operatorname{diam}(U)$.
+
+\textbf{(b)(5 Marks)} Suppose $u \in C^2(U) \cap C^1(\bar{U})$ is a solution to
+\[
+  \begin{cases}
+    \Delta u = 0 & \text{in } U \\
+    \frac{\partial u}{\partial \nu} = -u + \phi & \text{on } \partial U
+  \end{cases}
+\]
+where $\phi \in C(\partial U)$. Prove $\sup\limits_{\bar{U}} |u| \le \sup\limits_{\partial U} |\phi|$.
+
+\textbf{(c)(10 Marks)} Suppose $u \in C^2(U) \cap C^1(\bar{U})$ is a solution to
+\[
+  \begin{cases}
+    \Delta u = f & \text{in } U \\
+    \frac{\partial u}{\partial \nu} = -u + \phi & \text{on } \partial U
+  \end{cases}
+\]
+where $f \in C(\bar{U})$, $\phi \in C(\partial U)$. Prove $\sup\limits_{\bar{U}} |u| \le \sup\limits_{\partial U} |\phi| + \frac{d^2}{2n} \sup\limits_{\bar{U}} |f|$, where $d = \operatorname{diam}(U)$.
+
+\vspace{2pt}
+\end{examq}
+\item
+\begin{examq}
+\textbf{6.($C^1$ estimate)}\par\nopagebreak
+
+\textbf{Remark: Select one question from (b) and (c) to answer!!}
+
+Suppose $u \in C^3(U) \cap C^1(\bar{U})$ is a solution to
+\[
+  \begin{cases}
+    \Delta u = f & \text{in } U \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+where $f \in C^1(\bar{U})$.
+
+\textbf{(a)(10 Marks)} Prove that
+\[
+  \sup_{\bar{U}} |\nabla u| \le C\left(1 + \sup_{\partial U} |\nabla u|\right),
+\]
+where $C$ depends only on $n, |f|_{C^1(\bar{U})}, \operatorname{diam}(U)$.
+
+\textbf{Hint:} Consider $\varphi = |\nabla u|^2 + \alpha u^2 + \beta |x|^2$.
+
+\textbf{(b)(Optional:10 Marks)} For any $V \Subset U$, prove that
+\[
+  \sup_{\bar{V}} |\nabla u| \le C,
+\]
+where $C$ depends only on $n, |f|_{C^1(\bar{U})}, \operatorname{dist}(V, \partial U)$.
+
+\textbf{Hint:} Consider $\varphi = \xi^2 |\nabla u|^2 + \alpha u^2 + \beta |x|^2$.
+
+\textbf{(c)(Optional:10 Marks)} Assume additionally that $U$ satisfies the uniform exterior sphere property. Prove that $\sup\limits_{\partial U} |\nabla u| \le C$, where $C$ depends only on $n, |f|_{C^1(\bar{U})}, U$.
+\end{examq}
+\end{enumerate}
+
+\end{document}

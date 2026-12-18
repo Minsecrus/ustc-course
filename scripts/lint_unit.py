@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 TEMPLATE = (ROOT / '_latex_unified_preamble.tex').read_text(encoding='utf-8').rstrip()
 
 HEAD_BANNED = [
-    (r'姓\s*名', '卷首含"姓名"栏'), (r'学\s*号', '卷首含"学号"栏'), (r'得\s*分', '卷首含"得分"栏'),
+    (r'姓\s*名', '卷首含"姓名"栏'), (r'学\s*号', '卷首含"学号"栏'), (r'(?<!不)(?<!低)得\s*分(?!最高)', '卷首含"得分"栏'),
     (r'所在(?:院)?系', '卷首含"所在系"栏'), (r'考试须知|注意事项|考生须知', '卷首含考试须知/注意事项'),
     (r'文字版|LaTeX\s*重排|重排版', '标题含"文字版/LaTeX 重排"说明'), (r'\\section\*?\{\s*题目\s*\}', '含多余 \\section*{题目}'),
     (r'\\maketitle', '使用 \\maketitle'), (r'\\author\{', '使用 \\author'),

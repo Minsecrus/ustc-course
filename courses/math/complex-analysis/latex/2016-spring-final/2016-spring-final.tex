@@ -1,0 +1,203 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2016 年春季学期复分析期末试卷}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=0.35em, topsep=0pt]
+  \item $\mathbb{R}$ 表示实数全体，$\mathbb{C}$ 表示复数全体，$i$ 表示虚数单位。
+  \item $z = x + iy$ 表示复数，其中 $x, y$ 分别是 $z$ 的实部与虚部；$\bar{z} = x - iy$ 表示 $z$ 的共轭。
+  \item 除第一题之外，所有问题的解答要有详细过程，直接写出答案者不得分。
+\end{itemize}
+
+\section*{一、（20 分）}
+判断下列命题的对错，请直接将答案写在命题左侧的下划线上，不要解答过程.
+
+\begin{enumerate}[label=1\Alph*., leftmargin=2.4em, itemsep=0.6em, topsep=0.45em]
+\item
+\begin{examq}
+\underline{\hspace{2cm}}\; $\mathbb{C}$ 中区域上的调和函数一定有共轭调和函数.
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{2cm}}\; 若函数 $f(z)$ 在 $\mathbb{C}$ 中的区域 $\Omega$ 上全纯，在 $\Omega$ 的闭包上连续，则对任何 $z \in \Omega$ 有
+\[
+  \lvert f(z) \rvert \le \sup_{w \in \partial\Omega} \lvert f(w) \rvert.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{2cm}}\; 设 $f$ 为有理函数，且 $\infty$ 是 $f$ 的一阶零点. 那么 $f$ 在 $\mathbb{C}$ 上的所有留数之和等于零.
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{2cm}}\; 设幂级数 $\sum_{n=0}^{\infty} a_n z^n$ 的收敛半径等于 $1$，在单位圆盘 $\{z \in \mathbb{C} : \lvert z \rvert < 1\}$ 内定义出解析函数 $f(z)$. 那么必有 $z_0$，使得 $\lvert z_0 \rvert = 1$，并且 $f(z)$ 不能解析延拓到 $z_0$ 的任何邻域上.
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{2cm}}\; 存在从上半平面 $\{z \in \mathbb{C} : \operatorname{Im} z > 0\}$ 到 $\mathbb{C}$ 的共形一一对应.
+\end{examq}
+\end{enumerate}
+
+\section*{二、（24 分）}
+计算题，要求有详细解答过程，直接给出答案者不得分.
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.6em, topsep=0.45em]
+\item
+\begin{examq}
+求留数 $\operatorname{Res}\!\left(e^{\frac{1}{z}} \cdot z^5,\, 0\right)$.
+\end{examq}
+
+\item
+\begin{examq}
+利用留数定理计算积分 $\int_{0}^{\infty} \frac{x^2}{x^4 + 3x^2 + 2}\,dx$.
+\end{examq}
+
+\item
+\begin{examq}
+求 $f(z) = \frac{1}{z(z-1)}$ 在 $0 < \lvert z \rvert < 1$ 和 $1 < \lvert z \rvert < +\infty$ 的 Laurent 展开。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\gamma$ 为闭曲线 $z(t) = 4e^{it}$，$t \in [0, 2\pi]$. 计算积分 $\int_{\gamma} \frac{z^9}{z^{10}-1}\,dz$.
+\end{examq}
+\end{enumerate}
+
+\section*{三、（6 分）}
+\begin{examq}
+设 $f(z)$ 为 $\mathbb{C}$ 中的区域 $\Omega$ 上的解析函数，且恒不为零. 证明：实值函数 $\log \lvert f(z) \rvert$ 为 $\Omega$ 上的调和函数.
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+方程 $z^7 - 2z^5 + 2016z^3 - z + 1 = 0$ 在单位开圆盘 $\{z \in \mathbb{C} : \lvert z \rvert < 1\}$ 内有多少个根？要求详细说明理由，直接写出得数者不得分.
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+证明 Weierstrass 定理：设解析函数列 $\{f_n\}$ 在区域 $\Omega \subset \mathbb{C}$ 上内闭一致收敛，设 $k$ 为任意正整数，那么相应的 $k$ 阶导函数列 $\{f_n^{(k)}(z)\}$ 也在 $\Omega$ 上内闭一致收敛.
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+求从区域 $\Omega = \{z \in \mathbb{C} : z \neq 0,\; 0 < \arg z < \pi/2\}$ 到单位圆盘 $\{w \in \mathbb{C} : \lvert w \rvert < 1\}$ 的共形一一对应 $w = f(z)$，使得 $f(e^{\pi i/4}) = 0$ 且 $f'(e^{\pi i/4}) > 0$. 要求有详细解答过程，直接写出答案者不得分.
+\end{examq}
+
+\section*{七、（10 分）}
+\begin{examq}
+设 $f(z)$ 为单位开圆盘 $\mathbb{D} = \{z \in \mathbb{C} : \lvert z \rvert < 1\}$ 上的解析函数，$\lvert f(z) \rvert \le 1$，且 $f$ 在 $\mathbb{D}$ 内有两个不动点，i.e. 存在 $z_1 \neq z_2 \in \mathbb{D}$，使得 $f(z_1) = z_1$，$f(z_2) = z_2$. 利用 Schwarz 引理证明：在 $\mathbb{D}$ 内 $f(z) \equiv z$.
+\end{examq}
+
+\section*{八、（10 分）}
+\begin{examq}
+设 $f(z)$ 为上半平面 $\mathbb{H} = \{z \in \mathbb{C} : \operatorname{Im} z > 0\}$ 上恒不为零的解析函数，并且当 $z \in \mathbb{H}$ 趋于实轴 $\mathbb{R}$ 上的点时，$\lvert f(z) \rvert \to 1$.
+\begin{enumerate}[label=8\Alph*., leftmargin=2.4em, itemsep=0.35em, topsep=0.3em]
+  \item 证明 $f(z)$ 可以延拓为整函数，仍然记作 $f(z)$.
+  \item 在 8A 的条件下，假设 $\infty$ 不是 $f(z)$ 的本性奇点. 证明 $f(z)$ 为常值函数.
+\end{enumerate}
+\end{examq}
+
+\section*{九、（10 分）}
+\begin{examq}
+设 $\Omega = \{0 < \lvert z \rvert < 1\}$. 设 $f$ 在 $\Omega$ 上全纯，且
+\[
+  \iint_{\Omega} \lvert f(z) \rvert^2\,dxdy < +\infty.
+\]
+证明：$z = 0$ 是 $f(z)$ 的可去奇点.
+\end{examq}
+
+\end{document}

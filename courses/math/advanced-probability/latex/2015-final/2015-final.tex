@@ -1,0 +1,179 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\CVar}{CVar}
+
+\begin{document}
+\ExamTitle{2015 年高等概率论期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=1.2em, parsep=0.3em]
+
+\item
+\begin{examq}
+设 $Z(\omega)$ 是概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 下的一个随机变量，且 $Z > 0$，$\text{a.e.}$ 以及 $\mathbb{E}[Z] = 1$。对任意 $A \in \mathcal{F}$，定义如下集函数：
+  \[
+    \mathbb{Q}(A) = \mathbb{E}[Z \mathbf{1}_A].
+  \]
+  试回答以下问题：
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.4em]
+    \item 证明 $\mathbb{Q}$ 是定义在 $(\Omega, \mathcal{F})$ 上的一个概率测度。
+    \item 证明 $\mathbb{Q} \sim \mathbb{P}$，即证明 $\mathbb{P} \ll \mathbb{Q}$ 以及 $\mathbb{Q} \ll \mathbb{P}$。
+    \item 设 $N(\omega)$ 为 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的一个服从参数为 $\lambda > 0$ 的 Poisson 分布的随机变量，设 $b > -1$，计算数学期望：$\mathbb{E}\bigl[(1 + b)^N\bigr]$。
+    \item 试建立一个 $(\Omega, \mathcal{F})$ 上的概率测度 $\mathbb{Q}$ 满足如下的性质：
+    \begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=0.4em, topsep=0.3em]
+      \item $\mathbb{Q} \sim \mathbb{P}$；
+      \item 在概率空间 $(\Omega, \mathcal{F}, \mathbb{Q})$ 下，$N(\omega)$ 仍为一个服从 Poisson 分布的随机变量，且
+      \[
+        \int_{\Omega} N(\omega)\, d\mathbb{Q}(\omega) = (1 + b)\lambda,
+      \]
+      其中 $b > -1$。
+    \end{enumerate}
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $X = \{X_t;\; t \ge 0\}$ 是概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 下一个具有连续样本轨道的连续时间非负随机过程且初始值 $X_0 = x_0 > 0$。设 $a \in (0, +\infty)$，定义随机变量：
+  \[
+    \tau_a(\omega) = \inf \{t \in [0, T];\; X_t(\omega) = a\}, \qquad \omega \in \Omega,
+  \]
+  其中记 $\inf \emptyset = +\infty$。已知随机过程 $\{M_{t \wedge \tau_a};\; t \ge 0\}$ 是一个 $\{\mathcal{F}_t^X;\; t \ge 0\}$-鞅，其中 $\mathcal{F}_t^X = \sigma(X_s;\; s \in [0, t])$，这里 $t \wedge \tau_a = \min\{t, \tau_a\}$，以及
+  \[
+    M_t = f(t, X_t) - f(0, x_0) - \int_0^t \left( \frac{\partial f(s, X_s)}{\partial s} + \mu \frac{\partial f(s, X_s)}{\partial x} + \frac{\sigma^2}{2} \frac{\partial^2 f(s, X_s)}{\partial x^2} \right) ds, \quad t \in [0, T],
+  \]
+  其中 $f(t, x) \in C^{1,2}([0, \infty) \times [0, \infty))$ 是任意的且满足 $\left.\dfrac{\partial f(t, x)}{\partial x}\right|_{x=0} = 0$。如果 $x_0 < a$，计算数学期望 $\mathbb{E}\bigl[e^{-\lambda \tau_a}\bigr]$，其中 $\lambda > 0, \mu \in \mathbb{R}, \sigma > 0$ 是已知常数。
+
+\end{examq}
+\item
+\begin{examq}
+设 $X \in L^2(\Omega, \mathcal{F}, \mathbb{P})$ 以及一列单增 $\sigma$-代数 $\mathcal{G}_n \subset \mathcal{F}$，$n = 1, 2, \dots$。定义 $Y_n = \mathbb{E}[X \mid \mathcal{G}_n]$，$n = 1, 2, \dots$。试回答以下问题：
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.4em]
+    \item 证明对任意 $m, n = 1, 2, \dots$，$\mathbb{E}[Y_{n+m} \mid \mathcal{G}_n] = Y_n$。
+    \item 证明随机变量列 $\{Y_n;\; n = 1, 2, \dots\}$ 是一致可积的。如果 $X$ 仅仅是可积的（即 $X \in L^1(\Omega, \mathcal{F}, \mathbb{P})$），判别 $\{Y_n;\; n = 1, 2, \dots\}$ 是否还是一致可积的？如果是，请给出证明。
+    \item 定义条件方差 $\CVar_n(X) = \mathbb{E}[(X - Y_n)^2 \mid \mathcal{G}_n]$，$n = 1, 2, \dots$。求证：
+    \begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=0.4em, topsep=0.3em]
+      \item 对每一个 $n = 1, 2, \dots$，随机变量 $X$ 的方差：
+      \[
+        \Var(X) = \mathbb{E}\bigl[\CVar_n(X)\bigr] + \Var(Y_n).
+      \]
+      \item $n \to \Var(X) - \Var(Y_n)$ 是一个单减数列。
+    \end{enumerate}
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+证明如下的结论：
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.4em]
+    \item 设 $X, Y$ 是定义在概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上取实值的随机变量以及 $F_X(\cdot), F_Y(\cdot)$ 分别表示它们的分布函数，用 $\mathcal{P}_X, \mathcal{P}_Y$ 分别表示它们的分布，即对任意 $B \in \mathcal{B}_{\mathbb{R}}$，$\mathcal{P}_X(B) = \mathbb{P}(X \in B)$ 和 $\mathcal{P}_Y(B) = \mathbb{P}(Y \in B)$，则
+    \[
+      F_X(x) = F_Y(x), \quad \forall x \in \mathbb{R} \implies \mathcal{P}_X = \mathcal{P}_Y, \quad \text{on } \mathcal{B}_{\mathbb{R}}.
+    \]
+    \item 设 $(\Omega, \mathcal{F}, \mathbb{P})$ 为一概率空间，且 $\mathcal{A}_1, \mathcal{A}_2, \mathcal{A}_3$ 是包含在事件域 $\mathcal{F}$ 中相互独立的 $\pi$-类，则 $\sigma(\mathcal{A}_1), \sigma(\mathcal{A}_2), \sigma(\mathcal{A}_3)$ 为包含在事件域 $\mathcal{F}$ 中相互独立的 $\sigma$-代数。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $X, X_n, Y_n$，$n = 1, 2, \dots$ 为概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上取实值的一列随机变量，$c \in \mathbb{R}$ 表示一常数，$\mu_n(B) = \mathbb{P}(X_n \in B)$ 其中 $B \in \mathcal{B}_{\mathbb{R}}$。证明如下的结论：
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.4em]
+    \item 如果 $\sup_{n \ge 1} \mathbb{E}[|X_n|] < +\infty$，则 $\{\mu_n : n \ge 1\}$ 是一致胎紧的。
+    \item 如果 $|X_n - Y_n| \xrightarrow{\mathbb{P}} 0$ 且 $X_n \xrightarrow{d} X$，则 $Y_n \xrightarrow{d} X$。
+    \item 如果 $X_n \xrightarrow{d} X$ 及 $Y_n \xrightarrow{d} c$，则 $(X_n, Y_n) \xrightarrow{d} (X, c)$。
+  \end{enumerate}
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,174 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期高等实分析期末试卷}
+
+\hspace*{0.5em}姓\qquad 名：\underline{\hspace{4.2cm}}\hspace{3.2em}学\qquad 号：\underline{\hspace{4.2cm}}
+
+\vspace{0.7em}
+
+\noindent（本试题共 \underline{\ 8\ } 道大题，满分 \underline{\ 100\ } 分）
+
+\vspace{0.6em}
+
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.5em]
+\item
+\begin{examq}
+（15分）设 $f_n, f \in L^1(\mathbb{R}^d)$，且 $f_n \to f\ \mathrm{a.e.}$ 证明
+  \[
+    \int_{\mathbb{R}^d} |f_n - f|\,dx \to 0, \quad \text{当且仅当} \quad \int_{\mathbb{R}^d} |f_n|\,dx \to \int_{\mathbb{R}^d} |f|\,dx.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+（15分）设 $\Omega$ 为 $\mathbb{R}^d$ 中开集，$K \subset \Omega$ 为紧集。证明存在 $\psi \in C_c^\infty(\Omega)$ 满足
+  \[
+    \psi(x) = 1, \quad \forall x \in K.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+（15分）证明 $\mathrm{P.V.}\,\dfrac{1}{x} \in \mathcal{S}'(\mathbb{R})$，并计算 $\widehat{\mathrm{P.V.}\,\frac{1}{x}}$。
+
+\end{examq}
+\item
+\begin{examq}
+（15分）设 $d \ge 3$，$F(x) = |x|^{2-d} \in L_{\mathrm{loc}}^1(\mathbb{R}^d)$，证明在 $\mathcal{D}'(\mathbb{R}^d)$ 中成立
+  \[
+    \Delta F = c\delta_0,
+  \]
+  其中 $\Delta$ 是广义 Laplace 算子，$c$ 是一个常数，$\delta_0$ 是 Dirac 分布函数。
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $f \in L^1(\mathbb{R}^d)$，判断：
+  \[
+    \lim_{|\xi| \to \infty} \widehat{f}(\xi) = 0?
+  \]
+  若是，给出证明。若否，给出反例。
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $f \in \mathcal{S}(\mathbb{R}^3)$，令
+  \[
+    D(f) =: \iint_{\mathbb{R}^3 \times \mathbb{R}^3} \frac{f(x)\overline{f(y)}}{|x - y|^2}\,dx\,dy.
+  \]
+  判断：是否对任意 $f \in \mathcal{S}(\mathbb{R}^3)$，成立 $D(f) \ge 0$？若是，给出证明。若否，给出反例。
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $1 < p \le 2$。证明对任意 $f \in L^p(\mathbb{R})$，成立
+  \[
+    \int_{\mathbb{R}} |\widehat{f}(\xi)|^p |\xi|^{p-2}\,d\xi \le C(p) \int_{\mathbb{R}} |f(x)|^p\,dx.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $T : L^p(\mathbb{R}^d) \mapsto L^q(\mathbb{R}^d)$ 有界线性算子，且平移不变，即
+  \[
+    \|Tf\|_{L^q} \le \|T\|_{L^p \mapsto L^q}\|f\|_{L^p}, \qquad T(\tau_h f) = \tau_h(Tf),
+  \]
+  其中 $\tau_h f(x) = f(x+h)$。证明：当 $1 \le q < p < \infty$ 时，则 $T = 0$。
+\end{examq}
+\end{enumerate}
+
+\end{document}

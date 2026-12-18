@@ -1,0 +1,482 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{多元统计分析期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+设 $X = (X_1, X_2, X_3)' \sim N_3(\mu, \Sigma)$，其中
+\[
+  \mu' = (2, -3, 1), \qquad
+  \Sigma = \begin{pmatrix}
+    1 & 1 & 1 \\
+    1 & 3 & 2 \\
+    1 & 2 & 2
+  \end{pmatrix}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 试求 $3X_1 - 2X_2 + X_3$ 的分布；
+  \item 构造向量 $a_{2\times 1}$ 使 $X_2$ 和 $X_2 - a'\begin{pmatrix} X_1 \\ X_3 \end{pmatrix}$ 为独立的；
+  \item $Y_1 = X_1 - X_2,\ Y_2 = X_1 + X_2 + X_3$，求 $Y_1$ 和 $Y_2$ 的相关系数；
+  \item 求条件分布 $(X_2 \mid X_1 = 2.5,\ X_3 = 1.5)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item $3X_1 - 2X_2 + X_3 = (3, -2, 1)X \sim N(\mu, \sigma^2)$，其中 $\mu = 13,\ \sigma^2 = 9$。
+
+  \item 设 $a' = (a_1, a_2)$，这样 $X_2 = (0, 1, 0)X,\ X_2 - a'\begin{pmatrix} X_1 \\ X_3 \end{pmatrix} = (-a_1, 1, -a_2)X$。要 $X_2$ 和 $X_2 - a'\begin{pmatrix} X_1 \\ X_3 \end{pmatrix}$ 相互独立，只需 $(0, 1, 0)\Sigma(-a_1, 1, -a_2)' = 0$ 即可。即 $a_1, a_2$ 满足 $a_1 + 2a_2 = 3$。故可取 $a_1 = 1,\ a_2 = 1$，即 $a' = (1, 1)$。
+
+  \item
+  \[
+    Z = \begin{pmatrix} Y_1 \\ Y_2 \end{pmatrix}
+      = \begin{pmatrix} X_1 - X_2 \\ X_1 + X_2 + X_3 \end{pmatrix}
+      = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \end{pmatrix}
+        \begin{pmatrix} X_1 \\ X_2 \\ X_3 \end{pmatrix}
+      = AX,
+  \]
+  所以 $Z$ 为二元正态分布 $N_2(\mu_Z, \Sigma_Z)$，其中均值为
+  \[
+    \mu_Z = A\mu
+          = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \end{pmatrix}
+            \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}
+          = \begin{pmatrix} 5 \\ 0 \end{pmatrix},
+  \]
+  协差阵为
+  \[
+    \Sigma_Z = A\Sigma A'
+             = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \end{pmatrix}
+               \begin{pmatrix}
+                 1 & 1 & 1 \\
+                 1 & 3 & 2 \\
+                 1 & 2 & 2
+               \end{pmatrix}
+               \begin{pmatrix}
+                 1 & 1 \\
+                 -1 & 1 \\
+                 0 & 1
+               \end{pmatrix}
+             = \begin{pmatrix} 2 & -3 \\ -3 & 14 \end{pmatrix}.
+  \]
+  这样可算出 $Y_1$ 与 $Y_2$ 之间的相关系数为
+  \[
+    \rho_{Y_1 Y_2}
+      = \frac{\operatorname{cov}(Y_1, Y_2)}{\sqrt{\operatorname{var}(Y_1)\operatorname{var}(Y_2)}}
+      = \frac{-3}{\sqrt{2 \cdot 14}}
+      = -0.567.
+  \]
+
+  \item
+  \[
+    \begin{aligned}
+      E(X_2 \mid X_1 = 2.5,\ X_3 = 1.5)
+        &= -3 + (0, 0)\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}^{-1}
+           \begin{pmatrix} 2.5 - 2 \\ 1.5 - 1 \end{pmatrix}
+         = -2.5, \\
+      \operatorname{Var}(X_2 \mid X_1 = 2.5,\ X_3 = 1.5)
+        &= 3 - (1, 2)\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}^{-1}
+           \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+         = 1.
+    \end{aligned}
+  \]
+  {\small\color{black!75}（原件第一式此处印作 $(0, 0)$，按后文计算实为 $(1, 2)$。）}
+
+  所以我们有 $(X_2 \mid X_1 = 2.5,\ X_3 = 1.5) \sim N(-2.5, 1)$。\quad\#
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+考虑三个总体的 Bayes 判别问题，设先验概率、误判损失以及密度函数在新的样本点 $x_0$ 处的值如下表：
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|c|c|c|c}
+\hline
+\multicolumn{2}{c|}{} & \multicolumn{3}{c}{真实总体} \\
+\cline{3-5}
+\multicolumn{2}{c|}{} & $G_1$ & $G_2$ & $G_3$ \\
+\hline
+分 & $G_1$ & $c(1 \mid 1) = 0$  & $c(1 \mid 2) = 500$ & $c(1 \mid 3) = 100$ \\
+   & $G_2$ & $c(2 \mid 1) = 10$ & $c(2 \mid 2) = 0$   & $c(2 \mid 3) = 50$  \\
+类 & $G_3$ & $c(3 \mid 1) = 50$ & $c(3 \mid 2) = 200$ & $c(3 \mid 3) = 0$   \\
+\hline
+\multicolumn{2}{c|}{先验概率} & $q_1 = 0.05$ & $q_2 = 0.6$ & $q_3 = 0.35$ \\
+\hline
+\multicolumn{2}{c|}{$p_i(x_0)$} & $p_1(x_0) = 0.01$ & $p_2(x_0) = 0.85$ & $p_3(x_0) = 2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 利用 $\mathrm{ECM}$ 最小的规则，应该把 $x_0$ 判给哪一个总体？
+  \item 若所有的误判损失相同，此时 $x_0$ 应判给哪一个总体？并计算其后验概率，根据后验概率最大原则，$x_0$ 应判给哪一个总体？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item $h_j(x) = \displaystyle\sum_{i=1}^{3} q_i p_i(x)\, c(j \mid i),\ j = 1, 2, 3$，分别算得
+  \begin{align*}
+    h_1(x_0) &= q_2 p_2(x_0) c(1 \mid 2) + q_3 p_3(x_0) c(1 \mid 3)
+              = 0.6 \times 0.85 \times 500 + 0.35 \times 2 \times 100 = 195, \\
+    h_2(x_0) &= q_1 p_1(x_0) c(2 \mid 1) + q_3 p_3(x_0) c(2 \mid 3)
+              = 0.05 \times 0.01 \times 10 + 0.35 \times 2 \times 50 = 35, \\
+    h_3(x_0) &= q_1 p_1(x_0) c(3 \mid 1) + q_2 p_2(x_0) c(3 \mid 2)
+              = 0.05 \times 0.01 \times 100 + 0.6 \times 0.85 \times 200 = 102.
+  \end{align*}
+  故根据 $\mathrm{ECM}$ 最小的规则，应把 $x_0$ 判 $G_2$。
+
+  \item 若所有的误判损失都相等，记作 $c$，则我们可以计算得
+  \begin{align*}
+    h_1(x_0) &= 0.6 \times 0.85 \times c + 0.35 \times 2 \times c = 1.21c, \\
+    h_2(x_0) &= 0.05 \times 0.01 \times c + 0.35 \times 2 \times c = 0.7005c, \\
+    h_3(x_0) &= 0.05 \times 0.01 \times c + 0.6 \times 0.85 \times c = 0.5105c.
+  \end{align*}
+  故把 $x_0$ 判 $G_3$。
+
+  现在来计算后验概率：$P(G_i \mid x) = q_i p_i(x) \Big/ \displaystyle\sum_{l=1}^{k} q_l p_l(x)$
+  \begin{align*}
+    P(G_1 \mid x) &= (0.05 \times 0.01) / (0.05 \times 0.01 + 0.6 \times 0.85 + 0.35 \times 2) = 0.0005 / 1.2105 \\
+    P(G_2 \mid x) &= (0.6 \times 0.85) / (0.05 \times 0.01 + 0.6 \times 0.85 + 0.35 \times 2) = 0.51 / 1.2105 \\
+    P(G_3 \mid x) &= (0.35 \times 2) / (0.05 \times 0.01 + 0.6 \times 0.85 + 0.35 \times 2) = 0.7 / 1.2105
+  \end{align*}
+  故把 $x_0$ 判 $G_3$。\quad\#
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+对标准化变量 $Z_1, Z_2$ 和 $Z_3$，相关阵为
+\[
+  R = \begin{pmatrix}
+    1.0 & 0.63 & 0.45 \\
+    0.63 & 1.0 & 0.35 \\
+    0.45 & 0.35 & 1.0
+  \end{pmatrix}
+\]
+算得 $R$ 的特征根和特征向量为
+\begin{alignat*}{2}
+  \lambda_1 &= 1.96, &\qquad e_1' &= (0.625,\ 0.593,\ 0.507); \\
+  \lambda_2 &= 0.68, &\qquad e_2' &= (-0.219,\ -0.491,\ 0.843); \\
+  \lambda_3 &= 0.36, &\qquad e_1' &= (0.749,\ -0.638,\ -0.177).
+\end{alignat*}
+{\small\color{black!75}（原件第三行印作 $e_1'$，原文如此。）}
+\begin{enumerate}[label=(\arabic*)]
+  \item 考虑 $m = 1$ 正交因子模型，用主成分法估计因子载荷阵 $A$ 和特殊方差阵 $\Psi$。并把估计值代入写出正交因子模型。
+  \item 若考虑 $m = 2$ 正交因子模型，做 (1) 要求的问题。并求两个公因子所能解释的总方差的比例是多少？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item
+  \[
+    \widehat{A} = \sqrt{\lambda_1}\, e_1
+                = \sqrt{1.96}\begin{pmatrix} 0.625 \\ 0.593 \\ 0.507 \end{pmatrix}
+                = \begin{pmatrix} 0.875 \\ 0.830 \\ 0.710 \end{pmatrix},
+  \]
+  \[
+    \widehat{A}\widehat{A}' = \begin{pmatrix}
+      0.766 & 0.726 & 0.621 \\
+      0.726 & 0.689 & 0.589 \\
+      0.621 & 0.589 & 0.504
+    \end{pmatrix}, \qquad
+    \widehat{\Psi} = \diag(R - \widehat{A}\widehat{A}') = \begin{pmatrix}
+      0.234 & 0 & 0 \\
+      0 & 0.311 & 0 \\
+      0 & 0 & 0.496
+    \end{pmatrix}.
+  \]
+  把估计值代入因子模型为
+  \[
+    \begin{cases}
+      Z_1 = 0.875 F_1 + \epsilon_1 \\
+      Z_2 = 0.830 F_1 + \epsilon_2 \\
+      Z_3 = 0.710 F_1 + \epsilon_3
+    \end{cases}
+  \]
+  且满足
+  \[
+    \left\{
+    \begin{aligned}
+      &E(F) = 0,\quad \operatorname{cov}(F_1) = 1 \\
+      &E(\varepsilon) = (0, 0, 0)',\quad \operatorname{cov}(\varepsilon) = \Psi = \diag(0.234, 0.311, 0.496) \\
+      &\operatorname{cov}(\varepsilon, F_1) = 0
+    \end{aligned}
+    \right.,
+  \]
+
+  \item
+  \[
+    \widehat{A} = (\sqrt{\lambda_1}\, e_1,\ \sqrt{\lambda_2}\, e_2)
+                = \begin{pmatrix}
+                    0.875 & -0.181 \\
+                    0.830 & -0.405 \\
+                    0.710 & 0.695
+                  \end{pmatrix},
+  \]
+  \[
+    \widehat{A}\widehat{A}' = \begin{pmatrix}
+      0.798 & 0.804 & 0.489 \\
+      0.804 & 0.853 & 0.308 \\
+      0.489 & 0.308 & 0.987
+    \end{pmatrix}, \qquad
+    \widehat{\Psi} = \diag(R - \widehat{A}\widehat{A}') = \begin{pmatrix}
+      0.202 & 0 & 0 \\
+      0 & 0.147 & 0 \\
+      0 & 0 & 0.013
+    \end{pmatrix}.
+  \]
+  把估计值代入因子模型为{\small\color{black!75}（原件此处漏印 $+$ 号）}
+  \[
+    \begin{cases}
+      Z_1 = 0.875 F_1 - 0.181 F_2 \epsilon_1 \\
+      Z_2 = 0.830 F_1 - 0.405 F_2 \epsilon_2 \\
+      Z_3 = 0.710 F_1 + 0.695 F_2 \epsilon_3
+    \end{cases}
+  \]
+  且满足{\small\color{black!75}（原件此处印作 $0.108$）}
+  \[
+    \left\{
+    \begin{aligned}
+      &E(F) = 0,\quad \operatorname{cov}(F_1) = 1 \\
+      &E(\varepsilon) = (0, 0, 0)',\quad \operatorname{cov}(\varepsilon) = \Psi = \diag(0.108, 0.147, 0.013) \\
+      &\operatorname{cov}(\varepsilon, F_1) = 0
+    \end{aligned}
+    \right.,
+  \]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+五个样本两两之间的距离矩阵是
+\[
+  D_0 = \bordermatrix{
+      & 1 & 2 & 3  & 4 & 5 \cr
+    1 & 0 &   &    &   &   \cr
+    2 & 4 & 0 &    &   &   \cr
+    3 & 6 & 9 & 0  &   &   \cr
+    4 & 1 & 7 & 10 & 0 &   \cr
+    5 & 6 & 3 & 5  & 8 & 0 \cr
+  }
+\]
+试用最短距离法将这五个样本进行分类。
+\end{examq}
+\begin{examans}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|ccccc|cccc}
+\hline
+ & $G_1$ & $G_2$ & $G_3$ & $G_4$ & $G_5$ & $G_6 = \{G_1, G_4\}$ & $G_7 = \{G_2, G_5\}$ & $G_8 = \{G_6, G_7\}$ & $G_9\{G_3, G_8\}$ \\
+\hline
+$G_1$ & $0$          &              &              &          &          &              &          &          &     \\
+$G_2$ & $4$          & $0$          &              &          &          &              &          &          &     \\
+$G_3$ & $6$          & $9$          & $0$          &          &          &              &          &          &     \\
+$G_4$ & $\mathbf{1}$ & $7$          & $10$         & $0$      &          &              &          &          &     \\
+$G_5$ & $6$          & $\mathbf{3}$ & $5$          & $8$      & $0$      &              &          &          &     \\
+\hline
+$G_6$ & $\times$     & $4$          & $6$          & $\times$ & $6$      & $0$          &          &          &     \\
+$G_7$ & $\times$     & $\times$     & $5$          & $\times$ & $\times$ & $\mathbf{4}$ & $0$      &          &     \\
+$G_8$ & $\times$     & $\times$     & $\mathbf{5}$ & $\times$ & $\times$ & $\times$     & $\times$ & $0$      &     \\
+$G_8$ & $\times$     & $\times$     & $\times$     & $\times$ & $\times$ & $\times$     & $\times$ & $\times$ & $0$ \\
+\end{tabular}
+\end{center}
+{\small\color{black!75}（原件表头末列印作 $G_9\{G_3, G_8\}$，末行印作 $G_8$，实为 $G_9$。）}
+
+将上述并类过程画成系统聚类图如下：{\small\color{black!75}（原件此处未附系统聚类图）}
+
+这样若取阈值 $T = 3.5$，则分成三类 $\{1, 4\}, \{2, 5\}, \{3\}$。但若取阈值 $T = 4.2$，则分成两类 $\{1, 4, 2, 5\}, \{3\}$。
+\end{examans}
+
+\item
+\begin{examq}
+$X = (X_1, X_2, X_3)'$ 的协差阵为
+\[
+  \Sigma = \begin{pmatrix}
+    \sigma^2 & \sigma^2 \rho & 0 \\
+    \sigma^2 \rho & \sigma^2 & \sigma^2 \rho \\
+    0 & \sigma^2 \rho & \sigma^2
+  \end{pmatrix}, \qquad
+  -\frac{1}{\sqrt{2}} < \rho < \frac{1}{\sqrt{2}}.
+\]
+试求三个主成分及每个主成分的方差贡献率。
+\end{examq}
+\begin{examans}
+（原卷未附本题解答。）
+\end{examans}
+
+\item
+\begin{examq}
+求 $\mu_1$ 和 $\mu_1 - \mu_2$ 的同时区间（Bonferroni 方法）和联合置信区间（$\alpha = 0.05$），其中样本观察矩阵为
+\[
+  X = \begin{pmatrix} X_1' \\ X_2' \\ X_3' \\ X_4' \end{pmatrix}
+    = \begin{pmatrix}
+        3 & 6 \\
+        4 & 4 \\
+        5 & 7 \\
+        4 & 7
+      \end{pmatrix}.
+\]
+（$F_{2,2}(0.05) = 19,\quad t_3(0.0125) = 4.1765$）
+\end{examq}
+\begin{examans}
+\[
+  \overline{X} = \frac{1}{4}\sum_{k=1}^{4} X_i = \begin{pmatrix} 4 \\ 6 \end{pmatrix}, \qquad
+  A = \sum_{k=1}^{4} (X_i - \overline{X})(X_i - \overline{X})' = \begin{pmatrix} 2 & 1 \\ 1 & 6 \end{pmatrix}.
+\]
+\[
+  \mu_1 = (1, 0)\begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix} := a_1'\mu, \qquad
+  \mu_1 - \mu_2 = (1, -1)\begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix} := a_2'\mu.
+\]
+联合置信区间为（$n = 4,\ p = 2$）：
+\begin{align*}
+  \mu_1 &\in a_1'\overline{X} \pm \sqrt{\frac{p}{n(n-p)} F_{p, n-p}(\alpha)\, a_1' A a_1} \\
+        &= (1, 0)\begin{pmatrix} 4 \\ 6 \end{pmatrix}
+           \pm \sqrt{\frac{2}{2 \cdot 4} F_{2,2}(0.05) \cdot 2}
+         = 4 \pm 3.08 = (0.92, 7.08) \\
+  \mu_1 - \mu_2 &\in a_2'\overline{X} \pm \sqrt{\frac{p}{n(n-p)} F_{p, n-p}(\alpha)\, a_2' A a_2} \\
+        &= (1, -1)\begin{pmatrix} 4 \\ 6 \end{pmatrix}
+           \pm \sqrt{\frac{2}{2 \cdot 4} F_{2,2}(0.05) \cdot 6}
+         = -2 \pm 5.34 = (-7.34, 3.34)
+\end{align*}
+
+同时置信区间为：
+\begin{align*}
+  \mu_1 &\in a_1'\overline{X} \pm t_{n-1}(\alpha / 2k)\sqrt{a_1' A a_1} / \sqrt{n(n-1)} \\
+        &= 4 \pm t_3(0.0125)\sqrt{a_{11}} / \sqrt{4 \cdot 3}
+         = 4 \pm 1.705 = (2.295, 5.705), \\
+  \mu_1 - \mu_2 &\in a_2'\overline{X} \pm t_{n-1}(\alpha / 2k)\sqrt{a_2' A a_2} / \sqrt{n(n-1)} \\
+        &= -2 \pm t_3(0.0125)\sqrt{6} / \sqrt{4 \cdot 3}
+         = -2 \pm 2.953 = (-4.953, 0.953),
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+简要回答：
+\begin{enumerate}[label=(\arabic*)]
+  \item Wishart 分布和 Wilks 分布的定义；
+  \item $T^2$ 分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item Wishart 分布：设 $X_i = (X_{i1}, \cdots, X_{ip})' \sim N_p(\mu_i, \Sigma),\ i = 1, \cdots, n$，且相互独立，则由 $X_i,\ i = 1, \cdots, n$ 组成的随机矩阵
+  \[
+    W_{p \times p} = \sum_{i=1}^{n} X_i X_i'.
+  \]
+  $W$ 的分布为非中心的 Wishart 分布，记为 $W_p(n, \Sigma, \Delta)$，其中 $\Delta = \displaystyle\sum_{i=1}^{n} \mu_i \mu_i'$。
+
+  Wilks 分布：若 $A \sim W_p(n, \Sigma)$ 与 $B \sim W_p(m, \Sigma)$ 独立，$n > p,\ m > p,\ \Sigma > 0$，则称
+  \[
+    \Lambda = \frac{|A|}{|A + B|}
+  \]
+  服从 Wilks 分布，记作 $\Lambda \sim \Lambda_{p, n, m}$。
+
+  \item Hotelling $T^2$ 分布：设 $A \sim W_p(n, I_p)$ 与 $\mu \sim N_p(\mu, I_p)$ 独立，$n > p$，称
+  \[
+    T^2 = n \mu' A^{-1} \mu
+  \]
+  为服从非中心的 Hotelling $T^2$ 分布，记作 $T^2 \sim T^2_{p, n, \mu}$。若 $\mu = 0$，称 $T^2$ 服从（中心）的 $T^2$ 分布，记作 $T^2 \sim T_{p, n}$。
+\end{enumerate}
+\end{examans}
+
+\end{enumerate}
+
+\end{document}

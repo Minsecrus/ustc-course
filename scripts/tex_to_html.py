@@ -398,6 +398,7 @@ def text_rewrites(t: str) -> str:
     t = re.sub(r'\\(?:renewcommand|setlength|addtolength)\s*\{?\\(?:arraystretch|tabcolsep|baselinestretch|parskip|parindent|columnsep)\}?\s*\{[^{}]*\}', '', t)
     t = re.sub(r'\\(?:linespread|setcounter)\{[^{}]*\}(?:\{[^{}]*\})?', '', t)
     t = re.sub(r'\\(?:centering|raggedright|raggedleft|noindent|par(?![A-Za-z])|allowbreak|smallskip|medskip|bigskip|vfill|hfill|null|relax|newpage|clearpage|pagebreak|nopagebreak|enlargethispage\{[^{}]*\})', lambda m: '\n\n' if m.group(0) == '\\par' else ' ', t)
+    t = re.sub(r'\\\\\*\[[^\]]*\]', r'\\\\', t)
     return t
 
 
@@ -459,9 +460,42 @@ def fix_math(tex: str) -> str:
     s = re.sub(r'\\(tilde|hat|bar|vec|dot|ddot|check|breve|acute|grave|widetilde|widehat|overline|underline|mathring)'
                r'\s*(\\(?:mathbf|mathrm|mathit|mathsf|mathcal|mathbb|mathfrak|mathscr|boldsymbol|bm)\s*\{[^{}]*\})',
                r'\\\1{\2}', s)
-    # multline -> gathered; unsupported layout commands
+    # multline -> gathered; flalign -> align; unsupported layout commands
     s = re.sub(r'\\begin\{multline(?:d|\*)?\}(?:\[[^\]]*\])?', r'\\begin{gathered}', s)
     s = re.sub(r'\\end\{multline(?:d|\*)?\}', r'\\end{gathered}', s)
+    s = re.sub(r'\\begin\{flalign(\*?)\}', r'\\begin{align\1}', s)
+    s = re.sub(r'\\end\{flalign(\*?)\}', r'\\end{align\1}', s)
+    s = re.sub(r'\\footnotemark(?:\[[^\]]*\])?', '', s)
+    # KaTeX lacks \bordermatrix: convert to a labeled array with a vertical/horizontal rule
+    while '\\bordermatrix' in s:
+        mb = re.search(r'\\bordermatrix\s*\{', s)
+        if not mb:
+            break
+        inner, end = read_balanced_braces(s, mb.end() - 1)
+        rows = [r.strip() for r in re.split(r'\\cr\b|\\\\', inner) if r.strip()]
+        ncols = max((r.count('&') for r in rows), default=0)
+        spec = 'c|' + 'c' * ncols
+        out_rows = []
+        for idx, r in enumerate(rows):
+            out_rows.append(r + r' \\')
+            if idx == 0:
+                out_rows.append(r'\hline')
+        s = s[:mb.start()] + f'\\begin{{array}}{{{spec}}}\n' + '\n'.join(out_rows) + '\n\\end{array}' + s[end:]
+    # KaTeX lacks \multicolumn / \multirow inside math arrays: expand into plain cells
+    def _expand_mc(src):
+        pat = re.compile(r'\\multicolumn\{(\d+)\}\{[^{}]*\}\s*\{')
+        while True:
+            mm = pat.search(src)
+            if not mm:
+                return src
+            n = int(mm.group(1))
+            inner, end = read_balanced_braces(src, mm.end() - 1)
+            inner = re.sub(r'\\multirow\{[^{}]*\}\{[^{}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}', r'\1', inner).replace('$', '').strip()
+            cells = [''] * n
+            if inner:
+                cells[n // 2] = inner
+            src = src[:mm.start()] + ' & '.join(cells) + src[end:]
+    s = _expand_mc(s)
     # \frac1\mathrm{e} -> \frac1{\mathrm{e}} (KaTeX needs a braced multi-token argument)
     s = re.sub(r'\\(d?frac|tfrac)\s*(\d|[A-Za-z]|\{[^{}]*\})\s*(\\(?:mathrm|mathbf|mathit|mathcal|mathbb|operatorname)\s*\{[^{}]*\})',
                r'\\\1\2{\3}', s)

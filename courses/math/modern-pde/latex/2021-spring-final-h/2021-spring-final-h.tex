@@ -1,0 +1,196 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2021 年春季学期微分方程 II（H）期末试卷}
+
+在试卷正文中，我们始终假定 $\Omega \subset \mathbb{R}^n$ 为有界集且具有 $C^\infty$ 边界 $\partial\Omega$。
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=10pt, topsep=6pt]
+\item
+\begin{examq}
+{[10 分]} Assume $u \in L^1_{\mathrm{loc}}(\Omega)$ and $V \subset\subset \Omega$. For $1 < p < \infty$, if $u \in L^p(V)$ and the differential quotient of $u$ satisfies
+  \[
+    \|D^h u\|_{L^p(V)} \le C
+  \]
+  for some constant $C$ and for all $0 < h < \frac{1}{2}\operatorname{dist}(V, \partial\Omega)$, show that
+  \[
+    u \in W^{1,p}(V), \qquad \text{with} \quad \|Du\|_{L^p(V)} \le C.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+{[25 分]} Assume that $a^{ij}(x) \in C^1(\Omega)$, $a^{ij}(x) = a^{ji}(x)$ and $(a^{ij}(x)) \ge \theta I > 0$ for all $x \in \Omega$, $f \in L^2(\Omega)$. Suppose that $u \in H^1(\Omega)$ is a weak solution of
+  \[
+    -\sum_{i,j=1}^{n} \bigl(a^{ij}(x) u_{x_i}\bigr)_{x_j} = f(x) \qquad \text{in } \Omega.
+  \]
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=4pt, topsep=4pt]
+    \item Show that for each $V \subset\subset \Omega$, there exists a constant $C = C(V, \Omega, a^{ij})$ such that
+    \[
+      \|u\|_{H^1(V)} \le C\left(\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}\right).
+    \]
+    \item Show that for each $V \subset\subset \Omega$, there exists a constant $C = C(V, \Omega, a^{ij})$ such that
+    \[
+      \|u\|_{H^2(V)} \le C\left(\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}\right).
+    \]
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+{[15 分]} Assume that $b^i(x) \in C^1(\bar{\Omega})$. Let $u \in C^3(\Omega) \cap C^1(\bar{\Omega})$ be a solution of
+  \[
+    \Delta u(x) = \sum_{i=1}^{n} b^i(x) u_{x_i}(x) \qquad \text{in } \Omega.
+  \]
+  Show that there exists a constant $C = C(\Omega, b^i)$ such that
+  \[
+    \max_{x \in \bar{\Omega}} |Du|(x) \le C\left(\max_{\partial\Omega} |Du| + \max_{\partial\Omega} |u|\right).
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+{[20 分]} Let $0 < T < \infty$ and $\Omega_T = \Omega \times (0, T]$, $\Gamma_T = \bar{\Omega}_T \setminus \Omega_T$. Denote
+  \[
+    Lu = -\sum_{i,j=1}^{n} a^{ij}(x,t) u_{x_i x_j}(x,t) + \sum_{i=1}^{n} b^i(x,t) u_{x_i}(x,t) + c(x,t) u(x,t)
+  \]
+  where $a^{ij}, b^i, c \in C(\bar{\Omega}_T)$, $a^{ij} = a^{ji}$ and $(a^{ij}(x,t)) \ge \theta I > 0$. Given $f, \varphi \in C(\bar{\Omega}_T)$ and $g \in C(\bar{\Omega})$, suppose $u \in C^2_1(\Omega_T) \cap C(\bar{\Omega}_T)$ is a solution to the initial/boundary-value problem
+  \[
+    \left\{
+    \begin{aligned}
+      u_t + Lu &= f && \text{in } \Omega_T \\
+      u &= \varphi && \text{on } \partial\Omega \times [0, T] \\
+      u &= g && \text{on } \Omega \times \{t = 0\}.
+    \end{aligned}
+    \right.
+  \]
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=4pt, topsep=4pt]
+    \item Assume that $f \ge 0$ in $\Omega_T$, $\varphi \ge 0$ on $\partial\Omega \times [0, T]$ and $g \ge 0$ in $\Omega$. Show that $u \ge 0$ in $\Omega_T$.
+    \item Show that there exists a constant $C$ depending on $\Omega, L, T$ such that
+    \[
+      \max_{\bar{\Omega}_T} |u(x,t)| \le C\left(\max_{\partial\Omega \times [0,T]} |\varphi| + \max_{\bar{\Omega}} |g| + \max_{\bar{\Omega}_T} |f|\right).
+    \]
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+{[20 分]} Assume $u$ is a smooth solution of the hyperbolic PDE
+  \[
+    u_{tt} - \sum_{i,j=1}^{n} a^{ij}(x) u_{x_i x_j} + c(x) u = 0 \qquad \text{in } \mathbb{R}^n \times (0, \infty),
+  \]
+  where the coefficients $a^{ij}(x)$ and $c(x) \ge 0$ are smooth and independent of time, $a^{ij} = a^{ji}$ and $(a^{ij}(x)) \ge \theta I > 0$. Fix a space-time point $(x_0, t_0) \in \mathbb{R}^n \times (0, \infty)$, and let $q(x) = \operatorname{dist}_{a^{ij}}(x, x_0)$ denote the distance of $x$ to $x_0$ with respect to the Riemannian metric $(a^{ij})$, which means that $q(x)$ satisfies
+  \[
+    q(x_0) = 0, \qquad \sum_{i,j=1}^{n} a^{ij}(x) q_{x_i}(x) q_{x_j}(x) \equiv 1, \quad q > 0 \quad \text{in } \mathbb{R}^n \setminus \{x_0\}.
+  \]
+  Define the curved backwards wave cone\footnote{原件此处印刷为 $t - t_0$，已手写划去并更正为 $t_0 - t$。}
+  \[
+    K = \{(x,t) \mid q(x) < t_0 - t,\ 0 \le t < t_0\}.
+  \]
+  Show that if $u \equiv u_t \equiv 0$ in $K_0 = K \cap \{t = 0\}$, then $u \equiv 0$ within $K$.
+
+\end{examq}
+\item
+\begin{examq}
+{[20 分]} Apply the method of \emph{Calculus of Variation} to prove that for every $f \in L^{\frac{2n}{n+2}}(\Omega)$ and $g \in H^1(\Omega)$ with $n > 2$, there exists a unique weak solution $u \in H^1(\Omega)$ of
+  \[
+    \left\{
+    \begin{aligned}
+      -\Delta u &= f(x) && \text{in } \Omega \\
+      u &= g && \text{on } \partial\Omega.
+    \end{aligned}
+    \right.
+  \]
+\end{examq}
+\end{enumerate}
+
+\end{document}

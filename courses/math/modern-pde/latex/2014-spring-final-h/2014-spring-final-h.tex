@@ -1,0 +1,274 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2014 年春季学期微分方程 II（H）期末试卷}
+
+\textbf{1. (20 分)} 设 $\Omega = (0,2)\times (0,2) \subset R^2$，
+\begin{enumerate}[label=\arabic*), leftmargin=2.2em, itemsep=0.5em]
+\item
+\begin{examq}
+\textbf{(6 分)} 求
+  \[
+    \begin{cases}
+      \Delta u + \lambda u = 0, & \text{in } \Omega, \\
+      u|_{\partial\Omega} = 0
+    \end{cases}
+  \]
+  的第一、第二特征值及相应的特征函数.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(6 分)} 对哪些 $a$，方程
+  \[
+    \begin{cases}
+      \Delta u + 2\pi^2 u = 2x_1 - a, & \text{in } \Omega, \\
+      u|_{\partial\Omega} = 0
+    \end{cases}
+  \]
+  至少有一解？
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(8 分)} 若 $\displaystyle\int_{\Omega} \sin\left(\frac{\pi}{2}x\right)\sin\left(\frac{\pi}{2}y\right)v(x,y)\,dxdy = 0$，对任意 $v \in H_0^1(\Omega)$.
+
+  证明：
+  \[
+    \|v\|_{L^2}^2 \le \frac{2}{\pi^2}\|Dv\|_{L^2}^2.
+  \]
+\end{examq}
+\end{enumerate}
+
+\textbf{2. (10 分)} 设 $u$ 满足
+\[
+  \begin{cases}
+    \Delta u = x^2 + 1, & \text{in } B_1(0) \subset R^2, \\
+    u|_{\partial B_1(0)} = 0,
+  \end{cases}
+\]
+求 $u(0,0)$.
+
+\textbf{3. (15 分)} 设 $\Omega = \{x \mid 1 < |x| < 2\} \subset R^3$，求极小：
+\[
+  I = \inf_{w - (2|x|-1) \in H_0^1(\Omega)} \int_{\Omega} \left(|Dw|^2 + 4w\right)dx.
+\]
+
+\textbf{4. (25 分)} 设 $(x_1, x_2) \in B_1(0) \subset R^2$，
+\begin{enumerate}[label=\arabic*), leftmargin=2.2em, itemsep=0.5em]
+\item
+\begin{examq}
+\textbf{(5 分)} 若 $u \in C^{\infty}\!\left(\overline{B_1(0)}\right)$ 为方程 $\Delta u = 1,\ \text{in } B_1(0)$ 的解，求证：
+  \[
+    \max_{\overline{B_1(0)}} |Du| \le \max_{\partial B_1(0)} |Du|.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10 分)} 若 $u \in C^{\infty}\!\left(\overline{B_1(0)}\right)$ 为方程 $\Delta u = f(x),\ \text{in } B_1(0)$ 的解，求证：存在常数 $C_1$，使得
+  \[
+    \max_{\overline{B_1(0)}} |Du| \le C_1\left(\max_{\partial B_1(0)} |Du| + \max_{\overline{B_1(0)}} |u|\right).
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10 分)} 若 $u > 0$，且 $u \in C^{\infty}\!\left(\overline{B_1(0)}\right)$ 为方程 $(1+x_2^2)u_{11} + (3+x_1^2)u_{22} = 0,\ \text{in } B_1(0)$ 的解，求证：存在常数 $C_2$，使得
+  \[
+    \sup_{B_{\frac{1}{2}}(0)} u \le C_2 \inf_{\partial B_{\frac{1}{2}}(0)} u.
+  \]
+\end{examq}
+\end{enumerate}
+
+\textbf{5. (10 分)} 求方程 $u_{xx} - y^2 u_{yy} = 0$ 过点 $(1,2)$ 的特征线.
+
+\textbf{6. (10 分)}
+\[
+  \begin{cases}
+    u_t - \Delta u + u = 0, & \text{in } \Omega \times (0, +\infty),\ \Omega = B_1(0) \subset R^2, \\
+    u|_{\partial\Omega} = 0, \\
+    u(x,0) = 1 - |x|^2,
+  \end{cases}
+\]
+求证：$|u(x,t)| \le e^{-t},\ \text{in } \Omega \times (0, +\infty)$.
+
+\textbf{7.} \textbf{1) (15 分)}
+\[
+  \begin{cases}
+    u_t = \Delta u, & \text{in } \Omega \times (0, +\infty),\ \Omega = [0,1]\times[0,1] \subset R^2, \\
+    u|_{\partial\Omega} = 0, \\
+    u(x,0) = \sin x \cos y,
+  \end{cases}
+\]
+\hspace*{1.8em}求证：$\displaystyle\lim_{t\to +\infty} \|u(x,t)\|_{L^{\infty}(\Omega)} = 0$.
+
+\hspace*{1.2em}\textbf{2) (10 分)}
+\[
+  \begin{cases}
+    u_t = \Delta u, & \text{in } \Omega \times (0, +\infty), \\
+    u|_{\partial\Omega} = 0, \\
+    u(x,0) = u_0(x) \in C^2(\overline{\Omega}),
+  \end{cases}
+\]
+\hspace*{1.8em}其中 $\Omega \subset [0,1]\times[0,1]$ 为光滑区域，证明 $\displaystyle\lim_{t\to +\infty} \|u(x,t)\|_{L^{\infty}(\Omega)} = 0$（提示：令 $v = e^{-2t}\cos x_1 \cos x_2$，利用比较定理）.
+
+\textbf{8. (25 分)} 设 $u \in C_1^2\!\left(\overline{\Omega}\times(0,+\infty)\right)$ 满足：
+\[
+  \begin{cases}
+    u_t = \Delta u, & \text{in } \Omega \times (0, +\infty),\ \Omega = B_1(0) \subset R^3, \\
+    \left.\dfrac{\partial u}{\partial n}\right|_{\partial\Omega} = 0, \\
+    u(x,0) = 1 - |x|^2.
+  \end{cases}
+\]
+\begin{enumerate}[label=\arabic*), leftmargin=2.2em, itemsep=0.5em]
+\item
+\begin{examq}
+\textbf{(5 分)} 求证：
+  \[
+    \overline{u(x,t)} := \frac{1}{|\Omega|}\int_{\Omega} u(x,t)\,dx \equiv \frac{2}{5}.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10 分)} 若 $u \in C^2(\overline{\Omega})$，$\left.\dfrac{\partial u}{\partial n}\right|_{\partial\Omega} = 0$，$\Omega \subset R^n$ 为有界光滑区域，求证：
+  \[
+    \int_{\Omega} |Du|^2\,dx \le C_0^2 \int_{\Omega} |\Delta u|^2\,dx,
+  \]
+  其中 $C_0$ 为 Evans 书 5.8.1 节定理 1 中 Poincare 不等式中的常数.（提示：利用 Poincare 不等式以及公式 $\displaystyle\int_{\Omega} \Delta u\,dx = \int_{\partial\Omega} \frac{\partial u}{\partial n}\,dS$）.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(5 分)} 令 $\displaystyle g(t) = \int_{\Omega} |Du|^2\,dx$. 求证：$\displaystyle\lim_{t\to +\infty} g(t) = 0$.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(5 分)} 求证：$\displaystyle\lim_{t\to +\infty} \int_{\Omega} \left|u(x,t) - \frac{2}{5}\right|^2 dx = 0$.
+\end{examq}
+\end{enumerate}
+
+\textbf{9. (20 分)} 考虑如下方程的光滑解：
+\[
+  \begin{cases}
+    u_{tt} = \Delta u + f(x,t), & \text{in } \Omega \times (0, T), \\
+    \left.\left(\dfrac{\partial u}{\partial n} + u\right)\right|_{\partial\Omega} = 0, \\
+    u(x,0) = g(x),\ \dfrac{\partial u}{\partial t}(x,0) = h(x),
+  \end{cases}
+\]
+其中
+\[
+  E(t) = \frac{1}{2}\int_{\Omega}\left(u_t^2 + |Du|^2\right)dx + \frac{1}{2}\int_{\partial\Omega} u^2\,dS,
+\]
+$f, g, h$ 光滑，$\Omega \subset R^n$ 为有界光滑区域.
+\begin{enumerate}[label=\arabic*), leftmargin=2.2em, itemsep=0.5em]
+\item
+\begin{examq}
+\textbf{(10 分)} 求证：
+  \[
+    E(t) \le C_1(T)\left(E(0) + \int_0^T\int_{\Omega} f^2\,dxdt\right).
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(10 分)} 求证：
+  \[
+    \sup_{t\in [0,T]} \|u_{tt}\|_{L^2(\Omega)} \le C_2(T)\left[\|f\|_{H^1(0,T;L^2(\Omega))} + \|g\|_{H^2} + \|h\|_{H^1}\right].
+  \]
+\end{examq}
+\end{enumerate}
+
+\end{document}

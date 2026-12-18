@@ -1,0 +1,175 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2018 年秋季学期数理统计期中试卷}
+
+\begin{center}
+  {\Large\bfseries Mathematical Statistics 18mid}
+\end{center}
+\vspace{0.6em}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0.9em]
+\item
+\begin{examq}
+设 $X_1, \dots, X_n \text{ i.i.d.} \sim \mathrm{Exp}(\lambda)$，$\lambda > 0$，总体密度函数如下
+  \[
+    f(x) = \lambda e^{-\lambda x}, \quad x > 0.
+  \]
+  \begin{enumerate}[label=\alph*), leftmargin=2em, itemsep=0.6em]
+    \item （10分）若已知 $\lambda = 1$，则样本容量 $n$ 至少多大，才能使概率 $\mathbb{P}(X_{(1)} < 0.1) \ge 0.95$？这里 $X_{(1)}$ 是样本 $X_1, \dots, X_n$ 极小值；
+    \item （5分）证明：样本均值 $\bar{X} \sim \mathrm{Gamma}(n, n\lambda)$。注：$\mathrm{Gamma}(\alpha, \beta)$ 的密度函数为
+    \[
+      f(x) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\beta x}, \quad x > 0.
+    \]
+    \item （10分）求 $\lambda$ 的一个矩估计 $\hat{\lambda}_{\mathrm{MOM}}$，并依此给出当 $n = 10, \lambda = 0.05$ 时概率 $\mathbb{P}(\hat{\lambda}_{\mathrm{MOM}} > 0.065)$ 的值（提示：$\mathrm{Gamma}\!\left(\dfrac{n}{2}, \dfrac{1}{2}\right) = \chi_n^2$）。
+    \item （5分）请给出 $\lambda$ 的一个充分完全统计量，说明理由；
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $X_1, \dots, X_n \text{ i.i.d.} \sim \mathcal{N}(\mu, \sigma^2)$，又有 $X_{n+1} \sim \mathcal{N}(\mu, \sigma^2)$ 且与 $X_1, \dots, X_n$ 独立。$\mu \in \mathbb{R}, \sigma^2 > 0$ 均未知，求统计量 $\dfrac{X_{n+1} - \bar{X}}{S}\sqrt{\dfrac{n}{n+1}}$ 的分布？这里 $\bar{X}$ 和 $S^2$ 分别是 $X_1, \dots, X_n$ 的样本均值和样本方差。进一步，若已知样本容量 $n = 8$，$\bar{X} = 1$，$S^2 = 16$，求新样本 $X_{n+1} > 7$ 的概率？
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $X_1, \dots, X_n \text{ i.i.d.} \sim \mathcal{N}(\theta, \theta^2)$，$\theta > 0$，证明 $(\bar{X}, S^2)$ 是 $\theta$ 的充分统计量。
+
+\end{examq}
+\item
+\begin{examq}
+设 $X_1, \dots, X_n$ 是从具有下列概率密度函数 $f(x)$ 的总体中抽取的简单样本，
+  \[
+    f(x) =
+    \begin{cases}
+      c(\theta)\exp\!\left\{-\dfrac{x^2}{2}\right\}, & |x| < \theta, \\[1ex]
+      0, & \text{其它},
+    \end{cases}
+  \]
+  其中 $\theta > 0$。
+  \begin{enumerate}[label=\alph*), leftmargin=2em, itemsep=0.5em]
+    \item （10分）请给出 $\theta$ 的一个极小充分统计量，说明理由；
+    \item （5分）请给出 $\theta$ 的极大似然估计。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $X_1, \dots, X_n \text{ i.i.d.} \sim \mathrm{Bernoulli}(p)$，总体概率质量函数 $\mathbb{P}(X = 1) = p$，$\mathbb{P}(X = 0) = 1 - p$，求极差 $R_n = X_{(n)} - X_{(1)}$ 的期望 $\mathbb{E}R_n$。
+
+  \newpage
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $X_1, \dots, X_n$ 是从具有负二项分布的总体中抽取的简单样本，具体概率质量函数如下，
+  \[
+    \mathbb{P}_\theta(X = x) = (x - 1)\theta^{2}(1 - \theta)^{x - 2}, \quad x = 2, 3, \dots
+  \]
+  （注：原卷印刷此处 $\theta$ 的指数被红笔划去并手写更正为 $2$。）而成功概率 $\theta$ 服从具有如下密度函数 $\pi(\theta)$ 的先验分布
+  \[
+    \pi(\theta) = 6\theta(1 - \theta), \quad 0 < \theta < 1.
+  \]
+  求 $\theta$ 的后验分布 $\pi(\theta \mid \vec{x})$ 及其 Bayes 估计 $\hat{\theta}_B$；
+
+\end{examq}
+\item
+\begin{examq}
+（15分）设 $X_1, \dots, X_n$ 是从具有如下密度函数的总体中抽取的简单样本，
+  \[
+    f(x) = \frac{2}{\delta^2} x, \quad 0 < x < \delta.
+  \]
+  证明：$\dfrac{X_{(1)}}{X_{(n)}}$ 与 $X_{(n)}$ 独立。
+\end{examq}
+\end{enumerate}
+
+\end{document}

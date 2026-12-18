@@ -1,0 +1,175 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期代数数论期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=0.28em, topsep=0.2em]
+\item
+\begin{examq}
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.05em]
+    \item 对于每个数域 $K$，求证判别式 $d(K) \equiv 0 \text{\,或\,} 1 \pmod{4}$。
+    \item 设 $\theta$ 是 $f(x) = x^3 + 5x + 4$ 的一个根，$K = \mathbb{Q}(\theta)$，求证 $d(K) = -4 \cdot 233$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $K$ 为数域，$\mathcal{O}_K$ 为其整数环，$\alpha \in \mathcal{O}_K$。求证：
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.1em]
+    \item $\alpha$ 为环 $\mathcal{O}_K$ 中单位的充要条件是 $\mathrm{N}_{K/\mathbb{Q}}(\alpha) = \pm 1$。
+    \item $\alpha$ 为单位根的充要条件是它的每个共轭元素的绝对值均是 $1$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $K$ 是 $(E, p)$ 型 $n$ 次数域。求证对于每个 $\gamma \in \mathcal{O}_K$，均有 $a \in \mathbb{Z}$，使得 $\mathrm{N}_{K/\mathbb{Q}}(\gamma) \equiv a^n \pmod{p}$。
+
+\end{examq}
+\item
+\begin{examq}
+设 $K = \mathbb{Q}(\zeta_{11})$。
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.1em]
+    \item 求证 $K$ 有唯一的一个五次子域 $M$，并证明 $M = \mathbb{Q}(\zeta_{11} + \zeta_{11}^{-1})$，为其极大实子域。
+    \item 求 $p = 2, 3, 5$ 在 $M$ 中的分解情况。
+    \item 求证素数 $p$ 在 $M$ 中完全分裂当且仅当 $p \equiv \pm 1 \pmod{11}$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $p$ 为素数并且 $p \equiv 5 \pmod{12}$，$p > 3^n$，求证 $\mathbb{Q}(\sqrt{-p})$ 的类数 $\ge n$。
+
+\end{examq}
+\item
+\begin{examq}
+设素数 $p \equiv 1 \pmod{4}$，$h$ 和 $\chi$ 分别为二次域 $\mathbb{Q}(\sqrt{p})$ 的类数和二次特征。令 $\epsilon > 1$ 为基本单位，$\zeta_p = e^{2\pi i/p}$。证明
+  \[
+    \epsilon^{2h} = \prod_{a=1}^{p-1} (1 - \zeta_p^a)^{-\chi(a)}.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+设 $F = \mathbb{Q}(\sqrt{-1}, \sqrt{5})$，
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.1em]
+    \item 计算 $F$ 及其所有二次子域的类数。
+    \item 证明 $\mathcal{O}_F^\times = \epsilon^{\mathbb{Z}} \times \mu_4$，其中 $\epsilon$ 为基本单位 $\frac{1+\sqrt{5}}{2}$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+设 $p$ 为素数，$\zeta$ 为一本原 $p$ 次单位根，$K = \mathbb{Q}(\zeta)$。令 $\mathfrak{p}$ 是 $\mathcal{O}_K$ 中在 $p$ 之上的唯一的素理想。给定正整数 $q$，令
+  \[
+    S = \bigl\{ \alpha \in K^\times / K^{\times q} \mid \text{存在某个\,} t \in \mathbb{Z}\text{，和分式理想\,} \mathfrak{a}\text{，使得\,} (\alpha) = \mathfrak{p}^t \mathfrak{a}^q \bigr\}.
+  \]
+  证明存在作为 $\mathbb{Z}[\mathrm{Gal}(K/\mathbb{Q})]$-模的短正合列
+  \[
+    0 \longrightarrow \mathcal{O}_K[p^{-1}]^\times / \mathcal{O}_K[p^{-1}]^{\times q} \longrightarrow S \longrightarrow \mathrm{Cl}(\mathcal{O}_K)[q] \longrightarrow 0,
+  \]
+  假设 $(x, y)$ 是卡特兰方程 $x^p - y^q = 1$ 的一个整数解，证明 $x - \zeta$ 在 $K^\times / K^{\times q}$ 中的像落在 $S$ 中。
+
+\end{examq}
+\item
+\begin{examq}
+设 $L/K$ 是数域的扩张，
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.1em]
+    \item 假设 $L$ 不包含任意非凡的 $K$ 的 Abel 非分歧子扩张，证明类数 $h_K$ 整除 $h_L$。
+    \item 如果 $L/K$ 为 Galois 扩张并且 $\mathrm{Gal}(L/K)$ 是一个 $p$-群（$p$ 为任一素数）。假设 $K$ 中至多只有一个素位（有限或无限）在 $L$ 中分歧，证明如果 $p \mid h_L$ 则 $p \mid h_K$。
+    \item 证明对任意的正整数 $n$，$p \mid h_{\mathbb{Q}(\mu_p)} \Leftrightarrow p \mid h_{\mathbb{Q}(\mu_{p^n})}$。
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

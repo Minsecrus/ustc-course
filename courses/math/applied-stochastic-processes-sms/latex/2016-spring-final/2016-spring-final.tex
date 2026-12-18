@@ -1,0 +1,178 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2016 年春季学期应用随机过程期末试卷}
+
+\hspace*{2em}本试卷总假设 $(\Omega, \mathcal{F}, \mathbb{P})$ 是一个概率空间，$(\mathcal{F}_t)_{t \ge 0}$ 是它上面一个递增的 $\sigma$ 代数流，$B = (B(t))_{t \ge 0}$ 是一个 $(\mathcal{F}_t)$-布朗运动.
+
+\vspace{0.5em}
+
+\textbf{题目 1}\quad (a) 设 $\Delta : 0 = t_0 < t_1 < \cdots < t_n = t$ 是 $[0, t]$ 的一个划分，证明
+\[
+  \lim_{|\Delta| \to 0} \mathbb{E}\left|\sum_{i \in \Delta} |B_{t_i} - B_{t_{i-1}}|^2 - t\right|^2 = 0.
+\]
+\begin{enumerate}[label=(\alph*), start=2, leftmargin=2.4em, itemsep=0.35em, topsep=0.25em]
+\item
+\begin{examq}
+构造出 $[0, t]$ 的一列划分 $\Delta_1 \subset \Delta_2 \subset \cdots$ 满足 $|\Delta_n| \to 0$，并且对任意的 $t \ge 0$，
+  \[
+    \lim_{n \to \infty} \sum_{i \in \Delta_n} |B_{t_i} - B_{t_{i-1}}|^2 = t, \quad \textit{a.s.}
+  \]
+\end{examq}
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{题目 2}\quad 对任意的 $a \in \mathbb{R}$，定义 $\tau_a = \inf\{t > 0 : B(t) = a\}$. 对 $-\infty < a < x < b < \infty$，令 $\tau = \min\{\tau_a, \tau_b\}$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+\item
+\begin{examq}
+在初始条件 $B(0) = x$ 下，写出 $\tau_b$ 的分布\underline{（仅写答案）}，并且计算 $\mathbb{P}_x(\tau_b < \infty)$ 和 $\mathbb{E}_x \tau_b$. 这里 $\mathbb{P}_x$ 和 $\mathbb{E}_x$ 分别表示在初始条件为 $B(0) = x$ 下的概率和期望.
+\end{examq}
+\item
+\begin{examq}
+证明 $\mathbb{P}_x(\tau < \infty) = 1$，$\mathbb{E}_x \tau < \infty$.（提示：首先证明 $\mathbb{P}_x(\tau > 1) \le \theta < 1$，然后利用强马氏性证明 $\mathbb{P}_x(\tau > n) \le \theta^n$.）
+\end{examq}
+\item
+\begin{examq}
+证明 $(B_{t \wedge \tau_a \wedge \tau_b})_{t \ge 0}$ 是一致可积鞅.
+\end{examq}
+\item
+\begin{examq}
+求 $\mathbb{P}_x(\tau_a > \tau_b)$?
+\end{examq}
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{题目 3}\quad 分别利用鞅的定义和 \textit{It\^o} 公式两种方法证明下列过程是鞅：
+\begin{enumerate}[label=(\alph*), leftmargin=2.4em, itemsep=0.3em, topsep=0.35em]
+\item
+\begin{examq}
+$M_1(t) = B^2(t) - t$,
+\end{examq}
+\item
+\begin{examq}
+$M_2(t) = B^3(t) - 3tB(t)$
+\end{examq}
+\item
+\begin{examq}
+$M_3(t) = e^{\lambda B_t - \frac{\lambda^2}{2}t}$，$\lambda > 0$ 是常数.
+\end{examq}
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{题目 4}\quad 考虑下列随机微分方程
+\[
+  dX(t) = -X(t)\,dt + dB(t), \quad X(0) = 1.
+\]
+\begin{enumerate}[label=(\alph*), leftmargin=2.4em, itemsep=0.3em, topsep=0.35em]
+\item
+\begin{examq}
+求出它的解 $X(t)$.
+\end{examq}
+\item
+\begin{examq}
+计算 $X(t)$ 的期望和方差.
+\end{examq}
+\item
+\begin{examq}
+给出 $X(t)$ 的分布，和它的极限分布.
+\end{examq}
+\end{enumerate}
+
+\vfill
+{\footnotesize\color{black!60}注：原卷题目 1(b) 中 $[0, t]$ 及题目 2(b) 提示中两处 $\le$ 均为原卷手写订正（原印刷体分别为 $[0, 1]$ 与 $<$）；题目 2(a) 中“（仅写答案）”下有手写下划线。}
+
+\end{document}

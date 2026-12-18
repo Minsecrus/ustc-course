@@ -1,0 +1,145 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期概率论期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=0.95em,topsep=0.35em]
+
+\item
+\begin{examq}
+\textbf{(15分)} 2020年12月，中国科学技术大学潘建伟、陆朝阳等与人合作构建了76个光子的“九章”量子计算机，实现了具有实用前景的“高斯玻色取样”任务的快速求解。“九章”实现的玻色取样牵涉到矩阵的积和式：
+\[
+  \operatorname{Per}(A) = \sum_{\sigma \in S_m} \prod_{i=1}^{m} a_{i,\sigma(i)},
+\]
+这里 $A = (a_{i,j})_{i,j=1}^{m}$ 为 $m$ 阶方阵而 $S_m$ 为置换群。设 $\{a_{i,j}^{(k)} : 1 \le i,j \le m,\, k \ge 1\}$ 相互独立且均服从取值 $\pm 1$ 的对称 $\mathrm{Bernoulli}$ 分布，定义 $m$ 阶矩阵列 $A_k = \bigl(a_{i,j}^{(k)}\bigr)$。对固定 $m$，试选择适当数列 $b_n, c_n$ 来验证 $(T_n - c_n)/b_n$ 服从中心极限定理，这里
+\[
+  T_n = \sum_{k=1}^{n} \operatorname{Per}(A_k).
+\]
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} 当 $X$ 与 $Y$ 为独立同且服从均值为 $0$ 方差为 $1/2$ 的正态分布时，称 $Z = X + iY$ 为标准复高斯随机变量. 回答：(i) 对非负整数 $j, k$，验证 $\mathbb{E}(Z^j \bar{Z}^k) = k!\delta_{jk}$；(ii) 若 $Z_1$ 与 $Z_2$ 为独立的标准复高斯随机变量，对正整数 $m$ 求期望 $\mathbb{E}(|Z_1 - Z_2|^{2m})$.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} (i) 若 $\phi(t)$ 为特征函数，则 $\phi^2(t),\, |\phi(t)|^2$ 亦如此；(ii) 求特征函数 $\cos^2 t$ 对应的分布函数.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设随机变量列 $\{X_k\}$ 独立同分布，且均服从 $[0,a]$ 上均匀分布，令
+\[
+  M_n = \max\{X_1, \ldots, X_n\}
+\]
+试回答 (i) 证明 $M_n \xrightarrow{\mathrm{P}} a$；(ii) $M_n \xrightarrow{\mathrm{a.s.}} a$ 是否成立？
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} $A = (a_{i,j})_{i,j=1}^{m}$ 为一实对称随机矩阵，矩阵元 $\{a_{i,j} : 1 \le i \le j \le m\}$ 为相互独立的零均值高斯随机变量列. 若 $\{a_{i,i} : 1 \le i \le m\}$ 方差均为 $2$，$\{a_{i,j} : 1 \le i < j \le m\}$ 方差均为 $1$，试证明：任给正交矩阵 $Q$，$QAQ^{-1}$ 与 $A$ 同分布.
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设零均值随机变量列 $\{X_k\}$ 两两不相关，且对所有 $k$ 均有 $\operatorname{Var}(X_k) \le C$，这里 $C$ 为正常数. 记
+\[
+  S_n = X_1 + X_2 + \cdots + X_n, \qquad D_n = \max_{n^2 \le k < (n+1)^2} |S_k - S_{n^2}|.
+\]
+证明 (i) $D_n/n^2 \xrightarrow{\mathrm{a.s.}} 0$；(ii) $S_n/n \xrightarrow{\mathrm{a.s.}} 0$.
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

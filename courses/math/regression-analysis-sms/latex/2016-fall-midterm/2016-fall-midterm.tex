@@ -1,0 +1,239 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\usepackage{colortbl}
+\definecolor{rowgray}{gray}{0.93}
+
+\begin{document}
+\ExamTitle{2016 年秋季学期回归分析期中试卷}
+
+{\large\bfseries 一\quad 问答题}
+
+\vspace{0.4em}
+\noindent 考虑如下两模型：
+\begin{align*}
+  \text{模型 1：}\quad Y &= \beta_0 + \beta_1 X_1 \phantom{{} + \beta_2 X_2} + e \\
+  \text{模型 2：}\quad Y &= \beta_0 + \beta_1 X_1 + \beta_2 X_2 + e
+\end{align*}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=0.7em, topsep=0.4em]
+\item
+\begin{examq}
+$(8')$ 记 $\hat{\beta}_2$ 为模型 2 中 $\beta_2$ 的 OLS 估计，$\rho_{12}$ 为 $X_1$ 与 $X_2$ 的样本相关系数，证明
+  \[
+    \operatorname{Var}(\hat{\beta}_2) = \frac{1}{(1 - \rho_{12}^2)} \frac{\sigma^2}{SX_2 X_2}.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+$(8')$ 分别记在模型 1 和模型 2 下系数 $\beta_1$ 的最小二乘 (OLS) 估计为 $\tilde{\beta}_1$ 和 $\hat{\beta}_1$。什么情况下，$\tilde{\beta}_1$ 和 $\hat{\beta}_1$ 相等？说明理由。
+
+\end{examq}
+\item
+\begin{examq}
+$(8')$ 对于模型 1，在 $\sigma^2$ 未知情形下，试证明 $F = t^2$，其中 $F$ 为检验回归方程显著性的 $F$ 统计量，$t$ 为假设检验 $H\colon \beta_1 = 0$ 的 $t$ 统计量。
+
+\end{examq}
+\item
+\begin{examq}
+$(12')$ 假设模型 1 正确，并且 $\bm{y} \sim N(\beta_0 \bm{1}_n + \beta_1 \bm{x}_1, \sigma^2 I_n)$。分别记在模型 1 和模型 2 下的拟合值向量为 $\hat{\bm{y}}_1$ 和 $\hat{\bm{y}}_2$，残差平方和为 $\mathrm{RSS}_1$ 和 $\mathrm{RSS}_2$，证明：
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.25em, topsep=0.25em]
+    \item $\Delta = \hat{\bm{y}}_1 - \hat{\bm{y}}_2$ 与 $\mathrm{RSS}_2$ 相互独立；
+    \item $\mathrm{RSS}_2$ 与 $\mathrm{RSS}_1 - \mathrm{RSS}_2$ 相互独立。
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\vspace{0.9em}
+\noindent{\large\bfseries 二\quad 计算题（写出必要的计算过程）}
+
+\vspace{0.4em}
+\noindent 下表是某年度 $22$ 名学生的统计课三次考试成绩，包括期末 $Y$，两次预考 $X_1$ 和 $X_2$。
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}cccc|cccc@{}}
+    \toprule
+    \textbf{行号} & $\bm{Y}$ & $\bm{X_1}$ & $\bm{X_2}$ & \textbf{行号} & $\bm{Y}$ & $\bm{X_1}$ & $\bm{X_2}$ \\
+    \midrule
+    \rowcolor{rowgray} \textbf{1}  & 68 & 74 & 67 & \textbf{12} & 75 & 74 & 76 \\
+                       \textbf{2}  & 75 & 75 & 76 & \textbf{13} & 81 & 82 & 80 \\
+    \rowcolor{rowgray} \textbf{3}  & 85 & 81 & 79 & \textbf{14} & 91 & 95 & 90 \\
+                       \textbf{4}  & 94 & 94 & 96 & \textbf{15} & 80 & 76 & 82 \\
+    \rowcolor{rowgray} \textbf{5}  & 86 & 88 & 90 & \textbf{16} & 94 & 94 & 93 \\
+                       \textbf{6}  & 90 & 92 & 83 & \textbf{17} & 94 & 95 & 93 \\
+    \rowcolor{rowgray} \textbf{7}  & 86 & 93 & 95 & \textbf{18} & 97 & 90 & 96 \\
+                       \textbf{8}  & 68 & 68 & 69 & \textbf{19} & 79 & 80 & 82 \\
+    \rowcolor{rowgray} \textbf{9}  & 55 & 66 & 67 & \textbf{20} & 84 & 81 & 87 \\
+                       \textbf{10} & 69 & 69 & 72 & \textbf{21} & 65 & 68 & 64 \\
+    \rowcolor{rowgray} \textbf{11} & 91 & 90 & 92 & \textbf{22} & 83 & 83 & 82 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\newpage
+
+\noindent 部分回归输出结果如下：
+
+\vspace{0.4em}
+\begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    均值 & $\bar{y}\colon$ & $81.364$ & $\bar{x}_1\colon$ & $82.182$ & $\bar{x}_2\colon$ & $82.318$ \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\noindent 增广矩阵
+\begin{align*}
+  \begin{bmatrix}
+    x_c^T x_c & x_c^T y \\
+    y^T x_c   & SYY
+  \end{bmatrix}
+  &=
+  \begin{bmatrix}
+    2047.273 & 1951.818 & 2169.545 \\
+    1951.818 & 2182.773 & 2220.455 \\
+    2169.545 & 2220.455 & 2611.091
+  \end{bmatrix}, \\[0.5em]
+  (x_c^T x_c)^{-1}
+  &=
+  \begin{bmatrix}
+    3.312 & -2.96 \\
+    -2.96 & 3.106
+  \end{bmatrix} \times 10^{-3}.
+\end{align*}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=0.75em, topsep=0.6em]
+\item
+\begin{examq}
+$(18')$ 利用最小二乘估计法分别对模型 1 和模型 2 拟合这 $22$ 组数据，给出拟合回归方程，并分别计算两者的残差均方 $\hat{\sigma}^2$ 和测定系数 $R^2$。哪个模型拟合效果好？说明理由。
+
+\end{examq}
+\item
+\begin{examq}
+$(16')$ 对于模型 1，假设随机误差项 $\bm{e} \sim N(\bm{0}, \sigma^2 I_n)$。
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.3em, topsep=0.3em]
+    \item 检验其回归方程的显著性，检验水平 $\alpha = 0.05$。（给出临界值并得出结论）
+    \item 检验其回归方程是否经过原点，检验水平 $\alpha = 0.05$。（同上要求）
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+$(8')$ 对于模型 2，假设 $\beta_1 + \beta_2 = 1$ 成立，求此时的拟合回归方程。
+
+\end{examq}
+\item
+\begin{examq}
+$(12')$ 新的一年度第一次预考成绩已出来，全班平均成绩为 $80$，请预测第二次预考的平均成绩。期末平均成绩预测又是多少？分别利用模型 1 和模型 2 进行预测。两者是否一致？
+  \par\smallskip\noindent{\small\color{black!65}（原件手写批注：作业：对于【原件此处模糊】中，证明两模型下的预测值相等）}
+
+\end{examq}
+\item
+\begin{examq}
+$(10')$ 利用最小二乘估计法用过原点的模型
+  \[
+    Y = \beta_1 X_1 + \beta_2 X_2 + e
+  \]
+  拟合这 $22$ 组数据，给出拟合回归方程。另外，
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.3em, topsep=0.3em]
+    \item 其残差均方自由度为多少？
+    \item 其与模型 2 相比，你选择哪个模型？（置信水平 $95\%$，给出临界值）
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

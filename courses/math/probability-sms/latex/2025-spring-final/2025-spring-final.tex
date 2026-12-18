@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2025 年春季学期概率论期末试卷}
+
+\textbf{符号说明：}$X_n \xrightarrow{D} X$ 表示依分布收敛，$X_n \xrightarrow{a.s.} X$ 表示几乎处处收敛。
+
+\vspace{0.5em}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.75em, parsep=0.25em]
+\item
+\begin{examq}
+\textbf{(25分)} 经典 $d$ 维热方程
+  \[
+    \frac{\partial u}{\partial t} = \frac{1}{2}\Delta u, \qquad \Delta = \sum_{i=1}^d \frac{\partial^2}{\partial x_i^2},
+  \]
+  以有界连续函数 $f(\mathbf{x})$ 为初始条件 $u(\mathbf{x},0)=f(\mathbf{x})$ 的解可表示为
+  \[
+    u(\mathbf{x},t) = \int_{\mathbb{R}^d} p_t(\mathbf{x}-\mathbf{y})f(\mathbf{y})\,d\mathbf{y}, \qquad p_t(\mathbf{x}) = \frac{1}{(\sqrt{2\pi t})^d} e^{-\frac{\|\mathbf{x}\|^2}{2t}},
+  \]
+  其中 $\|\mathbf{x}\|^2 = x_1^2 + \cdots + x_d^2$。
+  \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.3em, topsep=0.3em]
+    \item 写出两个涉及到的概率论概念，并明确指出其在上面材料中的具体体现。
+    \item 若 $\mathbf{X},\mathbf{Y}$ 为两个 $d$ 维随机向量，联合密度为
+    \[
+      f(\mathbf{x},\mathbf{y}) = p_s(\mathbf{x})p_{t-s}(\mathbf{y}-\mathbf{x}), \qquad \mathbf{x},\mathbf{y}\in\mathbb{R}^d,
+    \]
+    这里常量 $t>s>0$。求其内积的数学期望 $\mathbb{E}[\mathbf{X}\cdot\mathbf{Y}]$。
+    \item 当维数 $d=1$ 时计算条件期望 $\mathbb{E}[\mathbf{Y}|\mathbf{X}]$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 设 $X_1,\cdots,X_n$ 独立同分布，记 $S_n = X_1 + \cdots + X_n$。
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.3em, topsep=0.3em]
+    \item 若矩母函数 $M(t)=\mathbb{E}[e^{tX_1}]$ 存在，证明尾概率估计
+    \[
+      \mathbb{P}(X_1\ge a) \le \inf_{t>0}\big\{e^{-at}M(t)\big\}.
+    \]
+    \item 若 $\mathbb{P}(X_1=1)=\mathbb{P}(X_1=-1)=\frac{1}{2}$，试证明：对任意 $a>0$ 均有
+    \[
+      \mathbb{P}(S_n\ge a) \le e^{-\frac{a^2}{2n}}.
+    \]
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} 随机变量 $X$ 与 $Y$ 的全变差距离定义为
+  \[
+    d_{TV}(X,Y) = \sup_{h:\,\|h\|_\infty \le 1}\big|\mathbb{E}[h(X)] - \mathbb{E}[h(Y)]\big|,
+  \]
+  这里上确界对所有满足 $\|h\|_\infty := \sup_{x\in\mathbb{R}}|h(x)| \le 1$ 的可测函数。
+  \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.3em, topsep=0.3em]
+    \item 证明 $d_{TV}(X_n,X)\to 0$ 蕴含 $X_n \xrightarrow{D} X$。
+    \item 取 $X_n$ 为 $\{1/n,2/n,\dots,n/n\}$ 上均匀分布，$X$ 为 $(0,1]$ 上均匀分布，证明此时 $X_n \xrightarrow{D} X$，但 $d_{TV}(X_n,X)\to 0$ 不成立。
+    \item 当 $X,Y$ 有密度 $f,g$ 时，证明
+    \[
+      d_{TV}(X,Y) = \int_{-\infty}^{\infty} |f-g|\,dx = 2\sup_{B\subset\mathbb{R}}\big|\mathbb{P}(X\in B)-\mathbb{P}(Y\in B)\big|.
+    \]
+  \end{enumerate}
+  这里上确界对所有 Borel 集。
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} 非常值的随机变量 $X_n$ 取值 $\{0,1,\dots,n\}$，母函数 $G(z)=\mathbb{E}[z^{X_n}]$ 为 $n$ 次多项式且所有零点均为负数，记
+  \[
+    X_n^* := \frac{X_n - \mathbb{E}[X_n]}{\sqrt{\mathrm{Var}(X_n)}}.
+  \]
+  \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.3em, topsep=0.3em]
+    \item 若 $\lim_{n\to\infty}\mathrm{Var}(X_n)=\infty$，试证明 $X_n^*$ 依分布收敛到标准正态分布。
+    \item 若 $X_n\sim B(n,\lambda/n)$（二项分布，$n\ge\lambda$，$\lambda$ 为固定正数），试求 $X_n^*$ 在依分布收敛意义下的极限。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(25分)} 假设 $\{X_k\}$ 为独立同随机变量列\footnote{原卷此处印作“独立同随机变量列”，应为“独立同分布随机变量列”。}，所有 $0<X_k<\infty$，$\mathbb{E}[X_k]=\mu\in(0,+\infty]$。记 $T_n=\sum_{k=1}^n X_k$（$T_n$ 可看作某事件第 $n$ 次发生的等待时间），令 $N_t=\sup\{n:T_n\le t\}$（截止到时刻 $t$ 事件发生的次数）。试证明
+  \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.3em, topsep=0.3em]
+    \item 当 $\mu=+\infty$ 时，
+    \[
+      \frac{1}{n}T_n \xrightarrow{a.s.} +\infty.
+    \]
+    \item \mbox{}
+    \vspace{-1.0\baselineskip}
+    \[
+      \lim_{t\to+\infty}\frac{1}{t}N_t \xrightarrow{a.s.} \frac{1}{\mu},
+    \]
+  \end{enumerate}
+  这里约定 $1/\infty=0$。
+\end{examq}
+\end{enumerate}
+
+\vspace{0.5em}
+\noindent
+\textbf{附注：}第 5 题 (ii) 含有附加 5 分。
+
+\end{document}

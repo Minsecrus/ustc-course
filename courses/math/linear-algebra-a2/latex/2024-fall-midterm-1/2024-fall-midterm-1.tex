@@ -1,0 +1,418 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年秋季学期线性代数 A2 期中试卷（一）}
+
+以下六题任选五题，并在选择的题号上打勾。
+
+\subsection*{一、（本题 20 分）}
+\begin{examq}
+给定 $n$ 阶方阵 $A = (a_{ij})$，其中
+\[
+  a_{ij} = \begin{cases}
+    j - i, & i < j, \\
+    0,     & i \ge j.
+  \end{cases}
+\]
+求 $A^3$ 的 Jordan 标准形。
+\end{examq}
+\begin{examans}
+\[
+  A = E + 2E^2 + \cdots + (n-1)E^{n-1},
+  \qquad
+  A^3 = E^3 + a_4 E^4 + \cdots + a_{n-1} E^{n-1} \quad (a_i > 0),
+\]
+则 $A^3$ 特征值全为 $0$，且 $\rank A^3 = n - 3$。
+\[
+  (A^3)^2 = E^6 + a'_7 E^7 + \cdots,
+  \qquad
+  \rank A^6 = n - 6, \quad \cdots
+\]
+故：
+\begin{enumerate}[label=\textcircled{\raisebox{-0.6pt}{\scriptsize\arabic*}}]
+  \item $n = 3k$：
+  \[
+    A^3 \sim
+    \begin{bmatrix}
+      J_k(0) & & \\
+      & J_k(0) & \\
+      & & J_k(0)
+    \end{bmatrix};
+  \]
+  \item $n = 3k + 1$：
+  \[
+    A^3 \sim
+    \begin{bmatrix}
+      J_{k+1}(0) & & \\
+      & J_k(0) & \\
+      & & J_k(0)
+    \end{bmatrix};
+  \]
+  \item $n = 3k + 2$：
+  \[
+    A^3 \sim
+    \begin{bmatrix}
+      J_{k+1}(0) & & \\
+      & J_{k+1}(0) & \\
+      & & J_k(0)
+    \end{bmatrix}.
+  \]
+\end{enumerate}
+\end{examans}
+
+\subsection*{二、（本题 20 分）}
+\begin{examq}
+设数列 $\{a_n\}$ 满足递推关系式：$a_{n+3} = 3a_{n+1} + 2a_n$，$n \ge 1$。已知 $a_1 = 1,\; a_2 = 2,\; a_3 = 3$，利用矩阵的 Jordan 标准形求数列 $\{a_n\}$ 的通项公式。
+\end{examq}
+\begin{examans}
+（原件手写解答）\footnote{\normalcolor 原件此处将 Jordan 块幂次 $\bigl(\begin{smallmatrix}-1 & 1 \\ 0 & -1\end{smallmatrix}\bigr)^n$ 的 $(1,2)$ 元误作 $n$（应为 $n(-1)^{n-1}$），致使最终结果中 $+3n$ 项漏乘 $(-1)^{n-1}$。按正确幂次计算可得 $a_{n+3} = \frac{1}{9}\bigl(2^{n+5} - (3n+5)(-1)^n\bigr)$（$n \ge 0$），即 $a_n = \frac{1}{9}\bigl(2^{n+2} + (3n-4)(-1)^n\bigr)$（$n \ge 1$）。}
+\begin{align*}
+  \begin{bmatrix}
+    a_{n+3} \\ a_{n+2} \\ a_{n+1}
+  \end{bmatrix}
+  &= \begin{pmatrix}
+    0 & 3 & 2 \\
+    1 & 0 & 0 \\
+    0 & 1 & 0
+  \end{pmatrix}
+  \begin{bmatrix}
+    a_{n+2} \\ a_{n+1} \\ a_n
+  \end{bmatrix}
+  = \begin{bmatrix}
+    0 & 3 & 2 \\
+    1 & 0 & 0 \\
+    0 & 1 & 0
+  \end{bmatrix}^n
+  \begin{bmatrix}
+    a_3 \\ a_2 \\ a_1
+  \end{bmatrix} \\
+  &= -\frac{1}{9}
+  \begin{bmatrix}
+    1  & -2 & 4 \\
+    -1 &  1 & 2 \\
+    1  &  0 & 1
+  \end{bmatrix}
+  \begin{bmatrix}
+    (-1)^n & n      & 0   \\
+    0      & (-1)^n & 0   \\
+    0      & 0      & 2^n
+  \end{bmatrix}
+  \begin{bmatrix}
+    1  &  2 & -8 \\
+    3  & -3 & -6 \\
+    -1 & -2 & -1
+  \end{bmatrix}
+  \begin{bmatrix}
+    3 \\ 2 \\ 1
+  \end{bmatrix} \\
+  &= -\frac{1}{9}
+  \begin{bmatrix}
+    (-1)^n & n + 2 \times (-1)^{n+1} & 4 \times 2^n \\
+    \multicolumn{3}{c}{\cdots\cdots}
+  \end{bmatrix}
+  \begin{pmatrix}
+    -1 \\ -3 \\ -8
+  \end{pmatrix},
+\end{align*}
+\begin{align*}
+  a_{n+3}
+  &= -\frac{1}{9}\bigl((-1)^{n+1} - 3n - 6 \times (-1)^{n+1} - 32 \times 2^n\bigr) \\
+  &= \frac{1}{9}\bigl(2^{n+5} + 3n - 5 \times (-1)^n\bigr) \qquad (n \ge 0).
+\end{align*}
+\end{examans}
+
+\subsection*{三、（本题 20 分）}
+\begin{examq}
+设 $2n$ 阶实方阵 $A$ 满足 $A^2 + A + I_{2n} = O$。求 $A$ 的实相似标准形。
+\end{examq}
+\begin{examans}
+设 $\lambda$ 为 $A$ 的特征值，则\footnote{\normalcolor 原件此处求根公式漏写虚数单位 $\ii$，且下一行因式分解沿用了初写时的 $\sqrt{5}$；正确特征值为 $\lambda_{1,2} = \frac{-1 \pm \sqrt{3}\,\ii}{2}$。}
+\[
+  \lambda^2 + \lambda + 1 = 0 \implies
+  \lambda_1 = \frac{-1 + \sqrt{3}}{2},\quad
+  \lambda_2 = \frac{-1 - \sqrt{3}}{2},
+\]
+即
+\[
+  \left(A - \frac{\sqrt{5}-1}{2}I\right)\left(A + \frac{1+\sqrt{5}}{2}I\right) = O.
+\]
+
+\textcircled{\raisebox{-0.6pt}{\scriptsize 1}} 由于 $A$ 是实阵，故 $d_A(\lambda) = \lambda^2 + \lambda + 1$。
+
+故 $A$ 的 Smith 标准形为\footnote{\normalcolor 严格来说，$\lambda I - A$ 的 Smith 标准形为 $\diag(\underbrace{1,\dots,1}_{n},\,\underbrace{\lambda^2+\lambda+1,\dots,\lambda^2+\lambda+1}_{n})$。}
+\[
+  \begin{bmatrix}
+    \lambda^2 + \lambda + 1 & & & \\
+    & \ddots & & \\
+    & & \lambda^2 + \lambda + 1 & \\
+    & & & \lambda^2 + \lambda + 1
+  \end{bmatrix}.
+\]
+
+故
+\[
+  A \sim
+  \begin{bmatrix}
+    a  & b &    &   &        &    &   \\
+    -b & a &    &   &        &    &   \\
+       &   & a  & b &        &    &   \\
+       &   & -b & a &        &    &   \\
+       &   &    &   & \ddots &    &   \\
+       &   &    &   &        & a  & b \\
+       &   &    &   &        & -b & a
+  \end{bmatrix},
+  \qquad a = -\frac{1}{2},\quad b = \frac{\sqrt{3}}{2}.
+\]
+\end{examans}
+
+\subsection*{四、（本题 20 分）}
+\begin{examq}
+设 $A, B$ 均为 $3$ 阶复方阵，并且它们有相同的特征多项式与最小多项式，即 $\varphi_A(\lambda) = \varphi_B(\lambda)$，$d_A(\lambda) = d_B(\lambda)$。证明：$A$ 与 $B$ 相似。并举例说明，结论对 $4$ 阶方阵不成立。
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\textcircled{\raisebox{-0.6pt}{\scriptsize\arabic*}}]
+  \item 有 $3$ 个一重特征值 $\implies A$ 与 $B$ 可对角化，$A \sim B$。
+
+  \item 有一个 $2$ 重、一个一重特征值 $\implies \varphi_A(\lambda) = (\lambda - \lambda_1)^2(\lambda - \lambda_2)$，
+  \[
+    d_A(\lambda) = \begin{cases}
+      (\lambda - \lambda_1)(\lambda - \lambda_2), \\
+      (\lambda - \lambda_1)^2(\lambda - \lambda_2),
+    \end{cases}
+  \]
+  \[
+    \Downarrow
+  \]
+  \[
+    A \sim B \sim \begin{cases}
+      \begin{bmatrix}
+        \lambda_1 & & \\
+        & \lambda_1 & \\
+        & & \lambda_2
+      \end{bmatrix}, \\[30pt]
+      \begin{bmatrix}
+        \lambda_1 & 1 & \\
+        & \lambda_1 & \\
+        & & \lambda_2
+      \end{bmatrix}.
+    \end{cases}
+  \]
+
+  \item 一个 $3$ 重特征值，则 $\varphi_A(\lambda) = (\lambda - \lambda_1)^3$，
+  \[
+    d_A(\lambda) = \begin{cases}
+      (\lambda - \lambda_1)
+        \longrightarrow \begin{bmatrix} \lambda_1 & & \\ & \lambda_1 & \\ & & \lambda_1 \end{bmatrix}, \\[28pt]
+      (\lambda - \lambda_1)^2
+        \longrightarrow \begin{bmatrix} \lambda_1 & 1 & 0 \\ 0 & \lambda_1 & 0 \\ & & \lambda_1 \end{bmatrix}, \\[28pt]
+      (\lambda - \lambda_1)^3
+        \longrightarrow \begin{bmatrix} \lambda_1 & 1 & 0 \\ & \lambda_1 & 1 \\ & & \lambda_1 \end{bmatrix},
+    \end{cases}
+    \qquad \text{故 } A \sim B.
+  \]
+\end{enumerate}
+
+反例：
+\[
+  \begin{bmatrix}
+    1 & 1 & & \\
+      & 1 & & \\
+      &   & 1 & 1 \\
+      &   &   & 1
+  \end{bmatrix}
+  \quad \text{与} \quad
+  \begin{bmatrix}
+    1 & & & \\
+      & 1 & & \\
+      & & 1 & 1 \\
+      & & & 1
+  \end{bmatrix}.
+\]
+\end{examans}
+
+\subsection*{五、（本题 20 分）}
+\begin{examq}
+设 $A$ 为 $n$ 阶复方阵。证明：“对任意正整数 $k \ge 2$，$A$ 与 $A^k$ 相似”的充要条件是，$A$ 的非零特征值均为 $1$ 且 $r(A) = r(A^2)$。
+\end{examq}
+\begin{examans}
+“$\implies$” $A$ 与 $B$ 相似，则 $A$ 与 $B$ 有相同特征值。
+
+设 $A$ 特征值 $\{\lambda_1, \dots, \lambda_n\}$，则 $A^k$ 特征值 $\{\lambda_1^k, \dots, \lambda_n^k\}$（由于 $Ax = \lambda_1 x \implies A^k x = \lambda_1^k x$）。
+
+故 $\lambda_i^k$ 是 $A$ 特征值对 $\forall k$ 成立 $\implies \lambda_i = 0, \pm 1$。\footnote{\normalcolor 严格来说，在复数域 $\C$ 上此处还需排除非 $1$ 的单位根 $\lambda_i$（若 $\lambda_i$ 为 $m \ge 2$ 次本原单位根，则取 $k = m$ 时 $A^m$ 的特征值 $1$ 的代数重数严格大于 $A$，矛盾）。}
+
+若 $\exists\, \lambda_i = -1$，则 $-1$ 是 $A^2$ 特征值，但 $|A^2 + I| = |(A + \ii I)(A - \ii I)| \ne 0$，矛盾！
+
+$r(A) = r(A^2)$ 显然。
+
+\medskip
+“$\Longleftarrow$” 设 $A$ 有 $t$ 个 $0$ 特征值，$n - t$ 个 $1$ 特征值。
+
+由于 $r(A) = r(A^2)$，所以 $A$ 的所有 $0$ Jordan 块均为 $1$ 阶。
+
+故不妨设 $|A| \ne 0$，即 $A$ 的特征值全为 $1$，$A = \diag\bigl(J_{k_1}(1), \dots, J_{k_i}(1)\bigr)$。
+
+只需证对 $\forall n \ge 1,\; k \ge 2$，$J_n(1) \sim J_n(1)^k$。而\footnote{\normalcolor 原件右式右上角笔误作 $C_k^n$（且旁注 $k > n$），对 $n$ 阶矩阵应为 $C_k^{n-1}$（对应 $k \ge n$）。}
+\[
+  J_n(1)^k =
+  \begin{bmatrix}
+    1 & C_k^1 & \cdots & C_k^k & & \\
+      & 1 & \ddots & \ddots & \ddots & \\
+      &   & \ddots & \ddots & & C_k^k \\
+      &   &        & \ddots & \ddots & \vdots \\
+      &   &        &        & 1 & C_k^1 \\
+      &   &        &        &   & 1
+  \end{bmatrix}
+  \quad (k < n),
+  \qquad
+  J_n(1)^k =
+  \begin{bmatrix}
+    1 & C_k^1 & \cdots & C_k^n \\
+      & 1 & \ddots & \vdots \\
+      &   & \ddots & C_k^1 \\
+      &   &        & 1
+  \end{bmatrix}
+  \quad (k > n).
+\]
+有
+\begin{align*}
+  \rank J_n(1)^k &= n, \\
+  \rank\bigl(J_n(1)^k - I\bigr) &= n - 1, \\
+  &\vdotswithin{=} \\
+  \rank\bigl(J_n(1)^k - I\bigr)^l &= n - l
+\end{align*}
+$\implies J_n(1)^k \sim J_n(1)$。
+\end{examans}
+
+\subsection*{六、（本题 20 分）}
+\begin{examq}
+设 $V$ 是数域 $F$ 上的线性空间，$\mathcal{A}$ 是 $V$ 上的线性变换，$\alpha$ 是 $V$ 中的非零向量，且 $\alpha$ 的最小多项式 $d_{\mathcal{A},\alpha}(x) = f_1(x)f_2(x)$，其中 $f_1, f_2 \in F[x]$ 为互素的首一多项式。证明：存在 $V$ 中的非零向量 $\alpha_1, \alpha_2$ 满足
+\begin{enumerate}[label=\arabic*.]
+  \item $\alpha = \alpha_1 + \alpha_2$；
+  \item $d_{\mathcal{A},\alpha_i}(x) = f_i(x)$，$i = 1, 2$；
+  \item $F[\mathcal{A}]\alpha = F[\mathcal{A}]\alpha_1 \oplus F[\mathcal{A}]\alpha_2$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+$\exists\, \mu, v \in F[x]$，使得
+\[
+  f_1(x)\mu(x) + f_2(x)v(x) = 1
+  \implies
+  f_1(\mathcal{A})\mu(\mathcal{A}) + f_2(\mathcal{A})v(\mathcal{A}) = \mathrm{Id}.
+\]
+
+设 $\alpha_1 = f_2(\mathcal{A})\mu(\mathcal{A})\alpha$，$\alpha_2 = f_1(\mathcal{A})\mu(\mathcal{A})\alpha_2$，则 $\alpha = \alpha_1 + \alpha_2$。\footnote{\normalcolor 原件此处笔误，按上式应取 $\alpha_1 = f_2(\mathcal{A})v(\mathcal{A})\alpha$，$\alpha_2 = f_1(\mathcal{A})\mu(\mathcal{A})\alpha$。}
+
+且 $f_i(\mathcal{A})\alpha_i = 0 \implies d_{\mathcal{A},\alpha_i}(x) \mid f_i(x)$。
+
+但设 $d_{\mathcal{A},\alpha_i}(x) = g_i(x)$，则 $g_1(\mathcal{A})g_2(\mathcal{A})(\alpha) = 0 \implies f_1(x)f_2(x) \mid g_1(x)g_2(x)$。
+
+又 $g_i(x) \mid f_i(x)$，故
+\[
+  g_1(x) = f_1(x), \qquad g_2(x) = f_2(x).
+\]
+
+\medskip
+3.\;先证右边是直和：$\exists\, h_1(x), h_2(x) \in F[x]$，
+\begin{align*}
+  h_1(\mathcal{A})\alpha_1 = h_2(\mathcal{A})\alpha_2
+  &\implies f_1(\mathcal{A})h_2(\mathcal{A})\alpha_2 = 0 \\
+  &\implies f_2(x) \mid f_1(x)h_2(x) \\
+  &\implies f_2(x) \mid h_2(x) \\
+  &\implies h_2(\mathcal{A})\alpha_2 = 0.
+\end{align*}
+故由于 $\alpha = \alpha_1 + \alpha_2$，以及 $F[\mathcal{A}]\alpha = F[\mathcal{A}]\alpha_1 + F[\mathcal{A}]\alpha_2 = F[\mathcal{A}]\alpha_1 \oplus F[\mathcal{A}]\alpha_2$。
+\end{examans}
+\end{document}

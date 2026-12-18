@@ -1,0 +1,416 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年春季学期复分析期末试卷}
+
+\begin{enumerate}[label=\arabic*., itemsep=10pt]
+
+\item
+\begin{examq}
+设 $f(z) = \dfrac{1}{(1-z)(2-z)}$.\score{15}
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $f(z)$ 在 $z = 0$ 处的 Taylor 级数，并求其收敛半径；
+  \item 求 $f(z)$ 在 $1 < |z| < 2$ 中的 Laurent 展开式.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item \hfill\fcolorbox{black!45}{black!3}{\small 书本例 5.1.3}
+  \begin{align*}
+    f(z) &= \frac{1}{1-z} - \frac{1}{2-z} \\
+         &= \sum_{n=0}^{\infty} z^n - \frac{1}{2}\sum_{n=0}^{\infty} \left(\frac{z}{2}\right)^n
+          = \sum_{n=0}^{\infty} \left(1 - \frac{1}{2^{n+1}}\right) z^n.
+  \end{align*}
+  收敛半径
+  \[
+    R = \left(\limsup_{n\to\infty} \sqrt[n]{1 - \frac{1}{2^{n+1}}}\right)^{\frac{1}{n}} = 1
+  \]
+  （注：原手写此处外层指数误作 $\frac{1}{n}$，应为 $-1$；或者用 Taylor 展开定理分析半径）.
+
+  \item 当 $1 < |z| < 2$ 时，
+  \begin{align*}
+    f(z) &= \frac{1}{z}\cdot\frac{1}{\frac{1}{z} - 1} - \frac{1}{2}\cdot\frac{1}{1 - \frac{z}{2}} \\
+         &= -\frac{1}{z}\sum_{n=0}^{\infty}\left(\frac{1}{z}\right)^n - \frac{1}{2}\sum_{n=0}^{\infty}\left(\frac{z}{2}\right)^n \\
+         &= -\sum_{n=0}^{\infty}\frac{z^n}{2^{n+1}} - \sum_{n=1}^{\infty}\frac{1}{z^n}.
+  \end{align*}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+计算下列积分.\score{15}
+
+\medskip
+\noindent
+\begin{tabular}{@{}p{0.44\linewidth}p{0.52\linewidth}@{}}
+  (1) $\displaystyle\int_{|z|=1} \frac{\e^z + 1}{\sin z} \dd z$ &
+  (2) $\displaystyle\int_{0}^{+\infty} \frac{x^\alpha}{1 + x^2} \dd x \quad (-1 < \alpha < 1)$
+\end{tabular}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dfrac{\e^z + 1}{\sin z}$ 在 $B(0,1)$ 内有唯一极点 $z = 0$，一阶，所以
+  \[
+    \operatorname{Res}\!\left(\frac{\e^z + 1}{\sin z},\, 0\right)
+    = \left.\frac{\e^z + 1}{\cos z}\right|_{z=0} = 2.
+  \]
+  \[
+    \Rightarrow \int_{|z|=1} \frac{\e^z + 1}{\sin z} \dd z
+    \xlongequal[\text{留数 thm.}]{} 2\pi\ii \operatorname{Res} = 4\pi\ii.
+  \]
+
+  \item
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=1.0,
+      midarrow/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt,width=4pt]}}}},
+      midarrow/.default=0.5]
+      \def\Rrad{1.85}
+      \def\rrad{0.34}
+      \def\ygap{0.11}
+      % angles: asin(0.11/1.85) = 3.409 deg, asin(0.11/0.34) = 18.875 deg
+      \def\aR{3.409}
+      \def\ar{18.875}
+      \pgfmathsetmacro{\xR}{sqrt(\Rrad*\Rrad - \ygap*\ygap)}
+      \pgfmathsetmacro{\xr}{sqrt(\rrad*\rrad - \ygap*\ygap)}
+
+      % Shaded keyhole domain
+      \fill[black!5]
+        (\xR, \ygap) arc (\aR : 360-\aR : \Rrad)
+        -- (\xr, -\ygap) arc (360-\ar : \ar : \rrad)
+        -- cycle;
+
+      % Outer circle gamma_R (CCW)
+      \draw[thick, midarrow=0.26] (\xR, \ygap) arc (\aR : 360-\aR : \Rrad);
+      % Lower slit gamma_2 (right to left)
+      \draw[thick, midarrow=0.52] (\xR, -\ygap) -- (\xr, -\ygap);
+      % Inner circle gamma_rho (CW)
+      \draw[thick, midarrow=0.5] (\xr, -\ygap) arc (360-\ar : \ar : \rrad);
+      % Upper slit gamma_1 (left to right)
+      \draw[thick, midarrow=0.52] (\xr, \ygap) -- (\xR, \ygap);
+
+      % Origin dot
+      \fill (0,0) circle (1.4pt);
+
+      % Labels
+      \node at (-0.98, 0.22) {$\Omega$};
+      \node[above] at (0, \Rrad + 0.05) {$\gamma_R$};
+      \node[above] at (1.12, \ygap + 0.06) {$\gamma_1$};
+      \node[below] at (1.12, -\ygap - 0.06) {$\gamma_2$};
+      \node[below left] at (-0.25, -0.22) {$\gamma_\rho$};
+      \node[above] at (0.14, \rrad + 0.04) {$\rho$};
+      \node[right] at (\Rrad + 0.06, 0) {$R$};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.59\linewidth}
+    \vspace{0pt}
+    选取 $f(z) = \dfrac{z^\alpha}{1+z^2}$，其中 $z^\alpha$ 为在 $\C \setminus [0,+\infty)$ 上选取，且在正实轴上岸取正值的单值分支，则在正实轴下岸有
+    \[
+      f(x) = \frac{\e^{\alpha(\log x + 2\pi\ii)}}{1+x^2} = \e^{2\alpha\pi\ii}\frac{x^\alpha}{1+x^2}.
+    \]
+    故 $\displaystyle\int_{\gamma_2} f = -\e^{2\alpha\pi\ii}\int_\rho^R \frac{x^\alpha}{1+x^2}\dd x$.
+  \end{minipage}
+
+  \medskip
+  另一方面，
+  \begin{align*}
+    \left|\int_{\gamma_R} f\right| &\le \frac{R^\alpha}{R^2 - 1} \cdot 2\pi R \to 0, \qquad \text{as } R \to +\infty, \\
+    \left|\int_{\gamma_\rho} f\right| &\le \frac{\rho^\alpha}{1 - \rho^2} \cdot 2\pi \rho \to 0, \qquad \text{as } \rho \to 0^+.
+  \end{align*}
+  而 $f$ 在 $\Omega$ 内共有两个单极点 $z = \pm\ii$，且
+  \[
+    \operatorname{Res}(f(z), \pm\ii) = \left.\frac{z^\alpha}{2z}\right|_{z=\pm\ii} =
+    \begin{cases}
+      \dfrac{1}{2\ii}\e^{\alpha\cdot\frac{\pi\ii}{2}} = \dfrac{\e^{\frac{\pi\alpha\ii}{2}}}{2\ii}, & +\ii, \\[12pt]
+      \dfrac{1}{-2\ii}\e^{\alpha\cdot\frac{3\pi\ii}{2}} = \dfrac{\ii}{2}\e^{\frac{3\pi\alpha\ii}{2}}, & -\ii.
+    \end{cases}
+  \]
+  故
+  \begin{align*}
+    \left(1 - \e^{2\alpha\pi\ii}\right)\int_0^\infty \frac{x^\alpha}{1+x^2}\dd x
+    &= \pi\left(\e^{\frac{\alpha\pi\ii}{2}} - \e^{\frac{3\alpha\pi\ii}{2}}\right) \\
+    \Rightarrow \int_0^\infty \frac{x^\alpha}{1+x^2}\dd x
+    &= \pi\frac{\e^{-\frac{\alpha\pi\ii}{2}} - \e^{\frac{\alpha\pi\ii}{2}}}{\e^{-\alpha\pi\ii} - \e^{\alpha\pi\ii}}
+     = \boxed{\frac{\pi}{2\cos\frac{\alpha\pi}{2}}}.
+  \end{align*}
+  \hfill\fcolorbox{black!45}{black!3}{\small 习题 5.5.11，作业题}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+将 $|z - 1| < 2$ 和 $|z + 1| < 2$ 的公共部分共形地映为上半平面.\score{10}
+\end{examq}
+\begin{examans}
+逐步共形映射过程如下图所示：
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % --- Panel 1: Lens domain |z-1|<2 and |z+1|<2 (top-left) ---
+  \begin{scope}[shift={(0,0)}, scale=0.88]
+    \def\sqt{1.73205}
+    % Fill lens with north east hatch
+    \path[pattern=north east lines, pattern color=black!40]
+      (0, \sqt) arc (120:240:2) arc (-60:60:2) -- cycle;
+    % Boundary arcs
+    \draw[thick] (0, \sqt) arc (120:240:2);
+    \draw[thick] (0, -\sqt) arc (-60:60:2);
+    % Tangent lines at sqrt(3) i
+    \draw[thin] (0, \sqt) -- ++(210:1.25);
+    \draw[thin] (0, \sqt) -- ++(-30:1.25);
+    % Angle arc for 2pi/3
+    \draw[thin] (0, \sqt) ++(210:0.42) arc (210:330:0.42);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (0, \sqt - 0.84) {$\tfrac{2\pi}{3}$};
+    % Key points
+    \fill (0, \sqt) circle (1.6pt) node[above right, xshift=1pt] {$\sqrt{3}\ii$};
+    \fill (0, -\sqt) circle (1.6pt) node[below] {$-\sqrt{3}\ii$};
+    \fill (-1, 0) circle (1.4pt) node[left] {$-1$};
+    \fill (1, 0) circle (1.4pt) node[right] {$1$};
+  \end{scope}
+
+  % --- Arrow 1: Panel 1 -> Panel 2 ---
+  \draw[thick, ->] (2.0, 0.25) -- (6.3, 0.25)
+    node[midway, above=5pt] {$z_1 = \dfrac{z+\sqrt{3}\ii}{z-\sqrt{3}\ii}\,\e^{\frac{2\pi}{3}\ii}$}
+    node[midway, below=6pt] {$\left(\dfrac{-1+\sqrt{3}\ii}{-1-\sqrt{3}\ii} = \dfrac{\e^{-\frac{\pi}{3}\ii}}{\e^{\frac{\pi}{3}\ii}} = \e^{-\frac{2\pi}{3}\ii}\right)$};
+
+  % --- Panel 2: Sector 0 < arg z_1 < 2pi/3 (top-right) ---
+  \begin{scope}[shift={(8.8, -0.55)}]
+    \fill[pattern=north east lines, pattern color=black!40]
+      (0,0) -- (2.3,0) arc (0:120:2.3) -- cycle;
+    \draw[thick] (0,0) -- (2.4,0);
+    \draw[thick] (0,0) -- (120:2.4);
+    \draw[thin] (0.55,0) arc (0:120:0.55);
+    \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (60:1.08) {$\tfrac{2\pi}{3}$};
+    \fill (0,0) circle (1.4pt);
+  \end{scope}
+
+  % --- Arrow 2: Panel 2 -> Panel 3 (downward) ---
+  \draw[thick, ->] (9.2, -1.05) -- (9.2, -3.15)
+    node[midway, right=6pt] {$z_2 = z_1^3$};
+
+  % --- Panel 3: Slit plane C \ [0, +infty) (bottom-right) ---
+  \begin{scope}[shift={(8.8, -4.65)}]
+    % Hatching around positive real slit
+    \fill[pattern=north east lines, pattern color=black!35]
+      (-1.35, -1.1) rectangle (2.35, 1.1);
+    % Clear a thin white strip along [0, 2.4] so the slit stands out cleanly
+    \fill[white] (0, -0.09) rectangle (2.42, 0.09);
+    \draw[thick] (0,0) -- (2.42,0);
+    \filldraw[fill=white, thick] (0,0) circle (1.8pt);
+    \node[fill=white, inner sep=2pt] at (1.28, 0.65) {$\C \setminus [0,\infty)$};
+  \end{scope}
+
+  % --- Arrow 3: Panel 3 -> Panel 4 (leftward) ---
+  \draw[thick, ->] (6.4, -4.65) -- (3.0, -4.65)
+    node[midway, above=5pt] {$w = \sqrt{z_2}$}
+    node[midway, below=5pt] {$\sqrt{-1} = \ii$};
+
+  % --- Panel 4: Upper half-plane (bottom-left) ---
+  \begin{scope}[shift={(0, -4.65)}]
+    \fill[pattern=north east lines, pattern color=black!40]
+      (-1.8, 0) rectangle (1.8, 1.05);
+    \draw[thick] (-1.95, 0) -- (1.95, 0);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+所以
+\[
+  w = \sqrt{\left(\frac{z+\sqrt{3}\ii}{z-\sqrt{3}\ii}\right)^3}\qquad (\sqrt{-1} = \ii).
+\]
+\hfill\fcolorbox{black!45}{black!3}{\small 第四次习题课，2.1(ii)，类似.}
+\end{examans}
+
+\item
+\begin{examq}
+求 $f(z) = \dfrac{\e^{\frac{1}{z}}}{\e^z + 1}$ 的所有奇点，并指出其类型.\score{10}
+\end{examq}
+\begin{examans}
+可能奇点：$z = 0,\; (2k+1)\pi\ii\;(k \in \Z),\; \infty$.
+\begin{itemize}
+  \item $\e^{\frac{1}{z}}$ 在 $z = 0$ 处无极限 $\Rightarrow$ 本性奇点.
+  \item $(2k+1)\pi\ii$ 处，一阶极点.
+  \item \fbox{$\infty$：非孤立.}\;$\star$
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+设 $f$ 为整函数，且存在正整数 $N$，使得当 $z$ 充分大时恒有 $|f(z)| \ge |z|^N$. 证明：$f$ 是次数不低于 $N$ 的多项式.\score{10}
+\end{examq}
+\begin{examans}
+$g(z) = \dfrac{1}{f(z)}$ 为 $\C$ 上的亚纯函数，且 $|g(z)| \le |z|^{-N}\;(\text{as } |z| > R)$，
+\[
+  \Rightarrow g \text{ 的极点位于 } \overline{B(0, R)} \text{ 内} \Rightarrow \text{有限，设为 } z_1, \dots, z_n.
+\]
+则 $h(z) = g(z)\displaystyle\prod_{k=1}^{n}(z - z_k)$ 为整函数，且
+\[
+  |h(z)| \le 2|z|^{n-N} \quad (\text{as } |z| \text{ 充分大}).
+\]
+\[
+  h \text{ 整} \xRightarrow[\text{3.5 作业}]{} h \text{ 多项式}
+  \Rightarrow g(z) = \frac{h(z)}{\prod (z - z_k)} \text{ 有理}
+  \Rightarrow f(z) = \frac{1}{g(z)} \text{ 有理，但 } f \text{ 整} \Rightarrow f \text{ 为多项式.}
+\]
+\hfill\fcolorbox{black!45}{black!3}{\small 复习课上习题 2.5 的简单延伸}
+\end{examans}
+
+\item
+\begin{examq}
+证明：幂级数 $\displaystyle\sum_{n=0}^{\infty} z^{2^n}$ 的收敛圆周上每一点都是全纯开拓意义下的奇点.\score{10}
+\end{examq}
+\begin{examans}
+只须证奇点集稠密. 更进一步，来证 $\left\{\e^{\ii\frac{k}{2^m}\pi} : k \in \Z,\; m \in \Z\right\}$ 是奇点集. 注意到
+\begin{align*}
+  \sum_{n=0}^{\infty} \left(\e^{\ii\frac{k}{2^m}\pi} z\right)^{2^n}
+  &= \sum_{n=0}^{\infty} \e^{\ii\frac{k}{2^{m-n}}\pi} z^{2^n} \\
+  &= \sum_{n \le m} \e^{\ii\frac{k}{2^{m-n}}\pi} z^{2^n} + \sum_{n > m} z^{2^n}.
+\end{align*}
+由书上定理，$1$ 是 $\displaystyle\sum_n \left(\e^{\ii\frac{k}{2^m}\pi} z\right)^{2^n}$ 的奇点，从而 $\e^{\ii\frac{k}{2^m}\pi}$ 是 $\displaystyle\sum z^{2^n}$ 的奇点.
+
+\hfill\fcolorbox{black!45}{black!3}{\small 书本习题 6.2.6，作业题}
+\end{examans}
+
+\item
+\begin{examq}
+设 $f : B(0,1) \to B(0,1)$ 为全纯函数. 若存在 $a \in B(0,1)$ 满足 $f(a) = a,\; f'(a) = 1$. 证明：对任意 $z \in B(0,1)$，$f(z) = z$.\score{10}
+\end{examq}
+\begin{examans}
+设 $\varphi_a(z) = \dfrac{a - z}{1 - \bar{a}z}$. 考虑 $g \triangleq \varphi_a^{-1} \circ f \circ \varphi_a$.
+则 $g : B(0,1) \to B(0,1)$ 全纯，$g(0) = 0$ 且 $g'(0) = 1$.
+\[
+  \xRightarrow[\text{Schwarz}]{}\; g = \mathbf{1}_{\mathbb{D}}
+  \;\Rightarrow\; f = \varphi_a \circ g \circ \varphi_a^{-1} = \mathbf{1}_{\mathbb{D}}.
+\]
+\hfill\fcolorbox{black!45}{black!3}{\small 简单版本的 Cartan 定理（第四次讲义习题 2.12，证明与第四次习题 2.6 相似）}
+\end{examans}
+
+\item
+\begin{examq}
+设 $D$ 为平面区域，$f$ 为 $D$ 上的全纯函数，$z_0$ 为 $f$ 的 $m$ 阶零点（$m \ge 1$）. 证明：存在 $z_0$ 的邻域 $U \subset D$ 及 $U$ 上的单叶全纯函数 $g$ 使得当 $z \in U$ 时，$f(z) = g(z)^m$.\score{10}
+\end{examq}
+\begin{examans}
+设 $f$ 在 $B(z_0, r)$ 内的 Taylor 展开为 $f(z) = \displaystyle\sum_{k=m}^{\infty} a_k (z - z_0)^k$，其中 $a_m \ne 0$.
+考虑 $h(z) \triangleq \displaystyle\sum_{k=0}^{\infty} a_{k+m} {(z - z_0)}^k$，则 $h \in H(B(z_0, r))$，且 $f(z) = z^m h(z)$（注：原手写此处简记为 $z^m h(z)$，应为 $(z - z_0)^m h(z)$）。
+因为 $h(z_0) = a_m \ne 0$，所以 $\exists\, r_1 > 0$，s.t. $h$ 在 $B(z_0, r_1)$ 内恒不为 $0$
+\[
+  \Rightarrow \exists\, F \in H(B(z_0, r_1)),\;\text{s.t.}\; F(z)^m = h(z)
+  \Rightarrow f(z) = \big((z - z_0) F(z)\big)^m.
+\]
+取 $g(z) = (z - z_0) F(z)$，则 $g'(z_0) = F(z_0) = (h(z_0))^{\frac{1}{m}} \ne 0 \Rightarrow g$ 在 $z_0$ 的一个邻域 $U$ 内单叶.
+
+\hfill\fcolorbox{black!45}{black!3}{\small Relate to: The local normal form of a holomorphic map between Riemann surfaces.}
+\end{examans}
+
+\item
+\begin{examq}
+证明：不存在全纯函数 $f : \C \setminus \{0\} \to \C$ 满足对任意 $z \in \C \setminus \{0\}$，$|f(z)| \ge \dfrac{1}{\sqrt{|z|}}$.\score{10}
+\end{examq}
+\begin{examans}
+$|f(z)| \ge \dfrac{1}{\sqrt{|z|}} \Rightarrow f$ 在 $\C \setminus \{0\}$ 内恒非零，
+\begin{align*}
+  &\Rightarrow \frac{1}{f} \in H(\C \setminus \{0\}), \text{ 且 } \left|\frac{1}{f(z)}\right| \le \sqrt{|z|} \\
+  &\xRightarrow[\text{可去奇点 thm}]{} \frac{1}{f} \text{ 以 } z = 0 \text{ 为可去奇点} \\
+  &\Rightarrow \frac{1}{f} \text{ 可以延拓为整函数 } g,\; \text{with } |g| \le \sqrt{|z|} \\
+  &\Rightarrow g \text{ 为常数} \Rightarrow f \text{ 为常数，但与 } |f| \ge \frac{1}{\sqrt{|z|}} \text{ 矛盾！}
+\end{align*}
+\hfill\fcolorbox{black!45}{black!3}{\small 可去奇点的题在复习课上系统讲过.}
+\end{examans}
+
+\end{enumerate}
+
+\end{document}

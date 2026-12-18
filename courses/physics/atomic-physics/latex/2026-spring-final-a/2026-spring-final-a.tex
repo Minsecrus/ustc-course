@@ -1,0 +1,302 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}[1][2.0cm]{\,\underline{\hspace{#1}}\,}
+\newcommand{\choices}[4]{
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+    A.\ #1 & B.\ #2 \\[1.5pt]
+    C.\ #3 & D.\ #4
+  \end{tabular}
+}
+\newcommand{\choicesTall}[4]{
+  \par\nobreak\vspace{3pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+    A.\ #1 & B.\ #2 \\[8pt]
+    C.\ #3 & D.\ #4
+  \end{tabular}
+}
+
+\begin{document}
+\ExamTitle{2026 年春季学期原子物理（A）期末试卷（A 卷）}
+
+\textbf{物理学常数：}
+
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.51\textwidth}@{\hspace{0.02\textwidth}}p{0.47\textwidth}@{}}
+电子电荷 $e = 1.60 \times 10^{-19}\,\mathrm{C}$ &
+电子质量 $m_e = 9.11 \times 10^{-31}\,\mathrm{kg} = 0.511\,\mathrm{MeV}/c^2$ \\
+\multicolumn{2}{@{}l@{}}{Planck 常数 $h = 6.63 \times 10^{-34}\,\mathrm{J}\cdot\mathrm{s} = 4.136 \times 10^{-15}\,\mathrm{eV}\cdot\mathrm{s}$} \\
+真空光速 $c = 3.00 \times 10^{8}\,\mathrm{m}\cdot\mathrm{s}^{-1}$ &
+真空磁导率 $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{N}\cdot\mathrm{A}^{-2}$ \\
+真空介电常数 $\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{C}^2\cdot\mathrm{J}^{-1}\cdot\mathrm{m}^{-1}$ &
+Rydberg 常数 $R_\infty = 1.0973731 \times 10^{7}\,\mathrm{m}^{-1}$ \\
+原子质量单位 $u = 1.66 \times 10^{-27}\,\mathrm{kg} = 931\,\mathrm{MeV}/c^2$ &
+玻尔半径 $a_0 = 0.529 \times 10^{-10}\,\mathrm{m}$ \\
+\multicolumn{2}{@{}l@{}}{阿伏伽德罗常数 $N_A = 6.022 \times 10^{23}\,\mathrm{mol}^{-1}$} \\
+\multicolumn{2}{@{}l@{}}{玻尔兹曼常数 $k = 8.62 \times 10^{-5}\,\mathrm{eV}\cdot\mathrm{K}^{-1} = 1.380649 \times 10^{-23}\,\mathrm{J}\cdot\mathrm{K}^{-1}$} \\[2pt]
+\multicolumn{2}{@{}l@{}}{精细结构常数 $\alpha = \dfrac{e^2}{4\pi\varepsilon_0\hbar c} = \dfrac{1}{137.036}$；$\dfrac{e^2}{4\pi\varepsilon_0} = 1.44\,\mathrm{eV}\cdot\mathrm{nm}$} \\[5pt]
+\multicolumn{2}{@{}l@{}}{$hc = 1240\,\mathrm{eV}\cdot\mathrm{nm}$；$\hbar c = 197.3\,\mathrm{MeV}\cdot\mathrm{fm}$} \\[2pt]
+\multicolumn{2}{@{}l@{}}{玻尔磁子 $\mu_B = \dfrac{e\hbar}{2m_e} = 9.27 \times 10^{-24}\,\mathrm{J}\cdot\mathrm{T}^{-1} = 5.79 \times 10^{-5}\,\mathrm{eV}\cdot\mathrm{T}^{-1}$} \\[5pt]
+\multicolumn{2}{@{}l@{}}{洛伦兹单位 $\mathcal{L} = \dfrac{\mu_B B}{hc}$：当 $B = 1\,\mathrm{T}$ 时，$\mathcal{L} = 0.466\,\mathrm{cm}^{-1}$}
+\end{tabular}
+}
+
+\subsection*{一、选择题（每题 3 分，共 30 分；每题只有一个正确答案，请把答案填在答题表内）}
+
+\begin{center}\vspace{-4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|*{10}{>{\centering\arraybackslash}p{0.95cm}|}}
+\hline
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+答案 &   &   &   &   &   &   &   &   &   &    \\
+\hline
+\end{tabular}\vspace{-4pt}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item
+\begin{examq}
+甲实验用动能为 $E$ 的 $\alpha$ 粒子打金箔（$Z = 79$），统计散射角 $\theta > 90^\circ$ 的粒子数；乙实验把靶换成银箔（$Z = 47$），厚度为甲的 $4$ 倍，入射动能为 $2E$，统计 $60^\circ < \theta < 120^\circ$。在单次卢瑟福散射近似下，若忽略密度和原子量差别，则 $N_{\text{乙}}/N_{\text{甲}}$ 为
+\choicesTall{$\dfrac{2}{3}\left(\dfrac{47}{79}\right)^2$}{$\dfrac{8}{3}\left(\dfrac{47}{79}\right)^2$}{$\dfrac{32}{3}\left(\dfrac{47}{79}\right)^2$}{$\dfrac{3}{8}\left(\dfrac{79}{47}\right)^2$}
+
+\end{examq}
+\item
+\begin{examq}
+电子偶素是一个电子和一个正电子形成的束缚体系。基态电子偶素被光子激发到 $n = 2$ 的能量为 $E_\gamma$；若改用一个自由电子轰击静止的基态电子偶素并使其激发到 $n = 2$，动能阈值为 $K_{\mathrm{th}}$。下列组合最合理的是
+\choices{$E_\gamma = 5.10\,\mathrm{eV},\; K_{\mathrm{th}} = 5.10\,\mathrm{eV}$}{$E_\gamma = 5.10\,\mathrm{eV},\; K_{\mathrm{th}} = 7.65\,\mathrm{eV}$}{$E_\gamma = 10.2\,\mathrm{eV},\; K_{\mathrm{th}} = 15.3\,\mathrm{eV}$}{$E_\gamma = 6.80\,\mathrm{eV},\; K_{\mathrm{th}} = 10.2\,\mathrm{eV}$}
+
+\end{examq}
+\item
+\begin{examq}
+氢原子中第 $n = 3$ 玻尔轨道电子的德布罗意波长为 $\lambda_3$。若一个自由质子的德布罗意波长也为 $\lambda_3$，则该质子动能最接近
+\choices{$13.6/9\,\mathrm{eV}$}{$(m_e/m_p)(13.6/9)\,\mathrm{eV}$}{$(m_p/m_e)(13.6/9)\,\mathrm{eV}$}{$9 \times 13.6\,\mathrm{eV}$}
+
+\newpage
+\end{examq}
+\item
+\begin{examq}
+三维无限深方势阱边长为 $L, 2L, 3L$，其中 $E_0 = \pi^2\hbar^2/(2mL^2)$，能量写为 $E = E_0(n_x^2 + n_y^2/4 + n_z^2/9)$。不计自旋时，能量小于 $3E_0$ 的空间本征态数为
+\choices{$4$}{$5$}{$6$}{$8$}
+
+\end{examq}
+\item
+\begin{examq}
+两个原子束实验装置完全相同。甲原子态为 ${}^2P_{3/2}$，乙原子态为 ${}^3D_2$，原子质量和速度相同。相邻斯特恩-盖拉赫束线间距之比 $\Delta z_{\text{甲}}/\Delta z_{\text{乙}}$ 为
+\choices{$8/7$}{$7/8$}{$4/3$}{$7/6$}
+
+\end{examq}
+\item
+\begin{examq}
+某离子的基态谱项为 ${}^4F$。在顺磁共振实验中，基态共振频率为 $\nu_1 = 28.0\,\mathrm{GHz}$。同一 ${}^4F$ 多重项的一个激发态在相同磁场下共振频率为 $\nu_2 = 26.0\,\mathrm{GHz}$，则该激发态的 $J$ 值为：
+\choices{$J = 3/2$}{$J = 5/2$}{$J = 7/2$}{$J = 9/2$}
+
+\end{examq}
+\item
+\begin{examq}
+某原子基态谱项为 ${}^6S_{5/2}$，其原子有效磁矩大小（以 $\mu_B$ 为单位）最接近：
+\choices{$2.83$}{$3.87$}{$5.92$}{$6.93$}
+
+\end{examq}
+\item
+\begin{examq}
+在弱磁场中，原子从 ${}^3D_3$ 态跃迁到 ${}^3P_2$ 态。沿垂直磁场方向观测，并在探测器前加一偏振片，只允许电矢量平行于外磁场的线偏振光通过，只考虑电偶极选择定则，谱线分裂成多少条：
+\choices{$1$}{$3$}{$5$}{$7$}
+
+\end{examq}
+\item
+\begin{examq}
+两个无相互作用的同类费米子（自旋 $1/2$）被束缚在基频为 $\nu_0$ 的一维谐振子势中。若总自旋处于三重态，则体系基态的总能量为：
+\choices{$h\nu_0$}{$2h\nu_0$}{$3h\nu_0$}{$4h\nu_0$}
+
+\end{examq}
+\item
+\begin{examq}
+小拉曼光谱中，设转动常数为 $B$，则低波数侧最靠近瑞利线的斯托克斯线与高波数侧最靠近瑞利线的反斯托克斯线之间的间隔为
+\choices{$6B$}{$12B$}{$4B$}{$10B$}
+\end{examq}
+\end{enumerate}
+
+\subsection*{二、填空题（每题 3 分，共 30 分）}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item
+\begin{examq}
+对心卢瑟福散射给出的最近接近距离可作为原子核半径的\blank[2.4cm]；若入射动能增大 $4$ 倍，该上限变为原来的\blank[1.8cm]；若入射粒子电荷数加倍，该上限变为原来的\blank[1.8cm]。
+
+\end{examq}
+\item
+\begin{examq}
+$\mu^-$ 子（$m_\mu = 206.77m_e$）被 ${}^4\mathrm{He}^{2+}$ 核（$\alpha$ 粒子，取 $m_\alpha = 4u \approx 7294m_e$）俘获形成 $\mu$ 子氦离子。该体系折合质量为\blank[1.8cm]$m_e$（保留整数），基态半径与氢原子基态半径之比 $r_1/a_0 =$\nolinebreak\blank[2.0cm]（保留三位有效数字），基态电离能 $|E_1| \approx$\nolinebreak\blank[2.0cm]\nolinebreak$\mathrm{keV}$（保留三位有效数字）。
+
+\end{examq}
+\item
+\begin{examq}
+若某个世界中普朗克常量为我们世界的 $10$ 倍，而 $e, m_e, \varepsilon_0$ 等其他物理常数均相同，则从玻尔模型出发，其氢原子基态能量为我们世界的\blank[1.8cm]倍，基态轨道半径为我们世界的\blank[1.8cm]倍，基态电子速度为我们世界的\blank[1.8cm]倍。
+
+\end{examq}
+\item
+\begin{examq}
+寿命为 $\tau$ 的激发态，其自然线宽的能量标度满足 $\Delta E \sim$\nolinebreak\blank[2.0cm]，频率线宽满足 $\Delta\nu \sim$\nolinebreak\blank[2.0cm]；若寿命增大 $100$ 倍，线宽约为原来的\blank[1.8cm]倍。
+
+\end{examq}
+\item
+\begin{examq}
+只考虑精细结构和电偶极跃迁选择定则，氢原子 $n = 5 \to n = 3$ 的谱线分裂成\blank[1.8cm]条。
+
+\end{examq}
+\item
+\begin{examq}
+某个跃迁在弱磁场中发生正常 Zeeman 分裂，垂直于磁场观察可见\blank[1.8cm]条谱线，平行于磁场观察可见\blank[1.8cm]条谱线；垂直于磁场观察到的 $\pi$ 线偏振方向相对磁场为\blank[2.0cm]。
+
+\end{examq}
+\item
+\begin{examq}
+忽略超精细结构，但考虑精细结构和兰姆移位后，氢原子 $n = 2$ 能级按不同能量可分裂为\mbox{\blank[1.6cm]条}。
+
+\end{examq}
+\item
+\begin{examq}
+两个同科 $d$ 电子，在 $L\text{-}S$ 耦合下可形成的三重态谱项为\blank[2.4cm]；可形成的单重态谱项为\blank[2.4cm]；全部精细结构能级数为\blank[1.8cm]。
+
+\end{examq}
+\item
+\begin{examq}
+假想电子仍满足泡利不相容原理，但自旋为 $s = 3/2$，按壳层填充得到第二个惰性气体的原子序数为\blank[1.8cm]。
+
+\end{examq}
+\item
+\begin{examq}
+某异核双原子分子 $v = 1 \leftarrow 0$ 振转光谱中测得：$R(0) = 1502.80\,\mathrm{cm}^{-1}$，$R(1) = 1505.40\,\mathrm{cm}^{-1}$，$P(1) = 1497.00\,\mathrm{cm}^{-1}$。则下态转动常数 $B_0 =$\nolinebreak\blank[1.6cm]\nolinebreak$\mathrm{cm}^{-1}$，上态 $B_1 =$\nolinebreak\blank[1.6cm]\nolinebreak$\mathrm{cm}^{-1}$，谱带原点 $\tilde{\nu}_0 =$\nolinebreak\blank[1.8cm]\nolinebreak$\mathrm{cm}^{-1}$。
+\end{examq}
+\end{enumerate}
+
+\subsection*{三、计算题（每题 10 分，共 40 分；必须写出必要的推导或计算过程）}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item
+\begin{examq}
+氢原子巴耳末系 $H_\alpha$ 线对应 $n = 3 \to n = 2$ 的跃迁。忽略兰姆移位，但考虑精细结构。
+\begin{enumerate}[label=(\arabic*),itemsep=2pt,topsep=2pt]
+\item 判断 $H_\alpha$ 精细结构中最短波长和最长波长分别对应哪一组 $(j_u, j_l)$，并估算二者波长差 $\Delta\lambda$。
+\item 对最短波长对应的谱线，在弱磁场中垂直于磁场方向观察其 $\pi$ 偏振分量。求相邻最近的两条 $\pi$ 分量之间的能量间隔；若该间隔等于第 (1) 问所得 $H_\alpha$ 精细结构总展宽的 $1/10$，求磁场 $B$。
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+一束基态氮原子通过弱场 Stern--Gerlach 装置。原子束速度 $v = 500\,\mathrm{m/s}$，磁场区长度 $l = 6.0\,\mathrm{cm}$，出磁场后到接收屏的自由飞行距离 $L = 60\,\mathrm{cm}$，磁场梯度 $\partial B/\partial z = 18\,\mathrm{T/m}$。氮原子质量取 $14u$。求屏上可见的束线数和相邻束线间距。
+
+\end{examq}
+\item
+\begin{examq}
+两个非等效电子分别处于 $p$ 与 $d$ 轨道，采用 $L\text{-}S$ 耦合。实验测量某三重态谱项的三个精细结构能级（从低到高依次为 $E_1 < E_2 < E_3$），相邻间隔为 $E_2 - E_1 = 30\,\mathrm{cm}^{-1}$，$E_3 - E_2 = 40\,\mathrm{cm}^{-1}$。
+\begin{enumerate}[label=(\arabic*),itemsep=2pt,topsep=2pt]
+\item 推断该谱项并判断能级次序是正常还是倒转。说明理由。
+\item 该谱项向相反宇称的 ${}^3D$ 项发生电偶极跃迁。写出无磁场时允许的所有精细结构跃迁（标明 $J_u \to J_l$），共几条谱线？取其中 $J$ 最大的一条，在垂直磁场方向观察时，其 $\pi$ 偏振分量劈裂成几条？
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+一氧化碳分子的远红外纯转动吸收谱相邻谱线间隔为 $3.86\,\mathrm{cm}^{-1}$，振动基频为 $2143\,\mathrm{cm}^{-1}$。取温度 $300\,\mathrm{K}$，入射激光波数 $20000\,\mathrm{cm}^{-1}$。
+\begin{enumerate}[label=(\arabic*),itemsep=2pt,topsep=2pt]
+\item 求瑞利线两侧最近的转动拉曼线的波数位移，并计算反斯托克斯线与斯托克斯线的强度比 $I_{\mathrm{AS}}/I_{\mathrm{S}}$（忽略两条线跃迁矩阵元的差异）。
+\item 若换成 ${}^{13}\mathrm{C}^{16}\mathrm{O}$ 且键长和力常数近似不变，定性并定量说明转动间隔与振动基频怎样变化。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,254 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2018 年新生入学考试（物理）试卷}
+
+\begin{enumerate}[label=\arabic*., itemsep=12pt]
+\item
+\begin{examq}
+一装有水的桶，底部有水漏出，每秒钟漏出 $m_0$，桶沿着 $x$ 方向以加速度为 $a_0$ 做初速度为 $0$ 的匀加速直线运动。计算\score{15}
+\begin{enumerate}[label=(\arabic*)]
+\item 任意时刻 $t_0 > 0$，漏水迹线的轨迹方程。
+\item 任意时刻 $t_0 > 0$，漏水迹线中的质量线密度 $\lambda$ 随 $y$ 坐标的关系。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, thick]
+  \def\bw{0.34}
+  \def\bh{0.68}
+  % 坐标轴
+  \draw[->] (0,0) -- (3.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,-2.5) node[left] {$y$};
+  \node[left=3pt] at (-\bw,0) {$O$};
+
+  % 水桶（上部空白背景遮挡，下部深色水体）
+  \fill[white] (-\bw,0) rectangle (\bw,\bh);
+  \fill[black!78] (-\bw,0) -- (-\bw,0.40)
+    arc[start angle=180, end angle=360, x radius=\bw, y radius=0.08]
+    -- (\bw,0)
+    arc[start angle=0, end angle=-180, x radius=\bw, y radius=0.07] -- cycle;
+  \draw[line width=0.8pt] (-\bw,0) -- (-\bw,\bh);
+  \draw[line width=0.8pt] (\bw,0) -- (\bw,\bh);
+  \draw[line width=0.8pt, fill=black!10] (0,\bh) ellipse [x radius=\bw, y radius=0.09];
+  \draw[line width=0.8pt] (-\bw,0) arc[start angle=180, end angle=360, x radius=\bw, y radius=0.07];
+  \draw[line width=0.6pt, black!45] (0,0.40) ellipse [x radius=\bw, y radius=0.08];
+
+  % 桶底漏出的水滴
+  \fill[black] (0.11,-0.24) ellipse [x radius=0.055, y radius=0.11];
+
+  % 初始时刻与加速度标注
+  \node[above=3pt] at (0,\bh+0.08) {$t = 0$};
+  \draw[->] (0.72,0.45) -- (1.48,0.45) node[midway, above=2pt] {$a_0$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+两个具有不同电量的微粒以相同的速度运动，当在一段时间内整个空间加上均匀电场后，第一个微粒的速度方向偏转了 $\theta_1 = 60^\circ$，速度大小变为原来的 $1/2$，而第二个微粒的速度方向则偏转了 $\theta_2 = 90^\circ$，试问：\score{15}
+\begin{enumerate}[label=(\arabic*)]
+\item 第二个微粒的速度大小如何变化？
+\item 如果第一个微粒的荷质比为 $\gamma_1$，则第二个微粒的荷质比 $\gamma_2$ 为多大？
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+如图，斜面体 $B$ 斜面的倾角为 $\theta$，另一斜面体 $A$ 叠放在 $B$ 的斜面上，$A$ 的质量为 $m$，$B$ 的质量为 $M = 2m$，已知 $A$ 和 $B$ 之间，$B$ 与地面之间的动摩擦因数都是为 $\mu$，且动摩擦因数等于静摩擦因数。现用一个水平向左的力 $F$ 作用在 $B$ 上，求：$A$ 与 $B$ 相对静止时，$F$ 的范围，（计算结果用 $m, g, \theta$ 和 $\mu$ 这四个参数的全部或部分来表示）\score{15}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, thick]
+  \pgfmathsetmacro{\ang}{30}
+  \pgfmathsetmacro{\bx}{3.6}
+  \pgfmathsetmacro{\by}{\bx*tan(\ang)}
+  \pgfmathsetmacro{\axl}{0.85}
+  \pgfmathsetmacro{\ayl}{\axl*tan(\ang)}
+  \pgfmathsetmacro{\axr}{3.15}
+  \pgfmathsetmacro{\ayr}{\axr*tan(\ang)}
+
+  % 水平地面
+  \draw[line width=1.1pt] (-1.4,0) -- (5.8,0);
+
+  % 斜面体 B
+  \draw[line width=1.1pt] (0,0) -- (\bx,0) -- (\bx,\by) -- cycle;
+  \node at (0.95,0.23) {$\theta$};
+  \node at (2.45,0.65) {$B$};
+
+  % 斜面体 A
+  \draw[line width=1.1pt] (\axl,\ayl) -- (\axl,\ayr) -- (\axr,\ayr) -- cycle;
+  \node at (1.50,1.42) {$A$};
+
+  % 水平向左的力 F
+  \draw[->, line width=1.2pt] (5.55,1.05) -- (3.65,1.05) node[midway, above=3pt] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+质量分别为 $M = 3.6\,\mathrm{kg}$ 和 $m = 1.8\,\mathrm{kg}$ 的两物块 $A$、$B$，连接在原长 $l_0 = 0.3\,\mathrm{m}$、劲度系数 $k = 24.0\,\mathrm{N/m}$ 的弹性绳的两端，并放置在水平桌面上，如图所示。已知两物与桌面间的摩擦系数均为 $\mu = 0.3$。现将两物块拉开至相距 $l = 1.2\,\mathrm{m}$，由静止释放。试求：\score{25}
+\begin{enumerate}[label=(\arabic*)]
+\item 两物块相碰时的速度 $V_A$ 和 $V_B$；
+\item 从释放到相碰所经历的时间。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[thick]
+  % 水平桌面
+  \draw[line width=1.1pt] (-0.6,0) -- (6.8,0);
+
+  % 物块 A (质量 M)
+  \draw[line width=1.0pt] (0.30,0) rectangle (1.35,0.90);
+  \node at (0.825,0.45) {$M$};
+  \node[above=3pt] at (0.825,0.90) {$A$};
+
+  % 物块 B (质量 m)
+  \draw[line width=1.0pt] (5.10,0) rectangle (5.95,0.78);
+  \node at (5.525,0.39) {$m$};
+  \node[above=3pt] at (5.525,0.78) {$B$};
+
+  % 弹性绳
+  \draw[line width=1.0pt] (1.35,0.42) -- (5.10,0.42) node[midway, above=3pt] {$k$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+长 $l$，电阻 $R$ 的匀质细杆，其 $A$ 端约束在竖直光滑轨道上运动，$B$ 端约束在水平轨道上运动，导轨电阻可略。设空间有如图所示方向的匀强磁场，大小为 $B$。开始时细杆方位角 $\varphi = 0$，细杆从静止状态开始自由释放后，随即滑到，方位角达到 $\varphi$ 时，$A$ 端下行速度大小测得为 $v_A$。\score{30}
+\begin{enumerate}[label=(\arabic*)]
+\item 求出细杆 $A$、$B$ 端之间的电动势 $\mathcal{E}_{AB}$ 大小，并确定哪端电势高？
+\item 验证此时安培力提供的负功率大小，恰好等于细杆电阻消耗的电功率。
+\item 计算 $\varphi = 45^\circ$ 时，细杆转动角加速度 $\beta$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, thick]
+  % 竖直与水平轨道
+  \draw[line width=1.0pt] (0,0) -- (0,3.6);
+  \draw[line width=1.0pt] (0,0) -- (4.2,0);
+  \node[below left=2pt and 4pt] at (0,0) {$O$};
+
+  % 竖直轨道左侧斜线阴影
+  \foreach \y in {0.15,0.40,...,3.45} {
+    \draw[line width=0.6pt] (0,\y) -- (-0.22,\y+0.15);
+  }
+  % 水平轨道下方斜线阴影
+  \foreach \x in {0.20,0.50,...,4.00} {
+    \draw[line width=0.6pt] (\x,0) -- (\x-0.18,-0.24);
+  }
+
+  % 匀质细杆 AB
+  \coordinate (A) at (0,3.1);
+  \coordinate (B) at (2.8,0);
+  \draw[line width=2.0pt] (A) -- (B);
+  \node[above right=0pt and 4pt] at (A) {$A$};
+  \node at (2.75,-0.52) {$B$};
+  \node[above right=2pt and 4pt] at (1.4,1.55) {$l$};
+
+  % 方位角 \varphi
+  \pgfmathsetmacro{\rodang}{atan2(-3.1,2.8)}
+  \draw[line width=0.7pt] (A) ++(0,-0.68) arc[start angle=-90, end angle=\rodang, radius=0.68];
+  \node at (0.30,2.15) {$\varphi$};
+
+  % 速度矢量 v_A 与 v_B
+  \draw[->, line width=1.0pt] (-0.52,3.45) -- (-0.52,2.60);
+  \node[left=3pt] at (-0.52,2.62) {$v_A$};
+  \draw[->, line width=1.0pt] (3.12,0.28) -- (4.15,0.28) node[midway, above=2pt] {$v_B$};
+
+  % 匀强磁场方向（垂直纸面向外）
+  \draw[line width=0.9pt] (2.35,2.60) circle (0.14);
+  \fill (2.35,2.60) circle (0.04);
+  \node[right=4pt] at (2.49,2.60) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\end{document}

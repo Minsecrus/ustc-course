@@ -1,0 +1,216 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\SL}{SL}
+\newcounter{excnt}
+\renewenvironment{exercise}{
+    \par\vspace{0.9em}\noindent
+    \refstepcounter{excnt}
+    \textbf{习题 \theexcnt.}\enspace
+}{\par}
+\begin{document}
+\ExamTitle{2022 年春季学期代数几何进阶期末试卷}
+
+\begin{exercise}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+\item
+\begin{examq}
+设 $X$ 为零维 Noether 概形，证明：$X = \{x_1, \cdots, x_n\}$ 为有限集合，且其上的拓扑为离散拓扑。
+\end{examq}
+\item
+\begin{examq}
+$X$ 同上，证明：$\mathcal{O}_X(X) \simeq \bigoplus_{i=1}^n \mathcal{O}_{X, x_i}$。
+\end{examq}
+\item
+\begin{examq}
+设 $A$ 为零维 Noether 环，其素理想为 $P_1, \cdots, P_n$。证明：$A \simeq \bigoplus_{i=1}^n A_{P_i}$。
+\end{examq}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+设 $C \simeq V_+(x^2 + y^2 + z^2)$ 为 $\mathbb{P}_{\mathbb{Z}}^2$ 的闭子概形。试写出 $C$ 上的两个闭点 $x_1, x_2$，使得态射 $C \to \Spec \mathbb{Z}$ 在 $x_1$ 处光滑，在 $x_2$ 处不光滑。简要说明你的理由。
+\end{exercise}
+
+\begin{exercise}
+设 $A$ 为整环，$K$ 为其分式域，设 $x_0 \in X := \Spec A$。令 $\mathcal{F}$ 为 $X$ 上如下定义的层：
+\[
+    \mathcal{F}(U) = \begin{cases}
+        K, & \text{若}\, x_0 \in U; \\
+        0, & \text{若}\, x_0 \notin U.
+    \end{cases}
+\]
+$\mathcal{F}$ 以自然的方式看作 $\mathcal{O}_X$-模层。当 $x_0$ 满足什么条件时 $\mathcal{F}$ 为拟凝聚的 (quasi-coherent)？
+\end{exercise}
+
+\begin{exercise}
+设 $k$ 为域。本题的目标是确定 $\mathbb{A}_k^n$ 和 $\mathbb{P}_k^n$ 的仿射开子集。
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+\item
+\begin{examq}
+证明 $\mathbb{A}_k^n$ 和 $\mathbb{P}_k^n$ 的主开集（不等于 $\mathbb{P}_k^n$）均为仿射的。
+\end{examq}
+\item
+\begin{examq}
+设 $X = \bigcup_i^m D(f_i)$ 为 $\mathbb{A}_k^n$ 的有限个主开集之并。证明 $\mathcal{O}_{\mathbb{A}_k^n}(X) = k[T_1, \ldots, T_n]_f$，其中 $f = \gcd\{f_i\}_i$。进而证明 $\mathbb{A}_k^n$ 的仿射开子集均为主开集。
+\end{examq}
+\item
+\begin{examq}
+证明 $\mathbb{P}_k^n$ 的维数为 $n - 1$ 的不可约闭子集均为超曲面，即形如 $V_+(F)$，$F$ 为齐次多项式。
+\end{examq}
+\item
+\begin{examq}
+设 $X$ 为 $\mathbb{P}_k^n$ 的仿射开子集。证明 $\mathbb{P}_k^n \setminus X$ 的每个不可约分支均为 $n - 1$ 维的，进而证明 $X$ 为 $\mathbb{P}_k^n$ 的主开集。
+\end{examq}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+设 $n \ge 2$ 为正整数，$N := n^2 - 1$。令 $\mathbb{A}^N := \Spec \mathbb{Z}[x_1, \cdots, x_N]$ 为 $N$ 维仿射空间，$\SL_n := \Spec \mathbb{Z}[\{x_{i,j}\}_{1 \le i,j \le n}]/(\det(x_{i,j}) - 1)$ 为 $n$ 阶特殊线性群概形。
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+\item
+\begin{examq}
+证明存在 $\SL_n(\mathbb{F}_p) := \Mor(\Spec \mathbb{F}_p, \SL_n)$ 与 $\mathbb{F}_p$ 上 $n$ 阶特殊线性群（即 $\mathbb{F}_p$ 上行列式为 $1$ 的 $n \times n$ 方阵形成的群）之间的双射。
+\end{examq}
+\item
+\begin{examq}
+证明对几乎所有的素数 $p$，$\# \SL_n(\mathbb{F}_p) \neq \# \mathbb{A}^N(\mathbb{F}_p)$，其中 $\# S$ 代表集合 $S$ 中的元素个数。
+\end{examq}
+\item
+\begin{examq}
+证明：如果存在概形同构 $\SL_n \times_{\mathbb{Z}} \mathbb{Q} \cong \mathbb{A}^N \times_{\mathbb{Z}} \mathbb{Q}$，那么存在正整数 $M \neq 1$ 使得 $\SL_n \times_{\mathbb{Z}} \mathbb{Z}[1/M] \cong \mathbb{A}^N \times_{\mathbb{Z}} \mathbb{Z}[1/M]$。
+\end{examq}
+\item
+\begin{examq}
+证明 $\SL_n \times_{\mathbb{Z}} \mathbb{Q}$ 与 $\mathbb{A}^N \times_{\mathbb{Z}} \mathbb{Q}$ 作为概形不同构。
+\end{examq}
+\end{enumerate}
+\end{exercise}
+
+\newpage
+\begin{exercise}
+设 $k$ 为代数封闭域，$C$ 为 $k$ 上的不可约射影曲线（即 $C \to \Spec k$ 为射影 (projective) 态射，且 $C$ 为不可约的一维概形），$X$ 为分离的 (seperated) $k$-概形。设 $f : C \to X$ 为 $k$-概形态射，并且 $f$ 不是常值态射（即 $f$ 的像不是一个点）。我们的目标是证明 $f$ 为仿射态射 (affine morphism)。
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+\item
+\begin{examq}
+证明 $f$ 为闭映射。
+\end{examq}
+\item
+\begin{examq}
+证明 $f$ 的每个纤维均为有限集。
+\end{examq}
+\item
+\begin{examq}
+设 $Z$ 为 $C$ 的有限子集，证明：存在 $Z$ 在 $C$ 中的开领域 $W$，存在 $z_1, z_2 \in Z$，以及 $g \in \mathcal{O}_C(W)$，使得 $g(z_1) = 0,\ g(z_2) \neq 0$。
+
+    \medskip
+    \noindent\textbf{提示：}利用 $C \subset \mathbb{P}_k^n$。
+\end{examq}
+\item
+\begin{examq}
+设 $U$ 为 $X$ 的仿射开子集，令 $V := \Spec f_* \mathcal{O}_C(U)$。证明：$f|_{f^{-1}(U)} : f^{-1}(U) \to U$ 等于以下复合态射：
+    \[
+        f^{-1}(U) \to V \to U.
+    \]
+    将态射 $f^{-1}(U) \to V$ 记为 $g$。证明 $g$ 诱导层的同构：$\mathcal{O}_V \xrightarrow{\;\sim\;} g_* \mathcal{O}_{f^{-1}(U)}$。
+\end{examq}
+\item
+\begin{examq}
+证明 $f^{-1}(U) \to V$ 为同构，进而证明 $f$ 为仿射态射。
+\end{examq}
+\end{enumerate}
+\end{exercise}
+
+\end{document}

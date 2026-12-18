@@ -1,0 +1,438 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2026 年秋季学期光学（A）期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+已知半径为 $R$ 的光学纤维的折射率 $n$ 沿径向的分布为 $n^2 = n_0^2(1 - a^2 r^2)$，其中 $n_0$ 为中心的折射率，$a \ll 1$ 正数，如下图所示。设初始入射光线与光纤端面法线的夹角为 $\theta_0$，试求光纤轴线面内的光线（子午光线）在光纤内的传播轨迹（即 $r(z)$ 关系），并分析其光线特点、给出光纤能够稳定传输的临界入射角。（可能会用到的积分公式：$\displaystyle\int \frac{\dd x}{\sqrt{b^2 - x^2}} = \arcsin\frac{x}{b}$）\score{12}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 左侧：折射率沿径向分布曲线 n(r)
+  \draw[thick,->] (0,-1.35) -- (0,1.35) node[right] {$r$};
+  \draw[thick,->] (0,0) -- (1.85,0) node[right] {$n$};
+  \draw[thick] (0,0.82) .. controls (0.82,0.86) and (1.22,0.45) .. (1.22,0)
+               .. controls (1.22,-0.45) and (0.82,-0.86) .. (0,-0.82);
+
+  % 右侧：渐变折射率光纤圆柱体示意图
+  \begin{scope}[xshift=0.35cm]
+    \shade[top color=gray!48, middle color=gray!14, bottom color=gray!4]
+      (2.55,0.82) -- (4.75,0.82) -- (4.75,-0.82) -- (2.55,-0.82)
+      arc[start angle=-90, end angle=90, x radius=0.40, y radius=0.82] -- cycle;
+    \shade[inner color=gray!82, outer color=gray!14] (2.55,0) ellipse (0.40 and 0.82);
+    \draw[thick] (2.55,0) ellipse (0.40 and 0.82);
+    \draw[thin,gray!50] (2.55,-0.82) -- (2.55,0.82);
+    \draw[thick] (2.55,0.82) -- (4.75,0.82) -- (4.75,-0.82) -- (2.55,-0.82);
+    % 右端出射/发散锥线
+    \draw[thick] (4.75,0) -- (5.30,0.82);
+    \draw[thick] (4.75,0) -- (5.30,-0.82);
+    \draw[dashed] (4.75,-0.82) -- (5.30,-0.82);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+一折射率为 $n'$，曲率半径为 $r$ 单球面折射成像，物距为 $s$，物方折射率为 $n$，像距为 $s'$，如图所示，根据费马原理，请证明其在近轴条件下的成像公式为 $\dfrac{n'}{s'} + \dfrac{n}{s} = \dfrac{n' - n}{r}$。\score{12}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \coordinate (O) at (-2.6,0);
+  \coordinate (A) at (0.8,0);
+  \coordinate (C) at (2.8,0);
+  \coordinate (Op) at (5.4,0);
+  % 球面圆心在 C(2.8,0)，半径 R=2.0，过顶点 A(0.8,0)
+  \coordinate (M) at ($(C)+(142:2.0)$);
+  \coordinate (H) at (M |- A);
+
+  % 光轴
+  \draw[thick] (-2.9,0) -- (5.8,0);
+  % 球面弧
+  \draw[very thick] ($(C)+(130:2.0)$) arc[start angle=130, end angle=218, radius=2.0];
+
+  % 光线 O -> M -> O'
+  \draw[thick] (O) -- (M) -- (Op);
+  % 法线 C -> M 及其延长线
+  \draw[dashed,thick] (C) -- ($(C)+(142:3.1)$);
+  % 垂线 h
+  \draw[dashed,thick] (M) -- (H);
+
+  % 角度 phi
+  \draw[thick] ($(C)+(142:0.55)$) arc[start angle=142, end angle=180, radius=0.55];
+  \node at ($(C)+(162:0.78)$) {$\phi$};
+
+  % 关键点与文字标注
+  \fill (O) circle (1.5pt) node[above=3pt] {$O$};
+  \fill (M) circle (1.5pt) node[above=4pt] {$M$};
+  \fill (C) circle (1.5pt) node[above right=1pt and 2pt] {$C$};
+  \fill (Op) circle (1.5pt) node[above=3pt] {$O'$};
+  \node[above left=1pt and 2pt] at (A) {$A$};
+  \node[right=1pt] at ($(M)!0.52!(H)$) {$h$};
+  \node[above] at (-0.15,0.82) {$n$};
+  \node[above] at (2.35,0.92) {$n'$};
+
+  % 尺寸标注辅助线与双箭头（s, r, s'）
+  \draw[densely dashed] (O) -- (-2.6,-1.25);
+  \draw[densely dashed] (A) -- (0.8,-1.25);
+  \draw[densely dashed] (C) -- (2.8,-0.78);
+  \draw[densely dashed] (Op) -- (5.4,-1.25);
+
+  \draw[<->,dash dot] (0.8,-0.65) -- (2.8,-0.65) node[midway,fill=white,inner sep=1.5pt] {$r$};
+  \draw[<->,dash dot] (-2.6,-1.15) -- (0.8,-1.15) node[midway,fill=white,inner sep=1.5pt] {$s$};
+  \draw[<->,dash dot] (0.8,-1.15) -- (5.4,-1.15) node[midway,fill=white,inner sep=1.5pt] {$s'$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+如图示，为一浸没在水中的厚透镜，透镜厚度 $d$，玻璃折射率 $n$，水折射率设为 $n_w$，前后曲面半径分别为 $r_1, r_2$，求其像方焦点（平行光自左入射后的成像位置）。\score{12}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88,>=Stealth]
+  \coordinate (C1) at (1.8,0);
+  \coordinate (C2) at (-2.3,0);
+  \coordinate (O1) at (-0.7,0);
+  \coordinate (O2) at (0.7,0);
+
+  % 填充并绘制双凸厚透镜
+  % 左曲面：圆心 C1(1.8,0)，半径 2.5，交点角 133.31..226.69
+  % 右曲面：圆心 C2(-2.3,0)，半径 3.0，交点角 -37.33..37.33
+  \path[fill=gray!24,draw=black,thick]
+    ($(C1)+(133.31:2.5)$) arc[start angle=133.31, end angle=226.69, radius=2.5]
+    arc[start angle=-37.33, end angle=37.33, radius=3.0] -- cycle;
+
+  % 光轴
+  \draw[dashed,thick] (-3.1,0) -- (2.9,0);
+
+  % 曲率半径连线
+  \draw[thick] (C2) -- ($(C2)+(17:3.0)$);
+  \draw[thick] (C1) -- ($(C1)+(154:2.5)$);
+
+  % 厚度 d 标注
+  \draw[densely dashed] (O1) -- (-0.7,2.05);
+  \draw[densely dashed] (O2) -- (0.7,2.05);
+  \draw[<->,thick] (-0.7,1.88) -- (0.7,1.88) node[midway,above=1pt] {$d$};
+
+  % 关键点与标注
+  \fill (C2) circle (1.8pt) node[below=3pt] {$C_2$};
+  \fill (O1) circle (1.8pt) node[below left=2pt and 1pt] {$O_1$};
+  \fill (O2) circle (1.8pt) node[below right=2pt and -1pt] {$O_2$};
+  \fill (C1) circle (1.8pt) node[below right=2pt and -1pt] {$C_1$};
+
+  \node[above] at (-1.35,0.42) {$-r_2$};
+  \node[above] at (1.28,0.40) {$r_1$};
+  \node at (0.05,-1.05) {$n$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+如图，$Q$ 为在 $(x_0, y_0)$ 平面中心的单色点源，即为轴上物点，发射光波波长为 $\lambda$，$xy$ 为接收平面，两平面相隔距离为 $z$，$P(x, y)$ 为 $xy$ 接收面上任一点，其离轴的横向距离（即横向观察范围的限度）为 $\rho$，分析在什么条件下，物点 $Q$ 发出的球面波在接收面上可看作平面波。\score{8}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \coordinate (Q) at (0,1.75);
+  \coordinate (Or) at (4.1,-0.30);
+  \coordinate (P) at (3.25,0.52);
+
+  % 物平面 (x0, y0)
+  \draw[thick] (Q) circle (0.46);
+  \draw[thick,->] (0,1.10) -- (0,2.62) node[right=2pt] {$x_0$};
+  \draw[thick] (0.60,1.70) -- (-0.88,1.84) node[left=1pt] {$y_0$};
+  \fill (Q) circle (1.6pt);
+  \node[above right=1pt and 1pt,inner sep=1pt] at (Q) {\small $Q$};
+
+  % 球面波波前弧
+  \draw[thick] ($(Q)+(-46:0.68)$) arc[start angle=-46, end angle=-6, radius=0.68];
+  \draw[thick] ($(Q)+(-46:0.88)$) arc[start angle=-46, end angle=-6, radius=0.88];
+  \draw[thick] ($(Q)+(-46:1.08)$) arc[start angle=-46, end angle=-6, radius=1.08];
+
+  % 接收平面 xy（透视平行四边形）
+  \draw[thick]
+    ($(Or)+(-1.25,1.25)$) -- ($(Or)+(1.15,1.07)$)
+    -- ($(Or)+(1.15,-1.25)$) -- ($(Or)+(-1.25,-1.07)$) -- cycle;
+
+  % 接收面坐标轴 x, y
+  \draw[thick,->] ($(Or)+(0,-1.55)$) -- ($(Or)+(0,1.75)$) node[right=1pt] {$x$};
+  \draw[thick] ($(Or)+(1.60,-0.13)$) -- ($(Or)+(-1.82,0.14)$) node[left=1pt] {$y$};
+
+  % 光轴 z
+  \draw[thick,->] (Q) -- (Or) -- (5.75,-1.125) node[right=1pt] {$z$};
+
+  % 光线 r 与离轴距离 rho
+  \draw[thick] (Q) -- (P) node[pos=0.45,above=2pt] {$r$};
+  \draw[densely dashed,thick] (Or) -- (P) node[pos=0.52,above right=-2pt and 0pt] {$\rho$};
+  \fill (P) circle (1.6pt) node[above right=-1pt and 2pt] {$P$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+我们知道平行光经薄凸透镜折射后汇聚于焦点，如下图所示，试从波前函数变换的角度，给出傍轴条件下焦距为 $f$ 薄透镜的屏函数（透过率函数）。\score{8}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 光轴
+  \draw[thick] (-2.5,0) -- (3.4,0);
+
+  % 薄凸透镜前、后参考平面
+  \draw[thick] (-0.36,-1.40) -- (-0.36,1.40);
+  \draw[thick] (0.36,-1.40) -- (0.36,1.40);
+
+  % 薄凸透镜示意阴影区
+  \path[fill=gray!20, draw=gray!60, thin]
+    (0,1.02) .. controls (0.34,0.60) and (0.34,-0.60) .. (0,-1.02)
+             .. controls (-0.34,-0.60) and (-0.34,0.60) .. (0,1.02) -- cycle;
+  \path[pattern=dots, pattern color=black!65]
+    (0,1.02) .. controls (0.34,0.60) and (0.34,-0.60) .. (0,-1.02)
+             .. controls (-0.34,-0.60) and (-0.34,0.60) .. (0,1.02) -- cycle;
+
+  % 平行入射光、透镜内虚线过渡、折射汇聚光线
+  \draw[thick,->] (-2.25,0.78) -- (-0.40,0.78);
+  \draw[dashed,thick] (-0.36,0.78) -- (0.36,0.78);
+  \draw[thick,->] (0.36,0.78) -- (2.85,0);
+
+  % 波前函数标注
+  \node at (-1.45,1.25) {$\tilde{U}_1(x,y)$};
+  \node at (1.50,1.25) {$\tilde{U}_2(x,y)$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+如图所示，一个顶角 $\alpha$ 很小的三棱镜折射率为 $n$，可以使平面波发生折射，计算给出方向偏转角是多少？并给出在三棱镜右侧距离入射波前 $\Sigma_0$ 为 $s$ 处平面 $\Sigma$（即 $(xy)$ 面）上的波前函数。\score{8}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 入射波前平面 Sigma_0 与观察平面 Sigma
+  \draw[thick] (0,-1.25) -- (0,1.20) node[above=2pt] {$\Sigma_0$};
+  \draw[thick] (2.60,-1.25) -- (2.60,1.20) node[above=2pt] {$\Sigma$};
+
+  % 间距 s
+  \draw[<->,thick] (0,1.02) -- (2.60,1.02) node[midway,fill=white,inner sep=1.5pt] {$s$};
+
+  % 薄三棱镜（左面紧贴 Sigma_0）
+  \draw[thick,fill=gray!14] (0,0.90) -- (0,-0.92) -- (0.36,-0.92) -- cycle;
+
+  % 两束平行入射光与折射偏转光
+  \draw[thick,->] (-2.15,0.22) -- (-0.03,0.22);
+  \draw[thick,->] (-2.15,-0.22) -- (-0.03,-0.22);
+  \draw[thick,->] (0,0.22) -- (2.57,-0.46);
+  \draw[thick,->] (0,-0.22) -- (2.57,-0.90);
+
+  % 右手坐标系 (x, y, z)
+  \begin{scope}[shift={(3.85,-0.15)}]
+    \draw[thick,->] (0,0) -- (0,1.15) node[above=1pt] {$x$};
+    \draw[thick,->] (0,0) -- (1.25,0) node[right=1pt] {$z$};
+    \draw[thick,->] (0,0) -- (-0.72,-0.75) node[below right=-1pt and 1pt] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+平面光波入射到两种折射率不同（$n_1, n_2$）的透明、各向同性、绝缘介质的界面，界面处的反射、折射电磁特性可由菲涅耳公式描述：
+\begin{align*}
+r_s &= \frac{n_1 \cos i_1 - n_2 \cos i_2}{n_1 \cos i_1 + n_2 \cos i_2}, &
+t_s &= \frac{2n_1 \cos i_1}{n_1 \cos i_1 + n_2 \cos i_2}, \\[4pt]
+r_p &= \frac{n_2 \cos i_1 - n_1 \cos i_2}{n_2 \cos i_1 + n_1 \cos i_2}, &
+t_p &= \frac{2n_1 \cos i_1}{n_2 \cos i_1 + n_1 \cos i_2}.
+\end{align*}
+分析说明，在外反射和小于临界角的内反射时，界面处光偏振态的变化：\score{10}
+\begin{enumerate}[label=\alph*)]
+  \item 自然光入射，则反射光和折射光偏振状态？
+  \item 当反射光线与折射光线的夹角为 $90^\circ$ 时，反射光的偏振状态？请从菲涅耳公式说明为什么？
+  \item 圆偏振光入射，则反射光和折射光偏振状态？
+  \item 线偏振光入射，则反射光和折射光偏振状态？
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+稳定干涉的相干条件？此时，两相干光场的干涉强度表示式？反衬度的定义？分析要获得最大反衬度，对两相干光场有什么要求？\score{8}
+
+\end{examq}
+\item
+\begin{examq}
+如图所示的两相干平面光场，请分别给出该两光场的波前函数（即 $(xy)$ 平面上的光场），以及其交叠区域干涉强度表示式、条纹的特点和干涉条纹间距；若该两相干光束波长为 $600\,\mathrm{nm}$，对称于记录介质界面法线斜入射到记录介质面 $(xy)$ 上，当两束光之夹角为 $60^\circ$ 时，求干涉条纹间距 $\Delta x$ 及相应的空间频率。\score{10}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 坐标轴 x, z
+  \draw[thick,->] (0,-1.55) -- (0,1.65) node[right=2pt] {$x$};
+  \draw[thick,->] (-1.65,0) -- (1.85,0) node[right=2pt] {$z$};
+
+  % 波矢 k_2（与 +z 轴成 theta_2 角）与 k_1（与 +z 轴成 -theta_1 角）
+  \draw[thick,->] (-153:1.55) -- (27:1.70);
+  \draw[thick,->] (134:1.55) -- (-46:1.65);
+
+  \node[above] at (32:1.45) {$\vec{k}_2$};
+  \node[right=2pt] at (-46:1.55) {$\vec{k}_1$};
+
+  % 角度弧与标注
+  \draw[thick] (0:0.78) arc[start angle=0, end angle=27, radius=0.78];
+  \node at (13.5:1.10) {$\theta_2$};
+  \draw[thick] (0:0.55) arc[start angle=0, end angle=-46, radius=0.55];
+  \node at (-23:0.84) {$\theta_1$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+图示为杨氏干涉装置，以单色（$\lambda$）普通面光源 $\sigma$ 照明中心狭缝 $S$，$S_1, S_2$ 为双缝（出射光强度相等，均为 $I_0$，缝沿 $y$ 方向取向），间距为 $d$，$\Sigma$ 为观察屏，$S$、$\Sigma$ 距双缝的距离分别为 $R, D$。$d^2 \ll R^2$，$d^2 \ll D^2$，横向观测范围（$P$）满足傍轴条件，观察屏距双缝满足远场条件。\score{12}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \coordinate (S) at (0,0);
+  \coordinate (S1) at (2.0,0.58);
+  \coordinate (S2) at (2.0,-0.58);
+  \coordinate (P) at (6.5,0.95);
+
+  % 面光源 sigma
+  \fill (-0.72,0) circle (0.18);
+  \node[above left=0pt and 1pt] at (-0.82,0.12) {$\sigma$};
+
+  % 单缝屏 S
+  \draw[thick] (0,0.08) -- (0,0.88);
+  \draw[thick] (0,-0.08) -- (0,-0.88);
+  \node[left=3pt] at (S) {$S$};
+
+  % 双缝屏 S_1, S_2
+  \draw[thick] (2.0,0.65) -- (2.0,1.18);
+  \draw[thick] (2.0,0.51) -- (2.0,-0.51);
+  \draw[thick] (2.0,-0.65) -- (2.0,-1.18);
+  \fill (S1) circle (1.6pt);
+  \fill (S2) circle (1.6pt);
+  \node[above right=1pt and 2pt] at (S1) {$S_1$};
+  \node[below right=1pt and 2pt] at (S2) {$S_2$};
+  \node[right=2pt] at (2.0,0.16) {$d$};
+
+  % 观察屏 Sigma 与 x 轴
+  \draw[thick,->] (6.5,-1.28) -- (6.5,1.60) node[above=1pt] {$x$};
+  \node[below left=0pt and 2pt] at (6.5,-1.18) {$\Sigma$};
+  \fill (P) circle (1.6pt) node[right=2pt] {$P$};
+
+  % 中心虚线光轴与光路
+  \draw[densely dotted,thick] (S) -- (6.5,0);
+  \draw[thick] (S) -- (S1) -- (P);
+  \draw[thick] (S) -- (S2) -- (P);
+
+  % 底部距离标注 R, D
+  \draw[densely dashed] (0,-0.88) -- (0,-1.28);
+  \draw[densely dashed] (2.0,-1.18) -- (2.0,-1.28);
+  \draw[<->,thick] (0,-1.22) -- (2.0,-1.22) node[midway,fill=white,inner sep=2pt] {$R$};
+  \draw[<->,thick] (2.0,-1.22) -- (6.5,-1.22) node[midway,fill=white,inner sep=2pt] {$D$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 求出交叠区域强度分布的表示式，干涉条纹的形状、间距。
+  \item 试就以下情况分析说明 $\Sigma$ 上干涉场的变化：$\sigma$ 沿 $y$ 方向扩展，干涉场有什么变化？$S$ 沿平行于 $S_1, S_2$ 连线方向做微小移动，干涉场有什么变化？$S_1, S_2$ 彼此移近，有什么变化？若在双缝 $S_1, S_2$ 后放一偏振片，条纹将如何变化？
+  \item 若在 $S_1$ 前插入厚度 $h$ 的云母片，此时第 $0$ 级亮纹的中心位置与双缝的中垂线距离为 $x$，问云母片的折射率是多少？
+  \item 若去掉中心狭缝 $S$，干涉场有何变化？此时 $S_1, S_2$ 间距固定为 $d$，为了在观察屏 $\Sigma$ 上获得可见的干涉条纹，对面光源 $\sigma$（$x$ 方向）有何限制？
+\end{enumerate}
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -4,16 +4,21 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [微分方程 2（现代偏微分方程）](/math/modern-pde/) | 4 | 2020–2024 |
-| [常微分方程与偏微分方程](/math/ode-and-pde/) | 2 | 2012–2019 |
-| [实分析（含 H）](/math/real-analysis/) | 2 | 2015–2024 |
+| [高等实分析](/math/advanced-real-analysis/) | 4 | 2018–2025 |
+| [泛函分析（含 H）](/math/functional-analysis/) | 11 | 2018–2025 |
+| [调和分析](/math/harmonic-analysis/) | 1 | 2021–2021 |
+| [二阶线性椭圆方程](/math/linear-elliptic-pde/) | 3 | 2021–2023 |
+| [微分方程 2（现代偏微分方程）](/math/modern-pde/) | 9 | 2014–2025 |
+| [非线性椭圆方程](/math/nonlinear-elliptic-pde/) | 1 | 2020–2020 |
+| [常微分方程与偏微分方程](/math/ode-and-pde/) | 10 | 2012–2024 |
+| [实分析（含 H）](/math/real-analysis/) | 11 | 2015–2026 |
 
 ## 几何与拓扑
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
 | [代数拓扑](/math/algebraic-topology/) | 4 | 2020–2023 |
-| [复分析（含 H）](/math/complex-analysis/) | 2 | 2011–2019 |
+| [复分析（含 H）](/math/complex-analysis/) | 20 | 2011–2026 |
 | [复几何](/math/complex-geometry/) | 1 | 2020–2020 |
 | [微分流形](/math/differentiable-manifolds/) | 10 | 2018–2025 |
 | [微分几何](/math/differential-geometry/) | 18 | 2017–2025 |
@@ -28,17 +33,34 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [概率论（数院）](/math/probability-sms/) | 3 | 2015–2021 |
-| [时间序列分析](/math/time-series-analysis/) | 1 | 2017–2017 |
+| [高等概率论](/math/advanced-probability/) | 1 | 2015–2015 |
+| [应用随机过程（数院）](/math/applied-stochastic-processes-sms/) | 1 | 2016–2016 |
+| [实用随机过程（管院统计系）](/math/applied-stochastic-processes-stat/) | 4 | 2019–2026 |
+| [贝叶斯统计](/math/bayesian-statistics/) | 1 | 2025–2025 |
+| [概率极限理论](/math/limit-theory-of-probability/) | 2 | 2023–2025 |
+| [数理统计（数院）](/math/mathematical-statistics-sms/) | 1 | 2018–2018 |
+| [数理统计（管院统计系）](/math/mathematical-statistics-stat/) | 1 | 2024–2024 |
+| [多元统计分析](/math/multivariate-statistical-analysis/) | 1 | — |
+| [非参数统计](/math/nonparametric-statistics/) | 1 | 2023–2023 |
+| [概率论（数院）](/math/probability-sms/) | 15 | 2013–2026 |
+| [回归分析（数院）](/math/regression-analysis-sms/) | 2 | 2016–2022 |
+| [回归分析（管院统计系）](/math/regression-analysis-stat/) | 1 | 2021–2021 |
+| [其它概率统计课程](/math/statistics-misc/) | 2 | 2023–2024 |
+| [随机过程（本研贯通，数院）](/math/stochastic-processes-sms/) | 4 | 2021–2025 |
+| [时间序列分析](/math/time-series-analysis/) | 2 | 2017–2021 |
 
 ## 代数与数论
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [近世代数（含 H）](/math/abstract-algebra/) | 2 | 2019–2020 |
+| [近世代数（含 H）](/math/abstract-algebra/) | 14 | 2017–2026 |
 | [代数学](/math/algebra/) | 1 | 2023–2023 |
-| [代数几何](/math/algebraic-geometry/) | 3 | 2017–2025 |
+| [代数几何](/math/algebraic-geometry/) | 9 | 2017–2025 |
+| [代数数论](/math/algebraic-number-theory/) | 3 | 2019–2022 |
 | [代数学基础](/math/basic-algebra/) | 5 | 2021–2025 |
+| [交换代数](/math/commutative-algebra/) | 3 | 2020–2023 |
+| [同调代数](/math/homological-algebra/) | 2 | 2019–2020 |
+| [李代数](/math/lie-algebras/) | 1 | 2020–2020 |
 
 ## 应数、计算与图论组合
 
@@ -59,6 +81,10 @@
 | :--- | :---: | :---: |
 | [复变函数（A/B）](/math/complex-functions/) | 4 | 2018–2022 |
 | [数学物理方程（A/B）](/math/equations-of-mathematical-physics/) | 10 | 2014–2021 |
+| [线性代数 A1](/math/linear-algebra-a1/) | 2 | 2014–2023 |
+| [线性代数 A2](/math/linear-algebra-a2/) | 4 | 2014–2024 |
+| [线性代数 B1](/math/linear-algebra-b1/) | 6 | 2022–2026 |
+| [线性代数 B2](/math/linear-algebra-b2/) | 1 | 2020–2020 |
 | [数学分析 A1](/math/mathematical-analysis-a1/) | 17 | 2015–2026 |
 | [数学分析 A2](/math/mathematical-analysis-a2/) | 23 | 2016–2026 |
 | [数学分析 A3](/math/mathematical-analysis-a3/) | 13 | 2016–2026 |

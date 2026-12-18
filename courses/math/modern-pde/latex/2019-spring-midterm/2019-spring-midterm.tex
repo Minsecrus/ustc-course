@@ -1,0 +1,298 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+\newcommand{\hwnote}[1]{{\color{blue!70!black}\small 【#1】}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期微分方程 II 期中试卷}
+
+\textbf{始终设 $U \subset \mathbb{R}^n\ (n \ge 2)$ 为有界连通开集，其边界 $\partial U$ 光滑。总分 120，满分 100。}
+
+\section*{一、判断题（$4 \times 15$ 分）}
+\begin{enumerate}[label=\arabic*), leftmargin=2.2em, itemsep=0.38em]
+\item
+\begin{examq}
+H\"older 空间 $C^{1,\alpha}(\overline{U}),\ 0 < \alpha \le 1$，为 Banach 空间。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+Sobolev 空间 $W^{1,p}(U),\ 1 \le p \le \infty$，为 Banach 空间。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+几乎处处可微的函数必然有 1 阶弱导数。
+\end{examq}
+\begin{examans}
+原卷手写：$\times$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in W^{1,p}(U),\ 1 \le p < \infty$，则存在 $u_m \in C^{\infty}(\overline{U})$ 使得 $u_m \to u\ \text{in } W^{1,p}(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in W^{1,p}(U),\ 1 \le p < \infty$，则存在 $u_m \in C_0^{\infty}(U)$ 使得 $u_m \to u\ \text{in } W^{1,p}(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\times$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in W^{1,p}(\mathbb{R}^n),\ 1 \le p < \infty$，则存在 $u_m \in C_0^{\infty}(\mathbb{R}^n)$ 使得 $u_m \to u\ \text{in } W^{1,p}(\mathbb{R}^n)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in H^1(U),\ n \ge 3$，则 $u \in L^{\frac{2n}{n-2}}(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$（原卷右侧手写：$W^{1,2}(U)$）
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in H^1(U),\ n = 2$，则 $u \in L^{\infty}(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\times$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in W^{1,n+1}(U)$，则存在 $U$ 上的连续函数 $u^*$ 使得 $u^* = u,\ \text{a.e.}$
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+设 $\{u_k\}_{k=1}^{\infty}$ 满足 $u_k \in H^1(U)$ 并且无子列在 $L^2(U)$ 中收敛，则 $\{\|u_k\|_{H^1(U)}\}$ 无界。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+设 $u \in W^{1,p}(U),\ 1 \le p < \infty$，则 $u$ 的迹为零当且仅当 $u \in W_0^{1,p}(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+对任意 $U$ 和 $f \in H^{-1}(U)$，必存在唯一的 $u \in H_0^1(U)$ 为 $\Delta u - 3u = f$ 对应的齐次 Dirichlet 边值问题的弱解。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+对任意 $U$ 和 $f \in H^{-1}(U)$，必存在唯一的 $u \in H_0^1(U)$ 为 $\Delta u = f$ 对应的齐次 Dirichlet 边值问题的弱解。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+
+\item
+\begin{examq}
+对任意 $U$ 和 $f \in H^{-1}(U)$，必存在唯一的 $u \in H_0^1(U)$ 为 $\Delta u + 2u = f$ 对应的齐次 Dirichlet 边值问题的弱解。
+\end{examq}
+\begin{examans}
+原卷手写：$\times$
+\end{examans}
+
+\item
+\begin{examq}
+对任意 $U$，$-\Delta u + \sum_{i=1}^{n} x^i u_i + \frac{n}{2} u = 0$ 对应的齐次 Dirichlet 边值问题存在弱解 $u \in H_0^1(U)$ 当且仅当 $-\Delta v - \sum_{i=1}^{n} x^i v_i - \frac{n}{2} v = 0$ 对应的齐次 Dirichlet 边值问题存在弱解 $v \in H_0^1(U)$。
+\end{examq}
+\begin{examans}
+原卷手写：$\checkmark$
+\end{examans}
+\end{enumerate}
+
+\begin{examq}
+\section*{二（$6+6$ 分）}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.5em]
+  \item 设 $u \in L_{\mathrm{loc}}^1(U)$，给出其弱导数 $D^{\alpha}u,\ \alpha = (\alpha_1, \cdots, \alpha_n)$ 的定义，并证明 $D^{\alpha}u$ 若存在则必唯一。
+
+  \hwnote{原卷手写评分标注：“的定义”上方注 $3$，“并证明”上方注 $3$}
+
+  \item 令 $B_1 := \{x \in \mathbb{R}^n,\ |x| < 1\},\ n \ge 3$，求证 $B_1$ 上定义的函数 $u(x) = |x|^{2-n},\ (x \in B_1,\ x \ne 0)$ 的一阶弱导数 $D_i u$。
+
+  \hwnote{原卷手写评分标注：“求”上方注 $3$，“证”下方划线并注 $3$}
+\end{enumerate}
+\end{examq}
+
+\begin{examq}
+\section*{三（8 分）}
+设 $u \in H_0^1(U),\ v \in H^1(U)$。\underline{利用逼近方法}证明 $\displaystyle\int_U u D_i v\,dx = -\int_U D_i u v\,dx$。
+
+\hwnote{原卷在“利用逼近方法”下方有手写下划线}
+\end{examq}
+
+\begin{examq}
+\section*{四（$6+10$ 分）}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.5em]
+  \item 设 $u \in H^1(U)$ 满足 $Du = 0\,(\text{a.e.})$，证明 $u$ 为常值函数 $(\text{a.e.})$。
+
+  \item 证明存在与 $u$ 无关的常数 $\beta > 0$ 使得
+  \[
+    \int_U |Du|^2\,dx + \int_{\partial U} (Tu)^2 \ge \beta \|u\|_{H^1(U)}^2, \quad \forall u \in H^1(U),
+  \]
+  其中 $Tu$ 为 $u$ 的迹。
+\end{enumerate}
+\end{examq}
+
+\begin{examq}
+\section*{五（$6+6$ 分）\footnote{原卷题号印刷为“四”，手写划去并更正为“五”。}}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.5em]
+  \item 设 $f \in L^2(U)$。对于 $u \in H^1(U)$，合理定义如下边值问题的弱解，并论证弱解的存在性和唯一性（其中 $\nu$ 为单位外法向）
+  \[
+    \begin{cases}
+      -\Delta u = f & \text{in } U, \\
+      u + 3\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U.
+    \end{cases}
+  \]
+
+  \item 设 $f \in L^2(U)$。对于 $u \in H_0^2(U)$，合理定义如下边值问题的弱解，并论证弱解的存在性和唯一性
+  \[
+    \begin{cases}
+      \Delta^2 u - 3\Delta u + 5u = f & \text{in } U, \\
+      u = \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{examq}
+
+\begin{examq}
+\section*{六（12 分）\footnote{原卷题号印刷为“五”，手写划去并更正为“六”。}}
+考虑边值问题
+\[
+  \begin{cases}
+    Lu = -\Delta u + b^i(x) u_i + c(x) u = f & \text{in } U, \\
+    \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U,
+  \end{cases}
+\]
+其中 $b^i, c \in C^1(\overline{U}),\ f \in L^2(U)$。如果 $u \in H^1(U)$ 使得
+\[
+  B[u, v] = \int_U \left(u_i v_i + b^i u_i v + c u v\right)dx = \int_U f v\,dx, \quad \forall v \in H^1(U),
+\]
+则称 $u$ 为该边值问题的弱解。请论证
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em]
+  \item 何时对任意 $f \in L^2(U)$ 弱解存在唯一？
+  \item 什么情况下弱解不存在？
+\end{enumerate}
+\end{examq}
+
+\end{document}

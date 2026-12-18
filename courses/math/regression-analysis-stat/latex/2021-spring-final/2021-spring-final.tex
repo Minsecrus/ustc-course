@@ -1,0 +1,337 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\usepackage{tcolorbox}
+\newcommand{\cirnum}[1]{
+  \tikz[baseline=(char.base)]{
+    \node[shape=circle,draw,line width=0.55pt,inner sep=0.7pt,font=\scriptsize\sffamily] (char) {#1};
+  }
+}
+\newcommand{\ucirc}[1]{\underline{\makebox[1.1cm]{\cirnum{#1}}}}
+
+\begin{document}
+\ExamTitle{2021 年春季学期回归分析期末试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=0.55em, topsep=0.15em]
+\item
+\begin{examq}
+（20分）为了研究汽车汽油销售量与汽油税率的关系，一项研究对 2001 年美国 51 个州或地区的数据集 \texttt{fuel2001} 进行了回归分析。该数据的变量包括 \texttt{Fuel}（人均汽油销售量，单位：加仑）、\texttt{Tax}（汽油税率，单位：美分/加仑）、\texttt{Drivers}（1000 人中持驾照的平均人数）、\texttt{Income}（人均收入，单位 1000 美元）、\texttt{Miles}（国有公路长度，单位英里）。下面是 R 软件的部分输出结果汇总（含截距项，但下述结果中没有列出）：
+
+  \begin{center}
+    \vspace{-0.3em}
+    \begin{tcolorbox}[
+      colback=white,
+      colframe=black,
+      boxrule=0.7pt,
+      arc=0pt,
+      left=8pt, right=8pt, top=5pt, bottom=5pt,
+      width=0.90\textwidth
+    ]
+      \small
+      \noindent\textbf{Call:}\ \texttt{lm(formula = Fuel \textasciitilde{} Tax + Drivers + Income + Miles, data = fuel2001)}\\[0.25em]
+      \textbf{Coefficients:}\\[0.15em]
+      \begin{tabular}{@{}lcccc@{}}
+        & \textbf{Estimate} & \textbf{Std.\ Error} & \textbf{t value} & \textbf{Pr($>|t|$)} \\[0.15em]
+        (Intercept) & - & - & - & - \\[0.2em]
+        Tax     & $-4.200$      & $2.100$       & \ucirc{1} & $0.0460$ \\[0.22em]
+        Drivers & $0.535$       & \ucirc{2}     & $3.898$   & $0.0003$ \\[0.22em]
+        Income  & \ucirc{3}     & $2.205$       & $-3.236$  & $0.0020$ \\[0.22em]
+        Miles   & $0.402$       & $0.187$       & \ucirc{4} & \ucirc{5}
+      \end{tabular}\\[0.4em]
+      Residual standard error: $67.17$\\[0.15em]
+      Multiple R-Squared: $0.476$\\[0.2em]
+      F-statistic:\ \underline{\makebox[1.0cm]{\cirnum{6}}}\ on\ \underline{\makebox[0.9cm]{\cirnum{7}}}\ and\ \underline{\makebox[0.9cm]{\cirnum{8}}}\ degrees of freedom
+    \end{tcolorbox}
+    \vspace{-0.3em}
+  \end{center}
+
+  \noindent (a) 请填写 \cirnum{1}--\cirnum{8} 处的数字（其中 \cirnum{5} 处填写大于还是小于 $0.05$，\cirnum{6} 为 $F$ 检验的值，\cirnum{7} 和 \cirnum{8} 处为 $F$ 检验的两个自由度）。(b) 试解释 \texttt{Tax} 的回归系数估计值 $-4.2$ 的含义。
+
+\end{examq}
+\item
+\begin{examq}
+（15分）上题的部分回归诊断图如下。左图中标出了残差绝对值最大的 3 个异常点：WY (Wyoming, 怀俄明)、AK (Alaska, 阿拉斯加) 和 HI (Hawaii, 夏威夷)；右图标出了 Cook 距离最大的三个州或地区：AK、DC (Washington DC, 华盛顿特区) 和 WY。
+
+  \begin{center}
+    \vspace{-0.2em}
+    \fbox{%
+      \begin{tikzpicture}
+        % ---- Left subplot: Residuals vs Fitted ----
+        \begin{axis}[
+          name=leftplot,
+          width=6.6cm,
+          height=5.25cm,
+          xmin=398, xmax=746,
+          ymin=-225, ymax=225,
+          xtick={400,450,500,550,600,650,700},
+          ytick={-200,-100,0,100,200},
+          tick align=outside,
+          tick pos=left,
+          tick label style={font=\scriptsize\sffamily},
+          label style={font=\footnotesize\sffamily},
+          title style={font=\footnotesize\sffamily, yshift=-2pt},
+          xlabel={Fitted values},
+          ylabel={Residuals},
+          title={Residuals vs Fitted},
+          axis line style={line width=0.6pt},
+          clip=true
+        ]
+          % 51 scatter observations extracted from scan
+          \addplot[only marks, mark=o, mark size=1.45pt, line width=0.55pt, black] coordinates {
+            (411.1,-93.0) (484.3,0.8) (491.9,-115.5) (513.0,93.2) (535.0,9.9)
+            (536.5,17.5) (548.1,129.2) (561.4,40.6) (564.2,-133.9) (566.1,64.5)
+            (570.3,-49.6) (572.2,-40.3) (577.0,42.7) (589.8,-3.9) (590.8,47.9)
+            (596.7,87.2) (596.9,-16.5) (600.0,95.4) (601.8,-23.6) (610.7,-34.4)
+            (617.5,-59.6) (620.9,-32.8) (622.9,28.6) (624.5,-55.6) (624.5,-3.4)
+            (624.5,8.4) (629.7,31.9) (630.6,7.3) (632.1,-36.3) (634.8,14.3)
+            (636.9,-10.4) (640.0,-19.3) (640.4,30.3) (641.3,-36.2) (643.7,20.4)
+            (648.0,53.7) (650.2,35.2) (651.6,39.6) (651.9,44.6) (655.3,-13.9)
+            (656.2,-4.6) (662.6,7.5) (662.9,53.3) (665.3,181.4) (672.2,13.1)
+            (683.1,-23.6) (692.0,3.4) (694.0,-174.7) (701.1,53.9) (709.7,-118.9)
+            (732.7,-38.2)
+          };
+          % LOWESS smooth curve
+          \addplot[smooth, line width=0.65pt, black] coordinates {
+            (411.1,-70.0) (450.0,-43.0) (485.0,-18.5) (515.0,6.8) (540.0,17.0)
+            (562.0,24.5) (585.0,13.8) (608.0,3.5) (625.0,2.0) (645.0,11.0)
+            (665.0,11.5) (685.0,-0.5) (710.0,-12.0) (732.7,-26.0)
+          };
+          % Point labels
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt] at (axis cs:665.3,181.4) {WY};
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt, yshift=-1pt] at (axis cs:564.2,-133.9) {HI};
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt, yshift=-1pt] at (axis cs:694.0,-174.7) {AK};
+        \end{axis}
+
+        % ---- Right subplot: Residuals vs Leverage ----
+        \begin{axis}[
+          name=rightplot,
+          at={(leftplot.south east)},
+          anchor=south west,
+          xshift=1.55cm,
+          width=6.6cm,
+          height=5.25cm,
+          xmin=-0.014, xmax=0.395,
+          ymin=-3.72, ymax=3.56,
+          xtick={0.0,0.1,0.2,0.3},
+          xticklabels={0.0,0.1,0.2,0.3},
+          ytick={-3,-2,-1,0,1,2,3},
+          tick align=outside,
+          tick pos=left,
+          tick label style={font=\scriptsize\sffamily},
+          label style={font=\footnotesize\sffamily},
+          title style={font=\footnotesize\sffamily, yshift=-2pt},
+          xlabel={Leverage},
+          ylabel={Standardized residuals},
+          title={Residuals vs Leverage},
+          axis line style={line width=0.6pt},
+          clip=true
+        ]
+          % 51 scatter observations extracted from scan
+          \addplot[only marks, mark=o, mark size=1.45pt, line width=0.55pt, black] coordinates {
+            (0.0309,-0.22) (0.0343,0.41) (0.0354,0.79) (0.0362,1.33) (0.0366,-0.55)
+            (0.0403,-0.20) (0.0415,0.20) (0.0448,-0.92) (0.0452,0.62) (0.0476,-0.58)
+            (0.0476,-0.27) (0.0498,0.22) (0.0530,0.14) (0.0538,0.46) (0.0556,0.65)
+            (0.0563,-0.52) (0.0592,0.81) (0.0618,-0.28) (0.0635,0.30) (0.0667,-0.40)
+            (0.0686,0.99) (0.0707,0.10) (0.0709,-0.58) (0.0734,-0.11) (0.0754,-0.76)
+            (0.0808,-0.65) (0.0814,1.45) (0.0821,-0.07) (0.0883,2.82) (0.0893,1.47)
+            (0.0954,-0.06) (0.0955,2.02) (0.0994,0.47) (0.1036,-0.63) (0.1047,0.60)
+            (0.1086,-0.38) (0.1100,-0.90) (0.1110,-1.91) (0.1152,0.12) (0.1182,0.76)
+            (0.1247,0.19) (0.1269,-2.13) (0.1411,-1.83) (0.1415,0.04) (0.1774,0.01)
+            (0.1832,0.88) (0.1960,0.69) (0.2365,-3.00) (0.2703,0.31) (0.2932,-1.59)
+            (0.3790,0.27)
+          };
+          % LOWESS smooth curve
+          \addplot[smooth, line width=0.65pt, black] coordinates {
+            (0.031,0.17) (0.050,0.13) (0.070,0.12) (0.090,0.02) (0.105,-0.09)
+            (0.123,-0.26) (0.145,-0.01) (0.180,0.02) (0.235,-0.21) (0.270,-0.17)
+            (0.300,-0.15) (0.340,-0.16) (0.379,-0.18)
+          };
+          % Cook's distance contours (p = 5): r = +/- sqrt(D * 5 * (1 - h) / h)
+          \addplot[dashed, dash pattern=on 2pt off 2pt, line width=0.6pt, domain=0.16:0.395, samples=60]
+            {sqrt(0.5 * 5 * (1 - x) / x)};
+          \addplot[dashed, dash pattern=on 2pt off 2pt, line width=0.6pt, domain=0.16:0.395, samples=60]
+            {-sqrt(0.5 * 5 * (1 - x) / x)};
+          \addplot[dashed, dash pattern=on 2pt off 2pt, line width=0.6pt, domain=0.25:0.395, samples=50]
+            {sqrt(1.0 * 5 * (1 - x) / x)};
+          \addplot[dashed, dash pattern=on 2pt off 2pt, line width=0.6pt, domain=0.25:0.395, samples=50]
+            {-sqrt(1.0 * 5 * (1 - x) / x)};
+          % Point labels
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt] at (axis cs:0.0883,2.82) {WY};
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt, yshift=-1pt] at (axis cs:0.2932,-1.59) {DC};
+          \node[font=\tiny\sffamily, anchor=west, xshift=1.5pt, yshift=-1pt] at (axis cs:0.2365,-3.00) {AK};
+          % Cook's distance legend inside bottom-left
+          \draw[dashed, dash pattern=on 2pt off 2pt, line width=0.6pt]
+            (axis cs:0.002,-3.35) -- (axis cs:0.040,-3.35);
+          \node[font=\tiny\sffamily, anchor=west] at (axis cs:0.043,-3.35) {Cook's distance};
+          % Coordinates on right axis border for outer Cook's labels
+          \coordinate (c05top) at (axis cs:0.395,1.957);
+          \coordinate (c10top) at (axis cs:0.395,2.767);
+          \coordinate (c05bot) at (axis cs:0.395,-1.957);
+          \coordinate (c10bot) at (axis cs:0.395,-2.767);
+        \end{axis}
+        % Outer right-margin contour labels (0.5 and 1)
+        \node[font=\tiny\sffamily, anchor=west, xshift=1pt] at (c05top) {0.5};
+        \node[font=\tiny\sffamily, anchor=west, xshift=1pt] at (c10top) {1};
+        \node[font=\tiny\sffamily, anchor=west, xshift=1pt] at (c05bot) {0.5};
+        \node[font=\tiny\sffamily, anchor=west, xshift=1pt] at (c10bot) {1};
+      \end{tikzpicture}%
+    }
+    \vspace{-0.3em}
+  \end{center}
+
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.22em, topsep=0.2em]
+    \item 从残差图（左图）来看，线性模型的高斯-马尔可夫 (Gauss-Markov) 假设是否满足？如果你认为满足，说明理由；如果不满足，你拟采取什么措施？
+    \item 左图表明 HI 和 AK 的人均汽油销售量偏低，右图表明 AK 是高影响点，而 HI 不是，为什么？
+    \item 根据右图所标的 DC 的位置，说明 DC 的自变量和响应变量各有什么特点，在左图中它大概在哪个位置（边缘还是中间、上方还是下方）？
+  \end{enumerate}
+
+  \newpage
+
+\end{examq}
+\item
+\begin{examq}
+（20分）假设独立样本 $(x_i, y_i) \in \mathbb{R}^2,\; i = 1, \dots, n$ 满足下述模型
+  \[
+    y = f(x) + \epsilon, \quad \epsilon \sim (0, \sigma^2), \quad
+    f(x) = \begin{cases}
+      a, & \text{若 } x \le t \\
+      a + b(x - t), & \text{若 } x > t
+    \end{cases},
+  \]
+  假设 $t$ 已知，且 $x_1 \le \dots \le x_m \le t < x_{m+1} \le \dots \le x_n$。
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.35em, topsep=0.35em]
+    \item 基于 $t$ 之后的数据 $(x_i, y_i),\; i = m+1, \dots, n$，求出 $b$ 的 LS 估计 $\tilde{b}$ 及其方差。
+    \item 写出所有数据 $(x_i, y_i),\; i = 1, \dots, n$ 满足的矩阵-向量形式的线性模型 $\mathbf{y} = X \boldsymbol{\beta} + \boldsymbol{\epsilon}$，特别地，写出设计阵 $X$ 的具体形式。
+    \item 基于上述模型，求解 $b$ 的 LS 估计 $\hat{b}$ 及其方差，简单解释为什么它们与 $t$ 之前的数据有关。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（20分）假设数据 $(\mathbf{x}_1, y_1), \dots, (\mathbf{x}_n, y_n)$ 满足如下线性回归模型
+  \[
+    y_i = \mathbf{x}_i^\top \boldsymbol{\beta} + \epsilon_i, \qquad \epsilon_i,\; i = 1, \dots, n \;\text{iid}\; \sim (0, \sigma^2),
+  \]
+  其中 $\mathbf{x}_i$ 为 $p \times 1$ 自变量，其第一个元素为 $1$. 设 $\hat{\boldsymbol{\beta}}$ 为 $\boldsymbol{\beta}$ 的最小二乘估计。
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.35em, topsep=0.35em]
+    \item 假设对某个 $1 \le i \le n$，$\mathbf{x}_i = \bar{\mathbf{x}}$，其中 $\bar{\mathbf{x}} = \sum_{j=1}^{n} \mathbf{x}_j / n$ 为自变量的样本平均值。证明拟合值 $\hat{y}_i = \bar{y}$。
+    \item 假设 $\mathbf{x}_i$ 作为设计阵 $X$ 的行向量共出现了 $m$ 次（$m \ge 1$），假设 $X_{(-i)}^\top X_{(-i)}$ 可逆，其中 $X_{(-i)}$ 是删除 $X$ 第 $i$ 行后的矩阵，则杠杆值 $h_{ii} < 1/m$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（25分）假设模型
+  \[
+    \mathbf{y}_{n \times 1} = X_{n \times p} \boldsymbol{\beta}_{p \times 1} + \boldsymbol{\epsilon}_{n \times 1}
+    = \sum_{j=1}^{p} \mathbf{x}_j \beta_j + \boldsymbol{\epsilon}, \qquad \boldsymbol{\epsilon} \sim (\mathbf{0}, \sigma^2 I_n),
+  \]
+  其中 $\boldsymbol{\beta} = (\beta_1, \dots, \beta_p)^\top$ 为回归系数，设计阵 $X = (\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_p)$ 满足条件 $X^\top X = I_p$。
+  \begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=0.35em, topsep=0.35em]
+    \item 基于数据 $\mathbf{y}$ 和 $X$，求 $\beta_j$ 的最小二乘估计 $\hat{\beta}_j$ 及其方差。
+    \item 对任一下标集合 $A \subseteq \Omega = \{1, 2, \dots, p\}$，定义
+    \[
+      \tilde{\mathbf{y}}^{(A)} = \begin{cases}
+        \sum_{j \in A} \mathbf{x}_j \hat{\beta}_j, & \text{若 } A \neq \varnothing\ (\text{空集}) \\
+        \mathbf{0}, & \text{若 } A = \varnothing
+      \end{cases}.
+    \]
+    其均方误差定义为 $m(A) = E \|\tilde{\mathbf{y}}^{(A)} - X \boldsymbol{\beta}\|^2$。证明：$m(A) = |A| \sigma^2 + \sum_{j \notin A} \beta_j^2$，其中 $|A|$ 为集合 $A$ 中元素的个数。
+    \item 证明如果 $\|\boldsymbol{\beta}\|^2 \le \sigma^2$，则对任何 $A \subseteq \Omega$ 有 $m(\varnothing) \le m(A) \le m(\Omega)$。
+    \item 令 $\hat{m}(A) = (2|A| - p)\hat{\sigma}^2 + \sum_{j \notin A} \hat{\beta}_j^2$，其中 $\hat{\sigma}^2 = \mathbf{y}^\top (I_n - X X^\top)\mathbf{y} / (n - p)$，证明 $\hat{m}(A)$ 是 $m(A)$ 的无偏估计。
+    \item 最优子集 $A_{\mathrm{opt}}$ 是 $\Omega$ 所有 $2^p$ 个子集中使得 $\hat{m}(A)$ 达到最小的子集。试设计一种算法，只需搜索至多 $p+1$ 个子集即可求出最优子集 $A_{\mathrm{opt}}$。
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,153 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2021 年春季学期实分析期中试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=0.9em]
+\item
+\begin{examq}
+(10分) 设 $\{f_n\}$ 是 $L^1([0,1])$ 中的一列非负函数，满足 $\int_0^1 f_n(t)\,\mathrm{d}t = 1$ 和 $\int_{1/n}^1 f_n(t)\,\mathrm{d}t \le 1/n$，对全部的 $n \ge 1$。若 $g(x) = \sup_n f_n(x)$，证明 $g \notin L^1([0,1])$。（注意：$g$ 的定义中不是 $\limsup$。）
+
+\end{examq}
+\item
+\begin{examq}
+(15分) 计算以下 Lebesgue 积分的极限并解释计算的步骤：
+  \[
+    \lim_{k \to \infty} \int_0^k x^n \left(1 - \frac{x}{k}\right)^k \mathrm{d}x, \quad n \in \mathbb{N}.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+(20分) 设 $f : [0,1] \to \mathbb{R}$ 是连续的且满足
+  \[
+    \min_{x \in [0,1]} f(x) = 0.
+  \]
+  假设对任意的 $0 \le a < b \le 1$ 我们有
+  \[
+    \int_a^b \bigl(f(x) - \min_{y \in [a,b]} f(y)\bigr)\,\mathrm{d}x \le \frac{1}{2}(b - a).
+  \]
+  证明：对任意的 $\lambda \ge 0$，
+  \[
+    |\{x : f(x) > \lambda + 1\}| \le \frac{1}{2}|\{x : f(x) > \lambda\}|.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+(15分) 令 $m(E) < \infty$，$\{f_n\}$ 是 $E$ 上的可测函数列，$f$ 是 $E$ 上的可测函数。证明：$f_n$ 在 $E$ 上依测度收敛于 $f$ 当且仅当 $f_n$ 的任意子序列 $f_{n_k}$ 都可以从中再找到一个子序列 $f_{n_{k_i}}$ 在 $E$ 中几乎处处收敛于 $f$。
+
+  \newpage
+
+\end{examq}
+\item
+\begin{examq}
+（10分）在 $[0,1] \times [0,2]$ 中构造一个不可测集合 $E$ 使得 $1 \le m_*(E) \le 2$。（提示：对 $\chi_E$ 用 Fubini 定理。）
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $f : \mathbb{R}^d \to \mathbb{R}$ 是一个非负可积函数，$g : \mathbb{R} \to \mathbb{R}$ 是非负严格单调函数。能否证明 $g \circ f$ 是可积函数？请详细解释原因。
+
+\end{examq}
+\item
+\begin{examq}
+（20分）设 $\omega_d$ 为 $\mathbb{R}^d$ 中单位球 $B = \{(x_1, x_2, \cdots, x_d) : x_1^2 + x_2^2 + \cdots + x_d^2 < 1\}$ 的体积，则 $0 < \omega_d < 2^d$ 且 $m(\partial B) = 0$。
+  \begin{enumerate}[label=(\alph*)., leftmargin=2.2em, itemsep=0.5em, topsep=0.4em]
+    \item 证明单位球 $B$ 可以写成无交并 $B = E \cup \left\{\bigcup_{j=1}^{\infty} Q_j\right\}$。其中 $E$ 是零测集，$\{Q_j\}$ 是互不相交的开方体。
+    \item 证明单位方体 $Q = \{(x_1, x_2, \cdots, x_d) : 0 \le x_j \le 1,\ 1 \le j \le d\}$ 可以写成无交并 ${Q = F \cup \left\{\bigcup_{j=1}^{\infty} B_j\right\}}$。其中 $F$ 是零测集，$\{B_j\}$ 是互不相交的开球。
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

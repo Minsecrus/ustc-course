@@ -1,0 +1,327 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2022 年春季学期回归分析期中试卷（A 卷）}
+
+\subsection*{一、简答题（共 30 分）}
+
+\begin{enumerate}[label=\Roman*.]
+\item
+\begin{examq}
+（5 分）考虑简单线性回归模型 $Y = \beta_0 + \beta_1 X + e$，$\mathbf{e} \sim \mathrm{N}(\mu, \sigma^2 \mathbf{I})$，OLS 估计 $\hat{\beta}_0$ 是否是 $\beta_0$ 的最佳线性无偏估计？说明理由。
+
+\end{examq}
+\item
+\begin{examq}
+（5 分）考虑简单线性回归模型 $Y = \beta_0 + \beta_1 X + e$，随机误差项 $\mathbf{e}$ 服从正态分布，$\mathbb{E}\mathbf{e} = \mathbf{0}$，$\mathrm{Cov}(\mathbf{e}) = \sigma^2 \mathbf{I}$。观察下图，请问模型中哪个假设最有可能不成立？
+
+  \begin{center}
+    \vspace{-4pt}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.4cm,
+        height=5.4cm,
+        title={Normal Q-Q},
+        title style={font=\small\bfseries, yshift=-2pt},
+        xlabel={Theoretical Quantiles},
+        ylabel={Standardized residuals},
+        label style={font=\footnotesize},
+        tick label style={font=\footnotesize},
+        xmin=-2.15, xmax=2.15,
+        ymin=-2.95, ymax=2.65,
+        xtick={-2,-1,0,1,2},
+        ytick={-2,-1,0,1,2},
+        tick align=outside,
+        tick pos=left,
+        axis line style={semithick},
+      ]
+        \addplot[
+          only marks,
+          mark=o,
+          mark size=1.7pt,
+          draw=black,
+          semithick,
+        ] coordinates {
+          (-1.93, -2.71)
+          (-1.68, -0.90)
+          (-1.44, -0.94)
+          (-1.09, -0.78)
+          (-0.72, -0.72)
+          (-0.56, -0.75)
+          (-0.53, -0.18)
+          (-0.28, -0.39)
+          (-0.15, -0.36)
+          (-0.02,  0.01)
+          ( 0.11,  0.06)
+          ( 0.17,  0.56)
+          ( 0.38,  0.49)
+          ( 0.52,  0.69)
+          ( 0.67,  0.82)
+          ( 0.75,  1.42)
+          ( 1.07,  1.67)
+          ( 1.22,  2.31)
+          ( 1.69,  2.37)
+        };
+      \end{axis}
+    \end{tikzpicture}
+    \vspace{-4pt}
+  \end{center}
+
+\end{examq}
+\item
+\begin{examq}
+（5 分）观察如下由响应变量 $Y$ 和预测变量 $X$ 的观测值经 Box-Cox 变换后其 $\log$ 似然关于参数 $\lambda$ 的函数图，请对 $Y$ 给出合适的 Box-Cox 变换，进而给出变换后的线性回归模型（包括模型假设）。
+
+  \begin{center}
+    \vspace{-4pt}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.6cm,
+        height=5.2cm,
+        xlabel={$\lambda$},
+        ylabel={log-Likelihood},
+        label style={font=\footnotesize},
+        tick label style={font=\footnotesize},
+        xmin=-3.25, xmax=3.25,
+        ymin=-17.8, ymax=-5.2,
+        xtick={-3,-2,-1,0,1,2,3},
+        ytick={-16,-14,-12,-10,-8,-6},
+        tick align=outside,
+        tick pos=left,
+        axis line style={semithick},
+      ]
+        % Box-Cox log-likelihood curve
+        \addplot[
+          domain=-3:3,
+          samples=120,
+          thick,
+          black,
+        ] {0.011805*x^3 - 0.841246*x^2 - 1.224264*x - 6.169224};
+
+        % 95% confidence horizontal reference line
+        \draw[black!75, thin] (axis cs:-3.25,-7.65) -- (axis cs:3.25,-7.65);
+        \node[anchor=south west, font=\scriptsize] at (axis cs:-3.18,-7.65) {$95\%$};
+
+        % Vertical dashed lines at lower 95% bound, MLE, upper 95% bound
+        \draw[dashed, black!70, thin] (axis cs:-2.19,-17.8) -- (axis cs:-2.19,-7.65);
+        \draw[dashed, black!70, thin] (axis cs:-0.72,-17.8) -- (axis cs:-0.72,-5.73);
+        \draw[dashed, black!70, thin] (axis cs: 0.79,-17.8) -- (axis cs: 0.79,-7.65);
+      \end{axis}
+    \end{tikzpicture}
+    \vspace{-4pt}
+  \end{center}
+
+\end{examq}
+\item
+\begin{examq}
+（5 分）考虑无截距简单线性回归模型 $Y = \beta X + e$，$e_1, \cdots, e_n$ 独立且 $\mathbb{E}e_i = 0$，$\mathrm{Var}(e_i) = c\sigma_i^2$，$i = 1, \cdots, n$。其中 $\sigma_i^2$ 已知，$c > 0$ 未知。请给出 $\beta$ 的唯一最小方差无偏估计。
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）考虑线性回归模型 $\bm{y} = \bm{X}\bm{\beta} + \bm{e}$，$\mathbf{e} \sim \mathrm{N}(\mu, \sigma^2 \mathbf{I}_n)$。记 $h_{ii}, \hat{e}_i$ 分别为第 $i$ 个案例的位势和 OLS 拟合后第 $i$ 个案例的残差，$\hat{\sigma}_{(i)}^2$ 是剔除第 $i$ 个案例后，剩余 $n - 1$ 个案例 OLS 拟合得到的残差均方。证明：
+  \[
+    r_i^* = \frac{\hat{e}_i}{\hat{\sigma}_{(i)}\sqrt{1 - h_{ii}}} \sim t_{n-p-1}.
+  \]
+  提示：记 $\bm{x}_i^T$ 为 $\bm{X}$ 的第 $i$ 行，$\widehat{\bm{\beta}}$ 和 $\widehat{\bm{\beta}}_{(i)}$ 分别为用 $n$ 个案例和剔除第 $i$ 个案例后剩余 $n - 1$ 个案例拟合得到的 $\bm{\beta}_{p\times 1}$ 的 OLS 估计，满足 $\widehat{\bm{\beta}} - \widehat{\bm{\beta}}_{(i)} = \frac{\hat{e}_i}{1 - h_{ii}}(\bm{X}^T \bm{X})^{-1}\bm{x}_i$。
+\end{examq}
+\end{enumerate}
+
+\subsection*{二、计算题（共 70 分，写出必要的公式和计算过程）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+研究某种材料单位体积的质量指标 $Y$ 与成分含量 $X$ 之间的关系，现考虑如下线性回归模型，
+  \[
+    Y = \beta_0 + \beta_1 X + e, \quad \mathbf{e} \sim \mathrm{N}(0, \sigma^2 \mathbf{I}_n).
+  \]
+  已知样本容量 $n = 25$，$\mathrm{SXX} = 150$，$\mathrm{SXY} = 450$，样本均值 $\bar{x} = 3$，$\bar{y} = 8$，利用 OLS 法拟合得到残差平方和 $\mathrm{RSS} = 147.2$。
+  \begin{enumerate}[label=(\alph*)]
+    \item （10 分）求 $(\beta_0, \beta_1)$ 的 OLS 估计 $(\hat{\beta}_0, \hat{\beta}_1)$。
+    \item （10 分）请检验 $H_0\colon \beta_0 = 1$，检验水平 $\alpha = 0.10$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）考虑某种材料单位体积的质量指标 $Y$ 与成分含量 $X$ 之间的关系，已知样本容量 $n = 50$，$\mathrm{SXX} = 50$，$\mathrm{SXY} = -30$，$\mathrm{SYY} = 100$，样本均值 $\bar{x} = 3$，$\bar{y} = 2$。现利用 OLS 法拟合如下线性回归模型
+  \[
+    Y = \beta_0 + \beta_1 X + e.
+  \]
+  \begin{enumerate}[label=(\alph*)]
+    \item 请给出测定系数 $R^2$；
+    \item 假设 $\beta_0 = 0$，请给出此时模型的 OLS 拟合回归方程并给出合适的测定系数 $R^2$。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）考虑某种材料单位体积的质量指标 $Y$ 与成分含量 $X$ 之间的关系，已知样本容量 $n = 20$，$\mathrm{SXX} = 80$，样本均值 $\bar{x} = 2$。现利用 OLS 法拟合得到如下线性拟合回归方程
+  \[
+    \widehat{Y} = 10 - 2X.
+  \]
+  已知残差均方 $\hat{\sigma}^2 = 9$，第 3 个案例数据 $x_3 = 6$，$y_3 = 10$，请检验第 3 个案例是否是强影响案例？检验水平 $\alpha = 0.10$。
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）调查一个家庭每年的生活支出（$Y$）关于本地人口密度（$X_1$），人口总数（$X_2$）以及人均收入（$X_3$）的线性回归关系：$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 X_3 + e$。现有一组样本，利用 R 语言中 \texttt{anova()} 函数对数据进行方差分析得到下表：
+
+  \begin{center}
+    \vspace{-6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{|l|c|c|c|>{\centering\arraybackslash}p{1.2cm}|}
+      \hline
+      来源 & 自由度（d.f.） & 平方和（SS） & 均方（MS） & $F$ \\
+      \hline
+      关于 $X_1$ 的回归 & $1$ & $3060$ & $\delta_3$ & \\
+      \hline
+      经 $X_1$ 调整后关于 $X_2$ 的回归 & $1$ & $300$ & $\delta_4$ & \\
+      \hline
+      经 $X_1, X_2$ 调整后关于 $X_3$ 的回归 & $1$ & $\delta_1$ & $\delta_5$ & \\
+      \hline
+      残差 & $\delta_2$ & $2400$ & $\delta_6$ & \\
+      \hline
+      总的 & $19$ & $6080$ & & \\
+      \hline
+    \end{tabular}
+    \vspace{-6pt}
+  \end{center}
+
+  部分数据被遮挡。请对如下两个模型比较问题进行 $F$ 检验，并分别回答应选择哪一个模型进行拟合。检验水平 $\alpha = 0.10$。
+  \begin{enumerate}[label=(\alph*)]
+    \item $\begin{aligned}[t]
+      \text{模型 1：} & Y = \beta_0 + e \\
+      \text{模型 2：} & Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + e
+    \end{aligned}$
+    \item $\begin{aligned}[t]
+      \text{模型 3：} & Y = \beta_0 + \beta_2 X_2 + \beta_3 X_3 + e \\
+      \text{模型 4：} & Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 X_3 + e
+    \end{aligned}$
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）一公司为了研究产品的营销策略，对产品的销售情况进行了调查。设 $Y$ 表示某市该产品的人均购买量，$X_1$ 表示人均收入，$X_2$ 表示人口密度，共 $n = 25$ 个城市。预测变量的样本均值和校正叉积和如下：
+  \[
+    m_1 = 9, \quad m_2 = 8, \quad SX_1X_1 = 100, \quad SX_1X_2 = 50, \quad SX_2X_2 = 100.
+  \]
+  OLS 拟合回归方程
+  \[
+    \widehat{Y} = 13 + X_1 - 2X_2
+  \]
+  残差平方和 $\mathrm{RSS} = 660$。现利用上述回归方程对第 26 个城市的人均购买量 $y_{21}$ 进行预测，已知 $x_{26,1} = 11$，$x_{26,2} = 6$。假设这 26 个城市样本的随机误差项 $\vec{e} \sim \mathrm{N}_{26}(\vec{0}, \sigma^2 I_{26})$，求这第 26 个城市的人均购买量置信度为 $0.9$ 的预测置信区间。
+
+\end{examq}
+\item
+\begin{examq}
+（10 分）调查一个家庭每年的生活支出（$Y$）关于本地人口密度（$X_1$），人口总数（$X_2$）以及人均收入（$X_3$）的线性回归关系，共 $n = 22$ 个样本，预测变量和响应变量样本均值
+  \[
+    m_1 = 8, \quad m_2 = 3, \quad m_3 = 2, \quad \bar{y} = 220
+  \]
+  $X_1, X_2, X_3$ 的校正叉积矩阵及其逆矩阵
+  \[
+    X_c^T X_c = \begin{bmatrix} 2140 & 77 & 354 \\ 77 & 25 & 17 \\ 354 & 17 & 112 \end{bmatrix}, \quad
+    (X_c^T X_c)^{-1} = 10^{-3} \times \begin{bmatrix} 1 & -1 & -3 \\ -1 & 46 & -4 \\ -3 & -4 & 19 \end{bmatrix}
+  \]
+  模型 $Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 X_3 + e$ 的 OLS 拟合回归方程为
+  \[
+    \widehat{Y} = 170 + X_1 + 2X_2 + X_3
+  \]
+  残差均方 $\hat{\sigma}^2 = 4$。假设模型随机误差项 $\vec{e} \sim \mathrm{N}_n(\vec{0}, \sigma^2 I_n)$，请检验 $H_0\colon \beta_1 = \beta_2 = \beta_3$，检验水平 $\alpha = 0.10$。
+\end{examq}
+\end{enumerate}
+
+\end{document}

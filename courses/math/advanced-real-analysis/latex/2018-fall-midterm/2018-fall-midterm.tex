@@ -1,0 +1,251 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newenvironment{prob}[2]{
+  \par\addvspace{6pt}\noindent\textbf{Problem #1 (#2).}\quad\itshape
+}{
+  \par\addvspace{2pt}
+}
+\setlist[enumerate,1]{label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate,2]{label=\textup{(\alph*)}, leftmargin=1.8em, itemsep=1pt, topsep=1pt, parsep=0pt}
+
+\begin{document}
+\ExamTitle{2018 年秋季学期高等实分析期中试卷}
+
+\hspace*{1.5em}\textbf{Write your answers by order in the independent answer sheet, which you have to hand back together with this exam sheet in the end. For any questions, you need to state the reason rigorously, except with particular indication.}
+
+\vspace{4pt}
+
+\noindent\hspace*{1.5em}``i.e.'' means ``id est'' or ``in another word/that is''. ``\textit{s.t.}'' means ``such that''. ``\textit{a.e.}'' means almost everywhere. By ``$A \lesssim B$'', we mean $A \le C\,B$, for some $C$, which we do not care in the context. All functions are complex-valued, measurable, and are finite, a.e.\ in a measure space, except with particular indication. $\|\cdot\|_p := (\int_\Omega |\cdot|^p d\mu)^{1/p}$ denotes the standard scale in $L^p$ ($p \ne 0$) space, on a measurable subset $\Omega$ of $\mathbb{R}^n$. $f_j \xrightarrow{L^p} f$ means the strong convergence. For any nonzero exponent $p$, the exponent $p'$ always denote the conjugate exponent, such that $1/p + 1/p' = 1$.
+
+\vspace{6pt}
+\begin{center}
+  \textsc{Problems}
+\end{center}
+\vspace{-2pt}
+
+\begin{prob}{1}{10'}
+  \begin{enumerate}
+\item
+\begin{examq}
+Let $\Omega$ be a set, $\mathcal{A} \subset \mathcal{P}(\Omega)$ be a subalgebra, and $\Sigma = \sigma(\mathcal{A})$, the smallest sigma-algebra, generated by $\mathcal{A}$. If $\mu$ is a $\mathcal{A}$--strong sigma-finite measure, and $\nu$ is another measure s.t.\ $\nu(A) = \mu(A)$, $\forall A \in \mathcal{A}$, then prove that $\mu = \nu$.
+\end{examq}
+\item
+\begin{examq}
+State the definition of product measure and prove the \textbf{Fubini theorem}.
+\end{examq}
+\item
+\begin{examq}
+Is it necessary for the measures to be sigma-finite in \textup{(1)} and \textup{(2)}?
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{2}{12'}
+  \begin{enumerate}
+\item
+\begin{examq}
+Let $f_j \to f$, a.e.\ (pointwise a.e.\ convergent). If there exists a strong convergent dominating sequence $F_j$, s.t.\ $|f_j| \le F_j \xrightarrow{L^1} F \in L^1$, then prove that, $f, f_j \in L^1$, and
+    \[
+      \int f = \lim_j \int f_j.
+    \]
+\end{examq}
+\item
+\begin{examq}
+Is there any uniform bounded, integrable, pointwise a.e.\ convergent sequence, i.e.\ $f_j \to f$, a.e., with $\sup_j \|f_j\|_1 + \sup_{j,x} |f_j| < \infty$, which
+    \begin{enumerate}
+      \item however does NOT satisfy the interchangement of integral and limit?
+      \item satisfies the interchangement of integral and limit, but has NO dominating sequence?
+      \item has a dominating sequence, but has NO (nonnegative, integrable) dominating function?
+    \end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{3}{14'}
+  \begin{enumerate}
+\item
+\begin{examq}
+Let $J : \mathbb{C} \to \mathbb{R}$, continuous, convex, and $J(0) = 0$. Prove that, for any small $\epsilon > 0$, there exists two nonnegative, continuous functions $\phi_\epsilon$ and $\psi_\epsilon$, s.t., for any $a, b \in \mathbb{C}$,
+    \[
+      |J(a+b) - J(a)| \le \epsilon \phi_\epsilon(a) + \psi_\epsilon(b).
+    \]
+\end{examq}
+\item
+\begin{examq}
+Let $f_j \to f$, a.e.. If $J(cf) \in L^1$ for any $c \in \mathbb{R}$, and there exists some $k \in \mathbb{N}$, $k \ge 2$, s.t., $\sup_j \|[J(k\,\cdot) - kJ(\cdot)] \circ (f_j - f)\|_1 < \infty$, then prove that
+    \[
+      \int |J(f_j) - J(f) - J(f_j - f)| \to 0.
+    \]
+\end{examq}
+\item
+\begin{examq}
+Can we eliminate the uniform assumption in \textup{(2)}, or weaken it to $\sup_j \|J(f_j - f)\|_1 < \infty$?
+\end{examq}
+\item
+\begin{examq}
+Let $\{f_j\} \subset L^p$, $p \in (0, \infty)$, $f_j \to f$, a.e., and $\{\|f_j\|_p\}$ converges, then does this imply $f_j \xrightarrow{L^p} f$?
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{4}{18'}
+  \begin{enumerate}
+\item
+\begin{examq}
+    \begin{enumerate}
+      \item State the definition of convergence by measure, denoted by $f_j \xrightarrow{\mu} f$, and (pointwise) almost uniform convergence, denoted by $f_j \rightrightarrows_{\mathrm{alm}} f$.
+      \item Prove the \textbf{Egorov theorem}. Is there any sequence, s.t.\ $f_j \to f$, a.e., and $f_j \xrightarrow{\mu} f$, but $f_j$ is not almost uniformly convergent?
+      \item Prove the \textbf{Riesz subsequence lemma} (i.e., if $f_j \xrightarrow{\mu} f$, then there exists a subsequence, still denoted by $\{f_j\}$, s.t., $f_j \to f$, a.e.). Is there any sequence, $f_j \xrightarrow{\mu} f$, but $f_j$ is not pointwise convergent at any point?
+    \end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+Let $1 < p < \infty$. Prove that, if $f_j \rightharpoonup f$ (\textbf{weak convergent in $L^p$}), and $\|f_j\|_p \to \|f\|_p$, then $f_j \xrightarrow{L^p} f$. Is there any weak convergent sequence, which
+    \begin{enumerate}
+      \item is NOT strong convergent, and also is NOT pointwise convergent at any point?
+      \item is NOT strong convergent, but is pointwise a.e.\ convergent, and $\lim_j \|f_j\|_p$ exists?
+    \end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{5}{12'}
+  Let $p \in (0, 1)$. Is $L^p$ a normed linear space? Is it a complete linear space? Is there any \textbf{logarithmic convexity} for the scale $\|\cdot\|_p$?
+\end{prob}
+
+\begin{prob}{6}{12'}
+  \begin{enumerate}
+\item
+\begin{examq}
+For $1 \le p \le 2$, prove that
+    \[
+      \|f+g\|_p^{p'} + \|f-g\|_p^{p'} \le 2\bigl(\|f\|_p^p + \|g\|_p^p\bigr)^{p'/p}.
+    \]
+    Using Hanner inequality directly, you might only get partial points.
+\end{examq}
+\item
+\begin{examq}
+A normed linear space $(X, \|\cdot\|)$ is called \textbf{uniformly convex} if
+    \[
+      \delta(\epsilon) := \inf\bigl\{1 - \|(x+y)/2\| : \|x\| = \|y\| = 1,\, \|x-y\| = \epsilon\bigr\} > 0.
+    \]
+    Furthermore, it is called $p$--order uniformly convex, if $\delta(\epsilon) \gtrsim \epsilon^p$.
+
+    Prove that $L^p$ ($1 < p < \infty$) is $(\max\{p, p'\})$--order uniformly convex, using the inequality above.
+\end{examq}
+\item
+\begin{examq}
+Show that, for some $p$ at least, $L^p$ is not $(2-\epsilon)$--order uniformly convex, for any small $\epsilon > 0$.
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{7}{12'}
+  \begin{enumerate}
+\item
+\begin{examq}
+State the \textbf{projection theorem} on a closed convex subset in $L^p$ for any $p \in (1, \infty)$ (without proof). Is the projection unique?
+\end{examq}
+\item
+\begin{examq}
+Using the projection theorem to prove the \textbf{Ascoli theorem} in real $L^p$: for any closed convex proper subset $K \subsetneq L^p$, and any $f \notin K$, there is a (real) bounded linear functional $L \in (L^p)^*$, strictly separating $f$ and $K$, i.e., there exists a constant $\alpha \in \mathbb{R}$, s.t., $L(f) > \alpha > L(g)$, $\forall g \in K$.
+\end{examq}
+\end{enumerate}
+\end{prob}
+
+\begin{prob}{8}{10'}
+  Let $p \in [1, \infty)$. State and prove the theorem of identity approximation of $L^p$ functions by smooth functions with compact support, using convolution (i.e., $\overline{C_c^\infty} = L^p$).
+\end{prob}
+
+\end{document}

@@ -1,0 +1,157 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2021 年秋季学期代数几何期末试卷}
+
+\hspace*{1.5em}Time: 14:30--16:30. Good luck!
+
+\vspace{0.6em}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=8pt]
+\item
+\begin{examq}
+\noindent\textbf{Problem 1}
+
+\vspace{0.2em}
+\noindent Let $X$ be a projective nonsingular variety over $k$. For any $n > 0$ we define the $n$th plurigenus of $X$ to be $P_n = \dim_k \Gamma(X, \omega_X^{\otimes n})$. And for any $q, 0 \le q \le \dim X$ we define the Hodge numbers $h^{q,0} = \dim_k \Gamma(X, \Omega_{X/k}^q)$, where $\Omega_{X/k}^q = \Lambda^q \Omega_{X/k}$ is the sheaf of regular $q$-forms on $X$. Show that $P_n$ and $h^{q,0}$ are birational invariants of $X$, i.e., if $X$ and $X'$ are birationally equivalent nonsingular projective varieties, then $P_n(X) = P_n(X')$ and $h^{q,0}(X) = h^{q,0}(X')$.
+
+\vspace{0.85em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{Problem 2}
+
+\vspace{0.2em}
+\noindent Let $X = \mathbb{P}_k^n$. Show that $H^q(X, \Omega_X^p) = 0$ for $p \neq q$ and $H^q(X, \Omega_X^p) = k$ for $p = q,\, 0 \le p, q \le n$.
+
+\vspace{0.85em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{Problem 3}
+
+\vspace{0.2em}
+\noindent Let $f : X \to Y$ be a morphism of ringed spaces, let $\mathcal{F}$ be an $\mathcal{O}_X$-module, and let $\mathcal{E}$ be a locally free $\mathcal{O}_Y$-module of finite rank. Prove the projection formula:
+\[
+    R^i f_*(\mathcal{F} \otimes f^* \mathcal{E}) \cong R^i f_*(\mathcal{F}) \otimes \mathcal{E}.
+\]
+
+\vspace{0.85em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{Problem 4}
+
+\vspace{0.2em}
+\noindent Let $f : X \to Y$ be a proper, flat morphism of varieties over $k$. Suppose for some point $y \in Y$ that the fiber $X_y$ is smooth over $k(y)$. Then show that there is an open neighbourhood $U$ of $y$ in $Y$ such that $f : f^{-1}(U) \to U$ is smooth.
+
+\vspace{0.85em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{Problem 5}
+
+\vspace{0.2em}
+\noindent Let $X$ be a normal, projective variety over an algebraically closed field $k$. Let $|D|$ be a linear system (of effective Cartier divisors) without base points, and assume that $|D|$ is not composite with a pencil, which means that if $f : X \to \mathbb{P}_k^n$ is the morphism determined by $|D|$, then $\dim f(X) \ge 2$. Then show that every divisor in $|D|$ is connected.
+
+\vspace{0.85em}
+\end{examq}
+\item
+\begin{examq}
+\noindent\textbf{Problem 6}
+
+\vspace{0.2em}
+\noindent Let $\{X_t\}$ be a family of hypersurfaces of the same degree in $\mathbb{P}_k^n$. Show that for each $i$, the function $h^i(X_t, \mathcal{O}_{X_t})$ is a constant function of $t$.
+\end{examq}
+\end{enumerate}
+
+\end{document}

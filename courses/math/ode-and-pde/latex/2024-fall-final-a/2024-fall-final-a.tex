@@ -1,0 +1,185 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\ulinefill}[2][4.5cm]{\underline{\makebox[#1][c]{#2}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期微分方程引论期末试卷（A 卷）}
+
+\textbf{一、(10分)}求$u(x,y)$：
+\[
+\begin{cases}
+  u_{xx}-4u_{xy}+4u_{yy}=0,\quad (x,y)\in\mathbb{R}^2, \\[3pt]
+  u|_{y=0}=x,\quad u_y|_{y=0}=2x.
+\end{cases}
+\]
+
+\textbf{二、(15分)}设区域$D\subset\mathbb{R}^n\ (n\geqslant 2)$有界，证明：波动方程的初边值问题
+\[
+\begin{cases}
+  u_{tt}-c^2\Delta u=0, & x\in D,\ t>0, \\[4pt]
+  u|_{t=0}=\varphi(x),\ u_t|_{t=0}=\psi(x), & x\in\overline{D}, \\[4pt]
+  \dfrac{\partial u}{\partial\nu}+\sigma(x)\dfrac{\partial u}{\partial t}=g(x,t), & x\in\partial D,\ t\geqslant 0
+\end{cases}
+\]
+至多有一个经典解，其中$\sigma(x)$为$\partial D$上的非负函数.
+
+\textbf{三、(15分)}令$D=(0,4)\times(0,5)$，设二元函数$\varphi(x,y)$光滑且满足$\varphi|_{\partial D}=0$.
+
+证明：当$t\to+\infty$时，热方程初边值问题
+\[
+\begin{cases}
+  u_t-(u_{xx}+u_{yy})=u,\quad (x,y)\in D,\ t>0, \\[3pt]
+  u|_{t=0}=\varphi(x,y),\quad x\in\overline{D}, \\[3pt]
+  u|_{\partial D}=0
+\end{cases}
+\]
+的解$u(x,t)$在$D$中一致收敛于$0$.
+
+\textbf{四、(15分)}设$\varphi(x)$是$\mathbb{R}^n$中具有紧支集的光滑函数，考虑热方程初值问题
+\[
+\begin{cases}
+  u_t-\Delta u=u,\quad x\in\mathbb{R}^n,\ t>0, \\[3pt]
+  u|_{t=0}=\varphi(x),\quad x\in\mathbb{R}^n.
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.35em, topsep=0.2em]
+\item
+\begin{examq}
+用 Fourier 变换求解以上初值问题的解$u(x,t)$.
+\end{examq}
+\item
+\begin{examq}
+若$\varphi(x)$的 Fourier 变换在球$B_R(0)$内取值为零，证明：$\|u(\cdot,t)\|_{L^2(\mathbb{R}^n)}\leqslant \mathrm{e}^{(1-R^2)t}\|\varphi\|_{L^2(\mathbb{R}^n)}$.
+\end{examq}
+\end{enumerate}
+
+\newpage
+
+\textbf{五、(15分)}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.25em]
+\item
+\begin{examq}
+设函数$u$在$\mathbb{R}^n\ (n\geqslant 2)$调和，证明：若$u\in L^p(\mathbb{R}^n)\ (p\geqslant 1)$，即$\displaystyle\int_{\mathbb{R}^n}|u(x)|^p\,\mathrm{d}x<+\infty$，则$u\equiv 0$.
+\end{examq}
+\item
+\begin{examq}
+设$D\subset\mathbb{R}^n\ (n\geqslant 2)$为开区域，函数$u\in C(D)$是弱调和的，即对$D$中任意具有紧支集的光滑函数$\varphi$成立$\displaystyle\int_D u\Delta\varphi\,\mathrm{d}x=0$，证明：$u$在$D$中调和.
+\end{examq}
+\end{enumerate}
+
+\vspace{0.3em}
+\textbf{六、(12分)}
+
+令$B_r(0)$为$\mathbb{R}^n\ (n\geqslant 3)$中以原点为中心、半径为$r>0$的球. 设非线性方程
+\[
+  -\Delta u+f(u,x)=0
+\]
+在$B_{2r}(0)$内有非负解$u(x)$，其中函数$f\le 0$连续. 证明：若$u$在$B_r(0)$内不恒为零，则在闭球$\overline{B_r(0)}$中恒成立$u>0$.
+
+\vspace{0.3em}
+\textbf{七、(12分)}令$D$为平面$\mathbb{R}^2$的单位圆盘，利用 Green 函数求以下边值问题的解$u(x,y)$：
+\[
+\begin{cases}
+  u_{xx}+u_{yy}=0,\quad (x,y)\in D, \\[3pt]
+  u|_{\partial D\cap\{y\ge 0\}}=1+y,\quad u|_{\partial D\cap\{y<0\}}=1-y^2.
+\end{cases}
+\]
+
+\vspace{0.3em}
+\textbf{八、(6分)}利用 Cole-Hopf 变换找到非线性方程$u_t+uu_x-u_{xx}=0$的一个非零解$u(x,t)$.
+
+\label{LastPage}
+
+\end{document}

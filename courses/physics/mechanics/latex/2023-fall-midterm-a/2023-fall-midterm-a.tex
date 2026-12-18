@@ -1,0 +1,290 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2023 年秋季学期力学（A）期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+功率 $P$ 与阻力 $F$、面积 $S$、密度 $\rho$ 成比例关系，用量纲分析，当阻力增成一倍时，功率增加多少？
+
+\end{examq}
+\item
+\begin{examq}
+$m_2 > m_1$，一开始都相距滑轮 $h$，爬了 $t$ 秒，$m_1$ 到了滑轮，问 $m_2$ 距滑轮多远？
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % 天花板
+  \fill[pattern=north east lines] (-0.75,2.55) rectangle (0.75,2.80);
+  \draw[thick] (-0.75,2.55) -- (0.75,2.55);
+  % 悬杆与滑轮
+  \draw[thick] (0,2.55) -- (0,1.85);
+  \draw[thick] (0,1.85) circle (0.55);
+  \fill (0,1.85) circle (1.6pt);
+  \node[right=2pt] at (0,1.85) {\small $O$};
+  % 半径标注
+  \draw[->,semithick] (0,1.85) -- ++(140:0.55);
+  \node at ($(0,1.85)+(145:0.80)$) {\small $R$};
+  % 两侧绳子
+  \draw[thick] (-0.55,1.85) -- (-0.55,-0.35);
+  \draw[thick] (0.55,1.85) -- (0.55,-0.35);
+  \node[left=3pt] at (-0.55,1.00) {\small $T$};
+  \node[right=3pt] at (0.55,1.00) {\small $T$};
+  % 左侧攀爬者 m_1
+  \draw[thick] (-0.88,0.44) circle (0.12);
+  \draw[thick] (-0.88,0.32) -- (-0.88,0.00);
+  \draw[thick] (-0.88,0.25) -- (-0.55,0.33);
+  \draw[thick] (-0.88,0.17) -- (-0.55,0.20);
+  \draw[thick] (-0.88,0.00) -- (-1.00,-0.25);
+  \draw[thick] (-0.88,0.00) -- (-0.72,-0.22);
+  \node[left=4pt] at (-1.00,0.15) {$m_1$};
+  % 右侧攀爬者 m_2
+  \draw[thick] (0.88,0.44) circle (0.12);
+  \draw[thick] (0.88,0.32) -- (0.88,0.00);
+  \draw[thick] (0.88,0.25) -- (0.55,0.33);
+  \draw[thick] (0.88,0.17) -- (0.55,0.20);
+  \draw[thick] (0.88,0.00) -- (1.00,-0.25);
+  \draw[thick] (0.88,0.00) -- (0.72,-0.22);
+  \node[right=4pt] at (1.00,0.15) {$m_2$};
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*),topsep=0pt]
+\item 写出动力学方程（圆盘系）。凹槽的底与壁均有摩擦（$\mu$）。
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth, baseline=(current bounding box.center)]
+  % 圆盘与环形凹槽
+  \draw[thick] (0,0) circle (1.45);
+  \fill[gray!10, even odd rule] (0,0) circle (1.12) (0,0) circle (0.82);
+  \draw[thick] (0,0) circle (1.12);
+  \draw[thick] (0,0) circle (0.82);
+  % 圆心与角速度
+  \fill (0,0) circle (1.5pt);
+  \draw[->,semithick] (115:0.30) arc[start angle=115, end angle=265, radius=0.30];
+  \node at (-0.54,-0.02) {\small $\omega$};
+  % 槽内小球及相对速度
+  \coordinate (ball) at (22:0.97);
+  \filldraw[fill=white, draw=black, thick] (ball) circle (0.11);
+  \draw[->,thick] (ball) -- ++(112:1.18) node[above right=0pt] {\small $v$（相对圆盘）};
+  % 凹槽标注
+  \draw[semithick] (-55:0.97) -- (1.15,-1.35) node[right] {\small 凹槽};
+\end{tikzpicture}
+\hspace{1.4cm}
+\begin{tikzpicture}[scale=1.0, >=Stealth, baseline=(current bounding box.center)]
+  % 凹槽截面阴影
+  \fill[pattern=north east lines] (-1.95,0.24) rectangle (-1.10,0.44);
+  \fill[pattern=north east lines] (-1.10,-0.65) rectangle (0.72,-0.45);
+  \fill[pattern=north east lines] (0.72,0.24) rectangle (1.95,0.44);
+  % 凹槽边界
+  \draw[thick] (-1.95,0.44) -- (-1.10,0.44) -- (-1.10,-0.45) -- (0.72,-0.45) -- (0.72,0.44) -- (1.95,0.44);
+  % 槽内小球
+  \draw[thick] (0.25,0.00) circle (0.45);
+  \fill (0.25,0.00) circle (1.5pt);
+  % 受力矢量
+  \draw[->,thick] (0.25,0.00) -- (0.25,1.15) node[right=2pt] {\small $N_1$};
+  \draw[->,thick] (0.25,0.00) -- (0.25,-1.18) node[right=2pt] {\small $Mg$};
+  \draw[->,thick] (0.25,0.00) -- (-0.98,0.00);
+  \node[above=2pt] at (-0.58,0.04) {\small $N_2$};
+  \draw[->,thick] (0.25,0.00) -- (1.42,0.00) node[below=2pt] {\small $F_c$};
+  \draw[->,thick] (1.42,0.00) -- (2.42,0.00) node[below=2pt] {\small $F_{\mathrm{cor}}$};
+\end{tikzpicture}
+\end{center}
+
+\item 写出动力学方程。凹槽的底与壁均有摩擦（$\mu$）。
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % 圆盘
+  \draw[thick] (0,0) circle (1.45);
+  % 径向直凹槽（45度方向）
+  \begin{scope}[rotate=45]
+    \fill[gray!10] (0,-0.13) -- (1.44,-0.13) -- (1.44,0.13) -- (0,0.13) arc[start angle=90, end angle=270, radius=0.13] -- cycle;
+    \draw[thick] (1.44,-0.13) -- (0,-0.13) arc[start angle=-90, end angle=-270, radius=0.13] -- (1.44,0.13);
+  \end{scope}
+  % 圆心与角速度
+  \fill (0,0) circle (1.5pt);
+  \draw[->,semithick] (115:0.42) arc[start angle=115, end angle=265, radius=0.42];
+  \node[left=1pt] at (-0.42,-0.02) {\small $\omega$};
+  % 槽内小球及相对速度
+  \coordinate (rball) at (45:0.78);
+  \filldraw[fill=white, draw=black, thick] (rball) circle (0.10);
+  \draw[->,thick] (rball) -- (45:1.68) node[right=2pt] {\small $v$（相对圆盘）};
+  % 凹槽标注
+  \draw[semithick] (45:0.48) -- (1.15,-1.25) node[right] {\small 凹槽};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+拉一坨绳子（长 $l$）：先用恒力 $F$ 拉静止盘在桌上的绳子，拉到高度 $x$（$x < l$）时放手，线密度为 $\lambda$。求绳子能到达的最高高度与绳子在整个过程中的最大速度。
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % 桌面
+  \fill[pattern=north east lines] (-1.50,-0.25) rectangle (1.50,0);
+  \draw[thick] (-1.50,0) -- (1.50,0);
+  % 盘在桌上的绳堆
+  \draw[line width=1.6pt, line cap=round, line join=round]
+    (-0.70,0.06) .. controls (-0.75,0.22) and (-0.25,0.26) .. (-0.05,0.10)
+    .. controls (0.15,-0.02) and (0.52,0.18) .. (0.35,0.24)
+    .. controls (0.15,0.30) and (-0.45,0.26) .. (-0.52,0.12)
+    .. controls (-0.56,0.03) and (0.00,0.02) .. (0.00,0.22)
+    -- (0.00,1.55);
+  % 恒力 F
+  \draw[->,thick] (0.00,1.55) -- (0.00,2.20) node[right=3pt] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\end{examq}
+\item
+\begin{examq}
+质量 $M$ 的小球与质量 $m$ 的小球发生二维弹性碰撞。
+\begin{enumerate}[label=(\arabic*)]
+\item 求碰撞过程中最小系统总动能；
+\item 求 $M$ 的最大散射角（实验室系）；求 $M$ 撞后速度（质心系）。
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*),topsep=0pt]
+\item 求二体星球的质心系中，二体星球分别的轨道半径与角速度；
+\item $M$ 突然损失 $\Delta M$ 的质量，求损失后的系统总能 $E < 0$ 的 $\Delta M$ 符合的条件。
+\end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+星球半径 $R$，在 $2R$ 圆轨上飞行器速度为 $v$。
+\begin{enumerate}[label=(\arabic*)]
+\item 向前喷气，最后落于 $B$ 点（相切轨道），求喷气后速度及轨道方程；
+\item 向径向向外喷气，最后相切落于 $C$ 点，求喷气后速度及轨道方程。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \def\Rrad{1.15}
+  % 外圆轨 (2R) 与星球 (R)
+  \draw[thick] (0,0) circle ({2*\Rrad});
+  \filldraw[fill=gray!8, draw=black, thick] (0,0) circle (\Rrad);
+  % 辅助虚线与直角符号
+  \draw[dashed] (-\Rrad,0) -- ({2*\Rrad},0);
+  \draw[dashed] (0,0) -- (0,\Rrad);
+  \draw (0.18,0) -- (0.18,0.18) -- (0,0.18);
+  % 轨道 (1)：由 A 点相切落于 B 点的椭圆轨道 r = (4/3)R / (1 - (1/3)cos\theta)
+  \draw[thick, domain=0:180, samples=90, smooth, variable=\t]
+    plot ({(4/3*\Rrad/(1 - cos(\t)/3))*cos(\t)}, {(4/3*\Rrad/(1 - cos(\t)/3))*sin(\t)});
+  % 轨道 (2)：由 A 点相切落于 C 点的抛物线轨道 r = 2R / (1 + sin\theta)
+  \draw[thick, domain=0:90, samples=70, smooth, variable=\t]
+    plot ({(2*\Rrad/(1 + sin(\t)))*cos(\t)}, {(2*\Rrad/(1 + sin(\t)))*sin(\t)});
+  % 半径箭头与标注
+  \draw[->,semithick] (0,0) -- (134:{2*\Rrad});
+  \node at (145:{1.62*\Rrad}) {\small $2R$};
+  \draw[->,semithick] (0,0) -- (-75:\Rrad);
+  \node at (-98:{0.58*\Rrad}) {\small $R$};
+  % 特征点 A, B, C
+  \fill ({2*\Rrad},0) circle (1.8pt) node[right=3pt] {$A$};
+  \fill (-\Rrad,0) circle (1.8pt) node[below left=1pt] {$B$};
+  \fill (0,\Rrad) circle (1.8pt) node[below left=2pt] {$C$};
+  \fill (0,0) circle (1.4pt);
+\end{tikzpicture}
+\end{center}
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

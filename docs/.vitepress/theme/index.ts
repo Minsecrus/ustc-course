@@ -35,6 +35,9 @@ const macros = {
   '\\dbar': '\\text{đ}',
   '\\RP': '\\mathbb{RP}',
   '\\CP': '\\mathbb{CP}',
+  '\\fint': '\\rlap{\\text{--}}\\int',
+  '\\joinrel': '\\mkern-3mu',
+  '\\vdotswithin': '\\vdots',
 }
 
 function renderMath() {

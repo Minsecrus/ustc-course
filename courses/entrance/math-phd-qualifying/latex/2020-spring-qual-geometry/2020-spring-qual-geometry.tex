@@ -1,0 +1,174 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2020 年春季学期博士生资格考试几何与拓扑试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0.35em, topsep=0.15em]
+\item
+\begin{examq}
+（15分）对于欧氏空间 $\mathbb{R}^n$ 中的任意两个集合 $A$ 和 $B$，定义 $A+B=\{x+y \mid x\in A, y\in B\}$.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 求证：若 $A,B$ 都是紧集，则 $A+B$ 也是紧集.
+    \item 求证：若 $A$ 是紧集，$B$ 是闭集，则 $A+B$ 也是闭集.
+    \item 若 $A,B$ 都是闭集，$A+B$ 是否一定是闭集？证明你的结论或者给出反例.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（15分）
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 叙述用以计算基本群的 Van Kampen 定理. 叙述用于计算奇异同调群的 Mayer--Vietoris 序列定理.
+    \item 设 $X = \mathbb{T}^2 \vee \mathbb{T}^2$ 为两个二维环面的单点并空间. 应用 Van Kampen 定理计算 $X$ 的基本群.
+    \item 应用 Mayer--Vietoris 序列计算 $X$ 的所有奇异同调群.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10分）在 $\mathbb{R}_+^3 = \{(x,y,z) \mid x,y,z > 0\}$ 上定义向量场 $X = \frac{\partial}{\partial x} - \frac{z}{x}\frac{\partial}{\partial z}$ 和 $Y = \frac{\partial}{\partial y} - \frac{z}{y}\frac{\partial}{\partial z}$.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 求证：由向量场 $X,Y$ 所定义的分布 $D$ 是可积的.
+    \item 对于任意点 $(x_0,y_0,z_0)$，求分布 $D$ 的经过该点的积分流形.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10分）
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 叙述紧致无边曲面的分类定理，并给出分类中每个曲面的 Euler 示性数.
+    \item 这些曲面中，哪些曲面是 $\mathbb{T}^2 \# \mathbb{T}^2 \# \mathbb{T}^2$ 的覆叠空间？证明你的断言.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（10分）设 $M$ 是闭的单连通光滑 $4$ 维流形.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 若 $\beta$ 是 $M$ 上的一个闭 $3$-形式. 求证：存在 $M$ 上的 $2$-形式 $\alpha$ 使得 $\beta = d\alpha$.
+    \item 给出一个闭单连通光滑 $4$ 维流形 $M$ 以及 $M$ 上的非正合的闭 $2$-形式 $\gamma$.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（25分）设 $M$ 是一个可微流形.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 求证：$M$ 上存在 Riemann 度量 $g$.
+
+    以下各问均假设 $M$ 上已经给定了一个 Riemann 度量 $g$.
+    \item 设 $\gamma : [0,1] \to M$ 是一条光滑曲线. 写出曲线长度 $\operatorname{Length}(\gamma)$ 的定义. 设 $p,q$ 是 $M$ 上的两点，写出两点距离 $\operatorname{dist}(p,q)$ 的定义.
+    \item 求证：$(M,\operatorname{dist})$ 是一个度量空间.
+    \item 固定一个点 $p$，考虑 $M$ 上的函数 $f(q) = \operatorname{dist}(p,q)$. 求证：$f$ 是流形 $M$ 上的连续函数.（其中 $M$ 的拓扑是 $M$ 作为可微流形原有的拓扑.）
+    \item 求证：$M$ 上的作为可微流形原有的拓扑跟 $M$ 上的由 $\operatorname{dist}$ 诱导的度量拓扑相同.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+（15分）对任意实数 $a > 0$，定义 $T_a$ 为 $\mathbb{R}^2$ 在如下等价关系之下的商空间：
+  \vspace{-0.4em}
+  \[
+    (x,y) \sim (x+a, y) \quad \text{且} \quad (x,y) \sim \left(x, y+\frac{1}{a}\right).
+  \]
+  \vspace{-0.4em}
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=0.12em, topsep=0.15em]
+    \item 证明：$T_a$ 微分同胚于 $\mathbb{T}^2$.
+    \item 证明：$\mathbb{R}^2$ 上的标准 Riemann 度量 $g = dx^2 + dy^2$ 诱导出了 $T_a$ 上的 Riemann 度量 $g_a$，且所有 $(T_a, g_a)$ 具有相同的体积.
+    \item 若 $a,b$ 均为正实数，何时 $(T_a, g_a)$ 与 $(T_b, g_b)$ 等距同构？证明你的断言.
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

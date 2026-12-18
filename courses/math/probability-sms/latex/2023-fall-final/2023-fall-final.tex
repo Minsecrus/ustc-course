@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2023 年秋季学期概率论期末试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=0.65em]
+\item
+\begin{examq}
+\textbf{(15分)} 有序与无序，确定与随机，纯粹数学与应用数学，好似硬币的两面，看似截然不同，有时很像一样的东西。概率模型、随机现象与概率方法，与其他学科联系甚多，尤以数论与概率的互动最为吸引人。且欣赏数论中 Erd\"os-Kac 定理：
+
+  记 $\omega(n)$ 表示正整数 $n$ 的互异素因子个数，即 $\omega(n) = \#\{\text{素数}\, p : p \mid n\}$，则任给实数 $a < b$ 有
+  \[
+    \lim_{n \to +\infty} \frac{1}{n} \#\left\{ k : 1 \le k \le n, \, a \le \frac{\omega(k) - \log\log n}{\sqrt{\log\log n}} \le b \right\} = \frac{1}{\sqrt{2\pi}} \int_a^b \mathrm{e}^{-\frac{x^2}{2}} \,\mathrm{d}x.
+  \]
+  回答问题：(1) 以 Erd\"os-Kac 定理为背景构造一个概率模型；(2) 至少写出两个 Erd\"os-Kac 定理中出现的相关概率概念或结论。
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} 令 $\phi_n(t) = \cos^n t$，$t \in \mathbb{R}$。
+  \begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.35em, topsep=0.35em]
+    \item 求特征函数 $\phi_1(t)$ 与 $\phi_2(t)$ 对应的分布函数；
+    \item 对一般的正整数 $n$，$\phi_n(t)$ 是否为特征函数？回答并给出理由。
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} $X_1, \cdots, X_n$ ($n \ge 2$) 相互独立且均服从标准正态分布，记
+  \[
+    \overline{X} = \frac{1}{n} \sum_{k=1}^n X_k, \qquad S^2 = \frac{1}{n-1} \sum_{k=1}^n (X_k - \overline{X})^2,
+  \]
+  证明 $\overline{X}$ 与 $S^2$ 独立。
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 若随机变量 $X$ 的尾部概率对某正常数 $K_1$ 满足
+  \[
+    \mathbb{P}(|X| \ge t) \le 2 e^{-\frac{t^2}{K_1^2}}, \quad \forall t \ge 0,
+  \]
+  则称 $X$ 为次高斯随机变量。试证明
+  \begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.45em, topsep=0.35em]
+    \item 若 $X$ 的矩母函数
+    \[
+      \mathbb{E}[e^{sX}] \le e^{\frac{1}{2} s^2}, \quad \forall s \in \mathbb{R},
+    \]
+    则 $X$ 为次高斯随机变量。
+    \item 次高斯随机变量的矩满足不等式
+    \[
+      \mathbb{E}[|X|^p] \le (K_2 \sqrt{p})^p, \quad \forall p \ge 1,
+    \]
+    这里 $K_2$ 为不依赖 $p$ 的正常数。（提示：$\mathbb{E}[|X|] = \int_0^\infty \mathbb{P}[|X| \ge t]\,\mathrm{d}t$ 可能有用！）
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+\textbf{(15分)} 对正随机变量 $X_1, \cdots, X_n$，假设 $X_n \xrightarrow{\,\mathrm{P}\,} 0$ 且 $\lim_{n \to \infty} \mathbb{E}[X_n] = 1$。
+  \begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.35em, topsep=0.35em]
+    \item 举例说明存在满足假设条件的随机变量列 $\{X_n\}$；
+    \item 对任意 $a > 0$，证明 $\lim_{n \to \infty} \mathbb{E}[|X_n - a|]$ 存在，并求其极限。
+  \end{enumerate}
+
+  \newpage
+\end{examq}
+\item
+\begin{examq}
+\textbf{(20分)} $\{X(x, t)\}_{x \in \mathbb{Z}, \, t \in \mathbb{Z}_+}$ 为独立同分布的随机变量列，对 $\delta > 0$，递归定义随机增长函数
+  \[
+    S_\delta(x, t) = \frac{S_\delta(x - 1, t - 1) + S_\delta(x + 1, t - 1)}{2} + n^{-\delta} X(x, t), \qquad S(x, 0) = 0.
+  \]
+  记 $p(x, t)$ 为直线上从原点出发的简单对称随机游走从时刻 $0$ 到时刻 $t$ 到达位置 $x$ 的概率。
+  \begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.45em, topsep=0.35em]
+    \item 对正整数 $m, n$，试证明
+    \[
+      S_\delta(m, n) = n^{-\delta} \sum_{t=1}^n \sum_{x=m-n+t}^{m+n-t} p(m - x, n - t) X(x, t).
+    \]
+    \item 若 $X(1, 1)$ 均值为 $0$ 方差 $\sigma_0^2$ 为有限正数，试选择合适的 $\delta_0$ 与 $B > 0$ 并证明
+    \[
+      \frac{1}{B} S_{\delta_0}(0, n) \xrightarrow{\,\mathrm{D}\,} N(0, 1).
+    \]
+    \item 若 $X(1, 1)$ 有界且所有的奇数阶矩为 $0$，证明 $S_{\frac{3}{4}}(0, n) \xrightarrow{\,\mathrm{a.s.}\,} 0$。
+    \item （附加题 5 分）在 (2) 中 $\delta_0$ 和 (3) 问中假设条件下，试证明对任意 $\delta > \delta_0$ 有 $S_\delta(0, n) \xrightarrow{\,\mathrm{a.s.}\,} 0$。
+
+    （注：此附加题的 $\delta$ 不一定做到最优，\underline{自由探索精神比白银更珍贵!}）
+  \end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\vspace{1.0em}
+\noindent
+附：以上各题可能用到的数学公式：\\[0.45em]
+(i) $\displaystyle\sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}$；\quad (ii) Stirling 公式：$n! \sim n^n \mathrm{e}^{-n}\sqrt{2\pi n}$.
+
+\end{document}

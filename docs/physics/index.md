@@ -4,10 +4,10 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [原子物理](/physics/atomic-physics/) | 8 | 2004–2016 |
-| [电磁学（A/B/C/H）](/physics/electromagnetism/) | 1 | 2021–2021 |
-| [力学（A/B/H）](/physics/mechanics/) | 2 | 2020–2024 |
-| [光学](/physics/optics/) | 1 | 2022–2022 |
+| [原子物理](/physics/atomic-physics/) | 12 | 2004–2026 |
+| [电磁学（A/B/C/H）](/physics/electromagnetism/) | 3 | 2021–2026 |
+| [力学（A/B/H）](/physics/mechanics/) | 4 | 2020–2024 |
+| [光学](/physics/optics/) | 9 | 2006–2026 |
 | [热学](/physics/thermal-physics/) | 11 | 2004–2015 |
 
 ## 四大力学
@@ -32,5 +32,6 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [天文学专业必修课](/physics/astronomy-core/) | 1 | 2022–2022 |
+| [天文学专业必修课](/physics/astronomy-core/) | 4 | 2021–2024 |
+| [天文学研究生课](/physics/astronomy-graduate/) | 1 | 2025–2025 |
 

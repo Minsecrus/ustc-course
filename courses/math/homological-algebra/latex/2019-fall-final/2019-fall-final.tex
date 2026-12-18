@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2019 年秋季学期同调代数期末试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=1.0em, parsep=0.35em]
+
+\item
+\begin{examq}
+Let $\mathcal{C}, \mathcal{D}$ be additive categories.
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.5em, topsep=0.35em]
+    \item Let $X, Y \in \mathcal{C}$. Then the following are equivalent:
+      \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.35em, topsep=0.3em]
+        \item $(X \oplus Y, \iota_1 \colon X \longrightarrow X \oplus Y, \iota_2 \colon Y \longrightarrow X \oplus Y)$ is a coproduct.
+        \item There exist morphisms $p_1 \colon X \oplus Y \longrightarrow X$ and $p_2 \colon X \oplus Y \longrightarrow Y$ such that
+          \[
+            p_1 \iota_1 = 1_X, \quad p_2 \iota_2 = 1_Y, \quad \iota_1 p_1 + \iota_2 p_2 = 1_{X \oplus Y}.
+          \]
+      \end{enumerate}
+    \item Let $F \colon \mathcal{C} \longrightarrow \mathcal{D}$ be a (not necessarily additive) functor which admits a left (or right) adjoint. Then $F$ is additive.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+Let $\mathcal{C}$ be a category with zero object. Prove that:
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+    \item Coequalizers and cokernels are direct limits.
+    \item Assume $\mathcal{C}$ has finite coproduct, then $\mathcal{C}$ admits coequalizers iff $\mathcal{C}$ admits pushouts.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+Denote the category of left $R$-modules by ${}_R\mathbf{Mod}$. Prove that:
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.55em, topsep=0.35em]
+    \item Let $0 \longrightarrow A_i \longrightarrow B_i \longrightarrow C_i \longrightarrow 0$ be a family of short exact sequences in ${}_R\mathbf{Mod}$, then $0 \longrightarrow \prod_i A_i \longrightarrow \prod_i B_i \longrightarrow \prod_i C_i \longrightarrow 0$ is exact.
+    \item Let $I$ be a direct set, and $\{A_i, \alpha_j^i\}, \{B_i, \beta_j^i\}, \{C_i, \gamma_j^i\}$ be direct systems in ${}_R\mathbf{Mod}$ over $I$. Assume that $r \colon \{A_i, \alpha_j^i\} \longrightarrow \{B_i, \beta_j^i\}$ and $s \colon \{B_i, \beta_j^i\} \longrightarrow \{C_i, \gamma_j^i\}$ are morphism of direct systems and such that $0 \longrightarrow A_i \xrightarrow{r_i} B_i \xrightarrow{s_i} C_i \longrightarrow 0$ is exact for each $i \in I$. Then there is an exact sequence
+      \[
+        0 \longrightarrow \varinjlim A_i \longrightarrow \varinjlim B_i \longrightarrow \varinjlim C_i \longrightarrow 0.
+      \]
+    \item Keep assumptions as in (2). Prove or disprove the exactness of
+      \[
+        0 \longrightarrow \varprojlim A_i \longrightarrow \varprojlim B_i \longrightarrow \varprojlim C_i.
+      \]
+    \item Give a counter-example to show that (2) is NOT true if $I$ is NOT direct.
+  \end{enumerate}
+
+\newpage
+
+\end{examq}
+\item
+\begin{examq}
+Compute $\mathrm{H}_i(\mathbf{Z}_m \times \mathbf{Z}_n, \mathbf{C}^\times)$ and $\mathrm{H}^i(\mathbf{Z}_m \times \mathbf{Z}_n, \mathbf{C}^\times)$ for $i = 0, 1, 2$, where $\mathbf{C}^\times$ is the multiplicative group of the complex number field.
+
+\end{examq}
+\item
+\begin{examq}
+Let $R$ be a P.I.D., $B$ a left $R$-module, and $(\mathbf{C}, d)$ be a complex of free left $R$-module. Then there exist exact sequences
+  \[
+    0 \longrightarrow \mathrm{Ext}_R^1(\mathrm{H}_{n-1}(\mathbf{C}), B) \xrightarrow{\lambda_n} \mathrm{H}^n(\mathrm{Hom}_R(\mathbf{C}, B)) \xrightarrow{\mu_n} \mathrm{Hom}_R(\mathrm{H}_n(\mathbf{C}), B) \longrightarrow 0,\; n \in \mathbf{Z}.
+  \]
+
+\end{examq}
+\item
+\begin{examq}
+Let $f \colon R \longrightarrow R^*$ be a ring homomorphism.
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.55em, topsep=0.35em]
+    \item The induced functor $f^* \colon {}_{R^*}\mathbf{Mod} \longrightarrow {}_R\mathbf{Mod}$ is exact and admits left adjoint and right adjoint.
+    \item If $R^*$ is a projective $R$-module, then
+      \[
+        \mathrm{Ext}_{R^*}^n(A^*, \mathrm{Hom}_R(R^*, B)) \xrightarrow{\ \cong\ } \mathrm{Ext}_R^n(f^* A^*, B).
+      \]
+    \item If $R^*$ is a flat $R$-module, then
+      \[
+        \mathrm{Ext}_{R^*}^n(R^* \otimes_R A, B^*) \xrightarrow{\ \cong\ } \mathrm{Ext}_R^n(A, f^* B^*).
+      \]
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+Let $\mathbf{K}$ be a field and $A$ be a $\mathbf{K}$-algebra. The $n$-th Hochschild cohomology group of $A$ with coefficient in $A$ is defined as $\mathrm{HH}^n(A, A) := \mathrm{Ext}_{A^e}^n(A, A)$, where $A^e := A \otimes_{\mathbf{K}} A^{op}$.
+  \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.55em, topsep=0.35em]
+    \item Give all indecomposable projective modules of $A^e$.
+    \item Compute $\mathrm{HH}^0(A, A) = Z(A)$ and $\mathrm{HH}^1(A, A)$.
+    \item Let $A$ be a matrix subalgebra of $\mathrm{Mat}_3(\mathbb{K})$ whose elements with the form
+      $\begin{pmatrix} * & * & * \\ 0 & * & * \\ 0 & 0 & * \end{pmatrix}$\\[0.35em]
+      Compute $\mathrm{HH}^n(A, A)$, $n = 0, 1, 2, \cdots$.
+  \end{enumerate}
+
+\end{examq}
+\item
+\begin{examq}
+If every finitely generated submodule of a left $R$-module $M$ is flat. Show that $M$ is flat.
+
+\end{examq}
+\end{enumerate}
+
+\end{document}

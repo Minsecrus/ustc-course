@@ -1,0 +1,321 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2026 年春季学期实用随机过程期末试卷}
+
+\section*{一、（12 分）}
+
+\begin{examq}
+设一列随机变量 $\{X_n, n \ge 0\}$ 满足 $X_0 = 1$，且对任意 $n \ge 1$，在给定 $X_{n-1}$ 时，$X_n$ 服从 $\{X_{n-1}, X_{n-1}+1, \dots, N\}$ 上的均匀分布，其中 $N \ge 2$ 为一个给定的正整数。
+\begin{enumerate}[label=(\arabic*)]
+  \item 简要说明该随机变量序列为一离散时间 Markov 链，并写出一步转移概率矩阵 $\bm{P}$。
+  \item 指出该 Markov 链包含多少个等价类，请写出常返类所包含的状态。
+  \item 记 $T = \min\{n \ge 0 : X_n = N\}$，求期望 $\mathbf{E}T$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 理由略。$\bm{P} = (P_{ij})_{N \times N}$，其中 $P_{ij} = \frac{1}{N-i+1}\mathbf{1}_{\{i \le j\}}$，$1 \le i, j \le N$。
+  \item 共有 $N$ 个等价类，常返类仅为 $\{N\}$。
+  \item $\mathbf{E}T = 1 + \sum_{k=1}^{N-1}\frac{1}{k}$。
+\end{enumerate}
+\end{examans}
+
+\section*{二、（14 分）}
+
+\begin{examq}
+设离散时间 Markov 链 $\{X_n, n \ge 0\}$ 满足 $X_0 = 0$，且一步转移概率为
+\[
+P_{ij} =
+\begin{cases}
+\dfrac{1}{(i+1)(i+2)}, & \text{若}\; 0 \le j \le i, \\[8pt]
+\dfrac{i+1}{i+2}, & \text{若}\; j = i+1, \\[4pt]
+0, & \text{其他.}
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $X_n$ 的分布，这里 $n$ 为任一给定的正整数。
+  \item 对任一状态 $i \in \{0, 1, 2, \dots\}$，它是否常返？是否正常返？证明你的结论。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 利用数学归纳法，可证明 $X_n$ 服从 $\{0, 1, \dots, n\}$ 上的均匀分布。
+  \item 常返、零常返。易知该 Markov 链是不可约的，故我们只需考虑状态 $0$。而由上小问可知 $n$ 步转移概率
+  \[
+  P_{00}^n = \frac{1}{n+1}, \quad n = 0, 1, \dots.
+  \]
+  故由课本命题 4.2.3 可知状态 $0$ 为常返的。再由定理 4.3.1（或定理 4.3.3）可知状态 $0$ 为零常返的。
+\end{enumerate}
+\end{examans}
+
+\section*{三、（12 分）}
+
+\begin{examq}
+已知在某个单一红细胞培养试验中，它经单位时间后以如下方式分裂成一对新细胞：以 $1/4$ 的概率产生两个红细胞，以 $2/3$ 的概率产生一个红细胞和一个白细胞，以 $1/12$ 的概率产生两个白细胞。设每个新产生的红细胞经单位时间后又以上述同样方式分裂，而每个白细胞经单位时间后死亡。试求该培养试验最终无法继续的概率。
+\end{examq}
+\begin{examans}
+由题意，我们仅可考虑红细胞的数量，此时可对应一个分支过程，且其后代分布为
+\[
+\mathbf{P}(Z = 0) = \frac{1}{12}, \quad \mathbf{P}(Z = 1) = \frac{2}{3}, \quad \mathbf{P}(Z = 2) = \frac{1}{4}.
+\]
+该分布的概率生成函数为
+\[
+\phi(s) = \frac{1}{12} + \frac{2}{3}s + \frac{1}{4}s^2.
+\]
+由课本定理 4.5.1 可知所求概率为方程 $\phi(s) = s$ 的最小正根。解之可得培养试验最终无法继续的概率为 $1/3$。
+\end{examans}
+
+\section*{四、（24 分）}
+
+\begin{examq}
+设某金工车间有 $M \ge 2$ 台工业机器人，且它们独立地间歇性工作，即每工作参数为 $\mu$ 的指数时间后休息参数为 $\lambda$ 的指数时间。记 $X(t)$ 表示时刻 $t$ 正在工作的工业机器人台数，则 $\{X(t), t \ge 0\}$ 为一个连续时间 Markov 链。
+\begin{enumerate}[label=(\arabic*)]
+  \item 该 Markov 链是否为一个生灭过程？简单说明理由。
+  \item 写出该 Markov 链的 $Q$ 矩阵及其对应嵌入链的一步转移概率矩阵 $\bm{P}$。
+  \item 当 $t \to \infty$ 时，证明 $X(t)$ 的极限分布为二项分布，并指出其参数。
+  \item 该 Markov 链是否时间可逆？证明你的结论。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 是生灭过程。因为仅相邻状态间有转移。
+  \item （本小题可只给出矩阵非零元素的表示式。）
+
+  该生灭过程的生长率和死亡率分别为
+  \[
+  \begin{cases}
+  \lambda_i = q_{i,i+1} = (M-i)\lambda, & i = 0, 1, \dots, M-1; \\
+  \mu_i = q_{i,i-1} = i\mu, & i = 1, \dots, M.
+  \end{cases}
+  \]
+  故 $q_{ii} = -(q_{i,i+1} + q_{i,i-1}) = -(M-i)\lambda - i\mu$，即 $Q$ 矩阵为 $(M+1)$ 阶方阵，且
+  \[
+  Q =
+  \begin{pmatrix}
+  -M\lambda & M\lambda & 0 & \cdots & 0 \\
+  \mu & -(M-1)\lambda - \mu & (M-1)\lambda & \cdots & 0 \\
+  0 & 2\mu & -(M-2)\lambda - 2\mu & \cdots & 0 \\
+  \vdots & \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & 0 & \cdots & -M\mu
+  \end{pmatrix},
+  \]
+  对嵌入链的转移概率矩阵 $\bm{P}$，我们有 $P_{0,1} = 1, P_{M,M-1} = 1$ 及
+  \[
+  p_{i,i+1} = \frac{\lambda_i}{\lambda_i + \mu_i} = \frac{(M-i)\lambda}{(M-i)\lambda + i\mu} = 1 - p_{i,i-1}.
+  \]
+  从而，
+  \[
+  \bm{P} =
+  \begin{pmatrix}
+  0 & 1 & 0 & \cdots & 0 \\[4pt]
+  \dfrac{\mu}{(M-1)\lambda + \mu} & 0 & \dfrac{(M-1)\lambda}{(M-1)\lambda + \mu} & \cdots & 0 \\[10pt]
+  0 & \dfrac{2\mu}{(M-2)\lambda + 2\mu} & 0 & \cdots & 0 \\[6pt]
+  \vdots & \vdots & \vdots & \ddots & \vdots \\[4pt]
+  0 & 0 & \cdots & 1 & 0
+  \end{pmatrix}.
+  \]
+  \item 易知 $X(t)$ 的极限分布的取值范围仍然为 $\{0, 1, \dots, M\}$，设对应的概率为 $P = (p_0, p_1, \dots, p_M)$，其中 $p_i \ge 0$ 且 $\sum_{i=0}^{M} p_i = 1$。由方程
+  \[
+  PQ = \mathbf{0}
+  \]
+  可知 $\lambda_i p_i = \mu_{i+1} p_{i+1}, \; i = 0, 1, \dots, M-1$。解方程组可得，
+  \[
+  p_i = \binom{M}{i}\left(\frac{\lambda}{\lambda+\mu}\right)^i\left(\frac{\mu}{\lambda+\mu}\right)^{M-i}, \quad i = 0, 1, \dots, M,
+  \]
+  即 $X(t)$ 的极限分布为参数分别是 $M$ 和 $\lambda/(\lambda+\mu)$ 的二项分布。
+
+  {\small\color{black!75}【原件手写批注（生灭过程递推求解）】
+  \[
+  p_n = \frac{\lambda_0 \lambda_1 \cdots \lambda_{n-1}}{\mu_1 \mu_2 \cdots \mu_n} p_0
+  = \frac{M(M-1)\cdots(M-n+1)\lambda^n}{n!\mu^n} p_0
+  = \binom{M}{n}\left(\frac{\lambda}{\mu}\right)^n p_0,
+  \]
+  由 $1 = \sum_{i=0}^{M}\binom{M}{i}\left(\frac{\lambda}{\mu}\right)^i p_0 = p_0\left(1+\frac{\lambda}{\mu}\right)^M$，得 $p_0 = \frac{\mu^M}{(\mu+\lambda)^M}$。}
+  \item 对任意 $i, j = 0, 1, \dots, M$，利用上面的结论易验证
+  \[
+  p_i q_{ij} = p_j q_{ji}
+  \]
+  成立，故该 Markov 链具有时间可逆性。{\small\color{black!75}（原件手写批注：或直接用生灭过程性质判定。）}
+\end{enumerate}
+\end{examans}
+
+\section*{五、（18 分）}
+
+\begin{examq}
+设 $\{X_n, n \ge 0\}$ 为一离散时间 Markov 链，且其一步转移概率为
+\[
+P_{ij} = \frac{1}{\e(j-i)!}, \quad i = 0, 1, \dots;\; j = i, i+1, \dots.
+\]
+判断下列三个过程是否为鞅，并证明你的结论。
+
+(1) $U_n = X_n - n$，\qquad (2) $V_n = U_n^2 - n$，\qquad (3) $W_n = \exp\{X_n - n(\e - 1)\}$。
+\end{examq}
+\begin{examans}
+均为鞅。直接验证鞅的定义即可。{\small\color{black!75}（原件手写评分标注：$3 \times 6$ 分。）}
+\end{examans}
+
+\section*{六、（20 分）}
+
+\begin{examq}
+设 $\{X(t), t \ge 0\}$ 为标准 Brown 运动，且记
+\[
+M(t) = \max_{0 \le s \le t} X(s), \quad Y(t) = M(t) - X(t).
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 对任意实数 $m \ge 0, x \le m$，证明：$\mathbf{P}(M(t) \ge m, X(t) \le x) = \mathbf{P}(X(t) \ge 2m - x)$。
+  \item 对任意 $t > 0$，利用上小问结论求 $M(t)$ 和 $X(t)$ 的联合密度函数。
+  \item 证明：$Y(t)$ 与 $|X(t)|$ 同分布。
+  \item 在 $Y(t) = 0$ 的条件下，求 $M(t)$ 的条件密度函数。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 令 $T_m = \inf\{s \ge 0, X(s) = m\}, \; m \ge 0$。由事件 $\{M(t) \ge m\}$ 与 $\{T_m \le t\}$ 等价，故对任意实数 $m \ge 0, x \le m$，
+  \begin{align*}
+  \mathbf{P}(M(t) \ge m, X(t) \le x)
+  &= \mathbf{P}(T_m \le t, X(t) \le x) \\
+  &= \mathbf{P}(X(t) \le x \mid T_m \le t)\mathbf{P}(T_m \le t) \\
+  &= \mathbf{P}(X(t - T_m) \ge m - x \mid T_m \le t)\mathbf{P}(T_m \le t) \\
+  &= \mathbf{P}(X(t - T_m) \ge m - x, T_m \le t) \\
+  &= \mathbf{P}(X(t) \ge 2m - x, T_m \le t) \\
+  &= \mathbf{P}(X(t) \ge 2m - x).
+  \end{align*}
+  \item 设 $\Phi$ 和 $\phi$ 分别表示标准正态分布的分布函数和密度函数，则由上可知，
+  \[
+  \mathbf{P}(M(t) \ge m, X(t) \le x) = 1 - \Phi\!\left(\frac{2m - x}{\sqrt{t}}\right).
+  \]
+  从而，$M(t)$ 和 $Y(t)${\small\color{black!75}（原件此处印作 $Y(t)$，实为 $X(t)$）}的联合密度函数为
+  \begin{align*}
+  f_{M(t),X(t)}(m,x)
+  &= \frac{\partial^2}{\partial m \partial x} \Phi\!\left(\frac{2m - x}{\sqrt{t}}\right) \\
+  &= \frac{2}{\sqrt{t}}\frac{\partial}{\partial x}\phi\!\left(\frac{2m - x}{\sqrt{t}}\right) \\
+  &= -\frac{2}{t}\phi'(u)\big|_{u = (2m - x)/\sqrt{t}} \\
+  &= \frac{2(2m - x)}{\sqrt{2\pi t^3}}\e^{-\frac{(2m - x)^2}{2t}}, \quad m \ge 0, \; x \le m.
+  \end{align*}
+  \item 由于 $Y(t) = M(t) - X(t)$，由上小问可知 $(M(t), Y(t))$ 的联合密度函数为（注意此时 Jacobi 行列式的绝对值为 $1$）
+  \[
+  f_{M(t),Y(t)}(m,y) = \frac{2(m+y)}{\sqrt{2\pi t^3}}\e^{-\frac{(m+y)^2}{2t}}, \quad m > 0, \; y > 0.
+  \]
+  由此可求出 $Y(t)$ 的边缘密度为
+  \[
+  f_{Y(t)}(y) = \frac{2}{\sqrt{2\pi t}}\e^{-\frac{y^2}{2t}}, \quad y > 0.
+  \]
+  从而，$Y(t)$ 与 $|X(t)|$ 同分布。
+  \item 由上小问可知，所求条件密度为
+  \[
+  f_{M(t) \mid Y(t)=0}(m) = \frac{f_{M(t),Y(t)}(m,0)}{f_{Y(t)}(0)} = \frac{m}{t}\e^{-\frac{m^2}{2t}}, \quad m > 0.
+  \]
+\end{enumerate}
+\end{examans}
+
+\section*{七、（附加题，10 分）}
+
+\begin{examq}
+设状态空间为非负整值的离散时间 Markov 链 $\{X_n, n \ge 0\}$ 不可约，且对任意状态 $j \ge 0$，有 $\sum_{i=0}^{\infty} P_{ij} = 1$。证明：
+\begin{enumerate}[label=(\arabic*)]
+  \item 对任意状态 $j \ge 0$ 和正整数 $n$，有 $\sum_{i=0}^{\infty} P_{ij}^n = 1$，这里 $P_{ij}^n$ 表示 $n$ 步转移概率。
+  \item 若该 Markov 非周期，则它不可能含有正常返状态。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 数学归纳法。(2) 反证法。由于是不可约链，我们可假设所有状态均正常返。而由上小问可知，对任一给定的状态 $j \ge 0$，
+\[
+1 = \sum_{i=0}^{\infty} P_{ij}^n \ge \sum_{i=0}^{N-1} P_{ij}^n \xrightarrow{n \to \infty} \frac{N}{\mu_{jj}}
+\]
+对任意正整数 $N$ 成立，其中 $\mu_{jj} > 0$ 为状态 $j$ 的平均常返时，而上式不可能成立。
+\end{examans}
+
+\end{document}
