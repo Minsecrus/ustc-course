@@ -1,0 +1,328 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2019 年春季学期概率论与数理统计期末试卷}
+
+\section*{一、简答（写出简要步骤，40分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+（6分）设一批电子产品由甲和乙两工厂共同生产，其中甲，乙两工厂生产的份额分别为 60\% 和 40\%。根据经验可知甲，乙两工厂生产该产品的次品率分别为 1\% 和 2\%，现从这批产品中随机抽取一件，发现是次品，则该次品是甲厂生产的概率是多少？
+\end{examq}
+\begin{examans}
+设 $X$ 表示随机抽取一件产品为次品的事件，$A$ 和 $B$ 分别表示产品是由甲，乙工厂生产的事件，则 $P(A)=0.6$，$P(B)=0.4$，$P(X|A)=0.01$，$P(X|B)=0.02$. 于是有
+\[
+P(X)=P(X|A)P(A)+P(X|B)P(B)=0.014.
+\]
+那么随机抽取一件，发现是次品，而该次品是 $A$ 厂生产的概率是：
+\[
+P(A|X)=\frac{P(X|A)P(A)}{P(X)}=\frac{3}{7}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设某保险公司每个月受理的索赔事件个数服从参数为 $\lambda$ 的 Poisson 分布，而每个索赔成功的概率为 $p$，且各个索赔彼此之间没有关系。二月份该公司有 $k$ 个索赔成功的概率是多少？若该月份有 $k$ 个索赔成功，则它受理了 $m\ (m\ge k)$ 个索赔事件的概率是多少？
+\end{examq}
+\begin{examans}
+二月份该公司有 $k$ 个索赔成功的概率是：
+\[
+\sum_{n=k}^{\infty}\frac{\lambda^n\e^{-\lambda}}{n!}C_n^k p^k(1-p)^{n-k}=\frac{(\lambda p)^k\e^{-\lambda p}}{k!}.
+\]
+若该月份有 $k$ 个索赔成功，则它受理了 $m\ (m\ge k)$ 个索赔事件的概率是：
+\[
+\frac{C_m^k p^k(1-p)^{m-k}\frac{\lambda^m\e^{-\lambda}}{m!}}{\sum_{n=k}^{\infty}\frac{\lambda^n\e^{-\lambda}}{n!}C_n^k p^k(1-p)^{n-k}}
+=\frac{(\lambda(1-p))^{m-k}\e^{-(\lambda(1-p))}}{(m-k)!}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设 $X$ 的概率密度函数为 $f(x)=(1+\theta)x^{\theta}$，$0<x<1$. 现考虑假设检验问题 $H_0:\theta=5\leftrightarrow H_1:\theta=3$. 该检验的否定域为 $X>1/2$，则犯第一类错误的概率和第二类错误的概率分别为多少？
+\end{examq}
+\begin{examans}
+由犯第一类错误和犯第二类错误的定义可知，犯第一类错误的概率为
+\[
+P(X>1/2|\theta=5)=\int_{1/2}^{1}(1+5)x^5\dd x=1-\frac{1}{2^6}=0.984375;
+\]
+犯第二类错误的概率为
+\[
+P(X<1/2|\theta=3)=\int_{0}^{1/2}(1+3)x^3\dd x=\frac{1}{2^4}=0.0625.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（6分）已知一批零件的长度 $X$（单位：cm）服从正态分布 $N(\mu,1)$，从中随机抽取 16 个零件，得到长度的平均值为 40\,cm，试求 $\mu$ 的置信水平为 0.95 的置信区间？
+\end{examq}
+\begin{examans}
+$\mu$ 的置信水平为 0.95 的置信区间为 $[\bar{x}-u_{0.025}/\sqrt{n},\ \bar{x}+u_{0.025}/\sqrt{n}]$，即
+\[
+\Bigl[40-\frac{1.96}{4},\ 40+\frac{1.96}{4}\Bigr]=[39.51,\ 40.49].
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（8分）设 $X_1,\dots,X_n$ 是来自总体 $X$ 的独立同分布样本，且都只取正值，试求数学期望：
+\[
+E\left(\frac{X_1}{\sum_{i=1}^{n}X_i}\right).
+\]
+\end{examq}
+\begin{examans}
+\[
+E\left(\frac{X_1}{\sum_{i=1}^{n}X_i}\right)=\frac{1}{n}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（8分）某工厂为了保证设备正常工作，需配备适量的维修工人（工人配备多了就浪费，配备少了又要影响生产），现有同类型设备 300 台，各台工作是相互独立的，发生故障的概率都是 0.01. 在通常情况下一台设备的故障可由一个人来处理（我们也只考虑这种情况），问至少需配备多少工人，才能保证设备发生故障但不能及时维修的概率小于 0.01？
+\end{examq}
+\begin{examans}
+设发生故障的设备数为 $X$ 和维修工人人数为 $k$，则 $X\sim B(300,0.01)$，由题意可知
+\[
+P(X\le k)=\sum_{i=0}^{k}C_{300}^{i}\,0.01^{i}\,0.99^{300-i}\ge 0.99
+\]
+由泊松分布近似可知
+\[
+P(X\le k)\approx\sum_{i=0}^{k}\frac{3^i}{i!}\e^{-3}\ge 0.99
+\]
+计算可知，$k=8$，至少需配备 8 工人，才能保证设备发生故障但不能及时维修的概率小于 0.01.
+
+注：此题也可以用正态分布近似计算 $k=8$。
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20分）}
+\begin{examq}
+设随机向量 $(\xi,\eta)$ 服从区域 $D$ 上的均匀分布，其中 $D$ 是由直线 $y=x$，$x=0$，$y=1$ 所围成的区域. 试求：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\xi,\eta)$ 的联合密度 $p(x,y)$；
+\item $(\xi,\eta)$ 的边缘密度 $p_1(x)$ 和 $p_2(y)$；
+\item 条件密度 $p(x|\eta=y)$；
+\item $E(\xi|\eta=y)$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) $(\xi,\eta)$ 的联合密度为 $p(x,y)=2$，$0<x\le y<1$；$p(x,y)=0$，其它.
+
+(2) $\xi$ 的边缘密度 $p_1(x)=\int_x^1 2\dd y=2(1-x)$，$0<x<1$；
+$\eta$ 的边缘密度 $p_2(y)=\int_0^y 2\dd x=2y$，$0<y<1$.
+
+(3) 当 $0<y<1$ 时，条件密度 $p(x|\eta=y)=\frac{p(x,y)}{p_2(y)}=\frac{1}{y}$，$0<x\le y$.
+
+(4) $E(\xi|\eta=y)=\int_0^y x\,p(x|\eta=y)\dd x=\int_0^y\frac{x}{y}\dd x=\frac{y}{2}$.
+\end{examans}
+
+\section*{三、（15分）}
+\begin{examq}
+设总体 $X$ 的概率分布如下表，其中 $0<\theta<1$ 为未知参数. 现从此总体中随机抽取 100 个样本，发现有 17 个样本取值为 0，33 个样本取值为 1，50 个样本取值为 2.
+\begin{center}
+\begin{tabular}{c|ccc}
+\hline
+$X$ & 0 & 1 & 2 \\
+\hline
+$P$ & $\frac{\theta}{4}$ & $1-\theta$ & $\frac{3\theta}{4}$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\theta$ 的矩估计 $\hat\theta_1$ 和极大似然估计 $\hat\theta_2$；并分别计算相应的估计值。
+\item $\hat\theta_1$ 和 $\hat\theta_2$ 是否是无偏的？若否，请修正。
+\item 请问修正后的估计那个（原文如此）更有效？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 由 $E(X)=0\times\frac{\theta}{4}+1\times(1-\theta)+2\times\frac{3\theta}{4}=1+\frac{\theta}{2}$ 可得，
+\[
+\hat\theta_1=2(\bar{X}-1),
+\]
+其中 $\bar{X}$ 是样本均值. 代入观测数据可知，$\hat\theta_1=0.66$.
+
+令 $n_i$ 表示样本中取值为 $i$ 的个数，$i=0,1,2$，则样本量 $n=n_0+n_1+n_2$. 那么似然函数为
+\[
+L(\theta)=\left(\frac{\theta}{4}\right)^{n_0}(1-\theta)^{n_1}\left(\frac{3\theta}{4}\right)^{n_2}.
+\]
+于是，解方程
+\[
+\frac{\partial\log(L(\theta))}{\partial\theta}=\frac{n_0}{\theta}-\frac{n_1}{1-\theta}+\frac{n_2}{\theta}=0,
+\]
+得到
+\[
+\hat\theta_2=\frac{n-n_1}{n}.
+\]
+代入观测数据可知，$\hat\theta_2=0.67$.
+
+(2) $E(\hat\theta_1)=E(2(\bar{X}-1))=2(E(\bar{X})-1)=2(E(X)-1)=\theta$，由此可知 $\hat\theta_1$ 是 $\theta$ 的无偏估计. $E(\hat\theta_2)=E(\frac{n-n_1}{n})=\frac{n-E(n_1)}{n}=\frac{n-n(1-\theta)}{n}=\theta$，所以 $\hat\theta_2$ 也是 $\theta$ 的无偏估计.
+
+(3) $E(X^2)=0\times\frac{\theta}{4}+1\times(1-\theta)+4\times\frac{3\theta}{4}=1+2\theta$，则 $Var(X)=E(X^2)-(E(X))^2=1+2\theta-(1+\frac{\theta}{2})^2=\theta-\frac{\theta^2}{4}$. 因此，
+\[
+Var(\hat\theta_1)=Var(2(\bar{X}-1))=4Var(\bar{X})=4Var(X)/n=\frac{4\theta-\theta^2}{n}.
+\]
+很容易算出 $Var(n_1)=n(1-\theta)\theta$，则
+\[
+Var(\hat\theta_2)=Var\Bigl(\frac{n-n_1}{n}\Bigr)=\frac{Var(n_1)}{n^2}=\frac{\theta-\theta^2}{n}.
+\]
+因为 $Var(\hat\theta_2)<Var(\hat\theta_1)$，所以估计 $\hat\theta_2$ 比 $\hat\theta_1$ 更有效.
+\end{examans}
+
+\section*{四、（10分）}
+\begin{examq}
+简$\cdot$奥斯汀（1775 - 1817），英国女作家，作品有：《理智与情感》，《傲慢与偏见》，《爱玛》等，在其身后，她的哥哥亨利主持了遗作《劝导》和《诺桑觉寺》两部作品出版。下面表格收集了代表作《理智与情感》，《爱玛》以及《劝导》前两章中常用代表词的出现频数，
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|ccc}
+\hline
+单词 & 理智与情感 & 爱玛 & 劝导 \\
+\hline
+a & 147 & 186 & 184 \\
+an & 25 & 26 & 40 \\
+this & 32 & 39 & 30 \\
+that & 94 & 105 & 59 \\
+\hline
+\end{tabular}
+\end{center}
+请问作品《理智与情感》，《爱玛》以及《劝导》之间在选择常用词比例是否存在差异？（$\alpha=0.05$）
+\end{examq}
+\begin{examans}
+设原假设为：作品《理智与情感》，《爱玛》以及《劝导》之间在选择常用词比例没有差异. 在原假设下，《理智与情感》，《爱玛》以及《劝导》选择常用词比例的期望值为 那么，检验统计量为，
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|ccc}
+\hline
+单词 & 理智与情感 & 爱玛 & 劝导 \\
+\hline
+a & 159.32368 & 190.33299 & 167.34333 \\
+an & 28.04343 & 33.50155 & 29.45502 \\
+this & 31.12513 & 37.18304 & 32.69183 \\
+that & 79.50776 & 94.98242 & 83.50982 \\
+\hline
+\end{tabular}
+\end{center}
+\[
+T=\sum_{i=1}^{2}\sum_{j=1}^{3}\frac{(n_{ij}-E(n_{ij}))^2}{E(n_{ij})}=19.722,
+\]
+（求和上限 2 原文如此）自由度为 6. 由于 $T>\chi^2_{0.05}(6)=12.591$，则拒绝原假设，即作品《理智与情感》，《爱玛》以及《劝导》之间在选择常用词比例有显著差异.
+\end{examans}
+
+\section*{五、（15分）}
+\begin{examq}
+为比较甲和乙两处矿石的含灰率（\%），分别从甲、乙两处随机抽取矿石 6 块，甲处矿石含灰率数据是：17，14，18，13，19 和 15；而乙处矿石含灰率数据为：16，19，20，22，18 和 19. 假设两处矿石含灰率分别服从正态分布，且总体独立，均值和方差未知. 试根据以上数据判断：
+\begin{enumerate}[label=(\arabic*)]
+\item （6 分）在显著水平 0.05 下，甲、乙两处矿石含灰率的方差是否相等？
+\item （9 分）在显著水平 0.05 下，乙处矿石含灰率的平均量是否显著地高于甲处矿石含灰率的平均量？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+分别用 $X$ 和 $Y$ 表示甲和乙两处矿石的含灰率，且由题意知 $X\sim N(\mu_1,\sigma_1^2)$，$Y\sim N(\mu_2,\sigma_2^2)$. 利用数据可得，$\hat\mu_1=16$，$\hat\mu_2=19$，$\hat\sigma_1^2=5.6$ 和 $\hat\sigma_2^2=4$.
+
+(1) 假设检验问题为：$H_0:\sigma_1^2=\sigma_2^2\longleftrightarrow H_1:\sigma_1^2\ne\sigma_2^2$. $F$ 检验统计量为
+\[
+F=\frac{\hat\sigma_1^2}{\hat\sigma_2^2}=1.4,
+\]
+自由度为 $(5,5)$. 因为 $F_{0.025}(5,5)=7.146$ 和 $F_{0.975}(5,5)=1/F_{0.025}(5,5)=0.140$，所以 $F_{0.975}(5,5)<F<F_{0.025}(5,5)$，则接受原假设，即甲和乙两处矿石的含灰率的方差相等.
+
+(2) 假设检验问题为：$H_0:\mu_1=\mu_2\longleftrightarrow H_1:\mu_1<\mu_2$. 记 $S_w^2=(5\hat\sigma_1^2+5\hat\sigma_2^2)/10=4.8$，两样本 $t$ 检验统计量为
+\[
+T=\frac{\hat\mu_1-\hat\mu_2}{S_w\sqrt{1/6+1/6}}=-2.3717,
+\]
+自由度为 10. 因为 $t_{0.05}(10)=1.812$，所以 $T<-t_{0.05}(10)$，则拒绝原假设，即乙处矿石含灰率的平均量显著地高于甲处矿石含灰率的平均量.
+\end{examans}
+
+\section*{附录}
+分位数：$u_{0.025}=1.960$，$u_{0.05}=1.645$，$t_{0.025}(10)=2.228$，$t_{0.05}(10)=1.812$，$t_{0.025}(11)=2.201$，$t_{0.05}(11)=1.796$，$t_{0.025}(12)=2.178$，$t_{0.05}(12)=1.782$，$\chi^2_{0.05}(1)=3.841$，$\chi^2_{0.05}(2)=5.991$，$\chi^2_{0.05}(6)=12.591$，$F_{0.05}(5,5)=5.050$，$F_{0.025}(5,5)=7.146$，$F_{0.05}(6,6)=4.284$，$F_{0.025}(6,6)=5.820$.
+
+\end{document}

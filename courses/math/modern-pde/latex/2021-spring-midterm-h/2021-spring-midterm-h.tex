@@ -1,0 +1,410 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年春季学期微分方程 II（H）期中试卷}
+
+说明：在试卷正文中，我们始终假定 $\Omega\subset\R^n$ 为有界集且具有 $C^1$ 的边界 $\partial\Omega$．
+
+\begin{enumerate}
+\item
+\begin{examq}
+[15 分] Recall that for $u\in C^1(\bar\Omega)$ the Gauss-Green theorem states that
+\[
+\int_\Omega \frac{\partial u}{\partial x_i}dx=\int_{\partial\Omega}u(\nu\cdot e_i)d\sigma, \tag{1}
+\]
+where $\nu$ denotes the unit outward normal to $\partial\Omega$, $e_i$ denotes the $i$th coordinate vector of $\R^n$ and $d\sigma$ is the area element on $\partial\Omega$.
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+Show that for any $u\in W^{1,p}(\Omega)$, $v\in W^{1,q}(\Omega)$, where $1<p,q<\infty$ with $\frac1p+\frac1q=1$, we have the following Green's formula
+\[
+\int_\Omega u\frac{\partial v}{\partial x_i}dx=-\int_\Omega \frac{\partial u}{\partial x_i}v\,dx+\int_{\partial\Omega}uv(\nu\cdot e_i)d\sigma \tag{2}
+\]
+where the value of $u,v$ on the boundary $\partial\Omega$ is viewed as the Trace of $u$ and $v$.
+\end{examq}
+\begin{examans}
+Firstly, for $u,v\in C^1(\bar\Omega)$, we apply (1) to $uv$ and obtain (2). Then for $u\in W^{1,p}(\Omega)$, $v\in W^{1,q}(\Omega)$, there exist $u_m,v_\ell\in C^\infty(\bar\Omega)$ such that
+\begin{align*}
+u_m &\to u, &&\text{in } W^{1,p}(\Omega),\\
+v_\ell &\to v, &&\text{in } W^{1,q}(\Omega).
+\end{align*}
+For each $u_m,v_\ell\in C^\infty(\bar\Omega)$, there holds
+\[
+\int_\Omega u_m\frac{\partial v_\ell}{\partial x_i}dx=-\int_\Omega \frac{\partial u_m}{\partial x_i}v_\ell\,dx+\int_{\partial\Omega}u_mv_\ell(\nu\cdot e_i)d\sigma. \tag{4}
+\]
+Let $m,\ell\to\infty$. We have
+\begin{align*}
+&\left|\int_\Omega \frac{\partial u_m}{\partial x_i}v_\ell\,dx-\int_\Omega \frac{\partial u}{\partial x_i}v\,dx\right|
+\le \int_\Omega\left|\frac{\partial u_m}{\partial x_i}-\frac{\partial u}{\partial x_i}\right||v_\ell|dx+\int_\Omega\left|\frac{\partial u}{\partial x_i}(v_\ell-v)\right|dx\\
+&\qquad\le \|u_{m,x_i}-u_{x_i}\|_{L^p(\Omega)}\|v_\ell\|_{L^q(\Omega)}+\|u_{x_i}\|_{L^p(\Omega)}\|v_\ell-v\|_{L^q(\Omega)}\\
+&\qquad\to 0,\qquad \text{as } m,\ell\to\infty.
+\end{align*}
+Similarly,
+\[
+\int_\Omega u_m\frac{\partial v_\ell}{\partial x_i}dx\quad\to\quad\int_\Omega u\frac{\partial v}{\partial x_i}dx
+\]
+as $m,\ell\to\infty$. For the last term of (4), by H\"older inequality and Trace inequality
+\begin{align*}
+&\left|\int_{\partial\Omega}u_mv_\ell(\nu\cdot e_i)d\sigma-\int_{\partial\Omega}uv(\nu\cdot e_i)d\sigma\right|\le\int_{\partial\Omega}|u_mv_\ell-uv|d\sigma\\
+&\le\int_{\partial\Omega}\left(|u_m||v_\ell-v|+|u_m-u||v|\right)d\sigma\\
+&\le\|Tu_m\|_{L^p(\partial\Omega)}\|Tv_\ell-Tv\|_{L^q(\partial\Omega)}+\|Tu_m-Tu\|_{L^p(\partial\Omega)}\|Tv\|_{L^q(\partial\Omega)}\\
+&\le C\|u_m\|_{W^{1,p}(\Omega)}\|v_\ell-v\|_{W^{1,q}(\Omega)}+C\|u_m-u\|_{W^{1,p}(\Omega)}\|v\|_{W^{1,q}(\Omega)}\\
+&\to 0
+\end{align*}
+as $m,\ell\to\infty$. Therefore, letting $m,\ell\to\infty$ in (4) we obtain (2) for $u\in W^{1,p}(\Omega)$, $v\in W^{1,q}(\Omega)$.
+\end{examans}
+\item
+\begin{examq}
+Similarly, we have
+\[
+\int_\Omega u\Delta v\,dx=-\int_\Omega\langle Du,Dv\rangle dx+\int_{\partial\Omega}u\frac{\partial v}{\partial\nu}d\sigma \tag{3}
+\]
+for any $u,v\in H^2(\Omega)$.
+\end{examq}
+\begin{examans}
+For $u,v\in H^2(\Omega)$, we have $v_{x_i}=\frac{\partial v}{\partial x_i}\in H^1(\Omega)$. Then the trace of $v_{x_i}$ on $\partial\Omega$ is well defined and belongs to $L^2(\partial\Omega)$. Replacing $v$ by $v_{x_i}$ in (2), we have
+\[
+\int_\Omega u\frac{\partial^2 v}{\partial x_i^2}dx=-\int_\Omega\frac{\partial u}{\partial x_i}\frac{\partial v}{\partial x_i}dx+\int_{\partial\Omega}u\frac{\partial v}{\partial x_i}(\nu\cdot e_i)d\sigma. \tag{5}
+\]
+Then (3) follows from taking the sum of $i$ from $1$ to $n$ in (5) and noting that
+\[
+\frac{\partial v}{\partial\nu}=\langle Dv,\nu\rangle=\Big\langle\sum_{i=1}^n\frac{\partial v}{\partial x_i}e_i,\nu\Big\rangle.
+\]
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[15 分] For $2\le p<\infty$, apply the Green's formula (2) to prove the interpolation inequality
+\[
+\|Du\|^2_{L^p(\Omega)}\le C\|u\|_{L^p(\Omega)}\|D^2u\|_{L^p(\Omega)} \tag{6}
+\]
+for $u\in W^{2,p}_0(\Omega)$, where $C>0$ is a constant independent of $u$.
+\end{examq}
+\begin{examans}
+For $u\in W^{2,p}_0(\Omega)$, where $2\le p<\infty$, we have $Du\in L^p(\Omega)$ and $Du|Du|^{p-2}\in L^q(\Omega)$ where $\frac1p+\frac1q=1$. Apply Green's formula (2), we have
+\begin{align*}
+\int_\Omega|Du|^pdx&=\sum_{i=1}^n\int_\Omega\langle u_{x_i},u_{x_i}|Du|^{p-2}\rangle dx\\
+&=-\sum_{i=1}^n\int_\Omega uD_{x_i}\left(u_{x_i}|Du|^{p-2}\right)dx+\int_{\partial\Omega}uu_{x_i}|Du|^{p-2}(\nu\cdot e_i)d\sigma. \tag{7}
+\end{align*}
+The second term on the right hand side of (7) vanishes since $u\in W^{2,p}_0(\Omega)$ implies that the Trace of $u$ vanishes on the boundary $\partial\Omega$ and the trace inequality implies
+\begin{align*}
+\left|\int_{\partial\Omega}uu_{x_i}|Du|^{p-2}(\nu\cdot e_i)d\sigma\right|&\le\int_{\partial\Omega}|u||Du|^{p-1}d\sigma\\
+&\le\|Tu\|_{L^p(\partial\Omega)}\|T(Du)\|^{p-1}_{L^p(\partial\Omega)}\\
+&\le C\|Tu\|_{L^p(\partial\Omega)}\|u\|^{p-1}_{W^{2,p}(\Omega)}=0. \tag{8}
+\end{align*}
+On the other hand, for $u\in W^{2,p}_0(\Omega)$ we have（similar with Evans 书第 5 章习题 18）
+\begin{align*}
+\sum_{i=1}^nD_{x_i}\left(u_{x_i}|Du|^{p-2}\right)&=\Delta u|Du|^{p-2}+(p-2)\sum_{i=1}^nu_{x_i}|Du|^{p-3}D_{x_i}|Du|\\
+&=\Delta u|Du|^{p-2}+(p-2)\sum_{i=1}^nu_{x_i}|Du|^{p-4}\langle Du,D_{x_i}Du\rangle \tag{9}
+\end{align*}
+Using (8), (9) and applying the generalized H\"older inequality to (7) imply that
+\begin{align*}
+\int_\Omega|Du|^pdx&\le C\int_\Omega|u||D^2u||Du|^{p-2}dx\\
+&\le C\left(\int_\Omega|u|^pdx\right)^{1/p}\left(\int_\Omega|Du|^pdx\right)^{1/p}\left(\int_\Omega|Du|^pdx\right)^{\frac{p-2}{p}}
+\end{align*}
+（上式第二个因子原文如此）which is equivalent to (6).
+\end{examans}
+
+\item
+\begin{examq}
+[15 分] Show that $H^1(\R^n)=H^1_0(\R^n)$.
+\end{examq}
+\begin{examans}
+Let $\xi\in C^\infty(\R_+)$ be a cut-off function satisfying (see e.g., \S5.5 in Evans)
+\[
+\xi(t)\equiv1\ \ \text{if } 0\le t\le1,\qquad \xi(t)=0\ \text{if } t\ge2,\qquad 0\le\xi\le1
+\]
+and the derivative $|\xi'(t)|\le C$. Let $u\in H^1(\R^n)$.
+
+\underline{Step 1.} We consider $u^{(R)}(x)=u(x)\xi(|x|/R)$, which vanishes on $\{|x|>2R\}$ and still belongs to $H^1(\R^n)$. Leibniz's formula implies
+\[
+u^{(R)}_{x_i}(x)=u_{x_i}(x)\xi\Big(\frac{|x|}{R}\Big)+u(x)\xi'\Big(\frac{|x|}{R}\Big)\frac{x_i}{|x|R}.
+\]
+\begin{align*}
+\|u^{(R)}-u\|^2_{H^1(\R^n)}&=\int_{\R^n}|u^{(R)}-u|^2dx+\sum_{i=1}^n\int_{\R^n}|u^{(R)}_{x_i}-u_{x_i}|^2dx\\
+&=\int_{|x|>R}|u^{(R)}-u|^2dx+\sum_{i=1}^n\int_{|x|>R}|u^{(R)}_{x_i}-u_{x_i}|^2dx\\
+&\le C\int_{|x|>R}\left(|u|^2+|Du|^2\right)dx\ \to\ 0
+\end{align*}
+as $R\to\infty$ since $u\in H^1(\R^n)$.
+
+\underline{Step 2.} Next, we consider mollification of $u^{(R)}(x)$:
+\[
+u^{(R)}_\varepsilon(x)=[\eta_\varepsilon*u^{(R)}](x),
+\]
+where $\eta_\varepsilon$ is the mollifier (see Appendix C.5 of Evans book). Then 定理 1 in \S5.3 of Evans book implies that $u^{(R)}_\varepsilon(x)\in C^\infty_c(\R^n)$ and converges to $u^{(R)}(x)$ as $\varepsilon\to0$ in $H^1(V)$ for any compact subset $V\subset\subset\R^n$.
+
+For any small $\delta>0$, we first choose a large $k\in\mathbb{N}$ such that $\|u^{(k)}-u\|_{H^1}<\delta/2$, then choose a small $\varepsilon=\varepsilon(k)$ such that $\|u^{(k)}_{\varepsilon(k)}-u^{(k)}\|_{H^1}<\delta/2$. Then $u_k(x):=u^{(k)}_{\varepsilon(k)}(x)\in C^\infty_c(\R^n)$ is a sequence of functions in $C^\infty_c(\R^n)$ converging to $u\in H^1(\R^n)$. By definition, this means that $H^1(\R^n)=H^1_0(\R^n)$.
+
+\underline{注：}也可先做磨光，再取截断，即 Step 2 与 Step 1 次序可交换．
+\end{examans}
+
+\item
+\begin{examq}
+[20 分]
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+叙述 Sobolev inequality for $p>n$.
+\end{examq}
+\begin{examans}
+Let $\Omega$ be a bounded open set with a $C^1$ boundary $\partial\Omega$. Assume $u\in W^{1,p}(\Omega)$ for $n>p$（原文如此）. Then $u$ has a continuous version, still denoted by $u$, satisfying
+\[
+\|u\|_{C^{0,\gamma}(\bar\Omega)}\le C\|u\|_{W^{1,p}(\Omega)}
+\]
+for some constant $C=C(n,p,\Omega)$, where $\gamma=1-n/p$.
+\end{examans}
+\item
+\begin{examq}
+叙述 Rellich-Kondrachov Compactness Theorem 定理内容
+\end{examq}
+\begin{examans}
+Let $\Omega$ be a bounded open set with a $C^1$ boundary $\partial\Omega$. Suppose $1\le p<n$. Then $W^{1,p}(\Omega)\subset\subset L^q(\Omega)$ for each $1\le q<p^*$.
+\end{examans}
+\item
+\begin{examq}
+Applying the fact $W^{1,p}(\Omega)\subset\subset L^p(\Omega)$, $1\le p\le\infty$ to show $W^{2,p}(\Omega)\subset\subset W^{1,p}(\Omega)$.
+\end{examq}
+\begin{examans}
+Let $\{u_m\}_{m=1}^\infty$ be a bounded sequence in $W^{2,p}(\Omega)$. We need to show that a subsequence $\{u_{m_j}\}_{j=1}^\infty\subset\{u_m\}_{m=1}^\infty$ converges to a function $u$ in $W^{1,p}(\Omega)$. Since both $\{u_m\}_{m=1}^\infty$ and $\{D^\alpha u_m\}_{m=1}^\infty$ are bounded in $W^{1,p}(\Omega)$, where $\alpha$ is a multi-index with $|\alpha|=1$, the compactness of $W^{1,p}(\Omega)\subset\subset L^p(\Omega)$ implies that, after passing to a subsequence,
+\begin{align*}
+u_m&\to u, &&\text{in } L^p(\Omega)\\
+D^\alpha u_m&\to v_\alpha, &&\text{in } L^p(\Omega)
+\end{align*}
+as $m\to\infty$. We claim that $v_\alpha$ is the weak derivative of $u$. Indeed, for each test function $\phi\in C^\infty_c(\Omega)$, we have
+\[
+\int_\Omega u_mD^\alpha\phi\,dx=-\int_\Omega D^\alpha u_m\phi
+\]
+for each $m=1,2,\cdots$. Letting $m\to\infty$ yields that
+\[
+\int_\Omega uD^\alpha\phi\,dx=-\int_\Omega v_\alpha\phi.
+\]
+So we conclude that $v_\alpha=D^\alpha u$ is the weak derivative of $u$. In particular, we have that (after passing to a subsequence) $u_m\to u$ in $W^{1,p}(\Omega)$.
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[15 分] Show that there exists a constant $C>0$ depending on $\Omega$, $n$ and $1\le p<\infty$ such that
+\[
+\|u\|_{W^{1,p}(\Omega)}\le C\left(\|Du\|_{L^p(\Omega)}+\|Tu\|_{L^p(\partial\Omega)}\right)
+\]
+for any $u\in W^{1,p}(\Omega)$, where $T:W^{1,p}(\Omega)\to L^p(\partial\Omega)$ denotes the trace operator.
+\end{examq}
+\begin{examans}
+We argue by contradiction. Were the stated estimate false, for each integer $k=1,\cdots$, there would exist a function $u_k\in W^{1,p}(\Omega)$ satisfying
+\[
+\|u_k\|_{W^{1,p}(\Omega)}\ge k\left(\|Du_k\|_{L^p(\Omega)}+\|Tu_k\|_{L^p(\partial\Omega)}\right).
+\]
+We normalize $u_k$ by considering $v_k=u_k(\|u_k\|_{W^{1,p}(\Omega)})^{-1}$. Then
+\[
+\|v_k\|_{W^{1,p}(\Omega)}=1,\quad \|Dv_k\|_{L^p(\Omega)}\le1/k\to0,\quad \|Tv_k\|_{L^p(\partial\Omega)}\le1/k\to0 \tag{10}
+\]
+\underline{Step 1.} The compactness of $W^{1,p}(\Omega)\subset\subset L^p(\Omega)$ implies that there exists a subsequence $\{v_{k_j}\}_{j=1}^\infty$ of $\{v_k\}_{k=1}^\infty$ and a function $v\in L^p(\Omega)$ such that
+\[
+v_{k_j}\to v\qquad\text{in } L^p(\Omega).
+\]
+Moreover, for each $\phi\in C^\infty_c(\Omega)$,
+\[
+\int_\Omega v\phi_{x_i}dx=\lim_{k_j\to\infty}\int_\Omega v_{k_j}\phi_{x_i}dx=-\lim_{k_j\to\infty}\int_\Omega v_{k_j,x_i}\phi\,dx=0.
+\]
+Consequently $v\in W^{1,p}(\Omega)$ with $Dv=0$ a.e.\ and
+\begin{align*}
+\|v\|^p_{L^p(\Omega)}&=\lim_{k_j\to\infty}\|v_{k_j}\|^p_{L^p(\Omega)}\\
+&=\lim_{k_j\to\infty}\left(\|v_k\|^p_{W^{1,p}(\Omega)}-\int_\Omega|Dv_k|^pdx\right)=1.
+\end{align*}
+\underline{Step 2.} On the other hand,
+\begin{align*}
+\|Tv-Tv_{k_j}\|^p_{L^p(\partial\Omega)}&\le C\|v-v_{k_j}\|^p_{W^{1,p}(\Omega)}\\
+&=C\left(\|v-v_{k_j}\|^p_{L^p(\Omega)}+\|Dv-Dv_{k_j}\|^p_{L^p(\Omega)}\right)\\
+&=C\left(\|v-v_{k_j}\|^p_{L^p(\Omega)}+\|Dv_{k_j}\|^p_{L^p(\Omega)}\right)\\
+&\to0,\qquad\text{as } k_j\to\infty.
+\end{align*}
+This together with the third inequality of (10) implies that $Tv=0$. Since $v\in W^{1,p}(\Omega)$ and $\partial\Omega$ is $C^1$, $Tv=0$ implies that $v\in W^{1,p}_0(\Omega)$. Then by Poincar\'e inequality we have $\|v\|_{L^p(\Omega)}\le C\|Dv\|_{L^p(\Omega)}=0$, contradicting with $\|v\|_{L^p(\Omega)}=1$.
+\end{examans}
+
+\item
+\begin{examq}
+[15 分] Consider the bilinear form
+\[
+B[u,v]=\int_\Omega\left(\sum_{i,j=1}^na^{ij}u_{x_i}v_{x_j}+\sum_{i=1}^nb^iu_{x_i}v+cuv\right)dx
+\]
+for $u,v\in H^1_0(\Omega)$, where $a^{ij},b^i,c\in L^\infty(\Omega)$, $a^{ij}=a^{ji}$ and $(a^{ij}(x))\ge\theta I>0$ a.e.\ $x\in\Omega$. Prove that there exist constants $\alpha,\beta>0$ and $\gamma\ge0$ such that
+\begin{align*}
+|B[u,v]|&\le\alpha\|u\|_{H^1_0(\Omega)}\|v\|_{H^1_0(\Omega)}, \tag{11}\\
+\beta\|u\|^2_{H^1_0(\Omega)}&\le B[u,u]+\gamma\|u\|^2_{L^2(\Omega)}. \tag{12}
+\end{align*}
+for all $u,v\in H^1_0(\Omega)$.
+\end{examq}
+\begin{examans}
+See Theorem 2 in \S6.2 of Evans book
+\end{examans}
+
+\item
+\begin{examq}
+[15 分] Let
+\[
+Lu=-\sum_{i,j=1}^n\left(a^{ij}(x)u_{x_i}\right)_{x_j}+c(x)u, \tag{13}
+\]
+where $a^{ij},c\in L^\infty(\Omega)$, $a^{ij}=a^{ji}$ and $(a^{ij}(x))\ge\theta I>0$ a.e.\ $x\in\Omega$.
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+Show that there exists a constant $\mu\ge0$ such that for each $f\in H^{-1}(\Omega)$ and $g\in H^1(\Omega)$, the boundary-value problem
+\[
+\begin{cases}
+Lu=f & \text{in } \Omega\\
+u=g & \text{on } \Omega\text{（原文如此）},
+\end{cases} \tag{14}
+\]
+has a unique weak solution $u\in H^1(\Omega)$, provided that $c(x)\ge-\mu$, $x\in\Omega$.
+\end{examq}
+\begin{examans}
+\underline{Step 1.} Let
+\[
+B[u,v]=\int_\Omega\left(\sum_{i,j=1}^na^{ij}u_{x_i}v_{x_j}+cuv\right)dx
+\]
+be the bilinear form w.r.t the operator (13). From the proof of (12), we see that
+\[
+\theta\|Du\|^2_{L^2}\le B[u,u]-\int_\Omega c(x)u^2dx
+\]
+If $c(x)\ge0$, then $\theta\|Du\|^2_{L^2}\le B[u,u]$. If $\mu_0=-\inf_{x\in\Omega}c(x)>0$, then
+\begin{align*}
+\theta\|Du\|^2_{L^2}&\le B[u,u]-\int_\Omega c(x)u^2dx\\
+&\le B[u,u]+\mu_0\|u\|^2_{L^2}\\
+&\le B[u,u]+\mu_0c_0\|Du\|^2_{L^2},
+\end{align*}
+where we used the Poincar\'e inequality
+\[
+\|u\|_{L^2(\Omega)}\le c_0\|Du\|_{L^2(\Omega)} \tag{15}
+\]
+for $u\in H^1_0(\Omega)$. When $\mu_0$ satisfies $\theta>\mu_0c_0$, then
+\[
+B[u,u]\ \ge\ (\theta-\mu_0c_0)\|Du\|^2_{L^2}\ \ge\ \frac{\theta-\mu_0c_0}{1+c_0}\|u\|^2_{H^1_0(\Omega)}.
+\]
+Therefore, for any constant $\mu$ satisfying $\theta>\mu c_0$, the bilinear form $B[u,v]$ satisfies the condition of Lax-Milgram theorem, provided that $c(x)\ge-\mu$.
+
+\underline{Step 2.} Let $\tilde u=u-g$. The problem (14) is equivalent to
+\[
+\begin{cases}
+L\tilde u=f-Lg & \text{in } \Omega\\
+\tilde u=0 & \text{on } \Omega\text{（原文如此）}.
+\end{cases} \tag{16}
+\]
+Note that $f-Lg\in H^{-1}(\Omega)$. The Lax-Milgram theorem implies that there exists a unique weak solution $\tilde u\in H^1_0(\Omega)$ to the problem (16). In particular, $u=\tilde u+g\in H^1(\Omega)$ is the unique weak solution to the problem (14).
+\end{examans}
+\item
+\begin{examq}
+Show that the solution $u\in H^1(\Omega)$ in (a) satisfies
+\[
+\|u\|_{H^1(\Omega)}\le C\left(\|g\|_{H^1(\Omega)}+\|f\|_{H^{-1}(\Omega)}\right).
+\]
+\end{examq}
+\begin{examans}
+From the energy estimate in (a),
+\begin{align*}
+\frac{\theta-\mu c_0}{1+c_0}\|\tilde u\|^2_{H^1}&\le B[\tilde u,\tilde u]=\langle f-Lg,\tilde u\rangle\\
+&\le\|f-Lg\|_{H^{-1}(\Omega)}\|\tilde u\|_{H^1_0}\\
+&\le C\left(\|f\|_{H^{-1}}+\|g\|_{H^1}\right)\|\tilde u\|_{H^1_0}.
+\end{align*}
+This implies that
+\[
+\|u\|_{H^1}=\|\tilde u+g\|_{H^1}\le C\left(\|f\|_{H^{-1}}+\|g\|_{H^1}\right).
+\]
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

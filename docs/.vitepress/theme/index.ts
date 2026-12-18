@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useRoute } from 'vitepress'
 import { nextTick, onMounted, watch } from 'vue'
 import katex from 'katex'
+import 'katex/contrib/mhchem'
 import 'katex/dist/katex.min.css'
 import './custom.css'
 
@@ -27,6 +28,7 @@ const macros = {
   '\\mathds': '\\mathbb{#1}',
   '\\dddot': '\\overset{\\boldsymbol{\\cdots}}{#1}',
   '\\cnum': '\\text{\\textcircled{#1}}',
+  '\\circled': '\\text{\\textcircled{#1}}',
   '\\xLongrightarrow': '\\xRightarrow',
   '\\xLongleftarrow': '\\xLeftarrow',
   '\\xLongleftrightarrow': '\\xLeftrightarrow',

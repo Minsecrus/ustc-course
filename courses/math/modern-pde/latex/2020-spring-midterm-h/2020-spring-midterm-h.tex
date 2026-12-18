@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2020 年春季学期微分方程 II（H）期中试卷}
+
+说明：请完成不少于五个题，成绩取分数最高的五个题之和；开卷考试。
+
+\begin{enumerate}
+\item
+\begin{examq}
+[20 分]
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Omega=B(0,\frac12)=\{x\in\R^n:\ |x|<1/2\}$ be a ball of radius $1/2$ in $\R^n$. Consider the function $u(x)=\log|\log|x||$. Such a function is smooth in the domain $\Omega\setminus\{0\}$ but approaches $\infty$ as $|x|$ goes to zero. Whether $u(x)$ belongs to some Sobolev space $W^{1,p}(\Omega)$? If so, for which values of $p$ does $u(x)$ belong to Sobolev space $W^{1,p}(\Omega)$?
+\item Let $\Omega=\{0<x<1,\ 0<y<x^4\}$. Show that the function $u(x,y)=1/x$ belongs to $H^1(\Omega)$, but does not belong to $L^5(\Omega)$. Is this consistent with the Sobolev embedding theorem?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[20 分] Let $\Omega\subset\R^n$ be a bounded open set. Prove the following properties of Sobolev spaces.
+\begin{enumerate}[label=(\alph*)]
+\item Let $u\in W^{1,p}(\Omega)$ and $v\in W^{1,q}_0(\Omega)$, where $1<p,q<\infty$ satisfies $\frac1p+\frac1q=1$. Then
+\[
+\int_\Omega D^\alpha u v\dd x=-\int_\Omega uD^\alpha v\dd x,\qquad |\alpha|=1.
+\]
+\item Assume $u\in W^{1,p}_0(\Omega)$, $1\le p<\infty$. Let $\bar u$ be the zero extension of $u$ to $\R^n\setminus\Omega$ i.e., we define
+\[
+\bar u(x):=\begin{cases} u(x), & x\in\Omega\\ 0, & x\in\R^n\setminus\Omega\end{cases}
+\]
+Show that $\bar u\in W^{1,p}_0(\tilde\Omega)$ for any open set $\tilde\Omega$ satisfying $\Omega\subset\subset\tilde\Omega$.
+\item Given two nonnegative functions $u,v\in W^{1,p}(\Omega)$, we define $\omega(x)=\min\{u(x),v(x)\}$ for $x\in\Omega$. Then $\omega\in W^{1,p}(\Omega)$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[20 分] Let $B=B(0,1)$ be an open unit ball centered at the origin, and denote $B^+=B\cap\{x_n>0\}$ and $B^-=B\cap\{x_n<0\}$. Given $u\in W^{1,p}(B^+)$, $1\le p\le\infty$, we consider the reflection of $u$ across the plane $\{x_n=0\}$, i.e., we set
+\[
+\bar u(x):=\begin{cases} u(x), & x\in B^+\\ u(x_1,\cdots,x_{n-1},-x_n), & x\in B^-\end{cases}
+\]
+Show that $\bar u\in W^{1,p}(B)$ and
+\[
+\|\bar u\|_{W^{1,p}(B)}\le 2\|u\|_{W^{1,p}(B^+)}.
+\]
+(Hint: write down the weak derivatives of $\bar u$; you may need to use a cut-off function.)
+\end{examq}
+
+\item
+\begin{examq}
+[20 分] Let $\Omega\subset\R^n$ be a bounded open set with a $C^1$ boundary.
+\begin{enumerate}[label=(\alph*)]
+\item Show that $H^2(\Omega)\subset\subset H^1(\Omega)$ (Hint: use the fact $H^1(\Omega)\subset\subset L^2(\Omega)$).
+\item For any $\varepsilon>0$, prove that there exists a constant $C_\varepsilon>0$ such that
+\[
+\|Du\|_{L^2(\Omega)}\le\varepsilon\|u\|_{H^2(\Omega)}+C_\varepsilon\|u\|_{L^2(\Omega)}
+\]
+holds for all $u\in H^2(\Omega)$, by a contradiction argument based on the compact embedding in item (a).
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[20 分] Let $\Omega\subset\R^n$ be a bounded open set with $C^1$ boundary $\partial\Omega$. Assume that $a^{ij},b^i,c\in L^\infty(\Omega)$ and
+\[
+a^{ij}=a^{ji}\quad (i,j=1,\cdots,n),\qquad (a^{ij}(x))\ge\theta\mathrm{I}>0\ \text{a.e. } x\in\Omega.
+\]
+Let $L$ denote a second-order elliptic partial differential operator of divergence form
+\[
+Lu=-\sum_{i,j=1}^n\bigl(a^{ij}(x)u_{x_i}\bigr)_{x_j}+\sum_{i=1}^n b^i(x)u_{x_i}+c(x)u.
+\]
+Suppose that the uniqueness of weak solution to the following Dirichlet boundary value problem
+\begin{equation}\tag{1}
+\begin{cases} Lu=f & \text{in } \Omega\\ u=g & \text{on } \partial\Omega\end{cases}
+\end{equation}
+holds for each $f\in H^{-1}(\Omega)$ and $g\in H^1(\Omega)$. Show that there exists a constant $C>0$ such that the unique weak solution $u\in H^1(\Omega)$ of (1) satisfies
+\[
+\|u\|_{H^1(\Omega)}\le C\bigl(\|f\|_{H^{-1}(\Omega)}+\|g\|_{H^1(\Omega)}\bigr).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+[20 分] Let $\Omega\subset\R^n$ be a bounded open set. Assume that $a^{ij},b^i,c\in L^\infty(\Omega)$ and
+\[
+a^{ij}=a^{ji}\quad (i,j=1,\cdots,n),\qquad (a^{ij}(x))\ge\theta\mathrm{I}>0\ \text{a.e. } x\in\Omega.
+\]
+Let $L$ denote a second-order elliptic partial differential operator of divergence form
+\[
+Lu=-\sum_{i,j=1}^n\bigl(a^{ij}(x)u_{x_i}\bigr)_{x_j}+\sum_{i=1}^n b^i(x)u_{x_i}+c(x)u.
+\]
+Prove that either ($\alpha$) for each $f\in H^{-1}(\Omega)$ there exists a unique weak solution of
+\[
+\begin{cases} Lu=f & \text{in } \Omega\\ u=0 & \text{on } \partial\Omega,\end{cases}
+\]
+or else ($\beta$) there exists a nonzero weak solution of
+\[
+\begin{cases} Lu=0 & \text{in } \Omega\\ u=0 & \text{on } \partial\Omega.\end{cases}
+\]
+\end{examq}
+\end{enumerate}
+\end{document}

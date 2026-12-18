@@ -103,8 +103,8 @@ title: "2023 年秋季学期几何学基础期中试卷（A 卷）参考解答"
   = \frac{c^2}{\sqrt{\|x - y\|^2 + \|c\|^2} + \|x - y\|}
   \ge \frac{c^2}{\sqrt{4d^2 + c^2} + 2d} \quad (\triangleq \delta).</span></p>
 <p>3. 反例：</p>
-<p><span class="tex-math">\|(x_1, x_2)\|_1 \triangleq |x_1| + |x_2|</span>，<span class="tex-math">E = \{(0, 0), (1, 1)\}</span>，<span class="tex-math">c = (-1, 1)</span>。</p>
-<p><span class="tex-math">\|(x_1, x_2)\|_\infty \triangleq \max\{|x_1|, |x_2|\}</span>，<span class="tex-math">E = \{(0, 0), (1, 0)\}</span>，<span class="tex-math">c = \left(0, \dfrac{1}{2}\right)</span>。</p>
+<p>① <span class="tex-math">\|(x_1, x_2)\|_1 \triangleq |x_1| + |x_2|</span>，<span class="tex-math">E = \{(0, 0), (1, 1)\}</span>，<span class="tex-math">c = (-1, 1)</span>。</p>
+<p>② <span class="tex-math">\|(x_1, x_2)\|_\infty \triangleq \max\{|x_1|, |x_2|\}</span>，<span class="tex-math">E = \{(0, 0), (1, 0)\}</span>，<span class="tex-math">c = \left(0, \dfrac{1}{2}\right)</span>。</p>
 </div>
 
 ## 六、（10+5 分）
@@ -117,30 +117,30 @@ title: "2023 年秋季学期几何学基础期中试卷（A 卷）参考解答"
 <table>
 <tbody>
 <tr>
-<td style="text-align: left;"><span class="tex-math">\dfrac{x^2}{\alpha^2} + \dfrac{y^2}{\beta^2} = 1,\ \alpha, \beta \in \mathbb{R}</span></td>
+<td style="text-align: left;">① <span class="tex-math">\dfrac{x^2}{\alpha^2} + \dfrac{y^2}{\beta^2} = 1,\ \alpha, \beta \in \mathbb{R}</span></td>
 <td style="text-align: left;">参数方程：<span class="tex-math">x(t) = \alpha \dfrac{t^2 - 1}{t^2 + 1},\ y(t) = \beta \dfrac{2t}{t^2 + 1},\ t \in \mathbb{R}</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="tex-math">\dfrac{x^2}{\alpha^2} - \dfrac{y^2}{\beta^2} = 1,\ \alpha, \beta \in \mathbb{R}</span></td>
+<td style="text-align: left;">② <span class="tex-math">\dfrac{x^2}{\alpha^2} - \dfrac{y^2}{\beta^2} = 1,\ \alpha, \beta \in \mathbb{R}</span></td>
 <td style="text-align: left;">参数方程：<span class="tex-math">x(t) = \alpha \dfrac{t^2 + 1}{t^2 - 1},\ y(t) = \beta \dfrac{2t}{t^2 - 1},\ t \in \mathbb{R}</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="tex-math">\{y = kx\} \cup \{y = -kx\},\ 0 &lt; k \le 1</span></td>
+<td style="text-align: left;">③ <span class="tex-math">\{y = kx\} \cup \{y = -kx\},\ 0 &lt; k \le 1</span></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="tex-math">y = kx^2,\ k &gt; 0</span></td>
+<td style="text-align: left;">④ <span class="tex-math">y = kx^2,\ k &gt; 0</span></td>
 <td style="text-align: left;">参数方程：<span class="tex-math">x(t) = t,\ y(t) = kt^2,\ t \in \mathbb{R}</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="tex-math">x^2 = 0</span></td>
+<td style="text-align: left;">⑤ <span class="tex-math">x^2 = 0</span></td>
 <td style="text-align: left;">参数方程：<span class="tex-math">x(t) = 0,\ y(t) = t,\ t \in \mathbb{R}</span></td>
 </tr>
 </tbody>
 </table>
-<p>在类 、、、 中，<span class="tex-math">F \circ T\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = 0</span>，故 <span class="tex-math">T(x(t), y(t))</span> 是 <span class="tex-math">X</span> 的参数方程。</p>
-<p>设 <span class="tex-math">T \colon \mathbb{R}^2 \to \mathbb{R}^2</span> 的矩阵表示为 <span class="tex-math">T\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}</span>，则 <span class="tex-math tex-display">T(x(t), y(t)) = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} a x(t) + b y(t) \\ c x(t) + d y(t) \end{pmatrix}</span> 是有理函数向量，故 <span class="tex-math">T(x(t), y(t))</span> 是 、、、 情形 <span class="tex-math">X</span> 的有理参数方程。</p>
-<p>下证  情形不存在参数方程。不然，<span class="tex-math">\{y = kx\} \cup \{y = -kx\}</span> 存在有理参数方程 <span class="tex-math">x(t), y(t)</span>。由参数方程定义，存在无穷多 <span class="tex-math">t</span> 使得 <span class="tex-math">y(t) = kx(t)</span>，故（由于 <span class="tex-math">y(t), x(t)</span> 均为有理函数）<span class="tex-math">y(t) = kx(t)</span>，<span class="tex-math">\forall t \in \mathbb{R}</span>。同理 <span class="tex-math">y(t) = -kx(t)</span>，<span class="tex-math">\forall t \in \mathbb{R}</span>。矛盾！故  不存在参数方程。 <span class="tex-math">\square</span></p>
+<p>在类 ①、②、④、⑤ 中，<span class="tex-math">F \circ T\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = 0</span>，故 <span class="tex-math">T(x(t), y(t))</span> 是 <span class="tex-math">X</span> 的参数方程。</p>
+<p>设 <span class="tex-math">T \colon \mathbb{R}^2 \to \mathbb{R}^2</span> 的矩阵表示为 <span class="tex-math">T\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}</span>，则 <span class="tex-math tex-display">T(x(t), y(t)) = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} a x(t) + b y(t) \\ c x(t) + d y(t) \end{pmatrix}</span> 是有理函数向量，故 <span class="tex-math">T(x(t), y(t))</span> 是 ①、②、④、⑤ 情形 <span class="tex-math">X</span> 的有理参数方程。</p>
+<p>下证 ③ 情形不存在参数方程。不然，<span class="tex-math">\{y = kx\} \cup \{y = -kx\}</span> 存在有理参数方程 <span class="tex-math">x(t), y(t)</span>。由参数方程定义，存在无穷多 <span class="tex-math">t</span> 使得 <span class="tex-math">y(t) = kx(t)</span>，故（由于 <span class="tex-math">y(t), x(t)</span> 均为有理函数）<span class="tex-math">y(t) = kx(t)</span>，<span class="tex-math">\forall t \in \mathbb{R}</span>。同理 <span class="tex-math">y(t) = -kx(t)</span>，<span class="tex-math">\forall t \in \mathbb{R}</span>。矛盾！故 ③ 不存在参数方程。 <span class="tex-math">\square</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

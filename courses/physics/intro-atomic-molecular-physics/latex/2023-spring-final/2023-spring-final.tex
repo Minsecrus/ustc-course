@@ -1,0 +1,359 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期现代原子与分子物理导论期末试卷}
+
+\section*{已知公式与常数}
+玻尔磁矩 $\mu_B = h\times 14\ \mathrm{GHz/T}$，$h$ 是普朗克常数。
+
+投影定理 $\langle m'|\mathbf{V}|m\rangle = \dfrac{\mathbf{V}\cdot\mathbf{J}}{J(J+1)}\langle m'|\bm{J}|m\rangle$。
+
+类氢原子 $n$s 态波函数在原子核处分布 $\psi(0) = \dfrac{1}{\sqrt{\pi}}\left(\dfrac{Z}{na_0}\right)^{3/2}$，$a_0$ 为玻尔半径。
+
+\textbf{超精细结构 A、B 系数}：
+\[
+E = A\,\bm{I}\cdot\bm{J} + B\,\frac{3(\bm{I}\cdot\bm{J})^2+\frac{3}{2}(\bm{I}\cdot\bm{J})-I(I+1)J(J+1)}{2I(2I-1)J(2J-1)}
+\]
+当 $L=0$ 时，$A = \dfrac{4\mu_0}{3\pi}\mu_B g_I\mu_N\left(\dfrac{Z}{na_0}\right)^3$；
+
+当 $L\neq 0$ 时，$A = \dfrac{\mu_0}{2\pi}\mu_B g_I\mu_N\dfrac{1}{J(J+1)}\dfrac{1}{L+1/2}\left(\dfrac{Z}{na_0}\right)^3$。
+
+\textbf{Breit-Rabi 公式（忽略核磁矩）}：
+\[
+E_{F=I\pm 1/2} = -\frac{\Delta E_{hfs}}{2(2I+1)} \pm \frac{\Delta E_{hfs}}{2}\left(1+\frac{4mx}{2I+1}+x^2\right)^{\frac{1}{2}},
+\]
+这里，$x = \dfrac{g_J\mu_B B}{\Delta E_{hfs}}$，$\Delta E_{hfs}$ 是超精细分裂能量。
+
+\textbf{Rb 原子参数}：
+\begin{center}
+\begin{tabular}{ll}
+$^{87}$Rb 核自旋 & $I=3/2$\\
+$^{87}$Rb 基态超精细分裂频率 & $\Delta E/h = 6.8\ \mathrm{GHz}$
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.92\textwidth]{fig_01.png}
+
+图 1\quad CG 系数表
+\end{center}
+
+\section*{试题}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）考虑氢原子，根据首页给出的表达式和波函数形式，用 $\mu_B$、$\mu_0$、$\mu_N$、$g_I$ 和 $a_0$ 等参数表示 $1\mathrm{S}_{1/2}$，$2\mathrm{S}_{1/2}$，$2\mathrm{P}_{1/2}$ 和 $2\mathrm{P}_{3/2}$ 的超精细分裂能级差，以及四个超精细能级分裂的比值。
+\end{examq}
+\begin{examans}
+超精细分裂为 $E=A\bm{I}\cdot\bm{J}=E = A\bm{I}\cdot\bm{J} = \dfrac{1}{2}A[F(F+1)-I(I+1)-J(J+1)]$\quad（2 分）
+
+对 $n$S 态，$A_{nL,J}=\dfrac{4\mu_0}{3\pi}\mu_B g_I\mu_N\left(\dfrac{1}{na_0}\right)^3$，对 $n$P 态，$A_{nL,J}=\dfrac{\mu_0}{3\pi}\mu_B g_I\mu_N\dfrac{1}{J(J+1)}\left(\dfrac{1}{na_0}\right)^3$。
+
+对 $1\mathrm{S}_{1/2}$，$\Delta E = A_{10,1/2} = \dfrac{4\mu_0}{3\pi}\mu_B g_I\mu_N\left(\dfrac{1}{a_0}\right)^3$\quad（3 分）
+
+对 $2\mathrm{S}_{1/2}$，$\Delta E = A_{20,1/2} = \dfrac{\mu_0}{6\pi}\mu_B g_I\mu_N\left(\dfrac{1}{a_0}\right)^3$\quad（3 分）
+
+对 $2\mathrm{P}_{1/2}$，$\Delta E = A_{21,1/2} = \dfrac{\mu_0}{18\pi}\mu_B g_I\mu_N\left(\dfrac{1}{a_0}\right)^3$\quad（3 分）
+
+对 $2\mathrm{P}_{3/2}$，$\Delta E = 2A_{21,3/2} = \dfrac{\mu_0}{45\pi}\mu_B g_I\mu_N\left(\dfrac{1}{a_0}\right)^3$\quad（3 分）
+
+所以，四个能级的超精细分裂的比值为：$120:15:5:2$\quad（1 分）
+\end{examans}
+
+\item
+\begin{examq}
+考虑 $^{87}$Rb 原子，核磁矩的大小可以忽略。
+
+（a）（6 分）计算 $|5\mathrm{P}_{3/2}, F=2\rangle$ 的 $g$ 因子。
+
+（b）（8 分）在外磁场为 $B$ 时，$5\mathrm{S}_{1/2}\,|F=1, m_F=0\rangle$ 到 $5\mathrm{S}_{1/2}\,|F=2, m_F=0\rangle$ 的跃迁能量 $\Delta E$。当 $B=10^{-4}\ \mathrm{T}$ 时，请将 $\Delta E$ 中二阶塞曼效应（跃迁能量中与磁场大小成平方关系的部分）写成 $h\delta f$ 的形式，并给出 $\delta f$ 的数值结果（结果误差需要在 10\% 以内）。
+\end{examq}
+\begin{examans}
+（a）$H_B = -\bm{\mu}\cdot\bm{B} = g_F\mu_B\bm{F}\cdot\bm{B} = (g_J\mu_B\bm{J}-g_I\mu_N\bm{I})\cdot\bm{B}$
+
+在忽略核磁矩的情况下，由投影定理得：
+\[
+g_F = \frac{\bm{J}\cdot\bm{F}}{F(F+1)}g_J = \frac{F(F+1)+J(J+1)-I(I+1)}{2F(F+1)}g_J = \frac{g_J}{2}\quad\text{（2 分）}
+\]
+进一步由投影定理得：
+\[
+g_J = \frac{\bm{L}\cdot\bm{J}}{J(J+1)}g_L + \frac{\bm{S}\cdot\bm{J}}{J(J+1)}g_s = \frac{4}{3}\quad\text{（2 分）}
+\]
+综合得，$g_F = 2/3$\quad（2 分）
+
+（b）根据 Breit-Rabi 公式：
+\begin{align*}
+E_{F=2,m_F=0} &= -\frac{\Delta E_{hfs}}{2(2I+1)} + \frac{\Delta E_{hfs}}{2}\left(1+\left(\frac{g_J\mu_B B}{\Delta E_{hfs}}\right)^2\right)^{\frac{1}{2}}\\
+E_{F=1,m_F=0} &= -\frac{\Delta E_{hfs}}{2(2I+1)} - \frac{\Delta E_{hfs}}{2}\left(1+\left(\frac{g_J\mu_B B}{\Delta E_{hfs}}\right)^2\right)^{\frac{1}{2}}
+\end{align*}
+对基态，有 $g_J = g_s = 2$\quad（2 分）
+
+综合得：
+\[
+\Delta E = \Delta E_{hfs}\left(1+\left(\frac{g_J\mu_B B}{\Delta E_{hfs}}\right)^2\right)^{\frac{1}{2}} \approx \Delta E_{hfs} + \frac{2(\mu_B B)^2}{\Delta E_{hfs}}\quad\text{（2 分）}
+\]
+所以二阶塞曼效应为：$h\delta f = \dfrac{2(\mu_B B)^2}{\Delta E_{hfs}}$\quad（2 分）
+
+这样有，$\delta f = \dfrac{2(\mu_B B)^2}{h\Delta E_{hfs}} = 576\ \mathrm{Hz}$\quad（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+（15 分（原文如此））考虑一类氢原子核模型为电荷均匀分布、半径为 $R$ 的球体，设改（原文如此）原子核的总电荷为 $Ze$，无穷远处的电势为零，求
+
+（a）（6 分）该原子核电势的径向分布函数 $V(r)$。
+
+（b）（7 分）使用一阶微扰理论和首页给出的波函数形式，计算该非点电荷的原子核引起的 $n$S 态原子能级的变化。
+\end{examq}
+\begin{examans}
+（a）类比于引力，半径为 $R$ 的电荷 $Ze$ 对距离为 $r$ 的电子的库伦作用力为：
+\begin{align*}
+F &= -\frac{Ze^2}{4\pi\varepsilon_0 r^2}, && r>R\\
+F &= -\frac{Ze^2}{4\pi\varepsilon_0 r^2}\left(\frac{r}{R}\right)^3 = -\frac{Ze^2 r}{4\pi\varepsilon_0 R^3}, && r\le R\quad\text{（2 分）}
+\end{align*}
+对上式积分得到：
+\begin{align*}
+V(r) &= \frac{Ze}{4\pi\varepsilon_0 r}, && r>R\quad\text{（2 分）}\\
+V(r) &= -\frac{Ze}{4\pi\varepsilon_0}\frac{1}{2R}\left(\frac{r^2}{R^2}-3\right), && r\le R\quad\text{（2 分）}
+\end{align*}
+（b）相对于核的点电荷模型，由非点状结构的核模型引入的哈密顿量的修正为：
+\begin{align*}
+H' &= \frac{Ze^2}{4\pi\varepsilon_0}\frac{1}{2R}\left(\frac{r^2}{R^2}-3+\frac{2R}{r}\right), && r\le R\\
+H' &= 0, && r>R\quad\text{（3 分）}
+\end{align*}
+由此得到的对 $n$S 态的能量修正为
+\begin{align*}
+\Delta E &= \langle ns|H'|ns\rangle = 4\pi\int_0^R |\psi_{ns}(0)|^2 H' r^2\dd r\quad\text{（2 分）}\\
+&= 4\left(\frac{Z}{na_0}\right)^3\int_0^R \frac{Ze^2}{4\pi\varepsilon_0}\frac{1}{2R}\left(\frac{r^2}{R^2}-3+\frac{2R}{r}\right)r^2\dd r = \frac{Z^4e^2}{10\pi\varepsilon_0}\frac{R^2}{n^3a_0^3}\quad\text{（2 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+分析原子光谱中的多普勒展宽及其抑制机制。
+
+（a）（4 分）请解释原子光谱中多普勒展宽产生的机制；
+
+（b）（4 分）光谱的功率展宽和多普勒展宽分别单独呈什么线型？
+
+（b）（原文如此）（6 分）请简要解释饱和吸收光谱抑制多普勒展宽的原理。
+\end{examq}
+\begin{examans}
+（a）光谱中的多普勒展宽是由于运动的原子会产生多普勒频移（2 分），而原子速度又呈现麦克斯韦分布（2 分），所以原子共振线的多普勒频移也呈现出与速度相关的的分布，这个分布就是多普勒展宽的来源。
+
+（b）光谱的功率展宽呈洛伦兹线型（2 分），而多普勒展宽呈高斯线型（2 分）。
+
+（c）饱和吸收光谱中，波长相同的一束强光与一束弱光相向传播。（2 分）
+
+对速度不为零的原子来说，其感受到的强光与弱光的多普勒频移相反，不会同时发生共振吸收的情况。当激光频率扫描时，弱光的透射呈现多普勒展宽的背景信号。（1 分）
+
+而速度趋于零的那一部分原子，它的多普勒效应相对于自然展宽可以忽略，这样它们可以同时共振地与两束光相互作用。在强光作用下，与该光共振的速度为零的原子的跃迁趋于饱和，而弱光的透射会增强。这样，在饱和吸收光谱中，原子光谱在多普勒展宽的背景上会在共振位置附近出现一个受限于功率展宽的窄峰。（3 分）
+\end{examans}
+
+\item
+\begin{examq}
+（a）（4 分）解释什么是原子能级跃迁中的偶极近似，并给出其成立的条件？
+
+（b）（6 分）在电偶极跃迁条件下，$^{87}$Rb $|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle$ 可以跃迁到 $5\mathrm{P}_{3/2}$ 上的哪些态？
+
+（c）（4 分）在 $^{87}$Rb 磁光阱中，请解释冷却光的波长应该如何选择？
+\end{examq}
+\begin{examans}
+（a）偶极近似就是在跃迁波长远大于原子等效尺寸（波尔半径）的情况下，将跃迁矩阵元中的 $\e^{ikr}$ 近似为 1。（成立条件 2 分，近似结果 2 分）
+
+（b）在电偶极跃迁条件下，$|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle$ 可以跃迁到：$|5\mathrm{P}_{3/2}\ F=0, m_F=0\rangle$，$|5\mathrm{P}_{3/2}\ F=1, m_F=0\rangle$，$|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle$，$|5\mathrm{P}_{3/2}\ F=2, m_F=0\rangle$，$|5\mathrm{P}_{3/2}\ F=2, m_F=1\rangle$，$|5\mathrm{P}_{3/2}\ F=2, m_F=2\rangle$（写对一个态给 1 分，写错一个扣 1 分）
+
+（c）磁光阱中，激光波长应该选在 $|5\mathrm{S}_{1/2}\ F=2, m_F=\pm 2\rangle$ 到 $|5\mathrm{S}_{1/2}\ F=3, m_F=\pm 3\rangle$（原文如此）跃迁波长的红失谐位置（跃迁的 $m_F$ 写成单一正号或负号都可以，跃迁写对给 2 分，红失谐写对给 2 分）。
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）计算 $^{87}$Rb $|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle$ 自发辐射到 $|5\mathrm{S}_{1/2}\ F=1, m_F=0\rangle$ 与 $|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle$ 的几率比值。
+\end{examq}
+\begin{examans}
+根据 CG 系数表，有：
+\begin{align*}
+|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle ={}& \sqrt{\tfrac{3}{10}}\,|J=3/2, m_J=3/2, I=3/2, m_I=-1/2\rangle\\
+&- \sqrt{\tfrac{2}{5}}\,|J=3/2, m_J=1/2, I=3/2, m_I=1/2\rangle\\
+&+\sqrt{\tfrac{3}{10}}\,|J=3/2, m_J=-1/2, I=3/2, m_I=3/2\rangle\quad\text{（2 分）}\\[4pt]
+|5\mathrm{S}_{1/2}\ F=1, m_F=0\rangle ={}& -\sqrt{\tfrac{1}{2}}\,|J=1/2, m_J=1/2, I=3/2, m_I=-1/2\rangle\\
+&+ \sqrt{\tfrac{1}{2}}\,|J=1/2, m_J=-1/2, I=3/2, m_I=1/2\rangle\quad\text{（2 分）}\\[4pt]
+|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle ={}& -\tfrac{1}{2}\,|J=1/2, m_J=1/2, I=3/2, m_I=1/2\rangle\\
+&+ \tfrac{\sqrt{3}}{2}\,|J=1/2, m_J=-1/2, I=3/2, m_I=3/2\rangle\quad\text{（2 分）}
+\end{align*}
+$|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle$ 到 $|5\mathrm{S}_{1/2}\ F=1, m_F=0\rangle$ 的跃迁为 $\sigma$-跃迁，跃迁矩阵元为：
+\begin{align*}
+&\langle 5\mathrm{S}_{1/2}\ F=1, m_F=0|1,-1|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle\\
+&\quad= -\sqrt{\tfrac{3}{20}}\,\langle J=1/2, m_J=1/2|1,-1|J=3/2, m_J=3/2\rangle\\
+&\qquad - \sqrt{\tfrac{1}{5}}\,\langle J=1/2, m_J=-1/2|1,-1|J=3/2, m_J=1/2\rangle = -\sqrt{\tfrac{5}{24}}\,C\quad\text{（2 分）}
+\end{align*}
+$|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle$ 到 $|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle$ 的跃迁为 $\pi$ 跃迁，跃迁矩阵元为：
+\begin{align*}
+&\langle 5\mathrm{S}_{1/2}\ F=1, m_F=1|1,0|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle\\
+&\quad= \sqrt{\tfrac{1}{10}}\,\langle J=1/2, m_J=1/2|1,0|J=3/2, m_J=1/2\rangle\\
+&\qquad + \tfrac{3}{2}\sqrt{\tfrac{1}{10}}\,\langle J=1/2, m_J=-1/2|1,0|J=3/2, m_J=-1/2\rangle = -\sqrt{\tfrac{5}{24}}\,C\quad\text{（2 分）}
+\end{align*}
+所以，二者的跃迁几率比值为 $1:1$（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+如下图所示，从 $t=0$ 开始，一速度为定值的原子束依次通过两个作用区间。设原子内部为无弛豫的二能级结构（$|1\rangle$ 和 $|2\rangle$），两个能级的能量本征值分别为 $\hbar\omega_1$ 和 $\hbar\omega_2$（$\omega_1>\omega_2$），且 $\omega_0=\omega_1-\omega_2$。两个作用区域的振荡场频率均为 $\omega$，与原子共振跃迁的失谐为 $\Delta=\omega_0-\omega$，两个场的相位差别为 $\Delta\phi=\phi_2-\phi_1$。在两个作用区间，只考虑原子与电场的电偶极相互作用 $H_E=-e\mathbf{r}E$，且电场强度满足 $|\langle 2|e\mathbf{r}|1\rangle|E_0 = \hbar\Omega_R$。在薛定谔表象下，原子态的演化可以写成 $|\psi(t)\rangle = C_1(t)|1\rangle + C_2(t)|2\rangle$。求：
+
+a.（8 分）列出在 $0\le t\le T_1$ 时，$C_1(t)$ 与 $C_2(t)$ 的演化方程，以及作旋转波近似后新的方程；
+
+b.（10 分）已知 $0\le t\le T_1$ 时，$C_1(t)$ 与 $C_2(t)$ 的结果为：
+\begin{align*}
+C_1(t) &= \left\{C_1(0)\left[\cos\left(\frac{\Omega t}{2}\right) - i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega t}{2}\right)\right] + i\frac{\Omega_R}{\Omega}\e^{-i\phi(0)}C_2(0)\sin\left(\frac{\Omega t}{2}\right)\right\}\e^{\frac{i\Delta t}{2}-i\omega_1 t}\\
+C_2(t) &= \left\{C_2(0)\left[\cos\left(\frac{\Omega t}{2}\right) + i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega t}{2}\right)\right] + i\frac{\Omega_R}{\Omega}\e^{i\phi(0)}C_1(0)\sin\left(\frac{\Omega t}{2}\right)\right\}\e^{-\frac{i\Delta t}{2}-i\omega_2 t}
+\end{align*}
+这里，$\Omega = \sqrt{\Omega_R^2+\Delta^2}$，$\phi(0)$ 是电场在 $t=0$ 时的相位。设 $C_1(0)=1$，$C_2(0)=0$，给出 $C_2(2T_1+T_2)$ 的表达式。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\draw[-{Stealth[length=3mm]}] (-0.6,0) -- (8.2,0);
+\node[right] at (8.25,0) {$t$};
+\foreach \x/\lab in {0/{0},2/{T_1},5.1/{T_1+T_2},7.1/{2T_1+T_2}} {
+  \draw (\x,0) -- (\x,0.15);
+  \node[below] at (\x,-0.05) {$\lab$};
+}
+\draw (0,0.35) rectangle (2,1.45);
+\draw (5.1,0.35) rectangle (7.1,1.45);
+\draw (-0.6,0.9) -- (7.9,0.9);
+\foreach \c/\ph in {1/1,6.1/2} {
+  \draw (\c-0.43,1.75) -- (\c+0.43,1.75) -- (\c+0.18,2.15) -- (\c-0.18,2.15) -- cycle;
+  \draw (\c-0.18,2.15) rectangle (\c+0.18,2.65);
+  \node[above] at (\c,2.7) {$E_0\cos(\omega t+\phi_{\ph})$};
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（a）系统的哈密顿量为：
+\[
+H = \hbar\begin{pmatrix} \omega_1 & -\Omega_R\cos(\omega t+\phi_1)\\ -\Omega_R\cos(\omega t+\phi_1) & \omega_2 \end{pmatrix}
+\]
+根据薛定谔方程，系统的演化为：
+\[
+i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle = H|\psi(t)\rangle
+\]
+从而有：
+\[
+\begin{pmatrix} \dot{C}_1(t)\\ \dot{C}_2(t) \end{pmatrix} = \begin{pmatrix} -i\omega_1 C_1(t) + i\Omega_R\cos(\omega t+\phi_1)\,C_2(t)\\ -i\omega_2 C_2(t) + i\Omega_R\cos(\omega t+\phi_1)\,C_1(t) \end{pmatrix}\quad\text{（4 分）}
+\]
+作代换 $C_i(t) = c_i(t)\e^{-i\omega_i t}$，略去高频振荡部分（旋转波近似），得：
+\[
+\begin{pmatrix} \dot{c}_1(t)\\ \dot{c}_2(t) \end{pmatrix} = \begin{pmatrix} i\frac{\Omega_R}{2}c_2(t)\e^{-i(\omega-\omega_0)t-i\phi_1}\\ i\frac{\Omega_R}{2}c_1(t)\e^{i(\omega-\omega_0)t+i\phi_1} \end{pmatrix} = \begin{pmatrix} i\frac{\Omega_R}{2}c_2(t)\e^{i\Delta t-i\phi_1}\\ i\frac{\Omega_R}{2}c_1(t)\e^{-i\Delta t+i\phi_1} \end{pmatrix}\quad\text{（4 分）}
+\]
+
+（b）根据 $C_1(0)=1$，$C_2(0)=0$，在 $t=T_1$ 时，由所给的表达式有：
+\begin{align*}
+C_1(T_1) &= \left\{\left[\cos\left(\frac{\Omega T_1}{2}\right) - i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\right\}\e^{\frac{i\Delta T_1}{2}-i\omega_1 T_1}\quad\text{（1 分）}\\
+C_2(T_1) &= \left\{i\frac{\Omega_R}{\Omega}\e^{i\phi_1}\sin\left(\frac{\Omega T_1}{2}\right)\right\}\e^{-\frac{i\Delta T_1}{2}-i\omega_2 T_1}\quad\text{（1 分）}
+\end{align*}
+在 $t=T_1$ 到 $T_1+T_2$ 的过程中，原子自由演化：
+\begin{align*}
+C_1(T_1+T_2) &= \left\{\left[\cos\left(\frac{\Omega T_1}{2}\right) - i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\right\}\e^{\frac{i\Delta T_1}{2}-i\omega_1(T_1+T_2)}\quad\text{（2 分）}\\
+C_2(T_1+T_2) &= \left\{i\frac{\Omega_R}{\Omega}\e^{i\phi_1}\sin\left(\frac{\Omega T_1}{2}\right)\right\}\e^{-\frac{i\Delta T_1}{2}-i\omega_2(T_1+T_2)}\quad\text{（2 分）}
+\end{align*}
+从 $t=T_1+T_2$ 开始，又可以使用（b）中给出的演化结果，但需要使用 $C_i(T_1+T_2)$ 作为 $C_i(0)$，以及将场的初始相位换为区间二的电场在 $t=T_1+T_2$ 时的相位 $\omega(T_1+T_2)+\phi_2$。在 $t=2T_1+T_2$ 时
+\begin{align*}
+C_2(2T_1+T_2) ={}& \Bigg\{i\frac{\Omega_R}{\Omega}\e^{i\phi_1}\sin\left(\frac{\Omega T_1}{2}\right)\left[\cos\left(\frac{\Omega T_1}{2}\right) + i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\\
+&\qquad\times\e^{-\frac{i\Delta T_1}{2}-i\omega_2(T_1+T_2)}\\
+&+ i\frac{\Omega_R}{\Omega}\e^{i[\omega(T_1+T_2)+\phi_2]}\left[\cos\left(\frac{\Omega T_1}{2}\right) - i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\\
+&\qquad\times\sin\left(\frac{\Omega T_1}{2}\right)\e^{\frac{i\Delta T_1}{2}-i\omega_1(T_1+T_2)}\Bigg\}\e^{-\frac{i\Delta T_1}{2}-i\omega_2 T_1}\\
+={}& i\frac{\Omega_R}{\Omega}\e^{i\phi_1}\sin\left(\frac{\Omega T_1}{2}\right)\e^{-i\Delta T_1-i\omega_2(2T_1+T_2)}\Bigg\{\left[\cos\left(\frac{\Omega T_1}{2}\right) + i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\\
+&+ \e^{i\Delta\phi}\e^{-i\Delta T_2}\left[\cos\left(\frac{\Omega T_1}{2}\right) - i\frac{\Delta}{\Omega}\sin\left(\frac{\Omega T_1}{2}\right)\right]\Bigg\}\quad\text{（4 分）}
+\end{align*}
+\end{examans}
+\end{enumerate}
+\end{document}

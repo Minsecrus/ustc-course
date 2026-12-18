@@ -21,8 +21,9 @@ import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
-from tex_to_md import (STANDALONE_HEADER, apply_exam_mode, extract_exam_title, parse_unit_macros,  # noqa: F401
-                       read_balanced_braces, render_tikz_to_svg, strip_comments, unit_extra_preamble, _DRAWING)
+from tex_to_md import (STANDALONE_HEADER, apply_exam_mode, expand_unit_macros, extract_exam_title,  # noqa: F401
+                       parse_unit_macros, read_balanced_braces, render_tikz_to_svg, strip_comments,
+                       unit_extra_preamble, _DRAWING)
 
 PANDOC = shutil.which('pandoc') or r'C:\Users\29728\AppData\Local\Microsoft\WinGet\Packages\JohnMacFarlane.Pandoc_Microsoft.Winget.Source_8wekyb3d8bbwe\pandoc-3.10\pandoc.exe'
 ROOT = Path(__file__).resolve().parent.parent
@@ -247,6 +248,46 @@ def unwrap_cmd(text: str, cmd: str, n_skip: int, opt_ok=True) -> str:
         pos = i
 
 
+def replace_macro_calls(text: str, specs: dict, fn) -> str:
+    """specs: name -> (n_braced_args, has_optional). Replace each complete call \\name[opt]{a1}..{an} by fn(call)."""
+    if not specs:
+        return text
+    pat = re.compile(r'\\(' + '|'.join(re.escape(n) for n in sorted(specs, key=len, reverse=True)) + r')(?![A-Za-z@])')
+    out, pos = [], 0
+    while True:
+        m = pat.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            return ''.join(out)
+        nargs, has_opt = specs[m.group(1)]
+        i = m.end()
+        if has_opt:
+            k = i
+            while k < len(text) and text[k] in ' \t':
+                k += 1
+            if k < len(text) and text[k] == '[':
+                e = text.find(']', k)
+                if e != -1:
+                    i = e + 1
+        ok = True
+        for _ in range(nargs):
+            k = i
+            while k < len(text) and text[k] in ' \t\n':
+                k += 1
+            if k < len(text) and text[k] == '{':
+                _, i = read_balanced_braces(text, k)
+            else:
+                ok = False
+                break
+        out.append(text[pos:m.start()])
+        if ok:
+            out.append(fn(text[m.start():i]))
+            pos = i
+        else:
+            out.append(text[m.start():m.end()])
+            pos = m.end()
+
+
 def simplify_colspec(spec: str) -> str:
     """Reduce a tabular column spec to plain l/c/r (+ |), expanding *{n}{...}. Widths are irrelevant on the web."""
     s = spec
@@ -330,6 +371,8 @@ def text_rewrites(t: str) -> str:
     t = re.sub(r'\\ding\{\d+\}', '', t)
     t = re.sub(r'\\textcircled\{\s*(?:\\(?:small|footnotesize|scriptsize)\s*)?(\d{1,2})\s*\}',
                lambda m: CIRCLED[int(m.group(1)) - 1] if 0 < int(m.group(1)) <= 20 else f'({m.group(1)})', t)
+    t = re.sub(r'\\circled\{\s*(\d{1,2})\s*\}', lambda m: CIRCLED[int(m.group(1)) - 1] if 0 < int(m.group(1)) <= 20 else f'({m.group(1)})', t)
+    t = re.sub(r'\\circled\{\$([^${}]*)\$\}', r'\\(\\circled{\1}\\)', t)
     # chemistry in text -> math
     t = re.sub(r'\\ce\{', r'\\ensuremath{\\ce{', t)
     t = re.sub(r'(\\ensuremath\{\\ce\{)([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}', r'\1\2}}', t)
@@ -433,6 +476,9 @@ def fix_math(tex: str) -> str:
         s = _brace_cmd(s, 'tag\\*', lambda x: r'\qquad\text{' + x + '}')
         s = _brace_cmd(s, 'tag', lambda x: r'\qquad\text{(' + x + ')}')
     s = re.sub(r'\\(?:nonumber|notag)(?![A-Za-z])', '', s)
+    s = re.sub(r'\\qedhere(?![A-Za-z])', '', s)
+    # mhchem: \\ce is math-only in KaTeX; wrapping keeps it valid inside \\text{..} too
+    s = _brace_cmd(s, 'ce', lambda x: r'\text{$\ce{' + x + '}$}')
     return s
 
 
@@ -602,25 +648,43 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
     fig_idx = 0
     tikz_pat = re.compile(r'\\begin\{(tikzpicture|circuitikz|tikzcd)\}(.*?)\\end\{\1\}', re.S)
 
-    def handle_tikz(m):
+    def render_fig(code, cls='tikz-fig'):
         nonlocal fig_idx
         fig_idx += 1
-        code = m.group(0)
         if assets_out_dir is not None:
             svg_name = f'{svg_stem}-fig-{fig_idx:02d}.svg'
             ok = render_tikz_to_svg(code, assets_out_dir / svg_name, cache_dir=tikz_cache_dir, extra_preamble=extra_pre)
             if ok:
                 stats['tikz_rendered'] += 1
                 url = f'{assets_url_prefix.rstrip("/")}/{svg_name}'
-                return fst.put(f'<span class="tikz-fig"><img src="{url}" alt="图 {fig_idx}" loading="lazy" /></span>')
+                return fst.put(f'<span class="{cls}"><img src="{url}" alt="图 {fig_idx}" loading="lazy" /></span>')
             stats['tikz_failed'] += 1
         return fst.put(f'<span class="tikz-missing">［图 {fig_idx}：见 PDF］</span>')
+
+    def handle_tikz(m):
+        return render_fig(m.group(0))
 
     unit_macros = parse_unit_macros(extra_pre)
     for name, (nargs, default, mbody) in unit_macros.items():
         if nargs == 0 and _DRAWING.search(mbody) and re.search(r'\\begin\{(?:tikzpicture|circuitikz)\}', mbody):
             body = re.sub(r'\\' + re.escape(name) + r'(?![A-Za-z@])', lambda m, b=mbody: b, body)
     body = tikz_pat.sub(handle_tikz, body)
+
+    # chemfig structures outside tikzpicture (bare \\chemfig or unit macros wrapping it) -> inline SVG
+    if '\\chemfig' in body or any('\\chemfig' in v[2] for v in unit_macros.values()):
+        # box wrappers (\\fitw{..} = \\adjustbox{max width=..}{#1}): pandoc drops \\adjustbox, so expand them here
+        boxm = {k: v for k, v in unit_macros.items()
+                if re.search(r'\\(?:adjustbox|resizebox|scalebox)(?![A-Za-z])', v[2]) and not _DRAWING.search(v[2])}
+        if boxm:
+            body = expand_unit_macros(body, boxm)
+        chem = {k: (v[0] - (v[1] is not None), v[1] is not None) for k, v in unit_macros.items() if '\\chemfig' in v[2]}
+        chem['chemfig'] = (1, True)
+        chem_re = re.compile(r'\\(?:' + '|'.join(re.escape(n) for n in sorted(chem, key=len, reverse=True)) + r')(?![A-Za-z@])')
+        # a math macro (reaction arrow etc.) with a structure in its arguments -> render the whole call
+        wrap = {k: (v[0] - (v[1] is not None), v[1] is not None) for k, v in unit_macros.items()
+                if k not in chem and k not in boxm and not _DRAWING.search(v[2]) and v[0] - (v[1] is not None) > 0}
+        body = replace_macro_calls(body, wrap, lambda c: render_fig(c, 'tikz-fig chem') if chem_re.search(c) else c)
+        body = replace_macro_calls(body, chem, lambda c: render_fig(c, 'tikz-fig chem'))
 
     def handle_inc(m):
         nonlocal fig_idx

@@ -1,0 +1,234 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+
+\ExamTitle{2015 年中国科学技术大学自主选拔学业能力测试物理探究试卷}
+
+\begin{center}
+本试卷共七大题，满分 100 分．解答应写出必要的文字说明、方程式和主要演算步骤．
+\end{center}
+
+\section*{一、（10 分）}
+
+\begin{examq}
+山坡上两相邻高压塔 $A$、$B$ 之间架有匀质粗铜线，平衡时铜线弧形下垂，最低点在 $C$，已知弧线 $BC$ 的长度是 $AC$ 的 3 倍，而左塔 $B$ 处铜线切线与竖直方向成 $\beta = 30^\circ$ 角．问右塔 $A$ 处铜线切线与竖直方向成角 $\alpha = {?}^\circ$
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,line cap=round]
+  % 山坡
+  \draw (0,0.4) .. controls (0.4,0.75) and (0.8,0.7) .. (1.0,0.55) -- (3.2,-1.0);
+  % 塔 B
+  \draw (0.55,0.62) -- (0.63,2.1) -- (0.75,0.6);
+  \draw (0.57,0.95) -- (0.72,1.05) -- (0.58,1.15) -- (0.70,1.25) -- (0.59,1.35);
+  \draw (0.59,1.6) -- (0.68,1.6);
+  % 塔 A
+  \draw (2.6,-0.62) -- (2.67,0.85) -- (2.75,-0.62);
+  \draw (2.61,-0.3) -- (2.73,-0.2) -- (2.62,-0.1) -- (2.71,0.0) -- (2.63,0.1);
+  \draw (2.64,0.35) -- (2.70,0.35);
+  % 铜线
+  \draw (0.63,2.1) .. controls (1.3,1.0) and (1.7,0.4) .. (2.1,0.45) .. controls (2.4,0.5) and (2.55,0.7) .. (2.67,0.85);
+  % 标注
+  \node[above right] at (0.63,2.1) {$B$};
+  \node[above] at (2.67,0.85) {$A$};
+  \node at (0.82,1.65) {$\beta$};
+  \node at (2.52,0.48) {$\alpha$};
+  \node at (1.97,0.15) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{二、（10 分）}
+
+\begin{examq}
+如图所示电路，包含一个理想电源和两个电阻 $R_1$ 和 $R_2$，用一个学生实验用电压表对该电路进行测量，测得电阻 $R_1$、$R_2$ 和电源上的电压分别为 $2.0\,\mathrm{V}$、$3.0\,\mathrm{V}$ 和 $6.0\,\mathrm{V}$，试问电阻 $R_1$ 和 $R_2$ 两端的实际电压是多少？
+
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) -- (0,1.5) to[R, l=$R_1$] (2,1.5) to[R, l=$R_2$] (4,1.5) -- (4,0) -- (2.2,0) to[battery1] (1.8,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{三、（15 分）}
+
+\begin{examq}
+一平行板电容器两极板的面积都是 $S$，相距为 $d$，分别维持电势 $U_A = U$ 和 $U_B = 0$ 不变．现将一块带有电荷量 $q$ 的导体薄片（其厚度可略去不计）放在两极板的正中间，薄片的面积也是 $S$，如图所示，略去边缘效应，求
+(1) 薄片的电势；(2) 导体薄片受到的库仑力．
+
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,1.6) rectangle (2.4,1.85);
+  \draw[line width=2.5pt] (0,0) -- (2.4,0);
+  \draw (0,-1.6) rectangle (2.4,-1.85);
+  \node[left] at (-0.15,1.72) {$A$};
+  \node[left] at (-0.15,0) {$C$};
+  \node[left] at (-0.15,-1.72) {$B$};
+  \node[right] at (2.55,1.72) {$U$};
+  \node[right] at (2.55,0) {$q$};
+  \node[right] at (2.55,-1.72) {$0$};
+  \draw[{Stealth}-{Stealth}] (0.5,1.6) -- (0.5,0.06);
+  \draw[{Stealth}-{Stealth}] (0.5,-0.06) -- (0.5,-1.6);
+  \node at (0.18,0.8) {$\frac{d}{2}$};
+  \node at (0.18,-0.8) {$\frac{d}{2}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{四、（20 分）}
+
+\begin{examq}
+两个带电小球，所带电量相同，符号相反，质量分别是 $m$ 和 $2m$，初始时刻，它们间距为 $d$，小球 $2m$ 静止，小球 $m$ 沿着与两者连线相垂直的方向以速度 $v$ 运动．随后，它们多次处于相距 $3d$ 的位置上．求小球所带的电荷量．
+
+\begin{center}
+\begin{tikzpicture}
+  \fill (0,0) circle (1.5pt) node[below] {$m$};
+  \fill (3,0) circle (1.5pt) node[below] {$2m$};
+  \draw[dashed] (0,0) -- (3,0);
+  \draw[-{Stealth}] (0,0) -- (0,1);
+  \draw (0,-0.55) -- (0,-0.85);
+  \draw (3,-0.55) -- (3,-0.85);
+  \draw[{Stealth}-{Stealth}] (0,-0.7) -- node[fill=white,inner sep=2pt] {$d$} (3,-0.7);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{五、（10 分）}
+
+\begin{examq}
+$0.1\,\mathrm{mol}$ 的理想气体，经历如图所示的 $BCAB$ 循环过程．问在此过程中气体所能达到的最高温度 $T = {?}$
+
+（$R = 8.31\,\mathrm{J\cdot Mol^{-1}\cdot K^{-1}}$）
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.8cm]
+  \draw[-{Stealth}] (0,0) -- (3.6,0) node[right] {$V/(10^{-3}\,\mathrm{m^3})$};
+  \draw[-{Stealth}] (0,0) -- (0,1.95) node[right] {$P/(10^{5}\,\mathrm{Pa})$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {1,2,3} \node[below] at (\x,0) {$\x$};
+  \draw (2,0) -- (2,0.05);
+  \foreach \y in {0.5,1.0,1.5} \node[left] at (0,\y) {$\y$};
+  \draw (0,1.0) -- (0.05,1.0);
+  \draw[dashed] (0,1.5) -- (1,1.5) -- (1,0);
+  \draw[dashed] (0,0.5) -- (1.65,0.5);
+  \draw[dashed] (3,0.5) -- (3,0);
+  \draw[thick] (1,1.5) -- (3,0.5) -- (1.65,0.5);
+  \draw[thick] (1,1.5) .. controls (1.05,0.9) and (1.25,0.5) .. (1.65,0.5);
+  \node[above] at (1,1.5) {$B$};
+  \node[right] at (3,0.5) {$C$};
+  \node[below] at (1.65,0.5) {$A$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{六、（15 分）}
+
+\begin{examq}
+容器中有两层液体．上层厚为 $h_1$，折射率为 $n_1$，下层液体足够厚，折射率为 $n_2$，已知 $n_2 > n_1$，一木棒与液面法线成小角度插入容器中，其端点离液面深度为 $h_1 + h_2$．
+\begin{enumerate}[label=(\arabic*)]
+\item 从上面看，小木棒成什么形状？
+\item 木棍端点的视像离上层液面多深？
+\end{enumerate}
+\end{examq}
+
+\section*{七、（20 分）}
+
+\begin{examq}
+$\mu$ 子是第二代轻子，静止质量为 $m_0 = 106\,\mathrm{MeV}/c^2$，固体寿命（原文如此）为 $\tau_0 = 2.20 \times 10^{-6}\,\mathrm{s}$．
+\begin{enumerate}[label=(\arabic*)]
+\item 设在离地面 $h = 10^4\,\mathrm{m}$ 的高处产生一个带基本正电荷的 $\mu^+$ 子，则它具有多大的能量 $E$ 才能在地面上被探测到？
+\item 由于地磁场的影响，$\mu^+$ 子的轨道会偏转．设在地球赤道平面上方 $h = 10^4\,\mathrm{m}$ 处产生的 $\mu^+$ 子竖直入射，则到达地面时偏离原来方向多远？假定地磁场能延伸到 $10^4\,\mathrm{m}$ 的高空，大小为 $B = 1\,\mathrm{Gs}$（高斯），沿地轴方向．
+\end{enumerate}
+（$e = 1.6 \times 10^{-19}\,\mathrm{C}$，$1\,\mathrm{MeV} = 1.6 \times 0^{-13}\,\mathrm{J}$（原文如此））
+\end{examq}
+
+\end{document}

@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2006 年春季学期概率论与数理统计期末试卷}
+
+\begin{center}（考期：2006 年 7 月 3 日，闭卷，可用计算器）\end{center}
+
+\begin{enumerate}[leftmargin=2.5em,itemsep=0.8em]
+\item[一、]
+\begin{examq}
+在空战中甲机先向乙机开火，击落乙机的概率为 0.2；若乙机未被击落，就进行还击，击落甲机的概率为 0.3；若甲机未被击落，则再进攻乙机，击落乙机的概率为 0.4。试求在这三回合中：
+
+（1）乙机被击落的概率是多少？
+
+（2）若乙机被击落，则它在第一回合中被击落的概率是多少？
+\end{examq}
+\begin{examans}
+（1）$0.2+0.8\times0.7\times0.4=0.424$；
+
+（2）$0.2/0.424=0.472$。
+\end{examans}
+
+\item[二、]
+\begin{examq}
+设 $X_1\sim\begin{pmatrix}-1, & 0, & 1\\ 0.25, & 0.5, & 0.25\end{pmatrix}$，$X_2\sim\begin{pmatrix}0, & 1\\ 0.5, & 0.5\end{pmatrix}$，且 $P\{X_1X_2=0\}=1$。试求：
+
+（1）试求 $(X_1,X_2)$ 的分布；
+
+（2）$X_1$ 与 $X_2$ 是否独立？为什么？
+
+（3）$X_1$ 与 $X_2$ 是否不相关？为什么？
+\end{examq}
+\begin{examans}
+（1）略；（2）不独立；（3）不相关。
+\end{examans}
+
+\item[三、]
+\begin{examq}
+设 $X$ 与 $Y$ 相互独立，都服从指数分布，参数分别为 $\lambda$ 与 $\mu$（$\lambda\neq\mu$），试求 $Z$ 的概率密度 $f_Z(z)$，其中：（1）$Z=X+Y$；（2）$Z=X-Y$。
+\end{examq}
+\begin{examans}
+（1）$f_Z(z)=\dfrac{\lambda\mu}{\lambda-\mu}\left(\e^{-\mu z}-\e^{-\lambda z}\right),\ z\geq 0$；
+
+（2）$f_Z(z)=\begin{cases}\dfrac{\lambda\mu}{\lambda+\mu}\e^{-\lambda z}, & z\geq 0,\\[2ex] \dfrac{\lambda\mu}{\lambda+\mu}\e^{\mu z}, & z<0.\end{cases}$
+\end{examans}
+
+\item[四、]
+\begin{examq}
+设样本 $X_1,\cdots,X_n$ 抽自总体 $X$，$X$ 服从 $(\theta,\theta+1)$ 上的均匀分布：
+
+（1）试求 $\theta$ 的矩估计 $\hat\theta$ 和极大似然估计 $\theta^*$；
+
+（2）证明 $\hat\theta_1=\bar X-\dfrac12$ 与 $\hat\theta_2=X_{(n)}-\dfrac{n}{n+1}$ 均为 $\theta$ 的无偏估计；
+
+（3）$\hat\theta_1$ 和 $\hat\theta_2$ 哪个更有效？
+\end{examq}
+\begin{examans}
+（1）$\hat\theta=\bar X-\dfrac12$，\quad $\theta^*\in\left[X_{(n)}-1,\,X_{(1)}\right]$；
+
+（2）略；
+
+（3）$\operatorname{Var}(\hat\theta_1)=\dfrac{1}{12n}$，\quad $\operatorname{Var}(\hat\theta_2)=\dfrac{n}{(n+1)^2(n+2)}$，\quad $n\leq 7$，$\hat\theta_1$ 有效；$n\geq 8$，$\hat\theta_2$ 有效。
+\end{examans}
+
+\item[五、]
+\begin{examq}
+设样本 $X_1,\cdots,X_n$ 抽自正态总体 $N(\mu,\sigma^2)$，问在下列三个统计量中：
+\[
+S_1^2=\frac{1}{n-1}\sum_{1}^{n}(X_i-\bar X)^2,\quad
+S_2^2=\frac{1}{n}\sum_{1}^{n}(X_i-\bar X)^2,\quad
+S_3^2=\frac{1}{n+1}\sum_{1}^{n}(X_i-\bar X)^2
+\]
+谁是 $\sigma^2$ 的无偏估计？谁对 $\sigma^2$ 的均方误差 $E\left(S_i^2-\sigma^2\right)^2$ 最小？请证明你的结论。
+\end{examq}
+\begin{examans}
+（1）$S_1^2=\dfrac{1}{n-1}\sum_{1}^{n}(X_i-\bar X)^2$ 为无偏估计量；（2）均方误差排序 $S_3^2<S_2^2<S_1^2$。
+\end{examans}
+
+\item[六、]
+\begin{examq}
+某校组织学生参加英文词汇训练，并在年初与年底（即训练前与训后）各举行一次阅读考试，以考察训练的效果。现随机抽取 10 名同学，将其年初与年底的考试成绩记录如下：
+
+（1）假定两次考分之差服从正态分布，试由此判断词汇训练是否有显著效果？（在 $\alpha=0.05$ 的水平下检验）
+
+（2）若上述两组数据并非抽自相同的 10 名同学，而是分别从两次考分中各随机抽取 10 人，并假定两次考分分别服从正态分布（二总体独立），方差未知但相等，试据以判断词汇训练是否有显著效果？（在 $\alpha=0.05$ 的水平下检验）
+
+\begin{center}
+\begin{tabular}{|c|*{10}{c|}}
+\hline
+学生 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\ \hline
+年初成绩 & 64 & 43 & 84 & 72 & 52 & 93 & 77 & 58 & 69 & 91\\ \hline
+年底成绩 & 72 & 50 & 86 & 80 & 50 & 90 & 78 & 57 & 72 & 95\\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）成对数据检验，拒绝原假设；（2）两样本 $t$ 检验，无法拒绝原假设。
+\end{examans}
+\end{enumerate}
+\end{document}

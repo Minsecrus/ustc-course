@@ -1,0 +1,401 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年秋季学期概率论与数理统计（A）期中试卷}
+
+\section*{一、填空判断选择题（每题 3 分，答题请写在试卷上）}
+\begin{enumerate}
+\item
+\begin{examq}
+设一次试验中 $A$ 发生的概率为 $p$，现独立重复进行 $n$ 次，则 $A$ 至少发生一次的概率为\allowbreak\underline{\hspace{3cm}}，至多发生一次的概率为\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+记 $A$ 发生的次数为 $X$，则 $X\sim B(n,p)$.
+\begin{align*}
+P(\text{至少发生一次}) &= P(X\ge 1) = 1-P(X=0) = 1-C_n^0p^0(1-p)^n = 1-(1-p)^n,\\
+P(\text{至多发生一次}) &= P(X=0)+P(X=1) = C_n^0p^0(1-p)^n + C_n^1p(1-p)^{n-1}\\
+&= (1-p)^n + np(1-p)^{n-1}.
+\end{align*}
+答案：$1-(1-p)^n$；$(1-p)^n+np(1-p)^{n-1}$.
+\end{examans}
+
+\item
+\begin{examq}
+已知随机事件 $A$ 的概率 $P(A)=0.5$，随机事件 $B$ 的概率 $P(B)=0.6$ 及条件概率 $P(B\mid A)=0.8$，则和事件 $A\cup B$ 的概率 $P(A\cup B)=$\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+\begin{align*}
+P(A\cup B) &= P(A)+P(B)-P(AB) = P(A)+P(B)-P(B\mid A)P(A)\\
+&= 0.5+0.6-0.8\times 0.5 = 0.7.
+\end{align*}
+答案：$0.7$.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 和 $Y$ 都服从正态分布，且他们不相关，则\allowbreak\underline{\hspace{2cm}}.
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+(A) $X$ 与 $Y$ 一定独立 & (B) $(X,Y)$ 服从二元正态\\
+(C) $X$ 和 $Y$ 未必独立 & (D) $X+Y$ 服从一维正态分布
+\end{tabular}
+\end{examq}
+\begin{examans}
+由于 $X$ 与 $Y$ 的联合分布未知，故不相关未必独立.
+
+答案：C.
+\end{examans}
+
+\item
+\begin{examq}
+设 $F_1(x)$ 与 $F_2(x)$ 分别为随机变量 $X_1$ 与 $X_2$ 的分布函数. 为使 $F(x)=aF_1(x)-bF_2(x)$ 是某一随机变量的分布函数，在下列给定的各组数值中应取
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+(A) $a=\frac{3}{5}$,\quad $b=-\frac{2}{5}$. & (B) $a=\frac{2}{3}$,\quad $b=\frac{2}{3}$.\\[2pt]
+(C) $a=-\frac{1}{2}$,\quad $b=\frac{3}{2}$. & (D) $a=\frac{1}{2}$,\quad $b=-\frac{3}{2}$.
+\end{tabular}
+\end{examq}
+\begin{examans}
+由分布函数的规范性，有
+\[\lim_{x\to+\infty}F(x)=a-b=1.\]
+由分布函数的非负性，有
+\[aF_1(x)-bF_2(x)\ge 0,\ \forall x\in R.\]
+即对二元函数 $f(u,v)=au-bv$，有 $\min\limits_{(u,v)\in[0,1]^2}f(u,v)\ge 0$，从而
+\[\begin{cases} a\ge 0\\ b\le 0\\ a-b\ge 0\end{cases}\]
+综上，有
+\[\begin{cases} a\ge 0\\ b\le 0\\ a-b=1\end{cases}\]
+符合条件的仅有 $A$.
+
+答案：A.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 X 服从正态分布 N$(0,1)$，对给定的 $\alpha\ (0<\alpha<1)$，数 $u_\alpha$ 满足 $P\{X>u_\alpha\}=\alpha$，若 $P\{|X|<x\}=\alpha$，则 $x$ 等于\allowbreak\underline{\hspace{3cm}}.
+
+(A) $u_{\frac{\alpha}{2}}$\qquad (B) $u_{\frac{1-\alpha}{2}}$\qquad (C) $u_{1-\frac{\alpha}{2}}$\qquad (D) $u_{1-\alpha}$.
+\end{examq}
+\begin{examans}
+由正态分布的对称性，有
+\[\alpha=P(|X|\le x)=1-2P(X>x),\]
+即 $P(X>x)=\frac{1-\alpha}{2}$，则 $x=u_{\frac{1-\alpha}{2}}$.
+
+答案：B.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 服从正态分布 $N(\mu,\sigma^2)\ (\sigma>0)$，且二次方程 $y^2+4y+X=0$ 无实根的概率为 $\frac12$，则 $\mu=$\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+二次方程无实根的概率 $p$ 为
+\[p=P(16-4X<0)=P(X>4)=P(X-\mu>4-\mu)=\frac12,\]
+则 $4-\mu=0$，即 $\mu=4$.
+
+答案：$4$.
+\end{examans}
+
+\item
+\begin{examq}
+一实习生用同一台机器接连独立地制造 3 个同种零件，第 $i$ 个零件是不合格品的概率 $p_i=\frac{1}{i+1}\ (i=1,2,3)$，以 X 表示 3 个零件中合格品的个数，则 $P(X=2)=$\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+记 $A_i=$“第 $i$ 个零件合格”，则
+\begin{align*}
+P(X=2) &= P(\bar A_1A_2A_3)+P(A_1\bar A_2A_3)+P(A_1A_2\bar A_3)\\
+&= (1-p_1)p_2p_3+p_1(1-p_2)p_3+p_1p_2(1-p_3)\text{（原文如此）}\\
+&= \frac12\cdot\frac23\cdot\frac34+\frac12\cdot\frac13\cdot\frac34+\frac12\cdot\frac23\cdot\frac14 = \frac{11}{24}.
+\end{align*}
+答案：$\frac{11}{24}$.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 和 $Y$ 相互独立，同分布于期望为 $\frac1\lambda$ 的指数分布，则 $\min\{X,Y\}$ 服从参数为\allowbreak\underline{\hspace{2.5cm}}的\allowbreak\underline{\hspace{2.5cm}}分布.
+\end{examq}
+\begin{examans}
+$F_X(t)=F_Y(t)=(1-\e^{-\lambda t})I(t>0)$，则 $Z\coloneqq\min\{X,Y\}$ 的分布函数为
+\begin{align*}
+F_Z(z) &= P(\min\{X,Y\}\le z) = 1-P(X>z,Y>z)\\
+&= 1-(1-F_X(z))(1-F_Y(z)) = (1-\e^{-2\lambda z})I(z>0),
+\end{align*}
+即 $Z\sim \mathrm{Exp}(2\lambda)$.
+
+答案：$2\lambda$；指数.
+\end{examans}
+
+\item
+\begin{examq}
+设 $\mathrm{Var}(X)=\mathrm{Var}(Z)$，$\mathrm{Var}(Y)=4\,\mathrm{Var}(X)$，相关系数 $\rho_{X,Y}=-1$，$\rho_{X,Z}=1/2$，则 $\rho_{X,Y+Z}=$\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+要求 $\rho_{X,Y+Z}=\dfrac{\mathrm{Cov}(X,Y+Z)}{\sqrt{\mathrm{Var}(X)\mathrm{Var}(Y+Z)}}$.
+\begin{align*}
+\mathrm{Cov}(X,Y+Z) &= \mathrm{Cov}(X,Y)+\mathrm{Cov}(X,Z)\\
+&= \rho_{X,Y}\sqrt{\mathrm{Var}(X)\mathrm{Var}(Y)}+\rho_{X,Z}\sqrt{\mathrm{Var}(X)\mathrm{Var}(Z)}\\
+&= -2\mathrm{Var}(X)+\frac12\mathrm{Var}(X) = -\frac32\mathrm{Var}(X).
+\end{align*}
+由于 $\rho_{X,Y}=-1$，则存在 $a<0$，$b\in R$，使得 $Y=aX+b$，又 $\mathrm{Var}(Y)=4\mathrm{Var}(X)$，则 $a=-2$，从而
+\begin{align*}
+\mathrm{Var}(Y+Z) &= \mathrm{Var}(Y)+\mathrm{Var}(Z)+2\mathrm{Cov}(Y,Z)\\
+&= 5\mathrm{Var}(X)-4\mathrm{Cov}(X,Z) = 3\mathrm{Var}(X).
+\end{align*}
+则 $\rho_{X,Y+Z}=\dfrac{-\frac32\mathrm{Var}(X)}{\sqrt3\,\mathrm{Var}(X)}=-\dfrac{\sqrt3}{2}$.
+
+答案：$-\frac{\sqrt3}{2}$.
+\end{examans}
+
+\item
+\begin{examq}
+设 $f(x)$ 和 $g(x)$ 为两个概率密度函数，则 $af(x)+bg(x)$ 也是概率密度函数的充要条件为\allowbreak\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+\begin{align*}
+af(x)+bg(x)\text{ 为密度函数} &\iff \int_{-\infty}^{\infty} \bigl(af(x)+bg(x)\bigr)\dd x=a+b=1;\ af(x)+bg(x)\ge 0,\ \forall x\in R\\
+&\iff a+b=1,\ a\ge 0,\ b\ge 0.
+\end{align*}
+答案：$a+b=1$，$a\ge 0$，$b\ge 0$.
+\end{examans}
+\end{enumerate}
+
+\section*{二、}
+\begin{examq}
+假定某种病菌在全人口中的带菌率为 10\%，又在检测时. 带菌者呈阳、阴性反应的概率为 0.95 和 0.05，而不带菌者呈阳、阴性反应的概率则为 0.01 和 0.99.
+
+(1) 现某人被测出呈阳性反应，则该人确为带菌者的概率多少？
+
+(2) 今某人又独立地检测两次，发现 1 次呈阳性反应，1 次呈阴性反应. 问在三次检测中 2 次阳性 1 次阴性的情况下，“该人为带菌者”的概率是多少？
+\end{examq}
+\begin{examans}
+(1) 记 $A=$“检测呈阳性”，$B=$“该人带菌”，则所求概率即为
+\begin{align*}
+P(B\mid A) &= \frac{P(AB)}{P(A)} = \frac{P(A\mid B)P(B)}{P(A\mid B)P(B)+P(A\mid \overline B)P(\overline B)}\\
+&= \frac{0.95\times 0.1}{0.95\times 0.1+0.01\times 0.9} = \frac{95}{104}\approx 0.9135.
+\end{align*}
+
+(2) 记 $C=$“三次检测中 2 次阳性 1 次阴性”，则所求概率即为
+\begin{align*}
+P(B\mid C) &= \frac{P(C\mid B)P(B)}{P(C\mid B)P(B)+P(C\mid \overline B)P(\overline B)}\\
+&= \frac{0.95\cdot C_2^1\cdot 0.05\cdot 0.95\times 0.1}{0.95\cdot C_2^1\cdot 0.05\cdot 0.95\times 0.1+0.01\cdot C_2^1\cdot 0.01\cdot 0.99\times 0.9}\\
+&= \frac{45125}{46016}\approx 0.9806.
+\end{align*}
+\end{examans}
+
+\section*{三、}
+\begin{examq}
+二维随机变量 $(X,Y)$ 的密度函数为：
+\[
+f(x,y)=\begin{cases} A\e^{-(3x+4y)}, & (x>0,y>0)\\ 0, & \text{其他}\end{cases}
+\]
+(1) 试求系数 $A=$?
+
+(2) $X$ 与 $Y$ 是否独立?
+
+(3) 试求 $Z=X+Y$ 的密度函数 $f_Z(z)$;
+
+(4) 试求 $\mathrm{Var}(X\mid X+Y=1)$.
+\end{examq}
+\begin{examans}
+(1) 由规范性，有
+\[1=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(x,y)\dd x\dd y = A\int_0^{\infty}\int_0^{\infty}\e^{-3x-4y}\dd x\dd y=\frac{A}{12},\]
+则 $A=12$.
+
+(2)
+\[f_X(x)=\int_{-\infty}^{\infty}f(x,y)\dd y = 3\e^{-3x}I(x>0)\int_0^{\infty}4\e^{-4y}\dd y = 3\e^{-3x}I(x>0).\]
+同理有 $f_Y(y)=4\e^{-4y}I(y>0)$，则 $f(x,y)=f_X(x)f_Y(y)$，$X$ 与 $Y$ 独立.
+
+(3) 由卷积公式，有
+\[f_Z(z)=\int_{-\infty}^{\infty}f(x,z-x)\dd x=\int_0^z 12\e^{x-4z}I(z>0)\dd x = 12(\e^{-3z}-\e^{-4z})I(z>0).\]
+
+(4) $X$ 与 $Z=X+Y$ 的联合分布函数为
+\begin{align*}
+F_{XZ}(x,z) &= P(X\le x,X+Y\le z) = \iint\limits_{\substack{u\le x\\ u+v\le z}} f(u,v)\dd u\dd v\\
+&= \begin{cases}
+\int_0^z\int_0^{z-u}12\e^{-3u-4v}\dd v\dd u, & 0<z\le x\\
+\int_0^x\int_0^{z-u}12\e^{-3u-4v}\dd v\dd u, & 0<x<z\\
+0, & \text{else}
+\end{cases}\\
+&= \begin{cases}
+1-\e^{-3z}+3\e^{-4z}-3\e^{-5z}\text{（原文如此）}, & 0<z\le x\\
+1-\e^{-3x}+3\e^{-4z}-3\e^{x-4z}, & 0<x<z\\
+0, & \text{else}
+\end{cases}
+\end{align*}
+则给定 $Z=X+Y=1$ 的条件下，$X$ 的条件密度为
+\[f_{X\mid Z=1}(x\mid z=1)=\frac{f_{XZ}(x,1)}{f_Z(1)}=\frac{\e^x}{\e-1}I(0<x<1).\]
+从而 $E(X\mid X+Y=1)=\frac{1}{\e-1}$，$E(X^2\mid X+Y=1)=\frac{\e-2}{\e-1}$，故
+\begin{align*}
+\mathrm{Var}(X\mid X+Y=1) &= E(X^2\mid X+Y=1)-\bigl(E(X\mid X+Y=1)\bigr)^2\\
+&= \frac{\e^2-3\e+1}{(\e-1)^2}.
+\end{align*}
+\end{examans}
+
+\section*{四、}
+\begin{examq}
+在一家保险公司里有 10000 个老人参加保险，每人每年付 200 元保险费，在一年内一个人死亡的概率为 0.017，死亡时其家属可向保险公司领取 10000 元的保险金，问：
+
+(1) 保险公司亏本的概率多大?
+
+(2) 保险公司一年的利润不少于 10 万元且不超过 20 万元的概率多大?
+\end{examq}
+\begin{examans}
+(1) 对 $n=10000$，$p=0.017$，记
+\[X_i=\begin{cases}1, & i\text{ 老人在年内死亡}\\ 0, & \text{否则}\end{cases}\]
+则 $X_1,\dots,X_n\overset{\text{i.i.d.}}{\sim}B(1,p)$. 由中心极限定理，亏本概率 $p$ 为
+\begin{align*}
+p &= P\left(10000\sum_{i=1}^n X_i>2000000\right) = P\left(\sum_{i=1}^n X_i>200\right)\\
+&= P\left(\frac{\sum\limits_{i=1}^n X_i-np}{\sqrt{np(1-p)}}>\frac{200-np}{\sqrt{np(1-p)}}\right)
+\approx 1-\Phi\left(\frac{200-np}{\sqrt{np(1-p)}}\right)\\
+&\approx 1-\Phi(2.32)\approx 0.01.
+\end{align*}
+
+(2) 利用中心极限定理，所求概率 $p'$ 为
+\begin{align*}
+p' &= P\left(100000\le 2000000-10000\sum_{i=1}^n X_i\le 200000\right) = P\left(180\le\sum_{i=1}^n X_i\le 190\right)\\
+&= P\left(\frac{180-np}{\sqrt{np(1-p)}}\le\frac{\sum\limits_{i=1}^n X_i-np}{\sqrt{np(1-p)}}\le\frac{190-np}{\sqrt{np(1-p)}}\right)\\
+&\approx \Phi(1.55)-\Phi(0.77)\approx 0.16.
+\end{align*}
+\end{examans}
+
+\subsection*{以下两题选做一题，只算一题得分}
+
+\section*{五、}
+\begin{examq}
+设某两个风险 $(X,Y)$ 服从二元正态分布 $N\bigl(\mu,2\mu,\sigma^2,2\sigma^2,\sqrt2/4\bigr)$，某投资者购买了一个基于这两只风险和的金融衍生品（欧式看涨期权），即到期收益为
+\[(X+Y-3\mu)_+=\max\{X+Y-3\mu,0\}.\]
+(1) 求到期收益的均值 $\mathbb{E}\left[(X+Y-3\mu)_+\right]$.
+
+(2) 求到期收益的方差 $\mathrm{Var}\left[(X+Y-3\mu)_+\right]$.
+\end{examq}
+\begin{examans}
+(1) 由于 $Z\coloneqq X+Y-3\mu\sim N(0,4\sigma^2)$，则
+\[E[(X+Y-3\mu)_+]=EZ_+=\int_0^{\infty}zf_Z(z)\dd z=\int_0^{\infty}\frac{z}{\sqrt{8\pi\sigma^2}}\e^{-\frac{z^2}{8\sigma^2}}\dd z=\sqrt{\frac{2}{\pi}}\,\sigma.\]
+
+(2)
+\[E[(X+Y-3\mu)_+^2]=EZ_+^2=\int_0^{\infty}z^2f_Z(z)\dd z=\int_0^{\infty}\frac{z^2}{\sqrt{8\pi\sigma^2}}\e^{-\frac{z^2}{8\sigma^2}}\dd z=2\sigma^2,\]
+则 $\mathrm{Var}[(X+Y-3\mu)_+]=EZ_+^2-(EZ_+)^2=\left(2-\frac{2}{\pi}\right)\sigma^2$.
+\end{examans}
+
+\section*{六、}
+\begin{examq}
+记 $U_1,\cdots,U_n$ 为在 $(0,1)$ 中均匀分布的独立随机变量. 对 $0<x<1$ 定义
+\[I(X\le x)=\begin{cases}1, & X\le x,\\ 0, & X>x,\end{cases}\]
+并记 $F_n(x)=\dfrac1n\sum\limits_{k=1}^n I(U_k\le x)$，$0\le x\le 1$，这是 $U_1,\cdots,U_n$ 的经验分布函数。试求
+
+(1) $F_n(x)$ 的均值和方差.
+
+(2) $F_n(x)$ 与 $F_n(y)$ 的协方差 $(0<x,y<1)$.
+\end{examq}
+\begin{examans}
+(1) 由于 $0\le x\le 1$，则有
+\[EF_n(x)=\frac1n\sum_{k=1}^n EI(U_k\le x)=P(U_1\le x)=x,\]
+\begin{align*}
+\mathrm{Var}(F_n(x)) &= \frac1n\mathrm{Var}(I(U_1\le x)) = \frac1n\left(EI^2(U_1\le x)-[EI(U_1\le x)]^2\right)\\
+&= \frac1n\left(EI(U_1\le x)-[EI(U_1\le x)]^2\right) = \frac{x-x^2}{n}.
+\end{align*}
+
+(2) 由于 $0<x,y<1$，则
+\begin{align*}
+\mathrm{Cov}(F_n(x),F_n(y)) &= \mathrm{Cov}\left(\frac1n\sum_{k=1}^n I(U_k\le x),\ \frac1n\sum_{l=1}^n I(U_l\le y)\right)\\
+&= \frac{1}{n^2}\sum_{k=1}^n\mathrm{Cov}\left(I(U_k\le x),\ \sum_{l=1}^n I(U_l\le y)\right)\\
+&= \frac{1}{n^2}\sum_{k=1}^n\mathrm{Cov}\bigl(I(U_k\le x),I(U_k\le y)\bigr)\\
+&= \frac1n\mathrm{Cov}\bigl(I(U_1\le x),I(U_1\le y)\bigr)\\
+&= \frac1n\bigl(E[I(U_1\le x)I(U_1\le y)]-EI(U_1\le x)\,EI(U_1\le y)\bigr)\\
+&= \frac{\min\{x,y\}-xy}{n}.
+\end{align*}
+\end{examans}
+
+\subsection*{附录}
+分布及分位数：$\Phi(0.77)=0.78$，$\Phi(1.55)=0.94$，$\Phi(2.32)=0.99$.
+
+\end{document}

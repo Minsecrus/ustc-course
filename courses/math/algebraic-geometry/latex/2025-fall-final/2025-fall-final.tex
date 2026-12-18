@@ -1,0 +1,319 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期代数几何期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+设 $\Z$ 是整数环，$X = \operatorname{Spec} \Z$ 是仿射概型，设 $p$ 是一个素数。\score{25}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 判断以下结论是否正确，无需说明原因。
+    \begin{enumerate}[label=(\alph*)]
+    \item $\operatorname{Spec} \Z\bigl[\frac{1}{p}\bigr]$ 同构于 $\operatorname{Spec} \Z$ 的一个开子概型；
+    \item $\operatorname{Spec} \Z$ 的每个开子概型都是整概型；
+    \item $\operatorname{Spec} \Z$ 的每个真闭子概型对应的拓扑空间仅包含有限个点；
+    \item $\operatorname{Spec} \Z/(p^2)$ 有唯一的闭子概型。
+    \end{enumerate}
+  \item 证明：$X = \operatorname{Spec} \Z$ 的每个开子概型是仿射概型。
+  \item 设 $\Z_{(p)}$ 为 $\Z$ 在素理想 $(p)$ 处的局部化，自然环同态 $\Z \to \Z_{(p)}$ 诱导态射 $j : T = \operatorname{Spec} \Z_{(p)} \to \operatorname{Spec} \Z$。列举像集 $\operatorname{Im}(j)$ 的点，并描述 $j_*\mathcal{O}_T$ 在 $\operatorname{Spec} \Z$ 上每一点处的茎（仅写结论）。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item (a) T.\quad (b) T.\quad (c) T.\quad (d) F，但有唯一的真闭子概型。\score{13}
+
+    有同学注意到空概型，讨论也可以。
+
+  \item 证明：设 $U$ 为 $X = \operatorname{Spec} \Z$ 的开集，则 $U$ 的补形如 $V(I)$，其中 $I \subseteq \Z$ 为理想，可设 $I = (d)$，$d \in \Z$（\textcolor{red!75!black}{$\Z$ 为 PID}），从而\score{5}
+    \[
+      U = D_X(d) \cong \operatorname{Spec} \Z_d.
+    \]
+
+  \item $\operatorname{Im}(j) = \{(p), (0)\}$。注意：$\mathcal{O}_{T, p\Z_{(p)}} = \Z_{(p)}$，$\mathcal{O}_{T, (0)} = \Q$。\score{7}
+
+    $(j_*\mathcal{O}_T)_{(p)} = \Z_{(p)}$，$(j_*\mathcal{O}_T)_{(0)} = \Q$（\textcolor{red!75!black}{有理数域}）。
+
+    当 $Q \in \operatorname{Spec} \Z$，$Q \notin \{(p), (0)\}$ 时，要计算 $(j_*\mathcal{O}_T)_Q$，取 $Q$ 的邻域 $V$，不妨设 $(p) \notin V$，则 $j^{-1}V = \{(0)\}$，从而
+    \[
+      (j_*\mathcal{O}_T)(V) = \mathcal{O}_T(j^{-1}V) = \Q.
+    \]
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 是拓扑空间，$\Z_X$ 为 $X$ 上整系数的常值层，$\Q_X$ 为 $X$ 上有理系数的常值层，$\mathcal{F}$ 是 $X$ 上的层。记 $\operatorname{Hom}_X(\Z_X, \mathcal{F})$ 是从 $\Z_X$ 到 $\mathcal{F}$ 的层同态集合。\score{10}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 建立以下集合之间的一一对应关系
+    \[
+      \operatorname{Hom}_X(\Z_X, \mathcal{F}) \leftrightarrows \mathcal{F}(X).
+    \]
+  \item 描述 $\operatorname{Hom}_X(\Q_X, \Z_X)$，并做简要解释。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{Hom}_X(\Z_X, \mathcal{F}) \rightleftarrows \mathcal{F}(X)$：
+    \begin{align*}
+      \phi &\longrightarrow \phi(1), \\
+      \bigl(\phi_s : \Z_X \to \mathcal{F},\; n \mapsto n \cdot s\bigr) &\longleftarrow s.
+    \end{align*}
+    具体地：若 $U$ 为 $X$ 的开集，$\{U_i\}_{i \in I}$ 为 $U$ 的连通分支，则
+    \[
+      \phi_s : \Z_X(U) = \prod_{i \in I} \Z \longrightarrow \mathcal{F}(U) = \prod_{i \in I} \mathcal{F}(U_i), \qquad (n_i)_{i \in I} \longmapsto (n_i s)_{i \in I}.
+    \]
+
+  \item 对 $\phi : \Q_X \to \Z_X$，取 $U$ 为连通开集，则 $\phi|_U : \Q_X(U) = \Q \longrightarrow \Z_X(U) = \Z$，加法群同态为平凡同态，故 $\phi|_U = 0$。从而 $\operatorname{Hom}_X(\Q_X, \Z_X) = 0$。
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $k$ 是代数闭域，$\mathbb{P}^1_k$ 的齐次坐标为 $[S, T]$，设 $t = T/S$，$s = 1/t$，$U = \{S \neq 0\} \cong \mathbb{A}^1$ 其坐标为 $t$，$V = \{T \neq 0\} \cong \mathbb{A}^1$ 其坐标为 $s$。设 $P = [1, 0]$，$Q = [1, 1] \in \mathbb{P}^1$。\score{25}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 描述可逆层 $\mathcal{O}_{\mathbb{P}^1_k}(P + Q)$，以及在点 $P[1, 0]$ 和 $[0, 1]$ 处的茎；
+  \item 写出线性空间 $\mathcal{L}(P + Q)$ 的基；
+  \item 构建一个具体的可逆层的同构 $\mathcal{O}_{\mathbb{P}^1_k}(P) \cong \mathcal{O}_{\mathbb{P}^1_k}(Q)$；
+  \item 计算 $\operatorname{div}(\mathrm{d}t)$ 并写出一个以 $P, Q$ 为极点的有理微分。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item $\mathcal{O}_{\mathbb{P}^1}(P + Q)|_U = \mathcal{O}_U \cdot \dfrac{1}{t(t+1)}$（原文如此），$\mathcal{O}_{\mathbb{P}^1}(P + Q)|_V = \mathcal{O}_V \cdot 1$。\score{7}
+
+    $\mathcal{O}_{\mathbb{P}^1}(P + Q)_{[1,0]} = k[t]_{(t)} \cdot \dfrac{1}{t}$，$\mathcal{O}_{\mathbb{P}^1}(P + Q)_{[0,1]} = k[s]_{(s)} = \mathcal{O}_{\mathbb{P}^1, [0,1]}$。
+
+  \item 一组基：$1$，$\dfrac{1}{t} = s$，$\dfrac{1}{t-1}$。\score{7}
+
+  \item 令 $U = \{S \neq 0\}$，$V' = \mathbb{P}^1 \setminus \{P, Q\} = V \setminus \{S = T\}$，则\score{5}
+    \[
+      \begin{cases}
+        \mathcal{O}_{\mathbb{P}^1}(P)|_U = \mathcal{O}_U \cdot \dfrac{1}{t}, \\[8pt]
+        \mathcal{O}_{\mathbb{P}^1}(P)|_{V'} = \mathcal{O}_{V'} \cdot 1,
+      \end{cases}
+      \qquad
+      \begin{cases}
+        \mathcal{O}_{\mathbb{P}^1}(Q)|_U = \mathcal{O}_U \cdot \dfrac{1}{t-1}, \\[8pt]
+        \mathcal{O}_{\mathbb{P}^1}(Q)|_{V'} = \mathcal{O}_{V'} \cdot 1
+      \end{cases}
+    \]
+    （均视为常值层 $k(t)$ 的子层）。
+
+    事实上，$\phi : k(t) \to k(t)$，$f(t) \mapsto \dfrac{t}{t-1} f(t)$ 诱导 $\mathcal{O}_{\mathbb{P}^1}(P) \cong \mathcal{O}_{\mathbb{P}^1}(Q)$。具体地：
+    \begin{align*}
+      \phi : \mathcal{O}_U \cdot \frac{1}{t} &\longrightarrow \mathcal{O}_U \cdot \frac{1}{t-1}, & \frac{1}{t} &\longmapsto \frac{1}{t-1}, \\
+      \mathcal{O}_{V'} \cdot 1 &\longrightarrow \mathcal{O}_{V'} \cdot 1, & 1 &\longmapsto \frac{t}{t-1}.
+    \end{align*}
+
+  \item $\operatorname{div}(\mathrm{d}t) = -2[0, 1]$。可令 $\omega = \dfrac{1}{t(t-1)}\,\mathrm{d}t$（\textcolor{red!75!black}{仅以 $P, Q$ 为极点}）。\score{6}
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $k$ 是代数闭域，$X \subseteq \mathbb{P}^n_k$ 为射影代数簇。\score{10}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 证明：集合 $\Delta = \{(x, x) \mid x \in \mathbb{P}^n_k\} \subset \mathbb{P}^n_k \times \mathbb{P}^n_k$ 是一个闭集。
+  \item 设 $U, V$ 为 $X$ 的仿射开集，证明：$U \cap V$ 同构于 $U \times V$ 的一个闭集，从而是 $X$ 的仿射开集。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 证明：设 $\mathbb{P}^n_k \times \mathbb{P}^n_k$ 齐次坐标为 $[X_0, \dots, X_n] \times [Y_0, \dots, Y_n]$，可以看出 $\Delta$ 由双齐次多项式组 $\{X_i Y_j - X_j Y_i\}_{i, j \in \{0, \dots, n\}}$ 定义，故 $\Delta$ 为闭集。\score{5}
+
+    \textcolor{red!75!black}{或 $\Delta$ 为 $\mathbb{P}^n \xrightarrow{\mathrm{Id}} \mathbb{P}^n$ 的像集（Graph），可由已知结论“射影态射的像为闭集”得 $\Delta$ 为闭集。}
+
+  \item 注意到 $U \cap V \longrightarrow U \times V$，$x \longmapsto (x, x)$ 诱导了 $U \cap V \cong \Delta \cap (U \times V)$。\score{5}
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $A$ 是一个交换幺环，设 $M$ 是一个 $A$-模，设 $X = \operatorname{Spec}(A)$ 是仿射概型。设 $\{D(f_i)\}_{i=1,2,\dots,n}$ 是 $X$ 的开覆盖。证明：序列\score{15}
+  \[
+    M \xrightarrow{\;\gamma_1\;} \prod_{i=1}^n M_{f_i} \xrightarrow{\;\gamma_2\;} \prod_{1 \le i < j \le n} M_{f_i f_j}
+  \]
+  是正合的。
+
+  注：$\gamma_1 : x \mapsto (x)_{i=1}^n$，$\gamma_2 : (x_i)_{i=1}^n \mapsto (x_i - x_j)_{1 \le i < j \le n}$。
+\end{examq}
+\begin{examans}
+  证明：显然，$\operatorname{Im}(\gamma_1) \subseteq \ker(\gamma_2)$。\score{4}
+
+  另一方面，设 $\left(\dfrac{m_1}{f_1^{k_1}}, \dots, \dfrac{m_n}{f_n^{k_n}}\right) \in \ker(\gamma_2)$，则 $\forall\, i, j$，$\dfrac{m_i}{f_i^{k_i}} - \dfrac{m_j}{f_j^{k_j}} = 0 \in M_{f_i f_j}$，即 $\exists\, t_{ij}$，使得 $(f_i f_j)^{t_{ij}}(f_j^{k_j} m_i - f_i^{k_i} m_j) = 0 \in M$。利用 $D(f_i) = D(f_i^e)$（$\forall\, e \in \Z_+$），可以把上式简化为 $\left(\dfrac{m_i}{f_i}\right) \in \ker(\gamma_2)$，且 $f_j m_i = f_i m_j$。\score{5}
+
+  由于 $\bigcup D(f_i) = X$，则 $\exists\, h_i \in A$，使得 $1 = \sum_{i=1}^n h_i f_i$。\score{5}
+
+  令 $m = \sum h_i m_i$，则 $f_j m = \sum f_j h_i m_i = \sum f_i h_i m_j = m_j$，即 $m = \dfrac{m_j}{f_j} \in M_{f_j}$。\score{1}
+
+  （详细可见第九周作业答案与 Hartshorne 2.3 章节 Prop 2.2 的证明）
+\end{examans}
+
+\item
+\begin{examq}
+设 $\Z$ 是整数环，$X = \operatorname{Spec} \Z[x]$ 是仿射概型，设 $p$ 是一个素数，令 $Q = (x, p) \in X$。\score{10}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 说明 $Q$ 是 $X$ 的闭点，列举 $X$ 的两个非闭的点并描述它们的闭包（视为 $X$ 的闭子概型）。
+  \item 令 $V = X \setminus \{Q\}$。计算 $\mathcal{O}_X(V)$，判断 $V$ 是否为仿射概型并说明理由。
+  \end{enumerate}
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item $\Z[x]/(x, p) \cong \Z/(p)$ 是一个域，于是 $Q$ 为极大理想，对应着 $X$ 上的一个闭点。\score{3}
+
+    $(0)$ 非闭，$\overline{\{(0)\}} = X$；$(x)$ 非闭，$\overline{\{(x)\}} \cong \operatorname{Spec} \Z[x]/(x) = \operatorname{Spec} \Z$（其他的也可以）。\score{3}
+
+  \item $D(x) \subseteq V$，$D(p) \subseteq V$，$V = D(x) \cup D(p)$。$\mathcal{O}_X(D(x)) = \Z[x]_x$，$\mathcal{O}_X(D(p)) = \Z[x]_p$，且 $\Z[x]_x \cap \Z[x]_p = \Z[x]$。根据层的粘合条件，$\mathcal{O}_X(V) = \Z[x]$。\score{3}
+
+    若 $V$ 是仿射代数簇，则由于 $i : V \to X$ 诱导 $i^* : \mathcal{O}_X(X) \to \mathcal{O}_X(V)$ 的同构，根据作业 4.1 得 $X \cong V$，这与 $i$ 为开嵌入矛盾，于是 $V$ 不是仿射代数簇。\score{1}
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $k$ 是代数闭域，$F(X, Y, Z) \in k[X, Y, Z]$ 为 $d$-次不可约齐次多项式，令 $x = X/Z$，$y = Y/Z$，$f(x, y) = F(x, y, 1)$。令 $C = V_p(F) \subset \mathbb{P}^2_k$，以及 $U = V(f(x, y)) \subset \mathbb{A}^2_k$。假设 $d > 1$。\score{20}
+  \begin{enumerate}[label=(\arabic*)]
+  \item 证明：$C$ 可以分解为两个仿射开子簇的并集。
+  \item 证明：如果 $U$ 是光滑的，则 $\Omega_{C/k}|_U$ 是自由层，即存在 $\omega \in \Omega_{C/k}(U)$ 使得 $\Omega_{C/k}|_U = \mathcal{O}_U \cdot \omega$。
+  \item 假设 $d = 3$，并且 $C$ 包含一个奇异点。证明：存在双有理态射 $\sigma : \mathbb{P}^1 \to C$。（提示：首先说明 $C$ 同构于一条由齐次多项式 $G = Z G_2(X, Y) + G_3(X, Y)$ 定义的曲线）
+  \end{enumerate}
+  注：针对 (2, 3) 如果不能证明一般情形，请写一个具体的例子并验证，可获得部分分数。
+\end{examq}
+\begin{examans}
+  \begin{enumerate}[label=(\arabic*)]
+  \item $C = (C \cap U_0) \cup (C \cap U_1)$，$U_0 = \{X \neq 0\}$，$U_1 = \{Y \neq 0\}$。\score{7}
+
+  \item 记 $A = \dfrac{k[x, y]}{(f(x, y))}$，则 $\Omega_{C/k}|_U = \left(\dfrac{A\,\mathrm{d}x \oplus A\,\mathrm{d}y}{(f_x\,\mathrm{d}x + f_y\,\mathrm{d}y)}\right)^{\!\sim}$。需求 $\omega = g_1\,\mathrm{d}x + g_2\,\mathrm{d}y$ 使\score{7}
+    \[
+      V\!\left(\begin{vmatrix} f_x & f_y \\ g_1 & g_2 \end{vmatrix},\, f\right) = \varnothing.
+    \]
+    \textcolor{red!75!black}{此时 $A\,\mathrm{d}x \oplus A\,\mathrm{d}y = A \cdot (f_x\,\mathrm{d}x + f_y\,\mathrm{d}y) \oplus A \cdot \omega$。}
+
+    由 $f(x, y) = 0$ 定义了光滑曲线，可得 $V(f_x, f_y, f) = \varnothing$。由 Hilbert 零点定理，可知 $\exists\, u, v \in k[x, y]$ 使 $u f_x + v f_y \equiv 1 \pmod{(f)}$，可令 $\omega = -v\,\mathrm{d}x + u\,\mathrm{d}y$。
+
+  \item 设 $C$ 的奇点为 $[0, 0, 1]$。此时 $f(x, y) = F(x, y, 1)$ 不含非平凡线性部分，可设 $f(x, y) = g_2(x, y) + g_3(x, y)$，其中 $g_2, g_3 \in k[x, y]$ 分别为齐次 $2$ 次、$3$ 次多项式。\score{6}
+
+    \begin{minipage}[c]{0.60\linewidth}
+      因为 $\mathbb{P}^1$ 为光滑射影曲线，$C$ 为射影曲线，要构造 $\mathbb{P}^1$ 到 $C$ 的双有理\underline{态射}，只需构造双有理\underline{映射} $\phi : \mathbb{A}^1 \dashrightarrow C$。
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.36\linewidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95, >=Stealth]
+        \draw[->, thick] (-1.0, 0) -- (1.8, 0);
+        \draw[->, thick] (0, -1.5) -- (0, 2.0);
+        \draw[thick, domain=0:0.95, samples=80, smooth] plot (\x, {\x*sqrt(1 + 2*\x)});
+        \draw[thick, domain=0:0.88, samples=80, smooth] plot (\x, {-\x*sqrt(1 + 2*\x)});
+        \draw[red!75!black, thick] (-0.42, -0.63) -- (1.02, 1.53);
+        \fill[red!75!black] (0.625, 0.9375) circle (1.6pt);
+        \fill[black] (0, 0) circle (1.4pt);
+      \end{tikzpicture}
+    \end{minipage}
+
+    将 $x = \lambda y$ 代入 $f(x, y) = 0$，得 $f(\lambda y, y) = a y^2 (y - h(\lambda))$，$h(\lambda) \in k[\lambda]$（原文如此）。
+
+    令
+    \begin{align*}
+      \phi &: \mathbb{A}^1 \dashrightarrow C \cap \{Z \neq 0\}, & \lambda &\longmapsto \bigl(\lambda h(\lambda),\, h(\lambda)\bigr), \\
+      \phi^{-1} &: C \cap \{Z \neq 0\} \dashrightarrow \mathbb{A}^1, & (x, y) &\longmapsto x/y.
+    \end{align*}
+  \end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+请对老师和课程设置提出自己的建议，比如部分内容的处理方案，有限课时内需要加入或者删减的内容等。
+\end{examq}
+\end{enumerate}
+\end{document}

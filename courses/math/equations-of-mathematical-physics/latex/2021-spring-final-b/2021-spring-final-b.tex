@@ -1,0 +1,414 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年春季学期数学物理方程（B）期末试卷}
+
+\begin{enumerate}
+\item[一、]
+\begin{examq}
+（12 分）求解以下初值问题：
+\[
+\begin{cases}
+u_{tt}=9u_{xx}+f(t,x), & (t>0,\ -\infty<x<+\infty)\\
+u|_{t=0}=x^3,\quad u_t|_{t=0}=\sin x.
+\end{cases}
+\]
+(1) 当 $f(t,x)=0$ 时，求此定解问题的解；
+
+(2) 当 $f(t,x)=x+xt$ 时，求出此定解问题的解。
+\end{examq}
+\begin{examans}
+(1) $f(t,x)=0$ 时，用达朗贝尔公式
+\[
+\begin{aligned}
+u&=\frac12\left[(x+3t)^3+(x-3t)^3\right]+\frac{1}{2\times3}\int_{x-3t}^{x+3t}\sin\xi\dd\xi\\
+&=x^3+27t^2x+\frac13\sin x\sin 3t \qquad (6\text{分})
+\end{aligned}
+\]
+
+(2) $f(t,x)=x+xt$ 时，利用叠加原理设 $u=u_1+u_2$，其中
+\[
+\begin{cases}
+u_{1tt}=9u_{1xx}, & (t>0,\ -\infty<x<+\infty)\\
+u_1(0,x)=x^3,\ \ u_{1t}(0,x)=\sin x.
+\end{cases}
+\]
+\[
+\begin{cases}
+u_{2tt}=9u_{2xx}+x+xt, & (t>0,\ -\infty<x<+\infty)\\
+u_2(0,x)=0,\ \ u_{2t}(0,x)=0.
+\end{cases}
+\]
+利用冲量原理：
+\[
+\begin{aligned}
+u_2&=\frac{1}{2\times3}\int_0^t\int_{x-3(t-\tau)}^{x+3(t-\tau)}(\xi+\xi\tau)\dd\xi\dd\tau
+=x\int_0^t\left[(t-\tau)(1+\tau)\right]\dd\tau\\
+&=\frac12xt^2+\frac16xt^3
+\end{aligned}
+\]
+也可以用特解法求出 $u_2$。最后
+\[
+u=u_1+u_2=x^3+27t^2x+\frac13\sin x\sin3t+\frac12xt^2+\frac16xt^3 \qquad (12\text{分})
+\]
+\end{examans}
+
+\item[二、]
+\begin{examq}
+（14 分）求解定解问题：
+\[
+\begin{cases}
+u_{tt}=a^2u_{xx}+1, & (0<x<l,\ t>0)\\
+u(t,0)=0,\ \ u_x(t,l)=0,\\
+u|_{t=0}=\varphi(x),\ \ u_t|_{t=0}=\psi(x),
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+设 $u=u_1+u_2$，先解 $u_1$（齐次问题）。固有值和固有函数为：
+\[
+\lambda_n=\left[\frac{(2n+1)\pi}{2l}\right]^2,\quad X_n(x)=\sin\frac{(2n+1)\pi x}{2l},\qquad n=0,1,\cdots \quad (7\text{分})
+\]
+设级数解为
+\[
+u_1(t,x)=\sum_{n=0}^{+\infty}\Bigl[C_n\cos\frac{(2n+1)\pi at}{2l}+D_n\sin\frac{(2n+1)\pi at}{2l}\Bigr]\sin\frac{(2n+1)\pi x}{2l}
+\]
+由初始条件得
+\[
+C_n=\frac2l\int_0^l\varphi(\xi)\sin\frac{(2n+1)\pi\xi}{2l}\dd\xi,
+\]
+\[
+D_n=\frac{4}{(2l+1)\pi a}\int_0^l\psi(\xi)\sin\frac{(2n+1)\pi\xi}{2l}\dd\xi\ \text{（原文如此）}\quad (10\text{分})
+\]
+对于 $u_2$（非齐次问题）
+\[
+1=\sum_{n=0}^{+\infty}f_n\sin\frac{(2n+1)\pi x}{2l},\qquad f_n=\frac{4}{(2n+1)\pi},\qquad
+u_2=\sum_{n=0}^{+\infty}T_n(t)\sin\frac{(2n+1)\pi x}{2l},
+\]
+$T_n(t)$ 满足 $T''+\lambda_na^2T=\dfrac{4}{(2n+1)\pi}$，$T(0)=T'(0)=0$，
+\[
+T_n(t)=\frac{16l^2}{(2n+1)^3a^2\pi^3}-\frac{16l^2}{(2n+1)^3a^2\pi^3}\cos\frac{(2n+1)\pi at}{2l}\qquad(14\text{分})
+\]
+最后 $u=u_1+u_2$。
+
+本题也可以用特解法和齐次化原理法求解。
+\end{examans}
+
+\item[三、]
+\begin{examq}
+（14 分）求解定解问题：
+\[
+\begin{cases}
+\Delta_2u=0, & (1<r<e,\ 0<\theta<\frac{\pi}{3})\\
+u|_{r=1}=0,\ \ u|_{r=e}=0,\\
+u|_{\theta=0}=0,\ \ u|_{\theta=\frac{\pi}{3}}=\varphi(r),
+\end{cases}
+\]
+这里 $(r,\theta)$ 为极坐标，$e$ 为自然对数底。
+\end{examq}
+\begin{examans}
+极坐标系下，
+\[
+r^2\frac{\partial^2u}{\partial^2r}+r\frac{\partial u}{\partial r}+\frac{\partial^2u}{\partial^2\theta}=0,\qquad u=R(r)\Theta(\theta),
+\]
+\[
+\begin{cases}
+r^2R''+rR'+\lambda R=0, & (1<x<e)\text{（原文如此）}\\
+R(1)=R(e)=0,
+\end{cases}
+\]
+\[
+\lambda_n=(n\pi)^2,\quad R_n(r)=\sin(n\pi\ln r)\qquad(8\text{分})
+\]
+\[
+\Theta_n(\theta)=C_n\cosh n\pi\theta+D_n\sinh n\pi\theta,
+\]
+\[
+u(r,\theta)=\sum_{n=1}^{+\infty}(C_n\sinh n\pi\theta+D_n\cosh n\pi\theta)\sin(n\pi\ln r),
+\]
+\[
+C_n=0,\quad D_n=\frac{2}{\sinh\frac{n\pi^2}{3}}\int_1^e\varphi(r)\sin(n\pi\ln r)\frac1r\dd r\qquad(8\text{分})
+\]
+\end{examans}
+
+\item[四、]
+\begin{examq}
+（14 分）求解圆柱体上的定解问题：
+\[
+\begin{cases}
+\Delta_3u=0, & (r=\sqrt{x^2+y^2}<1,\ 0<z<2)\\
+u|_{r=0}\ \text{有界},\ \ u|_{r=1}=0,\\
+u|_{z=0}=r-r^2,\ \ u|_{z=2}=0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+使用柱坐标，并注意到泛定方程和定解条件不显含 $\theta$，可设 $u=u(r,z)$，对应柱标方程为
+\[
+\frac{\partial^2u}{\partial r^2}+\frac1r\frac{\partial u}{\partial r}+\frac{\partial^2u}{\partial z^2}=0
+\]
+用分离变量 $u=R(r)Z(z)$，代入方程和边界条件，得 Bessel 方程固有值问题
+\[
+\begin{cases}
+r^2R''+rR'+\lambda r^2R=0\\
+R(0)\ \text{有界},\ \ R(1)=0
+\end{cases}
+\]
+和方程 $Z''-\lambda Z=0$。
+
+解固有值问题得到：固有值 $\lambda_n=\omega_n^2$，固有函数 $J_0(\omega_nr)$，而 $\omega_n$ 是 $J_0(x)=0$ 的第 $n$ 个正根。相应地：$Z_n(z)=C_n\mathrm{ch}\,\omega_nz+D_n\mathrm{sh}\,\omega_nz$。设
+\[
+u(r,z)=\sum_{n=1}^{+\infty}\left(C_n\mathrm{ch}\,\omega_nz+D_n\mathrm{sh}\,\omega_nz\right)J_0(\omega_nr)\qquad(9\text{分})
+\]
+\[
+u(r,0)=\sum_{n=1}^{+\infty}C_nJ_0(\omega_nx)=r-r^2\text{（原文如此）},
+\]
+\[
+u(r,2)=\sum_{n=1}^{+\infty}\left(C_n\mathrm{ch}\,2\omega_n+D_n\mathrm{sh}\,2\omega_n\right)J_0(\omega_nr)=0
+\]
+这样得到 $D_n=-\dfrac{\mathrm{ch}\,2\omega_n}{\mathrm{sh}\,2\omega_n}C_n$，而
+\[
+\begin{aligned}
+C_n&=\frac{\int_0^1r(r-r^2)J_0(\omega_nr)\dd r}{N_{01}^2}
+=\frac{1}{N_{01}^2}\frac{1}{\omega_n^2}\int_0^{\omega_n}t\left(\frac{t}{\omega_n}-\frac{t^2}{\omega_n^2}\right)J_0(t)\dd t\\
+&=\frac{1}{N_{01}^2\omega_n^2}\left[\Bigl(\frac{t}{\omega_n}-\frac{t^2}{\omega_n^2}\Bigr)tJ_1(t)\Big|_0^{\omega_n}-\int_0^{\omega_n}\Bigl(\frac{1}{\omega_n}-\frac{2t}{\omega_n^2}\Bigr)tJ_1(t)\dd t\right]\\
+&=\frac{8}{\omega_n^3J_1(\omega_n)}-\frac{2}{\omega_n^3J_1^2(\omega_n)}\int_0^{\omega_n}J_0(t)\dd t\qquad(14\text{分})
+\end{aligned}
+\]
+\end{examans}
+
+\item[五、]
+\begin{examq}
+（14 分）(1) 将 $f(x)=1+x+x^2$ 展开成勒让德-傅里叶级数。
+
+(2) 计算积分 $\displaystyle\int_{-1}^1P'_{2019}(x)P'_{2021}(x)\dd x$。
+\end{examq}
+\begin{examans}
+(1) 设
+\[
+1+x+x^2=C_0P_0(x)+C_1P_1(x)+C_2P_2(x),
+\]
+\[
+P_2=\frac23,\quad P_1=1,\quad P_0=\frac43\ \text{（原文如此）}\qquad(7\text{分})
+\]
+
+(2)
+\[
+\begin{aligned}
+\int_{-1}^1P'_{2019}(x)P'_{2021}(x)\dd x&=\int_{-1}^1P'_{2019}(x)\dd P_{2021}(x)\\
+&=P'_{2019}(x)P_{2021}(x)\Big|_{-1}^1-\int_{-1}^1P'_{2019}(x)P_{2021}(x)\dd x\\
+&=P'_{2019}(1)+P'_{2019}(-1)-0=2019\times2020=4078380
+\end{aligned}
+\]
+\[
+P'_{2019}(1)-P'_{2017}(1)=(2\times2019+1)P_{2018}(1)
+\]
+\end{examans}
+
+\item[六、]
+\begin{examq}
+（16 分）对于初值问题：
+\[
+\begin{cases}
+u_t=u_{xx}+5u_x+f(t,x), & (t>0,\ -\infty<x<+\infty)\\
+u|_{t=0}=\varphi(x).
+\end{cases}
+\]
+(1) 利用傅里叶变换求其基本解；
+
+(2) 利用基本解求解以上初值问题。
+\end{examq}
+\begin{examans}
+(1)
+\[
+\begin{cases}
+u_t=u_{xx}+5u_x, & (t>0,\ -\infty<x<+\infty)\\
+u|_{t=0}=\delta(x).
+\end{cases}
+\]
+作 Fourier 变换：
+\[
+\begin{cases}
+\overline{u}_t=-\lambda^2\overline{u}+5i\lambda\overline{u}, & t>0,\\
+\overline{u}(0,\lambda)=1,
+\end{cases}
+\]
+解得
+\[
+\overline{u}=e^{(-\lambda^2+5i\lambda)t}\qquad(6\text{分})
+\]
+由于 $F^{-1}[e^{-\lambda^2t}]=\frac{1}{2\sqrt{\pi t}}\exp\{-\frac{x^2}{4t}\}$，所以
+\[
+\begin{aligned}
+F^{-1}[e^{-\lambda^2t+5i\lambda t}]&=\frac{1}{2\pi}\int_{-\infty}^{+\infty}e^{-\lambda^2t+5i\lambda t}e^{i\lambda x}\dd\lambda
+=\frac{1}{2\pi}\int_{-\infty}^{+\infty}e^{-\lambda^2t}e^{i\lambda(x+5t)}\dd\lambda\\
+&=\frac{1}{2\sqrt{\pi t}}\exp\Bigl\{-\frac{(x+5t)^2}{4t}\Bigr\},
+\end{aligned}
+\]
+(2) 因此
+\[
+u(t,x)=\varphi(x)*\frac{1}{2\sqrt{\pi t}}e^{-\frac{(x+5t)^2}{4t}}+\int_0^t\frac{1}{2\sqrt{\pi(t-\tau)}}e^{-\frac{(x+5(t-\tau))^2}{4(t-\tau)}}*f(\tau,x)\dd\tau\qquad(16\text{分})
+\]
+\end{examans}
+
+\item[七、]
+\begin{examq}
+（16 分）设半空间 $V=\{(x,y,z)\mid x>1,\ y,z\in\R\}$，
+
+(1) 用镜像法求出 $V$ 内的格林函数
+$\begin{cases}
+\Delta_3G=-\delta(M-M_0) & (M,\ M_0\in V)\\
+G|_{x=1}=0,
+\end{cases}$
+
+(2) 求解定解问题
+$\begin{cases}
+u_{xx}+u_{yy}+9u_{zz}=0 & (x>0)\\
+u|_{x=0}=\varphi(y,z),
+\end{cases}$
+\end{examq}
+\begin{examans}
+(1) 利用镜像法，$M_0=(\xi,\eta,\zeta)$，$M_1=(2-\xi,\eta,\zeta)$，而 $M=(x,y,z)$。这样格林函数
+\[
+\begin{aligned}
+G&=\frac{1}{4\pi r(M,M_0)}-\frac{1}{4\pi r(M,M_1)}\\
+&=\frac{1}{4\pi}\Bigl[\frac{1}{[(x-\xi)^2+(\eta-y)^2+(\zeta-z)^2]^{\frac32}}-\frac{1}{[(x+\xi-2)^2+(\eta-y)^2+(\zeta-z)^2]^{\frac32}}\Bigr]\ \text{（原文如此）}
+\end{aligned}
+\]
+
+(2) 设 $z'=\dfrac z3$，
+\[
+\begin{cases}
+u_{xx}+u_{yy}+u_{z'z'}=0 & (x>0)\\
+u|_{x=0}=\varphi(y,3z'),
+\end{cases}
+\]
+\[
+u(\xi,\eta,\zeta)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\frac{\varphi(y,3z')\xi}{[\xi^2+(\eta-y)^2+(\zeta-z')^2]^{\frac32}}\dd y\dd z'
+\]
+\end{examans}
+\end{enumerate}
+
+\begin{examq}
+\section*{参考公式}
+1) 直角坐标系：$\Delta_3u=\dfrac{\partial^2u}{\partial x^2}+\dfrac{\partial^2u}{\partial y^2}+\dfrac{\partial^2u}{\partial z^2}$，
+柱坐标系：$\Delta_3u=\dfrac1r\dfrac{\partial}{\partial r}\Bigl(r\dfrac{\partial u}{\partial r}\Bigr)+\dfrac{1}{r^2}\dfrac{\partial^2u}{\partial\theta^2}+\dfrac{\partial^2u}{\partial z^2}$，
+
+球坐标系：$\Delta_3u=\dfrac{1}{r^2}\dfrac{\partial}{\partial r}\Bigl(r^2\dfrac{\partial u}{\partial r}\Bigr)+\dfrac{1}{r^2\sin\theta}\dfrac{\partial}{\partial\theta}\Bigl(\sin\theta\dfrac{\partial u}{\partial\theta}\Bigr)+\dfrac{1}{r^2\sin^2\theta}\dfrac{\partial^2u}{\partial\varphi^2}$。
+
+2) 若 $\omega$ 是 $J_\nu(\omega a)=0$ 的一个正根，则有模平方 $N_{\nu1}^2=\|J_\nu(\omega x)\|_1^2=\dfrac{a^2}{2}J_{\nu+1}^2(\omega a)$。
+
+若 $\omega$ 是 $J'_\nu(\omega a)=0$ 的一个正根，则有模平方 $N_{\nu2}^2=\|J_\nu(\omega x)\|_2^2=\dfrac12\Bigl[a^2-\dfrac{\nu^2}{\omega^2}\Bigr]J_\nu^2(\omega a)$。
+
+递推公式：
+\[
+\frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^\nu J_\nu(x)\bigr)=x^\nu J_{\nu-1}(x),\qquad
+\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{J_\nu(x)}{x^\nu}\right)=-\frac{J_{\nu+1}(x)}{x^\nu},
+\]
+\[
+2J'_\nu(x)=J_{\nu-1}(x)-J_{\nu+1}(x),\qquad \frac{2\nu}{x}J_\nu(x)=J_{\nu-1}(x)+J_{\nu+1}(x).
+\]
+
+3) 勒让德多项式：$P_n(x)=\dfrac{1}{2^nn!}\dfrac{\mathrm{d}^n}{\mathrm{d}x^n}(x^2-1)^n$，$n=0,1,2,3,\ldots$
+
+母函数：$(1-2xt+t^2)^{-\frac12}=\displaystyle\sum_{n=0}^{+\infty}P_n(x)t^n$，递推公式：$P'_{n+1}(x)-P'_{n-1}(x)=(2n+1)P_n(x)$。
+
+4) $\displaystyle\frac1\pi\int_0^{+\infty}e^{-a^2\lambda^2t}\cos\lambda x\dd\lambda=\frac{1}{2a\sqrt{\pi t}}\exp\Bigl(-\frac{x^2}{4a^2t}\Bigr)$
+
+5) 由 Poisson 方程第一边值问题的格林函数 $G(M;M_0)$，求得第一边值问题解 $u(M)$ 的公式：
+
+空间区域：$\displaystyle u(M)=-\iint_S\varphi(M_0)\frac{\partial G}{\partial\vec n}(M;M_0)\dd S+\iiint_Vf(M_0)G(M;M_0)\dd M_0$，
+
+平面区域：$\displaystyle u(M)=-\int_l\varphi(M_0)\frac{\partial G}{\partial\vec n}(M;M_0)\dd l+\iint_Df(M_0)G(M;M_0)\dd M_0$。
+\end{examq}
+\end{document}

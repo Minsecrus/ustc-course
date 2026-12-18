@@ -1,6 +1,6 @@
 # 物理类
 
-> 共 **13** 门课程、**146** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
+> 共 **14** 门课程、**149** 份试卷。每份试卷提供在线阅读页，PDF 与 LaTeX 源码直链 GitHub 仓库 [`Minsecrus/ustc-course`](https://github.com/Minsecrus/ustc-course)。
 
 ## 普通物理
 
@@ -23,6 +23,12 @@
 | [固体物理](/physics/solid-state-physics/) | 5 | 2019–2026 |
 | [理论力学](/physics/theoretical-mechanics/) | 32 | 2016–2026 |
 | [热力学与统计物理](/physics/thermodynamics-statistical-physics/) | 21 | 2016–2026 |
+
+## 物理系专业课
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [现代原子与分子物理导论](/physics/intro-atomic-molecular-physics/) | 3 | 2023–2026 |
 
 ## 天文学
 

@@ -1,0 +1,421 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期数学物理方程（B）期末试卷}
+
+\section*{一、（10 分）}
+\begin{examq}
+求方程 $u_x + y u_{xy} = 0$ 的一般解。
+\end{examq}
+\begin{examans}
+令 $v(x,y) = u_x$，则 $v + y v_y = 0$，解之得 $v = \dfrac{c_1(x)}{y}$。\score{5}
+
+故
+\[
+u = \int v\,dx = \frac{f(x)}{y} + g(y),
+\]
+其中 $f, g$ 为任意可微函数。原方程的通解为 $u(x,y) = \dfrac{f(x)}{y} + g(y)$。\score{10}
+\end{examans}
+
+\section*{二、（10 分）}
+\begin{examq}
+求解一维半无界弦的自由振动问题：
+\[
+\begin{cases}
+u_{tt} = 9u_{xx},\ (t > 0,\ 0 < x < +\infty),\\[4pt]
+u|_{x=0} = 0,\\[4pt]
+u|_{t=0} = x,\ u_t|_{t=0} = 2\sin x.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+由于 $u|_{t=0} = x$，$u_t|_{t=0} = 2\sin x$ 在 $(-\infty,\infty)$ 上为奇函数，故定解问题
+\[
+\begin{cases}
+v_{tt} = 9v_{xx}\ (t > 0,\ -\infty < x < \infty),\\
+v|_{t=0} = x,\ v_t|_{t=0} = 2\sin x
+\end{cases}
+\]
+的解在 $x > 0$ 上的限制即为原定解问题的解。\score{5}
+
+由 d'Alembert 公式知
+\[
+v(t,x) = \frac{1}{2}\big((x+3t) + (x-3t)\big) + \frac{1}{2\cdot 3}\int_{x-3t}^{x+3t} 2\sin\xi\,d\xi = x + \frac{2}{3}\sin x\,\sin 3t. \tag*{（8分）}
+\]
+故原问题的解为 $u(t,x) = x + \frac{2}{3}\sin x\cdot\sin 3t\ (t > 0,\ x > 0)$。\score{10}
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+考察一维有界限振动问题：
+\[
+\begin{cases}
+u_{tt} = u_{xx} + f(t,x),\ (t > 0,\ 0 < x < \pi),\\[4pt]
+u|_{x=0} = 0,\ u_x|_{x=\pi} = 0,\\[4pt]
+u|_{t=0} = \sin\frac{3}{2}x,\ u_t|_{t=0} = \sin\frac{x}{2}.
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 当 $f(t,x) = 0$ 时，求出上述定解问题的解 $u_1(x)$。
+\item 当 $f(t,x) = \sin\frac{x}{2}\sin\omega t$，$(\omega \neq k + \frac{1}{2},\ k \in \mathbb{N})$ 时，求出上述定解问题的解 $u_2(t,x)$。
+\item 指出定解问题中方程非齐次项 $f(t,x)$，边界条件和初始条件的物理意义。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. 用分离变量法，设 $u(t,x) = T(t)X(x)$，可得
+\[
+\frac{T''(t)}{T} = \frac{X''(x)}{X} = -\lambda.
+\]
+代入齐次边界条件得固有值问题
+\[
+\begin{cases}
+X'' + \lambda X = 0\quad (0 < x < \pi),\\
+X(0) = 0,\ X'(\pi) = 0
+\end{cases}
+\qquad\text{和}\ T'' + \lambda T = 0. \tag*{（4分）}
+\]
+由 Sturm-Liouville 定理知有可数个非负固有值 $\lambda_n = \omega_n^2$。代入解得 $\omega_n = n - \frac{1}{2}$。相应的固有值和固有函数为 $\lambda_n = (n - \frac{1}{2})^2$，$X_n = \sin(n - \frac{1}{2})x$。\score{6}
+
+同时 $T_n(t) = A_n\cos(n - \frac{1}{2})t + B_n\sin(n - \frac{1}{2})t$。故
+\[
+u(t,x) = \sum_{n=1}^{\infty}\Big(A_n\cos(n - \tfrac{1}{2})t + B_n\sin(n - \tfrac{1}{2})t\Big)\sin(n - \tfrac{1}{2})x. \tag*{（8分）}
+\]
+代入初始条件得
+\[
+\begin{cases}
+\displaystyle\sum_{n=1}^{\infty} A_n\sin(n - \tfrac{1}{2})x = \sin\tfrac{3}{2}x,\\
+\displaystyle\sum_{n=1}^{\infty} B_n(n - \tfrac{1}{2})\sin(n - \tfrac{1}{2})x = \sin\tfrac{1}{2}x.
+\end{cases}
+\]
+观察易知
+\[
+A_n = \begin{cases} 1, & n = 2,\\ 0, & \text{else},\end{cases}\qquad
+B_n = \begin{cases} 2, & n = 1,\\ 0, & \text{else}.\end{cases} \tag*{（10分）}
+\]
+代入系数知齐次定解问题的解为
+\[
+u(t,x) = 2\sin\frac{t}{2}\cdot\sin\frac{x}{2} + \cos\frac{3}{2}t\cdot\sin\frac{3}{2}x. \tag*{（12分）}
+\]
+
+2. 当 $f(t,x) = \sin\omega t\cdot\sin\frac{x}{2}$ 时，由叠加原理，定解问题的解 $u(t,x)$ 可以拆成 $u = v + w$。其中 $v(t,x)$，$w(t,x)$ 分别是下述定解问题的解：
+\[
+\text{(1).}\ \begin{cases}
+v_{tt} = v_{xx}\quad (t > 0,\ 0 < x < \pi),\\
+v|_{x=0},\quad v_x|_{x=\pi} = 0, \ \text{（原文如此）}\\
+v|_{t=0} = \sin\frac{3}{2}x,\quad v_t|_{t=0} = \sin\frac{x}{2},
+\end{cases}
+\]
+\[
+\text{(2).}\ \begin{cases}
+w_{tt} = w_{xx} + \sin\omega t\cdot\sin\frac{x}{2}\quad (t > 0,\ 0 < x < \pi),\\
+w|_{x=0},\quad w_x|_{x=\pi} = 0, \ \text{（原文如此）}\\
+w|_{t=0} = 0,\quad w_t|_{t=0} = 0.
+\end{cases}
+\]
+\score{15}
+
+$v$ 的解已由第 1 题给出。设 $w(t,x) = \sum\limits_{n=1}^{\infty} S_n(t)\sin(n - \frac{1}{2})x$，代入 (2) 得
+\[
+\begin{cases}
+S_n'' = -(n - \frac{1}{2})^2 S_n + F_n(t),\\
+S_n(0) = 0,\ S_n'(0) = 0
+\end{cases},\quad\text{其中 } F_n(t) = \begin{cases}\sin wt\ \text{（原文如此）}, & n = 1,\\ 0, & \text{else}.\end{cases}
+\]
+解之得 $S_1 = \dfrac{2\omega\sin\frac{t}{2} - \sin\omega t}{\omega^2 - \frac{1}{4}}$，$S_n = 0\ (n > 1)$。故
+\[
+w(t,x) = \frac{2\omega\sin\frac{t}{2} - \sin\omega t}{\omega^2 - \frac{1}{4}}\cdot\sin\frac{x}{2}.
+\]
+进而，当 $f(t,x) = \sin\omega t\cdot\sin\frac{x}{2}$ 时，原定解问题的解为：
+\[
+u(t,x) = 2\sin\frac{t}{2}\cdot\sin\frac{x}{2} + \cos\frac{3}{2}t\cdot\sin\frac{3}{2}x + \frac{2\omega\sin\dfrac{t}{2} - \sin\omega t}{\omega^2 - \dfrac{1}{4}}\cdot\sin\frac{x}{2}. \tag*{（18分）}
+\]
+
+3. 方程非齐次项 $f(t,x)$ 为弦受迫振动中的外力密度函数（的 $\rho$ 倍）；齐次边界条件的物理意义是弦振动过程中弦的左端点固定、右端点在竖直方向自由滑动；初始条件的物理意义是弦的初始位移和初始速度。\score{20}
+\end{examans}
+
+\section*{四、（15 分）}
+\begin{examq}
+求解定解问题：
+\[
+\begin{cases}
+\dfrac{\partial u}{\partial t} = \dfrac{1}{x}\dfrac{\partial}{\partial x}\Big(x\dfrac{\partial u}{\partial x}\Big) + u,\ (t > 0,\ 0 < x < 1),\\[8pt]
+u|_{x=0}\ \text{有界},\ u_x|_{x=1} = 0,\\[4pt]
+u|_{t=0} = \varphi(x).
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+设 $u = X(x)T(t)$，代入得 $\dfrac{T'}{T} - 1 = \dfrac{X'' + \frac{1}{x}X'}{X} = -\lambda$。代入齐次边界条件得固有值问题
+\[
+\begin{cases}
+x^2X'' + xX' + \lambda x^2X = 0\quad (0 < x < \pi)\ \text{（原文如此）},\\
+X(0)\ \text{有界},\ X'(1) = 0,
+\end{cases}
+\]
+和 $T' = (1 - \lambda)T$。\score{5}
+
+$X(x)$ 的有界解为 $X(x) = J_0(\omega x)$。固有值为 $0,\ \omega_1^2,\ \omega_2^2,\ \cdots,\ \omega_n^2,\ \cdots$，（$\omega_n$ 为 $J_1(x) = 0$ 正根），固有函数为 $1,\ J_0(\omega_1x),\ J_0(\omega_2x),\ \cdots,\ J_0(\omega_nx)\ \cdots$。代入解得 $T(t) = \e^{(1 - \omega_n^2)t}$，因此，级数解
+\[
+u(t,x) = c_0\e^t + \sum_{n=1}^{+\infty} C_nJ_0(\omega_nx)\e^{(1 - \omega_n^2)t} \qquad (*) \tag*{（10分）}
+\]
+当 $t = 0$ 时，$\varphi(x) = c_0 + \sum\limits_{n=1}^{+\infty} C_nJ_0(\omega_nx)$，其中
+\[
+c_0 = 2\int_0^1 \varphi(x)x\,dx,\quad c_n = \frac{2}{J_0^2(\omega_n)}\int_0^1 \varphi(x)xJ_0(\omega_nx)\,dx,\quad n = 1, 2, \cdots,
+\]
+代入 $(*)$ 即得解。\score{15}
+\end{examans}
+
+\section*{五、（15 分）}
+\begin{examq}
+求解如下泊松方程的边值问题：
+\[
+\begin{cases}
+u_{xx} + u_{yy} + u_{zz} = z,\ (x^2 + y^2 + z^2 < 1),\\[4pt]
+u|_{x^2 + y^2 + z^2 = 1} = 0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+观察得方程特解为 $\dfrac{1}{6}z^3$。\score{3}
+
+设 $w = u - \dfrac{1}{6}z^3$，在球坐标系下定解问题变为
+\[
+\begin{cases}
+\Delta_3 w = 0,\quad (r < 1)\\
+w|_{r=1} = -\dfrac{1}{6}\cos^3\theta.
+\end{cases} \tag*{（5分）}
+\]
+球内轴对称问题的级数解为 $w = \sum\limits_{n=0}^{+\infty} C_nr^nP_n(\cos\theta)$。\score{8}
+
+当 $r = 1$ 时，$-\dfrac{1}{6}\cos^3\theta = \sum\limits_{n=0}^{+\infty} C_nP_n(\cos\theta)$。\score{10}
+
+可得 $C_1 = -\dfrac{1}{10}$，$C_3 = -\dfrac{1}{15}$，其它皆为 $0$。\score{13}
+\[
+u = w - \frac{1}{6}z^3\ \text{（原文如此）} = -\frac{1}{10}z + \frac{1}{10}z(x^2 + y^2 + z^2). \tag*{（15分）}
+\]
+\end{examans}
+
+\section*{六、（15 分）}
+\begin{examq}
+设区域 $\Omega = \{(x,y)\,|\,y \geq x\}$。
+\begin{enumerate}[label=\arabic*.]
+\item 求区域 $\Omega$ 上的 Poisson 方程 Dirichlet 边值问题的 Green 函数。
+\item 求解如下 Poisson 方程的 Dirichlet 边值问题：
+\[
+\begin{cases}
+\Delta_2 u = 0,\ \big((x,y) \in \Omega\big),\\[4pt]
+u(x,x) = \phi(x).
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1.
+\[
+\begin{cases}
+\Delta_2 G = -\delta(M - M_0)\ (M, M_0 \in \Omega)\\
+G\,|_{\partial\Omega} = 0
+\end{cases} \tag*{（3分）}
+\]
+$M = (x,y)$，$M_0 = (\xi,\eta)$，$M_1 = (\eta,\xi)$，
+\[
+G = \frac{1}{2\pi}\Big(\ln\frac{1}{r(M,M_0)} - \ln\frac{1}{r(M,M_1)}\Big) = \frac{1}{4\pi}\ln\frac{(x-\eta)^2 + (y-\xi)^2}{(x-\xi)^2 + (y-\eta)^2}. \tag*{（8分）}
+\]
+
+2. 区域 $\Omega$ 的外法向量为 $n = \big(\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}\big)$。\score{10}
+\[
+\begin{aligned}
+u(\xi,\eta) &= -\int_{\partial\Omega} \varphi(x)\cdot\frac{\partial G}{\partial n}\Big|_{\partial\Omega} dl
+= -\int_{-\infty}^{+\infty} \varphi(x)\cdot\Big(\frac{\partial G}{\partial x}\frac{\sqrt{2}}{2} - \frac{\partial G}{\partial y}\frac{\sqrt{2}}{2}\Big)\Big|_{\partial\Omega}\sqrt{2}\,dx\\
+&= \int_{-\infty}^{+\infty} \varphi(x)\cdot\Big(\frac{\partial G}{\partial y} - \frac{\partial G}{\partial x}\Big)\Big|_{\partial\Omega} dx,
+\end{aligned}
+\]
+\[
+u(\xi,\eta) = \frac{1}{\pi}\int_{-\infty}^{+\infty} \varphi(x)\cdot\frac{\eta - \xi}{(x-\eta)^2 + (x-\xi)^2}\,dx. \tag*{（15分）}
+\]
+\end{examans}
+
+\section*{七、（15 分）}
+\begin{examq}
+考察定解问题：
+\[
+\begin{cases}
+u_t = 4u_{xx} + 3u,\ (-\infty < x < +\infty,\ t > 0),\\[4pt]
+u(0,x) = \varphi(x).
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 求出上述定解问题相应的基本解。
+\item 当 $\varphi(x) = x$ 时，求解上述定解问题。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. 所求基本解即为定解问题
+\[
+\begin{cases}
+U_t = 4U_{xx} + 3U,\quad (-\infty < x < \infty,\ t > 0),\\
+U(0,x) = \delta(x)
+\end{cases}
+\]
+的解。\score{3}
+
+令 $\bar{U} = F[U] = \int_{-\infty}^{\infty} U(t,x)\e^{i\lambda x}\,dx$ 为 $U(t,x)$ 关于变元 $x$ 的 Fourier 变换。则
+\[
+\begin{cases}
+\frac{d\bar{U}}{dt} = -4\lambda^2\bar{U} + 3\bar{U}\\
+\bar{U}(0,x) = 1
+\end{cases}
+\]
+可得 $\bar{U} = \e^{(-4\lambda^2 + 3)t}$。\score{8}
+
+故
+\[
+\begin{aligned}
+U &= F^{-1}[\bar{U}] = \frac{1}{2\pi}\int_{-\infty}^{\infty} \e^{(-4\lambda^2 + 3)t}\e^{-i\lambda x}\,d\lambda = \frac{1}{4\pi}\e^{-\frac{1}{16t}x^2 + 3t}\int_{-\infty}^{\infty} \e^{-\lambda^2}\,d\lambda\\
+&= \frac{1}{4\sqrt{\pi}}\e^{-\frac{1}{16t}x^2 + 3t}\ \text{（原文如此）}
+\end{aligned}
+\]
+\score{12}
+
+2. 原定解问题的解为
+\[
+\begin{aligned}
+u(t,x) &= U(t,x) * \phi(x) = \int_{-\infty}^{\infty} \xi\cdot\frac{1}{4\sqrt{\pi}}\e^{3t}\cdot\e^{-\frac{1}{16}(x-\xi)^2}\,d\xi\\
+&= \frac{1}{4\sqrt{\pi}}\cdot\e^{3t}\cdot\int_{-\infty}^{\infty} (\xi - x)\cdot\e^{-\frac{1}{16}\xi^2}\,d\xi\\
+&= \frac{x}{\sqrt{\pi}}\cdot\e^{3t}\cdot\int_{-\infty}^{\infty} \e^{\xi^2}\,d\xi\ \text{（原文如此）}\\
+&= x\cdot\e^{3t}
+\end{aligned}
+\]
+\score{15}
+\end{examans}
+
+\section*{参考公式}
+\begin{enumerate}[label=\arabic*.]
+\item 拉普拉斯算子 $\Delta_3$ 在各个坐标系下的表达形式
+\[
+\begin{aligned}
+\Delta_3 &= \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}
+= \frac{1}{r}\frac{\partial}{\partial r}\Big(r\frac{\partial}{\partial r}\Big) + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2} + \frac{\partial^2}{\partial z^2}\\
+&= \frac{1}{r^2}\frac{\partial}{\partial r}\Big(r^2\frac{\partial}{\partial r}\Big) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\Big(\sin\theta\frac{\partial}{\partial\theta}\Big) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}.
+\end{aligned}
+\]
+\item 二阶欧拉方程：$x^2y'' + pxy' + qy = f(x)$，在作变量代换 $x = \e^t$ 下，可以约化为常系数线性微分方程：
+$\dfrac{d^2y}{dt^2} + (p - 1)\dfrac{dy}{dt} + qy = f\left(\e^t\right)$。
+\item Legendre 方程：$\big[(1 - x^2)y'\big]' + \lambda y = 0$；$n$ 阶 Legendre 多项式：
+\[
+P_n(x) = \sum_{k=0}^{[\frac{n}{2}]} \frac{(-1)^k(2n - 2k)!}{2^nk!(n-k)!(n-2k)!}x^{n-2k} = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n;
+\]
+Legendre 多项式的母函数：$(1 - 2xt + t^2)^{-\frac{1}{2}} = \sum\limits_{n=0}^{+\infty} P_n(x)t^n$，$(|t| < 1)$；
+Legendre 多项式的模平方：$\|P_n(x)\|^2 = \dfrac{2}{2n+1}$。
+\item $\nu$ 阶 Bessel 方程：$x^2y'' + xy' + (x^2 - \nu^2)y = 0$；$\nu$ 阶 Bessel 函数：
+\[
+J_\nu(x) = \sum_{l=0}^{+\infty}(-1)^k\frac{1}{k!\,\Gamma(k + \nu + 1)}\Big(\frac{x}{2}\Big)^{2k+\nu}\ \text{（原文如此）};
+\]
+Bessel 函数的母函数：$\e^{\frac{x}{2}}(\zeta - \zeta^{-1}) = \sum\limits_{n=-\infty}^{+\infty} J_n(x)\zeta^n$（原文如此）；Bessel 函数在三类边界条件下的模平方：
+\[
+N_{\nu1n}^2 = \frac{a^2}{2}J_{\nu+1}^2(\omega_{1n}a),\quad
+N_{\nu2n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2}\Big]J_\nu^2(\omega_{2n}a),
+\]
+\[
+N_{\nu3n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\Big]J_\nu^2(\omega_{3n}a)\ \text{（原文如此）}.
+\]
+\item 傅里叶变换和逆变换：
+\[
+\mathcal{F}[f](\lambda) = \int_{-\infty}^{+\infty} f(x)\e^{i\lambda x}\,dx;\quad \mathcal{F}^{-1}[F](x) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} F(\lambda)\e^{-i\lambda x}\,d\lambda;\quad \mathcal{F}^{-1}[\e^{-\lambda^2}] = \frac{1}{2\sqrt{\pi}}\e^{-\frac{x^2}{4}}.
+\]
+\item 拉普拉斯变换：$L[f(t)] = \displaystyle\int_0^{+\infty} f(t)\e^{-pt}$，$p = \sigma + is$；$L[\e^{\alpha t}] = \dfrac{1}{p - \alpha}$，$L[t^\alpha] = \dfrac{\Gamma(\alpha + 1)}{p^{\alpha+1}}$，$L[\sin t] = \dfrac{1}{p^2 + 1}$，$L[\cos t] = \dfrac{p}{p^2 + 1}$，$L\Big[\dfrac{1}{\sqrt{\pi t}}\e^{\frac{a^2}{4t}}\Big] = \dfrac{\e^{-a\sqrt{p}}}{\sqrt{p}}$（原文如此）。
+\item 拉普拉斯方程 $\Delta_3 u = \delta(M)$ 的基本解：\\
+二维，$U(x,y) = -\dfrac{1}{2\pi}\ln\dfrac{1}{r}$，$r = \sqrt{x^2 + y^2}$；\\
+三维，$U(x,y,z) = -\dfrac{1}{4\pi r}$，$r = \sqrt{x^2 + y^2 + z^2}$。
+\end{enumerate}
+\end{document}

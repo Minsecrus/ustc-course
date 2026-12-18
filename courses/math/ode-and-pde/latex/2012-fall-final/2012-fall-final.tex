@@ -1,0 +1,208 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2012 年秋季学期微分方程 I 期末试卷（A 卷）}
+
+{\small\color{black!75}
+\textbf{整理者注：}
+\begin{enumerate}[label=（\arabic*）,itemsep=1pt,topsep=2pt]
+  \item 这一年的主讲教师是宣本金老师和宁吴庆老师。
+  \item 教材疑似是 Evans 的 PDE 第 2、4 章，因为内容比较契合，2、3、5 题甚至书上能找到原样的内容。
+  \item 题目对初学者/不熟悉理论的同学可能会很难，不要丧失信心。
+\end{enumerate}
+}
+
+\section*{一（本题共 20 分）}
+\begin{examq}
+考察下列一阶偏微分方程的初值问题：
+\begin{enumerate}[label=\arabic*)]
+  \item 求出初值问题
+  \[
+    \begin{cases}
+      u_t + u_x = 0, & \text{in } \R \times \R_+, \\[2pt]
+      u|_{t=0} = \sin x
+    \end{cases}
+  \]
+  的解 $u(x,t)$；
+  \item 在同一坐标系内，画出函数 $\varphi = \sin x$ 以及 1) 中解 $u(x,t)$ 在 $t = 2$ 时刻的图像；
+  \item 求出初值问题
+  \[
+    \begin{cases}
+      v_t + v_x = \sin(x+t), & \text{in } \R \times \R_+, \\[2pt]
+      v|_{t=0} = 0
+    \end{cases}
+  \]
+  的解 $v(x,t)$。
+\end{enumerate}
+\end{examq}
+
+\section*{二（本题共 20 分）}
+\begin{examq}
+设 $U \subset \R^n$ 为开集，函数 $u \in C^2(U)$，且在 $U$ 内满足方程：$\Delta u = 0$。
+\begin{enumerate}[label=\arabic*)]
+  \item 试证明平均值公式，即
+  \[
+    u(x) = \frac{1}{\alpha(n) r^{n-1}} \int_{\partial B(x,r)} u(y) \dd S_y, \quad \forall\, B(x,r) \subset U,
+  \]
+  其中 $\alpha(n)$ 为 $\R^n$ 中单位球面的面积；
+  \item 试证明强极值原理，即设 $U$ 为连通有界开集，且存在一点 $x_0 \in U$，使得 $u(x_0) = \max\limits_{\overline{U}} u$，则 $u(x)$ 在 $U$ 内恒为常数；
+  \item 试证明边值问题
+  \[
+    \begin{cases}
+      -\Delta u = f, & \text{in } U, \\[2pt]
+      u|_{\partial U} = g
+    \end{cases}
+  \]
+  解的唯一性，其中 $g \in C(\partial U)$，$f \in C(U)$。
+\end{enumerate}
+\end{examq}
+{\small\color{black!70}\textbf{整理者注：}Evans 第二章原文。}
+
+\section*{三（本题共 20 分）}
+\begin{examq}
+已知平面上拉普拉斯方程的基本解为
+\[
+  \Phi(x,y) = -\frac{1}{2\pi} \ln\sqrt{x^2 + y^2}.
+\]
+\begin{enumerate}[label=\arabic*)]
+  \item 求出区域 $U = \{y > x\}$ 的格林函数 $G(M_0, M_1)$，$M_0 = (x,y)$，$M_1 = (\xi, \eta) \in U$，$M_0 \ne M_1$；
+  \item 设 $\nu$ 为区域 $U$ 在边界上的单位外法向量，计算 $\left.\dfrac{\partial G(M_0, M_1)}{\partial \nu}\right|_{M_1 \in \partial U}$；
+  \item 构造出拉普拉斯方程边值问题
+  \[
+    \begin{cases}
+      -\Delta u = 0, & \text{in } U \\[2pt]
+      u|_{\partial U} = g
+    \end{cases}
+  \]
+  的解。
+\end{enumerate}
+\end{examq}
+{\small\color{black!70}\textbf{整理者注：}模仿 Evans 第二章。}
+
+\section*{四（本题共 15 分）}
+\begin{examq}
+考察边值问题
+\[
+  \begin{cases}
+    u_{tt} - u_{xx} = 0,\ (x,t) \in [0, 1] \times \R_+, \\[3pt]
+    u|_{x=0} = u_x|_{x=1} = 0, \\[3pt]
+    u|_{t=0} = \sin\dfrac{x\pi}{2},\ u_t|_{t=0} = 1.
+  \end{cases}
+\]
+\begin{enumerate}[label=\arabic*)]
+  \item 求出上述定解问题的解 $u(x,t)$；
+  \item 求极限 $\displaystyle \lim_{t \to +\infty} \int_0^1 \bigl[u_t^2(x,t) + u_x^2(x,t)\bigr] \dd x$。
+\end{enumerate}
+\end{examq}
+{\small\color{black!70}\textbf{整理者注：}第一问可以分离变量，第二问可以考虑方程两边乘以 $u_t$ 然后分部积分。}
+
+\section*{五（本题共 25 分）}
+\begin{examq}
+考察热传导方程：$u_t - \Delta u = 0$，$\R^n \times \R_+$。
+\begin{enumerate}[label=\arabic*)]
+  \item 证明：若 $u(x,t)$ 为热传导方程的解，则对任意非零常数 $\lambda$，函数 $u(\lambda x, \lambda^2 t)$ 也为热传导方程的解；
+  \item 试求出热传导方程的所有形如 $u(x,t) = v\!\left(\dfrac{|x|^2}{t}\right)$ 的解；
+  \item 选取 2) 中的一个解 $\Phi(x,t) = u(x,t)$，使得对任意 $t > 0$，都有 $\displaystyle\int_{\R^n} \Phi(x,t) \dd x = 1$；
+  \item 构造出热传导方程初值问题
+  \[
+    \begin{cases}
+      u_t - \Delta u = f(x,t), & \text{in } \R^n \times \R_+ \\[2pt]
+      u|_{t=0} = 0, & \text{in } \R^n
+    \end{cases}
+  \]
+  的解。
+\end{enumerate}
+\end{examq}
+{\small\color{black!70}\textbf{整理者注：}直接计算即可。}
+
+\end{document}

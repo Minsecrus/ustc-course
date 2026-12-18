@@ -1,0 +1,753 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加：有机化学结构式与反应式 ===
+\usepackage{chemfig}
+\usepackage{adjustbox}
+\setchemfig{
+  atom sep=1.65em,
+  bond offset=1.4pt,
+  double bond sep=2.1pt,
+  cram width=3.2pt,
+  cram dash width=0.55pt,
+  cram dash sep=1.35pt,
+  bond style={line width=0.55pt},
+  arrow style={-{Stealth[length=4.5pt,width=3.2pt]}, line width=0.55pt},
+  arrow offset=5pt,
+  arrow coeff=1.3,
+  compound sep=3.2em
+}
+\newcommand{\mol}[1]{\begin{tikzpicture}[baseline=(mol.center)]\node[inner sep=1pt](mol){\chemfig{#1}};\end{tikzpicture}}
+\newcommand{\Cdo}{\overset{\substack{\mathrm{O}\\[-1pt]\|}}{\mathrm{C}}}
+\newcommand{\blk}[1][2.6cm]{\ensuremath{\left(\rule[-1.4em]{0pt}{3.4em}\hspace{#1}\right)}}
+\newcommand{\fitw}[1]{\par\noindent\adjustbox{max width=\linewidth}{#1}\par}
+\newcommand{\rarr}[2]{\ensuremath{\;\xrightarrow[\text{\small\quad #2\quad}]{\text{\small\quad #1\quad}}\;}}
+\newcommand{\labmol}[2]{\begin{tikzpicture}[baseline=(mol.center)]\node[inner sep=1pt](mol){\chemfig{#1}};\node[below=1pt of mol,align=center,font=\small]{#2};\end{tikzpicture}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2016 年春季学期有机化学 A(II) 期末试卷（A 卷）}
+
+\section*{一、选择题（共 10 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+下列化合物碱性强弱顺序为（\qquad\qquad）
+
+(a)\,\mol{*6(-N=-=-=)}\qquad
+(b)\,\mol{*6(-\chembelow{N}{H}-----)}\qquad
+(c)\,\mol{*6(-N(-[6]Me)-----)}\qquad
+(d)\,\mol{[:18]*5(-=-\chemabove{N}{H}-=)}\qquad
+(e)\,\mol{[:18]*5(-(-[:-54]NO_2)=-\chemabove{N}{H}-=)}
+
+(A) d > e > b > a > c\qquad\qquad (B) b > c > a > d > e
+
+(C) c > b > a > d > e\qquad\qquad (D) a > d > e > b > c
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下列所示氨基酸等电点值最大的是（\qquad\qquad）
+
+(A)\,\mol{H_2N-(-[2]COOH)(-[6]CH_2Ph)-H}\quad
+(B)\,\mol{H_2N-(-[2]COOH)(-[6]CH_2OH)-H}\quad
+(C)\,\mol{H_2N-(-[2]COOH)(-[6]CH_2SH)-H}
+
+(D)\,\mol{H_2N-(-[2]COOH)(-[6]-[:-30]*5(=-\chembelow{N}{H}-=N-))-H}\qquad
+(E)\,\mol{H_2N-(-[2]COOH)(-[6]CH_2CO_2H)-H}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+下列羧酸中酸性最强的是（\qquad\qquad）；酸性最弱的是（\qquad\qquad）
+
+(a)\,\mol{O_2N-[:30]*6(-=-(-[:30](=[:90]O)-[:-30]OH)=-=)}\quad
+(b)\,\mol{Cl-[:30]*6(-=-(-[:30](=[:90]O)-[:-30]OH)=-=)}\quad
+(c)\,\mol{*6(-=-(-[:30](=[:90]O)-[:-30]OH)=-=)}\quad
+(d)\,\mol{*6(-=-(-[:30](=[:90]O)-[:-30]OH)=(-[:90]OMe)-=)}
+\end{examq}
+\begin{examans}
+a，c
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物脱羧反应速度最快的是（\qquad\qquad）；最慢的是（\qquad\qquad）
+
+(a)\,\mol{O_2N-[:30]*6(-=-(-[:30]CO_2H)=-=)}\quad
+(b)\,\mol{*6(-=-(-[:30]CO_2H)=-=)}\quad
+(c)\,\mol{H_3C-[:30]*6(-=-(-[:30]CO_2H)=-=)}\quad
+(d)\,\mol{-[:30]-[:-30]-[:30](=[:90]O)-[:-30]OH}
+\end{examq}
+\begin{examans}
+a，d
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物进行 Diels-Alder 反应的活性顺序为（\qquad\qquad\qquad）
+
+(a)\,\mol{=[2]-[:30]OMe}\qquad
+(b)\,\mol{=[2]-[:30]CH_3}\qquad
+(c)\,\mol{=[2]-[:30]CN}\qquad
+(d)\,\mol{(-[:30]CN)=[6]-[:-30]CN}\qquad
+(e)\,\mol{(-[:30]CH_3)=[6]-[:210,,,2]MeO}
+\end{examq}
+\begin{examans}
+d > c > b > a > e
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物中氨基氮的亲核活性顺序为（\qquad\qquad\qquad）
+
+(a)\,\mol{NH_2-[6,,1]*6(-=-(-[6]OMe)=-=)}\qquad
+(b)\,\mol{NH_2-[6,,1]*6(-=-=-=)}\qquad
+(c)\,\mol{NH_2-[6,,1]*6(-=-(-[6]CH_3)=-=)}\qquad
+(d)\,\mol{NH_2-[6,,1]*6(-=-(-[6]NO_2)=-=)}\qquad
+(e)\,\mol{NH_2-[6,,1]*6(-=-(-[6]Br)=-=)}
+
+(A) a > b > d > c > e\qquad\qquad (B) c > d > e > a > b
+
+(C) a > c > b > e > d\qquad\qquad (D) a > d > e > b > c
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下面反应的产物是（\qquad\qquad）
+
+\begin{center}
+\mol{*6(=-*6(-=N-=-)=-=-)}
+\rarr{浓\ce{H2SO4}}{浓\ce{HNO3}，0\,\textdegree C}
+\end{center}
+
+(A)\,\mol{*6(=-*6(-(-[:-90]NO_2)=N-=-)=-=-)}\quad
+(B)\,\mol{*6(=-*6(-=N-=(-[:90]NO_2)-)=-=-)}\quad
+(C)\,\mol{*6(=-*6(-=N-=-)=-(-[:90]NO_2)=-)}\quad
+(D)\,\mol{O_2N-[:30]*6(=-*6(-=N-=-)=-=-)}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下面反应优先形成的产物是（\qquad\qquad）
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.6cm,line width=0.55pt,baseline=(current bounding box.center)]
+\draw (1.25,2.05)--(3.05,2.0)--(2.25,1.2)--(0.4,1.2)--cycle;
+\draw (1.186,1.774)--(0.676,1.264);
+\draw (3.05,2.0)--(3.1,1.0) node[anchor=north west,inner sep=1pt,xshift=-4pt]{C(CH$_3$)$_3$};
+\draw (2.25,1.2)--(2.25,0.3) node[below,inner sep=1pt]{CH$_3$};
+\end{tikzpicture}
+\rarr{加热}{}
+\end{center}
+
+(A)\,\mol{(=[:30]-[:-30]C{(}CH_3{)}_3)-[6]=[:-30]-[:30]CH_3}\qquad
+(B)\,\mol{(=[:30]-[:-30]C{(}CH_3{)}_3)-[6]=[:-30]-[6]CH_3}\qquad
+(C)\,\mol{(=[:30]-[:-30]Me)-[6]=[:-30]-[6]C{(}CH_3{)}_3}
+
+(D)\,\mol{H_3C-[0]=[:60]-[0]=[:-60]-[0]C{(}CH_3{)}_3}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\end{enumerate}
+
+\section*{二、完成下列反应式，必要时标明产物的立体构型（每小题 2 分，共 30 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+\fitw{\mol{*6(-=(-[:-30]COCl)-(-[:30]COOC_2H_5)=-=)}
+\rarr{\ce{(CH3CH2)2CuLi}}{}
+\blk
+\rarr{\ce{NaOC2H5}}{}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{*6(-=(-[:-30]C(=[6]O)-[0]CH_2CH_3)-(-[:30]COOC_2H_5)=-=)}；\qquad
+\mol{*6(=-*5(-(=O)-(-CH_3)-(=O)-)=-=-)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{*6(---(=[:30]O)---)}
+\enspace+\enspace
+$(\mathrm{CH_3})_2\text{-}\overset{+}{\mathrm{S}}\text{-}\mathrm{C}\overset{-}{\mathrm{H}}_2$
+\rarr{}{}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{*6(---?[a](-[:60]O-[:-60]CH_2?[a])---)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{[:-18]*5(-O-(-[:0]CHO)=-=)}
+\enspace+\enspace
+\mol{CH_3\Cdo CH_3}
+\rarr{\ce{OH-}}{$\triangle$}
+\rarr{(1) \ce{(C2H5)2CuLi}}{(2) \ce{H2O}}
+\blk[3cm]}
+\end{examq}
+\begin{examans}
+\mol{[:-18]*5(-O-(-[:0]C(-[2]H)(-[6]C_2H_5)-CH_2-[0,0.7]C(=[2,0.6]O)-[0,0.7]CH_3)=-=)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{[:-54]*5(---(-[:30]COOH)(-[:-30]COOH)-(=[2]O)-)}
+\rarr{}{$\triangle$}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{[:-54]*5(----(=[2]O)-)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{*6(-(<[:-135]H_3C)(<:[:-60]H)-(<:[:-60]H)(<[:-5]\chemabove{N}{+}{(}CH_3{)}_3)-(<:[:65]D)(<[:15]H)---)}\ \ OH$^-$
+\rarr{}{$\triangle$}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{*6(-(<[:-135]H_3C)(<:[:-45]H)-=---)}\ +\ \ce{N(CH3)3}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{HO-*6(-=-(-[:30](-[2]OH)-[:-60]-[0]COOH)=-=)}
+\rarr{\ce{CH2N2}（过量）}{}
+\blk[3cm]}
+\end{examq}
+\begin{examans}
+\mol{H_3CO-*6(-=-(-[:30](-[2]OH)-[:-60]-[0]COOCH_3)=-=)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{(-[:115]Br)(<:[:195]H)(<[:240]D)-[:5](<:[:80])(<[:30]H)-[:-75]Et}
+\rarr{\ce{CH3COO-}}{}
+\blk
+\rarr{500\,\textdegree C}{}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{(-[:220]H_3COOC)(<:[:100]H)(<[:150]D)-[:5](<:[:80])(<[:30]H)-[:-75]Et}；\qquad
+\mol{(-[:150]H)(-[:210]D)=(-[:30]Et)-[:-30]Me}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{H_3C-[:-54]*5(=-S-=N-)}
+\rarr{\ce{HNO3}, \ce{H2SO4}}{$\triangle$}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{H_3C-[:-54]*5(=(-[:198]O_2N)-S-=N-)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{{Ph\Cdo}-O-C(-[2]H)(<[:25]C_2H_5)-[:-35]CH_3}
+\enspace+\enspace
+\mol{H_2{}^{18}O}
+\rarr{\ce{H+}}{}
+\ensuremath{\left(\rule[-1.4em]{0pt}{3.4em}\hspace{2cm}+\hspace{2cm}\right)}}
+\end{examq}
+\begin{examans}
+\mol{Ph-[0,0.7]C(=[2,0.6]O)-[0,0.8]{}^{18}OH}\ +\ \mol{HO-C(-[2]H)(<[:25]C_2H_5)-[:-35]CH_3}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{H_3C-*6(-=-(-NH_2)=-=)}
+\rarr{\ce{NaNO2}}{\ce{HCl}}
+\rarr{\ce{CuCN}}{}
+\blk[3cm]}
+\end{examq}
+\begin{examans}
+\mol{H_3C-*6(-=-(-CN)=-=)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{CHO-[6](-[4]H)(-[0]OH)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]CH_2OH}
+\rarr{\ce{3C6H5NHNH2}}{\ce{H+}}
+\ensuremath{\left(\rule[-3.5em]{0pt}{7em}\hspace{3.5cm}\right)}}
+\end{examq}
+\begin{examans}
+\mol{HC(=[0,,2]NNHPh)-[6,,2]C(=[0]NNHPh)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]CH_2OH}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{*6(=N-(-CH_3)=-=(-H_3C)-)}
+\enspace+\enspace
+\mol{PhCOOEt}
+\rarr{EtONa/EtOH}{}
+\blk[3cm]}
+\end{examq}
+\begin{examans}
+\mol{*6(=N-(-[:-30]-[:30](=[2]O)-[:-30]Ph)=-=(-H_3C)-)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{(=[:30])-[6]=[:-30]}
+\enspace+\enspace
+\mol{(-[:30]CHO)=[6]-[:210,,,2]H_3C}
+\rarr{}{$\triangle$}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{*6(--(<:[:-30]CH_3)-(<[:30]CHO)---=)}
+\end{examans}
+
+\item
+\begin{examq}
+2016 年，明尼苏达大学 Thomas R. Hoye 课题组在经典 Diels-Alder 反应中再次找到了新的突破，他们在期刊 Nature 报道了 Diels-Alder 反应的一种全新环异构化（cycloisomerization），并命名为五脱氢 Diels-Alder（pentadehydro-Diels-Alder，PDDA）反应。请完成下面的四脱氢 Diels-Alder（tetradehydro-Diels-Alder，TDDA）环异构化及芳构化反应。
+
+\fitw{\mol{H-[6]~[6]-[6]H}
+\enspace+\enspace
+\mol{(-[2]H)(-[4]H)=[:-30](-[:15]H)-[6]~[:225]-[:225]H}
+\rarr{}{$\triangle$}
+\mol{[:120]*6(=(-H)-(-[:60]H)(-[:120]H)-(-H)=(-H)-(-H)=)}
+\rarr{（\hspace{1.5cm}）}{}
+\blk}
+\end{examq}
+\begin{examans}
+加热 H[1,5]-$\sigma$ 迁移；\qquad
+\mol{H-*6(=(-H)-(-H)=(-H)-(-H)=(-H)-)}
+\end{examans}
+
+\item
+\begin{examq}
+\fitw{\mol{*6(--=(-[:30](=[:90]O)-[:-30])---)}
+\enspace+\enspace
+\mol{CH_3\Cdo CH_2COOCH_2CH_3}
+\rarr{\ce{C2H5ONa}}{\ce{C2H5OH}}
+\blk[2cm]
+\rarr{\ce{C2H5OH}}{\ce{C2H5ONa}}
+\blk}
+\end{examq}
+\begin{examans}
+\mol{*6(--(-[:-30](-[6]COOC_2H_5)-[:30](=[:-55]O)-[:80,0.6])-(-[:30](=[2]O)-[:-30,0.7])---)}；\quad
+\mol{*6(--*6(-(-COOC_2H_5)-(-CH_3)=-(=O)-)----)}\ \ or\ \
+\mol{*6(--*6(-(-COOC_2H_5)-(=O)-=(-CH_3)-)----)}
+\end{examans}
+
+\end{enumerate}
+
+\section*{三、合成题（每小题 5 分，共 $4\times5=20$ 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+用苯肼、苯和不超过三个碳的有机化合物以及其它化合物为原料，利用 Fisher 合成法制备如下化合物：
+
+\begin{center}
+\chemfig{*6(=-*5(-\chembelow{N}{H}-(-*6(-=-(-OMe)=-=))=(-[:90]-[:150]Me)-)=-=-)}
+\end{center}
+\end{examq}
+\begin{examans}
+参考路线：
+
+\fitw{\mol{*6(-=-=-=)}
+\enspace+\enspace
+\mol{=[:30]-[:-30]}
+\rarr{\ce{AlCl3-HCl}, \ce{O2}}{$\Delta$}
+\mol{*6(-=-=(-[2]OH)-=)}
+\rarr{\ce{MeI}, \ce{K2CO3}}{}
+\mol{*6(-=-=(-[2]OMe)-=)}}
+
+\fitw{\mol{-[:30]-[:-30]-[:30]Br}
+\enspace+\enspace
+\mol{Mg}
+\rarr{}{THF}
+\mol{-[:30]-[:-30]-[:30]MgBr}
+\rarr{\ce{CO2}}{\ce{H+}}
+\mol{-[:30]-[:-30]-[:30](=[2]O)-[:-30]OH}
+\rarr{\ce{SOCl2}}{}
+\mol{-[:30]-[:-30]-[:30](=[2]O)-[:-30]Cl}}
+
+\fitw{\mol{*6(-=-=(-[2]OMe)-=)}
+\enspace+\enspace
+\mol{-[:30]-[:-30]-[:30](=[2]O)-[:-30]Cl}
+\rarr{\ce{AlCl3}}{}
+\mol{*6(-(-[6](=[:-150]O)-[:-30]-[:30]-[:-30])=-=(-[2]OMe)-=)}}
+
+\fitw{\mol{*6(-=-(-[:-30]NHNH_2)=-=)}
+\enspace+\enspace
+\mol{*6(-(-[6](=[:-150]O)-[:-30]-[:30]-[:-30])=-=(-[2]OMe)-=)}
+\rarr{HOAc}{$\Delta$}
+\mol{*6(=-*5(-\chembelow{N}{H}-(-*6(-=-(-OMe)=-=))=(-[:90]-[:30])-)=-=-)}}
+\end{examans}
+
+\item
+\begin{examq}
+用四氢吡咯和苯甲酸以及不超过三个碳的有机化合物以及其它原料合成下列化合物：
+
+\begin{center}
+\chemfig{(-[:-120]Me)(-[:-60]CO_2Et)(-[:30](=[:90]O)-[0]*6(-=-=-=))-[:150]-[:110]N*5(-----)}
+\end{center}
+\end{examq}
+\begin{examans}
+参考路线：
+
+\fitw{\mol{*6(-=-=(-[:30](=[2]O)-[:-30]OH)-=)}
+\rarr{\ce{SOCl2}}{}
+\mol{*6(-=-=(-[:30](=[2]O)-[:-30]Cl)-=)}}
+
+\fitw{\mol{CH_3COOH}
+\enspace+\enspace
+\mol{CH_3CH_2OH}
+\rarr{}{}
+\mol{CH_3COOCH_2CH_3}}
+
+\fitw{\mol{*6(-=-=(-[:30](=[2]O)-[:-30]Cl)-=)}
+\enspace+\enspace
+\mol{CH_3COOCH_2CH_3}
+\rarr{LDA}{}
+\mol{*6(-=-=(-[:30](=[2]O)-[:-30]-[:30](=[2]O)-[:-30]O-[:30]-[:-30])-=)}
+\rarr{\ce{MeI}}{\ce{NaOH}}
+\mol{*6(-=-=(-[:30](=[2]O)-[:-30](-[6])-[:30](=[2]O)-[:-30]O-[:30]-[:-30])-=)}}
+
+\fitw{\mol{[:-18]*5(-\chembelow{N}{H}----)}
+\enspace+\enspace
+\mol{HCHO}
+\enspace+\enspace
+\mol{*6(-=-=(-[:30](=[2]O)-[:-30](-[6])-[:30](=[2]O)-[:-30]O-[:30]-[:-30])-=)}
+\rarr{HOAc}{}
+\mol{(-[:-120]Me)(-[:-60]CO_2Et)(-[:30](=[:90]O)-[0]*6(-=-=-=))-[:150]-[:110]N*5(-----)}}
+\end{examans}
+
+\item
+\begin{examq}
+用乙酰乙酸乙酯、异丙基苯和其它不超过三个碳的有机化合物以及其它原料合成如下化合物：
+
+\begin{center}
+\chemfig{[:60]*6(-(-[:-30]*6(-=-(-[:-30](-[:30])-[:-90])=-=))=-(=[:90]O)--(-[:210]*6(-=-(-[:210](-[:150])-[:270])=-=))-)}
+\end{center}
+\end{examq}
+\begin{examans}
+参考路线：
+
+\fitw{\mol{*6(-=-=(-[2](-[:150])-[:30])-=)}
+\enspace+\enspace
+\mol{CO}
+\enspace+\enspace
+\mol{HCl}
+\rarr{\ce{AlCl3}}{}
+\mol{*6(-(-[6]CHO)=-=(-[2](-[:150])-[:30])-=)}}
+
+\fitw{\mol{*6(-=-=(-[2](-[:150])-[:30])-=)}
+\enspace+\enspace
+\mol{-[:30](=[2]O)-[:-30]Cl}
+\rarr{\ce{AlCl3}}{}
+\mol{*6(-(-[6](=[:-150]O)-[:-30])=-=(-[2](-[:150])-[:30])-=)}}
+
+\fitw{\mol{*6(-(-[6]CHO)=-=(-[2](-[:150])-[:30])-=)}
+\enspace+\enspace
+\mol{*6(-(-[6](=[:-150]O)-[:-30])=-=(-[2](-[:150])-[:30])-=)}
+\rarr{NaOEt/EtOH}{$\Delta$}
+\mol{(-[:150])(-[:210])-*6(-=-(-[:30]=[:-30]-[:30](=[2]O)-[:-30]*6(-=-(-(-[:30])-[:-30])=-=))=-=)}}
+
+\fitw{\rarr{\mol{-[:30](=[2]O)-[:-30]-[:30](=[2]O)-[:-30]O-[:30]-[:-30]}}{}
+\mol{(-[:150])(-[:210])-*6(-=-(-[:30](-[2](-[:150](=[2]O)-[:210])-[:30]CO_2Et)-[:-30]-[:30](=[2]O)-[:-30]*6(-=-(-(-[:30])-[:-30])=-=))=-=)}
+\rarr{\ce{H+}/\ce{H2O}}{$\Delta$}}
+
+\fitw{\mol{(-[:150])(-[:210])-*6(-=-(-[:30](-[2]-[:150](=[2]O)-[:210])-[:-30]-[:30](=[2]O)-[:-30]*6(-=-(-(-[:30])-[:-30])=-=))=-=)}
+\rarr{NaOEt}{EtOH}
+\mol{[:60]*6(-(-[:-30]*6(-=-(-[:-30](-[:30])-[:-90])=-=))=-(=[:90]O)--(-[:210]*6(-=-(-[:210](-[:150])-[:270])=-=))-)}}
+\end{examans}
+
+\item
+\begin{examq}
+用不大于 6 个碳原子的有机原料及必要的有机、无机试剂合成下列化合物：
+
+\begin{center}
+\chemfig{O_2N-[:-18,,,1]*5(-S-(-[:30](=[:-90]O)-[:30]*6(-=-=-=))=-=)}
+\end{center}
+\end{examq}
+\begin{examans}
+参考路线：
+
+\fitw{\mol{*6(-=-=-=)}
+\enspace+\enspace
+\mol{Br_2}
+\rarr{\ce{FeBr3}}{}
+\mol{*6(-=-(-Br)=-=)}
+\rarr{Mg}{THF}
+\mol{*6(-=-(-MgBr)=-=)}
+\rarr{\ce{CO2}}{\ce{H+}}
+\mol{*6(-=-(-COOH)=-=)}
+\rarr{\ce{SOCl2}}{}
+\mol{*6(-=-(-[:-30](=[6]O)-[:30]Cl)=-=)}}
+
+\fitw{\mol{[:-18]*5(-S-=-=)}
+\enspace+\enspace
+\mol{*6(-=-(-[:-30](=[6]O)-[:30]Cl)=-=)}
+\rarr{\ce{BF3.Et2O}}{}
+\mol{[:-18]*5(-S-(-[:30](=[:-90]O)-[:30]*6(-=-=-=))=-=)}
+\rarr{\ce{CH3COONO2}}{}
+\mol{O_2N-[:-18,,,1]*5(-S-(-[:30](=[:-90]O)-[:30]*6(-=-=-=))=-=)}}
+\end{examans}
+
+\end{enumerate}
+
+\section*{四、机理题（给出合理的分步反应机理，用弯箭头表示电子对转移，用单箭头表示单电子转移。第 1 小题 10 分，余者 5 分，共 25 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+对取代基相同的酸酐、酯、腈、酰氯以及酰胺分别与乙醇发生亲核取代反应时活性强弱顺利进行排序，并且给出合理的解释。
+\end{examq}
+\begin{examans}
+\fitw{\mol{R-[:30](=[2]O)-[:-30]Cl}\ $>$\ \mol{R-[:30](=[2]O)-[:-30]O-[:30](=[2]O)-[:-30]R}\ $>$\ \mol{R-[:30](=[2]O)-[:-30]OR'}\ $>$\ \mol{R-[:30](=[2]O)-[:-30]NH_2}\ $\approx$\ \mol{R-[:30]~[:30]N}}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{fig_01.png}
+\end{center}
+
+离去基团吸电子能力越强，则使形成的中间体负离子越稳定，而有利于加成；而在消除时，决定于离去基团的难易，离去基团的碱性越弱越容易离去。
+\end{examans}
+
+\item
+\begin{examq}
+如下氧化胺化合物发生 Cope 消除反应时，当氮原子上一个烃基有两个 $\beta$-H 存在时，请画出主要产物的结构式，并且指明生成的副产物中哪种构型的化合物为主？并对实验现象给出合理的解释。
+
+\begin{center}
+\mol{R-[:30]-[:-30](-[:30])-[6]\chemabove{N}{+}(-[:210])(-[:-30])-[6]\chembelow{O}{-}}
+\rarr{}{$\Delta$}
+\textbf{?}
+\end{center}
+\end{examq}
+\begin{examans}
+\fitw{\mol{R-[:30]-[:-30](-[:30])-[6]\chemabove{N}{+}(-[:210])(-[:-30])-[6]\chembelow{O}{-}}
+\rarr{}{$\Delta$}
+\labmol{R-[:30]-[:-30]=[:30]}{A\\ major product}
+\enspace+\enspace
+\begin{tabular}[t]{@{}c@{}}$\left(\rule[-1em]{0pt}{2.4em}\right.$\labmol{R-[:30]=[:-30]-[:30]}{B}\enspace+\enspace\labmol{R-[:30]=[:-30]-[:-90]}{C}$\left.\rule[-1em]{0pt}{2.4em}\right)$\\ \small minor product\end{tabular}}
+
+反应为 E$_2$ 顺式消除，形成一个平面的五元环过渡态，因此其它的取代基就会处于交叠式构型，导致副产物中以反式构型产物占绝对比例。
+
+\begin{center}
+\includegraphics[width=0.42\linewidth]{fig_02.png}
+\end{center}
+
+消除时以 Hoffman 产物为主，所以主要的生成产物是末端烯烃。
+\end{examans}
+
+\item
+\begin{examq}
+完成反应式，用前线轨道理论给予反应机理解释。
+
+\begin{center}
+\mol{(=[:210])(-[2]Me)-[:-30]-[:30]I}
+\rarr{\ce{CH2Cl2/SO2}}{\ce{Cl3CCO2Ag}}
+\mol{(=[:210])(-[2]Me)-[:-30](-[:-60,0.45,,,draw=none]\scriptstyle+)}
+\rarr{\mol{[:-18]*5(--=-=)}}{$\Delta$}
+?
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\includegraphics[width=\linewidth]{fig_03.png}
+\end{center}
+
+环戊二烯 $\pi$ 电子数为 4，烯丙基碳正离子 $\pi$ 电子数为 2，在加热条件下无论哪个分子参与的是 HOMO 或 LUMO 轨道，它们轨道对称性相匹配，为热允许的反应。
+
+\begin{center}
+\includegraphics[width=0.45\linewidth]{fig_04.png}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+请给出下列反应机理解释。
+
+\begin{center}
+\mol{*6(=-*6(-=-(-[:30]CH_2-[0,0.7]C(=[2,0.6]O)-[0,0.7]Cl)=-)=-=-)}
+\enspace+\enspace
+\mol{CH_2N_2}
+\rarr{}{}
+\mol{*6(=-*6(-=-(-[:30]CH_2-[0,0.7]C(=[2,0.6]O)-[0,0.7]CH_2Cl)=-)=-=-)}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\includegraphics[width=0.9\linewidth]{fig_05.png}
+\end{center}
+\end{examans}
+
+\end{enumerate}
+
+\section*{五、结构推导（共 15 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+某未知化合物 A（\ce{C11H15NO}），不溶于水和稀酸，在 NaOH 溶液中回流水解得到产物 B，B 为对甲基苯胺。已知 A 的红外光谱图为：3106\,cm$^{-1}$ 强，尖；3100--3000\,cm$^{-1}$，弱；1660\,cm$^{-1}$，强；1600--1500\,cm$^{-1}$，中强；820\,cm$^{-1}$，强。核磁共振谱：$\delta$\,7.7（1H，宽），$\delta$\,7.05--7.5（4H，m），$\delta$\,2.4（3H，s），$\delta$\,2.3（2H，t），$\delta$\,1.7（2H，m），$\delta$\,1.0（3H，t）；请推测化合物 A 的结构，并对红外和核磁的谱峰进行归属。
+\end{examq}
+\begin{examans}
+\begin{center}
+\chemfig{\underset{\textcolor{red}{\uparrow}\atop a}{H_3C}-*6(-=(-[:-60,0.75,,,draw=none]{\scriptstyle\textcolor{red}{\uparrow}\atop b})-(-\underset{\textcolor{red}{\uparrow}\atop c}{NH}CO\underset{\textcolor{red}{\uparrow}\atop d}{CH_2}\underset{\textcolor{red}{\uparrow}\atop e}{CH_2}\underset{\textcolor{red}{\uparrow}\atop f}{CH_3})=-=)}
+\end{center}
+
+IR：3106\,cm$^{-1}$，强，尖，N--H 伸缩振动；
+
+3100--3000\,cm$^{-1}$，弱，苯环上 C--H 伸缩振动；
+
+1660\,cm$^{-1}$，强，酰胺 C$=$O 伸缩振动；
+
+1600--1500\,cm$^{-1}$，中强，苯的骨架震动；
+
+820\,cm$^{-1}$，强，对位取代苯的弯曲振动。
+
+$^1$H NMR：$\delta$\,7.7（1H，宽），c；$\delta$\,7.05--7.5（4H，m），b；$\delta$\,2.4（3H，s），a；
+$\delta$\,2.3（2H，t），d；$\delta$\,1.7（2H，m），e；$\delta$\,1.0（3H，t），f。
+\end{examans}
+
+\item
+\begin{examq}
+一个 D 型非还原性糖类化合物 A，分子式为 \ce{C7H14O6}，无变旋光现象。A 经稀盐酸水解得到还原性糖 B，分子式为 \ce{C6H12O6}；B 经过硝酸氧化得到非光学活性的二元酸 C，分子式为 \ce{C6H10O8}；B 经 Ruff 降解得到还原性糖 D，分子式为 \ce{C5H10O5}；D 经硝酸氧化生成光学活性的二元酸 E，分子式为 \ce{C5H8O7}。当把 A 用 \ce{(CH3O)2SO2-NaOH} 处理后再用稀盐酸处理，然后用硝酸加热，得到 2,3-二甲氧基丁二酸和 2-甲氧基丙二酸，试推测 A、B、C、D、E 的结构，并写出相关反应式。
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tabular}{ccccc}
+\begin{tikzpicture}[baseline=(cur.base),x=0.8cm,y=0.8cm,line width=0.55pt,font=\small]
+\node (cur) at (0,0) {};
+\node (O) at (1.0,1.0) {O};
+\coordinate (C1) at (2.0,0.4);
+\coordinate (C2) at (1.6,-0.6);
+\coordinate (C3) at (0.4,-0.6);
+\coordinate (C4) at (0,0.4);
+\draw (C4)--(O.west) (O.east)--(C1)--(C2)--(C3)--(C4);
+\draw[decorate,decoration={snake,amplitude=0.6pt,segment length=3pt}] (C1)--(2.6,0.4);
+\node[anchor=west,inner sep=1pt] at (2.6,0.4) {OCH$_3$};
+\draw (C4)--(0,1.0) node[above,inner sep=1pt]{H};
+\draw (C3)--(0.4,0.0) node[above,inner sep=1pt]{OH};
+\draw (C3)--(0.4,-1.2) node[below,inner sep=1pt]{H};
+\draw (C2)--(1.6,0.0) node[above,inner sep=1pt]{H};
+\draw (C2)--(1.6,-1.2) node[below,inner sep=1pt]{OH};
+\draw (C4)--(0,-2.0);
+\draw (-0.6,-2.0) node[left,inner sep=1pt]{H} -- (0.6,-2.0) node[right,inner sep=1pt]{OH};
+\draw (0,-2.0)--(0,-2.6) node[below,inner sep=1pt]{CH$_2$OH};
+\end{tikzpicture}
+&
+\chemfig{CHO-[6](-[4]H)(-[0]OH)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]CH_2OH}
+&
+\chemfig{COOH-[6](-[4]H)(-[0]OH)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]COOH}
+&
+\chemfig{CHO-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]CH_2OH}
+&
+\chemfig{COOH-[6](-[4,,,2]HO)(-[0]H)-[6](-[4,,,2]HO)(-[0]H)-[6](-[4]H)(-[0]OH)-[6]COOH}
+\\[4pt]
+A & B & C & D & E
+\end{tabular}
+\end{center}
+\end{examans}
+
+\end{enumerate}
+\end{document}

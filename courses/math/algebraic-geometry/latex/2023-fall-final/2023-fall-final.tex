@@ -1,0 +1,254 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期代数几何初步期末试卷}
+
+\textbf{本试卷中作如下约定：}
+\begin{itemize}
+\item “代数簇”指复数域上的拟射影簇。
+\item 如需使用课堂中的定理，可使用“\textbf{由课上定理知}”作提示词。定理有专有名称的，也可使用专有名称作提示词。
+\item 如需使用作业中的结论，可使用“\textbf{由作业结论知}”作提示词。
+\item 除去课堂以及作业中的结果，使用其它书中的定理时，需给出定理的详细证明。
+\end{itemize}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（30 分，每小题 6 分）下面的说法是否正确？无需证明。
+\begin{enumerate}[label=(\roman*)]
+\item 集合 $\{(X,Y,Z)\in\mathbb{C}^3: XYe^Z=0\}$ 是一个仿射代数集。
+\item 设 $X=V(I)$ 和 $Y=V(J)$ 是 $\mathbb{C}^n$ 中的两个闭代数子集，其中 $I,J$ 是 $n$ 元多项式环 $\mathbb{C}[X_1,\cdots,X_n]$ 中的两个理想。若 $X\subset Y$，则 $I\supset J$。
+\item 设 $X$ 是一个代数簇，$Y$ 是 $X$ 的真子簇，则 $\dim Y<\dim X$。
+\item 设 $X,Y$ 是两个仿射簇，$\phi: X\to Y$ 是一个态射。若 $\phi^*:\Gamma(Y)\to\Gamma(X)$ 是双射，则 $\phi$ 是一个同构。
+\item 设 $X,Y$ 是两个 1 维射影簇，$\phi: X\to Y$ 是一个非常值态射，则 $\phi$ 是一个有限态射。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+\item 正确。此集合就是 $V(XY)\subset\mathbb{C}^3$，因为 $e^Z$ 恒不为 $0$。
+\item 错误。比如 $I=(X_1^2)$，$J=(X_1)$，则 $X=Y$，但 $I\not\supset J$。
+\item 错误。如果 $Y$ 是 $X$ 中的非空开集，则 $\dim Y=\dim X$。如果 $Y$ 是 $X$ 中的真闭子簇，则 $\dim Y<\dim X$。
+\item 正确。这是作业题。
+\item 正确。因为 $\phi$ 是非常值的，它的每一根纤维都是 $X$ 的真闭子集，而 $X$ 是 1 维的，从而，每一根纤维都是有限点集。
+\end{enumerate}
+评分标准：每小题 6 分，答案正确的得 6 分，不正确的得 0 分。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）设 $X,Y$ 是 $\mathbb{C}^2$ 中的两条曲线，
+\[
+X=V(y-x^2),\qquad Y=V(xy-1),
+\]
+其中 $x,y$ 是 $\mathbb{C}^2$ 上的仿射坐标。证明：$X$ 与 $Y$ 不同构。
+\end{examq}
+\begin{examans}
+证明：$X,Y$ 都是仿射簇，它们的坐标环为
+\[
+\Gamma(X)=\mathbb{C}[x,y]/(y-x^2)\cong\mathbb{C}[x],\qquad \Gamma(Y)=\mathbb{C}[x,y]/(xy-1)\cong\mathbb{C}[x,x^{-1}].
+\]
+$X$ 与 $Y$ 同构 $\Longleftrightarrow$ $\Gamma(X)$ 与 $\Gamma(Y)$ 作为 $\mathbb{C}$-代数同构。
+
+但 $\mathbb{C}[x]$ 与 $\mathbb{C}[x,x^{-1}]$ 不可能 $\mathbb{C}$-代数同构。这是因为 $\mathbb{C}[x]$ 的单位元集合为 $\mathbb{C}$，而 $\mathbb{C}[x,x^{-1}]$ 的单位元集合为 $\mathbb{C}\cup\{x^n: n\in\mathbb{Z}\}$。
+
+另外，还可以使用其它方法证明，比如：证明 $X$ 与 $\mathbb{C}$ 同构，$Y$ 与 $\mathbb{C}^*$ 同构，然后说明 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同构。
+
+如何证明 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同构？可以像上面那样使用坐标环论证，也可以使用拓扑方法：如果 $\mathbb{C}$ 与 $\mathbb{C}^*$ 同构，那么它们在经典拓扑下应是同胚的，然而，在经典拓扑下 $\mathbb{C}$ 是单连通的，而 $\mathbb{C}^*$ 不是单连通的，从而 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同胚。
+
+评分标准：能够把问题约化为 $\Gamma(X)$ 与 $\Gamma(Y)$ 或者 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同构的问题，得 8 分。能具体证明 $\Gamma(X)$ 与 $\Gamma(Y)$ 或者 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同构的，过程正确的再得 2 分，过程不正确的再得 1 分。只说明 $\Gamma(X)$ 与 $\Gamma(Y)$ 或者 $\mathbb{C}$ 与 $\mathbb{C}^*$ 不同构，但未作具体论证的，总分得 8 分。
+\end{examans}
+
+\item
+\begin{examq}
+设 $X=V(x^2-yz,\ xz-xw)$ 是 $\mathbb{P}^3$ 中的射影集，其中 $[x:y:z:w]$ 是 $\mathbb{P}^3$ 上的齐次坐标。
+\begin{enumerate}[label=(\roman*)]
+\item （15 分）求 $X$ 的不可约分解。
+\item （5 分）求 $\dim X$。
+\item （10 分）求 $\operatorname{Sing}(X)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+解：按定义，我们有
+\begin{align*}
+X&=V(x^2-yz,\ xz-xw)\\
+&=V(x^2-yz,\ x(z-w))\\
+&=V(x^2-yz,\ x)\cup V(x^2-yz,\ z-w)\\
+&=V(yz,\ x)\cup V(x^2-yz,\ z-w)\\
+&=V(x,y)\cup V(x,z)\cup V(x^2-yz,\ z-w).
+\end{align*}
+记
+\[
+X_1=V(x,y)\cong\mathbb{P}^1,\qquad X_1=V(x,z)\cong\mathbb{P}^1\text{（原文如此）},\qquad X_3=V(x^2-yz,\ z-w).
+\]
+显然 $X_1,X_2$ 都是不可约的且是光滑的。下面证明 $X_3\cong\mathbb{P}^1$，从而 $X_3$ 也是光滑不可约的。
+
+实际上，考虑 $X_3'=V(x^2-yz)\subset\mathbb{P}^2$，以及态射
+\[
+\phi': X_3'\to X_3,\qquad [x,y,z]\mapsto[x,y,z,z].
+\]
+则 $\phi'$ 是同构，其逆态射为
+\[
+(\phi')^{-1}: X_3\to X_3',\qquad [x,y,z,w]\to[x,y,z].
+\]
+再考虑态射
+\[
+\phi'': \mathbb{P}^1\to X_3',\qquad [s,t]\mapsto[st,s^2,t^2].
+\]
+则 $\phi''$ 也是同构，其逆态射为
+\[
+(\phi'')^{-1}: X_3'\to\mathbb{P}^1,\qquad
+(\phi'')^{-1}([x,y,z])=\begin{cases}[y,x], & \text{若 } y\ne 0;\\ [x,z], & \text{若 } z\ne 0.\end{cases}
+\]
+显然，$X_1,X_2,X_3$ 两两互不包含。因此，有
+\begin{enumerate}[label=(\roman*)]
+\item $X$ 的不可约分解为
+\[
+X=V(x,y)\cup V(x,z)\cup V(x^2-yz,\ z-w).
+\]
+\item $\dim X=1$。
+\item 由于 $X_1,X_2,X_3$ 都是光滑的，所以，
+\begin{align*}
+\operatorname{Sing}(X)&=(X_1\cap X_2)\cup(X_1\cap X_3)\cup(X_2\cap X_3)\\
+&=\{[0,0,0,1]\}\cup\{[0,0,1,1]\}\cup\{[0,1,0,0]\}\\
+&=\{[0,0,0,1],[0,0,1,1],[0,1,0,0]\}.
+\end{align*}
+\end{enumerate}
+评分标准：
+\begin{enumerate}[label=(\roman*)]
+\item 3 个不可约分支，每个 5 分。对每个不可约分支，能给出关键细节，结果正确的得 5 分；结果正确，但细节有明显错误的，得 3-4 分；只给出正确结果，没有细节的，得 2 分。
+\item 此题 5 分。结果正确得得（原文如此）5 分，结果错误的得 0 分。但结果正确过程特别荒谬的，得 2 分。
+\item 能指出 $\operatorname{Sing}(X)$ 是不同连通分支交集之并的，得 5 分。$\operatorname{Sing}(X)$ 的具体结果占 5 分，结果完全正确的得 5 分，结果不完全正确的（包括：只有一个点正确的，两个点正确的；给出三个正确的点，但还给出其它点的）得 2 分；结果完全正确，但过程有明显错误的，得 4 分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 是一个代数簇，$U,V$ 是 $X$ 中的两个非空开集。
+\begin{enumerate}[label=(\roman*)]
+\item （10 分）证明：$U\cap V$ 是 $X$ 中的非空开集。
+\item （10 分）设 $i_U: U\cap V\to U$，$i_V: U\cap V\to V$ 是两个自然嵌入。证明：$i=(i_U,i_V): U\cap V\to U\times V$ 是一个闭嵌入。
+\item （10 分）证明：若 $U,V$ 都是 $X$ 中的仿射开集，则 $U\cap V$ 也是 $X$ 中的仿射开集。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+证明：
+\begin{enumerate}[label=(\roman*)]
+\item 首先，$U\cap V$ 是 $X$ 中的开集；
+
+其次，$U\cap V\ne\emptyset$。实际上，若 $U\cap V=\emptyset$，则 $X=(X\setminus U)\cup(X\setminus V)$。由于 $U,V$ 都是非空开集，$X\setminus U, X\setminus V$ 都是 $X$ 的真闭子集。这与 $X$ 的不可约性相矛盾！
+\item 设 $\Delta_X\subset X\times X$ 是 $X\times X$ 中的对角线，即
+\[
+\Delta_X=\{(x,x)\in X\times X: x\in X\}.
+\]
+则课堂结论知，$\Delta_X$ 是 $X\times X$ 中的闭集，并且 $i(U\cap V)=(U\times V)\cap\Delta_X$。
+
+令 $W=i(U\cap V)$，则 $W$ 是 $U\times V$ 中的闭集。
+
+令 $p_1: U\times V\to U$ 是关于第一个分量的投影。则 $p_1(W)=U\cap V$。由于 $i,p$ 都是态射，$i: U\cap V\to W$ 是一个同胚。
+
+由（i）知，$U\cap V$ 是 $X$ 中的非空开集，从而，它是不可约的，故 $W$ 是 $U\cap V$ 中的闭子簇，并且 $i: U\cap V\to W$ 以及 $p_1: W\to U\cap V$ 是互逆的态射。
+
+于是，$i: U\cap V\to U\times V$ 是 $U\cap V$ 到 $U\times V$ 的闭子簇上的嵌入，从而，$i$ 是一个闭嵌入。
+\item 首先，由（i）知，$U\cap V$ 是 $X$ 中的非空开集，只需证明 $U\cap V$ 同构于一个仿射簇。
+
+注意到，如果 $U,V$ 都是仿射簇，由课堂结果知，$U\times V$ 也是一个仿射簇。由（ii）以及 $U\cap V$ 的不可约性知，$U\cap V$ 同构于 $U\times V$ 中的一个闭子簇，从而，$U\cap V$ 同构于一个仿射簇。
+\end{enumerate}
+评分标准：
+\begin{enumerate}[label=(\roman*)]
+\item 核心点在于 $X$ 的不可约性。答案中有此核心点且过程无重大缺陷的，得 10 分；无此核心点的，得 0-4 分。有此核心点，但缺少关键细节的，得 9 分。
+\item 核心点在于 $U\cap V=(U\times V)\cap\Delta_X$。答案中有此核心点且过程无重大缺陷的，得 10 分；无此核心点的，得 0-4 分。证明 $i$ 是闭态射的，至多得 5 分。证明 $i$ 是嵌入+闭态射的，至多得 5 分。
+\item 核心点在于 $U\cap V$ 同构于一个仿射簇。答案中有此核心点且过程无重大缺陷的，得 10 分；无此核心点的，得 0-4 分。证明 $U\cap V$ 上有仿射坐标的，至多得 2 分。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

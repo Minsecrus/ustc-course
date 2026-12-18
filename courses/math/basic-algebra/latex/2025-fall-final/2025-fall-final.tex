@@ -1,0 +1,459 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\sleg}[2]{\bigl(\tfrac{#1}{#2}\bigr)}
+\newcommand{\F}{\mathbb{F}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期代数学基础期末试卷（A 卷）}
+
+本考试不允许使用电子计算工具。如果某一问不会做，可利用该问结果进行后续的推导。
+
+\section*{一、（10分）}
+\begin{examq}
+求整数 $1274$ 和 $546$ 的最大公因子，并求出二元一次不定方程
+\[
+1274x+546y=(1274,546)
+\]
+的所有整数解。
+\end{examq}
+\begin{examans}
+使用欧几里得算法：
+\[
+\begin{aligned}
+1274&=2\times 546+182\\
+546&=3\times 182+0
+\end{aligned}
+\]
+所以 $(1274,546)=182$。
+
+回代：
+\[
+182=1274-2\times 546
+\]
+所以 $x=1$，$y=-2$。因此，二元一次不定方程
+\[
+1274x+546y=(1274,546)
+\]
+的所有整数解为
+\[
+\begin{cases}
+x=1+3t\\
+y=-2-7t
+\end{cases}
+\]
+其中 $t\in\Z$ 为任意整数。
+\end{examans}
+
+\section*{二、判断题（20分）}
+判断正误，并简要说明理由。
+\begin{enumerate}[label=\arabic*).]
+\item
+\begin{examq}
+整系数多项式 $f(x)=x^4+4$ 在有理数域上不可约。
+\end{examq}
+\begin{examans}
+\textbf{错误}。理由：$x^4+4=(x^2+2x+2)(x^2-2x+2)$，因此在有理数域上可约。
+\end{examans}
+\item
+\begin{examq}
+设 $p$ 为素数，$n$ 为正整数，则模 $p^n$ 存在原根。
+\end{examq}
+\begin{examans}
+\textbf{错误}。理由：当 $p=2$，$n\ge 3$ 为正整数，则模 $2^n$ 不存在原根。不妨取 $n=3$，模 $8$ 的缩系为 $\{1,3,5,7\}$，其元素的阶分别为 $1,2,2,2$，因此模 $2^3$ 不存在原根。
+\end{examans}
+\item
+\begin{examq}
+若 $p$ 为素数且同余方程 $x^2\equiv 2\pmod{p}$ 有解，则 $p\equiv\pm 1\pmod{8}$。
+\end{examq}
+\begin{examans}
+\textbf{错误}。理由：由二次互反律，$\sleg{2}{p}=(-1)^{\frac{p^2-1}{8}}$，当 $p\equiv\pm1\pmod{8}$ 时，$\frac{p^2-1}{8}$ 为偶数，故 $\sleg{2}{p}=1$。但是不完整，当 $p=2$ 时同余方程 $x^2\equiv 2\pmod{p}$ 有解。
+\end{examans}
+\item
+\begin{examq}
+设素数 $p\equiv 17\pmod{24}$，则 $p$ 不能写成 $x^2+6y^2$ 的形式和，其中 $x,y$ 为整数。
+\end{examq}
+\begin{examans}
+\textbf{正确}。理由：反证，假设素数 $p=x^2+6y^2$，易知 $x,y$ 不能被 $p$ 整除，由二次互反律可得
+\[
+\begin{aligned}
+1&=\leg{x^2}{p}=\leg{-6y^2}{p}=\leg{-6}{p}=\leg{2}{p}\leg{-1}{p}\leg{3}{p}\\
+&=\leg{2}{p}\leg{-1}{p}\leg{p}{3}\cdot(-1)^{\frac{3-1}{2}\times\frac{p-1}{2}}=\leg{2}{p}\leg{p}{3}.
+\end{aligned}
+\]
+当 $p\equiv 17\pmod{24}$，则有 $p\equiv 1\pmod{8}$ 和 $p\equiv 2\pmod{3}$。因此，
+\[
+\leg{2}{p}\leg{p}{3}=1\times(-1)=-1.
+\]
+矛盾！
+\end{examans}
+\end{enumerate}
+
+\section*{三、（15分）}
+\begin{examq}
+求解一次同余方程组：
+\[
+\begin{cases}
+x\equiv 2 & \pmod{5}\\
+3x\equiv 1 & \pmod{7}\\
+2x\equiv 3 & \pmod{11}
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+化简方程组：
+\[
+\begin{cases}
+x\equiv 2\pmod{5}\\
+3x\equiv 1\pmod{7}\Rightarrow x\equiv 5\pmod{7}\\
+2x\equiv 3\pmod{11}\Rightarrow x\equiv 7\pmod{11}
+\end{cases}
+\]
+
+解前两个方程：$x=2+5t\equiv 5\pmod{7}$，\\
+$2+5t\equiv 5\pmod{7}\Rightarrow 5t\equiv 3\pmod{7}\Rightarrow t\equiv 2\pmod{7}$，\\
+所以 $t=2+7s$，$x=2+5(2+7s)=12+35s$。
+
+再与第三个方程联立：$12+35s\equiv 7\pmod{11}$，\\
+$1+2s\equiv 7\pmod{11}\Rightarrow 2s\equiv 6\pmod{11}\Rightarrow s\equiv 3\pmod{11}$，\\
+所以 $s=3+11k$，$x=12+35(3+11k)=117+385k$。
+
+解为：$x\equiv 117\pmod{385}$。
+\end{examans}
+
+\section*{四、（15分）}
+\begin{examq}
+设 $f(x)=x^4+x^3+x^2+x+1$ 是整系数多项式，
+\end{examq}
+\begin{enumerate}[label=\arabic*).]
+\item
+\begin{examq}
+证明 $f(x)$ 为 $\Z[x]$ 中不可约多项式。
+\end{examq}
+\begin{examans}
+考虑 $f(x+1)=\frac{(x+1)^5-1}{(x+1)-1}=x^4+5x^3+10x^2+10x+5$，对 $p=5$ 利用艾森斯坦判别法知 $f(x+1)$ 在 $\Z[x]$ 中不可约，因此 $f(x)$ 在 $\Z[x]$ 中不可约。
+\end{examans}
+\item
+\begin{examq}
+$f(x)$ 的模 $3$ 约化多项式在 $\F_3[x]$ 中可约吗？为什么？（$\F_3=\Z_3$ 三元有限域）
+\end{examq}
+\begin{examans}
+$f(x)$ 的模 $3$ 约化多项式在 $\bar f(x)\in\F_3[x]$ 中不可约。因为 $\bar f(\bar 0)=\bar 1$，$\bar f(\bar 1)=\bar 2$，$\bar f(\bar 2)=\bar 1$，所以 $\bar f(x)$ 没有一次不可约因子。$\F_3[x]$ 中二次不可约多项式有
+\[
+x^2+\bar 1,\quad x^2+x+\bar 2,\quad x^2+2x+\bar 2.
+\]
+由带余除法，可得
+\[
+\begin{aligned}
+\bar f(x)&=(x^2+\bar 1)(x^2+x)+\bar 1,\\
+\bar f(x)&=(x^2+x+\bar 2)(x^2+\bar 2)+\bar 2x,\\
+\bar f(x)&=(x^2+2x+\bar 2)(x^2+\bar 2x+\bar 1)+(x+\bar 2).
+\end{aligned}
+\]
+因此，$\F_3[x]$ 无二次不可约因子。
+\end{examans}
+\item
+\begin{examq}
+$81$ 元有限域是否存在，或者说恰好含 $81$ 个元素的整环是否存在？存在的话请构造一个，不存在的话请说明理由。
+\end{examq}
+\begin{examans}
+$81$ 元有限域存在，可取为
+\[
+\F_3[x]/(\bar f(x))\F_3[x]=\{a_0+a_1x+a_2x^2+a_3x^3+(\bar f(x))\F_3[x]:a_0,a_1,a_2,a_3\in\F_3\}.
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{五、（10分）}
+\begin{examq}
+设 $m,n$ 为正整数，求复系数多项式 $x^m-1,\,x^n-1\in\C[x]$ 的最大公因子 $(x^m-1,x^n-1)$。
+\end{examq}
+\begin{examans}
+不妨设 $n\ge m$，由带余除法存在整数 $q,r$ 使得 $n=mq+r$，其中 $0\le r<d$（原文如此），则
+\[
+x^n-1=x^{mq+r}-1=x^r[(x^m)^q-1]+(x^r-1).
+\]
+因此，$(x^m-1,x^n-1)=(x^n-1,x^r-1)$（原文如此）。利用欧几里得算法或辗转相除法，可得
+\[
+(x^m-1,x^n-1)=x^{(m,n)}-1.
+\]
+\end{examans}
+
+\section*{六、多项式中的平方和问题（10分）}
+\begin{enumerate}[label=\arabic*).]
+\item
+\begin{examq}
+设 $f(x)\in\R[x]$ 为实系数多项式。证明：对任意 $c\in\R$ 有 $f(c)\ge 0$ 当且仅当存在实系数多项式 $g(x)$ 和 $h(x)$ 使得
+\[
+f(x)=(g(x))^2+(h(x))^2.
+\]
+\end{examq}
+\begin{examans}
+考虑 $f(x)$ 的标准分解式：
+\[
+f(x)=a\varphi(x)\psi(x),
+\]
+其中 $a\in\R$，而
+\[
+\begin{gathered}
+\varphi(x)=(x-a_1)^{k_1}(x-a_2)^{k_2}\cdots(x-a_s)^{k_s},\\
+\psi(x)=\prod_{j=1}^{t}(x^2+p_jx+q_j)^{r_j},
+\end{gathered}
+\]
+这里，$k_1,k_2,\cdots,k_s,r_1,r_2,\cdots,r_t$ 是正整数，而 $p_j^2-4q_j<0$，$1\le j\le t$。由于 $\psi(x)$ 没有实根，而实系数多项式的复根必成对出现，所以存在多项式 $\psi_1(x),\psi_2(x)\in\R[x]$，使得
+\[
+\psi(x)=[\psi_1(x)+i\psi_2(x)][\psi_1(x)-i\psi_2(x)]=[\psi_1(x)]^2+[\psi_2(x)]^2.
+\]
+对于 $\varphi(x)$，不妨设 $a_1<a_2<\cdots<a_s$，下证 $k_1,k_2,\cdots,k_s$ 均为偶数。假设某个 $k_i$ 是奇数，则 $x$ 在 $a_i$ 的附近变化时 $f(x)$ 变号，但 $f(c)\ge 0$ 对一切 $c\in\R$ 成立，矛盾。于是 $\varphi(x)=[\varphi_1(x)]^2$，其中
+\[
+\varphi_1(x)=(x-a_1)^{\frac{k_1}{2}}(x-a_2)^{\frac{k_2}{2}}\cdots(x-a_s)^{\frac{k_s}{2}}\in\R[x].
+\]
+再由题设条件，$f(c)\ge 0$ 对一切 $c\in\R$ 成立，可知 $a\ge 0$。因此，有
+\[
+f(x)=(g(x))^2+(h(x))^2,
+\]
+其中
+\[
+g(x)=\sqrt{a}\,\varphi_1(x)\psi_1(x),\qquad h(x)=\sqrt{a}\,\varphi_1(x)\psi_2(x)\in\R[x].
+\]
+\end{examans}
+\item
+\begin{examq}
+复数中没有大小概念，上述结论无法表面推广。然而请证明：在复系数多项式环 $\C[x]$ 中，任意多项式 $f(x)$ 均可表示为两个复系数多项式的平方和。
+\end{examq}
+\begin{examans}
+设 $f(x)\in\C[x]$ 是任意多项式。定义：
+\[
+g(x)=\frac{1+f(x)}{2},\qquad h(x)=\frac{1-f(x)}{2i}
+\]
+则 $g(x)$ 和 $h(x)$ 都是复系数多项式，且直接计算可得：
+\[
+\begin{aligned}
+g(x)^2+h(x)^2&=\left(\frac{1+f(x)}{2}\right)^2+\left(\frac{1-f(x)}{2i}\right)^2\\
+&=\frac{(1+f(x))^2}{4}+\frac{(1-f(x))^2}{-4}\qquad(\text{因为 } i^2=-1)\\
+&=\frac{(1+f(x))^2-(1-f(x))^2}{4}\\
+&=\frac{4f(x)}{4}=f(x)
+\end{aligned}
+\]
+因此，$f(x)=g(x)^2+h(x)^2$。
+\end{examans}
+\end{enumerate}
+
+\section*{七、模 $pq$ 的二次剩余（20分）}
+\begin{examq}
+设 $p,q$ 为不同的奇素数，$n=pq$，引入雅可比符号
+\[
+\leg{a}{n}:=\leg{a}{p}\leg{a}{q},
+\]
+其中右侧的 $\sleg{a}{p}$ 和 $\sleg{a}{q}$ 为勒让德符号。
+\end{examq}
+\begin{enumerate}[label=\arabic*).]
+\item
+\begin{examq}
+证明：若 $\sleg{a}{n}=-1$，则 $a$ 不是模 $n$ 的二次剩余。
+\end{examq}
+\begin{examans}
+若 $\sleg{a}{n}=-1$，则 $\sleg{a}{p}$ 与 $\sleg{a}{q}$ 中至少有一个为 $-1$。
+
+若 $\sleg{a}{p}=-1$，则 $a$ 在模 $p$ 下不是二次剩余；若 $\sleg{a}{q}=-1$，则 $a$ 在模 $q$ 下不是二次剩余。
+
+因此 $a$ 在模 $p$ 或模 $q$ 下不是二次剩余，从而不可能是模 $n$ 的二次剩余。
+\end{examans}
+\item
+\begin{examq}
+举例说明：存在整数 $a$ 满足 $\sleg{a}{n}=1$，但 $a$ 不是模 $n$ 的二次剩余。
+\end{examq}
+\begin{examans}
+取 $p=3$，$q=5$，$n=15$。考虑 $a=2$：
+
+计算勒让德符号：
+\[
+\leg{2}{3}=-1,\qquad\leg{2}{5}=-1
+\]
+因此雅可比符号：
+\[
+\leg{2}{15}=\leg{2}{3}\leg{2}{5}=(-1)\times(-1)=1
+\]
+但 $2$ 不是模 $15$ 的二次剩余，因为：
+\begin{itemize}
+\item 模 $3$ 的二次剩余为 $\{1\}$，$2\not\equiv 1\pmod{3}$
+\item 模 $5$ 的二次剩余为 $\{1,4\}$，$2\not\equiv 1,4\pmod{5}$
+\end{itemize}
+所以 $2$ 在模 $3$ 和模 $5$ 下都不是二次剩余，从而不可能是模 $15$ 的二次剩余。
+\end{examans}
+\item
+\begin{examq}
+上一问说明雅可比符号并不是判别合数模二次剩余的正确符号。请写出 $a$ 为模 $n$ 二次剩余的判别准则（充要条件），并给出证明。
+\end{examq}
+\begin{examans}
+$a$ 是模 $n=pq$ 的二次剩余当且仅当 $\sleg{a}{p}=\sleg{a}{p}=1$（原文如此）。
+
+若 $a$ 是模 $n$ 的二次剩余，则存在 $x$ 使得
+\[
+x^2\equiv a\pmod{n}
+\]
+由于 $p\mid n$，有 $x^2\equiv a\pmod{p}$，所以 $\sleg{a}{p}=1$。同理 $\sleg{a}{q}=1$。
+
+若 $\sleg{a}{p}=1$ 且 $\sleg{a}{q}=1$，则存在 $u,v$ 使得
+\[
+u^2\equiv a\pmod{p},\qquad v^2\equiv a\pmod{q}
+\]
+由中国剩余定理，存在 $x$ 同时满足
+\[
+x\equiv u\pmod{p},\qquad x\equiv v\pmod{q}
+\]
+则 $x^2\equiv a\pmod{p}$ 且 $x^2\equiv a\pmod{q}$，从而 $x^2\equiv a\pmod{n}$。
+
+因此 $a$ 是模 $n$ 的二次剩余。
+\end{examans}
+\item
+\begin{examq}
+证明
+\[
+\leg{-1}{n}=(-1)^{\frac{n-1}{2}},\qquad\leg{2}{n}=(-1)^{\frac{n^2-1}{8}}.
+\]
+\end{examq}
+\begin{examans}
+由 $n=pq$ 可知 $n-1=(p-1)+(q-1)+(p-1)(q-1)$，从而
+\[
+\frac{n-1}{2}\equiv\frac{p-1}{2}+\frac{q-1}{2}\pmod{2},\qquad
+\frac{n^2-1}{8}\equiv\frac{p^2-1}{8}+\frac{q^2-1}{8}\pmod{8}.
+\]
+因此，有
+\[
+\leg{-1}{n}=\leg{-1}{p}\leg{-1}{q}=(-1)^{\frac{p-1}{2}}(-1)^{\frac{q-1}{2}}=(-1)^{\frac{n-1}{2}}
+\]
+以及
+\[
+\leg{2}{n}=(-1)^{\frac{p^2-1}{8}}(-1)^{\frac{q^2-1}{8}}=(-1)^{\frac{n^2-1}{8}}.
+\]
+\end{examans}
+\item
+\begin{examq}
+设 $P=p_1p_2\cdots p_s$，推广雅可比符号
+\[
+\leg{a}{P}:=\leg{a}{p_1}\leg{a}{p_2}\cdots\leg{a}{p_s}.
+\]
+设奇数 $P\ge 3$ 和奇数 $Q\ge 3$，且 $(P,Q)=1$，则有以下互反律成立
+\[
+\leg{Q}{P}\leg{P}{Q}=(-1)^{(P-1)/2\cdot(Q-1)/2}.
+\]
+\end{examq}
+\begin{examans}
+令 $Q=q_1q_2\cdots q_r$。由雅可比符号的定义及二次剩余勒让德符号的二次互反律知
+\[
+\begin{aligned}
+\leg{Q}{P}&=\prod_{j=1}^{s}\leg{Q}{p_j}=\prod_{j=1}^{s}\prod_{i=1}^{r}\leg{q_i}{p_j}\\
+&=\prod_{j=1}^{s}\prod_{i=1}^{r}\leg{p_j}{q_i}(-1)^{\frac{p_j-1}{2}\cdot\frac{q_i-1}{2}}\\
+&=\leg{P}{Q}\prod_{j=1}^{s}\prod_{i=1}^{r}(-1)^{\frac{p_j-1}{2}\cdot\frac{q_i-1}{2}}\\
+&=\leg{P}{Q}\prod_{j=1}^{s}(-1)^{\frac{p_j-1}{2}\cdot\sum_{i=1}^{r}\frac{q_i-1}{2}}.
+\end{aligned}
+\]
+由 (4) 及数学归纳法知
+\[
+\sum_{i=1}^{r}\frac{q_i-1}{2}\equiv\frac{Q-1}{2}\pmod{2}.
+\]
+因此，
+\[
+\begin{aligned}
+\leg{Q}{P}&=\leg{P}{Q}\prod_{j=1}^{s}(-1)^{\frac{p_j-1}{2}\cdot\frac{Q-1}{2}}.\\
+&=\leg{P}{Q}(-1)^{\sum_{j=1}^{s}\frac{p_j-1}{2}\cdot\frac{Q-1}{2}}\\
+&=\leg{P}{Q}(-1)^{\frac{P-1}{2}\cdot\frac{Q-1}{2}}
+\end{aligned}
+\]
+由 $P,Q$ 互素，知 $\sleg{Q}{P}=\pm1$。因此，
+\[
+\leg{Q}{P}\leg{P}{Q}=(-1)^{(P-1)/2\cdot(Q-1)/2}.
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

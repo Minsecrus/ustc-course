@@ -1,0 +1,570 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\newcommand{\circled}[1]{\text{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize] (char) {#1};}}}
+
+\ExamHasAnswerstrue
+\begin{document}
+
+\ExamTitle{2024 年春季学期现代偏微分方程第二次测验试卷}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（20 分）
+\end{examq}
+\begin{enumerate}[label=(\alph*).]
+\item
+\begin{examq}
+设 $n \ge 2$，$p \ge 1$，若 $\log|x| \in W^{1,p}(B_1^n)$，求 $p$ 的取值范围．
+\end{examq}
+\begin{examans}
+\textbf{解：}要证 $\log|x| \in W^{1,p}(B_1^n)$，只须证 $\log|x| \in L^p$，其弱导数 $D\log|x| \in L^p$ 即可．
+\[
+  \int_{B_1(0)} |\log|x||^p \dd x = |S^{n-1}| \int_0^1 |\log r|^p \cdot r^{n-1} \dd r < +\infty \quad (n \ge 2,\ p \ge 1).
+\]
+\[
+  D_i \log|x| = \frac{1}{|x|} \cdot \frac{x_i}{|x|} = \frac{x_i}{|x|^2}, \qquad |D\log|x|| = \frac{1}{|x|}.
+\]
+容易验证其也为弱导数．
+\[
+  \int_{B_1(0)} |D\log|x||^p \dd x = |S^{n-1}| \int_0^1 \left(\frac{1}{r}\right)^p \cdot r^{n-1} \dd r = |S^{n-1}| \int_0^1 r^{n-1-p} \dd r.
+\]
+则 $D\log|x| \in L^p \Leftrightarrow n - 1 - p > -1$，即 $p < n$．
+
+综上所述，$1 \le p < n$ 时，$\log|x| \in W^{1,p}(B_1^n)$．
+\end{examans}
+\item
+\begin{examq}
+设 $U \subset \R^n$ 是连通区域，$u \in W^{1,p}(U)$ 且 $Du = 0\text{ a.e. in } U$，求证：$u = C\text{ a.e. in } U$．
+\end{examq}
+\begin{examans}
+\textbf{证明：}设 $u_\eps = \eta_\eps * u$，其中 $\eta_\eps(x) = \dfrac{1}{\eps^n} \eta\left(\dfrac{x}{\eps}\right)$ 是标准磨光算子，则对 $\forall V \subset\subset U$，有 $u_\eps \in C^\infty(V)$．由 $Du = 0\text{ a.e.}$ 可知
+\[
+  Du_\eps = \eta_\eps * Du = 0 \quad \text{a.e.}
+\]
+则 $u_\eps = C_\eps\text{ in } V$，$C_\eps$ 为常数．
+
+在任意 $V \subset\subset U$ 中，有 $u_\eps \xrightarrow{L^p} u$，而 $C_\eps$ 有界即 $C_\eps \to C$ 当 $\eps \to 0$，即 $u = C\text{ a.e. in } V$．
+
+由 $V$ 的任意性，$u = C\text{ a.e. in } U$．
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（20 分）
+\end{examq}
+\begin{enumerate}[label=(\alph*).]
+\item
+\begin{examq}
+设 $U \subset \R^n$ 是有界开集，$\partial U \in C^1$，$u \in W_0^{1,p}(U)$ 且 $1 \le p < n$，则对任意 $q \in [1, p^*]$，存在只依赖于 $p, q, n, U$ 的常数 $C$ 使得
+\[
+  \|u\|_{L^q(U)} \le C\|Du\|_{L^p(U)}.
+\]
+\end{examq}
+\begin{examans}
+\textbf{解：}$U \subset \R^n$ 有界，则由 H\"older 不等式只须证 $q = p^*$ 时不等式成立即可．
+
+因为 $u \in W_0^{1,p}(U)$，则存在 $u_m \in C_c^\infty(U)$ s.t. $u_m \to u\text{ in } W^{1,p}(U)$．对每个 $u_m$ 由 GNS 不等式可知
+\[
+  \|u_m\|_{L^{p^*}(U)} \le C\|Du_m\|_{L^p(U)} \tag*{\circled{$*$}}
+\]
+（只须将 $u_m$ 在 $\R^n - U$ 外零延拓即可）．
+
+因为 $u_m$ 是 $L^{p^*}(U)$ 中的 Cauchy 列，则有 $u_m \to u\text{ in } L^{p^*}(U)$．在~\circled{$*$}~中令 $m \to +\infty$ 可得
+\[
+  \|u\|_{L^{p^*}(U)} \le C\|Du\|_{L^p(U)}.
+\]
+进而由 $U$ 有界和 H\"older 不等式可得
+\[
+  \|u\|_{L^q(U)} \le C\|u\|_{L^{p^*}(U)}, \qquad \forall\, 1 \le q \le p^*. \tag*{$\square$}
+\]
+\end{examans}
+\item
+\begin{examq}
+仿照 Poincar\'e 不等式的证明过程，证明：$U \subset \R^n$ 是有界 $C^1$ 区域，设 $V \subset\subset U$ 开，则对 $\forall u \in W^{1,2}(U)$ 有
+\[
+  \int_U u^2 \dd x \le C\left(\int_U |Du|^2 \dd x + \int_V u^2 \dd x\right).
+\]
+\end{examq}
+\begin{examans}
+\textbf{证明：}（参考第十八次课时，对 Poincar\'e 不等式的证明方法，即反证法）．
+
+假设不成立，则存在 $\{u_k\} \in W^{1,2}(U)$ 使得
+\[
+  \int_U u_k^2 \dd x \ge k\left(\int_U |Du_k|^2 \dd x + \int_V u_k^2 \dd x\right).
+\]
+不妨令 $\int_U u_k^2 \dd x = 1$，
+\[
+  \Rightarrow \int_U |Du_k|^2 \dd x \le \frac{1}{k}, \qquad \int_V u_k^2 \dd x \le \frac{1}{k}
+\]
+$\Rightarrow Du_k \to 0\text{ in } L^2(U)$，则 $\{u_k\} \subset W^{1,2}(U)$ 有界，$\exists$ 子列 $u_k \rightharpoonup u\text{ in } W^{1,2}(U) \Rightarrow Du = 0$．
+
+由于 $W^{1,2}(U) \hookrightarrow L^2(U)$ 紧，则 $u_k \to u\text{ in } L^2(U)$，即
+\[
+  \int_U u^2 \dd x = 1 \quad \text{且} \quad u \stackrel{\text{a.e.}}{=} 0\text{ in } V.
+\]
+因为 $Du = 0\text{ in } U$ 及 $u \stackrel{\text{a.e.}}{=} 0\text{ in } V \Rightarrow u = 0\text{ a.e. in } U$，与 $\int_U u^2 \dd x = 1$ 矛盾．\hfill$\square$
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（30 分）设 $a_{ij} \in C^1(\overline{U})$，$0 < \lambda I \le (a_{ij}) \le \Lambda I$，$b_i \in L^\infty(U)$，$\partial U \in C^1$，$f \in L^\infty(U)$，若 $u$ 是方程
+\begin{equation}
+  \begin{cases}
+    -\sum_{i,j} (a_{ij} u_i)_j + \sum_i b_i u_i = f, & \text{in } U \\
+    u = 0, & \text{on } \partial U
+  \end{cases}
+\end{equation}
+的光滑解：
+\end{examq}
+\begin{enumerate}[label=(\alph*).]
+\item
+\begin{examq}
+对 $\forall V \subset\subset U$，求证：$\int_V |Du|^2 \dd x \le C \int_U (u^2 + f^2) \dd x$，这里 $C$ 依赖于 $V, U, L$ 的系数；
+
+对 $\forall x_0 \in \partial U$，$r \le \operatorname{diam}(U)$，有 $\int_{B_{r/2}(x_0)\cap U} |Du|^2 \dd x \le C \int_{B_r(x_0)\cap U} (u^2 + f^2) \dd x$，这里 $C$ 依赖于 $r$ 和 $L$ 的系数；
+\end{examq}
+\begin{examans}
+\textbf{证明：}因为 $u$ 是方程的光滑解，则对 $\forall v \in C_0^\infty(U)$ 有
+\[
+  \int_U a_{ij} D_i u D_j v + \int_U b_i u_i v = \int_U f v. \tag*{\circled{$\star$}}
+\]
+令 $2d = \operatorname{dist}(V, \partial U)$，$W = \{x \in U : \operatorname{dist}(x, \partial U) \ge d\}$，取 $\zeta \in C_0^\infty(U)$ s.t.
+\[
+  \begin{cases}
+    \zeta = 1 & \text{in } V, \\
+    0 \le \zeta \le 1, \\
+    \zeta = 0 & \text{in } W^c.
+  \end{cases}
+\]
+在~\circled{$\star$}~中取 $v = \zeta^2 u$，则
+\[
+  \underbrace{\int_U a_{ij} u_i \cdot 2\zeta \zeta_j u \dd x}_{\circled{2}}
+  + \underbrace{\int_U a_{ij} u_i u_j \cdot \zeta^2 \dd x}_{\circled{1}}
+  + \underbrace{\int_U b_i u_i \zeta^2 u \dd x}_{\circled{3}}
+  = \underbrace{\int_U \zeta^2 f u \dd x}_{\circled{4}}.
+\]
+由此可得：
+\begin{align*}
+  \circled{1} &\ge \int_U \zeta^2 \lambda |Du|^2 \dd x, \\
+  |\circled{2}| &\le \frac{\lambda}{4} \int_U \zeta^2 |Du|^2 + \frac{1}{\lambda} \int_U a_{ij}^2 \zeta_i^2 u^2 \dd x \le \frac{\lambda}{4} \int_U \zeta^2 |Du|^2 + \frac{\Lambda^2}{\lambda} \int_U \zeta_i^2 u^2 \dd x, \\
+  |\circled{3}| &\le \frac{\lambda}{4} \int_U \zeta^2 |Du|^2 + C \int_U \zeta^2 u^2 \dd x, \\
+  |\circled{4}| &\le \int_U \frac{1}{2}\zeta^2 f^2 + \int_U \frac{1}{2}\zeta^2 u^2 \dd x.
+\end{align*}
+则可得
+\[
+  \frac{\lambda}{2} \int_U \zeta^2 |Du|^2 \dd x \le \tilde{C} \int_U u^2 + \frac{1}{2}\int_U f^2 + \frac{1}{2}\int_U u^2 \dd x.
+\]
+则有
+\[
+  \int_V |Du|^2 \dd x \le C\left(\int_U u^2 + \int_U f^2\right).
+\]
+
+因为 $\partial U \in C^1$，则 $\exists$ 微分同胚，设 $W = B_r(x_0)$，$y = \Phi(x)$，$x = \Psi(y)$，$x = (x', x_n)$，$y = (y', y_n)$，
+\[
+  \det\left|\frac{\partial \Phi}{\partial x}\right| = 1, \qquad \det\left|\frac{\partial \Psi}{\partial y}\right| = 1, \qquad
+  \begin{cases}
+    y' = x', \\
+    y_n = x_n - \varphi(x').
+  \end{cases}
+\]
+记 $\bar{u}(y) := u(\Psi(y))$，则 $\bar{u}$ 满足方程
+\[
+  \sum (\tilde{a}_{ij} \bar{u}_i)_j + \sum (\tilde{b}_i \bar{u}_i) = \tilde{f},
+\]
+其中
+\[
+  \tilde{a}_{ij} \xi_i \xi_j = a_{kl}\left(\frac{\partial \Phi_i}{\partial x_k}\xi_i\right)\left(\frac{\partial \Phi_j}{\partial x_l}\xi_j\right) = a_{kl}\eta_i\eta_l \ge \lambda|\eta|^2 \quad \text{一致椭圆．}
+\]
+则由平坦边界估计以及微分同胚可得
+\[
+  \int_{B_{\frac{r}{2}}(x_0)\cap U} |Du|^2 \le \int_{B_r(x_0)\cap U} (u^2 + f^2) \dd x.
+\]
+
+\textbf{注记：}关于 3(a) 第二小问，是近边估计，实际上依然可取 $v = \zeta^2 u$，$\zeta \in C^\infty$，
+\[
+  \zeta = \begin{cases}
+    1 & \text{in } B_{\frac{1}{2}}(x_0), \\
+    0 & \text{in } B_{\frac{3}{4}}^c(x_0), \\
+    |D\zeta| \le C.
+  \end{cases}
+\]
+\end{examans}
+\item
+\begin{examq}
+对 $\forall V \subset\subset U$，求证：$\int_V |D^2 u|^2 \dd x \le C \int_U (u^2 + f^2) \dd x$，这里 $C$ 依赖于 $V, U, L$ 的系数．
+\end{examq}
+\begin{examans}
+\textbf{证明：}取 $\zeta$ 同 (a)．因为 $u$ 是光滑解，取 $v = -D_k(\zeta^2 D_k u)$ 则可得
+\[
+  \int_U a_{ij} u_i \bigl(-D_k(\zeta^2 D_k u)\bigr)_j + \underbrace{\int_U b_i u_i \bigl(-D_k(\zeta^2 D_k u)\bigr)}_{\circled{6}} = \underbrace{\int_U f\bigl(-D_k(\zeta^2 D_k u)\bigr)}_{\circled{5}}.
+\]
+而
+\begin{align*}
+  \int_U a_{ij} u_i \bigl(-D_k(\zeta^2 D_k u)\bigr)_j
+  &= \int_U (\zeta^2 D_k u)_j (a_{ij} u_i)_k \dd x \\
+  &= \underbrace{\int_U a_{ij} \zeta^2 u_{ik} u_{jk}}_{\circled{1}}
+    + \underbrace{\int_U a_{ij,k} u_i u_k \cdot 2\zeta \zeta_j}_{\circled{2}} \\
+  &\quad + \underbrace{\int_U a_{ij} u_k u_{ki} \cdot 2\zeta \zeta_j}_{\circled{3}}
+    + \underbrace{\int_U a_{ij,k} u_i \zeta^2 u_{kj}}_{\circled{4}}.
+\end{align*}
+对各项进行估计：
+\begin{align*}
+  \circled{1} &\ge \lambda \int \zeta^2 |D_k Du|^2 \dd x, \\
+  |\circled{2}| &\le C_0 \int_W |Du|^2 \dd x, \\
+  |\circled{3} + \circled{4}| &\le \frac{\lambda}{4} \int_W \zeta^2 |D_k Du|^2 \dd x + C_0 \int_W |Du|^2 \dd x, \\
+  |\circled{5}| &\le \frac{\lambda}{8} \int_U \zeta^2 |D_k Du|^2 \dd x + C_0\bigl(\|f\|_{L^2(U)}^2 + \|Du\|_{L^2(W)}^2\bigr), \\
+  |\circled{6}| &\le \frac{\lambda}{8} \int_U \zeta^2 |D_k Du|^2 \dd x + C_0 \|Du\|_{L^2(W)}^2.
+\end{align*}
+综合~\circled{1}\circled{2}\circled{3}\circled{4}\circled{5}\circled{6}~以及 (a) 的结果可得
+\[
+  \int_V |D_k Du|^2 \dd x \le \tilde{C} \int (u^2 + f^2) \dd x,
+\]
+从而
+\[
+  \int_V |D^2 u|^2 \dd x \le C \int_U (u^2 + f^2) \dd x. \tag*{$\square$}
+\]
+\end{examans}
+\item
+\begin{examq}
+求证：$\int_U |D^2 u|^2 \dd x \le C \int_U (u^2 + f^2) \dd x$，这里 $C$ 依赖于 $U$ 和 $L$ 的系数．
+\end{examq}
+\begin{examans}
+由单位分解定理可得，只须再做边界正则性即可．
+
+对 $\forall x_0 \in \partial U$，取小邻域 $W$，由于 $\partial U \in C^1$，则存在微分同胚 $\Phi: W \to \Phi(W)$ s.t. $\Phi(W) = B_r^+(0)$，$y = \Phi(x)$，$x = \Psi(y)$，
+\[
+  \det\left|\frac{\partial \Phi}{\partial x}\right| = 1, \qquad \det\left|\frac{\partial \Psi}{\partial y}\right| = 1, \qquad
+  \begin{cases}
+    y' = x', \\
+    y_n = x_n - \varphi(x'),
+  \end{cases}
+  \quad y = (y', y_n),\ x = (x', x_n).
+\]
+记 $\tilde{u}(y) := u(\Psi(y))$．则仍有一致椭圆方程
+\[
+  -(\tilde{a}_{ij} \tilde{u}_i)_j + \sum \tilde{b}_i \tilde{u}_i = \tilde{f}.
+\]
+而在 $B_{\frac{r}{2}}^+(0)$ 上，对于 $\tilde{u}_{ij}$，$i + j \le 2n - 1$，取 (b) 中类似的测试函数即可得 $L^2$ 估计．而对于 $\tilde{u}_{nn}$，因为 $\tilde{a}_{ij} \in C^1$，
+\[
+  \tilde{a}_{nn} \tilde{u}_{nn} = -\sum_{i+j \le 2n-1} \tilde{a}_{ij} \tilde{u}_{ij} + (\tilde{b}_i - \tilde{a}_{ij,j})\tilde{u}_i - \tilde{f}.
+\]
+由一致椭圆性 $\exists \tilde{\lambda}$ s.t. $a_{nn} \ge \tilde{\lambda} > 0$，于是
+\[
+  \tilde{u}_{nn} = -\frac{1}{\tilde{a}_{nn}}\left(\sum_{i+j \le 2n-1} \tilde{a}_{ij} \tilde{u}_{ij} + (\tilde{b}_i - \tilde{a}_{ij,j})\tilde{u}_i - \tilde{f}\right),
+\]
+则有
+\[
+  \int_{B_{\frac{r}{2}}^+(0)} |\tilde{u}_{nn}|^2 \le C\bigl(\|\tilde{u}\|_{L^2}^2 + \|\tilde{f}\|_{L^2}^2\bigr).
+\]
+即对平坦边界成立估计，而由微分同胚即可得
+\[
+  \int_W |D^2 u|^2 \dd x \le C_0\bigl(\|u\|_{L^2}^2 + \|f\|_{L^2}^2\bigr),
+\]
+再结合 (b) 即可得整体估计．
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（30 分）
+\end{examq}
+\begin{enumerate}[label=(\alph*).]
+\item
+\begin{examq}
+考虑特征值问题
+\begin{equation}
+  \begin{cases}
+    \Delta u + \lambda u = 0, & \text{in } U = [0, 2\pi] \times [0, 2\pi] \\
+    u = 0, & \text{on } \partial U
+  \end{cases}
+\end{equation}
+试求第一、第二特征值及特征函数．
+\end{examq}
+\begin{examans}
+\textbf{解：}由分离变量法，设 $u = X(x)Y(y)$，则由方程可得
+\[
+  X''Y + XY'' + \lambda XY = 0,
+\]
+即
+\[
+  \overset{=\alpha}{\frac{X''}{X}} + \overset{=\mu}{\frac{Y''}{Y}} = -\lambda.
+\]
+即有
+\[
+  \begin{cases}
+    Y'' + \mu Y = 0, \\
+    Y(0) = Y(2\pi) = 0,
+  \end{cases}
+\]
+可得 $\mu = \dfrac{m^2}{4}$，$Y_m = \sin\left(\dfrac{m}{2} y\right)$．
+
+设 $\lambda - \mu = \alpha$，同理有
+\[
+  \begin{cases}
+    X'' + \alpha X = 0, \\
+    X(0) = X(2\pi) = 0,
+  \end{cases}
+\]
+可得 $\alpha = \dfrac{n^2}{4}$，$X_m = \sin\left(\dfrac{n}{2} x\right)$．则 $\lambda = \dfrac{1}{4}(m^2 + n^2)$．
+
+第一特征值为 $\lambda_1 = \dfrac{1}{2}$，对应特征函数为 $C\sin\left(\dfrac{x}{2}\right)\sin\left(\dfrac{y}{2}\right)$．
+
+第二特征值为 $\lambda_2 = \dfrac{5}{4}$，对应特征函数为 $C_1\sin\left(\dfrac{x}{2}\right)\sin(y) + C_2\sin(x)\sin\left(\dfrac{y}{2}\right)$．
+\end{examans}
+\item
+\begin{examq}
+考虑方程
+\begin{equation}
+  \begin{cases}
+    \Delta u + \dfrac{5}{4} u = x - a\sin x, & \text{in } U = [0, 2\pi] \times [0, 2\pi] \\
+    u = 0, & \text{on } \partial U
+  \end{cases}
+\end{equation}
+问 $a$ 取多少时，方程存在解？
+\end{examq}
+\begin{examans}
+设 $\mathcal{L} u = \Delta u + \dfrac{5}{4} u$，则 $\mathcal{L}^* v = \Delta v + \dfrac{5}{4} v$．则根据 Fredholm 二择一定理可得
+\[
+  \begin{cases}
+    \mathcal{L} u = x - a\sin x & \text{in } U, \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+有解当且仅当 $f(x, y) = x - a\sin x$ 与
+\[
+  \begin{cases}
+    \mathcal{L}^* v = 0 & \text{in } U, \\
+    v = 0 & \text{in } U\text{（原文如此）}
+  \end{cases}
+\]
+的解空间正交．由 (a) 结论可得
+\[
+  \int_0^{2\pi} \int_0^{2\pi} (x - a\sin x)\sin\left(\frac{x}{2}\right)\sin y = 0 \tag*{\circled{1}}
+\]
+且
+\[
+  \int_0^{2\pi} \int_0^{2\pi} (x - a\sin x)\sin x \sin\frac{y}{2} = 0. \tag*{\circled{2}}
+\]
+其中 $\circled{1} = 0$ 平凡；
+\[
+  \circled{2} = \int_0^{2\pi} (x - a\sin x)\sin x \dd x \int_0^{2\pi} \sin\frac{y}{2} \dd y = 4 \int_0^{2\pi} (x - a\sin x)\sin x \dd x \implies a = -2. \tag*{$\square$}
+\]
+\end{examans}
+\item
+\begin{examq}
+考虑
+\begin{equation}
+  \begin{cases}
+    \Delta u + u = f, & \text{in } U = [0, 2\pi] \times [0, 2\pi] \\
+    u = 0, & \text{on } \partial U
+  \end{cases}
+\end{equation}
+这里 $f \in L^2(U)$，求证：该方程存在唯一弱解 $u \in H_0^1(U)$ 且 $\|u\|_{L^2} \le C\|f\|_{L^2}$，并求出合适的 $C$．
+\end{examq}
+\begin{examans}
+$\mathcal{L} u = \Delta u + u$，$\lambda = 1$ 不为特征值，则由 Fredholm 二择一定理可得存在唯一弱解．由 Hilbert--Schmidt 定理，记 $u = \sum_{k=1}^\infty d_k u_k$，其中 $u_k$ 满足
+\[
+  \begin{cases}
+    \Delta u + \lambda_k u = 0, \\
+    u|_{\partial U} = 0,
+  \end{cases}
+  \qquad \|u_k\|_{L^2} = 1,
+\]
+$d_k = \langle u, u_k \rangle_{L^2}$，$\sum_{k=1}^\infty d_k^2 = \|u\|_{L^2}^2$．而
+\[
+  f = \mathcal{L} u = \sum_{k=1}^\infty d_k \mathcal{L} u_k = \sum_{k=1}^\infty d_k (1 - \lambda_k) u_k.
+\]
+因此
+\[
+  \|f\|_{L^2}^2 = \sum d_k^2 (1 - \lambda_k)^2 \ge \frac{1}{16}\|u\|_{L^2}^2,
+\]
+i.e. $\|u\|_{L^2} \le 4\|f\|_{L^2}$．\hfill$\square$
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（20 分）设 $n \ge 3$，$a_{ij} \in L^\infty(B_1)$，$0 < \lambda I \le (a_{ij}) \le \Lambda I$，$c \in L^\infty(B_1)$，考虑方程 $-\sum_{i,j} (a_{ij} u_i)_j + c u = 0\text{ in } B_1(0)$，设 $u > 0$，$u \in C^\infty(B_1)$ 是方程的弱解，
+\end{examq}
+\begin{enumerate}[label=(\alph*).]
+\item
+\begin{examq}
+证明：对 $\forall p \ge 2$，$0 < r < R \le 1$，有
+\[
+  \left(\int_{B_r} u^{\frac{np}{n-2}} \dd x\right)^{\frac{n-2}{np}} \le \frac{C}{(R-r)^{\frac{2}{p}}} \left(\int_{B_R} u^p\right)^{\frac{1}{p}}
+\]
+其中，$C$ 依赖于 $n, p, |c|_{L^\infty}, \lambda, \Lambda$；
+\end{examq}
+\begin{examans}
+\textbf{证明：}设 $\zeta$ 为截断函数满足 $\zeta \in C_c^\infty(B_R)$，
+\[
+  \begin{cases}
+    \zeta = 1 & \text{in } B_r, \\
+    0 \le \zeta \le 1, \\
+    \zeta = 0 & \text{on } B_R^c,
+  \end{cases}
+  \qquad |D\zeta| \le \frac{C}{R - r}.
+\]
+由弱解的定义得
+\[
+  \int a_{ij} u_i v_j + c u v = 0 \quad \text{in } B_1, \qquad \forall v \in C_c^\infty(B_1).
+\]
+取 $v = \zeta^2 u^{p-1}$ 可得
+\[
+  \int_{B_1} a_{ij} u_i (\zeta^2 u^{p-1})_j = \int_{B_1} a_{ij} u_i\bigl(\underbrace{2\zeta\zeta_j u^{p-1}}_{\circled{2}} + (p-1)\zeta^2 u^{p-2} u_j\bigr) = \int_{B_1} c\zeta^2 u^p.
+\]
+又
+\[
+  \int_{B_1} a_{ij} u_i u_j \cdot (p-1)\zeta^2 u^{p-2} \ge \underbrace{\lambda(p-1) \int_{B_1} \zeta^2 u^{p-2} |Du|^2}_{\circled{1}}.
+\]
+因为 $\left|Du^{\frac{p}{2}}\right| = \dfrac{p}{2} u^{\frac{p-2}{2}} |Du|$，则得 $\left|Du^{\frac{p}{2}}\right|^2 = \dfrac{p^2}{4} u^{p-2} |Du|^2$，即
+\[
+  \circled{1} = \frac{4\lambda(p-1)}{p^2} \int \zeta^2 \left|Du^{\frac{p}{2}}\right|^2,
+\]
+\[
+  |\circled{2}| \le \eps\Lambda \int \zeta^2 u^{p-2} |Du|^2 + \frac{\Lambda}{\eps} \int |D\zeta|^2 u^p \dd x.
+\]
+令 $\eps = \dfrac{\lambda(p-1)}{2\Lambda}$，则利用方程有
+\[
+  \frac{2\lambda(p-1)}{p^2} \int_{B_1} \zeta^2 \left|Du^{\frac{p}{2}}\right|^2 \le \frac{2\Lambda^2}{\lambda^2(p-1)} \int_{B_1} |D\zeta|^2 u^p \dd x + \int_{B_1} c\zeta^2 u^p
+\]
+（右端分母中 $\lambda^2$ 原文如此）．因为 $\left|D\left(\zeta u^{\frac{p}{2}}\right)\right|^2 \le 2\zeta^2 \left|Du^{\frac{p}{2}}\right|^2 + 2|D\zeta|^2 u^p$，则可得
+\[
+  \int_{B_1} \left|D\left(\zeta u^{\frac{p}{2}}\right)\right|^2 \le C \int_{B_1} \bigl(|D\zeta|^2 + \zeta^2\bigr) u^p.
+\]
+再由 Poincar\'e 不等式以及 $\zeta$ 的定义得
+\[
+  \left(\int_{B_r} u^{\frac{np}{n-2}} \dd x\right)^{\frac{n-2}{np}} \le \frac{C}{(R-r)^{\frac{2}{p}}} \left(\int_{B_R} u^p\right)^{\frac{1}{p}}.
+\]
+\end{examans}
+\item
+\begin{examq}
+记 $\chi = \dfrac{n}{n-2}$，取合适的 $P_k = p\chi^k$，$r_k = \dfrac{1}{2} + \dfrac{1}{2^{k+1}}$ 迭代 (a) 得到：对 $\forall p \ge 2$ 有
+\[
+  \|u\|_{L^\infty(B_{\frac{1}{2}})} \le C \|u\|_{L^p(B_1)}
+\]
+其中，$C$ 依赖于 $n, p, |c|_{L^\infty}, \lambda, \Lambda$．
+\end{examq}
+\begin{examans}
+我们有 $r_0 = 1$，$r_\infty = \dfrac{1}{2}$．对每一个 $r_i$ 与 $r_{i-1}$ 我们有
+\[
+  \left(\int_{B_{r_i}} u^{\frac{np_i}{n-2}}\right)^{\frac{n-2}{np_i}}
+  \le \frac{C^{\frac{1}{p_i}}}{(r_{i-1} - r_i)^{\frac{2}{p_i}}} \left(\int_{B_{r_{i-1}}} u^{p_i}\right)^{\frac{1}{p_i}}
+  \le C^{\frac{1}{p_i}} \cdot 4^{\frac{i}{p_i}} \left(\int_{B_{r_{i-1}}} u^{p_i}\right)^{\frac{1}{p_i}}.
+\]
+依次迭代有
+\[
+  \left(\int_{B_{r_m}} u^{p_{m+1}}\right)^{\frac{1}{p_{m+1}}}
+  \le C^{\sum_{i=1}^m \frac{1}{p_i}} 4^{\sum_{i=1}^m \frac{i}{p_i}} \left(\int_{B_1} u^p\right)^{\frac{1}{p}}.
+\]
+因为 $P_k$ 为等比数列，
+\[
+  \sum_{i=1}^m \frac{1}{p_i} = p \cdot \frac{\frac{1}{\chi^m} - 1}{\frac{1}{\chi} - 1} \xrightarrow{m \to +\infty} \frac{-p}{\frac{1}{\chi} - 1} < \infty,
+\]
+\[
+  \sum_{i=1}^\infty \frac{i}{p_i} < +\infty \quad \text{（由错位相减求和取极限）．}
+\]
+综上，令 $m \to +\infty$ 可得
+\[
+  \|u\|_{L^\infty(B_{\frac{1}{2}})} \le C\|u\|_{L^p(B_1)}. \tag*{$\square$}
+\]
+
+\textbf{注记：}关于 5(b)，$C$ 实际依赖于 $p_i$，但 $C$ 可分解为类似 $1 + \dfrac{b}{p_i - 1}$ 形式，$a, b$ 不依赖于 $p_i$，乘积形式收敛性与 $\sum \dfrac{1}{p_i}$ 类似．
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

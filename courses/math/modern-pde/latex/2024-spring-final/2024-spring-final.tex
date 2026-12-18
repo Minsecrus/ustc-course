@@ -1,0 +1,469 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\providecommand{\circled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.7pt,font=\scriptsize] (char) {#1};}}
+
+\ExamHasAnswerstrue
+\begin{document}
+
+\ExamTitle{2024 年春季学期现代偏微分方程期末试卷}
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设 $\Omega \subset \R^2$ 有界区域，考虑极小曲面方程 $\sum_{i,j=1}^2 a_{ij} u_{ij} = 0$，其中 $u \in C^3(\overline{\Omega})$，$a_{ij}(Du) = (1 + |Du|^2)\delta_{ij} - u_i u_j$，记 $\varphi = |Du|^2$，求证：$\max\limits_{\overline{\Omega}} \varphi = \max\limits_{\partial\Omega} \varphi$.\score{10}
+\end{examq}
+\begin{examans}
+（作业题，之前也考过）注意到
+\[
+\begin{cases}
+\sum\limits_{i,j} a_{ij}\partial_{ij} \text{ 以及}\\
+\text{平均曲率方程}\ H(u) = f(x)
+\end{cases}
+\]
+在转动坐标系（即做正交变换）下保持不变.
+
+  \begin{proof}[证明]
+  要证 $\sum_{i,j} a_{ij}\varphi_{ij} \ge 0 \text{ in } \Omega \xRightarrow{\text{M.P.}} \max\limits_{\overline{\Omega}} \varphi = \max\limits_{\partial\Omega} \varphi$.
+
+  $\forall p \in \Omega$，在一点 $p$ 计算，转动坐标系，不妨设 $\partial_{x_1} \parallel Du \Rightarrow u_1 = |Du|$，$u_2 = 0$ at $p$.
+
+  由 $\varphi_i = 2 u_k u_{ki}$，$\varphi_{ij} = 2 u_{ki} u_{kj} + 2 u_k u_{kij}$，得
+  \[
+  \sum_{i,j} a_{ij}\varphi_{ij}
+  = \underbrace{2 \sum_{i,j} a_{ij} u_{ki} u_{kj}}_{\circled{1}}
+  + \underbrace{2 \sum_k u_k \left(\sum_{i,j} a_{ij} u_{ijk}\right)}_{\circled{2}}.
+  \]
+  对方程 $\sum_{i,j} a_{ij} u_{ij} = 0$ 求导，得 $\sum_{i,j} (a_{ij} u_{ijk} + \partial_k a_{ij} \cdot u_{ij}) = 0$. 又因为
+  \[
+  \partial_k a_{ij} = 2 u_l u_{lk} \delta_{ij} - u_{ik} u_j - u_{jk} u_i,
+  \]
+  所以
+  \begin{align*}
+  \circled{2}
+  &= -2 \sum_{k,i,j} u_k \cdot \partial_k a_{ij} \cdot u_{ij}
+   = -4 \sum_{k,l} u_k u_{kl} u_l \Delta u + 4 \sum_{i,j,k} u_k u_{ik} u_j u_{ij} \\
+  &= -4 |Du|^2 u_{11} \Delta u + 4 |Du|^2 \sum_i u_{1i}^2 \\
+  &\ge -4 |Du|^2 u_{11} u_{22}
+   = \frac{4 |Du|^2}{1 + |Du|^2} u_{11}^2 \ge 0 \qquad \text{at } p
+  \end{align*}
+  （在 $p$ 处有 $(a_{ij}) = \begin{pmatrix} 1 & 0 \\ 0 & 1 + |Du|^2 \end{pmatrix}$，由方程 $\sum_{i,j} a_{ij} u_{ij} = 0 \Rightarrow u_{11} + (1 + |Du|^2) u_{22} = 0$ at $p$）。
+
+  显然 $\circled{1} \ge 0 \Rightarrow \sum_{i,j} a_{ij}\varphi_{ij} \ge 0 \text{ in } \Omega$.
+  \end{proof}
+\end{examans}
+
+\item
+\begin{examq}
+设 $\Omega \subset \R^2$ 有界区域，考虑平均曲率方程 $H(u) \triangleq \sum_{i=1}^2 D_i\left(\frac{u_i}{\sqrt{1+|Du|^2}}\right) = f(x)$，即 $\sum_{i,j=1}^2 a_{ij} u_{ij} = f(x)(1+|Du|^2)^{\frac{3}{2}}$，其中 $u \in C^3(\overline{\Omega})$，$f \in C^1(\overline{\Omega})$，求证：$\max\limits_{\overline{\Omega}} |Du| \le C\bigl(\max_{\partial\Omega} |Du| + 1\bigr)$，其中 $C$ 依赖于 $|u|_{L^\infty}$，$|f|_{C^1}$.\score{10}
+
+  （Hint: 考虑辅助函数 $\varphi = \e^{\alpha_0 u} |Du|^2$，$\alpha_0$ 充分大待定.）
+\end{examq}
+\begin{examans}
+  \begin{proof}[证明]
+  考虑辅助函数 $\varphi = \e^{\alpha u} |Du|^2$，$\alpha > 0$ 充分大待定.
+
+  设 $\max\limits_{\overline{\Omega}} \varphi$ 在 $x_0 \in \overline{\Omega}$ 达到.
+  \begin{enumerate}[label=\arabic*)]
+    \item 若 $x_0 \in \partial\Omega$，trivial.
+    \item 若 $x_0 \in \Omega$，不妨设 $|Du|(x_0) > 1$（否则 $\varphi \le \varphi(x_0) \le C \Rightarrow \max\limits_{\overline{\Omega}} |Du| \le C$）。
+
+    考虑 $\phi = \log\varphi = \alpha u + \log |Du|^2$，则 $\phi$ 在 $x_0 \in \Omega$ 达到局部最大值. 故在 $x_0$ 处有
+    \begin{align*}
+    0 &= \phi_i = \alpha u_i + \frac{2 u_k u_{ki}}{|Du|^2}, \tag*{\circled{1}} \\
+    0 &\ge (\phi_{ij}) = \left(\alpha u_{ij} + \frac{2 u_{ki} u_{kj} + 2 u_k u_{kij}}{|Du|^2} - \frac{D_i(|Du|^2) D_j(|Du|^2)}{|Du|^4}\right). \tag*{\circled{2}}
+    \end{align*}
+    在 $x_0$ 处，转动坐标系，不妨设 $u_1 = |Du|$，$u_2 = 0$，于是
+    \[
+    (a_{ij}) = \begin{pmatrix} 1 & 0 \\ 0 & 1 + |Du|^2 \end{pmatrix} \qquad \text{at } x_0.
+    \]
+    由 $\circled{1} \Rightarrow u_{11} = -\frac{\alpha}{2}|Du|^2$，$u_{12} = 0$.
+
+    由方程 $\sum_{i,j} a_{ij} u_{ij} = f(x)(1 + |Du|^2)^{\frac{3}{2}} \xRightarrow{\text{at } x_0} (1 + |Du|^2) u_{22} = f(1 + |Du|^2)^{\frac{3}{2}} + \frac{\alpha}{2}|Du|^2$.
+
+    由 $\circled{2}$ 得
+    \begin{align*}
+    0 &\ge \sum_{i,j} a_{ij}\phi_{ij}
+       = \alpha \sum_{i,j} a_{ij} u_{ij}
+       + \frac{2 \sum_{i,j} a_{ij} u_{ki} u_{kj}}{|Du|^2} \\
+      &\qquad + \frac{2 \sum_k u_k \left(\sum_{i,j} a_{ij} u_{ijk}\right)}{|Du|^2}
+       - \sum_{i,j} \frac{a_{ij} D_i(|Du|^2) D_j(|Du|^2)}{|Du|^4} \\
+      &\xlongequal{\circled{1},\,\text{方程}}
+         \alpha f(x)(1 + |Du|^2)^{\frac{3}{2}}
+       + \frac{2}{|Du|^2}\left[u_{11}^2 + (1 + |Du|^2) u_{22}^2\right] \\
+      &\qquad + \underbrace{\frac{2 \sum_k u_k \left(\sum_{i,j} a_{ij} u_{ijk}\right)}{|Du|^2}}_{A}
+       - \alpha^2 \underbrace{\sum_{i,j} a_{ij} u_i u_j}_{=\,|Du|^2} \\
+      &= \alpha f(x)(1 + |Du|^2)^{\frac{3}{2}}
+       - \frac{\alpha^2}{2}|Du|^2
+       + \underbrace{\frac{2}{|Du|^2(1 + |Du|^2)}\left[f(1 + |Du|^2)^{\frac{3}{2}} + \frac{\alpha}{2}|Du|^2\right]^2}_{\ge\, 0}
+       + A. \tag*{\circled{*}}
+    \end{align*}
+    对方程求导，得
+    \[
+    \sum_{i,j} (a_{ij} u_{ijk} + \partial_k a_{ij} \cdot u_{ij})
+    = 3 f (1 + |Du|^2)^{\frac{1}{2}} u_l u_{lk} + f_k (1 + |Du|^2)^{\frac{3}{2}}.
+    \]
+    取 $k = 1$，注意到 $\partial_1 a_{ij} = 2 |Du| u_{11} \delta_{ij} - u_{1i} u_j - u_{1j} u_i$，于是
+    \begin{align*}
+    A &= \frac{2}{|Du|} \sum_{i,j} a_{ij} u_{ij1}
+       = -\frac{2}{|Du|} \sum_{i,j} \partial_1 a_{ij} \cdot u_{ij}
+         + 6 f (1 + |Du|^2)^{\frac{1}{2}} u_{11}
+         + \frac{2 f_1 (1 + |Du|^2)^{\frac{3}{2}}}{|Du|} \\
+      &= -4 u_{11} \Delta u + 4 \sum_i u_{1i}^2
+         + 6 f (1 + |Du|^2)^{\frac{1}{2}} u_{11}
+         + \frac{2 f_1 (1 + |Du|^2)^{\frac{3}{2}}}{|Du|} \\
+      &= -4 u_{11} u_{22}
+         + 6 f (1 + |Du|^2)^{\frac{1}{2}} u_{11}
+         + \frac{2 f_1 (1 + |Du|^2)^{\frac{3}{2}}}{|Du|} \\
+      &= \frac{2\alpha |Du|^2}{1 + |Du|^2}\left[f(1 + |Du|^2)^{\frac{3}{2}} + \frac{\alpha}{2}|Du|^2\right]
+         - 3\alpha f (1 + |Du|^2)^{\frac{1}{2}} |Du|^2
+         + \frac{2 f_1}{|Du|}(1 + |Du|^2)^{\frac{3}{2}} \\
+      &= -\alpha f(x)(1 + |Du|^2)^{\frac{1}{2}} |Du|^2
+         + \frac{\alpha^2 |Du|^4}{1 + |Du|^2}
+         + \frac{2 f_1}{|Du|}(1 + |Du|^2)^{\frac{3}{2}}.
+    \end{align*}
+    代入 $\circled{*}$ 式，得
+    \begin{align*}
+    0 &\ge \alpha^2 \frac{|Du|^4}{1 + |Du|^2} - \frac{\alpha^2}{2}|Du|^2
+         + \alpha f(x)\left((1 + |Du|^2)^{\frac{3}{2}} - (1 + |Du|^2)^{\frac{1}{2}} |Du|^2\right)
+         + \frac{2 f_1}{|Du|}(1 + |Du|^2)^{\frac{3}{2}} \\
+      &= \frac{\alpha^2}{2} \frac{|Du|^4}{1 + |Du|^2} - \frac{\alpha^2}{2}\frac{|Du|^2}{1 + |Du|^2}
+         + \alpha f (1 + |Du|^2)^{\frac{1}{2}}
+         + \frac{2 f_1}{|Du|}(1 + |Du|^2)^{\frac{3}{2}} \\
+      &\ge \frac{\alpha^2}{4}|Du|^2 - C_1 |Du|^2 - \frac{\alpha^2}{2} - C_1 \alpha |Du| \qquad \bigl(|Du|(x_0) > 1,\ C_1 \sim |f|_{C^1}\bigr).
+    \end{align*}
+    取 $\alpha$ 充分大，得 $C|Du|^2 - C|Du| - C \le 0 \Rightarrow |Du|(x_0) \le C$. \qedhere
+  \end{enumerate}
+  \end{proof}
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（Harnack's 不等式）设 $\Omega \subset \R^n$ 有界区域，$a_{ij} \in C^2(\overline{\Omega})$ 且 $0 < \lambda I \le (a_{ij}) \le \Lambda I < \infty$，设 $u \in C^3(\overline{\Omega})$ 是 $\sum_{i,j=1}^n a_{ij} u_{ij} = 0$，$u > 0 \text{ in } \Omega$ 的解.
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：对 $\forall B_{2r}(x_0) \subset\subset \Omega$，有 $\sup\limits_{B_r(x_0)} |D(\log u)| \le \frac{C}{r}$，其中 $C$ 依赖于 $a_{ij}$ 和 $n$.\score{10}
+
+  \item 求证：对 $\forall \Omega' \subset\subset \Omega$ 连通，有 $\sup\limits_{\Omega'} u \le C \inf\limits_{\Omega'} u$，其中 $C$ 依赖于 $\Omega', \Omega, a_{ij}$ 和 $n$.\score{5}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（Harnack 不等式）见笔记和 Evans 书.
+\end{examans}
+
+\item
+\begin{examq}
+（Pohozaev 恒等式）设 $u \in C^2(\overline{\Omega})$ 是方程
+\begin{equation}
+\begin{cases}
+\Delta u + |u|^{p-1}u = 0, & \text{in } \Omega, \\
+u = 0, & \text{on } \partial\Omega
+\end{cases}
+\end{equation}
+的解，其中 $\Omega \subset \R^n$ 关于原点 $O$ 是星状的且 $\partial\Omega \in C^1$，$n \ge 3$，$p > 1$.
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：
+  \[
+  \frac{n-2}{2} \int_\Omega |Du|^2 \dd x + \frac{1}{2} \int_{\partial\Omega} |Du|^2 (\nu \cdot x) \dd\sigma = \frac{n}{p+1} \int_\Omega |u|^{p+1} \dd x,
+  \]
+  其中 $\nu$ 是 $\partial\Omega$ 的单位外法向.\score{10}
+
+  \item 求证：若 $p > \frac{n+2}{n-2}$，则 $u \equiv 0 \text{ in } \Omega$.\score{5}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（Pohozaev 恒等式）见笔记和 Evans 书.
+\end{examans}
+
+\item
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设 $u$ 满足 $\Delta u = 0 \text{ in } B_1^n \setminus \{0\}$，$|u| \le M$，$n \ge 3$. \\
+  求证：$u$ 可以延拓到 $B_1^n$ 上使得 $\Delta u = 0 \text{ in } B_1^n$.\score{10}
+\end{examq}
+\begin{examans}
+  \begin{proof}[证明]
+  只需证：$\int_{B_1} u \Delta\varphi \dd x = 0$，$\forall \varphi \in C_c^\infty(B_1)$，即 $u$ 分布意义下是调和的，则由 Weyl 引理 $\Rightarrow u \in C^\infty(B_1)$ 且 $\Delta u = 0 \text{ in } B_1$.
+
+  考虑截断函数 $\rho \in C_c^\infty(B_{2\eps})$，s.t. $\rho = 1 \text{ in } B_\eps$，$0 \le \rho \le 1$，$|\nabla^k \rho| \le \frac{C_{n,k}}{\eps^k}$.
+
+  $\forall \varphi \in C_c^\infty(B_1)$，
+  \begin{align*}
+  \int_{B_1} u \Delta\varphi \dd x
+  &= \underbrace{\int_{B_1} u \Delta\bigl(\varphi(1 - \rho)\bigr) \dd x}_{=\,0\ (\Delta u = 0 \text{ in } B_1 \setminus \{0\})}
+   + \int_{B_1} u \Delta(\varphi\rho) \dd x \\
+  &= \int_{B_1} u \cdot \Bigl[\underbrace{\Delta\varphi \cdot \rho}_{\circled{1}} + \underbrace{2\nabla\varphi \cdot \nabla\rho}_{\circled{2}} + \underbrace{\varphi \Delta\rho}_{\circled{3}}\Bigr] \dd x.
+  \end{align*}
+  $\because |u| \le M$，$\therefore |\circled{1}| \le C M \eps^n$，$|\circled{2}| \le C M \eps^{n-1}$，$|\circled{3}| \le C M \eps^{n-2}$.
+
+  当 $n \ge 3$ 时，有 $|\circled{1} + \circled{2} + \circled{3}| \le C M \eps^{n-2} \to 0 \ (\eps \to 0)$，
+  \[
+  \Rightarrow \int_{B_1} u \Delta\varphi \dd x = 0, \quad \forall \varphi \in C_c^\infty(B_1)
+  \xRightarrow{\text{Weyl 引理}} u \in C^\infty(B_1),\ \Delta u = 0 \text{ in } B_1. \qedhere
+  \]
+  \end{proof}
+
+\vspace{8pt}
+\noindent\textbf{附：Weyl 引理及其推论的证明}
+
+设 $\Omega \subset \R^n$ 为开区域，$n \ge 3$.
+
+\noindent\textbf{引理（Weyl 引理）：}设 $u \in \mathcal{D}'(\Omega)$（$\Omega$ 上的分布，即 $C_c^\infty(\Omega)$ 的有界线性泛函），若 $\langle u, \Delta\varphi \rangle = 0$，$\forall \varphi \in C_c^\infty(\Omega)$，则 $\exists\, v \in C^\infty(\Omega)$ 且 $\Delta v = 0 \text{ in } \Omega$，s.t. $u = v \text{ in } \mathcal{D}'(\Omega)$.
+
+\begin{proof}[证明]
+对 $\forall$ 开集 $W \subset\subset \Omega$，设 $f$ 是 $W$ 的截断函数（即：$f = 1 \text{ in } W$，$0 \le f \le 1$，$f \in C_c^\infty(\Omega)$）。
+
+考虑基本解 $\Gamma(r) = c_n r^{2-n}$，$\Gamma(x) \triangleq \Gamma(|x|)$，则有：$-\Delta\Gamma = \delta \text{ in } \mathcal{D}'(\Omega)$（即：$-\int \Gamma \Delta\phi = \phi(0)$，$\forall \phi \in C_c^\infty$）。
+
+记 $A(x, y) = \Delta f(y) \Gamma(x, y) - 2 \nabla f(y) \cdot \nabla\Gamma(x - y)$，$x \in W,\ y \in \Omega$. 则由 $x \in W \Rightarrow \exists\,\eps > 0$，s.t. $B_\eps(x) \subset W \Rightarrow$ 当 $y \in B_\eps(x)$，有 $\Delta f(y) = 0$，$\nabla f(y) = 0 \Rightarrow A(x, y)$ 良定且固定 $x$，有 $A(x, \cdot) \in C_c^\infty(\Omega)$.
+
+记 $v(x) = \langle u, A(x, \cdot) \rangle$，$x \in W \Rightarrow v \in C^\infty(W)$，$\Delta v = 0$.
+
+对 $\forall g \in C_c^\infty(W)$，有：
+\begin{align*}
+\int_W v(x) g(x) \dd x
+&= \left\langle u,\ \int_W A(x, \cdot) g(x) \dd x \right\rangle \\
+&= \bigl\langle u(y),\ \Delta f(y) (\Gamma * g)(y) + 2 \nabla f(y) \cdot (\nabla\Gamma * g)(y) \bigr\rangle \\
+&= \Bigl\langle u,\ \Delta\bigl(\underbrace{f \cdot \Gamma * g}_{\in\, C_c^\infty(\Omega)}\bigr) - f \cdot (\Gamma * \Delta g) \Bigr\rangle
+ = \bigl\langle u,\ -f \cdot (\Gamma * \Delta g) \bigr\rangle \\
+&= \langle u,\ f \cdot g \rangle
+ = \langle u,\ g \rangle
+ \implies u|_W = v \text{ in } \mathcal{D}'(\Omega).
+\end{align*}
+对 $W_1 \subset\subset W_2 \subset\subset \Omega$，得到 $v_1 = u|_{W_1}$，$v_2 = u|_{W_2} \text{ in } \mathcal{D}'(\Omega) \Rightarrow v_2|_{W_1} = v_1 \xRightarrow{\text{拼接}} u = v \text{ in } \mathcal{D}'(\Omega)$.
+\end{proof}
+
+\noindent\textbf{推论（Cor）：}若 $u \in L_{\mathrm{loc}}^1(\Omega)$，$\int_\Omega u \Delta\varphi \dd x = 0$，$\forall \varphi \in C_c^\infty(\Omega)$，则 $\exists\, v \in C^\infty(\Omega)$ 且 $\Delta v = 0 \text{ in } \Omega$，s.t. $u \xlongequal{\text{a.e.}} v$.
+
+\begin{proof}[证明]
+由 Weyl 引理 $\Rightarrow u = v \text{ in } \mathcal{D}'(\Omega)$.
+
+$\because u, v \in L_{\mathrm{loc}}^1(\Omega)$，$u = v \text{ in } \mathcal{D}'(\Omega) \Rightarrow \int_\Omega (u - v)\phi \dd x = 0$，$\forall \phi \in C_c^\infty(\Omega)$.
+
+$\therefore$ 记 $w = u - v$，对 $\forall \phi \in C_c^\infty(\Omega)$，记 $\phi_\eps \triangleq \eta_\eps * \phi$，$w_\eps \triangleq \eta_\eps * w$，有
+\[
+0 = \int_\Omega w \phi_\eps \dd x = \int_\Omega w_\eps \phi \dd x \implies w_\eps = 0.
+\]
+$\because w \in L_{\mathrm{loc}}^1 \Rightarrow w_\eps \xrightarrow{L_{\mathrm{loc}}^1} w \Rightarrow w \xlongequal{\text{a.e.}} 0$.
+\end{proof}
+\end{examans}
+
+\item
+\begin{examq}
+设 $\Omega \subset \R^n$ 有界光滑，$p \in [2, +\infty)$，求证：$\|Du\|_{L^p} \le C \|u\|_{L^p}^{\frac{1}{2}} \|D^2 u\|_{L^p}^{\frac{1}{2}}$，$\forall u \in W_0^{1,p}(\Omega) \cap W^{2,p}(\Omega)$，其中 $C$ 依赖于 $n$，$p$.\score{10}
+\end{examq}
+\begin{examans}
+  \begin{proof}[证明]
+  $\forall u \in W_0^{1,p}(\Omega) \cap W^{2,p}(\Omega)$，$\exists\, v_k \in C_c^\infty(\Omega)$，$w_k \in C^\infty(\overline{\Omega})$，s.t.
+  \[
+  v_k \xrightarrow{W^{1,p}} u, \qquad w_k \xrightarrow{W^{2,p}} u \implies |w_k|_{W^{2,p}} \le C \text{（独立于 $k$）}.
+  \]
+  于是
+  \[
+  \begin{array}{ccl}
+  \displaystyle \int_\Omega \nabla v_k \cdot \nabla w_k \cdot |\nabla w_k|^{p-2} \dd x
+  & \xlongequal{v_k \in C_c^\infty(\Omega)}
+  & \displaystyle -\int_\Omega v_k \cdot \operatorname{div}\bigl(|\nabla w_k|^{p-2}\nabla w_k\bigr) \dd x \\[10pt]
+  \Big\downarrow \scriptstyle k \to \infty\text{（Claim）}
+  & & \displaystyle \le C |v_k|_{L^p} |\nabla w_k|_{L^p}^{p-2} |\nabla^2 w_k|_{L^p} \\[8pt]
+  & & \qquad \Big\downarrow \scriptstyle k \to \infty \\[8pt]
+  \displaystyle \int_\Omega |Du|^p \dd x
+  & \le
+  & \displaystyle C |u|_{L^p} |\nabla u|_{L^p}^{p-2} |\nabla^2 u|_{L^p}.
+  \end{array}
+  \]
+
+  \textbf{Claim：}$\lim\limits_{k \to \infty} \int_\Omega \nabla v_k \cdot \nabla w_k |\nabla w_k|^{p-2} \dd x = \int_\Omega |Du|^p \dd x$，$p \ge 2$.
+
+  \textbf{Claim 的证明：}注意 $\nabla v_k \cdot \nabla w_k |\nabla w_k|^{p-2} = (\nabla v_k - \nabla w_k) \cdot \nabla w_k |\nabla w_k|^{p-2} + |\nabla w_k|^p$.
+  \begin{align*}
+  \because\quad \left|\int_\Omega (\nabla v_k - \nabla w_k) \cdot \nabla w_k |\nabla w_k|^{p-2} \dd x\right|
+  &\le C |\nabla v_k - \nabla w_k|_{L^p} |\nabla w_k|_{L^p}^{p-1} \\
+  &\le C |\nabla v_k - \nabla w_k|_{L^p} \to 0 \qquad (k \to \infty),
+  \end{align*}
+  \[
+  \therefore\quad \lim_{k \to \infty} \int_\Omega \nabla v_k \cdot \nabla w_k |\nabla w_k|^{p-2} \dd x
+  = \lim_{k \to \infty} \int_\Omega |\nabla w_k|^p \dd x
+  = \int_\Omega |Du|^p \dd x. \qedhere
+  \]
+  \end{proof}
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+设 $U \subset \R^n$ 是有界光滑区域，$0 < T < \infty$，若 $u \in C^\infty(\overline{U} \times [0, T])$ 是方程
+\begin{equation}
+\begin{cases}
+u_t - \Delta u = f, & \text{in } U_T = U \times (0, T), \\
+u = 0, & \text{on } \partial U \times [0, T], \\
+u = g, & \text{on } U \times \{t = 0\}
+\end{cases}
+\end{equation}
+的解，$f, g$ 光滑；
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：
+  \[
+  \max_{t \in [0, T]} \|u(t)\|_{L^2(U)} + \|u\|_{L^2(0, T; H_0^1(U))} \le C\left(\|f\|_{L^2(0, T; L^2(U))} + \|g\|_{L^2(U)}\right),
+  \]
+  其中 $C$ 依赖于 $U, T$.（Hint: 乘 $u$ 积分.）\score{10}
+
+  \item 求证：
+  \[
+  \max_{t \in [0, T]} \|u(t)\|_{H_0^1(U)} + \|u'\|_{L^2(0, T; L^2(U))} \le C\left(\|f\|_{L^2(0, T; L^2(U))} + \|g\|_{H_0^1(U)}\right),
+  \]
+  其中 $C$ 依赖于 $U, T$.（Hint: 乘 $u_t$ 积分.）\score{10}
+
+  \item 求证：
+  \[
+  \max_{t \in [0, T]} \|u'(t)\|_{L^2(U)} + \|u'\|_{L^2(0, T; H_0^1(U))} \le C\left(\|f\|_{H^1(0, T; L^2(U))} + \|g\|_{H^2(U)}\right),
+  \]
+  其中 $C$ 依赖于 $U, T$.（Hint: 方程关于 $t$ 求导后，乘 $u_t$ 积分.）\score{10}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+见笔记和 Evans 书.
+\end{examans}
+
+\item
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+（有限传播速度）设 $u$ 是 $u_{tt} - \Delta u = 0 \text{ in } \R^n \times (0, \infty)$ 的光滑解，设 $x_0 \in \R^n$，$t_0 > 0$，记 $K \triangleq \{(x, t) : |x - x_0| \le t_0 - t\}$，$K_t \triangleq \{x : |x - x_0| \le t_0 - t\}$，求证：若 $u = u_t = 0 \text{ in } K_0$，则 $u \equiv 0 \text{ in } K$.\score{10}
+\end{examq}
+\begin{examans}
+见笔记和 Evans 书.
+\end{examans}
+
+\item
+\begin{examq}
+设 $U \subset \R^n$ 有界光滑，$0 < T < \infty$，设 $u$ 是方程
+  \begin{equation}
+  \begin{cases}
+  u_{tt} + d u_t - \Delta u + c u = 0, & \text{in } U_T = U \times [0, T], \\
+  u = 0, & \text{on } \partial U \times [0, T], \\
+  u = u_t = 0, & \text{on } U \times \{t = 0\}
+  \end{cases}
+  \end{equation}
+  的光滑解，其中 $d, c$ 是有界函数，求证：$u \equiv 0 \text{ in } U \times [0, T]$.\score{10}
+\end{examq}
+\begin{examans}
+  \begin{proof}[证明]
+  方程 $\times u_t$ 积分，得
+  \[
+  \int_U \bigl(u_t u_{tt} + d u_t^2 - \Delta u \cdot u_t + c u u_t\bigr) \dd x = 0.
+  \]
+  对 $-\int_U \Delta u \cdot u_t \dd x$ 分部积分（注意：$u_t = 0 \text{ on } \partial U \times [0, T]$）得 $\int_U u_i u_{it} \dd x$，从而
+  \[
+  \frac{1}{2}\frac{\dd}{\dd t} \int_U \bigl(u_t^2 + |Du|^2\bigr) \dd x = -\int_U d u_t^2 \dd x + \int_U c u u_t \dd x.
+  \]
+  进一步有
+  \[
+  \frac{1}{2}\frac{\dd}{\dd t} \int_U \bigl(u_t^2 + |Du|^2 + u^2\bigr) \dd x
+  = \int_U \bigl(-d u_t^2 + (c + 1) u u_t\bigr) \dd x
+  \le C \int_U \bigl(u_t^2 + u^2\bigr) \dd x.
+  \]
+  设 $\eta(t) = \int_U \bigl(u_t^2(t) + |Du|^2(t) + u^2(t)\bigr) \dd x$，则 $\eta'(t) \le C \eta(t)$，于是
+  \[
+  \eta(t) \le \e^{Ct} \eta(0) = 0 \implies u \equiv 0 \quad \text{on } U \times [0, T]. \qedhere
+  \]
+  \end{proof}
+\end{examans}
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

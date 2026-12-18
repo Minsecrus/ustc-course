@@ -1,0 +1,496 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2014 年春季学期数学物理方程（B）期末试卷（回忆版）}
+
+\section*{一（16 分）}
+\begin{examq}
+求下列偏微分方程的通解 $u = u(x, y)$：
+\begin{enumerate}[label=\arabic*.]
+\item $\dfrac{\partial^2 u}{\partial x \partial y} = x^2 y$.
+\item $y\dfrac{\partial^2 u}{\partial x \partial y} + \dfrac{\partial u}{\partial x} = xy$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. 先对 $x$ 进行积分得
+\[
+\frac{\partial u}{\partial y} = \frac{1}{3}x^3 y + f(y),
+\]
+再对 $y$ 进行积分得
+\[
+u = \frac{1}{6}x^3 y^2 + \int f(y)\,\mathrm{d}y + G(x),
+\]
+整理得
+\[
+u = \frac{1}{6}x^3 y^2 + F(y) + G(x),
+\]
+其中 $G(x)$，$F(y)$ 分别为关于 $x$，$y$ 的任意函数。
+
+2. 先令 $v(x, y) = \dfrac{\partial u}{\partial x}$，则原式化为
+\[
+y\frac{\partial v}{\partial y} + v = xy.
+\]
+这是一个非齐次方程，可以先解出齐次方程的通解，再找出非齐次方程的特解，最后叠加得到最终解。其中齐次方程为
+\[
+y\frac{\partial v}{\partial y} + v = 0,
+\]
+解得
+\[
+v(x, y) = \frac{f(x)}{y},
+\]
+其中 $f(x)$ 为关于 $x$ 的任意函数。非齐次方程 $y\frac{\partial v}{\partial y} + v = xy$ 的一个特解为
+\[
+g = \frac{1}{2}xy.
+\]
+叠加得到
+\[
+v(x, y) = \frac{f(x)}{y} + \frac{1}{2}xy.
+\]
+再解出 $u(x, y)$：
+\[
+u(x, y) = \frac{F(x)}{y} + \frac{1}{4}x^2 y + G(x)\text{（原文如此）},
+\]
+其中 $F(x)$，$G(x)$ 为任意函数。
+\end{examans}
+
+\section*{二（10 分）}
+\begin{examq}
+求下列固有值问题的解，要求明确指出固有值及其所对应的固有函数：
+\[
+\begin{cases}
+x^2 y'' + x y' + \lambda x^2 y = 0, \quad (0 < x < 2),\\
+|y(0)| < +\infty,\ y'(2) = 0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+由 S-L 定理：$q(x) = 0$ 且无第一、三类边界条件，固有值可以取 $0$，则有
+\[
+x^2 y'' + x y' = 0,
+\]
+解得
+\[
+y_0 = C_1 \ln x + C_2.
+\]
+由于 $|y(0)| < +\infty$，故 $C_1 = 0$，固有值和固有函数可以写成
+\[
+\lambda_0 = 0,\quad y_0 = 1.
+\]
+当 $\lambda > 0$ 时，分析可得：泛定方程为 $0$ 阶 Bessel 方程，其通解为
+\[
+y(x) = A J_0(\omega x) + B N_0(\omega x).
+\]
+由于 $|y(0)| < +\infty$，故 $B = 0$。再代入边界条件 $y'(2) = 0$ 得
+\[
+J_0'(2\omega) = 0,
+\]
+此方程有无穷多个正实根，按从小到大依次记为 $\omega_1, \omega_2, \dots$
+
+综上，所有的固有值和固有函数分别为
+\[
+\begin{cases}
+\lambda_0 = 0,\ \lambda_n = \omega_n^2,\ n = 1, 2, \dots\\
+y_0 = 1,\ y_n(x) = J_0(\omega_n x),\ n = 1, 2, \dots
+\end{cases}
+\]
+\end{examans}
+
+\section*{三（12 分）}
+\begin{examq}
+求第一象限 $D = \{(x, y) \in \mathbb{R}^2 \mid x > 0, y > 0\}$ 的第一边值问题的 Green 函数.
+\end{examq}
+\begin{examans}
+由镜像法可得：
+\[
+M_1 = (\xi, \eta),\ M_2 = (-\xi, \eta),\ M_3 = (-\xi, -\eta),\ M_4 = (\xi, -\eta).
+\]
+记 $M = (x, y)$，可得 Green 函数
+\[
+G = \frac{1}{2\pi}\ln\frac{1}{r(M, M_1)} - \frac{1}{2\pi}\ln\frac{1}{r(M, M_2)} + \frac{1}{2\pi}\ln\frac{1}{r(M, M_3)} - \frac{1}{2\pi}\ln\frac{1}{r(M, M_4)},
+\]
+即
+\[
+G = \frac{1}{4\pi}\ln\frac{[(x + \xi)^2 + (y - \eta)^2][(x - \xi)^2 + (y + \eta)^2]}{[(x - \xi)^2 + (y - \eta)^2][(x + \xi)^2 + (y + \eta)^2]}.
+\]
+\end{examans}
+
+\section*{四（12 分）}
+\begin{examq}
+用积分变换法求解下列方程：
+\[
+\begin{cases}
+u_t = a^2 u_{xx} + u, \quad (-\infty < x < +\infty, t > 0),\\
+u(0, x) = \varphi(x).
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+显然，此题应使用 Fourier 变换法求解，变换如下：
+\[
+\frac{\partial \bar{u}}{\partial t} = -\lambda^2 a^2 \bar{u} + \bar{u},\qquad
+\bar{u}|_{t=0} = \bar{\varphi}(\lambda).
+\]
+解得
+\[
+\bar{u} = \bar{\varphi}(\lambda)\,\mathrm{e}^{(1 - \lambda^2 a^2)t}.
+\]
+逆变换过程如下：
+\[
+\begin{aligned}
+u &= \varphi(x) * F^{-1}\bigl[\mathrm{e}^{(1 - \lambda^2 a^2)t}\bigr]
+ = \mathrm{e}^t \varphi(x) * F^{-1}\bigl[\mathrm{e}^{-\lambda^2 a^2 t}\bigr]\\
+&= \mathrm{e}^t [\varphi(x)] * \Bigl[\frac{1}{2a\sqrt{\pi t}}\mathrm{e}^{-\frac{x^2}{4a^2 t}}\Bigr]
+ = \frac{\mathrm{e}^t}{2a\sqrt{\pi t}}\int_{-\infty}^{+\infty} \mathrm{e}^{-\frac{(x - \xi)^2}{4a^2 t}}\varphi(\xi)\,\mathrm{d}\xi.
+\end{aligned}
+\]
+注：Fourier 逆变换
+\[
+F^{-1}\bigl[\mathrm{e}^{-\lambda^2 a^2 t}\bigr] = \frac{1}{2a\sqrt{\pi t}}\mathrm{e}^{-\frac{x^2}{4a^2 t}}
+\]
+十分常见，应该会计算或者直接记住。
+\end{examans}
+
+\section*{五（15 分）}
+\begin{examq}
+用分离变量法求解下列方程：
+\[
+\begin{cases}
+\Delta_2 u = 0, \quad (r < 2),\\
+u|_{r=2} = \sin\theta + 2\sin 5\theta - 7\cos 4\theta.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+极坐标系下
+\[
+\Delta_2 u = \frac{1}{r}\frac{\partial}{\partial}\Bigl(r\frac{\partial u}{\partial r}\Bigr)\text{（原文如此）} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2}.
+\]
+令 $u(r, \theta) = R(r)\Theta(\theta)$，分离变量得到固有值问题
+\[
+\begin{cases}
+\Theta'' + \lambda\Theta = 0,\\
+\Theta(\theta + 2\pi) = \Theta(\theta),
+\end{cases}
+\]
+以及常微分方程
+\[
+r^2 R'' + r R' - n^2 R = 0.
+\]
+解固有值问题得
+\[
+\begin{cases}
+\lambda_n = n^2,\ n = 1, 2, \dots\\
+\Theta_n(\theta) = A_n\cos(n\theta) + B_n\sin(n\theta).
+\end{cases}
+\]
+将 $\lambda_n$ 代入关于 $r$ 的常微分方程 $r^2 R'' + r R' - n^2 R = 0$ 得
+\[
+\begin{cases}
+R_0 = C_0 + D_0\ln r,\\
+R_n = C_n r^n + D_n r^{-n}.
+\end{cases}
+\]
+考虑到圆内问题需满足 $|R(0)| < +\infty$，取
+\[
+R_n = r^n,\quad n = 0, 1, 2, \dots
+\]
+叠加得到
+\[
+u = \sum_{n=0}^{\infty}\bigl(A_n\cos(n\theta) + B_n\sin(n\theta)\bigr)r^n
+ = A_0 + \sum_{n=1}^{\infty}\bigl(A_n\cos(n\theta) + B_n\sin(n\theta)\bigr)r^n,
+\]
+\[
+u(2, \theta) = A_0 + \sum_{n=1}^{+\infty}2^n\bigl(A_n\cos(n\theta) + B_n\sin(n\theta)\bigr) = \sin\theta + 2\sin 5\theta - 7\cos 4\theta.
+\]
+对比系数可得到
+\[
+B_1 = \frac{1}{2},\ B_5 = \frac{1}{16},\ A_4 = -\frac{7}{16},\ \text{其余的 } A_n, B_n \text{ 为 } 0.
+\]
+代入得
+\[
+u(r, \theta) = \frac{1}{2}r\sin\theta + \frac{1}{16}r^5\sin 5\theta - \frac{7}{16}r^4\cos 4\theta.
+\]
+\end{examans}
+
+\section*{六（15 分）}
+\begin{examq}
+用分离变量法求解下列方程：
+\[
+\begin{cases}
+u_{tt} = 4u_{xx}, \quad (0 < x < 1, t > 0),\\
+u(t, 0) = 0,\ u(t, 1) = 1,\\
+u(0, x) = \varphi(x) + x,\ u_t(0, x) = \delta\bigl(x - \frac{1}{2}\bigr).
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+令 $u = w + x$，则 $w$ 满足的方程如下：
+\[
+\begin{cases}
+w_{tt} = 4w_{xx},\ 0 < x < 1,\ t > 0,\\
+w(t, 0) = w(t, 1) = 0,\\
+w(0, x) = \varphi(x),\ w_t(0, x) = \delta\bigl(x - \frac{1}{2}\bigr).
+\end{cases}
+\]
+令 $w(t, x) = T(t)X(x)$，则分离变量得固有值问题
+\[
+\begin{cases}
+X'' + \lambda X = 0,\\
+X(0) = X(1) = 0,
+\end{cases}
+\]
+以及常微分方程
+\[
+T'' + 4\lambda T = 0.
+\]
+解固有值问题得
+\[
+\begin{cases}
+\lambda_n = n^2\pi^2,\\
+X_n = \sin(n\pi x),\ n = 1, 2, \dots
+\end{cases}
+\]
+将 $\lambda_n$ 代入常微分方程中得
+\[
+T_n = A_n\cos(2n\pi t) + B_n\sin(2n\pi t).
+\]
+叠加得
+\[
+w(t, x) = \sum_{n=1}^{+\infty}\bigl[A_n\cos(2n\pi t) + B_n\sin(2n\pi t)\bigr]\sin(n\pi x).
+\]
+代入边界条件得
+\[
+w(0, x) = \sum_{n=1}^{+\infty}A_n\sin(n\pi x) = \varphi(x),
+\]
+模平方为
+\[
+\int_0^1 \sin^2(n\pi x)\,\mathrm{d}x = \frac{1}{2},
+\]
+求出系数 $A_n$ 为
+\[
+A_n = 2\int_0^1 \varphi(x)\sin(n\pi x)\,\mathrm{d}x.
+\]
+另有
+\[
+w_t(0, x) = 2\pi\sum_{n=1}^{+\infty}nB_n\sin(n\pi x) = \delta\Bigl(x - \frac{1}{2}\Bigr),
+\]
+求出系数 $B_n$ 为
+\[
+B_n = \frac{1}{n\pi}\int_0^1 \delta\Bigl(x - \frac{1}{2}\Bigr)\sin(n\pi x)\,\mathrm{d}x
+ = \frac{1}{n\pi}\sin\frac{n\pi}{2}
+ = \begin{cases}
+ 0, & n = 2k,\ k = 1, 2, \dots\\
+ \dfrac{(-1)^k}{(2k+1)\pi}, & n = 2k + 1,\ k = 0, 1, 2, \dots
+ \end{cases}
+\]
+代入 $w$ 的表达式得到
+\[
+\begin{aligned}
+w(t, x) = {}& 2\sum_{n=1}^{+\infty}\Bigl[\int_0^1 \varphi(x)\sin(n\pi x)\,\mathrm{d}x\Bigr]\cos(2n\pi t)\sin(n\pi x)\\
+&+ \frac{1}{\pi}\sum_{k=0}^{+\infty}\frac{(-1)^k}{2k + 1}\sin[2(2k + 1)\pi t]\sin(2k + 1)\pi x.
+\end{aligned}
+\]
+最后得到 $u(t, x)$：
+\[
+u(t, x) = w(t, x) + x.
+\]
+\end{examans}
+
+\section*{七（15 分）}
+\begin{examq}
+用分离变量法求解下列方程：
+\[
+\begin{cases}
+u_{xx} + u_{yy} + u_{zz} = z, \quad (x^2 + y^2 + z^2 < 1),\\
+u|_{x^2 + y^2 + z^2 = 1} = 0
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+本题是球坐标系下的非齐次问题，需要先寻找特解：在直角坐标系下的特解为 $v = \frac{1}{6}z^3$，转换到球坐标系下为
+\[
+v = \frac{1}{6}r^3\cos^3\theta.
+\]
+令 $u = w + \frac{1}{6}r^3\cos^3\theta$，则 $w$ 满足的方程为
+\[
+\begin{cases}
+\Delta_3 w = 0,\ r < 1,\\
+w|_{r=1} = -\frac{1}{6}\cos^3\theta,\ \bigl|w|_{r=0}\bigr| < +\infty.
+\end{cases}
+\]
+可见，这是一个轴对称的球内问题，其通解为
+\[
+w(r, \theta) = \sum_{n=0}^{+\infty}A_n r^n P_n(\cos\theta).
+\]
+代入边界条件
+\[
+w|_{r=1} = \sum_{n=0}^{+\infty}A_n P_n(\cos\theta) = -\frac{1}{6}\cos^3\theta.
+\]
+由于
+\[
+P_3(x) = \frac{1}{2}(5x^3 - 3x),\quad P_1(x) = x,
+\]
+对比可得
+\[
+A_3 = -\frac{1}{15},\ A_1 = -\frac{1}{10},\ \text{其余 } A_n = 0.
+\]
+回代得
+\[
+w(r, \theta) = -\frac{1}{10}r\cos\theta - \frac{1}{30}r^3(5\cos^3\theta - 3\cos\theta).
+\]
+最后得到 $u(r, \theta)$：
+\[
+u(r, \theta) = \frac{1}{6}r^3\cos^3\theta + w(r, \theta)
+ = -\frac{1}{10}r\cos\theta + \frac{1}{10}r^3\cos\theta
+ = \frac{1}{10}(r^3 - r)\cos\theta.
+\]
+\end{examans}
+
+\section*{八（5 分）}
+\begin{examq}
+求解下列定解问题：
+\[
+\begin{cases}
+4u_{xx} = u_{tt} + 2u_t + u, \quad (-\infty < x < +\infty, t > 0),\\
+u(0, x) = 2\cos x,\ u_t(0, x) = 2x.
+\end{cases}
+\]
+提示：先对泛定方程进行变换成为一个较为简单的泛定方程，再根据初始条件进行求解.
+\end{examq}
+\begin{examans}
+此题涉及单变量微积分中的二阶常微分方程部分，建议大家稍微回忆一下这部分内容。
+
+先进行变换
+\[
+v(t, x) = \mathrm{e}^t u(t, x),\ \text{即 } u(t, x) = \mathrm{e}^{-t}v(t, x),
+\]
+则有
+\[
+u_t = \mathrm{e}^{-t}(v_t - v),\quad
+u_{tt} = \mathrm{e}^{-t}(v_{vv}\text{（原文如此）} - 2v_t + v),\quad
+u_{xx} = \mathrm{e}^{-t}v_{xx}.
+\]
+边界条件为
+\[
+v(0, x) = u(0, x) = 2\cos x,\qquad
+v_t(0, x) = u_t(0, x) + v(0, x) = 2x + 2\cos x.
+\]
+定解问题化为
+\[
+\begin{cases}
+v_{tt} = 4v_{xx},\ -\infty < x < +\infty,\ t > 0,\\
+v(0, x) = 2\cos x,\ v_t(0, x) = 2x + 2\cos x.
+\end{cases}
+\]
+由 d'Alembert 公式得（$a = 2$）：
+\[
+\begin{aligned}
+v(t, x) &= \frac{1}{2}\bigl[2\cos(x + at) + 2\cos(x - at)\bigr] + \frac{1}{4}\int_{x-2t}^{x+2t}(2\xi + 2\cos\xi)\,\mathrm{d}\xi\\
+&= 2\cos x\cos at + \frac{1}{4}(\xi^2 + 2\sin\xi)\Big|_{x-2t}^{x+2t}\\
+&= 2\cos x\cos at + 2xt + \frac{1}{2}\bigl[\sin(x + 2t) - \sin(x - 2t)\bigr]\\
+&= (2\cos 2t + \sin 2t)\cos x + 2xt.
+\end{aligned}
+\]
+最终得到 $u(t, x)$：
+\[
+u(t, x) = \mathrm{e}^{-t}\bigl[(2\cos 2t + \sin 2t)\cos x + 2xt\bigr].
+\]
+\end{examans}
+
+\bigskip
+\noindent\rule{\linewidth}{0.4pt}
+
+\noindent 参考公式：包括极坐标和球坐标下的 Laplace 算子表达式，Fourier 级数及其系数的公式，Laplace 和 Fourier 所有性质和变换公式及求解过程中用到的反变换公式，勒让德方程的固有值和固有函数以及勒让德函数 $n = 1$\textcolor{red}{[据上下文补]}$\sim$$5$ 时的表达式.
+
+\noindent 注：本卷为考后回忆版本，未给具体公式内容，请同学自行参考其它卷子的相关公式.
+\end{document}

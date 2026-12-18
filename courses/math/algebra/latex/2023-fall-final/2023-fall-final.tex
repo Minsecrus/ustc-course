@@ -1,0 +1,157 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2023 年秋季学期代数学期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（30分）令 $q$ 为素数，$\xi_q=e^{\frac{2\pi i}{q}}$. 求证：
+\begin{enumerate}[label=(\roman*)]
+\item $\mathbb{Q}(\xi_q)/\mathbb{Q}$ 为 Galois 扩张，且 Galois 群 $G$ 同构于乘法群 $\mathbb{F}_q^*$（同构于 $\mathbb{Z}/(q-1)\mathbb{Z}$）.
+\item 写出 $\xi_q$ 的极小多项式（不需要过程）.
+\end{enumerate}
+令 $\sigma$ 为 $\mathrm{Gal}(\mathbb{Q}(\xi_q)/\mathbb{Q})$ 的一个生成元，易知存在 $d\in\mathbb{F}_q^*$ 使得 $\sigma(\xi_q)=\xi_q^d$（此时 $\langle d\rangle=\mathbb{F}_q^*$，$d$ 称作 $q$ 的一个\textbf{原根}）. 取正整数 $l\mid q-1$，令 $k=\frac{q-1}{l}$，$H=\langle\sigma^l\rangle\le G$，$L=\mathrm{Inv}(H)\subseteq\mathbb{Q}(\xi_q)$ 为 $H$ 的不动域.
+\begin{enumerate}[label=(\roman*),start=3]
+\item 计算 $[L:\mathbb{Q}]$ 以及 $\mathrm{Gal}(L/\mathbb{Q})$.
+\item 验证 $\mathbb{Q}\bigl(\sum_{j=0}^{k-1}\xi_q^{d^{lj}}\bigr)\subseteq L$.
+\item 证明：$L=\mathbb{Q}\bigl(\sum_{j=0}^{k-1}\xi_q^{d^{lj}}\bigr)$.（提示：验证 $\mathbb{Q}\bigl(\sum_{j=0}^{k-1}\xi_q^{d^{lj}}\bigr)$ 的固定子群 $H'\le H$.）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（24分）设 $V$ 是 $n$ 维 $k$-线性空间，$T$ 为 $V$ 上的线性变换，记 $f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_0$ 为 $T$ 的特征多项式. 令 $R=k[x]$，赋予 $V$ 一个 $R$-模结构
+\[
+k[x]\times V\to V,\quad f(x)\cdot v:=f(T)v,
+\]
+这个模记作 $V^T$.
+\begin{enumerate}[label=(\roman*)]
+\item 说明 $V^T$ 是循环 $R$-模（存在 $v$ 使得 $V^T=R\cdot v$）当且仅当存在 $v\in V$ 使得 $v,Tv,\cdots,T^{n-1}v$ 是 $V$ 的一组基，此时写出线性变换 $T$ 在这组基下对应的矩阵.
+\item 利用主理想整环上模的分解定理说明：$V^T$ 是循环模当且仅当 $V^T$ 只有一个不变因子 $f(x)$（相伴意义下）.
+\item 设 $f(x)=f_1(x)f_2(x)$ 是在 $k[x]$ 中的一个分解，假设 $f_1,f_2$ 在 $k[x]$ 中互素，则存在 $V^T$ 的子模 $V_1^T,V_2^T$ 使得 $V^T=V_1^T\oplus V_2^T$ 而且 $f_i(x)V_i=0$，$i=1,2$.
+\item 类比结论 (ii)，请陈述条件“$V^T$ 是半单模”对应于不变因子满足的条件（不需证明）.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10分）设 $p$ 是一个素数，$n$ 是正整数. 证明 $\mathbb{Z}/(p^n)$ 作为 $\mathbb{Z}/(p^n)$-模是内射模.
+\end{examq}
+
+\item
+\begin{examq}
+（30分）设 $R$ 是 Noether 环，$M,N$ 是有限生成 $R$-模，$f:M\to N$ 是 $R$-模同态.
+\begin{enumerate}[label=(\roman*)]
+\item 证明：如果对 $R$ 的每个极大理想 $m$，局部化 $M_m=0$，那么 $M=0$.
+\item 设 $(R,m)$ 是局部环，记 $k(m)=R/m$. 证明：如果 $M\otimes_R k(m)=0$，那么 $M=0$.（提示：用 Nakayama 引理）
+\item 设 $(R,m)$ 是局部环，证明：如果 $f$ 诱导的同态 $\bar f:M\otimes_R k(m)\to N\otimes_R k(m)$ 是满同态，那么 $f$ 是满同态.
+\item 设 $(R,m)$ 是局部环，$F$ 是有限生成\textbf{投射} $R$-模. 视 $F\otimes_R k(m)$ 为 $k(m)$ 线性空间，取 $F\otimes_R k(m)$ 的基 $\bar z_1,\cdots,\bar z_t$，设 $z_i$ 为 $\bar z_i$ 在 $F$ 中的一个原像（关于自然同态：$F\to F\otimes_R k(m)$），证明 $F$ 是自由 $R$-模，且 $z_1,\cdots,z_t$ 是 $F$ 的一组基.（提示：考虑由 $z_1,\cdots,z_t$ 诱导的同态 $R^t\to F$）.
+\item 设 $F$ 是有限生成\textbf{投射} $R$-模，证明：如果 $R$ 是整环，那么对 $R$ 的每个极大理想 $m$，$R_m$-自由模 $F_m$ 的秩对所有的极大理想 $m$ 都相等. 如果 $R$ 不是整环，结论是否正确，如果不正确请举一个反例.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（30分）以下涉及的群表示均考虑复表示，可以用第 1 题的记号.
+
+令 $p,q$ 为素数，且满足 $p\mid(q-1)$. 令 $k=(q-1)/p$，$d$ 为 $q$ 的一个\textbf{原根}. 令群 $G=\langle a,b\mid a^p=b^q=1,\ a^{-1}ba=b^{d^k}\rangle$，也就是 $G$ 为 $\mathbb{Z}/p\mathbb{Z}$ 和 $\mathbb{Z}/q\mathbb{Z}$ 的半直积.
+\begin{enumerate}[label=(\roman*)]
+\item 证明：$G$ 的共轭类共有 $p+k$ 个，代表元分别是 $1,b,b^d,\cdots,b^{d^{k-1}},a,\cdots,a^{p-1}$，并计算每个共轭类中元素个数.
+\item 确定 $G$ 的所有线性表示，并计算 $G$ 的所有不可约非线性表示的个数和维数.
+\item 令 $H:=\langle a\rangle$，$T:=\{H,bH,\cdots,b^{q-1}H\}$ 为 $H$ 在 $G$ 中的 $q$ 个左陪集. $G$ 在 $T$ 上的左乘作用诱导一个 $q$ 维的置换表示. 计算该表示的特征标，并将其表示为 (ii) 中出现的不可约表示的直和.
+\item 令 $K:=\langle b\rangle$. 证明：$K$ 的任一非平凡不可约表示 $(V,\rho)$ 到 $G$ 上的诱导表示 $\mathrm{Ind}_K^G V$ 是不可约的.
+\item 计算 $G$ 的任意不可约非线性表示的特征标（只需给出出在 $a,b$ 的取值）（原文如此）.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

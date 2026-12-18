@@ -1,0 +1,422 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\mel}[3]{\left\langle#1\middle|#2\middle|#3\right\rangle}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期现代原子与分子物理导论期末试卷}
+
+\begin{examq}
+\textbf{物理常数：}普朗克常数 $h=6.63\times10^{-34}\,\mathrm{J\cdot s}$；玻尔兹曼常数 $k_B=1.38\times10^{-23}\,\mathrm{J/K}$。
+
+\textbf{超精细结构 A、B 系数：}
+\[
+E=A\,\bm I\cdot\bm J+B\,\frac{3(\bm I\cdot\bm J)^2+\frac32(\bm I\cdot\bm J)-I(I+1)J(J+1)}{2I(2I-1)J(2J-1)}
+\]
+
+\textbf{Pauli 矩阵性质：}$(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+\bm i\bm\sigma\cdot(\bm A\times\bm B)$
+
+对氢原子主量子数为 $n$，轨道量子数为 $L$ 时，
+\[
+\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^2}\frac{1}{a_0}\ \text{（原文如此）},\qquad
+\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^3\left(L+\frac12\right)}\frac{1}{a_0^2},\qquad
+\left\langle\frac{1}{r^3}\right\rangle_{n,L}=\frac{1}{n^3L\left(L+\frac12\right)(L+1)}\frac{1}{a_0^3}
+\]
+这里 $a_0$ 是玻尔半径。
+
+\textbf{Breit-Rabi 公式（忽略核磁矩）：}
+\[
+E_{F=I\pm1/2}=-\frac{\Delta E_{hfs}}{2(2I+1)}\pm\frac{\Delta E_{hfs}}{2}\left(1+\frac{4mx}{2I+1}+x^2\right)^{\frac12},
+\]
+这里，$x=\dfrac{g_J\mu_BB}{\Delta E_{hfs}}$。
+
+\textbf{Rb 原子参数：}$^{87}$Rb 核自旋 $I=3/2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,1.94) -- (1.6,1.94) node[midway,above]{$5P_{3/2}$};
+\foreach \y/\f in {0/0,0.7/1,1.7/2,3.54/3} {
+  \draw (2.8,\y) -- (5,\y) node[right]{$F=\f$};
+}
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (3.6,1.7) -- (3.6,3.54) node[midway,right=2pt]{$E_1$};
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (3.6,0.7) -- (3.6,1.7) node[midway,right=2pt]{$E_2$};
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (3.6,0) -- (3.6,0.7) node[midway,right=2pt]{$E_3$};
+\end{tikzpicture}
+
+图 1\quad $^{87}$Rb $5P_{3/2}$ 态能级图
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{fig_cg.png}
+
+图 2\quad CG 系数表
+\end{center}
+\end{examq}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（a）（6 分）请分析决定超精细 A 系数和 B 系数的相互作用来源。
+\end{examq}
+\begin{examans}
+（a）超精细 A 系数来自两部分相互作用：
+
+一是核磁矩与电子磁矩之间的偶极-偶极相互作用（2 分），
+
+二是电子绕核子运动产生的磁场与核磁矩之间的耦合（2 分）。
+
+超精细 B 系数来自核电四极矩与电子的电场梯度之间的耦合（2 分）。
+\end{examans}
+
+\begin{examq}
+（b）（4 分）$^{87}$Rb 原子 $5S_{1/2}$ 态的超精细分裂有没有超精细 B 系数贡献？为什么？
+\end{examq}
+\begin{examans}
+（b）$^{87}$Rb 原子 $5S_{1/2}$ 态的超精细分裂没有超精细 B 系数贡献。（2 分）
+
+超精细 B 系数出现的条件是需要电子角动量和核子角动量量子数同时大于 $1/2$，而 Rb 原子基态的电子角动量只有 $1/2$，不满足上述条件。（2 分）
+\end{examans}
+
+\begin{examq}
+（c）（6 分）根据试卷首页的超精细分裂表达式和图一，在只考虑 $^{87}$Rb 原子 $5P_{3/2}$ 态的 $F=3$，$F=2$ 和 $F=1$ 态间的能级分裂情况下，用 $E_1$ 和 $E_2$ 表示 $5P_{3/2}$ 态的超精细系数 $A$ 和 $B$。
+\end{examq}
+\begin{examans}
+（c）由超级细（原文如此）能级分裂的表达式得：
+\begin{align*}
+E_1&=E_{F=3}-E_{F=2}=3A+B\quad\text{（2 分）}\\
+E_2&=E_{F=2}-E_{F=1}=2A-B\quad\text{（2 分）}
+\end{align*}
+从而有：
+\[
+A=\frac{E_1+E_2}{5}\quad\text{（1 分）},\qquad B=\frac{2E_1-3E_2}{5}\quad\text{（1 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）考虑 $^{87}$Rb 原子，核磁矩的大小可以忽略。
+
+(a)（5 分）对给定的 $F$，$J$，$I$ 和 $S$ 量子数，请将 $g_F$ 的表达式写成 $g_s$ 和 $g_L$ 的一般表达式。并依此计算 $|5P_{3/2},F=1\rangle$ 态的 $g_F$。
+\end{examq}
+\begin{examans}
+（a）根据投影定理，有：
+\begin{align*}
+g_F&=\frac{I\cdot F}{F(F+1)}g_I+\frac{J\cdot F}{F(F+1)}g_J=\frac{J\cdot F}{F(F+1)}\left[\frac{S\cdot J}{J(J+1)}g_S+\frac{L\cdot J}{J(J+1)}g_L\right]\\
+&=\frac{F(F+1)+J(J+1)-I(I+1)}{2F(F+1)}\biggl[\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}g_S\\
+&\qquad+\frac{J(J+1)+L(L+1)-S(S+1)}{2J(J+1)}g_L\biggr]\quad\text{（3 分）}
+\end{align*}
+代入 $F=1$, $J=3/2$, $L=1$, $S=1/2$，$g_s=2$, $g_L=1$ 有：
+\[
+g_{5P_{3/2},F=1}=2/3\quad\text{（2 分）}
+\]
+\end{examans}
+
+\begin{examq}
+(b)（4 分）请解释在外磁场存在的情况下，为什么 $5S_{1/2}\,|F=2,m_F=1\rangle$ 有非线性塞曼频移，而 $5S_{1/2}\,|F=2,m_F=2\rangle$ 没有非线性塞曼频移。
+\end{examq}
+\begin{examans}
+（b）在外磁场下，原子的塞曼相互作用的哈密顿量 $H_B$ 是磁偶极与外磁场耦合。碱金属原子基态非线性塞曼效应来源于 $H_B$ 将基态 $m_F$ 相同的两个能级耦合起来，产生新的本征态和本征能量。这样，$H_B$ 可以将 $5S_{1/2}\,|F=2,m_F=1\rangle$ 与 $5S_{1/2}\,|F=1,m_F=1\rangle$ 耦合，产生非线性塞曼频移。（2 分）
+
+而基态 $F=1$ 态上没有 $m_F=2$ 的能级，$5S_{1/2}\,|F=2,m_F=2\rangle$ 在 $H_B$ 作用下并不与其他态耦合，从而没有非线性塞曼频移。（2 分）
+\end{examans}
+
+\begin{examq}
+(c)（6 分）设基态的超精细相互作用可以写成 $AI\cdot J$（这里，$I$ 和 $J$ 均为无量纲的量子数）的形式，在外磁场为 $B$ 时，计算 $5S_{1/2}\,|F=1,m_F=1\rangle$ 到 $5S_{1/2}\,|F=2,m_F=2\rangle$ 的跃迁能量 $\Delta E$（将结果展开保留到 $B^2$ 项）。
+\end{examq}
+\begin{examans}
+（c）根据超精细作用，有：
+\[
+\Delta E_{hfs}=2A
+\]
+根据 Breit-Rabi 公式，两个能级的能量分别为：
+\begin{align*}
+E_{F=1,m_F=1}&=-\frac{A}{4}-A\left[1+\frac{\mu_BB}{A}+\left(\frac{\mu_BB}{A}\right)^2\right]^{1/2}\\
+E_{F=2,m_F=2}&=\frac{3A}{4}+g_Jm_J\mu_BB=\frac{3A}{4}+\mu_BB
+\end{align*}
+跃迁能量为：
+\[
+\Delta E=A+\mu_BB+A\left[1+\frac{\mu_BB}{A}+\left(\frac{\mu_BB}{A}\right)^2\right]^{1/2}\quad\text{（3 分）}
+\]
+对上式最后一项进行二阶泰勒展开，保留到 $B$ 的二阶项，有：
+\[
+\Delta E=2A+\frac32\mu_BB+\frac{3(\mu_BB)^2}{8A}\quad\text{（3 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）$m_L$ 与 $m_S$ 是电子的轨道和自旋量子数。考虑 $^{87}$Rb 原子，计算：
+
+（a）（7 分）\[\mel{5S_{1/2},F=1,m_F=1}{m_L+2m_S}{5S_{1/2},F=2,m_F=1}\]
+\end{examq}
+\begin{examans}
+（a）对 $5S_{1/2}$ 态，利用 CG 系数表，有：
+\begin{align*}
+\ket{F=2,m_F=1}&=\frac{\sqrt3}{2}\ket{m_J=\tfrac12,m_I=\tfrac12}+\frac12\ket{m_J=-\tfrac12,m_I=\tfrac32}\quad\text{（2 分）}\\
+\ket{F=1,m_F=1}&=-\frac12\ket{m_J=\tfrac12,m_I=\tfrac12}+\frac{\sqrt3}{2}\ket{m_J=-\tfrac12,m_I=\tfrac32}\quad\text{（2 分）}
+\end{align*}
+对基态，还有 $L=m_L=0$，$m_s=m_J$，由此可得：
+\begin{align*}
+&\mel{F=1,m_F=1}{m_L+2m_S}{F=2,m_F=1}\\
+&=2\mel{F=1,m_F=1}{m_J}{F=2,m_F=1}\\
+&=2\Bigl(-\frac{\sqrt3}{4}\mel{m_J=\tfrac12,m_I=\tfrac12}{m_J}{m_J=\tfrac12,m_I=\tfrac12}\\
+&\qquad+\frac{\sqrt3}{4}\mel{m_J=-\tfrac12,m_I=\tfrac32}{m_J}{m_J=-\tfrac12,m_I=\tfrac32}\Bigr)=-\frac{\sqrt3}{2}\quad\text{（3 分）}
+\end{align*}
+\end{examans}
+
+\begin{examq}
+（b）（11 分）\[\mel{5P_{3/2},F=2,m_F=1}{m_L+2m_S}{5P_{3/2},F=3,m_F=1}\]
+\end{examq}
+\begin{examans}
+（b）对 $5P_{3/2}$ 态，利用 CG 系数表，有：
+\begin{align*}
+\ket{F=3,m_F=1}&=\sqrt{\tfrac15}\ket{m_J=\tfrac32,m_I=-\tfrac12}+\sqrt{\tfrac35}\ket{m_J=\tfrac12,m_I=\tfrac12}\\
+&\qquad+\sqrt{\tfrac15}\ket{m_J=-\tfrac12,m_I=\tfrac32}\quad\text{（2 分）}\\
+\ket{F=2,m_F=1}&=\sqrt{\tfrac12}\ket{m_J=\tfrac32,m_I=-\tfrac12}-\sqrt{\tfrac12}\ket{m_J=-\tfrac12,m_I=\tfrac32}\\
+&\qquad\text{（2 分）（整体差一个负号算对）}\\
+\ket{J=\tfrac32,m_J=\tfrac32}&=\ket{m_L=1,m_s=\tfrac12}\quad\text{（2 分）}\\
+\ket{J=\tfrac32,m_J=-\tfrac12}&=\sqrt{\tfrac23}\ket{m_L=0,m_s=-\tfrac12}+\sqrt{\tfrac13}\ket{m_L=-1,m_s=\tfrac12}\quad\text{（2 分）}
+\end{align*}
+\begin{align*}
+&\mel{F=2,m_F=1}{m_L+2m_S}{F=3,m_F=1}\\
+&=\sqrt{\frac{1}{10}}\mel{J=\tfrac32,m_J=\tfrac32}{m_J+m_S}{J=\tfrac32,m_J=\tfrac32}\\
+&\qquad-\sqrt{\frac{1}{10}}\mel{J=\tfrac32,m_J=-\tfrac12}{m_J+m_S}{J=\tfrac32,m_J=-\tfrac12}\\
+&=2\sqrt{\frac{1}{10}}+\sqrt{\frac{1}{10}}\mel{m_L=1,m_s=\tfrac12}{m_s}{m_L=1,m_s=\tfrac12}\\
+&\qquad-\sqrt{\frac{1}{10}}\Bigl(\frac23\mel{m_L=0,m_s=-\tfrac12}{m_s}{m_L=0,m_s=-\tfrac12}\\
+&\qquad+\frac13\mel{m_L=-1,m_s=\tfrac12}{m_s}{m_L=-1,m_s=\tfrac12}\Bigr)\\
+&=\frac{8}{3\sqrt{10}}\quad\text{（3 分）}
+\end{align*}
+（如果由于 $|F=2,m_F=1\rangle$ CG 系数展开整体差一个负号导致结果变为 $-\dfrac{8}{3\sqrt{10}}$，也算对）
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）电子的电荷为 $-e$，自旋算符为 $\mathbf S=\dfrac{\hbar}{2}\bm\sigma$，动量算符为 $\mathbf p$。在氢原子中，电子感受到的电场算符为 $\mathbf E=-\nabla\Phi$，氢原子的波函数为 $|n,L\rangle$。
+
+（a）（6 分）证明 $\mathbf p\times\mathbf E+\mathbf E\times\mathbf p=0$
+\end{examq}
+\begin{examans}
+（a）考虑 $(\mathbf p\times\mathbf E)$ 的某个分量：
+\[
+(\mathbf p\times\mathbf E)_i=\epsilon_{ijk}p_jE_k=\epsilon_{ijk}\bigl(E_kp_j+[p_j,E_k]\bigr)=\epsilon_{ijk}\left(E_kp_j-i\hbar\frac{\partial E_k}{\partial x_j}\right)\quad\text{（2 分）}
+\]
+根据 Levi-Civita 符号的性质有：$\epsilon_{ijk}E_kp_j=-\epsilon_{ikj}E_kp_j=-(\mathbf E\times\mathbf p)_i$（2 分）
+
+根据叉乘的性质有：$\epsilon_{ijk}\dfrac{\partial E_k}{\partial x_j}=(\nabla\times\mathbf E)_i$（2 分）
+
+合并上面各式可得：$\mathbf p\times\mathbf E+\mathbf E\times\mathbf p=-i\hbar(\nabla\times\mathbf E)$
+
+根据 Maxwell 方程知，在氢原子中，$\nabla\times\mathbf E=0$，所以有：$\mathbf p\times\mathbf E+\mathbf E\times\mathbf p=0$
+\end{examans}
+
+\begin{examq}
+（b）（6 分）证明：
+\[
+U=p^2e\Phi+e\Phi p^2-2(\bm\sigma\cdot\bm p)e\Phi(\bm\sigma\cdot\bm p)=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)
+\]
+\end{examq}
+\begin{examans}
+（b）根据 Pauli 矩阵的性质可得：$(\bm\sigma\cdot\bm p)^2=p^2$，这样可得：
+\begin{align*}
+U&=(\bm\sigma\cdot\bm p)^2e\Phi+e\Phi(\bm\sigma\cdot\bm p)^2-2(\bm\sigma\cdot\bm p)e\Phi(\bm\sigma\cdot\bm p)=[\bm\sigma\cdot\bm p,[\bm\sigma\cdot\bm p,e\Phi]]\quad\text{（3 分）}\\
+[\bm\sigma\cdot\bm p,e\Phi]&=\bm\sigma\cdot[\bm p,e\Phi]=-ie\hbar\nabla\Phi\ \text{（原文如此）}=ie\hbar\bm\sigma\cdot\bm E\quad\text{（1 分）}\\
+U&=[\bm\sigma\cdot\bm p,ie\hbar\bm\sigma\cdot\bm E]=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]\quad\text{（1 分）}
+\end{align*}
+根据 Pauli 矩阵的另一个性质：$(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+i\bm\sigma\cdot(\bm A\times\bm B)$，可得：
+\[
+U=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]=ie\hbar[\bm p,\bm E]+e\hbar\bm\sigma\cdot(\bm E\times\bm p-\bm p\times\bm E)\quad\text{（1 分）}
+\]
+代入 (a) 的结论有：$U=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)$（1 分）
+\end{examans}
+
+\begin{examq}
+（c）（8 分）利用试卷首页给出的氢原子的波函数形式，计算对氢原子 $nP_{1/2}$ 态 $U$ 的期望值。
+\end{examq}
+\begin{examans}
+（c）根据 Maxwell 方程，对氢原子有：
+\begin{align*}
+\nabla\cdot\bm E&=\frac{\rho(e)}{\varepsilon_0}=\frac{e}{\varepsilon_0}\delta(\bm r)\quad\text{（2 分）}\\
+\bm\sigma\cdot(\bm E\times\bm p)&=\frac{e}{4\pi\varepsilon_0}\frac{1}{r^3}\bm\sigma\cdot(\bm r\times\bm p)=\frac{e}{4\pi\varepsilon_0}\frac{1}{r^3}\frac{2}{\hbar}\bm S\cdot\bm L\quad\text{（2 分）}
+\end{align*}
+合并上面两式有：$U=\dfrac{e^2\hbar^2}{\varepsilon_0}\delta(\bm r)+\dfrac{e^2}{\pi\varepsilon_0}\dfrac{1}{r^3}\bm S\cdot\bm L$，其中第一项在 $L$ 不为零时的期望值为零。这样，有：
+\begin{align*}
+\langle U\rangle_{n,L=1}&=\frac{e^2\hbar^2}{\pi\varepsilon_0}\left\langle\frac{1}{r^3}\right\rangle_{n,L=1}\left[\frac{J(J+1)-s(s+1)-L(L+1)}{2}\right]_{J=\frac12,L=1}\\
+&=-\frac{e^2\hbar^2}{3n^3\pi\varepsilon_0}\frac{1}{a_0^3}\quad\text{（4 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+$^{171}$Yb 最外层有两个电子。它常用于激光冷却的能级结构和相关激发态自然寿命如图所示。由于 Yb 原子较重，其电子的组态介于 LS 耦合与 JJ 耦合之间，从而使基态向 $(6s6p)\,{}^3P_1$ 的跃迁变得不完全禁戒。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (1.46,0) -- (2.95,0) node[right]{$6s^2\ {}^1S_0$};
+\draw (0.12,2.25) -- (1.6,2.25);
+\node[above,align=left] at (0.86,2.25) {$6s6p\ {}^1P_1$\\ $\tau=5.5$ ns};
+\draw (3.3,1.77) -- (4.78,1.77);
+\node[above,align=left] at (4.04,1.77) {$6s6p\ {}^3P_1$\\ $\tau=866$ ns};
+\draw[-{Stealth[length=5pt]}] (2.12,0) -- (0.93,2.2);
+\draw[-{Stealth[length=5pt]}] (2.12,0) -- (4.08,1.72);
+\node[left] at (1.6,0.85) {$\lambda=399$ nm};
+\node[right] at (3.45,0.75) {$\lambda=556$ nm};
+\end{tikzpicture}
+\end{center}
+
+(a)（4 分）请简要分析 $(6s6p)\,{}^1P_1$ 能量比 $(6s6p)\,{}^3P_1$ 高的原因。
+\end{examq}
+\begin{examans}
+（a）$(6s6p)\,{}^1P_1$ 中电子处于自旋单态，这样，它电子的空间波函数需要满足电子交换对称；而 $(6s6p)\,{}^3P_1$ 中电子处于自旋三重态，电子的空间波函数需要满足电子交换反对称。（2 分）
+
+空间波函数交换反对称的两个电子的距离要比交换对称的情况更远，这样，电子空间波函数交换反对称的态具有的库伦（原文如此）作用势能也要更低。（2 分）
+\end{examans}
+
+\begin{examq}
+(b)（6 分）在实验中，通常先使用 $6s^2\,{}^1S_0\to(6s6p)\,{}^1P_1$ 跃迁作为冷却光实现第一极（原文如此）MOT（蓝 MOT）。然后再将磁光阱的激光频率切换到 $6s^2\,{}^1S_0\to(6s6p)\,{}^3P_1$ 跃迁附近，将第一级 MOT 转换为第二级 MOT（绿 MOT）。请简单分析这个操作先后顺序的原因。
+\end{examq}
+\begin{examans}
+（b）基态到 $(6s6p)\,{}^1P_1$ 态跃迁是被允许的偶极跃迁，跃迁速率相对较高，是个强跃迁，对原子有很好的减速效果，并可以俘获较多的原子。但由于其自然寿命较短，原子冷却的温度较高。（3 分）
+
+基态到 $(6s6p)\,{}^3P_1$ 跃迁速率相对较低，是个弱跃迁，直接用于冷却热原子效率较低。但由于其自然寿命较长，在第一级磁光阱基础上，将冷却光切换到该跃迁附近，可以对被束缚的原子做进一步冷却。（3 分）
+\end{examans}
+
+\begin{examq}
+(c)（5 分）请估算绿 MOT 中原子的激光冷却的多普勒极限温度。
+\end{examq}
+\begin{examans}
+（c）基态到 $(6s6p)\,{}^3P_1$ 跃迁的线宽为：$\Gamma=\dfrac{1}{\tau}$
+
+激光冷却的多普勒极限温度为：
+\[
+T=\frac{\hbar\Gamma}{2k_B}=\frac{\hbar}{2k_B\tau}\quad\text{（2 分）}
+\]
+$=4.4\ \mu\mathrm{K}$（3 分，结果在此精确结果 20\% 以内算对，否则算错）
+\end{examans}
+
+\item
+\begin{examq}
+（a）（6 分）请以二能级系统为例，简单分析饱和吸收谱的工作原理；
+\end{examq}
+\begin{examans}
+（a）饱和吸收谱的工作原理包括三要素：
+\begin{enumerate}[label=\arabic*.]
+\item 需要两束频率相同，功率不同的光，且两束光相向传播。观测功率弱的光的吸收。（2 分）
+\item 功率强的光和弱的光由于传播方向相反，相同速度的原子感受到两束光的多普勒频移相反。当光频率与二能级系统的跃迁频率不共振时，两束光分别与速度不同的原子共振作用，几乎互不干扰。（2 分）
+\item 当光频率与二能级系统的跃迁频率接近共振时，强光与弱光同时与速度接近零的原子相互作用。强光会引起该部分原子在激发态的布居趋于饱和，从而弱光的吸收相对减弱。（2 分）
+\end{enumerate}
+\end{examans}
+
+\begin{examq}
+（b）（5 分）请以三能级系统为例，简单分析饱和吸收谱中出现交叉峰的原因；
+\end{examq}
+\begin{examans}
+（b）三能级系统的交叉峰出现的原因包括两个要素：
+\begin{enumerate}[label=\arabic*.]
+\item 当激光介于基态到两个激发态跃迁频率中间值时，强光和弱光可以同时与速度非零（$v$）的原子共振作用，从而出现饱和吸收效应。（3 分）
+\item 速度 $v$ 对应的多普勒频移的绝对值接近基态到两个激发态跃迁频率差的一半。（2 分）
+\end{enumerate}
+\end{examans}
+
+\begin{examq}
+（c）（5 分）近年来，一些实验研究发现，将原子充入没有缓冲气体、光传播方向厚度在百纳米量级的微型气室，可以有效抑制饱和吸收谱中的交叉峰，请简要分析原因。
+\end{examq}
+\begin{examans}
+（c）微型气室压制交叉峰包括两个因素：
+\begin{enumerate}[label=\arabic*.]
+\item 激发态原子碰到气室壁会立即退激发；（2 分）
+\item 由于气室厚度极小，交叉峰对应的速度为 $v$ 的那些原子在极短的时间内碰壁，从而使原子在激发态的布居大幅缩减，进而抑制了饱和吸收现象。（3 分）
+\end{enumerate}
+（从 Dicke Narrowing 角度分析算对，其他合理的解释可以酌情给分）
+\end{examans}
+\end{enumerate}
+\end{document}

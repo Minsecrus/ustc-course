@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2022 年数学学院保研夏令营试卷}
+
+\section*{代数：线性代数和解析几何（每题 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+设 $S := \{(x, y, z) \mid 2x^2 - y^2 + 2z^2 + 4xz = 0\} \subset \mathbb{R}^3$ 为二次曲面. $S$ 中包含的线性子空间的维数的最大值是多少？写出一个这样的维数达最大的子空间.
+\end{examq}
+
+\item
+\begin{examq}
+记 $sl_n := \{A \in M_n(\mathbb{R}) \mid \operatorname{tr}(A) = 0\}$ 为迹为 $0$ 的 $n$ 阶实方阵形成的线性空间. 考虑 $sl_n$ 上的对称双线性型 $Q$ 如下：
+\[
+\begin{aligned}
+Q : sl_n \times sl_n &\to \mathbb{R} \\
+(A, B) &\mapsto \operatorname{tr}(AB)
+\end{aligned}
+\]
+求 $Q$ 的正负惯性指数.
+\end{examq}
+
+\item
+\begin{examq}
+设 $A \in M_n(\mathbb{R})$ 为 $n$ 阶实方阵, 并且对任意多项式 $f(x) \in \mathbb{R}[x]$, 均有 $I_n - f(A)A$ 为可逆方阵. 证明：$A$ 为幂零方阵.
+\end{examq}
+
+\item
+\begin{examq}
+设 $A, B \in M_n(\mathbb{R})$ 均为 $n$ 阶实方阵. 对于任意复数 $\lambda \in \mathbb{C}$ 以及任意正整数 $m$, 方阵 $(\lambda I_n - A)^m$ 和 $(\lambda I_n - B)^m$ 具有相同的秩. 证明：$A$ 和 $B$ 在 $\mathbb{R}$ 上相似, 即存在可逆实方阵 $P \in GL_n(\mathbb{R})$, 使得 $PAP^{-1} = B$.
+\end{examq}
+\end{enumerate}
+
+\section*{代数：近世代数}
+\begin{enumerate}[start=5]
+\item
+\begin{examq}
+（15 分）设 $A = \langle a \rangle$ 是 $m$ 阶循环群, $B = \langle b \rangle$ 是 $n$ 阶循环群.
+\begin{enumerate}[label=(\arabic*)]
+\item 说明要描述一个群同态 $f : A \to B$, 只需确定自然数 $k$ 使得 $f(a) = b^k$（并非所有的自然数 $k$ 都确定一个群同态）；对于固定的自然数 $k$, 请描述其决定的群同态.
+\item 证明一个自然数 $k$ 以上述方式确定一个群同态当且仅当 $n \mid km$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $R$ 为主理想整环, $p$ 为 $R$ 的素元. 证明 $R/(p)$ 是一个域.
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $R$ 是一个幺环, 满足对任意 $a \in R$ 有 $a^2 = a$（这样的环称作布尔环）.
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $R$ 的特征为 $2$.
+\item 证明 $R$ 是一个交换环.
+\item 取 $a \in R$, 证明环同构 $R \cong (a) \times (1 - a)$.
+\item 举一个非整环的布尔环的例子.
+\item 证明 $R$ 的每个有限生成理想是主理想.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{数学分析}
+\begin{enumerate}
+\item
+\begin{examq}
+（20 分）设 $f(x)$ 是闭区间 $[0, 1]$ 上的可微函数，对任何 $x \in [0, 1]$ 有 $f(x) \in (0, 1)$；并且对每个 $f'(x) \neq 1$。求证：在 $(0, 1)$ 中有且仅有一个 $x$，使得 $f(x) = x$.
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）计算定积分：
+\[
+\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \sqrt{\cos x - \cos^3 x}\,\mathrm{d}x.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）计算积分：设圆锥面 $z^2 = x^2 + y^2$ 上被平面 $z = a$ 和 $z = b$（$0 < a < b$）所夹的部分是 $\Sigma$。又设它有均匀的密度 $1$。求 $\Sigma$ 对原点处单位质点的引力。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）若 $f(x, y)$ 是 $\mathbb{R}^2$ 上定义的函数。它关于 $x$ 固定是 $y$ 的连续函数，关于 $y$ 固定是 $x$ 的连续函数。
+\begin{enumerate}[label=(\arabic*)]
+\item $f$ 是不是二元连续函数？证明或者举反例说明你的结论。
+\item 如果对于固定的 $x$，它是 $y$ 的单调函数，求证：$f$ 是二元连续函数。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{实变函数}
+\begin{enumerate}[start=5]
+\item
+\begin{examq}
+（10 分）设 $f : \mathbb{R} \to \mathbb{R}$，在任何区间上都是绝对连续函数，求证：$f$ 将 Lebesgue 零测集映射为 Lebesgue 零测集。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $A \in [0, 1]$（原文如此）满足
+\[
+1 = m_*(A) + m_*([0, 1] \setminus A).
+\]
+其中 $m_*$ 表示 Lebesgue 外测度。求证：$A$ 可测。
+
+（提示一种可行的思路：考虑找到一个开集 $O$，和一个紧集 $K$，使得 $K \subset A \subset O$，而且 $O - K$ 的测度可以任意小。这两个集合分别利用 $A$ 和 $[0, 1] \setminus A$ 的外测度定义找到。）
+\end{examq}
+
+\item
+\begin{examq}
+（共 20 分）设函数列 $f_k$ 在 $[a, b]$ 上几乎处处收敛于 $f$，而且对于某个 $r > 0$ 和任意 $k$，有
+\[
+\int_a^b |f_k(x)|^r\,\mathrm{d}x \le M < +\infty.
+\]
+求证（10 分）：对于任何 $0 < p < r$，
+\[
+\lim_{k \to \infty} \int_a^b |f_k(x) - f(x)|^p\,\mathrm{d}x = 0.
+\]
+问（10 分）：如果将上述 $[a, b]$ 改成 $\mathbb{R}$，对应的结论是不是还成立？证明或者举例说明你的结论。
+\end{examq}
+\end{enumerate}
+
+\section*{微分几何}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设 $S$ 为正则光滑曲面，$P$ 为其上一点. 记 $k_n(\theta)$ 为点 $P$ 处沿方向 $\theta$（这里 $\theta \in [0, 2\pi)$ 为与主方向的夹角）的法曲率，并记 $H$ 为曲面 $S$ 在点 $P$ 处的平均曲率. 假定 $H \neq 0$. 试计算：
+\[
+\frac{1}{H}\int_0^{2\pi} k_n(\theta)\,\mathrm{d}\theta.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $S$ 为正则光滑曲面. 试在测地平行坐标系 $(u, v)$ 下考虑如下问题：
+\begin{enumerate}[label=\arabic*)]
+\item 计算克里斯托夫符号 $\Gamma_{jk}^i$ 并写出测地线方程.
+\item 计算高斯曲率 $K(u, v)$.
+\end{enumerate}
+这里我们回顾到 $S$ 上的第 $I$ 基本形式在测地平行坐标系下有形状
+\[
+I = (\mathrm{d}u)^2 + G(u, v)(\mathrm{d}v)^2.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）记 $S^2$ 为三维欧式空间 $\mathbb{R}^3$ 中球心在原点的单位球面.
+\begin{enumerate}[label=\arabic*)]
+\item 判断 $S^2 - \{(0, 0, 1)\}$ 上是否存在光滑的单位切向量场. 如有请构造，如没有请证明之.
+\item 判断 $S^2 - \{(0, 0, 1)\}$ 上是否存在沿 $S^2 - \{(0, 0, 1)\}$ 上任意光滑曲线均平行的非零光滑切向量场. 如有请构造，如没有请证明之.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{复分析}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）证明：函数项级数 $\displaystyle\sum_{n=1}^{\infty} e^{-n^2 z}$ 的收敛域是右半平面 $\{z \in \mathbb{C} : \operatorname{Re} z > 0\}$，并且对任何 $\varepsilon > 0$，它在 $\{z \in \mathbb{C} : \operatorname{Re} z \ge \varepsilon\}$ 上一致收敛.
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）用留数定理计算积分
+\[
+\int_0^{\infty} \frac{\cos x}{x^4 + 1}\,\mathrm{d}x.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）证明或否定：对每个正整数 $n$，存在整函数 $f_n$ 满足
+\[
+\max_{1 \le |z| \le 2} \bigl|\operatorname{Re} f_n(z) - \log|z|\bigr| < \frac{1}{n}.
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

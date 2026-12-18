@@ -18,15 +18,19 @@ def main():
     ap.add_argument('--groups', default='')
     ap.add_argument('--only-pending', action='store_true', help='skip units whose .tex already exists')
     ap.add_argument('--prefix', default='', help='batch id prefix, e.g. S -> G14S-01 (avoid clobbering old batches)')
+    ap.add_argument('--units-file', default='', help='JSON list of "course/name" keys; only these units are batched')
     a = ap.parse_args()
     batches = []
     want = set(a.groups.split(',')) if a.groups else None
+    only_units = set(json.load(open(a.units_file, encoding='utf-8'))) if a.units_file else None
     for pf in sorted((ROOT / '.handoff/plans').glob('*.json')):
         g = pf.stem
         if want and g not in want:
             continue
         plan = json.load(open(pf, encoding='utf-8'))
         units = sorted(plan['units'], key=lambda u: (u['course'], u['name']))
+        if only_units is not None:
+            units = [u for u in units if f"{u['course']}/{u['name']}" in only_units]
         if a.only_pending:
             units = [u for u in units if u['action'] != 'raw-only' and not (
                 ROOT / 'courses' / u['course'] / 'latex' / u['name'] / f"{u['name']}.tex").exists()]
@@ -91,7 +95,10 @@ def main():
             json.dumps([b for b in batches if b['group'] == g], ensure_ascii=False, indent=1), encoding='utf-8')
     print(len(batches), 'batches;', sum(len(b['units']) for b in batches), 'units;',
           round(sum(b['est_pages'] for b in batches)), 'weighted pages')
-    print('BATCH_IDS=' + ','.join(b['batch'] for b in batches))
+    # Longest-first: workflows run with a concurrency cap and start batches in list order,
+    # so the heaviest batches must start first or they become the tail that delays everything.
+    order = sorted(batches, key=lambda b: -b['est_pages'])
+    print('BATCH_IDS=' + ','.join(b['batch'] for b in order))
 
 
 if __name__ == '__main__':

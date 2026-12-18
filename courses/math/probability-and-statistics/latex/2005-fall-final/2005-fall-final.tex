@@ -1,0 +1,157 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2005 年秋季学期概率论与数理统计期末试卷}
+
+\begin{enumerate}[leftmargin=2.5em,labelsep=0.4em]
+\item[一、]
+\begin{examq}
+设昆虫产卵个数服从参数为 $\lambda$ 的 Possion（原文如此）分布，而每个卵孵化成幼虫的概率为 $p$，且各卵是否成虫彼此之间没有关系。试求：
+
+（1）一个昆虫产生 $k$ 个后代的概率；
+
+（2）若某个昆虫产生 $k$ 个后代，求它产生 $m$ 个卵的概率。
+\end{examq}
+
+\item[二、]
+\begin{examq}
+设二维随机变量 $(X,Y)$ 的联合密度为：
+\[
+f(x,y)=\begin{cases}
+0.25(1+xy), & |x|<1,\ |y|<1,\\
+0, & \text{others},
+\end{cases}
+\]
+（1）求给定 $X=1/2$ 时 $Y$ 的条件概率密度；
+
+（2）求 $\operatorname{Cov}(X,Y)$ 和 $\operatorname{Var}(Y\mid X=1/2)$；
+
+（3）证明 $X^2$ 与 $Y^2$ 独立。
+\end{examq}
+
+\item[三、]
+\begin{examq}
+设某学校有 5000 名学生，在某一时间区间内每个学生去某个阅览室的概率为 $0.05$，且设每个学生是否去该阅览室是相互独立的。试问该阅览室至少需要设多少座位才能以 95\% 的概率保证每个到该阅览室来的同学均有座位？
+\end{examq}
+
+\item[四、]
+\begin{examq}
+设从总体
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$X$ & $0$ & $1$ & $2$ & $3$ \\
+\hline
+$P$ & $\theta/2$ & $\theta$ & $3\theta/2$ & $1-3\theta$ \\
+\hline
+\end{tabular}
+\end{center}
+抽取的一个简单随机样本 $X_1,\cdots,X_{10}$ 的观测值为 $(0,3,1,1,0,2,0,0,3,0)$。
+
+（1）求 $\theta$ 的矩估计量 $\hat\theta_M$ 和极大似然估计量 $\hat\theta_L$；
+
+（2）证明上述估计量都是无偏估计量；
+
+（3）比较这两个估计量，指出哪个更有效。
+\end{examq}
+
+\item[五、]
+\begin{examq}
+假设某台精盐包装机生产的袋装盐的净重服从正态分布，按照要求每袋盐的标准重量为 500\,g，标准差不得超过 10\,g。某天开工后，从装好的盐中随机抽取 10 袋，测得其净重（单位：g）为：510，495，478，487，501，493，528，504，503，504。试据此判断这时机器的工作是否正常。（$\alpha=0.05$）
+\end{examq}
+
+\item[六、]
+\begin{examq}
+在著名的豌豆实验中，孟德尔（1822--1884）同时考虑豌豆的颜色和形状，共有四种组合：（黄、圆），（黄、皱），（绿、圆），（绿、皱）。按孟德尔的理论，这四类应该有 $9:3:3:1$ 的比例。在一次实验中，发现这四类的观察数分别为 315，101，108 和 32。试据此判断孟德尔的理论是否正确？（$\alpha=0.05$）
+\end{examq}
+\end{enumerate}
+\end{document}
