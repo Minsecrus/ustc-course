@@ -70,10 +70,20 @@ title: "2023 年春季学期计算机原理与嵌入式系统期末试卷"
 <p>若三个数均为无符号数，则最小的数是 2049D</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、V &amp; C) III、IV &amp; E) IV、V<br />
-B) II、V &amp; D) III、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、V</td>
+<td style="text-align: left;">C) III、IV</td>
+<td style="text-align: left;">E) IV、V</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、V</td>
+<td style="text-align: left;">D) III、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -100,10 +110,20 @@ B) II、V &amp; D) III、V &amp; F) ABCDE 均不正确</p>
 <p>c+d 运算<u>不</u>会出现溢出</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、V &amp; C) II、III、IV &amp; E) III、IV、V<br />
-B) I、III、V &amp; D) II、III、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、V</td>
+<td style="text-align: left;">C) II、III、IV</td>
+<td style="text-align: left;">E) III、IV、V</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、III、V</td>
+<td style="text-align: left;">D) II、III、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>8.</span></dt>
 <dd>
@@ -152,10 +172,20 @@ B) I、III、V &amp; D) II、III、V &amp; F) ABCDE 均不正确</p>
 <p>每一条微指令由若干条机器指令组成</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) II、IIII（原文如此） &amp; E) IV、VI<br />
-B) I、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) II、IIII（原文如此）</td>
+<td style="text-align: left;">E) IV、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、III</td>
+<td style="text-align: left;">D) IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>10.</span></dt>
 <dd>
@@ -186,10 +216,20 @@ B) I、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
 <p>超标量处理器可以使用多条流水线来提升性能</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) III、IV、V &amp; E) III、V、VI<br />
-B) II、III、IV &amp; D) IV、V、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) III、IV、V</td>
+<td style="text-align: left;">E) III、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III、IV</td>
+<td style="text-align: left;">D) IV、V、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>11.</span></dt>
 <dd>
@@ -220,10 +260,20 @@ B) II、III、IV &amp; D) IV、V、VI &amp; F) ABCDE 均不正确</p>
 <p>每个阶段的执行时间应取 5 个阶段执行时间的平均值</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、III &amp; C) I、VI &amp; E) IV、VI<br />
-B) I、IV &amp; D) III、IV &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、III</td>
+<td style="text-align: left;">C) I、VI</td>
+<td style="text-align: left;">E) IV、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、IV</td>
+<td style="text-align: left;">D) III、IV</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>12.</span></dt>
 <dd>
@@ -254,10 +304,20 @@ B) I、IV &amp; D) III、IV &amp; F) ABCDE 均不正确</p>
 <p>第 1 条指令为“ADD R3, R4, R5”，第 2 条指令为“LDR R1, [R0]”</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、III、V &amp; E) II、IV、VI<br />
-B) II、III、IV &amp; D) III、V、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、III、V</td>
+<td style="text-align: left;">E) II、IV、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III、IV</td>
+<td style="text-align: left;">D) III、V、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>13.</span></dt>
 <dd>
@@ -322,10 +382,20 @@ B) II、III、IV &amp; D) III、V、VI &amp; F) ABCDE 均不正确</p>
 <p>PC 上所用处理器一般会采用组相联映射方式</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) IV、V &amp; E) VI、VII<br />
-B) III、IV &amp; D) V、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) IV、V</td>
+<td style="text-align: left;">E) VI、VII</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) III、IV</td>
+<td style="text-align: left;">D) V、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>15.</span></dt>
 <dd>
@@ -356,10 +426,20 @@ B) III、IV &amp; D) V、VI &amp; F) ABCDE 均不正确</p>
 <p>实验所用 STM32F407 系列芯片使用了半导体存储技术</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、III、IV &amp; E) IV、V、VI<br />
-B) I、III、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、III、IV</td>
+<td style="text-align: left;">E) IV、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、III、IV</td>
+<td style="text-align: left;">D) III、IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>16.</span></dt>
 <dd>
@@ -390,10 +470,20 @@ B) I、III、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
 <p>当代 MCU 系统可以采用 I<span class="tex-math">^2</span>C 连接外部存储芯片</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) III、IV、V &amp; E) IV、V、VI<br />
-B) I、IV、VI &amp; D) III、IV、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) III、IV、V</td>
+<td style="text-align: left;">E) IV、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、IV、VI</td>
+<td style="text-align: left;">D) III、IV、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>17.</span></dt>
 <dd>
@@ -424,10 +514,20 @@ B) I、IV、VI &amp; D) III、IV、VI &amp; F) ABCDE 均不正确</p>
 <p>单主设备的总线系统中，总线操作周期可仅包含寻址和数据传输 2 个阶段</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、III、IV &amp; E) IV、V、VI<br />
-B) I、II、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、III、IV</td>
+<td style="text-align: left;">E) IV、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、II、IV</td>
+<td style="text-align: left;">D) III、IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>18.</span></dt>
 <dd>
@@ -458,10 +558,20 @@ B) I、II、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
 <p>虚存空间中的虚拟地址可以转换为物理地址</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) III、IV &amp; E) V、VI<br />
-B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) III、IV</td>
+<td style="text-align: left;">E) V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III</td>
+<td style="text-align: left;">D) IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>19.</span></dt>
 <dd>
@@ -492,10 +602,20 @@ B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
 <p>AHB 总线的读写通道是分离的</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) II、III &amp; E) IV、VI<br />
-B) I、III &amp; D) III、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) II、III</td>
+<td style="text-align: left;">E) IV、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、III</td>
+<td style="text-align: left;">D) III、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>20.</span></dt>
 <dd>
@@ -526,10 +646,20 @@ B) I、III &amp; D) III、V &amp; F) ABCDE 均不正确</p>
 <p>WRAP4 类型的突发传输支持的传输数据块长度必须是 4 个字</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) III、IV &amp; E) III、VI<br />
-B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) III、IV</td>
+<td style="text-align: left;">E) III、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III</td>
+<td style="text-align: left;">D) IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>21.</span></dt>
 <dd>
@@ -560,10 +690,20 @@ B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
 <p>中断向量表中每个表项占用 4B</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、IV、V &amp; E) III、V、VI<br />
-B) II、III、IV &amp; D) III、IV、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、IV、V</td>
+<td style="text-align: left;">E) III、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III、IV</td>
+<td style="text-align: left;">D) III、IV、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>22.</span></dt>
 <dd>
@@ -588,10 +728,20 @@ B) II、III、IV &amp; D) III、IV、VI &amp; F) ABCDE 均不正确</p>
 </tr>
 </tbody>
 </table>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) III、IV、V &amp; E) IV、V、VI<br />
-B) II、IV、VI &amp; D) III、V、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) III、IV、V</td>
+<td style="text-align: left;">E) IV、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、IV、VI</td>
+<td style="text-align: left;">D) III、V、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>23.</span></dt>
 <dd>
@@ -622,10 +772,20 @@ B) II、IV、VI &amp; D) III、V、VI &amp; F) ABCDE 均不正确</p>
 <p>非特权访问等级可以访问所有的寄存器</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、III、IV &amp; E) II、IV、VI<br />
-B) I、II、IV &amp; D) II、IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、III、IV</td>
+<td style="text-align: left;">E) II、IV、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、II、IV</td>
+<td style="text-align: left;">D) II、IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>24.</span></dt>
 <dd>
@@ -656,10 +816,20 @@ B) I、II、IV &amp; D) II、IV、V &amp; F) ABCDE 均不正确</p>
 <p>处理器读存储器时，存储器系统会检查所访问区域的存储器访问属性</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、III、IV &amp; E) III、V、VI<br />
-B) I、II、IV &amp; D) II、IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、III、IV</td>
+<td style="text-align: left;">E) III、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) I、II、IV</td>
+<td style="text-align: left;">D) II、IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>25.</span></dt>
 <dd>
@@ -690,10 +860,20 @@ B) I、II、IV &amp; D) II、IV、V &amp; F) ABCDE 均不正确</p>
 <p>位带操作可以避免“读→修改→写”问题</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) III、IV &amp; E) V、VI<br />
-B) II、III &amp; D) IV、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) III、IV</td>
+<td style="text-align: left;">E) V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III</td>
+<td style="text-align: left;">D) IV、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>26.</span></dt>
 <dd>
@@ -724,10 +904,20 @@ B) II、III &amp; D) IV、VI &amp; F) ABCDE 均不正确</p>
 <p>栈空间可以放置在 4GB 空间的任何一个区</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) III、IV、V &amp; E) I、V、VI<br />
-B) II、III、IV &amp; D) IV、V、VI &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) III、IV、V</td>
+<td style="text-align: left;">E) I、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III、IV</td>
+<td style="text-align: left;">D) IV、V、VI</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>27.</span></dt>
 <dd>
@@ -758,10 +948,20 @@ B) II、III、IV &amp; D) IV、V、VI &amp; F) ABCDE 均不正确</p>
 <p>各个 GPIO 端口的时钟可由系统时钟 SYSCLK 分频得到</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) II、V &amp; E) V、VI<br />
-B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) II、V</td>
+<td style="text-align: left;">E) V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III</td>
+<td style="text-align: left;">D) IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>28.</span></dt>
 <dd>
@@ -792,10 +992,20 @@ B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
 <p>“I<span class="tex-math">^2</span>C 总线规范中定义的地址”是 I<span class="tex-math">^2</span>C 器件中 I/O 端口的地址</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II、III &amp; C) II、IV、VI &amp; E) IV、V、VI<br />
-B) II、III、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II、III</td>
+<td style="text-align: left;">C) II、IV、VI</td>
+<td style="text-align: left;">E) IV、V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III、IV</td>
+<td style="text-align: left;">D) III、IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>29.</span></dt>
 <dd>
@@ -826,10 +1036,20 @@ B) II、III、IV &amp; D) III、IV、V &amp; F) ABCDE 均不正确</p>
 <p>所有 USART 模块均挂接在 APB1 总线上</p>
 </dd>
 </dl>
-<div class="tabular">
-<p><span>@p<span>0.3</span>p<span>0.3</span>p<span>0.3</span>@</span> A) I、II &amp; C) III、IV &amp; E) V、VI<br />
-B) II、III &amp; D) IV、V &amp; F) ABCDE 均不正确</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A) I、II</td>
+<td style="text-align: left;">C) III、IV</td>
+<td style="text-align: left;">E) V、VI</td>
+</tr>
+<tr>
+<td style="text-align: left;">B) II、III</td>
+<td style="text-align: left;">D) IV、V</td>
+<td style="text-align: left;">F) ABCDE 均不正确</td>
+</tr>
+</tbody>
+</table>
 </dd>
 </dl>
 <h2 class="unnumbered" id="三判断题14-分打-checkmark-或-times请试卷首页答题卡上答题">三、判断题（14 分，打 <span class="tex-math">\checkmark</span> 或 <span class="tex-math">\times</span>，请试卷首页答题卡上答题）</h2>

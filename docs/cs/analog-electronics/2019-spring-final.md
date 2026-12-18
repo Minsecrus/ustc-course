@@ -18,12 +18,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>自然界的信号如温度，湿度等都是：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 模拟信号</td>
@@ -38,12 +32,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>有源线性单口网络对外做功能力取决于：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 开路电压</td>
@@ -58,12 +46,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>二极管发生齐纳击穿时，PN 结中的大量载流子来自于：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 杂质元素离子</td>
@@ -78,12 +60,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>线性放大的晶体管，调高电源电压，此时输出信号随输入信号增加将率先：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 饱和失真</td>
@@ -98,12 +74,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>晶体管放大电路中，基极和发射极上的电压信号：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 近似相等</td>
@@ -118,12 +88,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>要对输入信号同相放大，应采用何种组态场效应管放大电路：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 共栅极</td>
@@ -138,12 +102,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>放大电路级联后，其带宽将：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 变小</td>
@@ -158,12 +116,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>负反馈放大电路中，输入端想要从信号源获得更多的电流，应接入何种负反馈：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 电流</td>
@@ -178,12 +130,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>单端输出的差动放大电路的共模抑制比取决于哪一参数：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. <span class="tex-math">R_C</span></td>
@@ -198,12 +144,6 @@ title: "2019 年春季学期电子电路期末试卷"
 <dd>
 <p>非线性工作的理想运放，其输出阻抗为：<span class="blank"></span></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 0</td>

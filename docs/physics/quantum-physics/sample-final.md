@@ -17,13 +17,7 @@ title: "量子物理期末试卷（样卷）"
 <dt><span>1.</span></dt>
 <dd>
 <p>下列哪条<u>不属于</u>量子力学的公理假设？（）</p>
-<table style="width:92%;">
-<colgroup>
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-</colgroup>
+<table>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 薛定谔方程</td>
@@ -37,10 +31,18 @@ title: "量子物理期末试卷（样卷）"
 <dt><span>2.</span></dt>
 <dd>
 <p>下列哪个复合粒子是费米子？（）</p>
-<div class="tabular">
-<p><span>@p<span>0.48</span>p<span>0.48</span>@</span>A. 由三个夸克（夸克是费米子）组成的质子 &amp; B. 正负电子构成的电子偶素<br />
-C. 电子+质子构成的氢原子 &amp; D. 由两个夸克组成的 <span class="tex-math">\pi</span> 介子</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 由三个夸克（夸克是费米子）组成的质子</td>
+<td style="text-align: left;">B. 正负电子构成的电子偶素</td>
+</tr>
+<tr>
+<td style="text-align: left;">C. 电子+质子构成的氢原子</td>
+<td style="text-align: left;">D. 由两个夸克组成的 <span class="tex-math">\pi</span> 介子</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
@@ -48,10 +50,18 @@ C. 电子+质子构成的氢原子 &amp; D. 由两个夸克组成的 <span cla
 |a\rangle=2|00\rangle+6|01\rangle+4|02\rangle+|10\rangle+3|11\rangle+2|12\rangle+|20\rangle+3|21\rangle+2|22\rangle\\
 |b\rangle=|00\rangle-|01\rangle+|02\rangle+2|10\rangle-2|11\rangle+2|12\rangle
 \end{gathered}</span> 则可以断定，（）</p>
-<div class="tabular">
-<p><span>@p<span>0.48</span>p<span>0.48</span>@</span>A. <span class="tex-math">|a\rangle</span>、<span class="tex-math">|b\rangle</span> 两个态都是纠缠态 &amp; B. <span class="tex-math">|a\rangle</span> 是纠缠态，<span class="tex-math">|b\rangle</span> 不是纠缠态<br />
-C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-math">|b\rangle</span> 是纠缠态 &amp; D. <span class="tex-math">|a\rangle</span>、<span class="tex-math">|b\rangle</span> 两个态都不是纠缠态</p>
-</div>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">A. <span class="tex-math">|a\rangle</span>、<span class="tex-math">|b\rangle</span> 两个态都是纠缠态</td>
+<td style="text-align: left;">B. <span class="tex-math">|a\rangle</span> 是纠缠态，<span class="tex-math">|b\rangle</span> 不是纠缠态</td>
+</tr>
+<tr>
+<td style="text-align: left;">C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-math">|b\rangle</span> 是纠缠态</td>
+<td style="text-align: left;">D. <span class="tex-math">|a\rangle</span>、<span class="tex-math">|b\rangle</span> 两个态都不是纠缠态</td>
+</tr>
+</tbody>
+</table>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -78,13 +88,7 @@ C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-m
 <dt><span>5.</span></dt>
 <dd>
 <p>已知氢原子电子的波函数是 <span class="tex-math tex-display">\psi(r,\theta,\varphi)=\frac{1}{54\sqrt{\pi}}\left(\frac{1}{a_1}\right)^{\frac{3}{2}}\left(\frac{r}{a_1}\right)^2 e^{-\frac{r}{3a_1}}\sin^2\theta\, e^{i2\varphi}</span> 式中 <span class="tex-math">a_1</span> 为第一玻尔半径。则该电子的轨道角动量在 <span class="tex-math">z</span> 方向的分量为（）</p>
-<table style="width:92%;">
-<colgroup>
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-</colgroup>
+<table>
 <tbody>
 <tr>
 <td style="text-align: left;">A. <span class="tex-math">2\hbar</span></td>
@@ -142,13 +146,7 @@ C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-m
 <dt><span>8.</span></dt>
 <dd>
 <p>下列哪组物理量不能够同时具有确定的测量值？（）</p>
-<table style="width:92%;">
-<colgroup>
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-</colgroup>
+<table>
 <tbody>
 <tr>
 <td style="text-align: left;">A. <span class="tex-math">x,p_y</span></td>
@@ -184,13 +182,7 @@ C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-m
 <dt><span>10.</span></dt>
 <dd>
 <p>氢原子中处于 <span class="tex-math">n=2</span> 的能级，则 <span class="tex-math">\vec{l}\cdot\vec{s}</span> <u>不可能</u>的取值为（）</p>
-<table style="width:92%;">
-<colgroup>
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-</colgroup>
+<table>
 <tbody>
 <tr>
 <td style="text-align: left;">A. <span class="tex-math">0</span></td>
@@ -204,13 +196,7 @@ C. <span class="tex-math">|a\rangle</span> 不是纠缠态，<span class="tex-m
 <dt><span>11.</span></dt>
 <dd>
 <p>北京正负电子对撞机储存环中的电子动能为 1 GeV，则其 de Broglie 波波长大约为（）</p>
-<table style="width:92%;">
-<colgroup>
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-<col style="width: 23%" />
-</colgroup>
+<table>
 <tbody>
 <tr>
 <td style="text-align: left;">A. 40 fm</td>

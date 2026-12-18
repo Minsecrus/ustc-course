@@ -347,6 +347,8 @@ def simplify_tables(t: str) -> str:
 
 def text_rewrites(t: str) -> str:
     t = re.sub(r'^\s*\\ExamHasAnswerstrue\s*$', '', t, flags=re.M)
+    # \shortstack{a\\b} inside a table cell: pandoc's row splitter breaks on the inner \\ -> keep both lines in one cell
+    t = _brace_cmd(t, r'shortstack(?:\[[^\]]*\])?', lambda x: re.sub(r'\\\\(?:\[[^\]]*\])?', ' / ', x))
     t = simplify_tables(t)
     t = re.sub(r'\\fontsize\{[^{}]*\}\{[^{}]*\}\s*\\selectfont', '', t)
     t = re.sub(r'\\selectfont\b', '', t)
@@ -706,6 +708,11 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
         return fst.put(f'<span class="tikz-missing">［插图 {fig_idx}：见 PDF］</span>')
 
     body = re.sub(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', handle_inc, body)
+
+    # unit macros that wrap a tabular (option grids like \opts{..}{..}): expand so simplify_tables sees them
+    tabm = {k: v for k, v in unit_macros.items() if '\\begin{tabular' in v[2] and not _DRAWING.search(v[2])}
+    if tabm:
+        body = expand_unit_macros(body, tabm)
 
     # math out of the way, then text rewrites + list labels
     mst = Stash('MATHPH')

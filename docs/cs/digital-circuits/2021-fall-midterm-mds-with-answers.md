@@ -86,16 +86,85 @@ Y&amp;=XQ_1^nQ_0^n.
 </div>
 <p><strong>【解答】</strong> </p>
 <div class="center">
-<div class="tabular">
-<p><span>|c|c|c|c|c|c|c|c|c|c|c|</span> <span class="tex-math">a_3</span> &amp; <span class="tex-math">b_3</span> &amp; <span class="tex-math">e</span> &amp; <span class="tex-math">e_3</span> &amp; <span class="tex-math">f</span> &amp; <span class="tex-math">y_3</span> &amp; <span class="tex-math">y_2\sim y_0</span> &amp; <span class="tex-math">s</span> &amp; <span class="tex-math">m_3</span> &amp; <span class="tex-math">n_3</span> &amp; <span class="tex-math">v</span><br />
-&amp; 0 &amp; &amp; &amp; &amp; 0 &amp; <span class="tex-math">e_2\sim e_0</span> &amp; 0 &amp; 0 &amp; x &amp;<br />
-1 &amp; 1 &amp; &amp; &amp; &amp; 1 &amp; <span class="tex-math">e_2\sim e_0</span> &amp; 0 &amp; 1 &amp; x &amp;<br />
-&amp; &amp; &amp; 0 &amp; &amp; 0 &amp; <span class="tex-math">e_2\sim e_0</span> &amp; 0 &amp; 0 &amp; x &amp;<br />
-&amp; &amp; &amp; 1 &amp; &amp; 1 &amp; <span class="tex-math">f_2\sim f_0</span> &amp; 1 &amp; x &amp; 1 &amp;<br />
-&amp; &amp; &amp; 0 &amp; &amp; 1 &amp; <span class="tex-math">e_2\sim e_0</span> &amp; 0 &amp; 1 &amp; x &amp;<br />
-&amp; &amp; &amp; 1 &amp; &amp; 0 &amp; <span class="tex-math">f_2\sim f_0</span> &amp; 1 &amp; x &amp; 0 &amp;<br />
-</p>
-</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="tex-math">a_3</span></th>
+<th style="text-align: center;"><span class="tex-math">b_3</span></th>
+<th style="text-align: center;"><span class="tex-math">e</span></th>
+<th style="text-align: center;"><span class="tex-math">e_3</span></th>
+<th style="text-align: center;"><span class="tex-math">f</span></th>
+<th style="text-align: center;"><span class="tex-math">y_3</span></th>
+<th style="text-align: center;"><span class="tex-math">y_2\sim y_0</span></th>
+<th style="text-align: center;"><span class="tex-math">s</span></th>
+<th style="text-align: center;"><span class="tex-math">m_3</span></th>
+<th style="text-align: center;"><span class="tex-math">n_3</span></th>
+<th style="text-align: center;"><span class="tex-math">v</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td rowspan="2" style="text-align: center;"><span class="tex-math">|a|+|b|</span></td>
+<td rowspan="2" style="text-align: center;">x</td>
+<td rowspan="6" style="text-align: center;"><span class="tex-math">+1</span> / <span class="tex-math">|c|</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="tex-math">e_2\sim e_0</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">x</td>
+<td rowspan="2" style="text-align: center;"><span class="tex-math">e_3</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="tex-math">e_2\sim e_0</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">x</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;">0</td>
+<td rowspan="2" style="text-align: center;">1</td>
+<td rowspan="4" style="text-align: center;"><span class="tex-math">+2</span> / <span class="tex-math">|a|-|b|</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="tex-math">e_2\sim e_0</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">x</td>
+<td rowspan="4" style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="tex-math">f_2\sim f_0</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;">1</td>
+<td rowspan="2" style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="tex-math">e_2\sim e_0</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">x</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="tex-math">f_2\sim f_0</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
 </div>
 <p>卡诺图化简略，<span class="tex-math">s</span>、<span class="tex-math">m_3</span>、<span class="tex-math">n_3</span>、<span class="tex-math">v</span> 各 1 分。参考电路如下：</p>
 <div class="center">
