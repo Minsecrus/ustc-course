@@ -49,15 +49,6 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: 'USTC 历年试卷库',
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '数学类', link: '/math/' },
-      { text: '物理类', link: '/physics/' },
-      { text: '计算机与电子', link: '/cs/' },
-      { text: '入学与资格考试', link: '/entrance/' },
-      { text: '政治类', link: '/politics/' },
-      { text: '其他课程', link: '/other/' },
-    ],
     sidebar,
     search: {
       provider: 'local',
