@@ -1,0 +1,602 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2024 年春季学期数理统计期中试卷}
+
+\begin{enumerate}[leftmargin=2.4em,itemsep=1.0em,topsep=0.4em]
+
+\item[\textbf{一、}]
+\begin{examq}
+\textbf{（20分）} 设从总体
+\[
+  \renewcommand{\arraystretch}{1.25}
+  \begin{array}{c|ccc}
+    \mathrm{X} & 0 & 1 & 2 \\ \hline
+    P & (1 - \theta)/3 & 1/3 & (1 + \theta)/3
+  \end{array}
+\]
+（其中 $-1 < \theta < 1$ 为未知参数）中抽取的一个简单样本 $X_1, \dots, X_n$，试
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+  \item 求 $\theta$ 的充分统计量，其是否为完全统计量？
+  \item 求 $\theta$ 的矩估计 $\tilde{\theta}$ 和最大似然估计 $\hat{\theta}$，是否为无偏估计？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.2em]
+  \item 设 $n_0, n_1, n_2$ 分别为 $\{x_n\}$ 中为取值为 $1, 2, 3$ 的个数（原文如此），则
+  \[
+    n = n_0 + n_1 + n_2
+  \]
+  样本联合密度为
+  \[
+    f(x_1, \cdots, x_n; \theta) = \left(\frac{1-\theta}{3}\right)^{n_0} \left(\frac{1}{3}\right)^{n_1} \left(\frac{1+\theta}{3}\right)^{n_2}
+  \]
+  注意这是指数族，改写为
+  \[
+    f(x_1, \cdots, x_n; \theta) = \left(\frac{1}{3}\right)^{n_1} e^{n_0 \ln\frac{1-\theta}{3} + n_2 \ln\frac{1+\theta}{3}}
+  \]
+  即 $\bigl(\ln\frac{1-\theta}{3},\, \ln\frac{1+\theta}{3}\bigr)$ 作为自然参数，显然其在 $\mathbb{R}^2$ 中有内点，则 $T(\bm{X}) = (n_0, n_2)$ 是充分完全统计量（原文如此）.
+
+  \item 矩估计：
+  \[
+    \mathbb{E}[X] = 1 + \frac{2\theta}{3}
+  \]
+  令
+  \[
+    \hat{\theta}_M = \frac{3}{2}(\bar{X} - 1)
+  \]
+  即可，显然无偏.
+
+  $\mathrm{MLE}$：
+  \begin{align*}
+    \ln f(x_1, \cdots, x_n; \theta) &= n_1 \ln\frac{1}{3} + n_0 \ln\frac{1-\theta}{3} + n_2 \ln\frac{1+\theta}{3} \\
+    \frac{\partial \ln f}{\partial \theta} &= \frac{-n_0}{1-\theta} + \frac{n_2}{1+\theta} = 0 \\
+    \hat{\theta}_{MLE} &= \frac{n_2 - n_0}{n_2 + n_0}
+  \end{align*}
+  用 $n = 1,\, \theta = 0.5$ 验证知非无偏（原文如此）.
+\end{enumerate}
+\end{examans}
+
+\item[\textbf{二、}]
+\begin{examq}
+\textbf{（20分）} 一个移动通讯公司随机抽取了其 $900$ 个包月客户，计算得知他们一个月平均使用时间是 $220$ 分钟，样本标准差是 $90$ 分钟。假设使用时间服从正态分布。
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+  \item 求包月客户平均使用时间和标准差的 $95\%$ 置信区间，并解释所得区间的含义。
+  \item 如果要求客户平均使用时间的 $95\%$ 置信区间的长度不超过 $5$ 分钟，应至少抽取多少个客户？该公司的抽样规模是否满足要求？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.2em]
+  \item $\mu, \sigma^2$ 均未知.
+
+  利用
+  \[
+    \frac{\sqrt{n}(\bar{X} - \mu)}{S} \to t_{n-1}
+  \]
+  估计 $\mu$，进而有置信区间
+  \[
+    \left[\bar{X} - t_{n-1}\!\left(\frac{\alpha}{2}\right)\frac{S}{\sqrt{n}},\, \bar{X} + t_{n-1}\!\left(\frac{\alpha}{2}\right)\frac{S}{\sqrt{n}}\right]
+  \]
+  代值有（原文如此）
+  \[
+    [214.12,\, 225.885]
+  \]
+  这里因为 $t_n \to N(0, 1)$，用 $u_{\frac{\alpha}{2}}$ 代替 $t_{n-1}\!\left(\frac{\alpha}{2}\right)$.
+
+  再利用
+  \[
+    \frac{(n-1)S^2}{\sigma^2} \to \chi_{(n-1)}^2
+  \]
+  $\sigma^2$ 有置信区间
+  \[
+    \left[\frac{(n-1)S^2}{\chi_{(n-1)}^2\!\left(\frac{\alpha}{2}\right)},\, \frac{(n-1)S^2}{\chi_{(n-1)}^2\!\left(1 - \frac{\alpha}{2}\right)}\right]
+  \]
+  开方有 $\sigma$ 的置信区间
+  \[
+    \left[\sqrt{\frac{(n-1)S^2}{\chi_{(n-1)}^2\!\left(\frac{\alpha}{2}\right)}},\, \sqrt{\frac{(n-1)S^2}{\chi_{(n-1)}^2\!\left(1 - \frac{\alpha}{2}\right)}}\right]
+  \]
+  代值为（原文如此）
+  \[
+    [88.15,\, 92.02]
+  \]
+  区间的含义：使用这个区间充分大次数后，落在置信区间的频率接近于置信系数.
+
+  \item 即需要
+  \[
+    2 \times u_{\frac{\alpha}{2}} \frac{S}{\sqrt{n}} \le 5
+  \]
+  这里同样因为 $t_n \to N(0, 1)$，用 $u_{\frac{\alpha}{2}}$ 代替 $t_{n-1}\!\left(\frac{\alpha}{2}\right)$ 解得
+  \[
+    n \ge 4979
+  \]
+  不满足要求.
+\end{enumerate}
+\end{examans}
+
+\item[\textbf{三、}]
+\begin{examq}
+\textbf{（20分）} 下表统计了某铁路局 $122$ 个扳道员五年内由于操作失误引起的严重事故情况，其中 $r$ 表示一扳道员某五年内引起严重事故的次数，$s$ 表示扳道员人数。假设扳道员由于操作失误在五年内所引起的严重事故的次数服从 Poisson 分布。求
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $r$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\ge 6$ \\
+    \hline
+    $s$ & $44$ & $42$ & $21$ & $9$ & $4$ & $2$ & $0$ \\
+    \hline
+  \end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+  \item 一个扳道员在五年内未引起严重事故的概率 $p$ 的最小方差无偏估计 $\hat{p}_1$ 和最大似然估计 $\hat{p}_2$。
+  \item $p$ 的一个（渐近）$95\%$ 水平的置信上界。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.2em]
+  \item 下面记 Poisson 分布的参数为 $\lambda$.
+
+  $\mathrm{MLE}$：样本联合密度为
+  \[
+    f(x_1, \cdots, x_n; \lambda) = \frac{e^{-n\lambda} \lambda^{x_1 + \cdots + x_n}}{x_1! \cdots x_n!}
+  \]
+  进而
+  \[
+    \ln f(x_1, \cdots, x_n; \lambda) \propto \left(\sum_{i=1}^n x_i\right)\ln\lambda - n\lambda
+  \]
+  则令
+  \[
+    \frac{\partial \ln f}{\partial \lambda} = \frac{\sum_{i=1}^n x_i}{\lambda} - n = 0
+  \]
+  解得
+  \[
+    \hat{\lambda}_{MLE} = \frac{\sum_{i=1}^n x_i}{n}
+  \]
+  由于 $\mathrm{MLE}$ 的不变性有
+  \[
+    \hat{p}_2 = e^{\hat{-\lambda}_{MLE}} = e^{-\frac{\sum_{i=1}^n x_i}{n}} = 0.325
+  \]
+
+  $\mathrm{UMVUE}$：先找一个无偏估计，又由于 Poisson 分布是指数族，充分完全统计量是明显的，即 $T(\bm{X}) = \sum_{i=1}^n X_i$，对无偏估计取充分完全统计量的条件期望即得 $\mathrm{UMVUE}$.
+
+  选取
+  \[
+    \mathbb{I}_{\{X_1 = 0\}}
+  \]
+  作为无偏估计，因为 $\mathbb{E}\big[\mathbb{I}_{\{X_1 = 0\}}\big] = P(X_1 = 0)$.
+
+  下一步取条件期望
+  \begin{align*}
+    \mathbb{E}\big[\mathbb{I}_{\{X_1 = 0\}} \mid T(\bm{X}) = t\big]
+    &= P(X_1 = 0 \mid T(\bm{X}) = t) \\
+    &= \frac{P\!\left(X_1 = 0,\, \sum_{i=2}^n X_i = t\right)}{P(T(\bm{X}) = t)}
+  \end{align*}
+  利用 Poisson 分布的可加性，有
+  \[
+    \sum_{i=2}^n X_i \sim \mathrm{P}((n-1)\lambda) \qquad \sum_{i=1}^n X_i \sim \mathrm{P}(n\lambda)
+  \]
+  则
+  \[
+    \mathbb{E}\big[\mathbb{I}_{\{X_1 = 0\}} \mid T(\bm{X}) = t\big] = \left(\frac{n-1}{n}\right)^t
+  \]
+  即 $\mathrm{UMVUE}$ 为
+  \[
+    \hat{p}_1 = \left(\frac{n-1}{n}\right)^{\sum_{i=1}^n X_i}
+  \]
+  代值为（原文如此）
+  \[
+    \hat{p}_1 = 0.325
+  \]
+
+  \item \textbf{解一}：利用 $\mathrm{MLE}$ 的渐近正态性
+  \[
+    \sqrt{n}(\hat{\lambda}_{MLE} - \lambda) \to N\left(0, \frac{1}{I(\lambda)}\right)
+  \]
+  其中 $I(\lambda)$ 为总体（单个样本）的 Fisher 信息量，为
+  \[
+    I(\lambda) = -\mathbb{E}\left[\frac{\partial^2 \ln f(x, \lambda)}{\partial \lambda^2}\right] = \frac{1}{\lambda}
+  \]
+  这里
+  \[
+    f(x, \lambda) = P(X = x, \lambda) = \frac{\lambda^x}{x!} e^{-\lambda}
+  \]
+  得到
+  \[
+    \sqrt{n}(\hat{\lambda}_{MLE} - \lambda) \to N(0, \lambda)
+  \]
+  \textbf{法一}：因为 $e^{-\lambda}$ 单调递减，因此只需要求出 $\lambda$ 的置信下界即可
+  \[
+    \frac{\sqrt{n}(\hat{\lambda}_{MLE} - \lambda)}{\sqrt{\lambda}} \le u_\alpha
+  \]
+  处理一：直接解一元二次方程，较复杂.
+
+  处理二：利用 $\mathrm{MLE}$ 做二次近似.
+
+  用 $\sqrt{\bar{X}}$ 代替 $\sqrt{\lambda}$
+  \[
+    \frac{\sqrt{n}(\hat{\lambda}_{MLE} - \lambda)}{\sqrt{\bar{X}}} \le u_\alpha
+  \]
+  得到
+  \[
+    \lambda \ge \bar{X} - \frac{\sqrt{\bar{X}} u_\alpha}{\sqrt{n}}
+  \]
+  则 $e^\lambda$（原文如此）的置信上界为
+  \[
+    e^{-\bar{X} + \frac{\sqrt{\bar{X}} u_\alpha}{\sqrt{n}}}
+  \]
+  \textbf{法二}：使用 $\Delta$ 方法，取 $g(x) = e^{-x}$，则
+  \[
+    \sqrt{n}\bigl(e^{\hat{-\lambda}_{MLE}} - e^{-\lambda}\bigr) \to N(0, e^{-2\lambda}\lambda)
+  \]
+  即
+  \[
+    \frac{\sqrt{n}\bigl(e^{\hat{-\lambda}_{MLE}} - e^{-\lambda}\bigr)}{\sqrt{\lambda e^{-2\lambda}}} \to N(0, 1)
+  \]
+  仍类似处理二，利用 $\mathrm{MLE}$ 做二次近似（原文如此）
+  \[
+    \frac{\sqrt{n}\bigl(e^{\hat{-\lambda}_{MLE}} - e^{-\lambda}\bigr)}{\sqrt{\bar{X} e^{-2\bar{X}}}} \ge u_\alpha
+  \]
+  解得置信上界为（原文如此）
+  \[
+    e^{-\bar{X}} - \frac{\sqrt{\bar{X} e^{-2\bar{X}}}\, u_\alpha}{\sqrt{n}}
+  \]
+
+  \textbf{解二}：利用 CLT
+  \[
+    \sqrt{n}(\bar{X} - \lambda) \to N(0, \lambda)
+  \]
+  余下解法同解一.
+
+  \textbf{解三}：把 $p$ 看作成功概率，则问题变为求两点分布的参数 $p$ 的置信上界
+  \[
+    Y_i = \mathbb{I}_{\{X_1 = 0\}} \sim \mathrm{B}(1, p) \quad\text{（原文如此）}
+  \]
+  则有
+  \[
+    \frac{\sqrt{n}(\bar{Y} - p)}{\sqrt{\bar{Y}(1 - \bar{Y})}} \xrightarrow{D} N(0, 1)
+  \]
+  直接可以得到 $p$ 的置信上界.
+\end{enumerate}
+\end{examans}
+
+\item[\textbf{四、}]
+\begin{examq}
+\textbf{（15分）} 设 $X_1, \dots, X_n$ 为来自正态总体 $N(1, \sigma^2)$ 一组简单样本，$\sigma^2 > 0$ 为参数。试
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+  \item 求 $\sigma^2$ 的最小方差无偏估计 $\hat{\sigma}^2$，其是否达到 Cramer-Rao 下界？
+  \item 给出一个比最小方差无偏估计 $\hat{\sigma}^2$ 在均方误差准则下更优的估计。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.2em]
+  \item $N(1, \sigma^2)$ 是指数族，样本联合密度为
+  \[
+    f(x_1, \cdots, x_n; \sigma^2) = \left(\frac{1}{\sqrt{2\pi\sigma^2}}\right)^n \cdot e^{-\frac{\sum_{i=1}^n (x_i - 1)^2}{2\sigma^2}}
+  \]
+  显然自然参数空间有内点，进而
+  \[
+    T(\bm{X}) = \sum_{i=1}^n (X_i - 1)^2
+  \]
+  为 $\sigma^2$ 的充分完全统计量.
+
+  注意当 $\mu = 1$ 已知的时候，$\sigma^2$ 有无偏估计
+  \[
+    \frac{\sum_{i=1}^n (X_i - \mu)^2}{n} = \frac{\sum_{i=1}^n (X_i - 1)^2}{n}
+  \]
+  它正是充分完全统计量的函数，因此 $\mathrm{UMVUE}$ 就是
+  \[
+    \hat{\sigma}^2 = \frac{\sum_{i=1}^n (X_i - 1)^2}{n}
+  \]
+  对 $\mathrm{C\text{-}R}$ 下界，注意 $N(1, \sigma^2)$ 是单参数指数族，且 $\mathrm{UMVUE}$ 为充分完全统计量的线性函数，那么 $\mathrm{UMVUE}$ 可以达到 $\mathrm{C\text{-}R}$ 下界.
+
+  下面进行数值验证：$n$ 个样本的 Fisher 信息量为
+  \begin{align*}
+    I(\sigma^2) &= -\mathbb{E}\left[\frac{\partial^2}{\partial (\sigma^2)^2} \ln f(x_1, \cdots, x_n; \sigma^2)\right] \\
+                &= \frac{n}{2\sigma^4}
+  \end{align*}
+  因此 $\mathrm{C\text{-}R}$ 下界为
+  \[
+    \frac{1}{I(\sigma^2)} = \frac{2\sigma^4}{n}
+  \]
+  另外一方面
+  \[
+    \operatorname{Var}(\hat{\sigma}^2) = \operatorname{Var}\!\left(\frac{T(\bm{X})}{n}\right) = \frac{1}{n^2}\operatorname{Var}(T(\bm{X}))
+  \]
+  注意
+  \[
+    \frac{\sum_{i=1}^n (X_i - \mu)^2}{\sigma^2} \sim \chi^2(n)
+  \]
+  即
+  \[
+    \operatorname{Var}\!\left(\frac{T(\bm{X})}{\sigma^2}\right) = 2n
+  \]
+  也就是
+  \[
+    \operatorname{Var}(\hat{\sigma}^2) = \frac{2\sigma^4}{n}
+  \]
+  达到 $\mathrm{C\text{-}R}$ 下界.
+
+  \item 这时我们不要求无偏性.
+
+  对估计 $\hat{\theta}$，均方误差
+  \begin{align*}
+    \operatorname{MSE}(\hat{\theta})
+    &= \mathbb{E}\big[(\hat{\theta} - \mathbb{E}[\hat{\theta}])^2\big] + (\mathbb{E}[\hat{\theta}] - \theta)^2 \\
+    &= \operatorname{Var}(\hat{\theta}) + (\mathbb{E}[\hat{\theta}] - \theta)^2
+  \end{align*}
+  考虑
+  \[
+    \tilde{\sigma}^2 = c\hat{\sigma}^2
+  \]
+  则（原文如此）
+  \begin{align*}
+    \operatorname{MSE}(\widetilde{\sigma^2})
+    &= \operatorname{Var}(c\hat{\sigma}^2) + (c\sigma^2 - \sigma^2)^2 \\
+    &= c^2 \cdot \frac{2\sigma^2}{4} + (c\sigma^2 - \sigma^2)^2
+  \end{align*}
+  对 $c$ 求导数并令其为 $0$
+  \[
+    \frac{4c\sigma^4}{n} + 2(c - 1)\sigma^4 = 0
+  \]
+  得到
+  \[
+    c = \frac{n}{n + 2}
+  \]
+  即
+  \[
+    \tilde{\sigma}^2 = \frac{1}{n + 2}\sum_{i=1}^n (X_i - 1)^2
+  \]
+  且满足 $\operatorname{MSE}(\tilde{\sigma}^2) < \operatorname{MSE}(\hat{\sigma}^2)$.
+\end{enumerate}
+\end{examans}
+
+\item[\textbf{五、}]
+\begin{examq}
+\textbf{（25分）} 设 $X_1, \dots, X_n$ 为来自如下指数总体的简单样本，总体密度函数为
+\[
+  f(x \mid a) = e^{-(x - a)} I(x \ge a), \quad -\infty < a < 1
+\]
+其中 $a$ 为未知参数。试
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.35em]
+  \item 求 $a$ 的最大似然估计，并讨论其相合性和极限分布。
+  \item 证明 $T = X_{(1)}$ 为 $a$ 的充分统计量但不是完全统计量。
+  \item 求 $a$ 的最小方差无偏估计。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=0.35em, topsep=0.2em]
+  \item 样本联合密度为
+  \[
+    f(x_1, \cdots, x_n; a) = e^{-\sum_{i=1}^n x_i} \cdot e^{na} \cdot \mathbb{I}_{\{x_{(1)} \ge a\}}
+  \]
+  由单调性
+  \[
+    \hat{a}_{MLE} = X_{(1)}
+  \]
+  $X_{(1)}$ 有密度
+  \[
+    f(x) = n e^{-n(x - a)}, \quad x \ge a
+  \]
+  有分布函数
+  \[
+    F(x) = 1 - e^{-n(x - a)}
+  \]
+  进一步
+  \[
+    P(|\hat{a}_{MLE} - a| \geqslant \varepsilon) = P(X_{(1)} \geqslant a + \varepsilon) = e^{-n\varepsilon} \to 0
+  \]
+  这就说明了弱收敛.
+
+  \textbf{RK}：进一步的
+  \[
+    \sum_{i=1}^{\infty} P(|\hat{a}_{MLE} - a| \geqslant \varepsilon) < \infty
+  \]
+  由 B-C 引理可知强收敛.
+
+  极限分布：
+  \[
+    X_i - a \sim \operatorname{Exp}(1) \triangleq Y_i
+  \]
+  而
+  \[
+    Y_{(1)} \sim \operatorname{Exp}(n)
+  \]
+  则
+  \[
+    n(X_{(1)} - a) \sim \operatorname{Exp}(1)
+  \]
+
+  \item 由因子分解定理知 $T(\bm{X}) = X_{(1)}$ 充分.
+
+  下面证明它不是完全的，即存在 $\phi(T)$ 使得 $\mathbb{E}[\phi(T)] = 0$ 但是 $\phi(T)$ 不恒为 $0$.
+
+  条件
+  \begin{align*}
+    \mathbb{E}[\phi(T)] &= \int_a^{+\infty} \phi(t) \cdot n e^{-n(t - a)}\dd t \\
+                        &= \int_a^1 \phi(t) \cdot n e^{-n(t - a)}\dd t + \int_1^{+\infty} \phi(t) \cdot n e^{-n(t - a)}\dd t \\
+                        &= 0
+  \end{align*}
+  求导有
+  \[
+    \phi(t) = 0 \qquad \forall t < 1
+  \]
+  下面构造 $t \ge 1$ 的部分，把积分分段成有限和无限的两段，这两段都不能为 $0$，且两段的积分之和为 $0$，去掉常数部分，只需要满足
+  \[
+    \int_1^c \phi(t) \cdot e^{-nt}\dd t = -\int_c^{+\infty} \phi(t) \cdot e^{-nt}\dd t
+  \]
+  不妨就设 $c = 2$ 且 $\phi(t) = 1,\, t \ge 2$，则
+  \[
+    \int_2^{+\infty} \phi(t) \cdot e^{-nt}\dd t = \frac{e^{-2n}}{n}
+  \]
+  另一方面
+  \[
+    \int_1^2 e^{-nt}\dd t = \frac{-e^{-2n} + e^{-n}}{n}
+  \]
+  那么只需要令
+  \[
+    \phi(t) = \begin{cases}
+      0, & a \le t < 1, \\[4pt]
+      1 - e^{nt} \cdot \dfrac{e^{-n}}{n}, & 1 \le t \le 2, \\[6pt]
+      1, & t > 2
+    \end{cases}
+  \]
+  就构造出了这个反例，进而说明 $T(\bm{X}) = X_{(1)}$ 为 $a$ 的充分统计量但不是完全统计量.
+
+  \textbf{RK}：构造的 $\phi(T)$ 不应该与未知参数有关.
+
+  另外地，对于包含无穷长区间的分布都可以类似地使用这个办法，将有限部分和无限部分分成两段再构造反例（这么做是为了让任何无限长的区间内 $\phi(t)$ 不为 $0$，否则 $\phi(t)$ 仍然有可能以概率 $1$ 地为 $0$，如平均地从 $\mathbb{R}$ 中取得区间 $(0, 1)$ 中的实数的概率为 $0$）.
+
+  \item 对于充分但不完全的统计量，用零无偏法，注意参数取值范围 $a < 1$.
+
+  设 $\mathbb{E}[\delta(T)] = 0$，且 $h(T)$ 为所求的 $\mathrm{UMVUE}$，则有
+  \[
+    \mathbb{E}[\delta(T)] = \int_a^{+\infty} \delta(t) \cdot n e^{-n(t - a)}\dd t = 0
+  \]
+  也就是
+  \[
+    \int_a^{+\infty} \delta(t) \cdot e^{-nt}\dd t = 0
+  \]
+  即
+  \[
+    \int_a^1 \delta(t) \cdot e^{-nt}\dd t + \int_1^{+\infty} \delta(t) \cdot e^{-nt}\dd t = 0
+  \]
+  求导有
+  \[
+    \delta(t) = 0 \qquad \forall t \le 1
+  \]
+  另一方面 $\mathbb{E}[\delta(T) h(T)] = 0$，即
+  \[
+    \int_a^1 \delta(t) h(t) f(t)\dd t + \int_1^{+\infty} \delta(t) h(t) f(t)\dd t = 0
+  \]
+  也就是
+  \[
+    \int_1^{+\infty} \delta(t) h(t) f(t)\dd t = 0
+  \]
+  为了满足这个要求，待定 $h(T) = c,\, T > 1$.
+
+  又需要无偏性，即
+  \[
+    \mathbb{E}[h(T)] = a
+  \]
+  待定
+  \[
+    h(t) = \begin{cases}
+      bt + d, & a \le t \le 1, \\
+      c, & t > 1
+    \end{cases}
+  \]
+  对积分逐项计算得到（原文如此）
+  \[
+    b = 1 \qquad d = -\frac{1}{n} \qquad c = -1
+  \]
+  最后（原文如此）
+  \[
+    h(t) = \begin{cases}
+      t - \dfrac{1}{n}, & a \le t \le 1, \\[6pt]
+      -1, & t > 1.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{examans}
+
+\end{enumerate}
+
+\vspace{1.2em}
+\noindent\textbf{附表：上分位数}
+\[
+  u_{0.025} = 1.960, \quad u_{0.05} = 1.645, \quad \chi_{899}^2(0.025) = 984, \quad \chi_{899}^2(0.975) = 817.8.
+\]
+
+\end{document}

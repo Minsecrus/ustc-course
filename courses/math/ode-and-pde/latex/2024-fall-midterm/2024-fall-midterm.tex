@@ -1,0 +1,749 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=4.5pt,width=3.5pt]}}}
+  },
+  midarrow/.default=0.55
+}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2024 年秋季学期微分方程引论期中试卷}
+
+\textbf{注意：计算题只写结果不写过程，不给分。所有题目中使用的定理或者命题需要注明。}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+（15分）求微分方程 $\dfrac{\dd y}{\dd x} = -\dfrac{y}{1+x} + y^2$ 的通解。这个方程的零解是稳定的吗？
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 这是一个 Bernoulli 方程。显然 $y \equiv 0$ 是一个特解。当 $y$ 不恒为 $0$ 时，根据该方程的计算办法，在方程两边同时除以 $y^2$（\textcolor{red}{$5'$}）并换元 $u = \dfrac{1}{y}$ 得到线性方程
+\[
+u' - \frac{u}{x+1} + 1 = 0.
+\]
+解这个线性方程并换回原来的元，得到
+\[
+y(x) = \frac{1}{(1+x)(C - \ln(1+x))}.\quad\text{\textcolor{red}{$5'$}}
+\]
+零解的稳定性，指的是初值为 $0$ 的解的稳定性，也即考虑初值不为 $0$ 的解在无穷时间内的演化情况。该方程的零解不稳定。（\textcolor{red}{$1'$}）当 $C > 0$ 时，在 $x \to (\e^C - 1)^+$（原文如此；从 $x = 0$ 出发时应为 $x \to (\e^C - 1)^-$）时爆破，（\textcolor{red}{$3'$}）而当 $C < 0$ 时解在 $\R^+$ 上趋于 $0$（\textcolor{red}{$1'$}）。从而该方程的零解不稳定。
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察 Bernoulli 方程的解法和稳定性概念。
+\begin{enumerate}[label=\arabic*.]
+\item 指出不稳定性的给 1 分。若写任意的 $C$ 都在有限时间内爆破的扣 1 分。指出 $C > 0$ 时才爆破而未指出 $C < 0$ 不爆破的也得满分。
+\item 写出解决 Bernoulli 方程的办法，即方程两边同时除以 $y^2$ 的即可得到 5 分。
+\item 稳定性指的是无穷区间上的解的行为，所以指出 $x \to -1^+$ 时爆破的不得分。稳定性与某个（系统演化的）起始点及其初值有关系，未指明初值的本次不扣分。
+\item 把 $y$ 和 $x$ 当成自治系统的变量而自行引入 $t$ 的做法不得分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）求线性方程组
+\[
+\begin{cases}
+\dfrac{\dd x}{\dd t} = y + \cos t, \\[8pt]
+\dfrac{\dd y}{\dd t} = -x + 1
+\end{cases}
+\]
+的通解。
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 这是一个非齐次的线性方程组。对应的齐次线性方程组是
+\[
+\frac{\dd}{\dd t}\begin{pmatrix} x \\ y \end{pmatrix}
+= \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.\qquad \text{\textcolor{red}{$1'$}}
+\]
+系数矩阵 $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ 的特征值为 $\ii, -\ii$，对应的特征向量分别是 $\begin{pmatrix} 1 \\ \ii \end{pmatrix}$ 和 $\begin{pmatrix} 1 \\ -\ii \end{pmatrix}$。\qquad \textcolor{red}{$2'$}
+
+从而基解矩阵为 $\begin{pmatrix} \e^{\ii x} & \e^{-\ii x} \\ \ii \e^{\ii x} & -\ii \e^{-\ii x} \end{pmatrix}$（原文如此；自变量应为 $t$）（\textcolor{red}{$1'$}），实化得 $\Phi(t) = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}$。\textcolor{red}{$3'$}
+
+根据常数变易法，该非齐次方程的解形如 $\Phi(t)c(t)$（\textcolor{red}{$1'$}）。代入方程知 $c'(t) = \Phi^{-1}(t)f(t)$（\textcolor{red}{$1'$}），即
+\[
+c(t) = \int_0^x \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix} \begin{pmatrix} \cos t \\ 1 \end{pmatrix}
+= \begin{pmatrix} \dfrac{t}{2} + \dfrac{\sin 2t}{4} + \cos t - 1 \\[6pt] \dfrac{1 - \cos 2t}{4} + \sin t \end{pmatrix}.\quad \text{\textcolor{red}{$2'$}}
+\]
+（原文如此；积分上限应为 $t$，积分变量应为 $s$。）
+
+从而该方程的特解为
+\[
+\Phi(t)\int_0^t \Phi^{-1}(s)f(s)\dd s
+= \begin{pmatrix} \dfrac{t\cos t}{2} + \dfrac{\sin t}{2} - \cos t + 1 \\[6pt] -\dfrac{t\sin t}{2} + \sin t \end{pmatrix}.\quad \text{\textcolor{red}{$2'$}}
+\]
+通解为
+\[
+\frac{\dd}{\dd t}\begin{pmatrix} x \\ y \end{pmatrix}
+= \Phi(t)\int_0^t \Phi^{-1}(s)f(s)\dd s
+= \begin{pmatrix} \dfrac{t\cos t}{2} + \dfrac{\sin t}{2} - \cos t + 1 \\[6pt] -\dfrac{t\sin t}{2} + \sin t \end{pmatrix}
++ \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}\cdot \bm{c},\quad \text{\textcolor{red}{$2'$}}
+\]
+（原文如此；左端应为 $\begin{pmatrix} x \\ y \end{pmatrix} =$。）其中 $\bm{c}$ 是任意的常数列向量。
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察线性方程组的解法和常数变易法的应用。
+\begin{enumerate}[label=\arabic*.]
+\item 未对基解矩阵实化的，扣 2 分。特解部分与本答案相差基解的某线性组合的得满分。
+\item 仅直接“注意到”一个特解而无推导过程的不给分。
+\item 有计算过程（计算齐次方程的基解矩阵，列出常数变易法或者特解的积分形式）并且计算结果正确的，即使过程不够完整也得满分。若计算结果错误的，按上面得分点判分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）求微分方程 $x^2 y'' - 2xy' + 2y = x\ln x$ 的通解。
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 令 $x = \e^t$，则方程化为
+\[
+\frac{\dd^2 y}{\dd t^2} - 3\frac{\dd y}{\dd t} + 2y = t\e^t.\qquad \text{\textcolor{red}{$3'$}}
+\]
+计算特征方程：$\lambda^2 - 3\lambda + 2 = 0 \implies \lambda_1 = 1,\ \lambda_2 = 2$。\qquad \textcolor{red}{$2'$}
+
+故它的齐次方程的通解为 $y = c_1\e^t + c_2\e^{2t}$，$c_1, c_2$ 为任意常数。\qquad \textcolor{red}{$2'$}
+
+\begin{itemize}
+\item \textbf{经验解法：}令特解为 $\phi^*(x) = t(at + b)\e^t$（原文如此；左端自变量应为 $t$），\textcolor{red}{$4'$}
+
+解得
+\[
+\begin{cases}
+a = -\dfrac{1}{2}, \\[6pt]
+b = -1.
+\end{cases}
+\qquad \text{\textcolor{red}{$2'$}}
+\]
+所以一个特解为 $\phi^*(x) = -t\left(\frac{1}{2}t + 1\right)\e^t$。
+
+原方程的通解为 $y = c_1\e^t + c_2\e^{2t} - t\left(\frac{1}{2}t + 1\right)\e^t$。
+
+化为关于 $x$ 的式子：
+\[
+y = c_1 x + c_2 x^2 - \frac{1}{2}x(\ln x)^2 - x\ln x.\qquad \text{\textcolor{red}{$2'$}}
+\]
+
+\item \textbf{常数变易法：}令 $y(x) = c_1(x)x + c_2(x)x^2$。\qquad \textcolor{red}{$2'$}（用常数变易法即得两分）
+
+解出正确的 $c_1(x) = c_1 - \frac{1}{2}(\ln x)^2$，$c_2(x) = c_2 - \frac{1+\ln x}{x}$。\qquad \textcolor{red}{$4'$}
+\[
+y = c_1 x + c_2 x^2 - \frac{1}{2}x(\ln x)^2 - x(\ln x + 1).\qquad \text{\textcolor{red}{$2'$}}
+\]
+\end{itemize}
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察欧拉方程及其对应的非齐次方程解法。
+\begin{enumerate}[label=\arabic*.]
+\item 使用其他方法，计算出齐次通解即可得 7 分，算出最后解即得 15 分。
+\item 最后结果要化成关于 $x$ 的式子，占 2 分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item （15分）做出方程组
+\[
+\begin{cases}
+\dfrac{\dd x}{\dd t} = 2y + xy, \\[8pt]
+\dfrac{\dd y}{\dd t} = x + y
+\end{cases}
+\]
+的平衡点附近的相图。
+\item （5分）用零斜线法做出上述方程组在全平面的相图。（提示：有可能比较耗时，可以留到最后做）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明.}
+\begin{enumerate}[label=\arabic*.]
+\item 先解平衡点：考虑
+\[
+\begin{cases}
+2y + xy = 0, \\
+x + y = 0.
+\end{cases}
+\]
+解得 $(x, y) = (-2, 2),\ (0, 0)$。即平衡点为 $(-2, 2)$ 和 $(0, 0)$。（\textcolor{red}{$3'$}）
+
+\begin{itemize}
+\item 对于 $(0, 0)$，对应的线性化系统为
+\[
+\begin{cases}
+\dot{x} = 2y, \\
+\dot{y} = x + y.
+\end{cases}
+\]
+其系数矩阵的行列式为 $D = \begin{vmatrix} 0 & 2 \\ 1 & 1 \end{vmatrix} = -2 < 0$，从而 $(0, 0)$ 是鞍点。（\textcolor{red}{$2'$}）
+
+因此，它有两个特殊方向。设特殊方向为 $y = kx$，则 $k = \dfrac{\dd y}{\dd x} = \dfrac{x+y}{2y} = \dfrac{1+k}{2k}$，解得 $k_1 = 1$（\textcolor{red}{$1'$}），$k_2 = -\dfrac{1}{2}$（\textcolor{red}{$1'$}）。再注意到向量场 $\vec{f} = (2y, x+y)$ 在 $(1, 0)$ 处的取值为 $(0, 1)$，可以作出如图 (a) 所示的相图（\textcolor{red}{$2'$}）。
+
+由于 $xy = o(r)\ (r \to 0)$，且 $xy$ 在 $(0, 0)$ 的任意邻域内对 $x, y$ 均连续可微，故原系统在 $(0, 0)$ 附近的相图也类似。
+
+\item 对于 $(-2, 2)$，令 $\begin{cases} \tilde{x} = x + 2, \\ \tilde{y} = y - 2, \end{cases}$ 则方程组化为
+\[
+\begin{cases}
+\dot{\tilde{x}} = \tilde{x}(\tilde{y} + 2), \\
+\dot{\tilde{y}} = \tilde{x} + \tilde{y}.
+\end{cases}
+\]
+对应的线性化系统为
+\[
+\begin{cases}
+\dot{\tilde{x}} = 2\tilde{x}, \\
+\dot{\tilde{y}} = \tilde{x} + \tilde{y}.
+\end{cases}
+\]
+系数矩阵的行列式为 $D = 2$，迹为 $T = 3$，由于 $T^2 = 9 > 4D = 8$，平衡点 $(\tilde{x}, \tilde{y}) = (0, 0)$ 为双向结点（不稳定结点）。设特征方向为 $\tilde{y} = k\tilde{x}$，则 $k = \dfrac{\dd \tilde{y}}{\dd \tilde{x}} = \dfrac{\tilde{x}+\tilde{y}}{2\tilde{x}} = \dfrac{1+k}{2}$，解得 $k = 1$。又当 $\tilde{x} = 0$ 时 $\dot{\tilde{x}} = 0$，故 $\tilde{x} = 0$ 也是一个特殊方向。再注意到向量场 $\vec{f} = (2\tilde{x}, \tilde{x}+\tilde{y})$ 在 $(0, 1)$ 处取 $(0, 1)$，可以作出如图 (b) 所示的相图。（\textcolor{red}{$6'$}）
+
+由于 $\tilde{x}\tilde{y} = o(\tilde{r})\ (\tilde{r} \to 0)$，且 $\tilde{x}\tilde{y}$ 在 $(\tilde{x}, \tilde{y}) = (0, 0)$ 附近的小邻域内对 $x, y$ 连续可微，故原系统在 $(-2, 2)$ 附近相图与线性化系统附近的相图类似。
+\end{itemize}
+
+\item 全平面相图如图 (c) 所示（蓝色虚线为 $\dot{x} = 0$ 零斜线 $x = -2$ 与 $y = 0$，红色虚线为 $\dot{y} = 0$ 零斜线 $y = -x$）。
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}[t]{0.47\textwidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \clip (-2.6,-2.2) rectangle (2.6,2.2);
+    % Separatrices: y = x (unstable), y = -x/2 (stable)
+    \draw[thick,blue!70!black,midarrow=0.58] (0,0) -- (2.3,2.3);
+    \draw[thick,blue!70!black,midarrow=0.58] (0,0) -- (-2.3,-2.3);
+    \draw[thick,blue!70!black,midarrow=0.45] (2.8,-1.4) -- (0,0);
+    \draw[thick,blue!70!black,midarrow=0.45] (-2.8,1.4) -- (0,0);
+    % Exact linear saddle trajectories: (c1 e^{2t} + 2 c2 e^{-t}, c1 e^{2t} - c2 e^{-t})
+    \draw[black!85] plot[smooth] coordinates
+      {(3.19,-1.46) (2.82,-1.23) (2.51,-1.02) (2.26,-0.82) (2.06,-0.63) (1.92,-0.43) (1.83,-0.22) (1.80,0.02) (1.84,0.28) (1.96,0.60) (2.18,1.00)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (1.88,-0.34) -- (1.82,-0.17);
+    \draw[black!85] plot[smooth] coordinates
+      {(1.46,-0.65) (1.29,-0.54) (1.16,-0.43) (1.05,-0.33) (0.97,-0.23) (0.92,-0.13) (0.90,-0.01) (0.92,0.13) (0.97,0.29) (1.08,0.48) (1.25,0.73)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.91,-0.09) -- (0.90,0.05);
+    \draw[black!85] plot[smooth] coordinates
+      {(-3.19,1.46) (-2.82,1.23) (-2.51,1.02) (-2.26,0.82) (-2.06,0.63) (-1.92,0.43) (-1.83,0.22) (-1.80,-0.02) (-1.84,-0.28) (-1.96,-0.60) (-2.18,-1.00)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-1.88,0.34) -- (-1.82,0.17);
+    \draw[black!85] plot[smooth] coordinates
+      {(-1.46,0.65) (-1.29,0.54) (-1.16,0.43) (-1.05,0.33) (-0.97,0.23) (-0.92,0.13) (-0.90,0.01) (-0.92,-0.13) (-0.97,-0.29) (-1.08,-0.48) (-1.25,-0.73)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.91,0.09) -- (-0.90,-0.05);
+    \draw[black!85] plot[smooth] coordinates
+      {(-3.01,1.64) (-2.59,1.47) (-2.20,1.33) (-1.85,1.23) (-1.53,1.17) (-1.21,1.14) (-0.90,1.15) (-0.58,1.21) (-0.23,1.32) (0.15,1.51) (0.60,1.78)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-1.10,1.14) -- (-0.95,1.15);
+    \draw[black!85] plot[smooth] coordinates
+      {(-1.35,0.76) (-1.15,0.68) (-0.97,0.63) (-0.80,0.59) (-0.63,0.57) (-0.47,0.57) (-0.31,0.60) (-0.14,0.65) (0.06,0.74) (0.28,0.88) (0.56,1.07)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.55,0.57) -- (-0.40,0.58);
+    \draw[black!85] plot[smooth] coordinates
+      {(3.01,-1.64) (2.59,-1.47) (2.20,-1.33) (1.85,-1.23) (1.53,-1.17) (1.21,-1.14) (0.90,-1.15) (0.58,-1.21) (0.23,-1.32) (-0.15,-1.51) (-0.60,-1.78)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (1.10,-1.14) -- (0.95,-1.15);
+    \draw[black!85] plot[smooth] coordinates
+      {(1.35,-0.76) (1.15,-0.68) (0.97,-0.63) (0.80,-0.59) (0.63,-0.57) (0.47,-0.57) (0.31,-0.60) (0.14,-0.65) (-0.06,-0.74) (-0.28,-0.88) (-0.56,-1.07)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.55,-0.57) -- (0.40,-0.58);
+  \end{scope}
+  \draw[-{Stealth[length=4.5pt]}] (-2.6,0) -- (2.7,0) node[right] {\small $x$};
+  \draw[-{Stealth[length=4.5pt]}] (0,-2.2) -- (0,2.3) node[above] {\small $y$};
+  \draw[->,red!70!black,thick] (1,0) -- (1,0.55);
+  \fill[black] (0,0) circle (1.6pt);
+  \node[above left,font=\scriptsize] at (2.15,2.05) {$y=x$};
+  \node[above right,font=\scriptsize] at (-2.4,1.2) {$y=-\tfrac{1}{2}x$};
+  \node[below,font=\small] at (0,-2.35) {(a) 平衡点 $(0,0)$ 附近（鞍点）};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \clip (-2.6,-2.2) rectangle (2.6,2.2);
+    % Special lines: tilde x = 0 and tilde y = tilde x
+    \draw[thick,blue!70!black,midarrow=0.55] (0,0) -- (0,2.2);
+    \draw[thick,blue!70!black,midarrow=0.55] (0,0) -- (0,-2.2);
+    \draw[thick,blue!70!black,midarrow=0.55] (0,0) -- (2.2,2.2);
+    \draw[thick,blue!70!black,midarrow=0.55] (0,0) -- (-2.2,-2.2);
+    % Exact linear unstable node trajectories: (c1 e^{2t}, c1 e^{2t} + c2 e^t)
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,0.04) (0.00,0.06) (0.01,0.09) (0.01,0.14) (0.03,0.21) (0.06,0.32) (0.13,0.50) (0.27,0.81) (0.56,1.34) (1.17,2.31)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.27,0.81) -- (0.40,1.05);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,-0.04) (0.00,-0.06) (0.01,-0.08) (0.01,-0.11) (0.03,-0.15) (0.06,-0.20) (0.13,-0.25) (0.27,-0.28) (0.56,-0.23) (1.17,0.03) (2.45,0.80)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.95,-0.08) -- (1.17,0.03);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,0.04) (0.00,0.06) (-0.01,0.08) (-0.01,0.11) (-0.03,0.15) (-0.06,0.20) (-0.13,0.25) (-0.27,0.28) (-0.56,0.23) (-1.17,-0.03) (-2.45,-0.80)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.95,0.08) -- (-1.17,-0.03);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,-0.04) (0.00,-0.06) (-0.01,-0.09) (-0.01,-0.14) (-0.03,-0.21) (-0.06,-0.32) (-0.13,-0.50) (-0.27,-0.81) (-0.56,-1.34) (-1.17,-2.31)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.27,-0.81) -- (-0.40,-1.05);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,0.06) (0.00,0.09) (0.00,0.14) (0.01,0.20) (0.02,0.30) (0.04,0.45) (0.08,0.69) (0.16,1.07) (0.35,1.68) (0.76,2.72)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.16,1.07) -- (0.24,1.34);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,-0.06) (0.00,-0.09) (0.00,-0.14) (-0.01,-0.20) (-0.02,-0.30) (-0.04,-0.45) (-0.08,-0.69) (-0.16,-1.07) (-0.35,-1.68) (-0.76,-2.72)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.16,-1.07) -- (-0.24,-1.34);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,-0.09) (0.00,-0.13) (0.00,-0.19) (0.01,-0.27) (0.02,-0.39) (0.04,-0.56) (0.10,-0.78) (0.20,-1.08) (0.44,-1.44) (0.93,-1.81) (1.99,-2.02)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.68,-1.62) -- (0.86,-1.76);
+    \draw[black!85] plot[smooth] coordinates
+      {(0.00,0.09) (0.00,0.13) (0.00,0.19) (-0.01,0.27) (-0.02,0.39) (-0.04,0.56) (-0.10,0.78) (-0.20,1.08) (-0.44,1.44) (-0.93,1.81) (-1.99,2.02)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.68,1.62) -- (-0.86,1.76);
+  \end{scope}
+  \draw[-{Stealth[length=4.5pt]}] (-2.6,0) -- (2.7,0) node[right] {\small $\tilde{x}$};
+  \draw[-{Stealth[length=4.5pt]}] (0,-2.2) -- (0,2.3) node[above] {\small $\tilde{y}$};
+  \fill[black] (0,0) circle (1.6pt);
+  \node[above left,font=\scriptsize] at (2.15,2.0) {$\tilde{y}=\tilde{x}$};
+  \node[below,font=\small] at (0,-2.35) {(b) 平衡点 $(-2,2)$ 附近（不稳定结点）};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\begin{tikzpicture}[scale=0.92]
+  \begin{scope}
+    \clip (-4.4,-3.1) rectangle (3.1,4.6);
+    % Axes
+    \draw[-{Stealth[length=4.5pt]},gray!70] (-4.4,0) -- (3.1,0);
+    \draw[-{Stealth[length=4.5pt]},gray!70] (0,-3.1) -- (0,4.6);
+    % Nullclines
+    \draw[dashed,blue!65!black,thick] (-2,-3.1) -- (-2,4.6);
+    \draw[dashed,blue!65!black,thick] (-4.4,0) -- (3.1,0);
+    \draw[dashed,red!70!black,thick] (-4.4,4.4) -- (3.1,-3.1);
+    % Exact RK4 global trajectories
+    % Saddle separatrices
+    \draw[teal!70!black,thick] plot[smooth] coordinates
+      {(0.00,0.00) (0.07,0.07) (0.13,0.13) (0.26,0.25) (0.54,0.49) (0.79,0.69) (1.18,0.97) (1.83,1.40) (3.03,2.05)};
+    \draw[teal!70!black,thick,-{Stealth[length=4.5pt,width=3.2pt]}] (1.18,0.97) -- (1.42,1.13);
+    \draw[teal!70!black,thick] plot[smooth] coordinates
+      {(0.00,0.00) (-0.08,-0.08) (-0.18,-0.19) (-0.40,-0.44) (-0.58,-0.66) (-0.81,-0.99) (-1.09,-1.47) (-1.39,-2.13) (-1.67,-3.13)};
+    \draw[teal!70!black,thick,-{Stealth[length=4.5pt,width=3.2pt]}] (-0.98,-1.28) -- (-1.12,-1.53);
+    \draw[teal!70!black,thick] plot[smooth] coordinates
+      {(3.13,-1.20) (1.73,-0.73) (1.05,-0.47) (0.68,-0.31) (0.45,-0.21) (0.21,-0.10) (0.10,-0.05) (0.00,0.00)};
+    \draw[teal!70!black,thick,-{Stealth[length=4.5pt,width=3.2pt]}] (1.50,-0.64) -- (1.22,-0.53);
+    \draw[teal!70!black,thick] plot[smooth] coordinates
+      {(-2.00,2.00) (-1.99,1.89) (-1.97,1.77) (-1.90,1.55) (-1.69,1.21) (-1.30,0.82) (-0.84,0.48) (-0.46,0.25) (-0.11,0.06) (0.00,0.00)};
+    \draw[teal!70!black,thick,-{Stealth[length=4.5pt,width=3.2pt]}] (-1.20,0.74) -- (-0.98,0.58);
+    % Invariant line x = -2
+    \draw[black!85,midarrow=0.6] (-2,2.0) -- (-2,4.6);
+    \draw[black!85,midarrow=0.45] (-2,2.0) -- (-2,-3.1);
+    % Other RK4 trajectories
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-1.94,2.08) (-1.88,2.14) (-1.76,2.26) (-1.49,2.49) (-1.24,2.68) (-0.80,2.96) (-0.01,3.40) (1.60,4.10) (3.10,4.63)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-0.40,3.18) -- (-0.10,3.35);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-1.99,1.89) (-1.97,1.81) (-1.92,1.69) (-1.79,1.54) (-1.50,1.42) (-0.80,1.57) (2.15,2.95) (3.00,3.29)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.40,2.13) -- (0.72,2.28);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-2.01,2.36) (-2.04,2.63) (-2.19,3.07) (-3.30,3.50) (-4.28,3.45)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-3.15,3.48) -- (-3.45,3.50);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-2.01,2.13) (-2.03,2.22) (-2.13,2.36) (-2.55,2.43) (-4.11,1.86) (-4.35,1.72)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-3.25,2.21) -- (-3.52,2.10);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-2.10,2.08) (-2.30,2.01) (-2.50,1.90) (-2.80,1.69) (-3.19,1.30) (-3.55,0.69) (-3.66,-0.19) (-3.37,-1.30) (-2.83,-2.61) (-2.62,-3.17)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-3.63,-0.45) -- (-3.56,-0.72);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-2.09,2.02) (-2.29,1.90) (-2.80,1.42) (-3.31,0.06) (-2.67,-2.46) (-2.51,-2.99)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-3.19,-0.62) -- (-3.10,-0.96);
+    \draw[black!85] plot[smooth] coordinates
+      {(-2.00,2.00) (-2.16,1.83) (-2.39,1.55) (-2.57,1.27) (-2.75,0.86) (-2.87,0.28) (-2.85,-0.49) (-2.66,-1.46) (-2.29,-3.18)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (-2.82,-0.72) -- (-2.77,-0.98);
+    \draw[black!85] plot[smooth] coordinates
+      {(3.01,-0.99) (2.66,-0.84) (2.38,-0.70) (2.00,-0.44) (1.80,-0.19) (1.76,-0.06) (1.82,0.24) (2.08,0.62) (2.68,1.13) (3.05,1.38)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (2.18,0.72) -- (2.40,0.91);
+    \draw[black!85] plot[smooth] coordinates
+      {(3.02,-1.28) (2.27,-1.07) (1.71,-0.94) (1.27,-0.85) (0.91,-0.82) (0.60,-0.83) (0.31,-0.88) (0.03,-0.99) (-0.25,-1.15) (-0.54,-1.39) (-0.82,-1.70) (-1.09,-2.09) (-1.51,-3.01)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.15,-0.94) -- (-0.08,-1.05);
+    \draw[black!85] plot[smooth] coordinates
+      {(3.00,-1.72) (2.52,-1.66) (2.09,-1.62) (1.72,-1.60) (1.38,-1.60) (1.06,-1.63) (0.78,-1.67) (0.51,-1.74) (0.25,-1.82) (0.01,-1.92) (-0.21,-2.05) (-0.43,-2.20) (-0.82,-2.55) (-1.20,-3.09)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.51,-1.74) -- (0.28,-1.81);
+    \draw[black!85] plot[smooth] coordinates
+      {(3.08,-1.82) (2.56,-1.76) (2.11,-1.73) (1.70,-1.72) (1.34,-1.73) (1.01,-1.76) (0.70,-1.82) (0.42,-1.90) (0.15,-2.00) (-0.10,-2.12) (-0.33,-2.27) (-0.55,-2.43) (-0.76,-2.62) (-1.12,-3.08)};
+    \draw[black!85,-{Stealth[length=4pt,width=3pt]}] (0.70,-1.82) -- (0.46,-1.89);
+    % Equilibrium points
+    \fill[black] (0,0) circle (2pt);
+    \fill[black] (-2,2) circle (2pt);
+    \node[above right,font=\scriptsize] at (-1.92,2.16) {$(-2,2)$};
+    \node[right,font=\scriptsize,blue!65!black] at (-1.98,4.25) {$x=-2$};
+    \node[above right,font=\scriptsize,blue!65!black] at (-4.32,0.04) {$y=0$};
+    \node[above right,font=\scriptsize,red!70!black] at (-4.3,4.25) {$y=-x$};
+  \end{scope}
+  \node[below left,font=\scriptsize] at (-0.08,-0.12) {$(0,0)$};
+  \node[right,font=\small] at (3.1,0) {$x$};
+  \node[above,font=\small] at (0,4.6) {$y$};
+  \node[below,font=\small] at (-0.65,-3.2) {(c) 全平面相图（零斜线法）};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察绘制平面动力系统的相图。
+\begin{itemize}
+\item 第一问：平衡点 3 分；若只写了一个平衡点，相图画对得 6 分；相图类型 2 分，特殊方向每个 1 分，相图方向完全正确再得 2 分。
+\item 第二问：零斜线求对得 1 分，全局箭头方向画出来/部分正确得 3 分，完全正确得 5 分。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）讨论方程组
+\[
+\begin{cases}
+x' = (\epsilon x + 2y)(z+1), \\[2pt]
+y' = (-x + \epsilon y)(z+1), \\[2pt]
+z' = -z^5
+\end{cases}
+\]
+的零解的稳定性。
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 首先尝试线性近似，近似后的方程是
+\[
+\begin{cases}
+\dot{x} = \epsilon x + 2y, \\
+\dot{y} = -x + \epsilon y, \\
+\dot{z} = 0.
+\end{cases}
+\]
+对应矩阵的特征值是 $\epsilon + \sqrt{2}\ii,\ \epsilon - \sqrt{2}\ii,\ 0$。\textcolor{red}{$2'$} 于是如果 $\epsilon > 0$，零解是不稳定的。\textcolor{red}{$4'$}
+
+对于 $\epsilon \leqslant 0$ 的情况，线性近似无法判断，于是考虑 Lyapunov 第二方法。待定如下形式的 Lyapunov 函数
+\[
+V(x, y, z) = ax^2 + by^2 + cz^2,
+\]
+取 $a, b, c > 0$ 即可保证正定性。下面计算
+\begin{align*}
+V^*(x, y, z)
+&= 2ax(\epsilon x + 2y)(z+1) + 2by(-x + \epsilon y)(z+1) + 2cz(-z^5) \\
+&= 2a\epsilon(z+1)x^2 + 2b\epsilon(z+1)y^2 - 2cz^6 + (4a - 2b)xy(z+1).
+\end{align*}
+可见如果 $\epsilon < 0$，并且取 $4a = 2b$，就使得 $V^*$ 在 $0$ 的空心邻域 $\{z > -1\} \setminus \{0\}$ 内小于 $0$。\textcolor{red}{$3'$} 于是零解是渐近稳定的。\textcolor{red}{$2'$}
+
+最后对于 $\epsilon = 0$ 的情况，同上构造 $b = 2a,\ c > 0$ 的 Lyapunov 函数，\textcolor{red}{$2'$} 零解是稳定的。\textcolor{red}{$2'$}
+
+判断零解是否渐近稳定（不占分数），我们要单独处理。重写方程如下：
+\[
+\begin{cases}
+\dot{x} = 2y(z+1), \\
+\dot{y} = -x(z+1), \\
+\dot{z} = -z^5.
+\end{cases}
+\]
+于是考虑函数 $V(x, y, z) = x^2 + 2y^2$。虽然它不满足在 $0$ 附近正定，但
+\[
+V^*(x, y, z) = 2x \cdot 2y(z+1) + 4y \cdot (-x(z+1)) = 0,
+\]
+所以从任意 $(x_0, y_0) \ne (0, 0)$ 出发的解都不会趋于 $0$，从而此时零解不是渐近稳定的。
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察自治系统的稳定性判断。
+\begin{enumerate}[label=\arabic*.]
+\item $\epsilon > 0,\ \epsilon = 0,\ \epsilon < 0$ 情况各 $4, 5, 4$ 分。特征值求出 2 分。$\epsilon = 0$ 情况下构造函数 2 分，结论正确 2 分。$\epsilon < 0$ 情况下构造函数 3 分，结论正确 2 分。
+\item 没有求出特征值，但是在证明 $\epsilon > 0$ 不稳定时指出特征值实部为正也可得 2 分。
+\item 先解出 $z = \sgn(z_0)\left(\dfrac{1}{4t + \frac{1}{z_0^4}}\right)^{\frac{1}{4}}\ (z_0 \ne 0)$，再对二维系统 $(x, y)$ 讨论稳定性的做法不得分；因为新的二维线性化方程
+\[
+\begin{cases}
+\dot{x} = (\epsilon x + 2y)\left(\sgn(z_0)\left(\dfrac{1}{4t + \frac{1}{z_0^4}}\right)^{\frac{1}{4}} + 1\right), \\[10pt]
+\dot{y} = (-x + \epsilon y)\left(\sgn(z_0)\left(\dfrac{1}{4t + \frac{1}{z_0^4}}\right)^{\frac{1}{4}} + 1\right)
+\end{cases}
+\]
+是变系数矩阵系统，不能直接用常系数定理判断稳定性。
+\item 判断 $\epsilon \leqslant 0$ 稳定性时，直接说明 $\epsilon = 0$ 稳定或者 $\epsilon < 0$ 渐近稳定不得分。
+\item 讨论 $\epsilon = 0$ 稳定性时，构造的 Lyapunov 函数不是正定的或者 $V^*$ 不恒小于等于 $0$，本情况至多得 2 分。
+\item 讨论 $\epsilon < 0$ 稳定性时，构造的 Lyapunov 函数不是正定的或者 $V^*$ 不是负定的，本情况至多得 2 分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设 $\dfrac{\dd x}{\dd t} = A(t)x$。如果 $A(t)$ 在 $[0, \infty)$ 上连续且 $\displaystyle\int_0^\infty \operatorname{tr}(A(s))\dd s = +\infty$，证明：该方程组至少有一个解在 $[0, \infty)$ 上无界。
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 设方程组的 $n$ 个线性无关解为 $y_1(x), y_2(x), \dots, y_n(x)$。由 Liouville 公式：
+\[
+W(x) = \det\bigl(y_1(x), y_2(x), \dots, y_n(x)\bigr) = W(0)\exp\left(\int_0^x \operatorname{tr} A(s)\dd s\right),\qquad \text{\textcolor{red}{$3'$}}
+\]
+其中 $W(0) \ne 0$。（\textcolor{red}{$1'$}）
+
+反证法。若方程组所有解在 $[0, +\infty)$ 上均有界，那么 $y_1(x), y_2(x), \dots, y_n(x)$ 在 $[0, +\infty)$ 上均有界，从而 $W(x)$ 在 $[0, +\infty)$ 上也有界。（\textcolor{red}{$3'$}）
+
+但当 $x \to +\infty$ 时，$|W(x)| = |W(0)|\exp\left(\int_0^x \operatorname{tr} A(s)\dd s\right) \to +\infty$（\textcolor{red}{$3'$}），这与 $W(x)$ 在 $[0, +\infty)$ 上有界矛盾！
+
+\medskip
+\noindent\textbf{评注.}\quad 没有写出 Liouville 公式，其他得分点不得分。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设 $\theta(x)$ 满足方程
+\[
+\begin{cases}
+\theta'(x) = \dfrac{1}{2} + x^2 - 2x\sin^2\theta(x), \quad x \in [0, 1], \\[6pt]
+\theta(0) = 1.
+\end{cases}
+\]
+证明：对于任意的 $x \in [0, 1]$，$\theta(x) > 0$。
+\end{examq}
+\begin{examans}
+\textbf{证明.}\quad 反证法。若存在 $x_1 \in [0, 1]$ 使得 $\theta'(x_1) \leqslant 0$（原文如此；应为 $\theta(x_1) \leqslant 0$）。
+\begin{itemize}
+\item 若 $\theta(x_1) = 0$，则 $\theta'(x_1) > 0$。此时，如果任意的 $t \in (0, x_1)$ 均有 $\theta(t) \geqslant 0$，则由导数定义知 $\theta'(x_1) \leqslant 0$，矛盾。故存在 $x_2 \in [0, 1]$ 使得 $\theta(x_2) < 0$，从而约化为下一种情况。
+\item 若 $\theta(x_2) < 0$，考虑集合 $\{y \in [0, x_2) : \theta(y) \geqslant 0\}$。由介值定理及初值条件，该集合非空，从而由确界定理知其有最小上界 $x_3 = \sup\{y \in [0, x_2) : \theta(y) \geqslant 0\}$。则 $\theta(x_3) = 0$ 且任意的 $y \in (x_3, x_2)$，有 $\theta(y) < 0$，从而 $\theta'(x_3) \leqslant 0$，矛盾！
+\end{itemize}
+两种情况均不成立，故 $\theta(x) > 0$ 恒成立。
+
+\medskip
+\noindent\textbf{评注.}\quad 本题方法极多，以上解答只是给出一个示例。
+\begin{itemize}
+\item 若使用了数学分析做法且没有明确最小点的取法和导数为什么小于等于 $0$ 得到矛盾，得 10 分。
+\item 若用比较定理，没有明确到底和谁比较/忘记使用比较定理得 10 分；比较的对象错误得 5 分，有大概四种正确的比较。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设 $f(x, y)$ 是 $\R^2$ 上的连续函数，并且对 $y$ 满足李普希兹条件，即存在 $L > 0$ 使得对于任意的 $y_1, y_2 \in \R$，
+\[
+|f(x, y_1) - f(x, y_2)| \le L|y_1 - y_2|.
+\]
+证明：初值问题
+\[
+\begin{cases}
+\dfrac{\dd y}{\dd x} = f(x, y)\sin(2x), \\[8pt]
+y(0) = 0
+\end{cases}
+\]
+的解 $y(x)$ 在 $(-\infty, +\infty)$ 上存在。
+\end{examq}
+\begin{examans}
+\textbf{证明一（Picard 迭代 + 解的拼接）.}\quad 设 $g(x, y) = f(x, y)\sin(2x)$，则 $g(x, y)$ 也对 $y$ 满足一致 Lipschitz 条件。从而由 Picard 存在唯一性定理（或 Peano 存在性定理）知该初值问题在局部存在解。\textcolor{red}{$2'$}
+
+由 $g(x, y) \in C(\R^2)$ 和延伸定理知该解可以延伸到 $\R^2$ 的边界。\textcolor{red}{$2'$}
+
+\textcolor{blue!70!black}{\textbf{断言：}}在任意闭区间 $[-M, M]$ 上，该初值问题存在解。考虑 Picard 序列：$y_0 = 0$，$y_1(x) = \int_0^x f(s, 0)\sin(2s)\dd s$，
+\[
+y_{n+1}(s) = \int_0^x f(s, y_n(s))\sin(2s)\dd s \quad\text{（原文如此；左端应为 } y_{n+1}(x)\text{）}.
+\]
+由于 $f \in C(\R^2)$，这定义是合理的。记 $M' = \max_{0 \leqslant x \leqslant M} |f(x, 0)|$，有
+\begin{align*}
+|y_{n+1}(x) - y_n(x)|
+&\leqslant \int_0^x |f(s, y_n(s)) - f(s, y_{n-1}(s))|\dd s \\
+&\leqslant L\int_0^x |y_n(s) - y_{n-1}(s)|\dd s \\
+&\leqslant L^n \int_0^x \int_0^{x_1} \cdots \int_0^{x_{n-1}} |y_1(x_n)|\dd x_n \dd x_{n-1} \cdots \dd x
+\leqslant \frac{M'L^n}{n!},
+\end{align*}
+（原文如此；最外层积分微元应为 $\dd x_1$，且严格估计在 $[0, M]$ 上应含因子 $M^{n+1}$ 得 $\frac{M' L^n M^{n+1}}{(n+1)!}$。）
+
+从而 $|y_{n+1}(x)| \leqslant \sum_{i=1}^n |y_{i+1}(x) - y_i(x)| + |y_1(x)| \leqslant M'(1 + \e^L)$（原文如此；按上注应为 $M'M\e^{LM}$）。根据 Weierstrass 判别法，$\{y_n\}_{n \in \N}$ 在 $[0, M]$ 上一致收敛。可以验证该收敛函数就是原方程的解。从而方程在 $[-M, M]$ 上存在解，记为 $y_0(x)$。\textcolor{red}{$6'$}
+
+\textcolor{blue!70!black}{\textbf{断言：}}上述解可以延伸到 $\R$。对初值问题
+\[
+\begin{cases}
+\dfrac{\dd y}{\dd x} = f(x, y)\sin(2x), \\[6pt]
+y(M) = y_0(M),
+\end{cases}
+\]
+根据 Picard 存在唯一性定理知该方程存在唯一解。重复上述过程知这个解可以延伸到 $[M, 2M]$ 上。由局部唯一性，这个解与上一步的解可以拼接，从而得到一个 $[0, 2M]$ 上的解。对 $kM,\ k \in \Z$ 重复这个过程可以得到一个 $\R$ 上的解。于是原初值问题在 $\R$ 上存在解。\textcolor{red}{$5'$}
+
+\medskip
+\textbf{证明二（延伸定理）.}\quad 局部存在性和唯一性同上。\textcolor{red}{$4'$}
+
+由于 $g(x, y) = f(x, y)\sin(2x)$ 也是全局 Lipschitz 的，
+\[
+|g(x, y)| \leqslant L|y| + |g(x, 0)|.\qquad \text{\textcolor{red}{$4'$}}
+\]
+设某一解的存在区间仅为有限的 $(a, b)$，对 $(a - 1, b + 1)$ 应用定理 0.1。
+
+\medskip
+\noindent\textbf{定理 0.1.}\quad 考虑微分方程
+\begin{equation*}
+y' = f(x, y), \tag{1}
+\end{equation*}
+其中函数 $f(x, y)$ 在条形区域 $D : a < x < b,\ -\infty < y < +\infty$ 内连续，并且满足
+\[
+|f(x, y)| \leqslant A(x)|y| + B(x),
+\]
+这里 $A(x) \geqslant 0,\ B(x) \geqslant 0$ 在 $(a, b)$ 上连续，则方程 (1) 的解在 $(a, b)$ 上存在。
+
+\medskip
+取 $A(x) = L,\ B(x) = |f(x, 0)|$，\textcolor{red}{$7'$} 得该方程的所有解在 $(a - 1, b + 1)$ 上存在，与前述假设矛盾。故存在 $\R$ 上的解。
+
+\medskip
+\noindent\textbf{评注.}\quad 本题考察解的存在区间的论述。要说明解的存在区间，要么通过构造，要么通过控制。
+\begin{enumerate}[label=\arabic*.]
+\item 仅说对任意的 $M > 0$ 在 $[-M, M]$ 上存在解，不能推出存在一个 $\R$ 上的解，因为每个 $[-M, M]$ 上造出来的解可能不同；做到这里得 10 分。正确的书写办法应假设存在区间有限，再用反证法说明这不可能。只默写了 Picard 存在唯一性定理证明的得 2 分，定理默写错误的不得分。延伸定理应对 $\R^2$ 使用，对小矩形使用延伸定理的不得分。只报定理名字而不说明内容的，只报定理名字而把结论说错的均不得分。
+\item 可以利用比较定理，$-1 - |f(x, y)| < |f(x, y)\sin(2x)| < |f(x, y)| + 1$，从而考虑方程
+\[
+\begin{cases} \dfrac{\dd y}{\dd x} = |f(x, y)| + 1, \\ y(0) = 0 \end{cases}
+\qquad\text{和}\qquad
+\begin{cases} \dfrac{\dd y}{\dd x} = -|f(x, y)| - 1, \\ y(0) = 0, \end{cases}
+\]
+用这两个方程的解控制原方程。注意第一比较定理的方程右侧不等式是严格的，从而任意解可以比较；第二比较定理不严格，需要限制为最大（最小）解。比较定理用错者不得分；右端采用线性函数控制而把 $f(x, 0)$ 写成 $f(0, 0)$ 的不得分；考虑第二比较定理而未写清楚唯一性的不得分。
+\item 可以用定理 0.1 的证明思路：若解 $\varphi(x)$ 的存在区间有限，设为 $(*, x_0)$，取 $x_1 = x_0 - \frac{1}{4L},\ h = \frac{1}{2L}$，在 $[x_1 - h, x_1 + h]$ 处 $f(x, \varphi(x_1))$ 的最大值为 $M$，此时 $|y - y_0| \leqslant b$ 中有
+\[
+|f(x, y)| \leqslant |f(x, y) - f(x, \varphi(x_0))| + |f(x, \varphi(x_0))| \leqslant bL + M,
+\]
+取充分大的 $b$ 使得 $h \leqslant \frac{b}{bL+M} \leqslant \frac{b}{M'}$，其中 $M' = \max_{(x,y)\in D} |f(x, y)|$，$D = \{(x, y) : |x - x_0| \leqslant h,\ |y - y_0| \leqslant b\}$。根据 Picard 存在唯一性定理知解可以延拓到 $[x_1 - h, x_1 + h]$ 处，而 $x_1 + h = x_0 + \frac{1}{4L} > x_0$，与存在区间有限矛盾。没有写出 $h, b, M$ 而只写“充分大”“充分小”“靠近”等词语的均不得分。
+\item 弱化命题（如假设 $f(x, y)$ 有界）或未完整证明的不给分。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+令 $f(t, x, y)$ 在 $[0, 1] \times \R \times \R$ 上连续可微。已知 $\varphi(t)$ 是二阶微分方程
+\begin{equation*}
+x'' = f(t, x, x') \tag{E}
+\end{equation*}
+在 $[0, 1]$ 上的解，$\varphi(0) = a$，$\varphi(1) = b$。
+\begin{enumerate}[label=(\alph*)]
+\item （5分）设 $\varphi'(0) = \alpha_0$，证明：如果 $|\alpha - \alpha_0|$ 充分小，令 $\theta$（看作是 $t, \alpha$ 的函数）是以 $\theta(0, \alpha) = a$，$\theta'(0, \alpha) = \alpha$ 为初值的 (E) 的解，那么 $\theta(t, \alpha)$ 在 $[0, 1]$ 上存在。
+\item （10分）定义 $u(t) = \dfrac{\partial \theta}{\partial \alpha}(t, \alpha_0)$，求 $u$ 所满足的微分方程及初值 $u(0), u'(0)$。
+\item （10分）假设对于所有的 $t \in [0, 1]$ 及 $(x, y) \in \R^2$，$\dfrac{\partial f}{\partial x} > 0$。证明：$u' \ge 0$。
+\item （5分）证明：如果 $|\beta - b|$ 充分小，那么存在 $x'' = f(t, x, x')$ 的解 $\psi$，使得 $\psi(0) = \alpha$，$\psi(1) = \beta$。（提示：只要证明给定 $\beta$，可以用隐函数定理说明由 $\theta(1, a) = \beta$ 可解出 $a = a(\beta)$。）（原文如此；原卷此问中 $a$ 与 $\alpha$ 对调，应为 $\psi(0) = a$、$\theta(1, \alpha) = \beta$、$\alpha = \alpha(\beta)$。）
+
+（提醒：每一小问都可以用前面题目的结论，即使你无法证明。注意区分 $a$ 与 $\alpha$）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item 由解对初值的连续依赖性，已知 $\varphi(t)$ 是解，且 $\varphi(0) = a,\ \varphi'(0) = \alpha_0$，而 $\theta(t)$ 是 (E) 以 $\theta(0) = a,\ \theta'(0) = \alpha$ 且 $|\alpha - \alpha_0|$ 充分小的解。故 $\theta(t)$ 也在 $[0, 1]$ 上存在。
+
+\item 由
+\begin{equation*}
+\frac{\dd^2}{\dd t^2}\theta(t, \alpha) = f(t, \theta(t, \alpha), \theta'(t, \alpha)) \tag{3}
+\end{equation*}
+和 $f \in C^1([0, 1] \times \R \times \R)$，根据解对初值的连续可微性，$\theta(t, \alpha)$ 关于 $\alpha$ 可微。对 (3) 两边同时关于 $\alpha$ 求导，得到
+\begin{equation*}
+\frac{\partial^2}{\partial t^2}\frac{\partial \theta}{\partial \alpha}(t, \alpha)
+= \frac{\partial f}{\partial x}(t, \theta(t, \alpha), \theta'(t, \alpha))\frac{\partial \theta}{\partial \alpha}(t, \alpha)
++ \frac{\partial f}{\partial y}(t, \theta(t, \alpha), \theta'(t, \alpha))\frac{\partial}{\partial t}\frac{\partial \theta}{\partial \alpha}(t, \alpha). \tag{4}
+\end{equation*}
+由 $f(t, x, y)$ 可微，从而是局部 Lipschitz 的。因此，(E) 的初值问题的解是唯一的。故当 $\alpha = \alpha_0$ 时，$\theta(t, \alpha_0) = \varphi(t),\ \frac{\dd}{\dd t}\theta(t, \alpha_0) = \varphi'(t)$。因此，在 (4) 中令 $\alpha = \alpha_0$，得
+\begin{equation*}
+\begin{cases}
+u''(t) = \dfrac{\partial f}{\partial x}(t, \varphi(t), \varphi'(t))u(t) + \dfrac{\partial f}{\partial y}(t, \varphi(t), \varphi'(t))u'(t), \\[8pt]
+u(0) = 0,\quad u'(0) = 1.
+\end{cases} \tag{5}
+\end{equation*}
+
+\item 由于 $u(0) = 0,\ u'(0) = 1$ 知存在 $\bar{x} > 0$，s.t. 在 $(0, \bar{x}]$ 上 $u > 0$。下证任意的 $t \in (0, 1]$ 都有 $u(t) > 0$。否则存在 $t_1 \leqslant 1$ 使得任意的 $0 < t < t_1$ 都有 $u(t) > 0$ 但 $u(t_1) = 0$。令 $v(t) = u'(t)$，则
+\[
+v'(t) - \frac{\partial f}{\partial y}(t, \varphi(t), \varphi'(t))v(t) = \frac{\partial f}{\partial x}(t, \varphi(t), \varphi'(t))u(t).
+\]
+这是一个一阶线性方程。可以解得
+\[
+v(t) = \int_0^t \e^*\frac{\partial f}{\partial x}u(s)\dd s
+\]
+（原文如此；此处 $\e^*$ 略记积分因子，且漏写了初值项 $v(0)\exp\bigl(\int_0^t \frac{\partial f}{\partial y}\dd \tau\bigr) = \exp\bigl(\int_0^t \frac{\partial f}{\partial y}\dd \tau\bigr) > 0$，仍得 $v(t) > 0$）。故 $v(t) = u'(t) > 0,\ \forall t \in [0, t_1]$。从而
+\[
+u(t_1) = \int_0^{t_1} u'(s)\dd s > 0,
+\]
+矛盾。再利用公式可得 $v(t) > 0,\ \forall t \in [0, 1]$。特别地，$u(1) = \theta(1, \alpha_0) > 0$（原文如此；应为 $u(1) = \frac{\partial \theta}{\partial \alpha}(1, \alpha_0) > 0$）。
+
+\item 令 $F(\alpha, \beta) = \theta(1, \alpha) - \beta$，则 $F(\alpha_0, b) = 0$。由隐函数定理，只要证明 $F'_\alpha(1, \alpha_0) > 0$（原文如此；应为 $F'_\alpha(\alpha_0, b) > 0$），此时任意的 $|\beta - b|$ 充分小，都存在 $\alpha = \alpha(\beta)$ 使得 $\theta(1, \alpha) = \beta$。而 $F'_\alpha(1, \alpha_0) = u(1, \alpha_0) > 0$（原文如此；应为 $u(1) > 0$）。令 $\theta$ 是
+\[
+\begin{cases}
+x'' = f(t, x, x'), \\
+x(0) = \alpha,\ x'(0) = \alpha(\beta)
+\end{cases}
+\]
+（原文如此；$x(0)$ 应为 $a$）的解，则 $\theta(1) = \beta$。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{评注.}\quad 本题较为综合，其中技巧多为 S-L 边值问题的证明过程中所见。
+\begin{enumerate}[label=\arabic*.]
+\item 指出连续依赖性即可得 5 分，未指出连续依赖仅说明 $f$ 连续不得分，误用解对初值的连续可微性不得分。事实上本题实际应用的为课本定理 4.5。
+\item 未指出由于解对初值的可微性从而可求导不扣分，实际应当写明；仅方程形式写对得 7 分，方程形式写对且初值正确得 8 分，指出由于解的唯一性从而在 $\alpha = \alpha_0$ 时 $\theta$ 即为 $\varphi$ 得 10 分。
+\item 方法与参考解答类似，但实际证明过程出现漏洞得 5 分；第二问中方程写错但第三问方法可直接照搬至正确方程酌情扣分。使用其他方法但有严重错误不得分。
+\item 未明确指出由于 $u$ 在初值处导数严格大于 $0$ 从而 $u(1, \alpha_0) > 0$ 得 2 分。
+\end{enumerate}
+\end{examans}
+
+\end{enumerate}
+
+\end{document}

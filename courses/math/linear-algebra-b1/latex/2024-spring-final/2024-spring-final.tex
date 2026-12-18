@@ -1,0 +1,471 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2024 年春季学期线性代数 B1 期末试卷}
+
+注：若无特别说明，所有问题均在复数域 $\C$ 中考虑。
+
+\section*{一、填空题【每小题 5 分，共 30 分】}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+考虑 $\R^3$ 中的线性变换 $\mathcal{A}(x, y, z)^{\mathrm{T}} = (-x + y + 2z,\, 2x + 2y - 2z,\, x + 5y + z)^{\mathrm{T}}$。则 $\mathcal{A}$ 将 $\R^3$ 映射后的像的集合是 $\R^3$ 的子空间，称为 $\mathcal{A}$ 的像空间，记为 $\operatorname{Im}(\mathcal{A})$。给出 $\operatorname{Im}(\mathcal{A})$ 的任意一组基 \underline{\hspace{4cm}}。
+\end{examq}
+\begin{examans}
+注意到 $\operatorname{Im}(\mathcal{A})$ 中任意一个元素都可以被表示为如下三个向量的线性组合：
+\[
+\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}, \qquad
+\begin{pmatrix} 1 \\ 2 \\ 5 \end{pmatrix}, \qquad
+\begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}.
+\]
+所以这个向量组的极大无关组就是 $\operatorname{Im}(\mathcal{A})$ 的一组基。经验证，从这三个向量中任意取两个向量都是极大无关组，所以任取其中两个向量都可以（例如 $\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}, \begin{pmatrix} 1 \\ 2 \\ 5 \end{pmatrix}$）。
+\end{examans}
+
+\item
+\begin{examq}
+已知 $P^{-1}AP = \diag(1, 2, 3)$，其中 $P = \begin{pmatrix} \alpha & \beta & \gamma \end{pmatrix}$。取 $Q = \begin{pmatrix} \alpha - \beta & \beta & \beta + \gamma \end{pmatrix}$，则 $Q^{-1}AQ =$ \underline{\hspace{3.5cm}}。
+\end{examq}
+\begin{examans}
+由条件可以得到
+\[
+A\begin{pmatrix} \alpha & \beta & \gamma \end{pmatrix}
+= \begin{pmatrix} \alpha & \beta & \gamma \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}
+\implies
+\begin{cases}
+A\alpha = \alpha, \\
+A\beta = 2\beta, \\
+A\gamma = 3\gamma,
+\end{cases}
+\]
+从而
+\[
+\begin{cases}
+A(\alpha - \beta) = \alpha - 2\beta = (\alpha - \beta) - \beta, \\
+A\beta = 2\beta, \\
+A(\beta + \gamma) = 2\beta + 3\gamma = -\beta + 3(\beta + \gamma).
+\end{cases}
+\]
+即
+\[
+A\begin{pmatrix} \alpha - \beta & \beta & \beta + \gamma \end{pmatrix}
+= \begin{pmatrix} \alpha - \beta & \beta & \beta + \gamma \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \\ -1 & 2 & -1 \\ 0 & 0 & 3 \end{pmatrix}.
+\]
+故
+\[
+Q^{-1}AQ = \begin{pmatrix} 1 & 0 & 0 \\ -1 & 2 & -1 \\ 0 & 0 & 3 \end{pmatrix}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+已知矩阵 $A = \begin{pmatrix} 1 & -1 & 1 \\ 2 & x & -2 \\ -2 & -2 & y \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 & & \\ & z & \\ & & 2 \end{pmatrix}$ 相似，则 $z =$ \underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+因为 $A$ 与 $B$ 相似，所以它们拥有相同的特征值。注意到 $2$ 是 $B$ 的一个二重特征值，则 $2$ 也是 $A$ 的一个特征值，代数重数至少为 $2$。又因为 $A$ 可相似对角化（$B$ 是对角阵），所以 $A$ 的特征值 $2$ 的几何重数至少为 $2$，从而有
+\[
+\rank(A - 2I) \leqslant 1,
+\]
+即 $A - 2I$ 的每行成比例，所以得到
+\[
+\begin{cases} x - 2 = 2, \\ y - 2 = 2, \end{cases}
+\implies
+\begin{cases} x = 4, \\ y = 4. \end{cases}
+\]
+再根据 $\operatorname{tr}(A) = \operatorname{tr}(B)$ 可以得到 $4 + z = 9$，于是 $z = 5$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $A$ 为 $3$ 阶方阵，满足 $\det(A + cI_3) = 0,\ (c = 1, 2, 3)$。则对任意的 $k$，$\det(A + kI_3) =$ \underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+由题，$A$ 的特征值是 $-1, -2, -3$，从而 $A + kI_3$ 的特征值为 $k - 1, k - 2, k - 3$，于是
+\[
+\det(A + kI_3) = (k - 1)(k - 2)(k - 3).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设欧氏空间 $V$ 在基 $\alpha_1, \alpha_2, \alpha_3$ 下的度量矩阵为 $\begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & 1 \\ 0 & 1 & 4 \end{pmatrix}$。考虑 $V$ 中向量 $\beta = \alpha_1 + 2\alpha_2 - \alpha_3$。则 $\beta$ 的长度为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\langle \beta, \beta \rangle
+&= \langle \alpha_1 + 2\alpha_2 - \alpha_3,\, \alpha_1 + 2\alpha_2 - \alpha_3 \rangle \\
+&= \langle \alpha_1,\, \alpha_1 + 2\alpha_2 - \alpha_3 \rangle + 2\langle \alpha_2,\, \alpha_1 + 2\alpha_2 - \alpha_3 \rangle - \langle \alpha_3,\, \alpha_1 + 2\alpha_2 - \alpha_3 \rangle \\
+&= \langle \alpha_1, \alpha_1 \rangle + 2\langle \alpha_1, \alpha_2 \rangle + 2\langle \alpha_2, \alpha_1 \rangle + 2\langle \alpha_2, \alpha_2 \rangle - 2\langle \alpha_2, \alpha_3 \rangle - 2\langle \alpha_3, \alpha_2 \rangle + \langle \alpha_3, \alpha_3 \rangle \\
+&= 5.
+\end{align*}
+（原文如此；此处展开项中 $\langle \alpha_2, \alpha_2 \rangle$ 的系数应为 $4$，且略去了为零的 $-\langle \alpha_1, \alpha_3 \rangle - \langle \alpha_3, \alpha_1 \rangle$，正确计算仍得 $1 - 2 - 2 + 8 - 2 - 2 + 4 = 5$。）
+
+于是 $|\beta| = \sqrt{5}$。
+\end{examans}
+
+\item
+\begin{examq}
+已知实二次型 $x_1^2 + 2x_2^2 + 2x_3^2 + tx_1x_2 - x_1x_3 + x_2x_3$ 正定。则参数 $t$ 的取值范围是 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+二次型对应的矩阵为
+\[
+\begin{pmatrix}
+1 & \frac{t}{2} & -\frac{1}{2} \\[2pt]
+\frac{t}{2} & 2 & \frac{1}{2} \\[2pt]
+-\frac{1}{2} & \frac{1}{2} & 2
+\end{pmatrix}.
+\]
+依次计算顺序主子式，根据顺序主子式全大于零得到
+\[
+\begin{cases}
+1 > 0, \\[2pt]
+2 - \dfrac{t^2}{4} > 0, \\[4pt]
+-\dfrac{1}{8}(4t^2 + 2t - 26) > 0.
+\end{cases}
+\]
+解得 $\dfrac{-1 - \sqrt{105}}{4} < t < \dfrac{-1 + \sqrt{105}}{4}$。
+\end{examans}
+\end{enumerate}
+
+\section*{二、判断题【每小题 5 分（判断正误 2 分，理由 3 分），共 20 分】}
+
+判断下列命题是否正确，并简要说明理由或举出反例。
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+设 $A$ 是 $n$ 阶实对称矩阵，则 $A$ 与它的伴随矩阵 $A^*$ 必相合。
+\end{examq}
+\begin{examans}
+错误的。
+
+考虑 $A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$，则 $A^* = O$，秩不相同，从而不相合。（一般地，对 $n \ge 2$ 可取 $A = \diag(1, 0, \dots, 0)$。）
+\end{examans}
+
+\item
+\begin{examq}
+设 $V$ 是 $n$ 维线性空间，$\mathcal{A}$ 是 $V$ 上的线性变换。若 $\mathcal{A}$ 在 $V$ 的任意基下的矩阵都相等，则 $\mathcal{A}$ 是 $V$ 上的数乘变换。
+\end{examq}
+\begin{examans}
+正确的。
+
+设 $\mathcal{A}$ 在一组基下的矩阵为 $A$，则由条件可知对任意的可逆矩阵 $P$，有 $A = PAP^{-1}$，于是 $AP = PA$，所以 $A$ 是对角阵。（原文如此；由对任意可逆矩阵 $P$ 有 $AP = PA$ 应进一步推出 $A$ 是数量矩阵 $kI$。）
+\end{examans}
+
+\item
+\begin{examq}
+设 $A, B$ 为 $n$ 阶正交矩阵，满足 $|A| + |B| = 0$。则 $|A + B| = 0$。
+\end{examq}
+\begin{examans}
+正确的。
+\begin{align*}
+|A + B| &= |BB^{\mathrm{T}} \cdot A + B \cdot A^{\mathrm{T}}A| \\
+&= |B|\,|B^{\mathrm{T}} + A^{\mathrm{T}}|\,|A| \\
+&= -|A|^2 |B + A| \\
+&= -|A + B|,
+\end{align*}
+所以得到 $|A + B| = 0$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $M = \begin{pmatrix} A & B \\ B^{\mathrm{T}} & D \end{pmatrix}$ 为实对称正定矩阵，其中 $A, D$ 皆为 $n$ 阶方阵。则有 $|M| \le |A||D|$，且等号成立当且仅当 $B = O$。
+\end{examq}
+\begin{examans}
+正确的。
+
+对 $M$ 做合同变换如下（下面用到了 $A$ 是一个对称矩阵）：
+\[
+\begin{pmatrix} I & 0 \\ -B^{\mathrm{T}}A^{-1} & I \end{pmatrix}
+\begin{pmatrix} A & B \\ B^{\mathrm{T}} & D \end{pmatrix}
+\begin{pmatrix} I & -A^{-1}B \\ 0 & I \end{pmatrix}
+= \begin{pmatrix} A & 0 \\ 0 & D - B^{\mathrm{T}}A^{-1}B \end{pmatrix}.
+\]
+因为 $M$ 是正定的，所以 $N = \begin{pmatrix} A & 0 \\ 0 & D - B^{\mathrm{T}}A^{-1}B \end{pmatrix}$ 也是正定的，这就要求 $A > 0,\ D - B^{\mathrm{T}}A^{-1}B > 0$。注意到在上述合同变换中用到的可逆矩阵 $\begin{pmatrix} I & 0 \\ -B^{\mathrm{T}}A^{-1} & I \end{pmatrix}$ 的行列式是 $1$，所以有
+\[
+|M| = |N| = |A|\,|D - B^{\mathrm{T}}A^{-1}B|.
+\]
+那么我们要证明的结论就等价于证明
+\[
+|D - B^{\mathrm{T}}A^{-1}B| < |D|.
+\]
+（原文如此；应为 $\leqslant$，且等号成立当且仅当 $B = O$。）
+
+因为 $D - B^{\mathrm{T}}A^{-1}B$ 是正定的，所以 $D = (D - B^{\mathrm{T}}A^{-1}B) + B^{\mathrm{T}}A^{-1}B$ 也是正定的。记 $\tilde{A} = B^{\mathrm{T}}A^{-1}B$，并将它相合到规范型，即 $P^{\mathrm{T}}\tilde{A}P = I$（原文如此；注：$\tilde{A}$ 一般仅半正定，应存在可逆阵 $P$ 使 $P^{\mathrm{T}}\tilde{A}P = \diag(I_r, O)$，其中 $r = \rank(\tilde{A}) = \rank(B)$）。我们要证明的结论等价于证明
+\[
+|P^{\mathrm{T}}DP - I| < |P^{\mathrm{T}}DP|.
+\]
+注意到 $P^{\mathrm{T}}DP - I$ 与 $P^{\mathrm{T}}DP$ 仍然是正定的，所以它们的特征值全是正的，而 $P^{\mathrm{T}}DP - I$ 的特征值是 $P^{\mathrm{T}}DP$ 的特征值减一，所以 $|P^{\mathrm{T}}DP - I| < |P^{\mathrm{T}}DP|$ 成立。（对一般的 $P^{\mathrm{T}}\tilde{A}P = \diag(I_r, O)$，令 $S = P^{\mathrm{T}}DP - \diag(I_r, O) > 0$，则 $S^{-1/2}(S + \diag(I_r, O))S^{-1/2} = I + S^{-1/2}\diag(I_r, O)S^{-1/2}$ 的特征值均 $\geqslant 1$，故 $|S| \leqslant |P^{\mathrm{T}}DP|$，等号成立当且仅当 $r = 0$，即 $B = O$。）
+\end{examans}
+\end{enumerate}
+
+\section*{三、【5+10=15 分】}
+
+\begin{examq}
+设 $\R^3$ 中的线性变换 $\mathcal{A}$ 将
+\[
+\alpha_1 = (0, 0, 1)^{\mathrm{T}}, \quad \alpha_2 = (0, 1, 1)^{\mathrm{T}}, \quad \alpha_3 = (1, 1, 1)^{\mathrm{T}}
+\]
+变换到
+\[
+\beta_1 = (-3, 1, 0)^{\mathrm{T}}, \quad \beta_2 = (-3, -1, 0)^{\mathrm{T}}, \quad \beta_3 = (5, 1, 4)^{\mathrm{T}}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\mathcal{A}$ 在基 $\alpha_1, \alpha_2, \alpha_3$ 下的矩阵 $A$。
+\item 求 $\R^3$ 中的另一组基 $\xi_1, \xi_2, \xi_3$，使得 $\mathcal{A}$ 在 $\xi_1, \xi_2, \xi_3$ 下的矩阵为对角阵 $C$，并写出 $C$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 由
+\[
+\mathcal{A}\begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix}
+= \begin{pmatrix} \beta_1 & \beta_2 & \beta_3 \end{pmatrix}
+= \begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix} A,
+\]
+于是
+\begin{align*}
+A &= \begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix}^{-1} \begin{pmatrix} \beta_1 & \beta_2 & \beta_3 \end{pmatrix} \\
+&= \begin{pmatrix} 0 & -1 & 1 \\ -1 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}
+   \begin{pmatrix} -3 & -3 & 5 \\ 1 & -1 & 1 \\ 0 & 0 & 4 \end{pmatrix} \\
+&= \begin{pmatrix} -1 & 1 & 3 \\ 4 & 2 & -4 \\ -3 & -3 & 5 \end{pmatrix}.
+\end{align*}
+
+\item 计算得 $A$ 的特征值为 $6, 2, -2$，三个特征值对应的特征向量分别是
+\[
+x_1 = \begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix}, \qquad
+x_2 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \qquad
+x_3 = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}.
+\]
+所以
+\begin{align*}
+\xi_1 &= \begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix} x_1 = \begin{pmatrix} 3 \\ 1 \\ 2 \end{pmatrix}, \\
+\xi_2 &= \begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix} x_2 = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}, \\
+\xi_3 &= \begin{pmatrix} \alpha_1 & \alpha_2 & \alpha_3 \end{pmatrix} x_3 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},
+\end{align*}
+对应的对角阵为
+\[
+C = \begin{pmatrix} 6 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & -2 \end{pmatrix}.
+\]
+\end{enumerate}
+\end{examans}
+
+\section*{四、【2+8=10 分】}
+
+\begin{examq}
+记 $V$ 为所有的 $2$ 阶实对称方阵构成的实线性空间。对于 $V$ 中任意两个矩阵，定义
+\[
+(A, B) = \operatorname{tr}(AB)
+\]
+易知 $(V, (\cdot, \cdot))$ 构成一个欧氏空间。
+\begin{enumerate}[label=(\arabic*)]
+\item 考虑 $V$ 中向量 $A_1 = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$，$A_2 = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$。将 $A_1, A_2$ 扩充成 $V$ 的一组基 $\Gamma_1$。
+\item 利用 Schmidt 正交化，从 $\Gamma_1$ 构造 $V$ 的一组标准正交基 $\Gamma_2$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 答案很多，一个可行的答案是取 $A_3 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$，即 $\Gamma_1 = \{A_1, A_2, A_3\}$。
+
+\item 进行 Schmidt 正交化与单位化：
+\begin{align*}
+C_1 &= \frac{A_1}{|A_1|} = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \\
+B_2 &= A_2 - \langle A_2, C_1 \rangle C_1 = \frac{1}{3}\begin{pmatrix} -2 & 1 \\ 1 & 3 \end{pmatrix}, \\
+C_2 &= \frac{B_2}{|B_2|} = \frac{1}{\sqrt{15}}\begin{pmatrix} -2 & 1 \\ 1 & 3 \end{pmatrix}, \\
+B_3 &= A_3 - \langle A_3, C_1 \rangle C_1 - \langle A_3, C_2 \rangle C_2 = \frac{1}{5}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}, \\
+C_3 &= \frac{B_3}{|B_3|} = \frac{1}{\sqrt{10}}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}.
+\end{align*}
+综上，
+\[
+\Gamma_2 = \left\{
+\frac{1}{\sqrt{3}}\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix},\;
+\frac{1}{\sqrt{15}}\begin{pmatrix} -2 & 1 \\ 1 & 3 \end{pmatrix},\;
+\frac{1}{\sqrt{10}}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}
+\right\}.
+\]
+需要注意的是，这个答案是唯一的，至多相差正负号。
+\end{enumerate}
+\end{examans}
+
+\section*{五、【12+5=17 分】}
+
+\begin{examq}
+考虑二次曲面
+\begin{equation*}
+x^2 - y^2 - 4xz - 4yz + 2y + z = 0 \tag{$\star$}
+\end{equation*}
+\begin{enumerate}[label=(\arabic*)]
+\item 通过旋转和平移变换将 $(\star)$ 化为标准形式，写清楚变换过程和最后的标准方程，并指出该曲面的类型。
+\item 求 (1) 中所用旋转变换的旋转轴的方向及旋转角度。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 二次曲面所有二次项对应的矩阵为
+\[
+A = \begin{pmatrix} 1 & 0 & -2 \\ 0 & -1 & -2 \\ -2 & -2 & 0 \end{pmatrix}.
+\]
+经计算得到 $A$ 的特征值是 $3, -3, 0$，它们对应的特征向量为
+\[
+x_1 = \begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix}, \qquad
+x_2 = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}, \qquad
+x_3 = \begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}.
+\]
+经过标准正交化得到一组标准正交基为
+\[
+e_1 = \begin{pmatrix} \frac{2}{3} \\[2pt] \frac{1}{3} \\[2pt] -\frac{2}{3} \end{pmatrix}, \qquad
+e_2 = \begin{pmatrix} \frac{1}{3} \\[2pt] \frac{2}{3} \\[2pt] \frac{2}{3} \end{pmatrix}, \qquad
+e_3 = \begin{pmatrix} \frac{2}{3} \\[2pt] -\frac{2}{3} \\[2pt] \frac{1}{3} \end{pmatrix}.
+\]
+令 $P = \begin{pmatrix} e_1 & e_2 & e_3 \end{pmatrix} = \dfrac{1}{3}\begin{pmatrix} 2 & 1 & 2 \\ 1 & 2 & -2 \\ -2 & 2 & 1 \end{pmatrix}$，考虑换元
+\[
+\begin{pmatrix} x \\ y \\ z \end{pmatrix} = P \begin{pmatrix} \bar{x} \\ \bar{y} \\ \bar{z} \end{pmatrix}.
+\]
+这是一个旋转变换（可验证 $P$ 正交且 $\det P = 1$），则 $(\star)$ 式化为
+\[
+3\bar{x}^2 - 3\bar{y}^2 + 2\bar{y} - \bar{z} = 0.
+\]
+配方得到
+\begin{equation*}
+3\bar{x}^2 - 3\left(\bar{y} - \frac{1}{3}\right)^2 - \left(\bar{z} - \frac{1}{3}\right) = 0. \tag{$\star\star$}
+\end{equation*}
+考虑平移
+\[
+\tilde{x} = \bar{x}, \qquad \tilde{y} = \bar{y} - \frac{1}{3}, \qquad \tilde{z} = \bar{z} - \frac{1}{3},
+\]
+则 $(\star\star)$ 化为
+\[
+3\tilde{x}^2 - 3\tilde{y}^2 = \tilde{z}.
+\]
+于是上述二次曲面是双曲抛物面。
+
+\item 经计算，(1) 中的矩阵 $P$ 的特征值为 $1,\; \dfrac{1}{3} + \dfrac{2\sqrt{2}}{3}\ii,\; \dfrac{1}{3} - \dfrac{2\sqrt{2}}{3}\ii$，其中特征值 $1$ 对应的特征向量为
+\[
+x = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}.
+\]
+则旋转轴方向为 $x = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$，旋转角度为 $\arccos\dfrac{1}{3}$。
+
+\medskip
+\noindent\textbf{注.}\quad 要验证一个矩阵是否为旋转矩阵只需要验证两件事：
+\begin{enumerate}[label=\roman*:]
+\item 这个矩阵是否为正交阵；
+\item 这个矩阵的行列式是否为 $1$。
+\end{enumerate}
+换言之，旋转矩阵就是行列式为 $1$ 的正交矩阵。特别地，对于三阶矩阵而言，旋转轴就是特征值 $1$ 对应的特征向量（三阶旋转矩阵一定有特征值 $1$，更一般地，奇数阶旋转矩阵一定有特征值 $1$）；除 $1$ 之外，三阶旋转矩阵还有另外两个共轭特征值，它们可以写作 $\cos\theta \pm \ii\sin\theta$，这里的 $\theta$ 就是旋转角。
+\end{enumerate}
+\end{examans}
+
+\section*{六、【8 分】}
+
+\begin{examq}
+考虑实对角阵 $A = \begin{pmatrix} a_1 & & & \\ & a_2 & & \\ & & \ddots & \\ & & & a_n \end{pmatrix}$，其中 $a_1 > a_2 > \cdots > a_n > 0$。设 $P, Q$ 为 $n$ 阶正交矩阵，且 $PA = AQ$。证明：$P = Q$。
+\end{examq}
+\begin{examans}
+注意到正交矩阵的行向量组与列向量组都是 $\R^n$ 的标准正交基，所以我们可以考虑比较 $PA$ 与 $AQ$ 的列向量模长或行向量模长。以行向量模长为例，先来比较第一行：
+\[
+\sum_{j=1}^{n} a_j^2 p_{1j}^2 = a_1^2.
+\]
+但是，注意到我们可以对左边进行如下放缩：
+\[
+\sum_{j=1}^{n} a_j^2 p_{1j}^2 \leqslant a_1^2 \sum_{j=1}^{n} p_{1j}^2 = a_1^2,
+\]
+其中等号成立当且仅当 $p_{1j} = 0,\ j = 2, \dots, n$。于是我们就得到了 $p_{1j} = 0,\ j = 2, \dots, n$，且 $|p_{11}| = 1$，于是 $p_{i1} = 0,\ i = 2, \dots, n$。按照这个方法继续归纳下去就可以得到 $P$ 是一个对角阵；同样地，$Q$ 也是一个对角阵。结合 $a_i > 0$ 就能得到 $P = Q$。
+\end{examans}
+
+\end{document}

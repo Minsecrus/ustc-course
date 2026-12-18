@@ -10,7 +10,7 @@
 | [二阶线性椭圆方程](/math/linear-elliptic-pde/) | 3 | 2021–2023 |
 | [微分方程 2（现代偏微分方程）](/math/modern-pde/) | 9 | 2014–2025 |
 | [非线性椭圆方程](/math/nonlinear-elliptic-pde/) | 1 | 2020–2020 |
-| [常微分方程与偏微分方程](/math/ode-and-pde/) | 10 | 2012–2024 |
+| [常微分方程与偏微分方程](/math/ode-and-pde/) | 11 | 2012–2024 |
 | [实分析（含 H）](/math/real-analysis/) | 11 | 2015–2026 |
 
 ## 几何与拓扑
@@ -35,11 +35,11 @@
 | :--- | :---: | :---: |
 | [高等概率论](/math/advanced-probability/) | 1 | 2015–2015 |
 | [应用随机过程（数院）](/math/applied-stochastic-processes-sms/) | 1 | 2016–2016 |
-| [实用随机过程（管院统计系）](/math/applied-stochastic-processes-stat/) | 4 | 2019–2026 |
+| [实用随机过程（管院统计系）](/math/applied-stochastic-processes-stat/) | 11 | 2011–2026 |
 | [贝叶斯统计](/math/bayesian-statistics/) | 1 | 2025–2025 |
 | [概率极限理论](/math/limit-theory-of-probability/) | 2 | 2023–2025 |
 | [数理统计（数院）](/math/mathematical-statistics-sms/) | 1 | 2018–2018 |
-| [数理统计（管院统计系）](/math/mathematical-statistics-stat/) | 1 | 2024–2024 |
+| [数理统计（管院统计系）](/math/mathematical-statistics-stat/) | 3 | 2021–2024 |
 | [多元统计分析](/math/multivariate-statistical-analysis/) | 1 | — |
 | [非参数统计](/math/nonparametric-statistics/) | 1 | 2023–2023 |
 | [概率论（数院）](/math/probability-sms/) | 15 | 2013–2026 |
@@ -47,7 +47,7 @@
 | [回归分析（管院统计系）](/math/regression-analysis-stat/) | 1 | 2021–2021 |
 | [其它概率统计课程](/math/statistics-misc/) | 2 | 2023–2024 |
 | [随机过程（本研贯通，数院）](/math/stochastic-processes-sms/) | 4 | 2021–2025 |
-| [时间序列分析](/math/time-series-analysis/) | 2 | 2017–2021 |
+| [时间序列分析](/math/time-series-analysis/) | 3 | 2017–2021 |
 
 ## 代数与数论
 
@@ -82,9 +82,9 @@
 | [复变函数（A/B）](/math/complex-functions/) | 4 | 2018–2022 |
 | [数学物理方程（A/B）](/math/equations-of-mathematical-physics/) | 10 | 2014–2021 |
 | [线性代数 A1](/math/linear-algebra-a1/) | 2 | 2014–2023 |
-| [线性代数 A2](/math/linear-algebra-a2/) | 4 | 2014–2024 |
-| [线性代数 B1](/math/linear-algebra-b1/) | 6 | 2022–2026 |
-| [线性代数 B2](/math/linear-algebra-b2/) | 1 | 2020–2020 |
+| [线性代数 A2](/math/linear-algebra-a2/) | 5 | 2014–2026 |
+| [线性代数 B1](/math/linear-algebra-b1/) | 10 | 2019–2026 |
+| [线性代数 B2](/math/linear-algebra-b2/) | 2 | 2020–2023 |
 | [数学分析 A1](/math/mathematical-analysis-a1/) | 17 | 2015–2026 |
 | [数学分析 A2](/math/mathematical-analysis-a2/) | 23 | 2016–2026 |
 | [数学分析 A3](/math/mathematical-analysis-a3/) | 13 | 2016–2026 |

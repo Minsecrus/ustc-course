@@ -1,0 +1,156 @@
+---
+title: "2024 年春季学期实用随机过程期中试卷参考解答"
+---
+
+# 2024 年春季学期实用随机过程期中试卷参考解答
+
+<div class="exam-links">
+
+[试题](/math/applied-stochastic-processes-stat/2024-spring-midterm) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2024-spring-midterm-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2024-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2024-spring-midterm/2024-spring-midterm.tex)
+
+</div>
+
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>利用指数分布的性质 <span class="tex-math tex-display">X_1 \sim \operatorname{Exp}(\lambda_1), \qquad X_2 \sim \operatorname{Exp}(\lambda_2),</span> 则有 <span class="tex-math tex-display">P(X_1 &lt; X_2) = \frac{\lambda_1}{\lambda_1 + \lambda_2}</span> 和 <span class="tex-math tex-display">\min\{X_1, X_2\} \sim \operatorname{Exp}(\lambda_1 + \lambda_2).</span> 设顾客 <span class="tex-math">B</span> 与 <span class="tex-math">C</span> 的服务时长分别为 <span class="tex-math">X_1</span> 与 <span class="tex-math">X_2</span>，则 <span class="tex-math tex-display">\begin{align*}
+  \mathbb{E}[\text{顾客 $\mathrm{A}$ 在系统中滞留的时间}]
+  &amp;= \mathbb{E}[\text{顾客 $\mathrm{A}$ 在系统中滞留的时间} \mid \mathrm{B}\text{ 比 }\mathrm{C}\text{ 先走}]\,P(\mathrm{B}\text{ 比 }\mathrm{C}\text{ 先走}) \\
+  &amp;\quad + \mathbb{E}[\text{顾客 $\mathrm{A}$ 在系统中滞留的时间} \mid \mathrm{C}\text{ 比 }\mathrm{B}\text{ 先走}]\,P(\mathrm{C}\text{ 比 }\mathrm{B}\text{ 先走}) \\
+  &amp;= \left(\frac{1}{\lambda_1 + \lambda_2} + \frac{1}{\lambda_1}\right)\cdot \frac{\lambda_1}{\lambda_1 + \lambda_2}
+     + \left(\frac{1}{\lambda_1 + \lambda_2} + \frac{1}{\lambda_2}\right)\cdot \frac{\lambda_2}{\lambda_1 + \lambda_2} \\
+  &amp;= \frac{3}{\lambda_1 + \lambda_2}.
+\end{align*}</span></p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>服务时间 <span class="tex-math">G</span> 的密度为 <span class="tex-math tex-display">g(x) = \begin{cases}
+      \dfrac{1}{2}, &amp; 1 &lt; x &lt; 3, \\[6pt]
+      0, &amp; \text{其他}.
+    \end{cases}</span> 其分布函数为（原文如此） <span class="tex-math tex-display">G(x) = \begin{cases}
+      1, &amp; x &lt; 1, \\[4pt]
+      \dfrac{x-1}{2}, &amp; 1 \le x \le 2, \\[6pt]
+      0, &amp; x &gt; 2.
+    \end{cases}</span> 则服务时间的生存函数为（原文如此） <span class="tex-math tex-display">\bar{G}(x) = 1 - G(x) = \begin{cases}
+      0, &amp; x &lt; 1, \\[4pt]
+      \dfrac{3-x}{2}, &amp; 1 \le x \le 2, \\[6pt]
+      1, &amp; x &gt; 2.
+    \end{cases}</span> 于 <span class="tex-math">(0, 4]</span> 中 <span class="tex-math">s</span> 时刻到达，且于时刻 <span class="tex-math">5</span> 未被服务完毕的概率为 <span class="tex-math tex-display">P_1(s) = \begin{cases}
+      \bar{G}(5-s), &amp; s \le 4, \\[4pt]
+      0, &amp; s &gt; 4
+    \end{cases}
+    = \begin{cases}
+      \dfrac{s-2}{2}, &amp; 2 \le s \le 4, \\[6pt]
+      0, &amp; \text{其他}.
+    \end{cases}</span> 则由分类 Poisson 过程有 <span class="tex-math tex-display">M_1 \sim \mathrm{P}\!\left(\lambda \int_0^5 P_1(s)\,\mathrm{d}s\right) = \mathrm{P}(5).</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>于 <span class="tex-math">(0, 4]</span> 中 <span class="tex-math">s</span> 时刻到达，且于 <span class="tex-math">(4, 5]</span> 内被服务完毕的概率为 <span class="tex-math tex-display">P_2(s) = \begin{cases}
+      1, &amp; 0 &lt; s \le 2, \\[4pt]
+      G(5-s), &amp; 2 &lt; s \le 4, \\[4pt]
+      0, &amp; s &gt; 4
+    \end{cases}
+    = \begin{cases}
+      1, &amp; 0 &lt; s \le 2, \\[4pt]
+      \dfrac{4-s}{2}, &amp; 2 &lt; s \le 4, \\[6pt]
+      0, &amp; s &gt; 4.
+    \end{cases}</span> 则由分类 Poisson 过程有 <span class="tex-math tex-display">M_2 \sim \mathrm{P}\!\left(\lambda \int_0^5 P_2(s)\,\mathrm{d}s\right) = \mathrm{P}(15).</span></p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>于 <span class="tex-math">(3, 4]</span> 中 <span class="tex-math">s</span> 时刻到达，且于时刻 <span class="tex-math">5</span> 未被服务完毕的概率为 <span class="tex-math tex-display">P_3(s) = \begin{cases}
+      0, &amp; s \le 3, \\[4pt]
+      \bar{G}(5-s), &amp; 3 &lt; s \le 4, \\[4pt]
+      0, &amp; s &gt; 4
+    \end{cases}
+    = \begin{cases}
+      0, &amp; s \le 3, \\[4pt]
+      \dfrac{s-2}{2}, &amp; 3 &lt; s \le 4, \\[6pt]
+      0, &amp; s &gt; 4.
+    \end{cases}</span> 则由分类 Poisson 过程有 <span class="tex-math tex-display">M_3 \sim \mathrm{P}\!\left(\lambda \int_0^5 P_3(s)\,\mathrm{d}s\right) = \mathrm{P}\!\left(\frac{15}{4}\right).</span></p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p>由分类 Poisson 过程，<span class="tex-math">M_1</span> 和 <span class="tex-math">M_2</span> 是独立的，<span class="tex-math">M_2</span> 和 <span class="tex-math">M_3</span> 也是独立的，而 <span class="tex-math">M_1</span> 和 <span class="tex-math">M_3</span> 不是独立的，因为原 Poisson 过程 <span class="tex-math">N(t)</span> 中的 <span class="tex-math">N(4)</span> 和 <span class="tex-math">N(4) - N(3)</span> 不是独立的.</p>
+</dd>
+</dl>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>这是一个非齐次 Poisson 过程 <span class="tex-math">N(t)</span>，有强度函数 <span class="tex-math tex-display">\lambda(t) = \begin{cases}
+      2, &amp; 0 &lt; t \le 3, \\
+      3, &amp; 3 &lt; t \le 6, \\
+      1, &amp; t &gt; 6.
+    \end{cases}</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p><span class="tex-math">N(4) - N(2) \sim \mathrm{P}\!\left(\int_2^4 \lambda(s)\,\mathrm{d}s\right) = \mathrm{P}(5)</span>，则 <span class="tex-math tex-display">P(N(4) - N(2) = 1) = 5\mathrm{e}^{-5}.</span></p>
+</dd>
+<dt><span>(3)</span></dt>
+<dd>
+<p>由独立增量性，两个事件是独立的，且 <span class="tex-math tex-display">N(6) - N(4) \sim \mathrm{P}\!\left(\int_4^6 \lambda(s)\,\mathrm{d}s\right) = \mathrm{P}(6),</span> 则 <span class="tex-math tex-display">P(N(4) - N(2) = 1,\, N(6) - N(4) = 1)
+    = P(N(4) - N(2) = 1)\,P(N(6) - N(4) = 1)
+    = 30\mathrm{e}^{-11}.</span></p>
+</dd>
+<dt><span>(4)</span></dt>
+<dd>
+<p><span class="tex-math">N(10) \sim \mathrm{P}\!\left(\int_0^{10} \lambda(s)\,\mathrm{d}s\right) = \mathrm{P}(19)</span>，则 <span class="tex-math tex-display">\mathbb{E}[N(10)] = 19.</span></p>
+</dd>
+</dl>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<dl class="exam-list">
+<dt><span>i.</span></dt>
+<dd>
+<p><span class="tex-math">s &lt; x</span> 时，</p>
+<p><span class="tex-math">A(t+x) &gt; s</span> 说明 <span class="tex-math">(t+x-s, t+x)</span> 时间段内不可能发生更新，则利用指数分布的无记忆性和生存函数 <span class="tex-math tex-display">\bar{F}(x) = \mathrm{e}^{-\lambda x}</span> 有 <span class="tex-math tex-display">\begin{align*}
+    &amp;\mathrm{P}(Y(t) &gt; x \mid A(t+x) &gt; s) \\
+    &amp;\quad = P\big((t, t+x)\text{ 时间段内不发生更新} \mid (t+x-s, t+x)\text{ 时间段内不发生更新}\big) \\
+    &amp;\quad = \frac{P\big((t, t+x)\text{ 时间段内不发生更新},\, (t+x-s, t+x)\text{ 时间段内不发生更新}\big)}{P\big((t+x-s, t+x)\text{ 时间段内不发生更新}\big)} \\
+    &amp;\quad = \frac{P\big((t, t+x)\text{ 时间段内不发生更新}\big)}{P\big((t+x-s, t+x)\text{ 时间段内不发生更新}\big)} \\
+    &amp;\quad = \frac{\bar{F}(x)}{\bar{F}(s)} \\
+    &amp;\quad = \mathrm{e}^{-\lambda(x-s)}.
+\end{align*}</span></p>
+</dd>
+<dt><span>ii.</span></dt>
+<dd>
+<p><span class="tex-math">x \le s &lt; t+x</span> 时，</p>
+<p><span class="tex-math">A(t+x) &gt; s</span> 就说明在时刻 <span class="tex-math">t+s</span>（原文如此）距离上一次更新的时间间隔大于 <span class="tex-math">s</span>，也就大于 <span class="tex-math">x</span>，所以 <span class="tex-math">(t, t+x)</span> 时间段内不可能发生更新，这就说明 <span class="tex-math">t</span> 时刻距离下一次更新的时间间隔大于 <span class="tex-math">x</span>，即 <span class="tex-math">Y(t) &gt; x</span> 必然发生， <span class="tex-math tex-display">\mathrm{P}(Y(t) &gt; x \mid A(t+x) &gt; s) = 1.</span></p>
+</dd>
+</dl>
+<p><strong>RK</strong>：更新间隔服从参数为 <span class="tex-math">\lambda</span> 的指数分布的更新过程事实上就是参数为 <span class="tex-math">\lambda</span> 的 Poisson 过程.</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>花样问题.</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>“121”有重叠“1”，“1”没有重叠；“212”有重叠“2”，“2”没有重叠，则 <span class="tex-math tex-display">\mathbb{E}[N_{121}] = \big(P^2(W_1 = 1)\,P(W_1 = 2)\big)^{-1} + \big(P(W_1 = 1)\big)^{-1} = 21,</span> <span class="tex-math tex-display">\mathbb{E}[N_{212}] = \big(P(W_1 = 1)\,P^2(W_1 = 2)\big)^{-1} + \big(P(W_1 = 2)\big)^{-1} = 14.</span></p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>花样“121”给花样“212”提供了花样“21”，并注意到“21”没有重叠，因此（原文如此） <span class="tex-math tex-display">\mathbb{E}[N_{212 \mid 121}] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{21}] = 21 - 6 = 15.</span> 类似的，花样“212”给花样“121”提供了花样“12”，并注意到“12”没有重叠，因此（原文如此） <span class="tex-math tex-display">\mathbb{E}[N_{121 \mid 212}] = \mathbb{E}[N_{121}] - \mathbb{E}[N_{12}] = 14 - 6 = 8.</span></p>
+</dd>
+<dt><span>(3)+(4)</span></dt>
+<dd>
+<p>设 <span class="tex-math">P_A = P(\text{花样“121”于花样“212”之前发生})</span>，<span class="tex-math">M = \min(N_{121}, N_{212})</span>. 对花样“121”是否于花样“212”之前发生取条件，有 <span class="tex-math tex-display">\begin{align*}
+    \mathbb{E}[N_{121}] &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121} - M] \\
+    &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121} - M \mid \text{花样“121”于花样“212”之前发生}](1 - P_A) \quad\text{（原文如此）} \\
+    &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121 \mid 212}](1 - P_A).
+\end{align*}</span> 类似的， <span class="tex-math tex-display">\mathbb{E}[N_{212}] = \mathbb{E}[M] + \mathbb{E}[N_{212 \mid 121}]\,P_A.</span> 最后（原文如此） <span class="tex-math tex-display">P_A = \frac{\mathbb{E}[N_{212}] + \mathbb{E}[N_{121 \mid 212}] - \mathbb{E}[N_{121}]}{\mathbb{E}[N_{212 \mid 121}] + \mathbb{E}[N_{121 \mid 212}]} = \frac{1}{23},</span> <span class="tex-math tex-display">\mathbb{E}[M] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{212 \mid 121}]\,P_A = \frac{307}{23}.</span></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div>

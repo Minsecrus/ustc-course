@@ -5,7 +5,7 @@
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
 | [新生入学考试（计算机）](/entrance/cs-entrance/) | 1 | 2023–2023 |
-| [新生入学考试（数学）](/entrance/math-entrance/) | 3 | 2014–2024 |
+| [新生入学考试（数学）](/entrance/math-entrance/) | 5 | 2014–2024 |
 | [新生入学考试（物理）](/entrance/physics-entrance/) | 4 | 2017–2023 |
 
 ## 招生考试

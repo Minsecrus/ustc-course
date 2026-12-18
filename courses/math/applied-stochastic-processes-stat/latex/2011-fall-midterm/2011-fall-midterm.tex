@@ -1,0 +1,378 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2011 年秋季学期实用随机过程期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（20 分）设 $\{N(t), t \ge 0\}$ 是速率为 $\lambda$ 的 Poisson 过程。以 $S_n$ 记第 $n$ 个事件发生的时刻，$s, t > 0$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\mathbb{E}[S_4 \mid N(1) = 2]$。
+\item 求 $\mathbb{E}[N(4) - N(2) \mid N(1) = 3]$。
+\item 在条件 $N(s + t) = n$ 下，求 $N(s)$ 的分布律。
+\item 求 $\mathrm{Cov}(N(s), N(s + t))$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）记 $X_i$ 为事件发生的时间间隔，则 $X_i \overset{\text{i.i.d.}}{\sim} \mathrm{Exp}(\lambda)$（$\forall i$），有
+\[
+  \mathbb{E}[S_4 \mid N(1) = 2] = \mathbb{E}[1 + X_3 + X_4] = 1 + \frac{2}{\lambda}.
+\]
+
+（2）由独立增量性，
+\[
+  \mathbb{E}[N(4) - N(2) \mid N(1) = 3] = \mathbb{E}[N(4) - N(2)] = 2\lambda.
+\]
+
+（3）设 $U_1, \dots, U_n \overset{\text{i.i.d.}}{\sim} U(0, s+t)$，$(U_{(1)}, \dots, U_{(n)})$ 为其次序统计量，则
+\[
+  (S_1, \dots, S_n) \mid N(s+t) = n \sim (U_{(1)}, \dots, U_{(n)}),
+\]
+进而
+\[
+  N(s) \mid N(s+t) = n \sim B\!\left(n, \frac{s}{s+t}\right).
+\]
+
+（4）只需证明 $\mathrm{Cov}(N(t), N(s)) = \lambda \min\{s, t\}$。下面设 $s \le t$。
+
+\textbf{证一：}
+\begin{align*}
+  \mathrm{Cov}(N(t), N(s))
+  &= \mathrm{Cov}(N(t) - N(s), N(s)) + \mathrm{Cov}(N(s), N(s)) \\
+  &\overset{\text{独立增量性}}{=} 0 + \mathrm{Var}(N(s)) \\
+  &= \lambda s.
+\end{align*}
+
+\textbf{证二：}
+\[
+  \mathrm{Cov}(N(t), N(s)) = \mathbb{E}[N(t)N(s)] - \mathbb{E}[N(t)]\mathbb{E}[N(s)],
+\]
+且有 $\mathbb{E}[N(t)] = \lambda t$，$\mathbb{E}[N(s)] = \lambda s$，
+\begin{align*}
+  \mathbb{E}[N(t)N(s)]
+  &= \mathbb{E}\bigl[N(s)\bigl(N(s) + (N(t) - N(s))\bigr)\bigr] \\
+  &\overset{\text{独立增量性}}{=} \mathbb{E}[N^2(s)] + \mathbb{E}[N(s)]\mathbb{E}[N(t) - N(s)] \\
+  &= \lambda^2 s^2 + \lambda s + \lambda s \cdot \lambda(t - s) \\
+  &= \lambda s + \lambda^2 st,
+\end{align*}
+因此 $\mathrm{Cov}(N(t), N(s)) = \lambda s$。
+
+对于本题有
+\[
+  \mathrm{Cov}(N(s), N(s + t)) = \lambda s.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设随机变量 $X$ 和 $Y$ 独立同分布于参数为 $\lambda$ 的指数分布。
+\begin{enumerate}[label=(\arabic*)]
+\item 问 $\max(X, Y) - \min(X, Y)$ 服从什么分布？
+\item 问 $\max(X, Y) - \min(X, Y)$ 和 $\min(X, Y)$ 是否独立？请证明你的结论。
+\item 试用 Poisson 过程的背景解释上面的结果。
+\end{enumerate}
+（注：允许直接利用 Poisson 过程去求解 (1) 和 (2)）。
+\end{examq}
+\begin{examans}
+（1）由指数分布无记忆性，超出量还是原指数分布，即
+\[
+  \max(X, Y) - \min(X, Y) \sim \mathrm{Exp}(\lambda).
+\]
+
+（2）由于无记忆性，
+\[
+  \max(X, Y) - \min(X, Y) \mid \min(X, Y) = t \sim \mathrm{Exp}(\lambda),
+\]
+说明二者独立。
+
+（3）$\max(X, Y)$，$\min(X, Y)$ 可以视为 Poisson 过程的首次和第二次的事件发生时间，则 (1) 来自 Poisson 过程的时间间隔为指数分布，(2) 来自 Poisson 过程的独立增量性。
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）以 $S_n$ 记速率为 $\lambda$ 的 Poisson 过程 $\{N(t), t \ge 0\}$ 的第 $n$ 个事件发生的时刻。对任意一元函数 $g$，对任意 $t > 0$，试求
+\[
+  Y(t) = \sum_{i=1}^{N(t)} g(S_i)
+\]
+的期望和方差。
+\end{examq}
+\begin{examans}
+设 $U_1, \dots, U_n \overset{\text{i.i.d.}}{\sim} U(0, t)$，$(U_{(1)}, \dots, U_{(n)})$ 为其次序统计量，则对 $N(t) = n$ 取条件有
+\[
+  \mathbb{E}\!\left[\sum_{k=1}^{N(t)} g(S_k) \;\middle|\; N(t) = n\right] = \mathbb{E}\!\left[\sum_{k=1}^{n} g(U_{(k)})\right].
+\]
+注意有限求和号内可以任意换序，就有
+\[
+  \sum_{k=1}^{n} g(U_{(k)}) = \sum_{k=1}^{n} g(U_k),
+\]
+则
+\[
+  \mathbb{E}\!\left[\sum_{k=1}^{n} g(U_{(k)})\right] = \mathbb{E}\!\left[\sum_{k=1}^{n} g(U_k)\right] = \sum_{k=1}^{n} \mathbb{E}[g(U_k)],
+\]
+则有
+\[
+  \mathbb{E}\!\left[\sum_{k=1}^{N(t)} g(S_k) \;\middle|\; N(t) = n\right] = n\mathbb{E}[g(U_k)],
+\]
+进而
+\[
+  \mathbb{E}\!\left[\sum_{k=1}^{N(t)} g(S_k)\right]
+  = \mathbb{E}\!\left[\mathbb{E}\!\left[\sum_{k=1}^{N(t)} g(S_k) \;\middle|\; N(t) = n\right]\right]
+  = \mathbb{E}[N(t)]\mathbb{E}[g(U_k)]
+  = \lambda t \mathbb{E}[g(U_k)].
+\]
+另外，
+\[
+  \mathbb{E}[g(U_k)] = \int_0^t \frac{1}{t} g(u)\dd u,
+\]
+化简后
+\[
+  \mathbb{E}\!\left[\sum_{k=1}^{N(t)} g(S_k)\right] = \lambda \int_0^t g(u)\dd u.
+\]
+
+对于方差，由条件方差公式，
+\[
+  \mathrm{Var}(Y(t)) = \mathbb{E}[\mathrm{Var}(Y(t) \mid N(t))] + \mathrm{Var}(\mathbb{E}[Y(t) \mid N(t)]),
+\]
+其中
+\[
+  \mathrm{Var}(\mathbb{E}[Y(t) \mid N(t)])
+  = \mathrm{Var}(N(t)) \bigl(\mathbb{E}[g(U_i)]\bigr)^2
+  = \lambda t \left(\frac{1}{t}\int_0^t g(u)\dd u\right)^2.
+\]
+另外由独立性，
+\[
+  \mathrm{Var}(Y(t) \mid N(t) = n) = n\mathrm{Var}(g(U_i)),
+\]
+其中
+\[
+  \mathrm{Var}(g(U_i))
+  = \mathbb{E}[g^2(U_i)] - \bigl(\mathbb{E}[g(U_i)]\bigr)^2
+  = \frac{1}{t}\int_0^t g^2(u)\dd u - \left(\frac{1}{t}\int_0^t g(u)\dd u\right)^2,
+\]
+就有
+\[
+  \mathbb{E}[\mathrm{Var}(Y(t) \mid N(t))] = \lambda t \mathrm{Var}(g(U_i)).
+\]
+最后，
+\[
+  \mathrm{Var}(Y(t)) = \lambda \int_0^t g^2(u)\dd u.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设更新过程 $\{N(t), t \ge 0\}$ 的更新区间长度为一列独立同分布于 $U(0, 1)$ 的随机变量。
+\begin{enumerate}[label=(\arabic*)]
+\item 对任意 $0 < t \le 1$，证明更新函数 $m(t)$ 满足函数方程
+\[
+  m(t) = t + \int_0^t m(y)\dd y.
+\]
+\item 利用 (1) 中的结论证明对任意 $0 < t \le 1$，$m(t) = \e^t - 1$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）即证明更新方程，用 $*$ 表示卷积，$F_n$ 表示分布函数的 $n$ 次卷积：
+\begin{align*}
+  m(t) &= \sum_{n=1}^{\infty} F_n(t) \\
+       &= F(t) + \sum_{n=2}^{\infty} F_n(t) \\
+       &= F(t) + F(t) * \sum_{n=1}^{\infty} F_n(t) \\
+       &= F(t) + F(t) * m(t) \\
+       &= F(t) + \int_0^t m(t - x)\dd F(x).
+\end{align*}
+
+（2）对 $U(0, 1)$ 有 $F(t) = t$ 和 $\dd F(x) = \dd x$（即 $F'(x) = 1$），代入 (1) 方程求导，有
+\[
+  m'(t) = 1 + m(t),
+\]
+解微分方程就有（结合 $m(0) = 0$）
+\[
+  m(t) = \e^t - 1.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）考虑连续地投掷一枚均匀硬币，以 $\mathrm{H}$ 和 $\mathrm{T}$ 分别记正面和反面。对花样 $\mathrm{TTHTT}$ 和 $\mathrm{HTHTHT}$，利用更新过程的知识分别求它们各自
+\begin{enumerate}[label=(\arabic*)]
+\item 相继出现的平均间隔时间；
+\item 首次出现的平均时间。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）出现过 $\mathrm{TTHTT}$ 相当于给后一个 $\mathrm{TTHTT}$ 提供了 $\mathrm{TT}$；出现过 $\mathrm{HTHTHT}$ 相当于给后一个 $\mathrm{HTHTHT}$ 提供了 $\mathrm{HTHT}$，则
+\begin{align*}
+  \mathbb{E}[T_{\mathrm{TTHTT} \mid \mathrm{TT}}]
+  &= \mathbb{E}[T_{\mathrm{TTHTT}}] - \mathbb{E}[T_{\mathrm{TT}}]
+   = \bigl(P(X = \mathrm{H}) P^4(X = \mathrm{T})\bigr)^{-1} = 2^5, \\
+  \mathbb{E}[T_{\mathrm{HTHTHT} \mid \mathrm{HTHT}}]
+  &= \mathbb{E}[T_{\mathrm{HTHTHT}}] - \mathbb{E}[T_{\mathrm{HTHT}}]
+   = \bigl(P^3(X = \mathrm{H}) P^3(X = \mathrm{T})\bigr)^{-1} = 2^6.
+\end{align*}
+
+（2）$\mathrm{TTHTT}$ 有重叠 $\mathrm{TT}$，$\mathrm{TT}$ 又有重叠 $\mathrm{T}$，$\mathrm{T}$ 没有重叠；$\mathrm{HTHTHT}$ 有重叠 $\mathrm{HTHT}$，$\mathrm{HTHT}$ 又有重叠 $\mathrm{HT}$，$\mathrm{HT}$ 没有重叠，则
+\begin{align*}
+  \mathbb{E}[T_{\mathrm{TTHTT}}]
+  &= \bigl(P(X = \mathrm{H}) P^4(X = \mathrm{T})\bigr)^{-1} + \bigl(P^2(X = \mathrm{T})\bigr)^{-1} + \bigl(P(X = \mathrm{T})\bigr)^{-1} = 38, \\
+  \mathbb{E}[T_{\mathrm{HTHTHT}}]
+  &= \bigl(P^3(X = \mathrm{H}) P^3(X = \mathrm{T})\bigr)^{-1} + \bigl(P^2(X = \mathrm{H}) P^2(X = \mathrm{T})\bigr)^{-1} \\
+  &\quad + \bigl(P(X = \mathrm{H}) P(X = \mathrm{T})\bigr)^{-1} = 84.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）从数 $1, 2, \cdots, N$（$N \ge 2$）中随机取一个数作为 $X_1$，然后依次对每个 $n \ge 2$，从数 $1, 2, \cdots, X_{n-1}$ 中随机取一个数作为 $X_n$。则 $\{X_n, n \ge 1\}$ 为一个 Markov 链。
+\begin{enumerate}[label=(\arabic*)]
+\item 试写出该 Markov 链的转移概率矩阵 $P$。
+\item 对该 Markov 链进行状态分类（讨论分几个等价类，周期性，是否常返，是否正常返）。
+\item 极限 $\lim\limits_{n \to \infty} P^{(n)}$ 是否存在？为什么？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）
+\[
+  P = \begin{pmatrix}
+    1 & 0 & \cdots & 0 \\
+    \frac{1}{2} & \frac{1}{2} & \ddots & \vdots \\
+    \vdots & \vdots & \ddots & 0 \\
+    \frac{1}{N} & \frac{1}{N} & \cdots & \frac{1}{N}
+  \end{pmatrix}.
+\]
+
+（2）每个状态都不互通，因此每个状态都是一个等价类，即 $N$ 个等价类；每个状态都是非周期的；只有状态 $1$ 是正常返的，其他状态都是非常返。
+
+（3）状态 $1$ 是吸收壁，其他状态在足够长的时间内都会转移到状态 $1$，
+\[
+  \lim_{n \to \infty} P^{(n)} = \begin{pmatrix}
+    1 & 0 & \cdots & 0 \\
+    1 & 0 & \ddots & \vdots \\
+    \vdots & \vdots & \ddots & 0 \\
+    1 & 0 & \cdots & 0
+  \end{pmatrix}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（附加题，10 分）某个保险公司对参保人的收费率在 $r_1$ 和 $r_0$ 之中交替（$r_0 < r_1$）。一个新的参保人开始时收费率为每个单位时间 $r_1$。当一个收费率为 $r_1$ 的参保人在最近的 $s$ 个单位时间内没有理赔，那么他的收费率变成单位时间 $r_0$。收费率保持在 $r_0$ 直到作了一次理赔，这时收费率回转到 $r_1$。假定给定的一个参保人永远活着，而且按速率为 $\lambda$ 的 Poisson 过程要求理赔。在很长一段时间内，求该参保人
+\begin{enumerate}[label=(\arabic*)]
+\item 以收费率 $r_i$ 付费的时间的比例 $P_i$，$i = 0, 1$。
+\item 在单位时间所付的平均金额。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）设当参保人按 $r_1$ 付费时系统为开，每一次理赔作为一次更新，设 $X$ 为两次理赔之间的时间，
+\begin{align*}
+  \mathbb{E}[\text{开}]
+  &= \mathbb{E}[\min\{X, s\}] \\
+  &= \int_0^s x\lambda\e^{-\lambda x}\dd x + s\e^{-\lambda s} \\
+  &= \frac{1}{\lambda}(1 - \e^{-\lambda s}).
+\end{align*}
+又 $\mathbb{E}[X] = \dfrac{1}{\lambda}$，则
+\begin{align*}
+  P_1 &= \frac{\mathbb{E}[\text{开}]}{\mathbb{E}[X]} = 1 - \e^{-\lambda s}, \\
+  P_0 &= 1 - P_1 = \e^{-\lambda s}.
+\end{align*}
+
+（2）单位时间所付长程平均金额为
+\[
+  r_0 P_0 + r_1 P_1 = r_1 - (r_1 - r_0)\e^{-\lambda s}.
+\]
+\end{examans}
+\end{enumerate}
+
+\end{document}

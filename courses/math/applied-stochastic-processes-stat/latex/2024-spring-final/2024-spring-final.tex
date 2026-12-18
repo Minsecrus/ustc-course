@@ -1,0 +1,358 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2024 年春季学期实用随机过程期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（每小题 6 分，总 30 分）设有一个质点在如图所示的二叉树上（共 $m = 3$ 层）作随机游走：它从顶点 $0$ 出发，每隔单位时间等概率沿边转移到某一个邻点上。以 $X_n$ 表示该质点经过 $n$ 步跳之后所在顶点的编号，则 $\{X_n, n \ge 0\}$ 为一个 Markov 链。
+
+\begin{center}
+\begin{tikzpicture}[
+  vnode/.style={circle, draw=black, thick, minimum size=0.62cm, inner sep=0pt, font=\small},
+  vedge/.style={thick}
+]
+  \node[vnode] (n0) at (0, 2.5) {$0$};
+  \node[vnode] (n1) at (-1.4, 1.25) {$1$};
+  \node[vnode] (n2) at (1.4, 1.25) {$2$};
+  \node[vnode] (n3) at (-2.1, 0) {$3$};
+  \node[vnode] (n4) at (-0.7, 0) {$4$};
+  \node[vnode] (n5) at (0.7, 0) {$5$};
+  \node[vnode] (n6) at (2.1, 0) {$6$};
+  \draw[vedge] (n0) -- (n1) (n0) -- (n2);
+  \draw[vedge] (n1) -- (n3) (n1) -- (n4);
+  \draw[vedge] (n2) -- (n5) (n2) -- (n6);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*)]
+\item 试写出 $\{X_n, n \ge 0\}$ 的一步转移概率矩阵 $\bm{P}_3$。
+\item 对任意顶点 $k$（$0 \le k \le 6$），讨论其周期性和常返性。
+\item 对任意顶点 $k$（$0 \le k \le 6$），求质点从 $k$ 出发后第一次返回到 $k$ 所需平均步数 $\mu_k$。
+\item 在稳态条件下，该 Markov 链是否都是时间可逆的？证明你的结论。
+\item 对一般的 $m$（$m \ge 1$），试求该 Markov 链的平稳分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）一步转移概率矩阵为
+\[
+  \bm{P}_3 = \begin{pmatrix}
+    0 & \frac{1}{2} & \frac{1}{2} & 0 & 0 & 0 & 0 \\
+    \frac{1}{3} & 0 & 0 & \frac{1}{3} & \frac{1}{3} & 0 & 0 \\
+    \frac{1}{3} & 0 & 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} \\
+    0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 & 0 & 0
+  \end{pmatrix}.
+\]
+
+（2）所有状态互通，对于每个状态至少需要两步回到自身（且只能经偶数步返回），则所有的状态的周期为 $2$。又 Markov 链是不可约有限状态的，则所有状态都是正常返的。
+
+（3）利用有限加权边图上的随机游走的结论，对存在的每条边赋权重 $w_{ij} = 1$，就满足上述转移概率矩阵，且有
+\[
+  \sum_{i, j} w_{ij} = 12.
+\]
+上式是因为每条边（共 $6$ 条）要计数两遍（这样比单独计数每个状态的边之后再加起来方便）。由
+\[
+  \pi_i = \frac{\sum_j w_{ij}}{\sum_{i, j} w_{ij}},
+\]
+得
+\[
+  \pi_i = \begin{cases}
+    \frac{1}{6}, & i = 0, \\
+    \frac{1}{4}, & i = 1, 2, \\
+    \frac{1}{12}, & i = 3, 4, 5, 6,
+  \end{cases}
+  \qquad
+  \mu_i = \frac{1}{\pi_i} = \begin{cases}
+    6, & i = 0, \\
+    4, & i = 1, 2, \\
+    12, & i = 3, 4, 5, 6.
+  \end{cases}
+\]
+
+（4）当然可逆，这是有限加权边图上的随机游走的结论之一。可以代入平稳方程一一验证：
+\[
+  \pi_i = \sum_j \pi_j P_{ji}.
+\]
+（注：原解答此处写作平稳方程 $\pi_i = \sum_j \pi_j P_{ji}$，原文如此；严格验证时间可逆性应验证细致平衡方程 $\pi_i P_{ij} = \pi_j P_{ji}$。）
+
+（5）类似 (3)，仍然对存在的边赋权重 $w_{ij} = 1$，
+\[
+  \sum_{i, j} w_{ij} = 2(2 + \cdots + 2^{m-1}) = 2^{m+1} - 4.
+\]
+第一层的点（顶点 $0$）连接 $2$ 条边，最后一层的点连接 $1$ 条边，其余的点连接 $3$ 条边，则
+\[
+  \pi_i = \begin{cases}
+    \frac{1}{2^m - 2}, & i = 0, \\
+    \frac{1}{2^{m+1} - 4}, & i \text{ 在第 } m \text{ 层}, \\
+    \frac{3}{2^{m+1} - 4}, & \text{其他}.
+  \end{cases}
+\]
+（注：当 $m = 1$ 时仅含根节点 $0$，此时 $\pi_0 = 1$。）
+\end{examans}
+
+\item
+\begin{examq}
+（每小题 7 分，总 21 分）考察一个出租车的车站，出租车与顾客分别按速率为每分钟 $1$ 辆和每分钟 $2$ 人的 Poisson 过程到达。无论有多少辆出租车在那里，新来的出租车都会等待；然而，若顾客到来发现没有出租车就会离去。
+\begin{enumerate}[label=(\arabic*)]
+\item 求在等待的出租车的平均数；
+\item 问到达的顾客中有多少比例的人能搭到出租车？
+\item 求该出租车的车站从出现没有出租车在等待的时刻开始到再次出现没有出租车在等待时的期望间隔时间。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+构建一个连续时间马氏链 $X(t)$ 表示在 $t$ 时刻出租车数，则 $X(t) \in \N$，该马氏链可视为生灭过程，列出其增长率 $\lambda_i = 1$（$i \ge 0$），其死亡率 $\mu_i = 2$（$i \ge 1$）。首先求解其平稳分布 $P_i$，求解方程
+\begin{align*}
+  \lambda_0 P_0 &= \mu_1 P_1, \\
+  \lambda_1 P_1 + \mu_1 P_1 &= \mu_2 P_2 + \lambda_0 P_0, \\
+  \lambda_2 P_2 + \mu_2 P_2 &= \mu_3 P_3 + \lambda_1 P_1, \\
+  &\;\;\vdots
+\end{align*}
+可以解出平稳概率为 $P_i = 2^{-i-1}$（$i \ge 0$）。
+
+（1）平均数为
+\[
+  \sum_{i=1}^{\infty} i P_i = \sum_{i=1}^{\infty} \frac{i}{2^{i+1}} = 1.
+\]
+
+（2）比例为 $1 - P_0 = \dfrac{1}{2}$。
+
+（3）把没有出租车开始视为一次更新，则没有出租车与有出租车构成交替更新过程，从而
+\[
+  P_0 = \frac{\mathbb{E}[\text{没有出租车持续的时间}]}{\mathbb{E}[\text{没有出租车持续的时间}] + \mathbb{E}[\text{有出租车持续的时间}]}.
+\]
+由于 $\mathbb{E}[\text{没有出租车持续的时间}] = \dfrac{1}{\lambda_0} = 1$，于是可知
+\[
+  \mathbb{E}[\text{没有出租车持续的时间}] + \mathbb{E}[\text{有出租车持续的时间}] = 2.
+\]
+
+\textbf{RK：}对于 $M/M/1$ 排队系统（$\lambda_i = \lambda$（$i \ge 0$），$\mu_i = \mu$（$i \ge 1$）），利用生灭过程的极限概率：
+\begin{align*}
+  P_0 &= \left[1 + \sum_{n=1}^{\infty} \frac{\lambda_0 \cdots \lambda_{n-1}}{\mu_1 \cdots \mu_n}\right]^{-1}, \\
+  P_n &= \frac{\lambda_0 \cdots \lambda_{n-1}}{\mu_1 \cdots \mu_n \left(1 + \sum_{n=1}^{\infty} \frac{\lambda_0 \cdots \lambda_{n-1}}{\mu_1 \cdots \mu_n}\right)}.
+\end{align*}
+设 $\rho = \dfrac{\lambda}{\mu}$，则平稳概率为 $\pi_n = (1 - \rho)\rho^n$，在等待的总人数为
+\[
+  L = \sum_{n=0}^{\infty} n P_n = \frac{\rho}{1 - \rho}.
+\]
+又两次回到状态 $0$ 的平均时间为
+\[
+  \mu_{00} = \frac{1}{v_0 P_0} = \frac{1}{\lambda(1 - \rho)},
+\]
+则关于忙期 $B$ 有
+\[
+  \mathbb{E}[B] = \mu_{00} - \frac{1}{\lambda} = \frac{1}{\mu - \lambda}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（每小题 6 分，总 12 分）考虑一个连续时间的生灭过程 $\{X(t), t \ge 0\}$，出生率为 $\{\lambda_i, i \ge 0\}$，死亡率为 $\{\mu_j, j \ge 1\}$。对给定的 $k > 0$，当系统处于状态 $k$，等待进入状态 $k + 1$ 的等待时间记为 $T_{k, k+1}$；当系统处于状态 $k$，等待进入状态 $k - 1$ 的等待时间记为 $T_{k, k-1}$。
+\begin{enumerate}[label=(\arabic*)]
+\item 问 $T_{k, k+1}$ 和 $T_{k, k-1}$ 分别服从什么分布？
+\item 问 $T_{k, k+1}$ 和 $T_{k, k-1}$ 是否相互独立？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）注意已经给定下一次转移的状态了，则：
+\[
+  T_{k, k+1} \sim \mathrm{Exp}(\lambda_i), \qquad T_{k, k-1} \sim \mathrm{Exp}(\mu_i).
+\]
+（注：原解答下标 $i$ 为原文如此，应为 $k$。）
+
+（2）独立，这是连续 Markov 链的定义（原文如此）。
+\end{examans}
+
+\item
+\begin{examq}
+（第 1 小题 7 分，第 2 小题 12 分，总 19 分）设 $\{B(t), t \ge 0\}$ 为标准 Brown 运动。
+\begin{enumerate}[label=(\arabic*)]
+\item 对于人员（原文如此，应为“任意”）$0 < s < t$，证明 $B(s) - \dfrac{s}{t} B(t)$ 与 $B(t)$ 相互独立。
+\item 给定 $B(1) = 0$，$B(3) = u \in \Re$，求事件 $\{B(2) > u, B(4) > u\}$ 发生的概率。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）Brown 运动为 Gauss 过程，则 $\bigl(B(s) - \frac{s}{t}B(t),\, B(t)\bigr)$ 为二元正态分布，由多元正态分布的性质只需要证明 $\mathrm{Cov}\bigl(B(s) - \frac{s}{t}B(t),\, B(t)\bigr) = 0$ 即可：
+\begin{align*}
+  \mathrm{Cov}\!\left(B(s) - \frac{s}{t}B(t),\, B(t)\right)
+  &= \mathrm{Cov}(B(s), B(t)) - \frac{s}{t}\mathrm{Var}(B(t)) \\
+  &= s - \frac{s}{t}t \\
+  &= 0.
+\end{align*}
+这就说明了独立性。
+
+（2）给定 $B(t_1) = A$，$B(t_2) = B$ 的条件下，对 $t_1 < s < t_2$，$B(s)$ 的条件分布为
+\[
+  N\!\left(A + \frac{(B - A)(s - t_1)}{t_2 - t_1},\; \frac{(s - t_1)(t_2 - s)}{t_2 - t_1}\right).
+\]
+则
+\begin{align*}
+  B(2) \mid B(1) = 0, B(3) = u &\sim N\!\left(\frac{u}{2}, \frac{1}{2}\right), \\
+  B(4) \mid B(1) = 0, B(3) = u &\sim B(3) + (B(4) - B(3)) \mid B(1) = 0, B(3) = u \sim u + N(0, 1) \sim N(u, 1).
+\end{align*}
+则由独立增量性：
+\begin{align*}
+  P\bigl(B(2) > u, B(4) > u \mid B(1) = 0, B(3) = u\bigr)
+  &= P\bigl(B(2) > u \mid B(1) = 0, B(3) = u\bigr) \\
+  &\quad \cdot P\bigl(B(4) > u \mid B(1) = 0, B(3) = u\bigr) \\
+  &= P\!\left(\frac{N\!\left(\frac{u}{2}, \frac{1}{2}\right) - \frac{u}{2}}{\sqrt{\frac{1}{2}}} > \frac{u - \frac{u}{2}}{\sqrt{\frac{1}{2}}}\right) P\bigl(N(u, 1) - u > u - u\bigr) \\
+  &= P\!\left(N(0, 1) > \frac{\sqrt{2}u}{2}\right) \cdot \frac{1}{2} \\
+  &= \frac{1}{2}\left(1 - \Phi\!\left(\frac{\sqrt{2}u}{2}\right)\right),
+\end{align*}
+其中 $\Phi(x)$ 为 $N(0, 1)$ 的分布函数。
+\end{examans}
+
+\item
+\begin{examq}
+（每小题 6 分，总 18 分）设 $\{Y_n, n \ge 1\}$ 为独立同分布的随机变量序列，$f_0$ 和 $f_1$ 是两个概率密度函数，且满足对任意 $x \in \Re$，有 $f_0(x) > 0$，$f_1(x) > 0$。定义
+\[
+  X_n = \prod_{i=1}^{n} \frac{f_1(Y_i)}{f_0(Y_i)}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：如果 $f_0$ 为 $Y_1$ 的概率密度函数，则 $\{X_n, n \ge 1\}$ 为一个鞅序列。
+\item 证明：如果 $f_1$ 为 $Y_1$ 的概率密度函数，则 $\{X_n, n \ge 1\}$ 为一个下鞅序列。
+\item 证明：如果 $f_0$ 为 $Y_1$ 的概率密度函数，则对任意 $a > 0$，\footnote{原卷印刷作 $\mathsf{P}(\max\{X_1, X_2, \dots, X_n\}) \le \frac{1}{a}$，卷面手写补注插入“$> a$”。}
+\[
+  \mathsf{P}\bigl(\max\{X_1, X_2, \dots, X_n\} > a\bigr) \le \frac{1}{a}, \quad n > 1.
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）
+\begin{align*}
+  \mathbb{E}[X_{n+1} \mid X_1, \dots, X_n]
+  &= X_n \mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \\
+  &= X_n \int_{\R} \frac{f_1(x)}{f_0(x)} f_0(x)\dd x \\
+  &= X_n \int_{\R} f_1(x)\dd x \\
+  &= X_n.
+\end{align*}
+另外注意 $X_n$ 非负，
+\[
+  \mathbb{E}[|X_n|] = \mathbb{E}[X_n] = \mathbb{E}[X_1] = 1 < \infty,
+\]
+则 $\{X_n, n \ge 1\}$ 为鞅。
+
+（2）
+\begin{align*}
+  \mathbb{E}[X_{n+1} \mid X_1, \dots, X_n]
+  &= X_n \mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \\
+  &= X_n \int_{\R} \frac{f_1(x)}{f_0(x)} f_1(x)\dd x.
+\end{align*}
+利用 Cauchy--Schwarz 积分不等式 $\left(\int fg\right)^2 \le \int f^2 \int g^2$，可以得到
+\[
+  \left(\int_{\R} f_1(x)\dd x\right)^2 \le \left(\int_{\R} f_0(x)\dd x\right)\left(\int_{\R} \frac{f_1^2(x)}{f_0(x)}\dd x\right).
+\]
+注意到密度的积分为 $1$，即 $\int_{\R} f_1(x)\dd x = \int_{\R} f_0(x)\dd x = 1$，则
+\[
+  \int_{\R} \frac{f_1^2(x)}{f_0(x)}\dd x \ge 1,
+\]
+从而
+\[
+  \mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \ge 1.
+\]
+另外 $\mathbb{E}[|X_n|] < \infty$（原文如此），则 $\{X_n, n \ge 1\}$ 为下鞅。
+
+（3）$X_n$ 恒正，由下鞅的 Kolmogorov 不等式就有
+\[
+  P\bigl(\max\{X_1, \dots, X_n\} > a\bigr) \le \frac{\mathbb{E}[X_n]}{a} = \frac{\mathbb{E}[X_1]}{a} = \frac{1}{a}.
+\]
+\end{examans}
+\end{enumerate}
+
+\end{document}
