@@ -1,0 +1,204 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷追加：CuO2 面示意图中带“+”“-”的氧原子符号
+\tikzset{
+  Op/.pic={\draw[thick] (0,0) circle (0.1); \draw (-0.1,0)--(0.1,0) (0,-0.1)--(0,0.1);},
+  Om/.pic={\draw[thick] (0,0) circle (0.1); \draw (-0.055,0)--(0.055,0);},
+}
+
+\begin{document}
+\ExamTitle{2022 年春季学期固体物理期末试卷}
+
+\section*{一、简要回答（解释）下列问题（每题 4 分，共 24 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+请解释格波和声子。
+\end{examq}
+\item
+\begin{examq}
+简单解释固体能带论中的绝热近似和单电子近似。
+\end{examq}
+\item
+\begin{examq}
+德\textbullet{}哈斯—范\textbullet{}阿尔芬效应（De Hass—Van Alphen effect）及产生的原因。
+\end{examq}
+\item
+\begin{examq}
+弛豫时间近似。
+\end{examq}
+\item
+\begin{examq}
+本征半导体的费米能级一般位于能隙中间附近，请解释之；对于掺杂半导体，请解释费米能级位置随温度的变化。
+\end{examq}
+\item
+\begin{examq}
+什么是超导能隙？如何通过实验测量？
+\end{examq}
+\end{enumerate}
+
+\section*{二、（18 分）}
+\begin{examq}
+铜基高温超导体结构中有铜氧（CuO$_2$）面如下图所示，其中实心圆代表 Cu 原子，空心圆代表 O 原子，（1）请画出其二维布拉维格子和一个原胞。（2）请列举出所有的二维点对称元素。（3）对于有些铜基超导体，O 原子不在平面内，而是在垂直纸面方向有微小位移畸变，如图所示，圆中的“+”“-”分别代表垂直于纸面方向的微小位移，请列举出所有的二维点对称元素。（4）请画出畸变后的二维布拉维格子，倒格子和布里渊区。（5）请列举 2 种实验手段来探测是否有畸变。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % 左图：CuO2 面
+  \foreach \r in {0,2,4,6}{
+    \foreach \c in {0,2,4,6}{\fill (0.5*\c,-0.5*\r) circle (0.1);}
+    \foreach \c in {1,3,5}{\draw[thick] (0.5*\c,-0.5*\r) circle (0.1);}
+  }
+  \foreach \r in {1,3,5}{
+    \foreach \c in {0,2,4,6}{\draw[thick] (0.5*\c,-0.5*\r) circle (0.1);}
+  }
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, thick] (3.45,-1) -- (3.45,-2)
+    node[midway, right] {$\mathbf{a}$};
+  % 右图：O 原子垂直纸面方向位移畸变
+  \begin{scope}[xshift=5.5cm]
+    \foreach \r in {0,2,4,6}{
+      \foreach \c in {0,2,4,6}{\fill (0.5*\c,-0.5*\r) circle (0.1);}
+    }
+    \foreach \r/\c/\s in {0/1/p,0/3/m,0/5/p,
+                          1/0/m,1/2/p,1/4/m,1/6/p,
+                          2/1/m,2/3/p,2/5/m,
+                          3/0/p,3/2/m,3/4/p,3/6/m,
+                          4/1/p,4/3/m,4/5/p,
+                          5/0/m,5/2/p,5/4/m,5/6/p,
+                          6/1/m,6/3/p,6/5/m}{
+      \pic at (0.5*\c,-0.5*\r) {O\s};
+    }
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{三、（20 分）}
+\begin{examq}
+考虑两种质量分别为 $M$ 和 $m$ 的不同原子组成的一维复式晶格，相邻原子间距离为 $a$，原子间弹性恢复力常数为 $\beta$，在简谐近似下：
+\begin{enumerate}
+\item 试求晶格振动色散关系，并画图表示。
+\item 当 $M\gg m$ 时讨论晶格振动色散关系的特征，并试求高温极限下的晶格热容。
+
+（定积分公式 $\displaystyle\int_0^1\frac{dx}{\left(1-x^2\right)^{1/2}}=\frac{\pi}{2}$）
+\item 当 $M=m$ 时，讨论一维双原子链的晶格振动色散曲线的变化。
+\end{enumerate}
+\end{examq}
+
+\section*{四、（20 分）}
+\begin{examq}
+体心立方结构元素晶体（一个格点上只有一个原子），在只计及近邻相互作用的紧束缚近似下求解下列问题：
+\begin{enumerate}[label=(\arabic*)]
+\item 写出体心立方结构一个格点的近邻格点位置坐标，求该晶体 s 态电子的能带表达式。
+\item 求出带底和带顶处电子的有效质量，并说明引入有效质量的物理意义。
+\item 求出第一布里渊区沿 $[100]$ 方向的 $E\sim k$ 关系并画图表示，标出数值。
+\end{enumerate}
+\end{examq}
+
+\section*{五、（18 分）}
+\begin{examq}
+一维晶体满带中电子的能量关系为：
+\[
+E(k)=\frac{\hbar^2k_1^2}{6m}-\frac{3\hbar^2k^2}{m}
+\]
+其中 $m$ 是电子质量，$k_1=\dfrac{1}{8a}$，晶格常数 $a=0.314\,\mathrm{nm}$。如果从 $k_1$ 处相应的态中移走一个电子，就会在该处出现一个空穴。试计算：
+\begin{enumerate}[label=(\arabic*)]
+\item 空穴的波矢 $k_h$
+\item 空穴有效质量 $m_h^*$
+\item 空穴的速度 $v_h$
+\item 空穴的准动量
+\item 空穴的能量 $E_h$
+\item 外加一个电场 $E$，求空穴准动量随时间的改变。
+\end{enumerate}
+\end{examq}
+
+\end{document}

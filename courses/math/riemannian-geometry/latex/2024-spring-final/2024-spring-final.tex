@@ -1,0 +1,244 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加 ===
+\usepackage[normalem]{ulem}
+
+\begin{document}
+\ExamTitle{2024 年春季学期黎曼几何期末试卷}
+
+\section*{Problem 1.\ (3 points each, 30 points in total.)}
+\begin{examq}
+Here is a classical inequality and its Riemannian geometry proof.
+
+\begin{quote}
+\textbf{Theorem 1} (\textsf{Wirtinger inequality}). .Let $f:[0,\pi]\to\R$ be a $C^2$ smooth function with $f(0)=f(\pi)=0$. Then
+\[
+\int_0^\pi (f(t))^2\dd t\le\int_0^\pi (f'(t))^2\dd t,
+\]
+and equality holds if and only if $f(t)=c\sin t$ for some constant c.
+
+\textit{Proof.} Let $\gamma:[0,\pi]\to S^2$ be a normal geodesic on the round sphere $S^2$ from the north pole $p$ to the south pole $q$. Take a unit vector $v_0\perp\dot\gamma(0)$ is $T_pS^2$, and parallel transport it to get a parallel vector field $v(t)$ along $gamma$, \uwave{then $v(t)\perp\dot\gamma(t)$ for all $t$}. Consider the vector field $X(t)=f(t)v(t)$ along $\gamma$, then $I(X,X)=\int_0^\pi((f'(t))^2-(f(t))^2)\dd t$. Since $q=\gamma(\pi)$ is the first conjugate point of $p=\gamma(0)$ along $gamma$, we have $I(X,X)\ge0$. \uwave{For the equality to hold, $X$ must be a Jacobi field}. Since $v(t)\perp\gamma(t)$, X has to be normal and thus $X(t)=c(\sin t)v(t)$. \hfill$\square$
+\end{quote}
+
+Answer the following questions:
+\begin{enumerate}
+\item (6$\times$ 3') Write down the definitions of the following concepts that appeared above:
+
+\uline{geodesic}: A smooth curve $\gamma:[a,b]\to M$ is called a geodesic if:
+
+\uline{parallel}: A smooth vector field $X$ along $\gamma$ is called parallel if:
+
+\uline{Jacobi field}: A smooth vector field $V$ along $\gamma$ is called a Jacobi field if:
+
+\uline{conjucate point}: We say $q=\gamma(t_2)$ is conjucate to $p=\gamma(t_1)$ along $\gamma$ if:
+
+\uline{normal}: A geodesic $\gamma$ is called a normal geodesic if:
+
+\uline{normal}: A Jacobi field $V$ is called a normal Jacobi field if:
+\item (3') In the proof there is a sentence ''\dots\ then $v(t)\perp\dot\gamma(t)$ for all $t$''.Why?
+\item (3') Prove $I(X,X)=\int_0^\pi((f'(t))^2-(f(t))^2)\dd t$.
+\item (3') In the last step we used the following result:
+\begin{quote}
+if $X(t)=f(t)v(t)$ is a normal Jacobi field along a geodesic $\gamma:[0,t]\to S^2$, where $v$ is parallel along $\gamma$, then there exists constant $c$ and $d$ such that
+\[
+f(t)=\underline{\hspace{5cm}}.
+\]
+\end{quote}
+\item (3') In the proof we write ''For the equality to hold, $X$ must be a Jacobi field''. Why?
+\item (3') According to Wirtinger inequality, what can you say about the first Dirichlet eigenvalue $\lambda_1$ of the 1-dimensional Riemannian manifold $M=[0,\pi]$?
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 2.\ (2 points each, 20 points in total.)}
+\begin{examq}
+Which of the following statements are correct? Write a ''T'' before each correct statement, and write an ''F'' before each wrong statement.
+\begin{itemize}
+\item (\qquad) Any smooth manifold $M$ admits a linear connection.
+\item (\qquad) A linear connection $\nabla$ on a smooth manifold $M$ is flat if and only if near any point there is a local flat frame.
+\item (\qquad) A Riemannian manifold $(M,g)$ has positive sectional curvature if and only if it has positive curvature operator.
+\item (\qquad) A compact Riemannian manifold $(M,g)$ has constant sectional curvature 1 if and only if it is isometric to the round sphere $S^m$ or its quotient $\mathbb{RP}^m$ (with induced metric).
+\item (\qquad) In Riemannian normal coordinates neighborhood $U$, one has $(\nabla_{\partial_i}\partial_j(x))=0$ for any $x\in U$.
+\item (\qquad) On any Riemannian manifold, if $d(p,q)=l$, then there is a geodesicof length $l$ connecting $p$ and $q$.
+\item (\qquad) A smooth curve $\gamma$ connecting $p$ and $q$ minimize the energy functional $E$ in $\mathcal{C}_{pq}$ if and only if it minimize the length functional $L$ in $\mathcal{C}_{pq}$.
+\item (\qquad) If $(M,g)$ is a complete Riemannian manifold with sectional curvature $K\le0$, then any $p\in M$ has no conjucate point along any geodesic.
+\item (\qquad) If $p$ is a cut point of $q$, then $q$ is a cut point of $p$.
+\item (\qquad) Suppose $M$ is compact. If $M$ admits a Riemannian metric with $K<0$, then $M$ cannot admit a Riemannian metric with $Ric\ge0$.
+\item (\qquad) $S^2\times S^2$ admits a metric with $K\ge\frac14$ and $\operatorname{diam}>\pi$.
+\end{itemize}
+\end{examq}
+
+\section*{Problem 3.\ (3 points each, 15 points in total.)}
+\begin{examq}
+For each of the following, write down an example.
+\begin{enumerate}
+\item A Riemannian manifold that is not complete, but any two points can be connected by a minimizing geodesic.
+\item A smooth manifold that admits no constant sectional curvature metric.
+\item A simply-connected non-compact manifold that admits no metric of $K<0$.
+\item A 4-dimensional compact manifold that admits a metric of $Ric>0$ but admits no metric of $K>0$.
+\item A 5302-dimensional compact manifold that admits no metric of $K<0$.
+\item A compact connected smooth manifold of dimension 2024 that admits no Riemannian metric with $Ric>0$.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 4.\ (15 Points.)}
+\begin{examq}
+Let $(M,g)$ be a Riemannian manifold and $\nabla$ the Levi-Civita connection. For any $\omega\in\Omega^1(M)$, we let $X=\sharp\omega$ be the vector field obtained via musical isomorphism.
+\begin{enumerate}
+\item For any $Y\in\Gamma^\infty(TM)$, express $\omega(Y)$ in terms of $X,Y$ (and the metric $g$).
+\item Recall that $\nabla X$ can be viewed as $(0,2)$-tensor
+\[
+\nabla X:\Gamma^\infty(TM)\times\Gamma^\infty(TM),\ \nabla X(Y,Z)\colon=\langle\nabla_YX,Z\rangle.
+\]
+Show that $\nabla X$ is symmetric if and only if $\mathrm{d}\omega=0$.
+
+{\small [You may need the formula $\mathrm{d}\omega(Y,Z)=Y(\omega(Z))-Z(\omega(Y))-\omega([Y,Z])$.]}
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 5.\ (15 Points.)}
+\begin{examq}
+\begin{enumerate}
+\item Let $\gamma\colon\R\to M$ be a smooth curve in $(M,g)$ parametrized by arc length. Suppose there exists an isometry $\phi\colon(M,g)\to(M,g)$ so that
+\[
+\{p\mid\phi(p)=p\}=\mathrm{Im}(\gamma).
+\]
+Prove: $\gamma$ is a normal geodesic in $M$.
+\item Give a geodesic $\gamma\colon\R\to M$ on some complete Riemannian manifold for which there is no isometry $\phi$ such that $\{p\mid\phi(p)=p\}=\mathrm{Im}(\gamma)$.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 6.\ (25 Points.)}
+\begin{examq}
+Consider the paraboloid
+\[
+M=\{(x,y,z)\mid z=x^2+y^2\}\subset\R^3,
+\]
+endowed with the induced Riemannian metric $g$. Let $p=(0,0,0)$.
+\begin{enumerate}
+\item Write down the Riemannian metric tensor $g$ in terms of coordinates $x,y$.
+\item find the distance getween $p$ and $q=(x_9,y_0,x_0^2+y_0^2)$.
+
+{\small [You may need $\int\sqrt{1+4x^2}=\frac14\ln(|\sqrt{4x^2+1}+2x|)+\frac12x\sqrt{1+4x^2}+C$.]}
+\item Find all Christoffel symbols.
+\item Find the sectional curvature $K$ at any point.
+\item Answer the following problems with brief explanation.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\gamma\colon[0,+\infty)\to M$ be the curve that is the intersection of $M$ with '' a half with boundary $x=y=0$'',normalized by arc length, is $\gamma$ a geodesic?
+\item Are those curves in (a) rays?
+\item Does $p$ has any conjugate point?
+\item Is there any line in $(M,g)$?
+\end{enumerate}
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 7.\ (10 Points.)}
+\begin{examq}
+Let $(M,g)$ be a complete Riemannian manifold with $K\ge0$. Suppose $\gamma_1,\gamma_2\colon[0,+\infty)\to M$ be two normal geodesics with $\gamma_1(0)=\gamma_2(0)=p$ and suppose $\gamma_1$ is a ray. Moreover, assume the angle $\alpha$ between $\dot\gamma_1(0)$ and $\dot\gamma_2(0)$ is less than $\frac{\pi}{2}$. Prove:
+\[
+d(p,\gamma_2(t))\ge t\cos(\alpha).
+\]
+\end{examq}
+
+\section*{Problem 8.\ (15 Points.)}
+\begin{examq}
+\begin{enumerate}
+\item Let $(V,\langle\cdot,\cdot\rangle)$ be an inner product space of dimension $m$. Let $R\colon V\times V\to\R$ be a symmetric bilinear form, and $S^{m-1}=\{v\in V\mid ||v|=1\}$ be the unit sphere in $V$,with area element $\mathrm{d}A$ and area $\omega_{m-1}\colon=\int_{S^{m-1}}\mathrm{d}A$. Prove
+\[
+\frac{1}{\omega_{m-1}}\int_{S^{m-1}}R(v,v)\dd A=\frac1m\mathrm{Tr}(R).
+\]
+[This problem is harder than others.]
+\item Write down two consequences in Riemannian geometry.
+\end{enumerate}
+\end{examq}
+
+\end{document}

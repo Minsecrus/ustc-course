@@ -1,0 +1,205 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2026 年春季学期数值分析期中试卷}
+
+\section*{第一题}
+\begin{examq}
+(1) 定义 $x_0=-1,\ x_1=0,\ x_2=1$。对 $f(x_0)=1,\ f'(x_0)=2,\ f(x_1)=3,\ f(x_2)=4$，构造差商表。
+
+(2) 对上述条件，求 Newton 插值多项式。
+\end{examq}
+
+\section*{第二题}
+\begin{examq}
+设 $f\in C^{2n+2}[a,b]$，对结点 $a\le x_0<x_1<\ldots<x_n\le b$ 做 Hermite 插值，得到唯一的次数不超过 $2n+1$ 的多项式 $p(x)$。证明：对 $\forall x\in[a,b]$，存在 $\varepsilon_x\in(a,b)$ 让
+\[
+f(x)-p(x)=\frac{f^{(2n+2)}(\varepsilon_x)}{(2n+2)!}\Pi_{i=0}^{n}(x-x_i)^2.
+\]
+\end{examq}
+
+\section*{第三题}
+\begin{examq}
+设 $u\in H^r_{per}[0,2\pi]$，定义
+\[
+P_{2N}u=\sum_{|n|\le N}\hat{u}_n e^{inx}.
+\]
+这里，$\hat{u}_n$ 是第 $n$ 个傅里叶系数。请估计
+\[
+\|u-P_{2N}u\|_{L^\infty[0,2\pi]}.
+\]
+\end{examq}
+
+\section*{第四题}
+\begin{examq}
+对 $p(x)=x^3+ax^2+bx+c$，求最优的系数 $a,b,c$，让它与下表数据实现最佳的平方逼近。
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\hline
+$y$ & 6 & 2 & 3 & 9 & 14 & 10 & 8 & 5\\
+\hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+提示（试卷上没有这个提示，它是我整理试题时加的）：
+\begin{multline*}
+\left(
+\begin{pmatrix}
+1^2 & 2^2 & 3^2 & 4^2 & 5^2 & 6^2 & 7^2 & 8^2\\
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1
+\end{pmatrix}
+\begin{pmatrix}
+1^2 & 1 & 1\\
+2^2 & 2 & 1\\
+3^2 & 3 & 1\\
+4^2 & 4 & 1\\
+5^2 & 5 & 1\\
+6^2 & 6 & 1\\
+7^2 & 7 & 1\\
+8^2 & 8 & 1
+\end{pmatrix}
+\right)^{-1}\\
+\cdot
+\begin{pmatrix}
+1^2 & 2^2 & 3^2 & 4^2 & 5^2 & 6^2 & 7^2 & 8^2\\
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1
+\end{pmatrix}
+\begin{pmatrix}
+6-1^3\\
+2-2^3\\
+3-3^3\\
+9-4^3\\
+14-5^3\\
+10-6^3\\
+8-7^3\\
+5-8^3
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\frac{2335}{168}\\[4pt]
+\frac{9353}{168}\\[4pt]
+-\frac{2855}{56}
+\end{pmatrix}.
+\end{multline*}
+即 $a=-\dfrac{2335}{168}$，$b=\dfrac{9353}{168}$，$c=-\dfrac{2855}{56}$。
+\end{examans}
+
+\section*{第五题}
+\begin{examq}
+对 $p(x)=x^2+ax+b$，分别对范数
+\[
+\|p\|_\infty=\max_{x\in[-1,1]}|p(x)|,\qquad \|p\|_{L^2}=\sqrt{\int_{-1}^{1}p^2(x)dx},
+\]
+求使之最小的 $(a,b)$。
+\end{examq}
+
+\section*{第六题}
+\begin{examq}
+(1) 用 $w_0f(-\alpha)+w_1f(\alpha)$ 来逼近 $\int_{-1}^{1}f(x)dx$，其中 $\alpha\in(0,1]$。证明：此逼近对所有线性函数是精确的，等价于 $w_0=w_1=1$，且之与 $\alpha$ 无关。
+
+(2) 若要求 (1) 中的逼近对任何二次函数是精确的，求 $\alpha$。
+\end{examq}
+
+\section*{第七题}
+\begin{examq}
+(1) 定义权函数 $w(x)=x^2,\ x\in[-1,1]$。构造加权 $w$ 的 $L^2[-1,1]$ 内积下的 0，1，2 次正交多项式。
+
+(2) 给出 (1) 中加权内积下，对应的二结点和三结点的 Gauss 插值。
+\end{examq}
+\end{document}

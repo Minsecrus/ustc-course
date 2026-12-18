@@ -1,0 +1,413 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\newcommand{\pts}[1]{\quad\textcolor{red}{\ensuremath{\cdots\cdots#1'}}}
+\newcommand{\Rad}{\sqrt{2I_1(E-mgl\cos\theta)-\frac{I_1}{I_3}P_\psi^2-\frac{1}{\sin^2\theta}\left(P_\phi-P_\psi\cos\theta\right)^2}}
+\newcommand{\rad}{\sqrt{2I_1(E-mgl\cos\theta)-\tfrac{I_1}{I_3}P_\psi^2-\tfrac{1}{\sin^2\theta}\left(P_\phi-P_\psi\cos\theta\right)^2}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期理论力学期末试卷（袁业飞班）}
+\begin{enumerate}
+\item
+\begin{examq}
+拉格朗日力学（25 分）。讨论二维的弹簧振子的运动，即质量为 $m$ 的粒子在如下的势场中运动：$V(x,y)=\frac12k\left(x^2+y^2\right)$，其中 $k$ 为常数。已选力心为坐标原点，并选笛卡尔坐标 $x,y$ 为广义坐标。
+\begin{enumerate}[label=(\alph*)]
+\item 写出系统的拉格朗日量，并根据欧拉-拉格朗日方程推导出粒子的动力学方程；
+\item 证明在一般情况下，粒子的运动轨道为椭圆；
+\item 在什么情况下轨道退化为直线？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 二维谐振子的拉格朗日量为：\pts{5}
+\begin{equation}
+L=\frac12m\left(\dot x^2+\dot y^2\right)-\frac12k\left(x^2+y^2\right)
+\end{equation}
+代入欧拉-拉格朗日方程，得到：\pts{5}
+\begin{align}
+m\ddot x&=-kx,\\
+m\ddot y&=-ky.
+\end{align}
+\item 谐振子的解为：\pts{5}
+\begin{align}
+x&=a\cos\omega t,\\
+y&=b\cos(\omega t+\alpha)
+\end{align}
+其中 $\alpha$ 为 $x,y$ 方向振动的位相差。
+
+利用和差化积公式，消去含时间 $t$ 的项，得到：\pts{5}
+\begin{align}
+\cos\alpha&=\cos(\omega t+\alpha)\cos\omega t+\sin(\omega t+\alpha)\sin(\omega t)\nonumber\\
+&=\frac{xy}{ab}+\sqrt{(1-x^2/a^2)(1-y^2/b^2)}
+\end{align}
+整理得到：
+\begin{equation}
+\frac{1}{a^2\sin^2\alpha}x^2-2\frac{\cos\alpha}{ab\sin^2\alpha}xy+\frac{1}{b^2\sin^2\alpha}y^2=1
+\end{equation}
+容易检验方程的左边是正定的：
+\begin{equation}
+\frac{1}{a^2b^2\sin^4\alpha}-\frac{\cos^2\alpha}{a^2b^2\sin^2\alpha}=\frac{1}{a^2b^2\sin^2\alpha}>0
+\end{equation}
+因此这是一个椭圆方程, 中心为坐标的原点。
+\item 根据方程（4）和（5）易知，当 $\alpha=0,\pi$ 时，轨道退化为直线：\pts{5}
+\begin{equation}
+y=\pm\frac{b}{a}x
+\end{equation}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+哈密顿力学（25 分）。考察一个质量为 $m$、电荷量为 $q$ 的粒子，在三维空间中运动。空间中存在均匀磁场 $\vec B=B\hat z$ 和均匀电场 $\vec E=E\hat x$（交叉场）。
+\begin{enumerate}[label=(\alph*)]
+\item 选取规范 $\vec A=(0,Bx,0)$ 和标量势 $\phi=-Ex$，写出系统的拉格朗日量 $L$ 和哈密顿量 $H(x,y,z,p_x,p_y,p_z)$。\hfill（6 分）
+\item 利用哈密顿正则方程求解 $p_y(t)$ 和 $p_z(t)$，并说明这两个动量分量是否守恒。若守恒，指出对应的循环坐标。\hfill（6 分）
+\item 引入新的坐标变量 $x'=x-\frac{mcE}{qB^2}$（坐标平移），写出变换后的哈密顿量，并说明该系统在 $x-y$ 平面内的运动可以等效为一个在移动中心做圆周运动（回旋运动）的粒子。\hfill（8 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 带电粒子的拉氏量为：\pts{2}
+\[
+L=\frac12m(\dot x^2+\dot y^2+\dot z^2)+\frac{qB}{c}x\dot y+qEx
+\]
+广义动量：\pts{3}
+\begin{gather*}
+p_x=\frac{\partial L}{\partial\dot x}=m\dot x\\
+p_y=\frac{\partial L}{\partial\dot y}=m\dot y+\frac{qB}{c}x\\
+p_z=m\dot z
+\end{gather*}
+哈密顿量：\pts{5}
+\begin{align}
+H&=p_x\dot x+p_y\dot y+p_z\dot z-L\nonumber\\
+&=\frac{p_x^2+\left(p_y-\frac{qB}{c}x\right)^2+p_z^2}{2m}-qEx
+\end{align}
+\item 显眼，$y,z$ 为循环坐标，相应的守恒量为：$p_y,p_z$。\pts{6}
+\item 根据哈密顿正则方程，得到 $x$ 方向的运动方程为：\pts{5}
+\begin{equation}
+\dot p_x=-\frac{\partial H}{\partial x}=\frac{p_y}{m}-\frac{q^2B^2}{mc^2}x+qE
+\end{equation}
+即：
+\begin{equation}
+\ddot x=\frac1m\left(\frac{p_y}{m}+qE\right)-\omega_B^2x\equiv-\omega_B^2(x-x_c)
+\end{equation}
+其中 $\omega_B=qB/mc$ 为回旋频率，以及：
+\begin{equation}
+x_c\equiv\frac{p_yc}{qB}+\frac{mc^2E}{qB^2}
+\end{equation}
+解得：\pts{2}
+\begin{equation}
+x(t)=x_c+A\cos(\omega_Bt+\phi)
+\end{equation}
+代入 $y$ 方向的运动方程，得到：
+\begin{equation}
+\dot y=\frac{p_y}{m}-\omega_Bx(t)=\frac{p_y}{m}-\omega_B(x_c+A\cos(\omega_Bt+\phi))
+\end{equation}
+直接积分，得到：\pts{2}
+\begin{equation}
+y(t)=-\frac{cE}{B}t-A\sin(\omega_Bt+\phi)+y_0
+\end{equation}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+考虑一个质量为 $m$ 的粒子在磁单极子产生的磁场中运动。磁场由矢量势 $\vec A$ 描述，磁场强度为 $\vec B=\frac{g}{r^2}\hat r$（$g$ 为磁荷强度）。根据最小耦合原理，粒子的哈密顿量为 $H=\frac{1}{2m}(\vec p-\frac ec\vec A)^2$。已知在该系统中，机械角动量 $\vec L_{\mathrm{mech}}=\vec r\times m\vec v$ 不守恒。定义广义角动量（Poincaré 矢量）为：
+\[
+\vec J=\vec r\times\left(\vec p-\frac ec\vec A\right)-\frac{eg}{c}\hat r
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 计算基本泊松括号 $[x_i,p_j]$ 和 $[p_i,p_j]$；
+\item 通过泊松括号证明 $\vec J$ 是守恒量；
+\item 计算得到 $\vec J$ 的分量之间的对易关系。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 根据基本泊松括号的定义：\pts{2}
+\begin{equation}
+[x_i,p_j]=\sum_{k=1}^{3}\left(\frac{\partial x_i}{\partial x_k}\frac{\partial p_j}{\partial p_k}-\frac{\partial p_j}{\partial x_k}\frac{\partial x_j}{\partial p_k}\right)=\sum_k\delta_{ik}\delta_{jk}=\delta_{ij}
+\end{equation}
+\item 注意到，广义角动量不显含 $t$，所以只需证明 $[J,H]=0$。即：
+\begin{equation}
+\frac{df}{dt}=[f,H]=0\pts{2}
+\end{equation}
+记动理动量 (Kinetic Momentum) $\bm\pi=m\bm v=\bm p-\frac ec\bm A$，所以哈密顿量和广义角动量分量可写为：
+\[
+H=\sum_l\frac{1}{2m}\pi_l\pi_l,\quad J_i=\epsilon_{ijk}x_j\pi_k-\frac{eg}{c}\frac{x_i}{r}
+\]
+首先计算 $\pi$ 的对易关系：\pts{2}
+\begin{align*}
+[\pi_i,\pi_j]&=\left[p_i-\frac ecA_i,p_j-\frac ecA_j\right]\\
+&=-\frac ec[p_i,A_j]-\frac ec[A_i,p_j]\\
+&=\frac ec\left(\frac{\partial A_j}{\partial x_i}-\frac{\partial A_i}{\partial x_j}\right)=\frac ec\epsilon_{ijk}B_k=\frac{eg}{c}\epsilon_{ijk}\frac{x_k}{r^3}
+\end{align*}
+同时有 $[x_i,\pi_j]=[x_i,p_j]=\delta_{ij}$。\pts{1}
+
+计算 $[J_i,H]$：\pts{5}
+\[
+[J_i,H]=\frac{1}{2m}\left[\epsilon_{ijk}x_j\pi_k-\frac{eg}{c}\frac{x_i}{r},\pi_l\pi_l\right]=\frac{\pi_l}{m}\left[\epsilon_{ijk}x_j\pi_k-\frac{eg}{c}\frac{x_i}{r},\pi_l\right]
+\]
+上式右侧第一项展开：
+\[
+[\epsilon_{ijk}x_j\pi_k,\pi_l]=\epsilon_{ijk}(x_j[\pi_k,\pi_l]+[x_j,\pi_l]\pi_k)
+\]
+代入 $[\pi_k,\pi_l]=\frac{eg}{c}\epsilon_{klm}\frac{x_m}{r^3}$ 并利用 $\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$ 化简可得：
+\[
+[\epsilon_{ijk}x_j\pi_k,\pi_l]=\frac{eg}{cr^3}(r^2\delta_{il}-x_ix_l)+\epsilon_{ilk}\pi_k
+\]
+右侧第二项展开：
+\[
+\left[\frac{x_i}{r},\pi_l\right]=\frac{\partial}{\partial x_l}\left(\frac{x_i}{r}\right)=\frac{\partial}{\partial x_l}(x_i(x_kx_k)^{-1/2})=\frac{\delta_{il}}{r}-\frac{x_ix_l}{r^3}
+\]
+综合上述结果：
+\begin{align*}
+[J_i,H]&=\frac{\pi_l}{m}\left[\left(\frac{eg}{cr^3}(r^2\delta_{il}-x_ix_l)+\epsilon_{ilk}\pi_k\right)-\frac{eg}{c}\left(\frac{\delta_{il}}{r}-\frac{x_ix_l}{r^3}\right)\right]\\
+&=\frac{eg}{mcr^3}\epsilon_{ilk}\pi_l\pi_k=0
+\end{align*}
+因为 $\epsilon_{ilk}$ 是反对称的，而 $\pi_l\pi_k$ 是对称的，故缩并为 0。得证。
+\item 直接计算 $[J_i,J_j]$：\pts{8}
+\[
+[J_i,J_j]=\left[\epsilon_{iab}x_a\pi_b-\frac{eg}{c}\frac{x_i}{r},\epsilon_{jcd}x_c\pi_d-\frac{eg}{c}\frac{x_j}{r}\right]
+\]
+展开为四项。
+
+\textbf{第一项：}\quad$\epsilon_{iab}\epsilon_{jcd}[x_a\pi_b,x_c\pi_d]$
+\[
+[x_a\pi_b,x_c\pi_d]=x_a[\pi_b,x_c]\pi_d+x_ax_c[\pi_b,\pi_d]+[x_a,x_c]\pi_d\pi_b+x_c[x_a,\pi_d]\pi_b
+\]
+记 $L_i=\epsilon_{iab}x_a\pi_b$ 为运动角动量，注意到 $[\pi_a,\pi_b]\neq0$ 将引入新的不属于原本角动量对易关系的项，整理得：
+\[
+[L_i,L_j]=\epsilon_{ijk}L_k+\epsilon_{iab}\epsilon_{jcd}x_ax_c[\pi_b,\pi_d]=\epsilon_{ijk}L_k+\frac{eg}{c}\epsilon_{ijk}\frac{x_k}{r}
+\]
+\textbf{第二项和第三项（交叉项）：}
+\[
+\left[L_i,\frac{x_j}{r}\right]=\epsilon_{iab}x_a\left[\pi_b,\frac{x_j}{r}\right]=\epsilon_{iab}x_a\left(\frac{\delta_{bj}}{r}-\frac{x_bx_j}{r^3}\right)=\frac1r\epsilon_{ijk}x_k
+\]
+同理：
+\[
+\left[\frac{x_i}{r},L_j\right]=-\left[L_j,\frac{x_i}{r}\right]=-\frac1r\epsilon_{jki}x_k=\frac1r\epsilon_{ijk}x_k
+\]
+注意前面的系数符号，此处需仔细处理。在 $[J_i,J_j]$ 中，这两项对应为 $-[L_i,\frac{eg}{c}\frac{x_j}{r}]-[\frac{eg}{c}\frac{x_i}{r},L_j]$。
+
+\textbf{第四项：}
+\[
+\left[\frac{x_i}{r},\frac{x_j}{r}\right]=0
+\]
+(因为坐标之间互相对易)。
+
+\textbf{综合所有项：}
+\begin{align*}
+[J_i,J_j]&=[L_i,L_j]-\frac{eg}{c}\left[L_i,\frac{x_j}{r}\right]-\frac{eg}{c}\left[\frac{x_i}{r},L_j\right]+0\\
+&=\left(\epsilon_{ijk}L_k+\frac{eg}{c}\epsilon_{ijk}\frac{x_k}{r}\right)-\frac{eg}{c}\left(\frac1r\epsilon_{ijk}x_k\right)-\frac{eg}{c}\left(\frac1r\epsilon_{ijk}x_k\right)\\
+&=\epsilon_{ijk}L_k-\frac{eg}{c}\epsilon_{ijk}\frac{x_k}{r}\\
+&=\epsilon_{ijk}\left(L_k-\frac{eg}{c}\frac{x_k}{r}\right)\\
+&=\epsilon_{ijk}J_k
+\end{align*}
+证毕，$\vec J$ 的分量满足标准的角动量代数关系。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+谐振子的哈密顿量为：$H=\frac12\left(p^2\omega^2q^2\right)$，如果我们选第一类生成函数（或称母函数）为：$F_1(q,Q)=\frac12\omega q^2\cot(2\pi Q)$。
+\begin{enumerate}[label=(\alph*)]
+\item 写出与母函数 $F_1$ 对应的正则变换；
+\item 写出新的哈密顿量 $K(Q,P)$；
+\item 根据新的哈密顿量以及相应的正则方程，写出谐振子的解：$q(t),p(t)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 根据
+\begin{equation}
+p\,\mathrm dq-P\,\mathrm dQ+(K-H)\mathrm dt=\mathrm dF_1
+\end{equation}
+得到：\pts{2}
+\begin{align}
+p&=\frac{\partial F_1}{\partial q}=\omega q\cot(2\pi Q)\\
+P&=-\frac{\partial F_1}{\partial Q}=\pi\omega q^2\csc^2(2\pi Q)
+\end{align}
+因此得到相应的正则变换为：\pts{2}
+\begin{align}
+q&=\sqrt{\frac{P}{\pi\omega}}\sin(2\pi Q)\\
+q&=\omega\sqrt{\frac{P}{\pi\omega}}\cos(2\pi Q)
+\end{align}
+\item 新的哈密顿函数为：\pts{2}
+\begin{equation}
+K=H+\frac{\partial F_1}{\partial t}=\frac{\omega}{2\pi}P
+\end{equation}
+\item 根据正则方程有：
+\begin{align}
+\dot Q&=\frac{\partial H}{\partial P}=\frac{\omega}{2\pi}\\
+\dot P&=-\frac{\partial H}{\partial Q}=0
+\end{align}
+因此有：\pts{2}
+\begin{equation}
+Q(t)=\frac{\omega}{2\pi}\left(t-t_0\right),\quad P(t)=P_0=cont
+\end{equation}
+最终有：\pts{2}
+\begin{align}
+q(t)&=\sqrt{\frac{P_0}{\pi\omega}}\sin\omega\left(t-t_0\right)\\
+p(t)&=\omega\sqrt{\frac{f_0}{\pi\omega}}\cos\omega\left(t-t_0\right)
+\end{align}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+质量为 $m$ 的拉格朗日陀螺，即重力场中绕定点转动的对称陀螺的三个主转动惯量为：$I_1=I_2\neq I_3$，其中质心到固定点的距离为 $l$。
+\begin{enumerate}[label=(\alph*)]
+\item 选取三个欧拉角（$\phi,\theta,\psi$）作为广义坐标，写出刚体的哈密顿函数 $H(\phi,\theta,\psi,p_\phi,p_\theta,p_\psi)$；
+\item 通过哈密顿-雅可比方程求积分形式的哈密度主函数 $S(\phi,\theta,\psi,t;C_1,C_2,C_3)$，其中 $C_1,C_2,C_3$ 为运动积分；
+\item 根据 $S(\phi,\theta,\psi,t;C_1,C_2,C_3)$ 推导拉格朗日陀螺的运动方程（积分形式，不用具体积分）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 刚体的拉格朗日量为：\pts{2}
+\begin{equation}
+L=\frac{I_1}{2}\dot\theta^2+\frac{I_1}{2}\sin^2\theta\dot\phi^2+\frac{I_3}{2}\left(\dot\psi+\dot\phi\cos\theta\right)^2-mgl\cos\theta
+\end{equation}
+正则动量分别为：\pts{2}
+\begin{align}
+p_\phi&=\frac{\partial L}{\partial\dot\phi}=I_1\sin^2\theta\dot\phi+I_3\left(\dot\psi+\dot\phi\cos\theta\right)\cos\theta\\
+p_\theta&=\frac{\partial L}{\partial\dot\theta}=I_1\dot\theta\\
+p_\psi&=\frac{\partial L}{\partial\dot\psi}=I_3\left(\dot\psi+\dot\phi\cos\theta\right)
+\end{align}
+反解，得到：
+\begin{align}
+\dot\phi&=\frac{p_\phi-p_\psi\cos\theta}{I_1\sin^2\theta}\\
+\dot\theta&=\frac{p_\theta}{I_1}\\
+\dot\psi+\dot\phi\cos\theta&=\frac{p_\psi}{I_3}
+\end{align}
+根据勒让德变换，得到：\pts{2}
+\begin{align}
+H&=T+V\\
+&=\frac{I_1}{2}\dot\theta^2+\frac{I_1}{2}\sin^2\theta\dot\phi^2+\frac{I_3}{2}\left(\dot\psi+\dot\phi\cos\theta\right)^2+mgl\cos\theta\\
+&=\frac{p_\theta^2}{2I_1}+\frac{(p_\phi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+mgl\cos\theta
+\end{align}
+\item 不含时的哈密顿-雅可比方程为：\pts{2}
+\begin{equation}
+E=\frac{1}{2I_1}\left(\frac{\partial W}{\partial\theta}\right)^2+\frac{1}{2I_1\sin^2\theta}\left(\frac{\partial W}{\partial\phi}-\frac{\partial W}{\partial\psi}\cos\theta\right)^2+\frac{1}{2I_3}\left(\frac{\partial W}{\partial\psi}\right)^2+mgl\cos\theta
+\end{equation}
+假设 $W(\phi,\theta,\psi)$ 可分离变量：\pts{2}
+\begin{equation}
+W(\phi,\theta,\psi)=P_\phi\phi+P_\psi\psi+W_\theta(\theta)
+\end{equation}
+其中 $E,P_\phi,P_\psi$ 为三个首积分。代入哈密顿-雅可比方程得到：\pts{2}
+\begin{equation}
+\frac{\mathrm dW_\theta}{\mathrm d\theta}=\pm\Rad
+\end{equation}
+因此有：\pts{2}
+\begin{equation}
+S=-Et+P_\phi\phi+P_\psi\psi\pm\int^\theta\mathrm d\theta\Rad
+\end{equation}
+\item 由 $S$ 得到：\pts{6}
+\begin{align}
+Q_\phi&=\frac{\partial S}{\partial P_\phi}\\
+&=\phi\pm\int^\theta\mathrm d\theta\frac{(P_\phi-P_\psi\cos\theta)/\sin^2\theta}{\rad}\\
+Q_\psi&=\frac{\partial S}{\partial P_\psi}\\
+&=\psi\pm\int^\theta\mathrm d\theta\frac{-\frac{I_1}{I_3}P_\psi+(P_\phi-P_\psi\cos\theta)\frac{\cos\theta}{\sin^2\theta}}{\rad}\\
+Q_E&=\frac{\partial S}{\partial E}\\
+&=-t\pm\int^\theta\mathrm d\theta\frac{I_1}{\rad}
+\end{align}
+以及：\pts{3}\textcolor{red}{（附加分，上三式给出了广义坐标随时间的演化，原则上还需要得到正则动量随时间的演化。）}
+\begin{align}
+p_\phi&=\frac{\partial S}{\partial\phi}=P_\phi=const.\\
+p_\psi&=\frac{\partial S}{\partial\psi}=P_\psi=const.\\
+p_\theta&=\frac{\partial S}{\partial\theta}=\pm\Rad
+\end{align}
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

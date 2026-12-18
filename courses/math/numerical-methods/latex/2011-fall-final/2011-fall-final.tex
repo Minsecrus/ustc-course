@@ -1,0 +1,342 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2011 年秋季学期计算方法期末试卷}
+
+计算结果保留 4 位小数。
+
+\section*{一、填空题}
+\begin{enumerate}
+\item
+\begin{examq}
+（3分）设 $e^*=2.71828$ 是 $e$ 的具有 6 位有效数字的近似值，则它的相对误差限是
+
+\underline{\hspace{4cm}}；
+\end{examq}
+
+\item
+\begin{examq}
+（6分）求解方程 $f(x)=0$ 的 Newton 迭代公式为\underline{\hspace{6cm}}，弦截法公式为\underline{\hspace{6cm}}
+\end{examq}
+\begin{examans}
+\[
+x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}\ \text{（2分）},\qquad
+x_{k+1}=x_k-f(x_k)\frac{x_k-x_{k-1}}{f(x_k)-f(x_{k-1})}\ \text{（2分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（3分）设 $f(x)\in C^3[a,b]$，则求 $f'\big(\frac{a+b}{2}\big)$ 的数值微分公式 $\dfrac{f(b)-f(a)}{b-a}$ 的误差为
+
+\underline{\hspace{5cm}}
+\end{examq}
+\begin{examans}
+$-\dfrac{1}{6}h^2f''(\xi),\ h=\dfrac{b-a}{2},\ \xi\in(a,b)$（3分）
+
+\textit{【注】原答案如此（导数阶数印作 $f''$）。}
+\end{examans}
+
+\item
+\begin{examq}
+（9分）设 $A=\begin{pmatrix}12&13&-9\\14&-15&3\\3&5&20\end{pmatrix}$，则 $\|A\|_1=$\underline{\hspace{2cm}}，$\|A\|_\infty=$\underline{\hspace{2cm}}；\underline{\hspace{2.5cm}}方法可以求 $A$ 的所有特征值。
+\end{examq}
+\begin{examans}
+18（3分），14（3分）
+
+\textit{【注】原答案如此，与本卷所给矩阵 $A$ 的数据不符（疑为另一版本试卷的答案）；第三空原答案未给出。}
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设 $X=(x_1,x_2,x_3)^T$，则如下的公式能否成为向量范数，
+\[
+|x_1|+|4x_2|+|x_1-3x_3|\ \underline{\hspace{1.8cm}}\text{，}\qquad |x_1|+\sqrt{x_2^2+x_3^2}\ \underline{\hspace{1.8cm}}\text{。}
+\]
+\end{examq}
+\begin{examans}
+否（3分），否（3分）
+
+\textit{【注】原答案如此，与本题所给两式不符（疑为另一版本试卷的答案）。}
+\end{examans}
+
+\item
+\begin{examq}
+（3分）$n$ 个节点的数值积分公式至多可以达到\underline{\hspace{2cm}}阶代数精度。
+\end{examq}
+\begin{examans}
+3（3分）
+
+\textit{【注】原答案如此（疑为另一版本试卷的答案）。}
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设 $\{x_i,i=0,\cdots,n\}\ (n>1)$ 是 $n+1$ 个互不相同的点，$\{l_i(x),i=0,\cdots,n\}$ 是相应的 Lagrange 插值基函数，则 $\displaystyle\sum_{i=0}^{n}x_il_i(x)=$\underline{\hspace{2cm}}；若用三次样条函数来插值，除了给出每个点上的函数值外，还需要附加\underline{\hspace{1cm}}个条件。
+\end{examq}
+\begin{examans}
+1（6分）
+
+\textit{【注】原答案如此，仅给出一个值（疑为另一版本试卷的答案）。}
+\end{examans}
+
+\item
+\begin{examq}
+（4分）在用幂法的规范运算求一个矩阵的按模最大特征值和相应特征向量的时候，若产生的序列 $\{X^{(i)}\}$ 收敛到某个向量 $\tilde{X}$，试分析此时的特征值分布情况。
+
+\underline{\hspace{0.95\linewidth}}
+\end{examq}
+\begin{examans}
+按模最大特征值只有一个，且大于 0（6分）
+
+\textit{【注】原答案标 6 分，与题目所标 4 分不符，照录。}
+\end{examans}
+\end{enumerate}
+
+\section*{二、解答题}
+\begin{enumerate}[resume]
+\item
+\begin{examq}
+（12分）试对如下数据：
+\begin{center}
+\begin{tabular}{c|cccc}
+$x_i$ & $-1.0$ & $2.0$ & $3.0$ & $4.0$\\ \hline
+$y_i$ & $3.0$ & $4.0$ & $6.0$ & $5.0$
+\end{tabular}
+\end{center}
+(1) 作出差商表；
+
+(2) 构造 3 次牛顿型插值多项式，并计算 $f(1.2)$；
+
+(3) 写出 $f(1.2)$ 的插值误差表达式。
+\end{examq}
+\begin{examans}
+1）（6分）
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$(1.0,\ 2.0)$ & & & \\ \hline
+$(2.0,\ 4.0)$ & $2.0$ & & \\ \hline
+$(3.0,\ 3.2)$ & $-0.8$ & $-1.4$ & \\ \hline
+$(4.0,\ 5.0)$ & $1.8$ & $1.3$ & $0.9$ \\ \hline
+\end{tabular}
+\end{center}
+2）（4分）
+
+3）（2分）
+
+\textit{【注】原答案差商表所用数据与本题数据不符（疑为另一版本试卷的答案）；2）、3）原答案仅列分值，未给出解答。}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）写出用 Gauss-Seidel 方法求解下列方程组
+\[
+\begin{cases}
+5x_1-2x_2-x_3=10\\
+x_1+5x_2-1x_3=20\\
+x_1+2x_2+10x_3=30
+\end{cases}
+\]
+1）迭代格式；\quad 2）迭代矩阵；\quad 3）讨论迭代矩阵是否收敛？
+
+4）以初值 $X^{(0)}=(1,1,1)^T$，迭代 1 步。
+\end{examq}
+\begin{examans}
+1）（3分）
+
+2）（6分）
+\[
+\begin{pmatrix}
+0 & -1/6 & 1/3\\
+0 & -1/24 & -1/6\\
+0 & -7/96 & 5/24
+\end{pmatrix}
+\]
+
+3）（3分）收敛，因为对角占优
+
+4）（3分）
+
+\textit{【注】1）、4）原答案仅列分值，未给出解答；2）原答案所给迭代矩阵与本题方程组不符（疑为另一版本试卷的答案）。}
+\end{examans}
+
+\item
+\begin{examq}
+（6分）考虑常微分方程初值问题
+\[
+\begin{cases}
+y'=y^3x\ ,\quad 0\leqslant x\leqslant 1\\
+y(0)=1
+\end{cases}
+\]
+用如下改进 Euler 格式求 $y(0.1)$ 的近似，取步长 $h=0.1$
+\[
+\begin{cases}
+y_{n+1}=y_n+\dfrac{h}{2}(K_1+K_2)\\
+K_1=f(x_n,y_n)\\
+K_2=f(x_n+h,y_n+hK_1)
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+$K_1=0$（2分）
+
+$K_2=0.05$（2分）
+
+$y(0.1)=1.00503$（2分）
+
+\textit{【注】原答案如此（按题给格式计算 $K_2$、$y(0.1)$ 与原答案数值不一致）。}
+\end{examans}
+
+\item
+\begin{examq}
+（8分）给出下列数据：
+\begin{center}
+\begin{tabular}{c|cccc}
+$x_i$ & $-3$ & $-2$ & $-1$ & $4$\\ \hline
+$y_i$ & $1.0$ & $1.2$ & $1.5$ & $2.1$
+\end{tabular}
+\end{center}
+试对数据作出 $y(x)=a+bx^2$ 形式的拟合函数。
+\end{examq}
+\begin{examans}
+（6分）
+\[
+\begin{pmatrix}4 & 0.3\\ 0.3 & 0.0354\end{pmatrix}
+\begin{pmatrix}a\\ b\end{pmatrix}
+=\begin{pmatrix}4.8\\ 0.489\end{pmatrix}
+\]
+（2分）
+\[
+\begin{pmatrix}a\\ b\end{pmatrix}=\begin{pmatrix}0.45\\ 10\end{pmatrix}
+\]
+
+\textit{【注】原答案如此，与本题数据不符（疑为另一版本试卷的答案）。}
+\end{examans}
+
+\item
+\begin{examq}
+（12分）构造常微分方程初值问题
+\[
+\begin{cases}
+y'=f(x,y),\ x\in[a,b]\\
+y(a)=y_0
+\end{cases}
+\]
+的 $p=3,q=2$ 的线性多步隐格式。
+\end{examq}
+\begin{examans}
+$p=1\Rightarrow$ 积分区间为 $[x_{n-1},x_{n+1}]$，
+
+$q=2$ 隐格式 $\Rightarrow$ 积分点为 $\{x_{n+1},x_n,x_{-1}\}$（2分）
+\begin{align*}
+\int_{x_{n-3}}^{x_{n+1}}\frac{(x-x_n)(x-x_{n-1})}{(x_{n+1}-x_n)(x_{n+1}-x_{n-1})}\,dx&=\frac{1}{3}h\ \text{（3分）}\\
+\int_{x_{n-3}}^{x_{n+1}}\frac{(x-x_{n+1})(x-x_{n-1})}{(x_n-x_{n+1})(x_n-x_{n-1})}\,dx&=\frac{4}{3}h\ \text{（3分）}\\
+\int_{x_{n-3}}^{x_{n+1}}\frac{(x-x_{n+1})(x-x_n)}{(x_{n-1}-x_{n+1})(x_{n-1}-x_n)}\,dx&=\frac{1}{3}h\ \text{（3分）}
+\end{align*}
+格式为（1分）
+\[
+y_{n+1}=y_{n-1}+\frac{1h}{3}f(x_{n+1},y_{n+1})+\frac{4h}{3}f(x_n,y_n)+\frac{1h}{3}f(x_{n-1},y_{n-1})
+\]
+
+\textit{【注】原答案如此：原答案按 $p=1$ 作答，与题目的 $p=3$ 不符；积分点中的 $x_{-1}$ 及积分下限 $x_{n-3}$ 亦照原答案转录。}
+\end{examans}
+
+\item
+\begin{examq}
+（7分）推导矩阵 $A=LU$ 的三角分解算法，其中 $L$ 是单位下三角阵，$U$ 是上三角阵；并给出可行性条件。
+\end{examq}
+\end{enumerate}
+\end{document}

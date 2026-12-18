@@ -1,0 +1,239 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\RP}{\mathbb{RP}}
+\begin{document}
+\ExamTitle{2023 年秋季学期微分流形期中试卷}
+
+\section*{问题 1（每问 3 分，满分 30 分）}
+\begin{examq}
+下面是讲义中一个定理及其证明的一部分：
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+  \node[
+    draw=black!80,
+    line width=0.8pt,
+    rounded corners=4pt,
+    inner xsep=12pt,
+    inner ysep=10pt,
+    text width=\dimexpr\linewidth-26pt\relax,
+    align=left
+  ] (thmbox) {%
+    \vspace*{6pt}
+    {\kaishu 对于 $a < b$，假设 $f^{-1}([a,b])$ 是紧集，并且每个 $c \in [a,b]$ 是 $f$ 的\underline{正则值}，则存在\underline{微分同胚} $\varphi : M \to M$ 使得 $\varphi(M^a) = M^b$。}%
+  };
+  \node[
+    fill=black!78,
+    text=white,
+    font=\bfseries\small,
+    inner xsep=8pt,
+    inner ysep=3pt,
+    anchor=west
+  ] at ([xshift=10pt]thmbox.north west) {定理 3.3.6.（正则区间形变定理）};
+  \node[anchor=south east, inner sep=4pt, font=\footnotesize] at (thmbox.south east) {$\heartsuit$};
+\end{tikzpicture}
+\end{center}
+
+{%
+\kaishu
+\setlength{\fboxrule}{0.9pt}%
+\setlength{\fboxsep}{2.5pt}%
+\textbf{证明}\ \fbox{将 $M$ 嵌入欧氏空间}（或者任意赋予 $M$ 一个黎曼度量 $\langle \cdot, \cdot \rangle$），从而在每个切空间 $T_p M$ 上都给出一个内积。按照以下方式定义 $M$ 上的\underline{向量场} $\nabla f$（称为 $f$ 关于该度量的梯度向量场），
+\[
+  \langle \nabla f, X_p \rangle = df_p(X_p) = X_p(f), \qquad \forall X_p \in T_p M.
+\]
+因为 $f$ 的\underline{临界点}集合是闭集，可以找到一个不含临界点的开集 $U$ 使得 $f^{-1}([a,b]) \subset U$。
+
+因为 $f^{-1}([a,b])$ 是紧集，\fbox{\begin{tabular}[t]{@{}l@{}}%
+  可取\underline{紧支光滑鼓包函数} $h$，使得\\[3pt]
+  $\supp(h) \subset U$，并且\quad 在 $f^{-1}([a,b])$ 上有 $h = 1$。%
+\end{tabular}}
+
+\vspace{2pt}
+因为在 $U$ 中有 $df \ne 0$，所以在 $U$ 中有 $\nabla f \ne 0$，从而
+\[
+  X := \frac{h}{\langle \nabla f, \nabla f \rangle} \nabla f
+\]
+是流形 $M$ 上良好定义的紧支光滑向量场。\fbox{令 $\varphi_t$ 为 $X$ 生成的\underline{流}。}\,那么 $f$ 的\underline{拉回函数} $\varphi_t^* f$
+}
+
+\vspace{6pt}
+\begin{enumerate}[label=(\arabic*)]
+  \item 这段文字中标记了 7 个划线的词，即“正则值”，“微分同胚”，“向量场”，“临界点”，“紧支光滑鼓包函数”，“流”以及“拉回函数”。分别写出它们的定义。
+  \item 证明过程中标记了 3 个方框，分别是“将 $M$ 嵌入欧氏空间”、“可取紧支光滑鼓包函数 $h$ 使得 $\supp(h) \subset U$ 且在 $f^{-1}([a,b])$ 上有 $h=1$”以及“令 $\varphi_t$ 为 $X$ 生成的流”，它们为什么成立？分别写出它们背后所用的定理或命题的完整陈述。
+  \item 该证明过程中漏证了什么事情？{\small（写出即可得分，无需证明）}
+\end{enumerate}
+\end{examq}
+
+\section*{问题 2（每问 2 分，满分 20 分）}
+\begin{examq}
+判断题。请在以下正确的陈述前打勾，错误的陈述前打叉。
+
+\begin{itemize}[label={(\quad)}, leftmargin=2.4em, itemsep=5pt]
+  \item 任意连通拓扑流形都是道路连通的。
+  \item $\RP^2 \times \RP^2$ 是可定向流形。
+  \item 切丛 $TS^3$ 微分同胚于 $S^3 \times \R^3$。
+  \item 逆紧（proper）单射浸入是嵌入。
+  \item 若 $S \subset N$ 是浸入子流形，$f : M \to N$ 是光滑映射，且 $f(M) \subset S$，则 $f : M \to S$ 是光滑映射。
+  \item 设 $f : M \to M$ 是光滑映射，则它的图 $\Gamma_f = \{(x, f(x)) \mid x \in M\}$ 与对角线 $\Delta = \{(x, x) \mid x \in M\}$ 横截相交当且仅当对于 $f$ 的任意不动点 $p$，映射 $df_p$ 的特征值都不是 $1$。
+  \item 对于 $M$ 的余维数为 $r$ 的光滑子流形 $S$，一定存在光滑函数 $f \in M \to \R^r$（原文如此）使得 $0$ 是 $f$ 的正则值，且 $f^{-1}(0) = S$。
+  \item 若 $m$ 维光滑流形 $M$ 上存在一个只有两个临界点的 Morse 函数，则 $M$ 微分同胚于球面 $S^m$。
+  \item Lie 群 $G$ 上的任意光滑向量场都是完备的。
+  \item $m$ 维紧致连通可交换 Lie 群一定同构于环群 $\mathbb{T}^m$。
+  \item 流形 $M$ 上完备向量场的积分曲线映射 $\gamma : \R \to M$ 一定是浸入。
+\end{itemize}
+\end{examq}
+
+\section*{问题 3（15 分）}
+\begin{examq}
+记 $\mathcal{H}$ 为所有 $2 \times 2$ 复 Hermitian 矩阵（即满足 $\overline{A}^T = A$）组成的线性空间。对于任意实数 $\lambda_1, \lambda_2$，令
+\[
+  \mathcal{M}_{\lambda_1, \lambda_2} = \{A \in \mathcal{H} \mid A \text{ 的特征值是 } \lambda_1, \lambda_2\}.
+\]
+下设 $\lambda_1 < \lambda_2$。记 $F : \mathcal{H} \to \R^2$ 为 $F(A) = (\operatorname{tr}(A), \det A)$。
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明 $\mathcal{H}$ 是一个光滑流形，并求其维数。
+  \item 利用映射 $F$，证明 $\mathcal{M}_{\lambda_1, \lambda_2}$ 是一个光滑流形，并求其维数。
+  \item 求 $\mathcal{M}_{\lambda_1, \lambda_2}$ 在对角阵 $D_{\lambda_1, \lambda_2} = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}$ 处的切空间（并写成 $\mathcal{H}$ 的子空间的形式）。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 4（10 分）}
+\begin{examq}
+考虑 $\R^3$ 的两个向量场
+\[
+  X = y \frac{\partial}{\partial y}, \qquad Y = \frac{\partial}{\partial x} + 2y \frac{\partial}{\partial z}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 计算 $[X, Y]$。
+  \item 设 $f$ 是 $\R^3$ 上的光滑函数，且 $Xf = Yf = 0$。求证：$f$ 是常数。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 5（15 分）}
+\begin{examq}
+设 $M$ 是嵌入 $\R^N$ 的 $k$ 维光滑流形。
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出 Sard 定理的完整表述。
+  \item 求证：对于 $d < N - k$，$\R^N$ 中存在跟 $M$ 不相交的 $d$ 维仿射子空间。
+  \item 当 $d = N - k$ 时结论成立吗？证明或者举出反例。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 6（15 分）}
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+  \item 写出光滑流形上单位分解的定义。
+  \item 证明：任意紧流形 $M$ 上都存在光滑向量场 $X$，它在任意开集上都不恒为 $0$。
+  \item 去掉上述结论中的紧性条件，即证明任意流形 $M$ 上都存在光滑向量场 $X$，它在任意开集上都不恒为 $0$。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 7（20 分）}
+\begin{examq}
+设 $G, H$ 是连通李群，其 Lie 代数分别是 $\mathfrak{g}$ 和 $\mathfrak{h}$，$\varphi : G \to H$ 是 Lie 群同态。
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明：若 $d\varphi : \mathfrak{g} \to \mathfrak{h}$ 是满射，则 $\varphi$ 是满射。
+  \item 举出例子：$d\varphi : \mathfrak{g} \to \mathfrak{h}$ 是双射，而 $\varphi$ 不必是双射。
+  \item 证明：若 $d\varphi : \mathfrak{g} \to \mathfrak{h}$ 是双射，则 $\varphi$ 是复叠映射（即：任意 $h \in H$，存在 $h$ 的开邻域 $V_h$ 以及每个 $g \in \varphi^{-1}(h)$ 的开邻域 $U_g$，使得所有这些 $U_g$ 两两不交，且每个 $\varphi|_{U_g} : U_g \to V_h$ 是同胚）。
+  \item 在证明 (1) 的过程中，哪个条件是多余的？
+\end{enumerate}
+\end{examq}
+
+\section*{问题 8（10 分）}
+\begin{examq}
+证明：对于任意 $m$ 维光滑紧流形 $M$，存在光滑映射 $\phi : M \to \R^{2m-1}$，它在有限个点之外是浸入。
+\end{examq}
+
+\end{document}

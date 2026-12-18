@@ -1,0 +1,383 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\AddEnumerateCounter{\chinese}{\chinese}{十}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期数学分析 B2 期末试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+（10分）设 $f(u,v)$ 在 $\mathbb R^2$ 上有连续的偏导数，令 $F(\alpha)=\displaystyle\int_{\sin\alpha}^{\cos\alpha}f(x+\alpha,x-\alpha)\dd x$，求 $F'(\alpha)$。
+\end{examq}
+\begin{examans}
+\textbf{参考答案：}按变上限公式求导，注意被积函数是二元函数 $f(\xi,\eta)$，因此
+\[
+\frac{\mathrm df}{\mathrm d\alpha}=\frac{\mathrm df}{\mathrm d\xi}\frac{\mathrm d\xi}{\alpha}+\frac{\mathrm df}{\mathrm d\eta}\frac{\mathrm d\eta}{\alpha}
+\]
+（原文如此，即 $\dfrac{\mathrm df}{\mathrm d\alpha}=\dfrac{\partial f}{\partial\xi}\dfrac{\mathrm d\xi}{\mathrm d\alpha}+\dfrac{\partial f}{\partial\eta}\dfrac{\mathrm d\eta}{\mathrm d\alpha}$。）
+
+\textbf{补充说明}\quad 按此写出结果：令 $g(x,\alpha)=f(x+\alpha,x-\alpha)$，则 $g_\alpha=f_1-f_2$ 连续，由含参变量积分的求导公式
+\[
+\begin{aligned}
+F'(\alpha)={}&-\sin\alpha\,f(\cos\alpha+\alpha,\cos\alpha-\alpha)-\cos\alpha\,f(\sin\alpha+\alpha,\sin\alpha-\alpha)\\
+&+\int_{\sin\alpha}^{\cos\alpha}\big[f_1(x+\alpha,x-\alpha)-f_2(x+\alpha,x-\alpha)\big]\dd x,
+\end{aligned}
+\]
+其中 $f_1,f_2$ 分别表示 $f$ 对第一、第二个变量的偏导数。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算三重积分 $\displaystyle\iiint\limits_V(x^2+y^2)\dd x\dd y\dd z$，其中积分区域 $V$ 由曲面 $z=\frac12(x^2+y^2)$ 与平面 $z=8$ 所围成。
+\end{examq}
+\begin{examans}
+\[
+\int_0^8\dd z\iint_{x^2+y^2=2z}(x^2+y^2)\dd x\dd y=\int_0^8\dd z\int_0^{2\pi}\dd\theta\int_0^{\sqrt{2z}}r^3\dd r=\frac{1024\pi}3
+\]
+（原文如此，二重积分区域应为 $x^2+y^2\le2z$。）
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算积分 $\displaystyle\int_0^{+\infty}\frac{\mathrm e^{-ax}-\mathrm e^{-bx}}x\sin x\dd x$，其中 $0<a<b$。
+\end{examq}
+\begin{examans}
+\begin{align*}
+&=\int_0^\infty\int_a^b\mathrm e^{-ux}\dd u\sin x\dd x=\int_a^b\int_0^\infty\mathrm e^{-ux}\sin x\dd x\dd u=\int_a^b\frac1{1+u^2}\dd u\\
+&=\arctan b-\arctan a.
+\end{align*}
+或采取求导方式
+\[
+F'(b)=\int_0^\infty\mathrm e^{-bx}\sin x\dd x=\frac1{1+b^2}
+\]
+再积分。
+
+要说明交换理由。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设 $n,m>0$，利用 Euler 积分计算积分 $\displaystyle\int_0^1\frac{x^{n-1}}{\sqrt{1-x^m}}\dd x$。
+\end{examq}
+\begin{examans}
+令 $t=x^m$。$x=t^{1/m}$，$\mathrm dx=\frac1mt^{1/m-1}$
+\[
+=\frac1m\int_0^1t^{\frac nm-1}(1-t)^{\frac12-1}\dd t=\frac1mB\left(\frac nm,\frac12\right)=\frac1m\frac{\Gamma\left(\frac nm\right)\Gamma\left(\frac12\right)}{\Gamma\left(\frac nm+\frac12\right)}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算曲面积分 $I=\displaystyle\iint_\Sigma x\dd y\dd z+y\dd z\dd x+z\dd x\dd y$，其中 $\Sigma$ 为圆柱面 $x^2+y^2=1$ 被 $z=0$ 和 $z=3$ 所截部分的外侧。
+\end{examq}
+\begin{examans}
+加盖和底并利用 Gauss 公式 $S=\Sigma+S_++S_-$
+\[
+\int_Sx\dd y\dd z+y\dd z\dd x+z\dd x\dd y=9\pi
+\]
+\[
+\int_{S_-}=0,\quad\int_{S_+}x\dd y\dd z+y\dd z\dd x+z\dd x\dd y=\int_{x^2+y^2=1}3\dd x\dd y=3\pi
+\]
+（原文如此，最后的积分区域应为 $x^2+y^2\le1$。）所以 $I=6\pi$。或用其它方法。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）
+\end{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+将函数 $f(x)=\begin{cases}1, & |x|<\frac\pi2\\[1mm]0, & \frac\pi2\le|x|\le\pi\end{cases}$ 展开成以 $2\pi$ 为周期的 Fourier 级数（须讨论其收敛性）。
+\end{examq}
+\begin{examans}
+利用奇偶性 $b_n=0$
+\[
+a_0=1,\ a_n=\frac1\pi\int_{\frac\pi2}^{\frac\pi2}\cos nx\dd x=\frac2{n\pi}\sin\frac{n\pi}2=\begin{cases}0, & n=2k\\[1mm]\frac{2(-1)^k}{(2k+1)\pi} & n=2k+1\end{cases}
+\]
+（原文如此，积分下限应为 $-\frac\pi2$。）
+\[
+\frac12+\sum_{k=0}^{\infty}\frac{2(-1)^k}{(2k+1)\pi}\cos(2k+1)x=\begin{cases}1 & |x|<\frac\pi2\\[1mm]0 & \frac\pi2<|x|\le\pi\\[1mm]\frac12 & x=\pm\frac\pi2\end{cases}
+\]
+\end{examans}
+\item
+\begin{examq}
+分别求级数 $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}$ 和 $\displaystyle\sum_{n=0}^{\infty}\frac1{(2n+1)^2}$ 的值。
+\end{examq}
+\begin{examans}
+令 $x=0$
+\[
+\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)}=\frac\pi4
+\]
+在 $[0,\pi/2]$ 上积分，也可用 Parseval 等式
+\[
+\sum_{n=0}^{\infty}\frac1{(2n+1)^2}=\frac{\pi^2}8
+\]
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（6分）试定出正数 $\lambda$，使下列曲面
+\[
+F(x,y,z)=xyz-\lambda=0,\quad G(x,y,z)=\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1=0
+\]
+在第一象限某一点相切，即有共同的切平面。
+\end{examq}
+\begin{examans}
+根据相切条件
+\[
+(F'_x,F'_y,F'_z)=t(G'_x,G'_y,G'_z)
+\]
+推得
+\[
+yz=t\frac{2x}{a^2},\ xz=t\frac{2y}{b^2},\ xy=t\frac{2z}{c^2},
+\]
+两边分别乘以 $x,y,z$ 得
+\[
+\lambda=t\frac{x^2}{a^2}=t\frac{y^2}{b^2}=t\frac{z^2}{c^2},
+\]
+相加得 $3\lambda=t$，因此切点（第一象限）
+\[
+x_0=\frac a{\sqrt3},\ y_0=\frac b{\sqrt3},\ z_0=\frac c{\sqrt3},
+\]
+代入第一个方程得
+\[
+\lambda=x_0y_0z_0=\frac{abc}{3\sqrt3}
+\]
+（原文如此：乘以 $x,y,z$ 后应为 $\lambda=2t\frac{x^2}{a^2}=2t\frac{y^2}{b^2}=2t\frac{z^2}{c^2}$，相加得 $3\lambda=2t$；漏写的因子 2 不影响切点与结果。）
+\end{examans}
+
+\item
+\begin{examq}
+（10分）讨论 $f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+y^2}}, & (x,y)\ne(0,0)\\[2mm]0, & (x,y)=(0,0)\end{cases}$ 在 $(0,0)$ 处的连续性和可微性。
+\end{examq}
+\begin{examans}
+\textbf{连续性：}根据定义
+\[
+|f(x,y)-f(0,0)|=\frac{|x||y|}{\sqrt{x^2+y^2}}\le\frac12\frac{x^2+y^2}{\sqrt{x^2+y^2}}\le\frac12\sqrt{x^2+y^2}\to0
+\]
+
+\textbf{可微性：}因在 $(0,0)$
+\[
+\frac{f(x,0)-f(0,0)}x=\frac{f(0,y)-f(0,0)}y=0
+\]
+所以两个偏导数存在且 $f'_x(0,0)=f'_y(0,0)=0$
+
+若可微，有
+\[
+f(x,y)=f(0,0)+f'_x(0,0)x+f'_y(0,0)y+o(\rho)
+\]
+所以 $\frac{f(x,y)}\rho=\frac{o(\rho)}\rho\to0$ 但是
+\[
+\frac{f(x,y)}\rho=\frac{xy}{x^2+y^2}
+\]
+在 $(0,0)$ 没有极限，所以不可微。
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设 $f(x,y),g(x,y)$ 在单位圆盘 $U=\{(x,y):\ x^2+y^2\le1\}$ 上有一阶连续偏导数，且 $\dfrac{\partial f}{\partial y}=\dfrac{\partial g}{\partial x}$，证明：在单位圆周上存在一点 $(\xi,\eta)$，使得 $f(\xi,\eta)\eta=g(\xi,\eta)\xi$。
+\end{examq}
+\begin{examans}
+\textbf{证明}\quad 利用 Green 公式有
+\begin{align*}
+0&=\iint_D(g'_x-f'_y)\dd x\dd y=\oint f(x,y)\dd x+g(x,y)\dd y\\
+&=\int_0^{2\pi}\big(-f(\cos\theta,\sin\theta)\sin\theta+g(\cos\theta,\sin\theta)\cos\theta\big)\dd\theta.
+\end{align*}
+被积函数连续，因此由积分中值公式，存在 $\theta_0\in(0,2\pi)$ 使得
+\[
+-f(\cos\theta_0,\sin\theta_0)\sin\theta_0+g(\cos\theta_0,\sin\theta_0)\cos\theta_0=0,
+\]
+记 $(\xi,\eta)=(\cos\theta_0,\sin\theta_0)$，它是圆周上一点，就有
+\[
+f(\xi,\eta)\eta=g(\xi,\eta)\xi.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（6分）设函数 $f(x,y,z)$ 在区域 $\Omega=\{(x,y,z):x^2+y^2+z^2\le1\}$ 上具有连续的二阶偏导数，且满足 $\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}+\dfrac{\partial^2f}{\partial z^2}=\sqrt{x^2+y^2+z^2}$，计算
+\[
+I=\iiint\limits_\Omega\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}+z\frac{\partial f}{\partial z}\right)\dd x\dd y\dd z.
+\]
+\end{examq}
+\begin{examans}
+对 $0<r<1$，球面 $x^2+y^2+z^2=r^2$ 的法向量为 $\vec n=\dfrac{\vec r}r$，$\vec r=(x,y,z)$，
+\begin{align*}
+I&=\iiint_\Omega\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}+z\frac{\partial f}{\partial z}\right)\dd x\dd y\dd z=\iiint_\Omega\vec r\cdot\nabla f\dd V\\
+&=\int_0^1\dd r\iint_{x^2+y^2+z^2=r^2}\vec r\cdot\nabla f\dd S=\int_0^1r\dd r\iint_{x^2+y^2+z^2=r^2}\nabla f\cdot\vec n\dd S\\
+&=\int_0^1r\dd r\iiint_{x^2+y^2+z^2\le r^2}\nabla\cdot\nabla f\dd V=\int_0^1r\dd r\iiint_{x^2+y^2+z^2\le r^2}\Delta f\dd V\\
+&=\int_0^1r\dd r\iiint_{x^2+y^2+z^2\le r^2}\sqrt{x^2+y^2+z^2}\dd V
+\end{align*}
+利用球坐标 $x=\rho\sin\theta\cos\varphi$，$y=\rho\sin\theta\sin\varphi$，$z=\rho\cos\theta$ 最后的积分为
+\[
+I=\int_0^1r\dd r\int_0^r\rho^3\dd\rho\int_0^{2\pi}\dd\theta\int_0^\pi\sin\theta\dd\theta=\frac\pi6
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（12分）
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+设 $u=ax+by$，$v=cx+dy$，其中 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 是正交常数矩阵。
+
+证明：对平面上任意的光滑（至少有二阶连续偏导数）数量场 $f$，有
+\[
+\frac{\partial^2f}{\partial u^2}+\frac{\partial^2f}{\partial v^2}=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}
+\]
+\end{examq}
+\begin{examans}
+直接验证。
+
+\textbf{补充说明}\quad 例如：由链式法则 $f_x=af_u+cf_v$，$f_y=bf_u+df_v$，故
+\[
+f_{xx}+f_{yy}=(a^2+b^2)f_{uu}+2(ac+bd)f_{uv}+(c^2+d^2)f_{vv}.
+\]
+矩阵正交，故 $a^2+b^2=c^2+d^2=1$，$ac+bd=0$，所以 $f_{xx}+f_{yy}=f_{uu}+f_{vv}$。
+\end{examans}
+\item
+\begin{examq}
+设变换 $u=u(x,y)$，$v=v(x,y)$ 有二阶连续的偏导数。已知对平面的任意光滑数量场 $f$，下列等式成立
+\[
+\frac{\partial^2f}{\partial u^2}+\frac{\partial^2f}{\partial v^2}=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}.
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+证明：参数变换的 Jacobi 矩阵 $\begin{pmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[1mm]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{pmatrix}$ 是正交矩阵。
+\end{examq}
+\begin{examans}
+2(1)\quad 直接计算可得
+\begin{align*}
+\frac{\partial^2f}{\partial x^2}&=f_{uu}u_x^2+2f_{uv}u_xv_x+f_{vv}v_x^2+f_u\,u_{xx}+f_v\,v_{xx},\\
+\frac{\partial^2f}{\partial y^2}&=f_{uu}u_y^2+2f_{uv}u_yv_y+f_{vv}v_y^2+f_uu_{yy}+f_vv_{yy}.
+\end{align*}
+所以条件就等价于对任意数量场 $f$，
+\begin{multline*}
+f_{uu}(u_x^2+u_y^2-1)+2f_{uv}(u_xv_x+u_yv_y)+f_{vv}(v_x^2+v_y^2-1)\\
++f_u(u_{xx}+u_{yy})+f_v(v_{xx}+v_{yy})=0.
+\end{multline*}
+分别取 $f=u$，$f=v$，$f=u^2$，$f=v^2$，$f=uv$ 代入上式，就得
+\begin{gather*}
+u_{xx}+u_{yy}=0,\quad v_{xx}+v_{yy}=0,\\
+u_x^2+u_y^2-1=0,\ u_xv_x+u_yv_y=0,\ v_x^2+v_y^2-1=0,
+\end{gather*}
+其中后三个等式就推出 Jacobi 矩阵是正交阵。
+\end{examans}
+\item
+\begin{examq}
+证明：$\begin{pmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[1mm]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{pmatrix}$ 是常值矩阵。
+\end{examq}
+\begin{examans}
+2(2)\quad 对等式 $u_x^2+u_y^2=1$ 求偏导，就得到
+\[
+u_xu_{xx}+u_yu_{xy}=0,\quad u_xu_{xy}+u_yu_{yy}=0.
+\]
+所以向量 $(u_{xx},\ u_{xy})\parallel(u_{xy},\ u_{yy})$，这说明矩阵
+\[
+\begin{pmatrix}u_{xx}&u_{xy}\\u_{xy}&u_{yy}\end{pmatrix}=\begin{pmatrix}u_{xx}&u_{xy}\\u_{xy}&-u_{xx}\end{pmatrix}
+\]
+的行列式等于 0。因此 $u_{xx}=u_{yy}=u_{xy}=0$，这说明 $u=u(x,y)$ 是 $(x,\ y)$ 的一次函数。
+
+同理可以证明 $v$ 是 $(x,\ y)$ 的一次函数。
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+\end{document}

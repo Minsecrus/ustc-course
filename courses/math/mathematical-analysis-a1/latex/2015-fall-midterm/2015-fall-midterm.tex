@@ -1,0 +1,255 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2015 年秋季学期数学分析 A1 期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（10分）设 $f:\mathbb R\to\mathbb R$ 为连续周期函数。证明：$f$ 一致连续。
+\end{examq}
+\begin{examans}
+设 $T>0$ 为周期。给定 $\varepsilon>0$，由 $f$ 在 $[-T,T]$ 连续，取 $0<\delta<T/2$，使该区间内距离小于 $\delta$ 的两点函数值之差小于 $\varepsilon$。对任意 $x,y\in\mathbb R$、$|x-y|<\delta$，取 $k\in\mathbb Z$ 使 $x-kT\in[-T/2,T/2)$，则 $y-kT\in(-T,T)$。由周期性和上述估计，$|f(x)-f(y)|=|f(x-kT)-f(y-kT)|<\varepsilon$。故 $f$ 在 $\mathbb R$ 上一致连续。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）回答下列问题，并说明理由。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设函数 $f:(0,1)\to\mathbb R$ 满足 $|f(x)-f(y)|\le|x-y|^2$，$\forall x,y\in(0,1)$，是否一定有 $f\equiv0$？
+\end{examq}
+\begin{examans}
+不一定。任取 $x<y$ 于 $(0,1)$，令 $x_i=x+i(y-x)/n$，则
+\[
+|f(y)-f(x)|\le\sum_{i=1}^n|f(x_i)-f(x_{i-1})|
+\le n((y-x)/n)^2=\frac{(y-x)^2}{n}.
+\]
+令 $n\to\infty$ 得 $f(y)=f(x)$，所以 $f$ 是常函数。反之任意常函数均满足题设，特别 $f\equiv1$ 即是非零反例。
+\end{examans}
+\item
+\begin{examq}
+设函数 $f\in C[0,1]$ 是单射且 $f(0)<f(1)$，问 $f$ 是否单调递增？
+\end{examq}
+\begin{examans}
+若 $x_1<x_2<x_3$，则 $f(x_2)$ 必严格介于 $f(x_1)$ 与 $f(x_3)$ 之间。否则利用单射排除相等，并取介于 $f(x_2)$ 与两个端值之间的一个共同中间值，在 $[x_1,x_2]$、$[x_2,x_3]$ 分别应用介值定理，得到两个不同原像，矛盾。由 $f(0)<f(1)$，对 $0<t<1$ 先得 $f(0)<f(t)<f(1)$；再对 $0<x<y<1$ 用三点 $0,x,y$，得 $f(x)<f(y)$。含端点的比较已由前式给出，故 $f$ 严格递增。
+\end{examans}
+\item
+\begin{examq}
+设函数 $f\in C[0,1]$，问对 $\forall t\in(0,1)$，是否存在 $x,y\in(0,1)$，$x\ne y$，使得 $\displaystyle\frac{f(x)-f(y)}{x-y}=f'(t)$？
+\end{examq}
+\begin{examans}
+不一定。固定任意 $t\in(0,1)$，取 $f(x)=(x-t)^3$。有 $f'(t)=0$，而 $f$ 严格递增，任意两个不同点的割线斜率都严格为正。这个反例甚至处处可微。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（15分）计算下列极限的值。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+$\displaystyle\lim_{n\to\infty}\frac1{\sqrt n}\sum_{k=1}^n\frac1{\sqrt k}$；
+\end{examq}
+\begin{examans}
+设 $A_n=\sum_{k=1}^n k^{-1/2}$、$B_n=\sqrt n$。$B_n$ 严格递增趋于无穷，且
+\[
+\frac{A_{n+1}-A_n}{B_{n+1}-B_n}
+=\frac{\sqrt{n+1}+\sqrt n}{\sqrt{n+1}}\longrightarrow 2.
+\]
+由 Stolz 定理，所求极限为 $2$。
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\lim_{x\to0}\frac{\sin\pi x-\pi\sin x}{x^3}$；
+\end{examq}
+\begin{examans}
+由 $\sin(\pi x)=\pi x-\pi^3x^3/6+o(x^3)$ 与 $\pi\sin x=\pi x-\pi x^3/6+o(x^3)$，
+\[\boxed{\lim_{x\to0}\frac{\sin(\pi x)-\pi\sin x}{x^3}=\frac{\pi(1-\pi^2)}6.}\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\lim_{n\to\infty}\left(\prod_{k=1}^n\left(1+\frac{k}{n^{2017}}\right)\right)^{\frac1{n^{2015}}}$。
+\end{examq}
+\begin{examans}
+记原式为 $L_n$。各因子为正，并且 $0\le\ln(1+u)\le u$ 对 $u\ge0$ 成立，所以
+\[
+0\le\ln L_n
+=\frac1{n^{2015}}\sum_{k=1}^n\ln\left(1+\frac{k}{n^{2017}}\right)
+\le\frac1{n^{4032}}\sum_{k=1}^n k
+=\frac{n(n+1)}{2n^{4032}}\to0.
+\]
+故 $L_n\to1$。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（10分）设可微函数 $f:\mathbb R\to\mathbb R$ 既非常值函数，也不是一次多项式。证明：$\exists\xi,\eta\in(0,1)$，使得 $f'(\xi)<f(1)-f(0)<f'(\eta)$。
+\end{examq}
+\begin{examans}
+原命题不成立。取 $f(x)=0$（$x\le1$），$f(x)=(x-1)^2$（$x>1$）。它在 $\mathbb R$ 上可微，既非常值也非一次多项式，但在 $(0,1)$ 上 $f'=0=f(1)-f(0)$，所求严格不等式不可能成立。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设 $f:[0,+\infty)\to(-\infty,0]$ 为凸函数。证明：$f$ 单调递减。
+\end{examq}
+\begin{examans}
+这里“单调递减”按非增理解。任取 $0\le x<y$ 和 $z>y$，由凸函数的割线斜率不减及 $f(z)\le0$，有
+\[
+\frac{f(y)-f(x)}{y-x}\le\frac{f(z)-f(y)}{z-y}\le\frac{-f(y)}{z-y}.
+\]
+令 $z\to+\infty$，得到 $f(y)\le f(x)$。若将“递减”理解为严格递减，则 $f\equiv0$ 是反例。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设数列 $\{a_n\},\{b_n\}\subseteq\mathbb N$，满足
+\[a_1=b_1=1,\qquad a_n+\sqrt3b_n=(a_{n-1}+\sqrt3b_{n-1})^2.\]
+证明：$\left\{\dfrac{b_n}{a_n}\right\}$ 收敛，并求出该极限值。
+\end{examq}
+\begin{examans}
+记 $\alpha=1+\sqrt3,\ \beta=1-\sqrt3$，$m_n=2^{n-1}$。由递推得
+$a_n+\sqrt3b_n=\alpha^{m_n}$。比较有理数部分及 $\sqrt3$ 的系数，可得
+$a_n-\sqrt3b_n=(a_{n-1}-\sqrt3b_{n-1})^2=\beta^{m_n}$。
+于是
+\[a_n=\frac{\alpha^{m_n}+\beta^{m_n}}2,\qquad
+b_n=\frac{\alpha^{m_n}-\beta^{m_n}}{2\sqrt3}.\]
+因 $|\beta/\alpha|<1$ 且 $a_n>0$，
+\[\boxed{\frac{b_n}{a_n}=\frac1{\sqrt3}\frac{1-(\beta/\alpha)^{m_n}}{1+(\beta/\alpha)^{m_n}}\longrightarrow\frac1{\sqrt3}.}\]
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设函数 $f\in C^2(\mathbb R)$ 满足 $M_0:=\sup_{x\in\mathbb R}|f(x)|<\infty$，$M_2:=\sup_{x\in\mathbb R}|f''(x)|<\infty$。证明：$M_1:=\sup_{x\in\mathbb R}|f'(x)|<\infty$，且满足不等式 $M_1^2\le2M_0M_2$。
+\end{examq}
+\begin{examans}
+任取 $x\in\mathbb R$、$h>0$。由两侧 Taylor 公式，$f(x+h)-f(x-h)=2hf'(x)+r_+-r_-$，且 $|r_\pm|\le M_2h^2/2$，故
+\[
+|f'(x)|\le\frac{M_0}{h}+\frac{M_2h}{2}.
+\]
+若 $M_0M_2>0$，取 $h=\sqrt{2M_0/M_2}$，得到 $|f'(x)|\le\sqrt{2M_0M_2}$。若 $M_0=0$，则 $f\equiv0$；若 $M_2=0$，则 $f$ 为有界的仿射函数，因而为常函数。综上，$M_1$ 有限且 $M_1^2\le2M_0M_2$。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设函数 $f\in C^2[0,+\infty)$ 满足 $f(x)\le f''(x)$，$\forall x\in[0,+\infty)$ 且 $f(0)\ge0$，$f'(0)\ge0$。证明：$f(x)\ge f(0)+f'(0)x$，$\forall x\in[0,+\infty)$。
+\end{examq}
+\begin{examans}
+令 $g=f''-f\ge0$。对任意 $x\ge0$，分部积分两次得到
+\[
+f(x)=f(0)\cosh x+f'(0)\sinh x+\int_0^x\sinh(x-t)g(t)\,dt.
+\]
+具体地，最后一项等于 $\big[\sinh(x-t)f'(t)+\cosh(x-t)f(t)\big]_{t=0}^{t=x}$。由于 $\cosh x\ge1$、$\sinh x\ge x$ 且积分非负，即得结论。$x=0$ 恒取等号。对 $x>0$，两条双曲函数不等式均严格，故等号当且仅当 $f(0)=f'(0)=0$ 且 $g=0$ 于 $[0,x]$。由上式，这也等价于 $f=0$ 于 $[0,x]$。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设可导函数 $f:[a,b]\to\mathbb R$ 满足 $\displaystyle\frac{f(y)-f(x)}{y-x}=f'\left(\frac{x+y}2\right)$，$\forall x,y\in[a,b]$ 且 $x\ne y$。求 $f$。
+\end{examq}
+\begin{examans}
+先设 $a<b$。令 $g=f'$ 于 $(a,b)$。对内点 $t$ 及充分小的 $h>0$，题设给出
+\[
+f(t+h)-f(t-h)=2hg(t).
+\]
+在任一内点附近固定一个可用的 $h>0$，右式所确定的 $g(t)$ 由连续的函数差表示，故 $g$ 在 $(a,b)$ 上连续。对 $h$ 求导，得 $g(t+h)+g(t-h)=2g(t)$。该式给出任意两个内点处的中点关系。反复二等分得到任意内点线段上的二进有理插值公式，再由连续性得到全线段上的线性插值。固定两个不同内点，取包含它们与任一第三内点的内点线段，故 $g$ 整体仿射。
+
+由中值定理和端点连续性，$f(x)=Ax^2+Bx+C$ 在 $[a,b]$ 上成立。反代可见每个这样的多项式都满足题设，$A=0$ 也允许。若允许 $a=b$，条件真空成立，任一单点取值可由常数函数限制得到。
+\end{examans}
+\end{enumerate}
+\end{document}

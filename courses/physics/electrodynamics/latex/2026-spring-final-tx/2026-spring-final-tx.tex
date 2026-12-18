@@ -1,0 +1,332 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷追加宏定义
+\newcommand{\blank}{\underline{\hspace{2cm}}}
+\newcommand{\opt}[1]{\textbf{#1.}\ }
+\begin{document}
+\ExamTitle{2026 年春季学期电动力学期末试卷（回忆版）}
+
+\section*{一、选填题}
+\begin{enumerate}
+\item
+\begin{examq}
+在本课程中，我们学习了电磁场的 4-势 $A^\mu$ 和电磁场张量 $F^{\mu\nu}$，它们的定义是 $A^\mu=$ (\blank, \blank)（写出其时间和空间分量），$F^{\mu\nu}=$ \blank.
+\end{examq}
+
+\item
+\begin{examq}
+下列关于矢量的运算，正确的是（\qquad）：
+
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\opt{A}$\boldsymbol{A}\cdot\boldsymbol{B}=\boldsymbol{B}\cdot\boldsymbol{A}$ & \opt{B}$\boldsymbol{A}\times\boldsymbol{B}=\boldsymbol{B}\times\boldsymbol{A}$ \\
+\opt{C}$(\boldsymbol{A}\times\boldsymbol{B})\times\boldsymbol{C}=\boldsymbol{A}\times(\boldsymbol{B}\times\boldsymbol{C})$ & \opt{D}$\boldsymbol{AB}:\boldsymbol{CD}=(\boldsymbol{A}\cdot\boldsymbol{D})(\boldsymbol{B}\cdot\boldsymbol{C})$ \\
+\opt{E}$\boldsymbol{AB}:\boldsymbol{CD}=(\boldsymbol{A}\cdot\boldsymbol{C})(\boldsymbol{B}\cdot\boldsymbol{D})$ &
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+已知 $\eta_{\alpha\beta}$ 是某时空的度规，下列选项中与 $A^\alpha B_\alpha$ 相等的是（\qquad）：
+
+\begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+\opt{A}$A_\alpha B^\alpha$ & \opt{B}$\eta_{\alpha\beta}A^\alpha B^\beta$ & \opt{C}$A^\alpha B^\beta$ & \opt{D}$\eta_{\alpha\beta}\eta^{\alpha\mu}A^\beta B_\mu$ \\
+\opt{E}$\eta_{\alpha\beta}A_\mu B^\beta$ & & &
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+下面选项中是洛伦兹不变量的是（\qquad）：
+
+\begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+\opt{A}$M^{\mu\nu}A_\mu$ & \opt{B}$A_\alpha B^\alpha$ & \opt{C}$A^\alpha B^\beta$ & \opt{D}$M^{\alpha\beta}A_{\beta\mu}B^\mu$ \\
+\opt{E}$M^{\mu\beta}A_\beta B_{\alpha\mu}T^\alpha$ & & &
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+一匀速运动的电子的动能（总能量减去静能）是 $500\,\mathrm{MeV}$，静能为 $0.5\,\mathrm{MeV}$，则其 $\gamma$ 因子为 \blank，其动量大小为 \blank.（不必化成国际单位）
+\end{examq}
+
+\item
+\begin{examq}
+一标量场 $\phi(t,\boldsymbol{x})$ 的拉格朗日量 $L=\frac{1}{2}\bigl(\partial_\mu\phi\bigr)^*\bigl(\partial^\mu\phi\bigr)-\phi^*\phi$，其中 $^*$ 表示取共轭，下列变换能成为规范变换的是 \blank.
+
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\opt{A}$\phi'=\phi\,\mathrm{e}^{i\alpha}$，其中 $\alpha=\alpha(\boldsymbol{x})$ & \opt{B}$\phi'=\phi\,\mathrm{e}^{i\alpha}$，其中 $\alpha$ 为常数 \\
+\opt{C}$\phi'=\phi+\partial_\mu f$，其中 $f=f(t,\boldsymbol{x})$ & \opt{D}$\phi'=\phi+\phi_0$，其中 $\phi_0$ 为常数
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+下列说法正确的是（\qquad）.
+
+\opt{A}
+
+\opt{B}如同静止的粒子一样，静电场与静磁场的能量密度为 0.
+
+\opt{C}
+
+\opt{D}在一个惯性参考系下电场为零，磁场不为零，则在另一个参考系下磁场可能为零.
+\end{examq}
+
+\item
+\begin{examq}
+若在一惯性系中 $\boldsymbol{B}\cdot\boldsymbol{E}=0$，通过洛伦兹变换可变到只有磁场，则 $\boldsymbol{E}$ 与 $\boldsymbol{B}$ 应满足的条件是 \blank.
+\end{examq}
+
+\item
+\begin{examq}
+将下列沿 $z$ 轴传播的电磁波偏振类型分类：
+\begin{center}
+\textcircled{\small 1} 线偏振\qquad \textcircled{\small 2} 圆偏振\qquad \textcircled{\small 3} 椭圆偏振
+\end{center}
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\opt{A}$E_x=E_0\mathrm{e}^{i(kx-\omega t)},\ E_y=2E_0\mathrm{e}^{i(kx-\omega t)}$ & \opt{B}$E_x=E_0\mathrm{e}^{i(kx-\omega t)},\ E_y=2E_0\mathrm{e}^{i(kx-\omega t+\frac{\pi}{2})}$ \\[2pt]
+\opt{C}$E_x=E_0\mathrm{e}^{i(kx-\omega t)},\ E_y=E_0\mathrm{e}^{i(kx-\omega t+\frac{\pi}{2})}$ & \opt{D}$E_x=E_0\mathrm{e}^{i(kx-\omega t)},\ E_y=E_0\mathrm{e}^{i(kx-\omega t+\frac{\pi}{4})}$
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+一波导管中，电磁波沿 $z$ 方向以 $\mathrm{TE}_{mn}$ 模式传播，下面是 $B_z$ 关于 $x,y$ 的图像，由图可知 $m=$ \blank，$n=$ \blank.（$m\geq n$）
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=px, width=5.2cm, height=4.2cm, scale only axis=false,
+  xmin=0, xmax=2, ymin=-1, ymax=1, ytick=\empty,
+  xtick={0,1,2}, xticklabels={0,1.0,2.0}, major tick length=0pt,
+  axis line style={thin}, clip=false]
+  \addplot[very thick, domain=0:2, samples=100] {cos(deg(pi*x))};
+  \node[anchor=south] at (axis cs:0,1) {$B_z$};
+  \node[anchor=south west] at (axis cs:2,-1) {$x$};
+\end{axis}
+\begin{axis}[at={($(px.east)+(1.2cm,0)$)}, anchor=west, width=5.2cm, height=4.2cm,
+  xmin=0, xmax=2, ymin=-1, ymax=1, ytick=\empty,
+  xtick={0,1,2}, xticklabels={0,1.0,2.0}, major tick length=0pt,
+  axis line style={thin}, clip=false]
+  \addplot[very thick, domain=0:2, samples=100] {cos(deg(pi*x/2))};
+  \node[anchor=south] at (axis cs:0,1) {$B_z$};
+  \node[anchor=south west] at (axis cs:2,-1) {$y$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+本课程介绍了自然界产生线偏振光的两种主要机制，请简要解释并说明获得线偏振光的条件.
+\end{examq}
+
+\item
+\begin{examq}
+将下列自然现象分类
+\begin{center}
+\textcircled{\small 1} Thomson 散射\qquad \textcircled{\small 2} 瑞利散射
+\end{center}
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\opt{A}白天时蓝色的天空 & \opt{B}日落时红色的太阳 \\
+\opt{C}日全食时太阳周围的白光 & \opt{D}月全食时红色的月亮
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+设一原子的极化率为 $\alpha$，位于原点，外电场沿 $z$ 轴，$E_z=E_0\mathrm{e}^{i(kz-\omega t)}$，则在远处的 $(r,\theta)$（$r$ 是与原点的距离，$\theta$ 是与 $z$ 轴的夹角）点感受到的电偶极辐射 $\boldsymbol{E}(\boldsymbol{x})$ 的表达式为 \blank.
+\end{examq}
+\end{enumerate}
+
+\section*{二、解答题}
+\begin{enumerate}
+\item
+\begin{examq}
+已知 $K$ 系是惯性参考系，$K'$ 系相对 $K$ 系以 $\frac{3}{5}c$ 速度向 $x$ 轴正方向运动，一粒子在 $K'$ 系中以 $v'=0.1c$ 的速度、$a'=0.1g$ 的加速度向 $x$ 轴正向运动，问在 $K$ 系中粒子的速度和加速度是多少？（提示：参考我们推导相对论速度变换的方法）\score{6}
+\end{examq}
+
+\item
+\begin{examq}
+无旋不可压缩流体的速度场满足 $\boldsymbol{\nabla}\cdot\boldsymbol{v}=0$，且 $\boldsymbol{\nabla}\times\boldsymbol{v}=0$，现将一个半径为 $a$ 的球放入无旋流体场中，原来的速度场为 $\boldsymbol{v_0}=v_z\boldsymbol{e_z}$，类比静电场问题的计算方法，求解放入球后新速度场 $\boldsymbol{v}$.\score{11}
+\begin{center}
+\begin{tikzpicture}[scale=0.75, arr/.style={-{Stealth[length=5pt,width=4pt]}, line width=1pt}]
+\draw[thick, fill=gray!10] (0,0) circle (1);
+\draw[arr] (-2.720,-3.018) .. controls (-2.722,-2.853) and (-2.724,-2.687) .. (-2.727,-2.522);
+\draw[arr] (-2.732,-2.218) .. controls (-2.734,-2.053) and (-2.737,-1.887) .. (-2.741,-1.722);
+\draw[arr] (-2.747,-1.422) .. controls (-2.750,-1.254) and (-2.754,-1.086) .. (-2.757,-0.918);
+\draw[arr] (-2.762,-0.624) .. controls (-2.764,-0.455) and (-2.765,-0.285) .. (-2.766,-0.116);
+\draw[arr] (-2.766,0.116) .. controls (-2.765,0.285) and (-2.764,0.455) .. (-2.762,0.624);
+\draw[arr] (-2.757,0.918) .. controls (-2.754,1.086) and (-2.750,1.254) .. (-2.747,1.422);
+\draw[arr] (-2.741,1.722) .. controls (-2.737,1.887) and (-2.734,2.053) .. (-2.732,2.218);
+\draw[arr] (-2.727,2.522) .. controls (-2.724,2.687) and (-2.722,2.853) .. (-2.720,3.018);
+\draw[arr] (-1.891,-3.016) .. controls (-1.894,-2.852) and (-1.897,-2.688) .. (-1.900,-2.524);
+\draw[arr] (-1.909,-2.216) .. controls (-1.913,-2.052) and (-1.919,-1.888) .. (-1.927,-1.724);
+\draw[arr] (-1.941,-1.422) .. controls (-1.950,-1.254) and (-1.959,-1.086) .. (-1.968,-0.918);
+\draw[arr] (-1.983,-0.632) .. controls (-1.991,-0.457) and (-1.997,-0.283) .. (-1.999,-0.108);
+\draw[arr] (-1.999,0.108) .. controls (-1.997,0.283) and (-1.991,0.457) .. (-1.983,0.632);
+\draw[arr] (-1.968,0.918) .. controls (-1.959,1.086) and (-1.950,1.254) .. (-1.941,1.422);
+\draw[arr] (-1.927,1.724) .. controls (-1.919,1.888) and (-1.913,2.052) .. (-1.909,2.216);
+\draw[arr] (-1.900,2.524) .. controls (-1.897,2.688) and (-1.894,2.852) .. (-1.891,3.016);
+\draw[arr] (-1.188,-3.012) .. controls (-1.190,-2.851) and (-1.193,-2.689) .. (-1.198,-2.528);
+\draw[arr] (-1.209,-2.208) .. controls (-1.215,-2.049) and (-1.224,-1.891) .. (-1.236,-1.733);
+\draw[arr] (-1.266,-1.412) .. controls (-1.285,-1.250) and (-1.309,-1.089) .. (-1.335,-0.929);
+\draw[arr] (-1.380,-0.650) .. controls (-1.409,-0.464) and (-1.431,-0.276) .. (-1.436,-0.089);
+\draw[arr] (-1.436,0.089) .. controls (-1.431,0.276) and (-1.409,0.464) .. (-1.380,0.650);
+\draw[arr] (-1.335,0.929) .. controls (-1.309,1.089) and (-1.285,1.250) .. (-1.266,1.412);
+\draw[arr] (-1.236,1.733) .. controls (-1.224,1.891) and (-1.215,2.049) .. (-1.209,2.208);
+\draw[arr] (-1.198,2.528) .. controls (-1.193,2.689) and (-1.190,2.851) .. (-1.188,3.012);
+\draw[arr] (-0.479,-3.008) .. controls (-0.480,-2.849) and (-0.482,-2.691) .. (-0.484,-2.532);
+\draw[arr] (-0.492,-2.192) .. controls (-0.497,-2.044) and (-0.503,-1.896) .. (-0.514,-1.748);
+\draw[arr] (-0.569,-1.352) .. controls (-0.596,-1.229) and (-0.642,-1.109) .. (-0.702,-0.998);
+\draw[arr] (-0.702,0.998) .. controls (-0.642,1.109) and (-0.596,1.229) .. (-0.569,1.352);
+\draw[arr] (-0.514,1.748) .. controls (-0.503,1.896) and (-0.497,2.044) .. (-0.492,2.192);
+\draw[arr] (-0.484,2.532) .. controls (-0.482,2.691) and (-0.480,2.849) .. (-0.479,3.008);
+\draw[arr] (0.000,-3.008) .. controls (0.000,-2.849) and (0.000,-2.691) .. (0.000,-2.532);
+\draw[arr] (0.000,-2.186) .. controls (0.000,-2.042) and (0.000,-1.898) .. (0.000,-1.754);
+\draw[arr] (0.000,-1.280) .. controls (0.000,-1.207) and (0.000,-1.133) .. (0.000,-1.060);
+\draw[arr] (0.000,1.060) .. controls (0.000,1.133) and (0.000,1.207) .. (0.000,1.280);
+\draw[arr] (0.000,1.754) .. controls (0.000,1.898) and (0.000,2.042) .. (0.000,2.186);
+\draw[arr] (0.000,2.532) .. controls (0.000,2.691) and (0.000,2.849) .. (0.000,3.008);
+\draw[arr] (0.479,-3.008) .. controls (0.480,-2.849) and (0.482,-2.691) .. (0.484,-2.532);
+\draw[arr] (0.492,-2.192) .. controls (0.497,-2.044) and (0.503,-1.896) .. (0.514,-1.748);
+\draw[arr] (0.569,-1.352) .. controls (0.596,-1.229) and (0.642,-1.109) .. (0.702,-0.998);
+\draw[arr] (0.702,0.998) .. controls (0.642,1.109) and (0.596,1.229) .. (0.569,1.352);
+\draw[arr] (0.514,1.748) .. controls (0.503,1.896) and (0.497,2.044) .. (0.492,2.192);
+\draw[arr] (0.484,2.532) .. controls (0.482,2.691) and (0.480,2.849) .. (0.479,3.008);
+\draw[arr] (1.188,-3.012) .. controls (1.190,-2.851) and (1.193,-2.689) .. (1.198,-2.528);
+\draw[arr] (1.209,-2.208) .. controls (1.215,-2.049) and (1.224,-1.891) .. (1.236,-1.733);
+\draw[arr] (1.266,-1.412) .. controls (1.285,-1.250) and (1.309,-1.089) .. (1.335,-0.929);
+\draw[arr] (1.380,-0.650) .. controls (1.409,-0.464) and (1.431,-0.276) .. (1.436,-0.089);
+\draw[arr] (1.436,0.089) .. controls (1.431,0.276) and (1.409,0.464) .. (1.380,0.650);
+\draw[arr] (1.335,0.929) .. controls (1.309,1.089) and (1.285,1.250) .. (1.266,1.412);
+\draw[arr] (1.236,1.733) .. controls (1.224,1.891) and (1.215,2.049) .. (1.209,2.208);
+\draw[arr] (1.198,2.528) .. controls (1.193,2.689) and (1.190,2.851) .. (1.188,3.012);
+\draw[arr] (1.891,-3.016) .. controls (1.894,-2.852) and (1.897,-2.688) .. (1.900,-2.524);
+\draw[arr] (1.909,-2.216) .. controls (1.913,-2.052) and (1.919,-1.888) .. (1.927,-1.724);
+\draw[arr] (1.941,-1.422) .. controls (1.950,-1.254) and (1.959,-1.086) .. (1.968,-0.918);
+\draw[arr] (1.983,-0.632) .. controls (1.991,-0.457) and (1.997,-0.283) .. (1.999,-0.108);
+\draw[arr] (1.999,0.108) .. controls (1.997,0.283) and (1.991,0.457) .. (1.983,0.632);
+\draw[arr] (1.968,0.918) .. controls (1.959,1.086) and (1.950,1.254) .. (1.941,1.422);
+\draw[arr] (1.927,1.724) .. controls (1.919,1.888) and (1.913,2.052) .. (1.909,2.216);
+\draw[arr] (1.900,2.524) .. controls (1.897,2.688) and (1.894,2.852) .. (1.891,3.016);
+\draw[arr] (2.720,-3.018) .. controls (2.722,-2.853) and (2.724,-2.687) .. (2.727,-2.522);
+\draw[arr] (2.732,-2.218) .. controls (2.734,-2.053) and (2.737,-1.887) .. (2.741,-1.722);
+\draw[arr] (2.747,-1.422) .. controls (2.750,-1.254) and (2.754,-1.086) .. (2.757,-0.918);
+\draw[arr] (2.762,-0.624) .. controls (2.764,-0.455) and (2.765,-0.285) .. (2.766,-0.116);
+\draw[arr] (2.766,0.116) .. controls (2.765,0.285) and (2.764,0.455) .. (2.762,0.624);
+\draw[arr] (2.757,0.918) .. controls (2.754,1.086) and (2.750,1.254) .. (2.747,1.422);
+\draw[arr] (2.741,1.722) .. controls (2.737,1.887) and (2.734,2.053) .. (2.732,2.218);
+\draw[arr] (2.727,2.522) .. controls (2.724,2.687) and (2.722,2.853) .. (2.720,3.018);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+原子的经典谐振子模型：$m\ddot{\boldsymbol{x}}=-m\omega_0^2\boldsymbol{x}$，在一维情形下，设粒子带电量为 $q$，考虑辐射阻尼.\score{15}
+\begin{enumerate}[label=(\arabic*)]
+\item 采用 Landau 近似，推导辐射阻尼力 $\boldsymbol{F_{rad}}$ 的表达式，并写出粒子的运动方程，记常数 $\tau=\frac{\mu_0q^2}{6\pi mc}$，接下来的推导中使用 $\tau\omega_0\ll 1$ 近似.
+\item 采用试探解 $\boldsymbol{x}=A\mathrm{e}^{-i\omega t}$ 代入方程，求 $\omega$ 满足的方程.
+\item 设 $\omega=\omega_r-i\gamma$，在 $\tau\omega_0\ll 1$ 近似下，求 $\omega_r$ 与 $\gamma$ 满足的方程，并计算频率偏移 $\Delta\omega=\omega_r-\omega_0$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+综合本课程学过的所有知识，推导以任意速度 $\boldsymbol{v}(t)$、加速度 $\boldsymbol{a}(t)$ 运动的点电荷，单位时间内辐射出的动量的表达式. 已知辐射功率：
+\[
+\frac{\mathrm{d}P}{\mathrm{d}\Omega}=\frac{q^2\mu_0c}{16\pi^2}\,\frac{[\boldsymbol{e_R}\times(\boldsymbol{e_R}-\boldsymbol{\beta})]\times\dot{\boldsymbol{\beta}}}{(1-\boldsymbol{\beta}\cdot\boldsymbol{e_R})^5}
+\]
+其中立体角元 $\mathrm{d}\Omega=\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$，请将你的结果写成类似的形式以便批阅.\score{15}
+\end{examq}
+\end{enumerate}
+\end{document}

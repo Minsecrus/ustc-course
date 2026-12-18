@@ -1,0 +1,290 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加：方框图样式 ===
+\tikzset{
+  blk/.style={draw, minimum height=7mm, minimum width=12mm, inner sep=3pt},
+  sumc/.style={draw, circle, inner sep=0pt, minimum size=5mm},
+  sig/.style={-{Stealth[length=2mm]}},
+  midarrow/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  midarrow/.default=0.5,
+}
+
+\begin{document}
+\ExamTitle{2001 年硕士研究生入学考试信号与系统试卷}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item[一、] 本题包含五个小题，共 36 分。
+\begin{enumerate}[label=\arabic*）]
+\item
+\begin{examq}
+某离散时间序列 $x[n]$ 通过单位冲激响应 $h[n]=a^n u[n]$ 的离散时间 LTI 系统，输出为
+\[
+y[n]=\frac{u[n]-u[n-N]-a^{n+1}\bigl(u[n]-a^{-N}u[n-N]\bigr)}{1-a},
+\]
+试求 $x[n]$，画出其序列图。（8 分）
+\end{examq}
+\item
+\begin{examq}
+已知一个 4 点 DFT 系数依次为 0、0、4、0，试求它的 IDFT。（4 分）
+\end{examq}
+\item
+\begin{examq}
+某连续时间 LTI 系统的频率响应 $H(\omega)$ 为
+\[
+H(\omega)=\begin{cases}
+|\sin(\pi\omega/\omega_M)|\,\mathrm{e}^{-\mathrm{j}(\pi\omega/\omega_M)}, & |\omega|\le\omega_M\\[2pt]
+0, & |\omega|>\omega_M
+\end{cases}
+\]
+试求该系统的单位冲激响应 $h(t)$。（8 分）
+\end{examq}
+\item
+\begin{examq}
+$2N+1$ 点的 FIR 滤波器的单位冲激响应 $h[n]$ 为如下的二项式序列：
+\[
+h[n]=\begin{cases}
+\dfrac{(-1)^n}{2^{2N}}\,\dfrac{(2N)!}{(2N-n)!\,n!}, & 0\le n\le 2N\\[8pt]
+0, & n<0,\ n>2N
+\end{cases}
+\]
+试求该滤波器的系统函数 $H(z)$ 及其收敛域、频率响应 $\widetilde{H}(\varOmega)$（或 $H(\mathrm{e}^{\mathrm{j}\varOmega})$），并概画出 $N=2$ 时的滤波器幅频特性 $\bigl|\widetilde{H}(\varOmega)\bigr|$（或 $\bigl|H(\mathrm{e}^{\mathrm{j}\varOmega})\bigr|$）和相频特性 $\tilde{\varphi}(\varOmega)$。（8 分）
+\end{examq}
+\item
+\begin{examq}
+某连续时间信号 $x(t)$ 的波形如图 1 所示，试求其拉普拉斯变换 $X(s)$，并概画出它的零、极点分布和收敛域。（8 分）
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, x=1.08cm, y=0.8cm, font=\small]
+\draw[->] (-0.8,0) -- (12.6,0) node[below] {$t$};
+\draw[->] (0,-1.5) -- (0,1.6);
+\node[right] at (0,1.45) {$x(t)$};
+\draw (-0.08,1) -- (0.08,1); \node[left] at (0,1) {$1$};
+\draw (-0.08,-1) -- (0.08,-1); \node[left] at (0,-1) {$-1$};
+\foreach \k in {0,...,4} {
+  \pgfmathsetmacro{\sg}{(-1)^\k}
+  \draw[thick, domain=2*\k:2*\k+2, samples=60, smooth] plot (\x, {\sg*sin(180*\x)});
+}
+\draw[thick, domain=10:11.45, samples=50, smooth] plot (\x, {-sin(180*\x)});
+\node at (12.2,0.3) {$\cdots$};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[above] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below] at (4,0) {$4$};
+\node[above] at (6,0) {$6$};
+\node[below] at (8,0) {$8$};
+\node[above] at (10,0) {$10$};
+\draw[->] (1.45,1.35) node[right] {正弦} -- (0.88,0.42);
+\end{tikzpicture}\\[2pt]
+图 1
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\item[二、]
+\begin{examq}
+\begin{minipage}[t]{0.58\linewidth}
+某离散时间因果 LTI 系统如图 2 所示，图中的系统 1 是一个频率响应为 $H_1(\mathrm{e}^{\mathrm{j}\varOmega})$ 的 LTI 系统，且已知 $H_1(\mathrm{e}^{\mathrm{j}\varOmega})=\mathrm{e}^{-\mathrm{j}\varOmega}\cos^2(\varOmega/2)$，试求：（本题共 20 分）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[font=\small]
+\coordinate (in) at (0,0);
+\node[sumc] (s) at (1.2,0) {$+$};
+\node[blk, align=center] (h) at (2.6,-1.2) {系统 1\\$H_1(\mathrm{e}^{\mathrm{j}\varOmega})$};
+\draw[sig] (in) -- (s);
+\node[below] at (0.2,-0.05) {$x[n]$};
+\node at (0.85,-0.3) {$+$};
+\node at (0.95,-0.55) {$-$};
+\draw[sig] (s) -- (4.8,0);
+\node[below] at (4.6,-0.05) {$y[n]$};
+\draw[sig] (4.0,0) |- (h.east);
+\draw[sig] (h.west) -| (s.south);
+\end{tikzpicture}\\[2pt]
+图 2
+\end{minipage}
+\begin{enumerate}[label=\arabic*）]
+\item 系统 1 的单位冲激响应 $h_1[n]$，并概画出它的幅频特性和相频特性；（6 分）
+\item 整个系统的系统函数 $H(z)$，并概画出它的单零、极点分布和收敛域；（4 分）
+\item 系统 1 和整个系统分别是什么类型的滤波器（低通、高通、带通，和 FIR 或 IIR 等滤波器）？（4 分）
+\item 对图 2 的整个系统，试画出用相加器、数乘器和单位延时构成的滤波器结构或信号流图，要求其中的数乘器为实数数乘器。（6 分）
+\end{enumerate}
+\end{examq}
+
+\item[三、]
+\begin{examq}
+如下方程和非零起始条件表示的连续时间因果 LTI 系统，
+\[
+\begin{cases}
+\dfrac{\mathrm{d}^2y(t)}{\mathrm{d}t^2}+3\dfrac{\mathrm{d}y(t)}{\mathrm{d}t}+2y(t)=\displaystyle\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau+x(t)\\[10pt]
+y(0_-)=2,\quad y'(0_-)=-3
+\end{cases}
+\]
+试求当 $x(t)=\mathrm{e}^{-t}u(t)$ 时，系统的零状态响应 $y_{zs}(t)$ 和零输入响应 $y_{z}(t)$，$t\ge0$，以及系统的全响应 $y(t)$，$t\ge0$。（12 分）
+\end{examq}
+
+\item[四、]
+\begin{examq}
+某连续时间 LTI 系统如图 3 所示，且已知：$h_1(t)=\dfrac{\sin\omega_M t}{\pi t}=\dfrac{\omega_M}{\pi}\mathrm{Sa}(\omega_M t)$；$H_2(s)=s^{-1}$；系统 3 为微分方程
+\[
+\frac{\mathrm{d}y(t)}{\mathrm{d}t}+\omega_M y(t)=-x(t)
+\]
+表示的因果 LTI 系统；$H_4(\omega)=\mathrm{e}^{-\mathrm{j}\omega T}$，$T=\dfrac{2\pi}{\omega_M}$；$H_5(\omega)=\mathrm{j}\omega$，$0<\alpha<1$。
+
+\begin{center}
+\begin{tikzpicture}[font=\small, scale=0.92, every node/.append style={transform shape=false}]
+% nodes
+\coordinate (in) at (0,0);
+\coordinate (J) at (1,0);
+\node[blk] (h1) at (2.8,0) {$h_1(t)$};
+\node[blk] (h4) at (6.2,1.5) {$H_4(\omega)$};
+\node[sumc] (M) at (8.2,0) {$+$};
+\node[sumc] (R) at (9.7,0) {$+$};
+\node[sumc] (A) at (1,-2.2) {$+$};
+\node[blk] (h2) at (2.9,-3.4) {$H_2(s)$};
+\node[blk] (s3) at (6.2,-1.9) {系统 3};
+\node[sumc] (B) at (6.2,-3.4) {$+$};
+\node[blk] (h5) at (8.2,-1.9) {$H_5(\omega)$};
+% input
+\draw (in) -- (J);
+\node[below] at (0.3,-0.05) {$x(t)$};
+\draw[sig] (J) -- (h1);
+% top path with gain -alpha
+\draw[midarrow=0.45] (J) -- (1,1.5) -- (h4.west);
+\node[below] at (3.2,1.45) {$-\alpha$};
+\draw[sig] (h4.east) -| (R.north);
+% h1 output
+\draw[sig] (h1) -- (M);
+\draw[sig] (6.2,0) -- (s3.north);
+\draw[sig] (s3.south) -- (B.north);
+\draw[sig] (M) -- (R);
+\draw[sig] (R) -- (10.9,0);
+\node[below] at (10.8,-0.05) {$y(t)$};
+% left loop
+\draw[sig] (J) -- (A.north);
+\draw[sig] (A.south) |- (h2.west);
+\draw (h2.east) -- (4.6,-3.4);
+\draw[midarrow=0.55] (4.6,-3.4) -- (4.6,-2.2) -- (A.east);
+\node[above] at (2.6,-2.2) {$-\omega_M$};
+\draw[sig] (4.6,-3.4) -- (B.west);
+% right part
+\draw (B.east) -- (8.2,-3.4);
+\draw[sig] (8.2,-3.4) -- (h5.south);
+\draw[sig] (h5.north) -- (M.south);
+\draw (8.2,-3.4) -- (9.7,-3.4);
+\draw[midarrow=0.6] (9.7,-3.4) -- (R.south);
+\node[right] at (9.7,-1.4) {$\omega_M$};
+\end{tikzpicture}\\[2pt]
+图 3
+\end{center}
+
+试求：（本题共 20 分）
+\begin{enumerate}[label=\arabic*）]
+\item 该系统的频率响应 $H(\omega)$，概画出其幅频特性 $|H(\omega)|$ 和相频特性 $\varphi(\omega)$，请注意在图 3 中，$0<\alpha<1$。并写出系统的输入输出信号变换关系。（10 分）
+\item 若输入 $x(t)$ 是带限于 $\omega_M$ 的带限信号，现以不产生混叠的最大抽样间隔 $T_{s\max}$，对系统的输出信号 $y(t)$ 进行抽样，获得样本序列 $y[n]=y(nT_{s\max})$，试问 $y[n]$ 通过什么离散时间滤波器，能获得 $x(t)$ 以同样间隔抽样得到的样本序列 $x[n]=x(nT_{s\max})$？试求出这个离散时间滤波器的差分方程表示，并画出用三种离散时间基本单元构成的滤波器实现结构（10 分）
+\end{enumerate}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+若你要用 $N$ 点的 FFT 程序计算一个 $2N$ 点的实序列 $x[n]$，$n=0,1,2\cdots2N-1$，的 DFT，一种可行的办法是把 $x[n]$ 构成一个 $N$ 点的复序列 $y[n]$，即
+\[
+y[n]=a[n]+\mathrm{j}b[n],\quad n=0,1,2\cdots N-1
+\]
+其中，$a[n]$ 是 $x[n]$ 的偶数点序列（即 $a[n]=x[2n]$，$n=0,1,2\cdots N-1$），$b[n]$ 是 $x[n]$ 的奇数点序列（即 $b[n]=x[2n+1]$，$n=0,1,2\cdots N-1$）。试写出用 $y[n]$ 的 $N$ 点 DFT 系数 $Y(k)$ 计算 $x[n]$ 的 $2N$ 点 DFT 系数 $X(k)$ 的表达式。（12 分）
+\end{examq}
+\end{enumerate}
+
+\medskip
+说明：请看清题意和题中要求，特别是要求画图的必须概画出波形或函数图形，并注明座标尺度。
+
+\end{document}

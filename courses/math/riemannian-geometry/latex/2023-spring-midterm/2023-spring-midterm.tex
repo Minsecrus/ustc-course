@@ -1,0 +1,187 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\grad}{\operatorname{grad}}
+\providecommand{\Hess}{\operatorname{Hess}}
+\providecommand{\Ric}{\operatorname{Ric}}
+\providecommand{\Length}{\operatorname{Length}}
+\begin{document}
+\ExamTitle{2023 年春季学期黎曼几何期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+(15 marks) Let $M$ be a smooth manifold. Let $\nabla$ be an affine connection on $M$. We define for any $X,Y\in\Gamma(TM)$
+\[
+\overline{\nabla}_XY:=\nabla_XY-\frac12T(X,Y),
+\]
+where $T$ is the torsion tensor of $\nabla$.
+\begin{enumerate}[label=(\roman*)]
+\item Prove that $\overline{\nabla}$ is an affine connection.
+\item Prove that $\overline{\nabla}$ is torsion free.
+\item A parametrized curve $\gamma=\gamma(t)$ on $M$ is called \emph{a geodesic with respect to an affine connection} $\nabla$ if $\nabla_{\dot\gamma(t)}\dot\gamma(t)=0$ for any $t$. Prove that $\nabla$ and $\overline{\nabla}$ have the same geodesics.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20 marks) Let $c:[0,a]\to M$ be a piecewise smooth curve in a Riemannian manifold $(M,g)$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $F:[0,a]\times(-\epsilon,\epsilon)\to M$ be a piecewise smooth variation of $c$. Derive the First Variation Formula of the energy functional.
+\item Let $V(t)$ be a piecewise smooth vector filed（原文如此） along the curve $c$. Show that there exists a piecewise smooth variation $F:[0,a]\times(-\epsilon,\epsilon)\to M$ such that $V(t)$ is the variational field of $F$; in addition, If $V(0)=V(a)=0$, it is possible to choose $F$ as a \emph{proper} variation, i.e., $F(0,s)=c(0)$, $F(a,s)=c(a)$ for all $s\in(-\epsilon,\epsilon)$.
+\item Prove that a \textbf{piecewise smooth} curve $c:[0,a]\to M$ is a geodesic if and only if, for every proper piecewise smooth variation $F$ of $c$, we have
+\[
+E'(0)=0.
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(15 marks) Let (M,g) be a Riemannian manifold. Let $\nabla$ be the Levi-Civita connection of the metric $g$.
+\begin{enumerate}[label=(\roman*)]
+\item For $X,Y,Z\in\Gamma(TM)$, compute
+\[
+\nabla^2Z(Y,X)-\nabla^2Z(X,Y).
+\]
+Here we use $\nabla^2\cdot$ for the second order covariant differentiation.
+\item Use Ricci Identity to prove the Bochner formula: For any $f\in C^\infty(M)$, it holds that
+\[
+\frac12\Delta\lvert\grad f\rvert^2-\langle\grad(\Delta f),\grad f\rangle=\lvert\Hess f\rvert^2+\Ric(\grad f,\grad f).
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20 marks) Let $M$ be the upper half-plane $\{(x,y)\in\R^2:y>0\}$, with the Riemannian metric
+\[
+\frac{1}{y^2}(dx\otimes dx+dy\otimes dy).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item Find a function $t\mapsto y(t)$, $t\in(0,+\infty)$ such that the curve
+\[
+\gamma:(0,+\infty)\to M,\ t\mapsto(x_0,y(t)),\ \text{where }x_0\in\R,
+\]
+is a geodesics（原文如此） parametrized by arclength.
+\item Let $0<a<b<+\infty$. Let $\gamma$ be as in (i) and $\sigma:[a,b]\to M$ be a smooth curve connecting $\gamma(a)$ and $\gamma(b)$. Prove that
+\[
+\Length(\sigma_{|[a,b]})\ge\Length(\gamma_{|[a,b]}).
+\]
+Characterize the case when the equality holds.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(30 marks) Let $(M^n,g)$ be a compact orientable Riemaniann（原文如此） manifold $(M,g)$ with dimension $n$, where $n$ is odd. Suppose that there exists an isometry $f:M\to M$ which reverses the orientation of $M$, and there exists $p\in M$ such that
+\[
+d(p,f(p))=\inf_{q\in M}d(q,f(q)),\ \text{and }d(p,f(p))\neq0.
+\]
+Let $\gamma:[0,\ell]\to M$ be a normal minimizing geodesic from $\gamma(0)=p$ to $\gamma(\ell)=f(p)$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $\overline{\gamma}:[0,2\ell]\to M$ be a curve given by
+\[
+\overline{\gamma}(t)=\begin{cases}
+\gamma(t), & t\in[0,\ell];\\
+f(\gamma(t-\ell)), & t\in[\ell,2\ell].
+\end{cases}
+\]
+Show that $\overline{\gamma}$ is a smooth curve.
+\item Show that there exists a nontrivial parallel \textbf{normal} vector field $V(t)$, $t\in[0,\ell]$ along $\gamma$ satisfying
+\[
+V(\ell)=df_p(V(0)).
+\]
+\item Show that $M$ can not have positive sectional curvature.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

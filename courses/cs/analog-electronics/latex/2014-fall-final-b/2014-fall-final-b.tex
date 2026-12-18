@@ -1,0 +1,538 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义：电路作图统一样式与复用电路 ===
+\ctikzset{
+  european resistors,
+  bipoles/length=1.05cm,
+  resistors/scale=0.8,
+  capacitors/scale=0.8,
+  diodes/scale=0.8,
+  sources/scale=0.8,
+  transistors/scale=0.95,
+  amplifiers/scale=0.8,
+}
+
+% 共射偏置电路（2014 秋 A 卷图 2 / B 卷第二题）
+\newcommand{\drawCircuitCommonEmitter}[1][0.82]{%
+\begin{circuitikz}[scale=#1, transform shape, font=\small]
+  \node[npn] (T) at (0,0) {};
+  \node[right=2pt of T.C, yshift=-14pt] {$\mathrm{T}$};
+  \draw (T.C) to[R, l=$R_C$, -o] (0,2.35) node[right] {$V_+ = +5\,\mathrm{V}$};
+  \draw (T.C) to[short, *-o] ++(1.3,0) node[above] {$V_o$};
+  \draw (T.B) -- (-1.4,0) coordinate (Bnode);
+  \draw (Bnode) to[R, l_={$R_B=100\,\mathrm{K}\Omega$}, *-] (-1.4,-1.85) node[ground] {};
+  \draw (Bnode) to[C, l_=$C_1$, -o] (-2.95,0) node[above] {$V_i$};
+  \draw (T.E) to[R, l={$R_e=200\,\Omega$}] (0,-2.05) coordinate (Enode);
+  \draw (Enode) to[R, l_=$R_E$, *-o] (0,-3.55) node[left] {$V_- = -5\,\mathrm{V}$};
+  \draw (Enode) -- (1.25,-2.05) to[C, l=$C_E$] (1.25,-3.25) node[ground] {};
+\end{circuitikz}%
+}
+
+% 双运放差动电路（2014 秋 A 卷图 3 / B 卷第六题）
+\newcommand{\drawCircuitDualOpAmp}[1][0.80]{%
+\begin{circuitikz}[scale=#1, transform shape, font=\small]
+  \node[op amp] (A1) at (2.8,0) {};
+  \node at ($(A1.center)+(0.08,0)$) {$\mathrm{A_1}$};
+  \draw (A1.-) -- (1.4,0.4) coordinate (N1);
+  \draw (N1) to[R, l_=$R_1$, *-o] (-0.2,0.4) node[above] {$V_1$};
+  \draw (N1) -- (1.4,1.4) to[R, l=$R_2$] (3.6,1.4) -- (3.6,0.95) node[ground] {};
+  \draw (A1.out) to[short, -o] (5.5,0) node[above] {$V_o$};
+  \draw (4.7,0) to[R, l=$R_6$, *-*] (4.7,-1.6) coordinate (N3);
+  \node[op amp, xscale=-1] (A2) at (3.8,-2.5) {};
+  \node at ($(A2.center)+(-0.08,0)$) {$\mathrm{A_2}$};
+  \draw (N3) -- (4.7,-2.1) -- (A2.-);
+  \draw (A2.+) -- (4.7,-2.9) -- (4.7,-3.25) node[ground] {};
+  \draw (N3) to[R, l_=$R_5$] (2.9,-1.6) coordinate (N4);
+  \draw (A2.out) -- (2.9,-2.5) to[short, -*] (N4);
+  \draw (N4) to[R, l_=$R_4$] (1.4,-1.6) coordinate (N2);
+  \draw (N2) to[short, *-] (1.4,-0.4) -- (A1.+);
+  \draw (N2) to[R, l_=$R_3$, -o] (-0.2,-1.6) node[above] {$V_2$};
+\end{circuitikz}%
+}
+
+% 恒流源偏置差动放大电路（2014 秋 A 卷图 5 / B 卷第五题）
+\newcommand{\drawCircuitDiffPair}[1][0.80]{%
+\begin{circuitikz}[scale=#1, transform shape, font=\small]
+  \node[npn] (T1) at (-1.1,0) {};
+  \node[npn, xscale=-1] (T2) at (1.1,0) {};
+  \node[right=1pt of T1.C, yshift=-14pt] {$\mathrm{T_1}$};
+  \node[left=1pt of T2.C, yshift=-14pt] {$\mathrm{T_2}$};
+  \draw (T1.C) to[R, l=$R_C$] (-1.1,2.2) -- (1.1,2.2) to[R, l=$R_C$] (T2.C);
+  \draw (0,2.2) to[short, *-o] (0,2.7) node[above] {$V_+ = +12\,\mathrm{V}$};
+  \draw (T2.C) to[short, *-o] ++(1.2,0) node[right] {$V_o$};
+  \draw (T1.B) to[R, l_=$R$, -o] (-3.2,0) node[below] {$V_1$};
+  \draw (T2.B) to[R, l_=$R$, -o] (3.2,0) node[above] {$V_2$};
+  \draw (T1.E) -- (-1.1,-1.1) -- (1.1,-1.1) -- (T2.E);
+  \draw (0,-1.1) to[isourceAM, l={$I_Q=4\,\mathrm{mA}$}, *-o] (0,-2.8) node[below] {$V_- = -12\,\mathrm{V}$};
+\end{circuitikz}%
+}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2014 年秋季学期线性电子线路（B）期末试卷（A 卷）}
+
+\section*{一、选择填空（每空 2 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+室温下，当温度升高时，P 型半导体中自由电子浓度将\underline{\hspace{2cm}}（增加，减少，基本不变）。
+\end{examq}
+\begin{examans}
+增加。
+\end{examans}
+\item
+\begin{examq}
+工作在放大状态的 PNP 型晶体管，各电极电位关系为\underline{\hspace{3cm}}（$V_C < V_B < V_E$，$V_C > V_B > V_E$，$V_C < V_E < V_B$，$V_C > V_E > V_B$）。
+\end{examq}
+\begin{examans}
+$V_C < V_B < V_E$。
+\end{examans}
+\item
+\begin{examq}
+当某放大电路负载变化很大时，输出电压基本不变，说明该电路\underline{\hspace{2.5cm}}（电压增益很大，电压增益很小，输出电阻很大，输出电阻很小）。
+\end{examq}
+\begin{examans}
+输出电阻很小。
+\end{examans}
+\item
+\begin{examq}
+一个双极型晶体管构成的单极共射放大电路，若负载电阻 $R_L$ 变大，则电压增益的大小 $|A_V|$ 将\underline{\hspace{2cm}}（增加，减小，不变），带宽将\underline{\hspace{2cm}}（增加，减小，不变）。
+\end{examq}
+\begin{examans}
+增加；减小。
+
+（原卷手写批注：$\mathrm{CE}$：$-\dfrac{\beta R_L'}{h_{ie}}$；$C_i \uparrow \to f_H \downarrow$。）
+\end{examans}
+\item
+\begin{examq}
+P 沟道增强型 MOSFET 开启电压为 $-1\,\mathrm{V}$，若工作在饱和区，则要求 $V_{GS}$ 与 $V_{DS}$ 电压范围各为\underline{\hspace{4cm}}。
+\end{examq}
+\begin{examans}
+$V_{GS} < -1\,\mathrm{V}$ 且 $V_{DS} < V_{GS} + 1\,\mathrm{V}$。
+
+（原卷手写批注：$V_{GD} > -1\,\mathrm{V}$，即 $V_{GS} - V_{DS} > -1\,\mathrm{V}$。）
+\end{examans}
+\item
+\begin{examq}
+两级放大器级联，已知每级放大器 $3\,\mathrm{dB}$ 下截止频率 $\omega_{L1} = \omega_{L2} = 100\,\mathrm{Hz}$，则整个放大器的 $3\,\mathrm{dB}$ 下截止频率 $=$\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$156\,\mathrm{Hz}$。
+
+（原卷手写批注：$S_n = \sqrt{2^n - 1}$，$100 \times \sqrt{2^2 - 1} = 156\,\mathrm{Hz}$。）
+\end{examans}
+\item
+\begin{examq}
+单端输出的差动放大器如图所示，当 $V_1$ 加 $10\,\mathrm{mV}$ 直流信号、$V_2$ 接地时的输出为 $5\,\mathrm{V}$；当 $V_1$ 接地、$V_2$ 加 $15\,\mathrm{mV}$ 直流信号时输出为 $-7\,\mathrm{V}$，则差动放大器差模电压增益 $=$\underline{\hspace{2cm}}，共模抑制比 $=$\underline{\hspace{2cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, font=\small]
+  \draw (0,0) rectangle (2.6,1.5);
+  \node at (0.35,1.15) {$+$};
+  \node at (0.35,0.35) {$-$};
+  \draw (-1.0,1.15) node[left] {$V_1$} -- (0,1.15);
+  \draw (-1.0,0.35) node[left] {$V_2$} -- (0,0.35);
+  \draw (2.6,0.75) -- (3.6,0.75) node[right] {$V_o$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$967$；$29$。
+\end{examans}
+\item
+\begin{examq}
+集成运算放大器第一级一般采用差分放大电路是因为\underline{\hspace{4cm}}。
+\end{examq}
+\begin{examans}
+抑制零点漂移（温度漂移）。
+\end{examans}
+\end{enumerate}
+
+\section*{二、（12 分）}
+\begin{examq}
+观察图示电路，已知晶体管 T 的参数 $\beta = 100$，发射结导通电压 $V_{BE(\mathrm{on})} = 0.7\,\mathrm{V}$，饱和压降 $V_{CES} = 0.3\,\mathrm{V}$，$r_b = 0\,\Omega$，$r_c' = \infty$，其它参数如图所示。测得电路中的静态电流 $I_{CQ} = 0.25\,\mathrm{mA}$，$V_{CEQ} = 3\,\mathrm{V}$。
+\begin{enumerate}[label=（\arabic*）]
+  \item 试判断晶体管工作状态，并计算电阻 $R_C$ 和 $R_E$；
+  \item 画出中频交流等效电路，分析该电路的中频电压增益 $A_V$。
+\end{enumerate}
+
+\begin{center}
+\drawCircuitCommonEmitter[0.8]
+\end{center}
+\end{examq}
+\begin{examans}
+1）发射级正偏且 $V_{CEQ} > V_{CES}$，故处于放大状态。
+\begin{align*}
+  V_{BQ} &= 0 - 100 \times \left(\frac{I_{CQ}}{\beta}\right) = -0.25\,\mathrm{V} \\
+  V_{EQ} &= V_{BQ} - V_{BE(\mathrm{on})} = -0.95\,\mathrm{V} \\
+  V_{CQ} &= V_{CEQ} + V_{EQ} = 2.05\,\mathrm{V} \\
+  R_C &= (5 - V_{CQ}) / I_{CQ} = 11.8\,\mathrm{k}\Omega \\
+  R_E &= (V_{EQ} - (-5\,\mathrm{V})) / I_{CQ} - 0.2 = 16\,\mathrm{k}\Omega
+\end{align*}
+
+2）$h_{ie} = r_b + (\beta + 1)\, 26\,\mathrm{mV}/I_{CQ} = 10.5\,\mathrm{k}\Omega$，
+\[
+  A_V = -\frac{\beta R_C}{h_{ie} + (\beta + 1) R_e} \approx -38.4
+\]
+中频交流等效电路（原卷手绘）：
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape, font=\small]
+  \draw (0,2.3) node[left] {$+$} to[short, o-] (1.2,2.3)
+        to[short, *-, i=$i_b$] (2.9,2.3)
+        to[R, l_=$h_{ie}$] (2.9,1.05) coordinate (Enode);
+  \draw (1.2,2.3) to[R, l={$100\,\mathrm{k}\Omega$}, -*] (1.2,0);
+  \draw (0,0) node[left] {$-$} to[short, o-] (6.8,0) node[right] {$-$};
+  \node at (-0.35,1.15) {$V_i$};
+  \draw (Enode) -- (5.0,1.05);
+  \draw (4.0,1.05) to[R, l={$200\,\Omega$}, *-*] (4.0,0);
+  \draw (5.0,2.3) to[cisourceAM, l=$\beta i_b$, *-] (5.0,1.05);
+  \draw (5.0,2.3) -- (6.0,2.3) to[short, *-o] (6.8,2.3) node[right] {$+$};
+  \draw (6.0,2.3) to[R, l=$R_C$, -*] (6.0,0);
+  \node at (7.15,1.15) {$V_o$};
+\end{circuitikz}
+\end{center}
+\end{examans}
+
+\section*{三、（12 分）}
+\begin{examq}
+由三极管和理想运放组成的反馈放大器如图所示，
+\begin{enumerate}[label=（\arabic*）]
+  \item 指出其中的反馈支路，并判断反馈类型（即输出端是电压采样还是电流采样，输入端是并联反馈还是串联反馈）；
+  \item 在深度负反馈的假定下，求放大器的电压增益。
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape, font=\small]
+  \node[npn] (T1) at (0,0) {};
+  \node[npn, xscale=-1] (T2) at (2.4,0) {};
+  \node[npn] (T3) at (1.2,-2.2) {};
+  \node[right=1pt of T1.C, yshift=-14pt] {$\mathrm{T1}$};
+  \node[left=1pt of T2.C, yshift=-14pt] {$\mathrm{T2}$};
+  \node[right=2pt of T3.center] {$\mathrm{T3}$};
+  \draw (-1.4,3.1) -- (2.4,3.1);
+  \draw (0.9,3.1) to[short, *-o] (0.9,3.55) node[right] {$V_{CC}$};
+  \draw (T1.C) -- (0,1.4) to[R, l_=$R_{c1}$] (0,3.1);
+  \draw (T2.C) -- (2.4,1.9) to[R, l_=$R_{c2}$] (2.4,3.1);
+  \draw (-1.4,3.1) to[R, l=$R_1$] (-1.4,0.8) -- (-1.4,-2.2) coordinate (B3node);
+  \draw (B3node) to[short, *-] (T3.B);
+  \draw (-1.4,-4.0) to[zDo] (B3node);
+  \draw (T1.E) -- (0,-1.05) -- (2.4,-1.05) -- (T2.E);
+  \draw (1.2,-1.05) to[short, *-] (T3.C);
+  \draw (T3.E) to[R, l=$R_e$] (1.2,-4.0);
+  \draw (-1.4,-4.0) -- (1.2,-4.0);
+  \draw (0,-4.0) to[short, *-o] (0,-4.45) node[right] {$-V_{CC}$};
+  \draw (T1.B) to[R, l_=$R_{b1}$, -o] (-2.9,0) node[left] {$V_i$};
+  \node[op amp, noinv input up] (OA) at (5.0,1.65) {};
+  \draw (2.4,2.05) to[short, *-] (OA.+);
+  \draw (0,1.25) to[short, *-] (OA.-);
+  \draw (OA.out) to[short, -o] (6.8,1.65) node[right] {$V_o$};
+  \draw (T2.B) -- (3.6,0) coordinate (Fnode);
+  \draw (Fnode) to[R, l=$R_{b2}$, *-] (3.6,-1.6) node[ground] {};
+  \draw (Fnode) to[R, l_=$R_2$] (6.1,0) to[short, -*] (6.1,1.65);
+\end{circuitikz}
+\end{center}
+\end{examq}
+\begin{examans}
+1）反馈支路是 $R_2$ 和 $R_{b2}$，输出端电压采样，输入端为串联反馈。
+
+2）
+\begin{align*}
+  F_V &= \frac{R_{b2}}{R_{b2} + R_2} \\
+  A_{Vf} &= \frac{V_o}{V_i} = \frac{1}{F_V} = \frac{R_{b2} + R_2}{R_{b2}}
+\end{align*}
+\end{examans}
+
+\section*{四、（14 分）}
+\begin{examq}
+两级放大电路如图所示。已知 T1 管为 N 沟道增强型 MOS 管，其 $g_m = 1\,\mathrm{mA/V}$，$r_{ds} = \infty$；T2 管的 $h_{ie} = 1.2\,\mathrm{k}\Omega$，$\beta = 100$，$r_c' = \infty$；电路中 $C_1$、$C_2$、$C_3$、$C_4$ 容量足够大，可视为交流短路。
+\begin{enumerate}[label=（\arabic*）]
+  \item 画出电路的交流小信号等效电路；
+  \item 求电路的输入电阻、输出电阻及电压增益。
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape, font=\small]
+  % 电源轨与地轨
+  \draw (0,3.2) -- (7.4,3.2);
+  \draw (3.4,3.2) to[short, *-o] (3.4,3.7) node[right] {$V_{CC}$};
+  \draw (-2.6,-2.4) -- (10.2,-2.4);
+  \draw (4.2,-2.4) node[ground] {};
+  % 第一级 T1（NMOS）
+  \node[nigfete] (T1) at (3.0,0.8) {};
+  \node[right=2pt of T1.center] {$\mathrm{T1}$};
+  \draw (T1.D) -- (3.0,3.2) node[circ] {};
+  \draw (T1.S) -- (3.0,-0.3) coordinate (S1) to[R, l={$20\,\mathrm{k}\Omega$}] (3.0,-2.4) node[circ] {};
+  \path (T1.G) ++(-0.9,0) coordinate (Gn);
+  \draw (T1.G) -- (Gn) node[circ] {};
+  % 栅极偏置 300k、200k 与 1M
+  \draw (0,3.2) to[R, l_={$300\,\mathrm{k}\Omega$}] (0,0.0) coordinate (Mb)
+        to[R, l_={$200\,\mathrm{k}\Omega$}, *-*] (0,-2.4);
+  \draw (Mb) to[R, l_={$1\,\mathrm{M}\Omega$}] (Mb -| Gn) -- (Gn);
+  % 输入 C1（跨越偏置支路，不相连）
+  \draw (Gn) -- (-1.1,0 |- Gn) to[C, l_=$C_1$, -o] (-2.6,0 |- Gn);
+  \node at (-2.6,0.25) {$+$};
+  \node at (-2.6,-1.1) {$V_i$};
+  \draw (-2.6,-2.4) node[ocirc] {} node[above=2pt] {$-$};
+  % 级间耦合 C2 与第二级 T2（共射）
+  \draw (S1) to[C, l=$C_2$, *-*] (5.2,-0.3) coordinate (B2);
+  \draw (5.2,3.2) to[R, l={$60\,\mathrm{k}\Omega$}, *-] (B2)
+        to[R, l={$40\,\mathrm{k}\Omega$}, -*] (5.2,-2.4);
+  \node[npn] (T2) at (7.4,-0.3) {};
+  \node[right=2pt of T2.center] {$\mathrm{T2}$};
+  \draw (B2) -- (T2.B);
+  \draw (T2.C) -- (7.4,1.3) coordinate (C2n) to[R, l_={$5\,\mathrm{k}\Omega$}] (7.4,3.2);
+  \draw (T2.E) -- (7.4,-1.2) coordinate (E2) to[R, l_={$5\,\mathrm{k}\Omega$}, *-*] (7.4,-2.4);
+  \draw (E2) -- (8.4,-1.2) to[C, l=$C_4$, -*] (8.4,-2.4);
+  % 输出 C3 与 RL
+  \draw (C2n) to[C, l=$C_3$, *-] (9.6,1.3) coordinate (Op);
+  \draw (Op) to[R, l_={\shortstack{$20\,\mathrm{k}\Omega$\\$R_L$}}, *-*] (9.6,-2.4);
+  \draw (Op) -- (10.2,1.3) node[ocirc] {} node[above=2pt] {$+$};
+  \draw (10.2,-2.4) node[ocirc] {} node[below=2pt] {$-$};
+  \node at (10.4,-0.55) {$V_o$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）交流小信号等效电路（原卷手绘）：
+\begin{center}
+\begin{circuitikz}[scale=0.73, transform shape, font=\small]
+  \draw (0,2.8) node[below=2pt] {$+$} to[short, o-] (3.0,2.8) node[above] {$\mathrm{G}$};
+  \node at (0,1.4) {$V_i$};
+  \draw (0,0) node[above=2pt] {$-$} to[short, o-] (16.2,0);
+  \draw (1.6,2.8) to[R, l={$1\,\mathrm{M}\Omega$}, *-*] (1.6,1.3);
+  \draw (0.95,1.3) -- (2.25,1.3);
+  \draw (0.95,1.3) to[R, l_={$300\,\mathrm{k}\Omega$}, -*] (0.95,0);
+  \draw (2.25,1.3) to[R, l={$200\,\mathrm{k}\Omega$}, -*] (2.25,0);
+  \node at (3.25,2.8) {$+$};
+  \node at (3.75,2.8) {$v_{gs}$};
+  \node at (4.25,2.8) {$-$};
+  \draw (4.65,0) node[below] {$\mathrm{D}$} to[cisourceAM, l={$g_m v_{gs}$}, *-*] (4.65,2.8) node[above] {$\mathrm{S}$};
+  \draw (4.65,2.8) -- (9.3,2.8) to[short, i=$i_b$] (10.7,2.8);
+  \draw (6.3,2.8) to[R, l={$20\,\mathrm{k}\Omega$}, *-*] (6.3,0);
+  \draw (7.8,2.8) to[R, l={$60\,\mathrm{k}\Omega$}, *-*] (7.8,0);
+  \draw (9.3,2.8) to[R, l={$40\,\mathrm{k}\Omega$}, *-*] (9.3,0);
+  \draw (10.7,2.8) to[R, l={$h_{ie}$}, -*] (10.7,0);
+  \draw (12.1,2.8) to[cisourceAM, l={$\beta i_b$}, -*] (12.1,0);
+  \draw (12.1,2.8) -- (16.8,2.8) node[below=2pt] {$+$};
+  \draw (13.6,2.8) to[R, l={$5\,\mathrm{k}\Omega$}, *-*] (13.6,0);
+  \draw (15.5,2.8) to[R, l={$20\,\mathrm{k}\Omega$}, a=$R_L$, *-*] (15.5,0);
+  \node at (17.0,1.4) {$V_o$};
+  \draw (16.2,0) -- (16.8,0) node[above=2pt] {$-$};
+\end{circuitikz}
+\end{center}
+
+（2）
+\begin{align*}
+  \text{输入电阻：}&\quad R_i = 1\,\mathrm{M}\Omega + 200\,\mathrm{k}\Omega /\!/ 300\,\mathrm{k}\Omega = 1.12\,\mathrm{M}\Omega \\
+  \text{输出电阻：}&\quad R_o = 5\,\mathrm{k}\Omega \\
+  \text{第一级电压增益：}&\quad A_{V1} = \frac{g_m (20\mathrm{k} /\!/ 60\mathrm{k} /\!/ 40\mathrm{k} /\!/ 1.2\mathrm{k})}{1 + g_m (20\mathrm{k} /\!/ 60\mathrm{k} /\!/ 40\mathrm{k} /\!/ 1.2\mathrm{k})} = 0.52 \\
+  \text{第二级电压增益：}&\quad A_{V2} = -\frac{\beta (5\mathrm{k} /\!/ 20\mathrm{k})}{h_{ie}} = -333.3 \\
+  \text{总电压增益：}&\quad A_V = A_{V1} A_{V2} = 0.52 \times (-333.3) = -173.3
+\end{align*}
+\end{examans}
+
+\section*{五、（14 分）}
+\begin{examq}
+室温下，由电流源偏置的差动放大电路如下图所示，已知晶体管 T1 与 T2 参数完全相同：$\beta = 60$，$r_b = 100\,\Omega$，$r_c' = \infty$。电流源交流内阻为 $r_o$，$R = 1\,\mathrm{K}\Omega$，$R_c = 5\,\mathrm{K}\Omega$。
+\begin{enumerate}[label=（\arabic*）]
+  \item 若该电流源的交流内阻 $r_o = 20\,\mathrm{K}\Omega$，请分别计算该电路的差模增益和共模增益；
+  \item 若为理想电流源（$r_o = \infty$），试求当 $V_1 = 15\,\mathrm{mV}$，$V_2 = -5\,\mathrm{mV}$ 时电路的输出电压 $V_o$。
+\end{enumerate}
+
+\begin{center}
+\drawCircuitDiffPair[0.8]
+\end{center}
+\end{examq}
+\begin{examans}
+1）$h_{ie} = r_b + (\beta + 1)\dfrac{26\,\mathrm{mV}}{2\,\mathrm{mA}} = 898\,\Omega$
+\begin{align*}
+  \text{差模增益}\ A_d &= V_o / V_d = \frac{\beta R_C}{h_{ie} + R} = \frac{60 \times 5}{0.898 + 1} \approx 158 \\
+  \text{共模增益}\ A_c &= \frac{-\beta R_C}{h_{ie} + R + 2(\beta + 1) r_o} = \frac{60 \times 5}{0.898 + 1 + 2 \times 61 \times 20} \approx -0.125 \quad\text{（原文如此）}
+\end{align*}
+
+2）T2 集电极的静态电压为 $V_{CQ} = 12 - R_c \times (I_Q / 2) = 2\,\mathrm{V}$。
+
+因为 $r_o = \infty$，所以共模增益 $A_c = 0$，
+\[
+  V_o = V_{CQ} + A_d V_d = 2 + 158 \times (15 - (-5)) \times 10^{-3} / 2 = 3.59\,\mathrm{V}
+\]
+\end{examans}
+
+\section*{六、（12 分）}
+\begin{examq}
+图示电路中，A1 和 A2 均为理想运算放大器。
+\begin{enumerate}[label=（\arabic*）]
+  \item 请推导该电路输出电压 $V_o$ 与输入电压 $V_1$ 和 $V_2$ 之间的关系；
+  \item 试分析该电路的共模抑制比，并指出使共模抑制比无穷大的条件。
+\end{enumerate}
+
+\begin{center}
+\drawCircuitDualOpAmp[0.8]
+\end{center}
+\end{examq}
+\begin{examans}
+1）
+\[
+V_o = \frac{R_6 R_4}{R_5}\left(\frac{1}{R_3} V_2 - \frac{R_2}{R_1 + R_2}\frac{R_3 + R_4}{R_3 R_4} V_1\right)
+\]
+（原卷手写推导：$V_- = \dfrac{R_2}{R_1+R_2} V_1$，$V_{o2} = -\dfrac{R_5}{R_6} V_o$，$V_+ = \dfrac{R_4 V_2}{R_3+R_4} + \dfrac{R_3}{R_3+R_4}\left(-\dfrac{R_5}{R_6}\right) V_o$；由 $V_- = V_+$ 得 $\dfrac{R_2}{R_1+R_2} V_1 = \dfrac{R_4}{R_3+R_4} V_2 - \dfrac{R_5}{R_6}\dfrac{R_3}{R_3+R_4} V_o$。另对 $\mathrm{A_1}$ 判断反馈极性：$V_1 \uparrow \to (V_+ - V_-) \downarrow \to V_o \downarrow \to V_{o2} \uparrow \to V_+ \uparrow$。）
+
+2）要使电路 CMRR 无穷大，须：
+\[
+  \frac{1}{R_3} = \frac{R_2}{R_1 + R_2}\frac{R_3 + R_4}{R_3 R_4}
+\]
+可推出：
+\[
+  \frac{R_2}{R_1} = \frac{R_4}{R_3}
+\]
+\end{examans}
+
+\section*{七、（16 分）}
+\begin{examq}
+一个三级负反馈放大电路的基本放大电路，其电压放大倍数表达式为
+\[
+  A_v(f) = \frac{10^4}{\left(1 + \mathrm{j}\dfrac{f}{2 \times 10^6}\right)^3}
+\]
+\begin{enumerate}[label=（\arabic*）]
+  \item 试画出 $A_v(f)$ 的幅频波特图与相频波特图；
+  \item 求电路闭环时能稳定工作的最大反馈系数 $F_{\max}$ 值；
+  \item 若将其中一个转折频率移到 $f_1 = 100\,\mathrm{kHz}$，若 $F_v$ 仍为前面算出的最大反馈系数 $F_{\max}$，试求此时增益裕量为多少？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1）幅频波特图与相频波特图（原卷手绘）：
+\begin{center}
+\begin{tikzpicture}[scale=0.84, font=\small]
+  \draw[->] (0,0) -- (5.2,0) node[right] {$\lg f$};
+  \draw[->] (0,0) -- (0,3.1) node[above] {$20\lg|A_v(f)|\,(\mathrm{dB})$};
+  \node[below left] at (0,0) {$0$};
+  \node[left] at (0,2.2) {$80$};
+  \draw[thick] (0,2.2) -- (2.6,2.2) -- (4.3,0);
+  \draw[dashed] (2.6,2.2) -- (2.6,0) node[below] {$2\times 10^6$};
+  \node[right] at (3.45,1.25) {$-60\,\mathrm{dB/dec}$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.84, font=\small]
+  \draw[->] (-0.3,0) -- (5.9,0) node[right] {$\lg f$};
+  \draw[->] (0,-2.8) -- (0,0.8) node[above] {$\theta_A(f)$};
+  \node[below left] at (0,0) {$0$};
+  \node[above, font=\footnotesize] at (1.35,0) {$2\times 10^5$};
+  \node[above, font=\footnotesize] at (3.0,0) {$2\times 10^6$};
+  \node[above, font=\footnotesize] at (4.65,0) {$2\times 10^7$};
+  \node[left] at (0,-1.1) {$-135^\circ$};
+  \node[left, font=\footnotesize] at (0,-1.55) {$(-45^\circ\times 3)$};
+  \node[left] at (0,-2.2) {$-270^\circ$};
+  \draw[thick] (0,0) -- (1.35,0) -- (4.65,-2.2) -- (5.65,-2.2);
+  \draw[dashed] (3.0,0) -- (3.0,-1.1) -- (0,-1.1);
+  \draw[dashed] (4.65,0) -- (4.65,-2.2) -- (0,-2.2);
+\end{tikzpicture}
+\end{center}
+
+2）$F_{\max} = 10^{-3}$；
+
+（原卷手写演算：
+\begin{gather*}
+-3\times 45^\circ \lg\frac{f_p}{2\times 10^5} = -180^\circ \ \to\ \frac{f_p}{2\times 10^5} = 10^{4/3}; \\
+20\lg|A(f_p)| = 80 - \text{\textcolor{red}{[原卷字迹不清]}}\lg\frac{f_p}{2\times 10^6} = 80 - \text{\textcolor{red}{[原卷字迹不清]}}\lg\frac{2\times 10^5 \times 10^{4/3}}{2\times 10^6}
+\end{gather*}
+手写演算至此为止。）
+
+3）此时新的相频波特图易得到相位交界频率 $f_p = 2 \times 10^6$，
+\[
+  A_v(f_p) = 80 - 20\lg\left(\frac{f_p}{10^5}\right) = 80 - 26 = 54\,(\mathrm{dB})
+\]
+则增益裕量 $= 0\,\mathrm{dB} - (54 + 20\lg(F_{\max})) = 6\,(\mathrm{dB})$。
+
+若考虑到 $f_p = 2 \times 10^6$ 处的 $6\,\mathrm{dB}$ 波特图误差，则 $A_v(f_p) = 54 - 6 = 48\,(\mathrm{dB})$，此时增益裕量 $= 12\,(\mathrm{dB})$。（以上两个答案都算正确）
+\end{examans}
+\end{document}

@@ -1,0 +1,183 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\usepackage{needspace}
+\begin{document}
+\ExamTitle{2017 年秋季学期理论力学期末试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+（20 分）自聚焦光纤具有轴对称的折射率分布
+\[
+n(r)=n_0\sqrt{1-\alpha^2r^2}
+\]
+其中 $n_0>0$，$\alpha$ 是较小的正常数，$r$ 是到光纤中轴线的距离。建立柱坐标系 $(r,\theta,z)$，$\theta$ 表示绕中轴线的转角，$z$ 轴沿中轴线方向。光线的轨迹记为
+\[
+r=r(\lambda),\ \theta=\theta(\lambda),\qquad z=z(\lambda)
+\]
+根据费马原理，几何光学的拉氏量可以写成
+\[
+L=\frac{1}{2}n_0^2(1-\alpha^2r^2)\bigl(\dot{r}^2+r^2\dot{\theta}^2+\dot{z}^2\bigr)
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 找出尽可能多的首次积分，并说明理由；
+\item 写出这个系统的哈密顿量以及正则方程。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）质量为 $m$，位矢为 $\vec{r}$，动量为 $\vec{p}$ 的质点受到立方反比有心力的作用，其哈密顿函数为 $H=\frac{p^2}{2m}-\frac{k}{r^2}$，其中 $k$ 是常数，$r=|\vec{r}|$，$p=|\vec{p}|$
+\begin{enumerate}[label=（\arabic*）]
+\item 计算泊松括号 $[G,H]$，其中 $G=\frac{\vec{p}\cdot\vec{r}}{2}-Ht$，$t$ 表示时间；
+\item 请判断 $G$ 是否为运动积分。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（18 分）考虑一维简谐振子，其哈密顿函数为 $H=\frac{p^2}{2m}+\frac{1}{2}m\omega^2q^2$，$m$ 为质量，$\omega$ 为固有角频率：
+\begin{enumerate}[label=（\arabic*）]
+\item 证明变换 $Q=p+im\omega q$，$P=\frac{p-im\omega q}{2im\omega}$ 为正则变换，并求出生成函数 $F_1(q,Q)$，其中 $i$ 为虚数单位；
+\item 求变换后的哈密顿函数 $K(Q,P)$，并用变换后的正则变量 $Q,P$ 求解该简谐振子的运动。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）二维各向同性谐振子在极坐标中的势能为：$V(r,\theta)=\frac{1}{2}kr^2$。试用哈密顿-雅克比方法在极坐标中求解二维谐振子的动力学方程及其解（得到积分形式的解即可）。
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）\textbf{用拉格朗日力学讨论自由对称陀螺（$\bm{I_1=I_2\neq I_3}$）—欧拉陀螺的动力学问题。}选三个欧拉角作为刻画陀螺运动的广义坐标，
+\begin{enumerate}[label=（\arabic*）]
+\item 写出欧拉陀螺的拉格朗日量；
+\item 根据欧拉-拉格朗日方程得到陀螺的动力学方程；
+\item 如果选取陀螺总角动量方向为实验室坐标系的 $z'$ 轴，试证明：
+\[
+\dot{\varphi}=c_1;\ \dot{\psi}=c_2;\ \dot{\theta}=0
+\]
+其中 $c_1,c_2$ 为常数。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\bigskip
+\begin{examq}
+\needspace{10\baselineskip}
+\begin{center}
+附录：可能用到的公式
+\end{center}
+
+欧拉-拉格朗日方程：$\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial\dot{q}_\alpha}\right)-\dfrac{\partial L}{\partial q_\alpha}=0$；哈密顿正则方程：$\dot{q}_\alpha=\dfrac{\partial H}{\partial p_\alpha},\ \dot{p}_\alpha=-\dfrac{\partial H}{\partial q_\alpha}$
+
+泊松括号的定义：$[f(q_\alpha,p_\alpha;t),g(q_\alpha,p_\alpha;t)]=\sum_{\alpha=1}^{s}\left(\dfrac{\partial f}{\partial q_\alpha}\dfrac{\partial g}{\partial p_\alpha}-\dfrac{\partial f}{\partial p_\alpha}\dfrac{\partial g}{\partial q_\alpha}\right)=\sum_{\alpha=1}^{s}\dfrac{\partial(f,g)}{\partial(q_\alpha,p_\alpha)}$
+
+总角度速度 $\vec{\omega}$ 在本体坐标系（随动惯性系）中的分量：
+\[
+\omega_x=\dot{\varphi}\sin\theta\sin\psi+\dot{\theta}\cos\psi;\quad \omega_y=\dot{\varphi}\sin\theta\cos\psi-\dot{\theta}\sin\psi;\quad \omega_z=\dot{\varphi}\cos\theta+\dot{\psi}
+\]
+刚体运动的欧拉方程：
+\[
+I_1\dot{\omega}_1-(I_2-I_3)\omega_2\omega_3=N_1,\ I_2\dot{\omega}_2-(I_3-I_1)\omega_3\omega_1=N_2,\ I_3\dot{\omega}_3-(I_1-I_2)\omega_1\omega_2=N_3
+\]
+哈密顿-雅克比方程：$\dfrac{\partial}{\partial t}S(q_\alpha,t)+H\left(q_\alpha,\dfrac{\partial S}{\partial q_\alpha},t\right)=0$
+\[
+S=-Et+W(q_\alpha)+A,\ H\left(q_\alpha,\frac{\partial W}{\partial q_\alpha}\right)=E
+\]
+在笛卡尔坐标系 $(x,y,z)$，柱坐标系 $(r,\phi,z)$ 以及球坐标系 $(r,\theta,\phi)$ 中两点之间的距离分别为：
+\[
+ds^2=dx^2+dy^2+dx^2=dr^2+r^2d\phi^2+dz^2=dr^2+r^2d\theta^2+r^2\sin^2\theta d\phi^2\quad\text{（原文如此）}
+\]
+\end{examq}
+\end{document}

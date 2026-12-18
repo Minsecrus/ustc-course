@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加宏包/宏定义 ===
+\usepackage{pifont,dsfont}
+\newcommand{\Id}{\mathds{1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\colorlet{bscol}{blue!35!gray}
+\newcommand{\mzmirror}[1]{\draw[line width=1.8pt,line cap=round] ($(#1)+(-0.2,-0.2)$) -- ($(#1)+(0.2,0.2)$);}
+\newcommand{\mzbs}[1]{\draw[line width=1.8pt,line cap=round,bscol] ($(#1)+(-0.2,-0.2)$) -- ($(#1)+(0.2,0.2)$);}
+\newcommand{\mzdetup}[1]{\draw[thick] ($(#1)+(-0.13,0)$) -- ($(#1)+(0.13,0)$) arc[start angle=0,end angle=180,radius=0.13] -- cycle;}
+\newcommand{\mzdetright}[1]{\draw[thick] ($(#1)+(0,-0.13)$) -- ($(#1)+(0,0.13)$) arc[start angle=90,end angle=-90,radius=0.13] -- cycle;}
+
+\begin{document}
+\ExamTitle{2015 年秋季学期量子力学（A）期中试卷（石名俊班）（11 月 15 日）}
+
+注意: 本次考试为开卷考试. 试卷共六题, 任选其中五题, 每题均为 20 分.
+
+\begin{enumerate}[label=\textbf{问题 \arabic*},wide=0pt,labelsep=0.6em,itemsep=10pt]
+\item
+\begin{examq}
+\textbf{(Sakurai 书第一章习题 23)}\ 将 $\C^3$ 空间的基向量记作 $\ket{1}$, $\ket{2}$, $\ket{3}$. 两个厄密矩阵 $A$ 和 $B$ 在这组基上表示为
+\[
+A=\begin{pmatrix} a & 0 & 0\\ 0 & -a & 0\\ 0 & 0 & -a \end{pmatrix},\qquad
+B=\begin{pmatrix} b & 0 & 0\\ 0 & 0 & -ib\\ 0 & ib & 0 \end{pmatrix}
+\]
+其中 $a$ 和 $b$ 为实数.
+\begin{itemize}[label=\ding{45}]
+\item 显然 $A$ 有简并的本征值, $B$ 也有简并情况么?
+\item 证明 $[A,B]=0$.
+\item 找到一组新的基向量, 使得在这组基上 $A$ 和 $B$ 都是对角的.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Trace distance)}\ 两个量子态, 密度矩阵分别是 $\rho$ 和 $\rho'$. 定义它们的 trace distance
+\[
+D(\rho,\rho')=\frac{1}{2}\Tr\lvert\rho-\rho'\rvert
+\]
+其中 $\lvert A\rvert\equiv\sqrt{A^\dagger A}$. 对于 $\C^2$ 空间中的量子态, 给出 $D(\rho,\rho')$ 的具体形式.
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(最短演化时间)}\ 考虑自旋 $1/2$ 粒子的量子态 $\ket{\psi}$, 设
+\[
+\ket{\psi}=\begin{pmatrix} \cos\frac{\theta}{2}\\[2pt] \sin\frac{\theta}{2} \end{pmatrix}
+\]
+我们希望让 $\ket{\psi}$ 经历酉演化过程变换到另一个量子态 $\ket{\psi'}$,
+\[
+\ket{\psi'}=\begin{pmatrix} e^{-i\frac{\phi}{2}}\cos\frac{\theta}{2}\\[2pt] e^{i\frac{\phi}{2}}\sin\frac{\theta}{2} \end{pmatrix}
+\]
+从实验上说, 需要设定适当的磁场和演化时间来实现这个过程. 假设磁场的强度是给定的, 但是磁场的指向可以随意选择. 粒子的哈密顿量可以表示为
+\[
+H=\omega\sigma_n,\qquad \sigma_n=\bm{\sigma}\cdot\bm{n}
+\]
+其中 $\omega$ 是定值, $\bm{n}$ 是 $\R^3$ 中的单位向量, 代表磁场的指向.
+\begin{itemize}[label=\ding{45}]
+\item 找到最佳的 $\bm{n}$, 使得从 $\ket{\psi}$ 到 $\ket{\psi'}$ 的演化时间最短.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(几何相)}\ 考虑 $\C^2$ 空间中的量子态 $\ket{\psi}$, 它的密度矩阵形式是 $\psi=\ket{\psi}\!\bra{\psi}$, 可以用 Bloch 向量表示为
+\[
+\psi=\frac{1}{2}(\Id+\bm{r}\cdot\bm{\sigma}),\qquad \lvert\bm{r}\rvert=1
+\]
+设想 $\psi$ 经历了这样的酉演化过程 (用 Bloch 向量表示):
+\begin{enumerate}[label=\arabic*.]
+\item 初始时刻 $\psi_0=\frac{1}{2}(\Id+\sigma_z)$, 即初始时刻的 Bloch 向量是 $z$ 轴上的单位向量, 指向 Bloch 球面的北极点 $N$.
+\item 从 Bloch 球面的北极点出发, 在 $xz$ 平面内沿经线运动到 $x$ 轴上的 $A$ 点, 此时量子态是
+\[
+\psi_A=\frac{1}{2}(\Id+\sigma_x)
+\]
+\item 在 Bloch 球面的赤道上运动到 $y$ 轴上的 $B$ 点, 此时量子态是
+\[
+\psi_B=\frac{1}{2}(\Id+\sigma_y)
+\]
+\item 从 $B$ 点沿 $yz$ 平面中的经线回到出发地北极点 $N$. 整个过程如下图所示.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=2.6,
+  x={(-0.7071cm,-0.2988cm)},y={(0.7071cm,-0.2988cm)},z={(0cm,0.9063cm)},
+  midarrow/.style={postaction={decorate},decoration={markings,
+    mark=at position 0.5 with {\arrow[blue!70!black]{Stealth[length=4pt]}}}}]
+  % 球面三角形 N -> A -> B -> N（第一卦限）
+  \shade[inner color=gray!8,outer color=gray!65,draw=black,thin]
+    plot[domain=0:90,samples=40,variable=\t] ({sin(\t)},0,{cos(\t)})
+    -- plot[domain=0:90,samples=40,variable=\t] ({cos(\t)},{sin(\t)},0)
+    -- plot[domain=90:0,samples=40,variable=\t] (0,{sin(\t)},{cos(\t)}) -- cycle;
+  \draw[midarrow,thin] plot[domain=0:90,samples=40,variable=\t] ({sin(\t)},0,{cos(\t)});
+  \draw[midarrow,thin] plot[domain=0:90,samples=40,variable=\t] ({cos(\t)},{sin(\t)},0);
+  \draw[midarrow,thin] plot[domain=90:0,samples=40,variable=\t] (0,{sin(\t)},{cos(\t)});
+  % 坐标轴
+  \draw[-{Stealth[length=6pt]}] (0,0,1) -- (0,0,1.5) node[right] {$z$};
+  \draw[-{Stealth[length=6pt]}] (1,0,0) -- (1.6,0,0) node[below] {$x$};
+  \draw[-{Stealth[length=6pt]}] (0,1,0) -- (0,1.6,0) node[right] {$y$};
+  \node[above right] at (0,0,1) {$N$};
+  \node[left] at (1,0,0.06) {$A$};
+  \node[right] at (0,1,0.06) {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{45}]
+\item 构造适当的哈密顿量, 实现这样的演化过程. 当然, 在三个不同的演化过程中, 哈密顿量是不同的.
+\item 计算每一段演化过程中的几何相, $\gamma_{NA}$, $\gamma_{AB}$, $\gamma_{BN}$.
+\item 计算整个演化过程中的几何相 $\gamma$.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(MZ 干涉仪)}\ 我们讨论过纯态情形下的 MZ 干涉仪. 如果双值量子态系统处于混合态 $\rho$, 那么输入态是 $\ket{H}\!\bra{H}\otimes\rho$, 其中 $\ket{H}$ 表示水平方向上的空间路径, 如图所示.
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  \coordinate (BSa) at (0,0);
+  \coordinate (Ma) at (0,3);
+  \coordinate (BSb) at (5,3);
+  \coordinate (Mb) at (5,0);
+  \coordinate (Dup) at (5,3.7);
+  \coordinate (Dri) at (5.7,3);
+  % 光路
+  \draw[-{Stealth[length=5pt]}] (-1.3,0) -- (BSa);
+  \draw (BSa) -- (Mb) -- (BSb) -- (Dup);
+  \draw (BSa) -- (Ma) -- (BSb) -- (Dri);
+  % 元件
+  \draw[rounded corners=5pt,fill=white] (2.3,2.7) rectangle (2.9,3.3);
+  \node at (2.6,3) {$U$};
+  \draw[rounded corners=5pt,fill=white] (2.3,-0.3) rectangle (2.9,0.3);
+  \node at (2.6,0) {$V$};
+  \mzbs{BSa} \mzbs{BSb}
+  \mzmirror{Ma} \mzmirror{Mb}
+  \mzdetup{Dup} \mzdetright{Dri}
+  % 标注
+  \node[above] at (-0.88,0.02) {$|\mathrm{H}\rangle\langle\mathrm{H}|\!\otimes\!\rho$};
+  \node[below] at (-0.15,-0.22) {\textsf{BS1}};
+  \node[above left] at (-0.12,3.12) {\footnotesize Mirror};
+  \node[below left] at (4.95,2.8) {\footnotesize BS2};
+  \node[below right] at (5.05,-0.15) {\footnotesize Mirror};
+  \node[right] at (0,1.5) {$|\mathrm{V}\rangle$};
+  \node[above] at (1.3,0) {$|\mathrm{H}\rangle$};
+  \node[above] at (5,3.85) {\textsf{D}$_\textsf{1}$};
+  \node[right] at (5.85,3) {\textsf{D}$_\textsf{0}$};
+\end{tikzpicture}
+\end{center}
+图中的 $U$ 和 $V$ 都是针对双值量子系统的量子态的酉变换, $U,V\in\mathrm{U}(2)$. 课堂中讨论的情形是 $V=e^{\imath\chi}$.
+\begin{itemize}[label=\ding{45}]
+\item 计算在探测器 $D_0$ 上探测到粒子的几率 $p_0$.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Dirac-Kirkwood 分布)}\ 考虑某个量子系统, 它的状态用 $\C^N$ 中的密度矩阵 $\rho$ 来描述. 该量子系统有两个力学量 $A$ 和 $B$, 假定它们都是非简并的, 本征分解形式是
+\[
+A=\sum_{j=1}^{N}a_j\ket{\alpha_j}\!\bra{\alpha_j},\qquad
+B=\sum_{k=1}^{N}b_k\ket{\beta_k}\!\bra{\beta_k}
+\]
+考虑相继测量, 先测量 $A$, 后测量 $B$, 它们是一个测量序列中的两次测量. 事件 “先得到结果 $a_j$, 然后得到结果 $b_k$” 的几率可以表示为
+\begin{equation}
+p(a_j,b_k)=p(a_j)p(b_k|a_j)\tag{1}
+\end{equation}
+其中 $p(a_j)$ 是测量 $A$ 得到结果 $a_j$ 的几率, $p(a_j)=\langle\alpha_j|\rho|\alpha_j\rangle$; $p(b_k|a_j)$ 是条件几率, 在得到结果 $a_j$ 的前提下继续测量 $B$ 并得到结果 $b_k$ 的几率, 显然, $p(b_k|a_j)=\lvert\langle\alpha_j|\beta_k\rangle\rvert^2$. 联合几率 $p(a_j,b_k)$ 可以写为
+\begin{equation}
+p(a_j,b_k)=\Tr(\Pi_k^B\Pi_j^A\rho\,\Pi_j^A\Pi_k^B)=\Tr(\rho\,\Pi_j^A\Pi_k^B\Pi_j^A)\tag{2}
+\end{equation}
+其中 $\Pi_j^A=\ket{\alpha_j}\!\bra{\alpha_j}$, $\Pi_k^B=\ket{\beta_k}\!\bra{\beta_k}$ 是投影算子.
+\begin{itemize}[label=\ding{45}]
+\item 证明联合几率的两个表达式 (1) 和 (2) 是等价的.
+\end{itemize}
+上面的 $p(a_j,b_k)$ 是我们熟悉的形式. Dirac 和 Kirkwood (DK) 又定义了另一种形式的 “几率”, 记作 $q(a_j,b_k)$,
+\begin{equation}
+q(a_j,b_k)=\Tr(\rho\,\Pi_j^A\Pi_k^B)\tag{3}
+\end{equation}
+由于 $\Pi_j^A\Pi_k^B$ 不是厄密算子 (除非 $A$ 和 $B$ 彼此对易), 一般情况下, $q(a_j,b_k)$ 可能是一个复数, 因而不是通常意义上的几率. 虽然如此, 我们还是保留 “几率” 这个称呼. 近年来对 DK 几率有了进一步的研究并揭示了新的意义.
+
+我们关注的问题是, 用 DK 几率表示密度矩阵. 如果选择 $B$ 表象, 密度矩阵的矩阵元是 $\langle\beta_m|\rho|\beta_n\rangle$, 这是我们熟悉的. 现在希望看到通常的密度矩阵的矩阵元与 DK 几率之间的联系.
+\begin{itemize}[label=\ding{45}]
+\item 用 $q(a_j,b_k)$ 表示 $\langle\beta_m|\rho|\beta_n\rangle$.
+\end{itemize}
+\end{examq}
+\end{enumerate}
+\end{document}

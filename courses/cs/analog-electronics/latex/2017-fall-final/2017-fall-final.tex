@@ -1,0 +1,404 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：电路作图样式 ===
+\ctikzset{
+  european resistors,
+  bipoles/length=1.0cm,
+  resistors/scale=0.75,
+  capacitors/scale=0.75,
+  inductors/scale=0.75,
+  sources/scale=0.8,
+  transistors/scale=0.95,
+  amplifiers/scale=0.85,
+}
+\newcommand{\blank}{\underline{\hspace{1.6cm}}}
+
+\begin{document}
+\ExamTitle{2017 年秋季学期电子电路期末试卷（A 卷）}
+
+\section*{一、填空题（20 分）}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+安全电压是指一般环境条件下\blank（持续/间断）接触的电压，而电击对人体的危害程度主要取决于通过人体\blank（电流/电压）的大小和通电时间长短。随着所处环境潮湿度的增加，安全电压将会\blank（下降/上升），并且相同条件下交流安全电压\blank（低于/高于）直流安全电压。
+\end{examq}
+
+\item
+\begin{examq}
+自然界所有的信号都是\blank 信号，为了得到计算机能处理的\blank 信号，需要首先对原信号进行采样得到\blank 信号，再量化得到\blank 信号。（模拟/离散/数字）
+\end{examq}
+
+\item
+\begin{examq}
+PN 结是由于\blank（多子/少子）的\blank（扩散/漂移）运动产生的，当外加电场和内电场的方向一致时，有利于\blank（扩散/漂移）运动，此时 PN 结会变\blank（厚/薄）。
+\end{examq}
+
+\item
+\begin{examq}
+若要使晶体管工作在线性放大区，需要发射结\blank（正偏/反偏），集电结\blank（正偏/反偏），此时晶体管输入端口呈现\blank（线性/非线性）特性，输出端口呈现\blank（线性/非线性）受控源特性。
+\end{examq}
+
+\item
+\begin{examq}
+乙类对称互补型功率放大电路由于\blank（死区/导通）电压的存在会产生\blank（交越/非线性）失真，此时需要用偏置电路予以改善，改善后电压信号的放大倍数会\blank（增加/减少/维持不变），功放效率会\blank（增大/降低）。
+\end{examq}
+\end{enumerate}
+
+\section*{二、（10 分）}
+\begin{examq}
+如图所示电路，求开关闭合后电路进入稳态时电容上的\underline{电压}。（10 分，关键步骤或过程要列出。）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % 左支路：R1 与电压源 US
+  \draw (0,4) to[R, l_=$R_1$] (0,2.2) -- (0,1.75);
+  \draw (0,0.95) -- (0,0);
+  \draw (0,1.35) circle (0.4);
+  \node at (-0.75,1.35) {$U_S$};
+  \node at (-0.5,1.95) {$+$};
+  \node at (-0.5,0.7) {$-$};
+  % 上边与中间支路
+  \draw (0,4) -- (1.8,4);
+  \draw (1.8,4) to[short, *-] (1.8,4) to[R, l=$R_2$, -*] (1.8,2.4) coordinate (M);
+  \draw (1.8,4) to[R, l=$R_4$] (5.2,4) -- (5.2,2.4);
+  \draw (M) to[C, l=$C$, -*] (5.2,2.4) coordinate (N);
+  \node at (3.5,1.85) {$+\ u_C(t)\ -$};
+  % 开关 K 与 R3
+  \draw (M) to[cspst, l_=$K$] (1.8,1.3) to[R, l=$R_3$, -*] (1.8,0);
+  % R5 与底边
+  \draw (N) to[R, l=$R_5$] (5.2,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{三、（10 分）}
+\begin{examq}
+下图所示放大电路，两个晶体管参数相同，求\underline{电流放大倍数 $A_{ii} \triangleq \dfrac{i_o}{i_i}$}。（10 分，写出推导过程。）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % 电源轨
+  \draw (1.8,7) -- (3.6,7) node[circ] {} -- (6.2,7) node[ocirc] {} node[right] {$+E_{CC}$};
+  % 偏置链 R1, R2, R3
+  \draw (1.8,7) to[R, l_=$R_1$] (1.8,5.0) coordinate (B2);
+  \draw (B2) to[R, l_=$R_2$, *-*] (1.8,2.6) coordinate (B1);
+  \draw (B1) to[R, l_=$R_3$, -*] (1.8,0);
+  % T2, T1
+  \node[npn, anchor=B] (T2) at (2.85,5.0) {};
+  \node[npn, anchor=B] (T1) at (2.85,2.6) {};
+  \node[right] at (T2.E) {$T_2$};
+  \node[right] at (T1.E) {$T_1$};
+  \draw (B2) -- (T2.B);
+  \draw (B1) -- (T1.B);
+  \draw (T2.E) -- (T1.C);
+  \draw (T2.C) -- (T2.C |- 0,6.0) coordinate (C2n);
+  \draw (C2n) to[short, *-] (C2n) to[R, l=$R_4$] (C2n |- 0,7);
+  \draw (T1.E) to[R, l=$R_5$, -*] (T1.E |- 0,0) coordinate (Gn);
+  \draw (Gn) node[ground] {};
+  % C2 旁路
+  \draw (B2) -- (0.7,5.0) to[C, l_=$C_2$] (0.7,3.9) node[ground] {};
+  % 输入
+  \draw (-0.8,2.6) node[ocirc] {} to[short, i=$i_i$] (-0.1,2.6) to[C, l=$C_1$] (B1);
+  \draw (-0.8,0) node[ocirc] {} -- (6,0);
+  \node at (-0.8,1.95) {$+$};
+  \node at (-0.8,1.3) {$u_i$};
+  \node at (-0.8,0.5) {$-$};
+  % 输出 C3, RL
+  \draw (C2n) to[C, l=$C_3$] (5.0,6.0) to[short, i_<=$i_o$] (6,6.0) -- (6,4.3);
+  \draw (6,4.3) to[R, l_=$R_L$] (6,2.3) -- (6,0);
+  \node at (6.9,4.7) {$+$};
+  \node at (6.9,3.3) {$u_o$};
+  \node at (6.9,1.9) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+求下图所示电流源电路 \underline{$I_O$}，假设 $r_{ce}$ 已知，试估算输出电阻 \underline{$r_o$}。（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % 参考支路与 T2
+  \node[npn, anchor=B] (T2) at (2.6,3.6) {};
+  \node[right] at (T2.E) {$T_2$};
+  \draw (0,5.6) node[ocirc] {} node[above left] {$+E_{CC}$};
+  \draw (0,5.6) to[short, i=$I_R$] (0,5.0) to[R, l=$R$] (0,4.0) -- (0,3.6) coordinate (Bn);
+  \draw (Bn) -- (T2.B);
+  \draw (T2.C) to[short, i<=$I_O$] ++(0,0.9);
+  % T3（基极在左）与 T1（基极在右）
+  \node[npn, anchor=C] (T3) at ($(T2.E)+(0,-1.1)$) {};
+  \node[npn, xscale=-1, anchor=C] (T1) at (0,0 |- T3.C) {};
+  \node[right] at (T3.E) {$T_3$};
+  \node[left] at (T1.E) {$T_1$};
+  \draw (Bn) to[short, *-] (T1.C);
+  \draw (T1.B) -- (T3.B);
+  \draw (T2.E) -- ($(T2.E)+(0,-0.45)$) coordinate (Mn) -- (T3.C);
+  \draw (Mn) to[short, *-] (Mn -| 1.75,0) to[short, -*] (1.75,0 |- T3.B);
+  % 地
+  \draw (T1.E) -- (T1.E |- 0,0) -- (T3.E |- 0,0) coordinate (G);
+  \draw (T3.E) to[short, -*] (G);
+  \draw (G) node[ground] {};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+差动放大电路如图所示，试求 \underline{$A_{uud} = \dfrac{u_o}{u_i}$}；（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[npn, anchor=B] (T1) at (1.6,2) {};
+  \node[npn, xscale=-1, anchor=B] (T2) at (4.8,2) {};
+  \node[right] at (T1.E) {$T_1$};
+  \node[left] at (T2.E) {$T_2$};
+  % 电源
+  \draw (T1.C) -- (T1.C |- 0,4.6) -- (T2.C |- 0,4.6);
+  \draw (3.2,4.6) to[short, *-o] (3.2,5.0) node[above] {$+E_{CC}$};
+  \draw (T2.C |- 0,4.6) to[R, l=$R_2$] (T2.C |- 0,3.2) coordinate (Cn) -- (T2.C);
+  % 输入与 T2 基极
+  \draw (-0.4,2) node[ocirc] {} node[left] {$u_i$} to[R, l=$R_1$] (T1.B);
+  \draw (T2.B) -- (6.1,2) to[R, l=$R_1$] (6.1,0.4) node[ground] {};
+  % 发射极与 RE
+  \draw (T1.E) -- (T1.E |- 0,1.1) -- (T2.E |- 0,1.1) -- (T2.E);
+  \draw (3.2,1.1) to[R, l=$R_E$, *-o] (3.2,-0.5) node[below] {$-E_{EE}$};
+  % 输出
+  \draw (Cn) to[C, l=$C$, *-] (7.4,3.2) to[R, l_=$R_L$] (7.4,1.6) node[ground] {};
+  \node at (8.2,3.0) {$+$};
+  \node at (8.2,2.4) {$u_o$};
+  \node at (8.2,1.8) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+判断\underline{反馈组态}并试估算深度负反馈条件下 \underline{$A_{uusf} \triangleq \dfrac{u_o}{u_s}$}。（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[npn, anchor=C] (T) at (4,3.3) {};
+  \node[right] at (T.E) {$T$};
+  % 电源轨
+  \draw (2,5.6) -- (4,5.6) node[circ] {} -- (7.2,5.6) node[ocirc] {} node[right] {$+E_{CC}$};
+  \draw (2,5.6) to[R, l_=$R_B$] (2,4.0) coordinate (Bt);
+  \draw (4,5.6) to[R, l=$R_C$] (4,4.0) coordinate (Ct);
+  \draw (Bt) to[R, l=$R_f$, *-*] (Ct);
+  \draw (Ct) -- (T.C);
+  \draw (Bt) -- (2,0 |- T.B) coordinate (Bn) to[short, *-] (T.B);
+  % 输出
+  \draw (Ct) to[C, l=$C_2$] (6,4.0) -- (6,3.2) to[R, l_=$R_L$] (6,1.6) -- (6,0.6);
+  \node at (6.8,3.3) {$+$};
+  \node at (6.8,2.4) {$u_o$};
+  \node at (6.8,1.4) {$-$};
+  % 输入
+  \draw (Bn) to[C, l_=$C_1$] (0.6,0 |- Bn) -- (0.3,0 |- Bn) to[R, l_=$r_s$] (0.3,1.9) to[sV] (0.3,0.6);
+  \node at (-0.45,1.8) {$+$};
+  \node at (-0.45,1.2) {$u_s$};
+  \node at (-0.45,0.6) {$-$};
+  % 地线
+  \draw (0.3,0.6) -- (6,0.6);
+  \draw (T.E) to[short, -*] (T.E |- 0,0.6);
+  \draw (T.E |- 0,0.6) node[ground] {};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{七、（10 分）}
+\begin{examq}
+下图所示电路，已知各个三极管有相同的参数 $r_{be}$，$\beta$，判断\underline{级间反馈组态}并求 \underline{$r_{if}$，$r_{of}$}，并求深度负反馈条件下的 \underline{$A_{uusf} \triangleq \dfrac{u_o}{u_s}$}。（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[npn, anchor=B] (T1) at (2.4,2.8) {};
+  \node[right] at (T1.E) {$T_1$};
+  \node[npn, anchor=B] (T2) at (4.4,4.3) {};
+  \node[right] at (T2.E) {$T_2$};
+  % 电源轨
+  \draw (1.6,6.6) -- (T1.C |- 0,6.6) node[circ] {} -- (T2.C |- 0,6.6) node[circ] {} -- (8.6,6.6) node[ocirc] {} node[right] {$+E_{CC}$};
+  \draw (1.6,6.6) to[R, l_=$R_1$] (1.6,4.6) -- (1.6,2.8);
+  \draw (1.6,2.8) to[short, *-] (T1.B);
+  \draw (T1.C |- 0,6.6) to[R, l=$R_2$] (T1.C |- 0,4.6) -- (T1.C |- T2.B) coordinate (C1n) -- (T1.C);
+  \draw (C1n) to[short, *-] (T2.B);
+  \draw (T2.C |- 0,6.6) to[R, l=$R_4$] (T2.C |- 0,5.5) coordinate (C2n) -- (T2.C);
+  \draw (C2n) node[circ] {} to[C, l=$C_2$] (6.7,5.5) coordinate (On) -- (7.8,5.5) to[R, l_=$R_L$] (7.8,2.6) -- (7.8,0.5);
+  \node[circ] at (On) {};
+  \node at (8.6,4.6) {$+$};
+  \node at (8.6,3.5) {$u_o$};
+  \node at (8.6,2.4) {$-$};
+  % T1 发射极与 R3、R5 反馈
+  \draw (T1.E) -- (T1.E |- 0,1.9) coordinate (E1n);
+  \draw (E1n) to[R, l=$R_3$, *-*] (E1n |- 0,0.5);
+  \draw (E1n) -- (5.6,1.9) to[R, l=$R_5$] (6.7,1.9) -- (On);
+  % T2 发射极 R6
+  \draw (T2.E) -- (T2.E |- 0,1.4) to[R, l=$R_6$, -*] (T2.E |- 0,0.5) coordinate (G);
+  \draw (G) node[ground] {};
+  % 输入
+  \draw (1.6,2.8) to[C, l_=$C_1$] (0.3,2.8) to[R, l_=$r_s$] (0.3,1.7) to[sV] (0.3,0.5);
+  \node at (0.9,1.45) {$+$};
+  \node at (0.95,1.0) {$u_s$};
+  \node at (0.9,0.55) {$-$};
+  \draw (0.3,0.5) -- (7.8,0.5);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{八、（10 分）}
+\begin{examq}
+下图所示电路\underline{是否可以振荡}？如果可以请说明\underline{工作原理}及振荡频率 \underline{$f_0$}；如果不行请\underline{改正后}说明其\underline{工作原理}并求振荡频率 \underline{$f_0$}。（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[npn, anchor=B] (T1) at (0.9,2) {};
+  \node[npn, xscale=-1, anchor=B] (T2) at (4.9,2) {};
+  \node[right] at (T1.E) {$T_1$};
+  \node[left] at (T2.E) {$T_2$};
+  % 电源轨与 RC
+  \draw (T1.C |- 0,6.6) -- (T2.C |- 0,6.6) node[circ] {} -- (6.2,6.6) node[ocirc] {} node[right] {$+E_{CC}$};
+  \draw (T1.C |- 0,6.6) to[R, l=$R_C$] (T1.C |- 0,5.0) -- (T1.C);
+  \draw (T2.C |- 0,6.6) to[R, l_=$R_C$] (T2.C |- 0,5.0) -- (T2.C |- 0,4.4) coordinate (Cn) -- (T2.C);
+  % 发射极与 RE
+  \draw (T1.E) -- (T1.E |- 0,1.0) -- (T2.E |- 0,1.0) -- (T2.E);
+  \draw (2.9,1.0) to[R, l=$R_E$, *-o] (2.9,-0.6) node[right] {$-E_{EE}$};
+  % 基极 RB
+  \draw (T1.B) -- (0.2,2) to[R, l_=$R_B$] (0.2,0.3) node[ground] {};
+  \draw (T2.B) -- (6.0,2) coordinate (B2n) to[R, l=$R_B$] (6.0,0.3) node[ground] {};
+  % 运放 A
+  \node[op amp] (A) at (7.6,4.2) {\textsf{A}};
+  \draw (Cn) node[circ] {} to[R, l=$R_1$] (6.0,4.4) coordinate (Nm);
+  \draw (Nm) node[circ] {} -- (A.-);
+  \draw (Nm) -- (6.0,5.4) to[R, l=$R_2$] (8.9,5.4) -- (8.9,4.2);
+  \draw (A.+) -- (6.5,4.0) -- (6.5,3.5) node[ground] {};
+  \draw (A.out) -- (8.9,4.2) node[circ] {} -- (9.4,4.2) coordinate (Tl);
+  % LC 网络
+  \draw (Tl) node[circ] {} -- (9.4,4.9) to[L, l=$L$] (12.0,4.9) -- (12.0,4.2) coordinate (Tr);
+  \draw (Tl) -- (9.4,3.6) to[vC, l=$C_1$] (10.7,3.6) coordinate (Mid) to[C, l=$C_2$] (12.0,3.6) -- (Tr);
+  \draw (Mid) node[circ] {} -- (10.7,3.2) node[ground] {};
+  \draw (Tr) node[circ] {} -- (12.5,4.2) -- (12.5,2);
+  % 晶体
+  \draw (B2n) node[circ] {} -- (8.6,2) to[piezoelectric, l_=晶体] (9.8,2) -- (12.5,2);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{九、（10 分）}
+\begin{examq}
+如图所示电路，请画出其\underline{交流通路}后判断其\underline{是否能够振荡}？若可以振荡，叙述其\underline{工作原理}并求出振荡频率 \underline{$f_0$}；若不能振荡，请予以\underline{改正后}阐述其\underline{工作原理}并求其振荡频率 \underline{$f_0$}。（10 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[njfet, anchor=D] (T) at (3.6,4.0) {};
+  \node[right] at (T.center) {$\;T$};
+  % 电源与 L、C2
+  \draw (2.4,6.2) -- (3.6,6.2) node[circ] {} -- (5.2,6.2) node[ocirc] {} node[right] {$+E_{DD}$};
+  \draw (3.6,6.2) to[L, l=$L$] (3.6,4.0);
+  \draw (2.4,6.2) to[C, l_=$C_2$] (2.4,4.0);
+  \draw (2.4,4.0) node[circ] {} -- (3.6,4.0) node[circ] {};
+  % C1 反馈与栅极
+  \draw (2.4,4.0) to[C, l_=$C_1$] (0,4.0) -- (0,0 |- T.G);
+  \draw (0,0 |- T.G) node[circ] {} -- (1.6,0 |- T.G) node[circ] {} -- (T.G);
+  \draw (0,0 |- T.G) to[R, l_=$R_1$] (0,0.6);
+  \draw (1.6,0 |- T.G) to[piezoelectric, l=晶体] (1.6,0.6);
+  % 源极 R2、C3
+  \draw (T.S) -- (3.6,2.2) coordinate (Sn);
+  \draw (Sn) node[circ] {} to[R, l_=$R_2$] (3.6,0.6);
+  \draw (Sn) -- (4.8,2.2) to[C, l=$C_3$] (4.8,0.6);
+  \draw (0,0.6) -- (4.8,0.6);
+  \draw (1.6,0.6) node[circ] {};
+  \draw (3.6,0.6) node[circ] {} node[ground] {};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\end{document}

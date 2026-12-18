@@ -1,0 +1,162 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\AddEnumerateCounter{\chinese}{\chinese}{十}
+\begin{document}
+\ExamTitle{2017 年春季学期热力学与统计物理（A）期末试卷}
+
+【答题中可能用到的数学关系：
+\begin{itemize}[leftmargin=2em]
+\item 积分表达式
+\begin{align*}
+&\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}\,;\qquad\int_0^{\infty}x^2e^{-x^2}dx=\sqrt{\pi}/4\,;\\
+&\int_0^{\infty}\frac{x^{p-1}}{e^x-1}dx=\Gamma(p)\zeta(p),
+\end{align*}
+其中 $\Gamma(p)$ 是欧拉 $\Gamma$ 函数，$\zeta(p)=\sum_{n=1}^{\infty}n^{-p}$ 是黎曼 $\zeta$ 函数。
+\item 半径为 $R$ 的 $d$ 维球面面积是 $S_dR^{d-1}$，其中 $S_d$ 是常数。】
+\end{itemize}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+一温度为 $T$ 的固体里有 $N$ 个无相互作用的原子核。每个原子核自旋为 $1$，因此可以用自旋量子数 $m=-1,0,1$ 来标记其量子态。由于固体里的内建电磁场，当原子核自旋为 $m=\pm1$ 时能量为 $\varepsilon$，$m=0$ 时能量为零。
+\begin{enumerate}[label=\arabic*.]
+\item 求单个原子核的配分函数。
+\item 求该系统（指该 $N$ 个无相互作用的原子核构成的系统，下同）的内能以及内能涨落。
+\item 求该系统的热容，并写出低温和高温极限。
+\item 请给出热容高、低温极限的物理解释。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+体积为 $V$ 的容器里有 $N$ 个相互作用很弱的原子。外磁场为 $H$ 时，单个原子的能量近似为 $\sigma\mu H+\mathbf{p}^2/(2m)$，其中 $\mathbf{p}$，$m$ 和 $\mu$ 分别是是（原文如此）原子的动量，质量和磁矩；$\sigma=\pm1$ 是自旋量子数。
+\begin{enumerate}[label=\arabic*.]
+\item 温度为 $T$ 时系统的熵。
+\item 保持体积不变，求把磁场绝热可逆地从 $H$ 降为 $0$ 后的系统温度 $T_f$。
+\item 求经过一次上述绝热去磁能够达到的最低温度。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+在低温下少量 ${}^3\mathrm{He}$ 原子可以溶解在液态 ${}^4\mathrm{He}$ 里。当 ${}^3\mathrm{He}$ 的粒子数密度 $n$ 超过临界溶度 $n_c$ 时会出现相分离，有一部分 ${}^3\mathrm{He}$ 仍然溶于 ${}^4\mathrm{He}$ 里，其它则析出形成液态 ${}^3\mathrm{He}$。请利用如下简化模型解释这一现象：${}^3\mathrm{He}$ 原子是自旋为 $1/2$ 的费米子。当处于液态 ${}^3\mathrm{He}$ 里时，${}^3\mathrm{He}$ 原子的单粒子能量可以近似为 $\mathbf{p}^2/2m^*$，其中 $m^*$ 和 $\mathbf{p}$ 分别是有效质量和动量；当溶于 ${}^4\mathrm{He}$ 时，${}^3\mathrm{He}$ 原子的单粒子能量可以近似为 $V_0+\mathbf{p}^2/2m^*$，其中 $V_0<0$ 描述 ${}^3\mathrm{He}$ 和 ${}^4\mathrm{He}$ 之间的吸引作用。除 $V_0$ 之外，不考虑其它相互作用，并假设温度为 $0\,\mathrm{K}$。
+\begin{enumerate}[label=\arabic*.]
+\item 请根据 ${}^3\mathrm{He}$ 原子在各个态上的分布解释 $n$ 很小时 ${}^3\mathrm{He}$ 原子完全溶于液态 ${}^4\mathrm{He}$ 里这一现象，并求出此时的费米能 $\varepsilon_F$。
+\item 当 $\varepsilon_F$ 大于零之后会出现相分离。请解释这一现象，并求出 $n_c$。
+\item 出现相分离后，请写出两相里 ${}^3\mathrm{He}$ 原子密度之间的关系。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+分子束外延生长中需要把样品置于高温炉中，生长过程可以当成是炉中气体原子在样品表面的吸附过程。温度为 $T$ 的高温炉里有 A，B 两种气体原子，其原子质量分别是 $m_A$ 和 $m_B$。假设一样品表面有 $N$ 个吸附位置，每个位置最多吸附一个原子。当一个位置吸附 A 或者 B 原子时能量分别为 $-\varepsilon_A$ 和 $-\varepsilon_B$，没有吸附原子时能量为零。
+\begin{enumerate}[label=\arabic*.]
+\item 假设高温炉中 A，B 两种气体的化学势分别是 $\mu_A$ 和 $\mu_B$，求样品表面的巨正则配分函数。
+\item 求表面吸附的 A 和 B 原子的个数。
+\item 假设炉中的气体可以当成无相互作用的经典粒子，请确定 A、B 气体分压 $p_A$、$p_B$ 和化学势 $\mu_A$、$\mu_B$ 之间的关系。
+\item 如果要在表面形成稳定的化合物 $AB_2$，不考虑化合物的形成能，这两种气体分压需要满足什么条件？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+磁学系统的低能激发可以用磁振子描述。磁振子是自旋为零的玻色子，其粒子数不守恒。动量为 $\mathbf{p}$ 的磁振子能量 $\varepsilon(\mathbf{p})=c|\mathbf{p}|^s$，其中 $c$ 和 $s$ 为常数，由磁有序类型决定。已知体系温度为 $T$，不考虑磁振子间的相互作用。
+\begin{enumerate}[label=\arabic*.]
+\item 求单位“体积”的 $d$ 维材料里磁振子的单粒子态密度 $\Omega(\varepsilon)$。
+\item 求单位“体积”的磁振子的平均粒子数。
+\item 求单位“体积”的磁振子的平均能量。
+\item 求单位“体积”的磁振子的热容。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

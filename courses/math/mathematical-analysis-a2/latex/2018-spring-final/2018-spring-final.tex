@@ -1,0 +1,281 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期数学分析 A2 期末试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+（15分）讨论函数
+\[
+f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+y^2}}, & (x,y)\ne(0,0),\\[2mm] 0, & (x,y)=(0,0)\end{cases}
+\]
+在 $(0,0)$ 处的连续性和可微性。
+\end{examq}
+\begin{examans}
+当 $xy=0$ 时函数值为零。若 $xy\ne0$，$\sqrt{x^2+y^2}\ge\sqrt{2|xy|}$，则
+\[|f(x,y)-0|\le\frac{|xy|}{\sqrt{2|xy|}}=\frac{\sqrt2}2\sqrt{|xy|}\le\sqrt{|xy|}.\]
+则对 $\forall\varepsilon>0$ 存在 $\delta=\varepsilon$，当 $(x,y)\in B_\delta(0,0)$ 时，有 $|f(x,y)|<\varepsilon$，即 $f(x,y)\in B_\varepsilon(0)$。故 $f$ 在 $(0,0)$ 处连续。\par
+$f$ 在 $(0,0)$ 处不可微。理由如下：若 $f$ 在 $(0,0)$ 处可微，则 $f$ 在 $(0,0)$ 处任意方向的方向导数存在。设一个方向为 $u=(\cos\alpha,\sin\alpha)$，则
+\[\frac{\partial f}{\partial u}(0,0)=\lim_{t\to0^+}\frac1t[f(\vec0+t\vec u)-f(0,0)]=\cos\alpha\sin\alpha.\]
+而
+\[\frac{\partial f}{\partial x}(0,0)=\lim_{t\to0}\frac{f(t,0)-f(0,0)}t=0,\qquad
+\frac{\partial f}{\partial y}(0,0)=\lim_{t\to0}\frac{f(0,t)-f(0,0)}t=0.\]
+由 $\dfrac{\partial f}{\partial u}=\dfrac{\partial f}{\partial x}u_1+\dfrac{\partial f}{\partial y}u_2$，知 $\dfrac{\partial f}{\partial u}=0$。而当 $\alpha\notin\frac\pi2\mathbb Z$ 时，$\dfrac{\partial f}{\partial u}\ne0$，矛盾。故 $f$ 在 $(0,0)$ 处不可微。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）在椭球面 $2x^2+2y^2+z^2=1$ 上求一点，使函数 $f(x,y,z)=x^2+y^2+z^2$ 在该点沿方向 $\boldsymbol l=\frac{\sqrt2}2\boldsymbol i-\frac{\sqrt2}2\boldsymbol j$ 的方向导数的值最大。
+\end{examq}
+\begin{examans}
+指定单位方向 $\boldsymbol l=(1,-1,0)/\sqrt2$，方向导数为 $\nabla f\cdot\boldsymbol l=\sqrt2(x-y)$。在椭球 $2x^2+2y^2+z^2=1$ 上，
+\[
+\sqrt2(x-y)\le\sqrt2\sqrt{2(x^2+y^2)}
+=\sqrt2\sqrt{1-z^2}\le\sqrt2.
+\]
+首个不等式取等要求 $(x,y)$ 是 $(1,-1)$ 的非负倍数，最后一步取等要求 $z=0$。联立约束得唯一取等点 $(1/2,-1/2,0)$，故该点的方向导数最大，最大值为 $\sqrt2$。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设变换 $\begin{cases}u=x+a\sqrt y,\\v=x+2\sqrt y\end{cases}$ 把方程
+\[\frac{\partial^2z}{\partial x^2}-y\frac{\partial^2z}{\partial y^2}-\frac12\frac{\partial z}{\partial y}=0\]
+化为 $\dfrac{\partial^2z}{\partial u\partial v}=0$，试确定 $a$ 的值。
+\end{examq}
+\begin{examans}
+$z=z(u,v)=z(x,y)$。则
+\[z_x=z_uu_x+z_vv_x=z_u+z_v.\]
+\[z_{xx}=z_{uu}u_x+z_{uv}v_x+z_{uv}u_x+z_{vv}v_x=z_{uu}+2\frac{\partial^2z}{\partial u\partial v}+z_{vv}.\]
+以下在变换适用的 $y>0$ 区域内用下标表示偏导。
+\[z_y=z_uu_y+z_vv_y=\frac a2z_u\frac1{\sqrt y}+z_v\frac1{\sqrt y}.\]
+\[\begin{aligned}
+z_{yy}&=\frac a2(z_{uu}u_y+z_{uv}v_y)\frac1{\sqrt y}+\frac a2z_u\left(\frac1{\sqrt y}\right)'\\
+&\quad+(z_{uv}u_y+z_{vv}v_y)\frac1{\sqrt y}+z_v\left(\frac1{\sqrt y}\right)'\\
+&=\frac a2\left(z_{uu}\frac a2\frac1{\sqrt y}+z_{uv}\frac1{\sqrt y}\right)\frac1{\sqrt y}-\frac a2\cdot\frac12z_u\frac1{y\sqrt y}\\
+&\quad+\left(z_{uv}\frac a2\frac1{\sqrt y}+z_{vv}\frac1{\sqrt y}\right)\frac1{\sqrt y}-\frac12z_v\frac1{y\sqrt y}\\
+&=\frac{a^2}4z_{uu}\frac1y+\frac a2z_{uv}\frac1y-\frac a4z_u\frac1{y\sqrt y}
++\frac a2z_{uv}\frac1y+z_{vv}\frac1y-\frac12z_v\frac1{y\sqrt y}.
+\end{aligned}\]
+代入：
+\[\begin{aligned}
+z_{uu}+2z_{uv}+z_{vv}&-\frac{a^2}4z_{uu}-\frac a2z_{uv}+\frac a4z_u\frac1{\sqrt y}\\
+&-\frac a2z_{uv}-z_{vv}+\frac12z_v\frac1{\sqrt y}
+=\frac a4z_u\frac1{\sqrt y}+\frac12z_v\frac1{\sqrt y}.
+\end{aligned}\]
+即 $\left(1-\frac{a^2}4\right)z_{uu}+(2-a)z_{uv}=0$。则 $1-\frac{a^2}4=0$，且 $a\ne2$，解得 $a=-2$。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设 $f,g$ 为 $(-\infty,+\infty)$ 上的连续可微函数，$f(0)=g(0)=1$，且第二型曲线积分
+\[\int_A^B yf(x)\dd x+(f(x)+zg(y))\dd y+g(y)\dd z\]
+在整个空间区域上与路径无关，只与起点 $A$ 与终点 $B$ 有关。求出向量场 $\boldsymbol F(x,y,z)=(yf(x),f(x)+zg(y),g(y))$ 的势函数。
+\end{examq}
+\begin{examans}
+从第二型曲线积分与路径无关可知 $\boldsymbol F$ 是保守场。由 $\boldsymbol F$ 定义在 $\mathbb R^3$ 上，$\mathbb R^3$ 是单连通区域，则 $\boldsymbol F$ 还是有势场、无旋场。
+\[P=yf(x),\quad Q=f(x)+zg(y),\quad R=g(y).\]
+$\dfrac{\partial R}{\partial y}=\dfrac{\partial Q}{\partial z}$，即 $g(y)=g'(y)$，且 $g(0)=1$。构造 $G(y)=e^{-y}g(y)$，$G'(y)=e^{-y}(g'(y)-g(y))=0$。则 $G(y)=e^{-y}g(y)=C$，$g(y)=Ce^y$，代入 $g(0)=1$ 得 $C=1$，即 $g(y)=e^y$。
+且 $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$，即 $f(x)=f'(x),f(0)=1$，同理可得 $f(x)=e^x$。则 $P=ye^x,Q=e^x+ze^y,R=e^y$。
+先设 $ab\ne0$。$\boldsymbol F=(P,Q,R)$ 的一个势函数为
+\[\begin{aligned}
+\varphi_0(a,b,c)&=\int_{(0,0,0)}^{(a,b,c)}ye^x\dd x+(e^x+ze^y)\dd y+e^y\dd z\\
+&=\int_0^a\left[\frac bat e^t+\left(e^t+\frac cat e^{\frac bat}\right)\frac ba+e^{\frac bat}\frac ca\right]\dd t\\
+&=\int_0^a\left[\frac ba(t+1)e^t+\frac ca\left(\frac bat+1\right)e^{\frac bat}\right]\dd t\\
+&=\frac ba te^t\bigg|_0^a+\frac cbte^t\bigg|_0^b=be^a+ce^b.
+\end{aligned}\]
+所得表达式在全空间都有定义，直接求偏导得 $\nabla(ye^x+ze^y)=(ye^x,e^x+ze^y,e^y)$，也覆盖 $a=0$ 或 $b=0$ 的情形。则所有的势函数为 $\varphi(x,y,z)=ye^x+ze^y+C$，$C$ 为常数。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算第二型曲线积分 $\displaystyle\int_{L^+}\frac{(x-y)\dd x+(x+4y)\dd y}{x^2+4y^2}$，其中 $L$ 为不通过原点的简单光滑闭曲线，$L^+$ 为逆时针方向。
+\end{examq}
+\begin{examans}
+\textcircled{\small 1} 若 $L$ 围成的区域不含原点，$P=\dfrac{x-y}{x^2+4y^2},Q=\dfrac{x+4y}{x^2+4y^2}$。由 Green 公式：
+\[\int_{L^+}\frac{(x-y)\dd x+(x+4y)\dd y}{x^2+4y^2}=\iint_\Sigma\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\dd x\dd y.\]
+\[\begin{aligned}
+\frac{\partial Q}{\partial x}&=\frac{x^2+4y^2-(x+4y)2x}{(x^2+4y^2)^2}=\frac{4y^2-8xy-x^2}{(x^2+4y^2)^2},\\
+\frac{\partial P}{\partial y}&=\frac{-(x^2+4y^2)-(x-y)8y}{(x^2+4y^2)^2}=\frac{4y^2-8xy-x^2}{(x^2+4y^2)^2}.
+\end{aligned}\]
+则该第二型曲线积分为 $0$。
+
+\textcircled{\small 2} 若 $L$ 围成的区域包含原点，则取 $\varepsilon$ 足够小，使得 $B:\{(x,y)\mid x^2+4y^2=\varepsilon^2\}\subseteq\Omega$（$\Omega$ 为 $L$ 围成的区域）。则
+\[\begin{aligned}
+\int_{L^+}P\dd x+Q\dd y&=\int_{B^+}P\dd x+Q\dd y\\
+&=\int_{B^+}\frac1{\varepsilon^2}[(x-y)\dd x+(x+4y)\dd y]\\
+&=\frac1{\varepsilon^2}\int_{B^+}(x-y)\dd x+(x+4y)\dd y.
+\end{aligned}\]
+曲线 $B$ 的参数形式为 $x=\varepsilon\cos\theta,y=\frac\varepsilon2\sin\theta,\theta\in[0,2\pi]$。
+\[\begin{aligned}
+\text{原式}&=\frac1{\varepsilon^2}\int_0^{2\pi}\Big[(\varepsilon\cos\theta-\tfrac\varepsilon2\sin\theta)(-\varepsilon\sin\theta)\\
+&\hspace{42mm}+(\varepsilon\cos\theta+2\varepsilon\sin\theta)(\tfrac\varepsilon2\cos\theta)\Big]\dd\theta\\
+&=\int_0^{2\pi}\left[(\cos\theta-\tfrac12\sin\theta)(-\sin\theta)+(\cos\theta+2\sin\theta)(\tfrac12\cos\theta)\right]\dd\theta\\
+&=\int_0^{2\pi}\left(\tfrac12\sin^2\theta-\sin\theta\cos\theta+\tfrac12\cos^2\theta+\sin\theta\cos\theta\right)\dd\theta\\
+&=\int_0^{2\pi}\frac12\dd\theta=\pi.
+\end{aligned}\]
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算第二型曲面积分 $\displaystyle\iint_\Sigma z\dd x\dd y+y\dd z\dd x+x\dd y\dd z$，其中 $\Sigma$ 为圆柱面 $x^2+y^2=1$ 被 $z=0$ 和 $z=3$ 所截部分的外侧。
+\end{examq}
+\begin{examans}
+记面 $\{x^2+y^2\le1,z=0\}$ 和 $\{x^2+y^2\le1,z=3\}$ 分别为 $\Sigma_1,\Sigma_2$，外侧。则
+\[\iint_{\Sigma+\Sigma_1+\Sigma_2}x\dd y\dd z+y\dd z\dd x+z\dd x\dd y=\iiint_\Omega3\dd x\dd y\dd z=3\times\pi\times3=9\pi.\]
+且
+\[\iint_{\Sigma_1}x\dd y\dd z+y\dd z\dd x+z\dd x\dd y=0,\qquad
+\iint_{\Sigma_2}x\dd y\dd z+y\dd z\dd x+z\dd x\dd y=3\pi.\]
+则 $\displaystyle\iint_\Sigma x\dd y\dd z+y\dd z\dd x+z\dd x\dd y=6\pi$。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设函数 $f(x,y)$ 在原点附近有直到二阶的各种形式的连续偏导数，$S$ 是球面 $x^2+y^2+z^2=r^2\ (r>0)$，求
+\[\lim_{r\to0^+}\frac{\iint_S[f(x,y)-f(0,0)]\dd\sigma}{r^4}\]
+的值。
+\end{examq}
+\begin{examans}
+球面为 $x^2+y^2+z^2=r^2$。由 Taylor 展开公式，
+\[f(x,y)-f(0,0)=xf_x+yf_y+\frac12x^2f_{xx}+xyf_{xy}+\frac12y^2f_{yy}+\text{余项}.\]
+余项记为 $\beta(x,y)$，其满足 $\beta=o(x^2+y^2)$。因球面上 $x^2+y^2\leq r^2$，有一致估计 $|\beta|\leq\eta(r)r^2$，其中 $\eta(r)\to0$；球面面积为 $4\pi r^2$，故余项的曲面积分为 $o(r^4)$。则
+\[\begin{aligned}
+&\lim_{r\to0^+}\frac{\iint_S[f(x,y)-f(0,0)]\dd\sigma}{r^4}\\
+&=\lim_{r\to0}\frac1{r^4}\iint_S\Big[xf_x(0,0)+yf_y(0,0)+\tfrac12x^2f_{xx}(0,0)\\
+&\hspace{42mm}+\tfrac12y^2f_{yy}(0,0)+xyf_{xy}(0,0)+o(r^2)\Big]\dd\sigma\\
+&=\lim_{r\to0}\frac{\iint_S[xf_x+yf_y+\frac12x^2f_{xx}+\frac12y^2f_{yy}+xyf_{xy}]\dd\sigma+o(r^4)}{r^4}\\
+&=\lim_{r\to0}\frac{\iint_S[xf_x(0,0)+yf_y(0,0)+\frac12x^2f_{xx}(0,0)+\frac12y^2f_{yy}(0,0)+xyf_{xy}(0,0)]\dd\sigma}{r^4}.
+\end{aligned}\]
+记 $a=f_x(0,0),b=f_y(0,0),c=f_{xx}(0,0),d=f_{yy}(0,0),e=f_{xy}(0,0)$。原式
+\[=\lim_{r\to0}\frac{\iint_S(ax+by+\frac c2x^2+\frac d2y^2+exy)\dd\sigma}{r^4}
+=\lim_{r\to0}\frac{\iint_S(\frac c2x^2+\frac d2y^2)\dd\sigma}{r^4}.\]
+参数形式：$x=r\sin\theta\cos\varphi,y=r\sin\theta\sin\varphi,z=r\cos\theta$，$\theta\in[0,\pi],\varphi\in[0,2\pi]$，$\lVert r_\theta\times r_\varphi\rVert=r^2\sin\theta$。则
+\[\iint_S\left(\frac c2x^2+\frac d2y^2\right)\dd\sigma
+=\iint_\Delta\left(\frac c2r^2\sin^2\theta\cos^2\varphi+\frac d2r^2\sin^2\theta\sin^2\varphi\right)r^2\sin\theta\dd\theta\dd\varphi.\]
+原极限
+\[\begin{aligned}
+&=\iint_\Delta\left(\frac c2\sin^2\theta\cos^2\varphi+\frac d2\sin^2\theta\sin^2\varphi\right)\sin\theta\dd\theta\dd\varphi\\
+&=\frac c2\iint_\Delta\sin^3\theta\cos^2\varphi\dd\theta\dd\varphi+\frac d2\iint_\Delta\sin^3\theta\sin^2\varphi\dd\theta\dd\varphi\\
+&=\frac c2\times2\times\frac{2!!}{3!!}\times\pi+\frac d2\times2\times\frac{2!!}{3!!}\times\pi\\
+&=\frac23\pi(c+d)=\frac23\pi\left(\frac{\partial^2f}{\partial x^2}(0,0)+\frac{\partial^2f}{\partial y^2}(0,0)\right).
+\end{aligned}\]
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设 $f(x,y)$ 为具有二阶连续偏导数的二元齐次函数，即对任意 $x,y,t$ 成立 $f(tx,ty)=t^2f(x,y)$。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+证明：$xf_x'(x,y)+yf_y'(x,y)=2f(x,y)$。
+\end{examq}
+\begin{examans}
+由 $f(tx,ty)=t^2f(x,y)$，对 $t$ 求导，$x\dfrac{\partial f}{\partial x}(tx,ty)+y\dfrac{\partial f}{\partial y}(tx,ty)=2tf(x,y)$。代入 $t=1$，得 $xf_x'(x,y)+yf_y'(x,y)=2f(x,y)$。$\square$
+\end{examans}
+\item
+\begin{examq}
+设 $D$ 是由 $L:x^2+y^2=4$ 所围成的闭区域，证明：
+\[\int_Lf(x,y)\dd s=\iint_D\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\dd x\dd y.\]
+\end{examq}
+\begin{examans}
+\[\int_Lf(x,y)\dd s=\int_L\left(\frac12x\frac{\partial f}{\partial x}+\frac12y\frac{\partial f}{\partial y}\right)\dd s
+=\int_L\left(-\frac{\partial f}{\partial y},\frac{\partial f}{\partial x}\right)\cdot\left(-\frac12y,\frac12x\right)\dd\sigma.\]
+且 $x,y$ 满足 $x^2+y^2=4$，则 $(\frac12x,\frac12y)$ 为单位法向量，则 $(-\frac12y,\frac12x)$ 为单位切向量且绕 $L$ 逆时针旋转。
+\[\int_Lf(x,y)\dd s=\int_L\left(-\frac{\partial f}{\partial y},\frac{\partial f}{\partial x}\right)\cdot\vec t\dd\sigma
+=\iint_D\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\dd x\dd y.\]
+其中最后一个等号是由 Green 公式得出。$\square$
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

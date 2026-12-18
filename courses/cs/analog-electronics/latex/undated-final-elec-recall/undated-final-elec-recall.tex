@@ -1,0 +1,369 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加 ===
+\usetikzlibrary{shapes.geometric}
+\ctikzset{european resistors}
+
+\begin{document}
+\ExamTitle{电子电路期末试卷（回忆版，年份不详）}
+
+\section*{一、简答题}
+
+\subsection*{（一）概念解释（10 分）}
+
+\begin{examq}
+（1）集总参数电路\quad（2）场效应管的夹断电压\quad（3）一阶电路中的三要素法\quad（4）零状态响应
+\end{examq}
+
+\subsection*{（二）简答（20 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+请说明 BJT 管的三种接法是什么，并解释这三种接法的特点
+\end{examq}
+
+\item
+\begin{examq}
+什么是反馈？负反馈放大电路有哪些组态？如果要增大输入阻抗，减小输出阻抗应该引入何种反馈？
+\end{examq}
+
+\item
+\begin{examq}
+运用外事（原文如此）电源法和开路电压、短路电流法求戴维南等效电路的电阻时，对原网络内部电源的处理是否相同？为什么？
+\end{examq}
+
+\item
+\begin{examq}
+利用反馈电路产生自激振荡的条件是什么？
+\end{examq}
+\end{enumerate}
+
+（还有一些其他简答题没有放上去，比如微电流源之类的，这里的简答题远远不够，可参考群里的上古密卷）
+
+\section*{二、解答题（70 分）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+如图 1 所示为正弦稳态电路，已知 $i_s(t) = 10\cos(120\pi t)$。（10 分）
+
+\begin{center}
+\begin{circuitikz}[line width=0.7pt, >=Stealth]
+  \draw (0,0) to[european current source, l=$i_s$] (0,2.4);
+  \draw[->] (0,2.4) -- (0,2.75);
+  \draw (0,2.75) -- (0,3) -- (1.6,3) to[R, l=$2\,\mathrm{k}\Omega$, *-*] (3.6,3)
+        to[R, l=$2\,\mathrm{k}\Omega$, -*] (5.4,3) node[above] {a};
+  \draw (0,0) -- (5.4,0) node[circ] {} node[below] {b};
+  \draw (1.6,3) to[C, l=$1\,\mu\mathrm{F}$, -*] (1.6,0);
+  \draw (3.6,3) to[C, l=$1\,\mu\mathrm{F}$, -*] (3.6,0);
+  \draw[dashed] (5.4,3) -- (6.6,3) -- (6.6,1.85);
+  \draw[dashed] (6.6,1.15) -- (6.6,0) -- (5.4,0);
+  \draw (6.35,1.15) rectangle (6.85,1.85);
+  \node at (6.6,1.5) {A};
+  \node at (5.95,1.95) {$+$};
+  \node at (5.95,1.5) {$u$};
+  \node at (5.95,1.05) {$-$};
+\end{circuitikz}
+
+图 1：第一题电路
+\end{center}
+
+\begin{enumerate}[label=（\arabic*）]
+\item 试求从 ab 端向左看的等效戴维南相量模型
+\item 如果负载 A 是一个 $1\,\mu F$ 的电容，试求它两端的电压
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 2 所示（12 分）
+
+\begin{center}
+\begin{circuitikz}[line width=0.7pt, >=Stealth]
+  % top branch: dependent source and 4 Ohm
+  \draw (0,3) -- (0,4.8) -- (1.35,4.8);
+  \node[draw, diamond, minimum size=0.8cm, inner sep=0pt] (dep) at (1.8,4.8) {};
+  \node[above=1pt] at (dep.north) {$u_1$};
+  \node at (1.1,5.15) {$-$};
+  \node at (2.5,5.15) {$+$};
+  \draw (2.25,4.8) -- (3.6,4.8) to[R, l=$4\,\Omega$] (5.6,4.8) -- (5.6,3);
+  % middle line
+  \draw (0,3) node[circ] {} to[R, l=$4\,\Omega$] (2.8,3) node[circ] {}
+        to[R, l=$4\,\Omega$] (5.6,3) node[circ] {} -- (6.6,3) node[ocirc] {};
+  \draw (6.6,3) -- (7.8,3) to[R, l=$R$] (7.8,0) -- (6.6,0) node[ocirc] {};
+  \draw (6.6,0) -- (0,0);
+  % left source (+ top)
+  \draw (0,0) to[V, invert, l=$100\,\mathrm{V}$] (0,3);
+  \node[font=\footnotesize] at (-0.3,2.1) {$+$};
+  \node[font=\footnotesize] at (-0.3,0.9) {$-$};
+  % middle branch
+  \draw (2.8,3) to[R, l=$4\,\Omega$] (2.8,1.65);
+  \node[font=\footnotesize] at (2.45,2.95) {$+$};
+  \node at (2.4,2.35) {$u_1$};
+  \node[font=\footnotesize] at (2.45,1.75) {$-$};
+  \draw (2.8,1.65) to[V, invert, l_=$20\,\mathrm{V}$] (2.8,0) node[circ] {};
+  \node[font=\footnotesize] at (3.1,1.45) {$+$};
+  \node[font=\footnotesize] at (3.1,0.2) {$-$};
+  % mesh currents
+  \draw[->] (0.9,2.3) arc[start angle=110, end angle=-30, radius=0.55] node[right] {$i_1$};
+  \draw[->] (3.0,4.55) arc[start angle=110, end angle=-30, radius=0.35] node[right] {$i_2$};
+  \draw[->] (4.0,2.3) arc[start angle=110, end angle=-30, radius=0.55] node[right] {$i_3$};
+\end{circuitikz}
+
+图 2：第二题电路
+\end{center}
+
+\begin{enumerate}[label=（\arabic*）]
+\item 求 R 获得最大功率时的数值。
+\item 在第一问的条件下，R 所消耗的功率。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+求解有关运算放大器的两道习题（15 分）
+\begin{enumerate}[label=（\arabic*）]
+\item 求图三中输出电压 $v_0$ 的表达式。当 $R_1 = R_2 = R_3 = R_4$ 时，$v_0$ 应为多少？
+\item 微分电路及其输入波形如图四所示，试画出输出电压 $v_o$ 的波形。
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[line width=0.7pt, >=Stealth]
+  \node[op amp] (A) at (4,0) {};
+  \draw (A.-) -- (2.6,0 |- A.-) node[circ] (vn) {} node[above right=-1pt] {$v_{\mathrm{n}}$};
+  \draw (vn) to[R, l_=$R_3$] (0.6,0 |- A.-) -- ++(0,-0.35) node[ground] {};
+  \draw (A.+) -- (2.6,0 |- A.+) node[circ] (vp) {} node[below right=-1pt] {$v_{\mathrm{p}}$};
+  \draw (vp) to[R, l_=$R_1$] (0.3,0 |- A.+) node[ocirc] {} node[left] {$v_{\mathrm{i1}}$};
+  \draw (vp) -- (2.6,-1.4) to[R, l_=$R_2$] (0.3,-1.4) node[ocirc] {} node[left] {$v_{\mathrm{i2}}$};
+  \draw (vn) -- (2.6,1.6) to[R, l=$R_4$] (5.6,1.6) -- (5.6,0 |- A.out);
+  \draw (A.out) -- (5.6,0 |- A.out) node[circ] {} -- (6.3,0 |- A.out) node[ocirc] {} node[right] {$v_{\mathrm{o}}$};
+\end{circuitikz}
+
+图 3：3-(1) 电路
+
+\bigskip
+\begin{circuitikz}[line width=0.7pt, >=Stealth, baseline=(current bounding box.center)]
+  \node[op amp] (A) at (3.6,0) {};
+  \draw (0,0 |- A.-) node[ocirc] {} node[below] {$v_{\mathrm{I}}$} to[C, l=$C$] (2.2,0 |- A.-) node[circ] (vN) {} node[below] {$v_{\mathrm{N}}$} -- (A.-);
+  \draw (vN) -- (2.2,1.3) to[R, l=$R$] (5.2,1.3) -- (5.2,0 |- A.out);
+  \draw (A.out) -- (5.2,0 |- A.out) node[circ] {} -- (5.9,0 |- A.out) node[ocirc] {} node[below] {$v_{\mathrm{O}}$};
+  \draw (A.+) -- (2.5,0 |- A.+) -- (2.5,-1.2) node[ground] {};
+\end{circuitikz}
+\qquad
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, xscale=0.08, yscale=1.4, baseline=(current bounding box.center)]
+  \draw[->] (0,0) -- (48,0) node[right] {$t/\mathrm{s}$};
+  \draw[->] (0,0) -- (0,1.5) node[above] {$v_{\mathrm{I}}/\mathrm{V}$};
+  \draw[dashed] (0,1) -- (10,1);
+  \draw[line width=1pt] (0,0) -- (10,1) -- (30,1) -- (40,0);
+  \node[left] at (0,1) {$1$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {10,20,30,40} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+
+图 4：3-(2) 电路及输入信号波形
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+BJT 放大电路如图 5 所示（15 分）
+\begin{enumerate}[label=（\arabic*）]
+\item 求解静态工作点处 $V_{CEQ}$ 的值。
+\item 画出该电路的小信号模型。求解该电路的电压增益 $A_v$，输入电阻 $R_i$，输出电阻 $R_o$。
+\item 若输出电压 $v_o$ 出现如图 5（b）的失真现象，问这种失真是截止失真还是饱和失真？为消除此失真现象，应调整电路中的哪个元件，如何调整？
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[line width=0.7pt, >=Stealth, baseline=(current bounding box.center)]
+  \node[pnp, yscale=-1] (T) at (4.2,2.8) {};
+  \node[right=2pt] at (T.base -| T.C) {$\mathrm{T}$};
+  % rails
+  \draw (2.6,5.8) -- (4.2,5.8) node[circ] {} -- (5.4,5.8) node[ocirc] {} node[right] {$-12\,\mathrm{V}$};
+  \draw (0,0) -- (7.2,0);
+  \draw (T.E |- 0,0) node[circ] {} -- ++(0,-0.3) node[ground] {};
+  % base bias
+  \draw (2.6,5.8) to[R, l_={\shortstack[r]{$R_{\mathrm{b}}$\\$300\,\mathrm{k}\Omega$}}] (2.6,0 |- T.B) node[circ] (B) {};
+  \draw (B) -- (T.B);
+  % collector
+  \draw (T.C) -- (T.C |- 0,4.1) node[circ] (Cn) {};
+  \draw (4.2,5.8) to[R, l_={\shortstack[r]{$R_{\mathrm{c}}$\\$2\,\mathrm{k}\Omega$}}] (Cn);
+  \draw (T.E) -- (T.E |- 0,0);
+  % output
+  \draw (Cn) to[C, l=$C_{\mathrm{b2}}$] (7.2,4.1) to[R, l_={\shortstack[r]{$R_{\mathrm{L}}$\\$4\,\mathrm{k}\Omega$}}] (7.2,0);
+  \node[font=\footnotesize] at (6.0,4.35) {$+$};
+  \node at (7.65,2.05) {$v_{\mathrm{o}}$};
+  \node at (7.65,3.5) {$+$};
+  \node at (7.65,0.35) {$-$};
+  % input
+  \draw (B) to[C, l_=$C_{\mathrm{b1}}$] (0,0 |- T.B);
+  \node[font=\footnotesize] at (0.95,2.45) {$+$};
+  \draw (0,0 |- T.B) to[R, l_=$R_{\mathrm{si}}$] (0,1.4);
+  \draw (0,1.4) to[sV] (0,0);
+  \node at (-0.75,0.7) {$v_{\mathrm{s}}$};
+  \node[font=\footnotesize] at (-0.35,1.4) {$+$};
+  \node[font=\footnotesize] at (-0.35,0.05) {$-$};
+  \node at (2.6,2.45) {$+$};
+  \node at (2.6,1.4) {$v_{\mathrm{i}}$};
+  \node at (2.6,0.3) {$-$};
+  \node at (3.6,-1.0) {(a)};
+\end{circuitikz}
+\qquad
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, baseline=(current bounding box.center)]
+  \begin{scope}[shift={(0,2.6)}]
+    \draw[->] (0,0) -- (2.7,0) node[below] {$t$};
+    \draw[->] (0,-1) -- (0,1.1) node[left] {$v_{\mathrm{s}}$};
+    \node[left] at (0,0) {$O$};
+    \draw[line width=1pt, domain=0:2.2, samples=60] plot (\x, {0.6*sin(\x*180/1.1)});
+  \end{scope}
+  \draw[->] (0,0) -- (2.7,0) node[below] {$t$};
+  \draw[->] (0,-1.2) -- (0,1.3) node[left] {$v_{\mathrm{o}}$};
+  \node[left] at (0,0) {$O$};
+  \draw[line width=1pt, domain=0:0.25, samples=20] plot (\x, {-0.9*sin(\x*180/1.1)});
+  \draw[line width=1pt] (0.25,-0.586) -- (0.85,-0.586);
+  \draw[line width=1pt, domain=0.85:2.2, samples=50] plot (\x, {-0.9*sin(\x*180/1.1)});
+  \node at (1.2,-1.65) {(b)};
+\end{tikzpicture}
+
+图 5：BJT 放大电路
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+差分放大电路如图 6 所示，其中 $R_{e1} = R_{e2} = 100\,\Omega$，BJT 的 $\beta = 100$，$V_{BE} = 0.6\,V$，电流源的动态电阻 $r_0 = 100\,k\Omega$（图中未画出）（18 分）
+\begin{enumerate}[label=（\arabic*）]
+\item 当 $c_1$ $c_2$ 之间接入负载电阻 $R_L = 5.6\,k\Omega$，且 $v_{i1} = 0.01\,V$，$v_{i2} = -0.01\,V$ 时，求输出电阻（原文如此）$v_o$ 的值。
+\item 当 $v_{o2}$ 单端输出且 $R_L = \infty$ 时，求共模增益 $A_{vc2}$、差模增益 $A_{vd2}$ 与共模抑制比 $K_{CMR2}$。
+\item 求电路的差模输入电阻 $R_{id}$，共模输入电阻 $R_{ic}$ 和 $v_{o2}$ 单端输出时的输出电阻 $R_{o2}$。
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[line width=0.7pt, >=Stealth]
+  \node[npn] (T1) at (1,2.6) {};
+  \node[npn, xscale=-1] (T2) at (5,2.6) {};
+  \node[right=1pt] at (T1.base -| T1.C) {$\mathrm{T}_1$};
+  \node[left=1pt] at (T2.base -| T2.C) {$\mathrm{T}_2$};
+  % top rail
+  \draw (3,6.6) node[ocirc] {} node[right] {$+V_{\mathrm{CC}}(+10\,\mathrm{V})$} -- (3,6) node[circ] {};
+  \draw (T1.C |- 0,6) -- (T2.C |- 0,6);
+  \draw (T1.C |- 0,6) to[R, l={\shortstack[l]{$R_{\mathrm{c1}}$\\$5.6\,\mathrm{k}\Omega$}}] (T1.C |- 0,3.9) node[circ] (c1) {} -- (T1.C);
+  \draw (T2.C |- 0,6) to[R, l_={\shortstack[l]{$R_{\mathrm{c2}}$\\$5.6\,\mathrm{k}\Omega$}}] (T2.C |- 0,3.9) node[circ] (c2) {} -- (T2.C);
+  \node[left] at (c1) {$\mathrm{c}_1$};
+  \node[right] at (c2) {$\mathrm{c}_2$};
+  % outputs
+  \draw (c1) -- (2.5,3.9) node[ocirc] {};
+  \draw (c2) -- (3.5,3.9) node[ocirc] {};
+  \node at (2.3,4.25) {$+$};
+  \node at (3,4.3) {$v_{\mathrm{o}}$};
+  \node at (3.7,4.25) {$-$};
+  \node at (2.3,3.5) {$v_{\mathrm{O1}}$};
+  \node at (3.7,3.5) {$v_{\mathrm{O2}}$};
+  % inputs
+  \draw (T1.B) -- ++(-0.8,0) node[ocirc] {} node[above] {$v_{\mathrm{i1}}$};
+  \draw (T2.B) -- ++(0.8,0) node[ocirc] {} node[above] {$v_{\mathrm{i2}}$};
+  % emitters
+  \draw (T1.E) -- (T1.E |- 0,1.2) to[R, l=$R_{\mathrm{e1}}$] (3,1.2) node[circ] {};
+  \draw (T2.E) -- (T2.E |- 0,1.2) to[R, l_=$R_{\mathrm{e2}}$] (3,1.2);
+  % current source
+  \draw (3,1.2) to[european current source] (3,-0.6)
+        -- (3,-0.9) node[ocirc] {} node[right] {$-V_{\mathrm{EE}}(-10\,\mathrm{V})$};
+  \draw[->] (2.35,0.6) -- (2.35,0.0);
+  \node[left] at (2.3,0.3) {\shortstack[r]{$I_{\mathrm{O}}$\\$2\,\mathrm{mA}$}};
+\end{circuitikz}
+
+图 6：差分放大电路
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

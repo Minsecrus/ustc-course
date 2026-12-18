@@ -1,0 +1,415 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\bt}{\mathbf{t}}
+\providecommand{\bn}{\mathbf{n}}
+\providecommand{\bb}{\mathbf{b}}
+\providecommand{\br}{\mathbf{r}}
+\providecommand{\arcsinh}{\operatorname{arcsinh}}
+\providecommand{\rot}{\operatorname{rot}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期微分几何期中试卷}
+
+\textbf{提示：}
+\begin{enumerate}[label=\arabic*.]
+\item 若曲面 $S$ 的参数表示为 $\br(u,v)$，$(u,v)\in D\subset\R^2$，则第一、第二基本形式的系数矩阵为
+\[
+I=\begin{pmatrix} E & F\\ F & G\end{pmatrix},\qquad II=\begin{pmatrix} L & M\\ M & N\end{pmatrix}.
+\]
+其中 $E=\langle\br_u,\br_u\rangle$，$F=\langle\br_u,\br_v\rangle$，$G=\langle\br_v,\br_v\rangle$；$L=\langle\br_{uu},\bn\rangle$，$M=\langle\br_{uv},\bn\rangle$，$N=\langle\br_{vv},\bn\rangle$。高斯曲率为 $K=\det II\cdot I^{-1}$，平均曲率为 $H=\frac12 tr(II\cdot I^{-1})$。
+\item 三角函数二倍角公式：$\sin2\theta=2\sin\theta\cos\theta$，$\cos2\theta=2\cos^2\theta-1=1-2\sin^2\theta$。
+\item 可能会用到下面这个不定积分
+\[
+\int\frac{a}{\sqrt{u^2+a^2}}\,du=a\cdot\arcsinh\frac{u}{a}+C.
+\]
+\end{enumerate}
+
+\section*{试卷正文（共五题，总分 100 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+[15 分] 圆滚线是一个单位圆周在一条直线上滚动时，圆周上一个定点的轨迹。其参数表示为 $\br(t)=(t-\sin t,\,1-\cos t)$，$t\in\R$。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+计算圆周滚动一圈时，圆滚线的弧长。
+\end{examq}
+\begin{examans}
+圆滚线滚动一圈，对应 $t\in[0,2\pi]$。$\br(t)$ 的切向量为 $\br'(t)=(1-\cos t,\sin t)$，有模长
+\[
+|\br'(t)|=\sqrt{(1-\cos t)^2+\sin^2t}=2\sin\frac t2,\qquad t\in[0,2\pi].
+\]
+从而滚动一圈的长度为
+\[
+L=\int_0^{2\pi}|\br'(t)|\,dt=2\int_0^{2\pi}\sin\frac t2\,dt=8.
+\]
+\end{examans}
+\item
+\begin{examq}
+求圆滚线的 Frenet 标架和曲率。
+\end{examq}
+\begin{examans}
+单位切向量为
+\[
+\bt=\frac{\br'(t)}{|\br'(t)|}=\frac{1}{2\sin\frac t2}(1-\cos t,\sin t)=\left(\sin\frac t2,\cos\frac t2\right).
+\]
+单位法向量为
+\[
+\bn=\rot_{\frac\pi2}\bt=\left(-\cos\frac t2,\sin\frac t2\right).
+\]
+记 $s$ 为曲线的弧长参数，则 $\frac{ds}{dt}=|\br'(t)|$。曲率为
+\begin{align*}
+\kappa&=\langle\frac{d\bt}{ds},\bn\rangle=\langle\frac{d\bt}{dt}\frac{dt}{ds},\bn\rangle\\
+&=\frac{1}{|\br'(t)|}\langle\frac{d\bt}{dt},\bn\rangle\\
+&=\frac{1}{2\sin\frac t2}\langle(\frac12\cos\frac t2,-\frac12\sin\frac t2),(-\cos\frac t2,\sin\frac t2\rangle\\
+&=-\frac{1}{4\sin\frac t2}.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[15 分] 设曲面 $S$ 在 $p$ 点处的主曲率为 $\kappa_1,\kappa_2$，对应的主方向为 $e_1,e_2\in T_pS$。记 $v(\theta)=\rot_\theta e_1\in T_pS$ 为切平面上将 $e_1\in T_pS$ 逆时针旋转 $\theta\in(0,\pi)$ 角得到的单位切向量，$\kappa_n(\theta)=\kappa_n(v(\theta)$ 为沿着 $v(\theta)\in T_pS$ 方向的法曲率。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+证明：$\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta$；
+\end{examq}
+\begin{examans}
+$e_1,e_2$ 为主方向，因此满足
+\[
+\mathcal W(e_1)=\kappa_1e_1,\qquad\mathcal W(e_2)=\kappa_2e_2.
+\]
+设 $v(\theta)=e_1\cos\theta+e_2\sin\theta$。则法曲率为
+\begin{align*}
+\kappa_n(\theta)&=\langle\mathcal W(v(\theta)),v(\theta)\rangle\\
+&=\langle\mathcal W(e_1\cos\theta+e_2\sin\theta),\,e_1\cos\theta+e_2\sin\theta\rangle\\
+&=\langle\kappa_1e_1\cos\theta+\kappa_2e_2\sin\theta,\,e_1\cos\theta+e_2\sin\theta\rangle\\
+&=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta.
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+证明曲面在 $p$ 点处的平均曲率 $H$ 满足 $H=\dfrac1\pi\displaystyle\int_0^\pi\kappa_n(\theta)\,d\theta$。
+\end{examq}
+\begin{examans}
+直接计算
+\begin{align*}
+\int_0^\pi\kappa_n(\theta)\,d\theta&=\int_0^\pi\left(\kappa_1\cos^2\theta+\kappa_2\sin^2\theta\right)d\theta\\
+&=\int_0^\pi\left(\kappa_1\frac{1+\cos2\theta}{2}+\kappa_2\frac{1-\cos2\theta}{2}\right)d\theta\\
+&=\frac{\kappa_1+\kappa_2}{2}\pi+\frac{\kappa_1-\kappa_2}{2}\underbrace{\int_0^\pi\cos2\theta\,d\theta}_{=0}\\
+&=H\pi.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[25 分] 设 $\br:I\to\mathbb E^3$ 是正则曲线，以 $s$ 为弧长参数，其曲率 $\kappa(s)\ne0$，挠率 $\tau(s)\ne0$，$\forall s\in I$。如果存在另一条曲线 $\alpha:I\to\mathbb E^3$ 满足 $\forall s\in I$，$\alpha(s)$ 的主法线与 $\br(s)$ 的主法线重合，则称曲线 $\br$ 为 Bertrand 曲线。此时，$\alpha$ 称为 $\br$ 的 Bertrand mate，可表示为
+\[
+\alpha(s)=\br(s)+\rho(s)\bn(s),\qquad s\in I,
+\]
+其中 $\bn(s)$ 为曲线 $\br$ 的主法向量。若 $\br$ 为 Bertrand 曲线，证明：
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+$\rho(s)=\rho$ 是与 $s$ 无关的常数；
+\end{examq}
+\begin{examans}
+求导
+\[
+\alpha'(s)=\bt(s)+\rho'(s)\bn(s)+\rho(s)\left(-\kappa(s)\bt(s)+\tau(s)\bb(s)\right).
+\]
+由于 $\alpha(s)$ 的主法向 $\tilde\bn$ 平行于 $\br(s)$ 的主法向 $\bn(s)$，因此
+\[
+\rho'(s)=\langle\alpha'(s),\bn(s)\rangle=\langle\alpha'(s),\tilde\bn(s)\rangle=0.
+\]
+因此，$\rho(s)=\rho$ 与 $s$ 无关。
+\end{examans}
+\item
+\begin{examq}
+$\alpha$ 的单位切向量 $\tilde\bt$ 与 $\br$ 的单位切向量 $\bt$ 和副法向量 $\bb$ 满足 $\langle\tilde\bt,\bt\rangle=$ 常数，$\langle\tilde\bt,\bb\rangle=$ 常数；
+\end{examq}
+\begin{examans}
+设 $\tilde s$ 为 $\alpha$ 的弧长参数，则 $\frac{d\tilde s}{ds}=|\alpha'(s)|$。
+\begin{align*}
+\frac{d}{ds}\langle\tilde\bt,\bt\rangle&=\langle\frac{d}{ds}\tilde\bt,\bt\rangle+\langle\tilde\bt,\frac{d}{ds}\bt\rangle\\
+&=\langle\frac{d}{d\tilde s}\tilde\bt\frac{d\tilde s}{ds},\bt\rangle+\langle\tilde\bt,\frac{d}{ds}\bt\rangle\\
+&=|\alpha'(s)|\langle\tilde\kappa\tilde\bn,\bt\rangle+\langle\tilde\bt,\kappa\bn\rangle=0,
+\end{align*}
+其中 $\tilde\kappa$ 为曲线 $\alpha$ 的曲率，最后一个等式是因为 $\tilde\bn(s)=\bn(s)$。因此，$\langle\tilde\bt,\bt\rangle$ 是与 $s$ 无关的常数。由于 $\langle\tilde\bt,\bn\rangle=0$，进而有 $\langle\tilde\bt,\bb\rangle=$ 常数。
+\end{examans}
+\item
+\begin{examq}
+存在常数 $C$ 使得 $1-\rho\kappa(s)=C\rho\tau(s)$，$\forall s\in I$。
+\end{examq}
+\begin{examans}
+由 (b) 和
+\[
+\tilde\bt=\frac{\alpha'(s)}{|\alpha'(s)|}=\frac{(1-\rho\kappa(s))\bt(s)+\rho\tau(s)\bb(s)}{|\alpha'(s)|},
+\]
+可得
+\[
+\frac{1-\rho\kappa(s)}{\rho\tau(s)}=\text{常数}.
+\]
+\end{examans}
+\item
+\begin{examq}
+若 $\br$ 有至少两条不同的 Bertrand mate，则 $\br$ 为圆柱螺线。
+\end{examq}
+\begin{examans}
+若 $\br$ 有两条不同的 Bertrand 偶 $\alpha(s),\beta(s)$，则存在常数 $\rho_\alpha\ne\rho_\beta$ 以及 $C_\alpha\ne C_\beta$ 使得
+\[
+1-\rho_\alpha\kappa(s)=C_\alpha\rho_\alpha\tau(s),\qquad1-\rho_\beta\kappa(s)=C_\beta\rho_\beta\tau(s).
+\]
+对 $s$ 求导后消去 $\rho_\alpha,\rho_\beta$ 后得
+\[
+-\kappa'(s)=C_\alpha\tau'(s),\qquad-\kappa'(s)=C_\beta\tau'(s).
+\]
+因此 $\kappa'(s)=\tau'(s)\equiv0$，曲线为圆柱螺线。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[20 分] 设曲面 $S$ 有等温参数表示 $\br(u,v)$，即第一基本形式满足 $E=G$，$F=0$。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+证明：$\br_{uu}+\br_{vv}=2EH\bn$，其中 $\bn$ 为曲面的单位法向量。
+\end{examq}
+\begin{examans}
+由 $E=G$，$F=0$，
+\[
+II\cdot I^{-1}=\begin{pmatrix}L&M\\M&N\end{pmatrix}\begin{pmatrix}E&0\\0&E\end{pmatrix}^{-1}=\frac1E\begin{pmatrix}L&M\\M&N\end{pmatrix}
+\]
+平均曲率 $H=\frac12tr(II\cdot I^{-1})=\dfrac{L+N}{2E}$。由此得
+\begin{equation}
+\langle\br_{uu}+\br_{vv},\bn\rangle=2EH.
+\end{equation}
+对 $E=G$，$F=0$ 求偏导，
+\begin{align*}
+E_u=G_u&\Rightarrow2\langle\br_{uu},\br_u\rangle=2\langle\br_{vu},\br_v\rangle\\
+F_v=0&\Rightarrow\langle\br_{uv},\br_v\rangle+\langle\br_u,\br_{vv}\rangle=0.
+\end{align*}
+结合两式得 $\langle\br_{uu}+\br_{vv},\br_u\rangle=0$。类似可得 $\langle\br_{uu}+\br_{vv},\br_v\rangle=0$。因此，$\br_{uu}+\br_{vv}\parallel\bn$。从而由 (1)，
+\begin{equation}
+\br_{uu}+\br_{vv}=2EH\bn.
+\end{equation}
+\end{examans}
+\item
+\begin{examq}
+证明悬链面 $\br(u,v)=(a\cosh v\cos u,\,a\cosh v\sin u,\,av)$，$u\in(0,2\pi)$，$v\in\R$ 和正螺面 $\tilde\br(u,v)=(-a\sinh v\sin u,\,a\sinh v\cos u,\,-au)$，$u,v\in\R$ 均为极小曲面。
+\end{examq}
+\begin{examans}
+计算
+\begin{align*}
+\br_u&=(-a\cosh v\sin u,\,a\cosh v\cos u,\,0)\\
+\br_v&=(a\sinh v\cos u,\,a\sinh v\sin u,\,a)\\
+\tilde\br_u&=(-a\sinh v\cos u,\,-a\sinh v\sin u,\,-a)\\
+\tilde\br_v&=(-a\cosh v\sin u,\,a\cosh v\cos u,\,0).
+\end{align*}
+悬链面和正螺面的第一基本形式满足
+\begin{gather*}
+E=a^2\cosh^2v,\quad F=0,\quad G=a^2\sinh^2v+a^2=E.\\
+\tilde E=a^2\sinh^2v+a^2,\quad\tilde F=0,\quad\tilde G=a^2\cosh^2v=\tilde E.
+\end{gather*}
+因此均为等温参数表示。可验证 $\br_{uu}+\br_{vv}=0$ 和 $\tilde\br_{uu}+\tilde\br_{vv}=0$，从而均为极小曲面。
+\end{examans}
+\item
+\begin{examq}
+证明 $\br_u=\tilde\br_v$，$\br_v=-\tilde\br_u$。即悬链面和正螺面为共轭极小曲面。
+\end{examq}
+\begin{examans}
+由 (b) 可得 $\br_u=\tilde\br_v$，$\br_v=-\tilde\br_u$。
+\end{examans}
+\item
+\begin{examq}
+对任意 $t\in\R$，证明 $\br^t=(\cos t)\br+(\sin t)\tilde\br$ 为极小曲面，其第一基本形式与 $t$ 无关。
+\end{examq}
+\begin{examans}
+由
+\[
+\br^t_{uu}+\br^t_{vv}=\cos t\left(\br_{uu}+\br_{vv}\right)+\sin t\left(\tilde\br_{uu}+\tilde\br_{vv}\right)=0,
+\]
+知 $\br^t$ 为极小曲面。其第一基本形式系数为
+\begin{align*}
+E^t=\langle\br^t_u,\br^t_u\rangle&=\langle\cos t\,\br_u+\sin t\,\tilde\br_u,\cos t\,\br_u+\sin t\,\tilde\br_u\rangle\\
+&=\cos^2t\langle\br_u,\br_u\rangle+\sin^2t\langle\tilde\br_u,\tilde\br_u\rangle+2\cos t\sin t\langle\br_u,\tilde\br_u\rangle\\
+&=\cos^2t\langle\br_u,\br_u\rangle+\sin^2t\langle-\br_v,-\br_v\rangle+2\cos t\sin t\langle\br_u,-\br_v\rangle\\
+&=\cos^2t\,E+\sin^2t\,G-2\cos t\sin t\,F\\
+&=\left(\cos^2t+\sin^2t\right)E=E.
+\end{align*}
+类似计算得 $G^t=G=E$，$F^t=0$。因此 $\br^t$ 的第一基本形式与 $t$ 无关。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+[25 分] 设 $xz$ 平面上一条正则曲线 $C:(f(u),g(u))$ 以 $u$ 为弧长参数，$f>0$，将 $C$ 绕 $z$ 轴旋转一圈生成旋转曲面 $S$，其参数表示为 $\br(u,v)=(f(u)\cos v,\,f(u)\sin v,\,g(u))$。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+证明曲面 $S$ 的主曲率为 $\kappa_1=f'(u)g''(u)-f''(u)g'(u)$，$\kappa_2=\dfrac{g'(u)}{f(u)}$；
+\end{examq}
+\begin{examans}
+对 $\br$ 求偏导
+\begin{align*}
+\br_u&=\left(f'\cos v,\,f'\sin v,\,g'\right)\\
+\br_v&=(-f\sin v,\,f\cos v,\,0)\\
+\br_{uu}&=\left(f''\cos v,\,f''\sin v,\,g''\right)\\
+\br_{uv}&=\left(-f'\sin v,\,f'\cos v,\,0\right)\\
+\br_{vv}&=(-f\cos v,\,-f\sin v,\,0).
+\end{align*}
+单位法向量为
+\[
+\bn=\frac{\br_u\wedge\br_v}{|\br_u\wedge\br_v|}=\frac{(-g'\cos v,-g'\sin v,f')}{\sqrt{(f')^2+(g')^2}}=\left(-g'\cos v,-g'\sin v,f'\right),
+\]
+这里用到了 $(f')^2+(g')^2=1$，这是因为 $u$ 为曲线 $C$ 的弧长参数。由此可计算第一、第二基本形式的系数矩阵为
+\[
+I=\begin{pmatrix}1&0\\0&f^2\end{pmatrix},\qquad II=\begin{pmatrix}f'g''-f''g'&0\\0&fg'\end{pmatrix}.
+\]
+Weingarten 变换的矩阵为
+\[
+\mathcal W=II\cdot I^{-1}=\begin{pmatrix}f'g''-f''g'&0\\0&\frac{g'}{f}\end{pmatrix}.
+\]
+主曲率为 Weingarten 变换的特征值，
+\[
+\kappa_1=f'g''-f''g',\qquad\kappa_2=\frac{g'}{f}.
+\]
+\end{examans}
+\item
+\begin{examq}
+证明若 $g'(u)\ne0$，$\kappa_1$ 可简化为 $\kappa_1=-\dfrac{f''(u)}{g'(u)}$；
+\end{examq}
+\begin{examans}
+若 $g'(u)\ne0$，对 $\kappa_1$ 可进一步化简：对 $(f')^2+(g')^2=1$ 求导得 $f'f''+g'g''=0$，从而
+\[
+\kappa_1=f'g''-f''g'=-f'\frac{f'f''}{g'}-f''g'=-\frac{f''}{g'}\left((f')^2+(g')^2\right)=-\frac{f''}{g'}.
+\]
+\end{examans}
+\item
+\begin{examq}
+证明若 $S$ 为旋转极小曲面，则 $S$ 为平面或悬链面（即 $C$ 为悬链线 $x=a\cosh\dfrac za$，$a>0$）。
+\end{examq}
+\begin{examans}
+若 $g'(u)\equiv0$，则 $g(u)\equiv z_0$ 为常数。从而旋转曲面为平面。因此，不妨设 $g'(u)\ne0$，由连续性，这在一个开区间内成立。由 (a) 可得平均曲率
+\[
+H=\frac{\kappa_1+\kappa_2}{2}=\frac12\left(-\frac{f''}{g'}+\frac{g'}{f}\right).
+\]
+$H\equiv0$ 等价于 $ff''=(g')^2=1-(f')^2$。进而有 $(f^2)''=(2ff')'=2(ff''+(f')^2)=2$。积分得
+\[
+f^2(u)=u^2+Au+B=\left(u+\frac A2\right)^2+B-\frac{A^2}{4},\qquad A,B\text{ 为常数}.
+\]
+由 $|f'(u)|^2=1-|g'(u)|^2<1$ 知 $B-\frac{A^2}{4}>0$。对 $u$ 做变换后，可设 $f^2(u)=u^2+a^2$，其中 $a>0$。则
+\[
+g'(u)=\pm\sqrt{1-(f')^2}=\pm\frac{a}{\sqrt{u^2+a^2}}.
+\]
+积分得
+\[
+g(u)=\int\pm\frac{a}{\sqrt{u^2+a^2}}=\pm a\cdot\arcsinh\frac ua+b.
+\]
+其中 $b$ 为常数，通过沿 $z$ 轴平移曲线可设 $b=0$。即曲线 $C$ 满足
+\[
+x=\sqrt{u^2+a^2},\qquad z=\pm a\cdot\arcsinh\frac ua
+\]
+消去 $u$ 后 $x=a\cdot\cosh\frac za$。即曲线 $C$ 为悬链线。
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

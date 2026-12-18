@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2024 年春季学期数值分析期末试卷}
+
+\begin{enumerate}[label=\textbf{题目 \arabic*.}]
+\item
+\begin{examq}
+（10 分）设 $f(x) = \left|x^2 - 2\right|$，$x \in [-1, 1]$，构造 $2$ 次多项式 $p(x)$，使得
+\[
+\max_{x \in [-1, 1]} |f(x) - p(x)|
+\]
+最小。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $f \in C^{n+1}[a, b]$，多项式 $p$ 是 $f$ 在不同结点 $x_0, x_1, \dots, x_n$ 上的 Lagrange 插值多项式，$\deg p \leqslant n$。
+
+证明：对 $[a, b]$ 中每个 $x$，都存在互不相同的 $\eta_i$；$i = 1, 2, \cdots, n$ 和 $\xi_x \in (a, b)$ 使得
+\[
+f'(x) - p'(x) = \frac{1}{n!} f^{(n+1)}(\xi_x) \prod_{i=1}^{n} (x - \eta_i).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $f \in C^4[-1, 1]$，
+\begin{itemize}
+\item 构造 Hermite 插值多项式 $p_3(x)$，满足
+\[
+p_3(-1) = f(-1),\quad p_3(1) = f(1),\quad p_3'(-1) = f'(-1),\quad p_3'(1) = f'(1).
+\]
+\item 利用插值多项式 $p_3(x)$ 推导出数值积分公式 $I(f)$ 逼近 $\int_{-1}^{1} f(x)\dd x$。
+\item 证明数值积分公式满足如下误差表达式
+\[
+\left|\int_{-1}^{1} f(x)\dd x - I(F)\right| \leqslant \frac{2}{45} \max_{x \in [-1, 1]} \left|f^{(4)}(x)\right|.
+\]
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+（16 分）区间 $[a, b]$ 上的边值问题
+\[
+\begin{cases}
+-y'' + y = g(x), \\
+y(a) = \alpha,\quad y(b) = \beta
+\end{cases}
+\]
+的解 $y(x)$ 是充分光滑的函数。考虑该方程的如下数值格式
+\[
+-\frac{1}{h^2}\left(y_{j-1} - 2y_j + y_{j+1}\right) + \beta_{-1} y_{j-1} + \beta_0 y_j + \beta_1 y_{j+1}
+= \beta_{-1} g_{j-1} + \beta_0 g_j + \beta_1 g_{j+1},
+\]
+其中 $\beta_{-1}, \beta_0, \beta_1$ 是常数，$T_j$ 是格式的局部截断误差。
+\begin{itemize}
+\item 若 $\beta_{-1} = \beta_1 = \dfrac{1}{12}$，$\beta_0 = \dfrac{5}{6}$。证明
+\[
+T_j = \frac{1}{240} h^4 y^{(6)}(x_j) + Z_j^{(4)} h^6,
+\]
+其中 $\left|Z_j^{(4)}\right| \leqslant \frac{1}{60480} M$，$M > 0$ 为有界量。
+\item 给出该格式的整体误差收敛阶的证明。
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+（24 分）考虑无穷积分 $\int_0^{+\infty} f(x)\dd x$，函数 $f$ 充分光滑，$f'(0) \neq 0$，且 $x \to +\infty$ 时 $f(x)$ 衰减速度同 $x^{-1-\alpha}$，其中 $\alpha > 0$。
+\begin{itemize}
+\item 给出利用 $n$ 个均匀单元的复化梯形公式计算 $\int_0^{L} f(x)\dd x$ 的公式，当 $n \to +\infty$ 且 $L$ 固定时分析其误差。
+\item 当利用以上方法近似无穷积分时，如何选择 $L$ 使其随 $n$ 变化时误差下降速度最快？并给出此时误差下降的速度。
+\item 利用变量代换 $x = L(1 + y)/(1 - y)$，$y = (x - L)/(x + L)$ 代入无穷积分得到 $\int_{-1}^{1} F_L(y)\dd y$，利用 $n$ 个均匀单元上的复化梯形公式计算时，对于固定的 $L$ 给出其误差公式。
+\item 比较上述两种近似无穷积分的方法，那种更优？
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）考虑多步方法
+\[
+y_{n+1} = \alpha y_n + \frac{h}{2}\Bigl(2(1 - \alpha) f(x_{n+1}, y_{n+1}) + 3\alpha f(x_n, y_n) - \alpha f(x_{n-1}, y_{n-1})\Bigr),
+\]
+其中 $\alpha$ 是实数，$h > 0$。
+\begin{itemize}
+\item 分析方法的相容性和收敛阶与 $\alpha$ 之间的关系，确定使得该多步法精度最高的 $\alpha^*$。
+\item 考虑如下常微分方程组
+\[
+y'(x) = \begin{pmatrix} 0 & 500 \\ -10 & -1005 \end{pmatrix} y(x),\qquad
+y(x) = \begin{pmatrix} y_1(x) \\ y_2(x) \end{pmatrix},
+\]
+采用 $\alpha^*$ 对应的多步方法求解以上常微分方程组，$h = 0.01$ 是否为合适的步长？如果不是，给出你对步长 $h$ 的选择，并给出合理的理由。
+\end{itemize}
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,200 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2em,itemsep=10pt}
+\setlist[enumerate,2]{label=(\arabic*),leftmargin=2em,itemsep=5pt}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2012 年春季学期数学分析 B2 第二次测试试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（15 分）计算二重积分
+\[
+\int_1^2\dd x\int_{\sqrt{x}}^x\sin\left(\frac{\pi x}{2y}\right)\dd y
++\int_2^4\dd x\int_{\sqrt{x}}^2\sin\left(\frac{\pi x}{2y}\right)\dd y.
+\]
+\end{examq}
+\begin{examans}
+两区域之并改写为 $1\le y\le2,\ y\le x\le y^2$。因此
+\[
+\begin{aligned}
+I&=\int_1^2\int_y^{y^2}\sin\frac{\pi x}{2y}\dd x\dd y
+=-\frac2\pi\int_1^2y\cos\frac{\pi y}{2}\dd y\\
+&=-\frac2\pi\left[
+\frac{2y}{\pi}\sin\frac{\pi y}{2}
++\frac4{\pi^2}\cos\frac{\pi y}{2}\right]_1^2
+=\boxed{\frac4{\pi^2}+\frac8{\pi^3}}.
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）计算二重积分 $\displaystyle\iint_D(x+y)\dd x\dd y$，其中 $D$ 是由曲线 $x^2-2xy+y^2+x+y=0$ 和曲线 $x+y+4=0$ 围成的有界区域。
+\end{examq}
+\begin{examans}
+令 $u=x-y,\ v=x+y$，则 $x=(u+v)/2,\ y=(v-u)/2$，
+$|\partial(x,y)/\partial(u,v)|=1/2$。区域变为
+$-2\le u\le2,\ -4\le v\le-u^2$，故
+\[
+\iint_D(x+y)\dd x\dd y
+=\frac12\int_{-2}^2\int_{-4}^{-u^2}v\dd v\dd u
+=\frac14\int_{-2}^2(u^4-16)\dd u
+=\boxed{-\frac{64}{5}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）计算三重积分 $\displaystyle\iiint_V xyz\dd x\dd y\dd z$，其中 $V$ 是由 $z=xy$，$z=0$，$x=-1$，$x=1$，$y=2$，$y=3$ 围成的区域。
+\end{examq}
+\begin{examans}
+对固定的 $x,y$，先沿 $z$ 积分。若 $x\ge0$，上下限为 $0,xy$，所得 $x^3y^3/2$；若 $x<0$，上下限为 $xy,0$，所得 $-x^3y^3/2$。故原积分为
+\[\frac12\int_{-1}^1|x|^3\dd x\int_2^3y^3\dd y=\frac{65}{16}.\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设曲线 $L$ 为圆周 $x^2+y^2=2x$，计算曲线积分 $\displaystyle\int_L\sqrt{x^2+y^2}\dd l$。
+\end{examq}
+\begin{examans}
+取 $x=1+\cos t,\ y=\sin t$，$0\le t\le2\pi$，则 $\dd l=\dd t$ 且 $\sqrt{x^2+y^2}=2|\cos(t/2)|$。因此积分等于 $\displaystyle4\int_0^\pi|\cos u|\dd u=8$。
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）计算曲面积分 $\displaystyle\iint_S z\dd S$，其中 $S$ 是由 $\displaystyle z=\sqrt{\frac{x^2+y^2}{3}}$ 和 $z=\sqrt{4-x^2-y^2}$ 所围成的立体表面。
+\end{examq}
+\begin{examans}
+令 $r=\sqrt{x^2+y^2}$，交圈为 $r=\sqrt3,\ z=1$。锥片投影为 $r\le\sqrt3$，除顶点外 $\dd S=(2/\sqrt3)r\dd r\dd\theta$，故贡献 $\displaystyle2\pi\cdot\frac23\int_0^{\sqrt3}r^2\dd r=\frac{4\pi}{\sqrt3}$。顶点的零面积不影响积分。球冠投影为同一圆盘，图形面积因子是 $2/z$，故贡献为圆盘面积 $3\pi$ 的两倍。交圈为零面积，合计
+\[
+6\pi+\frac{4\pi}{\sqrt3}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）证明：
+\[
+\int_0^1\dd x_1\int_{x_1}^1\dd x_2\cdots\int_{x_{n-1}}^1 x_1x_2\cdots x_n\dd x_n=\frac{1}{2^n n!}.
+\]
+\end{examq}
+\begin{examans}
+题中区域为 $T=\{0\le x_1\le\cdots\le x_n\le1\}$。按坐标的全部排列，$[0,1]^n$ 分成 $n!$ 个同类区域；重叠边界包含于有限个超平面 $x_i=x_j$，不影响积分。被积函数 $\prod x_i$ 对坐标置换不变，故各区域积分相等。因此
+\[
+\int_Tx_1\cdots x_n\dd x_1\cdots\dd x_n
+=\frac1{n!}\prod_{j=1}^n\int_0^1x_j\dd x_j
+=\boxed{\frac1{2^nn!}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）设一球面的方程为 $x^2+y^2+(z+1)^2=1$，从原点向球面上任一点 $Q$ 处的切平面作垂线，垂足为点 $P$，当点 $Q$ 在球面上变动时，点 $P$ 的轨迹形成一封闭曲面 $S$，求此封闭曲面 $S$ 所围成的立体的体积。
+\end{examq}
+\begin{examans}
+球心 $C=(0,0,-1)$，写 $Q=C+q$，$|q|=1$。切平面为
+$q\cdot X=q\cdot Q=1-q_z$。因 $q$ 是单位法向，从原点的垂足为
+$P=(1-q_z)q$。取球坐标极角 $\theta$，$q_z=\cos\theta$，故轨迹为
+$\rho=1-\cos\theta\ge0$；所围区域沿每条射线为 $0\le\rho\le1-\cos\theta$。于是
+\[
+V=\int_0^{2\pi}\int_0^\pi\int_0^{1-\cos\theta}\rho^2\sin\theta\dd\rho\dd\theta\dd\varphi
+=\frac{2\pi}{3}\int_0^2u^3\dd u
+=\boxed{\frac{8\pi}{3}}.
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

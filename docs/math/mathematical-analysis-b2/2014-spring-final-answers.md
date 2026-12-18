@@ -1,0 +1,133 @@
+---
+title: "2014 年春季学期数学分析 B2 期末试卷参考解答"
+---
+
+# 2014 年春季学期数学分析 B2 期末试卷参考解答
+
+<div class="exam-links">
+
+阅读：[试题](/math/mathematical-analysis-b2/2014-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2014-spring-final-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/pdf/2014-spring-final-answers.pdf) · [⬇️ 下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2014-spring-final-answers.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2014-spring-final/2014-spring-final.tex)
+
+</div>
+
+1.
+
+   - (1) **旋度.**
+     记 $\nabla\times\boldsymbol V=(C_1,C_2,C_3)$。逐分量有
+
+     $$
+     \begin{aligned}
+     C_1&=\partial_y(y^2+z)-\partial_z(z^3-2x)=2y-3z^2,\\
+     C_2&=\partial_z(x^2+2y)-\partial_x(y^2+z)=0,\\
+     C_3&=\partial_x(z^3-2x)-\partial_y(x^2+2y)=-4.
+     \end{aligned}
+     $$
+
+     故 $\nabla\times\boldsymbol V=(2y-3z^2,0,-4)$。
+
+     **散度.**
+     按题面所列三个分量依次求偏导，
+
+     $$
+     \operatorname{div}\boldsymbol V=
+     \frac{\partial(x^2+2y)}{\partial x}+
+     \frac{\partial(z^3-2x)}{\partial y}+
+     \frac{\partial(y^2+z)}{\partial z}=2x+1 .
+     $$
+
+   - (2) 第一象限内被积函数为极角 $\theta$，两条射线给出 $\pi/4\le\theta\le\pi/2$，两圆给出 $1\le r\le2$。在 $x=0$ 上可按内部极限赋值 $\pi/2$；这条线段不影响二重积分。因此
+
+     $$
+     \int_{\pi/4}^{\pi/2}\int_1^2\theta r\,\mathrm dr\,\mathrm d\theta
+     =\frac32\cdot\frac{(\pi/2)^2-(\pi/4)^2}{2}=\frac{9\pi^2}{64}.
+     $$
+
+2.
+
+   - (1) $M$ 对应 $(u,v)=(1,\pi/3)$。两个切向量为
+
+     $$
+     \boldsymbol r_u=(\cos v,\sin v,0),\qquad
+     \boldsymbol r_v=(-u\sin v,u\cos v,1),
+     $$
+
+     故 $\boldsymbol r_u\times\boldsymbol r_v=(\sin v,-\cos v,u)$，在 $M$ 处为 $(\sqrt3/2,-1/2,1)\ne0$。切平面为
+
+     $$
+     \frac{\sqrt3}{2}(x-\tfrac12)-\frac12(y-\tfrac{\sqrt3}{2})+(z-\tfrac\pi3)=0,
+     $$
+
+     即 $\boxed{\sqrt3x-y+2z=2\pi/3}$。
+
+   - (2) 曲线参数为 $(5\cos v,5\sin v,v)$，$0\le v\le2\pi$。
+     有 $\,\mathrm{d} l=\sqrt{26}\,\mathrm{d} v$，且 $x^2+y^2=25$。故
+
+     $$
+     \int_L\frac{z^2}{x^2+y^2}\,\mathrm{d} l
+     =\frac{\sqrt{26} }{25}\int_0^{2\pi}v^2\,\mathrm{d} v
+     =\boxed{\frac{8\sqrt{26}\pi^3}{75} }.
+     $$
+
+3. **Fourier 级数.**
+   由偶性 $b_n=0$，且
+
+   $$
+   a_0=\frac1\pi\int_{-\pi/2}^{\pi/2}1\,\mathrm{d} x=1,\qquad
+   a_n=\frac2\pi\int_0^{\pi/2}\cos(nx)\,\mathrm{d} x
+   =\frac{2\sin(n\pi/2)}{\pi n}.
+   $$
+
+   故Fourier级数为
+
+   $$
+   \boxed{\frac12+\frac2\pi\sum_{k=1}^\infty
+   \frac{(-1)^{k-1}\cos((2k-1)x)}{2k-1} }.
+   $$
+
+   由Dirichlet定理，连续点处和为 $f(x)$，跳点 $\pm\pi/2$ 处和为 $1/2$；周期端点 $\pm\pi$ 处和为 $0$。
+
+   **求和.**
+   在连续点 $x=0$ 代入Fourier展开：
+
+   $$
+   1=\frac12+\frac2\pi\sum_{k=1}^\infty\frac{(-1)^{k-1} }{2k-1}.
+   $$
+
+   故 $\boxed{\sum_{k=1}^\infty(-1)^{k-1}/(2k-1)=\pi/4}$。
+
+4.
+
+   - (1) 对 $x>0$，
+
+     $$
+     \frac{e^{-ax^2}-e^{-bx^2} }{x^2}=\int_a^be^{-tx^2}\,\mathrm{d} t.
+     $$
+
+     由非负性，Tonelli定理允许换序：
+
+     $$
+     I=\int_a^b\int_0^\infty e^{-tx^2}\,\mathrm{d} x\,\mathrm{d} t
+     =\frac{\sqrt\pi}{2}\int_a^bt^{-1/2}\,\mathrm{d} t
+     =\boxed{\sqrt\pi(\sqrt b-\sqrt a)}.
+     $$
+
+     由于 $b>a>0$，结果有限，原积分收敛。
+
+   - (2) 令 $x=2\sqrt t$，则所求为 $8\int_0^1 t^{1/2}(1-t)^{1/2}\,\mathrm{d} t=8B(3/2,3/2)$。因 $\Gamma(3/2)=\sqrt\pi/2$ 且 $\Gamma(3)=2$，结果是 $\pi$。
+
+5. 按外法向计算。记 $\boldsymbol r_i=M-M_i$，则
+
+   $$
+   \boldsymbol F_i=\nabla\left(-\frac{\gamma_i}{4\pi r_i}\right)
+   =\frac{\gamma_i}{4\pi}\frac{\boldsymbol r_i}{r_i^3},
+   \qquad \nabla\cdot\boldsymbol F_i=0\quad(r_i>0).
+   $$
+
+   对每个 $i$，取以 $M_i$ 为中心、完全含于 $\Omega$ 的小球 $B_\varepsilon(M_i)$。对 $\boldsymbol F_i$ 在挖去此球的区域用散度定理，得 $S$ 上外向通量等于小球向外通量。球面上
+   $\boldsymbol F_i\cdot\boldsymbol n=\gamma_i/(4\pi\varepsilon^2)$，故通量为 $\gamma_i$。按线性性相加，
+
+   $$
+   \boxed{\iint_S\boldsymbol F\cdot\boldsymbol n\,\mathrm{d} S=\sum_{i=1}^n\gamma_i}.
+   $$
+
+   各项分别挖孔的证明也适用于固定点重合的情形；等价地可先把重合点的系数相加。

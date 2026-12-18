@@ -1,0 +1,547 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加宏定义 ===
+\newcommand{\fillblank}[1][3cm]{\underline{\hspace{#1}}}
+\newcommand{\ChipA}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0) rectangle (3.2,2.6);
+    \node at (1.6,1.3) {74160};
+    \foreach \i/\x in {0/0.6,1/1.2,2/1.8,3/2.4}{%
+      \node[below] at (\x,2.6) {$D_{\i}$};
+      \node[above] at (\x,0) {$Q_{\i}$};
+    }
+    \node[right] at (0,1.75) {$EP$};
+    \node[right] at (0,1.3) {$ET$};
+    \node[right] at (0.15,0.85) {$CLK$};
+    \draw (0,0.7) -- (0.15,0.85) -- (0,1.0);
+    \node[left] at (3.2,1.75) {$C$};
+    \node[left] at (3.2,1.3) {$LD'$};
+    \node[left] at (3.2,0.85) {$R_D'$};
+    \draw (3.28,1.3) circle (0.08) (3.28,0.85) circle (0.08);
+  \end{scope}}
+\newcommand{\JKwave}{%
+  \begin{scope}[yshift=2.6cm]
+    \draw[->] (0,0) -- (8.2,0) node[right]{$t$};
+    \draw[->] (0,0) -- (0,0.95);
+    \node[left] at (0,0.75) {$CLK$};
+    \node[left] at (0,0) {$0$};
+    \draw[thick] (0,0.6) -- (1.8,0.6) -- (1.8,0) -- (2.3,0) -- (2.3,0.6) -- (4.1,0.6) -- (4.1,0) -- (4.64,0) -- (4.64,0.6) -- (6.46,0.6) -- (6.46,0) -- (7.0,0) -- (7.0,0.6) -- (7.7,0.6);
+  \end{scope}
+  \begin{scope}[yshift=1.3cm]
+    \draw[->] (0,0) -- (8.2,0) node[right]{$t$};
+    \draw[->] (0,0) -- (0,0.95);
+    \node[left] at (0,0.75) {$A$};
+    \node[left] at (0,0) {$0$};
+    \draw[thick] (0,0) -- (0.56,0) -- (0.56,0.6) -- (0.96,0.6) -- (0.96,0) -- (4.96,0) -- (4.96,0.6) -- (5.36,0.6) -- (5.36,0) -- (5.7,0) -- (5.7,0.6) -- (6.06,0.6) -- (6.06,0) -- (7.7,0);
+  \end{scope}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2015 年秋季学期数字逻辑电路期末试卷（A 卷）}
+
+\section*{一、填空题（每空 1 分，共 18 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+十进制数 95.73 对应的 8421BCD 码为\fillblank[4cm]。
+\end{examq}
+\begin{examans}
+1001\,0101.0111\,0011
+\end{examans}
+\item
+\begin{examq}
+逻辑函数式中的无关项是\fillblank 项和\fillblank 项的统称。
+\end{examq}
+\begin{examans}
+约束；任意。
+\end{examans}
+\item
+\begin{examq}
+触发器按触发方式可分为\fillblank 触发器、\fillblank 触发器和\fillblank 触发器；其中\fillblank 触发器抗干扰能力最强。
+\end{examq}
+\begin{examans}
+电平；边沿；脉冲；边沿。
+\end{examans}
+\item
+\begin{examq}
+函数 $F=AB+BC+AC$ 和 $G=\overline{A}\,\overline{B}+\overline{B}\,\overline{C}+\overline{A}\,\overline{C}$ 之间的逻辑关系是\fillblank[4cm]。
+\end{examq}
+\begin{examans}
+$F+G=1$。
+\end{examans}
+\item
+\begin{examq}
+单稳态触发器的主要用途是\fillblank、\fillblank、\fillblank。
+\end{examq}
+\begin{examans}
+脉冲整形；延时；定时。
+\end{examans}
+\item
+\begin{examq}
+若 $A$ 是逻辑变量，则 $A\oplus 1=$\fillblank。
+\end{examq}
+\begin{examans}
+$A'$
+\end{examans}
+\item
+\begin{examq}
+256K$\times$16 位的 RAM 芯片，其地址线是\fillblank[2cm]条，数据线是\fillblank[2cm]条。
+\end{examq}
+\begin{examans}
+18；16。
+\end{examans}
+\item
+\begin{examq}
+石英晶体多谐振荡器的输出脉冲频率取决于\fillblank[5cm]。
+\end{examq}
+\begin{examans}
+石英晶体的固有谐振频率。
+\end{examans}
+\item
+\begin{examq}
+三态门能够输出的三种状态是\fillblank、\fillblank 和\fillblank。
+\end{examq}
+\begin{examans}
+高电平；低电平；高阻态。
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（共 50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（6 分）将十进制数 465.375 转换为二进制数和十六进制数。
+\end{examq}
+\item
+\begin{examq}
+（6 分）用公式化简法将函数 $F=((XY)'((X\oplus Y)Z)')'$ 化简为最简与或式。
+\end{examq}
+\begin{examans}
+\begin{align*}
+F&=((XY)'((X\oplus Y)Z)')'\\
+ &=XY+(X\oplus Y)Z\\
+ &=XY+XY'Z+X'YZ\\
+ &=XYZ+XYZ'+XY'Z+X'YZ\\
+ &=XZ+YZ+XYZ'\\
+ &=X(Z+Y)+Y(X+Z)=XY+XZ+YZ
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+（6 分）试用卡诺图法将下列函数化简为最简与或式：
+\[F=A'D'+AB'C'+B'C'D+A'B'D,\qquad \text{约束条件：}AB+AC=0\]
+\end{examq}
+\begin{examans}
+卡诺图如下（$\times$ 为约束项）：
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\diagbox{$AB$}{$CD$} & 00 & 01 & 11 & 10\\ \hline
+00 & 1 & 1 & 1 & 1\\ \hline
+01 & 1 & 0 & 0 & 1\\ \hline
+11 & $\times$ & $\times$ & $\times$ & $\times$\\ \hline
+10 & 1 & 1 & $\times$ & $\times$\\ \hline
+\end{tabular}
+\end{center}
+化简得 $F=B'+D'$。
+\end{examans}
+\item
+\begin{examq}
+（6 分）什么是组合逻辑电路中的竞争—冒险现象？有哪些方法可以消除竞争—冒险现象？
+\end{examq}
+\begin{examans}
+竞争：门电路两个输入端同时向相反的电平跳变。
+
+竞争—冒险：由于竞争的发生，输出端可能产生尖峰脉冲的现象。
+
+消除方法：\textcircled{\small 1} 接入滤波电容；\textcircled{\small 2} 引入选通脉冲；\textcircled{\small 3} 修改逻辑设计。
+\end{examans}
+\item
+\begin{examq}
+（6 分）CMOS 电路如下图所示，试分析其功能。
+\begin{center}
+\begin{tikzpicture}[line width=0.6pt, font=\small]
+  \draw (3.2,2.1) rectangle (4.2,2.9); \node at (3.7,2.5) {TG$_1$};
+  \draw (3.2,0.4) rectangle (4.2,1.2); \node at (3.7,0.8) {TG$_2$};
+  \draw (1.2,3.6) -- (1.2,3.0) -- (1.75,3.3) -- cycle; \draw (1.83,3.3) circle (0.08);
+  \draw (1.2,1.1) -- (1.2,0.5) -- (1.75,0.8) -- cycle; \draw (1.83,0.8) circle (0.08);
+  \draw (0,4) node[left]{$A$} -- (4.45,4) -- (4.45,-0.2) -- (3.7,-0.2) -- (3.7,0.4);
+  \draw (0.8,4) -- (0.8,3.3) -- (1.2,3.3);
+  \draw (3.7,4) -- (3.7,3.06); \draw (3.7,2.98) circle (0.08);
+  \draw (1.91,3.3) -- (2.6,3.3) -- (2.6,1.65) -- (3.7,1.65);
+  \draw (3.7,2.1) -- (3.7,1.36); \draw (3.7,1.28) circle (0.08);
+  \draw (0,2.5) node[left]{$B$} -- (3.2,2.5);
+  \draw (0.8,2.5) -- (0.8,0.8) -- (1.2,0.8);
+  \draw (1.91,0.8) -- (3.2,0.8);
+  \draw (4.2,2.5) -- (4.85,2.5) -- (4.85,0.8) -- (4.2,0.8);
+  \draw (4.85,1.65) -- (5.6,1.65) node[right]{$Y$};
+  \fill (0.8,4) circle (1.5pt) (3.7,4) circle (1.5pt) (3.7,1.65) circle (1.5pt) (0.8,2.5) circle (1.5pt) (4.85,1.65) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+真值表：
+\begin{center}
+\begin{tabular}{ccc}
+$A$ & $B$ & $Y$\\ \hline
+0 & 0 & 0\\
+0 & 1 & 1\\
+1 & 0 & 1\\
+1 & 1 & 0
+\end{tabular}
+\end{center}
+故 $Y=A\oplus B$。
+\end{examans}
+\item
+\begin{examq}
+（6 分）如图所示的主从 JK 触发器电路中，已知 $CLK$ 和 $A$ 的电压波形如图所示，试画出 $Q$ 端对应的电压波形。设触发器的初始状态为 $Q=0$。
+\begin{center}
+\begin{circuitikz}[line width=0.6pt]
+  \draw (3,0) rectangle (5,2.8);
+  \node[right] at (3,2.4) {1J};
+  \node[right] at (3,1.7) {C1};
+  \node[right] at (3,1.1) {1K};
+  \node[right] at (3,0.45) {R};
+  \draw (4.45,2.55) -- (4.7,2.55) -- (4.7,2.3);
+  \draw (2.2,2.4) node[left]{$A$} -- (3,2.4);
+  \draw (2.4,1.1) node[left]{$1$} -- (3,1.1);
+  \draw (5,2.4) -- (6.1,2.4) node[right]{$Q$};
+  \node[nand port] (g) at (1.7,0.45) {};
+  \draw (g.out) -- (2.84,0.45); \draw (2.92,0.45) circle (0.08);
+  \draw (-0.6,1.7) node[left]{$CLK$} -- (3,1.7);
+  \draw (0.4,1.7) |- (g.in 1);
+  \draw (5.7,2.4) |- (0.4,-0.5) |- (g.in 2);
+  \fill (0.4,1.7) circle (1.5pt) (5.7,2.4) circle (1.5pt);
+\end{circuitikz}
+
+\medskip
+\begin{tikzpicture}[line width=0.6pt, font=\small, >=Stealth]
+\JKwave
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$Q^*=JQ'+K'Q=AQ'$，又 $R'=(CLK\cdot Q)'$，故 $Q^*=(CLK\cdot Q)'(AQ')$。$Q$ 端波形如下：
+\begin{center}
+\begin{tikzpicture}[line width=0.6pt, font=\small, >=Stealth]
+\JKwave
+\draw[->] (0,0) -- (8.2,0) node[right]{$t$};
+\draw[->] (0,0) -- (0,0.95);
+\node[left] at (0,0.75) {$Q$}; \node[left] at (0,0) {$0$};
+\draw[thick] (0,0) -- (1.8,0) -- (1.8,0.6) -- (2.3,0.6) -- (2.3,0) -- (6.46,0) -- (6.46,0.6) -- (7.0,0.6) -- (7.0,0) -- (7.7,0);
+\foreach \x in {1.8,2.3,6.46,7.0} \draw[dashed,gray] (\x,0) -- (\x,3.2);
+\node[font=\footnotesize,anchor=west] at (2.35,0.75) {$\leftarrow$ 异步置零};
+\draw[->] (1.8,-0.6) node[below,font=\footnotesize]{脉冲触发} -- (1.8,-0.1);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+（8 分）用置数法将两片 74160（同步 10 进制计数器）接成 37 进制计数器。74160 的功能表如下表所示，74160 的框图如下图所示。
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+$CLK$ & $R_D'$ & $LD'$ & $EP$ & $ET$ & 工作状态\\ \hline
+$\times$ & 0 & $\times$ & $\times$ & $\times$ & 置零\\ \hline
+$\uparrow$ & 1 & 0 & $\times$ & $\times$ & 预置数\\ \hline
+$\times$ & 1 & 1 & 0 & 1 & 保持\\ \hline
+$\times$ & 1 & 1 & $\times$ & 0 & 保持（但 $C=0$）\\ \hline
+$\uparrow$ & 1 & 1 & 1 & 1 & 计数\\ \hline
+\end{tabular}
+
+\smallskip
+74160 功能表
+
+\medskip
+\begin{tikzpicture}[line width=0.6pt]
+  \ChipA{0}{0}
+  \foreach \x in {0.6,1.2,1.8,2.4} {\draw (\x,2.6) -- (\x,3.0); \draw (\x,0) -- (\x,-0.4);}
+  \draw (0,1.75) -- (-0.4,1.75) (0,1.3) -- (-0.4,1.3) (0,0.85) -- (-0.4,0.85);
+  \draw (3.2,1.75) -- (3.7,1.75) (3.36,1.3) -- (3.7,1.3) (3.36,0.85) -- (3.7,0.85);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+左片为低位片，右片为高位片。两片 $D_3D_2D_1D_0$ 均接 0，$R_D'$ 均接 1；低位片 $EP=ET=1$，其进位 $C$ 接高位片的 $EP$、$ET$；两片共用 $CLK$。计到 36（高位片 0011、低位片 0110）时，由低位片 $Q_2$、$Q_1$ 与高位片 $Q_1$、$Q_0$ 经与非门产生 $LD'=0$，下一个 $CLK$ 上升沿置入 0，计数循环为 0～36 共 37 个状态。
+\begin{center}
+\begin{circuitikz}[line width=0.6pt, font=\small]
+  \ChipA{0}{0}
+  \ChipA{5.5}{0}
+  \foreach \o in {0,5.5} {
+    \foreach \x in {0.6,1.2,1.8,2.4} \draw ({\o+\x},2.6) -- ({\o+\x},3.0);
+    \draw ({\o+0.2},3.0) node[left]{$0$} -- ({\o+2.4},3.0);
+  }
+  \draw (0,1.75) -- (-0.5,1.75) node[left]{$1$};
+  \draw (0,1.3) -- (-0.5,1.3) node[left]{$1$};
+  \draw (-1.7,0.85) node[left]{$CLK$} -- (0,0.85);
+  \draw (-1.1,0.85) -- (-1.1,-2.6) -- (4.7,-2.6) -- (4.7,0.85) -- (5.5,0.85);
+  \draw (3.2,1.75) -- (5.5,1.75);
+  \draw (5.15,1.75) -- (5.15,1.3) -- (5.5,1.3);
+  \draw (3.36,0.85) -- (3.75,0.85) node[right]{$1$};
+  \draw (8.86,0.85) -- (9.3,0.85) node[right]{$1$};
+  \draw (8.7,1.75) -- (9.1,1.75);
+  \foreach \x in {0.6,2.4,7.3,7.9} \draw (\x,0) -- (\x,-0.3);
+  \node[nand port, number inputs=4, anchor=out] (G) at (10.5,-1.3) {};
+  \draw (6.7,0) |- (G.in 1);
+  \draw (6.1,0) |- (G.in 2);
+  \draw (1.8,0) |- (G.in 3);
+  \draw (1.2,0) |- (G.in 4);
+  \draw (G.out) -- (10.9,-1.3);
+  \draw (8.86,1.3) -- (10.9,1.3) -- (10.9,-2.2) -- (4.3,-2.2) -- (4.3,1.3) -- (3.36,1.3);
+  \fill (-1.1,0.85) circle (1.5pt) (5.15,1.75) circle (1.5pt) (10.9,-1.3) circle (1.5pt);
+\end{circuitikz}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+（6 分）如下图所示为用 555 定时器接成的电路，$v_{CO}$ 为输入，$v_O$ 为输出，试分析该电路功能。
+\begin{center}
+\begin{circuitikz}[line width=0.6pt, font=\small]
+  \draw (1.3,1.1) rectangle (4.1,5.1);
+  \node at (2.8,3.2) {555};
+  \node at (2.3,4.8) {4}; \node at (3.3,4.8) {8};
+  \node at (1.55,3.6) {7}; \node at (1.55,2.8) {6}; \node at (1.55,2.0) {2};
+  \node at (3.85,3.6) {3}; \node at (3.85,2.0) {5}; \node at (2.5,1.4) {1};
+  \draw (0,5.6) -- (3.6,5.6) node[right]{$V_{CC}=12\,\mathrm{V}$};
+  \draw (2.3,5.1) -- (2.3,5.6) (3.3,5.1) -- (3.3,5.6);
+  \draw (0,5.6) to[R] (0,3.6) to[R] (0,2.0) to[C] (0,0) -- (2.5,0) -- (2.5,1.1);
+  \draw (2.5,0) node[ground]{};
+  \draw (0,3.6) -- (1.3,3.6);
+  \draw (0,2.0) -- (1.3,2.0);
+  \draw (1.3,2.8) -- (0.9,2.8) -- (0.9,2.0);
+  \fill (2.3,5.6) circle (1.5pt) (3.3,5.6) circle (1.5pt) (0,3.6) circle (1.5pt) (0,2.0) circle (1.5pt) (0.9,2.0) circle (1.5pt);
+  \node[left] at (-0.5,4.6) {$5\,\mathrm{k}\Omega$}; \node[right] at (0.3,4.6) {$R_1$};
+  \node[left] at (-0.5,2.8) {$5\,\mathrm{k}\Omega$}; \node[right] at (0.3,2.8) {$R_2$};
+  \node[left] at (-0.5,1.0) {$0.1\,\mu\mathrm{F}$}; \node[right] at (0.3,1.0) {$C$};
+  \draw (4.1,3.6) -- (5,3.6) node[right]{$v_O$};
+  \draw (4.1,2.0) -- (5,2.0) node[right]{$v_{CO}$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+\begin{examans}
+$v_O$ 为低电平时，$C$ 通过 $R_2$ 放电；当 $v_C=v_2=v_6<\frac12V_{CO}$ 时，$Q=1$，$Q'=0$，$v_O=1$，$T_D$ 截止，$V_{CC}$ 通过 $R_1$、$R_2$ 向 $C$ 充电；当 $v_C=v_2=v_6>V_{CO}$ 时，$Q=0$，$Q'=1$，$v_O=0$，$C$ 放电。
+\[\text{放电：}T_1=R_2C\ln\frac{0-V_{CO}}{0-\frac12V_{CO}},\qquad
+\text{充电：}T_2=(R_1+R_2)C\ln\frac{V_{CC}-\frac12V_{CO}}{V_{CC}-V_{CO}},\]
+$f=\dfrac{1}{T_1+T_2}$，该电路为压控多谐振荡器。
+\end{examans}
+\end{enumerate}
+
+\section*{三、设计题（共 32 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（14 分）设 A、B、C 为保密锁的 3 个按键，当 A 键单独按下时，锁既不打开也不报警；只有当 A、B、C 或者 A、B 或者 A、C 分别同时按下时，锁才能被打开，当不符合上述组合状态时，将发出报警信息，请设计此保密锁的逻辑电路。
+
+（1）求该逻辑电路的最简与或式；（2）用与非门实现该电路；（3）用 4 选 1 的数据选择器实现该电路。4 选 1 数据选择器的框图如下图所示，在 $S'=0$ 时输出的逻辑函数式为：$Y=A_1'A_0'D_0+A_1'A_0D_1+A_1A_0'D_2+A_1A_0D_3$。
+\begin{center}
+\begin{tikzpicture}[line width=0.6pt]
+  \draw (0,0) rectangle (5.6,2.4);
+  \foreach \i/\x in {0/1.2,1/2.0,2/2.8,3/3.6} {\draw (\x,2.4) -- (\x,3.0); \node[below] at (\x,2.4) {$D_{\i}$};}
+  \draw (4.6,2.56) -- (4.6,3.0); \draw (4.6,2.48) circle (0.08); \node[right] at (4.66,2.75) {$S'$};
+  \node[below] at (4.6,2.4) {$S$};
+  \draw (-0.6,1.6) -- (0,1.6); \node[right] at (0,1.6) {$A_0$};
+  \draw (-0.6,1.0) -- (0,1.0); \node[right] at (0,1.0) {$A_1$};
+  \draw (2.6,0) -- (2.6,-0.6); \node[above] at (2.6,0) {$Y$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+设 $A$、$B$、$C$ 为 1 表示按下、为 0 表示不按；$X_1=1$ 表示打开，$X_1=0$ 表示不打开；$X_2=1$ 表示报警，$X_2=0$ 表示不报警。真值表：
+\begin{center}
+\begin{tabular}{ccc|cc}
+$A$ & $B$ & $C$ & $X_1$ & $X_2$\\ \hline
+0&0&0&0&0\\ 0&0&1&0&1\\ 0&1&0&0&1\\ 0&1&1&0&1\\
+1&0&0&0&0\\ 1&0&1&1&0\\ 1&1&0&1&0\\ 1&1&1&1&0
+\end{tabular}
+\end{center}
+（1）$X_1=A(B+C)=AB+AC$，$X_2=A'(B+C)=A'B+A'C$。
+
+（2）$X_1=((AB+AC)')'=((AB)'(AC)')'$，$X_2=((A'B)'(A'C)')'$。用与非门实现如下：
+\begin{center}
+\begin{circuitikz}[line width=0.6pt, font=\small]
+  \node[nand port] (N0) at (3.6,6.4) {};
+  \node[nand port] (N1) at (6.6,4.6) {};
+  \node[nand port] (N2) at (6.6,3.4) {};
+  \node[nand port] (N3) at (9.2,4.0) {};
+  \node[nand port] (N4) at (6.6,2.0) {};
+  \node[nand port] (N5) at (6.6,0.8) {};
+  \node[nand port] (N6) at (9.2,1.4) {};
+  \coordinate (ra) at (0.3,0); \coordinate (rb) at (0.9,0); \coordinate (rc) at (1.5,0); \coordinate (rn) at (4.8,0);
+  \draw (0.3,7.2) node[above]{$A$} -- (N2.in 1 -| ra) -- (N2.in 1);
+  \draw (0.9,7.2) node[above]{$B$} -- (N4.in 2 -| rb) -- (N4.in 2);
+  \draw (1.5,7.2) node[above]{$C$} -- (N5.in 2 -| rc) -- (N5.in 2);
+  \draw (N0.in 1 -| ra) -- (N0.in 1);
+  \draw (N0.in 2) -- ++(-0.3,0) node[left]{$1$};
+  \draw (N0.out) -| (N5.in 1 -| rn) -- (N5.in 1);
+  \draw (N1.in 1 -| ra) -- (N1.in 1);
+  \draw (N1.in 2 -| rb) -- (N1.in 2);
+  \draw (N2.in 2 -| rc) -- (N2.in 2);
+  \draw (N4.in 1 -| rn) -- (N4.in 1);
+  \draw (N1.out) -- ++(0.3,0) |- (N3.in 1);
+  \draw (N2.out) -- ++(0.3,0) |- (N3.in 2);
+  \draw (N4.out) -- ++(0.3,0) |- (N6.in 1);
+  \draw (N5.out) -- ++(0.3,0) |- (N6.in 2);
+  \draw (N3.out) -- ++(0.5,0) node[right]{$X_1$};
+  \draw (N6.out) -- ++(0.5,0) node[right]{$X_2$};
+  \fill (N0.in 1 -| ra) circle (1.5pt) (N1.in 1 -| ra) circle (1.5pt) (N1.in 2 -| rb) circle (1.5pt)
+        (N2.in 2 -| rc) circle (1.5pt) (N4.in 1 -| rn) circle (1.5pt);
+\end{circuitikz}
+\end{center}
+
+（3）$X_1=ABC+ABC'+AB'C+0\cdot B'C'$，$X_2=A'BC+A'BC'+A'B'C+0\cdot B'C'$。对比 $Y=D_3A_1A_0+D_2A_1A_0'+D_1A_1'A_0+D_0A_1'A_0'$，令 $A_1=B$，$A_0=C$：对 $X_1$，$D_3=D_2=D_1=A$，$D_0=0$；对 $X_2$，$D_3=D_2=D_1=A'$，$D_0=0$。
+\end{examans}
+\item
+\begin{examq}
+（18 分）某计数器的输出波形如下图所示。（1）试确定该计数器的计数循环中有几个状态？（2）列出状态转换表、画出状态转换图。（3）若使用 D 触发器实现该计数器，写出驱动方程。（4）画出计数器电路图。
+\begin{center}
+\begin{tikzpicture}[line width=0.6pt, font=\small]
+  \node[left] at (0,3.85) {CP};
+  \draw (0,3.6) foreach \k in {0,...,7} { -- ({0.55+1.05*\k},3.6) -- ({0.55+1.05*\k},4.1) -- ({1.075+1.05*\k},4.1) -- ({1.075+1.05*\k},3.6) } -- (9,3.6);
+  \node[left] at (0,2.65) {$Q_3$};
+  \draw (0,2.4) -- (2.125,2.4) -- (2.125,2.9) -- (5.275,2.9) -- (5.275,2.4) -- (6.325,2.4) -- (6.325,2.9) -- (7.375,2.9) -- (7.375,2.4) -- (9,2.4);
+  \node[left] at (0,1.45) {$Q_2$};
+  \draw (0,1.2) -- (1.075,1.2) -- (1.075,1.7) -- (4.225,1.7) -- (4.225,1.2) -- (5.275,1.2) -- (5.275,1.7) -- (6.325,1.7) -- (6.325,1.2) -- (8.425,1.2) -- (8.425,1.7) -- (9,1.7);
+  \node[left] at (0,0.25) {$Q_1$};
+  \draw (0,0.5) -- (3.175,0.5) -- (3.175,0) -- (6.325,0) -- (6.325,0.5) -- (9,0.5);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）计数循环中共有 7 个状态。
+
+（2）状态转换表（表中为次态 $Q_3^*Q_2^*Q_1^*$）：
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\diagbox{$Q_3$}{$Q_2Q_1$} & 00 & 01 & 11 & 10\\ \hline
+0 & $\times\times\times$（取 011） & 011 & 111 & 101\\ \hline
+1 & 010 & 001 & 110 & 100\\ \hline
+\end{tabular}
+\end{center}
+状态转换图（$Q_3Q_2Q_1$）：
+\begin{center}
+\begin{tikzpicture}[st/.style={draw,rounded corners=6pt,inner sep=3pt,font=\small}, >=Stealth, line width=0.6pt]
+  \node[st] (a) at (0,1.5) {001};
+  \node[st] (b) at (2,1.5) {011};
+  \node[st] (c) at (4,1.5) {111};
+  \node[st] (d) at (6,1.5) {110};
+  \node[st] (e) at (8,1.5) {100};
+  \node[st] (f) at (6,0) {010};
+  \node[st] (g) at (2,0) {101};
+  \node[st] (z) at (2,3) {000};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+  \draw[->] (e)--(f); \draw[->] (f)--(g); \draw[->] (g)--(a); \draw[->] (z)--(b);
+\end{tikzpicture}
+\end{center}
+（3）由状态转换表得
+\[Q_3^*=Q_2,\qquad Q_2^*=Q_2'Q_1'+Q_3'Q_2'+Q_2Q_1,\qquad Q_1^*=Q_3'+Q_2'Q_1.\]
+由 $Q_3^*=D_3$，$Q_2^*=D_2$，$Q_1^*=D_1$，得驱动方程
+\[D_3=Q_2,\qquad D_2=Q_2'Q_1'+Q_3'Q_2'+Q_2Q_1,\qquad D_1=Q_3'+Q_2'Q_1.\]
+（4）电路图（各 $D$ 端按上述驱动方程由门电路产生）：
+\begin{center}
+\begin{tikzpicture}[line width=0.6pt, font=\small]
+  \foreach \n/\x/\eq in {3/0/{Q_2},2/4.8/{Q_2'Q_1'+Q_3'Q_2'+Q_2Q_1},1/9.6/{Q_3'+Q_2'Q_1}} {
+    \draw (\x,0) rectangle ({\x+1.4},1.3);
+    \node[right] at (\x,1.0) {$D$};
+    \node[left] at ({\x+1.4},1.0) {$Q$};
+    \draw (\x,0.15) -- ({\x+0.15},0.3) -- (\x,0.45);
+    \node[right] at ({\x+0.15},0.3) {C1};
+    \draw (\x,1.0) -- ({\x-0.3},1.0) -- ({\x-0.3},1.8) node[above]{$D_{\n}=\eq$};
+    \draw ({\x+1.4},1.0) -- ({\x+2.0},1.0) node[right]{$Q_{\n}$};
+    \draw (\x,0.3) -- ({\x-0.5},0.3) -- ({\x-0.5},-0.5);
+  }
+  \draw (-1.4,-0.5) node[left]{$CLK$} -- (9.1,-0.5);
+  \fill (-0.5,-0.5) circle (1.5pt) (4.3,-0.5) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{document}

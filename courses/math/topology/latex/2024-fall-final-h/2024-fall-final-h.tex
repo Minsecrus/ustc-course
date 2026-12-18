@@ -1,0 +1,269 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\usepackage[normalem]{ulem}
+\usepackage[most]{tcolorbox}
+\newcommand{\bx}[1]{\fbox{\kern-1pt\strut #1\kern-1pt}}
+\newcommand{\Bn}{\overline{B^n}}
+\newcommand{\blank}{\underline{\hspace{1.2cm}}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期拓扑学（H）期末试卷}
+
+\begin{enumerate}[label=\textbf{练习 5.\arabic*}, wide, labelindent=0pt, itemsep=10pt]
+\item
+\begin{examq}
+\textbf{(3 POINTS EACH, 30 POINTS IN TOTAL)}\ Reading comprehension. Here is a part from our course notes.
+
+\begin{tcolorbox}[enhanced, breakable, colback=white, colframe=black!70, boxrule=0.5pt, sharp corners, left=6pt, right=6pt]
+下面证明\uwave{Brower 区域不变性定理}. 因为开集是一个局部条件, 且开集在平移和伸缩后仍是开集, 所以只要证明如下的“局部版本”:
+\begin{tcolorbox}[enhanced, colback=orange!4, colframe=orange!80!black, boxrule=0.6pt, arc=2mm, attach boxed title to top left={xshift=4mm, yshift=-2.5mm}, boxed title style={colback=orange!80!black, sharp corners}, coltitle=white, fonttitle=\bfseries, title={定理 5.1 (Brower 区域不变性定理, 局部版本)}, top=4mm]
+对于任意连续单射 $f\colon \Bn\to\mathbb{R}^n$, 点 $f(0)$ 位于 $f(\Bn)$ 内部.
+\end{tcolorbox}
+\textbf{\color{orange!85!black}证明}\quad 因为\uline{$\Bn$ 是紧的},$f(\Bn)$ 是 Hausdorff 的,\dotuline{所以可逆连续映射 $f\colon\Bn\to f(\overline{B}^n)$ 是一个}\bx{\dotuline{同胚}}. 因为\uline{$f(\Bn)$ 是紧集}, 从而也是闭集,\dotuline{所以连续映射 $f^{-1}\colon f(\Bn)\to\Bn$ 可被扩张为连续映射 $g\colon\mathbb{R}^n\to\mathbb{R}^n$ 使得在 $f(\Bn)$ 上有 $g=f^{-1}$.}
+
+\hspace*{2em}设 $f(0)$ 不是 $f(\Bn)$ 的\bx{内点}, 则对于任意的 $\varepsilon>0$, 存在 $c\in\mathbb{R}^n\backslash f(\Bn)$ 使得 $|c-f(0)|<\varepsilon$. 记
+\[
+\Sigma_1=\{y\in f(\Bn)\colon |y-c|\geqslant\varepsilon\},\quad
+\Sigma_2=\{y\in\mathbb{R}^n\colon |y-c|=\varepsilon\},\quad
+\Sigma=\Sigma_1\bigcup\Sigma_2,
+\]
+\uuline{则对于任意 $y\in\Sigma$ 均有 $g(y)\neq 0$.} 由于 $g$ 连续而\uline{$\Sigma_1$ 紧}, \dotuline{所以存在 $\delta>0$ 使得对任意的 $y\in\Sigma$, 都有 $|g(y)|\geqslant\delta$.}
+
+\hspace*{2em}另一方面, 由于\uline{$\Sigma$ 是紧的}\bx{Hausdorff 空间}, 根据\uwave{Stone-Weierstrass 定理}, 存在“分量都是多项式的映射”$\cdots\cdots$
+\end{tcolorbox}
+
+\begin{enumerate}[label=\arabic*.]
+\item $(3\times 3')$Write down the definitions of \bx{同胚}, \bx{内点} and \bx{Hausdorff 空间}.
+\begin{itemize}
+\item “A maps $f\colon X\to Y$ is a \bx{同胚} between topological spaces” means:
+\item “A point $p\in A$ is a \bx{内点} of a subset $A$ in a topological space $X$” means:
+\item “A topological space $X$ is a \bx{Hausdorff 空间}” means:
+\end{itemize}
+\item $(4\times 1.5')$Here are some useful criteria for a set to be compact:
+\begin{enumerate}[label=(\alph*).]
+\item The image of a compact set under continuous map is compact;
+\item Any finite union of compact set is compact;
+\item Any closed subset of a compact set is compact;
+\item Any bounded closed set in Euclidean space is compact;
+\item Any product of compact spaces is compact.
+\end{enumerate}
+Explain why the four sets above (marked with \uline{underlines}) are compact:
+\begin{itemize}
+\item The reason for \uline{$\Bn$ 是紧的} is:
+\item The reason for \uline{$f(\Bn)$ 是紧的} is:
+\item The reason for \uline{$\Sigma_1$ 是紧的} is:
+\item The reason for \uline{$\Sigma$ 是紧的} is:
+\end{itemize}
+\item $(2\times 3')$Write down the full statements of two theorems (marked with \uwave{wavelines}) above.
+\begin{itemize}
+\item \uwave{Brower 区域不变性定理}:
+\item \uwave{Stone-Weierstrass 定理}:
+\end{itemize}
+\item $(3\times 3')$There are three \dotuline{所以$\cdots\cdots$} above. Fill in the blanks.
+\begin{itemize}
+\item The reason for \dotuline{所以可逆连续映射 $f\colon\Bn\to f(\Bn)$ 是一个同胚} is:
+
+\hspace*{2em}\textbf{A corollary of the closed mapping lemma}: If X is \blank, Y is \blank, and $f\colon X\to Y$ is continuous and \blank, then $f$ is a homeomorphism.
+\item The reason for \dotuline{所以 $f^{-1}\colon f(\Bn\to\Bn)$ 可被扩张为连续映射 $g\colon\mathbb{R}^n\to\mathbb{R}^n$} is:
+
+\hspace*{2em}\textbf{Tietze extension theorem}: If X is \blank, $A\subseteq X$ is \blank{} and $f\colon A\to\mathbb{R}$ is \blank, then $f$ admits a continuous extension $g\colon X\to\mathbb{R}$.
+\item The reason for \dotuline{所以存在 $\delta>0$ 使得对于任意的 $y\in\Sigma_0$ 都有 $|g(y)|\geqslant\delta$} is
+
+\hspace*{2em}\textbf{The extreme value theorem}: Let $f\colon X\to\mathbb{R}$ be \blank, $A\subseteq X$ is \blank, then $f(A)$ is bounded in $\mathbb{R}$ and \blank.
+\end{itemize}
+\item $(1\times 3')$Write down a proof for the statement \uuline{则对于任意 $y\in\Sigma$, 均有 $g(y)\neq 0$}.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(2 POINTS EACH, 20 POINTS IN TOTAL)}\ Which of the following statements are correct? Write a “T” before each correct statement, and write an “F” before each wrong statement. (\uline{\textbf{No details needed}})
+\begin{enumerate}[label=\arabic*.]
+\item Let $X$ be a topological space, and $A\subseteq X$, then the subspace topology on $A$ is the weakest topology on $A$ so that the inclusion map $\iota\colon A\hookrightarrow X$ is continuous.
+\item Let $A,B$ are subsets of a topological space $X$. If $A$ is homeomorphic to $B$, then $\overline{A}$ is homeomorphic to $\overline{B}$.
+\item If $X$ is Hausdorff and $Y=X/\!\sim$ is a quotient space of $X$, equipped with the quotient topology, then $Y$ is Hausdorff.
+\item Suppose a map $f\colon X\to Y$ satisfies “for any compact subset $K\subseteq X$, the restriction $f|_K\colon K\to Y$ is continuous”, then $f\colon X\to Y$ is continuous.
+\item Any closed subset in a paracompact(仿紧) space is paracompact.
+\item If each $X_\alpha$ is connected, then $(\prod_\alpha X_\alpha,\mathscr{T}_{box})$ is connected.
+\item A locally Euclidean space is connected if and only if it is path connected.
+\item Any topological space can be embedded into a contractible(可缩) space.
+\item The boundary circle of a Mbius banc is a retract(收缩核) of the Mbius band.
+\item A topological space $X$ is semi-locally simply connected(半局部单连通) if and only if for any $x\in X$, there is an open neighborhood $U$ of $x$ such that $\pi_1(U,x)=\{e\}$.
+\item For any Jordan curve $J$ in $\mathbb{S}^2$, $\mathbb{S}^2\backslash J$ has exactly two connected components.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(4 POINTS EACH, 20 POINTS IN TOTAL)}\ Write down examples that satisfy the given requirements: (\uline{\textbf{No details needed}})
+\begin{enumerate}[label=\arabic*.]
+\item A surjective continuous map $f\colon\mathbb{Q}\to\mathbb{Z}$. {\small both $\mathbb{Q}$ and $\mathbb{Z}$ are equipped with the standard topology}
+\item A countable family of subsets $A_\alpha$ in $\mathbb{R}^2$ such that $\bigcup_\alpha\overline{A_\alpha}\neq\overline{\bigcup_\alpha A_\alpha}$.
+\item A topological space that is compact but not sequentially compact.
+\item A topology $\mathscr{T}$ on $\mathbb{R}$ so that $(\mathbb{R},\mathscr{T})$ is separable(可分的), first countable but not second countable.\uwave{[You need to write down $\mathscr{T}$, or at least a basis of $\mathscr{T}$]}
+\item A covering map $f\colon(0,2025)\to\mathbb{S}^1$.
+\item A continuous injective map $f\colon\mathbb{R}\to\mathbb{R}^2$ such that $f\colon\mathbb{R}\to f(\mathbb{R})$ is not a homeomorphism.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 POINTS.)}\ Consider the following subsets in $\mathbb{R}^2$:
+\begin{align*}
+X&=\{(x,y,z)\colon x^2+y^2+z^2=1,\ z>0\},\\
+X_n&=X\bigcup\{(x,y,z)\colon x^2+y^2\leqslant 1,\ z=0,1,\cdots,n\},\\
+X_\infty&=X\bigcup\{(x,y,z)\colon x^2+y^2\leqslant 1,\ z=0,1,\cdots\}.
+\end{align*}
+\begin{enumerate}[label=\arabic*.]
+\item Write down the fundemental group of $X$ and $X_0$, with \uwave{brief explanation.}
+\item Compute the fundemental group of $X_n$ for $n\in\mathbb{N}$ vie Van Kampen theorem.
+\item What is the fundemental group of $X_\infty$? Prove your assertion.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 POINTS)}\ Recall: two topological space $X$ and $Y$ are \uline{homotopy equivalent} is there exists continuous maps $f\colon X\to Y$ and $g\colon Y\to X$, so that $g\circ f\sim\mathrm{Id}_X$ and $f\circ g\sim\mathrm{Id}_Y$.
+\begin{enumerate}[label=\arabic*.]
+\item Explain the meaning of the symbol $\sim$ {\small (homotopy equivalence between maps)}.
+\item Show that compactness is not invariant under homotopy equivalence by proving\uwave{(WITH ALL DETAILS)} that $\Bn$ is homotopy equivalant to $\mathbb{R}^n$.
+\item Suppose $X$ and $Y$ are homotopy equivalent. Prove: If $X$ is path connected, then $Y$ is path connected.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20 POINTS)}\ {\small [Recall: two metrics on a set are \uline{topologically equivalent} if they generate the same topology.]}
+\begin{enumerate}[label=\arabic*.]
+\item Prove: the following two bounded metrics
+\[
+d_1(x,y)=\min\{1,|x-y|\},\qquad d_2(x,y)=\left|\frac{x}{1+x}-\frac{y}{1+y}\right|
+\]
+on $\mathbb{R}$, are topologically equivalent. {\small No need to prove they are bounded metrics on $\mathbb{R}$.}
+\item For any set $S$ and any bounded metric space $(X,d)$, show that
+\[
+D(f,g):=\sup_{x\in S}d(f(x),g(x))
+\]
+is a metric on the set of maps $\mathcal{M}(S,X)=\{f\colon S\to X\colon f\text{ is a map}\}$.
+\item Let $S=X=\mathbb{R}$ and consider the maps $f_n(x)=\begin{cases}x, & x<n;\\ n, & x\geqslant n\end{cases}$. Let $f_\infty(x)=x$ be the identity maps. Prove:$f_n\to f_\infty$ in respect to $D_2(f,g)=\sup_{x\in\mathbb{R}_+}d_2(f(s),g(s))$.
+\item Let $D_1(f,g)=\sup_{x\in\mathbb{R}_+}d_1(f(x),g(x))$. Prove: $D_1(f_n,f_\infty)=1$ for all $n$. Then write one sentence that summarize what you observed from this problem.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10 POINTS)}
+\begin{enumerate}[label=\arabic*.]
+\item Prove: There exists no continuous injective map from $\mathbb{S}^2\to\mathbb{T}^2$.
+\item Prove: There exists no continuous injective map from $\mathbb{T}^2\to\mathbb{S}^2$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 POINTS)}\ Consider the three following subsets in $\mathbb{R}^2$:
+\begin{align*}
+X_1&=\Big\{\Big(x,\sin\frac{2\pi}{x}\colon 0<x\leqslant 1\Big)\Big\},\\
+X_2&=\{(0,y)\colon -1\leqslant y\leqslant 1\},\\
+X_3&=\Big\{(x,y)\colon \Big(x-\frac12\Big)^2+\Big(y+\frac{15}{16}\Big)^2=(\ )^2,\ y\leqslant 0\Big\}.
+\end{align*}
+（$X_3$ 中半径处原文为空括号，原文如此。）
+
+The set $X:=X_1\cup X_2$ is known as “topologist's sine curve”, and the set $Y=X_1\cup X_2\cup X_3$ is konwn as “Warsaw circle”.
+\begin{enumerate}[label=\arabic*.]
+\item Construct a continuous map $f\colon X_1\to X_1$ that has no fixed point.
+\item Show that any continuous map $f\colon X\to X$ has a fixed point.
+\item Show that $Y$ is simply connected but not contractible.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

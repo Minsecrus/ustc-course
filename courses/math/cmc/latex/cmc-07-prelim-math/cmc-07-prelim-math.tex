@@ -1,0 +1,321 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{第 7 届全国大学生数学竞赛初赛（数学类）试卷}
+
+\section*{一、（本题 15 分）}
+\begin{examq}
+设 $L_1$ 和 $L_2$ 是空间中两异面直线。设在标准直角坐标系下直线 $L_1$ 过坐标为 $a$ 的点，以单位向量 $v$ 为直线方向；直线 $L_2$ 过坐标为 $b$ 的点，以单位向量 $w$ 为直线方向；
+
+1) 证明：存在唯一点 $P\in L_1$ 和 $Q\in L_2$ 使得两点连线 $PQ$ 同时垂直于 $L_1$ 和 $L_2$。
+\end{examq}
+\begin{examans}
+(1)：过直线 $L_2$ 上一点和线性无关向量 $v$ 和 $w$ 作平面 $\sigma$，则直线 $L_2$ 落在平面 $\sigma$ 上，且直线 $L_1$ 平行于平面 $\sigma$. 过 $L_1$ 作平面 $\tau$ 垂直于 $\sigma$，记两平面的交线为 $L_1^*$. 设两直线 $L_1^*$ 和 $L_2$ 的交点为 $Q$，过 $Q$ 做平面 $\sigma$ 的法线，交直线 $L_1$ 为 $P$，则 $PQ$ 同时垂直于 $L_1$ 和 $L_2$.
+
+设 $X=P+sv\in L_1$，$Y=Q+tw\in L_2$ 也使得 $XY$ 同时垂直于 $L_1$ 和 $L_2$，则有
+\[
+\overrightarrow{XY}=\overrightarrow{PQ}-sv+tw
+\]
+垂直于 $v$ 和 $w$，故有
+\[
+-s+(v\cdot w)t=0\ \text{和}\ -s(v\cdot w)+t=0.
+\]
+由于 $(v.w)^2<1$，我们得到 $s=t=0$，即 $X=P$，$Y=Q$，这样 $P,Q$ 存在且唯一.
+\end{examans}
+
+\begin{examq}
+2) 求 $P$ 点和 $Q$ 点的坐标（用 $a,b,v,w$ 表示）。
+\end{examq}
+\begin{examans}
+(2)：设 $P=a+sv\in L_1$，$Q=b+tw\in L_2$，因为
+\[
+\overrightarrow{PQ}=\lambda v\times w\Rightarrow (b-a)-sv+tw=\lambda v\times w.
+\]
+于是有
+\[
+(b-a)\cdot v-s+t(v\cdot w)=0,\quad (b-a)\cdot w-s(v\cdot w)+t=0,
+\]
+故有
+\[
+s=\frac{(b-a)\cdot\bigl(v-(v\cdot w)w\bigr)}{1-(v\cdot w)^2},\quad t=\frac{(b-a)\cdot\bigl(w-(v\cdot w)v\bigr)}{1-(v\cdot w)^2}
+\]
+得到
+\[
+P=a+\frac{(b-a)\cdot\bigl(v-(v\cdot w)w\bigr)}{1-(v\cdot w)^2}\,v,\quad Q=b+\frac{(b-a)\cdot\bigl(w-(v\cdot w)v\bigr)}{1-(v\cdot w)^2}\,w.
+\]
+\end{examans}
+
+\section*{二、（本题 20 分）}
+\begin{examq}
+$A$ 为 4 阶复方阵，它满足关于迹的关系式 $\operatorname{tr}A^i=i,\ i=1,2,3,4$. 求 $A$ 的行列式。
+\end{examq}
+\begin{examans}
+$|A|=\dfrac{1}{24}$. 过程如下：
+
+首先，记 $A$ 的 4 个特征值为 $\lambda_1,\lambda_2,\lambda_3,\lambda_4$，$A$ 的特征多项式为
+\[
+p(\lambda)=\lambda^4+a_3\lambda^3+a_2\lambda^2+a_1\lambda+a_0,
+\]
+则由 $p(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)(\lambda-\lambda_3)(\lambda-\lambda_4)$ 可知
+\[
+\begin{cases}
+a_3=-(\lambda_1+\lambda_2+\lambda_3+\lambda_4),\\
+a_2=\lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_1\lambda_4+\lambda_2\lambda_3+\lambda_2\lambda_4+\lambda_3\lambda_4,\\
+a_1=-(\lambda_1\lambda_2\lambda_3+\lambda_1\lambda_2\lambda_4+\lambda_1\lambda_3\lambda_4+\lambda_4\lambda_2\lambda_3),\\
+a_0=|A|=\lambda_1\lambda_2\lambda_3\lambda_4.
+\end{cases}
+\]
+齐次，由于迹在相似变换下保持不变，故由 $A$ 的约当标准型（或 Schur 分解），有
+\[
+\begin{cases}
+\lambda_1+\lambda_2+\lambda_3+\lambda_4=1 & \cdots\cdots\cdots\cdots(1)\\
+\lambda_1^2+\lambda_2^2+\lambda_3^2+\lambda_4^2=2 & \cdots\cdots\cdots\cdots(2)\\
+\lambda_1^3+\lambda_2^3+\lambda_3^3+\lambda_4^3=3 & \cdots\cdots\cdots\cdots(3)\\
+\lambda_1^4+\lambda_2^4+\lambda_3^4+\lambda_4^4=4 & \cdots\cdots\cdots\cdots(4)
+\end{cases}
+\]
+由(1)和(2)得 $a_2=\lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_1\lambda_4+\lambda_2\lambda_3+\lambda_2\lambda_4+\lambda_3\lambda_4=-\dfrac12$. 由(1)两边立方得
+\begin{align*}
+1={}&\lambda_1^3+\lambda_2^3+\lambda_3^3+\lambda_4^3+3\lambda_1^2(\lambda_2+\lambda_3+\lambda_4)\\
+&+3\lambda_2^2(\lambda_1+\lambda_3+\lambda_4)+3\lambda_3^2(\lambda_1+\lambda_2+\lambda_4)+3\lambda_4^2(\lambda_1+\lambda_2+\lambda_3)-6a_1
+\end{align*}
+再由(1)(2)(3)，可以得到
+\[
+1=3+3\bigl(\lambda_1^2+\lambda_2^2+\lambda_3^2+\lambda_4^2\bigr)-3\bigl(\lambda_1^3+\lambda_2^3+\lambda_3^3+\lambda_4^3\bigr)-6a_1,\quad a_1=-\frac16
+\]
+最后，由 $p(\lambda)=\lambda^4-\lambda^3-\dfrac12\lambda^2-\dfrac16\lambda+a_0$，得 $\begin{cases}p(\lambda_1)=0\\ \quad\vdots\\ p(\lambda_4)=0\end{cases}$ 相加得
+\[
+4-3-\frac12\times 2-\frac16\times 1+4a_0=0\Rightarrow a_0=\frac{1}{24},
+\]
+即 $|A|=\dfrac{1}{24}$.
+\end{examans}
+
+\section*{三、（本题 15 分）}
+\begin{examq}
+设 $A$ 为 $n$ 阶方阵，其 $n$ 个特征值皆为偶数。试证明关于 $X$ 的矩阵方程
+\[
+X+AX-XA^2=0
+\]
+只有零解。
+\end{examq}
+\begin{examans}
+设 $C=I+A$，$B=A^2$，$A$ 的 $n$ 个特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，则 $B$ 的 $n$ 个特征值为 $\lambda_1^2,\lambda_2^2,\cdots,\lambda_n^2$；$C$ 的 $n$ 个特征值为 $\mu_1=\lambda_1+1,\ \mu_2=\lambda_2+1,\ \cdots,\ \mu_n=\lambda_n+1$；$C$ 的特征多项式为
+\[
+p_C(\lambda)=(\lambda-\mu_1)(\lambda-\mu_2)\cdots(\lambda-\mu_n).
+\]
+若 $X$ 为 $X+AX-XA^2=0$ 的解，则有 $CX=XB$；进而有
+\[
+C^2X=XB^2,\ \cdots,\ C^kX=XB^k,\ \cdots,
+\]
+结果有 $0=p_C(C)X=Xp_C(B)=X(B-\mu_1I)\cdots(B-\mu_nI)$. 注意到 $B$ 的 $n$ 个特征值皆为偶数，而 $C$ 的 $n$ 个特征值皆为奇数，所以 $B-\mu_1I,\cdots,B-\mu_nI$ 皆为可逆矩阵，结果由
+\[
+0=X(B-\mu_1I)\cdots(B-\mu_nI)
+\]
+立即可得 $X=0$.
+\end{examans}
+
+\section*{四、（本题 15 分）}
+\begin{examq}
+数量 $\{a_n\}$ 满足关系式 $a_{n+1}=a_n+\dfrac{n}{a_n}$，$a_1>0$。
+
+求证：$\displaystyle\lim_{n\to\infty}n(a_n-n)$ 存在。
+\end{examq}
+\begin{examans}
+$a_2=a_1+\dfrac{1}{a_1}\ge 2$，若 $a_n\ge n$，则
+\[
+a_{n+1}-(n+1)=a_n+\frac{n}{a_n}-n-1=\left(1-\frac{1}{a_n}\right)(a_n-n)\ge 0
+\]
+故 $a_n\ge n$，$\forall n\ge 2$ 且 $a_n-n$ 单调递减.
+
+令 $b_n=n(a_n-n)$，则
+\begin{align*}
+b_{n+1}&=(n+1)(a_{n+1}-n-1)=(n+1)\left(a_n+\frac{n}{a_n}-n-1\right)\\
+&=(a_n-n)(n+1)\left(1-\frac{1}{a_n}\right)=\left(1+\frac1n\right)\left(1-\frac{1}{a_n}\right)b_n\\
+&=\left(1+\frac{a_n-n}{na_n}-\frac{1}{na_n}\right)b_n=(1+R_n)b_n
+\end{align*}
+其中 $R_n=\dfrac{a_n-n}{na_n}-\dfrac{1}{na_n}$，从而 $b_n=b_2\displaystyle\prod_{k=2}^{n-1}(1+R_k)$. 考察 $R_n$.
+\[
+|R_n|\le\left|\frac{a_n-n}{na_n}\right|+\frac{1}{na_n}\le\frac{1+|a_2-2|}{n^2},\quad n\ge 2.
+\]
+结果由 $\displaystyle\lim\prod_{k=2}^{n-1}(1+R_k)$ 存在知 $\displaystyle\lim_{n\to\infty}n(a_n-n)$ 存在.
+\end{examans}
+
+\section*{五、（本题 15 分）}
+\begin{examq}
+设 $f(x)$ 是 $[0,+\infty)$ 上有界连续函数，$h(x)$ 是 $[0,+\infty)$ 上连续函数，且
+\[
+\int_0^{+\infty}|h(t)|\dd t=a<1.
+\]
+构造函数序列：
+\begin{equation*}
+g_0(x)=f(x),\quad g_n(x)=f(x)+\int_0^x h(t)g_{n-1}(t)\dd t,\quad n=1,2,\cdots \tag{1}
+\end{equation*}
+求证：$\{g_n(x)\}$ 收敛于一个连续函数，并求极限函数。
+\end{examq}
+\begin{examans}
+记 $M=\sup|f(x)|$. 因而 $|g_0(x)|\le M$. 假设
+\[
+|g_{n-1}(x)|\le\bigl(1+a+\cdots+a^{n-1}\bigr)M.
+\]
+由(1)可得
+\begin{align*}
+|g_n(x)|&\le|f(x)|+\int_0^x|h(t)|\,|g_{n-1}(t)|\dd t\\
+&\le M+\int_0^{+\infty}|h(t)|\bigl(1+a+\cdots+a^{n-1}\bigr)M\dd t\\
+&=M+a\bigl(1+a+\cdots+a^{n-1}\bigr)M=\bigl(1+a+\cdots+a^{n-1}+a^n\bigr)M
+\end{align*}
+因此 $|g_n(x)|\le\dfrac{1-a^{n+1}}{1-a}M$. 由(1)可得
+\[
+g_n(x)-g_{n-1}(x)=\int_0^x h(t)\bigl[g_{n-1}(t)-g_{n-2}(t)\bigr]\dd t,
+\]
+由此可得 $\sup|g_n(x)-g_{n-1}(x)|\le a\sup|g_{n-1}(t)-g_{n-2}(t)|$，从而
+\[
+\sup|g_n(x)-g_{n-1}(x)|\le a^{n-1}\sup|g_1(t)-g_0(t)|\le a^nM
+\]
+由于 $a\in[0,1)$，从上面的这个式子可以知道函数项级数 $\displaystyle\sum_{n=1}^{+\infty}\bigl(g_n(x)-g_{n-1}(x)\bigr)$ 在 $[0,+\infty)$ 上一致收敛，即函数列 $\{g_n(x)\}$ 在 $[0,+\infty)$ 上一致收敛. 因为函数列的每一项都连续，因而其极限函数 $g(x)$ 也是连续函数.
+
+在(1)的两边取极限，有
+\begin{equation*}
+g(x)=f(x)+\int_0^x h(t)g(t)\dd t, \tag{2}
+\end{equation*}
+记 $\varphi(x)=\displaystyle\int_0^x h(t)g(t)\dd t$，$H(x)=\displaystyle\int_0^x h(t)\dd t$ 则两个函数可导，且
+\[
+\varphi'(x)=h(x)g(x),\quad H'(x)=h(x).
+\]
+由(2)可得
+\[
+\varphi'(x)-h(x)\varphi(x)=h(x)f(x).
+\]
+因而 $\bigl[e^{-H(x)}\varphi(x)\bigr]'=e^{-H(x)}h(x)f(x)$. 两边同时积分，得
+\[
+e^{-H(x)}\varphi(x)=\int_0^x e^{-H(t)}h(t)f(t)\dd t.
+\]
+即 $\varphi(x)=e^{H(x)}\displaystyle\int_0^x e^{-H(t)}h(t)f(t)\dd t$. 将其代入(2)就可以得到
+\[
+g(x)=f(x)+e^{H(x)}\int_0^x e^{-H(t)}h(t)f(t)\dd t.
+\]
+\end{examans}
+
+\section*{六、（本题 20 分）}
+\begin{examq}
+设 $f(x)$ 是 $R$ 上有下界或者有上界的连续函数且存在正数 $a$ 使得
+\[
+f(x)+a\int_{x-1}^x f(t)\dd t\quad\text{为常数。}
+\]
+求证：$f(x)$ 必为常数。
+\end{examq}
+\begin{examans}
+不妨设 $f(x)$ 有下界. 设
+\[
+m=\inf_{x\in R}f(x),\quad g(x)=f(x)-m,
+\]
+则 $g(x)$ 为非负连续函数，且
+\begin{equation*}
+A=g(x)+a\int_{x-1}^x g(t)\dd t \tag{1}
+\end{equation*}
+为非负函常数.
+
+由(1)知 $g(x)$ 时可微函数，且
+\[
+g'(x)+a\bigl(g(x)-g(x-1)\bigr)=0.
+\]
+由此，$\bigl[e^{ax}g(x)\bigr]'=ae^{ax}g(x-1)\ge 0$. 这说明 $e^{ax}g(x)$ 是递增函数. 由(1)可得
+\begin{align*}
+A&=g(x)+a\int_{x-1}^x e^{at}g(t)e^{-at}\dd t\le g(x)+ae^{ax}g(x)\int_{x-1}^x e^{-at}\dd t\\
+&=g(x)+e^{ax}g(x)\left(e^{-a(x-1)}-e^{-ax}\right)=e^ag(x)
+\end{align*}
+由此可得 $g(x)\ge Ae^{-a}$.
+
+由 $g(x)$ 的定义可知，$g(x)$ 的下确界为 0，因此 $A=0$. 再根据(1)可知 $g(x)$ 恒等于 0，即 $f(x)$ 为常数.
+\end{examans}
+
+\end{document}

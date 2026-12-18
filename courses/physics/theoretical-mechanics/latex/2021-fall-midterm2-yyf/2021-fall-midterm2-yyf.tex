@@ -1,0 +1,466 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年秋季学期理论力学第二次期中试卷（袁业飞班）}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+% panel 1: half-plane attractive potential
+\begin{scope}
+\draw (-1.5,0)--(1.5,0);
+\draw[dashed] (0,-1.3)--(0,1.3);
+\node[font=\scriptsize,align=left] at (0.85,0.85) {potential\\$V=0$};
+\node[font=\scriptsize,align=left] at (-0.85,-0.55) {potential\\$V=-V_1$};
+\fill (-1.2,1.0) circle (1.5pt);
+\draw[thick,->] (-1.2,1.0)--(-0.6,0.5);
+\draw[thick] (-0.6,0.5)--(0,0);
+\node[font=\scriptsize] at (-0.75,0.3) {$v_0$};
+\node[font=\scriptsize] at (-0.2,0.55) {$\theta_0$};
+\draw[thick,->] (0,0)--(0.35,-0.75);
+\draw[thick] (0.35,-0.75)--(0.55,-1.2);
+\fill (0.55,-1.2) circle (1.5pt);
+\node[font=\scriptsize] at (0.6,-0.6) {$v_1$};
+\node[font=\scriptsize] at (0.15,-0.7) {$\theta_1$};
+\end{scope}
+% panel 2: spherical attractive potential
+\begin{scope}[xshift=4.4cm]
+\draw (0,0) circle (1);
+\draw[dashed] (-2.1,0)--(2.1,0);
+\draw[thick,->] (-2.1,0.6)--(-1.3,0.6);
+\draw[thick] (-1.3,0.6)--(-0.8,0.6);
+\draw[dashed] (-0.8,0.6)--(0.6,0.6);
+\draw[thick] (-0.8,0.6)--(0.998,0.055);
+\draw[thick,->] (0.998,0.055)--(2.08,-0.67);
+\draw[dashed] (0,0)--(-1.2,0.9);
+\draw[dashed] (0,0)--(1.4,0.077);
+\draw[<->] (-1.8,0)--(-1.8,0.6) node[midway,left,font=\scriptsize] {$b$};
+\node[font=\scriptsize] at (-0.95,0.95) {$\theta_0$};
+\node[font=\scriptsize] at (-0.45,0.25) {$\theta_1$};
+\node[font=\scriptsize] at (1.45,0.45) {$\Theta$};
+\node[font=\scriptsize] at (-1.5,-0.6) {$V=0$};
+\node[font=\scriptsize] at (0.1,-0.5) {$V=-V_1$};
+\end{scope}
+% panel 3: coupled pendulums
+\begin{scope}[xshift=7.6cm,yshift=1.1cm]
+\draw (0,0)--(3.2,0);
+\draw[dashed] (0.9,0)--(0.9,-2.3);
+\draw[dashed] (2.6,0)--(2.6,-2.3);
+\draw[thick] (0.9,0)--(0.4,-2.2);
+\draw[thick] (2.6,0)--(2.1,-2.2);
+\fill (0.4,-2.2) circle (2pt) node[left,font=\scriptsize] {$m$};
+\fill (2.1,-2.2) circle (2pt) node[right,font=\scriptsize] {$m$};
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}] (0.45,-2.2)--(2.05,-2.2);
+\draw[->] (0.9,-0.6) arc (-90:-102.8:0.6);
+\draw[->] (2.6,-0.6) arc (-90:-102.8:0.6);
+\node[font=\scriptsize] at (0.65,-0.85) {$\theta_1$};
+\node[font=\scriptsize] at (2.35,-0.85) {$\theta_2$};
+\node[font=\scriptsize] at (0.85,-1.2) {$l$};
+\node[font=\scriptsize] at (2.55,-1.2) {$l$};
+\end{scope}
+\end{tikzpicture}
+
+{\small 图 1：第 3 题：粒子分别入射到半无限大平面吸引势场以及球形吸引势场中。第 4 题：耦合双单摆。}
+\end{center}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{诺特（Noether）定理（20 分）}。质量为 $m$，带电量为 $e$ 的电荷在均匀磁场中运动，磁场方向为 $z$ 方向，磁场强度为 $B$，则该电荷的拉格朗日量为：
+\[
+L=\frac12 m\left(\dot x^2+\dot y^2+\dot z^2\right)+\frac{eB}{2c}\left(x\dot y-y\dot x\right).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 说明该系统沿着任一方向平行移动都保持不变，并找到相应的运动积分；
+\item 说明该系统存在沿着 $z$ 轴转动的对称性，并找到相应的运动积分。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\[
+p_x=\frac{\partial L}{\partial\dot x}=m\dot x-\frac{eB}{2c}y,\quad
+p_y=\frac{\partial L}{\partial\dot y}=m\dot y+\frac{eB}{2c}x,\quad
+p_z=\frac{\partial L}{\partial\dot z}=m\dot z
+\]
+(a) 作如下操作：沿着任一方向 $(\alpha,\beta,\gamma)$ 平行移动，即：
+\[
+x_\epsilon=x+\alpha\epsilon,\quad y_\epsilon=y+\beta\epsilon,\quad z_\epsilon=z+\gamma\epsilon
+\]
+因此：
+\[
+\delta x=\alpha,\quad \delta y=\beta,\quad \delta z=\gamma,\quad \delta\dot x=\delta\dot y=\delta\dot z=0
+\]
+在此平行移动操作下，
+\[
+\delta L=\frac{d}{dt}\frac{eB}{2c}\left(\alpha y-\beta x\right)\equiv\frac{d}{dt}l
+\]
+最终 Noether 荷为：
+\[
+Q=p_x\delta x+p_y\delta y+p_z\delta z-l=\left(m\dot x-\frac{eB}{c}y\right)\alpha+\left(m\dot y+\frac{eB}{c}x\right)\beta+m\dot z\gamma
+\]
+因为 $(\alpha,\beta,\gamma)$ 任意，因此：
+\[
+m\dot x-\frac{eB}{c}y=const.,\quad m\dot y+\frac{eB}{c}x=const.,\quad m\dot z=const.
+\]
+(b) 绕 $z$ 轴作转动操作，即：
+\[
+x_\epsilon=x\cos\epsilon+y\sin\epsilon,\quad y_\epsilon=-x\sin\epsilon+y\cos\epsilon,\quad z_\epsilon=z
+\]
+则：
+\[
+\delta x=y,\quad\delta y=-x,\quad\delta z=0;\quad \delta\dot x=\dot y,\quad\delta\dot y=-\dot x,\quad\delta\dot z=0.
+\]
+易证，在此转动操作下，
+\[
+\delta L=m(\dot x\delta\dot x+\dot y\delta\dot y+\dot z\delta\dot z)+\frac{eB}{2c}\left(\delta x\dot y+x\delta\dot y-\delta y\dot x-y\delta\dot x\right)=0
+\]
+最终 Noether 荷为：
+\[
+Q=p_x\delta x+p_y\delta y+p_z\delta z=m(x\dot y-x\dot y)-\frac{eB}{2c}(x^2+y^2)
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{有心力场中的运动（20 分）}。讨论质量为 $m$ 的检验粒子在三维的谐振子势场中运动。势能函数为：
+\[
+V(r)=\frac12 m\omega^2r^2
+\]
+根据系统的对称性，请采用球坐标求解如下的问题。
+\begin{enumerate}[label=(\alph*)]
+\item 试通过积分形式的轨道方程，得到粒子的轨道方程为：
+\[
+\frac{L^2}{mE}\frac{1}{r^2}=1+\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2\left(\theta-\theta_0\right)
+\]
+其中 $E,L$ 为能量和角动量。
+\item 试说明该轨道为几何中心为力心 $(r=0)$ 的椭圆轨道，并证明：
+\[
+E=\frac12 m\omega^2(a^2+b^2),\quad L=m\omega ab
+\]
+其中 $a,b$ 为椭圆的半长轴和半短轴。
+\item 证明轨道周期为：$T=2\pi/\omega$，并通过积分轨道公式，得到 $r=r(t)$ 的表达式如下：
+\[
+r^2=\frac{E}{m\omega^2}\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2\omega\left(t-t_0\right)\right]
+\]
+\end{enumerate}
+\textbf{附：可能用到的积分：}$\displaystyle\int^x\frac{dx'}{\sqrt{a^2-x'^2}}=-\cos^{-1}\left(\frac{x}{a}\right)$\textbf{。令 $x'=a\cos\Theta$，很容易得到该积分。}
+\end{examq}
+\begin{examans}
+(a)
+\[
+\theta-\theta_0=\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{2mV(r)}{L^2}}}
+=\int_{r_0}^{r}\frac{dr}{r^2\sqrt{\frac{2mE}{L^2}-\frac{1}{r^2}-\frac{m^2\omega^2r^2}{L^2}}}
+\]
+令：$u=1/r$，
+\[
+\begin{aligned}
+\theta-\theta_0&=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{2mE}{L^2}u^2-u^4-\frac{m^2\omega^2}{L^2}}}\\
+&=-\int_{u_0}^{u}\frac{u\,du}{\sqrt{\frac{m^2E^2}{L^4}\left(1-\frac{\omega^2L^2}{E^2}\right)-\left(u^2-\frac{mE}{L^2}\right)^2}}
+\end{aligned}
+\]
+令：
+\[
+u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos\Theta
+\]
+易得：
+\[
+\theta-\theta_0=\frac12(\Theta-\Theta_0)
+\]
+因此：
+\[
+u^2-\frac{mE}{L^2}=\frac{mE}{L^2}\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2(\theta-\theta_0)
+\]
+注意，其中 $\Theta_0$ 已经吸收到 $\theta_0$ 中去了。进一步整理得：
+\[
+\frac{L^2}{mE}\frac{1}{r^2}=1+\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2(\theta-\theta_0)
+\]
+(b) 在上式中，令：
+\[
+x=r\cos(\theta-\theta_0),\quad y=r\sin(\theta-\theta_0)
+\]
+则轨道方程改写为：
+\[
+\frac{L^2}{mE}=\left[1+\sqrt{1-\frac{\omega^2L^2}{E^2}}\right]x^2+\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2}}\right]y^2
+\]
+显然，该方程为椭圆方程，椭圆的半长轴和半短轴分别为：
+\[
+a^2=\frac{L^2/mE}{1-\sqrt{1-\omega^2L^2/E^2}},\quad
+b^2=\frac{L^2/mE}{1+\sqrt{1-\omega^2L^2/E^2}}
+\]
+易得：
+\[
+a^2b^2=\frac{L^2}{m^2\omega^2},\quad \frac{1}{a^2}+\frac{1}{b^2}=\frac{2mE}{L^2}
+\]
+因此：
+\[
+E=\frac12 m\omega^2(a^2+b^2),\quad L=m\omega ab
+\]
+(c) 根据开普勒第二定律，即角动量守恒定律有（$T$ 为轨道周期）：
+\[
+\frac{\pi ab}{T}=\frac{L}{2m}=\frac{m\omega ab}{2m}=\frac{\omega ab}{2}
+\]
+因此：
+\[
+T=\frac{2\pi}{\omega}
+\]
+\[
+t-t_0=\int_{r_0}^{r}\frac{dr}{v}=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m}-\frac{L^2}{m^2r^2}-\omega^2r^2}}
+\]
+无量纲化，即：
+\[
+2\omega(t-t_0)=\int_{r_0}^{r}\frac{dr}{\sqrt{\frac{2E}{m\omega^2}-\frac{L^2}{m^2\omega^2r^2}-r^2}}
+=\int_{r_0}^{r}\frac{dr}{\sqrt{(a^2+b^2)^2-\frac{a^2b^2}{r^2}-r^2}}
+\]
+令：$s=r^2$，整理得：
+\[
+2\omega(t-t_0)=\int_{s_0}^{s}\frac{ds}{\sqrt{\frac14(a^2-b^2)^2-[s-\frac12(a^2+b^2)]^2}}
+\]
+令：
+\[
+s-\frac12(a^2+b^2)=-\frac12\cos\Theta
+\]
+积分上式得到：
+\[
+2\omega(t-t_0)=\Theta-\Theta_0
+\]
+因此，得到（$\Theta_0$ 已吸收到 $t_0$ 中）：
+\[
+\begin{aligned}
+r^2&=\frac12(a^2+b^2)-\frac12\cos 2\omega(t-t_0)\\
+&=\frac{E}{m\omega^2}\left[1-\sqrt{1-\frac{\omega^2L^2}{E^2}}\cos 2\omega\left(t-t_0\right)\right]
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{弹性碰撞（20 分）}。
+\begin{enumerate}[label=(\alph*)]
+\item 考虑一个能量为 $E$ 的粒子从势能为零的上半平面入射到势能为 $-V_1$（吸引势）的下半平面。试证明粒子的折射规律类似光的折射定律，满足：
+\[
+\sin\theta_0=n\sin\theta_1
+\]
+其中 $\theta_0,\theta_1$ 分别为入射角和折射角，$n=\sqrt{1+V_1/E}$ 为等效的折射率（提示：从水平和垂直两个方向的能量和动量守恒考虑）。
+\item 考虑粒子入射到一个球形的吸引势场（对 $r\le a$，$V(r)=-V_1$；$r>a$，$V(r)=0$；）中。如果入射粒子的碰撞参数为 $b$，证明散射角 $\Theta$ 与碰撞参数 $b$ 满足如下的关系：
+\[
+\frac{b^2}{a^2}=\frac{n^2\sin^2\Theta/2}{n^2+1-2n\cos\Theta/2}
+\]
+\item 计算粒子入射到球形吸引势场中的微分散射截面 $d\sigma/d\Omega$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(a) 水平方向的动量守恒给出：
+\[
+v_0\sin\theta_0=v_1\sin\theta_1
+\]
+垂直方向的能量守恒给出：
+\[
+E=\frac12 mv_0^2=\frac12 mv_1^2-V_1
+\]
+根据上两式，易得：
+\[
+\frac{\sin\theta_0}{\sin\theta_1}=\frac{v_1}{v_0}=\sqrt{1+\frac{V_1}{E}}\equiv n
+\]
+(b) 根据“折射定律”有：
+\[
+\sin\theta_0=\frac{b}{a},\quad \sin\theta_1=\frac1n\sin\theta_0=\frac{b}{na}
+\]
+散射角 $\Theta$ 为：
+\[
+\Theta=2(\theta_0-\theta_1)
+\]
+即：
+\[
+\begin{aligned}
+\cos(\Theta/2)&=\cos\theta_0\cos\theta_1+\sin\theta_0\sin\theta_1\\
+&-\sqrt{1-\frac{b^2}{a^2}}\sqrt{1-\frac{b^2}{n^2a^2}}+\frac{b^2}{na^2}.
+\end{aligned}
+\]
+根据上式，整理得到：
+\[
+\frac{b^2}{a^2}=\frac{n^2\sin^2\Theta/2}{n^2+1-2n\cos\Theta/2}
+\]
+(c) 微分散射截面的定义为：
+\[
+\frac{d\sigma}{d\Omega}=\frac{b}{\sin\Theta}\left|\frac{db}{d\Theta}\right|
+\]
+最终得到：
+\[
+\frac{d\sigma}{d\Omega}=\frac{n^2a^2}{4\cos(\Theta/2)}\frac{(n\cos(\Theta/2)-1)(n-\cos(\Theta/2))}{\left(n^2+1-2n\cos(\Theta/2)\right)^2}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{微振动（20 分）}。两个全同的单摆通过一个弹簧耦合在一起。单摆的摆长为 $l$，质量为 $m$。弹簧的倔强系数为 $k$，弹簧的原长等于两个单摆之间的距离，也就是说，两个单摆处在铅垂线方向时，就是系统的平衡位置。试求该系统微振动的频率，以及相应的简正坐标。
+\end{examq}
+\begin{examans}
+如图所示，选用 $(\theta_1,\theta_2)$ 为广义坐标，则近似到二阶小量，系统的动能和势能分别为：
+\[
+\begin{aligned}
+T&=\frac12 ml^2(\dot\theta_1^{\,2}+\dot\theta_2^{\,2})\\
+V&=\frac12 mgl(\theta_1^2+\theta_2^2)+\frac12 kl^2(\theta_1-\theta_2)^2
+\end{aligned}
+\]
+动力学方程为：
+\[
+\begin{bmatrix} ml^2 & 0\\ 0 & ml^2\end{bmatrix}
+\begin{bmatrix}\ddot\theta_1\\ \ddot\theta_2\end{bmatrix}
++\begin{bmatrix} mgl+kl^2 & -kl^2\\ -kl^2 & mgl+kl^2\end{bmatrix}
+\begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=0
+\]
+假设试探解的形式为：
+\[
+\begin{bmatrix}\theta_1\\ \theta_2\end{bmatrix}=\begin{bmatrix}c_1\\ c_2\end{bmatrix}\cos(\omega t+\varphi)
+\]
+代入到动力学方程中，得到本征的振动频率为：
+\[
+\omega_1=\sqrt{\frac{g}{l}},\quad \omega_2=\sqrt{\frac{g}{l}+\frac{2k}{m}}
+\]
+以及最终的振动解为：
+\[
+\begin{aligned}
+\theta_1(t)&=a\cos\left(\omega_1t+\varphi_1\right)+b\cos\left(\omega_2t+\varphi_2\right)\\
+\theta_2(t)&=a\cos\left(\omega_1t+\varphi_1\right)-b\cos\left(\omega_2t+\varphi_2\right)
+\end{aligned}
+\]
+进一步得到简正坐标：
+\[
+\begin{aligned}
+a\cos\left(\omega_1t+\varphi_1\right)&=\frac12\left(\theta_1+\theta_2\right)\equiv\xi_1(t)\\
+b\cos\left(\omega_2t+\varphi_2\right)&=\frac12\left(\theta_1-\theta_2\right)\equiv\xi_2(t)
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{哈密顿力学（20 分）}。在无摩擦的光滑水平面内有一半径为 $R$、圆心固定的圆盘，以角速度 $\omega$ 绕圆心转动，在转盘边缘挂了一长度为 $l$、质量可以忽略的轻杆，杆的末端挂了一质量为 $m$ 的小球（像个单摆）。
+\begin{enumerate}[label=(\alph*)]
+\item 写出小球 $m$ 的哈密顿量（哈密顿函数）$H$；
+\item 通过哈密顿正则方程，讨论在随着圆盘一起转动的参考系中，该小球的运动可以等价于在加速度为 $g=\omega^2R$ 的引力场中的运动（等效原理！）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+第一次期中考试的时候，我们得到粒子的动能：
+\[
+L=T=\frac12 m\left(\dot x^2+\dot y^2\right)=\frac12 m\left[R^2\omega^2+2R\ell\omega(\omega+\dot\theta)\cos\theta+\ell^2(\omega+\dot\theta)^2\right]
+\]
+正则动量为：
+\[
+p_\theta=\frac{\partial L}{\partial\dot\theta}=mR\ell\omega\cos\theta+m\ell^2(\omega+\dot\theta)
+\]
+反解得：
+\[
+\dot\theta=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega
+\]
+经过勒让德变换，得到系统的哈密顿量：
+\[
+H=P_\theta\dot\theta-L=\frac{P_\theta^2}{2ml}-\left(\frac{R}{l}\cos\theta+1\right)\omega P_\theta+\frac12 m\omega^2R^2(\cos^2\theta-1)
+\]
+代入哈密顿正则方程，得到：
+\[
+\begin{aligned}
+\dot\theta&=\frac{\partial H}{\partial p_\theta}=\frac{p_\theta}{ml^2}-\left(\frac{R}{l}\cos\theta+1\right)\omega\\
+\dot p_\theta&=-\frac{\partial H}{\partial\theta}=-mR\omega^2l\sin\theta-mR\omega l\sin\theta\,\dot\theta
+\end{aligned}
+\]
+两式联立得：
+\[
+ml^2\ddot\theta=-mR\omega^2l\sin\theta
+\]
+次方程与单摆运动方程一致，等价的重力加速度为：
+\[
+g=R\omega^2
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

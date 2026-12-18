@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2016 年硕士研究生入学考试信号与系统试卷}
+
+\section*{一、简答题（每小题 5 分，共 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+对于输入输出关系 $y[n]=\sum\limits_{k=n-2}^{n+2}x[k]$ 描述的系统，判断系统的记忆性、线性、时不变性、因果性、稳定性（无需说明理由）。
+\end{examq}
+\item
+\begin{examq}
+信号 $x(t)$ 的傅里叶频谱为 $X(j\omega)$，那么信号 $x(t)$ 的偶分量 $x_e(t)$、奇分量 $x_o(t)$ 各自的频谱与 $X(j\omega)$ 有什么关系？
+\end{examq}
+\item
+\begin{examq}
+对信号 $x(t)=[\sin(5\pi t)/(\pi t)]^2$ 进行采样的奈奎斯特频率 $\omega_s$ 和奈奎斯特间隔 $T_s$ 是多少？
+\end{examq}
+\item
+\begin{examq}
+对于长度为 $N$ 的有限长序列 $x[n],\ n=0,1,2,\cdots,N-1$，试问对 $x[n]$ 进行 $N$ 点 DFT 运算所得到的序列 $X(k)$ 与 $x[n]$ 的傅里叶频谱 $X(e^{j\Omega})$ 有何关系？对该序列 $x[n]$ 以周期 $N$ 左右无限延拓构成周期序列 $\tilde{x}[n]$，试问 $\tilde{x}[n]$ 的傅里叶级数系数 $F_k$ 与 $X(k)$ 有何关系？
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（每小题 8 分，共 40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+求信号 $x(t)=u(t)-u(t-2)$ 与 $y(t)=\cos(\pi t)[u(t)-u(t-2)]$ 的互相关函数 $R_{xy}(t)$。
+\end{examq}
+\item
+\begin{examq}
+求频率响应为 $H(\omega)=\omega^2/(5-\omega^2+2\mathrm{j}\omega)$ 的连续时间因果 LTI 系统的单位阶跃响应 $s(t)$。
+\end{examq}
+\item
+\begin{examq}
+试求 $X(z)=(z^2+1)/(z^2+z-2),\ 1<|z|<2$ 的逆 Z 变换。
+\end{examq}
+\item
+\begin{examq}
+已知 $X(z)$ 为序列 $x[n]$ 的 Z 变换，$X(z)=Z\{x[n]\}$。试求以下序列的 Z 变换，要求用 $X(z)$ 表达：1）$x[-n]$；2）$x^*[n]$。
+\end{examq}
+\item
+\begin{examq}
+差分方程 $y[n]-0.5y[n-1]=x[n]$ 描述一个起始松弛的离散时间系统，试求当输入信号 $x[n]=1+(-1)^n,\ -\infty<n<\infty$ 时系统的输出 $y[n]$。
+\end{examq}
+\end{enumerate}
+
+\section*{三、（共 15 分）}
+\begin{examq}
+在长途电话通信中，由于传输线与发射机和接收机阻抗不匹配，会导致信号在接收端和发射端来回地反射，这种传输系统可用一个因果 LTI 系统来模拟，其单位冲激响应
+\[
+h(t)=\sum_{k=0}^{\infty}\alpha^{2k+1}\delta(t-T-2kT),
+\]
+其中，$\alpha$ 和 $T$ 为从发射机到接收机信号的单程传输衰减和传播时间，且 $0<\alpha<1$。试求：
+\begin{enumerate}
+\item 该系统的系统函数和收敛域；（3 分）
+\item 画出该系统及其逆系统的零、极点图，试问它们是全极点系统还是全零点系统？（6 分）
+\item 试求这个逆系统的单位冲激响应，并写出它的微分方程表示；（3 分）
+\item 如果只考虑单位冲激响应 $h(t)$ 中的前两项，重做 3 小题。（3 分）
+\end{enumerate}
+\end{examq}
+
+\section*{四、（共 20 分）}
+\begin{examq}
+图 4.1 所示的连续时间 LTI 系统，其中子系统 5 是图 4.2 所示 RC 积分电路，时间常数 $\tau=RC=10$（微秒）；已知 $h_1(t)=\sin(10\pi t)/(\pi t)$，
+\[
+H_2(\omega)=\begin{cases}\mathrm{e}^{-\mathrm{j}0.2\omega}, & |\omega|<10\pi\\ 0, & |\omega|>10\pi\end{cases},\qquad
+h_3(t)=\begin{cases}1/(\pi t), & t\neq 0\\ 0, & t=0\end{cases},\qquad
+H_4(\omega)=\begin{cases}-\mathrm{j}, & \omega>0\\ \ \ \mathrm{j}, & \omega<0\end{cases}.
+\]
+在比较精确的工程近似情况下，试求：
+\begin{enumerate}
+\item 整个系统的频率响应 $H(j\omega)$，概画出它的幅频响应和相频响应波形；（15 分）
+\item 当输入 $x(t)=\sum\limits_{l=-\infty}^{\infty}\{u(t-0.4l)-u(t-0.2-0.4l)\}$ 时，求系统的输出 $y(t)$。（5 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
+\begin{tikzpicture}[>=Latex,baseline=(current bounding box.center),
+  blk/.style={draw,minimum height=0.6cm,inner sep=3pt},
+  adder/.style={draw,circle,inner sep=0pt,minimum size=0.55cm}]
+\node[blk] (h1) at (2.4,0) {$h_1(t)$};
+\node[adder] (s1) at (4.4,0) {$+$};
+\node[blk] (h3) at (4.4,-1.05) {$h_3(t)$};
+\node[blk] (h4) at (4.4,-2.05) {$H_4(\omega)$};
+\node[adder] (s2) at (4.4,-3.1) {$+$};
+\node[blk] (h2) at (2.4,-3.1) {$H_2(\omega)$};
+\node[blk] (sys5) at (7.2,-1.5) {系统 5};
+\draw[->] (0,0) -- (h1.west);
+\draw (1.1,0) -- (1.1,-3.1);
+\draw[->] (1.1,-3.1) -- (h2.west);
+\draw[->] (h1.east) -- (s1.west);
+\draw[->] (h2.east) -- (s2.west);
+\draw[->] (s2.north) -- (h4.south);
+\draw[->] (h4.north) -- (h3.south);
+\draw[->] (h3.north) -- (s1.south);
+\draw[->] (s1.east) -- (9.2,0);
+\draw[->] (7.2,0) -- (sys5.north);
+\draw (sys5.south) -- (7.2,-3.1);
+\draw[->] (7.2,-3.1) -- (s2.east);
+\node[below] at (0.35,-0.05) {$x(t)$};
+\node[left] at (7.15,-0.6) {$x_5(t)$};
+\node[left] at (7.15,-2.2) {$y_5(t)$};
+\node[below] at (8.9,-0.1) {$y(t)$};
+\end{tikzpicture}
+&
+\begin{circuitikz}[baseline=(current bounding box.center)]
+\draw (0,0) -- (0.5,0) to[generic, l_=$R$] (1.6,0) -- (3.6,0);
+\draw (2.3,0) to[C] (2.3,-2.6);
+\draw (0,-2.6) -- (3.6,-2.6);
+\node at (1.6,-1.3) {$C$};
+\node at (0.25,-0.35) {$+$};
+\node at (0.25,-0.95) {$x_5(t)$};
+\node at (0.25,-2.25) {$-$};
+\node at (3.35,-0.35) {$+$};
+\node at (3.35,-0.95) {$y_5(t)$};
+\node at (3.35,-2.25) {$-$};
+\end{circuitikz}
+\\[4pt]
+\textbf{图 4.1} & \textbf{图 4.2}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\section*{五、（共 20 分）}
+\begin{examq}
+在图 5 所示的离散时间系统中，子系统 $H_1(e^{j\Omega})$ 的单位冲激响应为
+\[
+h_1[n]=\frac{\sin(\pi n/3)\sin(\pi n/6)}{\pi n^2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,
+  mult/.style={draw,circle,inner sep=0pt,minimum size=0.6cm}]
+\node (x) at (0,0) {$x[n]$};
+\node[mult] (m1) at (2.2,0) {$\times$};
+\node[draw,minimum height=0.75cm,inner sep=4pt] (H) at (4.7,0) {$H_1(e^{j\Omega})$};
+\node[mult] (m2) at (7.2,0) {$\times$};
+\node (y) at (9.2,0) {$y[n]$};
+\draw[->] (x.east) -- (m1.west);
+\draw[->] (m1.east) -- (H.west);
+\draw[->] (H.east) -- (m2.west);
+\draw[->] (m2.east) -- (y.west);
+\node (c) at (0,-1.2) {$(-1)^n$};
+\draw (c.east) -- (7.2,-1.2);
+\draw[->] (2.2,-1.2) -- (m1.south);
+\draw[->] (7.2,-1.2) -- (m2.south);
+\end{tikzpicture}
+
+\textbf{图 5}
+\end{center}
+\begin{enumerate}
+\item 求整个系统的单位冲激响应 $h[n]$；（5 分）
+\item 画出整个系统频率响应 $H(e^{j\Omega})$ 的频率响应特性曲线，并判断它是什么类型（低通、高通、带通等）的滤波器；（7 分）
+\item 当系统的输入
+\[
+x[n]=\sum_{k=-\infty}^{\infty}\delta[n-2k]\mathrm{e}^{\mathrm{j}k\pi}+\sum_{k=0}^{2}2^{-k}\cos(\pi kn/3)+\sin\left(\frac{(31n-1)\pi}{12}\right)
+\]
+时，求系统的输出 $y[n]$。（8 分）
+\end{enumerate}
+\end{examq}
+
+\section*{六、（共 25 分）}
+\begin{examq}
+微分方程 $y''(t)+5y'(t)+6y(t)=x''(t)-3x'(t)+2x(t)$ 所描述的因果连续时间系统的起始条件为 $y(0_-)=1,\ y'(0_-)=-1$。
+\begin{enumerate}
+\item 试求该微分方程所描述的 LTI 系统的系统函数 $H(s)$，并画出 $H(s)$ 在 $s$ 平面的零极点分布和收敛域；（5 分）
+\item 给出该 LTI 系统使用积分器等实现的并联型、级联型实现结构；（6 分）
+\item 画出该 LTI 系统的幅频响应特性曲线和相频响应特性曲线；（6 分）
+\item 当输入 $x(t)=e^{-2t}u(t)$ 时，试求系统的零输入响应 $y_{zi}(t),\ t\geq 0$、零状态响应 $y_{zs}(t),\ t\geq 0$。（8 分）
+\end{enumerate}
+\end{examq}
+
+\section*{七、（共 10 分）}
+\begin{examq}
+已知一数字系统的系统函数为 $H(z)$，群延迟为 $\tau(\Omega)$。试证明：
+\[
+\tau(\Omega)=-\mathrm{Re}\left\{z\cdot\frac{dH(z)}{dz}\cdot\frac{1}{H(z)}\right\}\bigg|_{z=e^{j\Omega}}
+\]
+\end{examq}
+
+\end{document}

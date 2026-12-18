@@ -1,0 +1,1111 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：逻辑门 / MOS 管图元（像素坐标作图用） ===
+\usetikzlibrary{shapes.geometric}
+\tikzset{
+  lgate/.style={line width=0.6pt,fill=white},
+  jdot/.style={circle,fill,inner sep=0pt,minimum size=3.6pt},
+  pics/andg/.style={code={\draw[lgate] (0,-0.5) -- (0.8,-0.5) arc[start angle=-90,end angle=90,radius=0.5] -- (0,0.5) -- cycle;}},
+  pics/nandg/.style={code={\draw[lgate] (0,-0.5) -- (0.8,-0.5) arc[start angle=-90,end angle=90,radius=0.5] -- (0,0.5) -- cycle;\draw[lgate] (1.38,0) circle[radius=0.08];}},
+  pics/norg/.style={code={\draw[lgate] (0,0.5) .. controls (0.6,0.5) and (1.1,0.3) .. (1.35,0) .. controls (1.1,-0.3) and (0.6,-0.5) .. (0,-0.5) .. controls (0.2,-0.25) and (0.2,0.25) .. (0,0.5) -- cycle;\draw[lgate] (1.43,0) circle[radius=0.08];}},
+  pics/xorg/.style={code={\draw[lgate] (0.15,0.5) .. controls (0.75,0.5) and (1.25,0.3) .. (1.5,0) .. controls (1.25,-0.3) and (0.75,-0.5) .. (0.15,-0.5) .. controls (0.35,-0.25) and (0.35,0.25) .. (0.15,0.5) -- cycle;\draw[line width=0.6pt] (0,-0.5) .. controls (0.2,-0.25) and (0.2,0.25) .. (0,0.5);}},
+  pics/notg/.style={code={\draw[lgate] (0,-0.4) -- (0.9,0) -- (0,0.4) -- cycle;\draw[lgate] (0.98,0) circle[radius=0.08];}},
+}
+% MOS 管：#1 栅极板 x，#2 上端 y，#3 下端 y，#4 = p 或 n（y 轴向下的像素坐标）
+\newcommand{\mosfet}[4]{%
+  \pgfmathsetmacro{\mcx}{#1+7}\pgfmathsetmacro{\mrx}{#1+36}\pgfmathsetmacro{\mmy}{(#2+#3)/2}%
+  \draw (#1,#2-6) -- (#1,#3+6);
+  \draw (\mcx,#2-9) -- (\mcx,#2+7);
+  \draw (\mcx,\mmy-7) -- (\mcx,\mmy+7);
+  \draw (\mcx,#3-7) -- (\mcx,#3+9);
+  \draw (\mcx,#2) -- (\mrx,#2);
+  \draw (\mcx,#3) -- (\mrx,#3);
+  \draw (\mcx,\mmy) -- (\mrx,\mmy);
+  \ifx p#4\fill (\mcx+25,\mmy) -- (\mcx+13,\mmy-5) -- (\mcx+13,\mmy+5) -- cycle;
+  \else\fill (\mcx+3,\mmy) -- (\mcx+15,\mmy-5) -- (\mcx+15,\mmy+5) -- cycle;\fi
+}
+% 图 2：4 选 1 数据选择器框图（公共部分）
+\newcommand{\figMuxBase}{%
+  \draw (128,243) rectangle (497,405);
+  \foreach \x/\n in {203/0,250/1,303/2,358/3} {\node at (\x,270) {$D_{\n}$};}
+  \node at (425,270) {$S$};
+  \draw (428,237) circle[radius=6];
+  \node at (460,220) {$S'$};
+  \node at (152,300) {$A_0$};
+  \node at (152,352) {$A_1$};
+  \draw (92,297) -- (128,297); \node at (70,297) {$B$};
+  \draw (92,352) -- (128,352); \node at (70,352) {$A$};
+  \node at (305,385) {$Y$};
+  \draw (305,405) -- (305,440);
+}
+% 图 5：74163 框图（公共部分）
+\newcommand{\figCounterBase}{%
+  \draw (145,207) rectangle (683,522);
+  \foreach \x/\n in {270/0,362/1,460/2,557/3} {\node at (\x,247) {$D_{\n}$}; \node at (\x,490) {$Q_{\n}$};}
+  \node at (190,300) {$EP$};
+  \node at (190,365) {$ET$};
+  \draw (145,414) -- (162,428) -- (145,442);
+  \node[anchor=west] at (160,428) {$CLK$};
+  \node at (415,357) {74163};
+  \node at (648,300) {$C$};
+  \node at (640,365) {$LD$};
+  \node at (643,428) {$R_D$};
+  \draw (690,365) circle[radius=7];
+  \draw (690,428) circle[radius=7];
+}
+% 图 7(b)：CLK 与 A 波形（公共部分）
+\newcommand{\figWaveBase}{%
+  \node at (55,95) {$CLK$};
+  \draw (105,122) \foreach \k in {0,...,7} { -- ({168+127.3*\k},122) -- ({168+127.3*\k},28) -- ({232+127.3*\k},28) -- ({232+127.3*\k},122) } -- (1185,122);
+  \foreach \k in {1,...,8} {\node at ({168+127.3*(\k-1)+30},75) {\k};}
+  \foreach \k in {0,...,7} {\draw[densely dashed,line width=0.3pt] ({232+127.3*\k},122) -- ({232+127.3*\k},640);}
+  \node at (55,262) {$A$};
+  \draw (105,285) -- (135,285) -- (135,187) -- (517,187) -- (517,285) -- (708,285) -- (708,187) -- (1090,187) -- (1090,285) -- (1185,285);
+  \node at (50,450) {$Q_1$};
+  \node at (50,603) {$Q_2$};
+}
+% K 图框架（y 轴向下，单元格边长 1）
+\newcommand{\kmapframe}{%
+  \draw (0,0) rectangle (4,4);
+  \foreach \k in {1,2,3} {\draw (\k,0) -- (\k,4); \draw (0,\k) -- (4,\k);}
+  \draw (0,0) -- (-0.8,-0.8);
+  \node[font=\footnotesize] at (-0.2,-0.72) {$CD$};
+  \node[font=\footnotesize] at (-0.78,-0.22) {$AB$};
+  \foreach \cc/\l in {0/00,1/01,2/11,3/10} {\node[font=\footnotesize] at (\cc+0.5,-0.3) {\l};}
+  \foreach \rr/\l in {0/00,1/01,2/11,3/10} {\node[font=\footnotesize] at (-0.36,\rr+0.5) {\l};}
+}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年秋季学期数字逻辑电路期末试卷（A 卷）}
+
+\section*{一、逻辑函数化简与变换（本题 12 分）}
+
+\begin{examq}
+已知四变量函数 $Y_1$ 和 $Y_2$：
+\begin{align*}
+Y_1(A,B,C,D) &= \sum m(2,3,4,6,8,10,12,14)\text{；}\\
+Y_2(A,B,C,D) &= \sum m(0,1,2,5,7,8,12,14)+d(3,9,10)
+\end{align*}
+（1）求 $Y_1$ 的最简“与或非”式；（2）求 $Y_2$ 的最简“与或”式；
+
+（3）求复合函数 $Y_1\oplus Y_2$ 最小项之和的形式。
+\end{examq}
+\begin{examans}
+（1）（2）卡诺图如下（左为 $Y_1'$，右为 $Y_2$）：
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=-0.62cm]
+\kmapframe
+\node at (2,-1.15) {$Y_1'$};
+\foreach \r/\row in {0/{1,1,0,0},1/{0,1,1,0},2/{0,1,1,0},3/{0,1,1,0}} {
+  \foreach \v [count=\c from 0] in \row {\node at (\c+0.5,\r+0.5) {$\v$};}
+}
+\draw[red,thick] (0.1,0.12) rectangle (1.9,0.88);
+\draw[red,thick] (1.1,1.1) rectangle (2.9,2.82);
+\draw[red,thick] (1.16,2.18) rectangle (2.84,3.9);
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[x=0.62cm,y=-0.62cm]
+\kmapframe
+\node at (2,-1.15) {$Y_2$};
+\foreach \r/\row in {0/{1,1,\times,1},1/{0,1,1,0},2/{1,0,0,1},3/{1,\times,0,\times}} {
+  \foreach \v [count=\c from 0] in \row {\node at (\c+0.5,\r+0.5) {$\v$};}
+}
+\draw[red,thick] (0.08,0.1) rectangle (3.92,0.86);
+\draw[red,thick] (1.15,0.18) rectangle (2.85,1.9);
+\draw[red,thick] (-0.12,2.1) rectangle (0.85,3.9);
+\draw[red,thick] (3.15,2.1) rectangle (4.12,3.9);
+\end{tikzpicture}
+\end{center}
+
+（1）$Y_1'=A'B'C'+BD+AD$，故
+\[
+Y_1=(A'B'C'+BD+AD)'.
+\]
+
+（2）$Y_2=A'B'+AD'+A'D$.
+
+（3）$Y_1\oplus Y_2=\sum m(0,1,4,5,6,7)+d(3,9,10)$\quad（$Y_1'$ 与 $Y_2$ 相同项）。
+\end{examans}
+
+\section*{二、组合电路分析与设计（每题 10 分，共 20 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+分析图 1 所示的组合逻辑电路。（1）写出输出逻辑函数式；（2）画出波形图，说明电路功能。
+
+\begin{center}
+\begin{tikzpicture}[x=0.0095cm,y=-0.0095cm,line width=0.6pt]
+\draw (130,146) -- (230,146);
+\draw (60,165) -- (230,165);
+\draw (130,182) -- (230,182);
+\node at (110,130) {$A$};
+\node at (40,165) {$B$};
+\node at (110,200) {$C$};
+\draw (182,146) -- (182,50) -- (450,50);
+\draw (182,165) -- (182,228) -- (420,228) -- (420,200) -- (450,200);
+\draw (160,182) -- (160,312) -- (450,312);
+\draw (326.5,164) -- (450,164);
+\draw (372,88) -- (372,272);
+\draw (372,88) -- (450,88);
+\draw (372,272) -- (450,272);
+\draw (540,69) -- (597,69) -- (597,165) -- (670,165);
+\draw (540,182) -- (670,182);
+\draw (540,292) -- (597,292) -- (597,200) -- (670,200);
+\draw (768,182) -- (810,182);
+\node at (832,182) {$Y$};
+\pic[scale=73] at (220,164) {nandg};
+\pic[scale=73] at (445,69) {andg};
+\pic[scale=73] at (445,182) {andg};
+\pic[scale=73] at (445,292) {andg};
+\pic[scale=75] at (655,182) {norg};
+\node[jdot] at (182,146) {};
+\node[jdot] at (182,165) {};
+\node[jdot] at (160,182) {};
+\node[jdot] at (372,164) {};
+\end{tikzpicture}
+
+图 1
+\end{center}
+\end{examq}
+\begin{examans}
+（1）
+\begin{align*}
+Y &= \big((A+B+C)\cdot(ABC)'\big)'\\
+  &= ABC+(A+B+C)'\\
+  &= ABC+A'B'C'.
+\end{align*}
+
+（2）波形图原卷仅草绘、未画完整（略）。电路功能：检验 $A$、$B$、$C$ 输入是否一致，一致则 $Y=1$。
+\end{examans}
+
+\item
+\begin{examq}
+设计一组合电路，该电路有三个输入端 $A,B,C$ 和一个输出端 $Z$。当 $A\oplus B=(BC)'$ 时，$Z=1$。（1）列出真值表；（2）用 4 选 1 的数据选择器实现该电路，4 选 1 数据选择器的功能表和框图见表 1 和图 2。（注：要求 $A_1A_0=AB$）
+
+\begin{center}
+\begin{minipage}[b]{0.42\textwidth}
+\centering
+\begin{tabular}{c|c|c|c}
+\hline
+$S'$ & $A_1$ & $A_0$ & $Y$\\
+\hline
+1 & $\times$ & $\times$ & 0\\
+\hline
+0 & 0 & 0 & $D_0$\\
+\hline
+0 & 0 & 1 & $D_1$\\
+\hline
+0 & 1 & 0 & $D_2$\\
+\hline
+0 & 1 & 1 & $D_3$\\
+\hline
+\end{tabular}
+
+\smallskip
+表 1\quad 数据选择器功能表
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x=0.011cm,y=-0.011cm,line width=0.6pt]
+\figMuxBase
+\foreach \x in {203,250,303,358} {\draw (\x,243) -- (\x,220);}
+\draw (428,231) -- (428,212);
+\end{tikzpicture}
+
+图 2
+\end{minipage}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）真值表：
+\begin{center}
+\begin{tabular}{ccc|c|c}
+\hline
+$A$ & $B$ & $C$ & $Z$ & \\
+\hline
+0 & 0 & 0 & 0 & \multirow{2}{*}{$Z=0$}\\
+0 & 0 & 1 & 0 & \\
+\hline
+0 & 1 & 0 & 1 & \multirow{2}{*}{$Z=C'$}\\
+0 & 1 & 1 & 0 & \\
+\hline
+1 & 0 & 0 & 1 & \multirow{2}{*}{$Z=1$}\\
+1 & 0 & 1 & 1 & \\
+\hline
+1 & 1 & 0 & 0 & \multirow{2}{*}{$Z=C$}\\
+1 & 1 & 1 & 1 & \\
+\hline
+\end{tabular}
+\end{center}
+
+（2）如图：$D_0=0$，$D_1=C'$，$D_2=1$，$D_3=C$，$S'=0$（接地），$A_1=A$，$A_0=B$，输出 $Y=Z$。
+\begin{center}
+\begin{tikzpicture}[x=0.011cm,y=-0.011cm,line width=0.6pt]
+\figMuxBase
+\draw (203,243) -- (203,138) -- (570,138) -- (570,200);
+\draw (527,200) -- (613,200);
+\draw (428,231) -- (428,138);
+\node[jdot] at (428,138) {};
+\node at (185,118) {0};
+\draw (250,243) -- (250,68) -- (268,68);
+\draw (300,68) -- (358,68);
+\pic[rotate=180,scale=30] at (300,68) {notg};
+\node[jdot] at (358,68) {};
+\draw (358,243) -- (358,20);
+\node at (385,22) {$C$};
+\draw (303,243) -- (303,212);
+\node at (303,190) {1};
+\node at (330,462) {$Z$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{三、时序电路分析与设计（每题 14 分，共 28 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+时序逻辑电路如图 3 所示，写出电路的驱动方程、状态方程和输出方程，列出状态转换表，画出状态转换图，检查电路能否自启动。
+
+\begin{center}
+\begin{tikzpicture}[x=0.0115cm,y=-0.0115cm,line width=0.6pt]
+% 触发器 FF0 (D)
+\draw (192,65) rectangle (330,270);
+\node[anchor=west] at (198,92) {1D};
+\draw (192,154) -- (206,168) -- (192,182);
+\node[anchor=west] at (212,168) {C1};
+\draw (334,243) circle[radius=4];
+% 触发器 FF1 (T)
+\draw (552,65) rectangle (688,270);
+\node[anchor=west] at (558,92) {1T};
+\draw (552,154) -- (566,168) -- (552,182);
+\node[anchor=west] at (572,168) {C1};
+\draw (692,243) circle[radius=4];
+\draw (696,243) -- (740,243);
+% 触发器 FF2 (JK)
+\draw (925,65) rectangle (1062,270);
+\node[anchor=west] at (931,92) {1J};
+\draw (925,154) -- (939,168) -- (925,182);
+\node[anchor=west] at (945,168) {C1};
+\node[anchor=west] at (931,243) {1K};
+\draw (1066,243) circle[radius=4];
+% 连线
+\draw (192,92) -- (160,92) -- (160,296) -- (372,296) -- (372,243) -- (338,243);
+\draw (330,92) -- (382,92) -- (382,31) -- (1124,31) -- (1124,65) -- (1149,65);
+\draw (382,78) -- (435,78);
+\draw (1070,243) -- (1120,243) -- (1120,305) -- (394,305) -- (394,105) -- (435,105);
+\draw (504,91.5) -- (552,91.5);
+\draw (688,91.5) -- (773,91.5) -- (773,104.5) -- (825,104.5);
+\draw (790,31) -- (790,243) -- (925,243);
+\draw (790,78) -- (825,78);
+\draw (894,91.5) -- (925,91.5);
+\draw (1062,91.5) -- (1149,91.5);
+\draw (1218,78) -- (1250,78);
+\draw (115,348) -- (865,348);
+\draw (140,348) -- (140,168) -- (192,168);
+\draw (502,348) -- (502,168) -- (552,168);
+\draw (865,348) -- (865,168) -- (925,168);
+\pic[scale=53] at (435,91.5) {andg};
+\pic[scale=53] at (825,91.5) {andg};
+\pic[scale=53] at (1149,78) {andg};
+\node[jdot] at (382,78) {};
+\node[jdot] at (790,31) {};
+\node[jdot] at (790,78) {};
+\node[jdot] at (140,348) {};
+\node[jdot] at (502,348) {};
+\node at (352,64) {$Q_0$};
+\node at (714,66) {$Q_1$};
+\node at (1092,66) {$Q_2$};
+\node at (1272,78) {$C$};
+\node at (70,356) {$CLK$};
+\end{tikzpicture}
+
+图 3
+\end{center}
+\end{examq}
+\begin{examans}
+\[
+\begin{cases}
+Q_0^*=D=Q_0'\\[2pt]
+Q_1^*=T\oplus Q_1=(Q_0\cdot Q_2')\oplus Q_1\\[2pt]
+Q_2^*=JQ_2'+K'Q_2=Q_0\cdot Q_1\cdot Q_2'+Q_0'Q_2
+\end{cases}
+\qquad C=Q_0\cdot Q_2
+\]
+
+状态转换表（原卷表左侧以虚线箭头标出 $101\to000$、$111\to010$）与状态转换图（$Q_2Q_1Q_0/C$）：
+
+\begin{center}
+\begin{minipage}{0.3\textwidth}
+\centering
+\begin{tabular}{ccc|c}
+$Q_2$ & $Q_1$ & $Q_0$ & $C$\\
+\hline
+0 & 0 & 0 & 0\\
+0 & 0 & 1 & 0\\
+0 & 1 & 0 & 0\\
+0 & 1 & 1 & 0\\
+1 & 0 & 0 & 0\\
+1 & 0 & 1 & 1\\
+1 & 1 & 0 & 0\\
+1 & 1 & 1 & 1\\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.65\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw,ellipse,inner sep=1pt] at (0.4,1.1) {$Q_2Q_1Q_0$};
+\node at (1.45,1.1) {$/C$};
+\node (s000) at (0,0) {000};
+\node (s001) at (1.9,0) {001};
+\node (s010) at (3.8,0) {010};
+\node (s111) at (5.6,0) {111};
+\node (s110) at (7.4,0) {110};
+\node (s011) at (3.8,-1.5) {011};
+\node (s100) at (1.9,-1.5) {100};
+\node (s101) at (0,-1.5) {101};
+\draw[->] (s000) -- node[above] {$/0$} (s001);
+\draw[->] (s001) -- node[above] {$/0$} (s010);
+\draw[->] (s010) -- node[right] {$/0$} (s011);
+\draw[->] (s011) -- node[above] {$/0$} (s100);
+\draw[->] (s100) -- node[above] {$/0$} (s101);
+\draw[->] (s101) -- node[left] {$/1$} (s000);
+\draw[->] (s110) -- node[above] {$/0$} (s111);
+\draw[->] (s111) -- node[above] {$/1$} (s010);
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+无效状态 110、111 均能进入有效循环，电路可自启动。
+\end{examans}
+
+\item
+\begin{examq}
+用下降沿触发的 $D$ 触发器和逻辑门设计一个同步时序逻辑电路，该电路的状态转换图如图 4 所示。（1）列出状态转换表；（2）求电路的状态方程、输出方程和驱动方程；（3）画出逻辑图。（注：状态变量用 $Q_1Q_0$ 表示）
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,st/.style={circle,draw,minimum size=0.75cm,inner sep=0pt},font=\small]
+\node[st] (a) at (0,0) {00};
+\node[st] (b) at (2.5,0) {01};
+\node[st] (c) at (1.25,-2) {10};
+\node[st] (d) at (4.4,-2.05) {11};
+\draw[->] (a) -- node[above] {$1/0$} (b);
+\draw[->] (b) -- node[right] {$1/0$} (c);
+\draw[->] (c) -- node[left] {$1/1$} (a);
+\draw[->] (d) -- node[above right] {$1/1$} (b);
+\draw[->] (a) to[out=160,in=95,looseness=7] node[above left=-2pt] {$0/0$} (a);
+\draw[->] (b) to[out=85,in=20,looseness=7] node[above=-1pt] {$0/0$} (b);
+\draw[->] (c) to[out=-120,in=-60,looseness=7] node[below] {$0/0$} (c);
+\draw[->] (d) to[out=-120,in=-60,looseness=7] node[below] {$0/0$} (d);
+\node[st,minimum size=0.9cm] at (6.2,0.05) {$Q_1Q_0$};
+\node at (6.2,-0.75) {$A/Y$};
+\end{tikzpicture}
+
+图 4
+\end{center}
+\end{examq}
+\begin{examans}
+（1）状态转换表：
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$A$ & $Q_1Q_0$ & $Q_1^*Q_0^*$ & $Y$\\
+\hline
+0 & 00 & 00 & 0\\
+\hline
+0 & 01 & 01 & 0\\
+\hline
+0 & 10 & 10 & 0\\
+\hline
+0 & 11 & 11 & 0\\
+\hline
+1 & 00 & 01 & 0\\
+\hline
+1 & 01 & 10 & 0\\
+\hline
+1 & 10 & 00 & 1\\
+\hline
+1 & 11 & 01 & 1\\
+\hline
+\end{tabular}
+\end{center}
+
+（2）由 $Q_1^*Q_0^*/Y$ 的卡诺图（原卷记为 $Q_1^*Q_0^*/C$）：
+\begin{center}
+\begin{tabular}{c|c|c|c|c|}
+\diagbox{$A$}{$Q_1Q_0$} & 00 & 01 & 11 & 10\\
+\hline
+0 & 00/0 & 01/0 & 11/0 & 10/0\\
+\hline
+1 & 01/0 & 10/0 & 01/1 & 00/1\\
+\hline
+\end{tabular}
+\end{center}
+\[
+\begin{cases}
+Q_1^*=D_1=A'Q_1+AQ_1'Q_0\\[2pt]
+Q_0^*=D_0=A'Q_0+Q_1Q_0+AQ_1'Q_0'
+\end{cases}
+\qquad Y=AQ_1
+\]
+
+（3）逻辑图（略）。原卷仅画出两个下降沿触发的 $D$ 触发器框架（时钟端均接 $CLK$，第一个触发器输出的下标原卷涂改）：
+\begin{center}
+\begin{tikzpicture}[x=0.008cm,y=-0.008cm,line width=0.6pt]
+\draw (740,1150) rectangle (930,1420);
+\node[anchor=west] at (752,1188) {1D};
+\draw (740,1272) -- (758,1290) -- (740,1308);
+\draw (732,1290) circle[radius=8];
+\node[anchor=west] at (770,1290) {C1};
+\draw (930,1188) -- (985,1188);
+\node at (962,1155) {$Q_1$};
+\draw (936,1395) circle[radius=6];
+\draw (942,1395) -- (985,1395);
+\draw (1070,1150) rectangle (1258,1420);
+\node[anchor=west] at (1082,1188) {1D};
+\draw (1070,1272) -- (1088,1290) -- (1070,1308);
+\draw (1062,1290) circle[radius=8];
+\node[anchor=west] at (1100,1290) {C1};
+\draw (1258,1188) -- (1312,1188);
+\node at (1290,1155) {$Q_0$};
+\draw (1264,1395) circle[radius=6];
+\draw (1270,1395) -- (1312,1395);
+\draw (565,1290) -- (724,1290);
+\node at (575,1250) {$CLK$};
+\draw (605,1290) -- (605,1512) -- (1005,1512) -- (1005,1295) -- (1054,1295);
+\node[jdot] at (605,1290) {};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{四、简答题（每题 8 分，共 24 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+将同步十六进制计数器 74163 接成 2421 码十进制计数器，标出进位输出端。2421 码的编码规则如表 2，74163 的功能表如表 3，74163 的框图如图 5 所示。
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|cccccccccc}
+\hline
+十进制数 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\hline
+2421 码 & 0000 & 0001 & 0010 & 0011 & 0100 & 1011 & 1100 & 1101 & 1110 & 1111\\
+\hline
+\end{tabular}
+
+\smallskip
+表 2\quad 2421 码的编码表
+
+\bigskip
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+$CLK$ & $R_D'$ & $LD'$ & $EP$ & $ET$ & 工作状态\\
+\hline
+$\uparrow$ & 0 & $\times$ & $\times$ & $\times$ & 置零\\
+\hline
+$\uparrow$ & 1 & 0 & $\times$ & $\times$ & 预置数\\
+\hline
+$\times$ & 1 & 1 & 0 & 1 & 保持\\
+\hline
+$\times$ & 1 & 1 & $\times$ & 0 & 保持（但 $C=0$）\\
+\hline
+$\uparrow$ & 1 & 1 & 1 & 1 & 计数\\
+\hline
+\end{tabular}
+
+\smallskip
+表 3\quad 74163 功能表
+
+\bigskip
+\begin{tikzpicture}[x=0.0085cm,y=-0.0085cm,line width=0.6pt]
+\figCounterBase
+\foreach \x in {270,362,460,557} {\draw (\x,207) -- (\x,160); \draw (\x,522) -- (\x,570);}
+\draw (145,300) -- (95,300);
+\draw (145,365) -- (95,365);
+\draw (145,428) -- (95,428);
+\draw (683,300) -- (740,300);
+\draw (697,365) -- (740,365);
+\draw (697,428) -- (740,428);
+\end{tikzpicture}
+
+图 5
+\end{center}
+\end{examq}
+\begin{examans}
+如图：$EP$、$ET$ 及 $D_0$、$D_1$、$D_3$ 接 1，$D_2$ 接 0，$R_D'$ 接 1；$Q_3$ 经非门后与 $Q_2$ 一起接入与非门，其输出接 $LD'$（即 $LD'=(Q_3'Q_2)'$）；$C$ 端为进位信号输出端。
+\begin{center}
+\begin{tikzpicture}[x=0.0085cm,y=-0.0085cm,line width=0.6pt]
+\figCounterBase
+\draw (45,52) -- (725,52);
+\node at (765,52) {1};
+\foreach \x in {270,362,557} {\draw (\x,52) -- (\x,207);}
+\draw (460,145) -- (460,207);
+\node at (460,118) {0};
+\draw (45,52) -- (45,365);
+\draw (45,300) -- (145,300);
+\draw (45,365) -- (145,365);
+\draw (50,428) -- (145,428);
+\draw (683,300) -- (775,300);
+\node[anchor=west] at (780,300) {进位信号};
+\draw (697,428) -- (970,428);
+\node at (995,428) {1};
+\draw (697,365) -- (776,365) -- (776,550);
+\foreach \x in {270,362,460,557} {\draw (\x,522) -- (\x,975);}
+\draw (557,692) -- (600,692);
+\draw (658,692) -- (758,692) -- (758,655);
+\draw (460,775) -- (794,775) -- (794,655);
+\pic[rotate=90,scale=72] at (776,655) {nandg};
+\pic[scale=55] at (600,692) {notg};
+\foreach \x in {270,362,557} {\node[jdot] at (\x,52) {};}
+\node[jdot] at (45,300) {};
+\node[jdot] at (557,692) {};
+\node[jdot] at (460,775) {};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+图 6 中门电路均为 CMOS 逻辑门，求输出 $Y_1$ 和 $Y_2$ 的逻辑函数式。
+
+\begin{center}
+\begin{minipage}[b]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line width=0.6pt]
+\node at (45,97) {$A$};
+\draw (65,97) -- (378.6,97);
+\draw (130,97) -- (130,300) -- (190,300);
+\node at (45,343) {$B$};
+\draw (65,343) -- (190,343);
+\draw (273,322) -- (318.6,322);
+\draw (318.6,224) -- (318.6,432);
+\draw (318.6,224) -- (378.6,224);
+\draw (318.6,432) -- (378.6,432);
+\pic[scale=65] at (175,322) {norg};
+\mosfet{378.6}{96}{142}{p}
+\mosfet{378.6}{224}{272}{p}
+\mosfet{378.6}{384}{432}{n}
+\draw (414.6,50) -- (414.6,119);
+\draw (414.6,96) -- (446.6,96) -- (446.6,248) -- (414.6,248);
+\draw (414.6,142) -- (414.6,224);
+\draw (414.6,272) -- (414.6,384);
+\draw (414.6,322) -- (520,322);
+\draw (414.6,408) -- (414.6,476);
+\draw (392,476) -- (437,476);
+\node at (470,38) {$V_{DD}$};
+\node at (545,322) {$Y_1$};
+\node[jdot] at (130,97) {};
+\node[jdot] at (318.6,322) {};
+\node[jdot] at (414.6,96) {};
+\node[jdot] at (414.6,322) {};
+\end{tikzpicture}
+
+图 6（a）
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line width=0.6pt]
+\node at (60,172) {$C$};
+\draw (80,172) -- (150,172);
+\pic[scale=60] at (150,172) {notg};
+\draw (214,172) -- (293,172) -- (293,205);
+\draw (293,212) circle[radius=7];
+\draw (122,172) -- (122,363) -- (293,363) -- (293,319);
+\node at (60,268) {$A$};
+\draw (80,268) -- (250,268);
+\draw (250,219) rectangle (335,319);
+\node at (292.5,269) {TG};
+\draw (335,268) -- (462,268);
+\draw (395,75) -- (395,110);
+\draw (383,110) rectangle (407,185);
+\draw (395,185) -- (395,268);
+\node[anchor=west] at (415,148) {$20\,\mathrm{k}\Omega$};
+\node at (440,60) {$V_{DD}$};
+\draw (395,385) -- (395,297) -- (462,297);
+\node at (395,408) {$B$};
+\pic[scale=75] at (455,282.5) {xorg};
+\draw (567,282.5) -- (620,282.5);
+\node at (648,285) {$Y_2$};
+\node[jdot] at (122,172) {};
+\node[jdot] at (395,268) {};
+\end{tikzpicture}
+
+图 6（b）
+\end{minipage}
+\end{center}
+\end{examq}
+\begin{examans}
+（记图 6（a）中或非门输出为 $X$，三个 MOS 管自上而下为 $T_1$、$T_2$、$T_3$；图 6（b）中 TG 输出端为 $X$。）
+
+（a）$T_1$、$T_2$ 串联，$X=(A+B)'=A'B'$。
+\begin{itemize}
+\item $A=0,B=0$：$X=1$；$T_3$ 导通，$Y_1=0$；
+\item $A=0,B=1$：$X=0$；$T_1$、$T_2$ 导通，$Y_1=1$；
+\item $A=1,B=0$：$X=0$；$T_1$、$T_3$ 截止，$Y_1$ 高阻态；
+\item $A=1,B=1$：$X=0$；$T_1$、$T_3$ 截止，$Y_1$ 高阻态。
+\end{itemize}
+故 $A=0$ 时 $Y_1=B$；$A=1$ 时 $Y_1$ 为高阻态。
+
+（b）$C=1$ 时 TG 导通，$X=A$；$C=0$ 时 TG 截止，$X=1$。故 $C=1$ 时 $Y_2=A\oplus B$；$C=0$ 时 $Y_2=1\oplus B=B'$。
+\[
+\Rightarrow\ Y_2=(A\oplus B)C+B'C'.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+电路如图 7(a) 所示。试对应图 7(b) 所示时钟信号 $CLK$ 和输入 $A$ 的波形，画出输出 $Q_1$ 和 $Q_2$ 的波形，设触发器的初始状态均为 0。
+
+\begin{center}
+\begin{tikzpicture}[x=0.0098cm,y=-0.0098cm,line width=0.6pt]
+\foreach \dx in {0,400} {
+  \begin{scope}[shift={(\dx,0)}]
+  \draw (330,38) rectangle (520,323);
+  \node[anchor=west] at (340,73) {1J};
+  \draw (330,166) -- (346,180) -- (330,194);
+  \draw (324,180) circle[radius=6];
+  \node[anchor=west] at (352,180) {C1};
+  \node[anchor=west] at (340,293) {1K};
+  \node at (432,291) {$R$};
+  \draw (428,330) circle[radius=7];
+  \node at (392,368) {$R_D'$};
+  \draw (526,288) circle[radius=6];
+  \draw (285,293) -- (330,293);
+  \node at (266,293) {1};
+  \end{scope}
+}
+\draw (532,288) -- (595,288);
+\node at (140,73) {$A$};
+\draw (162,73) -- (330,73);
+\draw (222,73) -- (222,430) -- (828,430) -- (828,337);
+\draw (520,73) -- (730,73);
+\node at (565,40) {$Q_1$};
+\draw (920,73) -- (1005,73);
+\node at (975,40) {$Q_2$};
+\node at (72,455) {$CLK$};
+\draw (112,455) -- (620,455);
+\draw (175,455) -- (175,180) -- (318,180);
+\draw (620,455) -- (620,180) -- (718,180);
+\draw (932,288) -- (995,288) -- (995,405) -- (428,405) -- (428,337);
+\node[jdot] at (222,73) {};
+\node[jdot] at (175,455) {};
+\end{tikzpicture}
+
+图 7（a）
+
+\bigskip
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line width=0.6pt]
+\figWaveBase
+\end{tikzpicture}
+
+图 7（b）
+\end{minipage}
+\end{center}
+\end{examq}
+\begin{examans}
+\[
+\begin{cases}
+Q_1^*=AQ_1'+1'Q_1=AQ_1', & R_D'=Q_2'\\[2pt]
+Q_2^*=Q_1Q_2'+1'Q_2=Q_1Q_2', & R_D'=A
+\end{cases}
+\]
+（$CLK$ 下降沿触发。）波形如下：
+\begin{center}
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line width=0.6pt]
+\figWaveBase
+\draw[line width=1.1pt] (105,466) -- (232,466) -- (232,360) -- (359.3,360) -- (359.3,466) -- (741.2,466) -- (741.2,360) -- (868.5,360) -- (868.5,466) -- (1185,466);
+\draw[line width=1.1pt] (105,618) -- (359.3,618) -- (359.3,523) -- (486.6,523) -- (486.6,618) -- (868.5,618) -- (868.5,523) -- (995.8,523) -- (995.8,618) -- (1185,618);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{五、综合题（本题 16 分）}
+
+\begin{examq}
+图 8 是用 10 位的 D/A 转换器 AD7520、ROM、移位寄存器 74HC194A 和多谐振荡电路组成的波形发生器。表 4 是移位寄存器的功能表；表 5 是 ROM 的数据表。
+
+（1）多谐振荡电路中，$G_1$ 和 $G_2$ 是 CMOS 反相器，输出电阻可忽略不计，阈值电压 $V_{TH}=0.5V_{DD}$。已知 $R_P=100\,\mathrm{k}\Omega$，$R_F=9.1\,\mathrm{k}\Omega$，$C=0.01\,\mu\mathrm{F}$。定性画出 $v_{I1},v_{O1},v_{O2}$ 各点的电压波形（标出关键点）；计算电压 $v_{O2}$ 的振荡频率。
+
+（2）已知 74HC194A 的初态是 $Q_0Q_1Q_2Q_3=0000$，列出 74HC194A 的状态转换表。
+
+（3）画出 $v_{O3}$ 的波形，计算波形上各点电压的幅值，并求电压 $v_{O3}$ 的周期。
+
+\begin{center}
+\begin{tikzpicture}[x=0.0142cm,y=-0.0142cm,line width=0.6pt]
+% AD7520
+\draw (158,15) rectangle (683,172);
+\node at (98,36) {$-8\,\mathrm{V}$};
+\draw (118,50) -- (158,50);
+\node at (196,64) {$V_{REF}$};
+\node at (385,85) {AD7520};
+\node at (657,40) {$R_F$};
+\node at (650,92) {$I_{out1}$};
+\node at (650,135) {$I_{out2}$};
+\foreach \x/\n in {202/9,240/8,280/7,320/6,360/5,403/4,440/3,483/2,522/1,563/0} {\node at (\x,150) {$d_{\n}$};}
+\foreach \x in {202,240,280,320} {\draw (\x,172) -- (\x,237);}
+\foreach \x in {360,403,440,483,522,563} {\draw (\x,172) -- (\x,205);}
+\draw (360,205) -- (563,205) -- (563,237);
+\draw (546,237) -- (580,237);
+% 运放
+\draw (765,55) -- (888,115) -- (765,175) -- cycle;
+\node at (783,92) {$-$};
+\node at (783,137) {$+$};
+\node at (825,115) {$A$};
+\draw (683,93) -- (765,93);
+\draw (683,135) -- (765,135);
+\draw (735,135) -- (735,183);
+\draw (718,183) -- (752,183);
+\draw (888,115) -- (935,115);
+\draw (683,28) -- (912,28) -- (912,115);
+\node at (962,94) {$v_{O3}$};
+% ROM
+\draw (138,237) rectangle (382,377);
+\foreach \x/\n in {200/3,240/2,280/1,320/0} {\node at (\x,262) {$D_{\n}$}; \node at (\x,352) {$A_{\n}$};}
+\node at (178,300) {$EN$};
+\draw (131,300) circle[radius=7];
+\draw (124,300) -- (100,300) -- (100,345);
+\draw (83,345) -- (117,345);
+\node at (272,300) {ROM};
+\foreach \x in {200,240,280,320} {\draw (\x,377) -- (\x,438);}
+\draw (320,402) -- (415,402);
+\pic[scale=42] at (415,402) {notg};
+\draw (459.5,402) -- (515,402) -- (515,635) -- (140,635) -- (140,578);
+% 74HC194A
+\draw (97,438) rectangle (443,578);
+\node at (118,462) {$S_1$};
+\node at (118,502) {$S_0$};
+\foreach \x/\n in {200/0,240/1,280/2,320/3} {\node at (\x,462) {$Q_{\n}$}; \node at (\x,553) {$D_{\n}$};}
+\node at (410,462) {$R_D$};
+\draw (450,462) circle[radius=7];
+\draw (457,462) -- (478,462);
+\node at (492,462) {1};
+\node at (255,508) {74HC194A};
+\node at (392,508) {$CLK$};
+\draw (443,497) -- (431,508) -- (443,519);
+\node at (125,557) {$D_{IR}$};
+\node at (408,557) {$D_{IL}$};
+\draw (97,459) -- (69,459) -- (69,483);
+\draw (52,483) -- (86,483);
+\draw (45,499) -- (97,499);
+\node at (26,500) {1};
+\foreach \x in {200,240,280,320,403} {\draw (\x,578) -- (\x,605);}
+\draw (200,605) -- (448,605);
+\node at (464,607) {0};
+% 时钟与多谐振荡器
+\draw (443,508) -- (548,508) -- (548,578) -- (995,578) -- (995,460) -- (942.5,460);
+\node at (617,462) {$v_{I1}$};
+\draw (648,460) -- (680,460);
+\draw (680,452) rectangle (718,468);
+\draw (718,460) -- (795,460);
+\node at (700,433) {$R_P$};
+\pic[scale=42] at (795,460) {notg};
+\node at (815,428) {$G_1$};
+\draw (839.5,460) -- (898,460);
+\node at (872,437) {$v_{O1}$};
+\pic[scale=42] at (898,460) {notg};
+\node at (932,428) {$G_2$};
+\node at (1005,437) {$v_{O2}$};
+\draw (648,460) -- (648,378) -- (812,378);
+\draw (812,363) -- (812,393);
+\draw (822,363) -- (822,393);
+\draw (822,378) -- (972,378) -- (972,460);
+\node at (840,356) {$C$};
+\draw (648,460) -- (648,528) -- (737,528);
+\draw (737,520) rectangle (778,536);
+\draw (778,528) -- (866,528) -- (866,460);
+\node at (760,502) {$R_F$};
+\foreach \p in {(403,205),(440,205),(483,205),(522,205),(563,205),(735,135),(912,115),(320,402),(240,605),(280,605),(320,605),(403,605),(648,460),(866,460),(972,460)} {\node[jdot] at \p {};}
+\end{tikzpicture}
+
+图 8
+\end{center}
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\hline
+$R_D'$ & $S_1$ & $S_0$ & 工作状态\\
+\hline
+0 & X & X & 置零\\
+\hline
+1 & 0 & 0 & 保持\\
+\hline
+1 & 0 & 1 & 右移\\
+\hline
+1 & 1 & 0 & 左移\\
+\hline
+1 & 1 & 1 & 并行输入\\
+\hline
+\end{tabular}
+
+\smallskip
+表 4\quad 移位寄存器 74HC194A 功能表
+
+\bigskip
+\begin{tabular}{cccc|cccc||cccc|cccc}
+\hline
+\multicolumn{4}{c|}{地\quad 址} & \multicolumn{4}{c||}{数\quad 据} & \multicolumn{4}{c|}{地\quad 址} & \multicolumn{4}{c}{数\quad 据}\\
+\hline
+$A_3$ & $A_2$ & $A_1$ & $A_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$ & $A_3$ & $A_2$ & $A_1$ & $A_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$\\
+\hline
+0&0&0&0 & 0&0&0&0 & 1&0&0&0 & 0&0&1&0\\
+\hline
+0&0&0&1 & 1&0&1&0 & 1&0&0&1 & 1&1&0&0\\
+\hline
+0&0&1&0 & 0&1&1&1 & 1&0&1&0 & 1&0&1&0\\
+\hline
+0&0&1&1 & 1&0&0&0 & 1&0&1&1 & 0&0&0&1\\
+\hline
+0&1&0&0 & 1&0&1&1 & 1&1&0&0 & 0&1&0&0\\
+\hline
+0&1&0&1 & 1&1&0&1 & 1&1&0&1 & 1&1&0&0\\
+\hline
+0&1&1&0 & 0&1&0&1 & 1&1&1&0 & 0&1&1&0\\
+\hline
+0&1&1&1 & 0&1&1&0 & 1&1&1&1 & 0&1&0&0\\
+\hline
+\end{tabular}
+
+\smallskip
+表 5\quad ROM 数据表
+\end{center}
+\end{examq}
+\begin{examans}
+（1）$v_{I1}$、$v_{O1}$、$v_{O2}$ 波形如下：
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    axis/.style={-{Stealth[length=2.3mm,width=1.25mm]}, line width=0.6pt},
+    wave/.style={line width=0.95pt, line join=round},
+    guide/.style={densely dashed, line width=0.5pt},
+    dim/.style={<->, >=Stealth, line width=0.55pt},
+    ext/.style={line width=0.45pt},
+    font=\small
+]
+    \def\hp{1.50}
+    \begin{scope}[yshift=5.15cm]
+        \draw[axis] (0, -0.85) -- (0, 2.45) node[left=2pt, yshift=-2pt] {$v_{\mathrm{I1}}$};
+        \draw[axis] (0, 0) -- (8.10, 0) node[below=2pt, xshift=-5pt] {$t$};
+        \node[left=3pt] at (0, 0) {$O$};
+        \draw[guide] (0, 1.65) -- (8.25, 1.65) node[right=2pt] {$V_{\mathrm{TH}}+V_{\mathrm{DD}}$};
+        \draw[guide] (0, 0.55) -- (8.25, 0.55) node[right=2pt] {$V_{\mathrm{TH}}$};
+        \draw[guide] (0, -0.55) -- (8.25, -0.55) node[right=2pt] {$V_{\mathrm{TH}}-V_{\mathrm{DD}}$};
+        \draw[ext] (\hp, 0.55) -- (\hp, 2.45);
+        \draw[ext] (2*\hp, 1.65) -- (2*\hp, 2.45);
+        \draw[ext] (3*\hp, 0.55) -- (3*\hp, 2.45);
+        \draw[dim] (\hp, 2.12) -- node[above=1pt] {$T_1$} (2*\hp, 2.12);
+        \draw[dim] (2*\hp, 2.12) -- node[above=1pt] {$T_2$} (3*\hp, 2.12);
+        \draw[wave]
+            plot[domain=0:\hp, samples=60] (\x, {1.65 * exp(-ln(3)*\x/\hp)})
+            -- (\hp, -0.55)
+            -- plot[domain=0:\hp, samples=60] ({\hp+\x}, {1.10 - 1.65 * exp(-ln(3)*\x/\hp)})
+            -- (2*\hp, 1.65)
+            -- plot[domain=0:\hp, samples=60] ({2*\hp+\x}, {1.65 * exp(-ln(3)*\x/\hp)})
+            -- (3*\hp, -0.55)
+            -- plot[domain=0:\hp, samples=60] ({3*\hp+\x}, {1.10 - 1.65 * exp(-ln(3)*\x/\hp)})
+            -- (4*\hp, 1.65)
+            -- plot[domain=0:\hp, samples=60] ({4*\hp+\x}, {1.65 * exp(-ln(3)*\x/\hp)});
+    \end{scope}
+    \begin{scope}[yshift=2.25cm]
+        \draw[axis] (0, 0) -- (0, 1.55) node[left=2pt, yshift=-2pt] {$v_{\mathrm{O1}}$};
+        \draw[axis] (0, 0) -- (8.10, 0) node[below=2pt, xshift=-5pt] {$t$};
+        \node[left=3pt, yshift=-2pt] at (0, 0) {$O$};
+        \draw[wave]
+            (0, 0.07) -- (\hp, 0.07) -- (\hp, 1.05)
+            -- (2*\hp, 1.05) -- (2*\hp, 0.07)
+            -- (3*\hp, 0.07) -- (3*\hp, 1.05)
+            -- (4*\hp, 1.05) -- (4*\hp, 0.07)
+            -- (5*\hp, 0.07);
+    \end{scope}
+    \begin{scope}[yshift=0cm]
+        \draw[axis] (0, 0) -- (0, 1.55) node[left=2pt, yshift=-2pt] {$v_{\mathrm{O2}}$};
+        \draw[axis] (0, 0) -- (8.10, 0) node[below=2pt, xshift=-5pt] {$t$};
+        \node[left=3pt, yshift=-2pt] at (0, 0) {$O$};
+        \draw[wave]
+            (0, 1.05) -- (\hp, 1.05) -- (\hp, 0.07)
+            -- (2*\hp, 0.07) -- (2*\hp, 1.05)
+            -- (3*\hp, 1.05) -- (3*\hp, 0.07)
+            -- (4*\hp, 0.07) -- (4*\hp, 1.05)
+            -- (5*\hp, 1.05);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{gather*}
+    T_1 = T_2 = R_F C \ln 3 = 99.97\,\mu\mathrm{s} \approx 100\,\mu\mathrm{s}, \qquad T = T_1 + T_2 = 200\,\mu\mathrm{s} \\
+    V_{\mathrm{TH}} = 0.5\,V_{\mathrm{DD}}, \qquad f = \frac{1}{T} = 5\,\mathrm{kHz}
+\end{gather*}
+
+（2）右移。
+\[
+\renewcommand{\arraystretch}{0.95}
+\setlength{\arraycolsep}{6pt}
+\begin{array}{cccc|cccc}
+    \hline
+    Q_0 & Q_1 & Q_2 & Q_3 & Q_0^* & Q_1^* & Q_2^* & Q_3^* \\
+    \hline
+    0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+    1 & 0 & 0 & 0 & 1 & 1 & 0 & 0 \\
+    1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 \\
+    1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+    0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+    0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+    \hline
+\end{array}
+\]
+
+（3）
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    state/.style={inner sep=3pt, minimum width=1.10cm, align=center},
+    arrow/.style={->, >=Stealth, line width=0.65pt, shorten >=2pt, shorten <=2pt}
+]
+    \node[anchor=east] at (-1.0, 0) {$D_3 D_2 D_1 D_0$};
+    \node[state] (d1) at (0, 0) {$0000$};
+    \node[state] (d2) at (2.15, 0) {$0010$};
+    \node[state] (d3) at (4.30, 0) {$0100$};
+    \node[state] (d4) at (6.45, 0) {$0110$};
+    \node[state] (d5) at (8.60, 0) {$0100$};
+    \node[state] (d6) at (8.60, -1.05) {$0110$};
+    \node[state] (d7) at (6.45, -1.05) {$1000$};
+    \node[state] (d8) at (4.30, -1.05) {$1010$};
+    \draw[arrow] (d1) -- (d2);
+    \draw[arrow] (d2) -- (d3);
+    \draw[arrow] (d3) -- (d4);
+    \draw[arrow] (d4) -- (d5);
+    \draw[arrow] (d5) -- (d6);
+    \draw[arrow] (d6) -- (d7);
+    \draw[arrow] (d7) -- (d8);
+    \draw[arrow] (d8.west) -- ([xshift=6pt]d1.south);
+    \begin{scope}[yshift=-2.15cm]
+        \node[anchor=east] at (-1.0, 0) {$v_{\mathrm{O3}}$};
+        \node[state] (v1) at (0, 0) {$0$};
+        \node[state] (v2) at (2.15, 0) {$1\,\mathrm{V}$};
+        \node[state] (v3) at (4.30, 0) {$2\,\mathrm{V}$};
+        \node[state] (v4) at (6.45, 0) {$3\,\mathrm{V}$};
+        \node[state] (v5) at (8.60, 0) {$2\,\mathrm{V}$};
+        \node[state] (v6) at (8.60, -1.05) {$3\,\mathrm{V}$};
+        \node[state] (v7) at (6.45, -1.05) {$4\,\mathrm{V}$};
+        \node[state] (v8) at (4.30, -1.05) {$5\,\mathrm{V}$};
+        \draw[arrow] (v1) -- (v2);
+        \draw[arrow] (v2) -- (v3);
+        \draw[arrow] (v3) -- (v4);
+        \draw[arrow] (v4) -- (v5);
+        \draw[arrow] (v5) -- (v6);
+        \draw[arrow] (v6) -- (v7);
+        \draw[arrow] (v7) -- (v8);
+        \draw[arrow] (v8.west) -- ([xshift=4pt]v1.south);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\[
+    T_{\text{总}} = 8T = 1.6\,\mathrm{ms}
+\]
+\end{examans}
+
+\end{document}

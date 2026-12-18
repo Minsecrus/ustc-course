@@ -1,0 +1,171 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2021 年秋季学期理论力学第一次期中试卷（袁业飞班）}
+
+\begin{center}
+考试时间：2021 年 10 月 22 日，9:45--11:45（120 分钟）
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,font=\small]
+  % 最小回转面
+  \draw[dashed] (-0.6,0)--(0,0);
+  \draw[->] (0,0)--(3.6,0) node[below]{$x$};
+  \draw[dashed] (0,0)--(0,2.2) node[left]{$y$};
+  \draw[thick] (0,1.6) .. controls (1.0,0.8) and (2.0,0.8) .. (2.8,1.3);
+  \draw[thick] (0,-1.6) .. controls (1.0,-0.8) and (2.0,-0.8) .. (2.8,-1.3);
+  \draw[thick] (0,0) ellipse (0.3 and 1.6);
+  \draw[thick] (2.8,0) ellipse (0.25 and 1.3);
+  \fill (0,1.6) circle (1.2pt) node[above right]{$(0,y_0)$};
+  \fill (2.8,1.3) circle (1.2pt) node[above right]{$(x_1,y_1)$};
+  % 转动圆盘 + 摆
+  \begin{scope}[xshift=6.6cm]
+    \draw[thick] (0,0) circle (1.6);
+    \draw[dashed] (0,0)--(0,2.4) node[left]{$y$};
+    \draw[dashed] (0,0)--(2.4,0) node[below]{$x$};
+    \coordinate (P) at (50:1.6);
+    \coordinate (M) at ($(P)+(75:1.3)$);
+    \draw[thick] (0,0)--(P) node[midway,left]{$R$};
+    \draw[thick] (P)--(M) node[midway,left]{$\ell$};
+    \fill (M) circle (3pt);
+    \draw[dashed] (P)--($(P)+(50:1.2)$);
+    \draw (0.55,0) arc (0:50:0.55);
+    \node at (25:0.85) {$\omega t$};
+    \draw ($(P)+(50:0.6)$) arc (50:75:0.6);
+    \node at ($(P)+(62:0.85)$) {$\theta$};
+  \end{scope}
+\end{tikzpicture}
+
+图 1：第 1 题和第 3 题：最小回转面和转动参考系中的运动。
+\end{center}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{变分法（25 分）。}讨论经典的最小回转面问题。在 $x$--$y$ 平面寻找连接两个固定点 $(0,y_0)$ 和 $(x_1,y_1)$ 的平面曲线：$y=y(x)$，让该曲线绕 $x$ 轴旋转，形成的曲面的面积最小。试根据变分原理，得到该平面曲线的函数形式。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{最小作用量原理（25 分）。}考虑某一维物理系统的运动。如果系统的物理状态由该质点的位置、速度和加速度决定（注意：仅仅是假定！考完就忘掉。），即系统的拉格朗日量为：$L=L(x(t),\dot x(t),\ddot x(t))$，定义系统的作用量 $S[x(t)]$ 为：
+\begin{equation}
+S[x(t)]=\int_{t_1}^{t_2}L(x(t),\dot x(t),\ddot x(t))\,dt
+\end{equation}
+试根据最小作用量原理 $\delta S=0$，得到系统的动力学方程，即新的欧拉-拉格朗日方程。在等时变分过程中，在 $t_1,t_2$ 处的 $x(t),\dot x(t)$ 保持不变，即：$\delta x(t_1)=\delta x(t_2)=\delta\dot x(t_1)=\delta\dot x(t_2)=0$。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{拉格朗日力学（25 分）。}在无摩擦的光滑水平面内有一半径为 $R$、圆心固定的圆盘，以角速度 $\omega$ 绕圆心转动，在转盘边缘挂了一长度为 $l$、质量可以忽略的轻杆，杆的末端挂了一质量为 $m$ 的小球（像个单摆）。
+\begin{enumerate}[label=(\alph*)]
+\item 写出小球 $m$ 的拉格朗日量；
+\item 通过欧拉-拉格朗日方程，讨论在随着圆盘一起转动的参考系中，该小球的运动可以等价于在加速度为 $g=\omega^2R$ 的引力场中的运动（等效原理！）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{运动积分（25 分）。}带电粒子在均匀磁场中做螺旋线运动。假设带电粒子的质量为 $m$，电荷为 $q$。磁场沿着 $z$ 方向，磁场强度为 $B$，采用柱坐标系 $(r,\theta,z)$，静磁场可以用磁矢量势 $\vec A(r,\theta,z)$ 代替，比如在本问题中，取：$A_r=A_z=0$，$A_\theta=\frac12 Br$。电荷在磁场中的势能为：$-\frac{q}{c}\vec v\cdot\vec A$，其中 $\vec v$ 为电荷的速度。
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $\vec B=\vec\nabla\times\vec A$；
+\item 写出电荷的拉格朗日量，并代入欧拉-拉格朗日方程得到运动方程；
+\item 试找出电荷在均匀磁场中运动时的三个首积分常数，即三个含广义速度的积分常数。
+\end{enumerate}
+
+附：柱坐标中的旋度公式。
+\begin{equation}
+\vec B=\vec\nabla\times\vec A=\left(\frac1r\frac{\partial A_z}{\partial\theta}-\frac{\partial A_\theta}{\partial z}\right)\vec e_r+\left(\frac{\partial A_r}{\partial z}-\frac{\partial A_z}{\partial r}\right)\vec e_\theta+\frac1r\left(\frac{\partial(rA_\theta)}{\partial r}-\frac{\partial A_r}{\partial\theta}\right)\vec e_z
+\end{equation}
+\end{examq}
+\end{enumerate}
+\end{document}

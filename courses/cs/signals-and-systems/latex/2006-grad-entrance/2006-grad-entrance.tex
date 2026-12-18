@@ -1,0 +1,816 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\AddEnumerateCounter{\chinese}{\chinese}{十}
+\tikzset{
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm]}}}},
+  sn/.style={circle,draw,fill=white,inner sep=0pt,minimum size=1.7mm},
+  adder/.style={circle,draw,inner sep=0pt,minimum size=4.5mm},
+  dly/.style={draw,minimum width=7mm,minimum height=5mm,inner sep=1pt},
+  sbox/.style={draw,minimum width=12mm,minimum height=8mm,inner sep=2pt},
+}
+\newcommand{\polex}[1]{\draw[thick] (#1) ++(-0.075,-0.075) -- ++(0.15,0.15) ++(-0.15,0) -- ++(0.15,-0.15);}
+\newcommand{\zeroo}[1]{\draw[thick,fill=white] (#1) circle (0.065);}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2006 年硕士研究生入学考试信号与系统试卷}
+
+说明：1.\ 本试卷共六大题，总共 150 分。2.\ 请看清每题的要求，特别注意黑体字。若结果是实函数，必须写出实函数表达式；若要求概画出图形的，必须作必要的标注。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*]
+\item 试求解下列小题：（共 6 小题，每小题 10 分，合计 60 分）
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+已知一个以微分方程 $\dfrac{\mathrm{d}y(t)}{\mathrm{d}t}+2y(t)=x(t)$ 表示的连续时间因果 LTI 系统，当其输入信号为 $x(t)=u(t)-u(t-2)$ 时，试\textbf{必须用时域方法}求该系统的输出 $y(t)$，并概画出 $x(t)$ 和 $y(t)$ 的波形。
+\end{examq}
+\begin{examans}
+先依据一阶因果 LTI 系统的微分方程，直接写出其单位冲激响应为 $h(t)=\mathrm{e}^{-2t}u(t)$，或通过其系统函数 $H(s)=\dfrac{1}{s+2}$，$\operatorname{Re}(s)>-2$，反变换求得 $h(t)=\mathrm{e}^{-2t}u(t)$。\score{2}
+
+然后，用时域方法、即卷积的方法求系统的输出 $y(t)$ 为
+\[
+y(t)=x(t)*h(t)=\mathrm{e}^{-2t}u(t)*[u(t)-u(t-2)]=\frac{1-\mathrm{e}^{-2t}}{2}u(t)-\frac{1-\mathrm{e}^{-2(t-2)}}{2}u(t-2)
+\tag*{（6 分）}
+\]
+$x(t)$ 和 $y(t)$ 的波形概画如下：\score{2}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=1.1cm,y=1.3cm]
+\draw[->] (-0.3,0)--(3.6,0) node[below]{$t$};
+\draw[->] (0,-0.2)--(0,1.25) node[right]{$x(t)$};
+\draw[thick,domain=0:3.2,samples=60] plot (\x,{exp(-2*\x)});
+\draw (-0.05,0.1353)--(0.05,0.1353);
+\node[left] at (0,0.1353){$\mathrm{e}^{-2}$};
+\node[left] at (0,1){$1$};
+\draw (1,0.05)--(1,-0.05) node[below]{$1$};
+\node[below left] at (0,0){$o$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=1.1cm,y=2.4cm]
+\draw[->] (-0.3,0)--(4.6,0) node[below]{$t$};
+\draw[->] (0,-0.1)--(0,0.75) node[right]{$y(t)$};
+\draw[thick,domain=0:2,samples=60] plot (\x,{(1-exp(-2*\x))/2});
+\draw[thick,domain=2:4.3,samples=60] plot (\x,{(1-exp(-4))/2*exp(-2*(\x-2))});
+\draw (-0.05,0.5)--(0.05,0.5);
+\node[left] at (0,0.5){$0.5$};
+\draw (2,0.03)--(2,-0.03) node[below]{$2$};
+\node[below left] at (0,0){$o$};
+\end{tikzpicture}
+\end{center}
+\textbf{如果本题用变换域方法求出正确结果得一半分（5 分）}
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{稳定}的连续时间 LTI 系统的频率响为（原文如此）$H(\omega)=\dfrac{1-\mathrm{e}^{-(\mathrm{j}\omega+1)}}{\mathrm{j}\omega+1}$，试求其单位\textbf{阶跃}响应 $s(t)$；
+\end{examq}
+\begin{examans}
+可以用两种不同方法求解：
+
+\textbf{解法一}，先用反傅里叶变换由 $H(\omega)$ 求得系统的单位冲激响应 $h(t)$，再对 $h(t)$ 积分求得系统的单位阶跃响应 $s(t)$，即
+\[
+H(\omega)=\frac{1-\mathrm{e}^{-(\mathrm{j}\omega+1)}}{\mathrm{j}\omega+1}=\frac{1}{\mathrm{j}\omega+1}-\frac{\mathrm{e}^{-1}}{\mathrm{j}\omega+1}\mathrm{e}^{-\mathrm{j}\omega}
+\tag*{（1 分）}
+\]
+对上式求反傅里叶变换，得到：$h(t)=\mathrm{e}^{-t}u(t)-\mathrm{e}^{-1}\mathrm{e}^{-(t-1)}u(t-1)$\score{3}
+\begin{align*}
+s(t)&=\int_{-\infty}^{t}h(\tau)\,d\tau=h(t)*u(t)=\mathrm{e}^{-t}u(t)*u(t)-\mathrm{e}^{-1}\mathrm{e}^{-(t-1)}u(t-1)*u(t)\\
+&=(1-\mathrm{e}^{-t})u(t)-\mathrm{e}^{-1}[1-\mathrm{e}^{-(t-1)}]u(t-1) \tag*{（6 分）}
+\end{align*}
+
+\textbf{解法二}，先由系统的频率响应 $H(\omega)$ 写出其系统函数及其收敛域，即
+\[
+H(s)=\frac{1-\mathrm{e}^{-1}\mathrm{e}^{-s}}{s+1},\quad \operatorname{Re}(s)>-1
+\tag*{（1 分）}
+\]
+那么，$s(t)$ 的拉氏氏变换即为 $S(s)=\dfrac{1-\mathrm{e}^{-1}\mathrm{e}^{-s}}{s(s+1)}$，$\operatorname{Re}(s)>0$\score{2}
+
+对 $S(s)$ 部分分式展开，即 $S(s)=\dfrac{1-\mathrm{e}^{-1}\mathrm{e}^{-s}}{s(s+1)}=\dfrac{1}{s}-\dfrac{1}{s+1}-\dfrac{1}{s}\mathrm{e}^{-1}\mathrm{e}^{-s}+\dfrac{1}{s+1}\mathrm{e}^{-1}\mathrm{e}^{-s}$
+
+再对 $S(s)$ 进行反拉氏变换，得到系统的单位阶跃响应 $s(t)$，即
+\[
+s(t)=(1-\mathrm{e}^{-t})u(t)-\mathrm{e}^{-1}[1-\mathrm{e}^{-(t-1)}]u(t-1)
+\tag*{（7 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+已知序列值为 2、1、0、1 的 \textbf{4 点}序列 $x[n]$，试计算 \textbf{8 点}序列 $y[n]=\begin{cases}x[n/2], & n=2l\\ 0, & n\neq 2l\end{cases}$（其中 $l$ 为整数）离散傅里叶变换 $Y(k)$，$k=0$，1，2，3，4，5，6，7。
+\end{examq}
+\begin{examans}
+先用 DFT 公式，或 4 点 DFT 的矩阵计算式，即
+\[
+X(k)=\sum_{n=0}^{3}x[n]e^{-\mathrm{j}\frac{2\pi}{4}nk}=\sum_{n=0}^{3}x[n](-\mathrm{j})^{nk}=2+(-\mathrm{j})^{k}+(-\mathrm{j})^{3k},\qquad k=0\text{、}1\text{、}2\text{、}3
+\tag*{（3 分）}
+\]
+或者，
+\[
+\begin{bmatrix}X(0)\\X(1)\\X(2)\\X[3]\end{bmatrix}=
+\begin{bmatrix}1&1&1&1\\1&-\mathrm{j}&-1&\mathrm{j}\\1&-1&1&-1\\1&\mathrm{j}&-1&-\mathrm{j}\end{bmatrix}
+\begin{bmatrix}2\\1\\0\\1\end{bmatrix}
+\tag*{（或 3 分）}
+\]
+求得 $x[n]$ 的 4 点 DFT 为：$X(0)=4$，$X(1)=2$，$X(2)=0$，$X[3]=2$\score{2}
+
+由于 $y[n]=\begin{cases}x[n/2], & n=2l\\ 0, & n\neq 2l\end{cases}=x_{(2)}[n]$，因此，$\tilde{Y}(\Omega)=\tilde{X}(2\Omega)$，其中 $\tilde{Y}(\Omega)$ 和 $\tilde{X}(\Omega)$ 分别是 $y[n]$ 和 $x[n]$ 的离散时间傅里叶变换（DTFT），再依据 DFT 与 DTFT 之间的关系，可以求得 $y[n]$ 的 8 点 DFT 为
+\begin{align*}
+&Y(0)=X(0)=4,\quad Y(1)=X(1)=2,\quad Y(2)=X(2)=0,\quad Y(3)=X(3)=2\\
+&Y(4)=X(0)=4,\quad Y(5)=X(1)=2,\quad Y(6)=X(2)=0,\quad Y(7)=X(3)=2 \tag*{（5 分）}
+\end{align*}
+\textbf{本题也可以先求出 8 点序列 $\bm{y[n]}$ 的序列值，然后求其 8 点 DFT。}
+\end{examans}
+
+\item
+\begin{examq}
+概画出离散时间序列 $x[n]=\sum\limits_{k=0}^{\infty}(-1)^{k}u[n-4k]$ 的序列图形，并求它的 Z 变换 $X(z)$，以及概画出 $X(z)$ 的零极点图和收敛域。
+\end{examq}
+\begin{examans}
+$x[n]$ 的序列图形为：\score{2}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.42cm,y=1cm]
+\draw[->] (-6.8,0)--(21.8,0) node[below]{$n$};
+\foreach \n in {-6,...,21}{
+  \pgfmathtruncatemacro{\m}{\n<0 ? 9 : mod(\n,8)}
+  \ifnum\m<4
+    \draw (\n,0)--(\n,1); \fill (\n,1) circle (0.09);
+  \else
+    \fill (\n,0) circle (0.09);
+  \fi
+}
+\foreach \n in {-2,0,1,2,3,4,8,12,16}{\node[below,font=\scriptsize] at (\n,-0.05){$\n$};}
+\node[right,font=\scriptsize] at (3.1,1){$1$};
+\node at (-3,1.3){$\tilde{x}[n]$};
+\node at (21,0.4){$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+由上图，$x[n]$ 可改写为
+\[
+x[n]=(u[n]-u[n-4])*\sum_{k=0}^{\infty}\delta[n-8k]\text{，其 Z 变换 }X(z)\text{ 为}
+\]
+\[
+X(z)=\frac{1}{1-z^{-1}}(1-z^{-4})\frac{1}{1-z^{-8}}=\frac{1}{(1-z^{-1})(1+z^{-4})}\text{，收敛域为：}|z|>1\text{。}
+\tag*{（6 分）}
+\]
+或者，直接对 $x[n]=\sum\limits_{k=0}^{\infty}(-1)^{k}u[n-4k]$ 求 Z 变换，得到
+\[
+X(z)=\sum_{k=0}^{\infty}(-1)^{k}\frac{z^{-4k}}{1-z^{-1}}=\frac{1}{1-z^{-1}}\sum_{k=0}^{\infty}(-z^{-4})^{k}=\frac{1}{(1-z^{-1})(1+z^{-4})}\text{，}\ |z|>1
+\tag*{（或 6 分）}
+\]
+
+\begin{minipage}[b]{0.5\linewidth}
+$X(z)$ 得零极点右下图所示。（2 分）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.45\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.1]
+\draw[->] (-1.6,0)--(1.9,0) node[above]{Re};
+\draw[->] (0,-1.5)--(0,1.6) node[right]{jIm};
+\draw (0,0) circle (1);
+\draw[dashed] (225:1)--(45:1);
+\draw[dashed] (135:1)--(315:1);
+\foreach \a in {0,45,135,225,315}{\polex{\a:1}}
+\zeroo{0,0}
+\draw (0.35,0) arc (0:45:0.35);
+\node[font=\scriptsize] at (24:0.62){$45^\circ$};
+\node[font=\scriptsize] at (-0.35,-0.25){5阶};
+\node at (-1.55,1.25){单位园};
+\draw[->] (-1.4,1.05)--(158:1);
+\node at (1.5,1.2){Z平面};
+\end{tikzpicture}
+\end{minipage}
+\end{examans}
+
+\item
+\begin{examq}
+某个实际测量系统（LTI 系统）的单位\textbf{阶跃}响应 $s(t)=(1-\mathrm{e}^{-t/\tau})u(t)$，$\tau$ 为系统的时间常数。显然，它不能瞬时响应被测信号的变化。试设计一个补偿系统，使得原测量系统与它级联后的输出信号，能对被测信号作出瞬时的响应，即能准确地表示被测信号。请给出你设计的补偿系统的特性（单位冲激响应或频率响应）。
+\end{examq}
+\begin{examans}
+根据题意，要设计的补偿系统就是该实际测量系统（因果 LTI 系统）的逆系统。为此，先求该实际测量系统的系统函数 $H(s)$，它的 $s(t)$ 的拉氏变换 $S(s)$ 为
+\[
+S(s)=\frac{1}{s}-\frac{1}{s+(1/\tau)}=\frac{1/\tau}{s[s+(1/\tau)]},\qquad \operatorname{Re}(s)>0
+\tag*{（2 分）}
+\]
+该实际测量系统的系统函数为：
+\[
+H(s)=s\times S(s)=\frac{1/\tau}{s+(1/\tau)},\qquad \operatorname{Re}(s)>-\frac{1}{\tau}
+\tag*{（2 分）}
+\]
+要求的补偿系统的系统函数为：$H_I(s)=\tau[s+(1/\tau)]$，收敛域为有限 S 平面。\score{4}
+
+其频率响应为：$H_I(\omega)=\tau[\mathrm{j}\omega+(1/\tau)]$，或单位冲激响应为：$h_I(t)=\delta(t)+\tau\delta'(t)$\score{2}
+\end{examans}
+
+\item
+\begin{examq}
+图 1.6 信号流图所示的数字滤波器，已知\textbf{有始}输入数字信号 $x[n]$ 的序列值依次为 4，1，2，0，$-4$，2，4，$\cdots$，试求该数字滤波器输出 $y[n]$ 的前 5 个序列值。
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=1cm,y=1cm]
+\node[sn,label=above left:{$X(z)$}] (n0) at (0,0) {};
+\node[sn] (a) at (1.1,0) {};
+\node[sn] (b) at (2.4,0) {};
+\node[sn] (c) at (3.7,0) {};
+\node[sn] (d) at (5.0,0) {};
+\node[sn] (e) at (6.6,0) {};
+\node[sn,label=above right:{$Y(z)$}] (y) at (7.6,0) {};
+\draw[mid] (n0)--(a);
+\draw[mid] (a)--(b) node[midway,above]{$z^{-1}$};
+\draw[mid] (b)--(c) node[midway,above]{$z^{-1}$};
+\draw[mid] (c)--(d) node[midway,above]{$z^{-1}$};
+\draw[mid] (d)--(e) node[midway,below]{$-0.25$};
+\draw[mid] (e)--(y);
+\draw[mid] (a) to[out=40,in=140] (e);
+\draw[mid] (c) to[out=-125,in=-45] node[pos=0.55,above]{$-0.5$} (a);
+\draw[mid] (d) to[out=-125,in=-60] node[pos=0.5,above]{$0.25$} (a);
+\node at (3.8,-1.65){图 1.6};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+先写出该因果数字滤波器的系统函数，再由此写出其差分方程表示，然后，利用差分方程的后推算法，逐个计算出已知有始输入 $x[n]$ 时的滤波器输出的前 5 个序列值。
+
+该因果数字滤波器的系统函数为：$H(z)=\dfrac{1-0.25z^{-3}}{1+0.5z^{-2}-0.25z^{-3}}$\score{3}
+
+该因果数字滤波器的系统函数差分方程为：
+\[
+y[n]+0.5y[n-2]-0.25y[n-3]=x[n]-0.25x[n-3]
+\tag*{（1 分）}
+\]
+其后推方程为：$y[n]=x[n]-0.25x[n-3]-0.5y[n-2]+0.25y[n-3]$\score{1}
+
+代入已知的有始输入 $x[n]$ 的序列值，且假定起始时刻为 0 时刻，求得 $y[n]$ 的前 5 个序列值分别为：
+\begin{align*}
+&y[0]=4,\qquad y[1]=1,\qquad y[2]=2-0.5\times 4=0\\
+&y[3]=0-0.25\times 4-0.5\times 1+0.25\times 4=-0.5\\
+&y[4]=-4-0.25\times 1-0.5\times 0+0.25\times 1=-4 \tag*{（5 分）}
+\end{align*}
+由于系统是因果 LTI 系统，所以对于输入可以认为是从 0 开始，也可以认为是从大于 0 的某个时刻开始，但是，前 5 个序列值应该是不变的。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+已知当输入信号为 $x(t)=u(t)-u(t-2)$ 时，某连续时间因果 LTI 系统的输出信号为 $y(t)=\sin\pi t\,u(t)+\sin\pi(t-1)u(t-1)$。试求：（每小题 10 分，共 20 分）
+\begin{enumerate}[label=\arabic*.]
+\item 该系统的单位冲激响应 $h(t)$，并概画出 $h(t)$ 的波形；
+\item 当该系统输入为 $x_1(t)=u(t)-u(t-1)$ 时的输出信号 $y_1(t)$，并概画出 $y_1(t)$ 的波形。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+$x(t)$、$y(t)$ 和 $x_1(t)$ 的波形如下图所示。
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.9cm,y=1cm]
+\draw[->] (-0.6,0)--(2.8,0) node[below]{$t$};
+\draw[->] (0,-0.2)--(0,1.4) node[left]{$x(t)$};
+\draw[thick] (-0.6,0)--(0,0)--(0,1)--(2,1)--(2,0)--(2.6,0);
+\node[left] at (0,1){$1$};
+\node[below left] at (0,0){$o$};
+\node[below] at (2,0){$2$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.9cm,y=1cm]
+\draw[->] (-0.6,0)--(2.2,0) node[below]{$t$};
+\draw[->] (0,-0.2)--(0,1.4) node[left]{$y(t)$};
+\draw[thick,domain=0:1,samples=40] plot (\x,{sin(180*\x)});
+\draw (-0.05,1)--(0.05,1);
+\node[left] at (0,1){$1$};
+\node[below left] at (0,0){$0$};
+\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.9cm,y=1cm]
+\draw[->] (-0.6,0)--(2.2,0) node[below]{$t$};
+\draw[->] (0,-0.2)--(0,1.4) node[right]{$x_1(t)$};
+\draw[thick] (-0.6,0)--(0,0)--(0,1)--(1,1)--(1,0)--(1.9,0);
+\node[left] at (0,1){$1$};
+\node[below left] at (0,0){$o$};
+\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+
+1.\ 先求系统的单位阶跃响应 $s(t)$，再对 $s(t)$ 微分得到其单位冲激响应 $h(t)$。
+
+由上图的 $x(t)$ 可得 $u(t)=\sum\limits_{k=0}^{\infty}x(t-2k)$，根据 LTI 系统的性质，对应输出 $s(t)$ 为：
+\[
+s(t)=\sum_{k=0}^{\infty}y(t-2k)=\sum_{k=0}^{\infty}\sin\pi(t-k)u(t-k)
+\tag*{（6 分）}
+\]
+\[
+h(t)=\frac{\mathrm{d}s(t)}{\mathrm{d}t}=\sum_{k=0}^{\infty}\pi\cos[\pi(t-k)]u(t-k)
+\tag*{（3 分）}
+\]
+$h(t)$ 的波形如左下图所示：\score{1}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.95cm,y=0.42cm]
+\draw[->] (-0.4,0)--(6.2,0) node[below]{$t$};
+\draw[->] (0,-3.7)--(0,3.9) node[right]{$h(t)$};
+\foreach \k in {0,2,4}{
+  \draw[thick,domain=\k:\k+1,samples=40] plot (\x,{pi*cos(180*\x)});
+  \draw[thick] (\k,0)--(\k,pi);
+  \draw[thick] (\k+1,-pi)--(\k+1,0);
+}
+\draw[thick] (1,0)--(2,0) (3,0)--(4,0) (5,0)--(5.8,0);
+\node[left] at (0,pi){$\pi$};
+\node[left] at (0,-pi){$-\pi$};
+\node[below left] at (0,0){$o$};
+\foreach \t in {1,3,5}{\node[below right] at (\t,0){$\t$};}
+\foreach \t in {2,4}{\node[below left] at (\t,0){$\t$};}
+\node at (5.6,1){$\cdots$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.95cm,y=1.1cm]
+\draw[->] (-0.4,0)--(7.2,0) node[below]{$t$};
+\draw[->] (0,-1.4)--(0,1.4);
+\draw[thick,domain=0:6,samples=150] plot (\x,{sin(180*\x)});
+\draw[thick] (6,0)--(6.8,0);
+\draw (-0.05,1)--(0.05,1); \draw (-0.05,-1)--(0.05,-1);
+\node[left] at (0,1){$1$};
+\node[left] at (0,-1){$-1$};
+\node[below left] at (0,0){$o$};
+\node at (1.4,1.05){$y(t)$};
+\foreach \t in {1,2,3,4,5}{\node[below right,font=\scriptsize] at (\t,0){$\t$};}
+\node at (6.6,0.45){$\cdots$};
+\end{tikzpicture}
+\end{center}
+\textbf{说明：本小题也可以用拉氏变换方法做，得到同样结果。}
+
+2.\ 根据上面 $x_1(t)$ 和 $x(t)$ 的波形，$x_1(t)$ 可以写成 $x(t)$ 的如下时移线性组合：
+\[
+x_1(t)=x(t)-x(t-1)+x(t-2)-x(t-3)+\cdots=\sum_{k=0}^{\infty}(-1)^{k}x(t-k)
+\tag*{（3 分）}
+\]
+利用 LTI 系统的性质，相应输出 $y_1(t)$ 应该为：$y_1(t)=\sum\limits_{k=0}^{\infty}(-1)^{k}y(t-k)$\score{6}
+
+$y_1(t)$ 波形如右上图所示。（1 分）
+
+\textbf{说明：本小题也可以用拉氏变换方法做，得到同样结果。}
+\end{examans}
+
+\item
+\begin{examq}
+已知由差分方程 $y[n]+\dfrac{1}{4}y[n-1]-\dfrac{1}{8}y[n-2]=x[n]-x[n-1]-\dfrac{3}{4}\sum\limits_{k=0}^{\infty}\dfrac{1}{2^{k}}x[n-k-1]$ 表示的因果数字滤波器（即离散时间因果 LTI 系统），试求：（共 20 分）
+\begin{enumerate}[label=\arabic*.]
+\item 该滤波器的系统函数 $H(z)$，并概画出其零极点图和收敛域；（8 分）
+\item 该滤波器稳定吗？若稳定，概画出它的幅频响应 $\bigl|\tilde{H}(\Omega)\bigr|$ 或 $\bigl|H(\mathrm{e}^{\mathrm{j}\Omega})\bigr|$，并指出它是什么类型的滤波器（低通、高通、带通、全通、最小相移等）；（6 分）
+\item 画出它用离散时间三种基本单元构成的\textbf{级联实现结构}的方框图或信号流图；（6 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1.\ 差分方程可以写成：
+\[
+y[n]+\frac{1}{4}y[n-1]-\frac{1}{8}y[n-2]=x[n]-x[n-1]-\frac{3}{4}\left(\frac{1}{2}\right)^{n}u[n]*x[n-k-1]
+\tag*{（2 分）}
+\]
+对上面方程两边取 Z 变换，得到
+\[
+\left(1+\frac{1}{4}z^{-1}-\frac{1}{8}z^{-2}\right)Y(z)=\left(1-z^{-1}-\frac{\frac{3}{4}z^{-1}}{1-\frac{1}{2}z^{-1}}\right)X(z)
+\]
+则有：
+\[
+H(z)=\frac{Y(z)}{X(z)}=\frac{1-2z^{-1}}{(1-\frac{1}{2}z^{-1})(1+\frac{1}{2}z^{-1})}\text{，收敛域为：}|z|>\frac{1}{2}
+\tag*{（5 分）}
+\]
+其零极点如左下图所示。（1 分）
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.0,baseline={(0,0)}]
+\draw (-1.25,0)--(2.6,0) node[right]{Re};
+\draw (0,-1.3)--(0,1.4) node[right]{jIm};
+\draw (0,0) circle (1);
+\draw[densely dotted] (0,0) circle (0.5);
+\polex{-0.5,0} \polex{0.5,0}
+\zeroo{0,0} \zeroo{2,0}
+\node[below left,font=\scriptsize] at (-0.5,0){$-\frac{1}{2}$};
+\node[below right,font=\scriptsize] at (0.5,0){$\frac{1}{2}$};
+\node[below right,font=\scriptsize] at (1,0){$1$};
+\node[below,font=\scriptsize] at (2,-0.05){$2$};
+\node at (-1.25,1.2){单位园};
+\draw[->] (-1.1,1.05)--(140:1);
+\node at (1.4,1.25){Z平面};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.29cm,y=0.45cm,baseline={(0,0)}]
+\draw[->] (-12,0)--(12,0) node[below]{$\Omega$};
+\draw[->] (0,-0.3)--(0,5.2) node[right]{$\bigl|\tilde{H}(\Omega)\bigr|$};
+\draw[thick,domain=-11:11,samples=200] plot (\x,{8/3-4/3*cos(180*\x/pi)});
+\draw (-0.08,4)--(0.08,4);
+\node[left] at (0,4){$4$};
+\node[below right] at (0,4/3){$4/3$};
+\foreach \v/\l in {-2/-2\pi,-1/-\pi,1/\pi,2/2\pi}{\draw (\v*pi,0.1)--(\v*pi,-0.1) node[below,font=\scriptsize]{$\l$};}
+\node[below] at (0,0){$o$};
+\node at (-11.6,1){$\cdots$};
+\node at (11.6,1){$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+2.\ 因为收敛域包含单位圆，该滤波器稳定。\score{1}
+
+该系统相当于一个一阶全通滤波器 $H_{1\mathrm{AP}}(z)=\dfrac{1-2z^{-1}}{1-\frac{1}{2}z^{-1}}$ 与一个一阶高通滤波器 $H_2(z)=\dfrac{1}{1+\frac{1}{2}z^{-1}}$ 的级联，因此，它是一个高通滤波器。\score{2}
+
+它的幅频响应为 $\bigl|\tilde{H}(\Omega)\bigr|=\tilde{H}_{1\mathrm{AP}}(\Omega)\tilde{H}_2(\Omega)=2\left|\dfrac{1}{1+\mathrm{e}^{-\mathrm{j}\Omega}}\right|$（原文如此），其图形如右上图所示。\score{3}
+
+3.\ 该系统的级联实现结构的方框图或信号流图如下：\score{6}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.85cm,y=0.85cm,baseline=(s1.base)]
+\node[adder] (s1) at (0,0) {$+$};
+\node[adder] (s2) at (2.6,0) {$+$};
+\node[adder] (s3) at (3.5,0) {$+$};
+\node[dly] (d1) at (1.3,-0.95) {$z^{-1}$};
+\node[dly] (d2) at (4.8,-0.95) {$z^{-1}$};
+\draw[->] (-1.2,0) node[below right]{$x[n]$} -- (s1);
+\draw[->] (s1)--(s2);
+\draw[->] (s2)--(s3);
+\draw[->] (s3)--(6,0) node[below left]{$y[n]$};
+\draw[->] (1.3,0)--(d1.north);
+\draw (d1.south)--(1.3,-1.9);
+\draw[->] (1.3,-1.9)--(0,-1.9)--(s1.south);
+\draw[->] (1.3,-1.9)--(2.6,-1.9)--(s2.south);
+\node[above] at (0.55,-1.9){$0.5$};
+\node[above] at (2.0,-1.9){$-2$};
+\draw[->] (4.8,0)--(d2.north);
+\draw (d2.south)--(4.8,-1.7)--(3.5,-1.7);
+\draw[->] (3.5,-1.7)--(s3.south);
+\node[above right,font=\scriptsize] at (3.55,-1.7){$-0.5$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.85cm,y=0.85cm,baseline=(n0.base)]
+\node[sn,label=above left:{$X(z)$}] (n0) at (0,0) {};
+\node[sn] (a) at (0.9,0) {};
+\node[sn] (b) at (2.1,0) {};
+\node[sn] (c) at (3.4,0) {};
+\node[sn] (d) at (4.3,0) {};
+\node[sn] (e) at (5.5,0) {};
+\node[sn,label=above right:{$Y(z)$}] (y) at (6.4,0) {};
+\draw[mid] (n0)--(a);
+\draw[mid] (a)--(b) node[midway,above]{$z^{-1}$};
+\draw[mid] (b)--(c) node[midway,above]{$-2$};
+\draw[mid] (c)--(d);
+\draw[mid] (d)--(e) node[midway,above]{$z^{-1}$};
+\draw[mid] (e)--(y);
+\draw[mid] (a) to[out=70,in=110] (c);
+\draw[mid] (b) to[out=-100,in=-80,looseness=1.7] (a);
+\node[font=\scriptsize] at (1.5,-0.38){$0.5$};
+\draw[mid] (e) to[out=-100,in=-80,looseness=1.7] (d);
+\node[font=\scriptsize] at (4.9,-0.38){$-0.5$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+已知一个以微分方程 $\dfrac{\mathrm{d}y(t)}{\mathrm{d}t}+2y(t)=x(t-1)$ 和 $y(0_-)=1$ 的起始条件表示的连续时间因果系统，试求当输入为 $x(t)=(\sin 2t)u(t)$ 时，该系统的输出 $y(t)$，并写出其中的零状态响应 $y_{\mathrm{zs}}(t)$ 和零输入响应分量 $y_{\mathrm{zi}}(t)$，以及暂态响应和稳态响应分量。（15 分）
+\end{examq}
+\begin{examans}
+先求零输入响应 $y_{\mathrm{zi}}(t)$，它满足的方程和起始条件为
+\[
+\frac{\mathrm{d}y_{zi}(t)}{\mathrm{d}t}+2y_{zi}(t)=0,\quad y_{zi}(0_-)=y(0_-)=1
+\]
+对上式用\textbf{单边}拉氏变换，求得 $y_{\mathrm{zi}}(t)$ 的像函数为 $Y_{\mathrm{uzi}}(s)=\dfrac{1}{s+2}$。
+
+经过单边反拉氏变换，得到零输入响应为：$y_{\mathrm{zi}}(t)=\mathrm{e}^{-2t}$，$t\geq 0$\score{4}
+
+再求零状态响应 $y_{\mathrm{zs}}(t)$，对它而言，系统就成为如下微分方程表示的因果 LTI 系统：
+\[
+\frac{\mathrm{d}y_{zs}(t)}{\mathrm{d}t}+2y_{zs}(t)=x(t)*\delta(t-1)
+\tag*{（1 分）}
+\]
+对上式取拉氏变换或单边拉氏变换，并代入 $x(t)=(\sin 2t)u(t)$ 的拉氏变换像函数 $X(s)=\dfrac{2}{s^2+4}$，求得零状态响应 $y_{\mathrm{zs}}(t)$ 的拉氏变换像函数为：
+\[
+Y_{\mathrm{zs}}(s)=\frac{2}{(s+2)(s^2+4)}\mathrm{e}^{-s}
+\]
+利用上式中有理函数的部分分式展开，即 $\dfrac{2}{(s+2)(s^2+4)}=\dfrac{0.5}{s^2+4}-\dfrac{0.25s}{s^2+4}+\dfrac{0.25}{s+2}$，
+
+得到：$Y_{\mathrm{zs}}(s)=\left(\dfrac{0.5}{s^2+4}-\dfrac{0.25s}{s^2+4}+\dfrac{0.25}{s+2}\right)\mathrm{e}^{-s}$
+
+最后，反拉氏变换求得零状态响应 $y_{\mathrm{zs}}(t)$，即
+\[
+y_{\mathrm{zs}}(t)=\frac{1}{4}[\sin 2(t-1)]u(t-1)-\frac{1}{4}[\cos 2(t-1)]u(t-1)+\frac{1}{4}e^{-2(t-1)}u(t-1)
+\tag*{（9 分）}
+\]
+系统全响应 $y(t)=y_{\mathrm{zs}}(t)+y_{\mathrm{zi}}(t)$ 为：
+\[
+y(t)=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)+\mathrm{e}^{-2(t-1)}u(t-1)\}+\mathrm{e}^{-2t}u(t)
+\]
+其中，暂态响应 $y_{\text{暂态}}(t)$ 和稳态响应 $y_{\text{稳态}}(t)$ 分别为：
+\begin{align*}
+y_{\text{暂态}}(t)&=0.25\mathrm{e}^{-2(t-1)}u(t-1)+\mathrm{e}^{-2t}u(t) \tag*{（1 分）}\\
+y_{\text{稳态}}(t)&=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)\} \tag*{（1 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+某因果数字滤波器的零、极点如图 5(a)所示，并已知其 $\tilde{H}(\pi)=-1$。试求：（共 15 分）
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1]
+\draw (-0.9,0)--(1.0,0);
+\draw (0,-1.25)--(0,1.4);
+\node[right] at (0,1.3){jIm};
+\node[left] at (-0.05,1.3){Z平面};
+\node[below right] at (0.45,-0.05){Re};
+\zeroo{0,0.95} \zeroo{0,-0.95}
+\node[left] at (-0.05,0.95){j};
+\node[left] at (-0.05,-0.95){-j};
+\polex{0,0}
+\node[font=\scriptsize] (o2) at (-0.6,-0.35){2阶};
+\draw[->] (o2.north east)--(-0.07,-0.06);
+\node at (0,-1.7){图 5(a)};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.48cm,y=0.55cm]
+\draw (-5.3,0)--(10.6,0);
+\node[below] at (10.2,0){$n$};
+\foreach \n in {-4,...,9}{
+  \pgfmathtruncatemacro{\m}{mod(\n+8,4)}
+  \ifcase\m \def\stemv{2}\or \def\stemv{1}\or \def\stemv{0}\or \def\stemv{1}\fi
+  \draw (\n,0)--(\n,\stemv); \fill (\n,\stemv) circle (0.11);
+}
+\foreach \n in {-2,-1,0,1,2,3,4}{\node[below,font=\scriptsize] at (\n,-0.05){$\n$};}
+\node[right,font=\scriptsize] at (0.05,2){$2$};
+\node[right,font=\scriptsize] at (1.05,1){$1$};
+\node at (2.6,2.3){$\tilde{x}[n]$};
+\node at (-5,0.5){$\cdots$};
+\node at (10,0.5){$\cdots$};
+\node at (2.5,-1.7){图 5(b)};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\arabic*.]
+\item 它的系统函数 $H(z)$ 及其收敛域，且回答它是 IIR、还是 FIR 的什么类型(低通、高通、带通、带阻或全通)滤波器？（6 分）
+\item 写出图 5(b)所示周期信号 $\tilde{x}[n]$ 的表达式，并求其离散傅里叶级数的系数；（5 分）
+\item 该滤波器对周期输入 $\tilde{x}[n]$ 的响应 $y[n]$。（4 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1.\ 由该因果滤波器的零极点图，可以写出它的系统函数为：
+
+$H(z)=H_0(1+z^{-2})$，$|z|>0$，其中，$H_0$ 为常数，它可由已知的 $\tilde{H}(\pi)=-1$ 求得，即 $\tilde{H}(\pi)=H_0(1+\mathrm{e}^{-\mathrm{j}2\pi})=2H_0=-1$，求得 $H_0=-0.5$。因此，滤波器的系统函数为：
+\[
+H(z)=-0.5(1+z^{-2}),\quad |z|>0
+\tag*{（4 分）}
+\]
+该滤波器是 FIR 滤波器，且是带阻滤波器。\score{2}
+
+2.\ 周期为 4 的周期信号 $\tilde{x}[n]$ 的表达式为：
+\[
+\tilde{x}[n]=\sum_{k=-\infty}^{\infty}\{2\delta[n-4k]+\delta[n-4k-1]+\delta[n-4k-3]\}
+\tag*{（1 分）}
+\]
+可以用两种方法求得 $\tilde{x}[n]$ 的离散傅里叶级数的系数 $\tilde{X}_k$：
+
+\textbf{一种方法}：周期为 4 的 $\tilde{x}[n]$ 也可以写成：$\tilde{x}[n]=1+\cos(\dfrac{\pi}{2}n)=1+\dfrac{1}{2}\mathrm{e}^{\mathrm{j}\frac{2\pi}{4}n}+\dfrac{1}{2}\mathrm{e}^{\mathrm{j}\frac{2\pi}{4}3n}$
+
+因此，它的离散傅里叶级数系数也是周期为 4 的系数序列 $\tilde{X}_k$，其一个周期内的系数分别为：
+\[
+\tilde{X}[0]=1,\quad \tilde{X}[1]=0.5,\quad \tilde{X}[2]=0,\quad \tilde{X}[3]=0.5
+\tag*{（4 分）}
+\]
+\textbf{另一种方法}是直接用周期为 4 的离散傅里叶级数分析公式计算，即
+\[
+\tilde{X}_k=\sum_{n=0}^{3}x[n]\mathrm{e}^{-\mathrm{j}k(2\pi/4)n}=\sum_{n=0}^{3}x[n]\mathrm{e}^{-\mathrm{j}k(\pi/2)n}\text{，得到同样的结果。}
+\tag*{（或 4 分）}
+\]
+
+3.\ 由该滤波器零极点图可知：在频率 $\Omega=\pi/2$ 和 $\Omega=3\pi/2$ 处，频率响应为零，即 $\tilde{H}(\pi/2)=\tilde{H}(3\pi/2)=0$；而在频率 $\Omega=0$ 处，频率响应为 $\tilde{H}(0)=-1$，因此，滤波器当 $\tilde{x}[n]$ 输入时的输出 $y[n]$ 只有直流分量，即 $y[n]=-1$\score{4}
+\end{examans}
+
+\item
+\begin{examq}
+图 6 所示的连续时间信号抽样传输系统，已知系统的输入信号 $x(t)=\dfrac{\sin^2(4\pi\times 10^3 t)}{\pi^2 t^2}$，抽样间隔 $T=0.1$\,ms，图 6 中的信道滤波器是一个\textbf{实}的升余弦滚降带通滤波器，其频率响应 $H_{\mathrm{BP}}(f)$ 如图 6(a)所示。试求：（共 20 分）
+\begin{enumerate}[label=\arabic*.]
+\item $x(t)$ 的频谱 $X(\omega)$，并概画出 $X(\omega)$ 以及 $x_{\mathrm{p}}(t)$、$y(t)$ 的频谱 $X_{\mathrm{p}}(\omega)$、$Y(\omega)$；（12 分）
+\item 试设计由系统输出 $y(t)$ 恢复出 $x(t)$ 的系统，画出该恢复系统的方框图，并给出其中所用系统的系统特性（例如，滤波器的频率响应等）。（8 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=1cm,y=1cm,baseline=(cap.base)]
+\node[adder] (m) at (1.3,0) {$\times$};
+\node[sbox] (h) at (3.2,0) {$H_{\mathrm{BP}}(f)$};
+\draw[->] (0,0) node[above right]{$x(t)$} -- (m);
+\draw[->] (m)--(h) node[midway,above]{$x_{\mathrm{p}}(t)$};
+\draw[->] (h)--(4.8,0) node[above left]{$y(t)$};
+\draw[->] (1.3,-0.8)--(m);
+\node[below] at (1.3,-0.8){$p(t)=\sum\limits_{n=-\infty}^{\infty}\delta(t-nT)$};
+\node (cap) at (2.4,-2.1){图 6};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.42cm,y=1.5cm,baseline=(cap.base)]
+\draw (0,0)--(17.6,0);
+\draw (0,0)--(0,1.3);
+\draw (-0.15,1)--(0.15,1);
+\node[left] at (0,1){$1$};
+\node[below left] at (0,0){$o$};
+\draw[thick] (0,0)--(5,0);
+\draw[thick,domain=5:6,samples=30] plot (\x,{0.5-0.5*cos(180*(\x-5))});
+\draw[thick] (6,1)--(14,1);
+\draw[thick,domain=14:15,samples=30] plot (\x,{0.5+0.5*cos(180*(\x-14))});
+\draw[thick] (15,0)--(17.4,0);
+\foreach \f in {6,10,14}{\draw (\f,0)--(\f,0.07);}
+\foreach \f in {5,6,10,14,15}{\node[below] at (\f,0){$\f$};}
+\node[below] at (17.2,0){$f$};
+\node[above] at (17,0){KHz};
+\node at (3.4,1.15){$H_{\mathrm{BP}}(f)$};
+\node (rc) at (10,0.55){升余弦滚降};
+\draw[->] (rc.west)--(5.6,0.85);
+\draw[->] (rc.east)--(14.4,0.85);
+\node (cap) at (9,-0.75){图 6(a)};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1.\ 输入信号 $x(t)=\dfrac{\sin^2(4\pi\times 10^3 t)}{\pi^2t^2}=\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\times\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}$，
+
+由于 $\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\xleftrightarrow{\ \text{CFT}\ }R_{2W}(\omega)=\begin{cases}1, & |\omega|<2\times 10^3\\ 0, & |\omega|>2\times 10^3\end{cases}$（如左下图所示）\score{3}
+
+利用傅里叶变换的频域卷积性质，可求得 $x(t)$ 的频谱 $X(\omega)$ 为
+\[
+X(\omega)=\frac{1}{2\pi}R_{2W}(\omega)*R_{2W}(\omega)\text{，频谱图形如右下狱（原文如此）所示。}
+\tag*{（3 分）}
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.3cm,y=1.2cm]
+\draw (-6,0)--(7,0) node[right]{$\omega$};
+\draw (0,-0.25)--(0,1.3);
+\draw[thick] (-4,0)--(-4,1)--(4,1)--(4,0);
+\node[left] at (0,1.12){$1$};
+\node[right] at (0,1.15){$R_{2W}(\omega)$};
+\node[below] at (-4,0){$-4\pi\times 10^3$};
+\node[below] at (4,0){$4\pi\times 10^3$};
+\node[below left] at (0,0){$o$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.3cm,y=1.2cm]
+\draw (-11,0)--(11,0) node[right]{$\omega$};
+\draw (0,-0.25)--(0,1.3);
+\draw[thick] (-8,0)--(0,1)--(8,0);
+\node[above left] at (0,0.95){$4\times 10^3$};
+\node[right] at (0.5,1.15){$X(\omega)$};
+\node[below] at (-8,0){$-8\pi\times 10^3$};
+\node[below] at (8,0){$8\pi\times 10^3$};
+\node[below left] at (0,0){$o$};
+\end{tikzpicture}
+\end{center}
+
+由于抽样间隔 $T=10^{-4}$，$x_{\mathrm{p}}(t)$ 的频谱 $X_{\mathrm{p}}(\omega)=\dfrac{1}{T}\sum\limits_{k=-\infty}^{\infty}X(\omega-k\times 2\pi\times 10^4)$，
+
+其图形如下：\score{3}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.22cm,y=1.1cm]
+\draw (-34,0)--(36,0) node[right]{$\omega$};
+\draw (0,-0.3)--(0,1.3);
+\foreach \c in {-20,0,20}{\draw[thick] (\c-8,0)--(\c,1)--(\c+8,0);}
+\foreach \c in {-20,20}{\draw (\c,0)--(\c,0.08);}
+\node[above left] at (0,0.95){$4\times 10^7$};
+\node[right] at (0.5,1.15){$X_{\mathrm{p}}(\omega)$};
+\begin{scope}[font=\scriptsize]
+\node[below] at (-20,0){$-2\pi\times 10^4$};
+\node[below] at (-8,0){$-8\pi\times 10^3$};
+\node[below left] at (0,0){$o$};
+\node[below] at (6.5,0){$8\pi\times 10^3$};
+\node[below] at (13.5,0){$12\pi\times 10^3$};
+\node[below] at (20,0){$2\pi\times 10^4$};
+\end{scope}
+\node at (-32,0.35){$\cdots$};
+\node at (32,0.35){$\cdots$};
+\end{tikzpicture}
+\end{center}
+$y(t)$ 的频谱 $Y(\omega)=X_{\mathrm{p}}(\omega)H_{\mathrm{BP}}(\omega)$，其频谱图形如下\score{3}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=0.22cm,y=1.1cm]
+\draw (-34,0)--(36,0) node[right]{$\omega$};
+\draw (0,-0.3)--(0,1.3);
+\foreach \c in {-20,20}{\draw[thick] (\c-8,0)--(\c,1)--(\c+8,0); \draw (\c,0)--(\c,0.08);}
+\draw (-0.25,1)--(0.25,1);
+\node[left] at (0,1){$4\times 10^7$};
+\node[right] at (0.5,1.2){$Y(\omega)$};
+\begin{scope}[font=\scriptsize]
+\node[below] at (-28,0){$-18\pi\times 10^3$};
+\node[below] at (-20,0){$-2\pi\times 10^4$};
+\node[below] at (-12,0){$-12\pi\times 10^3$};
+\node[below left] at (0,0){$o$};
+\node[below] at (12,0){$12\pi\times 10^3$};
+\node[below] at (20,0){$2\pi\times 10^4$};
+\node[below] at (28,0){$18\pi\times 10^3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+2.\ 由上图看出 $y(t)$ 的频谱 $Y(\omega)$ 是 $x(t)$ 正弦调制后的频谱，它可以写成
+\[
+Y(\omega)=2\times 10^4\frac{1}{2\pi}X(\omega)*\pi[\delta(\omega+2\pi\times 10^4)+\delta(\omega-2\pi\times 10^4)]
+\tag*{（2 分）}
+\]
+因此，可用正弦调制的相干解调恢复出 $x(t)$，这个恢复系统的方框图如左下图所示，其中的 $H_{\mathrm{L}}(\omega)$ 是一个理想低通滤波器，其滤波特性如右下图所示。\score{6}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,x=1cm,y=1cm,baseline=(o.base)]
+\node[adder] (m) at (1.1,0) {$\times$};
+\node[sbox] (h) at (2.8,0) {$H_{\mathrm{L}}(\omega)$};
+\draw[->] (0,0) node[above right]{$y(t)$} -- (m);
+\draw[->] (m)--(h);
+\draw[->] (h)--(4.4,0) node[above left]{$x(t)$};
+\draw[->] (1.1,-0.8)--(m);
+\node[below] (o) at (1.1,-0.8){$\cos(2\pi\times 10^4 t)$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[>=Latex,font=\small,x=0.3cm,y=1.1cm,baseline=(o.base)]
+\draw (-12,0)--(12,0) node[right]{$\omega$};
+\draw (0,-0.3)--(0,1.3);
+\draw[thick] (-8,0)--(-8,1)--(8,1)--(8,0);
+\node[above left] at (0,1){$10^{-4}$};
+\node[above right] at (0,1){$H_{\mathrm{L}}(\omega)$};
+\node[below] at (-8,0){$-8\pi\times 10^3$};
+\node[below] at (8,0){$8\pi\times 10^3$};
+\node[below left] (o) at (0,0){$o$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{document}

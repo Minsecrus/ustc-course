@@ -1,0 +1,488 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\Sa}{\operatorname{Sa}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期信号与系统期末试卷}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2em]
+\item 计算以下问题：（每小题 6 分，共 60 分）
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+求信号 $x(t)=e^{-2t}u(t)+e^{-3t+1}\delta(t)$ 通过微分器的输出信号 $y(t)$。
+\end{examq}
+\begin{examans}
+由冲激函数的筛分性质，$x(t)=e^{-2t}u(t)+e\,\delta(t)$，故
+\[
+y(t)=x'(t)=-2e^{-2t}u(t)+\delta(t)+e\,\delta'(t).
+\]
+\end{examans}
+\item
+\begin{examq}
+对于长度为 $N$ 的有限长序列 $x[n]$，$n=0,1,2,\cdots,N-1$，试问对 $x[n]$ 进行 $N$ 点 DFT 运算所得到的序列 $X(k)$ 与 $x[n]$ 的傅里叶频谱 $X(e^{j\Omega})$ 有何关系？对该序列 $x[n]$ 以周期 $N$ 左右无限延拓构成周期序列 $\tilde{x}[n]$，试问 $\tilde{x}[n]$ 的傅里叶级数系数 $F_k$ 与 $X(k)$ 有何关系？
+\end{examq}
+\begin{examans}
+参考教材 P181（第五章，DFT 与 DFS 和 DTFT 的关系）：
+\[
+X(k)=X(e^{j\Omega})\Big|_{\Omega=k\frac{2\pi}{N}},\qquad X(k)=NF_k
+\]
+（习题课讲解中第二式写作 $X[k]=NF_k\,r_N[k]$。）
+\end{examans}
+\item
+\begin{examq}
+\begin{minipage}[t]{0.72\linewidth}
+试求图 1.3 所示的半波正弦脉冲信号 $x(t)$ 的拉普拉斯变换和傅里叶变换。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,x=1.5cm,y=1.1cm,font=\small,baseline=(current bounding box.north)]
+\draw[->] (-0.1,0)--(1.45,0) node[right]{$t$};
+\draw[->] (0,-0.1)--(0,1.4) node[right]{$x(t)$};
+\draw[thick,domain=0:1,samples=60] plot (\x,{sin(180*\x)});
+\draw (0,1)--(0.05,1);
+\node[left] at (0,1) {$1$};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+图 1.3
+\end{minipage}
+\end{examq}
+\begin{examans}
+\[
+x(t)=\sin(\pi t)u(t)-\sin(\pi t)u(t-1)=\sin(\pi t)u(t)*[\delta(t)+\delta(t-1)]
+\]
+\[
+\mathscr{L}\{x(t)\}=\frac{\pi}{s^2+\pi^2}\left(1+e^{-s}\right),\qquad
+\mathscr{F}\{x(t)\}=\frac{\pi}{\pi^2-\omega^2}\left(1+e^{-j\omega}\right).
+\]
+\end{examans}
+\item
+\begin{examq}
+对信号 $x(t)=[\sin(5\pi t)/(\pi t)]^2$ 进行采样的奈奎斯特频率 $\omega_s$ 和奈奎斯特间隔 $T_s$ 分别是多少？
+\end{examq}
+\begin{examans}
+法 \textcircled{\small 1}：
+\[
+x(t)=\frac{1-\cos(10\pi t)}{2\pi^2t^2}\ \Rightarrow\ \omega_M=10\pi\ \Rightarrow\ \omega_s=2\omega_M=20\pi,\quad T_s=\frac{2\pi}{20\pi}=\frac{1}{10}.
+\]
+法 \textcircled{\small 2}：$x(t)=\left[\dfrac{5\pi}{\pi}\Sa(5\pi t)\right]^2$。记 $F(\omega)=\mathscr{F}\left\{\dfrac{5\pi}{\pi}\Sa(5\pi t)\right\}=u(\omega+5\pi)-u(\omega-5\pi)$，则
+\[
+\begin{aligned}
+X(\omega)=\frac{1}{2\pi}F(\omega)*F(\omega)=\frac{1}{2\pi}\big\{&(\omega+10\pi)[u(\omega+10\pi)-u(\omega)]\\
+&+(-\omega+10\pi)[u(\omega)-u(\omega-10\pi)]\big\}
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=0.09cm,y=0.9cm,font=\small,baseline=0pt]
+\draw[->] (-25,0)--(25,0) node[right]{$\omega$};
+\draw[->] (0,0)--(0,1.6) node[right]{$F(\omega)$};
+\draw[thick] (-15.7,0)--(-15.7,1)--(15.7,1)--(15.7,0);
+\node[below] at (-15.7,0) {$-5\pi$};
+\node[below] at (15.7,0) {$5\pi$};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[>=Latex,x=0.09cm,y=0.27cm,font=\small,baseline=0pt]
+\draw[->] (-36,0)--(38,0) node[right]{$\omega$};
+\draw[->] (0,0)--(0,6.6) node[right]{$X(\omega)$};
+\draw[thick] (-31.4,0)--(0,5)--(31.4,0);
+\node[left] at (0,5) {$5$};
+\node[below] at (-31.4,0) {$-10\pi$};
+\node[below] at (31.4,0) {$10\pi$};
+\end{tikzpicture}
+\end{center}
+$\omega_M=10\pi\Rightarrow\omega_s$，$T_s$ 易求。
+\end{examans}
+\item
+\begin{examq}
+试求升余弦脉冲信号 $x(t)=\begin{cases}\dfrac{1}{2\tau}\left[1+\cos\left(\dfrac{\pi}{\tau}t\right)\right], & |t|<\tau\\[2mm] 0, & |t|>\tau\end{cases}$ 的频谱。
+\end{examq}
+\begin{examans}
+记 $R_{2\tau}(t)=\begin{cases}1, & |t|<\tau\\ 0, & |t|>\tau\end{cases}$，则 $x(t)=\dfrac{1}{2\tau}\left[1+\cos\left(\dfrac{\pi}{\tau}t\right)\right]\cdot R_{2\tau}(t)$。
+\[
+\mathscr{F}\left\{\frac{1}{2\tau}\left[1+\cos\left(\frac{\pi}{\tau}t\right)\right]\right\}=\frac{1}{2\tau}\left[2\pi\delta(\omega)+\pi\delta\left(\omega-\frac{\pi}{\tau}\right)+\pi\delta\left(\omega+\frac{\pi}{\tau}\right)\right],
+\]
+\[
+\mathscr{F}\{R_{2\tau}(t)\}=2\tau\Sa(\omega\tau)
+\]
+\[
+\begin{aligned}
+X(\omega)&=\frac{1}{2\pi}\,2\tau\Sa(\omega\tau)*\frac{1}{2\tau}\left[2\pi\delta(\omega)+\pi\delta\left(\omega-\frac{\pi}{\tau}\right)+\pi\delta\left(\omega+\frac{\pi}{\tau}\right)\right]\\
+&=\Sa(\omega\tau)+\frac12\Sa\left(\left(\omega-\frac{\pi}{\tau}\right)\tau\right)+\frac12\Sa\left(\left(\omega+\frac{\pi}{\tau}\right)\tau\right)\\
+&=\frac{\sin\omega\tau}{\omega\tau}+\frac12\cdot\frac{\sin(\omega\tau-\pi)}{\omega\tau-\pi}+\frac12\cdot\frac{\sin(\omega\tau+\pi)}{\omega\tau+\pi}
+=-\frac{\pi^2\sin\omega\tau}{\omega\tau(\omega^2\tau^2-\pi^2)}\\
+&=\frac{\Sa(\omega\tau)}{1-(\omega\tau/\pi)^2}.
+\end{aligned}
+\]
+（参考教材 P231。）
+\end{examans}
+\item
+\begin{examq}
+对于系统函数为 $H(s)=\dfrac{s+2}{s^2+7s+12}$，$-4<\operatorname{Re}\{s\}<-3$ 的某一个连续时间 LTI 系统，求它的单位冲激响应 $h(t)$。
+\end{examq}
+\begin{examans}
+\[
+H(s)=\frac{2}{s+4}-\frac{1}{s+3},\qquad h(t)=2e^{-4t}u(t)+e^{-3t}u(-t).
+\]
+（习题课讲解中此处结果写作 $h(t)=2e^{-4t}u(t)-e^{-3t}u(-t)$，第二项符号与上式相反。）
+\end{examans}
+\item
+\begin{examq}
+试分别求如下拉普拉斯变换和 $Z$ 变换的反变换 $f(t)$ 和 $f[n]$，
+\[
+F(s)=\ln(1+as^{-1}),\ a>0,\ \operatorname{Re}\{s\}>0\quad\text{和}\quad F(z)=\ln(1+az^{-1}),\ |z|>|a|
+\]
+\end{examq}
+\begin{examans}
+\[
+F'(s)=\frac{1}{1+as^{-1}}\cdot\frac{-a}{s^2}=-\frac1s+\frac{1}{s+a}\ \Rightarrow\ -tf(t)=-u(t)+e^{-at}u(t)\ \Rightarrow\ f(t)=\frac{(1-e^{-at})u(t)}{t}
+\]
+\[
+F(z)=\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}a^n}{n}z^{-n}\ \Rightarrow\ f[n]=\frac{(-1)^{n+1}}{n}a^nu[n-1]
+\]
+（参考教材 P207 例 5.22。习题课讲解中 $f(t)$ 写作 $\dfrac1t\left(e^{-at}-1\right)u(t)$，符号与上式相反；$f[n]$ 写作 $\dfrac{-(-a)^n}{n}u[n-1]$，与上式一致。）
+\end{examans}
+\item
+\begin{examq}
+已知 $H(z)$ 为一个稳定的因果系统的系统函数，$h[n]$ 为其单位冲激响应。试证明 $\lim\limits_{n\to\infty}h[n]=\lim\limits_{z\to1}(z-1)H(z)$，给出推导过程。
+\end{examq}
+\begin{examans}
+（证明过程见教材 P292，$Z$ 变换终值定理。）
+\[
+(z-1)F(z)=\sum_{n=-1}^{\infty}(f[n+1]-f[n])z^{-n}=f[0]z+\sum_{n=0}^{\infty}(f[n+1]-f[n])z^{-n}
+\]
+\[
+\lim_{z\to1}(z-1)F(z)=f[0]+\sum_{n=0}^{\infty}\big(f[n+1]-f[n]\big)=\lim_{n\to\infty}f[n]
+\]
+\end{examans}
+\item
+\begin{examq}
+微分方程 $y'(t)+3y(t)=2x(t)$ 描述一个起始松弛的连续时间系统，试求当输入信号 $x(t)=e^{2t}$，$-\infty<t<\infty$ 时系统的输出 $y(t)$。
+\end{examq}
+\begin{examans}
+\[
+H(s)=\frac{2}{s+3},\quad H(2)=\frac25\ \Rightarrow\ y(t)=\frac25e^{2t}.
+\]
+\end{examans}
+\item
+\begin{examq}
+已知系统的频率响应 $H(j\omega)=\dfrac{\omega e^{-j(\omega-3\pi/2)}}{10-\omega^2+6j\omega}$，求它的单位冲激响应 $h(t)$。
+\end{examq}
+\begin{examans}
+时移、频移性质的综合运用。
+\[
+H(s)=\frac{-se^{-s}}{s^2+6s+10}=\frac{-(s+3)+3}{(s+3)^2+1}\cdot e^{-s}
+\]
+$\mathscr{L}\{\cos(t)u(t)\}=\dfrac{s}{s^2+1}\Rightarrow\mathscr{L}\{e^{-3t}\cos(t)u(t)\}=\dfrac{s+3}{(s+3)^2+1}$；同理，$\mathscr{L}\{e^{-3t}\sin(t)u(t)\}=\dfrac{1}{(s+3)^2+1}$。故
+\[
+h(t)=e^{-3(t-1)}\left[-\cos(t-1)+3\sin(t-1)\right]u(t-1).
+\]
+（习题课讲解中此处结果写作 $h(t)=-3e^{-3(t-1)}\sin(t-1)u(t-1)+e^{-3(t-1)}\cos(t-1)u(t-1)$，符号与上式相反。）
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+实序列 $x[n]$ 的离散时间傅里叶变换为 $X(e^{j\Omega})$，试确定满足下列 4 个条件的序列 $x[n]$：（1）$x[n]$ 在 $n>0$ 时等于 0；（2）在 $n=0$ 时 $x[0]>0$；（3）$\displaystyle\int_0^{2\pi}\left|X(e^{j\Omega})\right|^2\dd\Omega=12\pi$；（4）$X(e^{j\Omega})=\operatorname{Re}[X(e^{j\Omega})]+j\operatorname{Im}[X(e^{j\Omega})]$，其中 $\operatorname{Im}[X(e^{j\Omega})]=\sin\Omega-\sin(2\Omega)$。\score{10 }
+\end{examq}
+\begin{examans}
+\[
+j\cdot\operatorname{Im}[X(e^{j\Omega})]=\frac12\left[e^{j\Omega}-e^{-j\Omega}-e^{2j\Omega}+e^{-2j\Omega}\right]\Rightarrow x_{\mathrm{odd}}[n]=\frac12\big(\delta[n+1]-\delta[n-1]-\delta[n+2]+\delta[n-2]\big)
+\]
+$x[n]$ 在 $n>0$ 时等于 0 $\Rightarrow x_{\mathrm{even}}[1]=\frac12$，$x_{\mathrm{even}}[2]=-\frac12\Rightarrow x_{\mathrm{even}}[-1]=\frac12$，$x_{\mathrm{even}}[-2]=-\frac12$
+\[
+\Rightarrow x[-1]=\frac12+\frac12=1,\quad x[-2]=-\frac12-\frac12=-1
+\]
+\[
+\sum_{n=-\infty}^{+\infty}|x[n]|^2=x^2[0]+x^2[-1]+x^2[-2]=x^2[0]+1^2+(-1)^2=\frac{1}{2\pi}\int_0^{2\pi}\left|X(e^{j\Omega})\right|^2\dd\Omega=\frac{12\pi}{2\pi}=6
+\]
+$\Rightarrow x^2[0]=4$，又因为 $x[0]>0$，故 $x[0]=2$。
+\[
+\therefore\ x[n]=2\delta[n]+\delta[n+1]-\delta[n+2].
+\]
+\end{examans}
+
+\item
+\begin{examq}
+由差分方程 $y[n]+0.75y[n-1]+0.125y[n-2]=x[n]+3x[n-1]$ 表示的因果系统，已知其附加条件为 $y[0]=1$，$y[-1]=-6$。\score{15 }
+\end{examq}
+\begin{examans}
+（计算过程参考教材 P372 例 8.14；另一份答案注：本题参考 2021--2022 学年的期末。）
+\end{examans}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+求系统函数 $H(z)$，画出 $H(z)$ 在 z 平面上零极点分布和收敛域；（5 分）
+\end{examq}
+\begin{examans}
+\[
+H(z)=\frac{1+3z^{-1}}{1+0.75z^{-1}+0.125z^{-2}}=\frac{1+3z^{-1}}{\left(1+\frac14z^{-1}\right)\left(1+\frac12z^{-1}\right)},\qquad |z|>\frac12
+\]
+\end{examans}
+\item
+\begin{examq}
+试画出用最少数目的三种离散时间基本单元（离散时间数乘器、相加器和单位延时器）实现该系统的规范型实现结构；（4 分）
+\end{examq}
+\begin{examans}
+\hspace*{\fill}%
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(x.base),
+  add/.style={draw,circle,inner sep=0pt,minimum size=4.5mm},
+  dly/.style={draw,minimum size=6mm}]
+\node (x) at (0,0) {$x[n]$};
+\node[add] (a1) at (1.8,0) {$+$};
+\coordinate (w) at (3.4,0);
+\node[add] (a2) at (5.6,0) {$+$};
+\node (y) at (7.1,0) {$y[n]$};
+\node[dly] (d1) at (3.4,-1.2) {$D$};
+\coordinate (w1) at (3.4,-2.1);
+\node[add] (a3) at (1.8,-2.1) {$+$};
+\node[dly] (d2) at (3.4,-3.1) {$D$};
+\coordinate (w2) at (3.4,-4.0);
+\draw[->] (x)--(a1);
+\draw[->] (a1)--(a2);
+\draw[->] (a2)--(y);
+\draw[->] (w)--(d1);
+\draw (d1)--(w1);
+\draw[->] (w1)--(d2);
+\draw[->] (w1)--node[above,pos=0.45]{$-0.75$}(a3);
+\draw[->] (w1)--node[above,pos=0.5]{$3$}(5.6,-2.1)--(a2);
+\draw (d2)--(w2)--node[above]{$-0.125$}(1.8,-4.0);
+\draw[->] (1.8,-4.0)--(a3);
+\draw[->] (a3)--(a1);
+\fill (w) circle (1.2pt) (w1) circle (1.2pt);
+\end{tikzpicture}%
+\hspace*{\fill}
+\end{examans}
+\item
+\begin{examq}
+当输入 $x[n]=(0.5)^nu[n]$ 时，求该系统的零状态响应 $y_{zs}[n]$ 和零输入响应 $y_{zi}[n]$。（6 分）
+\end{examq}
+\begin{examans}
+\[
+X(z)=\frac{1}{1-\frac12z^{-1}},\qquad y[-2]=36,
+\]
+\[
+\begin{aligned}
+Y(z)&=H(z)X(z)-\frac{0.75y[-1]+0.125y[-2]+0.125y[-1]z^{-1}}{1+0.75z^{-1}+0.125z^{-2}}\\
+&=\frac{11/3}{1+\frac14z^{-1}}+\frac{-5}{1+\frac12z^{-1}}+\frac{7/3}{1-\frac12z^{-1}}+\frac{3}{1+\frac14z^{-1}}-\frac{3}{1+0.5z^{-1}}
+\end{aligned}
+\]
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+在图 4 所示的离散时间系统中，子系统 $H_1(e^{j\Omega})$ 的单位冲激响应为
+\[
+h_1[n]=[\sin(\pi n/3)\sin(\pi n/6)]/(\pi n^2)\text{。}
+\]
+\score{共 15 }
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,
+  mul/.style={draw,circle,inner sep=0pt,minimum size=5mm}]
+\node (x) at (0,0) {$x[n]$};
+\node[mul] (m1) at (1.9,0) {$\times$};
+\node[draw,minimum width=1.9cm,minimum height=0.75cm] (h) at (4.2,0) {$H_1(e^{j\Omega})$};
+\node[mul] (m2) at (6.6,0) {$\times$};
+\node (y) at (8.2,0) {$y[n]$};
+\node[anchor=east] (c) at (0.8,-0.95) {$(-1)^n$};
+\draw[->] (x)--(m1);
+\draw[->] (m1)--(h);
+\draw[->] (h)--(m2);
+\draw[->] (m2)--(y);
+\draw (c.east)--(6.6,-0.95);
+\draw[->] (1.9,-0.95)--(m1);
+\draw[->] (6.6,-0.95)--(m2);
+\end{tikzpicture}
+
+图 4
+\end{center}
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+求整个系统的单位冲激响应 $h[n]$；（4 分）
+\end{examq}
+\begin{examans}
+$x[n]=\delta[n]$ 时，$(-1)^nx[n]=\delta[n]$，$\delta[n]*h_1[n]=h_1[n]$，
+\[
+h[n]=(-1)^nh_1[n]=(-1)^n\frac{\sin\frac{n\pi}{3}\sin\frac{n\pi}{6}}{\pi n^2}.
+\]
+\end{examans}
+\item
+\begin{examq}
+画出整个系统频率响应 $H(e^{j\Omega})$ 的频率响应特性曲线，并判断它是什么类型（低通、高通、带通等）的滤波器；（5 分）
+\end{examq}
+\begin{examans}
+$h_1[n]=\pi\cdot\dfrac{\sin(n\pi/3)}{\pi n}\cdot\dfrac{\sin(n\pi/6)}{\pi n}$，记 $\tilde{F}_1(\Omega)=\mathscr{F}\left\{\dfrac{\sin(n\pi/3)}{\pi n}\right\}$，$\tilde{F}_2(\Omega)=\mathscr{F}\left\{\dfrac{\sin(n\pi/6)}{\pi n}\right\}$，则
+\[
+\tilde{H}_1(\Omega)=\frac{\pi}{2\pi}\tilde{F}_1(\Omega)\circledast\tilde{F}_2(\Omega)
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1.1cm,y=1.1cm,font=\small,baseline=0pt]
+\draw[->] (-2.3,0)--(2.3,0) node[right]{$\Omega$};
+\draw[->] (0,0)--(0,1.5) node[right]{$\tilde{H}_1(\Omega)$};
+\draw[thick] (-1.571,0)--(-0.524,0.9)--(0.524,0.9)--(1.571,0);
+\draw[densely dotted] (-0.524,0)--(-0.524,0.9) (0.524,0)--(0.524,0.9);
+\node[above left] at (-0.4,0.9) {$\frac{\pi}{6}$};
+\node[below] at (-1.571,0) {$-\frac{\pi}{2}$};
+\node[below] at (-0.524,0) {$-\frac{\pi}{6}$};
+\node[below] at (0.524,0) {$\frac{\pi}{6}$};
+\node[below] at (1.571,0) {$\frac{\pi}{2}$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[>=Latex,x=1.1cm,y=1.1cm,font=\small,baseline=0pt]
+\draw[->] (-1.6,0)--(1.6,0) node[right]{$\Omega$};
+\draw[->] (0,0)--(0,1.5) node[right]{$\tilde{F}_1(\Omega)$};
+\draw[thick] (-1.047,0)--(-1.047,0.9)--(1.047,0.9)--(1.047,0);
+\node[above left] at (0,0.9) {$1$};
+\node[below] at (-1.047,0) {$-\frac{\pi}{3}$};
+\node[below] at (1.047,0) {$\frac{\pi}{3}$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[>=Latex,x=1.1cm,y=1.1cm,font=\small,baseline=0pt]
+\draw[->] (-1.2,0)--(1.4,0) node[right]{$\Omega$};
+\draw[->] (0,0)--(0,1.5) node[right]{$\tilde{F}_2(\Omega)$};
+\draw[thick] (-0.524,0)--(-0.524,0.9)--(0.524,0.9)--(0.524,0);
+\node[below] at (-0.524,0) {$-\frac{\pi}{6}$};
+\node[below] at (0.524,0) {$\frac{\pi}{6}$};
+\end{tikzpicture}
+\end{center}
+\[
+(-1)^n=\cos(n\pi)=\frac{e^{jn\pi}+e^{-jn\pi}}{2},
+\]
+\[
+\begin{aligned}
+\mathscr{F}\{\cos(n\pi)\}&=2\pi\sum_{m=-\infty}^{+\infty}\frac12\big[\delta(\Omega-\pi-2m\pi)+\delta(\Omega+\pi-2m\pi)\big]\\
+&=2\pi\sum_{m=-\infty}^{+\infty}\delta(\Omega+\pi-2m\pi)
+\end{aligned}
+\]
+\[
+\tilde{H}(\Omega)=\frac{1}{2\pi}\tilde{H}_1(\Omega)\circledast2\pi\sum_{m=-\infty}^{+\infty}\delta(\Omega+\pi-2m\pi)=\tilde{H}_1(\Omega)\circledast\sum_{m=-\infty}^{+\infty}\delta(\Omega+\pi-2m\pi)
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1.1cm,y=1.1cm,font=\small,baseline=0pt]
+\draw[->] (-0.3,0)--(5.6,0) node[right]{$\Omega$};
+\draw[->] (0,0)--(0,1.5) node[right]{$\tilde{H}(\Omega)$};
+\draw[thick] (1.571,0)--(2.618,0.9)--(3.665,0.9)--(4.712,0);
+\draw[densely dotted] (2.618,0)--(2.618,0.9) (3.665,0)--(3.665,0.9);
+\node[above] at (3.1416,0.9) {$\frac{\pi}{6}$};
+\node[below] at (1.571,0) {$\frac{\pi}{2}$};
+\node[below] at (2.618,0) {$\frac{5\pi}{6}$};
+\node[below] at (3.1416,0) {$\pi$};
+\node[below] at (3.665,0) {$\frac{7\pi}{6}$};
+\node[below] at (4.712,0) {$\frac{3\pi}{2}$};
+\node at (6.6,0.7) {高通};
+\end{tikzpicture}
+\end{center}
+该系统为高通滤波器。
+\end{examans}
+\item
+\begin{examq}
+当系统的输入 $x[n]=\displaystyle\sum_{k=-\infty}^{\infty}\delta[n-2k]e^{jk\pi}+\sum_{k=0}^{2}2^{-k}\cos(\pi kn/3)+\sin\left(\frac{(31n-1)\pi}{12}\right)$ 时，求系统的输出 $y[n]$。（6 分）
+\end{examq}
+\begin{examans}
+\[
+x[n]=\cos\left(\frac{\pi n}{2}\right)+1+\frac12\cos\left(\frac{\pi n}{3}\right)+\frac14\cos\left(\frac{2\pi n}{3}\right)+\sin\left(\frac{7\pi n}{12}-\frac{1}{12}\pi\right)
+\]
+\[
+\begin{aligned}
+y[n]&=\frac14\cos\left(\frac{2\pi n}{3}\right)\times\frac12\times\frac{\pi}{6}+\sin\left(\frac{7\pi n}{12}-\frac{1}{12}\pi\right)\times\frac14\times\frac{\pi}{6}\\
+&=\frac{\pi}{48}\cos\left(\frac{2\pi n}{3}\right)+\frac{\pi}{24}\sin\left(\frac{7\pi n}{12}-\frac{1}{12}\pi\right)
+\end{aligned}
+\]
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

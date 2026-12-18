@@ -1,0 +1,371 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加：电路图样式与防止题干与图分页
+\usepackage{needspace}
+\ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm}
+\tikzset{gnd/.pic={\draw (0,0) -- (0,-0.2) (-0.22,-0.2) -- (0.22,-0.2);}}
+\begin{document}
+\ExamTitle{2021 年春季学期电子电路期末试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+正弦稳态电路中，某电容 $C$ 的电流为 $i=4\sin(3t)\,\mathrm{mA}$，求其电压 $u$。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+求 $a$、$b$ 间的电阻。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\draw (0,2) node[ocirc]{} node[left]{$a$} to[R,l=$R$] (1.6,2) node[circ]{} to[R,l=$R$] (3.2,2) node[circ]{} to[R,l=$R$] (4.8,2) node[circ]{} -- (5.3,2);
+\draw (0,0) node[ocirc]{} node[left]{$b$} -- (5.3,0);
+\foreach \x in {1.6,3.2,4.8} {\draw (\x,2) to[R,l_=$R$] (\x,0) node[circ]{};}
+\node at (5.75,1) {$\cdots$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.25\textheight}
+\item
+\begin{examq}
+分析下图电路的功能，并给出等效电路。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn,xscale=-1] (T) at (1,3) {};
+\node[left] at ($(T.center)+(-0.1,0)$) {$T$};
+\draw (T.C) -- ++(0,0.4) node[ocirc]{} node[left]{$A$};
+\draw (T.B) -- ++(0.7,0) coordinate (n) node[circ]{} -- ++(1.6,0) to[R,l=$R_1$] ++(0,-1.5) pic{gnd};
+\draw (n) to[R,l=$R_2$] (n |- 0,1) -- (T.E |- 0,1) node[circ]{};
+\draw (T.E) to[R,l=$R_3$] (T.E |- 0,1) -- ++(0,-0.7) node[ocirc]{} node[left]{$B$} node[right]{$-E_{CC}$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.4\textheight}
+\item
+\begin{examq}
+如图所示电路，求 $A_{uu}$。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T1) at (2.4,3.7) {};
+\node[npn,xscale=-1] (T2) at (4.8,3.7) {};
+\node[npn,xscale=-1] (T5) at (3.6,1.9) {};
+\node[npn] (T6) at (5.4,1.9) {};
+\node[pnp] (T7) at (9.5,4.4) {};
+\node[right] at ($(T1.center)+(0.05,-0.25)$) {$T_1$};
+\node[left] at ($(T2.center)+(-0.05,-0.25)$) {$T_2$};
+\node[left] at ($(T5.center)+(-0.05,0)$) {$T_5$};
+\node[right] at ($(T6.center)+(0.05,0)$) {$T_6$};
+% 电源线
+\draw (2.4,6.4) -- (11.3,6.4) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (4.8,6.4) {};
+\node[circ] at (9.5,6.4) {};
+\draw (3.6,0) -- (11.3,0) node[ocirc]{} node[right]{$-E_{EE}$};
+% 差分级
+\draw (2.4,6.4) to[R,l_=$R_C$] (2.4,4.4) node[circ]{} -- (T1.C);
+\draw (4.8,6.4) to[R,l=$R_C$] (4.8,4.75) -- (T2.C);
+\draw (2.4,4.4) -- (4.66,4.4) arc (180:0:0.14) -- (T7.B);
+\draw (T1.B) to[R,l_=$R_B$] (0.5,3.7) -- (0.5,3.0) pic{gnd};
+\draw (T2.B) to[R,l=$R_B$] (7.2,3.7) node[ocirc]{};
+\draw (7.2,2.85) -- (7.2,2.5) (6.95,2.5) -- (7.45,2.5);
+\node[ocirc] at (7.2,2.85) {};
+\node at (7.65,3.85) {$+$};
+\node at (7.65,3.3) {$u_i$};
+\node at (7.65,2.8) {$-$};
+\draw (T1.E) -- (2.4,2.9) -- (4.8,2.9) -- (T2.E);
+\draw (3.6,2.9) node[circ]{} -- (T5.C);
+% 电流源
+\draw (T5.B) -- (T6.B);
+\draw (4.5,1.9) node[circ]{} -- (4.5,2.6) -- (5.4,2.6) node[circ]{} -- (T6.C);
+\draw (5.4,2.6) -- (6.5,2.6) to[R,l=$R_1$] (6.5,1.2) pic{gnd};
+\draw (T5.E) to[R,l_=$R_3$] (3.6,0);
+\draw (T6.E) to[R,l_=$R_2$] (5.4,0) node[circ]{};
+% 输出级
+\draw (9.5,6.4) to[R,l_=$R_4$] (T7.E);
+\draw (T7.C) -- (9.5,3.4) node[circ]{} to[R,l_=$R_5$] (9.5,0) node[circ]{};
+\draw (9.5,3.4) -- (11.3,3.4) node[ocirc]{};
+\node at (11.3,3.0) {$+$};
+\node at (11.3,2.55) {$u_o$};
+\draw (11.15,2.1) -- (11.45,2.1) (11.3,2.1) -- (11.3,1.7) (11.05,1.7) -- (11.55,1.7);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.45\textheight}
+\item
+\begin{examq}
+求下图所示放大电路 $A_{uu}, r_i, r_o$。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T2) at (3.36,4.76) {};
+\node[npn] (T1) at (3.36,2.11) {};
+\node[right] at ($(T2.center)+(0.05,-0.15)$) {$T_2$};
+\node[right] at ($(T1.center)+(0.05,-0.15)$) {$T_1$};
+\draw (2.13,7.13) -- (5.76,7.13) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (3.36,7.13) {};
+\draw (2.13,7.13) to[R,l_=$R_1$] (2.13,4.76) node[circ]{} to[R,l_=$R_2$] (2.13,2.11) node[circ]{} to[R,l_=$R_3$] (2.13,0) node[circ]{};
+\draw (2.13,4.76) -- (T2.B);
+\draw (2.13,2.11) -- (T1.B);
+\draw (3.36,7.13) to[R,l_=$R_4$] (3.36,5.56) node[circ]{} -- (T2.C);
+\draw (3.36,5.56) to[C,l=$C_3$] (5.76,5.56) node[ocirc]{};
+\draw (T2.E) -- (T1.C);
+\draw (T1.E) to[R,l_=$R_5$] (3.36,0) node[circ]{};
+\draw (0,0) node[ocirc]{} -- (5.76,0) node[ocirc]{};
+\pic at (3.36,0) {gnd};
+\draw (2.13,4.76) -- (0.89,4.76) to[C,l_=$C_2$] (0.89,3.7) pic{gnd};
+\draw (0,2.11) node[ocirc]{} to[C,l=$C_1$] (2.13,2.11);
+\node at (0.1,1.56) {$+$};
+\node at (0.1,1.0) {$u_i$};
+\node at (0.1,0.3) {$-$};
+\node at (5.9,4.9) {$+$};
+\node at (5.9,2.4) {$u_o$};
+\node at (5.9,0.55) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.35\textheight}
+\item
+\begin{examq}
+判断下图所示放大电路有几种反馈，并计算深度负反馈时 $A_{uus}\triangleq\dfrac{u_o}{u_s}$。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T1) at (3.28,3.0) {};
+\node[npn] (T2) at (5.11,3.8) {};
+\node[right] at ($(T1.center)+(0.05,-0.15)$) {$T_1$};
+\node[right] at ($(T2.center)+(0.05,-0.15)$) {$T_2$};
+\draw (2.08,5.92) -- (7.83,5.92) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (3.28,5.92) {};
+\node[circ] at (5.11,5.92) {};
+\draw (2.08,5.92) to[R,l_=$R_1$] (2.08,3.0) node[circ]{} -- (2.08,1.69) -- (3.6,1.69) to[R,l_=$R_7$] (5.11,1.69) node[circ]{};
+\draw (2.08,3.0) -- (T1.B);
+\draw (3.28,5.92) to[R,l_=$R_2$] (3.28,3.8) node[circ]{} -- (T1.C);
+\draw (3.28,3.8) -- (T2.B);
+\draw (5.11,5.92) to[R,l_=$R_4$] (5.11,4.61) node[circ]{} -- (T2.C);
+\draw (5.11,4.61) -- (5.8,4.61) to[C,l=$C_2$] (6.8,4.61) node[circ]{} -- (7.76,4.61) to[R,l_=$R_L$] (7.76,0);
+\draw (6.8,4.61) -- (6.8,2.22) to[R,l_=$R_5$] (4.6,2.22) -- (3.28,2.22) node[circ]{};
+\draw (T1.E) -- (3.28,2.22) to[R,l_=$R_3$] (3.28,0) node[circ]{};
+\draw (T2.E) -- (5.11,1.69) to[R,l=$R_6$] (5.11,0) node[circ]{};
+\draw (5.11,1.69) -- (6.44,1.69) to[C,l=$C_E$] (6.44,0) node[circ]{};
+\draw (0,3.0) to[C,l=$C_1$] (2.08,3.0);
+\draw (0,3.0) to[R,l=$r_s$] (0,1.5) to[sV] (0,0) -- (7.76,0);
+\pic at (5.11,0) {gnd};
+\node at (0.72,1.22) {$+$};
+\node at (0.72,0.8) {$u_s$};
+\node at (0.72,0.4) {$-$};
+\node at (8.44,3.05) {$+$};
+\node at (8.44,2.0) {$u_o$};
+\node at (8.44,1.0) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.4\textheight}
+\item
+\begin{examq}
+判断下图电路反馈组态，并计算深度负反馈条件下放大电路的 $A_{uu}\triangleq\dfrac{u_o}{u_i}$。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T1) at (2.61,2.94) {};
+\node[npn,xscale=-1] (T2) at (4.6,2.94) {};
+\node[op amp, anchor=-] (A) at (7.06,4.61) {A};
+\node[right] at ($(T1.center)+(0.1,0)$) {$T_1$};
+\node[left] at ($(T2.center)+(-0.1,0)$) {$T_2$};
+\draw (2.61,6.24) -- (6.11,6.24) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (4.6,6.24) {};
+\draw (2.61,6.24) to[R,l=$R_C$] (2.61,4.61) node[circ]{} -- (T1.C);
+\draw (4.6,6.24) to[R,l_=$R_C$] (4.6,4.76) -- (T2.C);
+\draw (2.61,4.61) -- (5.0,4.61) to[R,l=$R_1$] (6.31,4.61) node[circ]{} -- (A.-);
+\draw (A.out) -- ++(0.28,0) coordinate (o1) node[circ]{} -- ++(0.55,0) coordinate (o2) node[circ]{} -- ++(0.36,0) node[ocirc]{} node[right]{$u_o$};
+\draw (6.31,4.61) -- (6.31,5.5) to[R,l=$R_2$] (o1 |- 0,5.5) -- (o1);
+\draw (o2) -- (o2 |- 0,2.94) to[R,l_=$R_3$] (5.87,2.94) node[circ]{} -- (T2.B);
+\draw (5.87,2.94) to[R,l=$R_B$] (5.87,1.42) pic{gnd};
+\draw (A.+) -| (6.22,3.7) pic{gnd};
+\draw (T1.E) -- (2.61,2.08) -- (4.6,2.08) -- (T2.E);
+\draw (3.61,2.08) node[circ]{} to[R,l=$R_E$] (3.61,0.1) node[ocirc]{} node[right]{$-E_{EE}$};
+\draw (0.39,2.94) node[ocirc]{} node[left]{$u_i$} to[R,l=$R_B$] (T1.B);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.3\textheight}
+\item
+\begin{examq}
+联接 $a,b,c,d$ 四个点，使之成为正弦波振荡电路，求振荡频率 $f_0$，并求起振振幅条件。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\ctikzset{amplifiers/scale=1.3}
+\node[op amp] (A) at (2.0,3.56) {$A$};
+\draw (A.-) -- (0,0 |- A.-) node[ocirc]{} node[left]{$a$};
+\draw (A.+) -- (0,0 |- A.+) node[ocirc]{} node[left]{$b$};
+\draw (A.out) -- (3.4,3.56) node[circ]{} -- (4.81,3.56) node[circ]{} -- (5.33,3.56) node[ocirc]{} node[right]{$u_o$};
+\draw (3.4,3.56) to[C,l_=$C$] (3.4,2.5) to[R,l_=$R$] (3.4,1.39) node[circ]{};
+\draw (3.4,1.39) -- (2.6,1.39) node[circ]{} -- (2.17,1.39) node[ocirc]{} node[left]{$c$};
+\draw (3.4,1.39) -- (3.97,1.39) to[R,l_=$R$] (3.97,0) node[circ]{};
+\draw (2.6,1.39) to[C,l_=$C$] (2.6,0) node[circ]{} -- (4.81,0);
+\pic at (2.6,0) {gnd};
+\draw (4.81,3.56) to[R,l=$R_1$] (4.81,1.87) node[circ]{} to[R,l=$R_2$] (4.81,0);
+\draw (4.81,1.87) -- (5.19,1.87) node[ocirc]{} node[right]{$d$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.4\textheight}
+\item
+\begin{examq}
+下图所示功率放大电路，假设电容的充放电时间常数远大于信号周期，试求该电路的最大输出功率。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T1) at (3.86,5.28) {};
+\node[pnp] (T2) at (3.86,2.14) {};
+\node[right] at ($(T1.center)+(0.2,0)$) {$T_1$};
+\node[right] at ($(T2.center)+(0.2,-0.2)$) {$T_2$};
+\draw (1.74,7.14) -- (6.86,7.14) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (3.86,7.14) {};
+\draw (3.86,7.14) -- (T1.C);
+\draw (1.74,7.14) to[R,l=$R_1$] (1.74,5.28) node[circ]{} to[R,l=$R_2$] (1.74,4.22) to[D,l=$D_1$] (1.74,3.18) to[D,l=$D_2$] (1.74,2.14) node[circ]{} to[R,l=$R_3$] (1.74,0) -- (3.86,0) node[circ]{};
+\draw (1.74,5.28) -- (T1.B);
+\draw (1.74,2.14) -- (T2.B);
+\draw (T1.E) -- (3.86,3.7) node[circ]{} -- (T2.E);
+\draw (T2.C) -- (3.86,0);
+\pic at (3.86,0) {gnd};
+\draw (0,5.28) node[ocirc]{} to[C,l=$C_1$] (1.74,5.28);
+\node[below] at (0,5.15) {$u_i$};
+\draw (3.86,3.7) to[C,l_=$C_2$] (6.69,3.7) to[R,l_=$R_L$] (6.69,2.11) pic{gnd};
+\node at (4.44,4.44) {$+$};
+\node at (5.35,4.44) {$\dfrac{1}{3}E_{CC}$};
+\node at (6.36,4.44) {$-$};
+\node at (7.3,3.39) {$+$};
+\node at (7.35,2.92) {$u_o$};
+\node at (7.3,2.5) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.35\textheight}
+\item
+\begin{examq}
+该电路能否自激振荡？若能振荡试说出其振荡类型并写出振荡的频率及幅值条件；如果不能请改正，说明振荡类型并写出振荡频率。（10 分，写出分析过程。）
+
+\begin{center}
+\begin{circuitikz}
+\node[pnp] (T1) at (1.11,3.15) {};
+\node[npn] (T2) at (5.14,2.51) {};
+\node[right] at ($(T1.center)+(0.1,0.05)$) {$T_1$};
+\node[right] at ($(T2.center)+(0.1,-0.2)$) {$T_2$};
+\draw (1.11,5.33) -- (7.94,5.33) node[ocirc]{} node[right]{$+E_{CC}$};
+\foreach \x in {3.33,5.14,7.39} {\node[circ] at (\x,5.33) {};}
+\draw (1.11,5.33) to[R,l_=$R_1$] (T1.E);
+\draw (T1.C) -- (1.11,2.51) node[circ]{} -- (2.25,2.51) node[circ]{} to[R,l=$R_2$] (3.33,2.51) node[circ]{} -- (T2.B);
+\draw (1.11,2.51) to[L,l_=$L_1$] (1.11,0.56) -- (5.14,0.56);
+\draw (2.25,2.51) to[C,l_=$C_1$] (2.25,0.56) node[circ]{};
+\draw (3.33,5.33) to[R,l_=$R_3$] (3.33,2.51) to[R,l_=$R_4$] (3.33,0.56) node[circ]{};
+\draw (5.14,5.33) to[R,l_=$R_5$] (5.14,3.3) node[circ]{} -- (T2.C);
+\draw (5.14,3.3) to[C,l=$C_3$] (7.39,3.3);
+\draw (7.39,5.33) to[R,l_=$R_7$] (7.39,3.3);
+\draw (T2.E) -- (5.14,1.85) node[circ]{} to[R,l_=$R_6$] (5.14,0.56) node[circ]{};
+\pic at (5.14,0.56) {gnd};
+\draw (5.14,1.85) -- (5.92,1.85) -- (5.92,0) -- (4.3,0) to[C,l=$C_2$] (3.4,0) -- (3.1,0) to[L,l=$L_2$] (2.0,0) -- (0,0) -- (0,3.15) -- (T1.B);
+\end{circuitikz}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

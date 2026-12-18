@@ -1,0 +1,413 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加：电路图样式与防止题干与图分页
+\usepackage{needspace}
+\ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm}
+\tikzset{gnd/.pic={\draw (0cm,0cm) -- (0cm,-0.2cm) (-0.22cm,-0.2cm) -- (0.22cm,-0.2cm);}}
+\newcommand{\cnum}[1]{\textcircled{\small #1}}
+\begin{document}
+\ExamTitle{2023 年春季学期电子线路期末试卷}
+
+（考试形式为开卷；答案写在卷子上；试卷共 8 大题，分值为 100 分；卷面整洁者会获得额外 1-5 分卷面分。）
+
+\begin{enumerate}[label=\arabic*.]
+\item 单项选择题（$15\times2$ 分，答案统一写在下面表格里。）
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|*{5}{p{2.2cm}|}}
+\hline
+（1） & （2） & （3） & （4） & （5） \\ \hline
+（6） & （7） & （8） & （9） & （10） \\ \hline
+（11） & （12） & （13） & （14） & （15） \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=（\arabic*）,leftmargin=*]
+\raggedright
+\item
+\begin{examq}
+当选择不同的参考点时，下面哪个电量也会相应发生改变：\underline{\hspace{1.5cm}}
+
+\mbox{A.~两点电压}\qquad \mbox{B.~节点电位}\qquad \mbox{C.~支路电流}\qquad \mbox{D.~取决于具体电路}
+\end{examq}
+\item
+\begin{examq}
+电压源正常工作时，电压源内部电子的运动方向为：\underline{\hspace{1.5cm}}
+
+\mbox{A.~正极到负极}\qquad \mbox{B.~负极到正极}\qquad \mbox{C.~高电位指向地}\qquad \mbox{D.~取决于外电路}
+\end{examq}
+\item
+\begin{examq}
+电能长距离传输时，往往采用何种形式：\underline{\hspace{1.5cm}}
+
+\mbox{A.~直流电}\qquad \mbox{B.~交流电}\qquad \mbox{C.~无线电}\qquad \mbox{D.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+一个电阻为 $R$ 的均匀材质金属，将其对折后捏合成一体，其电阻为：\underline{\hspace{1.5cm}}
+
+\mbox{A.~$R/4$}\qquad \mbox{B.~$R/2$}\qquad \mbox{C.~$R$}\qquad \mbox{D.~$2R$}\qquad \mbox{E.~$4R$}
+\end{examq}
+\item
+\begin{examq}
+万用表测量交流电压信号时，得到的读数是：\underline{\hspace{1.5cm}}
+
+\mbox{A.~平均值}\qquad \mbox{B.~有效值}\qquad \mbox{C.~瞬时值}\qquad \mbox{D.~最大值}\qquad \mbox{E.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+正弦信号和相量的关系是：\underline{\hspace{1.5cm}}
+
+\mbox{A.~一一映射}\qquad \mbox{B.~取实部}\qquad \mbox{C.~取虚部}\qquad \mbox{D.~微分}\qquad \mbox{E.~积分}\qquad \mbox{F.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+$LC$ 串联支路谐振频率为 $f_0$，当信号频率继续增大时，支路呈现何种特性：\underline{\hspace{1.5cm}}
+
+\mbox{A.~电阻}\qquad \mbox{B.~电容}\qquad \mbox{C.~电感}\qquad \mbox{D.~开路}\qquad \mbox{E.~短路}
+\end{examq}
+\item
+\begin{examq}
+正向导通的 $PN$ 结的直流电阻和交流电阻关系为：\underline{\hspace{1.5cm}}
+
+\mbox{A.~前者大}\qquad \mbox{B.~后者大}\qquad \mbox{C.~一样大}\qquad \mbox{D.~取决于外电路}\qquad \mbox{E.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+下面何种组态往往被用作输出级用来提高放大网络输出能力：\underline{\hspace{1.5cm}}
+
+\mbox{A.~共射极}\qquad \mbox{B.~共基极}\qquad \mbox{C.~共集极}\qquad \mbox{D.~差动放大}\qquad \mbox{E.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+单级共射极放大电路，其附加相移最大可能达到：\underline{\hspace{1.5cm}}
+
+\mbox{A.~$\pm\dfrac{\pi}{2}$}\qquad \mbox{B.~$\pm\pi$}\qquad \mbox{C.~$\pm\dfrac{\pi}{4}$}\qquad \mbox{D.~$0$}\qquad \mbox{E.~以上都不对}
+\end{examq}
+\item
+\begin{examq}
+放大电路中温度漂移现象源于：\underline{\hspace{1.5cm}}
+
+\mbox{A.~死区电压不稳定}\qquad \mbox{B.~导通电压不稳定}\qquad \mbox{C.~输入特性曲线变化}\qquad \mbox{D.~$\beta$ 不稳定}\qquad \mbox{E.~以上都不对}
+\end{examq}
+\item
+\begin{examq}
+差动放大电路设计时，需要严格遵行：\underline{\hspace{1.5cm}}
+
+\mbox{A.~输入回路对称}\qquad \mbox{B.~输出回路对称}\qquad \mbox{C.~输入及输出回路都要严格对称}\qquad \mbox{D.~以上都不是}
+\end{examq}
+\item
+\begin{examq}
+集成放大电路中最常见的级联方式是：\underline{\hspace{1.5cm}}
+
+\mbox{A.~电容耦合}\qquad \mbox{B.~电感耦合}\qquad \mbox{C.~光电耦合}\qquad \mbox{D.~直接耦合}\qquad \mbox{E.~以上都不对}
+\end{examq}
+\item
+\begin{examq}
+负反馈放大电路开环和闭环放大倍数符号：\underline{\hspace{1.5cm}}
+
+\mbox{A.~相同}\qquad \mbox{B.~相反}\qquad \mbox{C.~取决于放大电路具体组态}\qquad \mbox{D.~取决于输入信号}\qquad \mbox{E.~以上都不对}
+\end{examq}
+\item
+\begin{examq}
+判断负反馈放大电路的取样方式时，依据：\underline{\hspace{1.5cm}}
+
+\mbox{A.~反馈网络联接方式}\qquad \mbox{B.~$u_o=0\to x_f=0$?}\qquad \mbox{C.~$i_o=0\to x_f=0$?}\qquad \mbox{D.~放大电路组态}\qquad \mbox{E.~以上都不对}
+\end{examq}
+\end{enumerate}
+
+\item
+\begin{examq}
+写出信号 $x(t)=-14.14\sin\!\left(\omega t+\dfrac{\pi}{4}\right)$ 的相量。（可以不化简，10 分）
+\end{examq}
+
+\needspace{0.3\textheight}
+\item
+\begin{examq}
+下图电路中，求 $I_1, I_2$。（要求计算出最终结果，10 分）
+
+\begin{center}
+\begin{circuitikz}[x=0.012cm,y=-0.012cm]
+\coordinate (TL) at (175,107); \coordinate (TM) at (433,107); \coordinate (TR) at (693,107);
+\coordinate (BL) at (175,465); \coordinate (BM) at (433,465); \coordinate (BR) at (693,465);
+\draw (BL) to[european current source] (TL);
+\draw[-{Latex[length=2mm]}] (175,240) -- (175,205);
+\draw (TL) to[R] (TM) to[R] (TR);
+\draw (BL) to[R] (BM) to[R] (BR);
+\draw[-{Latex[length=2mm]}] (175,107) -- (272,107);
+\draw (TM) to[R] (BM);
+\draw (TR) to[R] (BR);
+\draw[-{Latex[length=2mm]}] (693,375) -- (693,418);
+\draw (TL) to[R] ($(TL)!0.62!(BM)$) -- (BM);
+\draw (TM) to[R] ($(TM)!0.72!(BL)$) -- (BL);
+\draw (TM) to[R] ($(TM)!0.64!(BR)$) -- (BR);
+\draw (TR) to[R] ($(TR)!0.66!(BM)$) -- (BM);
+\foreach \p in {TL,TM,TR,BL,BM,BR} {\node[circ] at (\p) {};}
+\node at (85,283) {$1A$};
+\node at (225,82) {$I_1$};
+\node at (308,68) {$1\Omega$};
+\node at (565,68) {$2\Omega$};
+\node at (318,170) {$2\Omega$};
+\node at (243,290) {$3\Omega$};
+\node at (380,283) {$1\Omega$};
+\node at (482,283) {$2\Omega$};
+\node at (633,283) {$2\Omega$};
+\node at (748,283) {$1\Omega$};
+\node at (308,425) {$6\Omega$};
+\node at (565,425) {$2\Omega$};
+\node at (728,398) {$I_2$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.35\textheight}
+\item
+\begin{examq}
+已知 $E_1=1\,\mathrm{V}, E_2=2\,\mathrm{V}, E_3=3\,\mathrm{V}, R_1=10\,\mathrm{k}\Omega, R_2=20\,\mathrm{k}\Omega, R_3=30\,\mathrm{k}\Omega, R_4=40\,\mathrm{k}\Omega$，二极管导通电压可以忽略，求 $u_o$。（10 分）
+
+\begin{center}
+\begin{circuitikz}[x=0.012cm,y=-0.012cm]
+\foreach \x/\i in {148/1,250/2,352/3} {
+  \draw (\x,75) node[ocirc]{} node[left]{$E_\i$} -- (\x,110) to[R,l_=$R_\i$] (\x,215) to[D,l_=$D_\i$] (\x,320) -- (\x,352);
+}
+\draw (148,352) -- (352,352);
+\node[circ] at (250,352) {};
+\draw (250,352) to[R,l_=$R_4$] (250,560) pic{gnd};
+\node at (305,413) {$+$};
+\node at (312,488) {$u_o$};
+\node at (305,565) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.4\textheight}
+\item
+\begin{examq}
+如图所示电路，求电压放大倍数 $A_{uu}\triangleq\dfrac{u_o}{u_i}$。（10 分）
+
+\begin{center}
+\begin{circuitikz}
+\node[npn] (T1) at (2.4,3.7) {};
+\node[npn,xscale=-1] (T2) at (4.8,3.7) {};
+\node[npn,xscale=-1] (T3) at (3.6,1.9) {};
+\node[npn] (T4) at (5.4,1.9) {};
+\node[pnp] (T5) at (9.5,4.4) {};
+\node[right] at ($(T1.center)+(0.05,-0.25)$) {$T_1$};
+\node[left] at ($(T2.center)+(-0.05,-0.25)$) {$T_2$};
+\node[left] at ($(T3.center)+(-0.05,0)$) {$T_3$};
+\node[right] at ($(T4.center)+(0.05,0)$) {$T_4$};
+\node[right] at ($(T5.center)+(0.25,-0.1)$) {$T_5$};
+% 电源线
+\draw (2.4,6.4) -- (11.3,6.4) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (4.8,6.4) {};
+\node[circ] at (9.5,6.4) {};
+\draw (3.6,0) -- (11.3,0) node[ocirc]{} node[right]{$-E_{EE}$};
+% 差分级
+\draw (2.4,6.4) to[R,l_=$R_C$] (2.4,4.4) node[circ]{} -- (T1.C);
+\draw (4.8,6.4) to[R,l=$R_C$] (4.8,4.75) -- (T2.C);
+\draw (2.4,4.4) -- (4.66,4.4) arc (180:0:0.14) -- (T5.B);
+\draw (T1.B) to[R,l_=$R_B$] (0.5,3.7) -- (0.5,3.0) pic{gnd};
+\draw (T2.B) to[R,l=$R_B$] (7.2,3.7) node[ocirc]{};
+\draw (7.2,2.85) -- (7.2,2.5) (6.95,2.5) -- (7.45,2.5);
+\node[ocirc] at (7.2,2.85) {};
+\node at (7.65,3.85) {$+$};
+\node at (7.65,3.3) {$u_i$};
+\node at (7.65,2.8) {$-$};
+\draw (T1.E) -- (2.4,2.9) -- (4.8,2.9) -- (T2.E);
+\draw (3.6,2.9) node[circ]{} -- (T3.C);
+% 电流源
+\draw (T3.B) -- (T4.B);
+\draw (4.5,1.9) node[circ]{} -- (4.5,2.6) -- (5.4,2.6) node[circ]{} -- (T4.C);
+\draw (5.4,2.6) -- (6.5,2.6) to[R,l=$R_1$] (6.5,1.2) pic{gnd};
+\draw (T3.E) to[R,l_=$R_3$] (3.6,0);
+\draw (T4.E) to[R,l_=$R_2$] (5.4,0) node[circ]{};
+% 输出级
+\draw (9.5,6.4) to[R,l_=$R_4$] (T5.E);
+\draw (T5.C) -- (9.5,3.4) node[circ]{} to[R,l_=$R_5$] (9.5,0) node[circ]{};
+\draw (9.5,3.4) -- (11.3,3.4) node[ocirc]{};
+\node at (11.3,3.0) {$+$};
+\node at (11.3,2.55) {$u_o$};
+\draw (11.15,2.1) -- (11.45,2.1) (11.3,2.1) -- (11.3,1.7) (11.05,1.7) -- (11.55,1.7);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.4\textheight}
+\item
+\begin{examq}
+说明下图电路中的主要反馈类型，并计算深度负反馈条件下 $A_{uus}\triangleq\dfrac{u_o}{u_s}$。（10 分）
+
+\begin{center}
+\begin{circuitikz}[x=0.012cm,y=-0.012cm]
+\node[npn] (T1) at (388,297) {};
+\node[pnp] (T2) at (645,217) {};
+\node at (420,300) {$T_1$};
+\node at (677,232) {$T_2$};
+\draw (388,40) -- (760,40) node[ocirc]{} node[right]{$+E_{CC}$};
+\node[circ] at (645,40) {};
+\draw (388,40) to[R,l=$R_2$] (388,217) node[circ]{} -- (T1.C);
+\draw (388,217) -- (T2.B);
+\draw (645,40) to[R,l=$R_5$] (T2.E);
+\draw (T2.C) -- (645,377) node[circ]{};
+\draw (T1.E) -- (388,377) node[circ]{};
+\draw (388,377) to[R,l=$R_4$] (645,377);
+\draw (645,377) -- (760,377) node[ocirc]{} node[right]{$u_o$};
+\draw (388,377) to[R,l=$R_3$] (388,510) node[circ]{};
+\draw (645,377) to[R,l=$R_6$] (645,510) -- (388,510);
+\draw (388,510) -- (388,570) node[ocirc]{} node[below]{$-E_{EE}$};
+\draw (145,297) -- (290,297) node[circ]{} -- (T1.B);
+\draw (290,297) to[R,l_=$R_1$] (290,500) pic{gnd};
+\draw (145,297) to[R,l_=$r_s$] (145,395) to[sV] (145,500) pic{gnd};
+\node at (95,412) {$+$};
+\node at (98,448) {$u_s$};
+\node at (95,485) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.35\textheight}
+\item
+\begin{examq}
+节点\cnum{1}应该和\cnum{2}\cnum{3}\cnum{4}\cnum{5}哪个节点联接才能振荡？叙述其工作原理并求出振荡频率 $f_0$。（10 分）
+
+\begin{center}
+\begin{circuitikz}[x=0.012cm,y=-0.012cm]
+\node[pnp] (T1) at (160,225) {};
+\node[npn] (T2) at (577,298) {};
+\node at (190,232) {$T_1$};
+\node at (608,318) {$T_2$};
+\draw (160,73) -- (845,73) node[ocirc]{} node[right]{$+E_{CC}$};
+\foreach \x in {388,577,808} {\node[circ] at (\x,73) {};}
+\draw (160,73) to[R,l_=$R_{E1}$] (T1.E);
+\draw (T1.C) -- (160,298) node[circ]{} -- (265,298) node[circ]{} to[R,l=$R_{C1}$] (388,298) node[circ]{} -- (T2.B);
+\draw (160,298) to[L,l_=$L$] (160,500) -- (577,500);
+\draw (265,298) to[C,l_=$C_1$] (265,500) node[circ]{};
+\draw (388,73) to[R,l_=$R_{B1}$] (388,298) to[R,l_=$R_{B2}$] (388,500) node[circ]{};
+\draw (577,73) to[R,l_=$R_{C2}$] (577,225) node[circ]{} -- (T2.C);
+\draw (577,225) -- (637,225) node[circ]{} to[C,l=$C_2$] (745,225) node[circ]{} -- (808,225);
+\draw (808,73) to[R,l_=$R_L$] (808,225);
+\node at (637,258) {\cnum{4}};
+\node at (745,258) {\cnum{5}};
+\draw (T2.E) -- (577,375) node[circ]{} to[R,l_=$R_{E2}$] (577,500) node[circ]{};
+\pic at (577,500) {gnd};
+\node at (608,368) {\cnum{2}};
+\node at (608,500) {\cnum{3}};
+\draw (T1.B) -- (45,225) -- (45,548) -- (685,548) -- (685,430) node[ocirc]{} node[right]{\cnum{1}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\needspace{0.35\textheight}
+\item
+\begin{examq}
+已知异步清零的上升沿 $JK$ 触发器状态方程为 $Q^{n+1}=J\overline{Q}^{n}+\overline{K}Q^{n}$，请画出输出波形。（10 分）
+
+\begin{center}
+\begin{tikzpicture}[thin]
+\draw[dashed] (1.355,6.23) -- (1.355,0.18);
+\node[left] at (1.1,5.14) {$CP$};
+\node[left] at (1.1,3.9) {$J$};
+\node[left] at (1.1,2.78) {$K$};
+\node[left] at (1.1,1.6) {$\overline{R_D}$};
+\node[left] at (1.1,0.38) {$Q$};
+\draw (1.11,5.14) -- (1.6,5.14) -- (1.6,5.89) -- (2.34,5.89) -- (2.34,5.14) -- (3.08,5.14) -- (3.08,5.89) -- (3.82,5.89) -- (3.82,5.14) -- (4.56,5.14) -- (4.56,5.89) -- (5.3,5.89) -- (5.3,5.14) -- (6.05,5.14) -- (6.05,5.89) -- (6.79,5.89) -- (6.79,5.14) -- (7.52,5.14) -- (7.52,5.89) -- (8.27,5.89) -- (8.27,5.14) -- (8.83,5.14);
+\draw (1.11,3.9) -- (1.85,3.9) -- (1.85,4.64) -- (3.45,4.64) -- (3.45,3.9) -- (5.06,3.9) -- (5.06,4.64) -- (5.8,4.64) -- (5.8,3.9) -- (6.54,3.9) -- (6.54,4.64) -- (7.77,4.64) -- (7.77,3.9) -- (8.83,3.9);
+\draw (1.11,3.4) -- (1.6,3.4) -- (1.6,2.66) -- (2.59,2.66) -- (2.59,3.4) -- (3.58,3.4) -- (3.58,2.66) -- (4.81,2.66) -- (4.81,3.4) -- (6.05,3.4) -- (6.05,2.66) -- (7.52,2.66) -- (7.52,3.4) -- (8.83,3.4);
+\draw (1.11,1.42) -- (1.85,1.42) -- (1.85,2.17) -- (5.8,2.17) -- (5.8,1.42) -- (8.83,1.42);
+\draw (1.11,0.93) -- (1.355,0.93);
+\draw[gray!50] (8.83,1.41) rectangle (10.02,5.9);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

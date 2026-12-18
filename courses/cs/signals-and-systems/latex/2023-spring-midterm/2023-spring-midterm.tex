@@ -1,0 +1,455 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期信号与系统期中试卷}
+
+\begin{center}2021 级 6 系《信号与系统》期中考试试题\quad 2023.4.18\end{center}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2em]
+\item
+\begin{examq}
+对下图所示连续时间函数 $x(t)$ 和离散时间序列 $x[n]$，分别试求：\textbf{（共 16 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 概写出 $x(t)$ 和 $x[n]$ 的闭合解析表达式；（4 分）
+\item 分别求 $\dfrac{\mathrm d}{\mathrm dt}x(t)$、$\displaystyle\int_{-\infty}^{t}x(\tau)\,\mathrm d\tau$，写出闭合解析表达式并画出波形。（8 分）
+\item 画出 $\displaystyle\sum_{k=-\infty}^{n}x[k]$ 和 $\Delta x[n]$ 的序列波形。（4 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,baseline=0]
+\draw[->] (-1.8,0)--(2.9,0) node[right]{$t$};
+\draw[->] (0,-0.3)--(0,2.6) node[above]{$x(t)$};
+\draw[thick] (-1.8,0)--(-1,0)--(-1,1)--(0,1)--(0,2)--(1,2)--(1,1)--(2,1)--(2,0)--(2.6,0);
+\foreach \t in {-1,1,2} \node[below] at (\t,0) {$\t$};
+\node[below left] at (0,0) {$O$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[xscale=0.45,yscale=0.6,baseline=0]
+\draw[->] (-4.8,0)--(8,0) node[right]{$n$};
+\draw[->] (0,-0.4)--(0,3.8) node[above]{$x[n]$};
+\foreach \n/\v in {-4/0,-3/0,-2/1,-1/2,0/3,1/3,2/3,3/2,4/1,5/0,6/0,7/0}{
+  \draw[thick] (\n,0)--(\n,\v); \fill (\n,\v) circle (2.5pt);}
+\foreach \n/\v in {-2/1,-1/2,2/3,3/2,4/1} \node[above right,inner sep=1pt,font=\footnotesize] at (\n,\v) {$\v$};
+\foreach \n in {-4,-2,2,4,6} \node[below] at (\n,-0.1) {$\n$};
+\node[below left] at (0,-0.1) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1. $x(t)=u(t+1)-u(t)+2u(t)-2u(t-1)+u(t-1)-u(t-2)=u(t+1)+u(t)-u(t-1)-u(t-2)$；
+
+$x[n]=u[n+2]+u[n+1]+u[n]-u[n-3]-u[n-4]-u[n-5]$。
+
+2. $\dfrac{\mathrm d}{\mathrm dt}x(t)=\delta(t+1)+\delta(t)-\delta(t-1)-\delta(t-2)$；
+\[
+\begin{aligned}
+\int_{-\infty}^{t}x(\tau)\,\mathrm d\tau&=x(t)*u(t)=u(t)*u(t)*[\delta(t+1)+\delta(t)-\delta(t-1)-\delta(t-2)]\\
+&=tu(t)*[\delta(t+1)+\delta(t)-\delta(t-1)-\delta(t-2)]\\
+&=(t+1)u(t+1)+tu(t)-(t-1)u(t-1)-(t-2)u(t-2).
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8,baseline=0]
+\draw[->] (-1.8,0)--(3,0) node[right]{$t$};
+\draw[->] (0,-1.5)--(0,1.6) node[above]{$\frac{\mathrm d}{\mathrm dt}x(t)$};
+\draw[thick,->] (-1,0)--(-1,1) node[above]{$1$};
+\draw[thick,->] (0.05,0)--(0.05,1) node[above right]{$1$};
+\draw[thick,->] (1,0)--(1,-1) node[below]{$-1$};
+\draw[thick,->] (2,0)--(2,-1) node[below]{$-1$};
+\node[below] at (-1,0) {$-1$}; \node[above] at (1,0) {$1$}; \node[above] at (2,0) {$2$};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[scale=0.8,baseline=0]
+\draw[->] (-1.8,0)--(3.4,0) node[right]{$t$};
+\draw[->] (0,-0.3)--(0,4.6) node[above]{$\int_{-\infty}^{t}x(\tau)\mathrm d\tau$};
+\draw[thick] (-1.8,0)--(-1,0)--(0,1)--(1,3)--(2,4)--(3.2,4);
+\draw[dashed] (1,0)--(1,3)--(0,3) (2,0)--(2,4)--(0,4);
+\foreach \t in {-1,1,2} \node[below] at (\t,0) {$\t$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,3) {$3$}; \node[left] at (0,4) {$4$};
+\end{tikzpicture}
+\end{center}
+
+3. $\sum_{k=-\infty}^{n}x[k]$：$n=-2,-1,0,1,2,3$ 时依次为 $1,3,6,9,12,14$，$n\geqslant 4$ 时恒为 $15$，$n<-2$ 时为 $0$；
+
+$\Delta x[n]=x[n]-x[n-1]$：$n=-2,-1,0$ 时为 $1$，$n=3,4,5$ 时为 $-1$，其余为 $0$。
+\begin{center}
+\begin{tikzpicture}[xscale=0.45,yscale=0.18,baseline=0]
+\draw[->] (-4.8,0)--(8.5,0) node[right]{$n$};
+\draw[->] (0,-1)--(0,18) node[above]{$\sum_{k=-\infty}^{n}x[k]$};
+\foreach \n/\v in {-4/0,-3/0,-2/1,-1/3,0/6,1/9,2/12,3/14,4/15,5/15,6/15,7/15}{
+  \draw[thick] (\n,0)--(\n,\v); \fill (\n,\v) circle (2.5pt);}
+\foreach \n/\v in {-2/1,-1/3,0/6,1/9,2/12,3/14,4/15,5/15,6/15} \node[above,font=\footnotesize] at (\n,\v) {$\v$};
+\node at (7.9,15) {$\cdots$};
+\foreach \n in {-4,-2,2,4,6} \node[below] at (\n,-0.3) {$\n$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[xscale=0.45,yscale=0.9,baseline=0]
+\draw[->] (-4.8,0)--(8,0) node[right]{$n$};
+\draw[->] (0,-1.6)--(0,1.6) node[above]{$\Delta x[n]$};
+\foreach \n/\v in {-4/0,-3/0,-2/1,-1/1,0/1,1/0,2/0,3/-1,4/-1,5/-1,6/0,7/0}{
+  \draw[thick] (\n,0)--(\n,\v); \fill (\n,\v) circle (2.5pt);}
+\node[above,font=\footnotesize] at (-1,1) {$1$};
+\node[below,font=\footnotesize] at (4,-1) {$-1$};
+\foreach \n in {-4,-2,2} \node[below] at (\n,0) {$\n$};
+\foreach \n in {4,6} \node[above] at (\n,0) {$\n$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+对于下列输入输出关系描述的每个系统，其中 $x(t)$ 或 $x[n]$ 表示输入，$y(t)$ 或 $y[n]$ 表示输出，试分别判断如下的每一个性质：\textbf{（10 分）}
+\begin{enumerate}[label=(\arabic*),leftmargin=3em]
+\item $y(t)=[x(t)+x(t-10)]u(t)$
+\item $y[n]=\displaystyle\sum_{k=-\infty}^{n}(1/2)^{n-k}x[k]$
+\end{enumerate}
+a) 记忆性\qquad b) 因果性\qquad c) 稳定性\qquad d) 线性\qquad e) 时不变性
+\end{examq}
+\begin{examans}
+（$\checkmark$ 表示具有该性质，$\times$ 表示不具有；“记忆性 $\checkmark$”即为记忆系统。）
+
+(1) 记忆性 $\checkmark$，因果性 $\checkmark$，稳定性 $\checkmark$，线性 $\checkmark$，时不变性 $\times$。
+
+(2) 记忆性 $\checkmark$，因果性 $\checkmark$，稳定性 $\checkmark$，线性 $\checkmark$，时不变性 $\checkmark$。
+\end{examans}
+
+\item 试求下列小题：\textbf{（每小题 10 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item
+\begin{examq}
+已知周期信号 $x(t)$ 的图形如下，请问该信号是能量信号还是功率信号，如果是能量信号，求出信号的能量，如果是功率信号，求出其功率。
+\begin{center}
+\begin{tikzpicture}[xscale=1.1,yscale=0.8]
+\draw[->] (-3.3,0)--(3.4,0) node[right]{$t$};
+\draw[->] (0,-1.4)--(0,1.6) node[right]{$x(t)$};
+\draw[thick] (-2.75,-0.5)--(-2.5,-1)--(-1.5,1)--(-0.5,-1)--(0.5,1)--(1.5,-1)--(2.5,1)--(2.75,0.5);
+\node at (-3.1,0.3) {$\cdots$}; \node at (3.05,0.3) {$\cdots$};
+\draw[dashed] (-0.5,0)--(-0.5,-1) (0.5,0)--(0.5,1);
+\node[above] at (-0.5,0) {$-0.5$}; \node[below] at (0.5,0) {$0.5$};
+\node[below left] at (-1,0) {$-1$}; \node[below right] at (1,0) {$1$};
+\node[above left] at (-2,0) {$-2$}; \node[above right] at (2,0) {$2$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$};
+\end{tikzpicture}
+
+图 3.1
+\end{center}
+\end{examq}
+\begin{examans}
+功率信号。由于信号具有对称性，只需取半个周期区间计算：
+\[
+P=\frac{1}{0.5-(-0.5)}\int_{-0.5}^{0.5}(2t)^2\,\mathrm dt=\frac13 .
+\]
+\end{examans}
+
+\item
+\begin{examq}
+对于下表所示的离散时间序列 $x_1[n]$ 和 $x_2[n]$，试求它们的互相关函数 $R_{x_1x_2}[n]$。
+\begin{center}
+\begin{tabular}{|c|*{6}{c|}}
+\hline
+$n$ & $<-1$ & $-1$ & $0$ & $1$ & $2$ & $>2$\\ \hline
+$x_1[n]$ & $0$ & $3$ & $-1$ & $0$ & $1$ & $0$\\ \hline
+\end{tabular}
+
+\medskip
+\begin{tabular}{|c|*{7}{c|}}
+\hline
+$n$ & $<0$ & $0$ & $1$ & $2$ & $3$ & $4$ & $>4$\\ \hline
+$x_2[n]$ & $0$ & $1$ & $-1$ & $1$ & $1$ & $1$ & $0$\\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+记 $x_3[n]=x_2^*[-n]$，则 $R_{x_1x_2}[n]=x_1[n]*x_2^*[-n]=x_1[n]*x_3[n]$，其中 $x_3[n]$ 在 $n=-4,-3,-2,-1,0$ 处依次为 $1,1,1,-1,1$。作卷积得
+\begin{center}
+\begin{tabular}{|c|*{8}{c|}}
+\hline
+$n$ & $-5$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$\\ \hline
+$R_{x_1x_2}[n]$ & $3$ & $2$ & $2$ & $-3$ & $5$ & $0$ & $-1$ & $1$\\ \hline
+\end{tabular}
+\end{center}
+$n$ 为其他值时 $R_{x_1x_2}[n]=0$。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+某连续时间 LTI 系统单位冲激响应 $h(t)$ 和输入 $\tilde x(t)$ 如下图所示，试求其输出 $y(t)$，并概画出它的波形。\textbf{（12 分）}
+\begin{center}
+\begin{tikzpicture}[xscale=1.2,yscale=0.7,baseline=0]
+\draw[->] (-2.5,0)--(3.2,0) node[right]{$t$};
+\draw[->] (0,-1.4)--(0,1.6) node[right]{$\tilde x(t)$};
+\draw[thick] (-2.3,-1)--(-2,-1)
+  \foreach \k in {-2,-1,0,1,2} {--(\k,-1)--(\k,1)--(\k+0.5,1)--(\k+0.5,-1)} --(2.7,-1);
+\node at (-2.4,0.4) {$\cdots$}; \node at (2.85,0.4) {$\cdots$};
+\node[below left] at (0,0) {$0$};
+\node[below] at (-1,-0.05) {$-T$}; \node[below] at (1,-0.05) {$T$}; \node[below] at (2,-0.05) {$2T$};
+\node[left] at (0,1.15) {$1$}; \node[left] at (0,-1.15) {$-1$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[xscale=1.0,yscale=0.9,baseline=0]
+\draw[->] (-0.3,0)--(2.8,0) node[right]{$t$};
+\draw[->] (0,-0.3)--(0,1.6) node[above]{$h(t)$};
+\draw[thick] (0,0)--(1,1)--(2,0);
+\node[below] at (1,0) {$T$}; \node[below] at (2,0) {$2T$};
+\draw (-0.05,1)--(0.05,1); \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$h'(t)=\dfrac1T[u(t)-u(t-T)]-\dfrac1T[u(t-T)-u(t-2T)]$，
+$h''(t)=\dfrac1T\delta(t)-\dfrac2T\delta(t-T)+\dfrac1T\delta(t-2T)$。
+
+由于 $\tilde x(t)$ 以 $T$ 为周期，
+\[
+\tilde x(t)*h''(t)=\frac1T\bigl[\tilde x(t)-2\tilde x(t-T)+\tilde x(t-2T)\bigr]=0
+\ \Rightarrow\ \tilde x(t)*h'(t)\equiv\text{const}.
+\]
+又 $\tilde x(t)*h'(t)\big|_{t=0}=\int_{-\infty}^{\infty}\tilde x(\tau)h'(-\tau)\,\mathrm d\tau=0$（$h'(-\tau)$ 在 $(-T,0)$ 与 $(-2T,-T)$ 上分别为常数，$\tilde x$ 在一个周期上积分为零），故 $\tilde x(t)*h'(t)\equiv 0$，从而 $\tilde x(t)*h(t)\equiv\text{const}$。
+
+再由 $\tilde x(t)*h(t)\big|_{t=0}=\int_{-\infty}^{\infty}\tilde x(\tau)h(-\tau)\,\mathrm d\tau=0$（对照 $\tilde x(\tau)$ 与 $h(-\tau)$ 的图形可直接看出），得
+\[
+y(t)=\tilde x(t)*h(t)\equiv 0,
+\]
+其波形为与 $t$ 轴重合的直线。
+\end{examans}
+
+\item
+\begin{examq}
+若已知一个离散时间因果稳定 LTI 系统的单位冲激响应为 $h[n]=\sum_{k=0}^{N}h_k\delta[n-k]$，$0\leqslant N<\infty$，且它的逆系统也是因果稳定的 LTI 系统，其单位冲激响应可表示成 $h_{\mathrm I}[n]=\sum_{k=0}^{N}g_k\delta[n-k]$，试确定 $g_k$ 满足的代数方程，并找出计算它的递推算法。\textbf{（12 分）}
+\end{examq}
+\begin{examans}
+\[
+h[n]*h_{\mathrm I}[n]=\delta[n]=\sum_{k=-\infty}^{+\infty}h[k]h_{\mathrm I}[n-k]=\sum_{k=-\infty}^{+\infty}h_kg_{n-k}=\Bigl(\sum_{k=0}^{n}h_kg_{n-k}\Bigr)u[n].
+\]
+即 $g_k$ 满足的方程为
+\[
+\sum_{k=0}^{n}g_kh_{n-k}=\begin{cases}1,&n=0,\\0,&n>0.\end{cases}
+\]
+$n=0$ 时，$\delta[0]=1=h_0g_0\Rightarrow g_0=\dfrac{1}{h_0}$；\hfill \textcircled{\small 1}
+
+$n\neq0$ 时，$\delta[n]=0=\sum_{k=0}^{n}g_kh_{n-k}\Rightarrow g_n=-\dfrac{1}{h_0}\sum_{k=0}^{n-1}g_kh_{n-k}$。\hfill \textcircled{\small 2}
+
+由式 \textcircled{\small 1}\textcircled{\small 2} 即可递推求出 $g_n$。
+\end{examans}
+
+\item 由如下方程和非零起始条件表征的离散时间因果系统：\textbf{（15 分）}
+\[
+\begin{cases}
+y[n]-(3/2)y[n-1]+(1/2)y[n-2]=x[n]+\displaystyle\sum_{k=-\infty}^{n}x[k]\\[2pt]
+y[-1]=1,\quad y[-2]=0.25,\quad y[n]=0,\ n<-2
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item
+\begin{examq}
+试用差分方程的\textbf{递推算法}，计算该系统在输入 $x[n]=u[n]$ 时的零输入响应 $y_{zi}[n]$ 和零状态响应 $y_{zs}[n]$，至少分别计算出前 4 个序列值。\textbf{（10 分）}
+\end{examq}
+\begin{examans}
+零输入响应：$y_{zi}[n]=\frac32y_{zi}[n-1]-\frac12y_{zi}[n-2]$，$y_{zi}[-1]=1$，$y_{zi}[-2]=0.25$。
+\[
+\begin{aligned}
+y_{zi}[0]&=\tfrac32\times1-\tfrac12\times0.25=\tfrac{11}{8}, &
+y_{zi}[1]&=\tfrac32\times\tfrac{11}{8}-\tfrac12\times1=\tfrac{25}{16},\\
+y_{zi}[2]&=\tfrac32\times\tfrac{25}{16}-\tfrac12\times\tfrac{11}{8}=\tfrac{53}{32}, &
+y_{zi}[3]&=\tfrac32\times\tfrac{53}{32}-\tfrac12\times\tfrac{25}{16}=\tfrac{109}{64}.
+\end{aligned}
+\]
+零状态响应：$x[n]=u[n]$ 时，$y_{zs}[n]=\frac32y_{zs}[n-1]-\frac12y_{zs}[n-2]+(n+2)$（$n\geqslant0$），$y_{zs}[-1]=y_{zs}[-2]=0$。
+\[
+\begin{aligned}
+y_{zs}[0]&=0+2=2, & y_{zs}[1]&=\tfrac32\times2+(1+2)=6,\\
+y_{zs}[2]&=\tfrac32\times6-\tfrac12\times2+(2+2)=12, & y_{zs}[3]&=\tfrac32\times12-\tfrac12\times6+(3+2)=20.
+\end{aligned}
+\]
+\end{examans}
+\item
+\begin{examq}
+对于用同样方程表示的离散时间因果 LTI 系统，试用\textbf{最少数目}的三种离散时间基本单元（离散时间数乘器、相加器和单位延时）实现该系统的直接实现结构。\textbf{（5 分）}
+\end{examq}
+\begin{examans}
+\[
+\begin{aligned}
+&y[n]-1.5y[n-1]+0.5y[n-2]=x[n]+\textstyle\sum_{k=-\infty}^{n}x[k] &&\text{\textcircled{\small 1}}\\
+&y[n-1]-1.5y[n-2]+0.5y[n-3]=x[n-1]+\textstyle\sum_{k=-\infty}^{n-1}x[k] &&\text{\textcircled{\small 2}}
+\end{aligned}
+\]
+\textcircled{\small 1} $-$ \textcircled{\small 2} 得
+\[
+y[n]-2.5y[n-1]+2y[n-2]-0.5y[n-3]=2x[n]-x[n-1].
+\]
+直接 II 型实现（3 个单位延时）：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  add/.style={draw,circle,inner sep=0pt,minimum size=4.5mm},
+  dly/.style={draw,minimum size=6mm}]
+\node (x) at (0,0) {$x[n]$};
+\node[add] (a1) at (1.5,0) {$+$};
+\coordinate (w) at (3.2,0);
+\node[add] (a2) at (5.2,0) {$+$};
+\node (y) at (6.8,0) {$y[n]$};
+\node[dly] (d1) at (3.2,-1) {$D$};
+\coordinate (n1) at (3.2,-1.7);
+\node[dly] (d2) at (3.2,-2.4) {$D$};
+\coordinate (n2) at (3.2,-3.1);
+\node[dly] (d3) at (3.2,-3.8) {$D$};
+\coordinate (n3) at (3.2,-4.5);
+\node[add] (f1) at (1.5,-1.7) {$+$};
+\node[add] (f2) at (1.5,-3.1) {$+$};
+\draw[->] (x)--(a1);
+\draw[->] (a1)--(w)--node[above]{$2$}(a2);
+\draw[->] (a2)--(y);
+\draw[->] (w)--(d1); \draw (d1)--(n1); \draw[->] (n1)--(d2); \draw (d2)--(n2); \draw[->] (n2)--(d3); \draw (d3)--(n3);
+\draw[->] (n1)--node[above]{$2.5$}(f1);
+\draw[->] (n2)--node[above]{$-2$}(f2);
+\draw[->] (n3)--node[above]{$0.5$}(1.5,-4.5)--(f2);
+\draw[->] (f2)--(f1); \draw[->] (f1)--(a1);
+\draw[->] (n1)--node[above]{$-1$}(5.2,-1.7)--(a2);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\item 由如下微分方程和起始条件表征的连续时间因果系统，试分别求：\textbf{（15 分）}
+\[
+y''(t)+3y'(t)+2y(t)=x(t);\qquad y(0_-)=3,\quad y'(0_-)=4
+\]
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item
+\begin{examq}
+$x(t)=4\mathrm e^{-3t}u(t)$ 时的系统输出 $y(t)$，$t\geqslant0$。并指出其零输入响应和零状态响应。（10 分）
+\end{examq}
+\begin{examans}
+零输入响应：特征方程 $\lambda^2+3\lambda+2=0\Rightarrow\lambda_1=-1,\ \lambda_2=-2$，设 $y_{zi}(t)=A\mathrm e^{-t}+B\mathrm e^{-2t}$（$t\geqslant0$），
+\[
+\begin{cases}y_{zi}(0)=A+B=3\\ y_{zi}'(0)=-A-2B=4\end{cases}\Rightarrow A=10,\ B=-7,
+\qquad y_{zi}(t)=(10\mathrm e^{-t}-7\mathrm e^{-2t})u(t).
+\]
+零状态响应：单位冲激响应满足 $h''(t)+3h'(t)+2h(t)=0$（$t>0$），$h'(0^+)=1$，$h(0^+)=0$。设 $h(t)=C\mathrm e^{-t}+D\mathrm e^{-2t}$（$t>0$），
+\[
+\begin{cases}h'(0^+)=-C-2D=1\\ h(0^+)=C+D=0\end{cases}\Rightarrow C=1,\ D=-1,\qquad h(t)=(\mathrm e^{-t}-\mathrm e^{-2t})u(t).
+\]
+\[
+y_{zs}(t)=x(t)*h(t)=\Bigl(4\cdot\frac{\mathrm e^{-t}-\mathrm e^{-3t}}{3-1}-4\cdot\frac{\mathrm e^{-2t}-\mathrm e^{-3t}}{3-2}\Bigr)u(t)
+=(2\mathrm e^{-t}+2\mathrm e^{-3t}-4\mathrm e^{-2t})u(t).
+\]
+所以
+\[
+y(t)=y_{zs}(t)+y_{zi}(t)=(12\mathrm e^{-t}-11\mathrm e^{-2t}+2\mathrm e^{-3t})u(t).
+\]
+\end{examans}
+\item
+\begin{examq}
+对于用同样方程表示的连续时间因果 LTI 系统，试用\textbf{最少数目}的三种连续时间基本单元（连续时间数乘器、相加器和积分器）实现该系统的直接实现结构。（5 分）
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  add/.style={draw,circle,inner sep=0pt,minimum size=4.5mm},
+  blk/.style={draw,minimum size=6mm}]
+\node (x) at (0,0) {$x(t)$};
+\node[add] (a1) at (1.5,0) {$+$};
+\node[blk] (i1) at (3.2,-0.9) {$\int$};
+\coordinate (m) at (3.2,-1.8);
+\node[blk] (i2) at (3.2,-2.7) {$\int$};
+\coordinate (yn) at (3.2,-3.6);
+\node (y) at (5.4,-3.6) {$y(t)$};
+\node[add] (a2) at (1.5,-1.8) {$+$};
+\draw[->] (x)--(a1);
+\draw[->] (a1)--(3.2,0)--(i1);
+\draw (i1)--(m); \draw[->] (m)--(i2); \draw (i2)--(yn); \draw[->] (yn)--(y);
+\draw[->] (m)--node[above]{$-3$}(a2);
+\draw[->] (yn)--node[above]{$-2$}(1.5,-3.6)--(a2);
+\draw[->] (a2)--(a1);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

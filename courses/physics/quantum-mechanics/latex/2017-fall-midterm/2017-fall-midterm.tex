@@ -1,0 +1,235 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加
+\usepackage{dsfont,pifont}
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\task}{\item[\ding{45}]}
+\newcommand{\taskline}{\ding{45}\ }
+\begin{document}
+\ExamTitle{2017 年秋季学期量子力学（A）期中试卷（石名俊班）}
+
+注意：本次考试为开卷考试。试卷共六题，任选其中五题，每题均为 20 分。
+
+\begin{enumerate}[label=\textbf{问题 \arabic*},wide,labelindent=0pt,itemsep=10pt]
+\item
+\begin{examq}
+\textbf{(Trace distance)}\quad 两个量子态，密度矩阵分别是 $\rho$ 和 $\rho'$。定义它们的 trace distance
+\[
+D(\rho,\rho')=\frac12\Tr\,\lvert\rho-\rho'\rvert
+\]
+其中 $\lvert A\rvert\equiv\sqrt{A^\dagger A}$。
+
+\taskline 对于 $\mathbb{C}^2$ 空间中的量子态，给出 $D(\rho,\rho')$ 的具体形式。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(不确定关系)}\quad 设量子系统的量子态为 $\rho$，观测量 $A$ 的期望值是 $\langle A\rangle=\Tr(A\rho)$，方差
+\[
+(\Delta A)^2=\bigl\langle A-\langle A\rangle\,\mathds{1}\bigr\rangle^2=\langle A^2\rangle-\langle A\rangle^2
+\]
+对于另一个观测量 $B$，类似地有 $(\Delta B)^2$。通常说的不确定关系有如下形式
+\[
+(\Delta A)(\Delta B)\geqslant\frac12\bigl\lvert\langle[A,B]\rangle\bigr\rvert
+\]
+这种形式的不确定关系依赖于量子态的具体形式，故而存在一些理解上的问题。例如，如果系统处于 $A$ 或 $B$ 的某个本征态（在有限维空间中这是可能的），那么上述不等式的两端均为零，于是无法反映这个特定的量子态在测量 $A$ 或测量 $B$ 的时候表现出的不确定性。
+
+现在不妨考虑相加形式的不确定关系，例如
+\begin{equation*}
+(\Delta A)^2+(\Delta B)^2\geqslant\text{某个下限}\tag{1}
+\end{equation*}
+在 $\mathbb{C}^2$ 空间中，设
+\[
+A=\bm{a}\cdot\bm{\sigma},\qquad B=\bm{b}\cdot\bm{\sigma}
+\]
+其中 $\bm{a}$ 和 $\bm{b}$ 是 $\mathbb{R}^3$ 中的单位向量。
+
+\taskline 求出 (1) 式中的下限，并且给出达到该下限的时候系统的量子态。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(几何相)}\quad 考虑 $\mathbb{C}^2$ 空间中的量子态 $\ket{\psi}$，它的密度矩阵形式是 $\psi=\ket{\psi}\bra{\psi}$，可以用 Bloch 向量表示为
+\[
+\psi=\frac12(\mathds{1}+\bm{r}\cdot\bm{\sigma}),\qquad \lvert\bm{r}\rvert=1
+\]
+设想 $\psi$ 经历了这样的酉演化过程（用 Bloch 向量表示）：
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item 初始时刻 $\psi_0=\frac12(\mathds{1}+\sigma_z)$，即初始时刻的 Bloch 向量是 $z$ 轴上的单位向量，指向 Bloch 球面的北极点 $N$。
+\item 从 Bloch 球面的北极点出发，在 $xz$ 平面内沿经线运动到 $x$ 轴上的 $A$ 点，此时量子态是
+\[
+\psi_A=\frac12(\mathds{1}+\sigma_x)
+\]
+\item 在 Bloch 球面的赤道上运动到 $y$ 轴上的 $B$ 点，此时量子态是
+\[
+\psi_B=\frac12(\mathds{1}+\sigma_y)
+\]
+\item 从 $B$ 点沿 $yz$ 平面中的经线回到出发地北极点 $N$。整个过程如下图所示。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+\coordinate (A) at (-2.2,0);
+\coordinate (B) at (2.2,0);
+\coordinate (N) at (0,3);
+% 坐标轴
+\draw[->] (N) -- (0,4.4) node[right] {$z$};
+\draw[->] (A) -- (-3.6,-0.68) node[below left=-2pt] {$x$};
+\draw[->] (B) -- (3.8,-0.72) node[right] {$y$};
+% 球面八分之一
+\shade[inner color=gray!8,outer color=gray!70]
+  (A) .. controls (-2.25,1.7) and (-1.2,3) .. (N)
+      .. controls (1.2,3) and (2.25,1.7) .. (B)
+      .. controls (1.25,-0.87) and (-1.25,-0.87) .. (A) -- cycle;
+\begin{scope}[decoration={markings,mark=at position 0.5 with {\arrow[blue!70!black]{Stealth[length=4pt]}}}]
+\draw[thin,postaction={decorate}] (N) .. controls (-1.2,3) and (-2.25,1.7) .. (A);
+\draw[thin,postaction={decorate}] (A) .. controls (-1.25,-0.87) and (1.25,-0.87) .. (B);
+\draw[thin,postaction={decorate}] (B) .. controls (2.25,1.7) and (1.2,3) .. (N);
+\end{scope}
+\node[above right] at (N) {$N$};
+\node[left] at (-2.2,0.25) {$A$};
+\node[right] at (2.2,0.25) {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[leftmargin=2.2em]
+\task 构造适当的哈密顿量，实现这样的演化过程。当然，在三个不同的演化过程中，哈密顿量是不同的。
+\task 计算每一段演化过程中的几何相，$\gamma_{NA}$，$\gamma_{AB}$，$\gamma_{BN}$。
+\task 计算整个演化过程中的几何相 $\gamma$。
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Partial transpose)}\quad 考虑两个双值量子系统 A 和 B 构成的两体系统。在 $\mathbb{C}^2\otimes\mathbb{C}^2$ 空间中，可以把两体量子纯态表示为
+\[
+\ket{\Psi}=\cos\alpha\ket{00}+\sin\alpha\ket{11}
+\]
+设 $0<\alpha<\frac{\pi}{2}$。考虑在描述子系统 A 的空间 $\mathbb{C}^2$ 中作转置变换（即部分转置）。
+
+\taskline 部分转置变换的结果不能描述一个真正的量子态。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(No-cloning theorem)}\quad 为了进行量子态的克隆，需要两个量子系统。第一个，记作 A 系统，承载着我们希望克隆的量子态 $\ket{\psi}$，它的形式是未知的。第二个，记作 B 系统。我们可以将它的初态制备成某个 $\ket{\varphi}$。假设描述 A 系统的 Hilbert 空间 $\mathscr{H}^A$ 和描述 B 系统的 Hilbert 空间 $\mathscr{H}^B$ 的维数相同，它们是同构的。
+
+量子克隆过程应该满足这样的要求：对于 A 系统任意的 $\ket{\psi}$ 和 B 系统的初态 $\ket{\varphi}$，有
+\[
+\ket{\psi}\otimes\ket{\varphi}\xrightarrow{\quad U\quad}\ket{\psi}\otimes\ket{\psi}
+\]
+其中 $U$ 是 $\mathscr{H}^A\otimes\mathscr{H}^B$ 上的酉变换。
+
+\taskline 证明不可能存在上述过程。
+\end{examq}
+
+\item
+\begin{examq}
+两个自旋为 $1/2$ 的粒子 A 和 B 组成两体量子系统。空间 $\mathbb{C}^2\otimes\mathbb{C}^2$ 的基向量选择为
+\[
+\ket{00},\quad\ket{01},\quad\ket{10},\quad\ket{11}
+\]
+两体系统的初态是
+\[
+\ket{\Psi(0)}=\frac12\ket{00}+\frac12\ket{10}+\frac{1}{\sqrt2}\ket{11}
+\]
+\begin{itemize}[leftmargin=2.2em]
+\task 在 $t=0$ 时刻，测量 A 的力学量 $\sigma_z^A$，得到结果 $+1$ 的几率是多少？在得到这个结果的前提下，测量 B 的力学量 $\sigma_x^B$，会得到什么结果？几率分别是多少？
+\task 对处于 $\ket{\Psi(0)}$ 的两体系统，分别测量 A 和 B 的力学量 $\sigma_z^A$ 和 $\sigma_z^B$，得到相反结果的几率是多少？
+\task 现在，不考虑上述测量过程，而是让两体系统在如下哈密顿量的支配下随时间演化，
+\[
+H=\frac{\hbar\omega_1}{2}\sigma_z^A+\frac{\hbar\omega_2}{2}\sigma_z^B
+\]
+写出 $t$ 时刻两体系统的量子态 $\ket{\Psi(t)}$。计算在 $t$ 时刻的期望值 $\langle\bm{\sigma}^A\rangle$ 和 $\langle\bm{\sigma}^B\rangle$。
+\end{itemize}
+\end{examq}
+\end{enumerate}
+\end{document}

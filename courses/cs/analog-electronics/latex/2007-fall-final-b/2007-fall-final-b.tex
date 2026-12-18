@@ -1,0 +1,878 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2007 年秋季学期电子电路基础期末试卷（B 卷）}
+
+说明：卷面满分成绩为 $100'+10'+5'$（附加题 $10$ 分，卷面分 $5$ 分），共十一大题。附加题可以选做，成绩将以附加分的形式计入卷面最终成绩（附加题不做不扣分，做错扣分，做对加分）。
+
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textbf{一、}]
+\begin{examq}
+画出下列电路的\underline{等效电路}。（$10\times 2'$，共 $12$ 题，任意选做其中的 $10$ 道题目。）
+
+\begin{center}
+% Row 1: (1) and (2)
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[I, invert, l_={$1\,\mathrm{A}$}] (0,1.5)
+        to[battery, l_={$1\,\mathrm{V}$}] (0,2.8)
+        to[R, l={$1\,\Omega$}, -o] (2.8,2.8) node[right] {$a$};
+  \draw (0,0) to[short, -o] (2.8,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（1）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[battery, l_={$2\,\mathrm{V}$}] (0,1.4)
+        to[I, invert, l_={$1\,\mathrm{A}$}] (0,2.8)
+        -- (1.8,2.8) to[short, *-o] (3.0,2.8) node[right] {$a$};
+  \draw (1.8,0) to[battery, l_={$1\,\mathrm{V}$}] (1.8,2.8);
+  \draw (0,0) -- (1.8,0) to[short, *-o] (3.0,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（2）
+\end{minipage}
+
+\bigskip
+% Row 2: (3) and (4)
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[battery, l_={$2\,\mathrm{V}$}] (0,1.5)
+        to[I, invert, l_={$1\,\mathrm{A}$}] (0,3.0)
+        -- (2.0,3.0) to[short, *-o] (3.2,3.0) node[right] {$a$};
+  \draw (2.0,0) to[R, l_={$1\,\Omega$}] (2.0,1.5)
+        to[battery, l_={$1\,\mathrm{V}$}] (2.0,3.0);
+  \draw (0,0) -- (2.0,0) to[short, *-o] (3.2,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（3）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[battery, l_={$2\,\mathrm{V}$}] (0,1.5)
+        to[I, invert, l_={$1\,\mathrm{A}$}] (0,3.0)
+        -- (2.0,3.0) to[R, l={$1\,\Omega$}, *-o] (4.2,3.0) node[right] {$a$};
+  \draw (2.0,0) to[R, l_={$1\,\Omega$}] (2.0,1.5)
+        to[battery, l_={$1\,\mathrm{V}$}] (2.0,3.0);
+  \draw (0,0) -- (2.0,0) to[short, *-o] (4.2,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（4）
+\end{minipage}
+
+\bigskip
+% Row 3: (5) and (6)
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[battery, l_={$2\,\mathrm{V}$}] (0,1.5)
+        to[I, invert, l_={$1\,\mathrm{A}$}] (0,3.0)
+        -- (2.0,3.0) to[short, *-o] (3.2,3.0) node[right] {$a$};
+  \draw (2.0,0) to[R, l_={$1\,\Omega$}] (2.0,1.5)
+        to[battery, l_={$1\,\mathrm{V}$}] (2.0,3.0);
+  \draw (0,0) -- (2.0,0) to[short, *-o] (3.2,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（5）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+\centering
+\begin{circuitikz}[european resistors, american currents, scale=0.85, transform shape]
+  \draw (0,0) to[I, invert, l_={$1\,\mathrm{A}$}] (0,2.8)
+        -- (1.8,2.8) to[short, *-o] (3.0,2.8) node[right] {$a$};
+  \draw (1.8,0) to[I, l_={$2\,\mathrm{A}$}] (1.8,2.8);
+  \draw (0,0) -- (1.8,0) to[short, *-o] (3.0,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（6）
+\end{minipage}
+\end{center}
+
+\begin{center}
+% Row 4: (7) and (8)
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, voltage dir=RP, circuitikz/sources/symbol/sign rotation=straight, scale=0.82, transform shape]
+  \draw (0,0) to[battery, l_={$2\,\mathrm{V}$}] (0,3.2) -- (2.0,3.2);
+  \draw (2.0,0) to[R, l_={$1\,\Omega$}, *-] (2.0,1.7)
+        to[battery, l_={$1\,\mathrm{V}$}, -*] (2.0,3.2);
+  % Downward current arrow I beside 1 Ohm
+  \draw[-{Stealth[length=2mm]}] (1.45, 1.35) -- (1.45, 0.45) node[midway, left] {$I$};
+  % Top-right CCVS 3I (+ left, - right)
+  \draw (2.0,3.2) -- (2.6,3.2);
+  \draw (4.9,3.2) to[cV, l={$3I$}, o-] (2.6,3.2);
+  \node[right] at (4.9,3.2) {$a$};
+  \draw (0,0) -- (2.0,0) to[short, -o] (4.9,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（7）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, scale=0.82, transform shape]
+  \draw (0,0) to[cI, l={$3I$}] (0,3.2) -- (1.6,3.2) -- (3.0,3.2);
+  \draw (1.6,3.2) to[R, l={$2\,\Omega$}, *-*] (1.6,0);
+  \draw (3.0,0) to[R, l_={$2\,\Omega$}, *-] (3.0,1.7)
+        to[battery, l_={$1\,\mathrm{V}$}, -*] (3.0,3.2);
+  % Current I entering from terminal a (pointing left)
+  \draw (5.0,3.2) node[right] {$a$} to[short, o-, i_=$I$] (3.0,3.2);
+  \draw (0,0) -- (3.0,0) to[short, -o] (5.0,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（8）
+\end{minipage}
+
+\bigskip
+% Row 5: (9) and (10)
+\begin{minipage}[b]{0.43\linewidth}
+\centering
+\begin{circuitikz}[european resistors, scale=0.82, transform shape]
+  % Left vertical 4 Ohm
+  \draw (0,0) to[R, l_={$4\,\Omega$}] (0,3.0);
+  % Top horizontal 6V (+ left, - right), label above
+  \draw (3.0,3.0) to[battery, l_={$6\,\mathrm{V}$}] (0,3.0);
+  % Diagonal 2 Ohm from bottom-left to top-right
+  \draw (0,0) to[R, l_={$2\,\Omega$}, *-*] (3.0,3.0);
+  % Top wire to a
+  \draw (3.0,3.0) to[short, -o] (4.6,3.0) node[right] {$a$};
+  % Bottom horizontal: 4V (+ left, - right) and 2 Ohm to b
+  \draw (1.9,0) to[battery, l={$4\,\mathrm{V}$}] (0,0);
+  \draw (1.9,0) to[R, l_={$2\,\Omega$}, -o] (4.6,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（9）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}
+\centering
+\begin{circuitikz}[european resistors, circuitikz/bipoles/length=1.1cm, scale=0.68, transform shape]
+  \coordinate (A) at (0,1.8);
+  \coordinate (LA) at (1.8,1.8);
+  \coordinate (TL) at (1.8,3.6);
+  \coordinate (BL) at (1.8,0);
+  \coordinate (TR) at (7.2,3.6);
+  \coordinate (BR) at (7.2,0);
+  \coordinate (RB) at (7.2,1.8);
+  \coordinate (B) at (9.0,1.8);
+  % Outer frame resistors (all R, unlabeled per original)
+  \draw (A) to[R, o-*] (LA);
+  \node[below=2pt] at (A) {$a$};
+  \draw (LA) to[R, -*] (TL);
+  \draw (LA) to[R, -*] (BL);
+  \draw (TL) to[R, -*] (TR);
+  \draw (BL) to[R, -*] (BR);
+  \draw (TR) to[R, -*] (RB);
+  \draw (BR) to[R] (RB);
+  \draw (RB) to[R, -o] (B);
+  \node[below=2pt] at (B) {$b$};
+  % Two crossing non-touching diagonal wires with jump hop
+  \draw (TL) -- (BR);
+  % Hop along BL--TR at center (4.5, 1.8)
+  \path (BL) -- (TR) coordinate[pos=0.455] (H1) coordinate[pos=0.545] (H2);
+  \draw (BL) -- (H1) to[bend left=65] (H2) -- (TR);
+\end{circuitikz}
+
+{\small 假设每个电阻都是 $R$}
+
+\smallskip
+（10）
+\end{minipage}
+
+\bigskip
+% Row 6: (11) and (12)
+\begin{minipage}[b]{0.44\linewidth}
+\centering
+\begin{circuitikz}[scale=0.85, transform shape]
+  \draw (0,0) to[C, l_=$C$] (0,2.8) -- (1.8,2.8) to[C, l=$C$, *-o] (4.0,2.8) node[right] {$a$};
+  \draw (1.8,2.8) to[C, l=$C$] (1.8,1.4) to[C, l=$C$, -*] (1.8,0);
+  \draw (0,0) -- (1.8,0) to[short, -o] (4.0,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（11）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\linewidth}
+\centering
+\begin{circuitikz}[european resistors, circuitikz/bipoles/length=1.1cm, scale=0.72, transform shape]
+  \coordinate (L) at (0,2.2);
+  \coordinate (T) at (2.8,4.4);
+  \coordinate (R) at (5.6,2.2);
+  \coordinate (B) at (2.8,0);
+  \draw (L) to[R, l={$3\,\Omega$}, *-*] (T);
+  \draw (T) to[R, l={$6\,\Omega$}, -*] (R);
+  \draw (L) to[R, l_={$2\,\Omega$}, -*] (B);
+  \draw (B) to[R, l_={$4\,\Omega$}] (R);
+  % Center horizontal arm: 1V (+ left, - right) + 1 Ohm
+  \draw (L) -- (0.7,2.2);
+  \draw (2.4,2.2) to[battery, l_={$1\,\mathrm{V}$}] (0.7,2.2);
+  \draw (2.4,2.2) to[R, l={$1\,\Omega$}] (4.9,2.2) -- (R);
+  % Terminals a and b
+  \draw (T) to[short, -o] (6.6,4.4) node[right] {$a$};
+  \draw (B) to[short, -o] (6.6,0) node[right] {$b$};
+\end{circuitikz}
+
+\smallskip
+（12）
+\end{minipage}
+\end{center}
+\end{examq}
+
+\item[\textbf{二、}]
+\begin{examq}
+下图所示电路，已知：$u_s = 4\sqrt{2}\cos\omega t\,(\mathrm{V})$，$i_s = 2\,\mathrm{A}$，求 $u_C(t)$ 的有效值\,\underline{$U_C$}。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, cute inductors, american currents, scale=0.92, transform shape]
+  % Bottom rail
+  \draw (0,0) -- (6.0,0);
+  % Left current source i_s up
+  \draw (0,0) to[I, l_={$i_s$}] (0,3.2) to[R, l_={$1\,\Omega$}] (3.0,3.2);
+  % Center vertical: 2H over 0.5F with u_C(t) (+ top, - bottom on left)
+  \draw (3.0,3.2) to[L, l={$2\,\mathrm{H}$}, *-] (3.0,1.6)
+        to[C, l={$0.5\,\mathrm{F}$}, -*] (3.0,0);
+  \node at (2.25,1.25) {$+$};
+  \node at (2.05,0.80) {$u_C(t)$};
+  \node at (2.25,0.35) {$-$};
+  % Top-right 1 Ohm and AC voltage source u_s
+  \draw (3.0,3.2) to[R, l_={$1\,\Omega$}] (6.0,3.2)
+        to[sV] (6.0,0);
+  \node at (6.75,2.2) {$+$};
+  \node at (6.75,1.6) {$u_s$};
+  \node at (6.75,1.0) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item[\textbf{三、}]
+\begin{examq}
+如图所示理想运算放大电路，求 $u_o$。（$4\times 2.5'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.88, transform shape]
+  % Op-amp 1 and Op-amp 2 (default: - on top, + on bottom)
+  \node[op amp] (OA1) at (3.6, 1.4) {};
+  \node[op amp] (OA2) at (8.4, 1.4) {};
+  % Top resistor chain: ground -- 3k -- N1 -- 27k -- N2 -- 2.2k -- N3 -- 22k -- N4
+  \draw (-0.6,2.8) node[rground] {} -- (-0.6,3.2)
+        to[R, l={$3\,\mathrm{k}\Omega$}] (1.6,3.2) node[circ] (N1) {}
+        to[R, l={$27\,\mathrm{k}\Omega$}] (5.2,3.2) node[circ] (N2) {}
+        to[R, l={$2.2\,\mathrm{k}\Omega$}] (6.8,3.2) node[circ] (N3) {}
+        to[R, l={$22\,\mathrm{k}\Omega$}] (10.2,3.2) -- (10.2,1.4) node[circ] (N4) {};
+  % Connections to op-amps
+  \draw (N1) |- (OA1.-);
+  \draw (N2) |- (OA1.out);
+  \draw (N3) |- (OA2.-);
+  \draw (OA2.out) -- (N4) to[short, -o] (11.0,1.4) node[right] {$U_o$};
+  % Input U1 via 2.7 kOhm to OA1.+
+  \draw (-0.4,0.91) node[ocirc] {} node[above=2pt] {$U_1$}
+        to[R, l={$2.7\,\mathrm{k}\Omega$}] (OA1.+);
+  % Input U2 via 2 kOhm to OA2.+
+  \draw (-0.4,-0.2) node[ocirc] {} node[above=2pt] {$U_2$}
+        to[R, l_={$2\,\mathrm{k}\Omega$}] (2.2,-0.2) -- (6.8,-0.2) |- (OA2.+);
+\end{circuitikz}
+
+\smallskip
+（1）
+\end{center}
+
+\medskip
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.90, transform shape]
+  \node[op amp] (OA) at (4.4, 1.5) {};
+  % Input ui via R1 to OA.-
+  \draw (0,1.99) node[left] {$u_i$} to[R, l=$R_1$, o-*] (2.4,1.99) -- (OA.-);
+  % Balance resistor Rp from OA.+ to ground
+  \draw (OA.+) -- (2.4,1.01) to[R, l_=$R_p$] (2.4,-0.5) node[rground] {};
+  % T-network feedback: R2, R3, R4 to ground
+  \draw (2.4,1.99) -- (2.4,3.6)
+        to[R, l=$R_2$] (4.8,3.6) node[circ] (TM) {}
+        to[R, l=$R_3$] (7.0,3.6) -- (7.0,1.5) node[circ] (OUT) {};
+  \draw (TM) to[R, l=$R_4$] (4.8,2.2) node[rground] {};
+  % Output uo
+  \draw (OA.out) -- (OUT) to[short, -o] (7.8,1.5) node[right] {$u_o$};
+\end{circuitikz}
+
+\smallskip
+（2）
+\end{center}
+
+\medskip
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.84, transform shape]
+  % Left two voltage followers
+  \node[op amp] (OA1) at (2.2, 4.7) {};
+  \node[op amp] (OA2) at (2.2, 0.8) {};
+  % Center op-amp
+  \node[op amp] (OA3) at (7.6, 3.0) {};
+  % Lower-right op-amp facing LEFT (- on top-right, + on bottom-right, out on left, aligned at y=0.8)
+  \node[op amp, xscale=-1] (OA4) at (9.8, 0.8) {};
+  % Inputs U1, U2 and follower feedback loops
+  \draw (0,4.21) node[ocirc] {} node[below=2pt] {$U_1$} -- (OA1.+);
+  \draw (OA1.-) -- (0.8,5.19) -- (0.8,6.0) -- (3.5,6.0) -- (3.5,4.7) node[circ] (F1) {};
+  \draw (OA1.out) -- (F1);
+  \draw (0,0.31) node[ocirc] {} node[below=2pt] {$U_2$} -- (OA2.+);
+  \draw (OA2.-) -- (0.8,1.29) -- (0.8,2.1) -- (3.5,2.1) -- (3.5,0.8) node[circ] (F2) {};
+  \draw (OA2.out) -- (F2);
+  % Upper middle chain: F1 -- R -- M1 -- 2R -- ground; M1 down to OA3.-
+  \draw (F1) to[R, l=$R$] (5.8,4.7) node[circ] (M1) {}
+        to[R, l=$2R$] (8.2,4.7) -- (8.2,4.1) node[rground] {};
+  \draw (M1) |- (OA3.-);
+  % Lower middle chain: F2 -- R -- M2 -- 2R -- OA4.out (straight horizontal); M2 up to OA3.+
+  \draw (F2) to[R, l=$R$] (5.8,0.8) node[circ] (M2) {}
+        to[R, l=$2R$] (8.2,0.8) -- (OA4.out);
+  \draw (M2) |- (OA3.+);
+  % OA3 output -> Uo and down through R to OA4.-
+  \draw (OA3.out) -- (11.9,3.0) node[circ] (O3) {} to[short, -o] (12.9,3.0) node[right] {$U_o$};
+  \draw (O3) to[R, l=$R$] (11.9,1.29) -- (OA4.-);
+  % Feedback 2R around OA4 (from OA4.- to OA4.out)
+  \draw (11.35,1.29) node[circ] {} -- (11.35,2.15)
+        to[R, l_=$2R$] (8.3,2.15) -- (8.3,0.8) node[circ] {};
+  % OA4.+ to ground
+  \draw (OA4.+) -- (11.35,0.31) -- (11.35,-0.3) node[rground] {};
+\end{circuitikz}
+
+\smallskip
+（3）
+\end{center}
+
+\medskip
+\begin{center}
+\begin{circuitikz}[european resistors, american voltages, scale=0.88, transform shape]
+  % Left top op-amp (OA1): + on top, - on bottom
+  \node[op amp, noinv input up] (oa1) at (0, 2.6) {};
+  % Left bottom op-amp (OA2): - on top, + on bottom
+  \node[op amp] (oa2) at (0, -2.6) {};
+  % Right op-amp (OA3): - on top, + on bottom
+  \node[op amp] (oa3) at (5.2, 0.3) {};
+
+  % Inputs u1 and u2
+  \draw (oa1.+) to[short, -o] ++(-1.2, 0) node[left] {$u_1$};
+  \draw (oa2.+) to[short, -o] ++(-1.2, 0) node[left] {$u_2$};
+
+  % Vertical resistor chain R1, R2, R3 at x = 2.0
+  \coordinate (o1tap) at (2.0, 2.6);
+  \coordinate (n12)   at (2.0, 1.0);
+  \coordinate (n23)   at (2.0, -1.0);
+  \coordinate (o2tap) at (2.0, -2.6);
+
+  \draw (oa1.out) -- (o1tap) node[circ] {};
+  \draw (o1tap) to[R, l_=$R_1$] (n12) node[circ] {};
+  \draw (n12)   to[R, l_=$R_2$] (n23) node[circ] {};
+  \draw (n23)   to[R, l_=$R_3$] (o2tap) node[circ] {};
+  \draw (oa2.out) -- (o2tap);
+
+  % Feedback to OA1(-) and OA2(-)
+  \draw (oa1.-) -- ++(-0.5, 0) |- (n12);
+  \draw (oa2.-) -- ++(-0.5, 0) |- (n23);
+
+  % Upper path R4 and R5 into OA3(-)
+  \coordinate (r4r5) at (3.8, 2.6);
+  \draw (o1tap) to[R, l=$R_4$] (r4r5) node[circ] {};
+  \draw (r4r5) |- (oa3.-);
+  \draw (r4r5) to[R, l=$R_5$] (6.7, 2.6) |- (oa3.out) node[circ] {};
+
+  % Lower path R6 into OA3(+)
+  \draw (o2tap) to[R, l=$R_6$] (3.8, -2.6) |- (oa3.+);
+
+  % Output uo
+  \draw (oa3.out) to[short, -o] ++(1.1, 0) node[above] {$u_o$};
+\end{circuitikz}
+
+（4）
+\end{center}
+\end{examq}
+
+\item[\textbf{四、}]
+\begin{examq}
+已知：二极管导通压降 $0.7\,\mathrm{V}$，求 $u_o$。（$5'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.92, transform shape]
+  \node[npn] (q) at (0, 0) {};
+  \draw (q.C) -- ++(0, 0.4) coordinate (cout) node[circ] {};
+  \draw (cout) to[short, -o] ++(1.3, 0) node[right] {$u_o$};
+  \draw (cout) to[R, l=$6\,\mathrm{k}\Omega$] ++(0, 1.8) to[short, -o] ++(0, 0.2) node[right] {$+12\,\mathrm{V}$};
+  \draw (q.B) to[R, l_=$70\,\mathrm{k}\Omega$] ++(-1.9, 0) to[short, -o] ++(-0.2, 0) node[above left] {$+5\,\mathrm{V}$};
+  \draw (q.E) -- ++(0, -1.0) node[rground] {};
+  \node[right] at (0.35, -0.05) {$\beta = 50$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item[\textbf{五、}]
+\begin{examq}
+下图所示阻容耦合放大电路，设 $r_{be1}, r_{be2}$ 已知，试求电压放大倍数 $A_u$，输入电阻 $r_i$ 和输出电阻 $r_o$。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.86, transform shape]
+  % Horizontal NPN T1: base down, emitter left (arrow up-left), collector right
+  \node[npn, rotate=90, yscale=-1] (t1) at (5.0, 2.75) {};
+  \node[above] at (5.0, 3.25) {$T_1$};
+
+  % Vertical NPN T2 aligned so t2.B matches t1.C height
+  \path (t1.C) coordinate (c1lvl);
+  \node[npn] (t2) at (9.4, 3.08) {};
+  \node[right] at (9.75, 3.12) {$T_2$};
+
+  % Top rail y = 4.3, bottom ground rail y = 0
+  \coordinate (vccL) at (2.2, 5.0);
+  \coordinate (vccR) at (12.0, 5.0);
+  \draw (vccL) -- (vccR) node[ocirc] {} node[right] {$+$};
+
+  % Input source us + Rs + C1 aligned with t1.E
+  \draw (0, 0) to[sV] (0, 1.4) to[R, l=$R_s$] (0, 0 |- t1.E);
+  \node[left] at (-0.55, 1.15) {$+$};
+  \node[left] at (-0.55, 0.7) {$u_s$};
+  \node[left] at (-0.55, 0.25) {$-$};
+
+  % Wire from Rs through C1, hopping over R1-R2 vertical line at x=2.2, straight to T1 emitter
+  \draw (0, 0 |- t1.E) to[C, l=$C_1$] (2.05, 0 |- t1.E);
+  \draw (2.05, 0 |- t1.E) arc (180:0:0.15) -- (t1.E);
+
+  % R1 and R2 vertical bias branch at x = 2.2
+  \draw (2.2, 5.0) to[R, l_=$R_1$] (2.2, 0 |- t1.E);
+  \draw (2.2, 0 |- t1.E) -- (2.2, 1.9) node[circ] {} coordinate (b1tap) to[R, l_=$R_2$] (2.2, 0) node[circ] {};
+
+  % T1 base connected to b1tap and bypass C2 to ground
+  \draw (t1.B) -- (t1.B |- b1tap) node[circ] {} -- (b1tap);
+  \draw (t1.B |- b1tap) to[C, l=$C_2$] (t1.B |- 0, 0) node[circ] {} node[rground] {};
+
+  % T1 collector to R3 (to Vcc) and C3 (to T2 base)
+  \coordinate (c1node) at ($(t1.C)+(0.45, 0)$);
+  \draw (t1.C) -- (c1node) node[circ] {};
+  \draw (c1node) to[R, l=$R_3$] (c1node |- vccL) node[circ] {};
+  \draw (c1node) to[C, l=$C_3$] (8.1, 0 |- t1.C) node[circ] {} -- (t2.B |- t1.C) -- (t2.B);
+
+  % R4 to Vcc
+  \draw (8.1, 0 |- t1.C) to[R, l=$R_4$] (8.1, 5.0) node[circ] {};
+
+  % T2 collector to Vcc
+  \draw (t2.C) -- (t2.C |- vccL) node[circ] {};
+
+  % T2 emitter to R5 (to ground) and C4 + RL (to ground)
+  \coordinate (e2node) at (t2.E |- 0, 2.0);
+  \draw (t2.E) -- (e2node) node[circ] {};
+  \draw (e2node) to[R, l_=$R_5$] (e2node |- 0, 0) node[circ] {};
+  \draw (e2node) to[C, l=$C_4$] (12.0, 2.0) to[R, l_=$R_L$] (12.0, 0);
+
+  % Bottom ground rail
+  \draw (0, 0) -- (12.0, 0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item[\textbf{六、}]
+\begin{examq}
+如图所示差动放大电路，三极管参数完全相同，$E_{CC} = 12\,\mathrm{V}$，$E_{EE} = -12\,\mathrm{V}$，试求 $I_{C5}$，分析该电路的工作原理，若 $r_{ce2}, r_{ce4}$ 已知，试求 $A_{ud}, r_{id}, r_o$。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.88, transform shape]
+  % Top PNP current mirror T3 (left, base right, emitter up) and T4 (right, base left, emitter up)
+  \node[pnp, xscale=-1] (t3) at (-1.8, 3.0) {};
+  \node[pnp]            (t4) at ( 1.8, 3.0) {};
+  \node[left]  at (-2.1, 3.0) {$T_3$};
+  \node[right] at ( 2.1, 3.0) {$T_4$};
+
+  % Differential pair NPN T1 (left) and T2 (right, mirrored)
+  \node[npn]            (t1) at (-1.8, 0.0) {};
+  \node[npn, xscale=-1] (t2) at ( 1.8, 0.0) {};
+  \node[right] at (-1.55, 0.0) {$T_1$};
+  \node[left]  at ( 1.55, 0.0) {$T_2$};
+
+  % Tail current mirror NPN T5 (left, mirrored) and T6 (right)
+  \node[npn, xscale=-1] (t5) at ( 0.0, -2.5) {};
+  \node[npn]            (t6) at ( 2.1, -2.5) {};
+  \node[left]  at (-0.25, -2.5) {$T_5$};
+  \node[right] at ( 2.35, -2.5) {$T_6$};
+
+  % Top rail Ecc (strictly orthogonal)
+  \coordinate (topmid) at ($(t3.E)!0.5!(t4.E) + (0, 0.5)$);
+  \draw (t3.E) |- (topmid) -| (t4.E);
+  \draw (topmid) node[circ] {} to[short, -o] ++(0, 0.55) node[above] {$E_{CC}$};
+
+  % T3-T4 base tie and diode-connected T3
+  \draw (t3.B) -- (t4.B);
+  \coordinate (b34) at (0, 3.0);
+  \draw (t3.C) -- (t1.C);
+  \coordinate (c3tap) at (t3.C |- 0, 1.9);
+  \draw (c3tap) node[circ] {} -| (b34) node[circ] {};
+
+  % T4-T2 collector connection and output uo
+  \draw (t4.C) -- (t2.C);
+  \coordinate (c4tap) at (t4.C |- 0, 1.3);
+  \draw (c4tap) node[circ] {} to[short, -o] ++(1.4, 0) coordinate (uoP);
+  \node[below] at ($(uoP)+(0, -0.15)$) {$+$};
+  \node[below] at ($(uoP)+(0, -0.60)$) {$u_o$};
+  \node[below] at ($(uoP)+(0, -1.05)$) {$-$};
+
+  % T1 input ui and T2 base grounded
+  \draw (t1.B) to[short, -o] ++(-1.4, 0) coordinate (uiP);
+  \node[left] at ($(uiP)+(-0.15, 0)$) {$+$};
+  \node[left] at ($(uiP)+(-0.15, -0.55)$) {$u_i$};
+  \node[left] at ($(uiP)+(-0.15, -1.1)$) {$-$};
+  \draw ($(uiP)+(0, -1.1)$) node[ocirc] {} -- ++(0, -0.25) node[rground] {};
+
+  \draw (t2.B) -- ++(0.6, 0) -- ++(0, -0.45) node[rground] {};
+
+  % Common emitters of T1, T2 to T5 collector (strictly orthogonal)
+  \coordinate (emid) at ($(t1.E)!0.5!(t2.E) + (0, -0.45)$);
+  \draw (t1.E) |- (emid) -| (t2.E);
+  \draw (emid) node[circ] {} -- (t5.C);
+
+  % T5-T6 base tie, diode-connected T6, and reference resistor R1 to ground
+  \draw (t5.B) -- (t6.B);
+  \coordinate (b56) at (1.05, -2.5);
+  \draw (b56) node[circ] {} |- (t6.C |- 0, -1.55) -- (t6.C);
+  \draw (t6.C |- 0, -1.55) node[circ] {} -- ++(1.4, 0) to[R, l=$R_1$] ++(0, -1.8) node[rground] {};
+
+  % Emitter resistors R5 (under T5) and R2 (under T6) to Eee
+  \draw (t5.E) to[R, l_=$R_5$] ++(0, -1.8) coordinate (r5b) node[circ] {};
+  \draw (t6.E) to[R, l_=$R_2$] ++(0, -1.8) |- (r5b);
+  \draw (r5b) to[short, -o] ++(0, -0.55) node[below] {$E_{EE}$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item[\textbf{七、}]
+\begin{examq}
+如图所示放大电路，有无反馈（直流/交流）？若有交流反馈，试分析反馈组态，并求深度负反馈条件下的电压放大倍数 $A_u$。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.92, transform shape]
+  \node[npn] (q) at (3.2, 1.4) {};
+
+  % Top rail +Ecc
+  \draw (1.2, 4.4) -- (6.2, 4.4) node[ocirc] {} node[right] {$+E_{CC}$};
+
+  % Input ui + C1
+  \draw (0, 1.4) node[ocirc] {} to[C, l_=$C_1$] (1.2, 1.4) node[circ] {} -- (q.B);
+  \node[below] at (0, 1.15) {$+$};
+  \node[below] at (0, 0.70) {$u_i$};
+  \node[below] at (0, 0.25) {$-$};
+  \draw (0, 0) node[ocirc] {} -- (5.5, 0);
+
+  % R1, R3, feedback R2
+  \draw (1.2, 1.4) to[R, l=$R_1$] (1.2, 4.4);
+  \draw (q.C) -- (q.C |- 0, 2.55) node[circ] {} coordinate (cnode) to[R, l_=$R_3$] (q.C |- 0, 4.4) node[circ] {};
+  \draw (1.8, 1.4) node[circ] {} |- (1.8, 2.55) to[R, l=$R_2$] (cnode);
+
+  % Emitter to ground
+  \draw (q.E) -- (q.E |- 0, 0) node[circ] {} node[rground] {};
+
+  % Output C2 and RL
+  \draw (cnode) to[C, l_=$C_2$] (5.5, 2.55) to[R, l_=$R_L$] (5.5, 0);
+  \node[right] at (5.85, 2.05) {$+$};
+  \node[right] at (5.85, 1.30) {$u_o$};
+  \node[right] at (5.85, 0.55) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+% 原卷此处连续两题均编号为“七、”，按原卷保留
+\item[\textbf{七、}]
+\begin{examq}
+分析该电路能否振荡？如果能振荡，求出其振荡频率，如果不能振荡，请改正并求出振荡频率。（$10'$）（原卷题号重复，原文如此）
+
+\begin{center}
+\begin{circuitikz}[european resistors, scale=0.92, transform shape]
+  \node[npn] (q) at (3.6, 2.2) {};
+
+  % Top rail +Ecc
+  \draw (1.8, 4.9) -- (7.4, 4.9) node[ocirc] {} node[right] {$+E_{CC}$};
+
+  % Left bias R1, R2, C1 (generous horizontal clearance between C1 and R2)
+  \draw (1.8, 4.9) to[R, l_=$R_1$] (1.8, 2.2) node[circ] {} coordinate (bnode) to[R, l_=$R_2$] (1.8, 0) node[circ] {};
+  \draw (bnode) -- (0, 2.2) to[C, l_=$C_1$] (0, 0) -- (6.6, 0);
+  \draw (bnode) -- (q.B);
+
+  % Collector connected directly to +Ecc, tapped via C2 to top of LC tank
+  \draw (q.C) -- (q.C |- 0, 4.9) node[circ] {};
+  \coordinate (ctap) at (q.C |- 0, 3.8);
+  \draw (ctap) node[circ] {} to[C, l=$C_2$] (6.6, 3.8) -- (6.6, 2.9) node[circ] {};
+
+  % Emitter to R3 (ground) and C3 (to L1-L2 tap)
+  \coordinate (enode) at (q.E |- 0, 1.35);
+  \draw (q.E) -- (enode) node[circ] {} to[R, l_=$R_3$] (q.E |- 0, 0) node[circ] {} node[rground] {};
+  \draw (enode) to[C, l=$C_3$] (5.6, 1.35) node[circ] {};
+
+  % LC tank: L1, L2 on left (x=5.6), C on right (x=7.6)
+  \draw (5.6, 2.9) to[cute inductor, l=$L_1$] (5.6, 1.35) to[cute inductor, l=$L_2$] (5.6, 0.35);
+  \draw (5.6, 2.9) -- (7.6, 2.9) to[C, l=$C$] (7.6, 0.35) -- (5.6, 0.35);
+  \draw (6.6, 0.35) node[circ] {} -- (6.6, 0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item[\textbf{八、}]
+\begin{examq}
+数制转换，将下面 10 进制数转换为 2 进制、8 进制和 16 进制数。（$5'$）
+\[
+  2008
+\]
+\end{examq}
+
+\item[\textbf{九、}]
+\begin{examq}
+逻辑化简：（$5'$）
+\[
+  F(A,B,C,D) = A\overline{BCD} + A\overline{B}\,\overline{C}D + A\overline{B}CD + ABC\overline{D} + AB\overline{C}D + \overline{A}BC\overline{D} + \overline{AB}C\overline{D}
+\]
+\end{examq}
+
+\item[\textbf{十、}]
+\begin{examq}
+下降沿 JK 触发器的控制信号和时钟如下，画出 $Q$ 和 $\overline{Q}$ 的波形。（$5'$）
+
+\[
+  Q^{n+1} = J^n \overline{Q^n} + \overline{K^n} Q^n
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.52cm, y=0.72cm]
+  % Vertical axis at x = 0
+  \draw[thick] (0, -0.4) -- (0, 8.8);
+
+  % 22 vertical dotted guide lines for 11 clock pulses (edges at x = 1, 2, ..., 22)
+  \foreach \k in {1,...,22} {
+    \draw[dotted, thick] (\k, -0.3) -- (\k, 7.6);
+  }
+
+  % Clock CP: 11 pulses, low=7.6, high=8.5
+  \node[left] at (-0.2, 8.05) {$\mathrm{CP}$};
+  \draw[thick] (0, 7.6) -- (1, 7.6)
+    \foreach \p in {1,3,...,21} {
+      -- (\p, 8.5) -- (\p+1, 8.5) -- (\p+1, 7.6) -- (\p+2, 7.6)
+    };
+
+  % J waveform: low=5.3, high=6.4
+  % Starts high, drops at x=3.6, rises at x=7.3, drops at x=17.3, rises at x=20.3
+  \node[left] at (-0.2, 6.4) {$J$};
+  \draw[thick] (0, 6.4) -- (3.6, 6.4) -- (3.6, 5.3) -- (7.3, 5.3) -- (7.3, 6.4)
+               -- (17.3, 6.4) -- (17.3, 5.3) -- (20.3, 5.3) -- (20.3, 6.4) -- (23.2, 6.4);
+
+  % K waveform: low=3.3, high=4.4
+  % Starts low, rises at x=6.5, drops at x=12.15, rises at x=15.75
+  \node[left] at (-0.2, 3.3) {$K$};
+  \draw[thick] (0, 3.3) -- (6.5, 3.3) -- (6.5, 4.4) -- (12.15, 4.4) -- (12.15, 3.3)
+               -- (15.75, 3.3) -- (15.75, 4.4) -- (23.2, 4.4);
+
+  % Initial states for Q (0) and \overline{Q} (1)
+  \node[left] at (-0.95, 1.85) {$Q$};
+  \draw[thick] (-0.8, 1.5) -- (0, 1.5);
+  \node[above] at (-0.4, 1.5) {$0$};
+
+  \node[left] at (-0.95, 0.35) {$\overline{Q}$};
+  \draw[thick] (-0.8, 0.7) -- (0, 0.7);
+  \node[below] at (-0.4, 0.7) {$1$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% 原卷附加题题号仍作“十、”，按原卷保留
+\item[\textbf{十、}]
+\begin{examq}
+\textbf{附加题}（$10'$，任意选做其中一道题目。）（原卷题号重复，原文如此）
+
+\begin{enumerate}[label=（\arabic*）]
+  \item 设立方体每条边电阻都是 $1$ 欧姆，求 $a, b$ 间的电阻。
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.15, line width=0.85pt]
+    % Front face vertices: A(0,2), B(2,2), C(2,0), D(0,0)
+    % Back face vertices:  A'(0.85,2.75), B'(2.85,2.75), C'(2.85,0.75), D'(0.85,0.75)
+    \coordinate (A)  at (0, 2);
+    \coordinate (B)  at (2, 2);
+    \coordinate (C)  at (2, 0);
+    \coordinate (D)  at (0, 0);
+    \coordinate (Ap) at (0.85, 2.75);
+    \coordinate (Bp) at (2.85, 2.75);
+    \coordinate (Cp) at (2.85, 0.75);
+    \coordinate (Dp) at (0.85, 0.75);
+
+    % Cube edges
+    \draw (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw (Ap) -- (Bp) -- (Cp) -- (Dp) -- cycle;
+    \draw (A) -- (Ap) (B) -- (Bp) (C) -- (Cp) (D) -- (Dp);
+
+    % Terminals a and b
+    \draw (A) -- (-0.85, 2) coordinate (ta);
+    \draw (D) -- (-0.85, 0) coordinate (tb);
+    \draw[fill=white] (ta) circle (1.8pt) node[above left] {$a$};
+    \draw[fill=white] (tb) circle (1.8pt) node[above left] {$b$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item 求输出电压。
+
+  \begin{center}
+  \begin{circuitikz}[european resistors, scale=0.92, transform shape]
+    \node[op amp] (oa) at (0, 0) {};
+
+    % Inverting (-) path: 10R to ground, 10R feedback to output
+    \draw (oa.-) node[circ] {} to[R, l_=$10R$] ++(-1.7, 0) -- ++(-0.2, 0) -- ++(0, -0.45) node[rground] {};
+    \draw (oa.-) -- ++(0, 1.35) to[R, l_=$10R$] ++(2.6, 0) |- (oa.out) node[circ] {};
+
+    % Non-inverting (+) path: 20R from Ui, R to ground, 20R feedback to output
+    \draw (oa.+) node[circ] {} to[R, l=$20R$] ++(-2.1, 0) to[short, -o] ++(-0.3, 0) node[left] {$U_i$};
+    \draw (oa.+) -- ++(0, -1.05) coordinate (pnode) node[circ] {};
+    \draw (pnode) to[R, l_=$R$] ++(0, -1.45) node[rground] {};
+    \draw (pnode) to[R, l_=$20R$] ++(2.6, 0) |- (oa.out);
+
+    % Output Uo
+    \draw (oa.out) to[short, -o] ++(1.0, 0) node[right] {$U_o$};
+  \end{circuitikz}
+  \end{center}
+
+  \item 判断反馈组态，并求解深度反馈下的电压放大倍数。
+
+  \begin{center}
+  \begin{circuitikz}[european resistors, scale=0.84, transform shape]
+    % Top rail y = 4.6, bottom rail y = 0
+    \node[npn] (t1) at (3.6, 1.9) {};
+    \node[right] at (3.85, 1.95) {$T_1$};
+    \node[npn] (t2) at (8.4, 1.9) {};
+    \node[right] at (8.65, 1.95) {$T_2$};
+
+    % Top rail +Ecc
+    \draw (1.5, 4.6) -- (12.0, 4.6) node[ocirc] {} node[right] {$+E_{CC}$};
+
+    % Bottom ground rail
+    \draw (0, 0) node[ocirc] {} -- (11.7, 0);
+
+    % Input ui + C1
+    \draw (0, 1.9) node[ocirc] {} to[C, l=$C_1$] (1.5, 1.9) node[circ] {} -- (t1.B);
+    \node at (0, 1.45) {$+$};
+    \node at (0, 0.95) {$u_i$};
+    \node at (0, 0.42) {$-$};
+
+    % Stage 1 resistors R1, R2, R3, R4
+    \draw (1.5, 4.6) to[R, l_=$R_1$] (1.5, 1.9) to[R, l_=$R_2$] (1.5, 0) node[circ] {};
+    \draw (t1.C) -- (t1.C |- 0, 2.95) node[circ] {} coordinate (c1tap) to[R, l=$R_3$] (t1.C |- 0, 4.6) node[circ] {};
+    \draw (t1.E) -- (t1.E |- 0, 1.1) node[circ] {} coordinate (e1tap) to[R, l_=$R_4$] (t1.E |- 0, 0) node[circ] {} node[rground] {};
+
+    % Coupling C2 from T1 collector to T2 base
+    \draw (c1tap) to[C, l_=$C_2$] (6.2, 2.95) |- (6.8, 1.9) node[circ] {} -- (t2.B);
+
+    % Stage 2 resistors R5, R6, R7, R8, bypass C4
+    \draw (6.8, 4.6) node[circ] {} to[R, l_=$R_5$] (6.8, 1.9) to[R, l_=$R_6$] (6.8, 0) node[circ] {};
+    \draw (t2.C) -- (t2.C |- 0, 2.95) node[circ] {} coordinate (c2tap) to[R, l=$R_7$] (t2.C |- 0, 4.6) node[circ] {};
+    \draw (t2.E) -- (t2.E |- 0, 1.1) node[circ] {} coordinate (e2tap) to[R, l_=$R_8$] (t2.E |- 0, 0) node[circ] {};
+    \draw (e2tap) -- (9.8, 1.1) to[C, l_=$C_4$] (9.8, 0) node[circ] {};
+
+    % Output C3, R9, R10
+    \draw (c2tap) to[C, l_=$C_3$] (11.7, 2.95) to[R, l_=$R_9$] (11.7, 1.45) node[circ] {} coordinate (outtap) to[R, l_=$R_{10}$] (11.7, 0);
+    \node[right] at (12.2, 2.75) {$+$};
+    \node[right] at (12.2, 1.50) {$u_o$};
+    \node[right] at (12.2, 0.25) {$-$};
+
+    % Feedback resistor R11 from outtap to e1tap, hopping over bottom rail at x=4.6 and x=10.5
+    \draw (e1tap) -- (4.6, 1.1) -- (4.6, 0.15) arc (90:270:0.15) -- (4.6, -1.1)
+          to[R, l=$R_{11}$] (10.5, -1.1) -- (10.5, -0.15) arc (-90:90:0.15) |- (outtap);
+  \end{circuitikz}
+  \end{center}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

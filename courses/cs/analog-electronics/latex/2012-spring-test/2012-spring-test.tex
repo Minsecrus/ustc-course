@@ -1,0 +1,376 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2012 年春季学期电子线路单元测试试卷}
+
+\section*{一、试求解下列电路的等效电路（$6\times 2.5'$）}
+\begin{examq}
+\begin{center}
+\begin{minipage}[c]{0.44\linewidth}
+\centering
+\begin{circuitikz}[european resistors, scale=0.84, transform shape]
+  \ctikzset{resistors/scale=0.8, batteries/scale=0.8}
+  \draw (0.0,0.0) node[circ]{} to[R, l_={$4\,\Omega$}] (0.0,2.4)
+        to[battery, l={$6\,\mathrm{V}$}] (2.8,2.4) node[circ]{}
+        -- (4.4,2.4) node[ocirc]{} node[right=2pt]{$a$};
+  \draw (0.0,0.0) to[R, l_={$2\,\Omega$}] (2.8,2.4);
+  \draw (0.0,0.0) to[battery, l_={$4\,\mathrm{V}$}] (1.9,0.0)
+        to[R, l_={$2\,\Omega$}] (3.7,0.0) -- (4.4,0.0) node[ocirc]{} node[right=2pt]{$b$};
+\end{circuitikz}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\centering
+\begin{circuitikz}[european resistors, scale=0.82, transform shape]
+  \ctikzset{resistors/scale=0.72}
+  \draw (0.0,1.4) node[ocirc]{} node[below=2pt]{$a$}
+        to[R] (1.3,1.4) node[circ]{};
+  \draw (1.3,1.4) to[R] (1.3,2.8) node[circ]{}
+        to[R] (5.3,2.8) node[circ]{}
+        to[R] (5.3,1.4) node[circ]{};
+  \draw (1.3,1.4) to[R] (1.3,0.0) node[circ]{}
+        to[R] (5.3,0.0) node[circ]{}
+        to[R] (5.3,1.4);
+  \draw (5.3,1.4) to[R] (6.6,1.4) node[ocirc]{} node[below=2pt]{$b$};
+  \draw (1.3,0.0) -- (5.3,2.8);
+  \draw (1.3,2.8) -- (3.14,1.51)
+        arc[start angle=145, end angle=-35, radius=0.19]
+        -- (5.3,0.0);
+\end{circuitikz}
+
+{\small 假设每个电阻都是 $R$}
+\end{minipage}
+
+\vspace{16pt}
+\begin{minipage}[c]{0.47\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, scale=0.84, transform shape, >=Stealth]
+  \ctikzset{resistors/scale=0.8, sources/scale=0.82}
+  \draw (0.0,0.0) -- (0.0,2.2)
+        to[R, l={$2\,\mathrm{k}\Omega$}] (2.0,2.2)
+        to[cvsourceAM, l_={$3u$}] (2.0,0.0) node[circ]{} -- (0.0,0.0);
+  \draw[->, thick] (0.0,0.8) -- (0.0,1.4) node[midway, left=2pt]{$i$};
+  \draw (2.0,0.0) -- (6.3,0.0) node[ocirc]{} node[right=2pt]{$b$};
+  \draw (3.2,2.2) to[cisourceAM, l={$20i$}] (3.2,0.0) node[circ]{};
+  \draw (3.2,2.2) -- (5.6,2.2) node[circ]{} -- (6.3,2.2) node[ocirc]{} node[right=2pt]{$a$};
+  \draw (5.6,2.2) to[R, l_={$25\,\Omega$}] (5.6,0.0) node[circ]{};
+  \node at (6.2,1.8) {$+$};
+  \node at (6.2,1.1) {$u$};
+  \node at (6.2,0.4) {$-$};
+\end{circuitikz}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.49\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, scale=0.84, transform shape]
+  \ctikzset{resistors/scale=0.8, sources/scale=0.82}
+  \draw (0.0,0.0) -- (0.0,2.0) to[R, l={$3\,\Omega$}] (1.9,2.0) node[circ]{}
+        to[R, l_={$6\,\Omega$}] (1.9,0.0) node[circ]{} -- (0.0,0.0);
+  \node at (2.4,1.6) {$+$};
+  \node at (2.4,1.0) {$u$};
+  \node at (2.4,0.4) {$-$};
+  \draw (1.9,2.0) -- (1.9,3.3) to[R, l_={$4\,\Omega$}] (5.4,3.3) -- (5.4,2.0) node[circ]{};
+  \draw (3.4,0.0) node[circ]{} to[cvsourceAM, l_={$0.5u$}] (3.4,2.0)
+        to[R, l={$2\,\Omega$}] (5.4,2.0) -- (6.1,2.0) node[ocirc]{} node[right=2pt]{$a$};
+  \draw (1.9,0.0) -- (6.1,0.0) node[ocirc]{} node[right=2pt]{$b$};
+\end{circuitikz}
+\end{minipage}
+
+\vspace{16pt}
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, scale=0.84, transform shape, >=Stealth]
+  \ctikzset{resistors/scale=0.8, batteries/scale=0.8, sources/scale=0.82}
+  \draw (0.0,2.6) to[battery, l_={$2\,\mathrm{V}$}] (0.0,0.0);
+  \draw (0.0,2.6) -- (2.0,2.6) node[circ]{} -- (3.0,2.6);
+  \draw[thick] (3.0,2.6) -- (3.5,3.05) -- (4.0,2.6) -- (3.5,2.15) -- cycle;
+  \node at (3.28,2.6) {\scriptsize$+$};
+  \node at (3.72,2.6) {\scriptsize$-$};
+  \node[below=2pt] at (3.5,2.15) {$3I$};
+  \draw (4.0,2.6) -- (4.8,2.6) node[ocirc]{} node[right=2pt]{$a$};
+  \draw (2.0,2.6) to[battery, l={$1\,\mathrm{V}$}] (2.0,1.3)
+        to[R, l={$1\,\Omega$}] (2.0,0.0) node[circ]{};
+  \draw[->, thick] (1.45,1.05) -- (1.45,0.25) node[midway, left=1pt]{$I$};
+  \draw (0.0,0.0) -- (4.8,0.0) node[ocirc]{} node[right=2pt]{$b$};
+\end{circuitikz}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\begin{circuitikz}[american, european resistors, scale=0.84, transform shape, >=Stealth]
+  \ctikzset{resistors/scale=0.8, batteries/scale=0.8, sources/scale=0.82}
+  \draw (0.0,0.0) to[cisourceAM, l={$3I$}] (0.0,2.6)
+        -- (1.4,2.6) node[circ]{} -- (2.9,2.6) node[circ]{}
+        -- (4.8,2.6) node[ocirc]{} node[right=2pt]{$a$};
+  \draw[->, thick] (4.3,2.6) -- (3.6,2.6) node[midway, above=2pt]{$I$};
+  \draw (1.4,2.6) to[R, l={$2\,\Omega$}] (1.4,0.0) node[circ]{};
+  \draw (2.9,2.6) to[battery, l={$1\,\mathrm{V}$}] (2.9,1.3)
+        to[R, l={$2\,\Omega$}] (2.9,0.0) node[circ]{};
+  \draw (0.0,0.0) -- (4.8,0.0) node[ocirc]{} node[right=2pt]{$b$};
+\end{circuitikz}
+\end{minipage}
+\end{center}
+\end{examq}
+
+\section*{二、（$10'$）}
+\begin{examq}
+如图所示三个电容，其耐压分别是：$U_1, U_2, U_3$，试求解该单口的等效电路，并求出其耐压。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.88, transform shape]
+  \ctikzset{capacitors/scale=0.85}
+  \draw (0.0,2.6) to[C, l=$C_1$] (0.0,1.3) to[C, l=$C_2$] (0.0,0.0);
+  \draw (0.0,2.6) -- (1.6,2.6) node[circ]{} -- (2.7,2.6);
+  \draw (1.6,2.6) to[C, l=$C_3$] (1.6,0.0) node[circ]{};
+  \draw (0.0,0.0) -- (2.7,0.0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{三、试求下列电路的输出电阻（$2\times 5'$）}
+\begin{examq}
+\begin{center}
+\begin{circuitikz}[scale=0.92, transform shape, european resistors, european voltages, european currents]
+  \begin{scope}[xshift=0cm]
+    \draw (0,0) to[R, l_=$R_1$] (0,2.7) node[ocirc] (p1) {};
+    \node[above=2pt] at (p1) {$+$};
+    \node at (0.65,2.7) {$U_1$};
+    \draw (1.3,2.7) node[ocirc] (m1) {} -- (5.3,2.7) node[ocirc] (a1) {};
+    \node[above=2pt] at (m1) {$-$};
+    \node[above=2pt] at (a1) {$a$};
+    \draw (0,0) -- (5.3,0) node[ocirc] (b1) {};
+    \node[above=2pt] at (b1) {$b$};
+    \draw (2.2,2.7) to[cV, *-] (2.2,1.35)
+          to[R, l_=$R_2$, -*] (2.2,0);
+    \node[right=4pt] at (2.35,2.40) {$+$};
+    \node[right=6pt] at (2.45,2.02) {$\mu U_1$};
+    \node[right=4pt] at (2.35,1.62) {$-$};
+    \draw (4.1,2.7) to[R, l_=$R_3$, *-*] (4.1,0);
+    \draw[<-, >=Stealth, thick] (4.55,0.85) -- (5.35,0.85) node[midway, above] {$R_{ab}$};
+    \node at (2.65,-0.65) {(a)};
+  \end{scope}
+  \begin{scope}[xshift=7.4cm]
+    \draw (0,2.7) -- (4.6,2.7) node[ocirc] (a2) {};
+    \node[above=2pt] at (a2) {$a$};
+    \draw (0,0) -- (4.6,0) node[ocirc] (b2) {};
+    \node[above=2pt] at (b2) {$b$};
+    \draw (0,2.7) to[short, i_=$I_1$] (0,1.75) to[R, l_=$R_1$] (0,0);
+    \draw (1.7,0) to[cI, *-] (1.7,1.75) to[short, i_=$\beta I_1$, -*] (1.7,2.7);
+    \draw (3.4,2.7) to[R, l_=$R_2$, *-*] (3.4,0);
+    \draw[<-, >=Stealth, thick] (3.85,0.85) -- (4.65,0.85) node[midway, above] {$R_{ab}$};
+    \node at (2.3,-0.65) {(b)};
+  \end{scope}
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{四、（$10'$）}
+\begin{examq}
+下图所示电路，已知 $R_1 = R_2 = 5\,\Omega$，当 $R = 2\,\Omega$ 时，$I_1 = 5\,\mathrm{A}$，$I_2 = 4\,\mathrm{A}$，求当 $R = 4\,\Omega$ 时，$I_1, I_2$ 是多少？（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape, european resistors, european voltages]
+  \draw (0,3.2) -- (1.4,3.2) to[short, i<^=$I$] (2.4,3.2) to[R, l=$R_1$] (4.4,3.2) -- (6.2,3.2);
+  \draw (0,3.2) -- (0,1.7);
+  \draw (0,1.7) to[V, *-] (0,0);
+  \node[right=6pt] at (0.15,1.25) {$+$};
+  \node[right=8pt] at (0.25,0.85) {$U_1$};
+  \node[right=6pt] at (0.15,0.45) {$-$};
+  \draw (0,1.7) to[R, l=$R$] (2.0,1.7) to[short, i=$I_1$, -*] (3.1,1.7);
+  \draw (3.1,1.7) to[V, -*] (6.2,1.7);
+  \node[above=6pt] at (4.15,1.82) {$-$};
+  \node[above=11pt] at (4.65,1.82) {$U_2$};
+  \node[above=6pt] at (5.15,1.82) {$+$};
+  \draw (3.1,1.7) to[cV, l_=$3.5I$] (3.1,0.5) to[short, -*] (3.1,0);
+  \draw[-{Stealth[scale=0.85]}] (3.1,0.45) -- (3.1,0.20);
+  \draw (0,0) -- (3.1,0);
+  \draw (3.1,0) to[V] (6.2,0);
+  \node[above=6pt] at (4.15,0.12) {$+$};
+  \node[above=11pt] at (4.65,0.12) {$U_3$};
+  \node[above=6pt] at (5.15,0.12) {$-$};
+  \draw (6.2,3.2) -- (6.2,1.7);
+  \draw (6.2,0) to[short, i_=$I_2$] (6.2,0.55) to[R, l_=$R_2$] (6.2,1.7);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{五、（$10'$）}
+\begin{examq}
+下图若电压表 $V_1, V_2, V_3$ 的读数分别为 $3\,\mathrm{V}$，$6\,\mathrm{V}$ 和 $10\,\mathrm{V}$，求 $V$ 的读数，并分析电压源频率应满足的条件。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape, european resistors, european voltages, european currents, cute inductors]
+  \draw (0,3.5) to[C, l_=$C$] (0,1.7);
+  \draw (0,3.5) -- (2.7,3.5) to[R, l=$R_2$, *-] (5.6,3.5);
+  \draw (5.6,3.5) to[L, l=$L$] (5.6,1.7);
+  \draw (0,1.7) to[short, *-, i=$\dot{I}$] (0.9,1.7) to[R, l=$R_1$, -*] (2.7,1.7);
+  \draw (2.7,1.7) to[cI] (2.7,2.85) to[short, i_=$\beta\dot{I}$] (2.7,3.5);
+  \draw (2.7,1.7) to[V, -*] (5.6,1.7);
+  \node[above=6pt] at (3.60,1.82) {$+$};
+  \node[above=11pt] at (4.15,1.82) {$\dot{U}_s$};
+  \node[above=6pt] at (4.70,1.82) {$-$};
+  \draw (0,1.7) -- (0,0) -- (1.4,0) to[short, i=$\dot{I}_s$] (2.3,0) to[I] (3.6,0) -- (5.6,0) -- (5.6,1.7);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{六、（$10'$）}
+\begin{examq}
+如图某单口网络，已知：$u = U_M \cos(\omega t + 210^\circ)$，$i = I_M \sin(\omega t - 240^\circ)$，试求其平均功率 $P$。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw[thick] (1.2,0) rectangle (2.9,2.2);
+  \node at (2.05,1.1) {$N_L$};
+  \draw (0.3,1.75) to[short, i=$i$] (1.2,1.75);
+  \draw (0.3,0.45) -- (1.2,0.45);
+  \node at (0.55,1.5) {$+$};
+  \node at (0.55,1.1) {$u$};
+  \node at (0.55,0.7) {$-$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{七、（$10'$）}
+\begin{examq}
+下图所示放大电路，请求电压放大倍数，输入和输出电阻。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.85, transform shape, european resistors]
+  \node[op amp] (oa1) at (2.2,4.5) {};
+  \draw (0.2,4.01) node[ocirc, label=below:$U_1$] {} -- (oa1.+);
+  \draw (oa1.-) -- ++(-0.3,0) |- ($(oa1.out)+(0,1.05)$) -- (oa1.out);
+  \draw (oa1.out) to[R, l=$R$, *-*] (5.4,4.5) coordinate (a1);
+  \draw (a1) to[R, l=$2R$] (7.6,4.5) -- (7.6,4.1) node[tlground]{};
+  \node[op amp] (oa2) at (2.2,0.6) {};
+  \draw (0.2,0.11) node[ocirc, label=above:$U_2$] {} -- (oa2.+);
+  \draw (oa2.-) -- ++(-0.3,0) |- ($(oa2.out)+(0,1.05)$) -- (oa2.out);
+  \draw (oa2.out) to[R, l=$R$, *-*] (5.4,0.6) coordinate (a2);
+  \node[op amp] (oa3) at (7.3,2.75) {};
+  \draw (a1) |- (oa3.-);
+  \draw (a2) |- (oa3.+);
+  \draw (oa3.out) -- (11.5,2.75) coordinate (uo_tap) -- (12.6,2.75) node[ocirc, label=right:$U_o$] {};
+  \node[op amp, xscale=-1] (oa4) at (9.4,0.6) {};
+  \draw (a2) to[R, l=$2R$, -*] (oa4.out);
+  \draw (oa4.out) -- ++(0,1.35) to[R, l=$2R$] ($(oa4.-)+(0.4,0.86)$) -- ($(oa4.-)+(0.4,0)$) coordinate (oa4m_node);
+  \draw (oa4.-) -- (oa4m_node);
+  \draw (uo_tap) to[R, l=$R$, *-] (11.5,1.09) to[short, -*] (oa4m_node);
+  \draw (oa4.+) -- ++(0.5,0) -- ++(0,-0.45) node[tlground]{};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{八、（$10'$）}
+\begin{examq}
+求 $u_o$。（$10'$）
+
+\begin{center}
+\begin{circuitikz}[scale=0.92, transform shape, european resistors]
+  \node[op amp] (oa) at (4.0,1.0) {};
+  \draw (oa.+) -- ++(-1.2,0) -- ++(0,-0.55) node[tlground]{};
+  \draw (0.5,1.49) node[ocirc, label=above:$u_i$] {} to[R, l=$R$] (2.4,1.49) coordinate (inv) -- (oa.-);
+  \draw (inv) to[short, *-] (2.4,3.55)
+        to[R, l=$R$] (4.1,3.55) coordinate (n1)
+        to[R, l=$R$] (5.8,3.55) coordinate (n2)
+        to[R, l=$R$] (7.5,3.55) |- (oa.out);
+  \draw (n1) to[R, l=$R$, *-] (4.1,2.2) node[tlground]{};
+  \draw (n2) to[R, l=$R$, *-] (5.8,2.2) node[tlground]{};
+  \draw (oa.out) to[short, *-] (8.3,1.0) node[ocirc, label=above:$u_o$] {};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\section*{九、（$20'$）}
+\begin{examq}
+设计一个三角波信号发生器，要求阐述设计思想和关键过程。（$20'$）
+\end{examq}
+\end{document}

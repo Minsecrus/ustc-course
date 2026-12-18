@@ -1,0 +1,295 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\AddEnumerateCounter{\chinese}{\chinese}{十}
+\tikzset{
+  sum/.style={circle,draw,minimum size=4.5mm,inner sep=0pt,
+    path picture={\draw (path picture bounding box.north)--(path picture bounding box.south)
+      (path picture bounding box.west)--(path picture bounding box.east);}},
+  blk/.style={draw,minimum height=7mm,inner sep=3pt},
+}
+\begin{document}
+\ExamTitle{1998 年硕士研究生入学考试信号与系统试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+试求下列各小题：（每小题 8 分）
+\begin{enumerate}[label=\arabic*、]
+\item $x(t)=\dfrac{t}{t^{2}+1}$ 的频谱 $X(\omega)$，并概画出 $X(\omega)$ 的图形；
+\item $X(s)=\dfrac{-se^{-s}}{s^{2}+4s+5}$，$R_e\{s\}>-2$，试求其反拉氏变换 $x(t)$；
+\item $h[n]=\sum\limits_{k=0}^{M}\dfrac{M!}{(M-K)!\,K!}\delta[n-k]$，$M$ 为偶数，试求频率响应 $\tilde{H}(\Omega)$，并概画出 $M=4$ 时的 $\tilde{H}(\Omega)$ 图形；
+\item $\overline{X}(z)=\dfrac{1}{z-1-z^{-N+1}+z^{-N}}$，$|z|>1$；试求反 Z 变换 $x[n]$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+由如下差分方程描述的离散时间因果系统
+\[
+y[n]-\frac{1}{3}y[n-1]=x[n]-\left(\frac{1}{2}\right)^{n}\sum_{k=-\infty}^{n-1}x[k]\left(\frac{1}{2}\right)^{-k}
+\]
+已知 $y=[-1]=-3$（原文如此），试求当输入 $x[n]=u[n]$ 时系统的输出 $y[n]$，并写出其中的零输入响应和零状态响应分量。（12 分）
+\end{examq}
+
+\item
+\begin{examq}
+下图所示的连续时间 LTI 系统
+
+\begin{minipage}[c]{0.66\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.92]
+\coordinate (in) at (0,0);
+\coordinate (sp) at (0.7,0);
+\node[blk,minimum width=13mm] (h1) at (2.2,0) {$h_1(t)$};
+\node[blk,minimum width=13mm] (h2) at (2.2,-2.6) {$H_2(\omega)$};
+\node[sum] (s1) at (4.0,0) {};
+\node[sum] (s2) at (4.0,-2.6) {};
+\coordinate (N) at (5.4,0);
+\node[blk] (h3) at (5.4,-1.3) {$H_3(s)$};
+\node[blk,minimum width=14mm] (sys4) at (7.4,0) {系统 4};
+\node[sum] (s3) at (9.3,0) {};
+\draw (in) node[below right]{$x(t)$} -- (sp);
+\draw[->] (sp)--(h1.west);
+\draw (sp)--(0.7,-2.6);
+\draw[->] (0.7,-2.6)--(h2.west);
+\draw[->] (h1.east)--(s1.west);
+\draw[->] (h2.east)--(s2.west);
+\draw[->] (s2.north)--(s1.south) node[midway,left]{$-1$};
+\draw (s1.east)--(N);
+\fill (N) circle (1.5pt);
+\draw[->] (N)--(sys4.west);
+\draw[->] (N)--(h3.north);
+\draw[->] (h3.south)--(5.4,-2.6);
+\draw[->] (5.4,-2.6)--(s2.east);
+\draw (5.4,-2.6)--(9.3,-2.6);
+\draw[->] (9.3,-2.6)--(s3.south);
+\draw[->] (sys4.east)--(s3.west);
+\draw[->] (s3.east)--(10.1,0) node[above]{$y(t)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.8]
+\draw[->] (-2.2,0)--(2.2,0) node[right]{$\sigma$};
+\draw[->] (0,-1.2)--(0,1.5) node[right]{$j\omega$};
+\node at (1.0,1.1){$s$ 平面};
+\node at (-1.4,0){$\times$};
+\draw[fill=white] (1.4,0) circle (2.5pt);
+\node[below] at (-1.4,-0.1){$-1000$};
+\node[below] at (1.4,-0.1){$1000$};
+\node[below left] at (0,0){$0$};
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.9]
+\draw[->] (-1.6,0)--(1.8,0) node[right]{$t$};
+\draw (0,0)--(0,1.5) node[right]{$x_0(t)$};
+\draw[thick] (-1,0)--(0,1)--(1,0);
+\node[below] at (-1,0){$-1$};
+\node[below] at (1,0){$1$};
+\node[rotate=45] at (-0.75,0.62){$t+1$};
+\node at (0.95,0.8){$-t+1$};
+\end{tikzpicture}
+\end{minipage}
+
+已知：$h_1(t)=\dfrac{\sin t}{\pi t}$，$H_2(\omega)=\begin{cases}e^{-j\omega}, & |\omega|\le 1\\ 0, & |\omega|>1\end{cases}$，$H_3(s)=\dfrac{1}{s}$；系统 4 为一个因果 LTI 系统，其零、极点图如右上图所示，且其直流增益等于 1。
+
+试求：
+\begin{enumerate}[label=\arabic*、]
+\item 当 $x(t)=\sum\limits_{n=-\infty}^{\infty}x_0(t-4n)$，$x_0(t)$ 的波形如右下图所示，试求输出 $y(t)$；（6 分）
+\item 该 LTI 系统的单位冲激响应 $h(t)$。（10 分）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+如下图所示的连续时间 LTI 系统，试求或写、画出该系统的：
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.9,baseline=(cur.base)]
+\coordinate (cur) at (0,0);
+\draw[->] (0,-0.2)--(0,1.7) node[right]{$h_0(t)$};
+\draw[->] (0,0)--(1.9,0) node[right]{$t$};
+\draw[thick] (0,1)--(1.2,1)--(1.2,0);
+\node[left] at (0,1){$1$};
+\node[below left] at (0,0){$0$};
+\node[below] at (1.2,0){$1$};
+\end{tikzpicture}\hspace{1.5cm}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(x.base)]
+\coordinate (x) at (0,-1);
+\node[above right] at (0,0){$x(t)$};
+\coordinate (sp) at (0.6,0);
+\node[sum] (s) at (3.2,0) {};
+\node[blk,minimum width=14mm] (h0) at (2.0,-1.5) {$h_0(t)$};
+\node[draw,minimum width=36mm,minimum height=10mm] (sys) at (6.4,0) {$y'(t)+y(t)=v(t)$};
+\node[below] at (sys.south){因果 LTI 系统};
+\draw (0,0)--(sp);
+\draw[->] (sp)--(s.west);
+\draw (sp)--(0.6,-1.5);
+\draw[->] (0.6,-1.5)--(h0.west);
+\draw (h0.east)--(3.2,-1.5);
+\draw[->] (3.2,-1.5)--(s.south);
+\draw (s.east)--(sys.west) node[pos=0.5,above]{$v(t)$};
+\draw[->] (sys.east)--(9.6,0) node[above]{$y(t)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\arabic*、]
+\item 系统函数 $H(s)$ 和收敛域；
+\item 频率响应 $H(\omega)$，并概画出 $|H(\omega)|$；
+\item 单位冲激响应 $h(t)$，并概画出其波形；
+\item 微分方程表示；
+\item 用相加器、数乘器、积分器和连续时间延时系统实现它的方框图。
+\end{enumerate}
+（每小题 4 分，共 20 分）
+\end{examq}
+
+\item
+\begin{examq}
+如下图所示的离散时间系统，其中：系统 1 为差分方程 $v[n]-\dfrac{1}{2}v[n-1]=x[n]$ 表示的因果 LTI 系统；图中符号“$\rightarrow$D$\rightarrow$”为单位延时，
+\tikz[baseline=-0.6ex,>=Latex,font=\scriptsize]{\node[draw,minimum width=9mm,inner sep=2pt] (b) {$\downarrow 2$};
+\draw[->] ([xshift=-9mm]b.west) node[above right,inner sep=1pt]{$x[n]$} -- (b.west);
+\draw[->] (b.east) -- ([xshift=9mm]b.east) node[above left,inner sep=1pt]{$y[n]$};}
+为 2:1 抽取，即 $y[n]=x[2n]$，而
+\tikz[baseline=-0.6ex,>=Latex,font=\scriptsize]{\node[draw,minimum width=9mm,inner sep=2pt] (b) {$\uparrow 2$};
+\draw[->] ([xshift=-9mm]b.west) node[above right,inner sep=1pt]{$x[n]$} -- (b.west);
+\draw[->] (b.east) -- ([xshift=9mm]b.east) node[above left,inner sep=1pt]{$y[n]$};}
+为 2:1 内插零，即
+\[
+y(n)=x_{(2)}[n]=\begin{cases}x\left[\dfrac{n}{2}\right], & n \text{ 为偶数}\\[2mm] 0, & n \text{ 为奇数}\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+\node[blk,minimum width=15mm] (sys1) at (1.8,0) {系统 1};
+\coordinate (V) at (3.6,0);
+\node[blk,minimum width=10mm] (d1) at (5.6,0) {$\downarrow 2$};
+\node[blk,minimum width=10mm] (u1) at (7.2,0) {$\uparrow 2$};
+\node[sum] (ta) at (8.8,0) {};
+\node[blk,minimum width=8mm,minimum height=10mm] (D1) at (3.6,-1.6) {D};
+\coordinate (B) at (3.6,-3.2);
+\node[blk,minimum width=10mm] (d2) at (5.6,-3.2) {$\downarrow 2$};
+\node[blk,minimum width=10mm] (u2) at (7.2,-3.2) {$\uparrow 2$};
+\node[blk,minimum width=8mm,minimum height=10mm] (D2) at (8.8,-1.6) {D};
+\node[sum] (ba) at (8.8,-3.2) {};
+\draw[->] (0,0) node[below right]{$x[n]$} -- (sys1.west);
+\draw (sys1.east)--(V) node[above]{$v[n]$};
+\draw[->] (V)--(d1.west);
+\draw[->] (d1.east)--(u1.west);
+\draw[->] (u1.east)--(ta.west);
+\draw[->] (V)--(D1.north);
+\draw (D1.south)--(B);
+\draw[->] (B)--(d2.west);
+\draw[->] (d2.east)--(u2.west);
+\draw[->] (u2.east)--(ba.west);
+\draw[->] (ta.south)--(D2.north);
+\draw[->] (D2.south)--(ba.north);
+\draw[postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex}}}]
+  (B)--(ta.south west) node[pos=0.5,above left]{$-2$};
+\draw[->] (ba.east)--(10,0|-ba.east) node[below]{$y[n]$};
+\end{tikzpicture}
+\end{center}
+
+试求：
+\begin{enumerate}[label=\arabic*、]
+\item 该系统的差分方程表示（8 分）
+
+提示：先考虑从 $v[n]\rightarrow y[n]$ 的系统可等价为一个因果 LTI 系统
+\item 该系统的系统函数 $H(z)$，并概画出零、极点和收敛域图形（3 分）
+\item 该系统的频率响应 $\tilde{H}(\Omega)$，并概画出其幅频响应 $|\tilde{H}(\Omega)|$（3 分）
+\item 该系统的单位冲激响应 $h[n]$（3 分）
+\item 用离散时间三种基本单元实现的方框图，要求最经济的实现。（3 分）
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,202 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期黎曼几何期中试卷}
+
+\noindent\textbf{Notations:}
+\begin{itemize}[leftmargin=2.2em, itemsep=0.2em, topsep=0.3em]
+  \item $R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z$;
+  \item $R(W, Z, X, Y) := \langle R(X, Y)Z, W \rangle$.
+\end{itemize}
+\noindent In a local chart $(U, x)$, we have
+\[
+  R^i{}_{k\ell j} = \partial_\ell \Gamma^i_{jk} - \partial_j \Gamma^i_{\ell k} + \Gamma^p_{jk}\Gamma^i_{\ell p} - \Gamma^p_{\ell k}\Gamma^i_{jp},
+\]
+where we use the notation $\partial_\ell \Gamma^i_{jk} := \frac{\partial}{\partial x^\ell} \Gamma^i_{jk}$. Moreover, we have $R_{ik\ell j} := g_{ip} R^p{}_{k\ell j}$.
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+\textbf{(20 marks)} Let $M$ be a smooth manifold, and let $g$ and $\tilde{g}$ be two Riemannian metrics on $M$ such that $\tilde{g} \ge g$ (i.e., $\tilde{g}(v, v) \ge g(v, v)$ for all tangent vectors $v$). Answer the following questions and provide reasoning for your answers.
+\begin{enumerate}[label=(\roman*), leftmargin=2.6em, itemsep=0.25em, topsep=0.35em]
+  \item If $(M, g)$ is complete, must $(M, \tilde{g})$ be complete?
+  \item If $(M, \tilde{g})$ is complete, must $(M, g)$ be complete?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 marks)} Let $(M, g)$ be a Riemannian manifold. Let $\gamma : [0, \infty) \to M$ be a normal geodesic with $p = \gamma(0)$.
+\begin{enumerate}[label=(\roman*), leftmargin=2.6em, itemsep=0.25em, topsep=0.35em]
+  \item Give the definition of a cut point of $p$ along $\gamma$.
+  \item Suppose $\gamma : [0, a] \to M$ is a shortest curve connecting $p := \gamma(0)$ and $q := \gamma(a)$, and there exists another shortest curve connecting $p$ and $q$. Show that $q$ is the cut point of $p$ along $\gamma$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 marks)} Let $(M, g)$ be the upper half-plane $\{(x, y) \in \mathbb{R}^2 : y > 0\}$, assigned with the Riemannian metric
+\[
+  g = \frac{1}{y^2} (dx \otimes dx + dy \otimes dy).
+\]
+\begin{enumerate}[label=(\roman*), leftmargin=2.6em, itemsep=0.25em, topsep=0.35em]
+  \item Show that the Laplacian satisfies
+  \[
+    \Delta = f(x, y) \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right),
+  \]
+  for some smooth function $f : M \to \mathbb{R}$, and determine the expression of $f$.
+  \item Show that the distance function $d$ satisfies
+  \[
+    d((x_0, y_0), (x_0, y_1)) = \log \frac{y_1}{y_0}
+  \]
+  for any given $x_0 \in \mathbb{R}$ and $0 < y_0 \le y_1$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 marks)} Let $(M, g)$ be a complete Riemannian manifold, and let $N \subset M$ be a compact submanifold of $M$ without boundary. Let $p_0 \in M \setminus N$, and let
+\[
+  d(p_0, N) := \inf_{q \in N} d(p_0, q)
+\]
+be the distance from $p_0$ to N. Show that
+\begin{enumerate}[label=(\roman*), leftmargin=2.6em, itemsep=0.25em, topsep=0.35em]
+  \item there exists a point $q_0 \in N$ such that $d(p_0, q_0) = d(p_0, N)$.
+  \item A minimizing geodesic $\gamma : [a, b] \to M$ which joins $p_0$ to $q_0$ is orthogonal to $N$ at $q_0$, that is, $g(\dot{\gamma}(b), V) = 0$, for any $V \in T_{q_0} N \subset T_{q_0} M$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(35 marks)} Let $(M, g)$ be an $n$-dimensional Riemannian manifold, $p \in M$.
+\begin{enumerate}[label=(\roman*), leftmargin=2.8em, itemsep=0.3em, topsep=0.35em]
+  \item Use the exponential map $\exp_p$ to define a normal coordinate $(x^1, x^2, \dots, x^n)$ centered at $p$.
+  \item Show that in the above normal coordinate,
+  \[
+    g_{ij}(p) = \delta_{ij},\quad \Gamma^k_{ij}(p) = 0,\quad \text{and } \partial_k g_{ij}(p) = 0,
+  \]
+  for any $i, j, k \in \{1, 2, \dots, n\}$.
+  \item Show that in the above normal coordinate,
+  \[
+    \partial_\ell \Gamma^k_{ij}(p) + \partial_i \Gamma^k_{j\ell}(p) + \partial_j \Gamma^k_{\ell i}(p) = 0,
+  \]
+  for any $i, j, k, \ell \in \{1, 2, \dots, n\}$.
+  \item Show that in the above normal coordinate,
+  \[
+    \partial_j \Gamma^i_{k\ell}(p) = -\frac{1}{3} \left(R^i{}_{k\ell j}(p) + R^i{}_{\ell k j}(p)\right),
+  \]
+  for any $i, j, k, \ell \in \{1, 2, \dots, n\}$.
+  \item Show that in the above normal coordinate,
+  \[
+    \partial_\ell \partial_k g_{ij}(p) = -\frac{1}{3} \left(R_{ikj\ell} + R_{i\ell jk}\right),
+  \]
+  for any $i, j, k, \ell \in \{1, 2, \dots, n\}$.
+  \item Show that in the above normal coordinate, the following Taylor expansion holds
+  \[
+    g_{ij}(x) = \delta_{ij} - \frac{1}{3} R_{ikj\ell} x^k x^\ell + O(|x|^3),
+  \]
+  for any $i, j \in \{1, 2, \dots, n\}$.
+  \item In the above normal coordinate, for a small $r > 0$, consider the curve $C_r : [0, 2\pi] \to M$ such that
+  \[
+    C_r(t) := (x^1(t), x^2(t), \dots, x^n(t)),
+  \]
+  with $x^1(t) = r \cos t$, $x^2(t) = r \sin t$, $x^k(t) = 0$ for $k \in \{3, \dots, n\}$. Let $L_r$ be the length of the curve $C_r$. Use (vi) to show that
+  \[
+    \lim_{r \to 0} \frac{2\pi r - L_r}{r^3} = \frac{\pi}{3} K(\Pi_p),
+  \]
+  where $\Pi_p$ is the section of $T_p M$ spanned by $\frac{\partial}{\partial x^1}(p)$ and $\frac{\partial}{\partial x^2}(p)$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

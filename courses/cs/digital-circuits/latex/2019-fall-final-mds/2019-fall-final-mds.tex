@@ -1,0 +1,151 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2019 年秋季学期模拟与数字电路期末试卷（回忆版）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+给出一计数器的状态转换图与计数器引脚功能定义，画出计数器的外围电路。（复位和置数都是异步的）
+
+（据回忆者补充：即利用给定的二进制计数芯片设计一个模 6 的计数器，题中给出了状态转换图，其中状态并不是依次递增 1 的。）
+\end{examq}
+
+\item
+\begin{examq}
+Verilog 代码阅读（FSM 的 Verilog 描述）。
+\begin{enumerate}[label=(\arabic*)]
+\item c 和 s 分别有什么用（回忆原文：c 下降沿触发时钟信号，r 上升沿触发复位信号）；
+\item 画出 FSM 状态转换图；
+\item FSM 运行到 S3 时 n 中的值为多少（input d[7] 中 1 的个数）。
+\end{enumerate}
+（据回忆者补充：题中代码有一个线网 z 没有定义。）
+\end{examq}
+
+\item
+\begin{examq}
+用 D 触发器、2-4 线译码器实现一个可编程寄存器，用于逐次比较型 ADC 的计数器。
+\end{examq}
+
+\item
+\begin{examq}
+考察积分电路 + 传输门 + T 触发器。
+
+（据回忆者补充：一个触发器 + 传输门 + 运放的电路，涉及积分电路、虚短和传输门的工作原理，题目要求画出输出波形。）
+\end{examq}
+
+\item
+\begin{examq}
+实现一个 FSM（一共六个状态，已不能化简），根据状态转移图画出状态表，写出 FSM 三个输出端口的激励方程（$Q_2$ 要求使用 T 触发器，$Q_1Q_0$ 使用 D 触发器），并画出门级电路图。
+\end{examq}
+
+\item
+\begin{examq}
+根据 MOS 管电路图写出电路的功能，输入限制。（回忆原文：两个与非门 $C=\overline{AD}$，$D=\overline{BC}$，功能为低电平有效 SR 锁存器，限制为 $A$、$B$ 不同时为 0）
+\end{examq}
+
+\item
+\begin{examq}
+等压降模型二极管，根据 $v_i$ 画出 $v_o$。
+\end{examq}
+
+\item
+\begin{examq}
+三极管放大电路，画出交流、直流电路，分析静态工作点，计算 $R_i$、$R_o$、$A_v$，写出电容的作用。（和书上的不太一样）
+\end{examq}
+
+\item
+\begin{examq}
+理想运放，分析电路功能，画出电压特性曲线（考察迟滞比较器，加了一个稳压二极管用于输出端限幅）。
+\end{examq}
+\end{enumerate}
+\end{document}

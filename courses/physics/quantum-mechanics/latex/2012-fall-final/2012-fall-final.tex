@@ -1,0 +1,191 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2012 年秋季学期量子力学（A）期末试卷（石名俊班）}
+
+注意：本试卷共六题，任选其中五题，每题均为 20 分。
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+质量为 $m$ 的粒子被限制在宽度为 $a$ 的一维无限深势阱中. 开始的时候粒子处于状态 $|\psi(0)\rangle$, 在位置空间中用波函数表示为 $\psi(x,0)=A\bigl[\psi_1(x)+2i\,\psi_2(x)\bigr]$, 其中 $A$ 是归一化常数, $\psi_1(x)$ 和 $\psi_2(x)$ 分别为基态和第一激发态的波函数. 求粒子以后回到初始时刻的位置几率分布的最早时间.
+
+{\kaishu 注: 是回到初始的位置几率分布, 而不是回到初态.}
+\end{examq}
+
+\item
+\begin{examq}
+一维运动的 Hamilton 量为 $H=\frac{P^2}{2m}+V(X)$. 将 $H$ 的本征态记作 $|\varphi_n\rangle$, 即 $H|\varphi_n\rangle=E_n|\varphi_n\rangle$.
+\begin{enumerate}[label=\arabic*.]
+\item 证明如下关系:
+\[
+\langle\varphi_n|P|\varphi_{n'}\rangle=\alpha\langle\varphi_n|X|\varphi_{n'}\rangle,
+\]
+其中 $\alpha$ 是某个依赖于能级差 $E_{n'}-E_n$ 的数. 求出 $\alpha$.
+\item 进一步证明如下结果:
+\[
+\sum_{n'}(E_n-E_{n'})^2\bigl|\langle\varphi_n|X|\varphi_{n'}\rangle\bigr|^2=\frac{\hbar^2}{m^2}\bigl|\langle\varphi_n|P^2|\varphi_n\rangle\bigr|.
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设两个自旋为 $1/2$ 的粒子组成的系统的 Hamilton 量为
+\[
+H=A\bigl(S_z^{(1)}+S_z^{(2)}\bigr)+B\bm{S}^{(1)}\cdot\bm{S}^{(2)},
+\]
+其中 $A,B$ 为常数, $\bm{S}$ 表示粒子的自旋角动量, $S_z$ 是 $z$ 方向上的分量. 上标表示第一个和第二个粒子. 求出这个两体系统的所有能级.
+\end{examq}
+
+\item
+\begin{examq}
+某个量子体系的态可以在有限维的 Hilbert 空间中描述. 考虑该体系的某一个力学量 $H$ (不妨认为 $H$ 就是体系的 Hamilton 量). $H$ 的本征态记作 $|m\rangle$, 于是 $\{|m\rangle\}$ 形成一组正交归一的离散的基向量. 设某个算子可以表示为,
+\[
+B(m,n)=|m\rangle\langle n|.
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 计算 $B(m,n)$ 的厄密共轭 $B^\dagger(m,n)$.
+\item 计算对易子 $[H,B(m,n)]$.
+\item 证明如下关系
+\[
+B(m,n)B^\dagger(p,q)=\delta_{n,q}B(m,p).
+\]
+\item 计算 $\Tr[B(m,n)]$, 即算子 $B(m,n)$ 的迹.
+\item 设 $A$ 是另一个算子, 其矩阵元为 $A_{mn}=\langle m|A|n\rangle$, 证明
+\[
+A=\sum_{m,n}A_{m,n}B(m,n).
+\]
+\item 证明 $A_{pq}=\Tr[A\,B^\dagger(p,q)]$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+一个两能级系统初态设为 $|\psi\rangle=a|0\rangle+b|1\rangle$, 其中 $|0\rangle$ 和 $|1\rangle$ 是 $\sigma_z$ 的本征态, 相应的本征值分别为 $+1$ 和 $-1$. 如果对这个系统进行测量, 被测力学量为 $\sigma_z$, 而且对测量结果不作任何选择, 那么测量后的状态是 $\rho=|a|^2|0\rangle\langle0|+|b|^2|1\rangle\langle1|$, 这是一个混和态. 测量后的态 $\rho$ 可以写为 $\rho=\Pi_0|\psi\rangle\langle\psi|\Pi_0^\dagger+\Pi_1|\psi\rangle\langle\psi|\Pi_1^\dagger$, 其中 $\Pi_0=|0\rangle\langle0|$ 和 $\Pi=|1\rangle\langle1|$ 是投影算子.
+
+现在, 设想系统经历的如下形式的变化过程
+\[
+|\psi\rangle\langle\psi|\longrightarrow\rho(t)=K_1|\psi\rangle\langle\psi|K_1^\dagger+K_2|\psi\rangle\langle\psi|K_2^\dagger,
+\]
+其中 $K_1=\diag(\gamma,1)$, $K_2=\diag\bigl(\sqrt{1-\gamma^2},0\bigr)$ 均为对角矩阵, 且 $\gamma=e^{-\Gamma t}$, $\Gamma>0$. 显然, 当 $t\to\infty$ 时, 上述过程相当于对结果不作选择的理想测量过程.
+
+问题是: 用几何图像描述 $\rho(t)$ 的变化, 即 $\rho(t)$ 的 Bloch 向量 $\bm{r}(t)$ 如何随时间变化?
+\end{examq}
+
+\item
+\begin{examq}
+在这个问题中, 我们要建立自旋为 1 的粒子的量子态的几何图像.
+
+自旋 1 的粒子的三个自旋角动量可以表示为 (这里令 $\hbar=1$),
+\[
+S_x=\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix},\quad
+S_y=\begin{pmatrix}0&0&i\\0&0&0\\-i&0&0\end{pmatrix},\quad
+S_z=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix}
+\]
+在某个方向 $\bm{u}$ 上的分量写作 $S_u=\bm{S}\cdot\bm{u}=u_xS_x+u_yS_y+u_zS_z$. $\bm{u}$ 是三维实空间 ($\mathbb{R}^3$) 中的单位向量. 现在, 选择如下形式的 $\mathbb{R}^3$ 的基向量
+\begin{align*}
+\bm{l}&=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)\\
+\bm{m}&=(-\cos\theta\cos\varphi,\ -\cos\theta\sin\varphi,\ \sin\theta)\\
+\bm{n}&=(\sin\varphi,\ -\cos\varphi,\ 0)
+\end{align*}
+这和我们常用的形式有些不同, 但无关紧要.
+\begin{enumerate}[label=\arabic*.]
+\item 给出 $S_\ell=\bm{S}\cdot\bm{\ell}$ 的形式.
+\item 计算 $S_\ell$ 的本征值和本征向量.
+\item 用 $\bm{\ell},\bm{m}$ 和 $\bm{n}$ 表示 $S_\ell$ 的本征向量.
+
+{\kaishu 关注本征值 0 对应的本征向量, 可以看到形象的几何描述.}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

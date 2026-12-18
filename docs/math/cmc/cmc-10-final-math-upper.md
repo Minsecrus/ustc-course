@@ -1,0 +1,98 @@
+---
+title: "第 10 届全国大学生数学竞赛决赛（数学类高年级组）试卷"
+---
+
+# 第 10 届全国大学生数学竞赛决赛（数学类高年级组）试卷
+
+<div class="exam-links">
+
+阅读：**试题** / [答案](/math/cmc/cmc-10-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-10-final-math-upper-with-answers) · [📄 查看 PDF](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/pdf/cmc-10-final-math-upper.pdf) · [⬇️ 下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-10-final-math-upper.pdf) · [🧾 LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-10-final-math-upper/cmc-10-final-math-upper.tex) · [🗂️ 原合集（第 55-56 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf) · [🗂️ 原合集（第 309-315 页）](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/raw/cmc-collection-2009-2021.pdf)
+
+</div>
+
+（第一到四题必做，后面任选三题）
+
+## 一、填空题（本题满分 20 分，每小题 5 分）
+
+- (1) 设 $A$ 为实对称方阵，$(1,0,1)$ 和 $(1,2,0)$ 构成共行向量（原文如此）的一个极大无关组. 则有 $A=$ ______ .
+
+- (2) 设 $y(x)\in C^1[0,1)$ 满足 $y(x)\in[0,\pi]$ 及 $x=\begin{cases}\dfrac{\sin y(x)}{y(x)}, & y\in(0,\pi]\\[2mm] 1, & y=0\end{cases}$，则 $y'(0)=$ ______ .
+
+- (3) 设 $f(x)=\displaystyle\int_x^{+\infty}\mathrm{e}^{-t^2}\,\mathrm{d} t$，则 $\displaystyle\int_0^{+\infty}xf(x)\,\mathrm{d} x=$ ______ .
+
+- (4) 设 $U$ 为 $8$ 阶实正交方阵，$U$ 中元素皆为 $\dfrac{1}{2\sqrt{2} }$ 的 $3\times3$ 子矩阵的个数记为 $t$，则 $t$ 最多为 ______ .
+
+## 二、（本题 15 分）
+
+给定空间直角坐标系中的两条直线：$l_1$ 为 $z$ 轴，$l_2$ 过 $(-1,0,0)$ 及 $(0,1,1)$ 两点. 动直线 $l$ 分别与 $l_1,l_2$ 共面，且与平面 $z=0$ 平行.
+
+- (1) 求动直线 $l$ 全体构成的曲面 $S$ 的方程；
+- (2) 确定 $S$ 是什么曲面.
+
+## 三、（满分 15 分）
+
+证明：任意 $n$ 阶实方阵 $A$ 可以分解成 $A=A_0+A_1+A_2$，其中 $A_0=aI_n$，$a$ 是实数，$A_1$ 与 $A_2$ 都是幂零方阵.
+
+## 四、（满分 20 分）
+
+设 $\alpha>0,\ f(x)\in C^1[0,1]$，且对任何非负整数，$n,f^{(n)}(0)$ 均存在且为零. 进一步存在常数 $C>0$ 使得 $\left|x^\alpha f'(x)\right|\le C|f(x)|\ (\forall x\in[0,1])$. 证明：
+
+- (1) 若 $\alpha=1$，则 $[0,1]$ 在上 $f(x)\equiv0$.
+- (2) 若 $\alpha>1$，举例说明在 $[0,1]$ 上 $f(x)\equiv0$ 可以不成立.
+
+## 五、（满分 10 分）（抽象代数）
+
+设 $(R,+,\cdot)$ 为含 $1\ne0$ 的结合环，$a,b\in R$. 若 $a+b=ba$，且关于 $x$ 的方程
+
+$$
+\begin{cases}x^2-(ax^2+x^2a)+ax^2a=1\\ x+a-(ax+xa)+axa=1\end{cases}
+$$
+
+在 $R$ 中有解. 证明：$ab=ba$.
+
+## 六、（满分 10 分）（实变函数）
+
+设 $f:\mathbb{R}\to\mathbb{R}$ 可测，则 $G=\{(x,f(x));x\in\mathbb{R}\}$ 是 2-维 Lebesgue 零测集.
+
+## 七、（满分 10 分）（微分几何）
+
+在空间直角坐标系中设椭圆抛物面 $S$ 的方程为
+
+$$
+\gamma(u,v)=\Bigl(u,v,u^2+\frac{1}{2}v^2\Bigr),\quad (u,v)\in\mathbb{R}^2.
+$$
+
+- (1) 求 $S$ 的所有脐点；
+- (2) 设 $\sigma$ 为与脐点处切平面平行的平面 $S$，它截 $S$ 于曲线 $C$，证明 $C$ 是一个圆周.
+
+## 八、（满分 10 分）
+
+设 $\delta:a=x_0<x_1<\dots<x_n=b$ 是 $[a,b]$ 区间的一个剖分. 用 $S[a,b]$ 表示满足下列条件的分片实系数多项式全体构成的集合：对任意 $s(x)\in S[a,b]$.
+
+- (1) $S(x)\bigr|_{[x_i,x_{i+1}]}$ 是三次多项式，$i=0,1,\cdots,n-1$.
+- (2) $s(x)$ 在区间 $[a,b]$ 上二阶连续可导.
+**（原试题页此处缺少待证结论，以下两条据官方参考解答中的题面复述补出.）**
+1) 对区间 $[a,b]$ 的任意实函数 $f(x)$，存在唯一的 $s(x)\in S[a,b]$ 满足：
+
+$$
+s(x_i)=f(x_i),\ i=0,1,\dots,n,\ s''(a)=s''(b)=0.
+$$
+
+2) 设 $f(x)\in C^2[a,b]$，则对满足 1) 的函数 $s(x)$ 有
+
+$$
+\int_a^b\left(s''(x)\right)^2\,\mathrm{d} x\le\int_a^b\left(f''(x)\right)^2\,\mathrm{d} x,
+$$
+
+且等号成立当且仅当 $s(x)=f(x)$.
+
+## 九、（满分 10 分）（复变函数）
+
+设 $z_0$ 是复函数 $w=f(z)$ 的 $n$ 阶极点. 试证明：一定存在 $\rho>0$ 及 $R>0$，使得对任意 $w\in\{w\in\mathbb{C}:|w|>R\}$，函数 $f(z)-w$ 在 $\left|z-z_0\right|<\rho$ 中必有 $n$ 个零点.
+
+## 十、（满分 10 分）（概率统计）
+
+设独立随机变量序列 $\{X_n,n\ge1\}$ 满足 $P(X_n=\pm n^\theta)=\dfrac{1}{2}$，其中 $\theta>0$ 是常数. 记 $S_n=\sum\limits_{i=1}^nX_i$.
+
+- (1) 当 $\theta<\dfrac{1}{2}$ 时，证明 $\dfrac{S_n}{n}$ 依概率收敛于 $0$，即对任意 $\epsilon>0,\ \lim\limits_{n\to\infty}P\left(\dfrac{|S_n|}{n}\ge\epsilon\right)=0$；
+- (2) 证明：$\dfrac{S_n}{\sqrt{\operatorname{Var}(S_n)} }\xrightarrow{\ D\ }N(0,1)$，其中 $\operatorname{Var}(S_n)$ 是表示 $S_n$ 的方差，$\xrightarrow{\ D\ }$ 表示以分布收敛.

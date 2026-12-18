@@ -1,0 +1,314 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2020 年春季学期电动力学期末试卷}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*,labelsep=0.2em,itemsep=10pt]
+\item
+\begin{examq}
+（15 分）有一内外半径 $r_1$ 和 $r_2$ 的空心介质球，介质电容率为 $\varepsilon$，使介质内均匀带静止自由电荷 $\rho_f$，求（1）空间各点的电场；（2）极化体电荷和极化面电荷分布。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）一半径为 $a$ 的带电圆环，总电荷量为 $q$，以环心 $O$ 为原点，环的几何轴为 $z$ 轴（如下图所示），环上单位长度的电荷量为 $\lambda = \dfrac{q}{2\pi a}(1 + \cos\varphi)$，试求：这环上电荷的电偶极矩 $\vec{p}$ 和电四极矩 $\bm{Q}$。
+
+\begin{center}
+\begin{tikzpicture}[
+  x={(-0.62cm,-0.46cm)},
+  y={(1.0cm,0cm)},
+  z={(0cm,1.0cm)},
+  >=Stealth
+]
+  % 坐标轴
+  \draw[->, semithick] (0,0,0) -- (2.95,0,0) node[below right=1pt] {$x$};
+  \draw[->, semithick] (0,0,0) -- (0,2.75,0) node[below=2pt] {$y$};
+  \draw[->, semithick] (0,0,0) -- (0,0,2.25) node[right=2pt] {$z$};
+
+  % xy 平面内半径为 a 的带电圆环
+  \draw[thick] plot[domain=0:360, samples=120, smooth] ({1.85*cos(\x)}, {1.85*sin(\x)}, 0);
+
+  % 原点 O
+  \fill (0,0,0) circle (1.4pt);
+  \node[above left=2pt] at (0,0,0) {$O$};
+
+  % 半径 a（位于第一象限，与 x 轴夹角为 \varphi）
+  \draw[semithick] (0,0,0) -- ({1.85*cos(44)}, {1.85*sin(44)}, 0);
+  \node[above right=0pt] at ({1.18*cos(44)}, {1.18*sin(44)}, 0) {$a$};
+
+  % 方位角 \varphi 弧与标注
+  \draw[semithick] plot[domain=0:44, samples=30] ({0.56*cos(\x)}, {0.56*sin(\x)}, 0);
+  \node at ({1.06*cos(22)}, {1.06*sin(22)}, 0) {$\varphi$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）半径为 $R_0$、处于理想迈斯纳态的超导球处于均匀磁场 $H_0$ 中，求外部真空中的磁场分布，以及球面的超导电流密度。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）一电偶极子位于球坐标系的原点 $O$，它的电偶极矩为 $\bm{p} = p_0 \cos\omega t\,\bm{e}_x$，试求它在 $r \gg \lambda = 2\pi c/\omega$ 处的 $P(r, \theta, \varphi)$ 点产生的辐射场的（1）矢势；（2）磁场强度和电场强度；（3）能流密度和辐射总功率。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）已知海水的 $\mu_r = 1$，$\sigma = 1\ \mathrm{S\cdot m^{-1}}$，$\mu_0 = 4\pi \times 10^{-7}\ \mathrm{H\cdot m^{-1}}$，$\varepsilon_0 \approx 8.854 \times 10^{-12}\ \mathrm{F\cdot m^{-1}}$，海水的 $\varepsilon_r$ 的数量级在 $10^1$，试计算频率 $\nu$ 分别为 $50\ \mathrm{Hz}$，$10^6\ \mathrm{Hz}$ 和 $10^9\ \mathrm{Hz}$ 的三种电磁波在海水中的透入深度。
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）一无限长直导线在惯性系 $\Sigma'$ 中静止，这导线上带有均匀电荷，单位长度的电荷量为 $\lambda_0$。已知 $\Sigma'$ 系以匀速 $\bm{v}$ 相对于 $\Sigma$ 系（实验室系）运动，$\bm{v}$ 与带电直线平行。（1）试写出 $\Sigma$ 中的电场强度和磁感应强度；（2）在 $\Sigma'$ 系和在 $\Sigma$ 系中，与导线有关的电荷量密度和电流密度各是多少？（3）在 $\Sigma$ 系中，试由电荷量密度和电流密度直接计算电场强度和磁感应强度，并与前面得出的结果比较。
+\end{examq}
+\end{enumerate}
+
+\textbf{以下七、八两题任选一题，按照得分高的题目给分：}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*,labelsep=0.2em,itemsep=10pt,start=7]
+\item
+\begin{examq}
+（10 分）无限长矩形波导管，在 $z = 0$ 处被一块垂直插入的理想导体平板完全封闭，求在 $z = -\infty$ 到 $z = 0$ 这段管内可能存在的波模。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）写出圆柱谐振腔（半径为 $a$，高度为 $h$）中的 $\mathrm{TM}_{010}$ 模电磁场的表达式。并画出场分量与半径 $r$ 的关系曲线。试用公式说明，对于储存环上的 $\mathrm{RF}$ 腔，为什么采用 $\mathrm{TM}_{010}$ 模适用于加速带电粒子。
+\end{examq}
+\end{enumerate}
+
+\begin{examq}
+附：
+
+\noindent
+\begin{minipage}[c]{0.52\textwidth}
+\begin{align*}
+  \left(k^2 + \frac{\partial^2}{\partial z^2}\right)\vec{E}_T
+    &= \frac{\partial}{\partial z}\nabla_T E_z + j\omega\mu\,\vec{\alpha}_z \times \nabla_T H_z \\[10pt]
+  \left(k^2 + \frac{\partial^2}{\partial z^2}\right)\vec{H}_T
+    &= \frac{\partial}{\partial z}\nabla_T H_z - j\omega\varepsilon\,\vec{\alpha}_z \times \nabla_T E_z
+\end{align*}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.6cm,
+    height=4.8cm,
+    xmin=0, xmax=12,
+    ymin=-0.6, ymax=1.0,
+    xtick={0,2,4,6,8,10,12},
+    minor x tick num=1,
+    ytick={-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8,1.0},
+    yticklabels={$-0.6$,$-0.4$,$-0.2$,$0$,$0.2$,$0.4$,$0.6$,$0.8$,$1.0$},
+    grid=both,
+    major grid style={line width=0.45pt, draw=black!55},
+    minor grid style={line width=0.35pt, draw=black!35},
+    axis lines=box,
+    axis line style={semithick},
+    ticklabel style={font=\scriptsize},
+    tick style={draw=none},
+    clip=false,
+  ]
+    % 加粗 y = 0 线
+    \draw[semithick] (axis cs:0,0) -- (axis cs:12,0);
+    % 底轴延长箭头及 x 标注
+    \draw[-{Stealth[length=4pt]}, semithick] (axis cs:12,-0.6) -- (axis cs:13.2,-0.6) node[right=1pt, font=\scriptsize] {$x$};
+    % 裁剪曲线到 [0,12]
+    \begin{scope}
+      \clip (axis cs:0,-0.6) rectangle (axis cs:12,1.0);
+      % J_0(x)
+      \addplot[smooth, thick, black] coordinates {
+        (0.0,1.0000) (0.2,0.9900) (0.4,0.9604) (0.6,0.9120) (0.8,0.8463) (1.0,0.7652)
+        (1.2,0.6711) (1.4,0.5669) (1.6,0.4554) (1.8,0.3400) (2.0,0.2239) (2.2,0.1104)
+        (2.4,0.0025) (2.6,-0.0968) (2.8,-0.1850) (3.0,-0.2601) (3.2,-0.3202) (3.4,-0.3643)
+        (3.6,-0.3918) (3.8,-0.4026) (4.0,-0.3971) (4.2,-0.3766) (4.4,-0.3423) (4.6,-0.2961)
+        (4.8,-0.2404) (5.0,-0.1776) (5.2,-0.1103) (5.4,-0.0412) (5.6,0.0270) (5.8,0.0917)
+        (6.0,0.1506) (6.2,0.2017) (6.4,0.2433) (6.6,0.2740) (6.8,0.2931) (7.0,0.3001)
+        (7.2,0.2951) (7.4,0.2786) (7.6,0.2516) (7.8,0.2154) (8.0,0.1717) (8.2,0.1222)
+        (8.4,0.0692) (8.6,0.0146) (8.8,-0.0392) (9.0,-0.0903) (9.2,-0.1367) (9.4,-0.1768)
+        (9.6,-0.2090) (9.8,-0.2323) (10.0,-0.2459) (10.2,-0.2496) (10.4,-0.2434) (10.6,-0.2276)
+        (10.8,-0.2032) (11.0,-0.1712) (11.2,-0.1330) (11.4,-0.0902) (11.6,-0.0446) (11.8,0.0020)
+        (12.0,0.0477)
+      };
+      % J_1(x)
+      \addplot[smooth, thick, black] coordinates {
+        (0.0,0.0000) (0.2,0.0995) (0.4,0.1960) (0.6,0.2867) (0.8,0.3688) (1.0,0.4401)
+        (1.2,0.4983) (1.4,0.5419) (1.6,0.5699) (1.8,0.5815) (2.0,0.5767) (2.2,0.5560)
+        (2.4,0.5202) (2.6,0.4708) (2.8,0.4097) (3.0,0.3391) (3.2,0.2613) (3.4,0.1792)
+        (3.6,0.0955) (3.8,0.0128) (4.0,-0.0660) (4.2,-0.1386) (4.4,-0.2028) (4.6,-0.2566)
+        (4.8,-0.2985) (5.0,-0.3276) (5.2,-0.3432) (5.4,-0.3453) (5.6,-0.3343) (5.8,-0.3110)
+        (6.0,-0.2767) (6.2,-0.2329) (6.4,-0.1816) (6.6,-0.1250) (6.8,-0.0652) (7.0,-0.0047)
+        (7.2,0.0543) (7.4,0.1096) (7.6,0.1592) (7.8,0.2014) (8.0,0.2346) (8.2,0.2580)
+        (8.4,0.2708) (8.6,0.2728) (8.8,0.2641) (9.0,0.2453) (9.2,0.2174) (9.4,0.1816)
+        (9.6,0.1395) (9.8,0.0928) (10.0,0.0435) (10.2,-0.0066) (10.4,-0.0555) (10.6,-0.1012)
+        (10.8,-0.1422) (11.0,-0.1768) (11.2,-0.2039) (11.4,-0.2225) (11.6,-0.2320) (11.8,-0.2323)
+        (12.0,-0.2234)
+      };
+      % J_2(x)
+      \addplot[smooth, thick, black] coordinates {
+        (0.0,0.0000) (0.2,0.0050) (0.4,0.0197) (0.6,0.0437) (0.8,0.0758) (1.0,0.1149)
+        (1.2,0.1593) (1.4,0.2074) (1.6,0.2570) (1.8,0.3061) (2.0,0.3528) (2.2,0.3951)
+        (2.4,0.4310) (2.6,0.4590) (2.8,0.4777) (3.0,0.4861) (3.2,0.4835) (3.4,0.4697)
+        (3.6,0.4448) (3.8,0.4093) (4.0,0.3641) (4.2,0.3105) (4.4,0.2501) (4.6,0.1846)
+        (4.8,0.1161) (5.0,0.0466) (5.2,-0.0217) (5.4,-0.0867) (5.6,-0.1464) (5.8,-0.1990)
+        (6.0,-0.2429) (6.2,-0.2769) (6.4,-0.3001) (6.6,-0.3119) (6.8,-0.3123) (7.0,-0.3014)
+        (7.2,-0.2800) (7.4,-0.2490) (7.6,-0.2097) (7.8,-0.1638) (8.0,-0.1130) (8.2,-0.0593)
+        (8.4,-0.0047) (8.6,0.0488) (8.8,0.0993) (9.0,0.1448) (9.2,0.1840) (9.4,0.2154)
+        (9.6,0.2380) (9.8,0.2512) (10.0,0.2546) (10.2,0.2483) (10.4,0.2327) (10.6,0.2085)
+        (10.8,0.1769) (11.0,0.1390) (11.2,0.0966) (11.4,0.0512) (11.6,0.0046) (11.8,-0.0413)
+        (12.0,-0.0849)
+      };
+      % J_3(x)
+      \addplot[smooth, thick, black] coordinates {
+        (0.0,0.0000) (0.2,0.0002) (0.4,0.0013) (0.6,0.0044) (0.8,0.0102) (1.0,0.0196)
+        (1.2,0.0329) (1.4,0.0505) (1.6,0.0725) (1.8,0.0988) (2.0,0.1289) (2.2,0.1623)
+        (2.4,0.1981) (2.6,0.2353) (2.8,0.2727) (3.0,0.3091) (3.2,0.3431) (3.4,0.3734)
+        (3.6,0.3988) (3.8,0.4180) (4.0,0.4302) (4.2,0.4344) (4.4,0.4301) (4.6,0.4171)
+        (4.8,0.3952) (5.0,0.3648) (5.2,0.3265) (5.4,0.2811) (5.6,0.2298) (5.8,0.1738)
+        (6.0,0.1148) (6.2,0.0543) (6.4,-0.0059) (6.6,-0.0641) (6.8,-0.1185) (7.0,-0.1676)
+        (7.2,-0.2099) (7.4,-0.2442) (7.6,-0.2696) (7.8,-0.2853) (8.0,-0.2911) (8.2,-0.2869)
+        (8.4,-0.2730) (8.6,-0.2501) (8.8,-0.2190) (9.0,-0.1809) (9.2,-0.1374) (9.4,-0.0900)
+        (9.6,-0.0403) (9.8,0.0097) (10.0,0.0584) (10.2,0.1040) (10.4,0.1450) (10.6,0.1799)
+        (10.8,0.2077) (11.0,0.2273) (11.2,0.2383) (11.4,0.2404) (11.6,0.2336) (11.8,0.2183)
+        (12.0,0.1951)
+      };
+    \end{scope}
+    % 曲线标注（带白底防止压网格线）
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:1.15,0.88) {$J_0$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:2.25,0.68) {$J_1$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:3.6,0.56) {$J_2$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:5.55,0.36) {$J_3$};
+  \end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{1.2em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}c@{\hspace{2.4em}}c@{\hspace{2.4em}}c@{\hspace{2.4em}}c@{\hspace{2.4em}}c@{}}
+  \toprule
+  $m/n$ & $1$ & $2$ & $3$ & $4$ \\
+  \midrule
+  $0$ & $2.405$ & $5.520$ & $8.65$ & $11.79$ \\
+  $1$ & $3.832$ & $7.016$ & $10.17$ & $13.32$ \\
+  $2$ & $5.136$ & $8.417$ & $11.62$ & $14.80$ \\
+  $3$ & $6.379$ & $9.761$ & $13.02$ & $16.22$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+附录：直角坐标基矢与球坐标基矢变换关系：
+\[
+\begin{bmatrix}
+  e_x \\
+  e_y \\
+  e_z
+\end{bmatrix}
+=
+\begin{bmatrix}
+  \sin\theta\cos\phi & \cos\theta\cos\phi & -\sin\phi \\
+  \sin\theta\sin\phi & \cos\theta\sin\phi & \cos\phi \\
+  \cos\theta & -\sin\theta & 0
+\end{bmatrix}
+\begin{bmatrix}
+  e_r \\
+  e_\theta \\
+  e_\phi
+\end{bmatrix}
+\]
+\end{examq}
+\end{document}

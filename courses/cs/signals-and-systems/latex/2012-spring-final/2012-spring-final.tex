@@ -1,0 +1,267 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\newcommand{\polemark}[2]{\draw[thick] ({#1-0.13},{#2-0.13})--({#1+0.13},{#2+0.13}) ({#1-0.13},{#2+0.13})--({#1+0.13},{#2-0.13});}
+\newcommand{\zeromark}[2]{\draw[thick,fill=white] (#1,#2) circle (0.11);}
+\begin{document}
+\ExamTitle{2012 年春季学期信号与系统期末试卷}
+
+\section*{一、简答题（不要求写过程，直接写出答案就行。共 40 分，每小题 5 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+已知一个 4 点序列 $x[n]$ 的值分别为 1，0，2，$-2$，试求其 4 点的 DFT 系数 $X[k]$
+\end{examq}
+\item
+\begin{examq}
+求 $\dfrac{1}{2}[1+(-1)^n]u[n]$ 的 $Z$ 变换
+\end{examq}
+\item
+\begin{examq}
+求 $\sgn(t^2-1)$ 的 Fourier 变换
+\end{examq}
+\item
+\begin{examq}
+$F(s)=\dfrac{1-\e^{-sT}}{s+1}$，$\mathrm{Re}\{s\}>-1$，求其反变换
+\end{examq}
+\item
+\begin{examq}
+$\dfrac{1-z^{-N}}{1-az^{-1}}$，$|z|>|a|$，求其反变换
+\end{examq}
+\item
+\begin{examq}
+$\dfrac{s(1+\e^{-s})}{s^2+\pi^2}$，整个 S 平面，求其反变换
+\end{examq}
+\item
+\begin{examq}
+$\dfrac{1}{z(1+z^{-N})}$，$|z|>0$，求其反变换
+\end{examq}
+\item
+\begin{examq}
+下图是全通系统或者最小相移系统吗，如果不是，画出级联等效的最小相移系统和全通系统的零极点图，并写出各自的系统函数和微分方程表示
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Latex,font=\small]
+\draw[->] (-3,0)--(2.6,0) node[right]{$\sigma$};
+\draw[->] (0,-2.7)--(0,2.8) node[right]{$\mathrm{j}\omega$};
+\node[left] at (-1.2,2.65) {S 平面};
+\foreach \y/\lab in {2/\mathrm{j}2,1/\mathrm{j}1,-1/-\mathrm{j}1,-2/-\mathrm{j}2}
+  {\draw (-0.1,\y)--(0,\y); \node[right] at (0.05,\y) {$\lab$};}
+\node[below] at (-2,-0.15) {$-2$};
+\node[below] at (-1,-0.15) {$-1$};
+\node[below left] at (-0.02,-0.02) {$o$};
+\node[below right] at (1.05,-0.1) {$1$};
+\polemark{-2}{0}
+\polemark{-1}{1}
+\polemark{-1}{-1}
+\zeromark{-1}{2}
+\zeromark{-1}{-2}
+\zeromark{1}{0}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\begin{enumerate}[label=\chinese*、,start=2]
+\item
+\begin{examq}
+试用变换域方法求如下微分方程表示的因果系统，在 $x(t)=\e^{-2t}u(t)$ 时的零输入响应、零状态响应以及全响应 $y(t)$，已知该系统的起始条件 $y(0_-)=1$，$y'(0_-)=1$。（10 分）
+\[
+\frac{\mathrm{d}^2y(t)}{\mathrm{d}t^2}+4\frac{\mathrm{d}y(t)}{\mathrm{d}t}+3y(t)=\frac{\mathrm{d}x(t)}{\mathrm{d}t}+2x(t)
+\]
+\end{examq}
+
+\item
+\begin{examq}
+Let $h(t)=2\operatorname{sinc}(2t)$ be the impulse response of an LTI system.\score{10 }
+\begin{enumerate}[label=(\alph*)]
+\item If the input $x(t)=\operatorname{sinc}^2(t)$, find the output $y(t)$.
+\item If $N$ copies of such an LTI system are connected in cascade and the input $x(t)$ to the cascaded system is still the same as in (a), find the output $y(t)$ of the cascaded system.
+\item If $N$ copies of such an LTI system are connected in parallel and the input $x(t)$ to the parallel system is still the same as in (a), find the output $y(t)$ of the parallel system.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+The impulse response of a discrete-time linear time-invariant system is given as follows: (10 分)
+\begin{itemize}[label={},leftmargin=4em,itemsep=0pt]
+\item $h(n)=0$ for $n<0$;
+\item $h(n)=1$ for $n=0,5,10,\ldots,5k,\ldots$;
+\item $h(n)=3$ for $n=1,6,11,\ldots,5k+1,\ldots$;
+\item $h(n)=-2$ for $n=2,7,12,\ldots,5k+2,\ldots$;
+\item $h(n)=5$ for $n=3,8,13,\ldots,5k+3,\ldots$;
+\item $h(n)=-1$ for $n=4,9,14,\ldots,5k+4,\ldots$;
+\end{itemize}
+Draw the block diagram of the system using unit-delay registers, multipliers, and 2-input adders（直接 II 型实现结构）.
+\end{examq}
+
+\item
+\begin{examq}
+对于左下图所示的相乘器或调制器，假设输入信号 $x(t)$ 的频谱 $X(\omega)$ 如右下图所示。试求下列小题：\score{共 12 }
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(m.center)]
+\node[draw,circle,minimum size=0.8cm,inner sep=0pt] (m) at (0,0) {$\times$};
+\draw[->] (-2.2,0) -- node[above,pos=0.3]{$x(t)$} (m.west);
+\draw[->] (m.east) -- (1.9,0) node[above]{$y(t)$};
+\draw[->] (0,-1.5) node[below]{$p(t)$} -- (m.south);
+\end{tikzpicture}
+\hspace{2.5cm}
+\begin{tikzpicture}[>=Latex,font=\small,baseline={(0,0.6)}]
+\draw[->] (-2.6,0) -- (3,0) node[below right]{$\omega$};
+\draw (0,0) -- (0,2.2) node[right]{$X(\omega)$};
+\draw[thick] (-1.1,0) -- (0,1.4) -- (1.1,0);
+\node[left] at (-0.05,1.55) {$1$};
+\node[below] (o) at (0,-0.1) {$0$};
+\node[below] at (-1.1,-0.1) {$-\omega_M$};
+\node[below] at (1.1,-0.1) {$\omega_M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item 当 $p(t)$ 为下列信号时，分别概画出 $p(t)$ 和 $y(t)$ 的频谱图形：\score{9 }
+
+\begin{tabular}{@{}l@{\quad}p{0.42\linewidth}l@{\quad}l@{}}
+a) & $p(t)=\e^{-\mathrm{j}2\omega_M t}$ & b) & $p(t)=\sin\omega_M t$\\[6pt]
+c) & \multicolumn{3}{l}{$p(t)=\displaystyle\sum_{n=-\infty}^{\infty}\delta(t-nT)$，$T=\dfrac{2\pi}{\omega_M}$}
+\end{tabular}
+\item 对于上述几种 $p(t)$ 的情况，哪些能从 $y(t)$ 中恢复或重建出原信号 $x(t)$？\score{3 }
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+某离散时间因果 LTI 系统的零、极点图如图 6.1 所示，并已知它对常数输入时的放大倍数为 $-2/3$。（共 18 分）
+
+试求：
+\begin{enumerate}[label=\arabic*.]
+\item 它的系统函数 $H(z)$（注意：应有一个实常数 $H_0$），系统是否稳定？它有因果稳定的逆系统吗？（5 分）
+\item 画出该系统用两个一阶系统级联的实现方框图，其中有一个是一阶全通系统。（5 分）
+\item 用频率响应的几何求值法，概画出其幅频特性 $\bigl|\widetilde{H}(\Omega)\bigr|$，它是低通、高通还是带通滤波器？（5 分）
+\item 试求 6.2 所示反馈系统的系统函数，图中的 $H(z)$ 就是 1.\ 小题所求的系统函数。（3 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Latex,font=\small,baseline=(cap.base)]
+\draw (-2.0,0) -- (3.6,0) node[right]{Re};
+\draw (0,-0.8) -- (0,1.2) node[right]{$\mathrm{j}\,\mathrm{Im}$};
+\node at (2.3,1.0) {Z 平面};
+\polemark{-1.1}{0}
+\polemark{1.1}{0}
+\zeromark{0}{0}
+\zeromark{2.9}{0}
+\node[below] at (-1.1,-0.12) {$-1/2$};
+\node[below left] at (-0.02,-0.05) {$0$};
+\node[below] at (1.1,-0.12) {$1/2$};
+\node[below] at (2.9,-0.12) {$2$};
+\node (cap) at (0.8,-1.2) {图 6.1};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(cap.base)]
+\node[draw,circle,inner sep=1pt] (s) at (0,0) {$+$};
+\node[draw,minimum width=1.2cm,minimum height=0.6cm] (h) at (1.9,0) {$H(z)$};
+\node[draw,minimum width=1.6cm,minimum height=0.9cm] (g) at (1.9,-1.25) {$\dfrac{-2}{1-2z^{-1}}$};
+\draw[->] (-1.4,0) node[below]{$x[n]$} -- (s.west);
+\node at (-0.45,0.22) {$+$};
+\draw[->] (s.east) -- (h.west);
+\draw[->] (h.east) -- (4.0,0) node[below]{$y[n]$};
+\draw[->] (3.2,0) |- (g.east);
+\draw[->] (g.west) -| (s.south);
+\node at (-0.3,-0.45) {$-$};
+\node (cap) at (1.9,-2.2) {图 6.2};
+\end{tikzpicture}
+\end{center}
+
+提醒：本题各小题所求结果均与 1.\ 小题的结果有关，务必弄清题意，正确求出 $H(z)$。
+\end{examq}
+\end{enumerate}
+\end{document}

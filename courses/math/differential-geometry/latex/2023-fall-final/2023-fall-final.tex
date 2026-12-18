@@ -1,0 +1,632 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷辅助宏：圆圈编号（文本与数学环境通用，避免缺失字形）
+\newcommand{\cnum}[1]{\text{\tikz[baseline=(char.base)]{\node[shape=circle,draw,line width=0.45pt,inner sep=0.7pt,font=\scriptsize] (char) {#1};}}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期微分几何期末试卷}
+
+\begin{enumerate}[label=\textbf{\chinese*、}]
+\item
+\begin{examq}
+【14分】设曲面 $S:\bm{r}=\bm{r}(u,v)$ 的第一基本形式为 $\mathrm{I}=E\,du\,du+2F\,du\,dv+G\,dv\,dv$，求 Christoffel 符号 $\Gamma_{12}^2$。
+\end{examq}
+\begin{examans}
+记 $(u^1, u^2)=(u,v)$，则
+\begin{align*}
+\Gamma_{12}^{2}
+&= \frac{1}{2}g^{21}\left(\frac{\partial g_{11}}{\partial u^2} + \frac{\partial g_{12}}{\partial u^1} - \frac{\partial g_{12}}{\partial u^1}\right) \\
+&\quad + \frac{1}{2}g^{22}\left(\frac{\partial g_{21}}{\partial u^2} + \frac{\partial g_{22}}{\partial u^1} - \frac{\partial g_{12}}{\partial u^2}\right) \\
+&= \frac{1}{2}g^{21}\frac{\partial g_{11}}{\partial u^2} + \frac{1}{2}g^{22}\frac{\partial g_{22}}{\partial u^1}.
+\end{align*}
+现 $(g_{ij}) = \begin{pmatrix} E & F \\ F & G \end{pmatrix}$，$(g^{ij}) = \begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1} = \dfrac{1}{EG-F^2}\begin{pmatrix} G & -F \\ -F & E \end{pmatrix}$，
+
+故
+\begin{align*}
+\Gamma_{12}^{2}
+&= \frac{1}{2}\left(\frac{-F}{EG-F^2}\right)\frac{\partial E}{\partial v} + \frac{1}{2}\left(\frac{E}{EG-F^2}\right)\frac{\partial G}{\partial u} \\
+&= \frac{1}{2}\frac{1}{EG-F^2}\left(E\frac{\partial G}{\partial u} - F\frac{\partial E}{\partial v}\right).
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+【16分】设 $\{\bm{r};e_1,e_2,e_3\}$ 为曲面 $S:\bm{r}=\bm{r}(u,v)$ 的一个正交标架，其中 $e_3$ 为曲面 $S$ 的单位法向量场。设 $\bar{e}_1=\cos\theta\,e_1+\sin\theta\,e_2$，$\bar{e}_2=-\sin\theta\,e_1+\cos\theta\,e_2$，$\bar{e}_3=e_3$，其中 $\theta=\theta(u,v)$ 为任意可微函数。记 $\omega^i:=\langle d\bm{r},e_i\rangle$，$\bar{\omega}^i:=\langle d\bm{r},\bar{e}_i\rangle$，$\omega_i^j:=\langle de_i,e_j\rangle$，$\bar{\omega}_i^j:=\langle d\bar{e}_i,\bar{e}_j\rangle$。求：$\bar{\omega}_1^2-\omega_1^2$ 与 $(\bar{\omega}^1\bar{\omega}_2^3-\bar{\omega}^2\bar{\omega}_1^3)-(\omega^1\omega_2^3-\omega^2\omega_1^3)$。
+\end{examq}
+\begin{examans}
+已有
+\[
+\begin{pmatrix}\bar{e}_1 \\ \bar{e}_2\end{pmatrix}
+= \begin{pmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}e_1 \\ e_2\end{pmatrix}
+\triangleq A\begin{pmatrix}e_1 \\ e_2\end{pmatrix},
+\]
+因
+\begin{align*}
+\dd\vec{r}
+&= \begin{pmatrix}\omega^1 & \omega^2\end{pmatrix}\begin{pmatrix}e_1 \\ e_2\end{pmatrix} \\
+&= \begin{pmatrix}\bar{\omega}^1 & \bar{\omega}^2\end{pmatrix}\begin{pmatrix}\bar{e}_1 \\ \bar{e}_2\end{pmatrix}
+ = \begin{pmatrix}\bar{\omega}^1 & \bar{\omega}^2\end{pmatrix}A\begin{pmatrix}e_1 \\ e_2\end{pmatrix},
+\end{align*}
+有 $\begin{pmatrix}\omega^1 & \omega^2\end{pmatrix} = \begin{pmatrix}\bar{\omega}^1 & \bar{\omega}^2\end{pmatrix}A$，或者 $\begin{pmatrix}\bar{\omega}^1 & \bar{\omega}^2\end{pmatrix} = \begin{pmatrix}\omega^1 & \omega^2\end{pmatrix}A^{-1}$。
+
+\begin{align*}
+\dd\bar{e}_1 &= -\sin\theta\dd\theta\, e_1 + \cos\theta\dd e_1 + \cos\theta\dd\theta\, e_2 + \sin\theta\dd e_2, \\
+\dd\bar{e}_2 &= -\cos\theta\dd\theta\, e_1 - \sin\theta\dd e_1 - \sin\theta\dd\theta\, e_2 + \cos\theta\dd e_2.
+\end{align*}
+则
+\begin{align*}
+\bar{\omega}_1^2 = \langle \dd\bar{e}_1, \bar{e}_2\rangle
+&= \langle -\sin\theta\dd\theta\, e_1 + \cos\theta\dd e_1 + \cos\theta\dd\theta\, e_2 + \sin\theta\dd e_2,\; -\sin\theta\, e_1 + \cos\theta\, e_2\rangle \\
+&= (\sin^2\theta\dd\theta + \cos^2\theta\dd\theta) + \cos^2\theta\,\omega_1^2 - \sin^2\theta\,\omega_2^1 \\
+&= \dd\theta + \omega_1^2.
+\end{align*}
+故 $\bar{\omega}_1^2 - \omega_1^2 = \dd\theta$。
+
+\begin{align*}
+\bar{\omega}_1^3 &= \langle \dd\bar{e}_1, \bar{e}_3\rangle = \langle \dd\bar{e}_1, e_3\rangle = \cos\theta\,\omega_1^3 + \sin\theta\,\omega_2^3, \\
+\bar{\omega}_2^3 &= \langle \dd\bar{e}_2, \bar{e}_3\rangle = \langle \dd\bar{e}_2, e_3\rangle = -\sin\theta\,\omega_1^3 + \cos\theta\,\omega_2^3.
+\end{align*}
+从而：
+\[
+\begin{pmatrix}\bar{\omega}_2^3 \\ -\bar{\omega}_1^3\end{pmatrix}
+= \begin{pmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}\omega_2^3 \\ -\omega_1^3\end{pmatrix}
+= A\begin{pmatrix}\omega_2^3 \\ -\omega_1^3\end{pmatrix},
+\]
+故
+\begin{align*}
+\bar{\omega}^1\bar{\omega}_2^3 - \bar{\omega}^2\bar{\omega}_1^3
+&= \begin{pmatrix}\bar{\omega}^1 & \bar{\omega}^2\end{pmatrix}\begin{pmatrix}\bar{\omega}_2^3 \\ -\bar{\omega}_1^3\end{pmatrix} \\
+&= \begin{pmatrix}\omega^1 & \omega^2\end{pmatrix}A^{-1}A\begin{pmatrix}\omega_2^3 \\ -\omega_1^3\end{pmatrix} \\
+&= \begin{pmatrix}\omega^1 & \omega^2\end{pmatrix}\begin{pmatrix}\omega_2^3 \\ -\omega_1^3\end{pmatrix}
+ = \omega^1\omega_2^3 - \omega^2\omega_1^3.
+\end{align*}
+故 $(\bar{\omega}^1\bar{\omega}_2^3 - \bar{\omega}^2\bar{\omega}_1^3) - (\omega^1\omega_2^3 - \omega^2\omega_1^3) = 0$。
+
+综上：
+\begin{align*}
+1^\circ\colon &\ \bar{\omega}_1^2 - \omega_1^2 = \dd\theta, \\
+2^\circ\colon &\ (\bar{\omega}^1\bar{\omega}_2^3 - \bar{\omega}^2\bar{\omega}_1^3) - (\omega^1\omega_2^3 - \omega^2\omega_1^3) = 0.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+【18分】是否存在曲面分别以如下 $\phi_1,\phi_2$ 为第一、第二基本形式？说明理由。
+\begin{enumerate}[label=(\arabic*)]
+\item $\phi_1=du\,du+dv\,dv,\qquad \phi_2=du\,du+3\,dv\,dv$；
+\item $\phi_1=du\,du+dv\,dv,\qquad \phi_2=-du\,du$；
+\item $\phi_1=4\cos^2 v\,du\,du+dv\,dv,\qquad \phi_2=du\,du+4\cos^2 v\,dv\,dv,\qquad(\cos v>0)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+由曲面论基本定理，只须验证 $\phi_1, \phi_2$ 是否满足 Gauss--Codazzi 方程：
+\begin{itemize}
+\item Gauss 方程：
+\[
+-\frac{1}{\sqrt{EG}}\left(\left(\frac{(\sqrt{E})_v}{\sqrt{G}}\right)_v + \left(\frac{(\sqrt{G})_u}{\sqrt{E}}\right)_u\right) = \frac{LN}{EG}.
+\]
+\item Codazzi 方程：
+\[
+\begin{aligned}
+L_v &= H E_v, \\
+N_u &= H G_u,
+\end{aligned}
+\qquad \text{其中}\; H = \frac{1}{2}\left(\frac{L}{E} + \frac{N}{G}\right).
+\]
+\end{itemize}
+这里 $\mathrm{I} = E\dd u\dd u + G\dd v\dd v$，$\mathrm{II} = L\dd u\dd u + N\dd v\dd v$。
+
+\begin{enumerate}[label=(\arabic*)]
+\item 令 $E=1$，$G=1$，$L=1$，$N=3$，Gauss 方程左边 $=0$，右边 $=3$，不成立，故不存在曲面。
+
+\item 令 $E=1$，$G=1$，$L=-1$，$N=0$，则
+\begin{itemize}[label={}]
+\item \cnum{1} Gauss 方程：左边 $=0$，右边 $=0$，成立；
+\item \cnum{2} Codazzi 方程：左边 $=0$，右边 $=0$，成立。
+\end{itemize}
+故存在曲面。
+
+\item 令 $E = 4\cos^2 v$，$G = 1$，$L = 1$，$N = 4\cos^2 v$，$H = \dfrac{1}{2}\left(\dfrac{1}{4\cos^2 v} + 4\cos^2 v\right)$，
+
+Gauss 方程：
+\[
+\text{左边} = -\frac{1}{2\cos v}\big((2\cos v)_{vv}\big) = -\frac{-2\cos v}{2\cos v} = 1,\qquad \text{右边} = 1,\quad \text{成立}.
+\]
+Codazzi 方程：$L_v = 0$，但
+\[
+H E_v = \frac{1}{2}\left(\frac{1}{4\cos^2 v} + 4\cos^2 v\right)(-8\cos v\sin v) \not\equiv 0,
+\]
+故 Codazzi 方程不成立，不存在曲面。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+【12分】设曲面 $S$ 的主曲率 $k_1,k_2$ 为光滑函数，曲面参数 $(u,v)$ 使得 $\bm{r}_u,\bm{r}_v$ 分别为主曲率 $k_1,k_2$ 对应的主方向。设曲面一点 $P_0$ 处 $k_1(P_0)>k_2(P_0)$，且 $P_0$ 为 $k_1$ 的局部极大值点，为 $k_2$ 的局部极小值点。
+\begin{enumerate}[label=(\arabic*)]
+\item 记曲面 $S$ 的第一，第二基本形式分别为 $\mathrm{I}=E\,du\,du+G\,dv\,dv$，$\mathrm{II}=L\,du\,du+N\,dv\,dv$。求解 $k_1,k_2$ 的表达式以及 $\dfrac{\partial E}{\partial v}(P_0)$，$\dfrac{\partial G}{\partial u}(P_0)$ 的数值。
+\item 证明：$P_0$ 处的 Gauss 曲率 $K(P_0)\le 0$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{(1)} 一方面 $W\begin{pmatrix}\vec{r}_u \\ \vec{r}_v\end{pmatrix} = \begin{pmatrix} k_1 & 0 \\ 0 & k_2 \end{pmatrix}\begin{pmatrix}\vec{r}_u \\ \vec{r}_v\end{pmatrix}$，另一方面
+\[
+W\begin{pmatrix}\vec{r}_u \\ \vec{r}_v\end{pmatrix}
+= \begin{pmatrix} L & 0 \\ 0 & N \end{pmatrix}\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix}\vec{r}_u \\ \vec{r}_v\end{pmatrix}
+= \begin{pmatrix} \dfrac{L}{E} & 0 \\ 0 & \dfrac{N}{G} \end{pmatrix}\begin{pmatrix}\vec{r}_u \\ \vec{r}_v\end{pmatrix},
+\]
+故 $k_1 = \dfrac{L}{E}$，$k_2 = \dfrac{N}{G}$。
+
+因 $P_0$ 是 $k_1$ 局部极大值点，则 $0 = \left(\dfrac{L}{E}\right)_v(P_0) = \dfrac{L_v E - L E_v}{E^2}(P_0) = 0$，故
+\begin{equation*}
+L_v(P_0) = \frac{L}{E}(P_0) E_v(P_0) = k_1(P_0) E_v(P_0). \tag{1}
+\end{equation*}
+由 Codazzi 方程，
+\begin{equation*}
+L_v(P_0) = \frac{1}{2}\big(k_1(P_0) + k_2(P_0)\big) E_v(P_0). \tag{2}
+\end{equation*}
+结合 (1), (2) 有：
+\[
+\frac{1}{2}\big(k_1(P_0) - k_2(P_0)\big) E_v(P_0) = 0 \xRightarrow[\,k_1(P_0)>k_2(P_0)\,]{} E_v(P_0) = 0.
+\]
+因 $P_0$ 是 $k_2$ 的局部极小值点，则 $0 = \left(\dfrac{N}{G}\right)_u(P_0) = \dfrac{N_u G - N G_u}{G^2}(P_0) = 0$，故
+\begin{equation*}
+N_u(P_0) = \frac{N}{G}(P_0) G_u(P_0) = k_2(P_0) G_u(P_0). \tag{3}
+\end{equation*}
+由 Codazzi 方程：
+\begin{equation*}
+N_u(P_0) = \frac{1}{2}\big(k_1(P_0) + k_2(P_0)\big) G_u(P_0). \tag{4}
+\end{equation*}
+结合 (3), (4) 有：
+\[
+\frac{1}{2}\big(k_2(P_0) - k_1(P_0)\big) G_u(P_0) = 0 \xRightarrow[\,k_1(P_0)>k_2(P_0)\,]{} G_u(P_0) = 0.
+\]
+
+\textbf{(2) 证明：}因 $P_0$ 是 $k_1$ 局部极大值点，有：
+\begin{equation*}
+0 \ge \left(\frac{L}{E}\right)_{vv}(P_0) = \left(\frac{L_v E - L E_v}{E^2}\right)_v(P_0) \xlongequal{E_v(P_0)=0} \frac{L_{vv}E - L E_{vv}}{E^2}(P_0). \tag{5}
+\end{equation*}
+由 Codazzi 方程 $L_v = H E_v$ 关于 $v$ 求导：
+\begin{equation*}
+L_{vv}(P_0) = H E_{vv}(P_0). \tag{6}
+\end{equation*}
+结合 (5), (6) 知：$(HE - L)E_{vv}(P_0) \le 0$，
+
+因：
+\[
+(HE - L)(P_0) = E(P_0)\left(H(P_0) - \frac{L}{E}(P_0)\right) = E(P_0)\cdot\frac{1}{2}\big(k_2(P_0) - k_1(P_0)\big) < 0,
+\]
+有 $E_{vv}(P_0) \ge 0$。
+
+因 $P_0$ 是 $k_2$ 局部极小值点，有：
+\begin{equation*}
+0 \le \left(\frac{N}{G}\right)_{uu}(P_0) = \left(\frac{N_u G - N G_u}{G^2}\right)_u(P_0) \xlongequal{G_u(P_0)=0} \frac{N_{uu}G - N G_{uu}}{G^2}(P_0). \tag{7}
+\end{equation*}
+又由 Codazzi 方程：$N_u = H G_u$ 关于 $u$ 求导：
+\begin{equation*}
+N_{uu}(P_0) = H G_{uu}(P_0). \tag{8}
+\end{equation*}
+由 (7), (8) 可知：$(HG - N)G_{uu}(P_0) \ge 0$。
+
+因
+\[
+(HG - N)(P_0) = G(P_0)\left(H(P_0) - \frac{N}{G}(P_0)\right) = G(P_0)\cdot\frac{1}{2}\big(k_1(P_0) - k_2(P_0)\big) > 0,
+\]
+有 $G_{uu}(P_0) \ge 0$。
+
+故
+\begin{align*}
+K(P_0)
+&= -\frac{1}{\sqrt{EG}}\left(\left(\frac{(\sqrt{E})_v}{\sqrt{G}}\right)_v + \left(\frac{(\sqrt{G})_u}{\sqrt{E}}\right)_u\right)(P_0) \\
+&= -\frac{1}{\sqrt{EG}}\left(\left(\frac{\frac{1}{2}E_v}{\sqrt{EG}}\right)_v + \left(\frac{\frac{1}{2}G_u}{\sqrt{EG}}\right)_u\right)(P_0) \\
+&\xlongequal[\,G_u(P_0)=0\,]{\,E_v(P_0)=0\,} -\frac{1}{\sqrt{EG}}\left(\frac{1}{2}\frac{E_{vv}}{\sqrt{EG}} + \frac{1}{2}\frac{G_{uu}}{\sqrt{EG}}\right)(P_0) \\
+&= -\frac{1}{2}\frac{1}{EG}(E_{vv} + G_{uu})(P_0)
+\underset{\mathclap{\substack{\uparrow \\[2pt] \text{已证}\; E_{vv}(P_0)\ge 0\;\text{且}\; E(P_0)>0 \\[1pt] G_{uu}(P_0)\ge 0,\; G(P_0)>0}}}{\le} 0.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+【10分】判断曲面 $\bm{r}(u,v)=(u\cos v,\,u\sin v,\,\log u)$ 与 $\tilde{\bm{r}}(x,y)=(x\cos y,\,x\sin y,\,y)$ 是否等距，并证明之。
+\end{examq}
+\begin{examans}
+曲面 $\vec{r}(u,v)$：$\vec{r}_u = \left(\cos v, \sin v, \dfrac{1}{u}\right)$，$\vec{r}_v = (-u\sin v, u\cos v, 0)$，
+\[
+E = \vec{r}_u \cdot \vec{r}_u = 1 + \frac{1}{u^2},\qquad F = \vec{r}_u \cdot \vec{r}_v = 0,\qquad G = \vec{r}_v \cdot \vec{r}_v = u^2,
+\]
+\[
+\mathrm{I} = \left(1 + \frac{1}{u^2}\right)\dd u^2 + u^2\dd v^2,
+\]
+
+Gauss 曲率
+\begin{align*}
+K &= -\frac{1}{\sqrt{EG}}\left(\left(\frac{(\sqrt{E})_v}{\sqrt{G}}\right)_v + \left(\frac{(\sqrt{G})_u}{\sqrt{E}}\right)_u\right) \\
+  &= -\frac{1}{\sqrt{1+u^2}}\left(\frac{u}{\sqrt{1+u^2}}\right)_u = -\frac{1}{(1+u^2)^2}.
+\end{align*}
+
+曲面 $\tilde{r}(x,y)$：$\tilde{r}_x = (\cos y, \sin y, 0)$，$\tilde{r}_y = (-x\sin y, x\cos y, 1)$，
+\[
+\tilde{E} = \tilde{r}_x \cdot \tilde{r}_x = 1,\qquad \tilde{F} = \tilde{r}_x \cdot \tilde{r}_y = 0,\qquad \tilde{G} = \tilde{r}_y \cdot \tilde{r}_y = x^2 + 1,
+\]
+则 $\tilde{\mathrm{I}} = \dd x^2 + (x^2 + 1)\dd y^2$，
+
+Gauss 曲率
+\begin{align*}
+\tilde{K} &= -\frac{1}{\sqrt{\tilde{E}\tilde{G}}}\left(\left(\frac{(\sqrt{\tilde{E}})_y}{\sqrt{\tilde{G}}}\right)_y + \left(\frac{(\sqrt{\tilde{G}})_x}{\sqrt{\tilde{E}}}\right)_x\right) \\
+          &= -\frac{1}{\sqrt{1+x^2}}\left(\sqrt{x^2+1}\right)_{xx} = -\frac{1}{(1+x^2)^2}.
+\end{align*}
+
+若 $r(u,v)$ 和 $\tilde{r}(x,y)$ 等距，由 Gauss 绝妙定理有 $K \underset{\mathclap{\substack{\uparrow \\ \text{参数对应}}}}{=} \tilde{K}$，故有参数对应：$u = x$（假设 $x > 0$），但
+\begin{align*}
+\mathrm{I}(u,v) = \left(1 + \frac{1}{u^2}\right)\dd u^2 + u^2\dd v^2
+&\xlongequal[\,v=f(y)\,]{u=x} \left(1 + \frac{1}{x^2}\right)\dd x^2 + x^2 f'(y)^2 \dd y^2 \\
+&\neq \dd x^2 + (1+x^2)\dd y^2 = \tilde{\mathrm{I}}(x,y),
+\end{align*}
+矛盾，故曲面 $\vec{r}(u,v)$ 和 $\tilde{r}(x,y)$ 不等距。
+\end{examans}
+
+\item
+\begin{examq}
+【10分】在单位球面 $S^2$ 上，求在 $P_0=\frac{\sqrt{2}}{2}(1,0,1)$ 处的切向量 $v=\frac{\sqrt{2}}{2}(-1,0,1)$ 沿着曲线 $\gamma(t)=\frac{\sqrt{2}}{2}(\cos t,\sin t,1)$（$t\in[0,2\pi]$）平行移动回到 $P_0$ 处的切向量 $v'$。
+\end{examq}
+\begin{examans}
+设球面 $\mathbb{S}^2$ 参数方程：$\vec{r}(u,v) = (\cos u\cos v, \cos u\sin v, \sin u)$，$u \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$，$v \in (0, 2\pi)$。
+
+令 $u = \dfrac{\pi}{4}$，$v = t$ 即有 $\mathbb{S}^2$ 上曲线 $\gamma(t) = \dfrac{\sqrt{2}}{2}(\cos t, \sin t, 1)$，$P_0 = \gamma(0)$。
+
+\noindent
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % 正交投影参数：phi=20 deg, delta=15 deg, 球半径 sphR=1.65
+  % h = (-0.3420, 0.9397, 0), v = (-0.2432, -0.0885, 0.9659)
+  \def\sphR{1.65}
+  \def\hx{-0.3420}
+  \def\hy{0.9397}
+  \def\vx{-0.2432}
+  \def\vy{-0.0885}
+  \def\vz{0.9659}
+
+  % 球面外轮廓
+  \draw[line width=0.75pt] (0,0) circle (\sphR);
+
+  % 坐标轴
+  \draw[->, line width=0.7pt] (0,0) -- ({\sphR*3.15*\hx}, {\sphR*3.15*\vx}) node[below left] {$x$};
+  \draw[->, line width=0.7pt] (0,0) -- ({\sphR*1.40*\hy}, {\sphR*1.40*\vy}) node[right] {$y$};
+  \draw[->, line width=0.7pt] (0,0) -- (0, {\sphR*1.38*\vz}) node[right] {$z$};
+
+  % 赤道（前实后虚）
+  \draw[line width=0.6pt, domain=-70:110, samples=60, smooth]
+    plot ({\sphR*(\hx*cos(\x) + \hy*sin(\x))}, {\sphR*(\vx*cos(\x) + \vy*sin(\x))});
+  \draw[line width=0.55pt, dashed, domain=110:290, samples=60, smooth]
+    plot ({\sphR*(\hx*cos(\x) + \hy*sin(\x))}, {\sphR*(\vx*cos(\x) + \vy*sin(\x))});
+
+  % 纬圆 gamma(t) (u = 45 deg)，红色：前实后虚
+  \draw[red!80!black, line width=0.85pt, domain=-85.5:125.5, samples=60, smooth]
+    plot ({\sphR*0.7071*(\hx*cos(\x) + \hy*sin(\x))}, {\sphR*0.7071*(\vx*cos(\x) + \vy*sin(\x) + \vz)});
+  \draw[red!80!black, line width=0.75pt, dashed, domain=125.5:274.5, samples=60, smooth]
+    plot ({\sphR*0.7071*(\hx*cos(\x) + \hy*sin(\x))}, {\sphR*0.7071*(\vx*cos(\x) + \vy*sin(\x) + \vz)});
+  \node[red!80!black, font=\small] at ({\sphR*0.96}, {\sphR*0.78}) {$\gamma(t)$};
+
+  % 经线（v = 50 deg，u 从 0 到 90 deg）与角度 u, v
+  \def\vang{50}
+  \draw[line width=0.65pt, domain=0:90, samples=30, smooth]
+    plot ({\sphR*cos(\x)*(\hx*cos(\vang) + \hy*sin(\vang))}, {\sphR*(cos(\x)*(\vx*cos(\vang) + \vy*sin(\vang)) + sin(\x)*\vz)});
+  % 原点到赤道点 Q(u=0, v=50)
+  \coordinate (O) at (0,0);
+  \coordinate (Q) at ({\sphR*(\hx*cos(\vang) + \hy*sin(\vang))}, {\sphR*(\vx*cos(\vang) + \vy*sin(\vang))});
+  % 原点到球面点 P(u=45, v=50)
+  \coordinate (P) at ({\sphR*0.7071*(\hx*cos(\vang) + \hy*sin(\vang))}, {\sphR*0.7071*(\vx*cos(\vang) + \vy*sin(\vang) + \vz)});
+  \draw[line width=0.65pt] (O) -- (Q);
+  \draw[line width=0.65pt] (O) -- (P);
+
+  % 方位角 v 弧线（从 x 轴到 OQ）
+  \draw[line width=0.6pt, domain=0:\vang, samples=20, smooth]
+    plot ({0.42*\sphR*(\hx*cos(\x) + \hy*sin(\x))}, {0.42*\sphR*(\vx*cos(\x) + \vy*sin(\x))});
+  \node[font=\footnotesize] at ({0.56*\sphR*(\hx*cos(25) + \hy*sin(25))}, {0.56*\sphR*(\vx*cos(25) + \vy*sin(25)) - 0.10}) {$v$};
+
+  % 仰角 u 弧线（从 OQ 到 OP）
+  \draw[line width=0.6pt, domain=0:45, samples=20, smooth]
+    plot ({0.44*\sphR*cos(\x)*(\hx*cos(\vang) + \hy*sin(\vang))}, {0.44*\sphR*(cos(\x)*(\vx*cos(\vang) + \vy*sin(\vang)) + sin(\x)*\vz)});
+  \node[font=\footnotesize] at ({0.64*\sphR*cos(22)*(\hx*cos(\vang) + \hy*sin(\vang))}, {0.64*\sphR*(cos(22)*(\vx*cos(\vang) + \vy*sin(\vang)) + sin(22)*\vz)}) {$u$};
+
+  % P_0 点 (u=45, v=0) 及其切向量 v = (-sqrt2/2, 0, sqrt2/2)
+  \coordinate (P0) at ({\sphR*0.7071*\hx}, {\sphR*0.7071*(\vx + \vz)});
+  \fill[red!80!black] (P0) circle (1.5pt);
+  \node[red!80!black, below left=1pt, font=\footnotesize] at (P0) {$P_0$};
+  \draw[->, red!80!black, line width=0.9pt]
+    (P0) -- ++({0.36*\sphR*0.7071*(-\hx)}, {0.36*\sphR*0.7071*(-\vx + \vz)})
+    node[above left=-1pt, font=\footnotesize] {$v$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.62\linewidth}
+\begin{align*}
+\vec{r}_u &= (-\sin u\cos v,\; -\sin u\sin v,\; \cos u), \\
+\vec{r}_v &= (-\cos u\sin v,\; \cos u\cos v,\; 0).
+\end{align*}
+取正交标架
+\begin{align*}
+e_1 &= (-\sin u\cos v,\; -\sin u\sin v,\; \cos u), \\
+e_2 &= (-\sin v,\; \cos v,\; 0),
+\end{align*}
+有 $\omega_1 = \dd u$，$\omega_2 = \cos u\dd v$，
+\end{minipage}
+
+\medskip
+因
+\[
+\begin{cases}
+\dd\omega_1 = \dd(\dd u) = 0, \\
+\dd\omega_1 = \omega_{12} \wedge \omega_2,
+\end{cases}
+\qquad
+\begin{cases}
+\dd\omega_2 = \dd(\cos u\dd v) = -\sin u\dd u \wedge \dd v, \\
+\dd\omega_2 = \omega_{21} \wedge \omega_1 = \omega_1 \wedge \omega_{12} = \dd u \wedge \omega_{12},
+\end{cases}
+\]
+故 $\omega_{12} = -\sin u\dd v$。
+
+限制在曲线 $\gamma(t)$ 上有：
+\[
+e_1 = \frac{\sqrt{2}}{2}(-\cos t, -\sin t, 1),\qquad e_2 = (-\sin t, \cos t, 0),\qquad \omega_{12} = -\frac{\sqrt{2}}{2}\dd t.
+\]
+设 $V(t) = f^1(t)e_1 + f^2(t)e_2$ 是沿 $\gamma(t)$ 的 $\mathbb{S}^2$ 上的向量场，沿 $\gamma(t)$ 平行移动，满足 $V(0) = v = \dfrac{\sqrt{2}}{2}(-1,0,1) = e_1$，即 $f^1(0) = 1$，$f^2(0) = 0$。
+
+故
+\begin{align*}
+0 = \frac{D V(t)}{\dd t}
+&= \frac{\dd f^1(t)}{\dd t}e_1 + f^1(t)\frac{D e_1}{\dd t} + \frac{\dd f^2(t)}{\dd t}e_2 + f^2(t)\frac{D e_2}{\dd t} \\
+&= \frac{\dd f^1(t)}{\dd t}e_1 + f^1(t)\frac{\omega_{12}}{\dd t}e_2 + \frac{\dd f^2(t)}{\dd t}e_2 + f^2(t)\frac{\omega_{21}}{\dd t}e_1 \\
+&= \left(\frac{\dd f^1(t)}{\dd t} + \frac{\sqrt{2}}{2}f^2(t)\right)e_1 + \left(\frac{\dd f^2(t)}{\dd t} - \frac{\sqrt{2}}{2}f^1(t)\right)e_2
+\end{align*}
+$\Longleftrightarrow$ 常微分方程组
+\[
+\begin{cases}
+\dfrac{\dd f^1(t)}{\dd t} + \dfrac{\sqrt{2}}{2}f^2(t) = 0, \\[8pt]
+\dfrac{\dd f^2(t)}{\dd t} - \dfrac{\sqrt{2}}{2}f^1(t) = 0, \\[6pt]
+f^1(0) = 1,\quad f^2(0) = 0,
+\end{cases}
+\qquad \text{解得}\quad
+\begin{aligned}
+f^1(t) &= \cos\left(\frac{\sqrt{2}}{2}t\right), \\[4pt]
+f^2(t) &= \sin\left(\frac{\sqrt{2}}{2}t\right).
+\end{aligned}
+\]
+故 $V(t) = \cos\left(\dfrac{\sqrt{2}}{2}t\right)e_1 + \sin\left(\dfrac{\sqrt{2}}{2}t\right)e_2$，则
+\begin{align*}
+v' = V(2\pi)
+&= \cos(\sqrt{2}\pi)\frac{\sqrt{2}}{2}(-1,0,1) + \sin(\sqrt{2}\pi)(0,1,0) \\
+&= \left(-\frac{\sqrt{2}}{2}\cos(\sqrt{2}\pi),\; \sin(\sqrt{2}\pi),\; \frac{\sqrt{2}}{2}\cos(\sqrt{2}\pi)\right).
+\end{align*}
+
+\textbf{另法：}设 $\beta(t)$ 是和 $e_1$ 的夹角，则可设 $V(t) = \cos\beta(t)\, e_1 + \sin\beta(t)\, e_2$（$V(0) = v = e_1$）。
+
+由 $V(t)$ 沿 $\gamma(t)$ 平行移动有：
+\begin{align*}
+0 = \frac{D V(t)}{\dd t}
+&= -\sin\beta(t)\frac{\dd\beta}{\dd t}e_1 + \cos\beta(t)\frac{\omega_{12}}{\dd t}e_2 \\
+&\quad + \cos\beta(t)\frac{\dd\beta}{\dd t}e_2 + \sin\beta(t)\frac{\omega_{21}}{\dd t}e_1 \\
+&= -\sin\beta(t)\left(\frac{\dd\beta}{\dd t} + \frac{\omega_{12}}{\dd t}\right)e_1 + \cos\beta(t)\left(\frac{\dd\beta}{\dd t} + \frac{\omega_{12}}{\dd t}\right)e_2,
+\end{align*}
+则
+\[
+\frac{\dd\beta}{\dd t} + \frac{\omega_{12}}{\dd t} = \left\langle \frac{D V(t)}{\dd t},\; -\sin\beta(t)\, e_1 + \cos\beta(t)\, e_2\right\rangle = 0,
+\]
+故
+\[
+\dd\beta = -\omega_{12} = \frac{\sqrt{2}}{2}\dd t \implies \beta(2\pi) = \int_0^{2\pi} \frac{\sqrt{2}}{2}\dd t + \underbrace{\beta(0)}_{=\,0} = \sqrt{2}\pi.
+\]
+故
+\begin{align*}
+v' &= \cos(\sqrt{2}\pi)e_1(2\pi) + \sin(\sqrt{2}\pi)e_2(2\pi) \\
+   &= \left(-\frac{\sqrt{2}}{2}\cos(\sqrt{2}\pi),\; \sin(\sqrt{2}\pi),\; \frac{\sqrt{2}}{2}\cos(\sqrt{2}\pi)\right).
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+【10分】求曲面 $\bm{r}(u,v)=(u\cos v,\,u\sin v,\,v)$ 上的测地线。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\vec{r}_u &= (\cos v, \sin v, 0), & E &= \vec{r}_u \cdot \vec{r}_u = 1,\qquad F = \vec{r}_u \cdot \vec{r}_v = 0, \\
+\vec{r}_v &= (-u\sin v, u\cos v, 1), & G &= \vec{r}_v \cdot \vec{r}_v = u^2 + 1.
+\end{align*}
+设 $\vec{\gamma}(s) = \vec{r}(u(s), v(s))$ 是 $\vec{r}(u,v)$ 中的测地线，$s$ 是弧长参数，$\theta$ 是切向量 $\dfrac{\dd\vec{\gamma}(s)}{\dd s}$ 和 $e_1 = \vec{r}_u$ 的夹角，则由 Liouville 公式：
+\begin{align*}
+&\frac{\dd\theta}{\dd s} = \frac{1}{2}\frac{1}{\sqrt{G}}\frac{\partial\ln E}{\partial v}\cos\theta - \frac{1}{2\sqrt{E}}\frac{\partial\ln G}{\partial u}\sin\theta = -\frac{1}{2}\frac{2u}{u^2+1}\sin\theta = -\frac{u}{u^2+1}\sin\theta, \quad \cnum{1} \\[4pt]
+&\begin{cases}
+\dfrac{\dd u}{\dd s} = \dfrac{1}{\sqrt{E}}\cos\theta = \cos\theta, & \cnum{2} \\[8pt]
+\dfrac{\dd v}{\dd s} = \dfrac{1}{\sqrt{G}}\sin\theta = \dfrac{1}{\sqrt{u^2+1}}\sin\theta. & \cnum{3}
+\end{cases}
+\end{align*}
+\begin{align*}
+\frac{\cnum{1}}{\cnum{2}}
+&\implies \frac{\dd\theta}{\dd u} = -\frac{u}{u^2+1}\frac{\sin\theta}{\cos\theta}
+ \implies \frac{\cos\theta}{\sin\theta}\dd\theta = -\frac{u}{u^2+1}\dd u \\
+&\implies \int \frac{\dd(\sin\theta)}{\sin\theta} = -\frac{1}{2}\int \frac{\dd(u^2+1)}{u^2+1}
+ \implies \ln|\sin\theta| + \frac{1}{2}\ln(u^2+1) = \tilde{C},
+\end{align*}
+从而：$\sin\theta \cdot \sqrt{u^2+1} = C$（常数）。
+
+则
+\[
+\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \left(\frac{C}{\sqrt{u^2+1}}\right)^2} = \frac{\sqrt{u^2+1-C^2}}{\sqrt{u^2+1}}.
+\]
+故
+\[
+\frac{\cnum{2}}{\cnum{3}} \implies \frac{\dd u}{\dd v} = \sqrt{u^2+1}\frac{\cos\theta}{\sin\theta} = \frac{\sqrt{u^2+1}\sqrt{u^2+1-C^2}}{C},
+\]
+即
+\[
+\frac{\dd u}{\sqrt{u^2+1}\cdot\sqrt{u^2+1-C^2}} = \frac{1}{C}\dd v,
+\]
+故
+\[
+v = C\int \frac{\dd u}{\sqrt{u^2+1}\cdot\sqrt{u^2+1-C^2}} + \tilde{\tilde{C}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+【10分】已知 $\gamma(s)$ 是 $R^3$ 中以弧长为参数的光滑闭曲线，曲率 $k(s)>0$。若其主法向量在单位球面上轨迹是简单闭曲线，并把球面分成两部分。求：这两部分的面积比。
+\end{examq}
+\begin{examans}
+设 $\{\gamma(s); \vec{t}(s), \vec{n}(s), \vec{b}(s)\}$ 是 $\gamma(s)$ 的 Frenet 标架，设 $\rho$ 是主法向量 $\vec{n}(s)$ 的弧长参数，因 $\dfrac{\dd}{\dd s}\vec{n}(s) = -k(s)\vec{t}(s) + \tau(s)\vec{b}(s)$，则 $|\dot{\vec{n}}(s)|^2 = k^2(s) + \tau^2(s)$，于是 $\dfrac{\dd\rho}{\dd s} = \sqrt{k^2 + \tau^2}$。
+
+考虑 $\vec{n}(s)$ 在 $\mathbb{S}^2$ 上围成的区域 $D$，注意到 $\mathbb{S}^2$ 的 Gauss 曲率 $K=1$，记 $k_g$ 是 $\vec{n}(s)$ 在 $\mathbb{S}^2$ 上曲线的测地曲率，则由 Gauss--Bonnet 公式：
+\[
+\iint_D 1\dd A + \int_{\partial D} k_g \dd\rho = 2\pi.
+\]
+下面计算 $\vec{n}(s)$ 的测地曲率
+\begin{align*}
+k_g &= \left\langle -\frac{\dd^2\vec{n}}{\dd\rho^2},\; \underbrace{\vec{n}(\rho)}_{\mathclap{\substack{\uparrow \\[1pt] \text{球面}\;\mathbb{S}^2\;\text{在}\;\R^3\;\text{中单位法向量}}}} \wedge \frac{\dd\vec{n}}{\dd\rho}\right\rangle \\
+    &= \left(\vec{n}(\rho),\; \frac{\dd\vec{n}}{\dd\rho},\; \frac{\dd^2\vec{n}}{\dd\rho^2}\right).
+\end{align*}
+注意到：
+\[
+\frac{\dd\vec{n}}{\dd\rho} = \frac{\dd\vec{n}}{\dd s}\frac{\dd s}{\dd\rho},\qquad
+\frac{\dd^2\vec{n}}{\dd\rho^2} = \frac{\dd^2\vec{n}}{\dd s^2}\left(\frac{\dd s}{\dd\rho}\right)^2 + \frac{\dd\vec{n}}{\dd s}\frac{\dd^2 s}{\dd\rho^2},
+\]
+则
+\[
+k_g = \left(\vec{n}(\rho),\; \frac{\dd\vec{n}}{\dd s},\; \frac{\dd^2\vec{n}}{\dd s^2}\right)\left(\frac{\dd s}{\dd\rho}\right)^3.
+\]
+由 Frenet 公式 $\dfrac{\dd\vec{n}}{\dd s} = -k\vec{t} + \tau\vec{b} \implies \dfrac{\dd^2\vec{n}}{\dd s^2} = -\dot{k}\vec{t} - k\tau\vec{n} + \dot{\tau}\vec{b} - \tau^2\vec{n} = -\dot{k} - (k\tau + \tau^2)\vec{n} + \dot{\tau}\vec{b}$，
+
+故
+\[
+\left(\vec{n},\; \frac{\dd\vec{n}}{\dd s},\; \frac{\dd^2\vec{n}}{\dd s^2}\right)
+= \begin{vmatrix}
+0 & 1 & 0 \\
+-k & 0 & \tau \\
+-\dot{k} & -(k\tau+\tau^2) & \dot{\tau}
+\end{vmatrix}
+= k\dot{\tau} - \tau\dot{k}.
+\]
+进而：
+\[
+k_g = (k\dot{\tau} - \tau\dot{k})\frac{1}{k^2+\tau^2}\left(\frac{\dd s}{\dd\rho}\right) = \frac{\dd}{\dd s}\left(\arctan\left(\frac{\tau}{k}\right)\right)\frac{\dd s}{\dd\rho}
+\]
+
+\[
+\implies \int_{\partial D} k_g \dd\rho = \int_{\partial D} \dd\left(\arctan\left(\frac{\tau}{k}\right)\right)
+\underset{\mathclap{\substack{\uparrow \\[1pt] \text{Stokes 公式}\;\partial(\partial D)=\varnothing}}}{=} 0.
+\]
+故 $\operatorname{Area}(D) = 2\pi = \dfrac{1}{2}\operatorname{Area}(\mathbb{S}^2)$（$\operatorname{Area}(\mathbb{S}^2) = 4\pi$）。
+
+故球面二部分面积比为 $1:1$。
+\end{examans}
+
+\end{enumerate}
+
+\begin{examq}
+\medskip
+\noindent\textbf{参考公式：}
+
+(1) 正交参数系 Gauss 方程
+\[
+-\frac{1}{\sqrt{EG}}\left\{\left(\frac{(\sqrt{E})_v}{\sqrt{G}}\right)_v+\left(\frac{(\sqrt{G})_u}{\sqrt{E}}\right)_u\right\}=\frac{LN-M^2}{EG}.
+\]
+
+(2) 正交参数系 Codazzi 方程
+\[
+\begin{cases}
+\left(\dfrac{L}{\sqrt{E}}\right)_v-\left(\dfrac{M}{\sqrt{E}}\right)_u-N\dfrac{(\sqrt{E})_v}{G}-M\dfrac{(\sqrt{G})_u}{\sqrt{EG}}=0,\\[2.2ex]
+\left(\dfrac{N}{\sqrt{G}}\right)_u-\left(\dfrac{M}{\sqrt{G}}\right)_v-L\dfrac{(\sqrt{G})_u}{E}-M\dfrac{(\sqrt{E})_v}{\sqrt{EG}}=0.
+\end{cases}
+\]
+\end{examq}
+\end{document}

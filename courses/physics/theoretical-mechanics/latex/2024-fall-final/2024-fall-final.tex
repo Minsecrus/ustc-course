@@ -1,0 +1,198 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2024 年秋季学期理论力学期末试卷}
+
+\section*{一、力学量的泰勒展开（15 分）}
+\begin{examq}
+已知体系的哈密顿量为
+\[
+  H=\Big(\frac{p_1-p_2}{2q_1}\Big)^2+p_2+(q_1+q_2)^2
+\]
+试用力学量的泰勒展开求 $q_1^2(t)$ 和 $q_1(t)+q_2(t)$ 随时间的演化. 已知 $t=0$ 时，$q_1=p_1=1$，$q_2=p_2=0$.
+\end{examq}
+
+\section*{二、哈密顿正则方程（15 分）}
+\begin{examq}
+已知某一维体系的运动学方程可以写为
+\[
+  \ddot{q}+F(q)\dot{q}^2+G(q)=0
+\]
+其中 $F(q),G(q)$ 是已知函数.
+\begin{enumerate}[label=\arabic*.]
+  \item 对于上述体系，我们取哈密顿量为
+  \[
+    H=\frac{p^2}{2f(q)}+g(q)
+  \]
+  其中 $f(q)=\e^{-2\int F(q)\,\mathrm{d}q}$，$g(q)$ 是某种形式的函数. 试证明运动学方程可由哈密顿量 $H$ 对应的正则方程导出，并求出 $g(q)$ 的具体形式；
+  \item 若某一维体系的运动学方程为 $\ddot{q}+\dot{q}^2+q=0$，试由上述结果写出体系对应的哈密顿量.
+\end{enumerate}
+\end{examq}
+
+\section*{三、正则变换（20 分）}
+\begin{examq}
+已知某一维体系中质量为 $m$ 的粒子哈密顿量为 $H=\dfrac{p^2}{2m}-mgq$ 的体系，考虑正则变换
+\[
+  Q=q-\frac{pt}{m}+\frac{gt^2}{2},\qquad P=p-mgt
+\]
+\begin{enumerate}[label=\arabic*.]
+  \item 求正则变换对应的第二类生成函数 $F_2(q,P,t)$；
+  \item 根据第二类生成函数 $F_2$ 求出变换后的新哈密顿量（用 $Q,P,t$ 表示）.
+\end{enumerate}
+\end{examq}
+
+\section*{四、哈密顿-雅可比方程（10 分）}
+\begin{examq}
+已知质量为 $m$ 电荷量为 $e$ 的带电粒子在静磁场 $\overrightarrow{B}=B\hat{e}_z$ 中的哈密顿量可以写成如下形式（采用高斯单位制）：
+\[
+  H=\frac{1}{2m}\big(\vec{p}-e\overrightarrow{A}\big)^2
+\]
+在合适的规范下我们选取 $\overrightarrow{A}=(-By,0,0)$.
+\begin{enumerate}[label=\arabic*.]
+  \item 求体系的哈密顿特征函数所满足的条件，即哈密顿主函数 $S=W+T$ 中 $W(x,y,z)$ 所满足的方程；
+  \item 利用分离变量法，求出 $W(x,y,z)$ 的具体形式；
+  \item 利用哈密顿-雅可比方程求解粒子位置随时间的演化，即 $x(t),y(t),z(t)$ 的具体形式.
+\end{enumerate}
+\end{examq}
+
+\section*{五、刚体动力学（20 分）}
+\begin{examq}
+如图所示，半径为 $R$、质量为 $m$ 的均匀球体与顶部 $O$ 被轻杆连接，顶点 $O$ 到球体中心 $C$ 的距离为 $l=2R$. 以球心为原点建立本体系，$OC$ 连线方向为 $z$ 轴，球以角速度 $\vec{\omega}=\omega_0\hat{z}$ 自转. 从 $O$ 点作竖直向下的直线 $OO'$，定为空间系的 $z'$ 轴. 球的章动角 $\theta=\theta_0$.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=5pt,width=3.5pt]}]
+  \def\R{0.9}
+  \coordinate (O) at (0,0);
+  % horizontal ceiling line through O
+  \draw[thick] (-2,0) -- (2,0);
+  \node[above] at (0,0.05) {$O$};
+  % sphere centred on the z axis at distance 2R from O
+  \fill[gray!70] (-46:{2*\R}) circle (\R);
+  % vertical line OO' (space z' axis)
+  \draw[thick,->] (O) -- (0,-3.4) node[left=2pt,pos=0.97] {$O'$};
+  % body z axis through the sphere centre
+  \draw[thick,->] (O) -- (-46:3.75) node[below right=-1pt] {$z$};
+  % spin arrow around the z axis
+  \begin{scope}[shift={(-46:3.2)},rotate=-46]
+    \draw[->,thin] (0.05,0.22) arc[start angle=90,end angle=-200,x radius=0.08,y radius=0.22];
+  \end{scope}
+  \node at ($(-46:3.05)+(0.45,0.25)$) {$\omega_0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+  \item 写出球在本体系的转动惯量张量；（提示：球的主转动惯量为 $\dfrac{2}{5}mR^2$）
+  \item 写出球的哈密顿量，证明进动角、自转角对应的共轭动量 $p_\varphi,p_\psi$ 为守恒量，并计算其具体值；
+  \item 若 $\theta_0=60^\circ$，$R\omega_0^2=132g$，其中 $g$ 为重力加速度，求球在运动过程中动能的最大值.
+\end{enumerate}
+\end{examq}
+
+\section*{六、中心力与散射（20 分）}
+\begin{examq}
+已知空间中存在一中心力，其势能为半径为 $R$ 的球形势阱，即势能函数满足
+\[
+  U(r)=\begin{cases}
+    -U_0, & 0\leqslant r\leqslant R\\
+    0, & r>R
+  \end{cases}
+\]
+已知粒子从无穷远处射入，无穷远处粒子动量为 $p_0$，动量臂 $b<R$ 时粒子会进入势阱，势阱中粒子的动量为 $p=2p_0$.
+\begin{enumerate}[label=\arabic*.]
+  \item 画出粒子在 $b<R$ 时的运动轨迹，并计算粒子进入势阱后距离力心的最小距离 $d$；
+  \item 写出散射角 $\varTheta$ 与动量臂 $b$ 之间的关系 $\varTheta(b)$，并画出 $\varTheta(b)$ 的图像；
+  \item 利用 $\varTheta(b)$ 反解出 $b(x)$，其中 $x=\cos\dfrac{\varTheta}{2}$；
+  \item 求微分散射截面 $\dfrac{\mathrm{d}\sigma}{\mathrm{d}\varOmega}$ 与散射角 $\varTheta$ 的关系，并画出图像；
+  \item 将 $\dfrac{\mathrm{d}\sigma}{\mathrm{d}\varOmega}$ 对立体角 $\mathrm{d}\varOmega$ 积分计算散射截面 $\sigma$.
+\end{enumerate}
+\end{examq}
+
+\end{document}

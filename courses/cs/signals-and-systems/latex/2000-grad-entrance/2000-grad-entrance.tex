@@ -1,0 +1,284 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加：方框图样式 ===
+\tikzset{
+  blk/.style={draw, minimum height=7mm, minimum width=12mm, inner sep=3pt},
+  sumc/.style={draw, circle, inner sep=0pt, minimum size=5mm},
+  sig/.style={-{Stealth[length=2mm]}},
+}
+
+\begin{document}
+\ExamTitle{2000 年硕士研究生入学考试信号与系统试卷}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item[一、]
+\begin{examq}
+\begin{minipage}[t]{0.64\linewidth}
+已知某连续时间 LTI 系统的单位冲激响应 $h(t)$ 见右图，试用两种方法：1）时域卷积方法；2）傅里叶变换方法，求当输入为周期信号 $\tilde{x}(t)=0.5[1+\cos(\pi t/2)]$ 时，系统的输出 $y(t)$。（卷积方法 6 分，变换方法 8 分）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[>=Stealth, x=0.8cm, y=0.8cm, font=\small]
+\draw[->] (-0.6,0) -- (4.2,0) node[below] {$t$};
+\draw[->] (0,-0.2) -- (0,1.6);
+\node[right] at (0.05,1.5) {$h(t)$};
+\draw[thick] (0,0) -- (0,1) -- (1,1) -- (1,0);
+\draw[thick] (2,0) -- (2,1) -- (3,1) -- (3,0);
+\node[left] at (0,1) {$1$};
+\foreach \x in {0,1,2,3} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+
+\item[二、] 试求下列各小题：（共 32 分）
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+\begin{minipage}[t]{0.5\linewidth}
+已知信号 $x(t)$ 的频谱 $X(\omega)$ 如右图所示，试求出信号 $x(t)$，并概画出其波形。（8 分）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[>=Stealth, x=0.75cm, y=0.45cm, font=\small]
+\draw[->] (-4.6,0) -- (4.9,0) node[below] {$\omega$};
+\draw[->] (0,-0.3) -- (0,5.2);
+\node[right] at (0.05,4.9) {$X(\omega)$};
+\draw[thick] (-4,0) -- (-2,4) -- (0,2) -- (2,4) -- (4,0);
+\draw (-0.1,4) -- (0.1,4);
+\node[left] at (-0.05,4.2) {$4W$};
+\node[left] at (-0.05,2) {$2W$};
+\foreach \x/\l in {-4/-4W,-2/-2W,2/2W,4/4W} {\draw (\x,0) -- (\x,0.15); \node[below] at (\x,0) {$\l$};}
+\node[below] at (0,0) {$0$};
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+\item
+\begin{examq}
+已知一个 4 点序列 $x[n]$，其中 $x[0]=2$，$x[1]=1$，$x[2]=1$，$x[3]=2$。试计算它的离散傅里叶变换 $X(k)$，$k=0,1,2,3$。（8 分）
+\end{examq}
+\item
+\begin{examq}
+已知某连续时间 LTI 系统的单位冲激响应 $h(t)=\int_1^t \tau\mathrm{e}^{-(\tau-1)}\,\mathrm{d}\tau$，试求其系统函数 $H(s)$，并概画出像函数的收敛域和零、极点图，以及系统的幅频响应 $|H(\omega)|$。（8 分）
+\end{examq}
+\item
+\begin{examq}
+已知一离散时间因果序列为：$x[n]=0$，$n<0$；$x[n]=k$，$5(k-1)\le n<5k$，其中，$k=1,2,\cdots$。试求其 Z 变换 $X(z)$，并概画出像函数的收敛域和零、极点图。（8 分）
+\end{examq}
+\end{enumerate}
+
+\item[三、]
+\begin{examq}
+已知某连续时间因果 LTI 系统对某个输入 $p(t)$ 的响应为 $q(t)$，$p(t)$ 和 $q(t)$ 的波形见下图。试求：
+\begin{enumerate}[label=\arabic*.]
+\item 当输入改为右下图所示的 $x(t)$ 时，该下图的输出 $y(t)$，并概画出其波形。（8 分）
+\item 概画出该连续时间 LTI 系统的幅频特性 $|H(\omega)|$ 和相频特性 $\varphi(\omega)$。（6 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, x=1cm, y=1.1cm, font=\small]
+\draw[->] (-0.8,0) -- (9.6,0) node[below] {$t$};
+\draw[->] (0,-0.2) -- (0,1.5);
+\node[right] at (0.1,1.4) {$p(t)$};
+\node[left] at (0,1) {$1$};
+\draw (-0.08,1) -- (0.08,1);
+\draw[thick] (0,0) -- (1,1) -- (2,0) -- (3,1) -- (4,0) -- (5,1) -- (6,0) -- (7,1) -- (8,0) -- (8.5,0.5);
+\node at (9.0,0.3) {$\cdots$};
+\draw (1,0) -- (1,0.08);
+\foreach \x in {0,1,2,4,6} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}[>=Stealth, x=1cm, y=1.1cm, font=\small]
+\draw[->] (-0.8,0) -- (3.2,0) node[below] {$t$};
+\draw[->] (0,-0.2) -- (0,1.5);
+\node[right] at (0.1,1.4) {$q(t)$};
+\node[left] at (0,1) {$1$};
+\draw[thick] (0,0) -- (0,1) -- (2,1) -- (2,0);
+\draw (1,0) -- (1,0.08);
+\foreach \x in {0,1,2} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[>=Stealth, x=1cm, y=1.1cm, font=\small]
+\draw[->] (-0.8,0) -- (4.2,0) node[below] {$t$};
+\draw[->] (0,-0.2) -- (0,1.5);
+\node[right] at (0.1,1.4) {$x(t)$};
+\node[left] at (0,1) {$1$};
+\draw (-0.08,1) -- (0.08,1);
+\draw[thick] (0,0) -- (2,1) -- (2,0);
+\foreach \x in {0,2} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[四、]
+\begin{examq}
+对于由如下线性常系数差分方程和非零起始条件描述的离散时间因果系统，试求：
+\[
+\begin{cases}
+y[n]-1.5y[n-1]+0.5y[n-2]=4x[n]-x[n-2]\\
+y[-1]=1,\quad y[-2]=1
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 当输入为 $x[n]=(1/3)^n u[n]$ 时，系统的输出 $y[n]$，$n\ge 0$。（10 分）
+\item 分别写出 $y[n]$ 中的零输入响应和零状态响应、暂态响应和稳态响应各分量。（4 分）
+\end{enumerate}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+某个离散时间因果 LTI 系统的差分方程表示如下：
+\[
+2y[n]-y[n-2]=x[n]-2x[n-2]
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 试画出用三种离散时间基本单元（相加器、数乘器和单位延时），构成该系统的直接 II 型实现和并联实现的方框图（或信号流图），要求其中的数乘器系数是实系数。（10 分）
+\item 该系统属于什么离散时间系统？例如，是 FIR 系统还是 IIR 系统？是全通系统还是最小相移系统？它属于什么类型（低通、高通、带通、带阻或全通）的滤波器？（3 分）
+\end{enumerate}
+\end{examq}
+
+\item[六、]
+\begin{examq}
+已知一个连续时间因果 LTI 系统（例如测量装置）的微分方程表示为
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}y_c(t)+ay_c(t)=x_c(t),\qquad \text{实数}\ a>0
+\]
+为获得对带限于 $\omega_M$ 的带限信号 $x_c(t)$（即其频谱 $X_c(\omega)=0$，$|\omega|>\omega_M$）的瞬时（或即时）测量，亦即假设 $x_c(t)=u(t)$，能测量出 $u(t)$，可以用两种方法来实现。第一种方法是在该系统输出级联一个补偿系统，如图 6.1 所示；第二种方法是用离散时间处理的方法，具体如图 6.2 所示，即先对测量系统输出 $y_c(t)$ 进行抽样，并转换为离散时间信号 $y[n]$，再用一个单位冲激响应为 $h_d[n]$ 的离散时间因果 LTI 系统进行处理，使其输出 $v[n]$ 就是被测带限信号 $x_c(t)$ 的样本值序列，即 $v[n]=x_c(nT)$，其中 $T$ 为抽样间隔。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node (in) at (0,0) {$x(t)$};
+\node[blk] (m) at (2.2,0) {测量系统};
+\node[blk, minimum width=30mm] (a) at (6.0,0) {补偿系统\quad $A(\omega)$};
+\coordinate (out) at (8.6,0);
+\draw[sig] (in) -- (m);
+\draw[sig] (m) -- node[above] {$y(t)$} (a);
+\draw[sig] (a) -- (out);
+\node[right, align=left] at (out) {$x(t)$\\或 $x(t-t_0)$};
+\end{tikzpicture}\\[2pt]
+图 6.1
+
+\vspace{10pt}
+\begin{tikzpicture}[font=\small]
+\coordinate (in) at (0,0);
+\node[blk] (m) at (1.5,0) {测量系统};
+\node[sumc] (s) at (3.8,0) {$+$};
+\node[blk, align=center] (c) at (9.0,0) {冲激串/序\\列的转换};
+\node[blk, minimum width=9mm] (h) at (13.2,0) {$h_d[n]$};
+\coordinate (out) at (14.6,0);
+\draw[sig] (in) -- (m);
+\node[below] at (0.1,-0.05) {$x_c(t)$};
+\draw[sig] (m) -- (s);
+\node[below] at (3.0,-0.05) {$y_c(t)$};
+\draw[sig] (s) -- (c);
+\node[below] at (6.2,-0.1) {$y_p(t)=\displaystyle\sum_{k=-\infty}^{\infty}y_c(nT)\delta(t-nT)$};
+\draw[sig] (c) -- (h);
+\node[below] at (11.35,-0.05) {$y[n]=y_c(nT)$};
+\draw[sig] (h) -- (out);
+\node[below] at (14.4,-0.05) {$v[n]$};
+\draw[sig] (3.8,-2.0) -- (s);
+\node[below] at (3.8,-2.0) {$p(t)=\displaystyle\sum_{k=-\infty}^{\infty}\delta(t-nT)$};
+\end{tikzpicture}\\[2pt]
+图 6.2
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item 若用第一种方法，补偿系统必须是一个可实现的系统，即必须是因果稳定的连续时间 LTI 系统，试概画出这个补偿系统的幅频特性 $|A(\omega)|$ 和相频特性 $\theta(\omega)$。（5 分）
+\item 若用第二种方法，试求：1）可用的最大抽样间隔 $T_{\max}$ 是多少？（2 分）2）所采用的离散时间 LTI 系统的单位冲激响应 $h_d[n]$，并画出它的方框图或信号流图。（8 分）
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\medskip
+说明：请看清每题和每小题的要求，并按要求做题，要求概画波形或还是图形的，必须标注明坐标尺度和特殊点的值。
+
+\end{document}

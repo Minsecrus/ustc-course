@@ -1,0 +1,362 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2024 年秋季学期数学分析 B1 期末试卷（A 卷）}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*]
+\item （16 分，每小题 8 分）求极限：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item
+\begin{examq}
+$\displaystyle\lim_{x\to0^+}\frac{1}{\sqrt x\sin^2x}\int_0^{\sqrt x}\tan t^4\dd t$；
+\end{examq}
+\begin{examans}
+\begin{align*}
+\lim_{x\to0^+}\frac{1}{\sqrt x\sin^2x}\int_0^{\sqrt x}\tan t^4\dd t
+&=\lim_{x\to0^+}\frac{1}{x^{5/2}}\int_0^{\sqrt x}\tan t^4\dd t\\
+&=\lim_{x\to0^+}\frac{\frac{1}{2\sqrt x}\tan x^2}{\frac52x^{3/2}}=\frac15.
+\end{align*}
+（计算中方法正确，只是一个笔误导致答案错误可得 6 分。）
+
+\textbf{点评：}本题没有什么技巧，就是用 L'Hospital 法则求函数极限，只不过分子是变上限积分与 $\sqrt x$ 的复合函数。过程中若能采用无穷小替换，则可简化求极限过程。
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{k}{n^2}\ln\left(1+\frac{k^2}{n^2}\right)$。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\lim_{n\to\infty}\sum_{k=1}^n\frac{k}{n^2}\ln\left(1+\frac{k^2}{n^2}\right)
+&=\lim_{n\to\infty}\frac1n\sum_{k=1}^n\frac kn\ln\left(1+\frac{k^2}{n^2}\right)\\
+&=\int_0^1x\ln(1+x^2)\dd x&&\text{（5 分）}\\
+&=\ln2-\frac12.&&\text{（3 分）}
+\end{align*}
+\textbf{点评：}本题核心是看出求和是 $x\ln(1+x^2)$ 的 Riemann 和，因此极限就是该函数的积分。
+\end{examans}
+\end{enumerate}
+
+\item （24 分，每小题 6 分）计算积分
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item
+\begin{examq}
+$\displaystyle\int_0^{+\infty}\e^{-x}\sin x\dd x$；
+\end{examq}
+\begin{examans}
+分部积分
+\begin{align*}
+\int_0^{+\infty}\e^{-x}\sin x\dd x&=-\e^{-x}\sin x\Big|_0^{+\infty}+\int_0^{+\infty}\e^{-x}\cos x\dd x\\
+&=-\e^{-x}\cos x\Big|_0^{+\infty}-\int_0^{+\infty}\e^{-x}\sin x\dd x,
+\end{align*}
+\[\int_0^{+\infty}\e^{-x}\sin x\dd x=\frac12.\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\int_{-\infty}^{+\infty}\frac{\dd x}{(1+x^2)^2}$；
+\end{examq}
+\begin{examans}
+考虑对称性并作变换 $x=\tan t$：
+\begin{align*}
+\int_{-\infty}^{+\infty}\frac{\dd x}{(1+x^2)^2}&=2\int_0^{+\infty}\frac{\dd x}{(1+x^2)^2}=2\int_0^{\frac\pi2}\cos^2t\dd t\\
+&=\int_0^{\frac\pi2}(1+\cos2t)\dd t=\frac\pi2.
+\end{align*}
+\textbf{点评：}本题首先利用对称性，再作积分变换。大凡积分时首先观察对称性、奇偶性以简化积分。
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\int_{-\frac\pi2}^{\frac\pi2}\frac{\e^x\cos x}{\e^x+1}\dd x$；
+\end{examq}
+\begin{examans}
+利用对称性
+\[\int_{-\frac\pi2}^{\frac\pi2}\frac{\e^x\cos x}{\e^x+1}\dd x=\int_0^{\frac\pi2}\frac{\e^x\cos x}{\e^x+1}\dd x+\int_0^{\frac\pi2}\frac{\e^{-x}\cos x}{\e^{-x}+1}\dd x=\int_0^{\frac\pi2}\cos x\dd x=1.\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\int_0^{+\infty}\frac{\dd x}{(1+x^2)(1+x^{2025})}$。
+\end{examq}
+\begin{examans}
+将 $[0,+\infty)$ 分解为 $[0,1]$ 和 $[1,+\infty)$ 并对在 $[1,+\infty)$ 上积分换元 $x=\dfrac1t$：
+\begin{align*}
+\int_0^{+\infty}\frac{\dd x}{(1+x^2)(1+x^{2025})}
+&=\int_0^1\frac{\dd x}{(1+x^2)(1+x^{2025})}+\int_1^{+\infty}\frac{\dd x}{(1+x^2)(1+x^{2025})}\\
+&=\int_0^1\frac{\dd x}{(1+x^2)(1+x^{2025})}+\int_0^1\frac{t^{2025}}{(1+t^2)(1+t^{2025})}\dd t\\
+&=\int_0^1\frac{\dd x}{1+x^2}=\arctan x\Big|_0^1=\frac\pi4.
+\end{align*}
+\textbf{点评：}本题首先将积分区间分开，对其中一个做变换，使得两个积分区间一致，虽然是广义积分，但是积分的性质与常义积分是一样的，只要广义积分收敛。利用分拆区间，分别作变换或分别作积分是一种常规方法。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（10 分）求解方程 $y''-2y'-3y=-10\cos x$ 满足初值条件 $y(0)=0$，$y'(0)=1$ 的特解。
+\end{examq}
+\begin{examans}
+齐次方程 $y''-2y'-3y=0$ 的特征方程为 $\lambda^2-2\lambda-3=0$，因此齐次方程基本解组为 $\e^{3x}$，$\e^{-x}$。\score{3}
+
+为求方程特解，令 $y_0(x)=a\sin x+b\cos x$，其中 $a,b$ 待定。代入方程并比较 $\sin x,\cos x$ 前系数得 $a=1$，$b=2$。\score{4}
+
+因此方程的通解为
+\[y(x)=\sin x+2\cos x+C_1\e^{3x}+C_2\e^{-x},\]
+由
+\[y(0)=2+C_1+C_2=0,\quad y'(0)=1+3C_1-C_2=1\]
+解得 $C_1=-\dfrac12$，$C_2=-\dfrac32$，所以满足初始条件的解为
+\[y(x)=\sin x+2\cos x-\frac12\e^{3x}-\frac32\e^{-x}.\]\score{3}
+
+\textbf{点评：}本题的关键是求非齐次的特解，求该特解的方法是待定系数法。最后写出非齐次通解，代入初始条件，确定通解中的常数。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）设 $f(x)=\ln^2(1+x)$，求 $f^{(n)}(0)$ $(n\ge0)$。
+\end{examq}
+\begin{examans}
+$f'(x)=2\dfrac{\ln(1+x)}{1+x}$，分别将 $\ln(1+x)$，$\dfrac{1}{1+x}$ 在 $x=0$ 展开并相乘得
+\[f'(x)=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n\sum_{n=0}^{\infty}(-1)^nx^n=\sum_{n=1}^{\infty}c_nx^n,\qquad
+f(x)=\sum_{n=1}^{\infty}\frac{c_n}{n+1}x^{n+1},\]
+其中
+\[c_n=2\sum_{k=1}^n\frac{(-1)^{k-1}}{k}(-1)^{n-k}=2(-1)^{n-1}\sum_{k=1}^n\frac1k.\]
+因此 $f(0)=0$，$f'(0)=0$，\score{2}
+\[f^{(n)}(0)=(n-1)!\,c_{n-1}=2(n-1)!(-1)^n\sum_{k=1}^{n-1}\frac1k,\quad(n>1).\]\score{8}
+
+\textbf{点评：}也可以对 $(1+x)f'(x)=2\ln(1+x)$ 继续求导，令 $x=0$，给出 $f^{(n)}(0)$ 的递推关系式。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）求 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}x^{2n}$ 的收敛区域以及和函数。
+\end{examq}
+\begin{examans}
+\[\left|\frac{(-1)^n}{(n+1)(2n+1)}x^{2n+2}\right|\bigg/\left|\frac{(-1)^{n-1}}{n(2n-1)}x^{2n}\right|=\frac{n(2n-1)}{(n+1)(2n+1)}x^2\to x^2,\]
+因此收敛半径 $R=1$，当 $x=\pm1$ 时，显然绝对收敛，因此收敛区域为 $[-1,1]$。\score{4}
+
+记 $S(x)=\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n(2n-1)}x^{2n}$，则 $S'(x)=2\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n-1}x^{2n-1}=2\arctan x$，如果看不出来，也可继续求导
+\[S''(x)=2\sum_{n=1}^{+\infty}(-1)^{n-1}x^{2n-2}=2\sum_{n=1}^{+\infty}(-x^2)^{n-1}=\frac{2}{1+x^2},\]
+在 $[0,x]$ $(|x|\le1)$ 上积分并注意到 $S(0)=0$，$S'(0)=0$，因此
+\[S'(x)=2\int_0^x\frac{\dd t}{1+t^2}=2\arctan x,\]
+\[S(x)=\int_0^x2\arctan t\dd t=2x\arctan x-2\int_0^x\frac{t}{1+t^2}\dd t=2x\arctan x-\ln(1+x^2).\]
+因和函数在 $[-1,1]$ 上连续，所以
+\[\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n(2n-1)}x^{2n}=2x\arctan x-\ln(1+x^2),\quad x\in[-1,1].\]\score{6}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）讨论级数 $\displaystyle\sum_{n=1}^{\infty}\ln\left(1+\frac{1}{1+n^2x}\right)$ 在 $(0,1)$ 上的收敛性、一致收敛性及和函数的连续性。
+\end{examq}
+\begin{examans}
+（注：评分版参考解答中本题标为 8 分，下列评分标记按 8 分计。）
+
+这是正项级数。因为 $\ln\left(1+\frac{1}{1+n^2x}\right)<\frac{1}{1+n^2x}<\frac{1}{n^2x}$ $(x>0)$，故，由 $\sum\limits_{n=1}^{\infty}\dfrac{1}{n^2}$ 收敛，可知原级数在 $(0,1)$ 收敛。\score{3}
+
+因为
+\[\sup_{0<x<1}\ln\left(1+\frac{1}{1+n^2x}\right)=\ln2\not\to0\ (n\to\infty),\]
+所以原级数在 $(0,1)$ 上不一致收敛。\score{3}
+
+对任意 $\delta\in(0,1)$，
+\[\ln\left(1+\frac{1}{1+n^2x}\right)<\frac{1}{1+n^2\delta}<\frac{1}{n^2\delta}\quad(x\in[\delta,1)).\]
+由 Weierstrass 判别法可知，原级数在 $[\delta,1)$ 上一致收敛。级数的通项在该区间上连续，故，原级数的和函数在该区间上也连续。于是，原级数的和函数在 $(0,1)$ 上连续。\score{2}
+
+\textbf{点评版解答：}对 $x\in(0,1)$，$\ln\left(1+\dfrac{1}{1+n^2x}\right)\sim\dfrac{1}{1+n^2x}\sim\dfrac{1}{n^2x}$，因此收敛。对任意的 $\delta>0$，当 $x\in[\delta,1)$ 时，$0<\ln\left(1+\dfrac{1}{1+n^2x}\right)<\dfrac{1}{1+n^2x}<\dfrac{1}{n^2\delta}$，因此内闭一致收敛，因此在 $(0,1)$ 上连续。
+
+\textbf{点评：}本题关键是证明内闭一致收敛性。证明内闭一致收敛时，采用 Weierstrass 方法。
+\end{examans}
+
+\item （12 分，每小题 6 分）设 $\displaystyle u_n=\int_0^1\frac{\dd x}{(1+\sin x)^n}$ $(n\ge1)$，
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item
+\begin{examq}
+证明数列 $\{u_n\}$ 收敛，并求极限 $\lim\limits_{n\to\infty}u_n$。
+\end{examq}
+\begin{examans}
+（注：评分版参考解答中本题标为“10 分，每小题 5 分”，小题编号为 (i)(ii)。）
+
+由 $\frac2\pi x\leqslant\sin x$ $\left(0\leqslant x\leqslant\frac\pi2\right)$，可知 $n\geqslant2$ 时，
+\[0\leqslant u_n=\int_0^1\frac{1}{(1+\sin x)^n}\dd x\leqslant\int_0^1\frac{1}{(1+\frac2\pi x)^n}\dd x=\frac{1}{n-1}\cdot\frac\pi2.\]
+故，$\lim\limits_{n\to\infty}u_n=0$。
+
+\textbf{点评版解答：}对任意的 $1>\varepsilon>0$，取 $a=\dfrac\varepsilon2$，则
+\[u_n=\int_0^a\frac{\dd x}{(1+\sin x)^n}+\int_a^1\frac{\dd x}{(1+\sin x)^n},\]
+其中
+\[\int_0^a\frac{\dd x}{(1+\sin x)^n}<a=\frac\varepsilon2\ (n\ge1),\]
+当 $x\in[a,1]$ 时 $1+\sin x\ge1+\sin a$，所以
+\[0<\int_a^1\frac{\dd x}{(1+\sin x)^n}\le\int_a^1\frac{\dd x}{(1+\sin a)^n}=\frac{1-a}{(1+\sin a)^n}\to0\ (n\to\infty),\]
+所以存在 $N>0$，当 $n>N$ 时
+\[0<\int_a^1\frac{\dd x}{(1+\sin x)^n}\le\frac\varepsilon2,\]
+即当 $n>N$ 时 $0<u_n<\varepsilon$，$\lim\limits_{n\to\infty}u_n=0$。也可直接利用不等式 $\sin x\ge\dfrac2\pi x$，因此
+\[0<u_n=\int_0^1\frac{\dd x}{(1+\sin x)^n}\le\int_0^1\frac{\dd x}{(1+\frac2\pi x)^n}=\frac{1}{n-1}\frac\pi2\to0.\]
+\end{examans}
+\item
+\begin{examq}
+证明级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^nu_n$ 条件收敛。
+\end{examq}
+\begin{examans}
+显然 $\{u_n\}$ 是单调递减的，因此由 Lebniz（原文如此）定理知 $\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n$ 收敛。再根据 $\sin x\leqslant x$ $\left(0\leqslant x\leqslant\frac\pi2\right)$，得
+\[u_n=\int_0^1\frac{1}{(1+\sin x)^n}\dd x\geqslant\int_0^1\frac{1}{(1+x)^n}\dd x=\frac{1}{n-1}\left(1-\frac{1}{2^{n-1}}\right).\]
+由 $\sum\limits_{n=1}^{\infty}\dfrac{1}{(n-1)2^{n-1}}$ 收敛，$\sum\limits_{n=1}^{\infty}\dfrac{1}{n-1}$ 发散，可得 $\sum\limits_{n=1}^{\infty}u_n$ 发散。故，级数 $\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n$ 条件收敛。
+
+\textbf{点评版解答：}对 $x\in[0,1]$，$(1+\sin x)^n<(1+\sin x)^{n+1}$，因此 $u_n$ 递减，级数 $\sum\limits_{n=1}^{\infty}(-1)^nu_n$ 收敛。再由 $1+\sin x\le1+x$ $(x\in[0,1])$，所以
+\[u_n\ge\int_0^1\frac{\dd x}{(1+x)^n}=\frac{1}{n-1}\left(1-\frac{1}{2^{n-1}}\right),\]
+其中 $\sum\limits_{n=2}^{\infty}\dfrac{1}{n-1}$ 发散，$\sum\limits_{n=2}^{\infty}\dfrac{1}{(n-1)2^{n-1}}$ 收敛，所以 $\sum\limits_{n=2}^{\infty}\dfrac{1}{n-1}\left(1-\dfrac{1}{2^{n-1}}\right)$ 发散，推出 $\sum\limits_{n=1}^{\infty}u_n$ 发散，因此 $\sum\limits_{n=1}^{\infty}(-1)^nu_n$ 条件收敛。
+
+\textbf{点评：}要证明级数条件收敛，就是要证明技术（原文如此，应为“级数”）本身收敛，但通项取绝对值后发散。所以难点在证明 $\sum\limits_{n=1}^{\infty}|(-1)^nu_n|=\sum\limits_{n=1}^{\infty}u_n$ 发散。
+\end{examans}
+\end{enumerate}
+
+\item （8 分，每小题 4 分）
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item
+\begin{examq}
+设 $0<\alpha<1$，$f(x)$ 在 $[1,+\infty)$ 上非负、连续，且
+\[f(x)\le\alpha+\int_1^x\left(\frac{f(t)}{t}\right)^2\dd t\quad(x\ge1),\]
+求证：$f(x)\le\dfrac{\alpha}{1-\alpha}$ $(x\ge1)$。
+\end{examq}
+\begin{examans}
+（注：评分版参考解答中本题标为“12 分，每小题 6 分”，下列评分标记按每小题 6 分计。）
+
+设 $F(x)=\alpha+\displaystyle\int_1^x\left(\frac{f(t)}{t}\right)^2\dd t$，则 $F(x)$ 可导，$F(1)=\alpha$，$f(x)\le F(x)$ $(x\ge1)$，
+\[F'(x)=\left(\frac{f(x)}{x}\right)^2\le\left(\frac{F(x)}{x}\right)^2.\]\score{2}
+\[\frac{F'(x)}{F^2(x)}\le\frac{1}{x^2}\Longrightarrow\frac1\alpha-\frac{1}{F(x)}\le1-\frac1x,\]
+\[\Longrightarrow f(x)\le F(x)<\frac{1}{\frac1\alpha-1+\frac1x}<\frac{\alpha}{1-\alpha}\quad(x\ge1).\]\score{4}
+
+\textbf{点评：}虽然 $f(x)$ 并不一定可导，但是连续，所以右边记为 $F(x)$ 是可导的（连续函数的变上限积分），因此重点放在 $F(x)$ 上，通过解方程给出
+\[f(x)\le F(x)<\frac{\alpha}{1-\alpha}\quad(x\ge1).\]
+\end{examans}
+\item
+\begin{examq}
+设 $\alpha>0$，$f(x)$ 在 $[0,1]$ 上单调增。求证
+\[\int_0^1(1-x)^\alpha f(x)\dd x\le\alpha\int_0^1(1-x)^{\alpha-1}xf(x)\dd x.\]
+\end{examq}
+\begin{examans}
+\textbf{证法 1}
+\begin{align*}
+&\int_0^1(1-x)^\alpha f(x)\dd x-\alpha\int_0^1(1-x)^{\alpha-1}xf(x)\dd x\\
+={}&\int_0^1(1-x)^{\alpha-1}[1-(\alpha+1)x]f(x)\dd x\\
+={}&\int_0^{\frac{1}{1+\alpha}}(1-x)^{\alpha-1}[1-(\alpha+1)x]f(x)\dd x+\int_{\frac{1}{1+\alpha}}^1(1-x)^{\alpha-1}[1-(\alpha+1)x]f(x)\dd x\\
+\le{}&\int_0^{\frac{1}{1+\alpha}}(1-x)^{\alpha-1}[1-(\alpha+1)x]f\left(\frac{1}{1+\alpha}\right)\dd x+\int_{\frac{1}{1+\alpha}}^1(1-x)^{\alpha-1}[1-(\alpha+1)x]f\left(\frac{1}{1+\alpha}\right)\dd x\\
+={}&f\left(\frac{1}{1+\alpha}\right)\int_0^1(1-x)^{\alpha-1}[1-(\alpha+1)x]\dd x\\
+={}&f\left(\frac{1}{1+\alpha}\right)\int_0^1\bigl(x(1-x)^\alpha\bigr)'\dd x=0.
+\end{align*}
+
+\textbf{点评：}本题左边减右边，出现一个因子 $1-(\alpha+1)x$，因此将积分分为两个区间 $\left[0,\frac{1}{1+\alpha}\right]$ 和 $\left[\frac{1}{1+\alpha},1\right]$。在 $\left[0,\frac{1}{1+\alpha}\right]$ 上，$1-(\alpha+1)x>0$，$f(x)<f\left(\frac{1}{1+\alpha}\right)$，在 $\left[\frac{1}{1+\alpha},1\right]$ 上，$1-(\alpha+1)x<0$，$f(x)>f\left(\frac{1}{1+\alpha}\right)$。因此就可推出结果。
+
+\textbf{证法 2}\quad 结论推广为：
+
+设 $\varphi(x)$ 在 $[a,b]$ 上连续可导，$\varphi'(x)\leqslant0$，$\varphi(b)=0$。又设 $f(x)$ 在 $[a,b]$ 单调递增。求证：
+\begin{equation}
+\int_a^b\varphi(x)f(x)\dd x\leqslant\int_a^b(a-x)\varphi'(x)f(x)\dd x.\tag{1}
+\end{equation}
+
+\textbf{证明}\quad (i) 先证当 $f$ 是单调递增的连续函数时，(1) 式成立。此时 $\int_a^xf(t)\dd t$ 是 $f$ 的原函数，且 $\int_a^xf(t)\dd t\leqslant(x-a)f(x)$。由分部积分法
+\begin{align*}
+\int_a^b\varphi(x)f(x)\dd x&=\varphi(x)\int_a^xf(t)\dd t\bigg|_a^b-\int_a^b\varphi'(x)\left(\int_a^xf(t)\dd t\right)\dd x\\
+&=-\int_a^b\varphi'(x)\left(\int_a^xf(t)\dd t\right)\dd x\leqslant-\int_a^b(x-a)\varphi'(x)f(x)\dd x.
+\end{align*}\score{3}
+
+(ii) 再证当 $f$ 是一般的单调递增函数时，(1) 也成立。若 (1) 不成立，则
+\[\varepsilon:=\int_a^b\varphi(x)f(x)\dd x+\int_a^b(x-a)\varphi'(x)f(x)\dd x=\int_a^b[(x-a)\varphi(x)]'f(x)\dd x>0.\]
+取 $M>0$ 使得 $\bigl|[(x-a)\varphi(x)]'\bigr|\leqslant M$。因为 $f$ 在 $[a,b]$ 上可积且递增，所以存在 $[a,b]$ 上单调递增的连续函数 $g(x)$ 使得
+\[\int_a^b|f(x)-g(x)|\dd x<\frac{\varepsilon}{M}.\]
+由 (i) 中所证 (1) 式对单调递增的连续函数 $f$ 成立。故，有
+\[\int_a^b[(x-a)\varphi(x)]'g(x)\dd x\leqslant0.\]
+因而
+\begin{align*}
+\varepsilon&\leqslant\int_a^b[(x-a)\varphi(x)]'f(x)\dd x-\int_a^b[(x-a)\varphi(x)]'g(x)\dd x\\
+&=\int_a^b[(x-a)\varphi(x)]'(f(x)-g(x))\dd x\\
+&\leqslant M\int_a^b|f(x)-g(x)|\dd x\\
+&<M\cdot\frac{\varepsilon}{M}=\varepsilon.
+\end{align*}
+这是矛盾！于是，结论得证。\score{3}
+
+（注：取 $a=0$，$b=1$，$\varphi(x)=(1-x)^\alpha$ 即得原题；当 $0<\alpha<1$ 时 $\varphi$ 在 $x=1$ 处不可导，可先对 $\varphi_\eta(x)=(1-x+\eta)^\alpha-\eta^\alpha$ $(\eta>0)$ 应用上述结论，再令 $\eta\to0^+$ 取极限。）
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

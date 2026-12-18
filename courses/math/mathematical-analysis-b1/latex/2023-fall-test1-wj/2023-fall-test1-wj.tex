@@ -1,0 +1,180 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健班）}
+
+\begin{enumerate}[label=\chinese*、,leftmargin=*]
+\item
+\begin{examq}
+（20 分）数列 $\{x_n\}$ 满足 $x_1=1$，$x_{n+1}=\sqrt{2x_n}$，求证：$\{x_n\}$ 收敛，并计算 $\lim\limits_{n\to\infty}x_n$。
+\end{examq}
+\begin{examans}
+\textbf{收敛性：}初值 $x_1=1\in(0,2)$；若 $0<x_n<2$，则 $0<x_{n+1}=\sqrt{2x_n}<2$。故归纳得到全部项有定义且在 $(0,2)$ 内。又
+$x_n^2<2x_n=x_{n+1}^2$，由正性知 $x_n<x_{n+1}$。因此数列递增且上有界，由单调有界定理收敛。
+
+\textbf{求极限：}设极限为 $L$。由 $1\le x_n<2$ 得 $1\le L\le2$。递推式取极限得
+$L=\sqrt{2L}$，所以 $L(L-2)=0$。由 $L\ge1$，得 $\boxed{L=2}$。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）计算极限：$\displaystyle\lim_{x\to0}\frac{1}{\sin^3x}\left(\left(\frac{2+\cos x}{3}\right)^x-1\right)$。
+\end{examq}
+\begin{examans}
+令 $u=(\cos x-1)/3$，则 $u\sim-x^2/6$，且 $1+u>0$。于是
+\[
+x\ln(1+u)\sim xu\sim-\frac{x^3}{6}\to0,
+\]
+从而
+\[
+(1+u)^x-1=\e^{x\ln(1+u)}-1\sim-\frac{x^3}{6}.
+\]
+又 $\sin^3x\sim x^3$，故所求双侧极限为 $\boxed{-1/6}$。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $f(x)=\dfrac{1+\tan x}{\sin x}-\dfrac{1}{\tan x}$，计算 $\lim\limits_{x\to0}f(x)$。
+\end{examq}
+\begin{examans}
+对充分接近零的非零 $x$，原式化为
+\[
+\sec x+\frac{1-\cos x}{\sin x}=\sec x+\tan(x/2).
+\]
+两侧趋近均给出 $1$，即 $\lim\limits_{x\to0}f(x)=1$。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $f(x)$ 在为一个（原文如此）$[a,b]$ $(a>0)$ 上单调递增且恒取正值的连续函数，证明：$\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)$。
+\end{examq}
+\begin{examans}
+令 $G(x)=2x^2f(x)$、$C=a^2f(b)+b^2f(a)$。由 $f(b)\ge f(a)>0$ 和 $b>a>0$，
+\[
+C-G(a)=a^2(f(b)-f(a))+(b^2-a^2)f(a)>0,
+\]
+\[
+G(b)-C=(b^2-a^2)f(b)+b^2(f(b)-f(a))>0.
+\]
+$G$ 连续，故由介值定理存在 $\xi\in(a,b)$，使
+$\boxed{2\xi^2f(\xi)=a^2f(b)+b^2f(a)}$。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $f(x)$ 在 $x=1$ 处可导，且 $\displaystyle\lim_{x\to0}\frac{f(\e^{x^2})-3f(1+\sin^2x)}{x^2}=2$。求 $f'(1)$。
+\end{examq}
+\begin{examans}
+设 $A=f(1)$、$B=f'(1)$。可导性给出 $f(1+h)=A+Bh+o(h)$。由于
+$\e^{x^2}-1=x^2+o(x^2)$、$\sin^2x=x^2+o(x^2)$，
+\[
+\frac{f(\e^{x^2})-3f(1+\sin^2x)}{x^2}
+=-\frac{2A}{x^2}-2B+o(1).
+\]
+极限有限迫使 $A=0$；随后极限等于 $-2B=2$，故 $\boxed{f'(1)=-1}$。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $a,b$ 满足 $\e<a<b<\e^2$。求证：$\ln^2b-\ln^2a>\dfrac{4}{\e^2}(b-a)$。
+\end{examq}
+\begin{examans}
+对 $g(x)=\ln^2x$ 用中值定理，存在 $c\in(a,b)$，使
+\[
+\ln^2b-\ln^2a=\frac{2\ln c}{c}(b-a).
+\]
+函数 $h(x)=\ln x/x$ 在 $x>\e$ 时有 $h'(x)=(1-\ln x)/x^2<0$。由 $\e<c<\e^2$，
+$2h(c)>2h(\e^2)=4/\e^2$。因 $b-a>0$，得所求严格不等式。
+\end{examans}
+\end{enumerate}
+\end{document}

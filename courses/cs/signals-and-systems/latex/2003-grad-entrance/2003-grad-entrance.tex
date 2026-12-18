@@ -1,0 +1,1081 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\usepackage{colortbl}
+\tikzset{
+  adder/.style={circle,draw,inner sep=0pt,minimum size=4.6mm},
+  blk/.style={draw,minimum width=6mm,minimum height=5mm,inner sep=1pt},
+  sgn/.style={font=\footnotesize},
+  midarrow/.style={decoration={markings,mark=at position 0.55 with {\arrow{Latex}}},postaction={decorate}},
+}
+\newcommand{\pts}[1]{\hfill\mbox{（#1）}}
+\newcommand{\Rex}{\operatorname{Re}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2003 年硕士研究生入学考试信号与系统试卷}
+
+\section*{一、试求下列 5 个小题（每小题 15 分，共 75 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+已知差分方程 $y[n]-0.5y[n-1]-0.5y[n-2]=x[n]-x[n-3]$ 和非零起始条件 $y[-1]=2$，$y[-2]=-2$ 表示的起始不松弛的离散时间因果系统，试用\textbf{递推算法}分别计算出在 $\delta[n]$ 输入时，系统的输出 $y[n]$ 中的零输入响应 $y_{zi}[n]$，$n\ge 0$，和零状态响应 $y_{zs}[n]$。\textbf{（至少需分别递推计算出 $\bm{y_{zi}[n]}$ 和 $\bm{y_{zs}[n]}$ 的头 4 个序列值）}。
+\end{examq}
+\begin{examans}
+先求零输入响应 $y_{zi}[n]$，$n\ge 0$，它是在当前输入 $x[n]=0$ 时，仅有非零起始条件造成的那部分输出，它应满足齐次方程 $y_{zi}[n]-0.5y_{zi}[n-1]-0.5y_{zi}[n-2]=0$，它的后推方程为
+\[
+y_{zi}[n]=0.5\bigl(y_{zi}[n-1]+y_{zi}[n-2]\bigr)\tag*{(1.1-1)\qquad（到此得 3 分）}
+\]
+由于系统是因果系统，仅有当前输入 $x[n]=\delta[n]$ 造成的零状态响应 $y_{zs}[n]=0$，$n<0$，故 $y_{zi}[-1]=y[-1]=2$，$y_{zi}[-2]=y[-2]=-2$。用它们并按照后推方程 (1.1-1)，可以逐个递推出 $y_{zi}[n]$，$n\ge 0$，按此计算出 $y_{zi}[n]$ 的头 4 个序列值如下：\pts{这一段得 1 分}
+\begin{align*}
+y_{zi}[0]&=0.5(y_{zi}[-1]+y_{zi}[-2])=0.5(2-2)=0 \tag*{（该值和以下 3 个序列值每个得 1 分）}\\
+y_{zi}[1]&=0.5(y_{zi}[0]+y_{zi}[-1])=0.5(0+2)=1\\
+y_{zi}[2]&=0.5(y_{zi}[1]+y_{zi}[0])=0.5(1+0)=0.5\\
+y_{zi}[3]&=0.5(y_{zi}[2]+y_{zi}[1])=0.5(0.5+1)=0.75\text{，依此类推，计算出 } y_{zi}[4]\text{、}y_{zi}[5]\ \cdots
+\end{align*}
+再求当前输入 $x[n]=\delta[n]$ 造成的零状态响应 $y_{zs}[n]$，它就是原差分方程表示的因果 LTI 系统的单位冲激响应，且 $y_{zs}[n]=0$，$n<0$，只要用如下后推方程，逐个递推出 $y_{zs}[n]$，$n\ge 0$。
+\[
+y_{zs}[n]=\delta[n]-\delta[n-2]+0.5\bigl(y_{zs}[n-1]+y_{zs}[n-2]\bigr)\tag*{(1.1-2)\qquad（这一段得 3 分）}
+\]
+（原文如此：题设差分方程右边为 $x[n]-x[n-3]$。）
+
+由此递推出 $y_{zs}[n]$ 的头 4 个序列值如下：\pts{以下 4 个序列值每个得 1 分}
+\begin{align*}
+y_{zs}[0]&=\delta[0]-\delta[-2]+0.5(y_{zs}[-1]+y_{zs}[-2])=1-0+0.5(0+0)=1\\
+y_{zs}[1]&=\delta[1]-\delta[-1]+0.5(y_{zs}[0]+y_{zs}[-1])=0-0+0.5(1+0)=0.5\\
+y_{zs}[2]&=\delta[2]-\delta[0]+0.5(y_{zs}[1]+y_{zs}[0])=0-1+0.5(0.5+1)=-0.25\\
+y_{zs}[3]&=\delta[3]-\delta[1]+0.5(y_{zs}[2]+y_{zs}[1])=0-0+0.5(-0.25+0.5)=0.125
+\end{align*}
+依此类推，计算出 $y_{zs}[4]$、$y_{zs}[5]$ $\cdots$
+\end{examans}
+
+\item
+\begin{examq}
+已知连续时间 LTI 系统的单位冲激响应 $h(t)=\begin{cases}\bigl|\sin(\pi t/T)\bigr|, & |t|\le T\\ 0, & |t|>T\end{cases}$，概画出它的波形，求出系统频率响应 $H(\omega)$，\textbf{概画出它的幅频响应 $\bm{|H(\omega)|}$ 和相频响应 $\bm{\varphi(\omega)}$}。
+\end{examq}
+\begin{examans}
+$h(t)=\begin{cases}\bigl|\sin(\pi t/T)\bigr|, & |t|\le T\\ 0, & |t|>T\end{cases}$ 的波形如图 1.1-1 所示，\pts{画对 $h(t)$ 的波形得 2 分}
+
+系统的频率响应 $H(\omega)$（即 $h(t)$ 的傅里叶变换）可以用多种方法求，这里举出两种方法的求解：
+
+方法 1：对图 1.2-1 所示的 $h(t)$ 波形求它的一次微分 $h'(t)$ 和二次微分 $h''(t)$，得到 $h'(t)$ 和 $h''(t)$ 的波形分别如图 1.2-2 和图 1.2-3 所示。\pts{画对 $h'(t)$ 和 $h''(t)$ 的波形共得 4 分}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.85cm,font=\small,>=Latex,baseline=(cap.base)]
+\draw[->] (-1.6,0) -- (1.7,0) node[below]{$t$};
+\draw (0,-0.1) -- (0,1.35);
+\node[left] at (-0.25,1.3) {$h(t)$};
+\draw[thick,domain=-1:1,samples=61] plot (\x,{abs(sin(180*\x))});
+\draw (-0.06,1) -- (0.06,1) node[right]{$1$};
+\node[below] at (-1,0) {$-T$};
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$T$};
+\draw[<-] (0.78,0.62) -- (1.05,1.0) node[above]{\scriptsize 半波正弦};
+\node (cap) at (0,-1.6) {图 1.2-1};
+\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[x=1.05cm,y=0.75cm,font=\small,>=Latex,baseline=(cap.base)]
+\draw[->] (-1.6,0) -- (1.7,0) node[below]{$t$};
+\draw (0,-1.35) -- (0,1.45);
+\node at (-0.95,1.55) {$h'(t)$};
+\draw[thick,domain=-1:0,samples=41] plot (\x,{-cos(180*\x)});
+\draw[thick,domain=0:1,samples=41] plot (\x,{cos(180*\x)});
+\draw[thick] (-1,0) -- (-1,1);
+\draw[thick] (0,-1) -- (0,1);
+\draw[thick] (1,-1) -- (1,0);
+\node at (-0.25,1.3) {$\frac{\pi}{T}$};
+\node at (0.38,-1.3) {$-\frac{\pi}{T}$};
+\node[below left] at (-1,0) {$-T$};
+\node[below left] at (0,0) {$0$};
+\node[above right] at (1,0) {$T$};
+\draw[<-] (0.55,-0.18) -- (0.9,0.45) node[above]{\scriptsize 半波余弦};
+\node (cap) at (0,-2.13) {图 1.2-2};
+\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[x=1.05cm,y=0.75cm,font=\small,>=Latex,baseline=(cap.base)]
+\draw[->] (-1.6,0) -- (1.7,0) node[below]{$t$};
+\draw (0,-1.2) -- (0,0);
+\draw[->,thick] (-1,0) -- (-1,1);
+\draw[->,thick] (0,0) -- (0,1.6);
+\draw[->,thick] (1,0) -- (1,1);
+\node at (-1.3,1.05) {$\frac{\pi}{T}$};
+\node at (0.32,1.35) {$\frac{2\pi}{T}$};
+\node at (0.72,1.05) {$\frac{\pi}{T}$};
+\node at (-0.55,1.6) {$h''(t)$};
+\draw[thick,domain=-1:1,samples=61] plot (\x,{-abs(sin(180*\x))});
+\draw[dashed] (-0.5,-1) -- (1.15,-1) node[right]{$-\frac{\pi^2}{T^2}$};
+\node[above left] at (-1,0) {$-T$};
+\node[above left] at (0,0) {$0$};
+\node[above right] at (1,0) {$T$};
+\draw[<-] (-0.85,-0.45) -- (-1.15,-0.95) node[below]{\scriptsize 半波正弦};
+\node (cap) at (0,-2.13) {图 1.2-3};
+\end{tikzpicture}
+\end{center}
+
+由图 1.1-3 可以写出 $h''(t)$ 的表达式如下：
+\[
+h''(t)=(\pi/T)[\delta(t+T)+2\delta(t)+\delta(t-T)]-(\pi^2/T^2)h(t)\tag*{(1.2-1)\qquad（得 2 分）}
+\]
+对上式等号两边取傅里叶变换，并利用傅里叶变换的微分性质，则有
+\[
+(\mathrm{j}\omega)^2H(\omega)=(\pi/T)[\mathrm{e}^{\mathrm{j}\omega T}+2+\mathrm{e}^{-\mathrm{j}\omega T}]-(\pi^2/T^2)H(\omega)\tag*{(1.2-2)\qquad（得 3 分）}
+\]
+由上式，进一步可得到
+\begin{align*}
+H(\omega)&=\frac{(\pi/T)[\mathrm{e}^{\mathrm{j}\omega T}+2+\mathrm{e}^{-\mathrm{j}\omega T}]}{(\pi/T)^2-\omega^2}
+=\frac{(\pi/T)\bigl(\mathrm{e}^{\mathrm{j}\frac{\omega T}{2}}+\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}\bigr)^2}{(\pi/T)^2-\omega^2}
+=\frac{(\pi/T)\cos^2(\omega T/2)}{(\pi/T)^2-\omega^2}\\
+&=\frac{(\pi/T)[1+\cos(\omega T)]}{(\pi/T)^2-\omega^2}\tag*{(1.2-3)\qquad（得 2 分）}
+\end{align*}
+
+方法 2：$h(t)$ 可以写成如下表达式：
+\[
+h(t)=\sin\Bigl[\frac{\pi}{T}(t+T)\Bigr]+2\sin\Bigl[\frac{\pi}{T}t\Bigr]+\sin\Bigl[\frac{\pi}{T}(t-T)\Bigr]\tag*{(1.2-4)（写出本式得 2 分）}
+\]
+由于 $\sin(\omega_0t)u(t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \dfrac{\omega_0}{s^2+\omega_0^2}$，$\Rex\{s\}>0$，\pts{写出本式得 3 分}
+
+利用拉氏变换的时移性质，(1.1-4) 式表示的 $h(t)$ 的拉氏变换像函数 $H(s)$ 如下，且 $h(t)$ 是有限持续期的时间函数，$H(s)$ 的收敛域至少是有限 S 平面，即有
+\[
+H(s)=\frac{(\pi/T)(\mathrm{e}^{sT}+2+\mathrm{e}^{-sT})}{s^2+(\pi/T)^2}\text{，}\quad s\in\text{有限 S 平面}\tag*{(1.2-5)\qquad（得 3 分）}
+\]
+$H(s)$ 的收敛域包含虚轴，故 $h(t)$ 的傅里叶变换 $H(\omega)$ 为
+\begin{align*}
+H(\omega)&=H(s)\Big|_{s=\mathrm{j}\omega}=\frac{(\pi/T)(\mathrm{e}^{\mathrm{j}\omega T}+2+\mathrm{e}^{-\mathrm{j}\omega})}{(\mathrm{j}\omega)^2+(\pi/T)^2}
+=\frac{(\pi/T)\cos^2(\omega T/2)}{(\pi/T)^2-\omega^2}\\
+&=\frac{(\pi/T)[1+\cos(\omega T)]}{(\pi/T)^2-\omega^2}\tag*{(1.2-6)\qquad（得 3 分）}
+\end{align*}
+上式的结果与 (1.2-3) 式的结果相同。
+
+说明：还可以用其他方法求 $H(\omega)$，如果用傅里叶正变换公式，通过积分运算，或者利用傅里叶变换其他性质，只要正确求得与 (1.2-3) 式同样结果，都可得到 10 分。
+
+进一步，由 (1.2-3) 式可以概画出系统的幅频响应 $|H(\omega)|$ 和相频响应 $\varphi(\omega)$ 如下：
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.65cm,font=\small,>=Latex]
+\draw[->] (-4.9,0) -- (5,0) node[below]{$\omega$};
+\draw (0,0) -- (0,2.6);
+\node[right] at (0,2.45) {$|H(\omega)|$};
+\draw[thick,domain=-4.6:4.6,samples=181] plot (\x,{(1+cos(180*\x))/abs(1-\x*\x)});
+\draw (-0.07,2) -- (0.07,2);
+\node[left] at (0,2.1) {$2T/\pi$};
+\draw (-0.07,0.667) -- (0.07,0.667);
+\node[right] at (0,0.85) {$2T/3\pi$};
+\foreach \u/\l in {-2/{-2\pi/T},-1/{-\pi/T},1/{\pi/T},2/{2\pi/T},3/{3\pi/T}}{
+  \draw (\u,0) -- (\u,0.08);
+  \node[below] at (\u,0) {$\l$};
+}
+\node[below] at (0,0) {$0$};
+\node at (-4.85,0.3) {$\cdots$};
+\node at (4.85,0.3) {$\cdots$};
+\node at (0,-1.1) {图 1.2-4};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=1.4cm,y=0.55cm,font=\small,>=Latex]
+\draw[->] (-4.9,0) -- (5,0) node[below]{$\omega$};
+\draw (0,-1.7) -- (0,1.9);
+\node[left] at (0,1.65) {$\varphi(\omega)$};
+\draw[thick] (-4.2,1) -- (-1,1) -- (-1,0);
+\draw[thick] (1,0) -- (1,-1) -- (4,-1);
+\draw (0,1) -- (0.1,1) node[right]{$\pi$};
+\draw (0,-1) -- (-0.1,-1) node[left]{$-\pi$};
+\foreach \u/\l in {-2/{-2\pi/T},-1/{-\pi/T},1/{\pi/T},2/{2\pi/T},3/{3\pi/T}}{
+  \draw (\u,0) -- (\u,0.12);
+  \node[below] at (\u,0) {$\l$};
+}
+\node[below left] at (0,0) {$0$};
+\node at (-4.7,0.45) {$\cdots$};
+\node at (4.35,-0.55) {$\cdots$};
+\node at (0,-2.4) {图 1.2-5};
+\end{tikzpicture}
+\end{center}
+\hfill（画对 $|H(\omega)|$ 和 $\varphi(\omega)$ 得 2 分）
+\end{examans}
+
+\item
+\begin{examq}
+某数字滤波器的方框图如下图\textbf{左图}所示，试求它的系统函数 $H(z)$ 及其收敛域，写出系统零、极点，并回答它是 \textbf{IIR}、还是 \textbf{FIR} 滤波器？进一步，求出它对下图\textbf{右图所示的周期输入信号} $\tilde{x}[n]$ 的响应或输出 $y[n]$。
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(base)]
+\coordinate (base) at (0,-0.6);
+\node[blk] (d1) at (1.4,0) {D};
+\node[blk] (d2) at (3.1,0) {D};
+\node[blk] (d3) at (4.8,0) {D};
+\foreach \d in {d1,d2,d3} \node[below=0pt of \d,font=\scriptsize] {单位延时};
+\node[adder] (a3) at (6.3,0) {$+$};
+\node[adder] (a1) at (2.25,-1.35) {$+$};
+\node[adder] (a2) at (3.95,-1.35) {$+$};
+\draw[->] (-0.2,0) node[above right]{$x[n]$} -- (d1);
+\draw[->] (d1) -- (d2);
+\draw[->] (d2) -- (d3);
+\draw[->] (d3) -- (a3);
+\node[sgn] at (5.85,-0.2) {$-$};
+\draw[->] (a3) -- (7.2,0);
+\node[below] at (7.0,-0.05) {$y[n]$};
+\fill (0.4,0) circle (1.2pt);
+\draw[->] (0.4,0) |- (a1);
+\node[sgn] at (1.85,-1.1) {$+$};
+\fill (2.25,0) circle (1.2pt);
+\draw[->] (2.25,0) -- (a1);
+\node[sgn] at (2.05,-0.85) {$-$};
+\draw[->] (a1) -- (a2);
+\fill (3.95,0) circle (1.2pt);
+\draw[->] (3.95,0) -- (a2);
+\draw[->] (a2) -| (a3);
+\node[sgn] at (6.1,-0.5) {$+$};
+\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[x=0.47cm,y=0.45cm,font=\small,baseline=(base)]
+\coordinate (base) at (0,-1.3);
+\draw (-5.6,0) -- (10.6,0);
+\node[below] at (10.4,-0.3) {$n$};
+\foreach \n/\v in {-4/2,-3/1,-2/0,-1/1,0/2,1/1,2/0,3/1,4/2,5/1,6/0,7/1,8/2,9/1}{
+  \draw (\n,0) -- (\n,\v);
+  \fill (\n,\v) circle (2.2pt);
+}
+\foreach \n in {-4,-2,-1,0,1,2,3,4,6,8} \node[below] at (\n,0) {$\n$};
+\node[right] at (0,2) {$2$};
+\node[right] at (1,1) {$1$};
+\node at (2.3,3.0) {$\tilde{x}[n]$};
+\node at (-5.4,0.5) {$\cdots$};
+\node at (10.1,0.5) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+由于离散时间单位延时的系统函数为 $z^{-1}$，因此，本小题滤波器的系统函数为
+\[
+H(z)=1-z^{-1}+z^{-2}-z^{-3}=(1-z^{-1})(1+z^{-2})\text{，}\quad |z|>0\tag*{(1.3-1)}
+\]
+\hfill（以上求对得 4 分）
+
+本系统有三个零点，即 $z_{1,2}=\pm\mathrm{j}$ 或 $z_{1,2}=\mathrm{e}^{\pm\mathrm{j}\pi/2}$，只有一个三阶极点，即 $p=0$。零、极点分布见图 1.3-1。\pts{零、极点写对或画对得 2 分}
+
+该滤波器是 FIR 滤波器\pts{回答正确得 1 分}
+\begin{center}
+\begin{tikzpicture}[scale=0.9,font=\small,>=Latex]
+\draw[->] (-1.1,0) -- (1.9,0);
+\node[below] at (1.75,0) {Re};
+\draw[->] (0,-1.5) -- (0,1.6);
+\node[right] at (0,1.5) {jIm};
+\node at (1.25,1.6) {Z平面};
+\draw (0,1) circle (2.8pt);
+\node[left] at (-0.08,1) {j};
+\draw (0,-1) circle (2.8pt);
+\node[left] at (-0.08,-1) {$-$j};
+\draw (1,0) circle (2.8pt);
+\node[below] at (1,-0.08) {$1$};
+\node at (0,0) {$\times$};
+\node[below left] at (0,0) {$0$};
+\draw[<-] (0.1,0.1) -- (0.55,0.55) node[above right]{三阶};
+\node at (0.3,-2.0) {图 1.3-1};
+\end{tikzpicture}
+\end{center}
+
+可以用变换域方法、或者时域方法求解在题图所示 $\tilde{x}[n]$ 输入时的滤波器输出 $y[n]$。
+
+\textbf{变换域方法：}$\tilde{x}[n]$ 是周期 $N=4$ 的周期序列，它可以如下展开成离散傅里叶级数
+\[
+\tilde{x}[n]=1+\cos(\pi n/2)=1+\mathrm{e}^{\mathrm{j}\pi n/2}+\mathrm{e}^{-\mathrm{j}\pi n/2}
+\]
+由于离散时间 LTI 系统对复指数序列 $\mathrm{e}^{\mathrm{j}\Omega_0n}$ 输入的响应为 $\tilde{H}(\Omega_0)\mathrm{e}^{\mathrm{j}\Omega_0n}$ 或 $H(\mathrm{e}^{\mathrm{j}\Omega_0})\mathrm{e}^{\mathrm{j}\Omega_0n}$，其中 $\tilde{H}(\Omega_0)=H(\mathrm{e}^{\mathrm{j}\Omega_0})$ 是系统的频率响应，即 Z 平面单位圆上的系统函数，\pts{得 2 分}
+
+由 (1.3-1) 式表示的系统函数及其零、极点可知 $H(\mathrm{e}^{\mathrm{j}0})=H(\mathrm{e}^{\pm\mathrm{j}\pi/2})=0$，\pts{得 2 分}
+
+因此，滤波器在 $\tilde{x}[n]$ 输入时的输出 $y[n]$ 为
+\[
+y[n]=1\times H(\mathrm{e}^{\mathrm{j}0})+0.5\times H(\mathrm{e}^{\mathrm{j}\pi/2})+0.5\times H(\mathrm{e}^{-\mathrm{j}\pi/2})=0\tag*{（得 4 分）}
+\]
+
+\textbf{时域方法：}由题图所示的数字滤波器结构或 (1.3-1) 式表示的系统函数，可以求得滤波器的单位冲激响应
+\[
+h[n]=\delta[n]-\delta[n-1]+\delta[n-2]-\delta[n-3]\tag*{(1.3-2)\qquad（得 2 分）}
+\]
+该滤波器在 $\tilde{x}[n]$ 输入时的输出为 $y[n]=\tilde{x}[n]*h[n]$，它是一个与 $\tilde{x}[n]$ 相同周期的周期序列，可以用列表计算 $y[n]=\tilde{x}[n]*h[n]$，计算表如下：
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|*{12}{c|}c|}
+\hline
+\rowcolor{gray!35}\diagbox[width=1.5cm,height=0.9cm]{$h[n]$}{$\tilde{x}[n]$} & $\cdots$ & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & $\cdots$\\
+\hline
+\cellcolor{gray!35}$1$ & & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & \\
+\hline
+\cellcolor{gray!35}$-1$ & & 0 & $-1$ & $-2$ & $-1$ & 0 & $-1$ & $-2$ & $-1$ & 0 & $-1$ & $-2$ & $-1$ & \\
+\hline
+\cellcolor{gray!35}$1$ & & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & 0 & 1 & 2 & 1 & \\
+\hline
+\cellcolor{gray!35}$-1$ & & 0 & $-1$ & $-2$ & $-1$ & 0 & $-1$ & $-2$ & $-1$ & 0 & $-1$ & $-2$ & $-1$ & \\
+\hline
+\end{tabular}
+\end{center}
+上表白色表格中每个反对角线行的数值相加就是 $y[n]$ 的响应序列值，由上表至少可以得到 $y[n]$ 的连续 9 个序列值都是零值，而 $y[n]$ 也是周期为 4 的周期序列，故所求的 $y[n]=0$，$-\infty<n<\infty$。这一结果与变换域方法求得的结果相同。\pts{得 6 分}
+
+另外，还可以用其他的时域卷积方法，
+
+例如，先得到 (1.3-2) 式，即 $h[n]=\delta[n]-\delta[n-1]+\delta[n-2]-\delta[n-3]$\pts{得 2 分}
+
+再由题图所示的 $\tilde{x}[n]$ 波形，可写出 $\tilde{x}[n]$ 的表达式为
+\[
+\tilde{x}[n]=\sum_{k=-\infty}^{\infty}\bigl(2\delta[n-4k]+\delta[n-4k-1]+\delta[n-4k-3]\bigr)\tag*{(1.3-3)\qquad（得 2 分）}
+\]
+计算 $\tilde{x}[n]$ 与 $h[n]$ 地卷积，得到 $y[n]=\tilde{x}[n]*h[n]=0$\pts{得 4 分}
+
+或者，利用卷积和运算的图解法，正确画出必要的有关图形，也可以求得 $y[n]=\tilde{x}[n]*h[n]=0$\pts{得 8 分}
+\end{examans}
+
+\item
+\begin{examq}
+试求下图所示序列 $x[n]$ 的 \textbf{Z} 变换 $X(z)$，并概画出 $X(z)$ 的零、极点分布和收敛域。
+\begin{center}
+\begin{tikzpicture}[x=0.2cm,y=0.65cm,font=\small]
+\draw (-10.5,0) -- (40.5,0);
+\node[below] at (40,-0.05) {$n$};
+\foreach \n in {-9,...,38}{
+  \pgfmathtruncatemacro{\v}{ifthenelse(\n<0,0,ifthenelse(mod(floor(\n/4),2)==0,1,0))}
+  \ifnum\v=1
+    \draw (\n,0) -- (\n,1); \fill (\n,1) circle (1.7pt);
+  \else
+    \fill (\n,0) circle (1.7pt);
+  \fi
+}
+\foreach \n in {0,4,8,12,16} \node[below] at (\n,0) {$\n$};
+\node[left] at (-0.3,1) {$1$};
+\node at (4,1.5) {$x[n]$};
+\node at (38.5,0.5) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$x[n]$ 可以写成为 $x[n]=\displaystyle\sum_{k=0}^{\infty}(-1)^ku[n-4k]$\pts{得 3 分}
+
+因为 $u[n]\ \xleftrightarrow{\ \ Z\ \ }\ \dfrac{1}{1-z^{-1}}$，$|z|>1$，\pts{得 2 分}
+
+利用 Z 变换的线性性质和时移性质，$x[n]$ 的 Z 变换为
+\begin{align*}
+X(z)&=\sum_{k=0}^{\infty}(-1)^k\frac{z^{-4k}}{1-z^{-1}}=\frac{1}{1-z^{-1}}\sum_{k=0}^{\infty}(-z^{-4})^k\\
+&=\frac{1}{(1-z^{-1})(1+z^{-4})}\text{，}\quad |z|>1\tag*{(1.4-1)\qquad（得 5 分）}
+\end{align*}
+$X(z)$ 有 4 个一阶复极点 $p_i=\mathrm{e}^{\mathrm{j}\frac{(2i-1)}{4}\pi}$，$i=1,2,3,4$，一个一阶实极点 $p_5=1$；只有一个 5 阶零点 $z=0$。$X(z)$ 在 Z 平面上的零、极点分布如图 1.4-1 所示。\pts{写对或画对零、极点得 5 分}
+\begin{center}
+\begin{tikzpicture}[scale=1.1,font=\small,>=Latex]
+\draw[->] (-1.6,0) -- (1.8,0);
+\node[below] at (1.65,-0.05) {Re};
+\draw[->] (0,-1.5) -- (0,1.6);
+\node[right] at (0,1.5) {jIm};
+\node at (1.35,1.5) {Z平面};
+\draw (0,0) circle (1);
+\node at (45:1) {$\times$};
+\node at (135:1) {$\times$};
+\node at (225:1) {$\times$};
+\node at (315:1) {$\times$};
+\node at (1,0) {$\times$};
+\node at (45:1.42) {$\mathrm{e}^{\mathrm{j}\pi/4}$};
+\node at (135:1.42) {$\mathrm{e}^{\mathrm{j}3\pi/4}$};
+\node at (225:1.42) {$\mathrm{e}^{\mathrm{j}5\pi/4}$};
+\node at (315:1.42) {$\mathrm{e}^{\mathrm{j}7\pi/4}$};
+\node[above right] at (1,0) {$1$};
+\draw[fill=white] (0,0) circle (2.6pt);
+\node at (-0.38,0.25) {五阶};
+\node[below left] at (0,0) {$0$};
+\node at (0,-1.95) {图 1.4-1};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+可以运用\textbf{一个} $N$ 点 \textbf{FFT} 程序同时计算两个 $N$ 点的\textbf{不同实序列} $x_1[n]$ 和 $x_2[n]$ 的 \textbf{DFT} $X_1(k)$ 和 $X_2(k)$，试简述这一\textbf{计算方法和计算框图}，并推导相应的运算公式。
+\end{examq}
+\begin{examans}
+由于 $N$ 点的 FFT 程序可以计算一个 $N$ 点复序列 $x[n]$ 的 DFT 系数 $X(k)$，因此，用一个 $N$ 点 FFT 程序同时计算两个 $N$ 点实序列 $x_1[n]$ 和 $x_2[n]$ 的 DFT 的方法如下：首先令：
+\[
+x_1[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X_1(k)\text{ 和 }x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X_2(k)\text{，及 }x[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)
+\]
+，把两个 $N$ 点实序列 $x_1[n]$ 和 $x_2[n]$ 分别作为实部和虚部，构成一个 $N$ 点复序列 $x[n]$，即
+\[
+x[n]=x_1[n]+\mathrm{j}x_2[n]\tag*{(1.5-1)\qquad（得 1 分）}
+\]
+根据 DFT 的线性性质，则有
+\begin{align*}
+x[n]=x_1[n]+\mathrm{j}x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)&=\mathrm{DFT}\{x_1[n]\}+\mathrm{j}\times\mathrm{DFT}\{x_2[n]\}\\
+&=X_1(k)+\mathrm{j}X_2(k)\tag*{(1.5-2)\qquad（得 2 分）}
+\end{align*}
+又上式右边可以看出：$X_1(k)$ 是 $X(k)$ 的实部序列，$X_2(k)$ 是 $X(k)$ 的实部序列（原文如此），并根据 DFT 的有关对称性质，可以得到
+\begin{align*}
+&X_1(k)=\Rex\{X(k)\}=0.5\{X(k)+X^*(N-k)\}\qquad k=0,1,2\cdots N-1\tag*{(1.5-3)\qquad（得 4 分）}\\
+\text{和}\quad&X_2(k)=\operatorname{Im}\{X(k)\}=-0.5\mathrm{j}\{X(k)-X^*(N-k)\}\qquad k=0,1,2\cdots N-1\tag*{(1.5-4)\qquad（得 4 分）}
+\end{align*}
+上面两式中的上标 $*$ 表示取共轭运算（下同）。
+
+用一个 $N$ 点 FFT 程序同时计算两个 $N$ 点实序列 $x_1[n]$、$x_2[n]$ 的 DFT $X_1(k)$、$X_2(k)$ 的计算框图如图 1.5-1 所示。\pts{画对得 4 分}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+\node[adder] (A) at (2.2,0) {$+$};
+\node[draw,fill=gray!35,align=center,inner sep=2pt,font=\footnotesize] (F) at (3.9,0) {$N$ 点\\DFT\\程序};
+\node[draw,align=center,inner sep=2pt,font=\footnotesize] (C) at (7.1,-1.0) {共轭\\反转并\\移位 $N$};
+\node[adder] (U) at (10.6,1.0) {$+$};
+\node[adder] (L) at (10.6,-1.0) {$+$};
+\draw[->] (0,0.8) node[left]{$x_1[n]$} -| (A);
+\draw[->] (0,-0.8) node[left]{$x_2[n]$} -- (1.3,-0.8);
+\node[above] at (1.3,-0.8) {j};
+\draw[->] (1.3,-0.8) -| (A);
+\draw[->] (A) -- (F);
+\node[above] at (2.85,0) {$x[n]$};
+\draw[->] (F) -- (5.9,0);
+\node[above] at (5.15,0) {$X(k)$};
+\draw (5.9,1.0) -- (5.9,-1.0);
+\draw[->] (5.9,1.0) -- (U);
+\node[below] at (7.2,1.0) {$0.5X(k)$};
+\draw[->] (5.9,-1.0) -- (C);
+\node[below left] at (5.95,-1.0) {$0.5$};
+\draw[->] (C) -- (L);
+\node[below] at (8.5,-1.0) {$0.5X^*(N-k)$};
+\draw[->] (9.3,1.0) -- (L);
+\draw[->] (9.3,-1.0) -- (U);
+\node[sgn] at (10.35,-0.55) {$+$};
+\node[sgn] at (10.2,-1.25) {$-$};
+\draw[->] (U) -- (12.2,1.0) node[right]{$X_1(k)$};
+\draw[->] (L) -- (12.2,-1.0) node[right]{$X_2(k)$};
+\node[above] at (11.5,-1.0) {$-\mathrm{j}$};
+\node at (6.8,-2.1) {图 1.5-1};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{二、（共 20 分）}
+\begin{examq}
+某个稳定的连续时间 LTI 系统的系统函数为 $H(s)=\dfrac{3s-0.5}{(s^2+0.5s-1.5)\mathrm{e}^{2s}}$，
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+试确定其收敛域和零、极点分布，并求出该系统的单位冲激响应 $h(t)$；（10 分）
+\end{examq}
+\begin{examans}
+该稳定 LTI 系统的系统函数为 $H(s)=\dfrac{3s-0.5}{(s-1)(s+1.5)}\mathrm{e}^{-2s}$，它的零、极点如图 2.1-1 所示，由于系统稳定，系统函数的收敛域必须包含虚轴，故 $H(s)$ 的收敛域 $R_h$ 为图 2.1-1 中灰色区域，即 $-1.5<\Rex\{s\}<1$。\pts{到此得 3 分}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,font=\small,>=Latex,baseline=(cap.base)]
+\fill[gray!35] (-1.5,-1.3) rectangle (1,1.6);
+\draw[densely dashed] (-1.5,-1.3) -- (-1.5,1.6);
+\draw[densely dashed] (1,-1.3) -- (1,1.6);
+\draw[->] (-2.2,0) -- (2.4,0);
+\node[below] at (2.25,-0.1) {$\sigma$};
+\draw[->] (0,-1.3) -- (0,1.75);
+\node[right] at (0,1.45) {$\mathrm{j}\omega$};
+\node at (-0.8,1.3) {S平面};
+\node at (-1.5,0) {$\times$};
+\node at (1,0) {$\times$};
+\draw[fill=white] (5/3,0) circle (2.6pt);
+\node[below] at (-1.75,-0.05) {$-\frac{3}{2}$};
+\node[below right] at (0.95,0) {$1$};
+\node[above left] at (0,0) {$0$};
+\node[above] at (5/3,0.1) {$\frac{5}{3}$};
+\node (cap) at (0,-1.9) {图 2.1-1};
+\end{tikzpicture}\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.8,font=\small,>=Latex,baseline=(cap.base)]
+\fill[gray!35] (-1,-1.3) rectangle (1.5,1.6);
+\draw[densely dashed] (-1,-1.3) -- (-1,1.6);
+\draw[->] (-2.2,0) -- (2.4,0);
+\node[below] at (2.25,-0.1) {$\sigma$};
+\draw[->] (0,-1.3) -- (0,1.75);
+\node[right] at (0,1.45) {$\mathrm{j}\omega$};
+\node at (0.75,1.2) {S平面};
+\node at (-1.5,0) {$\times$};
+\node at (-1,0) {$\times$};
+\draw[fill=white] (5/3,0) circle (2.6pt);
+\node[below] at (-1.75,-0.05) {$-\frac{3}{2}$};
+\node[above left] at (-1.0,0.05) {$-1$};
+\node[below left] at (0,0) {$0$};
+\node[above] at (5/3,0.1) {$\frac{5}{3}$};
+\node (cap) at (0,-1.9) {图 2.1-2};
+\end{tikzpicture}
+\end{center}
+系统的单位冲激响应 $h(t)$ 是 $\{H(s),\ R_h\}$ 的反拉氏变换可以写成
+\[
+H(s)=H_0(s)\mathrm{e}^{-2s}\text{，}\ -1.5<\Rex\{s\}<1\text{ 其中，}\mathrm{e}^{-2s}\text{ 的反拉氏变换是 }\delta(t-2)\text{，}\tag*{（得 1 分）}
+\]
+$H_0(s)=\dfrac{3s-0.5}{(s-1)(s+1.5)}$，$-1.5<\Rex\{s\}<1$ 的反拉氏变换 $h_0(t)$ 可以用部分分式展开法求，
+\begin{align*}
+H_0(s)&=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5<\Rex\{s\}<1\Bigr\}\\
+&=\Bigl\{\frac{1}{s-1}+\frac{2}{s-1.5},\quad -1.5<\Rex\{s\}<1\Bigr\}\quad\text{（原文如此）}\\
+&=\Bigl\{\frac{1}{s-1},\quad \Rex\{s\}<1\Bigr\}+\Bigl\{\frac{2}{s+1.5},\quad 1.5<\Rex\{s\}\Bigr\}\tag*{（得 3 分）}
+\end{align*}
+利用拉氏变换对：
+\[
+\mathrm{e}^{-at}u(t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \frac{1}{s+a},\quad \Rex\{s\}>-a
+\qquad\text{和}\qquad
+-\mathrm{e}^{-at}u(-t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \frac{1}{s+a},\quad \Rex\{s\}<-a
+\]
+可以求得 $h_0(t)=2\mathrm{e}^{-1.5t}u(t)-\mathrm{e}^{t}u(-t)$\pts{得 2 分}
+
+再利用拉氏变换的时域卷积性质，求得
+\[
+h(t)=h_0(t)*\delta(t-2)=2\mathrm{e}^{-1.5(t-2)}u(t-2)-\mathrm{e}^{t-2}u(-t+2)\tag*{(2.1-1)\qquad（得 1 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+该系统\textbf{因果（或能实现）}吗？若不能实现，请设计一个与它的幅度频率特性完全相同的连续时间因果稳定滤波器，画出其用连续时间相加器、数乘器和积分器的并联实现结构的方框图或信号流图，并写出其微分方程表示。（10 分）
+\end{examq}
+\begin{examans}
+由 (2.1-1) 式可知，$h(t)\ne 0$，$t<0$，故这个连续时间 LTI 系统非因果，也就不可能用三种连续时间基本单元（相加器、数乘器和积分器）来实现。\pts{得 1 分}
+
+只要把图 2.1-1 中的 $s=1$ 的一阶极点移到 $s=-1$，收敛域改成 $\Rex\{s\}>1$，如图 2.1-2 所示，就设计出与原系统幅频特性完全相同、且既因果又稳定，这个因果稳定滤波器的系统函数为
+\[
+H_1(s)=\frac{3s-0.5}{(s+1)(s+1.5)}\text{，}\quad \Rex\{s\}>1\tag*{(2.1-2)\qquad（得 3 分）}
+\]
+为了要把 $H_1(s)$ 用并联结构实现，需将上式的 $H_1(s)$ 部分分式展开成
+\[
+H_1(s)=\frac{10}{s+1.5}-\frac{7}{s+1}\tag*{(2.1-3)\qquad（得 2 分）}
+\]
+按照上式，本小题所要求的滤波器用连续时间数乘器、相加器和经济区（原文如此）组成的并联结构实现的，方框图或信号流图分别如图 2.2-1 或图 2.2-2 所示，\pts{只要画对其中一个得 4 分}
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(cap.base)]
+\node[adder] (A1) at (1.6,1) {$+$};
+\node[adder] (A2) at (1.6,-1) {$+$};
+\node[blk] (D1) at (2.9,1) {D};
+\node[blk] (D2) at (2.9,-1) {D};
+\node[adder] (S) at (5.6,0) {$+$};
+\draw (-0.2,0) node[above right]{$x(t)$} -- (0.6,0);
+\draw[->] (0.6,0) |- (A1);
+\draw[->] (0.6,0) |- (A2);
+\draw[->] (A1) -- (D1);
+\draw[->] (A2) -- (D2);
+\draw[->] (D1) -- (4.3,1);
+\draw (4.3,1) -| (5.6,0.6);
+\draw[->] (5.6,0.6) -- (S);
+\node[below] at (4.25,1) {$10$};
+\draw[->] (D2) -- (4.3,-1);
+\draw (4.3,-1) -| (5.6,-0.6);
+\draw[->] (5.6,-0.6) -- (S);
+\node[below] at (4.25,-1) {$-7$};
+\draw[->] (3.85,1) -- (3.85,0.35) -- (2.4,0.35) -- (A1.south east);
+\node[above] at (2.85,0.35) {$-1.5$};
+\draw[->] (3.85,-1) -- (3.85,-1.65) -- (2.4,-1.65) -- (A2.south east);
+\node[above] at (2.85,-1.65) {$-1$};
+\draw[->] (S) -- (6.6,0);
+\node[above] at (6.3,0.05) {$y(t)$};
+\node (cap) at (3.2,-2.3) {图 2.2-1\quad 方框图};
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(cap.base)]
+\tikzset{nd/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.2pt}}
+\coordinate (X) at (0,0);
+\coordinate (n1) at (1.1,0);
+\coordinate (a1) at (2.1,0.9);
+\coordinate (a2) at (4.0,0.9);
+\coordinate (b1) at (2.1,-0.9);
+\coordinate (b2) at (4.0,-0.9);
+\coordinate (o) at (5.2,0);
+\coordinate (Y) at (6.2,0);
+\draw (X) -- (n1) -- (a1);
+\draw (n1) -- (b1);
+\draw[midarrow] (a1) -- node[above]{$s^{-1}$} (a2);
+\draw[midarrow] (b1) -- node[above]{$s^{-1}$} (b2);
+\draw[midarrow] (a2) to[out=-90,in=-90,looseness=1.1] node[above,pos=0.5]{$-1.5$} (a1);
+\draw[midarrow] (b2) to[out=-90,in=-90,looseness=1.1] node[above,pos=0.5]{$-1$} (b1);
+\draw[midarrow] (a2) -- node[above right]{$10$} (o);
+\draw[midarrow] (b2) -- node[below right]{$-7$} (o);
+\draw (o) -- (Y);
+\foreach \p in {X,n1,a1,a2,b1,b2,o,Y} \node[nd] at (\p) {};
+\node[left] at (X) {$X(s)$};
+\node[right] at (Y) {$Y(s)$};
+\node (cap) at (3.1,-2.3) {图 2.2-2\quad 信号流图};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{三、试求下列两小题（共 20 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+某连续时间系统的输入输出信号变换关系为 $y(t)=\displaystyle\int_0^1x(t-\tau)\,\mathrm{d}\tau$，试确定该系统是否线性？是否时不变？是否因果？是否稳定？若是线性时不变系统，试求出它的单位冲激响应 $h(t)$，并概画出 $h(t)$ 的波形。（9 分）
+\end{examq}
+\begin{examans}
+系统输入输出关系可写为
+\[
+y(t)=\int_0^1x(t-\tau)\,\mathrm{d}\tau=\int_{-\infty}^{\infty}[u(\tau)-u(\tau-1)]x(t-\tau)\,\mathrm{d}\tau=x(t)*[u(t)-u(t-1)]\tag*{（得 3 分）}
+\]
+因此，它是一个 LTI 系统，即既满足线性，又满足时不变性，\pts{得 2 分}
+
+且这个 LTI 系统的单位冲激响应 $h(t)=u(t)-u(t-1)$，\pts{得 1 分}
+
+其波形如图 3.1-1 所示，\pts{波形画对得 1 分}
+
+由于 $h(t)=0$，$t<0$，故它是因果的 LTI 系统。\pts{得 1 分}
+
+由图 3.1-1 可知，$h(t)$ 绝对可积，故它是稳定的 LTI 系统。\pts{得 1 分}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm,font=\small,>=Latex]
+\draw[->] (-0.6,0) -- (2,0) node[below]{$t$};
+\draw (0,-0.1) -- (0,1.4);
+\node[left] at (0,1.25) {$h(t)$};
+\draw[thick] (0,1) -- (1,1) -- (1,0);
+\node[above right] at (0,1) {$1$};
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node at (0.7,-0.85) {图 3.1-1};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+现已知该系统的输入为 $x(t)=\displaystyle\sum_{n=0}^{\infty}(-1)^nx_0(t-2n)$，其中 $x_0(t)=\begin{cases}\sin\pi t, & 0\le t\le 1\\ 0, & t<0,\ t>1\end{cases}$，试用\textbf{时域卷积的方法}求出系统的输出 $y(t)$，并概画出 $x(t)$ 和 $y(t)$ 的波形。（11 分）
+\end{examq}
+\begin{examans}
+已知系统的输入 $x(t)$ 为
+\[
+x(t)=\sum_{n=0}^{\infty}(-1)^nx_0(t-2n)\text{，其中 }x_0(t)=\begin{cases}\sin\pi t, & 0\le t\le 1\\ 0, & t<0,\ t>1\end{cases}
+\]
+它的波形如图 3.2-1 所示。（波形画对得 2 分）$x(t)$ 通过该系统的输出为
+\[
+y(t)=x(t)*h(t)=x(t)*[u(t)-u(t-1)]=x(t)*u(t)-x(t)*u(t-1)\tag*{(3.2-1)\qquad（得 2 分）}
+\]
+令：$y_0(t)=x(t)*u(t)=\displaystyle\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau$\pts{上式得 1 分}
+
+它的波形如图 3.2-2 所示\pts{波形画对得 1 分}
+
+且有，$x(t)*u(t-1)=y_0(t-1)$\pts{上式得 1 分}
+
+因此，系统输出 $y(t)$ 可表示为 $y(t)=y_0(t)-y_0(t-1)$，$y(t)$ 的波形如图 3.2-3 所示\pts{波形画对得 2 分}
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.65cm,font=\small,>=Latex]
+\draw[->] (-1.5,0) -- (8,0) node[below]{$t$};
+\draw (0,-1.4) -- (0,1.5);
+\node[left] at (-0.05,1.45) {$h(t)$};
+\foreach \k/\s in {0/1,2/-1,4/1,6/-1}
+  \draw[thick,domain=\k:\k+1,samples=31] plot (\x,{\s*sin(180*(\x-\k))});
+\draw (-0.07,1) -- (0.07,1); \node[right] at (0.05,1.1) {$1$};
+\draw (-0.07,-1) -- (0.07,-1); \node[left] at (0,-1) {$-1$};
+\node[below left] at (0,0) {$0$};
+\foreach \t in {1,4,5} \node[below] at (\t,0) {$\t$};
+\node[below left] at (2,0.05) {$2$};
+\node[below right] at (3,0.05) {$3$};
+\node[below left] at (6,0.05) {$6$};
+\node at (7.6,0.35) {$\cdots$};
+\draw[<-] (0.85,0.55) -- (1.4,1.1) node[above right]{\scriptsize 半波正弦};
+\node at (3.5,-2) {图 3.2-1};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.85cm,y=0.65cm,font=\small,>=Latex]
+\draw[->] (-1.5,0) -- (8,0) node[below]{$t$};
+\draw (0,-0.2) -- (0,1.6);
+\node[left] at (-0.05,1.45) {$y_0(t)$};
+\draw[thick,domain=0:1,samples=25] plot (\x,{(1-cos(180*\x))/2});
+\draw[thick] (1,1) -- (2,1);
+\draw[thick,domain=2:3,samples=25] plot (\x,{(1+cos(180*(\x-2)))/2});
+\draw[thick] (3,0) -- (4,0);
+\draw[thick,domain=4:5,samples=25] plot (\x,{(1-cos(180*(\x-4)))/2});
+\draw[thick] (5,1) -- (6,1);
+\draw[thick,domain=6:7,samples=25] plot (\x,{(1+cos(180*(\x-6)))/2});
+\draw (-0.07,1) -- (0.07,1); \node[right] at (0.02,1.15) {$1/\pi$};
+\foreach \t in {0,1,2,3,4,5,6} {\draw (\t,0) -- (\t,0.08); \node[below] at (\t,0) {$\t$};}
+\node at (7.6,0.35) {$\cdots$};
+\node at (3.5,-1.0) {图 3.2-2};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.85cm,y=0.65cm,font=\small,>=Latex]
+\draw[->] (-1.5,0) -- (8,0) node[below]{$t$};
+\draw (0,-1.2) -- (0,1.6);
+\node[left] at (-0.05,1.45) {$y(t)$};
+\draw[thick,domain=0:2,samples=41] plot (\x,{(1-cos(180*\x))/2});
+\draw[thick,domain=2:4,samples=41] plot (\x,{-(1-cos(180*\x))/2});
+\draw[thick,domain=4:6,samples=41] plot (\x,{(1-cos(180*\x))/2});
+\draw[thick,domain=6:7.3,samples=31] plot (\x,{-(1-cos(180*\x))/2});
+\draw (-0.07,1) -- (0.07,1); \node[right] at (0.02,1.15) {$1/\pi$};
+\node[below] at (0,0) {$0$};
+\foreach \t in {1,5} \node[below] at (\t,0) {$\t$};
+\foreach \t in {2,4,6} \node[below left] at (\t,0.05) {$\t$};
+\node[above] at (3,0) {$3$};
+\node at (7.6,0.35) {$\cdots$};
+\draw[<-] (1.45,0.6) -- (1.9,1.1) node[above right]{\scriptsize 升余弦脉冲};
+\node at (3.5,-1.8) {图 3.2-3};
+\end{tikzpicture}
+\end{center}
+$y(t)$ 可写成 $y(t)=\dfrac{1}{\pi}\displaystyle\sum_{k=0}^{\infty}(-1)^k(1-\cos\pi t)\bigl[u(t-2k)-u(t-2k-2)\bigr]$\pts{得 2 分}
+\end{examans}
+\end{enumerate}
+
+\section*{四、（共 35 分）}
+\begin{examq}
+两个连续时间\textbf{实能量受限}信号 $x_1(t)$ 和 $x_2(t)$，已知 $x_1(t)$ 的最高频率分量为 2000 Hz，$x_2(t)$ 的最高频率分量为 1000 Hz。对于如下 $y_i(t)$，$i=1,2,3,4$，试求：
+
+\makebox[0.5\linewidth][l]{a)\ \ $y_1(t)=x_1(t)x_2(t)$}b)\ \ $y_2(t)=x_1(t)+x_2(t)\cos(6000\pi t)$
+
+c)\ \ $y_3(t)=R_{x_1x_2}(t)$，即 $y_3(t)$ 是 $x_1(t)$ 和 $x_2(t)$ 的互相关函数
+
+d)\ \ $y_4(t)=[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)$，其中 $h(t)=\begin{cases}4000, & |t|<0.125\,\mathrm{ms}\\ 0, & |t|>0.125\,\mathrm{ms}\end{cases}$
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+若 $y_i(t)$，$i=1,2,3,4$，分别用周期冲激串抽样，试确定为确保它们不产生混叠（即临界抽样），各自的\textbf{最大抽样间隔} $T_{i\max}$，$i=1,2,3,4$，是多少 ms。（18 分）
+\end{examq}
+\begin{examans}
+令：$x_1(t)$ 和 $x_2(t)$ 的带限频谱分别为 $X_1(\omega)$ 和 $X_2(\omega)$，且有 $X_1(\omega)=0$，$|\omega|>2\pi f_{M1}$，和 $X_2(\omega)=0$，$|\omega|>2\pi f_{M2}$，其中，$f_{M1}=2000$ Hz，和 $f_{M2}=1000$ Hz，
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.9cm,font=\scriptsize,baseline=(cap.base)]
+\draw (-5.2,0) -- (5.2,0);
+\node[below right] at (4.9,0) {$\omega$};
+\draw (0,0) -- (0,1.3);
+\node[right] at (0,1.25) {$X_1(\omega)$};
+\draw[thick] (-4,0) -- (0,1) -- (4,0);
+\node[left] at (0,1.05) {$1$};
+\node[below] at (-4,0) {$-4000\pi$};
+\node[below] at (0,0) {$0$};
+\node[below] at (4,0) {$4000\pi$};
+\node (cap) at (2,-0.9) {\small 图 4.1-1};
+\end{tikzpicture}\hspace{8mm}
+\begin{tikzpicture}[x=0.42cm,y=0.9cm,font=\scriptsize,baseline=(cap.base)]
+\draw (-3.5,0) -- (3.8,0);
+\node[below right] at (3.5,0) {$\omega$};
+\draw (0,0) -- (0,1.3);
+\node[right] at (0,1.25) {$X_2(\omega)$};
+\draw[thick,domain=-2:2,samples=61] plot (\x,{sqrt(max(0,1-(\x/2)^2))});
+\node[left] at (0,1.1) {$1$};
+\node[below] at (-2.2,0) {$-2000\pi$};
+\node[below] at (0,0) {$0$};
+\node[below] at (2.4,0) {$2000\pi$};
+\node (cap) at (0,-0.9) {\phantom{图}};
+\end{tikzpicture}
+\end{center}
+
+在本题下面的解题中，假设 $X_1(\omega)$ 和 $X_2(\omega)$ 分别具有图 4.1-1 所示的三角和半圆形频谱。
+
+a) 对于 $y_1(t)=x_1(t)x_2(t)$，根据傅里叶变换的频域卷积性质，它的频谱 $Y_1(\omega)$ 也是带限频谱，
+\[
+Y_1(\omega)=(1/2\pi)X_1(\omega)*X_2(\omega)=0\text{，}\ |\omega|>2\pi(f_{M1}+f_{M2})=6000\pi\tag*{(4.1-1)\qquad（得 2 分）}
+\]
+因此，对 $y_1(t)$ 抽样不产生混叠的最大抽样间隔 $T_{1\max}=1/(2\times 3000)=1/6$ ms\pts{得 1 分}
+
+b) 对于 $y_2(t)=x_1(t)+x_2(t)\cos(6000\pi t)$，它的傅里叶变换 $Y_2(\omega)$ 为
+\[
+Y_2(\omega)=X_1(\omega)+0.5[X_2(\omega+6000\pi)+X_2(\omega-6000\pi)]\tag*{(4.1-2)\qquad（得 1 分）}
+\]
+它的频谱 $Y_2(\omega)$ 也是带限的，如图 4.1-2 所示。\pts{$Y_2(\omega)$ 画对得 1 分}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=1.0cm,font=\small]
+\draw (-9.5,0) -- (9.5,0);
+\node[below] at (9.3,0) {$\omega$};
+\draw (0,0) -- (0,1.3);
+\node[right] at (0,1.25) {$X_1(\omega)$};
+\draw[thick] (-4,0) -- (0,1) -- (4,0);
+\draw[thick,domain=-8:-4,samples=61] plot (\x,{0.5*sqrt(max(0,1-((\x+6)/2)^2))});
+\draw[thick,domain=4:8,samples=61] plot (\x,{0.5*sqrt(max(0,1-((\x-6)/2)^2))});
+\node[left] at (0,1.05) {$1$};
+\node[below] at (-6.4,0) {$-6000\pi$};
+\node[below] at (-3.8,0) {$-4000\pi$};
+\node[below] at (0,0) {$0$};
+\node[below] at (3.9,0) {$4000\pi$};
+\node[below] at (6.1,0) {$6000\pi$};
+\node[below] at (8.3,0) {$8000\pi$};
+\node at (0,-0.85) {图 4.1-2};
+\end{tikzpicture}
+\end{center}
+并有
+\[
+Y_2(\omega)=0\text{，}\ |\omega|>2\pi(3000+f_{M2})=8000\pi\tag*{(4.1-3)\qquad（得 1 分）}
+\]
+因此，对 $y_2(t)$ 抽样不产生混叠的最大抽样间隔 $T_{2\max}=1/(2\times 4000)=0.125$ ms\pts{得 1 分}
+
+c) 对于 $y_3(t)=R_{x_1x_2}(t)$，它的傅里叶变换 $Y_3(\omega)$ 为
+\[
+Y_3(\omega)=X_1(\omega)X_2^*(\omega)\tag*{(4.1-4)\qquad（得 2 分）}
+\]
+由于 $X_2^*(\omega)$ 不改变频谱的宽度，且两个相互重叠的带限频谱相乘，由窄的宽度决定，故
+\[
+Y_3(\omega)=0\text{，}\ |\omega|>2\pi f_{M2}=2000\pi\tag*{(4.1-5)\qquad（得 1 分）}
+\]
+因此，对 $y_3(t)$ 抽样不产生混叠的最大抽样间隔 $T_{3\max}=1/(2\times 1000)=0.5$ ms\pts{得 1 分}
+
+d) 对于 $y_4(t)=[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)$，
+
+其中，令：$x_0(t)=x_1(t)*h(t)$，根据傅里叶变换的时域卷积性质，$x_0(t)$ 的频谱为
+
+\quad$X_0(\omega)=X_1(\omega)H(\omega)$，其中 $H(\omega)=\mathrm{Sa}(0.25\times 10^{-3}\omega)$ 是 $h(t)$ 的傅里叶变换，\pts{得 1 分}
+
+$H(\omega)$ 和 $X_0(\omega)$ 分别如图 4.1-3 和图 4.1-4 所示。\pts{$H(\omega)$ 和 $X_0(\omega)$ 画对得 1 分}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=1.0cm,font=\small,baseline=(cap.base),
+  declare function={Sa(\u)=sin(22.5*\u)/(0.125*pi*\u);}]
+\draw (-11.5,0) -- (12,0);
+\node[below] at (11.6,0) {$\omega$};
+\draw (0,0) -- (0,1.3);
+\node[right] at (0,1.25) {$H(\omega)$};
+\draw[thick,domain=-11:11,samples=100] plot (\x,{Sa(\x)});
+\node[left] at (0,0.9) {$1$};
+\node[below] at (-8,0) {$-8000\pi$};
+\node[below] at (0,0) {$0$};
+\node[below] at (8,0) {$8000\pi$};
+\node (cap) at (0,-0.8) {图 4.1-3};
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}[x=0.36cm,y=1.0cm,font=\small,baseline=(cap.base),
+  declare function={Sa(\u)=sin(22.5*\u)/(0.125*pi*\u); xz(\u)=(1-abs(\u)/4)*Sa(\u);}]
+\draw (-5.5,0) -- (6,0);
+\node[below] at (5.7,0) {$\omega$};
+\draw (0,0) -- (0,1.3);
+\node[right] at (0,1.25) {$X_0(\omega)$};
+\draw[thick,domain=-4:-0.001,samples=40] plot (\x,{xz(\x)});
+\draw[thick,domain=0.001:4,samples=40] plot (\x,{xz(\x)});
+\node[left] at (0,1.05) {$1$};
+\node[below] at (-4,0) {$-4000\pi$};
+\node[below] at (0,0) {$0$};
+\node[below] at (4,0) {$4000\pi$};
+\node (cap) at (0,-0.8) {图 4.1-4};
+\end{tikzpicture}
+\end{center}
+由此，并根据傅里叶变换的调制性质，$y_4(t)$ 的 $Y_4(\omega)$ 为\pts{下式写对得 2 分}
+\[
+Y_4(\omega)=0.5[X_0(\omega+8000\pi)+X_0(\omega-8000\pi)]+\mathrm{j}[X_2(\omega+8000\pi)-X_2(\omega+8000\pi)]\tag*{(4.1-6)}
+\]
+上式中的实部和虚部分别如图 4.1-5 和图 4.1-6 所示，\pts{画对得 1 分}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=1.6cm,font=\small,>=Latex,
+  declare function={Sa(\u)=sin(22.5*\u)/(0.125*pi*\u); xz(\u)=(1-abs(\u)/4)*Sa(\u);}]
+\draw (-14.5,0) -- (15,0);
+\node[below] at (14.6,0) {$\omega$};
+\draw (0,0) -- (0,0.75);
+\foreach \c in {-8,8}{
+  \draw[thick,domain=\c-4:\c-0.001,samples=40] plot (\x,{0.5*xz(\x-\c)});
+  \draw[thick,domain=\c+0.001:\c+4,samples=40] plot (\x,{0.5*xz(\x-\c)});
+}
+\draw (0,0.5) -- (-0.2,0.5) node[left]{$0.5$};
+\foreach \u/\l in {-12/-12000\pi,-8/-8000\pi,-4/-4000\pi,4/4000\pi,8/8000\pi,12/12000\pi}
+  \node[below] at (\u,0) {$\l$};
+\node[below] at (0,0) {$0$};
+\draw[->] (-5.8,0.62) -- (-7.5,0.38);
+\node[above] at (-5.0,0.6) {$0.5X_0(\omega+8000\pi)$};
+\draw[->] (5.5,0.62) -- (7.4,0.38);
+\node[above] at (6.0,0.6) {$0.5X_0(\omega+8000\pi)$};
+\node at (0,-0.5) {图 4.1-5};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.36cm,y=1.6cm,font=\small,>=Latex]
+\draw (-14.5,0) -- (15,0);
+\node[below] at (14.6,0) {$\omega$};
+\draw (0,-0.1) -- (0,0.55);
+\draw[thick,domain=-10:-6,samples=61] plot (\x,{0.4*sqrt(max(0,1-((\x+8)/2)^2))});
+\draw[thick,domain=6:10,samples=61] plot (\x,{-0.4*sqrt(max(0,1-((\x-8)/2)^2))});
+\draw (0,0.4) -- (0.2,0.4) node[right]{$0.5\mathrm{j}$};
+\draw (-8,0) -- (-8,0.05);
+\draw (8,0) -- (8,0.05);
+\node[above left] at (-10,0) {$-10^4\pi$};
+\node[below] at (-8.6,0) {$-8000\pi$};
+\node[below right] at (-6.9,0) {$-6000\pi$};
+\node[below] at (0,0) {$0$};
+\node[above] at (5.4,0) {$6000\pi$};
+\node[above right] at (9.6,0) {$10000\pi$};
+\node[below] at (8.4,0) {$8000\pi$};
+\draw[->] (-4.8,0.48) -- (-6.6,0.3);
+\node[above] at (-7.5,0.42) {$0.5\mathrm{j}X_2(\omega+8000\pi)$};
+\draw[->] (5.0,-0.38) -- (6.7,-0.25);
+\node[below] at (4.5,-0.33) {$-0.5\mathrm{j}X_2(\omega+8000\pi)$};
+\node at (0,-0.85) {图 4.1-6};
+\end{tikzpicture}
+\end{center}
+它们都是带限的带通频谱。因此，$y_4(t)$ 是一个带限的带通调制信号，在 2000 Hz 到 6000 Hz 之外没有谱分量，即
+\[
+Y_4(\omega)=0\text{，}\ |\omega|<4000\pi\text{ 和 }|\omega|>12000\pi\tag*{(4.1-7)\qquad（得 1 分）}
+\]
+根据带通抽样定理，对 $y_4(t)$ 抽样不产生混叠的最大抽样间隔为
+\[
+T_{4\max}=\pi/8000\pi=0.125\ \mathrm{ms}\tag*{(4.1-8)\qquad（得 1 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+若对 $y_i(t)$，$i=1,2,3$，分别用上述各自求得的 $T_{i\max}$ 进行周期冲激串抽样，得到各自的已抽样信号 $y_{1\mathrm{P}}(t)$、$y_{2\mathrm{P}}(t)$ 和 $y_{3\mathrm{P}}(t)$。试问：你能从 $y_{i\mathrm{P}}(t)$，$i=1,2,3$ 中，分别\textbf{同时无失真地恢复出} $x_1(t)$ 和 $x_2(t)$ 吗？对于能无失真恢复的 $y_{i\mathrm{P}}(t)$，试画出由它们分别恢复出 $x_1(t)$ 和 $x_2(t)$ 的\textbf{无失真变种}的系统框图。（9 分）
+\end{examq}
+\begin{examans}
+对 $y_i(t)$ 进行临界抽样，得到 $y_{i\mathrm{P}}(t)$ 和它们的频谱 $Y_{i\mathrm{P}}(\omega)$，$i=1,2,3$，如下：
+\[
+y_{i\mathrm{P}}(t)=y_i(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_{i\max})\quad\text{和}\quad Y_{i\mathrm{P}}(t)=\frac{1}{T_{i\max}}\sum_{k=-\infty}^{\infty}Y_i\Bigl\{\omega-k\frac{2\pi}{T_{i\max}}\Bigr\}\tag*{(4.2-1)\quad（得 1 分）}
+\]
+因此，都能用理想低通滤波器，从 $y_{i\mathrm{P}}(t)$ 中无失真地恢复出 $y_i(t)$，$i=1,2,3$，\pts{得 1 分}
+
+a) 对于由 $y_{1\mathrm{P}}(t)$ 恢复出的 $y_1(t)$，由于 $y_1(t)=x_1(t)x_2(t)$ 和 $Y_1(\omega)=(1/2\pi)X_1(\omega)*X_2(\omega)$，无论从时域或从频域上看，都无法从 $y_1(t)$ 恢复出 $x_1(t)$ 和 $x_2(t)$ 或它们的无失真变种，因此，不能从 $y_{1\mathrm{P}}(t)$ 中分别无失真地恢复出 $x_1(t)$ 和 $x_2(t)$。\pts{得 1 分}
+
+b) 对于由 $y_{2\mathrm{P}}(t)$ 恢复出的 $y_2(t)$，由图 4.1-2 中 $y_2(t)$ 的频谱 $Y_2(\omega)$ 看出，可以从 $y_2(t)$ 中分别恢复出 $x_1(t)$ 和 $x_2(t)$，因此能从 $y_{2\mathrm{P}}(t)$ 中分别无失真地恢复出 $x_1(t)$ 和 $x_2(t)$。\pts{得 1 分}
+
+采用的方法如图 4.2-1 所示。
+
+\begin{minipage}[c]{0.62\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+\tikzset{lpf/.style={draw,align=center,font=\footnotesize,inner sep=2pt}}
+\node[lpf] (F0) at (1.6,0) {理想低通\\滤波器\\$H_{L1}(t)$};
+\node[lpf] (F1) at (5.4,1.15) {理想低通\\滤波器\\$H_{L1}(t)$};
+\node[adder] (M) at (5.0,-1.05) {$+$};
+\node[lpf] (F2) at (6.6,-1.05) {理想低通\\滤波器\\$H_{L2}(t)$};
+\draw[->] (-0.3,0) -- (F0);
+\node[above] at (-0.3,0.05) {$y_{2\mathrm{P}}(t)$};
+\draw (F0) -- (3.6,0);
+\node[above] at (3.05,0) {$y_2(t)$};
+\draw[->] (3.6,0) |- (F1);
+\draw[->] (3.6,0) |- (M);
+\draw[->] (5.0,-0.4) -- (M);
+\node[above] at (5.0,-0.45) {$\cos(6000\pi t)$};
+\draw[->] (M) -- (F2);
+\draw[->] (F1) -- ++(1.5,0) node[right]{$x_1(t)$};
+\draw[->] (F2) -- ++(1.2,0) node[right]{$x_2(t)$};
+\node at (3.6,-2.2) {图 4.2-1};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+在图 4.2-1 中：
+\begin{gather*}
+H_{L0}(\omega)=\begin{cases}T_{2\max} & |\omega|<8000\pi\\ 0 & |\omega|>8000\pi\end{cases}\\
+H_{L0}(\omega)=\begin{cases}1 & |\omega|<4000\pi\\ 0 & |\omega|>4000\pi\end{cases}\\
+H_{L0}(\omega)=\begin{cases}2 & |\omega|<2000\pi\\ 0 & |\omega|>2000\pi\end{cases}
+\end{gather*}
+\end{minipage}
+
+\begin{center}
+（图 4.2-1 画对和右边三式写对得 4 分）
+\end{center}
+
+c) 对于由 $y_{3\mathrm{P}}(t)$ 恢复出的 $y_3(t)$，由于 $y_3(t)=R_{x_1x_2}(t)$，或者 $Y_3(\omega)=X_1(\omega)X_2^*(\omega)$，无论从时域或从频域上看，都无法从 $y_3(t)$ 恢复出 $x_1(t)$ 和 $x_2(t)$ 或它们的无失真变种，因此，也不能从 $y_{3\mathrm{P}}(t)$ 中分别无失真地恢复出 $x_1(t)$ 和 $x_2(t)$。\pts{得 1 分}
+\end{examans}
+
+\item
+\begin{examq}
+若对 $y_4(t)$ 用 1. 小题确定的 $T_{4\max}$ 进行周期冲激串抽样，得到的已抽样信号 $y_{4\mathrm{P}}(t)$ 会出现什么情况？试从\textbf{时域}（即 $y_{4\mathrm{P}}(t)$ 的波形或表达式），或者从\textbf{频域}（即 $y_{4\mathrm{P}}(t)$ 的频谱 $Y_{4\mathrm{P}}(\omega)$），说明其原因。为避免出现这样的问题（即为了在对 $y_4(t)$ 抽样的同时，必须在其已抽样信号中\textbf{同时无失真地保存} $x_1(t)$ 和 $x_2(t)$ 的信息），请说明你可用什么方法来避免这一问题。（8 分）
+\end{examq}
+\begin{examans}
+对于 $y_4(t)=[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)$，采用 (4.1-8) 式 $T_{4\max}=0.125$ ms 抽样不会发生抽样可能产生的混叠现象，但是，按照 (4.1-8) 式，无论从 $y_{4\mathrm{P}}(t)$ 或其频谱 $Y_{4\mathrm{P}}(\omega)$ 上看，已抽样信号 $y_{4\mathrm{P}}(t)$ 中只包含了 $x_1(t)$ 的全部信息，而 $x_2(t)$ 的信息全部丢失了。\pts{得 2 分}
+
+从时域得出上述结论的理由为：$y_{4\mathrm{P}}(t)$ 可写成
+\begin{align*}
+y_{4\mathrm{P}}(t)&=\{[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)\}\sum_{n=-\infty}^{\infty}\delta(t-nT_{4\max})\\
+&=[x_1(t)*h_0(t)]\cos(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-nT_{4\max})+x_2(t)\sin(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-nT_{4\max})\\
+&=[x_1(t)*h_0(t)]\cos(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-nT_{i\max})\tag*{(4.2-2)\qquad（得 2 分）}
+\end{align*}
+因为，当 $T_{4\max}=0.125$ ms 时，$\sin(8000\pi t)\displaystyle\sum_{n=-\infty}^{\infty}\delta(t-nT_{4\max})=0$
+
+\textbf{或从频域上}，按照 (4.1-8) 式，利用上面图 4.1-5 和图 4.1-6 中画出的 $Y_4(\omega)$ 的实部和虚部，可以画出 $Y_{4\mathrm{P}}(\omega)$，$Y_4(\omega)$ 的实部经抽样后如图 4.2-2 所示，而 $Y_4(\omega)$ 的虚部经抽样后全部抵消成为零。因此，图 4.2-2 所示的计算 $Y_{4\mathrm{P}}(\omega)$，其中只包含 $x_1(t)$ 的信息，而 $x_2(t)$ 没有了。\pts{或得 2 分}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=1.6cm,font=\small,>=Latex,
+  declare function={Sa(\u)=sin(22.5*\u)/(0.125*pi*\u); xz(\u)=(1-abs(\u)/4)*Sa(\u);}]
+\draw (-22,0) -- (23,0);
+\node[below] at (22.5,0) {$\omega$};
+\draw (0,0) -- (0,0.85);
+\foreach \c in {-16,-8,0,8,16}{
+  \draw[thick,domain=\c-4:\c-0.001,samples=30] plot (\x,{0.5*xz(\x-\c)});
+  \draw[thick,domain=\c+0.001:\c+4,samples=30] plot (\x,{0.5*xz(\x-\c)});
+}
+\foreach \u/\l in {-16/{-16000\pi},-8/{-8000\pi},-4/{-4000\pi},4/{4000\pi},8/{8000\pi},16/{16000\pi}}
+  \node[below,font=\footnotesize] at (\u,0) {$\l$};
+\node[below,font=\footnotesize] at (0,0) {$0$};
+\node at (-21.2,0.15) {$\cdots$};
+\node at (21.2,0.15) {$\cdots$};
+\node[above right,font=\footnotesize] at (0,0.52) {$(0.5/T_{4\max})X_0(\omega)$};
+\node[above,font=\footnotesize] at (-13,0.62) {$(0.5/T_{4\max})X_0(\omega+8000\pi)$};
+\draw[->] (-10.5,0.66) -- (-7.6,0.4);
+\node[above,font=\footnotesize] at (14,0.62) {$(0.5/T_{4\max})X_0(\omega+8000\pi)$};
+\draw[->] (11.0,0.66) -- (8.6,0.4);
+\node at (0,-0.55) {图 4.2-2};
+\end{tikzpicture}
+\end{center}
+为了避免出现这样的问题，即为使 $y_4(t)$ 的已抽样信号中同时包含 $x_1(t)$ 和 $x_2(t)$，可以采用把抽样率提高一倍的方法，即让 $T_{4\max}=62.5\,\mu\mathrm{s}$，此时，$y_{4\mathrm{P}}(t)$ 可写成
+\[
+y_{4\mathrm{P}}(t)=\{[x_1(t)*h_0(t)]\cos(8000\pi t)+x_2(t)\sin(8000\pi t)\}\sum_{n=-\infty}^{\infty}\delta(t-n\times 62.5\,\mu\mathrm{s})\tag*{(4.2-2)}
+\]
+由于
+\begin{align*}
+&\cos(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-n\times 62.5\,\mu\mathrm{s})=\cos(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-n\times 125\,\mu\mathrm{s})\\
+\text{和}\quad&\sin(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-n\times 62.5\,\mu\mathrm{s})=\sin(8000\pi t)\sum_{n=-\infty}^{\infty}\delta(t-n\times 125\,\mu\mathrm{s}-62.5\,\mu\mathrm{s})
+\end{align*}
+因此，分别对于 $y_4(t)$ 中的 $[x_1(t)*h_0(t)]\cos(8000\pi t)$ 和 $x_2(t)\sin(8000\pi t)$ 来说，抽样率并没有提高，只是 $[x_1(t)*h_0(t)]\cos(8000\pi t)$ 用到周期冲激串 $\sum\limits_{n=-\infty}^{\infty}\delta(t-n\times 125\,\mu\mathrm{s})$ 中 $n$ 等于偶数的冲激，$x_2(t)\sin(8000\pi t)$ 用到周期冲激串 $\sum\limits_{n=-\infty}^{\infty}\delta(t-n\times 125\,\mu\mathrm{s})$ 中 $n$ 等于奇数的冲激，这样就可 $y_{4\mathrm{P}}(t)$ 中同时变换 $x_1(t)$ 和 $x_2(t)$ 的信息，也可从 $y_{4\mathrm{P}}(t)$ 中完全恢复出 $x_1(t)$ 和 $x_2(t)$。\pts{得 4 分}
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,251 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加宏包/宏定义 ===
+\usepackage{pifont,dsfont}
+\newcommand{\Id}{\mathds{1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Hs}{\mathscr{H}}
+\colorlet{bscol}{blue!35!gray}
+\newcommand{\mzmirror}[1]{\draw[line width=1.4pt,line cap=round] ($(#1)+(-0.22,-0.22)$) -- ($(#1)+(0.22,0.22)$);}
+\newcommand{\mzbs}[1]{\draw[line width=1.4pt,line cap=round,bscol] ($(#1)+(-0.22,-0.22)$) -- ($(#1)+(0.22,0.22)$);}
+\newcommand{\mzdetup}[1]{\draw[thick] ($(#1)+(-0.15,0)$) -- ($(#1)+(0.15,0)$) arc[start angle=0,end angle=180,radius=0.15] -- cycle;}
+\newcommand{\mzdetright}[1]{\draw[thick] ($(#1)+(0,-0.15)$) -- ($(#1)+(0,0.15)$) arc[start angle=90,end angle=-90,radius=0.15] -- cycle;}
+% MZ 干涉仪公共部分：输入、BS1、两面镜子、探测器与标注
+\newcommand{\mzcommon}{%
+  \coordinate (BSa) at (0,0); \coordinate (Ma) at (0,2.6);
+  \coordinate (BSb) at (4.6,2.6); \coordinate (Mb) at (4.6,0);
+  \coordinate (Dup) at (4.6,3.35); \coordinate (Dri) at (5.35,2.6);
+  \draw[-{Stealth[length=4pt]}] (-1.3,0) -- (BSa);
+  \draw (BSa) -- (Mb) -- (BSb) -- (Dup);
+  \draw (BSa) -- (Ma);
+  \draw (BSb) -- (Dri);
+  \mzbs{BSa} \mzmirror{Ma} \mzmirror{Mb}
+  \mzdetup{Dup} \mzdetright{Dri}
+  \node[above] at (-0.9,0.02) {$|\mathrm{H}\rangle\!\otimes\!|\psi\rangle$};
+  \node[below] at (-0.15,-0.22) {\textsf{BS1}};
+  \node[above left,font=\tiny] at (-0.12,2.72) {Mirror};
+  \node[below right,font=\tiny] at (4.65,-0.15) {Mirror};
+  \node[right] at (0,1.3) {$|\mathrm{V}\rangle$};
+  \node[above] at (1.4,0) {$|\mathrm{H}\rangle$};
+  \node[above] at (4.6,3.5) {\textsf{D}$_\textsf{1}$};
+  \node[right] at (5.5,2.6) {\textsf{D}$_\textsf{0}$};
+  \node[below left,font=\tiny] at (4.55,2.4) {BS2};}
+
+\begin{document}
+\ExamTitle{2015 年秋季学期量子力学（A）期中试卷（石名俊班）（11 月 18 日）}
+
+注意: 本次考试为开卷考试. 试卷共六题, 任选其中五题, 每题均为 20 分.
+
+\begin{enumerate}[label=\textbf{问题 \arabic*},wide=0pt,labelsep=0.6em,itemsep=10pt]
+\item
+\begin{examq}
+设 $A$ 和 $B$ 是 Hilbert 空间 $\Hs$ 上的两个算子或矩阵. 证明: 如果对于所有 $\ket{\psi}\in\Hs$, 始终有 $\langle\psi|A|\psi\rangle=\langle\psi|B|\psi\rangle$, 那么 $A=B$.
+\end{examq}
+
+\item
+\begin{examq}
+两个自旋为 $1/2$ 的粒子 A 和 B 组成两体量子系统. 空间 $\C^2\otimes\C^2$ 的基向量选择为
+\[
+\ket{00},\quad \ket{01},\quad \ket{10},\quad \ket{1}\ \text{（原文如此）}
+\]
+这里略去了直积符号, 例如, $\ket{00}=\ket{0}\otimes\ket{0}$. 而 $\ket{0}$ 和 $\ket{1}$ 分别对应于 $\sigma_z$ 的本征值 $+1$ 和 $-1$. 两体系统的初态是
+\[
+\ket{\Psi(0)}=\frac{1}{2}\ket{00}+\frac{1}{2}\ket{10}+\frac{1}{\sqrt{2}}\ket{11}
+\]
+\begin{itemize}[label=\ding{45}]
+\item 在 $t=0$ 时刻, 测量 A 的力学量 $\sigma_z^A$, 得到结果 $+1$ 的几率是多少? 在得到这个结果的前提下, 测量 B 的力学量 $\sigma_x^B$, 会得到什么结果? 几率分别是多少?
+\item 对处于 $\ket{\Psi(0)}$ 的两体系统, 分别测量 A 和 B 的力学量 $\sigma_z^A$ 和 $\sigma_z^B$, 得到相反结果的几率是多少?
+\item 现在, 不考虑上述测量过程, 而是让两体系统在如下哈密顿量的支配下随时间演化,
+\[
+H=\frac{\hbar\omega_1}{2}\sigma_z^A+\frac{\hbar\omega_2}{2}\sigma_z^B
+\]
+写出 $t$ 时刻两体系统的量子态 $\ket{\Psi(t)}$. 计算在 $t$ 时刻的期望值 $\langle\bm{\sigma}^A\rangle$ 和 $\langle\bm{\sigma}^B\rangle$.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+我们知道, 条件几率是这样的: 在事件 $A$ 出现的前提下, 事件 B 出现的几率是
+\[
+p(B|A)=\frac{p(A,B)}{p(A)}
+\]
+其中 $p(A)$ 是事件 $A$ 出现的几率, $p(A,B)$ 是两个事件都出现的联合几率. 而我们可以在条件项里再多加一个事件 $C$, 于是前提条件变为 “事件 $A$ 和事件 $C$ 都出现”, 在这种情况下, 出现事件 $B$ 的几率是
+\[
+p(B|A,C)=\frac{p(A,B|C)}{p(A|C)}
+\]
+现在考虑对自旋 $1/2$ 粒子的测量过程. 首先制备一个 $\C^2$ 上的量子态
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1}
+\]
+这里设 $\alpha$ 和 $\beta$ 为实数, 且 $\alpha^2+\beta^2=1$.
+
+然后依次对 $\ket{\psi}$ 进行三次不同的测量: 在 $t_1$ 时刻测量 $\sigma_z$, 在 $t_2$ 时刻测量 $\sigma_n=\sigma_x\sin\theta+\sigma_z\cos\theta$, 在 $t_3$ 时刻测量 $\sigma_x$. $t_1<t_2<t_3$.
+
+有如下三个事件:
+\begin{itemize}[label={},leftmargin=1.5em,itemsep=0pt]
+\item $C$: 在第一次测量中, 观测 $\sigma_z$ 得到结果 $+1$.
+\item $B$: 在第二次测量中, 观测 $\sigma_n$ 得到结果 $+1$.
+\item $A$: 在第三次测量中, 观测 $\sigma_x$ 得到结果 $+1$.
+\end{itemize}
+\begin{itemize}[label=\ding{45}]
+\item 考虑这样的条件: “第一次和第三次测量的结果都是 $+1$”, 在此条件下, 计算第二次测量的结果是 $+1$ 的几率, 即
+\[
+p(B|C,A)
+\]
+\item 是否存在这样的量子态 $\ket{??}\in\C^2$, 对某个力学量进行观测, 可以得到上述几率?
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(No-cloning theorem)}\ 为了进行量子态的克隆, 需要两个量子系统. 第一个, 记作 A 系统, 承载着我们希望克隆的量子态 $\ket{\psi}$, 它的形式是未知的. 第二个, 记作 B 系统. 我们可以将它的初态制备成某个 $\ket{\varphi}$. 假设描述 A 系统的 Hilbert 空间 $\Hs^A$ 和描述 B 系统的 Hilbert 空间 $\Hs^B$ 的维数相同, 它们是同构的.
+
+量子克隆过程应该满足这样的要求: 对于 A 系统任意的 $\ket{\psi}$ 和 B 系统的初态 $\ket{\varphi}$, 有
+\[
+\ket{\psi}\otimes\ket{\varphi}\xrightarrow{\qquad U\qquad}\ket{\psi}\otimes\ket{\psi}
+\]
+其中 $U$ 是 $\Hs^A\otimes\Hs^B$ 上的酉变换.
+\begin{itemize}[label=\ding{45}]
+\item 证明不可能存在上述过程.
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\rho_1$ 和 $\rho_2$ 分别是两个 Hilbert 空间 $\Hs^A=\C^n$ 和 $\Hs^B=\C^n$ 中的量子态的密度矩阵. 我们来构造一个直和空间 $\Hs=\Hs^A\oplus\Hs^B$ 上的密度矩阵
+\[
+\rho=\begin{pmatrix} \frac{1}{2}\rho_1 & X\\[2pt] X^\dagger & \frac{1}{2}\rho_2 \end{pmatrix}
+\]
+其中 $X$ 是 $n\times n$ 的矩阵, 添加因子 $\frac{1}{2}$ 是为了满足条件 $\Tr(\rho)=1$. 但是, 密度矩阵应该是半正定的, 即 $\rho\geqslant 0$. 为了满足这个条件, $X$ 不能是任意的.
+
+现在我们考虑一个简单的情形, 设 $\rho_2$ 是最大混合态, 即 $\rho_2=\frac{\Id}{n}$.
+\begin{itemize}[label=\ding{45}]
+\item 证明如下形式的 $\rho$ 是半正定的.
+\[
+\rho=\begin{pmatrix} \frac{1}{2}\rho_1 & \frac{1}{2\sqrt{n}}\sqrt{\rho_1}\,U\\[4pt] \frac{1}{2\sqrt{n}}U^\dagger\sqrt{\rho_1} & \frac{1}{2n}\Id \end{pmatrix}
+\]
+\end{itemize}
+其中的 $U$ 是 $\C^n$ 上的酉变换. 而 $\sqrt{\rho_1}$ 可以这么理解: 因为 $\rho_1\geqslant 0$, 它的本征值是非负的, 记作 $\lambda_j$. $\rho_1$ 的对角形式记作 $\Lambda=V\rho_1V^\dagger=\diag(\lambda_1,\lambda_2,\cdots,\lambda_n)$, 其中 $V$ 是使得 $\rho_1$ 对角化的 $\C^n$ 上的酉变换, 容易写出 $\sqrt{\Lambda}=\diag(\sqrt{\lambda_1},\sqrt{\lambda_2},\cdots,\sqrt{\lambda_n})$, 于是 $\sqrt{\rho_1}$ 可以表示为 $\sqrt{\rho_1}=V^\dagger\sqrt{\Lambda}V$.
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(MZ 干涉仪)}\ 考虑双值量子系统经过 MZ 干涉仪的过程. 其中的分束器都是 $50:50$ 类型的, 也就是我们说的 Hadamard 变换.
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm,font=\scriptsize]
+  \mzcommon
+  \draw (Ma) -- (BSb);
+  \mzbs{BSb}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.68cm,y=0.68cm,font=\scriptsize]
+  \mzcommon
+  \draw (Ma) -- (BSb);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.68cm,y=0.68cm,font=\scriptsize]
+  \mzcommon
+  \draw (Ma) -- (2.2,2.6);
+  \draw[line width=1.6pt,gray] (2.2,2.35) -- (2.2,2.85);
+  \mzbs{BSb}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{45}]
+\item 计算在上图描述的三个不同的过程中, 探测器 $\mathrm{D}_0$ 和 $\mathrm{D}_1$ 观测到粒子的几率.
+\begin{itemize}[label=\textbf{--}]
+\item 左图, 类似于我们课堂上讨论过的情形, 并且在干涉仪内部的两条路径没有任何对系统的变换.
+\item 中图, 移去了第二个分束器 BS2.
+\item 右图, 保留了第二个分束器, 但是, 在上方路径上设置了挡板, 使粒子不能穿过.
+\end{itemize}
+\end{itemize}
+\end{examq}
+\end{enumerate}
+\end{document}

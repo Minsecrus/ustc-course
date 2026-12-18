@@ -1,0 +1,694 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加宏定义：逻辑门（像素坐标）===
+\tikzset{
+  px/.style={x=0.13mm,y=-0.13mm,font=\scriptsize},
+  lgnot/.pic={\draw (0,-14)--(28,0)--(0,14)--cycle; \draw (32,0) circle[radius=4];},
+  lgand/.pic={\draw (0,-18)--(22,-18) .. controls (46,-18) and (46,18) .. (22,18)--(0,18)--cycle;},
+  lgnand/.pic={\draw (0,-18)--(22,-18) .. controls (46,-18) and (46,18) .. (22,18)--(0,18)--cycle; \draw (44,0) circle[radius=4];},
+  lgor/.pic={\draw (0,-18)--(12,-18) .. controls (30,-18) and (40,-8) .. (46,0) .. controls (40,8) and (30,18) .. (12,18)--(0,18) .. controls (8,6) and (8,-6) .. (0,-18);},
+  lgnor/.pic={\draw (0,-18)--(12,-18) .. controls (30,-18) and (40,-8) .. (46,0) .. controls (40,8) and (30,18) .. (12,18)--(0,18) .. controls (8,6) and (8,-6) .. (0,-18); \draw (50,0) circle[radius=4];},
+  lgxor/.pic={\draw (0,-18)--(12,-18) .. controls (30,-18) and (40,-8) .. (46,0) .. controls (40,8) and (30,18) .. (12,18)--(0,18) .. controls (8,6) and (8,-6) .. (0,-18); \draw (-6,-18) .. controls (2,-6) and (2,6) .. (-6,18);},
+  pmosv/.pic={\draw (-22,0)--(-16,0); \draw (-12,0) circle[radius=4]; \draw (-8,-16)--(-8,16); \draw (-2,-20)--(-2,20); \draw (-2,-14)--(12,-14)--(12,-30); \draw (-2,14)--(12,14)--(12,30);},
+  nmosv/.pic={\draw (-22,0)--(-8,0); \draw (-8,-16)--(-8,16); \draw (-2,-20)--(-2,20); \draw (-2,-14)--(12,-14)--(12,-30); \draw (-2,14)--(12,14)--(12,30);},
+}
+\newcommand{\dt}[1]{\fill #1 circle[radius=3];}
+\newcommand{\cmosinv}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \pic at (0,-32) {pmosv}; \pic at (0,32) {nmosv};
+  \draw (12,-2)--(12,2) (12,0)--(40,0);
+  \draw (-22,-32)--(-30,-32)--(-30,32)--(-22,32) (-30,0)--(-55,0);
+  \draw (12,-62)--(12,-70) node[above]{$V_{\mathrm{DD}}$};
+  \draw (12,62)--(12,72) (0,72)--(24,72);
+  \draw[dashed] (-42,-100) rectangle (32,82);
+  \end{scope}}
+\newcommand{\tgb}[3]{\draw (#1-25,#2-22) rectangle (#1+25,#2+22); \node at (#1,#2) {#3}; \draw (#1,#2-26) circle[radius=4];}
+\newcommand{\dffbox}[2]{%
+  \draw (#1,105) rectangle (#1+90,230);
+  \node at (#1+20,130) {1D}; \node at (#1+24,170) {C1};
+  \draw (#1,162)--(#1+8,170)--(#1,178);
+  \node at (#1+45,92) {#2};
+  \draw (#1+95,205) circle[radius=5];}
+\newcommand{\gnd}[2]{\draw (#1-10,#2)--(#1+10,#2) (#1-6,#2+5)--(#1+6,#2+5) (#1-2,#2+10)--(#1+2,#2+10);}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年秋季学期数字逻辑电路期末模拟试卷}
+
+\section*{一、简答题}
+\begin{enumerate}
+\item
+\begin{examq}
+（4 分）用二进制补码列算式计算
+\begin{enumerate}[label=\arabic*)]
+\item $20+17$
+\item $20-17$
+\item $-20+17$
+\item $-20-17$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+考点：二进制补码计算（重点考察易错点——补码长度的选择）。
+
+答案略。
+\end{examans}
+
+\item
+\begin{examq}
+（4 分）用公式法将
+\[Y=AC+B'C+BD'+CD'+A(B+C')+A'BCD'+AB'DE\]
+化简为最简与或式.
+\end{examq}
+\begin{examans}
+考点：公式法化简（注意逻辑函数化简题目是否有指定方法）。
+\[Y=A+B'C+BD'\]
+\end{examans}
+
+\item
+\begin{examq}
+（4 分）将具有约束条件 $AB+AC=0$ 的逻辑函数
+\[Y=A'B'D+A'BC+B'C'D\]
+化简为最简与或式.
+\end{examq}
+\begin{examans}
+考点：含无关项的逻辑函数化简（使用卡诺图法，注意无关项在逻辑函数化简中的应用）。
+\[Y=B'D+BC\]
+\end{examans}
+
+\item
+\begin{examq}
+（4 分）将下列逻辑函数转换为指定形式，并画出全部由相应门电路构成的电路图.
+
+1)（与非——与非式）\quad $Y=A(BC)'+\bigl((AB')'+A'B'+BC\bigr)'$
+
+2)（或非——或非式）\quad $Y=\bigl((CD')'\,(BC)'(ABC)'D'\bigr)'$
+\end{examq}
+\begin{examans}
+考点：逻辑函数式不同表达形式之间的转换（这类题目可能直接考察，也可能在组合逻辑电路设计问题中出现）。
+
+1) $Y=\bigl((A(BC)')'\bigr)'$
+
+2) $Y=\bigl((C+D)'\bigr)'$
+
+图略。
+\end{examans}
+
+\item
+\begin{examq}
+（6 分）CMOS 电路如图所示. 试分析其功能，并用逻辑图表示.
+\begin{center}
+\begin{tikzpicture}[px]
+\cmosinv{200}{140}
+\cmosinv{200}{415}
+\cmosinv{830}{283}
+\draw (100,140) node[left]{$A$}--(145,140);
+\draw (100,415) node[left]{$B$}--(145,415);
+% A'
+\draw (240,140)--(275,140)--(275,283)--(378,283);
+\dt{(315,283)}
+\draw (315,160)--(315,355);
+\draw (315,160)--(588,160) (315,355)--(588,355);
+% B'
+\draw (240,415)--(622,415);
+\dt{(295,415)}
+\draw (295,415)--(295,100)--(588,100);
+\dt{(390,100)}
+\draw (390,100)--(390,253);
+% B
+\dt{(125,415)}
+\draw (125,415)--(125,515)--(390,515)--(390,313);
+% transmission gate
+\begin{scope}[shift={(390,283)}]
+\draw (-18,-10)--(18,-10) (-14,-18)--(14,-18) (0,-18)--(0,-30);
+\draw (-12,-10)--(-12,10) (12,-10)--(12,10);
+\draw (-18,10)--(18,10) (-14,18)--(14,18) (0,26)--(0,30);
+\draw (0,22) circle[radius=4];
+\draw[dashed] (-35,-45) rectangle (35,45);
+\end{scope}
+\draw (402,283)--(775,283);
+\dt{(622,283)}
+% T2 T3 T1
+\pic at (610,100) {pmosv};
+\pic at (610,160) {pmosv};
+\pic at (610,355) {nmosv};
+\draw (622,70)--(622,60) node[above]{$V_{\mathrm{DD}}$};
+\draw (622,190)--(622,325) (622,385)--(622,415);
+\node[right] at (628,100) {$\mathrm{T}_2$};
+\node[right] at (628,160) {$\mathrm{T}_3$};
+\node[right] at (628,355) {$\mathrm{T}_1$};
+\draw[dashed] (565,22) rectangle (665,430);
+\draw (870,283)--(900,283) node[right]{$Y$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：CMOS 门电路电路图识图（考察分块分析，其中还考察了传输门结构）。
+\[Y=A\oplus B\]
+\end{examans}
+
+\item
+\begin{examq}
+（8 分）用 ROM 设计组合逻辑电路，产生下列一组逻辑函数
+\[\begin{cases}
+Y_1=A'B'C'D'+A'BC'D+AB'CD'+ABCD\\
+Y_2=A'B'CD'+A'BCD+AB'C'D'+ABC'D\\
+Y_3=A'BD+B'CD'\\
+Y_4=BD+B'D'
+\end{cases}\]
+将所有逻辑函数写成最小项之和形式. 列出 ROM 数据表，并画出存储矩阵的点阵图.
+\end{examq}
+\begin{examans}
+考点：存储器实现逻辑函数、存储器数据表、存储器矩阵点阵图。
+
+数据表：
+\begin{center}
+\small
+\begin{tabular}{cccc|cccc||cccc|cccc}
+\toprule
+\multicolumn{4}{c|}{地址} & \multicolumn{4}{c||}{数据} & \multicolumn{4}{c|}{地址} & \multicolumn{4}{c}{数据}\\
+$A_3$ & $A_2$ & $A_1$ & $A_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$ & $A_3$ & $A_2$ & $A_1$ & $A_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$\\
+$(A$ & $B$ & $C$ & $D)$ & $(Y_1$ & $Y_2$ & $Y_3$ & $Y_4)$ & $(A$ & $B$ & $C$ & $D)$ & $(Y_1$ & $Y_2$ & $Y_3$ & $Y_4)$\\
+\midrule
+0&0&0&0&1&0&0&1&1&0&0&0&0&1&0&1\\
+0&0&0&1&0&0&0&0&1&0&0&1&0&0&0&0\\
+0&0&1&0&0&1&1&1&1&0&1&0&1&0&1&1\\
+0&0&1&1&0&0&0&0&1&0&1&1&0&0&0&0\\
+0&1&0&0&0&0&0&0&1&1&0&0&0&0&0&0\\
+0&1&0&1&1&0&1&1&1&1&0&1&0&1&0&1\\
+0&1&1&0&0&0&0&0&1&1&1&0&0&0&0&0\\
+0&1&1&1&0&1&1&1&1&1&1&1&1&0&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+点阵图：
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize]
+\draw (0,0) rectangle (16,1.4);
+\node at (8,0.45) {地\qquad 址\qquad 译\qquad 码\qquad 器};
+\foreach \x/\a/\n in {3/A/3,6/B/2,9/C/1,12/D/0} {
+  \draw (\x,1.4)--(\x,2.3) node[above]{$\a$};
+  \node at (\x,1.05) {$\mathrm{A}_{\n}$};
+}
+\foreach \i in {0,...,15} {
+  \draw (\i+0.5,0)--(\i+0.5,-4.6);
+  \node[rotate=90,anchor=east] at (\i+0.25,-0.08) {\tiny$W_{\i}$};
+}
+\foreach \j/\lab in {0/{D_3(Y_1)},1/{D_2(Y_2)},2/{D_1(Y_3)},3/{D_0(Y_4)}} {
+  \draw (0,-1.6-0.8*\j)--(16.4,-1.6-0.8*\j) node[right]{$\lab$};
+}
+\foreach \w in {0,5,10,15} \fill (\w+0.5,-1.6) circle[radius=2.2pt];
+\foreach \w in {2,7,8,13} \fill (\w+0.5,-2.4) circle[radius=2.2pt];
+\foreach \w in {2,5,7,10} \fill (\w+0.5,-3.2) circle[radius=2.2pt];
+\foreach \w in {0,2,5,7,8,10,13,15} \fill (\w+0.5,-4.0) circle[radius=2.2pt];
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item[6.]
+\begin{examq}
+（7 分）如图所示的主从结构 JK 触发器电路中，已知 CLK 和 A 的电压波形如图所示. 试画出 Q 端的波形.
+\begin{center}
+\begin{tikzpicture}[px]
+\draw (200,0) rectangle (290,125);
+\node[right] at (200,20) {1J};
+\node[right] at (206,50) {C1};
+\node[right] at (200,75) {1K};
+\node[right] at (200,105) {R};
+\draw (200,42)--(208,50)--(200,58);
+\draw (264,12)--(278,12)--(278,24);
+\draw (150,20) node[left]{$A$}--(200,20);
+\draw (20,50) node[left]{$CLK$}--(200,50);
+\dt{(60,50)}
+\draw (175,75) node[left]{1}--(200,75);
+\draw (60,50)--(60,94)--(100,94);
+\pic at (100,105) {lgnand};
+\draw (148,105)--(191,105);
+\draw (195,105) circle[radius=4];
+\draw (290,20)--(360,20) node[right]{$Q$};
+\dt{(330,20)}
+\draw (330,20)--(330,150)--(80,150)--(80,116)--(100,116);
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small]
+\begin{scope}[yshift=0.45cm]
+\draw[->] (0,2)--(11.8,2) node[below]{$t$};
+\draw[->] (0,2)--(0,3) node[left]{$CLK$};
+\node[left] at (0,2) {0};
+\draw[thick] (0,2)--(0.3,2)--(0.3,2.6)--(2.5,2.6)--(2.5,2)--(3.3,2)--(3.3,2.6)--(6.0,2.6)--(6.0,2)--(6.8,2)--(6.8,2.6)--(9.5,2.6)--(9.5,2)--(10.2,2)--(10.2,2.6)--(11,2.6);
+\end{scope}
+\draw[->] (0,0.8)--(11.8,0.8) node[below]{$t$};
+\draw[->] (0,0.8)--(0,1.8) node[left]{$A$};
+\node[left] at (0,0.8) {0};
+\draw[thick] (0,0.8)--(0.75,0.8)--(0.75,1.4)--(1.4,1.4)--(1.4,0.8)--(7.1,0.8)--(7.1,1.4)--(7.7,1.4)--(7.7,0.8)--(8.0,0.8)--(8.0,1.4)--(8.6,1.4)--(8.6,0.8)--(11,0.8);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：触发器电路波形图绘制（主要考察：触发器识别、触发器逻辑功能、触发器触发方式）。
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small]
+\node[left] at (0,2.3) {$CLK$};
+\draw[thick] (0,2.6)--(2.5,2.6)--(2.5,2)--(3.3,2)--(3.3,2.6)--(6.0,2.6)--(6.0,2)--(6.8,2)--(6.8,2.6)--(9.5,2.6)--(9.5,2)--(10.2,2)--(10.2,2.6)--(11,2.6);
+\node[left] at (0,1.1) {$A$};
+\draw[thick] (0,0.8)--(0.75,0.8)--(0.75,1.4)--(1.4,1.4)--(1.4,0.8)--(7.1,0.8)--(7.1,1.4)--(7.7,1.4)--(7.7,0.8)--(8.0,0.8)--(8.0,1.4)--(8.6,1.4)--(8.6,0.8)--(11,0.8);
+\node[left] at (0,-0.1) {$Q$};
+\draw[thick] (0,-0.4)--(2.5,-0.4)--(2.5,0.2)--(3.3,0.2)--(3.3,-0.4)--(9.5,-0.4)--(9.5,0.2)--(10.2,0.2)--(10.2,-0.4)--(11,-0.4);
+\foreach \x in {2.5,3.3,9.5,10.2} \draw[dashed] (\x,-0.4)--(\x,2.6);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item[7.]
+\begin{examq}
+（8 分）请使用 74LS161 设计一个可控进制计数器. 当输入控制变量 $M=\mathbf{0}$ 时工作在五进制，当 $M=\mathbf{1}$ 时工作在十五进制. 标出进位输出端. 功能表如下.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+$CLK$ & $R_D'$ & $LD'$ & $EP$ & $ET$ & \multicolumn{1}{c|}{工作状态}\\
+\hline
+$\times$ & 0 & $\times$ & $\times$ & $\times$ & 置零\\
+\hline
+$\uparrow$ & 1 & 0 & $\times$ & $\times$ & 预置数\\
+\hline
+$\times$ & 1 & 1 & 0 & 1 & 保持\\
+\hline
+$\times$ & 1 & 1 & $\times$ & 0 & 保持（但 $C=0$）\\
+\hline
+$\uparrow$ & 1 & 1 & 1 & 1 & 计数\\
+\hline
+\end{tabular}
+
+\medskip
+\begin{tikzpicture}[px,font=\small]
+\draw (0,0) rectangle (280,170);
+\node at (140,85) {74161};
+\foreach \x/\i in {70/0,115/1,160/2,205/3} {
+  \draw (\x,0)--(\x,-22); \node at (\x,22) {$D_{\i}$};
+  \draw (\x,170)--(\x,192); \node at (\x,148) {$Q_{\i}$};
+}
+\draw (0,50)--(-22,50) (0,85)--(-22,85) (0,120)--(-22,120);
+\node[right] at (0,50) {$EP$}; \node[right] at (0,85) {$ET$}; \node[right] at (8,120) {$CLK$};
+\draw (0,112)--(8,120)--(0,128);
+\draw (280,50)--(302,50); \node[left] at (280,50) {$C$};
+\draw (288,85) circle[radius=4]; \draw (292,85)--(302,85); \node[left] at (280,85) {$LD$};
+\draw (288,120) circle[radius=4]; \draw (292,120)--(302,120); \node[left] at (280,120) {$R_D$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：任意进制计数器构造（可控进制实现、进位输出如何获得）。
+\begin{center}
+\begin{tikzpicture}[px]
+\draw (200,0) rectangle (380,155);
+\node at (290,62) {74LS161};
+\foreach \x/\i in {245/0,275/1,305/2,335/3} {
+  \draw (\x,0)--(\x,-25); \node at (\x,15) {$\mathrm{D}_{\i}$};
+  \node at (\x,141) {$\mathrm{Q}_{\i}$};
+}
+\draw (245,-25)--(360,-25)--(360,-15); \gnd{360}{-15}
+\foreach \x in {275,305,335} \dt{(\x,-25)}
+\node[right] at (200,45) {EP}; \node[right] at (200,80) {ET}; \node[right] at (208,108) {CLK};
+\draw (200,100)--(208,108)--(200,116);
+\draw (200,45)--(170,45)--(170,80)--(200,80); \dt{(170,45)}
+\draw (170,45)--(150,45) node[left]{$1$};
+\draw (200,108)--(150,108) node[left]{$CLK$};
+\node[below] at (135,113) {计数输入};
+\node[left] at (380,45) {C}; \draw (380,45)--(395,45);
+\node[left] at (380,80) {LD}; \draw (384,80) circle[radius=4]; \draw (388,80)--(560,80)--(560,225);
+\node[left] at (380,110) {$\mathrm{R_D}$}; \draw (384,110) circle[radius=4]; \draw (388,110)--(400,110);
+\draw (245,155)--(245,170);
+\draw (275,155)--(275,187)--(420,187);
+\draw (305,155)--(305,243)--(420,243); \dt{(305,196)} \draw (305,196)--(420,196);
+\draw (335,155)--(335,204)--(420,204);
+\draw (120,213) node[left]{$M$}--(420,213);
+\dt{(150,213)}
+\draw (150,213)--(150,257)--(190,257);
+\pic at (190,257) {lgnot};
+\draw (226,257)--(420,257);
+\pic at (420,200) {lgand};
+\pic at (420,250) {lgand};
+\draw (460,200)--(475,200)--(475,214)--(494,214);
+\draw (460,250)--(475,250)--(475,236)--(494,236);
+\pic at (490,225) {lgnor};
+\draw (544,225)--(600,225) node[right]{$Y$};
+\dt{(560,225)}
+\node[below] at (600,232) {进位输出};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{二、分析题}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）如图所示为一种算术运算电路，请说明控制端 $Z$ 的作用，并分析 $Z=0$ 时，如图所示电路实现的逻辑功能.
+\begin{center}
+\begin{tikzpicture}[px]
+\foreach \y/\n in {57/A_1,212/A_2,457/A_3,637/A_4,727/\mathit{COMP},808/Z} {
+  \draw (90,\y) node[left]{$\n$}--(125,\y); \pic at (125,\y) {lgnot};
+}
+% A1
+\draw (161,57)--(445,57); \dt{(345,57)}
+\draw (345,57)--(345,150)--(365,150); \pic at (365,150) {lgnot}; \draw (401,150)--(445,150);
+% A2
+\draw (161,212)--(197,212); \pic at (197,212) {lgnot}; \draw (233,212)--(565,212);
+\dt{(183,212)} \dt{(257,212)}
+\draw (183,212)--(183,270)--(285,270);
+\draw (257,212)--(257,533)--(384,533); \dt{(257,362)} \draw (257,362)--(285,362);
+% A3
+\draw (161,457)--(290,457); \pic at (290,457) {lgnot}; \draw (326,457)--(445,457);
+\dt{(268,457)} \dt{(355,457)}
+\draw (268,457)--(268,228)--(310,228)--(310,240);
+\dt{(268,410)} \draw (268,410)--(310,410)--(310,384);
+\draw (310,292)--(310,332); \dt{(310,315)}
+\draw (310,315)--(355,315)--(355,545)--(384,545);
+% TG7/TG8
+\tgb{310}{270}{TG$_7$}
+\tgb{310}{362}{TG$_8$}
+\draw (335,270)--(370,270)--(370,362); \draw (335,362)--(445,362); \dt{(370,362)}
+% A4
+\draw (161,637)--(197,637); \pic at (197,637) {lgnot}; \draw (233,637)--(445,637);
+\dt{(340,637)} \draw (340,637)--(340,557)--(384,557);
+\pic at (380,545) {lgnor}; \draw (434,545)--(445,545);
+% COMP
+\draw (161,727)--(448,727); \pic at (448,727) {lgnot}; \draw (484,727)--(520,727)--(520,100)--(470,100);
+\dt{(435,727)} \draw (435,727)--(435,12)--(470,12)--(470,27);
+% TG1-TG6
+\tgb{470}{57}{TG$_1$}
+\tgb{470}{150}{TG$_2$}
+\tgb{470}{362}{TG$_3$}
+\tgb{470}{457}{TG$_4$}
+\tgb{470}{545}{TG$_5$}
+\tgb{470}{637}{TG$_6$}
+\draw (470,79)--(470,120); \dt{(470,100)}
+\draw (470,172)--(470,195)--(435,195); \dt{(435,195)}
+\draw (470,332)--(470,312)--(435,312); \dt{(435,312)}
+\draw (470,384)--(470,427); \dt{(470,405)} \draw (470,405)--(520,405); \dt{(520,405)}
+\draw (470,479)--(470,515); \dt{(470,497)} \draw (470,497)--(435,497); \dt{(435,497)}
+\draw (470,567)--(470,607); \dt{(470,590)} \draw (470,590)--(520,590); \dt{(520,590)}
+\draw (470,659)--(470,685)--(435,685); \dt{(435,685)}
+% TG outputs
+\draw (495,57)--(565,57); \dt{(535,57)} \draw (495,150)--(535,150)--(535,57);
+\draw (495,362)--(565,362); \dt{(535,362)} \draw (495,457)--(535,457)--(535,362);
+\draw (495,545)--(565,545); \dt{(535,545)} \draw (495,637)--(535,637)--(535,545);
+% Z
+\draw (161,808)--(550,808)--(550,79)--(565,79);
+\foreach \y in {234,384,567} {\dt{(550,\y)} \draw (550,\y)--(565,\y);}
+% NAND + NOT
+\foreach \y/\i in {68/1,223/2,373/3,556/4} {
+  \pic at (565,\y) {lgnand}; \draw (613,\y)--(620,\y); \pic at (620,\y) {lgnot};
+  \draw (656,\y)--(680,\y) node[right]{$Y_{\i}$};
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：组合逻辑电路分析、逻辑功能描述。
+
+控制端 $Z=0$ 电路工作，$Z=1$ 电路不工作.
+
+$Z=0$（工作）时逻辑功能：$\mathit{COMP}=0$ 输出原码，$\mathit{COMP}=1$ 输出对十进制数 9 取补码.
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）分析如图所示时序逻辑电路. 判断这一时序逻辑电路是 Mealy 型电路还是 Moore 型电路并说明理由. 写出电路的驱动方程和状态方程，列出状态转换表，画出状态转换图，检查电路能否自启动，说明电路的功能.
+\begin{center}
+\begin{tikzpicture}[px]
+\dffbox{250}{FF$_1$}
+\dffbox{490}{FF$_2$}
+\dffbox{730}{FF$_3$}
+% top feedback lines
+\draw (151,55)--(151,15)--(895,15);
+\draw (173,55)--(173,35)--(625,35);
+\dt{(444,15)} \dt{(466,35)}
+\draw (444,15)--(444,55) (466,35)--(466,55);
+\pic[rotate=-90] at (162,55) {lgand};
+\pic[rotate=-90] at (455,55) {lgxor};
+\draw (162,95)--(162,119)--(200,119);
+\draw (455,101)--(455,130)--(490,130);
+% FF1 input
+\pic at (200,130) {lgand}; \draw (240,130)--(250,130);
+\draw (60,141) node[left]{$A$}--(200,141); \dt{(100,141)}
+% outputs
+\draw (340,130)--(405,130)--(405,257)--(910,257); \node[above] at (355,130) {$Q_1$};
+\draw (580,130)--(625,130); \dt{(625,130)} \node[above] at (598,130) {$Q_2$};
+\draw (625,35)--(625,340)--(910,340);
+\draw (820,130)--(895,130); \dt{(895,130)} \node[above] at (838,130) {$Q_3$};
+\draw (895,15)--(895,328)--(910,328);
+\draw (585,205)--(605,205);
+% FF3 input
+\pic at (680,130) {lgand}; \draw (720,130)--(730,130);
+\draw (825,205)--(865,205)--(865,85)--(665,85)--(665,119)--(680,119);
+\draw (355,205)--(380,205)--(380,247)--(670,247)--(670,141)--(680,141);
+% A and A'
+\draw (100,141)--(100,279)--(910,279); \dt{(100,210)}
+\draw (100,210)--(125,210); \pic at (125,210) {lgnot};
+\draw (161,210)--(190,210)--(190,316)--(910,316);
+% output logic
+\pic at (910,268) {lgand};
+\pic at (910,328) {lgand};
+\draw (950,268)--(970,268)--(970,287)--(994,287);
+\draw (950,328)--(970,328)--(970,309)--(994,309);
+\pic at (990,298) {lgor};
+\draw (1036,298)--(1060,298) node[right]{$Y$};
+% CLK
+\draw (60,355) node[left]{$CLK$}--(685,355);
+\dt{(205,355)} \dt{(445,355)}
+\draw (205,355)--(205,170)--(250,170);
+\draw (445,355)--(445,170)--(490,170);
+\draw (685,355)--(685,170)--(730,170);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：时序逻辑电路分析、Mealy 型电路和 Moore 型电路的概念、自启动分析、逻辑功能描述。
+
+Mealy 型电路. 因为输出不仅取决于存储电路，也取决于输入.
+
+状态转换表（表中为 $Q_1^*Q_2^*Q_3^*/Y$）：
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\diagbox[width=6em]{$A$}{$Q_1Q_2Q_3$} & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\
+\hline
+0 & 001/0 & 010/0 & 011/0 & 000/1 & 000/0 & 010/0 & 010/0 & 000/1\\
+\hline
+1 & 001/0 & 010/0 & 011/0 & 100/0 & 000/1 & 010/1 & 010/1 & 100/1\\
+\hline
+\end{tabular}
+\end{center}
+状态转换图：
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,
+  st/.style={circle,draw,minimum size=8mm,inner sep=0pt}]
+\node[st] (s111) at (-2,1) {111};
+\node[st] (s000) at (0,0.6) {000};
+\node[st] (s001) at (2.4,-0.4) {001};
+\node[st] (s010) at (1.6,-2.8) {010};
+\node[st] (s011) at (-0.8,-2.8) {011};
+\node[st] (s100) at (-2,-0.8) {100};
+\node[st] (s101) at (4,-2.8) {101};
+\node[st] (s110) at (1.6,-4.6) {110};
+\node[st] (key) at (4.4,0.6) {$Q_1Q_2Q_3$};
+\node[right] at (key.east) {$A/Y$};
+\draw[->] (s111) -- node[above,sloped]{0/1} (s000);
+\draw[->] (s111) -- node[left]{1/1} (s100);
+\draw[->] (s100) -- node[above left,pos=0.4]{0/0} node[below right,pos=0.6]{1/1} (s000);
+\draw[->] (s000) -- node[above,sloped]{0,1/0} (s001);
+\draw[->] (s001) -- node[right]{0,1/0} (s010);
+\draw[->] (s010) -- node[below]{0,1/0} (s011);
+\draw[->] (s011) -- node[left]{1/0} (s100);
+\draw[->] (s011) -- node[right,pos=0.4]{0/1} (s000);
+\draw[->] (s101) -- node[above]{0/0} node[below]{1/1} (s010);
+\draw[->] (s110) -- node[left]{0/0} node[right]{1/1} (s010);
+\end{tikzpicture}
+\end{center}
+逻辑功能描述：$A=0$ 是四进制计数器，$A=1$ 是五进制计数器.
+\end{examans}
+\end{enumerate}
+
+\section*{三、设计题}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）试用 4 位并行加法器 74LS283 设计一个加/减运算电路. 当控制信号 $M=\mathbf{0}$ 时它将两个输入的 4 位二进制数相加，而 $M=\mathbf{1}$ 时它将两个输入的 4 位二进制数相减. 两数相加的绝对值不大于 15. 允许附加必要的门电路.
+\begin{center}
+\begin{tikzpicture}[px,font=\small]
+\draw (0,0) rectangle (370,100);
+\node at (200,55) {74LS283};
+\foreach \x/\i in {30/0,75/1,120/2,165/3} {\draw (\x,0)--(\x,-12); \node at (\x,16) {$\mathrm{B}_{\i}$};}
+\foreach \x/\i in {225/0,265/1,305/2,345/3} {\draw (\x,0)--(\x,-12); \node at (\x,16) {$\mathrm{A}_{\i}$};}
+\foreach \x/\i in {75/0,120/1,165/2,210/3} {\draw (\x,100)--(\x,112); \node at (\x,84) {$\mathrm{S}_{\i}$};}
+\draw (330,100)--(330,112); \node at (330,84) {CO};
+\draw (0,50)--(-12,50); \node[right] at (0,50) {CI};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+考点：基于中规模逻辑器件的组合逻辑电路设计、补码的概念。
+\begin{center}
+\begin{tikzpicture}[px,font=\small]
+\draw (0,0) rectangle (370,100);
+\node at (200,55) {74LS283};
+\foreach \x/\i in {30/0,75/1,120/2,165/3} {
+  \node at (\x,16) {$\mathrm{B}_{\i}$};
+  \draw (\x,-4)--(\x,0);
+  \pic[rotate=-90] at (\x,-50) {lgxor};
+  \draw (\x-10,-50)--(\x-10,-110) node[above]{$b_{\i}$};
+  \draw (\x+10,-50)--(\x+10,-75); \dt{(\x+10,-75)}
+}
+\foreach \x/\i in {225/0,265/1,305/2,345/3} {\draw (\x,0)--(\x,-110) node[above]{$a_{\i}$}; \node at (\x,16) {$\mathrm{A}_{\i}$};}
+\draw (-40,-75) node[left]{$M$}--(420,-75)--(420,150);
+\dt{(-20,-75)}
+\draw (-20,-75)--(-20,50)--(0,50); \node[right] at (0,50) {CI};
+\foreach \x/\i in {75/0,120/1,165/2,210/3} {\draw (\x,100)--(\x,125) node[below]{$S_{\i}$}; \node at (\x,84) {$\mathrm{S}_{\i}$};}
+\node at (330,84) {CO};
+\draw (330,100)--(330,125) node[below]{$CO$};
+\dt{(330,115)}
+\draw (330,115)--(400,115)--(400,150);
+\pic[rotate=-90] at (410,150) {lgxor};
+\draw (410,196)--(410,210) node[below]{$S_{\mathrm{F}}$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）三相六拍步进电机电动机. 绕组 $A$、$B$、$C$ 导通用 $\mathbf{1}$ 表示，截止用 $\mathbf{0}$ 表示. 方向控制信号 $M=\mathbf{1}$ 时电机正转，$M=\mathbf{0}$ 时，电机反转. 正转的时候三相绕组导通顺序为：$A\to AB\to B\to BC\to C\to CA\to A$. 根据题意，请列出状态转换表，并采用 D 触发器设计三相六拍步进电动机控制电路.
+\end{examq}
+\begin{examans}
+考点：时序逻辑电路设计，逻辑抽象——对题目的理解。
+\begin{center}
+\begin{tikzpicture}[px]
+\foreach \x/\i/\o in {300/1/{y_{\mathrm{a}}(A)},520/2/{y_{\mathrm{b}}(B)},740/3/{y_{\mathrm{c}}(C)}} {
+  \draw (\x,40) rectangle (\x+70,125);
+  \node at (\x+18,60) {1D}; \node at (\x+22,95) {C1};
+  \draw (\x,87)--(\x+8,95)--(\x,103);
+  \node at (\x+55,60) {$Q_{\i}$};
+  \draw (\x+70,60)--(\x+90,60)--(\x+90,-10) node[above]{$\o$};
+  \draw (\x+75,110) circle[radius=5];
+  \draw (\x-25,15)--(\x-25,95)--(\x,95);
+  \draw (\x-10,60)--(\x,60);
+}
+\draw (90,15) node[left]{$CLK$}--(715,15);
+\dt{(275,15)} \dt{(495,15)}
+% Q' to buses
+\draw (380,110)--(400,110)--(400,165); \dt{(400,165)}
+\draw (600,110)--(620,110)--(620,180); \dt{(620,180)}
+\draw (820,110)--(840,110)--(840,195);
+% buses
+\draw (100,150) node[left]{$M$}--(830,150);
+\dt{(115,150)} \draw (115,150)--(115,210)--(125,210); \pic at (125,210) {lgnot};
+\draw (161,210)--(830,210);
+\draw (180,165)--(830,165) (180,180)--(830,180) (180,195)--(840,195);
+% AND-OR networks: base x0, M-and input bus, M'-and input bus
+\foreach \x/\p/\q in {300/180/195,520/195/165,740/165/180} {
+  \draw (\x-100,150)--(\x-100,235); \dt{(\x-100,150)}
+  \draw (\x-80,\p)--(\x-80,235); \dt{(\x-80,\p)}
+  \draw (\x-55,210)--(\x-55,235); \dt{(\x-55,210)}
+  \draw (\x-35,\q)--(\x-35,235); \dt{(\x-35,\q)}
+  \pic[rotate=-90] at (\x-90,235) {lgand};
+  \pic[rotate=-90] at (\x-45,235) {lgand};
+  \draw (\x-90,275)--(\x-90,283)--(\x-77,283)--(\x-77,292);
+  \draw (\x-45,275)--(\x-45,283)--(\x-57,283)--(\x-57,292);
+  \pic[rotate=-90] at (\x-67,288) {lgor};
+  \draw (\x-67,334)--(\x-67,350)--(\x-10,350)--(\x-10,60);
+}
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{document}

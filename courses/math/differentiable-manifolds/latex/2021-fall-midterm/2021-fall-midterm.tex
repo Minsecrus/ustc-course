@@ -1,0 +1,232 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\RP}{\mathbb{RP}}
+\providecommand{\CP}{\mathbb{CP}}
+\begin{document}
+\ExamTitle{2021 年秋季学期微分流形期中试卷（A 卷）}
+
+Unless otherwise stated, smoothness about this exam:
+\begin{itemize}
+\item All manifolds in this exam are smooth \underline{and} are of dimensions at least 1.
+\item All maps in this exam are smooth.
+\item All vector fields in this exam are smooth.
+\item All distributions in this exam are smooth.
+\item All group actions in this exam are smooth.
+\end{itemize}
+
+\section*{Problem 1 (4 points each, 20 points in total)}
+\begin{examq}
+Linearization is one of the major themes in this course. {\footnotesize [Write down as much details as you can.]}
+\begin{enumerate}[label=(\arabic*)]
+\item Let $M$ be a smooth manifold and $p\in M$. The tangent space $T_pM$ can be viewed as the linearization of $M$ at $p$. Write down the definition of $T_pM$.
+\item Let $f\colon M\to N$ be a smooth map. The differential $df_p\colon T_pM\to T_{f(p)}N$ is the linearization of $f$ at $p$. Write down the definition of $df_p\colon T_pM\to T_{f(p)}N$.
+\item Let $G$ be a Lie group. The Lie algebra $\mathfrak{g}$ of $G$ is the linearization of $G$. Write down the definition of the Lie algebra $\mathfrak{g}$ of a Lie group $G$.
+\item Any Lie group homomorphism $\phi\colon G\to H$ can be linearized to a Lie algebra homomorphism $d\phi\colon\mathfrak{g}\to\mathfrak{h}$. Write down the definition of $d\phi\colon\mathfrak{g}\to\mathfrak{h}$.
+\item The canonical submersion theorem tells us that locally, any submersion can be ``linearized'' to a simple linear one. Write down the canonical submersion theorem.
+\item The local Frobenius theorem tells us that if $\mathcal{V}$ is a $k$-dimensional involutive distribution, then locally, $\mathcal{V}$ can be ``linearized'' to a simple linear one. Write down the local Frobenius theorem.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 2 (2 points each, 20 points in total)}
+\begin{examq}
+Which of the following statements are correct? Put a ``T'' before correct ones, and an ``F'' before wrong ones.
+\begin{itemize}[label={(\quad)}]
+\item Any connected component of a smooth manifold $M$ is an open subset in $M$.
+\item Let $K$ be a compact subset in $M$. Then there exists a smooth function $f$ on $M$ so that $K=f^{-1}(0)$.
+\item The complex projective plane $\CP^2$ is non-orientable.
+\item There exists no submersion from $\mathrm{O}(n)$ to $\mathrm{SL}(n)$.
+\item The composition of two constant rank maps is still a constant rank map.
+\item Any proper injective immersion $f\colon M\to N$ between two smooth manifolds is an embedding.
+\item For any smooth map $f\colon S^2\to\R^4$ and any $\varepsilon>0$, there is an immersion $f_\varepsilon\colon S^2\to\R^4$ so that $|f-f_\varepsilon|<\varepsilon$.
+\item For any smooth manifolds $M,N$, the property ``$f\in C^\infty(M,N)$ is an immersion'' is a stable property.
+\item There exists no smooth vector field on $S^2$ so that $X_p=0$ for exactly one point.
+\item If $X_1,X_2$ are linearly independent smooth vector fields on $M$, then near each $p\in M$, there is a local chart $(\varphi,U,V)$ so that $X_1=\partial_{x_1}$ and $X_2=\partial_{x_2}$ on $U$.
+\item On any smooth manifold, there exists at most one Lie group structure.
+\end{itemize}
+\end{examq}
+
+\section*{Problem 3 (4 points each, 20 points in total)}
+\begin{examq}
+For each of the following statements, write down an example. {\small (No detail is needed.)}
+\begin{enumerate}[label=(\arabic*)]
+\item A smooth map $f\colon\R^2\setminus\{(1,0)\}\to\R^2\setminus\{(0,1)\}$ that is a local diffeomorphism everywhere but not a diffeomorphism.
+\item A smooth function $f\colon S^2\to\R$ and a regular point $p\in S^2$ of $f$, so that $f(p)$ is not a regular value of $f$.
+\item A continuous function $f\colon\R\to\R$ so that the graph $\Gamma_f$ of $f$ is a smooth submanifold of $\R^2$, but $f$ itself is not a smooth function.
+\item A smooth vector field on $\R^2$ that is not complete.
+\item A smooth distribution on $\R^4$ that is not integrable.
+\item A smooth function $f\in C^\infty(\R)$ whose critical values form an uncountable set.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 4 (10 points)}
+\begin{examq}
+Define a map $f\colon\RP^1\to\RP^n$ $(n\geq 2)$ by the formula
+\[
+f([t:s]) := [t^n : t^{n-1}s : \cdots : ts^{n-1} : s^n].
+\]
+Prove: $f$ is an embedding of $\RP^1$ to $\RP^n$.
+\end{examq}
+
+\section*{Problem 5 (15 points)}
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item State the theorem of the existence of partition of unity {\footnotesize (Yes, you need to define P.O.U.)}.
+\item Let $U\subset\R^n$ be open. Define a bilinear map $R_0\colon\Gamma^\infty(TU)\times\Gamma^\infty(TU)\to\Gamma^\infty(TU)$ by
+\[
+R_0(X,Y)=\sum_{i,j}X^i(\partial_iY^j)\partial_j,\qquad \text{if } X=\sum_i X^i\partial_i,\ Y=\sum_j Y^j\partial_j.
+\]
+Prove: for any $f\in C^\infty(U)$ and any $X,Y\in\Gamma^\infty(TU)$, we have
+\[
+R_0(fX,Y)=fR_0(X,Y)\quad\text{and}\quad R_0(X,fY)=fR_0(X,Y)+(Xf)Y.
+\]
+\item Prove: for any smooth manifold $M$, there exists {\footnotesize (not unique)} a bilinear map $R\colon\Gamma^\infty(TM)\times\Gamma^\infty(TM)\to\Gamma^\infty(TM)$ so that for any $f\in C^\infty(M)$ and any $X,Y\in\Gamma^\infty(TM)$,
+\[
+R(fX,Y)=fR(X,Y)\quad\text{and}\quad R(X,fY)=fR(X,Y)+(Xf)Y.
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 6 (10 points)}
+\begin{examq}
+Let $M,N$ be smooth manifolds. Prove: A smooth map $f\colon M\to N$ is a diffeomorphism if and only if it is an invertible immersion.
+\end{examq}
+
+\section*{Problem 7 (20 points)}
+\begin{examq}
+Consider the set
+\[
+M=\left\{(x_1,x_2,y_1,y_2)\in\R^4 \;:\; (x_1-y_1)^2+(x_2-y_2)^2=2\right\}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item Prove: $M$ is a smooth submanifold of $\R^4$.
+\item Consider a constant vector field on $\R^4$,
+\[
+X=a_1\frac{\partial}{\partial x_1}+a_2\frac{\partial}{\partial x_2}+b_1\frac{\partial}{\partial y_1}+b_2\frac{\partial}{\partial y_2}.
+\]
+Find out all $(a_1,a_2,b_1,b_2)$ so that $X$ is tangent to $M$ at the point $(2,2,1,1)\in M$.
+\item Prove: $M$ is diffeomorphic to $\R^2\times S^1$.
+\item Does the plane $P:=\{(c,c,d,d): c,d\in\R\}$ intersect $M$ transversally in $\R^4$? Prove you claim.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 8 (15 points)}
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item Consider the smooth manifold $G=\mathrm{GL}(n,\R)\times\R^n$. Define a multiplication operation on $G$ via
+\[
+(X,x)\cdot(Y,y):=(XY,Xy+x).
+\]
+Prove: $G$ is a Lie group with respect to this multiplication. {\footnotesize (The affine group of $\R^n$)}
+\item Consider the vector space $\mathfrak{g}=\mathfrak{gl}(n,\R)\times\R^n$. Define a bracket on $\mathfrak{g}$ via
+\[
+[(A,a),(B,b)]:=(AB-BA,Ab-Ba).
+\]
+Prove: $(\mathfrak{g},[\cdot,\cdot])$ is a Lie algebra.
+\item Define a map $e\colon\mathfrak{g}\to G$ by
+\[
+e(A,a):=\left(e^A,\sum_{n=1}^{\infty}\frac{1}{n!}A^{n-1}a\right).
+\]
+For any $(A,a)\in\mathfrak{g}$, let $h(t):=e(tA,ta)$. Prove: $\{h(t)\mid t\in\R\}$ is a one-parameter subgroup of $G$.
+\end{enumerate}
+\end{examq}
+
+\section*{Problem 9 (10 points)}
+\begin{examq}
+In class we defined the exponential map for Lie groups. Now for any smooth manifold $M$ and any $p\in M$, I want to define a local ``exponent map'' at $p$. Here is how I define it:
+\begin{quote}
+Take a coordinate chart $(\varphi,U,V)$ around $p$. For any $X_p\in T_pM$, we can write $X_p=\sum c_i\partial_i|_p$. Define a local smooth vector field $X$ on $U$ by letting $X_q=\sum c_i\partial_i|_q$ for any $q\in U$. By the fundamental theorem of differential equations, there is an $\varepsilon_p>0$ so that the integral curve of $X$ starting at $p$ exists for $|t|<\varepsilon_p$. It follows that for any $\varepsilon<\varepsilon_p$, the integral curve $\gamma_\varepsilon$ of the vector field $\varepsilon X$ starting at $p$ exists for $|t|<\varepsilon_p/\varepsilon$. I define $\exp_p(\varepsilon X_p):=\gamma_\varepsilon(1)$. By this way I can define $\exp_p$ for all vectors in $T_pM$ that are small enough.
+\end{quote}
+Find out the mistake(s).
+
+\underline{Your answer:} [write down the mistake(s) with brief explanation/counterexample]
+\end{examq}
+\end{document}

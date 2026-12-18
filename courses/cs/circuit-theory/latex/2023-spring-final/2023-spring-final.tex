@@ -1,0 +1,510 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：电路作图样式 ===
+\ctikzset{
+  european resistors,
+  american inductors,
+  european voltages,
+  european currents,
+  bipoles/length=0.9cm,
+}
+\tikzset{iarr/.style={-{Latex[length=1.8mm,width=1.4mm]}}}
+\newcommand{\blank}{\underline{\hspace{2.5cm}}}
+\newcommand{\figcap}[1]{\textbf{图 #1}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期电路基本理论期末试卷}
+
+\section*{一、填空题（每空 3 分，共 24 分）}
+\begin{enumerate}[label=\textbf{\arabic*}]
+\item
+\begin{examq}
+电路如图 1-1 所示，已知 $I_1=2\,\mathrm{A}$，$I_2=1\,\mathrm{A}$。则电阻 $R=$\blank；电压源 $U_S=$\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,2);
+  \draw (0,2) -- (0.5,2) to[R] (1.5,2) -- (2.6,2) to[R] (3.6,2) -- (4.8,2) to[V] (4.8,0) -- (0,0);
+  \draw (2.6,2) to[R] (2.6,0);
+  \draw[iarr] (1.85,2) -- (2.35,2);
+  \draw[iarr] (4.05,2) -- (4.55,2);
+  \node at (1.0,2.35) {$6\Omega$};
+  \node at (2.15,2.35) {$I_1$};
+  \node at (3.1,2.35) {$R$};
+  \node at (4.35,2.35) {$I_2$};
+  \node[right] at (2.75,1) {$4\Omega$};
+  \node at (-0.42,1.45) {$+$};
+  \node[left] at (-0.25,1) {$U_S$};
+  \node at (-0.42,0.55) {$-$};
+  \node at (5.2,1.45) {$+$};
+  \node[right] at (5.05,1) {$2\,\mathrm{V}$};
+  \node at (5.2,0.55) {$-$};
+  \node at (2.4,-0.55) {\figcap{1-1}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-2 所示，端口等效电感 $L_{eq}=$\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) -- (0,1.6) -- (0.5,1.6) to[L] (1.9,1.6) -- (3.3,1.6) to[L] (4.7,1.6) -- (5.2,1.6) -- (5.2,0);
+  \draw (0,1.6) -- (0,2.6) -- (2.6,2.6) -- (2.6,1.6);
+  \node[ocirc] at (0,0) {};
+  \node[ocirc] at (5.2,0) {};
+  \node at (1.2,2.05) {$9\,\mathrm{H}$};
+  \node at (2.05,1.85) {$*$};
+  \node at (4.0,2.05) {$8\,\mathrm{H}$};
+  \node at (3.15,1.85) {$*$};
+  \node (M) at (2.6,0.95) {$6\,\mathrm{H}$};
+  \draw[iarr] (M.west) to[bend left=40] (1.75,1.35);
+  \draw[iarr] (M.east) to[bend right=40] (3.45,1.35);
+  \node at (2.6,0.35) {$\Uparrow$};
+  \node at (2.6,-0.05) {$L_{eq}$};
+  \node at (2.6,-0.65) {\figcap{1-2}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-3 所示，已知电压源振幅相量 $\dot U_{\mathrm{mS}}=10\angle 0^\circ\,\mathrm{V}$，则电流表 A 的读数为\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,2) -- (0.4,2) to[C] (1.6,2) -- (2.4,2) to[L] (2.4,0) -- (1.6,0) to[R] (0.4,0) -- (0,0);
+  \draw (3.1,0) to[L, mirror] (3.1,2) -- (4.7,2) to[rmeter, t=A] (4.7,0) -- (3.1,0);
+  \node at (1.0,2.45) {$-\mathrm{j}10\Omega$};
+  \node at (1.0,0.35) {$10\Omega$};
+  \node at (2.75,2.4) {$4:1$};
+  \node at (2.15,1.6) {$*$};
+  \node at (3.35,1.6) {$*$};
+  \node at (-0.42,1.45) {$+$};
+  \node[left] at (-0.25,1) {$\dot U_{\mathrm{mS}}$};
+  \node at (-0.42,0.55) {$-$};
+  \node at (2.35,-0.6) {\figcap{1-3}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-4 所示，已知 $u_S(t)=10\sqrt{2}\cos(2500t+15^\circ)\,\mathrm{V}$，当 $C=8\,\si{\micro F}$ 时，电阻 $R$ 消耗的功率达到最大，其值为 $P_{\max}=100\,\mathrm{W}$，此时电感 $L=$\blank；电路的品质因数 $Q=$\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,2) -- (0.7,2) to[L] (1.9,2) -- (2.3,2) to[vC] (3.3,2) -- (4.4,2) to[R] (4.4,0) -- (0,0);
+  \draw[iarr] (0,2) -- (0.5,2);
+  \node at (0.3,2.3) {$i$};
+  \node at (1.3,2.4) {$L$};
+  \node at (2.8,2.6) {$C$};
+  \node[left] at (4.1,1) {$R$};
+  \node at (-0.42,1.45) {$+$};
+  \node[left] at (-0.25,1) {$u_S$};
+  \node at (-0.42,0.55) {$-$};
+  \node at (2.2,-0.55) {\figcap{1-4}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-5 所示，已知 $i_L(0)=0$，电压源 $u_S(t)=10e^{-100t}\varepsilon(t)\,\mathrm{V}$。则 $t=0.01\,\mathrm{s}$ 时电感储存的磁场能量是\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,2) -- (3.0,2) to[L] (3.0,0) -- (0,0);
+  \draw (1.6,2) to[R] (1.6,0);
+  \draw[iarr] (2.3,2) -- (2.8,2);
+  \node at (2.6,2.3) {$i_L$};
+  \node[left] at (1.4,1) {$8\Omega$};
+  \node at (2.6,1.45) {$+$};
+  \node at (2.55,1) {$u_L$};
+  \node at (2.6,0.55) {$-$};
+  \node[right] at (3.3,1) {$5\,\mathrm{H}$};
+  \node at (-0.42,1.45) {$+$};
+  \node[left] at (-0.25,1) {$u_S$};
+  \node at (-0.42,0.55) {$-$};
+  \node at (1.5,-0.55) {\figcap{1-5}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-6 所示，已知网络 $N$ 内仅含线性电阻，在图(a)中开路电压 $U_1=6\,\mathrm{V}$，$U_2=2\,\mathrm{V}$；则在图(b)中电压 $U_3=$\blank
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % (a)
+  \draw (0,0) rectangle (1.6,1.8);
+  \node at (0.8,0.9) {$N$};
+  \draw (-1.0,1.55) -- (0,1.55);
+  \draw (-1.0,0.25) -- (0,0.25);
+  \draw (1.6,1.55) -- (2.6,1.55);
+  \draw (1.6,0.25) -- (2.6,0.25);
+  \node[ocirc] at (-1.0,1.55) {};
+  \node[ocirc] at (-1.0,0.25) {};
+  \node[ocirc] at (2.6,1.55) {};
+  \node[ocirc] at (2.6,0.25) {};
+  \node at (-1.0,1.25) {$+$};
+  \node at (-1.0,0.9) {$U_1$};
+  \node at (-1.0,0.55) {$-$};
+  \node at (2.6,1.25) {$+$};
+  \node at (2.6,0.9) {$U_2$};
+  \node at (2.6,0.55) {$-$};
+  \draw (0.2,1.8) -- (0.2,2.4) to[R] (1.4,2.4) -- (1.4,1.8);
+  \node at (0.8,2.05) {$R$};
+  \draw (0.2,2.4) -- (0.2,3.1) -- (0.5,3.1) to[I] (1.4,3.1) -- (1.4,2.4);
+  \draw[iarr] (0.6,3.1) -- (0.25,3.1);
+  \node at (0.15,3.4) {$4\,\mathrm{A}$};
+  \node at (0.8,-0.6) {(a)};
+  % (b)
+  \begin{scope}[xshift=5.6cm]
+  \draw (0,0) rectangle (1.6,1.8);
+  \node at (0.8,0.9) {$N$};
+  \draw (-1.6,1.55) -- (0,1.55);
+  \draw (-1.6,0.25) -- (0,0.25);
+  \draw (-1.6,0.25) to[I] (-1.6,1.55);
+  \draw[iarr] (-1.6,1.15) -- (-1.6,1.5);
+  \node[left] at (-1.65,1.45) {$4\,\mathrm{A}$};
+  \node[ocirc] at (-0.8,1.55) {};
+  \node[ocirc] at (-0.8,0.25) {};
+  \draw (1.6,1.55) -- (3.2,1.55);
+  \draw (1.6,0.25) -- (3.2,0.25);
+  \draw (3.2,1.55) to[I] (3.2,0.25);
+  \draw[iarr] (3.2,0.65) -- (3.2,0.3);
+  \node[right] at (3.25,0.35) {$2\,\mathrm{A}$};
+  \node[ocirc] at (2.4,1.55) {};
+  \node[ocirc] at (2.4,0.25) {};
+  \draw (0.2,1.8) -- (0.2,2.4) to[R] (1.4,2.4) -- (1.4,1.8);
+  \node at (0.8,2.05) {$R$};
+  \node at (0.8,2.8) {$+\ U_3\ -$};
+  \node at (0.8,-0.6) {(b)};
+  \end{scope}
+  \node at (3.6,-1.15) {\figcap{1-6}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（共 76 分）}
+\begin{enumerate}[label=\textbf{\arabic*}]
+\item
+\begin{examq}
+（10 分）电路如图 2-1 所示，求电压 $u_1$ 和 $u_2$。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,2);
+  \draw (0,2) to[R] (2,2) to[R] (4,2) to[R] (6,2) to[R] (6,0) -- (0,0);
+  \draw (2,2) to[R] (2,0);
+  \draw (4,2) to[R] (4,0);
+  \draw (0,2) -- (0,3) -- (1.3,3) to[cI] (2.3,3) -- (4,3) -- (4,2);
+  \draw[iarr] (2.3,3) -- (2.75,3);
+  \node[circ] at (4,2) {};
+  \node at (2.55,3.3) {$2u$};
+  \node at (1,2.35) {$4\Omega$};
+  \node at (3,2.35) {$4\Omega$};
+  \node at (5,2.35) {$6\Omega$};
+  \node at (5,1.7) {$+\ u\ -$};
+  \node at (-0.42,1.45) {$+$};
+  \node[left] at (-0.25,1) {$30\,\mathrm{V}$};
+  \node at (-0.42,0.55) {$-$};
+  \node[left] at (1.7,1) {$2\Omega$};
+  \node at (2.35,1.45) {$+$};
+  \node at (2.4,1) {$u_2$};
+  \node at (2.35,0.55) {$-$};
+  \node[left] at (3.7,1) {$4\Omega$};
+  \node at (4.35,1.45) {$+$};
+  \node at (4.4,1) {$u_1$};
+  \node at (4.35,0.55) {$-$};
+  \node[left] at (5.7,1) {$2\Omega$};
+  \node at (3,-0.55) {\figcap{2-1}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）电路如图 2-2 所示，已知电压源有效值相量 $\dot U_S=6\angle 0^\circ\,\mathrm{V}$，电流源有效值相量 $\dot I_S=(4+\mathrm{j}2)\,\mathrm{A}$。求电流 $\dot I_1$、$\dot I_2$ 和 $\dot I_3$。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[V] (0,4) -- (2,4) to[R] (4.4,4) -- (4.4,0);
+  \draw (2,4) to[C] (2,2) to[L] (2,0);
+  \draw (2,2) to[R] (4.4,2);
+  \draw (4.4,0) -- (3.9,0) to[I] (2.7,0) -- (0,0);
+  \draw[iarr] (0.6,4) -- (1.1,4);
+  \node at (0.9,4.35) {$\dot I_1$};
+  \draw[iarr] (3.85,4) -- (4.3,4);
+  \node at (4.1,4.35) {$\dot I_2$};
+  \node at (3.2,4.35) {$2\Omega$};
+  \node[right] at (2.3,3) {$-\mathrm{j}4\Omega$};
+  \node at (3.2,2.35) {$2\Omega$};
+  \node[right] at (2.3,1.0) {$\mathrm{j}2\Omega$};
+  \draw[iarr] (2,0.5) -- (2,0.1);
+  \node[left] at (1.95,0.3) {$\dot I_3$};
+  \draw[iarr] (2.85,0) -- (2.45,0);
+  \node at (3.4,0.45) {$\dot I_S$};
+  \node at (-0.42,2.45) {$+$};
+  \node[left] at (-0.25,2) {$\dot U_S$};
+  \node at (-0.42,1.55) {$-$};
+  \node at (2.2,-0.55) {\figcap{2-2}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）电路如图 2-3 所示，求二端口网络的 $Z$ 参数和 $Y$ 参数方程。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,1.8) -- (0.55,1.8) to[R] (1.4,1.8) -- (1.6,1.8) -- (1.85,1.8) to[cV] (2.85,1.8) -- (3.3,1.8) -- (3.65,1.8) to[R] (4.55,1.8) -- (5.6,1.8);
+  \draw (3.3,1.8) to[R] (3.3,0);
+  \draw (0,0) -- (5.6,0);
+  \draw (1.6,1.8) -- (1.6,3.0) -- (2.7,3.0) to[cI] (3.7,3.0) -- (4.9,3.0) -- (4.9,1.8);
+  \draw[iarr] (2.7,3.0) -- (2.25,3.0);
+  \node at (2.4,3.35) {$2U_3$};
+  \node[ocirc] at (0,1.8) {};
+  \node[ocirc] at (0,0) {};
+  \node[ocirc] at (5.6,1.8) {};
+  \node[ocirc] at (5.6,0) {};
+  \draw[iarr] (0.05,1.8) -- (0.45,1.8);
+  \node at (0.25,2.1) {$I_1$};
+  \node at (0.95,2.15) {$1\Omega$};
+  \node at (1.8,2.15) {$+$};
+  \node at (2.35,2.4) {$3I_2$};
+  \node at (2.9,2.15) {$-$};
+  \node at (4.1,2.15) {$2\Omega$};
+  \draw[iarr] (5.55,1.8) -- (5.1,1.8);
+  \node at (5.35,2.1) {$I_2$};
+  \node[left] at (3.05,0.9) {$2\Omega$};
+  \node at (3.65,1.35) {$+$};
+  \node at (3.7,0.9) {$U_3$};
+  \node at (3.65,0.45) {$-$};
+  \node at (0,1.35) {$+$};
+  \node at (0,0.9) {$U_1$};
+  \node at (0,0.45) {$-$};
+  \node at (5.6,1.35) {$+$};
+  \node at (5.6,0.9) {$U_2$};
+  \node at (5.6,0.45) {$-$};
+  \node at (2.8,-0.55) {\figcap{2-3}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）电路如图 2-4 所示，电路原处于稳态，$t=0$ 时开关 $S$ 由位置 1 合向位置 2，求换路后电容电压 $u_C$ 和电流 $i_1$ 的变化规律。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[I] (0,2.7) -- (1.05,2.7) -- (1.35,2.7) to[R] (2.35,2.7) -- (2.85,2.7);
+  \draw (1.05,2.7) to[R] (1.05,0);
+  \draw (3.1,2.3) -- (3.1,2.15) to[R] (3.1,1.25) -- (3.1,1.1) to[V] (3.1,0.2) -- (3.1,0);
+  \draw (3.55,2.7) -- (5.2,2.7) to[C] (5.2,0) -- (3.1,0);
+  \draw (0,0) -- (1.05,0) -- (1.4,0) to[cV] (2.4,0) -- (3.1,0);
+  % 开关
+  \draw (3.55,2.7) -- (3.14,2.34);
+  \node[ocirc] at (2.85,2.7) {};
+  \node[ocirc] at (3.1,2.3) {};
+  \draw[-{Latex[length=1.5mm,width=1.2mm]}] (3.42,2.45) to[bend right=25] (3.2,2.78);
+  \node[font=\scriptsize] at (2.7,2.85) {2};
+  \node[font=\scriptsize] at (2.95,2.42) {1};
+  \node at (3.55,3.05) {$S(t=0)$};
+  % 标注
+  \draw[iarr] (0,1.75) -- (0,2.1);
+  \node[left] at (-0.25,1.95) {$2\,\mathrm{A}$};
+  \draw[iarr] (1.05,2.6) -- (1.05,2.2);
+  \node[right] at (1.1,2.35) {$i_1$};
+  \node[right] at (1.25,1.35) {$4\Omega$};
+  \node at (1.85,3.0) {$4\Omega$};
+  \node[right] at (3.3,1.7) {$2\Omega$};
+  \node at (3.45,1.2) {$+$};
+  \node[right] at (3.35,0.65) {$6\,\mathrm{V}$};
+  \node at (3.45,0.15) {$-$};
+  \node at (1.3,0.35) {$+$};
+  \node at (1.9,0.55) {$2i_1$};
+  \node at (2.5,0.35) {$-$};
+  \node at (4.75,1.7) {$+$};
+  \node at (4.7,1.3) {$u_C$};
+  \node at (4.75,0.9) {$-$};
+  \node[right] at (5.45,1.5) {$0.01\,\mathrm{F}$};
+  \node at (2.6,-0.85) {\figcap{2-4}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（16 分）正弦稳态电路如图 2-5 所示，已知 $i_S(t)=5\sqrt{2}\cos(2\times 10^6t)\,\mathrm{mA}$。求 $R$、$L$ 为何值时电阻 $R$ 可获得最大功率，求出此最大功率。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \draw (0,0) to[I] (0,2.8) -- (1.1,2.8) to[C] (3.0,2.8) to[R] (4.7,2.8) -- (6.6,2.8) to[C] (6.6,0) -- (0,0);
+  \draw (1.1,2.8) to[R] (1.1,0);
+  \draw (3.0,2.8) to[L] (3.0,1.4) to[R] (3.0,0);
+  \draw (4.7,2.8) to[L] (4.7,0);
+  \draw[iarr] (0,1.75) -- (0,2.1);
+  \node[left] at (-0.2,1.95) {$i_S$};
+  \node at (2.05,3.2) {$0.25\,\mathrm{nF}$};
+  \node at (3.85,3.15) {$2\,\mathrm{k}\Omega$};
+  \node[right] at (1.3,1.4) {$1\,\mathrm{k}\Omega$};
+  \node[right] at (3.25,2.1) {$L$};
+  \node[right] at (3.25,0.7) {$R$};
+  \node[right] at (4.95,1.4) {$0.6\,\mathrm{mH}$};
+  \node[right] at (6.85,1.4) {$\dfrac{1}{3}\,\mathrm{nF}$};
+  \node at (3.3,-0.55) {\figcap{2-5}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（16 分）电路如图 2-6 所示，网络 $N$ 是线性无独立源网络。在图(a)电路中，以电压 $u$ 为输入，电流 $i$ 为输出时，它的单位冲激响应 $i(t)=(3e^{-5t}+4e^{-4t})\varepsilon(t)\,\mathrm{A}$。今在网络 $N$ 的 a,b 端接上 $R$ 和 $C$，如图（b）所示。
+\begin{enumerate}[label=（\arabic*）]
+\item 规定 $i_1$ 为输入，$u_1$ 为输出，若 $i_1(t)=20\sqrt{2}\cos t\,\mathrm{A}$，求正弦稳态响应 $u_1(t)$；
+\item 规定 $u_1$ 为输入，$i_1$ 为输出，若 $u_1=10\,\mathrm{V}$，求直流稳态响应 $i_1$。
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % (a)
+  \draw (0,0) rectangle (1.3,1.9);
+  \node at (0.65,0.95) {$N$};
+  \draw (1.3,1.55) -- (2.3,1.55);
+  \draw (1.3,0.35) -- (2.3,0.35);
+  \node[ocirc] at (2.3,1.55) {};
+  \node[ocirc] at (2.3,0.35) {};
+  \draw[iarr] (2.1,1.55) -- (1.65,1.55);
+  \node at (1.9,1.85) {$i$};
+  \node at (2.35,1.9) {$a$};
+  \node at (2.3,-0.0) {$b$};
+  \node at (2.3,1.25) {$+$};
+  \node at (2.3,0.95) {$u$};
+  \node at (2.3,0.65) {$-$};
+  \node at (1.0,-0.6) {\textbf{(a)}};
+  % (b)
+  \begin{scope}[xshift=3.4cm]
+  \draw (0,0) rectangle (1.3,1.9);
+  \node at (0.65,0.95) {$N$};
+  \draw (1.3,1.55) -- (2.5,1.55) to[R] (3.6,1.55) -- (4.4,1.55);
+  \draw (1.3,0.35) -- (4.4,0.35);
+  \draw (2.5,1.55) to[C] (2.5,0.35);
+  \node[ocirc] at (2.0,1.55) {};
+  \node[ocirc] at (2.0,0.35) {};
+  \node[ocirc] at (4.4,1.55) {};
+  \node[ocirc] at (4.4,0.35) {};
+  \node at (2.0,1.9) {$a$};
+  \node at (2.0,0.0) {$b$};
+  \node at (3.05,1.9) {$R$};
+  \node at (3.05,1.2) {$1\Omega$};
+  \draw[iarr] (4.3,1.55) -- (3.85,1.55);
+  \node at (4.05,1.85) {$i_1$};
+  \node[left] at (2.3,0.95) {$C$};
+  \node[right] at (2.7,0.75) {$1\,\mathrm{F}$};
+  \node at (4.4,1.25) {$+$};
+  \node at (4.4,0.95) {$u_1$};
+  \node at (4.4,0.65) {$-$};
+  \node at (2.2,-0.6) {\textbf{(b)}};
+  \end{scope}
+  \node at (3.9,-1.15) {\figcap{2-6}};
+\end{circuitikz}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

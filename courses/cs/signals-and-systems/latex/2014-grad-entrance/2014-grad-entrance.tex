@@ -1,0 +1,244 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏定义
+\newcommand{\polemark}[2]{\draw[thick] ({#1-0.13},{#2-0.13})--({#1+0.13},{#2+0.13}) ({#1-0.13},{#2+0.13})--({#1+0.13},{#2-0.13});}
+\newcommand{\zeromark}[2]{\draw[thick,fill=white] (#1,#2) circle (0.11);}
+\begin{document}
+\ExamTitle{2014 年硕士研究生入学考试信号与系统试卷}
+
+\section*{一、计算题（1～5 题每题 6 分，6～10 题每题 10 分，共 80 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+计算 $[1+(-1)^n]u[n]$ 的 Z 变换。
+\end{examq}
+\item
+\begin{examq}
+一个离散时间 LTI 系统，当输入 $x[n]$ 为因果序列时系统响应 $y[n]=\displaystyle\sum_{m=0}^{n}\sum_{k=0}^{m}x[k]$，求该系统的单位冲激响应 $h[n]$。
+\end{examq}
+\item
+\begin{examq}
+已知一离散时间 LTI 系统的频率响应为 $H(e^{j\Omega})=\sin^2[(\Omega-\pi)/2]$，试求该系统的单位冲激响应 $h[n]$。
+\end{examq}
+\item
+\begin{examq}
+$x_1[n]$ 和 $x_2[n]$ 均为稳定的因果序列，$X_1(e^{j\Omega})$ 和 $X_2(e^{j\Omega})$ 分别为 $x_1[n]$ 和 $x_2[n]$ 的 DTFT，求证：
+\[
+\int_{-\pi}^{\pi}X_1(e^{j\Omega})X_2(e^{j\Omega})\,d\Omega=\frac{1}{2\pi}\int_{-\pi}^{\pi}X_1(e^{j\Omega})\,d\Omega\int_{-\pi}^{\pi}X_2(e^{j\Omega})\,d\Omega
+\]
+\end{examq}
+\item
+\begin{examq}
+对于单位冲激响应为 $h(t)=\delta(t-T)$ 的 LTI 系统，试证明 $\phi_1(t)=\displaystyle\sum_{k=-\infty}^{\infty}\delta(t-kT)$ 是该系统的特征函数，并给出相应的特征值；与此类似，试找出相应的特征值为 2 的另外一个特征函数 $\phi_2(t)$。
+\end{examq}
+\item
+\begin{examq}
+已知 $x(t)=tu(t)-2(t-1)u(t-1)+(t-2)u(t-2$（原文如此），试画出 $y(t)=x\Bigl(\dfrac{t-1}{2}\Bigr)$ 的波形图，并计算 $y(t)$ 的傅里叶变换。
+\end{examq}
+\item
+\begin{examq}
+某 LTI 系统的频率响应 $H(\omega)=\begin{cases}1, & |\omega|<W\\ 0, & |\omega|>W\end{cases}$。周期信号 $x(t)=\displaystyle\sum_{k=-\infty}^{\infty}\alpha^{|k|}e^{jk(2\pi/T)t}$，$0<\alpha<1$。如果该周期信号 $x(t)$ 通过这个 LTI 系统，试确定 $W$ 值取多大时，才能确保系统输出 $y(t)$ 的平均功率至少是 $x(t)$ 平均功率的 80\%。
+\end{examq}
+\item
+\begin{examq}
+已知一个周期为 $N=6$ 的周期序列 $x[n]$，当 $0\le n<6$ 的序列值依次为 $1,-1,0,2,-0,$（原文如此），计算 $x[n]$ 的 6 点 DFT 系数 $X[k]$ 以及 $x[n]$ 的 DFS 系数 $F_k$，$k\in Z$。
+\end{examq}
+\item
+\begin{examq}
+由差分方程 $y[n]-\dfrac{1}{2}y[n-1]=\displaystyle\sum_{k=0}^{3}\bigl(x[n-k]-2x[n-k-1]\bigr)$ 和起始条件 $y[-1]=-2$ 表示的离散时间因果系统，当系统输入 $x[n]=\delta[n]$ 时，试用递推算法求系统的零状态响应 $y_{\mathrm{zs}}[n]$ 和零输入响应 $y_{\mathrm{zi}}[n]$（各计算出前 5 个序列值）。
+\end{examq}
+\item
+\begin{examq}
+已知 $x[n]=\sin(\pi n/2)/(\pi n)$，$y[n]=x^2[n]$，求 $x[n]$ 与 $y[n]$ 的互相关函数 $R_{xy}[n]$。
+\end{examq}
+\end{enumerate}
+
+\begin{enumerate}[label=\chinese*、,start=2]
+\item
+\begin{examq}
+以 20.48\,kHz 的采样频率对一模拟时域信号进行 DFT 频谱分析，取样点数为 1024。\score{12 }
+\begin{enumerate}[label=\arabic*.]
+\item 求其频谱分辨率，分别以模拟域频率 $\Delta f$ 和数字域频率 $\Delta\omega$ 表示；（6 分）
+\item 求谱线 $X(127)$ 所对应的频率，分别以模拟域频率 $f_k$ 和数字域频率 $\omega_k$ 表示。（6 分）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+某系统当输入 $x(t)=\begin{cases}1, & 0<t<2\\ 0, & \text{其它}\end{cases}$ 时，输出为 $y(t)=\begin{cases}1-\cos\pi t, & 0\le t\le 2\\ 0, & \text{其它}\end{cases}$。已知该系统是因果的连续时间 LTI 系统。试求：\score{15 }
+\begin{enumerate}[label=\arabic*.]
+\item 该系统的单位冲激响应 $h(t)$，并概画出 $h(t)$ 的波形；（9 分）
+\item 试求该系统对于输入信号为 $x_1(t)=u(t)-u(t-1)$ 的响应 $y_1(t)$，并概画出 $y_1(t)$ 的波形。（6 分）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+已知一因果的连续时间系统，在 $s$ 平面上的零极点分布如图 4 所示，已知该系统的单位冲激响应 $h(t)$ 的终值 $\lim\limits_{t\to\infty}h(t)=1$，系统的初始条件为 $y(0_-)=1$，$y'(0_-)=-1$，$y''(0_-)=3$。\score{28 }
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Latex,font=\small]
+\draw[->,thick] (-3.6,0) -- (3.2,0) node[right]{Re};
+\draw[->,thick] (0,-0.9) -- (0,1.3) node[right]{$\mathrm{j}\,\mathrm{Im}$};
+\polemark{-3}{0}
+\polemark{-2}{0}
+\polemark{0}{0}
+\zeromark{-1}{0}
+\zeromark{2}{0}
+\foreach \x/\lab in {-3/-3,-2/-2,-1/-1,2/2} {\node[below] at (\x,-0.12) {$\lab$};}
+\node[below left] at (0,-0.08) {$0$};
+\node[font=\small\bfseries] at (0.6,-0.75) {图 4};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\arabic*.]
+\item 试求该系统的系统函数 $H(s)$ 及其收敛域，并给出该系统的微分方程表示；（6 分）
+\item 给出该系统使用积分器等实现的并联型、级联型实现结构；（8 分）
+\item 当输入 $x(t)=e^{-t}u(t)$ 时，试求系统的零输入响应 $y_{zi}(t)$，$t\ge0$、零状态响应 $y_{zs}(t)$，$t\ge0$，自由响应 $y_{fr}(t)$，$t\ge0$、强迫响应 $y_{fo}(t)$，$t\ge0$，稳态响应 $y_{st}(t)$，$t\ge0$ 和暂态响应 $y_{te}(t)$，$t\ge0$。（14 分）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+对于如图 5(a) 所示的正交多路复用系统和图 5(b) 所示的解复用系统，两路输入信号 $x_1(t)$、$x_2(t)$ 都是带限于 $\omega_M$ 的信号，即当 $|\omega|>\omega_M$，$X_1(\omega)=X_2(\omega)=0$，其中 $X_1(\omega)$、$X_2(\omega)$ 分别是 $x_1(t)$、$x_2(t)$ 的傅里叶频谱。设载波频率 $\omega_c$ 远大于 $\omega_M$。试证明：
+
+\hspace*{1em}$y_1(t)=x_1(t)$，$y_2(t)=x_2(t)$。\score{15 }
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.95,baseline=(cap.base)]
+\node[draw,circle,inner sep=0pt,minimum size=0.42cm] (m1) at (1.6,1.1) {$\times$};
+\node[draw,circle,inner sep=0pt,minimum size=0.42cm] (m2) at (1.6,-1.1) {$\times$};
+\node[draw,circle,inner sep=0pt,minimum size=0.42cm] (a) at (3.0,0) {$+$};
+\draw[->] (0,1.1) node[left]{$x_1(t)$} -- (m1.west);
+\draw[->] (0,-1.1) node[left]{$x_2(t)$} -- (m2.west);
+\draw[->] (1.6,0.45) -- (m1.south);
+\node[left] at (1.55,0.32) {$\cos(\omega_c t)$};
+\draw[->] (1.6,-0.45) -- (m2.north);
+\node[left] at (1.55,-0.32) {$\sin(\omega_c t)$};
+\draw[->] (m1.east) -- node[below]{$r_1(t)$} (3.0,1.1) -- (a.north);
+\draw[->] (m2.east) -- node[above]{$r_2(t)$} (3.0,-1.1) -- (a.south);
+\draw[->] (a.east) -- (4.2,0) node[above,pos=0.5]{$r(t)$};
+\node (cap) at (2.0,-1.75) {图 5(a)};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.95,baseline=(cap.base)]
+\node[draw,circle,inner sep=0pt,minimum size=0.42cm] (m1) at (1.9,1.1) {$\times$};
+\node[draw,circle,inner sep=0pt,minimum size=0.42cm] (m2) at (1.9,-1.1) {$\times$};
+\node[draw,minimum width=1.1cm,minimum height=0.5cm] (h1) at (4.0,1.1) {$H(\omega)$};
+\node[draw,minimum width=1.1cm,minimum height=0.5cm] (h2) at (4.0,-1.1) {$H(\omega)$};
+\draw[->] (-0.9,0) -- node[above]{$r(t)$} (0.1,0);
+\draw[->] (0.1,0) -- (0.1,1.1) -- (m1.west);
+\draw[->] (0.1,0) -- (0.1,-1.1) -- (m2.west);
+\draw[->] (1.9,0.45) -- (m1.south);
+\node[left] at (1.85,0.32) {$\cos(\omega_c t)$};
+\draw[->] (1.9,-0.45) -- (m2.north);
+\node[left] at (1.85,-0.32) {$\sin(\omega_c t)$};
+\draw[->] (m1.east) -- node[below]{$w_1(t)$} (h1.west);
+\draw[->] (m2.east) -- node[above]{$w_2(t)$} (h2.west);
+\draw[->] (h1.east) -- node[below]{$y_1(t)$} (5.7,1.1);
+\draw[->] (h2.east) -- node[above]{$y_2(t)$} (5.7,-1.1);
+\node (cap) at (2.4,-1.75) {图 5(b)};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.95,baseline=(cap.base)]
+\draw[->] (-1.4,0) -- (1.5,0) node[right]{$\omega$};
+\draw[->] (0,0) -- (0,1.6) node[right]{$H(\omega)$};
+\draw[thick] (-0.8,0) -- (-0.8,1) -- (0.8,1) -- (0.8,0);
+\node[above left] at (0,1) {$2$};
+\node[below] at (-0.8,0) {$-\omega_M$};
+\node[below] at (0,0) {$\mathbf{0}$};
+\node[below] at (0.8,0) {$\omega_M$};
+\node (cap) at (0,-1.75) {\phantom{图}};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

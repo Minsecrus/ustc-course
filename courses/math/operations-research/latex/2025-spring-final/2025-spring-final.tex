@@ -1,0 +1,260 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2025 年春季学期运筹学基础期末试卷}
+
+\textbf{说明：所有题必须给出具体的求解过程，且采用题目里要求的方法进行求解，否则即使答案正确也只能得到不高于 60\% 的分数。}
+
+\section*{一、（10 分）}
+\begin{examq}
+已知线性规划问题
+\[
+\min z=ax_1+2x_2-4x_3
+\]
+\[
+\begin{cases}
+x_1+x_2-bx_3\ge 2\\
+-x_1+cx_2-x_3\le 1\\
+x_1,x_2,x_3\ge 0
+\end{cases}
+\]
+化为标准形式后，约束条件为
+\[
+\begin{cases}
+x_1+x_2-bx_3-x_4+x_6=2\\
+-x_1+cx_2-x_3+x_5=1\\
+x_i\ge 0,\ i=1,2,\ldots,6
+\end{cases}
+\]
+用大 M 法求解得到最优单纯形表如下所示：
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|c|c|c|c|c|c|c|c}
+\hline
+\multicolumn{3}{c|}{$c_j$} & $a$ & $2$ & $-4$ & $0$ & $0$ & $M$\\
+\hline
+$C_B$ & $X_B$ & $b$ & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $x_6$\\
+\hline
+$a$ & $x_1$ & $1$ & $1$ & $0$ & $-1/3$ & $-2/3$ & $d$ & $2/3$\\
+$2$ & $x_2$ & $f$ & $0$ & $1$ & $-2/3$ & $-1/3$ & $1/3$ & $1/3$\\
+\hline
+\multicolumn{3}{c|}{$c_j-z_j$} & $0$ & $0$ & $0$ & $e$ & $2$ & $M-6$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\arabic*.]
+\item 求出此表中的 $a,b,c,d,e,f,g$（原文如此）的值；
+\item 写出最优解、最优值；
+\item 判断该线性规划是否有唯一最优解，并说明理由。
+\end{enumerate}
+\end{examq}
+
+\section*{二、（15 分）}
+\begin{examq}
+某公司有甲、乙、丙 3 个分厂分别生产了同一种产品 350 件、250 件、500 件。在公司生产前已有 A、B、C、D 4 个客户分别订货 150 件、200 件、300 件、350 件。客户 A、B 在了解到公司完成订货任务后，产品有 100 件剩余，因此都想增加订货购买剩余的 100 件产品。公司卖给客户的产品利润如下表所示。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|*{4}{>{\centering\arraybackslash}p{1.4cm}|}}
+\hline
+\multirow{2}{*}{产\quad 地} & \multicolumn{4}{c|}{利\quad 润（元/件）}\\
+\cline{2-5}
+ & A & B & C & D\\
+\hline
+甲 & 10 & 5 & 6 & 7\\
+\hline
+乙 & 8 & 2 & 7 & 6\\
+\hline
+丙 & 9 & 3 & 4 & 8\\
+\hline
+\end{tabular}
+\end{center}
+试以\textbf{伏格尔法}求得的解为初始解，问公司如何安排供应才能使总利润最大。
+\end{examq}
+
+\section*{三、（18 分）}
+\begin{examq}
+考虑线性规划模型
+\[
+\max z=3x_1+4x_2+6x_3-\lambda
+\]
+\[
+\begin{cases}
+x_1+3x_2+x_3\le 10\\
+2x_1+2x_2+4x_3\le 12+\lambda\\
+x_1,x_2,x_3\ge 0
+\end{cases}
+\]
+（1）当 $\lambda=0$，求模型的最优解和最优值；
+
+（2）写出 $\lambda=0$ 时线性规划的对偶模型，并对该模型求解；
+
+（3）判断 $\lambda>0$ 时，是否对目标函数值有所改变，说明理由。
+
+（4）如果 $\lambda>0$ 时对模型目标函数值有所改善，那么确定一个最恰当的 $\lambda$ 值。
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+某计算机制造厂生产 A、B、C 三种型号的计算机，装配工作在同一生产线上完成。三种产品的工时消耗分别为 5 小时、8 小时和 12 小时。生产线每月正常运转时间为 170 小时；三种产品的利润分别为每台 1000 元、1440 元和 2520 元。该厂经营目标如下（$P_i$ 为优先级因子，表示目标为第 $i$ 优先级）：
+
+\hspace*{2em}$P_1$：充分利用现有工时，必要时可以加班；
+
+\hspace*{2em}$P_2$：A、B、C 的最低产量尽可能保持为 5 台、5 台、8 台，并依单位工时的利润比例确定权系数；
+
+\hspace*{2em}$P_3$：加班时间每月尽量不超过 20 小时；
+
+\hspace*{2em}$P_4$：A、B、C 的月销售最低指标尽可能保持在 10 台、12 台、10 台，并依单位工时的利润比例确定权系数。
+
+\hspace*{2em}试建立其目标规划模型（不用求解）。
+\end{examq}
+
+\section*{五、（15 分）}
+\begin{examq}
+分配甲、乙、丙、丁 4 个人去完成 A、B、C、D、E 共 5 项任务，每人完成各项任务的时间如下表所示。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+ & A & B & C & D & E\\
+\hline
+甲 & 25 & 29 & 31 & 42 & 37\\
+\hline
+乙 & 39 & 38 & 26 & 20 & 33\\
+\hline
+丙 & 34 & 27 & 28 & 40 & 32\\
+\hline
+丁 & 24 & 42 & 36 & 23 & 45\\
+\hline
+\end{tabular}
+\end{center}
+要求任务 E 必须完成，其他 4 项任务可选 3 项完成。试用\textbf{匈牙利法}确定最优分配方案，使完成任务的总时间最少。
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+某场篮球比赛前来到体育馆某售票口买票的观众按泊松分布到达，平均 1 人/分。设该售票速度服从负指数分布，平均售每张票时间为 20 秒，试回答：
+
+（1）如有一个球迷于比赛前 2 分钟到达售票口，并设买到票后需 1.5 分钟才能找到座位坐下，求该球迷在比赛开始前找到座位坐下的概率；
+
+（2）如该球迷希望有 99\% 的把握在比赛开始前找到座位坐下，则他最迟应提前多少分钟到达售票口？
+\end{examq}
+
+\section*{七、（10 分）}
+\begin{examq}
+某公司在生产过程中需用一种紧缺化学原料 K，该原料每公斤价格为 500 元，若在生产过程中该原料变质，而公司又无备用原料 K，则将造成 20000 元的损失。因此，需要考虑购买备用原料 K 的问题。每公斤原料 K 在生产期内的存储费不论存储时间长短均为 100 元。已知在生产期内所需该备用材料 K 的数量服从下表的概率分布。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+需求数量 $x$（公斤） & 0 & 1 & 2 & 3 & $\ge 4$\\
+\hline
+概率 $P(x)$ & 0.9 & 0.06 & 0.03 & 0.01 & 0\\
+\hline
+\end{tabular}
+\end{center}
+问：公司应订购多少公斤该备用材料 K，才能使总费用最低？
+\end{examq}
+
+\section*{八、（12 分）}
+\begin{examq}
+每行与每列均包含有整数 $1,\ldots,m$ 的 $m\times m$ 矩阵称为拉丁方。例如，一个 $4\times 4$ 的拉丁方为：
+\[
+\begin{bmatrix}
+1&3&2&4\\
+2&4&1&3\\
+3&2&4&1\\
+4&1&3&2
+\end{bmatrix}
+\]
+试证明对策矩阵为拉丁方的 $m\times m$ 矩阵对策的值为 $(m+1)/2$。
+\end{examq}
+\end{document}

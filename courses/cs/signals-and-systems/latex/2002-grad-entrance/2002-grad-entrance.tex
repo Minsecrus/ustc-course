@@ -1,0 +1,267 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加：方框图样式 ===
+\tikzset{
+  blk/.style={draw, minimum height=8mm, minimum width=12mm, inner sep=3pt},
+  sumc/.style={draw, circle, inner sep=0pt, minimum size=6mm},
+  sig/.style={-{Stealth[length=2mm]}},
+}
+
+\begin{document}
+\ExamTitle{2002 年硕士研究生入学考试信号与系统试卷}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item[一、]
+\begin{examq}
+线性时不变系统输入 $x(t)$ 与零状态响应 $y(t)$ 之间关系为：
+\[
+y(t)=\int_{-\infty}^{t}\mathrm{e}^{-(t-\tau)}x(\tau-2)\,\mathrm{d}\tau
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求系统的单位冲击响应 $h(t)$；
+\item 求当 $x(t)=u(t+1)-u(t-2)$ 时的零状态响应，$u(t)$ 为单位阶跃信号；
+\item 用简便方法求图（1）所示之系统的响应。图中 $h(t)$ 为（1）中结果，$x(t)$ 与（2）中相同。
+\end{enumerate}
+（16 分）
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\coordinate (in) at (0,0);
+\coordinate (J) at (1.6,0);
+\node[blk] (ht) at (3.8,1.0) {$h(t)$};
+\node[blk] (h1) at (3.3,-1.0) {$h_1(t)$};
+\node[blk] (hb) at (5.8,-1.0) {$h(t)$};
+\node[sumc] (S) at (7.8,0) {};
+\draw (S.north) -- (S.south) (S.west) -- (S.east);
+\draw[sig] (in) -- (J);
+\node[above] at (0.3,0.05) {$x(t)$};
+\draw (J) |- (ht.west);
+\draw (J) |- (h1.west);
+\draw (h1.east) -- (hb.west);
+\draw[sig] (ht.east) -| (S.north);
+\draw[sig] (hb.east) -| (S.south);
+\node at (7.45,0.5) {$+$};
+\node at (7.45,-0.5) {$-$};
+\draw[sig] (S.east) -- (9.6,0);
+\node[above] at (9.3,0.05) {$y(t)$};
+\end{tikzpicture}\\[4pt]
+$h_1(t)=\delta(t-1)$\\[2pt]
+图（1）
+\end{center}
+\end{examq}
+
+\item[二、]
+\begin{examq}
+设 $f(t)$ 为升余弦脉冲信号，即：
+\[
+f(t)=\begin{cases}
+\dfrac{1}{2}(1+\cos\pi t), & |t|\le 1\\[6pt]
+0, & |t|>1
+\end{cases}
+\]
+试用以下方法求其频谱函数 $F(\mathrm{j}\omega)$：
+\begin{enumerate}[label=（\arabic*）]
+\item 利用付立叶变换定义；
+\item 利用微分特性；
+\item 将它看作是窗口函数 $g_2(t)$ 与周期升余弦函数 $(1+\cos\pi t)/2$ 的乘积。
+\end{enumerate}
+（16 分）
+\end{examq}
+
+\item[三、]
+\begin{examq}
+系统如图（3）所示，当信号 $f(t)$ 和 $s(t)$ 输入到乘法器后再经过带通滤波器，其输出为 $y(t)$。带通滤波器的幅频特性 $H(\mathrm{j}\omega)$ 亦示于图（3）中，相频特性 $\phi(\omega)=0$。设：
+\[
+f(t)=\frac{\sin 2t}{2\pi t},\quad s(t)=\cos 1000t,\qquad -\infty<t<\infty
+\]
+试求输出 $y(t)$。（16 分）
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[font=\small, baseline=(base)]
+\coordinate (base) at (0,0);
+\node[circle, draw, inner sep=1.2pt] (fin) at (0,0) {};
+\node[above] at (0,0.1) {$f(t)$};
+\node[sumc] (X) at (1.5,0) {};
+\draw (X.north west) -- (X.south east) (X.north east) -- (X.south west);
+\node[circle, draw, inner sep=1.2pt] (sin) at (1.5,-1.4) {};
+\node[below] at (1.5,-1.5) {$s(t)$};
+\node[blk, align=center, minimum height=12mm] (bp) at (3.4,0) {带通\\滤波器};
+\draw[sig] (fin) -- (X);
+\draw[sig] (sin) -- (X);
+\draw[sig] (X) -- (bp);
+\draw[sig] (bp) -- (5.2,0);
+\node[above] at (4.9,0.1) {$y(t)$};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[>=Stealth, font=\small, baseline=(base)]
+\coordinate (base) at (0,0.6);
+\draw[->] (-3.2,0) -- (3.4,0) node[right] {$\omega$};
+\draw[->] (0,-0.2) -- (0,2.4) node[right] {$H(\mathrm{j}\omega)$};
+\draw[thick] (-2.6,0) -- (-2.6,1) -- (-1.6,1) -- (-1.6,0);
+\draw[thick] (1.6,0) -- (1.6,1) -- (2.6,1) -- (2.6,0);
+\draw[dashed] (-1.6,1) -- (1.6,1);
+\node[above left] at (0,1) {$1$};
+\draw (-2.1,0) -- (-2.1,0.08); \node[above] at (-2.1,0.1) {\scriptsize $-1000$};
+\draw (2.1,0) -- (2.1,0.08); \node[above] at (2.1,0.1) {\scriptsize $1000$};
+\node[below] at (-2.75,0) {$-1001$};
+\node[below] at (-1.5,0) {$-999$};
+\node[below] at (1.6,0) {$999$};
+\node[below] at (2.7,0) {$1001$};
+\end{tikzpicture}\\[4pt]
+图（3）
+\end{minipage}
+\end{center}
+\end{examq}
+
+\item[四、]
+\begin{examq}
+设：
+\[
+Z(z)=\frac{z^2-6z-18.5}{z^3+1.5z^2-8.5z-15}
+\]
+它的三个极点分别为，
+\[
+z_1=\rho_1\mathrm{e}^{\mathrm{j}\theta_1},\quad z_2=\rho_2\mathrm{e}^{\mathrm{j}\theta_2},\quad z_3=\rho_3\mathrm{e}^{\mathrm{j}\theta_3}
+\]
+且：$\rho_1>\rho_2>\rho_3$。就收敛域的下面四种可能情况，
+\begin{center}
+\begin{tabular}{ll}
+（1）$|z|>\rho_1$； & （2）$\rho_1>|z|>\rho_2$；\\[2pt]
+（3）$\rho_2>|z|>\rho_3$； & （4）$\rho_3>|z|$
+\end{tabular}
+\end{center}
+分别求 $x(n)$，并指出哪些是因果序列，哪些不是因果序列。（16 分）
+\end{examq}
+
+\item[五、]
+\begin{examq}
+试用 Laplace 变换计算图（5）中电容的电压。电压源提供的是单位阶跃电压信号。（18 分）
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[american voltage source, invert] (0,3)
+  to[american resistor, l=$R_1$, a=$2\,\Omega$] (2.8,3)
+  to[cute inductor, l=$L$, a=$1\,\mathrm{H}$] (5.0,3)
+  -- (10.0,3)
+  to[american resistor] (10.0,0)
+  -- (0,0);
+\draw (6.2,3) to[C, l_=$C$, a^=$1\,\mathrm{F}$] (6.2,0);
+\draw[-{Stealth[length=2mm]}] (5.1,3) -- (5.6,3);
+\node[above] at (5.55,3.05) {$i_L(0_-)=2\,\mathrm{A}$};
+\node at (6.5,2.4) {$+$};
+\node at (6.5,0.6) {$-$};
+\node[right] at (6.5,1.9) {$U_c(0_-)=2\,\mathrm{V}$};
+\node[left, align=right] at (-0.4,1.5) {$e(t)$\\$=u(t)$};
+\node[left, align=center] at (9.6,1.5) {$R_2$\\$1\,\Omega$};
+\node at (10.9,2.6) {$+$};
+\node at (10.9,0.4) {$-$};
+\node[right] at (10.5,1.5) {$y(t)$};
+\end{circuitikz}\\[2pt]
+图（5）
+\end{center}
+\end{examq}
+
+\item[六、]
+\begin{examq}
+用经典法或 z 变换法求解下面差分方程。（18 分）
+\[
+y(n)-\frac{3}{4}y(n-1)+\frac{1}{8}y(n-2)=2\sin\frac{n\pi}{2}
+\]
+\[
+y(-1)=2,\qquad y(-2)=4
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

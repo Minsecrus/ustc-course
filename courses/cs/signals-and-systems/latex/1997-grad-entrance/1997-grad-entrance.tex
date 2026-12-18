@@ -1,0 +1,249 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% === 本卷追加 ===
+\AddEnumerateCounter{\chinese}{\chinese}{十}
+\tikzset{
+  sum/.style={circle,draw,thick,minimum size=5mm,inner sep=0pt,
+    path picture={\draw (path picture bounding box.north)--(path picture bounding box.south)
+      (path picture bounding box.west)--(path picture bounding box.east);}},
+}
+\begin{document}
+\ExamTitle{1997 年硕士研究生入学考试信号与系统试卷}
+
+\begin{enumerate}[label=\chinese*、]
+\item
+\begin{examq}
+已知用如下输入输出关系表示的两个线性时不变系统，一个为
+\[
+y(t)=x(t)+6\left[e^{-t}\int_0^t x(\tau)e^{\tau}\,d\tau-2\int_0^{\infty}x(t-\tau)e^{-2\tau}\,d\tau\right]
+\]
+表示的连续时间 LTI 系统；另一个为
+\[
+y[n]=x[n]-2x[n-1]+x[n-2]
+\]
+表示的离散时间 LTI 系统。
+\begin{enumerate}[label=\arabic*.]
+\item 试分别求出它们的：
+\begin{enumerate}[label=\alph*)]
+\item 单位冲击响应 $h(t)$ 和 $h[n]$；
+\item 系统函数 $H(s)$ 和 $H(z)$，并画出各自的收敛域和零、极点图；
+\item 频率响应 $H(\omega)$ 和 $H(e^{j\Omega})$，并概画出各自的幅频特性；
+\item 各自的微分方程或差分方程表示；
+\item 各自用三种基本单元实现的一种方框图或信号流图；
+\item 系统状态变量描述的 \textbf{A}、\textbf{B}、\textbf{C}、\textbf{D} 矩阵，要求 \textbf{A} 为对角阵。（36 分）
+\end{enumerate}
+\item 这两个系统是否因果？是否稳定？（4 分）
+\item 它们各是什么滤波器？线性相位否？第二个系统是 FIR 还是 IIR？（5 分）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+已知 $x(t)\xleftrightarrow{\;F\;}X(\omega)$、$h(t)\xleftrightarrow{\;F\;}H(\omega)$，且 $x(t)$、$h(t)$ 波形如右图。试求：
+
+\begin{minipage}[c]{0.42\linewidth}
+\begin{enumerate}[label=\arabic*.]
+\item $\displaystyle\int_{-\infty}^{\infty}X^{*}(\omega)H(-\omega)\,d\omega$
+\item $\displaystyle\int_{-\infty}^{\infty}\omega^{2}\left|X(\omega)H^{*}(\omega)\right|^{2}d\omega$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.55,>=Latex,font=\small]
+\draw[->] (-2,0)--(4.4,0) node[right]{$t$};
+\draw[->] (0,-0.6)--(0,2.3) node[right]{$x(t)$};
+\draw[thick] (-1,0)--(-1,1)--(3,1)--(3,0);
+\node[below] at (-1,-0.1){$-1$};
+\node[below right] at (0,-0.1){$0$};
+\node[below] at (3,-0.1){$3$};
+\node[above left] at (0,1){$1$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=0.55,>=Latex,font=\small]
+\draw[->] (-2,0)--(2.4,0) node[right]{$t$};
+\draw[->] (0,-0.6)--(0,2.3) node[right]{$h(t)$};
+\draw[thick] (-1,0)--(-1,1)--(1,1)--(1,0);
+\node[below] at (-1,-0.1){$-1$};
+\node[below right] at (0,-0.1){$0$};
+\node[below] at (1,-0.1){$1$};
+\node[above left] at (0,1){$1$};
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+
+\item
+\begin{examq}
+已知一离散时间 LTI 系统的单位冲击响应 $h[n]$ 及序列 $x_0[n]$ 为：
+\[
+h[n]=\begin{cases}\left(1-\dfrac{|n|}{2M+1}\right), & |n|\le 2M+1\\[3mm] 0, & |n|>2M+1\end{cases}
+\qquad\qquad
+x_0[n]=\begin{cases}a^{n}, & 0\le n\le M\\[3mm] 0, & \text{其它 } n\end{cases}
+\]
+试求该系统在 $x[n]=\sum\limits_{l=-\infty}^{\infty}x_0[n-(2M+1)l]$ 输入时的输出 $y[n]$。（14 分）
+\end{examq}
+
+\item
+\begin{examq}
+某连续 LTI 系统如下图所示，其中：
+\tikz[baseline=-0.6ex,>=Latex]{\node[draw,minimum width=6mm,minimum height=8mm,inner sep=1pt] (I) {$\int$};
+\draw[->] ([xshift=-9mm]I.west)--(I.west); \draw[->] (I.east)--([xshift=9mm]I.east);}
+为积分器，并已知：$h_2(t)=\dfrac{\sin t}{\pi t}$，试求当系统在右图周期锯齿波输入时的书橱（原文如此），并概画出波形。（14 分）
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+\node[sum] (s1) at (2,0) {};
+\coordinate (A) at (3.2,0);
+\node[draw,minimum width=9mm,minimum height=14mm] (int) at (4.6,0) {$\displaystyle\int$};
+\coordinate (B) at (6.2,0);
+\node[sum] (s2) at (9.2,0) {};
+\node[sum] (s3) at (11.8,0) {};
+\node[draw,minimum height=7mm,inner sep=3pt] (h2) at (7.6,-2.2) {$h_2(t)$};
+% 主通路
+\draw[->] (0.4,0) node[above right]{$x(t)$} -- (s1.west);
+\draw (s1.east)--(A);
+\fill (A) circle (2pt);
+\draw[->] (A)--(int.west);
+\draw (int.east)--(B);
+\fill (B) circle (2pt);
+\draw[->] (B)--(s2.west);
+\draw[->] (s2.east)--(10.6,0);
+\draw (10.6,0)--(s3.west);
+\node[below] at (10.5,-0.05){$2$};
+\draw[->] (s3.east)--(12.9,0) node[above]{$y(t)$};
+% 上方反馈（1/2）
+\draw (B)--(6.2,2.4)--(2.8,2.4);
+\draw[->] (6.2,2.4)--(2.7,2.4);
+\draw (2.7,2.4)--(2,2.4);
+\draw[->] (2,2.4)--(s1.north);
+\node at (2.6,1.95){$\frac{1}{2}$};
+% 前馈支路
+\draw (A)--(3.2,1.5)--(11.8,1.5);
+\draw[->] (11.8,1.5)--(s3.north);
+% 下方支路（-1, 5/2, h2）
+\draw[->] (B)--(6.2,-1.1);
+\draw (6.2,-1.1)--(6.2,-2.2);
+\node[right] at (6.2,-1.0){$-1$};
+\draw[->] (6.2,-2.2)--(3.6,-2.2);
+\draw (3.6,-2.2)--(2,-2.2);
+\draw[->] (2,-2.2)--(s1.south);
+\node at (3.6,-1.6){$\frac{5}{2}$};
+\draw[->] (6.2,-2.2)--(h2.west);
+\draw (h2.east)--(9.2,-2.2);
+\draw[->] (9.2,-2.2)--(s2.south);
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{tikzpicture}[scale=0.7,>=Latex,font=\small]
+\draw[->] (-3.8,0)--(7.8,0) node[right]{$t$};
+\draw[->] (0,-1.3)--(0,3.2) node[right]{$x(t)$};
+\draw[thick] (-2,1.1)--(-2,0)--(0,2)--(0,0)--(2,2)--(2,0)--(4,2)--(4,0)--(6,2)--(6,0)--(7,1);
+\foreach \x in {-2,0,2,4,6} \fill (\x,0) circle (2.5pt);
+\node at (-3.1,0.35){$\cdots$};
+\node[below] at (-2,-0.25){$-2$};
+\node[below left] at (0,-0.15){$0$};
+\node[below] at (2,-0.25){$2$};
+\node[below] at (4,-0.25){$4$};
+\node[right] at (0.6,2.15){$2$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+线性调频 Z 变换（CZT）是对一个 $N$ 点序列的 Z 变换沿螺旋周线的等角间距取样（$z_k=AW^{-k}$，$k=0,1,\cdots,M-1$；$A$、$W$ 为任意复数）
+\begin{enumerate}[label=\arabic*.]
+\item 根据以上定义，试导出 CZT 的表达式；（4 分）
+\item 可用快速卷积方法实现 CZT，请给出运算步骤、相应公式和实现框图；（8 分）
+\item 若用 CZT 来计算一个 $N$ 点 DFT（$N$ 为素数），试分析其运算量（仅指复数乘法运算次数）。（3 分）
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

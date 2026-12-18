@@ -1,0 +1,241 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\providecommand{\RP}{\mathbb{RP}}
+\providecommand{\dR}{\mathrm{dR}}
+\begin{document}
+\ExamTitle{2023 年秋季学期微分流形期末试卷}
+
+\section*{问题 1（每问 3 分，满分 30 分）}
+\begin{examq}
+下面是对某篇论文的引言部分的中文翻译：
+
+\begin{center}
+\textbf{关于闭黎曼流形高斯-博内公式的一个简单的内蕴证明（节录）}
+
+\medskip
+引言
+\end{center}
+
+{\setlength{\parindent}{2em}\setlength{\fboxsep}{2pt}%
+\begin{quote}
+\setlength{\parindent}{2em}%
+C.B. 艾伦多弗和 W $\cdot$ 芬切尔 (Fenchel) 独立地把经典的高斯-博内公式推广到可\underline{嵌入}欧几里得空间中的闭\underline{可定向}黎曼流形。最近，艾伦多弗和韦伊又把该公式推广到闭黎曼多面体，并特别证明了它对于一般闭黎曼流形情形下的有效性。在他们的证明中仍然使用了将黎曼胞腔嵌入欧几里得空间中的方法。本文的目的是，利用\underline{微分流形}中的\underline{向量场}理论，给出该公式的一个直接的内蕴证明。
+
+本证明的基本思想非常简单，因此概要的说明有所帮助。令 $\R^n$ 为偶数 $n$ 维的闭可定向黎曼流形。按照将详叙于后的方法，我们在 $\R^n$ 中定义一个内蕴的\underline{$n$ 阶外微分形式} $\Omega$，它当然等于 $\R^n$ 的不变标量乘以体积元素。问题中的高斯-博内公式断言，这一微分形式在 $\R^n$ 上的积分等于 $\R^n$ 的\underline{欧拉-庞加莱示性数} $\chi$。为证明这一点，我们从流形 $\R^n$ 转到由 $\R^n$ 的单位向量构成的 $2n-1$ 维流形 $M^{2n-1}$。在 $M^{2n-1}$ 中我们证明 $\Omega$ 等于一个 $n-1$ 阶微分形式 $\Pi$ 的\underline{外导数}。通过定义 $\R^n$ 上一个带有孤立奇点的连续的单位向量场，我们得到它在 $M^{2n-1}$ 中的像：$n$ 维子流形 $V^n$，而 $\Omega$ 在 $\R^n$ 上的积分就等于 $V^n$ 上同样的积分。利用\fbox{斯托克斯定理}证明，后者等于 $\Pi$ 在 $V^n$ 边界上的积分。现在，$V^n$ 的边界正好对应于定义在 $\R^n$ 中的向量场的奇点，\fbox{一个著名的定理}指出它们的指标和等于 $\chi$。经过如此解释，就可以计算 $\Pi$ 在 $V^n$ 边界上的积分，并很容易证明它等于 $\chi$。
+
+此方法当然可以用来导出同样类型的其他公式，并可以经过适当修改，推出黎曼多面体的高斯-博内公式。我们发表此证明，是因为我们方法的主要思想在这里是最为清晰的。进一步的结果会在以后的论文中给出。
+\end{quote}}
+
+\begin{enumerate}[label=(\arabic*)]
+\item 这段文字中标记了 7 个划线的词，即“嵌入”，“可定向”，“微分流形”，“向量场”，“$n$ 阶外微分形式”，“欧拉-庞加莱示性数\raisebox{-0.4ex}{\scriptsize 即欧拉示性数}”，以及“外导数\raisebox{-0.4ex}{\scriptsize 即外微分}”，分别写出它们的定义。
+\item 证明过程中标记了 2 个方框，分别是“\fbox{斯托克斯定理}”，“\fbox{一个著名的定理}”，写出它们的完整陈述。
+\item 这篇文章的作者是谁？这篇文章证明的定理被称作什么定理？
+\end{enumerate}
+\end{examq}
+
+\section*{问题 2（每问 2 分，满分 20 分）}
+\begin{examq}
+判断题。请在以下正确的陈述前打勾，错误的陈述前打叉。
+
+\begin{itemize}[label={(\qquad)}, leftmargin=3.6em, itemsep=3pt]
+\item 可逆光滑映射 $f : M \to N$ 是微分同胚当且仅当它在每点附近都是局部微分同胚。
+\item 紧流形上的光滑函数至少有两个临界点。
+\item 若 $f : M \to N$ 是单射浸入，则它是嵌入。
+\item 若 $X, Y$ 是光滑流形 $M$ 中横截相交的光滑子流形，则 $X \cap Y$ 是 $M$ 中维数为 $\dim X + \dim Y - \dim M$ 的光滑子流形。
+\item $\RP^4$ 上的任意光滑向量场都是完备的。
+\item 设 $H$ 是 $G$ 的 Lie 子群，而它们的 Lie 代数分别为 $\mathfrak{h}, \mathfrak{g}$。若 $X \in \mathfrak{g}$ 且 $\exp(X) \in H$，则 $X \in \mathfrak{h}$。
+\item 实射影空间 $\RP^n$ 都是不可定向流形。
+\item 可定向带边光滑流形的边界一定是可定向无边流形。
+\item 若 $\omega \in \Omega^k(M)$ 是恰当形式且具有紧支集，则 $\omega \in B_c^k(M)$。
+\item 任意连通可定向光滑流形的最高阶紧支 de Rham 上同调群一定同构于 $\R$。
+\item 对于任意定向光滑流形 $M$，根据 Poincare 对偶，$H^k_{\dR}(M) \simeq H^k_c(M)$。
+\end{itemize}
+\end{examq}
+
+\section*{问题 3（每问 3 分，满分 15 分）}
+\begin{examq}
+写出满足下面条件的例子（无需论证）。
+\begin{enumerate}[label=(\arabic*)]
+\item 一个是浸入而不是嵌入的映射 $f : \R \to \mathbb{T}^2$；
+\item $S^1 \times S^2$ 上一个处处非零的向量场；
+\item $S^3$ 上的一个乘法结构使之成为一个 Lie 群；
+\item $\R^3$ 上的一个二维不可积分布；
+\item $\R^2 - \{0\}$ 上的一个不是恰当形式的闭 1-形式；
+\item 一个具有可定向边界的连通不可定向带边流形。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 4（每问 3 分，满分 15 分）}
+\begin{examq}
+填空，写出最终结果（无须计算过程）。
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $X = \dfrac{\partial}{\partial x} + \sin y \dfrac{\partial}{\partial z}$，$Y = xyz\dfrac{\partial}{\partial y} - e^z \dfrac{\partial}{\partial z}$，则 $[X, Y] = $\underline{\hspace{4cm}}
+\item 设 $\omega = x \dd x + e^{2x} \dd y$，$\eta = -\sin(x) \dd x + x \dd y - \dd z$，则 $\omega \wedge \eta = $\underline{\hspace{4cm}}
+\item 设 $X = \dfrac{\partial}{\partial x} + x\dfrac{\partial}{\partial y}$，$\omega = \sin(x) \dd x \wedge \dd y + e^{2y} \dd y \wedge \dd z$，则 $\mathcal{L}_X \omega = $\underline{\hspace{4cm}}
+\item 设 $M = \mathbb{T}^{24}$，则 $\dim(H^3_{\dR}(M)) = $\underline{\hspace{3cm}}
+\item 考虑映射
+\[
+f : \mathbb{T}^2 \to \mathbb{T}^2,\quad f(e^{is}, e^{it}) = \bigl(e^{i(40s-t)}, e^{i(s+40t)}\bigr),
+\]
+则 $\deg(f) = $\underline{\hspace{3cm}}
+\item 考虑映射
+\[
+f : \R^3_{x,y,z} \to \R^2_{s,t},\quad f(x, y, z) = \bigl(x + y + \sin(z),\ x^2 + z^2\bigr),
+\]
+则 $f^*(\mathrm{d} s \wedge \mathrm{d} t) = $\underline{\hspace{4cm}}
+\end{enumerate}
+\end{examq}
+
+\section*{问题 5（10 分）}
+\begin{examq}
+设 $S = \{(x, y, z, w) \mid x^2 - y^2 - z^2 + w^2 = 16,\ 2xy - 2zw = -16\}$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求证：$S$ 是 $\R^4$ 子流形。
+\item 求 $S$ 在点 $(2, 0, 2, 4)$ 处的切空间。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 6（15 分）}
+\begin{examq}
+考虑 $G = \{\mathbf{A} \in GL(3, \R) \mid \mathbf{A}\mathbf{J}\mathbf{A}^T = \mathbf{J}\}$，其中 $\mathbf{J} = \begin{pmatrix} 1 & & \\ & 1 & \\ & & -1 \end{pmatrix}$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$G$ 是 Lie 群。
+\item 计算 $G$ 的 Lie 代数。
+\item $G$ 的维数是多少？$G$ 是否连通，是否紧致？说明理由。
+\end{enumerate}
+\end{examq}
+
+\section*{问题 7（15 分）}
+\begin{examq}
+设 $M$ 是光滑流形，若对于任意 $x$，都指定了一个线性映射
+\[
+J_x : T_x M \to T_x M,
+\]
+使得 $J_x^2 = -\mathrm{I}$，则称 $J$ 是 $M$ 上的一个\textbf{近复结构}。
+\begin{enumerate}[label=(\arabic*)]
+\item 给出近复结构光滑性的合理定义。
+\item 在 $\R^2$ 写出一个近复结构，并说明为什么 $\R^3$ 上不存在近复结构。
+\item 设 $J$ 是 $M$ 上一个光滑近复结构，对于任意光滑向量场 $V, W$ 定义
+\[
+N(V, W) = [JV, JW] - J([JV, W]) - J([V, JW]) - [V, W].
+\]
+证明：$N$ 是函数双线性的，即对于任意 $f, g \in C^\infty(M)$，有 $N(fV, gW) = fgN(V, W)$。（换而言之，$N$ 是一个张量，称为 \textbf{Nijenhuis 张量}。）
+\end{enumerate}
+\end{examq}
+
+\section*{问题 8（$5 \times 2 = 10$ 分）}
+\begin{examq}
+设 $M$ 为光滑流形，$U, V \subset M$ 为开集，且 $U \cup V = M$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明存在闭集 $A \subset U$、$B \subset V$，使得 $A \cup B = M$。
+\item 设 $i : U \hookrightarrow M$、$j : V \hookrightarrow M$ 为包含映射。若
+\[
+i^*[\omega] = 0, \qquad j^*[\eta] = 0,
+\]
+证明
+\[
+[\omega] \smile [\eta] = [\omega \wedge \eta] = 0 \quad \text{于 } H^*_{\dR}(M).
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{问题 9（$5 \times 3 = 15$ 分）}
+\begin{examq}
+设 $M$ 为紧致、无边界、可定向的 $4n$ 维光滑流形，且欧拉示性数 $\chi(M)$ 为奇数。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明中间维 Betti 数 $b_{2n}(M)$ 为奇数。
+\item 证明 $M$ 不存在反转定向的微分同胚 $f : M \to M$。
+\item 给出一个满足上述条件的流形。
+\end{enumerate}
+\end{examq}
+
+\end{document}

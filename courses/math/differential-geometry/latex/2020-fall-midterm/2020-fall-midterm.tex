@@ -1,0 +1,368 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年秋季学期微分几何期中试卷}
+
+\section*{第一部分：基本概念和性质（25 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+[5 分] 叙述三维欧氏空间 $\mathbb{E}^3$ 中的曲线上的 Frenet 标架运动方程，即 Frenet 公式：
+\end{examq}
+\begin{examans}
+\[
+\frac{d}{ds}\begin{pmatrix}\mathbf{t}(s)\\ \mathbf{n}(s)\\ \mathbf{b}(s)\end{pmatrix}
+=\begin{pmatrix}0 & \kappa(s) & 0\\ -\kappa(s) & 0 & \tau(s)\\ 0 & -\tau(s) & 0\end{pmatrix}
+\begin{pmatrix}\mathbf{t}(s)\\ \mathbf{n}(s)\\ \mathbf{b}(s)\end{pmatrix}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+[3 分] $\mathbb{E}^3$ 中曲率为正常数且挠率为非零常数的曲线是\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+圆柱螺线。
+\end{examans}
+
+\item
+\begin{examq}
+[9 分] 设 $S$ 为 $\mathbb{E}^3$ 中一张曲面，参数表示是 $\mathbf{r}=\mathbf{r}(u,v)$，$(u,v)\in D\subset\mathbb{R}^2$. 记 $E,F,G$ 为曲面 $S$ 的第一基本形式的系数，$L,M,N$ 为第二基本形式的系数。
+\begin{enumerate}[label=(\alph*)]
+  \item 请写出求曲面 $S$ 的面积的公式\underline{\hspace{5cm}}.
+  \item Gauss 曲率 $K=$\underline{\hspace{3cm}}.
+  \item 当曲面一点 $p\in S$ 处的 Gauss 曲率 $K$ 满足\underline{\hspace{3cm}}时，我们称该点为双曲点。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(a) $Area(S)=\displaystyle\int_D\sqrt{EG-F^2}\,du\,dv$；\quad
+(b) $K=\dfrac{LN-M^2}{EG-F^2}$；\quad
+(c) $K(p)<0$.
+\end{examans}
+
+\item
+\begin{examq}
+[4 分] 设 $S$ 为 $\mathbb{E}^3$ 中一张曲面，其第二基本形式 $II$ 和 Weingarten 变换 $\mathcal{W}$ 满足如下关系：对曲面上一点 $p\in S$ 处的任意两个切向量 $\vec v,\vec w\in T_pS$，有\underline{\hspace{4cm}}.
+\end{examq}
+\begin{examans}
+$II(\vec v,\vec w)=\langle\mathcal{W}(\vec v),\vec w\rangle$.
+\end{examans}
+
+\item
+\begin{examq}
+[4 分] 曲面 $S$ 上一点 $p$ 沿某个单位切向量 $\vec v\in T_pS$ 的法曲率 $\kappa_n(\vec v)$ 可由该点处的两个主曲率 $\kappa_1,\kappa_2$ 和 $\vec v$ 与其中一个主方向 $e_1$ 的夹角 $\theta$ 唯一决定。请写出这个关系式\underline{\hspace{5cm}}.
+\end{examq}
+\begin{examans}
+$\kappa_n(\vec v)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta$.
+\end{examans}
+\end{enumerate}
+
+\section*{第二部分：计算和证明题（75 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+[20 分] 设 $\alpha:I\to\mathbb{E}^3$ 是 3 维欧氏空间中的正则曲线，曲率函数 $\kappa(s)>0$，$\forall\, s\in I$，$s$ 为弧长参数。
+\begin{enumerate}[label=(\alph*)]
+  \item 证明存在向量场 $\omega:I\to\mathbb{E}^3$ 满足
+  \begin{align*}
+    \dot{\mathbf{t}}(s)&=\omega(s)\wedge\mathbf{t}(s)\\
+    \dot{\mathbf{n}}(s)&=\omega(s)\wedge\mathbf{n}(s)\\
+    \dot{\mathbf{b}}(s)&=\omega(s)\wedge\mathbf{b}(s)
+  \end{align*}
+  上式中的 $\cdot$ 代表对 $s$ 求导数，即 $\dot{\mathbf{t}}(s)=\frac{d}{ds}\mathbf{t}(s)$. 向量场 $\omega(s)$ 称为曲线的角速度场。
+  [提示：将 $\omega(s)$ 用 Frenet 标架待定系数表示出来，代入上述方程求解系数]
+  \item 证明以 $\alpha(s)$ 为准线，$\omega(s)$ 为直母线的方向向量的直纹面
+  \[
+    \mathbf{r}(s,t)=\alpha(s)+t\omega(s)
+  \]
+  是可展曲面。
+  \item 证明 $\omega(s)\equiv\omega_0$，$\forall\, s\in I$ 当且仅当曲线 $\alpha(s)$ 是圆柱螺旋线。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item 由于 $\{\alpha(s);\mathbf{t}(s),\mathbf{n}(s),\mathbf{b}(s)\}$ 为 $\alpha(s)$ 处的正交标架，可设
+  \[
+    \omega(s)=\lambda_1(s)\mathbf{t}(s)+\lambda_2(s)\mathbf{n}(s)+\lambda_3(s)\mathbf{b}(s).
+  \]
+  代入上述方程可得
+  \begin{align*}
+    \kappa(s)\mathbf{n}(s)&=-\lambda_2(s)\mathbf{b}(s)+\lambda_3(s)\mathbf{n}(s)\\
+    -\kappa(s)\mathbf{t}(s)+\tau(s)\mathbf{b}(s)&=\lambda_1(s)\mathbf{b}(s)-\lambda_3(s)\mathbf{t}(s)\\
+    -\tau(s)\mathbf{n}(s)&=-\lambda_1(s)\mathbf{n}(s)+\lambda_2(s)\mathbf{t}(s)
+  \end{align*}
+  比较两边系数得到 $\lambda_1(s)=\tau(s)$，$\lambda_2(s)=0$，$\lambda_3(s)=\kappa(s)$. 即 $\omega(s)=\tau(s)\mathbf{t}(s)+\kappa(s)\mathbf{b}(s)$.
+  \item 为证明直纹面
+  \[
+    \mathbf{r}(s,t)=\alpha(s)+t\omega(s)
+  \]
+  是可展曲面，只需计算其 Gauss 曲率为零。直接计算可得
+  \begin{align*}
+    r_s&=\dot\alpha+t\dot\omega, \quad r_t=\omega\\
+    r_{ss}&=\ddot\alpha+t\ddot\omega, \quad r_{st}=\dot\omega, \quad r_{tt}=0.
+  \end{align*}
+  因此第二基本形式的系数 $N=0$，
+  \begin{align*}
+    M&=\frac{1}{|r_s\wedge r_t|}\langle r_{st},r_s\wedge r_t\rangle\\
+    &=\frac{1}{|r_s\wedge r_t|}\left(\dot\omega,\dot\alpha+t\dot\omega,\omega\right)\\
+    &=\frac{1}{|r_s\wedge r_t|}\left(\dot\omega,\mathbf{t},\tau\mathbf{t}+\kappa\mathbf{b}\right)
+  \end{align*}
+  而 $\dot\omega$ 满足
+  \begin{align*}
+    \frac{d}{ds}\omega(s)&=\tau(s)\dot{\mathbf{t}}(s)+\dot\tau(s)\mathbf{t}(s)+\kappa(s)\dot{\mathbf{b}}(s)+\dot\kappa(s)\mathbf{b}(s)\\
+    &=\dot\tau(s)\mathbf{t}(s)+\dot\kappa(s)\mathbf{b}(s)
+  \end{align*}
+  代入 $M$ 的表达式得到 $M=0$. 从而 Gauss 曲率 $K=0$，曲面为可展曲面。
+  \item 当 $\omega(s)\equiv\omega_0$ 时，
+  \[
+    0=\frac{d}{dt}\omega(s)=\dot\tau(s)\mathbf{t}(s)+\dot\kappa(s)\mathbf{b}(s)
+  \]
+  由于 $\mathbf{t}(s),\mathbf{b}(s)$ 正交，因此 $\tau(s),\kappa(s)$ 均为常数，从而由曲线论基本定理知曲线为圆柱螺线。反过来，如果已知曲线为圆柱螺线，则 $\tau(s),\kappa(s)$ 均为常数，从上述推导过程可知 $\omega(s)$ 为常数。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+[20 分] Enneper 曲面是一个由参数表示
+\[
+  r(u,v)=\left(u-\frac{u^3}{3}+uv^2,\ v-\frac{v^3}{3}+vu^2,\ u^2-v^2\right)
+\]
+给出的曲面。
+\begin{enumerate}[label=(\alph*)]
+  \item 证明 Enneper 曲面是极小曲面；
+  \item 求 Enneper 曲面上的曲率线（即切向量为主方向的曲线），并证明曲率线为平面曲线；
+  \item 求 Enneper 曲面上的渐近曲线（即切向量的法曲率为零的曲线），并说明渐近曲线处处正交。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item 直接计算可得第一，第二基本形式的系数分别为
+  \begin{align*}
+    E&=G=(1+u^2+v^2)^2, \quad F=0\\
+    L&=2, \quad M=0, \quad N=-2
+  \end{align*}
+  从而主曲率为
+  \[
+    \kappa_1=\frac{2}{(1+u^2+v^2)^2},\quad \kappa_2=-\frac{2}{(1+u^2+v^2)^2}.
+  \]
+  因此平均曲率 $H=0$，Enneper 曲面是极小曲面.
+  \item 由 $F=M=0$，可知 Weingarten 变换在基底 $r_u,r_v$ 下的矩阵表示为
+  \[
+    \begin{pmatrix}E&0\\0&G\end{pmatrix}^{-1}\begin{pmatrix}L&0\\0&N\end{pmatrix}
+    =\begin{pmatrix}\frac{L}{E}&0\\0&\frac{N}{G}\end{pmatrix}
+  \]
+  因此 $r_u,r_v$ 均为主方向，从而参数曲线 $u$-线和 $v$-线均为曲率线。直接计算可得
+  \begin{align*}
+    (r_u,r_{uu},r_{uuu})&=\big((1+v^2-u^2,2uv,2u),(-2u,2v,2),(-2,0,0)\big)\\
+    &=\langle(1+v^2-u^2,2uv,2u),(0,-4,4v)\rangle\\
+    &=0
+  \end{align*}
+  即参数曲线 $u$-线是平面曲线。同样地，$v$-线也是平面曲线。
+  \item 设 $\alpha(s)=r(u(s),v(s))$ 为 Enneper 曲面上的渐近曲线，则其切向量
+  \[
+    \alpha'(s)=u'(s)r_u+v'(s)r_v
+  \]
+  为渐近方向。因此其法曲率 $\kappa_n(\alpha'(s))\equiv0$，即
+  \[
+    0=L(u'(s))^2+2Mu'(s)v'(s)+N(v'(s))^2=2\big((u'(s))^2-(v'(s))^2\big).
+  \]
+  从而 $u'(s)\pm v'(s)=0$. 对参数 $s$ 积分，可得 $u\pm v=const.$ 即 $u\pm v=const.$ 在映射 $r$ 下的象为曲面上的渐近曲线。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+[20 分] 设 $S:r=r(u,v)$ 为正则参数曲面且 Gauss 曲率 $K$ 处处非零，$\mathbf{n}=\mathbf{n}(u,v)$ 为 $S$ 的单位法向量。定义 $S$ 的平行曲面为
+\[
+  \tilde S:\quad \tilde r(u,v)=r(u,v)+\lambda\mathbf{n}(u,v),
+\]
+其中 $\lambda>0$ 是充分小的数。
+\begin{enumerate}[label=(\alph*)]
+  \item 证明曲面 $S$ 和 $\tilde S$ 在对应点的切平面平行；
+  \item 设 $\kappa_1(p),\kappa_2(p)$ 为 $p=r(u,v)\in S$ 处的主曲率，对应的主方向为 $e_1,e_2\in T_pS$。证明 $e_1,e_2$ 也为 $\tilde p=p+\lambda\mathbf{n}(u,v)$ 处的主方向，对应的主曲率为
+  \[
+    \tilde\kappa_i(\tilde p)=\frac{\kappa_i(p)}{1-\lambda\kappa_i(p)},\quad i=1,2
+  \]
+  [提示：可设 $e_1=ar_u+br_v$，利用 Weingarten 变换的定义 $\mathcal{W}(r_u)=-\mathbf{n}_u$，$\mathcal{W}(r_v)=-\mathbf{n}_v$，及主曲率的性质 $\mathcal{W}(e_1)=\kappa_1e_1$.]
+  \item 证明曲面 $\tilde S$ 和 $S$ 的平均曲率和 Gauss 曲率满足如下关系：
+  \[
+    \tilde K=\frac{K}{1-2H\lambda+K\lambda^2},\qquad \tilde H=\frac{H-\lambda K}{1-2H\lambda+K\lambda^2}
+  \]
+  并说明当曲面 $S$ 具有常平均曲率 $H\equiv\frac{1}{2\lambda}$ 时，曲面 $\tilde S$ 具有常 Gauss 曲率 $\tilde K=\frac{1}{\lambda^2}$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item 由 $\tilde r_u=r_u+\lambda\mathbf{n}_u$，$\tilde r_v=r_v+\lambda\mathbf{n}_v$ 知，曲面 $S$ 和 $\tilde S$ 在对应点的切平面平行，且具有相同的单位法向量 $\tilde{\mathbf{n}}(u,v)=\mathbf{n}(u,v)$.
+  \item 设主方向 $e_1=ar_u+br_v$，则
+  \[
+    \kappa_1e_1=\mathcal{W}(e_1)=a\mathcal{W}(r_u)+b\mathcal{W}(r_v)=-(a\mathbf{n}_u+b\mathbf{n}_v).
+  \]
+  从而
+  \begin{equation}
+    a\tilde r_u+b\tilde r_v=e_1+\lambda(a\mathbf{n}_u+b\mathbf{n}_v)=(1-\kappa_1\lambda)e_1. \tag{1}
+  \end{equation}
+  因曲面 $\tilde S$ 的单位法向量 $\tilde{\mathbf{n}}(u,v)=\mathbf{n}(u,v)$，其 Weingarten 变换满足
+  \[
+    \tilde{\mathcal{W}}(\tilde r_u)=-\mathbf{n}_u,\qquad \tilde{\mathcal{W}}(\tilde r_v)=-\mathbf{n}_v
+  \]
+  由 (1) 知 $e_1$ 也为 $\tilde p\in\tilde S$ 处的切向量，
+  \begin{align*}
+    \tilde{\mathcal{W}}(e_1)&=\frac{1}{1-\lambda\kappa_1}\tilde{\mathcal{W}}(a\tilde r_u+b\tilde r_v)\\
+    &=-\frac{1}{1-\lambda\kappa_1}(a\mathbf{n}_u+b\mathbf{n}_v)\\
+    &=\frac{\kappa_1}{1-\lambda\kappa_1}e_1.
+  \end{align*}
+  类似的，也可得到 $e_2$ 为 $\tilde p\in\tilde S$ 处的主方向，其主曲率为 $\kappa_2/(1-\lambda\kappa_2)$.
+  \item 由 (b) 得
+  \begin{align*}
+    \tilde K&=\tilde\kappa_1\tilde\kappa_2=\frac{\kappa_1\kappa_2}{1-(\kappa_1+\kappa_2)\lambda+\kappa_1\kappa_2\lambda^2}\\
+    &=\frac{K}{1-2H\lambda+K\lambda^2}
+  \end{align*}
+  类似的，平均曲率也满足
+  \[
+    \tilde H=\frac{H-\lambda K}{1-2H\lambda+K\lambda^2}
+  \]
+  当 $H\equiv\frac{1}{2\lambda}$ 时且 $K\neq0$ 时，$\tilde K=\frac{1}{\lambda^2}$ 为常数。
+
+  注：事实上，在考虑 (c) 时，此题最初的假设条件“Gauss 曲率处处非零”并不是必需的，因为若 $H\equiv\frac{1}{2\lambda}$ 且在某个点 $p\in S$ 处 $K=0$，则 $\tilde H(\tilde p)=\infty$，与 $\tilde S$ 为正则曲面矛盾。因此 $K\neq0$ 在 $S$ 上处处成立。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+[15 分] 设 $S$ 为 $\mathbb{E}^3$ 中正则曲面，$\alpha(s)=r(u(s),v(s))$ 为 $S$ 上一条正则曲线，$p=\alpha(0)\in S$，$s$ 为弧长参数。记 $\mathbf{t}=\alpha'(0)$ 为曲线在 $p$ 点处的切向量，$\mathbf{h}\in T_pS$ 为曲面在 $p$ 点处与 $\mathbf{t}$ 正交的单位切向量，且 $\{\mathbf{t},\mathbf{h}\}$ 与曲面的定向相同，即 $\mathbf{t}\wedge\mathbf{h}=\mathbf{n}$，其中 $\mathbf{n}$ 为曲面 $S$ 的单位法向量。定义曲线 $\alpha(s)\subset S$ 在 $p=\alpha(0)$ 处的测地挠率为
+\[
+  \tau_g=\langle\frac{d\mathbf{n}}{ds}(0),\mathbf{h}\rangle,
+\]
+其中 $\mathbf{n}=\mathbf{n}(s)$ 为曲面在 $\alpha(s)$ 处的单位法向量。
+\begin{enumerate}[label=(\alph*)]
+  \item 记 $\mathcal{W}:T_pS\to T_pS$ 为曲面在 $p$ 点处 Weingarten 变换，说明
+  \[
+    \frac{d\mathbf{n}}{ds}(0)=-\mathcal{W}(\frac{d\alpha}{ds}(0)).
+  \]
+  \item 设 $\kappa_1,\kappa_2$ 为曲面在 $p$ 点处的主曲率，$e_1,e_2$ 为对应的单位正交主方向，且 $\{e_1,e_2,\mathbf{n}\}$ 为正定向（即 $\mathbf{n}=e_1\wedge e_2$）。若 $e_1$ 与 $\mathbf{t}$ 的夹角为 $\varphi$，证明
+  \[
+    \tau_g=(\kappa_1-\kappa_2)\cos\varphi\sin\varphi.
+  \]
+  \item 证明曲线 $\alpha(s)$ 为曲面 $S$ 上的曲率线当且仅当其测地挠率 $\tau_g$ 恒为零。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item 由 Weingarten 变换的定义 $\mathcal{W}(r_u)=-\mathbf{n}_u$，$\mathcal{W}(r_v)=-\mathbf{n}_v$ 知
+  \begin{align*}
+    \mathcal{W}(\frac{d\alpha}{ds})&=\mathcal{W}(u'(s)r_u+v'(s)r_v)\\
+    &=-(u'(s)\mathbf{n}_u+v'(s)\mathbf{n}_v)=-\frac{d\mathbf{n}}{ds}.
+  \end{align*}
+  \item 因 $e_1$ 与 $\mathbf{t}$ 的夹角为 $\varphi$，且 $\{e_1,e_2\}$ 与 $\{\mathbf{t},\mathbf{h}\}$ 定向相同，可将 $\mathbf{t},\mathbf{h}$ 表示为
+  \[
+    \mathbf{t}=e_1\cos\varphi+e_2\sin\varphi,\qquad \mathbf{h}=e_2\cos\varphi-e_1\sin\varphi.
+  \]
+  由 (a) 可知，
+  \[
+    \frac{d\mathbf{n}}{ds}(0)=-\mathcal{W}(\frac{d\alpha}{ds}(0))=-\mathcal{W}(\mathbf{t})
+  \]
+  因此
+  \begin{align*}
+    \tau_g&=-\langle\mathcal{W}(\mathbf{t}),\mathbf{h}\rangle\\
+    &=-\langle\mathcal{W}(e_1\cos\varphi+e_2\sin\varphi),e_2\cos\varphi-e_1\sin\varphi\rangle\\
+    &=-\langle\kappa_1e_1\cos\varphi+\kappa_2e_2\sin\varphi,e_2\cos\varphi-e_1\sin\varphi\rangle\\
+    &=(\kappa_2-\kappa_1)\cos\varphi\sin\varphi
+  \end{align*}
+  \item 曲线 $\alpha(s)$ 为曲率线，其切向量 $\mathbf{t}$ 为主方向，因此 $\mathbf{t}=e_1$ 或 $\mathbf{t}=e_2$. 从而夹角 $\varphi=0,\pi/2$. 由 (b) 得 $\tau_g\equiv0$.
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

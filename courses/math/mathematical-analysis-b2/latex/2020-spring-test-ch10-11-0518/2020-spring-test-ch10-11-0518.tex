@@ -1,0 +1,164 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2em,itemsep=10pt}
+\setlist[enumerate,2]{label=(\arabic*),leftmargin=2em,itemsep=5pt}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期数学分析 B2 第 10–11 章测试试卷（5 月 18 日）}
+
+\begin{enumerate}[start=7]
+\item
+\begin{examq}
+设 $\boldsymbol v=a\boldsymbol i+b\boldsymbol j+c\boldsymbol k$ 是常向量，$\boldsymbol r=x\boldsymbol i+y\boldsymbol j+z\boldsymbol k$。求向量场 $\boldsymbol v\times\boldsymbol r$ 的旋度 $\nabla\times(\boldsymbol v\times\boldsymbol r)$。
+\end{examq}
+\begin{examans}
+场 $\boldsymbol v\times\boldsymbol r=(bz-cy,cx-az,ay-bx)$，其旋度依次为 $a-(-a), b-(-b), c-(-c)$，所以为 $2\boldsymbol v$。
+\end{examans}
+
+\item
+\begin{examq}
+设曲面 $S=\{(x,y,z)\mid x^2+y^2+z^2=1,\ z\ge0\}$，定向与 $z$ 轴正向同侧。设
+\[
+\begin{cases}f=\dfrac{1+z}{1+x^2+y^2},\\[4pt]g=xy+yz+zx.\end{cases}
+\]
+求积分 $\displaystyle\iint_S(\nabla f\times\nabla g)\cdot\mathrm d\boldsymbol S$。
+\end{examq}
+\begin{examans}
+由 $\nabla\times(f\nabla g)=\nabla f\times\nabla g$ 和 Stokes 公式，积分化为赤道上的 $\oint f\,\dd g$。赤道上 $z=0,\ x^2+y^2=1$，因此 $f=1/2$，闭曲线上的全微分积分为零。所求为零。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\Omega$ 是 $\R^3$ 的有界区域，$\partial\Omega$ 是光滑曲面。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+设 $f,g\in C^2(\overline\Omega)$，满足 $\Delta f=\Delta g,\ \left.f\right|_{\partial\Omega}=\left.g\right|_{\partial\Omega}$。证明：$f=g$。
+\end{examq}
+\begin{examans}
+设 \(w=f-g\)，则 \(\Delta w=0\) 且边界上 \(w=0\)。对 \(w\nabla w\) 使用散度公式，
+\[
+\int_\Omega|\nabla w|^2\,dV
+=\int_{\partial\Omega} w\,\partial_nw\,dS-\int_\Omega w\Delta w\,dV=0 .
+\]
+由连续性，\(\nabla w\) 在 \(\Omega\) 内恒零。每个连通分支上 \(w\) 为常数，每个分支有界且非空，故边界非空。若分支边界点在 \(\Omega\) 内，该点的小连通球与分支相交，整个球应落在分支内，矛盾。因此分支的边界属于 \(\partial\Omega\)，由连续性知各常数均为零，故 \(f=g\) 于 \(\overline\Omega\)。
+\end{examans}
+\item
+\begin{examq}
+设 $\boldsymbol v_1,\boldsymbol v_2$ 是定义在 $\overline\Omega$ 上光滑向量场（二阶偏导数连续），满足
+\begin{enumerate}[label=(\alph*)]
+\item $\nabla\times\boldsymbol v_1=\nabla\times\boldsymbol v_2,\ \nabla\cdot\boldsymbol v_1=\nabla\cdot\boldsymbol v_2$；
+\item $\left.\boldsymbol v_1\right|_{\partial\Omega}=\left.\boldsymbol v_2\right|_{\partial\Omega}$。
+\end{enumerate}
+证明：$\boldsymbol v_1=\boldsymbol v_2$。
+\end{examq}
+\begin{examans}
+令 $\boldsymbol w=\boldsymbol v_1-\boldsymbol v_2$，则 $\nabla\times\boldsymbol w=0$、$\nabla\cdot\boldsymbol w=0$ 且边界为零。由
+\[
+ \Delta\boldsymbol w=\nabla(\nabla\cdot\boldsymbol w)
+ -\nabla\times(\nabla\times\boldsymbol w)=0,
+\]
+每一分量 $w_i$ 调和且零边界。Green 公式给出
+\[
+ \iiint_\Omega|\nabla w_i|^2\,\mathrm dV
+ =\iint_{\partial\Omega}w_i\partial_nw_i\,\mathrm dS
+ -\iiint_\Omega w_i\Delta w_i\,\mathrm dV=0.
+\]
+所以每个 $w_i$ 在每一连通分支上为常数，由零边界和连续性知常数为零。故 $\boldsymbol v_1=\boldsymbol v_2$。
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

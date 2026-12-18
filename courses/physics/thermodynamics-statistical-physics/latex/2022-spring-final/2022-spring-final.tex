@@ -1,0 +1,341 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年春季学期热力学与统计物理（A）期末试卷}
+
+【答题中可能用到的数学关系：\\
+Stirling 公式：当 $N$ 很大时，$\ln N! \simeq N\ln N - N$】
+
+\begin{enumerate}[leftmargin=2.5em,labelsep=0.5em]
+\item[一、]
+\begin{examq}
+一个系统中有 $N$ 个可分辨粒子，每个粒子可以处于能量是 $0$ 或者 $\varepsilon$ 的两个量子态上。不考虑相互作用。
+\begin{enumerate}[label=\arabic*.]
+  \item 求温度为 $T$ 时系统的熵，并写出高温和低温极限。
+  \item 求系统平均能量 $U$ 和温度的关系，大体画出 $U$ 随温度变化的曲线。
+  \item 求系统的热容 $C$ 和温度的关系，大体画出 $C$ 随温度变化的曲线。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+  \item
+  \begin{align*}
+    z &= \sum_{s} e^{-\beta\varepsilon_s} = 1 + e^{-\beta\varepsilon} \\
+    U &= -N\frac{\partial \ln z}{\partial \beta} = N\varepsilon\frac{e^{-\beta\varepsilon}}{1 + e^{-\beta\varepsilon}} = \frac{N\varepsilon}{e^{\beta\varepsilon} + 1} \\
+    F &= -Nk_B T\ln z = -Nk_B T\ln\bigl[1 + e^{-\beta\varepsilon}\bigr] \\
+    S &= \frac{U - F}{T} = \frac{N\varepsilon/T}{e^{\beta\varepsilon} + 1} + Nk_B\ln\bigl[1 + e^{-\beta\varepsilon}\bigr]
+  \end{align*}
+  低温下：$S = N\frac{\varepsilon}{T}e^{-\beta\varepsilon} + Nk_B e^{-\beta\varepsilon} \sim 0$\\
+  高温下：$S \simeq \frac{N\varepsilon}{2T} + Nk_B\ln 2 \simeq Nk_B\ln 2$
+
+  \item
+  低温下：$U \simeq N\varepsilon e^{-\varepsilon/(k_B T)}$\\
+  高温下：$U \simeq N\varepsilon/2$\\
+  $U$ 随温度变化如左下图，其中 $\Theta = \varepsilon/k_B$。
+
+  \item
+  \[
+    C = \frac{\partial U}{\partial T} = Nk_B\left(\frac{\varepsilon}{k_B T}\right)^2 \frac{e^{\varepsilon/k_B T}}{(e^{\varepsilon/k_B T} + 1)^2}
+  \]
+  低温下：$C \simeq Nk_B\left(\frac{\varepsilon}{k_B T}\right)^2 e^{-\varepsilon/k_B T} \Rightarrow 0$\\
+  高温下：$C \simeq \frac{Nk_B}{2}\left(\frac{\varepsilon}{k_B T}\right)^2 \Rightarrow 0$\\
+  $C$ 随温度变化如右下图，其中 $\Theta = \varepsilon/k_B$。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.8cm,
+    height=5.5cm,
+    xmin=0, xmax=5,
+    ymin=0, ymax=0.5,
+    xtick={0,1,2,3,4,5},
+    ytick={0,0.1,0.2,0.3,0.4,0.5},
+    yticklabels={0,0.1,0.2,0.3,0.4,0.5},
+    xlabel={$T/\Theta$},
+    ylabel={$U/(Nk_B\Theta)$},
+    tick align=inside,
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    axis line style={line width=0.6pt},
+    tick style={black, line width=0.5pt},
+  ]
+    \draw[black, line width=0.8pt] (axis cs:0,0) -- (axis cs:0.03,0);
+    \addplot[black, line width=0.8pt, domain=0.03:5, samples=250] {exp(-1/x)/(1 + exp(-1/x))};
+  \end{axis}
+\end{tikzpicture}
+\hspace{0.8cm}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.8cm,
+    height=5.5cm,
+    xmin=0, xmax=5,
+    ymin=0, ymax=0.5,
+    xtick={0,1,2,3,4,5},
+    ytick={0,0.1,0.2,0.3,0.4,0.5},
+    yticklabels={0,0.1,0.2,0.3,0.4,0.5},
+    xlabel={$T/\Theta$},
+    ylabel={$C_V/(Nk_B)$},
+    tick align=inside,
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    axis line style={line width=0.6pt},
+    tick style={black, line width=0.5pt},
+  ]
+    \draw[black, line width=0.8pt] (axis cs:0,0) -- (axis cs:0.03,0);
+    \addplot[black, line width=0.8pt, domain=0.03:1.2, samples=220] {(1/(x*x))*exp(-1/x)/((1 + exp(-1/x))^2)};
+    \addplot[black, line width=0.8pt, domain=1.2:5, samples=150] {(1/(x*x))*exp(-1/x)/((1 + exp(-1/x))^2)};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item[二、]
+\begin{examq}
+晶格振动可以用声子来描述，声子是化学势为零的玻色子。在简谐近似下，简单晶体的晶格振动能量为
+\[
+  E = \sum_{i=1}^{3N} (n_i + 1/2)\hbar\omega_i
+\]
+其中 $N$ 为构成晶格的原子数，$i$ 表示声子的种类，$\hbar\omega_i$ 是一个第 $i$ 种声子的能量，$n_i$ 则是这种声子的数目。假设系统温度为 $T$，
+\begin{enumerate}[label=\arabic*.]
+  \item 第 $i$ 种声子的平均数 $\bar{n}_i$。
+  \item 假设所有种类的声子能量都是 $\hbar\omega_E$，求晶格振动的能量。
+  \item 同上题假设，求晶格振动的热容，并写出高温和低温下的极限。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+  \item 从玻色统计
+  \[
+    \bar{n}_i = \frac{1}{e^{\beta\varepsilon_i} - 1} = \frac{1}{e^{\beta\hbar\omega_i} - 1}
+  \]
+
+  \item
+  \[
+    U = \bar{E} = \sum_{i} (\bar{n}_i + 1/2)\hbar\omega_i = 3N\left[\frac{1}{e^{\beta\hbar\omega_E} - 1} + \frac{1}{2}\right]\hbar\omega_E
+  \]
+
+  \item
+  \[
+    C = \frac{\partial U}{T} = 3Nk_B\left(\frac{\hbar\omega_E}{k_B T}\right)^2 \frac{e^{\hbar\omega_E/(k_B T)}}{(e^{\hbar\omega_E/(k_B T)} - 1)^2}
+  \]
+  低温下：$\hbar\omega_E \gg k_B T$，$C \simeq 3N\left(\frac{\hbar\omega_E}{k_B T}\right)^2 e^{-\hbar\omega_E/k_B T}$\\
+  高温下：$\hbar\omega_E \ll k_B T$，$C \simeq 3Nk_B$
+\end{enumerate}
+\end{examans}
+
+\item[三、]
+\begin{examq}
+$N$ 型 GaAs 量子阱可以近似为二维系统，动量为 $\mathbf{p} = (p_x, p_y)$ 的电子能量为
+\[
+  \varepsilon(\mathbf{p}) = \frac{\mathbf{p}^2}{2m^*} = \frac{p_x^2 + p_y^2}{2m^*}.
+\]
+其中 $m^*$ 是电子的有效质量。阱中电子密度为 $n$。不考虑电子之间的相互作用。
+\begin{enumerate}[label=\arabic*.]
+  \item 求单位面积下电子的态密度。
+  \item 求 Fermi 能量 $\varepsilon_F$ 和 Fermi 温度 $T_F$。
+  \item 写出低温下热容随温度以及电子密度的依赖关系【可以只写出定性关系，并给出理由；也可以严格计算，然后分析计算结果】。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+  \item
+  \begin{align*}
+    g(\varepsilon) &= 2\int \delta[\varepsilon - \varepsilon(\mathbf{p})]\frac{d^2 p}{h^2} = 2\frac{2\pi}{h^2}\int_{0}^{\infty} \delta(\varepsilon - p^2/2m^*) p\,dp \\
+    &= \frac{4\pi}{h^2}\left.\frac{p}{p/m^*}\right|_{p^2/2m^*=\varepsilon} = \frac{4\pi m^*}{h^2}
+  \end{align*}
+
+  \item
+  \begin{align*}
+    n &= \int_{0}^{\varepsilon_F} g(\varepsilon)\,d\varepsilon = \frac{4\pi m^*}{h^2}\int_{0}^{\varepsilon_F} d\varepsilon = \frac{4\pi m^*}{h^2}\varepsilon_F \\
+    \varepsilon_F &= \frac{nh^2}{4\pi m^*} \\
+    T_F &= \varepsilon_F/k_B
+  \end{align*}
+
+  \item 在强简并情况下，只有 Fermi 面附近 $k_B T$ 范围内的电子才参与热运动，因此对热容有共享的电子数目大约为 $g(\varepsilon_F)k_B T$。从能量均分原理，每个参与热运动的电子对热容贡献约为 $3k_B/2$，因此热容约为
+  \[
+    C \sim 3k_B^2 g(\varepsilon_F)T/2
+  \]
+  因此低温下热容和温度成正比。
+
+  另外由于二维情况下态密度是能量无关的常数，因此热容不依赖于电子数。
+\end{enumerate}
+\end{examans}
+
+\item[四、]
+\begin{examq}
+粒子约束在角频率为 $\omega$ 的一维谐振子势中。粒子的本征态可以用量子数 $n$ 表示，相应的本征能量为 $(n + 1/2)\hbar\omega$，$n$ 的取值为所有非负整数：$0, 1, 2, 3, \cdots$。在势阱中心插入一个挡板后，粒子本征态可以用两个 $(n\sigma)$ 表示，相应的本征能量同样为 $(n + 1/2)\hbar\omega$，但是 $n$ 只能取为正的奇数：$n = 1, 3, 5, \cdots$；$\sigma$ 可以取 $L$ 或者 $R$，分别表示粒子在挡板左边或者右边。不考虑粒子之间的相互作用以及粒子全同性，系统的温度为 $T$，并且 $k_B T \gg \hbar\omega$。
+\begin{enumerate}[label=\arabic*.]
+  \item 求中心没有挡板时每个粒子的平均自由能、能量和熵。
+  \item 求加入挡板前后每个粒子平均自由能、能量和熵的改变量。
+  \item 用特殊的方法加入挡板，使得粒子只能在挡板右边，求加入挡板前后每个粒子的平均自由能、内能和熵的改变。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+  \item
+  \begin{align*}
+    z &= \sum_{n=0}^{\infty} e^{-\beta\varepsilon_n} = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}} = \frac{1}{2\sinh\beta\hbar\omega/2} \\
+    f &= -k_B T\ln z = k_B T\ln\left[2\sinh\frac{\hbar\omega}{2k_B T}\right] \simeq k_B T\ln\frac{\hbar\omega}{k_B T} \\
+    u &= -\frac{\partial \ln z}{\partial \beta} = \frac{\hbar\omega}{2}\frac{\cosh\beta\hbar\omega/2}{\sinh\beta\omega/2} \simeq k_B T \\
+    s &= \frac{u - f}{T} = k_B - T\ln\frac{\hbar\omega}{k_B T}
+  \end{align*}
+
+  \item
+  \begin{align*}
+    z' &= \sum_{n=1,3,5,\cdots} \omega_n e^{-\beta(n+1/2)\hbar\omega} = 2e^{-3\beta\hbar\omega/2}\frac{1}{1 - e^{-2\beta\hbar\omega}} = \frac{e^{-\beta\hbar\omega/2}}{\sinh\beta\hbar\omega} \\
+    f' &= -k_B T\ln z' = \frac{\hbar\omega}{2} + k_B T\ln[\sinh\beta\hbar\omega] = \frac{\hbar\omega}{2} + k_B T\ln\frac{\hbar\omega}{k_B T} \\
+    u' &= -\frac{\partial \ln z'}{\partial \beta} = \frac{\hbar\omega}{2} + \hbar\omega\frac{\cosh\beta\hbar\omega}{\sinh\beta\hbar\omega} \simeq \frac{\hbar\omega}{2} + k_B T \\
+    s' &= \frac{u' - f'}{T} = k_B - k_B\ln\frac{\hbar\omega}{k_B T} \\
+    \Delta f &= \Delta u = \frac{\hbar\omega}{2} \\
+    \Delta s &= s' - s = 0
+  \end{align*}
+
+  \item
+  \begin{align*}
+    z'' &= \sum_{n=1,3,5,\cdots} e^{-\beta(n+1/2)\hbar\omega} = e^{-3\beta\hbar\omega/2}\frac{1}{1 - e^{-2\beta\hbar\omega}} = \frac{e^{-\beta\hbar\omega/2}}{2\sinh\beta\hbar\omega} \\
+    f'' &= -k_B T\ln z'' = \frac{\hbar\omega}{2} + k_B T\ln[2\sinh\beta\hbar\omega] \simeq \frac{\hbar\omega}{2} + k_B T\ln\frac{2\hbar\omega}{k_B T} \\
+    u'' &= -\frac{\partial \ln z''}{\partial \beta} = \frac{\hbar\omega}{2} + \hbar\omega\frac{\cosh\beta\hbar\omega}{\sinh\beta\hbar\omega} \simeq \frac{\hbar\omega}{2} + k_B T \\
+    \Delta u &= u'' - u = \frac{\hbar\omega}{2} \\
+    \Delta f &= f'' - f = \frac{\hbar\omega}{2} + k_B T\ln 2 \\
+    s'' &= \frac{u'' - f''}{T} = k_B - k_B\ln\frac{2\hbar\omega}{k_B T} \\
+    \Delta s &= s'' - s = -k_B\ln 2
+  \end{align*}
+\end{enumerate}
+\end{examans}
+
+\item[五、]
+\begin{examq}
+用如下 Curie-Weiss 模型解释顺磁—铁磁相变现象。系统中有 $N$ ($N \gg 1$) 个格点，每个格点上有一个原子，其自旋取值可以为 $\pm 1$。当第 $i$ 个格点上的原子自旋为 $s_i$ 时，系统总能量为
+\begin{align*}
+  E &= -\frac{J}{N}\sum_{i\neq j=1}^{N} s_i s_j - \mu H\sum_{i=1}^{N} s_i = -\frac{J}{N}\left(\sum_{i=1}^{N} s_i\right)^2 + \frac{J}{N}\sum_{i=1}^{N} s_i^2 - \mu H\sum_{i=1}^{N} s_i \\
+  &= -\frac{J}{N}\left(\sum_{i=1}^{N} s_i\right)^2 - \mu H\sum_{i=1}^{N} s_i + J
+\end{align*}
+其中 $J$（$J > 0$）为相互作用强度，$\mu$ 为原子的磁矩，$H$ 为外加磁场强度。系统的总磁矩为 $M = \mu\sum_{i=1}^{N} s_i$。
+\begin{enumerate}[label=\arabic*.]
+  \item 求系统磁矩为 $M$ 时的微观状态数 $\Omega$。
+  \item 求系统磁矩为 $M$ 时的温度。
+  \item 求外磁场 $H$ 趋于零时，系统有非零磁矩（即自发磁矩）的温度范围。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+  \item 假设有 $N_+$ 原子自旋为 $1$，有 $N_- = N - N_+$ 个原子自旋为 $-1$，则系统自旋为
+  \begin{align*}
+    M/\mu &= \sum_{i} s_i = N_+ - N_- = 2N_+ - N \quad \Rightarrow \\
+    N_+ &= \frac{N + M/\mu}{2} \qquad N_- = \frac{N - M/\mu}{2} \\
+    \Omega &= C_N^{N_+} = \frac{N!}{N_+! N_-!} \\
+    \ln\Omega &= N\ln N - N_+\ln N_+ - N_-\ln N_- \\
+    &= N\ln N - \frac{N + M/\mu}{2}\ln\frac{N + M/\mu}{2} - \frac{N - M/\mu}{2}\ln\frac{N - M/\mu}{2}
+  \end{align*}
+
+  \item 磁矩为 $M$ 时，系统的能量为
+  \[
+    E = -\frac{J}{N\mu^2}M^2 - HM + NJ
+  \]
+  \begin{align*}
+    \beta &= \frac{1}{k_B T} = \left(\frac{\partial \ln\Omega}{\partial E}\right) = \left(\frac{\partial \ln\Omega}{\partial M}\right)\left(\frac{\partial M}{\partial E}\right) \\
+    &= \frac{-1}{2JM/(N\mu^2) + H}\left[-\frac{1}{2\mu}\ln\frac{N + M/\mu}{2} + \frac{1}{2\mu}\ln\frac{N - M/\mu}{2}\right] \\
+    &= \frac{1}{4JM/(N\mu) + 2H\mu}\ln\frac{N + M/\mu}{N - M/\mu}
+  \end{align*}
+
+  \item 从上题可以解出
+  \begin{align*}
+    \frac{M}{N\mu} &= \tanh\frac{2H\mu + 4JM/(N\mu)}{k_B T} = \tanh\left[\frac{2H\mu}{k_B T} + \frac{4J}{k_B T}\frac{M}{N\mu}\right] \\
+    &\xRightarrow{H\to 0} \tanh\left[\frac{4J}{k_B T}\frac{M}{N\mu}\right]
+  \end{align*}
+  用图解法可以得到 $M$ 具有非零解的条件是 $4J/k_B T > 1$，因此有自发磁矩的温度低于 $T_c = 4J/k_B$。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

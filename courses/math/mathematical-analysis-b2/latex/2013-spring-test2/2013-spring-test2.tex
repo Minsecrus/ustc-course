@@ -1,0 +1,262 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2em,itemsep=10pt}
+\setlist[enumerate,2]{label=(\arabic*),leftmargin=2em,itemsep=5pt}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2013 年春季学期数学分析 B2 第二次测试试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（10分，每小题5分）简答题。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+设 $\displaystyle\int_I f\dd\sigma>0$，其中 $I$ 为闭矩形，$f$ 在 $I$ 上连续。证明：在 $I$ 的内部存在闭矩形 $J$，使得 $f>0$ 在 $J$ 上成立。
+\end{examq}
+\begin{examans}
+积分为正说明矩形非退化，且存在 $p\in I$ 使 $f(p)>0$。连续性给出一个相对邻域 $U$，使 $f>f(p)/2>0$ 于 $U$。矩形内点在 $I$ 中稠密，故可取 $q\in U\cap I^\circ$。再取以 $q$ 为中心的充分小非退化闭矩形 $J\subset U\cap I^\circ$，则 $f>0$ 于 $J$，满足要求。
+\end{examans}
+\item
+\begin{examq}
+构造一个 $D=[-1,1]^2$ 上的非负函数 $f(x,y)$，使得 $f$ 在 $D$ 上积分为零，但是 $f(x,0)$ 关于 $x$ 不可积，而对任意 $y\ne0$，$f(x,y)$ 关于 $x$ 可积。请说明理由。
+\end{examq}
+\begin{examans}
+令 $f$ 在 $y=0$ 且 $x$ 为有理数时等于1，其余处等于0。任何有正面积的子矩形下确界为零。把 $y=0$ 纳入宽 $2\delta$ 的水平带，上和可取至多 $4\delta$，故二重黎曼积分为零。零截线为 Dirichlet 函数，在任意非退化区间上下确界分别为1和0而不可积。其余截线恒零。
+
+\par\medskip\noindent\textbf{另一证法}\par
+
+还可用黎曼可积的 Lebesgue 判据说明二重可积。该有界函数在 $y\ne0$ 处连续，间断点集包含于零测的横轴线段，故它在矩形上黎曼可积。各子矩形下确界均为零，因此二重积分为零。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（40分，每小题10分）计算下列积分：
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+$\displaystyle\iint_{x^2+y^2\le x+y}\sqrt{x^2+y^2}\dd x\dd y$。
+\end{examq}
+\begin{examans}
+用极坐标，区域为
+$-\pi/4\le\theta\le3\pi/4,\ 0\le r\le\cos\theta+\sin\theta$。故
+\[
+I=\frac13\int_{-\pi/4}^{3\pi/4}(\cos\theta+\sin\theta)^3\dd\theta
+=\frac{2\sqrt2}{3}\int_{-\pi/2}^{\pi/2}\cos^3u\dd u
+=\boxed{\frac{8\sqrt2}{9}}.
+\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\int_0^1\dd x\int_0^{\sqrt{1-x^2}}\dd y\int_{\sqrt{x^2+y^2}}^{\sqrt{2-x^2-y^2}}z^2\dd z$。
+\end{examq}
+\begin{examans}
+在第一象限投影用极坐标，$0\le r\le1,\ 0\le\theta\le\pi/2$，$r\le z\le\sqrt{2-r^2}$。故积分为
+\[\frac{\pi}{6}\int_0^1r\big((2-r^2)^{3/2}-r^3\big)\dd r
+=\frac{\pi}{6}\left(\frac{2^{5/2}-1}{5}-\frac15\right)
+=\frac{(2\sqrt2-1)\pi}{15}.\]
+
+\par\medskip\noindent\textbf{另一证法}\par
+
+球坐标的方位角 $0\le\theta\le\pi/2$，自正 $z$ 轴量的极角 $0\le\varphi\le\pi/4$，半径 $0\le\rho\le\sqrt2$。因此亦可计算为
+\[
+\frac{\pi}{2}\int_0^{\sqrt2}\rho^4\,\mathrm d\rho
+\int_0^{\pi/4}\cos^2\varphi\sin\varphi\,\mathrm d\varphi
+=\frac{(2\sqrt2-1)\pi}{15}.
+\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\int_0^1\dd y\int_y^1\frac{y}{\sqrt{1+x^3}}\dd x$。
+\end{examq}
+\begin{examans}
+\[
+I=\int_0^1\frac1{\sqrt{1+x^3}}\int_0^xy\dd y\dd x
+=\frac12\int_0^1\frac{x^2}{\sqrt{1+x^3}}\dd x
+=\frac16\int_1^2u^{-1/2}\dd u
+=\boxed{\frac{\sqrt2-1}{3}}.
+\]
+\end{examans}
+\item
+\begin{examq}
+$\displaystyle\iiint_{x^2+y^2+z^2\le1}\frac{z\ln(x^2+y^2+z^2+1)}{x^2+y^2+z^2+1}\dd x\dd y\dd z$。
+\end{examq}
+\begin{examans}
+被积函数在单位闭球连续，关于 $z$ 为奇函数；球域在 $(x,y,z)\mapsto(x,y,-z)$ 下不变，体积Jacobian绝对值为 $1$。因此积分等于其相反数，所求值为 $\boxed{0}$。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+（15分）计算由 $\sqrt{|x|}+\sqrt{|y|}=1$ 所围成闭区域的面积。
+\end{examq}
+\begin{examans}
+第一象限的区域为 $0\le x\le1,\ 0\le y\le(1-\sqrt x)^2$，其余三象限由反射得到，坐标轴零面积。总面积为 $4\int_0^1(1-\sqrt x)^2\dd x=4(1-4/3+1/2)=2/3$。
+
+\par\medskip\noindent\textbf{另一证法}\par
+
+在第一象限另可令 $x=u^2,\ y=v^2$。这把区域变为 $u,v\ge0,\ u+v\le1$，Jacobi 因子为 $4uv$。由对称性，总面积为
+\[
+4\int_0^1\int_0^{1-u}4uv\,\mathrm dv\,\mathrm du
+=8\int_0^1u(1-u)^2\,\mathrm du=\tfrac23.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15分）计算由 $(x^2+y^2+z^2)^2=z^3$ 围成立体的体积。
+\end{examq}
+\begin{examans}
+曲面在 $z\ge0$。球坐标下除原点外边界为 $\rho=\cos^3\varphi$，$0\le\varphi\le\pi/2$；原点也在边界。所围区域径向为 $0\le\rho\le\cos^3\varphi$，故
+\[
+V=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{\cos^3\varphi}
+\rho^2\sin\varphi\dd\rho\dd\varphi\dd\theta
+=\frac{2\pi}{3}\int_0^1u^9\dd u
+=\boxed{\frac\pi{15}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（10分）设 $f(x)$ 在 $[a,b]$ 上连续，试证：对任意 $x\in(a,b)$，有
+\[
+\int_a^x\dd x_1\int_a^{x_1}\dd x_2\cdots\int_a^{x_n} f(x_{n+1})\dd x_{n+1}
+=\frac{1}{n!}\int_a^x(x-y)^nf(y)\dd y,\qquad n=1,2,\ldots.
+\]
+\end{examq}
+\begin{examans}
+记左边为 $I_n(x)$。当 $n=1$，交换次序得
+\[
+I_1(x)=\int_a^xf(y)\int_y^x\dd x_1\dd y
+=\int_a^x(x-y)f(y)\dd y.
+\]
+若公式对 $n$ 成立，则因连续性可交换积分，
+\[
+\begin{aligned}
+I_{n+1}(x)&=\int_a^xI_n(s)\dd s\\
+&=\frac1{n!}\int_a^xf(y)\int_y^x(s-y)^n\dd s\dd y
+=\frac1{(n+1)!}\int_a^x(x-y)^{n+1}f(y)\dd y.
+\end{aligned}
+\]
+归纳即得所有 $n\ge1$ 的目标公式。
+\end{examans}
+
+\item
+\begin{examq}
+（10分）计算下述积分：
+\begin{enumerate}
+\item $\displaystyle\iiint_V\cos x\dd x\dd y\dd z$。
+\item $\displaystyle\iiint_V\cos(ax+by+cz)\dd x\dd y\dd z$。
+\end{enumerate}
+其中 $V$ 是单位球体 $x^2+y^2+z^2\le1$，$a,b,c$ 为常数，满足 $a^2+b^2+c^2=1$。
+\end{examq}
+\begin{examans}
+(1) 对固定 $x\in[-1,1]$，球的截面面积为 $\pi(1-x^2)$。因此
+\[
+I=\pi\int_{-1}^1(1-x^2)\cos x\dd x
+=\pi\left[(3-x^2)\sin x-2x\cos x\right]_{-1}^1
+=\boxed{4\pi(\sin1-\cos1)}.
+\]
+
+(2) 令 $\boldsymbol a=(a,b,c)$，$|\boldsymbol a|=1$，取正交矩阵 $Q$ 使 $Q\boldsymbol a=e_1$。令 $Y=QX$，则
+$\boldsymbol a\cdot X=(Q\boldsymbol a)\cdot Y=Y_1$，单位球及体积元不变。所求积分即第 (1) 问的积分，故
+$\boxed{4\pi(\sin1-\cos1)}$。
+\end{examans}
+\end{enumerate}
+\end{document}

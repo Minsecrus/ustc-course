@@ -1,0 +1,495 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% ---- 本卷追加：简易逻辑门（TikZ pic）与功能块宏 ----
+\tikzset{
+  pics/andg/.style={code={\draw (0,0.25) -- (0.3,0.25) arc[start angle=90,end angle=-90,radius=0.25] -- (0,-0.25) -- cycle;}},
+  pics/org/.style={code={\draw (0,0.25) .. controls (0.3,0.25) and (0.5,0.15) .. (0.62,0) .. controls (0.5,-0.15) and (0.3,-0.25) .. (0,-0.25) .. controls (0.12,-0.1) and (0.12,0.1) .. (0,0.25) -- cycle;}},
+  pics/xorg/.style={code={\draw (0,0.25) .. controls (0.3,0.25) and (0.5,0.15) .. (0.62,0) .. controls (0.5,-0.15) and (0.3,-0.25) .. (0,-0.25) .. controls (0.12,-0.1) and (0.12,0.1) .. (0,0.25) -- cycle;
+    \draw (-0.1,0.25) .. controls (0.02,0.1) and (0.02,-0.1) .. (-0.1,-0.25);}},
+  pics/notg/.style={code={\draw (0,0.18) -- (0.36,0) -- (0,-0.18) -- cycle; \draw (0.41,0) circle[radius=0.05];}},
+  sml/.style={font=\small\sffamily,inner sep=1.5pt},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+  scorec/.style={circle,draw,inner sep=0.8pt,font=\scriptsize},
+  jdot/.style={circle,fill,inner sep=0pt,minimum size=3.5pt},
+}
+% 4 位加法器方框：#1 坐标名前缀，#2 平移，#3 方框内名称，#4 输出端字母
+\newcommand{\AddBox}[4]{%
+  \begin{scope}[shift={#2}]
+  \draw (0,0.5) rectangle (1.8,6.3);
+  \foreach \n/\yy in {3/5.9,2/5.4,1/4.9,0/4.4}{\node[sml,right] at (0,\yy) {a\n}; \coordinate (#1a\n) at (0,\yy);}
+  \foreach \n/\yy in {3/3.4,2/2.9,1/2.4,0/1.9}{\node[sml,right] at (0,\yy) {b\n}; \coordinate (#1b\n) at (0,\yy);}
+  \node[sml,right] at (0,1.1) {c}; \coordinate (#1c) at (0,1.1);
+  \foreach \n/\yy in {3/3.9,2/3.4,1/2.9,0/2.4}{\node[sml,left] at (1.8,\yy) {#4\n}; \coordinate (#1d\n) at (1.8,\yy);}
+  \node[sml,align=center] at (1.2,1.15) {#3};
+  \end{scope}}
+% 2 路 4 位数据选择器方框（上组 #3，下组 #4，输出 #5，方框内名称 #6，选择端标注 #7）
+\newcommand{\MuxBox}[7]{%
+  \begin{scope}[shift={#2}]
+  \draw (0,0.5) rectangle (1.8,6.3);
+  \foreach \n/\yy in {3/5.9,2/5.4,1/4.9,0/4.4}{\node[sml,right] at (0,\yy) {#3\n}; \coordinate (#1m\n) at (0,\yy);}
+  \foreach \n/\yy in {3/3.4,2/2.9,1/2.4,0/1.9}{\node[sml,right] at (0,\yy) {#4\n}; \coordinate (#1n\n) at (0,\yy);}
+  \foreach \n/\yy in {3/3.9,2/3.4,1/2.9,0/2.4}{\node[sml,left] at (1.8,\yy) {#5\n}; \coordinate (#1y\n) at (1.8,\yy);}
+  \node[sml,right] at (0,1.1) {#7}; \coordinate (#1s) at (0,1.1);
+  \node[sml] at (1.2,0.85) {#6};
+  \end{scope}}
+% PLA 输入缓冲（互补输出）：#1 中心 y，#2 输入名，#3 原变量列 x，#4 反变量列 x
+\newcommand{\PlaBuf}[4]{%
+  \draw (-1.3,#1) -- (-0.85,#1);
+  \node[left] at (-1.3,#1) {$#2$};
+  \draw (-0.85,#1+0.22) -- (-0.35,#1) -- (-0.85,#1-0.22) -- cycle;
+  \draw (-0.35,#1) -- (-0.25,#1+0.12) -- (#3,#1+0.12);
+  \fill (#3,#1+0.12) circle[radius=0.06];
+  \draw (-0.47,#1-0.115) circle[radius=0.06];
+  \draw (-0.41,#1-0.115) -- (#4,#1-0.115);
+  \fill (#4,#1-0.115) circle[radius=0.06];}
+% PLA 或阵列（三个与门输出汇入或门）：#1 中间与门的 y，#2 输出名
+\newcommand{\PlaOr}[2]{%
+  \draw (4.65,#1+0.5) -- (4.83,#1+0.5); \draw (4.65,#1) -- (4.91,#1); \draw (4.65,#1-0.5) -- (4.83,#1-0.5);
+  \draw (4.75,#1+0.72) .. controls (4.97,#1+0.3) and (4.97,#1-0.3) .. (4.75,#1-0.72);
+  \draw (4.9,#1+0.25) -- (5.1,#1+0.25) .. controls (5.35,#1+0.25) and (5.5,#1+0.12) .. (5.62,#1)
+        .. controls (5.5,#1-0.12) and (5.35,#1-0.25) .. (5.1,#1-0.25) -- (4.9,#1-0.25);
+  \draw (5.62,#1) -- (6.5,#1) node[right] {$#2$};}
+% 二选一与或门结构图：#1 平移，#2--#5 四个输入标注，#6 末级门（andg/org），#7 末级门输入端 x，#8 输出标注，#9 末级门输出端 x
+\newcommand{\SelGate}[9]{%
+  \begin{scope}[shift={#1}]
+  \pic[scale=1.4] at (1.2,0.55) {andg}; \pic[scale=1.4] at (1.2,-0.55) {andg};
+  \draw (0.85,0.718) -- (1.2,0.718); \draw (0.85,0.382) -- (1.2,0.382);
+  \draw (0.85,-0.382) -- (1.2,-0.382); \draw (0.85,-0.718) -- (1.2,-0.718);
+  \node[lab,left] at (0.85,0.718) {#2}; \node[lab,left] at (0.85,0.382) {#3};
+  \node[lab,left] at (0.85,-0.382) {#4}; \node[lab,left] at (0.85,-0.718) {#5};
+  \pic[scale=1.4] at (2.6,0) {#6};
+  \draw (1.97,0.55) -- (2.3,0.55) |- (#7,0.168);
+  \draw (1.97,-0.55) -- (2.3,-0.55) |- (#7,-0.168);
+  \draw (#9,0) -- (3.85,0) node[right] {#8};
+  \end{scope}}
+\ExamHasAnswerstrue
+\newcommand{\mf}[1]{\ensuremath{\mathrm{m\_f}_{#1}}}
+\newcommand{\Iv}[2]{\ensuremath{\mathrm{I\_#1}_{#2}}}
+\newcommand{\ctl}{\textsf{control}}
+\newcommand{\nctl}{$\overline{\textsf{control}}$}
+\begin{document}
+\ExamTitle{2021 年秋季学期模拟与数字电路期中试卷}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item
+\begin{examq}
+（8 分）将十进制数 202.1 分别转换为二进制数、八进制数和十六进制数（四舍五入保留 1 位有效数字）。
+\end{examq}
+\begin{examans}
+（答案说明：本答案是同学们考后通过抄在手上等方法共同记忆下来的，或为当中该题满分者的答案，难免有偏差，仅供参考。）
+
+二进制：11001010.0，八进制：321.1，十六进制：CA.2。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）已知十进制数 $X=5$，$Y=7$，用 4 位二进制补码形式列竖式计算 $X+Y$ 和 $X-Y$，将结果转换成十进制形式，并判断运算结果是否溢出。
+\end{examq}
+\begin{examans}
+$X=(0101)_{\text{补}}$，$Y=(0111)_{\text{补}}$，$X+Y=(1101)_{\text{补}}=3$，溢出；$X-Y=(1110)_{\text{补}}=-2$，不溢出。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）已知 $L(A,B,C)=A\overline{B}+B\overline{C}$，求：
+\begin{enumerate}[label=\arabic*)]
+\item $L$ 的真值表；
+\item $L$ 的标准与或式、标准或与式；
+\item 使用卡诺图化简法，求 $L$ 反函数的最简或与式。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1）真值表略。
+
+2）$L=\sum m(2,4,5,6)=\prod M(0,1,3,7)$。
+
+3）$\overline{L}=(\overline{A}+B)(\overline{B}+C)$，注意是求 $L$ \textbf{反函数}的最简\textbf{或与}式。
+\end{examans}
+
+\item
+\begin{examq}
+（6 分）用代数法将 $\overline{\overline{B}\oplus C+\overline{\overline{A}B}\cdot(\overline{A}+\overline{B}\,\overline{C})+\overline{A}C}$ 化为最简与或式。
+\end{examq}
+\begin{examans}
+$A\overline{B}C+B\overline{C}$。
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）已知输入 $ABCD$ 为 4 位的余三循环码，$A$ 为最高位，$D$ 为最低位，输出 $Y$ 为余三循环码对应的十进制数的奇偶判断（奇数输出 1，偶数输出 0）。要求写出 $Y$ 的最简表达式，并在下图中画出实现方法。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+% 列线
+\foreach \i in {1,...,10}{
+  \draw (0.35*\i,0.4) -- (0.35*\i,-9.0);
+  \node[font=\scriptsize\bfseries] at (0.35*\i,0.6) {\i};
+  \node[font=\scriptsize\bfseries] at (0.35*\i,-9.2) {\i};}
+% 乘积项行线与与门
+\foreach \n/\yy in {1/0,2/-0.5,3/-1.0,4/-2.6,5/-3.1,6/-3.6,7/-4.8,8/-5.3,9/-5.8,10/-7.0,11/-7.5,12/-8.0}{
+  \draw (-0.15,\yy) -- (4.1,\yy);
+  \node[left,font=\footnotesize] at (-0.15,\yy) {\n};
+  \pic at (4.1,\yy) {andg};}
+\PlaOr{-0.5}{L_0}
+\PlaOr{-3.1}{L_1}
+\PlaOr{-5.3}{L_2}
+\PlaOr{-7.5}{L_3}
+% 输入缓冲
+\PlaBuf{-2.0}{A}{0.35}{0.7}
+\PlaBuf{-4.2}{B}{1.05}{1.4}
+\PlaBuf{-6.4}{C}{1.75}{2.1}
+\PlaBuf{-8.6}{D}{2.45}{2.8}
+% L0 反馈缓冲
+\fill (6.0,-0.5) circle[radius=0.06];
+\draw (6.0,-0.5) -- (6.0,-1.45) -- (4.5,-1.45);
+\draw (4.5,-1.23) -- (4.0,-1.45) -- (4.5,-1.67) -- cycle;
+\draw (4.0,-1.45) -- (3.9,-1.33) -- (3.15,-1.33);
+\fill (3.15,-1.33) circle[radius=0.06];
+\draw (4.12,-1.565) circle[radius=0.06];
+\draw (4.06,-1.565) -- (3.5,-1.565);
+\fill (3.5,-1.565) circle[radius=0.06];
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+略。
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）说明以下电路为哪种类型（Mealy/Moore），画出电路的状态转换图和对应的波形图（两个触发器的初始状态均为 0）。
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily}]
+% FF0
+\draw (1.5,0) rectangle (2.7,2.0);
+\node[right] at (1.5,1.6) {J}; \node[right] at (1.6,1.0) {C}; \node[right] at (1.5,0.4) {K};
+\node[left] at (2.7,1.6) {Q}; \node[left] at (2.7,0.4) {$\overline{\mathrm{Q}}$};
+\draw (1.5,1.12) -- (1.62,1.0) -- (1.5,0.88);
+\draw (1.44,1.0) circle[radius=0.06];
+\draw (2.76,0.4) circle[radius=0.06];
+\node at (2.1,-0.25) {FF$_0$};
+% FF1
+\draw (5.0,0) rectangle (6.2,2.0);
+\node[right] at (5.0,1.6) {J}; \node[right] at (5.1,1.0) {$\overline{\mathrm{C}}$}; \node[right] at (5.0,0.4) {K};
+\node[left] at (6.2,1.6) {Q}; \node[left] at (6.2,0.4) {$\overline{\mathrm{Q}}$};
+\draw (5.0,1.12) -- (5.12,1.0) -- (5.0,0.88);
+\draw (4.94,1.0) circle[radius=0.06];
+\draw (6.26,0.4) circle[radius=0.06];
+\draw (6.32,0.4) -- (6.8,0.4);
+\node at (5.6,-0.25) {FF$_1$};
+% X
+\draw (0,1.6) node[left] {X} -- (1.5,1.6);
+\fill (0.9,1.6) circle[radius=0.05];
+\draw (0.9,1.6) -- (0.9,0.4) -- (1.5,0.4);
+% CP
+\draw (0,-0.6) node[left] {CP} -- (4.4,-0.6) -- (4.4,1.0) -- (4.88,1.0);
+\fill (0.5,-0.6) circle[radius=0.05];
+\draw (0.5,-0.6) -- (0.5,1.0) -- (1.38,1.0);
+% Q0, Q0bar
+\draw (2.7,1.6) -- (5.0,1.6);
+\node[above] at (3.3,1.6) {Q$_0$};
+\fill (4.0,1.6) circle[radius=0.05];
+\draw (2.82,0.4) -- (5.0,0.4);
+% XOR
+\pic[scale=1.4] at (7.3,1.5) {xorg};
+\draw (4.0,1.6) -- (4.0,2.6) -- (7.0,2.6) -- (7.0,1.668) -- (7.22,1.668);
+\draw (6.2,1.6) -- (6.7,1.6) -- (6.7,1.332) -- (7.22,1.332);
+\node[above] at (6.45,1.6) {Q$_1$};
+\draw (8.17,1.5) -- (8.8,1.5) node[right] {Y};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.3cm,y=1cm,every node/.style={font=\small\sffamily}]
+\node[left] at (0,3) {CP};
+\draw (0,3) \foreach \k in {0,...,12}{ -- ({2*\k+2},3) -- ({2*\k+2},3.5) -- ({2*\k+3},3.5) -- ({2*\k+3},3)} -- (28,3);
+\node[left] at (0,2) {X};
+\draw (0,2) -- (2.5,2) -- (2.5,2.5) -- (11.5,2.5) -- (11.5,2) -- (18.5,2) -- (18.5,2.5) -- (20.5,2.5) -- (20.5,2) -- (23.5,2) -- (23.5,2.5) -- (25.5,2.5) -- (25.5,2) -- (28,2);
+\node[left] at (0,1) {Q$_1$}; \draw (0,1) -- (1.5,1);
+\node[left] at (0,0) {Q$_0$}; \draw (0,0) -- (1.5,0);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+电路为摩尔（Moore）型。画真值表有 3 分。注意两个触发器的 CP 端。
+\end{examans}
+
+\item
+\begin{examq}
+（21 分）已知状态图如下，请使用顺序编码、D 触发器和尽量少的门，设计电路。要求写出设计步骤（状态如能化简需化简、写出状态方程和输出方程等）。
+
+\begin{center}
+\begin{tikzpicture}[st/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt,font=\small\bfseries},
+  every edge/.style={draw,-{Stealth[length=2mm]}},lb/.style={font=\footnotesize,inner sep=1pt}]
+\node[st] (S0) at (0,0) {S$_0$};
+\node[st] (S1) at (1.8,0) {S$_1$};
+\node[st] (S2) at (3.6,0) {S$_2$};
+\node[st] (S3) at (5.4,0) {S$_3$};
+\node[st] (S4) at (7.2,0) {S$_4$};
+\node[st] (S) at (-0.4,2.4) {S};
+\draw[-{Stealth[length=2mm]}] (S.east) -- ++(0.7,0) node[pos=0.5,above,lb] {X/Y};
+\path (S0) edge node[above,lb] {0/0} (S1)
+      (S1) edge node[above,lb] {0/0} (S2)
+      (S2) edge node[above,lb] {1/0} (S3)
+      (S3) edge node[above,lb] {1/1} (S4)
+      (S0) edge[loop below,looseness=6] node[below,lb] {1/0} (S0)
+      (S1) edge[bend right=70] node[above,lb] {1/0} (S0)
+      (S2) edge[bend right=50] node[above,lb] {0/0} (S0)
+      (S3) edge[bend right=45] node[above,lb] {0/0} (S0)
+      (S4) edge[bend right=45] node[above,lb] {1/0} (S0)
+      (S4) edge[bend left=30] node[below,lb] {0/0} (S1);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\[
+\begin{aligned}
+Q_1^{n+1}&=\overline{X}\,\overline{Q_1^n}\,Q_0^n+XQ_1^n\overline{Q_0^n},\\
+Q_0^{n+1}&=\overline{X}\,\overline{Q_1^n}\,\overline{Q_0^n}+XQ_1^n\overline{Q_0^n},\\
+Y&=XQ_1^nQ_0^n.
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）请使用最多 2 个 4 位加法器（ADD）、1 个 2 路 4 位数据选择器（MUX）和尽量少额外的逻辑门，设计实现将 2 个 4 位原码有符号数 $a$ 和 $b$ 相加，输出 4 位原码结果 $y$ 和 1 位溢出标志 $v$。其中，部件 ADD 的功能：$d=a+b+c$；MUX 的功能：当 $s=0$ 时，$y=m$；当 $s=1$ 时，$y=n$。要求写出设计思路和涉及到的中间变量的逻辑式，并直接在下图中补充完成电路图。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\AddBox{A}{(0,0)}{ADD\\(0)}{d}
+\AddBox{B}{(4,0)}{ADD\\(1)}{d}
+\MuxBox{M}{(8,0)}{m}{n}{y}{MUX}{s}
+\foreach \p in {a3,a2,a1,a0,b3,b2,b1,b0,c}{\draw (A\p) -- ++(-0.6,0); \draw (B\p) -- ++(-0.6,0);}
+\foreach \p in {d3,d2,d1,d0}{\draw (A\p) -- ++(0.6,0); \draw (B\p) -- ++(0.6,0);}
+\foreach \p in {m3,m2,m1,m0,n3,n2,n1,n0,s}{\draw (M\p) -- ++(-0.6,0);}
+\foreach \p in {y3,y2,y1,y0}{\draw (M\p) -- ++(0.6,0);}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$a_3$ & $b_3$ & $e$ & $e_3$ & $f$ & $y_3$ & $y_2\sim y_0$ & $s$ & $m_3$ & $n_3$ & $v$ \\ \hline
+0 & 0 & \multirow{2}{*}{$|a|+|b|$} & \multirow{2}{*}{x} & \multirow{6}{*}{\shortstack{$+1$\\[2pt]$|c|$}} & 0 & $e_2\sim e_0$ & 0 & 0 & x & \multirow{2}{*}{$e_3$} \\ \cline{1-2}\cline{6-10}
+1 & 1 & & & & 1 & $e_2\sim e_0$ & 0 & 1 & x & \\ \cline{1-4}\cline{6-11}
+\multirow{2}{*}{0} & \multirow{2}{*}{1} & \multirow{4}{*}{\shortstack{$+2$\\[2pt]$|a|-|b|$}} & 0 & & 0 & $e_2\sim e_0$ & 0 & 0 & x & \multirow{4}{*}{0} \\ \cline{4-4}\cline{6-10}
+ & & & 1 & & 1 & $f_2\sim f_0$ & 1 & x & 1 & \\ \cline{1-2}\cline{4-4}\cline{6-10}
+\multirow{2}{*}{1} & \multirow{2}{*}{0} & & 0 & & 1 & $e_2\sim e_0$ & 0 & 1 & x & \\ \cline{4-4}\cline{6-10}
+ & & & 1 & & 0 & $f_2\sim f_0$ & 1 & x & 0 & \\ \hline
+\end{tabular}
+\end{center}
+
+卡诺图化简略，$s$、$m_3$、$n_3$、$v$ 各 1 分。参考电路如下：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92,every node/.style={font=\small}]
+\AddBox{P}{(0,0)}{ADD\\(0)}{d}
+\AddBox{R}{(4.2,0.25)}{ADD\\(1)}{d}
+\MuxBox{M}{(8.6,0)}{m}{n}{y}{MUX}{s}
+% ADD(0) a 输入
+\foreach \p/\t in {a3/0,a2/$a_2$,a1/$a_1$,a0/$a_0$}{\draw (P\p) -- ++(-0.6,0) node[left] {\t};}
+% ADD(0) b 输入经异或门
+\foreach \yy/\t in {3.4/0,2.9/$b_2$,2.4/$b_1$,1.9/$b_0$}{
+  \pic at (-1.0,\yy) {xorg};
+  \draw (-0.38,\yy) -- (0,\yy);
+  \draw (-1.04,\yy+0.12) -- (-2.0,\yy+0.12) node[left] {\t};
+  \draw (-1.04,\yy-0.12) -- (-1.45,\yy-0.12);}
+\foreach \yy in {2.78,2.28,1.78,1.1,0.5,-0.18}{\node[jdot] at (-1.45,\yy) {};}
+\draw (-1.45,3.28) -- (-1.45,-1.42);
+\draw (-1.45,1.1) -- (Pc);
+\pic at (-2.6,0.5) {xorg};
+\draw (-1.98,0.5) -- (-1.45,0.5);
+\draw (-2.64,0.62) -- (-3.0,0.62) node[left] {$a_3$};
+\draw (-2.64,0.38) -- (-3.0,0.38) node[left] {$b_3$};
+% ADD(0) 输出 e
+\foreach \p/\t in {d3/e_3,d2/e_2,d1/e_1,d0/e_0}{
+  \draw (P\p) -- ++(0.8,0);
+  \node[above,font=\scriptsize,inner sep=1pt] at ($(P\p)+(0.22,0)$) {$\t$};}
+\foreach \yy in {3.9,3.4,2.9,2.4}{
+  \pic at (2.6,\yy) {notg};
+  \draw (3.06,\yy) -- (3.5,\yy) -- (3.75,\yy-0.25) -- (4.2,\yy-0.25);}
+\node[jdot] at (2.3,3.9) {};
+\draw (2.3,3.9) -- (2.3,-1.18) -- (3.0,-1.18);
+\node[jdot] at (2.3,-0.42) {};
+\draw (2.3,-0.42) -- (3.0,-0.42);
+% ADD(1)
+\foreach \p in {a3,a2,a1,a0}{\draw (R\p) -- ++(-0.5,0) node[left] {0};}
+\draw (Rc) -- ++(-0.5,0) node[left] {$\perp$};
+\foreach \p/\t in {d3/f_3,d2/f_2,d1/f_1,d0/f_0}{
+  \node[above,font=\scriptsize,inner sep=1pt] at ($(R\p)+(0.25,0)$) {$\t$};}
+\draw (Rd3) -- ++(0.5,0);
+\draw (Rd2) -- (7.6,3.65) -- (7.6,2.9) -- (Mn2);
+\draw (Rd1) -- (7.4,3.15) -- (7.4,2.4) -- (Mn1);
+\draw (Rd0) -- (7.2,2.65) -- (7.2,1.9) -- (Mn0);
+% MUX
+\foreach \p/\t in {m3/a_3,m2/e_2,m1/e_1,m0/e_0}{\draw (M\p) -- ++(-0.5,0) node[left] {$\t$};}
+\draw (Mn3) -- ++(-0.4,0) node[left] {$b_3$};
+\foreach \p/\t in {y3/y_3,y2/y_2,y1/y_1,y0/y_0}{\draw (M\p) -- ++(0.5,0) node[right] {$\t$};}
+% s 与 v
+\draw (-1.45,-0.18) -- (3.0,-0.18);
+\pic at (3.0,-0.3) {andg};
+\draw (3.55,-0.3) -- (8.3,-0.3) -- (8.3,1.1) -- (Ms);
+\draw (-1.45,-1.42) -- (0.8,-1.42);
+\pic at (0.8,-1.42) {notg};
+\draw (1.26,-1.42) -- (3.0,-1.42);
+\pic at (3.0,-1.3) {andg};
+\draw (3.55,-1.3) -- (4.3,-1.3) node[right] {$v$};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{附：最后一题讲解}
+
+给定两个加法器（普通 4 位二进制加法器）和一个 4 位二选一选择器，设计电路，实现 4 位原码的加法器（尽可能少的门电路）。设两个输入分别为 $x_3x_2x_1x_0$ 和 $y_3y_2y_1y_0$。
+
+\textbf{方法一：}
+
+思路：第一个加法器 ADD(1) 计算 $|x|-|y|$，那么我们就可以根据第一个加法器的计算结果判断出 $|x|$ 和 $|y|$ 谁大谁小。经过第一个加法器后，我们掌握的信息仅仅是 $|x|-|y|$ 计算结果的补码形式，我们还需要解决的问题有两个：
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{如何将 $|x|-|y|$ 的补码形式转化为原码形式；}
+\item \textbf{如何计算 $|x|+|y|$（因为本质上来讲计算 $|x|-|y|$ 是为了解决异号的情况，而计算 $|x|+|y|$ 是为了解决同号的情况）。}
+\end{enumerate}
+由于我们已经运用了一个加法器 ADD(1) 了，上述问题\textbf{“只能通过”}一个加法器 ADD(2) 来实现。
+
+首先我们考虑面临的问题结构（\textbf{本质上来讲，我们所面临的问题是由两个分支问题构成的}）：如果“为了解决 $|x|-|y|$ 的补码形式转化为原码形式”这个分支问题，我们应该对 ADD(2) 的输入有一种设置方式；如果“为了解决计算 $|x|+|y|$”这个分支问题，我们应该对 ADD(2) 的输入有另外一种设置方式。或者说，它如果用 C 语言来表示的话，会是这样子的形式：
+
+\begin{quote}\color{blue!60!black}\small
+if(x 和 y 异号)\qquad //此时我们需要的信息是 $|x|-|y|$\\
+\hspace*{2em}\#伪代码：解决 $|x|-|y|$ 的补码形式转化为原码形式;\\
+else if(x 和 y 同号)\qquad //此时我们需要的信息是 $|x|+|y|$\\
+\hspace*{2em}\#伪代码：解决计算 $|x|+|y|$;
+\end{quote}
+
+面对将一个数字电路设置成类似如上 C 程序的分支情形，是不需要紧张的。利用如下语句：
+
+\textbf{一个变量 $z$（可以是 $n$ 位二进制数），在某个条件 control 成立时，$z$ 等于 $x$；在这个条件 control 不成立时，$z$ 等于 $y$，则可以把 $z$ 写成如下形式}
+\[ z=\mathit{control}\,x+\overline{\mathit{control}}\,y \]
+进一步，我们把变量 $z$ 理解成我们对第二个加法器的输入设置方式，$x$ 是针对“解决 $|x|-|y|$ 的补码形式转化为原码形式”的设置方式，$y$ 是针对“解决计算 $|x|+|y|$”的设置方式，条件 control 自然就是“$x$ 和 $y$ 同号”。
+
+\Iv{m}{3} 什么时候为 0？“$x_3==0$ 且 $\mf{3}==0$”或“$x_3==1$ 且 $\mf{3}==1$”。怎么改写成布尔表达式呢？
+
+\qquad \textbf{\&\& 改写成 $\cdot$，|| 改写成 $+$，$A==1$ 改写成 $A$，$A==0$ 改写成 $\overline{A}$。}
+
+于是 $\Rightarrow \Iv{m}{3}=\overline{x_3}\,\overline{\mf{3}}+x_3\,\mf{3}$。
+
+$\mathit{control}=x_3y_3+\overline{x_3}\,\overline{y_3}$，当且仅当 $x$ 和 $y$ 同号时为 1。电路如下：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,every node/.style={font=\small}]
+\AddBox{U}{(0,0)}{ADD\\(1)}{f}
+\AddBox{V}{(6.6,0)}{ADD\\(2)}{f}
+\MuxBox{N}{(13.4,0)}{n}{m}{O}{MUX}{}
+\foreach \p/\t in {a3/$0$,a2/$x_2$,a1/$x_1$,a0/$x_0$,b3/$1$,b2/$\overline{y_2}$,b1/$\overline{y_1}$,b0/$\overline{y_0}$,c/$1$}{\draw (U\p) -- ++(-0.4,0) node[left] {\t};}
+\foreach \p/\i in {d3/3,d2/2,d1/1,d0/0}{\draw (U\p) -- ++(0.4,0) node[right] {\mf{\i}};}
+\foreach \p/\t in {a3/$0$,a2/\Iv{a}{2},a1/\Iv{a}{1},a0/\Iv{a}{0},b3/\Iv{b}{3},b2/\Iv{b}{2},b1/\Iv{b}{1},b0/\Iv{b}{0},c/\Iv{c}{}}{\draw (V\p) -- ++(-0.4,0) node[left] {\t};}
+\foreach \p/\i in {d3/3,d2/2,d1/1,d0/0}{\draw (V\p) -- ++(0.4,0) node[right] {\mf{\i}$'$};}
+\foreach \p/\t in {m3/$a_3$,m2/\mf{2}$'$,m1/\mf{1}$'$,m0/\mf{0}$'$,n3/\Iv{m}{3},n2/\mf{2}$'$,n1/\mf{1}$'$,n0/\mf{0}$'$}{\draw (N\p) -- ++(-0.4,0) node[left] {\t};}
+\draw (14.3,6.3) -- (14.3,6.9) node[above] {select = control};
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[scale=0.85,every node/.style={font=\small}]
+\SelGate{(0,0)}{\ctl}{$x_i$}{\nctl}{0}{andg}{2.6}{\Iv{a}{i}\quad $i=2,1,0$}{3.37}
+\SelGate{(8.2,0)}{\ctl}{0}{\nctl}{\mf{3}}{org}{2.7}{\Iv{b}{3}}{3.47}
+\SelGate{(0,-2.4)}{\ctl}{$y_i$}{\nctl}{$\overline{\mf{i}}$}{org}{2.7}{\Iv{b}{i}\quad $i=2,1,0$}{3.47}
+\SelGate{(8.2,-2.4)}{\ctl}{0}{\nctl}{1}{andg}{2.6}{\Iv{c}{}}{3.37}
+\end{tikzpicture}
+\end{center}
+
+\textbf{方法二：}
+
+思路：\textbf{第一个加法器 ADD(1) 处理同号的情况，第二个加法器 ADD(2) 处理异号的情况。}请大家结合“\textbf{if-else 分支语句在数字电路中实现的思想}”自己尝试一下。
+\end{examans}
+\end{enumerate}
+\end{document}

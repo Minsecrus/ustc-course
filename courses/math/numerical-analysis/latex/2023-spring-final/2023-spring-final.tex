@@ -1,0 +1,201 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期数值分析期末试卷（回忆版）}
+
+\begin{enumerate}[label=\textbf{题目 \arabic*.}]
+\item
+\begin{examq}
+叙述多项式插值误差插值定理并给出定理的证明。
+\end{examq}
+\begin{examans}
+课本 ppt 都有。
+
+\textbf{注记：}正课的最后一节课会给出一些要求背诵的定理，从这题可以看出，除了背过程，还要背定理本身内容。
+\end{examans}
+
+\item
+\begin{examq}
+\[
+f(x) = |x + 2|,\quad x \in [-3, 0],
+\]
+构造一次多项式在连续函数范数意义下逼近 $f$。
+\end{examq}
+\begin{examans}
+注意到最大误差仅可能出现在 $-3, -2, 0$ 这三个点，所以临界情况是这三个点误差相同，列方程就可以解出答案。
+
+\textbf{注记：}作业 ppt 课本里面都有影子，但是不明显，需要深入理解平时内容。
+\end{examans}
+
+\item
+\begin{examq}
+证明对任意的二阶光滑 $f$，存在一个 $y$，使得
+\[
+\int_0^1 x f(x)\dd x = \frac{1}{2} f\Bigl(\frac{2}{3}\Bigr) + \frac{1}{72} f''(y).
+\]
+\end{examq}
+\begin{examans}
+把 $f$ 在 $2/3$ 进行带二阶余项的泰勒展开就可以证明。
+
+\textbf{注记：}这题比较具有技巧，看个人数学分析学的怎么样吧。我反正是花了点时间瞪眼出来的。
+\end{examans}
+
+\item
+\begin{examq}
+考虑积分公式
+\[
+\int_0^1 f(x)\dd x = \frac{1}{N}\Bigl(a_0\bigl(f(x_0) + f(x_{N-1})\bigr) + a_1\bigl(f(x_1) + f(x_{N-2})\bigr) + \sum_{i=2}^{N-3} f(x_i)\Bigr),
+\]
+其中 $x_i = i/N$。
+
+问最多可以如何选择 $a_0$ 和 $a_1$ 使得精度达到多少阶，并且计算出精度最高的时候的 $a_0$ 和 $a_1$。
+\end{examq}
+\begin{examans}
+左边视为 $F(1)$，其中 $F(x) = \int_0^x f(x)\dd x$，然后在 $0$ 处泰勒展开，右边每个 $f$ 在 $0$ 处泰勒展开，对比 $f^{(k)}(0)$ 的系数。
+
+\textbf{注记：}ppt 有类似的影子，但是作业课本基本没涉及。
+\end{examans}
+
+\item
+\begin{examq}
+考虑空间 $V_h = \{v : v|_{I_j} \in P^k(I_j),\ 1 \le j \le N\}$，其中 $I_j = (x_{j-1}, x_j)$，$1 \le j \le N$，$x_j = jh$，$h = \frac{1}{N}$。
+$P^k(I_j)$ 是定义在区间 $I_j$ 上次数不超过 $k$ 的多项式。假设函数 $u \in C^{(k+2)}[0, 1]$，$u(x)$ 在空间 $V_h$ 的投影 $u_h$ 满足
+\[
+\|u - u_h\|_2 \le \|u - v\|_2,\quad v \in V_h.
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 证明存在依赖于 $u(x)$ 的导数的常数 $C$，使得 $\|u - u_h\|_2 \le C h^{k+1}$。
+\item 设 $\phi(x) \in C^{(k+2)}[0, 1]$，证明存在依赖于 $u(x)$ 和 $\phi(x)$ 的常数 $C$，使得
+\[
+\Bigl|\int_0^1 \bigl(u(x) - u_h(x)\bigr)\phi(x)\dd x\Bigr| \le C h^{2k+2}.
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+第一问考虑带余项的泰勒展开，取前 $k+1$ 项作为 $v$ 即可证明；第二问可以考虑用 $\phi - \phi_h$ 代替 $\phi$ 来证明，注意我这里的 $\phi_h$ 就是所谓取带余项泰勒展开的前 $k + 1$ 项。
+
+\textbf{注记：}这题纯纯泛函题。
+\end{examans}
+
+\item
+\begin{examq}
+考虑单步法
+\[
+y_{n+1} = y_n + a h f(x_n, y_n) + b h f\bigl(x_n + r h,\ y_n + r h f(x_n, y_n)\bigr).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 证明上述方法相容当且仅当 $a + b = 1$。
+\item 证明上述方法的精度不超过 $2$ 阶。
+\item 选择一组系数是 $a, b, r$ 保证该单步方法是二阶的，并且把这个二阶单步方法写成欧拉向前格式的线性组合形式。
+\item 用上一问的格式来求解常微分方程组
+\[
+y' = -\lambda y,\quad y(0) = 1,
+\]
+证明 $y_n$ 有界的充要条件是 $h\lambda \le 2$。
+\item 考虑常微分方程组
+\[
+\begin{pmatrix} y_1'(x) \\ y_2'(x) \end{pmatrix}
+= \begin{pmatrix} 0 & 400 \\ -10 & -1004 \end{pmatrix}
+\begin{pmatrix} y_1(x) \\ y_2(x) \end{pmatrix},
+\]
+采用第三问的方法求解，$h = 0.01$ 是否是合适的步长？说说你选取步长的方法。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+前三问基本都是泰勒展开证明，记住欧拉格式的定义就可以了；第四问也比较简单，注意不要忘记初值；第五问比较开放，先用 Jordan 标准型考虑，然后自适应调整步长就好了。
+
+\textbf{注记：}要求理解 ODE 那一块的本质。
+\end{examans}
+\end{enumerate}
+\end{document}

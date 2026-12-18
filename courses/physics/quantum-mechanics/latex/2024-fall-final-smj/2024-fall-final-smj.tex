@@ -1,0 +1,196 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+% 本卷追加宏包
+\usepackage{dsfont}
+\usepackage[normalem]{ulem}
+\begin{document}
+\ExamTitle{2024 年秋季学期量子力学（A）期末试卷（石名俊班）}
+
+本次考试为开卷考试. 试卷共六题, 任选五题. 每题均为 20 分.
+
+\begin{enumerate}[label={\bfseries 问题 \arabic*},wide,itemsep=12pt]
+\item
+\begin{examq}
+设量子系统的 Hamilton 量为 $H$. $H$ 与时间无关. 在 $t=0$ 的初始时刻, 系统处于状态 $|\psi\rangle$. 经过一段很短的时间 $\delta t$ 之后, 发现系统仍然处于初态 $|\psi\rangle$ 的概率记作 $p(\delta t)$. 证明
+\[
+p(\delta t)=1-(\Delta H)^2(\delta t)^2/\hbar^2+\mathcal{O}\big((\delta t)^4\big),
+\]
+其中 $\Delta H$ 是 Hamilton 量的标准方差, 即 $(\Delta H)^2=\langle H^2\rangle-\langle H\rangle^2$, 这里的期望值是在初态 $|\psi\rangle$ 上计算的.
+
+\hspace*{2em}一般地, 初态 $|\psi\rangle$ 未必是 $H$ 的本征态, 我们可以把它制备成某个观测量 $A$ 的一个本征态. 概率 $p(\delta t)$ 来自于 $\delta t$ 时刻对 $A$ 的测量.
+\end{examq}
+
+\item
+\begin{examq}
+设一维谐振子的初态为
+\[
+|\psi(0)\rangle=\cos\frac{\theta}{2}\,|0\rangle+\sin\frac{\theta}{2}\,|1\rangle
+\]
+其中 $|0\rangle$ 是谐振子的基态, $|1\rangle$ 是第一激发态. 令 $\rho(t)=|\psi(t)\rangle\langle\psi(t)|$, 其中 $|\psi(t)\rangle$ 是 $t$ 时刻谐振子的量子态.
+\begin{enumerate}[label=(\arabic*)]
+\item 在时刻 $\tau$, 有 $\rho(\tau)=\rho(0)$, 求 $\tau$ 的最小值.
+\item 计算从 $0$ 时刻到 $\tau$ 时刻演化过程中的几何相.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+一维运动的粒子处于
+\[
+|\psi\rangle=|\varphi_0\rangle+\e^{\ii\gamma}U(a)\,|\varphi_0\rangle,
+\]
+注意 $|\psi\rangle$ 未归一, 其中 $U(a)=\e^{-\ii aP/\hbar}$ 是空间平移算子, $|\varphi_0\rangle$ 在位置表象中的波函数是
+\[
+\varphi_0(x)=\frac{1}{(2\pi\delta^2)^{1/4}}\exp\Big\{-\frac{x^2}{4\delta^2}\Big\}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 在什么条件下可以认为 $\langle\varphi_0|U(a)|\varphi_0\rangle$ 近似为零?
+
+\uwave{在以下问题中假设 $\langle\varphi_0|U(a)|\varphi_0\rangle$ 可以忽略.}
+\item 给出与量子态 $|\psi\rangle$ 对应的概率密度 $|\psi(x)|^2$. 我们能否通过测量粒子的位置来确定 $|\psi\rangle$ 中的相位 $\gamma$?
+\item 求出动量表象中粒子的概率密度.
+\item 设另有一个混合系综, 其中 $|\varphi_0\rangle$ 和 $U(a)\,|\varphi_0\rangle$ 的概率均为 $1/2$, 即
+\[
+\rho=\Big\{\,|\varphi_0\rangle,\ p_1=\tfrac{1}{2};\ U(a)\,|\varphi_0\rangle,\ p_2=\tfrac{1}{2}\Big\},
+\]
+如何通过测量区分纯态 $|\psi\rangle$ 和混合态 $\rho$?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+粒子在三维空间中运动, 它的波函数设为
+\[
+\psi(\mathbf{r})=xyf(r),
+\]
+其中 $f(r)$ 是径向距离 $r$ 的函数, 与角度无关.
+\begin{enumerate}[label=(\arabic*)]
+\item $\psi(\mathbf{r})$ 是轨道角动量 $L_x$, $L_y$ 或 $L_z$ 的本征函数吗?
+\item $\psi(\mathbf{r})$ 是 $L^2$ 的本征态吗? 如果是的, 那么相应的轨道量子数 $l$ 等于多少?
+\item 令 $U(\phi)=\e^{-\ii\phi L_z/\hbar}$, 计算 $U(\phi)$ 对波函数 $\psi(\mathbf{r})$ 的变换结果.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+自旋 1/2 粒子质量为 $m$, 带电量为 $q$, 置于匀强磁场 $\mathbf{B}=B\mathbf{e}_z$ 中. 粒子的自旋磁矩为
+\[
+\bm{\mu}=\frac{gq}{2m}\mathbf{S},
+\]
+其中 $g$ 为 $g$-因子.
+\begin{enumerate}[label=(\arabic*)]
+\item 定义螺旋度算子 (helicity operator) $\bm{\sigma}\cdot\mathbf{V}$. 证明, 当 $g=2$ 时, 螺旋度算子是守恒量.
+\item 假设 $g\neq2$. $t=0$ 时刻粒子进入磁场, 此时速度 $\mathbf{V}$ 的方向与磁场方向垂直, 自旋角动量 $\mathbf{S}$ 的方向与速度 $\mathbf{V}$ 的方向一致. 计算 $t$ 时刻粒子的自旋方向与速度方向的夹角.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑两维谐振子, 用升降算子表示它的 Hamilton 量:
+\[
+H_0=\hbar\omega\big(\mathfrak{a}_1^\dagger\mathfrak{a}_1+\mathfrak{a}_2^\dagger\mathfrak{a}_2\big),
+\]
+其中
+\[
+\big[\mathfrak{a}_i,\mathfrak{a}_j\big]=0,\qquad \big[\mathfrak{a}_i^\dagger,\mathfrak{a}_j^\dagger\big]=0,\qquad \big[\mathfrak{a}_i,\mathfrak{a}_j^\dagger\big]=\delta_{i,j}\mathds{1}.
+\]
+另有微扰项
+\[
+H'=\lambda\big(\mathfrak{a}_1^\dagger\mathfrak{a}_2+\mathfrak{a}_2^\dagger\mathfrak{a}_1\big)
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求解两维谐振子第二激发态能级的一阶修正.
+\item 给出 Hamilton 量 $H=H_0+H'$ 能级的严格解.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

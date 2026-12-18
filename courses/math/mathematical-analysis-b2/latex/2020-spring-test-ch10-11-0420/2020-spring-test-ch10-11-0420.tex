@@ -1,0 +1,189 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2em,itemsep=10pt}
+\setlist[enumerate,2]{label=(\arabic*),leftmargin=2em,itemsep=5pt}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期数学分析 B2 第 10–11 章测试试卷（4 月 20 日）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $D=\{(u,v)\mid u\ge0,v\ge0\}$ 为无界区域。求
+\[
+\iint_D e^{-u^2-v^2-2uv\cos\alpha}\dd u\dd v,
+\]
+其中 $\alpha\in(0,\pi/2)$ 为常数。
+\end{examq}
+\begin{examans}
+令 $c=\cos\alpha$，在第一象限用 $u=r\cos\theta,v=r\sin\theta$，得
+\[
+ I=\int_0^{\pi/2}\int_0^\infty e^{-r^2(1+c\sin2\theta)}r\,\mathrm dr\,\mathrm d\theta
+ =\frac14\int_0^\pi\frac{\mathrm d\varphi}{1+c\sin\varphi}.
+\]
+再令 $t=\tan(\varphi/2)$，
+\[
+ I=\frac12\int_0^\infty\frac{\mathrm dt}{(t+c)^2+\sin^2\alpha}
+ =\frac1{2\sin\alpha}\left(\frac\pi2-\arctan(\cot\alpha)\right)
+ =\frac{\alpha}{2\sin\alpha}.
+\]
+因 $0<\alpha<\pi/2$，最后的反正切为 $\pi/2-\alpha$。非负性保证换序合法，计算结果有限也证明可积性。
+\end{examans}
+
+\item
+\begin{examq}
+设曲面 $S=\{(x,y,z)\in\R^3\mid x+y+z=1,\ x,y,z\ge0\}$。求 $\displaystyle\iint_S xyz\dd S$。
+\end{examq}
+\begin{examans}
+设 $z=1-x-y$，则 $\dd S=\sqrt3\,\dd x\dd y$。积分为
+\[\sqrt3\int_0^1\int_0^{1-x}xy(1-x-y)\dd y\dd x
+=\frac{\sqrt3}{6}\int_0^1x(1-x)^3\dd x=\frac{\sqrt3}{120}.\]
+
+\par\medskip\noindent\textbf{另一证法}\par
+
+也可在投影三角形令 \(x=rs,\ y=r(1-s)\)，其中 \(0\le r,s\le1\)，且 \(z=1-r\)，Jacobi 行列式绝对值为 \(r\)。于是所求积分为
+\[
+\sqrt3\int_0^1r^3(1-r)\,\mathrm dr
+\int_0^1s(1-s)\,\mathrm ds=\frac{\sqrt3}{120}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设 $f\in C^1(\R^2)$，满足 $\displaystyle |\nabla f|^2=\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2\equiv1$。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+$|f(Q)-f(P)|\le|PQ|$；
+\end{examq}
+\begin{examans}
+取 $\gamma(t)=P+t(Q-P)$。链式法则和 $|\nabla f|=1$ 给 $|(f\circ\gamma)'(t)|\le|Q-P|$。沿 $0\le t\le1$ 积分得 $|f(Q)-f(P)|\le|PQ|$。
+
+\par\medskip\noindent\textbf{另一证法}\par
+
+用同一线段也可直接应用一元中值定理。若 \(P\ne Q\)，存在 \(t_0\in(0,1)\) 使 \(f(Q)-f(P)=(f\circ\gamma)'(t_0)\)，而此导数绝对值不超过 \(|Q-P|\)。\(P=Q\) 时结论显然。
+\end{examans}
+\item
+\begin{examq}
+设光滑曲线 $\boldsymbol r(t)=x(t)\boldsymbol i+y(t)\boldsymbol j$（$t\in[a,b]$）满足
+\[
+\frac{\mathrm d\boldsymbol r}{\mathrm dt}=\nabla f(\boldsymbol r(t))=\frac{\partial f}{\partial x}(x(t),y(t))\boldsymbol i+\frac{\partial f}{\partial y}(x(t),y(t))\boldsymbol j,
+\]
+证明：$\boldsymbol r(t)$ 是直线。已知：连接两点的最短线是直线。
+\end{examq}
+\begin{examans}
+由 $\boldsymbol r'=\nabla f$、$|\nabla f|=1$，有 $|\boldsymbol r'|=1$ 及
+\[
+ \frac{\mathrm d}{\mathrm dt}f(\boldsymbol r(t))=1.
+\]
+对任意 $s<t$，上一问给出
+\[
+ t-s=|f(\boldsymbol r(t))-f(\boldsymbol r(s))|
+ \le|\boldsymbol r(t)-\boldsymbol r(s)|
+ \le\int_s^t|\boldsymbol r'(\tau)|\,\mathrm d\tau=t-s.
+\]
+所以每一段弧长等于弦长。若 $a<b$，对 $a\le t\le b$，
+$|\boldsymbol r(t)-\boldsymbol r(a)|+|\boldsymbol r(b)-\boldsymbol r(t)|=b-a=|\boldsymbol r(b)-\boldsymbol r(a)|$。
+三角不等式取等说明三点依次共线，结合长度比例得到
+\[
+ \boldsymbol r(t)=\boldsymbol r(a)+\frac{t-a}{b-a}
+ (\boldsymbol r(b)-\boldsymbol r(a)).
+\]
+因此为直线段；若 $a=b$ 则退化为一点。
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

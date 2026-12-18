@@ -1,0 +1,307 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期数值分析期中试卷}
+
+\begin{enumerate}[label=\textbf{\chinese{enumi}.}]
+\item
+\begin{examq}
+对 Hermite 插值数据 $f(0) = 1$，$f'(0) = 1$，$f''(0) = 0$，$f(1) = 1$，$f'(1) = 0$ 写出 Newton 差商表，并写出插值函数。
+\end{examq}
+\begin{examans}
+\textcolor{red!75!black}{（共 $15'$）}
+\[
+\begin{array}{cc|cccc}
+0 & 1 & 1 & 0 & -1 & 2 \\
+0 & 1 & 1 & -1 & 1 & \\
+0 & 1 & 0 & 0 & & \\
+1 & 1 & 0 & & & \\
+1 & 1 & & & &
+\end{array}
+\qquad \Rightarrow \qquad
+\begin{aligned}
+p(x) &= 1 - x - x^3 + 2x^3(x - 1) \\
+&= 1 - x - 3x^3 + 2x^4.
+\end{aligned}
+\]
+\textcolor{red!75!black}{【评分标准：差商表 $10'$，插值函数 $5'$。】}
+
+【注：原件手写稿此处笔误将 $+x$ 写作 $-x$；按左侧差商表及 $f'(0) = 1$，正确的插值函数应为 $p(x) = 1 + x - x^3 + 2x^3(x - 1) = 1 + x - 3x^3 + 2x^4$。】
+\end{examans}
+
+\item
+\begin{examq}
+在 $[-2, 1]$ 区间上求函数 $f(x) = |x|$ 的最佳一致逼近线性多项式函数。
+\end{examq}
+\begin{examans}
+\textcolor{red!75!black}{（共 $15'$）}设 $p(x) = ax + b$ 为 $f(x)$ 的最佳一致逼近线性多项式函数，则
+\[
+p(-2) - f(-2) = p(1) - f(1) = f(0) - p(0)
+\qquad \text{\textcolor{red!75!black}{（$10'$）}}
+\]
+在 $-2, 0, 1$ 处取到。
+\[
+\Rightarrow\quad a = -\frac{1}{3},\quad b = \frac{2}{3},
+\qquad p(x) = -\frac{1}{3}x + \frac{2}{3}.
+\qquad \text{\textcolor{red!75!black}{（$5'$）}}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求自然三次样条函数，使其插值数据 $(-1, 1)$，$(0, -1)$ 和 $(2, 1)$。
+\end{examq}
+\begin{examans}
+\textcolor{red!75!black}{（共 $15'$）}
+\[
+p(x) = \begin{cases}
+p_0(x), & x \le 0, \\
+p_1(x), & x \ge 0,
+\end{cases}
+\qquad
+\begin{aligned}
+p_0(x) &= a_0 x^3 + b_0 x^2 + c_0 x + d_0, \\
+p_1(x) &= a_1 x^3 + b_1 x^2 + c_1 x + d_1.
+\end{aligned}
+\]
+由 $p(x)$ 为三次样条，有
+\[
+p_0''(0) = p_1''(0) \implies b_0 = b_1,
+\]
+\[
+p(-1) = 1,\quad p(0) = -1,\quad p(2) = 1.
+\]
+又 $p(x)$ 为自然三次样条 $\implies p_0''(-1) = p_1''(2) = 0$，且 $p_0'(0) = p_1'(0)$。\textcolor{red!75!black}{【评分标准：$0$ 处、$-1$ 处、$2$ 处条件各 $4'$（共 $4' + 4' + 4'$）。】}
+\[
+\Rightarrow\quad
+\begin{cases}
+a_0 = \dfrac{1}{2}, \\[4pt]
+b_0 = \dfrac{3}{2}, \\[4pt]
+c_0 = -1, \\
+d_0 = -1,
+\end{cases}
+\quad
+\begin{cases}
+a_1 = -\dfrac{1}{4}, \\[4pt]
+b_1 = \dfrac{3}{2}, \\[4pt]
+c_1 = -1, \\
+d_1 = -1,
+\end{cases}
+\]
+\[
+\Rightarrow\quad
+p(x) = \begin{cases}
+\dfrac{1}{2}x^3 + \dfrac{3}{2}x^2 - x - 1, & x \in [-1, 0], \\[6pt]
+-\dfrac{1}{4}x^3 + \dfrac{3}{2}x^2 - x - 1, & x \in [0, 2].
+\end{cases}
+\qquad \text{\textcolor{red!75!black}{（结果 $3'$）}}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+考虑如下数值积分公式：
+\[
+\int_{-1}^{1} f(x)\dd x \approx w_0 f(-\alpha) + w_1 f(\alpha),
+\]
+其中 $0 < \alpha \le 1$。
+\begin{enumerate}[label=(\arabic*)]
+\item 当要求数值积分公式对线性多项式准确成立时，证明 $w_0 = w_1 = 1$ 与 $\alpha$ 的选择无关。
+\item 求 $\alpha$ 的特殊取值，使得数值积分公式对 $2$ 次多项式准确成立。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 只需要考虑取 $f(x) = 1, x$，
+\[
+\int_{-1}^{1} 1\dd x = w_0 + w_1, \qquad
+\int_{-1}^{1} x\dd x = w_0(-\alpha) + w_1 \alpha.
+\]
+解得 $w_0 = w_1 = 0$。【注：原件此处笔误，由上述方程组应解得 $w_0 = w_1 = 1$。】
+\item 在 (1) 的基础上，只需要考虑取 $f(x) = x^2$，
+\[
+\int_{-1}^{1} x^2\dd x = (-\alpha)^2 + \alpha^2.
+\]
+解得 $\alpha = 1/\sqrt{3}$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+考虑权函数为 $w(x) = -\ln(x)$ 的加权 $L_2$ 空间。
+\begin{enumerate}[label=(\arabic*)]
+\item 构造 $(0, 1)$ 区间上的 $0, 1, 2$ 次正交多项式。
+\item 给出 $(0, 1)$ 区间上的 $1$ 点和 $2$ 点 Gauss 积分公式的积分节点和权重。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 如下等式在计算中是有用的：
+\[
+\int_{0}^{1} x^n (-\ln x)\dd x = \frac{1}{(n + 1)^2}.
+\]
+先取 $0$ 次多项式 $\phi_1(x) = 1$，那么 $1$ 次多项式为
+\[
+\phi_2(x) = x - \frac{\int_{0}^{1} x \cdot 1 (-\ln x)\dd x}{\int_{0}^{1} 1 \cdot 1 (-\ln x)\dd x} = x - \frac{1}{4}.
+\]
+$2$ 次多项式为
+\begin{align*}
+\phi_3(x) &= x^2 - \frac{\int_{0}^{1} x^2 \cdot x (-\ln x)\dd x}{\int_{0}^{1} 1 \cdot 1 (-\ln x)\dd x}
+- \frac{\int_{0}^{1} x^2 \cdot (x - 1/4)(-\ln x)\dd x}{\int_{0}^{1} (x - 1/4)^2 (-\ln x)\dd x}\left(x - \frac{1}{4}\right) \\
+&= x^2 - \frac{1}{9} - \frac{5}{7}\left(x - \frac{1}{4}\right) \\
+&= x^2 - \frac{5}{7}x + \frac{17}{252}.
+\end{align*}
+【注：原件此处第一项分子笔误印作 $x^2 \cdot x$，按正交化公式及后文数值 $1/9$ 应为 $\int_{0}^{1} x^2 \cdot 1 (-\ln x)\dd x$。】
+
+\item $1$ 点的积分节点为 $\phi_2(x)$ 的根，即 $x_1 = 1/4$，权重为
+\[
+w_1 = \int_{0}^{1} (-\ln x)\dd x = 1.
+\]
+$2$ 点的积分节点为 $\phi_3(x)$ 的根，即
+\[
+x_1 = \frac{5}{14} + \frac{\sqrt{106}}{42}, \qquad
+x_2 = \frac{5}{14} - \frac{\sqrt{106}}{42}.
+\]
+对应权重为
+\[
+\begin{aligned}
+w_1 &= \int_{0}^{1} \frac{x - x_2}{x_1 - x_2}(-\ln x)\dd x = \frac{1}{2} - \frac{9}{4\sqrt{106}}, \\
+w_2 &= \int_{0}^{1} \frac{x - x_1}{x_2 - x_1}(-\ln x)\dd x = \frac{1}{2} + \frac{9}{4\sqrt{106}}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+当 $u(x) \in H_{per}^{r}[0, 2\pi]$ 时，对其三角函数逼近
+\[
+\mathcal{P}_{2N} u(x) = \sum_{|n| \le N} \hat{u}_n e^{inx},
+\]
+估计 $\|u - \mathcal{P}_{2N} u\|_{L^2[0, 2\pi]}$。
+\end{examq}
+\begin{examans}
+任取 $0 \le q \le r$，有
+\begin{align*}
+\|u - \mathcal{P}_{2N} u\|^2
+&= \Bigl\|\sum_{|n| > N} \hat{u}_n e^{inx}\Bigr\|^2
+= 2\pi \sum_{|n| > N} |\hat{u}_n|^2 \\
+&\le 2\pi \sum_{|n| > N} \frac{1}{n^{2q}} |n^q \hat{u}_n|^2
+\le \frac{2\pi}{N^{2q}} \sum_{|n| > N} |n^q \hat{u}_n|^2
+= \frac{2\pi}{N^{2q}} \sum_{|n| > N} \bigl|\widehat{u^{(q)}}_n\bigr|^2 \\
+&\le \frac{1}{N^{2q}} \|u^{(q)}\|^2.
+\end{align*}
+综上，
+\[
+\|u - \mathcal{P}_{2N} u\| \le \frac{1}{N^q} \|u^{(q)}\|, \qquad \forall\, 0 \le q \le r.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设函数 $f \in \mathcal{C}[-a, a]$ 是一个偶函数，证明该函数的最佳一致逼近也是偶函数。
+\end{examq}
+\begin{examans}
+若 $p(x)$ 是 $f(x)$ 的最佳一致逼近，记 $\|p - f\| = C = \min_{g \in V} \|f - g\|$，有
+\[
+\max_{x \in [-a, a]} |p(x) - f(x)| = C.
+\]
+取换元 $y = -x$，有
+\[
+C = \max_{y \in [-a, a]} |p(-y) - f(-y)| = \max_{y \in [-a, a]} |p(-y) - f(y)|.
+\]
+因此 $p(-x)$ 也为 $f(x)$ 的最佳一致逼近，由唯一性知 $p(x) = p(-x)$，$p(x)$ 为偶函数。
+\end{examans}
+\end{enumerate}
+\end{document}

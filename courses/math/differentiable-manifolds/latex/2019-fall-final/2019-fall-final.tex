@@ -1,0 +1,149 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加定义 ===
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\begin{document}
+\ExamTitle{2019 年秋季学期微分流形期末试卷}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0.85em]
+\item
+\begin{examq}
+\textbf{(20分)}\quad 利用外微分形式统一数学分析中的 Newton--Leibniz 公式、Green 公式、Gauss 公式、Stokes 公式。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20分)}\quad 设 $\omega = x^{2}\,dx + y^{2}\,dy - dz$ 是 $\mathbb{R}^{3}$ 上的 $1$-形式。
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=0.35em, topsep=0.3em]
+\item 给出 $\omega = 0$ 所确定的分布 $L$ 的一组基向量场。
+\item 求上述分布 $L$ 过 $(0, 0, 1)$ 点的积分曲面。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20分)}\quad 设 $F : \mathbb{R}^{2} \longrightarrow \mathbb{R}^{3}$，$(u, v) \mapsto (x, y, z) = \dfrac{1}{1 + u^{2} + v^{2}}\bigl(2u, 2v, 1 - (u^{2} + v^{2})\bigr)$，$\omega = x\,dy \wedge dz - y\,dx \wedge dz + z\,dx \wedge dy \in \Omega^{2}(\mathbb{R}^{3})$。求 $F^{*}\omega$。\footnote{注：原卷此处系数印作 $\cancel{1/(u^{2}+v^{2})}$，手写更正为 $1/(1+u^{2}+v^{2})$。}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10分)}\quad 利用局部单参数变换群写出微分流形上向量场 Lie 导数的定义并给出其几何解释。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(12分)}\quad 证明集合 $G := \{x \in \mathbb{R}^{4} \mid x^{1}x^{4} - x^{2}x^{3} = 1\}$ 是 Lie 群。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(6分)}\quad 设 $\omega = \displaystyle\sum_{k=1}^{n} a_{k}(x)\,dx^{k} \in \Omega^{1}(\mathbb{R}^{n})$ 满足 $d\omega = 0$。求 $f \in C^{\infty}(\mathbb{R}^{n})$ 使得 $df = \omega$。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(6分)}\quad 设 $G$ 为 Lie 群，$\mathfrak{g}$ 为其 Lie 代数，$\mathrm{Ad} : G \longrightarrow \mathrm{GL}(\mathfrak{g})$ 为 $G$ 的伴随表示。
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=0.35em, topsep=0.3em]
+\item 写出 $\mathfrak{g}$ 上 Lie 括号的定义；
+\item 判断对任意的 $\xi, \eta \in \mathfrak{g}$，$g \in G$ 是否有 $[\mathrm{Ad}(g)\xi, \mathrm{Ad}(g)\eta] = \mathrm{Ad}(g)[\xi, \eta]$，并说明理由。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(6分)}\quad 设 $G$ 为 Lie 群，$\dim G = r$，$\widetilde{\omega}_{k}\ (1 \le k \le r)$ 是 $G$ 上处处线性无关的左不变 $1$-形式，光滑映射 $\sigma : G \longrightarrow G$ 满足：对任意的 $k$ 有 $\sigma^{*}\widetilde{\omega}_{k} = \widetilde{\omega}_{k}$。利用 Frobenius 可积性定理证明：存在 $g \in G$ 使得 $\sigma = L_{g}$。
+\end{examq}
+\end{enumerate}
+
+\end{document}

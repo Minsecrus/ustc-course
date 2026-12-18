@@ -1,0 +1,179 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\begin{document}
+\ExamTitle{2023 年秋季学期微分几何（H）期末试卷}
+
+说明：试题中，$\mathbb{R}^3$ 等同于欧氏空间 $\mathbb{E}^3$。
+
+\begin{enumerate}
+\item
+\begin{examq}
+[20分] 设 $r\colon(0,\ell)\to\mathbb{R}^3$ 为一条弧长参数的正则曲线。记 $\kappa,\tau\colon(0,\ell)\to\mathbb{R}$ 分别为其曲率和挠率，其中 $\kappa>0$。记
+\[
+e_1(s),\,e_2(s),\,e_3(s),\quad s\in(0,\ell)
+\]
+为其 Frenet 标架。
+\begin{enumerate}[label=(\roman*)]
+\item {}[5分] 写出其 Frenet 标架的运动方程。
+\item {}[5分] 证明该曲线的主法标线 $s\mapsto e_2(s)$，$s\in(0,\ell)$ 是一条正则曲线。
+\item {}[10分] 求该曲线的主法标线作为单位球面（取其上单位法向量为外法向）上曲线的测地曲率。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[20分] 设 $r\colon D\to\mathbb{R}^3$ 为一正则曲面。记 $n$ 为其单位法向量，$\{r_u,r_v,n\}$ 为其自然标架。记 $E,F,G,L,M,N$ 为其第一、第二基本形式的系数函数，$K$ 为其高斯曲率函数。
+\begin{enumerate}[label=(\roman*)]
+\item {}[8分] 证明
+\[
+K\,|r_u\wedge r_v|\,\mathcal{R}_{\frac{\pi}{2}}(r_u)=\frac{LN-M^2}{EG-F^2}(Er_v-Fr_u),
+\]
+其中 $\mathcal{R}_{\frac{\pi}{2}}(r_u)$ 为将 $r_u$ 逆时针旋转 $\frac{\pi}{2}$ 所得向量，也即
+\[
+\mathcal{R}_{\frac{\pi}{2}}(r_u)=|r_u|\,\frac{r_v^{\perp}}{|r_v^{\perp}|},\quad r_v^{\perp}:=r_v-\left\langle r_v,\frac{r_u}{|r_u|}\right\rangle\frac{r_u}{|r_u|}.
+\]
+\item {}[4分] 写出 Weigarten 变换 $\mathcal{W}$ 在基 $\{r_u,r_v\}$ 下的矩阵表示。
+\item {}[8分] 证明
+\[
+\frac{D}{dv}\frac{D}{du}r_u-\frac{D}{du}\frac{D}{dv}r_u=K\,|r_u\wedge r_v|\,\mathcal{R}_{\frac{\pi}{2}}(r_u),
+\]
+其中 $\frac{D}{du},\frac{D}{dv}$ 为协变导数。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[20分] 设 $\mathbb{S}^2$ 为三维欧氏空间中的单位球面（作为三维欧氏空间中的整体曲面）。定义集合 $\mathbb{P}^2:=\{\{p,-p\}:p\in\mathbb{S}^2\}$。定义映射
+\[
+f\colon\mathbb{S}^2\to\mathbb{P}^2:\ p\mapsto\{p,-p\}.
+\]
+定义 $\mathbb{P}^2$ 的子集 $U$ 为开集当且仅当 $f^{-1}(U)$ 为 $\mathbb{S}^2$ 的开集。易见 $\mathbb{P}^2$ 为一抽象拓扑曲面。
+\begin{enumerate}[label=(\roman*)]
+\item {}[8分] 说明如何选取 $\mathbb{P}^2$ 的光滑结构，使其成为一个抽象光滑曲面，且映射 $f$ 成为光滑映射。
+\item {}[5分] 计算上述光滑映射 $f$ 的秩。
+\item {}[7分] 记 $g_0$ 为 $\mathbb{S}^2$ 的标准度量，即由三维欧氏空间度量诱导的度量。构造 $\mathbb{P}^2$ 上的黎曼度量使其具有常高斯曲率 $1$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[16分] 设 $\mathbb{S}^2$ 为三维欧氏空间中的单位球面（作为三维欧氏空间中的整体曲面，设球心为原点）。
+\begin{enumerate}[label=(\roman*)]
+\item {}[8分] 判断 $\mathbb{S}^2$ 上是否存在处处非零的光滑切向量场？如有请构造，如没有请说明理由。
+\item {}[8分] 判断 $\mathbb{S}^2\setminus\{(0,0,1)\}$ 上是否存在沿其上任何光滑曲线均平行的非零光滑切向量场？如有请构造，如没有请说明理由。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+[24分] 设 $D\subset\mathbb{R}^2$ 为一欧氏区域，$\phi\colon D\to(0,\frac{\pi}{2})$ 为一光滑函数。定义
+\[
+\begin{gathered}
+\mathrm{I}=\cos^2\phi\,du\otimes du+\sin^2\phi\,dv\otimes dv,\\
+\mathrm{II}=\sin\phi\cos\phi\,(du\otimes du-dv\otimes dv).
+\end{gathered}
+\]
+\begin{enumerate}[label=(\roman*)]
+\item {}[4分] 设若存在正则曲面片 $r\colon D\to\mathbb{R}^3$ 以 $\mathrm{I},\mathrm{II}$ 为其第一、第二基本形式，证明
+\[
+e_1:=\frac{r_u}{\cos\phi},\quad e_2:=\frac{r_v}{\sin\phi}
+\]
+为其正交活动标架。
+\item {}[10分] 设若存在正则曲面片 $r\colon D\to\mathbb{R}^3$ 以 $\mathrm{I},\mathrm{II}$ 为其第一、第二基本形式，求其在 (i) 中正交活动标架下的五个微分 $1$ 形式：
+\[
+w^1,\,w^2,\,w_1^2,\,w_1^3,\,w_2^3.
+\]
+\item {}[10分] 给出存在正则曲面片 $r\colon D\to\mathbb{R}^3$ 以 $\mathrm{I},\mathrm{II}$ 为其第一、第二基本形式的（$\phi$ 应满足的）充要条件。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

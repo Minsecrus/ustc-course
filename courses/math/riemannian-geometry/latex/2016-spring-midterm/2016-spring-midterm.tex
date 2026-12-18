@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% Kulkarni--Nomizu product
+\newcommand{\KN}{\mathbin{\bigcirc\mkern-15mu\wedge}}
+\begin{document}
+\ExamTitle{2016 年春季学期黎曼几何期中试卷}
+
+For some of you who feel nervous, here are some randomly chosen formulae:
+
+{\small [Warning: It is very possible that most of them are \textbf{NOT} needed in this exam.]}
+
+{\small
+\begin{gather*}
+\frac{dE(\gamma_s)}{ds}(0)=-\int_a^b\langle V(t),\nabla_{\dot\gamma}\dot\gamma\rangle\,dt+\langle V,\dot\gamma\rangle\big|_a^b.\\
+\frac{d^2E(\gamma_s)}{ds^2}(0)=-\int_a^b\langle V(t),\nabla_{\dot\gamma}\nabla_{\dot\gamma}V(t)+R(\dot\gamma,V)\dot\gamma(t)\rangle\,dt+\langle V,\nabla_{\dot\gamma}V\rangle\big|_a^b+\langle\nabla_Vf_s,\dot\gamma\rangle\big|_a^b.\\
+(\nabla_XT)(\omega_1,\cdot,\omega_r,Y_1,\cdot,Y_s)=X(T(\omega_1,\cdot,\omega_r,Y_1,\cdot,Y_s))-\textstyle\sum_iT(\cdot,\nabla_X\omega_i,\cdots)-\sum_jT(\cdots,\nabla_XY_j,\cdot).\\
+2\Gamma_{ij}^l=g^{lk}(\partial_jg_{ki}+\partial_ig_{jk}-\partial_kg_{ij}).\\
+R_{ijk}{}^l=-\Gamma_{jk}^s\Gamma_{is}^l+\Gamma_{ik}^s\Gamma_{js}^l-\partial_i\Gamma_{jk}^l+\partial_j\Gamma_{ik}^l\\
+(\nabla_XR)(Y,Z,W)+(\nabla_YR)(Z,X,W)+(\nabla_ZR)(X,Y,W)=0.\\
+Rm=W+\frac{1}{m-2}E\KN g+\frac{S}{2m(m-1)}g\KN g\\
+W=Rm-\frac{1}{m-2}\left(\mathrm{Ric}-\frac{S}{2(m-1)}g\right)\KN g\\
+T_1\KN T_2(X,Y,Z,W)=T_1(X,Z)T_2(Y,W)-T_1(Y,Z)T_2(X,W)-T_1(X,W)T_2(Y,Z)+T_1(Y,W)T_2(X,Z).\\
+\ddot x^k(t)+\dot x^i(t)\dot x^j(t)\Gamma_{ij}^k=0,\quad 1\le k\le m.\\
+\nabla_{\dot\gamma}\nabla_{\dot\gamma}X+R(\dot\gamma,X)\dot\gamma=0
+\end{gather*}
+}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+(20$'$) \textbf{Write down the definitions of}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Isometry} and \emph{local isometry}:
+\begin{itemize}
+\item An \emph{isometry} $f:(M,g)\to(N,h)$ is \underline{\hspace{8cm}}
+\item A \emph{local isometry} $f:(M,g)\to(N,h)$ is \underline{\hspace{7.5cm}}
+\end{itemize}
+\item \underline{\textbf{Three}} definitions of the \emph{Laplace-Beltrami operator} $\Delta$:
+\begin{itemize}
+\item $\Delta=$ \underline{\hspace{10cm}}
+\item $\Delta=$ \underline{\hspace{10cm}}
+\item $\Delta=$ \underline{\hspace{10cm}}
+\end{itemize}
+\item The \emph{linear connection} and the \emph{Levi-Civita connection}
+\begin{itemize}
+\item A \emph{linear connection} on $M$ is \underline{\hspace{8cm}}
+\item A \emph{Levi-Civita connection} on $(M,g)$ is \underline{\hspace{7cm}}
+\end{itemize}
+\item The \emph{conjugate points} and \emph{cut points} of $p=\gamma(0)$ along a geodesic $\gamma:[0,+\infty]\to M$:
+\begin{itemize}
+\item We say $q=\gamma(t_0)$ is a \emph{conjugate point} of $p$ along $\gamma$ if \underline{\hspace{4.5cm}}
+\item We say $q=\gamma(t_0)$ is a \emph{cut point} of $p$ along $\gamma$ if \underline{\hspace{5.5cm}}
+\end{itemize}
+\item The \emph{length} and \emph{energy} of a curve $\gamma:[a,b]\to M$:
+\begin{itemize}
+\item $L(\gamma)=$ \underline{\hspace{10cm}}
+\item $E(\gamma)=$ \underline{\hspace{10cm}}
+\end{itemize}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20$'$) Which of the following statements are correct? Write a ``T'' before the correct ones and write an ``F'' before the wrong ones.
+\begin{enumerate}[label=(\qquad)]
+\item Any two points on a Riemannian manifold can be connected by a geodesic.
+\item The distance function $f(x):=d(p,x)$ is absolutely continuous.
+\item If $\nabla^1$ and $\nabla^2$ are linear connections on $M$, and $a,b>0$, then $a\nabla^1+b\nabla^2$ is also a linear connection on $M$.
+\item If $X_1(p)=Y_1(p)$ and $X_2(p)=Y_2(p)$, then $\left(\nabla_{X_1}Y_1\right)(p)=\left(\nabla_{X_2}Y_2\right)(p)$.
+\item If $p=\gamma(a)$ has no conjugate point along $\gamma:[a,b]\to M$, then $\gamma$ is a minimizing geodesic connecting $p$ and $q=\gamma(b)$.
+\item The Riemann curvature tensor satisfies $Rm(U,S,T,C)=Rm(C,T,S,U)$.
+\item Any pseudo-Riemannian manifold admits a unique linear connection that is torsion free and compatible with the pseudo-Riemannian metric.
+\item $S^2$ admits no Riemannian metric of non-positive sectional curvature.
+\item $\mathbb{T}^2$ admits a Riemannian metric of positive Ricci curvature.
+\item $\mathbb{RP}^2\times\mathbb{RP}^2$ admits neither a metric of positive sectional curvature, nor a metric of negative sectional curvature.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20$'$) Let $M$ be a smooth manifold and let $\nabla,\nabla'$ be two linear connections on $M$. For any vector fields $X,Y\in\Gamma(TM)$, define
+\[
+A(X,Y)=\nabla_XY-\nabla'_XY.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item Prove: $A$ is a 2-tensor.
+\item Suppose $g$ is a Riemannian metric on $M$, and suppose $\nabla$ is a $g$-compatible linear connection. Prove: $\nabla'$ is $g$-compatible if and only if
+\[
+g(A(X,Y),Z)=-g(Y,A(X,Z)),\qquad\forall X,Y,Z\in\Gamma(TM).
+\]
+\item As in the Levi-Civita case, a curve $\gamma$ is called a geodesic of $\nabla$ if $\nabla_{\dot\gamma}\dot\gamma=0$. [The geodesic equations, exponential maps etc can be extended to this setting without any difficulty.] Prove: $\nabla$ and $\nabla'$ have the same geodesics if and only if
+\[
+A(X,Y)=-A(Y,X),\quad\forall X,Y\in\Gamma(TM).
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20$'$) Endow $S^2\times S^2$ with the canonical product metric $g=\pi_1^*g_1+\pi_2^*g_2$, where $g_1=g_2=g_{round}$. Prove: It is an Einstein manifold, but it is not locally conformally flat.
+\end{examq}
+
+\item
+\begin{examq}
+(20$'$) Let $M,N$ be connected Riemannian manifolds of the same dimension and let $f_1,f_2:M\to N$ be local isometries. Moreover, suppose there exists a point $p\in M$ so that
+\[
+f_1(p)=f_2(p)\quad\text{and}\quad(df_1)_p=(df_2)_p.
+\]
+Prove: $f_1=f_2$. [Hint: First prove this near $p$.]
+\end{examq}
+
+\item
+\begin{examq}
+(20$'$) Let $M=\{(x,y)\mid y>0\}$ be the upper half plane. Define a Riemannian metric on $M$ by
+\[
+g=y^{2k}(dx\otimes dx+dy\otimes dy),
+\]
+where $k\in\mathbb{R}$ is a constant.
+\begin{enumerate}[label=(\alph*)]
+\item Calculate the Christoffel symbols of $(M,g)$.
+\item Prove: the vertical lines are geodesics, and $\frac{\partial}{\partial x}$ is a Jacobi field along any such geodesics.
+\item Find the (sectional) curvature of $(M,g)$.\\
+{}[Hint: You can use the results from (a) \textbf{AND} (b).]
+\item Find all $k$ so that $(M,g)$ is complete.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

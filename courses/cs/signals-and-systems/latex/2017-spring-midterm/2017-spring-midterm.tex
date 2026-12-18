@@ -1,0 +1,695 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期信号与系统期中试卷}
+
+\section*{一、计算以下问题：（每小题 6 分，共 60 分）}
+\begin{enumerate}[label=\arabic*、]
+\item
+\begin{examq}
+连续时间信号 $x(t)=u(t)-u(t-3)$，试画出 $\displaystyle\int_{-\infty}^{t/2}x(\tau)d\tau$ 的波形。
+\end{examq}
+\begin{examans}
+$\displaystyle\int_{-\infty}^{t/2}x(\tau)d\tau$ 如下图所示：
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=0.55cm,y=0.5cm]
+\draw[->] (-1,0)--(11,0) node[below]{$t$};
+\draw[->] (0,-0.5)--(0,4.6);
+\draw[very thick] (0,0)--(6,3)--(10.2,3);
+\draw[densely dotted] (0,3)--(6,3)--(6,0);
+\node[left] at (0,3) {$3$};
+\node[below] at (6,0) {$6$};
+\node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+\score{6}
+\end{examans}
+
+\item
+\begin{examq}
+对于序列 $x[n]=\left(\dfrac{1}{2}\right)^n u[n]$，计算 $y_1[n]=\displaystyle\sum_{k=-\infty}^{n}x[k]$ 和 $y_2[n]=\Delta x[n]$，然后分别画出 $y_1[n]$ 和 $y_2[n]$ 的波形。
+\end{examq}
+\begin{examans}
+$y_1[n]=\displaystyle\sum_{k=-\infty}^{n}x[k]=2[1-(0.5)^{n+1}]u[n]$ 或者该式分段表达。\score{2}
+\[
+y_2[n]=\Delta x[n]=x[n]-x[n-1]=\begin{cases}0, & n<0\\ 1, & n=0\\ -(0.5)^n, & n>0\end{cases}
+\]
+\score{2}
+
+（原答案中间一行印作“$n=1$”，红笔改为“$n=0$”。）
+
+它们的波形如下图所示。
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=1cm]
+\draw (-3.6,0)--(7.6,0) node[below]{$n$};
+\foreach \n in {-3,-2,-1} \fill (\n,0) circle (2pt);
+\foreach \n in {0,...,6} {
+  \pgfmathsetmacro\v{2*(1-0.5^(\n+1))}
+  \draw[thick] (\n,0)--(\n,\v);
+  \fill (\n,\v) circle (2pt);
+  \node[below] at (\n,0) {\small $\n$};
+}
+\node[below] at (-2,0) {\small $-2$};
+\node[left] at (-0.05,1) {\small $1$};
+\node at (7,1) {$\cdots$};
+\node at (-1.5,1.6) {$y_1[n]$};
+\begin{scope}[yshift=-2.6cm]
+\draw (-3.6,0)--(7.6,0) node[below]{$n$};
+\foreach \n in {-3,-2,-1} \fill (\n,0) circle (2pt);
+\draw[thick] (0,0)--(0,1); \fill (0,1) circle (2pt);
+\node[right] at (0,1.05) {\small $1$};
+\foreach \n in {1,...,6} {
+  \pgfmathsetmacro\v{-(0.5^\n)}
+  \draw[thick] (\n,0)--(\n,\v);
+  \fill (\n,\v) circle (2pt);
+  \node[above] at (\n,0) {\small $\n$};
+}
+\node[below] at (-2,0) {\small $-2$};
+\node[below left] at (0,0) {\small $0$};
+\node at (7,-0.25) {$\cdots$};
+\node at (-1.5,0.8) {$y_2[n]$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\hfill（每个小图各 1 分）
+\end{examans}
+
+\item
+\begin{examq}
+对于以输入输出关系 $y(t)=e^{-2t}\displaystyle\int_{t-2}^{t}(e^{\tau})^2x(\tau)d\tau$ 描述的系统，判断系统的记忆性、线性、时不变性、因果性、稳定性以及可逆性，如果系统是可逆的，试求它的逆系统的单位冲激响应。
+\end{examq}
+\begin{examans}
+（注：原答案所印题干中积分下限为 $-\infty$，以下印刷解答按此作答；红笔将下限改为 $t-2$，并补充了相应解答，见后。）
+
+该输入输出关系可以表示为 $y(t)=x(t)*h(t)$，其中 $h(t)=e^{-2t}u(t)$，据此可以判断系统是有记忆的、线性的，时不变的，因果的、稳定的、可逆的。（各 1 分；原印“各 0.5 分，共 3 分”，手写将 0.5 改为 1）
+
+其逆系统单位冲激响应 $h_I(t)$ 满足关系：$h_I(t)*h(t)=\delta(t)$。对 $h(t)$ 做微分运算：
+\[
+\frac{d}{dt}h(t)=\frac{d}{dt}\left(e^{-2t}u(t)\right)=\left(\frac{d}{dt}e^{-2t}\right)u(t)+e^{-2t}\frac{d}{dt}u(t)=-2e^{-2t}u(t)+\delta(t)
+\]
+$h'(t)+2h(t)=\delta(t)$，那么 $h_I(t)=\delta'(t)+2\delta(t)$。（原印“3 分”，已被划去）
+
+\textbf{手写批注（积分下限为 $t-2$ 时）：}$h(t)=e^{-2t}[u(t)-u(t-2)]$（其右侧另有一段被涂改、超出页边的手写式“$-e^{-2(t\,\cdots)}u(t-\cdots)$”，\textcolor{red}{[原卷字迹不清]}），
+\[
+\begin{cases}
+h_1(t)+e^{-4}h_1(t-2)=\delta'(t)+2\delta(t)\quad\text{（原文如此，按推导应为“$-$”）}\\[2pt]
+h_1(t)=\displaystyle\sum_{k=0}^{+\infty}e^{-4k}\big(2\delta(t-2k)+\delta'(t-2k)\big)
+\end{cases}
+\]
+
+\textbf{补充解答：}
+\[
+\begin{aligned}
+&2h(t)+h'(t)=\delta(t)-e^{-4}\delta(t-2)\\
+\Rightarrow\ &\sum_{k=0}^{+\infty}e^{-4k}[2h(t-2k)+h'(t-2k)]=\delta(t)\\
+\Rightarrow\ &h_{inv}(t)=\sum_{k=0}^{+\infty}e^{-4k}[2\delta(t-2k)+\delta'(t-2k)]
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+对于图 1.4 中虚线框内的系统，判断系统的有记忆性，线性，时不变性，因果性和稳定性，如果它是 LTI 系统，试写出它的单位冲激响应 $h(t)$。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw,thick,minimum width=2.2cm,minimum height=0.9cm] (c) at (0,0) {互相关器};
+\draw[dashed] (-1.6,-0.75) rectangle (1.6,0.75);
+\draw[->,thick] (-2.8,0)--(c.west);
+\node[above] at (-2.2,0) {$x(t)$};
+\draw[->,thick] (c.east)--(4.3,0);
+\node[above right] at (1.65,0) {$y(t)=R_{xf}(t)$};
+\draw[->,thick] (0,-1.5)--(c.south);
+\node[left] at (0,-1.25) {$f(t)$};
+\node at (5.2,-1.2) {图 1.4};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$y(t)=R_{xf}(t)=\displaystyle\int_{-\infty}^{\infty}x(\tau)f^*(\tau-t)d\tau=x(t)*f^*(-t)$，那么图 1.5（原文如此）所示系统是 LTI 系统，它的单位冲激响应 $h(t)=f^*(-t)$。\score{2}
+
+系统具有线性、时不变性。\score{1}
+
+系统的有记忆性、因果性、稳定性要根据 $h(t)$ 来判断，即：
+
+如果 $h(t)=0,\ t\neq0$，那么系统具有无记忆性。\score{1}
+
+如果 $h(t)=0,\ t<0$ 或 $h(t)$ 为因果信号，那么系统具有因果性。\score{1}
+
+如果 $\displaystyle\int_{-\infty}^{\infty}|h(t)|<\infty$ 或 $h(t)$ 为模可积信号，那么系统具有稳定性。\score{1}
+\end{examans}
+
+\item
+\begin{examq}
+对于单位冲激响应为 $h(t)=\delta(t-T)$ 的 LTI 系统，试证明 $\phi_1(t)=\displaystyle\sum_{k=-\infty}^{\infty}\delta(t-kT)$ 是该系统的特征函数，并给出相应的特征值；与此类似，试找出相应的特征值为 2 的另外一个特征函数 $\phi_2(t)$。
+\end{examq}
+\begin{examans}
+\[
+h(t)*\phi_1(t)=\delta(t-T)*\sum_{k=-\infty}^{\infty}\delta(t-kT)=\sum_{k=-\infty}^{\infty}\delta(t-kT)=1\times\phi_1(t)
+\]
+按照 LTI 系统特征函数特征值的定义，可知 $\phi_1(t)=\displaystyle\sum_{k=-\infty}^{\infty}\delta(t-kT)$ 为该系统的特征函数，相应的特征值为 1；\score{3}
+
+与此类似，考虑 $\phi_2(t)=\displaystyle\sum_{k=-\infty}^{\infty}\left(\frac{1}{2}\right)^k\delta(t-kT)$ 的情况，即
+\[
+\begin{aligned}
+h(t)*\phi_2(t)&=\delta(t-T)*\sum_{k=-\infty}^{\infty}\left(\frac{1}{2}\right)^k\delta(t-kT)=\sum_{k=-\infty}^{\infty}\left\{\left(\frac{1}{2}\right)^k\delta(t-kT)\right\}*\delta(t-T)\\
+&=\sum_{k=-\infty}^{\infty}\left(\frac{1}{2}\right)^k\delta(t-kT-T)\xlongequal{m=k+1}\sum_{m=-\infty}^{\infty}\left(\frac{1}{2}\right)^{m-1}\delta(t-mT)\\
+&=2\sum_{m=-\infty}^{\infty}\left(\frac{1}{2}\right)^m\delta(t-mT)=2\times\phi_2(t)
+\end{aligned}
+\]
+可见 $\phi_2(t)=\displaystyle\sum_{k=-\infty}^{\infty}\left(\frac{1}{2}\right)^k\delta(t-kT)$ 是相应的特征值为 2 的另外一个特征函数。\score{3}
+\end{examans}
+
+\item
+\begin{examq}
+试写出图 1.6 所示信号的闭合表达式，分别概画出信号 $\dfrac{\mathrm{d}}{\mathrm{d}t}x(t)$，$\dfrac{\mathrm{d}^2}{\mathrm{d}t^2}x(t)$ 的波形。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=0.75cm]
+\draw[->] (-2.6,0)--(8.6,0) node[below]{$t$};
+\draw[->] (0,-1.4)--(0,1.6) node[right]{$x(t)$};
+\foreach \k in {-2,-1} {\draw (\k,0)--(\k,0.12); \node[below] at (\k,0) {$\k$};}
+\foreach \k in {1,...,7} \node[below right=-1pt] at (\k,0) {$\k$};
+\node[below left=-1pt] at (0,0) {$0$};
+\draw (-0.08,1)--(0,1) node[left=2pt]{$1$};
+\draw (-0.08,-1)--(0,-1) node[left=2pt]{$-1$};
+\draw[very thick] (-2.6,0)--(0,0)
+  -- plot[domain=0:2,samples=60] (\x,{sin(180*\x)}) -- (3,0)
+  -- plot[domain=3:5,samples=60] (\x,{sin(180*(\x-3))}) -- (6,0)
+  -- plot[domain=6:7.85,samples=50] (\x,{sin(180*(\x-6))});
+\node at (-2.4,0.35) {$\cdots$};
+\node at (8.3,0.35) {$\cdots$};
+\draw[<-,thick] (0.88,0.45)--(1.3,1.15) node[right]{\small 正弦一个周期};
+\node at (2.6,-1.4) {图 1.6};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$x(t)=\displaystyle\sum_{k=0}^{\infty}\sin\pi(t-3k)[u(t-3k)-u(t-3k-2)]$ \score{2}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=0.75cm]
+\draw[->] (-2.3,0)--(8.8,0) node[below]{$t$};
+\draw[->] (0,-1.4)--(0,1.7) node[above]{$\dfrac{d}{dt}x(t)$};
+\draw (-1,0)--(-1,0.12); \node[below] at (-1,0) {$-1$};
+\foreach \k in {1,...,7} \node[below right=-1pt] at (\k,0) {$\k$};
+\node[below left=-1pt] at (0,0) {$0$};
+\draw (-0.08,1)--(0,1) node[left=2pt]{$\pi$};
+\draw (-0.08,-1)--(0,-1) node[left=2pt]{$-\pi$};
+\draw[very thick] (-2.3,0)--(0,0)--(0,1)
+  -- plot[domain=0:2,samples=60] (\x,{cos(180*\x)}) -- (2,0) -- (3,0) -- (3,1)
+  -- plot[domain=3:5,samples=60] (\x,{cos(180*(\x-3))}) -- (5,0) -- (6,0) -- (6,1)
+  -- plot[domain=6:8,samples=60] (\x,{cos(180*(\x-6))}) -- (8,0) -- (8.5,0);
+\node at (-1.9,0.35) {$\cdots$};
+\node at (8.4,0.35) {$\cdots$};
+\node at (9.6,0) {\small（3 分）};
+\begin{scope}[yshift=-3.4cm]
+\draw[->] (-2.3,0)--(8.8,0) node[below]{$t$};
+\draw[->] (0,-1.4)--(0,1.7) node[above]{$\dfrac{d^2}{dt^2}x(t)$};
+\draw (-1,0)--(-1,0.12); \node[below] at (-1,0) {$-1$};
+\foreach \k in {1,3,4,6} \node[below right=-1pt] at (\k,0) {$\k$};
+\node[below right=-1pt] at (2,0) {$2$};
+\node[below left=-1pt] at (0,0) {$0$};
+\draw (-0.08,1)--(0,1) node[left=2pt]{$\pi^2$};
+\draw (-0.08,-1)--(0,-1) node[left=2pt]{$-\pi^2$};
+\draw[very thick] (-2.3,0)--(0,0)
+  -- plot[domain=0:2,samples=60] (\x,{-sin(180*\x)}) -- (3,0)
+  -- plot[domain=3:5,samples=60] (\x,{-sin(180*(\x-3))}) -- (6,0)
+  -- plot[domain=6:8,samples=60] (\x,{-sin(180*(\x-6))}) -- (8.5,0);
+\foreach \k in {0,3,6} \draw[->,very thick] (\k,0)--(\k,0.65);
+\foreach \k in {2,5,8} \draw[->,very thick] (\k,0)--(\k,-0.65);
+\node[right] at (0,0.62) {$\pi$};
+\node[below] at (2,-0.65) {$-\pi$};
+\node at (-1.9,0.35) {$\cdots$};
+\node at (8.4,0.35) {$\cdots$};
+\node at (9.6,0) {\small（3 分）};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+已知一个离散时间 LTI 系统，它的单位冲激响应 $h[n]$ 为著名的 Fibonacci 序列，即当 $n<0$ 时 $h[n]=0$，$h[0]=1$，$h[1]=1$，当 $n\geq2$ 时 $h[n]=h[n-1]+h[n-2]$。请判断它是否是可逆的系统？若不是，请说明原因；若是，请找出它的逆系统的单位冲激响应。
+\end{examq}
+\begin{examans}
+将 $h[n]$ 序列图形以及对 $h[n]$ 做一阶差分运算得到的序列 $\Delta h[n]$ 图形表示如下：
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.24cm]
+\draw (-2.6,0)--(6.6,0) node[below]{\small $n$};
+\foreach \n/\v in {-2/0,-1/0,0/1,1/1,2/2,3/3,4/5,5/8} {
+  \ifnum\v>0 \draw[thick] (\n,0)--(\n,\v); \node[above left=-2pt] at (\n,\v) {\small $\v$};\fi
+  \fill (\n,\v) circle (2.2pt);
+  \node[below] at (\n,0) {\small $\n$};
+}
+\node at (6,1.5) {$\cdots$};
+\node at (-1,7) {$h[n]$};
+\begin{scope}[xshift=5.6cm]
+\draw (-2.6,0)--(8.6,0) node[below]{\small $n$};
+\foreach \n/\v in {-2/0,-1/0,0/1,1/0,2/1,3/1,4/2,5/3,6/5,7/8} {
+  \ifnum\v>0 \draw[thick] (\n,0)--(\n,\v); \node[above left=-2pt] at (\n,\v) {\small $\v$};\fi
+  \fill (\n,\v) circle (2.2pt);
+  \node[below] at (\n,0) {\small $\n$};
+}
+\node at (8,1.5) {$\cdots$};
+\node at (0,7) {$\Delta h[n]$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+由图可见：
+\[
+\begin{aligned}
+&\Delta h[n]=\delta[n]+h[n-2]\\
+&\Delta h[n]=\{\delta[n]-\delta[n-1]\}*h[n]\\
+&h[n-2]=\delta[n-2]*h[n]
+\end{aligned}
+\]
+那么：
+\[
+\begin{aligned}
+&\{\delta[n]-\delta[n-1]\}*h[n]=\delta[n]+\delta[n-2]*h[n]\\
+&\{\delta[n]-\delta[n-1]-\delta[n-2]\}*h[n]=\delta[n]
+\end{aligned}
+\]
+（第一式原答案印作 $\{\delta[n]-\delta[n]\}*h[n]$，有红笔更正标记。）
+
+所以该系统是可逆的，其逆系统单位冲激响应为：
+\[
+h_{inv}[n]=\delta[n]-\delta[n-1]-\delta[n-2]
+\]
+\score{6}
+
+（批注：简而言之，$h[n]-h[n-1]-h[n-2]=\delta[n]$。）
+\end{examans}
+
+\item
+\begin{examq}
+用递推算法求差分方程 $y[n]+0.5y[n-1]-0.5y[n-2]=\sum_{k=0}^{\infty}x[n-k]$ 表示的离散时间因果 LTI 系统的单位冲激响应 $h[n]$，至少计算前 6 个序列值。
+\end{examq}
+\begin{examans}
+根据后推方程 $h[n]=-0.5h[n-1]+0.5h[n-2]+\sum_{k=0}^{\infty}\delta[n-k]$，可得
+\[
+\begin{aligned}
+h[0]&=-0.5h[-1]+0.5h[-2]+\textstyle\sum_{k=0}^{\infty}\delta[0-k]=-0.5\times0+0.5\times0+1+0+0+\dots=1\\
+h[1]&=-0.5h[0]+0.5h[-1]+\textstyle\sum_{k=0}^{\infty}\delta[1-k]=-0.5\times1+0.5\times0+0+1+0+\dots=0.5\\
+h[2]&=-0.5h[1]+0.5h[0]+\textstyle\sum_{k=0}^{\infty}\delta[2-k]=-0.5\times0.5+0.5\times1+0+0+1+\dots=1.25
+\end{aligned}
+\]
+依次可得 $h[0]=1,\ h[1]=\dfrac{1}{2},\ h[2]=\dfrac{5}{4},\ h[3]=\dfrac{5}{8},\ h[4]=\dfrac{21}{16},\ h[5]=\dfrac{21}{32}$ \score{各 1 }
+\end{examans}
+
+\item
+\begin{examq}
+求信号 $x(t)=u(t)-u(t-2)$ 与 $y(t)=\cos(\pi t)[u(t)-u(t-2)]$ 的互相关函数 $R_{xy}(t)$。
+\end{examq}
+\begin{examans}
+$R_{xy}(t)=x(t)*y^*(-t)=x(t)*y_0(t)$，$y_0(t)=y^*(-t)=\cos(\pi t)[u(t+2)-u(t)]$
+
+利用卷积的性质：$x(t)*y_0(t)=\dfrac{dx(t)}{dt}*\displaystyle\int_{-\infty}^{t}y_0(\tau)d\tau$
+
+其中 $\dfrac{dx(t)}{dt}=\delta(t)-\delta(t-2)$，$\displaystyle\int_{-\infty}^{t}y_0(\tau)d\tau=\frac{1}{\pi}\sin\pi t[u(t+2)-u(t)]$
+\[
+\begin{aligned}
+R_{xy}(t)&=(1/\pi)\sin(\pi t)[u(t+2)-u(t)]*[\delta(t)-\delta(t-2)]\\
+&=(1/\pi)\{\sin(\pi t)u(t+2)-2\sin(\pi t)u(t)+\sin(\pi t)u(t-2)]\}
+\end{aligned}
+\]
+\score{6}
+
+\textbf{补充解答}（暴力计算）：
+\[
+\begin{aligned}
+R_{xy}(t)&=\int_{-\infty}^{+\infty}[u(t+\tau)-u(t+\tau-2)]\cdot\cos(\pi\tau)[u(\tau)-u(\tau-2)]d\tau\\
+&=[u(t+2)-u(t)]\int_{-t}^{2-t}\cos(\pi\tau)d\tau+[u(t)-u(t-2)]\int_{0}^{2-t}\cos(\pi\tau)d\tau\\
+&=\frac{1}{\pi}\{[u(t+2)-u(t)]\sin(\pi t)+[u(t)-u(t-2)]\sin(2\pi-\pi t)\}\\
+&=\frac{1}{\pi}[u(t+2)-2u(t)+u(t-2)]\sin(\pi t)
+\end{aligned}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+图 1.10 所示信号 $x(t)$ 是能量信号还是功率信号？计算它的能量或功率。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=0.9cm]
+\draw[->] (-3.8,0)--(4.1,0) node[below right]{$t$};
+\draw[->] (0,-1.35)--(0,1.6) node[right]{$x(t)$};
+\draw[thick] (-3.2,0.4)--(-2.5,-1)--(-1.5,1)--(-0.5,-1)--(0.5,1)--(1.5,-1)--(2.5,1)--(3,0);
+\draw (-0.08,1)--(0,1); \node[left] at (0,1) {$1$};
+\draw (-0.08,-1)--(0,-1); \node[left] at (0,-1) {$-1$};
+\draw (0.5,0)--(0.5,0.1); \node[below] at (0.5,0) {\small $0.5$};
+\draw (-0.5,0)--(-0.5,0.1); \node[above] at (-0.5,0.1) {\small $-0.5$};
+\node[below left] at (-1,0) {$-1$};
+\node[below right] at (1,0) {$1$};
+\node at (-3.5,0.45) {$\cdots$};
+\node at (3.4,0.3) {$\cdots$};
+\node at (4.8,-1.1) {图 1.10};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+该信号是功率信号。\score{2}
+
+信号 $x(t)$ 的功率为
+\[
+P_x=\frac{1}{T}\int_{-T/2}^{T/2}|x(t)|^2dt=\frac{1}{2}\int_{-1}^{1}|x(t)|^2dt
+\]
+根据信号 $x(t)$ 的对称特性，$P_x=\dfrac{1}{2}\displaystyle\int_{-1}^{1}|x(t)|^2dt=4\times\frac{1}{2}\int_{0}^{0.5}(2t)^2dt=\frac{1}{3}$ \score{4}
+\end{examans}
+\end{enumerate}
+
+\section*{二、（共 10 分）}
+\begin{examq}
+已知连续时间 LTI 系统的单位冲激响应 $h(t)$ 如图 2 左边所示，该系统因果吗？稳定吗？并求系统对图 2 右边所示周期输入信号 $\tilde{x}(t)$ 下的输出信号 $y(t)$。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=0.9cm,y=1.2cm]
+\draw[->] (-2.9,0)--(2.9,0) node[right]{$t$};
+\draw[->] (0,0)--(0,1.4) node[right]{$h(t)$};
+\draw[very thick] (-2.6,0)--(-2,0)--(0,1)--(2,0)--(2.5,0);
+\node[below] at (-2,0) {$-2$};
+\node[below] at (0,0) {$0$};
+\node[below] at (2,0) {$2$};
+\node[above left] at (0,0.95) {$1$};
+\end{tikzpicture}\hspace{1.2cm}%
+\begin{tikzpicture}[>=Stealth,x=0.95cm,y=1.6cm]
+\draw[->] (-3,0)--(5.4,0) node[right]{$t$};
+\draw[->] (0,-0.75)--(0,0.85) node[right]{$\tilde{x}(t)$};
+\draw[very thick] (-2.7,-0.5)--(-2,-0.5)--(-2,0.5)--(-1,0.5)--(-1,-0.5)--(0,-0.5)--(0,0.5)--(1,0.5)--(1,-0.5)--(2,-0.5)--(2,0.5)--(3,0.5)--(3,-0.5)--(4,-0.5)--(4,0.5)--(4.8,0.5);
+\node[left] at (0,0.6) {$0.5$};
+\node[right] at (0,-0.62) {$-0.5$};
+\node[above left] at (-2,0) {$-2$};
+\node[above left] at (0,0) {$0$};
+\node[above left] at (1,0) {$1$};
+\node[above left] at (2,0) {$2$};
+\node[above left] at (4,0) {$4$};
+\end{tikzpicture}
+
+图 2
+\end{center}
+\end{examq}
+\begin{examans}
+该系统是非因果的。\score{1}
+
+该系统是稳定的。\score{1}
+
+输出信号 $y(t)=0$ \score{8}
+
+\textbf{补充解答：}
+\[
+\begin{aligned}
+&x(t)*h''(t)=0\Rightarrow x(t)*h'(t)\equiv \mathrm{const}\\
+&x(t)*h'(t)|_{t=0}=0\Rightarrow x(t)*h'(t)\equiv 0 \Rightarrow x(t)*h(t)\equiv \mathrm{const}\\
+&x(t)*h(t)|_{t=0}=0\Rightarrow y(t)\equiv 0
+\end{aligned}
+\]
+\end{examans}
+
+\section*{三、（15 分）}
+\begin{examq}
+某系统当输入 $x(t)=\begin{cases}1, & 0<t<2\\ 0, & \text{其它}\end{cases}$ 时，输出为 $y(t)=\begin{cases}1-\cos\pi t, & 0\leq t\leq2\\ 0, & \text{其它}\end{cases}$。已知该系统是因果的连续时间 LTI 系统。试求：
+\begin{enumerate}[label=\arabic*.]
+\item 该系统的单位冲激响应 $h(t)$，并概画出 $h(t)$ 的波形；（9 分）
+\item 试求该系统对于输入信号为 $x_1(t)=u(t)-u(t-1)$ 的响应 $y_1(t)$，并概画出 $y_1(t)$ 的波形。（6 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. $x(t)*h(t)=y(t)$，利用卷积的微分性质则有 $x'(t)*h(t)=y'(t)$
+\[
+x(t)=u(t)-u(t-2),\quad x'(t)=\delta(t)-\delta(t-2)
+\]
+\[
+y(t)=[1-\cos\pi t][u(t)-u(t-2)],\quad y'(t)=\pi\sin\pi t[u(t)-u(t-2)]
+\]
+由于 $\delta(t)=x'(t)+x'(t-2)+x'(t-4)+\cdots=\displaystyle\sum_{l=0}^{\infty}x'(t-2l)$，根据线性时不变性质：
+\[
+h(t)=y'(t)+y'(t-2)+y'(t-4)+\cdots=\sum_{l=0}^{\infty}y'(t-2l)
+\]
+\[
+\begin{aligned}
+h(t)&=\pi\sin\pi t[u(t)-u(t-2)]+\pi\sin\pi(t-2)[u(t-2)-u(t-4)]+\cdots\\
+&=\pi\sin\pi t\,u(t)
+\end{aligned}
+\]
+\score{6}
+
+$h(t)$ 的波形如图 3.1 所示：\score{3}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.05cm,y=0.75cm]
+\draw[->] (-0.4,0)--(5.4,0) node[below]{$t$};
+\draw[->] (0,-1.4)--(0,1.6) node[right]{$h(t)$};
+\draw (-0.08,1)--(0,1) node[left=2pt]{$\pi$};
+\draw (-0.08,-1)--(0,-1) node[left=2pt]{$-\pi$};
+\node[below left] at (0,0) {$0$};
+\foreach \k in {1,...,4} \node[below right=-1pt] at (\k,0) {$\k$};
+\draw[very thick] plot[domain=0:4.7,samples=120] (\x,{sin(180*\x)});
+\node at (5,0.35) {$\cdots$};
+\node at (2.4,-1.6) {图 3.1};
+\end{tikzpicture}\hspace{1cm}%
+\begin{tikzpicture}[>=Stealth,x=1.05cm,y=0.5cm]
+\draw[->] (-0.4,0)--(5.4,0) node[below]{$t$};
+\draw[->] (0,-2.4)--(0,2.6) node[right]{$y_1(t)$};
+\draw (-0.08,2)--(0,2) node[left=2pt]{$2$};
+\draw (-0.08,-2)--(0,-2) node[left=2pt]{$-2$};
+\node[below left] at (0,0) {$0$};
+\foreach \k in {1,...,4} \node[below right=-1pt] at (\k,0) {$\k$};
+\draw[densely dotted,thick] plot[domain=1:4.6,samples=100] (\x,{1-cos(180*\x)});
+\draw[densely dotted,thick] plot[domain=1:4.6,samples=100] (\x,{-1-cos(180*\x)});
+\draw[very thick] plot[domain=0:1,samples=40] (\x,{1-cos(180*\x)})
+  -- plot[domain=1:4.5,samples=100] (\x,{-2*cos(180*\x)});
+\node at (5,0.7) {$\cdots$};
+\node at (2.4,-2.9) {图 3.2};
+\end{tikzpicture}
+\end{center}
+
+2. 当输入信号为 $x_1(t)=u(t)-u(t-1)$ 时，可把 $x_1(t)$ 表示为原来 $x(t)$ 的线性组合
+\[
+x_1(t)=x(t)-x(t-1)+x(t-2)+\cdots=\sum_{l=0}^{\infty}(-1)^l x(t-l)
+\]
+根据线性时不变性质：
+\[
+y_1(t)=y(t)-y(t-1)+y(t-2)+\cdots=\sum_{l=0}^{\infty}(-1)^l y(t-l)=\sum_{l=0}^{\infty}y(t-2l)-\sum_{l=0}^{\infty}y(t-2l-1)
+\]
+\[
+y_1(t)=[1-\cos\pi t]u(t)-[1-\cos\pi(t-1)]u(t-1)
+\]
+\score{3}
+
+（手写批注：$1-\cos\pi(t-1)=1+\cos\pi t$。）
+
+$y_1(t)$ 的波形如图 3.2 所示。\score{3}
+
+\textbf{补充解答：}
+
+1.
+\[
+\begin{aligned}
+&u(t)=\sum_{k=0}^{+\infty}x(t-2k)\\
+\Rightarrow\ &s(t)=\sum_{k=0}^{+\infty}y(t-2k)=u(t)\cdot(1-\cos\pi t)\\
+\Rightarrow\ &h(t)=s'(t)=\pi\sin(\pi t)u(t)
+\end{aligned}
+\]
+
+2.
+\[
+y_1(t)=s(t)-s(t-1)=[u(t)-u(t-1)]-[u(t)+u(t-1)]\cos(\pi t)
+\]
+\end{examans}
+
+\section*{四、（共 15 分）}
+\begin{examq}
+由如下微分方程和非零起始条件表示的连续时间因果系统，试求：
+\[
+\begin{cases}
+\dfrac{d^2y(t)}{dt^2}+4\dfrac{dy(t)}{dt}+3y(t)=\displaystyle\int_0^{\infty}x(t-\tau)d\tau\\[10pt]
+\hfill y(0_-)=1,\ y'(0_-)=5\hfill
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 该系统在 $x(t)=\delta(t)$ 时的零状态响应 $y_{zs}(t)$ 和零输入响应 $y_{zi}(t)$；（10 分）
+\item 如何用\textbf{最少}的基本单元（积分器、相加器、数乘器）实现上述方程描述的连续时间因果 LTI 系统。（5 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. 表示该因果系统的方程简化为 $\dfrac{d^2y(t)}{dt^2}+4\dfrac{dy(t)}{dt}+3y(t)=x(t)*u(t)$
+
+该系统可以表示为两个因果系统的级联，其中表示系统 1 的方程为：
+\[
+\frac{d^2y(t)}{dt^2}+4\frac{dy(t)}{dt}+3y(t)=x(t)
+\]
+系统 2 的单位冲激响应为 $h_2(t)=u(t)$。
+
+则整个系统在 $x(t)=\delta(t)$ 时的零状态响应 $y_{zs}(t)$ 就是整个系统的在起始静止情况下，作为 LTI 系统的单位冲激响应 $h(t)=h_1(t)*h_2(t)$，那么先求系统 1 的单位冲激响应 $h_1(t)$：
+\[
+\frac{d^2h_1(t)}{dt^2}+4\frac{dh_1(t)}{dt}+3h_1(t)=\delta(t)
+\]
+利用方程两边奇异函数匹配的方法，可以得到 $h_1(t)$ 应满足的非零初始条件的齐次方程：
+\[
+\begin{cases}
+\dfrac{d^2h_1(t)}{dt^2}+4\dfrac{dh_1(t)}{dt}+3h_1(t)=0\\[8pt]
+h_1'(0+)=1,\ h_1(0+)=0
+\end{cases}
+\]
+它相应的特征方程是 $\lambda^2+4\lambda+3=0$，两个特征根为 $\lambda_1=-1$，$\lambda_2=-3$，则
+\[
+h_1(t)=\begin{cases}A_1e^{-t}+A_2e^{-3t}, & t>0\\ 0, & t<0\end{cases}
+\]
+利用上述初始条件可得 $\begin{cases}A_1+A_2=0\\ -A_1-3A_2=1\end{cases}$，由此可得 $A_1=0.5$，$A_2=-0.5$。
+
+则 $h_1(t)=(0.5e^{-t}-0.5e^{-3t})u(t)$
+\[
+\begin{aligned}
+y_{zs}(t)&=h_1(t)*h_2(t)=(0.5e^{-t}-0.5e^{-3t})u(t)*u(t)\\
+&=\frac{1}{2}(1-e^{-t})u(t)-\frac{1}{6}(1-e^{-3t})u(t)\\
+&=\left(\frac{1}{6}e^{-3t}-\frac{1}{2}e^{-t}+\frac{1}{3}\right)u(t)
+\end{aligned}
+\]
+\score{5}
+
+（以上 $y_{zs}(t)$ 的计算结果及以下零输入响应、第 2 问均为原答案上的手写解答。）
+
+再求零输入响应 $y_{zi}(t)$：
+\[
+\begin{cases}
+y_{zi}''(t)+4y_{zi}'(t)+3y_{zi}(t)=0\\
+y_{zi}(0_-)=1,\ y_{zi}'(0_-)=5
+\end{cases}
+\]
+$y_{zi}(t)=B_1e^{-t}+B_2e^{-3t}$
+
+$y_{zi}(0_-)=B_1+B_2=1$
+
+$y_{zi}'(0_-)=-B_1-3B_2=5$
+
+$B_1=4$，$B_2=-3$
+
+$\therefore\ y_{zi}(t)=4e^{-t}-3e^{-3t}$ \score{5}
+
+2. （原答案手写框图，重绘如下）
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+  blk/.style={draw,minimum width=0.9cm,minimum height=0.7cm},
+  sum/.style={draw,circle,inner sep=0pt,minimum size=0.5cm}]
+\node at (-0.6,0) {$x(t)$};
+\node[blk] (i0) at (1.6,0) {$\int$};
+\node[sum] (s1) at (3.6,0) {$+$};
+\node[sum] (s2) at (3.6,-1.8) {$+$};
+\node[blk] (i1) at (7,-0.9) {$\int$};
+\node[blk] (i2) at (7,-2.7) {$\int$};
+\coordinate (a) at (7,-1.8);
+\coordinate (b) at (7,-3.6);
+\draw[->] (0,0)--(i0.west);
+\draw[->] (i0.east)--(s1.west);
+\draw (s1.east)--(7,0) node[pos=0.5,above]{$1$};
+\draw[->] (7,0)--(i1.north);
+\draw (i1.south)--(a);
+\draw[->] (a)--(i2.north);
+\draw (i2.south)--(b);
+\draw[->] (b)--(10,-3.6) node[right]{$y(t)$};
+\draw[->] (a)--(s2.east) node[pos=0.5,above]{$-4$};
+\draw (b)--(3.6,-3.6) node[pos=0.5,above]{$-3$};
+\draw[->] (3.6,-3.6)--(s2.south);
+\draw[->] (s2.north)--(s1.south);
+\fill (a) circle (1.5pt);
+\fill (b) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{document}

@@ -1,0 +1,409 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：电路作图统一样式 ===
+\ctikzset{
+  european resistors,
+  american inductors,
+  bipoles/length=1.1cm,
+  resistors/scale=0.7,
+  capacitors/scale=0.7,
+  inductors/scale=0.75,
+  sources/scale=0.8,
+  csources/scale=0.8,
+}
+\tikzset{cur/.style={-{Latex[length=2mm,width=1.5mm]}}}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+
+\begin{document}
+\ExamTitle{2019 年秋季学期电路基本理论期末试卷}
+
+\section*{一、填空题（每题 5 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+电路如图 1-1 所示，当开关 $S$ 断开时，端口等效电阻 $R_{ab}=$\blank，当开关 $S$ 闭合时，端口等效电阻 $R_{ab}=$\blank。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,0) -- (0,2);
+\draw (6,0) -- (6,2);
+\draw (0,2) to[R, l=$4\,\Omega$] (2,2) -- (3.3,2) to[R, l=$4\,\Omega$] (4.7,2) -- (6,2);
+\draw (2,2) to[R, l=$6\,\Omega$] (2,1);
+\draw (0,1) to[R, l=$8\,\Omega$] (2,1) -- (3.2,1) node[ocirc]{} node[above=2pt] {$a$};
+\draw (4.0,1) node[ocirc]{} node[above=2pt] {$b$};
+\draw (4.0,1) -- (4.4,1) to[R, l=$1\,\Omega$] (5.6,1) -- (6,1);
+% switch S (open)
+\draw (0,0) -- (2.7,0);
+\draw (2.7,0) -- (3.35,0.28);
+\node[ocirc] at (2.7,0) {};
+\node[ocirc] at (3.4,0) {};
+\node at (3.0,0.5) {$S$};
+\draw (3.4,0) -- (6,0);
+\end{circuitikz}\\[2pt]
+图 1-1
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-2 所示，列出耦合电感时域形式的端口电压电流方程：$u_1=$\blank[3.5cm]，$u_2=$\blank[3.5cm]。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,2) node[ocirc]{} -- (1.8,2) to[L, l_=$L_1$] (1.8,0) -- (0,0) node[ocirc]{};
+\draw (2.6,0) to[L, l_=$L_2$] (2.6,2) -- (4.4,2) node[ocirc]{};
+\draw (2.6,0) -- (4.4,0) node[ocirc]{};
+\node at (1.55,1.55) {$*$};
+\node at (2.85,0.45) {$*$};
+\draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (1.75,2.25) to[bend left=70] (2.65,2.25);
+\node at (2.2,2.95) {$M$};
+\draw[cur] (0.9,2) -- (0.6,2);
+\node at (0.75,2.3) {$i_1$};
+\draw[cur] (3.8,2) -- (3.5,2);
+\node at (3.65,2.3) {$i_2$};
+\node at (0,1.6) {$+$};
+\node at (0,1.0) {$u_1$};
+\node at (0,0.35) {$-$};
+\node at (4.4,1.6) {$+$};
+\node at (4.4,1.0) {$u_2$};
+\node at (4.4,0.35) {$-$};
+\end{circuitikz}\\[2pt]
+图 1-2
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+正弦电流电路如图 1-3 所示，已知 $u_S(t)=200\cos 100\pi t\,\mathrm{V}$，两电流表读数相等。则电容 $C=$\blank，电压 $u_O=$\blank。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[european voltage source] (0,2.4)
+  to[R, l=$100\,\Omega$] (1.9,2.4) to[L] (1.9,0) -- (0,0);
+\node at (0.32,1.6) {$+$};
+\node[right] at (0.22,1.15) {$u_S$};
+\node at (0.32,0.75) {$-$};
+\draw (2.5,0) to[L] (2.5,2.4) to[R, l=$20\,\Omega$] (4.1,2.4) -- (6.8,2.4) node[ocirc]{};
+\draw (2.5,0) -- (6.8,0) node[ocirc]{};
+\node at (1.68,1.8) {$*$};
+\node at (2.72,1.8) {$*$};
+\node at (2.2,2.75) {$10:1$};
+\draw (4.6,2.4) to[rmeter, t=$\mathrm{A}_1$] (4.6,1.3) to[L, l_=$0.5\,\mathrm{H}$] (4.6,0);
+\draw (5.8,2.4) to[rmeter, t=$\mathrm{A}_2$] (5.8,1.3) to[C, l_=$C$] (5.8,0);
+\node at (6.85,2.0) {$+$};
+\node at (6.85,1.2) {$u_O$};
+\node at (6.85,0.4) {$-$};
+\end{circuitikz}\\[2pt]
+图 1-3
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-4 所示，一端口网络 $N$ 的端口等效导纳 $Y=\left(\dfrac{1}{3}-\mathrm{j}\dfrac{1}{4}\right)\mathrm{S}$，端口电流有效值相量 $\dot I=2.5\angle -10^\circ\,\mathrm{A}$。则该网络吸收的有功功率 $P=$\blank，网络的功率因数 $\lambda=$\blank。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,1.6) node[ocirc]{} -- (1.6,1.6);
+\draw (0,0) node[ocirc]{} -- (1.6,0);
+\draw (1.6,-0.4) rectangle (2.9,2.0);
+\node at (2.25,0.8) {$N$};
+\draw[cur] (0.4,1.6) -- (0.8,1.6);
+\node at (0.55,1.95) {$\dot I$};
+\node at (0.45,0.8) {$Y\Rightarrow$};
+\end{circuitikz}\\[2pt]
+图 1-4
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-5 所示，当电流源 $i_S=\varepsilon(t)\,\mathrm{A}$ 时，阶跃响应 $i=$\blank[3.5cm]，当电流源 $i_S=\delta(t)\,\mathrm{A}$ 时，冲激响应 $u=$\blank[3.5cm]。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[european current source] (0,2) -- (3.4,2)
+  to[L, l_=$0.1\,\mathrm{H}$] (3.4,0) -- (0,0);
+\draw[cur] (0,1.3) -- (0,1.65);
+\node[left] at (-0.25,1.45) {$i_S$};
+\draw (1.7,2) to[R, l_=$1\,\Omega$] (1.7,0);
+\draw[cur] (2.4,2) -- (2.75,2);
+\node at (2.55,2.3) {$i$};
+\node at (3.75,1.55) {$+$};
+\node at (3.75,1.0) {$u$};
+\node at (3.75,0.45) {$-$};
+\end{circuitikz}\\[2pt]
+图 1-5
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 1-6 所示，二端口网络的导纳参数矩阵 $Y=$\blank[4cm]，混合参数矩阵 $H=$\blank[4cm]。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,1.8) node[ocirc]{} -- (0.8,1.8) to[L, l=$\mathrm{j}\omega L$] (2.2,1.8) -- (3.4,1.8) -- (4.6,1.8) node[ocirc]{};
+\draw (0,0) node[ocirc]{} -- (4.6,0) node[ocirc]{};
+\draw (3.4,1.8) to[C, l_=$\dfrac{1}{\mathrm{j}\omega C}$] (3.4,0);
+\draw[cur] (0.2,1.8) -- (0.55,1.8);
+\node at (0.35,2.15) {$\dot I_1$};
+\draw[cur] (4.4,1.8) -- (4.05,1.8);
+\node at (4.25,2.15) {$\dot I_2$};
+\node at (0,1.45) {$+$};
+\node at (0,0.9) {$\dot U_1$};
+\node at (0,0.35) {$-$};
+\node at (4.6,1.45) {$+$};
+\node at (4.6,0.9) {$\dot U_2$};
+\node at (4.6,0.35) {$-$};
+\end{circuitikz}\\[2pt]
+图 1-6
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（每题 14 分，共 70 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+电路如图 2-1 所示，求各独立电压源发出的功率。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,3) -- (0,4) to[R, l=$2\,\Omega$] (4.4,4) -- (4.4,3);
+\draw (0,3) to[R, l=$1\,\Omega$] (2.2,3) to[R, l=$1\,\Omega$] (4.4,3);
+% left branch
+\draw (0,3) to[R, l_=$1\,\Omega$] (0,1.6) to[european voltage source] (0,0);
+\node[left] at (-0.27,0.8) {$1\,\mathrm{V}$};
+\node at (-0.32,1.25) {$+$};
+\node at (-0.32,0.35) {$-$};
+\node at (0.6,2.6) {$+$};
+\node at (0.6,1.3) {$u_1$};
+\node at (0.6,0.2) {$-$};
+% middle branch
+\draw (2.2,3) to[european controlled voltage source] (2.2,1.6) to[R, l=$1\,\Omega$] (2.2,0);
+\node at (2.5,2.7) {$+$};
+\node[right] at (2.45,2.3) {$3u_1$};
+\node at (2.5,1.9) {$-$};
+% right branch
+\draw (4.4,3) to[european voltage source] (4.4,1.6) to[R, l=$2\,\Omega$] (4.4,0);
+\node at (4.7,2.75) {$-$};
+\node[right] at (4.65,2.3) {$10\,\mathrm{V}$};
+\node at (4.7,1.85) {$+$};
+% bottom
+\draw (0,0) -- (4.4,0);
+\draw (2.2,0) node[ground]{};
+\end{circuitikz}\\[2pt]
+图 2-1
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 2-2 所示，已知电压源有效值相量 $\dot U_S=6\angle 0^\circ\,\mathrm{V}$，（1）求 $ab$ 左侧电路的戴维南等效电路；（2）阻抗 $Z_L$ 为何值时可获得最大功率，求出此最大功率。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[european voltage source] (0,2.4)
+  to[R, l=$6\,\Omega$] (1.3,2.4) to[L, l=$\mathrm{j}10\,\Omega$] (2.6,2.4) -- (2.8,2.4)
+  -- (3.1,2.4) to[european controlled voltage source] (4.2,2.4) -- (4.7,2.4);
+\draw[cur] (0,1.7) -- (0,2.1);
+\node[left] at (-0.05,2.05) {$\dot I$};
+\node at (0.32,1.55) {$+$};
+\node[right] at (0.22,1.15) {$\dot U_S$};
+\node at (0.32,0.75) {$-$};
+\node at (3.65,3.0) {$\mathrm{j}5\dot I$};
+\node at (3.05,2.7) {$-$};
+\node at (4.25,2.7) {$+$};
+\draw (2.8,2.4) to[R, l_=$6\,\Omega$] (2.8,0);
+\draw (0,0) -- (2.8,0) -- (3.0,0) to[C, l=$-\mathrm{j}5\,\Omega$] (4.4,0) -- (4.7,0);
+\draw (4.7,2.4) -- (5.6,2.4) to[generic, l=$Z_L$] (5.6,0) -- (4.7,0);
+\node[ocirc] at (4.7,2.4) {};
+\node[above=2pt] at (4.7,2.4) {$a$};
+\node[ocirc] at (4.7,0) {};
+\node[above=2pt] at (4.7,0) {$b$};
+\end{circuitikz}\\[2pt]
+图 2-2
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+正弦稳态电路如图 2-3 所示，（1）画出电路的相量模型；（2）求网络函数 $H(\mathrm{j}\omega)=\dot U_2/\dot U_1$；（3）若 $u_1(t)=2\sqrt{2}\cos 2t\,\mathrm{V}$，求正弦稳态响应 $u_2(t)$。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,2) node[ocirc]{} -- (0.8,2) to[C, l=$1\,\mathrm{F}$] (2.2,2) to[C, l=$1\,\mathrm{F}$] (3.6,2) -- (4.4,2) node[ocirc]{};
+\draw (0.8,2) -- (0.8,3) to[R, l=$1\,\Omega$] (3.6,3) -- (3.6,2);
+\draw (2.2,2) to[R, l=$1\,\Omega$] (2.2,0);
+\draw (0,0) node[ocirc]{} -- (4.4,0) node[ocirc]{};
+\node at (0,1.6) {$+$};
+\node at (0,1.0) {$u_1$};
+\node at (0,0.35) {$-$};
+\node at (4.4,1.6) {$+$};
+\node at (4.4,1.0) {$u_2$};
+\node at (4.4,0.35) {$-$};
+\end{circuitikz}\\[2pt]
+图 2-3
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 2-4 所示，电路原处于稳态，$t=0$ 时开关 $S$ 从位置 $a$ 合至位置 $b$。（1）求换路后电容电压 $u_C$ 和电流 $i$；（2）求出 $t$ 为何值时电容的储能为零。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,2.4) to[R, l_=$10\,\Omega$] (0,0);
+\draw (0,2.4) -- (1.2,2.4) -- (1.6,2.4) to[european voltage source] (2.8,2.4) -- (3.5,2.4);
+\draw[cur] (0.35,2.4) -- (0.7,2.4);
+\node at (0.5,2.7) {$i$};
+\node at (2.2,2.95) {$10\,\mathrm{V}$};
+\node at (1.7,2.7) {$-$};
+\node at (2.7,2.7) {$+$};
+\draw (1.2,2.4) to[european controlled current source] (1.2,0);
+\draw[cur] (1.2,0.75) -- (1.2,0.4);
+\node[right] at (1.45,0.7) {$0.2i$};
+% switch: pole on capacitor wire, from a to b
+\node[ocirc] at (3.5,2.4) {};
+\node[above=2pt] at (3.5,2.4) {$b$};
+\node[ocirc] at (4.1,2.4) {};
+\node[above=2pt] at (4.1,2.4) {$a$};
+\draw (3.9,1.75) -- (4.07,2.35);
+\draw[-{Latex[length=1.8mm]}] (4.15,2.0) to[bend right=50] (3.65,2.25);
+\node[right] at (3.95,1.75) {$S(t=0)$};
+\draw (3.9,1.75) to[C] (3.9,0);
+\node at (3.4,1.25) {$+$};
+\node[left] at (3.62,0.85) {$u_C$};
+\node at (3.4,0.45) {$-$};
+\node[right] at (4.05,0.6) {$0.01\,\mathrm{F}$};
+\draw (4.1,2.4) -- (4.6,2.4) to[R, l=$10\,\Omega$] (5.8,2.4) -- (6.4,2.4)
+  to[european voltage source] (6.4,0) -- (0,0);
+\node at (6.7,1.65) {$-$};
+\node[right] at (6.6,1.2) {$5\,\mathrm{V}$};
+\node at (6.7,0.75) {$+$};
+\end{circuitikz}\\[2pt]
+图 2-4
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 2-5 所示，电路原处于稳态，$t=0$ 时开关 $S$ 闭合。（1）画出电路的复频域模型；（2）求换路后电流 $i_1(t)$。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+\draw (0,3.2) to[R, l_=$1\,\Omega$] (0,1.6) to[european voltage source] (0,0);
+\node[left] at (-0.27,0.8) {$1\,\mathrm{V}$};
+\node at (-0.32,1.25) {$+$};
+\node at (-0.32,0.35) {$-$};
+\draw (0,3.2) -- (2.2,3.2) -- (2.9,3.2);
+\draw (2.2,3.2) -- (2.2,2.75) to[R, l_=$\dfrac{2}{3}\,\Omega$] (2.2,1.5) to[L, l_=$\dfrac{2}{3}\,\mathrm{H}$] (2.2,0);
+\draw[cur] (2.2,3.05) -- (2.2,2.8);
+\node at (2.45,2.95) {$i_1$};
+% switch S(t=0), closing
+\draw (2.9,3.2) -- (3.55,3.48);
+\node[ocirc] at (2.9,3.2) {};
+\node[ocirc] at (3.6,3.2) {};
+\draw[-{Latex[length=1.8mm]}] (3.0,3.7) to[bend left=40] (3.45,3.32);
+\node at (3.35,4.05) {$S(t=0)$};
+\draw (3.6,3.2) -- (4.4,3.2) -- (4.4,2.75) to[R, l_=$6\,\Omega$] (4.4,1.5) to[L, l_=$2\,\mathrm{H}$] (4.4,0);
+\draw[cur] (4.4,3.05) -- (4.4,2.8);
+\node at (4.65,2.95) {$i_2$};
+\draw (0,0) -- (4.4,0);
+\end{circuitikz}\\[2pt]
+图 2-5
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

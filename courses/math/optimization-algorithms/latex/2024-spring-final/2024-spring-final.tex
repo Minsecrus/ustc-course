@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% 本卷追加宏定义
+\DeclareMathOperator*{\argmin}{argmin}
+\begin{document}
+\ExamTitle{2024 年春季学期最优化算法期末试卷}
+
+\begin{enumerate}[label=\textbf{Problem \arabic*.},leftmargin=0pt,itemindent=*,itemsep=8pt]
+\item
+\begin{examq}
+解决如下问题：
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $A=\{x\in\R^n\mid\|x\|_2\le 1\}$，证明其为凸集，并且说明其为 $B=\{x\in\R^n\mid\|x\|_2=1\}$ 的凸包（5 分）。
+\item 考虑优化问题：
+\begin{equation}
+\begin{aligned}
+&\min\ \frac12\|x-c\|_2^2\\
+&\ \text{s.t.}\ \ \|x\|_2=1
+\end{aligned}
+\tag{1.1}
+\end{equation}
+证明其等价于（5 分）：
+\begin{equation}
+\begin{aligned}
+&\max\ c^Tx\\
+&\ \text{s.t.}\ \ \|x\|_2=1
+\end{aligned}
+\tag{1.2}
+\end{equation}
+\item 利用 (1) 中证明的凸集的性质，对问题 (1.2) 进行松弛，并说明松弛问题和原问题等价（5 分）。
+\item 是否能对问题 (1.1) 做同样的松弛，为什么（5 分）。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+考虑优化问题：$\displaystyle\min_x\ \frac12\|Ax-b\|_2^2$。
+\begin{enumerate}[label=(\arabic*)]
+\item 说明该问题为什么是凸问题（5 分）。
+\item 估计该问题目标函数的 Lipschitz 常数（3 分）。
+\item 使用 Armijo 线搜索得到步长相比常数步长有哪些优势，请说明（2 分）。
+\item 若要求解是稀疏的，该优化问题应该如何改进以适配这一条件，并在改过的问题上使用近似点梯度法求解，写出迭代公式（5 分）。
+\item 分别给出 (近似点) 梯度法和加速 (近似点) 梯度法的收敛速度（4 分）。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+设 $X\in\R^{m\times k}$, $Y\in\R^{m\times n}$，考虑如下优化问题：
+\[
+\min_{A\in\R^{n\times r},\,B\in\R^{k\times r}}\ \frac12\|Y-XBA^T\|_F^2
+\]
+用交替线性极小化法（分块坐标下降法的一种）求解该问题，写出迭代公式，并直接估计 $A,B$ 的迭代步长（即其对应的 Lipschitz 常数）（5 分）。
+\end{examq}
+\item
+\begin{examq}
+我们有如下线性规划问题：
+\begin{equation}
+\begin{aligned}
+&\min\ c^Tx\\
+&\ \text{s.t.}\ \ Gx\ge h\\
+&\qquad\ \ l\le x\le u
+\end{aligned}
+\tag{4.1}
+\end{equation}
+\begin{enumerate}[label=(\arabic*)]
+\item 利用拉格朗日函数，将问题 (4.1) 化为如下鞍点问题（4 分）：
+\[
+\min_{x\in C_1}\ \max_{y\in C_2}\ f(x)-g(y)+y^TGx
+\]
+\item 使用 Chambolle-Pock 算法求解问题 (4.1)，写出迭代公式（6 分）。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+一大堆背景，但反正最后是考虑这样一个优化问题：给定矩阵 $M\in\R^{n_1\times n_2}$，解出满足如下问题的 $a\in\R^{n_1}$, $b\in\R^{n_2}$：
+\[
+\min_{a,b}\ \sum_{i=1}^{n_1}\sum_{j=1}^{n_2}\left(\ln\left(\frac{M_{ij}}{a_ib_j}\right)-M_{ij}+a_ib_j\right)
+\]
+实际上这样解出来的 $a,b$ 有 $M\approx ab^T$，即用低秩矩阵近似 $M$（10 分）。
+\end{examq}
+\item
+\begin{examq}
+考虑如下线性规划问题：
+\begin{equation}
+\begin{aligned}
+&\min\ -x_1\\
+&\ \text{s.t.}\ \ x\in\Delta_2
+\end{aligned}
+\tag{6.1}
+\end{equation}
+其中 $\Delta_2=\{(x_1,x_2)^T\in\R^2\mid x_1+x_2=1,\,x_1\ge 0,\,x_2\ge 0\}$ 是 2 维概率单纯形。
+\begin{enumerate}[label=(\arabic*)]
+\item 推导问题 (6.1) 的对偶问题，判断该问题的强对偶原理是否成立，并说明理由（5 分）。
+\item 用镜像梯度法求解该问题的迭代公式为：
+\[
+x^{k+1}=\argmin_{y\in\Delta_2}\left\{t\begin{pmatrix}-1\\0\end{pmatrix}^{\!T}y+D_h(y,x^k)\right\}
+\]
+其中 $D_h(y,x)=h(y)-h(x)-\nabla h(x)^T(y-x)$，$h(x)=\displaystyle\sum_{i=1}^n x_i\ln x_i$。
+
+给定初始点 $x^0=\begin{pmatrix}\dfrac{\sqrt2\epsilon}{2}e^{-tK}\\[2ex] 1-\dfrac{\sqrt2\epsilon}{2}e^{-tK}\end{pmatrix}$，其中 $t>0$ 是一个常数，而 $K$ 为一正整数。
+
+推导迭代点 $x^k$ $(i=1,2,\dots,K)$ 的表达式，并证明（10 分）：
+\[
+\left\|x^{k+1}-\begin{pmatrix}0\\1\end{pmatrix}\right\|_2\le\epsilon
+\]
+\item 该收敛结论是否与 (2) 中收敛结果矛盾，给出判断并说明理由（5 分）。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+考虑在机器学习中的一个优化问题：
+\begin{equation}
+\min_\theta\ \ell_{\mathrm{val}}\bigl(\theta-\alpha\nabla\ell_{\mathrm{train}}(\theta)\bigr)
+\tag{7.1}
+\end{equation}
+其中 $\alpha$ 为给定的常数，而 $\ell_{\mathrm{val}}(x)=\dfrac1m\displaystyle\sum_{i=1}^m\bar\ell_i(x)$，$\ell_{\mathrm{train}}(x)=\dfrac1n\displaystyle\sum_{j=1}^n\ell_j(x)$ 为两个损失函数。且任意的 $\bar\ell_i(x),\ell_j(x)$ 都是凸可微函数。
+\begin{enumerate}[label=(\arabic*)]
+\item 将问题 (7.1) 写成如下双优化问题形式（6 分）：
+\[
+\begin{aligned}
+&\min\ f(x,y^*(x))\\
+&\ \text{s.t.}\ \ y^*(x)=\argmin_y\, g(x,y)
+\end{aligned}
+\]
+\item 使用随机梯度下降法求解问题 (7.1)，要求随机梯度步是真实梯度的无偏估计（10 分）。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

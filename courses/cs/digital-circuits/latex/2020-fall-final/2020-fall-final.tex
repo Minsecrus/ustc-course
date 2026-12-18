@@ -1,0 +1,895 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：着重号、电路图样式 ===
+\usepackage{xeCJKfntef}
+\tikzset{
+  gate/.style={line width=0.8pt},
+  res/.style={decorate,decoration={zigzag,segment length=3pt,amplitude=2.4pt}},
+}
+\newcommand{\jdot}[1]{\fill #1 circle[radius=1.3pt];}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期数字逻辑电路期末试卷}
+
+\begin{enumerate}[label=\arabic*、,leftmargin=*,itemsep=1.2em]
+
+% ---------------------------------------------------------------- 1
+\item
+\begin{examq}
+（6 分）试用公式法将逻辑函数式 $Y=AC+B'C+BD'+CD'+AB+A'BCD'+AC'$ 化简成最简与或式，并将最简与或式转换为“或非-或非”形式。
+\end{examq}
+
+% ---------------------------------------------------------------- 2
+\item
+\begin{examq}
+（6 分）试用卡诺图化简法对一组\CJKunderdot{\textbf{多输出}}逻辑函数进行化简，函数式如下：
+\[
+\left\{
+\begin{aligned}
+&Y_1(A,B,C,D)=\sum(3,4,5,6,7,8,9,12,13,14,15)\\
+&Y_2(A,B,C,D)=\sum(2,3,4,6,7,12,14)\\
+&Y_3(A,B,C,D)=\sum(2,6,8,9)
+\end{aligned}
+\right.
+\]
+\end{examq}
+
+% ---------------------------------------------------------------- 3
+\item
+\begin{examq}
+（6 分）试给出下图所示电路的真值表与标准与或式。注：图中门电路均为 CMOS 器件。
+
+\begin{center}
+\begin{tikzpicture}[x=0.085mm,y=-0.085mm,line width=0.6pt]
+% XOR gate
+\draw[gate] (222,20) -- (250,20) .. controls (282,20) and (300,36) .. (312,56)
+  .. controls (300,76) and (282,92) .. (250,92) -- (222,92)
+  .. controls (238,72) and (238,40) .. (222,20) -- cycle;
+\draw[gate] (208,20) .. controls (224,40) and (224,72) .. (208,92);
+\node at (40,42) {$A$};
+\draw (62,42) -- (231,42);
+\draw (231,75) -- (148,75) -- (148,127) -- (395,127) -- (395,210);
+\draw (312,56) -- (410,56);
+\node at (445,60) {$Y$};
+% tri-state inverter
+\draw[gate] (213,165) -- (305,210) -- (213,255) -- cycle;
+\draw (232,200) -- (254,200) -- (243,222) -- cycle;
+\draw[gate,fill=white] (314,210) circle[radius=9];
+\draw (323,210) -- (395,210);
+\jdot{(395,210)}
+\node at (40,212) {$B$};
+\draw (62,212) -- (213,212);
+\draw[gate,fill=white] (262,240) circle[radius=8];
+\draw (262,248) -- (262,292) -- (62,292);
+\node at (40,295) {$C$};
+% resistor to V_DD
+\draw (395,210) -- (395,245);
+\draw (385,245) rectangle (405,305);
+\draw (395,305) -- (395,372);
+\draw[fill=white] (395,378) circle[radius=6];
+\node[anchor=west] at (412,275) {$R=100k\Omega$};
+\node[anchor=west] at (405,388) {$V_{DD}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 4
+\item
+\begin{examq}
+（6 分）试用 2 片 3 线-8 线译码器（74HC138）扩展成 4 线-16 线译码器，将输入的 4 位二进制代码 $D_3D_2D_1D_0$ 译成低电平信号 $Z_0'\sim Z_{15}'$，74HC138 功能表与框图如下。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|ccc|cccccccc}
+\hline
+\multicolumn{5}{c|}{输\quad 入} & \multicolumn{8}{c}{输\quad 出}\\
+\hline
+$S_1$ & $S_2'+S_3'$ & $A_2$ & $A_1$ & $A_0$ & $Y_0'$ & $Y_1'$ & $Y_2'$ & $Y_3'$ & $Y_4'$ & $Y_5'$ & $Y_6'$ & $Y_7'$\\
+\hline
+0 & x & x & x & x & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+x & 1 & x & x & x & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+1 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+1 & 0 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1\\
+1 & 0 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1\\
+1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1\\
+1 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1\\
+1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1\\
+1 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1\\
+1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.09mm,y=-0.09mm,line width=0.6pt]
+\foreach \ox in {0,720}{
+  \begin{scope}[shift={(\ox,0)}]
+    \draw[line width=0.8pt] (25,75) rectangle (488,310);
+    \foreach \x/\l in {73/A_0,143/A_1,207/A_2,315/S_1}{
+      \draw (\x,35) -- (\x,75);
+      \node at (\x,122) {$\l$};
+    }
+    \foreach \x/\l in {383/S_2,450/S_3}{
+      \draw (\x,35) -- (\x,61);
+      \draw[fill=white] (\x,68) circle[radius=7];
+      \node at (\x,122) {$\l$};
+    }
+    \node at (256,198) {\large 74\textit{HC}138};
+    \foreach \x [count=\i from 0] in {73,124,175,226,277,328,379,430}{
+      \node at (\x,268) {$Y_{\i}$};
+      \draw[fill=white] (\x,317) circle[radius=7];
+      \draw (\x,324) -- (\x,360);
+    }
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 5
+\item
+\begin{examq}
+（6 分）试用双 4 选 1 的器件 74HC153 实现逻辑函数 $Y=AC'D+A'B'CD+BC+A'B'C$，在下图器件上画出完整的电路图。4 选 1 数据选择器功能表及双 4 选 1 器件框图如下。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c}
+\hline
+$S'$ & $A_1$ & $A_0$ & $Y$\\
+\hline
+1 & $\times$ & $\times$ & 0\\
+\hline
+0 & 0 & 0 & $D_0$\\
+\hline
+0 & 0 & 1 & $D_1$\\
+\hline
+0 & 1 & 0 & $D_2$\\
+\hline
+0 & 1 & 1 & $D_3$\\
+\hline
+\end{tabular}
+
+\medskip
+\begin{tikzpicture}[x=0.085mm,y=-0.085mm,line width=0.6pt,font=\sffamily\small]
+\draw[line width=0.8pt] (123,140) rectangle (388,935);
+\draw (203,140) -- (203,72) -- (25,72);
+\draw (308,140) -- (308,20) -- (25,20);
+\node at (212,168) {A$_1$};
+\node at (318,168) {A$_2$};
+\draw (25,205) -- (107,205);
+\draw[fill=white] (115,205) circle[radius=8];
+\node[anchor=west] at (135,212) {S$_1$};
+\draw (25,602) -- (107,602);
+\draw[fill=white] (115,602) circle[radius=8];
+\node[anchor=west] at (135,609) {S$_2$};
+\foreach \y/\l in {270/10,335/11,402/12,468/13,670/20,735/21,800/22,868/23}{
+  \draw (25,\y) -- (123,\y);
+  \node[anchor=west] at (126,\y) {D$_{\l}$};
+}
+\draw (388,368) -- (520,368);
+\node[anchor=east] at (385,380) {Y$_1$};
+\draw (388,767) -- (520,767);
+\node[anchor=east] at (385,779) {Y$_2$};
+\node[rotate=-90,font=\sffamily\LARGE] at (272,540) {74HC153};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 6
+\item
+\begin{examq}
+（6 分）主从电路结构、正脉冲触发的 $JK$ 触发器的 $J$、$K$ 端输入波形如下图所示，试画出 $Q$ 端对应的波形，设 $Q$ 的初始状态为 0。
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=1cm,line width=0.5pt,>={Stealth[length=5pt]}]
+\def\Lo{0.11}\def\Hi{0.94}
+% axes
+\foreach \yb/\name in {0/CLK,-1.65/\textit{J},-3.3/\textit{K},-4.95/\textit{Q}}{
+  \draw[->] (0,\yb) -- (12.7,\yb);
+  \draw[->] (0,\yb) -- (0,\yb+1.15);
+  \node[anchor=east,font=\sffamily\bfseries] at (-0.25,\yb+1.05) {\name};
+}
+% dashed guides
+\foreach \x in {1,...,11} \draw[dashed] (\x,0) -- (\x,-4.95);
+% CLK
+\draw[line width=1.1pt] (0,\Lo) -- (1,\Lo) -- (1,\Hi) -- (2,\Hi) -- (2,\Lo) -- (3,\Lo) -- (3,\Hi) -- (4,\Hi)
+  -- (4,\Lo) -- (5,\Lo) -- (5,\Hi) -- (6,\Hi) -- (6,\Lo) -- (7,\Lo) -- (7,\Hi) -- (8,\Hi) -- (8,\Lo)
+  -- (9,\Lo) -- (9,\Hi) -- (10,\Hi) -- (10,\Lo) -- (11,\Lo) -- (11,\Hi) -- (12.05,\Hi);
+% J
+\begin{scope}[yshift=-1.65cm]
+\draw[line width=1.1pt] (0,\Lo) -- (1,\Lo) -- (1,\Hi) -- (3,\Hi) -- (3,\Lo) -- (4.79,\Lo) -- (4.79,\Hi)
+  -- (4.88,\Hi) -- (4.88,\Lo) -- (7,\Lo) -- (7,\Hi) -- (7.79,\Hi) -- (7.79,\Lo) -- (9.49,\Lo)
+  -- (9.49,\Hi) -- (9.8,\Hi) -- (9.8,\Lo) -- (11.55,\Lo);
+\end{scope}
+% K
+\begin{scope}[yshift=-3.3cm]
+\draw[line width=1.1pt] (0,\Lo) -- (4.25,\Lo) -- (4.25,\Hi) -- (4.54,\Hi) -- (4.54,\Lo) -- (7,\Lo)
+  -- (7,\Hi) -- (8.54,\Hi) -- (8.54,\Lo) -- (11.55,\Lo);
+\end{scope}
+% Q initial value
+\draw[line width=1.6pt] (0,-4.95+0.13) -- (1,-4.95+0.13);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 7
+\item
+\begin{examq}
+（6 分）二进制计数器 74161 的功能表如下所示，试给出下图电路的状态转换图，并说明该电路实现的具体功能。
+
+\begin{center}
+\begin{minipage}[c]{0.44\linewidth}\centering
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+\textbf{\textit{CLK}} & $R_D'$ & $LD'$ & \textbf{\textit{EP}} & \textbf{\textit{ET}} & 工作状态\\
+\hline
+$\times$ & 0 & $\times$ & $\times$ & $\times$ & 置零\\
+\hline
+$\uparrow$ & 1 & 0 & $\times$ & $\times$ & 预置数\\
+\hline
+$\times$ & 1 & 1 & 0 & 1 & 保持\\
+\hline
+$\times$ & 1 & 1 & $\times$ & 0 & 保持，$C=0$\\
+\hline
+$\uparrow$ & 1 & 1 & 1 & 1 & 计数\\
+\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}\centering
+\begin{tikzpicture}[x=0.088mm,y=-0.088mm,line width=0.6pt,font=\footnotesize]
+\draw[line width=0.8pt] (245,150) rectangle (640,380);
+\foreach \x/\i in {340/0,408/1,480/2,547/3}{
+  \node at (\x,180) {$D_{\i}$};
+}
+\foreach \x/\i in {340/0,410/1,480/2,547/3}{
+  \node at (\x,355) {$Q_{\i}$};
+  \draw (\x,380) -- (\x,650);
+}
+\node[anchor=east] at (636,216) {$C$};
+\node[anchor=east] at (636,266) {$LD$};
+\node[anchor=east] at (636,314) {$R_D$};
+\node[anchor=west] at (250,216) {$EP$};
+\node[anchor=west] at (250,266) {$ET$};
+\node[anchor=west] at (262,316) {$CLK$};
+\draw (245,302) -- (262,316) -- (245,330);
+\node at (445,270) {74161};
+% D inputs
+\draw (340,150) -- (340,45);
+\node at (340,25) {1};
+\draw (547,150) -- (547,45);
+\node at (547,25) {1};
+\draw (408,150) -- (408,95) -- (688,95) -- (688,152);
+\draw[line width=1.1pt] (666,152) -- (710,152);
+\draw (480,150) -- (480,95);
+\jdot{(480,95)}
+% EP, ET, CLK, C
+\node at (100,218) {1};
+\draw (120,218) -- (245,218);
+\jdot{(175,218)}
+\draw (175,218) -- (175,267) -- (245,267);
+\node at (65,315) {$CLK$};
+\draw (125,315) -- (245,315);
+\draw (640,218) -- (710,218);
+% LD', R_D'
+\draw[fill=white] (646,267) circle[radius=6];
+\draw (652,267) -- (910,267) -- (910,575) -- (692,575);
+\draw[fill=white] (646,313) circle[radius=6];
+\draw (652,313) -- (828,313) -- (828,450) -- (692,450);
+% upper NAND (-> R_D')
+\draw (615,413) -- (615,487);
+\draw[gate] (615,420) -- (650,420) arc[start angle=-90,end angle=90,radius=30] -- (615,480);
+\draw[fill=white] (686,450) circle[radius=6];
+\draw (547,413) -- (615,413); \jdot{(547,413)}
+\draw (480,437) -- (615,437); \jdot{(480,437)}
+\draw (410,463) -- (603,463); \jdot{(410,463)} \draw[fill=white] (609,463) circle[radius=6];
+\draw (340,487) -- (603,487); \jdot{(340,487)} \draw[fill=white] (609,487) circle[radius=6];
+% lower NAND (-> LD')
+\draw (615,540) -- (615,612);
+\draw[gate] (615,545) -- (650,545) arc[start angle=-90,end angle=90,radius=30] -- (615,605);
+\draw[fill=white] (686,575) circle[radius=6];
+\draw (547,540) -- (603,540); \jdot{(547,540)} \draw[fill=white] (609,540) circle[radius=6];
+\draw (480,563) -- (615,563); \jdot{(480,563)}
+\draw (410,589) -- (603,589); \jdot{(410,589)} \draw[fill=white] (609,589) circle[radius=6];
+\draw (340,612) -- (615,612); \jdot{(340,612)}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 8
+\item
+\begin{examq}
+（6 分）试分析下图电路，写出逻辑函数式并给出该电路的逻辑功能。
+
+\begin{center}
+\begin{tikzpicture}[x=0.055mm,y=-0.055mm,line width=0.6pt]
+% NAND gates
+\foreach \x/\yt in {515/55,515/262,825/88,515/535}{
+  \draw[gate] (\x,\yt) -- (\x+85,\yt) arc[start angle=-90,end angle=90,radius=65] -- (\x,\yt+130) -- cycle;
+  \draw[gate,fill=white] (\x+160,\yt+65) circle[radius=10];
+}
+% NOT gates
+\foreach \yc in {87.5,294.5}{
+  \draw[gate] (287,\yc-52) -- (387,\yc) -- (287,\yc+52) -- cycle;
+  \draw[gate,fill=white] (397,\yc) circle[radius=10];
+  \draw (407,\yc) -- (515,\yc);
+}
+\draw[gate] (825,565) -- (885,600) -- (825,635) -- cycle;
+\draw[gate,fill=white] (893,600) circle[radius=8];
+% inputs
+\node[anchor=east] at (100,560) {$A$};
+\node[anchor=east] at (100,632.5) {$B$};
+\draw (100,567.5) -- (515,567.5);
+\draw (100,632.5) -- (515,632.5);
+\jdot{(165,632.5)} \draw (165,632.5) -- (165,87.5) -- (287,87.5);
+\jdot{(455,632.5)} \draw (455,632.5) -- (455,359.5) -- (515,359.5);
+\jdot{(213,567.5)} \draw (213,567.5) -- (213,152.5) -- (515,152.5);
+\jdot{(213,294.5)} \draw (213,294.5) -- (287,294.5);
+% interconnections
+\draw (685,120) -- (825,120);
+\draw (685,327) -- (780,327) -- (780,185.5) -- (825,185.5);
+\draw (995,153) -- (1040,153) node[right] {$S$};
+\draw (685,600) -- (825,600);
+\draw (901,600) -- (950,600) node[right] {$C$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 9
+\item
+\begin{examq}
+（6 分）下图为一移位反馈寄存器型的计数器电路，试写出该电路的驱动方程和状态方程，画出状态转换图，分析该电路的循环长度是多少，并说明电路能否自启动。
+
+\begin{center}
+\begin{tikzpicture}[x=0.085mm,y=-0.085mm,line width=0.6pt,font=\sffamily\small]
+% D flip-flops
+\foreach \bx/\q in {198/3,543/2,888/1,1233/0}{
+  \draw (\bx,275) rectangle ++(192,270);
+  \node[anchor=west] at (\bx+8,332) {D};
+  \draw (\bx,474) -- (\bx+12,487) -- (\bx,500);
+  \node[anchor=west] at (\bx+14,487) {C};
+  \draw[fill=white] (\bx+200,332) circle[radius=8];
+  \node at (\bx+232,466) {Q$_{\q}$};
+}
+% Q -> next D
+\draw (390,487) -- (467,487) -- (467,332) -- (543,332);
+\draw (735,487) -- (812,487) -- (812,332) -- (888,332);
+\draw (1080,487) -- (1157,487) -- (1157,332) -- (1233,332);
+\jdot{(1157,332)}
+\draw (1157,332) -- (1157,80) -- (581,80);
+\draw (1425,487) -- (1525,487) -- (1525,43) -- (581,43);
+\draw (1441,332) -- (1485,332);
+% Q' -> AND
+\draw (1096,332) -- (1118,332) -- (1118,183) -- (358,183);
+\draw (751,332) -- (773,332) -- (773,200) -- (358,200);
+\draw (406,332) -- (428,332) -- (428,218) -- (358,218);
+% XOR (facing left)
+\draw[gate] (590,25) -- (555,25) .. controls (525,25) and (505,45) .. (497,62.5)
+  .. controls (505,80) and (525,100) .. (555,100) -- (590,100)
+  .. controls (575,80) and (575,45) .. (590,25) -- cycle;
+\draw[gate] (602,25) .. controls (587,45) and (587,80) .. (602,100);
+% AND (facing left)
+\draw[gate] (358,165) -- (302,165) arc[start angle=-90,end angle=-270,radius=36.5] -- (358,238) -- cycle;
+% OR (facing left)
+\draw[gate] (195,105) -- (160,105) .. controls (130,105) and (110,120) .. (100,141.5)
+  .. controls (110,163) and (130,178) .. (160,178) -- (195,178)
+  .. controls (180,158) and (180,125) .. (195,105) -- cycle;
+\draw (497,62.5) -- (218,62.5) -- (218,125) -- (185,125);
+\draw (265.5,201.5) -- (228,201.5) -- (228,158) -- (185,158);
+\draw (100,141.5) -- (62,141.5) -- (62,332) -- (198,332);
+% clock
+\node at (80,618) {CLK};
+\draw (115,618) -- (1195,618) -- (1195,487) -- (1233,487);
+\foreach \x/\bx in {160/198,505/543,850/888}{
+  \jdot{(\x,618)}
+  \draw (\x,618) -- (\x,487) -- (\bx,487);
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 10
+\item
+\begin{examq}
+（6 分）倒 T 型电阻网络 DAC 如下图所示，试回答：
+\begin{enumerate}[label=（\arabic*）]
+\item 为保证 $V_{REF}$ 偏离标准值引起的误差小于 $\dfrac{1}{2}LSB$，计算 $V_{REF}$ 的相对稳定度 $\dfrac{\Delta V_{REF}}{V_{REF}}$；
+\item 说明 $v_O$ 端出现以下两种误差的原因：
+
+\textcircled{\small 1} 误差值与输入二进制数无关，在一定温度下为一常数；
+
+\textcircled{\small 2} 随着输入二进制数的变化，误差无规律变化。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.105mm,y=-0.105mm,line width=0.6pt,font=\footnotesize,>={Stealth[length=4pt]}]
+\node at (185,28) {(LSB)};
+\node at (588,28) {(MSB)};
+\foreach \x/\i in {190/0,323/1,455/2,585/3}{
+  \node at (\x+8,70) {$d_{\i}$};
+  \draw[dashed] (\x,92) -- (\x,292);
+}
+% rails
+\draw (208,170) -- (700,170);
+\draw (85,217) -- (700,217);
+\foreach \p in {(342,170),(472,170),(603,170),(700,170),(150,217),(280,217),(410,217),(543,217),(700,217)} \jdot{\p}
+% switches and 2R branches
+\foreach \s/\r/\p/\lab/\cur in {150/208/172/S_1/16,280/342/303/S_1/8,410/472/435/S_2/4,543/603/568/S_3/2}{
+  \draw (\s,217) -- (\s,270);
+  \draw (\r,170) -- (\r,270);
+  \draw[line width=1pt] (\p+5,300) -- (\r,268);
+  \draw[fill=white] (\p,306) circle[radius=7];
+  \node at (\p+33,318) {$\mathrm{\lab}$};
+  \draw (\p,313) -- (\p,345);
+  \draw[res] (\p,345) -- (\p,410);
+  \draw (\p,410) -- (\p,480);
+  \jdot{(\p,480)}
+  \node at (\p-40,378) {$2R$};
+  \draw[->] (\p+22,410) -- (\p+22,350);
+  \node at (\p+50,380) {$\frac{I}{\cur}$};
+}
+% leftmost 2R
+\draw (85,217) -- (85,345);
+\draw[res] (85,345) -- (85,410);
+\draw (85,410) -- (85,480);
+\node at (48,378) {$2R$};
+% bottom ladder
+\draw (85,480) -- (210,480);
+\draw[res] (210,480) -- (268,480);
+\draw (268,480) -- (342,480);
+\draw[res] (342,480) -- (400,480);
+\draw (400,480) -- (474,480);
+\draw[res] (474,480) -- (532,480);
+\draw (532,480) -- (740,480);
+\foreach \x in {239,371,503} \node at (\x,450) {$R$};
+\node[anchor=west] at (742,480) {$V_{\mathrm{REF}}$};
+% bottom currents
+\draw[->] (160,505) -- (102,505); \node at (130,548) {$\frac{I}{16}$};
+\draw[->] (268,505) -- (212,505); \node at (240,548) {$\frac{I}{8}$};
+\draw[->] (400,505) -- (344,505); \node at (372,548) {$\frac{I}{4}$};
+\draw[->] (532,505) -- (476,505); \node at (504,548) {$\frac{I}{2}$};
+\draw[->] (668,505) -- (618,505); \node at (662,532) {$I$};
+% op-amp
+\draw[line width=0.9pt] (755,140) -- (848,192) -- (755,245) -- cycle;
+\node at (773,166) {$-$};
+\node at (773,218) {$+$};
+\node at (800,192) {A};
+\draw (700,170) -- (755,170);
+\draw (700,217) -- (755,217);
+\node at (725,148) {$V_-$};
+\node at (727,246) {$V_+$};
+\draw (700,217) -- (700,265);
+\draw[line width=1.2pt] (684,265) -- (716,265);
+\draw (700,170) -- (700,90) -- (765,90);
+\draw[res] (765,90) -- (825,90);
+\draw (825,90) -- (890,90) -- (890,192);
+\node at (795,62) {$R$};
+\draw (848,192) -- (930,192);
+\jdot{(890,192)}
+\node[anchor=west] at (932,192) {$v_{\mathrm O}$};
+\draw[->] (618,150) -- (678,150);
+\node at (645,125) {$i_{\Sigma}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 11
+\item
+\begin{examq}
+（6 分）试分析下图所示的逐次逼近 ADC 在开始工作后第 2 个时钟上升沿到达后的 $Q_AQ_BQ_C$ 的值，并给出完成一次模数转换需要多少时钟周期。设 $V_I=3.7$\,V，DAC 的参考电压 $V_{\mathrm{REF}}=-8$\,V，$\Delta$ 是 1 LSB 对应的电压值，初始时 $Q_1Q_2Q_3Q_4Q_5=10000$。
+
+\begin{center}
+\begin{tikzpicture}[x=0.105mm,y=-0.105mm,line width=0.5pt,font=\scriptsize,>={Stealth[length=3.5pt]}]
+% DAC, adder, comparator
+\draw[line width=0.8pt] (427.5,79) rectangle (813.3,147.5);
+\node[font=\small] at (620,113) {DAC};
+\draw[line width=0.8pt] (370,114) circle[radius=22.5];
+\node at (370,114) {$\Sigma$};
+\node at (370,26) {$\varDelta/2$};
+\draw[->] (370,42) -- (370,91.5);
+\node at (388,64) {$-$};
+\draw[->] (427.5,114) -- (392.5,114);
+\node at (407,92) {$+$};
+\draw[->] (347.5,114) -- (325,114) -- (325,147.5);
+\node at (318,97) {$v_{\mathrm O}$};
+\node[anchor=east] at (184,110) {$v_{\mathrm I}$};
+\node at (165,138) {模拟输入};
+\draw[->] (182,114) -- (287.5,114) -- (287.5,147.5);
+\draw[line width=0.8pt] (261,147.5) -- (350,147.5) -- (306,222.5) -- cycle;
+\node at (287.5,160) {$-$};
+\node at (322.5,160) {$+$};
+\node at (306,183) {C};
+\node at (332,245) {$v_{\mathrm B}$};
+% FF_A, FF_B, FF_C
+\foreach \bx/\n/\qx/\dx in {377.5/A/400/454,539/B/561.5/615.8,705.8/C/728.3/782.3}{
+  \draw[line width=0.8pt] (\bx,439) rectangle ++(105,68.5);
+  \node at (\bx+20,490) {1S};
+  \node at (\bx+52,472) {C1};
+  \node at (\bx+84,490) {1R};
+  \draw (\bx+45,507.5) -- (\bx+52.5,495) -- (\bx+60,507.5);
+  \node[anchor=east] at (\bx-1,470) {FF$_{\n}$};
+  \node at (\bx+46,421) {$Q_{\n}$};
+  \draw[->] (\qx,439) -- (\qx,395) -- (\dx,395) -- (\dx,147.5);
+}
+\jdot{(454,186.25)} \draw (454,186.25) -- (860,186.25);
+\jdot{(615.8,262)} \draw (615.8,262) -- (860,262);
+\jdot{(782.3,337.5)} \draw (782.3,337.5) -- (860,337.5);
+% G6, G7, G8 and outputs
+\foreach \yt/\g/\d in {174/6/2,249.75/7/1,325.25/8/0}{
+  \draw[gate] (860,\yt) -- (894,\yt) arc[start angle=-90,end angle=90,radius=24.25] -- (860,\yt+48.5) -- cycle;
+  \draw (918.25,\yt+24.25) -- (962,\yt+24.25);
+  \node at (936,\yt+6) {G$_{\g}$};
+  \node[anchor=west] at (960,\yt+26) {$d_{\d}$};
+  \node at (990,\yt+56) {$(2^{\d})$};
+}
+\node[font=\small] at (1062,200) {(MSB)};
+\node[font=\small] at (1062,353) {(LSB)};
+\draw (843.3,212.5) -- (860,212.5);
+\draw (843.3,288) -- (860,288); \jdot{(843.3,288)}
+\draw (843.3,363.5) -- (860,363.5); \jdot{(843.3,363.5)}
+\draw (843.3,212.5) -- (843.3,724.6) -- (950.8,724.6) -- (950.8,804.6);
+% AND gates G1, G2, G3 (pointing up)
+\foreach \xl/\g in {435.5/1,584/2,751/3}{
+  \draw[gate] (\xl,689.6) -- (\xl,659.6) arc[start angle=180,end angle=360,radius=25] -- (\xl+50,689.6) -- cycle;
+  \node at (\xl-14,622) {G$_{\g}$};
+}
+% OR gates G4, G5 (pointing up)
+\foreach \xl/\g in {598/4,765.8/5}{
+  \draw[gate] (\xl,607) -- (\xl,585) .. controls (\xl,568) and (\xl+13,558) .. (\xl+25,554.6)
+    .. controls (\xl+37,558) and (\xl+50,568) .. (\xl+50,585) -- (\xl+50,607)
+    .. controls (\xl+37,597) and (\xl+13,597) .. (\xl,607) -- cycle;
+  \node at (\xl+48,545) {G$_{\g}$};
+}
+\draw (460.5,634.6) -- (460.5,507.5);
+\draw (609,634.6) -- (609,600);
+\draw (776,634.6) -- (776,600);
+\draw (623,554.6) -- (623,507.5);
+\draw (790.8,554.6) -- (790.8,507.5);
+% v_B bus
+\draw (306,222.5) -- (306,710.6) -- (762.3,710.6) -- (762.3,689.6);
+\jdot{(446.5,710.6)} \draw (446.5,710.6) -- (446.5,689.6);
+\jdot{(595.8,710.6)} \draw (595.8,710.6) -- (595.8,689.6);
+% second inputs of G1..G5, set inputs
+\draw (475,689.6) -- (475,699.6) -- (561.5,699.6) -- (561.5,507.5);
+\jdot{(542.5,699.6)} \draw (542.5,699.6) -- (542.5,804.6);
+\draw (622.3,689.6) -- (622.3,699.6) -- (728.3,699.6) -- (728.3,507.5);
+\jdot{(683.3,699.6)} \draw (683.3,699.6) -- (683.3,804.6);
+\draw (790.8,689.6) -- (790.8,704) -- (811.8,704) -- (811.8,804.6);
+\draw (400,507.5) -- (400,804.6);
+\jdot{(400,724.6)} \draw (400,724.6) -- (823.3,724.6) -- (823.3,615.6) -- (803.3,615.6) -- (803.3,601);
+\jdot{(656.8,724.6)} \draw (656.8,724.6) -- (656.8,615.6) -- (638.3,615.6) -- (638.3,601);
+% clock of FF_A..FF_C
+\draw (212.5,919.6) -- (212.5,539.6) -- (759.8,539.6) -- (759.8,507.5);
+\jdot{(430,539.6)} \draw (430,539.6) -- (430,507.5);
+\jdot{(592.5,539.6)} \draw (592.5,539.6) -- (592.5,507.5);
+% ring counter FF1..FF5
+\foreach \bx/\i in {290/1,430/2,570.8/3,711.8/4,853.3/5}{
+  \draw[line width=0.8pt] (\bx,784.6) rectangle ++(68.5,100);
+  \node[anchor=west] at (\bx+2,804.6) {1D};
+  \node[anchor=west] at (\bx+10,837) {C1};
+  \draw (\bx,829) -- (\bx+10,837) -- (\bx,845);
+  \node at (\bx+34,766) {FF$_{\i}$};
+}
+\draw (245,804.6) -- (290,804.6);
+\draw (358.5,804.6) -- (430,804.6);
+\draw (498.5,804.6) -- (570.8,804.6);
+\draw (639.3,804.6) -- (711.8,804.6);
+\draw (780.3,804.6) -- (853.3,804.6);
+\draw (921.8,804.6) -- (950.8,804.6) -- (950.8,937.1) -- (245,937.1) -- (245,804.6);
+\foreach \x/\i in {400/1,542.5/2,683.3/3,811.8/4}{
+  \jdot{(\x,804.6)}
+  \node at (\x-20,788) {$Q_{\i}$};
+}
+\jdot{(950.8,804.6)}
+\node at (975,800) {$Q_5$};
+% clock
+\draw (187.5,919.1) -- (824.8,919.1) -- (824.8,837) -- (853.3,837);
+\jdot{(212.5,919.1)}
+\foreach \x/\bx in {263.5/290,400/430,542.5/570.8,683.3/711.8}{
+  \jdot{(\x,919.1)}
+  \draw (\x,919.1) -- (\x,837) -- (\bx,837);
+}
+% G9
+\draw[gate] (129,894.6) -- (163,894.6) arc[start angle=-90,end angle=90,radius=24.5] -- (129,943.6) -- cycle;
+\node at (158,878) {G$_9$};
+\draw (100,905.6) -- (129,905.6);
+\draw (100,932) -- (129,932);
+\node[anchor=east] at (100,904) {$CLK$};
+\node[anchor=east] at (100,934) {$v_{\mathrm L}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 12
+\item
+\begin{examq}
+（10 分）已知 555 定时器的电路结构如图 12-1 所示，555 定时器组成的脉冲电路如图 12-2 所示，图中 $R_1=51k\Omega$，$R_2=47k\Omega$，$C=0.01\,\mu\mathrm{F}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 第一片 555 接成了什么电路，求出该电路的关键参数；
+\item 第二片 555 接成了什么电路，求出该电路的关键参数；
+\item 已知输入 $v_I$ 的波形如图 12-3 所示，画出图中输出电压 $v_{O1}$ 和 $v_{O2}$ 的波形。
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}[b]{0.52\linewidth}\centering
+\begin{tikzpicture}[x=0.062mm,y=-0.062mm,line width=0.5pt,font=\scriptsize,>={Stealth[length=3.5pt]}]
+\draw[dash dot] (225,160) rectangle (1178,962);
+% divider
+\node at (338,40) {$V_{\mathrm{CC}}$};
+\draw (338,68) -- (338,205);
+\draw[res] (338,205) -- (338,285);
+\draw (338,285) -- (338,450);
+\draw[res] (338,450) -- (338,520);
+\draw (338,520) -- (338,700);
+\draw[res] (338,700) -- (338,770);
+\draw (338,770) -- (338,1015);
+\draw[line width=1pt] (312,1015) -- (364,1015);
+\node at (360,185) {8};
+\foreach \y in {245,485,735} \node[anchor=west] at (362,\y) {5\,k$\Omega$};
+\jdot{(338,328)} \node at (290,292) {$V_{\mathrm{R1}}$};
+\jdot{(338,638)} \node at (290,655) {$V_{\mathrm{R2}}$};
+% external pins
+\node at (90,330) {$V_{\mathrm{CO}}$}; \node at (245,360) {5};
+\draw (130,328) -- (408,328);
+\node at (95,410) {$v_{\mathrm{I1}}$}; \node at (95,462) {(TH)}; \node at (245,446) {6};
+\draw (130,412) -- (408,412);
+\node at (95,553) {$v_{\mathrm{I2}}$}; \node at (95,612) {(TR$'$)}; \node at (245,530) {2};
+\draw (130,555) -- (408,555);
+\draw (338,638) -- (408,638);
+% comparators
+\draw[gate] (408,290) -- (548,370) -- (408,450) -- cycle;
+\node at (432,335) {$+$}; \node at (432,410) {$-$}; \node at (480,372) {C$_1$};
+\draw[gate] (408,512) -- (548,592) -- (408,672) -- cycle;
+\node at (432,557) {$+$}; \node at (432,632) {$-$}; \node at (480,594) {C$_2$};
+\draw (548,370) -- (643.9,370); \node at (574,347) {$v_{\mathrm{C1}}$};
+\draw (548,592) -- (643.9,592); \node at (598,632) {$v_{\mathrm{C2}}$};
+% R_D'
+\node at (607,48) {$R_{\mathrm D}'$};
+\draw (606.4,80) -- (606.4,340.7) -- (643.9,340.7);
+\node at (628,185) {4};
+\jdot{(606.4,228.2)}
+\draw (606.4,228.2) -- (812.7,228.2) -- (812.7,524.4) -- (835.2,524.4);
+% G1, G2 (RS latch)
+\draw[gate] (643.9,329.4) -- (698,329.4) arc[start angle=-90,end angle=90,radius=39.4] -- (643.9,408.2) -- cycle;
+\draw[gate,fill=white] (745,368.8) circle[radius=7.5];
+\draw[gate] (643.9,531.9) -- (698,531.9) arc[start angle=-90,end angle=90,radius=39.4] -- (643.9,610.7) -- cycle;
+\draw[gate,fill=white] (745,571.3) circle[radius=7.5];
+\draw (752.5,368.8) -- (778.9,368.8) -- (778.9,441.9) -- (606.4,501.9) -- (606.4,543.2) -- (643.9,543.2);
+\draw (643.9,396.9) -- (606.4,396.9) -- (606.4,441.9) -- (778.9,501.9) -- (778.9,571.3);
+\draw (752.5,571.3) -- (835.2,571.3);
+\jdot{(778.9,571.3)}
+\node at (690,285) {G$_1$}; \node at (790,322) {$Q'$};
+\node at (690,668) {G$_2$}; \node at (790,612) {$Q$};
+% G3, G4
+\draw[gate] (835.2,505.6) -- (890,505.6) arc[start angle=-90,end angle=90,radius=41.25] -- (835.2,588.1) -- cycle;
+\draw[gate,fill=white] (938.75,546.85) circle[radius=7.5];
+\draw (946.25,546.85) -- (1040,546.85);
+\jdot{(992.6,546.85)}
+\draw[gate] (1040,505) -- (1110,546.85) -- (1040,588.7) -- cycle;
+\draw[gate,fill=white] (1117.5,546.85) circle[radius=7.5];
+\draw (1125,546.85) -- (1265,546.85);
+\node[anchor=west] at (1268,546.85) {$v_{\mathrm O}$};
+\node at (1152,580) {3};
+\node at (888,640) {G$_3$}; \node at (1075,640) {G$_4$};
+% discharge transistor
+\draw (992.6,546.85) -- (992.6,858) -- (655,858);
+\draw[res] (655,858) -- (580,858);
+\draw (580,858) -- (500,858);
+\draw[line width=1.2pt] (500,815) -- (500,900);
+\draw (500,835) -- (445,815) -- (150,815);
+\draw[->] (500,880) -- (445,903);
+\draw (445,903) -- (338,903);
+\jdot{(338,903)}
+\node at (318,903) {1};
+\node at (525,785) {T$_{\mathrm D}$};
+\node at (95,812) {$v_{\mathrm{OD}}$}; \node at (95,862) {(DISC)}; \node at (245,845) {7};
+\end{tikzpicture}
+
+图 12-1
+\end{minipage}\hfill
+\begin{minipage}[b]{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.055mm,y=-0.055mm,line width=0.5pt,font=\scriptsize]
+\node[anchor=east] at (205,118) {$+5\,$V};
+\draw (205,118) -- (960,118) -- (960,245);
+\jdot{(322,118)} \jdot{(452,118)} \jdot{(778,118)}
+% 555(1)
+\draw[line width=0.8pt] (213,245) rectangle (558,698);
+\draw (322,118) -- (322,245);
+\draw (452,118) -- (452,222);
+\draw[fill=white] (452,233) circle[radius=11];
+\node at (322,292) {8}; \node at (452,292) {4};
+\node at (250,322) {7}; \node at (525,378) {3};
+\node at (250,535) {6}; \node at (250,625) {2};
+\node at (525,575) {5}; \node at (378,662) {1};
+\node[font=\small] at (395,445) {555(1)};
+\draw (145,318) -- (213,318);
+\node[anchor=east] at (70,540) {$v_I$};
+\draw (70,535) -- (213,535);
+\jdot{(145,535)}
+\draw (145,535) -- (145,625) -- (213,625);
+\draw (558,370) -- (632,370) -- (632,80) -- (1085,80) -- (1085,222);
+\draw[fill=white] (1085,233) circle[radius=11];
+\node at (612,412) {$v_{O1}$};
+\draw (558,570) -- (632,570) -- (632,710);
+\draw[line width=0.9pt] (597,710) -- (667,710) (597,724) -- (667,724);
+\draw (632,724) -- (632,805) -- (378,805);
+\node at (515,775) {0.01$\mu$F};
+\draw (378,698) -- (378,840);
+\jdot{(378,805)}
+\draw[line width=0.9pt] (345,840) -- (411,840);
+% R1, R2, C
+\draw (778,118) -- (778,155);
+\draw (760,155) rectangle (796,245);
+\draw (778,245) -- (778,392);
+\draw (760,392) rectangle (796,480);
+\draw (778,480) -- (778,710);
+\draw[line width=0.9pt] (742,710) -- (814,710) (742,724) -- (814,724);
+\draw (778,724) -- (778,805) -- (1012,805);
+\node at (725,205) {$R_1$}; \node at (725,440) {$R_2$}; \node at (725,680) {$C$};
+\jdot{(778,318)} \jdot{(778,535)} \jdot{(778,625)}
+% 555(2)
+\draw[line width=0.8pt] (848,245) rectangle (1193,698);
+\draw (778,318) -- (848,318);
+\draw (778,535) -- (848,535);
+\draw (778,625) -- (848,625);
+\node at (958,292) {8}; \node at (1085,292) {4};
+\node at (885,322) {7}; \node at (1160,378) {3};
+\node at (885,535) {6}; \node at (885,625) {2};
+\node at (1160,575) {5}; \node at (1012,662) {1};
+\node[font=\small] at (1030,445) {555(2)};
+\draw (1193,370) -- (1265,370);
+\node[anchor=west] at (1265,370) {$v_{O2}$};
+\draw (1193,570) -- (1265,570) -- (1265,710);
+\draw[line width=0.9pt] (1230,710) -- (1300,710) (1230,724) -- (1300,724);
+\draw (1265,724) -- (1265,805) -- (1012,805);
+\node at (1150,775) {0.01$\mu$F};
+\draw (1012,698) -- (1012,840);
+\jdot{(1012,805)}
+\draw[line width=0.9pt] (979,840) -- (1045,840);
+\end{tikzpicture}
+
+图 12-2
+\end{minipage}
+
+\bigskip
+\begin{tikzpicture}[x=0.3cm,y=0.28cm,line width=0.6pt,>={Stealth[length=5pt]}]
+\draw[->] (0,0) -- (22.5,0);
+\draw[->] (0,0) -- (0,6.6);
+\node[anchor=south] at (0,6.6) {$v_I\,/\,\mathrm{V}$};
+\node[anchor=west] at (22.6,0) {$t\,/\,\mathrm{ms}$};
+\draw (0,0) -- (5,5) -- (10,0) -- (15,5) -- (20,0);
+\draw[dashed,line width=1.3pt] (0,5) -- (21,5);
+\draw[dashed,line width=1.3pt] (5,5) -- (5,0) (15,5) -- (15,0);
+\node[anchor=east] at (0,5) {5};
+\foreach \t in {0,5,10,15,20} \node[anchor=north] at (\t,-0.1) {\t};
+\begin{scope}[yshift=-2.8cm]
+\draw[->] (0,0) -- (22.5,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,4.6);
+\node[anchor=east] at (0,4.4) {$v_{O1}$};
+\end{scope}
+\begin{scope}[yshift=-5.1cm]
+\draw[->] (0,0) -- (22.5,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,4.6);
+\node[anchor=east] at (0,4.4) {$v_{O2}$};
+\end{scope}
+\end{tikzpicture}
+
+图 12-3
+\end{center}
+\end{examq}
+
+% ---------------------------------------------------------------- 13
+\item
+\begin{examq}
+（8 分）某体育学校男生体能测试规定，3000 米跑必须达标（10 分钟以内），同时以下三项至少两项达标：引体向上 20 个、立定跳远 2.5 米、100 米短跑 12 秒。针对该规则试对问题进行逻辑抽象并设计体测合格判定电路，给出：
+\begin{enumerate}[label=（\arabic*）]
+\item 真值表；
+\item 逻辑函数式（最简与或式）；
+\item 以与非门画出该逻辑电路图。
+\end{enumerate}
+\end{examq}
+
+% ---------------------------------------------------------------- 14
+\item
+\begin{examq}
+（16 分）试使用上升沿触发的 T 触发器设计一同步时序逻辑电路，要求：该电路可实现带进位输出的 10 进制计数器功能，状态编码采用 4 位格雷码（限定选取从 0000 起始的连续的 10 个代码），4 位码统一用 $Q_3Q_2Q_1Q_0$ 表示，其中 $Q_3$ 为最高位。
+\begin{enumerate}[label=（\arabic*）]
+\item 列出状态转换表；
+\item 写出满足自启动要求的驱动方程、状态方程和输出方程；
+\item 画出完整电路图。
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+\end{document}

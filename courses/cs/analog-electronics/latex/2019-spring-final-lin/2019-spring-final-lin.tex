@@ -1,0 +1,323 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 本卷追加：电路作图样式 ===
+\ctikzset{
+  european resistors,
+  bipoles/length=1.0cm,
+  resistors/scale=0.75,
+  capacitors/scale=0.75,
+  inductors/scale=0.75,
+  sources/scale=0.8,
+  transistors/scale=0.95,
+  amplifiers/scale=1.1,
+  label/align=straight,
+}
+\newcommand{\blank}{\underline{\hspace{1.6cm}}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期线性电子线路期末试卷（回忆版）}
+
+\section*{一、填空题}
+\begin{enumerate}[label=\arabic*、]
+\item
+\begin{examq}
+N 型半导体的多数载流子为\blank，其中空穴浓度随温度升高而\blank。
+\end{examq}
+
+\item
+\begin{examq}
+某放大器的电压增益函数为 \mbox{$A_V(S) = \dfrac{5\times 10^5}{(s+5)^2(S+100)}$}，则增益为\blank，上截止频率为\blank，下截止频率为\blank。
+\end{examq}
+
+\item
+\begin{examq}
+室温下，在二极管两端加反向电压 0.5\,V 时，测得流过二极管的电流为 $10\,\mathrm{pA}$。若在二极管上加正向电压 $0.65\,\mathrm{V}$，则流过二极管的电流大小为\blank。
+\end{examq}
+
+\item
+\begin{examq}
+两个放大电路都是由单极三级管基本组态构成。已知它们的电压增益分别为 20 倍和 0.95 倍，则可知它们的接发分别是\blank，\blank。
+\end{examq}
+
+\item
+\begin{examq}
+放大器由性能完全相同的三级组成，各单极电压增压的下截止频率为 $100\,\mathrm{Hz}$，上截止频率为 $20\,\mathrm{kHz}$，则放大器总电压增益的下截止频率为\blank，上截止频率为\blank。
+\end{examq}
+
+\item
+\begin{examq}
+理想运放的输入失调电流 $\mathrm{I_{os}}$ 为\blank，输入阻抗 $\mathrm{R_i}$ 为\blank。
+\end{examq}
+
+\item
+\begin{examq}
+某放大电路负载开路时，测得期输出电压为 $4\,\mathrm{V}$，接上 $2\,\mathrm{k}\Omega$ 负载后，输出电压为 $2\,\mathrm{V}$，则该放大电路的输出电阻为\blank。
+\end{examq}
+\end{enumerate}
+
+\begin{enumerate}[label=\chinese*、, start=2, leftmargin=*]
+\item
+\begin{examq}
+已知 BJT 的 $\beta = 80, \mathrm{V_{BE}} = 0.7\,\mathrm{V}$，饱和时 $\mathrm{V_{BC}} = 0.4\,\mathrm{V}$。试分析当开关 S 分别置于 1，2，3 个位置时，BJT 工作在哪个区域，并求出集电极电流 $\mathrm{I_C}$
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % 上、下母线
+  \draw (0,6) -- (6,6);
+  \draw (0,0) -- (6,0);
+  % 三个上拉电阻
+  \draw (0,6) to[R, l=$400\,\mathrm{k}\Omega$] (0,3.9) -- (0,3.6) node[ocirc]{} node[left=2pt]{2};
+  \draw (1.7,6) to[R, l=$40\,\mathrm{k}\Omega$] (1.7,3.9) -- (1.7,3.6) node[ocirc]{} node[right=2pt]{1};
+  \node[npn, anchor=C](Q) at (3.6,3.6) {};
+  \draw (3.6,6) to[R, l=$3\,\mathrm{k}\Omega$] (3.6,3.9) -- (Q.C);
+  % 开关 S
+  \draw (Q.B) -- ($(Q.B)+(-0.6,0)$) coordinate (S);
+  \draw (S) -- (0.45,3.55) node[ocirc]{};
+  \node[below] at (S) {$S$};
+  % 第 3 位置：电阻与 12 V 电池
+  \draw (0,0) to[battery1, l_=$12\,\mathrm{V}$] (0,1.1) to[R] (0,2.7) node[ocirc]{} node[left=2pt]{3};
+  % 发射极接地
+  \draw (Q.E) -- (Q.E |- 0,0) -- ++(0,-0.3) node[rground]{};
+  % 集电极电源
+  \draw (6,6) to[battery1, l=$12\,\mathrm{V}$] (6,0);
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+J-FET 构成的共栅组态放大电路如图。$g_m = 2\,\mathrm{mA/V}, \mathrm{r_{ds}} = 20\,\mathrm{k}\Omega$，电路中 $\mathrm{R_D} = 2\,\mathrm{k}\Omega, \mathrm{R_S} = 500\,\Omega, \mathrm{R_L} = 2\,\mathrm{k}\Omega$。求电压增益、输入阻抗和输出阻抗。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[njfet, anchor=G](J) at (2.6,3.0) {};
+  % V_DD 母线
+  \draw (1.5,5.2) -- (4.9,5.2) node[ocirc]{} node[right]{$V_{DD}$};
+  % 栅极偏置与 C1
+  \draw (1.5,5.2) to[R, l=$R_1$] (1.5,3.0) node[circ]{} -- (J.G);
+  \draw (1.5,3.0) to[R, l=$R_2$] (1.5,0);
+  \draw (1.5,3.0) -- (0,3.0) to[C, l_=$C_1$] (0,0);
+  % 漏极
+  \draw (J.D) -- (J.D |- 0,4.2) coordinate (DN);
+  \draw (DN) to[R, l_=$R_D$] (J.D |- 0,5.2);
+  \draw (DN) to[C, l=$C_3$] (7.0,4.2) -- (7.8,4.2) node[ocirc]{} node[right]{$V_o$};
+  \node[circ] at (7.0,4.2) {};
+  \draw (7.0,4.2) to[R, l=$R_L$] (7.0,0);
+  % 源极
+  \draw (J.S) -- (J.S |- 0,2.2) coordinate (SN);
+  \draw (SN) to[R, l=$R_3$] (SN |- 0,0);
+  \draw (SN) to[C, l=$C_2$] (4.9,2.2) node[circ]{} node[below=2pt]{$V_i$}
+        to[R] (6.3,2.2) node[ocirc]{} node[above=2pt]{$V_s$};
+  % 地
+  \draw (0,0) -- (7.0,0);
+  \draw (SN |- 0,0) -- ++(0,-0.3) node[rground]{};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+差分放大电路如图。所有 BJT 参数相同 $\mathrm{V_{BE}} = 0.7\,\mathrm{V}, \beta = 50, \mathrm{h_{ie}} = 800\,\Omega, \mathrm{r_c'} = \infty$
+\begin{enumerate}[label=（\arabic*）]
+\item 求各管集电极电流；
+\item 若 $V_i = 20\,\mathrm{mV}$，求输出电压 $V_o$
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % +12 V 母线与集电极电阻
+  \draw (1,6) -- (6.2,6) node[ocirc]{} node[right]{$12\,\mathrm{V}$};
+  \draw (1,6) to[R, l=$3\,\mathrm{k}\Omega$] (1,4.6) node[circ]{};
+  \draw (4.6,6) to[R, l=$3\,\mathrm{k}\Omega$] (4.6,4.6) node[circ]{};
+  \draw (1,4.6) -- (2.0,4.6) node[ocirc]{};
+  \draw (3.6,4.6) node[ocirc]{} -- (4.6,4.6);
+  \node at (2.8,4.6) {$+\ V_o\ -$};
+  % 差分对 T1、T2
+  \node[npn, anchor=C](T1) at (1,4.6) {};
+  \node[npn, xscale=-1, anchor=C](T2) at (4.6,4.6) {};
+  \node at ($(T1.center)+(0.6,0.1)$) {$T_1$};
+  \node at ($(T2.center)+(-0.6,0.1)$) {$T_2$};
+  \draw (T1.B) -- ++(-0.8,0) node[ocirc]{} node[left]{$V_i$};
+  \draw (T2.B) -- ++(0.7,0) -- ++(0,-0.35) node[rground]{};
+  \draw (T1.E) -- (1,2.6) -- (4.6,2.6) -- (T2.E);
+  % 电流源 T3、右下晶体管
+  \node[npn, xscale=-1, anchor=C](T3) at (2.8,1.0) {};
+  \node[npn, anchor=B](T4) at ($(T3.B)+(1.6,0)$) {};
+  \node at ($(T3.center)+(-0.65,0.1)$) {$T_3$};
+  \node at ($(T4.center)+(0.6,0.1)$) {$T_1$};
+  \draw (2.8,2.6) node[circ]{} -- (T3.C);
+  \draw (T3.B) -- (T4.B);
+  \draw ($(T3.B)!0.5!(T4.B)$) node[circ]{} -- ++(0,1.4) coordinate (TB) -- (TB -| T4.C) -- (T4.C);
+  \draw (TB -| T4.C) to[R, l=$3\,\mathrm{k}\Omega$] ++(1.5,0) -- ++(0,-0.3) node[rground]{};
+  \draw (T3.E) to[R, l=$1\,\mathrm{k}\Omega$] (T3.E |- 0,-2.0);
+  \draw (T4.E) to[R, l=$1\,\mathrm{k}\Omega$] (T4.E |- 0,-2.0);
+  \draw (T3.E |- 0,-2.0) -- (6.2,-2.0) node[ocirc]{} node[right]{$-12\,\mathrm{V}$};
+\end{circuitikz}
+
+{\small （图中右下方晶体管原卷标为 $T_1$，原文如此。）}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+右图所示电路所有 BJT 均工作在线性区，放大器满足深度负反馈条件，判断反馈类型并求出闭环增益。
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  % +Vcc 母线
+  \draw (1.2,6) -- (8.4,6) node[ocirc]{} node[right]{$+V_{cc}$};
+  % 差分对
+  \node[npn, anchor=C](Q1) at (1.2,3.9) {};
+  \node[npn, xscale=-1, anchor=C](Q2) at (3.4,3.9) {};
+  \draw (1.2,6) to[R, l_=$R_{C1}$] (1.2,4.4) -- (Q1.C);
+  \draw (3.4,6) to[R, l=$R_{C2}$] (3.4,4.4) -- (Q2.C);
+  \draw (Q1.B) -- ++(-0.8,0) node[ocirc]{} node[left]{$V_i$};
+  % 左集电极到 PNP 基极（跨越右集电极引线）
+  \node[pnp, anchor=B](Q3) at (6.8,4.4) {};
+  \draw (1.2,4.4) node[circ]{} -- (3.2,4.4) arc (180:0:0.2) -- (Q3.B);
+  \draw (Q3.E) -- (Q3.E |- 0,6);
+  \draw (Q3.C) -- (Q3.C |- Q2.B) node[circ](VO){} -- ++(1.0,0) node[ocirc]{} node[right]{$V_o$};
+  % 反馈网络
+  \draw (Q2.B) -- (4.9,0 |- Q2.B) node[circ](FB){} to[R, l_=$R_2$] (VO);
+  \draw (FB) to[R, l_=$R_3$] (4.9,1.2) node[rground]{};
+  \draw (VO) to[R, l=$R_1$] (VO |- 0,0);
+  % 尾电流源
+  \draw (Q1.E) -- (1.2,2.2) -- (3.4,2.2) -- (Q2.E);
+  \draw (2.3,2.2) to[american controlled current source, l=$I_o$] (2.3,0);
+  \draw (2.3,0) -- (8.4,0) node[ocirc]{} node[right]{$-V_{cc}$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+已知理想运放工作与线性区，求出图 (a)，图 (b) 中 $A_V = \dfrac{V_o}{V_i}$ 的表达式
+
+\begin{center}
+\begin{circuitikz}[font=\small]
+  \node[op amp](A) at (4.6,-0.42) {};
+  \node at ($(A.center)+(0.1,0)$) {$A$};
+  \draw (-0.6,0 |- A.-) node[ocirc]{} node[left]{$V_i$} to[R, l=$R_1$] (1.4,0 |- A.-) node[circ](N){} to[R, l=$R_3$] (A.-);
+  \draw (N) to[R, l=$R_2$] (1.4,-2.2) node[rground]{};
+  \draw (A.+) -- (2.8,0 |- A.+) to[R, l=$R_p$] (2.8,-2.2) node[rground]{};
+  \draw (A.out) to[R, l=$R_5$] (7.4,0 |- A.out) node[circ](M){} to[R, l=$R_6$] (9.2,0 |- A.out) node[ocirc]{} node[right]{$V_o$};
+  \draw (N) -- (1.4,1.2) to[R, l=$R_4$] (7.4,1.2) -- (M);
+  \node at (4.6,-2.9) {(a)};
+\end{circuitikz}
+
+\vspace{1em}
+\begin{circuitikz}[font=\small]
+  \node[op amp](A) at (3.9,0) {};
+  \node at ($(A.center)+(0.1,0)$) {$A$};
+  \draw (-0.6,0) node[ocirc]{} node[left]{$V_i$} -- (0.2,0) node[circ]{};
+  \draw (0.2,0) -- (0.2,0 |- A.-) to[R, l=$R$] (2.5,0 |- A.-) node[circ](NM){} -- (A.-);
+  \draw (0.2,0) -- (0.2,0 |- A.+) to[R, l=$R$] (2.5,0 |- A.+) coordinate (NP) -- (A.+);
+  \draw (NP) to[C, l=$C$] (2.5,-1.7) node[rground]{};
+  \draw (NM) -- (2.5,1.4) to[R, l=$R$] (5.4,1.4) -- (5.4,0) node[circ]{};
+  \draw (A.out) -- (6.2,0) node[ocirc]{} node[right]{$V_o$};
+  \node at (3.9,-2.4) {(b)};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+已知运放内部电路共有三个极点，第一个极点的转角频率为 $\omega_1 = 10^6\,\mathrm{rad/s}$，第二、第三个极点转角频率相同为 $\omega_2 = 10^8\,\mathrm{rad/s}$，运放的中频开环电压增益为 $80\,\mathrm{dB}$
+\begin{enumerate}[label=（\arabic*）]
+\item 写出该运放的电压传递函数 $A_V(S)$
+\item 运放加纯电阻负反馈网络，求运放电路稳定工作时最大的反馈系数 $\mathrm{F_{0max}}$
+\item 运放加纯电阻负反馈网络，要求电路由 $45^\circ$ 的相位裕量，求此时的反馈系数 $\mathrm{F_0}$
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

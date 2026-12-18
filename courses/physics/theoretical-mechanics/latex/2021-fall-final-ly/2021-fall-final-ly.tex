@@ -1,0 +1,151 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\ExamTitle{2021 年秋季学期理论力学期末试卷（回忆版）}
+
+{\small 说明：本回忆版（LY 班）仅存第一、二、六题。}
+
+\begin{enumerate}
+\item[一、]
+\begin{examq}
+如图，一质量为$M$的三角劈置于光滑地面上，斜面上放置有一个质量为$m$的小物块。整个系统中没有阻力，主动力仅有重力。如图取$r,s$：
+
+(1) 以$r,s$为广义坐标，写出该系统的拉格朗日函数。
+
+(2) 已知$r(t=0)=0$，$s(t=0)=s_0$，系统从静止开始运动，求运动$s(t)$。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[-Stealth] (-0.3,0)--(5.4,0) node[below] {$x$};
+\draw[-Stealth] (0,-0.3)--(0,2.6) node[left] {$y$};
+\draw[thick,blue!70!black] (0.7,0)--(4.0,0)--(4.0,1.6)--cycle;
+\begin{scope}[shift={(0.7,0)},rotate=25.87]
+\draw (2.5,0) rectangle (2.9,0.4);
+\draw (0,0.06) rectangle (2.5,0.14);
+\draw (1.25,0.14)--(1.25,0.22) node[above] {$s$};
+\end{scope}
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (0,-0.08)--(0.7,-0.08) node[midway,below=3pt] {$r$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item[二、]
+\begin{examq}
+一带电粒子在势场$\varphi(r,\theta)=r^2$中做平面运动，$(r,\theta)$为极坐标。
+
+(1) 以$(r,\theta)$为广义坐标，写出该系统的拉格朗日方程。
+
+(2) 已知$r(t=0)=1$，$\theta(t=0)=0$，$\dot r(t=0)=0$，$\dot\theta(t=0)=1$，求整个运动过程中$r$的极小值与极大值。
+\end{examq}
+
+\item[六、]
+\begin{examq}
+如图，一个质量为$m$，半径为$R$的均匀球，已知转动惯量为$0.4mR^2$，在其球心对图示竖直轴的垂线处有一个连杆，连杆长度为$R$。球通过该连杆与轴相连，并绕轴旋转，角速度为$\omega_0$。又已知该球落在地面上，绕图示圆做纯滚动。
+
+(1) 写出该体系的拉格朗日方程。
+
+(2) 通过求该球受到的力矩，计算地面对该球的支持力。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[gray!20] (-2.4,-0.6)--(3.0,-0.6)--(2.6,0.55)--(-2.0,0.55)--cycle;
+\draw[thick,dashed] (0,0) ellipse (1.6 and 0.35);
+\draw[blue,thick] (0,-1.4)--(0,-0.35);
+\draw[blue,thick,dashed] (0,-0.35)--(0,0.8);
+\draw[blue,thick,-Stealth] (0,0.8)--(0,2.4);
+\draw[very thick] (0,0.8)--(0.8,0.8);
+\fill[blue] (0,0.8) circle (0.06);
+\shade[ball color=gray!60] (1.6,0.8) circle (0.8);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}
