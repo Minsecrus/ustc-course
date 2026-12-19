@@ -1,0 +1,349 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2026 年中国科学技术大学少创班招生入围考试数学试卷（回忆版）}
+
+本试卷共 $20$ 道填空题，每题 $5$ 分，满分 $100$ 分。
+
+\begin{enumerate}[label=\arabic*、]
+\item
+\begin{examq}
+整数 $2026$ 的素因子之和等于 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$1015$。\quad\textbf{解.}\quad $2026 = 2 \times 1013$，而 $1013$ 是素数，所以答案是 $2 + 1013 = 1015$。
+\end{examans}
+
+\item
+\begin{examq}
+若复数 $z, w$ 满足 $z + w = zw = 2$，则 $\bar{z}w + z\bar{w} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$0$。\quad\textbf{解.}\quad 由韦达定理易见 $z, w$ 是方程 $x^2 - 2x + 2 = 0$ 的两根，因此它们分别为 $1 \pm \ii$，直接计算即可。
+\end{examans}
+
+\item
+\begin{examq}
+若 $\tan\theta = 3$，则 $\dfrac{\cos\theta}{\sin\left(\frac{\pi}{3} - \theta\right)} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{2}{\sqrt{3} - 3}$。\quad\textbf{解.}\quad 直接计算即可：
+\[
+\text{原式} = \frac{\cos\theta}{\frac{\sqrt{3}}{2}\cos\theta - \frac{1}{2}\sin\theta} \xlongequal{\text{除以 }\cos\theta} \frac{2}{\sqrt{3} - \tan\theta} = \frac{2}{\sqrt{3} - 3}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+若复数集 $A = \{1, x, y\}$ 与 $B = \{x^2, xy, y^2\}$ 相等，则 $x^{2026} + y^{2026} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$-1$。\quad\textbf{证明.}\quad 据题意，一共三种情况：$x^2 = 1$ 或 $y^2 = 1$ 或 $xy = 1$。直接验证可得前面两种情况无解，对第三种情况有 $A = \{1, x, 1/x\}$，$B = \{x^2, 1, 1/x^2\}$。要使二者相等，则 $x^3 = 1$。解得 $\{x, 1/x\} = \{\omega, \omega^2\}$，其中 $\omega$ 是三次单位根，进而 $\omega^3 = 1$。所以
+\[
+x^{2026} + y^{2026} = \omega^{2026} + \omega^{4052} \xlongequal{\omega^3 = 1} \omega^1 + \omega^2 = -1.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+向量 $\vec{a}, \vec{b}$ 满足 $|\vec{a}| = 2,\ |\vec{b}| = 1,\ (\vec{a} - \vec{b}) \perp \vec{b}$，则 $\vec{a}$ 与 $\vec{a} + \vec{b}$ 的夹角余弦值为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\dfrac{5\sqrt{7}}{14}$。\quad\textbf{解.}\quad 据条件 $(\vec{a} - \vec{b}) \perp \vec{b}$ 有 $\vec{a} \cdot \vec{b} = |\vec{b}|^2 = 1$，所以 $\vec{a}, \vec{b}$ 夹角为 $60^\circ$，此时可不妨设（直接计算也可以）$\vec{a} = (1, \sqrt{3}),\ \vec{b} = (1, 0)$，然后直接计算即可。
+\end{examans}
+
+\item
+\begin{examq}
+设 $a \in \R$，$f(x) = (x - 2a)^2 + 1$。若存在 $\mu \in \R$ 使得 $f([a, a + 2]) = [\mu, \mu + 2]$，则 $a$ 的取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$a = \sqrt{2}$ 或 $2 - \sqrt{2}$。\quad\textbf{证明.}\quad 只需讨论对称轴 $x = 2a$ 的位置与区间 $[a, a + 2]$ 位置关系，分三种情况。
+\begin{itemize}
+\item 对称轴在区间右边，即 $2a \geqslant a + 2 \Rightarrow a \geqslant 2$。此时 $f$ 在 $[a, a + 2]$ 递减，故最小值为 $f(a + 2) = \mu$，最大值为 $f(a) = \mu + 2$，代入函数表达式计算解得 $a = 3/2$，不符合此时的范围。
+\item 对称轴在区间左边，即 $2a \leqslant a \Rightarrow a \leqslant 0$。此时 $f$ 在 $[a, a + 2]$ 递增，故最小值为 $f(a) = \mu$，最大值为 $f(a + 2) = \mu + 2$，代入函数表达式计算解得 $a = 1/2$，不符合此时的范围。
+\item 对称轴严格在区间内部（即 $a < 2a < a + 2 \Rightarrow 0 < a < 2$）。此时函数 $f(x)$ 在 $x = 2a$ 处取得极小值，也是整个区间上的最小值。所以最小值 $\mu = f(2a) = 1$，这样值域区间的最大值必须为 $\mu + 2 = 3$。此时考虑两种情况：
+\begin{itemize}
+\item 当 $f(a) \geqslant f(a + 2)$ 时，最大值为 $f(a)$，此时代入函数表达式可解得 $a = \pm\sqrt{2}$，然后舍去负的。
+\item 当 $f(a) < f(a + 2)$ 时，最大值为 $f(a + 2)$，此时代入函数表达式可解得 $a = 2 \pm \sqrt{2}$，然后舍去 $2 + \sqrt{2}$。
+\end{itemize}
+\end{itemize}
+综上所述，只有 $a = \sqrt{2},\ 2 - \sqrt{2}$ 符合题意。
+\end{examans}
+
+\item
+\begin{examq}
+若对于任意实数 $x$，不等式 $\cos 2x + a\sin x - 2a < 3$ 恒成立，则实数 $a$ 的取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$a > 8 - 4\sqrt{5}$。\quad\textbf{解.}\quad 令 $t = \sin x$，则 $\cos 2x = 1 - 2t^2$。现在相当于已知：$1 - 2t^2 + at - 2a < 3$，即 $a(t - 2) < 2 + 2t^2$ 对全体 $t \in [-1, 1]$ 恒成立。因为 $t - 2 < 0$，所以得到 $a > \frac{2t^2 + 2}{t - 2}$ 对全体 $t \in [-1, 1]$ 恒成立。此时只要算出右边的最大值即可。现在化简
+\[
+\frac{2t^2 + 2}{t - 2} = \frac{(2t^2 - 8t + 8) + 8(t - 2) + 10}{t - 2} = 2(t - 2) + \frac{10}{t - 2} + 8.
+\]
+而 $t - 2 < 0$，所以上式最大值在 $2(t - 2) = \frac{10}{t - 2}$ 时取到，也就是 $t = 2 - \sqrt{5}$ 时（另一个 $t$ 要舍去），此时右边的值为 $8 - 4\sqrt{5}$。所以答案是 $a > 8 - 4\sqrt{5}$。
+\end{examans}
+
+\item
+\begin{examq}
+若方程 $\e^x - ax^2 = 0$ 仅有一个实根，则实数 $a$ 的取值范围 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$0 < a < \dfrac{\e^2}{4}$。\quad\textbf{解.}\quad 显然 $x \neq 0$，因此考虑 $f(x) = \e^x / x^2$ 这个函数，我们需要找水平直线 $y = a$ 与 $y = f(x)$ 只有一个交点的条件。求导得 $f'(x) = x^{-3}\e^x(x - 2)$。因此导数为零当且仅当 $x = 2$，且 $x < 0$ 时 $f$ 单增，$\lim\limits_{x \to -\infty} f(x) = 0$，$\lim\limits_{x \to 0^-} f(x) = +\infty$；$0 < x < 2$ 时 $f$ 单减；$x > 2$ 时 $f$ 单增，且 $\lim\limits_{x \to +\infty} f(x) = +\infty$。
+
+画图即可判断 $0 < a < \frac{\e^2}{4}$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $a_1 = 1,\ a_{n+1} = \mu a_n^2 + 1$。若数列 $\{a_n\}$ 无上界，则实数 $\mu$ 的取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\mu > 1/4$。\quad\textbf{解.}\quad 只需考察这个数列何时没有不动点。若 $x$ 是不动点，则 $x = \mu x^2 + 1$ 有实数解，得到 $\mu \leqslant 1/4$。因此要让数列无界，就必须 $\mu > 1/4$，此时 $\mu x^2 + 1 > x$ 恒成立，说明 $\{a_n\}$ 严格递增，而 $a_1 = 1$ 落在不动点之内（此时若 $\mu = 1/4$ 则 $a_n \to 2$），因此最终答案是 $\mu > 1/4$。\ExamNote{当 $\mu \le 0$ 时虽存在不动点，但 $a_{n+1} = \mu a_n^2 + 1 \le 1$ 仍有上界，结论 $\mu > 1/4$ 不变}
+\end{examans}
+
+\item
+\begin{examq}
+在单位正方形内部随机取一点，然后以该点为圆心画一个单位圆，以 $X$ 表示落在该圆内的正方形顶点个数，则 $\mathbb{E}X = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\pi$。\quad\textbf{解.}\quad 设单位正方形顶点为 $V_1(0, 0),\ V_2(1, 0),\ V_3(1, 1),\ V_4(0, 1)$。圆心坐标为 $P(x, y)$，其中 $x, y \in [0, 1]$。顶点 $V_i$ 落在圆心为 $P$、半径为 $1$ 的圆内的条件是 $|PV_i| < 1$。设 $X_i$ 为第 $i$ 个顶点是否在圆内的指示变量，然后令 $X = X_1 + X_2 + X_3 + X_4$。
+
+先计算单个顶点的概率 $\mathbb{E}(X_i) = \mathbb{P}(V_i \text{ 在圆内})$，对 $V_1(0, 0)$：条件是 $\sqrt{(x - 0)^2 + (y - 0)^2} \leqslant 1 \Longrightarrow x^2 + y^2 \leqslant 1$。在单位正方形内，满足此条件的面积是一个半径为 $1$ 的四分之一圆，因此 $\mathbb{P}(V_1 \text{ 在圆内}) = \pi / 4$，这对其它顶点同样成立，因此加起来数学期望是 $4 \times (\pi / 4) = \pi$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $a \in \R$。若命题 A：“以 $x$ 为未知数的方程 $x^2 - 2ax + 1 = 0$ 有两个不同实根”和命题 B：“$|a| + |a - 1| \leqslant 2$”有且仅有一个命题正确，则 $a$ 的取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$(-\infty, -1) \cup \left[-\frac{1}{2}, 1\right] \cup \left(\frac{3}{2}, +\infty\right)$。\quad\textbf{解.}\quad 直接计算可得
+\begin{itemize}
+\item A 为真命题 $\Leftrightarrow |a| > 1$。
+\item B 为真命题 $\Leftrightarrow -1/2 \leqslant a \leqslant 3/2$。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+设 $A = \{(x, y) : x, y \in \Z,\ 1949x + 2026y = 1\}$，则 $\min\{|x| : (x, y) \in A\} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$421$。\quad\textbf{解.}\quad 用辗转相除法求解即可：$2026 = 1 \times 1949 + 77$，$1949 = 25 \times 77 + 24$，$77 = 3 \times 24 + 5$，$24 = 4 \times 5 + 4$，$5 = 1 \times 4 + 1$。然后寻找裴蜀定理的特解：
+\begin{align*}
+1 &= 5 - 4 = 5 - (24 - 4 \times 5) = 5 \times 5 - 24 \\
+  &= 5 \times (77 - 3 \times 24) - 24 = 5 \times 77 - 16 \times 24 \\
+  &= 5 \times 77 - 16 \times (1949 - 25 \times 77) = 405 \times 77 - 16 \times 1949 \\
+  &= 405 \times (2026 - 1949) - 16 \times 1949 = 405 \times 2026 - 421 \times 1949.
+\end{align*}
+所以 $1949 \times (-421) + 2026 \times 405 = 1$，特解为 $x_0 = -421,\ y_0 = 405$。所以方程的通解为 $x = -421 + 2026k$（$k \in \Z$）。因此绝对值最小的 $|x|$ 即为 $421$。
+\end{examans}
+
+\item
+\begin{examq}
+已知数列 $a_n = 1 + 2 + \cdots + n$（$n \ge 1$），若将 $\{a_n\}$ 中被 $3$ 整除的数依次排列，所得数列记为 $\{b_n\}$，则 $b_1 + b_2 + \cdots + b_{2n} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{3n(n + 1)(2n + 1)}{2}$。\quad\textbf{解.}\quad 首先算得 $a_n = \frac{n(n + 1)}{2}$，直接看出（或者找规律）知 $3 \mid a_n \Leftrightarrow n = 3k - 1$ 或 $n = 3k$。于是
+\[
+b_1 + b_2 + \cdots + b_{2n-1} + b_{2n} = \sum_{k=1}^{n} (a_{3k-1} + a_{3k}) = \sum_{k=1}^{n} 9k^2 = \frac{3n(n + 1)(2n + 1)}{2}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+不等式 $x^2 + \sqrt{1 - x} \leqslant 1$ 的解集是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\left[0, \frac{\sqrt{5} - 1}{2}\right] \cup \{1\}$。\quad\textbf{解.}\quad 令 $t = \sqrt{1 - x}$ 去掉无理项，得到 $(1 - t^2)^2 + t \leqslant 1$，整理得 $t(t^3 - 2t + 1) \leqslant 0$，有如下两种可能性：
+\begin{itemize}
+\item $t = 0$，不等式化为 $0 \leqslant 0$，结论平凡，符合题意，此时 $x = 1$。
+\item $0 < t \leqslant 1$（这是由 $t$ 的定义要求的），不等式化为 $t^3 - 2t + 1 \leqslant 0$，左边因式分解为 $(t - 1)(t^2 + t - 1) \leqslant 0$，又因为 $t \in (0, 1]$，所以可解得 $t \in \left[\frac{\sqrt{5} - 1}{2}, 1\right]$，对应 $x$ 的范围为 $\left[0, \frac{\sqrt{5} - 1}{2}\right]$。
+\end{itemize}
+综上，不等式解集为 $\left[0, \frac{\sqrt{5} - 1}{2}\right] \cup \{1\}$。
+\end{examans}
+
+\item
+\begin{examq}
+已知 $x^2 + 2axy + 3y^2 + 2x + 6y + 4 > 0$ 对所有 $x, y \in \R$ 成立，则 $a$ 的取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$0 < a < 3/2$。\quad\textbf{解.}\quad 将不等式看作关于 $x$ 的一元二次不等式：$x^2 + 2(ay + 1)x + (3y^2 + 6y + 4) > 0$。先看关于变量 $x$ 的判别式
+\[
+\Delta_x = [2(ay + 1)]^2 - 4 \times 1 \times (3y^2 + 6y + 4) < 0 \Longrightarrow (a^2 - 3)y^2 + 2(a - 3)y - 3 < 0.
+\]
+要使该式成立，则必须 $a^2 - 3 < 0$ 且关于变量 $y$ 的判别式小于 $0$，即
+\[
+\Delta_y = [2(a - 3)]^2 - 4(a^2 - 3)(-3) < 0.
+\]
+计算可得 $0 < a < 3/2$。
+\end{examans}
+
+\item
+\begin{examq}
+若函数 $f(x)$（$x \in \R$）在 $x = 1$ 处的切线经过点 $(2, 0)$，则函数 $g(x) = \dfrac{f(x)}{x - 2}$ 在 $x = 1$ 的导数等于 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$0$。\quad\textbf{解.}\quad 切线方程为 $y - f(1) = f'(1)(x - 1)$，代入 $x = 2,\ y = 0$ 得到 $f'(1) + f(1) = 0$。然后求导得
+\[
+g'(x) = \frac{f'(x)(x - 2) - f(x)}{(x - 2)^2} \Longrightarrow g'(1) = -\bigl(f'(1) + f(1)\bigr) = 0.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设 $A = \{n \in \Z \mid 2 \le n \le 2026,\text{ 且存在 } z \in \C,\ |z| = 1 \text{ 使得 } 1 + z^{n-1} + z^n = 0\}$，则集合 $A$ 的元素个数等于 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$675$。\quad\textbf{解.}\quad 化简条件可得 $z^{n-1}(z + 1) = -1$，两边取模长得到 $|z + 1| = 1$，画图可得 $z$ 的辐角必须为 $2\pi/3 + 2k\pi$ 或 $4\pi/3 + 2k\pi$，也就是说 $z^{n-1} + z^n = \omega^{n-1} + \omega^n = -1$，此时只需讨论两种情况：
+\begin{itemize}
+\item $\omega^{n-1} = \omega,\ \omega^n = \omega^2$，得到 $n \equiv 2 \pmod{3}$。
+\item $\omega^{n-1} = \omega^2,\ \omega^n = \omega$，得到 $3 \mid n$，会得到 $\omega^n = 1$，矛盾。
+\end{itemize}
+所以只需要找出 $2 \leqslant n \leqslant 2026$ 中模 $3$ 余 $2$ 的正整数有多少个，经计算是 $675$ 个。
+\end{examans}
+
+\item
+\begin{examq}
+设 $m$ 为正整数，若方程 $3x^3 - 9x^2 + m = 0$ 的根都是有理数，则 $m = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$12$。\quad\textbf{解.}\quad 令 $y = 3x$，得到首一的整系数多项式 $y^3 - 9y^2 + 9m = 0$，据因式定理知（因为 $m$ 是整数）这个方程的有理根一定是整数根。据韦达定理，该方程三个复根满足
+\[
+y_1 + y_2 + y_3 = 9, \qquad y_1y_2 + y_2y_3 + y_3y_1 = 0, \qquad y_1y_2y_3 = -9m.
+\]
+计算可得 $y_1^2 + y_2^2 + y_3^2 = 81$。而三个完全平方加起来为 $81$ 只可能是 $81 + 0 + 0$ 或 $36 + 36 + 9$，\ExamErrata{原文漏列 $64 + 16 + 1 = 81$ 与 $49 + 16 + 16 = 81$ 两种情形，但正负号组合均无法满足 $y_1 + y_2 + y_3 = 9$，故不影响最终结论 $m = 12$}而 $m$ 是正整数所以不可能有根为零，因此结合 $y_1 + y_2 + y_3 = 9$ 可判定：三根为 $6, 6, -3$，故 $-9m = -108$，得到 $m = 12$。
+\end{examans}
+
+\item
+\begin{examq}
+将一个 $n$ 边形的每个顶点随机染成红、蓝、黄三种颜色之一，且要求相邻顶点的颜色不同，则可能的染色方式有 \underline{\hspace{2cm}} 种。
+\end{examq}
+\begin{examans}
+$2^n + 2(-1)^n$。\quad\textbf{解.}\quad 设染一个包含 $n$ 个顶点的环 $C_n$，使用 $3$ 种颜色，满足相邻不同色的方法数为 $P_n$。接下来构造递推式：考虑一条有 $n$ 个顶点的线段（链），第一个点有 $3$ 种选法，后续每个点为了与前一个不同色，只有 $2$ 种选法。所以线段的染色总数为 $3 \times 2^{n-1}$。在这 $3 \times 2^{n-1}$ 种染色中，包含两种情况：
+\begin{itemize}
+\item 第一点和第 $n$ 点颜色不同（这正是我们要的闭合环 $C_n$ 的染色数 $P_n$）；
+\item 第一点和第 $n$ 点颜色相同（此时如果把这两个点“捏”在一起，它就等效于一个长度为 $n - 1$ 的环 $C_{n-1}$，所以方法数是 $P_{n-1}$）。
+\end{itemize}
+据此可得 $P_n + P_{n-1} = 3 \times 2^{n-1}$。滚动角标可得 $P_{n+1} + P_n = 3 \times 2^n = 2P_n + 2P_{n-1}$，进而得到齐次线性递推数列 $P_{n+1} - P_n - 2P_{n-1} = 0$，特征根为 $2, -1$，因此假设 $P_n = A \times 2^n + B \times (-1)^n$。因为 $P_2 = P_3 = 6$，所以 $A = B = 2$。
+\end{examans}
+
+\item
+\begin{examq}
+给定 $5$ 个正整数，从中任取 $4$ 个数求和，所得的所有和数构成集合 $\{86, 92, 96, 98\}$，则原来的五个整数是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$18, 20, 24, 24, 30$ 或 $19, 21, 21, 25, 31$。\quad\textbf{解.}\quad 据题意知，有且仅有两个数相等（否则给定集合有 $5$ 个数）。设这 $5$ 个数为 $x_1, x_2, x_3, x_4, x_5$，令它们的总和为 $S = x_1 + x_2 + x_3 + x_4 + x_5$，任取 $4$ 个数的和，实际上等价于用总和 $S$ 减去未被选中的那个数。所以 $5$ 个和数分别是 $S - x_1,\ S - x_2,\ S - x_3,\ S - x_4,\ S - x_5$。求和可得将 $5$ 个和数相加：
+\[
+(S - x_1) + (S - x_2) + (S - x_3) + (S - x_4) + (S - x_5) = 5S - (x_1 + x_2 + x_3 + x_4 + x_5) = 5S - S = 4S.
+\]
+这说明这 $5$ 个和数的总和必须是 $4$ 的倍数。这 $5$ 个和数由集合 $\{86, 92, 96, 98\}$ 中的 $4$ 个元素，外加其中 $1$ 个重复元素 $Y$ 组成。它们的总和为：
+\[
+4S = 86 + 92 + 96 + 98 + Y = 372 + Y.
+\]
+因为 $4S$ 是 $4$ 的倍数，且 $372 = 4 \times 93$ 也是 $4$ 的倍数，所以 $Y$ 必须是 $4$ 的倍数。在 $\{86, 92, 96, 98\}$ 中，只有 $92$ 和 $96$ 是 $4$ 的倍数。所以我们有两种情况：
+\begin{itemize}
+\item $Y = 92$。此时 $4S = 372 + 92 = 464 \Longrightarrow S = 116$。这 $5$ 个和数分别是 $86, 92, 92, 96, 98$，解得五个正整数是 $18, 20, 24, 24, 30$。
+\item $Y = 96$。此时 $4S = 372 + 96 = 468 \Longrightarrow S = 117$。这 $5$ 个和数分别是 $86, 92, 96, 96, 98$，解得五个正整数是 $19, 21, 21, 25, 31$。
+\end{itemize}
+\end{examans}
+\end{enumerate}
+
+\end{document}

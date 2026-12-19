@@ -1,0 +1,375 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年春季学期实用随机过程期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（14 分）设 $\{X_n, n \ge 1\}$ 和 $\{Y_n, n \ge 1\}$ 是两个独立同分布的随机变量序列，满足 $\mathrm{E}X_1 = \mu_1$，$\mathrm{E}Y_1 = \mu_2$，再设 $N \sim \mathrm{Poisson}(\lambda)$ 且独立于 $\{X_n, Y_n, n \ge 1\}$，求 $\mathrm{Cov}\!\left(\sum_{i=1}^N X_i, \sum_{j=1}^N Y_j\right)$．
+\end{examq}
+\begin{examans}
+$N$ 与 $\{X_n, n \ge 1\}$ 和 $\{Y_n, n \ge 1\}$ 独立，则 $N$ 为停时，由 Wald 方程有
+\begin{align*}
+\mathbb{E}\!\left[\sum_{i=1}^N X_i\right] &= \mathbb{E}[N]\mathbb{E}[X_i] = \lambda\mu_1 \\
+\mathbb{E}\!\left[\sum_{i=1}^N Y_i\right] &= \mathbb{E}[N]\mathbb{E}[Y_i] = \lambda\mu_2
+\end{align*}
+再由独立同分布性和 Wald 方程有
+\begin{align*}
+\mathbb{E}\!\left[\left(\sum_{i=1}^N X_i\right)\left(\sum_{i=1}^N Y_i\right)\right]
+&= \mathbb{E}\!\left[\sum_{i=1}^{N^2} X_i Y_i\right] \\
+&= \mathbb{E}[N^2]\mathbb{E}[X_i Y_i] \\
+&= \mathbb{E}[N^2]\mathbb{E}[X_i]\mathbb{E}[Y_i] \\
+&= (\lambda^2 + \lambda)\mu_1\mu_2
+\end{align*}
+\ExamErrata{原解将二重和 $\sum_{i=1}^N \sum_{j=1}^N X_i Y_j$ 径直改写为 $\sum_{i=1}^{N^2} X_i Y_i$ 并引用 Wald 方程，写法不严谨；严格做法是对 $N$ 取条件期望，在 $\{X_n\}$ 与 $\{Y_n\}$ 相互独立时得 $\mathbb{E}\!\left[\left(\sum_{i=1}^N X_i\right)\left(\sum_{j=1}^N Y_j\right)\right] = \mathbb{E}[N^2]\mu_1\mu_2$。}
+
+最后
+\begin{align*}
+\mathrm{Cov}\!\left(\sum_{i=1}^N X_i, \sum_{j=1}^N Y_j\right)
+&= \mathbb{E}\!\left[\left(\sum_{i=1}^N X_i\right)\left(\sum_{i=1}^N Y_i\right)\right] - \mathbb{E}\!\left[\sum_{i=1}^N X_i\right]\mathbb{E}\!\left[\sum_{i=1}^N Y_i\right] \\
+&= \lambda\mu_1\mu_2
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（总 16 分，每小题 8 分）设 $X_1, \ldots, X_n$ 相互独立，$X_k \sim \mathrm{Exp}(\lambda_k)$，$k = 1, \ldots, n$．
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\mathrm{P}\!\left(X_i = \min\limits_{1 \le j \le n} X_j\right)$；
+\item 求 $\mathrm{P}\!\left(X_i = \min\limits_{1 \le j \le n} X_j \,\middle|\, \min\limits_{1 \le k \le n} X_k > t\right)$，其中 $t > 0$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）
+\[
+\mathrm{P}\!\left(X_i = \min_{1 \le j \le n} X_j\right) = \frac{\lambda_i}{\sum_{j=1}^n \lambda_j}
+\]
+以 $X_1$ 为例证明这个结论，首先
+\begin{align*}
+\mathrm{P}\!\left(X_1 = \min_{1 \le j \le n} X_j \,\middle|\, X_1 = t\right)
+&= \prod_{j=2}^n \mathrm{P}(X_j > t) \\
+&= \prod_{j=2}^n \e^{-\lambda_j t} \\
+&= \e^{-t \sum_{i=2}^n \lambda_i}
+\end{align*}
+利用全概率公式
+\begin{align*}
+\mathrm{P}\!\left(X_1 = \min_{1 \le j \le n} X_j\right)
+&= \int_0^{+\infty} \mathrm{P}\!\left(X_1 = \min_{1 \le j \le n} X_j \,\middle|\, X_1 = t\right) f_{X_1}(t)\dd t \\
+&= \int_0^{+\infty} \e^{-t \sum_{i=2}^n \lambda_i} \lambda_1 \e^{-\lambda_1 t}\dd t \\
+&= \lambda_1 \int_0^{+\infty} \e^{-t \sum_{i=1}^n \lambda_i}\dd t
+\end{align*}
+注意到 $\mathrm{Exp}\!\left(\sum_{i=1}^n \lambda_i\right)$ 的密度的积分为 $1$
+\[
+\int_0^{+\infty} \left(\sum_{i=1}^n \lambda_i\right) \e^{-t \sum_{i=1}^n \lambda_i}\dd t = 1
+\]
+最后
+\[
+\mathrm{P}\!\left(X_i = \min_{1 \le j \le n} X_j\right) = \frac{\lambda_1}{\sum_{j=1}^n \lambda_j}
+\]
+\ExamErrata{原解此处左侧下标 $X_i$ 与右侧 $\lambda_1$ 不一致，应为 $X_1$。}
+
+上面过程中把 $X_1$ 换成 $X_i$，结论相似地成立。
+
+（2）由指数分布的无记忆性
+\[
+\mathrm{P}(X_i > s + t \mid X_i > t) = \mathrm{P}(X_i > s)
+\]
+令 $Y_i = X_i - t \mid X > t$，则 $Y_i \sim \mathrm{Exp}(\lambda_i)$。\ExamErrata{原解 $X > t$ 漏写下标 $i$；严格应在联合条件 $\min_{1 \le k \le n} X_k > t$ 下定义 $Y_i = X_i - t$，由相互独立性与无记忆性知 $Y_1, \ldots, Y_n$ 仍相互独立且 $Y_i \sim \mathrm{Exp}(\lambda_i)$。}
+
+最后
+\[
+\mathrm{P}\!\left(X_i = \min_{1 \le j \le n} X_j \,\middle|\, \min_{1 \le k \le n} X_k > t\right)
+= \mathrm{P}\!\left(Y_i = \min_{1 \le j \le n} Y_j\right)
+= \frac{\lambda_i}{\sum_{j=1}^n \lambda_j}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）设 $\{N(t), t \ge 0\}$ 是强度 $\lambda = 2$ 的齐次 Poisson 过程，第 $i$ 个事件发生时刻记为 $S_i$，$i \ge 1$．求
+\[
+\mathrm{E}\!\left[\sum_{i=1}^{\infty} Z_i \max\{10 - S_i, 0\}\right],
+\]
+其中 $\{Z_n, n \ge 1\}\ \text{iid} \sim N(5, 10)$，该序列独立于过程 $\{N(t), t \ge 0\}$．
+\end{examq}
+\begin{examans}
+注意到
+\[
+\mathbb{E}\!\left[\sum_{i=1}^{\infty} Z_i \max\{10 - S_i, 0\}\right]
+= \mathbb{E}\!\left[\sum_{i=1}^{N(10)} Z_i (10 - S_i)\right]
+\]
+所以只需要考虑 $S_i < 10$ 的事件即可。
+
+对 $N(10) = n$ 取条件，利用独立性，有
+\begin{align*}
+\mathbb{E}\!\left[\sum_{i=1}^{N(10)} Z_i (10 - S_i) \,\middle|\, N(10) = n\right]
+&= \mathbb{E}\!\left[\sum_{i=1}^{N(10)} Z_i (10 - U_{(i)})\right] \\
+&= \mathbb{E}[Z_1]\mathbb{E}\!\left[\sum_{i=1}^{n} (10 - U_{(i)})\right] \\
+&= 5 \cdot 5n \\
+&= 25n
+\end{align*}
+\ExamNote{此处 $U_{(1)} \le \cdots \le U_{(n)}$ 表示 $n$ 个独立同分布于 $\mathrm{Uniform}(0, 10)$ 的随机变量的次序统计量，右端第一行求和上限应代入 $n$。}
+
+则有
+\[
+\mathbb{E}\!\left[\sum_{i=1}^{\infty} Z_i \max\{10 - S_i, 0\}\right]
+= \mathbb{E}\!\left[\mathbb{E}\!\left[\sum_{i=1}^{N(10)} Z_i (10 - S_i) \,\middle|\, N(10) = n\right]\right]
+= 25\mathbb{E}[N(10)]
+= 500
+\]
+\ExamErrata{内层条件期望应写作以随机变量 $N(10)$ 为条件，而非固定值 $N(10) = n$。}
+\end{examans}
+
+\item
+\begin{examq}
+（16 分，第一小题 10 分，第二小题 6 分）假设系统故障的发生规律可以用齐次 Poisson 过程来描述，单位时间平均发生 $12$ 次故障，每次故障都要造成损失，分别以概率 $1/2$、$1/3$ 和 $1/6$ 损失 $\$1$、$\$5$ 和 $\$10$．设 $X(t)$ 表示到时刻 $t$ 系统因故障累计造成的损失大小．
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\mathrm{P}(X(t) = 11)$；
+\item 求 $\mathrm{Cov}(X(t), X(t+5))$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）$X(t) = 11$ 有以下情况：
+\begin{enumerate}[label=\roman*.,itemsep=1pt,topsep=2pt]
+\item $1$ 次 $10 + 1$ 次 $1$
+\item $2$ 次 $5 + 1$ 次 $1$
+\item $1$ 次 $5 + 6$ 次 $1$
+\item $11$ 次 $1$
+\end{enumerate}
+则由全概率公式
+\begin{align*}
+P(X(t) = 11)
+&= P(N(t) = 2)\binom{2}{1}\left(\frac{1}{2}\right)\left(\frac{1}{6}\right)
+ + P(N(t) = 3)\binom{3}{1}\left(\frac{1}{2}\right)\left(\frac{1}{3}\right)^2 \\
+&\quad + P(N(t) = 7)\binom{7}{1}\left(\frac{1}{2}\right)^6\left(\frac{1}{3}\right)
+ + P(N(t) = 11)\left(\frac{1}{2}\right)^{11}
+\end{align*}
+最后代入 $N(t) \sim \mathrm{P}(\lambda t)$ 即可。\ExamNote{本题中 $\lambda = 12$，即 $P(N(t) = k) = \dfrac{(12t)^k}{k!}\e^{-12t}$。}
+
+（2）证明一个更一般的结论。
+
+对于复合 Poisson 过程 $X(t) = \sum_{i=1}^{N(t)} X_i$，其中 $N(t)$ 为 Poisson 过程，其协方差为
+\[
+\mathrm{Cov}(X(t), X(s)) = \mathrm{Var}(X(\min\{t, s\})) = \lambda \min\{t, s\} \mathbb{E}[X_i^2]
+\]
+下面设 $s \le t$，由协方差的双线性
+\[
+\mathrm{Cov}(X(t), X(s)) = \mathrm{Cov}(X(s), X(s)) + \mathrm{Cov}(X(t) - X(s), X(s))
+\]
+又由独立增量性
+\[
+\mathrm{Cov}(X(t) - X(s), X(s)) = 0
+\]
+则
+\[
+\mathrm{Cov}(X(t), X(s)) = \mathrm{Var}(X(s)) = \lambda s \mathbb{E}[X_i^2]
+\]
+对于本题
+\[
+\mathrm{Cov}(X(t), X(t+5)) = 306t
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（总 22 分，前三小题每题 5 分，最后一小题 7 分）假设一个元件于时刻 $0$ 开始投入使用，该元件易于受到外界的冲击，在前 $5$ 个小时内冲击以每小时 $4$ 个的泊松速率到达，在随后的时间段中冲击是每小时 $2$ 个的泊松速率到达．泊松速率到达是指不可能有两个或多个冲击同时到达．
+\begin{enumerate}[label=(\arabic*)]
+\item 问冲击到达可以用什么样的过程来描述？
+\item 求时间段 $(2, 4]$ 有 $1$ 个冲击发生的概率．
+\item 求时间段 $(4, 6]$ 有 $1$ 个冲击发生的概率．
+\item 求第三个冲击发生时刻 $S_3$ 的概率密度函数．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）这是一个非齐次的 Poisson 过程，有强度函数
+\[
+\lambda(t) = \begin{cases}
+4, & t \le 5 \\
+2, & t > 5
+\end{cases}
+\]
+
+（2）首先
+\[
+N(4) - N(2) \sim \mathrm{P}(8)
+\]
+则
+\[
+P(N(4) - N(2) = 1) = 8\e^{-8}
+\]
+
+（3）分成两段，记 $X_1 = N(5) - N(4)$ 和 $X_2 = N(6) - N(5)$，则
+\[
+X_1 \sim \mathrm{P}(4), \qquad X_2 \sim \mathrm{P}(2)
+\]
+由全概率公式和独立增量性
+\begin{align*}
+P(X_1 + X_2 = 1)
+&= P(X_1 = 0)P(X_2 = 1) + P(X_1 = 1)P(X_2 = 0) \\
+&= 6\e^{-6}
+\end{align*}
+
+（4）设 $m(t) = \int_0^t \lambda(s)\dd s$，则 $N(t) \sim \mathrm{P}(m(t))$，则
+\begin{align*}
+f_{S_3}(t)
+&= \lim_{h \to 0} \frac{P(S_3 \in (t, t+h))}{h} \\
+&= \lim_{h \to 0} \frac{P(N(t) = 2)P(N(t+h) - N(t) = 1)}{h} \\
+&= \frac{\frac{m^2(t)}{2}\e^{-m(t)} \lambda(t) h}{h} \\
+&= \begin{cases}
+32t^2 \e^{-4t}, & t \le 5 \\
+(2t + 10)^2 \e^{-(2t+10)}, & t > 5
+\end{cases}
+\end{align*}
+\ExamNote{此处极限应取右极限 $h \to 0^+$，第三行分子漏写 $o(h)$ 高阶无穷小项，且分段表达式仅适用于 $t > 0$（当 $t \le 0$ 时 $f_{S_3}(t) = 0$）。}
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）设 $\{X_n, n \ge 1\}$ 是独立同分布的非负随机变量序列，共同的分布具有概率密度函数 $f(x)$，$M \sim \mathrm{Poisson}(\lambda_0)$，$\lambda_0 > 0$，且独立于 $\{X_n, n \ge 1\}$，定义
+\[
+N(t) = \#\{k : X_k \le t,\ k \le M\}, \quad t \ge 0,
+\]
+证明 $\{N(t), t \ge 0\}$ 是非齐次 Poisson 过程，其强度函数为 $\lambda(t) = \lambda_0 f(t)$．
+\end{examq}
+\begin{examans}
+先说明一下 $N(t)$ 是怎么构造的：随机变量 $M$ 取定一个值 $m$ 后，对 $\forall k \le m$ 检验条件 $X_k \le t$ 是否成立，$N(t)$ 就是满足上式条件的 $X_k$ 的数量。
+
+$N(t)$ 的独立增量性由 $X_n$ 独立同分布给出，下面证明强度函数为 $\lambda(t) = \lambda_0 f(t)$。\ExamErrata{此处论证不完整：固定 $M = m$ 时不相交区间上的计数服从多项分布，并不相互独立；独立增量性需结合 $M \sim \mathrm{Poisson}(\lambda_0)$ 利用全概率公式证明联合分布可分解为各区间 Poisson 分布之积，并应说明 $N(0) = 0$（a.s.）。}
+
+首先
+\[
+N(t+s) - N(s) = \#\{k : s < X_k \le s+t,\ k \le M\}
+\]
+则在给定 $M = m$ 的条件下有
+\[
+N(t+s) - N(s) \mid M = m \sim \mathrm{B}(m, p)
+\]
+其中 $p = P(s < X \le t+s) = \int_s^{t+s} f(x)\dd x$．
+
+由全概率公式
+\begin{align*}
+P(N(t+s) - N(s) = k)
+&= \sum_{m=k}^{\infty} P(N(t+s) - N(s) = k \mid M = m) P(M = m) \\
+&= \sum_{m=k}^{\infty} \binom{m}{k} p^k (1-p)^{m-k} \frac{\lambda_0^m \e^{-\lambda_0}}{m!} \\
+&= \e^{-\lambda_0} \sum_{i=0}^{\infty} \binom{i+k}{k} p^k \frac{(1-p)^i \lambda_0^i}{(i+k)!} \cdot \lambda_0^k \\
+&= \e^{-\lambda_0} \frac{(\lambda_0 p)^k}{k!} \sum_{m=k}^{\infty} \frac{(\lambda_0(1-p))^i}{i!} \\
+&= \e^{-\lambda_0} \frac{(\lambda_0 p)^k}{k!} \cdot \e^{\lambda_0(1-p)} \\
+&= \frac{(\lambda_0 p)^k}{k!} \e^{-\lambda_0 p}
+\end{align*}
+\ExamErrata{第四行求和下标仍误作 $m = k$，应为 $i = 0$。}
+
+即
+\[
+N(t+s) - N(s) \sim \mathrm{P}(\lambda_0 p)
+\]
+注意
+\[
+p = \int_s^{t+s} f(x)\dd x
+\]
+则
+\[
+N(t+s) - N(s) \sim \mathrm{P}\!\left(\int_s^{t+s} \lambda_0 f(x)\dd x\right)
+\]
+这就说明了强度函数为 $\lambda(t) = \lambda_0 f(t)$．
+\end{examans}
+\end{enumerate}
+\end{document}

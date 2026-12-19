@@ -1,0 +1,146 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2016 年春季学期调和分析期末试卷}
+
+前三题必做，第 4、5 两题二选一，第 6、7 两题二选一。每题 20 分，满分 100 分。
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $1 \le p < \infty$，$f \in L^p$。$\{\phi_\eps\}$ 是一族逼近恒等，证明：$\phi_\eps * f \xrightarrow{L^p} f$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in L^1(\R)$，证明 $f$ 和它的傅立叶变换 $\hat{f}$ 不可能同时具有紧支集，除非 $f = 0\text{ a.e.}$
+\end{examq}
+
+\item
+\begin{examq}
+证明 Hausdorff--Young 不等式：$f \in L^p$，$1 \le p \le 2$，$p'$ 为 $p$ 的对偶指标，则 $\|\hat{f}\|_{p'} \le \|f\|_p$。
+\end{examq}
+
+\item
+\begin{examq}
+考虑仿射群 $(\R_+^2, \cdot) := \{(b, a) : b \in \R,\; a > 0\}$ 赋予运算 $(b_1, a_1) \cdot (b_2, a_2) = (b_1 + a_1 b_2, a_1 a_2)$。定义酉表示 $\pi : \R_+^2 \to U(\mathbf{H}_+^2(\R))$ 为 $(\pi(b,a)f)(x) := \frac{1}{\sqrt{a}} f\!\left(\frac{x-b}{a}\right)$。其中 $\mathbf{H}_+^2(\R) := \{f \in L^2 : \operatorname{Spt}(\hat{f}) \subseteq [0,\infty)\}$ 为 Hardy 空间。证明：对任意 $f, g \in \mathbf{H}_+^2(\R)$ 且 $\int_0^\infty \frac{|\hat{g}(\xi)|^2}{\xi}\dd\xi < \infty$ 成立如下恒等式，从而 $\pi$ 是平方可积表示：
+\[\int_{\R_+^2} |\langle f, \pi(b,a)g \rangle|^2 \frac{\dd b\dd a}{a^2} = \|f\|_{L^2[0,\infty)}^2 \int_0^\infty \frac{|\hat{g}(\xi)|^2}{\xi}\dd\xi.\quad\text{（原文如此）}\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in \mathcal{S}(\R^3)$，证明：对任意给定的单位方向 $\gamma \in S^2$，Radon 变换 $\mathcal{R}(f)(t, \gamma) \in \mathcal{S}(\R)$ 并满足 $\hat{\mathcal{R}}(f)(s, \gamma) = \hat{f}(s\gamma)$。
+\end{examq}
+
+\item
+\begin{examq}
+计算 Hilbert 变换对应的傅立叶乘子。
+\end{examq}
+
+\item
+\begin{examq}
+设有空间 $X = (L^2(\R^{2n}), \times, -)$，$Y = (L^2(\R^{2n}), \circ, *)$ 和 Hilbert--Schmidt 类 $Z = (\mathbf{HS}(L^2(\R^n)), \cdot, *)$，以及酉算子 $\mathbf{K} : X \to Y$ 和 $\mathbf{S} : Y \to Z$。对给定的 $\sigma \in L^2(\R^{2n})$，令 Weyl 变换为二者的复合 $W_\sigma := (\mathbf{S} \circ \mathbf{K})\sigma$。具体定义如下：$Y$ 空间中乘法定义为 $(h \circ k)(x, y) := \int h(x, z) k(z, y)\dd z$，共轭运算为 $h^*(x, y) := \overline{h(y, x)}$；而 $X$ 空间中的 $-$ 是指复共轭，乘法 $\times$ 由 $\mathbf{K}$ 给出：$f \times g := \mathbf{K}^{-1}(\mathbf{K}f \circ \mathbf{K}g)$。$\mathbf{K} := T^{-1} F_2^{-1}$，这里 $F_2$ 是对第二个变量（也就是 $2n$ 维的后 $n$ 维）作傅立叶变换，线性算子 $(Tf)(x, y) := f\!\left(x + \frac{y}{2}, x - \frac{y}{2}\right)$ 称为缠绕算子。这样 $\mathbf{K}$ 实际上是 $X \to Y$ 的酉等距。对 $k \in Y$，令 $\mathbf{S}_k := \mathbf{S}k$：$\mathbf{S}_k f(x) = \int k(x, y) f(y)\dd y$。
+
+请证明：$\mathbf{K}\bar{f} = (\mathbf{K}f)^*$；$\mathbf{S}$ 保持 $\circ$ 和 $*$ 运算，即 $\mathbf{S}_h^* = \mathbf{S}_{h^*},\; \mathbf{S}_{h \circ k} f = (\mathbf{S}_h(\mathbf{S}_k f(x)))$（原文如此）。并借此计算 Weyl 变换满足表达式：
+\[\forall\, f \in L^2(\R^n), \quad (W_\sigma f)(x) = \iint \e^{2\pi\ii\xi(x-y)} \sigma\!\left(\frac{x+y}{2}, \xi\right) f(y)\dd\xi\dd y.\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

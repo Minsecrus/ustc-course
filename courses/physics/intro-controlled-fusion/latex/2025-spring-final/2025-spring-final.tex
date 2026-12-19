@@ -1,0 +1,187 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年春季学期受控热核聚变导论期末试卷（回忆版）}
+\ExamRecallNote{本卷为回忆版，第 6 题原卷所引实验图在源稿中缺失。}
+
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=10pt]
+\item
+\begin{examq}
+一个 $Q_E = 10$ 的磁约束氘聚变反应堆\ExamErrata{结合下文“氘氚配比是 1:1”，疑漏“氚”字}，能量约束时间 $\tau_E$ 为 $1\,\mathrm{s}$，$T = 15\,\mathrm{keV}$，忽略韧致辐射效应，$\eta_e \approx 0.7$；$\eta_a \approx 0.7$；$\eta_t \approx 0.4$。如果要产生百万千瓦电力，需要多少外部加热功率？如果这个聚变反应堆中的等离子体体积为 $1800$ 立方米，氘氚配比是 $1:1$，单位时间（$1\,\mathrm{s}$）内要燃烧掉多少克氘和氚？\score{10}
+\end{examq}
+
+\item
+\begin{examq}
+针对以下每一磁场配置，在柱坐标 $(r, \theta, z)$ 情况下确定并绘出磁力线轨迹和磁面的形状：
+\begin{enumerate}[label=\Alph*.]
+\item
+\[
+\begin{aligned}
+B_r &= 0 \\
+B_\theta &= B_{\theta 0}\left[\frac{ar}{r^2 + a^2}\right] \\
+B_z &= B_{z0}
+\end{aligned}
+\]
+其中 $B_{\theta 0}$、$B_{z0}$ 和 $a$ 为常数。\score{5}
+
+\item
+\[
+\begin{aligned}
+B_\theta &= 0 \\
+B_z &= B_{z0}(1 + \delta\cos kz)
+\end{aligned}
+\]
+其中 $B_{z0}$ 和 $\delta$ 是常数，这里需要计算 $B_r$。\score{5}
+
+\item
+\[
+\begin{aligned}
+B_\theta &= B_{\theta 0}\left(\frac{r + \Delta\cos\theta}{a}\right) \\
+B_z &= B_{z0}
+\end{aligned}
+\]
+其中 $B_{z0}$、$B_{\theta 0}$、$a$ 和 $\Delta$ 都是常数，这里需要计算 $B_r$。\score{5}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑一个磁场为 $\mathbf{B} = B(r)\mathbf{e}_z$，压力为 $p = p(r)$ 的 $\theta$ 压缩。假设 $p(r) = p_0 \exp\!\left(-\frac{r^2}{a^2}\right)$，$B(\infty) = B_0$，$n(0) = 3 \times 10^{22}\,\mathrm{m^{-3}}$，$T_i(0) = 2\,\mathrm{keV}$，$T_e(0) = 0.8\,\mathrm{keV}$，和 $B_0 = 8\,\mathrm{T}$，以及 $a = 0.01\,\mathrm{m}$。温度剖面和密度剖面相关联，有 $T_i(r)/T_i(0) = T_e(r)/T_e(0) = n^2(r)/n^2(0)$。
+\begin{enumerate}[label=\Alph*.]
+\item 计算 $\beta_0\ (\equiv \beta(0))$。\score{5}
+\item 绘图说明 $\mathbf{B}$ 的方向和等离子体电流密度 $\mathbf{J}$ 的方向。\score{5}
+\item 分别计算热离子和热电子在 $r = a$ 时曲率漂移、$\nabla B$ 漂移的大小，并给出方向（相对于 $\mathbf{B}$ 和 $\mathbf{J}$）。\score{10}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+初始时刻，无限长圆柱形管道内在 $x > 0$ 的半无限大空间内充满压强为 $p_0$、密度为 $\rho_0$ 的理想气体，其比热比为 $\gamma$；$x < 0$ 的半无限大空间是真空。气体和真空之间由一个活塞隔开。从 $t = 0$ 开始，活塞以加速度 $a(t) = \alpha t^2$ 向气体（右侧）运动，
+\begin{enumerate}[label=(\arabic*)]
+\item 求流体的密度和流速演化；\score{10}
+\item 求激波出现的时刻和坐标。\score{10}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+初始时刻半径为 $R_0$ 球对称燃料发生绝热稀疏，初始时刻燃料的密度和压强满足如下分布
+\[
+p\rho^{-5/3} = p_0\rho_0^{-5/3}\e^{-\sigma(r/R_0)^2},
+\]
+这里 $p_0$ 和 $\rho_0$ 是初始时刻密度球心处的压强和密度\ExamNote{“密度球心处”疑衍“密度”二字}。稀疏过程中，流速满足条件
+\[
+u(r, t) = \frac{r}{r_0(t)}\frac{\mathrm{d}r_0}{\mathrm{d}t},
+\]
+这里 $r_0(t)$ 是燃料外边界，且 $r_0(t) = R_0$\ExamErrata{疑为初始条件 $r_0(0) = R_0$}。求稀疏过程中密度和压强的演化。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+高功率激光脉冲辐照固体材料可产生很高的烧蚀压，驱动燃料内爆。选择适当的激光工作波长、激光功率密度以及靶材料对直接驱动激光十分重要。下面的左图是激光吸收效率与激光功率密度和波长的实验测量结果，右图是烧蚀压与靶材料之间的依赖关系。\ExamNote{原卷所引左、右实验图在源稿中缺失。}请说明相关实验结果的物理机制：
+\begin{enumerate}[label=(\arabic*)]
+\item 其他条件不变，激光的吸收效率随激光功率密度的增加而降低；\score{5}
+\item 其他条件不变，激光的吸收效率随激光波长的减小而增加；\score{5}
+\item 烧蚀压随靶材料的负荷比的增加而增加。\score{5}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

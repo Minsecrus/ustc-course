@@ -1,0 +1,304 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年秋季学期博士生资格考试几何试卷}
+
+\section*{一、微分流形部分}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0.9em, topsep=0.5em]
+\item
+\begin{examq}
+设
+\[
+H = \left\{
+\begin{pmatrix}
+1 & x & z \\
+0 & 1 & y \\
+0 & 0 & 1
+\end{pmatrix}
+: x, y, z \in \R
+\right\},
+\]
+并以矩阵乘法为群运算。将 $H$ 通过坐标 $(x, y, z)$ 与 $\R^3$ 识别，则 $H$ 是一个三维李群，单位元对应于 $(0, 0, 0)$。设 $X, Y, Z$ 分别为满足 $X_e = (\partial/\partial x)_e$、$Y_e = (\partial/\partial y)_e$、$Z_e = (\partial/\partial z)_e$ 的左不变向量场。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.35em, topsep=0.35em]
+\item 用全局坐标标架 $\partial_x, \partial_y, \partial_z$ 写出 $X, Y, Z$，并计算李括号 $[X, Y]$、$[Y, Z]$ 与 $[X, Z]$。
+\item 求与 $X, Y, Z$ 对偶的左不变余标架 $\theta^1, \theta^2, \theta^3$，并写出结构方程 $\mathrm{d}\theta^1$、$\mathrm{d}\theta^2$、$\mathrm{d}\theta^3$。
+\item 考虑秩为 $2$ 的分布 $\mathcal{D} = \ker\theta^3 \subset TH$。判断 $\mathcal{D}$ 是否可积；若可积，试判断能否找到浸入超曲面 $S \subset H \cong \R^3$ 使其成为 $\mathcal{D}$ 的积分流形。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $M$ 为紧致、连通、无边界的光滑流形，$\mu$ 为 $M$ 上的正体积形式。对光滑向量场 $X$，定义它关于 $\mu$ 的散度 $\operatorname{div}_\mu X$ 为满足 $\mathcal{L}_X \mu = (\operatorname{div}_\mu X)\mu$ 的唯一光滑函数。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.35em, topsep=0.35em]
+\item 证明：$\displaystyle\int_M (\operatorname{div}_\mu X)\,\mu = 0$。
+\item 设 $\{\Phi_t\}_{t \in \R}$ 为 $X$ 生成的流，$\rho \in C^\infty(M)$。证明：对所有 $t \in \R$ 都有 $\Phi_t^*(\rho\mu) = \rho\mu$，当且仅当 $X(\rho) + \rho\operatorname{div}_\mu X = 0$。
+\item 在二维环面 $\mathbb{T}^2 = \R^2 / (2\pi\Z)^2$ 上取体积形式 $\mu = \mathrm{d}x \wedge \mathrm{d}y$ 和向量场 $X = (2 + \sin x)\partial_x + (\cos x)\partial_y$。判断是否存在只依赖于 $x$ 的光滑正函数 $\rho$，使得体积形式 $\rho\mu$ 在 $X$ 的流下保持不变。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+在二维环面 $\mathbb{T}^2 = \R^2 / (2\pi\Z)^2$ 上考虑黎曼度量 $g = \mathrm{d}u^2 + h(u)^2\mathrm{d}v^2$，其中 $h : \R \to (0, \infty)$ 为光滑的 $2\pi$-周期函数。设 $\nabla$ 为 $g$ 的 Levi--Civita 联络，并采用曲率张量约定 $R(X, Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z$。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.35em, topsep=0.35em]
+\item 分别计算 $\nabla_{\partial_u}\partial_u$、$\nabla_{\partial_u}\partial_v$、$\nabla_{\partial_v}\partial_u$、$\nabla_{\partial_v}\partial_v$，并求该度量的高斯曲率 $K_g$。
+\item 不使用 Gauss--Bonnet 定理，证明：若 $K_g \le 0$ 在 $\mathbb{T}^2$ 上处处成立，则 $h$ 必为常数，从而 $g$ 为平坦度量。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{二、代数拓扑部分}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0.9em, topsep=0.5em]
+\item
+\begin{examq}
+设 $(X, d)$ 为含有至少两个点的连通度量空间。证明：$X$ 不可数。
+\end{examq}
+
+\item
+\begin{examq}
+证明二维 Brouwer 不动点定理：设 $D^2 = \{x \in \R^2 : \|x\|_2 \le 1\}$ 为闭单位圆盘，则对任意连续映射 $f : D^2 \to D^2$，存在 $x \in D^2$ 使得 $f(x) = x$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $S^1 \subset \R^2$ 为单位圆，$D^2 \subset \R^2$ 为闭单位圆盘，并取 $S^1$ 上三个互异点 $p_1, p_2, p_3$。把 $S^1 \times S^1$ 看作 $S^1 \times D^2$ 的边界，并令
+\[
+X = (S^1 \times S^1) \cup \bigl(\{p_1, p_2, p_3\} \times D^2\bigr) \subset S^1 \times D^2.
+\]
+其直观图如下：
+
+\begin{center}
+\begin{tikzpicture}[
+  scale=1.05,
+  >=Stealth,
+  declare function={
+    R = 2.8;
+    r = 0.92;
+    ang = 30;
+    sa = sin(ang);
+    ca = cos(ang);
+    phio(\t) = atan(sin(\t)*ca/sa);
+    tx(\t,\p) = (R + r*cos(\p))*cos(\t);
+    ty(\t,\p) = (R + r*cos(\p))*sin(\t)*sa + r*sin(\p)*ca;
+  }
+]
+  % Outer torus silhouette filled with soft shading, inner hole cut out (even odd rule)
+  \path[
+    even odd rule,
+    top color=blue!28!cyan!22,
+    bottom color=blue!40!cyan!28,
+    middle color=blue!8!white,
+    fill opacity=0.88
+  ]
+    plot[domain=0:360, samples=160, smooth cycle]
+      ({tx(\x, phio(\x))}, {ty(\x, phio(\x))})
+    plot[domain=29.5:150.5, samples=80, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))})
+    -- plot[domain=209.5:330.5, samples=80, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))})
+    -- cycle;
+
+  % Subtle glossy highlight arc along top-front surface of the torus
+  \draw[white, line width=2.8pt, opacity=0.34, line cap=round]
+    plot[domain=195:345, samples=80, smooth]
+      ({tx(\x, 62)}, {ty(\x, 62)});
+  \draw[white, line width=1.8pt, opacity=0.30, line cap=round]
+    plot[domain=25:155, samples=80, smooth]
+      ({tx(\x, 62)}, {ty(\x, 62)});
+
+  % Subtle dashed back inner contour inside the solid torus
+  \draw[blue!45!black, opacity=0.38, dashed, line width=0.55pt]
+    plot[domain=0:180, samples=80, smooth]
+      ({tx(\x, 108)}, {ty(\x, 108)});
+
+  % Inner hole lower/back curves extending subtly inside (dashed)
+  \draw[blue!45!black, opacity=0.4, dashed, line width=0.55pt]
+    plot[domain=-29.5:29.5, samples=30, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))});
+  \draw[blue!45!black, opacity=0.4, dashed, line width=0.55pt]
+    plot[domain=150.5:209.5, samples=30, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))});
+
+  % Cross-sectional disk 1 (p1 x D^2, red) at theta = 208 deg
+  \pgfmathsetmacro{\thA}{208}
+  \pgfmathsetmacro{\phA}{phio(\thA)}
+  \fill[top color=red!35, bottom color=red!65!black!45, fill opacity=0.52]
+    plot[domain=0:360, samples=90, smooth cycle]
+      ({tx(\thA, \x)}, {ty(\thA, \x)});
+  \draw[red!65!black, dashed, line width=0.65pt]
+    plot[domain={\phA+180}:{\phA+360}, samples=45, smooth]
+      ({tx(\thA, \x)}, {ty(\thA, \x)});
+  \draw[red!65!black, line width=0.9pt]
+    plot[domain=\phA:{\phA+180}, samples=45, smooth]
+      ({tx(\thA, \x)}, {ty(\thA, \x)});
+
+  % Cross-sectional disk 2 (p2 x D^2, green) at theta = 263 deg
+  \pgfmathsetmacro{\thB}{263}
+  \pgfmathsetmacro{\phB}{phio(\thB)}
+  \fill[top color=green!45!teal!35, bottom color=green!55!black!50, fill opacity=0.52]
+    plot[domain=0:360, samples=90, smooth cycle]
+      ({tx(\thB, \x)}, {ty(\thB, \x)});
+  \draw[green!45!black, dashed, line width=0.65pt]
+    plot[domain={\phB+180}:{\phB+360}, samples=45, smooth]
+      ({tx(\thB, \x)}, {ty(\thB, \x)});
+  \draw[green!45!black, line width=0.9pt]
+    plot[domain=\phB:{\phB+180}, samples=45, smooth]
+      ({tx(\thB, \x)}, {ty(\thB, \x)});
+
+  % Cross-sectional disk 3 (p3 x D^2, purple) at theta = 332 deg
+  \pgfmathsetmacro{\thC}{332}
+  \pgfmathsetmacro{\phC}{phio(\thC)}
+  \fill[top color=violet!40!white, bottom color=violet!70!black!48, fill opacity=0.52]
+    plot[domain=0:360, samples=90, smooth cycle]
+      ({tx(\thC, \x)}, {ty(\thC, \x)});
+  \draw[violet!65!black, dashed, line width=0.65pt]
+    plot[domain={\phC+180}:{\phC+360}, samples=45, smooth]
+      ({tx(\thC, \x)}, {ty(\thC, \x)});
+  \draw[violet!65!black, line width=0.9pt]
+    plot[domain=\phC:{\phC+180}, samples=45, smooth]
+      ({tx(\thC, \x)}, {ty(\thC, \x)});
+
+  % Outer and inner hole outlines drawn on top for crispness
+  \draw[blue!50!black, line width=0.7pt]
+    plot[domain=0:360, samples=160, smooth cycle]
+      ({tx(\x, phio(\x))}, {ty(\x, phio(\x))});
+  \draw[blue!50!black, line width=0.7pt]
+    plot[domain=29.5:150.5, samples=80, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))});
+  \draw[blue!50!black, line width=0.7pt]
+    plot[domain=209.5:330.5, samples=80, smooth]
+      ({tx(\x, 180 + phio(\x))}, {ty(\x, 180 + phio(\x))});
+
+  % Labels and pointer arrows
+  \node[align=center, font=\small] (lblL) at (-3.15, 2.55) {$S^1 \times S^1$\\[-1pt]{\scriptsize（边界环面）}};
+  \draw[->, line width=0.6pt, shorten >=1pt] (lblL.south east) to[bend left=10] (-1.55, 1.98);
+
+  \node[align=center, font=\small] (lblR) at (3.25, 2.55) {$S^1 \times D^2$\\[-1pt]{\scriptsize（实心环面）}};
+  \draw[->, line width=0.6pt, shorten >=1pt] (lblR.south west) to[bend right=10] (1.92, 1.85);
+
+  \node[font=\small] (lblP1) at (-2.75, -2.55) {$p_1 \times D^2$};
+  \draw[->, line width=0.6pt, shorten >=1pt] (lblP1.north) -- ({tx(\thA, -35)}, {ty(\thA, -35)});
+
+  \node[font=\small] (lblP2) at (-0.18, -2.95) {$p_2 \times D^2$};
+  \draw[->, line width=0.6pt, shorten >=1pt] (lblP2.north) -- ({tx(\thB, -58)}, {ty(\thB, -58)});
+
+  \node[font=\small] (lblP3) at (2.85, -2.55) {$p_3 \times D^2$};
+  \draw[->, line width=0.6pt, shorten >=1pt] (lblP3.north) -- ({tx(\thC, -35)}, {ty(\thC, -35)});
+
+  \node[font=\small] at (0, -3.7) {$X = (S^1 \times S^1) \cup \bigl(\{p_1, p_2, p_3\} \times D^2\bigr) \subset S^1 \times D^2$};
+\end{tikzpicture}
+\end{center}
+
+计算 $X$ 的基本群 $\pi_1(X)$ 以及各阶奇异同调群 $H_k(X; \Z)$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $p \in S^1 \times S^2$。计算穿孔流形 $(S^1 \times S^2) \setminus \{p\}$ 的基本群，并描述其万有覆叠空间。
+\end{examq}
+
+\item
+\begin{examq}
+分类 $S^1 \times \mathbb{R}P^2$ 的所有连通覆叠空间（按覆叠等价分类）。
+\end{examq}
+\end{enumerate}
+
+\end{document}

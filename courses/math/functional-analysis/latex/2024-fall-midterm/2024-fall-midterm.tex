@@ -1,0 +1,299 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年秋季学期泛函分析期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（每题 5 分）请从 4 个选项中选出唯一正确的选项。如果正确选项数个数（原文如此）不是 1，请填写 $E$。
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $X, Y$ 为度量空间，$f : X \to Y$ 为连续映射。那么下列命题一定成立的是
+\begin{enumerate}[label=(\Alph*)]
+\item 任给 $\epsilon > 0$，存在 $\delta > 0$，使得对于任意的 $x_0$，只要 $d(x, x_0) < \delta$，就有 $d(f(x), f(x_0)) < \epsilon$；
+\item 任给 $\epsilon > 0$，存在 $\delta > 0$，使得对于任意的 $x_0$，只要 $d(f(x), f(x_0)) < \delta$，就有 $d(x, x_0) < \epsilon$；
+\item 任给 $\epsilon > 0$，对于任意的 $x_0$，存在 $\delta > 0$，使得只要 $d(x, x_0) < \delta$，就有 $d(f(x), f(x_0)) < \epsilon$；
+\item 任给 $\epsilon > 0$，对于任意的 $x_0$，存在 $\delta > 0$，使得只要 $d(f(x), f(x_0)) < \delta$，就有 $d(x, x_0) < \epsilon$.
+\end{enumerate}
+
+\item 以下正确的是
+\begin{enumerate}[label=(\Alph*)]
+\item Banach 空间上的自列紧集都是有界闭集；
+\item Banach 空间上的列紧集都是有界闭集；
+\item Banach 空间上的有界闭集都是列紧集；
+\item Banach 空间上的有界闭集都是自列紧集；
+\end{enumerate}
+
+\item 下列 $\R^n$ 中的范数，哪个最强
+
+(A) $\|x\|_{l^1} = \sum_{i=1}^n |x_i|$；(B) $\|x\|_{l^2} = \left(\sum_{i=1}^n |x_i|^2\right)^{1/2}$；(C) $\|x\|_{l^\infty} = \max_{i=1}^n |x_i|$；(D) 它们一样强。
+
+\item 假设 $C$ 是 Banach 空间 $X$ 中包含 $0$ 的闭凸集，$P : X \to [0, \infty]$ 为相应的 Minkowski 泛函。以下错误的是
+\begin{enumerate}[label=(\Alph*)]
+\item $P$ 总是下半连续的；
+\item $C = \{x \in X \mid P(x) \le 1\}$；
+\item 如果 $C$ 是有界的，那么 $P(x) = 0$ 当且仅当 $x = 0$；
+\item 如果 $C$ 是吸收的，那么 $P(x)$ 是一致连续的。
+\end{enumerate}
+
+\item 以下说法错误的是
+\begin{enumerate}[label=(\Alph*)]
+\item 设 $C$ 是 Banach 空间 $X$ 中的自列紧凸子集，$T : C \to C$ 连续，那么 $T$ 在 $C$ 上必有不动点。
+\item 设 $C$ 是 Banach 空间 $X$ 中的有界闭凸子集，$T : C \to C$ 连续且 $T(C)$ 被一个有限维子空间包含，那么 $T$ 在 $C$ 上必有不动点。
+\item 设 $C$ 是 Banach 空间 $X$ 中的闭凸子集，$T : C \to C$ 连续且 $T(C)$ 列紧，那么 $T$ 在 $C$ 上必有唯一的不动点。
+\item 设 $C$ 是 Banach 空间 $X$ 中的闭子集，$T : C \to C$ 为压缩映射，那么 $T$ 在 $C$ 上必有唯一的不动点。
+\end{enumerate}
+
+\item 以下哪个空间是内积空间
+
+(A) $L^1[0, 1]$；(B) $L^2[0, 1]$；(C) $L^\infty[0, 1]$；(D) 它们都是。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+CADDCB
+\end{examans}
+
+\item
+\begin{examq}
+拿破轮曾经说过：“不想拿诺贝尔物理学奖的学生不是机器学习方向的好学生”（不信的话，请去西虹市汽车修理厂寻找一位拿着破车轮的师傅求证）。机器学习需要使用权重函数来训练机器，调节参数以适应用户需求。现在我们假设在实值 $L^2[0, 1]$ 上，使用权重函数 $w(x) = 1 + x$ 来定义内积：
+\[
+(f, g)_w = \int_0^1 (1 + x) f(x) g(x)\dd x.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item （10 分）证明它在 $L^2[0, 1]$ 上可以定义，并且是内积。
+\item （10 分）假设我们使用 $1$ 和 $x$ 作为我们的数据模型，现在用户输入了函数 $f(x) = x^{2024}$，请问如何找到实值参数 $\lambda_1, \lambda_2$ 使得
+\[
+\|f(x) - \lambda_1 \cdot 1 - \lambda_2 \cdot x\|_w
+\]
+达到最小值？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 任给 $f, g \in L^2[0, 1]$，$(1 + x)f(x)g(x)$ 显然是可测的。由 Cauchy-Schwarz 不等式知，$\int_0^1 (1 + x)f(x)g(x)\dd x \le 2\int_0^1 |f(x)||g(x)|\dd x \le 2\|f\|_{L^2}\|g\|_{L^2} < \infty$，因此 $(f, g)_w$ 是可定义的。（正确 4 分，若错误，酌情给 0--2 分）对于任意的 $\lambda_1, \lambda_2 \in \R$，$f_1, f_2, g \in L^2[0, 1]$，由积分的线性性质知 $(\lambda_1 f_1 + \lambda_2 f_2, g)_w = \lambda_1(f_1, g)_w + \lambda_2(f_2, g)_w$（1 分），由对称性，内积关于第二个分量也是线性的（1 分，也可以不使用对称性，直接用双线性条件拿到这里的 1 分和前面的 1 分）。由乘法可交换性知，$(f, g)_w = (g, f)_w$（1 分）。因为 $1 + x \ge 0$，我们知道对于任意的 $f \in L^2[0,]1$（原文如此），$(f, f)_w = \int_0^1 (1 + x)f(x)^2 \ge 0$（1 分）。显然 $f = 0$ 时取到等号，反之，若 $(f, f)_w = 0$，那么 $(1 + x)f(x)^2 = 0,\ \text{a.e.}$，因此 $f = 0,\ \text{a.e.}$。由于 $L^2$ 商掉了 $\text{a.e.}$ 相等这个等价关系，可以看错（原文如此）$f = 0 \in L^2[0, 1]$。（2 分）
+
+\item 首先证明这样的 $\lambda_1, \lambda_2$ 存在。（方法一）由于 $\{1, x\}$ 是有限维空间，最佳逼近存在。（2 分）（方法二）利用 $f \to \sqrt{1+x}\,f$ 和 $L^2[0, 1]$ 的完备性知，$(L^2[0, 1], \|\cdot\|_w)$ 也是完备内积空间，即 Hilbert 空间，因此最佳逼近存在。（2 分）
+
+接下来求 $\lambda_1, \lambda_2$。（方法一）由正交投影定理，只需证明 $(f - \lambda_1 - \lambda_2 x, 1)_w = (f - \lambda_1 - \lambda_2 x, x)_w = 0$.（4 分）这等价于线性方程组 $\lambda_1 \int_0^1 (1 + x)\dd x + \lambda_2 \int_0^1 (1 + x)x\dd x = \int_0^1 (1 + x)x^{2024}\dd x$ 且 $\lambda_1 \int_0^1 (1 + x)x\dd x + \lambda_2 \int_0^1 (1 + x)x^2\dd x = \int_0^1 (1 + x)x^{2025}\dd x$（2 分）。由此，我们得到线性方程组
+\[
+\begin{pmatrix}
+\frac{3}{2} & \frac{5}{6} \\[4pt]
+\frac{5}{6} & \frac{7}{12}
+\end{pmatrix}
+\begin{pmatrix}
+\lambda_1 \\[4pt]
+\lambda_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac{1}{2015} + \frac{1}{2016} \\[4pt]
+\frac{1}{2016} + \frac{1}{2017}
+\end{pmatrix}
+\]
+（原文如此）（1 分），可以解出
+\[
+\begin{pmatrix}
+\lambda_1 \\[4pt]
+\lambda_2
+\end{pmatrix}
+= \frac{72}{13}
+\begin{pmatrix}
+\frac{7}{12} & -\frac{5}{6} \\[4pt]
+-\frac{5}{6} & \frac{3}{2}
+\end{pmatrix}
+\begin{pmatrix}
+\frac{1}{2015} + \frac{1}{2016} \\[4pt]
+\frac{1}{2016} + \frac{1}{2017}
+\end{pmatrix}
+= \frac{72}{13}
+\begin{pmatrix}
+\frac{7}{12}\!\left(\frac{1}{2015} + \frac{1}{2016}\right) - \frac{5}{6}\!\left(\frac{1}{2016} + \frac{1}{2017}\right) \\[4pt]
+-\frac{5}{6}\!\left(\frac{1}{2015} + \frac{1}{2016}\right) + \frac{3}{2}\!\left(\frac{1}{2016} + \frac{1}{2017}\right)
+\end{pmatrix}.
+\]
+（1 分）
+
+（方法二）用 Gram-Schmidt 正交化得到 $\Span\{1, x\}$ 的标准正交基 $\sqrt{\frac{2}{3}}$ 和 $\sqrt{\frac{4}{39}}(9x - 5)$（4 分），由书上定理得到最佳逼近 $x^{2024} - \sqrt{\frac{2}{3}}\int_0^1 \sqrt{\frac{2}{3}}(1 + x)x^{2024}\dd x - \sqrt{\frac{4}{39}}(9x - 5)\int_0^1 \sqrt{\frac{4}{39}}(9x - 5)(1 + x)x^{2024}\dd x$（原文如此）（2 分），经化简，可以解出和方法一相同的 $\lambda_1, \lambda_2$.（2 分）（方法三）用 Lagrange 乘数法，将问题转换成 Lagrange 乘数法问题 2 分，具体写出 $\lambda_1, \lambda_2$ 满足的方程 4 分，微积分 1 分，线性代数 1 分。答案应和方法一相同。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（温馨提示：出题老师很坏，他故意使用了大量本课程外的内容来干扰大家的注意力，请大家心中默念“猿神启动”的口号，用孙悟空的火眼金睛识别出其中和本课程相关的少数内容来答题）
+\begin{enumerate}[label=(\arabic*)]
+\item （10 分）假设 $(M_i, g_i)$ 是一簇相同维数的 Ricci 曲率有下界 $-A$，直径有上界的流形。它们 Gromov-Hausdorff 收敛到完备度量空间 $X$，这个度量空间 $X$ 的直径 $D = \operatorname{diam}(X) = \sup_{x, y \in X} d(x, y)$ 也是有限的。假设 $g_i$ 是非塌缩的，它们对应的体积收敛到 $X$ 上的测度 $\mu$。由 Bishop-Gromov 体积比较定理知，对于任意的点列 $x_i \in X,\ i = 1, 2, 3, \ldots, n$，对于任意的 $r > 0$，只要 $x_i$ 相互之间的距离大于等于 $r$，那么
+\[
+\sum_i \frac{\mathit{Vol}_{-A}(B(0, r/2))}{\mathit{Vol}_{-A}(B(0, D))}\mu(X) \le \sum_i \mu(B(x_i, r/2)) \le \mu(X),
+\]
+从而 $n$ 有不依赖于 $x_i$ 选取的上界 $\frac{\mathit{Vol}_{-A}(B(0, D))}{\mathit{Vol}_{-A}(B(0, r/2))}$。请利用这些信息证明任意 $X$ 中的点列有收敛子列。
+
+\item （10 分）进一步假设我们有一簇 $(M_i, g_i)$ 上的一致有界调和函数。由 Cheng-Yau 的梯度估计知道，它们一致 Lipchitz（原文如此）。从而我们得到 $X$ 上的一簇实值函数 $f_i,\ i = 1, 2, \ldots$，它们一致有界，且一致 Lipchitz（原文如此），换句话说，存在 $L$ 使得对于任意的 $i$，任意的 $x, y \in X$，我们有 $|f_i(x) - f_i(y)| \le L d(x, y)$。请利用这些信息证明 $f_i$ 有一致收敛的子列。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 需要证明 $X$ 是列紧的（2 分），这等价于它是完全有界的（1 分），换句话说，任给 $\epsilon > 0$，存在有穷 $\epsilon$ 网 $x_1, \ldots, x_N$ 使得 $X = \bigcup_{i=1}^N B(x, \epsilon)$（原文如此）。（3 分）现在假设不完全有界，那么我们可以取 $\epsilon > 0$，使得有穷 $\epsilon$ 网不存在，因此任取 $x_1 \in X$，存在 $x_2 \in X \setminus B(x_1, \epsilon)$，$\ldots$，存在 $x_{n+1} \in X \setminus \bigcup_{i=1}^n B(x_i, \epsilon)$，$\ldots$。这个过程可以无限进行下去，但这些 $x_i$ 相互之间的距离大于等于 $\epsilon$，和题干中条件矛盾。（4 分）（注：若未引用书上定理，但证明正确的，得 10 分，证明错误的，酌情给 0--2 分。）
+
+\item 任给 $\epsilon > 0$，取 $\delta = \epsilon/L$，那么当 $d(x, y) < \delta$ 时，$|f(x) - f(y)| < \epsilon$（原文如此）。（2 分）因此，$f_i$ 等度连续（3 分），又知它们一致有界（1 分）。由 Arzela-Ascoli 知，因为 $X$ 列紧，$f_i$ 在 $C(X)$ 中列紧（3 分，若将 $X$ 列紧写成完备，扣除这 3 分），因此它有收敛子列。而 $C(X)$ 中收敛可以翻译成一致收敛。（1 分）
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+定义 $\R[[t]] = \left\{\sum_{i=0}^\infty a_i t^i,\ a_i \in \R\right\}$ 为形式幂级数环。它的加法和数乘为
+\[
+c\sum_{i=0}^\infty a_i t^i + d\sum_{i=0}^\infty b_i t^i = \sum_{i=0}^\infty (ca_i + db_i)t^i,
+\]
+乘法为
+\[
+\left(\sum_{i=0}^\infty a_i t^i\right)\left(\sum_{i=0}^\infty b_i t^i\right) = \sum_{i=0}^\infty \left(\sum_{j=0}^i a_j b_{i-j}\right)t^i.
+\]
+容易验证（可以不加证明直接用），$fg = gf$，$(fg)h = f(gh)$，$f(g + h) = fg + fh$ 等常见的性质都成立。现在我们定义 $\R[[t]]$ 上的函数 $v(0) = +\infty$，$v\!\left(\sum_{i=0}^\infty a_i t^i\right) = \min\{i : a_i \ne 0\}$。容易验证（可以不加证明直接用），对于任何 $f, g \in \R[[t]]$，$v(f + g) \ge \min\{v(f), v(g)\}$，$v(fg) = v(f) + v(g)$。
+\begin{enumerate}[label=(\arabic*)]
+\item （5 分）在 $\R[[t]]$ 上，定义度量为 $d(f, g) = e^{-v(f - g)}$，证明它是度量。
+\item （5 分）证明 $\R[[t]]$ 在该度量下完备。
+\item （5 分）定义多项式环 $\R[t] = \left\{\sum_{i=0}^n a_i t^i,\ a_i \in \R\right\}$。证明形式幂级数环 $(\R[[t]], d)$ 是多项式环 $(\R[t], d|_{\R[t]})$ 作为度量空间的完备化，其中我们使用了 $d$ 的限制。
+\item （5 分）给定 $a_{ij} \in \R,\ i = 1, 2, \ldots, m,\ j = 1, 2, \ldots, n$，定义 $F(t, x(t)) = \sum_{i,j} a_{ij} t^i x(t)^j$，其中 $x(t)$ 为形式幂级数。利用 $a^n - b^n = (a - b)(a^{n-1} + \cdots + b^{n-1})$ 来证明
+\[
+d(F(t, x(t)), F(t, y(t))) \le d(x(t), y(t)).
+\]
+\item （10 分）定义形式幂级数的导数
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}\sum_{i=0}^\infty a_i t^i = \sum_{i=1}^\infty i a_i t^{i-1},
+\]
+仿照书上相关章节，利用压缩映射定理证明常微分方程
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}x(t) = F(t, x(t)),\ x(0) = 0
+\]
+存在唯一形式幂级数解，其中若 $x(t) = \sum_{i=0}^\infty a_i t^i$，那么我们定义 $x(0) = a_0$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $d(f, g) = e^{-v(f - g)} \ge 0$.（1 分）$d(f, g) = e^{-v(f - g)} = 0$ 等价于 $v(f - g) = +\infty$，等价于 $f - g = 0$，等价于 $f = g$.（1 分，只写一边不得分）$d(f, g) = e^{-v(f - g)} = e^{-v(g - f)} = d(g, f)$.（1 分，只写 $d(f, g) = d(g, f)$，没写 $e^{-v(f - g)} = e^{-v(g - f)}$ 不得分）$d(f, g) = e^{-v(f - g)} = e^{-v(f - h + h - g)}$。由题干中公式 $v(f - h + h - g) \ge \min\{v(f - h), v(h - g)\}$，知道 $e^{-v(f - h + h - g)} \le \max\{e^{-v(f - h)}, e^{-h - g}\} \le e^{-v(f - h)} + e^{(h - g)}$（原文如此），从而 $d(f, g) \le d(f, h) + d(h, g)$.（2 分，只写结论 $d(f, g) \le d(f, h) + d(h, g)$ 不得分，过程不完整得 1 分，不使用题干中公式，但自行推导成功类似的公式不扣分）
+
+\item 取 $\{f_n\}$ 为 $\R[[t]]$ 中的 Cauchy 列。这意味着任给 $\epsilon > 0$，存在 $N(\epsilon) \in \N$，使得任给 $n, m \ge N(\epsilon)$，我们有 $d(f_n, f_m) \le \epsilon$.（1 分）这意味着 $e^{-v(f_n - f_m)} \le \epsilon$，等价于 $v(f_n - f_m) \ge \lceil \ln(\frac{1}{\epsilon}) \rceil$，这意味着 $f_m$ 和 $f_n$ 的前 $\lceil \ln(\frac{1}{\epsilon}) \rceil - 1$ 项相同（2 分）现在对于任意的 $k$，定义 $\epsilon = e^{-(k + 1)}$，那么任给 $n, m \ge N(e^{-(k + 1)})$，$f_m$ 和 $f_n$ 的前 $k$ 项相同，把其中的第 $k$ 项记作 $a_k$。由此可以定义 $f(t) = \sum_{i=0}^\infty a_i t^i$。（1 分）于是，当 $m \ge \max\{N(e^{-(k + 1)}), N(e^{-k}), \ldots\}$ 时，$v(f, f_m) \ge k + 1$（原文如此），由 $k$ 的任意性知 $\lim_{n\to\infty} d(f, f_n) = 0$。（1 分）
+
+\item 把 $\R[t]$ 自然嵌入 $\R[[t]]$，显然它是等价嵌入（原文如此）。由书上定理知，只需证明这个嵌入映射的像是稠密的。（2 分）任给 $f \in \R[[t]]$，假设 $f(t) = \sum_{i=0}^\infty a_i t^i$。任给 $n \in \N$，定义 $f_n = \sum_{i=0}^n a_i t^i$。（1 分）那么 $v(f_n - f) \ge n + 1$，从而 $d(f_n, f) \le e^{-(n + 1)}$，即 $\lim_{n\to\infty} d(f_n, f) = 0$。由定义知，这意味着（原文为“意味这”）嵌入映射的像是稠密的。（2 分）
+
+\item \begin{align*}
+F(t, x(t)) - F(t, y(t))
+&= \sum_{i=1}^m \sum_{j=1}^n a_{ij} t^i \bigl(x(t)^j - y(t)^j\bigr) \\
+&= \sum_{i=1}^m \sum_{j=1}^n a_{ij} t^i (x(t) - y(t))\!\left(\sum_{k=0}^{j-1} x(t)^k y(t)^{j-1-k}\right) \\
+&= (x(t) - y(t))\!\left(\sum_{i=1}^m \sum_{j=1}^n \sum_{k=0}^{j-1} a_{ij} t^i x(t)^k y(t)^{j-1-k}\right).
+\end{align*}
+（2 分）因此存在 $z(t) \in \R[[t]]$ 使得 $F(t, x(t)) - F(t, y(t)) = (x(t) - y(t))z(t)$。这意味着（原文为“意味这”）
+\begin{align*}
+d(F(t, x(t)), F(t, y(t)))
+&= e^{-v(F(t, x(t)) - F(t, y(t)))}
+ = e^{-v((x(t) - y(t))z(t))} \\
+&= e^{-v(x(t) - y(t))} e^{-v(z(t))}
+ = d(x(t), y(t)) e^{-v(z(t))},
+\end{align*}
+由于 $e^{-v(z(t))} \le 1$，我们知道 $d(F(t, x(t)), F(t, y(t))) \le d(x(t), y(t))$.（3 分）
+
+\item 定义 $\lambda : \R[[t]] \to \R[[t]]$ 为 $\lambda(x(t)) = \int_0^t F(s, x(s))\,\mathrm{d}s$，其中积分的定义为 $\int_0^t \left(\sum_{i=0}^\infty a_i s^i\right)\mathrm{d}s = \sum_{i=0}^\infty a_i \frac{t^{i+1}}{i+1}$.（3 分）那么我们有 $d(\lambda(x(t)), \lambda(y(t))) = e^{-1} d(F(t, x(t)), F(t, y(t))) \le e^{-1} d(x(t), y(t))$.（4 分）从而 $\lambda$ 为压缩映射。由 $\R[[t]]$ 的完备性和压缩映射定理，$\lambda$ 由（原文如此）唯一的不动点，这意味着 $\frac{\mathrm{d}}{\mathrm{d}t}x(t) = F(t, x(t)),\ x(0) = 0$ 存在唯一形式幂级数解。（3 分，未指出完备性扣 1 分）
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

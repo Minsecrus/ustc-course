@@ -1,0 +1,172 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2015 年秋季学期高等实分析期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设集合 $E \subset \R^d$，证明：$E$ 是 Carath\'eodory 可测的，当且仅当 $E$ 是 Lebesgue 可测的（即 $\forall \epsilon > 0$，存在开集 $O$ 包含 $E$，$m_*(O - E) < \epsilon$）。
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \mathcal{M})$ 上有正测度 $\mu$ 和符号测度 $\nu_1, \nu_2, \nu$，证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $\nu_1 \perp \nu_2$，那么 $|\nu_1| \perp |\nu_2|$；
+\item 若 $\nu \perp \mu$，$\nu \ll \mu$，那么 $\nu = 0$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X$ 是紧度量空间，$l$ 是 $C(X)$ 上的一个正线性泛函，令
+\[
+\rho(O) = \sup\{l(f) \mid \supp f \subset O,\, 0 \le f \le 1,\, O \text{ is open}\},
+\]
+\[
+\mu_*(E) = \inf\{\rho(O) \mid E \subset O,\, O \text{ is open}\}.
+\]
+证明：$\mu_*$ 是度量外测度。
+\end{examq}
+
+\item
+\begin{examq}
+设 $u(t,x) \in C^{1,2}([0,+\infty)\times\R^d)$，$f(x) \in C^2(\R^d)$ 满足微分方程 $\partial_t u - \Delta u = 0$，$u(0,x) = f(x)$。证明：
+\[
+\|u\|_{L^p(\R^d)} \le C t^{-\frac{d}{2}\left(\frac{1}{r}-\frac{1}{p}\right)} \|f\|_{L^r(\R^d)}, \quad 1 \le p \le r < +\infty
+\]
+（原文如此）
+\end{examq}
+
+\item
+\begin{examq}
+设 $F$ 是具有紧支集的分布，$\phi \in \mathcal{S}$ 是速降函数，证明：$F * \phi \in \mathcal{S}$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $I \subset \R$ 是开区间，$u \in \mathcal{D}'(I)$，若 $u' = 0$，证明：$u$ 恒为常数。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in L^p$，$1 \le p < +\infty$，$\lambda(\alpha) := m(\{x : |f(x)| > \alpha\})$，令
+\[
+\alpha_k = \inf_{\lambda(\alpha) < 2^k} \alpha, \quad c_k = 2^{\frac{k}{p}} \alpha_k, \quad \chi_k = \frac{1}{c_k} \chi_{[\alpha_{k+1}, \alpha_k)}(|f|) f.
+\]
+再记
+\[
+F(\alpha) := \sum_{k=-\infty}^{+\infty} 2^k H(\alpha_k - \alpha),
+\]
+其中 $H(x)$ 是 Heaviside 函数。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：
+\[
+\sum_{k=-\infty}^{+\infty} c_k^p = \int_0^{+\infty} \alpha^p (-F'(\alpha)) \dd\alpha
+\]
+\item 证明：
+\[
+\left(\sum_{k=-\infty}^{+\infty} c_k^p\right)^{\frac{1}{p}} \le C \|f\|_{L^p}
+\]
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

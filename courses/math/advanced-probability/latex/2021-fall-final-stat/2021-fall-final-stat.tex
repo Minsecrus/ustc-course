@@ -1,0 +1,158 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2021 年秋季学期高等概率论期末试卷（统计系）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $(\Omega, \mathcal{F})$ 为一个可测空间，证明 $(\Omega_0, \mathcal{F}_0)$ 也构成一个可测空间。其中 $\Omega_0 = \Omega \cup \{\Delta\}$，$\mathcal{F}_0 = \mathcal{F} \cup \{A \cup \{\Delta\} : A \in \mathcal{F}\}$
+\end{examq}
+
+\item
+\begin{examq}
+设 $X, Y$ 为相互独立的标准正态随机变量，证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $X + Y$ 与 $X - Y$ 独立
+\item 计算 $E(X \mid X + Y)$，$E(X \mid X - Y)$
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$E(X - a)^2 \ge E(E(X \mid \mathcal{F}) - a)^2 \ge (E(X) - a)^2$，$a \in \mathbb{R}$
+\item 证明：$E(X_I \mid S_n) = \frac{1}{n}S_n$，其中 $S_n = X_1 + \cdots + X_n$，$I$ 为 $\{1, \ldots, n\}$ 的均匀分布，$I$ 与 $X_i$，$i = 1, 2, \ldots, n$ 独立。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 比较 $\sum_{i=1}^n EXI(X > n)$ 和 $E(X^2)$ 的大小 \ExamErrata{原卷求和指标为 $i$ 而示性函数中写作 $n$，疑为 $\sum_{i=1}^n EXI(X > i)$（或 $\sum_{n=1}^{\infty} EXI(X > n)$）；上述几种理解下结果均为 $\le E(X^2)$}
+\item 计算 $\lim_{n \to \infty} \frac{1}{n}\sum_{i=1}^n EI(X < n)$ \ExamErrata{原卷求和指标为 $i$ 而示性函数中写作 $n$，疑为 $EI(X < i)$；两种理解下极限均为 $1$}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X_1, \ldots, X_n$ 为一列独立同分布随机变量，$EX_1 = 0$，$E(X_1^2) = 1$，记
+\[
+S_n = \sum_{1 \le i < j \le n} X_i X_j
+\]
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $\frac{1}{n}S_n \xrightarrow{p} 0$ \ExamErrata{原式有误：因 $E(S_n) = 0$ 且 $\operatorname{Var}(S_n) = \binom{n}{2}$，有 $\operatorname{Var}(\frac{1}{n}S_n) = \frac{n-1}{2n} \to \frac{1}{2} \neq 0$；实际上由中心极限定理与大数定律有 $\frac{1}{n}S_n = \frac{1}{2}\big((\frac{1}{\sqrt{n}}\sum_{i=1}^n X_i)^2 - \frac{1}{n}\sum_{i=1}^n X_i^2\big) \xrightarrow{d} \frac{1}{2}(Z^2 - 1)$（$Z \sim N(0, 1)$），故第 (1) 问疑为 $\frac{1}{n^2}S_n \xrightarrow{p} 0$（或 $\frac{1}{n^{\alpha}}S_n \xrightarrow{p} 0$，$\alpha > 1$）}
+\item $a$ 给定且 $0 < a < 1$，计算 $\lim_{n \to \infty} P(S_n > na)$
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X_1, \ldots, X_n$ 为一列独立的随机变量，且 $P(X_i = 1) = 1 - P(X_i = 0) = \frac{1}{i}$，$i = 1, 2, \ldots, n$。$0 < p < 1$，试寻找合适的 $a, b$，使得 $\lim_{n \to \infty} b n^a E(p^{X_1 + \cdots + X_n}) = 1$
+\end{examq}
+
+\item
+\begin{examq}
+设随机变量 $X$ 有绝对连续的密度函数，随机变量 $Y$ 与 $X$ 独立且恒正，试问 $XY$ 是否有绝对连续的密度函数。
+\end{examq}
+\end{enumerate}
+
+\end{document}

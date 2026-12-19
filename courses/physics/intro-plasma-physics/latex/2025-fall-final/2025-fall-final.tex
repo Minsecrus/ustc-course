@@ -1,0 +1,200 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年秋季学期等离子体物理导论期末试卷（回忆版）}
+\ExamRecallNote{本卷为回忆版，很可能存在错漏，描述与原卷存在差异。}
+
+\begin{enumerate}[align=left,leftmargin=2.2em,labelwidth=1.8em,labelsep=0.4em,itemsep=8pt]
+\item[\textbf{一、}]
+\begin{examq}
+简答：
+\begin{enumerate}[label=\arabic*.]
+\item 等离子体耦合强度 $\Gamma = \dfrac{\text{库仑相互作用能}}{\text{无规热运动平均动能}} = \dfrac{1}{3}N_D^{-2/3}$，说明为什么可以将等离子体当作理想气体处理。\ExamNote{原卷为 $\Gamma = \frac{1}{3}N_D^{2/3}$}
+\item 给出均匀磁场中电子与离子回旋半径之比，电子、离子温度分别为 $T_e, T_i$。
+\item 给出均匀磁场和电场中的电子、离子漂移速度，给出总的漂移电流。
+\item 推导不均匀磁场中粒子的磁场梯度漂移。
+\item 磁化等离子体中，波矢方向近似垂直于磁场方向时的波模，给出色散关系。
+\item 给出电磁流体中的磁压、比压。
+\item 无碰撞等离子体的分布函数 $f(\mathbf{r}, \mathbf{v}, t)$ 满足 $\frac{\mathrm{d}f}{\mathrm{d}t} = 0$，给出 $f$ 满足的方程。
+\item 离子声孤立子是典型的等离子体中的非线性波，给出其最小传播速度（最小马赫数）。
+\end{enumerate}
+\end{examq}
+
+\item[\textbf{二、}]
+\begin{examq}
+在无磁场或平行磁场方向的条件下推导 Boltzmann 关系。
+\end{examq}
+
+\item[\textbf{三、}]
+\begin{examq}
+给出图 1 中可能的波模：
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line cap=round,line join=round]
+  % ---- 左图：k // B0 ----
+  \definecolor{wred}{RGB}{190,45,35}
+  \definecolor{wblue}{RGB}{25,65,180}
+  \definecolor{wgreen}{RGB}{25,95,25}
+
+  % 左侧高频圆极化波
+  \draw[wred,thick] (0,0) ellipse (0.50 and 0.18);
+  \draw[wred,thick,->] (0,0) -- (0,2.75);
+  \draw[wred,thick,->] (0,0) -- (-110:0.50 and 0.18);
+  \node[wred,left] at (-0.12,1.55) {\large $\mathbf{k}$};
+  \node[wred,right,font=\scriptsize] at (0.05,2.62) {高频};
+  \node[wred,below] at (0,-0.20) {\large $\mathbf{E}_1$};
+
+  % 中间 B0
+  \draw[wblue,very thick,->] (1.05,0) -- (1.05,1.85);
+  \node[wblue,above] at (1.05,1.88) {\large $\mathbf{B}_0$};
+
+  % 右侧低频线极化波
+  \draw[wgreen,thick,->] (1.95,0) -- (1.95,2.75);
+  \draw[wgreen,thick,->] (1.95,0) -- (2.68,0);
+  \node[wgreen,left,font=\scriptsize] at (1.90,2.62) {低频};
+  \node[wgreen,right] at (2.06,1.55) {\large $\mathbf{k}$};
+  \node[wgreen,right] at (2.72,0) {\large $\mathbf{E}_1$};
+
+  % ---- 右图：k perp B0 ----
+  \begin{scope}[xshift=5.2cm]
+    % B0 竖直向上
+    \draw[wblue,very thick,->] (0,0.20) -- (0,2.05);
+    \node[wblue,above] at (0,2.08) {\large $\mathbf{B}_0$};
+
+    % 波矢起点 (1.2, 0.55)
+    \coordinate (O) at (1.2,0.55);
+    \draw[black,thick] (O) ellipse (0.85 and 0.27);
+    \draw[wred,thick,->] (O) -- ++(0,1.30);
+    \node[wred,above,rotate=90] at (1.12,1.58) {\large $\mathbf{E}_1$};
+    \draw[wred,thick,->] (O) -- ++(2.75,0);
+    \node[wred,right] at (4.00,0.55) {\large $\mathbf{k}$};
+    \draw[black,thick,->] (O) -- ++(-38:0.85 and 0.27);
+    \node[black,below right,inner sep=1pt,rotate=-12] at ($(O)+(-48:0.85 and 0.27)$) {\large $\mathbf{E}_1$};
+  \end{scope}
+\end{tikzpicture}
+
+\smallskip
+图 1：题 3
+\end{center}
+\end{examq}
+
+\item[\textbf{四、}]
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 从流体方程推导带碰撞的无磁化冷等离子体的介电常数 $\varepsilon$ 和极化率 $\chi_\alpha$。已知碰撞频率 $\nu_\alpha$，平衡态 $T_\alpha = 0, v_{\alpha 0} = 0$；
+\item 求电磁波的波矢 $k$，给出其实部虚部。假设 $\nu_\alpha \ll \omega$。
+\end{enumerate}
+\end{examq}
+
+\item[\textbf{五、}]
+\begin{examq}
+三极扩散：考虑弱电离非磁化等离子体中电子与中性原子或分子结合形成负离子，已知收尾速度
+\[
+v_\alpha = \mu_\alpha E - D_\alpha \frac{\nabla n_\alpha}{n_\alpha},
+\]
+其中迁移率和扩散系数 $\mu_\alpha = \dfrac{q_\alpha}{m_\alpha\nu_\alpha}$，$D_\alpha = \dfrac{T_\alpha}{m_\alpha\nu_\alpha}$，简单起见认为正负离子 $\nu_i, m_i, T_i$ 相同。平衡态时等离子体处处电流守恒、保持准中性。
+\begin{enumerate}[label=(\arabic*)]
+\item 仿照双极扩散描述三极扩散的物理图像和过程；
+\item 求三极扩散电场表达式和电子的收尾速度；
+\item 证明电子的分布近似满足 Boltzmann 条件。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

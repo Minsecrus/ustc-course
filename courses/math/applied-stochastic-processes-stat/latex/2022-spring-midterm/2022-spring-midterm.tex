@@ -1,0 +1,376 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年春季学期实用随机过程期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（总 16 分，每小题 4 分）设 $\{N(t), t \ge 0\}$ 是速率为 $\lambda = 2$ 的齐次 Poisson 过程，以 $S_n$ 表示第 $n$ 个事件发生时刻。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\mathrm{E}[N(4) - N(2) \mid N(1) = 5]$。
+\item 给定 $N(5) = 10$，求 $N(2)$ 的条件分布。
+\item 求 $\mathrm{E}[S_5 \mid N(1) = 2]$。
+\item 求 $\mathrm{Cov}(N(6), N(10))$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）由独立增量性
+\[
+\mathbb{E}[N(4) - N(2) \mid N(1) = 5] = \mathbb{E}[N(4) - N(2)] = \mathbb{E}[\mathrm{P}(2\lambda)] = 4
+\]
+
+（2）给定 $N(5) = 10$，则前 $10$ 个事件的发生时间 $S_1, \ldots, S_n \sim (U_{(1)}, \ldots, U_{(n)})$，这里 $(U_{(1)}, \ldots, U_{(n)})$ 为 $U_1, \ldots, U_n \overset{\text{i.i.d.}}{\sim} \mathrm{U}(0, 5)$，每个随机变量落入区间 $(0, 2)$ 的概率为 $\frac{2}{5}$，则
+\[
+N(2) \mid N(5) = 10 \sim \mathrm{B}\!\left(10, \frac{2}{5}\right)
+\]
+\ExamNote{此处 $n = 10$，且 $(U_{(1)}, \ldots, U_{(10)})$ 指 $U_1, \ldots, U_{10}$ 的次序统计量，$\sim$ 表示同分布。}
+
+（3）到达时间间隔
+\[
+X_3, X_4, X_5 \overset{\text{i.i.d.}}{\sim} \mathrm{Exp}(\lambda)
+\]
+则
+\[
+S_5 \mid N(1) = 2 \sim 1 + X_3 + X_4 + X_5
+\]
+\ExamNote{严格来说，在 $N(1) = 2$ 条件下，由指数分布的无记忆性知剩余等待时间 $S_3 - 1 \sim \mathrm{Exp}(\lambda)$（而非完整间隔 $X_3$），且与 $X_4, X_5$ 相互独立。}
+
+那么
+\[
+\mathbb{E}[S_5 \mid N(1) = 2] = 1 + \frac{3}{\lambda} = \frac{5}{2}
+\]
+
+（4）证明一个更一般的结论：
+\[
+\mathrm{Cov}(N(t), N(s)) = \lambda \min\{s, t\}
+\]
+下面设 $s \le t$。
+
+证一：
+\begin{align*}
+\mathrm{Cov}(N(t), N(s))
+&= \mathrm{Cov}(N(t) - N(s), N(s)) + \mathrm{Cov}(N(s), N(s)) \\
+&\overset{\text{独立增量性}}{=} 0 + \mathrm{Var}(N(s)) \\
+&= \lambda s
+\end{align*}
+
+证二：
+\[
+\mathrm{Cov}(N(t), N(s)) = \mathbb{E}[N(t)N(s)] - \mathbb{E}[N(t)]\mathbb{E}[N(s)]
+\]
+且有
+\[
+\mathbb{E}[N(t)] = \lambda t, \qquad \mathbb{E}[N(s)] = \lambda s
+\]
+\begin{align*}
+\mathbb{E}[N(t)N(s)]
+&= \mathbb{E}[N(s)(N(s) + (N(t) - N(s)))] \\
+&\overset{\text{独立增量性}}{=} \mathbb{E}[N^2(s)] + \mathbb{E}[N(s)]\mathbb{E}[N(t) - N(s)] \\
+&= \lambda^2 s^2 + \lambda s + \lambda s \cdot \lambda(t - s) \\
+&= \lambda s + \lambda^2 st
+\end{align*}
+因此
+\[
+\mathrm{Cov}(N(t), N(s)) = \lambda s
+\]
+特别的，对本题有
+\[
+\mathrm{Cov}(N(6), N(10)) = 12
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（总 25 分，每小题 5 分）假设男性顾客和女性顾客分别以速率 $\lambda_1$ 和 $\lambda_2$ 独立地进入某个酒店，而每个男顾客和女顾客会购物的概率分别为 $p_1$ 和 $p_2$，且与其他人相互独立。其中，$p_1 > 0$，$p_2 > 0$。
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $N(t)$ 表示到时刻 $t$ 为止会购物顾客的人数，问 $\{N(t), t \ge 0\}$ 为一个 Poisson 过程吗？若是，则写出其速率；若否，请说明理由。
+\item 试求第 $1$ 位会购物的顾客是女性的概率。
+\item 试求在第 $1$ 个男顾客进入酒店之前已进入该酒店的女性顾客数的分布律。
+\item 试求在第 $1$ 个会购物的男顾客进入酒店之前已进入该酒店的女性顾客数的分布律。
+\item 假设 $\lambda_2 = 8$，$p_2 = \frac{1}{2}$，且会购物的女性顾客以概率 $\frac{1}{4}$ 采购 $1$ 元的商品，以概率 $\frac{3}{4}$ 采购 $2$ 元的商品。以 $S(t)$ 表示时刻 $t$ 之前到达的女性顾客采购的商品总金额，求 $\mathrm{P}(S(1) = 4)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）是 Poisson 过程，且速率为 $p_1 \lambda_1 + p_2 \lambda_2$。
+
+结论来自分类 Poisson 过程（购物的男、女顾客分别服从参数为 $p_1 \lambda_1$ 和 $p_2 \lambda_2$ 的独立的 Poisson 过程）和独立 Poisson 过程的可加性。
+
+可加性来自两个独立的指数分布有性质：
+\[
+X_1 \sim \mathrm{Exp}(\lambda_1), \quad X_2 \sim \mathrm{Exp}(\lambda_2), \quad \min\{X_1, X_2\} \sim \mathrm{Exp}(\lambda_1 + \lambda_2)
+\]
+及 Poisson 过程的到达时间间隔定义方式。
+
+（2）独立的指数分布有性质：
+\[
+X_1 \sim \mathrm{Exp}(\lambda_1), \quad X_2 \sim \mathrm{Exp}(\lambda_2), \quad P(X_1 < X_2) = \frac{\lambda_1}{\lambda_1 + \lambda_2}
+\]
+上式来自全概率公式：
+\[
+P(X_1 < X_2) = \int P(X_1 < x \mid X_2 = x) P(X_2 = x)\dd x
+\]
+\ExamNote{此处 $P(X_2 = x)$ 应记为概率密度 $f_{X_2}(x)$，积分区间为 $[0, +\infty)$。}
+
+则
+\[
+P(\text{第一位购物顾客是女}) = \frac{p_2 \lambda_2}{p_1 \lambda_1 + p_2 \lambda_2}
+\]
+
+（3）由指数分布的无记忆性，无论已经有几个女顾客进入，下一个进入的女顾客的概率仍为 $\frac{\lambda_2}{\lambda_1 + \lambda_2}$。
+
+设 $N$ 为在第一个男顾客进入前进入的女顾客数，则 $N + 1 \sim \mathrm{Ge}\!\left(\frac{\lambda_1}{\lambda_1 + \lambda_2}\right)$，也就是
+\[
+P(N = k) = \left(\frac{\lambda_1}{\lambda_1 + \lambda_2}\right)\left(\frac{\lambda_2}{\lambda_1 + \lambda_2}\right)^k
+\]
+\ExamNote{其中 $k = 0, 1, 2, \ldots$。}
+
+（4）与上一问基本相同，记 $N'$ 为第 $1$ 个会购物的男顾客进入酒店之前已进入该酒店的女性顾客数，则 $N' + 1 \sim \mathrm{Ge}\!\left(\frac{p_1 \lambda_1}{p_1 \lambda_1 + \lambda_2}\right)$，即
+\[
+P(N' = k) = \left(\frac{p_1 \lambda_1}{p_1 \lambda_1 + \lambda_2}\right)\left(\frac{\lambda_2}{p_1 \lambda_1 + \lambda_2}\right)^k
+\]
+\ExamNote{其中 $k = 0, 1, 2, \ldots$。}
+
+（5）$S(1) = 4$ 有以下情况：
+\begin{enumerate}[label=\roman*.,itemsep=1pt,topsep=2pt]
+\item $4$ 个均买 $1$ 元商品
+\item 买 $2$ 个 $2$ 元商品
+\item 买 $1$ 个 $2$ 元商品，买 $2$ 个 $1$ 元商品
+\end{enumerate}
+记购物的女顾客构成 Poisson 过程 $N(t)$，由全概率公式
+\[
+P(S(1) = 4) = P(N(1) = 2)\left(\frac{3}{4}\right)^2 + P(N(1) = 4)\left(\frac{1}{4}\right)^4 + P(N(1) = 3)\binom{3}{1}\left(\frac{3}{4}\right)\left(\frac{1}{4}\right)^2
+\]
+最后代入 $N(1) \sim \mathrm{P}(4)$ 即可。
+\end{examans}
+
+\item
+\begin{examq}
+（总 20 分，每小题 5 分）某公司的一部售后服务电话的呼叫次数服从速率为 $\lambda$ 的 Poisson 过程，通话时间 $\{X_n, n \ge 1\}$ 是一列独立随机变量，且均服从参数为 $\mu$ 的指数分布。假设这部售后服务电话在通话时，其它电话打不进来，而空闲时一定会接听呼叫电话。以 $N(t)$ 表示到时刻 $t$ 为止电话打进来的次数。（呼叫速度单位：次/分钟。通话时间单位：分钟。）
+\begin{enumerate}[label=(\arabic*)]
+\item 问 $\{N(t), t \ge 0\}$ 是何种随机过程？请说明理由。
+\item 试求一次通话时没能打进来的电话的平均次数。
+\item 对充分大的 $t$，试求时刻 $t$ 电话处于通话中的概率。
+\item 试求下列极限：
+\[
+\lim_{n \to \infty} \frac{\mathrm{E}[N(t)]}{t}
+\]
+\ExamErrata{原文极限下标误写为 $n \to \infty$，应为 $t \to \infty$。}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）$\{X_n, n \ge 1\}$ 为更新过程，每接听一次电话视为一次更新，因为指数分布的无记忆性，可以视为通话时相当于没有人打电话。\ExamErrata{原解将所问过程误写为 $\{X_n, n \ge 1\}$；一次更新周期应为“空闲时间 $+$ 通话时间”（即 $I_n + X_n$，$I_n \sim \mathrm{Exp}(\lambda)$ 与 $X_n \sim \mathrm{Exp}(\mu)$ 独立）。若初始时刻电话空闲且以接听时刻记为更新，则 $\{N(t), t \ge 0\}$ 为延迟更新过程（若以通话结束时刻为更新，则为普通更新过程）。}
+
+（2）设一次通话时间为 $T$，未接的电话数为 $N$，则：
+\[
+\mathbb{E}[N] = \mathbb{E}[\mathbb{E}[N \mid T]] = \mathbb{E}[\mathrm{Poi}(T)] = \mathbb{E}[\lambda T] = \frac{\lambda}{\mu}
+\]
+\ExamErrata{中间项 $\mathbb{E}[\mathrm{Poi}(T)]$ 写法不规范，应为由 $N \mid T \sim \mathrm{Poi}(\lambda T)$ 直接得 $\mathbb{E}[N \mid T] = \lambda T$。}
+
+（3）考虑交替更新过程，记接听电话时系统为开，则
+\[
+\lim_{t \to \infty} P(t\text{ 时刻处于通话状态}) = \frac{\mathbb{E}[\text{一次接听时间}]}{\mathbb{E}[\text{一次接听时间}] + \mathbb{E}[\text{一次空闲时间}]}
+\]
+又
+\[
+\mathbb{E}[\text{一次接听时间}] = \frac{1}{\mu}, \qquad \mathbb{E}[\text{一次空闲时间}] = \frac{1}{\lambda}
+\]
+最后
+\[
+\lim_{t \to \infty} P(t\text{ 时刻接听}) = \frac{\lambda}{\lambda + \mu}
+\]
+
+（4）
+\[
+\lim_{n \to \infty} \frac{\mathbb{E}[N(t)]}{t} = \lim_{t \to \infty} \frac{m(t)}{t} = \frac{1}{\mathbb{E}[X]}
+\]
+其中
+\[
+\mathbb{E}[X] = \frac{1}{\lambda} + \frac{1}{\mu}
+\]
+则
+\[
+\lim_{n \to \infty} \frac{\mathbb{E}[N(t)]}{t} = \frac{\lambda\mu}{\lambda + \mu}
+\]
+\ExamErrata{两处左端极限下标沿用了题干笔误 $n \to \infty$，应为 $t \to \infty$；且此处 $X$ 指一个完整周期（空闲时间 $+$ 通话时间），而非题干中的单次通话时间 $X_n$。}
+\end{examans}
+
+\item
+\begin{examq}
+（总 24 分，每种解法各 12 分）现考虑一系列独立重复试验，每次试验抛掷一枚均匀的骰子，以 $W_n$ 表示第 $n$ 次抛骰子掷出的点数。试验一直进行到连续抛出四个点数同奇数或者同偶数为止。试用两种不同的方法求抛掷次数 $T$ 的期望。
+\end{examq}
+\begin{examans}
+解一：花样问题
+
+把问题约化成投掷一个均匀硬币，连续出 $4$ 次正面/反面的所需次数的期望，显然这两个次数的期望应该是一样的，因此总次数的期望应该是连续 $4$ 次正面的次数的期望的一半，下面求连续 $4$ 次正面的次数的期望。\ExamNote{结论 $\mathbb{E}[T] = \frac{1}{2}\mathbb{E}[T_{HHHH}] = 15$ 正确，但论证需补充：$HHHH$ 与 $TTTT$ 相互之间无重叠且对称，故由全期望公式得 $\mathbb{E}[T_{HHHH}] = \mathbb{E}[T] + \frac{1}{2}\cdot 0 + \frac{1}{2}\mathbb{E}[T_{HHHH}]$，从而 $\mathbb{E}[T] = \frac{1}{2}\mathbb{E}[T_{HHHH}]$。}
+
+$HHHH$ 有重叠 $HHH$，$HHH$ 有重叠 $HH$，$HH$ 有重叠 $H$，$H$ 没有重叠
+\begin{align*}
+\mathbb{E}[T_{HHHH}] &= 2^4 + 2^3 + 2^2 + 2 \\
+&= 30
+\end{align*}
+则
+\[
+\mathbb{E}[T] = \frac{\mathbb{E}[T_{HHHH}]}{2} = 15
+\]
+
+解二：用条件期望递推
+
+仍然求连续 $4$ 次正面的次数的期望，对连续 $3$ 次投掷出正面后的下一次取条件
+\[
+\mathbb{E}[T_{HHHH} \mid T_{HHH} = n] = \frac{1}{2}(n + 1) + \frac{1}{2}(n + 1 + \mathbb{E}[T_{HHHH}])
+\]
+进一步地
+\[
+\mathbb{E}[T_{HHHH}] = 2\mathbb{E}[T_{HHH}] + 2
+\]
+递推下去，有
+\[
+\mathbb{E}[\text{连续投掷出 } n \text{ 个正面需要的次数}] = \sum_{k=1}^n 2^k
+\]
+特别的
+\[
+\mathbb{E}[T_{HHHH}] = 2^4 + 2^3 + 2^2 + 2 = 30
+\]
+\ExamNote{结合解一的对称关系，最终得 $\mathbb{E}[T] = \mathbb{E}[T_{HHHH}]/2 = 15$。}
+\end{examans}
+
+\item
+\begin{examq}
+（总 15 分，第 $1$ 小题 5 分，第二小题每种解法各 5 分）现考虑独立重复试验，每次试验抛掷一枚均匀骰子，试验一直进行到抛出点数 $6$ 为止。记 $N$ 为抛掷骰子的总次数，$S$ 为到试验结束时累计抛出的点数之和。
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $n > 1$ 时，求 $\mathrm{E}[S \mid N = n]$。
+\item 试用两种方法求 $\mathrm{E}[S]$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）注意前 $n - 1$ 次只能抛出 $1$--$5$ 的点数，每个点数的概率为 $\frac{1}{5}$，则
+\begin{align*}
+\mathbb{E}[S \mid N = n] &= (n - 1)\mathbb{E}[X \mid X \ne 6] + 6 \\
+&= 3n + 3
+\end{align*}
+
+（2）解一：利用（1）中的条件期望
+\[
+\mathbb{E}[S] = \mathbb{E}[\mathbb{E}[S \mid N]] = 3\mathbb{E}[N] + 3
+\]
+又
+\[
+N \sim \mathrm{Ge}\!\left(\frac{1}{6}\right), \qquad \mathbb{E}[N] = 6
+\]
+最后
+\[
+\mathbb{E}[S] = 21
+\]
+
+解二：利用 Wald 方程，$N$ 为停时，这时视前 $n - 1$ 个骰子为 $6$ 面的，记 $X'_i$ 为第 $i$ 次投掷的点数
+\[
+\mathbb{E}[X'_i] = 3.5
+\]
+\ExamNote{此处意为直接对未加条件的均匀 $6$ 面骰子独立同分布序列 $\{X'_i\}$ 应用 Wald 方程（$N = \inf\{i \ge 1 : X'_i = 6\}$ 为关于 $\{X'_i\}$ 的停时且 $\mathbb{E}[N] = 6 < \infty$）。}
+
+最后
+\[
+\mathbb{E}\!\left[\sum_{i=1}^N X'_i\right] = \mathbb{E}[N]\mathbb{E}[X'_i] = 21
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

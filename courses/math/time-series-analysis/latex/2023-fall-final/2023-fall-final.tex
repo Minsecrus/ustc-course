@@ -1,0 +1,436 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期时间序列分析期末试卷}
+
+\section*{一、填空选择题（32 分，每题只有 1 空的每空 3 分，有 2 空的每空 2 分，3 空每空 1 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+$\{X_t\}$ 为 $\mathrm{ARMA}(1,1)$ 模型 $X_t = \phi X_{t-1} + \epsilon + \theta \epsilon_{t-1}$（$|\phi| < 1$ 且 $\epsilon \sim \mathrm{WN}(0, \sigma^2)$）\ExamErrata{原题中 $\epsilon$ 漏写下标 $t$，应为 $\epsilon_t$}，记 $\gamma_k$ 为过程 $\{X_t\}$ 的自协方差函数，则 $\gamma_0 = \underline{\hspace{2.5cm}}$，$\gamma_h = \underline{\hspace{2.5cm}}$（$h \ge 1$）。
+\end{examq}
+\begin{examans}
+$\sigma^2 \dfrac{1 + 2\phi_1\theta_1 + \theta_1^2}{1 - \phi_1^2}$，$\sigma^2 (\theta_1 + \phi_1)\phi_1^{h-1} \dfrac{1 + \phi_1\theta_1}{1 - \phi_1^2}$。\ExamNote{原解答将 $\phi,\theta$ 记作 $\phi_1,\theta_1$。}
+\end{examans}
+
+\item
+\begin{examq}
+考虑季节模型 $\mathrm{ARIMA}(0,0,1) \times (0,0,1)_{12}$
+\[
+X_t = (1 + \theta_1)(1 + \theta_{12})\varepsilon_t, \qquad \varepsilon_t \sim \mathrm{WN}(0, \sigma^2)
+\]
+\ExamErrata{原式漏写滞后算子 $B$ 与 $B^{12}$，应为 $X_t = (1 + \theta_1 B)(1 + \theta_{12} B^{12})\varepsilon_t$。}
+
+计算其自相关系数 $\rho_1 = \underline{\hspace{2.5cm}}$，$\rho_{11} = \underline{\hspace{2.5cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{\theta_1}{1 + \theta_1^2}$，$\dfrac{\theta_1\theta_{12}}{(1 + \theta_1^2)(1 + \theta_{12}^2)}$。
+\end{examans}
+
+\item
+\begin{examq}
+增广的 Dickey---Fuller 检验是用来检验（\qquad）。\par
+\mbox{A.\ 正态性}\qquad\mbox{B.\ 平稳性}\qquad\mbox{C.\ 可逆性}\qquad\mbox{D.\ 独立性}
+\end{examq}
+\begin{examans}
+B。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\mathrm{ARMA}(1,2)$：$X_t = 0.5 X_{t-1} + \epsilon_t - 0.1 \epsilon_{t-1} + a \epsilon_{t-2}$，当 $a$ 满足 $\underline{\hspace{2.5cm}}$ 时，模型可逆的。
+\end{examq}
+\begin{examans}
+$-0.9 < a < 1$ 且 $a \neq -0.2$。\ExamNote{$a \neq -0.2$ 用于避免与自回归多项式 $1 - 0.5z$ 出现公根 $z = 2$ 而约化为 $\mathrm{MA}(1)$；仅就 MA 多项式的可逆条件而言需 $-0.9 < a < 1$。}
+\end{examans}
+
+\item
+\begin{examq}
+令 $Z_1, Z_2$ 为独立的正态分布随机变量，均值为 $0$，方差为 $\sigma^2$，$\lambda$ 为实数。定义过程 $X(t) = Z_1 \cos \lambda t + Z_2 \sin \lambda t$。$X(t)$ 的均值函数 $\underline{\hspace{2cm}}$ 和协方差函数 $\underline{\hspace{2cm}}$，是 $\underline{\hspace{2cm}}$ 过程（严、宽）。
+\end{examq}
+\begin{examans}
+$0$，$\sigma^2 \cos(\lambda_0 k)$，是，
+\[
+\begin{cases}
+\dfrac{\sigma^2}{2}\bigl[I_{[-\lambda_0,\pi]}(\lambda) + I_{[\lambda_0,\pi]}(\lambda)\bigr], & \text{if } \lambda_0 \neq \pi, \\[8pt]
+\sigma^2 I_{\{\pi\}}(\lambda), & \text{if } \lambda_0 = \pi.
+\end{cases}
+\]
+\ExamNote{原解答将 $\lambda$ 记作 $\lambda_0$（滞后记作 $k$），并附注了 $\lambda_0 \in [0,\pi]$ 时的谱分布函数；因 $(Z_1, Z_2)$ 联合正态，该平稳高斯过程既是宽平稳也是严平稳，原解答第三空仅简写为“是”。}
+\end{examans}
+
+\item
+\begin{examq}
+考虑一简单随机游走序列 $X_t = X_{t-1} + \epsilon_t$，$\epsilon_t \sim \mathrm{WN}(0, \sigma^2)$，则其自相关系数 $\rho_t(k) = \operatorname{Corr}(X_t, X_{t-k})$ 为 $\underline{\hspace{2.5cm}}$，$\rho_1(1) \underline{\hspace{1.2cm}} \rho_{99}(1)$（$>$, $<$）。
+\end{examq}
+\begin{examans}
+$\dfrac{t}{\sqrt{t(t+k)}}$，$<$。\ExamErrata{原解答按 $\operatorname{Corr}(X_t, X_{t+k})$ 计算得 $\dfrac{t}{\sqrt{t(t+k)}}$；若按题面 $\operatorname{Corr}(X_t, X_{t-k})$（设 $X_0 = 0$，$t > k \ge 0$），则应为 $\dfrac{t-k}{\sqrt{t(t-k)}} = \sqrt{\dfrac{t-k}{t}}$（此时 $\rho_1(1)$ 因 $\operatorname{Var}(X_0)=0$ 无定义；按 $\operatorname{Corr}(X_t, X_{t+k})$ 计算则 $\rho_1(1) = 1/\sqrt{2} < \rho_{99}(1) = \sqrt{99/100}$）。}
+\end{examans}
+
+\item
+\begin{examq}
+零均值平稳列 $X_t$ 满足 $\underline{\hspace{2cm}}$ 称为非决定性序列，非决定性序列平稳列满足 $\underline{\hspace{2cm}}$ 称为纯非决定的。
+\end{examq}
+\begin{examans}
+\ExamNoAns\ \ExamNote{原参考解答缺失本题答案：其第 7 题实为本卷第 8 题答案 $(1 + \theta_1^2 + \cdots + \theta_{l-1}^2)\sigma^2$，其第 8 题另有 $(1-p)^2\gamma_k$，与本卷第 7、8 题均不对应。}
+\end{examans}
+
+\item
+\begin{examq}
+设 $\{X_t, t = 0, \pm 1, \pm 2, \cdots\}$ 是满足 $\mathrm{MA}(q)$ 模型
+\[
+X_t = \mu + \varepsilon_t + \theta_1\varepsilon_{t-1} + \cdots + \theta_q\varepsilon_{t-q}
+\]
+的 $\mathrm{MA}(q)$ 序列，则已知 $X_t, X_{t-1}, X_{t-2}, \cdots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$ 的均方误差为 $\underline{\hspace{3cm}}$（$l \le q$）。
+\end{examq}
+\begin{examans}
+$(1 + \theta_1^2 + \cdots + \theta_{l-1}^2)\sigma^2$。\ExamNote{原参考解答将此式误标为第 7 题答案。}
+\end{examans}
+\end{enumerate}
+
+\section*{二}
+\begin{examq}
+平稳过程 $\mathrm{AR}(3)$：$X_t = 0.6 X_{t-3} + \epsilon_t$，$\epsilon_t \sim \mathrm{WN}(0,1)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求过程 $X_t$ 的谱密度 $f_X(\lambda)$。
+\item $\gamma_k$ 为上述过程 $X_t$ 的协方差函数，求
+\[
+Y_t = \sum_{j=-\infty}^{\infty} \gamma_j X_{t-j}
+\]
+的谱密度。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 由谱密度公式 $f_X(\lambda) = \dfrac{\sigma^2}{2\pi}\dfrac{1}{|A(\e^{\ii\lambda})|^2}$，$A(z) = 1 - 0.6 z^3$，得到
+\[
+f_X(\lambda) = \frac{1}{2\pi}\frac{1}{|1 - 0.6\e^{3\ii\lambda}|^2} = \frac{1}{2\pi}\frac{1}{1.36 - 1.2\cos(3\lambda)}.
+\]
+\item 由线性滤波结论：$Y_t = \sum_{j=-\infty}^{\infty} h_j X_{t-j}$，$H(z) = \sum_{j=-\infty}^{\infty} h_j z^j$，$f_Y(\lambda) = |H(\e^{-\ii\lambda})|^2 f_X(\lambda)$。代入本题有 $H(\e^{-\ii\lambda}) = \sum_{j=-\infty}^{\infty} \gamma_j \e^{-\ii j\lambda} = 2\pi f_X(\lambda)$，从而
+\[
+f_Y(\lambda) = 4\pi^2 f_X^3(\lambda) = \frac{1}{2\pi}\frac{1}{(1.36 - 1.2\cos(3\lambda))^3}.
+\]
+\end{enumerate}
+\end{examans}
+
+\section*{三（20 分）}
+\begin{examq}
+考虑如下 $\mathrm{GARCH}(1,1)$
+\begin{align*}
+\epsilon_t &= \sigma_t \nu_t, \qquad \nu_t \overset{\text{i.i.d.}}{\sim} N(0,1), \\
+\sigma_t^2 &= \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2, \qquad \omega > 0,\ \alpha \ge 0,\ \beta \ge 0,\ \alpha + \beta < 1.
+\end{align*}
+\begin{enumerate}[label=(\arabic*)]
+\item 验证 $\{\epsilon_t^2\}$ 满足非中心的 $\mathrm{ARMA}(1,1)$
+\[
+\epsilon_t^2 = \omega + (\alpha + \beta)\epsilon_{t-1}^2 + \eta_t - \beta \eta_{t-1}.
+\]
+\item 计算
+\[
+\sigma_\eta^2 \equiv E\bigl[\eta_t^2\bigr] = \frac{2\phi_0}{1 - \phi_1} < \infty
+\]
+with
+\[
+\phi_0 = \frac{\omega^2(1 + \alpha + \beta)}{1 - \alpha - \beta} \qquad \text{and} \qquad \phi_1 = 3\alpha^2 + 2\alpha\beta + \beta^2.
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 由题意，$\eta_t = \varepsilon_t^2 - \sigma_t^2$，代入 $\sigma_t^2 = \omega + \alpha\varepsilon_{t-1}^2 + \beta\sigma_{t-1}^2$ 有
+\[
+\varepsilon_t^2 = \omega + \alpha\varepsilon_{t-1}^2 + \beta(\varepsilon_{t-1}^2 - \eta_{t-1}) + \eta_t = \omega + (\alpha + \beta)\varepsilon_{t-1}^2 + \eta_t - \beta\eta_{t-1}.
+\]
+而中心化后根据题目条件有 $A(z) = 1 - (\alpha + \beta)z$ 根在单位圆外，$B(z) = 1 - \beta z$ 根不在单位圆内，从而 $\{\varepsilon_t^2\}$ 满足非中心的 $\mathrm{ARMA}(1,1)$。
+\item $\sigma_\eta^2 = E[\eta_t^2] = E\bigl\{E[(\epsilon_t^2 - \sigma_t^2)^2 \mid F_{t-1}]\bigr\} = E\bigl\{E[\epsilon_t^4 + \sigma_t^4 - 2\sigma_t^2\epsilon_t^2 \mid F_{t-1}]\bigr\}$，$F_{t-1}$ 表示截止到 $t - 1$ 时刻 $\epsilon_{t-j}$ 和 $\sigma_{t-j}$ 包含的信息。
+
+其中
+\begin{align*}
+E\bigl\{E[\sigma_t^4 \mid F_{t-1}]\bigr\} &= E[\sigma_t^4] = \frac{1}{3} E\bigl[\sigma_t^4 E(\nu_t^4)\bigr] \quad (X \sim N(0,1),\ EX^4 = 3) \\
+&= \frac{1}{3} E\bigl\{E[\sigma_t^4 \nu_t^4 \mid F_{t-1}]\bigr\} = \frac{1}{3} E\bigl\{E[\epsilon_t^4 \mid F_{t-1}]\bigr\} = \frac{1}{3} E[\epsilon_t^4], \\
+E\bigl\{E[\sigma_t^2 \epsilon_t^2 \mid F_{t-1}]\bigr\} &= E\bigl[\sigma_t^4 E(\nu_t^2)\bigr] = E[\sigma_t^4] = \frac{1}{3} E\bigl\{E[\epsilon_t^4 \mid F_{t-1}]\bigr\} = \frac{1}{3} E[\epsilon_t^4],
+\end{align*}
+则有 $\sigma_\eta^2 = \frac{2}{3} E[\epsilon_t^4]$，下求 $E[\epsilon_t^4]$。
+
+代入模型有
+\begin{align*}
+E[\epsilon_t^4] &= 3 E\bigl[(\omega + \alpha\epsilon_{t-1}^2 + \beta\sigma_{t-1}^2)^2\bigr] \\
+&= 3\bigl(\omega^2 + \alpha^2 E[\epsilon_{t-1}^4] + \beta^2 E[\sigma_{t-1}^4] + 2\alpha\omega E[\epsilon_{t-1}^2] + 2\omega\beta E[\sigma_{t-1}^2] + 2\alpha\beta E[\epsilon_{t-1}^2 \sigma_{t-1}^2]\bigr) \\
+&= 3\left(\omega^2 + \alpha^2 E[\epsilon_{t-1}^4] + \frac{1}{3}\beta^2 E\bigl\{E[\epsilon_{t-1}^4 \mid F_{t-2}]\bigr\} + 2\omega(\alpha + \beta) E[\epsilon_{t-1}^2] + \frac{2}{3}\alpha\beta E\bigl\{E[\epsilon_{t-1}^4 \mid F_{t-2}]\bigr\}\right).
+\end{align*}
+利用 $\epsilon_t$ 序列存在严平稳解，令 $E[\epsilon_t^4] = E[\epsilon_{t-1}^4]$，整理后得到
+\begin{align*}
+\bigl[1 - (3\alpha^2 + \beta^2 + 2\alpha\beta)\bigr] E[\epsilon_t^4] &= 3\frac{\omega^2(1 + \alpha + \beta)}{1 - \alpha - \beta}, \\
+\sigma_\eta^2 = \frac{2\phi_0}{1 - \phi_1}, \qquad \phi_0 &= \frac{\omega^2(1 + \alpha + \beta)}{1 - \alpha - \beta}, \qquad \phi_1 = 3\alpha^2 + \beta^2 + 2\alpha\beta.
+\end{align*}
+\ExamNote{保证 $\sigma_\eta^2 < \infty$ 尚需四阶矩存在条件 $\phi_1 = 3\alpha^2 + 2\alpha\beta + \beta^2 < 1$。}
+\end{enumerate}
+\end{examans}
+
+\section*{四（18 分）}
+\begin{examq}
+考虑零均值的平稳序列 $\{X_t, t = 0, 1, \ldots\}$，其协方差函数记为 $\gamma_n$ 满足 $\gamma_0 > 0$，当 $n \to \infty$ 时 $\gamma_n \to 0$，为计算偏相关系数 $a_{nn}$，
+\[
+X_{n+1} = a_{n1} X_n + \cdots + a_{nn} X_1 + \epsilon_{n+1}, \qquad \hat{X}_{n+1} = L(X_{n+1} \mid X_n, \ldots, X_1),
+\]
+预报误差为 $\sigma_n^2 = E(X_{n+1} - \hat{X}_{n+1})^2$，请利用递推的方式来推导 Levinson 算法：
+\begin{enumerate}[label=(\arabic*)]
+\item 利用第 $n$ 步的预测情况，推导第 $n+1$ 步，记 $\widetilde{X}_1 = L(X_1 \mid X_{n+1}, \ldots, X_2)$，验证
+\[
+\hat{X}_{n+2} = a_{n1} X_{n+1} + \cdots + a_{nn} X_2 + \lambda (X_1 - \widetilde{X}_1),
+\]
+并求出 $\lambda$。
+\item 利用 (1) 得出 Levinson 递推公式
+\begin{align*}
+a_{n+1,n+1} &= \lambda, \\
+a_{n+1,j} &= a_{nj} - \lambda a_{n,n+1-j}, \\
+\sigma_{n+1}^2 &= \sigma_n^2 (1 - \lambda^2).
+\end{align*}
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 由题意、YW 方程和书 P149 性质 6，有
+\begin{align*}
+\widehat{X}_{n+2} &= L(X_{n+2} \mid X_{n+1}, \ldots, X_1) \\
+&= L(X_{n+2} \mid X_{n+1}, \ldots, X_2, X_1 - \widetilde{X}_1) = L(X_{n+2} \mid X_{n+1}, \ldots, X_2) + L(X_{n+2} \mid X_1 - \widetilde{X}_1) \\
+&= a_{n1} X_{n+1} + \cdots + a_{nn} X_2 + \lambda(X_1 - \widetilde{X}_1).
+\end{align*}
+下面确定 $\lambda$。由 $X_{n+2} = X_{n+2} - \widehat{X}_{n+2} + \widehat{X}_{n+2}$，$X_{n+2} - \widehat{X}_{n+2} \perp \widehat{X}_{n+2}$，两边乘 $X_1$ 取期望得到
+\[
+\gamma_{n+1} = a_{n1}\gamma_n + \cdots + a_{nn}\gamma_1 + \lambda E\bigl[(X_1 - \widetilde{X}_1)^2\bigr].
+\]
+下面则求 $E[(X_1 - \widetilde{X}_1)^2]$。
+
+思路一：根据 YW 方程预测有 $L(X_1 \mid X_{n+1}, \ldots, X_2) = a_{n1} X_2 + \cdots + a_{nn} X_{n+1}$（$a_{n1}$ 对应的是最邻近的观测值），则根据 YW 方程计算预测误差可以得到
+\begin{align*}
+E\bigl[(X_1 - \widetilde{X}_1)^2\bigr] &= \gamma_0 - \bm{a}^T \widetilde{\bm{\gamma}}_n, \qquad \widetilde{\bm{\gamma}}_n = (\gamma_1, \ldots, \gamma_n)' \\
+&= \gamma_0 - a_{n1}\gamma_1 - \cdots - a_{nn}\gamma_n.
+\end{align*}
+
+思路二：设 $\widetilde{X}_1 = \widetilde{\bm{a}}^T \widetilde{\bm{X}}$，$\widetilde{\bm{a}} = (\widetilde{a}_1, \ldots, \widetilde{a}_n)'$，$\widetilde{\bm{X}} = (X_{n+1}, \ldots, X_2)'$。由预测方程有 $\widetilde{\bm{\Gamma}}\widetilde{\bm{a}} = E[\widetilde{\bm{X}} X_1]$，$\widetilde{\bm{\Gamma}} = E[\widetilde{\bm{X}}\widetilde{\bm{X}}^T]$。即有
+\[
+\begin{pmatrix}
+\gamma_0 & \gamma_1 & \cdots & \gamma_{n-1} \\
+\gamma_1 & \gamma_0 & \cdots & \gamma_{n-2} \\
+\vdots & \vdots & \ddots & \vdots \\
+\gamma_{n-1} & \gamma_{n-2} & \cdots & \gamma_0
+\end{pmatrix}
+\begin{pmatrix}
+\widetilde{a}_1 \\ \vdots \\ \vdots \\ \widetilde{a}_n
+\end{pmatrix}
+=
+\begin{pmatrix}
+\gamma_n \\ \vdots \\ \vdots \\ \gamma_1
+\end{pmatrix}
+\]
+而 YW 方程得到
+\[
+\begin{pmatrix}
+\gamma_0 & \gamma_1 & \cdots & \gamma_{n-1} \\
+\gamma_1 & \gamma_0 & \cdots & \gamma_{n-2} \\
+\vdots & \vdots & \ddots & \vdots \\
+\gamma_{n-1} & \gamma_{n-2} & \cdots & \gamma_0
+\end{pmatrix}
+\begin{pmatrix}
+a_{n1} \\ a_{n2} \\ \vdots \\ a_{nn}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\gamma_1 \\ \gamma_2 \\ \vdots \\ \gamma_n
+\end{pmatrix}
+\]
+对应系数得到 $\widetilde{a}_j = a_{n,n+1-j}$，从而有 $\widetilde{X}_1 = a_{nn} X_{n+1} + \cdots + a_{n1} X_2$。同样是 YW 方法计算预测误差，结果同思路一。
+
+最后综合得到
+\[
+\lambda = \frac{\gamma_{n+1} - a_{n,1}\gamma_n - a_{n,2}\gamma_{n-1} - \cdots - a_{n,n}\gamma_1}{\gamma_0 - a_{n,1}\gamma_1 - a_{n,2}\gamma_2 - \cdots - a_{n,n}\gamma_n}.
+\]
+
+\item 代入 (1) 所得结果：
+\begin{align*}
+\widehat{X}_{n+2} &= a_{n1} X_{n+1} + \cdots + a_{nn} X_2 + \lambda(X_1 - a_{nn} X_{n+1} - \cdots - a_{n1} X_2) \\
+&= (a_{n1} - \lambda a_{nn}) X_{n+1} + \cdots + (a_{nn} - \lambda a_{n1}) X_2 + \lambda X_1 \\
+&= a_{n+1,n+1} X_{n+1} + \cdots + a_{n+1,n} X_2 + a_{n+1,n+1} X_1
+\end{align*}
+\ExamErrata{原文第三行首项下标误印为 $a_{n+1,n+1}$，应为 $a_{n+1,1}$。}
+对应系数后得到 $a_{n+1,n+1} = \lambda$，$a_{n+1,j} = a_{n,j} - \lambda a_{n,n+1-j}$，
+\begin{align*}
+\sigma_{n+1}^2 &= \gamma_0 - a_{n+1,1}\gamma_1 - \cdots - a_{n+1,n}\gamma_n - a_{n+1,n+1}\gamma_{n+1} \\
+&= \sigma_n^2 + \lambda(a_{n,n}\gamma_1 + \cdots + a_{n,1}\gamma_n - \gamma_{n+1}) \\
+&= \sigma_n^2 (1 - \lambda^2).
+\end{align*}
+\end{enumerate}
+\end{examans}
+
+\section*{五（15 分）}
+\begin{examq}
+设 $\{X_t, t = 0, \pm 1, \pm 2, \cdots\}$ 是满足 $\mathrm{AR}(2)$ 模型
+\[
+X_t = \frac{1}{25} X_{t-2} + \varepsilon_t
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求出 $X_t$ 的因果形式（用 $\varepsilon_t$ 表示 $X_t$）。
+\item 试求已知 $X_t, X_{t-1}, X_{t-2}, \cdots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$，$l = 1, 2, \cdots$。并求出 $\hat{X}_t(l)$ 的均方误差 $E[e_t(l)^2]$，$l = 1, 2, \cdots$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 由 $(1 - \frac{1}{25}B^2)X_t = \epsilon_t$ 和 $1/(1 - x) = \sum_{k=0}^{\infty} x^k$ 得到
+\[
+X_t = \sum_{k=0}^{\infty} \left(\frac{1}{25}B^2\right)^k \epsilon_t = \sum_{k=0}^{\infty} \left(\frac{1}{25}\right)^k \epsilon_{t-2k}.
+\]
+
+\item 最佳线性预测 $\hat{X}_t(l)$，$l = 1, 2, \cdots$ 由下式确定：
+\[
+\begin{cases}
+\hat{X}_t(l) = \dfrac{1}{25}\hat{X}_t(l-2), & l = 1, 2, \cdots, \\[6pt]
+\hat{X}_t(-1) = X_{t-1},\ \hat{X}_t(0) = X_t.
+\end{cases}
+\]
+由于特征方程
+\[
+\lambda^2 - \frac{1}{25} = 0
+\]
+有相异实根
+\[
+\lambda_1 = \frac{1}{5}, \qquad \lambda_2 = -\frac{1}{5},
+\]
+因此
+\[
+\hat{X}_t(l) = \frac{c_1}{5^l} + \frac{c_2}{(-5)^l}, \qquad l = -1, 0, 1, \cdots,
+\]
+其中 $c_1, c_2$ 由下式确定：
+\[
+X_t = c_1 + c_2, \qquad X_{t-1} = 5(c_1 - c_2),
+\]
+即
+\[
+c_1 = \frac{X_t}{2} + \frac{X_{t-1}}{10}, \qquad c_2 = \frac{X_t}{2} - \frac{X_{t-1}}{10}.
+\]
+因而
+\begin{align*}
+\hat{X}_t(l) &= \frac{1}{5^l}\left(\frac{X_t}{2} + \frac{X_{t-1}}{10}\right) + \frac{1}{(-5)^l}\left(\frac{X_t}{2} - \frac{X_{t-1}}{10}\right) \\
+&= \frac{1}{2}\left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right) X_t + \frac{1}{10}\left(\frac{1}{5^l} - \frac{1}{(-5)^l}\right) X_{t-1}, \qquad l = -1, 0, 1, \cdots
+\end{align*}
+\begin{align*}
+e_t(l) &= X_{t+l} - \hat{X}_t(l) \\
+&= X_{t+l} - \frac{1}{2}\left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right) X_t - \frac{1}{10}\left(\frac{1}{5^l} - \frac{1}{(-5)^l}\right) X_{t-1}, \qquad l = -1, 0, 1, \cdots
+\end{align*}
+因而
+\begin{align*}
+E\bigl[e_t(l)^2\bigr] &= E\left\{\left[X_{t+l} - \frac{1}{2}\left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right) X_t - \frac{1}{10}\left(\frac{1}{5^l} - \frac{1}{(-5)^l}\right) X_{t-1}\right]^2\right\} \\
+&= E(X_{t+l}^2) + \left[\frac{1}{2}\left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right)\right]^2 E(X_t^2) + \left[\frac{1}{10}\left(\frac{1}{5^l} - \frac{1}{(-5)^l}\right)\right]^2 E(X_{t-1}^2) \\
+&\quad - \left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right) E(X_{t+l} X_t) - \left(\frac{1}{5^{l+1}} + \frac{1}{(-5)^{l+1}}\right) E(X_{t+l} X_{t-1}) \\
+&= \left\{1 + \left[\frac{1}{2}\left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right)\right]^2 + \left[\frac{1}{10}\left(\frac{1}{5^l} - \frac{1}{(-5)^l}\right)\right]^2\right\}\gamma(0) \\
+&\quad - \left(\frac{1}{5^l} + \frac{1}{(-5)^l}\right)\gamma(l) - \left(\frac{1}{5^{l+1}} + \frac{1}{(-5)^{l+1}}\right)\gamma(l+1), \qquad l = 1, 2, \cdots
+\end{align*}
+其中自协方差函数如下给出：
+\[
+\begin{cases}
+\gamma_j = 0, & \text{if } j = 2k + 1,\ k \ge 0, \\[4pt]
+\gamma_j = \dfrac{(1/25)^k}{1 - (1/25)^2}, & \text{if } j = 2k,\ k \ge 0.
+\end{cases}
+\]
+\ExamNote{此处默认白噪声方差 $\sigma^2 = \operatorname{Var}(\varepsilon_t) = 1$；一般情形下 $\gamma_{2k} = \dfrac{(1/25)^k \sigma^2}{1 - (1/25)^2}$。}
+\end{enumerate}
+\end{examans}
+\end{document}

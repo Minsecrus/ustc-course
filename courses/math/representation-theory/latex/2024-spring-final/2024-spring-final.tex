@@ -1,0 +1,167 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2024 年春季学期群与代数表示论期末试卷}
+
+\section*{1. (20 points)}
+\begin{examq}
+Determine the character table of the following finite group.
+\[
+\Z_3 \rtimes \Z_4 = \{a, b \mid a^3 = b^4 = aba^2b^3 = e\}
+\]
+\ExamErrata{由 $a^3 = b^4 = aba^2b^3 = e$ 可推出 $ab = ba$（即阿贝尔群 $\Z_{12}$）；非平凡半直积 $\Z_3 \rtimes \Z_4$ 的关系应为 $abab^3 = e$（即 $bab^{-1} = a^{-1}$）}
+\end{examq}
+
+\section*{2. (40 points)}
+\begin{examq}
+The character table of group $G$ is as follows. $\rho_i$ is the character of irreducible representation $V_i$ of $G$. \ExamErrata{五个小问分值之和为 $50$ 分，与大题标题 $40$ 分不一致}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c|rrrrrrrrrr}
+class & $\mathrm{C}_1$ & $\mathrm{C}_2$ & $\mathrm{C}_3$ & $\mathrm{C}_4$ & $\mathrm{C}_5$ & $\mathrm{C}_6$ & $\mathrm{C}_7$ & $\mathrm{C}_8$ & $\mathrm{C}_9$ & $\mathrm{C}_{10}$ \\
+\hline
+$\rho_1$    & $1$ & $1$  & $1$  & $1$  & $1$      & $1$      & $1$  & $1$  & $1$  & $1$ \\
+$\rho_2$    & $1$ & $1$  & $-1$ & $1$  & $1$      & $1$      & $1$  & $-1$ & $-1$ & $-1$ \\
+$\rho_3$    & $2$ & $2$  & $0$  & $-1$ & $2$      & $2$      & $2$  & $0$  & $0$  & $0$ \\
+$\rho_4$    & $3$ & $3$  & $-1$ & $0$  & $-1$     & $-1$     & $-1$ & $-1$ & $1$  & $1$ \\
+$\rho_5$    & $3$ & $3$  & $1$  & $0$  & $-1$     & $-1$     & $-1$ & $1$  & $-1$ & $-1$ \\
+$\rho_6$    & $3$ & $-1$ & $1$  & $0$  & $-1+2i$  & $-1-2i$  & $1$  & $-1$ & $-i$ & $i$ \\
+$\rho_7$    & $3$ & $-1$ & $-1$ & $0$  & $-1+2i$  & $-1-2i$  & $1$  & $1$  & $i$  & $-i$ \\
+$\rho_8$    & $3$ & $-1$ & $-1$ & $0$  & $-1-2i$  & $-1+2i$  & $1$  & $1$  & $-i$ & $i$ \\
+$\rho_9$    & $3$ & $-1$ & $1$  & $0$  & $-1-2i$  & $-1+2i$  & $1$  & $-1$ & $i$  & $-i$ \\
+$\rho_{10}$ & $6$ & $-2$ & $0$  & $0$  & $2$      & $2$      & $-2$ & $0$  & $0$  & $0$
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(2.\arabic*),leftmargin=2.8em]
+\item (10 points) Calculate $|C_i|$ for $i = 1, 2, \dots, 10$.
+\item (10 points) Determine all normal subgroups.
+\item (10 points) Write down the non-trivial quotient group of $G$ of the greatest order and its character table.
+\item (10 points) Is $G$ solvable? Is $G$ nilpotent?
+\item (10 points) Write $V_5 \otimes V_{10}$ as a direct sum of irreducible representations.
+\end{enumerate}
+\end{examq}
+
+\section*{3. (20 points)}
+\begin{examq}
+Suppose $A$ is a semisimple algebra and $A = \prod_{i=1}^s A_i$ where $A_i\ (i = 1, 2, \dots, s)$ are simple algebras.
+\begin{enumerate}[label=(3.\arabic*),leftmargin=2.8em]
+\item (10 points) Prove: $\dim Z(A) \geqslant s$.
+\item (10 points) Prove: $\dim Z(A) = s$ if and only if $\mathbb{F}$ is a splitting field of $A$.
+\end{enumerate}
+\end{examq}
+
+\section*{4. (20 points)}
+\begin{examq}
+Suppose $G$ is the cyclic group of order $6$, $\mathbb{F}_q$ is the finite field with $q$ elements. Denote the group algebra of $G$ over $\mathbb{F}_q$ as $A = \mathbb{F}_q[G]$.
+\begin{enumerate}[label=(4.\arabic*),leftmargin=2.8em]
+\item (10 points) Suppose $q = 2$, prove:
+\[
+\frac{A}{\operatorname{rad} A} = \mathbb{F}_2 \oplus \mathbb{F}_4.
+\]
+\item (10 points) Suppose $q = 3$, prove:
+\[
+\frac{A}{\operatorname{rad} A} = \mathbb{F}_3 \oplus \mathbb{F}_3.
+\]
+\end{enumerate}
+\end{examq}
+
+\end{document}

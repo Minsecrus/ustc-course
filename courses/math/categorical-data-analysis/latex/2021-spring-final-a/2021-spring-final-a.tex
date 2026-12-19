@@ -1,0 +1,251 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年春季学期属性数据分析期末试卷（A 卷）}
+
+\section*{一、选择/填空题（第 5 小题 3 分，其余每小题 2 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+记 $\mu$ 为响应变量的均值，$g$ 为联系函数，$X_1$ 和 $X_2$ 为预测变量，考虑如下 4 个广义线性模型：$g(\mu) = \alpha + \beta_1 x_1$；$g(\mu) = \alpha + \beta_2 x_2$；$g(\mu) = \alpha + \beta_1 x_1 + \beta_2 x_2$；$g(\mu) = \alpha + \beta_1 x_1 + \beta_2 x_2 + \beta_{12} x_1 x_2$。则可以采用离差比较的模型共有\underline{\hspace{1.8cm}}对。
+\end{examq}
+\begin{examans}
+5
+\end{examans}
+
+\item
+\begin{examq}
+在存在高维冗余参数 $\eta$ 时，通常采用条件极大似然估计感兴趣参数 $\theta$，即采用给定某统计量 $T$ 条件下的似然函数，$T$ 应该取为\underline{\hspace{5cm}}
+
+该条件极大似然估计在什么情况下相对于极大似然估计不会损失估计效率？
+
+\underline{\hspace{12cm}}
+\end{examq}
+\begin{examans}
+$\eta$ 的充分统计量；总体分布（pdf 或 pmf）可以写成 $\eta$ 的函数与 $\theta$ 的函数的乘积。
+\end{examans}
+
+\item
+\begin{examq}
+为研究某暴露因素对感兴趣的疾病的作用，现从感兴趣的人群中随机收集了 10 万个人的风险信息，计算结果得到相对风险（暴露因素水平 2 相对于水平 1）和优势比分别为 $2.5$ 和 $1.5$，据此你可以做出哪些判断？（\qquad）
+
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+（A）该疾病比较常见； & （B）水平 2 相对水平 1 风险更高； \\
+（C）该疾病比较罕见； & （D）水平 2 相对水平 1 风险更低。
+\end{tabular}
+\end{examq}
+\begin{examans}
+A, B\ExamErrata{题干给定相对风险 $\mathrm{RR}=2.5$、优势比 $\mathrm{OR}=1.5$；但对 $p_1, p_2 \in (0,1)$，若 $\mathrm{RR} = p_2/p_1 > 1$ 则必有 $\mathrm{OR} > \mathrm{RR}$，两者不可能同时为 $2.5$ 与 $1.5$，疑两数值写反}
+\end{examans}
+
+\item
+\begin{examq}
+在用 R 软件分析有 $k$ 个类别的属性预测变量 $X$ 时，有两种编码方式，一种是用 \texttt{factor} 将 $X$ 强行转换成属性变量，一种是自定义 $k-1$ 个哑变量，这两种方式在用似然比检验时有什么差异？\underline{\hspace{6cm}}
+
+\underline{\hspace{12cm}}
+\end{examq}
+\begin{examans}
+前者只能检验整个属性变量的效应，而后者还可以检验该属性变量任一水平的效应。
+\end{examans}
+
+\item
+\begin{examq}
+对数线性模型 $(XYZ, XW)$ 对应的以 $Y$ 为响应变量的 logistic 回归模型是（假设四个变量均为二分的，采用课本表 7.12 的记号）\underline{\hspace{3cm}}，两个模型下优势比估计结果是否一致？\underline{\hspace{1.2cm}}（“是”或“否”）。你的理由是：\underline{\hspace{4cm}}
+
+\underline{\hspace{12cm}}
+\end{examq}
+\begin{examans}
+$(X*Z)$；否；尽管两个模型下真实优势比一样，但逻辑模型 $(X*Z)$ 应与对数线性模型 $(XYZ)$ 而不是 $(XYZ, XW)$ 的估计结果一致。\ExamErrata{按对数线性模型 $(XYZ, XW)$ 的极大似然估计 $\hat{\mu}_{xyzw} = n_{xyz+} n_{x++w} / n_{x+++}$，其以 $Y$ 为响应变量的条件优势比与逻辑模型 $(X*Z)$ 及对数线性模型 $(XYZ)$ 均一致；仅当要求全部联合拟合频数一致时才需包含解释变量饱和项 $(XZW)$}
+\end{examans}
+
+\item
+\begin{examq}
+比较课本上表 10.5 的显著性结果，请在选择模型时能给出合理的建议
+
+\underline{\hspace{12cm}}
+
+\underline{\hspace{12cm}}
+\end{examq}
+\begin{examans}
+当组内相关性非常显著时，更适宜选用 GLMM。
+\end{examans}
+
+\item
+\begin{examq}
+在分析课本上表 9.6 的失眠数据时，发现采用独立结构的广义估计方程法（GEE）得到的药物-时间交互效应估计标准差低于直接采用广义线性模型得到结果，其直观的原因是\underline{\hspace{2.5cm}}
+
+\underline{\hspace{12cm}}
+\end{examq}
+\begin{examans}
+GEE 利用了独立性，但 GLM 没有，因此直观上 GEE 更有效。
+\end{examans}
+\end{enumerate}
+
+\section*{二、解答题（$5+6+10+12+12$ 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+2020 年 A 大学在大部分省份的高考录取平均分低于 B 大学，但根据媒体披露，A 大学的整体生源优于 B 大学，试仿照属性响应变量情形解释这一辛普森悖论形成的原因。
+\end{examq}
+\begin{examans}
+考虑只有两个省份 I 和 II 的简单情形。假设 A 大学与 B 大学在省份 I 的成绩一致高于省份 II 的成绩，且 A 大学招生指标主要放在省份 I 而 B 大学主要在省份 II，则 A 大学的总平均成绩接近于其在省份 I 的平均成绩而 B 大学的总平均成绩接近于其在省份 II 的平均成绩。从而 A 大学的总平均成绩高于 B 大学，尽管在每个省 A 大学平均成绩低于 B 大学。
+\end{examans}
+
+\item
+\begin{examq}
+从某方差大于均值的离散总体 $\mu$（可以取值非负整数）抽得样本 $X$，考虑假设检验问题 $H_0 : \mu = \mu_0 \leftrightarrow H_1 : \mu \ne \mu_0$，试证明，基于泊松总体假定的 Wald 检验（检验统计量为 $T = (X - \mu_0)^2/\mu_0$）的实际极限第一类错误率大于名义检验水平 $\alpha$。
+\end{examq}
+\begin{examans}
+记原假设下总体的真实方差为 $\lambda\mu_0$，其中 $\lambda > 1$。则检验的第一类错误率为
+\[
+\begin{aligned}
+P\!\left(T > K_1^{-1}(1-\alpha)\right) &= P\!\left(\frac{(X-\mu_0)^2}{\lambda\mu_0} > \frac{K_1^{-1}(1-\alpha)}{\lambda}\right) \\
+&\to 1 - K_1\!\left(\frac{K_1^{-1}(1-\alpha)}{\lambda}\right) > 1 - K_1\!\left(K_1^{-1}(1-\alpha)\right) = \alpha.
+\end{aligned}
+\]
+也即检验的第一类错误率的极限大于名义水平。\ExamNote{此处 $K_1$ 表示自由度为 $1$ 的卡方分布的分布函数}
+\end{examans}
+
+\item
+\begin{examq}
+为研究吸烟是否为心肌梗死的危险因素，进行了一项\textbf{病例-对照}研究，收集的数据中，心肌梗死患者中曾经吸烟和不曾经吸烟的人数分别为 $n_{11}$ 和 $n_{21}$，而正常人中曾经吸烟和不曾经吸烟的人数分别为 $n_{12}$ 和 $n_{22}$，记 $n_{+1} = n_{11} + n_{21}$，$n_{+2} = n_{12} + n_{22}$。试利用 $\delta$ 法证明样本对数优势比 $\log\dfrac{n_{11}n_{22}}{n_{12}n_{21}}$ 的方差估计可取为 $1/n_{11} + 1/n_{12} + 1/n_{21} + 1/n_{22}$。【注】$n_{+1}$ 和 $n_{+2}$ 是非随机的。
+\end{examq}
+\begin{examans}
+样本优势比\ExamErrata{疑指“样本对数优势比”，下式 $\mathrm{OR}$ 实为 $\log\mathrm{OR}$}可以写成
+\[
+\mathrm{OR} = \log(n_{11}) - \log(n_{+1} - n_{11}) - \log(n_{12}) + \log(n_{+2} - n_{12}).
+\]
+因为 $n_{11} \mid n_{+1} \sim B(n_{+1}, p_1)$，$n_{12} \mid n_{+2} \sim B(n_{+2}, p_2)$，且 $n_{11} \perp n_{12} \mid n_{+1}, n_{+2}$，所以由 $\delta$ 法知
+\[
+\widehat{\operatorname{var}}(\mathrm{OR}) = \left(\frac{1}{n_{11}} + \frac{1}{n_{21}}\right)^2 n_{+1}\frac{n_{11}}{n_{+1}}\frac{n_{21}}{n_{+1}} + \left(\frac{1}{n_{12}} + \frac{1}{n_{22}}\right)^2 n_{+2}\frac{n_{12}}{n_{+2}}\frac{n_{22}}{n_{+2}} = \frac{1}{n_{11}} + \frac{1}{n_{21}} + \frac{1}{n_{12}} + \frac{1}{n_{22}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+记配对二分变量 $(X, Y)$ 的 $n$ 个独立复制为 $(X_i, Y_i)$，$i = 1, \dots, n$。记 $n_{jk} = \sum_{i=1}^n I(X_i = j, Y_i = k)$，$\pi_{jk} = P(X = j, Y = k)$。证明 $(\pi_{12} + \pi_{21}, \pi_{12}/(\pi_{12} + \pi_{21}))$ 的充分统计量为 $(n_{12}, n_{21})$，且 $n_{12} \mid (n_{12} + n_{21}, n_{11}, n_{22}) \sim B(n_{12} + n_{21}, \pi_{12}/(\pi_{12} + \pi_{21}))$，并基于此条件分布推导假设检验问题 $H_0 : \pi_{12} = \pi_{21} \leftrightarrow H_1 : \pi_{12} \ne \pi_{21}$ 的得分统计量。
+\end{examq}
+\begin{examans}
+似然函数为
+\[
+L = \prod_{j=1}^2 \prod_{k=1}^2 \pi_{jk}^{n_{jk}}.
+\]
+记 $\theta = \dfrac{\pi_{12}}{\pi_{12}+\pi_{21}}$，$\eta = \pi_{12} + \pi_{21}$，则 $\pi_{12} = \theta\eta$，$\pi_{21} = (1-\theta)\eta$，从而
+\[
+L = \pi_{11}^{n_{11}} \pi_{22}^{n_{22}} \theta^{n_{12}} (1-\theta)^{n_{21}} \eta^{n_{12}+n_{21}}.
+\]
+所以由因子分解定理知 $n_{12} + n_{21}$\ExamErrata{原文写为 $n_{12}+n_{21}$，应为 $(n_{12}, n_{21})$；因为似然函数中含 $\theta^{n_{12}}(1-\theta)^{n_{21}}$} 是 $(\theta, \eta)$ 的充分统计量。另外，由于 $(n_{11}, n_{22}, n_{12}+n_{21}) \sim M(n; \pi_{11}, \pi_{22}, \eta)$，算得 $n_{12} \mid (n_{11}, n_{22}, n_{12}+n_{21})$ 的分布为 $B(n_{12}+n_{21}, \theta)$。可以根据定义算得基于该条件分布的得分检验统计量为 $\dfrac{(n_{12}-n_{21})^2}{n_{12}+n_{21}}$。
+\end{examans}
+
+\item
+\begin{examq}
+假设总体是参数为 $2$ 和 $\beta$ 的伽马分布（参数为 $\alpha$ 和 $\beta$ 的伽马分布密度函数为 $\dfrac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha-1}\e^{-\beta x}$，$x > 0$），记 $X_1, \dots, X_n$ 为从中抽得的简单随机样本。考虑假设检验问题 $H_0 : \beta = 1 \leftrightarrow H_1 : \beta \ne 1$，试给出得分检验统计量及检验 P-值的表达式，并证明该 P 值的零极限分布为均匀分布。
+\end{examq}
+\begin{examans}
+根据定义容易算得得分检验统计量为 $S = \dfrac{(2n - \sum_{i=1}^n X_i)^2}{2n}$，因为在原假设之下，$S$ 的零极限分布是自由度为 $1$ 的卡方分布，所以 $p\text{ 值} = P(\chi_1^2 > S) = 1 - K_1(S)$，其中 $K_1$ 为自由度为 $1$ 的卡方分布的分布函数。从而对 $0 < x < 1$，根据 $S$ 的零极限分布是自由度为 $1$ 的卡方分布这一事实，在零假设之下有
+\[
+P(p\text{ 值} \le x) = P(1 - K_1(S) \le x) = P\!\left(S \ge K_1^{-1}(1-x)\right) \to 1 - K_1\!\left(K_1^{-1}(1-x)\right) = x.
+\]
+而显然 $P(p\text{ 值} \le x) = 0$，$x < 0$；$P(p\text{ 值} \le x) = 1$，$x > 1$。这证明了 $p$ 值的零极限分布为均匀分布。
+\end{examans}
+\end{enumerate}
+
+\end{document}

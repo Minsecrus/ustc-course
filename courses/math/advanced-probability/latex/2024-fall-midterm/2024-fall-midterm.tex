@@ -1,0 +1,163 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2024 年秋季学期高等概率论期中试卷}
+
+\ExamNote{满分 120 分：第 2 至 4 题每题 20 分，其余每题 15 分。}
+
+\begin{enumerate}[label=问题\,\arabic*.,leftmargin=*]
+\item
+\begin{examq}
+$X$ 为一随机变量，满足 $\mathbb{E}[X^2] = 1$，$\mathbb{E}[|X|] \ge a > 0$，证明对于任意的常数 $0 \le \lambda \le 1$，有 $\Pr(|X| \ge \lambda a) \ge (1 - \lambda)^2 a^2$。\score{15}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X, Y$ 为两独立的随机变量，并且存在常数 $p \ge 1$，使得 $\mathbb{E}[|X|^p] < +\infty$。若 $\mathbb{E}[Y] = 0$，证明 $\mathbb{E}[|X + Y|^p] \ge \mathbb{E}[|X|^p]$。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+令 $1 \le p < +\infty$ 为一常数，而 $X$ 为一非负随机变量，证明：\score{20}
+\[
+\mathbb{E}[X^p] < +\infty \iff \sum_{n=1}^{\infty} n^{p-1} \Pr(X \ge n) < +\infty
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $m$ 是 $(\R, \mathcal{B}(\R))$ 上的勒贝格测度，而 $\mu$ 是 $(\R, \mathcal{B}(\R))$ 上的有限测度。定义 $F(x) = \mu((-\infty, x])$，证明：\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item $\forall -\infty < a < b < +\infty$：
+\[
+2 \int_{(a, b]} F \dd\mu = F^2(b) - F^2(a) + \sum_{x \in (a, b]} \mu(\{x\})^2
+\]
+\item $\forall c \in \R$：
+\[
+\int_{\R} (F(x + c) - F(x))\, m(\dd x) = c\mu(\R)
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$X$ 为一随机变量，满足 $\Pr(X > t) = \e^{-t}$，$t > 0$。对任意 $t > 0$，计算 $\mathbb{E}[X \mid X \vee t]$。\score{15}
+\end{examq}
+
+\item
+\begin{examq}
+$X, Y$ 为平方可积的随机变量。若对于任意的有界连续函数 $f : \R \to \R$，有：\score{15}
+\[
+\mathbb{E}[X \mid f(X)] = \mathbb{E}[Y \mid f(X)],\quad \mathbb{E}[X^2 \mid f(X)] = \mathbb{E}[Y^2 \mid f(X)]
+\]
+证明 $X = Y\ \mathrm{a.e.}$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathcal{G}$ 是 $(\Omega, \mathcal{F})$ 上的子 $\sigma$-代数，$X, Y$ 为 $(\Omega, \mathcal{F})$ 上的实值随机变量，并且有 $X$ 与 $\mathcal{G}$ 独立，且 $Y$ 关于 $\mathcal{G}$ 可测。\score{15}
+
+证明对于任意 $(\R^2, \mathcal{B}(\R^2))$ 上的有界可测函数 $f : \R^2 \to \R$，有 $g(y) = \mathbb{E}[f(X, y)]$ 关于 $\mathcal{B}(\R)$ 可测，且：
+\[
+\mathbb{E}[f(X, Y) \mid \mathcal{G}] = g(Y),\ \mathrm{a.e.}
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

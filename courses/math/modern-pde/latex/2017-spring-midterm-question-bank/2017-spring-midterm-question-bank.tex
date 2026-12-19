@@ -1,0 +1,189 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2017 年春季学期微分方程 II 期中试卷（供题题库）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $1 \le p < \infty$，$U$ 是 $\R^d$ 中的开集，$U_\epsilon := \{x \in U \mid \operatorname{dist}(x, \partial U) > \epsilon\}$。设 $f \in W^{1,p}_{\mathrm{loc}}(U)$，$f^\epsilon := f * \eta_\epsilon$。请严格证明：$\partial_i f^\epsilon = \eta_\epsilon * \partial_i f$，$1 \le i \le d$。
+\par\ExamNote{此题为这门课一直要用的结论。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 \le p < \infty$，$U$ 是 $\R^d$ 中的开集，$f, g \in W^{1,p}(U) \cap L^\infty(U)$，请严格证明：$fg \in W^{1,p}(U) \cap L^\infty(U)$，且弱导数 $\partial_i(fg) = \partial_i(f)g + \partial_i(g)f$，$1 \le i \le d$ a.e. 成立。
+\par\ExamNote{Leibniz Rule 成立的一个充分条件。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 \le p < \infty$，$U$ 是 $\R^d$ 中的开集，$f \in W^{1,p}(U)$，$F \in C^1(\R)$，$F' \in L^\infty(\R)$，$F(0) = 0$，请严格证明：$F(f) \in W^{1,p}(U)$，且弱导数 $\partial_i(F(f)) = F'(f)\partial_i(f)$ a.e. 成立，$1 \le i \le d$。
+\par\ExamNote{习题 17 的 $U$ 有界条件去掉，换成 $F(0)=0$ 也可以成立。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in W^{1,\infty}(\R^d)$，$f^\epsilon := f * \eta_\epsilon$。请严格证明：当 $\epsilon \to 0$ 时，$f^\epsilon$ 一致收敛于 $f$。
+\par\ExamNote{证明 $W^{1,\infty}$ 等价于 Lipschitzian 的过程中，书上出现严重跳步的一处。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 \le p < \infty$，$U$ 是 $\R^d$ 中的有界开集，$\partial U \in C^1$。根据迹定理，存在有界线性算子
+\[
+T : W^{1,p}(U) \to L^p(\partial U; \dd\mathcal{L}^{d-1}),
+\]
+使得对任何 $f \in W^{1,p}(U) \cap C(\bar{U})$ 成立 $Tf = f|_{\partial U}$。
+
+请严格证明：对任何 $\phi \in C^\infty(\R^d \to \R^d)$，$f \in W^{1,p}(U)$，成立等式：
+\[
+\int_U f \operatorname{div} \phi \dd x = -\int_U Df \cdot \phi \dd x + \int_{\partial U} (\phi \cdot \nu) Tf \dd\mathcal{L}^{d-1}.
+\]
+这里 $\mathcal{L}^{d-1}$ 是指 $d-1$ 维 Lebesgue 测度（因 $\partial U$ 是 $d-1$ 维的，所以 $\partial U$ 上的测度必须要取成 $\mathcal{L}^{d-1}$）。
+\par\ExamNote{分部积分公式的推广}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 \le p < d$，$f \ge 0$，$f \in L^{p^*}(\R^d)$，$Df \in L^p(\R^d \to \R^d)$，其中 $p^* = \frac{dp}{d-p}$。再设 $\zeta$ 是具有紧支集的光滑函数，满足 $0 \le \zeta \le 1$，在闭球 $B(0,1)$ 内 $\zeta = 1$，且 $\operatorname{Spt}(\zeta) \subseteq B(0,2)$，$|D\zeta| \le 2$。
+\begin{enumerate}[label=(\arabic*)]
+\item 令 $f_k(x) = f(x)\zeta(x/k)$，证明：$f_k \in W^{1,p}(\R^d)$，$\|f_k - f\|_{L^{p^*}(\R^d)} \to 0$，$\|Df_k - Df\|_{L^p(\R^d)} \to 0$ as $k \to +\infty$。
+\item 证明：$\|f\|_{L^{p^*}(\R^d)} \le C\|Df\|_{L^p(\R^d)}$，并说明 $C$ 仅和 $p, d$ 有关。
+\end{enumerate}
+\par\ExamNote{对这类函数，可以引入 ``Capacity''。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U$ 是 $\R^d$ 中的有界开集。
+\begin{enumerate}[label=(\arabic*)]
+\item 设一列函数 $\{v_n\} \subset H_0^1(U)$，$\|v_n\|_{H_0^1(U)} = 1$，证明：存在 $\{v_n\}$ 的子列 $\{v_{n_k}\}$ 和 $H_0^1(U)$ 中的函数 $v$，使得
+\[
+\|v_n - v\|_{H^{-1}(U)} \to 0.
+\]
+\ExamErrata{原文此处下标写作 $v_n$，应为子列 $v_{n_k}$}
+\item 设 $v \in H_0^1(U)$，$\|v\|_{H_0^1(U)} = 1$。证明：$v \in H^{-1}(U)$，且对于任意 $\epsilon > 0$，存在正常数 $C(\epsilon)$，使得
+\[
+\|v\|_{L^2(U)} \le \epsilon + C(\epsilon)\|v\|_{H^{-1}(U)}.
+\]
+（Hint: 反证法，并利用 (1)。）
+\end{enumerate}
+\par\ExamNote{张恭庆《泛函分析讲义（上册）》习题 4.1.11，并注意到 $H_0^1(U) \subset\subset L^2(U) \subset H^{-1}(U)$。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 < p < \infty$。
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $U$ 是 $\R^d$ 中的有界开集，且 $\partial U \in C^1$，证明：紧嵌入 $W^{1,p}(U) \subset\subset L^p(U)$ 成立。
+\item 设 $f \in W^{1,p}(\R)$，$f_n(x) := f(x+n)$。证明：$f_n$ 在 $L^p(\R)$ 中弱收敛于 $0$，但 $\|f_n\|_{L^p(\R)} = \|f\|_{L^p(\R)}$。这说明把 $U$ 换成全空间，嵌入没有紧性。
+\end{enumerate}
+\par\ExamNote{紧嵌入需要有界集}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U = B^0(0,1) \subset \R^d$，$d > 1$，证明：$u = \log\log\left(1 + \frac{1}{|x|}\right) \in W^{1,d}(U)$ 但并不属于 $L^\infty(U)$。
+\par\ExamNote{Gagliardo-Nirenberg-Sobolev 不等式在临界指标不成立。习题 14。}
+\end{examq}
+\end{enumerate}
+
+\end{document}

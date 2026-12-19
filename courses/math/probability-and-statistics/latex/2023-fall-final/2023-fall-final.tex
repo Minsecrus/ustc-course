@@ -1,0 +1,397 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2023 年秋季学期概率论与数理统计期末试卷}
+
+\section*{一、填空题或单选题（30 分，每小题 3 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+设 $\mathrm{P}(A) = 0.7,\; \mathrm{P}(B) = 0.4,\; \mathrm{P}(A \mid B) = 0.5$，则 $\mathrm{P}(B \mid A \cup \overline{B}) = \underline{\hspace{2cm}}$.
+\end{examq}
+\begin{examans}
+$\dfrac{1}{4}$.
+\end{examans}
+
+\item
+\begin{examq}
+下述表述正确的是（\qquad）
+\begin{enumerate}[label=(\Alph*),itemsep=1pt,topsep=2pt]
+\item 分布函数连续的随机变量即为连续型随机变量
+\item 将一个随机变量加上一个常数则熵会增加
+\item 一个参数的 $95\%$ 置信区间为 $[0.1, 0.3]$，则该参数落入该区间的概率是 $0.95$
+\item 一个假设检验问题中得到的 $p$ 值为 $0.02$，则犯第一类错误的概率至多为 $0.02$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+D.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X, Y$ 的密度函数分别为 $f(x), g(x)$ 且均连续，而对应的分布函数分别为 $F(x), G(x)$，则下列中一定为密度函数的是（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{2em}}l@{\hspace{2em}}l@{\hspace{2em}}l@{}}
+(A) $f(x)g(x)$ & (B) $2f(x)G(x)$ & (C) $F(x)g(x)$ & (D) $f(x)G(x) + F(x)g(x)$
+\end{tabular}
+\end{examq}
+\begin{examans}
+D.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X, Y$ 相互独立且均服从参数为 $\lambda$ 的 Poisson 分布，若记 $S = X + Y$，则 $\mathrm{Var}[\mathrm{E}(S \mid X)] = \underline{\hspace{2cm}}$.
+\end{examq}
+\begin{examans}
+$\lambda$.
+\end{examans}
+
+\item
+\begin{examq}
+如果随机变量序列 $\{X_n\}$ 依分布收敛到随机变量 $X$，则下述表述正确的是（\qquad）
+
+\begin{tabular}{@{}p{0.38\textwidth}p{0.58\textwidth}@{}}
+(A) $\lim\limits_{n\to\infty} X_n = X$ & (B) $\lim\limits_{n\to\infty} \mathrm{P}(X_n \le x) = \mathrm{P}(X \le x),\; \forall x \in \R$ \\[8pt]
+(C) $X_n + \dfrac{1}{n}$ 依分布收敛到 $X$ & (D) $\lim\limits_{n\to\infty} \mathrm{P}(|X_n - X| \le \eps) = 1,\; \forall \eps > 0$
+\end{tabular}
+\end{examq}
+\begin{examans}
+C.
+\end{examans}
+
+\item
+\begin{examq}
+下述表述正确的是（\qquad）
+
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+(A) 两个正态分布随机变量之和服从正态分布 & (B) $t_{30}$ 分布可近似为标准正态分布 \\[4pt]
+(C) 标准正态分布的尾部比 $t$ 分布的尾部高 & (D) 标准正态分布密度的峰比 $t$ 分布密度的峰要低
+\end{tabular}
+\end{examq}
+\begin{examans}
+B.
+\end{examans}
+
+\item
+\begin{examq}
+下述表述错误的是（\qquad）
+
+\begin{tabular}{@{}p{0.48\textwidth}p{0.48\textwidth}@{}}
+(A) 矩估计量一般不唯一 & (B) 无偏估计总是优于有偏估计 \\[4pt]
+(C) 相合性是一个估计量应具有的性质 & (D) 最大似然估计可以不存在
+\end{tabular}
+\end{examq}
+\begin{examans}
+B.
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 为来自均匀总体 $U(0, \theta)$ 的简单随机样本，其中 $\theta > 0$ 为未知参数. 记 $X_{(n)} = \max\{X_1, X_2, \cdots, X_n\}$，若使损失函数 $h(c) = \mathrm{E}[(cX_{(n)} - \theta)^2]$ 最小，则 $c = \underline{\hspace{2cm}}$.
+\end{examq}
+\begin{examans}
+$\dfrac{n+2}{n+1}$.
+\end{examans}
+
+\item
+\begin{examq}
+设正态总体 $N(\mu, \sigma^2)$ 的方差 $\sigma^2$ 已知，若样本容量 $n$ 和置信水平不变，则对不同的观测样本，参数 $\mu$ 的置信区间长度\underline{\hspace{2.5cm}}（填“保持不变”或“会改变”）.
+\end{examq}
+\begin{examans}
+保持不变.
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, \dots, X_n$ 为来自正态总体 $N(\mu, 1)$ 的简单样本，考虑假设检验问题 $H_0:\mu = 0 \leftrightarrow H_1:\mu = 0.5$. 如果要求检验犯第一类和第二类错误的概率均不超过 $0.05$，则样本量 $n$ 至少为\underline{\hspace{2cm}}.
+\end{examq}
+\begin{examans}
+$44$.
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20 分）}
+\begin{examq}
+设 $n\;(n \ge 3)$ 维随机向量 $(X_1, X_2, \cdots, X_n)$ 的密度函数为
+\[
+f(x_1, x_2, \cdots, x_n) = 1 + \prod_{i=1}^n x_i, \quad -0.5 \le x_i \le 0.5, \quad i = 1, 2, \cdots, n.
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+对任意 $1 \le k \le n$，试求 $X_k$ 的边缘分布.
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 5 分。}对任意 $1 \le k \le n$，由
+\[
+f_k(x_k) = \int_{-1/2}^{1/2}\cdots\int_{-1/2}^{1/2} \left(1 + \prod_{i \ne k} x_i\right)\dd x_1\cdots\dd x_{k-1}\dd x_{k+1}\cdots\dd x_n = 1, \quad -\frac{1}{2} \le x_k \le \frac{1}{2},
+\]
+\ExamErrata{被积函数漏乘 $x_k$，应为 $1 + \prod_{i=1}^n x_i = 1 + x_k\prod_{i \ne k} x_i$；积分结果仍为 $1$。}
+
+知 $X_k \sim U(-1/2, 1/2)$，即 $X_k$ 服从区间 $(-1/2, 1/2)$ 上的均匀分布.
+\end{examans}
+
+\item
+\begin{examq}
+试求概率 $\mathrm{P}(X_1 > 0, X_2 > 0, \cdots, X_n > 0)$.
+\end{examq}
+\begin{examans}
+由密度函数的基本性质可知
+\begin{align*}
+\mathrm{P}(X_1 > 0, X_2 > 0, \cdots, X_n > 0)
+&= \int_0^{1/2}\cdots\int_0^{1/2}\left(1 + \prod_{i=1}^n x_i\right)\dd x_1\cdots\dd x_n \\
+&= \frac{1}{2^n} + \left(\int_0^{1/2} x\dd x\right)^n = \frac{1}{2^n} + \frac{1}{8^n} = \frac{4^n + 1}{8^n}.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+对任一整数 $2 \le m < n$，证明：$X_1, \cdots, X_m$ 相互独立，但 $X_1, \cdots, X_n$ 不相互独立.
+\end{examq}
+\begin{examans}
+对 $2 \le m < n$，类似 (1) 可知 $X_1, X_2, \cdots, X_m$ 的联合密度函数为
+\[
+f_{1,2,\cdots,m}(x_1, x_2, \cdots, x_m) = 1, \quad -\frac{1}{2} \le x_1, x_2, \cdots, x_m \le \frac{1}{2}.
+\]
+再由 (1) 可知 $X_1, X_2, \cdots, X_m$ 相互独立. 而当 $x_1, x_2, \cdots, x_n$ 均不为 $0$ 时，联合密度函数 $f(x_1, x_2, \cdots, x_n) \ne 1$，从而知 $X_1, X_2, \cdots, X_n$ 不相互独立.
+\end{examans}
+
+\item
+\begin{examq}
+设随机向量 $\bm{X}^{(1)} = (X_1, \cdots, X_m),\; \bm{X}^{(2)} = (X_{m+1}, \cdots, X_n),\; 1 \le m < n$. 对给定的常数 $-0.5 \le x_{m+1}, \cdots, x_n \le 0.5$，证明在条件 $\bm{X}^{(2)} = (x_{m+1}, \cdots, x_n)$ 下，$\bm{X}^{(1)}$ 的条件密度函数 $f(x_1, \cdots, x_m \mid x_{m+1}, \cdots, x_n)$ 与 $f(x_1, x_2, \cdots, x_n)$ 具有相同表达式.
+\end{examq}
+\begin{examans}
+设 $f_{m+1,\cdots,n}(x_{m+1}, \cdots, x_n)$ 为 $\bm{X}^{(2)}$ 的边缘密度函数，则类似于 (3) 中结论可知
+\[
+f_{m+1,\cdots,n}(x_{m+1}, \cdots, x_n) = 1, \quad -1/2 \le x_{m+1}, \cdots, x_n \le 1/2.
+\]
+故由条件密度基本公式
+\[
+f(x_1, \cdots, x_m \mid x_{m+1}, \cdots, x_n) = \frac{f(x_1, x_2, \cdots, x_n)}{f_{m+1,\cdots,n}(x_{m+1}, \cdots, x_n)},
+\]
+可知结论成立.
+\end{examans}
+\end{enumerate}
+
+\section*{三、（15 分）}
+\begin{examq}
+设随机变量 $X$ 和 $Y$ 相互独立且均服从正态分布 $\mathcal{N}(0, \sigma^2)$. 记随机变量 $U = (X^2 + Y^2)/\sigma^2$ 及 $V = |Y|/X$. 试求 $(U, V)$ 的联合密度函数，指出 $U$ 和 $V$ 各自服从的具体分布，并证明两者相互独立.
+\end{examq}
+\begin{examans}
+记 $Z = |Y|$，函数 $u = \frac{1}{\sigma^2}(x^2 + z^2),\; v = z/x$. 注意到 $(x, z) \longmapsto (u, v)$ 为一一映射，且 Jacobi 行列式为
+\[
+J^{-1} = \left|\frac{\partial(u, v)}{\partial(x, z)}\right| = \begin{vmatrix} 2x/\sigma^2 & 2z/\sigma^2 \\ -z/x^2 & 1/x \end{vmatrix} = \frac{2}{\sigma^2}\left(1 + \frac{z^2}{x^2}\right) = \frac{2(1 + v^2)}{\sigma^2}.
+\]
+由 $(X, Z)$ 的联合密度函数为 $f(x, z) = \frac{1}{\pi\sigma^2}\e^{-(x^2 + z^2)/(2\sigma^2)},\; -\infty < x < \infty,\; z > 0$ 及密度变换公式可知 $(U, V)$ 的联合密度为
+\[
+g(u, v) = f(x, z)|J| = \frac{1}{2\pi(1 + v^2)}\e^{-u/2}, \quad u > 0, \; -\infty < v < \infty.
+\]
+\ExamNote{变量取值范围不写或写错扣 1 分。}由 $g(u, v)$ 可分离变量知，$U$ 服从参数为 $1/2$ 的指数分布（或自由度为 $2$ 的 $\chi^2$ 分布），$V$ 服从 Cauchy 分布，且两者相互独立.
+\end{examans}
+
+\section*{四、（15 分）}
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 为来自总体 $X$ 的简单随机样本，且 $X$ 的密度函数为 $f(x) = \frac{1}{\sigma}\e^{-(x-\theta)/\sigma}I_{[\theta,\infty)}(x)$，其中 $\sigma > 0$ 为一已知的常数，而 $\theta$ 为未知参数.
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+试求 $\theta$ 的矩估计 $\hat{\theta}$ 和最大似然估计 $\tilde{\theta}$.
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 5 分。}由 $\mathrm{E}X = \theta + \sigma$ 可知所求矩估计 $\hat{\theta} = \overline{X} - \sigma$，其中 $\overline{X}$ 为样本均值. 再由似然函数
+\[
+L(\theta) = \frac{1}{\sigma^n}\exp\left\{-\sum_{i=1}^n \frac{x_i - \theta}{\sigma}\right\}I_{[\theta,\infty)}(x_1, x_2, \cdots, x_n)
+\]
+可知最大似然估计 $\tilde{\theta} = X_{(1)} = \min\{X_1, \cdots, X_n\}$.
+\end{examans}
+
+\item
+\begin{examq}
+问 $\hat{\theta}$ 和 $\tilde{\theta}$ 是否为 $\theta$ 的无偏估计？若是，请证明之；若否，请修正之.
+\end{examq}
+\begin{examans}
+通过计算知 $\mathrm{E}(\hat{\theta}) = \theta$ 及 $\mathrm{E}(\tilde{\theta}) = \theta + \sigma/n$，故 $\hat{\theta}$ 是 $\theta$ 的无偏估计，而 $\tilde{\theta}$ 则不是，可修正为 $\tilde{\theta}^* = X_{(1)} - \sigma/n$.
+\end{examans}
+
+\item
+\begin{examq}
+试求常数 $b$，使对任意 $x \in \R$，均有 $\lim\limits_{n\to\infty} \mathrm{P}(\sqrt{n}(\hat{\theta} - \theta)/b \le x) = \Phi(x)$ 成立，其中 $\Phi(x)$ 为标准正态分布函数.
+\end{examq}
+\begin{examans}
+由 $\hat{\theta} = \frac{1}{n}\sum_{i=1}^n (X_i - \sigma)$ 及独立同分布场合下的中心极限定理可知
+\[
+b/\sqrt{n} = \sqrt{\mathrm{Var}(\hat{\theta})} = \sigma/\sqrt{n},
+\]
+故 $b = \sigma$.
+\end{examans}
+\end{enumerate}
+
+\section*{五、（12 分）}
+\begin{examq}
+某种内服药有使病人血压增高的副作用，且血压增高值的分布为 $N(22, 84.64)$. 现研制出一种新药，通过测试 $10$ 名服用新药病人的血压，发现血压增高的样本均值和样本方差分别为 $17.9$ 和 $25.4$. 在检验水平 $\alpha = 0.05$ 下，
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+通过比较均值，所测数据能否支持“新药的副作用显著变小”这一结论？
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 6 分。注意 $H_0, H_1$ 的设置（1 分），检验统计量的选取（1 分），数值计算（1 分），分位数的使用（1 分），决策结果（2 分）各步骤是否正确。}$H_0:\mu \ge \mu_0 = 22$（或 $\mu = \mu_0$）$\leftrightarrow H_1:\mu < \mu_0$. 由检验统计量
+\[
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} = \frac{17.9 - 22}{\sqrt{25.4/10}} = -2.57 < -t_9(0.05) = -1.8331,
+\]
+故拒绝 $H_0$，即可以认为新药的副作用显著变小.
+\end{examans}
+
+\item
+\begin{examq}
+所测数据能否支持“新药的方差显著变小”这一结论？
+\end{examq}
+\begin{examans}
+$H_0:\sigma^2 \ge \sigma_0^2 = 84.64$（或 $\sigma^2 = \sigma_0^2$）$\leftrightarrow H_1:\sigma^2 < \sigma_0^2$. 由检验统计量
+\[
+\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2} = \frac{9 \times 25.4}{84.64} = 2.7 < \chi_9^2(0.95) = 3.325,
+\]
+故拒绝 $H_0$，即可以认为新药的方差显著变小.
+\end{examans}
+\end{enumerate}
+
+\section*{六、（8 分）}
+\begin{examq}
+英国女作家 Jane Austen (1775--1817) 的作品有 \textit{Sense and Sensibility}、\textit{Pride and Prejudice} 和 \textit{Emma} 等，她哥哥在她去世后主持了遗作 \textit{Persuasion} 和 \textit{Northanger Abbey} 两部作品出版. 下面表格收集了 \textit{Sense and Sensibility}、\textit{Emma} 和 \textit{Persuasion} 三部作品前两章中常用代表词的出现频数，根据你所学统计知识，我们能否认为这三部作品在选择这些常用词的习惯没有差异？（检验水平 $\alpha = 0.05$）
+\begin{center}
+\begin{tabular}{c|ccc}
+\hline
+单词 & \textit{Sense and Sensibility} & \textit{Emma} & \textit{Persuasion} \\ \hline
+a    & 147 & 186 & 184 \\
+an   & 25  & 26  & 40  \\
+this & 32  & 39  & 30  \\
+that & 94  & 105 & 59  \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+齐次性检验. 原假设 $H_0$：这三部作品在选择这些常用词的习惯没有差异. 检验统计量为
+\[
+\chi^2 = \sum_{i=1}^4 \sum_{j=1}^3 \frac{(n_{ij} - n_{i\cdot}n_{\cdot j}/n)^2}{n_{i\cdot}n_{\cdot j}/n}.
+\]
+在原假设成立条件下，该统计量的极限分布是自由度为 $(4 - 1) \times (3 - 1) = 6$ 的卡方分布. 代入数据计算可得
+\[
+\chi^2 = 19.722 > \chi_{0.05}^2(6) = 12.592,
+\]
+故在 $\alpha = 0.05$ 下，我们可以拒绝原假设，即认为这三部作品在选择常用词的习惯上有显著差异.
+\end{examans}
+
+\begin{examq}
+\bigskip
+\noindent\textbf{附录}\quad 标准正态分布函数：$\Phi(1.645) = 0.95,\; \Phi(1.96) = 0.975$
+
+\hspace*{3em}上分位数：$t_9(0.025) = 2.2622,\; t_9(0.05) = 1.8331,$
+
+\hspace*{3em}$\chi_6^2(0.05) = 12.592,\; \chi_6^2(0.95) = 1.635,\; \chi_9^2(0.05) = 16.919,\; \chi_9^2(0.95) = 3.325.$
+\end{examq}
+
+\end{document}

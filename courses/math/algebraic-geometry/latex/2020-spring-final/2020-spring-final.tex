@@ -1,0 +1,200 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\DeclareMathOperator{\Char}{Char}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\PGL}{PGL}
+
+\begin{document}
+\ExamTitle{2020 年春季学期代数几何期末试卷}
+
+In this exam, $K$ denotes for a field with a nontrivial non-Archimedean absolute value $|\cdot| : K \to \mathbb{R}$. We always assume that $K$ is complete with respect to the valuation. Let $\bar{K}$ be an algebraic closure of $K$ and $\hat{\bar{K}}$ be its completion. Denote again by $|\cdot|$ the unique extensions of the norm on $K$ to $\bar{K}$ and $\hat{\bar{K}}$. In this exam, we assume $\Char(K) = 0$. Try to answer the questions as many as you can.
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.7em]
+\item
+\begin{examq}
+For an $f \in K[\zeta]$, denote $|f|$ for its Gauss norm.
+\begin{enumerate}[label=(\roman*)]
+\item Let $f = \zeta^n + c_1 \zeta^{n-1} + \cdots + c_n$ be a monic polynomial, and $\alpha \in \bar{K}$ a root of $f$. Prove that
+\[
+|\alpha| \le \sigma(f),
+\]
+where $\sigma(f)$ is the spectral value of $f$.
+\item Let $f, g \in K[\zeta]$ be monic polynomials of the same degree $n \ge 1$. Let $\alpha$ be a root of $f$. Prove the following inequality:
+\[
+|g(\alpha)| \le |f - g| \cdot |f|^{n-1}.
+\]
+\item Let $f, g \in K[\zeta]$ be monic polynomials of the same degree $n \ge 1$. Then for each root $\alpha$ of $f$, there exists a root $\beta$ of $g$ such that
+\[
+|\alpha - \beta| \le \sqrt[n]{|f - g|} \cdot |f|.
+\]
+\item For an $\alpha \in \bar{K}$ whose minimal polynomial $f$ is of degree $\ge 2$, we define $r(\alpha) = \min_\gamma |\alpha - \gamma|$, where $\gamma$ runs over all roots $\ne \alpha$ of $f$. Prove that for any $\beta \in \bar{K}$ satisfying $|\beta - \alpha| < r(\alpha)$, it holds that
+\[
+\alpha \in K(\beta).
+\]
+\item Consider an $\alpha \in \bar{K}$ whose minimal polynomial $f$ is of degree $n \ge 2$. Prove that for any monic $g \in K[\zeta]$ of degree $n$ satisfying $|f - g| < (|f|^{-1} r(\alpha))^n$, there exists a root $\beta$ of $g$ such that
+\[
+K(\beta) = K(\alpha).
+\]
+\item Let $f \in K[\zeta]$ be an irreducible monic polynomial of degree $n \ge 2$. Prove that any monic polynomial $g \in K[\zeta]$ of degree $n$ which is sufficiently close to $f$ is also irreducible.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Consider the Tate algebra of $n$-variables $T_n = K\langle \zeta_1, \cdots, \zeta_n \rangle$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $g \in T_n$. Prove that $g$ is a unit if and only if it is $\zeta_n$-distinguished of order zero.
+\item Let $g \in T_{n-1}[\zeta_n] \subset T_n$. Prove that $g$ is prime in $T_{n-1}[\zeta_n]$ if and only if it is prime in $T_n$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $A, B$ be two affinoid $K$-algebras.
+\begin{enumerate}[label=(\roman*)]
+\item Prove that if $f \in A$ is non-nilpotent, then $|f|_{\mathrm{sup}}$, the sup-norm of $f$, is nonzero.
+\item Let $\phi : A \to B$ be a morphism of affinoid $K$-algebras. Prove that $\phi$ maps power-bounded (resp.\ topologically nilpotent) elements of $A$ to power-bounded (resp.\ topologically nilpotent) elements of $B$.
+\item Prove that there exist residue norms $|\cdot|_\alpha$ on $A$ and $|\cdot|_\beta$ on $B$ such that $\phi$ is contractive, that is,
+\[
+|\phi(x)|_\beta \le |x|_\alpha, \quad \forall x \in A.
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $X = \Sp \hat{\bar{\mathbb{Q}}}_p\langle \zeta \rangle$ be the associated affinoid $K$-space to the Tate algebra of one-variable. Answer the following questions and justify your answers.
+\begin{enumerate}[label=(\roman*), leftmargin=2.8em]
+\item[(i)] Is any Zariski open subset of $X$ canonical open?
+\item[(ii)] Is any Zariski open subset of $X$ an affinoid subdomain?
+\item[(iii)] Is the intersection of finitely many affinoid subdomains an affinoid subdomain?
+\item[(iv)*] Is the union of finitely many affinoid subdomains an affinoid subdomain?
+\item[(v)] Is any Zariski open subset of $X$ admissible open?
+\item[(vi)] Is any canonical open subset of $X$ admissible open?
+\item[(vii)] Is any finite union of affinoid subdomains of $X$ admissible open?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $X = \Sp A$ be an affinoid $K$-space. Let $X(\frac{f}{g}) \subset X$ be a rational domain, where $\frac{f}{g} = (\frac{f_1}{g}, \cdots, \frac{f_n}{g})$. Then there exists a Laurent domain $X' \subset X$ such that $X(\frac{f}{g}) \subset X' \subset X$ and $X(\frac{f}{g}) \subset X'$ is a Weierstrass domain.
+\end{examq}
+
+\item
+\begin{examq}
+Let $X$ be a rigid $K$-space. We call $X$ \emph{connected} if there do not exist non-empty admissible open subsets $X_1, X_2 \subset X$ such that $X_1 \cap X_2 = \emptyset$ and $(X_1, X_2)$ is an admissible covering of $X$.
+\begin{enumerate}[label=(\roman*)]
+\item Prove that an affinoid $K$-space $X$ is connected if and only if $A$ cannot be written as a non-trivial cartesian product of two $K$-algebras, that is, $A \not\cong A_1 \times A_2$ where $A_i, i = 1, 2$ are two $K$-algebras.
+\item Prove that $\Sp \hat{\bar{\mathbb{Q}}}_p\langle \zeta \rangle$ is totally disconnected in canonical topology while connected as rigid $K$-space.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $X = \mathbb{P}_K^{1,\mathrm{rig}}$ be the rigid projective line over $K$.
+\begin{enumerate}[label=(\roman*)]
+\item Prove that $\mathcal{O}_X(X) = K$ and hence $X$ is connected as rigid $K$-space.
+\item[(ii)*] Prove that the automorphism group of $X$ (as rigid $K$-space) is isomorphic to $\PGL_2(K)$, the projective linear group of $K^2$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

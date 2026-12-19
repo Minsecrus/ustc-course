@@ -1,0 +1,194 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期代数数论期末试卷}
+
+\textbf{说明：}满分 100 分，第一题 40 分，第二、三题各 30 分，第四至六题各 20 分。\ExamErrata{原卷各题分值之和为 $40 + 30 \times 2 + 20 \times 3 = 160$ 分，与“满分 100 分”不一致}
+
+\begin{enumerate}[label=\textbf{Problem \arabic*.},wide=0pt,itemsep=8pt]
+\item
+\begin{examq}
+Let $K = \Q(\sqrt{-15})$ and $\omega := \frac{1+\sqrt{-15}}{2} \in \mathcal{O}_K$.
+\begin{enumerate}[label=(\arabic*)]
+\item Show that $\mathcal{O}_K = \Z[\omega]$ and $\Delta_{K/\Q} = -15$. For a rational prime $p$, describe how $(p)$ splits in $\mathcal{O}_K$ in terms of the Legendre symbol $\left(\frac{-15}{p}\right)$ (distinguish the cases $p = 2, 3, 5$).
+\item Let $H := \Q(\sqrt{-15}, \sqrt{-3})$.
+\begin{enumerate}[label=(\alph*)]
+\item Prove that $H/\Q$ is abelian. Determine all subextensions of $H/\Q$.
+\item Determine all rational primes that ramify in $H/\Q$. And determine the decomposition field and the inertia field of a prime $\mathfrak{p} \subset \mathcal{O}_H$ above those ramified primes.
+\item Let $p$ be a prime that is unramified in $H/\Q$. Determine the decomposition field.
+\end{enumerate}
+\item Prove that every ideal class of $\mathcal{O}_K$ contains an ideal of norm at most $2$. Show that the ideal $(2, \omega)$ has norm $2$ and is not principal. Conclude that the class number $h_K = 2$.
+\item Deduce that $H$ is the Hilbert class field of $K$. Show that for every ideal $I \subset \mathcal{O}_K$, the extended ideal $I\mathcal{O}_H$ is principal in $\mathcal{O}_H$. Hint: show that $(2, \omega)\mathcal{O}_H = \beta\mathcal{O}_H$ with $\beta = \frac{\sqrt{5}+\sqrt{-3}}{2} \in H$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $p$ be a prime number.
+\begin{enumerate}[label=(\arabic*)]
+\item Compute explicitly the following $p$-adic expansions:
+\begin{enumerate}[label=(\alph*)]
+\item $\frac{1}{3} = \sum_{n=0}^{\infty} b_n 7^n \in \Z_7$ with $b_n \in \{0, \dots, 6\}$, $n \le 6$;
+\item $\frac{5}{6} = \sum_{n=n_0}^{\infty} c_n 2^n \in \Q_2$ with $c_n \in \{0, 1\}$ and $c_{n_0} \neq 0$.
+\end{enumerate}
+\item Find the first three non-zero digits of
+\begin{enumerate}[label=(\alph*)]
+\item a root of $X^3 - 2X - 1$ in $\Z_3$ that is $\equiv 2 \pmod{3}$.
+\item a root of $X^3 - 2$ in $\Z_5$ that is $\equiv 3 \pmod{5}$.
+\end{enumerate}
+\item Let $p$ be a prime. Prove that $x \in \Z_p^\times$ is a square in $\Z_p$ if and only if $x$ is a quadratic residue modulo $p$ when $p$ is odd, and if and only if $x \equiv 1 \pmod{8}$ when $p = 2$.
+\item Prove that $\Z[[T]]/(T - p) \simeq \Z_p$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $K$ be a number field and let $S$ be a finite set of places of $K$ containing all archimedean places. Set
+\[
+\mathcal{O}_{K,S} := \{x \in K \mid x \in \mathcal{O}_{K_v}\,\forall\text{ finite } v \notin S\}, \qquad
+U_S := \prod_{v \notin S} \mathcal{O}_{K_v}^\times \times \prod_{v \in S} K_v^\times.
+\]
+Let $\mathcal{I}_S$ be the group of fractional ideals of $\mathcal{O}_K$ coprime to $S$, and let $\mathcal{P}_S(K) \subset \mathcal{I}_S(K)$ be the subgroup of principal ideals. The $S$-class group is $\mathcal{C}l_S(K) := \mathcal{I}_S(K)/\mathcal{P}_S(K)$.
+\begin{enumerate}[label=(\arabic*)]
+\item Prove that $\mathcal{O}_{K,S}$ is a Dedekind domain with $\operatorname{Cart}(\mathcal{O}_{K,S}) \simeq \mathcal{I}_S(K)$. Hint: show that $\mathcal{O}_{K,S}$ is a localization of $\mathcal{O}_K$.
+\item Prove that $\mathbb{A}_K^\times / (K^\times U_S) \simeq \mathcal{C}l_S(K)$. Show that $\mathcal{C}l_S(K)$ is a finite group.
+\item Prove that $\mathbb{A}_K^\times = K^\times U_S$ for some finite set $S$ of places of $K$.
+\item Let $U_S^1 = U_S \cap \mathbb{A}_K^{\times,1}$. Show that $\mathcal{O}_{K,S}^\times := K^\times \cap U_S^1$ is the group of units of $\mathcal{O}_{K,S}$ and $U_S^1 / \mathcal{O}_{K,S}^\times$ is compact.
+\item Define a map $\mathcal{L} : U_S \to \R^S$ by $\mathcal{L}((x_v)_{v \in \Sigma_K}) = (\log |x_v|_v)_{v \in S}$ where $|\cdot|_v$ is the normalized absolute value. Prove that $\mathcal{L}(\mathcal{O}_{K,S}^\times)$ is a lattice in a hyperplane of $\R^S$. Deduce that the group of units $\mathcal{O}_{K,S}^\times$ is a finitely generated abelian group of free rank $|S| - 1$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $p > 3$ be a prime number.
+\begin{enumerate}[label=(\arabic*)]
+\item If $p \equiv 1 \pmod{3}$, show that there exists $u \in \Z_p^\times$ such that $u$ is a non-cube modulo $p$, and show that $\Q_p(\sqrt[3]{u})$ is the unique unramified cubic extension of $\Q_p$.
+\item If $p \equiv 1 \pmod{3}$, show that $\Q_p(\sqrt[3]{pu^j})$ for $j = 0, 1, 2$ are the three ramified cubic extensions of $\Q_p$; describe the Galois closure of any one of them.
+\item If $p \equiv 2 \pmod{3}$, show that $\Q_p(\zeta_{p^2+p+1})$ is the unique unramified cubic extension of $\Q_p$, where $\zeta_{p^2+p+1}$ is a primitive $(p^2 + p + 1)$-th root of unity.
+\item If $p \equiv 2 \pmod{3}$, show that $\Q_p(\sqrt[3]{p})$ is the unique ramified cubic extension of $\Q_p$; describe the Galois closure of this extension.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $K$ be a global function field. Write $k$ for the maximal finite subfield of $K$ (so $|k| = q$ for a prime power $q$).
+\begin{enumerate}[label=(\arabic*)]
+\item Show that $\mathbb{A}_K^\times / \mathbb{A}_K^{\times,1} \cong \Z$.
+\item Define $\operatorname{Pic}^0(K) := \operatorname{Div}^0(K)/\operatorname{div}(K^\times)$, where $\operatorname{Div}^0(K) = \{\sum_{v \in \Sigma_K} n_v[v] : \sum_{v \in \Sigma_K} n_v \deg(v) = 0\} \subset \operatorname{Div}(K) = \bigoplus_{v \in \Sigma_K} \Z[v]$. We normalize the Haar measure such that $\operatorname{vol}(\mathcal{O}_{K_v}^\times) = 1$ for each place $v$. Prove that
+\[
+\operatorname{vol}\!\left(\mathbb{A}_K^{\times,1}/K^\times\right) = \frac{|\operatorname{Pic}^0(K)|}{q - 1}
+\]
+where $K^\times$ is equipped with the counting measure.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $K$ be a number field. Call $K$ a CM field if $K$ is totally imaginary and $[K : K^+] = 2$, where $K^+$ is the maximal totally real subfield of $K$ (equivalently, $K = K^+(\sqrt{d})$ for some totally real $K^+$ and some $d \in K^+$ all of whose real conjugates are negative).
+\begin{enumerate}[label=(\arabic*)]
+\item Let $K$ be a finite Galois extension of $\Q$. Show that $K$ is either totally real or totally imaginary.
+\item Let $K \subset \C$ be finite Galois extension of $\Q$. Show that the complex conjugation $c$ lies in the center of $\operatorname{Gal}(K/\Q)$ if and only if $K$ is a CM field or $K$ is totally real.
+\item Show that every subfield $F \subset K$ where $K$ is CM is either totally real or CM.
+\item Say a number field $K$ has a unit defect if there exists a proper subfield $F \subsetneq K$ such that $\mathcal{O}_K^\times / \mathcal{O}_F^\times$ is finite. Prove that $K$ has a unit defect if and only if $K$ is a CM field.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

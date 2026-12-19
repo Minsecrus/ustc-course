@@ -1,0 +1,191 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期数理统计期末试卷}
+
+前两题 20 分，后四题 15 分。
+
+\begin{enumerate}[label=\textbf{问题 \arabic*.}]
+\item
+\begin{examq}
+我们有如下分布族的概率密度函数：
+\[
+f(x \mid \theta) = \theta^{-1} \e^{-\frac{x-\theta}{\theta}}, \quad x \ge \theta
+\]
+其中 $\theta > 0$ 为未知参数。
+\begin{enumerate}[label=(\alph*)]
+\item 该分布族是指数族吗？说明理由。
+\item 求出该分布族的一个充分统计量（$(X_1, X_2, \dots, X_n)$ 除外）。
+\item 给出参数 $\theta$ 的矩估计 $\hat{\theta}_M$ 和极大似然估计 $\hat{\theta}_L$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+一家工厂有一个机床，厂家声称该机床一小时至少能生产 $20$ 件产品。为检验其声明是否合理，统计局随机抽样 $25$ 个机床一小时生产的产品数量，得到件数的均值为 $17$，方差为 $S_X^2 = 36$。
+\begin{enumerate}[label=(\alph*)]
+\item 设计一假设检验问题，来判断该厂家的声明是否合理。置信水平 $0.90$\ExamNote{此处“置信水平 $0.90$”通常指检验显著性水平 $\alpha = 0.10$}，需要代入具体数值。
+\item 根据 (a) 中得到的假设检验，求一个 $\mu$ 置信系数为 $0.90$ 的置信上限，同样需要代入具体值。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+我们有如下分布族的概率密度函数：
+\[
+f(x \mid \theta) = 2\theta^2 x^{-3}, \quad x > \theta
+\]
+其中 $\theta > 0$ 为未知参数。
+\begin{enumerate}[label=(\alph*)]
+\item 该分布族是否有充分完全统计量？说明理由。
+\item $X_{(1)}$ 与 $\dfrac{X_{(n)}}{X_{(1)}}$ 独立吗？请说明理由。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+我们有如下分布族的概率密度函数：
+\[
+f(x \mid \theta) = \frac{1}{2\theta} \e^{-\frac{|x|}{\theta}}, \quad -\infty < x < +\infty
+\]
+其中 $\theta > 0$ 为未知参数。
+\begin{enumerate}[label=(\alph*)]
+\item 求出 $\theta$ 的一个充分完全统计量。
+\item $\eta = \theta + \theta^2$ 有 UMVUE 吗？说明理由。（提示：Gamma 分布的密度函数）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+我们有如下分布族的概率密度函数：
+\[
+f(x \mid \lambda) = 2\sqrt{\frac{\theta}{\pi}}\e^{-\theta x^2}, \quad x > 0
+\]
+\ExamErrata{原文左侧写作 $f(x \mid \lambda)$，疑为 $f(x \mid \theta)$}
+
+其中 $\theta > 0$ 为未知参数。求假设检验：
+\[
+H_0 : \theta \ge 1 \quad \leftrightarrow \quad H_1 : \theta < 1
+\]
+水平为 $\alpha$ 的似然比检验，并求出对应的功效函数。
+\end{examq}
+
+\item
+\begin{examq}
+我们有如下分布族的概率密度函数：
+\[
+f(x \mid \lambda) = \theta x^{\theta - 1}, \quad x > 0
+\]
+\ExamErrata{原文左侧写作 $f(x \mid \lambda)$，疑为 $f(x \mid \theta)$；且定义域写作 $x > 0$，疑为 $0 < x < 1$}
+
+其中 $\theta > 0$ 为未知参数。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $-\ln X \sim \mathrm{Exp}(\theta)$。
+\item 求假设检验问题：
+\[
+H_0 : \theta = \frac{1}{2} \quad \leftrightarrow \quad H_1 : \theta < \frac{1}{2}
+\]
+水平为 $\alpha$ 的 UMPT。
+\item 反转 (b) 中得到的假设检验，给出 $\theta$ 一个置信系数为 $1 - \alpha$ 的置信区间。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

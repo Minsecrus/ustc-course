@@ -1,0 +1,397 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2022 年春季学期概率论与数理统计期末试卷}
+
+\section*{一、填空题或单选题（共 30 分，每小题 3 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+抛掷一枚均匀的硬币 $n$ 次，已知出现正面的次数为 $k$，则第 $1$ 次抛掷结果为正面的概率是\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\dfrac{k}{n}$
+\end{examans}
+
+\item
+\begin{examq}
+已知随机变量 $X$ 和 $Y$ 满足
+\[
+\mathrm{P}(X = 1) = p_1, \quad \mathrm{P}(\max\{X, Y\} = 1) = p_2, \quad \mathrm{P}(\min\{X, Y\} = 1) = p_3,
+\]
+则 $\mathrm{P}(Y = 1) = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$p_2 + p_3 - p_1$
+\end{examans}
+
+\item
+\begin{examq}
+设随机向量 $(X, Y)$ 服从二维正态分布 $N(0, 0; 1, 1; 0)$，则 $\mathrm{E}\bigl[\sqrt{X^2 + Y^2}\bigr] = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\sqrt{\dfrac{\pi}{2}}$（或 $\dfrac{1}{2}\sqrt{2\pi}$）
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 和 $Y$ 为随机变量，$Y \sim N(2, 2)$，且满足 $\mathrm{E}[X \mid Y] = Y^2$，则 $\mathrm{E}X = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$6$
+\end{examans}
+
+\item
+\begin{examq}
+在任一三角形 $\triangle ABC$ 内部随机取一点记为 $P$，然后在边 $BC$ 上随机取一点记为 $Q$，则直线 $PQ$ 与边 $AB$ 相交的概率为（\qquad）
+\par\smallskip
+\begin{tabular}{@{}p{0.15\linewidth}p{0.22\linewidth}p{0.31\linewidth}p{0.24\linewidth}@{}}
+(A) $\dfrac{1}{2}$ & (B) $\dfrac{AB}{AB+AC}$ & (C) $\dfrac{AB + \frac{1}{2}BC}{AB+AC+BC}$ & (D) $\dfrac{AB^2}{AB^2+AC^2}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 和 $Y$ 为两个独立的标准正态随机变量，则 $(X + Y)^2 / (X - Y)^2$ 的分布为（\qquad）
+\par\smallskip
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.26\linewidth}@{}}
+(A) $\chi_1^2$ 分布 & (B) $F_{1,1}$ 分布 & (C) $F_{2,2}$ 分布 & (D) 以上均不对
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 是来自正态总体 $N(0, \sigma^2)$ 的一组简单随机样本，其中 $\sigma^2$ 已知，且以 $S^2$ 表示样本方差，则（\qquad）
+\par\smallskip
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+(A) $\displaystyle\sum_{i=1}^n X_i^2 \sim \chi_n^2$ &
+(B) $\displaystyle\left(\frac{X_i}{\sigma}\right)^2 + \frac{(n-1)S^2}{\sigma^2} \sim \chi_n^2$ \\[12pt]
+(C) $\displaystyle\frac{1}{n}\sum_{i=1}^n \left(\frac{X_i}{\sigma}\right)^2 + \frac{(n-1)S^2}{\sigma^2} \sim \chi_n^2$ &
+(D) $\displaystyle\frac{1}{n}\left(\sum_{i=1}^n \frac{X_i}{\sigma}\right)^2 + \frac{(n-1)S^2}{\sigma^2} \sim \chi_n^2$
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+设总体 $X$ 的期望为 $\mu$，而 $\hat{\mu}_1$ 和 $\hat{\mu}_2$ 分别为 $\mu$ 的两个无偏估计量，它们的方差分别为 $1$ 和 $2$，相关系数为 $\dfrac{\sqrt{2}}{4}$。若使 $\alpha\hat{\mu}_1 + \beta\hat{\mu}_2$ 也为 $\mu$ 的一个无偏估计且方差尽可能小，则两常数之积 $\alpha\beta = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{3}{16}$
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 是来自正态总体 $N(\mu, \sigma^2)$ 的一组简单随机样本，其中方差 $\sigma^2$ 未知。在置信水平 $\alpha$ 下，设 $\mu$ 的置信区间为 $[\hat{\mu}_1, \hat{\mu}_2]$，单侧置信下限和上限分别为 $\hat{\mu}_1^*$ 和 $\hat{\mu}_2^*$，则下列关系中错误的是（\qquad）
+\par\smallskip
+\begin{tabular}{@{}p{0.19\linewidth}p{0.19\linewidth}p{0.28\linewidth}p{0.28\linewidth}@{}}
+(A) $\hat{\mu}_1 < \hat{\mu}_1^*$ & (B) $\hat{\mu}_2 > \hat{\mu}_2^*$ & (C) $\hat{\mu}_2 - \hat{\mu}_1 = \hat{\mu}_2^* - \hat{\mu}_1^*$ & (D) $\hat{\mu}_2 - \hat{\mu}_2^* = \hat{\mu}_1^* - \hat{\mu}_1$
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+现对正态总体 $N(\mu, \sigma^2)$ 中的参数 $\mu$ 进行假设检验，若在显著性水平 $\alpha = 0.05$ 下接受了原假设 $H_0 : \mu = \mu_0$，则在显著性水平 $\alpha = 0.01$ 下，下列说法正确的是（\qquad）
+\par\smallskip
+\begin{tabular}{@{}p{0.42\linewidth}p{0.42\linewidth}@{}}
+(A) 依然接受 $H_0$ & (B) 拒绝 $H_0$ \\[4pt]
+(C) 可能接受或拒绝 $H_0$ & (D) 犯第一类错误概率变大
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、（16 分，每小题 4 分）}
+\begin{examq}
+设随机向量 $(X, Y)$ 的联合概率密度函数为
+\[
+f(x, y) = cx(y - x)\e^{-y}, \quad 0 \le x \le y < \infty.
+\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+求常数 $c$。
+\end{examq}
+\begin{examans}
+由边缘概率密度函数 $f_X(x) = cx\e^{-x},\ x > 0$ 或 $f_Y(y) = \dfrac{c}{6}y^3\e^{-y},\ y > 0$，即知 $c = 1$。
+\end{examans}
+
+\item
+\begin{examq}
+分别求条件概率密度函数 $f_{X|Y}(x|y)$ 和 $f_{Y|X}(y|x)$。
+\end{examq}
+\begin{examans}
+所求条件概率密度函数为\ExamNote{没写变量取值范围，每处扣 1 分}
+\begin{align*}
+f_{X|Y}(x|y) &= \frac{f(x, y)}{f_Y(y)} = 6x(y - x)y^{-3}, \quad 0 \le x \le y; \\
+f_{Y|X}(y|x) &= \frac{f(x, y)}{f_X(x)} = (y - x)\e^{x-y}, \quad x \le y < \infty.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+求期望 $\mathrm{E}[XY]$。
+\end{examq}
+\begin{examans}
+可由
+\[
+\mathrm{E}[XY] = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} xyf(x, y)\dd x\dd y = \int_0^{\infty} y\e^{-y}\dd y \int_0^y x^2(y - x)\dd x
+\]
+及 $\Gamma$ 函数的性质直接计算得出 $\mathrm{E}[XY] = 10$。但这里提供另一种方法，无需二重积分。首先，由第 $1$ 小题中的边缘密度和 $\Gamma$ 函数的性质直接可得
+\[
+\mathrm{E}X = 2, \quad \mathrm{Var}(X) = 2; \qquad \mathrm{E}Y = 4, \quad \mathrm{Var}(Y) = 4.
+\]
+另一方面，由 (2) 中结论可知
+\[
+\mathrm{E}[Y \mid X = x] = \int_x^{\infty} y(y - x)\e^{x-y}\dd y = x + 2,
+\]
+亦即 $\mathrm{E}[Y \mid X] = X + 2$。由此可得，
+\[
+\mathrm{E}[XY] = \mathrm{E}[\mathrm{E}(XY \mid X)] = \mathrm{E}[X\mathrm{E}(Y \mid X)] = \mathrm{E}[X^2] + 2\mathrm{E}X = 10.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求 $X$ 和 $Y$ 的相关系数 $\mathrm{Corr}(X, Y)$。
+\end{examq}
+\begin{examans}
+综上可知，$\mathrm{Corr}(X, Y) = (10 - 2 \times 4) / \sqrt{2 \times 4} = \dfrac{\sqrt{2}}{2}$。
+\end{examans}
+\end{enumerate}
+
+\section*{三、（18 分，每小题 6 分）}
+\begin{examq}
+设随机变量 $X$ 服从区间 $(0, 1)$ 上的均匀分布，$Y$ 服从均值为 $2$ 的指数分布，且它们相互独立。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+写出随机向量 $(X, Y)$ 的联合概率密度函数 $f(x, y)$。
+\end{examq}
+\begin{examans}
+所求答案为 $f(x, y) = \dfrac{1}{2}\e^{-y/2},\ 0 < x < 1,\ y > 0$。\ExamNote{没写变量取值范围扣 2 分。}
+\end{examans}
+
+\item
+\begin{examq}
+求随机变量 $Z = X + Y$ 的概率密度函数 $p(z)$。
+\end{examq}
+\begin{examans}
+\ExamNote{此小题方法有多种选择，如直接利用卷积公式，但必须注意变量的取值范围满足 $z - 1 \le y \le z,\ y > 0$，故需对 $z$ 进行分段讨论。}所求答案为
+\[
+p(z) = \begin{cases}
+1 - \e^{-z/2}, & 0 < z < 1; \\
+(\sqrt{\e} - 1)\e^{-z/2}, & z \ge 1.
+\end{cases}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求关于 $t$ 的一元二次方程 $t^2 + 2Xt + Y = 0$ 有实根的概率（精确到小数点后 $3$ 位）。
+\end{examq}
+\begin{examans}
+即求概率 $\mathrm{P}(Y \le X^2)$。设 $G$ 为由曲线 $y = x^2,\ x = 1$ 和 $y = 0$ 所围成的区域，则
+\begin{align*}
+\mathrm{P}(Y \le X^2) &= \iint_G f(x, y)\dd x\dd y = \int_0^1 \dd x \int_0^{x^2} \frac{1}{2}\e^{-y/2}\dd y \\
+&= \int_0^1 \left(1 - \e^{-\frac{x^2}{2}}\right)\dd x = 1 - \sqrt{2\pi}[\Phi(1) - \Phi(0)] \\
+&= 0.145.
+\end{align*}
+\ExamErrata{按 $\Phi(1)=0.8413$ 计算为 $0.1445$，精确值为 $0.1444$，保留 $3$ 位小数应为 $0.144$}
+\end{examans}
+\end{enumerate}
+
+\section*{四、（24 分，每小题 8 分）}
+\begin{examq}
+已知总体 $X$ 服从 Pareto 分布，即其概率密度函数为
+\[
+f(x) = \frac{\alpha c^{\alpha}}{x^{\alpha+1}}, \quad x \ge c,
+\]
+其中 $\alpha > 2,\ c > 0$ 为未知参数。设 $X_1, X_2, \cdots, X_n$ 是来自该总体的一组简单随机样本，且分别以 $\overline{X}$ 和 $S^2$ 表示样本均值和样本方差。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+分别求 $\alpha$ 和 $c$ 的矩估计 $\hat{\alpha}_1$ 和 $\hat{c}_1$。
+\end{examq}
+\begin{examans}
+首先，可计算得
+\[
+\mathrm{E}X = \frac{\alpha c}{\alpha - 1}, \qquad \mathrm{Var}(X) = \frac{\alpha c^2}{(\alpha - 1)^2(\alpha - 2)}.
+\]
+然后通过联立方程 $\mathrm{E}X = \overline{X},\ \mathrm{Var}(X) = S^2$，可得 $\alpha$ 和 $c$ 的矩估计分别为
+\[
+\hat{\alpha}_1 = 1 + \sqrt{1 + \overline{X}^2/S^2}, \qquad
+\hat{c}_1 = \frac{\overline{X}\sqrt{1 + \overline{X}^2/S^2}}{1 + \sqrt{1 + \overline{X}^2/S^2}} \quad \text{或} \quad \frac{\overline{X}\sqrt{\overline{X}^2 + S^2}}{S + \sqrt{\overline{X}^2 + S^2}}.
+\]
+注：在本小题中，可将样本方差 $S^2$ 替换成样本中心二阶矩 $m_2 = \dfrac{1}{n}\sum_{i=1}^n (X_i - \overline{X})^2$。
+\end{examans}
+
+\item
+\begin{examq}
+分别求 $\alpha$ 和 $c$ 的极大似然估计 $\hat{\alpha}_2$ 和 $\hat{c}_2$。
+\end{examq}
+\begin{examans}
+首先，可得似然函数为
+\[
+L(\alpha, c) = \prod_{i=1}^n \frac{\alpha c^{\alpha}}{x_i^{\alpha+1}}, \quad c \le x_1, x_2, \cdots, x_n,
+\]
+且由此可知参数 $c$ 的极大似然估计为 $\hat{c}_2 = X_{(1)}$，即 $\min\{X_1, X_2, \cdots, X_n\}$。然后，可求得对数似然函数为
+\[
+l(\alpha, c) = n\ln\alpha + n\alpha\ln c - (\alpha + 1)\sum_{i=1}^n \ln x_i.
+\]
+最后，通过令 $\dfrac{\partial l(\alpha, c)}{\partial \alpha} = 0$，可得 $\alpha$ 的极大似然估计为 $\hat{\alpha}_2 = n \Big/ \sum_{i=1}^n \ln(X_i / X_{(1)})$。
+\end{examans}
+
+\item
+\begin{examq}
+估计量 $\hat{c}_2$ 是否为 $c$ 的一个无偏估计？若是，证明之；若否，修正之。
+\end{examq}
+\begin{examans}
+否。通过计算可知估计量 $\hat{c}_2 = X_{(1)}$ 服从参数为 $n\alpha$ 和 $c$ 的 Pareto 分布。故由第 $1$ 小问可知 $\mathrm{E}[\hat{c}_2] = \dfrac{n\alpha c}{n\alpha - 1}$，从而 $\hat{c}_2$ 不是 $c$ 的无偏估计，但可修正为 $\hat{c}_2^* = \dfrac{n\alpha - 1}{n\alpha}X_{(1)}$。\ExamNote{此修正量 $\hat{c}_2^*$ 仍依赖未知参数 $\alpha$}
+\end{examans}
+\end{enumerate}
+
+\section*{五、（12 分）}
+\begin{examq}
+随机选取 $8$ 个成人，分别测量了他们在早晨起床时和晚上就寝时的身高（单位：厘米），得到如下数据：
+\begin{center}
+\begin{tabular}{c|*{8}{c}}
+序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+早晨（$x_i$） & 172 & 168 & 180 & 181 & 160 & 163 & 165 & 177 \\
+晚上（$y_i$） & 172 & 167 & 177 & 179 & 159 & 161 & 166 & 175 \\
+\end{tabular}
+\end{center}
+设成人身高服从正态分布，能否认为成人早晨的身高显著高于晚上的身高（显著性水平 $\alpha = 0.05$）？
+\end{examq}
+\begin{examans}
+成对数据检验，且可认为成对数据之差来自正态总体 $N(\mu, \sigma^2)$。本题要求在显著性水平 $\alpha = 0.05$ 下检验 $H_0 : \mu \le 0 \leftrightarrow H_1 : \mu > 0$。对成对数据，样本容量 $n = 8$，$\bar{x} - \bar{y} = 1.25$，$s = 1.2817$，则由一样本 $t$ 检验的检验统计量为
+\[
+t = \frac{\bar{x} - \bar{y}}{s / \sqrt{n}} = 2.758 > t_7(0.05) = 1.895,
+\]
+故拒绝原假设，即认为“成人早晨的身高比晚上的身高要高”具有显著性。
+\end{examans}
+
+\begin{examq}
+\medskip
+\noindent\textbf{附录}\quad 标准正态分布函数：$\Phi(1) = 0.8413,\ \Phi(1.645) = 0.95,\ \Phi(1.96) = 0.975$
+
+上分位数：$t_7(0.025) = 2.365,\ t_7(0.05) = 1.895,\ t_{14}(0.025) = 2.145,\ t_{14}(0.05) = 1.761$
+\end{examq}
+
+\end{document}

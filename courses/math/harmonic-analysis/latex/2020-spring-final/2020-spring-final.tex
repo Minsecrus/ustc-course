@@ -1,0 +1,201 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年春季学期调和分析期末试卷}
+
+\section*{I: Riemann-Lebesgue Lemma}
+\begin{examq}
+Let $f$ be a function on the circle $\mathbb{T} = \R/\Z$. For $f \in L^1(\mathbb{T})$, and an integer $k$, define its $k$-th Fourier coefficient by
+\[
+c_k(f) = \int_{\mathbb{T}} f(x) \e^{-2\pi \ii k x} \dd x.
+\]
+\begin{enumerate}[label=\arabic*.]
+\item Show that if $g \in L^1(\mathbb{T})$, then
+\[
+c_k(g) \to 0
+\]
+as $|k| \to \infty$.
+
+\item If in addition $g \in C^N(\mathbb{T})$ for some positive integer $N$, then
+\[
+c_k(g) = \mathbf{o}\!\left(\frac{1}{|k|^N}\right).
+\]
+
+\item Identify $\mathbb{T}$ with the interval $(0,1]$, and let $g(x) = |x| - \frac{1}{2}$ for $x \in (0,1]$. Give the exact decay of $c_k(g)$ as $|k| \to \infty$.
+
+\item Show that the restriction of the meromorphic function $\frac{1}{1-z/2} + \frac{1}{1-1/(2z)}$ onto the circle has its Fourier coefficients decay exponentially.
+\end{enumerate}
+\end{examq}
+
+\section*{II: Approximation of the identity}
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+\item Give the definition of an approximation of the identity.
+
+\item Write out the expression of the Dirichlet kernel on the real line $\R$. Show that we can not form an approximation of the identity from the Dirichlet kernel.
+
+\item Express the Fejer kernel $F$ in terms of the Dirichlet kernel. Demonstrate that we can form an approximation of the identity from the Fejer kernel, denoted by $\{F_R(x)\}_{R>0}$.
+
+\item Show that for $f \in L^p(\R)$ for some $p \in [1, \infty)$, we have
+\[
+\lim_{R \to \infty} \|F_R * f - f\|_{L^p(\R)} = 0.
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{III: Calderon-Zygmund theorem}
+\begin{examq}
+Let $K$ be a tempered distribution in $\R^n$ which coincides with a locally integrable function on $\R^n$ away from the origin, and is such that
+\[
+|\hat{K}(\xi)| \le A, \tag{1}
+\]
+\[
+\int_{|x| > 2|y|} |K(x-y) - K(x)| \dd x \le B, \quad y \in \R^n. \tag{2}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item Show that
+\[
+\|K * f\|_{L^p(\R^n)} \le C_p \|f\|_{L^p(\R^n)}, \quad 1 < p < \infty, \tag{3}
+\]
+and
+\[
+|\{x \in \R^n : |K * f|(x) > \lambda\}| \le \frac{c}{\lambda} \|f\|_{L^1(\R^n)} \tag{4}
+\]
+
+\item Recall that for $j \in \{1, 2, \dots, n\}$, the Riesz transform is defined by
+\[
+R_j f(x) = c_n \,\mathrm{p.v.} \int_{\R^n} \frac{y_j}{|y|^{n+1}} f(x-y) \dd y \tag{5}
+\]
+for some positive constant $c_n > 0$. Using Caderon-Zygmund theorem（原文如此）, indicate (do not need to prove) that $R_j$ is a bounded operator acting on $L^p(\R^n), 1 < p < \infty$.
+\end{enumerate}
+\end{examq}
+
+\section*{IV: Hormander Multiplier theorem}
+\begin{examq}
+Let's work on the space $\R^n$ for some integer $n \ge 2$.
+\begin{enumerate}[label=\arabic*.]
+\item Give the definition of a multiplier on $L^p(\R^n)$.
+
+\item Give the definition of $L^2(\R^n)$-based inhomogeneous Sobolev space $H^s(\R^n)$ of regularity $s$. And show that if $m \in H^s(\R^n)$ for some $s > \frac{n}{2}$, then $m$ is a multiplier on $L^p(\R^n)$, $1 \le p \le \infty$.
+
+\item State Hormander multiplier theorem (NO need to prove it).
+
+\item Using Hormander multiplier theorem, show that both of the functions
+\begin{enumerate}[label=(\alph*)]
+\item $m(\xi) = |\xi|^{\ii t}, \xi \in \R^n, t \in \R \setminus \{0\}$;
+\item $m$: a function that is homogeneous of degree $0$ and is of class $C^k(\mathbb{S}^{n-1})$ for some integer $k > \frac{n}{2}$;
+\end{enumerate}
+define multipliers on $L^p(\R^n)$, $1 < p < \infty$.
+\end{enumerate}
+\end{examq}
+
+\section*{V: Principle of Stationary phase when $n=1$}
+\begin{examq}
+Consider
+\[
+I(\lambda) = \int_{-\infty}^{\infty} \e^{\ii\lambda\phi(x)} \psi(x) \dd x \tag{6}
+\]
+where $\psi$ is a smooth function of compact support and $x = 0$ is the only critical point of $\phi$ in the support of $\psi$, with $\phi''(0) \neq 0$. Show that for every integer $N > 0$,
+\[
+I(\lambda) = \frac{\e^{\ii\lambda\phi(0)}}{\lambda^{1/2}} \left(a_0 + a_1 \lambda^{-1} + \cdots + a_N \lambda^{-N}\right) + \mathbf{O}(\lambda^{-N-1}) \tag{7}
+\]
+as $\lambda \to \infty$, where $a_k$ are constants determined by values of $\phi$ and its derivatives at $0$.
+\end{examq}
+\end{document}

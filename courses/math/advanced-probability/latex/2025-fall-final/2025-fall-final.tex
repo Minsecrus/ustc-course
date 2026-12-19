@@ -1,0 +1,161 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2025 年秋季学期高等概率论期末试卷}
+
+\ExamNote{满分 120 分：其中第 1、2、4、5 题 20 分，第 3 题 15 分，第 6 题 25 分。超出 100 分的成绩按 100 分计算。}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $\{X_n\}$ 是一个一致可积的随机变量序列。记 $S_n = \sum_{k=1}^n X_k$。证明：序列 $\left\{\frac{S_n}{n}\right\}$ 一致可积。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\{X_n\}$ 和 $\{Y_n\}$ 是两个随机变量序列。请证明：\score{20}
+\begin{enumerate}[label=\roman*.]
+\item 若 $\{X_n\}$ 和 $\{Y_n\}$ 都是胎紧的，则序列 $\{X_n + Y_n\}$ 也是胎紧的；
+\item 若 $X_n \xrightarrow{w} X$，$Y_n \xrightarrow{w} Y$，且对于任意 $n$，$X_n$ 与 $Y_n$ 相互独立，$X$ 与 $Y$ 相互独立，则 $X_n + Y_n \xrightarrow{w} X + Y$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mu$ 是实数轴 $\R$ 上的一个概率测度，且满足 $\mu([-1, 1]) > 0$。定义测度序列 $\mu_n$ 为：\score{15}
+\[
+\mu_n(A) = \frac{\mu(A \cap [-n, n])}{\mu([-n, n])}
+\]
+请证明：对于任意有界连续函数 $f \in C_b(\R)$，都有：
+\[
+\lim_{n \to \infty} \int_{\R} f \dd\mu_n = \int_{\R} f \dd\mu
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mu_n$ 是 $\R$ 上的概率测度序列，$\mu$ 是 $\R$ 上的有限测度。记 $F_n$ 为 $\mu_n$ 的分布函数，且 $F(x) = \mu((-\infty, x])$。假设对于 $F$ 的任意连续点 $x$，都有 $\lim_{n \to \infty} F_n(x) = F(x)$。请证明：对于 $f \in C_0(\R)$，都有：\score{20}
+\[
+\lim_{n \to \infty} \int_{\R} f \dd\mu_n = \int_{\R} f \dd\mu
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $\{\varphi_n(t)\}_{n \ge 1}$ 是一列特征函数，$\{a_n\}_{n \ge 1}$ 是一个非负数列，且满足 $\sum_{n=1}^{\infty} a_n = 1$。请证明：函数 $\varphi(t) = \sum_{n=1}^{\infty} a_n \varphi_n(t)$ 也是一个特征函数。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\{X_n\}$ 是独立同分布（i.i.d.）的随机变量序列，$X_1$ 可积且 $E[X_1] = 0$。假设对于任意 $a > 0$ 都有 $E[\e^{aX_1}] = \infty$。请证明：\score{25}
+\begin{enumerate}[label=\roman*.]
+\item 对于任意 $a > 0$，有
+\[
+\lim_{n \to \infty} \frac{1}{n} \log P(X_1 \ge na) = 0
+\]
+\ExamErrata{一般情形下极限未必存在，正确结论应为 $\limsup_{n \to \infty} \frac{1}{n} \log P(X_1 \ge na) = 0$（对含足够大间隙的离散尾分布可存在 $\liminf < 0$）}
+\item 利用 i.\ 的结论或其它方法证明，对于任意 $a > 0$，有
+\[
+\lim_{n \to \infty} \frac{1}{n} \log P\left(\frac{S_n}{n} \ge a\right) = 0
+\]
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

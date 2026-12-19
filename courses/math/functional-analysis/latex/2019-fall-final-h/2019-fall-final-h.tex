@@ -1,0 +1,172 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年秋季学期泛函分析（H）期末试卷}
+
+\begin{enumerate}[label=\arabic*、]
+\item
+\begin{examq}
+考虑复 Hilbert 空间 $l^2$ 的子集\score{10}
+\[
+C = \left\{(x_1, x_2, \cdots, x_n, \cdots) \in l^2 : |x_n| \le \frac{1}{n},\ \forall n \in \N\right\}.
+\]
+证明：若 $T : C \to C$ 连续，则 $T$ 在 $C$ 上必有一个不动点。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\{e_n\}_{n=1}^\infty, \{\sigma_n\}_{n=1}^\infty$ 是 Hilbert 空间 $H$ 中的两个规范正交基。定义算子 $T$ 如下：\score{15}
+\[
+T(x) := \sum_{n=1}^\infty \langle x, e_n \rangle \sigma_n,\quad \forall x \in H.
+\]
+证明：$T$ 是 $H$ 到自身的线性等距满射，且 $T(0) = 0$。进一步地，证明每个 $H \to H$ 且把 $0$ 映射到 $0$ 的线性等距满射均可以由以上方式得到。
+\end{examq}
+
+\item
+\begin{examq}
+求证：$L^4[0, 1]$ 中的非空子集 $A$ 有界，当且仅当：对 $A$ 中的任何序列 $\{f_n\}$，必存在子列 $\{f_{n_k}\}$ 和函数 $f \in L^4[0, 1]$ 使得\score{15}
+\[
+\int_0^1 f_{n_k}(t) g(t) \to \int_0^1 f(t) g(t)\dd t.\quad \forall g \in L^{4/3}[0, 1].
+\]
+（注：左端积分原文漏写 $\mathrm{d}t$。）
+\end{examq}
+
+\item
+\begin{examq}
+\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $A, B$ 是复 Banach 空间 $X$ 上的有界线性算子。求证：若 $A - B$ 是紧算子，则有 $\sigma(A) \setminus \sigma_p(A) \subset \sigma(B)$ 和 $\sigma(B) \setminus \sigma_p(B) \subset \sigma(A)$。
+\item 在复 Hilbert 空间 $l^2$ 上定义如下算子：
+\[
+T : (x_1, \cdots, x_n, \cdots) \mapsto \left(\frac{x_1}{2}, \frac{4x_1 + x_2}{3}, \frac{5x_2 + x_3}{4}, \cdots, \frac{(n+2)x_{n-1} + x_n}{n+1}, \cdots\right).
+\]
+求 $T$ 的谱集 $\sigma(T)$ 和谱半径 $r_\sigma(T)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+证明：存在连续线性泛函 $f \in (l^\infty)^*$，使得对任意 $\vec{a} = (a_1, a_2, \cdots) \in l^\infty$，都有如下两条性质成立：
+\begin{itemize}
+\item $\liminf_{n\to\infty}(a_n + a_{n+1}) \le f(\vec{a}) \le \limsup_{n\to\infty}(a_n + a_{n+1})$；
+\item $f(a_1, a_2, \cdots) = f(a_2, a_3, \cdots)$。\score{15}
+\end{itemize}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X$ 是 Banach 空间，$\{x_n\}_{n=1}^\infty \subset X$。证明以下两条是等价的：\score{15}
+\begin{enumerate}[label=(\arabic*)]
+\item $\sum_{n=1}^\infty |f(x_n)| < \infty,\ \forall f \in X^*$；
+\item 存在 $C > 0$ 使得对任意正整数 $N$ 和 $\epsilon_n \in \{\pm 1\}$，$1 \le n \le N$，都有 $\left\|\sum_{n=1}^N \epsilon_n x_n\right\| \le C$ 成立。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\{e_n\}_{n=1}^\infty$ 是是（原文如此）Hilbert 空间 $H$ 中的一个规范正交基，$\{\sigma_n\}_{n=1}^\infty \subset H$ 满足
+\[
+\sum_{n=1}^\infty \|e_n - \sigma_n\|^2 < \infty,
+\]
+且 $\{\sigma_n\}_{n=1}^\infty$ 在如下意义下线性无关：即没有 $\sigma_n$ 会落在其它 $\sigma_k\ (k \neq n)$ 张成的线性子空间的闭包 $\overline{\operatorname{Span}\{\sigma_k : k \neq n\}}$ 中。求证：$\{\sigma_n\}_{n=1}^\infty$ 是 $H$ 的一组 Schauder 基。\score{10}
+\end{examq}
+\end{enumerate}
+
+\end{document}

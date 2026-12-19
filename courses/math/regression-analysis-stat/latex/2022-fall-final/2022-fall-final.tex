@@ -1,0 +1,324 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\providecommand{\cnum}[1]{\tikz[baseline=(char.base)]\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize](char){#1};}
+
+\begin{document}
+\ExamTitle{2022 年秋季学期回归分析期末试卷}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+（20分）二选一
+
+\noindent\begin{minipage}[t]{0.73\linewidth}
+\begin{enumerate}[label=(\alph*),topsep=0pt]
+\item 右图中 \underline{\hspace{1.2cm}} 是回归直线（A：实线 \quad B：虚线）。
+\item 两个以上自变量的回归模型中回归系数与 \underline{\hspace{1.2cm}} 成正比（A：相关系数 \quad B：偏相关系数）。
+\item 线性回归模型中，若某一个自变量与其它变量高度相关，则该变量的回归系数 LS 估计的方差 \underline{\hspace{1.2cm}}（A：很大 \quad B：很大）。\ExamErrata{原卷 A、B 两选项印重，均为“很大”。}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=0.86]
+  % Scatter cloud represented by a positively correlated yellow ellipse
+  \fill[yellow!80!orange,opacity=0.88,rotate around={45:(1.65,1.65)}] (1.65,1.65) ellipse (1.31 and 0.70);
+  % L-shaped axes
+  \draw[line width=0.65pt,black!75] (0,3.15) -- (0,0) -- (3.20,0);
+  % Dashed SD line along the major axis (slope 1)
+  \draw[dashed,line width=0.85pt,black!80] (0.12,0.12) -- (3.15,3.15);
+  % Solid regression line (passes through vertical tangents of the ellipse, slope r = 0.55)
+  \draw[line width=0.95pt,black!85] (0,0.74) -- (3.20,2.50);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{enumerate}[label=(\alph*),start=4]
+\item 简单线性回归中，若自变量的样本方差越大，则斜率项（自变量的回归系数）的最小二乘估计的方差 \underline{\hspace{1.2cm}}（A：越大 \quad B：越小）。
+\item 若样本点 $i$ 的 $h_{ii}$ 接近于 $1$，则该点的 \underline{\hspace{1.2cm}} 对回归分析影响较大（A：自变量 \quad B：响应变量）。
+\item 回归分析中删除一个数据点会导致回归平方和不变或 \underline{\hspace{1.2cm}}（A：增大 \quad B：减少）。
+\item 回归分析中增加一个变量会导致决定系数不变或 \underline{\hspace{1.2cm}}（A：增大 \quad B：减少）。
+\item 单因素方差分析模型假定各组的 \underline{\hspace{1.2cm}} 相同（A：均值 \quad B：方差）。
+\item 两因素方差分析模型同时考虑处理和区组是因为它们可能 \underline{\hspace{1.2cm}}（A：相关 \quad B：不相关）。
+\item 假设随机选取若干长宽独立的长方形，测量其中一条边的长度 $L$，并以某种方式近似测得面积 $S$。拟合回归模型 $\log(S) = a + b\log(L) + \epsilon$，则 LS 估计 $\widehat{b}$ 的期望等于 \underline{\hspace{1.2cm}}（A：$1$ \quad B：$2$）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（20分）
+\begin{enumerate}[label=(\alph*)]
+\item A（实线）
+\item B（偏相关系数）
+\item A/B（很大）
+\item B（越小）
+\item A（自变量）
+\item B（减小）
+\item A（变量越多，残差平方和越小，决定系数越大）
+\item B（方差分析模型假定各组的方差相同，即方差齐性）
+\item A（相关）—— 该题含义不清，忽略
+\item A（$1$，这是因为真实面积公式 $S_{\mathrm{true}} = \text{长} \times \text{宽} = L \times W$，$\log(S_{\mathrm{true}}) = \log(L) + \log(W)$，而我们假设了 $W \perp L$，故未测量的 $W$ 可以放到误差项 $\epsilon$ 中，所以模型 $\log(S) = a + b\log(L) + \epsilon$ 中误差项 $\epsilon$ 与自变量 $\log(L)$ 独立，且 $b$ 的真值为 $1$，则 $b$ 的 LS 估计是无偏的，其期望等于 $b = 1$）
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）简要回答
+\begin{enumerate}[label=(\alph*)]
+\item 假设随机向量 $\begin{pmatrix} \mathbf{x} \\ \mathbf{y} \end{pmatrix}$ 的方差-协方差矩阵为 $\begin{pmatrix} \Sigma_{\mathbf{x}\mathbf{x}} & \Sigma_{\mathbf{x}\mathbf{y}} \\ \Sigma_{\mathbf{y}\mathbf{x}} & \Sigma_{\mathbf{y}\mathbf{y}} \end{pmatrix}$，写出 $\mathbf{y}$ 关于 $\mathbf{x}$ 的去相关化及其方差。
+\item 应用简单线性回归模型分析 2001 年家庭人口调查数据，拟合得到妻子教育水平（WifeEdLevel，上学的年数）与丈夫教育水平（HusbandEdLevel）的关系如下
+\[
+\mathrm{WifeEdLevel} = 5.60 + 0.57 \times \mathrm{HusbandEdLevel} + \mathrm{Residual},
+\]
+如果公司今年计划送王先生到大学在职培训一年，你是否预期王太太的教育水平会相应地提高 $0.57$（年）？若不是，解释 $0.57$ 的含义。
+\item 你打算应用简单回归模型 $y = a + bx + \epsilon$ 分析体重 $y$ 与身高 $x$ 的关系，但你的朋友认为需要控制性别 $z$，分析你的朋友为什么要考虑控制 $z$？如何在模型中实现对 $z$ 的控制？
+\item 线性回归分析中，回归平方和度量了所有拟合值关于其中心的分散程度：$SS_{\text{回}} = \|\widehat{\mathbf{y}} - \mathbf{1}\bar{y}\|^2 = \sum_{i=1}^n (\widehat{y}_i - \bar{y})^2$，其中 $\widehat{\mathbf{y}} = (\widehat{y}_1, \dots, \widehat{y}_n)^\top$ 是响应变量向量 $\mathbf{y} = (y_1, \dots, y_n)^\top$ 的 LS 拟合值，$\bar{y}$ 是 $y_1, \dots, y_n$ 的样本均值。解释为什么所有拟合值的中心取为 $\bar{y}$。
+\item 假设线性模型
+\[
+\mathbf{y} = X\bm{\beta} + \bm{\epsilon} = \mathbf{x}_k \beta_k + X_{-k}\bm{\beta}_{-k} + \bm{\epsilon}, \quad \bm{\epsilon} \sim (\mathbf{0}, \sigma^2 I_n),
+\]
+其中设计阵 $X$ 的第 $k$ 列记为 $\mathbf{x}_k$（$\|\mathbf{x}_k\| = 1$），对应的回归系数为 $\beta_k$，其它各列组成的矩阵记为 $X_{-k}$，对应的回归系数为 $\bm{\beta}_{-k}$。记 $\mathbf{x}_k^\perp = \mathbf{x}_k - P_{X_{-k}}\mathbf{x}_k$，其中 $P_{X_{-k}}$ 为 $X_{-k}$ 张成的子空间对应的投影矩阵。写出 $\beta_k$ 的 LS 估计及其方差，该方差何时最小？给出最小值。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（15分）简要回答
+\begin{enumerate}[label=(\alph*)]
+\item $\mathbf{y}^\perp = \mathbf{y} - \Sigma_{\mathbf{y}\mathbf{x}}\Sigma_{\mathbf{x}\mathbf{x}}^{-1}\mathbf{x}$，$\operatorname{var}(\mathbf{y}^\perp) = \Sigma_{\mathbf{y}\mathbf{y}\bullet\mathbf{x}}$。
+\item 不是，$0.57$ 的含义是：若研究对象中某人比另外一人多上一年学，则其妻子期望比另外一人的妻子多上 $0.57$ 年学。
+\item $z$ 可能是干扰因素（既与响应 $y$ 有关，也与自变量 $x$ 有关）。在线性模型中添加变量 $z$：$y = a + bx + cz + \epsilon$ 即控制了 $z$ 的干扰。
+\item $\bar{y}$ 也是所有拟合值的平均值，这是因为 LS 方法的正则方程 $\sum (y_i - \hat{y}_i) = 0$。
+\item $\hat{\beta}_k = \mathbf{x}_k^{\perp\prime}\mathbf{y} \big/ \|\mathbf{x}_k^\perp\|^2$，$\operatorname{var}(\hat{\beta}_k \mid X) = \sigma^2 \big/ \|\mathbf{x}_k^\perp\|^2$。
+
+因为 $\|\mathbf{x}_k^\perp\|^2 \le \|\mathbf{x}_k\|^2 = 1$，当 $\mathbf{x}_k^\perp = \mathbf{x}_k$ 即 $\mathbf{x}_k$ 与其它各列正交时，$\hat{\beta}_k$ 的方差最小（最小值为 $\sigma^2$）。（参见 1(c)）
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20分）数据 \textit{brains} 给出了 62 种哺乳动物的平均脑重量（BrainWt，单位：g）和平均体重（BodyWt，单位：kg）。R 分析该数据得到如下回归分析结果：
+
+\begin{center}
+\fbox{\begin{minipage}{0.86\linewidth}
+\ttfamily\small
+Call: lm(formula = log(BrainWt) $\sim$ log(BodyWt), data = brains)\\[4pt]
+Coefficients:\\
+\begin{tabular}{@{}lrrrr@{}}
+ & Estimate & Std. Error & t value & Pr($>|t|$) \\
+(Intercept) & 2.14 & 0.10 & \underline{\;\cnum{1}\;} & 9e-30 \\
+log(BodyWt) & \underline{\;\cnum{2}\;} & 0.03 & 25 & 2e-34
+\end{tabular}\\[6pt]
+Residual standard error: 0.69 on \underline{\;\cnum{3}\;} degrees of freedom\\[3pt]
+Multiple R-squared: \underline{\;\cnum{4}\;}\\[3pt]
+F-statistic: \underline{\;\cnum{5}\;} on \underline{\;\cnum{6}\;} and \underline{\;\cnum{7}\;} DF, p-value: \underline{\;\cnum{8}\;}
+\end{minipage}}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+\item 填上 \cnum{1}--\cnum{8} 处的数字（其中 \cnum{5} 是回归方程显著性的 $F$ 检验统计量，\cnum{6} 和 \cnum{7} 为其自由度）。
+\item $\log(\mathrm{BrainWt})$ 与 $\log(\mathrm{BodyWt})$ 是正相关还是负相关，其样本相关系数等于多少？$\log(\mathrm{BrainWt})$ 与其拟合值的样本相关系数等于多少？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（20分）
+\begin{enumerate}[label=(\alph*)]
+\item \cnum{1}：$21.4$ \quad \cnum{2}：$0.75$ \quad \cnum{3}：$60$
+
+\cnum{4}：$0.91$（$F = t^2 = 25^2 = 615 = (n - p) \times R^2 / (1 - R^2) = 60 R^2 / (1 - R^2) \to R^2 = 625 / 685 = 0.91$）\ExamErrata{原文误印为 $615$，实为 $25^2 = 625$；后文 $625 / 685 \approx 0.91$ 正确。} \quad \cnum{5}：$625$（$25^2$） \quad \cnum{6}：$60 = n - p$ \quad \cnum{7}：$1 = p - 1$\ExamErrata{原参考解答将自由度顺序写反；R 输出中分子自由度在前、分母自由度在后，应为 \cnum{6}：$1 = p - 1$，\cnum{7}：$60 = n - p$。}
+
+\cnum{8}：$2\mathrm{e}{-34}$（与斜率显著性检验的 $p$ 值相同）
+\item 正相关（因为 $\log(\mathrm{BodyWt})$ 的系数估计为 $0.75$，所以正相关）。相关系数都是 $\sqrt{R^2} = \sqrt{0.91} = 0.95$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）设有数据 $(x_i, y_i), \; i = 1, 2, \dots, 50$，其样本相关系数为 $r = 0.5$，样本均值分别为 $\bar{x} = 1.0, \; \bar{y} = 2.0$，样本标准差分别为 $s_x = 1.0, \; s_y = 0.8$。现假设数据满足线性回归模型
+\[
+y_i = a + b x_i + \epsilon_i, \quad \epsilon_i \text{ iid} \sim N(0, \sigma^2) \text{ 且与 } x_i \text{ 独立}, \quad i = 1, \dots, 50.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $a, b, \sigma^2$ 的 LS 估计 $\widehat{a}, \widehat{b}, \widehat{\sigma^2}$。
+\item 计算 $H_0 : b = 0$ 的 $t$ 检验统计量的值，并说明该检验在原假设下服从什么分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（15分）
+\begin{enumerate}[label=(\alph*)]
+\item $\hat{b} = s_{xy} / s_{xx} = r s_x s_y / s_x^2 = 0.5 \times 0.8 / 1 = 0.4$。
+
+$\hat{a} = \bar{y} - \bar{x}\hat{b} = 2 - 0.4 = 1.6$。
+
+$\hat{\sigma}^2 = \dfrac{n - 1}{n - 2}(1 - r^2)s_y^2 = \dfrac{49}{48} \times (1 - 0.25) \times 0.8^2 = 0.49$，或略去 $\dfrac{n - 1}{n - 2}$，$\hat{\sigma}^2 = 0.48$。
+\item $t = \sqrt{s_{xx}}\,\hat{b} / \hat{\sigma} = \sqrt{(n - 1)s_x^2}\,\widehat{b} / \hat{\sigma} = \sqrt{50 - 1} \times 0.4 / \sqrt{0.49} = 4$。原假设下 $t \sim t_{n-2} = t_{48}$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15分）假设线性模型 $\mathbf{y}_{n \times 1} = X_{n \times p}\bm{\beta}_{p \times 1} + \bm{\epsilon}_{n \times 1} = \mathbf{1}\beta_0 + Z\bm{\gamma} + \bm{\epsilon}$，其中 $\bm{\epsilon} \sim (\mathbf{0}, \sigma^2 I_n)$，$\bm{\beta} = \begin{pmatrix} \beta_0 \\ \bm{\gamma} \end{pmatrix}$，$X = (\mathbf{1}, Z)$ 列满秩，$\mathbf{1}$ 是分量全为 $1$ 的向量，$Z$ 为 $n \times (p - 1)$ 矩阵，其中心化矩阵记作 $Z_c$。记 $\widehat{\bm{\beta}}$ 为 $\bm{\beta}$ 的 LS 估计，$\widehat{\mathbf{y}} = X\widehat{\bm{\beta}}$ 为 LS 拟合值。定义 $\widetilde{\mathbf{y}} = \mathbf{1}\bar{y}$，均方误差 $m(\widehat{\mathbf{y}}) = E\|\widehat{\mathbf{y}} - X\bm{\beta}\|^2$，$m(\widetilde{\mathbf{y}}) = E\|\widetilde{\mathbf{y}} - X\bm{\beta}\|^2$。证明当 $\|Z_c \bm{\gamma}\|^2 \le (p - 1)\sigma^2$ 时，$m(\widetilde{\mathbf{y}}) \le m(\widehat{\mathbf{y}})$。
+\end{examq}
+\begin{examans}
+（15分）证明：（MSE 的分解）
+
+首先注意到 LS 拟合 $\widehat{\mathbf{y}}$ 的 MSE 等于其方差：
+\[
+M(\widehat{\mathbf{y}}) = \operatorname{var}(\widehat{\mathbf{y}}) = P_X \sigma^2
+\]
+所以 $m(\widehat{\mathbf{y}}) = \operatorname{tr}(M) = p\sigma^2$。
+
+另一方面，$\widetilde{\mathbf{y}} = P_{\mathbf{1}}\mathbf{y}$，$M(\widetilde{\mathbf{y}}) = \operatorname{var}(\widetilde{\mathbf{y}}) + \mathbf{b}\mathbf{b}^\top$，其中方差：
+\[
+\operatorname{var}(\widetilde{\mathbf{y}}) = P_{\mathbf{1}}\sigma^2
+\]
+偏差：
+\[
+\mathbf{b} = E\widetilde{\mathbf{y}} - X\bm{\beta} = -(I_n - P_{\mathbf{1}})X\bm{\beta} = -Z_c\bm{\gamma},
+\]
+其中 $(I_n - P_{\mathbf{1}})X\bm{\beta} = (I_n - P_{\mathbf{1}})(\mathbf{1}\beta_0 + Z\bm{\gamma}) = (I_n - P_{\mathbf{1}})Z\bm{\gamma} = Z_c\bm{\gamma}$。所以
+\begin{align*}
+M(\widetilde{\mathbf{y}}) &= P_{\mathbf{1}}\sigma^2 + \bm{\gamma}^\top Z_c^\top Z_c \bm{\gamma}, \\
+m(\widetilde{\mathbf{y}}) &= \operatorname{tr}(M) = \sigma^2 + \|Z_c \bm{\gamma}\|^2.
+\end{align*}
+所以当 $\|Z_c \bm{\gamma}\|^2 \le (p - 1)\sigma^2$ 时，$m(\widetilde{\mathbf{y}}) \le m(\widehat{\mathbf{y}})$。
+\end{examans}
+
+\item
+\begin{examq}
+（15分）假设 $n$ 个样本点 $(y_i, \mathbf{x}_i), \; i = 1, 2, \dots, n$（$\mathbf{x}_i$ 的第一分量为 $1$）满足线性回归模型
+\[
+y_i = \mathbf{x}_i^\top \bm{\beta} + \epsilon_i, \quad \epsilon_i \sim (0, \sigma^2) \text{ 与 } \mathbf{x}_i \text{ 独立}, \quad i = 1, \dots, n,
+\]
+得到残差 $e_i, \; i = 1, 2, \dots, n$，拟合值 $\widehat{y}_i, \; i = 1, 2, \dots, n$，残差平方和 $\mathit{RSS} = \sum_{i=1}^n e_i^2$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明如下结论：如果第 $k$（$1 \le k \le n$）个数据点的自变量 $\mathbf{x}_k = \bar{\mathbf{x}}$，则 $\widehat{y}_k = \bar{y}$。进一步，若 $y_k = \bar{y}$，则删除该点不影响回归系数估计和残差平方和。
+\item 现删除数据点 $(y_k, \mathbf{x}_k)$，$1 \le k \le n$，重新拟合前述模型得到残差平方和 $\mathit{RSS}_{-k}$，证明 $\mathit{RSS}_{-k} \le \mathit{RSS} - e_k^2$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（15分）
+\begin{enumerate}[label=(\alph*)]
+\item 证：因为 $\mathbf{1} \in C(X)$，所以 $P_X \mathbf{1} = \mathbf{1}$，所以
+\[
+\hat{y}_k = \bar{\mathbf{x}}_k^\top \hat{\bm{\beta}} = (\mathbf{1}^\top X / n)(X^\top X)^{-1} X^\top \mathbf{y} = \mathbf{1}^\top P_X \mathbf{y} / n = \mathbf{1}^\top \mathbf{y} / n = \bar{y}.
+\]
+\ExamNote{此处 $\bar{\mathbf{x}}_k$ 原文如此，按题设即 $\mathbf{x}_k = \bar{\mathbf{x}}$。}
+
+若 $y_k = \bar{y} = \hat{y}_k$，则完全数据的 LS 估计 $\hat{\bm{\beta}}$ 满足正则方程
+\[
+\mathbf{0} = \sum_{i=1}^n \mathbf{x}_i (y_i - \mathbf{x}_i^\top \hat{\bm{\beta}}) = \sum_{i \ne k}^n \mathbf{x}_i (y_i - \mathbf{x}_i^\top \hat{\bm{\beta}})
+\]
+后者说明 $\hat{\bm{\beta}}$ 也满足删除数据点 $k$ 后的正则方程，所以 $\hat{\bm{\beta}}_{-k} = \hat{\bm{\beta}}$，且 $\mathit{RSS}_{-k} = \mathit{RSS}$。
+\item 证明：
+\[
+\mathit{RSS}_{-k} = \min_{\bm{\beta}} \sum_{i \ne k} (y_i - \mathbf{x}_k^\top \bm{\beta})^2 \le \sum_{i \ne k} (y_i - \mathbf{x}_k^\top \hat{\bm{\beta}})^2 = \mathit{RSS} - e_k^2
+\]
+\ExamErrata{原文两处求和项中的下标误印为 $k$，应为 $\mathbf{x}_i^\top$。}
+\end{enumerate}
+
+\medskip
+\noindent\rule{0.62\linewidth}{0.4pt}\\[2pt]
+(a), (b) 也可直接用课件中的如下结论（但我们不要求记忆这类复杂公式）：
+\begin{enumerate}[label=(\arabic*),topsep=2pt]
+\item $\widehat{\bm{\beta}_k} = \widehat{\bm{\beta}} - (X^\top X)^{-1} \mathbf{x}_k e_k / (1 - h_{kk})$\ExamNote{此处 $\widehat{\bm{\beta}_k}$ 即上文删除第 $k$ 个数据点后的估计 $\hat{\bm{\beta}}_{-k}$。}
+\item $\mathit{RSS}_{-k} = \mathit{RSS} - e_k^2 / (1 - h_{kk})$.
+\end{enumerate}
+\end{examans}
+
+\end{enumerate}
+\end{document}

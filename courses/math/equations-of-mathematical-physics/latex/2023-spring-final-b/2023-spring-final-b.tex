@@ -1,0 +1,210 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期数学物理方程（B）期末试卷}
+
+\section*{一（共 25 分 = 5+5+15）求解定解问题}
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+\item 一根无限长理想金属细杆初始温度为 $\varphi(x)$，$x \in (-\infty, +\infty)$。金属杆内部无热源，与外界无热量交换，比热、密度、热传导系数均为 $1$。请写出金属杆温度变化的定解问题（无需求解）。
+\item 设 $u = u(x, y)$，求以下偏微分方程的通解：
+\[
+u_{xy} = xy,\qquad (-\infty < x, y < +\infty).
+\]
+\item 设 $u = u(t, x)$，考虑以下定解问题：
+\[
+\begin{cases}
+u_{tt} = 2 u_{xx} + f(t, x), & (t > 0,\ -\infty < x < +\infty) \\
+u|_{t=0} = x,\ u_t|_{t=0} = 2\sin x.
+\end{cases}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 如果 $f(t, x) = 0$，求 $u$；
+\item 如果 $f(t, x) = 3\e^t \sin x$，求 $u$。
+\end{enumerate}
+\end{enumerate}
+\end{examq}
+
+\section*{二（共 25 分 = 10+15）}
+\begin{examq}
+\begin{enumerate}[label=\arabic*.]
+\item 求以下固有值问题的固有值和固有函数：
+\[
+\begin{cases}
+Y''(x) + \lambda Y(x) = 0, & (0 < x < 5) \\
+Y'(0) = 0,\ Y(5) = 0.
+\end{cases}
+\]
+并将 $f(x) = 1,\ x \in (0, 5)$ 依该固有函数系展开。
+\item 设 $u = u(t, x)$，求解：
+\[
+\begin{cases}
+u_{tt} = u_{xx} + \pi^2 u, & (t > 0,\ 0 < x < 1) \\
+u_x(t, 0) = u_x(t, 1) = 0, \\
+u(0, x) = \cos(\pi x),\ u_t(0, x) = 1 + \cos(2\pi x).
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{三（15 分）}
+\begin{examq}
+设 $u = u(t, x, y)$，求解以下问题（注意时间起点为 $t = 1$）：
+\[
+\begin{cases}
+u_t = \Delta_2 u, & (t > 1,\ x^2 + y^2 < 4) \\
+u|_{x^2+y^2=4} = 0, \\
+u(1, x, y) = 4.
+\end{cases}
+\]
+\end{examq}
+
+\section*{四（10 分）}
+\begin{examq}
+设 $(r, \theta, \varphi)$ 为球坐标，设 $u = u(r, \theta)$ 在 $r > 2$ 区域内满足：
+\[
+\begin{cases}
+\Delta_3 u = 0, & (r > 2) \\
+\displaystyle\lim_{r \to +\infty} u = 1, \\[6pt]
+u_r|_{r=2} = (\cos\theta)^2 + \cos\theta + 1.
+\end{cases}
+\]
+求 $u(r, \theta)$。
+\end{examq}
+
+\section*{五（15 分）}
+\begin{examq}
+设 $u = u(t, x)$，求解以下问题：
+\[
+\begin{cases}
+u_t = 4 u_{xx} + u_x + u, & (t > 0,\ -\infty < x < +\infty) \\
+u|_{t=0} = \varphi(x).
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 如果 $\varphi(x) = \delta(x)$，求 $u$；
+\item 如果 $\varphi(x) = \sin x$，求 $u$。
+\end{enumerate}
+\end{examq}
+
+\section*{六（15 分）}
+\begin{examq}
+区域 $\Omega = \{(x, y) \mid x > -4,\ -\infty < y < +\infty\}$，$\partial\Omega$ 为其边界。
+\begin{enumerate}[label=\arabic*.]
+\item 求出 $\Omega$ 内 Poisson 方程第一边值问题的格林函数 $G(M; M_0)$。
+\item 设 $u = u(x, y)$，利用格林函数方法或其他方法求解以下定解问题：
+\[
+\begin{cases}
+4 u_{xx} + 9 u_{yy} = \delta(x, y), & (x, y) \in \Omega \\
+u|_{\partial\Omega} = \varphi(y).
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\vspace{8pt}
+\hrule
+\vspace{4pt}
+\section*{参考公式}
+\ExamNote{原卷“参考公式”一栏仅注“见真题集开头”。}
+
+\ExamNote{原卷各题标分之和为 105 分。}
+
+\end{document}

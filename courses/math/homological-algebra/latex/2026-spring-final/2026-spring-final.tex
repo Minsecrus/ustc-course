@@ -1,0 +1,222 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期同调代数期末试卷}
+
+\begin{center}
+（12 题选 10 题）
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=8pt]
+\item
+\begin{examq}
+计算 $\operatorname{Tor}_n^{\Z_6}(\Z_2, \Z_2)$。
+\end{examq}
+
+\item
+\begin{examq}
+令 $R = \C[x]/(x^2)$。证明 $R_R$ 是内射模。（提示：使用 \emph{Baer} 判别法）
+\end{examq}
+
+\item
+\begin{examq}
+考虑左 $R$-模的正合列
+\[
+0 \to M' \to M \to M'' \to 0.
+\]
+证明如果 $\operatorname{pd}_R(M') < \operatorname{pd}_R(M)$，则 $\operatorname{pd}_R(M'') = \operatorname{pd}_R(M)$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $R$ 是一个环，$\{0 \to A_i \to B_i \to C_i \to 0\}_{i \in I}$ 为一族 $R$-模短正合列。证明它们的直和、直积也是正合列：
+\[
+0 \to \bigoplus_{i \in I} A_i \to \bigoplus_{i \in I} B_i \to \bigoplus_{i \in I} C_i \to 0
+\]
+\[
+0 \to \prod_{i \in I} A_i \to \prod_{i \in I} B_i \to \prod_{i \in I} C_i \to 0
+\]
+\end{examq}
+
+\item
+\begin{examq}
+令 $R = \C\langle x, y, z \rangle/(xy + yx + z^2, yz + zy, xz + zx)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 计算 $\C_R$ 的投射分解；
+\item 计算 $\operatorname{Ext}_R^n(\C_R, R)$。
+\end{enumerate}
+（提示：$\C_R$ 的极小投射分解为：$0 \to R \to R^{\oplus 3} \to R^{\oplus 3} \to R \to \C_R \to 0$）
+\end{examq}
+
+\item
+\begin{examq}
+陈述并证明蛇引理。
+\end{examq}
+
+\item
+\begin{examq}
+判断以下范畴是否是加法范畴以及是否是 Abel 范畴，并说明理由：
+\begin{enumerate}[label=(\arabic*)]
+\item 所有交换群构成的范畴 $\mathbf{Ab}$。
+\item 所有自由交换群构成的 $\mathbf{Ab}$ 的满子范畴 $\mathbf{FreeAb}$。
+\item 给定环 $R$，所有有限生成 $R$-模构成的范畴 $R\text{-}\mathbf{mod}$。
+\item 给定环 $R$，所有有限生成投射 $R$-模构成的范畴 $R\text{-}\mathbf{proj}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+记有限生成交换群范畴为 $\mathbf{FgAb}$。定义函子 $F : \mathbf{FgAb} \to \mathbf{FgAb}$ 如下：对任意的 $\mathbf{FgAb}$ 中的对象 $G$，$F(G) = G_{\mathrm{tor}}$，即 $G$ 的扭子群；对任意的态射 $f : G \to G'$，$F(f)$ 为 $f$ 在 $G_{\mathrm{tor}}$ 上的限制。证明 $F$ 是一个函子，且 $F$ 不同构于恒等函子 $\mathrm{Id} : \mathbf{FgAb} \to \mathbf{FgAb}$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathcal{C}, \mathcal{D}$ 是 Abel 范畴。设 $F : \mathcal{C} \xrightarrow{\cong} \mathcal{D} : G$\ExamErrata{原文箭头标为 $\xrightarrow{\cong}$，疑为伴随对记号 $\rightleftarrows$（并非范畴等价）} 为一个加法函子伴随对，即有自然同构
+\[
+\operatorname{Hom}_{\mathcal{D}}(F(X), Y) \cong \operatorname{Hom}_{\mathcal{C}}(X, G(Y)), \qquad \forall X \in \operatorname{Ob}(\mathcal{C}),\, Y \in \operatorname{Ob}(\mathcal{D}).
+\]
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $G$ 保持满态射，则 $F$ 保持投射对象。
+\item 若 $F$ 保持单态射，则 $G$ 保持内射对象。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $k$ 是一个域，$A$ 为一个有限维 $k$-代数。证明 $A^{\vee} := \operatorname{Hom}_k(A, k)$ 作为右 $A$-模是内射的。（提示：$-\otimes_A A$ 与 $\operatorname{Hom}_k(A, -)$ 为伴随函子）
+\end{examq}
+
+\item
+\begin{examq}
+给定范畴 $\mathcal{C}$。考虑 $\mathcal{C}$ 中的以下交换图
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+A \arrow[r] \arrow[d] \& A' \arrow[r] \arrow[d] \& A'' \arrow[d] \\
+B \arrow[r] \& B' \arrow[r] \& B''
+\end{tikzcd}
+\]
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若左右两个方形交换图都是拉回，则外部矩形交换图也是拉回。
+\item 若外部矩形交换图和右边的方形交换图都是拉回，则左边的方形交换图也是拉回。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathcal{A}$ 是 Abel 范畴。给定如下 $\mathcal{A}$ 中的拉回交换图
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+P \arrow[r, "p_1"] \arrow[d, "p_2"] \& X \arrow[d, "s"] \\
+Y \arrow[r, "t"] \& Z
+\end{tikzcd}
+\]
+设 $K \xrightarrow{i} P$ 为态射 $p_1$ 的核。证明 $K \xrightarrow{p_2 \circ i} Y$ 为态射 $t$ 的核，即有如下行正合的交换图：
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+0 \arrow[r] \& K \arrow[r, "i"] \arrow[d, "1_K"'] \& P \arrow[r, "p_1"] \arrow[d, "p_2"'] \& X \arrow[d, "s"] \\
+0 \arrow[r] \& K \arrow[r, "p_2 i"] \& Y \arrow[r, "t"] \& Z
+\end{tikzcd}
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

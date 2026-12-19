@@ -1,0 +1,192 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期实测天体物理期末试卷}
+
+\section*{一、解答题}
+\begin{enumerate}
+\item
+\begin{examq}
+2026 年 6 月 17 日，在青海冷湖天文台（$38.6^\circ\mathrm{N},\ 93.9^\circ\mathrm{E}$）展开观测，写出位于天顶处天体的赤经.\ExamNote{原卷卷首标明考试时间为 9:45--11:45，题干未给出具体观测时刻}
+\end{examq}
+
+\item
+\begin{examq}
+写出几种常见的天文坐标系，并分别写出它们的用处.
+\end{examq}
+
+\item
+\begin{examq}
+已知一个直径为 $1\,\mathrm{m}$ 的望远镜，焦比为 $\frac{f}{9}$.\ExamNote{按天文光学惯例，$f/9$ 表示焦比 $f/D = 9$，相对口径 $D/f = 1/9$} 写出望远镜的相对口径和比例尺. 若观察一个波长为 $550\,\mathrm{nm}$ 的光，计算望远镜理论上的角分辨率.
+\end{examq}
+
+\item
+\begin{examq}
+在地面上进行红外波段的观测会遇到哪些主要问题？写出至少两个克服困难的技术或望远镜特点.
+\end{examq}
+
+\item
+\begin{examq}
+在地面上是否能探测 $10\,\mathrm{MHz}$ 的辐射？请简要说明原因.
+\end{examq}
+
+\item
+\begin{examq}
+X 射线观测过程中我们是如何得到 X 射线光谱的？你能简要描述一下原理吗？
+\end{examq}
+
+\item
+\begin{examq}
+射电观测中亮温度 $T_{\mathrm{B}}$ 和天线温度 $T_a$ 是怎么定义的？
+\end{examq}
+
+\item
+\begin{examq}
+在四色系统 $uvby$ 中，三种色指数 $b - y,\ m_1 = (v - b) - (b - y),\ c_1 = (u - v) - (v - b)$ 分别与什么物理量有关？
+\end{examq}
+
+\item
+\begin{examq}
+在天文观测中，对单幅图像去除了天光背景，写出最后得到的点源信号的信噪比表达式. 忽略读出噪声.
+\end{examq}
+
+\item
+\begin{examq}
+利用狭缝观测发射单色波的光源时，光穿过狭缝后会存在一个宽度，解释其原因.
+\end{examq}
+
+\item
+\begin{examq}
+钙的发射线中 H 线（$296.8\,\mathrm{nm}$\ExamErrata{原文为 $296.8\,\mathrm{nm}$，钙的 H 线实际波长约为 $396.8\,\mathrm{nm}$}）和 K 线（$393.3\,\mathrm{nm}$），若想要分辨这两束光，则仪器的分辨率至少是多少？若源天体处于红移 $6.7$ 处，则分辨这两束光需要的分辨率变为多少？
+\end{examq}
+
+\item
+\begin{examq}
+利用国家天文台 $2.16$ 米口径望远镜进行观测，观测一波长为 $550\,\mathrm{nm}$ 的光. 已知望远镜准直镜的焦距为 $7100\,\mathrm{mm}$，成像镜焦距为 $1900\,\mathrm{mm}$；狭缝宽度 $0.1\,\mathrm{mm}$；光栅刻度密度为 $450\text{ 条/mm}$，面积为 $100\,\mathrm{mm} \times 100\,\mathrm{mm}$（宽 $\times$ 高）；入射角为 $3^\circ$，衍射角为 $12^\circ$，求：
+\begin{enumerate}[label=(\arabic*)]
+\item 望远镜的线分辨率（$\mathrm{mm/nm}$）；
+\item 望远镜理论上的分辨本领；
+\item 能否区分 $550.038\,\mathrm{nm}$ 和 $550.060\,\mathrm{nm}$ 的两束光？
+\item 若只考虑衍射和光谱纯度，则望远镜的实际分辨率是多少？能否分辨上述两束光？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设有几束强度相同的光，分别为：1. 电矢量振动方向与坐标轴 $X$ 成 $30^\circ$ 角的线偏振光；2. 电矢量逆时针旋转，椭率角为 $\frac{\pi}{6}$，长轴与坐标轴 $X$ 轴重合的椭圆偏振光. 设各光的总强度都为 $100$，请分别给出光束 1，光束 2，光束 $1 +$ 光束 2 的四个 Stokes 参数，以及偏振度.
+\end{examq}
+
+\item
+\begin{examq}
+有一双折射晶体制成的偏振器，寻常光和非寻常光沿光轴的折射率分别为 $n_o$ 和 $n_e$（其中 $n_o > n_e$）\ExamErrata{单轴晶体沿光轴方向寻常光与非寻常光折射率相同，此处应指垂直于光轴传播时的主折射率 $n_o, n_e$}，现在想用其分辨波长均为 $\lambda$ 的圆偏振光和线偏振光，求偏振器的厚度.
+\end{examq}
+
+\item
+\begin{examq}
+现有两个质量均为 $30\,M_s$ 的黑洞绕转，它们之间的距离为两个黑洞史瓦西半径之和的 $5$ 倍. 已知一个天体的史瓦西半径表达式为 $r_S = 2\frac{GM}{c^2}$，其中 $G = 6.67 \times 10^{-11}\,\mathrm{N/m^2/kg^2}$\ExamErrata{单位原文如此，应为 $\mathrm{N\cdot m^2/kg^2}$} 为万有引力常数，$c$ 为光速，$M$ 为天体质量. 在牛顿力学框架下求：
+\begin{enumerate}[label=(\arabic*)]
+\item 太阳的史瓦西半径，已知太阳质量为 $2 \times 10^{30}\,\mathrm{kg}$，计算结果单位为 $\mathrm{km}$；
+\item 已知引力波频率为绕转频率的两倍，求初始时两个黑洞发射的引力波频率；
+\item 两个黑洞绕转过程中不断接近，并合前距离为一个黑洞史瓦西半径的 $3$ 倍，求此时的频率.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

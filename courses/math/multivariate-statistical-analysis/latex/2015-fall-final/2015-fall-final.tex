@@ -1,0 +1,486 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2015 年秋季学期多元统计分析期末试卷}
+
+\section*{一、（24 分）}
+\begin{examq}
+设 $(X_1, X_2, X_3)^T \sim N_3(\mu, \Sigma)$，其中 $\mu = (3, 1, 4)^T$，
+\[
+\Sigma = \begin{pmatrix}
+6 & 1 & -2 \\
+1 & 13 & 4 \\
+-2 & 4 & 4
+\end{pmatrix}.
+\]
+试求：
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+求 $X_2$ 的分布；
+\end{examq}
+\begin{examans}
+\[
+X_2 \sim N(1, 13).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求 $Y = 2X_1 - X_2 + 3X_3$ 的分布；
+\end{examq}
+\begin{examans}
+\begin{align*}
+\because\; \begin{pmatrix} Y_1 \\ Y_2 \\ Y \end{pmatrix}
+&= \begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & 2 \\ 2 & -1 & 3 \end{pmatrix}
+\begin{pmatrix} X_1 \\ X_2 \\ X_3 \end{pmatrix}, \\
+\therefore\; E\begin{pmatrix} Y_1 \\ Y_2 \\ Y \end{pmatrix}
+&= \begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & 2 \\ 2 & -1 & 3 \end{pmatrix}
+\begin{pmatrix} 3 \\ 1 \\ 4 \end{pmatrix}
+= \begin{pmatrix} 8 \\ 10 \\ 17 \end{pmatrix}, \\
+\therefore\; \operatorname{Cov}\begin{pmatrix} Y_1 \\ Y_2 \\ Y \end{pmatrix}
+&= \begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & 2 \\ 2 & -1 & 3 \end{pmatrix}
+\begin{pmatrix} 6 & 1 & -2 \\ 1 & 13 & 4 \\ -2 & 4 & 4 \end{pmatrix}
+\begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & 2 \\ 2 & -1 & 3 \end{pmatrix}^T
+= \begin{pmatrix} 29 & -1 & 10 \\ -1 & 9 & 12 \\ 10 & 12 & 21 \end{pmatrix}.
+\end{align*}
+因此 $Y \sim N(17, 21)$。
+\end{examans}
+
+\item
+\begin{examq}
+求 $Y_1 = X_1 + X_2 + X_3$ 和 $Y_2 = X_1 - X_2 + 2X_3$ 的联合分布；
+\end{examq}
+\begin{examans}
+由 (2) 得
+\[
+\begin{pmatrix} Y_1 \\ Y_2 \end{pmatrix}
+\sim N_2\left(
+\begin{pmatrix} 8 \\ 10 \end{pmatrix},
+\begin{pmatrix} 29 & -1 \\ -1 & 9 \end{pmatrix}
+\right).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求 $X_1, X_3$ 和 $\frac{1}{2}(X_1 + X_2)$ 的联合分布；
+\end{examq}
+\begin{examans}
+\begin{align*}
+\because\; \begin{pmatrix} X_1 \\ X_3 \\ \frac{1}{2}(X_1 + X_2) \end{pmatrix}
+&= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}
+\begin{pmatrix} X_1 \\ X_2 \\ X_3 \end{pmatrix}, \\
+\therefore\; E\begin{pmatrix} X_1 \\ X_3 \\ \frac{1}{2}(X_1 + X_2) \end{pmatrix}
+&= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}
+\begin{pmatrix} 3 \\ 1 \\ 4 \end{pmatrix}
+= \begin{pmatrix} 3 \\ 4 \\ 2 \end{pmatrix}, \\
+\therefore\; \operatorname{Cov}\begin{pmatrix} X_1 \\ X_3 \\ \frac{1}{2}(X_1 + X_2) \end{pmatrix}
+&= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}
+\begin{pmatrix} 6 & 1 & -2 \\ 1 & 13 & 4 \\ -2 & 4 & 4 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}^T
+= \begin{pmatrix} 6 & -2 & \frac{7}{2} \\ -2 & 4 & 1 \\ \frac{7}{2} & 1 & \frac{21}{4} \end{pmatrix}.
+\end{align*}
+因此
+\[
+\begin{pmatrix} X_1 \\ X_3 \\ \frac{1}{2}(X_1 + X_2) \end{pmatrix}
+\sim N_3\left(
+\begin{pmatrix} 3 \\ 4 \\ 2 \end{pmatrix},
+\begin{pmatrix} 6 & -2 & \frac{7}{2} \\ -2 & 4 & 1 \\ \frac{7}{2} & 1 & \frac{21}{4} \end{pmatrix}
+\right).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求给定 $X_1 = x_1, X_2 = x_2$ 的条件下，$X_3$ 的条件分布；
+\end{examq}
+\begin{examans}
+因为
+\begin{align*}
+E(X^{(2)} \mid X^{(1)}) &= \mu^{(2)} + \Sigma_{21}\Sigma_{11}^{-1}(X^{(1)} - \mu^{(1)}), \\
+\operatorname{Cov}(X^{(2)} \mid X^{(1)}) &= \Sigma_{22.1} = \Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12},
+\end{align*}
+所以
+\begin{align*}
+E(X_3 \mid X_1 = x_1, X_2 = x_2)
+&= 4 + (-2, 4)\begin{pmatrix} 6 & 1 \\ 1 & 13 \end{pmatrix}^{-1}
+\begin{pmatrix} x_1 - 3 \\ x_2 - 1 \end{pmatrix}
+= \frac{1}{77}(-30x_1 + 26x_2 + 372), \\
+\operatorname{Cov}(X_3 \mid X_1 = x_1, X_2 = x_2)
+&= 4 - (-2, 4)\begin{pmatrix} 6 & 1 \\ 1 & 13 \end{pmatrix}^{-1}
+\begin{pmatrix} -2 \\ 4 \end{pmatrix}
+= \frac{144}{77}.
+\end{align*}
+因此
+\[
+(X_3 \mid X_1 = x_1, X_2 = x_2) \sim N\left(\frac{1}{77}(-30x_1 + 26x_2 + 372), \frac{144}{77}\right).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求给定 $Y_1 = y_1, Y_2 = y_2$ 的条件下，$Y$ 的条件分布。
+\end{examq}
+\begin{examans}
+因为
+\[
+\begin{pmatrix} Y_1 \\ Y_2 \\ Y \end{pmatrix}
+\sim N_3\left(
+\begin{pmatrix} 8 \\ 10 \\ 17 \end{pmatrix},
+\begin{pmatrix} 29 & -1 & 10 \\ -1 & 9 & 12 \\ 10 & 12 & 21 \end{pmatrix}
+\right),
+\]
+所以
+\begin{align*}
+E(Y \mid Y_1 = y_1, Y_2 = y_2)
+&= 17 + (10, 12)\begin{pmatrix} 29 & -1 \\ -1 & 9 \end{pmatrix}^{-1}
+\begin{pmatrix} y_1 - 8 \\ y_2 - 10 \end{pmatrix} \\
+&= \frac{1}{130}(51y_1 + 179y_2 + 12), \\
+\operatorname{Cov}(Y \mid Y_1 = y_1, Y_2 = y_2)
+&= 21 - (10, 12)\begin{pmatrix} 29 & -1 \\ -1 & 9 \end{pmatrix}^{-1}
+\begin{pmatrix} 10 \\ 12 \end{pmatrix}
+= \frac{36}{65}.
+\end{align*}
+因此
+\[
+(Y \mid Y_1 = y_1, Y_2 = y_2) \sim N\left(\frac{1}{130}(51y_1 + 179y_2 + 12), \frac{36}{65}\right).
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{二、（14 分）}
+\begin{examq}
+已知 $Y$ 是一个随机变量，$X$ 是 $p$ 维随机向量，设 $(Y, X^T)^T$ 的期望和协方差矩阵分别为 $(\mu_y, \mu_x^T)^T$ 和
+\[
+\begin{pmatrix}
+\sigma_{yy} & \sigma_{yx} \\
+\sigma_{xy} & \Sigma_{xx}
+\end{pmatrix}
+\]
+求使得 $E[Y - (\beta_0 + \beta^T X)]^2$ 达到最小的 $\beta_0$ 和 $\beta$，并给出此最小值。
+\end{examq}
+\begin{examans}
+经计算可得：
+\begin{align*}
+E[Y - (\beta_0 + \beta^T X)]^2
+&= \beta_0^2 + \beta^T(\Sigma_{xx} + \mu_x \mu_x^T)\beta + 2\beta_0 \beta^T \mu_x - 2(\beta_0 \mu_y + \beta^T \sigma_{xy} + \beta^T \mu_x \mu_y) \\
+&\quad + \sigma_{yy} + \mu_y^2
+\end{align*}
+上式右边记为 $f(\beta_0, \beta)$，对 $\beta_0$ 和 $\beta$ 求导并令其为 $0$ 可得：
+\[
+\begin{cases}
+\dfrac{\partial f}{\partial \beta_0} = 2\beta_0 + 2\beta^T - 2\mu_y = 0, \\[8pt]
+\dfrac{\partial f}{\partial \beta} = 2(\Sigma_{xx} + \mu_x \mu_x^T)\beta + 2\beta_0 \mu_x - 2\sigma_{xy} - 2\mu_x \mu_y = 0.
+\end{cases}
+\]
+\ExamErrata{第一式原文漏写 $\mu_x$，应为 $2\beta_0 + 2\beta^T \mu_x - 2\mu_y = 0$。}
+
+解此方程组可得：
+\[
+\begin{cases}
+\beta_0 = \mu_y - \sigma_{yx}\Sigma_{xx}^{-1}\mu_x, \\
+\beta = \Sigma_{xx}^{-1}\sigma_{xy}.
+\end{cases}
+\]
+将 $\beta_0$ 和 $\beta$ 代入 $f(\beta_0, \beta)$ 得：
+\[
+\min_{\beta_0, \beta} E[Y - (\beta_0 + \beta^T X)]^2 = \sigma_{yy} - \sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}.
+\]
+\end{examans}
+
+\section*{三、（14 分）}
+\begin{examq}
+人的出汗多少与人体内钠和钾的含量有一定的关系，今测 $20$ 名健康成年女性的出汗多少（$X_1$）、钠的含量（$X_2$）和钾（$X_3$），样本均值向量和样本协方差矩阵分别为：$\bar{X} = (4.64, 45.4, 9.965)^T$ 和
+\[
+S = \begin{pmatrix}
+55.764 & 177.59 & -32.374 \\
+177.59 & 3795.98 & -107.16 \\
+-32.374 & -107.16 & 68.9255
+\end{pmatrix}
+\]
+试在水平 $\alpha = 0.05$ 下检验 $H_0: \mu = \mu_0 = (4, 50, 10)^T$，$H_1: \mu \ne \mu_0$。
+\end{examq}
+\begin{examans}
+\[
+T^2 = n(\bar{x} - \mu_0)' S^{-1}(\bar{x} - \mu_0) \sim \frac{(n-1)p}{n-p} F_{p, n-p}.
+\]
+其中 $n = 20, p = 3$，代入计算得
+\[
+T^2 = 0.4715.
+\]
+\ExamErrata{按题干所给 $\bar{X}, S$ 直接计算 $n(\bar{x}-\mu_0)^T S^{-1}(\bar{x}-\mu_0) \approx 0.4627$；另注所给 $S$ 数值量级与离差阵相近，若 $S$ 实为离差阵则还应乘 $(n-1)$，得 $T^2 \approx 8.7914$，均小于临界值 $10.7194$。}
+\[
+\frac{(n-1)p}{n-p} F_{p, n-p}(\alpha) = \frac{19 \times 3}{17} F_{3,17}(0.05) = 10.7194.
+\]
+因此 $T^2 < \dfrac{(n-1)p}{n-p} F_{p, n-p}(\alpha)$，接受原假设。
+\end{examans}
+
+\section*{四、（16 分）}
+\begin{examq}
+设变量 $X_1, X_2, X_3$ 的相关系数矩阵为
+\[
+R = \begin{pmatrix}
+1.00 & 0.63 & 0.45 \\
+0.63 & 1.00 & 0.35 \\
+0.45 & 0.35 & 1.00
+\end{pmatrix},
+\]
+$R$ 的特征值和单位化特征向量分别为：$\lambda_1 = 1.96, \phi_1 = (0.63, 0.59, 0.51)^T$；$\lambda_2 = 0.68, \phi_2 = (-0.22, -0.49, 0.84)^T$；$\lambda_3 = 0.37, \phi_3 = (0.75, -0.64, -0.18)^T$。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+取公共因子个数为 $2$，求因子载荷矩阵；
+\end{examq}
+\begin{examans}
+因子载荷矩阵
+\[
+L = (\sqrt{\lambda_1}\phi_1, \sqrt{\lambda_2}\phi_2)
+= \begin{pmatrix}
+0.882 & -0.181 \\
+0.826 & -0.404 \\
+0.714 & 0.693
+\end{pmatrix}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+计算变量共同度及公共因子的方差贡献，并说明其统计意义。
+\end{examq}
+\begin{examans}
+共性方差：
+\begin{align*}
+h_1^2 &= 0.882^2 + 0.181^2 = 0.811, \\
+h_2^2 &= 0.826^2 + 0.404^2 = 0.845, \\
+h_3^2 &= 0.714^2 + 0.693^2 = 0.969.
+\end{align*}
+\ExamErrata{$h_3^2$ 原文计算有误，$0.714^2 + 0.693^2 \approx 0.990$。}
+
+第 $1$ 个因子的贡献：$\dfrac{\lambda_1}{p} = \dfrac{1.96}{3} = 0.653$；
+
+第 $2$ 个因子的贡献：$\dfrac{\lambda_2}{p} = \dfrac{0.68}{3} = 0.227$。
+
+其统计意义是用少数几个公共因子解释协方差的结构，当后 $p - m$ 个特征值较小时可以略去它们对方差的贡献。
+\end{examans}
+\end{enumerate}
+
+\section*{五、（$20 = 8 + 6 + 6$ 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+写出多元情形下具有交互效应的两个因素的方差分析模型，并简述相应的假设检验问题；在一元情形下，将该方差分析模型表示为线性模型的形式。
+\end{examq}
+\begin{examans}
+两因素方差分析模型：
+\[
+y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_{ij} + \varepsilon_{ijk}, \quad i = 1, \ldots, a, \quad j = 1, \ldots, b, \quad k = 1, \ldots, c.
+\]
+\ExamNote{原参考解答未写出相应的假设检验问题及一元情形下的线性模型形式。}
+\end{examans}
+
+\item
+\begin{examq}
+比较主成分分析与因子分析的异同点。
+\end{examq}
+\begin{examans}
+可以把因子分析看作是主成分分析的一个扩充，两者都力图逼近协方差矩阵。然而基于因子分析模型的近似是更为精细的，因子分析的主要问题是数据是否与一个规定的结构一致。
+\end{examans}
+
+\item
+\begin{examq}
+简述费希尔判别法的基本思想。
+\end{examq}
+\begin{examans}
+将多元观测值 $x$ 变换成一元观测值 $y$，使得由总体 $\pi_1$ 和 $\pi_2$ 导出的 $y$ 尽可能地分开。
+\end{examans}
+\end{enumerate}
+
+\section*{六、（12 分）}
+\begin{examq}
+设抽取五个样品，每个样品只测一个指标，它们是 $1, 2, 3.5, 7, 9$，试用最短距离法对五个样品进行聚类。
+\end{examq}
+\begin{examans}
+\[
+D =
+\begin{array}{r}
+1 \\ 2 \\ 3 \\ 4 \\ 5
+\end{array}
+\begin{bmatrix}
+0 & & & & \\
+1 & 0 & & & \\
+2.5 & 1.5 & 0 & & \\
+6 & 5 & 3.5 & 0 & \\
+8 & 7 & 5.5 & 2.5 & 0
+\end{bmatrix}
+\]
+\ExamErrata{初始距离矩阵中 $d_{54} = 2.5$ 有误，按数据 $|9 - 7| = 2$，下文各步距离矩阵均已按 $2$ 计算。}
+
+由于 $\min_{i,k}(d_{ik}) = d_{12} = 1$，所以对象 $1$ 和 $2$ 合并形成聚类 $(12)$。
+\begin{align*}
+d_{(12)3} &= \min\{d_{13}, d_{23}\} = \min\{2.5, 1.5\} = 1.5, \\
+d_{(12)4} &= \min\{d_{14}, d_{24}\} = \min\{6, 5\} = 5, \\
+d_{(12)3} &= \min\{d_{15}, d_{25}\} = \min\{8, 7\} = 7.
+\end{align*}
+\ExamErrata{第三式左端原文下标有误，应为 $d_{(12)5}$。}
+
+新的距离矩阵为：
+\[
+\begin{array}{r}
+(12) \\ 3 \\ 4 \\ 5
+\end{array}
+\begin{bmatrix}
+0 & & & \\
+1.5 & 0 & & \\
+5 & 3.5 & 0 & \\
+7 & 5.5 & 2 & 0
+\end{bmatrix}
+\]
+将 $(12)$ 和 $3$ 聚类为 $(123)$：
+\begin{align*}
+d_{(123)4} &= \min\{d_{(12)4}, d_{34}\} = \min\{5, 3.5\} = 3.5, \\
+d_{(123)5} &= \min\{d_{(12)5}, d_{35}\} = \min\{7, 5.5\} = 5.5.
+\end{align*}
+新的距离矩阵为：
+\[
+\begin{array}{r}
+(123) \\ 4 \\ 5
+\end{array}
+\begin{bmatrix}
+0 & & \\
+3.5 & 0 & \\
+5.5 & 2 & 0
+\end{bmatrix}
+\]
+将 $4$ 和 $5$ 聚类为 $(45)$：
+\[
+d_{(123)(45)} = \min\{d_{(123)4}, d_{(123)5}\} = \min\{3.5, 5.5\} = 3.5.
+\]
+最终的距离矩阵变为：
+\[
+\begin{array}{r}
+(123) \\ (45)
+\end{array}
+\begin{bmatrix}
+0 & \\
+3.5 & 0
+\end{bmatrix}
+\]
+最后聚为一类 $(12345)$。
+\end{examans}
+
+\begin{examq}
+\vspace{12pt}
+\begin{center}
+附：$F$ 和 $t$ 分布的部分上 $\alpha$ 分位点：
+\end{center}
+\[
+\begin{array}{llll}
+F_{3,16}(0.01) = 5.292, & F_{3,17}(0.01) = 5.185, & F_{3,18}(0.01) = 5.092, & F_{3,19}(0.01) = 5.010 \\
+F_{3,16}(0.05) = 3.239, & F_{3,17}(0.05) = 3.197, & F_{3,18}(0.05) = 3.160, & F_{3,19}(0.05) = 3.127 \\
+t_{16}(0.01) = 2.583, & t_{17}(0.01) = 2.567, & t_{18}(0.01) = 2.552, & t_{19}(0.01) = 2.539 \\
+t_{16}(0.05) = 1.746, & t_{17}(0.05) = 1.740, & t_{18}(0.05) = 1.734, & t_{19}(0.05) = 1.729
+\end{array}
+\]
+\end{examq}
+
+\end{document}

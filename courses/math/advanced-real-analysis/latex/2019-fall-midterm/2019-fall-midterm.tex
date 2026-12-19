@@ -1,0 +1,162 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年秋季学期高等实分析期中试卷}
+
+本学期的教材是：Gerald B. Folland: Real Analysis.
+
+\begin{enumerate}
+\item
+\begin{examq}
+$\nu$ 是一个符号测度，证明：集合 $E$ 是 $\nu$-null 的，当且仅当 $|\nu|(E) = 0$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \mathcal{M}), (Y, \mathcal{N})$ 是两个可测空间，$\mu$ 是 $(X, \mathcal{M})$ 上的有限符号测度，$F : (X, \mathcal{M}) \to (Y, \mathcal{N})$ 是可测映射。定义
+\[
+(F_*\mu)(B) = \mu(F^{-1}(B)), \quad \forall B \in \mathcal{N}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$F_*\mu$ 是 $(Y, \mathcal{N})$ 上的有限符号测度；
+\item 设 $f : Y \to \R$ 上可测函数，且有 $f \circ F$ 可积。证明：
+\[
+\int f \dd F_*\mu = \int f \circ F \dd\mu.
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $1 \le p \le r \le \infty$，证明：$L^p + L^r$ 在赋予如下范数时是 Banach 空间。
+\[
+\|f\| := \inf\{\|g\|_{L^p} + \|h\|_{L^r} \mid f = g + h,\; g \in L^p,\; h \in L^r\}
+\]
+\item 若 $p < q < r$，证明：嵌入映射 $L^q \hookrightarrow L^p + L^r$ 是连续的。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mu, \nu$ 是可测空间 $(X, \mathcal{M})$ 上的有限正测度，$\lambda = \mu + \nu$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：存在 $g \in L^2(\lambda)$，使得对任意 $f \in L^2(\lambda)$ 都有下式成立：
+\[
+\int f \dd\nu = \int fg \dd\lambda.
+\]
+由此可得对任意 $f \in L^2(\lambda)$ 成立下式：
+\[
+\int f(1-g) \dd\nu = \int fg \dd\mu;
+\]
+\item 证明：$0 \le g \le 1$，a.e.；
+\item 令 $A = \{x \mid g(x) < 1\}$，$B = \{x \mid g(x) = 1\}$。设 $\nu_a(E) := \nu(A \cap E)$，$\nu_s(E) := \nu(B \cap E)$。证明：$\nu_a \ll \mu$，$\nu_s \perp \mu$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 < p, q, r < \infty$ 满足 $1/p + 1/q = (1/r) + 1$，求证：
+\[
+\|f * g\|_{L^r} \lesssim_{p,q} \|f\|_{L^p} \|g\|_{L^{q,\infty}}.
+\]
+\end{examq}
+\end{enumerate}
+\end{document}

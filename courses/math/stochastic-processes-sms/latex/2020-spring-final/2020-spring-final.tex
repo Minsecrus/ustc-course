@@ -1,0 +1,162 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年春季学期随机过程期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+(10 points) Let $(X_n)_{n \ge 0}$ be a submartingale with $\sup_{n \ge 0} X_n < \infty$. For any $n \ge 1$, let $\xi_n = X_n - X_{n-1}$ and further suppose that $E(\sup_{n \ge 1} \xi_n^+) < \infty$. Prove that $X_n$ converges a.s.
+\end{examq}
+
+\item
+\begin{examq}
+(10 points) Let $X = (X_n)_{n \ge 0}$ be a Markov chain with values in the countable state space $S$. Define $T_y = \inf\{n > 0 : X_n = y\}$ for any $y \in S$ and $\rho_{xy} = P_x(T_y < \infty)$ for any $x, y \in S$. Use the strong Markov property to prove that $\rho_{xz} \ge \rho_{xy}\rho_{yz}$ for any $x, y, z \in S$.
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Let $(B_t)_{t \ge 0}$ be a real Brownian motion started from $0$. Using a proper zero-one law, show that, a.s.,
+\[
+\limsup_{t \downarrow 0} \frac{B_t}{\sqrt{t}} = +\infty, \quad \liminf_{t \downarrow 0} \frac{B_t}{\sqrt{t}} = -\infty.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Let $(B_t)_{t \ge 0}$ be a real Brownian motion started from $x > 0$. Set
+\[
+T_0 = \inf\{t \ge 0 : B_t = 0\}.
+\]
+Give the law of $\sup_{t \le T_0} B_t$.
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Let $X = (X_n)_{n \ge 0}$ be a Markov chain with values in the finite state space $S = (s_1, s_2, \dots, s_m)$, and define
+\[
+\tau = \inf\{n > 0 : X_n = X_0\}.
+\]
+Suppose that $X$ is irreducible, and $\pi = (\pi(s))_{s \in S}$ is a stationary distribution of $X$. First show that $\pi(s) > 0$ for any $s \in S$, then compute $E_\pi \tau$.
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Let $B = (B_t)_{t \ge 0}$ be a real Brownian motion started from $0$. First show that a.s. local maxima exist for the sample paths of $B$, then show that for any $t \ge 0$, $P(A_t) = 0$, where
+\[
+A_t = \{\text{the time } t \text{ is a time of a local maximum for the sample paths of } B\}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+(20 points) In this problem we interpret $\R^2$ as the complex plane. Hence a $2$-dimensional Brownian motion becomes a complex Brownian motion. A complex-valued stochastic process is called a martingale, if its real and imaginary parts are martingales. Let $(B_t)_{t \ge 0}$ be a complex Brownian motion started in $i$, the imaginary unit.
+\begin{enumerate}[label=(\alph*)]
+\item Show that $(\exp(i\lambda B_t))_{t \ge 0}$ is a martingale, for any $\lambda \in \R$.
+\item Let $T$ be the first time when $(B_t)_{t \ge 0}$ hits the real axis. Using a proper optional stopping theorem, show that
+\[
+E[\exp(i\lambda B_T)] = \exp(-\lambda).
+\]
+\ExamErrata{此处需限制 $\lambda \ge 0$；对一般 $\lambda \in \R$ 应为 $\exp(-|\lambda|)$}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,264 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2026 年春季学期复分析（H）期中试卷（英文班）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+Let $f$ be a holomorphic function in the open unit disk $D = \{z \in \mathbb{C} \mid |z| < 1\}$. If $|f(z)| \equiv 1$ for all $z \in D$, show that $f$ is a constant function.
+\end{examq}
+\begin{examans}
+By hypothesis, $|f(z)| = 1$ everywhere in $D$. Since $f$ is holomorphic on $D$, its modulus $|f(z)|$ attains its local maximum (which is $1$) at any interior point in $D$. According to the Maximum Modulus Principle, if the modulus of a non-constant [sic] holomorphic function attains a maximum in the interior of a domain, the function must be constant. Therefore, $f(z)$ must be a constant function.
+
+\emph{(Alternative proof: Since $|f|^2 = u^2 + v^2 = 1$, taking partial derivatives yields $uu_x + vv_x = 0$ and $uu_y + vv_y = 0$. Applying the Cauchy-Riemann equations $u_x = v_y$ and $u_y = -v_x$, we get $uu_x - vu_y = 0$ and $vu_x + uu_y = 0$. Since $u^2 + v^2 = 1 \neq 0$, the only solution is $u_x = u_y = v_x = v_y = 0$, implying $f$ is constant.)}
+\end{examans}
+
+\item
+\begin{examq}
+Consider the polynomial $p(z) = z^7 - 5z^2 + 1$. Prove the following statements:
+\begin{enumerate}[label=(\arabic*)]
+\item $p(z)$ has no roots on the circles $|z| = 1$ and $|z| = 2$.
+\item $p(z)$ has exactly $2$ roots in the open region $|z| < 1$.
+\item $p(z)$ has no roots outside the closed region $|z| \le 2$ (i.e., in the region $|z| > 2$).
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Prove $p$ has no roots on $|z| = 1$ and $|z| = 2$:}
+
+For $|z| = 1$: $|z^7 + 1| \le |z|^7 + 1 = 2$. However, $|-5z^2| = 5|z|^2 = 5$. Thus, $|p(z)| \ge |-5z^2| - |z^7 + 1| \ge 5 - 2 = 3 > 0$. Hence, $p(z) \neq 0$ on $|z| = 1$.
+
+For $|z| = 2$: $|z^7| = 128$. And $|-5z^2 + 1| \le 5|z|^2 + 1 = 21$. Thus, $|p(z)| \ge |z^7| - |-5z^2 + 1| \ge 128 - 21 = 107 > 0$. Hence, $p(z) \neq 0$ on $|z| = 2$.
+
+\item \emph{Prove $p$ has exactly $2$ roots in $|z| < 1$:}
+
+Let $f(z) = -5z^2$ and $g(z) = z^7 + 1$. On the boundary $|z| = 1$, we have $|f(z)| = 5$ and $|g(z)| \le 2$. Since $|f(z)| > |g(z)|$ strictly on $|z| = 1$, by Rouch\'e's Theorem, $p(z) = f(z) + g(z)$ and $f(z)$ have the same number of zeros inside $|z| < 1$. Since $f(z) = -5z^2$ has exactly $2$ zeros (counting multiplicity at $z = 0$) in $|z| < 1$, $p(z)$ also has exactly $2$ roots in $|z| < 1$.
+
+\item \emph{Prove $p$ has no roots outside $|z| \le 2$:}
+
+Let $F(z) = z^7$ and $G(z) = -5z^2 + 1$. On $|z| = 2$, $|F(z)| = 128$ and $|G(z)| \le 21$. Since $|F(z)| > |G(z)|$ on $|z| = 2$, Rouch\'e's Theorem implies $p(z) = F(z) + G(z)$ has the same number of roots as $F(z)$ in $|z| < 2$. $F(z) = z^7$ has $7$ roots in $|z| < 2$. Since $p(z)$ is a degree $7$ polynomial, all of its $7$ roots must lie in $|z| < 2$. Consequently, there are no roots in $|z| \ge 2$.
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+Calculate the following integral:
+\[
+\int_{-\infty}^{+\infty} \frac{e^{-2\pi i x \xi}}{x^2 + a^2} \dd x, \quad \xi \in \mathbb{R}.
+\]
+\end{examq}
+\begin{examans}
+Without loss of generality, assume $a > 0$. Consider the complex function $f(z) = \dfrac{e^{-2\pi i z \xi}}{z^2 + a^2}$, which has simple poles at $z = ai$ and $z = -ai$.
+
+\textbf{Case 1:} $\xi < 0$. We close the contour in the upper half-plane. Let $\Gamma_R$ be the semi-circle of radius $R$ in the upper half-plane. For $z = x + iy$ with $y > 0$, $|e^{-2\pi i z \xi}| = e^{2\pi y \xi} \le 1$ since $\xi < 0, y > 0$. By Jordan's Lemma, the integral over $\Gamma_R$ vanishes as $R \to \infty$. The enclosed pole is $z = ai$.
+\[
+\operatorname{Res}(f, ai) = \lim_{z \to ai} (z - ai)\frac{e^{-2\pi i z \xi}}{(z - ai)(z + ai)} = \frac{e^{2\pi a \xi}}{2ai}
+\]
+Thus, $\int_{-\infty}^{\infty} f(x) \dd x = 2\pi i \operatorname{Res}(f, ai) = \frac{\pi}{a} e^{2\pi a \xi} = \frac{\pi}{a} e^{-2\pi a |\xi|}$.
+
+\textbf{Case 2:} $\xi > 0$. We close the contour in the lower half-plane (clockwise orientation). The enclosed pole is $z = -ai$.
+\[
+\operatorname{Res}(f, -ai) = \frac{e^{-2\pi a \xi}}{-2ai}
+\]
+Thus, $\int_{-\infty}^{\infty} f(x) \dd x = -2\pi i \operatorname{Res}(f, -ai) = \frac{\pi}{a} e^{-2\pi a \xi} = \frac{\pi}{a} e^{-2\pi a |\xi|}$.
+
+\textbf{Case 3:} $\xi = 0$. The integral is elementary: $\int_{-\infty}^{\infty} \frac{1}{x^2 + a^2} \dd x = \frac{\pi}{a}$.
+
+In conclusion, for any $a \neq 0$ and $\xi \in \mathbb{R}$, the integral is $\frac{\pi}{|a|} e^{-2\pi |a| |\xi|}$.
+\end{examans}
+
+\item
+\begin{examq}
+Find all entire functions $f(z)$ such that for all $z \in \mathbb{C}$, the following inequality holds:
+\[
+|f(z)| \le |z|^3 \left(1 + |\operatorname{Re} z|^2\right).
+\]
+\end{examq}
+\begin{examans}
+Since $|\operatorname{Re} z| \le |z|$, we have $|f(z)| \le |z|^3(1 + |z|^2) = |z|^3 + |z|^5$. By the Generalized Liouville's Theorem, if an entire function grows at most like a polynomial of degree $5$, it must be a polynomial of degree at most $5$. Let $f(z) = c_0 + c_1 z + c_2 z^2 + c_3 z^3 + c_4 z^4 + c_5 z^5$.
+
+As $z \to 0$, the bound $|f(z)| \le O(|z|^3)$ implies $f(0) = f'(0) = f''(0) = 0$, hence $c_0 = c_1 = c_2 = 0$. So $f(z) = c_3 z^3 + c_4 z^4 + c_5 z^5$.
+
+Now consider points on the imaginary axis, $z = iy$ where $y \in \mathbb{R}$. For these points, $\operatorname{Re} z = 0$. The given inequality becomes:
+\[
+|f(iy)| \le |iy|^3(1 + 0) = |y|^3 \implies |-ic_3 y^3 + c_4 y^4 + ic_5 y^5| \le |y|^3
+\]
+Dividing by $|y|^3$ for $y \neq 0$, we get $|-ic_3 + c_4 y + ic_5 y^2| \le 1$ for all $y \in \mathbb{R}$. Taking $y \to \infty$, the left side will blow up unless $c_4 = 0$ and $c_5 = 0$.
+
+Therefore, $f(z) = c_3 z^3$. Substituting this back into the original condition:
+\[
+|c_3 z^3| \le |z|^3(1 + |\operatorname{Re} z|^2) \implies |c_3| \le 1 + |\operatorname{Re} z|^2 \quad (\forall z \neq 0)
+\]
+Setting $\operatorname{Re} z = 0$ yields $|c_3| \le 1$. Hence, every such entire function is of the form $f(z) = cz^3$, where $c \in \mathbb{C}$ and $|c| \le 1$.
+\end{examans}
+
+\item
+\begin{examq}
+Consider the function $f(z)$ defined by the following power series:
+\[
+f(z) = \sum_{n=1}^{+\infty} \frac{z^n}{n^2 + n}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item Give an explicit formula for $f(z)$ in the domain $\{z \in \mathbb{C} \mid |z| < 1\}$.
+\item Find a point on the unit circle $\{z \in \mathbb{C} \mid |z| = 1\}$ which is not a singularity of $f$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Explicit formula:}
+
+Using partial fractions, $\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}$. For $|z| < 1$:
+\begin{align*}
+f(z) &= \sum_{n=1}^{\infty} \frac{z^n}{n} - \sum_{n=1}^{\infty} \frac{z^n}{n+1} \\
+     &= -\log(1 - z) - \frac{1}{z}\sum_{n=1}^{\infty} \frac{z^{n+1}}{n+1} \\
+     &= -\log(1 - z) - \frac{1}{z}\bigl(-\log(1 - z) - z\bigr) \\
+     &= 1 + \left(1 - \frac{1}{z}\right)\log(1 - z) \quad \text{[sic]}
+\end{align*}
+where $\log$ denotes the principal branch of the complex logarithm.
+
+\item \emph{Find a point on $|z| = 1$ which is not singular:}
+
+The principal branch $\log(1 - z)$ is singular (branch point) at $z = 1$. For any other point $z_0$ on the unit circle $|z_0| = 1$, $z_0 \neq 1$, $1 - z_0$ does not lie on the branch cut $(-\infty, 0]$ of the principal logarithm. Thus, $f(z)$ can be analytically continued to a neighborhood of $z_0$. For example, $z = -1$ is not a singularity.
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+Prove that there does not exist a holomorphic function $f$ on the open unit disk $\{z \in \mathbb{C} \mid |z| < 1\}$ that can be extended continuously to the unit circle, such that on the arc $\Gamma = \{e^{i\theta} \mid 0 \le \theta \le \varphi\}$ (where $0 < \varphi < 2\pi$), it satisfies
+\[
+f(z) = \frac{1}{z}.
+\]
+\end{examq}
+\begin{examans}
+\emph{(Using Analytic Continuation)}
+
+Assume for the sake of contradiction that such a function $f(z)$ exists. Define an auxiliary function:
+\[
+h(z) = zf(z) - 1
+\]
+Since $f(z)$ is holomorphic in $D$ and continuous on $\overline{D}$, $h(z)$ is also holomorphic in $D$ and continuous on $\overline{D}$.
+
+On the boundary arc $\Gamma = \{e^{i\theta} \mid 0 \le \theta \le \varphi\}$, we are given that $f(z) = \frac{1}{z}$. This means for all $z \in \Gamma$, $h(z) = z \cdot \frac{1}{z} - 1 = 0$.
+
+Notice that $h(z) = 0$ is purely real on $\Gamma$. By the \textbf{Schwarz Reflection Principle} (a method of analytic continuation across circular arcs), we can analytically continue $h$ across $\Gamma$ to the exterior of the disk by defining:
+\[
+H(z) = \begin{cases}
+h(z), & |z| \le 1 \text{ (near } \Gamma\text{)} \\
+\overline{h(1/\bar{z})}, & |z| > 1 \text{ (near } \Gamma\text{)}
+\end{cases}
+\]
+The extended function $H(z)$ is holomorphic in an open domain $\Omega$ containing $D \cup \Gamma^{\circ} \cup D^*$, where $\Gamma^{\circ}$ is the open arc and $D^*$ is the exterior region reflected across $\Gamma^{\circ}$.
+
+Since $H(z) = 0$ for all $z \in \Gamma^{\circ}$, and $\Gamma^{\circ}$ contains an accumulation point inside the domain of holomorphy $\Omega$, we invoke the \textbf{Identity Theorem} for analytic functions. The theorem forces $H(z) \equiv 0$ everywhere in $\Omega$.
+
+Consequently, $h(z) \equiv 0$ for all $z \in D$. This implies:
+\[
+zf(z) - 1 = 0 \implies f(z) = \frac{1}{z} \quad \text{for all } z \in D \setminus \{0\}
+\]
+However, the function $1/z$ has a simple pole at $z = 0$, which directly contradicts our initial assumption that $f(z)$ is holomorphic in the entire disk $D$ (which includes the origin).
+
+Therefore, no such holomorphic function $f$ can exist.
+\end{examans}
+\end{enumerate}
+
+\end{document}

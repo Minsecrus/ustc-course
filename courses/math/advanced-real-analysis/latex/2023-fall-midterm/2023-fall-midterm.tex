@@ -1,0 +1,170 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2023 年秋季学期高等实分析期中试卷（回忆版）}
+
+注：本份试卷是根据考后回忆整理而成，可能有部分叙述有出入。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+叙述 $\R^n$ 上 $d$ 维 Hausdorff 测度的构造过程，并求出 $[0,1]$ 区间上 Cantor 三分集的 Hausdorff 维数及对应的 Hausdorff 测度.
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \mathcal{M}, \mu)$ 为有限测度空间，$(X, \overline{\mathcal{M}}, \bar{\mu})$ 为其完备化，$f : X \to \R$ 为有界函数. 证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $f$ 是 $\overline{\mathcal{M}}$-可测函数.（原文如此）
+\item $f \in L^1(\bar{\mu})$ 当且仅当存在 $\mathcal{M}$-可测的简单函数列 $\{\phi_n\}$ 和 $\{\psi_n\}$，使得 $\phi_n \leqslant f \leqslant \psi_n$ 且 $\int (\psi_n - \phi_n) \dd\mu < n^{-1}$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \mathcal{M})$，$(Y, \mathcal{N})$ 是两个可测空间，$\mu$ 是 $(X, \mathcal{M})$ 上的有限符号测度，$F : (X, \mathcal{M}) \to (Y, \mathcal{N})$ 是可测映射，定义：
+\[
+(F_* \mu)(B) := \mu(F^{-1}(B)), \quad \forall B \in \mathcal{N}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$F_* \mu$ 是 $(Y, \mathcal{N})$ 上的有限符号测度.
+\item 设 $f : Y \to \R$ 为可测函数，且 $f \circ F$ 可积. 证明：
+\[
+\int f \dd F_* \mu = \int f \circ F \dd \mu.
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \mathcal{M}, \mu)$ 和 $(Y, \mathcal{N}, \nu)$ 为任意两个测度空间（不一定 $\sigma$ 有限）. 证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 如果 $f : X \to \C$ 是 $\mathcal{M}$-可测的，$g : Y \to \C$ 是 $\mathcal{N}$-可测的，那么 $h(x,y) = f(x)g(y)$ 是 $\mathcal{M} \otimes \mathcal{N}$-可测的.
+\item 如果 $f \in L^1(\mu)$ 且 $g \in L^1(\nu)$，那么 (1) 中的 $h$ 满足 $h \in L^1(\mu \times \nu)$ 且 $\int h \dd(\mu \times \nu) = \int f \dd\mu \int g \dd\nu$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mu_j, \nu_j (j = 1, 2)$ 为 $(X_j, \mathcal{M}_j)$ 上的 $\sigma$ 有限测度，满足 $\nu_j \ll \mu_j$. 证明：$\nu_1 \times \nu_2 \ll \mu_1 \times \mu_2$ 且
+\[
+\frac{\mathrm{d}(\nu_1 \times \nu_2)}{\mathrm{d}(\mu_1 \times \mu_2)}(x_1, x_2) = \frac{\mathrm{d}\nu_1}{\mathrm{d}\mu_1}(x_1) \frac{\mathrm{d}\nu_2}{\mathrm{d}\mu_2}(x_2).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $B_1(0) \subset \R^n$ 为单位开球，考虑边值问题
+\[
+\begin{cases}
+\Delta u = 0, & x \in B_1(0), \\
+u = f, & x \in \partial B_1(0).
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：存在 $\partial B_1(0)$ 上的正测度 $\nu^*$，使得
+\[
+u(x) = \int_{\partial B_1(0)} f(y) \dd\nu^*(y).
+\]
+\item 设 $\mathcal{H}^{n-1}$ 为 $n - 1$ 维 Hausdorff 测度，讨论在 $\partial B_1(0)$ 上是否成立 $\nu^* \ll \mathcal{H}^{n-1}$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,482 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷额外宏包与化学作图设置 ===
+\usepackage{chemfig}
+\definecolor{cgred}{RGB}{190,25,45}
+\definecolor{cgblue}{RGB}{20,95,180}
+\definecolor{cggreen}{RGB}{20,130,65}
+\setchemfig{
+  atom sep=1.9em,
+  bond offset=1.8pt,
+  double bond sep=2.2pt,
+  bond style={line width=0.55pt},
+  cram width=3.8pt,
+  cram dash width=0.55pt,
+  cram dash sep=1.6pt,
+  arrow coeff=1.0
+}
+\newcommand{\multisteparrow}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[-{Stealth[length=5.5pt,width=4pt]},line width=0.6pt] (0,0) -- (1.15,0);
+    \draw[-{Stealth[length=5pt,width=3.6pt]},line width=0.55pt] (0.12,0.13) -- (0.96,0.13);
+  \end{tikzpicture}%
+}
+\newcommand{\eqtemparrow}[1]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[-{Latex[length=4.8pt,width=3pt,left]},line width=0.6pt] (0,0.06) -- (1.35,0.06);
+    \draw[{Latex[length=4.8pt,width=3pt,left]}-,line width=0.6pt] (0,-0.06) -- (1.35,-0.06);
+    \node[above=2.5pt,font=\small\bfseries] at (0.675,0.06) {#1};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\ExamTitle{2017 年春季学期有机化学 A(II) 期末试卷（英文卷）}
+
+\begin{enumerate}[label=\arabic*.,itemsep=10pt]
+
+\item
+\begin{examq}
+Rank the group of molecules shown here in decreasing order of boiling point and solubility in water. Explain your answers briefly. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.75em}
+\chemfig{[:30]*6(=-=(-COOH)-=-)}
+\hspace{1.8em}
+\chemfig{[:30]*6(=-=(-CH_3)-=-)}
+\hspace{1.8em}
+\chemfig{[:30]*6(=-=(-CHO)-=-)}
+\hspace{1.8em}
+\chemfig{[:30]*6(=-=(-CH_2OH)-=-)}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+What do the following $\mathrm{p}K_a$ values tell you about the electron-withdrawing abilities of nitro, cyano, chloro, and hydroxyl groups? Explain your answer briefly. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.65em}
+\begin{tabular}{@{}l@{\hspace{1.8em}}c@{\hspace{1.8em}}c@{\hspace{1.8em}}c@{\hspace{1.8em}}c@{\hspace{1.8em}}c@{}}
+ & \begin{tabular}[b]{@{}l@{}}$\mathrm{CH_2COOH}$\\[-2pt]\hspace{0.55em}\rule{0.55pt}{6.5pt}\\[-1pt]$\mathrm{NO_2}$\end{tabular}
+ & \begin{tabular}[b]{@{}l@{}}$\mathrm{CH_2COOH}$\\[-2pt]\hspace{0.55em}\rule{0.55pt}{6.5pt}\\[-1pt]$\mathrm{CN}$\end{tabular}
+ & \begin{tabular}[b]{@{}l@{}}$\mathrm{CH_2COOH}$\\[-2pt]\hspace{0.55em}\rule{0.55pt}{6.5pt}\\[-1pt]$\mathrm{Cl}$\end{tabular}
+ & \begin{tabular}[b]{@{}l@{}}$\mathrm{CH_2COOH}$\\[-2pt]\hspace{0.55em}\rule{0.55pt}{6.5pt}\\[-1pt]$\mathrm{OH}$\end{tabular}
+ & \begin{tabular}[b]{@{}l@{}}$\mathrm{CH_2COOH}$\\[-2pt]\hspace{0.55em}\rule{0.55pt}{6.5pt}\\[-1pt]$\mathrm{H}$\end{tabular} \\[8pt]
+$\mathrm{p}K_a$ & 1.68 & 2.46 & 2.86 & 3.83 & 4.74
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Propose a mechanism for the exchange between an acyl bromide and a carboxylic acid, as it occurs in the pathway of the Hell--Volhard--Zelinsky reaction. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.65em}
+\schemestart
+\chemfig{R-CH(-[6]Br)-C(=[2]O)-Br}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{R-CH_2-C(=[2]O)-OH}
+\arrow{<=>}[,0.9]
+\chemfig{R-CH(-[6]Br)-C(=[2]O)-OH}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{R-CH_2-C(=[2]O)-Br}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Adipic acid, a starting material needed for making Nylon 66, can be made from acetylene. How would you accomplish the synthesis? (5 points)
+\[
+\mathrm{HC{\equiv}CH} \longrightarrow \mathrm{HOOCCH_2CH_2CH_2CH_2COOH}
+\]
+\end{examq}
+
+\item
+\begin{examq}
+Propose a synthesis of the anti-inflammatory drug Fenclorac from benzene and cyclohexane. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.8em}
+\begin{tabular}{@{}c@{\hspace{0.6em}}c@{\hspace{0.6em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{}}
+\chemfig{[:30]*6(------)} & $+$ & \chemfig{[:30]*6(=-=-=-)} & \multisteparrow &
+\chemfig{*6(--(-[0]*6(-(-[:240]Cl)=-(-[0,0.85]CH(-[2,0.85]Cl)-[0,0.45,,,draw=none]CO_2H)=-=-))----)} \\[8pt]
+ & & & & \textbf{Fenclorac}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Identify the missing reagents \textbf{a}--\textbf{e} in the following scheme: (5 points)
+\begin{center}
+\setchemfig{atom sep=1.7em}
+\schemestart
+\chemfig{-[:30](-[2])-[:-30]-[:30]-[:-30]NH_2}
+\arrow{->[a]}[,0.95]
+\chemfig{-[:30](-[2])-[:-30]=[:30]}
+\arrow{->[b]}[,0.95]
+\chemfig{-[:30](-[2])-[:-30]-[:30]-[:-30]Br}
+\arrow{->[c]}[,0.95]
+\schemestop
+
+\medskip
+\schemestart
+\chemfig{-[:30](-[2])-[:-30]-[:30]-[:-30](=[6]O)-[:30]OH}
+\arrow{->[d]}[,0.95]
+\chemfig{-[:30](-[2])-[:-30]-[:30]-[:-30](=[6]O)-[:30]H}
+\arrow{->[e]}[,0.95]
+\chemfig{-[:30](-[2])-[:-30]-[:30]-[:-30]-[:30]NHCH_3}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Propose two possible mechanisms for the following reaction. (Hint: Consider the possible sites of protonation in the molecule and the mechanistic consequences of each.) Devise an isotope-labeling experiment that might distinguish your two mechanisms. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{*6(=-(-[0]CH(-[6]OH)-[0]*6(-(-[6]COOH)=-=-=-))=-=-)}
+\arrow{->[$\mathrm{HCl},\,\Delta$]}[,1.15]
+\chemfig{*6(=-(-[0]CH?[p]-[:-126]O-[:-54]C(=[6]O)-[:18]?[b]=^[:-30]-[:30]=^[:90]-[:150]=^[:210](?[p])?[b])=-=-)}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Predict the product(s) of the following reactions: (5 points)
+\begin{enumerate}[label=(\arabic*).,itemsep=8pt]
+\item
+\begin{tabular}[c]{@{}c@{}}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{[:30]*6((-[:210]H\textcolor{cgred}{O})---(-[:30]CH_2\textcolor{cggreen}{OH})---)}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{H_3C-[:30]C(=[2]\textcolor{cgred}{O})-[:-30]\textcolor{cggreen}{Cl}}
+\arrow{->[Pyridine]}[,1.15]
+\schemestop
+\end{tabular}
+
+\item
+\begin{tabular}[c]{@{}c@{}}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{[:30]*6((-[:180]CH_3O)-(-[:270]OCH_3)=-(-[:30]C(=[2]\textcolor{cgred}{O})-[:-30]\textcolor{cggreen}{Cl})=-(-[:150]CH_3O)=)}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{[:30]*6([,,,,draw=cgblue]-\textcolor{cgblue}{O}--\textcolor{cgblue}{N}(-[:150]\textcolor{cgblue}{H})---)}
+\arrow{->[$\mathrm{NaOH}$][$\mathrm{H_2O}$]}[,1.05]
+\schemestop
+\end{tabular}
+
+\item
+\begin{tabular}[c]{@{}c@{}}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{[:30]*6(=-=(-[:30]\textcolor{cgblue}{NH_2})-=(-HO)-)}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{CH_3-C(=[2]\textcolor{cgred}{O})-O-C(=[2]\textcolor{cggreen}{O})-CH_3}
+\arrow{->[$\mathrm{NaOH}$][$\mathrm{H_2O}$]}[,1.05]
+\schemestop
+\end{tabular}
+
+\item
+\begin{tabular}[c]{@{}c@{}}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{CH_3CH_2CH(-[6]CH_3)-[:30]C(-[2]H)=[:-30]C(-[6]CH_3)-[:30]C(=[2]\textcolor{cgred}{O})-[:-30]\textcolor{cggreen}{Cl}}
+\arrow{->[\textcolor{cgblue}{$(\mathrm{CH_3CH_2})_2\mathrm{CuLi}$}][Ether, $-78\,^\circ\mathrm{C}$]}[,1.75]
+\schemestop
+\end{tabular}
+
+\item
+\begin{tabular}[c]{@{}c@{}}
+\setchemfig{atom sep=1.75em}
+\schemestart
+\chemfig{CH_3CH_2CH=CH-C(=[2]\textcolor{cgred}{O})-[0,0.9]\textcolor{cggreen}{O}\rlap{\color{cggreen}$\mathrm{CH_2CH_3}$}}\hspace{2.8em}
+\arrow{->[1.\ $\mathrm{LiAlH_4}$, ether][2.\ \textcolor{cgred}{$\mathrm{H_3O^+}$}]}[,1.55]
+\schemestop
+\end{tabular}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Two unsymmetrical anhydrides react with ethylamine as drawn below. Propose the possible mechanisms and explain the factors that might account for the formation of the products in each reaction. (10 points)
+\begin{center}
+\setchemfig{atom sep=1.65em}
+\small
+\schemestart
+\chemfig{H-[:30](=[2]O)-[:-30]O-[:30](=[2]O)-[:-30]}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{-[:30]-[:-30]NH_2}
+\arrow{->}[,0.75]
+\chemfig{-[:30]-[:-30]N(-[6]H)-[:30](=[2]O)-[:-30]H}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{-[:30](=[2]O)-[:-30]\charge{30:1pt=$\scriptstyle -$}{O}}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{-[:30]-[:-30]\chemabove{N}{\scriptstyle +}H_3}
+\schemestop
+
+\medskip
+\schemestart
+\chemfig{CF_3-[:30](=[2]O)-[:-30]O-[:30](=[2]O)-[:-30]}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{-[:30]-[:-30]NH_2}
+\arrow{->}[,0.75]
+\chemfig{-[:30]-[:-30]N(-[6]H)-[:30](=[2]O)-[:-30]}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{CF_3-[:30](=[2]O)-[:-30]\charge{30:1pt=$\scriptstyle -$}{O}}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{-[:30]-[:-30]\chemabove{N}{\scriptstyle +}H_3}
+\schemestop
+\end{center}
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+Rank the following compounds in order of ascending basicity. (5 points)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{\hspace{2.5em}}l@{}}
+\textbf{(a)} $\mathrm{CH_3NH_2}$ &
+\textbf{(b)} $\mathrm{(CH_3CH_2)_2NH}$ &
+\textbf{(c)} $\mathrm{C_6H_5NH_2}$ \\[4pt]
+\textbf{(d)} $\mathrm{C_6H_5CONH_2}$ &
+\textbf{(e)} $p\text{-}\mathrm{CH_3OC_6H_4NH_2}$ &
+\textbf{(f)} $p\text{-}\mathrm{NO_2C_6H_4NH_2}$
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Propose a synthesis of $m$-hydroxyacetophenone from benzene, using a diazonium replacement reaction in your scheme. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.8em}
+\chemfig{[:30]*6(=-=(-[:30]C(=[2]O)-[:-30])-(-[:150]HO)=-=)}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Propose a mechanism for the following reaction: (5 points)
+\begin{center}
+\setchemfig{atom sep=1.6em,arrow offset=7pt}
+\small
+\schemestart
+\chemfig{[:30]*6(=-=(-(-[:-30]N(-[6]H)-[:30]-[:-30]-[:30]OH))-=-)}
+\arrow{0}[,0.12] $+$ \arrow{0}[,0.12]
+\chemfig{BrCH_2-[:-55]=_[0]-[:55]CO_2CH_3}\hspace{0.5em}
+\arrow{->[$(\mathrm{CH_3CH_2})_3\mathrm{N}$][Heat]}[,1.35]
+\chemfig{[:30]*6(=-=(-(-[:-30]N*6(--O-(-[:30]-[:-30]CO_2CH_3)---)))-=-)}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+One step in the biosynthesis of morphine is the reaction of dopamine with $p$-hydroxyphenylacetaldehyde to give ($S$)-norcoclaurine. Assuming that the reaction is acid-catalyzed, propose a mechanism. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.7em}
+\small
+\schemestart
+\chemfig{[:30]*6((-[:210]HO)=-=(-[:30]-[:-30]-[:270]NH_2)-=(-[:150]HO)-)}
+\arrow{0}[,0.15] $+$ \arrow{0}[,0.15]
+\chemfig{[:30]*6((-[:210]HO)=-=(-[:30]-[:90]CHO)-=-)}
+\arrow{->}[,0.75]
+\chemfig{?[a](-[:150]HO)=^[:270](-[:210]HO)-[:330]=^[:30](-[:-30](>[:270]-[:210]?[g]=^[:150]-[:210]=^[:270](-[:210]HO)-[:330]=^[:30]?[g])(>:[:-30]H)-[:30]NH-[:90]-[:150]?[c])-[:90]?[c]=^[:150]?[a]}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Write the following sugar in its open-chain forms. Is this a furanose or pyranose form? Is it an $\alpha$ or $\beta$ anomer? Is it a D or L sugar? (5 points)
+\begin{center}
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+  \coordinate (O)  at (0,0.88);
+  \coordinate (C5) at (-1.28,0.12);
+  \coordinate (C4) at (-0.68,-0.62);
+  \coordinate (C3) at (0.68,-0.62);
+  \coordinate (C2) at (1.28,0.12);
+  % Back bonds from O
+  \draw[line width=0.65pt] (O) -- (C5);
+  \draw[line width=0.65pt] (O) -- (C2);
+  % Front thick/wedged Haworth bonds
+  \fill[black] (C5) -- ($(C4)+(-0.075,-0.04)$) -- ($(C4)+(0.075,0.04)$) -- cycle;
+  \draw[line width=2.3pt] (C4) -- (C3);
+  \fill[black] (C2) -- ($(C3)+(0.075,-0.04)$) -- ($(C3)+(-0.075,0.04)$) -- cycle;
+  % Ring oxygen label (with white halo)
+  \node[fill=white,inner sep=1.5pt,font=\small] at (O) {$\mathrm{O}$};
+  % Substituents
+  \draw[line width=0.65pt] (C5) -- (-1.65,0.52) node[above left=-2pt,font=\small] {$\mathrm{HOCH_2}$};
+  \draw[line width=0.65pt] (C4) -- (-0.68,-1.18) node[below=1pt,font=\small] {$\mathrm{HO}$};
+  \draw[line width=0.65pt] (C3) -- (0.68,-0.08) node[left=1pt,font=\small] {$\mathrm{HO}$};
+  \draw[line width=0.65pt] (C2) -- (1.88,0.48) node[above right=-2pt,font=\small] {$\mathrm{OH}$};
+  \draw[line width=0.65pt] (C2) -- (1.88,-0.25) node[below right=-2pt,font=\small] {$\mathrm{CH_2OH}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Compound \textbf{A} is a D-aldopentose (D-型戊醛糖) that can be oxidized by warm dilute $\mathrm{HNO_3}$ to an optically active aldaric acid (糖二酸) \textbf{B}. On Kiliani--Fischer chain extension, \textbf{A} is converted into aldohexose (己醛糖) \textbf{C} and \textbf{D}; \textbf{C} can be oxidized to an optically active aldaric acid \textbf{E}, but \textbf{D} is oxidized to an optically inactive aldaric acid \textbf{F}. What are the structures of \textbf{A}--\textbf{F}? (6 points)
+\end{examq}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{\linewidth}
+Propose structures for compounds ($\mathrm{C_5H_9ClO_2}$) with the following $^1\mathrm{H}$ NMR spectra (the spin-spin splitting: 1.26 triplet; 2.77 triplet; 3.76 triplet; 4.19 quartet) and IR $1735\ \mathrm{cm}^{-1}$. Show how the structure is consistent with the observed absorptions. (4 points)
+\begin{center}
+\includegraphics[width=0.90\textwidth]{fig_01.png}
+\end{center}
+\end{minipage}
+\end{examq}
+
+\item
+\begin{examq}
+As a general rule, equatorial alcohols are esterified more readily than axial alcohols. What product would you expect to obtain from reaction of the following two compounds with 1 equivalent of acetic anhydride? Explain your answer by drawing the most stable chair conformation of the two structures. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.85em}
+\begin{tabular}{@{}l@{\hspace{3.2em}}l@{}}
+\textbf{(a)}\;
+\chemfig{?[a](>:[:270]H)-[:330]-[:30]-[:90](>[:55]OH)(>:[:0]H)-[:150]-[:210](>[:90]CH_3)(?[a])-[:150]-[:210](>[:125]H)(>:[:180]HO)-[:270]-[:330]?[a]}
+&
+\textbf{(b)}\;
+\chemfig{?[a](>:[:270]H)-[:330]-[:30](>[:0]OH)(>:[:305]H)-[:90]-[:150]-[:210](>[:90]CH_3)(?[a])-[:150]-[:210]-[:270](>[:180]H)(>:[:235]HO)-[:330]?[a]}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+Two sequential pericyclic reactions are involved in the following furan synthesis. Identify them, and propose a mechanism for the transformation. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.8em,fixed length=true}
+\schemestart
+\chemfig{O?-[:-54]=^[:18]N-[:90](-[:30]Ph)=^[:162]?}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{CH_3-[6]~[6]-[6]COOCH_3}
+\arrow{->[$\Delta$]}[,1.05]
+\chemfig{O?-[:-54]=^[:18](-[:-30]COOCH_3)-[:90](-[:30]CH_3)=^[:162]?}
+\arrow{0}[,0.18] $+$ \arrow{0}[,0.18]
+\chemfig{Ph-CN}
+\schemestop
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+When the compound having a cyclobutene fused to a five-membered ring is heated, $(1Z,3Z)$-1,3-cycloheptadiene is formed. When the related compound having a cyclobutene fused to an eight-membered ring is heated, however, $(1E,3Z)$-1,3-cyclodecadiene is formed. Explain these results, and suggest a reason why opening of the eight-membered ring occurs at a lower temperature. (5 points)
+\begin{center}
+\setchemfig{atom sep=1.45em,fixed length=true,chemfig style={baseline=(current bounding box.center)}}
+\begin{tabular}{@{}c@{\hspace{0.4em}}c@{\hspace{0.4em}}c@{\hspace{1.8em}}c@{\hspace{0.4em}}c@{\hspace{0.4em}}c@{}}
+\chemfig{?[a](>:[:270]H)-[:0]=^[:90]-[:180](>:[:90]H)(?[a])-[:162]-[:234]-[:306]?[a]}
+& \eqtemparrow{$270\,^\circ\mathrm{C}$}
+& \chemfig{[:-90]*7(---=-=--)}
+& \chemfig{?[a](>:[:-75]H)-[:0]=^[:90]-[:180](>:[:75]H)(?[a])-[:135]-[:180]-[:225]-[:270]-[:315]-[:0]?[a]}
+& \eqtemparrow{$190\,^\circ\mathrm{C}$}
+& \chemfig{?-[:90]-[:30]-[:-30]-[:30]-[:-30]=_[:-90]-[:210]=_[:150]-[:210]?}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\end{enumerate}
+
+\end{document}

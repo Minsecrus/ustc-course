@@ -1,0 +1,293 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期天体力学与天体测量基础期末试卷}
+
+\section*{一、解答题}
+\begin{enumerate}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{0.60\linewidth}
+如图所示，天球坐标系 $\{P, Q\}$ 的定点 $P$ 在固定坐标系 $\{p, q\}$ 中的经纬度为：
+\[
+\begin{cases}
+a_P = t, \\
+b_P = \dfrac{\pi}{3}.
+\end{cases}
+\]
+其中 $t$ 为时间.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=0.80, line cap=round, line join=round]
+  % Celestial sphere (R = 2.6, orthographic view elevation = 16 deg)
+  % Fixed pole p = (0,0,1); moving pole P at colatitude 30 deg (b_P = pi/3), azimuth 62 deg
+  \def\R{2.6}
+
+  % Outer sphere contour and center dot
+  \draw[line width=1.1pt] (0,0) circle (\R);
+  \draw[fill=white, line width=0.5pt] (0,0) circle (1.0pt);
+
+  % Fixed equator (black): back dashed, front solid
+  \draw[densely dashed, line width=0.5pt, domain=0:180, samples=72, smooth]
+    plot ({2.60000*cos(\x)}, {0.71666*sin(\x)});
+  \draw[line width=0.6pt, domain=180:360, samples=72, smooth]
+    plot ({2.60000*cos(\x)}, {0.71666*sin(\x)});
+
+  % Tilted moving equator (dark red), orthogonal to P: back dashed, front solid
+  % Depth = 0 at psi = 73.401 deg and 253.401 deg; front is [73.401, 253.401]
+  \draw[red!55!black, densely dashed, line width=0.55pt, domain=253.401:433.401, samples=96, smooth]
+    plot ({1.22063*cos(\x) + 1.98810*sin(\x)}, {0.63277*cos(\x) - 1.54101*sin(\x)});
+  \draw[red!55!black, line width=0.7pt, domain=73.401:253.401, samples=96, smooth]
+    plot ({1.22063*cos(\x) + 1.98810*sin(\x)}, {0.63277*cos(\x) - 1.54101*sin(\x)});
+
+  % Key coordinates on the sphere
+  \coordinate (p)  at (0.0000, 2.4993);
+  \coordinate (P)  at (1.1478, 1.9962);
+  \coordinate (O)  at (0.3429,-1.4753);
+  \coordinate (o)  at (-1.9322,-0.4795);
+  \coordinate (Nf) at (-1.2206,-0.6328);
+
+  % Great-circle meridian arc from P to O (dashed)
+  \draw[dash pattern=on 5pt off 4pt, line width=0.95pt, domain=13.5:90, samples=40, smooth]
+    plot ({1.14783*cos(\x) + 0.34287*sin(\x)}, {1.99622*cos(\x) - 1.47528*sin(\x)});
+
+  % Velocity tangent arrows at P (toward O) and at O (continuing past O)
+  \draw[-{Stealth[length=6pt,width=4.5pt]}, line width=1.15pt]
+    (P) -- (1.2301, 1.6421) node[midway, right=2pt] {$\bm{v}$};
+  \draw[-{Stealth[length=6pt,width=4.5pt]}, line width=1.15pt, blue!45!black]
+    (O) -- (0.0674, -1.9544) node[midway, right=2.5pt, black] {$\bm{v}$};
+
+  % Right-angle mark (pi/2) at O between meridian P-O and moving equator
+  \draw[line width=0.6pt] (0.4200,-1.3364) -- (0.5752,-1.3858) -- (0.4986,-1.5244);
+  \node[font=\footnotesize, anchor=west] at (0.55,-1.32) {$\pi/2$};
+
+  % Equator limb dots and front node dot
+  \fill[red, draw=black, line width=0.35pt] (-2.6000,0) circle (1.0pt);
+  \fill[red, draw=black, line width=0.35pt] ( 2.6000,0) circle (1.0pt);
+  \fill[red, draw=black, line width=0.35pt] (Nf) circle (1.3pt);
+
+  % Main labeled points
+  \fill[red, draw=black, line width=0.55pt] (p) circle (2.2pt);
+  \fill[red, draw=black, line width=0.55pt] (P) circle (2.2pt);
+  \fill[red, draw=black, line width=0.55pt] (O) circle (2.2pt);
+  \fill[red, draw=black, line width=0.55pt] (o) circle (2.2pt);
+
+  \node[anchor=south] at (0.00, 2.66) {$\bm{p}$};
+  \node[anchor=south west] at (1.18, 2.34) {$\bm{P}$};
+  \node[below left=0.5pt and 2.5pt] at (O) {$\bm{O}$};
+  \node[below left=0.5pt and 1.5pt] at (o) {$\bm{o}$};
+\end{tikzpicture}
+\end{minipage}
+\par\vspace{4pt}
+\begin{enumerate}[label=（\arabic*）]
+  \item 求任意无旋天球坐标系 $\{P, Q\}$ 中经度零点 $Q$ 在坐标 $\{p, q\}$ 中的经纬度；\score{10}
+  \item 写出从 $\{p, q\}$ 到 $\{P, Q\}$ 的坐标变换.\score{10}
+\end{enumerate}
+\ExamNote{原图中固定系与动系经度零点分别标为 $o$、$O$，题干（1）中写作 $Q$}
+\end{examq}
+
+\item
+\begin{examq}
+已知四维时空 $(ct, x^1, x^2, x^3)$ 中度规为：
+\[
+g_{00} = -1 + \frac{2w}{c^2}, \quad g_{0i} = 0, \quad g_{ij} = \delta_{ij}\left(1 + \frac{2w}{c^2}\right).
+\]
+其中 $i, j = 1, 2, 3$，$\delta_{ij} = \begin{cases} 1, & i = j, \\ 0, & i \neq j. \end{cases}$，$w = -\dfrac{GM}{\sqrt{(x^2)^2 + (x^2)^2 + (x^3)^2}}$\ExamErrata{分母首项原文写作 $(x^2)^2$，疑为 $(x^1)^2$；且按度规 $g_{00} = -1 + 2w/c^2$、$g_{ij} = \delta_{ij}(1 + 2w/c^2)$ 的弱场符号约定，引力势应取 $w = +GM/r$，原文多出负号}. 已知某个时钟在 $0 \leqslant t \leqslant 1$ 的时间段内坐标为：
+\[
+x^1 = \frac{GM}{\alpha}\cos t, \quad x^2 = \frac{GM}{\alpha}\sin t, \quad x^3 = 0.
+\]
+其中 $\alpha > 0$ 是一个量纲为 $\left[\dfrac{GM}{L}\right]$ 的常数. 已知时钟在 $t = 0$ 时读数为 $0$，求时钟在 $t = 1$ 时的\mbox{读数.}\nobreak\score{10}
+\end{examq}
+
+\item
+\begin{examq}
+已知在球坐标 $(ct, r, \alpha, \delta)$ 下球对称史瓦西时空线元为：
+\[
+\mathrm{d}s^2 = -\left(1 - \frac{2GM}{rc^2}\right)\mathrm{d}c^2 t^2 + \left(1 - \frac{2GM}{rc^2}\right)^{-1}\mathrm{d}r^2 + r^2(\cos\delta^2\mathrm{d}\alpha^2 + \mathrm{d}\delta^2).
+\]
+\ExamErrata{原文 $\mathrm{d}c^2 t^2$ 应为 $c^2\mathrm{d}t^2$；$\cos\delta^2$ 应为 $\cos^2\delta$}
+\begin{enumerate}[label=（\arabic*）]
+  \item 写出史瓦西度规 $g_{\mu\nu}$ 的矩阵形式 $(g_{ab})$；\score{5}
+  \item 根据度规 $g_{\mu\nu}$ 和 $g^{\mu\nu}$ 的关系，写出 $g^{\mu\nu}$ 的矩阵形式 $(g^{ab})$；\score{5}
+  \item 计算克里斯朵夫符号 $\Gamma^2_{\mu\nu}$，其中 $\mu, \nu = 0, 1, 2, 3$.\score{10}
+\end{enumerate}
+\end{examq}
+
+\clearpage
+\item
+\begin{examq}
+$N$ 体系统 $\{m_i\}_{i=1}^N$ 在位形空间中的分布可以由质心坐标系中的位矢 $\{\vec{\xi}_i\}_{i=1}^N$ 描述，系统关于质心的惯量矩 $J$ 和力函数 $V$ 分别为：
+\[
+J = \frac{1}{M}\sum_{1 \leqslant i < j \leqslant N} m_i m_j \rho_{ij}, \quad V = \sum_{1 \leqslant i < j \leqslant N} \frac{m_i m_j}{\rho_{ij}}.
+\]
+其中 $M = \sum_{i=1}^N m_i$，$\rho_{ij} = |\vec{\xi}_i - \vec{\xi}_j|$.\ExamErrata{惯量矩表达式原文写作 $\rho_{ij}$，应为 $\rho_{ij}^2$} 试根据中心构型是函数 $JV^2$ 的驻点这一条件，解出所有的 $N = 4$-体系统的 $3$ 维中心构型.\score{10}
+\end{examq}
+
+\item
+\begin{examq}
+如图，考虑一个平面圆型限制性三体问题，选取合适的坐标系对物理量进行无量纲化，其中两体质量分别为 $m_1 = 1 - \mu$，$m_2 = \mu \in \left(0, \dfrac{1}{2}\right]$，此处不失一般性地假设 $m_1 > m_2$\ExamErrata{含 $\mu = \frac{1}{2}$ 时应为 $m_1 \geqslant m_2$}，有限体绕转运动周期为 $2\pi$. 已知有限体的拉格朗日方程为：
+\[
+\begin{cases}
+\ddot{\xi} - 2\dot{\eta} = \xi - \dfrac{(1 - \mu)(\xi + \mu)}{r_1^3} - \dfrac{\mu(\xi - 1 + \mu)}{r_2^3}, \\[10pt]
+\ddot{\eta} - 2\dot{\xi} = \eta - \dfrac{(1 - \mu)\eta}{r_1^3} - \dfrac{\mu\eta}{r_2^3}.
+\end{cases}
+\]
+\ExamErrata{第二式科里奥利项原文写作 $-2\dot{\xi}$，应为 $+2\dot{\xi}$}
+\begin{enumerate}[label=（\arabic*）]
+  \item 试证明有限体存在雅可比积分：\score{10}
+  \[
+  \frac{\dot{\xi}^2 + \dot{\eta}^2}{2} - \left(\frac{\xi^2 + \eta^2}{2} + \frac{1 - \mu}{r_1} + \frac{\mu}{r_2}\right) = -C.
+  \]
+  \item 对于 $\mu = \dfrac{1}{2}$，存在稳定平衡点 $\xi = \eta = 0$，计算运动积分常数 $C$ 的值；\ExamErrata{$\mu = \frac{1}{2}$ 时 $(0,0)$ 为共线平动点 $L_1$，实际上不稳定}\score{5}
+  \item 对于 $\mu = \dfrac{1}{2}$，存在稳定平衡点 $\xi = 0$，$\eta = \dfrac{\sqrt{3}}{2}$，求 $C$ 的值.\ExamErrata{$\mu = \frac{1}{2} > \frac{1-\sqrt{23/27}}{2}$，三角平动点 $L_4$ 实际上也不稳定}\score{5}
+\end{enumerate}
+
+{\centering
+\begin{tikzpicture}[x=3.4cm, y=3.4cm, line cap=round, line join=round]
+  % Dimensionless rotating frame with mu = 1/3 (m1 at -mu, m2 at 1-mu)
+  \def\muv{0.33333}
+  \coordinate (O)  at (0, 0);
+  \coordinate (M1) at ({-\muv}, 0);
+  \coordinate (M2) at ({1-\muv}, 0);
+  \coordinate (M)  at (0.48, 0.42);
+
+  % Coordinate axes
+  \draw[-{Stealth[length=6pt,width=4pt]}, line width=0.8pt] (-0.50, 0) -- (0.85, 0) node[right=2pt] {$\xi$};
+  \draw[-{Stealth[length=6pt,width=4pt]}, line width=0.8pt] (0, -0.22) -- (0, 0.62) node[above=1pt] {$\eta$};
+
+  % Dashed distance segments r1 and r2
+  \draw[dash pattern=on 4pt off 2.5pt, line width=0.75pt]
+    (M1) -- (M) node[pos=0.38, above left=2pt] {$r_1$};
+  \draw[dash pattern=on 4pt off 2.5pt, line width=0.75pt]
+    (M2) -- (M) node[pos=0.52, below left=1pt] {$r_2$};
+
+  % Mass points
+  \fill (M1) circle (1.8pt);
+  \fill (M2) circle (1.8pt);
+  \fill (M)  circle (1.8pt);
+
+  % Labels
+  \node[below=4pt, align=center] at (M1) {$m_1(1-\mu)$\\[1pt]$(-\mu,\,0)$};
+  \node[below=4pt, align=center] at (M2) {$m_2(\mu)$\\[1pt]$(1-\mu,\,0)$};
+  \node[below right=2pt and 3pt] at (O) {$m_C$};
+  \node[above=2pt] at (M) {$m$};
+  \node[right=4pt] at (M) {$(\xi,\,\eta)$};
+\end{tikzpicture}\par}
+\end{examq}
+
+\item
+\begin{examq}
+对于延展体，在球坐标 $(r, \lambda, \varphi)$ 下，距离其质心 $r$ 处的引力势可以写为：
+\[
+U(r, \lambda, \varphi) = -\frac{GM}{r}\sum_{n=0}^{+\infty}\left(\frac{R}{r}\right)^n\sum_{m=0}^{n} P_{nm}(\sin\varphi)(C_{nm}\cos m\lambda + S_{nm}\sin m\lambda).
+\]
+其中 $M, R$ 为延展体的质量和特征半径，$P_n(a) = \dfrac{1}{(2n)!!}\dfrac{\mathrm{d}^n}{\mathrm{d}a^n}(a^2 - 1)^n$ 为 $a$ 的 $n$ 次勒让德多项式，$P_{nm}(a) = (1 - a^2)^{\frac{m}{2}}\dfrac{\mathrm{d}^m}{\mathrm{d}a^m}P_n(a)$ 为 $a$ 的 $n$ 次 $m$ 阶连带勒让德多项式.
+\begin{enumerate}[label=（\arabic*）]
+  \item 写出带谐项系数和田谐项系数的下标满足的条件；\score{4}
+  \item 已知 $C_{00} = 1$，计算 $n = 0$ 阶的引力势 $U(r, \lambda, \varphi)$，并写出引力势满足的所有对称性；\score{4}
+  \item 假设 $C_{2m}$ 和 $S_{2m}$ 均为已知常数，计算在直角坐标中 $P$ 点的引力势 $U(x, y, z)$ 的 $n = 2$ \mbox{阶项.}\nobreak\score{12}
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+\end{document}

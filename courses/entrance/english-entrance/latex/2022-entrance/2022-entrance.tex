@@ -1,0 +1,1420 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年新生入学考试（英语）试卷}
+
+\section*{Part I\quad Reading comprehension}
+
+\subsection*{Section One}
+
+\textbf{\textit{Directions:}} \textit{There are 4 passages in this section. Each is followed by some questions or unfinished statements. For each of them there are four choices marked A), B), C) and D). You should decide on the best choice.}
+
+\subsubsection*{Passage 1}
+
+For anyone who doubts that the texting revolution is upon us, consider this: The average 13- to 17-year-old sends and receives 3,339 texts a month --- more than 100 per day, according to the Nielsen Co., the media research firm. Adults are catching up. People from ages 45 to 54 sent and received 323 texts a month in the second quarter of 2010, up 75\% from a year ago, Nielsen says.
+
+Behind the texting explosion is a fundamental shift in how we view our mobile devices. That they are phones is increasingly \textbf{\textit{beside the point}}.
+
+Part of what's driving the texting surge among adults is the popularity of social media. Sites like Twitter, with postings of no more than 140 characters, are creating and reinforcing the habit of communicating in micro-bursts.
+
+(1) Economics has much to do with texting's popularity. (2) Text messages cost carriers less than traditional mobile voice transmissions, and so they cost users less. (3) Sprint Nextel has reconceived its Virgin Mobile brand to cater to heavy texters in a difficult economy. (4) For \$25 per month, users get unlimited texting, email, social networking and 300 talk minutes; for another \$15, they get an additional 900 talk minutes. (5) The name of the brand's new wireless plan: ``Beyond Talk.''
+
+Texting's rise over conversation is changing the way we interact, social scientists and researchers say. We are now inclined to text to relay difficult information. We stare at our phone when we want to avoid eye contact. Rather than make plans in advance, we engage in what researchers have named ``micro-coordination'' --- ``I'll txt u in 10 mins when I know wh/restrnt.''
+
+Texting saves us time, but it steals from quiet reflection. ``When people have a mobile device and have even a little extra time, they will communicate with someone in their life,'' says Lee Rainie, director of the Pew Internet and American Life Project.
+
+And the phone conversation will never be completely obsolete. Deal makers and other professionals still spend much of the day on the phone. Researchers say people are more likely to use text-based communications at the preliminary stages of projects. The phone comes into play when there are multiple options to consider or important decisions to be made.
+
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+According to the context, which of the following is closest in meaning to ``\textit{beside the point}''?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Unimportant.
+\item Unacknowledged.
+\item Underestimated.
+\item Undeniable.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+In the fourth paragraph, the detail in Sentence 4 offers an example for the point in \underline{\hspace{1.6cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Sentence 1
+\item Sentence 2
+\item Sentence 3
+\item Sentence 5
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following is NOT mentioned as a cause for texting's popularity?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Rise of social media.
+\item Redesign of mobile devices.
+\item Promotion of cheaper wireless packages.
+\item Increase in the number of adult texters.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+According to the passage, texting can help people to \underline{\hspace{1.6cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item face difficult situations
+\item communicate with strangers
+\item avoid awkward situations
+\item make appointments in advance
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What is the passage mainly about?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Texting's popularity and effect.
+\item Role of texting in business.
+\item Preference to texting over thinking.
+\item Innovation of mobile devices.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Passage 2}
+
+Last year marked the third year in a row of when Indonesia's bleak rate of deforestation has slowed in pace. One reason for the turnaround may be the country's antipoverty program.
+
+In 2007, Indonesia started phasing in a program that gives money to its poorest residents under certain conditions, such as requiring people to keep kids in school or get regular medical care. Called conditional cash transfers or CCTs, these social assistance programs are designed to reduce inequality and break the cycle of poverty. They're already used in dozens of countries worldwide. In Indonesia, the program has provided enough food and medicine to significantly reduce severe growth problems among children.
+
+But CCT programs don't generally consider effects on the environment. In fact, poverty alleviation and environmental protection are often viewed as conflicting goals, says Paul Ferraro, an economist at Johns Hopkins University.
+
+That's because economic growth can be related to environmental degradation, while protecting the environment is sometimes correlated with greater poverty. However, those correlations don't prove cause and effect. The only previous study analyzing causality, based on an area in Mexico that had instituted CCTs, supported the traditional view. There, as people got more money, some of them may have more cleared land for cattle to raise for meat, Ferraro says.
+
+Such programs do not have to negatively affect the environment, though. Ferraro wanted to see if Indonesia's poverty-alleviation program was affecting deforestation. Indonesia has the third-largest area of tropical forest in the world and one of the highest deforestation rates.
+
+Ferraro analyzed satellite data showing annual forest loss from 2008 to 2012---including during Indonesia's phase-in of the antipoverty program---in 7,468 forested villages across 15 provinces. ``We see that the program is associated with a 30 percent reduction in deforestation,'' Ferraro says.
+
+That's likely because the rural poor are using the money as makeshift insurance policies against severe weather, Ferraro says. Typically, if rains are delayed, people may clear land to plant more rice to supplement their harvests.
+
+Whether this research translates elsewhere is anybody's guess. Ferraro suggests the results may transfer to other parts of Asia, due to commonalities such as the importance of growing rice and market access. And regardless of transferability, the study shows that what's good for people may also be good for the environment. Even if this program didn't reduce poverty, Ferraro says, ``the value of the avoided deforestation just for carbon dioxide emissions alone is more than the program costs.''
+
+\begin{enumerate}[label=\arabic*., start=6]
+
+\item
+\begin{examq}
+According to the first two paragraphs, CCT programs aim to \underline{\hspace{1.6cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item improve local education systems.
+\item facilitate healthcare reform.
+\item help poor families get better off.
+\item lower deforestation rates.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+The study based on an area in Mexico is cited to show that \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item cattle raising has been a major means of livelihood for the poor.
+\item economic growth tends to cause environmental degradation.
+\item antipoverty efforts require the participation of local farmers.
+\item CCT programs have helped preserve traditional lifestyles.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+In his study about Indonesia, Ferraro intends to find out \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item the role of its forests in climate change.
+\item its annual rate of poverty alleviation.
+\item its acceptance level of CCTs.
+\item the relation of CCTs to its forest loss.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+According to Ferraro, the CCT program in Indonesia is most valuable in that \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item it will reduce regional inequality.
+\item it can protect the environment.
+\item it will benefit other Asian countries.
+\item it can benefit grain production.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What is the text centered on?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item The effects of a program.
+\item The transferability of a study.
+\item The process of a study.
+\item The debates over a program.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Passage 3}
+
+``The ancient Hawaiians were astronomers,'' wrote Queen Liliuokalani, Hawaii's last reigning monarch, in 1897. Star watchers were among the most esteemed members of Hawaiian society. Sadly, all is not well with astronomy in Hawaii today. Protests have erupted over construction of the Thirty Meter Telescope (TMT), a giant observatory that promises to revolutionize humanity's view of the cosmos.
+
+At issue is the TMT's planned location on Mauna Kea, a dormant volcano worshiped by some Hawaiians as the \textit{piko}, that connects the Hawaiian Islands to the heavens. But Mauna Kea is also home to some of the world's most powerful telescopes. Rested in the Pacific Ocean, Mauna Kea's peak rises above the bulk of our planet's dense atmosphere, where conditions allow telescopes to obtain images of unsurpassed clarity.
+
+Opposition to telescopes on Mauna Kea is nothing new. A small but vocal group of Hawaiians and environmentalists have long viewed their presence as disrespect for sacred land and a painful reminder of the occupation of what was once a sovereign nation.
+
+Some blame for the current controversy belongs to astronomers. In their eagerness to build bigger telescopes, they forgot that science is not the only way of understanding the world. They did not always prioritize the protection of Mauna Kea's fragile ecosystems or its holiness to the island's inhabitants. Hawaiian culture is not a relic of the past; it is a living culture undergoing a renaissance today.
+
+Yet science has a cultural history, too, with roots going back to the dawn of civilization. The same curiosity to find what lies beyond the horizon that first brought early Polynesians to Hawaii's shores inspires astronomers today to explore the heavens. Calls to disassemble all telescopes on Mauna Kea or to ban future development there ignore the reality that astronomy and Hawaiian culture both seek to answer big questions about who we are, where we come from and where we are going. Perhaps that is why we explore the starry skies, as if answering a primal calling to know ourselves and our true ancestral homes.
+
+The astronomy community is making compromises to change its use of Mauna Kea. The TMT site was chosen to minimize the telescope's visibility around the island and to avoid archaeological and environmental impact. To limit the number of telescopes on Mauna Kea, old ones will be removed at the end of their lifetimes and their sites returned to a natural state. There is no reason why everyone cannot be welcomed on Mauna Kea to embrace their cultural heritage and to study the stars.
+
+\begin{enumerate}[label=\arabic*., start=11]
+
+\item
+\begin{examq}
+Queen Liliuokalani's remark in Paragraph 1 indicates \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item the regrettable decline of astronomy in ancient times.
+\item the importance of astronomy in ancient Hawaiian society.
+\item her conservative view on the historical role of astronomy.
+\item her appreciation of star watchers' feats in her time.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Mauna Kea is deemed as an ideal astronomical site due to \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item its existing infrastructure.
+\item its protective surroundings.
+\item its religious implications.
+\item its geographical features.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+The construction of the TMT is opposed by some locals partly because \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item it reminds them of a humiliating history.
+\item they fear losing control of Mauna Kea.
+\item their culture will lose a chance of revival.
+\item it may risk ruining their intellectual life.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+It can be inferred from Paragraph 5 that progress in today's astronomy \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item helps spread Hawaiian culture across the world.
+\item will eventually soften Hawaiians' hostility.
+\item may uncover the origin of Hawaiian culture.
+\item is fulfilling the dreams of ancient Hawaiians.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+The author's attitude toward choosing Mauna Kea as the TMT site is one of \underline{\hspace{1.6cm}}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item slight hesitancy.
+\item passive acceptance.
+\item full approval.
+\item severe criticism.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Passage 4}
+
+Imagine eating everything delicious you want --- with none of the fat. That would be great, wouldn't it? New ``fake fat'' products appeared on store shelves in the United States recently, but not everyone is happy about it. Makers of the products, which contain a compound called olestra, say food manufacturers can now remove fat from certain foods. Critics, however, say the new compound can rob the body of essential vitamins and nutrients and can also cause unpleasant side effects in some people. So it's up to consumers to decide whether the new fat-free products taste good enough to keep eating.
+
+Chemists discovered olestra in the late 1960s, when they were searching for a fat that could be digested by infants more easily. Instead of finding the desired fat, the researchers created a fat that can't be digested at all.
+
+Normally, special chemicals in the intestines (肠) ``grab'' molecules of regular fat and break them down so they can be used by the body. A molecule of regular fat is made up of three molecules of substances called fatty acids.
+
+The fatty acids are absorbed by the intestines and bring with them the essential vitamins A, D, E, and K. When fat molecules are present in the intestines with any of those vitamins, the vitamins attach to the molecules and are carried into the bloodstream.
+
+Olestra, which is made from six to eight molecules of fatty acids, is too large for the intestines to absorb. It just slides through the intestines without being broken down. Manufacturers say it's that ability to slide unchanged through the intestines that makes olestra so valuable as a fat substitute. It provides consumers with the taste of regular fat without any bad effects on the body. But critics say olestra can prevent vitamins A, D, E, and K from being absorbed. It can also prevent the absorption of carotenoids (类胡萝卜素), compounds that may reduce the risk of cancer, heart disease, etc.
+
+Manufacturers are adding vitamins A, D, E, and K as well as carotenoids to their products now. Even so, some nutritionists are still concerned that people might eat unlimited amount of food made with the fat substitute without worrying about how many calories they are consuming.
+
+\begin{enumerate}[label=\arabic*., start=16]
+
+\item
+\begin{examq}
+We learn from the passage that olestra is a substance that \underline{\hspace{1.8cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item contains plenty of nutrients
+\item makes foods fat-free while keeping them delicious
+\item renders food calorie-free while retaining their vitamins
+\item makes foods easily digestible
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+The result of the search for an easily digestible fat turned out to be \underline{\hspace{1.8cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item just as anticipated
+\item commercially useless
+\item quite unexpected
+\item somewhat controversial
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Olestra is different from ordinary fats in that \underline{\hspace{1.8cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item it facilitates the absorption of vitamins by the body
+\item it passes through the intestines without being absorbed
+\item it helps reduce the incidence of heart disease
+\item it prevents excessive intake of vitamins
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What is a possible negative effect of olestra according to some critics?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It may increase the risk of cancer.
+\item It may spoil the consumers' appetite.
+\item It may impair the digestive system.
+\item It may affect the overall fat intake.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Why are nutritionists concerned about adding vitamins to olestra?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It may trigger a new wave of fake food production.
+\item People may be induced to eat more than is necessary.
+\item It may lead to the over-consumption of vitamins.
+\item The function of the intestines may be weakened.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section Two}
+
+\textbf{\textit{Directions:}} \textit{Look at the statements below and the advice of four market analysts about a company's future strategy. Try to decide which analyst's advice (A, B, C, or D) does each statement (21--24) refer to? The answer to the first statement is given as an example.}
+
+\subsubsection*{Passage 5}
+
+\textbf{The advice of four market analysts:}
+
+\begin{center}
+\textbf{What next for Dexter?}\\[2pt]
+\textbf{Dexter's new shaving cream is a hit in the UK. The company's next challenges are to branch out into new products and to succeed in America. Four top analysts give their advice.}
+\end{center}
+
+\textbf{A. Joe Hutchinson}
+
+For Dexter, the hardest part is yet to come. Many British companies fail in the U.S. and Dexter is, unsurprisingly, finding it tough. And what's the sense in seeking cash for expansion into new product areas while having to support a loss-making American operation? There are more important things to do with the money, for example dealing with the company's low profitability --- a 2\% return on sales. It might well be time to look at a few cost headings.
+
+\textbf{B. Dan Valero}
+
+Breaking out of the shaving cream market should not be impossible for Dexter, but raising the money to launch the products is the real challenge. Dexter might seek a partner with the promotional skills needed for mass marketing, or focus on product development and franchising. They ought to consider whether they should continue to attack the American market, and, if so, they should seek a local partner. If control is a priority, the European market may be worth a look instead.
+
+\textbf{C. James Sunderland}
+
+Dexter's entrepreneurship, which has helped it get a share of a market previously dominated by two players, will be the key to further growth. The American market is particularly challenging, but a possible strategy is to target distributors to American retailers or a British-based subsidiary of an American parent. Another approach may be to form alliances with like-minded cult fashion or sports outlets and attract a slice of the US market open to trying new products.
+
+\textbf{D. Melanie Laconte}
+
+Dexter intends to increase its market share, and one way of doing this is to introduce new products, perhaps aimed at women, into its existing range. However, its managers must be aware that the women's grooming market is crowded, and that to extend here they must remain loyal to the values of their existing range while still proving attractive to the new sector. They need to take a hard look at how to generate demand; so far it's worked well through word of mouth but the average American buyer expects a huge advertising campaign.
+
+\medskip
+\noindent Example
+
+\noindent Statement\quad Although Dexter can probably extend its range, finding enough capital will be difficult.\\
+Answer: B)\\
+\makebox[0.24\linewidth][l]{A) Joe Hutchinson}%
+\makebox[0.22\linewidth][l]{B) Dan Valero}%
+\makebox[0.27\linewidth][l]{C) James Sunderland}%
+\makebox[0.25\linewidth][l]{D) Melanie Laconte}
+
+\begin{enumerate}[label=\arabic*., start=21]
+
+\item
+\begin{examq}
+Dexter needs to think carefully about the brand image of its products.\\
+\makebox[0.24\linewidth][l]{A) Joe Hutchinson}%
+\makebox[0.22\linewidth][l]{B) Dan Valero}%
+\makebox[0.27\linewidth][l]{C) James Sunderland}%
+\makebox[0.25\linewidth][l]{D) Melanie Laconte}
+\end{examq}
+
+\item
+\begin{examq}
+Supplying niche retailers could give Dexter access to a new group of customers.\\
+\makebox[0.24\linewidth][l]{A) Joe Hutchinson}%
+\makebox[0.22\linewidth][l]{B) Dan Valero}%
+\makebox[0.27\linewidth][l]{C) James Sunderland}%
+\makebox[0.25\linewidth][l]{D) Melanie Laconte}
+\end{examq}
+
+\item
+\begin{examq}
+Dexter should consider working with a company experienced in advertising on a large scale.\\
+\makebox[0.24\linewidth][l]{A) Joe Hutchinson}%
+\makebox[0.22\linewidth][l]{B) Dan Valero}%
+\makebox[0.27\linewidth][l]{C) James Sunderland}%
+\makebox[0.25\linewidth][l]{D) Melanie Laconte}
+\end{examq}
+
+\item
+\begin{examq}
+Increasing the margin on the current range is an area Dexter should concentrate on.\\
+\makebox[0.24\linewidth][l]{A) Joe Hutchinson}%
+\makebox[0.22\linewidth][l]{B) Dan Valero}%
+\makebox[0.27\linewidth][l]{C) James Sunderland}%
+\makebox[0.25\linewidth][l]{D) Melanie Laconte}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section Three}
+
+\textbf{\textit{Directions:}} \textit{Read the definitions of types of logical fallacy, and answer the questions.}
+
+\begin{enumerate}[label=\arabic*., start=25]
+
+\item
+\begin{examq}
+A \underline{slippery slope} argument, in logic, is a consequentiality logical device in which a party asserts that a relatively small first step leads to a chain of related events culminating in some significant (usually negative) effect, much like an object given a small push over the edge of a slope sliding all the way to the bottom.
+
+Which of the following provides a typical example of a slippery slope?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Lots of people bought this album, so it must be good.
+\item Ever since feminists began attacking our popular culture, the moral foundation of our society has been weakened; the divorce rate, for example, continues to rise.
+\item The US shouldn't get involved militarily in other countries. Once the government sends in a few troops, it will then send in thousands to die.
+\item You are the worst of the classmates; therefore, what you say is incredible.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\underline{Correlation Implies Causation Fallacy} is otherwise known as Cum Hoc Ergo Propter Hoc. This is a fallacy in which the person making the argument connects two events which happen sequentially and assumes that one caused the other.
+
+Which of the following provides a typical example of \textit{Correlation Implies Causation Fallacy}?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item If aliens didn't steal my newspaper, who did?
+\item I saw a magpie and ten minutes later, I crashed my car, therefore, magpies are bad luck.
+\item Well, Isaac Newton believed in Alchemy, do you think you know more than Isaac Newton?
+\item We cannot let women drive cars because people in godless countries let their women drive cars.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section Four}
+
+\textbf{\textit{Directions:}} \textit{Read the texts, and answer the question according to each text.}
+
+\begin{enumerate}[label=\arabic*., start=27]
+
+\item
+\begin{examq}
+It's frustrating to miss an exit on the motorway. Usually it means going several miles out of your way. You have to drive to the next exit, however far that is, and double back on yourself. If your luck is anything like mine, you'll end up stuck in traffic going the opposite way, knowing it could have all been avoided if you had paid attention! Perhaps you feel you've had to recover lost ground lately? Don't despair. You're entering the next phase of your journey. Your GPS has recalculated, your path is set, and the route ahead is fast and clear.
+
+What type of text is this?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item An advertisement for cars.
+\item A personal horoscope.
+\item A guidance for drivers.
+\item A written warning.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Astronauts flying into space experience tremendous G Force as they accelerate towards weightlessness. The G force lasts for several minutes and the physical nature of their bodies changes significantly. Once they cross a line about 120 kilometres above earth, the pressure is released and the astronauts enter a relaxing weightless world.
+
+What type of text is the passage?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Advertisement for NASA
+\item Fiction story
+\item Warning note to go slower in rockets
+\item Informational passage
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+As a rule the dancing mouse is considerably smaller than the common mouse. All the dancing mice have black eyes and are smaller as well as weaker than the common gray house mouse. The weakness, indicated by their inability to hold up their own weight or to cling to an object, curiously enough does not manifest itself in their dancing; in this they are tireless. Frequently they run in circles or whirl about with astonishing rapidity for several minutes at a time.
+
+The best definition of ``manifest'' is
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item emphasize
+\item prove
+\item discover
+\item show
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+One thing about online dating is that you are dealing with a digital persona made of words and images (and possibly some online voice or video chats before you meet in the flesh). When you spend time with someone in the company of others, you can learn a lot about his attitude and personality, such as how he treats the waiter in a restaurant or whether he gives money to a homeless person on the street.
+
+What is the best title for this text?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Advantages of online dating
+\item Negatives of online dating
+\item Disadvantages of the Internet
+\item Inconvenience caused by online dating
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\section*{Part II\quad Facts to know}
+
+\textbf{\textit{Direction:}} \textit{There are incomplete sentences in this part. For each sentence there are four choices marked A), B), C) and D). Choose the ONE that best completes the sentence.}
+
+\begin{enumerate}[label=\arabic*., start=31]
+
+\item
+\begin{examq}
+Among the great Middle English poets, \underline{\hspace{1.4cm}} is known for his production of The Canterbury Tales.\\
+\makebox[0.47\linewidth][l]{A) Geoffrey Chaucer}%
+\makebox[0.47\linewidth][l]{B) Edmund Spenser}\\
+\makebox[0.47\linewidth][l]{C) John Milton}%
+\makebox[0.47\linewidth][l]{D) Robert Burns}
+\end{examq}
+
+\item
+\begin{examq}
+The ancestors of the English and the founders of England are \underline{\hspace{1.4cm}}.\\
+\makebox[0.47\linewidth][l]{A) The Anglo-Saxons}%
+\makebox[0.47\linewidth][l]{B) The Normans}\\
+\makebox[0.47\linewidth][l]{C) The Vikings}%
+\makebox[0.47\linewidth][l]{D) The Romans}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following is not written by the English novelist, Jane Austen?\\
+\makebox[0.47\linewidth][l]{A) Emma.}%
+\makebox[0.47\linewidth][l]{B) Mansfield Park.}\\
+\makebox[0.47\linewidth][l]{C) Sense and Sensibility.}%
+\makebox[0.47\linewidth][l]{D) The Great Gatsby}
+\end{examq}
+
+\item
+\begin{examq}
+Who wrote \textit{Paradise Lost}?\\
+\makebox[0.47\linewidth][l]{A) Jonathan Swift}%
+\makebox[0.47\linewidth][l]{B) John Milton}\\
+\makebox[0.47\linewidth][l]{C) Bernard Shaw}%
+\makebox[0.47\linewidth][l]{D) John Keats}
+\end{examq}
+
+\item
+\begin{examq}
+The annual \underline{\hspace{1.4cm}} between Oxford and Cambridge universities on the river Thames is, however, one of the most popular sporting events of the year.\\
+\makebox[0.47\linewidth][l]{A) Motor-cycling Race}%
+\makebox[0.47\linewidth][l]{B) Boat Race}\\
+\makebox[0.47\linewidth][l]{C) Swimming Race}%
+\makebox[0.47\linewidth][l]{D) Waterball Race}
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{1.4cm}} is Maugham's best-known work that is also regarded as his autobiographical novel.\\
+\makebox[0.47\linewidth][l]{A) The Razor's Edge}%
+\makebox[0.47\linewidth][l]{B) The Moon and Sixpence}\\
+\makebox[0.47\linewidth][l]{C) Cakes and Ale}%
+\makebox[0.47\linewidth][l]{D) Of Human Bondage}
+\end{examq}
+
+\item
+\begin{examq}
+Francis Bacon is not only a great \underline{\hspace{1.4cm}}, but also the founder of modern science.\\
+\makebox[0.23\linewidth][l]{A) poet}%
+\makebox[0.23\linewidth][l]{B) essayist}%
+\makebox[0.25\linewidth][l]{C) dramatist}%
+\makebox[0.23\linewidth][l]{D) novelist}
+\end{examq}
+
+\item
+\begin{examq}
+The novel \textit{Pride and Prejudice} by Jane Austen mainly centres round the relationship between \underline{\hspace{1.4cm}}.\\
+\makebox[0.47\linewidth][l]{A) Mr. Bennet and Mrs. Bennet}%
+\makebox[0.47\linewidth][l]{B) Sir William and Lucas}\\
+\makebox[0.47\linewidth][l]{C) Bingley and Jane}%
+\makebox[0.47\linewidth][l]{D) Darcy and Elizabeth}
+\end{examq}
+
+\item
+\begin{examq}
+\underline{\hspace{1.4cm}} is NOT one of the four great tragedies of Shakespeare.\\
+\makebox[0.47\linewidth][l]{A) Othello}%
+\makebox[0.47\linewidth][l]{B) Romeo and Juliet}\\
+\makebox[0.47\linewidth][l]{C) King Lear}%
+\makebox[0.47\linewidth][l]{D) Macbeth}
+\end{examq}
+
+\item
+\begin{examq}
+The Pilgrims were able to survive in America because \underline{\hspace{1.4cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item they received help from the Indians
+\item they were supported by rich companies
+\item they had signed the Mayflower Compact
+\item many ships brought them food from England
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Writers of the second postwar era self-consciously acknowledged that they were \underline{\hspace{1.4cm}}.\\
+\makebox[0.47\linewidth][l]{A) a Jazz Generation}%
+\makebox[0.47\linewidth][l]{B) a Lost Generation}\\
+\makebox[0.47\linewidth][l]{C) a Beat Generation}%
+\makebox[0.47\linewidth][l]{D) none of the above}
+\end{examq}
+
+\item
+\begin{examq}
+In 1862, President Lincoln exclaimed, ``So you are the little woman who wrote the book that started this great war!'' The book refers to \underline{\hspace{1.4cm}}.\\
+\makebox[0.47\linewidth][l]{A) Beloved}%
+\makebox[0.47\linewidth][l]{B) The Adventures of Tom Sawyer}\\
+\makebox[0.47\linewidth][l]{C) Uncle Tom's Cabin}%
+\makebox[0.47\linewidth][l]{D) Gone with the Wind}
+\end{examq}
+
+\item
+\begin{examq}
+Who wrote \textit{Waiting for Godot}?\\
+\makebox[0.24\linewidth][l]{A) Martin Amis}%
+\makebox[0.25\linewidth][l]{B) Samuel Beckett}%
+\makebox[0.24\linewidth][l]{C) Harold Pinter}%
+\makebox[0.23\linewidth][l]{D) John Berger}
+\end{examq}
+
+\item
+\begin{examq}
+The areas of three faces of a rectangular solid are 12, 15 and 20. What is the volume of the rectangular solid?\\
+\makebox[0.23\linewidth][l]{A) 30}%
+\makebox[0.23\linewidth][l]{B) 60}%
+\makebox[0.23\linewidth][l]{C) 900}%
+\makebox[0.23\linewidth][l]{D) 3600}
+\end{examq}
+
+\item
+\begin{examq}
+A market analyst estimated that 1.9 million smart watches were sold in 2013 and 6.8 million smart watches were sold in 2014. In 2015 the analyst predicted that the percent increase in the number sold from 2014 to 2015 would be half of the percent increase in the number sold from 2013 to 2014. Approximately how many smart watches were predicted by the analyst to be sold in 2015?\\
+\makebox[0.23\linewidth][l]{A) 9.3 million}%
+\makebox[0.23\linewidth][l]{B) 12.2 million}%
+\makebox[0.23\linewidth][l]{C) 15.6 million}%
+\makebox[0.23\linewidth][l]{D) 19.0 million}
+\end{examq}
+
+\end{enumerate}
+
+\section*{Part III\quad Vocabulary in use}
+
+\subsection*{Section One}
+
+\textbf{\textit{Direction:}} \textit{There are incomplete sentences in this part. For each sentence there are four choices marked A, B, C and D. Choose the ONE that best completes the sentence.}
+
+\begin{enumerate}[label=\arabic*., start=46]
+
+\item
+\begin{examq}
+Some diseases are \underline{\hspace{1.4cm}} by certain water animals.\\
+\makebox[0.23\linewidth][l]{A) transplanted}%
+\makebox[0.23\linewidth][l]{B) transformed}%
+\makebox[0.23\linewidth][l]{C) transported}%
+\makebox[0.23\linewidth][l]{D) transmitted}
+\end{examq}
+
+\item
+\begin{examq}
+She cooked the meat for a long time so as to make it \underline{\hspace{1.4cm}} enough to eat.\\
+\makebox[0.23\linewidth][l]{A) mild}%
+\makebox[0.23\linewidth][l]{B) slight}%
+\makebox[0.23\linewidth][l]{C) light}%
+\makebox[0.23\linewidth][l]{D) tender}
+\end{examq}
+
+\item
+\begin{examq}
+Putting in a new window will \underline{\hspace{1.4cm}} cutting away part of the roof.\\
+\makebox[0.23\linewidth][l]{A) include}%
+\makebox[0.23\linewidth][l]{B) involve}%
+\makebox[0.23\linewidth][l]{C) contain}%
+\makebox[0.23\linewidth][l]{D) comprise}
+\end{examq}
+
+\item
+\begin{examq}
+Steve Jobs, the head of the Apple, was from the beginning, a(n) \underline{\hspace{1.4cm}} thinker who was always one step ahead of his competitors.\\
+\makebox[0.23\linewidth][l]{A) innovative}%
+\makebox[0.23\linewidth][l]{B) supportive}%
+\makebox[0.23\linewidth][l]{C) imperative}%
+\makebox[0.23\linewidth][l]{D) interrogative}
+\end{examq}
+
+\item
+\begin{examq}
+The unexpected resignation of the beloved chairman of the board came like a bolt from \underline{\hspace{1.4cm}}.\\
+\makebox[0.23\linewidth][l]{A) the sky}%
+\makebox[0.23\linewidth][l]{B) above}%
+\makebox[0.23\linewidth][l]{C) the blue}%
+\makebox[0.23\linewidth][l]{D) heaven}
+\end{examq}
+
+\item
+\begin{examq}
+If you're going to run for mayor, just make sure there are no \underline{\hspace{1.4cm}} in the cupboard! You know what the press are like.\\
+\makebox[0.23\linewidth][l]{A) moths}%
+\makebox[0.23\linewidth][l]{B) skeletons}%
+\makebox[0.23\linewidth][l]{C) ghosts}%
+\makebox[0.23\linewidth][l]{D) dirt}
+\end{examq}
+
+\item
+\begin{examq}
+I didn't really mean to say that---it was just a slip of the \underline{\hspace{1.4cm}}\\
+\makebox[0.23\linewidth][l]{A) mouth}%
+\makebox[0.23\linewidth][l]{B) jaw}%
+\makebox[0.23\linewidth][l]{C) tongue}%
+\makebox[0.23\linewidth][l]{D) lip}
+\end{examq}
+
+\item
+\begin{examq}
+Not getting that teaching job in Florida was \underline{\hspace{1.4cm}} in disguise. The school was destroyed by a hurricane the very same week I was due to start.\\
+\makebox[0.23\linewidth][l]{A) the luck}%
+\makebox[0.23\linewidth][l]{B) a devil}%
+\makebox[0.23\linewidth][l]{C) a blessing}%
+\makebox[0.23\linewidth][l]{D) the evil}
+\end{examq}
+
+\item
+\begin{examq}
+So many times I have felt a sadness when exposed to modern children so \underline{\hspace{1.4cm}} the electronic media that they have little awareness of the marvelous world to be discovered in books.\\
+\makebox[0.23\linewidth][l]{A) merged in}%
+\makebox[0.23\linewidth][l]{B) focused with}%
+\makebox[0.25\linewidth][l]{C) oppressed with}%
+\makebox[0.23\linewidth][l]{D) immersed in}
+\end{examq}
+
+\item
+\begin{examq}
+--- I'm going for an interview for a job tomorrow.\\
+--- Good luck! I'll \underline{\hspace{1.4cm}} for you.\\
+\makebox[0.47\linewidth][l]{A) keep my fingers crossed}%
+\makebox[0.47\linewidth][l]{B) shrug my shoulders}\\
+\makebox[0.47\linewidth][l]{C) hold hand in hand}%
+\makebox[0.47\linewidth][l]{D) be all ears}
+\end{examq}
+
+\item
+\begin{examq}
+With no natural \underline{\hspace{1.4cm}} in the island, the herd increased rapidly.\\
+\makebox[0.23\linewidth][l]{A) probe}%
+\makebox[0.23\linewidth][l]{B) proton}%
+\makebox[0.23\linewidth][l]{C) portray}%
+\makebox[0.23\linewidth][l]{D) predator}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section Two}
+
+\textbf{\textit{Directions:}} \textit{Read these sentences carefully and figure out the definitions of the underlined words in context.}
+
+\begin{enumerate}[label=\arabic*., start=57]
+
+\item
+\begin{examq}
+The French soldiers were unable to \underline{pacify} the Ivory Coast rebellion; if anything, the rebels were increasing in both strength and violence.\\
+\textit{The word \underline{pacify} is closest in meaning to}\\
+\makebox[0.23\linewidth][l]{A) challenge}%
+\makebox[0.23\linewidth][l]{B) excite}%
+\makebox[0.23\linewidth][l]{C) calm}%
+\makebox[0.23\linewidth][l]{D) portray}
+\end{examq}
+
+\item
+\begin{examq}
+The coach observed his team's \underline{bizarre} behavior and concluded that the players were suffering from dehydration.\\
+\textit{The word \underline{bizarre} is closest in meaning to}\\
+\makebox[0.47\linewidth][l]{A) ordinary}%
+\makebox[0.47\linewidth][l]{B) group}\\
+\makebox[0.47\linewidth][l]{C) appropriate}%
+\makebox[0.47\linewidth][l]{D) unusual}
+\end{examq}
+
+\item
+\begin{examq}
+The British \underline{aristocracy} doesn't generally have a way with ordinary people. Princess Diana was a spectacular exception to that rule.\\
+\textit{The word \underline{aristocracy} is closest in meaning to}\\
+\makebox[0.47\linewidth][l]{A) theater}%
+\makebox[0.47\linewidth][l]{B) nobility}\\
+\makebox[0.47\linewidth][l]{C) kings}%
+\makebox[0.47\linewidth][l]{D) folks}
+\end{examq}
+
+\item
+\begin{examq}
+Joan of Arc was \underline{valiant} to the end, refusing to show any fear as men with torches prepared to burn her at the stake.\\
+\textit{The word \underline{valiant} is closest in meaning to}\\
+\makebox[0.47\linewidth][l]{A) mad}%
+\makebox[0.47\linewidth][l]{B) brave}\\
+\makebox[0.47\linewidth][l]{C) quiet}%
+\makebox[0.47\linewidth][l]{D) outraged}
+\end{examq}
+
+\item
+\begin{examq}
+A snowfall consists of myriads of \underline{minute} ice crystals that fall to the ground in the form of frozen precipitation.\\
+\textit{The word \underline{minute} is closest in meaning to}\\
+\makebox[0.47\linewidth][l]{A) tiny}%
+\makebox[0.47\linewidth][l]{B) quick}\\
+\makebox[0.47\linewidth][l]{C) clear}%
+\makebox[0.47\linewidth][l]{D) sharp}
+\end{examq}
+
+\item
+\begin{examq}
+I'm worried that a lack of suitable qualifications will \underline{hinder} my search for a job.\\
+\textit{The definition of \underline{hinder} in context is ``help someone or something''}\\
+\makebox[0.47\linewidth][l]{A) correct}%
+\makebox[0.47\linewidth][l]{B) incorrect}
+\end{examq}
+
+\item
+\begin{examq}
+Research was going well, but there was a risk that cuts in funding would \underline{jeopardize} the entire project. \textit{The definition of \underline{jeopardize} in context is ``to risk damaging or destroying something important''.}\\
+\makebox[0.47\linewidth][l]{A) correct}%
+\makebox[0.47\linewidth][l]{B) incorrect}
+\end{examq}
+
+\item
+\begin{examq}
+Although several species of turtle can be found in relatively cool seas, warm water provides the \underline{optimal} conditions for breeding.\\
+\textit{The definition of \underline{optimal} in context is ``the best or most suitable within a range of possibilities''}\\
+\makebox[0.47\linewidth][l]{A) correct}%
+\makebox[0.47\linewidth][l]{B) incorrect}
+\end{examq}
+
+\item
+\begin{examq}
+Most modern furniture is functional but not especially \underline{aesthetic}, especially when compared with some of the beautiful and elegant designs of the past.\\
+\textit{The definition of \underline{aesthetic} in context is ``cheap but comfortable.''}\\
+\makebox[0.47\linewidth][l]{A) correct}%
+\makebox[0.47\linewidth][l]{B) incorrect}
+\end{examq}
+
+\end{enumerate}
+
+\section*{Part IV\quad Listen and remember}
+
+\ExamNote{原卷听力音频及录音稿缺失，仅保留印刷试题与选项。}
+
+\subsection*{Section A\quad Conversations}
+
+\textbf{\textit{Directions:}} \textit{You will hear 8 short conversations and 3 longer conversations. At the end of each, a question will be asked. The conversation and the question will be spoken only ONCE. After each question, there will be a pause, during which you must read the four choices marked A), B), C) and D), and decide which is the best answer.}
+
+\subsubsection*{Short Conversations}
+
+\begin{enumerate}[label=\arabic*., start=66]
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Run in town.
+\item Go shopping on the Internet.
+\item Buy shoes from post.
+\item Find an easier place to jog.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item He thought Harry would be the winner.
+\item He didn't expect Harry to win the prize.
+\item He expected Harry to refuse the award.
+\item He thought there wouldn't be any awards.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item To make an excellent presentation.
+\item To experience the presentation herself.
+\item To play a game when others are discussing.
+\item To listen to others' discussing.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It takes only two hours to arrive at the shoe store by car.
+\item The Molly Shoe Store was closed two hours ago.
+\item The man asked the woman to wait for two hours.
+\item The couple has just visited the shoe store.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Take part in the experiment with Charles.
+\item Lock the door of the lab tomorrow morning.
+\item Return home without locking the door.
+\item Finish the experiment before going home.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item He can finish the model within a week.
+\item It is impossible to build his model.
+\item There is no need to make preparation.
+\item Catherine is more capable than him.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\makebox[0.23\linewidth][l]{A) \$500}%
+\makebox[0.23\linewidth][l]{B) \$125}%
+\makebox[0.23\linewidth][l]{C) \$25}%
+\makebox[0.23\linewidth][l]{D) \$200}
+\end{examq}
+
+\item
+\begin{examq}
+\makebox[0.23\linewidth][l]{A) a hostess}%
+\makebox[0.23\linewidth][l]{B) a mother}%
+\makebox[0.23\linewidth][l]{C) a bridesmaid}%
+\makebox[0.23\linewidth][l]{D) a bride}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Long Conversation 1}
+
+\begin{enumerate}[label=\arabic*., start=74]
+
+\item
+\begin{examq}
+What is Cindy's opinion on happiness?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item People shouldn't always ask what happiness is.
+\item Happiness is a state of mind.
+\item Happiness is closely related to materials.
+\item It's difficult to obtain happiness.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+According to the man, why can't some people feel happy?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item They only cherish the material things.
+\item They don't feel being loved.
+\item They get used to what they have.
+\item They have no dreams.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What kind of gifts will make Cindy feel happy?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Gifts that are very expensive.
+\item Gifts that are beautiful.
+\item Gifts that are carefully chosen.
+\item Gifts that can't be easily broken.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following statements may Cindy agree with?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item People should feel sorry for what they can't have.
+\item People will feel happy if they do better than what they expected.
+\item People ought to value what they haven't got.
+\item People should always feel happy in their lifetime.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Long Conversation 2}
+
+\begin{enumerate}[label=\arabic*., start=78]
+
+\item
+\begin{examq}
+What are the speakers mainly discussing?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item A chemistry assignment.
+\item A study their chemistry professor did.
+\item A course the woman is taking.
+\item A job possibility.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What does the job opening involve?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Helping one's study on learning style.
+\item Leading the students to find a good job.
+\item Mastering an ability to write a lab report.
+\item Studying some people who are good at hearing.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Why is the woman interested in working with Professor Smith?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item She wants to quit her job in the chemistry lab.
+\item She wants to get practical experience.
+\item She's interested in becoming a psychology major.
+\item She wants to earn extra money.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What will the speakers probably do next?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Write their lab reports.
+\item Find out Professor Smith's schedule.
+\item Interview some high school students.
+\item Finish their chemistry experiment.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Long Conversation 3}
+
+\begin{enumerate}[label=\arabic*., start=82]
+
+\item
+\begin{examq}
+What is one word to describe the father's opinion about the movie's storyline?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Absurd.
+\item Fantastic.
+\item Exciting.
+\item Thought-provoking.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Whose performance do father and daughter agree upon in the movie?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item The captain.
+\item The communications officer.
+\item The doctor.
+\item The frog people.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What part of the movie does the father strongly disagree about with his daughter?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item The photography.
+\item The soundtrack.
+\item The acting.
+\item The special sound effects.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Where does this conversation take place?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item At the speakers' home.
+\item At a neighbor's house.
+\item At a movie theater.
+\item On an airplane.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section B\quad News Reports}
+
+\textbf{Directions:} \textit{In this section, you will hear 3 news reports. Each news report will be spoken ONCE. After that, you must choose the best answer from the four choices marked A), B), C) and D).}
+
+\subsubsection*{News Report 1}
+
+\begin{enumerate}[label=\arabic*., start=86]
+
+\item
+\begin{examq}
+What happened to the bus?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It broke down somewhere in Bavaria.
+\item It crashed into a truck.
+\item It was attacked by some terrorists.
+\item It was stopped by the police because of speeding.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+How many passengers were on board the bus?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item 31.
+\item 17.
+\item 89.
+\item 46.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What is the cause of the accident?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item The truck driver fell asleep while driving.
+\item Not mentioned.
+\item The bus driver was speeding.
+\item The foggy weather.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{News Report 2}
+
+\begin{enumerate}[label=\arabic*., start=89]
+
+\item
+\begin{examq}
+What happened to Margaret?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item She was knighted at the age of 90.
+\item She often took a walk in her garden to kill time.
+\item She climbed stairs during lockdown.
+\item She summited Suilven 282 times when she was young.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Which one is NOT true according to the news?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Margaret has artificial knees.
+\item Margaret decided to do this again before November.
+\item Margaret ate chocolate to gain energy.
+\item Margaret didn't expect people to donate a large sum of money.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+How much did Margaret manage to get from online donation?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item More than \$500,000.
+\item More than \$40 million.
+\item \$30,000.
+\item \$13,000.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{News Report 3}
+
+\begin{enumerate}[label=\arabic*., start=92]
+
+\item
+\begin{examq}
+What is the news about?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Malaysia didn't allow a new Disneyland in Kuala Lumpur.
+\item Malaysia banned Disney movie characters from schoolbooks.
+\item Malaysia demanded that certain scenes be cut from a movie.
+\item Malaysia demanded that a certain book not be sold in stores.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Why did Malaysia take this action?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Because of a gay character in a movie.
+\item Because of a gay character in a book.
+\item Because of a problem character at the new Disneyland theme park.
+\item Because of the popularity of a Disney character
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What is the penalty for homosexuality in Malaysia?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item A 20,000-dollar fine.
+\item Losing one's travel visa.
+\item Up to 20 years in prison.
+\item Up to one year in jail.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsection*{Section C\quad Passages}
+
+\textbf{Directions:} \textit{In this section, you will hear 3 short passages. Each passage will be spoken only ONCE. After that you must choose the best answer from the four choices marked A), B), C) and D).}
+
+\subsubsection*{Passage 1}
+
+\begin{enumerate}[label=\arabic*., start=95]
+
+\item
+\begin{examq}
+What was Paris famous for at the beginning of the 17th century?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Urban space.
+\item Medieval castles.
+\item Modern features.
+\item Separate monuments.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+When was the Parisian model for urban space invented?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item In the 16th century.
+\item In the 17th century.
+\item In the 18th century.
+\item In the 19th century.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following is true about Paris?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It was the first city to build public parks.
+\item It was the first walking city in the world.
+\item It was the first city to introduce theaters.
+\item It was the first city to remove its fortifications.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+What can we learn about Paris in the 17th century from the passage?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item It started to become the capital of fashion.
+\item It was not as beautiful and exciting as it is today.
+\item It gave people reasons to go to their dream destination.
+\item It changed people's idea about what urban life was like.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Passage 2}
+
+\begin{enumerate}[label=\arabic*., start=99]
+
+\item
+\begin{examq}
+People in Latin America wear something \underline{\hspace{1.4cm}} to express hopes for wealth in the New Year.\\
+\makebox[0.23\linewidth][l]{A) new}%
+\makebox[0.23\linewidth][l]{B) red}%
+\makebox[0.23\linewidth][l]{C) white}%
+\makebox[0.23\linewidth][l]{D) yellow}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following fruits might symbolize good luck for the New Year in the Philippines?\\
+\makebox[0.23\linewidth][l]{A) Bananas.}%
+\makebox[0.24\linewidth][l]{B) Strawberries.}%
+\makebox[0.25\linewidth][l]{C) Watermelons.}%
+\makebox[0.23\linewidth][l]{D) Star fruit.}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following New Year's traditions signals friendship in Denmark?\\
+\makebox[0.47\linewidth][l]{A) Throwing old dishes.}%
+\makebox[0.47\linewidth][l]{B) Wearing something red.}\\
+\makebox[0.47\linewidth][l]{C) Wearing something white.}%
+\makebox[0.47\linewidth][l]{D) Eating round fruits.}
+\end{examq}
+
+\item
+\begin{examq}
+Which of the following is NOT mentioned as one's own New Year's tradition?
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item Watching TV at home.
+\item Staying up all night.
+\item Getting-together with family and friends.
+\item Running and shouting outside.
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\subsubsection*{Passage 3}
+
+\begin{enumerate}[label=\arabic*., start=103]
+
+\item
+\begin{examq}
+According to the passage, one of the activities to ``relax'' could be \underline{\hspace{1.4cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item protecting wild animals
+\item spending time with your family
+\item learning how to read an academic paper
+\item learning how to do gardening
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+As for the letter ``E'', one of the ways to reduce stress is to \underline{\hspace{1.4cm}}.
+\begin{enumerate}[label=\Alph*), itemsep=1pt, topsep=2pt]
+\item do better than the others
+\item fulfill high ambitions in one's work
+\item set reasonable goals for oneself
+\item start with a relatively low aim
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+According to the passage, to reduce stress has something to do with the following EXCEPT \underline{\hspace{1.4cm}}.\\
+\makebox[0.24\linewidth][l]{A) one's position}%
+\makebox[0.24\linewidth][l]{B) one's interest}%
+\makebox[0.23\linewidth][l]{C) one's health}%
+\makebox[0.23\linewidth][l]{D) one's mood}
+\end{examq}
+
+\end{enumerate}
+
+\end{document}

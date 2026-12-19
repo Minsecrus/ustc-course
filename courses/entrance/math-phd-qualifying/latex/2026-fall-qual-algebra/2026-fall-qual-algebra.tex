@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年秋季学期博士生资格考试代数试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0.9em, topsep=0.6em]
+\item
+\begin{examq}
+设 $G$ 为有限 $p$-群，$|G| = p^n$，其中 $p$ 为素数、$n \ge 1$。称真子群 $H < G$ 为 $G$ 的极大子群，若不存在子群 $K$ 使得 $H < K < G$；等价地，包含 $H$ 的子群只有 $H$ 与 $G$。定义 $G$ 的 Frattini 子群为 $\Phi(G) = \bigcap_{H\text{ 为 }G\text{ 的极大子群}} H$。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.4em, topsep=0.4em]
+\item 证明：$\Phi(G)$ 是 $G$ 的正规子群。
+\item 证明：$G/\Phi(G)$ 是初等 Abel $p$-群，即 $G/\Phi(G)$ 为 Abel 群，且其中每个非单位元的阶均为 $p$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+分别判断是否存在阶数为 $120$ 和 $180$ 的非交换有限单群；若存在，给出存在性的证明。
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.4em, topsep=0em]
+\item 设 $A, B, C$ 均为有限生成 Abel 群。证明有限生成 Abel 群的消去律：若 $A \oplus B \cong A \oplus C$，则 $B \cong C$。
+\item 设 $G$ 为有限 Abel 群。
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=0.3em, topsep=0.3em]
+\item 证明：对任意正整数 $d \mid |G|$，都存在 $G$ 的子群 $H \le G$，使得 $|H| = d$。
+\item 说明上述结论对一般有限群并不成立：举出一个有限非 Abel 群 $G$ 和一个正整数 $d \mid |G|$，使得 $G$ 不存在阶为 $d$ 的子群，并证明你的结论。
+\end{enumerate}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $(R, \mathfrak{m})$ 为交换含幺的 Noether 局部环，其中 $\mathfrak{m}$ 是 $R$ 的唯一极大理想。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.4em, topsep=0.4em]
+\item 设 $M$ 为有限生成 $R$-模。证明：若 $\mathfrak{m}M = M$，则 $M = 0$。
+\item 证明：任意有限生成投射 $R$-模都是自由 $R$-模。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+分别判断整环 $\Z[\sqrt{-2}]$ 与 $\Z[\sqrt{-5}]$ 是否为唯一分解整环（UFD），并证明你的结论。
+\end{examq}
+
+\item
+\begin{examq}
+设 $p$ 为素数，$n \ge 1$。记 $N(n, p)$ 为有限域 $\mathbb{F}_p$ 上首一的 $n$ 次不可约多项式的个数。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.4em, topsep=0.4em]
+\item 证明 $N(n, p) = \frac{1}{n} \sum_{d \mid n} \mu(d)\, p^{n/d}$。
+\item 计算 $\mathbb{F}_2$ 上首一的四次不可约多项式的个数。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $p$ 为素数，记第 $p$ 个圆分多项式为 $\Phi_p(x) = 1 + x + x^2 + \cdots + x^{p-1} \in \Z[x]$。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=0.4em, topsep=0.4em]
+\item 证明：$\Phi_p(x)$ 在 $\Q[x]$ 中不可约。
+\item 求 $\Phi_p(x)$ 在 $\Q$ 上的分裂域，并确定该分裂域相对于 $\Q$ 的 Galois 群。
+\item 证明：对任意正整数 $n$，都存在次数为 $n$ 的 Abel Galois 扩张 $K/\Q$。可使用如下事实：对任意正整数 $n$，存在素数 $p$ 使得 $n \mid (p - 1)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $k = \mathbb{F}_q$ 为有限域，$K/k$ 为次数为 $n$ 的有限扩张。证明：$K/k$ 是 Galois 扩张，并且 $\operatorname{Gal}(K/k)$ 是循环群，由 Frobenius 自同构 $\operatorname{Frob}_q : K \to K$，$x \mapsto x^q$ 生成。
+\end{examq}
+
+\pagebreak
+\item
+\begin{examq}
+证明蛇形引理。具体地，设下图为 Abel 群（或同一环上的模）之间的交换图，且两行均为短正合列：
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+0 \rar & A' \rar{u'} \dar[swap]{\alpha} & B' \rar{v'} \dar[swap]{\beta} & C' \rar \dar[swap]{\gamma} & 0 \\
+0 \rar & A \rar{u} & B \rar{v} & C \rar & 0\rlap{.}
+\end{tikzcd}
+\]
+证明存在自然的连接同态 $\delta : \operatorname{Ker}\gamma \to \operatorname{Coker}\alpha$，使得序列
+\[
+0 \longrightarrow \operatorname{Ker}\alpha \longrightarrow \operatorname{Ker}\beta \longrightarrow \operatorname{Ker}\gamma \xrightarrow{\;\delta\;} \operatorname{Coker}\alpha \longrightarrow \operatorname{Coker}\beta \longrightarrow \operatorname{Coker}\gamma \longrightarrow 0
+\]
+正合。
+\end{examq}
+\end{enumerate}
+
+\end{document}

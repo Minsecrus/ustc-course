@@ -1,0 +1,212 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2003–2004 学年数学物理方程（A）期末试卷}
+
+\section*{一、（20 分）}
+\begin{examq}
+解定解问题：
+\[
+\begin{cases}
+\Delta_2 u = 0, \\
+u(r,\theta)\big|_{r=1} = 1 + \cos\theta + \cos 2\theta.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+$u(r,\theta) = 1 + r\cos\theta + r^2\cos 2\theta$.
+\end{examans}
+
+\section*{二、（20 分）}
+\begin{examq}
+解定解问题：
+\[
+\begin{cases}
+u_{tt} = u_{xx} + 2xt, \\
+u\big|_{x=0} = 0,\ u\big|_{x=1} = -\dfrac{1}{3}t^3, \\
+u\big|_{t=0} = u_t\big|_{t=0} = 0.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+\[
+u(t,x) = -\frac{1}{3}xt^3 + \frac{4}{\pi^4}\sum_{n=1}^{+\infty} \frac{(-1)^{n+1}}{n^4}(n\pi t - \sin n\pi t)\sin n\pi x.
+\]
+\ExamErrata{令 $v = u + \frac{1}{3}xt^3$ 后方程为 $v_{tt} - v_{xx} = 4xt$，级数前系数应为 $\frac{8}{\pi^4}$}
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+将 $y(x) = x^2 - 1\ (|x| \le 1)$ 按零阶贝塞尔函数展开。
+\end{examq}
+\begin{examans}
+\[
+y(x) = x^2 - 1 = \sum_{n=1}^{+\infty} \frac{-8}{\omega_0^3 J_1(\omega_n)} J_0(\omega_n x).
+\]
+\ExamErrata{分母中 $\omega_0^3$ 应为 $\omega_n^3$，其中 $\omega_n$ 为方程 $J_0(\omega) = 0$ 的第 $n$ 个正根}
+\end{examans}
+
+\section*{四、（20 分）}
+\begin{examq}
+解初值问题：
+\[
+\begin{cases}
+u_t = u_{xx} - 2u_x + u + f(t,x), \\
+u\big|_{t=0} = \varphi(x).
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+\[
+u(t,x) = U(t,x) * \varphi(x) + \int_0^t U(t-\tau,x) * f(\tau,x)\dd\tau,
+\]
+\[
+U(t,x) = \mathcal{F}^{-1}\bigl[\e^{-\lambda^2 + 2\lambda\ii + 1t}\bigr] = \frac{\e^{-\frac{(x-2t)^2}{4t}}}{2\sqrt{\pi t}}.
+\]
+\ExamErrata{指数中应补括号写为 $(-\lambda^2 + 2\lambda\ii + 1)t$；最终结果漏乘因子 $\e^t$，应为 $U(t,x) = \dfrac{\e^{t - \frac{(x-2t)^2}{4t}}}{2\sqrt{\pi t}}$}
+\end{examans}
+
+\section*{五、（10 分）}
+\begin{examq}
+用 $V$ 表示区域：$\{x^2 + y^2 + z^2 < 1,\ z > 0\}$，$S$ 表示 $V$ 的边界，求
+\[
+\begin{cases}
+\Delta_3 u = 0, \\
+u\big|_S = 0
+\end{cases}
+\]
+的基本解。
+\end{examq}
+\begin{examans}
+在 $V$ 内任取一点 $M_0(\rho,\theta,\phi)$ 放置单位点电荷 $q$，其镜像点电荷分别为
+\[
+M_1\!\left(\frac{1}{\rho},\theta,\phi\right)\ \ -\frac{1}{\rho}q,\qquad
+M_2(\rho,\theta,\pi-\phi)\ \ -q,\qquad
+M_3\!\left(\frac{1}{\rho},\theta,\pi-\phi\right)\ \ +\frac{1}{\rho}q,
+\]
+基本解为
+\[
+U(M;M_0) = \frac{1}{4\pi}\left[\frac{1}{r(M,M_0)} - \frac{1}{\rho r(M,M_1)} - \frac{1}{r(M,M_2)} + \frac{1}{\rho r(M,M_3)}\right].
+\]
+\ExamErrata{若按常规球坐标 $(\rho,\theta,\phi)$（$\theta$ 为极角、$\phi$ 为方位角），关于平面 $z=0$ 的镜像点应为 $M_2(\rho,\pi-\theta,\phi)$、$M_3\bigl(\frac{1}{\rho},\pi-\theta,\phi\bigr)$；若约定 $\phi$ 为极角则原式成立}
+\end{examans}
+
+\section*{六、（10 分）}
+\begin{examq}
+验证：
+\[
+u(t,x) = \int_0^l \phi(\xi) G(t,x;0,\xi)\dd\xi + \int_0^t \dd\tau \int_0^l f(\tau,\xi) G(t,x;\tau,\xi)\dd\xi
+\]
+是定解问题
+\[
+\begin{cases}
+u_t = Lu + f(t,x), \\
+u\big|_{x=0} = u\big|_{x=l} = 0, \\
+u\big|_{t=0} = \phi(x)
+\end{cases}
+\]
+的解。其中 $G(t,x;\tau,\xi) = G(t-\tau,x;\xi)$，$G(0,x;\xi) = \delta(x;\xi)$ 是该定解问题的基本解。
+\end{examq}
+\begin{examans}
+略。
+\end{examans}
+
+\end{document}

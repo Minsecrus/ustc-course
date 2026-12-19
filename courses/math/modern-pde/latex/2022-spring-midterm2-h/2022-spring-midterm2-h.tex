@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2022 年春季学期微分方程 II（H）第二次期中试卷}
+
+$\nu$ always stands for the outward unit normal vector on the boundary.
+
+\section*{1\quad Basic part (19:00--21:30)}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{(Convolution)} Suppose $\eta(x) \in C_0^\infty(B_1)$, $\eta(x) = \begin{cases} C_0 \e^{\frac{1}{|x|^2-1}}, & |x| < 1 \\ 0, & |x| \ge 1 \end{cases}$, such that $\int_{\R^n} \eta(x) \dd x = 1$. Let $f^\epsilon(x) = (\eta^\epsilon * f)(x)$, where $\eta^\epsilon(x) = \epsilon^{-n} \eta\left(\frac{x}{\epsilon}\right)$. Prove that:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item If $f \in C^0(U)$, then for any subset $V \subset\subset U$, we have: $f^\epsilon(x) \to f$ in $V$.
+\item If $f \in L^p_{\mathrm{loc}}(U)$, $1 < p < +\infty$. Prove that: $f^\epsilon(x) \to f$ in $L^p_{\mathrm{loc}}(U)$.
+\item If $f$ is a convex function. Prove that $f^\epsilon(x)$ is also a convex function.
+\item If $f(t) \in C^1_{\mathrm{loc}}(\R)$, $f'(t) \ge 0$. Prove that $f^\epsilon(t)$ is non-decreasing in $\R$.
+\item If $f(t) \in C^0(U)$, $U \subset \R^n$. Prove that:
+\[
+\left|\frac{\partial}{\partial x_i} f^\epsilon(x)\right| \le \frac{C}{\epsilon} \sup_{B(x,\epsilon)} |f|, \qquad
+\left|\frac{\partial}{\partial \epsilon} f^\epsilon(x)\right| \le \frac{C}{\epsilon} \sup_{B(x,\epsilon)} |f|.
+\]
+\ExamErrata{原文写作 $f(t)$，应为 $f(x)$}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Sobolev space)}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item For which $\alpha \in \R$, $n \in \N$ does the function $f(x) = \dfrac{|\ln |x||^\alpha}{|x|^2}$ belong to $H^1(B_{\frac{1}{2}}^n(0))$?
+\item Prove the Trace Theorem: Assume $U$ is bounded and $\partial U$ is $C^1$. Then there exists a bounded linear operator $T : W^{1,p}(U) \to L^p(\partial U)$, such that:
+\begin{enumerate}[label=(\roman*)]
+\item $Tu = u|_{\partial U}$ if $u \in W^{1,p}(U) \cap C(\bar{U})$
+\item $\|Tu\|_{L^p(\partial U)} \le C\|u\|_{W^{1,p}(U)}$, for each $u \in W^{1,p}(U)$, with $C \sim n, p, U$.
+\end{enumerate}
+\item State the Rellich-Kondrachov Compactness Theorem, and apply it to prove the Poincaré's inequality: Let $U$ be a bounded, connected, open subset of $\R^n$, $\partial U$ is $C^1$, $1 \le p \le +\infty$. Then there exists $C \sim n, p, U$, such that
+\[
+\|u - (u)_U\|_{L^p(U)} \le C \|Du\|_{L^p(U)}
+\]
+for each $u \in W^{1,p}(U)$, where $(u)_U = \int_U u(x) \dd x / |U|$.
+\item Assume $1 \le p < \infty$, $U$ is bounded, $u \in W^{1,p}(U)$. Prove that $u^+ \in W^{1,p}(U)$ and
+\[
+Du^+ = \begin{cases}
+Du, & \text{a.e. in } \{u > 0\} \\
+0, & \text{a.e. in } \{u \le 0\}
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Fredholm alternative)}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item Consider the eigenvalue problem:
+\[
+\begin{cases}
+\Delta u + \lambda u = 0 & \text{in } U = [0, \pi] \times [0, \pi] \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+Find the first and the second eigenvalue $\lambda_1, \lambda_2$ and the corresponding eigenfunctions $u_1, u_2$.
+\item Consider the equation:
+\[
+\begin{cases}
+\Delta u + 5u = x - a & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+For which $a \in \R$ does this equation exist at least one solution?
+\item Consider the equation:
+\[
+\begin{cases}
+\Delta u + 3u = x^2 + y^2 & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+Show that there exists a unique solution to this equation, and find the appropriate constant $C$, such that $\|u\|_{L^2(U)} \le C$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Suppose $a_{ij}(x) \in C^1(\bar{U})$, $\partial U \in C^1$, $f \in L^2(U)$, $\lambda |\xi|^2 \le a_{ij}(x)\xi_i \xi_j \le \Lambda |\xi|^2$, $c(x) \in L^\infty(U)$. Consider the equation:
+\[
+\begin{cases}
+-\displaystyle\sum_{i,j} \left(a_{ij}(x) u_i\right)_j + c(x)u = f, & \text{in } U \\
+u = 0, & \text{on } \partial U
+\end{cases}
+\]
+Assume $u \in H_0^1(U)$ is a weak solution of this equation.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item For any subset $V \subset\subset U$, prove that:
+\[
+\int_V |Du|^2 \dd x \le C \int_U \left(f^2 + u^2\right) \dd x
+\]
+where $C \sim V, U$, coefficients of $L$.\\
+\textbf{Hint:} Consider $v = \xi^2 u$
+\item For any $x_0 \in \partial U$, prove that:
+\[
+\int_{B_r(x_0) \cap U} |Du|^2 \dd x \le C \int_U \left(f^2 + u^2\right) \dd x
+\]
+where $C \sim r$ and coefficients of $L$.\\
+\textbf{Hint:} Consider $v = \xi^2 u$
+\item For any subset $V \subset\subset U$, prove that:
+\[
+\int_V |D^2 u|^2 \dd x \le C \int_U \left(f^2 + u^2\right) \dd x
+\]
+where $C \sim V, U$, coefficients of $L$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Maximum principle)} Assume $U$ is a bounded, smooth and convex open subset in $\R^2$. Consider the Dirichlet problem:
+\[
+\begin{cases}
+\Delta u = -2 & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item Prove that $u > 0$ in $U$ and $\left.\dfrac{\partial u}{\partial \nu}\right|_{\partial U} < 0$
+\item Let $v = -\sqrt{u} < 0$ in $U$, then we have
+\[
+\begin{cases}
+v\Delta v = -\left(1 + |Dv|^2\right) & \text{in } U \\
+v = 0 & \text{on } \partial U
+\end{cases}
+\]
+Prove that if $\varphi = v_{11} v_{22} - v_{12}^2 \ge 0$ in $U$, then $\varphi \equiv 0$ or $\varphi > 0$ in $U$.
+\item Based on (b), prove that $v$ is strictly convex in $U$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{2\quad Additional part (21:30--22:30)}
+
+\begin{enumerate}[start=6]
+\item
+\begin{examq}
+Consider a positive harmonic function $\Delta u + u = 0$, $u > 0$ in $B_1(0) \subset \R^n$, prove that there is a positive constant $C = C(n)$, such that: $|\nabla \log u| \le C$ in $B_{\frac{1}{2}}(0)$.\ExamErrata{原文称 $\Delta u + u = 0$ 为 harmonic function，术语有误（$\Delta u = 0$ 才是调和函数）}
+\end{examq}
+
+\item
+\begin{examq}
+Let $U \subset \R^n$ to be a bounded domain with smooth boundary, $\varphi \in C^\infty(\bar{U})$. $u \in C^\infty(\bar{U})$ is a solution to:
+\[
+\begin{cases}
+\Delta u = 1 & \text{in } U \\
+\dfrac{\partial u}{\partial \nu} = \varphi & \text{on } \partial U
+\end{cases}
+\]
+Prove that:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item Prove that there is a positive constant $C \sim U, g, n$, such that:
+\[
+\sup_{\bar{U}} |Du| \le C\left(1 + \sup_{\partial U} |Du|\right)
+\]
+\ExamErrata{本题条件中无 $g$，疑为照搬期中一原题残余；此式常数可仅依赖 $n, U$}
+\item Let $d_0 > 0$ is a small real number such that $U_{d_0} = \{x \in U \mid \operatorname{dist}(x, \partial U) \ge d_0\}$ is nonempty. Prove that:
+\[
+\sup_{U_{d_0}} |Du| \le \frac{C_1}{d_0}
+\]
+Where $C_1 \sim n, \sup_{\bar{U}} |u|$.
+\item Prove that:
+\[
+\sup_{\bar{U} \setminus U_{d_0}} |Du| \le C_2
+\]
+Where $C_2 \sim \varphi, \sup_{\bar{U}} |u|, U$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

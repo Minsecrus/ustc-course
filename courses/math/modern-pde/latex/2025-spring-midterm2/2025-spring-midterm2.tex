@@ -1,0 +1,225 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年春季学期现代偏微分方程第二次测验试卷}
+
+\textbf{$\nu$ always stands for the outward unit normal vector on the boundary, and $U, \Omega$ is always a bounded domain in $\R^n$.}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{(Sobolev space)}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 Marks)} Suppose $|\log|x||^\alpha \in W^{1,2}(B_{\frac{1}{2}}(0))$, $B_{\frac{1}{2}}(0) \subseteq \R^2$. Show the range of $\alpha$.
+
+\item \textbf{(10 Marks)} Suppose $u \in W_0^{1,2}(U)$, $U$ is an open bounded domain in $\R^n$. Prove that $u^+ \in W_0^{1,2}(U)$.
+
+(hint: $u^+ = \lim_{\eps\to 0} F_\eps(u)$, $F_\eps(z) := \begin{cases} (z^2 + \eps^2)^{1/2} - \eps, & \text{if } z \ge 0, \\ 0, & \text{if } z < 0. \end{cases}$)
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Morrey inequality)} Let $u \in C^1(\R^n)$, prove the Morrey inequality in the following two steps:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 Marks)} $\displaystyle\frac{1}{|B(x,r)|}\int_{B(x,r)} |u(x) - u(y)|\dd y \le C(n)\int_{B(x,r)} \frac{|\nabla u(y)|}{|y - x|^{n-1}}\dd y$.
+
+\item \textbf{(10 Marks)} $[u]_{C^\alpha(\R^n)} + |u|_{L^\infty(\R^n)} \le C(n)\|u\|_{W^{1,p}(\R^n)}$, where $p > n$, $\alpha = 1 - \frac{n}{p}$. \ExamErrata{常数实际上还依赖于 $p$，应为 $C(n,p)$}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20 Marks)} Consider the equation
+\[
+\begin{cases}
+-\Delta u = f & \text{in } U \subseteq \R^n,\ f \in L^2(U), \\
+u \in W_0^{1,2}(U).
+\end{cases}
+\]
+Using the method of minimizing sequence to prove the existence (15 Marks) and uniqueness (5 Marks) of the weak solution.
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Fredholm alternative)} Suppose $U = [0,1] \times [0,2]$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 marks)} Consider the eigenvalue problem:
+\[
+\begin{cases}
+\Delta u + \lambda u = 0 & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+Find the eigenvalues $\lambda_k$ and the corresponding eigenfunctions $u_k$.
+
+\item \textbf{(10 marks)} Consider the equation:
+\[
+\begin{cases}
+\Delta u + \frac{5\pi^2}{4}u = 2x + y + a & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+For which $a \in \R$ does this equation exist at least one solution?
+\end{enumerate}
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 marks)} Suppose $U \subseteq \R^n$ a bounded domain, $U_T := U \times (0,T]$, $f \in C^1(U_T)$, $u \in C_1^2(U_T) \cap C(\overline{U_T})$ solves the following equation:
+\[
+\begin{cases}
+u_t = \Delta u + f(x,t), & \text{in } U_T, \\
+u|_{t=0} = g, \\
+u|_{\partial U} = \varphi.
+\end{cases}
+\]
+Prove that $|u| \le C$ in $U_T$, where $C \sim |f|_{C^1}, |g|_{L^\infty}, |\varphi|_{L^\infty}$.
+
+\item \textbf{(10 marks)} Suppose $R > 0$, $\rho > 0$, $f \in C^1(U_{R,\rho})$, $U_{R,\rho} = \{(x,t) : |x|^2 + |t| \le (R+\rho)^2,\, t > 0\}$, $U_R = \{(x,t) : |x|^2 + |t| \le R^2,\, t > 0\}$, $u \in C_1^2(U_{R,\rho}) \cap C(\overline{U_{R,\rho}})$ solves the following equation:
+\[
+\begin{cases}
+u_t = \Delta u + f(x,t), & \text{in } U_{R,\rho}, \\
+u|_{t=0} = g, \\
+u|_{\partial U} = 0.
+\end{cases}
+\]
+\ExamErrata{原文边界条件写作 $u|_{\partial U} = 0$，此处未定义 $U$，疑指 $U_{R,\rho}$ 的抛物边界（$t > 0$ 部分）；且常数 $C$ 通常还依赖于 $n, R, \rho$ 及初值梯度 $|Dg|_{L^\infty}$}
+Prove that $\exists\, C \sim |f|_{C^1}, |g|_{L^\infty}$, s.t.\ $|Du| \le C$ in $U_R$.
+
+(hint: $\varphi = \xi^2|Du|^2 + \alpha u^2 + \e^{\beta x_1}$, where $\xi = (R+\rho)^2 - |x|^2 - |t|$)
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 marks) (Moser iteration)} Suppose $a_{ij}(x) \in L^\infty(B_R(0))$, $\lambda|\xi|^2 \le a_{ij}(x)\xi_i\xi_j \le \Lambda|\xi|^2$. Consider the equation:
+\[
+\begin{cases}
+-\displaystyle\sum_{i,j} (a_{ij}(x)u_i)_j = 0, & \text{in } B_R(0), \\
+u = 0, & \text{on } \partial B_R(0).
+\end{cases}
+\]
+Assume $u > 0$, $u \in C^\infty(B_R(0))$ is a weak solution of this equation. \ExamErrata{原文同时假设 $u > 0$ 与 $\partial B_R(0)$ 上 $u = 0$，与极值原理矛盾（Moser 迭代仅需球内方程）；且指数 $\frac{np}{n-2}$ 隐含 $n \ge 3$} Prove that for any $p > 1$, $\theta \in (0,1)$, we have:
+\[
+\left(\int_{B_{\theta R}} u^{\frac{np}{n-2}}\dd x\right)^{\frac{n-2}{np}} \le C\left(\int_{B_R} u^p\dd x\right)^{\frac{1}{p}}
+\]
+and give the expression of $C$.
+
+\item \textbf{(10 marks)} Suppose $a_{ij}(x) \in C^1(\overline{\Omega})$, $f \in L^2(\Omega)$, $\lambda|\xi|^2 \le a_{ij}(x)\xi_i\xi_j \le \Lambda|\xi|^2$. Consider the equation:
+\[
+\begin{cases}
+-\displaystyle\sum_{i,j} (a_{ij}(x)u_i)_j = f, & \text{in } \Omega, \\
+u = 0, & \text{on } \partial\Omega.
+\end{cases}
+\]
+Assume $u \in H_0^1(\Omega)$ is a weak solution of this equation. For any subset $V \subset\subset \Omega$, prove that: $u \in H^2(V)$ and
+\[
+\int_V |D^2 u|^2\dd x \le C\int_{\Omega} (f^2 + u^2)\dd x
+\]
+where $C \sim V, \Omega, \text{coefficients of } L$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

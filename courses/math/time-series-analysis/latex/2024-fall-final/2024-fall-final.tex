@@ -1,0 +1,353 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2024 年秋季学期时间序列分析期末试卷}
+
+\ExamNote{原卷仅存参考解答，无独立试题页；各题题干均缺失。}
+
+\section*{一、填空题}
+\begin{enumerate}
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\dfrac{\sum_{j=1}^{K} \cos(w_j(t-s))}{K}$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\{b \mid -0.5 < b < 1,\ b \neq 0\}$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\dfrac{a_0}{1 - a_2}$；$0$；$a_2$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\dfrac{\sigma^2}{2\pi}|1 - 0.6\e^{\ii\lambda}|^2,\ \lambda \in [-\pi, \pi]$；$\epsilon_t = \sum_{j=0}^{\infty} 0.6^j X_{t-j} - 2.5\mu$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$12$；$\mathrm{ARIMA}(0,0,1) \times (1,0,0)_{12}$；$\sigma^2 \dfrac{1 + \theta^2}{1 - \Phi^2}$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$-3.635$，$4.520$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\sigma^2 \dfrac{1 + b^2 + 2ab}{1 - a^2}$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+用 $\{X_t, t \le n\}$ 对 $X_{n+1}$ 做线性预测误差非 $0$；用 $\{X_t, t \le n\}$ 对 $X_{n+k}$ 做线性预测的误差 $\sigma_k^2$ 满足 $\lim_{k\to\infty} \sigma_k^2 = \gamma_0$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失。}
+\end{examq}
+\begin{examans}
+$\dfrac{\sigma^2}{2\pi |1 - 0.9\e^{\ii\lambda}|^2},\ \lambda \in [-\pi, \pi]$；$\dfrac{\sigma^2 (1 + 2\cos\lambda)^2}{18\pi |1 - 0.9\e^{\ii\lambda}|^2},\ \lambda \in [-\pi, \pi]$
+\end{examans}
+\end{enumerate}
+
+\section*{二、计算题}
+\begin{enumerate}
+\item
+\begin{examq}
+\ExamNote{原题干缺失（含 (1)、(2)、(3) 三小问）。}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{align*}
+X_t &= a_1 X_{t-1} + \epsilon_t \\
+&= a_1(a_1 X_{t-2} + \epsilon_{t-1}) + \epsilon_t \\
+&= a_1^2 X_{t-2} + a_1 \epsilon_{t-1} + \epsilon_t \\
+&= \cdots = \sum_{j=0}^{t-1} a_1^j \epsilon_{t-j} + a_1^t X_0 \\
+&= \sum_{j=0}^{t-1} a_1^j \epsilon_{t-j}, \qquad t \ge 1
+\end{align*}
+\item
+\begin{align*}
+\mu(t) &= E(X_t) = E\!\left(\sum_{j=0}^{t-1} a_1^j \epsilon_{t-j}\right) = \sum_{j=0}^{t-1} a_1^j E(\epsilon_{t-j}) = 0 \\
+\gamma(t,s) &= \operatorname{Cov}\!\left(\sum_{j=0}^{t-1} a_1^j \epsilon_{t-j},\, \sum_{l=0}^{s-1} a_1^l \epsilon_{s-l}\right) \\
+&= \sum_{j=0}^{t-1} \sum_{l=0}^{s-1} a_1^{j+l} \operatorname{Cov}(\epsilon_{t-j}, \epsilon_{s-l}) \\
+&= \sigma^2 \sum_{j=0}^{s \wedge t - 1} a_1^{2j + |t-s|}
+\end{align*}
+\item 由 (2) 可以看出，$\{X_t, t = 1, 2, \cdots\}$ 的自协方差函数不仅与 $|t-s|$ 有关，还与 $s \wedge t$ 有关，所以不平稳。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失（含 (1)、(2)、(3) 三小问）。}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $\epsilon_t \mid \epsilon_{t-1}, h_{t-1} = v_t\sqrt{0.02 + 0.03\epsilon_{t-1}^2 + 0.024 h_{t-1}}$。因为 $v_t \sim N(0,1)$ 且正态分布做线性变换仍然为正态分布，所以
+\[
+\epsilon_t \mid \epsilon_{t-1}, h_{t-1} \sim N\bigl(0,\, 0.02 + 0.03\epsilon_{t-1}^2 + 0.024 h_{t-1}\bigr)
+\]
+\begin{align*}
+&\quad E(Y_t \mid X_t = 0.1,\, \epsilon_{t-1} = 0.6,\, h_{t-1} = 0.2) \\
+&= 0.1 + 0.03 \times 0.1 + E(\epsilon_t \mid \epsilon_{t-1}, h_{t-1}) \\
+&= 0.1 + 0.003 + 0 = 0.103
+\end{align*}
+\ExamNote{原解答第 (1)、(2) 问条件均写作 $X_t = 0.1$，而第 (3) 问写作 $0.1 + 0.03 X_{t-1}$，无原题干可供核对。}
+\item
+\begin{align*}
+&\quad \operatorname{Var}(Y_t \mid X_t = 0.1,\, \epsilon_{t-1} = 0.6,\, h_{t-1} = 0.2) \\
+&= \operatorname{Var}(\epsilon_t \mid \epsilon_{t-1}, h_{t-1}) \\
+&= 0.02 + 0.03 \times 0.6^2 + 0.024 \times 0.2 = 0.0356
+\end{align*}
+\item 是正态分布。因为给定 $X_t, h_{t-1}, \epsilon_{t-1}$ 下，$\epsilon_t$ 服从正态分布，所以加上常数 $0.1 + 0.03 X_{t-1}$ 是线性变换，仍然服从正态分布。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失（含 (1)、(2)、(3)、(4) 四小问）。}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{align*}
+\gamma(s) &= E[X_{t+s} X_t] \\
+&= E\bigl[(A\cos(\omega(t+s)) + B\sin(\omega(t+s)))(A\cos\omega t + B\sin\omega t)\bigr] \\
+&= \sigma^2 \cos\omega s
+\end{align*}
+\item
+\begin{align*}
+a &= \frac{1}{\gamma_0}\gamma_1 = \cos\omega \\
+L(X_{n+1} \mid X_n) &= \cos\omega X_n \\
+\sigma_1^2 &= E\bigl[(X_{n+1} - \cos\omega X_n) X_{n+1}\bigr] \\
+&= \gamma_0 - \cos\omega \gamma_1 \\
+&= \sigma^2 \sin^2(\omega)
+\end{align*}
+\item
+\begin{align*}
+\begin{pmatrix} a_1 \\ a_2 \end{pmatrix}
+&= \begin{pmatrix} 1 & \cos\omega \\ \cos\omega & 1 \end{pmatrix}^{-1} \begin{pmatrix} \cos\omega \\ \cos 2\omega \end{pmatrix} \\
+&= \frac{1}{\sin^2\omega} \begin{pmatrix} 1 & -\cos\omega \\ \cos\omega & 1 \end{pmatrix} \begin{pmatrix} \cos\omega \\ \cos 2\omega \end{pmatrix}
+= \begin{pmatrix} 2\cos\omega \\ -1 \end{pmatrix}
+\end{align*}
+\ExamErrata{原文伴随矩阵左下角元素漏负号，应为 $-\cos\omega$（最终结果 $(2\cos\omega, -1)^{\mathsf{T}}$ 正确）。}
+\begin{align*}
+L(X_{n+1} \mid X_n, X_{n-1}) &= 2\cos\omega X_n - X_{n-1} \\
+\sigma_2^2 &= E\bigl[(X_{n+1} - 2\cos\omega X_n + X_{n-1}) X_{n+1}\bigr] \\
+&= \gamma_0 - 2\cos\omega \gamma_1 + \gamma_2 \\
+&= 0
+\end{align*}
+\item 因为 $\sigma_2^2 = 0$ 所以 $L(X_{n+1} \mid X_n, X_{n-1}, \ldots, X_{n-p+1}) = L(X_{n+1} \mid X_n, X_{n-1})$，$\sigma_p^2 = \sigma_2^2 = 0$；$p \ge 2$。
+
+我们也可以直接证明。注意到当 $n \ge 3$ 时
+\begin{align*}
+\sigma^{-2n}\det(\Gamma_n)
+&= \det\begin{pmatrix}
+\cos(\omega - \omega) & \cos(\omega - 2\omega) & \cdots & \cos(\omega - n\omega) \\
+\cos(2\omega - \omega) & \cos(2\omega - 2\omega) & \cdots & \cos(2\omega - n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\cos(n\omega - \omega) & \cos(n\omega - 2\omega) & \cdots & \cos(n\omega - n\omega)
+\end{pmatrix} \\
+&= \det\begin{pmatrix}
+\cos(\omega)\cos(\omega) & \cos(\omega - 2\omega) & \cdots & \cos(\omega - n\omega) \\
+\cos(2\omega)\cos(\omega) & \cos(2\omega - 2\omega) & \cdots & \cos(2\omega - n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\cos(n\omega)\cos(\omega) & \cos(n\omega - 2\omega) & \cdots & \cos(n\omega - n\omega)
+\end{pmatrix} \\
+&\quad + \det\begin{pmatrix}
+\sin(\omega)\sin(\omega) & \cos(\omega - 2\omega) & \cdots & \cos(\omega - n\omega) \\
+\sin(2\omega)\sin(\omega) & \cos(2\omega - 2\omega) & \cdots & \cos(2\omega - n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\sin(n\omega)\sin(\omega) & \cos(n\omega - 2\omega) & \cdots & \cos(n\omega - n\omega)
+\end{pmatrix} \\
+&= \det(\cos(\omega))\begin{pmatrix}
+\cos(\omega) & \cos(\omega - 2\omega) & \cdots & \cos(\omega - n\omega) \\
+\cos(2\omega) & \cos(2\omega - 2\omega) & \cdots & \cos(2\omega - n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\cos(n\omega) & \cos(n\omega - 2\omega) & \cdots & \cos(n\omega - n\omega)
+\end{pmatrix} \\
+&\quad + \det(\sin(\omega))\begin{pmatrix}
+\sin(\omega) & \cos(\omega - 2\omega) & \cdots & \cos(\omega - n\omega) \\
+\sin(2\omega) & \cos(2\omega - 2\omega) & \cdots & \cos(2\omega - n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\sin(n\omega) & \cos(n\omega - 2\omega) & \cdots & \cos(n\omega - n\omega)
+\end{pmatrix} \\
+&= \det(\cos(\omega))\begin{pmatrix}
+\cos(\omega) & -\sin(\omega)\sin(2\omega) & \cdots & -\sin(\omega)\sin(n\omega) \\
+\cos(2\omega) & -\sin(2\omega)\sin(2\omega) & \cdots & -\sin(2\omega)\sin(n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\cos(n\omega) & -\sin(n\omega)\sin(2\omega) & \cdots & -\sin(n\omega)\sin(n\omega)
+\end{pmatrix} \\
+&\quad + \det(\sin(\omega))\begin{pmatrix}
+\sin(\omega) & \cos(\omega)\cos(2\omega) & \cdots & \cos(\omega)\cos(n\omega) \\
+\sin(2\omega) & \cos(2\omega)\cos(2\omega) & \cdots & \cos(2\omega)\cos(n\omega) \\
+\vdots & \vdots & \ddots & \vdots \\
+\sin(n\omega) & \cos(n\omega)\cos(2\omega) & \cdots & \cos(n\omega)\cos(n\omega)
+\end{pmatrix}
+\end{align*}
+\ExamErrata{原文后两步将 $\cos(\omega)\det(\cdots)$ 与 $\sin(\omega)\det(\cdots)$ 误写为 $\det(\cos(\omega))(\cdots)$ 与 $\det(\sin(\omega))(\cdots)$；且最后一步第一项矩阵第 $2,\ldots,n$ 列由 $\cos(j\omega - k\omega) - \cos(j\omega)\cos(k\omega) = +\sin(j\omega)\sin(k\omega)$ 得，原文多出负号（不影响列线性相关及行列式为零的结论）。}
+
+注意到上面两个矩阵均列线性相关，故行列式都为零。
+
+所以 $\det(\Gamma_n) = 0$，$n \ge 3$。故 $(X_n, X_{n-1}, \ldots, X_{n-p+1})$ 线性相关，$L(X_{n+1} \mid X_n, X_{n-1}, \ldots, X_{n-p+1}) = L(X_{n+1} \mid X_n, X_{n-1}, \ldots, X_{n-p+2}) = \cdots = L(X_{n+1} \mid X_n, X_{n-1})$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原题干缺失（含 (1)、(2) 两小问）。}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\[
+\hat{X}_t(l) = 0.8\hat{X}_t(l-1) - 0.16\hat{X}_t(l-2)
+\]
+故有 $\hat{X}_t(l) - 0.4\hat{X}_t(l-1) = 0.4\bigl[\hat{X}_t(l-1) - 0.4\hat{X}_t(l-2)\bigr]$。
+
+计算可得 $\hat{X}_t(l) = 0.4^l\bigl[(l+1)X_t - 0.4 l X_{t-1}\bigr]$。
+\item
+\begin{align*}
+E\bigl[e_t(l)^2\bigr] &= E\bigl[e_t(l)(X_{t+l})\bigr] \\
+&= \gamma_0 - 0.4^l(l+1)\gamma_l + 0.4^{l+1} l \gamma_{l+1}.
+\end{align*}
+也可以直接展开：
+\begin{align*}
+E\bigl[e_t(l)^2\bigr] &= E\bigl(X_{t+l} - \hat{X}_t(l)\bigr)^2 \\
+&= E\bigl(X_{t+l} - (l+1)0.4^l X_t + l\, 0.4^{l+1} X_{t-1}\bigr)^2 \\
+&= \bigl(1 + (l+1)^2 0.4^{2l} + l^2 0.4^{2l+2}\bigr)\gamma_0 + 2l\, 0.4^{l+1}\gamma_{l+1} \\
+&\quad - 2(l+1)0.4^l \gamma_l - 2l(l+1)0.4^{2l+1}\gamma_1.
+\end{align*}
+两式值实际上是相同的。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

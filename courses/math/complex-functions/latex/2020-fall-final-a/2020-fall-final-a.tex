@@ -1,0 +1,220 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期复变函数（A）期末试卷}
+
+\section*{一、填空题（30 分）（本题涉及的闭曲线方向都是取曲线正向）}
+\begin{enumerate}
+\item
+\begin{examq}
+设方程为 $\e^{x} = \sqrt{2} + \sqrt{2}\ii$（原文如此），那么方程的全部根为：\underline{\hspace{3cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+若函数 $f(z) = x^3 - 3xy^2 + \ii\left(ax^2y - y^3 - 1\right)$ 是复平面上的解析函数，那么实常数 $a = \underline{\hspace{2cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+设函数 $f(x,y) = ax^3 + bx^2y + cxy^2 + dy^3$ 是平面上的调和函数，其中 $a, b, c, d$ 为是实数常数（原文如此）。那么实常数 $a, b, c, d$ 应满足下面条件：\underline{\hspace{3.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \int_{0}^{\pi + 2t} \left(\e^{-z} - \cos\frac{z}{2}\right)\dd z = \underline{\hspace{3cm}}$（原文如此）。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\displaystyle f(z) = \frac{z^2 \e^{\frac{1}{z-1}}}{(\e^{2z} - 1)\sin z}$，给出 $f(z)$ 的全体奇点（不包括 $\infty$），并且指出每个奇点的类型（极点指出阶数）：\underline{\hspace{4.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \operatorname{Res}\left(\frac{1}{z}\left(\frac{1}{z-1} + \frac{1}{(z-1)^2} + \dots + \frac{1}{(z-1)^{2021}}\right), 1\right) = \underline{\hspace{3cm}}$，\\[4pt]
+$\displaystyle \operatorname{Res}\left(z^2 \sin\frac{1}{z-\ii}, \ii\right) = \underline{\hspace{3cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+对函数 $f(t)$，记 $F(p) = \mathrm{L}[f(t)]$ 为它的 Laplace 变换，并且记 $f(t) = \mathrm{L}^{-1}[F(p)]$：
+\begin{enumerate}[label=\roman*.]
+\item 设 $f(t)$ 满足
+$\begin{cases}
+f''(t) - f(t) = 4\sin t + 5\cos 2t, \\
+f(0) = -1,\; f'(0) = -2,
+\end{cases}$
+那么 $F(p) = \underline{\hspace{3cm}}$；
+\item $\displaystyle \mathrm{L}^{-1}\left[\frac{3p+7}{p^2+2p+2}\right] = \underline{\hspace{3cm}}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+方程 $z^5 + 13z^2 + 15 = 0$ 在圆环 $1 < |z| < 2$ 和圆环 $2 < |z| < 3$ 内根的个数分别为 \underline{\hspace{1.8cm}} 和 \underline{\hspace{1.8cm}}。
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（40 分）（本题涉及的闭曲线方向都是取曲线正向）}
+\begin{enumerate}
+\item
+\begin{examq}
+求函数 $\displaystyle f(z) = \frac{z}{\e^z + 1}$ 在 $z = 0$ 处泰勒（Taylor）展开前 $5$ 项（即展开到 $z^4$ 为止），并且给出所得幂级数的收敛半径。
+\end{examq}
+
+\item
+\begin{examq}
+将函数 $\displaystyle f(z) = z^2 \sin\left(\pi \frac{z+1}{z}\right)$ 在区域 $\{z \in \C : 0 < |z| < +\infty\}$ 内展成罗朗（Laurent）级数。
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle \int_{|z|=2} \frac{\sin(z-1)}{(z^2 - z)\sin z}\dd z$。
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle \int_{|z|=1} \frac{z(1 - \cos 2z)\sin 3z}{(1 - \e^{3z})^5}\dd z$。
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle \int_{0}^{2\pi} \frac{\dd\theta}{(a + b\cos\theta)^2}$，$(0 < b < a)$。
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle \int_{0}^{+\infty} \frac{x^2 - 1}{x^2 + 1}\frac{\sin 2x}{x}\dd x$。
+\end{examq}
+\end{enumerate}
+
+\section*{三、综合题（30 分）（本题涉及的闭曲线方向都是取曲线正向）}
+\begin{enumerate}
+\item
+\begin{examq}
+设函数 $f(z)$ 在有界区域 $D$ 内解析，在有界区域 $C + D$ 上连续，这里 $C$ 为 $D$ 的边界。证明：如果函数 $f(z)$ 没有零点，并且对于 $z \in C$ 有 $|f(z)| = M$（$M > 0$ 为常数），那么存在实数 $\alpha$ 使得 $f(z) = M\e^{\ii\alpha}$。\score{7}
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle \frac{1}{2\pi\ii}\int_{|z|=R} \frac{z+a}{z-a}\frac{\dd z}{z}$（$|a| < R$），并且由此证明：\score{7}
+\[
+\frac{1}{2\pi}\int_{0}^{2\pi} \frac{R^2 - |a|^2}{\left|R\e^{\ii\theta} - a\right|^2}\dd\theta = 1.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+函数 $\displaystyle w = f(z) = \frac{3z - \ii}{3\ii z - 1}$ 把下半平面 $\operatorname{Im} z < 0$ 变成复平面中的什么区域？（给出你的答案和论证过程）\score{7}
+\end{examq}
+
+\item
+\begin{examq}
+设 $f(z) = u(z) + \ii v(z)$ 在 $|z| < 1$ 内解析，$0 < r < 1$。证明：\score{9}
+\begin{enumerate}[label=\roman*.]
+\item $\displaystyle \int_{|z|=r} \frac{\overline{f(z)}}{z^{n+1}}\dd z = 0$，$(n \ge 1)$。
+\item 设 $\displaystyle f(z) = \sum_{n=0}^{\infty} a_n z^n$，则 $\displaystyle a_n = \frac{1}{\pi\ii}\int_{|z|=r} \frac{u(z)}{z^{n+1}}\dd z$，$(n \ge 1)$。
+\item $\displaystyle \overline{f(0)} = \frac{1}{2\pi\ii}\int_{|z|=r} \frac{\overline{f(z)}}{z - z_0}\dd z$，其中 $|z_0| < r$。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

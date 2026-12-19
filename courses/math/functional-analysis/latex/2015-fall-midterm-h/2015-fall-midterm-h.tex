@@ -1,0 +1,404 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2015 年秋季学期泛函分析（H）期中试卷}
+
+\section*{1. (20')}
+\begin{itemize}
+  \item \underline{\textbf{You only need to answer 4 out of the 5 parts for this problem.}}
+  \item Check the four problems you want to be graded.
+\end{itemize}
+\fbox{Write down the \textbf{definitions} of}
+\begin{enumerate}[label=$\square$,leftmargin=*]
+\item
+\begin{examq}
+We call a function $p : X \to \R$ on a topological vector space $X$ a \underline{seminorm} if \ldots
+\end{examq}
+\begin{examans}
+for any $x, y \in X$ and all scalars $\alpha$, one has
+\[
+p(x + y) \le p(x) + p(y) \quad\text{and}\quad p(\alpha x) = |\alpha| p(x).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+We say a subset $E$ in a topological vector space $X$ is \underline{bounded} if \ldots
+\end{examq}
+\begin{examans}
+for any neighborhood $U$ of $0$ in $X$, there exists $s > 0$ such that $E \subset tU$ for all $t > s$.
+\end{examans}
+
+\item
+\begin{examq}
+A family $\Lambda = \{L_\alpha\}$ of continuous linear operators from a topological vector space $X$ to a topological vector space $Y$ is said to be \underline{equicontinuous} if \ldots
+\end{examq}
+\begin{examans}
+for any neighborhood $V$ of $0$ in $Y$, one can find a neighborhood $U$ of $0$ in $X$ so that $L_\alpha(U) \subset V$ for any $L_\alpha \in \Lambda$.
+\end{examans}
+
+\item
+\begin{examq}
+The \underline{weak $\ast$ topology} on the dual space $X^*$ of a topological vector space $X$ is defined to be \ldots
+\end{examq}
+\begin{examans}
+the weakest topology on $X^*$ so that for any $x \in X$, the map $ev_x : X^* \to \mathbb{F},\ L \mapsto L(x)$ is continuous.
+\end{examans}
+
+\item
+\begin{examq}
+The \underline{annihilator} of a vector subspace $M$ in a Banach space $X$ is defined to be the set \ldots
+\end{examq}
+\begin{examans}
+\[
+M^\perp = \{x^* \in X^* \mid \langle x, x^* \rangle = 0,\ \forall x \in M\}.
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{2. (20')}
+\begin{itemize}
+  \item \underline{\textbf{You only need to answer 4 out of the 5 parts for this problem.}}
+  \item Check the four problems you want to be graded.
+\end{itemize}
+\fbox{Write down the statement of the following theorems}
+\begin{enumerate}[label=$\square$,leftmargin=*]
+\item
+\begin{examq}
+The Hahn-Banach theorem:
+\end{examq}
+\begin{examans}
+Let $X$ be a real vector space, $p : X \to \R$ a quasi-seminorm. Suppose $Y \subset X$ is a subspace, and $l : Y \to \R$ is a linear functional on $Y$ that is dominated by $p$. Then there exists a linear functional $L : X \to \R$ on $X$ that extends $l$ and is dominated by $p$.
+\end{examans}
+
+\item
+\begin{examq}
+The closed graph theorem:
+\end{examq}
+\begin{examans}
+Let $X, Y$ be $F$-spaces, and $L : X \to Y$ be a linear operator whose graph $\Gamma_L$ is closed in $X \times Y$. Then $L$ is continuous.
+\end{examans}
+
+\item
+\begin{examq}
+The uniform boundedness principle:
+\end{examq}
+\begin{examans}
+Let $X$ be a Banach space, $Y$ a normed vector space, and $\Lambda$ a family of continuous linear operators from $X$ to $Y$. Suppose the family $\Lambda$ is pointwise bounded, i.e.\ for any $x \in X$, $\sup_{L \in \Lambda} \|Lx\| < \infty$. Then there exists a constant $C$ so that $\|L\| < C$ for any $L \in \Lambda$.
+\end{examans}
+
+\item
+\begin{examq}
+The Banach-Alaoglu theorem:
+\end{examq}
+\begin{examans}
+Let $X$ be a topological vector space, and $V \subset X$ a neighborhood of $0$ in $X$. Then the polar set $K = \{L \in X^* \mid |Lx| \le 1,\ \forall x \in V\}$ is compact in the weak-* topology.
+\end{examans}
+
+\item
+\begin{examq}
+The Riesz representation theorem (for Hilbert space):
+\end{examq}
+\begin{examans}
+Let $H$ be a Hilbert space. Then for any $L \in H^*$, there exists a unique $y \in H$ so that $Lx = (x, y)$ for any $x \in H$.
+\end{examans}
+\end{enumerate}
+
+\section*{3. (20')}
+\begin{itemize}
+  \item \underline{\textbf{You only need to answer 4 out of the 5 parts for this problem.}}
+  \item Check the four problems you want to be graded.
+\end{itemize}
+\fbox{For each of the following statements, write down an example} \textbf{(No detail is needed!)}
+\begin{enumerate}[label=$\square$,leftmargin=*]
+\item
+\begin{examq}
+A normed vector space which is not a Banach space.
+\end{examq}
+\begin{examans}
+The set of all polynomials with the supreme norm [sic] or $C([0,1])$ with the $L^1$-norm etc
+\end{examans}
+
+\item
+\begin{examq}
+A linear functional that is not continuous.
+\end{examq}
+\begin{examans}
+Let $X = C([0,1])$ equipped with the $L^1$-norm, and let $L(f) = f(\frac{1}{2})$.
+\end{examans}
+
+\item
+\begin{examq}
+A topological vector space that is not locally convex.
+\end{examq}
+\begin{examans}
+$L^p([0,1])$ ($0 < p < 1$), with metric $d(f, g) = \int_0^1 |f(x) - g(x)|^p \dd x$.
+\end{examans}
+
+\item
+\begin{examq}
+A Banach space whose closed unit ball contains no extreme points.
+\end{examq}
+\begin{examans}
+$c_0 = \{x = (a_1, a_2, a_3, \ldots) \in l^\infty \mid \lim_{n \to \infty} a_n = 0\} \subset l^\infty$, equipped with the $l^\infty$ norm.
+\end{examans}
+
+\item
+\begin{examq}
+A separable Banach space whose dual space is not separable.
+\end{examq}
+\begin{examans}
+$l^1 = \{x = (a_1, a_2, a_3, \ldots) \mid \sum_n a_n < \infty\}$ [sic], equipped with the standard $l^1$ norm.
+\end{examans}
+\end{enumerate}
+
+\section*{Answer the following problems}
+\noindent[\textbullet\ \underline{\textbf{You only need to answer 3 out of the following 4 problems!}}]\\
+{[}\textbullet\ 20 points each. Check the three problems you want to be graded!{]}
+
+\begin{enumerate}[label=$\square$\ \arabic*.,start=4,leftmargin=*]
+\item
+\begin{examq}
+For any $f \in L^2(\R)$ we define $Lf$ be the function [sic]
+\[
+(Lf)(x) = f(|x|).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Prove: $L \in \mathcal{L}(L^2(\R), L^2(\R))$.
+  \item Find the operator norm $\|L\|$.
+  \item Find the kernel and the range of $L$.
+  \item Find the adjoint $L^*$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item $L$ is well-defined because if $f \in L^2(\R)$, i.e.\ $f$ is a measurable function defined on $\R$ so that $\int_{\R} |f(x)|^2 \dd x < \infty$, then $Lf$ is again a measurable function on $\R$, and
+  \[
+  \int_{\R} |(Lf)(x)|^2 \dd x = \int_0^\infty |f(x)|^2 \dd x + \int_{-\infty}^0 |f(-x)|^2 \dd x = 2 \int_0^\infty |f(x)|^2 \dd x < \infty.
+  \]
+  $L$ is linear because for any $f, g \in L^2(\R)$ and any scalars $\alpha$ and $\beta$,
+  \[
+  L(\alpha f + \beta g)(x) = (\alpha f + \beta g)(|x|) = \alpha (Lf)(x) + \beta (Lg)(x).
+  \]
+  $L$ is continuous because it is bounded: for any $f \in L^2(\R)$,
+  \[
+  \|Lf\|_2 = \left(\int_{\R} |Lf(x)|^2 \dd x\right)^{1/2} = \left(2 \int_0^\infty |f(x)|^2 \dd x\right)^{1/2} \le \sqrt{2}\|f\|_2.
+  \]
+
+  \item The last line above shows $\|L\| \le \sqrt{2}$. On the other hand, if we take $f_0$ to be a square integrable function on $\R$ that equals $0$ for all $x < 0$, then
+  \[
+  \|Lf_0\|_2 = \left(\int_{\R} |Lf_0(x)|^2 \dd x\right)^{1/2} = \left(2 \int_0^\infty |f_0(x)|^2 \dd x\right)^{1/2} = \sqrt{2}\|f_0\|_2.
+  \]
+  So $\|L\| \ge \sqrt{2}$. So $\|L\| = \sqrt{2}$.
+
+  \item The kernel of $L$ consists of all the measurable and square integrable functions on $\R$ which equals $0$ for almost every $x > 0$.
+
+  The range of $L$ consists of all the even functions on $\R$ that are measurable and square integrable.
+
+  \item For any $f, g \in L^2(\R)$,
+  \begin{align*}
+  (Lf, g) &= \int_{\R} Lf(x)\overline{g(x)}\dd x = \int_0^\infty f(x)\overline{g(x)}\dd x + \int_{-\infty}^0 f(-x)\overline{g(x)}\dd x \\
+  &= \int_0^\infty f(x)\left(\overline{g(x) + g(-x)}\right)\dd x = (f, L^* g).
+  \end{align*}
+  So the adjoint of $L$ is
+  \[
+  L^* g(x) = \begin{cases}
+    g(x) + g(-x), & x \ge 0, \\
+    0, & x < 0.
+  \end{cases}
+  \]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+Prove the following statements:
+\begin{enumerate}[label=(\alph*)]
+  \item Let $X$ be a topological vector space and let $L : X \to \R$ be a linear functional on $X$. Then $L$ is continuous if and only if $\ker(L)$ is closed.
+  \item Any infinitely dimensional Frech\'et [sic] space contains a subspace that is not closed.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item If $L$ is continuous, then $\ker(L) = L^{-1}(0)$ is closed since $\{0\}$ is closed in $\R$.
+
+  Conversely suppose $\ker(L)$ is closed, then $X/\ker(L)$ is a topological vector space. More over, the map
+  \[
+  \tilde{L} : X/\ker(L) \to \R, \qquad [x] = x + \ker(L) \mapsto \tilde{L}([x]) = L(x)
+  \]
+  is well-defined since
+  \[
+  [x_1] = [x_2] \implies x_1 - x_2 \in \ker(L) \implies L(x_1) = L(x_2) \implies \tilde{L}([x_1]) = \tilde{L}([x_2]).
+  \]
+  Obviously $\tilde{L}$ is linear and surjective. It is also injective since
+  \[
+  \tilde{L}([x]) = 0 \implies L(x) = 0 \implies x \in \ker(L) \implies [x] = 0 \in X/\ker(L).
+  \]
+  So $\tilde{L}$ is a linear isomorphism from $X/\ker(L)$ to $\R$. So $\tilde{L}$ is a homeomorphism, and in particular $\tilde{L}$ is continuous. So $L$ is continuous since it is the combination of continuous maps $L = \tilde{L} \circ \pi$, where $\pi$ is the canonical projection:
+  \[
+  L : X \xrightarrow{\pi} X/\R \xrightarrow{\tilde{L}} \R \quad \text{[sic]}.
+  \]
+
+  \item Let $\{x_1, x_2, x_3, \cdots\}$ be a countable sequence of linearly independent vectors in the given Frech\'et space. Let $X_n = \Span\{x_1, \cdots, x_n\}$ and let $X = \bigcup_{n=1}^\infty X_n$. Then $X$ is a vector subspace of the given Frech\'et space. We claim theat [sic] $X$ is not closed. Suppose $X$ is closed, then it is complete, and thus a complete metric space. But each $X_n$ is a finite dimensional vector subspace of $X$, which has to be closed.
+
+  Claim: Each $X_n$ contains no interior points, since if $X_n$ contains an interior point $x_0$, then $0$ is also an interior point of $X_n = X_n - x_0$. In other words, $X_n$ contains a neighborhood of $0$ in $X$. As a consequence, $X_n$ contains the whole of $X$ since any neighborhood of $0$ is absorbing. This conflicts with the fact that $X_n$ is finite dimensional while $X$ is infinite dimensional.
+
+  Back to the proof. We see that $X = \cup_n X_n$ is a countable union of nowhere dense subsets. So $X$ is of first category. This conflicts with Baire's category theorem since (if $X$ is closed, then) $X$ is a complete metric space.
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+Prove the following statements:
+\begin{enumerate}[label=(\alph*)]
+  \item Let $X, Y$ be Banach spaces, and $L : X \to Y$ is a continuous linear operator. Prove: If $x_n \xrightarrow{w} x$, then $Lx_n \xrightarrow{w} Lx$.
+  \item In a Hilbert space $H$, a sequence $x_n$ converges to $x$ (in norm topology) if and only if $x_n \xrightarrow{w} x$ and $\|x_n\| \to \|x\|$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item Since $L$ is a continuous linear operator defined on the whole of $X$, $L^*$ is well-defined on the whole of $Y^*$. In other words, for any $y^* \in Y^*$, we have $L^* y^* \in X^*$. So
+  \[
+  \langle Lx_n, y^* \rangle = \langle x_n, L^* y^* \rangle \xrightarrow{n \to \infty} \langle x, L^* y^* \rangle = \langle Lx, y^* \rangle.
+  \]
+  So $Lx_n \xrightarrow{w} Lx$.
+
+  \item If $x_n \to x$ in the norm topology, then $x_n \xrightarrow{w} x$ since the norm topology is stronger than the weak topology, and $\|x_n\| \to \|x\|$ since the norm function is continuous with respect to the norm topology.
+
+  Conversely, suppose $x_n \xrightarrow{w} x$ and $\|x_n\| \to \|x\|$. Then $(x_n, x) \to (x, x) = \|x\|^2$ since the function $L_x : H \to \mathbb{F},\ y \mapsto (y, x)$ is a linear functional, and $(x, x_n) \to \|x\|^2$ since $(x, x_n) = \overline{(x_n, x)}$. So we get
+  \[
+  \|x_n - x\|^2 = (x_n - x, x_n - x) = \|x_n\|^2 - (x, x_n) - (x_n, x) + \|x\|^2 \xrightarrow{n \to \infty} 0.
+  \]
+  So $x_n \to x$ in norm topology.
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+Let $X = l^\infty$ be the Banach space of all bounded sequences $x = (a_1, a_2, a_3, \cdots)$ of real numbers, with norm $\|x\| = \sup_n |a_n|$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item There exists $L \in X^*$ with $\|L\| = 1$ such that if $x = (a_1, a_2, a_3, \cdots) \in X$ and $\lim a_n = a$ exists, then $L(x) = a$.
+  \item There is no sequence $y = (b_1, b_2, b_3, \cdots) \in l^1$ such that $Lx = \sum_{n=1}^\infty a_n b_n$ for all $x \in X$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+  \item Let $Y \subset X$ be the subset
+  \[
+  Y = \left\{x = (a_1, a_2, a_3, \cdots) \in l^\infty \;\middle|\; \lim_{n \to \infty} a_n = a \text{ exists}\right\}.
+  \]
+  Then $Y$ is obviously a subspace of $X$. Define a linear functional $l$ on $Y$ by
+  \[
+  l : Y \to \mathbb{F}, \qquad l((a_1, a_2, \cdots)) = \lim_{n \to \infty} a_n.
+  \]
+  The linearity of $l$ is also trivial to check. It is continuous since
+  \[
+  |l(x)| = \left|\lim_{n \to \infty} a_n\right| \le \sup_n |a_n| = \|x\|.
+  \]
+  Note that if we choose $x = (a, a, \cdots)$ be the constant sequence, then $x \in Y$, $\|x\| = |a|$ and $|l(x)| = |a|$. So as a continuous linear functional on $Y$, we have $\|l\| = 1$. By the Hahn-Banach theroem [sic], there exists $L \in X^*$ with $\|L\| = \|l\| = 1$ that extends $l$, i.e.\ if $x = (a_1, a_2, a_3, \cdots) \in l^\infty$ and $\lim a_n = a$ exists, then $L(x) = a$.
+
+  \item Suppose such a $y = (b_1, b_2, \cdots) \in l^1$ exists. For each $k$ we let $x_k = (0, \cdots, 0, 1, 0, \cdots)$, where $1$ is at the $k$th entry and $0$ is everywhere else. Then $x_k \in Y$ and $l(x_k) = 0$ for each $k$. So $Lx_k = 0$. But $Lx_k = \sum_n a_n b_n = b_k$. So $b_k = 0$ for each $k$. So $y = (0, 0, \cdots)$ and thus $Lx = 0$ for each $x$. This contradicts with the fact that $\|L\| = 1$.
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

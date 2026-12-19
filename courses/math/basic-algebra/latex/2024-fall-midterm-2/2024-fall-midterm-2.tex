@@ -1,0 +1,229 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期代数学基础期中试卷（第二套）}
+
+说明：在本试卷中子环均要求含有原环的单位元。
+
+\section*{一、填空题：本题 5 小题，共 25 分。}
+\begin{enumerate}[label=1.\arabic*.]
+\item
+\begin{examq}
+（5 分）设 $K$ 为域，则多项式环 $K[x, y]$ 的全体单位构成的集合为 \underline{\hspace{3cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）方程 $71x + 97y = 11$ 的全体整数解为 \underline{\hspace{3cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）$2114^{4321}$（十进制表示中）的末两位数码为 \underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）设小于 $100$ 的正整数 $m$ 满足 $9m \equiv 75 \bmod 111$ 和 $3^m \not\equiv 3 \bmod 10$，则 $m =$ \underline{\hspace{2cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）记 $m$ 为整数 $2^{10} \times 3^2 \times 5^2 \times 17^{12}$ 全体正因子的立方和，则 $2^m \equiv$ \underline{\hspace{2cm}} ${}\bmod 17$。
+\end{examq}
+\end{enumerate}
+
+\section*{二、判断题：本题 5 小题，共 25 分。判断下面说法是否正确。若正确，请简要证明；若错误，请（举例）指出错误，并简要说明理由。}
+\begin{enumerate}[label=2.\arabic*.]
+\item
+\begin{examq}
+（5 分）实数加法群 $(\R, +)$ 和乘法群 $(\R_+, \cdot)$ 同构；有理数加法群 $(\Q, +)$ 和乘法群 $(\Q_+, \cdot)$ 也同构。（注：$\R_+ := \{r \in \R \mid r > 0\}$，$\Q_+ := \{r \in \Q \mid r > 0\}$。）
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）设 $\varphi \colon G \to H$ 为群同态。若 $G$ 有限且 $\varphi$ 为满同态，则 $|G| = |\ker(\varphi)| \cdot |H|$。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）对于任意复数 $\alpha \in \C$，考虑赋值映射 $\varphi_\alpha \colon \Q[x] \to \C,\; f(x) \mapsto f(\alpha)$。将 $\varphi_\alpha$ 的像集记为 $\Q[\alpha]$。则 $\Q[\pi]$ 是 $\C$ 的子环，但不是子域。（注：圆周率 $\pi$ 有如下事实：$\pi$ 是一个超越数，即对于任意非零有理多项式 $f(x)$，都有 $f(\pi) \neq 0$。）
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）设 $R$ 为环（不一定交换）。则 $R$ 关于乘法有左消去律当且仅当它关于乘法有右消去律。
+\end{examq}
+
+\item
+\begin{examq}
+（5 分）群 $\Q$ 仅有平凡自同构。即，若 $\varphi \colon \Q \to \Q$ 为群同构，则 $\varphi$ 为 $\Q$ 上恒等映射。
+\end{examq}
+\end{enumerate}
+
+\section*{三、解答及证明题：本题 4 小题，共 50 分。本题需给出详细步骤，按步骤给分。}
+\begin{enumerate}[label=3.\arabic*.]
+\item
+\begin{examq}
+（15 分）利用课上中国剩余定理证明方法，求解同余方程组：
+\[
+\left\{
+\begin{aligned}
+49x &\equiv 42 &&\bmod 77 \\
+x &\equiv 5 &&\bmod 13 \\
+x &\equiv 8 &&\bmod 19
+\end{aligned}
+\right.
+\]
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item （5 分）证明对任意不全为零的整数 $m_1, m_2, \cdots, m_n$ 和整数 $d$，
+\[
+d \mid \gcd(m_1, \cdots, m_n) \iff d \mid m_i\ (\forall i = 1, 2, \cdots, n).
+\]
+\item （5 分）证明对任意全不为零的整数 $m_1, m_2, \cdots, m_n$ 和整数 $m$，
+\[
+\operatorname{lcm}(m_1, \cdots, m_n) \mid m \iff m_i \mid m\ (\forall i = 1, 2, \cdots, n).
+\]
+\end{enumerate}
+（注：此题不允许使用最大公因子和最小公倍数理想语言的解释，也不允许使用关于 $\gcd(m_1, \cdots, m_n)$ 的贝祖等式，除非你给出相应结论的证明。）
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $G_0, G_1, G_2, \cdots$ 为一列群。对于任意 $n \in \N$，$\varphi_n \colon G_{n+1} \to G_n$ 为群同态。考虑集合
+\[
+\{(g_0, g_1, g_2, \cdots) \mid \text{对于任意 } n \in \N,\ \text{均有 } g_n \in G_n,\ \varphi_n(g_{n+1}) = g_n.\}
+\]
+将此集合记为 $\varprojlim\limits_n G_n$。证明：
+\begin{enumerate}[label=(\alph*)]
+\item （6 分）在 $\varprojlim\limits_n G_n$ 上可定义如下二元运算：
+\[
+(g_0, g_1, g_2, \cdots) \cdot (g'_0, g'_1, g'_2, \cdots) := (g_0 g'_0, g_1 g'_1, g_2 g'_2, \cdots).
+\]
+并且 $(\varprojlim\limits_n G_n, \cdot)$ 构成群；
+\item （2 分）对于任意 $m \in \N$，映射 $\psi_m \colon \varprojlim\limits_n G_n \to G_m,\; (g_0, g_1, g_2, \cdots) \mapsto g_m$ 均为群同态；
+\item （2 分）若对任意 $n \in \N$，$\varphi_n$ 均为满同态，则对任意 $m \in \N$，$\psi_m$ 也为满同态。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $(M, +)$ 和 $(N, +)$ 为交换群。记 $\operatorname{Hom}(M, N)$ 为全体从 $M$ 到 $N$ 的群同态组成的集合。即，
+\[
+\operatorname{Hom}(M, N) := \{\varphi \colon M \to N \mid \varphi \text{ 为群同态}\}.
+\]
+在 $\operatorname{Hom}(M, N)$ 上定义加法如下
+\[
+(\varphi + \psi)(m) := \varphi(m) + \psi(m).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item （6 分）验证：$(\operatorname{Hom}(M, N), +)$ 构成交换群；
+\item （6 分）验证：$(\operatorname{Hom}(M, M), +, \circ)$ 构成环；（注：此处 $\circ$ 为映射的合成。）
+\item （3 分）举例说明：环 $(\operatorname{Hom}(M, M), +, \circ)$ 不一定交换。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

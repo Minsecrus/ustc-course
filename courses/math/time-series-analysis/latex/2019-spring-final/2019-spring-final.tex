@@ -1,0 +1,403 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2019 年春季学期时间序列分析期末试卷}
+
+\section*{一、填空题（每题 2 分，共 32 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+设随机变量 $U$ 与 $V$ 不相关而方差相同均为 $\sigma^2$，令
+\[
+X_t = U \cos(\omega t) + V \sin(\omega t), \quad t \in T
+\]
+其中 $\omega (\ne 0)$ 为常数，则序列 $\{X_t, t \in T\}$ 的自相关函数 $\rho(t,s) = \underline{\hspace{2.5cm}}$。
+\end{examq}
+\begin{examans}
+$\cos(\omega(s-t))$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\mathrm{ARMA}(2,1)$：$X_t - 0.1 X_{t-1} + a X_{t-2} = \epsilon_t - 0.5 \epsilon_{t-1}$，当 $a$ 满足 \underline{\hspace{3cm}} 条件时，模型是平稳的。
+\end{examq}
+\begin{examans}
+$-1 < a < 0.9$。\ExamErrata{由平稳性条件 $1 - 0.1z + az^2 \ne 0$（$|z| \le 1$）得 $a > -0.9$ 且 $|a| < 1$，应为 $-0.9 < a < 1$}
+\end{examans}
+
+\item
+\begin{examq}
+设 $\mathrm{MA}(q)$ 模型
+\[
+X_t = \epsilon_t + \theta_1 \epsilon_{t-1} + \cdots + \theta_q \epsilon_{t-q}
+\]
+的逆转形式为 $\epsilon_t = \sum_{k=0}^{\infty} \phi_k X_{t-k}$，则 $\sum_{k=0}^{\infty} \phi_k = \underline{\hspace{2.5cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{1}{1 + \theta_1 + \cdots + \theta_q}$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\{X_t, t = 0, \pm 1, \pm 2, \dots\}$ 是满足平稳可逆的 $\mathrm{ARMA}(p,q)$ 模型
+\[
+X_t = \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p} + \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + \cdots + \theta_q \epsilon_{t-q}, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2)
+\]
+的序列，则 $X_t$ 的谱密度为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+$\dfrac{\sigma^2}{2\pi}\left|\dfrac{B(e^{i\lambda})}{A(e^{i\lambda})}\right|^2$，其中 $A(z) = 1 - \phi_1 z - \cdots - \phi_p z^p$，$B(z) = 1 + \theta_1 z + \cdots + \theta_q z^q$。
+\end{examans}
+
+\item
+\begin{examq}
+若 $Y_t$ 满足 $Y_t = \Phi Y_{t-12} + \epsilon + \theta \epsilon_{t-1}$，$|\Phi| < 1,\, |\theta| < 1$，该模型为一个季节周期为 \underline{\hspace{2cm}} 的季节模型，记为 \underline{\hspace{3.5cm}}，$Y_t$ 的方差为 \underline{\hspace{2.5cm}}。\ExamErrata{此处 $\epsilon$ 漏写下标，应为 $\epsilon_t$}
+\end{examq}
+\begin{examans}
+$12$；$\mathrm{SARIMA}(0,0,1) \times (0,1,0)_{12}$\ExamErrata{因 $|\Phi| < 1$ 无季节差分而含 $1$ 阶季节自回归项，应记为 $\mathrm{SARIMA}(0,0,1) \times (1,0,0)_{12}$（即 $\mathrm{ARMA}(0,1) \times (1,0)_{12}$）}；$\dfrac{1+\theta^2}{1-\Phi^2}\sigma^2$。
+\end{examans}
+
+\item
+\begin{examq}
+为了判断一个平稳序列中是否含有信息，是否可以继续分析，需要对该序列进行 \underline{\hspace{2.5cm}} 检验，该检验用到的统计量是 \underline{\hspace{2.5cm}} 分布。原假设为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+白噪声；$\chi^2$；该序列为 i.i.d. 的白噪声。
+\end{examans}
+
+\item
+\begin{examq}
+对于时间序列 $\{X_t\}$，如果满足 \underline{\hspace{4.5cm}}，称 $\{X_t\} \sim I(d)$。
+\end{examq}
+\begin{examans}
+差分 $d$ 次平稳。
+\end{examans}
+
+\item
+\begin{examq}
+零均值平稳列 $X_t$ 满足 \underline{\hspace{2.5cm}} 称为非决定性序列，非决定性平稳列满足 \underline{\hspace{2.5cm}} 称为纯非决定的。
+\end{examq}
+\begin{examans}
+用 $\{X_t, t \le n\}$ 对 $X_{n+1}$ 做线性预测的误差非零；$\lim_{k\to\infty} \sigma_k^2 = \gamma_0$。
+\end{examans}
+
+\item
+\begin{examq}
+对平稳的 $\mathrm{AR}(2)$ 模型 $X_t = a_1 X_{t-1} + a_2 X_{t-2} + \epsilon_t$，则偏相关系数 $\phi_{11} = \underline{\hspace{2cm}}$，$\phi_{22} = \underline{\hspace{2cm}}$，$\phi_{33} = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{a_1}{1 - a_2}$；$a_2$；$0$。
+\end{examans}
+\end{enumerate}
+
+\section*{二、简单计算题（每题 8 分，共 24 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+从 $\mathrm{AR}(2)$ 模型 $X_t = 1.5 X_{t-1} - 0.75 X_{t-2} + \epsilon_t,\, \epsilon_t \sim N(0,1)$ 模拟产生了 $n = 144$ 个数据，从这组数据计算的 $\hat{\gamma}(0) = 8.434$，$\hat{\rho}(1) = 0.834$，$\hat{\rho}(2) = 0.476$，求 $a_1, a_2$ 及 $\sigma^2$ 的估计以及 $\mathbf{a} = (a_1, a_2)^T$ 估计的协方差阵的渐近估计。
+\end{examq}
+\begin{examans}
+\[
+\hat{a}_1 = \frac{1 - \hat{\rho}_2}{1 - \hat{\rho}_1^2}\hat{\rho}_1 \approx 1.435, \qquad \hat{a}_2 = \frac{\hat{\rho}_2 - \hat{\rho}_1^2}{1 - \hat{\rho}_1^2}\hat{\rho}_1 \approx -0.721.
+\]
+\ExamErrata{$\hat{a}_2$ 公式多乘了 $\hat{\rho}_1$，应为 $\hat{a}_2 = \frac{\hat{\rho}_2 - \hat{\rho}_1^2}{1 - \hat{\rho}_1^2}$；数值结果 $-0.721$ 是按正确公式算出的}
+
+\[
+\hat{\sigma}^2 = \hat{\gamma}_0(1 - \hat{a}_1\hat{\rho}_1 - \hat{a}_2\hat{\rho}_2) \approx 1.219.
+\]
+\ExamErrata{按题给数据与未舍入的 $\hat{a}_1, \hat{a}_2$ 计算得 $\hat{\sigma}^2 \approx 1.232$（用舍入值 $1.435, -0.721$ 得约 $1.235$）}
+
+$\because \sqrt{n}(\hat{a}_1 - a_1, \hat{a}_2 - a_2) \to n(0, \sigma^2 \Gamma_2^{-1})$，
+\[
+\therefore \mathrm{Cov}(\vec{a}) = \frac{1}{n}\hat{\sigma}^2 \hat{\Gamma}_2^{-1} = \frac{1}{144} \times 1.219 \times \begin{pmatrix} \hat{\gamma}_0 & \hat{\gamma}_1 \\ \hat{\gamma}_1 & \hat{\gamma}_0 \end{pmatrix}^{-1} \approx \begin{pmatrix} 0.003 & -0.002 \\ -0.002 & 0.003 \end{pmatrix}.
+\]
+\ExamErrata{非对角元按 $\hat{\sigma}^2 = 1.219$（或 $1.232$）计算均约为 $-0.00275$（或 $-0.00278$），保留三位小数应为 $-0.003$；另此处 $\mathrm{Cov}(\vec{a})$ 实指 $\mathrm{Cov}(\hat{\mathbf{a}})$}
+\end{examans}
+
+\item
+\begin{examq}
+考虑一随机游走序列 $X_t = c + X_{t-1} + \epsilon_t + \nabla \eta_t,\, t \ge 1$，其中 $\epsilon_t \sim \mathrm{WN}(0, \sigma_\epsilon^2)$，$\eta_t \sim \mathrm{WN}(0, \sigma_\eta^2)$，$\mathbb{E}\epsilon_t \eta_s = 0$ 对任意的 $t,s$。$y_0, \eta_0$ 为初值。\ExamErrata{原文初值写作 $y_0$，结合上下文应为 $X_0$}求 $X_t$ 的均值和协方差。
+\end{examq}
+\begin{examans}
+直接累加得 $X_t = tc + \epsilon_1 + \cdots + \epsilon_t + \eta_t - \eta_0 + X_0$，
+\[
+\therefore \mathrm{Cov}(X_t, X_s) =
+\begin{cases}
+t\sigma_\epsilon^2, & t < s, \\
+t\sigma_\epsilon^2 + \sigma_\eta^2, & t = s,
+\end{cases}
+\qquad E(X_t) = tc + X_0 - \eta_0.
+\]
+\ExamNote{此处将初值 $X_0, \eta_0$ 视为已知常数；且协方差式只列出了 $t \le s$ 的情形，由对称性 $t > s$ 时为 $s\sigma_\epsilon^2$。}
+\end{examans}
+
+\item
+\begin{examq}
+对任意一个简单季节模型序列，
+\[
+X_t = \epsilon_t + \theta \epsilon_{t-12}, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2),
+\]
+求它的自相关系数。
+\end{examq}
+\begin{examans}
+\[
+\therefore \mathrm{Cov}(X_t, X_{t+k}) = \mathrm{Cov}(\epsilon_t + \theta \epsilon_{t-12},\, \epsilon_{t+k} + \theta \epsilon_{t+k-12}) =
+\begin{cases}
+(1+\theta^2)\sigma^2, & k = 0, \\
+\theta\sigma^2, & k = 12, \\
+0, & k \ne 0, 12.
+\end{cases}
+\]
+\[
+\therefore \rho_k =
+\begin{cases}
+1, & k = 0, \\
+\dfrac{\theta}{1+\theta^2}, & k = 12, \\
+0, & k \ne 0, 12.
+\end{cases}
+\]
+\ExamNote{原文仅写出 $k \ge 0$ 的情形；由对称性，当 $k = -12$ 时同样有 $\mathrm{Cov}(X_t, X_{t-12}) = \theta\sigma^2$、$\rho_{-12} = \frac{\theta}{1+\theta^2}$。}
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算题（共 44 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+考虑如下的时间序列模型 $\mathrm{MA}(2)$
+\[
+Y_t = 40 + \epsilon_t - 0.6 \epsilon_{t-1} + 0.8 \epsilon_{t-2}, \quad \epsilon_t \sim N(0, 20),
+\]
+$\epsilon_t = 2,\, \epsilon_{t-1} = -4,\, \epsilon_{t-2} = -6$。
+\begin{enumerate}[label=(\arabic*)]
+\item 预测未来 $2$ 期的值。
+\item 求出未来两期预测值的 $95\%$ 的置信区间。
+\item 求出 $y_t$ 的谱密度函数。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{align*}
+\hat{Y}_{t+1} &= 40 + E(\epsilon_{t+1}) - 0.6 \epsilon_t + 0.8 \epsilon_{t-1} = 35.6, \\
+\hat{Y}_{t+2} &= 40 + E(\epsilon_{t+2}) - 0.6 E(\epsilon_{t+1} + 0.8 \epsilon_t) = 41.6.
+\end{align*}
+\ExamErrata{第二式应为 $40 + E(\epsilon_{t+2}) - 0.6 E(\epsilon_{t+1}) + 0.8 \epsilon_t = 41.6$，原文误将 $+0.8\epsilon_t$ 括入 $-0.6E(\cdot)$ 中}
+
+\item $\because \hat{Y}_{t+1} \stackrel{d}{=} 35.6 + \epsilon_{t+1}$，$\hat{Y}_{t+2} \stackrel{d}{=} 41.6 + \epsilon_{t+2} - 0.6 \epsilon_{t+1}$\ExamErrata{左端应为真实值 $Y_{t+1}, Y_{t+2}$，而非预测值 $\hat{Y}_{t+1}, \hat{Y}_{t+2}$}，
+
+$\epsilon_{t+1}, \epsilon_{t+2} \sim N(0, 20)$，
+
+$\therefore \hat{Y}_{t+1}$ 的 $95\%$ CI 为 $(35.6 - 1.96\sqrt{20},\, 35.6 + 1.96\sqrt{20}) \approx (26.835,\, 44.365)$，
+
+$\therefore \hat{Y}_{t+2}$ 的 $95\%$ CI 为 $(41.6 - 1.96 \times (1+0.6^2)\sqrt{20},\, 41.6 + 1.96 \times (1+0.6^2)\sqrt{20}) \approx (31.378,\, 51.822)$。\ExamErrata{原文 $(1+0.6^2)$ 漏写根号，应为 $\sqrt{1+0.6^2}\sqrt{20}$；末尾数值 $(31.378, 51.822)$ 是按带根号式算出的}
+
+\item $\because \gamma_0 = 40$，$\gamma_1 = \mathrm{Cov}(Y_t, Y_{t-1}) = -21.6$，$\gamma_2 = \mathrm{Cov}(Y_t, Y_{t-2}) = 16$，$\gamma_k = 0\ (k > 2)$，
+
+$\therefore f(\lambda) = \dfrac{1}{2\pi}\sum_{k=-2}^{k=2} \gamma_k e^{-ik\lambda} = \dfrac{1}{2\pi}(40 - 43.2\cos(\lambda) + 32\cos(2\lambda))$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $Y_t$ 为 $t$ 时段股票的收益，$X_t$ 为这个时段的通货膨胀率，假定 $\mathrm{GARCH\text{-}M}$ 模型为 $Y_t = 0.05 + 0.3 X_t + 0.2 h_t + \epsilon_t$，其中 $\epsilon_t = v_t \sqrt{1 + 0.05 \epsilon_{t-1}^2}$，$h_t = \mathrm{Var}(\epsilon_t \mid \epsilon_{t-1}, \dots)$ 和 $v_t$ 为相互独立的 $N(0,1)$ 随机变量。求
+\begin{enumerate}[label=(\arabic*)]
+\item $E(Y_t \mid X_t = 0.1, \epsilon_{t-1} = 0.6)$ 为多少？
+\item $\mathrm{Var}(Y_t \mid X_t = 0.1, \epsilon_{t-1} = 0.6)$ 为多少？
+\item $Y_t$ 在给定 $X_t$ 及 $\epsilon_{t-1}$ 下的分布是否为正态？为什么？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $\because v_t \sim N(0,1)$，$\epsilon_t = v_t\sqrt{1 + 0.05\epsilon_{t-1}^2}$，
+
+$\therefore \epsilon_t\big|_{\epsilon_{t-1}=\epsilon} \sim N\bigl(0, \sqrt{1 + 0.05\epsilon^2}\bigr)$\ExamErrata{此处第二参数应为方差 $1 + 0.05\epsilon^2$，原文多加了根号}，
+
+$\therefore h_t = \mathrm{Var}(\epsilon_t\big|_{\epsilon_{t-1}=\epsilon}) = 1 + 0.05\epsilon^2$ 是一个常数。
+
+$\therefore E(Y_t \mid X_t = 0.1, \epsilon_{t-1} = 0.6) = 0.05 + 0.3 \times 0.1 + 0.2 \times (1 + 0.05 \times 0.6^2) = 0.2836$。
+
+\item 易知 $\mathrm{Var}(Y_t \mid X_t = 0.1, \epsilon_{t-1} = 0.6) = \mathrm{Var}(\epsilon_t\big|_{\epsilon_{t-1}=0.6}) = 1 + 0.05 \times 0.6^2 = 1.018$。
+
+\item 由上面推导得 $Y_t \mid X_t = x, \epsilon_{t-1} = \epsilon \sim N(0.25 + 0.3x + 0.01\epsilon^2,\, 1 + 0.05\epsilon^2)$ 服从正态分布。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+对 $\mathrm{ARMA}(p,q)$ 序列
+\[
+X_t = a_1 X_{t-1} + \dots + a_p X_{t-p} + \epsilon_t + b_1 \epsilon_{t-1} + \dots + b_q \epsilon_{t-q}, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2),
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 令 $m = \max\{p, q\}$，
+\[
+Y_t =
+\begin{cases}
+X_t / \sigma, & t = 1, \dots, m, \\
+(X_t - a X_{t-1} - \dots - a_p X_{t-p}) / \sigma, & t = m+1, \dots,
+\end{cases}
+\]
+\ExamErrata{原文 $a X_{t-1}$ 漏写下标，应为 $a_1 X_{t-1}$}求解 $\mathbb{E} Y_t Y_s$。
+\item 令 $\{\eta_t\}$ 是和 $\{\epsilon_t\}$ 独立的白噪声 $\mathrm{WN}(0, \nu^2)$，试问
+\[
+Z_t = X_t + \eta_t
+\]
+还是 $\mathrm{ARMA}$ 序列吗？如果是，阶数是多少？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 不妨令 $s < t$。
+
+case1\quad $1 \le t < s \le m$\ExamErrata{与前文“不妨令 $s < t$”矛盾，应为 $1 \le s < t \le m$；且全文未单独列出 $s = t$ 的情形}
+
+$E(Y_t Y_s) = \dfrac{1}{\sigma^2} E(X_t X_s) = \dfrac{1}{\sigma^2} \gamma_{t-s}$。
+
+记 $\{\gamma_k\}$ 为 $\{X_t\}$ 的自协方差函数，则：
+
+当 $k < q$，$\gamma_k = \sum_{j=1}^{p} a_j \gamma_{k-j} + \sum_{j=0}^{q} b_j \psi_{j-k} \sigma^2$，其中
+\[
+\psi_j =
+\begin{cases}
+1, & j = 0, \\
+b_j + \sum_{k=1}^{p} a_k \psi_{j-k}, & j = 1, \dots, q, \\
+0, & \text{else.}
+\end{cases}
+\]
+当 $k = q$，$\gamma_k = \sum_{j=1}^{p} a_j \gamma_{k-j} + \sigma^2 b_q$。
+
+当 $k > q$，$\gamma_k = \sum_{j=1}^{p} a_j \gamma_{k-j}$。
+
+case2\quad $1 \le s \le m < t$
+\[
+E(Y_t Y_s) = \frac{1}{\sigma^2} E\!\left(X_s\left(X_t - \sum_{j=1}^{p} a_j X_{t-j}\right)\right) =
+\begin{cases}
+\dfrac{1}{\sigma^2}\left(\gamma_{t-s} - \sum_{j=1}^{p} a_j \gamma_{t-s-j}\right), & t - s < q, \\
+0, & t - s \ge q.
+\end{cases}
+\]
+\ExamErrata{当 $t - s = q$ 时，$E(Y_t Y_s) = b_q \ne 0$，故分段条件应为 $t - s \le q$ 与 $t - s > q$}
+
+case3\quad $m < s < t$
+\[
+E(Y_t Y_s) = \frac{1}{\sigma^2} E\!\left[\left(\sum_{j=0}^{q} b_j \epsilon_{t-j}\right)\left(\sum_{j=0}^{q} b_j \epsilon_{s-j}\right)\right] =
+\begin{cases}
+\sum_{j=0}^{q} b_j b_{j+t-s}, & t - s \le q, \\
+0, & t - s > q.
+\end{cases}
+\]
+其中 $b_0 = 1$。\ExamNote{此处默认当 $r > q$ 时 $b_r = 0$，否则求和上限应为 $q - (t - s)$。}
+
+\item 令 $A(L) X_t = B(L) \epsilon_t$，其中 $A(L) = 1 - \sum_{j=1}^{p} a_j L^j$，$B(L) = 1 + \sum_{j=1}^{q} b_j L^j$，
+
+则 $A(L) z_t = B(L) \epsilon_t + A(L) \eta_t$。
+
+$\because \{\epsilon_t\}$ 和 $\{\eta_t\}$ 独立，
+
+$\therefore B(L)\epsilon_t + A(L)\eta_t$ 可以看成 $\mathrm{MA}(m)$ 序列，其中 $m = \max(p, q)$。
+
+所以 $\{z_t\} \sim \mathrm{ARMA}(p, m)$。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

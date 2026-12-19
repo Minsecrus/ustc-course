@@ -1,0 +1,298 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期微分方程 II 期中试卷}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+证明以下不等式：\score{20}
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $1 < p, p' < +\infty$，$p^{-1} + (p')^{-1} = 1$. 证明：对任意正数 $a, b$，成立不等式
+  \[
+    ab \le \frac{a^p}{p} + \frac{b^{p'}}{p'}.
+  \]
+  \item 设 $1 \le p, p' \le +\infty$，$p^{-1} + (p')^{-1} = 1$. $f \in L^p(U)$，$g \in L^{p'}(U)$. 证明：
+  \[
+    \int_U |fg|\dd x \le \|f\|_{L^p(U)}\|g\|_{L^{p'}(U)}.
+  \]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}(1) 注意到函数 $f(x) = \e^x$ 是 $\R^n$\ExamErrata{原文写作 $\R^n$，应为 $\R$}上的凸函数，那么有如下不等式：
+\[
+  ab = \e^{\log a + \log b} = \e^{\frac{1}{p}\log a^p + \frac{1}{p'}\log b^{p'}} \le \frac{1}{p}\e^{\log a^p} + \frac{1}{p'}\e^{\log b^{p'}} = \frac{a^p}{p} + \frac{b^{p'}}{p'}.
+\]
+
+(2) 若 $p, p'$ 中有一个是 $1$ 一个是 $+\infty$，那么结论是显然的.
+
+若 $\|f\|_p, \|g\|_{p'}$ 中有一个是 $0$，那么说明该函数几乎处处为 $0$，从而原不等式两边都是 $0$，显然成立.
+
+若 $1 < p, p' < +\infty$，不妨设 $\|f\|_p = \|g\|_{p'} = 1$（否则考虑 $\frac{f}{\|f\|_p}, \frac{g}{\|g\|_{p'}}$）. 那么由 (1)，就有：
+\[
+  |fg| \le \frac{|f|^p}{p} + \frac{|g|^{p'}}{p'}.
+\]
+两边积分即可.\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}每一问 $10$ 分. 第二问若只考虑了 $p, p'$ 中有一个是 $1$ 有一个是 $\infty$，酌情得 $1$--$2$ 分. 第二问没有考虑 $\|f\|_p, \|g\|_{p'}$ 中有一个是 $0$ 的情况，扣 $1$ 分.
+\end{examans}
+
+\item
+\begin{examq}
+设 $f : U \to \R$ 是局部可积函数，证明以下光滑子的性质：\score{45}
+\begin{enumerate}[label=(\arabic*)]
+  \item $f^\eps \in C^\infty(U_\eps)$；
+  \item $f^\eps \to f$ a.e. as $\eps \to 0$；
+  \item 若 $f \in C(U)$，则对任意 $V \subset\subset U$，在 $V$ 上成立 $f^\eps$ 一致收敛于 $f$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}
+
+(1) 首先证明一阶偏导数存在，计算差商如下：
+
+固定任一点 $x \in U_\eps$，任取 $i \in \{1, \cdots, n\}$. 那么对 $|h|$ 充分小，$x + he_i \in U_\eps$. 对某些 $V \subset\subset U$，有
+\begin{align*}
+  \frac{f^\eps(x + he_i) - f^\eps(x)}{h}
+  &= \frac{1}{\eps^n} \int_U \frac{1}{h}\left(\eta\left(\frac{x + he_i - y}{\eps}\right) - \eta\left(\frac{x - y}{\eps}\right)\right) f(y)\dd y \\
+  &= \frac{1}{\eps^n} \int_V \frac{1}{h}\left(\eta\left(\frac{x + he_i - y}{\eps}\right) - \eta\left(\frac{x - y}{\eps}\right)\right) f(y)\dd y.
+\end{align*}
+注意到，对任意 $y \in V$，
+\[
+  \frac{1}{h}\left(\eta\left(\frac{x + he_i - y}{\eps}\right) - \eta\left(\frac{x - y}{\eps}\right)\right) \to \frac{1}{\eps}\partial_i \eta\left(\frac{x - y}{\eps}\right) = \eps^n \partial_i \eta_\eps(x - y).
+\]
+又因为被积函数
+\[
+  \left|\frac{1}{h}\left(\eta\left(\frac{x + he_i - y}{\eps}\right) - \eta\left(\frac{x - y}{\eps}\right)\right) f(y)\right| \le \frac{1}{\eps}\|D\eta\|_{L^\infty}|f| \in L^1(V).
+\]
+那么由控制收敛定理，就有
+\[
+  \partial_i f^\eps(x) = \lim_{h \to 0} \frac{f^\eps(x + he_i) - f(x)}{h} \;\exists = \int_U \partial_i \eta_\eps(x - y) f(y)\dd y = (\partial_i \eta_\eps * f)(x).
+\]
+\ExamErrata{分子第二项漏写上标 $\eps$，应为 $f^\eps(x)$}
+
+又因为，上述表达式表明 $f^\eps$ 的各个一阶偏导数存在\textbf{且连续}，所以 $f^\eps \in C^1(U_\eps)$. 类似可得，任意阶偏导 $\partial^\alpha f^\eps$ 在 $U_\eps$ 中存在且连续，所以 $f^\eps \in C^\infty(U_\eps)$.
+
+(2) 直接计算可得，对任意 $x \in U$\ExamErrata{此处应为 $x \in U_\eps$，以保证 $B(x,\eps) \subset U$}.
+\begin{align*}
+  |f^\eps(x) - f(x)|
+  &= \left|\int_{B(x,\eps)} \eta_\eps(x - y)(f(y) - f(x))\dd y\right| \\
+  &\le \frac{1}{\eps^n} \int_{B(x,\eps)} \eta\left(\frac{x - y}{\eps}\right)|f(y) - f(x)|\dd y \\
+  &\le C\frac{1}{|B(x,\eps)|} \int_{B(x,\eps)} |f(x) - f(y)|\dd y.
+\end{align*}
+据 Lebesgue 微分定理，对 a.e. $x \in U$，当 $\eps \to 0$ 时，都有上式 $\to 0$.
+
+(3) 若 $f \in C(U)$，那么 $f$ 在 $U$ 的任意紧子集 $V$ 上一致连续. 于是，对任意 $\delta > 0$，存在 $\eta > 0$，使得对任意 $|x - y| < \eta$，都有 $|f(x) - f(y)| < \delta$ ($\forall x, y \in V$). 于是 (2) 中的积分 $\le C\delta$. 令 $\delta \to 0$ 即有 $f^\eps$ 在 $V$ 上一致收敛于 $f$.\ExamErrata{当 $x \in V$、$y \in B(x,\eps)$ 时 $y$ 未必属于 $V$，严格论证应取稍大的紧子集 $W \subset U$ 使 $V \subset W^\circ$，在 $W$ 上应用一致连续性，并取 $0 < \eps < \min\{\eta, \operatorname{dist}(V, \partial W)\}$ 得 $\sup_{x \in V}|f^\eps(x) - f(x)| \le C\delta$}\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}每一问 $15$ 分.
+
+(1) 计算出差商的积分表达式，$4$ 分. 控制收敛定理条件验证，$4$ 分. 偏导数存在且连续（没写连续，扣 $1$ 分）导出可微性，$5$ 分. 最后的“类似可得”，$2$ 分. 共 $15$ 分. 注意，直接写由被积函数一致收敛于导函数而不验证控制收敛定理条件的话，必须要写明是在被积的那个小球上一致收敛，这是因为 $U$ 不是有界集，只有一致收敛而没用控制收敛定理是不能得出积分收敛的. 如果直接写了 $\partial^\alpha f^\eps = \partial^\alpha \eta_\eps * f$，至多得 $6$ 分，因为原题要我们证明的就是这个.
+
+(2) 证明 $|f^\eps - f|$ 能被积分平均控制，$10$ 分. 用 Lebesgue 微分定理，$5$ 分. 共 $15$ 分.
+
+(3) $f$ 在任一紧子集上一致连续，$5$ 分. 积分式一致趋于 $0$，$10$ 分. 共 $15$ 分.
+\end{examans}
+
+\item
+\begin{examq}
+设可积函数 $f \in W^{1,\infty}(\R^n)$，$f^\eps$ 是 $f$ 的光滑化函数（定义见试卷第一页）\ExamNote{此处指原试题卷第一页，未附于本参考解答中}.\score{25}
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明：当 $\eps \to 0^+$ 时，$f^\eps$ 在 $\R^n$ 上一致收敛.
+  \item 设 (1) 中一致收敛的极限函数为 $F(x)$，证明：$F(x)$ 是 $\R^n$ 中的 Lipschitz 连续函数. 即存在 $L > 0$，使得对于任何 $x, y \in \R^n$，成立
+  \[
+    |F(x) - F(y)| \le L|x - y|.
+  \]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}
+
+(1) 对任意 $\eps, \delta > 0$，直接计算：
+\begin{align*}
+  |f^\eps(x) - f^\delta(x)|
+  &= \left|\frac{1}{\eps^n} \int_{B(0,\eps)} \eta\left(\frac{y}{\eps}\right) f(x - y)\dd y \; \frac{1}{\delta^n} \int_{B(0,\delta)} \eta\left(\frac{y}{\delta}\right) f(x - y)\dd y\right| \\
+  &= \left|\int_{B(0,1)} \eta(y)\bigl(f(x - \eps y) - f(x - \delta y)\bigr)\dd y\right| \\
+  &\le \int_{B(0,1)} \bigl|\eta(y)\bigl(f(x - \eps y) - f(x - \delta y)\bigr)\bigr|\dd y.
+\end{align*}
+\ExamErrata{第一行两积分之间漏写减号“$-$”}
+
+由于 $f \in W^{1,\infty}(\R^n)$，所以 $f \in W^{1,p}_{\mathrm{loc}}(\R^n)$. 因此在 $\R^n$ 的任一紧子集上，存在 Hölder 连续函数 $f^* = f$ a.e. 代入上式即有
+\[
+  |f^\eps(x) - f^\delta(x)| \le \int_{B(0,1)} \bigl|\eta(y)\bigl(f^*(x - \eps y) - f^*(x - \delta y)\bigr)\bigr|\dd y.
+\]
+注意到，上面的积分式中的被积函数有控制函数 $2\|f\|_{L^\infty} \in L^1(B(0,1))$，那么由控制收敛定理，就有
+\[
+  |f^\eps(x) - f^\delta(x)| \to 0 \quad \text{as } \eps, \delta \to 0
+\]
+一致地成立.\ExamErrata{此处有三处疏漏：(i) 引用 Morrey 嵌入需注明取 $p > n$；(ii) 被积函数的控制函数漏写 $\eta(y)$（或 $\|\eta\|_{L^\infty}$），应为 $2\|f\|_{L^\infty}\eta(y)$；(iii) 仅在任一紧子集上取 Hölder 连续代表元并用控制收敛定理，只能推出逐点收敛，不足以证明在全空间 $\R^n$ 上一致收敛；实际上 $f \in W^{1,\infty}(\R^n)$ 有全局 Lipschitz 连续代表元 $f^*$，从而 $|f^*(x - \eps y) - f^*(x - \delta y)| \le \|Df\|_{L^\infty}|\eps - \delta||y|$，直接给出全空间上的一致估计 $|f^\eps(x) - f^\delta(x)| \le \|Df\|_{L^\infty}|\eps - \delta|$}
+
+(2) 根据三角不等式，对任意 $x \neq y$，有
+\[
+  |F(x) - F(y)| \le |f^\eps(x) - F(x)| + |f^\eps(y) - F(y)| + |f^\eps(x) - f^\eps(y)|.
+\]
+因为 $f^\eps(x)$ 一致收敛于 $F(x)$，所以 $F(x)$ 是连续函数. 而且，此时要证 $F$ 是 Lipschitz 函数，只要证明 $f^\eps$ 是 Lipschitz 函数\ExamNote{严格应为关于 $\eps$ 一致 Lipschitz，即下式中的常数与 $\eps$ 无关}.
+
+对任意 $x \neq y$，有
+\[
+  |f^\eps(x) - f^\eps(y)| = \left|\int_0^1 Df^\eps(tx + (1 - t)y) \cdot (x - y)\dd t\right| \le \|Df^\eps\|_{L^\infty}|x - y|.
+\]
+而 $\|Df^\eps\|_{L^\infty} \le \|Df\|_{L^\infty}\|\eta_\eps\|_{L^1} = \|Df\|_{L^\infty}$. 所以 $\|f^\eps(x) - f^\eps(y)\| \le \|Df\|_{L^\infty}|x - y|$\ExamErrata{左边范数符号误写，应为 $|f^\eps(x) - f^\eps(y)|$}. 所以 $f^\eps$ 是 Lipschitz 函数，Lipschitz 常数是 $\|Df\|_{L^\infty}$. 进而 $|F(x) - F(y)| \le \|Df\|_{L^\infty}|x - y|$. 证毕.
+
+\smallskip\noindent\textbf{评分标准：}本题满分 $25$ 分，第一问 $15$ 分，第二问 $10$ 分.
+
+(1) 第一问算出 $|f^\eps - f^\delta|$ 的估计式，$6$ 分. 利用 Morrey 嵌入把 $f$ 换成 $f^*$，$4$ 分. 控制收敛定理条件验证，$3$ 分. 得出结论，$2$ 分.
+
+(2) 第二问证明 $|f^\eps(x) - f^\eps(y)| \le \|Df^\eps\|_{L^\infty}|x - y|$，$3$ 分. $\|Df^\eps\|_{L^\infty} \le \|Df\|_{L^\infty}$，$4$ 分. 证明 $F$ 是 Lipschitz 函数，$3$ 分.
+
+\textbf{Remark:} 第一问正确验证 Ascoli--Arzelà 引理条件，证明存在子列一致收敛，得 $7$ 分. 本题不能对 $f$ 用中值定理. 第一问用了的，扣 $12$ 分. 第二问用了的，扣 $7$ 分. 第一问正确证明 a.e. 收敛的，得 $7$ 分. 因为 $f$ 不是连续函数，所以第一问使用第二题 (3) 的，扣 $10$--$12$ 分. 另外，$L^\infty$ 函数不能由紧支集光滑函数依 $L^\infty$ 范数逼近. 以及，用 $L^1$ 逼近的，中间有一个积分不能做到收敛（注意被积变量！）. 本题不能得出 $F$ 是光滑函数或可微函数，因为这需要导数也一致收敛. 因此本题第二问对 $F$ 用中值定理的，第二问扣 $7$ 分. 注意，中值定理不能直接使用，因为中值定理只对一维成立，所以要么使用“有限增量定理”，要么所取的中值在 $x, y$ 的连线上（这一点，数学分析课本上已经明确提出）.
+\end{examans}
+
+\item
+\begin{examq}
+设 $U$ 是有界连通开集，边界 $\partial U \in C^1$. 假设 $1 \le p \le \infty$，函数 $u \in W^{1,p}(U)$.\score{20}
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $Du = 0$ a.e. in $U$，证明：存在常数 $C$，使得 $u = C$ a.e. in $U$.
+  \item 证明存在仅依赖于 $n, p, U$ 的正常数 $C$，使得
+  \[
+    \|u - (u)_U\|_{L^p(U)} \le C\|Du\|_{L^p(U)}.
+  \]
+  这里 $(u)_U := \frac{1}{|U|}\int_U u(x)\dd x$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}(1) 设 $u^\eps := \eta_\eps * u \in C^\infty(U_\eps)$. 则 $Du^\eps = Du * \eta_\eps = 0$，所以存在常数 $C_\eps$，使得 $u^\eps = C_\eps$ in $U_\eps$.
+
+又因为 $C_\eps = \|u^\eps\|_p \le \|u\|_p\|\eta_\eps\|_1 = \|u\|_p$，所以 $\{C_\eps\}$ 是一致有界数列，所以存在收敛子列 $C_{\eps_i} \to C \in \R$. 因为 $\|u^\eps - u\|_p \to 0$，$\|C_\eps - C\|_p \to 0$，$u^\eps = C_\eps$，所以在 $U$ 的任一紧子集上成立 $u = C$ a.e.，进而结论成立.\ExamErrata{此处有三处疏漏：(i) $U$ 连通不保证 $U_\eps$ 连通，应先取连通开集 $V \subset\subset U$（或任意紧连通子集）并在 $\eps < \operatorname{dist}(V, \partial U)$ 上得出 $u^\eps = C_\eps$；(ii) $C_\eps$ 未必非负，且当 $p < \infty$ 时常数函数的 $L^p(U_\eps)$ 范数为 $|C_\eps|\,|U_\eps|^{1/p}$，应写作 $|C_\eps|\,|U_\eps|^{1/p} = \|u^\eps\|_{L^p(U_\eps)} \le \|u\|_{L^p(U)}$（$p = \infty$ 时为 $|C_\eps| \le \|u\|_{L^\infty(U)}$）；(iii) 当 $p = \infty$ 时一般无 $\|u^\eps - u\|_{L^\infty} \to 0$，应改为利用 $u^\eps \to u$ a.e.（或因 $U$ 有界故 $u \in W^{1,1}(U)$）}
+
+(2) 反证法，假设结论不成立，那么对任意正整数 $k$，存在函数 $u_k \in W^{1,p}(U)$，使得
+\[
+  \|u_k - (u_k)_U\|_{L^p(U)} > k\|Du_k\|_{L^p(U)}.
+\]
+令
+\[
+  v_k = \frac{u_k - (u_k)_U}{\|u_k - (u_k)_U\|_{L^p(U)}}.
+\]
+那么
+\[
+  (v_k)_U = 0, \quad \|v_k\|_{L^p(U)} = 1, \quad \|Dv_k\|_{L^p(U)} < \frac{1}{k}.
+\]
+所以 $\{v_k\}$ 是 $W^{1,p}(U)$ 中的有界序列，进而由 $W^{1,p}(U) \subset\subset L^p(U)$，存在子列 $v_{k_j}$ 依 $L^p$ 范数收敛于某个 $L^p$ 函数 $v$. 因此，$(v)_U = 0$，$\|v\|_{L^p(U)} = 1$.
+
+下面证明弱导数 $Dv$ 存在且几乎处处为 $0$. 为此，对任意 $\phi \in C_c^\infty(U)$，有
+\[
+  \int_U v \partial_i \phi\dd x = \lim_{j \to \infty} \int_U v_{k_j} \partial_i \phi\dd x = -\lim_{j \to \infty} \int_U \partial_i v_{k_j} \phi\dd x \le \lim_{j \to \infty} \|Dv_{k_j}\|_p\|\phi\|_{p'} = 0.
+\]
+\ExamErrata{此处应取绝对值证明 $\left|\int_U v \partial_i \phi\dd x\right| \le 0$，才能推出 $\int_U v \partial_i \phi\dd x = 0$（亦可对 $-\phi$ 同样应用该不等式）}
+
+这样才得出 $Dv = 0$ a.e. 从而 $v \in W^{1,p}(U)$. 此时再据 (1) 知，$v$ a.e. 是常数，从而必然等于其积分平均值，所以 $v = 0$ a.e.，这和 $\|v\|_p = 1$ 矛盾.
+
+\smallskip\noindent\textbf{评分标准：}本题共 $20$ 分，每小问 $10$ 分.
+
+(1) 第一问证明 $u^\eps = C_\eps$，$4$ 分. 证明 $\{C_\eps\}$ 是一致有界数列，$4$ 分. 最后的收敛性 argument，$2$ 分. 当然，这一问可以不取子列，但一定需要利用 $u^\eps$ 几乎处处收敛于 $u$. 如果只写了 $u^\eps = C$，扣 $7$ 分.
+
+(2) 反证法，作归一化后得到 $(v_k)_U = 0$，$\|v_k\|_{L^p(U)} = 1$，$\|Dv_k\|_{L^p(U)} < \frac{1}{k}$. 得 $2$ 分. 紧嵌入得到 $L^p$ 收敛子序列，$3$ 分，证明 $Dv$ 存在且几乎处处等于 $0$，$3$ 分. 利用 (1) 导出矛盾，得 $2$ 分. 注意，本题不能由 $\|Dv_{k_j}\|_p \to 0$ 得出 $Dv = 0$ a.e.，因为 $Dv$ 的存在性没有被证明. 即便 $Dv_{k_j}$ 真的能收敛于某个 $L^p$ 函数 $w$，那么也不一定有 $w = Dv$ a.e.
+
+(3) 此题如果第一问使用第二问的结论，那么必须用其它方法绕过第一问，并正确证明第二问. 事实上的确有其它方法，直接将不等式左边 $p$ 次方，先用光滑函数逼近，再用广义 Minkowski 不等式和中值定理，最后取极限证明. 考试中，只有两位同学利用该方法正确地证明了第二问. 如果用第二问证明第一问，但第二问又没有证出来的，扣 $17$ 分以上.
+\end{examans}
+
+\end{enumerate}
+\end{document}

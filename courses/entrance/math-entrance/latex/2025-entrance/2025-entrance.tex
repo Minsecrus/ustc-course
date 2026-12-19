@@ -1,0 +1,295 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2025 年新生入学考试（数学）试卷}
+\ifx\ExamMode\ExamModeQuestions\else\begin{center}\ExamNote{非官方解答}\end{center}\fi
+
+\section*{一、填空题（每题 5 分，共 40 分）}
+\begin{enumerate}[label=\arabic*、]
+
+\item
+\begin{examq}
+函数 $f(x) = x^a \e^{-bx}$，$0 < x < 1$ 图像如下，$a, b \in \{1, 2, \cdots, 9\}$，则 $a = \underline{\hspace{2cm}}$。
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=8.6cm,
+  height=6.0cm,
+  axis lines=left,
+  axis line style={-},
+  xmin=0, xmax=1.02,
+  ymin=0, ymax=0.0115,
+  xtick={0.2,0.4,0.6,0.8,1.0},
+  minor x tick num=3,
+  xticklabels={0.2,0.4,0.6,0.8,1.0},
+  ytick={0.002,0.004,0.006,0.008,0.010},
+  minor y tick num=1,
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3,/pgf/number format/fixed zerofill},
+  tick style={color=black},
+  tick label style={font=\footnotesize},
+  samples=160,
+  domain=0:1,
+  enlargelimits=false,
+  clip=true
+]
+\addplot[thick,black,no marks] {x^2 * exp(-7*x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+$2$
+
+解：求导得 $f'(x) = x^{a-1}\e^{-bx}(a - bx)$。故有唯一临界点 $x_0 = \frac{a}{b}$。代入函数得到极值为 $f(x_0) = \left(\frac{a}{b\e}\right)^a$。图像表明临界点 $x_0$ 应该在 $0.3$ 附近（可能略小一点），所以 $3a < b$，$a$ 至多只可能是 $1$ 和 $2$。又因为 $\e \approx 2.71828\ldots$，所以 $a/b\e$ 大约为 $0.1$ 出头一点点，结合函数的极值约为 $0.011$ 知，$a = 2, b = 7$ 符合题意。
+\end{examans}
+
+\item
+\begin{examq}
+设 $x_1 = \sqrt{2}$，$x_2 = \pi^{1/\e}$，$x_3 = \e^{1/\pi}$，$x_4 = \e^{1/\e}$，则 $x_1, x_2, x_3, x_4$ 从小到大排序为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$x_3 < x_1 < x_4 < x_2$
+
+解：由于 $\pi > 3 > \e$，所以 $x_3 < x_4 < x_2$ 是恒成立，所以只要看 $x_1 = \sqrt{2}$ 在什么位置。先证明 $\sqrt{2} > \e^{1/\pi}$。取对数后只要证明 $\frac{1}{2}\ln 2 > 1/\pi$，左边大约是 $0.3465$，右边 $1/\pi < 1/3 = 0.333\ldots$。然后再证明 $\sqrt{2} < \e^{1/\e}$，取对数后只要证明 $\frac{1}{2}\ln 2 < \frac{1}{\e}\ln \e$，而这可以通过考察 $f(x) = \frac{\ln x}{x}$ 极值点看出来，可以证明 $x = \e$ 是 $f(x)$ 的唯一极大值点。所以这就证明了 $x_3 < x_1 < x_4 < x_2$。
+\end{examans}
+
+\item
+\begin{examq}
+若方程 $2\sin x = x + c$ 在区间 $(0, 2\pi)$ 内有唯一解，则实数 $c$ 的取值范围为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$-2\pi \le c \le 0$ 或 $c = \sqrt{3} - \frac{\pi}{3}$ 或 $c = -\sqrt{3} - \frac{5\pi}{3}$
+
+解：在开区间 $(0, 2\pi)$ 作 $y = 2\sin x$ 的图像。要使得直线 $y = x + c$ 与 $y = 2\sin x$ 的图像在 $(0, 2\pi)$ 内有且仅有一个交点，则只有两种情况：(1) 该直线是正弦函数图像的切线；(2) 该直线只“穿越”一次正弦函数图像。对情况 (1)，就要求正弦函数导数为 $1$，解得 $x = \pi/3,\, 5\pi/3$，对应 $y = \sqrt{3},\, -\sqrt{3}$，于是 $c = y - x$ 就对应答案里面两个离散取值。对情况 (2)，临界情况就是直线恰好穿过原点或者 $x = 2\pi,\, y = 0$ 这一点，所以得到 $-2\pi \le c \le 0$。
+\end{examans}
+
+\item
+\begin{examq}
+设复数 $z$ 满足 $|z| = |z + 1 - \ii|$，则 $z^2 = x + y\ii$ 的轨迹方程为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$y = \frac{x^2 - 1}{2}$
+
+解：由题意得 $z$ 的轨迹为原点和复平面上 $(-1, 1)$ 这一点连线的中垂线，这就得到 $z$ 的参数方程为 $z = \left(-\frac{1}{2} + t\right) + \left(\frac{1}{2} + t\right)\ii$，平方后可得 $z^2 = -2t + 2\left(t^2 - \frac{1}{4}\right)\ii$，所以 $y = \frac{x^2}{2} - \frac{1}{2}$。
+\end{examans}
+
+\item
+\begin{examq}
+平面直角坐标系中，椭圆 $x^2 + 2xy + 3y^2 = 4$ 长轴的方程为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$y = (1 - \sqrt{2})x$
+
+解：从方程得知，椭圆长轴的两个端点关于原点对称，而椭圆方程可以写作 $(x + y)^2 + 2y^2 = 4$，所以利用参数方程不妨设长轴两端点为 $(2\cos\theta - \sqrt{2}\sin\theta,\, \sqrt{2}\sin\theta)$ 和 $(-2\cos\theta + \sqrt{2}\sin\theta,\, -\sqrt{2}\sin\theta)$。他们之间距离的平方为 $d^2 = 4 - 2\sqrt{2}\sin 2\theta$。\ExamErrata{此处实为半长轴平方 $(d/2)^2 = x^2 + y^2 = 4 - 2\sqrt{2}\sin 2\theta$，端点间距离平方为 $16 - 8\sqrt{2}\sin 2\theta$，不影响最大值点}欲使距离达到最大，我们需要让 $\sin 2\theta = -1$，即 $\theta = -\frac{\pi}{4}$。这样的话得到长轴两端点为 $(\pm(\sqrt{2} + 1),\, \mp 1)$，于是长轴所在直线的方程为 $y = (1 - \sqrt{2})x$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $n$ 是正整数，化简 $\sum_{k=1}^{n} k^5 = \underline{\hspace{2cm}}$。（可进一步因式分解）
+\end{examq}
+\begin{examans}
+$\frac{1}{12}(2n^6 + 6n^5 + 5n^4 - n^2)$
+
+解：设和式为 $S_n = c_0 + c_1 n + \cdots + c_6 n^6$。于是我们有
+\[
+n^5 = S_n - S_{n-1} = \sum_{k=1}^{6} c_k \bigl(n^k - (n - 1)^k\bigr), \qquad c_0 = 0.
+\]
+依次比较 $n^5, n^4, \cdots, n$ 的系数得到 $c_6 = \frac{1}{6}$，$c_5 = \frac{1}{2}$，$c_4 = \frac{5}{12}$，$c_3 = 0$，$c_2 = -\frac{1}{2}$，\ExamErrata{应为 $c_2 = -\frac{1}{12}$}$c_1 = 0$。
+\end{examans}
+
+\item
+\begin{examq}
+设无顶盖的长方体盒子（共 $5$ 个面）的表面积是 $1$，则其容积最大值为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\frac{\sqrt{3}}{18}$
+
+解：设长方体的长、宽、高为 $a, b, h > 0$，由题意得 $ab + 2bh + 2ha = 1$。取 $c = 2h$，得到 $ab + bc + ca = 1$。由均值不等式得
+\[
+1 = ab + bc + ca \ge 3(a^2 b^2 c^2)^{\frac{1}{3}} \Rightarrow abc \le \frac{1}{3\sqrt{3}} \Rightarrow V = \frac{1}{2}abc \le \frac{1}{6\sqrt{3}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+数列 $F_1 = F_2 = 1$，$F_n = F_{n-1} + F_{n-2}$（$n \ge 3$）。前 $2025$ 项中有 \underline{\hspace{2cm}} 项被 $9$ 整除。
+\end{examq}
+\begin{examans}
+$168$
+
+解：列举法可得 Fibonacci 数列模 $9$ 的余数构成周期为 $24$ 的数列，且第 $12, 24$ 项模 $9$ 余 $0$，具体为：$1, 1, 2, 3, 5, 8, 4, 3, 7, 1, 8, 0, 8, 8, 7, 6, 4, 1, 5, 6, 2, 8, 1, 0$。
+\end{examans}
+
+\end{enumerate}
+
+\section*{二、解答题（每题 15 分，共 60 分）}
+\begin{enumerate}[label=\arabic*、,start=9]
+
+\item
+\begin{examq}
+给定 $\triangle ABC$，设三边长为 $a, b, c$。动点 $D, E, F$ 分别在线段 $BC, CA, AB$ 上，求 $p := |DE| + |EF| + |FD|$ 的最小值（用 $a, b, c$ 表示）。
+\end{examq}
+\begin{examans}
+证明：本题证明：锐角三角形的内接三角形周长最小值在垂足三角形的情况达到，直角、钝角三角形对应的 $p$ 无法达到其下确界。
+
+锐角三角形的情况。作 $D$ 关于 $AB, AC$ 的轴对称点 $D_1, D_2$，进而 $|AD_1| = |AD_2|$，$|D_1 F| = |DF|$，$|D_2 E| = |DE|$。可见折线 $D_1 F E D_2$ 的长度是题设中的 $p$，而三角形 $ABC$ 是固定的，一旦 $D$ 给定，那么线段 $D_1 D_2$ 的长度就唯一确定。这说明 $p$ 达到最小时，折线 $D_1 F E D_2$ 应当就是线段 $D_1 D_2$。
+
+由于 $|AD| = |AD_1| = |AD_2|$ 和 $\angle D_1 A D_2 = 2\angle A$，据余弦定理，$|D_1 D_2|^2 = 2|AD|^2(1 - \cos 2A)$。由于 $\angle A$ 是给定的，所以要让上式最小，就只能让 $|AD|$ 最小，这样的话就要求 $AD \perp BC$，进而可算得 $BE \perp AC$，$CF \perp AB$（这里 $E, F$ 是 $D_1 D_2$ 与 $CA, AB$ 的交点，可以利用角平分线性质证明垂直关系）。
+
+接下来计算这个最小值的表达式。直接计算可得 $|CE| = a\cos C$，而 $\angle ECF = 90^\circ - A$，$\angle EFC = 90^\circ - C$。据正弦定理可以算得 $|EF| = a\cos A$，进而同理得到 $p = a\cos A + b\cos B + c\cos C$，代入余弦定理
+\[
+p = \frac{(a^2 + b^2 + c^2)^2 - 2(a^4 + b^4 + c^4)}{2abc} = \frac{8s(s - a)(s - b)(s - c)}{abc}, \qquad s = \frac{a + b + c}{2}.
+\]
+
+非锐角三角形的情况，可证明 $p$ 的下确界为最长边的高的 $2$ 倍，但不存在内接三角形达到这个值。
+
+不妨设 $A$ 为钝角，仍按上述方法作对称点 $D_1, D_2$。设 $E, F$ 分别为线段 $CA, AB$ 上的任意动点，$EF$ 交 $AD$ 于 $M$。则有 $|D_2 E| + |EM| \ge |D_2 M|$，$|D_1 F| + |FM| \ge |D_1 M|$。两个不等式相加，并利用 $|EM| + |FM| = |EF|$ 得到 $|D_2 E| + |EF| + |FD_1| \ge |D_1 M| + |D_2 M|$。而 $|D_1 M| + |D_2 M| > |D_1 A| + |D_2 A| = 2|AD|$，等号成立只能是 $M = A$ 的时候，此时 $E, F$ 也移动到 $A$ 处，不构成三角形。
+\end{examans}
+
+\item
+\begin{examq}
+过空间四面体 $ABCD$ 顶点分别作垂线 $\ell_A \perp$ 平面 $BCD$，$\ell_B \perp$ 平面 $ACD$，$\ell_C \perp$ 平面 $ABD$，$\ell_D \perp$ 平面 $ABC$。证明：若 $AB \perp CD$，$AC \perp BD$，则直线 $\ell_A, \ell_B, \ell_C, \ell_D$ 交于一点。
+\end{examq}
+\begin{examans}
+证明：第一步：证明 $AD \perp BC$。设 $A$ 在平面 $BCD$ 上的射影为 $H_1$。由于 $AB \perp CD$，据三垂线定理的逆定理知道 $BH_1 \perp CD$，设垂足为 $B_1$。由于 $AC \perp BD$，再由三垂线定理的逆定理得知 $CH_1 \perp BD$，这说明 $H_1$ 是三角形 $BCD$ 的垂心，进而 $DH_1 \perp BC$，据三垂线定理得知 $AD \perp BC$。
+
+第二步：找出所求的交点 $H$，先证明 $BH$ 所在直线就是 $\ell_B$。在三角形 $ABB_1$ 内，过 $B$ 作 $AB_1$ 的垂线，垂足记作 $H_2$，并记 $BH_2$ 交 $AH_1$ 于点 $H$。现有 $BH \perp AB_1$。另一方面，因为 $H$ 在平面 $BCD$ 内的射影为 $H_1$，$BH_1 \perp CD$，所以据三垂线定理的逆定理得知 $BH \perp CD$。因为 $AB_1, CD$ 不平行，所以 $BH \perp$ 平面 $ACD$，这说明 $BH$ 所在直线就是 $\ell_B$。
+
+第三步：证明 $CH$ 所在直线就是 $\ell_C$。同样由三垂线定理的逆定理知道 $CH \perp BD$。接下来只要证明 $CH \perp AD$ 即可。为此，我们计算内积 $\overrightarrow{CH} \cdot \overrightarrow{AD} = \overrightarrow{CB} \cdot \overrightarrow{AD} + \overrightarrow{BH} \cdot \overrightarrow{AD}$。由于 $AD \perp BC$，所以 $\overrightarrow{CB} \cdot \overrightarrow{AD} = 0$；又因为 $BH \perp$ 平面 $ACD$，所以 $\overrightarrow{BH} \cdot \overrightarrow{AD} = 0$，这就证明了 $CH \perp AD$，进而 $CH \perp$ 平面 $ABD$。
+
+同理，可以证明 $DH \perp$ 平面 $ABC$。这就说明 $\ell_A, \ell_B, \ell_C, \ell_D$ 四线共点于 $H$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $A = \sum_{i=1}^{2025} a_i$，$B = \sum_{i=1}^{2025} b_i$（$a_i, b_i \in \mathbb{R}$）。证明：$\sum_{i=1}^{2025} \sqrt{a_i^2 + b_i^2} \ge \sqrt{A^2 + B^2}$。并给出等号成立的充要条件。
+\end{examq}
+\begin{examans}
+证明：设向量 $\vec{v}_i = (a_i, b_i)$，则不等式变为 $|\vec{v}_1| + \cdots + |\vec{v}_{2025}| \ge |\vec{v}_1 + \cdots + \vec{v}_{2025}|$。两边平方，则只要证明
+\[
+\sum_{i=1}^{2025} |\vec{v}_i|^2 + 2 \sum_{1 \le i < j \le 2025} |\vec{v}_i||\vec{v}_j| \ge \left|\sum_{i=1}^{2025} \vec{v}_i\right|^2 = \sum_{i=1}^{2025} |\vec{v}_i|^2 + 2 \sum_{1 \le i < j \le 2025} \vec{v}_i \cdot \vec{v}_j.
+\]
+而由 $|\vec{v}_i||\vec{v}_j| \ge \vec{v}_i \cdot \vec{v}_j$ 知不等式显然成立。等号成立当且仅当所有 $\vec{v}_i$ 共线且同向，即 $a_1/b_1 = \cdots = a_{2025}/b_{2025}$。（不妨设全体 $b_i \neq 0$，否则颠倒分子分母或者达不到等号。）\ExamErrata{仅写 $a_1/b_1 = \cdots = a_{2025}/b_{2025}$ 未排除反向共线及零向量情形；完整的充要条件为存在单位向量 $(u, v)$ 与非负实数 $\lambda_1, \ldots, \lambda_{2025}$ 使 $(a_i, b_i) = \lambda_i(u, v)$}
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X, Y$ 相互独立且具有相同分布列，问：$X + Y$ 的分布列是否可能为
+\[
+\mathbb{P}(X + Y = k) = \frac{\min\{k,\, 14 - k\}}{47}, \qquad k = 2, 3, \cdots, 12\text{？}
+\]
+\end{examq}
+\begin{examans}
+证明：我们证明这不可能。首先据 $X, Y$ 独立同分布知，$X$ 可能的取值只有 $1, 2, 3, 4, 5, 6$，且由对称性知 $p_k := \mathbb{P}(X = k)$ 满足 $p_k = p_{7-k}$ \ExamNote{可由两端依次比较 $p_1^2 = p_6^2$、$2p_1 p_2 = 2p_6 p_5$、$2p_1 p_3 + p_2^2 = 2p_6 p_4 + p_5^2$ 严密推出 $p_k = p_{7-k}$}。
+
+由于 $X + Y = 2$ 只可能是 $X = Y = 1$，所以 $p_1^2 = \frac{2}{47}$。
+
+若 $X + Y = 3$，则只可能是 $X = 1, Y = 2$ 或 $Y = 1, X = 2$，这说明 $2p_1 p_2 = \frac{3}{47}$，解得 $p_2 = \frac{3}{4} p_1$。
+
+若 $X + Y = 4$，则只可能是 $X = 1, Y = 3$ 或 $Y = 3, X = 1$ 或 $X = Y = 2$，这说明 $2p_1 p_3 + p_2^2 = \frac{4}{47} = 2p_1^2$，解得 $p_3 = \frac{23}{32} p_1$。
+
+另一方面 $p_1 + p_2 + p_3 = \frac{1}{2}$，所以 $\frac{79}{32} p_1 = \frac{1}{2}$，这和 $p_1^2 = \frac{2}{47}$ 矛盾。
+\end{examans}
+
+\end{enumerate}
+\end{document}

@@ -1,0 +1,266 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2025 年数学学院保研夏令营试卷（回忆版）}
+
+\section*{一、数学分析}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+设 $f(x, y)$ 在 $(0, 0)$ 的某个邻域上具有二阶连续的偏导数，且 $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{f(x, y) - xy}{(x^2 + y^2)^2} = 1$。计算 $f(0, 0)$ 以及 $f$ 在 $(0, 0)$ 处的各个一阶、二阶偏导数。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f(x)$ 在 $\mathbb{R}$ 上有定义，其原函数记作 $F(x)$，反函数为 $f^{-1}(x)$。计算 $\displaystyle\int_{\mathbb{R}} f^{-1}(x)\,\mathrm{d}x$。\ExamErrata{原文写作 $\int_{\mathbb{R}}$，疑指不定积分 $\int f^{-1}(x)\,\mathrm{d}x$}
+\end{examq}
+
+\item
+\begin{examq}
+设集合 $D \subset \mathbb{R}^2$，证明：$D$ 是有界闭集当且仅当 $D$ 上的任意连续函数都有界。
+\end{examq}
+
+\item
+\begin{examq}
+设 $F(x, y, z) = 0$ 是一个光滑闭曲面，证明：存在两点的切平面是平行的，且这两点的连线与切平面垂直。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in C^\infty(\mathbb{R})$，$f(0) = 0$，计算 $\frac{f(x)}{x}$ 的 $n$ 阶导数在 $x \to 0$ 时的极限。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f(x)$ 在 $\mathbb{R}$ 上有定义，且对任意 $x > 0$ 有 $f(x) \ge 1/x$。证明：$f(x)$ 没有原函数。
+\end{examq}
+
+\item
+\begin{examq}
+$f(x, y)$ 是二阶连续可微的，且满足 $f(0, 0) = 0$，$\dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2} = x + x^2 + y^2$。设 $D$ 是单位闭圆盘，计算 $\displaystyle\iint_D f(x, y)\,\mathrm{d}x\mathrm{d}y$。
+\end{examq}
+\end{enumerate}
+
+\section*{二、高等代数}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+设 $V = \mathbb{C}^{2 \times 2}$ 是在通常矩阵加法与数乘在 $\mathbb{R}$ 上的线性空间，令线性变换 $A(X) = (1 + i) X^*$。计算 $A$ 的特征多项式、极小多项式以及特征值、特征向量。
+\end{examq}
+
+\item
+\begin{examq}
+线性空间 $V = \mathbb{R}^{n \times n}$ 上定义内积 $\langle X, Y \rangle = \operatorname{tr}(X^\top Y)$。设线性映射 $\mathcal{A}(X) = AX + XA$。求所有 $n$ 阶方阵 $A$ 使得 $\mathcal{A}$ 是正交变换。
+\end{examq}
+
+\item
+\begin{examq}
+设 $A, B$ 是半正定 Hermite 方阵，证明：$\operatorname{tr}((A + B)^{2025}) \ge \operatorname{tr}(A^{2025}) + \operatorname{tr}(B^{2025})$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $a, b, c > 0$ 且满足 $a^2 b^2 + b^2 c^2 + c^2 a^2 = 2(a^2 + b^2 + c^2)$。证明：过点 $(1, 1, 1)$ 可作三条相互垂直的直线与椭球面 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1$ 相切。
+\end{examq}
+\end{enumerate}
+
+\section*{三、实变函数}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+设 $f$ 为可测函数，$E \subseteq \mathbb{R}^n$ 是勒贝格可测集，$1 \le p < \infty$，$m$ 为 $\mathbb{R}^n$ 上的勒贝格测度。证明：
+\[
+\int_E |f(x)|^p\,\mathrm{d}x = \int_0^{+\infty} p t^{p-1} m(\{x \in E : |f(x)| > t\})\,\mathrm{d}t.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in L^1(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$。问：是否对任意 $p \in (1, +\infty)$，均有 $f \in L^p(\mathbb{R}^n)$？
+\end{examq}
+
+\item
+\begin{examq}
+设 $f : [0, 1] \to \mathbb{R}$ 是 a.e. 有限的可测函数，定义\ExamErrata{下式不等式右端原文写作 $x$，应为 $t$}
+\[
+f^*(t) = \inf \{s \in \mathbb{R} : m(\{x \in [0, 1] : |f(x)| > s\}) \le x\}.
+\]
+证明：对任意 $s \in (0, 1)$ 有
+\[
+m(\{x \in (0, 1) : f^*(x) > s\}) = m(\{x \in [0, 1] : |f(x)| > s\}).
+\]
+\end{examq}
+\end{enumerate}
+
+\section*{四、复变函数}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+计算题
+\begin{enumerate}[label=(\arabic*)]
+\item 在 $\mathbb{C}$ 上求解方程组
+\[
+x + y + z = 0, \qquad x^2 + y^2 + z^2 = 0, \qquad x^3 + y^3 + z^3 = 3.
+\]
+\item 设 $0 < x < 2\pi$，计算级数 $\displaystyle\sum_{n \ge 1} \frac{\cos nx}{n}$。
+\item 设 $a \in (0, 1)$，计算积分 $\displaystyle\int_{\mathbb{R}} \frac{e^{ax}}{1 + e^{ax}}\,\mathrm{d}x$。\ExamErrata{按原式积分发散；疑分母应为 $1 + e^x$}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+是否存在双全纯映射 $f$ 将 $\{|z| > 1\}$ 映射为 $\mathbb{C} \setminus \{0\}$？证明你的结论。
+\end{examq}
+
+\item
+\begin{examq}
+证明：方程 $e^z = z$ 在 $\mathbb{C}$ 有无穷个解。
+\end{examq}
+\end{enumerate}
+
+\section*{五、近世代数}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+设 $S$ 为 $\{1, 2, 3\}$ 的幂集，定义对称差运算 $A \Delta B := (A \setminus B) \cup (B \setminus A)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$(S, \Delta)$ 是交换群。
+\item 求 $S$ 中的单位元和各元素的逆元。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑 $G = S_4$ 在幂集 $\mathcal{P}(\{1, 2, 3, 4\})$ 下的自然作用。
+\begin{enumerate}[label=(\arabic*)]
+\item 计算 $\{1, 2\}$ 的稳定子群 $G_{\{1, 2\}}$。
+\item 求所有轨道以及轨道中元素的个数。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+多项式 $x^2 + 4x + 2$ 是否在 $\mathbb{Q}[x]$ 中可约？并对任意正整数 $n$ 举出一个在 $\mathbb{Q}[x]$ 中不可约的 $n$ 次多项式。
+\end{examq}
+\end{enumerate}
+
+\section*{六、微分几何}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item
+\begin{examq}
+求 $\mathbf{r}(t) = (t, \sqrt{2}\ln t, t^{-1})$ 的曲率、挠率。
+\end{examq}
+
+\item
+\begin{examq}
+求 $\mathbf{r}(u, v) = (u + v, u - v, 2uv)$ 的高斯曲率、平均曲率、主曲率。
+\end{examq}
+
+\item
+\begin{examq}
+已知曲面的第一、第二基本形式为 $I = \cos^2\theta\,\mathrm{d}u\mathrm{d}u + \sin^2\theta\,\mathrm{d}v\mathrm{d}v$，$II = \cos\theta\sin\theta\,\mathrm{d}u\mathrm{d}u - \cos\theta\sin\theta\,\mathrm{d}v\mathrm{d}v$。据此计算 $\theta$ 满足什么微分方程？
+\end{examq}
+
+\item
+\begin{examq}
+求 $\mathbf{r}(u, v) = (u\cos v, u\sin v, f(u))$ 的测地线。
+\end{examq}
+\end{enumerate}
+
+\end{document}

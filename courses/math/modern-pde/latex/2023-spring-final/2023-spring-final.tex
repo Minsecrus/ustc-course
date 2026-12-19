@@ -1,0 +1,208 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期微分方程 II 期末试卷}
+
+\textbf{$\nu$ always stands for the outward unit normal vector on the boundary, and $U$ is always a bounded domain in $\R^n$.}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{(25 Marks)}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 Marks)} Consider $\Delta u = 0$, $u > 0$ in $B_1(0) \subseteq \R^n$, $u \in C^3$. Prove that $\sup_{B_{\frac{1}{2}}(0)} |D\log u| \le C_n$.
+
+\item \textbf{(15 Marks)} Consider $u_t = \Delta u$, $u > 0$ in $U_T$, $u \in C_2^3(U_T)$, $V \subset\subset U$ is connected. Then for each $0 < t_1 < t_2 \le T$, we have $\sup_V u(\cdot, t_1) \le C\inf_V u(\cdot, t_2)$, where $C$ depends on $V, t_1, t_2, n$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20 Marks)}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(5 Marks)} Consider
+\[
+\begin{cases}
+\Delta u = 1 & \text{in } U \subseteq \R^n, \\
+u = 0 & \text{on } \partial U,
+\end{cases}
+\]
+$u \in C^2(U) \cap C(\overline{U})$, denote $d = \operatorname{diam}(U)$, prove that: $-\frac{d^2}{2n} \le u \le 0$.
+
+\item \textbf{(5 Marks)} Consider
+\[
+\begin{cases}
+\Delta u = f & \text{in } U \subseteq \R^n, \\
+u = \varphi & \text{on } \partial U.
+\end{cases}
+\]
+Prove that $\max_{\overline{U}}|u(x)| \le \max_{\partial U}|\varphi| + C\max_{\overline{U}}|f|$.
+
+\item \textbf{(10 Marks)} Consider $\Delta u = f$ in $U \subseteq \R^n$, $f \in C^1(\overline{U})$, $u \in C^3(U) \cap C^1(\overline{U})$. Prove that $\sup_{\overline{U}}|Du(x)| \le C\bigl(1 + \sup_{\partial U}|Du|\bigr)$, where $C \sim U, f, n$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 Marks)} Let $u \in H^1(B_1(0))$, $B_1(0) \subseteq \R^2$, $f(x_1, x_2) = x_1 + x_2^2$, $W = \{u \in H^1(B_1(0)) : u - f \in H_0^1(B_1(0))\}$. Compute $\inf_{u\in W}\int_{B_1(0)} |Du|^2\dd x$.
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(35 marks)} Let $T > 0$, $U_T = U \times (0, T]$. Assume the functions $w_k$ are normalized eigenfunctions for $-\Delta$ in $H_0^1(U)$ such that $\{w_k\}_{k=1}^\infty$ is an orthonormal basis of $L^2(U)$. Assume $0 \le t \le T$, $u_m(x,t) = \sum_{k=1}^m d_k(t)w_k(x)$ satisfy $d_k(0) = (g, w_k)$ and
+\[
+\int_U \bigl(u_m'(x,t)w_k(x) + \nabla u_m \nabla w_k\bigr)\dd x = \int_U f w_k\dd x, \quad 1 \le k \le m
+\]
+where $f \in L^2(0,T; L^2(U))$, $g \in L^2(U)$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 marks)} Prove that:
+\[
+\sup_{0\le t\le T} \|u_m(\cdot,t)\|_{L^2(U)} + \|u_m\|_{L^2(0,T;H_0^1(U))} \le C\bigl(\|g\|_{L^2(U)} + \|f\|_{L^2(0,T;L^2(U))}\bigr)
+\]
+where $C \sim U, T$.
+
+\item \textbf{(5 marks)} If $g \in H_0^1(U)$, prove that: $\|u_m(\cdot,0)\|_{H_0^1(U)} \le \|g\|_{H_0^1(U)}$.
+
+\item \textbf{(10 marks)} Suppose $f \in L^2(0,T; H^2(U))$, $g \in H_0^1(U)$. Assume $u \in L^2(0,T; H_0^1(U))$, $u' \in L^2(0,T; H^{-1}(U))$ be a weak solution to:
+\[
+\begin{cases}
+u_t = \Delta u + f(x,t) & (x,t) \in U_T, \\
+u(x,t) = 0 & (x,t) \in \partial U \times [0,T], \\
+u(x,0) = g(x) & x \in U.
+\end{cases}
+\]
+Prove that:
+\[
+\operatorname*{ess\,sup}_{0\le t\le T} \|u(\cdot,t)\|_{H_0^1(U)} \le C\bigl(\|g\|_{H_0^1(U)} + \|f\|_{L^2(0,T;L^2(U))}\bigr)
+\]
+where $C \sim U, T$.
+
+\item \textbf{(10 marks)} If $g \in H^2(U) \cap H_0^1(U)$, $f \in H^1(0,T; L^2(U))$, prove that:
+\[
+\operatorname*{ess\,sup}_{0\le t\le T} \|u_m'(\cdot,t)\|_{L^2(U)}^2 \le C\bigl(\|g\|_{H^2(U)}^2 + \|f\|_{H^1(0,T;L^2(U))}^2\bigr)
+\]
+where $C \sim U, T$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 marks)} Suppose $a_{ij}(x,t) \in C^1(\overline{U \times \R_+})$, $\lambda|\xi|^2 \le a_{ij}(x,t)\xi_i\xi_j \le \Lambda|\xi|^2$, $c(x,t) \in L^\infty(U \times \R_+)$, $g \in H_0^1(U)$, $h \in L^2(U)$. Assume $u \in C^\infty(U \times \R_+)$ is a solution to:
+\[
+\begin{cases}
+u_{tt} = \displaystyle\sum_{i,j} (a_{ij}(x,t)u_i)_j + c(x,t)u & \text{in } U \times \R_+, \\
+u = 0 & \text{on } \partial U, \\
+u = g,\ u_t = h & t = 0.
+\end{cases}
+\]
+Prove that:
+\[
+\int_U (u^2 + |Du|^2 + u_t^2)\dd x \le \e^{Ct}\int_U (g^2 + |Dg|^2 + h^2)\dd x
+\]
+where $C \sim U, \text{coefficients of } L$. \ExamErrata{不等式右端一般需含前置常数（依赖于 $\lambda, \Lambda$），即 $C_1\e^{Ct}$}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10 marks)} Assume $u \in C^\infty(\R^n \times \R_+)$ is a solution of $u_{tt} = \Delta u$ in $\R^n \times \R_+$. If $u = u_t = 0$ in $B_R(0) \times \{t = 0\}$, prove that: $u = 0$ in $\{(x,t) : |x| + t < R\}$.
+\end{examq}
+\end{enumerate}
+
+\end{document}

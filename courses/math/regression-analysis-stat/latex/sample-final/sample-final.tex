@@ -1,0 +1,295 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{回归分析期末样卷}
+
+\ExamNote{原卷注明：这是一份样本试卷，不代表期末试卷与此相同或类似。}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+（20分）某同学分析数据时假设了如下线性模型
+\[
+y_i = a + b x_i + \gamma' \mathbf{z}_i + \epsilon_i, \quad i = 1, \dots, n, \quad n = 57
+\]
+其中 $x_i$ 是感兴趣的自变量，$\mathbf{z}_i$ 是 $5 \times 1$ 的控制变量（向量），$\gamma$ 是 $5 \times 1$ 的参数向量。她认为 $b \ne 0$，其原假设为 $H_0 : b = 0$。假设 $\epsilon_i, \; i = 1, \dots, n$ iid $\sim N(0, \sigma^2)$，且与 $x_i$ 和 $\mathbf{z}_i$ 独立。应用最小二乘法拟合数据得到 $\widehat{b} = 3.76$，其标准差为 $1.88$，复相关系数平方 $R^2 = 0.81$。假设自变量 $x$ 与 $\mathbf{z}$ 的相关性度量 $R_x^2 = \frac{\|\widehat{\mathbf{x}} - \mathbf{1}\bar{x}\|^2}{\|\mathbf{x} - \mathbf{1}\bar{x}\|^2} = 0.5$（这里 $\widehat{\mathbf{x}}$ 是 $\mathbf{x} = (x_1, \dots, x_n)'$ 在其它自变量张成空间上的投影）。
+\begin{enumerate}[label=(\alph*)]
+\item 所有拟合值的算术平均大于、等于还是小于 $\bar{y}$？
+\item 计算 $H_0$ 的 $t$-检验统计量的值，它在原假设下服从什么分布？
+\item 计算回归方程的显著性的 $F$ 检验统计量的值，它在原假设下服从什么分布？
+\item 计算响应变量与拟合值的样本相关系数。
+\item 求在模型中删除变量 $\mathbf{z}_i$ 之后 $x_i$ 的回归系数估计的方差。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\ExamNote{原参考解答未给出 (a) 小问的解答，并将 (b)--(e) 依次编号为 (a)--(d)；此处按题干编号对应，分值标注沿用原解答。}
+\begin{enumerate}[label=(\alph*)]
+\item \ExamNoAns
+\item \textbf{【5】} $t = 3.76 / 1.88 = 2$，原假设下 $t$ 统计量服从 $t_{n-7} = t_{50}$。
+\item \textbf{【5】} $F = \dfrac{n-p}{p-1} \times \dfrac{R^2}{1-R^2} = \dfrac{57-7}{7-1} \times \dfrac{0.81}{1-0.81} = 35.526$。分布为 $F_{p-1, n-p} = F_{6, 50}$。
+\item \textbf{【5】} $r_{y\hat{y}} = \sqrt{R^2} = 0.9$。
+\item \textbf{【5】} 简单回归的 $b$ 估计的方差 $v = \sigma^2 / s_{xx}$，而全模型下的 $b$ 估计的方差为 $v \times \dfrac{1}{1-R_x^2} = 1.88^2 = 3.534$，所以 $v = (1 - R_x^2) \times 4.534 = 1.767$。\ExamErrata{原文误印为 $4.534$，按前式应为 $3.534$；后续结果 $0.5 \times 3.5344 = 1.7672 \approx 1.767$ 正确。}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10分）数据 $(y_i, x_i, z_i), \; i = 1, \dots, n$ 中 $y_i$ 是体重，$x_i$ 是身高，$z_i = 0, \; i = 1, \dots, n_0$ 代表女性；$z_i = 1, \; i = n_0 + 1, \dots, n$ 代表男性。对女性和男性分别假设模型：
+\begin{align*}
+y_i &= \beta_0 + \beta_1 x_i + \epsilon_i, \quad \epsilon_i \sim (0, \sigma^2), \quad i = 1, \dots, n_0, \\
+y_i &= \alpha_0 + \alpha_1 x_i + \epsilon_i, \quad \epsilon_i \sim (0, \sigma^2), \quad i = n_0 + 1, \dots, n.
+\end{align*}
+\begin{enumerate}[label=(\alph*)]
+\item 试说明上述两个模型可以合并成一个模型：
+\[
+y_i = \beta_0 + \beta_1 x_i + \gamma_0 z_i + \gamma_1 z_i x_i + \epsilon_i, \quad \epsilon_i \sim (0, \sigma^2), \quad i = 1, 2, \dots, n,
+\]
+\item 在合并模型中如何检验 $H_0 : \beta_1 = \alpha_1$？检验统计量在原假设下服从什么分布？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $z_i = 0$ 时，模型为 $y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \; \epsilon_i \sim (0, \sigma^2), \; i = 1, \dots, n_0$，此即第一个模型。
+
+$z_i = 1$ 时，模型为 $y_i = (\beta_0 + \gamma_0) + (\beta_1 + \gamma_1) x_i + \epsilon_i, \; \epsilon_i \sim (0, \sigma^2), \; i = n_0 + 1, \dots, n$，此即第二个模型，其中 $\alpha_0 = \beta_0 + \gamma_0, \; \alpha_1 = \beta_1 + \gamma_1$。
+\item 由 (a) 知，$\alpha_1 - \beta_1 = \gamma_1$，故 $H_0 : \alpha_1 = \beta_1 \Leftrightarrow$ 在合并后的模型中 $H_0 : \gamma_1 = 0$。\ExamNote{原参考解答未写出具体的检验统计量及其在原假设下的分布。}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10分）假设线性模型 $Y_{n \times 1} = X_{n \times p} \beta_{p \times 1} + \epsilon_{n \times 1}, \; \epsilon \sim (0, \sigma^2)$，假设 $X$ 列满秩。记 $\beta$ 的 LS 估计为 $\widehat{\beta}$，$\widehat{Y} = X\widehat{\beta}$。设 $A$ 为任意一个 $p \times n$ 矩阵，使得 $AX$ 可逆。令 $\widetilde{\beta} = (AX)^{-1} AY$ 以及 $\widetilde{Y} = X\widetilde{\beta}$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\widetilde{\beta}$ 是 $\beta$ 无偏估计。
+\item 对任何随机向量 $Y^*_{n \times 1}$，其均方误差定义为 $m(Y^*) = E\|Y^* - X\beta\|^2$。证明 $m(\widetilde{Y}) \ge m(\widehat{Y})$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{【10】} 给定 $X$ 条件下 $E(\widetilde{\beta} \mid X) = E\bigl((AX)^{-1} AY\bigr) = (AX)^{-1} AX\beta = \beta$。
+\item \textbf{【10】} 由 GM 定理：
+\[
+\operatorname{var}(\widetilde{Y}) = (AX)^{-1} A A' (AX)^{-1} \ge \operatorname{var}(\widehat{Y}) = \sigma^2 P_X
+\]
+\ExamErrata{原文漏写 $\sigma^2$、左右因子 $X$ 与 $X'$，以及右侧逆矩阵的转置；应为 $\operatorname{var}(\widetilde{Y}) = \sigma^2 X (AX)^{-1} A A' \bigl((AX)^{-1}\bigr)' X'$。}
+
+因为无偏，$M = \operatorname{var}$，
+\[
+m(\widetilde{Y}) = \operatorname{tr} M(\widetilde{Y}) = \operatorname{tr}\bigl(\operatorname{var}(\widetilde{Y})\bigr) \ge \operatorname{tr}\bigl(\operatorname{var}(\widehat{Y})\bigr) = m(\widehat{Y}).
+\]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20分）假设线性模型 $Y_{n \times 1} = X_{n \times p} \beta_{p \times 1} + \epsilon_{n \times 1}, \; \epsilon \sim (0, \sigma^2)$，假设 $X$ 列满秩。记 $\beta$ 的 LS 估计为 $\widehat{\beta}$，$\widehat{Y} = X\widehat{\beta}$。划分 $X = (X_1, X_2)$，其中 $X_1$ 为 $n \times k$ 矩阵，$X_2$ 为 $n \times (p - k)$ 矩阵（$1 \le k < p$），划分 $\beta = (\beta_1', \beta_2')'$，$\beta_1$ 和 $\beta_2$ 分别为 $k \times 1$ 和 $(p - k) \times 1$ 向量。记 $\widetilde{\beta} = (\widetilde{\beta}_1, \widetilde{\beta}_2)'$，其中 $\widetilde{\beta}_1 = (X_1' X_1)^{-1} X_1' Y, \; \widetilde{\beta}_2 = 0$。假设 $X_1' X_2 = 0$。
+\begin{enumerate}[label=(\alph*)]
+\item 记 $\widetilde{\beta}$ 的均方误差矩阵为 $M(\widetilde{\beta}) = E(\widetilde{\beta} - \beta)(\widetilde{\beta} - \beta)'$，证明
+\[
+M(\widetilde{\beta}) = \begin{pmatrix} \sigma^2 (X_1' X_1)^{-1} & 0 \\ 0 & \beta_2 \beta_2' \end{pmatrix}
+\]
+\item 证明当 $\|X_2 \beta_2\|^2 \le \sigma^2$ 时，$M(\widetilde{\beta}) \le M(\widehat{\beta})$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $M(\widetilde{\beta}) = E(\widetilde{\beta} - \beta)(\widetilde{\beta} - \beta)' = \operatorname{var}(\widetilde{\beta}) + \mathbf{b}\mathbf{b}'$，其中 $\mathbf{b}$ 为 $\widetilde{\beta}$ 的偏差：
+\[
+\mathbf{b} = E(\widetilde{\beta}) - \beta = \begin{pmatrix} E(\widetilde{\beta}_1) - \beta_1 \\ E(\widetilde{\beta}_2) - \beta_2 \end{pmatrix} = \begin{pmatrix} 0 \\ -\beta_2 \end{pmatrix},
+\]
+其中我们用到了事实 $E(\widetilde{\beta}_1) = E\bigl[(X_1' X_1)^{-1} X_1' Y\bigr] = E\bigl[(X_1' X_1)^{-1} X_1' (X_1 \beta_1 + X_2 \beta_2)\bigr] = \beta_1 + (X_1' X_1)^{-1} X_1' X_2 \beta_2 = \beta_1$（因为 $X_1' X_2 = 0$）。另外，$\operatorname{var}(\beta_1) = \operatorname{var}\bigl((X_1' X_1)^{-1} X_1' Y\bigr) = \sigma^2 (X_1' X_1)^{-1}$\ExamErrata{原文左侧漏写波浪号，应为 $\operatorname{var}(\widetilde{\beta}_1)$。}，$\widetilde{\beta}_2 = 0$，故
+\[
+\operatorname{var}(\widetilde{\beta}) = \operatorname{var}\begin{pmatrix} \widetilde{\beta}_1 \\ \widetilde{\beta}_2 \end{pmatrix} = \begin{pmatrix} \sigma^2 (X_1' X_1)^{-1} & 0 \\ 0 & 0 \end{pmatrix}
+\]
+两者相加即得：
+\[
+M(\widetilde{\beta}) = \begin{pmatrix} \sigma^2 (X_1' X_1)^{-1} & 0 \\ 0 & \beta_2 \beta_2' \end{pmatrix}
+\]
+\item $M(\widehat{\beta}) = \operatorname{var}(\widehat{\beta}) = \sigma^2 (X' X)^{-1}$，因为 $X_1' X_2 = 0$，故
+\[
+M(\widehat{\beta}) = \sigma^2 \begin{pmatrix} X_1' X_1 & 0 \\ 0 & X_2' X_2 \end{pmatrix}^{-1} = \begin{pmatrix} \sigma^2 (X_1' X_1)^{-1} & 0 \\ 0 & \sigma^2 (X_2' X_2)^{-1} \end{pmatrix}
+\]
+由引理，条件 $\|X_2 \beta_2\|^2 = \beta_2' X_2' X_2 \beta_2 \le \sigma^2$ 等价于 $\beta_2 \beta_2' \le \sigma^2 (X_2' X_2)^{-1}$，所以 $M(\widetilde{\beta}) \le M(\widehat{\beta})$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20分）为了使用天平测量两个物体的重量 $\alpha$ 和 $\beta$，现测量 $\alpha + \beta$ 两次，得到测量值 $y_1, y_2$；测量 $\alpha - \beta$ 两次，得到测量值 $y_3, y_4$。假设各次测量误差独立，服从 $N(0, \sigma^2)$ 分布且与真实重量是可加的。
+\begin{enumerate}[label=(\alph*)]
+\item 写出上述测量方案的线性回归模型的矩阵形式，特别地，设计阵 $X$ 的具体形式。并求出 $\alpha, \beta$ 的 LS 估计及其方差。
+\item 求出原假设 $H_0 : \alpha = \beta$ 的 $F$ 检验统计量（以 $y_1, \dots, y_4$ 表示），该统计量在原假设下的分布是什么？
+\item 另外一种方案是单独测量 $\alpha, \beta$ 各 $m$ 和 $n$ 次，为了得到不大于第一种方案的总估计方差（$\alpha, \beta$ 的 LS 估计的方差之和），那么总测量次数 $m + n$ 最少应该是多少？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{【8】} $Y = X\gamma + \epsilon, \; \epsilon \sim N(0, \sigma^2 I_4)$，其中 $X = \begin{pmatrix} 1 & 1 \\ 1 & 1 \\ 1 & -1 \\ 1 & -1 \end{pmatrix}$。
+
+$\hat{\alpha} = \dfrac{y_1 + y_2 + y_3 + y_4}{4}$，$\hat{\beta} = \dfrac{y_1 + y_2 - y_3 - y_4}{4}$，$\operatorname{var}(\hat{\alpha}) = \operatorname{var}(\hat{\beta}) = \dfrac{\sigma^2}{4}$。总方差 $= \dfrac{\sigma^2}{2}$。
+\item \textbf{【8】} $\hat{Y} = (\hat{\alpha} + \hat{\beta}, \, \hat{\alpha} + \hat{\beta}, \, \hat{\alpha} - \hat{\beta}, \, \hat{\alpha} - \hat{\beta})' = \left(\dfrac{y_1 + y_2}{2}, \, \dfrac{y_1 + y_2}{2}, \, \dfrac{y_3 + y_4}{2}, \, \dfrac{y_3 + y_4}{2}\right)'$。
+
+原假设下 $\hat{\beta} = \dfrac{y_1 + y_2}{2}$\ExamErrata{原文如此，原假设 $H_0:\alpha=\beta$ 下应为 $\hat{\beta} = \dfrac{y_1 + y_2}{4}$（即 $2\hat{\beta} = \dfrac{y_1 + y_2}{2}$）；后续 $\hat{Y}_0$ 与 $F$ 统计量均正确。}，拟合值 $\hat{Y}_0 = \left(\dfrac{y_1 + y_2}{2}, \, \dfrac{y_1 + y_2}{2}, \, 0, \, 0\right)'$，所以
+\[
+F = \frac{\|\hat{Y} - \hat{Y}_0\|^2 / 1}{\|Y - \hat{Y}\|^2 / (4 - 2)} = \frac{2(y_3 + y_4)^2}{(y_1 - y_2)^2 + (y_3 - y_4)^2}
+\]
+$H_0$ 下，$F \sim F_{1, 2}$。
+\item \textbf{【4】} 方案 2 总方差 $= \left(\dfrac{1}{m} + \dfrac{1}{n}\right)\sigma^2 \le \dfrac{\sigma^2}{2}$，因为 $(m + n)(1/m + 1/n) \ge 4$，所以 $m + n \ge 8$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20分）假设数据 $(x_i, y_i, z_i), \; i = 1, 2, \dots, n$ 满足线性模型
+\[
+y_i = a + b x_i + c z_i + \epsilon_i, \quad \epsilon_1, \dots, \epsilon_n \text{ iid} \sim (0, \sigma^2),
+\]
+其中 $a, b, c, \sigma^2$ 为未知参数，误差项 $\epsilon_i$ 与 $(x_i, z_i)$ 独立。模型也可等价地写成
+\[
+\mathbf{y} = \mathbf{1}a + \mathbf{x}b + \mathbf{z}c + \bm{\epsilon}, \quad \bm{\epsilon} \sim (0, \sigma^2 I_n),
+\]
+其中 $\mathbf{y} = (y_1, \dots, y_n)'$，$\mathbf{1} = (1, 1, \dots, 1)'$，$\mathbf{x} = (x_1, \dots, x_n)'$，$\mathbf{z} = (z_1, \dots, z_n)'$，$\bm{\epsilon} = (\epsilon_1, \dots, \epsilon_n)'$。已知 $b$ 的最小二乘估计
+\begin{equation}
+\widehat{b} = \mathbf{x}^{\perp\prime}\mathbf{y} \big/ \|\mathbf{x}^{\perp\prime}\mathbf{x}^{\perp}\|^2,
+\end{equation}
+\ExamErrata{原文如此，(1) 式分母应为 $\|\mathbf{x}^\perp\|^2$（即 $\mathbf{x}^{\perp\prime}\mathbf{x}^\perp$）。}
+
+其中 $\mathbf{x}^{\perp} = \mathbf{x} - P_{\mathbf{1}, \mathbf{z}}\mathbf{x}$，其中 $P_{\mathbf{1}, \mathbf{z}}$ 是 $\mathbf{1}, \mathbf{z}$ 张成的空间对应的投影阵。
+\begin{enumerate}[label=(\alph*)]
+\item 由上述 $\widehat{b}$ 的公式 (1)，证明 $b$ 的最小二乘估计为
+\[
+\widehat{b} = \frac{\sum_{i=1}^n \bigl(x_i - \bar{x} - (z_i - \bar{z})\widehat{\gamma}\bigr) y_i}{\sum_{i=1}^n \bigl(x_i - \bar{x} - (z_i - \bar{z})\widehat{\gamma}\bigr)^2},
+\]
+其中 $\widehat{\gamma} = s_{xz} / s_{zz} = \sum_{i=1}^n (z_i - \bar{z}) x_i \big/ \sum_{i=1}^n (z_i - \bar{z})^2$。
+\item 证明 $b$ 的最小二乘估计的方差
+\[
+\operatorname{var}(\widehat{b} \mid x, z) = \frac{\sigma^2}{(1 - r_{xz}^2) s_{xx}},
+\]
+其中 $s_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2$，$r_{xz}$ 为 $(x_i, z_i), \; i = 1, \dots, n$ 的样本相关系数。
+\item 相比于 $x_i$ 与 $z_i$ 不相关的情形，$b$ 的 LS 估计的方差增加还是减少了多少倍？
+\item 假设已知回归方程的显著性检验是高度显著的，即 $H_0 : b = c = 0$ 的 $F$-检验高度显著。利用 (b) 和 (c) 的结果，说明什么情况下有可能原假设 $H_{01} : b = 0$ 和 $H_{02} : c = 0$ 的 $t$-检验都不显著。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（20分）
+\begin{enumerate}[label=(\alph*)]
+\item 模型写成向量形式 $Y = \mathbf{1}a + \mathbf{x}b + \mathbf{z}c + \bm{\epsilon}$，令 $\mathbf{z}^{\perp} = \mathbf{z} - P_{\mathbf{1}}\mathbf{z} = \mathbf{z} - \mathbf{1}\bar{z}$ 以及
+\[
+\mathbf{x}^{\perp} = \mathbf{x} - P_{(\mathbf{1}, \mathbf{z})}\mathbf{x} = \mathbf{x} - P_{\mathbf{1}}\mathbf{x} - P_{\mathbf{z}^{\perp}}\mathbf{x} = \mathbf{x} - \mathbf{1}\bar{x} - P_{\mathbf{z} - \mathbf{1}\bar{z}}\mathbf{x} = \mathbf{x} - \mathbf{1}\bar{x} - (\mathbf{z} - \mathbf{1}\bar{z})\hat{\gamma}
+\]
+代入 $\hat{b} = \mathbf{x}^{\perp\prime} Y \big/ \|\mathbf{x}^\perp\|^2$ 即得。
+\item 由 (a) 的结论知
+\[
+\operatorname{var}(\hat{b} \mid x, z) = \sigma^2 \Big/ \sum_{i=1}^n \bigl(x_i - \bar{x} - (z_i - \bar{z})\hat{\gamma}\bigr)^2
+\]
+而由 $\hat{\gamma} = s_{xz} / s_{zz}$，
+\[
+\sum_{i=1}^n \bigl(x_i - \bar{x} - (z_i - \bar{z})\hat{\gamma}\bigr)^2 = s_{xx} - 2\hat{\gamma} s_{xz} + \hat{\gamma}^2 s_{zz} = s_{xx} - \frac{s_{xz}^2}{s_{zz}} = s_{xx}(1 - r_{xz}^2).
+\]
+\item 相比于独立情形，$\hat{b}$ 的方差增大了 $\mathit{VIF} = 1 / (1 - r_{xz}^2)$ 倍。
+\item $x, z$ 高度相关（比如 $r_{xz}^2 \approx 1$）而且误差方差较小时，回归方程的显著性检验会比较显著，而 $H_0 : b = 0$ 的检验 $t_x = \sqrt{s_{xx}(1 - r_{xz}^2)} \dfrac{\hat{b}}{\hat{\sigma}}$ 可能会不显著，同样 $H_0 : c = 0$ 的检验 $t_z = \sqrt{s_{zz}(1 - r_{xz}^2)} \dfrac{\hat{c}}{\hat{\sigma}}$ 可能会不显著。
+\end{enumerate}
+\end{examans}
+
+\end{enumerate}
+\end{document}

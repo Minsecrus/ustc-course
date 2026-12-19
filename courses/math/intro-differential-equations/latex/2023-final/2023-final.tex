@@ -1,0 +1,376 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年微分方程概论期末试卷（回忆版）}
+
+\section*{一、}
+\begin{examq}
+Peano 存在定理 $+\,\eps-\delta$ 语言叙述解对初值的连续依赖性。\ExamRecallNote{原回忆版仅记录考点概要，无完整题干}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{二、}
+\begin{examq}
+计算。\ExamRecallNote{原回忆版仅记录题型，无具体题目}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{三、}
+\begin{examq}
+三阶矩阵常系数微分方程组的初值问题。\ExamRecallNote{原回忆版仅记录考点概要，无完整题干}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{四、}
+\begin{examq}
+\[
+  \frac{\mathrm{d}^2\varphi}{\mathrm{d}t^2} + \frac{\mu}{m}\frac{\mathrm{d}\varphi}{\mathrm{d}t} + \frac{g}{l}\sin\varphi = 0
+\]
+其中 $l$ 为绳长，$m$ 为质量，$g$ 为重力加速度，$\mu$ 为阻力系数。
+\begin{enumerate}[label={（\arabic*）}]
+  \item $\mu = 0$ 时画出方程的相图；
+  \item $\mu \ge 0$ 时讨论方程零解的稳定性。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）也就是说 $\dfrac{\mathrm{d}^2\varphi}{\mathrm{d}t^2} + \dfrac{g}{l}\sin\varphi = 0$ 的相图，不妨把 $\dfrac{g}{l}$ 记成 $k$，仿照书上 5.1 节做法做换元：
+\[
+  v = \frac{\mathrm{d}\varphi}{\mathrm{d}t}, \qquad
+  v\dd v = -k\sin\varphi\dd\varphi.
+\]
+最后得到 $v^2 = 2k\cos\varphi + C$。
+
+相图如下：
+\begin{center}
+\begin{tikzpicture}[
+  xscale=1.28,
+  yscale=1.0,
+  axis/.style={-{Stealth[length=2.2mm,width=1.5mm]}, semithick},
+  arr/.style={},
+  qarr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, shorten >=0pt, shorten <=0pt}
+]
+  % ---- Top panel: auxiliary plane uO\varphi (u = v^2, u = 2k cos\varphi) ----
+  \begin{scope}[shift={(0,3.5)}]
+    \draw[axis] (-2.75,0) -- (2.95,0) node[right] {$\varphi$};
+    \draw[axis] (0,-1.25) -- (0,1.45) node[right] {$u(v^2)$};
+    \draw[thick, smooth, domain=-2.55:2.55, samples=120]
+      plot (\x, {0.95*cos(180*\x)});
+    \node[below left, inner sep=1.5pt, font=\scriptsize] at (-1,0) {$-\pi$};
+    \node[below right, inner sep=1.5pt, font=\scriptsize] at (1,0) {$\pi$};
+    \node[right, align=left, font=\small] at (3.22,0.72)
+      {辅助平面 $uO\varphi$\\ $(u = v^2)$\\ $u = 2k\cos\varphi$};
+  \end{scope}
+
+  % ---- Connecting guide lines & down arrow ----
+  \draw[dashed, black!55, thin] (-1,2.55) -- (-1,-1.25);
+  \draw[dashed, black!55, thin] (1,2.55) -- (1,-1.25);
+  \draw[-{Stealth[length=2.2mm,width=1.5mm]}, thick] (0,2.15) -- (0,1.72);
+
+  % ---- Bottom panel: phase portrait (\varphi, v) ----
+  \draw[axis] (-2.75,0) -- (2.95,0) node[right] {$\varphi$};
+  \draw[axis] (0,-1.40) -- (0,1.58) node[right] {$v$};
+  \node[right, font=\small] at (3.05,0.85) {相图};
+
+  \begin{scope}
+    \clip (-2.65,-1.32) rectangle (2.65,1.32);
+
+    % Closed orbits inside each loop (C = -1.1 and C = 0.2; k = 1, vertical scale = 0.48)
+    \foreach \xzero in {-2, 0, 2} {
+      \begin{scope}[xshift=\xzero cm]
+        % Inner closed orbit (C = -1.1)
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(-0.315,0.000) (-0.313,0.046) (-0.308,0.091) (-0.299,0.135) (-0.287,0.179) (-0.272,0.220) (-0.255,0.260) (-0.234,0.298) (-0.211,0.332) (-0.185,0.363) (-0.157,0.390) (-0.128,0.413) (-0.097,0.431) (-0.065,0.445) (-0.033,0.453) (0.000,0.455) (0.033,0.453) (0.065,0.445) (0.097,0.431) (0.128,0.413) (0.157,0.390) (0.185,0.363) (0.211,0.332) (0.234,0.298) (0.255,0.260) (0.272,0.220) (0.287,0.179) (0.299,0.135) (0.308,0.091) (0.313,0.046) (0.315,0.000)};
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(0.315,-0.000) (0.313,-0.046) (0.308,-0.091) (0.299,-0.135) (0.287,-0.179) (0.272,-0.220) (0.255,-0.260) (0.234,-0.298) (0.211,-0.332) (0.185,-0.363) (0.157,-0.390) (0.128,-0.413) (0.097,-0.431) (0.065,-0.445) (0.033,-0.453) (-0.000,-0.455) (-0.033,-0.453) (-0.065,-0.445) (-0.097,-0.431) (-0.128,-0.413) (-0.157,-0.390) (-0.185,-0.363) (-0.211,-0.332) (-0.234,-0.298) (-0.255,-0.260) (-0.272,-0.220) (-0.287,-0.179) (-0.299,-0.135) (-0.308,-0.091) (-0.313,-0.046) (-0.315,-0.000)};
+        % Outer closed orbit (C = 0.2)
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(-0.532,0.002) (-0.529,0.065) (-0.520,0.130) (-0.506,0.194) (-0.486,0.258) (-0.461,0.321) (-0.430,0.382) (-0.395,0.442) (-0.356,0.498) (-0.313,0.549) (-0.266,0.596) (-0.216,0.636) (-0.164,0.668) (-0.111,0.692) (-0.056,0.707) (0.000,0.712) (0.056,0.707) (0.111,0.692) (0.164,0.668) (0.216,0.636) (0.266,0.596) (0.313,0.549) (0.356,0.498) (0.395,0.442) (0.430,0.382) (0.461,0.321) (0.486,0.258) (0.506,0.194) (0.520,0.130) (0.529,0.065) (0.532,0.002)};
+        \draw[semithick] plot[smooth] coordinates {(0.532,-0.002) (0.529,-0.065) (0.520,-0.130) (0.506,-0.194) (0.486,-0.258) (0.461,-0.321) (0.430,-0.382) (0.395,-0.442) (0.356,-0.498) (0.313,-0.549) (0.266,-0.596) (0.216,-0.636) (0.164,-0.668) (0.111,-0.692) (0.056,-0.707) (-0.000,-0.712) (-0.056,-0.707) (-0.111,-0.692) (-0.164,-0.668) (-0.216,-0.636) (-0.266,-0.596) (-0.313,-0.549) (-0.356,-0.498) (-0.395,-0.442) (-0.430,-0.382) (-0.461,-0.321) (-0.486,-0.258) (-0.506,-0.194) (-0.520,-0.130) (-0.529,-0.065) (-0.532,-0.002)};
+        \draw[qarr] (-0.02,0.455) -- (0.04,0.455);
+        \draw[qarr] (0.02,-0.455) -- (-0.04,-0.455);
+        \draw[qarr] (-0.02,0.712) -- (0.04,0.712);
+        \draw[qarr] (0.02,-0.712) -- (-0.04,-0.712);
+      \end{scope}
+    }
+
+    % Separatrix (C = 2): v = +- 0.96 cos(pi*x/2)
+    % Middle loop [-1, 1]
+    \draw[thick, arr=0.5, smooth, domain=-1:1, samples=60]
+      plot (\x, {0.96*cos(90*\x)});
+    \draw[thick, arr=0.5, smooth, domain=1:-1, samples=60]
+      plot (\x, {-0.96*cos(90*\x)});
+    % Left loop [-2.65, -1]
+    \draw[thick, arr=0.5, smooth, domain=-2.65:-1, samples=60]
+      plot (\x, {-0.96*cos(90*\x)});
+    \draw[thick, arr=0.5, smooth, domain=-1:-2.65, samples=60]
+      plot (\x, {0.96*cos(90*\x)});
+    % Right loop [1, 2.65]
+    \draw[thick, arr=0.5, smooth, domain=1:2.65, samples=60]
+      plot (\x, {-0.96*cos(90*\x)});
+    \draw[thick, arr=0.5, smooth, domain=2.65:1, samples=60]
+      plot (\x, {0.96*cos(90*\x)});
+
+    % Open wavy trajectories (C = 3.8)
+    \draw[semithick, smooth, domain=-2.65:2.65, samples=120]
+      plot (\x, {0.48*sqrt(2*cos(180*\x) + 3.8)});
+    \draw[semithick, smooth, domain=2.65:-2.65, samples=120]
+      plot (\x, {-0.48*sqrt(2*cos(180*\x) + 3.8)});
+    % Explicit direction arrows on separatrices and open waves
+    \draw[qarr] (-0.02,0.96) -- (0.05,0.96);
+    \draw[qarr] (0.02,-0.96) -- (-0.05,-0.96);
+    \draw[qarr] (-2.02,0.96) -- (-1.95,0.96);
+    \draw[qarr] (-1.98,-0.96) -- (-2.05,-0.96);
+    \draw[qarr] (1.98,0.96) -- (2.05,0.96);
+    \draw[qarr] (2.02,-0.96) -- (1.95,-0.96);
+    \draw[qarr] (-0.04,1.156) -- (0.05,1.156);
+    \draw[qarr] (0.04,-1.156) -- (-0.05,-1.156);
+  \end{scope}
+
+  % Singular points
+  \fill (-2,0) circle (1.2pt) (0,0) circle (1.2pt) (2,0) circle (1.2pt);
+  \fill (-1,0) circle (1.2pt) (1,0) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+
+（2）\textbf{法一：（Lyapunov 函数）}
+
+取\ExamNote{此处设 $x = \varphi,\, y = \dot{\varphi}$}
+\[
+  V(x,y) = \frac{1}{2}y^2 + \frac{g}{l}(1 - \cos x)
+\]
+满足 $V(0,0) = 0$，
+\[
+  \frac{\mathrm{d}V}{\mathrm{d}t}
+  = \frac{\partial V}{\partial x}\cdot\dot{x} + \frac{\partial V}{\partial y}\cdot\dot{y}
+  = \frac{g}{l}y\sin x - \frac{y}{l}y\sin x - \frac{\mu}{m}y^2.
+\]
+\ExamErrata{原文第二项误作 $\frac{y}{l}y\sin x$，应为 $\frac{g}{l}y\sin x$，相消后得 $\frac{\mathrm{d}V}{\mathrm{d}t} = -\frac{\mu}{m}y^2$}
+
+当无阻力时（$\mu = 0$）：有 $\dfrac{\mathrm{d}V}{\mathrm{d}t} \equiv 0$，故零解是稳定的。
+
+当有阻力时（$\mu > 0$）：$\dfrac{\mathrm{d}V}{\mathrm{d}t}$ 为常负（见书上定义）。由于满足 $\dfrac{\mathrm{d}V}{\mathrm{d}t} = 0$ 的集合是 $y = 0$，而在原点邻域中 $y = 0$ 直线上除了零解 $x = 0, y = 0$ 之外不含有方程组的整条正半轨线，又由补充定理可以知道是渐近稳定的。
+
+\textbf{补充定理}（王高雄 P270 定理 5）：如果存在定正函数 $V(x)$，其通过方程组的全导数 $\dfrac{\mathrm{d}V}{\mathrm{d}t}$ 为常负，但使 $\dfrac{\mathrm{d}V(x)}{\mathrm{d}t} = 0$ 的点 $x$ 的集合中除了零解外不包括方程组的整条正半轨线，则零解是渐近稳定的。
+
+\textbf{法二：（线性近似）}
+
+将方程组写成
+\[
+  \begin{cases}
+    \dot{x} = y, \\[4pt]
+    \dot{y} = -\dfrac{g}{l}x - \dfrac{\mu}{m}y - \dfrac{g}{l}(\sin x - x).
+  \end{cases}
+\]
+考虑线性近似方程组
+\[
+  \begin{cases}
+    \dot{x} = y, \\[4pt]
+    \dot{y} = -\dfrac{g}{l}x - \dfrac{\mu}{m}y.
+  \end{cases}
+\]
+非线性项：
+\[
+  N(x,y) = -\frac{g}{l}(\sin x - x) = -\frac{g}{l}\left(-\frac{x^3}{3!} + \frac{x^5}{5!} \cdots\right)
+\]
+满足
+\[
+  N(t,0) = 0; \qquad \lim_{|(x,y)|\to 0} \frac{|N(x,y)|}{|(x,y)|} = 0.
+\]
+\ExamErrata{此处方程自治，原文 $N(t,0)=0$ 应为 $N(0,0)=0$}
+
+考虑
+\[
+  A = \begin{pmatrix} 0 & 1 \\ -\dfrac{g}{l} & -\dfrac{\mu}{m} \end{pmatrix}
+\]
+特征值即可。特征值为
+\[
+  \lambda_{1,2} = -\frac{\mu}{2m} \pm \frac{1}{2}\sqrt{\left(\frac{\mu}{m}\right)^2 - 4\frac{g}{l}}.
+\]
+$\mu > 0$ 时：特征值均有负实部，则零解渐近稳定；
+
+$\mu = 0$ 时：特征值为纯虚数，无法判断非线性方程组是否稳定。
+\end{examans}
+
+\section*{五、}
+\begin{examq}
+\[
+  \begin{cases}
+    \dfrac{\mathrm{d}x}{\mathrm{d}t} = x(2y - 1), \\[8pt]
+    \dfrac{\mathrm{d}y}{\mathrm{d}t} = y(3 - 4x),
+  \end{cases}
+\]
+且 $\varphi(t) = \begin{pmatrix} x(t) \\ y(t) \end{pmatrix}$ 为方程周期为 $\omega$ 的解，求证：
+\[
+  \int_0^\omega \frac{\varphi(t)}{\omega}\dd t = \begin{pmatrix} \dfrac{3}{4} \\[6pt] \dfrac{1}{2} \end{pmatrix}.
+\]
+\end{examq}
+\begin{examans}
+证：先证
+\[
+  \int_0^\omega \frac{x(t)}{\omega}\dd t = \frac{3}{4}.
+\]
+我们考虑将 $x(t)$ 降次为某个函数的导数。
+
+$\dfrac{\mathrm{d}y}{\mathrm{d}t} = y(3 - 4x)$ 移项得到
+\begin{align*}
+  \frac{\mathrm{d}y}{y} &= (3 - 4x)\dd t \\
+  \Rightarrow \mathrm{d}(\ln|y|) &= (3 - 4x)\dd t \\
+  \Rightarrow x\dd t &= \frac{3\dd t - \mathrm{d}(\ln|y|)}{4} \\
+  \Rightarrow \int_0^\omega x\dd t &= \int_0^\omega \frac{3}{4}\dd t - \frac{1}{4}\int_0^\omega \mathrm{d}(\ln|y|) \\
+  \Rightarrow \frac{3}{4}\omega &- \frac{1}{4}\ln|y|\Big|_{\omega}^{0}.
+\end{align*}
+\ExamErrata{末行原文写作 $\Rightarrow$ 且上下限写反，应为 $= \frac{3}{4}\omega - \frac{1}{4}\ln|y|\big|_{0}^{\omega}$；另需隐含条件 $x(t), y(t)$ 恒不为 $0$（非零周期解不穿越坐标轴）}
+
+注意条件给出 $y(t)$ 周期为 $\omega \Rightarrow y(\omega) = y(0)$，则
+\[
+  \int_0^\omega x\dd t = \frac{3}{4}\omega.
+\]
+另一边同理：
+\[
+  \int_0^\omega y\dd t = \frac{1}{2}\omega.
+\]
+\end{examans}
+
+\section*{六、}
+\begin{examq}
+考虑非齐次线性方程组
+\[
+  x' = Ax + F(x)
+\]
+$F$ 连续且 $\displaystyle\int_{x_0}^{+\infty} \|F(x)\|\dd x$ 有界\ExamErrata{自变量应为 $t$，即 $x' = Ax + F(t)$ 且 $\int_{t_0}^{+\infty} \|F(t)\|\dd t$ 收敛（有界）；且需说明 $A$ 为常矩阵或补充相应条件}，设其有基本解组 $\Phi(t)$。
+\begin{enumerate}[label={（\arabic*）}]
+  \item 求证：若 $\|\Phi(t)\|$ 有界，则任意解在 $[0,+\infty]$\ExamErrata{应为 $[t_0, +\infty)$，无穷端为开括号} 有界；
+  \item 求证：若 $\lim\limits_{t\to+\infty} \|\Phi(t)\| = 0$，则任意解趋于 $0$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+证：（1）通解
+\[
+  x(t) = \Phi(t)\left(c + \int_{t_0}^t \Phi^{-1}(s)f(s)\dd s\right)
+\]
+\ExamErrata{原文混用 $f(s)$ 与题干中的 $F$}只需证 $\displaystyle\int_{t_0}^t \Phi^{-1}(s)f(s)\dd s$ 有界。
+
+又 $\Phi(t)$ 有界 $\Rightarrow$ 其元素有界 $\Rightarrow A_{ij}$ 有界且 $\det(\Phi)$ 有界且 $\det(\Phi) \neq 0$。
+
+又
+\[
+  \Phi(t)\Phi^*(t) = \det(\Phi)I
+\]
+\[
+  \Rightarrow \Phi^{-1}(t) = \frac{\Phi^*(t)}{\det(\Phi)} \text{ 有界 } M.
+\]
+\ExamErrata{由 $\det(\Phi)$ 有界且不为 $0$ 不能推出 $1/\det(\Phi)$ 有界（例如当 $\operatorname{tr} A < 0$ 时 $\det(\Phi(t)) \to 0$，此时 $\Phi^{-1}(t)$ 无界）；常系数情形应利用 $\Phi(t)\Phi^{-1}(s) = \Phi(t-s)$ 的有界性估计}
+
+$\displaystyle\int_{x_0}^{+\infty} \|F(x)\|\dd x$ 有界 $\Rightarrow \displaystyle\int_{t_0}^t \|F(x)\|\dd x$ 有界。
+
+则
+\[
+  \int_{t_0}^t \Phi^{-1}(s)F(s)\dd s \le M\int_{t_0}^t F(s)\dd s \text{ 有界.}
+\]
+\ExamErrata{向量积分不等式应加范数符号，即 $\left\|\int_{t_0}^t \Phi^{-1}(s)F(s)\dd s\right\| \le M\int_{t_0}^t \|F(s)\|\dd s$}
+
+（2）仿照（1）证明 $\Phi^{-1}(t)$ 在 $t \to +\infty$ 有界即可。\ExamErrata{同上，若 $\lim_{t\to+\infty}\|\Phi(t)\|=0$，则 $\det\Phi(t)\to 0$，$\Phi^{-1}(t)$ 不可能有界；正确证法应将 $\Phi(t)$ 乘入积分并利用常系数性质 $\Phi(t)\Phi^{-1}(s)=\Phi(t-s)$ 结合分段估计（或 $\varepsilon$-$N$ 语言）证明}
+\end{examans}
+
+\end{document}

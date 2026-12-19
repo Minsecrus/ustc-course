@@ -1,0 +1,235 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期微分方程 II 第一次期中试卷}
+
+\textbf{$\nu$ always stands for the outward unit normal vector on the boundary, and $\Omega$ is always a bounded domain in $\R^n$.}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{(10 marks)} Suppose $\Delta u = 0$ in $B_{2R} \subseteq \R^n$, $u > 0$. Prove that:
+\[
+\sup_{B_R} |\nabla \log u| \le \frac{C_n}{R}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(15 marks)} Suppose $\sum_{ij} a_{ij}(x)u_{ij} = 0$ in $B_2(0) \subseteq \R^n$, $u > 0$, $0 < \lambda I \le (a_{ij}) \le \Lambda I$, $a_{ij} \in C^1(\bar{B}_2)$. Prove that:
+\[
+\sup_{B_1} |\nabla \log u| \le C\bigl(n, |a_{ij}|_{C^1(\bar{B}_2)}, \lambda, \Lambda\bigr).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10 marks)} Consider $Lu = a_{ij}(x)u_{ij} + b_i(x)u_i + c(x)u$, $\lambda I \le (a_{ij}) \le \Lambda I$, $\max_{\overline{\Omega}}|a_{ij}| + \max_{\overline{\Omega}}|b_i| \le \Lambda$, $f \in C(\overline{\Omega})$, $\varphi \in C(\partial\Omega)$, $c(x) \le 0$. If $u \in C^2(\Omega) \cap C(\overline{\Omega})$ solves the equation:
+\[
+\begin{cases}
+Lu = f & \text{in } \Omega, \\
+u = \varphi & \text{on } \partial\Omega,
+\end{cases}
+\]
+prove that $\max_{\overline{\Omega}}|u(x)| \le \max_{\partial\Omega}|\varphi| + C\max_{\overline{\Omega}}|f|$.
+
+(Hint: We can assume $\Omega \subseteq \{0 < x_1 < d\}$, and consider $w = u + (\e^{\alpha d} - \e^{\alpha x_1})F$.)
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(5 marks)} Consider the equation
+\[
+\begin{cases}
+\Delta u = f & \text{in } \Omega^c, \\
+u = \varphi & \text{on } \partial\Omega, \\
+u \to 0 & \text{as } |x| \to \infty.
+\end{cases}
+\]
+Prove the uniqueness of the solution.
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(20 marks)} Consider the equation
+\[
+\begin{cases}
+\Delta u = f & \text{in } \Omega, \\
+u = \varphi & \text{on } \partial\Omega.
+\end{cases}
+\]
+Assume that $u \in C^2(\Omega) \cap C(\overline{\Omega})$, $\varphi \in C^1(\overline{\Omega})$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(5 marks)} Reduce the gradient estimates to the boundary gradient estimates. That is:
+\[
+\sup_{\Omega} |\nabla u| \le C\Bigl(\sup_{\partial\Omega} |\nabla u| + 1\Bigr),
+\]
+where $C$ depends on $|f|_{C^0}, |\varphi|_{C^0}, \Omega$.
+
+\item \textbf{(15 marks)} Prove the boundary gradient estimates. That is: $\sup_{\partial\Omega} |\nabla u| \le C$, where $C$ depends on $|f|_{C^1}, |\varphi|_{C^1}, \Omega$.
+\end{enumerate}
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+\textbf{(Green function)}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(10 marks)} Find the Green function $G(x,y)$ in $B_R(0) \subset \R^2$, and calculate $\frac{\partial G(x,y)}{\partial \nu_y}$, $y \in \partial B_R(0)$.
+
+\textbf{Hint:} $\Gamma(x,y) = \frac{1}{2\pi}\log|x - y|$.
+
+\item \textbf{(15 marks)} Suppose that $\Omega \subset \R^n$ is a $C^1$ bounded domain, $G(x,y)$ is the Green function on $\Omega$, $f \in C(\overline{\Omega})$, $\varphi \in C(\partial\Omega)$. Consider the equation:
+\[
+\begin{cases}
+\Delta u = f & \text{in } \Omega, \\
+u = \varphi & \text{on } \partial\Omega.
+\end{cases}
+\]
+Prove that $u(x) = \int_{\Omega} G(x,y)f(y)\dd y + \int_{\partial\Omega} \varphi(y)\frac{\partial G(x,y)}{\partial \nu_y}\dd\sigma_y$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(integration by parts)}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(5 marks)} Consider the equation:
+\[
+\begin{cases}
+\Delta u = 2 & \text{in } \Omega, \\
+u = 0 & \text{on } \partial\Omega.
+\end{cases}
+\]
+Prove that: $\frac{n-2}{2}\int_{\Omega}|Du|^2\dd x + \frac{1}{2}\int_{\partial\Omega}(x\cdot\nu)|Du|^2\dd\sigma = -2n\int_{\Omega} u\dd x$.
+
+\textbf{Hint:} Multiply $(x \cdot Du)$.
+
+\item \textbf{(5 marks)} Assume that $\Omega' \subset\subset \Omega$, $\Delta u = 0$ in $\Omega$, $u \in L^2(\Omega)$. Prove that:
+\[
+\int_{\Omega'} |Du|^2\dd x \le C\bigl(n, \operatorname{dist}(\Omega', \Omega)\bigr)\int_{\Omega} u^2\dd x.
+\]
+\textbf{Hint:} Multiply $u\xi^2$.
+
+\item \textbf{(5 marks)} Assume that $\Omega' \subset\subset \Omega$, $\Delta u = f$ in $\Omega$, $u \in L^2(\Omega)$, $f \in L^2(\Omega)$. Prove that:
+\[
+\int_{\Omega'} |D^2 u|^2\dd x \le C\bigl(n, \operatorname{dist}(\Omega', \Omega)\bigr)\int_{\Omega} f^2 + u^2\dd x.
+\]
+
+\item \textbf{(5 marks)} Assume that $\Delta u = 0$ in $B_2$, $u > 0$. Prove that:
+\[
+\int_{B_1} |D\log u|^2\dd x \le C(n).
+\]
+\textbf{Hint:} Multiply $u^{-1}\xi^2$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(Critical index problem) (15 marks)}
+
+Assume that $1 < \alpha < \frac{n-2}{n+2}$, $u > 0$. \ExamErrata{此处分子分母疑写反，应为 $1 < \alpha < \frac{n+2}{n-2}$（$n \ge 3$；当 $n \ge 3$ 时 $\frac{n-2}{n+2} < 1$，区间为空）} Consider the equation: $\Delta u + u^\alpha = 0$ in $\R^n$. Multiply this equation by $u^a\Delta u$ and find the appropriate constant $a$, such that we can prove:
+\[
+u^{a-2}|Du|^4 \le \partial_i\bigl(C_1 u^{a-1}|Du|^2 u_i + C_2 u^{a+\alpha} u_i + C_3 u^a u_{ij} u_j\bigr).
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

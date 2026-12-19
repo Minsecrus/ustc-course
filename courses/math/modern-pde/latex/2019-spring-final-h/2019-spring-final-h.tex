@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期微分方程 II（H）期末试卷}
+
+注：每题 20 分，总分 100 分。前四题选做三题。若都做，则取三道分最高的计算成绩。最后两题是必做题。所有题目的解答要有详细过程，其中使用的定理或命题需要注明。
+
+除特别说明以外，本试卷中的 $U$ 均是指 $\R^n$ 中的有界开集，并且边界光滑。
+
+\begin{enumerate}
+\item
+\begin{examq}
+令 $Lu = -\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u)$，其中 $a^{ij} \in C^\infty(\bar{U})$ 满足一致椭圆条件且 $a^{ij} = a^{ji}$。设 $\lambda_1$ 是 $L$ 的主特征值。证明：
+\[
+\lambda_1 = \min\bigl\{B[u,u] : u \in H_0^1(U),\ \|u\|_{L^2} = 1\bigr\},
+\]
+其中 $B[\cdot,\cdot]$ 是与 $L$ 对应的双线性型。
+\end{examq}
+
+\item
+\begin{examq}
+设 $f \in L^2(U)$，$u_m = \sum_{k=1}^m d_m^k w_k$ 满足
+\[
+\int_U \nabla u_m \cdot \nabla w_k \dd x = \int_U f w_k \dd x \quad \forall k = 1, 2, \dots, m.
+\]
+这里 $\{w_k\}$ 是 $H_0^1(U)$ 的一组标准正交基。证明：序列 $\{u_m\}$ 存在子列，在 $H_0^1(U)$ 意义下弱收敛到如下方程的弱解
+\[
+\begin{cases}
+-\Delta u = f & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\end{examq}
+
+\item
+\begin{examq}
+考虑热方程
+\[
+\begin{cases}
+\partial_t u - \Delta u + c(t,x)u = f & \text{in } [0,\infty) \times \R^n, \\
+u = g & \text{on } \{t=0\} \times \R^n,
+\end{cases}
+\]
+其中
+\[
+\sup_{\R^n \times [0,\infty)} \bigl(|c|, |\partial_{t,x} c|, |\partial_{t,x}^2 c|\bigr) < \infty.
+\]
+这里 $u : [0,T) \times \R^n \to \R$ 是未知函数。
+
+请用不动点方法证明，对任意 $T > 0$，该方程存在解 $u \in L^2([0,T]; H^1(\R^n))$。
+\ExamErrata{原文未明写 $f, g$ 的正则性或可积性条件}
+\end{examq}
+
+\item
+\begin{examq}
+令 $Lu = -\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u) + cu$，其中 $a^{ij} \in C^\infty(\bar{U})$ 满足一致椭圆条件且 $a^{ij} = a^{ji}$，$c \ge 0$。考虑双曲方程
+\[
+\begin{cases}
+\partial_t^2 u + Lu = 0 & \text{in } U_T, \\
+u = 0 & \text{on } [0,T] \times \partial U, \\
+u = f,\ \partial_t u = g & \text{on } \{t=0\} \times U.
+\end{cases}
+\]
+用半群方法证明解的存在性。
+\end{examq}
+
+\item
+\begin{examq}
+设 $u$ 是如下 Klein-Gordon 方程的光滑解：
+\[
+\begin{cases}
+\partial_t^2 u - \Delta u + \partial_t u = 0 & \text{in } [0,\infty) \times U, \\
+u = 0 & \text{on } [0,\infty) \times \partial U, \\
+u = f,\ \partial_t u = g & \text{on } \{t=0\} \times U.
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 定义能量
+\[
+E(t) = \int |\partial_t u|^2 + |\nabla u|^2 \dd x,
+\]
+证明 $E'(t) \le 0$；
+\item 证明：存在常数 $C > 0$，使得对任意 $t \ge 0$，成立 $\|u(t)\|_{L^2(U)} \le C$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U$ 连通且满足内球条件，令
+\[
+Lu = -\sum_{i,j=1}^n a^{ij}(x)\partial_i\partial_j u + \sum_{i=1}^n b^i(x)\partial_i u + c(x)u,
+\]
+其中 $a^{ij} \in C^\infty(\bar{U})$ 满足一致椭圆条件且 $c \ge 0$。在边界 $\partial U$ 上假设有 $\alpha(x) \ge 0$。
+
+现设 $u \in C^2(U) \cap C(\bar{U})$ 是如下边值问题的解：
+\[
+\begin{cases}
+Lu = 0 & \text{in } U, \\
+\dfrac{\partial u}{\partial n} + \alpha(x)u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $c(x)$ 在 $U$ 内部不恒为零，或者 $\alpha(x)$ 在边界上不恒为零，则必有 $u = 0$；
+\item 若 $c(x)$ 在 $U$ 内部恒为零，且 $\alpha(x)$ 在边界上恒为零，则必有 $u$ 是常数。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

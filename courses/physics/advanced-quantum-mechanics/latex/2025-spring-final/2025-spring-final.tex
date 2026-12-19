@@ -1,0 +1,541 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2025 年春季学期高等量子力学期末试卷}
+
+\section*{1.（20 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+利用 Lippmann-Schwinger（LS）方程，推导散射问题一阶近似的表达式，即 Born 近似下的表达式。（可以直接使用球面波形式的格林函数。）\score{6}
+\end{examq}
+\begin{examans}
+LS 方程为
+\begin{equation}\tag{1}
+\psi(\bm{x}) = e^{i\bm{k}\cdot\bm{x}} + \frac{2m}{\hbar^2} \int G(\bm{x},\bm{x}') V(\bm{x}') \psi(\bm{x}') \mathrm{d}\bm{x}'
+\end{equation}
+采用 Born 近似和球面波形式的格林函数
+\begin{align}
+\psi(\bm{x}') &\approx e^{i\bm{k}\cdot\bm{x}'} \tag{2} \\
+G(\bm{x},\bm{x}') &= -\frac{1}{4\pi} \frac{e^{ik|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|} \tag{3}
+\end{align}
+代入 LS 方程中，可得 {\color{blue!55!black}（2 分）}
+\begin{equation}\tag{4}
+\psi(\bm{x}) \approx e^{i\bm{k}\cdot\bm{x}} - \frac{m}{2\pi\hbar^2} \int \frac{e^{ik|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|} V(\bm{x}') e^{i\bm{k}\cdot\bm{x}'} \mathrm{d}\bm{x}'
+\end{equation}
+因为考虑的散射势只在散射中心的小范围内有效，因此在积分内可以认为 $|\bm{x}| \gg |\bm{x}'|$，有近似 \mbox{\color{blue!55!black}（2 分）}
+\begin{equation}\tag{5}
+|\bm{x}-\bm{x}'| = \sqrt{|\bm{x}|^2 + |\bm{x}'|^2 - 2\bm{x}\cdot\bm{x}'} \approx |\bm{x}|\left(1 - \frac{\bm{x}\cdot\bm{x}'}{|\bm{x}|^2}\right)
+\end{equation}
+代入积分中可得
+\begin{equation}\tag{6}
+\begin{aligned}
+\psi(\bm{x}) &\approx e^{i\bm{k}\cdot\bm{x}} - \frac{m}{2\pi\hbar^2} \int \frac{e^{ik|\bm{x}|} e^{-ik\bm{x}\cdot\bm{x}'/|\bm{x}|}}{|\bm{x}|} V(\bm{x}') e^{i\bm{k}\cdot\bm{x}'} \mathrm{d}\bm{x}' \\
+&= e^{i\bm{k}\cdot\bm{x}} - \frac{me^{ikr}}{2\pi\hbar^2 r} \int V(\bm{x}') e^{i(\bm{k}-\bm{k}_f)\cdot\bm{x}'} \mathrm{d}\bm{x}'
+\end{aligned}
+\end{equation}
+上式中我们记 $\bm{k}_f = k\bm{x}/|\bm{x}|, r = |\bm{x}|$。因此散射波的一阶近似表达式为 {\color{blue!55!black}（2 分）}
+\begin{equation}\tag{7}
+\psi_{sc}(\bm{x}) \approx -\frac{me^{ikr}}{2\pi\hbar^2 r} \int V(\bm{x}') e^{i(\bm{k}-\bm{k}_f)\cdot\bm{x}'} \mathrm{d}\bm{x}'
+\end{equation}
+\end{examans}
+
+\item
+\begin{examq}
+如果利用布里渊-维格纳扰动论研究同样的问题，即从一个平面波出发给出球面波式的本征态，讨论所遇到的发散问题的严重程度。（提示：散射问题处于能量连续谱区域。）\score{7}
+\end{examq}
+\begin{examans}
+布里渊-维格纳扰动论的形式如下
+\begin{align}
+E_\alpha^{(n+1)} &= E_k^0 + \lambda \langle k|V|\alpha^{(n)}|k|V|\alpha^{(n)}\rangle \tag{8} \\
+|\alpha^{n+1}\rangle &= |k\rangle + \frac{1}{E_\alpha^{(n+1)} - H_0} P \lambda V |\alpha^{(n)}\rangle \tag{9}
+\end{align}
+\ExamErrata{原文 (8) 式重复排版，应为 $E_\alpha^{(n+1)} = E_k^0 + \lambda \langle k|V|\alpha^{(n)}\rangle$；(9) 式左端上标漏写括号，应为 $|\alpha^{(n+1)}\rangle$。}
+
+因为散射问题处于能量连续谱区域，$H_0$ 的本征值是连续的，并且投影算子 $P$ 是除了选择的平面波外其余所有的态构成的空间。因此当 $E_\alpha^{(n+1)}$ 不是我们选取的平面波能量时，很容易在 $P$ 空间中找到一个 $H_0$ 的本征态，它的能量是 $E_\alpha^{(n+1)}$，所以该扰动论很容易发散。{\color{blue!55!black}（7 分，言之有理即可）}
+\end{examans}
+
+\item
+\begin{examq}
+如果采用推广的布里渊-维格纳扰动论（即半扰动论）来讨论上述问题，有可能避免发散问题吗？给出你的分析和理由。\score{7}
+\end{examq}
+\begin{examans}
+半扰动论的形式如下
+\begin{align}
+|\alpha_P\rangle &= \sum_{i=1}^{n-1} (W_S)^{k-1} T |\alpha_Q\rangle + (W_S)^n |\alpha_P\rangle \tag{10} \\
+T &= \frac{1}{E_\alpha - H_0} \lambda P_S V \quad W_S = P_S T P_S \tag{11}
+\end{align}
+\ExamErrata{原文 (10) 式求和指标 $i$ 与幂次 $k-1$ 不一致，且与末项 $(W_S)^n |\alpha_P\rangle$ 配套的求和上限应为 $n$，即 $\sum_{k=1}^{n}(W_S)^{k-1} T |\alpha_Q\rangle + (W_S)^n |\alpha_P\rangle$。}
+
+这里投影算子的空间是人为给定的一个连续谱上的空间，所以我们可以通过选择 NPT 区来避免发散问题的产生。{\color{blue!55!black}（7 分，言之有理即可）}
+\end{examans}
+\end{enumerate}
+
+\section*{2.（20 分）}
+\begin{examq}
+对于一个自旋为 $1/2$ 的粒子，考虑其在二分量旋量空间中的自旋角动量。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+直接利用 Pauli 矩阵写出自旋算子的表示式。\score{5}
+\end{examq}
+\begin{examans}
+自旋算子 {\color{blue!55!black}（5 分，$\hbar=1$ 的表达式也可）}
+\begin{equation}\tag{12}
+\bm{s} = \frac{\hbar}{2}\bm{\sigma} = \frac{\hbar}{2}(\sigma_x, \sigma_y, \sigma_z)
+\end{equation}
+\end{examans}
+
+\item
+\begin{examq}
+在 $s_z$ 的本征表象中，求出升算子与降算子的矩阵表示式。\score{6}
+\end{examq}
+\begin{examans}
+升算子为 {\color{blue!55!black}（3 分，$\hbar=1$ 的表达式也可）}
+\begin{equation}\tag{13}
+s_+ = \frac{\hbar}{2}(\sigma_x + \mathrm{i}\sigma_y) = \hbar \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+\end{equation}
+降算子为 {\color{blue!55!black}（3 分，$\hbar=1$ 的表达式也可）}
+\begin{equation}\tag{14}
+s_- = \frac{\hbar}{2}(\sigma_x - \mathrm{i}\sigma_y) = \hbar \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
+\end{equation}
+\end{examans}
+
+\item
+\begin{examq}
+什么是最高权态和最低权态？在上述表象中求出它们的矩阵表示式。\score{9}
+\end{examq}
+\begin{examans}
+如果存在 $s_z$ 的本征态 $|a_h\rangle, |a_l\rangle$ 分别满足
+\begin{equation}\tag{15}
+s_+ |a_h\rangle = 0 \quad s_- |a_l\rangle = 0
+\end{equation}
+那么 $|a_h\rangle$ 被称为最高权态，而 $|a_l\rangle$ 被称为最低权态。{\color{blue!55!black}（3 分）}
+
+最高权态的矩阵表示式为 {\color{blue!55!black}（3 分）}
+\begin{equation}\tag{16}
+|a_h\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+\end{equation}
+最低权态的矩阵表示式为 {\color{blue!55!black}（3 分）}
+\begin{equation}\tag{17}
+|a_l\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+\end{equation}
+\end{examans}
+\end{enumerate}
+
+\section*{3.（20 分）}
+\begin{examq}
+考虑下述研究退相干的模型：中心系统由一个量子比特构成，环境由 $N$ 个量子比特构成，总哈密顿量只包含两者之间的相互作用，即 $H = H_I = H_{IS} \otimes H_{I\mathcal{E}}$，其中
+\begin{align*}
+H_{IS} &= |\Uparrow\rangle\langle\Uparrow| - |\Downarrow\rangle\langle\Downarrow|, \\
+H_{I\mathcal{E}} &= \sum_{k=1}^{N} g_k \bigl(|\uparrow_k\rangle\langle\uparrow_k| - |\downarrow_k\rangle\langle\downarrow_k|\bigr).
+\end{align*}
+我们考虑环境只有一个量子比特的情况，即 $N = 1$。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+推导约化密度矩阵随时间演化的表示式。\score{9}
+\end{examq}
+\begin{examans}
+设初态为直积态{\color{blue!55!black}（直积态是系统和环境发生相互作用前的状态，是研究开放系统时常用的初态。本题中取任意初态均得分。）}
+\begin{equation}\tag{18}
+|\Psi(0)\rangle = (a|\Uparrow\rangle + b|\Downarrow\rangle) \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle),
+\end{equation}
+其中系数满足归一化条件 $|a|^2 + |b|^2 = 1$，$|\alpha|^2 + |\beta|^2 = 1$。
+
+量子态幺正演化
+\begin{equation}\tag{19}
+\begin{aligned}
+|\Psi(t)\rangle &= e^{-iHt/\hbar} |\Psi(0)\rangle \\
+&= a e^{-iH_{IS}\otimes H_{I\mathcal{E}} t/\hbar} |\Uparrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) \\
+&\quad + b e^{-iH_{IS}\otimes H_{I\mathcal{E}} t/\hbar} |\Downarrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) \\
+&= a e^{-iH_{I\mathcal{E}} t/\hbar} |\Uparrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) + b e^{iH_{I\mathcal{E}} t/\hbar} |\Downarrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) \\
+&= a|\Uparrow\rangle \otimes (\alpha e^{-igt/\hbar}|\uparrow\rangle + \beta e^{igt/\hbar}|\downarrow\rangle) + b|\Downarrow\rangle \otimes (\alpha e^{igt/\hbar}|\uparrow\rangle + \beta e^{-igt/\hbar}|\downarrow\rangle) \\
+&= a|\Uparrow\rangle \otimes |\mathcal{E}_\Uparrow(t)\rangle + b|\Downarrow\rangle \otimes |\mathcal{E}_\Downarrow(t)\rangle. \qquad \text{\color{blue!55!black}（4 分）}
+\end{aligned}
+\end{equation}
+其中
+\begin{align}
+|\mathcal{E}_\Uparrow(t)\rangle &:= (\alpha e^{-igt/\hbar}|\uparrow\rangle + \beta e^{igt/\hbar}|\downarrow\rangle), \tag{20a} \\
+|\mathcal{E}_\Downarrow(t)\rangle &:= (\alpha e^{igt/\hbar}|\uparrow\rangle + \beta e^{-igt/\hbar}|\downarrow\rangle). \tag{20b}
+\end{align}
+以下计算 $|\Psi(t)\rangle$ 在系统 $S$ 上的约化密度矩阵：
+\begin{equation}\tag{21}
+\begin{aligned}
+\rho_S(t) &= \Tr_\mathcal{E} |\Psi(t)\rangle\langle\Psi(t)| \\
+&= \Tr_\mathcal{E} \Bigl[ |a|^2 |\Uparrow\rangle |\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)| \langle\Uparrow| + ab^* |\Uparrow\rangle |\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Downarrow(t)| \langle\Downarrow| \\
+&\quad + ba^* |\Downarrow\rangle |\mathcal{E}_\Downarrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)| \langle\Uparrow| + |b|^2 |\Downarrow\rangle |\mathcal{E}_\Downarrow(t)\rangle \langle\mathcal{E}_\Downarrow(t)| \langle\Downarrow| \Bigr]
+\end{aligned}
+\end{equation}
+对约化密度矩阵的各项分别求环境偏迹
+\begin{equation}\tag{22a}
+\begin{aligned}
+&\Tr_\mathcal{E} |\Uparrow\rangle |\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)| \langle\Uparrow| \\
+={}& \langle\uparrow|\mathcal{E}_\Uparrow(t)\rangle |\Uparrow\rangle\langle\Uparrow| \langle\mathcal{E}_\Uparrow(t)|\uparrow\rangle + \langle\downarrow|\mathcal{E}_\Uparrow(t)\rangle |\Uparrow\rangle\langle\Uparrow| \langle\mathcal{E}_\Uparrow(t)|\downarrow\rangle \\
+={}& |\Uparrow\rangle\langle\Uparrow| \bigl(\langle\uparrow|\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)|\uparrow\rangle + \langle\downarrow|\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)|\downarrow\rangle\bigr) \\
+={}& \langle\mathcal{E}_\Uparrow(t)|\mathcal{E}_\Uparrow(t)\rangle |\Uparrow\rangle\langle\Uparrow| = |\Uparrow\rangle\langle\Uparrow|.
+\end{aligned}
+\end{equation}
+同理
+\begin{align}
+\Tr_\mathcal{E} |\Uparrow\rangle |\mathcal{E}_\Uparrow(t)\rangle \langle\mathcal{E}_\Downarrow(t)| \langle\Downarrow| &= \langle\mathcal{E}_\Downarrow(t)|\mathcal{E}_\Uparrow(t)\rangle |\Uparrow\rangle\langle\Downarrow| = z(t) |\Uparrow\rangle\langle\Downarrow|, \tag{22b} \\
+\Tr_\mathcal{E} |\Downarrow\rangle |\mathcal{E}_\Downarrow(t)\rangle \langle\mathcal{E}_\Uparrow(t)| \langle\Uparrow| &= \langle\mathcal{E}_\Uparrow(t)|\mathcal{E}_\Downarrow(t)\rangle |\Downarrow\rangle\langle\Uparrow| = z^*(t) |\Downarrow\rangle\langle\Uparrow|, \tag{22c} \\
+\Tr_\mathcal{E} |\Downarrow\rangle |\mathcal{E}_\Downarrow(t)\rangle \langle\mathcal{E}_\Downarrow(t)| \langle\Downarrow| &= \langle\mathcal{E}_\Downarrow(t)|\mathcal{E}_\Downarrow(t)\rangle |\Downarrow\rangle\langle\Downarrow| = |\Downarrow\rangle\langle\Downarrow|. \tag{22d}
+\end{align}
+其中
+\begin{equation}\tag{23}
+z(t) = \langle\mathcal{E}_\Downarrow(t)|\mathcal{E}_\Uparrow(t)\rangle = |\alpha|^2 e^{-i2gt/\hbar} + |\beta|^2 e^{i2gt/\hbar}. \quad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+代回 (21) 式可得
+\begin{equation}\tag{24}
+\rho_S(t) = |a|^2 |\Uparrow\rangle\langle\Uparrow| + ab^* z(t) |\Uparrow\rangle\langle\Downarrow| + ba^* z^*(t) |\Downarrow\rangle\langle\Uparrow| + |b|^2 |\Downarrow\rangle\langle\Downarrow|. \quad \text{\color{blue!55!black}（3 分）}
+\end{equation}
+\end{examans}
+
+\item
+\begin{examq}
+将上述相互作用哈密顿量写为泡利矩阵的形式。\score{5}
+\end{examq}
+\begin{examans}
+在自旋第三分量本征基矢上，三个泡利矩阵有如下形式：
+\begin{align}
+\sigma^x &= |\uparrow\rangle\langle\downarrow| + |\downarrow\rangle\langle\uparrow|, \tag{25a} \\
+\sigma^y &= -i|\uparrow\rangle\langle\downarrow| + i|\downarrow\rangle\langle\uparrow|, \tag{25b} \\
+\sigma^z &= |\uparrow\rangle\langle\uparrow| - |\downarrow\rangle\langle\downarrow|. \tag{25c}
+\end{align}
+因此相互作用哈密顿量 {\color{blue!55!black}（只考虑 $N = 1$ 的情况也得满分。）}
+\begin{equation}\tag{26}
+H_I = \sigma_S^z \otimes \sum_{k=1}^{N} (\sigma_\mathcal{E}^z)_k.
+\end{equation}
+\ExamErrata{原文 (26) 式漏写耦合系数 $g_k$，应为 $H_I = \sigma_S^z \otimes \sum_{k=1}^{N} g_k (\sigma_\mathcal{E}^z)_k$。}
+\end{examans}
+
+\item
+\begin{examq}
+加入系统和环境的自身哈密顿量：$H_S = \omega_S \sigma_S^z$，$H_\mathcal{E} = \omega_\mathcal{E} \sigma_\mathcal{E}^z$，总哈密顿量为 $H = H_S + H_\mathcal{E} + H_I$。推导约化密度矩阵随时间演化的表示式。\score{6}
+\end{examq}
+\begin{examans}
+仍取初态为 (18) 式中的直积态。与第 (1) 问类似
+\begin{equation}\tag{27}
+\begin{aligned}
+|\Psi(t)\rangle &= e^{-iHt/\hbar} |\Psi(0)\rangle \\
+&= a e^{-i(\omega_S + H_\mathcal{E} + H_{I\mathcal{E}})t/\hbar} |\Uparrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) \\
+&\quad + b e^{-i(-\omega_S + H_\mathcal{E} - H_{I\mathcal{E}})t/\hbar} |\Downarrow\rangle \otimes (\alpha|\uparrow\rangle + \beta|\downarrow\rangle) \\
+&= a e^{-i\omega_S t/\hbar} |\Uparrow\rangle \otimes \bigl[\alpha e^{-i(\omega_\mathcal{E}+g)t/\hbar}|\uparrow\rangle + \beta e^{i(\omega_\mathcal{E}+g)t/\hbar}|\downarrow\rangle\bigr] \\
+&\quad + b e^{i\omega_S t/\hbar} |\Downarrow\rangle \otimes \bigl[\alpha e^{-i(\omega_\mathcal{E}-g)t/\hbar}|\uparrow\rangle + \beta e^{i(\omega_\mathcal{E}-g)t/\hbar}|\downarrow\rangle\bigr] \\
+&= a|\Uparrow\rangle \otimes |\mathcal{E}'_\Uparrow(t)\rangle + b|\Downarrow\rangle \otimes |\mathcal{E}'_\Downarrow(t)\rangle. \qquad \text{\color{blue!55!black}（3 分）}
+\end{aligned}
+\end{equation}
+其中
+\begin{align}
+|\mathcal{E}'_\Uparrow(t)\rangle &:= e^{-i\omega_S t/\hbar} \bigl[\alpha e^{-i(\omega_\mathcal{E}+g)t/\hbar}|\uparrow\rangle + \beta e^{i(\omega_\mathcal{E}+g)t/\hbar}|\downarrow\rangle\bigr], \tag{28a} \\
+|\mathcal{E}'_\Downarrow(t)\rangle &:= e^{i\omega_S t/\hbar} \bigl[\alpha e^{-i(\omega_\mathcal{E}-g)t/\hbar}|\uparrow\rangle + \beta e^{i(\omega_\mathcal{E}-g)t/\hbar}|\downarrow\rangle\bigr]. \tag{28b}
+\end{align}
+后续求约化密度矩阵的过程与第 (1) 问中相同，最后得到
+\begin{equation}\tag{29}
+\rho'_S(t) = |a|^2 |\Uparrow\rangle\langle\Uparrow| + ab^* z'(t) |\Uparrow\rangle\langle\Downarrow| + ba^* z'^*(t) |\Downarrow\rangle\langle\Uparrow| + |b|^2 |\Downarrow\rangle\langle\Downarrow|,
+\end{equation}
+其中
+\begin{equation}\tag{30}
+z'(t) = \langle\mathcal{E}'_\Downarrow(t)|\mathcal{E}'_\Uparrow(t)\rangle = e^{-i2\omega_S t/\hbar}\bigl(|\alpha|^2 e^{-i2gt/\hbar} + |\beta|^2 e^{i2gt/\hbar}\bigr). \quad \text{\color{blue!55!black}（3 分）}
+\end{equation}
+\end{examans}
+\end{enumerate}
+
+\section*{4.（20 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+证明下述（被用于描述正电子的）平面波是 Dirac 方程的解，\score{10}
+\[
+\psi(x) = V(p)e^{ipx}, \qquad V^{(r)}(p) = \frac{-\gamma^\mu p_\mu + m}{\sqrt{2m(m+E)}} V^{(r)}(m,\bm{0}).
+\]
+\end{examq}
+\begin{examans}
+狄拉克方程
+\begin{equation}\tag{31}
+(i\gamma^\mu \partial_\mu - m)\psi = 0. \quad \text{\color{blue!55!black}（3 分）}
+\end{equation}
+将平面波函数代入方程
+\begin{equation}\tag{32}
+(i\gamma^\mu \partial_\mu - m)\psi = (-\gamma^\mu p_\mu - m)(-\gamma^\nu p_\nu + m)\frac{V^{(r)}(m,\bm{0})}{\sqrt{2m(m+E)}} e^{ipx}. \quad \text{\color{blue!55!black}（3 分）}
+\end{equation}
+式中
+\begin{equation}\tag{33}
+\begin{aligned}
+&(-\gamma^\mu p_\mu - m)(-\gamma^\nu p_\nu + m) = \gamma^\mu p_\mu \gamma^\nu p_\nu - m^2 \\
+={}& \frac{1}{2}\{\gamma^\mu, \gamma^\nu\} p_\mu p^\nu - m^2 = g^{\mu\nu} p_\mu p_\nu - m^2 = 0. \quad \text{\color{blue!55!black}（4 分）}
+\end{aligned}
+\end{equation}
+\ExamErrata{原文 (33) 式指标有误，$p_\mu p^\nu$ 应为 $p_\mu p_\nu$。}
+
+因此方程成立。上述平面波是狄拉克方程的解。
+\end{examans}
+
+\item
+\begin{examq}
+helicity 的定义是 $\hat{h} = \frac{1}{|\bm{p}|}\bm{p}\cdot\bm{S}$，其中，$\bm{p}$ 是动量，$\bm{S}$ 是四维旋量空间中的电子自旋算子。证明上述平面波是 helicity 的本征态，并求其本征值。（提示：将 $\bm{p}$ 的方向设为 $z$ 轴方向。）\score{10}
+\end{examq}
+\begin{examans}
+取 $\bm{p}$ 的方向为 $z$ 轴，则在狄拉克表象中
+\begin{equation}\tag{34}
+-\gamma^\mu p_\mu + m = \gamma^3 p^3 - \gamma^0 p^0 + m = \begin{pmatrix} (m-p^0)I & p^3\sigma^3 \\ -p^3\sigma^3 & (m+p^0)I \end{pmatrix}. \quad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+在狄拉克表象中，$V^{(r)}(m,\bm{0})$ 有两个独立的分量
+\begin{equation}\tag{35}
+V^{(1)}(m,\bm{0}) = \begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \qquad V^{(2)}(m,\bm{0}) = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}.
+\end{equation}
+因此
+\begin{align}
+(-\gamma^\mu p_\mu + m) V^{(1)}(m,\bm{0}) &= \begin{pmatrix} p^3 \\ 0 \\ m+p^0 \\ 0 \end{pmatrix}, \tag{36a} \\
+(-\gamma^\mu p_\mu + m) V^{(2)}(m,\bm{0}) &= \begin{pmatrix} 0 \\ -p^3 \\ 0 \\ m+p^0 \end{pmatrix} \qquad \text{\color{blue!55!black}（2 分）} \tag{36b}
+\end{align}
+将 helicity 算符作用在平面波函数上
+\begin{equation}\tag{37}
+\hat{h}\psi(x) = \frac{1}{|\bm{p}|}\bm{p}\cdot\bm{S}\, V(p)e^{ipx} = \frac{1}{|\bm{p}|} p^3 S^3 V(p)e^{ipx} = S^3 V(p)e^{ipx}. \quad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+在狄拉克表象中
+\begin{equation}\tag{38}
+\bm{S} = \frac{\hbar}{2} \begin{pmatrix} \bm{\sigma} & \bm{0} \\ \bm{0} & \bm{\sigma} \end{pmatrix}.
+\end{equation}
+则
+\begin{align}
+S^3 V^{(1)}(p) &= \frac{\hbar}{2\sqrt{2m(m+E)}} \begin{pmatrix} p^3 \\ 0 \\ m+p^0 \\ 0 \end{pmatrix} = \frac{\hbar}{2} V^{(1)}(p), \quad \text{\color{blue!55!black}（2 分）} \tag{39a} \\
+S^3 V^{(2)}(p) &= \frac{\hbar}{2\sqrt{2m(m+E)}} \begin{pmatrix} 0 \\ -p^3 \\ 0 \\ m+p^0 \end{pmatrix} = -\frac{\hbar}{2} V^{(2)}(p), \quad \text{\color{blue!55!black}（2 分）} \tag{39b}
+\end{align}
+代回 (37) 式得
+\begin{align}
+\hat{h}\psi^{(1)}(x) &= \frac{\hbar}{2} V^{(1)}(p)e^{ipx} = \frac{\hbar}{2}\psi^{(1)}(x), \tag{40a} \\
+\hat{h}\psi^{(2)}(x) &= -\frac{\hbar}{2} V^{(2)}(p)e^{ipx} = -\frac{\hbar}{2}\psi^{(2)}(x). \tag{40b}
+\end{align}
+因此，平面波解 $\psi^{(1)}(x)$ 和 $\psi^{(2)}(x)$ 是 helicity 算子的本征态，本征值分别为 $\hbar/2$ 和 $-\hbar/2$。
+\end{examans}
+\end{enumerate}
+
+\section*{5.（20 分）}
+\begin{examq}
+考虑外场中 Dirac 方程的定态解。外场是一个谐振子场，体系的哈密顿量为
+\[
+H = c\bm{\alpha}\cdot\bm{p} + \beta mc^2 + \frac{1}{2}\omega\bm{r}^2
+\]
+考虑低激发态，$H\psi = E\psi$，其中 $\psi$ 是四分量旋量波函数。将 $\psi$ 写为两个二分量旋量的叠加，
+\[
+\psi = \begin{pmatrix} \varphi \\ \chi \end{pmatrix}.
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+利用 $\bm{\alpha}$ 与 $\beta$ 在狄拉克表象中的表示式，推导出二分量旋量 $\varphi$ 与 $\chi$ 所需要满足的关系式，并且论证其中一个是小分量，另一个是大分量。\score{8}
+\end{examq}
+\begin{examans}
+在这样的哈密顿量下，定态狄拉克方程有如下形式：
+\begin{equation}\tag{41}
+\left(c\bm{\alpha}\cdot\bm{p} + \beta mc^2 + \frac{1}{2}\omega\bm{r}^2\right)\psi = E\psi.
+\end{equation}
+代入 $\bm{\alpha}$ 和 $\beta$ 在狄拉克表象中的表示式：
+\begin{equation}\tag{42}
+\beta = \begin{pmatrix} I & 0 \\ 0 & -I \end{pmatrix}, \qquad \bm{\alpha} = \begin{pmatrix} 0 & \bm{\sigma} \\ \bm{\sigma} & 0 \end{pmatrix},
+\end{equation}
+可以得到
+\begin{align}
+\left(mc^2 + \frac{1}{2}\omega\bm{r}^2\right)\varphi + c\bm{\sigma}\cdot\bm{p}\chi &= E\varphi, \qquad \text{\color{blue!55!black}（2 分）} \tag{43a} \\
+\left(-mc^2 + \frac{1}{2}\omega\bm{r}^2\right)\chi + c\bm{\sigma}\cdot\bm{p}\varphi &= E\chi. \qquad \text{\color{blue!55!black}（2 分）} \tag{43b}
+\end{align}
+由方程 (43b) 可知
+\begin{equation}\tag{44}
+\chi = \frac{c\bm{\sigma}\cdot\bm{p}}{E + mc^2 - \frac{1}{2}\omega\bm{r}^2}\varphi \qquad \text{\color{blue!55!black}（1 分）}
+\end{equation}
+在低激发态下，动能 $\frac{\bm{p}^2}{2m}$ 及势能 $\frac{1}{2}\omega\bm{r}^2$ 均远小于粒子的静止能量 $mc^2$，于是系统的总能量 $E \approx mc^2$。{\color{blue!55!black}（1 分）} 因此
+\begin{equation}\tag{45}
+\chi \approx \frac{c\bm{\sigma}\cdot\bm{p}}{2mc^2}\varphi \ll \varphi. \qquad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+因此 $\varphi$ 是大分量，$\chi$ 是小分量。
+\end{examans}
+
+\item
+\begin{examq}
+利用上述大分量消去小分量，证明 $\varphi$ 满足一个具有“$\widetilde{H}\varphi = \widetilde{E}\varphi$”形式的定态方程，并且证明该 $\widetilde{H}$ 包含 $\frac{1}{2m}\bm{p}^2 + \frac{1}{2}\omega\bm{r}^2$ 项。\score{6}
+\end{examq}
+\begin{examans}
+定义 $\widetilde{E} := E - mc^2$。代入方程 (44) 并做一阶展开可得
+\begin{equation}\tag{46}
+\chi = \left[\frac{1}{2mc^2}\left(1 - \frac{\widetilde{E} - \frac{1}{2}\omega\bm{r}^2}{2mc^2}\right)c\bm{\sigma}\cdot\bm{p}\right]\varphi.
+\end{equation}
+将方程 (46) 代入方程 (43a)，可以得到
+\begin{equation}\tag{47}
+\left[\frac{(\bm{\sigma}\cdot\bm{p})^2}{2m} + \frac{1}{2}\omega\bm{r}^2 + \bm{\sigma}\cdot\bm{p}\frac{\omega\bm{r}^2}{8m^2c^2}\bm{\sigma}\cdot\bm{p}\right]\varphi = \left[1 + \frac{(\bm{\sigma}\cdot\bm{p})^2}{4m^2c^2}\right]\widetilde{E}\varphi. \quad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+左右两边同时除以系数 $\left[1 + \frac{(\bm{\sigma}\cdot\bm{p})^2}{4m^2c^2}\right]$，并利用 $(\bm{\sigma}\cdot\bm{p})^2 = \bm{p}^2$ {\color{blue!55!black}（1 分）}，可以得到
+\begin{equation}\tag{48}
+\left[1 + \frac{\bm{p}^2}{4m^2c^2}\right]^{-1}\left[\frac{\bm{p}^2}{2m} + \frac{1}{2}\omega\bm{r}^2 + \bm{\sigma}\cdot\bm{p}\frac{\omega\bm{r}^2}{8m^2c^2}\bm{\sigma}\cdot\bm{p}\right]\varphi = \widetilde{E}\varphi.
+\end{equation}
+对左侧的系数做一阶展开可得
+\begin{equation}\tag{49}
+\left[1 + \frac{\bm{p}^2}{4m^2c^2}\right]^{-1} \approx \left[1 - \frac{\bm{p}^2}{4m^2c^2}\right].
+\end{equation}
+代回方程 (48)，只保留一阶相对论修正，即保留量级大于 $\frac{\bm{p}^2/2m}{mc^2}$ 的项\ExamErrata{此处意指相对于零阶项保留至一阶相对论修正量级 $\frac{\bm{p}^2/2m}{mc^2}$ 的项。}，方程变为
+\begin{equation}\tag{50}
+\left[\frac{\bm{p}^2}{2m} + \frac{1}{2}\omega\bm{r}^2 - \frac{\bm{p}^4}{8m^3c^2} + \bm{\sigma}\cdot\bm{p}\frac{\omega\bm{r}^2}{8m^2c^2}\bm{\sigma}\cdot\bm{p} - \bm{p}^2\frac{\omega\bm{r}^2}{8m^2c^2}\right]\varphi = \widetilde{E}\varphi. \quad \text{\color{blue!55!black}（3 分）}
+\end{equation}
+继续化简最后两项
+\begin{equation}\tag{51}
+\begin{aligned}
+(\bm{\sigma}\cdot\bm{p})\bm{r}^2(\bm{\sigma}\cdot\bm{p}) - \bm{p}^2\bm{r}^2 &= \sum_{i,j}\sigma_i\sigma_j p_i \bm{r}^2 p_j - \sum_{i,j}\sigma_i\sigma_j p_i p_j \bm{r}^2 \\
+&= \sum_{i,j}\sigma_i\sigma_j p_i [\bm{r}^2, p_j] = 2i\hbar \sum_{i,j}\sigma_i\sigma_j p_i r_j \\
+&= 2i\hbar \sum_{i,j}\bigl(\sigma_j\sigma_i + [\sigma_i,\sigma_j]\bigr)\bigl(r_j p_i + [p_i, r_j]\bigr) \\
+&= 2i\hbar \sum_{i,j}\bigl(\sigma_j\sigma_i + 2i\epsilon_{ijk}\sigma_k\bigr)\bigl(r_j p_i - i\hbar\delta_{ij}\bigr) \\
+&= 4\hbar\bm{\sigma}\cdot(\bm{r}\times\bm{p}) + 2i\hbar\bm{\sigma}\cdot\bm{r}\bm{\sigma}\cdot\bm{p} + 6\hbar^2.
+\end{aligned}
+\end{equation}
+代回方程 (50)，并代入轨道角动量的定义 $\bm{l} = \bm{r}\times\bm{p}$ 和自旋角动量的定义 $\bm{s} = \frac{\hbar}{2}\bm{\sigma}$ 可得
+\begin{equation}\tag{52}
+\left[\frac{\bm{p}^2}{2m} + \frac{1}{2}\omega\bm{r}^2 - \frac{\bm{p}^4}{8m^3c^2} + \frac{\omega}{m^2c^2}\bm{s}\cdot\bm{l} + \frac{3\omega\hbar^2}{4m^2c^2} + \frac{i\omega}{m^2c^2\hbar}(\bm{s}\cdot\bm{r})(\bm{s}\cdot\bm{p})\right]\varphi = \widetilde{E}\varphi.
+\end{equation}
+这正是所求证的定态方程的形式，等效哈密顿量
+\begin{equation}\tag{53}
+\widetilde{H} = \frac{\bm{p}^2}{2m} + \frac{1}{2}\omega\bm{r}^2 - \frac{\bm{p}^4}{8m^3c^2} + \frac{\omega}{m^2c^2}\bm{s}\cdot\bm{l} + \frac{3\omega\hbar^2}{4m^2c^2} + \frac{i\omega}{m^2c^2\hbar}(\bm{s}\cdot\bm{r})(\bm{s}\cdot\bm{p}).
+\end{equation}
+其中含有 $\frac{1}{2m}\bm{p}^2 + \frac{1}{2}\omega\bm{r}^2$ 项。最后一项非厄米项表示粒子的产生湮灭，低能情况下粒子产生湮灭效应很弱，可忽略不计。
+
+{\color{blue!55!black}（本题不要求给出高阶项的表达式。因此推到 (50) 式就算完成了题目要求的证明，即可得满分。或者直接忽略一阶相对论修正，将 (45) 式代入 (43a) 只给出零阶项，也算完成题目要求的证明，也得满分。）}
+\end{examans}
+
+\item
+\begin{examq}
+考虑一个简化情况，即 $\widetilde{H} = \frac{1}{2m}\bm{p}^2 + \frac{1}{2}\omega\bm{r}^2 + V_1$，其中 $V_1$ 是自旋—轨道耦合项。假设非相对论谐振子本征态已知，记 $|\Psi_{nlm}\rangle$，其中 $l$ 是轨道角动量量子数，$m$ 是磁量子数。求 $V_1$ 在 $|\Psi_{nlm}\rangle|s_z\rangle$ 基矢上矩阵元的表示式，其中 $|s_z\rangle$ 是自旋角动量第三分量的本征态。（提示：$\langle j,m+1|J_+|j,m\rangle = \hbar\sqrt{(j-m)(j+m+1)}$，$\langle j,m-1|J_-|j,m\rangle = \hbar\sqrt{(j+m)(j-m+1)}$。）\score{6}
+\end{examq}
+\begin{examans}
+自旋轨道耦合项为 $\frac{\omega}{m^2c^2}\bm{s}\cdot\bm{l}$，求 $\bm{s}\cdot\bm{l}$ 的矩阵元即可。
+\begin{equation}\tag{54}
+\bm{s}\cdot\bm{l} = \frac{\hbar}{2}(\sigma_x l_x + \sigma_y l_y + \sigma_z l_z).
+\end{equation}
+$l_x$ 和 $l_y$ 可用升降算子表示为
+\begin{align}
+l_x &= (J_+ + J_-)/2, \tag{55a} \\
+l_y &= -i(J_+ - J_-)/2. \tag{55b}
+\end{align}
+代回方程 (54) 可得
+\begin{equation}\tag{56}
+\bm{s}\cdot\bm{l} = \frac{\hbar}{2}\left[\frac{J_+}{2}(\sigma_x - i\sigma_y) + \frac{J_-}{2}(\sigma_x + i\sigma_y) + \sigma_z l_z\right]. \quad \text{\color{blue!55!black}（2 分）}
+\end{equation}
+泡利矩阵在 $|s_z\rangle$ 基矢上的矩阵元为
+\begin{equation}\tag{57}
+\frac{1}{2}(\sigma_x - i\sigma_y) = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \quad \frac{1}{2}(\sigma_x + i\sigma_y) = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{equation}
+结合题目已给出的 $J_+$、$J_-$ 的矩阵元，可得 $\bm{s}\cdot\bm{l}$ 在 $|\Psi_{nlm}\rangle|s_z\rangle$ 基矢上的矩阵元为
+\begin{align}
+\langle\uparrow|\langle\Psi_{n'l'm'}|\bm{s}\cdot\bm{l}|\Psi_{nlm}\rangle|\uparrow\rangle &= \frac{\hbar}{2}\langle\uparrow|\sigma_z|\uparrow\rangle\langle\Psi_{n'l'm'}|l_z|\Psi_{nlm}\rangle \tag{58a} \\*
+&= \frac{\hbar^2}{2} m \delta_{n'n}\delta_{l'l}\delta_{m'm}, \nonumber \\
+\langle\uparrow|\langle\Psi_{n'l'm'}|\bm{s}\cdot\bm{l}|\Psi_{nlm}\rangle|\downarrow\rangle &= \frac{\hbar}{2}\langle\uparrow|\frac{1}{2}(\sigma_x + i\sigma_y)|\downarrow\rangle\langle\Psi_{n'l'm'}|J_-|\Psi_{nlm}\rangle \tag{58b} \\*
+&= \frac{\hbar^2}{2}\sqrt{(l+m)(l-m+1)}\delta_{n'n}\delta_{l'l}\delta_{m'(m-1)}, \nonumber \\
+\langle\downarrow|\langle\Psi_{n'l'm'}|\bm{s}\cdot\bm{l}|\Psi_{nlm}\rangle|\uparrow\rangle &= \frac{\hbar}{2}\langle\downarrow|\frac{1}{2}(\sigma_x - i\sigma_y)|\uparrow\rangle\langle\Psi_{n'l'm'}|J_+|\Psi_{nlm}\rangle \tag{58c} \\*
+&= \frac{\hbar^2}{2}\sqrt{(l-m)(l+m+1)}\delta_{n'n}\delta_{l'l}\delta_{m'(m+1)}, \nonumber \\
+\langle\downarrow|\langle\Psi_{n'l'm'}|\bm{s}\cdot\bm{l}|\Psi_{nlm}\rangle|\downarrow\rangle &= \frac{\hbar}{2}\langle\downarrow|\sigma_z|\downarrow\rangle\langle\Psi_{n'l'm'}|l_z|\Psi_{nlm}\rangle \tag{58d} \\*
+&= -\frac{\hbar^2}{2} m \delta_{n'n}\delta_{l'l}\delta_{m'm}. \quad \text{\color{blue!55!black}（4 分）} \nonumber
+\end{align}
+\end{examans}
+\end{enumerate}
+
+\end{document}

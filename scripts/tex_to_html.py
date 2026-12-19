@@ -32,7 +32,8 @@ TEMPLATE = (ROOT / '_latex_unified_preamble.tex').read_text(encoding='utf-8')
 # template macro / theorem definitions handed to pandoc
 TEMPLATE_DEFS = '\n'.join(
     ln for ln in TEMPLATE.splitlines()
-    if ln.startswith('\\providecommand') or ln.startswith('\\newtheorem')
+    if (ln.startswith('\\providecommand') or ln.startswith('\\newtheorem'))
+    and not ln.startswith('\\providecommand{\\Exam')
 ).replace('\\providecommand{\\score}[1]{\\hfill\\mbox{\\textnormal{（#1分）}}}', '\\newcommand{\\score}[1]{（#1分）}')
 
 VERB_ENVS = ('verbatim', 'verbatim*', 'lstlisting', 'Verbatim', 'minted', 'alltt')
@@ -347,6 +348,22 @@ def simplify_tables(t: str) -> str:
 
 def text_rewrites(t: str) -> str:
     t = re.sub(r'^\s*\\ExamHasAnswerstrue\s*$', '', t, flags=re.M)
+    # unified annotation / errata macros -> markers that survive pandoc (with inner math converted)
+    for macro, tag in (('ExamErrata', 'EXAMERRATA'), ('ExamNote', 'EXAMNOTE'), ('ExamRecallNote', 'EXAMRECALL')):
+        out, pos = [], 0
+        pat_m = re.compile(r'\\' + macro + r'\s*\{')
+        while True:
+            mm = pat_m.search(t, pos)
+            if not mm:
+                out.append(t[pos:])
+                break
+            inner, end = read_balanced_braces(t, mm.end() - 1)
+            out.append(t[pos:mm.start()] + f'{tag}S {inner} {tag}E')
+            pos = end
+        t = ''.join(out)
+    t = re.sub(r'\\ExamIllegible(?:\s*\[([^\]]*)\])?(?![A-Za-z])',
+               lambda m: f'EXAMILLEGIBLES {m.group(1)} EXAMILLEGIBLEE' if m.group(1) else 'EXAMILLEGIBLEZERO', t)
+    t = re.sub(r'\\ExamNoAns(?![A-Za-z])', 'EXAMNOANSMARK', t)
     # \shortstack{a\\b} inside a table cell: pandoc's row splitter breaks on the inner \\ -> keep both lines in one cell
     t = _brace_cmd(t, r'shortstack(?:\[[^\]]*\])?', lambda x: re.sub(r'\\\\(?:\[[^\]]*\])?', ' / ', x))
     t = simplify_tables(t)
@@ -819,6 +836,13 @@ def convert_tex_to_page(tex_path: Path, mode: str = 'questions', assets_out_dir:
                lambda m: f'<span class="opt" style="width:{float("0." + m.group(1)) * 100:.0f}%">{m.group(2)}</span>',
                h, flags=re.S)
     h = re.sub(r'(</span>)\s+(<span class="opt")', r'\1\2', h)  # no gap between cells (widths add up to ~100%)
+    # unified annotation / errata macros
+    h = re.sub(r'EXAMERRATAS\s*(.*?)\s*EXAMERRATAE', r'<span class="exam-errata">（勘误：\1）</span>', h, flags=re.S)
+    h = re.sub(r'EXAMNOTES\s*(.*?)\s*EXAMNOTEE', r'<span class="exam-note">（注：\1）</span>', h, flags=re.S)
+    h = re.sub(r'EXAMRECALLS\s*(.*?)\s*EXAMRECALLE', r'<span class="exam-recall-note">（回忆版注：\1）</span>', h, flags=re.S)
+    h = re.sub(r'EXAMILLEGIBLES\s*(.*?)\s*EXAMILLEGIBLEE', r'<span class="exam-illegible">[原卷字迹不清：\1]</span>', h, flags=re.S)
+    h = h.replace('EXAMILLEGIBLEZERO', '<span class="exam-illegible">[原卷字迹不清]</span>')
+    h = h.replace('EXAMNOANSMARK', '<span class="exam-no-ans">（暂无对应参考解答。）</span>')
     # a figure alone in a paragraph -> block figure
     h = re.sub(r'<p>\s*(<span class="tikz-fig[^"]*"><img [^<>]*/></span>)\s*</p>', r'<div class="tikz-fig-block">\1</div>', h)
     h = fix_block_in_p(h)

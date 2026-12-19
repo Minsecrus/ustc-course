@@ -1,0 +1,169 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2005 年秋季学期复变函数（A）期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（20 分 = 5 分 + 5 分 + 10 分）计算．
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $f(z) = \oint_{|t|=3} \frac{2t^2 + 5t + 1}{t - z}\dd t$，计算 $f'(2 + \ii)$．
+  \item $\oint_{|z|=2} \frac{\mathrm{d}z}{z^5 + 1}$．
+  \item $\oint_{\gamma} \frac{\e^{\pi+z}}{z(1 - z)^2}\dd z$，其中 $\gamma$ 为不经过 $0, 1$ 的简单闭曲线．
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（8 分）已知 $A > 1$，试求 Laurent 级数 $\sum_{n=-\infty}^{\infty} A^{-n}(z - 1)^n$ 的收敛区域（原文如此）．
+\end{examq}
+
+\item
+\begin{examq}
+求 $\frac{1}{1 + z}$ 在 $z_0 = \ii$ 处的 Taylor 展开式及其收敛半径．
+\end{examq}
+
+\item
+\begin{examq}
+（8 分）试将 $f(z) = \frac{1}{(z + 1)(z - 3)}$ 在 $4 < |z - 3| < +\infty$ 展成 Laurent 级数．
+\end{examq}
+
+\item
+\begin{examq}
+（8 分）试求方程 $4z^4 + 2z + 9 = 0$ 在圆环 $1 < |z| < \frac{3}{2}$ 内根的个数．（附：如果把 $2z$ 改成 $2^z$ 呢？）
+\end{examq}
+
+\item
+\begin{examq}
+（20 分 = 10 分 $\times$ 2）用留数定理计算实积分．
+\begin{enumerate}[label=(\arabic*)]
+  \item $\int_{0}^{+\infty} \frac{x}{1 + x^2}\sin ax\dd x \ (a > 0)$．
+  \item $\int_{0}^{2\pi} \frac{\mathrm{d}\theta}{(a + \cos\theta)^2} \ (a > 1)$．
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）用拉氏变换解微分积分方程
+\[
+\begin{cases}
+  y'(t) - \e^t = \int_{0}^{t} y(\tau)\e^{t-\tau}\dd\tau, \\[4pt]
+  y(0) = 0.
+\end{cases}
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）求一保形变换 $w = f(z)$ 将圆盘区域 $|z| < 1$ 映为角形域 $\frac{\pi}{3} < \arg w < \frac{2}{3}\pi$．
+\end{examq}
+
+\item
+\begin{examq}
+（6 分）若函数 $f(z) = u + \ii v$ 在复平面 $\C$ 上解析，且 $u + v = 2x^2 - 4xy + x - y - 2y^2$．试求 $f(z)$．
+\end{examq}
+
+\item
+\begin{examq}
+（7 分）设 $f(z)$ 是一个整函数，并且假定存在着一个正整数 $n$，以及两个正数 $R$ 及 $M$，使得当 $|z| \geqslant R$ 时，$|f(z)| \leqslant M|z|^n$，试证：$f(z)$ 是个至多 $n$ 次多项式或一常数．
+\end{examq}
+\end{enumerate}
+\end{document}

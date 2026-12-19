@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2016 年春季学期微分方程 II（H）期末试卷（回忆版）}
+
+注：每题 20 分，总分 100 分。所有题目的解答要有详细过程，其中使用的定理或命题需要注明。
+
+除特别说明以外，本试卷中的 $U$ 均是指 $\R^n$ 中的有界开集，并且边界光滑。
+
+\begin{enumerate}
+\item
+\begin{examq}
+\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $2 \leqslant p \leqslant \infty$。证明：存在常数 $C > 0$，使得如下不等式对任意 $u \in C_c^\infty(U)$ 成立：
+\[
+\|\nabla u\|_{L^p(U)} \leqslant C \|u\|_{L^p(U)}^{1/2} \|\nabla^2 u\|_{L^p(U)}^{1/2}.
+\]
+\item 一个迹定理的题，问的是一个函数的迹是否存在，具体忘记。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+令 $Lu = -\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u) + \sum_{i=1}^n b^i \partial_i u + cu$，其中 $a^{ij}, b^i, c \in L^\infty(U_T)$，$f \in L^2(U_T)$，$g \in L^2(U)$。并且 $a^{ij}$ 满足一致椭圆条件和对称性 $a^{ij} = a^{ji}$，$c \geqslant 0$。今考虑如下抛物方程\score{20}
+\[
+\begin{cases}
+\partial_t u + Lu = f & \text{in } U_T \\
+u = 0 & \text{on } [0, T] \times \partial U \\
+u = g & \text{on } \{t = 0\} \times U.
+\end{cases}
+\]
+请叙述该方程弱解定义，并用 Galerkin 逼近的方法证明能量估计和弱解的存在唯一性。
+\end{examq}
+
+\item
+\begin{examq}
+一个半线性椭圆方程的题，比较难。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+对 $(t, x) \in \R^{1+d}$（$t \neq |x|$）\ExamErrata{分母 $|x|^2 - t^2$ 在 $|t| = |x|$ 处为零，条件应为 $|t| \neq |x|$}，定义共形变换\score{20}
+\[
+(t, x) \to (\bar{t}, \bar{x}) := \left(\frac{t}{|x|^2 - t^2},\, \frac{x}{|x|^2 - t^2}\right),
+\]
+和 Kelvin 变换
+\[
+\mathcal{K}u = \bar{u} := u(\bar{t}, \bar{x})\bigl\lvert |\bar{x}|^2 - \bar{t}^2 \bigr\rvert^{(d-1)/2}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：若 $\square u = 0$，则 $\square \bar{u} = 0$；
+\item 考虑如下变换
+\[
+\mathbf{x}(t, x, \tau) := \gamma\bigl(x,\, t + \tau(|x|^2 - t^2)\bigr), \qquad \text{这里 }\, \gamma := \frac{|x|^2 - t^2}{|x|^2 - \bigl(t + \tau(|x|^2 - t^2)\bigr)^2},
+\]
+及其对应的函数变换
+\[
+w(t, x, \tau) := \gamma^{(d-1)/2} u(\mathbf{x}(t, x, \tau)).
+\]
+证明它们对应的乘子是
+\[
+m = (|x|^2 + t^2)\partial_t u + 2tx \cdot \nabla u + (d - 1)tu.
+\]
+\item 在波方程 $\square u = 0$ 两边乘以这个乘子，能得到什么方程（守恒律）？
+\end{enumerate}
+\newpage
+\ExamNote{整理者注——第三问实际上是证明波方程的 Morawetz 恒等式
+\[
+\partial_t c - \operatorname{div}\mathbf{r} = 0,
+\]
+其中
+\[
+c := \frac{1}{2}(|x|^2 + t^2)(u_t^2 + |\nabla u|^2) + 2tx \cdot \nabla u\,u_t + (d - 1)tuu_t - \frac{d - 1}{2}u^2
+\]
+这称作共形能量密度，以及\par\smallskip\noindent\hspace{4em}$\displaystyle \mathbf{r} := \bigl((|x|^2 + t^2)u_t + 2tx \cdot \nabla u + (d - 1)tu\bigr)\nabla u + t(u_t^2 - |\nabla u|^2)x.$}
+\end{examq}
+
+\item
+\begin{examq}
+令 $Lu = -\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u)$，其中 $a^{ij} \in C^\infty(\bar{U})$ 满足一致椭圆条件且 $a^{ij} = a^{ji}$。设 $\lambda_1$ 是 $L$ 的主特征值。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：
+\[
+\lambda_1 = \min\{B[u, u] : u \in H_0^1(U),\ \|u\|_{L^2} = 1\},
+\]
+其中 $B[\cdot, \cdot]$ 是与 $L$ 对应的双线性型；
+\item 证明：如上最小值可以在某个在 $U$ 内取值为正的函数 $w_1$ 达到，并且 $w_1$ 是 $L$ 的主特征值 $\lambda_1$ 对应的零边值问题的特征函数；
+\item 证明：若 $u \in H_0^1(U)$ 是 $L$ 的主特征值 $\lambda_1$ 对应的零边值问题的解，那么它必是 $w_1$ 的常数倍。\ExamErrata{（2）（3）均需补充 $U$ 连通的假设，否则若 $U$ 有多个连通分支，结论可能不成立}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

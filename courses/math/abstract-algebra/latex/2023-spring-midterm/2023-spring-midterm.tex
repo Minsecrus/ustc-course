@@ -1,0 +1,151 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年春季学期近世代数期中试卷（A 卷）}
+
+\begin{enumerate}[label=\arabic*.,itemsep=7pt]
+\item
+\begin{examq}
+设 $G$ 是一个群，$H$ 是 $G$ 的子群，请解释在 $H$ 的左陪集 $\{gH\}_{g \in G}$ 上定义乘法的障碍，从而解释为什么定义商群需要正规性条件。\score{10}
+\end{examq}
+
+\item
+\begin{examq}
+设 $G$ 是一个群，$M,N$ 是 $G$ 的正规子群。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$M \cap N$ 是 $G$ 的正规子群；
+\item 证明：如果 $M \cap N = \{1\}$，那么 $M$ 和 $N$ 中的元素相乘可交换。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $G$ 是 $15$ 阶群。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 那么 $G$ 的 Sylow $3$-子群和 $5$-子群是否正规？$G$ 是否交换？请说明理由。
+\item 构造一个具体的群同构 $\rho : \Z_3 \times \Z_5 \to \Z_{15}$（不需要解释）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+以下在 $\Z_n$ 上定义乘法运算 $\bar{i} \cdot \bar{j} = \overline{ij}$，把 $\Z_n$ 中在乘法运算下的可逆元集合记作 $\Z_n^*$，已知 $\Z_n^*$ 是一个群。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 分类 $2024$ 阶交换群，列举初等因子和不变因子。
+\item 证明：$\Z_{11}^*$ 是一个循环群。
+\item 判断 $\Z_8^*$ 是否是循环群（说明理由）。
+\item 计算阶数 $|\Z_{2024}^*|$，并且判断 $\Z_{2024}^*$ 是否是循环群（不需要解释）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\score{30}
+\begin{enumerate}[label=(\arabic*)]
+\item 在置换群 $S_6$ 中把元素 $(354)[(123)(456)](345)$ 表示为不相交轮换的乘积，将 $(12345)$ 表示为 $3$-轮换的乘积。
+\item $S_6$ 有多少个 $5$ 阶元？有多少个 Sylow $5$-子群？
+\item 写出一个置换群 $S_6$ 的 Sylow $5$-子群 $P$（写出生成元即可，下同）。
+\item 写出置换群 $S_{10}$ 一个 Sylow $5$-子群。
+\item 记号如 $(3)$，$G = S_6$，记 $P$ 在 $G$ 中的正规化子群为 $N_G(P)$，计算阶数 $|N_G(P)|$，并写出这个群的生成元。
+\item 设 $G = S_4$，取 $a = (12)$，$b = (234)$，说明 $G = \langle a, b \rangle$，列举 $a,b$ 满足的部分生成关系用群表现的形式表达 $G$（需要解释为什么你认为这些关系足够）。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

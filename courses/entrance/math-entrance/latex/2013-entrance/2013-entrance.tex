@@ -1,0 +1,231 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2013 年新生入学考试（数学）试卷}
+
+\section*{一、解答题（共六题，每题 20 分，共 120 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+$\triangle ABC$ 中，$D$ 为 $BC$ 中点，$AB = 5$，$AC = 7$，$AD = 4$，求 $\triangle ABC$ 的面积。
+\end{examq}
+\begin{examans}
+设 $\overline{BD} = \overline{CD} = x$，利用余弦公式解方程得 $x = \sqrt{21}$，进而 $S = 10\sqrt{3}$。
+\end{examans}
+
+\item
+\begin{examq}
+正方体 $ABCD - EFGH$ 棱长为 $1$，$P, Q$ 为 $AB, CB$ 中点，求平面 $HPQ$ 截该正方体所得面积。
+\end{examq}
+\begin{examans}
+\begin{align*}
+S_{\text{投影}} &= \frac{7}{8}, \\
+\cos\theta_{\text{面面角}} &= \frac{3}{\sqrt{17}}, \\
+S &= \frac{S_{\text{投影}}}{\cos\theta_{\text{面面角}}} = \frac{7\sqrt{17}}{24}.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+抛物线 $y = x^2$ 交一圆于四点 $A, B, C, D$，证明：$AB, CD$ 斜率互为相反数。
+\end{examq}
+\begin{examans}
+\textbf{思路 1}
+
+将抛物线方程 $y = x^2$ 代入圆方程 $x^2 + y^2 + 2Ax + 2By + C = 0$，得到 $x^4 + (2B + 1)x^2 + 2Ax + C = 0$，因此 $x_1 + x_2 + x_3 + x_4 = 0$。
+
+另一方面，
+\[
+k_1 + k_2 = \frac{x_a - x_b}{y_a - y_b} + \frac{x_c - x_d}{y_c - y_d} = \frac{1}{x_a + x_b} + \frac{1}{x_c + x_d},
+\]
+\ExamErrata{此处斜率写反，应为 $k_1 + k_2 = \frac{y_a - y_b}{x_a - x_b} + \frac{y_c - y_d}{x_c - x_d} = (x_a + x_b) + (x_c + x_d) = 0$，原式亦未排除 $x_a + x_b = 0$ 的情形}所以无论 $(x_a, y_a), (x_b, y_b), (x_c, y_c), (x_d, y_d)$ 与 $(x_1, y_1), (x_2, y_2), (x_3, y_3), (x_4, y_4)$ 如何对应，都有 $k_1 + k_2 = 0$。证毕。
+
+\textbf{思路 2}
+\begin{enumerate}[label=\arabic*.]
+\item 证明 $AB /\!/ CD \Leftrightarrow AC /\!/ BD \Leftrightarrow AD /\!/ BC$\ExamErrata{原解此处将“斜率互为相反数”误写为平行，且后续步骤仅给出逆命题（斜率相反 $\Rightarrow$ 四点共圆）的思路，仍需补充唯一性论证}
+\item 设有两条斜率相反的直线 $AB, CD$ 分别交抛物线 $y = x^2$ 于 $A, B$ 和 $C, D$
+\item 利用曲线系方程证明 $A, B, C, D$ 四点共圆
+\end{enumerate}
+具体地，设
+\[
+\begin{cases}
+l_{AB} : \mathrm{eq1} \\
+l_{CD} : \mathrm{eq2} \\
+y = x^2 : \mathrm{eq3}
+\end{cases}
+\]
+则曲线系方程为 $\lambda \cdot \mathrm{eq1} \cdot \mathrm{eq2} + \mu \cdot \mathrm{eq3} = 0$。分析二次项 $xy$ 的系数即可得到结果。
+\end{examans}
+
+\item
+\begin{examq}
+试求 $a$ 范围，使得关于 $x$ 的一元三次方程 $x^3 + ax^2 + 1 = 0$ 有唯一实根。
+\end{examq}
+\begin{examans}
+\[
+a = -\frac{x^3 + 1}{x^2} = -x - \frac{1}{x^2}.
+\]
+求导得 $\dfrac{\mathrm{d}a}{\mathrm{d}x} = -1 + \dfrac{2}{x^3}$。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$x \in$ & $(-\infty, 0)$ & $(0, \sqrt[3]{2})$ & $(\sqrt[3]{2}, +\infty)$ \\
+\hline
+趋势 & $\searrow$ & $\nearrow$ & $\searrow$ \\
+\hline
+$a \in$ & $(-\infty, +\infty)$ & $\left(-\infty, -\dfrac{2}{3}\sqrt[3]{2}\right)$ & $\left(-\infty, -\dfrac{2}{3}\sqrt[3]{2}\right)$ \rule[-2.1ex]{0pt}{5.4ex} \\
+\hline
+\end{tabular}
+\end{center}
+
+所以 $a \in \left(-\dfrac{2}{3}\sqrt[3]{2}, +\infty\right)$。\ExamErrata{原文计算有误：当 $x = \sqrt[3]{2}$ 时，$a = -\sqrt[3]{2} - \frac{1}{(\sqrt[3]{2})^2} = -\frac{3}{2}\sqrt[3]{2}$，故表中两处及结论均应为 $-\frac{3}{2}\sqrt[3]{2}$，正确范围为 $a \in \left(-\frac{3}{2}\sqrt[3]{2}, +\infty\right)$}
+\end{examans}
+
+\item
+\begin{examq}
+数列 $a_n$ 满足：$a_1 = 1$，$a_{n+1} = a_n + 2n + 1$，证明：
+\[
+\sum_{k=1}^{n} \frac{1}{a_k} < \frac{5}{3}.
+\]
+\end{examq}
+\begin{examans}
+易证 $a_n = n^2$。
+
+所以
+\begin{align*}
+\sum_{k=1}^{n} \frac{1}{a_k} &= 1 + \sum_{k=2}^{n} \frac{1}{n^2} \\
+&< 1 + \sum_{k=2}^{n} \frac{1}{(n - 0.5)(n + 0.5)} \\
+&= 1 + \sum_{k=2}^{n} \frac{1}{n - 0.5} - \frac{1}{n + 0.5} \\
+&= 1 + \frac{1}{2 - 0.5} - \frac{1}{n + 0.5} \\
+&= \frac{5}{3} - \frac{1}{n + 0.5} \\
+&< \frac{5}{3}.
+\end{align*}
+\ExamErrata{前三行求和式中的哑变量应为 $k$（即 $\frac{1}{k^2}$、$\frac{1}{(k - 0.5)(k + 0.5)}$、$\left(\frac{1}{k - 0.5} - \frac{1}{k + 0.5}\right)$），且第二步严格不等号仅在 $n \ge 2$ 时成立（$n = 1$ 时 $\frac{1}{a_1} = 1 < \frac{5}{3}$ 显然成立）}
+\end{examans}
+
+\item
+\begin{examq}
+设集合 $I = 1, 2, \ldots, n$\ExamErrata{原文漏写集合花括号，应为 $I = \{1, 2, \ldots, n\}$}，$A, B \subseteq I$，$|A| = |B| = k$，若正整数 $n, k$ 给定（$1 \le k \le n$），令 $\xi = |A \cap B|$，求 $\xi$ 的分布列和数学期望。
+\end{examq}
+\begin{examans}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\xi$ & $0$ & $1$ & $\cdots$ & $m$ & $\cdots$ & $k$ \\
+\hline
+$P(\xi)$ & $\dfrac{C_{n-k}^k}{C_n^k}$ & $\dfrac{C_k^1 C_{n-k}^{k-1}}{C_n^k}$ & $\cdots$ & $\dfrac{C_k^m C_{n-k}^{k-m}}{C_n^k}$ & $\cdots$ & $\dfrac{1}{C_n^k}$ \rule[-2.3ex]{0pt}{5.8ex} \\
+\hline
+\end{tabular}
+\end{center}
+
+$P(\xi) = \dfrac{k^2}{n}$\ExamErrata{此处符号误写，应为数学期望 $E(\xi) = \frac{k^2}{n}$}
+
+注意到，当 $k > \dfrac{1}{2}n$ 时，如果延伸定义 $C_n^m = 0$（当 $n < m$ 或 $n < 0$ 或 $m < 0$ 时），则分布列不需要更改仍然成立。
+\end{examans}
+\end{enumerate}
+
+\end{document}

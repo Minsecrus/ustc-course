@@ -1,0 +1,320 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年数学学院保研夏令营试卷（回忆版）}
+
+\section*{上午}
+
+\subsection*{数学分析（80 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（20 分）数列 $\{a_n\}$ 满足 $a_1 > a_0 > 0$，且
+\[
+a_{n+2} = \frac{2a_{n+1}^2}{a_n + a_{n+1}}.
+\]
+求证：$\{a_n\}$ 收敛，且极限为正。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）定义在 $(-\infty, +\infty)$ 的函数 $f(x)$ 有非负的三阶导数，满足方程
+\[
+f'(x) = f(x + 1) - f(x) - 1.
+\]
+求所有满足条件的 $f(x)$。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）计算积分
+\[
+\iint_{[0, 1] \times [0, 1]} \sqrt{x^2 + y^2}\,\mathrm{d}x\mathrm{d}y.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）定义在 $[0, 1] \times [0, 1]$ 的函数 $f(x, y)$ 连续可微，且在边界上恒为 $0$，求证：
+\[
+\left|\iint_{[0, 1] \times [0, 1]} f(x, y)\,\mathrm{d}x\mathrm{d}y\right| \le \frac{1}{6} \max_{[0, 1] \times [0, 1]} \sqrt{\left(\frac{\partial f}{\partial x}\right)^2 + \left(\frac{\partial f}{\partial y}\right)^2}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）定义在 $D := \{(x, y) : x^2 + y^2 \le R^2\}$ 的函数 $f$ 二阶连续可微，满足 $f(0, 0) = 0$，$\Delta f = x + x^2 + y^2$，计算积分
+\[
+I = \iint_D f(x, y)\,\mathrm{d}x\mathrm{d}y.
+\]
+\end{examq}
+\end{enumerate}
+
+\subsection*{线性代数与解析几何（80 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（20 分）曲线
+\[
+\begin{cases}
+xy + yz + zx = 0, \\
+x + y + z = 3
+\end{cases}
+\]
+在变换 $(x, y, z) \mapsto (x + y, y + 2z, z + 3x)$ 下变换为椭圆，求该椭圆的中心、法向量与面积。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）分块方阵 $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ 满足 $B^\top D$ 为对称矩阵，求证：
+\[
+\det M = \det(A^\top D - C^\top B).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）记 $B = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$，求方阵
+\[
+M = \begin{pmatrix}
+B & B & O \\
+O & B & B \\
+O & O & B
+\end{pmatrix}
+\]
+的 Jordan 标准形。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设 $V = \mathfrak{sl}_3 := \{A \in M_3(\mathbb{R}) : \operatorname{tr} A = 0\}$，$V$ 上的线性变换 $\mathcal{P}(X) = P^{-1} X P$，求 $\mathcal{P}$ 的特征多项式，这里
+\[
+P = \begin{pmatrix}
+1 & 0 & 0 \\
+3 & 2 & 0 \\
+6 & 5 & 4
+\end{pmatrix}.
+\]
+\end{examq}
+\end{enumerate}
+
+\section*{下午}
+
+\subsection*{实分析（40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设 $f \in L^1(\mathbb{R})$，$g$ 是 $\mathbb{R}$ 上有界可测函数，定义
+\[
+(f * g)(x) = \int_{\mathbb{R}} f(x - y) g(y)\,\mathrm{d}y,
+\]
+求证：$f * g$ 有界且一致连续。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $f$ 为 $\mathbb{R}$ 上绝对连续函数。求证：
+\begin{enumerate}[label=(\arabic*)]
+\item $f$ 把零测集映为零测集；
+\item $f$ 把可测集映为可测集。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $E_1, E_2$ 为 $\mathbb{R}^2$ 上正测度集。求证：存在 $h \in \mathbb{R}^2$ 使得
+\[
+m(E_1 \cap (E_2 + h)) > 0.
+\]
+\end{examq}
+\end{enumerate}
+
+\subsection*{复分析（40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设 $D$ 为 $\mathbb{C}$ 上边界光滑的区域，$f$ 为 $D$ 上全纯函数，连续延拓到 $\partial D$。证明：
+\[
+\sup_{z \in \partial D} |f(z) - \bar{z}| \ge \frac{2\operatorname{Area}(D)}{\operatorname{Length}(\partial D)}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $f(z) = \frac{z}{(z - 1)^2}$，$\Delta$ 为 $\mathbb{C}$ 上单位圆盘。证明 $f(z)$ 为单射，并求值域。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设整函数 $f(z)$ 满足条件
+\[
+\iint_{\mathbb{C}} \frac{|f(z)|}{(1 + |z|)^{2029}}\,\mathrm{d}A(z) < \infty.
+\]
+这里 $\mathrm{d}A(z)$ 为面积元。证明：$f(z)$ 是次数不超过 $2026$ 的多项式。
+\end{examq}
+\end{enumerate}
+
+\subsection*{近世代数（40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）分类所有 $360$ 阶有限 Abel 群。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $u$ 是方程 $f(x) = x^3 - 6x^2 + 9x + 3$ 的一根。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$[\mathbb{Q}(u) : \mathbb{Q}] = 3$；
+\item 将 $(1 + u)^{-1}$ 表示为 $\{1, u, u^2\}$ 的 $\mathbb{Q}$-线性组合。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $R$ 为含幺交换环，$P$ 为其素理想。理想 $I_1, I_2, \cdots, I_n$ 满足
+\[
+\bigcap_{i=1}^{n} I_i = P.
+\]
+证明：存在 $i \in \{1, 2, \cdots, n\}$ 使得 $I_i = P$。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $C(G)$ 为 $G$ 的中心，即与 $G$ 中任意元素均交换的元素构成的子群。证明：若 $G/C(G)$ 为循环群，则 $G = C(G)$。
+\end{examq}
+\end{enumerate}
+
+\subsection*{微分几何（40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）设 $\mathbf{r}(s)$ 为 $\mathbb{R}^3$ 中以 $s$ 为弧长参数的光滑曲线，$s \in I$，其曲率满足 $0 \le \kappa(s) \le \kappa_0$，这里 $\kappa_0$ 是一个常数。设其 Frenet 标架为 $\{\mathbf{t}, \mathbf{n}, \mathbf{b}\}$。取足够小的 $\rho$（$0 \le \rho \le 1/\kappa_0$），考虑管形曲面
+\[
+\mathbf{r}(s, v) = \mathbf{r}(s) + \rho(\cos v\,\mathbf{n} + \sin v\,\mathbf{b}), \qquad s \in I,\ v \in [0, 2\pi].
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $\mathbf{r}(s)$ 的长度为 $\ell$，求管形曲面的面积；
+\item 证明 $\mathbf{r}_s$ 是一个主方向，求其主曲率。进一步，证明 $\mathbf{r}(s, v)$ 是一个 Weingarten 型曲面，即存在不全为零的实数 $a, b, c$ 使得 $aH + bK = c$。\ExamErrata{原文写作 $\mathbf{r}_s$，疑应为 $\mathbf{r}_v$（一般情形 $\tau \neq 0$ 时主方向为 $\mathbf{r}_v$ 与 $\mathbf{t}$，$\mathbf{r}_s$ 与 $\mathbf{r}_v$ 不正交）}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设单位球面 $\mathbb{S}^2$ 的一个标准参数表示为
+\[
+\mathbf{r}(\theta, \varphi) = (\cos\theta\cos\varphi, \cos\theta\sin\varphi, \sin\theta).
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 选取参数 $u = \ln\tan\frac{\theta}{2}$，$v = \varphi$，用新参数给出曲面的参数表示 $\mathbf{r}(u, v)$，并证明其与平面 $\mathbb{R}^2$ 局部共形；\ExamErrata{对所给参数表示 $I = \mathrm{d}\theta^2 + \cos^2\theta\,\mathrm{d}\varphi^2$，共形参数应为 $u = \ln\tan\bigl(\frac{\theta}{2} + \frac{\pi}{4}\bigr)$（或将参数表示改为 $(\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$）}
+\item 称 $\mathbb{S}^2$ 上的曲线 $C : \Gamma(s)$ 为斜航线，若其与经度 $\varphi$ 固定的参数曲线所成角始终相同。设 $C_1, C_2, C_3$ 是不过南北极点的三条斜航线，两两相交成一个三角形，求该三角形的内角和。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $\mathbf{r}(s)$ 是 $\mathbb{R}^3$ 中的一个简单光滑闭曲线，称其主法向量 $\mathbf{n}(s)$ 在单位球面 $\mathbb{S}^2$ 上绘成的曲线为曲线的主法标线。
+\begin{enumerate}[label=(\arabic*)]
+\item 求主法标线在单位球面上的测地曲率 $\bar{k}_g$；
+\item 用 Gauss-Bonnet 定理证明：该主法标线把单位球面分为面积相同的两半。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

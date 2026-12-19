@@ -1,0 +1,503 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2025 年春季学期实用随机过程期末试卷}
+
+\section*{一、\textnormal{（12 分）}}
+\begin{examq}
+设离散时间 Markov 链 $\{X_n, n = 0, 1, 2, \dots\}$ 的状态空间为 $\{1, 2, 3, 4\}$，且转移概率矩阵为
+\[
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0.2 & 0.3 & 0.5 & 0 \\
+0 & 0.6 & 0.4 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 指出该 Markov 链有几个类，并写出每个类所包含的状态。
+  \item 记 $T = \min\{n \ge 0 : X_n = 1 \text{ 或 } 4\}$，试求 $E[T \mid X_0 = 2]$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 一共有三个类，分别为 $\{1\}$；$\{2, 3\}$；$\{4\}$（状态 $1$ 和 $4$ 都是吸收态）。
+  \item 注意从状态 $2$ 开始不可能到达状态 $4$，$T = \min\{n \ge 0 : X_n = 1\}$，记
+  \[
+  \mathbb{E}[T \mid X_0 = 2] = T_2 \qquad \mathbb{E}[T \mid X_0 = 1] = T_1 \qquad \mathbb{E}[T \mid X_0 = 0] = T_0 = 0
+  \]
+  \ExamErrata{状态空间为 $\{1, 2, 3, 4\}$，不含状态 $0$；此处疑为 $\mathbb{E}[T \mid X_0 = 3] = T_3$、$\mathbb{E}[T \mid X_0 = 1] = T_1 = 0$。}
+
+  对从初始状态 $2$ 的第一次转移取条件（注意至少要转移一次才能到达状态 $1$）：
+  \begin{align*}
+  T_2 &= 1 + 0.3 T_2 + 0.5 T_3 \\
+  T_3 &= 1 + 0.6 T_2 + 0.4 T_3
+  \end{align*}
+  有
+  \[
+  T_2 = \frac{55}{6} \qquad T_3 = \frac{65}{6}
+  \]
+  即 $\mathbb{E}[T \mid X_0 = 2] = \frac{55}{6}$。
+\end{enumerate}
+\end{examans}
+
+\section*{二、\textnormal{（30 分）}}
+\begin{examq}
+设有一个质点在如图所示的二叉树上（共 $m = 3$ 层）作随机游走。它从顶点 $0$ 出发，每隔单位时间等概率沿边转移到某个邻点上。以 $X_n$ 表示该质点所在顶点的编号，则 $\{X_n, n \ge 0\}$ 为一 Markov 链。
+\begin{center}
+\begin{tikzpicture}[
+  every node/.style={circle, draw, minimum size=7mm, inner sep=0pt, font=\normalsize},
+  line width=0.5pt
+]
+  \node (n0) at (0, 3.0) {$0$};
+  \node (n1) at (-1.55, 1.5) {$1$};
+  \node (n2) at (1.55, 1.5) {$2$};
+  \node (n3) at (-2.35, 0) {$3$};
+  \node (n4) at (-0.75, 0) {$4$};
+  \node (n5) at (0.75, 0) {$5$};
+  \node (n6) at (2.35, 0) {$6$};
+  \draw (n0) -- (n1) (n0) -- (n2)
+        (n1) -- (n3) (n1) -- (n4)
+        (n2) -- (n5) (n2) -- (n6);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+  \item 试写出该 Markov 链的一步转移概率矩阵 $\bm{P}_3$。
+  \item 对任意顶点 $i$（$0 \le i \le 6$），讨论其周期性和常返性。
+  \item 对任意顶点 $i$（$0 \le i \le 6$），求质点从 $i$ 出发后首次返回 $i$ 所需平均步数 $\mu_i$。
+  \item 在稳态条件下，该 Markov 链是否时间可逆？需说明理由。
+  \item 对一般的 $m$（$m \ge 1$），试求该 Markov 链的平稳分布（可不写计算过程）。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 一步转移概率矩阵为
+  \[
+  \bm{P}_3 = \begin{pmatrix}
+  0 & \frac{1}{2} & \frac{1}{2} & 0 & 0 & 0 & 0 \\[2pt]
+  \frac{1}{3} & 0 & 0 & \frac{1}{3} & \frac{1}{3} & 0 & 0 \\[2pt]
+  \frac{1}{3} & 0 & 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} \\[2pt]
+  0 & 1 & 0 & 0 & 0 & 0 & 0 \\[2pt]
+  0 & 1 & 0 & 0 & 0 & 0 & 0 \\[2pt]
+  0 & 0 & 1 & 0 & 0 & 0 & 0 \\[2pt]
+  0 & 0 & 1 & 0 & 0 & 0 & 0
+  \end{pmatrix}
+  \]
+  \item 所有状态互通，对于每个状态至少需要两步回到自身，则所有的状态的周期为 $2$。\ExamNote{严格来说，还需指出树为二分图（回到自身必为偶数步）且存在两步返回路径，方可确定周期为 $2$。}
+
+  又 Markov 链是不可约有限状态的，则所有状态都是正常返的。
+  \item 利用有限加权边图上的随机游走的结论，对存在的每条边赋权重 $w_{ij} = 1$，就满足上述转移概率矩阵，且有
+  \[
+  \sum_{i, j} w_{ij} = 12
+  \]
+  上式是因为每条边（共 $6$ 条）要计数两遍（这样比单独计数每个状态的边之后再相加来的方便）
+  \[
+  \pi_i = \frac{\sum_j w_{ij}}{\sum_{i, j} w_{ij}}
+  \]
+  \[
+  \pi_i = \begin{cases}
+  \frac{1}{6} & i = 0 \\[2pt]
+  \frac{1}{4} & i = 1, 2 \\[2pt]
+  \frac{1}{12} & i = 3, 4, 5, 6
+  \end{cases}
+  \]
+  \[
+  \mu_i = \frac{1}{\pi_i} = \begin{cases}
+  6 & i = 0 \\
+  4 & i = 1, 2 \\
+  12 & i = 3, 4, 5, 6
+  \end{cases}
+  \]
+  \item 当然可逆，这是有限加权边图上的随机游走的结论之一。
+
+  可以代入平稳方程一一验证：
+  \[
+  \pi_i = \sum_j \pi_j P_{ji}
+  \]
+  \ExamErrata{验证时间可逆性应代入细致平衡方程 $\pi_i P_{ij} = \pi_j P_{ji}$（对任意 $i, j$），而非平稳方程 $\pi_i = \sum_j \pi_j P_{ji}$。}
+  \item 类似 (3)，仍然对存在的边赋权重 $w_{ij} = 1$
+  \[
+  \sum_{i, j} w_{ij} = 2(2 + \dots + 2^{m-1}) = 2^{m+1} - 4
+  \]
+  第一层的点连接 $2$ 个边，最后一层的点连接 $1$ 个边，其余的点连接 $3$ 个边，则
+  \[
+  \pi_i = \begin{cases}
+  \frac{1}{2^m - 2} & i = 0 \\[3pt]
+  \frac{1}{2^{m+1} - 4} & i \text{ 在第 } m \text{ 层} \\[3pt]
+  \frac{3}{2^{m+1} - 4} & \text{其他}
+  \end{cases}
+  \]
+  \ExamErrata{上述公式仅适用于 $m \ge 2$；当 $m = 1$ 时二叉树仅含单个顶点 $0$（无边），平稳分布为 $\pi_0 = 1$（原式分母 $2^m - 2 = 0$、$2^{m+1} - 4 = 0$）。}
+\end{enumerate}
+\end{examans}
+
+\section*{三、\textnormal{（16 分）}}
+\begin{examq}
+设连续时间 Markov 链 $\{X(t), t \ge 0\}$ 的状态空间为 $\{1, 2, 3\}$，且其 $Q$ 矩阵为
+\[
+Q = \begin{pmatrix}
+-2 & 1 & 1 \\
+0 & -3 & 3 \\
+2 & 0 & -2
+\end{pmatrix}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 求对应嵌入链的转移概率矩阵。
+  \item 当 $t \to \infty$ 时，求 $X(t)$ 的极限分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item $Q$ 矩阵指的是对角元为 $-v_i$，非对角元为 $q_{ij}$ 的矩阵。
+
+  嵌入链的转移概率矩阵为：
+  \[
+  P = \begin{pmatrix}
+  0 & \frac{1}{2} & \frac{1}{2} \\[2pt]
+  0 & 0 & 1 \\[2pt]
+  1 & 0 & 0
+  \end{pmatrix}
+  \]
+  \item 设连续链的极限概率 $P_i$，有方程（总离开速率等于总进入速率）：
+  \begin{align*}
+  2P_1 &= 2P_3 \\
+  3P_2 &= P_1 \\
+  2P_3 &= P_1 + 3P_2 \\
+  P_1 + P_2 + P_3 &= 1
+  \end{align*}
+  有
+  \[
+  P_1 = P_3 = \frac{3}{7} \qquad P_2 = \frac{1}{7}
+  \]
+  也就是
+  \[
+  P\!\left(\lim_{t \to \infty} X(t) = 1\right) = P\!\left(\lim_{t \to \infty} X(t) = 3\right) = \frac{3}{7} \qquad P\!\left(\lim_{t \to \infty} X(t) = 2\right) = \frac{1}{7}
+  \]
+  \ExamErrata{极限符号应放在概率之外，即 $\lim_{t \to \infty} P(X(t) = 1) = \lim_{t \to \infty} P(X(t) = 3) = \frac{3}{7}$，$\lim_{t \to \infty} P(X(t) = 2) = \frac{1}{7}$（$\lim_{t \to \infty} X(t)$ 本身不存在）。}
+\end{enumerate}
+\end{examans}
+
+\section*{四、\textnormal{（10 分）}}
+\begin{examq}
+设 $\{X(t), t \ge 0\}$ 为一个线性生灭过程，且生长率和死亡率分别为 $\lambda_n = n\lambda$ 和 $\mu_n = n\mu$，$n \ge 0$，其中 $\lambda, \mu > 0$ 为给定常数。如果初始状态 $X(0) = 1$，试求灭绝概率 $q = \lim_{t \to \infty} P(X(t) = 0 \mid X(0) = 1)$。
+\end{examq}
+\begin{examans}
+考虑分支过程，但要注意分支过程是 Markov 链而非连续链，设此连续链的嵌入链为 $\{Y(t), t \ge 0\}$，有转移概率：
+\[
+P_{i, i+1} = \frac{\lambda}{\lambda + \mu} \qquad P_{i, i-1} = \frac{\mu}{\lambda + \mu}
+\]
+\ExamNote{此处 $i \ge 1$，且 $P_{0,0} = 1$；嵌入链的指标 $t$ 取非负整数。}
+
+同时
+\[
+\text{从一个个体开始的连续链最终灭绝} \iff \text{从一个个体开始的嵌入链最终灭绝}
+\]
+因此只需要求嵌入链的灭绝概率即可；注意分支过程的定义为第 $t - 1$ 代的每个父代独立产生的第 $t$ 代子代的总数量（相当于父代产生子代之后死亡），而本题父代在产生子代之后还存活，把本题存活的父代看成他自己产生的子代，同时认为父代产生子代之后死亡，记一个父代产生 $i$ 个子代的概率为 $P_i$，同时定义：
+\[
+\left\{\tilde{Y}(t) : \tilde{Y}(0) = 1 \quad \tilde{Y}(t) = Y\!\left(\sum_{i=0}^{t-1} \tilde{Y}(i)\right) \quad t \ge 0\right\}
+\]
+则 $\{\tilde{Y}(t)\}$ 为分支过程（相当于分支过程的父代为 $Y(t) = n$ 时，我们认为下一代为 $Y(t + n)$）且有：
+\[
+q = \lim_{t \to \infty} P(Y(t) = 0 \mid Y(0) = 1) = \lim_{t \to \infty} P(\tilde{Y}(t) = 0 \mid \tilde{Y}(0) = 1)
+\]
+\[
+P_0 = \frac{\mu}{\lambda + \mu} \qquad P_2 = \frac{\lambda}{\lambda + \mu}
+\]
+利用分支过程定理有：
+\[
+q = P_0 + P_2 q^2
+\]
+注意 $q$ 是满足上面方程的最小解：
+\[
+q = \begin{cases}
+\frac{\mu}{\lambda} & \frac{\mu}{\lambda} < 1 \\[3pt]
+1 & \frac{\mu}{\lambda} \ge 1
+\end{cases}
+\]
+
+\textbf{另解：}记 $q_2 = \lim_{t \to \infty} P(X(t) = 0 \mid X(0) = 2)$，对第一次转移取条件
+\[
+q = \frac{\mu}{\lambda + \mu} + \frac{\lambda}{\lambda + \mu} q_2
+\]
+而从状态 $2$ 开始的嵌入链如果想灭绝的话，必须先到达 $1$，再从 $1$ 到达 $0$；在到达 $1$ 之前可以视 $1$ 为一个“暂时的”吸收壁，那么可以看到这时从 $2$ 开始的嵌入链（带有吸收壁 $1$）和从 $1$ 开始的嵌入链具有相同的性质（它们的转移概率矩阵一样），所以从 $2$ “灭绝到” $1$ 的概率也是 $q$，当到达状态 $1$ 之后我们认为这个吸收壁被取消了，此时从状态 $1$ 到达状态 $0$ 的概率就是 $q$，即 $q_2 = q^2$，得到相同的方程（写到这里也不难发现这其实也是分支过程的方程了）。
+\end{examans}
+
+\section*{五、\textnormal{（14 分）}}
+\begin{examq}
+设 $\{B(t), t \ge 0\}$ 为标准 Brown 运动。
+\begin{enumerate}[label=(\arabic*)]
+  \item 试求随机变量 $X = B(1) + B(2) + B(3)$ 的分布。
+  \item 在给定 $B(2) = 1$ 的条件下，试求 $B(1)$ 和 $B(3) + B(4)$ 的联合分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 利用独立增量性和平稳增量性：
+  \[
+  X = 3B(1) + 2(B(2) - B(1)) + (B(3) - B(2))
+  \]
+  \[
+  B(1),\, B(2) - B(1),\, B(3) - B(2) \sim N(0, 1) \quad \text{且相互独立}
+  \]
+  则
+  \[
+  X \sim N(0, 14)
+  \]
+  \item
+  \[
+  B(1) \mid B(2) = 1 \sim N\!\left(\frac{1}{2}, \frac{1}{2}\right)
+  \]
+  另一方面 $B(3) + B(4) = 2B(3) + (B(4) - B(3))$，又
+  \[
+  B(3) \mid B(2) = 1 \sim B(2) + (B(3) - B(2)) \mid B(2) = 1 \sim 1 + N(0, 1) \sim N(1, 1)
+  \]
+  \[
+  B(4) - B(3) \mid B(2) = 1 \sim B(4) - B(3) \sim N(0, 1)
+  \]
+  则
+  \[
+  B(3) + B(4) \mid B(2) = 1 \sim N(2, 5)
+  \]
+  注意 Brown 运动是 Gauss 过程以及独立增量性（$B(1) \mid B(2) = 1$ 与 $B(3) + B(4) \mid B(2) = 1$ 独立），$(B(1), B(3) + B(4)) \mid B(2) = 1$ 是二元正态分布
+  \[
+  (B(1), B(3) + B(4)) \mid B(2) = 1 \sim N\!\left(\left(\frac{1}{2}, 2\right), \begin{pmatrix} \frac{1}{2} & 0 \\[2pt] 0 & 5 \end{pmatrix}\right)
+  \]
+  \textbf{RK：}给定 $B(t_1) = A$，$B(t_2) = B$ 的条件下，对 $t_1 < s < t_2$，$B(s)$ 的条件分布为
+  \[
+  N\!\left(A + \frac{(B - A)(s - t_1)}{t_2 - t_1}, \frac{(s - t_1)(t_2 - s)}{t_2 - t_1}\right)
+  \]
+\end{enumerate}
+\end{examans}
+
+\section*{六、\textnormal{（18 分）}}
+\begin{examq}
+考虑一质点在直线上从正整数 $a$ 出发的简单对称随机游走，其中 $0$ 和 $K$（$K > a$）为两个吸收态。设 $S_n$ 表示时刻 $n$ 该质点的位置，$S_0 = a$，而 $T = \min\{n : S_n = 0 \text{ 或 } K\}$，记
+\[
+M_n = \sum_{k=0}^n S_k - \frac{1}{3} S_n^3
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明 $\{M_n, n \ge 0\}$ 为鞅。
+  \item 试利用停时定理来求解 $E\!\left[\sum_{k=0}^T S_k\right]$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item 利用 $\mathbb{E}[X \mid U] = \mathbb{E}[\mathbb{E}[X \mid U, V] \mid U]$，并注意 $S_1, \dots, S_n$ 实际上包含了 $M_1, \dots, M_n$ 的所有信息
+  \[
+  \mathbb{E}[M_{n+1} \mid M_1, \dots, M_n] = \mathbb{E}[\mathbb{E}[M_{n+1} \mid S_1, \dots, S_n] \mid M_1, \dots, M_n]
+  \]
+  其中
+  \begin{align*}
+  \mathbb{E}[M_{n+1} \mid S_1, \dots, S_n]
+  &= \mathbb{E}\!\left[\sum_{k=0}^n S_k + S_{n+1} - \frac{1}{3}(S_n + X_{n+1}) \;\middle|\; S_1, \dots, S_n\right] \\
+  &= \mathbb{E}\!\left[\sum_{k=0}^n S_k + S_n + X_{n+1} - \frac{1}{3}(S_n + X_{n+1}) \;\middle|\; S_1, \dots, S_n\right] \\
+  &= \sum_{k=0}^n S_k + S_n + \mathbb{E}[X_{n+1}] - \frac{1}{3}S_n^3 - \frac{1}{3}\mathbb{E}[X_{n+1}^3] \\
+  &\quad - S_n^2 \mathbb{E}[X_{n+1}] - \mathbb{E}[X_{n+1}^2] S_n \qquad (X_{n+1} \text{ 与 } S_1, \dots, S_n \text{ 独立}) \\
+  &= \sum_{k=0}^n S_k - \frac{1}{3}S_n^3 \\
+  &= M_n
+  \end{align*}
+  \ExamErrata{前两行中 $-\frac{1}{3}(S_n + X_{n+1})$ 漏写三次方，应为 $-\frac{1}{3}(S_n + X_{n+1})^3$（第三行已按三次方展开）；其中 $X_{n+1}$ 为无吸收简单对称随机游走的步长（$P(X_{n+1} = \pm 1) = \frac{1}{2}$）。严格来说，本题含吸收态 $0$ 和 $K$，若被吸收于 $S_n = K$，则 $S_{n+1} = K$、$M_{n+1} - M_n = K \ne 0$，故严格成立的结论是吸收前的鞅或停鞅 $\{M_{n \wedge T}, n \ge 0\}$。}
+
+  这就说明了
+  \[
+  \mathbb{E}[M_{n+1} \mid M_1, \dots, M_n] = \mathbb{E}[\mathbb{E}[M_{n+1} \mid S_1, \dots, S_n] \mid M_1, \dots, M_n] = \mathbb{E}[M_n \mid M_1, \dots, M_n] = M_n
+  \]
+  另外
+  \[
+  \mathbb{E}[|M_n|] \le \mathbb{E}\!\left[\sum_{k=0}^n S_k\right] + \frac{1}{3}\mathbb{E}[S_n^3] < \infty
+  \]
+  \ExamErrata{对于无吸收的简单对称随机游走，$S_k$ 可取负值，此处漏写绝对值，应为 $\mathbb{E}[|M_n|] \le \mathbb{E}\!\left[\sum_{k=0}^n |S_k|\right] + \frac{1}{3}\mathbb{E}[|S_n|^3] < \infty$（若对停过程 $M_{n \wedge T}$ 则 $S_k \ge 0$）。}
+
+  即 $\{M_n, n \ge 0\}$ 为鞅。
+  \item 先验证一下鞅停止定理的条件
+  \begin{align*}
+  \mathbb{E}[|M_{n+1} - M_n| \mid M_1, \dots, M_n]
+  &= \mathbb{E}\!\left[\left|S_{n+1} - \frac{1}{3}(S_{n+1}^3 - S_n^3)\right| \;\middle|\; M_1, \dots, M_n\right] \\
+  &= \mathbb{E}\!\left[\left|S_{n+1} - \frac{1}{3}(X_{n+1}^3 + 3S_n^2 X_{n+1} + 3S_n X_{n+1}^2)\right| \;\middle|\; M_1, \dots, M_n\right] \\
+  &\overset{\text{三角不等式}}{<} M
+  \end{align*}
+  \ExamErrata{此有界增量条件针对 $n < T$（此时 $0 < S_n < K$、$|X_{n+1}| = 1$，可取常数 $M = K^2 + 2K + \frac{1}{3}$）；此外应用鞅停止定理还需验证 $\mathbb{E}[T] < \infty$（本题由赌徒破产模型知 $\mathbb{E}[T] = a(K - a) < \infty$）。}
+
+  则
+  \[
+  \mathbb{E}[M_T] = \mathbb{E}\!\left[\sum_{k=0}^T S_k - \frac{1}{3} S_T^3\right] = \mathbb{E}[M_0] = a - \frac{1}{3} a^3
+  \]
+  由赌徒破产模型（开始财富为 $a$，公平赌模型下，财富先到达 $K$ 而不是 $0$ 的概率）：
+  \[
+  P(S_T = K) = \frac{a}{K}
+  \]
+  \[
+  \mathbb{E}[S_T^3] = P(S_T = K) K^3 = a K^2
+  \]
+  最后
+  \[
+  \mathbb{E}\!\left[\sum_{k=0}^T S_k\right] = \frac{1}{3} a K^2 + a - \frac{1}{3} a^3
+  \]
+\end{enumerate}
+\end{examans}
+
+\section*{七、\textnormal{（附加题，10 分）}}
+\begin{examq}
+证明标准 Brown 运动 $\{B(t), t \ge 0\}$ 在任一区间 $[0, t]$ 上的二次变差为 $t$，即对区间 $[0, t]$ 上的任意分割 $0 = t_0 < t_1 < \dots < t_n < t_{n+1} = t$，当 $n \to \infty$ 时，若最大间隔 $\max_{0 \le i \le n} (t_{i+1} - t_i) \to 0$，则有 $Q_n = \sum_{k=0}^n [B(t_{k+1}) - B(t_k)]^2$ 依概率收敛到 $t$。
+\end{examq}
+\begin{examans}
+证明依概率收敛 $P(|Q_n - t| \ge \epsilon) \to 0$，考虑 Markov 不等式或者 Chebyshev 不等式
+\begin{align*}
+\mathbb{E}[Q_n]
+&= \mathbb{E}\!\left[\sum_{k=0}^n [B(t_{k+1}) - B(t_k)]^2\right] \\
+&= \sum_{k=0}^n \mathbb{E}\!\left[[B(t_{k+1}) - B(t_k)]^2\right]
+\end{align*}
+另外
+\[
+B(t_{k+1}) - B(t_k) \sim N(0, t_{k+1} - t_k) \qquad \mathbb{E}\!\left[[B(t_{k+1}) - B(t_k)]^2\right] = t_{k+1} - t_k
+\]
+则
+\[
+\mathbb{E}[Q_n] = \sum_{k=0}^n \mathbb{E}\!\left[[B(t_{k+1}) - B(t_k)]^2\right] = t
+\]
+由独立增量性：
+\begin{align*}
+\operatorname{Var}(Q_n)
+&= \operatorname{Var}\!\left(\sum_{k=0}^n [B(t_{k+1}) - B(t_k)]^2\right) \\
+&= \sum_{k=0}^n \operatorname{Var}\!\left([B(t_{k+1}) - B(t_k)]^2\right)
+\end{align*}
+记 $N_k = B(t_{k+1}) - B(t_k) \sim N(0, t_{k+1} - t_k)$
+\begin{align*}
+\operatorname{Var}(N_k)
+&= \mathbb{E}[N_k^4] - (\mathbb{E}[N_k^2])^2 \\
+&= 3(t_{k+1} - t_k)^2 - (t_{k+1} - t_k)^2 \\
+&= 2(t_{k+1} - t_k)^2
+\end{align*}
+\ExamErrata{左端漏写平方，应为 $\operatorname{Var}(N_k^2)$。}
+
+利用 Chebyshev 不等式
+\begin{align*}
+P(|Q_n - t| \ge \epsilon)
+&\le \frac{\operatorname{Var}(Q_n)}{\epsilon^2} \\
+&\le \frac{2\sum_{k=0}^n (t_{k+1} - t_k)^2}{\epsilon^2} \\
+&\le \frac{2\left(\sum_{k=0}^n (t_{k+1} - t_k)\right) \max\{t_{k+1} - t_k\}}{\epsilon^2} \\
+&\le \frac{2t \max\{t_{k+1} - t_k\}}{\epsilon^2} \\
+&\to 0
+\end{align*}
+这就说明了依概率收敛。
+
+\textbf{RK：}对正态分布的高阶矩有
+\[
+X \sim N(0, 1)
+\]
+\[
+\forall k = 2m > 0 \qquad \mathbb{E}[X^k] = (2m - 1)!!
+\]
+也可以通过 $N(\mu, \sigma^2)$ 的矩母函数
+\[
+M(t) = \e^{\mu t + \frac{1}{2}\sigma^2 t^2}
+\]
+或者特征函数
+\[
+\phi(t) = \e^{\ii \mu t + \frac{1}{2}\sigma^2 t^2}
+\]
+\ExamErrata{特征函数指数中漏写负号，应为 $\phi(t) = \e^{\ii \mu t - \frac{1}{2}\sigma^2 t^2}$。}
+
+来获得高阶矩的信息。
+\end{examans}
+
+\end{document}

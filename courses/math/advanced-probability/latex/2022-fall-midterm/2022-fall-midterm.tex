@@ -1,0 +1,176 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2022 年秋季学期高等概率论期中试卷（回忆版）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{随机变量}
+
+$\{X_n\}_{n \in \N}$ 为随机变量，求证以下的均为随机变量。
+\[
+\sup_{n \in \N} X_n,\quad \inf_{n \in \N} X_n,\quad \limsup_{n \in \N} X_n,\quad \liminf_{n \in \N} X_n
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{Riemann-Lebesgue 定理}
+
+设 $g$ 连续，证明
+\[
+\lim_{n \to \infty} \int g(x) \cos(nx)\dd x = 0
+\]
+\ExamRecallNote{原卷未注明积分区间及可积性条件，通常需假设在有限闭区间 $[a, b]$ 上积分或 $g \in L^1(\R)$}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{$\pi$-$\lambda$ 定理的运用}
+
+$P$ 为概率测度，$B$ 为 Borel 集，对任意 $\epsilon > 0$，证明存在开区间的并 $A$ 使得
+\[
+P(A \Delta B) < \epsilon
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{可测映射的性质}
+
+$X$ 为 $\Omega$ 到 $\Omega$ 的可测映射，$\mathscr{A}$ 为 $\Omega$ 上的代数，证明
+\[
+X^{-1}(\sigma(\mathscr{A})) = \sigma(X^{-1}(\mathscr{A}))
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{分布函数}
+\begin{enumerate}[label=(\arabic*)]
+\item $P$ 为概率测度，$A$ 为零测集，证明对任意的随机变量 $X$ 有
+\[
+\mathbb{E}(X \mathbb{I}_A) = 0
+\]
+\item $X_1, \dots, X_n$ 为独立同分布的随机变量，拥有相同且连续的分布 $F$，$\pi$ 为 $1$ 到 $n$ 的一个置换，证明
+\[
+(X_1, \dots, X_n) \stackrel{d}{=} (X_{\pi(1)}, \dots, X_{\pi(n)})
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{Fubini 定理的应用}
+\begin{enumerate}[label=(\arabic*)]
+\item 证明\ExamRecallNote{假设了独立性}
+\[
+\mathbb{E}\left(\prod_{i=1}^n X_i\right) = \prod_{i=1}^n \mathbb{E}(X_i)
+\]
+\item 对分布函数 $F$，证明
+\[
+\int F(x + a) - F(x)\dd x = a
+\]
+\ExamErrata{原文被积函数漏写括号，且未标明积分域，应为 $\int_{\R} (F(x + a) - F(x))\dd x = a$}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

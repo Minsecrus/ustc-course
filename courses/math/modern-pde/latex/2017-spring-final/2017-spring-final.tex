@@ -1,0 +1,445 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期微分方程 II 期末试卷}
+
+\textbf{注 1：}本试卷中，$U \subseteq \R^n$ 是边界 $C^\infty$ 的有界开集. 称开集 $V \subset\subset U$，是指 $\overline{V} \subset U$，且 $\overline{V}$ 是 $\R^n$ 中的紧集.
+
+\textbf{注 2：}$C_1^2(U \times (0, \infty)) := \{u : U \times (0, \infty) \to \R \mid u, \partial_{x_i} u, \partial_{x_i x_j} u, \partial_t u \in C(U \times (0, \infty))\}$.
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+对任意 $u, v \in H_0^1(U)$，定义双线性型\score{20}
+\[
+  B[u, v] := \int_U Du \cdot Dv + \sum_{i=1}^n b^i(x) u_{x_i} v + cuv\dd x,
+\]
+其中 $b^i, c \in L^\infty(U)$.
+
+证明：存在常数 $\alpha, \beta > 0$，$\gamma \ge 0$，使得对任意 $u, v \in H_0^1(U)$，成立不等式：
+\begin{enumerate}[label=(\arabic*)]
+  \item $|B[u, v]| \le \alpha \|u\|_{H_0^1(U)} \|v\|_{H_0^1(U)}$；
+  \item $\beta \|u\|_{H_0^1(U)}^2 \le B[u, u] + \gamma \|u\|_{L^2(U)}^2$.
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}(1) 直接计算可得：
+\begin{align*}
+  |B[u, v]|
+  &\le \int_U |Du||Dv| + \sum_{i=1}^n \|b^i\|_{L^\infty}|u_{x_i}||v| + \|c\|_{L^\infty}|u||v|\dd x \\
+  &\le \|Du\|_{L^2}\|Dv\|_{L^2} + C(\|Du\|_{L^2}\|v\|_{L^2} + \|u\|_{L^2}\|v\|_{L^2}) \\
+  &\le \alpha \|u\|_{H_0^1}\|v\|_{H_0^1}
+\end{align*}
+
+(2) 直接计算可得：
+\begin{align*}
+  B[u, u]
+  &= \int_U |Du|^2 + \sum_{i=1}^n b^i(x) u_{x_1} u + cu^2\dd x \\
+  &\ge \int_U |Du|^2 - C(\|Du\|_{L^2}\|u\|_{L^2} + \|u\|_{L^2}^2) \\
+  &\ge \int_U |Du|^2 - \eps \|Du\|_{L^2}^2 - C(\eps)\|u\|_{L^2}^2.
+\end{align*}
+\ExamErrata{第一行求和项中的 $u_{x_1}$ 应为 $u_{x_i}$}
+
+取 $\eps = \frac{1}{2}$，可得存在 $\beta > 0$，$\gamma \ge 0$，使得
+\[
+  \beta \|u\|_{H_0^1(U)}^2 \le B[u, u] + \gamma \|u\|_{L^2(U)}^2.
+\]
+\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}每一问 $10$ 分.
+\end{examans}
+
+\item
+\begin{examq}
+设 $U = (0, 1)$.\score{20}
+\begin{enumerate}[label=(\arabic*)]
+  \item 方程
+  \[
+    \begin{cases}
+      u'' + \lambda u = 0 & \text{in } U, \\
+      u = 0 & \text{on } \partial U.
+    \end{cases}
+  \]
+  在 $\lambda$ 取何值时有非零解？并计算此时的 $\lambda$ 及对应的解 $u$.
+  \item 对于方程
+  \[
+    \begin{cases}
+      u'' + \dfrac{\pi^2}{2} u = x & \text{in } U, \\
+      u = 0 & \text{on } \partial U.
+    \end{cases}
+  \]
+  证明：该方程的 $H_0^1(U)$ 弱解 $u$ 存在且唯一，并满足
+  \[
+    \int_0^1 u^2\dd x \le \frac{4}{3\pi^4}.
+  \]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}(1) 若 $\lambda = 0$，则 $u = 0$，不合要求.
+
+若 $\lambda < 0$，则 $u'' + \lambda u = 0$ 推出 $u = C\e^{\sqrt{-\lambda}x}$\ExamErrata{通解应为 $u = C_1\e^{\sqrt{-\lambda}x} + C_2\e^{-\sqrt{-\lambda}x}$；代入 $u(0) = u(1) = 0$ 仍得 $C_1 = C_2 = 0$}，这不可能满足边界条件，除非 $C = 0$，仍不合要求.
+
+若 $\lambda > 0$，则可以直接解得 $u = C_1\cos(\sqrt{\lambda}x) + C_2\sin(\sqrt{\lambda}x)$. 代入 $u(0) = u(1) = 0$ 可得
+\[
+  \lambda_k = (k\pi)^2, \quad u_k = C_k\sin(k\pi x).
+\]
+
+(2) 由第一问可知，二阶椭圆算子 $-\frac{\mathrm{d}^2}{\mathrm{d}x^2}$ 在此条件下的特征值为 $\{(k\pi)^2\}_{k \in \Z_+}$. 而 $\frac{\pi^2}{2}$ 不是特征值，据第三存在定理，可得方程
+\[
+  \begin{cases}
+    u'' + \dfrac{\pi^2}{2} u = x & \text{in } U, \\
+    u = 0 & \text{on } \partial U.
+  \end{cases}
+\]
+存在唯一的 $H_0^1$ 弱解 $u$.
+
+下面估计 $\int_U u^2\dd x$. 为此，方程两边同时乘以 $u$ 并积分可得：
+\[
+  \int_0^1 uu''\dd x + \frac{\pi^2}{2}\int_0^1 u^2\dd x = \int_0^1 xu\dd x.
+\]
+分部积分可得：
+\[
+  \int_0^1 (u')^2\dd x = \frac{\pi^2}{2}\int_0^1 u^2\dd x - \int_0^1 xu\dd x.
+\]
+据主特征值变分原理可得：
+\[
+  \lambda_1 = \pi^2 = \inf_{u \in H_0^1,\, u \neq 0} \frac{\|Du\|_{L^2}^2}{\|u\|_{L^2}^2}.
+\]
+这说明 $\int_0^1 (u')^2\dd x \ge \pi^2 \int_0^1 u^2\dd x$.
+
+于是
+\[
+  \frac{\pi^2}{2}\int_0^1 u^2\dd x \le -\int_0^1 xu\dd x \le \|x\|_{L^2}\|u\|_{L^2} \Rightarrow \int_0^1 u^2\dd x \le \frac{4}{3\pi^4}.
+\]
+\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}每一问 $10$ 分. 第一问：$\lambda = 0$，$\lambda < 0$ 每种情况各 $2$ 分，或者直接说明 $-\frac{\mathrm{d}^2}{\mathrm{d}x^2}$ 的特征值非负. $\lambda > 0$ 的情况 $6$ 分. 第二问：证明弱解存在唯一，得 $3$ 分. 想到主特征值变分原理并解决问题，$7$ 分. 第二问可以直接把方程解出来并估计，正确计算的，不扣分.
+\end{examans}
+
+\item
+\begin{examq}
+设 $U$ 是有界连通开集，称 $u \in H^1(U)$ 是如下 Neumann 边值问题\score{20}
+\[
+  \begin{cases}
+    -\Delta u = f & \text{in } U, \\
+    \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U
+  \end{cases}
+\]
+的弱解，是指对任意 $v \in H^1(U)$ 成立
+\[
+  \int_U Du \cdot Dv\dd x = \int_U fv\dd x.
+\]
+现设 $f \in L^2(U)$. 证明：上述方程弱解存在当且仅当 $\int_U f\dd x = 0$.
+\end{examq}
+\begin{examans}
+\textbf{证明：}
+
+$(\Rightarrow)$：令 $v = 1$ 即可.
+
+$(\Leftarrow)$：令
+\[
+  B[u, v] = \int_U Du \cdot Dv\dd x, \quad H_\sigma^1(U) := \left\{u \in H^1(U) \;\middle|\; \int_U u\dd x = 0\right\}.
+\]
+
+\textbf{Step 1:} $H_\sigma^1(U)$ 是 Hilbert 空间，内积为 $B[\cdot, \cdot]$.
+
+事实上，$H^1(U)$ 上的连续线性泛函 $l : H^1(U) \to \R$，$l(u) := \int_U u\dd x$ 满足 $H_\sigma^1(U) = l^{-1}(0)$，这是 $H^1(U)$ 中的闭集. 从而 $H_\sigma^1(U)$ 是 $H^1(U)$ 的闭子空间（闭集在连续映射下的原像是闭集），进而是 Hilbert 空间.
+
+$B[\cdot, \cdot]$ 的双线性是显然的. 下面只要证明 $B[u, u] = 0$ 当且仅当 $u = 0$ in $H_\sigma^1$. 事实上由连通集的 Poincaré 不等式即有 $\|u - \langle u \rangle_U\|_{L^2} \le \|Du\|_{L^2} = \sqrt{B[u, u]} = 0$，而 $\langle u \rangle_U = 0$，这就证明了第一步.\ExamErrata{此处有两处疏漏：(i) Poincaré 不等式应带常数 $C$，即 $\|u - \langle u \rangle_U\|_{L^2} \le C\|Du\|_{L^2}$；(ii) 除验证正定性（以及对称性）外，还需说明 $\sqrt{B[u, u]} = \|Du\|_{L^2}$ 与原 $H^1(U)$ 范数等价（同样由 Poincaré 不等式得出），从而保证以 $B[\cdot, \cdot]$ 为内积时完备}
+
+\textbf{Step 2:} 据 Riesz 表示定理，对任意 $f \in L^2(U)$ with $\int_U f = 0$，存在唯一的 $u_f \in H_\sigma^1(U)$，使得对任意 $v \in H_\sigma^1(U)$，成立
+\[
+  \int_U Du_f \cdot Dv\dd x = B[u_f, v] = (f, v).
+\]
+
+\textbf{Step 3:} 对任意的 $v \in H^1(U)$，我们知道 $v - \langle v \rangle_U \in H_\sigma^1(U)$. 于是由 Step 2，给定 $f \in L^2$，存在唯一的 $u_f \in H_\sigma^1 \subset H^1$，满足
+\[
+  (f, v - \langle v \rangle_U) = \int_U Du_f \cdot D(v - \langle v \rangle_U)\dd x.
+\]
+又因为 $\int_U f = 0$，所以上式左边 $= (f, v)$. 这样我们就证明了结论.\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}左边推右边，$5$ 分. 后面每个 Step 各 $5$ 分. 用 Fredholm 二择一只能得出左边推右边，正确证明的得 $5$ 分，否则得零分.
+\end{examans}
+
+\item
+\begin{examq}
+设\score{20}
+\[
+  \begin{cases}
+    \mathbf{u}_k \rightharpoonup \mathbf{u} & \text{in } L^2(0, T; H_0^1(U)), \\
+    \mathbf{u}_k' \rightharpoonup \mathbf{v} & \text{in } L^2(0, T; H^{-1}(U)).
+  \end{cases}
+\]
+证明：$\mathbf{u}' = \mathbf{v}$ in $L^2(0, T; H^{-1}(U))$.
+\end{examq}
+\begin{examans}
+\textbf{证明：}我们断言：
+
+\textbf{Claim:} 对任意 $\varphi \in C_c^\infty(0, T)$，$w \in H_0^1(U)$，成立：
+\[
+  \left\langle \int_0^T \varphi'(t)\mathbf{u}(t)\dd t, w \right\rangle = \left\langle -\int_0^T \mathbf{v}(t)\varphi(t)\dd t, w \right\rangle,
+\]
+其中 $\langle \cdot, \cdot \rangle$ 代表 $H^{-1}(U), H_0^1(U)$ 中元素之间的作用（pairing）.
+
+若 Claim 获证，那么在 $H^{-1}(U)$ 中（即作为 $H_0^1(U)$ 上的连续线性泛函）成立：
+\[
+  \int_0^T \varphi'(t)\mathbf{u}(t)\dd t = -\int_0^T \mathbf{v}(t)\varphi(t)\dd t.
+\]
+再由时间弱导数定义知
+\[
+  \int_0^T \varphi'(t)\mathbf{u}(t)\dd t = -\int_0^T \mathbf{u}'(t)\varphi(t)\dd t.
+\]
+这样就有 $\mathbf{u}' = \mathbf{v}$ in $L^2(0, T; H^{-1}(U))$.
+
+Claim 的证明仍然由直接计算可得：注意到 $t \mapsto \pi(t)w \in L^2(0, T; H_0^1)$\ExamErrata{原文误写 $\pi(t)w$，应为 $\varphi(t)w$ 与 $\varphi'(t)w$}，那么：
+\begin{align*}
+  \left\langle \int_0^T \varphi'(t)\mathbf{u}(t)\dd t, w \right\rangle
+  &= \int_0^T \langle \varphi'(t)\mathbf{u}(t), w \rangle\dd t \\
+  &= \int_0^T \langle \mathbf{u}(t), \varphi'(t)w \rangle\dd t \\
+  \bigl(\mathbf{u}_k \rightharpoonup \mathbf{u}\ \text{in } L^2(0, T; H_0^1(U))\bigr)
+  &= \lim_{k \to \infty} \int_0^T \langle \mathbf{u}_k(t), \varphi'(t)w \rangle\dd t \\
+  &= \lim_{k \to \infty} \int_0^T \langle \mathbf{u}_k(t)\varphi'(t), w \rangle\dd t \\
+  &= \lim_{k \to \infty} \left\langle \int_0^T \mathbf{u}_k(t)\varphi'(t)\dd t, w \right\rangle \\
+  &= -\lim_{k \to \infty} \left\langle \int_0^T \mathbf{u}_k'(t)\varphi(t)\dd t, w \right\rangle \\
+  &= -\lim_{k \to \infty} \int_0^T \langle \mathbf{u}_k'(t)\varphi(t), w \rangle\dd t \\
+  \bigl(\mathbf{u}_k' \rightharpoonup \mathbf{v}\ \text{in } L^2(0, T; H^{-1}(U))\bigr)
+  &= -\int_0^T \langle \mathbf{v}(t), \varphi(t)w \rangle\dd t \\
+  &= \left\langle -\int_0^T \mathbf{v}(t)\varphi(t)\dd t, w \right\rangle
+\end{align*}
+\hfill$\square$
+
+\smallskip\noindent\textbf{注：}断言的证明占 $15$ 分. 要注意到 $\mathbf{u}' = \mathbf{v}$ 的定义是 $\int_0^T \varphi'(t)\mathbf{u}(t)\dd t = -\int_0^T \mathbf{u}'(t)\varphi(t)\dd t$. 写错定义或者写错要证内容的，扣 $15$ 分以上. Claim 证明之后的论述占 $5$ 分.
+
+Claim 的证明中，两次取弱极限各 $5$ 分，分部积分那一步占 $5$ 分. 如果没有出现时间积分与空间积分交换但其它过程正确，扣 $3$ 分.
+\end{examans}
+
+\item
+\begin{examq}
+设具有紧支集的函数 $u \in H^1(\R^n) \cap L^6(\R^n)$ 是半线性方程\score{15}
+\[
+  -\Delta u + u^3 = f \quad \text{in } \R^n
+\]
+的弱解，其中 $f \in L^2(\R^n)$，证明：$u \in H^2(\R^n)$.
+\end{examq}
+\begin{examans}
+\textbf{证明一：}设 $U$ 是有界开集，边界光滑，$\operatorname{Spt}(u) \subset U$. 由于 $f - u^3 \in L^2(U)$，由椭圆方程正则性定理即有 $u \in H^2$.
+
+\textbf{证明二：}由弱解定义知：对任意 $v \in H^1(\R^n)$，成立：
+\[
+  \int Du \cdot Dv + u^3 v\dd x = \int fv\dd x.
+\]
+设 $0 < |h| \ll 1$，令 $v = -D_k^{-h} D_k^h u$，则据 $u \in H^1$ 且紧支可得 $v \in H^1$，代入上式可得：
+\[
+  -\int \bigl(Du \cdot D D_k^{-h} D_k^h u + u^3 D_k^{-h} D_k^h u\bigr)\dd x = -\int f D_k^{-h} D_k^h u\dd x.
+\]
+首先：
+\[
+  -\int Du \cdot D D_k^{-h} D_k^h u\dd x = -\int Du \cdot D_k^{-h} D_k^h Du\dd x = \int |D_k^h Du|^2\dd x.
+\]
+其次：
+\begin{align*}
+  -\int u^3 D_k^{-h} D_k^h u\dd x
+  &= \int D_k^h(u^3) D_k^h u\dd x = \int \frac{u^3(x + he_k) - u^3(x)}{h} \cdot \frac{u(x + he_k) - u(x)}{h}\dd x \\
+  &= \int \frac{u^3(x + he_k) - u^3(x)}{u(x + he_k) - u(x)} \cdot \left(\frac{u(x + he_k) - u(x)}{h}\right)^2\dd x \\
+  (\text{中值定理}) &= 3u^2(\zeta)\|D_k^h u\|_{L^2}^2 \ge 0.
+\end{align*}
+\ExamErrata{此处不能对 $u$ 用中值定理（$u$ 未必连续）且 $\zeta$ 依赖于 $x$，不能提到积分号外；同时应避免 $u(x + he_k) = u(x)$ 时分母为零。更严谨的写法是直接分解 $u^3(x + he_k) - u^3(x) = \bigl(u(x + he_k) - u(x)\bigr)\bigl(u^2(x + he_k) + u(x + he_k)u(x) + u^2(x)\bigr)$，由 $a^2 + ab + b^2 \ge 0$ 直接得原积分 $\ge 0$}
+
+这样的话，
+\[
+  \int |D_k^h Du|^2\dd x \le \int fv\dd x \le \frac{1}{2}\int f^2 + \frac{1}{2}\int v^2 \le \frac{1}{2}\int f^2 + \frac{1}{2}\int |DD_k^h u|^2\dd x.
+\]
+也就是
+\[
+  \int |D_k^h Du|^2\dd x \le \int f^2.
+\]
+所以
+\[
+  \|D^2 u\|_{L^2} \le \|f\|_{L^2} < \infty.
+\]
+\ExamErrata{此处对单个 $k$ 应得 $\|Du_{x_k}\|_{L^2} \le \|f\|_{L^2}$，对 $k = 1, \dots, n$ 求和后应为 $\|D^2 u\|_{L^2} \le \sqrt{n}\|f\|_{L^2}$}\hfill$\square$
+
+\smallskip\noindent\textbf{评分标准：}
+\begin{enumerate}
+  \item 正则性定理使用正确，得 $15$ 分；使用错误，扣 $9$ 分以上；
+  \item 不能通过证明 $\Delta u \in L^2$ 来证明 $\|D^2 u\|_{L^2} < \infty$. 因为这依赖于分部积分，而 $H^2$ 函数不能分部积分\ExamErrata{此处表述有误，意指在尚未证得 $u \in H^2$ 时不能对 $\int (\Delta u)^2\dd x$ 分部积分转化为 $\int |D^2 u|^2\dd x$}. 另外，有同学用紧支集光滑函数逼近，但只能做到 $H^1 \cap L^6$ 的逼近，无法做到二阶导逼近. 对紧支光滑函数证到结论的，得 $7$--$9$ 分.
+  \item 方法 2：弱解定义，$3$ 分. 对 $\int Du \cdot Dv$ 的化简，$3$ 分. $u^3 v$ 的估计，$3$ 分. 右边的估计，$3$ 分. 最后差商的估计，$3$ 分. 其它方法也可，因为可以用 $u$ 的 $L^6$，$Du$ 的 $L^2$ 控制.
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+考虑热方程：\score{25}
+\[
+  \begin{cases}
+    \partial_t u - \Delta u = 0 & \text{in } U \times (0, \infty), \\
+    u = 0 & \text{on } \partial U \times [0, \infty),
+  \end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $u_1(x, t), u_2(x, t) \in C_1^2(U \times (0, \infty)) \cap C(\overline{U} \times [0, \infty))$ 是上述热方程的解，初值分别为
+  \[
+    u_1(x, 0) := g_1(x) \in C^1(\overline{U}), \quad u_2(x, 0) := g_2(x) \in C^1(\overline{U}).
+  \]
+  设 $g_1(x) \le g_2(x)$ 对任意 $x \in U$ 成立，证明：
+  \[
+    u_1(x, t) \le u_2(x, t) \quad (\forall t \ge 0,\ x \in U).
+  \]
+  \item 设 $u(x, t) \in C_1^2(U \times (0, \infty)) \cap C(\overline{U} \times [0, \infty))$ 是上述热方程的解，初值为 $u(x, 0) := u_0(x) \in C^1(\overline{U})$. 证明：
+  \[
+    \lim_{t \to \infty} \|u(\cdot, t)\|_{L^2(U)} = 0.
+  \]
+  \item 在 (2) 的条件下，证明：对任意 $x \in U$，一致地成立：
+  \[
+    \lim_{t \to \infty} |u(x, t)| = 0.
+  \]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{证明：}(1) 令 $v = u_1 - u_2$，则 $v(0) = g_1 - g_2 \le 0$. $v$ 满足
+\[
+  \begin{cases}
+    \partial_t v - \Delta v = 0 & \text{in } U \times (0, \infty), \\
+    v = 0 & \text{on } \partial U \times [0, \infty), \\
+    v = g_1 - g_2 \le 0 & \text{on } U \times \{t = 0\}.
+  \end{cases}
+\]
+据弱极大值原理，对任意 $T > 0$，在 $\overline{U}_T$ 上显然有 $v(x, t) \le 0$. 由 $T$ 任意性即得结论.
+
+(2) 方程两边乘以 $u$，对 $x$ 变量积分可得：
+\[
+  \frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|_{L^2}^2 - \int_U u\Delta u\dd x = 0.
+\]
+分部积分可得
+\[
+  \frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|_{L^2}^2 = -\|Du(t)\|_{L^2}^2.
+\]
+\ExamErrata{左侧漏写系数 $\frac{1}{2}$（或右侧漏写系数 $2$），应为 $\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|_{L^2}^2 = -\|Du(t)\|_{L^2}^2$}
+
+据主特征值变分原理知 $\lambda_1 = \pi^2 = \inf_{u \in H_0^1,\, u \neq 0} \frac{\|Du\|_{L^2}^2}{\|u\|_{L^2}^2} > 0$，所以 $\|Du\|_{L^2}^2 \ge \lambda \|u\|_{L^2}^2$\ExamErrata{此处 $U \subseteq \R^n$ 为一般有界开集，主特征值 $\lambda_1$ 未必等于 $\pi^2$（仅在 $U = (0, 1)$ 时成立），但仍有 $\lambda_1 > 0$；且 $\lambda \|u\|_{L^2}^2$ 漏写下标 $1$，应为 $\lambda_1 \|u\|_{L^2}^2$}，这就说明
+\[
+  \frac{\mathrm{d}}{\mathrm{d}t}\frac{1}{2}\|u(t)\|_{L^2}^2 \le -\lambda_1 \|u(t)\|_{L^2}^2.
+\]
+由 Gronwall 不等式即得
+\[
+  \|u(\cdot, t)\|_{L^2} \le \e^{-\lambda_1 t}\|u_0\|_{L^2} \to 0 \quad \text{as } t \to 0.\text{\ExamErrata{原文误写 $t \to 0$，应为 $t \to \infty$}}
+\]
+
+(3) 设 $\lambda_1 > 0$ 是 $-\Delta$（零边值问题）的主特征值，$0 < w_1 \in C^\infty(\overline{U})$ 是对应的特征函数.
+
+注意到，$u_s(x, t) := s\e^{-\lambda_1 t} w_1(x)$ 是原方程以初值 $u_{s,0}(x) = s w_1(x)$ 演化时的解.
+
+而对任一给定的初值 $u_0 \in C^1(\overline{U})$，存在实数 $s, r$ 使得对任意 $x \in U$，成立
+\[
+  sw_1(x) \le u_0(x) \le rw_1(x).
+\]
+再由第一问（比较原理）知，
+\[
+  s\e^{-\lambda_1 t} w_1(x) \le u(x, t) \le r\e^{-\lambda_1 t} w_1(x).
+\]
+证毕.\ExamNote{此处默认 $U$ 连通（否则需在各连通分支上分别取主特征函数）；由 $u \in C(\overline{U} \times [0, \infty))$ 与边界条件知 $u_0|_{\partial U} = 0$，结合 $u_0 \in C^1(\overline{U})$ 与 Hopf 引理（$\frac{\partial w_1}{\partial \nu} < 0$ on $\partial U$）可保证存在常数 $s, r$；再由 $w_1 \in C^\infty(\overline{U})$ 有界及 $\lambda_1 > 0$ 即得 $u(x, t)$ 关于 $x \in U$ 一致收敛于 $0$}
+
+\smallskip\noindent\textbf{评分标准：}第一问 $10$ 分，其中得出方程 $3$ 分，极大值原理 $7$ 分. 第二问 $6$ 分，得到 $\frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|^2$ 得 $2$ 分，主特征值变分原理 $2$ 分，Gronwall 不等式 $2$ 分. 第三问 $9$ 分，“注意到” $2$ 分；对初值的估计，$6$ 分；用第一问，$1$ 分. 第三问用 Harnack 不等式（然而大家都用错了，而且证不出来），得 $4$ 分；用特征函数系展开，得 $4$ 分（因为有一个级数的绝对收敛证不出来）. 其它用反证法和一致连续的做法的全是错的，得分在 $2$ 分以下.
+\end{examans}
+
+\end{enumerate}
+\end{document}

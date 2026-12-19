@@ -1,0 +1,231 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期数学物理方程（B）期末试卷}
+
+\section*{一}
+\begin{examq}
+设有一个均匀圆柱物体，半径为 $a$，高为 $h$，侧面在温度为零的空气中自由冷却。上底绝热，下底温度为 $g(t, x, y)$，初始温度为 $\varphi(x, y, z)$，试写出圆柱体内温度所满足的定解问题。（不用求解，仅列方程）
+\end{examq}
+
+\section*{二}
+\begin{examq}
+求解一维无界弦的振动问题：
+\[
+\begin{cases}
+u_{tt} = u_{xx} - 4t + 2x, & (-\infty < x < +\infty,\ t > 0), \\
+u|_{t=0} = x^2,\ u_t|_{t=0} = \sin 3x.
+\end{cases}
+\]
+\end{examq}
+
+\section*{三}
+\begin{examq}
+求解固有值问题：
+\[
+\begin{cases}
+y'' + 2y' + \lambda y = 0, & (0 < x < 9), \\
+y(0) = y(9) = 0.
+\end{cases}
+\]
+\end{examq}
+
+\section*{四}
+\begin{examq}
+求解一维有界弦的振动问题：
+\[
+\begin{cases}
+u_{tt} = u_{xx}, & (0 < x < 1,\ t > 0), \\
+u|_{x=0} = u|_{x=1} = 1, \\
+u|_{t=0} = 0,\ u_t|_{t=0} = 0.
+\end{cases}
+\]
+\end{examq}
+
+\section*{五}
+\begin{examq}
+求解如下泊松方程的边值问题：
+\[
+\begin{cases}
+\Delta_3 u = 0, & (x^2 + y^2 < 1,\ 0 < z < 1), \\
+u|_{x^2+y^2=1} = 0, \\
+u|_{z=0} = 0,\ u|_{z=1} = 1 - (x^2 + y^2).
+\end{cases}
+\]
+\end{examq}
+
+\section*{六}
+\begin{examq}
+求解热传导问题：
+\[
+\begin{cases}
+u_t = u_{xx} + u, & (-\infty < x < +\infty,\ t > 0), \\
+u(0, x) = \e^{-x^2}.
+\end{cases}
+\]
+\end{examq}
+
+\section*{七}
+\begin{examq}
+设平面区域 $\Omega = \{(x, y) \mid x + y > 0\}$，
+\begin{enumerate}[label=\arabic*.]
+\item 求出区域 $\Omega$ 的 Green 函数。
+\item 求出区域 $\Omega$ 的定解问题：
+\[
+\begin{cases}
+\Delta_2 u = 0, & (x, y) \in \Omega, \\
+u(x, -x) = \varphi(x).
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{八}
+\begin{examq}
+计算积分
+\[
+\int_{-1}^1 P_4(x)(1 + x + 2x^2 + 3x^3 + 4x^4)\dd x.
+\]
+\end{examq}
+
+\vspace{8pt}
+\hrule
+\vspace{4pt}
+\section*{参考公式}
+\begin{enumerate}[label=\arabic*.]
+\item 拉普拉斯算子 $\Delta_3$ 在各个坐标系下的表达形式：
+\[
+\begin{aligned}
+\Delta_3 &= \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2} + \dfrac{\partial^2}{\partial z^2}
+= \dfrac{1}{r}\dfrac{\partial}{\partial r}\!\left(r\dfrac{\partial}{\partial r}\right) + \dfrac{1}{r^2}\dfrac{\partial^2}{\partial\theta^2} + \dfrac{\partial^2}{\partial z^2} \\
+&= \dfrac{1}{r^2}\dfrac{\partial}{\partial r}\!\left(r^2\dfrac{\partial}{\partial r}\right) + \dfrac{1}{r^2\sin\theta}\dfrac{\partial}{\partial\theta}\!\left(\sin\theta\dfrac{\partial}{\partial\theta}\right) + \dfrac{1}{r^2\sin^2\theta}\dfrac{\partial^2}{\partial\varphi^2}.
+\end{aligned}
+\]
+\item Legendre 方程：$[(1 - x^2) y']' + \lambda y = 0$；$n$ 阶 Legendre 多项式：
+\[
+P_n(x) = \sum_{k=0}^{\left[\frac{n}{2}\right]} \dfrac{(-1)^k (2n - 2k)!}{2^n k! (n - k)! (n - 2k)!} x^{n-2k} = \dfrac{1}{2^n n!}\dfrac{\mathrm{d}^n}{\mathrm{d}x^n}(x^2 - 1)^n;
+\]
+Legendre 多项式的母函数：$(1 - 2xt + t^2)^{-\frac{1}{2}} = \displaystyle\sum_{n=0}^{+\infty} P_n(x) t^n$，$(|t| < 1)$；
+
+Legendre 多项式的模平方：$\|P_n(x)\|^2 = \dfrac{2}{2n + 1}$。
+
+Legendre 多项式满足的递推公式（$n \ge 1$）：$(n + 1) P_{n+1}(x) - x(2n + 1) P_n(x) + n P_{n-1}(x) = 0$，$n P_n(x) - x P_n'(x) + P_{n-1}'(x) = 0$，$n P_{n-1}(x) - P_n'(x) + x P_{n-1}'(x) = 0$，$P_{n+1}'(x) - P_{n-1}'(x) = (2n + 1) P_n(x)$。
+\item $\nu$ 阶 Bessel 方程：$x^2 y'' + x y' + (x^2 - \nu^2) y = 0$；$\nu$ 阶 Bessel 函数：
+\[
+J_\nu(x) = \sum_{l=0}^{+\infty} (-1)^k \dfrac{1}{k!\,\Gamma(k + \nu + 1)}\left(\dfrac{x}{2}\right)^{2k+\nu}
+\]
+\ExamErrata{原文求和下标误写为 $l = 0$，应为 $k = 0$。}
+
+Bessel 函数的母函数：$\e^{\frac{x}{2}(\zeta - \zeta^{-1})} = \displaystyle\sum_{n=-\infty}^{+\infty} J_n(x)\zeta^n$；Bessel 函数在三类边界条件下的模平方：$N_{\nu 1n}^2 = \dfrac{a^2}{2} J_{\nu+1}^2(\omega_{1n} a)$，$N_{\nu 2n}^2 = \dfrac{1}{2}\!\left[a^2 - \dfrac{\nu^2}{\omega_{2n}^2}\right] J_\nu^2(\omega_{2n} a)$，$N_{\nu 3n}^2 = \dfrac{1}{2}\!\left[a^2 - \dfrac{\nu^2}{\omega_{2n}^2} + \dfrac{a^2 \alpha^2}{\beta^2 \omega_{3n}^2}\right] J_\nu^2(\omega_{3n} a)$。\ExamErrata{原文 $N_{\nu 3n}^2$ 中误写为 $\omega_{2n}^2$，应为 $\omega_{3n}^2$。}
+
+Bessel 函数满足的微分关系和递推公式：$\dfrac{\mathrm{d}}{\mathrm{d}x}(x^\nu J_\nu(x)) = x^\nu J_{\nu-1}(x)$，$\dfrac{\mathrm{d}}{\mathrm{d}x}\!\left(\dfrac{J_\nu(x)}{x^\nu}\right) = -\dfrac{J_{\nu+1}(x)}{x^\nu}$。
+\item 傅里叶变换和逆变换：$\mathcal{F}[f](\lambda) = \displaystyle\int_{-\infty}^{+\infty} f(x)\e^{\ii\lambda x}\dd x$；$\mathcal{F}^{-1}[F](x) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} F(\lambda)\e^{-\ii\lambda x}\dd\lambda$；$\mathcal{F}^{-1}[\e^{-\lambda^2}] = \dfrac{1}{2\sqrt{\pi}}\e^{-\frac{x^2}{4}}$。
+\item 拉普拉斯变换：$L[f(t)] = \displaystyle\int_0^{+\infty} f(t)\e^{-pt},\ p = \sigma + \ii s$ \ExamErrata{原文漏写积分微元 $\mathrm{d}t$。}；$L[\e^{\alpha t}] = \dfrac{1}{p - \alpha}$，$L[t^\alpha] = \dfrac{\Gamma(\alpha + 1)}{p^{\alpha+1}}$。
+\item 拉普拉斯方程 $\Delta_3 u = \delta(M)$ 的基本解：
+
+二维，$U(x, y) = -\dfrac{1}{2\pi}\ln\dfrac{1}{r}$，$r = \sqrt{x^2 + y^2}$；\ExamErrata{二维情形方程为 $\Delta_2 u = \delta(M)$。}
+
+三维，$U(x, y, z) = -\dfrac{1}{4\pi r}$，$r = \sqrt{x^2 + y^2 + z^2}$。
+\item Green 第一公式：$= \displaystyle\iiint_V u\Delta v\dd V + \iiint_V \nabla u\nabla v\dd V$。\ExamErrata{原文漏写左端 $\iint_{\partial V} u\frac{\partial v}{\partial n}\,\mathrm{d}S$。}
+
+Green 第二公式：$\displaystyle\iint_{\partial V}\!\left(u\dfrac{\partial v}{\partial n} - v\dfrac{\partial u}{\partial n}\right)\dd S = \iiint_V (u\Delta v - v\Delta u)\dd V$。
+\end{enumerate}
+
+\end{document}

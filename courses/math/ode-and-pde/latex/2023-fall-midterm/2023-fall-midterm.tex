@@ -1,0 +1,215 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年秋季学期微分方程引论期中试卷}
+
+\noindent\textbf{说明：}（1）从第 1--4 题中选择三个题进行作答. 如果全做，得分最高的三个题计入总分.（2）计算题只写结果不写过程，不给分.（3）所有题目中使用的定理或者命题需要注明.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=8pt]
+\item
+\begin{examq}
+求微分方程 $y'' - 2y' + 2y = \e^x \sin x$ 的通解.\score{15}
+\end{examq}
+
+\item
+\begin{examq}
+求微分方程组\score{15}
+\[
+\frac{\dd \mathbf{y}}{\dd x} = \begin{pmatrix}
+3 & -1 & -1 \\
+1 & 1 & -1 \\
+1 & -1 & 1
+\end{pmatrix} \mathbf{y}
+\]
+的通解.
+\end{examq}
+
+\item
+\begin{examq}
+分别作出 $\mu = 1$ 和 $\mu = 3$ 微分方程组\score{15}
+\[
+\begin{cases}
+\dot{x} = y \\
+\dot{y} = -x - \mu(x^2 - 1)y
+\end{cases}
+\]
+奇点 $(0, 0)$ 附近的相图.
+\end{examq}
+
+\item
+\begin{examq}
+利用（广义）幂级数方法求解微分方程\score{15}
+\[
+2xy'' + y' + xy = 0.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+令 $\theta(x, \lambda)$ 是方程\score{15}
+\[
+\theta'(x, \lambda) = \cos\theta(x, \lambda) + \lambda(1 + x^2)\sin^2\theta(x, \lambda), \quad x \in [0, 1]
+\]
+满足初始条件 $\theta(0, \lambda) = \lambda$ 的解.
+\begin{enumerate}[label=(\alph*)]
+\item 证明：对于任意的 $\lambda \in \R$，$\theta(x, \lambda)$ 在 $[0, 1]$ 上存在且唯一.
+\item 证明：$\theta(x, \lambda)$ 关于 $x \in [0, 1], \lambda \in \R$ 是连续可微的.
+\item 证明：对于任意固定的 $x \in (0, 1]$，函数 $\theta(x, \lambda)$ 关于 $\lambda \in \R$ 是严格单调递增的.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设初值问题
+\[
+\begin{cases}
+y' = \sin^2 x + (y + 1)^2 \\
+y(0) = 0
+\end{cases}
+\]
+的解向右侧可延伸的最大存在区间为 $[0, \beta)$. 证明：
+\[
+\frac{\pi}{4} \le \beta \le 1.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+考虑方程组\score{15}
+\begin{equation}
+\frac{\dd x}{\dd t} = Ax + R(t, x), \tag{1}
+\end{equation}
+其中 $A$ 是常数矩阵，$R(t, x)$ 在 $\{(t, x) : t \ge t_0,\ \|x\| \le h\}$ 上连续，且
+\[
+\|R(t, x)\| \le \alpha(t)\|x\|,
+\]
+其中 $\alpha(t)$ 是 $t \ge t_0$ 上的非负连续函数，且 $\int_{t_0}^{\infty} \alpha(t)\dd t < +\infty$. 证明：如果方程组 $\frac{\dd x}{\dd t} = Ax$ 的一切解都是有界的，那么方程组 $(1)$ 的零解是 Lyapunov 正向稳定的.
+\end{examq}
+
+\item
+\begin{examq}
+考虑方程\score{15}
+\[
+y'' + f(x)y = 0,
+\]
+其中 $f \in C(\R)$ 满足
+\[
+\int_{\R} |f(x)|\dd x + \int_1^\infty x|f(x)|\dd x < \infty.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明存在至少一个解 $\varphi(x)$ 使得
+\[
+\lim_{x \to +\infty} \varphi(x) = 1, \qquad \lim_{x \to +\infty} \varphi'(x) = 0.
+\]
+提示：把 $x = +\infty$ 作为初值，向后演化，把问题转化为积分方程（需要证明）
+\[
+\varphi(x) = 1 + \int_x^\infty (x - s)f(s)\varphi(s)\dd s.
+\]
+
+\item 证明存在至少一个解 $\psi(x)$ 使得
+\[
+\lim_{x \to +\infty} \frac{\psi(x)}{x} = 1, \qquad \lim_{x \to +\infty} \psi'(x) = 1.
+\]
+提示：可以使用 (a) 的结论，即使你无法证明；也可以不使用.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

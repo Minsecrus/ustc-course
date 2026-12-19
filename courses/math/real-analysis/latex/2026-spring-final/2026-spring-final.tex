@@ -1,0 +1,415 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2026 年春季学期实分析期末试卷}
+
+\noindent\textbf{说明：}1.\ 证明过程要求严密详细。除重要定理和性质外，不得直接使用例题或者作业题。2.\ 除非特别说明，可测均为欧式空间（原文如此）中的 Lebesgue 可测，可积均为 Lebesgue 可积。
+
+\section*{一、（20 分）}
+\begin{enumerate}[label=(\arabic*).]
+\item
+\begin{examq}
+给出 $G_\delta, F_\sigma$ 集的定义；
+\end{examq}
+\begin{examans}
+答：
+\begin{itemize}
+  \item \textbf{$G_\delta$ 集}：可数个开集的交集称为 $G_\delta$ 集，即若存在开集序列 $\{O_n\}_{n=1}^\infty$，使得 $E = \bigcap_{n=1}^\infty O_n$，则 $E$ 为 $G_\delta$ 集。
+  \item \textbf{$F_\sigma$ 集}：可数个闭集的并集称为 $F_\sigma$ 集，即若存在闭集序列 $\{F_n\}_{n=1}^\infty$，使得 $E = \bigcup_{n=1}^\infty F_n$，则 $E$ 为 $F_\sigma$ 集。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+利用上述定义证明欧式空间（原文如此）中的闭集是 $G_\delta$ 集；
+\end{examq}
+\begin{examans}
+证明：设 $F \subset \R^d$ 为任意闭集。对于任意正整数 $n$，定义集合：
+\[
+  O_n = \left\{x \in \R^d : d(x, F) < \frac{1}{n}\right\}
+\]
+其中 $d(x, F) = \inf_{y \in F} d(x, y)$。由于距离函数 $x \mapsto d(x, F)$ 是连续函数，所以作为开区间 $\bigl(-\infty, \frac{1}{n}\bigr)$ 的原像，$O_n$ 都是开集。显然，若 $x \in F$，则 $d(x, F) = 0 < \frac{1}{n}$，故 $F \subset O_n$，进而 $F \subset \bigcap_{n=1}^\infty O_n$。反之，若 $x \in \bigcap_{n=1}^\infty O_n$，则对任意 $n \in \N^+$，有 $d(x, F) < \frac{1}{n}$。令 $n \to \infty$，得到 $d(x, F) = 0$。因为 $F$ 是闭集，点到闭集的距离为 $0$ 意味着点在闭集内，故 $x \in F$。因此 $F = \bigcap_{n=1}^\infty O_n$。由定义可知，闭集 $F$ 是一系列开集 $O_n$ 的可数交，故 $F$ 是 $G_\delta$ 集。\hfill$\square$
+\end{examans}
+
+\item
+\begin{examq}
+求证：$E$ 可测当且仅当存在 $F_\sigma$ 集 $F \subset E$ 使得 $m_*(E \setminus F) = 0$。
+\end{examq}
+\begin{examans}
+证明：充分性（$\Leftarrow$）：已知存在 $F_\sigma$ 集 $F \subset E$ 满足 $m_*(E \setminus F) = 0$。因为 $F_\sigma$ 集是可数个闭集的并，而闭集是 Borel 集从而 Lebesgue 可测，故 $F$ 是可测集。又因为外测度 $m_*(E \setminus F) = 0$，由 Lebesgue 测度的完备性知 $E \setminus F$ 也是可测集。由于 $E = F \cup (E \setminus F)$，两个可测集的并依然可测，故 $E$ 是可测集。
+
+必要性（$\Rightarrow$）：已知 $E$ 可测。分两种情况讨论：情况一：$m(E) < \infty$。由 Lebesgue 测度的内正则性，对任意 $n \in \N^+$，存在闭集 $K_n \subset E$，使得 $m(E \setminus K_n) < \frac{1}{n}$。令 $F = \bigcup_{n=1}^\infty K_n$。显然 $F$ 是 $F_\sigma$ 集，且 $F \subset E$。因为 $E \setminus F \subset E \setminus K_n$，所以对任意 $n$，有 $m_*(E \setminus F) \le m(E \setminus K_n) < \frac{1}{n}$。令 $n \to \infty$ 得 $m_*(E \setminus F) = 0$。情况二：$m(E) = \infty$。令 $E_k = E \cap \{x \in \R^d : |x| \le k\}$。则每个 $E_k$ 都是有界可测集，且 $m(E_k) < \infty$。由情况一，对每个 $E_k$，存在 $F_\sigma$ 集 $F_k \subset E_k$ 使得 $m(E_k \setminus F_k) = 0$。令 $F = \bigcup_{k=1}^\infty F_k$。因为可数个 $F_\sigma$ 集的并仍是 $F_\sigma$ 集，故 $F$ 为 $F_\sigma$ 集，且 $F \subset E$。又因为 $E \setminus F = \bigl(\bigcup_{k=1}^\infty E_k\bigr) \setminus \bigl(\bigcup_{k=1}^\infty F_k\bigr) \subset \bigcup_{k=1}^\infty (E_k \setminus F_k)$。从而根据次可加性：$m_*(E \setminus F) \le \sum_{k=1}^\infty m(E_k \setminus F_k) = 0$。证明完毕。\hfill$\square$
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20 分）}
+\begin{enumerate}[label=(\arabic*).]
+\item
+\begin{examq}
+给出可测集 $E$ 上一列可测函数几乎处处收敛和依测度收敛的定义；
+\end{examq}
+\begin{examans}
+答：设 $\{f_n\}$ 是定义在可测集 $E$ 上的可测函数列，$f$ 是 $E$ 上的可测函数。
+\begin{itemize}
+  \item \textbf{几乎处处收敛 (converge a.e.)}：若使得 $\lim_{n \to \infty} f_n(x) \ne f(x)$ 不成立的点集是零测集（原文如此），即
+  \[
+    m\bigl(\{x \in E : \lim_{n \to \infty} f_n(x) \ne f(x)\}\bigr) = 0
+  \]
+  则称 $\{f_n\}$ 在 $E$ 上几乎处处收敛于 $f$。
+  \item \textbf{依测度收敛 (converge in measure)}：若对任意的 $\epsilon > 0$，都有
+  \[
+    \lim_{n \to \infty} m\bigl(\{x \in E : |f_n(x) - f(x)| \ge \epsilon\}\bigr) = 0
+  \]
+  则称 $\{f_n\}$ 在 $E$ 上依测度收敛于 $f$。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+举例并说明理由：存在可测函数列几乎处处收敛但不依测度收敛；
+\end{examq}
+\begin{examans}
+答：例子：设 $E = \R$，定义 $f_n(x) = \chi_{[n, n+1]}(x)$，即在区间 $[n, n+1]$ 上为 $1$，其余地方为 $0$ 的特征函数。理由：
+\begin{itemize}
+  \item \textbf{几乎处处收敛}：对于任意固定的实数 $x \in \R$，只要 $n > x$，区间 $[n, n+1]$ 就会移到 $x$ 的右侧，此时 $f_n(x) = 0$。因此对每一个点，都有 $\lim_{n \to \infty} f_n(x) = 0$。所以 $\{f_n\}$ 在 $\R$ 上处处（从而几乎处处）收敛于恒零函数 $f(x) \equiv 0$。
+  \item \textbf{不依测度收敛}：取固定值 $\epsilon = \frac{1}{2}$，则满足条件的点集 $\{x \in \R : |f_n(x) - 0| \ge \frac{1}{2}\} = [n, n+1]$。该区间的测度为 $m([n, n+1]) = 1$。显然，当 $n \to \infty$ 时，测度的极限为 $\lim_{n \to \infty} 1 = 1 \ne 0$。故 $\{f_n\}$ 不依测度收敛于 $0$。
+\end{itemize}
+\end{examans}
+
+\item
+\begin{examq}
+求证：若 $\{f_n\}_{n=1}^\infty$ 在 $\R$ 上依测度收敛于 $f$，且 $f_n \ge 0,\, a.e.$，则 $f \ge 0,\, a.e.$
+\end{examq}
+\begin{examans}
+证明：因为 $\{f_n\}$ 在 $\R$ 上依测度收敛于 $f$，由里斯 (F.\ Riesz) 定理，存在一个子列 $\{f_{n_k}\}$，使得该子列几乎处处收敛于 $f$。即存在零测集 $Z_0$，当 $x \notin Z_0$ 时，$\lim_{k \to \infty} f_{n_k}(x) = f(x)$。又已知对每个 $k$，$f_{n_k} \ge 0\ a.e.$，故存在零测集 $Z_k$，当 $x \notin Z_k$ 时，$f_{n_k}(x) \ge 0$。令 $Z = Z_0 \cup \bigl(\bigcup_{k=1}^\infty Z_k\bigr)$，则 $Z$ 是可数个零测集的并，仍是零测集（$m(Z) = 0$）。对任意 $x \in \R \setminus Z$，不仅有 $\lim_{k \to \infty} f_{n_k}(x) = f(x)$，且对所有 $k$ 都有 $f_{n_k}(x) \ge 0$。由数列极限的保号性，非负数列的极限必非负，得 $f(x) = \lim_{k \to \infty} f_{n_k}(x) \ge 0$。由于 $m(Z) = 0$，故 $f \ge 0,\, a.e.$ 证明完毕。\hfill$\square$
+\end{examans}
+\end{enumerate}
+
+\section*{三、（10 分）}
+\begin{examq}
+设 $E \subset \R$ 可测，且 $m(E) > 0$。求证：存在 $x_0 \in E$ 使得
+\[
+  \lim_{r \to 0^+} \frac{m\bigl(E \cap (x_0 - r, x_0 + r)\bigr)}{2r} = 1.
+\]
+\end{examq}
+\begin{examans}
+证明：考虑集合 $E$ 的特征函数 $\chi_E(x)$。因为 $E$ 是可测集，所以 $\chi_E(x)$ 是可测函数。且对于任何有界区间 $[a, b]$，$\int_a^b |\chi_E(x)|\dd x \le b - a < \infty$，故 $\chi_E$ 是局部可积的。根据 Lebesgue 微分定理（又称 Lebesgue 密度定理），对于几乎所有的 $x \in \R$，有：
+\[
+  \lim_{r \to 0^+} \frac{1}{2r} \int_{x-r}^{x+r} \chi_E(t)\dd t = \chi_E(x)
+\]
+在上式中，积分项 $\int_{x-r}^{x+r} \chi_E(t)\dd t$ 的几何意义正是相交区域的测度 $m\bigl(E \cap (x - r, x + r)\bigr)$。因此：
+\[
+  \lim_{r \to 0^+} \frac{m\bigl(E \cap (x - r, x + r)\bigr)}{2r} = \chi_E(x) \qquad a.e.\ x \in \R
+\]
+令 $Z$ 为上述等式不成立的点集，由定理知 $m(Z) = 0$。已知 $m(E) > 0$，因此集合 $E \setminus Z$ 绝不可能为空集（否则 $E \subset Z$，会导致 $m(E) \le m(Z) = 0$，产生矛盾）。所以，必然存在一个点 $x_0 \in E \setminus Z$。因为 $x_0 \in E$，所以 $\chi_E(x_0) = 1$。又因为 $x_0 \notin Z$，上述极限等式在 $x_0$ 处成立，代入得：
+\[
+  \lim_{r \to 0^+} \frac{m\bigl(E \cap (x_0 - r, x_0 + r)\bigr)}{2r} = \chi_E(x_0) = 1
+\]
+证明完毕。\hfill$\square$
+\end{examans}
+
+\section*{四、（10 分）}
+\begin{examq}
+设 $f$ 是可测集 $E \subset \R^d$ 上的可测函数，且 $f \ge 0$ 且 $\int_E f\dd x < \infty$。求证：对任意 $\epsilon > 0$，存在可测集 $A \subset E$，满足 $m(A) < \infty$ 且
+\[
+  \int_A f \ge \int_E f - \epsilon.
+\]
+\end{examq}
+\begin{examans}
+证明：对于每个正整数 $n \in \N^+$，构造集合序列：
+\[
+  A_n = \{x \in E : |x| \le n \text{ 且 } f(x) \le n\}
+\]
+显然 $A_n \subset E$ 都是可测集。因为 $A_n$ 被包含在半径为 $n$ 的有界球 $B(0, n)$ 内，所以其测度显然有限，即 $m(A_n) \le m\bigl(B(0, n)\bigr) < \infty$。
+
+相应地，定义可测函数序列 $g_n(x) = f(x)\chi_{A_n}(x)$。由于集合序列是递增的（$A_n \subset A_{n+1}$），且已知 $f \ge 0$，因此函数序列也具有单调递增性，即对任意 $x \in E$，有：
+\[
+  0 \le g_1(x) \le g_2(x) \le \cdots \le g_n(x) \le \cdots
+\]
+下面考虑 $g_n(x)$ 的逐点极限：
+\begin{itemize}
+  \item 若 $f(x) < \infty$，当 $n$ 充分大时（满足 $n \ge |x|$ 且 $n \ge f(x)$），点 $x$ 必属于 $A_n$，此时 $g_n(x) = f(x)$。
+  \item 若 $f(x) = \infty$，则对所有 $n$ 都有 $g_n(x) = 0$。但由于已知 $\int_E f\dd x < \infty$，函数值等于无穷大的点集 $\{x \in E : f(x) = \infty\}$ 必须是零测集。
+\end{itemize}
+因此，在 $E$ 上几乎处处有 $\lim_{n \to \infty} g_n(x) = f(x)\ a.e.$
+
+由实分析中的\textbf{单调收敛定理 (Monotone Convergence Theorem)}，单调非负函数序列的积分与极限可以交换：
+\[
+  \lim_{n \to \infty} \int_{A_n} f(x)\dd x = \lim_{n \to \infty} \int_E g_n(x)\dd x = \int_E f(x)\dd x
+\]
+因为已知 $\int_E f\dd x < \infty$（即为一个有限实数），根据数列极限的定义，对于任意给定的 $\epsilon > 0$，必然存在一个足够大的正整数 $N$，使得：
+\[
+  \int_E f\dd x - \int_{A_N} f\dd x < \epsilon \implies \int_{A_N} f\dd x > \int_E f\dd x - \epsilon
+\]
+取可测集 $A = A_N$，则 $A \subset E$ 且 $m(A) < \infty$，且满足 $\int_A f \ge \int_E f - \epsilon$。证明完毕。\hfill$\square$
+\end{examans}
+
+\section*{五、（10 分）}
+\begin{examq}
+设 $f \in L^1(\R)$ 满足
+\[
+  \limsup_{h \to 0} \int_{\R} \left|\frac{f(x+h) - f(x)}{h}\right|\dd x = 0.
+\]
+求证：$f$ 在 $\R$ 上几乎处处为零。
+\end{examq}
+\begin{examans}
+证明：任取两个实数 $a, b \in \R$（设 $a < b$），构造如下积分：
+\[
+  I_h = \int_a^b \frac{f(x+h) - f(x)}{h}\dd x
+\]
+由于 $f \in L^1(\R)$，利用积分的线性性质及变量代换，可以将上述积分项进行平移拆分：
+\[
+  I_h = \frac{1}{h}\int_a^b f(x+h)\dd x - \frac{1}{h}\int_a^b f(x)\dd x = \frac{1}{h}\int_b^{b+h} f(x)\dd x - \frac{1}{h}\int_a^{a+h} f(x)\dd x
+\]
+根据 Lebesgue 微分定理，可积函数在几乎所有点的导数（原文如此）等于其本身。因此，除去一个零测集 $Z$ 之外，若选取 $a, b \notin Z$，当 $h \to 0$ 时，上式右端的两个平均积分值分别收敛于函数在 $b$ 和 $a$ 处的取值：
+\[
+  \lim_{h \to 0} I_h = f(b) - f(a)
+\]
+另一方面，我们对 $I_h$ 放大积分区域到整个实轴 $\R$，并套入绝对连续放大（原文如此）：
+\[
+  |I_h| \le \int_a^b \left|\frac{f(x+h) - f(x)}{h}\right|\dd x \le \int_{\R} \left|\frac{f(x+h) - f(x)}{h}\right|\dd x
+\]
+根据题目给出的已知条件，当 $h \to 0$ 时，最右边项的上极限为 $0$。由夹逼准则可知：
+\[
+  \lim_{h \to 0} I_h = 0
+\]
+两相触通（原文如此），对于任意满足 $a, b \notin Z$ 的点（几乎处处），都有：
+\[
+  f(b) - f(a) = 0 \implies f(b) = f(a) = C \quad \text{（$C$ 为常数）}
+\]
+这说明函数 $f(x)$ 在 $\R$ 上几乎处处等于一个常数 $C$。然而已知 $f \in L^1(\R)$ 保证了 $\int_{\R} |f(x)|\dd x < \infty$。若常数 $C \ne 0$，则 $\int_{\R} |C|\dd x = \infty$ 必发散矛盾。因此必然有 $C = 0$，即 $f(x) = 0,\, a.e.$ 证明完毕。\hfill$\square$
+\end{examans}
+
+\section*{六、（15 分）}
+\begin{enumerate}[label=(\arabic*).]
+\item
+\begin{examq}
+给出区间 $[a, b]$ 上绝对连续函数的定义。
+\end{examq}
+\begin{examans}
+答：函数 $f$ 定义在 $[a, b]$ 上。如果对于任意给定的 $\epsilon > 0$，都存在 $\delta > 0$，使得对于 $[a, b]$ 中任意有限个互不相交的开区间 $(a_1, b_1), (a_2, b_2), \dots, (a_n, b_n)$，只要它们的长度之和满足 $\sum_{i=1}^n (b_i - a_i) < \delta$，就有
+\[
+  \sum_{i=1}^n |f(b_i) - f(a_i)| < \epsilon
+\]
+则称函数 $f$ 在 $[a, b]$ 上是绝对连续的。
+\end{examans}
+
+\item
+\begin{examq}
+若 $f$ 是 $[a, b]$ 上的连续实值有界变差函数，且
+\[
+  \int_a^b f'(x)\dd x = f(b) - f(a).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item $f$ 在 $[a, b]$ 上是否绝对连续？请给出证明或举出反例并说明理由。
+  \item 若另外假设 $f$ 在 $[a, b]$ 上单调递增，求证 $f$ 绝对连续。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{(a)}\quad 答：否，不一定绝对连续。反例：利用区间 $[0, 1]$ 上的康托函数 (Cantor function) $C(x)$。已知 $C(x)$ 在 $[0, 1]$ 上连续且单调递增，具有有界变差，且满足 $C(0) = 0,\, C(1) = 1$。最关键的是，$C'(x) = 0,\, a.e.$ 且 $C(x)$ 并非绝对连续。我们在区间 $[0, 2]$ 上拼接构造函数 $f(x)$ 如下：
+\[
+  f(x) = \begin{cases}
+    C(x), & x \in [0, 1] \\
+    C(2 - x), & x \in (1, 2]
+  \end{cases}
+\]
+理由：1) $f(x)$ 在 $[0, 2]$ 上连续（因为在分界点 $x = 1$ 处左极限和右极限皆为 $C(1) = 1$）。2) $f(x)$ 是有界变差函数：在 $[0, 1]$ 递增变差为 $1$，在 $[1, 2]$ 递减变差为 $1$，总变差为 $2$。3) 几乎处处求导可得 $f'(x) = 0,\, a.e.\ x \in [0, 2]$。因此 $\int_0^2 f'(x)\dd x = 0$。而端点增量 $f(2) - f(0) = C(0) - C(0) = 0$。完美满足条件 $\int_0^2 f'(x)\dd x = f(2) - f(0)$。4) 然而 $f(x)$ 在 $[0, 2]$ 上不绝对连续，否则它在子区间 $[0, 1]$ 上也应绝对连续，这与康托函数不绝对连续相矛盾。
+
+\medskip
+\noindent\textbf{(b)}\quad 证明：对于单调递增函数 $f$，由微积分基本定理的推广知：$f'(x)$ 几乎处处存在、非负且勒贝格可积。并且，在任意子区间上，导数的积分总是被函数值的端点增量所控制。任取一个点 $x \in [a, b]$，我们在区间 $[a, x]$ 和 $[x, b]$ 上分别列出该不等式关系：
+\[
+  \int_a^x f'(t)\dd t \le f(x) - f(a) \qquad \text{以及} \qquad \int_x^b f'(t)\dd t \le f(b) - f(x)
+\]
+将上述两个非负不等式相加，可以得到：
+\[
+  \int_a^b f'(t)\dd t = \int_a^x f'(t)\dd t + \int_x^b f'(t)\dd t \le \bigl(f(x) - f(a)\bigr) + \bigl(f(b) - f(x)\bigr) = f(b) - f(a)
+\]
+即总积分形式：$\int_a^b f'(t)\dd t \le f(b) - f(a)$。但根据题目已知给定的条件，该式严格取等号，即 $\int_a^b f'(t)\dd t = f(b) - f(a)$。基于非负各项的加和性，如果前面两个分支不等式中有任何一个是严格的“小于号”，两项相加后就必然导致总体严格小于 $f(b) - f(a)$，从而引发矛盾。因此，对于任意选取的 $x \in [a, b]$，分支不等式必须全部严格取等号，即：
+\[
+  \int_a^x f'(t)\dd t = f(x) - f(a) \implies f(x) = f(a) + \int_a^x f'(t)\dd t
+\]
+由于 $f'(t)$ 是一个 $L^1$ 可积函数，上式表明 $f(x)$ 可以表示为一个可积函数的变上限积分加上一个常数。由变上限积分的经典性质，任何可积函数的变上限积分必为绝对连续函数。故 $f$ 在 $[a, b]$ 上绝对连续。证明完毕。\hfill$\square$
+\end{examans}
+\end{enumerate}
+
+\section*{七、（15 分）}
+\begin{examq}
+设 $\{f_n\}_{n=1}^\infty,\, f$ 为 $\R$ 上可测函数，若 $f_n \to f,\, a.e.$，且
+\[
+  \int_{\R} |x||f_n(x)|\dd x \le 100, \qquad \int_{\R} |f_n(x)|^2\dd x \le 100, \qquad \forall n \in \N.
+\]
+求证：
+\begin{enumerate}[label=(\arabic*).]
+  \item 对任意 $n \in \N$，$f_n$ 在 $\R$ 上可积；
+  \item $f$ 在 $\R$ 上可积；
+  \item $\displaystyle\lim_{n \to +\infty} \int_{\R} |f_n - f|\dd x = 0$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{(1).}\quad 证明：将全实轴积分域划分为内部有界区间 $A = [-1, 1]$ 和外部区域 $B = \R \setminus [-1, 1]$ 两部分。对于内部区域 $A$，利用柯西-施瓦茨 (Cauchy-Schwarz) 不等式：
+\[
+  \int_A |f_n(x)|\dd x = \int_A |f_n(x)| \cdot 1\dd x \le \left(\int_A |f_n(x)|^2\dd x\right)^{\frac{1}{2}} \left(\int_A 1^2\dd x\right)^{\frac{1}{2}}
+\]
+由题意，$\int_A |f_n(x)|^2\dd x \le \int_{\R} |f_n(x)|^2\dd x \le 100$，且区间长度 $m(A) = 2$，故：
+\[
+  \int_A |f_n(x)|\dd x \le \sqrt{100} \cdot \sqrt{2} = 10\sqrt{2}
+\]
+对于外部区域 $B$，由于对所有点均满足 $|x| > 1$，从而有 $1 < |x|$，可直接放大：
+\[
+  \int_B |f_n(x)|\dd x \le \int_B |x||f_n(x)|\dd x \le \int_{\R} |x||f_n(x)|\dd x \le 100
+\]
+将两部分合并相加，得到总体积分控制：
+\[
+  \int_{\R} |f_n(x)|\dd x = \int_A |f_n(x)|\dd x + \int_B |f_n(x)|\dd x \le 10\sqrt{2} + 100 < \infty
+\]
+故对任意 $n \in \N$，$f_n \in L^1(\R)$，即 $f_n$ 在 $\R$ 上可积。\hfill$\square$
+
+\medskip
+\noindent\textbf{(2).}\quad 证明：已知 $f_n \to f,\, a.e.$，由法图 (Fatou) 引理，函数极限的积分受限于积分的下极限：
+\begin{align*}
+  \int_{\R} |f(x)|^2\dd x &= \int_{\R} \liminf_{n \to \infty} |f_n(x)|^2\dd x \le \liminf_{n \to \infty} \int_{\R} |f_n(x)|^2\dd x \le 100 \\
+  \int_{\R} |x||f(x)|\dd x &= \int_{\R} \liminf_{n \to \infty} |x||f_n(x)|\dd x \le \liminf_{n \to \infty} \int_{\R} |x||f_n(x)|\dd x \le 100
+\end{align*}
+由此可见，极限函数 $f$ 完美继承了与 $f_n$ 完全相同的两个积分控制上界。接下来，直接套用与第 (1) 问完全一致的区间拆分放缩法（即分别在 $[-1, 1]$ 和外部放大），即可得出：
+\[
+  \int_{\R} |f(x)|\dd x \le 10\sqrt{2} + 100 < \infty
+\]
+故 $f$ 在 $\R$ 上同样是勒贝格可积的。\hfill$\square$
+
+\medskip
+\noindent\textbf{(3).}\quad 证明：对任意给定的 $\epsilon > 0$，我们通过将积分域作“三段式”拆分，利用基础的叶戈罗夫 (Egorov) 定理来严谨证明。
+
+\textbf{第一步：控制无穷远处的尾部区域积分}\quad 当 $|x| > M$ 时，显然有 $\frac{|x|}{M} > 1$。我们可以把尾部积分扣住：
+\[
+  \int_{|x|>M} |f_n(x)|\dd x \le \int_{|x|>M} \frac{|x|}{M}|f_n(x)|\dd x \le \frac{1}{M}\int_{\R} |x||f_n(x)|\dd x \le \frac{100}{M}
+\]
+同理，对极限函数 $f$ 也有 $\int_{|x|>M} |f(x)|\dd x \le \frac{100}{M}$。为此，我们只需挑选一个足够大的截断常数 $M$，使得 $\frac{200}{M} < \frac{\epsilon}{3}$。此时，令无穷远区域为 $I^c = \R \setminus [-M, M]$，则对所有 $n$ 恒有：
+\[
+  \int_{I^c} |f_n - f|\dd x \le \int_{I^c} |f_n|\dd x + \int_{I^c} |f|\dd x \le \frac{200}{M} < \frac{\epsilon}{3}
+\]
+
+\textbf{第二步：在有限区间上利用 Egorov 定理剥离“坏集”}\quad 考虑核心有限区间 $I = [-M, M]$，其测度 $m(I) = 2M < \infty$。在此区间上已知 $f_n \to f,\, a.e.$ 由 Egorov 定理，对任意小的正数 $\delta > 0$，存在一个“坏子集” $E_\delta \subset I$，其测度满足 $m(E_\delta) < \delta$，且在剩余的“好集” $I \setminus E_\delta$ 上 $f_n$ 一致收敛于 $f$。我们先来估计坏集 $E_\delta$ 上的积分。利用 Cauchy-Schwarz 不等式：
+\[
+  \int_{E_\delta} |f_n|\dd x \le \left(\int_{E_\delta} |f_n|^2\dd x\right)^{\frac{1}{2}}\bigl(m(E_\delta)\bigr)^{\frac{1}{2}} \le \sqrt{100} \cdot \sqrt{\delta} = 10\sqrt{\delta}
+\]
+同理可得 $\int_{E_\delta} |f|\dd x \le 10\sqrt{\delta}$。因此坏集上的积分为 $\int_{E_\delta} |f_n - f|\dd x \le 20\sqrt{\delta}$。现在我们只需让 $\delta$ 足够小，使其满足 $20\sqrt{\delta} < \frac{\epsilon}{3}$ 即可。
+
+\textbf{第三步：控制好集上的一致收敛积分}\quad 在固定好的区域 $I \setminus E_\delta$ 上，由于 $f_n \to f$ 是一致收敛的，根据定义，必然存在一个正整数 $N$，当 $n > N$ 时，对该区域内的所有 $x$，都有：
+\[
+  |f_n(x) - f(x)| < \frac{\epsilon}{3 \cdot 2M}
+\]
+因此，在这部分面积上的积分为：
+\[
+  \int_{I \setminus E_\delta} |f_n - f|\dd x \le \frac{\epsilon}{6M} \cdot m(I \setminus E_\delta) \le \frac{\epsilon}{6M} \cdot 2M = \frac{\epsilon}{3}
+\]
+
+\textbf{总结：}综上所述，对于任意指定的 $\epsilon > 0$，只要 $n > N$，将整体积分拆成三块：
+\[
+  \int_{\R} |f_n - f|\dd x = \int_{I^c} |f_n - f|\dd x + \int_{E_\delta} |f_n - f|\dd x + \int_{I \setminus E_\delta} |f_n - f|\dd x
+\]
+\[
+  \int_{\R} |f_n - f|\dd x < \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon
+\]
+根据极限的定义，结论得证：$\lim_{n \to \infty} \int_{\R} |f_n - f|\dd x = 0$。\hfill$\square$
+\end{examans}
+
+\end{document}

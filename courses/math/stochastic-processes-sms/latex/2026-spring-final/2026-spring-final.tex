@@ -1,0 +1,163 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期随机过程期末试卷}
+
+\section*{一、【15 分】}
+\begin{examq}
+Let $N_t, t \ge 0$ be a Poisson process of rate $\lambda$. $N_t$ denotes the number of customers who arrive at a certain supermarket by time $t$. Suppose that the probability that a customer buys something from the supermarket is $\frac{2}{3}$. Let $\widetilde{N}_t$ denote the number of customers who buy something from the supermarket by time $t$. Determine the probability $P(\widetilde{N}_t = k)$.
+\end{examq}
+
+\section*{二、【30 分】}
+\begin{examq}
+Let $\{B_t\}_{t \ge 0}$ be a Brownian motion started from $0$.
+\begin{enumerate}[label=(\roman*)]
+\item Prove
+\[
+\lim_{t \to \infty} \frac{B_t}{t} = 0
+\]
+almost surely.
+\item Define the stopping time
+\[
+T = \inf\{t \ge 0; B_t \le 2t - 2\}.
+\]
+Explain why $T < \infty$ almost surely.
+\item For $\lambda > 0$, determine the Laplace transform
+\[
+E[\exp(-\lambda T)].
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{三、【15 分】}
+\begin{examq}
+Let $\{X_t, t \ge 0\}$ be an adapted process with continuous paths on a filtered probability space $(\Omega, \mathcal{F}, \mathcal{F}_t, P)$. Let $T$ be a finite stopping time. Show that $X_T$ is $\mathcal{F}_T$-measurable.
+\end{examq}
+
+\section*{四、【15 分】}
+\begin{examq}
+Let $\{X_t\}_{t \in [0,\infty)}$ be an $(\mathcal{F}_t)$-nonnegative supermartingale with right continuous paths. Prove that as $t \to \infty$, $X_t$ converges almost surely to a random variable $X_\infty$, and moreover
+\[
+E[X_\infty \mid \mathcal{F}_t] \le X_t, \quad t \ge 0.
+\]
+\end{examq}
+
+\section*{五、【25 分】}
+\begin{examq}
+Let $B = (B_t)_{t \ge 0}$ be a Brownian motion and define $X_t = |B_t|, t \ge 0$. For $t > 0$, we set
+\[
+p_t(z) = \frac{1}{\sqrt{2\pi t}}\exp\!\left(-\frac{z^2}{2t}\right), \quad z \in \R.
+\]
+For a bounded measurable function $f$ on $\R_+$, define the operator
+\[
+Q_t f(x) = \int_0^\infty (p_t(y - x) + p_t(y + x))f(y)\dd y, \quad x \ge 0,
+\]
+and $Q_0 f = f$. Let
+\[
+\mathcal{F}_t = \sigma(B_u, u \le t).
+\]
+Prove that $(X_t)_{t \ge 0}$ is a Markov process with respect to the filtration $(\mathcal{F}_t)_{t \ge 0}$ with the transition semigroup $(Q_t)_{t \ge 0}$, namely
+\[
+E[f(X_{t+s}) \mid \mathcal{F}_s] = Q_t f(X_s)
+\]
+for any bounded function $f$ on $\R_+$.
+\end{examq}
+
+\end{document}

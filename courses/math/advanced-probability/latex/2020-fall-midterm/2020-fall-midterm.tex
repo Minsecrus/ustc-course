@@ -1,0 +1,151 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期高等概率论期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+(10 points) Let $f$ be a mapping between two measurable spaces $(\Omega, \mathcal{F})$ and $(\mathbb{R}, \mathcal{B})$. Show that if $\mathcal{A}$ generates the $\sigma$-field $\mathcal{B}$, then $f^{-1}\mathcal{A} = \{f^{-1}A; A \in \mathcal{A}\}$ generates the $\sigma$-field $f^{-1}\mathcal{B}$.
+\end{examq}
+
+\item
+\begin{examq}
+(10 points) Let $\mu$ be a finite measure on $(\mathbb{R}, \mathcal{R})$ and $F(x) = \mu((-\infty, x])$. Show that
+\[
+\int (F(x+c) - F(x))\dd x = c\mu(\mathbb{R}).
+\]
+\end{examq}
+
+\item
+\begin{examq}
+(10 points) Let $X_1, X_2, \ldots$ be uncorrelated with $EX_n = \mu_n$ and $\operatorname{var}(X_n)/n \to 0$ as $n \to \infty$. Let $S_n = X_1 + \cdots + X_n$ and $\nu_n = ES_n/n$. Show that as $n \to \infty$, $S_n/n - \nu_n \to 0$ in $L^2$ and in probability.
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Let $X_1, X_2, \ldots$ be independent Poisson random variables with $EX_n = \lambda_n \in (0, \infty)$, and let $S_n = X_1 + \cdots + X_n$. Show that if $\sum_n \lambda_n = \infty$, then as $n \to \infty$, $S_n/ES_n \to 1$ a.s.
+\end{examq}
+
+\item
+\begin{examq}
+(15 points) Suppose the $n$th light bulb burns for an amount of time $X_n$ and then remains burned out for time $Y_n$ before being replaced. Suppose the $X_n, Y_n$ are positive and independent with the $X$'s having the common distribution $F$ and the $Y$'s having the common distribution $G$, both of which have finite mean. Let $R_t$ be the amount of time in $[0, t]$ that we have a working light bulb. Show that as $t \to \infty$, $R_t/t \to EX_1/(EX_1 + EY_1)$ a.s.
+\end{examq}
+
+\item
+\begin{examq}
+(20 points) Let $X, X_1, X_2, \ldots$ be a sequence of i.i.d.\ random variables and let $B$ be a Borel set in $\mathbb{R}$ such that $0 < P(X \in B) < 1$. Define $N$ to be the first index $n$ such that $X_n \in B$ if there is at least one such index, and $N = \infty$ if there is no such index. Then for any $\omega \in \Omega$ such that $N(\omega) < \infty$, define that $X_N(\omega) = X_{N(\omega)}(\omega)$. First show that $N < \infty$ a.s.\ Then show that $X_N$ has the same distribution as $X$ conditioned to belong to $B$, that is, for any Borel set $B'$ in $\mathbb{R}$ such that $B' \subset B$,
+\[
+P(X_N \in B') = P(X \in B' \mid X \in B) = \frac{P(X \in B')}{P(X \in B)}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+(10 points) Let $X_1, X_2, \ldots$ be a sequence of independent random variables in $L^2$. Recall that the metric space $L^2$ is complete. Show that $\sum_n X_n$ converges in $L^2$ if and only if $\sum_n EX_n$ and $\sum_n \operatorname{var}(X_n)$ both converge.
+\end{examq}
+
+\item
+\begin{examq}
+(10 points) Construct a sequence of independent random variables $X_1, X_2, \ldots$ in $L^2$, such that $\sum_n X_n$ converges in $L^2$ but not a.s.\ \ExamErrata{原题有误：对于独立随机变量列，由第 7 题可知若 $\sum_n X_n$ 在 $L^2$ 中收敛，则 $\sum_n EX_n$ 与 $\sum_n \operatorname{var}(X_n)$ 均收敛，再由 Kolmogorov 双级数定理必有 $\sum_n X_n$ 几乎处处收敛，故不存在满足条件的例子；疑为将“不相关”误写为“独立”，或将 $L^2$ 收敛与 a.s.\ 收敛写反}
+\end{examq}
+\end{enumerate}
+
+\end{document}

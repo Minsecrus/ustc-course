@@ -1,0 +1,165 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年秋季学期贝叶斯分析期末试卷}
+
+\begin{enumerate}[label=\textbf{\chinese*、},leftmargin=*,itemsep=10pt]
+\item
+\begin{examq}
+（10 分）简答以下问题：
+\begin{enumerate}[label=(\arabic*)]
+\item 已知正态总体 $N(\theta, 1)$ 下一组容量为 $16$ 的样本均值为 $0.1$，$\theta$ 的先验分布取为无信息先验，则 $\theta$ 的 $95\%$ 置信区间与 $95\%$ 可信区间分别是多少？如何解释这两者的意义。
+\item 解释显著性检验方法和贝叶斯假设检验的差异。
+\item 解释贝叶斯变分法算法特点。
+\item 解释贝叶斯因子的优缺点。
+\item 解释先验敏感性分析的目的。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设 $X = (X_1, \dots, X_n)$ 为来自正态分布 $N(\theta, \sigma^2)$ 的简单样本，试在下述两种先验下求 $\theta$ 的后验密度：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\theta, \sigma^2)$ 的先验分布为 Jeffreys 先验；
+\item $(\theta, \sigma^2)$ 的先验分布为正态-逆伽马先验，即 $\theta \mid \sigma^2 \sim N(\theta_0, k\sigma^2)$，$\sigma^2 \sim IG(a, b)$，其中 $\theta_0, k, a, b$ 为已知参数，$IG(a, b)$ 表示逆伽马分布，密度为 $\frac{b^a}{\Gamma(a)} x^{-a-1} \exp\!\left(-\frac{b}{x}\right)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（30 分）设二项总体 $B(1, \theta)$ 的一组容量为 $n$ 的简单样本之和为 $T$，先验分布 $\pi$ 为 $\operatorname{Beta}(0.5, 0.5)$，其中 $\operatorname{Beta}(a, b)$ 的密度为 $f(x) = \frac{1}{B(a, b)} x^{a-1}(1 - x)^{b-1}$。试
+\begin{enumerate}[label=(\arabic*)]
+\item 求后验最大众数（MAP）估计 $\hat{\theta}$，并证明其具有后验相合性。
+\item 求 $\theta$ 的 $1 - \alpha$ 可信区间，并解释其与置信区间的区别。
+\item 在加权平方损失 $L(\theta, a) = (\theta - a)^2 / [\theta(1 - \theta)]$ 下求 $\theta$ 的贝叶斯估计。
+\item 对假设检验问题 $H_0 : \theta \le 0.4 \leftrightarrow H_1 : \theta > 0.4$，如果 $n = 150$，$T = 65$，写出通过 MCMC 计算检验问题的贝叶斯因子的算法。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设观测 $Y$ 服从指数分布 $\operatorname{Exp}(1/\beta)$（即均值为 $\beta$ 的指数分布），且一次观测值为 $5.2$。若我们有先验知识 $\beta > 1$。考虑 $\theta = 1/\beta$，试
+\begin{enumerate}[label=(\arabic*)]
+\item 给出 $\theta$ 的一个合理先验。如果我们相信 $\beta$ 的先验均值在 $10$ 附近（非常有可能在 $5$--$15$ 之间），给出 $\theta$ 先验分布中超参数的合理值。
+\item 使用 Beta 分布 $q(\theta_{\mathrm{propose}} \mid \theta_{\mathrm{curr}}) = \operatorname{Beta}(a_{\mathrm{curr}}, b_{\mathrm{curr}})$ 作为提议分布，其中
+\begin{align*}
+a_{\mathrm{curr}} &= \left(\frac{1 - \theta_{\mathrm{curr}}}{V} - \frac{1}{\theta_{\mathrm{curr}}}\right)(\theta_{\mathrm{curr}})^2, \\
+b_{\mathrm{curr}} &= \left(\frac{1 - \theta_{\mathrm{curr}}}{V} - \frac{1}{\theta_{\mathrm{curr}}}\right)\theta_{\mathrm{curr}}(1 - \theta_{\mathrm{curr}}),
+\end{align*}
+$\theta_{\mathrm{curr}}$ 为链的当前值，$V = k\theta_{\mathrm{curr}}(1 - \theta_{\mathrm{curr}})$（$0 < k < 1$ 为选定的常数）。写出从 $\theta$ 后验分布进行 MCMC 抽样的 Metropolis--Hastings 算法。
+\item 若 (2) 中的接受概率过高或过低，如何调整算法。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）肺纤维化是一种由肺部瘢痕形成而引起的病因不明，治愈方法不明的疾病。肺活量（FVC）计量值被用来评估患者的肺功能。在一项研究中，176 名患者在 1--2 年内进行了多次随访，随访时记录了患者 ID，随访周数和 FVC 测量值。每位患者在第 $-12$ 周至 $133$ 周内的特定周进行了 $9$ 次随访，FVC 呈现明显的随随访时间线性下降趋势。感兴趣的问题是预测患者在 $[-12, 133]$ 内任意周的 FVC 值及 $95\%$ 预测区间。
+\begin{enumerate}[label=(\arabic*)]
+\item 假设每位患者的 FVC 值服从正态分布，试写出此问题的贝叶斯层次模型，解释所提模型的动机与合理性。
+\item 写出所提模型下求 FVC 预测值及 $95\%$ 预测区间的 MCMC 计算算法。
+\item 给出所提 MCMC 算法的收敛性诊断方法。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{附录}
+上分位数：$u_{0.025} = 1.96$，$u_{0.05} = 1.64$。
+
+\end{document}

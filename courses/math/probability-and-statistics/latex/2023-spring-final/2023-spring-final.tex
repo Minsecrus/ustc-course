@@ -1,0 +1,394 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2023 年春季学期概率论与数理统计期末试卷}
+
+\section*{一、填空题或单选题（30 分，每小题 3 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设 $A$ 和 $B$ 是一随机试验的两个互斥结果，且 $\mathrm{P}(A)=p, \mathrm{P}(B)=q, 0 < p+q \le 1$. 现独立重复这一试验时，则结果 $A$ 比 $B$ 先出现的概率为\underline{\hspace{2cm}}.
+\end{examq}
+\begin{examans}
+$\dfrac{p}{p+q}$.
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 的概率密度函数 $f(x)$ 满足 $f(2+x)=f(2-x)$ 及 $\int_0^2 f(x)\dd x = 0.3$，则 $\mathrm{P}(X \le 0) = (\qquad)$
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+(A) $0.1$ & (B) $0.2$ & (C) $0.3$ & (D) $0.4$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B.
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 和 $Y$ 分别为离散型和连续型随机变量且相互独立. 则 $X+Y$ 的类型为（\qquad）.
+
+\begin{tabular}{@{}l@{\hspace{2em}}l@{\hspace{2em}}l@{\hspace{2em}}l@{}}
+(A) 连续型 & (B) 离散型 & (C) 非离散型也非连续型 & (D) 以上皆有可能
+\end{tabular}
+\end{examq}
+\begin{examans}
+A.
+\end{examans}
+
+\item
+\begin{examq}
+掷一枚均匀的骰子，欲使 $1$ 至 $6$ 点均出现至少一次，则平均需要掷\underline{\hspace{2cm}}次.
+\end{examq}
+\begin{examans}
+$14.7$.
+\end{examans}
+
+\item
+\begin{examq}
+在单位圆盘上独立地随机取两点 $A$ 和 $B$，则以 $A$ 为圆心，线段 $AB$ 为半径的圆完全落在该单位圆盘内的概率是（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+(A) $\dfrac{1}{2}$ & (B) $\dfrac{1}{3}$ & (C) $\dfrac{1}{4}$ & (D) $\dfrac{1}{6}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+D.
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 是来自指数总体 $\operatorname{Exp}(2)$ 的一组简单随机样本，则当 $n \to \infty$ 时，统计量 $Y_n = \sum_{i=1}^n X_i^2 / n$ 依概率收敛到（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+(A) $\dfrac{1}{2}$ & (B) $\dfrac{1}{4}$ & (C) $2$ & (D) $4$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A.
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, X_3, X_4, X_5$ 是来自正态总体 $N(0, \sigma^2)$ 的一组简单随机样本，若统计量 $T = a(X_1 + X_2) / \sqrt{X_3^2 + X_4^2 + X_5^2}$ 服从 $t$ 分布，则常数 $a = (\qquad)$
+
+\begin{tabular}{@{}*{4}{p{0.22\textwidth}}@{}}
+(A) $\dfrac{1}{2}$ & (B) $\dfrac{\sqrt{2}}{2}$ & (C) $\dfrac{\sqrt{6}}{2}$ & (D) $\dfrac{\sqrt{6}}{6}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+C.
+\end{examans}
+
+\item
+\begin{examq}
+已知一批零件的长度 $X$（单位：$\mathrm{cm}$）服从正态分布，从中随机抽取 $25$ 个零件，得到样本的平均长度为 $36\,\mathrm{cm}$，样本方差为 $4\,\mathrm{cm}^2$，则总体均值 $\mathrm{E}X$ 的置信水平为 $0.95$ 的置信区间为\underline{\hspace{3cm}}（精确到小数点后三位）.
+\end{examq}
+\begin{examans}
+$(35.174, 36.826)$.
+\end{examans}
+
+\item
+\begin{examq}
+从电信公司用户每月话费账单中随机抽取 $25$ 张，算得平均消费为 $32.8$ 元，标准差为 $20.8$ 元. 设用户每月话费服从均值为 $\mu$ 的正态分布，对假设检验 $H_0:\mu \le 30 \leftrightarrow H_1:\mu > 30$，则在显著性水平 $\alpha = 0.5$\ExamErrata{疑为 $\alpha = 0.05$，参见附录所给 $t_{24}(0.05)=1.711$}下我们\underline{\hspace{2cm}}拒绝原假设（填“可以”或“不能”）.
+\end{examq}
+\begin{examans}
+不能.\ExamErrata{若按原卷 $\alpha = 0.5$，临界值 $t_{24}(0.5)=0$，而检验统计量 $t = \frac{32.8-30}{20.8/5} \approx 0.673 > 0$，应拒绝原假设；此处参考答案对应 $\alpha = 0.05$，此时 $t \approx 0.673 < t_{24}(0.05) = 1.711$，不能拒绝原假设。}
+\end{examans}
+
+\item
+\begin{examq}
+设一总体分布函数为 $F(x;\theta)$，其中 $\theta$ 为一未知参数，而 $\theta_0$ 为一已知常数. 若一假设检验 $H_0:\theta = \theta_0 \leftrightarrow H_1:\theta \ne \theta_0$ 在显著性水平 $\alpha$ 下的拒绝域为 $|\overline{X} - \theta_0| > 1$，这里 $\overline{X}$ 为样本均值，则 $\theta$ 的置信系数为 $1-\alpha$ 的置信区间为\underline{\hspace{3cm}}.
+\end{examq}
+\begin{examans}
+$[\overline{X}-1, \overline{X}+1]$.
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20 分）}
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 为一列独立的随机变量，且同分布于参数为 $\lambda$ 的指数分布 $\operatorname{Exp}(\lambda)$. 记 $Y = \min(X_1, X_2, \cdots, X_n)$.
+\end{examq}
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=2pt]
+\item
+\begin{examq}
+求 $Y$ 的分布.
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 5 分。}对任一 $y > 0$，由 $\mathrm{P}(Y > y) = [\mathrm{P}(X_1 > y)]^n = \e^{-n\lambda y}$，可知 $Y \sim \operatorname{Exp}(n\lambda)$，即 $Y$ 服从参数为 $n\lambda$ 的指数分布.
+\end{examans}
+
+\item
+\begin{examq}
+求概率 $\mathrm{P}(X_1 = Y)$.
+\end{examq}
+\begin{examans}
+由对称性可知 $\mathrm{P}(X_1 = Y) = \cdots = \mathrm{P}(X_n = Y)$，且各项之和为 $1$. 从而所求概率为
+\[
+\mathrm{P}(X_1 = Y) = \frac{1}{n}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求随机向量 $(X_1, Y)$ 的联合分布函数 $F(x, y)$.
+\end{examq}
+\begin{examans}
+当 $0 < y < x$ 时，由独立性可知
+\begin{align*}
+\mathrm{P}(X_1 \le x, Y > y)
+&= \mathrm{P}(y < X_1 \le x, X_2 > y, \cdots, X_n > y) \\
+&= (\e^{-\lambda y} - \e^{-\lambda x})\e^{-(n-1)\lambda y} \\
+&= \e^{-n\lambda y} - \e^{-\lambda[x + (n-1)\lambda y]}.
+\end{align*}
+从而，
+\begin{align*}
+\mathrm{P}(X_1 \le x, Y \le y)
+&= \mathrm{P}(X_1 \le x) - \mathrm{P}(X_1 \le x, Y > y) \\
+&= 1 - \e^{-\lambda x} - \e^{-n\lambda y} + \e^{-\lambda[x + (n-1)\lambda y]}.
+\end{align*}
+而当 $0 < x \le y$ 时，$\mathrm{P}(X_1 \le x, Y \le y) = \mathrm{P}(X_1 \le x) = 1 - \e^{-\lambda x}$. 综上可知，随机向量 $(X_1, Y)$ 的联合分布函数为
+\[
+F(x, y) = \begin{cases}
+1 - \e^{-\lambda x} - \e^{-n\lambda y} + \e^{-\lambda[x + (n-1)\lambda y]}, & 0 < y < x; \\
+1 - \e^{-\lambda x}, & 0 < x \le y; \\
+0, & \text{其它}.
+\end{cases}
+\]
+\ExamErrata{以上三处指数中的 $[x + (n-1)\lambda y]$ 均多写了一个 $\lambda$，应为 $[x + (n-1)y]$。}
+\end{examans}
+
+\item
+\begin{examq}
+对任一实数 $y > 0$，求条件期望 $\mathrm{E}[X_1 \mid Y = y]$.
+\end{examq}
+\begin{examans}
+由 (2) 及指数分布的无记忆性可知
+\[
+\mathrm{E}[X_1 \mid Y = y] = y \cdot \frac{1}{n} + \left(y + \frac{1}{\lambda}\right)\frac{n-1}{n} = y + \frac{n-1}{n\lambda}.
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{三、（14 分）}
+\begin{examq}
+设随机变量 $X, Y, Z$ 为相互独立的标准正态随机变量，且记
+\[
+U = \frac{X - Y}{\sqrt{2}}, \quad V = \frac{X + Y - 2Z}{\sqrt{6}}, \quad W = \frac{X + Y + Z}{\sqrt{3}}.
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=2pt]
+\item
+\begin{examq}
+试求随机向量 $(U, V, W)$ 的联合概率密度函数 $f(u, v, w)$.
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 7 分。}由计算可知 Jacobi 行列式绝对值为 $1$，且 $u^2 + v^2 + w^2 = x^2 + y^2 + z^2$，故由密度变换公式可知随机向量 $(U, V, W)$ 的概率密度函数为
+\[
+f(u, v, w) = \frac{1}{(2\pi)^{3/2}} \exp\left\{-\frac{u^2 + v^2 + w^2}{2}\right\}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+随机变量 $U, V, W$ 是否相互独立？需说明理由.
+\end{examq}
+\begin{examans}
+由上式中的概率密度函数 $f(u, v, w)$ 可分离变量即知随机变量 $U, V, W$ 相互独立.
+\end{examans}
+\end{enumerate}
+
+\section*{四、（21 分）}
+\begin{examq}
+设某种电子器件的寿命（单位：小时）$T$ 服从双参数指数分布，即其概率密度函数为
+\[
+f(t) = \frac{1}{\theta} \exp\left\{-\frac{t - c}{\theta}\right\} I_{(c,\infty)}(t),
+\]
+其中参数 $\theta, c > 0$. 现自一批这种器件中随机地取 $n$ 件进行寿命试验，记录它们的失效时间依次为 $t_1 < t_2 < \cdots < t_n$.
+\end{examq}
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=2pt]
+\item
+\begin{examq}
+求 $\theta$ 和 $c$ 的矩估计值.
+\end{examq}
+\begin{examans}
+\ExamNote{本题每小题 7 分。}首先，可计算得
+\[
+\mathrm{E}T = \theta + c, \quad \mathrm{Var}(T) = \theta^2.
+\]
+然后通过联立方程
+\[
+\mathrm{E}T = \bar{t} = \frac{1}{n}\sum_{i=1}^n t_i, \quad \mathrm{Var}(T) = s^2 = \frac{1}{n-1}\sum_{i=1}^n (t_i - \bar{t})^2,
+\]
+可得 $\alpha$\ExamErrata{应为 $\theta$}和 $c$ 的矩估计值分别为 $\hat{\theta}_1 = s,\quad \hat{c}_1 = \bar{t} - s$.
+
+\ExamNote{在本小题中，可将样本方差 $s^2$ 替换成样本中心二阶矩 $m_2 = \frac{1}{n}\sum_{i=1}^n (t_i - \bar{t})^2$.}
+\end{examans}
+
+\item
+\begin{examq}
+求 $\theta$ 和 $c$ 的极大似然估计值.
+\end{examq}
+\begin{examans}
+可得似然函数为
+\[
+L(\theta, c) = \frac{1}{\theta^n}\exp\left\{-\frac{1}{\theta}\sum_{i=1}^n (t_i - c)\right\}, \quad c \le t_1 < t_2 < \cdots < t_n.
+\]
+由于该函数关于 $c$ 单调递增，可知参数 $c$ 的极大似然估计值为 $\hat{c}_2 = t_1$. 然后，可求得对数似然函数为
+\[
+l(\alpha, c) = -n\ln\theta - \frac{1}{\theta}\sum_{i=1}^n (t_i - c).
+\]
+\ExamErrata{左端 $l(\alpha, c)$ 应为 $l(\theta, c)$；将 $c = \hat{c}_2 = t_1$ 代入后对 $\theta$ 求导。}
+
+故通过令 $\dfrac{\partial l(\theta, c)}{\partial \theta} = 0$，可得 $\theta$ 的极大似然估计值为 $\hat{\theta}_2 = \bar{t} - t_1$.
+\end{examans}
+
+\item
+\begin{examq}
+若已知参数 $\theta = \frac{1}{2}$，则 $c$ 的极大似然估计是否无偏？若是，证明之；若否，修正之.
+\end{examq}
+\begin{examans}
+否. 若 $\theta = 1/2$，则可求得估计量 $\hat{c}_2 = T_1$ 的概率密度函数为
+\[
+g(t) = 2n\e^{-2n(t-c)}I_{(c,\infty)}(t).
+\]
+由此可求得 $\mathrm{E}[\hat{c}_2] = c + \frac{1}{2n}$，从而 $\hat{c}_2$ 不是 $c$ 的无偏估计，但可修正为 $\hat{c}_2^* = t_1 - \frac{1}{2n}$.
+\end{examans}
+\end{enumerate}
+
+\section*{五、（15 分）}
+\begin{examq}
+某篮球爱好者每天进行 $5$ 组投篮练习，每组练习均包含 $4$ 次投篮，完成后他记录下每组投中的次数. 经过 $80$ 天后，得到如下数据：
+\begin{center}
+\begin{tabular}{c|ccccc}
+投中数 & 0 & 1 & 2 & 3 & 4 \\ \hline
+频数 & 25 & 118 & 139 & 93 & 25
+\end{tabular}
+\end{center}
+结合你所学的统计知识，我们能否认为该篮球爱好者每组投中的次数服从二项分布（显著性水平 $\alpha = 0.05$）？
+\end{examq}
+\begin{examans}
+拟合优度检验. 原假设为每组投中的次数服从二项分布 $B(4, p)$，其中 $0 < p < 1$ 为某个常数. 我们先估计参数 $p$，利用极大似然估计或者矩估计，均有
+\[
+\hat{p} = \frac{1}{80 \times 5 \times 4}(25 + 118 \times 1 + 139 \times 2 + 93 \times 3 + 25 \times 4) = \frac{775}{1600} = 0.4844.
+\]
+\ExamErrata{括号中第一项“$25$”应为“$25 \times 0$”，后续分子 $775$ 及 $\hat{p}=0.4844$ 均正确。}
+
+由此可计算得出投中次数 $0, 1, 2, 3, 4$ 的理论频数分别为 $28.3, 106.2, 149.7, 93.8, 22.0$. 从而，由检验统计量
+\[
+\chi^2 = \frac{(25 - 28.3)^2}{28.3} + \cdots + \frac{(25 - 22.0)^2}{22.0} = 2.877 < \chi_3^2(0.05) = 7.815,
+\]
+故我们应接受每组投中次数服从二项分布的说法.
+
+\ExamNote{步骤分：估计 $p$，5 分；计算出检验统计量的值，5 分；临界值，3 分；统计决策，2 分。}
+\end{examans}
+
+\begin{examq}
+\medskip
+\noindent\textbf{附录}\quad 上分位数：$t_{24}(0.025) = 2.064,\; t_{24}(0.05) = 1.711$
+
+\hspace*{3em}$\chi_3^2(0.05) = 7.815,\; \chi_3^2(0.95) = 0.352,\; \chi_4^2(0.05) = 9.488,\; \chi_4^2(0.95) = 0.711$
+\end{examq}
+
+\end{document}

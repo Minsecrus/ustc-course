@@ -1,0 +1,199 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2016 年春季学期抽样调查期末试卷}
+
+\section*{一、（20分）}
+\begin{examq}
+为了调查某班级本科生的平均身高，从该班级 $N = 100$ 人中随机抽取了 $10$ 个样本，记录如下（单位：cm）：
+\[
+170, \; 160, \; 172, \; 163, \; 162, \; 183, \; 175, \; 163, \; 165, \; 187.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 计算学生样本平均身高 $\bar{y}$；
+\item 假如总体身高的标准差为 $10$，试计算 $\bar{y}$ 的方差，并构造总体均值的置信度为 $95\%$ 的置信区间；
+\item 假如总体身高的标准差未知，试计算 $\bar{y}$ 的方差，并构造总体均值的置信度为 $95\%$ 的置信区间。
+\end{enumerate}
+\end{examq}
+
+\section*{二、（20分）}
+\begin{examq}
+如上题，若该班级学生的平均体重为 $60\,\mathrm{kg}$，且被抽取学生相对应的体重为：
+\[
+59, \; 55, \; 62, \; 57, \; 56, \; 70, \; 61, \; 57, \; 58, \; 75.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 计算该班级学生平均身高的回归估计 $\bar{y}_{lr}$；
+\item 试计算 $\bar{y}_{lr}$ 的方差，并利用回归估计构造总体均值的置信度为 $95\%$ 的置信区间；
+\item 比较回归估计 $\bar{y}_{lr}$ 与简单估计 $\bar{y}$ 的效率。
+\end{enumerate}
+\end{examq}
+
+\section*{三、（16分）}
+\begin{examq}
+调查某小区居民关于汽车消费的支出，以居民户为抽样单元，根据经济及收入水平将居民划为 $4$ 层，每层按简单随机抽样抽取 $5$ 户，调查结果如下表格：
+
+\begin{center}
+\begin{tabular}{c|c|ccccc}
+\hline
+ & & \multicolumn{5}{c}{$y_{hi}$} \\ \cline{3-7}
+$h$ & $N_h$ & 1 & 2 & 3 & 4 & 5 \\ \hline
+1 & 50  & 10 & 20 & 0  & 15 & 5  \\
+2 & 100 & 20 & 50 & 60 & 10 & 10 \\
+3 & 150 & 15 & 0  & 5  & 30 & 20 \\
+4 & 200 & 25 & 10 & 20 & 25 & 30 \\ \hline
+\end{tabular}
+\end{center}
+
+其中 $h$ 代表层，$N_h$ 为每层的居民户数，$y_{hi}$ 为每户汽车消费支出（单位：万元）。
+\begin{enumerate}[label=(\arabic*)]
+\item 请估计该地区居民的平均汽车消费支出及其 $95\%$ 的置信区间；
+\item 试计算该分层抽样的设计效应。
+\end{enumerate}
+\end{examq}
+
+\section*{四、（24分）}
+\begin{examq}
+如上题（题目三），若样本量仍为 $20$，对各层的抽样平均每户费用比为 $1:2:3:4$，试求：
+\begin{enumerate}[label=(\arabic*)]
+\item 试求各层按比例分配和按最优分配时的样本量；
+\item 若要求在 $95\%$ 置信度下，相对误差不超过 $10\%$，则层按比例分配和按奈曼分配时，总样本量分别为多少？
+\end{enumerate}
+\end{examq}
+
+\section*{五、（20分）}
+\begin{examq}
+设总体中有 $N$ 个单元，第 $i$ 个单元的规模是 $Z_i$，某指标的测量值为 $Y_i$。现考虑耶茨-格伦迪逐个抽样法：
+\begin{enumerate}[label=(\arabic*)]
+\item 以概率 $Z_i$ 从总体中抽取第一个单元，编号记为 $1$；
+\item 以概率 $Z_i / (1 - Z_1)$ 从余下的 $N - 1$ 个单元中抽取第二个单元，编号记为 $2$；
+\item 以概率 $Z_i / (1 - Z_1 - Z_2)$ 从余下的 $N - 2$ 个单元中抽取第三个单元，编号记为 $3$；
+
+$\cdots\cdots$
+\item[(n)] 以概率 $Z_i / \bigl(1 - \sum_{k=1}^{n-1} Z_k\bigr)$ 从余下的 $N - (n - 1)$ 个单元中抽取第 $n$ 个单元，编号记为 $n$。
+\end{enumerate}
+记取出的顺序样本为：$y_1, y_2, \dots, y_n$，对应的 $z$ 值为：$z_1, z_2, \dots, z_n$。令
+\begin{align*}
+t_1 &= y_1 / z_1 \\
+t_2 &= y_1 + y_2 / [z_2 / (1 - z_1)] \\
+t_3 &= y_1 + y_2 + y_3 / [z_3 / (1 - z_1 - z_2)] \\
+&\cdots\cdots \\
+t_n &= \sum_{k=1}^{n-1} y_k + y_n \Big/ \Bigl[z_n \Big/ \Bigl(1 - \sum_{k=1}^{n-1} z_k\Bigr)\Bigr].
+\end{align*}
+构造统计量
+\[
+\hat{Y} = \frac{1}{n} \sum_{i=1}^n t_i,
+\]
+那么
+\begin{enumerate}[label=(\arabic*)]
+\item 试证明 $\hat{Y}$ 是总体总量 $Y$ 的一个无偏估计；
+\item 试计算 $\hat{Y}$ 的方差；
+\item 试证明
+\[
+A = \frac{1}{n(n - 1)} \sum_{i=1}^n (t_i - \hat{Y})^2
+\]
+是 $\hat{Y}$ 方差的一个无偏估计。
+\end{enumerate}
+\end{examq}
+
+\bigskip
+\textbf{附录}\quad 分位数：$u_{0.025} = 1.960$，$u_{0.05} = 1.645$，$t_{0.025}(10) = 2.228$，$t_{0.05}(10) = 1.812$，$t_{0.025}(11) = 2.201$，$t_{0.05}(11) = 1.796$。
+
+\end{document}

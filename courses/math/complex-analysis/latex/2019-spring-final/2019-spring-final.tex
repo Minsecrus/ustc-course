@@ -1,0 +1,187 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期复分析期末试卷}
+
+\noindent 注：解答要求卷面整洁，计算结果尽可能化简
+
+\begin{enumerate}[label=\chinese*、]
+\item 计算题（50 分）
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+将如下复数写成 $z = a + b\ii\ (a, b \in \R)$ 的形式：$1^{\sqrt{2}},\ \tan\ii$。
+\end{examq}
+
+\item
+\begin{examq}
+计算积分 $\displaystyle I = \int_{|z|=2} \frac{\mathrm{d}z}{(z-3)(z^5-1)}$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $a > 1$，用留数定理计算 $\displaystyle\int_{0}^{\pi} \frac{\mathrm{d}\theta}{a + \cos\theta}$。
+\end{examq}
+
+\item
+\begin{examq}
+求下列函数在 $\{z \in \C \mid 0 < |z| < 1\}$ 和 $\{z \in \C \mid |z| > 1\}$ 中的 Laurent 展开式：
+\[
+f(z) = \frac{1}{z^2(z-1)}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $f(z) = \e^{1/z} \cdot \dfrac{1}{1-z}$，计算留数 $\operatorname{Res}(f, 0)$。
+\end{examq}
+\end{enumerate}
+
+\item
+\begin{examq}
+（10 分）求将区域
+\[
+\{\operatorname{Im} z > 0\} \setminus \{z = \ii y \mid 0 < y \leq 1\}
+\]
+映为 $\{-1 < \operatorname{Im} z < 1\}$ 的共形映射。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）求函数 $\e^{\tan(1/z)}$ 在 $\C \cup \{\infty\}$ 上的所有奇点，并确定其类型，其中极点需要说明阶数。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）求多项式 $z^9 + z^5 - 8z^3 + 2z + 1 = 0$ 在 $\{1 < |z| < 2\}$ 中的零点个数（计算重数在内）。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）
+\begin{enumerate}[label=（\arabic*）]
+\item 叙述调和函数在圆盘上的 Poisson 公式，并用其证明：若 $u(z) \geq 0$ 在 $B(0, R)$ 上调和，则对任意 $z \in B(0, R)$，成立
+\[
+\frac{R - |z|}{R + |z|} u(0) \leq u(z) \leq \frac{R + |z|}{R - |z|} u(0).
+\]
+\item 证明：复平面上取值为正的调和函数必是常数。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $f: \mathbb{D} \to \C$ 是单叶全纯函数，并且满足 $f(0) = 0$，$f'(0) = 1$，证明：
+\[
+\inf\{|w| : w \notin f(\mathbb{D})\} \leq 1.
+\]
+并且等号成立当且仅当 $f(z) = z$，$\forall z \in \mathbb{D}$。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分，附加题）设 $a \in \C$，$|a| < 1$，令
+\[
+L(z) = \frac{z - a}{1 - \bar{a}z}.\quad L_1 := L,\quad L_{n+1} := L \circ L_n\ \forall n \geq 1.
+\]
+证明：函数列 $\{L_n(z)\}$ 在单位圆盘 $\mathbb{D}$ 中内闭一致收敛，并计算其极限函数。
+\end{examq}
+\end{enumerate}
+
+\end{document}

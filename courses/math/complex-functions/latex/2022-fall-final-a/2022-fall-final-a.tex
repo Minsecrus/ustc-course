@@ -1,0 +1,202 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年秋季学期复变函数（A）期末试卷}
+
+\section*{一、基础知识（30 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+求下列值：\quad (a) $\ln(2 + 2\ii)$ \qquad (b) $\cos(3 + \ii)$
+\end{examq}
+
+\item
+\begin{examq}
+已知 $f(z) = u(x,y) + \ii v(x,y)$ 解析，虚部 $v(x,y) = x^2 - y^2 + 2x$，$f(0) = 22$，求实部 $u(x,y)$。
+\end{examq}
+
+\item
+\begin{examq}
+求积分：$\displaystyle \int_{-1}^{1} \left(1 + 2\ii z + \ii\e^z\right)\dd z$
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle f(z) = \sin z + \frac{3z}{(1-z)^2}$，把 $f(z)$ 在 $|z| < 1$ 展成 $z$ 的幂级数。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle f(z) = \frac{1}{(z-2)(z-3)}$，把 $f(z)$ 在区域 $0 < |z-2| < 1$ 展开为罗朗级数。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle f(z) = \frac{1}{(z-1)^2(z-2)} + z^2 \sin\frac{1}{z}$，指出 $f(z)$ 的所有奇点（不包含 $\infty$），并指出每个奇点的类型（极点指出阶数）。
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算积分（36 分）（本题涉及的闭曲线方向都是取曲线正向）}
+\begin{enumerate}
+\item
+\begin{examq}
+$\displaystyle \int_{|z|=5} \frac{\e^{5z}}{2z}\dd z$。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \int_{|z|=3} \left(\frac{5}{z-1} + z^2 + 2z^2 \sin\frac{1}{z}\right)\dd z$。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \int_{|z|=1} \frac{\cos 2z}{z^3(1 + \e^z)}\dd z$。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \int_{|z-\ii|=\frac{3}{2}} \frac{\dd z}{z(\e^{7z} - 1)}$。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \lim_{R\to+\infty} \int_{-R}^{R} \frac{x\sin 3x}{(x^2 - 2x + 4)^2}\dd x$。
+\end{examq}
+
+\item
+\begin{examq}
+$\displaystyle \int_{|z-2|=1} \frac{z+3}{|z|^4}\dd z$。
+\end{examq}
+\end{enumerate}
+
+\section*{三、综合题（34 分）（本题涉及的闭曲线方向都是取曲线正向）}
+\begin{enumerate}
+\item
+\begin{examq}
+确定方程 $z^{2021} + \e^{2022z} = 2023$ 在左半平面的根的个数，并说明理由。\score{6}
+\end{examq}
+
+\item
+\begin{examq}
+求一保形变换 $w = w(z)$，将半圆区域 $D = \{z \in \C : \operatorname{Re} z > 0, |z| < 2\}$ 变为单位圆内 $|w| < 1$，使得 $\displaystyle w(1) = \frac{1}{3}\ii$。（请画出必要的示意图）\score{10}
+\end{examq}
+
+\item
+\begin{examq}
+利用 Laplace 变换求解方程组：\score{10}
+\[
+\begin{cases}
+\displaystyle 2\frac{\dd x}{\dd t} + \frac{\dd y}{\dd t} + y = 1, \\[8pt]
+\displaystyle \frac{\dd x}{\dd t} - x + \frac{\dd y}{\dd t} = t\e^{2t}, \\[6pt]
+x(0) = 2,\quad y(0) = 0.
+\end{cases}
+\]
+\end{examq}
+
+\item
+\begin{examq}
+当 $|z| \le 1$ 时，函数 $f(z)$ 解析，且 $|f(z)| \le 1$，又已知 $z = 0$ 是 $f(z)$ 的 $3$ 级零点，求证：在 $|z| < 1$ 内 $f(z)$ 满足不等式\score{8}
+\[
+|f(z)| \le |z|^3.
+\]
+\end{examq}
+\end{enumerate}
+
+\end{document}

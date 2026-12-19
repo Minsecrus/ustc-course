@@ -1,0 +1,211 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2016 年春季学期实分析（H）期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+设 $f_n$ 是一列 $\R$ 上的可测函数，对任意 $x \in \R$，若数列 $\{f_n(x)\}$ 发散，则称 $x$ 为 $f_n$ 的发散点。证明：$f_n$ 的发散点集可测。
+\end{examq}
+\begin{examans}
+\textbf{证法一}：注意到，对任意固定的 $x$，数列 $\{f_n(x)\}$ 收敛 $\Leftrightarrow \forall \epsilon > 0,\ \exists N,\ \forall m, n > N,\ |f_n(x) - f_m(x)| < \epsilon$。所以 $\{f_n(x)\}$ 发散 $\Leftrightarrow \exists \epsilon > 0,\ \forall N,\ \exists m, n > N,\ |f_n(x) - f_m(x)| \ge \epsilon$。这也等价于 $\exists k \in \N,\ \forall N,\ \exists m, n > N,\ |f_n(x) - f_m(x)| \ge \frac{1}{k}$。
+
+所以发散点集是
+\[
+\bigcup_{k=1}^\infty \bigcap_{N=1}^\infty \bigcup_{m,n=N+1}^\infty \left\{x : |f_n(x) - f_m(x)| \ge \frac{1}{k}\right\}.
+\]
+而全体 $f_n$ 可测，那么集合 $\left\{x : |f_n(x) - f_m(x)| \ge \frac{1}{k}\right\}$ 可测。而可测集的可列交、并仍可测，所以 $f_n$ 的发散点集可测。
+
+\textbf{证法二}：注意到 $f_n$ 可测，则 $\limsup_n f_n(x),\ \liminf_n f_n(x)$ 可测，于是 $g(x) := \limsup_n f_n(x) - \liminf_n f_n(x)$ 可测。而对固定的 $x$，$\{f_n(x)\}$ 发散 $\Leftrightarrow \limsup_n f_n(x) \ne \liminf_n f_n(x)$。那么所求的发散点集即为
+\[
+\left\{x : \limsup_n f_n(x) \ne \liminf_n f_n(x)\right\} = \{x : g(x) \ne 0\}.
+\]
+据 $g$ 可测知，发散点集是可测的。证毕。\hfill $\square$
+
+\textbf{注}\quad 若将“发散”理解为“发散到无穷”，则扣 10 分。若“发散的无穷”（原文如此）的点集也有地方写错了，那么扣分在 15 分左右。
+\end{examans}
+
+\item
+\begin{examq}
+设 $E_1 \subseteq E_2 \subseteq \cdots \subseteq \R$，$E := \bigcup_{k=1}^\infty E_k$ 是有界集合，证明：
+\[
+m^*(E) = \lim_{k\to\infty} m^*(E_k).
+\]
+\end{examq}
+\begin{examans}
+\textbf{证明}：先证明一个引理（等测包的存在性）
+
+\textbf{引理}\quad 设 $E \subseteq \R^d$ 测度有限，那么则（原文如此）存在 $G_\delta$-集 $G$，使得 $m^*(E) = m(G)$。
+
+注意到对任意 $k$，存在包含 $E$ 的开集 $G_k$，使得 $m(G_k) \le m^*(E) + \frac{1}{k}$。令 $G = \bigcap_{k=1}^\infty G_k$，则 $E \subseteq G$ 且 $m^*(E) = m(G)$。引理证毕。
+
+回到原题，对任一 $E_k$，作其等测包 $B_k$，$m^*(E_k) = m(B_k)$。于是
+\begin{align*}
+\lim_k m^*(E_k) &\le m^*(E) = m^*\!\left(\liminf_k E_k\right) \le m\!\left(\liminf_k B_k\right) \\
+&\le \liminf_k m(B_k) = \liminf_k m^*(E_k) \le \limsup_k m^*(E_k).
+\end{align*}
+而 $\bigcup_k E_k$ 有界，$m^*(E_k)$ 单调，所以 $\lim_k m^*(E_k)$ 存在且有限。从而上面的不等式中，不等号都要变成等号，这样也就证明了结论。\hfill $\square$
+
+\textbf{注}\quad 只用一列开集 $O_k$ 覆盖 $E_k$ 是不能同时做到 $m^*(O_k) \le m(E_k) + \frac{\epsilon}{2^k}$ 与 $\{O_k\}$ 单调上升的。如果出现了类似这样的错误，那么扣分较严重，例如，扣 14 分。只做到“$\ge$”，得 3--4 分。只做了可测的情形，得 1--3 分。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\{f_n\}$ 在 $[0, 1]$ 上 a.e. 收敛于 $f$，且对某个 $r > 0$ 和任意 $n$，均有 $\int_0^1 |f_n|^r\dd x \le M < \infty$。证明：$\forall p \in (0, r),\ \|f_n - f\|_p \to 0$。
+\end{examq}
+\begin{examans}
+\textbf{证明}：据 Egorov 定理，$\forall \epsilon > 0,\ \exists A_\epsilon \subseteq [0, 1]$。在 $A_\epsilon$ 上 $f_n$ 一致收敛于 $f$，并且 $m([0, 1] - A_\epsilon) < \epsilon$。
+
+一方面，$A_\epsilon$ 上，据一致收敛定义，$\forall \delta > 0,\ \exists N,\ n > N,\ |f_n(x) - f(x)| < \delta$。于是就有
+\[
+\int_{A_\epsilon} |f_n - f|^p\dd x \le m(A_\epsilon)\delta^p \le \delta^p.
+\]
+另一方面，据 H\"older 不等式，
+\[
+\int_{[0,1]-A_\epsilon} |f_n - f|^p\dd x \le \left(\int_{[0,1]-A_\epsilon} |f_n - f|^r\dd x\right)^{\frac{p}{r}} \cdot \left(\int_{[0,1]-A_\epsilon} 1\dd x\right)^{\frac{r-p}{r}} \le \epsilon^{\frac{r-p}{p}} \left(\int_0^1 2^r(|f_n|^r + |f|^r)\dd x\right)
+\]
+（原文如此）。
+
+据 Fatou 引理，
+\[
+\int_0^1 |f|^r\dd x \le \liminf_n \int_0^1 |f_n|^r\dd x \le M.
+\]
+所以
+\[
+\int_{[0,1]-A_\epsilon} |f_n - f|^p\dd x \le \epsilon^{\frac{r-p}{r}} 2^p (2M)^{\frac{p}{r}}.
+\]
+分别让 $\delta, \epsilon$ 趋于 $0$，就得到 $\|f_n - f\|_p \to 0$。\hfill $\square$
+
+\textbf{注}\quad 此题不能只用收敛定理，只用收敛定理的，扣分在 12 分以上，因为根本做不出来。如果用推广控制收敛定理，但仅是欠证 $\|f_n\|_p \to \|f\|_p$ 的，扣 8 分。此题不能证到 $\|f_n - f\|_r \to 0$，凡是以此命题为目标的，扣分在 12 分或 15 分以上。此题第二部分在 $A_\epsilon$ 补集上的积分估计不允许用积分的绝对连续性，因为绝对连续性里面的小量不是“一致的”，犯了这个错误的，扣 5 分左右。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\{f_n\}, f$ 可测，且
+\[
+\forall \epsilon > 0,\ \lim_n m\{x : |f_n(x) - f(x)| \ge \epsilon\} = 0.
+\]
+证明：$\{f_n\}$ 存在子列 a.e. 收敛到 $f$。
+\end{examq}
+\begin{examans}
+\textbf{证明}：据题设知，$\forall n$ 存在子列 $\{k_n\}$，使得
+\[
+m\left\{x : |f_{k_n}(x) - f(x)| \ge \frac{1}{n}\right\} \le \frac{1}{2^n}.
+\]
+记上述集合为 $E_n$，那么就有 $\sum_n m(E_n) < \infty$，据 Borel-Cantelli 引理，$m(\limsup_n E_n) = 0$。由第一题可知该集合就是 $f_{k_n}$ 不收敛到 $f$ 的点集，从而 $f_{k_n} \to f,\ \text{a.e.}$ 证毕。\hfill $\square$
+
+\textbf{注}\quad 此题还有一种做法，与证明 Vitali 收敛定理类似，对 $M > 0$，令 $\Psi_M(x) = \sgn(x)\min\{|x|, M\}$，去证明 $\|\Psi_M(f_n) - \Psi_M(f)\|_1 \to 0$，这样就存在子列 a.e. 收敛，再让 $M$ 跑遍全体正整数，用对角线法则取个子列即可。这样类似的做法只有一位同学做到了，值得表扬。另外，此题没取子列的，扣分在 17 分以上。此题取子列角标混乱、不统一的（注意证明过程里面子列的所有下标始终是跟着 $n$ 变的），扣 6--8 分。子列取错的，扣 12--15 分。此题不收敛点上限集角标写错的，扣 3--5 分。直接证明 $L^1$ 收敛的，扣 16 分以上，因为根本做不到。
+\end{examans}
+
+\item
+\begin{examq}
+叙述 Egorov 定理，并说明为什么 $m(E) = \infty$ 时不对。
+\end{examq}
+\begin{examans}
+\textbf{证明}：设 $m(E) < \infty$，$f_n, f$ 可测，且 $f_n \to f,\ \text{a.e.}$ 那么 $\forall \delta$，存在集合 $A_\delta \subset E$，使得 $f_n$ 在该集合上一致收敛到 $f$，而且 $m(E - A_\delta) < \delta$。叙述正确，得 10 分，把挖去的集合写成零测集，扣掉一半。
+
+\textbf{反例}：例如 $f_n = \chi_{[n, +\infty)},\ f_n = \chi_{[n, n+1]},\ f_n = \chi_{[0, n]}$ 等等，必须加以说明，否则扣分。
+\end{examans}
+\end{enumerate}
+
+\end{document}

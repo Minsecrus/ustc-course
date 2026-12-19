@@ -1,0 +1,166 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年秋季学期代数学基础期末试卷}
+
+\begin{enumerate}
+\item[一、]
+\begin{examq}
+求证：
+\begin{enumerate}[label=(\alph*)]
+\item $v_p(a) \neq v_p(b)$ 时，有 $v_p(a + b) = \min\{v_p(a), v_p(b)\}$；
+\item 若 $p$ 为素数，且 $a^p \equiv b^p \pmod{p}$，则 $a^p \equiv b^p \pmod{p^2}$。
+\end{enumerate}
+\end{examq}
+
+\item[二、]
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 解方程：$2^{2023}x \equiv 61 \pmod{221}$；
+\item 设 $F(x) \in \mathbb{F}_5[x]$，且 $F(\bar{0}) = F(\bar{1}) = F(\bar{4}) = \bar{1}$，$F(\bar{2}) = F(\bar{3}) = \bar{3}$，求次数最小的 $F$。
+\end{enumerate}
+\end{examq}
+
+\item[三、]
+\begin{examq}
+设 $f(x), g(x) \in \mathbb{F}_2[x]$，$f(x) = x^7 + x^5 + x^2 + 1$，$g(x) = x^4 + x^2 + x$。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $(f(x), g(x))$；
+\item 求 $s(x), t(x) \in \mathbb{F}_2[x]$，使得 $s(x)f(x) + t(x)g(x) = (f(x), g(x))$。
+\end{enumerate}
+\end{examq}
+
+\item[四、]
+\begin{examq}
+记 Fermat 数 $F_n = 2^{2^n} + 1$（$n > 1$），求证：
+\begin{enumerate}[label=(\alph*)]
+\item $2$ 模 $F_n$ 的阶为 $2^{n+1}$；
+\item 记 $p$ 为 $F_n$ 的素因子，则 $p \equiv 1 \pmod{2^{n+1}}$；
+\item 若 $F_n$ 为素数，则其二次非剩余均为原根；
+\item 若 $F_n$ 为素数，则 $\pm 3$ 为其原根。
+\end{enumerate}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+设 $f(x) = x^3 + x^2 - 2x - 1$，其一个复根为 $\alpha$，求证：
+\begin{enumerate}[label=(\alph*)]
+\item $f(x)$ 在 $\Z[x]$ 上不可约，且无重根；
+\item $\alpha^2 - 2$ 也是 $f(x)$ 的根，并求出所有根；
+\item 考虑 $f(x)$ 在 $\mathbb{F}_2[x]$ 上的约化多项式 $g(x)$，证明其不可约；
+\item 是否存在八元有限域？若存在，请构造说明；若不存在，请给出理由。
+\end{enumerate}
+\end{examq}
+
+\item[六、]
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 求所有素数 $p$ 使得 $\left(\dfrac{-2}{p}\right) = 1$；
+\item 不定方程 $x^2 + 2y^2 = 2023$ 是否有整数解？
+\end{enumerate}
+\end{examq}
+
+\item[七、]
+\begin{examq}
+设 $f(x)$ 为 $\Z[x]$ 中的首一多项式，$g(x) \in \Q[x]$ 为其一个首一因子，求证：$g(x) \in \Z[x]$。
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,156 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2021 年秋季学期泛函分析（H）期末试卷}
+
+\begin{enumerate}
+\item[一、]
+\begin{examq}
+设 Hilbert 空间 $X$ 可分，$M$ 是 $X$ 的稠密子空间，证明：$M$ 包含 $X$ 的一个规范正交基。
+\end{examq}
+
+\item[二、]
+\begin{examq}
+设 $(M, d)$ 是完备度量空间，$F$ 是 $M$ 的一个非空紧子集，$T : F \to F$ 满足 $\forall x \neq y,\, d(Tx, Ty) < d(x, y)$。证明：$T$ 在 $F$ 上有唯一不动点。
+\end{examq}
+
+\item[三、]
+\begin{examq}
+设有赋范线性空间 $X, Y$，证明：若 $L(X, Y)$ 是 Banach 空间，则 $Y$ 是 Banach 空间。
+\end{examq}
+
+\item[四、]
+\begin{examq}
+设 $\{a_n\}$ 是 $U = \left\{z \in \C \;\middle|\; \frac{1}{2} \le |z| \le 1\right\}$ 的稠密子集，$\{\sigma_n\}$ 是复 Hilbert 空间 $l^2$ 的规范正交基，令
+\[
+T(x_1, x_2, \ldots, x_n, \ldots) = \sum_{n=1}^\infty a_n x_n \sigma_n,\quad (x_1, x_2, \ldots, x_n, \ldots) \in l^2
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 证明 $T$ 是 Fredholm 算子且 $\operatorname{ind}(T) = 0$
+\item 若 $n$ 充分大的时候 $\sigma_n = e_n$ 为只有第 $n$ 个分量为 $1$，其他分量为 $0$。求 $\sigma(T)$ 与 $r_\sigma(T)$
+\end{enumerate}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+证明：在 $l^1$ 中弱收敛和强收敛等价。
+\end{examq}
+
+\item[六、]
+\begin{examq}
+设 $X, Y$ 是 Banach 空间，线性算子 $T : X \to Y$。令 $N = \bigcap_{V \text{ 是 } 0 \text{ 的邻域}} \overline{T(V)}$，证明：
+\begin{enumerate}[label=\arabic*.]
+\item $N$ 是 $Y$ 的闭子空间
+\item $T$ 连续当且仅当 $N = \{0\}$
+\item 设 $p : Y \to Y/N$ 是商映射，则 $p \circ T$ 连续
+\end{enumerate}
+\end{examq}
+
+\item[七、]
+\begin{examq}
+设 $X$ 是 Hilbert 空间，$T \in L(X)$，证明以下等价
+\begin{enumerate}[label=\arabic*.]
+\item $R(T) = X$
+\item $\exists c > 0$，使得 $\|T^* x\| \ge c\|x\|$，$\forall x \in X$
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

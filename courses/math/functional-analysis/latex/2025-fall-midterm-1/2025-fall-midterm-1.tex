@@ -1,0 +1,159 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年秋季学期泛函分析期中试卷（第一套）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+判断题（每题 5 分，共 20 分）（需说明理由）
+\begin{enumerate}[label=(\alph*)]
+\item 在任意度量空间中，开球都是开集。
+\item 完备度量空间的闭子集不一定是完备的。
+\item 有限维赋范线性空间都是 Banach 空间。
+\item 范数等价的赋范线性空间必然同构。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑实数集 $\R$，对 $x, y \in \R$，定义 $d(x, y) = |\arctan x - \arctan y|$。\score{15}
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $d$ 是 $\R$ 上的一个度量。
+\item 问：在此度量 $d$ 下，点列 $\{n\}_{n=1}^{\infty}$（即自然数列）是否是 Cauchy 列？它是否收敛？请说明理由。
+\item 证明或反驳：$(\R, d)$ 是完备的度量空间。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $(X, \|\cdot\|)$ 是赋范线性空间，$S = \{x \in X : \|x\| = 1\}$ 是单位球面。\score{15}
+\begin{enumerate}[label=(\alph*)]
+\item 证明：如果 $X$ 是严格凸的，则 $S$ 是 $X$ 的极端子集（即 $S$ 中的点不能表示为 $S$ 中两个不同点的严格凸组合）。
+\item 举例说明一个赋范线性空间，其单位球面 $S$ 不是极端子集。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $H$ 是内积空间，$\{e_n\}_{n=1}^{\infty}$ 是 $H$ 中的规范正交系。\score{20}
+\begin{enumerate}[label=(\alph*)]
+\item 证明 Bessel 不等式：对任意 $x \in H$，有 $\sum_{n=1}^{\infty} |\langle x, e_n \rangle|^2 \le \|x\|^2$。
+\item 证明：若 $\{e_n\}$ 是完备的（即 $\{e_n\}^{\perp} = \{0\}$），则对任意 $x \in H$，有 Parseval 等式 $\sum_{n=1}^{\infty} |\langle x, e_n \rangle|^2 = \|x\|^2$ 成立，且 $x = \sum_{n=1}^{\infty} \langle x, e_n \rangle e_n$（按范数收敛）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $C^1[0,1]$ 表示 $[0,1]$ 上所有连续可微函数构成的集合。定义：\score{15}
+\[\|f\|_* = |f(0)| + \sup_{x \in [0,1]} |f'(x)|.\]
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $\|\cdot\|_*$ 是 $C^1[0,1]$ 上的范数。
+\item 问：赋范线性空间 $(C^1[0,1], \|\cdot\|_*)$ 是否完备？请证明你的结论。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X$ 是一个无限维 Banach 空间，且 $C \subseteq X$ 是一个非空紧集。证明 $\operatorname{int} C = \emptyset$。\score{15}
+\end{examq}
+\end{enumerate}
+
+\end{document}

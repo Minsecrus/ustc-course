@@ -1,0 +1,303 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2023 年秋季学期代数学基础期末试卷}
+
+\section*{一、（10 分）}
+\begin{examq}
+设 $f(x) = x^7 - x^5 + x^4 + x^2 + 1 \in \mathbb{F}_3[x]$，$g(x) = x^6 - x^3 - x^2 + 1 \in \mathbb{F}_3[x]$，求 $(f(x), g(x))$。\ExamNote{考试时卷面原另有一问要求出 B\'{e}zout 定理中的系数，后通知免做，故未录入。}
+\end{examq}
+\begin{examans}
+通过 Euclid 算法（或者你发明的任何有趣的算法）可以得到是 $(x - 1)$。
+\end{examans}
+
+\section*{二、（15 分）}
+\begin{examq}
+判断下面的说法是否正确，并简述理由或给出反例。
+\begin{enumerate}[label=(\alph*)]
+\item 对于素数 $p$ 和正整数 $m$，$(\Z/p^m\Z)^*$ 是循环群。
+\item 对于素数 $p$，分圆多项式 $\Phi_p(x) = (x^p - 1)/(x - 1)$ 在 $\Z[x]$ 上不可约。
+\item 设 $R$ 为含幺交换环，$f(x) \in R[x]$，且 $\deg(f(x)) = n$ 为正整数，则 $f(x)$ 在 $R$ 上的零点个数小于等于 $n$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 错误，取 $p = 2$，$m = 3$，即考虑 $(\Z/8\Z)^*$，这是一个 Abel 群且含有四个元素 $\overline{1}, \overline{3}, \overline{5}, \overline{7}$。它们之间有乘法
+\[\overline{1}^2 = \overline{3}^2 = \overline{5}^2 = \overline{7}^2 = \overline{1},\]
+\[\overline{3} \cdot \overline{5} = \overline{7},\quad \overline{3} \cdot \overline{7} = \overline{5},\quad \overline{5} \cdot \overline{7} = \overline{3},\]
+于是同构于 Klein 四元群 $C_2^2$。
+
+\item 正确。令 $x = y + 1$，得到
+\[\Phi_p(y + 1) = y^{p-1} + \binom{p}{1} y^{p-2} + \cdots + \binom{p}{p-2} y + \binom{p}{p-1}.\]
+最后一项的系数就是 $p$，中间除了首项之外的所有系数被 $p$ 整除，由 Eisenstein 判别法可得到结论。
+
+能使用 Eisenstein 判别法是因为质数 $p$ 在 $\Z[\zeta]$ 中完全分歧，其中 $\zeta^p = 1$\ExamErrata{此处 $\zeta$ 应为本原 $p$ 次单位根（即 $\zeta \neq 1$）}。我们有 $p$ 在 $\Z[\zeta]$ 中分解为 $(1 - \zeta)^{p-1} u$，其中 $u$ 是一个单位元。
+
+\item 错误。我们需要整环条件，当这个条件失效的时候我们给出两个反例。
+\begin{itemize}
+\item 反例 1：就选取 $R = \Z/8\Z$，$f(x) = x^2 - 1$，根据第一小问我们知道 $\overline{1}, \overline{3}, \overline{5}, \overline{7}$ 均为零点。
+\item 反例 2：我们给出一个极为精彩的反例。选取 $R = \widehat{\Z_{(10)}}$，即整数环 $\Z$ 在理想 $(10)$ 处的完备化\ExamNote{通常记为 $\widehat{\Z}_{(10)}$ 或 $\Z_{10} = \varprojlim_n \Z/10^n\Z \cong \Z_2 \times \Z_5$}。考虑 $f(x) = x^2 - x$。我们知道 $0$ 和 $1$ 是零点，但还有两个非平凡的零点分别是 $\cdots 109376$ 和 $\cdots 980625$\ExamErrata{应为 $\cdots 890625$（因 $109376 + 890625 = 10^6 + 1$ 且 $890625^2 \equiv 890625 \pmod{10^6}$，而 $980625^2 \equiv 390625 \pmod{10^6}$）}。这就解释了我们为什么经常看到 $625$ 的平方还是以 $625$ 结尾。比如 $0625^2 = 390625$。
+
+关于这个反例值得一提的是，注意到这里问题出在我们相当于想在这个环里面做类似开平方根的操作，但是这里面 $2$ 是 $10$ 的因子，所以我们会得到一些不太好的结果。我们也知道如果特征为 $p$ 那么通常开 $p$ 次方根不是一个好主意。
+\end{itemize}
+\end{enumerate}
+\end{examans}
+
+\section*{三、（15 分）}
+\begin{examq}
+设 $\sigma_1 = (137)(2465) \in S_7$，$\sigma_2 = (145)(2736) \in S_7$。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $\sigma = \sigma_1 \sigma_2$ 的不相交轮换表示，并求 $\sigma$ 的交错数。
+\item 求 $\sigma_2, \sigma$ 的阶。
+\item $\sigma_1, \sigma_2$ 是否共轭？为什么？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $(1642)(35)$。写开来不难得到逆序数是 $8$。
+\item $12$，$4$。
+\item 共轭。因为 $S_n$ 中两个元素共轭当且仅当它们的不相交轮换表示拥有同样的型。
+\end{enumerate}
+\end{examans}
+
+\section*{四、（10 分）}
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 求模 $121$ 的最小原根。
+\item 模 $121$ 意义下有多少个两两互不同余的原根？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $2$，因为
+\[2^{10} = 1024 \equiv 56 \pmod{121}.\]
+\ExamNote{同时需确认 $2$ 是模 $11$ 的原根（$2^2 \equiv 4,\ 2^5 \equiv -1 \pmod{11}$），再由 $2^{10} \not\equiv 1 \pmod{121}$ 可知 $2$ 是模 $121 = 11^2$ 的原根。}
+\item 因为 $(\Z/121\Z)^* \simeq \Z/110\Z$，故原根数量为 $\varphi(110) = \varphi(11)\varphi(5)\varphi(2) = 40$。
+\end{enumerate}
+\end{examans}
+
+\section*{五、（10 分）}
+\begin{examq}
+设 $f(x) = x^4 - x^3 - x^2 + 2x - 1$。
+\begin{enumerate}[label=(\alph*)]
+\item 在 $\Z[x]$ 中对 $f(x)$ 作因式分解。
+\item 设 $\alpha_1, \alpha_2, \alpha_3, \alpha_4$ 为 $f(x)$ 的四个根，求 $\displaystyle\sum_{i=1}^{4} \alpha_i^2$ 和 $\displaystyle\sum_{i=1}^{4} \alpha_i^{-1}$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $f(x) = (x - 1)(x^3 - x + 1)$。我们只需要证明 $x^3 - x + 1$ 不可约。而这个方程是三次的，故没有有理根即没有一次因式就不可约。它的有理根只可能是 $\pm 1$，代入后发现均不是。
+\item 直接取 $\alpha_4 = 1$。
+
+根据 Vieta 定理，我们知道 $\alpha_1 + \alpha_2 + \alpha_3 = 0$，$\alpha_1 \cdot \alpha_2 + \alpha_2 \cdot \alpha_3 + \alpha_1 \cdot \alpha_3 = -1$，$\alpha_1 \cdot \alpha_2 \cdot \alpha_3 = -1$。于是
+\begin{align*}
+\alpha_1^2 + \alpha_2^2 + \alpha_3^2 + \alpha_4^2
+&= (\alpha_1 + \alpha_2 + \alpha_3)^2 - 2 \cdot (\alpha_1 \cdot \alpha_2 + \alpha_2 \cdot \alpha_3 + \alpha_1 \cdot \alpha_3) + 1 = 0 + 2 + 1 = 3, \\
+\alpha_1^{-1} + \alpha_2^{-1} + \alpha_3^{-1} + \alpha_4^{-1}
+&= \frac{\alpha_1 \cdot \alpha_2 + \alpha_2 \cdot \alpha_3 + \alpha_1 \cdot \alpha_3}{\alpha_1 \cdot \alpha_2 \cdot \alpha_3} + 1 = 2.
+\end{align*}
+\end{enumerate}
+\end{examans}
+
+\section*{六、（10 分）}
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 证明：$x^4 + x^3 + 1$ 在 $\Z[x]$ 中不可约。
+\item 是否存在 $16$ 元有限域？若存在，给出一个构造。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 模 $2$ 约化，证明其在 $\mathbb{F}_2[x]$ 上的不可约性（我们省略 $\mathbb{F}_2$ 中上划线）。我们知道这个四次方程要可约要么其有一次因式，要么为两个二次不可约因式之积。但 $f(0) = f(1) = 1 \in \mathbb{F}_2$，且 $\mathbb{F}_2[x]$ 中唯一的二次不可约多项式为 $x^2 + x + 1$，而其平方为 $x^4 + x^2 + 1 \neq x^4 + x^3 + 1$，故得证。
+\item 存在，就取 $\mathbb{F}_{16} = \mathbb{F}_2[x]/(x^4 + x^3 + 1)$。
+
+当然我们也可以用 Artin--Schreier 多项式 $x^4 + x + 1$\ExamErrata{严格来说特征 $p$ 域上的 Artin--Schreier 多项式形如 $x^p - x - a$；此处 $x^4 + x + 1$ 在 $\mathbb{F}_2[x]$ 中确实不可约，故商环仍为 $16$ 元域}（这个多项式还跟 Hilbert 90 和一些特征 $p$ 理论有关），取 $\mathbb{F}_{16} = \mathbb{F}_2[y]/(y^4 + y + 1)$。
+
+这样得到的两个域（不典范地）同构。
+
+为什么得到的是域呢？因为 $\mathbb{F}_2[x]$ 是 PID，所以其中的不可约多项式生成的理想均为极大的，商掉之后得到的就是一个域，并且是一个 $4$ 维的 $\mathbb{F}_2$-线性空间，故是一个 $16$ 元域。
+\end{enumerate}
+\end{examans}
+
+\section*{七、（15 分）}
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 计算勒让德记号 $\left(\dfrac{-654}{1823}\right)$。
+\item 求所有素数 $p$，使得 $x^2 + 15$ 在 $\mathbb{F}_p[x]$ 中不可约。
+\item 设素数 $p$ 满足 $p \equiv 3 \pmod 4$。证明：$2p + 1$ 是素数当且仅当 $2^p \equiv 1 \pmod{2p + 1}$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 给出两种做法。
+
+(1) 使用二次互反律。
+\begin{align*}
+\left(\frac{-654}{1823}\right)
+&= \left(\frac{-1}{1823}\right)\left(\frac{2}{1823}\right)\left(\frac{327}{1823}\right)
+ = \left(\frac{2150}{1823}\right)\left(\frac{-1}{1823}\right)\left(\frac{2}{1823}\right) \\
+&= \left(\frac{5}{1823}\right)^2\left(\frac{2}{1823}\right)^2(-1)\left(\frac{43}{1823}\right)
+ = \left(\frac{17}{43}\right) = \left(\frac{60}{43}\right) \\
+&= \left(\frac{2}{43}\right)^2\left(\frac{3}{43}\right)\left(\frac{5}{43}\right)
+ = \left(\frac{43}{5}\right)\left(\frac{43}{3}\right)(-1)
+ = \left(\frac{3}{5}\right)(-1) = 1.
+\end{align*}
+
+(2) 使用广义二次互反律（Jacobi 符号），避免大数分解的麻烦。
+\begin{align*}
+\left(\frac{-654}{1823}\right)
+&= \left(\frac{-1}{1823}\right)\left(\frac{2}{1823}\right)\left(\frac{327}{1823}\right)
+ = \left(\frac{1823}{327}\right) = \left(\frac{188}{327}\right) \\
+&= \left(\frac{2}{327}\right)^2\left(\frac{47}{327}\right)
+ = \left(\frac{327}{47}\right)(-1)
+ = \left(\frac{-1}{47}\right)\left(\frac{2}{47}\right)(-1) = 1.
+\end{align*}
+
+\item 首先排除 $p = 2, 3, 5$ 的情形，下面假设 $p \ge 7$。于是只需要 $-15$ 不是二次剩余。即 $\left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)\left(\frac{5}{p}\right) = -1$。然后进行恶心的分类讨论。
+
+若 $p \equiv 1 \pmod 4$，则 $\left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)\left(\frac{5}{p}\right) = \left(\frac{p}{3}\right)\left(\frac{p}{5}\right)$。若 $p \equiv 3 \pmod 4$，则 $\left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)\left(\frac{5}{p}\right) = \left(\frac{p}{3}\right)\left(\frac{p}{5}\right)$。二者没有区别。
+
+若 $p \equiv 1, 4 \pmod 5$，那么 $\left(\frac{p}{5}\right) = 1$。若 $p \equiv 2, 3 \pmod 5$，那么 $\left(\frac{p}{5}\right) = -1$。若 $p \equiv 1 \pmod 3$，那么 $\left(\frac{p}{3}\right) = 1$。若 $p \equiv 2 \pmod 3$，那么 $\left(\frac{p}{3}\right) = -1$。
+
+最后使用中国剩余定理化简更为恶心，作者在此略去留给读者。\ExamNote{原解答未写出中国剩余定理合并后的最终结论。合并后为所有满足 $p \equiv 7, 11, 13, 14 \pmod{15}$ 的素数 $p$；$p = 2, 3, 5$ 时 $x^2 + 15$ 在 $\mathbb{F}_p[x]$ 中均可约。}
+
+\item 若 $2p + 1$ 为素数，由 Euler 准则与二次互反律，并且 $2p + 1 \equiv 7 \pmod 8$，
+\[2^p \equiv \left(\frac{2}{2p + 1}\right) = 1 \pmod{2p + 1}.\]
+
+反过来，若 $2p + 1$ 不为素数，则存在奇素数 $q$ 整除 $2p + 1$ 且 $q$ 小于 $2p + 1$，于是 $q < p$。
+
+由 Fermat 小定理我们知道 $2^{q-1} \equiv 1 \pmod q$，而 $2^p \equiv 1 \pmod q$，故 $2^{(q-1, p)} \equiv 1 \pmod q$，然而 $p$ 为奇素数，所以 $(q - 1, p)$ 或者为 $1$ 或者为 $p$。而这不能是 $p$ 否则与 $q < p$ 矛盾。故为 $1$，即 $2 \equiv 1 \pmod q$，矛盾。故 $2p + 1$ 为素数。
+
+或者注意到 $2$ 的阶一定要整除 $\varphi(2p + 1)$ 和 $p$，因此必须是 $p$，因为 $\varphi(2p + 1)$ 必须是偶数且小于等于 $2p$，所以只能是 $2p$，这就意味着 $2p + 1$ 为素数。
+\end{enumerate}
+\end{examans}
+
+\section*{八、（15 分）}
+\begin{examq}
+设 $R$ 为含幺交换环，$P \neq R$ 为一个真理想。称 $P$ 为一个素理想，当且仅当对于任意的 $a, b$，若 $ab \in P$，则有 $a \in P$ 或 $b \in P$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明：$P$ 是 $R$ 的素理想当且仅当 $R/P$ 是整环。
+\item 求 $\Z$ 的所有素理想。
+\item 设 $p$ 为一个奇素数，是否 $(x, p)$ 总是 $\Z[x]$ 中的一个素理想？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $\mathfrak{p}$ 是 $R$ 的素理想 $\Leftrightarrow (xy \notin \mathfrak{p} \Rightarrow x \notin \mathfrak{p},\ y \notin \mathfrak{p}) \Leftrightarrow (\overline{xy} \neq 0 \in R/\mathfrak{p} \Rightarrow \overline{x} \neq 0 \in R/\mathfrak{p},\ \overline{y} \neq 0 \in R/\mathfrak{p}) \Leftrightarrow R/\mathfrak{p}$ 是整环。\ExamNote{本解答中用 $\mathfrak{p}$ 表示题干中的理想 $P$。}\ExamErrata{此处蕴含方向写反：因理想具有吸收性，$xy \notin \mathfrak{p} \Rightarrow x \notin \mathfrak{p},\ y \notin \mathfrak{p}$ 对任意理想均成立；素理想的等价条件应为 $x \notin \mathfrak{p},\ y \notin \mathfrak{p} \Rightarrow xy \notin \mathfrak{p}$（即 $\overline{x} \neq 0,\ \overline{y} \neq 0 \Rightarrow \overline{xy} \neq 0$），同时由 $\mathfrak{p} \neq R$ 保证 $R/\mathfrak{p}$ 为非零环。}
+
+\item 由于 $\Z$ 为 PID，且 $\pm 1$ 为单位，所有理想形如 $(n)$，$n \in \Z_{\ge 0}$。
+
+$n = 0$ 时，$\Z/(0) = \Z$ 为整环，故为素理想。
+
+$n = 1$ 时，$(1)$ 为单位理想为整个环，舍去。
+
+$n \ge 2$ 时，若 $n = pq$ 为非平凡分解，则 $\overline{p} \cdot \overline{q} = \overline{0}$ 意味着 $\Z/n\Z$ 不是整环。若 $n$ 为素数 $p$，那么 $\Z/p\Z = \mathbb{F}_p$ 为域自然也是整环，实际上这些是极大理想。
+
+综上，全部素理想为 $(0), (p)$，其中 $p$ 为 $\Z$ 中的素数。（这也被称为环的素谱空间）
+
+\item 事实上这甚至是一个极大理想。
+\[\frac{\Z[x]}{(x, p)} = \frac{\Z}{(p)} = \mathbb{F}_p.\]
+我们用到了第二同构定理，商两次可以分开进行。\ExamNote{部分教材称 $(R/I)/(J/I) \cong R/J$ 为第三同构定理，另有教材称第二同构定理：$\Z[x]/(x, p) \cong (\Z[x]/(x))/((x, p)/(x)) \cong \Z/(p) \cong \mathbb{F}_p$；因 $\mathbb{F}_p$ 为域，故 $(x, p)$ 是极大理想，从而也是素理想。}
+\end{enumerate}
+\end{examans}
+
+\end{document}

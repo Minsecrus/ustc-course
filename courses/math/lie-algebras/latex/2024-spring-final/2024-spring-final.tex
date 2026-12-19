@@ -1,0 +1,161 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2024 年春季学期李代数期末试卷}
+
+\section*{1.}
+\begin{examq}
+A Cartan subalgebra (abbreviated as CSA) of a Lie algebra $L$ is a nilpotent subalgebra that equals its normalizer in $L$.
+\begin{enumerate}[label=(1.\arabic*),leftmargin=2.8em]
+\item Prove CSA of a Lie algebra $L$ is maximal nilpotent i.e. not properly included in any nilpotent subalgebra of $L$.
+\item Show that the converse of (1.1) is false: give an example of a maximal nilpotent subalgebra of semisimple Lie algebra $L$ that isn't a CSA.
+\item For semisimple Lie algebra $L$, suppose $H$ is a maximal toral subalgebra of $L$ and $\Phi$ is the set of roots relative to $H$.
+
+Prove: for $h \in L$, $C_L(h) = H$ if and only if $h \in H$ and $\alpha(h) \ne 0$ for any $\alpha \in \Phi$.
+\end{enumerate}
+\end{examq}
+
+\section*{2.}
+\begin{examq}
+Let $\Phi$ be a root system and $\Delta = \{\alpha_1, \alpha_2, \alpha_3, \alpha_4\}$ be an ordered base of $\Phi$. The Cartan matrix of $\Delta$ is
+\[
+\begin{pmatrix}
+2 & -1 & 0 & 0 \\
+-1 & 2 & -1 & -1 \\
+0 & -1 & 2 & 0 \\
+0 & -1 & 0 & 2
+\end{pmatrix}
+\]
+\begin{enumerate}[label=(2.\arabic*),leftmargin=2.8em]
+\item Draw the Dynkin diagram.
+\item Write down all positive roots.
+\item Write down the fundamental dominant weights in terms of $\{\alpha_1, \alpha_2, \alpha_3, \alpha_4\}$.
+\item Write down the fundamental group $\Lambda/\Lambda_r$.
+\end{enumerate}
+\end{examq}
+
+\section*{3.}
+\begin{examq}
+Let $H$ be a maximal toral subalgebra of semisimple Lie algebra $L$ and let $\Phi$ be the set of all roots.
+
+Prove that $|\Phi|$ is even and $2\dim H \leqslant |\Phi|$. When do we have $2\dim H = |\Phi|$?
+\end{examq}
+
+\section*{4.}
+\begin{examq}
+Let $\Phi$ be an irreducible root system of Euclidean space $E$. Denote the Weyl group of it as $\mathcal{W}$.
+\begin{enumerate}[label=(4.\arabic*),leftmargin=2.8em]
+\item Suppose $S \subseteq \Phi$ and $\Phi \subseteq \R_{\geqslant 0} S \cup \R_{\leqslant 0} S$. Is $S$ a base of $\Phi$?
+\item Suppose there is a root system isomorphism $f : (\Phi, E) \to (\Phi', E')$.
+
+Prove: for any $\sigma \in \mathcal{W}$,
+\[
+\frac{(\sigma(\alpha), \sigma(\alpha))}{(\alpha, \alpha)} = \frac{(f(\sigma(\alpha)), f(\sigma(\alpha)))}{(f(\alpha), f(\alpha))}.
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{5.}
+\begin{examq}
+Suppose we have a decomposition of root system $\Phi = P \cup -P$ for some $P \subseteq \Phi$. For any $\alpha, \beta \in P$, $\alpha + \beta \in \Phi$ implies $\alpha + \beta \in P$.
+
+Prove that there exists a base $\Delta$ of $\Phi$ such that $\Phi^+ \subseteq P$.
+\end{examq}
+
+\end{document}

@@ -1,0 +1,319 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年秋季学期复变函数（B）期末试卷}
+
+\section*{一、基础知识（共 30 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+求解以下复方程：
+\begin{enumerate}[label=\arabic*),itemsep=2pt,topsep=2pt]
+\item $\e^{\ii z} = 2017$，
+\item $(z - 3)^4 = 1$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*),itemsep=2pt,topsep=2pt]
+\item $z = 2k\pi - \ii\ln(2017)$，$k \in \Z$
+\item $z_1 = 2,\ z_2 = 4,\ z_3 = 3 - \ii,\ z_4 = 3 + \ii$
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+已知调和函数 $v(x,y) = 4x^2 + ay^2 + x$，求常数 $a$ 并求出以 $v(x,y)$ 为虚部且满足 $f(0) = 1$ 的解析函数 $f(z)$。
+\end{examq}
+\begin{examans}
+$a = -4,\quad f(z) = 4\ii z^2 + \ii z + 1$
+\end{examans}
+
+\item
+\begin{examq}
+已知幂级数 $\displaystyle \sum_{n=0}^{+\infty} \frac{n z^{n-1}}{2^n}$，求收敛半径 $R$ 并在收敛域内求出此幂级数的和函数。
+\end{examq}
+\begin{examans}
+$\displaystyle R = 2,\quad \sum_{n=0}^{+\infty} \frac{n z^{n-1}}{2^n} = \frac{2}{(2 - z)^2}$
+\end{examans}
+
+\item
+\begin{examq}
+已知 $f(z) = z^3 \exp\!\left\{\dfrac{1}{z}\right\}$，把 $f(z)$ 在区域 $0 < |z| < +\infty$ 展成洛朗级数。
+\end{examq}
+\begin{examans}
+$\displaystyle f(z) = \sum_{n=0}^{+\infty} \frac{1}{n! \cdot z^{n-3}} = \sum_{m=-3}^{+\infty} \frac{1}{(m+3)! \cdot z^m}$
+\end{examans}
+
+\item
+\begin{examq}
+求 $z^5 + 5z^2 + 2z + 1 = 0$ 在 $1 < |z| < 2$ 的根的个数，并说明理由。
+\end{examq}
+\begin{examans}
+\textit{Case 1}: $|z| < 1$，$N_1 = 2$
+
+\textit{Case 2}: $|z| = 1$，$N_2 = 0$
+
+\textit{Case 3}: $|z| < 2$，$N_3 = 5$
+
+综上所述：$N = N_3 - N_1 - N_2 = 3$
+\end{examans}
+\end{enumerate}
+
+\section*{二、计算以下复积分（共 30 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+$\displaystyle \int_0^{1+\ii} (2z + 3z^2) \dd z$
+\end{examq}
+\begin{examans}
+$-2 + 4\ii$
+\end{examans}
+
+\item
+\begin{examq}
+$\displaystyle \oint_{|z|=3} \frac{\e^{\ii z}}{z - 2\ii} \dd z$
+\end{examq}
+\begin{examans}
+$\dfrac{2\pi\ii}{\e^2}$
+\end{examans}
+
+\item
+\begin{examq}
+$\displaystyle \oint_{|z|=4} \frac{\sin 5z}{z^2} \dd z$
+\end{examq}
+\begin{examans}
+$10\pi\ii$
+\end{examans}
+
+\item
+\begin{examq}
+$\displaystyle \oint_{|z|=\frac{1}{2}} \frac{\sin\!\left(\frac{1}{1-z}\right)}{z^4} \dd z$
+\end{examq}
+\begin{examans}
+$\dfrac{\pi\ii}{3}(5\cos 1 - 6\sin 1)$
+\end{examans}
+
+\item
+\begin{examq}
+$\displaystyle \oint_{|z-3|=2} \frac{\e^z}{|z|^2} |\dd z|$
+\end{examq}
+\begin{examans}
+$\dfrac{4}{5}\pi \e^{\frac{5}{3}}$
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算以下定积分（共 14 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+$\displaystyle \int_0^{2\pi} \frac{\dd\theta}{(5 - 2\cos\theta)^2}$
+\end{examq}
+\begin{examans}
+$\dfrac{10\pi}{21\sqrt{21}}$
+\end{examans}
+
+\item
+\begin{examq}
+$\displaystyle \int_{-\infty}^{+\infty} \frac{\sin 4x}{x(x^4 + 1)} \dd x$
+\end{examq}
+\begin{examans}
+$\pi\bigl(1 - \e^{-2\sqrt{2}}\cos(2\sqrt{2})\bigr)$
+\end{examans}
+\end{enumerate}
+
+\section*{四、（10 分）}
+\begin{examq}
+利用拉普拉斯变换解微分方程初值问题：
+\[
+\begin{cases}
+  y'' - 6y' + 9y = t\e^{3t}, \\
+  y(0) = 0,\ y'(0) = 2017.
+\end{cases}
+\]
+\end{examq}
+\begin{examans}
+$\displaystyle y(t) = t\e^{3t}\left(2017 + \frac{t^2}{6}\right)h(t)$
+\end{examans}
+
+\section*{五、（6 分）}
+\begin{examq}
+设 $f(z)$ 和 $g(z)$ 在围道 $C$ 及其内部解析，$g(z)$ 在围道 $C$ 上没有零点，在 $C$ 内 $g(z)$ 有唯一零点 $a$，已知 $f(a) = p_1 \neq 0$，$f'(a) = p_2$，$f''(a) = p_3$，而 $g'(a) = 0$，$g''(a) = q_1 \neq 0$，$g'''(a) = q_2$，$g''''(a) = q_3$。
+
+计算积分：$\displaystyle \oint_C \frac{f(z)}{g(z)} \dd z$
+\end{examq}
+\begin{examans}
+设
+\[
+g(z) = (z - a)^m h(z)
+\]
+其中 $h(z)$ 在 $a$ 点全纯，且 $h(a) \neq 0$，则有
+\[
+g'(z) = m(z - a)^{m-1}h(z) + (z - a)^m h'(z)
+\]
+\[
+g'(a) = 0 \Rightarrow m \neq 1
+\]
+求二阶导可得，
+\[
+g''(z) = m(m - 1)(z - a)^{m-2}h(z) + 2m(z - a)^{m-1}h'(z) + (z - a)^m h''(z)
+\]
+\[
+g''(a) = q_1 \neq 0 \Rightarrow m = 2,\ h(a) = \frac{q_1}{2},\ g''(z) = 2h(z) + 4(z - a)h'(z) + (z - a)^2 h''(z)
+\]
+求三阶导可得，
+\[
+g'''(z) = 6h'(z) + 6(z - a)h''(z) + (z - a)^2 h'''(z)
+\]
+\[
+g'''(a) = q_2 \Rightarrow h'(a) = \frac{q_2}{6}
+\]
+所以
+\begin{align*}
+\oint_C \frac{f(z)}{g(z)} \dd z &= 2\pi\ii \operatorname{Res}\!\left[\frac{f(z)}{g(z)}, a\right] \\
+&= 2\pi\ii \left.\frac{\mathrm{d}}{\mathrm{d}z}\!\left[\frac{f(z)}{h(z)}\right]\right|_{z=a} \\
+&= 2\pi\ii \frac{f'(a)h(a) - f(a)h'(a)}{h^2(a)} \\
+&= \frac{4\pi\ii}{3q_1^2}(3p_2 q_1 - p_1 q_2) \tag*{$\blacksquare$}
+\end{align*}
+\end{examans}
+
+\section*{六、（共 10 分）}
+\begin{examq}
+设 $\displaystyle f(z) = \sum_{n=0}^{+\infty} a_n z^n\ (a_0 \neq 0)$ 的收敛半径 $R > 0$，
+\begin{enumerate}[label=(\arabic*)]
+\item 记 $M(r) = \displaystyle \max_{|z| \le r}|f(z)|$（$r < R$），利用柯西积分公式证明：$|f^{(n)}(0)| \le \dfrac{n! M(r)}{r^n}$
+\item 证明：在圆 $|z| < \dfrac{|a_0| r}{|a_0| + M(r)}$ 内 $f(z)$ 无零点。（其中 $r < R$）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1)\ 因为
+\[
+f^{(n)}(z) = \frac{n!}{2\pi\ii} \int_{|w|=r} \frac{f(w)}{(w - z)^{n+1}} \dd w
+\]
+由长大不等式得
+\begin{align*}
+|f^{(n)}(0)| &= \left|\frac{n!}{2\pi\ii} \int_{|w|=r} \frac{f(w)}{(w - z)^{n+1}} \dd w\right| \quad\text{（原文如此）} \\
+&\le \frac{n!}{2\pi} \max_{|z|\le r}|f(z)| \int_{|w|=r} \frac{|\dd w|}{|w|^{n+1}} \\
+&\le \frac{n! M(r)}{2\pi} \frac{2\pi r}{r^{n+1}} \\
+&= \frac{n! M(r)}{r^n}
+\end{align*}
+
+(2)\ 假设 $f(z)$ 在 $|z| < \dfrac{|a_0| r}{|a_0| + M(r)}$ 内有零点 $z_0$，令
+\[
+g(z) = \frac{f(z)}{z - z_0} = \frac{f(z) - f(z_0)}{z - z_0}
+\]
+可得
+\[
+\lim_{z \to z_0} g(z) = f'(z_0)
+\]
+由 Riemann 定理可知，$g$ 可解析开拓到 $D(0, r)$。
+
+将 $z = 0$ 代入，且由最大模原理可知，
+\[
+\frac{|f(0)|}{|z_0|} = \frac{|a_0|}{|z_0|} = |g(0)| \le \max_{|z|=r}|g(z)| = \max_{|z|=r}\frac{|f(z)|}{|z - z_0|} \le \frac{M(r)}{r - |z_0|}
+\]
+整理得
+\[
+\frac{|a_0| r}{M(r) + |a_0|} \le |z_0|
+\]
+与 $\dfrac{|a_0| r}{M(r) + |a_0|} > |z_0|$ 矛盾，故假设不成立。\hfill$\blacksquare$
+\end{examans}
+
+\end{document}

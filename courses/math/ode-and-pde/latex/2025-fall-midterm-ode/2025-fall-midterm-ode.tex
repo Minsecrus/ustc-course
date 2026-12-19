@@ -1,0 +1,325 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期常微分方程期中试卷（宁吴庆班）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+求解 $xy' + y = xy^2\ln x$。
+\end{examq}
+\begin{examans}
+通过方程可知 $x > 0$（否则 $\ln x$ 没意义），因此方程两边除以 $x$，得到
+\[
+y' + \frac{y}{x} = y^2\ln x,
+\]
+这是标准的 Bernoulli 方程，且 $n = 2$，设 $u = y^{-1}$。
+
+除去特解 $y \equiv 0$，代入 $u$，计算可得
+\[
+u' - \frac{u}{x} = -\ln x,
+\]
+转化为一阶线性方程，积分因子为 $\mu(x) = \e^{\int -\frac{1}{x}\dd x} = x^{-1}$，两边乘上 $\mu(x)$，得到
+\[
+\frac{\dd}{\dd x}\!\left(\frac{u}{x}\right) = -\frac{\ln x}{x},
+\]
+两边积分得到
+\[
+\frac{u}{x} = -\int \frac{\ln x}{x}\dd x + C = -\frac{(\ln x)^2}{2} + C.
+\]
+最终得到
+\[
+u = x\!\left(C - \frac{1}{2}(\ln x)^2\right),
+\]
+代入 $y$，化简得到
+\[
+y = \frac{1}{x\!\left(C - \frac{1}{2}(\ln x)^2\right)}.
+\]
+最终结果为特解 $y \equiv 0$ 与 $y = \dfrac{1}{x\!\left(C - \frac{1}{2}(\ln x)^2\right)}$。
+\end{examans}
+
+\item
+\begin{examq}
+求解 $xy'^2 - 2yy' + x + 2y = 0$。
+\end{examq}
+\begin{examans}
+如果 $x \equiv 0$，那么 $y \equiv C$，故 $(x, y)$ 不形成解，所以下设 $x \neq 0$。\ExamErrata{代入 $x = 0$ 得 $2y(1 - y') = 0$，并非 $y \equiv C$；但 $x \equiv 0$ 确实不构成 $y(x)$ 形式的解}
+
+取 $y = vx$，则有
+\[
+y' = v + xv',
+\]
+代入原方程化简得到
+\[
+x^3 v'^2 - xv^2 + x + 2vx = 0,
+\]
+除以 $x$ 得到
+\[
+x^2 v'^2 = v^2 - 2v - 1.
+\]
+对于特解，取 $v' = 0$，$v^2 - 2v - 1 = 0$，得到 $v = 1 \pm \sqrt{2}$，由此得到特解 $y = (1 \pm \sqrt{2})x$。
+
+对于正常情况，取根号得到 $v' = \pm \dfrac{\sqrt{v^2 - 2v - 1}}{x}$，得到方程
+\[
+\frac{\dd v}{\sqrt{v^2 - 2v - 1}} = \pm \frac{\dd x}{x},
+\]
+应用公式 $\displaystyle\int \frac{\dd u}{\sqrt{u^2 - a^2}} = \ln\!\left|u + \sqrt{u^2 - a^2}\right| + c$，取 $u = v - 1$，$a = \sqrt{2}$ 得到积分结果
+\[
+\ln\!\left|(v - 1) + \sqrt{(v - 1)^2 - 2}\right| = \pm \ln|x| + C,
+\]
+回代 $v = \dfrac{y}{x}$ 得到
+\[
+\left(\frac{y}{x} - 1\right) + \sqrt{\left(\frac{y}{x} - 1\right)^2 - 2} = C_1 x^{\pm 1} \quad (C_1 \neq 0),
+\]
+等式两边乘 $x$ 得到
+\[
+(y - x) + \sqrt{(y - x)^2 - 2x^2} = C_1,\quad (y - x) + \sqrt{(y - x)^2 - 2x^2} = C_2 x^2 \quad (C_1, C_2 \neq 0).
+\]
+\ExamErrata{当 $x < 0$ 时 $x\sqrt{(\frac{y}{x} - 1)^2 - 2} = -\sqrt{(y - x)^2 - 2x^2}$，根号前应带 $\pm$（或上述二式仅对 $x > 0$ 成立）；此外这两个等式给出同一族抛物线 $y = x + \frac{x^2}{C_1} + \frac{C_1}{2}$（取 $C_1 = 2/C_2$）}
+
+\medskip
+\noindent\textbf{方法 2：}
+
+可设 $p = \dfrac{\dd y}{\dd x}$ 不恒为 $0$，方程可以转化为
+\[
+xp^2 - 2yp + x + 2y = 0,
+\]
+整理后得到
+\[
+x = \frac{2y(p - 1)}{p^2 + 1},
+\]
+两边对 $y$ 求导可得，
+\[
+2y\frac{-p^2 + 2p + 1}{(p^2 + 1)^2}\frac{\dd p}{\dd y} = \frac{1}{p} - \frac{2p - 2}{p^2 + 1}.
+\]
+再次化简：若 $-p^2 + 2p + 1 = 0$，有奇解 $y = (1 \pm \sqrt{2})x + D$，验证得到 $D = 0$。否则，两边除以 $-p^2 + 2p + 1$ 化简得到
+\[
+\frac{\dd p}{\dd y} = \frac{p^2 + 1}{2yp},
+\]
+于是
+\[
+y = C(p^2 + 1),\quad x = 2C(p - 1)\quad (\text{关于 } p \text{ 的参数表示}).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+令 $I = [a, b]$，设 $f(x)$ 在 $I$ 上连续和 $K(x, t)$ 在 $I \times I$ 上连续，证明积分方程
+\[
+y(x) = f(x) + \int_a^x K(x, t)y(t)\dd t
+\]
+在 $I$ 上存在唯一解 $y(x)$。
+\end{examq}
+\begin{examans}
+\noindent\textbf{常规方法：}
+
+存在性：由假设，$f$ 在 $I$ 上连续，且 $K$ 在 $I \times I$ 上连续。于是 $f$ 在 $I$ 上有界，同样地 $K$ 在紧集上连续故有界，设
+\[
+\|f\| := \sup_{x \in I} |f(x)| < \infty, \qquad M := \sup_{(x, t) \in I \times I} |K(x, t)| < \infty.
+\]
+我们定义函数列 $\{y_n\}_{n=1}^\infty$\ExamErrata{紧接定义从 $y_0$ 开始，下标应为 $\{y_n\}_{n=0}^\infty$}：
+\begin{align}
+y_0(x) &:= f(x), \nonumber\\
+y_{n+1}(x) &:= f(x) + \int_a^x K(x, t)y_n(t)\dd t, \quad n \geqslant 0.
+\end{align}
+归纳可得 $y_n$，$\forall n \in \N^+$ 是连续的，下证明之一致收敛。我们证明（以下的 $\|\cdot\|$ 均指代最大模范数）
+\[
+\|y_n(x) - y_{n-1}(x)\| \leqslant \frac{M^n(x - a)^n}{n!}\|f\| \leqslant \frac{M^n(b - a)^n}{n!}\|f\| \quad (n \geqslant 1,\ x \in I).
+\]
+\ExamErrata{左侧应为逐点绝对值 $|y_n(x) - y_{n-1}(x)|$，而非最大模范数}
+
+以下证明上式前一个不等式（后一个显然成立）。首先，对于 $n = 1$，因为
+\[
+\|y_1 - y_0\| \leqslant \sup_{x \in I}\int_a^x |K(x, t)||f(t)|\dd t \leqslant M(x - a)\|f\|.
+\]
+\ExamErrata{应写为逐点估计 $|y_1(x) - y_0(x)| \leqslant \int_a^x |K(x, t)||f(t)|\dd t \leqslant M(x - a)\|f\|$}
+
+得证；接下来，设 $n \geqslant 2$\ExamErrata{由 $n = 1$ 递推到 $n + 1$，此处应为 $n \geqslant 1$}，由归纳假设可得
+\begin{align*}
+|y_{n+1}(x) - y_n(x)| &= \left|\int_a^x K(x, t)\bigl(y_n(t) - y_{n-1}(t)\bigr)\dd t\right| \\
+&\leqslant \int_a^x |K(x, t)||y_n(t) - y_{n-1}(t)|\dd t \\
+&\leqslant \int_a^x (M\|f\|)\frac{M^n(t - a)^n}{n!}\dd t \\
+&= \frac{M^{n+1}(x - a)^{n+1}}{(n + 1)!}\|f\|.
+\end{align*}
+归纳完毕。最后，因为
+\[
+\sum_{n=1}^\infty \frac{M^n(b - a)^n}{n!}\|f\| < +\infty,
+\]
+维尔斯特拉斯定理给出，$y_n$ 在 $I$ 上一致收敛到某个 $I$ 上函数，记为 $y(x)$。由一致收敛性与 $y_n$ 连续性，$y$ 也于 $I$ 连续；且一致收敛性允许我们对 $(1)$ 取 $n \to \infty$ 极限得到
+\[
+y(x) = f(x) + \int_a^x K(x, t)y(t)\dd t.
+\]
+
+唯一性：设除了 $y$，$z$ 也是一个解，设 $h = y - z$，做差得到
+\[
+h(x) = \int_a^x K(x, t)h(t)\dd t.
+\]
+于是，
+\[
+|h(x)| \leqslant M\int_a^x |h(t)|\dd t.
+\]
+Gronwall 引理直接给出
+\[
+h \equiv 0.
+\]
+唯一性得证。
+
+\medskip
+\noindent\textbf{法二：（利用压缩映射原理）}设 $\max_{I \times I}|K| = M$，在函数空间 $C(I)$ 上，赋予范数 $\|x\| = \max_{t \in I}\e^{-M(t - a)}|x(t)|$。则 $C(I)$ 成为 Banach 空间。构造算子
+\[
+\mathcal{T} : C(I) \to C(I), \quad (\mathcal{T}(x))(t) = f(t) + \int_a^t K(t, s)x(s)\dd s.
+\]
+则任取 $x_1, x_2 \in C(I)$，有
+\begin{align*}
+\e^{-M(t - a)}|(\mathcal{T}x_1)(t) - (\mathcal{T}x_2)(t)| &\leqslant \e^{-M(t - a)}\int_a^t |K(t, s)||x_1(s) - x_2(s)|\dd s \\
+&\leqslant \e^{-M(t - a)}\int_a^t M\e^{M(s - a)} \cdot \e^{-M(s - a)}|x_1(s) - x_2(s)|\dd s \\
+&\leqslant \|x_1 - x_2\|\e^{-M(t - a)} \cdot \e^{M(s - a)}\Big|_a^t \\
+&\leqslant \bigl(1 - \e^{-M(b - a)}\bigr)\|x_1 - x_2\|.
+\end{align*}
+进而有 $\|\mathcal{T}x_1 - \mathcal{T}x_2\| \leqslant \theta\|x_1 - x_2\|$，其中 $\theta = 1 - \e^{-M(b - a)} \in (0, 1)$。\ExamErrata{当 $M = 0$ 或 $a = b$ 时 $\theta = 0$，应为 $\theta \in [0, 1)$，结论仍成立}所以 $\mathcal{T}$ 是压缩映射，由压缩映射原理可得 $\mathcal{T}$ 在 $C(I)$ 中存在唯一的不动点，进而积分方程在 $I$ 上有唯一解。
+\end{examans}
+
+\item
+\begin{examq}
+讨论微分方程 $\dfrac{\dd y}{\dd x} = \dfrac{1}{x^2 + y^2}$ 解的最大存在区间。
+\end{examq}
+\begin{examans}
+考虑等价问题（记为 P2）
+\[
+\begin{cases}
+\dfrac{\dd t}{\dd x} = t^2 + x^2, \\[6pt]
+(x, t) \neq (0, 0).
+\end{cases}
+\]
+\ExamErrata{由原方程反解应得 $\frac{\dd x}{\dd y} = x^2 + y^2$；若令 $t = y$ 并将 $x$ 视为 $t$ 的函数，方程应为 $\frac{\dd x}{\dd t} = t^2 + x^2$，原文将 $\frac{\dd x}{\dd t}$ 误写为 $\frac{\dd t}{\dd x}$}
+
+由于 $f(t, x) = t^2 + x^2 \in C^1(\R^2)$，即在全平面上连续可微，且 $f(t, x)$ 满足局部 Lipschitz 条件，故 P2 的任一初值问题的解存在唯一。由比较原理，易得 Riccati 方程 $\dfrac{\dd t}{\dd x} = t^2 + x^2$ 的任一解的存在区间（相对于 $x$）有界，且在 $t$ 方向上必趋于正、负无穷远。\ExamErrata{同上，$x$ 与 $t$ 写反：应为相对于 $t$（即 $y$）的存在区间有界，且在 $x$ 方向上必趋于 $\pm\infty$}但由于 $\dfrac{\dd t}{\dd x} = t^2 + x^2$ 存在唯一一条过 $(0, 0)$ 的解，而 P2 有限制条件 $(t, x) \neq (0, 0)$，故其积分曲线要么从 $t$ 无穷小延伸至原点，要么从原点延伸至 $t$ 无穷大。\ExamErrata{此处“$t$ 无穷小/无穷大”同样应为 $x \to -\infty$ 与 $x \to +\infty$}综上可得解的最大存在区间为 $(-\infty, +\infty)$ 或 $(-\infty, 0)$ 或 $(0, +\infty)$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $\varphi(x; x_0, y_0)$ 是初值问题 $x\dfrac{\dd y}{\dd x} - x\sin\dfrac{y}{x} - y = 0$，$y(x_0) = y_0$ 的解，求出 $\left.\dfrac{\partial\varphi(x; x_0, y_0)}{\partial x_0}\right|_{x=x_0}$，$\left.\dfrac{\partial\varphi(x; x_0, y_0)}{\partial y_0}\right|_{x=x_0}$。
+\end{examq}
+\begin{examans}
+首先显然有 $\varphi(x_0; x_0, y_0) = y_0$，其在 $x = x_0$ 的值完全由 $y_0$ 确定，所以
+\[
+\left.\frac{\partial\varphi(x; x_0, y_0)}{\partial y_0}\right|_{x=x_0} = 1.
+\]
+将初值问题进行化简，可以得到
+\[
+\frac{\dd y}{\dd x} = \frac{y}{x} + \sin\!\left(\frac{y}{x}\right),
+\]
+通过初值条件 $\varphi(x_0; x_0, y_0) = y_0$ 可知
+\[
+\frac{\partial\varphi(x_0; x_0, y_0)}{\partial x_0} = \frac{\partial\varphi}{\partial x}(x_0; x_0, y_0) \cdot 1 + \frac{\partial\varphi}{\partial x_0}(x_0; x_0, y_0) = 0,
+\]
+即
+\[
+\frac{\partial\varphi}{\partial x_0}(x_0; x_0, y_0) = -\frac{\partial\varphi}{\partial x}(x_0; x_0, y_0),
+\]
+而 $\varphi(x; x_0, y_0)$ 是对应初值问题的解，因此将其导数的形式代入即可得到
+\[
+\left.\frac{\partial\varphi(x; x_0, y_0)}{\partial x_0}\right|_{x=x_0} = -\left(\frac{y_0}{x_0} + \sin\!\left(\frac{y_0}{x_0}\right)\right).
+\]
+\end{examans}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,1141 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 有机化学结构式与反应式宏包 ===
+\usepackage{chemfig}
+\setchemfig{
+  atom sep=1.7em,
+  bond offset=1.4pt,
+  double bond sep=2.1pt,
+  cram width=3.2pt,
+  cram dash width=0.55pt,
+  cram dash sep=1.35pt,
+  bond style={line width=0.55pt},
+  arrow style={-{Stealth[length=4.5pt,width=3.2pt]}, line width=0.55pt},
+  arrow offset=5pt,
+  arrow coeff=1.0,
+  compound sep=3.8em
+}
+\newcommand{\chemv}[1]{\ensuremath{\vcenter{\hbox{\chemfig{#1}}}}}
+\newcommand{\mecharrow}[2][]{%
+  \chemmove{\draw[->,>=Stealth,line width=0.48pt,shorten <=1.5pt,shorten >=1.5pt,#1] #2;}}
+\newcommand{\bicycloketone}[1][0.62]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=#1,line width=0.55pt]
+    \coordinate (a) at (0,0.52);
+    \coordinate (b) at (0.60,0.52);
+    \coordinate (c) at (0.90,0);
+    \coordinate (d) at (0.60,-0.52);
+    \coordinate (e) at (0,-0.52);
+    \coordinate (f) at (-0.30,0);
+    \coordinate (g) at (1.20,0.52);
+    \coordinate (h) at (1.50,0);
+    \coordinate (i) at (1.20,-0.52);
+    \draw (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+    \draw (g)--(h)--(i)--(d);
+    \draw[double,double distance=2.1pt] (b)--(g);
+    \draw[double,double distance=2.1pt] (h)--++(0.45,0) node[right,inner sep=1.2pt,font=\footnotesize] {O};
+  \end{tikzpicture}}
+\newcommand{\naphthalicacid}[1][0.56]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=#1,line width=0.55pt]
+    \coordinate (c1) at (0.52,0.30);
+    \coordinate (c2) at (0.52,0.90);
+    \coordinate (c3) at (0,1.20);
+    \coordinate (c4) at (-0.52,0.90);
+    \coordinate (c5) at (-0.52,0.30);
+    \coordinate (c6) at (0,0);
+    \coordinate (c7) at (-0.52,-0.30);
+    \coordinate (c8) at (-0.52,-0.90);
+    \coordinate (c9) at (0,-1.20);
+    \coordinate (c10) at (0.52,-0.90);
+    \coordinate (c11) at (0.52,-0.30);
+    \draw (c1)--(c2)--(c3)--(c4)--(c5)--(c6)--cycle;
+    \draw (c6)--(c11)--(c10)--(c9)--(c8)--(c5);
+    \draw[double,double distance=1.8pt] ($(c1)!0.1!(c2)+(-0.08,0)$)--($(c1)!0.9!(c2)+(-0.08,0)$);
+    \draw[double,double distance=1.8pt] ($(c3)!0.1!(c4)+(0.04,-0.07)$)--($(c3)!0.9!(c4)+(0.04,-0.07)$);
+    \draw[double,double distance=1.8pt] ($(c5)!0.1!(c6)+(0,0.08)$)--($(c5)!0.9!(c6)+(0,0.08)$);
+    \draw[double,double distance=1.8pt] ($(c7)!0.1!(c8)+(0.08,0)$)--($(c7)!0.9!(c8)+(0.08,0)$);
+    \draw[double,double distance=1.8pt] ($(c9)!0.1!(c10)+(-0.04,0.07)$)--($(c9)!0.9!(c10)+(-0.04,0.07)$);
+    \draw (c1)--++(0.55,0) node[right,inner sep=1.5pt] {COOH};
+    \draw (c11)--++(0.55,0) node[right,inner sep=1.5pt] {COOH};
+  \end{tikzpicture}}
+\newcommand{\naphthalicacidclean}[1][0.56]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=#1,line width=0.55pt]
+    % Proper naphthalene peri-dicarboxylic acid (C1=top-right-mid, C8=bot-right-mid, shared vertical center? No: shared horizontal center!)
+    \coordinate (a) at (0,0);        % shared left
+    \coordinate (b) at (0.60,0);     % shared right
+    \coordinate (t1) at (-0.30,0.52);
+    \coordinate (t2) at (0,1.04);
+    \coordinate (t3) at (0.60,1.04);
+    \coordinate (t4) at (0.90,0.52);
+    \coordinate (b1) at (-0.30,-0.52);
+    \coordinate (b2) at (0,-1.04);
+    \coordinate (b3) at (0.60,-1.04);
+    \coordinate (b4) at (0.90,-0.52);
+    \draw (a)--(b)--(t4)--(t3)--(t2)--(t1)--cycle;
+    \draw (a)--(b1)--(b2)--(b3)--(b4)--(b);
+    % Alternating double bonds (Kekule)
+    \draw ($(a)+(0.07,0)$)--($(b)-(0.07,0)$);
+    \draw ($(a)+(0.05,0.09)$)--($(b)-(0.05,-0.09)$);
+    \draw ($(t1)!0.12!(t2)+(0.07,-0.04)$)--($(t1)!0.88!(t2)+(0.07,-0.04)$);
+    \draw ($(t3)!0.12!(t4)+(-0.07,-0.04)$)--($(t3)!0.88!(t4)+(-0.07,-0.04)$);
+    \draw ($(b1)!0.12!(b2)+(0.07,0.04)$)--($(b1)!0.88!(b2)+(0.07,0.04)$);
+    \draw ($(b3)!0.12!(b4)+(-0.07,0.04)$)--($(b3)!0.88!(b4)+(-0.07,0.04)$);
+    \draw (t4)--++(0.55,0) node[right,inner sep=1.5pt] {COOH};
+    \draw (b4)--++(0.55,0) node[right,inner sep=1.5pt] {COOH};
+  \end{tikzpicture}}
+\newcommand{\naphthalicanhydride}[1][0.56]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=#1,line width=0.55pt]
+    \coordinate (a) at (0,0);
+    \coordinate (b) at (0.60,0);
+    \coordinate (t1) at (-0.30,0.52);
+    \coordinate (t2) at (0,1.04);
+    \coordinate (t3) at (0.60,1.04);
+    \coordinate (t4) at (0.90,0.52);
+    \coordinate (b1) at (-0.30,-0.52);
+    \coordinate (b2) at (0,-1.04);
+    \coordinate (b3) at (0.60,-1.04);
+    \coordinate (b4) at (0.90,-0.52);
+    \coordinate (co1) at (1.50,0.52);
+    \coordinate (co2) at (1.50,-0.52);
+    \node[inner sep=1.5pt] (ox) at (1.80,0) {O};
+    \draw (a)--(b)--(t4)--(t3)--(t2)--(t1)--cycle;
+    \draw (a)--(b1)--(b2)--(b3)--(b4)--(b);
+    \draw ($(a)+(0.05,0.09)$)--($(b)-(0.05,-0.09)$);
+    \draw ($(t1)!0.12!(t2)+(0.07,-0.04)$)--($(t1)!0.88!(t2)+(0.07,-0.04)$);
+    \draw ($(t3)!0.12!(t4)+(-0.07,-0.04)$)--($(t3)!0.88!(t4)+(-0.07,-0.04)$);
+    \draw ($(b1)!0.12!(b2)+(0.07,0.04)$)--($(b1)!0.88!(b2)+(0.07,0.04)$);
+    \draw ($(b3)!0.12!(b4)+(-0.07,0.04)$)--($(b3)!0.88!(b4)+(-0.07,0.04)$);
+    \draw (t4)--(co1)--(ox)--(co2)--(b4);
+    \draw[double,double distance=2.0pt] (co1)--++(0.28,0.48) node[above right,inner sep=1pt] {O};
+    \draw[double,double distance=2.0pt] (co2)--++(0.28,-0.48) node[below right,inner sep=1pt] {O};
+  \end{tikzpicture}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2019 年春季学期有机化学单元测试一试卷}
+
+\section*{一、选择题（20 分）}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+下列化合物中酸性最弱的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+A.\,\chemv{-[:30]-[:-30](-[:120]Cl)(-[:60]Cl)-[:30](=[:-90]O)-[:-30]OH} &
+B.\,\chemv{-[:30]-[:-30](-[:90]F)-[:30](=[:-90]O)-[:-30]OH} &
+C.\,\chemv{-[:30](-[:-90]Br)-[:-30]-[:30](=[:-90]O)-[:-30]OH} &
+D.\,\chemv{-[:30]-[:-30](-[:90]Cl)-[:30](=[:-90]O)-[:-30]OH}
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物的酸性由强到弱排列顺序正确的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{3}{p{0.31\linewidth}@{}}}
+1.\,\chemv{[:30]*6(--(-[:-30]CH_3)--(-[:90]COOH)--)} &
+2.\,\chemv{[:30]*6(--(-[:-30]F)--(-[:90]COOH)--)} &
+3.\,\chemv{[:30]*6(--(-[:-30]OCH_3)--(-[:90]COOH)--)}
+\end{tabular}
+
+\smallskip
+A. $1 > 2 > 3$ \qquad B. $3 > 2 > 1$ \qquad C. $1 > 3 > 2$ \qquad D. $2 > 3 > 1$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物中酸性最强的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+A.\,\chemv{[:30]*6(=-=-(-[:90]COOH)=-)} &
+B.\,\chemv{[:30]*6(=-=(-[:30,0.9]OH)-(-[:90,1.2]COOH)=-)} &
+C.\,\chemv{[:30]*6(=-(-[:-30]OH)=-(-[:90]COOH)=-)} &
+D.\,\chemv{HO-[:90]*6(-=-(-[:90]COOH)=-=)}
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物水解反应速率（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+\centering\chemv{H_3C-C(=[:90]O)-Cl} &
+\centering\chemv{H_3C-C(=[:90]O)-NHCH_3} &
+\centering\chemv{H_3C-C(=[:90]O)-O-C(=[:90]O)-CH_3} &
+\centering\arraybackslash\chemv{H_3C-C(=[:90]O)-O-CH_3} \\
+\centering 1 & \centering 2 & \centering 3 & \centering\arraybackslash 4
+\end{tabular}
+
+\smallskip
+A. $3 > 4 > 1 > 2$ \qquad B. $1 > 3 > 4 > 2$ \qquad C. $3 > 2 > 4 > 1$ \qquad D. $4 > 3 > 2 > 1$
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物与甲醇在酸性作用下发生酯化反应速率最慢的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+A.\,\chemv{-[:30](-[:90])-[:-30]COOH} &
+B.\,\chemv{-[:30]-[:-30]-[:30]COOH} &
+C.\,\chemv{[:30]*6(=-=-(-[:90]COOH)=-)} &
+D.\,\chemv{-[:30](-[:90])(-[:150])-[:-30]COOH}
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{\linewidth}
+下列试剂中不能完成此转化过程的是（\qquad）
+
+\begin{center}
+\schemestart
+\chemfig{-[:30]-[:-30]-[:30](=[:90]O)-[:-30]OH}
+\arrow{->}
+\chemfig{-[:30]-[:-30]-[:30]-[:90]OH}
+\schemestop
+\end{center}
+
+A. $\mathrm{LiAlH_4}$ \qquad
+B. $\mathrm{DIBAL\text{-}H}$ \qquad
+C. $\mathrm{B_2H_6}$ \qquad
+D. $\mathrm{NaBH_4/BF_3\cdot OEt_3}$\ExamErrata{原文为 $\mathrm{OEt_3}$，应为 $\mathrm{OEt_2}$}
+\end{minipage}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+\begin{minipage}[t]{\linewidth}
+下列化合物碱性水解速率由快到慢顺序正确的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+\centering\chemv{[:30]*6((-[:-150]Br)=-=(-[:30]OCOCH_3)-=-)} &
+\centering\chemv{[:30]*6((-[:-150]H_3CO)=-=(-[:30]OCOCH_3)-=-)} &
+\centering\chemv{[:30]*6((-[:-150]O_2N)=-=(-[:30]OCOCH_3)-=-)} &
+\centering\arraybackslash\chemv{[:30]*6(=-=(-[:30]OCOCH_3)-=-)} \\
+\centering 1 & \centering 2 & \centering 3 & \centering\arraybackslash 4
+\end{tabular}
+
+\smallskip
+A. $4 > 1 > 2 > 3$ \qquad B. $2 > 1 > 4 > 3$ \qquad C. $2 > 4 > 1 > 3$ \qquad D. $3 > 1 > 4 > 2$
+\end{minipage}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+如果你想完成如下转换，下列条件中最佳的是（\qquad）
+
+\begin{center}
+\setchemfig{atom sep=1.55em}
+\schemestart
+\chemfig{MeO-[:30](=[:90]O)-[:-30](-[:90]-[:30])(-[:-90](=[:-30]O)-[:-150]MeO)-[:30]-[:-30]=[::60]-[:90]-[:30]O-[:90](=[:150]O)-[:30]}
+\arrow{->}
+\chemfig{MeO-[:30](=[:90]O)-[:-30](-[:90]-[:30])(-[:-90](=[:-30]O)-[:-150]MeO)-[:30]-[:-30]=[::60]-[:90]-[:30]OH}
+\schemestop
+\end{center}
+
+\begin{tabular}{@{}p{0.42\linewidth}@{}p{0.42\linewidth}@{}}
+A. $\mathrm{NaOH}$ 水溶液 & C. $\mathrm{CH_3ONa,\ CH_3OH}$ \\
+B. $\mathrm{HCl}$ 水溶液 & D. $\mathrm{EtONa,\ EtOH}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+碳负离子最稳定的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}*{4}{p{0.24\linewidth}@{}}}
+A.\,\chemv{[:30]*6(--(=[:-30]O)-(-[:30]Cl)(-[:-15,0.42,,,draw=none]{\scriptstyle -})-(=[:90]O)--)} &
+B.\,\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.62,line width=0.55pt]
+  \coordinate (C1) at (0.35,0.20);
+  \coordinate (C2) at (-0.62,-0.12);
+  \coordinate (C3) at (-0.52,-0.88);
+  \coordinate (C4) at (0.15,-0.98);
+  \coordinate (C5) at (0.95,-0.82);
+  \coordinate (C6) at (1.10,-0.06);
+  \coordinate (C7) at (0.02,1.00);
+  \draw (C1) -- (C2) -- (C3) -- (C4) -- (C5) -- (C6) -- (C1);
+  \draw (C1) -- (C7);
+  \draw[line width=3pt,white] (C7) -- (C4);
+  \draw (C7) -- (C4);
+  \draw[double,double distance=2.1pt] (C2) -- ++(-0.42,0.34) node[above left,inner sep=1pt] {O};
+  \draw[double,double distance=2.1pt] (C6) -- ++(0.42,0.26) node[above right,inner sep=1pt] {O};
+  \node[font=\small] at (0.59,0.42) {$-$};
+\end{tikzpicture} &
+C.\,\chemv{[:30]*6(--(=[:-30]O)-(-[:30]CH_3)(-[:72,0.42,,,draw=none]{\scriptstyle -})-(=[:90]O)--)} &
+D.\,\chemv{[:30]*6(--(=[:-30]O)-(-[:30,0.40,,,draw=none]{\scriptstyle -})-(=[:90]O)--)}
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+下列化合物中烯醇式含量最高的是（\qquad）
+
+\medskip
+\begin{tabular}{@{}p{0.22\linewidth}@{}p{0.23\linewidth}@{}p{0.31\linewidth}@{}p{0.24\linewidth}@{}}
+A.\,\chemv{-[:30](=[:90]O)-[:-30]-[:30]COOEt} &
+B.\,\chemv{-[:30](=[:90]O)-[:-30]-[:30](=[:90]O)-[:-30]} &
+C.\,\chemv{EtOOC-[:-30](-[:-90])-[:30](=[:90]O)-[:-30]-[:30]} &
+D.\,\chemv{COOEt-[:-150]-[:-30]COOEt}
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\end{enumerate}
+
+\section*{二、完成下列反应，必要时标明产物的立体构型（30 分）}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.45em,compound sep=2.2em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30]OH}
+\+
+\chemfig{[:30]*6(-(-[:-90]Cl)=-(-[:30]Cl)=(-[:90,1.15](=[:150]O)-[:30]Cl)-(-[:150]Cl)=)}
+\arrow{->[THF, rt][$\mathrm{Et_3N}$]}[,2.0]
+\text{?}
+\arrow{->[\chemv{R''-[:30]N(-[:90]R')-[:-30]H}]}[,2.2]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.35em,compound sep=2.2em}
+\schemestart
+\chemfig{R-[:30](=[:-90]O)-[:30]O-[:-30](=[:-90]O)-[:30]*6(-(-[:-90]Cl)=-(-[:30]Cl)=-(-[:150]Cl)=)}
+\arrow{->[\chemv{R''-[:30]N(-[:90]R')-[:-30]H}]}[,2.2]
+\chemfig{R-[:30](=[:90]O)-[:-30]N(-[:-90]R'')-[:30]R'}
+\+
+\chemfig{[:30]*6(-(-[:-90]Cl)=-(-[:30]Cl)=(-[:90,1.15](=[:150]O)-[:30]OH)-(-[:150]Cl)=)}
+\schemestop
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.2em}
+\schemestart
+\chemfig{[:30]*6(-=-(-[:30]COOH)=(-[:90]OH)-=)}
+\arrow{->[$\mathrm{NaHCO_3}$]}[,2.0]
+\text{?}
+\arrow{->[\chemv{Cl-[:-30]-[:30]=[:-30]}]}[,2.55]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.2em}
+\schemestart
+\chemfig{[:30]*6(-=-(-[:30]COONa)=(-[:90]OH)-=)}
+\arrow{->[\chemv{Cl-[:-30]-[:30]=[:-30]}]}[,2.6]
+\chemfig{[:30]*6(-=-(-[:30](=[:90]O)-[:-30]O-[:30]-[:-30]=[:30])=(-[:90]OH)-=)}
+\schemestop
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=3.5em}
+\schemestart
+\chemname{\chemfig{[:30]*6(--(=[:-30]O)-(-[:30](=[:90]O)-[:-30]O-[:30]-[:-30])---)}}{rac}
+\arrow{->[{\footnotesize a) $\mathrm{EtO^-Na^+,\ EtOH}$}][{\footnotesize b) \chemv{-[:30]-[:-30]Br}}]}[0,2.55]
+\phantom{.}
+\arrow{->[{\footnotesize a) $\mathrm{NaOH,\ H_2O}$}][{\footnotesize b) $\mathrm{H_3O^+},\ \Delta$}]}[0,2.1]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.5em}
+\chemname{\chemfig{[:30]*6(--(=[:-30]O)-(-[:30]-[:-30]-[:30])---)}}{rac}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.55em,compound sep=2.2em}
+\schemestart
+\chemfig{-[:-30](-[:-90]CO_2Et)-[:30](-[:90]CO_2Et)-[:-30]-[:30]-[:-30]CO_2Et}
+\arrow{->[1) $\mathrm{NaH}$][2) $\mathrm{H_3O^+}$]}[,2.1]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.68,line width=0.55pt]
+  \coordinate (c1) at (162:0.72);
+  \coordinate (c2) at (90:0.72);
+  \coordinate (c3) at (18:0.72);
+  \coordinate (c4) at (306:0.72);
+  \coordinate (c5) at (234:0.72);
+  \draw (c1)--(c2)--(c3)--(c4)--(c5)--cycle;
+  \draw[double,double distance=2.0pt] (c1)--++(162:0.58) node[above left,inner sep=1.2pt] {O};
+  \draw (c2)--++(90:0.52) node[above,inner sep=1.5pt] {CO$_2$Et};
+  \draw (c4)--++(306:0.52) node[below right,inner sep=1.2pt] {CO$_2$Et};
+  \draw (c5)--++(234:0.55);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.35em,compound sep=2.0em}
+\schemestart
+\chemfig{-[:30]-[:-30]-[:30](=[:90]O)-[:-30]OH}
+\arrow{->[$\mathrm{Cl_2/PCl_3}$]}[,2.0]
+\text{?}
+\arrow{->[$\mathrm{C_2H_5OH}$]}[,1.9]
+\text{?}
+\arrow{->[\chemv{[:30]*6(--(-[:-30])-(=[:30]O)---)}][Zn]}[,2.4]
+\text{?}
+\arrow{->[$\mathrm{H_3O^+}$][$\Delta$]}[,1.7]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.4em,compound sep=2.0em}
+\schemestart
+\chemfig{-[:30]-[:-30](-[:-90]Cl)-[:30](=[:90]O)-[:-30]Cl}
+\arrow{->[$\mathrm{C_2H_5OH}$]}[,1.95]
+\chemfig{-[:30]-[:-30](-[:-90]Cl)-[:30](=[:90]O)-[:-30]OEt}
+\arrow{->[\chemv{[:30]*6(--(-[:-30])-(=[:30]O)---)}][Zn]}[,2.45]
+\phantom{.}
+\arrow{->[$\mathrm{H_3O^+}$][$\Delta$]}[,1.9]
+\chemfig{[:30]*6(----(=[:90](-[:150]Et)-[:30](=[:90]O)-[:-30]OEt)-(-[:150]Me)-)}
+\schemestop
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{compound sep=4.0em}
+\schemestart
+\naphthalicacidclean[0.54]
+\arrow{->[$\Delta$]}
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\naphthalicanhydride[0.56]
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=3.2em}
+\schemestart
+$\mathrm{CH_2(COOEt)_2}$
+\arrow{->[{\footnotesize 1) $\mathrm{NaOEt/EtOH}$}][{\footnotesize 2) $\mathrm{CH_2=CHCO_2Et}$}]}[0,2.7]
+\text{?}
+\arrow{->[{\footnotesize $\mathrm{H_3O^+},\ \Delta$}]}[0,1.65]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.5em}
+\chemv{CO_2Et-[:-150]-[:-90]-[:-30](-[:-90]CO_2Et)-[:30]CO_2Et}
+\quad；\quad
+\chemv{CO_2H-[:-150]-[:-90]-[:-30]-[:30]CO_2H}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{compound sep=4.2em}
+\schemestart
+\chemfig{CH_3CH_2CH_2COOH}
+\arrow{->[$\mathrm{NH_3}$][$\Delta$]}
+\text{?}
+\arrow(@c2--){->[$\mathrm{Br_2/NaOH}$]}[22,1.25]
+\text{?}
+\arrow(@c2--){->[$\mathrm{P_2O_5}$][$\Delta$]}[-22,1.25]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+$\mathrm{CH_3CH_2CH_2CONH_2}$；\quad $\mathrm{CH_3CH_2CH_2NH_2}$；\quad $\mathrm{CH_3CH_2CH_2CN}$
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.4em}
+\schemestart
+\chemfig{[:30]*6(---(-[:30])-(=[:90]O)--)}
+\+
+\chemfig{=[:30]-[:-30]-[:30](=[:90]O)-[:-30]}
+\arrow{->[$\mathrm{NaOC_2H_5}$]}[,2.0]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\par\nopagebreak
+\begin{minipage}[t]{\linewidth}
+\begin{center}
+\setchemfig{atom sep=1.5em}
+\chemfig{[:30]*6(--(-[:90])(-[:30]-[:-30]-[:-90](=[:-30]O)-[:-150])-(=[:90]O)---)}
+\end{center}
+\ExamErrata{题干原料烯酮多画一个 $\mathrm{CH_2}$（原文为戊-4-烯-2-酮），按产物疑为丁-3-烯-2-酮（$\mathrm{CH_2=CHCOCH_3}$）}
+\end{minipage}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{compound sep=2.2em}
+\schemestart
+\chemfig{CH_3CH_2CH_2COOC_2H_5}
+\arrow{->[(1) $\mathrm{BrMg(CH_2)_4MgBr}$][(2) $\mathrm{H_2O}$]}[,3.65]
+\text{?}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.68,line width=0.55pt]
+  \coordinate (p1) at (0:0.68);
+  \coordinate (p2) at (72:0.68);
+  \coordinate (p3) at (144:0.68);
+  \coordinate (p4) at (216:0.68);
+  \coordinate (p5) at (288:0.68);
+  \draw (p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+  \draw (p1)--++(-38:0.55) node[below right,inner sep=1.2pt] {OH};
+  \draw (p1)--++(30:0.60)--++(-30:0.60)--++(30:0.60);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\end{enumerate}
+
+\section*{三、合成题：用指定原料和必要的无机试剂完成下列合成反应（20 分）}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+由所给原料及其他必要的试剂合成目标化合物：
+
+\begin{center}
+\setchemfig{atom sep=1.55em,compound sep=3.8em}
+\schemestart
+\chemfig{EtO-[:30](=[:90]O)-[:-30]-[:30](=[:90]O)-[:-30]OEt}
+\hspace{1.2em}
+\chemfig{-[:30](=[:90]O)-[:-30]}
+\arrow{->}
+\chemfig{[:30]*6(-(-[:-60])(-[:-120])--(=[:30]O)--(=[:150]O)-)}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.35em,compound sep=2.2em}
+\schemestart
+2\,\chemfig{-[:30](=[:90]O)-[:-30]}
+\arrow{->[$\mathrm{H^+}$]}[,1.2]
+\chemfig{-[:30](=[:90]O)-[:-30]=[:-90](-[:-150])-[:-30]}
+\schemestop
+
+\medskip
+\schemestart
+\chemfig{EtO-[:30](=[:90]O)-[:-30]-[:30](=[:90]O)-[:-30]OEt}
+\arrow{->[$\mathrm{^-OEt}$]}[,1.6]
+\chemfig{EtO-[:30](=[:90]O)-[:-30](-[:-90,0.45,,,draw=none]{\scriptstyle -})-[:30](=[:90]O)-[:-30]OEt}
+\arrow{->[\chemv{-[:30](=[:90]O)-[:-30]=[:-90](-[:-150])-[:-30]}]}[,2.0]
+\chemfig{EtO-[:30](=[:-90]O)-[:-30](-[:-90](=[:-150]O)-[:-30]OEt)-[:30](-[:15])(-[:-45])-[:90]-[:150](=[:90]O)-[:-150]}
+\arrow{->[$\mathrm{LDA}$]}[-90,1.55]
+\chemfig{EtO-[:30](=[:-90]O)-[:30]*6(-(-[:-60])(-[:-120])--(=[:30]O)--(=[:150]O)-)}
+\arrow{->[1) $\mathrm{NaOH,\ H_2O}$][2) $\mathrm{H^+},\ \Delta$]}[180,2.85]
+\chemfig{[:30]*6(-(-[:-60])(-[:-120])--(=[:30]O)--(=[:150]O)-)}
+\schemestop
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+利用苯和不超过四个碳的有机试剂及必要的无机试剂合成 \bicycloketone[0.64]。
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.18em,compound sep=1.8em}
+\schemestart
+\chemfig{[:30]*6(=-=-=-)}
+\arrow{->[$\mathrm{H_2}$]}[,1.2]
+\chemfig{[:30]*6(------)}
+\arrow{->[NBS, $h\nu$]}[,1.9]
+\chemfig{[:30]*6(--(-[:-30]Br)----)}
+\arrow{->[NaOH]}[,1.55]
+\chemfig{[:30]*6(--=----)}
+\arrow{->[NBS, $h\nu$]}[,1.9]
+\chemfig{[:30]*6(--=(-[:30]Br)---)}
+\arrow{->[NaOH][$\mathrm{H_2O}$]}[,1.65]
+\chemfig{[:30]*6(--=(-[:30]OH)---)}
+\arrow{->[PCC]}[,1.3]
+\chemfig{[:30]*6(--=(=[:90]O)---)}
+\schemestop
+
+\medskip
+\setchemfig{atom sep=1.18em,compound sep=2.8em}
+\schemestart
+\chemfig{-[:30](=[:90]O)-[:-30]OEt}
+\arrow{->[{\footnotesize NaOEt}]}[0,1.2]
+\chemfig{-[:30](=[:90]O)-[:-30]-[:30](=[:90]O)-[:-30]OEt}
+\arrow{->[\chemv{[:30]*6(--=-(=[:30]O)--)}][{\footnotesize NaOEt}]}[0,1.55]
+\chemfig{[:30]*6(-(-[:-90](-[:-150](=[:180]O)-[:-90])-[:-30](=[:30]O)-[:-90]OEt)--(=[:30]O)---)}
+\arrow{->[{\footnotesize 1. NaOH}][{\footnotesize 2. $\mathrm{H^+},\ \Delta$}]}[0,2.05]
+\chemfig{[:30]*6(-(-[:-90]-[:-150](=[:150]O)-[:-90])--(=[:30]O)---)}
+\arrow{->[{\footnotesize NaOH}]}[0,1.25]
+\bicycloketone[0.56]
+\schemestop
+\end{center}
+\ExamErrata{首步由环己烷制溴代环己烷通常用 $\mathrm{Br_2,\ }h\nu$，原文写作 $\mathrm{NBS,\ }h\nu$}
+\end{examans}
+
+\end{enumerate}
+
+\section*{四、为下列反应提出合理的分步反应机理，用弯箭头表示电子对转移，用单箭头表示单电子转移（20 分）}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.2em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30]NH_2}
+\arrow{->[$\mathrm{Br_2/NaOH}$]}[,2.1]
+\chemfig{R-NH_2}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.42em,compound sep=2.2em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30]NH_2}
+\arrow{->[NaOBr]}[,1.65]
+\chemfig{R-[:30](=[:90]O)-[:-30]N(-[:-90]H)-[:30]Br}
+\arrow{->[$\mathrm{-HBr}$]}[,1.6]
+\begin{tikzpicture}[baseline=0pt,line width=0.55pt,scale=0.82]
+  \draw (-1.05,-0.55) -- (-1.22,-0.55) -- (-1.22,1.15) -- (-1.05,1.15);
+  \draw (1.05,-0.55) -- (1.22,-0.55) -- (1.22,1.15) -- (1.05,1.15);
+  \node[inner sep=1.2pt] (r) at (-0.82,-0.02) {R};
+  \coordinate (c) at (0,0.34);
+  \node[inner sep=1.2pt] (o) at (0,1.02) {O};
+  \node[inner sep=1.2pt] (n) at (0.76,-0.02) {N};
+  \draw (r) -- (c);
+  \draw[double,double distance=2.0pt] (c) -- (o);
+  \draw (c) -- (n);
+  \fill (0.67,0.28) circle (1.0pt) (0.85,0.28) circle (1.0pt);
+  \fill (0.67,-0.32) circle (1.0pt) (0.85,-0.32) circle (1.0pt);
+  \draw[->,>=Stealth,line width=0.45pt] (-0.36,0.06) to[bend right=42] (0.56,-0.26);
+\end{tikzpicture}
+\arrow{->}[,1.1]
+\chemfig{R-N=C=O}
+\schemestop
+
+\medskip
+\schemestart
+\phantom{.}
+\arrow{->[$\mathrm{H_2O}$]}[,1.3]
+\chemfig{R-N=C(-[:-90]OH)-OH}
+\arrow{->}[,1.05]
+\chemfig{R-N-C(=[:-90]O)-OH}
+\arrow{->}[,1.05]
+\chemfig{R-NH_2}
+\schemestop
+\end{center}
+\ExamNote{原解答未写出各步全部弯箭头及末步脱羧（$-\mathrm{CO_2}$），且中间体 $\mathrm{R\text{-}N\text{-}C(=O)OH}$ 原文省略 N 上的 H。}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.2em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30]OR'}
+\arrow{->[(1) Na/toluene, heat][(2) $\mathrm{H_2O}$]}[,3.1]
+\chemfig{R-[:30](-[:90]OH)-[:-30](=[:-90]O)-[:30]R}
+\schemestop
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\setchemfig{atom sep=1.28em,compound sep=2.6em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30]OR'}
+\arrow{->[{\footnotesize Na}][{\footnotesize $\mathrm{-Na^+}$}]}[0,1.35]
+\chemfig{R-[:30](-[:90]\charge{90:2pt=$\ominus$}{O})(-[:-30,0.4,,,draw=none]\bullet)-[:-30]OR'}
+\+
+\chemfig{R-[:30](-[:90]\charge{90:2pt=$\ominus$}{O})(-[:-30,0.4,,,draw=none]\bullet)-[:-30]OR'}
+\arrow{->[{\footnotesize Radical}][{\footnotesize Coupling}]}[0,1.95]
+\begin{tikzpicture}[baseline=0pt,line width=0.55pt,scale=0.92]
+  \draw (-1.72,-1.35) -- (-1.90,-1.35) -- (-1.90,1.42) -- (-1.72,1.42);
+  \draw (1.72,-1.35) -- (1.90,-1.35) -- (1.90,1.42) -- (1.72,1.42);
+  \coordinate (c1) at (-0.48,0.22);
+  \coordinate (c2) at (0.48,-0.22);
+  \node[inner sep=1.2pt] (o1) at (-0.48,1.02) {O};
+  \node[font=\scriptsize] at (-0.48,1.36) {$\ominus$};
+  \node[inner sep=1.2pt] (r1) at (-1.28,0.62) {R};
+  \node[inner sep=1.2pt] (or1) at (-1.32,-0.62) {OR$'$};
+  \node[inner sep=1.2pt] (o2) at (0.48,-1.02) {O};
+  \node[font=\scriptsize] at (0.48,-1.36) {$\ominus$};
+  \node[inner sep=1.2pt] (r2) at (1.28,-0.62) {R};
+  \node[inner sep=1.2pt] (or2) at (1.32,0.62) {OR$'$};
+  \draw (c1)--(c2) (c1)--(o1) (c1)--(r1) (c1)--(or1) (c2)--(o2) (c2)--(r2) (c2)--(or2);
+  \draw[->,>=Stealth,line width=0.45pt] (-0.28,0.98) to[bend left=38] (-0.34,0.52);
+  \draw[->,>=Stealth,line width=0.45pt] (-0.72,-0.06) to[bend right=38] (-1.26,-0.32);
+  \draw[->,>=Stealth,line width=0.45pt] (0.28,-0.98) to[bend left=38] (0.34,-0.52);
+  \draw[->,>=Stealth,line width=0.45pt] (0.72,0.06) to[bend right=38] (1.26,0.32);
+\end{tikzpicture}
+\schemestop
+
+\smallskip
+\begin{flushright}
+$\Big\downarrow\;\scriptstyle -\mathrm{R'O^-}$\hspace{2.1cm}
+\end{flushright}
+\smallskip
+
+\setchemfig{atom sep=1.18em,compound sep=2.5em}
+\schemestart
+\chemfig{R-[:30](=[:90]O)-[:-30](=[:-90]O)-[:30]R}
+\arrow{->[{\footnotesize 2Na}][{\footnotesize $\mathrm{-2Na^+}$}]}[0,1.65]
+\chemfig{R-[:30](-[:90]\charge{90:2pt=$\ominus$}{O})(-[:-30,0.4,,,draw=none]\bullet)-[:-30](-[:-90]\charge{-90:2pt=$\ominus$}{O})(-[:30,0.4,,,draw=none]\bullet)-[:30]R}
+\arrow{->[{\footnotesize Radical}][{\footnotesize Coupling}]}[0,1.85]
+\chemfig{R-[:30](-[:90]\charge{90:2pt=$\ominus$}{O})=[:-30](-[:-90]\charge{-90:2pt=$\ominus$}{O})-[:30]R}
+\arrow{->[{\footnotesize $\mathrm{H_2O}$}]}[0,1.3]
+\chemfig{R-[:30](-[:90]OH)=[:-30](-[:-90]OH)-[:30]R}
+\arrow{->}[0,1.0]
+\chemfig{R-[:30](=[:90]O)-[:-30](-[:-90]OH)-[:30]R}
+\schemestop
+\end{center}
+\ExamErrata{二聚体消除步骤实际脱去两分子 $\mathrm{R'O^-}$，原文箭头处写作 $\mathrm{-R'O^-}$}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.68,line width=0.55pt]
+  % Enol lactone
+  \begin{scope}
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \node[inner sep=1.2pt,font=\footnotesize] (ox) at (-0.485,-0.56) {O};
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(ox)--(c8a);
+    \draw ($(c8a)!0.15!(c8)+(0.04,0.08)$)--($(c8a)!0.85!(c8)+(0.04,0.08)$);
+    \draw[double,double distance=2.0pt] (c2)--++(-0.44,-0.25) node[below left,inner sep=1pt,font=\footnotesize] {O};
+  \end{scope}
+  % Arrow
+  \draw[->,>=Stealth] (1.65,0) -- node[above=2pt,font=\footnotesize] {$\mathrm{CH_3MgBr}$} (3.65,0);
+  % Octalone product
+  \begin{scope}[xshift=5.3cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \coordinate (c1) at (-0.485,-0.56);
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(c1)--(c8a);
+    \draw ($(c1)!0.15!(c8a)+(-0.04,0.08)$)--($(c1)!0.85!(c8a)+(-0.04,0.08)$);
+    \draw[double,double distance=2.0pt] (c2)--++(-0.44,-0.25) node[below left,inner sep=1pt,font=\footnotesize] {O};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.66,line width=0.55pt]
+  % Step 1: Enol lactone + BrMg-CH3
+  \begin{scope}
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \node[inner sep=1.2pt,font=\footnotesize] (ox) at (-0.485,-0.56) {O};
+    \node[inner sep=1pt,font=\footnotesize] (o1) at (-1.50,-0.60) {O};
+    \node[inner sep=1.2pt,font=\footnotesize] (mg) at (-1.38,-1.42) {BrMg};
+    \node[inner sep=1.2pt,font=\footnotesize] (me) at (-0.05,-1.28) {CH$_3$};
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(ox)--(c8a);
+    \draw ($(c8a)!0.15!(c8)+(0.04,0.08)$)--($(c8a)!0.85!(c8)+(0.04,0.08)$);
+    \draw[double,double distance=2.0pt] (c2)--(o1);
+    \draw (mg)--(me);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.32,-0.55) to[bend right=35] (-1.40,-1.18);
+    \draw[->,>=Stealth,line width=0.45pt] (-0.60,-1.26) to[bend right=32] (-0.88,-0.40);
+  \end{scope}
+  \draw[->,>=Stealth] (1.36,-0.10) -- (2.30,-0.10);
+  % Step 2: Tetrahedral intermediate
+  \begin{scope}[xshift=5.65cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \node[inner sep=1.2pt,font=\footnotesize] (ox) at (-0.485,-0.56) {O};
+    \node[inner sep=1.2pt,font=\footnotesize] (o2) at (-1.52,-0.28) {O};
+    \node[inner sep=1.2pt,font=\footnotesize] (mg2) at (-2.38,-0.28) {BrMg};
+    \node[inner sep=1.2pt,font=\footnotesize] (me2) at (-0.97,-0.98) {CH$_3$};
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(ox)--(c8a);
+    \draw ($(c8a)!0.15!(c8)+(0.04,0.08)$)--($(c8a)!0.85!(c8)+(0.04,0.08)$);
+    \draw (c2)--(o2)--(mg2);
+    \draw (c2)--(me2);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.88,-0.10) to[bend left=45] (-1.22,-0.15);
+    \draw[->,>=Stealth,line width=0.45pt] (-0.75,-0.32) to[bend left=45] (-0.48,-0.38);
+  \end{scope}
+  \draw[->,>=Stealth] (7.05,-0.04) -- (8.18,-0.04);
+  \draw[->,>=Stealth] (8.18,-0.16) -- (7.05,-0.16);
+  % Step 3: Ring-opened ketone + enolate
+  \begin{scope}[xshift=11.35cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-1.18,0.46);
+    \coordinate (c2) at (-1.58,-0.08);
+    \node[inner sep=1.2pt,font=\footnotesize] (o3) at (-0.18,-0.88) {O};
+    \node[font=\scriptsize] at (0.20,-1.08) {$\ominus$};
+    \node[inner sep=1.2pt,font=\footnotesize] (ok) at (-2.30,0.12) {O};
+    \node[inner sep=1.2pt,font=\footnotesize] (h2c) at (-1.68,-1.05) {H$_2$C};
+    \node[inner sep=1.2pt,font=\footnotesize] (hh) at (-1.08,-1.56) {H};
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(h2c)--(hh);
+    \draw (c8a)--(o3);
+    \draw ($(c8a)!0.15!(c8)+(0.04,0.08)$)--($(c8a)!0.85!(c8)+(0.04,0.08)$);
+    \draw[double,double distance=2.0pt] (c2)--(ok);
+    \draw[->,>=Stealth,line width=0.45pt] (0.26,-0.86) to[bend right=35] (0.04,-0.48);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.22,-1.24) to[bend right=42] (-1.45,-0.62);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.92,0.16) to[bend right=40] (-2.18,0.40);
+  \end{scope}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.60,line width=0.55pt]
+  % Step 4: Methyl ketone enolate attacking C8a=O
+  \begin{scope}
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-1.08,0.44);
+    \coordinate (c2) at (-1.34,-0.10);
+    \coordinate (ch2) at (-0.98,-0.76);
+    \node[inner sep=1.2pt,font=\footnotesize] (om) at (-2.02,0.12) {O};
+    \node[font=\scriptsize] at (-2.26,0.44) {$\ominus$};
+    \node[inner sep=1.2pt,font=\footnotesize] (ok2) at (-0.36,-0.78) {O};
+    \node[inner sep=1pt,font=\footnotesize] at (-1.12,-1.02) {CH$_2$};
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(om);
+    \draw[double,double distance=2.0pt] (c2)--(ch2);
+    \draw[double,double distance=2.0pt] (c8a)--(ok2);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.96,0.52) to[bend left=42] (-1.60,0.22);
+    \draw[->,>=Stealth,line width=0.45pt] (-1.00,-0.50) to[bend left=22] (-0.12,-0.28);
+    \draw[->,>=Stealth,line width=0.45pt] (-0.08,-0.60) to[bend right=42] (-0.18,-0.96);
+  \end{scope}
+  \draw[->,>=Stealth] (1.35,-0.04) -- (2.38,-0.04);
+  \draw[->,>=Stealth] (2.38,-0.16) -- (1.35,-0.16);
+  % Step 5: Bicyclic beta-alkoxide
+  \begin{scope}[xshift=4.28cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \coordinate (c1) at (-0.485,-0.56);
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(c1)--(c8a);
+    \draw[double,double distance=2.0pt] (c2)--++(-0.44,-0.25) node[below left,inner sep=1pt,font=\footnotesize] {O};
+    \draw (c1)--++(0,-0.46) node[below,inner sep=1pt,font=\footnotesize] {H};
+    \draw (c8a)--++(0,-0.50) node[below,inner sep=1pt,font=\footnotesize] {O};
+    \node[font=\scriptsize] at (0.30,-0.98) {$\ominus$};
+  \end{scope}
+  \draw[->,>=Stealth] (5.58,-0.04) -- (6.62,-0.04);
+  \draw[->,>=Stealth] (6.62,-0.16) -- (5.58,-0.16);
+  % Step 6: Alpha-carbanion + OH
+  \begin{scope}[xshift=8.52cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \coordinate (c1) at (-0.485,-0.56);
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(c1)--(c8a);
+    \draw[double,double distance=2.0pt] (c2)--++(-0.44,-0.25) node[below left,inner sep=1pt,font=\footnotesize] {O};
+    \node[font=\scriptsize] at (-0.64,-0.92) {$\ominus$};
+    \draw (c8a)--++(0.18,-0.62) node[below right=-2pt and -5pt,inner sep=1pt,font=\footnotesize] {OH};
+    \draw[->,>=Stealth,line width=0.45pt] (-0.48,-0.80) to[bend right=25] (-0.24,-0.46);
+    \draw[->,>=Stealth,line width=0.45pt] (0.14,-0.50) to[bend left=38] (0.42,-0.72);
+  \end{scope}
+  \draw[->,>=Stealth] (9.82,-0.10) -- (10.85,-0.10);
+  % Step 7: Product + OH-
+  \begin{scope}[xshift=12.75cm]
+    \coordinate (c4a) at (0,0.28);
+    \coordinate (c8a) at (0,-0.28);
+    \coordinate (c5) at (0.485,0.56);
+    \coordinate (c6) at (0.97,0.28);
+    \coordinate (c7) at (0.97,-0.28);
+    \coordinate (c8) at (0.485,-0.56);
+    \coordinate (c4) at (-0.485,0.56);
+    \coordinate (c3) at (-0.97,0.28);
+    \coordinate (c2) at (-0.97,-0.28);
+    \coordinate (c1) at (-0.485,-0.56);
+    \draw (c4a)--(c5)--(c6)--(c7)--(c8)--(c8a)--(c4a);
+    \draw (c4a)--(c4)--(c3)--(c2)--(c1)--(c8a);
+    \draw ($(c1)!0.15!(c8a)+(-0.04,0.08)$)--($(c1)!0.85!(c8a)+(-0.04,0.08)$);
+    \draw[double,double distance=2.0pt] (c2)--++(-0.44,-0.25) node[below left,inner sep=1pt,font=\footnotesize] {O};
+    \node[font=\footnotesize] at (1.72,-0.10) {$+\ \mathrm{OH^-}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\end{enumerate}
+
+\section*{五、结构推测（10 分）}
+
+\begin{enumerate}
+
+\item
+\begin{examq}
+有人在实验室做了如下反应，得到化合物 A，A 的 MS、IR、NMR 信息如下，请推测 A 的结构。
+
+\begin{center}
+\setchemfig{atom sep=1.5em,compound sep=2.2em}
+\schemestart
+\chemfig{*8(--(-[:-30]O-[:-75])-(=[:15]N-[:0]OH)-----)}
+\arrow{->[\shortstack{1. $\mathrm{PCl_5}$ \\ $\mathrm{Et_2O,\ 5^\circ C}$}][2. $\mathrm{H_2O}$]}[,2.7]
+A
+\schemestop
+\end{center}
+
+\medskip
+MS: $M^+ = 139$
+
+$^1$H NMR ($\mathrm{CDCl_3}$, 400 MHz): $\delta = 9.78$ (t, $J = 1.4\ \mathrm{Hz}$, 1H), $2.48$--$2.44$ (m, 2H), $2.36$ (t, $J = 7.0\ \mathrm{Hz}$, 2H), $1.69$--$1.62$ (m, 4H), $1.51$--$1.45$ (m, 2H), $1.41$--$1.35$ (m, 2H);
+
+$^{13}$C NMR ($\mathrm{CDCl_3}$, 100 MHz): $\delta = 202.3,\ 119.6,\ 43.6,\ 28.4,\ 28.2,\ 25.1,\ 21.6,\ 17.0\ \mathrm{ppm}$;
+
+IR: $\nu = 2246,\ 1722\ \mathrm{cm^{-1}}$;
+
+\hfill Ref: \textit{JACS}, \textbf{1966}, \textit{88}, 3168；\textit{JACS}, \textbf{2013}, \textit{135}, 11692
+\end{examq}
+\begin{examans}
+化合物 A 的结构为：
+
+\begin{center}
+\setchemfig{atom sep=1.55em}
+\chemfig{N~[:-30]-[:-30]-[:30]-[:-30]-[:30]-[:-30]-[:30]-[:-30](=[:-90]O)-[:30]H}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+一个酯 A（$\mathrm{C_5H_{10}O_2}$）用乙醇钠/乙醇溶液处理后得 B（$\mathrm{C_8H_{14}O_3}$）。B 能使溴水褪色，B 与乙醇钠/乙醇溶液反应后再与碘乙烷反应得 C（$\mathrm{C_{10}H_{18}O_3}$）。C 不能使溴水褪色。用稀碱溶液处理后酸化，加热，得到一个酮 D（$\mathrm{C_7H_{14}O}$）。D 不能发生碘仿反应，经 Clemmensen 还原生成 3-甲基己烷。试确定 A--D 的结构。
+\end{examq}
+\begin{examans}
+\par\smallskip
+\hspace{1.2cm}\begin{tabular}[t]{@{}c@{\hspace{1.8cm}}c@{}}
+\chemfig{CH_3CH_2COOC_2H_5} &
+\chemfig{CH_3CH_2CO-[,0.55]CH(-[:-90,0.85]CH_3)-[,0.55]COOC_2H_5} \\[2pt]
+\textbf{A} & \textbf{B} \\[6pt]
+\chemfig{CH_3CH_2CO-[,0.55]C(-[:90,0.85]C_2H_5)(-[:-90,0.85]CH_3)-[,0.55]COOC_2H_5} &
+\chemfig{CH_3CH_2CO-[,0.55]CH(-[:-90,0.85]CH_3)-[,0.55]C_2H_5} \\[2pt]
+\textbf{C} & \textbf{D}
+\end{tabular}
+\end{examans}
+
+\end{enumerate}
+
+\end{document}

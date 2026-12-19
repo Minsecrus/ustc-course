@@ -1,0 +1,247 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2020 年春季学期微分方程 II 期末试卷}
+
+\section*{一、（30 分）}
+\begin{examq}
+\begin{enumerate}
+\item 设 $U \subseteq \R^n$ 为边界 $C^1$ 的有界连通开集，$1 \le p \le \infty$。证明：存在仅依赖于 $n, p, U$ 的常数 $C > 0$ 使得 $\forall u \in W^{1,p}(U)$ 有
+\[
+\|u - (u)_U\|_{L^p(U)} \le C \|\nabla u\|_{L^p(U)}.
+\]
+\item 设 $U \subseteq \R^n$ 为边界 $C^\infty$ 的有界连通开集，$u \in C^2(\bar{U})$ 且 $\left.\frac{\partial u}{\partial N}\right|_{\partial U} = 0$。证明：
+\[
+\|\nabla u\|_{L^2(U)} \le C \|\Delta u\|_{L^2(U)},
+\]
+这里 $C$ 是第一问中的常数。
+\item 设 $u(x) = |x|^a \in H^1(B(0,1))$，$x \in \R^3$，求 $a$ 的取值范围。
+\end{enumerate}
+\end{examq}
+
+\section*{二、（20 分）}
+\begin{examq}
+设 $u(x,y)$ 是如下微分方程的解
+\[
+\begin{cases}
+\Delta u = 1 & \text{in } B(0,1) \in \R^2 \\
+u = \sin y & \text{on } \partial B(0,1).
+\end{cases}
+\]
+\ExamErrata{原文写作 $B(0,1) \in \R^2$，疑为 $B(0,1) \subset \R^2$}
+\begin{enumerate}
+\item 求 $u(0,0)$ 的取值。
+\item 求 $\inf_{u - (1+|x|) \in H_0^1(B(0,1))} \int_{B(0,1)} (u + |\nabla u|) \dd x$。
+\end{enumerate}
+\end{examq}
+
+\section*{三、（20 分）}
+\begin{examq}
+设区域 $U = (0,\pi) \times (0,\pi)$，$u(x,y)$ 是如下方程的解
+\[
+\begin{cases}
+-\Delta u = \lambda u & \text{in } U \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求该问题的第一、第二特征值及其对应的特征函数。
+\item 对哪些 $a$，如下方程至少存在一个解？为什么？
+\[
+\begin{cases}
+\Delta u + 2u = 4x - a & \text{in } U \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{四、（20 分）}
+\begin{examq}
+设 $U \subseteq \R^n$ 为边界 $C^1$ 的有界连通开集，$c \in L^\infty(U)$，$f \in L^2(U)$，$u \in H_0^1(U)$ 是
+\[
+\begin{cases}
+\Delta u + c u = f & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+的弱解。
+\begin{enumerate}
+\item 证明对任意开集 $W \subset\subset U$ 有
+\[
+\|u\|_{H^1(W)} \le C(W, U, \|c\|_{L^\infty})(\|f\|_{L^2(U)} + \|u\|_{L^2(U)}).
+\]
+\item 进一步假设 $U = B(0,1) \cap \R_+^n$，$V = B(0,1/2) \cap \R_+^n$。证明：内部正则性估计成立
+\[
+\|u\|_{H^2(V)} \le C(\|c\|_{L^\infty})(\|f\|_{L^2(U)} + \|u\|_{L^2(U)}).
+\]
+\ExamErrata{此处 $V$ 含平坦边界，实为边界正则性估计；常数 $C$ 亦依赖维数 $n$}
+\end{enumerate}
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+设 $u \in C^2(B(0,1))$ 是 $\Delta u + c(x) u = 0$ 的一个正解（即 $u > 0$），其中 $c \in C^\infty(\overline{B(0,1)})$。证明：存在常数 $C(n, \|c\|_{C^1}) > 0$，使得如下估计成立
+\[
+\sup_{B(0,1/2)} |\nabla \log u| \le C.
+\]
+\end{examq}
+
+\section*{六、（20 分）}
+\begin{examq}
+设 $U \subseteq \R^n$ 为边界 $C^\infty$ 的有界连通开集，$U_T := U \times (0,T)$。
+\begin{enumerate}
+\item 设 $f \in C^\infty(\overline{U_T})$，$g \in H_0^1(U)$。若 $u \in C^\infty(\overline{U_T})$ 满足方程
+\[
+\begin{cases}
+\partial_t u - \Delta u = f(x,t) & \text{in } U_T \\
+u = 0 & \text{on } \partial U \\
+u(x,0) = g(x) & \text{on } \{t = 0\}.
+\end{cases}
+\]
+证明：对 $t \in [0,T]$ 存在常数 $C = C(n) > 0$ 使得
+\[
+\sup_{0 \le t \le T} \|u(\cdot, t)\|_{L^2(U)} + \|u\|_{L^2(0,T; H_0^1(U))} \le C(\|f\|_{L^2(0,T; L^2(\Omega))} + \|g\|_{L^2(\Omega)}).
+\]
+\ExamErrata{原文右端区域写作 $\Omega$，应为 $U$；且常数 $C$ 亦依赖 $T$（及 $U$）}
+\item $f \in C^\infty(\overline{U_T})$，$g, h \in C^\infty(\bar{U})$，$u$ 满足如下方程
+\[
+\begin{cases}
+\partial_t^2 u - \Delta u = f(x,t) & \text{in } U_T \\
+\frac{\partial u}{\partial N} = 0 & \text{on } \partial U \\
+u(x,0) = g(x),\ \partial_t u(x,0) = h(x) & \text{on } \{t = 0\}.
+\end{cases}
+\]
+其能量泛函为 $E(t) := \frac{1}{2} \int_U (\partial_t u)^2 + |\nabla u|^2 \dd x$。证明：$\forall t \in [0,T]$ 存在常数 $C = C(T) > 0$ 使得
+\[
+E(t) \le C \left( E(0) + \int_0^T \int_U f^2 \dd x \dd t \right).
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{七、（30 分）}
+\begin{examq}
+\ExamNote{整理者注：这道题曾经是 2017 年微分方程 2 期末考试备选题，后被梁兴老师否决。此题前 3 问可以在 Evans 的第 9 章第 4 节找到}
+
+设 $d \ge 3$，有界、连通且边界光滑的开集 $U \subset \R^d$ 是关于 $0$ 的星形域，即对于任意 $x \in \bar{U}$，$\{ax \mid 0 \le a \le 1\} \subseteq \bar{U}$。且已知 $x \cdot N(x) \ge 0$ on $\partial U$。设 $u \in C^2(\bar{U})$ 满足方程：
+\[
+\begin{cases}
+-\Delta u = |u|^{p-1} u & \text{in } U \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\begin{enumerate}
+\item \ExamNote{原试卷没有第一问}证明：
+\[
+\int_U |Du|^2 \dd x = \int_U |u|^{p+1} \dd x.
+\]
+\item （Derrick-Pohozaev 恒等式）利用在方程两边同时乘以 $(x \cdot Du)$ 并在 $U$ 上积分，证明：
+\[
+\left(\frac{d-2}{2}\right) \int_U |Du|^2 \dd x + \frac{1}{2} \int_{\partial U} |Du|^2 (N \cdot x) \dd S = \frac{d}{p+1} \int_U |u|^{p+1} \dd x.
+\]
+\item 证明当 $p > \frac{d+2}{d-2}$ 时，原方程只有零解。
+\item 设在三维空间中 $v \in C^\infty(\overline{B(0,1)})$ 是方程 $v \Delta v = \frac{3}{2} |\nabla v|^2$ 的正解。利用方程两边同时乘以 $v^{-b}(x \cdot \nabla v)$ 后分部积分（$b$ 为待定系数）去证明如下恒等式：
+\[
+-\frac{1}{2} \int_{B(0,1)} v^{-3} |\nabla v|^2 \dd x = \int_{\partial B(0,1)} \left( v^{-3} (v \cdot N)^2 - \frac{1}{2} v^{-3} |\nabla v|^2 \right) \dd S.
+\]
+\ExamErrata{原文写作 $(v \cdot N)^2$，疑为 $(\nabla v \cdot N)^2$}
+\end{enumerate}
+\end{examq}
+
+\end{document}

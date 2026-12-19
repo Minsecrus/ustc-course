@@ -1,0 +1,384 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期概率论与数理统计期末试卷}
+
+\section*{一、（30 分，每小题 3 分）填空题或单选题，答案可以直接写在试卷上。}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+某大学的学生中，有 $25\%$ 的学生有经常运动的习惯。据统计，有运动习惯的学生通过体能测试的概率为 $90\%$，而没有此习惯的学生能通过的概率为 $60\%$。现随机抽取一名学生，已知该学生通过了体能测试，则该学生有运动习惯的概率为\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\dfrac{1}{3}$。
+\end{examans}
+
+\item
+\begin{examq}
+设连续型随机变量 $X$ 的分布函数为 $F(x)$，且期望和方差分别为 $\mu$ 和 $\sigma^2$（$\sigma > 0$）。若随机变量 $Y$ 的分布函数为 $F(ay+b)$，而期望和方差分别为 $0$ 和 $1$，则（\qquad）
+
+(A) $a = \sigma,\, b = \mu$ \qquad (B) $a = \sigma,\, b = -\mu$ \qquad (C) $a = \frac{1}{\sigma},\, b = \mu$ \qquad (D) $a = \frac{1}{\sigma},\, b = -\mu$
+\end{examq}
+\begin{examans}
+A。
+\end{examans}
+
+\item
+\begin{examq}
+若在以原点为圆心的单位圆周上随机取两点，则以概率 $1$ 将该圆周分为两段弧。那么，点 $(1,0)$ 所在的弧的弧长期望为（\qquad）
+
+(A) $\frac{2}{3}\pi$ \qquad (B) $\frac{3}{4}\pi$ \qquad (C) $\frac{4}{3}\pi$ \qquad (D) $\frac{3}{2}\pi$
+\end{examq}
+\begin{examans}
+C。
+\end{examans}
+
+\item
+\begin{examq}
+若随机向量 $(X,Y)$ 服从二元正态分布 $N(1,1,4,4;0)$，则 $\mathrm{E}[XY^2] = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$5$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $X$ 服从参数为 $p = \frac{1}{2}$ 的几何分布，则其熵 $H(X) = \underline{\hspace{2cm}}$（使用自然对数）。
+\end{examq}
+\begin{examans}
+$2\ln 2$。
+\end{examans}
+
+\item
+\begin{examq}
+投掷一枚均匀的硬币 $400$ 次，则出现正面的次数在 $190$ 到 $210$ 之间的概率近似为\underline{\hspace{2cm}}（精确到小数点后三位）。
+\end{examq}
+\begin{examans}
+$0.683$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, X_3, X_4$ 为来自正态总体 $N(0,\sigma^2)$ 的一组简单随机样本，且统计量 $T = a(X_1 + X_2)/\sqrt{X_3^2 + X_4^2}$ 服从 $t$ 分布，则常数 $a = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$1$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \ldots, X_n$（$n \ge 3$）为来自 Poisson 总体的一组简单随机样本，且 $\overline{X}, S^2, X_{(1)}$ 和 $X_{(n)}$ 分别表示样本均值，样本方差，样本最小值和最大值。下列中不是总体参数 $\lambda$ 的无偏估计量的是（\qquad）
+
+(A) $\overline{X}$ \qquad (B) $S^2$ \qquad (C) $(X_{(1)} + X_{(n)})/2$ \qquad (D) $(X_1 + X_n)/2$
+\end{examq}
+\begin{examans}
+C。
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \ldots, X_n$ 为来自正态总体 $N(\mu, \sigma^2)$ 的一组简单随机样本，在置信系数为 $1 - \alpha$ 下，未知参数 $\mu$ 的置信区间为 $[\hat{\mu}_1, \hat{\mu}_2]$，而其置信下限和置信上限分别为 $\hat{\mu}_3$ 和 $\hat{\mu}_4$，则这些统计量之间的大小关系为（\qquad）
+
+\begin{tabular}{@{}p{0.42\linewidth}p{0.42\linewidth}@{}}
+(A) $\hat{\mu}_3 < \hat{\mu}_1 < \hat{\mu}_2 < \hat{\mu}_4$ & (B) $\hat{\mu}_1 < \hat{\mu}_3 < \hat{\mu}_4 < \hat{\mu}_2$ \\
+(C) $\hat{\mu}_1 < \hat{\mu}_3 < \hat{\mu}_2 < \hat{\mu}_4$ & (D) $\hat{\mu}_3 < \hat{\mu}_1 < \hat{\mu}_4 < \hat{\mu}_2$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B。
+\end{examans}
+
+\item
+\begin{examq}
+为检验某路口每分钟通过的汽车数量是否服从 Poisson 分布，我们观察了 $120$ 个以分钟为单位的计数数据，将车流量分为“0--5 辆”、“6--8 辆”、“9--11 辆”、“12--15 辆”、“16 辆及以上”共 $5$ 组，则进行拟合优度检验时，$\chi^2$ 分布的自由度为（\qquad）
+
+(A) $3$ \qquad (B) $4$ \qquad (C) $118$ \qquad (D) $119$
+\end{examq}
+\begin{examans}
+A。
+\end{examans}
+\end{enumerate}
+
+\section*{二、（18 分）}
+\begin{examq}
+设二维连续型随机向量 $(X, Y)$ 的概率密度函数为
+\[
+f(x, y) = \e^{-y}, \quad 0 < x < y < \infty.
+\]
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+分别求 $X$ 和 $Y$ 的边缘密度函数 $f_X(x)$ 和 $f_Y(y)$。
+\end{examq}
+\begin{examans}
+\ExamNote{本大题每小题 6 分。密度函数的取值范围遗漏或者不正确，每处扣 1 分，共 4 处。}
+
+随机变量 $X$ 和 $Y$ 的边缘密度函数分别为
+\begin{align*}
+f_X(x) &= \int_{x}^{\infty} \e^{-y} \dd y = \e^{-x}, \quad x > 0; \\
+f_Y(y) &= \int_{0}^{y} \e^{-y} \dd x = y\e^{-y}, \quad y > 0.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+分别求条件密度函数 $f_{X|Y}(x|y)$ 和 $f_{Y|X}(y|x)$。
+\end{examq}
+\begin{examans}
+由题目条件及（1），所求条件密度函数分别为
+\begin{align*}
+f_{X|Y}(x|y) &= \frac{\e^{-y}}{y\e^{-y}} = \frac{1}{y}, \quad 0 < x < y; \\
+f_{Y|X}(y|x) &= \frac{\e^{-y}}{\e^{-x}} = \e^{x-y}, \quad y > x.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+求 $X$ 和 $Y$ 的相关系数 $\rho_{X,Y}$。
+\end{examq}
+\begin{examans}
+根据相关概率密度函数可分别算得
+\[
+\mathrm{E}X = 1, \quad \mathrm{E}Y = 2, \quad \operatorname{Var}(X) = 1, \quad \operatorname{Var}(Y) = 2, \quad \mathrm{E}[XY] = 3.
+\]
+故可得 $\operatorname{Cov}(X, Y) = 1$ 及 $\rho_{X,Y} = \sqrt{2}/2$。
+\end{examans}
+\end{enumerate}
+
+\section*{三、（16 分）}
+\begin{examq}
+设随机向量 $(X, Y, Z)$ 的概率密度函数为 $f(x, y, z) = 8xyz$，$0 < x, y, z < 1$，且随机变量 $U = X$，$V = XY$，$W = XYZ$。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+求 $(U, V, W)$ 的联合概率密度函数 $g(u, v, w)$。
+\end{examq}
+\begin{examans}
+\ExamNote{第（1）小题 10 分，第（2）小题 6 分。注意（1）中的变量取值范围，若遗漏或者不正确，扣 2 分。}
+
+设变换 $u = x$，$v = xy$，$w = xyz$，则 $0 < w < v < u < 1$ 且反解可得
+\[
+x = u, \quad y = \frac{v}{u}, \quad z = \frac{w}{v}.
+\]
+那么，对应的 Jacobi 行列式为
+\[
+J = \begin{vmatrix}
+1 & 0 & 0 \\[4pt]
+-\dfrac{v}{u^2} & \dfrac{1}{u} & 0 \\[8pt]
+0 & -\dfrac{w}{v^2} & \dfrac{1}{v}
+\end{vmatrix} = \frac{1}{uv}.
+\]
+从而，由密度变换公式可得
+\[
+g(u, v, w) = 8w \cdot \frac{1}{uv} = \frac{8w}{uv}, \quad 0 < w < v < u < 1.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+随机变量 $U, V, W$ 是否相互独立？证明你的结论。
+\end{examq}
+\begin{examans}
+不独立。无需计算各自边缘密度函数，由上述联合密度函数 $g(u, v, w)$ 不可分离变量即知该结论（主要受变量的取值范围影响）。
+\end{examans}
+\end{enumerate}
+
+\section*{四、（24 分）}
+\begin{examq}
+设某种元件的正常工作寿命服从指数分布，而期望 $\theta$ 未知。为估计 $\theta$，随机抽取 $n$ 个这种元件同时作测试，直到其中出现有 $k$（$1 \le k \le n$）个元件失效时立即停止。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+若 $k = 1$，记失效元件的工作寿命为 $T$，确定 $a$，使得 $\hat{\theta} = aT$ 为 $\theta$ 的无偏估计量。
+\end{examq}
+\begin{examans}
+\ExamNote{本大题每小题 6 分。}
+
+以 $X_1, X_2, \ldots, X_n$ 表示这 $n$ 个元件的工作寿命，则它们为来自总体 $\mathrm{Exp}(1/\theta)$ 的一组简单随机样本，且当 $k = 1$ 时，$T = \min\{X_1, X_2, \ldots, X_n\}$。从而由指数分布的性质，可知统计量 $T \sim \mathrm{Exp}(n/\theta)$，故 $\mathrm{E}T = \theta/n$。由此即知 $a = n$。
+\end{examans}
+
+\item
+\begin{examq}
+设 $k$ 个失效元件的工作寿命依次为 $t_1 < t_2 < \cdots < t_k$。已知此时似然函数为
+\[
+L(\theta) = \frac{1}{\theta^k} \exp\left\{ -\frac{1}{\theta} \left[ \sum_{i=1}^{k} t_i + (n - k)t_k \right] \right\}.
+\]
+求参数 $\theta$ 的最大似然估计量 $\hat{\theta}_L$。
+\end{examq}
+\begin{examans}
+由似然函数 $L(\theta)$ 可得对数似然函数为
+\[
+l(\theta) = -k\ln\theta - \frac{1}{\theta} \left[ \sum_{i=1}^{k} t_i + (n - k)t_k \right].
+\]
+令
+\[
+\frac{\mathrm{d}}{\mathrm{d}\theta} l(\theta) = -\frac{k}{\theta} + \frac{1}{\theta^2} \left[ \sum_{i=1}^{k} t_i + (n - k)t_k \right] = 0,
+\]
+即可解得 $\theta$ 的最大似然估计量为 $\hat{\theta}_L = \frac{1}{k}\bigl[\sum_{i=1}^{k} t_i + (n - k)t_k\bigr]$。
+\end{examans}
+
+\item
+\begin{examq}
+利用指数分布的无记忆性，证明：
+\[
+\mathrm{E}[t_k] = \sum_{j=1}^{k} \frac{\theta}{n - j + 1}, \quad k = 1, 2, \ldots, n.
+\]
+\end{examq}
+\begin{examans}
+由指数分布的无记忆性及（1）中结论可知，对任意 $1 \le i \le n$，随机变量 $t_i$ 可以表示成 $i$ 个独立指数变量的和，且各自期望分别为 $\frac{\theta}{n}, \frac{\theta}{n-1}, \cdots, \frac{\theta}{n-i+1}$，即 $t_i$ 的期望为 $\mathrm{E}[t_i] = \sum_{j=1}^{i} \frac{\theta}{n - j + 1}$。
+\end{examans}
+
+\item
+\begin{examq}
+利用上面的结论验证估计量 $\hat{\theta}_L$ 是否为 $\theta$ 的无偏估计。
+\end{examq}
+\begin{examans}
+由（2）和（3）的结果可知，
+\[
+\mathrm{E}[\hat{\theta}_L] = \frac{1}{k} \left[ \sum_{i=1}^{k} \sum_{j=1}^{i} \frac{\theta}{n - j + 1} + (n - k) \sum_{j=1}^{k} \frac{\theta}{n - j + 1} \right] = \theta,
+\]
+即 $\hat{\theta}_L$ 为 $\theta$ 的一个无偏估计量。
+\end{examans}
+\end{enumerate}
+
+\section*{五、（12 分）}
+\begin{examq}
+某化工企业使用两种不同催化剂（A 和 B）生产同一化合物，产品纯度服从正态分布。从催化剂 A 的生产批次中随机抽取 $16$ 个样本，测得纯度的样本均值为 $92.5\%$，样本方差为 $4.0$（$\%^2$）；从催化剂 B 的生产批次中随机抽取 $20$ 个样本，测得纯度的样本均值为 $93.2\%$，样本方差为 $2.5$（$\%^2$）。在显著性水平 $\alpha = 0.05$ 下，检验下列问题。
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+两种催化剂生产的化合物纯度方差是否相等？
+\end{examq}
+\begin{examans}
+\ExamNote{本大题每小题 6 分。已知 $n_A = 16$，$\bar{x}_A = 92.5$，$s_A^2 = 4.0$；$n_B = 20$，$\bar{x}_B = 93.2$，$s_B^2 = 2.5$。}
+
+考虑假设检验问题：$H_{01} : \sigma_A^2 = \sigma_B^2 \longleftrightarrow H_{11} : \sigma_A^2 \neq \sigma_B^2$。由于检验统计量满足
+\[
+\frac{1}{2.773} = \frac{1}{F_{19,15}(0.025)} = F_{15,19}(0.975) < \frac{s_A^2}{s_B^2} = \frac{4.0}{2.5} = 1.6 < F_{15,19}(0.025) = 2.617,
+\]
+故我们接受 $H_{01}$，即可以认为两种催化剂生产的化合物纯度方差相等。
+\end{examans}
+
+\item
+\begin{examq}
+两种催化剂生产的化合物平均纯度是否有显著差异？
+\end{examq}
+\begin{examans}
+考虑假设检验问题：$H_{02} : \mu_A = \mu_B \longleftrightarrow H_{12} : \mu_A \neq \mu_B$。计算混合方差可得
+\[
+s_T^2 = \frac{(n_A - 1)s_A^2 + (n_B - 1)s_B^2}{n_A + n_B - 2} = \frac{107.5}{34} \approx 3.1618.
+\]
+由于 $t$ 统计量满足
+\[
+|t| = \frac{|\bar{x}_A - \bar{x}_B|}{s_T \sqrt{\dfrac{1}{n_A} + \dfrac{1}{n_B}}} = \frac{|92.5 - 93.2|}{\sqrt{3.1618} \cdot \sqrt{\dfrac{1}{16} + \dfrac{1}{20}}} = 1.174 < t_{34}(0.025) = 2.032,
+\]
+故我们也不能拒绝 $H_{02}$，可认为两种催化剂生产的化合物平均纯度无显著差异。
+\end{examans}
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\textbf{附录}\quad 标准正态分布函数：$\Phi(1) = 0.8413$
+
+上分位数：$t_{34}(0.05) = 1.697$\ExamErrata{实为 $1.691$，$1.697$ 系 $t_{30}(0.05)$ 的数值；本题双侧检验不使用该分位数}，$t_{34}(0.025) = 2.032$，$F_{15,19}(0.025) = 2.617$，$F_{15,19}(0.05) = 2.234$，$F_{19,15}(0.05) = 2.340$，\mbox{$F_{19,15}(0.025) = 2.773$}
+\end{document}

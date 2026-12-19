@@ -26,12 +26,25 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
+| [高等量子力学](/physics/advanced-quantum-mechanics/) | 3 | 2024–2026 |
+| [广义相对论与宇宙学](/physics/general-relativity-cosmology/) | 2 | 2025–2025 |
 | [现代原子与分子物理导论](/physics/intro-atomic-molecular-physics/) | 3 | 2023–2026 |
+| [现代原子物理](/physics/modern-atomic-physics/) | 3 | 2022–2026 |
+| [量子场论](/physics/quantum-field-theory/) | 2 | 2025–2026 |
+
+## 应用物理学
+
+| 课程 | 试卷数 | 年份范围 |
+| :--- | :---: | :---: |
+| [凝聚态物理前沿](/physics/frontiers-condensed-matter/) | 1 | 2025–2025 |
+| [受控热核聚变导论](/physics/intro-controlled-fusion/) | 2 | 2025–2026 |
+| [等离子体物理导论](/physics/intro-plasma-physics/) | 1 | 2025–2025 |
 
 ## 天文学
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [天文学专业必修课](/physics/astronomy-core/) | 4 | 2021–2024 |
-| [天文学研究生课](/physics/astronomy-graduate/) | 1 | 2025–2025 |
+| [天文学专业必修课](/physics/astronomy-core/) | 8 | 2021–2026 |
+| [天文学专业选修课](/physics/astronomy-elective/) | 7 | 2020–2025 |
+| [天文学研究生课](/physics/astronomy-graduate/) | 2 | 2025–2025 |
 

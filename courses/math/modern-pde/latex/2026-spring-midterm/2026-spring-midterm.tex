@@ -1,0 +1,529 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2026 年春季学期现代偏微分方程期中试卷}
+
+\section*{试题 1（20 分）}
+\begin{examq}
+设 $B \subset \R^d$ 是单位开球，$u \in H^1(B)$ 满足 $\nabla u = \bm{0}$ 在 $B$ 中几乎处处成立，证明：存在常数 $C$ 使得 $u(\bm{x}) = C$ 在 $B$ 中几乎处处成立。
+
+\medskip
+\noindent 注：本题不允许使用 Poincar\'e 不等式的结论，因为该题结论被用于证明 Poincar\'e 不等式，除非你用不依赖该题结论的方法去证明 Poincar\'e 不等式。
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是默写题，来自讲义习题 1.2.6（作业 1 第 4 题）以及 Evans PDE 书的习题 5.11. 因为这道题假设了区域是球，所以根本不需要像一般区域那样讨论 $E = \{\bm{x} \in B : \exists r > 0 \text{ 使得 } B(\bm{x}, r) \subset B \text{ 且 } f = C \text{ 几乎处处在 } B(\bm{x}, r) \text{ 中成立}\}$ \ExamErrata{题干中函数记作 $u$，此处及下文证明均误写为 $f$} 的开闭性，这是因为对一般区域 $U$，缩水区域 $U_\eps$ 未必是连通集。
+
+\textbf{证明.} 记 $B_r = B(\bm{0}, r)$. 对于任意 $\eps \in (0, 1)$ 取标准磨光核 $\eta_\eps$，在 $B_{1-\eps}$ 上定义正则化函数 $f_\eps = \eta_\eps * f$，则 $f_\eps \in C^\infty(B_{1-\eps})$. 对任意 $\bm{x} \in B_{1-\eps}$，对其求梯度有：
+\[
+\nabla f_\eps(\bm{x}) = \nabla(\eta_\eps * f)(\bm{x}) = (\eta_\eps * \nabla f)(\bm{x}) = 0 \quad \text{a.e. in } B_{1-\eps}.
+\]
+因为 $B_{1-\eps}$ 连通且 $f_\eps$ 光滑，这必然推出 $f_\eps$ 在整个 $B_{1-\eps}$ 上恒为常数，记作 $C_\eps$.
+
+接下来任固定一个 $\delta \in (0, 1)$，考察内球 $B_{1-\delta}$. 当 $0 < \eps < \delta$ 时，在 $B_{1-\delta}$ 上始终有 $f_\eps(\bm{x}) \equiv C_\eps$. 当 $\eps \to 0^+$ 时，$f_\eps$ 在 $L^2(B_{1-\delta})$ 中收敛于 $f$. 这意味着常值序列 $\{C_\eps\}$ 在 $L^2(B_{1-\delta})$ 中收敛，所以必定存在实常数 $C$，使得 $C_\eps \to C$. 进而得出在 $B_{1-\delta}$ 中有 $f = C$ a.e. 成立。
+
+这个 $C$ 不依赖于 $\delta$ 选取，由于 $\delta \in (0, 1)$ 是任意给定的，令 $\delta \to 0^+$ 可得，$f = C$ a.e. in $B_1$. \hfill$\square$
+\end{examans}
+
+\section*{试题 2（20 分）}
+\begin{examq}
+给定 $f \in L^2(U)$，考虑方程 $\Delta^2 u = f$ in $U$，$u = \dfrac{\partial u}{\partial N} = 0$ on $\partial U$，其中 $N$ 是 $\partial U$ 的单位外法向量。
+\begin{enumerate}[label=(\arabic*)]
+\item （5 分）写出弱解 $u \in H_0^2(U)$ 的定义。
+\item （15 分）证明弱解的存在唯一性。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是默写题，来自讲义习题 2.2.2（作业 2 第 1 题）以及 Evans PDE 书的习题 6.3.
+
+\textbf{证明.} (1) 定义双线性型 $B : H_0^2(U) \times H_0^2(U) \to \R$ 为
+\[
+B[u, v] = \int_U \Delta u \Delta v \dd \bm{x}
+\]
+我们称 $u \in H_0^2(U)$ 是该方程的弱解，是指对任意 $v \in H_0^2(U)$ 成立等式 $B[u, v] = \int_U f v \dd \bm{x}$.
+
+(2) 定义线性泛函 $F : H_0^2(U) \to \R$ 为 $F(v) = \int_U f v \dd \bm{x}$. 现在需要验证 $B$ 的有界性、强制性以及 $F$ 的有界性。据 Cauchy--Schwarz 不等式与 Poincar\'e 不等式有：
+\[
+|F(v)| \leqslant \|f\|_{L^2(U)} \|v\|_{L^2(U)} \leqslant C \|f\|_{L^2(U)} \|v\|_{H_0^2(U)}
+\]
+因此 $F$ 是 $H_0^2(U)$ 上的有界线性泛函。再用 Cauchy--Schwarz 不等式有
+\[
+|B[u, v]| \leqslant \|\Delta u\|_{L^2(U)} \|\Delta v\|_{L^2(U)} \leqslant \|u\|_{H_0^2(U)} \|v\|_{H_0^2(U)}.
+\]
+因此 $B$ 在 $H_0^2(U)$ 上是有界的。接下来证明强制性，对任意 $u \in H_0^2(U)$，有 $B[u, u] = \int_U |\Delta u|^2 \dd \bm{x} = \|\Delta u\|_{L^2(U)}^2$. 在空间 $H_0^2(U)$ 中，$u, \nabla u$ 的边值都是零，故分部积分两次可得（先对 $C_c^\infty$ 证明，然后光滑逼近）
+\[
+\int_U |\Delta u|^2 \dd \bm{x} = \int_U \sum_{i,j=1}^d |\partial_i \partial_j u|^2 \dd \bm{x} = \|\nabla^2 u\|_{L^2(U)}^2.
+\]
+结合 Poincar\'e 不等式，$\|\Delta u\|_{L^2(U)}$ 是 $H_0^2(U)$ 的一个等价范数。因此存在 $\alpha > 0$ 使得
+\[
+B[u, u] \geqslant \alpha \|u\|_{H_0^2(U)}^2,
+\]
+这就证明了 $B$ 的强制性。
+
+据 Lax--Milgram 定理，存在唯一 $u \in H_0^2(U)$，使得对所有 $v \in H_0^2(U)$ 都有 $B[u, v] = F(v)$. \hfill$\square$
+\end{examans}
+
+\section*{试题 3（20 分）}
+\begin{examq}
+令 $\Sigma$ 是 $(-\Delta)$ 算子（带 Dirichlet 零边值条件）的全体特征值构成的集合。给定\underline{正实数} $\lambda \notin \Sigma$ 和函数 $f \in L^2(U)$，设 $u \in H_0^1(U)$ 为方程 $-\Delta u = \lambda u + f$ in $U$，$u = 0$ on $\partial U$ 不恒为零的弱解。证明：存在常数 $C > 0$ 使得 $\|u\|_{L^2(U)} \leqslant C \|f\|_{L^2(U)}$.
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是默写题，来自讲义习题 2.3.1（作业 2 第 4 题）以及 Evans PDE 书 324 页定理 6.2.6.
+
+\textbf{证法一.} 反证法，假设不存在这样的常数 $C > 0$。那么存在序列 $\{f_k\}$ 及 $\{u_k\}$ 满足 $-\Delta u_k = \lambda u_k + f_k$，且 $\|u_k\|_{L^2(U)} > k \|f_k\|_{L^2(U)}$. 定义归一化序列 $v_k = \dfrac{u_k}{\|u_k\|_{L^2}}$ 和 $\tilde{f}_k = \dfrac{f_k}{\|u_k\|_{L^2}}$，则有 $\|v_k\|_{L^2} = 1$，且 $\|\tilde{f}_k\|_{L^2} < \dfrac{1}{k} \to 0$.
+
+据方程弱解定义知
+\[
+\int_U |\nabla v_k|^2 \dd \bm{x} = \lambda (v_k, v_k) + (\tilde{f}_k, v_k) \leqslant \lambda \|v_k\|_{L^2}^2 + \|\tilde{f}_k\|_{L^2} \|v_k\|_{L^2} \leqslant |\lambda| + \|\tilde{f}_k\|_{L^2}.
+\]
+所以 $\{v_n\}$ \ExamErrata{应为 $\{v_k\}$} 在 $H_0^1$ 一致有界，进而存在子序列在 $H_0^1(U)$ 中弱收敛，且（据紧嵌入）在 $L^2(U)$ 中强收敛于 $v$. 故 $\|v\|_{L^2} = 1$（$v \not\equiv 0$）.
+
+现在在方程弱形式 $\int_U \nabla v_k \cdot \nabla \varphi \dd \bm{x} = \lambda(v_k, \varphi) + (\tilde{f}_k, \varphi)$（$\varphi \in H_0^1(U)$）中令 $k \to \infty$，代入上面弱收敛和强收敛的结果得到 $\int_U \nabla v_k \cdot \nabla \varphi \dd \bm{x} = \lambda(v, \varphi)$ \ExamErrata{原文误写为 $\nabla v_k$，取极限后应为 $\nabla v$}，这表明 $v$ 是齐次方程 $-\Delta v = \lambda v$ in $U$，$v|_{\partial U} = 0$ 的弱解，进而 $\lambda$ 是 $L$ \ExamErrata{原文沿用 Evans 记号 $L$，此处指算子 $-\Delta$} 的特征值，与 $\lambda \notin \Sigma$ 矛盾。 \hfill$\square$
+
+\textbf{证法二.} 区域 $U$ 有界且边界光滑，所以 $(-\Delta)$（带 Dirichlet 零边值条件）的特征函数系可以构成 $L^2(U)$ 的一组标准正交基 $\{w_k\}_{k=1}^\infty$，且有 $-\Delta w_k = \lambda_k w_k$ in $U$，$w_k = 0$ on $\partial U$ 以及 $w_k \in H_0^1(U) \cap C^\infty(U)$. 特征值是可列的 $0 < \lambda_1 < \lambda_2 \leqslant \cdots \to +\infty$. 将解 $u \in H_0^1(U)$ 和源项 $f \in L^2(U)$ 按此基展开 $u = \sum_{k=1}^\infty (u, w_k)_{L^2(U)} w_k$，$f = \sum_{k=1}^\infty (f, w_k)_{L^2(U)} w_k$. 因为 $u$ 是 $-\Delta u = \lambda u + f$ 的弱解，选取测试函数 $v = w_k \in H_0^1(U)$ 得
+\[
+\int_U \nabla u \cdot \nabla w_k \dd \bm{x} = \lambda \int_U u w_k \dd \bm{x} + \int_U f w_k \dd \bm{x}.
+\]
+由于 $w_k$ 是特征函数，分部积分得上式左边等于 $\lambda_k (u, w_k)_{L^2(U)}$，而等式右侧为 $\lambda (u, w_k)_{L^2(U)} + (f, w_k)_{L^2(U)}$. 因此得到 $(\lambda_k - \lambda)(u, w_k)_{L^2(U)} = (f, w_k)_{L^2(U)}$.
+
+今已知正实数 $\lambda \notin \Sigma$，所以 $D := \inf_{k \geqslant 1} |\lambda_k - \lambda| > 0$，由此可得 $\sum_{k=1}^\infty (u, w_k)_{L^2(U)}^2 \leqslant D^{-2} \sum_{k=1}^\infty (f, w_k)_{L^2(U)}^2$. 据 Parseval 恒等式即得结论 $\|u\|_{L^2(U)}^2 \leqslant D^{-2} \|f\|_{L^2(U)}^2$. \hfill$\square$
+\end{examans}
+
+\begin{center}
+4A、4B 两道题中选一道题作答。
+\end{center}
+
+\section*{试题 4A（20 分）}
+\begin{examq}
+定义区域 $U = \left\{(x, y) \in \R^2 \;\middle|\; x > 1,\; -\dfrac{1}{x} < y < \dfrac{1}{x}\right\}$.
+\begin{enumerate}[label=(\arabic*)]
+\item （10 分）证明：对任意 $f \in H_0^1(U)$ 成立不等式
+\[
+\iint_U x^2 |f(x, y)|^2 \dd x \dd y \leqslant \iint_U |\nabla f(x, y)|^2 \dd x \dd y.
+\]
+\item （10 分）设 $\{f_n\}$ 满足 $\sup_n \|f_n\|_{H_0^1(U)} \leqslant 1$，它是否一定存在子列 $\{f_{n_k}\}$ 在 $L^2(U)$ 中强收敛？证明结论。
+\end{enumerate}
+\noindent 提示：(1) 注意 $H_0^1(U)$ 函数的边值是零。
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是一个无界区域仍然具有紧嵌入的例子。因为在无穷远处区域“高度”趋于零，所以阻止了“一坨鼓包逃逸到无穷远”这种紧性被破坏的方式。作业题中与之想法完全类似的是 $H_{\mathrm{rad}}^1(\R^d)$ 到 $L^q(\R^d)$ 的紧嵌入（问题 1.4.5，作业 1 第 10 题），而那道题里面做到“无穷远处区域‘高度’趋于零”是依靠 Strauss 径向引理（问题 1.4.4，作业 1 第 9 题）。
+
+\textbf{证明.} (1) 据稠密性，不妨设 $f \in C_c^\infty(U)$. 对 $(x, y) \in U, y < 0$ 用微积分基本定理得 $f(x, y) = \int_{-1/x}^y \partial_y f(x, t) \dd t$. 由 Cauchy--Schwarz 不等式得到
+\[
+|f(x, y)|^2 \leqslant \left(y + \frac{1}{x}\right) \int_{-1/x}^y |\partial_y f(x, t)|^2 \dd t \leqslant \frac{1}{x} \int_{-1/x}^{1/x} |\partial_y f(x, t)|^2 \dd t.
+\]
+再对 $y$ 变量在 $(-1/x, 0)$ 积分得到
+\[
+\int_{-1/x}^0 |f(x, y)|^2 \dd y \leqslant \left(\int_{-1/x}^0 \left(y + \frac{1}{x}\right) \dd y\right) \int_{-1/x}^{1/x} |\partial_y f(x, t)|^2 \dd t = \frac{1}{2x^2} \int_{-1/x}^{1/x} |\partial_y f(x, t)|^2 \dd t.
+\]
+同理对 $(x, y) \in U, y \geqslant 0$ 有
+\[
+\int_0^{1/x} |f(x, y)|^2 \dd y \leqslant \frac{1}{2x^2} \int_{-1/x}^{1/x} |\partial_y f(x, t)|^2 \dd t.
+\]
+两式相加得到
+\[
+x^2 \int_{-1/x}^{1/x} |f(x, y)|^2 \dd y \leqslant \int_{-1/x}^{1/x} |\partial_y f(x, y)|^2 \dd y.
+\]
+再对 $x$ 变量积分即得要证的不等式。
+
+(2) 存在。首先我们作截断，对任意 $R \geqslant 2$，定义 $U_R := U \cap \{(x, y) : x < R\}$. 由于 $U_R$ 有界，据紧嵌入有 $H^1(U_R) \hookrightarrow\hookrightarrow L^2(U_R)$，进而对固定的 $R \geqslant 2$，$\{f_n\}$ 有在 $L^2(U_R)$ 中强收敛的子序列 $\{f_n^{(2)}\}$ \ExamErrata{此处取 $R = 2$ 对应子列 $\{f_n^{(2)}\}$；此后依次取 $R = 3, 4, \dots$}，然后从 $\{f_n^{(2)}\}$ 中提取子列 $\{f_n^{(3)}\}$ 使其在 $L^2(U_3)$ 中强收敛，不断重复该过程，进而我们得到对角线子列 $g_k = f_k^{(k)}$，则序列 $\{g_k\}$ 满足：对任何固定的有界区域 $U_R$，它在 $L^2(U_R)$ 中都是柯西列。
+
+现在据 (1)，对固定的 $R > 0$ 成立
+\[
+\iint_{U \setminus U_R} |g_k|^2 \dd x \dd y \leqslant \frac{1}{R^2} \iint_{U \setminus U_R} x^2 |g_k|^2 \dd x \dd y \leqslant \frac{1}{R^2} \iint_{U \setminus U_R} |\nabla g_k|^2 \dd x \dd y \leqslant \frac{1}{R^2}.
+\]
+接下来我们证明 $\{g_k\}$ 是 $L^2(U)$ 中的柯西列。任取 $\eps > 0$，我们总能取到充分大的 $R$ 使得 $1/R^2 < \eps$，进而对任意 $l, m$ 成立
+\[
+\iint_{U \setminus U_R} |g_m - g_l|^2 \dd x \dd y \leqslant 2 \iint_{U \setminus U_R} |g_m|^2 \dd x \dd y + 2 \iint_{U \setminus U_R} |g_l|^2 \dd x \dd y < 4\eps.
+\]
+固定这个 $R$，又因为 $\{g_k\}$ 在 $L^2(U_R)$ 中是柯西列，所以存在 $N > 0$ 使得对任意 $m, l > N$ 有
+\[
+\iint_{U_R} |g_m - g_l|^2 \dd x \dd y < \eps.
+\]
+相加即得
+\[
+\|g_m - g_l\|_{L^2(U)}^2 = \iint_{U_R} |g_m - g_l|^2 \dd x \dd y + \iint_{U \setminus U_R} |g_m - g_l|^2 \dd x \dd y < 5\eps. \tag*{\mbox{$\square$}}
+\]
+\end{examans}
+
+\section*{试题 4B（20 分）}
+\begin{examq}
+设维数 $d \geqslant 2$，函数 $u \in C^3(U) \cap C^1(\overline{U})$ 是如下方程的经典解。
+\[
+\Delta u = -2 \;\; (\bm{x} \in U), \qquad u|_{\partial U} = 0.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item （12 分）证明：$\max\limits_{\overline{U}} |\nabla u|^2 \geqslant \dfrac{4}{d} \max\limits_{\overline{U}} u$；且当等号成立时，$U$ 一定是球，并求出此时 $u$ 的表达式。
+\item （8 分）设 $\lambda_1$ 是 $(-\Delta)$ 算子在 $U$ 上（带 Dirichlet 零边值条件）的最小特征值，$|U|$ 为 $U$ 的 Lebesgue 测度。证明：$\int_U u \dd \bm{x} < 2|U|/\lambda_1$.
+\end{enumerate}
+\noindent 提示：使用极值原理的过程中，$|\nabla^2 u|^2$ 的下界怎么算？
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是 Bernstein 技巧的简单应用，上课讲过调和函数的内梯度估计（定理 2.6.4），作业也算过一个例子（习题 2.6.1、作业 2 第 6 题，Evans PDE 习题 6.8.）本题不需要使用任何截断函数。第二问利用 $\lambda_1$ 的极小性和 Cauchy--Schwarz 不等式即得结论。
+
+\textbf{证明.} (1) 定义辅助函数 $w = |\nabla u|^2 + \dfrac{4}{d} u$，直接计算并代入方程
+\[
+\Delta w = 2|\nabla^2 u|^2 + \frac{4}{d} \Delta u = 2|\nabla^2 u|^2 - \frac{8}{d}.
+\]
+据柯西不等式有 $(\Delta u)^2 = \bigl(\sum_{i=1}^d \partial_i^2 u\bigr)^2 \leqslant d \sum_{i=1}^d (\partial_i^2 u)^2 \leqslant d |\nabla^2 u|^2$. 代入 $\Delta u = -2$ 得到 $4 \leqslant d |\nabla^2 u|^2$，从而 $\Delta w \geqslant 0$，由极大值原理，$w$ 在 $\overline{U}$ 上的最大值必在边界 $\partial U$ 上取得。由于 $\partial U$ 上 $u = 0$，边界上 $w = |\nabla u|^2$，所以
+\[
+\frac{4}{d} \max_{\overline{U}} u \leqslant \max_{\overline{U}} \left(|\nabla u|^2 + \frac{4}{d} u\right) = \max_{\partial U} |\nabla u|^2 \leqslant \max_{\overline{U}} |\nabla u|^2.
+\]
+若函数 $u$ 使得等号成立，那么由强极值原理得 $w \equiv C$ in $U$，这意味着 $\Delta w = 0$，且柯西不等式取等。由柯西不等式的取等条件得知，此时 Hessian 方阵必须是对角阵且对角元全都相等，再结合 $-\Delta u = 2$ 得到 $\partial_i^2 u = -2/d$ 对 $1 \leqslant i \leqslant d$ 成立，这就解得
+\[
+u(\bm{x}) = C_0 + \bm{b} \cdot \bm{x} - \frac{1}{d} |\bm{x}|^2 = C_1 - \frac{1}{d} |\bm{x} - \bm{x}_0|^2.
+\]
+而边界条件是 $u|_{\partial U} = 0$，所以 $\partial U = \{\bm{x} \in \R^d : |\bm{x} - \bm{x}_0|^2 = d C_1\}$，这正是以 $\bm{x}_0$ 为球心，$\sqrt{d C_1}$ 为半径的球。此时 $u(\bm{x}) = \dfrac{R^2 - |\bm{x} - \bm{x}_0|^2}{d}$.
+
+(2) 将方程 $\Delta u = -2$ 两边同乘 $u$，分部积分得到 $\int_U |\nabla u|^2 \dd \bm{x} = 2 \int_U u \dd \bm{x}$. 由第一特征值的变分刻画得到 $\lambda_1 \int_U u^2 \dd \bm{x} \leqslant \int_U |\nabla u|^2 \dd \bm{x}$. 而另一方面由 Cauchy--Schwarz 不等式得 $\bigl(\int_U u \dd \bm{x}\bigr)^2 \leqslant |U| \int_U u^2 \dd \bm{x}$. 综合如上三式得到 $\int_U u \dd \bm{x} \leqslant 2|U|\lambda_1^{-1}$.
+
+接下来证明等号不可能成立。事实上若等号成立，则 $u$ 一定是 $\lambda_1$ 的特征函数，进而 $-\Delta u = \lambda_1 u$ in $U$，这与 $-\Delta u = 2$ 为常数矛盾，因为只会导致 $u \equiv 2/\lambda_1$，这和零边值不合。 \hfill$\square$
+\end{examans}
+
+\begin{center}
+5A、5B 两道题中选一道题作答。
+\end{center}
+
+\section*{试题 5A（40 分，含 15 分附加题）}
+\begin{examq}
+设 $B \subset \R^3$ 是单位开球，常数 $\mu > 0$. 考虑椭圆算子 $L_\mu u := -\Delta u - \dfrac{\mu}{|\bm{x}|^2} u$ 并定义
+\[
+\lambda_1(\mu) := \inf_{w \in \mathcal{A}} I[w], \qquad I[w] := \int_B |\nabla w|^2 - \frac{\mu}{|\bm{x}|^2} w^2 \dd \bm{x}, \qquad \mathcal{A} := \{w \in H_0^1(B) : \|w\|_{L^2(B)} = 1\}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item （12 分）设 $0 < \mu < 1/4$，证明：存在 $u \in \mathcal{A}$，使得 $I[u] = \inf\limits_{w \in \mathcal{A}} I[w]$.
+\item （22 分）对 (1) 中求得的极小化子 $u \in H_0^1(B)$，证明如下结论：
+\begin{enumerate}[label=(2\alph*)]
+\item （13 分）$u$ 是方程 $L_\mu u = \lambda_1(\mu) u$ in $B$，$u = 0$ on $\partial B$ 的弱解；
+\item （9 分，附加题）$u > 0$ a.e. in $B$.
+\end{enumerate}
+\item （6 分，附加题）若 $\mu > 1/4$，证明：$\lambda_1(\mu) = -\infty$.
+\end{enumerate}
+本题可使用 Hardy 不等式：对 $d \geqslant 3$，$u \in H_0^1(U)$ 有 $\int_U |\nabla u|^2 \dd \bm{x} \geqslant \dfrac{(d-2)^2}{4} \int_U \dfrac{u^2}{|\bm{x}|^2} \dd \bm{x}$.
+
+\noindent 提示：请注意 (1) 中所得的极小化子 \fbox{不属于 $H^2(B)$}.
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题考虑的是带有 Hardy 位势的椭圆算子特征值问题解的存在性，改编自没有位势的情况（作业 2 的第 3 题，问题 2.2.1）。第一问是基本的，也就是通过 $I[w]$ 给出一个与 $H_0^1(B)$ 等价的范数，然后利用范数的弱下半连续性即得结论，这和作业题证法一样。第 (2a) 问则可以用变分法（但要注意扰动后的函数还在 $\mathcal{A}$ 里面）也可以用 Lax--Milgram 定理的方法证明。第 (2b) 问需注意在使用极值原理时要挖掉原点附近的部分（不能只挖原点），因为解不是整体 $C^2$ 的。而最后一问涉及反例的具体构造，也就是通过 $\mu > 1/4$ 让 $I[w]$ 中的具有奇异性的位势项占主导，而最容易算的情况就是取形如 $|\bm{x}|^{-a}$ 的幂函数进去配凑（对应第一节课讲 Sobolev 空间时举的例子）。
+
+\textbf{证明.} (1) 第一步：证明 $\lambda_1$ 是有限数（实际上是非负的）。由 Hardy 不等式得到
+\[
+I[w] = \int_B |\nabla w|^2 \dd \bm{x} - \mu \int_B \frac{w^2}{|\bm{x}|^2} \dd \bm{x} \geqslant \int_B |\nabla w|^2 \dd \bm{x} - 4\mu \int_B |\nabla w|^2 \dd \bm{x} = (1 - 4\mu) \int_B |\nabla w|^2 \dd \bm{x}.
+\]
+而 $1 - 4\mu > 0$，所以对所有 $w \in \mathcal{A}$ 恒有 $I[w] \geqslant 0$，因此 $\lambda_1(\mu) \geqslant 0$. 同时取任意 $v \in C_c^\infty(B) \cap \mathcal{A}$ 显然有 $I[v] < +\infty$，故下确界是有限的实数。
+
+第二步：构造极小化序列的极限 $u$. 设 $\{w_n\} \subset \mathcal{A}$ 是 $I[w]$ 的极小化序列，即 $\lim\limits_{n \to \infty} I[w_n] = \lambda_1(\mu)$. 再由 Hardy 不等式得到
+\[
+I[w_n] \geqslant (1 - 4\mu) \int_B |\nabla w_n|^2 \dd \bm{x}
+\]
+由于 $1 - 4\mu > 0$ 且 $I[w_n]$ 有界，序列 $\{w_n\}$ 在 $H_0^1(B)$ 中是一致有界的。由 $H_0^1$ 自反以及紧嵌入定理，存在子列（仍记作 $\{w_n\}$）
+\[
+w_n \rightharpoonup u \quad \text{in } H_0^1(B), \qquad w_n \to u \quad \text{in } L^2(B).
+\]
+由 $L^2$ 的强收敛，$\|u\|_{L^2(B)} = \lim\limits_n \|w_n\|_{L^2(B)} = 1$，故 $u \in \mathcal{A}$.
+
+第三步：证明 $u$ 就是极小化子。再次使用 Hardy 不等式得知 $(1 - 4\mu) \int_B |\nabla w|^2 \dd \bm{x} \leqslant I[w] \leqslant \int_B |\nabla w|^2 \dd \bm{x}$ 对任意 $w \in H_0^1(B)$ 都成立，所以 $I[w]$ 给出了一个与 $\|\cdot\|_{H_0^1(B)}$ 等价的范数 \ExamErrata{严格地说是 $\sqrt{I[w]}$ 给出与 $\|\cdot\|_{H_0^1(B)}$ 等价的范数}，由范数的弱下半连续性得到 $I[u] \leqslant \liminf\limits_{n \to \infty} I[w_n] = \lambda_1(\mu)$. 由于 $u \in \mathcal{A}$，必有 $I[u] \geqslant \lambda_1(\mu)$，故 $I[u] = \lambda_1(\mu)$，$u$ 即为极小化子。
+
+(2a) \textbf{证法一：变分法.} 对任意 $v \in H_0^1(B)$，构造摄动 $w_t = \dfrac{u + tv}{\|u + tv\|_{L^2}} \in \mathcal{A}$. 定义 $j(t) = I[w_t] = \dfrac{I[u + tv]}{\|u + tv\|_{L^2}^2}$. 由于 $u$ 是极小化子，$j(t)$ 在 $t = 0$ 处取得最小值，因此 $j'(0) = 0$. 计算导数得到
+\[
+j'(0) = \frac{\left(2 \int_B \nabla u \cdot \nabla v \dd \bm{x} - 2\mu \int_B \frac{uv}{|\bm{x}|^2} \dd \bm{x}\right) \|u\|_{L^2}^2 - I[u]\left(2 \int_B uv \dd \bm{x}\right)}{\|u\|_{L^2}^4}
+\]
+代入 $\|u\|_{L^2} = 1$ 和 $I[u] = \lambda_1(\mu)$，令分子为 $0$ 即得：
+\[
+\int_B \nabla u \cdot \nabla v \dd \bm{x} - \mu \int_B \frac{uv}{|\bm{x}|^2} \dd \bm{x} = \lambda_1(\mu) \int_B uv \dd \bm{x}
+\]
+这正是弱解的定义。
+
+(2a) \textbf{证明二：Lax--Milgram 定理.} 定义与算子 $L_\mu$ 对应的双线性形式 $B[\cdot, \cdot] : H_0^1(B) \times H_0^1(B) \to \R$ 为：
+\[
+B[u, v] = \int_B \nabla u \cdot \nabla v \dd \bm{x} - \mu \int_B \frac{uv}{|\bm{x}|^2} \dd \bm{x}.
+\]
+\begin{itemize}
+\item 有界性：由 Cauchy--Schwarz 不等式和 Hardy 不等式得
+\begin{align*}
+|B[u, v]| &\leqslant \|\nabla u\|_{L^2} \|\nabla v\|_{L^2} + \mu \left\|\frac{u}{|\bm{x}|}\right\|_{L^2} \left\|\frac{v}{|\bm{x}|}\right\|_{L^2} \\
+&\leqslant \|\nabla u\|_{L^2} \|\nabla v\|_{L^2} + \mu (2\|\nabla u\|_{L^2})(2\|\nabla v\|_{L^2}) = (1 + 4\mu) \|\nabla u\|_{L^2} \|\nabla v\|_{L^2}.
+\end{align*}
+\item 强制性：前面已经验证了对任意 $w \in H_0^1(B)$ 有 $B[w, w] = I[w] \geqslant (1 - 4\mu) \|w\|_{H_0^1(B)}$. \ExamErrata{原文漏写平方，应为 $\|w\|_{H_0^1(B)}^2$（若取含 $L^2$ 项的标准 $H_0^1$ 范数，还需结合 Poincar\'e 不等式乘以常数）}
+\end{itemize}
+接下来构造“解算子”。给定 $f \in H_0^1(B)$，定义线性泛函 $F(v) = \int_B f v \dd \bm{x}$，则由 Poincar\'e 不等式易知 $F$ 是 $H_0^1(B)$ 上的有界线性泛函。据 Lax--Milgram 定理，存在唯一的弱解 $u \in H_0^1(B)$，使得对所有的 $v \in H_0^1(B)$ 都成立 $B[u, v] = \int_B f v \dd \bm{x} = (f, v)_{L^2}$. 据此我们定义有界线性算子 $S : H_0^1(B) \to H_0^1(B)$ 为 $Sf = u$. 接下来我们证明 $S$ 是 $H_0^1(B)$ 上的对称紧算子。
+\begin{itemize}
+\item 紧性。计算 $B[Sf, Sf] = \int_B f(Sf) \dd \bm{x}$ 即得 $\|Sf\|_{H_0^1} \leqslant C(1 - 4\mu)^{-1} \|f\|_{L^2}$，再由紧嵌入即得包含映射 $i : H_0^1(B) \to L^2(B)$ 是紧算子，而 $J : L^2 \to H_0^1$ 定义为 $B[Jf, v] = \int_B f v \dd \bm{x}$ 是 $L^2(B) \to H_0^1(B)$ 的有界线性算子，这样 $S = J \circ i$ 为 $H_0^1(B)$ 上的紧算子。
+\item 对称性。对 $f, g \in H_0^1(B)$，可直接验证 $B[Sf, g] = \int_B f g \dd \bm{x} = B[f, Sg]$.
+\item 严格正性：这在验证紧性的时候已经证过了。
+\end{itemize}
+根据 Hilbert--Schmidt 谱定理得 $S$ 在 $H_0^1(B)$（赋予由 $B[\cdot, \cdot]$ 给出的内积）中存在由其特征函数构成的标准正交基，且特征值 $\eta_1 \geqslant \eta_2 \geqslant \cdots > 0$，$\eta_k \to 0$，其最大特征值 $\eta_1$ 有刻画
+\[
+\eta_1 = \sup_{f \neq 0} \frac{B[Sf, f]}{B[f, f]} = \sup_{f \neq 0} \frac{\int_B f^2 \dd \bm{x}}{B[f, f]} = \frac{1}{\inf\limits_{f \neq 0} \dfrac{B[f, f]}{\|f\|_{L^2(B)}^2}} = \frac{1}{\lambda_1(\mu)}.
+\]
+这说明极小化子 $u$ 就是 $\eta_1$ 的特征函数，进而 $Su = \lambda_1(\mu)^{-1} u$ 在弱意义下成立，这直接得出 $L_\mu u = \lambda_1(\mu) u$ 在弱意义下成立。
+
+(2b) 由于 $|u| \in \mathcal{A}$ 以及 $|\nabla |u|| = |\nabla u|$ a.e. 成立，所以 $I[|u|] = I[u]$，说明 $|u|$ 也是极小化子，故不妨设 $u \geqslant 0$ a.e. 成立 \ExamNote{严格而言，$-u$ 亦为极小化子，此处“不妨设 $u \geqslant 0$”指在相差一个符号的意义下（或将 $u$ 替换为 $|u|$）证明其几乎处处为正}，进而是特征值问题的非负弱解。现在考虑环形区域 $A_r := \{\bm{x} \in \R^3 : r < |\bm{x}| < 1\}$，其中 $0 < r < 1$. 固定 $r$，此时椭圆算子 $-\Delta - \dfrac{\mu}{|\bm{x}|^2} I$ 系数在 $A_r$ 上是光滑的，由椭圆正则性定理，可证得 $u$ 在 $A_r$ 上是光滑的（只要证到能用极值原理即可）。现在对 $-\Delta u = \left(\dfrac{\mu}{|\bm{x}|^2} + \lambda_1\right) u \geqslant 0$ 在 $A_r$ 上使用强极值原理得到：
+\begin{center}
+如果 $u$ 在该 $A_r$ 里面不恒为零，那么 $u > 0$ in $A_r$.
+\end{center}
+接下来证明不存在 $r \in (0, 1)$ 使得 $u \equiv 0$ in $A_r$，实际上这是“强唯一延拓定理”的结论。
+
+\textbf{证法一：连通性方法.} 定义集合 $E := \{\bm{x} \in \check{B} : u(\bm{x}) = 0\}$. 首先显然 $E$ 是闭集（这是连续性的定义），接下来验证 $E$ 是开集。为此，任取 $\bm{x}_0 \in E$，令 $r_0 = |\bm{x}_0|/2$，则由强极值原理得到 $u \equiv 0$ in $A_{r_0}$（因为 $u$ 在这个环形区域的内点取到非正最小值），所以这导致 $B(\bm{x}_0, r_0) \subset E$. 而现在如果 $E$ 非空，就必定导致 $E = \check{B}$，进而 $u \equiv 0$ 在去心球 $\check{B}$ 里面恒成立，这与 $\int_B u^2 \dd \bm{x} = 1$ 矛盾。
+
+\textbf{证法二：反证法.} 如果存在某个 $r \in (0, 1)$ 使得 $u|_{A_r} \equiv 0$，而另一方面又存在 $s \in (0, r)$ 使得 $u$ 在 $A_s$ 上不恒为 $0$. 今取 $r_1 \in (r, 1)$，那么在环形区域 $A := A_s \setminus \overline{A_{r_1}}$ 上，我们得到 $u$ 不恒为零。那么根据强极值原理得到 $u|_A > 0$ 成立，这与 $u|_{A_r} \equiv 0$ 矛盾。
+
+(3) 若 $\mu > 1/4$，我们构造 $v_\eps(\bm{x}) = \varphi(\bm{x}) |\bm{x}|^{-\frac{1}{2} + \eps}$，其中 $\varphi \in C_c^\infty(B)$ 且在 $B_{1/2}$ 中恒为 $1$，$0 < \eps \ll 1$. 为了简便我们不妨假设 $\varphi$ 也是径向函数。计算可得 $\nabla v_\eps|_{B_{1/2}} = \left(\eps - \dfrac{1}{2}\right) |\bm{x}|^{-\frac{3}{2} + \eps} \dfrac{\bm{x}}{|\bm{x}|}$. 于是
+\[
+\int_{B_{1/2}} |\nabla v_\eps|^2 \dd \bm{x} = 4\pi \left(\eps - \frac{1}{2}\right)^2 \int_0^{1/2} r^{-1 + 2\eps} \dd r, \qquad \int_{B_{1/2}} \frac{w_\eps^2}{|\bm{x}|^2} \dd \bm{x} = 4\pi \int_0^{1/2} r^{-1 + 2\eps} \dd r.
+\]
+\ExamErrata{第二个积分分子原文误写为 $w_\eps^2$，应为 $v_\eps^2$}
+而
+\[
+\int_0^{1/2} r^{-1 + 2\eps} \dd r = (1/2)^{2\eps}/(2\eps) \sim 1/(2\eps),
+\]
+所以
+\[
+I[v_\eps] = 4\pi \underbrace{\left[\left(\eps - \frac{1}{2}\right)^2 - \mu\right]}_{< 0} \underbrace{\int_0^{1/2} r^{-1 + 2\eps} \dd r}_{\sim 1/(2\eps)} + O(1) \to -\infty, \quad \text{as } \eps \to 0_+.
+\]
+最终将序列归一化即可，实际上可以验证 $\|v_\eps\|_{L^2(B)}$ 一致有界。 \hfill$\square$
+\end{examans}
+
+\section*{试题 5B（40 分，含 15 分附加题）}
+\begin{examq}
+设 $B \subset \R^3$ 是单位开球，给定\underline{非负}函数 $f \in C(\overline{B})$. 对常数 $\eps \in (0, 1)$，考虑如下奇异摄动问题
+\[
+-\eps \Delta u_\eps + \frac{1}{\eps}(u_\eps^3 - u_\eps) = f \quad \text{in } B, \qquad u_\eps = 1 \quad \text{on } \partial B.
+\]
+已知对任意给定的 $\eps \in (0, 1)$，该方程存在唯一的非负古典解 $u_\eps \in C^2(B) \cap C(\overline{B})$.
+\begin{enumerate}[label=(\arabic*)]
+\item （5 分）证明：对任意 $\bm{x} \in B$ 成立不等式 $1 \leqslant u_\eps(\bm{x}) \leqslant 1 + \dfrac{\eps}{2} \|f\|_{L^\infty(B)}$.
+\item （20 分）令 $w_\eps(\bm{x}) := \eps^{-1}(u_\eps(\bm{x}) - 1)$. 若再假设 $f \in H_0^1(B)$，证明：存在不依赖 $\eps$ 的常数 $C > 0$ 使得
+\[
+\|\nabla u_\eps\|_{L^2(B)} \leqslant C\eps, \qquad \|2w_\eps - f\|_{L^2(B)} \leqslant C\eps.
+\]
+\item （15 分，附加题）若只假设 $f \in H^1(B) \cap C(\overline{B})$，证明如下结论：
+\begin{enumerate}[label=(3\alph*)]
+\item （12 分）存在不依赖 $\eps$ 的常数 $C > 0$ 使得外法向导数 $\left|\dfrac{\partial w_\eps}{\partial N}\right| \leqslant C/\eps$ 在边界 $\partial B$ 恒成立。
+\item （3 分）存在不依赖 $\eps$ 的常数 $C' > 0$ 使得 $\|\nabla u_\eps\|_{L^2(B)} \leqslant C'\sqrt{\eps}$ 成立。
+\end{enumerate}
+\end{enumerate}
+\noindent 提示：(2) 思考在 $w_\eps$ 满足的方程两边乘以怎样的函数再积分，可以做到\underline{关于 $\eps$ 一致的}估计；(3a) 思考怎样通过 $L_\eps := -\eps^2 \Delta + 2I$ 构造合适的“闸函数” $b_\eps$，使得其在边界上的外法向导数能在边界上卡住 $|\nabla w_\eps|$.
+
+\medskip
+\noindent 注：(3b) 亦有完全不依赖 (3a) 的证法，用其他方法正确证明 (3b) 也可得 15 分。
+\end{examq}
+\begin{examans}
+\textbf{解析.} 本题是一个半线性椭圆方程的奇异摄动问题，非附加部分是改编自作业 1 的第 8 题（线性方程的奇异摄动）。第 (1) 问是弱极值原理证明的翻版（因为在证明结论之前不知道零阶项系数正负），第 (2) 问第一部分需要注意乘以 $w_\eps$ 会导致有奇性，乘以 $\Delta w_\eps$ 才合适，第二部分可以使用和作业题（作业 1 第 8 题）一样的乘子。关于附加题，实际上体现的是 $\eps \to 0_+$ 时出现了“弱边界层”效应。如果我们从 (2) 的证明出发，很快会发现需要 $\left|\dfrac{\partial w_\eps}{\partial N}\right| \leqslant C/\eps$ 这样的界，而这可以通过构造“闸函数”的方法来证明，也就是直接使用作业 2 的第 7 题（习题 2.6.2，Evans 习题 6.9）即可，“闸函数”的具体构造方法在作业 2 第 8 题答案后面的注记里面有所体现。
+
+这里“弱边界层”是指 $u_\eps$ 在极限意义下保持边值，但是其梯度产生爆破，而且 (3) 的 $O(\sqrt{\eps})$ 收敛速率是最佳的，解一维情况或者高维径向解的 ODE 硬算即可。本来还想出举反例 $\|\nabla u_\eps\|_{L^\infty} \to \infty$ 的，但是想想 (3a) 的构造已经很难了：一开始出的是一般有界区域，而距离函数不是整体 $C^2$ 的，此时要么在边界附近的一个管状邻域内构造局部闸函数，要么在内部用一个常值函数和距离函数在边界附近拼起来构成整体闸函数，或者使用 $(-\Delta)$ 的第一特征函数替代 $d(\bm{x})$；虽然证法还是一模一样，但这样的话就涉及太多不是 PDE 的东西了。
+
+\textbf{证明.} (1) 先证下界。设 $m := \min\limits_{\overline{B}} u_\eps$. 若最小值取在边界上，则由边界条件 $u_\eps = 1$ 可知 $m = 1$. 若最小值取在内点 $\bm{x}_0 \in B$，则 $\Delta u_\eps(\bm{x}_0) \geqslant 0$. 代入方程得到
+\[
+f(\bm{x}_0) = -\eps \Delta u_\eps(\bm{x}_0) + \frac{1}{\eps}(m^3 - m) \leqslant \frac{1}{\eps}(m^3 - m).
+\]
+若 $m < 1$，则由非负性得知 $m^3 - m < 0$ \ExamErrata{当 $m = 0$ 时 $m^3 - m = 0$ 而非严格小于 $0$；需另行排除 $m = 0$：在开集 $\{u_\eps < 1\}$ 上由 $u_\eps \geqslant 0$ 和 $f \geqslant 0$ 有 $-\eps \Delta u_\eps = f + \frac{1}{\eps}(1 - u_\eps^2) u_\eps \geqslant 0$，若在内点取到 $0$ 则由强极小值原理得 $u_\eps$ 在该连通分支上恒为 $0$，与 $u_\eps|_{\partial B} = 1$ 及 $B$ 连通矛盾}，从而右端小于 $0$，这与 $f(\bm{x}_0) \geqslant 0$ 矛盾。因此 $u_\eps \geqslant 1$ in $\overline{B}$.
+
+再证上界，记 $K := 1 + \dfrac{\eps}{2} M$，$M := \|f\|_{L^\infty(B)}$. 反设存在点使 $u_\eps > K$，设 $\bm{x}_1 \in \overline{B}$ 是 $u_\eps$ 在 $\overline{B}$ 上的最大点，且 $u_\eps(\bm{x}_1) > K$. 由于边界上 $u_\eps = 1 < K$ \ExamErrata{若 $M = 0$，边界上为 $u_\eps = 1 = K$，但仍由 $u_\eps(\bm{x}_1) > K$ 得 $\bm{x}_1 \in B$}，故 $\bm{x}_1 \in B$. 于是 $\Delta u_\eps(\bm{x}_1) \leqslant 0$. 代入方程可得
+\[
+f(\bm{x}_1) = -\eps \Delta u_\eps(\bm{x}_1) + \frac{1}{\eps}(u_\eps(\bm{x}_1)^3 - u_\eps(\bm{x}_1)) \geqslant \frac{1}{\eps}(u_\eps(\bm{x}_1)^3 - u_\eps(\bm{x}_1)).
+\]
+而由 $u_\eps(\bm{x}_1) \geqslant 1$，对任意 $s \geqslant 1$ 有 $s^3 - s = s(s - 1)(s + 1) \geqslant 2(s - 1)$. 故
+\[
+f(\bm{x}_1) \geqslant \frac{2}{\eps}(u_\eps(\bm{x}_1) - 1) > \frac{2}{\eps} \cdot \frac{\eps}{2} M = M,
+\]
+这与 $f(\bm{x}_1) \leqslant M$ 矛盾。
+
+(2) 由 $u_\eps = 1 + \eps w_\eps$ 代回原方程得
+\[
+-\eps^2 \Delta w_\eps + 2w_\eps + 3\eps w_\eps^2 + \eps^2 w_\eps^3 = f \quad \text{in } B, \qquad w_\eps = 0 \quad \text{on } \partial B.
+\]
+由 (1) 得 $0 \leqslant w_\eps(\bm{x}) \leqslant \dfrac{1}{2} M$ 在 $B$ 中恒成立。
+
+\textbf{证法一：利用 $2w_\eps - f$ 作为乘子.} 把方程改写为 $-\eps^2 \Delta w_\eps + (2w_\eps - f) + (3\eps w_\eps^2 + \eps^2 w_\eps^3) = 0$. 注意此时 $2w_\eps - f \in H_0^1(B)$，在下面分部积分过程中不产生额外边界项。方程现在可以写作 $-\eps^2 \Delta w_\eps + (2w_\eps - f) = -3\eps w_\eps^2 - \eps^2 w_\eps^3$. 现在取 $2w_\eps - f$ 为乘子，两边积分后可得
+\[
+\int_B (-\eps^2 \Delta w_\eps)(2w_\eps - f) \dd \bm{x} + \int_B (2w_\eps - f)^2 \dd \bm{x} + \int_B (3\eps w_\eps^2 + \eps^2 w_\eps^3)(2w_\eps - f) \dd \bm{x} = 0.
+\]
+对第一项作分部积分，边界项消失，得到下式
+\begin{align*}
+\int_B (-\eps^2 \Delta w_\eps)(2w_\eps - f) \dd \bm{x}
+&= \eps^2 \int_B \nabla w_\eps \cdot \nabla(2w_\eps - f) \dd \bm{x}
+ = 2\eps^2 \int_B |\nabla w_\eps|^2 \dd \bm{x} - \eps^2 \int_B \nabla w_\eps \cdot \nabla f \dd \bm{x} \\
+&\geqslant 2\eps^2 \|\nabla w_\eps\|_{L^2(B)}^2 - \frac{1}{2} \eps^2 \|\nabla w_\eps\|_{L^2(B)}^2 - \frac{1}{2} \eps^2 \|\nabla f\|_{L^2(B)}^2 \\
+&= \frac{3}{2} \eps^2 \|\nabla w_\eps\|_{L^2(B)}^2 - \frac{1}{2} \eps^2 \|\nabla f\|_{L^2(B)}^2
+\end{align*}
+而另一方面利用 $0 \leqslant w_\eps \leqslant M/2$ 得到
+\[
+\left|\int_B (3\eps w_\eps^2 + \eps^2 w_\eps^3)(2w_\eps - f) \dd \bm{x}\right| \leqslant C_M \eps^2 + \frac{1}{2} \|2w_\eps - f\|_{L^2(B)}^2.
+\]
+以上两个不等式代入能量恒等式得到
+\[
+\frac{3}{2} \eps^2 \|\nabla w_\eps\|_{L^2(B)}^2 + \frac{1}{2} \|2w_\eps - f\|_{L^2(B)}^2 \leqslant \frac{1}{2} \eps^2 \|\nabla f\|_{L^2(B)}^2 + C\eps^2.
+\]
+因此这直接得到 $\|2w_\eps - f\|_{L^2(B)} \lesssim \eps$ 以及 $\|\nabla w_\eps\|_{L^2(B)} \lesssim 1 \iff \|\nabla u_\eps\|_{L^2(B)} \lesssim \eps$.
+
+\textbf{证法二：利用 $w_\eps$ 作为乘子.} 这可能是大多数同学的第一反应，但是如果你用过这个方法去算作业 1 第 8 题的话，就会发现那道题也可以这么做，但是要在合适的地方代入一次方程，本质上和证法一是一样的。
+
+记非线性项 $R_\eps := 3\eps w_\eps^2 + \eps^2 w_\eps^3$. 则方程为 $-\eps^2 \Delta w_\eps + (2w_\eps - f) + R_\eps = 0$. 由第 (1) 问已经得到 $w_\eps$ 在 $L^\infty(B)$ 中关于 $\eps$ 一致有界，即 $0 \leqslant w_\eps \leqslant C_f$. 因此
+\[
+\|R_\eps\|_{L^2(B)} \leqslant 3\eps \|w_\eps\|_{L^\infty(B)}^2 |B|^{1/2} + \eps^2 \|w_\eps\|_{L^\infty(B)}^3 |B|^{1/2} \leqslant C_f \eps.
+\]
+方程两边乘以 $w_\eps$，分部积分可得
+\[
+\eps^2 \int_B |\nabla w_\eps|^2 \dd \bm{x} + \int_B (2w_\eps - f) w_\eps \dd \bm{x} + \int_B R_\eps w_\eps \dd \bm{x} = 0.
+\]
+注意 $w_\eps = \dfrac{1}{2}(2w_\eps - f) + \dfrac{1}{2} f$，所以
+\[
+\int_B (2w_\eps - f) w_\eps \dd \bm{x} = \frac{1}{2} \|2w_\eps - f\|_{L^2(B)}^2 + \frac{1}{2} \int_B f(2w_\eps - f) \dd \bm{x}.
+\]
+此时将 $2w_\eps - f = \eps^2 \Delta w_\eps - R_\eps$ 代入上式第二项，分部积分（注意这里要用 $f \in H_0^1$）得到
+\[
+\int_B f(2w_\eps - f) \dd \bm{x} = -\eps^2 \int_B \nabla w_\eps \cdot \nabla f \dd \bm{x} - \int_B R_\eps f \dd \bm{x}.
+\]
+于是现在得到
+\[
+\eps^2 \|\nabla w\|_{L^2(B)}^2 - \frac{\eps^2}{2} \int_B \nabla w \cdot \nabla f \dd \bm{x} + \frac{1}{2} \|2w - f\|_{L^2(B)}^2 + \frac{1}{2} \int_B R_\eps (2w_\eps - f) \dd \bm{x} = 0.
+\]
+\ExamErrata{此处前三个 $w$ 均应带下标 $\eps$}
+余下步骤和证法一是一样的
+
+\textbf{证法三：利用 $\Delta w_\eps$ 作为乘子.} 方程两边乘 $-\Delta w_\eps$ 分部积分可得
+\[
+\eps^2 \|\Delta w_\eps\|_{L^2(B)}^2 + 2\|\nabla w_\eps\|_{L^2(B)}^2 + 6\eps \int_B w_\eps |\nabla w_\eps|^2 + 3\eps^2 \int_B w_\eps^2 |\nabla w_\eps|^2 = \int_B \nabla f \cdot \nabla w_\eps.
+\]
+\ExamErrata{原文后三项积分省略了微元 $\dd \bm{x}$}
+舍去左边非负项得到 $2\|\nabla w_\eps\|_{L^2(B)}^2 \leqslant \|\nabla f\|_{L^2(B)} \|\nabla w_\eps\|_{L^2(B)}$，这说明 $\|\nabla w_\eps\|_{L^2(B)} \leqslant \dfrac{1}{2} \|\nabla f\|_{L^2(B)}$，进而
+\[
+\|\nabla u_\eps\|_{L^2(B)} = \eps \|\nabla w_\eps\|_{L^2(B)} \leqslant \frac{\eps}{2} \|\nabla f\|_{L^2(B)}.
+\]
+再证明 $\|2w_\eps - f\|_{L^2(B)} \leqslant C\eps$. 由上面的计算同时得到 $\eps \|\Delta w_\eps\|_{L^2(B)} \leqslant C$ 一致有界。现在估计 $\|2w_\eps - f\|_{L^2(B)}$. 注意 $w_\eps$ 的方程可写成 $2w_\eps - f = \eps^2 \Delta w_\eps - 3\eps w_\eps^2 - \eps^2 w_\eps^3$. 于是由 $\eps \|\Delta w_\eps\|_{L^2(B)} \leqslant C$ 以及 $0 \leqslant w_\eps \leqslant M/2$ 得到
+\[
+\|2w_\eps - f\|_{L^2(B)} \leqslant \eps^2 \|\Delta w_\eps\|_{L^2(B)} + 3\eps \|w_\eps^2\|_{L^2(B)} + \eps^2 \|w_\eps^3\|_{L^2(B)} \leqslant C\eps + \frac{3M^2}{4} \eps |B|^{1/2} + \frac{M^3}{8} \eps |B|^{1/2} \leqslant C'\eps.
+\]
+
+(3) 我们先证明 (3a) $\implies$ (3b). 仿照 (2) 的计算得到
+\[
+2\|\nabla w_\eps\|_{L^2}^2 \leqslant \int_B \nabla f \cdot \nabla w_\eps \dd \bm{x} - \int_{\partial B} f \frac{\partial w_\eps}{\partial N} \dd S_{\bm{x}}.
+\]
+右边第一项有上界 $\|\nabla w_\eps\|_{L^2}^2 + (1/4) \|\nabla f\|_{L^2}^2$. 接下来必须得到形如 $\left|\dfrac{\partial w_\eps}{\partial N}\right| \leqslant C'/\eps$ on $\partial B$ 的逐点估计，这需要通过构造“闸函数”证得。如果该法向导数估计成立，那么利用 $f \geqslant 0$ 得到
+\[
+-\int_{\partial B} f \frac{\partial w_\eps}{\partial N} \dd S_{\bm{x}} \leqslant C' \eps^{-1} \int_{\partial B} f(\bm{x}) \dd S_{\bm{x}} \leqslant 4\pi C' M \eps^{-1},
+\]
+即得结论。
+
+\textbf{证明 (3a).} 我们令 $L_\eps := -\eps^2 \Delta + 2I$，则原方程化作 $L_\eps w_\eps = f - (3\eps w_\eps^2 + \eps^3 w_\eps^3) := \tilde{f}_\eps(\bm{x})$ \ExamErrata{由 (2) 中方程应为 $\eps^2 w_\eps^3$}. 而右端项具有一致上界 $\|\tilde{f}_\eps\|_{L^\infty(B)} \leqslant \dfrac{M}{2} + C\eps$ \ExamErrata{由 $\|f\|_{L^\infty(B)} = M$，此处应为 $M + C\eps$（事实上因 $f \geqslant 0$ 且 $3\eps w_\eps^2 + \eps^2 w_\eps^3 \geqslant 0$，还有 $\tilde{f}_\eps \leqslant M$）}. 由作业 2 的第 7 题（讲义习题 2.6.2、Evans PDE 习题 6.9），如果我们能构造闸函数 $b_\eps$ 满足
+\[
+L_\eps b_\eps := -\eps^2 \Delta b_\eps + 2b_\eps \geqslant 1 \;\; \text{in } B, \qquad b_\eps|_{\partial B} = 0, \qquad \text{以及} \qquad \left|\frac{\partial b_\eps}{\partial N}\right| \leqslant C/\eps \;\; \text{on } \partial B.
+\]
+那么就有
+\[
+\forall \bm{x} \in \partial B, \qquad |\nabla w_\eps(\bm{x})| \leqslant \|\tilde{f}_\eps\|_{L^\infty(B)} \left|\frac{\partial b_\eps}{\partial N}(\bm{x})\right| \leqslant C/\eps,
+\]
+即为所求。
+
+闸函数可以通过构造指数型的边界层误差得到。固定 $\eps$，我们令 $b_\eps(\bm{x}) = 1 - \e^{-\frac{\lambda \rho(\bm{x})}{\eps}}$，其中 $\rho(\bm{x}) = (1 - |\bm{x}|^2)/2$，则直接计算得出
+\[
+\nabla b_\eps(\bm{x}) = -\frac{\lambda}{\eps} \e^{-\frac{\lambda}{\eps} \rho} \bm{x}, \qquad \Delta b_\eps(\bm{x}) = -\frac{\lambda}{\eps} \e^{-\frac{\lambda}{\eps} \rho} \left(\frac{\lambda}{\eps} |\bm{x}|^2 + 3\right).
+\]
+进而
+\[
+L_\eps b_\eps = 2 + \e^{-\frac{\lambda(1 - |\bm{x}|^2)}{2\eps}} (\lambda^2 |\bm{x}|^2 + 3\lambda \eps - 2).
+\]
+当 $\dfrac{1}{2} \leqslant |\bm{x}| \leqslant 1$ 时，取 $\lambda$ 充分大（例如 $\lambda = 3$）就必有上式右边 $\geqslant 1$. 而当 $0 \leqslant |\bm{x}| \leqslant \dfrac{1}{2}$ 时，尽管 $|\bm{x}|$ 小，但是 $\rho(\bm{x}) \geqslant 3/8$，于是 $L_\eps b_\eps(\bm{x}) \geqslant 2 - 2\e^{-\frac{3\lambda}{8\eps}} \geqslant 2 - 2\e^{-9/8} > 1$. 因此我们证明了 $L_\eps b_\eps \geqslant 1$ in $B$ 在 $\lambda > 0$ 充分大且 $\eps$ 充分小时恒成立。\ExamNote{另外在 $\partial B$ 上 $\rho = 0$，故 $b_\eps|_{\partial B} = 0$ 且 $|\partial b_\eps / \partial N| = |\nabla b_\eps| = \lambda/\eps$}
+
+注：$\rho(\bm{x})$ 取法不唯一，其实把 $\rho$ 取成 $(-\Delta)$ 算子的第一特征函数（取正值的）也可以。 \hfill$\square$
+\end{examans}
+
+\end{document}

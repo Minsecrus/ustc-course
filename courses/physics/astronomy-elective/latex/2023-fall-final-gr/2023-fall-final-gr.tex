@@ -1,0 +1,158 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2023 年秋季学期广义相对论期末试卷（回忆版，AI 重构）}
+
+\ExamRecallNote{本卷根据评课社区回忆内容结合课程讲义由 AI（Gemini 3）重构生成，并非真题原卷。}
+
+\section*{一、解答题}
+
+\begin{enumerate}
+\item
+\begin{examq}
+考虑一个静态球对称的弱引力场，其线元形式如下：
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - 2\alpha\frac{GM}{r}\right)\mathrm{d}t^2 + \left(1 + 2\gamma\frac{GM}{r}\right)\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2
+\end{equation}
+其中 $M$ 为中心天体质量，$\alpha$ 和 $\gamma$ 为常数参数\ExamNote{式 (1) 取自然单位制 $c = 1$，第 (4) 问恢复了光速 $c$}。
+\begin{enumerate}[label=(\arabic*)]
+\item 利用测地线方程或拉格朗日量守恒律，写出光子在赤道平面（$\theta = \pi/2$）运动的能量守恒方程和角动量守恒方程。
+\item 推导光子的轨道微分方程 $u(\phi)$，其中 $u = 1/r$。保留到 $GM$ 的一阶项（弱场近似）。
+\item 设光子从无穷远处入射，瞄准距离（Impact Parameter）为 $b$。计算光线掠过大质量天体后的总偏折角 $\delta\phi$。
+\item 结合结果说明：如果通过观测测得光线偏折角为爱因斯坦预言值 $4GM/bc^2$，这是否足以证明广义相对论的正确性？（提示：讨论参数 $\alpha$ 和 $\gamma$ 对结果的贡献）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+在黎曼几何中，自由粒子（或光子）沿测地线运动。定义粒子运动的作用量 $S$ 为路径长度（或固有时的积分）：
+\begin{equation}
+S = \int_{\lambda_1}^{\lambda_2} L(x^\mu, \dot{x}^\mu)\,\mathrm{d}\lambda
+\end{equation}
+选取拉格朗日量为 $L = \frac{1}{2}g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$，其中 $\dot{x}^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}$，$\lambda$ 为仿射参数\ExamNote{严格而言，路径长度（或固有时）的被积函数为 $\sqrt{|g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu|}$；取 $L = \frac{1}{2}g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ 可在仿射参数下等价给出测地线方程，且同样适用于光子}。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出欧拉-拉格朗日方程（Euler-Lagrange Equation）的一般形式：
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{\partial L}{\partial \dot{x}^\sigma}\right) - \frac{\partial L}{\partial x^\sigma} = 0
+\end{equation}
+\item 计算 $\frac{\partial L}{\partial \dot{x}^\sigma}$ 和 $\frac{\partial L}{\partial x^\sigma}$ 的具体表达式。（注意：度规张量 $g_{\mu\nu}$ 是坐标 $x$ 的函数）。
+\item 将上述结果代入欧拉-拉格朗日方程，并利用度规的对称性，详细推导并证明测地线方程为：
+\begin{equation}
+\frac{\mathrm{d}^2 x^\sigma}{\mathrm{d}\lambda^2} + \Gamma^\sigma_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda} = 0
+\end{equation}
+其中 $\Gamma^\sigma_{\mu\nu} = \frac{1}{2}g^{\sigma\rho}(\partial_\mu g_{\nu\rho} + \partial_\nu g_{\mu\rho} - \partial_\rho g_{\mu\nu})$ 是克里斯托费尔符号。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑一个由三个黑洞组成的系统：一个质量为 $M$ 的超大质量黑洞静止在原点，两个质量均为 $m$（$m \ll M$）的恒星级黑洞在同一平面内绕 $M$ 作圆周运动。这两个小黑洞始终位于直径的两端（即相位差为 $180^\circ$），轨道半径均为 $R$。
+\begin{enumerate}[label=(\arabic*)]
+\item 分析其中一个小黑洞 $m$ 的受力情况（考虑中心黑洞 $M$ 的引力和另一个小黑洞 $m$ 的引力）。利用牛顿力学推导该系统的轨道角速度 $\omega$ 的表达式。
+\item 建立坐标系，设轨道平面为 $xy$ 平面。计算该双小黑洞系统（不包括静止的 $M$）的质量四极矩张量 $Q_{ij}$ 的非零分量。
+
+（提示：$Q_{ij} = \sum_A m_A (3x_i^A x_j^A - r_A^2\delta_{ij})$。利用 $x_1 = -x_2$ 的对称性简化计算）。
+\item 根据四极辐射公式 $P = \frac{G}{5c^5}\langle \dddot{Q}_{ij}\dddot{Q}^{ij}\rangle$\ExamErrata{按第 (2) 问所给定义 $Q_{ij} = \sum_A m_A (3x_i^A x_j^A - r_A^2\delta_{ij})$，四极辐射公式的系数应为 $G/(45c^5)$；系数 $G/(5c^5)$ 对应无迹四极矩定义 $Q_{ij} = \sum_A m_A (x_i^A x_j^A - r_A^2\delta_{ij}/3)$}，计算该系统发射引力波的平均功率 $\bar{P}$。
+\item 如果忽略中心黑洞 $M$，仅考虑这两个小黑洞在相互引力作用下绕共同质心（相距 $2R$）旋转，其引力波辐射功率 $P_{\mathrm{binary}}$ 是多少？比较两种情况下的辐射效率差异。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

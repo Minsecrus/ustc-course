@@ -1,0 +1,301 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2026 年春季学期高等泛函分析期末试卷}
+
+\section*{题 1（20 分）}
+\begin{examq}
+\textit{(1) 叙述 Krein-Milman 定理，无需证明.}
+
+\textit{(2) 证明 $L^1[0,1]$ 不能等距同构于某个赋范线性空间的对偶空间.}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item 给定局部凸拓扑向量空间 $X$ 和其上非空凸紧集 $K$，令 $\operatorname{ext}(K)$ 为 $K$ 的 extreme points 的集合，则有
+\[
+K = \overline{\operatorname{conv}}(\operatorname{ext}(K))
+\]
+\item 若 $L^1[0,1]$ 等距同构于某个赋范空间 $X$ 的对偶空间 $X^*$，则由 Banach-Alaoglu 定理知 $L^1[0,1] \cong X^*$ 上的单位闭球 $B$ 在 $\mathrm{weak}^*$ 拓扑下是紧的，于是由 Krein-Milman 定理它包含 extrme（原文如此）points.
+
+对任意 $f \in B$，若 $\|f\|_1 < 1$，则 $f = (1 - \|f\|_1) \cdot 0 + \|f\|_1 \cdot \frac{f}{\|f\|_1}$ 为 $B$ 中两个不同于 $f$ 的点的凸组合，故 $f$ 不是 extreme point. 若 $\|f\|_1 = 1$，则存在 $T \in (0,1)$ 使得 $\int_0^T |f(t)| \dd t = \frac{1}{2}$. 令
+\[
+f_1(t) := 2f(t)\mathbf{1}_{[0,T]}(t), \quad f_2(t) := 2f(t)\mathbf{1}_{(T,1]}(t), \quad t \in [0,1].
+\]
+容易验证 $f_1, f_2 \neq f$，$f_1, f_2 \in B$ 且 $f = \frac{1}{2}f_1 + \frac{1}{2}f_2$，于是 $f$ 不是 extreme point. 综上 $B$ 不包含任何 extreme point，这与前面的结论矛盾.
+\end{enumerate}
+\end{examans}
+
+\section*{题 2（15 分）}
+\begin{examq}
+定义 $\mathrm{P.V.}(\frac{1}{x}) : \mathcal{S}(\R) \to \C$ 如下：
+\[
+\left\langle \varphi, \mathrm{P.V.}\left(\frac{1}{x}\right) \right\rangle := \lim_{\eps \to 0} \int_{|x| > \eps} \frac{\varphi(x)}{x} \dd x.
+\]
+证明 $\mathrm{P.V.}(\frac{1}{x})$ 为一缓增分布 \textit{(tempered distribution)}.
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 对任意 $\varphi \in \mathcal{S}(\R)$，注意到 $\int_{\eps < |x| < 1} \frac{1}{x} \dd x = 0$，我们有
+\begin{align*}
+\int_{|x| > \eps} \frac{\varphi(x)}{x} \dd x
+&= \int_{1 > |x| > \eps} \frac{\varphi(x)}{x} \dd x + \int_{|x| \geq 1} \frac{\varphi(x)}{x} \dd x \\
+&= \int_{1 > |x| > \eps} \frac{\varphi(x) - \varphi(0)}{x} \dd x + \int_{|x| \geq 1} \frac{\varphi(x)}{x} \dd x
+\end{align*}
+由中值定理知 $\sup_{|x| \leq 1} |\varphi(x) - \varphi(0)| \leq |x| \sup_{|x| \leq 1} |\varphi'(x)|$（原文如此），于是
+\[
+\left|\int_{1 > |x| > \eps} \frac{\varphi(x) - \varphi(0)}{x} \dd x\right| \leq 2 \sup_{|x| \leq 1} |\varphi'(x)|.
+\]
+对第二项我们有
+\[
+\left|\int_{|x| \geq 1} \frac{\varphi(x)}{x} \dd x\right| \leq \sup_{x \in \R} |x\varphi(x)| \cdot \int_{|x| \geq 1} \frac{1}{x^2} \dd x = 2 \sup_{x \in \R} |x\varphi(x)|.
+\]
+Combine these two we get
+\[
+\left|\left\langle \varphi, \mathrm{P.V.}\left(\frac{1}{x}\right) \right\rangle\right| \leq 2 \sup_{x \in \R} |x\varphi(x)| + 2 \sup_{|x| \leq 1} |\varphi'(x)|, \quad \forall \varphi \in \mathcal{S}(\R),
+\]
+so $\mathrm{P.V.}(\frac{1}{x}) \in \mathcal{S}'(\R)$.
+\end{enumerate}
+\end{examans}
+
+\section*{题 3（15 分）}
+\begin{examq}
+给定含单位元的 $C^*$ 代数 $\mathcal{A}$. 若 $\varphi \in \mathcal{A}^*$ 满足 $\varphi(e) = 1 = \|\varphi\|$，证明 $\varphi$ 将自伴元映到实数，即对任意 $x \in \mathcal{A}$，$x = x^*$，有 $\varphi(x) \in \R$.
+
+提示：取自伴元 $x$，考虑 $e + \ii t x$，$t \in \R$. 注意到 $\|e + \ii t x\|^2 = \|(e + \ii t x)^*(e + \ii t x)\|$.
+\end{examq}
+\begin{examans}
+任取自伴元 $x$，令 $\varphi(x) = \alpha + \beta \ii$，其中 $\alpha, \beta \in \R$. 断言 $\beta = 0$. 对 $t \in \R$ 有
+\[
+|\varphi(e + \ii t x)|^2 = |1 + \ii t(\alpha + \beta \ii)|^2 = (1 - t\beta)^2 + t^2\alpha^2 = t^2(\alpha^2 + \beta^2) - 2t\beta + 1 \leq \|e + \ii t x\|^2.
+\]
+另一方面我们有
+\[
+\|e + \ii t x\|^2 = \|(e + \ii t x)^*(e + \ii t x)\| = \|e + t^2 x^2\| \leq 1 + t^2 \|x\|^2.
+\]
+于是 $t^2(\alpha^2 + \beta^2) - 2t\beta + 1 \leq 1 + t^2 \|x\|^2$ 对任意 $t \in \R$ 成立. 令 $t \to 0+$ 知 $\beta \geq 0$，令 $t \to 0-$ 知 $\beta \leq 0$，故 $\beta = 0$.
+\end{examans}
+
+\section*{题 4（20 分）}
+\begin{examq}
+给定 $\C$ 上 Hilbert 空间 $H$ 及其上稠定线性算子 $A, B$ 满足 $A \subset B$.
+
+\textit{(1) 证明 $B^* \subset A^*$.}
+
+\textit{(2) 证明如果 $A$ 自伴且 $B$ 对称，则 $B = A$.}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 任取 $y \in D(B^*)$，则对任意 $x \in D(B)$，由定义有 $\langle Bx, y \rangle = \langle x, B^*y \rangle$. 由 $A \subset B$ 知对任意 $x \in D(A)$
+\[
+\langle Ax, y \rangle = \langle Bx, y \rangle = \langle x, B^*y \rangle
+\]
+注意到 $|\langle x, B^*y \rangle| \leq C\|x\|$ 对任意 $x \in D(A)$ 成立，由定义知 $y \in D(A^*)$ 且 $A^*y = B^*y$，于是 $B^* \subset A^*$.
+\item 由 $A$ 自伴知 $A = A^*$. 由 $B$ 对称且稠定知 $B \subset B^*$. 结合 (1) 我们有
+\[
+B \subset B^* \subset A^* = A \subset B,
+\]
+于是上述包含都是等号，特别地 $B = A$.
+\end{enumerate}
+\end{examans}
+
+\section*{题 5（20 分）}
+\begin{examq}
+给定 $\C$ 上 Hilbert 空间 $H$ 上的有界线性算子 $T$.
+
+\textit{(1) 具体描述 $T$ 的极分解 $T = U|T|$ 中 $U$ 和 $|T|$ 分别满足的性质（无需证明）；}
+
+\textit{(2) 记 $|T|$ 的谱测度为 $P$. 证明 $\operatorname{Ker}(|T|) = \operatorname{Ran}(P(\{0\}))$，即}
+\[
+|T|x = 0 \Longleftrightarrow x = P(\{0\})x.
+\]
+
+\textit{(3) 定义 $\R_+$ 上函数列 $f_n(x) := \frac{1}{x} \wedge n = \min(\frac{1}{x}, n)$. 令 $U$ 和 $|T|$ 为 (1) 中算子，证明}
+\[
+Ux = \lim_{n \to \infty} T f_n(|T|)x, \quad \forall x \in H.
+\]
+提示：定义 $g_n(x) := x f_n(x)$，注意到 $T f_n(|T|) = U|T|f_n(|T|) := Ug_n(|T|)$.
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $|T|$ 为正算子，$U$ 为一部分等距算子. $U|_{\overline{\operatorname{Ran}(|T|)}}$ 为 $\operatorname{Ran}(|T|)$（原文如此）到 $\overline{\operatorname{Ran}(T)}$ 上的等距，$U$ 限制在 $\overline{\operatorname{Ran}(|T|)}^\perp = \operatorname{Ker}(|T|)$ 上为 $0$.
+\item $|T|$ 为正算子，故自伴. 由谱定理知
+\[
+\||T|x\|^2 = \langle x, |T|^2 x \rangle = \int_{\sigma(|T|)} \lambda^2 \dd P_x(\lambda),
+\]
+这里正测度 $P_x$ 由 $P_x(E) = \langle x, P(E)x \rangle$ 决定. 于是 $|T|x = 0$ 当且仅当 $\int_{\sigma(T)} \lambda^2 \dd P_x(\lambda) = 0$（原文如此）. 注意到 $\lambda^2 \geq 0$ 且其等于 $0$ 当且仅当 $\lambda = 0$，于是 $|T|x = 0$ 当且仅当 $P_x(\sigma(|T|) \setminus \{0\}) = 0$. 于是 $|T|x = 0$ 当且仅当
+\[
+\|x - P(\{0\})x\|^2 = \|P(\sigma(|T|) \setminus \{0\})x\|^2 = P_x(\sigma(|T|) \setminus \{0\}) = 0,
+\]
+即 $x = P(\{0\})x$.
+\item 定义 $g_n(x) = x f_n(x)$，由有界函数演算知 $T f_n(|T|) = U g_n(|T|)$. 故只需证对任意 $x \in H$，有 $\lim_{n \to \infty} U g_n(|T|)x = Ux$. 注意到 $\lim_{n \to \infty} g_n(x) = \mathbf{1}_{(0,\infty)}(x)$ 逐点成立，且 $\sup_n \|g_n\|_{\sup} \leq 1 < \infty$，由有界函数演算知
+\[
+\lim_{n \to \infty} g_n(|T|)x = \mathbf{1}_{(0,\infty)}(|T|)x = P((0,\infty))x, \quad \forall x \in H
+\]
+这里 $P$ 是 $|T|$ 的谱测度. 注意到 $P([0,\infty)) = I$，由 $U$ 的连续性我们有
+\[
+\lim_{n \to \infty} U g_n(|T|)x = U P((0,\infty))x = Ux - U P(\{0\})x.
+\]
+但由 (2) 知 $P(\{0\})x \in \operatorname{Ker}(|T|)$ 而 $U|_{\operatorname{Ker}(|T|)} = 0$，故 $U P(\{0\})x = 0$，于是 $\lim_{n \to \infty} U g_n(|T|)x = Ux$.
+\end{enumerate}
+\end{examans}
+
+\section*{题 6（20 分）}
+\begin{examq}
+考虑 Hilbert 空间 $H = \ell^2(\Z) = \{x = (x_n)_{n \in \Z} : x_n \in \C, \sum_{n \in \Z} |x_n|^2 < \infty\}$. 定义 $T : H \to H$
+\[
+(Tx)_n := x_{n-1} + x_{n+1}, \quad n \in \Z.
+\]
+
+\textit{(1) 对 $i \in \Z$，定义 $e_i := (\delta_{in})_{n \in \Z} \in H$. 记 $x^{\mathrm{ev}} := e_0$，$x^{\mathrm{odd}} := e_1 - e_{-1}$. 定义}
+\[
+H^{\mathrm{ev}} = \overline{\Span\{T^k x^{\mathrm{ev}} : k = 0, 1, 2, \dots\}}, \quad H^{\mathrm{odd}} = \overline{\Span\{T^k x^{\mathrm{odd}} : k = 0, 1, 2, \dots\}}.
+\]
+\textit{证明 $H = H^{\mathrm{ev}} \oplus H^{\mathrm{odd}}$.}
+
+\textit{(2) 定义 $\Phi : H \to L^2[0,1]$，$(\Phi(x))(t) := \sum_{n \in \Z} \e^{2\pi \ii n t} x_n$，$t \in [0,1]$，$x = (x_n)_{n \in \Z}$. 证明 $\Phi$ 为一等距同构，计算 $\Phi T \Phi^{-1}$.}
+
+\textit{(3) 证明 $\sigma(T) = [-2,2]$. 对 $g : [-2,2] \to \C$ 连续，计算 $\Phi g(T) \Phi^{-1}$.}
+
+\textit{(4) 计算谱测度 $\mu^{\mathrm{ev}} := \mu_{x^{\mathrm{ev}}}$ 和 $\mu^{\mathrm{odd}} := \mu_{x^{\mathrm{odd}}}$，这里对 $x \in H$，$\mu_x$ 由如下关系唯一确定：}
+\[
+\langle x, g(T)x \rangle = \int_{\sigma(T)} g(\lambda) \dd \mu_x(\lambda),
+\]
+\textit{对任意 $g : \sigma(T) \to \C$ 连续. 提示：先计算 $\Phi(x^{\mathrm{ev}})$ 和 $\Phi(x^{\mathrm{odd}})$，再利用 (3).}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 我们断言
+\[
+H^{\mathrm{ev}} = \overline{\Span\{e_k + e_{-k} : k \geq 0\}}, \quad H^{\mathrm{odd}} = \overline{\Span\{e_k - e_{-k} : k \geq 0\}}
+\]
+只证前者，后者完全类似. 首先验证 $e_k + e_{-k} \in H^{\mathrm{ev}}$，$\forall k \geq 0$. 对 $k$ 作归纳，当 $k = 0$ 显然成立. 若 $e_i + e_{-i} \in H^{\mathrm{ev}}$ 对任意 $i \leq k$ 成立，由
+\[
+e_{k+1} + e_{-k-1} = T(e_k + e_{-k}) - (e_{k-1} + e_{-k+1})
+\]
+知 $e_{k+1} + e_{-k-1} \in H^{\mathrm{ev}}$. 反过来归纳易验证 $T^j x^{\mathrm{ev}} \in \Span\{e_k + e_{-k} : k \geq 0\}$ 对任意 $j \geq 0$ 成立. 最后注意到 $\langle e_k + e_{-k}, e_j - e_{-j} \rangle = 0$ 对任意 $j, k \geq 0$ 成立，故 $H^{\mathrm{ev}} \perp H^{\mathrm{odd}}$. 显然 $e_j \in H^{\mathrm{ev}} \oplus H^{\mathrm{odd}}$，$\forall j \in \Z$，于是 $H = H^{\mathrm{ev}} \oplus H^{\mathrm{odd}}$.
+\item 注意到 $\{\e^{2\pi \ii n t}\}_{n \in \Z}$ 为 $L^2[0,1]$ 的规范正交基，由 Parseval 等式知
+\[
+\|\Phi(x)\|_{L^2[0,1]}^2 = \sum_{n \in \Z} |x_n|^2 = \|x\|_{\ell^2(\Z)}\text{（原文如此）},
+\]
+即 $\Phi$ 为一等距，特别地它是单射. 对任意 $f \in L^2[0,1]$，令 $x_f = (x_n)_{n \in \Z}$，其中 $x_n := \int_0^1 f(t)\e^{-2\pi \ii n t} \dd t$，易验证 $f = \Phi(x)$（原文如此），故 $\Phi$ 是满射，从而是等距同构. 对任意 $f = \sum_{n \in \Z} \e^{2\pi \ii n t} x_n \in L^2[0,1]$，由定义知
+\[
+\Phi T \Phi^{-1} f(t) = \sum_{n \in \Z} \e^{2\pi \ii n t}(x_{n+1} + x_{n-1}) = (\e^{2\pi \ii t} + \e^{-2\pi \ii t})f(t) = 2\cos(2\pi t)f(t).
+\]
+\item 由于 $\Phi$ 是等距同构，$\sigma(T) = \sigma(\Phi T \Phi^{-1})$. 但 $\Phi T \Phi^{-1}$ 为乘法算子 $M_{2\cos(2\pi t)}$，故其谱为其本性值域 $\{2\cos(2\pi t) : t \in [0,1]\} = [-2,2]$. 由等距同构性质知
+\[
+\Phi g(T) \Phi^{-1} f(t) = g(2\cos(2\pi t))f(t), \quad t \in [0,1].
+\]
+\item 由定义知 $f^{\mathrm{ev}} := \Phi(x^{\mathrm{ev}}) = 1$，$f^{\mathrm{odd}} := \Phi(x^{\mathrm{odd}}) = 2\ii\sin(2\pi t)$. 由于 $\Phi$ 保持内积，我们有
+\begin{align*}
+\langle x^{\mathrm{ev}}, g(T)x^{\mathrm{ev}} \rangle_{\ell^2(\Z)}
+&= \langle \Phi x^{\mathrm{ev}}, \Phi g(T)x^{\mathrm{ev}} \rangle_{L^2[0,1]} = \langle f^{\mathrm{ev}}, \Phi g(T)\Phi^{-1} f^{\mathrm{ev}} \rangle_{L^2[0,1]} \\
+&= \int_0^1 g(2\cos(2\pi t)) \dd t = \int_{-2}^2 g(\lambda) \cdot \frac{1}{\pi\sqrt{4 - \lambda^2}} \dd\lambda.
+\end{align*}
+这里作了变量替换 $\lambda = 2\cos(2\pi t)$. 由定义知 $\mathrm{d}\mu^{\mathrm{ev}}(\lambda) = \frac{1}{\pi\sqrt{4 - \lambda^2}}\mathbf{1}_{(-2,2)}(\lambda)\dd\lambda$. 类似地，
+\begin{align*}
+\langle x^{\mathrm{odd}}, g(T)x^{\mathrm{odd}} \rangle_{\ell^2(\Z)}
+&= \langle f^{\mathrm{odd}}, \Phi g(T)\Phi^{-1} f^{\mathrm{odd}} \rangle_{L^2[0,1]} \\
+&= \int_0^1 g(2\cos(2\pi t)) 4\sin^2(2\pi t) \dd t = \int_{-2}^2 g(\lambda) \cdot \frac{\sqrt{4 - \lambda^2}}{\pi} \dd\lambda.
+\end{align*}
+于是 $\mathrm{d}\mu^{\mathrm{odd}}(\lambda) = \frac{\sqrt{4 - \lambda^2}}{\pi}\mathbf{1}_{[-2,2]}(\lambda)\dd\lambda$.
+\end{enumerate}
+\end{examans}
+
+\end{document}

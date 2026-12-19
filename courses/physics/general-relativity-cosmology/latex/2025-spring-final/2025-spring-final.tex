@@ -1,0 +1,182 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年春季学期广义相对论与宇宙学期末试卷}
+
+\section*{参考公式}
+\begin{itemize}
+  \item Christoffel 符号：$\Gamma^{\lambda}{}_{\mu\nu} = \dfrac{g^{\lambda\rho}}{2}(\partial_{\mu} g_{\rho\nu} + \partial_{\nu} g_{\mu\rho} - \partial_{\rho} g_{\mu\nu})$。
+  \item 协变微分：$\nabla_{\mu} Y^{\nu} = \partial_{\mu} Y^{\nu} + \Gamma^{\nu}{}_{\mu\lambda} Y^{\lambda}$，$\nabla_{\mu} \omega_{\nu} = \partial_{\mu} \omega_{\nu} - \Gamma^{\lambda}{}_{\mu\nu} \omega_{\lambda}$。
+  \item 测地线方程：$\dfrac{\mathrm{d}^2 x^{\mu}}{\mathrm{d}\tau^2} + \Gamma^{\mu}{}_{\nu\rho} \dfrac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau} \dfrac{\mathrm{d}x^{\rho}}{\mathrm{d}\tau} = 0$。
+  \item Schwarzschild 度规：$\mathrm{d}s^2 = -\left(1 - \dfrac{2GM}{r}\right)\mathrm{d}t^2 + \left(1 - \dfrac{2GM}{r}\right)^{-1}\mathrm{d}r^2 + r^2\mathrm{d}\Omega_2^2$。
+  \item 静态时空的 de Sitter 度规：$\mathrm{d}s^2 = -\left(1 - \dfrac{r^2}{R^2}\right)\mathrm{d}t^2 + \left(1 - \dfrac{r^2}{R^2}\right)^{-1}\mathrm{d}r^2 + r^2\mathrm{d}\Omega_2^2$。
+  \item Reissner-Nordström 度规：
+  \[
+    \mathrm{d}s^2 = -\left(1 - \frac{2GM}{r} + \frac{Q^2 + P^2}{r^2}\right)\mathrm{d}t^2 + \left(1 - \frac{2GM}{r} + \frac{Q^2 + P^2}{r^2}\right)^{-1}\mathrm{d}r^2 + r^2\mathrm{d}\Omega_2^2.
+  \]
+  \ExamErrata{与下一条视界公式及第 4(2) 题不一致：此处电荷项疑应为 $\frac{G(Q^2 + P^2)}{r^2}$；若保持此处度规不变，则视界公式应为 $r_\pm = GM \pm \sqrt{(GM)^2 - (Q^2 + P^2)}$，对应亚极端条件 $(GM)^2 > Q^2 + P^2$}
+  \item 亚极端（$GM^2 > Q^2 + P^2$）下的 Reissner-Nordström 黑洞的事件视界：\\
+        $r_{\pm} = GM \pm \sqrt{(GM)^2 - G(Q^2 + P^2)}$。
+  \item 弯曲宇宙的 FRW 度规：$\mathrm{d}s^2 = -\mathrm{d}t^2 + a^2(t)\left[\dfrac{\mathrm{d}r^2}{1 - \kappa r^2} + r^2\mathrm{d}\Omega^2\right]$。
+  \item Friedmann 方程：$H^2 + \dfrac{\kappa}{a^2} = \dfrac{8\pi G}{3}\rho$；
+  \item 物质组分占比：$\Omega_i = \dfrac{\rho_i}{\rho_{\mathrm{cr}}} = \dfrac{8\pi G}{3H^2}\rho_i$，其中 $\rho_{\mathrm{cr}} = \dfrac{3H^2}{8\pi G}$；
+  \item 时空弯曲等效能量密度：$\rho_{\kappa} = -\dfrac{3\kappa}{8\pi G a^2}$，时空弯曲组分：$\Omega_{\kappa} = -\dfrac{\kappa}{a^2}$。\ExamErrata{分母漏写 $H^2$，由 $\Omega_{\kappa} = \rho_{\kappa}/\rho_{\mathrm{cr}}$ 应为 $\Omega_{\kappa} = -\frac{\kappa}{a^2 H^2}$}
+\end{itemize}
+
+\section*{一、解答题}
+\begin{enumerate}
+\item
+\begin{examq}
+考虑度规 $g_{\mu\nu}$ 的一个共形 Killing 矢量 $K$，满足：$\nabla_{\mu} K_{\nu} + \nabla_{\nu} K_{\mu} = \phi(x) g_{\mu\nu}$，其中 $\phi(x)$ 是一个标量函数。
+\begin{enumerate}[label=（\arabic*）]
+  \item 利用测地线方程证明，沿类光测地线存在守恒量；
+  \item 考虑共形变换 $\tilde{g}_{\mu\nu} = \Omega^2(x) g_{\mu\nu}$，证明 $K$ 也是 $\tilde{g}_{\mu\nu}$ 的一个共形 Killing 矢量，其中 $\Omega(x)$ 是一个正定的标量场。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+对于 Schwarzschild 度规，考虑坐标变换 $\mathrm{d}T = \mathrm{d}t + F(r)\mathrm{d}r$，其中 $F(r)$ 是关于径向坐标 $r$ 的标量函数。
+\begin{enumerate}[label=（\arabic*）]
+  \item 若变换后的坐标 $(T, r, \theta, \phi)$ 在 $T = \text{const.}$ 时是平直空间，求标量函数 $F(r)$ 的具体形式。（这样的度规被称为 Painlevé-Gullstrand 度规。）
+  \item 在 Painlevé-Gullstrand 度规中，$r = 2GM$ 处是否是奇异的？请说明理由。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+引力波方程的推迟格林函数给出引力波满足：
+\[
+  \bar{h}_{\mu\nu}(t, \bm{x}) = 4G \int_V \mathrm{d}^3 y \, \frac{T_{\mu\nu}(t_{\mathrm{r}}, \bm{y})}{|\bm{x} - \bm{y}|}.
+\]
+其中推迟时间 $t_{\mathrm{r}} = t - |\bm{x} - \bm{y}|$，$V$ 为有物质分布的范围。现在考虑线性引力场且物质源很远的情况，即 $r = |\bm{x}| \gg |\bm{y}|$，$|\bm{x} - \bm{y}| \approx r$。试证明引力波可以写为：
+\[
+  \bar{h}_{ij} = \frac{2G}{r} \frac{\mathrm{d}^2 I_{ij}}{\mathrm{d}t^2}.
+\]
+并写出物质四极矩 $I_{ij}$ 的具体形式。
+
+提示，你可以考虑如下等式和线性引力场近似下能-动量张量守恒 $\partial_{\mu} T^{\mu\nu} = 0$ 等方程。
+\begin{align*}
+  \int_V \mathrm{d}^3 y \, T^{ij}(t_{\mathrm{r}}, \bm{y})
+  &= \frac{1}{2} \int_V \partial_k (y^i T^{kj} + y^j T^{ik})
+   - \frac{1}{2} \int_V \mathrm{d}^3 y \, (y^i \partial_k T^{kj} + y^j \partial_k T^{ik}) \\
+  &= -\frac{1}{2} \int_V \mathrm{d}^3 y \, (y^i \partial_k T^{kj} + y^j \partial_k T^{ik}).
+\end{align*}
+\ExamErrata{上式第二个积分漏写积分微元 $\mathrm{d}^3 y$}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+  \item 静态时空的 de Sitter 度规中，当 $r, \theta, \phi$ 均为常数时的世界线是否为测地线？
+  \item 考虑亚极端（$GM^2 > Q^2 + P^2$）下的 Reissner-Nordström 黑洞，试证明光子在黑洞中径向运动方程满足 $\dfrac{\mathrm{d}t}{\mathrm{d}r} = \pm \dfrac{r^2}{(r - r_+)(r - r_-)}$，并求出此积分。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑非平直宇宙空间，已知各组分能量密度随标度因子 $a$ 的演化关系为 $\rho_{\mathrm{m}} \propto a^{-3}$，$\rho_{\mathrm{r}} \propto a^{-4}$，$\rho_{\Lambda} \propto a^0$，$\rho_{\kappa} \propto a^{-2}$，分别对应物质、辐射、宇宙学常数和时空弯曲等效能量密度。试证明各组分占比 $\Omega_i$ 满足：
+\[
+  \Omega_{\kappa}(z) = \frac{\Omega_{\kappa 0}}{\Omega_{\mathrm{m}0}(1+z) + \Omega_{\mathrm{r}0}(1+z)^2 + \Omega_{\Lambda 0}(1+z)^{-2} + \Omega_{\kappa 0}}.
+\]
+其中 $z$ 为宇宙学红移，下标物理量在现在的值。\ExamNote{原句如此，意指下标 $0$ 表示物理量在现在的值}
+\end{examq}
+\end{enumerate}
+\end{document}

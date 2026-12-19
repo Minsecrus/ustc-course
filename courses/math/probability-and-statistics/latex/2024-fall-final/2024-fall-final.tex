@@ -1,0 +1,390 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年秋季学期概率论与数理统计期末试卷}
+
+\section*{一、（30 分，每小题 3 分）填空题或单选题}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设 $A, B$ 为两事件且 $\mathrm{P}(A) = 0.7,\ \mathrm{P}(B) = 0.8$，则 $\mathrm{P}(AB)$ 的取值范围为 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+$[0.5, 0.7]$
+\end{examans}
+
+\item
+\begin{examq}
+店中有若干箱灯管，每箱中有 $10$ 只，其中恰含有 $1$ 只次品的概率为 $0.1$，不含次品的概率为 $0.9$。一位顾客从其所购的一箱中任取 $3$ 只查看，有次品则退货，否则买下整箱。若他买了一箱，则该箱中确无次品的概率为 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+$\dfrac{90}{97}$（或 $0.93$）
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 和 $Y$ 相互独立且均服从参数为 $\lambda$ 的指数分布。若令 $Z = |X - Y|$，则下列随机变量中与 $Z$ 同分布的是（\qquad）
+\par\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+(A) $X$ & (B) $2X$ & (C) $X + Y$ & (D) $\dfrac{X + Y}{2}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X$ 取正整数值且 $\mathrm{P}(X \ge n) = 1/4^{n-1},\ n \ge 1$，则 $\mathrm{E}X = \underline{\hspace{2cm}}$．
+\end{examq}
+\begin{examans}
+$\dfrac{4}{3}$
+\end{examans}
+
+\item
+\begin{examq}
+设随机向量 $(X, Y)$ 服从二元正态分布 $N\!\left(0, 0, 1, 4; -\frac{1}{2}\right)$，若使随机变量 $Z = aX + (1-a)Y$ 的方差最小，则常数 $a =$（\qquad）
+\par\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+(A) $\dfrac{1}{2}$ & (B) $\dfrac{3}{7}$ & (C) $\dfrac{5}{7}$ & (D) $1$
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+设一组样本大小为 $n$ 的简单随机样本来自参数为 $2$ 的 Poisson 总体，其样本均值为 $\overline{X}$，则 $\lim_{n\to\infty} \mathrm{P}\bigl(\sqrt{n}\,\overline{X} \le 2(\sqrt{n} + 1)\bigr) = \underline{\hspace{2cm}}$．
+\end{examq}
+\begin{examans}
+$\Phi(\sqrt{2})$ 或 $0.9213$
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \dots, X_n, X_{n+1}$ 为来自同一正态总体的一组简单随机样本，且记 $\overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ 及 $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \overline{X})^2$。若统计量 $c(X_{n+1} - \overline{X})/S$ 服从 $t$ 分布，则常数 $c = \underline{\hspace{2cm}}$．
+\end{examq}
+\begin{examans}
+$\sqrt{\dfrac{n}{n+1}}$
+\end{examans}
+
+\item
+\begin{examq}
+设统计量 $\hat{\theta}$ 为总体参数 $\theta$ 的一个点估计，下列说法一般不成立的是（\qquad）
+\begin{enumerate}[label=(\Alph*),itemsep=1pt,topsep=2pt]
+\item 若 $\hat{\theta}$ 为 $\theta$ 的矩估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的矩估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的最大似然估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的最大似然估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的无偏估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的无偏估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的相合估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的相合估计
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+从正态总体 $N(\mu, 6^2)$ 中随机抽取容量为 $n$ 的一组简单样本，若为保证 $\mu$ 的 $95\%$ 的置信区间的长度不大于 $2$，则 $n$ 至少等于 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+$139$
+\end{examans}
+
+\item
+\begin{examq}
+对一正态总体 $N(\mu, 1)$ 考虑假设检验问题 $H_0 : \mu = \mu_0 \leftrightarrow H_1 : \mu \ne \mu_0$，且使用检验统计量 $T = \sqrt{n}(\overline{X} - \mu_0)$，其中 $\mu_0$ 为一给定常数，而 $n$ 和 $\overline{X}$ 分别表示样本容量和样本均值。当通过一组样本计算得到 $T$ 的观测值为 $1$ 时，则对应的 $p$ 值为（\qquad）
+\par\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+(A) $0.1587$ & (B) $0.3174$ & (C) $0.6826$ & (D) $0.8413$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\end{enumerate}
+
+\section*{二、（16 分）}
+\begin{examq}
+设随机变量 $X$ 的概率密度函数为 $f_X(x) = 2(1 - x)I_{(0,1)}(x)$，且在 $X = x$ 的条件下随机变量 $Y$ 服从区间 $(x, 1)$ 上的均匀分布．
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+求随机向量 $(X, Y)$ 的联合密度函数 $f(x, y)$．
+\end{examq}
+\begin{examans}
+由于当 $0 < x < 1$ 时，随机变量 $Y$ 的条件密度函数为 $f_{Y|X}(y \mid x) = \frac{1}{1-x},\ x < y < 1$，从而 $(X, Y)$ 的联合密度函数为\ExamNote{本大题每小题 4 分；密度函数的取值范围遗漏或者不正确，每处扣 1 分，共 2 处}
+\[
+f(x, y) = 2,\quad 0 < x < y < 1.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求随机变量 $Y$ 的边缘密度函数 $f_Y(y)$．
+\end{examq}
+\begin{examans}
+由 (1) 可知，随机变量 $Y$ 的边缘密度函数为
+\[
+f_Y(y) = \int_0^y 2\dd x = 2y,\quad 0 < y < 1.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+对任意 $0 < x < 1$，求条件期望 $\mathrm{E}[XY \mid X = x]$．
+\end{examq}
+\begin{examans}
+由题目条件可知当 $0 < x < 1$ 时，
+\[
+\mathrm{E}[XY \mid X = x] = x\mathrm{E}[Y \mid X = x] = \frac{1}{2}x(x + 1).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求协方差 $\mathrm{Cov}(X, Y)$．
+\end{examq}
+\begin{examans}
+易算得 $\mathrm{E}X = \int_0^1 2x(1 - x)\dd x = \frac{1}{3}$，$\mathrm{E}[X^2] = \int_0^1 2x^2(1 - x)\dd x = \frac{1}{6}$，故由 (3) 可知
+\[
+\mathrm{E}[XY] = \frac{1}{2}(\mathrm{E}[X^2] + \mathrm{E}X) = \frac{1}{4}.
+\]
+再由 (2) 可知 $\mathrm{E}Y = \frac{2}{3}$，故所求协方差 $\mathrm{Cov}(X, Y) = \frac{1}{4} - \frac{1}{3} \cdot \frac{2}{3} = \frac{1}{36}$．
+\end{examans}
+\end{enumerate}
+
+\section*{三、（18 分）}
+\begin{examq}
+设某班车起点站上客人数 $X$ 服从参数为 $\lambda\ (\lambda > 0)$ 的 Poisson 分布（假设该班车容量不限），每位乘客在中途下车的概率为 $p\ (0 < p < 1)$，且中途下车与否相互独立。以 $Y$ 表示中途下车的人数，求
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+在已知中途有 $m$ 个人下车的条件下，求发车时乘客人数的分布律．
+\end{examq}
+\begin{examans}
+首先，由课本例 2.15 可知，随机变量 $Y$ 服从参数为 $\lambda p$ 的 Poisson 分布。对任意 $n = m, m+1, \dots$，故我们有\ExamNote{本大题每小题 6 分；注意 (1)(3) 中的变量取值范围，若遗漏或者不正确，每处扣 1 分}
+\begin{align*}
+\mathrm{P}(X = n \mid Y = m) &= \frac{\mathrm{P}(Y = m \mid X = n)\mathrm{P}(X = n)}{\mathrm{P}(Y = m)} \\
+&= \frac{\binom{n}{m}p^m(1-p)^{n-m} \cdot \e^{-\lambda}\lambda^n / n!}{\e^{-\lambda p}(\lambda p)^m / m!} = \e^{-\lambda(1-p)}\frac{[\lambda(1-p)]^{n-m}}{(n-m)!},
+\end{align*}
+即在条件 $Y = m$ 下，$X - m$ 服从参数为 $\lambda(1 - p)$ 的 Poisson 分布．
+\end{examans}
+
+\item
+\begin{examq}
+在发车时有 $n$ 个乘客的条件下，求中途下车人数的均值．
+\end{examq}
+\begin{examans}
+由题目条件可知，$Y \mid X = n$ 服从二项分布 $B(n, p)$，故所求为 $\mathrm{E}[Y \mid X = n] = np$．
+\end{examans}
+
+\item
+\begin{examq}
+二维随机变量 $(X, Y)$ 的概率分布．
+\end{examq}
+\begin{examans}
+对任意非负整数 $n \ge m$，
+\begin{align*}
+\mathrm{P}(X = n, Y = m) &= \mathrm{P}(Y = m \mid X = n)\mathrm{P}(X = n) \\
+&= \binom{n}{m}p^m(1-p)^{n-m} \cdot \e^{-\lambda}\lambda^n / n! \\
+&= \e^{-\lambda}\frac{\lambda^n p^m (1-p)^{n-m}}{m!(n-m)!}.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\section*{四、（20 分）}
+\begin{examq}
+一家企业在不同的两个城市 $A$ 和 $B$ 采用不同的销售策略，在两个城市分别随机选取 $11$ 家销售门店，得到一个季度的销量（万元）如下表（假设销量服从正态分布）．
+\begin{center}
+\begin{tabular}{c|*{11}{c}}
+\hline
+城市 $A$ & 69.3 & 38.0 & 131.4 & 123.1 & 127.3 & 57.7 & 95.7 & 89.4 & 93.8 & 102.0 & 73.3 \\ \hline
+城市 $B$ & 72.5 & 33.5 & 132.1 & 129.8 & 121.2 & 54.0 & 104.6 & 92.6 & 119.4 & 84.7 & 85.1 \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+求两城市销售门店季度销量均值和标准差的最大似然估计（精确到小数点后两位）．
+\end{examq}
+\begin{examans}
+由于正态总体均值和方差的最大似然估计为样本均值和样本二阶中心矩，经计算可得所求\ExamNote{本大题各小题分值为 $7 + 7 + 6 = 20$ 分}
+\[
+\bar{x}_A = 91.00,\quad \sqrt{m_A^2} = 28.34;\qquad \bar{x}_B = 93.59,\quad \sqrt{m_B^2} = 30.33.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+两城市销售门店季度销量的标准差是否有差异？（检验水平 $0.05$）
+\end{examq}
+\begin{examans}
+考虑假设检验问题：$H_0 : \sigma_A^2 = \sigma_B^2 \leftrightarrow H_1 : \sigma_A^2 \ne \sigma_B^2$。通过样本计算可得 $S_A^2 = 883.58,\ S_B^2 = 1011.89$，而
+\[
+\frac{1}{3.72} = \frac{1}{F_{10,10}(0.025)} < \frac{S_A^2}{S_B^2} = 0.873 < F_{10,10}(0.025) = 3.72,
+\]
+故我们不能拒绝 $H_0$，即可认为两城市销售门店季度销量的标准差没有差异．
+\end{examans}
+
+\item
+\begin{examq}
+求两城市销售门店季度平均销量差异 $\mu_B - \mu_A$ 的 $95\%$ 置信区间．
+\end{examq}
+\begin{examans}
+由于 $\mu_B - \mu_A$ 的置信区间为
+\[
+\bar{x}_B - \bar{x}_A \pm \sqrt{\frac{11 + 11}{11 \times 11}}\,s_T\,t_{20}(0.025),
+\]
+及混合标准差 $s_T = \sqrt{(883.58 + 1011.89)/2} = 30.785$，代入其它数值可得所求置信区间为 $[-24.79, 29.97]$．
+\end{examans}
+\end{enumerate}
+
+\section*{五、（16 分）}
+\begin{examq}
+为了解男性和女性对三种类型的啤酒：淡啤酒、普通啤酒和黑啤酒的偏好有没有差异，分别调查了 $180$ 位男士和 $120$ 位女士的喜好，得如下数据
+\begin{center}
+\begin{tabular}{c|ccc|c}
+\hline
+ & 淡啤酒 & 普通啤酒 & 黑啤酒 & 人数 \\ \hline
+男性 & $49$ & $31$ & $100$ & $180$ \\
+女性 & $51$ & $20$ & $49$ & $120$ \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+请问男性和女性对这三种类型的啤酒的偏好有显著差异吗？（$\alpha = 0.05$）
+\end{examq}
+\begin{examans}
+拟合优度检验。原假设 $H_0$：男性和女性对啤酒类型无偏好\ExamNote{本大题各小题分值为 $10 + 6 = 16$ 分；原假设严谨表述应为“男性和女性对啤酒类型的偏好无差异”}。仿照课本，通过计算理论值可得下表．
+\begin{center}
+\begin{tabular}{c|ccc|c}
+\hline
+ & 淡啤酒 & 普通啤酒 & 黑啤酒 & 人数 \\ \hline
+男性 & $49(60)$ & $31(30.6)$ & $100(89.4)$ & $180$ \\
+女性 & $51(40)$ & $20(20.4)$ & $49(59.6)$ & $120$ \\ \hline
+ & $100$ & $51$ & $149$ & \\ \hline
+\end{tabular}
+\end{center}
+从而，可得检验统计量
+\begin{align*}
+Z &= \frac{(49 - 60)^2}{60} + \frac{(31 - 30.6)^2}{30.6} + \frac{(100 - 89.4)^2}{89.4} + \frac{(51 - 40)^2}{40} + \frac{(20 - 20.4)^2}{20.4} \\
+&\quad + \frac{(49 - 59.6)^2}{59.6} = 8.197 > \chi^2_2(0.05) = 5.991.
+\end{align*}
+故我们应拒绝 $H_0$，即可认为男性和女性对啤酒类型有偏好\ExamNote{严谨表述应为“偏好有差异”}．
+\end{examans}
+
+\item
+\begin{examq}
+该实验在设计和实施过程中有哪些假设条件？
+\end{examq}
+\begin{examans}
+该实验为齐一性检验实验，因此在实验前确定要调查的男性和女性人数（各组人数需要足够多），实验时需要分别在男性和女性人群中独立地进行简单随机抽样。如果理解该问题为对啤酒的偏好与性别无关，则使用独立性检验，此时在实验前确定要调查的总人数（人数需要足够多），实验中需要进行简单随机抽样。答清楚一个即可．
+\end{examans}
+\end{enumerate}
+
+\par\medskip\noindent\textbf{附录}\quad 标准正态分布函数：$\Phi(1) = 0.8413$，$\Phi(1.414) = 0.9213$，$\Phi(1.645) = 0.95$，$\Phi(1.96) = 0.975$．\\
+上分位数：$t_{20}(0.05) = 1.7247$，$t_{20}(0.025) = 2.086$，$F_{10,10}(0.05) = 2.98$，$F_{10,10}(0.025) = 3.72$，$\chi^2_2(0.05) = 5.991$，$\chi^2_2(0.95) = 0.103$．
+
+\end{document}

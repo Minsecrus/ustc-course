@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年秋季学期概率论期中试卷（回忆版）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.9em]
+
+\item
+\begin{examq}
+（20 分）OPENAI 2026 年 10 月 6 日放出 377 个数学问题，其中编号为 261 的问题与说明：
+
+\begin{quote}
+\textbf{261. 安德森模型中的局域化与非局域化}
+
+解决了具有独立均匀位点势的晶格安德森（Anderson）模型的预测谱对比：在二维中，每个正无序强度都几乎必然给出纯点谱。在每个固定维度中，足够弱的正无序在具有非零谱权重的固定开区间上给出纯绝对连续谱。
+
+安德森模型：固定整数 $d > 1$，$\{V_x\}_{x \in \Z^d}$ 为相互独立且均为 $[-1, 1]$ 上均匀随机变量，对 $\lambda > 0$、$\omega \in \Omega$，在 $\ell^2(\Z^d)$ 上定义有界自伴算子
+\[
+  (H_\lambda \psi)(x) = -\sum_{j=1}^{d} \frac{\psi(x + e_j) + \psi(x - e_j)}{2} + \lambda V_x(\omega)\psi(x),
+\]
+其中 $e_1, \dots, e_d$ 为坐标单位向量。
+\end{quote}
+
+根据以上材料回答问题：
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.4em, topsep=0.35em]
+  \item 写出一个有关的概率空间（写出三要素），写出 $[-1, 1]$ 上均匀随机变量的定义与分布函数；
+  \item 写出 $\{V_x\}_{x \in \Z^d}$ 相互独立的严格定义；
+  \item 为了理解这段材料，允许你问 AI 一个问题，写出你的问题。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）二元函数 $F(x, y) = 1 - \e^{-x-y}$ 是否为某随机向量 $(X, Y)$ 的联合分布函数？若是，求出 $X$ 和 $Y$ 的分布函数，若不是请说明理由。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 设取非负整数值的随机变量 $X, Y$ 相互独立，且 $\mathbb{E}(X + Y) < \infty$。证明
+  \[
+    \mathbb{E}[X] = \sum_{i=1}^{\infty} \mathbb{P}(X \geqslant i); \qquad
+    \mathbb{E}[\max\{X, Y\}] = \sum_{i=0}^{\infty} \bigl(1 - \mathbb{P}(X \leqslant i)\mathbb{P}(Y \leqslant i)\bigr).
+  \]
+  \item 盒中装有 $b$ 个蓝球和 $r$ 个红球，在盒中进行不放回地随机取球，直到第一个蓝球被取出后停止。求取出的总球数的期望。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）从 $(0, 0)$ 出发，每一步以 $1/2$ 概率向上、向右做对称简单随机游走。记事件 $A_n$：粒子到达点 $(n, n)$，且运动过程始终保持在直线 $y = x$ 上或其上方（经过的整数格点 $(x, y)$ 满足 $x \leqslant y$）。试求概率 $\mathbb{P}(A_n)$。
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+（20 分）在 $\Omega = [0, 1)$ 上赋予 Lebesgue 测度和其上 Borel 域 $\mathcal{B}$，概率空间为 $(\Omega, \mathcal{B}, \mathbb{P})$。利用 $x \in [0, 1)$ 的二进制展开，为保证表示的唯一性对有理二进制数我们取后面有无穷个 $0$ 的展开，
+\[
+  x = \sum_{k=1}^{\infty} \frac{\epsilon_k(x)}{2^k}, \qquad \epsilon_k(x) \in \{0, 1\},
+\]
+对 $n = 1, 2, \dots$，定义 $r_n(x) = (-1)^{\epsilon_n(x)} = 1 - 2\epsilon_n(x)$，等价地，将 $[0, 1)$ 等分为 $2^n$ 个小区间有
+\[
+  r_n(x) = (-1)^k, \qquad x \in I_{n,k} = \left[\frac{k}{2^n}, \frac{k+1}{2^n}\right), \qquad k = 0, 1, \dots, 2^n - 1.
+\]
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 证明三个随机变量 $r_1, r_2, r_1 r_2$ 两两独立，但不相互独立。
+  \item 令 $X_n = r_n r_{n+1}$，探索 $\{X_n\}_{n=1}^{\infty}$ 是否相互独立，并给出理由。
+  \item 令 $W = \displaystyle\sum_{n=1}^{+\infty} \frac{1 - X_{n+1}}{2^{n+1}}$，证明：$W$ 服从 $[0, 1)$ 上均匀分布。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）在监督学习框架下，多层神经网络的作用是从原始输入 $X$ 中学习特征表示 $Z = g(X)$，其中 $g$ 是一元可测函数。设 $X, Y$ 为离散型随机变量，且 $\mathbb{E}[Y^2] < \infty$，记
+\[
+  \mathrm{MSE}_X = \mathbb{E}\bigl[(Y - \mathbb{E}[Y \mid X])^2\bigr], \qquad
+  \mathrm{MSE}_Z = \mathbb{E}\bigl[(Y - \mathbb{E}[Y \mid Z])^2\bigr].
+\]
+证明：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.4em, topsep=0.35em]
+  \item $\mathbb{E}[Y \mid Z] = \mathbb{E}\bigl[\mathbb{E}[Y \mid X] \mid Z\bigr]$；
+  \item $\mathrm{MSE}_X \leqslant \mathrm{MSE}_Z$，并讨论等号成立的条件。
+\end{enumerate}
+\end{examq}
+
+\end{enumerate}
+
+\end{document}

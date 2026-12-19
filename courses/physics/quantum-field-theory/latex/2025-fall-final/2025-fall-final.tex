@@ -1,0 +1,191 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.0ex plus 0.2ex}{0.4ex}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=2pt}
+
+\begin{document}
+\ExamTitle{2025 年秋季学期量子场论期末试卷（回忆版）}
+
+\ExamRecallNote{原试卷为英语}
+
+\section*{一}
+\begin{enumerate}
+\item
+\begin{examq}
+$(-\partial_x^2 + m^2)\Delta(x - y) = ?$，其中 $\Delta(x - y)$ 是标量场格林函数
+\end{examq}
+\item
+\begin{examq}
+$\mathcal{L} = -\frac{1}{2}(\partial_\mu \varphi)(\partial^\mu \varphi) - \frac{1}{2} m^2 \varphi^2 - \lambda \varphi^3 - g \varphi^4$，求树图阶散射振幅
+\end{examq}
+\item
+\begin{examq}
+求矩阵 $\frac{1}{2}\varepsilon_{3ij}[\gamma_i, \gamma_j]$ 的本征值
+\end{examq}
+\item
+\begin{examq}
+旋量场 $\Psi(x, 0)$ 的物理自由度是多少？提示：一对正则坐标 $(x, p)$ 贡献一个自由度
+\end{examq}
+\item
+\begin{examq}
+求 Compton 散射 $e^- + \gamma \to e^- + \gamma-$\ExamErrata{原文 $\gamma$ 后多出负号，应为 $\gamma$} 和 M\o{}ller 散射 $e^- + e^+ \to e^- + e^+$\ExamErrata{M\o{}ller 散射应为 $e^- + e^- \to e^- + e^-$；$e^- + e^+ \to e^- + e^+$ 为 Bhabha 散射} 的散射振幅
+\end{examq}
+\item
+\begin{examq}
+在质心系用 $s = -(k_1 + k_2)^2$ 表示 $\mathrm{d}\mathrm{LIPS}_2 / \mathrm{d}\Omega_{\mathrm{CM}}$
+\end{examq}
+\end{enumerate}
+
+\section*{二}
+$\mathcal{L} = -\frac{1}{2} Z_\varphi (\partial_\mu \varphi^\dagger)(\partial^\mu \varphi) - \frac{1}{2} m^2 Z_m \varphi^\dagger \varphi - \frac{\ii}{4} \lambda Z_\lambda (\varphi^\dagger \varphi)^2$\ExamErrata{原文四次项系数含 $\ii$，疑为回忆笔误，应为 $-\frac{1}{4}\lambda Z_\lambda (\varphi^\dagger \varphi)^2$；且复标量场动能项与质量项通常无系数 $\frac{1}{2}$}，其中 $Z_\varphi = 1 + O(\lambda^2)$\ExamRecallNote{剩下两个忘了}。
+
+\begin{enumerate}
+\item
+\begin{examq}
+求 $\varphi_0, m_0, \lambda_0$ 和抵消项以及 $\varphi, m, \lambda$ 之间的关系
+\end{examq}
+\item
+\begin{examq}
+根据 $m_0, \lambda_0$ 随着 $\mu$ 变化不变，其中 $\mu^2 = 4\pi \e^{-\gamma} \tilde{\mu}^2$ 是为了让耦合常数 $\lambda$ 无量纲化引入的，求重整化群方程
+\end{examq}
+\item
+\begin{examq}
+求 $\frac{\mathrm{d}\lambda}{\mathrm{d}\ln\mu}$ 和 $\frac{\mathrm{d}m}{\mathrm{d}\ln\mu}$ 和 $\frac{\mathrm{d}Z_\varphi}{\mathrm{d}\ln\mu}$
+\end{examq}
+\end{enumerate}
+
+\section*{三}
+Yukawa 理论，相互作用项 $-g\varphi\bar{\Psi}\Psi$
+
+\begin{enumerate}
+\item
+\begin{examq}
+求 $e^+ + e^- \to e^+ + e^-$ 的散射振幅 $\mathcal{T}$
+\end{examq}
+\item
+\begin{examq}
+求 $s$ 通道散射振幅对自旋平均的模方 $\langle |T_s|^2 \rangle$
+\end{examq}
+\item
+\begin{examq}
+求 Yukawa 理论一圈自能修正，使用 $\overline{\mathrm{MS}}$ 方案
+\end{examq}
+\end{enumerate}
+
+\section*{四}
+QED：
+
+\begin{enumerate}
+\item
+\begin{examq}
+让电磁场和旋量场耦合，在规范变换 $A_\mu \to A_\mu - \ii e \partial_\mu \Gamma$\ExamErrata{原文多出 $\ii e$，通常规范变换为 $A_\mu \to A_\mu - \partial_\mu \Gamma$（或 $\pm \frac{1}{e}\partial_\mu \Gamma$）} 下，$F_{\mu\nu}F^{\mu\nu}$ 和协变导数 $D_\mu \Psi$ 怎么变？
+\end{examq}
+\item
+\begin{examq}
+加入规范固定项 $-\frac{1}{2\eta}(\partial_\mu A^\mu)^2$，此时光子传播子是什么样的？Lorenz 规范对应于 $\eta = ?$
+\end{examq}
+\item
+\begin{examq}
+考虑有质量的矢量场，$\mathcal{L} = -\frac{1}{4} F_{\mu\nu} F^{\mu\nu} - \frac{1}{2} m^2 A_\mu A^\mu$，它破坏规范对称性，我们怎么样进行对 $\mathcal{L}$ 的变换，使其写成规范对称的形式？
+\end{examq}
+\end{enumerate}
+
+\end{document}

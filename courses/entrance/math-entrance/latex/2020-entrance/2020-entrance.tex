@@ -1,0 +1,371 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2020 年新生入学考试（数学）试卷}
+\ifx\ExamMode\ExamModeQuestions\else\begin{center}\ExamNote{非官方解答}\end{center}\fi
+
+\section*{一、填空题（40 分）}
+\begin{enumerate}[label=\arabic*.]
+
+\item
+\begin{examq}
+函数 $f(x) = |x^2 + 4x + 3|$ 的单调递增区间是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$[-3, -2]$ 和 $[-1, +\infty)$
+\end{examans}
+
+\item
+\begin{examq}
+把 $y = \sin(3x)$ 的图像往右平移 $3$ 个单位，得到 $y = \cos(3x + b)$ 的图像，其中 $0 \le b < 2\pi$，则 $b = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$b = \frac{7\pi}{2} - 9$
+
+解：平移后得到
+\[
+y = \sin(3(x - 3)) = \sin(3x - 9) = \cos\left(3x - 9 - \frac{\pi}{2}\right) = \cos\left(3x - 9 + \frac{7\pi}{2}\right).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+不等式 $1 \le x^2 + y^2 \le x + y$ 表示的平面区域的面积为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\frac{1}{2}$
+
+画出来的区域如下：
+\begin{center}
+\begin{tikzpicture}[scale=1.55]
+  \draw[help lines,step=0.5,color=black!12] (-1.5,-1.5) grid (1.6,1.6);
+  \draw[-{Stealth[length=2mm]},black!75] (-1.55,0) -- (1.65,0) node[right] {$x$};
+  \draw[-{Stealth[length=2mm]},black!75] (0,-1.55) -- (0,1.65) node[above] {$y$};
+  \fill[blue!25] (1,0) arc (-45:135:{sqrt(2)/2}) arc (90:0:1) -- cycle;
+  \draw[thick,blue!75!black] (0,0) circle (1);
+  \draw[thick,blue!75!black,dashed] (0.5,0.5) circle ({sqrt(2)/2});
+  \fill (1,0) circle (1pt) node[below right,font=\footnotesize] {$1$};
+  \fill (0,1) circle (1pt) node[above left,font=\footnotesize] {$1$};
+  \fill (-1,0) circle (1pt) node[below left,font=\footnotesize] {$-1$};
+  \fill (0,-1) circle (1pt) node[below left,font=\footnotesize] {$-1$};
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\ExamNote{题干为非严格不等式 $1 \le x^2+y^2 \le x+y$，两圆边界均属该区域；虚线圆 $(x-\frac{1}{2})^2+(y-\frac{1}{2})^2=\frac{1}{2}$ 与实线圆 $x^2+y^2=1$ 交于 $(1,0)$ 与 $(0,1)$。}
+
+因此 $S = \frac{1}{2} \cdot 1 \cdot 1 + \frac{1}{2} \cdot \pi \cdot \left(\frac{\sqrt{2}}{2}\right)^2 - \frac{1}{4} \cdot \pi \cdot 1^2 = \frac{1}{2}$。
+\end{examans}
+
+\item
+\begin{examq}
+设复数 $z = \frac{1 + \sqrt{3}\ii}{2}$，则 $\sum_{k=1}^{2020} k z^k$ 的虚部是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$-\frac{\sqrt{3}}{2}$
+
+解：原式
+\begin{align*}
+&= (1 + 7 + \cdots + 2017)\frac{\sqrt{3}}{2} + (2 + 8 + \cdots + 2018)\frac{\sqrt{3}}{2} \\
+&\quad (4 + 10 + \cdots + 2020)\frac{-\sqrt{3}}{2} + (5 + 11 + \cdots + 2015)\frac{-\sqrt{3}}{2} \quad \text{\ExamErrata{原文换行处漏写加号 $+$}} \\
+&= (1 - 4 + 7 - 10 + \cdots + 2017 - 2020)\frac{\sqrt{3}}{2} + \\
+&\quad (2 - 5 + 8 - 11 + \cdots + 2012 - 2015)\frac{\sqrt{3}}{2} + 2018\frac{\sqrt{3}}{2} \\
+&= -3 \cdot (337 + 336) \cdot \frac{\sqrt{3}}{2} + 2018 \cdot \frac{\sqrt{3}}{2} \\
+&= -\frac{\sqrt{3}}{2}.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+已知向量 $a, b$ 满足 $|2a - b| = 3$，$|a - 2b| = 4$，$|a + b| = 5$，则 $|a - b| = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\frac{5}{3}$
+
+解：联立
+\[
+\begin{cases}
+4\vec{a}^2 - 4\vec{a}\cdot\vec{b} + \vec{b}^2 = 9, \\
+\vec{a}^2 - 4\vec{a}\cdot\vec{b} + 4\vec{b}^2 = 16, \\
+\vec{a}^2 + 2\vec{a}\cdot\vec{b} + \vec{b}^2 = 25,
+\end{cases}
+\quad\text{解得}\quad
+\begin{cases}
+\vec{a}^2 = \frac{52}{9}, \\
+\vec{a}\cdot\vec{b} = \frac{50}{9}, \\
+\vec{b}^2 = \frac{73}{9}.
+\end{cases}
+\]
+因此 $|\vec{a} - \vec{b}| = \sqrt{\vec{a}^2 - 2\vec{a}\cdot\vec{b} + \vec{b}^2} = \sqrt{\frac{25}{9}} = \frac{5}{3}$。
+\end{examans}
+
+\item
+\begin{examq}
+视地球作半径为 $R$ 的球，分别位于东经 $120^\circ$ 北纬 $60^\circ$ 和西经 $120^\circ$ 南纬 $60^\circ$ 的两地之间的球面距离是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\arccos\left(-\frac{7}{8}\right)R$
+
+解：建系，可知这两个点到球心连线的夹角 $\theta$ 的 $\cos$ 值为 $-\frac{7}{8}$。因此球面距离为 $\arccos\left(-\frac{7}{8}\right)R$。
+\end{examans}
+
+\item
+\begin{examq}
+已知一个圆柱体表面积是 $1$，则其体积最大值为 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\sqrt{\frac{1}{54\pi}}$
+
+解：设底面半径为 $r$，高为 $h$，则条件为 $2\pi r^2 + 2\pi r h = 1$，即 $h = \frac{1}{2\pi r} - r$。
+而体积为 $V = \pi r^2 h = \frac{r}{2} - \pi r^3$。
+求导，$\frac{\dd V}{\dd x} = \frac{1}{2} - 3\pi r^2$ \ExamErrata{原文误写 $\mathrm{d}x$，应为 $\mathrm{d}r$}，所以 $V_{\max}$ 在 $r = \sqrt{\frac{1}{6\pi}}$ 处取到。
+此时 $V = \sqrt{\frac{1}{54\pi}}$。
+\end{examans}
+
+\item
+\begin{examq}
+若方程 $\ln(1 + x) - x + ax^2 = 0$ 具有两个不同的实根，则实数 $a$ 取值范围是 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$a \in \left(0, \frac{1}{2}\right) \cup \left(\frac{1}{2}, +\infty\right)$
+
+解：显然 $x = 0$ 是方程的一个根。
+设 $f(x) = a = \frac{x - \ln(1+x)}{x^2}$，求导可知 $f(x)$ 在 $(-1, +\infty)$ 单调递减，且 $f(x) \in (0, +\infty)$。
+除此之外，我们需要排除 $x = 0$ 的情况（此时为重根），所以
+\[
+a \neq \lim_{x \to 0} \frac{x - \ln(1+x)}{x^2} = \lim_{x \to 0} \frac{1 - \frac{1}{1+x}}{2x} = \lim_{x \to 0} \frac{\frac{1}{(1+x)^2}}{2} = \frac{1}{2}.
+\]
+所以 $a \in \left(0, \frac{1}{2}\right) \cup \left(\frac{1}{2}, +\infty\right)$ 时 $\ln(1+x) - x + ax^2 = 0$ 有两个不等实根。
+\end{examans}
+
+\end{enumerate}
+
+\section*{二、解答题（60 分）}
+\begin{enumerate}[label=\arabic*.,start=9]
+
+\item
+\begin{examq}
+设 $E, F, G, H$ 分别是四面体 $ABCD$ 四条棱 $AB, BC, CD, DA$ 的中点。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 四边形 $EFGH$ 是平行四边形
+\item 平面 $EFGH$ 将四面体 $ABCD$ 分成体积相等的两部分。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 显然（使用中位线定理易证）。
+\item \begin{minipage}[t]{0.59\linewidth}
+\vspace{0pt}
+解：由相似 $d_{A-EFGH} = d_{B-EFGH}$，
+
+因此 $V_{A-EFGH} = V_{B-EFGH}$。
+
+又因为 $S_{\triangle FCG} = \frac{1}{2}S_{\triangle BDG}$，$d_{A-BCD} = 2d_{H-BCD}$，
+
+所以 $V_{A-FCG} = V_{H-BDG}$。
+
+又因为（显然）$V_{A-EFGH} = V_{B-EFGH}$，
+
+所以 $V_{A-FCG} + V_{A-EFGH} = V_{H-BDG} + V_{B-EFGH}$，
+
+即平面 $EFGH$ 分四棱锥 $ABCD$ \ExamErrata{应为“四面体”} 为两个体积相等的部分。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (1.35, 3.25);
+  \coordinate (B) at (0, 0);
+  \coordinate (C) at (1.85, -0.3);
+  \coordinate (D) at (2.8, 1.15);
+  \coordinate (E) at ($(A)!0.5!(B)$);
+  \coordinate (F) at ($(B)!0.5!(C)$);
+  \coordinate (G) at ($(C)!0.5!(D)$);
+  \coordinate (H) at ($(D)!0.5!(A)$);
+  % Back edges & auxiliary dashed lines
+  \draw[dashed,black!70] (B) -- (D);
+  \draw[dashed,red!70!black] (E) -- (H);
+  \draw[dashed,red!70!black] (B) -- (G);
+  \draw[dashed,red!70!black] (E) -- (G);
+  \draw[dashed,red!70!black] (B) -- (H);
+  % Visible auxiliary lines
+  \draw[red!70!black] (E) -- (F) -- (G) -- (H);
+  \draw[black!65] (A) -- (F);
+  \draw[black!65] (A) -- (G);
+  % Main visible edges
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (A);
+  \draw[thick] (A) -- (C);
+  % Labels
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[left] at (E) {$E$};
+  \node[below] at (F) {$F$};
+  \node[right] at (G) {$G$};
+  \node[above right] at (H) {$H$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+给定 $a, b > 0$，过直线 $y = \frac{b}{a}x$ 上的动点 $A$（异于原点 $O$）作双曲线 $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ 的切线交直线 $y = -\frac{b}{a}x$ 于点 $B$。证明：$\triangle OAB$ 面积是定值。
+\end{examq}
+\begin{examans}
+双曲线上任意一点 $(x_0, y_0)$ 的切线斜率 $k_l = \frac{b^2 x_0}{a^2 y_0}$。
+
+因此切线方程为 $l : a^2 y_0 (y - y_0) = b^2 x_0 (x - x_0)$。
+
+与 $y = \frac{b}{a}x$ 联立得到 $x_A = \frac{a^2 y_0^2 - b^2 x_0^2}{ab y_0 - b^2 x_0}$。
+
+与 $y = -\frac{b}{a}x$ 联立得到 $x_B = \frac{a^2 y_0^2 - b^2 x_0^2}{-ab y_0 - b^2 x_0}$。
+
+由于 $a^2 y_0^2 - b^2 x_0^2 = a^2 b^2$ \ExamErrata{符号有误：由双曲线方程应得 $b^2 x_0^2 - a^2 y_0^2 = a^2 b^2$，即 $a^2 y_0^2 - b^2 x_0^2 = -a^2 b^2$；因后续取绝对值，结论仍成立}，
+
+所以
+\[
+S_{\triangle OAB} = \left|\frac{x_A y_B - y_A x_B}{2}\right| = \left|\frac{b}{a} x_A x_B\right| = \left|\frac{b}{a} \cdot \frac{(a^2 y_0^2 - b^2 x_0^2)^2}{b^2(b^2 x_0^2 - a^2 y_0^2)}\right| = ab.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+从正整数 $1, 2, \cdots, n$ 中随机选取 $3$ 项，设为随机变量 $X < Y < Z$，证明：$\mathbb{E}[Z] = 3\mathbb{E}X$。
+\end{examq}
+\begin{examans}
+显然 $\mathbb{E}[X] + \mathbb{E}[Z] = n + 1$。我们考虑求 $\mathbb{E}[X]$。
+\[
+\mathbb{E}[X] = \frac{\sum_{i=1}^{n} C_{n-i}^{2}}{C_n^3} = \frac{n+1}{4} \qquad \text{（拆解开后对同次幂项求和易得）}
+\]
+\ExamErrata{分子漏写因子 $i$，应为 $\sum_{i=1}^{n} i C_{n-i}^{2}$}
+
+$\therefore \mathbb{E}[Z] = (n + 1) - \mathbb{E}[X] = \frac{3n + 3}{4}$
+
+$\therefore \mathbb{E}[Z] = 3\mathbb{E}[X]$，证毕。
+\end{examans}
+
+\item
+\begin{examq}
+给定正整数 $n$，设 $a_1, \cdots, a_n$ 是 $1, 2, \cdots, n$ 的排列。求 $S = \sum_{i=1}^{n} |a_i - a_{i-1}|$ 的取值范围，和式中 $a_0 = a_n$。
+\end{examq}
+\begin{examans}
+最小为 $2(n - 1)$，最大为 $\left\lfloor \frac{n^2}{2} \right\rfloor$。
+\ExamNote{原解答仅给出并证明了最小值与最大值，未讨论奇偶性及中间值的可达性（注意到 $S \equiv \sum_{i=1}^{n}(a_i - a_{i-1}) = 0 \pmod{2}$，故 $S$ 恒为偶数）。}
+
+\begin{itemize}
+\item 首先给出一种构造，使最小最大值成立：
+  \begin{itemize}
+  \item 排列 $a = \{1, 2, 3, \ldots, n\}$ 使得最小值 $2(n - 1)$ 成立；
+  \item 【$n$ 为偶数时】排列 $a = \{1, n, 2, n - 1, \ldots, \frac{n}{2}, \frac{n}{2} + 1\}$ 使得最大值 $\frac{n^2}{2} = \left\lfloor \frac{n^2}{2} \right\rfloor$ 成立；
+  \item 【$n$ 为奇数时】排列 $a = \{1, n, 2, n - 1, \ldots, \frac{n-1}{2}, \frac{n+3}{2}, \frac{n+1}{2}\}$ 使得最大值 $\frac{n^2 - 1}{2} = \left\lfloor \frac{n^2}{2} \right\rfloor$ 成立。
+  \end{itemize}
+\item 然后证明没有更小/更大的构造存在：
+  \begin{itemize}
+  \item 设 $a_x = 1, a_y = n$，则从 $x$ 到 $y$ 的绝对值和 $\sum_{i=x}^{y-1} |a_i - a_{i+1}| \ge |a_x - a_y| = n - 1$（$x > y$ 类似亦然），从 $y$ 到 $x$ 的绝对值和 $\sum_{i=y}^{x-1} |a_i - a_{i+1}| \ge |a_y - a_x| = n - 1$（$x < y$ 类似亦然），\ExamErrata{此处若假定 $x < y$，从 $y$ 绕回 $x$ 的和式应分段写为 $\sum_{i=y}^{n} |a_{i+1} - a_i| + \sum_{i=1}^{x-1} |a_{i+1} - a_i|$（约定 $a_{n+1} = a_1$）}因此 $S \ge (n - 1) + (n - 1) = 2n - 2$。因此没有更小的构造存在。
+  \item 我们发现每个数 $s$ 恰好会在和式中出现 $2$ 次，每次出现系数必为 $-1, 1$ 之一。不妨设 $k_s$ 表示数字 $s$ 前的系数总和。显然 $k_1 = -2, k_n = 2$，$\sum_{s=1}^{n} k_s = 0$，$S = \sum_{s=1}^{n} k_s s$。当 $k_1 = k_2 = \cdots = k_{\lfloor \frac{n}{2} \rfloor} = -2$，$k_{\lfloor \frac{n+3}{2} \rfloor} = k_{\lfloor \frac{n+5}{2} \rfloor} = \cdots = k_n = 2$ 时，显然是 $S$ 的上界。计算可知，此时的 $S = \left\lfloor \frac{n^2}{2} \right\rfloor$。因此没有更大的构造存在。
+  \end{itemize}
+\end{itemize}
+\end{examans}
+
+\end{enumerate}
+\end{document}

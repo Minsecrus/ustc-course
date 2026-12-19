@@ -1,0 +1,165 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年春季学期随机过程中期试卷}
+
+\section*{一、【10 分】}
+\begin{examq}
+Let $\{X_n\}_{n \ge 0}$ be a square integrable martingale w.r.t. the family of $\sigma$-fields $\mathcal{F}_n, n \ge 0$. Prove
+\begin{enumerate}[label=(\alph*).]
+\item If $m \ne n$, then $E[(X_{n+1} - X_n)(X_{m+1} - X_m)] = 0$.
+\item $E[(X_{n+1} - X_n)^2] = E[X_{n+1}^2] - E[X_n^2]$.
+\end{enumerate}
+\end{examq}
+
+\section*{二、【15 分】}
+\begin{examq}
+Let $\{X_n\}_{n \ge 0}, \{Y_n\}_{n \ge 0}$ be two martingales w.r.t. the family of $\sigma$-fields $\mathcal{F}_n, n \ge 0$. Let $T$ be a stopping time. Define $Z_n = X_n I_{\{n \le T\}} + Y_n I_{\{n > T\}}, n \ge 0$. Assume $X_T = Y_T$ on the event $\{\omega; T(\omega) < \infty\}$. Prove that $\{Z_n\}_{n \ge 0}$ is a martingale.
+\end{examq}
+
+\section*{三、【15 分】}
+\begin{examq}
+Let $\{X_n\}_{n \ge 0}$ be a martingale with $E[X_0^2] < \infty$ and let $\xi_n = X_n - X_{n-1}$ for $n \ge 1$. Use the martingale convergence theorem to prove that $X_n \to X_\infty$ in $L^2$ if and only if $\sum_{m=1}^\infty E[\xi_m^2] < \infty$.
+\end{examq}
+
+\section*{四、【20 分】}
+\begin{examq}
+Let $X_n, n \ge 1$ be independent random variables with $P(X_n = 1) = p$ and $P(X_n = -1) = q = 1 - p$. Let $\mathcal{F}_n = \sigma(X_1, X_2, \dots, X_n)$ be the $\sigma$-field generated by $X_1, X_2, \dots, X_n$ and $\mathcal{F}_0 = \{\Omega, \emptyset\}$. Consider the random walk $S_n = \sum_{i=1}^n X_i, n \ge 1$ with $S_0 = 0$. Suppose $0 < p < 1$. It is known that $\{Z_n = \bigl(\frac{1-p}{p}\bigr)^{S_n}, n \ge 0\}$ is a martingale with respect to $\mathcal{F}_n, n \ge 0$. For an integer $x$, define the stopping time $T_x = \min\{n; S_n = x\}$, the first time at which the random walk hits the position $x$. For integers $a < 0 < b$, let $T = T_a \wedge T_b = \min(T_a, T_b)$.
+\begin{enumerate}[label=(\roman*)]
+\item Determine the value of $E[Z_T]$ and give your reason.
+\item Use the result in (i) to show that
+\[
+P(T_a < T_b) = \frac{\phi(b) - \phi(0)}{\phi(b) - \phi(a)},
+\]
+where $\phi(x) = \bigl(\frac{1-p}{p}\bigr)^x$. \ExamErrata{此处需限制 $p \ne \frac{1}{2}$；当 $p = \frac{1}{2}$ 时分母为 $0$，应为 $P(T_a < T_b) = \frac{b}{b-a}$}
+\item Suppose $\frac{1}{2} < p < 1$. If $a < 0 < b$, determine the probability that the random walk hits $a$, i.e., $P(T_a < \infty)$.
+\end{enumerate}
+\end{examq}
+
+\section*{五、【10 分】}
+\begin{examq}
+Let $(X_n, n \ge 0)$ be a Markov chain with transition matrix $(p(x,y))$. Let $f(y)$ be a bounded function such that
+\[
+f(x) = \sum_y p(x,y)f(y), \quad x \in S.
+\]
+Prove that under $P_\mu$, $\{f(X_n)\}_{n \ge 0}$ is a martingale with respect to $\{\mathcal{F}_n = \sigma(X_k, k \le n)\}_{n \ge 0}$, where $\mu$ is the distribution of $X_0$.
+\end{examq}
+
+\section*{六、【15 分】}
+\begin{examq}
+Let $(X_n, n \ge 0)$ be a Markov chain. Let $T_y^0 = 0$, and $T_y^k = \inf\{m > T_y^{k-1}; X_m = y\}$ for $k \ge 1$. Recall $p^n(x,y) = P_x(X_n = y)$. Show that
+\begin{enumerate}[label=(\roman*).]
+\item $P_x(T_x^k < \infty) = P_x(T_x^1 < \infty)^k$.
+\item $p^n(x,y) = \sum_{m=1}^n P_x(T_y^1 = m)p^{n-m}(y,y)$.
+\end{enumerate}
+\end{examq}
+
+\section*{七、【15 分】}
+\begin{examq}
+Let $(X_n, n \ge 0)$ be a Markov chain with transition matrix $(p(x,y))$. Assume $(X_n, n \ge 0)$ is irreducible and positive recurrent.
+\begin{enumerate}[label=(\roman*)]
+\item Let $y \ne x$. Define $n = \inf\{m \ge 1; p^m(y,x) > 0\}$. Explain why one can pick $y_1, \dots, y_{n-1} \ne y$ so that $p(y,y_1)p(y_1,y_2)\cdots p(y_{n-1},x) > 0$.
+\item Prove $E_x[T_y] < \infty$.
+
+(Hint: Use $E_y[T_y] \ge E_y[T_y; X_1 = y_1, X_2 = y_2, \dots, X_n = x]$.)
+\end{enumerate}
+\end{examq}
+
+\end{document}

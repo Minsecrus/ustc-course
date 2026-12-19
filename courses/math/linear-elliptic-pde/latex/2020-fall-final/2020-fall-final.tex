@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期二阶线性椭圆方程期末试卷（回忆版）}
+
+\begin{enumerate}[label=\textbf{Exercise \arabic*.},leftmargin=*,itemsep=10pt]
+\item
+\begin{examq}
+Given $\varphi \in C(\partial B_1)$, let
+\begin{equation}
+u(x) := \begin{cases}
+\dfrac{1 - |x|^2}{n|B_1|} \displaystyle\int_{\partial B_1} \dfrac{\varphi(y)}{|x - y|^2} \dd S_y, & x \in B_1; \\[10pt]
+\varphi(x), & x \in \partial B_1.
+\end{cases}
+\end{equation}
+\noindent\ExamErrata{原文分母为 $|x - y|^2$，对一般维数 $n$ 应为 $|x - y|^n$（Poisson 核）。}
+\begin{enumerate}[label=(\arabic*)]
+\item Prove that $\Delta u(x) = 0$ in $B_1$.
+\item Prove that $u \in C(\bar{B}_1)$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Solve the following problems.
+\begin{enumerate}[label=(\arabic*)]
+\item Prove one of the interpolation inequalities in H\"older space, that for any $u \in C^1(B_R)$ and $\epsilon > 0$, then
+\begin{equation}
+R^\alpha [u]_{C^{0,\alpha}(B_R)} \le \epsilon R |u|_{L^\infty(B_R)} + C_\epsilon |u|_{L^\infty}.
+\end{equation}
+\noindent\ExamErrata{原文右端第一项为 $|u|_{L^\infty(B_R)}$，应为 $|Du|_{L^\infty(B_R)}$；末项省略了区域 $B_R$。}
+
+\item Assume that $\operatorname{osc}_{B_r(x)} u \le C_0 r^\alpha$ for any $B_r(x) \subset \bar{B}_1$, then show that
+\begin{equation}
+[u]_{C^{0,\alpha}(\bar{B}_1)} \le C C_0,
+\end{equation}
+where $C$ depends on $n$ and $\alpha$.
+
+\item Suppose that for any nonnegative $u \in H^1(\Omega)$ solving $\partial_j(a_{ij}\partial_i u) = 0$ weakly, we have
+\begin{equation}
+\sup_{B_{r/2}(x)} u \le C \inf_{B_r(x)} u
+\end{equation}
+for any $B_r(x) \subset \bar{B}_1$, where $C$ is a constant. Try to prove that
+\begin{equation}
+[u]_{C^{0,\alpha}(B_{1/2})} \le C |u|_{L^\infty(B_1)}.
+\end{equation}
+\noindent\ExamErrata{式~(4) 右端通常为 $\inf_{B_{r/2}(x)} u$（Harnack 不等式）。}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+If $u \in C^3(\Omega) \cap C^1(\bar{\Omega})$ satisfies the following PDE
+\begin{equation}
+a_{ij} D_{ij} u + b_i D_i u = f(x, u) \quad \text{in } \Omega,
+\end{equation}
+where $(a_{ij})_{n \times n} \ge \lambda I$, $a_{ij}, b_i \in C^1$ and $f \in C^1(\bar{\Omega} \times \R)$.
+\begin{enumerate}[label=(\arabic*)]
+\item prove that there exists a constant depending on $\lambda, |a_{ij}|, |b_i|, |f|_{C^1(\bar{\Omega} \times [-|u|_{L^\infty}, |u|_{L^\infty}])}$ s.t.
+\begin{equation}
+L(|Du|^2) \ge \lambda |D^2 u|^2 - C |Du|^2 - C.
+\end{equation}
+
+\item Prove that
+\begin{equation}
+\sup_{\Omega} |Du| \le \sup_{|Du|} + c,
+\end{equation}
+where $C$ depends on $|u|^{L^\infty}$ also.
+
+\noindent\ExamErrata{式~(8) 原文右端应为 $\sup_{\partial\Omega} |Du| + C$；且“$|u|^{L^\infty}$”应为“$|u|_{L^\infty}$”。}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$L = \partial_j(a_{ij}\partial_i)$, $Lu = 0$, $u \in H^1(B_1)$ weak solution.
+\begin{enumerate}[label=(\arabic*)]
+\item $k \ge 0$, $v = (u - k)^+$ prove for any cutoff function $\eta \in C_0^1(B_1)$ that
+\begin{equation}
+\int |D(\eta v)|^2 \le C \int v^2 |D\eta|^2.
+\end{equation}
+
+\item $A(k, r) := \{x \mid u(x) \ge k\}$, prove that
+\begin{equation}
+\int_{A(k, r)} (u - k)^2 \le \frac{1}{(R - r)^2} |A(k, R)|^{\frac{2}{n}} \int_{A(k, R)} (u - k)^2,
+\end{equation}
+where $0 < r < R \le 1$.
+
+\noindent\ExamErrata{原文右端缺常数 $C$，且集合定义通常写作 $A(k, r) := \{x \in B_r \mid u(x) \ge k\}$。}
+
+\item prove that
+\begin{equation}
+\sup_{B_{\frac{1}{2}}} u \le C |u^+|_{L^2}.
+\end{equation}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\medskip
+\noindent\ExamRecallNote{原卷整理者说明：题目都是从书上摘的，漏写了很多条件（比如 $\Omega$ 的边界正则性、算子的椭圆性等、常数 $C$ 的依赖性等），但老师试卷上都注明了，不必担心，做不出来可以看看对比下教材看是否漏条件了。}
+{\footnotesize\color{black!60}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
+\item \textbf{Ex1.} 可以看 Evans 第 2 章，学过微分方程 1 应该就能写了。
+\item \textbf{Ex2.} 第 1 问参考 [Han Qing] Lemma 4.1.2。第 2、3 问需要参考 [Regularity Theory for Elliptic PDE, Xavier Fern\'andez-Real, Xavier Ros-Oton] 一书，第 2 问看 Appendix A (H1)，第 3 问看 2.1 节。
+\item \textbf{Ex3.} [Han-Lin] Proposition 2.18。
+\item \textbf{Ex4.} 这是 De Giorgi 迭代，算子比书上简单些，而且从 subsolution 改成了 solution，参考 [Han-Lin] Theorem 4.1。
+\end{itemize}
+}
+
+\end{document}

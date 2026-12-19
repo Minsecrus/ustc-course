@@ -1,0 +1,481 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2024 年微分方程概论期末试卷（回忆版）}
+
+\section*{一、求解下列微分方程}
+\begin{enumerate}
+\item
+\begin{examq}
+\[
+  x\frac{\mathrm{d}y}{\mathrm{d}x} = y - x\tan\frac{y}{x}
+\]
+\end{examq}
+\begin{examans}
+看到 $\tan\dfrac{y}{x}$ 自然想到作换元 $z = \dfrac{y}{x}$。
+
+并注意到 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$，则 $x = 0$ 不是解。
+
+两边除 $x$，并注意
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}(xz)}{\mathrm{d}x} = x\frac{\mathrm{d}z}{\mathrm{d}x} + z
+\]
+有
+\begin{align*}
+  \frac{\mathrm{d}y}{\mathrm{d}x} &= \frac{y}{x} - \tan\frac{y}{x} \\
+  x\frac{\mathrm{d}z}{\mathrm{d}x} &= -\tan z \\
+  \ln|\sin z| + \ln|x| + c &= 0
+\end{align*}
+并取 $\e$ 指数有通解
+\[
+  x\sin\frac{y}{x} = C'.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\[
+  y'' + 2y' + y = \e^{-x}
+\]
+\end{examq}
+\begin{examans}
+这是高阶常系数线性方程，先求齐次通解。
+
+特征方程：$\lambda^2 + 2\lambda + 1 = 0 \Rightarrow \lambda = -1$（二重）。
+
+齐次通解：
+\[
+  y = c_1\e^{-x} + c_2 x\e^{-x}.
+\]
+对非齐次特解作待定系数 $\varphi(x) = ax^2\e^{-x}$（注意 $-1$ 是特征方程的二重根）代入方程有 $a = \dfrac{1}{2}$。
+
+通解：
+\[
+  y = c_1\e^{-x} + c_2 x\e^{-x} + \frac{x^2\e^{-x}}{2}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+\[
+  \sqrt{x}\frac{\mathrm{d}z}{\mathrm{d}x} + \sqrt{y}\frac{\mathrm{d}z}{\mathrm{d}y} = z
+\]
+\ExamErrata{此处为一阶线性偏微分方程，应为偏导数 $\frac{\partial z}{\partial x},\, \frac{\partial z}{\partial y}$}
+初值条件：$y = 1$ 时，$z = \sin\pi x$。
+\end{examq}
+\begin{examans}
+本题为 11.2 例 1 变式。
+\[
+  \frac{\mathrm{d}x}{\sqrt{x}} = \frac{\mathrm{d}y}{\sqrt{y}} = \frac{\mathrm{d}z}{z}
+\]
+有独立首次积分：（需要用行列式检验独立性，在此不赘述）
+\[
+  \begin{cases}
+    x - \sqrt{y} = c_1, \\[4pt]
+    2\sqrt{y} - \ln|z| = c_2.
+  \end{cases}
+\]
+\ExamErrata{第一式原文漏写根号，应为 $\sqrt{x} - \sqrt{y} = c_1$}
+
+隐式通解：
+\[
+  \Phi(\sqrt{x} - \sqrt{y},\, 2\sqrt{y} - \ln|z|) = 0,
+\]
+则
+\[
+  z = \exp(2\sqrt{y})\,\varphi(\sqrt{x} - \sqrt{y}),
+\]
+其中 $\Phi, \varphi$ 为任意 $C^1$ 函数。
+
+代入初值：
+\[
+  \sin\pi x = \e^2 \cdot \varphi(\sqrt{x} - 1).
+\]
+令 $k = \sqrt{x} - 1$，那么 $x = (1 + k)^2$，
+\[
+  \varphi(k) = \e^{-2}\sin\bigl(\pi(1 + k)^2\bigr).
+\]
+最后
+\[
+  z = \e^{2\sqrt{y} - 2}\sin\bigl(\pi(1 + \sqrt{x} - \sqrt{y})^2\bigr).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+求解
+\[
+  y^3\dd x + 2(x^2 - xy^2)\dd y = 0.
+\]
+\end{examq}
+\begin{examans}
+分组为
+\[
+  (y^3\dd x - 2xy^2)\dd y + 2x^2\dd y = 0.
+\]
+\ExamErrata{原文括号位置有误，应为 $(y^3\dd x - 2xy^2\dd y) + 2x^2\dd y = 0$}
+
+第一组积分因子为 $y^{-5}$，通积分为 $\dfrac{x}{y^2} = c$；
+
+第二组积分因子为 $x^{-2}$，通积分为 $2y = c$。
+
+取
+\[
+  g_1(t) = t^{-2}, \qquad g_2(t) = 2t^{-1},
+\]
+有
+\[
+  y^{-5}g_1\!\left(\frac{x}{y^2}\right) = x^{-2}g_2(2y),
+\]
+从而
+\[
+  \mu = x^{-2}y^{-1}.
+\]
+同乘 $\mu$ 化简有
+\[
+  \ln y^2 - \frac{y^2}{x} = c,
+\]
+且 $y = 0,\, x = 0$ 为特解。
+\end{examans}
+\end{enumerate}
+
+\section*{二、}
+\begin{examq}
+求
+\[
+  y = p^2 - xp + \frac{x^2}{2}, \qquad p = \frac{\mathrm{d}y}{\mathrm{d}x}
+\]
+的通解和特解并画出其图像。
+\end{examq}
+\begin{examans}
+两边对 $x$ 求导即可，可以写成因式分解的形式。\ExamRecallNote{原回忆版仅给出解题提示，未给出完整解答与图像}
+\end{examans}
+
+\section*{三、}
+\begin{examq}
+\[
+  A = \begin{pmatrix}
+    2 & -1 & -1 \\
+    -2 & 1 & 3 \\
+    0 & -1 & 1
+  \end{pmatrix}
+\]
+求其基解矩阵。
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{四、}
+\begin{enumerate}
+\item
+\begin{examq}
+画出 $\ddot{\theta} = 5\sin\pi\theta$ 的相图。
+\end{examq}
+\begin{examans}
+这是二阶自治方程，作图请参考 5.1 节做法。
+
+令
+\[
+  v = \frac{\mathrm{d}\theta}{\mathrm{d}t}, \qquad
+  \ddot{\theta} = \frac{\mathrm{d}v}{\mathrm{d}t} = \frac{\mathrm{d}v}{\mathrm{d}\theta}\frac{\mathrm{d}\theta}{\mathrm{d}t} = v\cdot\frac{\mathrm{d}v}{\mathrm{d}\theta},
+\]
+则
+\begin{align*}
+  v\cdot\frac{\mathrm{d}v}{\mathrm{d}\theta} &= 5\sin\pi\theta \\
+  \Rightarrow v^2 &= -\frac{10}{\pi}\cos(\pi\theta) + C_1.
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}[
+  xscale=1.50,
+  yscale=1.0,
+  axis/.style={-{Stealth[length=2.2mm,width=1.5mm]}, semithick},
+  arr/.style={},
+  qarr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, shorten >=0pt, shorten <=0pt}
+]
+  % ---- Top panel: auxiliary plane uO\theta (u = v^2, u = -10/pi cos(\pi\theta)) ----
+  \begin{scope}[shift={(0,3.5)}]
+    \draw[axis] (-2.18,0) -- (2.38,0) node[right] {$\theta$};
+    \draw[axis] (0,-1.22) -- (0,1.42) node[right] {$u(v^2)$};
+    \draw[thick, smooth, domain=-2.05:2.05, samples=120]
+      plot (\x, {-0.95*cos(180*\x)});
+    \node[below, inner sep=1.5pt, font=\scriptsize, fill=white] at (-1,0) {$-1$};
+    \node[below, inner sep=1.5pt, font=\scriptsize, fill=white] at (1,0) {$1$};
+    \node[right, align=left, font=\small] at (2.48,0.68)
+      {辅助平面 $uO\theta$\\ $u = -\dfrac{10}{\pi}\cos\pi\theta$};
+  \end{scope}
+
+  % ---- Connecting guide lines & down arrow ----
+  \draw[dashed, black!45, thin] (-1,3.5+0.95) -- (-1,-1.25);
+  \draw[dashed, black!45, thin] (1,3.5+0.95) -- (1,-1.25);
+  \draw[-{Stealth[length=2.2mm,width=1.5mm]}, thick] (0,2.15) -- (0,1.72);
+
+  % ---- Bottom panel: phase portrait (\theta, v) ----
+  \draw[axis] (-2.18,0) -- (2.38,0) node[right] {$\theta$};
+  \draw[axis] (0,-1.40) -- (0,1.60) node[right] {$v$};
+  \node[right, font=\small] at (2.48,0.85) {相图};
+
+  \begin{scope}
+    \clip (-2.10,-1.32) rectangle (2.10,1.32);
+
+    % Closed orbits around centers (-1, 0) and (1, 0)
+    % Scaled by 0.68 on dimensionless sqrt(c - cos(pi*theta))
+    \foreach \xzero in {-1, 1} {
+      \begin{scope}[xshift=\xzero cm]
+        % Inner closed orbit (c = -0.55)
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(-0.315,0.000) (-0.313,0.046) (-0.308,0.091) (-0.299,0.136) (-0.287,0.179) (-0.272,0.221) (-0.255,0.261) (-0.234,0.298) (-0.211,0.333) (-0.185,0.364) (-0.157,0.391) (-0.128,0.414) (-0.097,0.432) (-0.065,0.445) (-0.033,0.453) (0.000,0.456) (0.033,0.453) (0.065,0.445) (0.097,0.432) (0.128,0.414) (0.157,0.391) (0.185,0.364) (0.211,0.333) (0.234,0.298) (0.255,0.261) (0.272,0.221) (0.287,0.179) (0.299,0.136) (0.308,0.091) (0.313,0.046) (0.315,0.000)};
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(0.315,-0.000) (0.313,-0.046) (0.308,-0.091) (0.299,-0.136) (0.287,-0.179) (0.272,-0.221) (0.255,-0.261) (0.234,-0.298) (0.211,-0.333) (0.185,-0.364) (0.157,-0.391) (0.128,-0.414) (0.097,-0.432) (0.065,-0.445) (0.033,-0.453) (-0.000,-0.456) (-0.033,-0.453) (-0.065,-0.445) (-0.097,-0.432) (-0.128,-0.414) (-0.157,-0.391) (-0.185,-0.364) (-0.211,-0.333) (-0.234,-0.298) (-0.255,-0.261) (-0.272,-0.221) (-0.287,-0.179) (-0.299,-0.136) (-0.308,-0.091) (-0.313,-0.046) (-0.315,-0.000)};
+        % Outer closed orbit (c = 0.1)
+        \draw[semithick, arr=0.5] plot[smooth] coordinates {(-0.532,0.002) (-0.529,0.065) (-0.520,0.130) (-0.506,0.194) (-0.486,0.258) (-0.461,0.321) (-0.430,0.383) (-0.395,0.442) (-0.356,0.498) (-0.313,0.550) (-0.266,0.597) (-0.216,0.637) (-0.164,0.670) (-0.111,0.694) (-0.056,0.708) (0.000,0.713) (0.056,0.708) (0.111,0.694) (0.164,0.670) (0.216,0.637) (0.266,0.597) (0.313,0.550) (0.356,0.498) (0.395,0.442) (0.430,0.383) (0.461,0.321) (0.486,0.258) (0.506,0.194) (0.520,0.130) (0.529,0.065) (0.532,0.002)};
+        \draw[semithick] plot[smooth] coordinates {(0.532,-0.002) (0.529,-0.065) (0.520,-0.130) (0.506,-0.194) (0.486,-0.258) (0.461,-0.321) (0.430,-0.383) (0.395,-0.442) (0.356,-0.498) (0.313,-0.550) (0.266,-0.597) (0.216,-0.637) (0.164,-0.670) (0.111,-0.694) (0.056,-0.708) (-0.000,-0.713) (-0.056,-0.708) (-0.111,-0.694) (-0.164,-0.670) (-0.216,-0.637) (-0.266,-0.597) (-0.313,-0.550) (-0.356,-0.498) (-0.395,-0.442) (-0.430,-0.383) (-0.461,-0.321) (-0.486,-0.258) (-0.506,-0.194) (-0.520,-0.130) (-0.529,-0.065) (-0.532,-0.002)};
+        \draw[qarr] (-0.02,0.456) -- (0.04,0.456);
+        \draw[qarr] (0.02,-0.456) -- (-0.04,-0.456);
+        \draw[qarr] (-0.02,0.713) -- (0.04,0.713);
+        \draw[qarr] (0.02,-0.713) -- (-0.04,-0.713);
+      \end{scope}
+    }
+
+    % Separatrix (c = 1): v = +- 0.68*sqrt(2)*|sin(pi*theta/2)| = +- 0.96166*|sin(pi*theta/2)|
+    % Left loop [-2, 0]
+    \draw[thick, arr=0.5, smooth, domain=-2:0, samples=65]
+      plot (\x, {-0.96166*sin(90*\x)});
+    \draw[thick, arr=0.5, smooth, domain=0:-2, samples=65]
+      plot (\x, {0.96166*sin(90*\x)});
+    % Right loop [0, 2]
+    \draw[thick, arr=0.5, smooth, domain=0:2, samples=65]
+      plot (\x, {0.96166*sin(90*\x)});
+    \draw[thick, arr=0.5, smooth, domain=2:0, samples=65]
+      plot (\x, {-0.96166*sin(90*\x)});
+
+    % Open wavy trajectories (c = 1.9)
+    \draw[semithick, smooth, domain=-2.05:2.05, samples=120]
+      plot (\x, {0.68*sqrt(1.9 - cos(180*\x))});
+    \draw[semithick, smooth, domain=2.05:-2.05, samples=120]
+      plot (\x, {-0.68*sqrt(1.9 - cos(180*\x))});
+    % Explicit direction arrows on separatrices and open waves
+    \draw[qarr] (-1.02,0.962) -- (-0.95,0.962);
+    \draw[qarr] (-0.98,-0.962) -- (-1.05,-0.962);
+    \draw[qarr] (0.98,0.962) -- (1.05,0.962);
+    \draw[qarr] (1.02,-0.962) -- (0.95,-0.962);
+    \draw[qarr] (0.98,1.158) -- (1.05,1.158);
+    \draw[qarr] (-0.98,-1.158) -- (-1.05,-1.158);
+  \end{scope}
+
+  % Singular points
+  \fill (-2,0) circle (1.2pt) (-1,0) circle (1.2pt) (0,0) circle (1.2pt)
+        (1,0) circle (1.2pt) (2,0) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+\[
+  \begin{cases}
+    \dfrac{\mathrm{d}x}{\mathrm{d}t} = x(2y - 1), \\[8pt]
+    \dfrac{\mathrm{d}y}{\mathrm{d}t} = y(3 - 4x),
+  \end{cases}
+\]
+求此方程的一个在第一象限内的首次积分，并画出方程的相图。
+\end{examq}
+\begin{examans}
+23 年也考了这个方程。
+
+首次积分只需要将两式相除即可获得分离变量方程，注意题目要求在第一象限内。
+
+首次积分为
+\[
+  2y - \ln y - 3\ln x + 4x = c.
+\]
+另外注意题目实际上已经给出了 $\dfrac{\mathrm{d}\binom{x}{y}}{\mathrm{d}t} = f(x,y)$ 的显式表达了，可以做出相图。\ExamNote{原注（RK）：此题是洛特卡--沃尔泰拉的捕食者--猎物模型的一种情况。}
+\end{examans}
+\end{enumerate}
+
+\section*{五、判断下列方程解的稳定性}
+\begin{enumerate}
+\item
+\begin{examq}
+\[
+  \begin{cases}
+    \dfrac{\mathrm{d}x}{\mathrm{d}t} = 2x - y + x^2y + 3y^2 - 5y^4, \\[8pt]
+    \dfrac{\mathrm{d}y}{\mathrm{d}t} = x - y + x^2 + 2y^3.
+  \end{cases}
+\]
+\end{examq}
+\begin{examans}
+注意到两个方程所含的项的个数并不相同，常规的李雅普诺夫函数无法用待定系数法凑出来，我们考虑线性近似，注意验证书上 8.2.2 给出的前提条件，发现满足要求，求一个二阶方阵的特征值即可。
+\end{examans}
+
+\item
+\begin{examq}
+\[
+  \begin{cases}
+    \dfrac{\mathrm{d}x}{\mathrm{d}t} = -2(y^3 + x^5), \\[8pt]
+    \dfrac{\mathrm{d}y}{\mathrm{d}t} = x - y^3.
+  \end{cases}
+\]
+\end{examq}
+\begin{examans}
+上下两个方程项数相等，仔细观察具体次方的不同，发现需要用 $V = ax^2 + by^4$ 来待定系数，求出 $a, b$ 即可。
+
+\ExamNote{原注（RK）：一般情况下我们取 $V$ 的时候各取 $x$ 的一个偶数次方和 $y$ 的一个偶数次方待定系数。}
+\end{examans}
+\end{enumerate}
+
+\section*{六、}
+\begin{examq}
+对下列方程的任意一个解，给出它的最大存在区间：
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = (2 - y^2)\e^{2(x^2 + y^2)}.
+\]
+\end{examq}
+\begin{examans}
+仿照 23 年第三次习题课讲义的这道题即可：
+
+求证：初值问题
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = (y - 2y - 3)\e^{(x + y)^2}, \qquad y(x_0) = y_0
+\]
+\ExamErrata{原文漏写平方，应为 $(y^2 - 2y - 3)\e^{(x + y)^2}$}的解的存在区间为 $(a, b)$，则 $a = -\infty$ 或 $b = +\infty$ 至少存在一个。
+
+\textbf{Proof.} 注意到
+\[
+  (y^2 - 2y - 3)\e^{(x + y)^2} = (y - 3)(y + 1)\e^{(x + y)^2}
+\]
+满足解的唯一性条件，且
+\begin{enumerate}[label={（\arabic*）}]
+  \item $y \equiv 3$ 与 $y \equiv -1$ 是两解；
+  \item $-1 < y_0 < 3$ 时，解永远在 $-1 < y < 3$ 之间；
+  \item $y_0 > 3$ 时，此时解必满足 $y > 3$ 成立（$y \equiv 3$ 为一解且过一点的解唯一），此时 $f(x, y) > 0$ 恒成立，解向左延伸能延伸至负无穷；
+  \item $y_0 < -1$ 时，同理，$f(x, y) > 0$ 会恒成立，向右延伸又不能越过 $y = -1$。此时 $b = +\infty$。
+\end{enumerate}
+对本题来说，虽然没有给出初值条件，但我们可以把通解中的常数 $C$ 看作“初值”来用相同的方法分析。
+\end{examans}
+
+\section*{七、（本题 6 分）}
+\begin{examq}
+方程
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = f(x, y)
+\]
+满足
+\[
+  f(x, y) = \begin{cases}
+    1, & (x, y) \neq (0, 0), \\
+    0, & (x, y) = (0, 0),
+  \end{cases}
+\]
+并且有解 $y = \varphi(x)$ 使得
+\[
+  \frac{\mathrm{d}\varphi(x)}{\mathrm{d}x} = f(x, \varphi(x)),
+\]
+求证：初值问题
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = f(x, y);\qquad y(0) = 0
+\]
+无解。
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\end{document}

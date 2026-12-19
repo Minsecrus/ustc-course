@@ -1,0 +1,209 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2023 年春季学期实分析（H）期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）举例说明下面两个包含关系均为真包含关系
+\[
+  Lip[0,1] \subset AC[0,1] \subset BV[0,1]
+\]
+{\footnotesize\color{black!60}前一小问来自第 26 次课 ppt 的第 12 页，后一小问来自第 24 次课 ppt 的第 28 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）已知有两列非负可积函数 $\{f_j\}$，$\{g_j\}$ 分别几乎处处收敛到 $f$，$g$，且 $|f_j(x)| \leqslant g(x)$（原文如此），若 $\{g_j\}$ 依 $L^1$ 范数收敛，试证明：$\{f_j\}$ 也依 $L^1$ 范数收敛。
+
+{\footnotesize\color{black!60}本题出自第 15 次课 ppt 第 26、27 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）已知有两列非负可积函数 $\{f_j\}$，$\{g_j\}$ 分别依测度收敛到 $f$，$g$，试判断：$\{f_j g_j\}$ 是否依测度收敛到 $fg$？解释理由。
+
+{\footnotesize\color{black!60}本题改编自作业题课本 P127 页第 12 题。}
+\end{examq}
+\begin{examans}
+是。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）举例说明 Fubini 定理对一般可测函数不一定正确。
+
+{\footnotesize\color{black!60}本题出自第 21 次课 ppt 的第 23 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）证明 $\R^3$ 中存在可数个互不相交的闭集小球 $B_j \subset [0,1]^3$，使得
+\[
+  m\bigl([0,1]^3 \setminus (\cup_j B_j)\bigr) = 0
+\]
+\end{examq}
+\begin{examans}
+包含于 $[0,1]^3$ 的所有小球 $B_j$ 构成 $[0,1]^3$ 的 Vitali 覆盖，由 Vitali 覆盖定理本题得证。（高维 Vitali 覆盖定理在第 22 次 ppt 的第 23 页注记）
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设 $f(x) \in L^1(E)$ 是一个可积函数请写出分布函数 $f_*(t)$ 的定义并证明
+\[
+  \int_E |f(x)| \dd x = \int_0^\infty f_*(t) \dd t
+\]
+{\footnotesize\color{black!60}本题出自第 23 次课 ppt 的第 $4\sim 8$ 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）判断对错并给出理由。
+\begin{enumerate}[label=(\arabic*)]
+\item 单调递增函数 $f:\R\to\R$ 的导数几乎处处存在，导函数可测且
+\[
+  f'(x) \in L^+(\R) \cap L^1(\R)
+\]
+\item 设 $f:[0,1]\to\R$ 是单调函数，则 $\int_0^1 f'(x) = f(1) - f(0)$
+\item 函数 $f:\R\to\R$ 广义黎曼可积，Lebesgue 可积，则两个积分值相同。
+\end{enumerate}
+{\footnotesize\color{black!60}本题（1）小问来自第 23 次课 ppt 的第 12 页，（2）小问来自第 23 次课 ppt 的第 30 页，（3）小问来自第 20 次课 ppt 的第 28 页。}
+\end{examq}
+\begin{examans}
+（1）错误，反例：$f(x) = x$，$f'(x) = 1$，不可积。（2）错误，反例：康托函数。（3）正确。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）证明 $L^\infty(E)$ 空间是 Banach 空间。
+
+{\footnotesize\color{black!60}本题出自第 28 次课 ppt 的第 27 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $f:[0,1]\to\R$
+\[
+  f(x) = \begin{cases}
+    x^{3/2} \sin\!\left(\frac{1}{x}\right) & x > 0 \\
+    0 & x = 0
+  \end{cases}
+\]
+证明 $V_0^1 f \leqslant 3$
+
+{\footnotesize\color{black!60}本题出自第 26 次课 ppt 的第 $4\sim 6$ 页。}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $f \in L^1[a,b]$，证明
+\[
+  \lim_{h\to 0} \frac{1}{h} \int_x^{x+h} |f(t) - f(x)| \dd t = 0
+\]
+几乎处处成立。
+
+{\footnotesize\color{black!60}本题出自第 25 次课 ppt 的第 $26\sim 28$ 页。}
+\end{examq}
+\end{enumerate}
+
+\end{document}

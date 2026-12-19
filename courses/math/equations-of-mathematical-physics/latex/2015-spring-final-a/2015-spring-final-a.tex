@@ -1,0 +1,256 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2015 年春季学期数学物理方程（A）期末试卷}
+
+\subsection*{一、（15 分）}
+\begin{examq}
+设 $a \ne b$ 为实常数，考察二阶线性齐次方程：
+\[
+u_{xx} - (a + b)u_{xy} + ab u_{yy} = 0, \quad (-\infty < x, y < +\infty).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 试判断方程的类型（椭圆/双曲线/抛物线）。
+\item 试将该方程化成标准型。
+\item 求出该方程的解。
+\item 求出该方程满足的条件：$u(x, -ax) = \varphi(x)$，$u(x, -bx) = \psi(x)$ 的特解，其中 $\varphi(0) = \psi(0)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $\Delta = (a + b)^2 - 4ab = (a - b)^2 > 0$（$a \ne b$），它为双曲型方程。
+\item 代换 $\xi = y + ax$，$\eta = y + bx$。
+\item $u(x, y) = f(y + ax) + g(y + bx)$，$f, g \in C^2(\R)$。
+\item $u(x, y) = \psi\!\left(\dfrac{y + ax}{a - b}\right) + \varphi\!\left(\dfrac{y + bx}{b - a}\right) - \varphi(0)$。
+\end{enumerate}
+\end{examans}
+
+\subsection*{二、（10 分）}
+\begin{examq}
+考察一阶线性非齐次方程：
+\[
+\frac{\partial u}{\partial x} + 2x\frac{\partial u}{\partial y} = y, \quad (-\infty < x, y < +\infty).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 求出此方程的特征线。
+\item 求出此方程满足条件 $u(0, y) = 1 + y^2$ 的解。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item 特征线方程：$\dfrac{\mathrm{d}x}{x} = \dfrac{\mathrm{d}y}{2x}$\ExamErrata{原文左端分母写作 $x$，应为 $\frac{\mathrm{d}x}{1} = \frac{\mathrm{d}y}{2x}$}，解得特征线 $y = x^2 + c$，$c \in \R$。
+\item $u(x, y) = x^4 - \dfrac{2}{3}x^3 + xy - 2x^2 y + y^2 + 1$。
+\end{enumerate}
+\end{examans}
+
+\subsection*{三、（20 分）}
+\begin{examq}
+考察定解问题：
+\[
+\begin{cases}
+\dfrac{\partial^2 u}{\partial t^2} = 4\dfrac{\partial^2 u}{\partial x^2} + f(t, x), & (0 < x < \pi,\ t > 0), \\[6pt]
+u\big|_{x=0} = 0,\quad u\big|_{x=\pi} = 0, \\[4pt]
+u\big|_{t=0} = \varphi(x),\quad u_t\big|_{t=0} = \psi(x).
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 当 $f(t, x) = 0$ 时，求此定解问题的解 $u_1$。
+\item 当 $f(t, x) = \sin 2x \sin \omega t$（其中 $\omega \ne 4$），$\varphi(x) = 0$，$\psi(x) = 0$ 时，求此定解问题的解 $u_2$ 以及 $\lim\limits_{\omega \to 4} u_2(x, t, \omega)$ 的值。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $\displaystyle u_1(t, x) = \sum_{n=1}^{\infty} (A_n \cos 2nt + B_n \sin 2nt)\sin nx\dd x$\ExamErrata{原文末尾多出 $\mathrm{d}x$}，
+
+其中 $\displaystyle A_n = \frac{2}{\pi}\int_0^{\pi} \varphi(x)\sin nx\dd x$，$\displaystyle B_n = \frac{1}{n\pi}\int_0^{\pi} \psi(x)\sin nx\dd x$。
+\item $\displaystyle u_2(t, x) = \frac{1}{16 - \omega^2}\left(\sin \omega t - \frac{\omega}{4}\sin 4t\right)\sin 2x$，
+
+$\displaystyle \lim_{\omega \to 4} u_2(t, x, \omega) = \frac{1}{8}\left(\frac{1}{4}\sin 4t - t\cos 4t\right)\sin 2x$。
+\end{enumerate}
+\end{examans}
+
+\subsection*{四、（20 分）}
+\begin{examq}
+考察定解问题：
+\[
+\begin{cases}
+\Delta_3 u = 0, & (r < a,\ 0 < \theta < 2\pi,\ 0 < z < h), \\
+u\big|_{r=a} = 0, \\
+u\big|_{z=0} = g_1(r, \theta),\quad u\big|_{z=h} = g_2(r, \theta).
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 当 $g_1(r, \theta) = 0$，$g_2(r, \theta) = f(r)$ 时，求此定解问题的解。
+\item 当 $g_1(r, \theta) = \varphi(r, \theta)$，$g_2(r, \theta) = \psi(r, \theta)$ 时，可作分离变量：$u = R(r)\Theta(\theta)Z(z)$，分别求出 $R, \Theta, Z$ 满足的常微分方程，并写出此时与定解问题相应的固有值问题。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $\displaystyle u(r, z) = \sum_{n=1}^{+\infty} (A_n \cosh \omega_{1n} z + B_n \sinh \omega_{1n} z\, J_0(\omega_{1n} r)$\ExamErrata{原文在 $\sinh \omega_{1n} z$ 后漏写右括号}，
+
+$\displaystyle A_n = 0$，$\displaystyle B_n = \frac{2\int_0^a f(r) J_0(\omega_{1n} r) r\dd r}{a^2 \sinh \omega_{1n} h\, J_1^2(\omega_{1n} a)}$。
+\item
+\[
+\begin{cases}
+\Theta'' + \mu^2 \Theta = 0, & (0 \le \theta \le 2\pi), \\
+\Theta(\theta + 2\pi) = \Theta(\theta),
+\end{cases}
+\quad\text{和}\quad
+\begin{cases}
+R'' + \dfrac{1}{r}R' + \left(\lambda - \dfrac{\mu^2}{r^2}\right)R = 0, \\[6pt]
+|R(0)| < +\infty,\quad R(a) = 0.
+\end{cases}
+\]
+\ExamNote{原参考答案仅列出 $\Theta$ 与 $R$ 的固有值问题，未写出 $Z$ 满足的常微分方程 $Z'' - \lambda Z = 0$ 及周期导数条件 $\Theta'(\theta + 2\pi) = \Theta'(\theta)$。}
+\end{enumerate}
+\end{examans}
+
+\subsection*{五、（15 分）}
+\begin{examq}
+考察初值问题：
+\[
+\begin{cases}
+\dfrac{\partial u}{\partial t} = \Delta_3 u + 3u + f(t, x, y, z), & (t > 0,\ -\infty < x, y, z < +\infty), \\[6pt]
+u\big|_{t=0} = \varphi(x, y, z).
+\end{cases}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 求出此问题的基本解。
+\item 当 $f(t, x, y, z) = 0$，$\varphi(x, y, z) = \e^{-(x^2 + y^2 + z^2)}$ 时，求此问题的解。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $\displaystyle U(t, x, y, z) = \left(\frac{1}{2\sqrt{\pi t}}\right)^3 \e^{-\frac{x^2 + y^2 + z^2}{4t} + 3t}$。
+\item $\displaystyle u(t, x, y, z) = \frac{1}{(1 + 4t)^{\frac{2}{3}}} \e^{3t - \frac{1}{1 + 4t}(x^2 + y^2 + z^2)}$\ExamErrata{原文分母指数写作 $\frac{2}{3}$，应为 $\frac{3}{2}$}。
+\end{enumerate}
+\end{examans}
+
+\subsection*{六、（15 分）}
+\begin{examq}
+已知右半平面区域 $S = \{(x, y) \mid x > 0,\ -\infty < y < +\infty\}$。
+\begin{enumerate}[label=\arabic*.]
+\item 求出 $S$ 内 Poisson 方程第一边值问题的 Green 函数。
+\item 求解定解问题：
+\[
+\begin{cases}
+u_{xx} + 25u_{yy} = 0, & (x > 0,\ -\infty < y < +\infty), \\
+u\big|_{x=0} = \varphi(y).
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $\displaystyle G = \frac{1}{4\pi}\ln\frac{(x + \xi)^2 + (y - \eta)^2}{(x - \xi)^2 + (y - \eta)^2}$。
+\item $\displaystyle u(x, y) = \frac{5x}{\pi}\int_{-\infty}^{+\infty} \left(\frac{\varphi(\eta)}{(y - \eta)^2 + 25x^2}\right)\dd\eta$。
+\end{enumerate}
+\end{examans}
+
+\subsection*{七、（5 分）}
+\begin{examq}
+求方程：$Z'(\theta) + \cot\theta\, Z(\theta) + 20Z(\theta) = 0$，$(0 < \theta < \frac{\pi}{2})$\ExamErrata{原文方程疑误，结合参考答案应为 Legendre 方程 $Z''(\theta) + \cot\theta\, Z'(\theta) + 20Z(\theta) = 0$}满足条件 $Z(0) = 1$ 的解 $Z(\theta)$，并求 $Z\!\left(\frac{\pi}{2}\right)$。
+\end{examq}
+\begin{examans}
+$Z(\theta) = P_4(\cos\theta)$，$Z\!\left(\dfrac{\pi}{2}\right) = \dfrac{3}{8}$。
+\end{examans}
+
+\end{document}

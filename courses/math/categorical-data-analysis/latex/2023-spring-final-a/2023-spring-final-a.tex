@@ -1,0 +1,333 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2023 年春季学期属性数据分析期末试卷（A 卷）}
+
+\section*{一、选择/填空题（共 25 分）}
+
+\begin{enumerate}[label=\arabic*)]
+\item
+\begin{examq}
+（2 分）设 $(Y_1, Y_2, Y_3)$ 服从参数为 $N$ 和 $(\pi_1, \pi_2, \pi_3)$ 的三项分布，则 $Y_1 + Y_2$ 和 $Y_3 + Y_2$ 之间的协方差等于 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+$-N\pi_1\pi_3$。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）假设 $X$ 是一个属性变量，什么情况下似然函数依赖于 $X$ 的编码方式？（\qquad）
+\begin{enumerate}[label=(\Alph*)]
+  \item 任何情况下都是
+  \item 任何情况下都不是
+  \item 对名义属性变量
+  \item 对次序属性变量
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）在病例-对照研究下，假设二值响应变量与自变量之间的关系满足逻辑模型，则哪些参数可以有相合估计？（\qquad）（可多选）
+\begin{enumerate}[label=(\Alph*)]
+  \item 所有回归参数
+  \item 没有任何参数
+  \item 只有斜率参数
+  \item 只有截距参数
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）对风险比 $\mathrm{RR}$ 与优势比 $\mathrm{OR}$，下列说法正确的是（\qquad）（可多选）
+\begin{enumerate}[label=(\Alph*)]
+  \item $|\log \mathrm{OR}| \ge |\log \mathrm{RR}|$
+  \item $|\log \mathrm{OR}| \le |\log \mathrm{RR}|$
+  \item $(\log \mathrm{OR})(\log \mathrm{RR}) \le 0$
+  \item $(\log \mathrm{OR})(\log \mathrm{RR}) \ge 0$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+A, D。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）在实际应用中，$\mathrm{OR}$ 比 $\mathrm{RR}$ 应用更广泛，其原因是 \underline{\hspace{7cm}}。
+\end{examq}
+\begin{examans}
+$\mathrm{OR}$ 在病例-对照研究中可被相合估计，但 $\mathrm{RR}$ 一般不能。
+\end{examans}
+
+\item
+\begin{examq}
+（1+2 分）对列联表的独立性检验问题，记第 $(i, j)$ 格的标准化残差为 $e_{ij}$，给定边缘计数条件下 $e_{ij}$ 的极限分布为 \underline{\hspace{3cm}}，无条件分布的零极限方差（\qquad）（可多选）
+\begin{enumerate}[label=(\Alph*)]
+  \item 可能大于 1
+  \item 等于 1
+  \item 可能小于 1
+\end{enumerate}
+\end{examq}
+\begin{examans}
+标准正态分布；B。
+\end{examans}
+
+\item
+\begin{examq}
+（1+2 分）有证据表明，吸烟与肺癌的优势比随年龄增长有增加的趋势，则是否可以用逻辑模型 $P(Y = 1 \mid X = x, Z = k) = \mathrm{expit}(\alpha_k + \beta x)$ \underline{\hspace{1.5cm}}（填“是”或“否”），其中 $Y$ 表示肺癌发病情况（$1 = \text{发病}$，$0 = \text{正常}$），$X$ 表示吸烟历史（$1 = \text{有吸烟史}$，$0 = \text{无吸烟史}$），$Z$ 表示年龄段，理由是 \underline{\hspace{7cm}}。
+\end{examq}
+\begin{examans}
+否；肺癌与吸烟的优势比与年龄有关，导致相关不齐次，因此 $x$ 的系数应依赖于 $k$。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）负二项分布的概率函数为 $f(k) = \binom{k + r - 1}{r - 1} p^r (1 - p)^k$，$k = 0, 1, 2, \dots$（$p$ 为感兴趣参数，$r$ 为冗余参数），则该分布作为指数族分布的自然参数为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+$\log(1 - p)$。
+\end{examans}
+
+\item
+\begin{examq}
+（1+2 分）已知在无偏抽样情形下，逻辑回归与 probit 回归结果是否很接近？\underline{\hspace{1.5cm}}，这一结论对有偏抽样是否仍然成立？\underline{\hspace{1.5cm}}（填“是”或“否”）。
+\end{examq}
+\begin{examans}
+是；是。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）对 $2 \times 2 \times K$ 列联表数据，假设模型 $P(Y = 1 \mid X = x, Z = k) = \mathrm{expit}(\alpha_k + \beta_k x)$ 成立，则 Cochran-Mantel-Haenszel 检验在所有检验中是否近似最高\ExamErrata{疑漏“功效”二字，应为“功效是否近似最高”}最主要取决于什么？（只列出一条）\underline{\hspace{7cm}}。
+\end{examq}
+\begin{examans}
+$\beta_1, \dots, \beta_K$ 是否近似相等。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）在实际问题中，何时可以采用条件似然进行统计推断？（\qquad）（可多选）
+\begin{enumerate}[label=(\Alph*)]
+  \item 为简便起见
+  \item 不过分损失感兴趣问题的信息
+  \item 为了显得有技术含量
+  \item 能严格控制 I 型错误率在名义水平
+\end{enumerate}
+\end{examq}
+\begin{examans}
+A, B。
+\end{examans}
+\end{enumerate}
+
+\section*{二、解答题（共 75 分）}
+
+\begin{enumerate}[label=\arabic*)]
+\item
+\begin{examq}
+（7 分）2022 年 12 月“新十条”实施前各地封控期间的新冠病毒普筛中发现很大比例的“无症状”感染者，但在解除封控后发现大多数感染者至少都有轻症（如发烧）。试利用你在本课程所学知识合理解释这一矛盾。
+\end{examq}
+\begin{examans}
+前提假设是感染新冠病毒至少有轻症。封控前由于感染率很低，即使新冠病毒检测的准确度高，阳性预测率仍然可以比较低，导致大量的假阳性结果（归为无症状感染者）。但封控放开后，真实的感染率剧增，阳性预测率很低\ExamErrata{此处“很低”疑为“很高”（感染率剧增使阳性预测率大幅提高）}，从而大部分检测阳性的人至少有轻症。
+\end{examans}
+
+\item
+\begin{examq}
+（8 分）有证据表明，在每个年龄段，甲地的死亡率都高于乙地，但整体而言，乙地的死亡率更高。试利用你在本课程所学知识给出这一看似矛盾结果的一个合理解释。
+\end{examq}
+\begin{examans}
+当两地在不同年龄段的人口分布存在很大差异的时候会出现这一看似矛盾的结果。为简单起见，假设只有两个年龄段，设甲地在低年龄段的人口占绝大多数比例，而乙地在高年龄段的人口占绝大多数比例，则甲地和乙地总的发病率分别主要取决于低年龄段和高年龄段的发病率，这两者的大小关系一般是前者小于后者，这样就解释了总发病率甲地反而低于甲地\ExamErrata{此处应为“甲地反而低于乙地”；另题干表述为“死亡率”，原解答统一写为“发病率”}（即使在不同年龄段上的发病率甲地都高于乙地）。
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设 $Y_1, \dots, Y_n$ 是来自期望为 $\mu$ 的泊松分布的 i.i.d. 样本，试先构造 $\log(\mu)$ 的 $(1 - \alpha)$ Wald 置信区间，进而得到 $\mu$ 的 $(1 - \alpha)$ 置信区间。
+\end{examq}
+\begin{examans}
+似然函数为
+\[
+  L(\mu) = \prod_{i=1}^{n} \mu^{Y_i} \e^{-\mu} / Y_i! = \mu^{\sum_{i=1}^{n} Y_i} \e^{-n\mu} \Big/ \prod_{i=1}^{n} Y_i!,
+\]
+易得 $\mu$ 的 MLE 为 $\bar{Y}$。因此 $\log\mu$ 的 $(1 - \alpha)$ Wald 置信区间为 $\log\bar{Y} \pm \widehat{\mathrm{sd}}(\log\bar{Y}) u_{\alpha/2}$，其中 $\widehat{\mathrm{sd}}(\log\bar{Y}) = 1/\sqrt{n\bar{Y}}$。即 $\log\mu$ 的 $(1 - \alpha)$ Wald 置信区间为
+\[
+  \log\bar{Y} \pm u_{\alpha/2} / \sqrt{n\bar{Y}},
+\]
+进而得到 $\mu$ 的 $(1 - \alpha)$ Wald 置信区间为
+\[
+  \bar{Y} \exp\!\left(\pm u_{\alpha/2} / \sqrt{n\bar{Y}}\right).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）记随机向量 $(X, Y)$ 的 i.i.d. 样本为 $(X_i, Y_i)$，$i = 1, \dots, n$，其中 $X$ 和 $Y$ 都是二值变量（均只能取值 $0$ 或 $1$）。记 $n_{jk} = \#(i : X_i = j, Y_i = k)$，$j, k = 0, 1$，并记 $P(Y = 1 \mid X = x) = \mathrm{expit}(\alpha + \beta x)$。考虑假设检验问题 $H_0 : \beta = 0 \leftrightarrow H_1 : \beta \ne 0$。
+\begin{enumerate}[label=(\roman*)]
+  \item 求 $H_0$ 之下 $\alpha$ 的 MLE；
+  \item 试证明得分检验统计量（采用样本 Fisher 信息阵）恰好为拟合优度统计量\\$X^2 = \sum_{j,k=0}^{1} \frac{(n_{jk} - e_{jk})^2}{e_{jk}}$，其中 $e_{jk} = (n_{j1} + n_{j0})(n_{1k} + n_{0k}) / n$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+对数似然函数为
+\[
+  l(\alpha, \beta) = n_{11}(\alpha + \beta) - n_{1+}\log(1 + \e^{\alpha+\beta}) + n_{01}\alpha - n_{0+}\log(1 + \e^{\alpha}),
+\]
+易得在 $H_0 : \beta = 0$ 之下 $\alpha$ 的 MLE 为
+\[
+  \hat{\alpha} = \log\frac{n_{+1}}{n_{+0}}.
+\]
+而
+\begin{align*}
+  \frac{\partial l(\alpha, \beta)}{\partial \alpha}
+    &= n_{+1} - n_{1+}\frac{\e^{\alpha+\beta}}{1 + \e^{\alpha+\beta}} - n_{0+}\frac{\e^{\alpha}}{1 + \e^{\alpha}}, \\
+  \frac{\partial l(\alpha, \beta)}{\partial \beta}
+    &= n_{11} - n_{1+}\frac{\e^{\alpha+\beta}}{1 + \e^{\alpha+\beta}}, \\
+  \frac{\partial^2 l(\alpha, \beta)}{\partial \alpha^2}
+    &= -n_{1+}\frac{\e^{\alpha+\beta}}{(1 + \e^{\alpha+\beta})^2} - n_{0+}\frac{\e^{\alpha}}{(1 + \e^{\alpha})^2}, \\
+  \frac{\partial^2 l(\alpha, \beta)}{\partial \alpha \partial \beta}
+    &= \frac{\partial^2 l(\alpha, \beta)}{\partial \beta \partial \alpha}
+     = \frac{\partial^2 l(\alpha, \beta)}{\partial \beta^2}
+     = -n_{1+}\frac{\e^{\alpha+\beta}}{(1 + \e^{\alpha+\beta})^2}.
+\end{align*}
+故 $H_0 : \beta = 0$ 之下，用 $\hat{\alpha}$ 代替 $\alpha$，即得到得分统计量
+\[
+  S = \frac{(n_{11} - n_{1+} n_{+1} / n)^2}{n_{1+} n_{+1} n_{+0} n_{0+} / n^3},
+\]
+经对比可以发现 $S = X^2$。
+\end{examans}
+
+\item
+\begin{examq}
+（25 分）从二元总体 $(X, Y)$（$X, Y = 1$ 或 $2$）抽得一个简单样本 $(X_i, Y_i)$，$i = 1, \dots, n$，记 $n_{jk} = \#(i : X_i = j, Y_i = k)$，$\pi_{jk} = P(X = j, Y = k)$，$r = \pi_{12} + \pi_{21}$，$q = \pi_{12} / (\pi_{12} + \pi_{21})$。
+\begin{enumerate}[label=(\roman*)]
+  \item 写出似然函数 $L(\pi_{11}, r, q)$；
+  \item 基于似然函数 $L(\pi_{11}, r, q)$ 求假设检验问题 $H_0 : q = 1/2 \leftrightarrow H_0 : q \ne 1/2$\ExamErrata{右端应为 $H_1 : q \ne 1/2$} 的 Wald 检验统计量 $W$（注：这是含有 2 个冗余参数的情形，采用原假设之下的样本信息阵）；
+  \item 求 $W$ 的零极限分布，据此给出相应 P 值的表达式，并求该 P 值的零极限分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+似然函数为
+\[
+  L(\pi_{11}, q, r) = \pi_{11}^{n_{11}} (1 - \pi_{11} - r)^{n_{22}} r^{n_{12}+n_{21}} q^{n_{12}} (1 - q)^{n_{21}}.
+\]
+上述似然函数是感兴趣的参数 $q$ 的函数乘以冗余参数的函数，因此 $H_0 : q = 1/2$ 的 Wald 统计量为
+\[
+  W = -\frac{(\hat{q} - 1/2)^2}{\partial^2 \log L(\pi_{11}, q, r)/\partial q^2 \big|_{q=1/2}} = \frac{(n_{12} - n_{21})^2}{n_{12} + n_{21}}.
+\]
+\ExamErrata{中间等式将二阶导错置于分母，应为 $W = -(\hat{q} - 1/2)^2 \bigl[\partial^2 \log L(\pi_{11}, q, r)/\partial q^2\big|_{q=1/2}\bigr] = (\hat{q} - 1/2)^2 \cdot 4(n_{12} + n_{21})$；最终结果 $(n_{12} - n_{21})^2/(n_{12} + n_{21})$ 正确}
+
+因为 $W$ 的零极限分布为 $\chi_1^2$，所以 P 值为
+\[
+  P(\chi_1^2 > W) = 1 - F(W),
+\]
+其中 $F$ 为 $\chi_1^2$ 的分布函数，从而 P 值在 $H_0$ 之下的分布函数为
+\[
+  P_{H_0}(1 - F(W) \le x) = P_{H_0}(F(W) \ge 1 - x).
+\]
+注意到 $W$ 的零极限分布是 $\chi_1^2$，从而 $F(W)$ 的零极限分布为均匀分布，进而 $P_{H_0}(F(W) \ge 1 - x) \to x$，$x \in (0, 1)$。这表明 P 值的零极限分布为均匀分布。
+\end{examans}
+\end{enumerate}
+
+\end{document}

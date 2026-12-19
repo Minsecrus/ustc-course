@@ -1,0 +1,187 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期概率论期末试卷}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.9em]
+
+\item
+\begin{examq}
+（10 分）设 $X_1, X_2, \dots, X_n$ 独立同分布，方差有限，记
+\[
+  \overline{X} = \frac{1}{n}\sum_{j=1}^{n} X_j,
+\]
+计算协方差 $\operatorname{Cov}(\overline{X}, X_k - \overline{X})$。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）回答问题：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 对正整数 $n$，$\left(\dfrac{\sin t}{t}\right)^n$ 是否为特征函数？说明理由。
+  \item 设随机变量 $X_n$ 几乎处处收敛到 $X$，随机变量 $Y_n$ 几乎处处收敛到 $Y$，对任意的 $n$，$X_n$ 与 $Y_n$ 都独立，证明 $X$ 与 $Y$ 独立。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设随机变量 $X_n$ 依分布收敛到 $X$，且存在常数 $M > 0$ 使得 $|X_n| \leqslant M$ 对任意的 $n$ 都成立，证明 $\mathbb{E}|X_n| \to \mathbb{E}|X|$。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设整数 $n \geqslant 2$，从单位球面 $S^{n-1} = \{x \in \R^n : \|x\| = 1\}$ 上独立均匀选取两点 $X$ 与 $Y$，定义两者的内积 $Z_n = X \cdot Y$。请回答以下问题：
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 计算 $\mathbb{E}[Z_n]$，$\operatorname{Var}(Z_n)$。
+  \item 证明 $Z_n$ 的概率密度函数为
+  \[
+    f_{Z_n}(z) = C(1 - z^2)^{\frac{n-3}{2}}, \qquad z \in (-1, 1),
+  \]
+  这里 $C$ 为常数（可能依赖 $n$，但不要求具体计算出来）。
+  \item 证明当 $n \to \infty$ 时，$\sqrt{n} Z_n$ 依分布收敛到 $N(0, 1)$。
+\end{enumerate}
+（提示：若 $n$ 维向量 $G$ 分量为独立标准正态分布，则 $\dfrac{G}{\|G\|_2}$ 服从 $S^{n-1}$ 上的均匀分布。）
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+（25 分）设 $X_1, X_2, \dots$ 独立同分布，满足 $\mathbb{E}[X_1] = 0$，$\operatorname{Var}(X_1) = 1$，$\mathbb{E}[|X_1|^3] < \infty$。对参数 $\beta \geqslant 0$，定义加权和
+\[
+  S_n(\beta) = \sum_{k=1}^{n} \frac{X_k}{k^\beta}, \qquad n \geqslant 1.
+\]
+随着 $\beta$ 的变化，$S_n(\beta)$ 的极限行为将发生相变。
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 判断当 $n \to \infty$ 时 $B_n(\beta) := \sqrt{\operatorname{Var}(S_n(\beta))}$ 的极限是否为有限数？
+  \item 亚临界相：$\beta > \dfrac{1}{2}$。
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=0.35em, topsep=0.3em]
+    \item 证明对任意趋于无穷的正数列 $b_n$，有 $\dfrac{S_n(\beta)}{b_n} \xrightarrow{P} 0$。
+    \item （附加题 5 分）假定 $\mathbb{P}(X_k = 1) = \mathbb{P}(X_k = -1) = 1/2$。对任意的 $\beta > \dfrac{1}{2}$，证明 $\dfrac{S_n(\beta)}{B_n(\beta)}$ 不可能依分布收敛到标准正态。
+  \end{enumerate}
+  \item 超临界相：$0 \leqslant \beta \leqslant \dfrac{1}{2}$。证明 $Z_n = \dfrac{S_n(\beta)}{B_n(\beta)}$ 依分布收敛到 $N(0, 1)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）设 $X_1, X_2, \dots$ 为一列独立同分布的随机变量，且 $\mathbb{P}(X_i = 1) = \mathbb{P}(X_i = -1) = \dfrac{1}{2}$。令 $S_0 = 0$ 且 $S_n = \sum_{i=1}^{n} X_i$ 当 $n \geqslant 1$ 时，证明
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.45em, topsep=0.35em]
+  \item 对任意的 $t, x > 0$ 和 $n \geqslant 1$，
+  \[
+    \mathbb{E}[\e^{t S_n}] \leqslant \e^{n t^2 / 2}, \qquad \mathbb{P}(|S_n| \geqslant x) \leqslant 2\e^{-x^2 / (2n)}.
+  \]
+  \item （附加题 5 分）对任意的 $x > 0$ 和 $n \geqslant 1$，
+  \[
+    \mathbb{P}\!\left(\max_{1 \leqslant m \leqslant n} S_m \geqslant x\right) \leqslant 2\mathbb{P}(S_n \geqslant x),
+  \]
+  \[
+    \mathbb{P}\!\left(\max_{1 \leqslant m \leqslant n} |S_m| \geqslant x\right) \leqslant 4\mathbb{P}(|S_n| \geqslant x).
+  \]
+  \item
+  \[
+    \limsup_{n \to \infty} \frac{S_n}{\sqrt{2n \log\log n}} \leqslant 1 \qquad \text{a.s.}
+  \]
+\end{enumerate}
+（提示：可以先承认（2）中结论。）
+\end{examq}
+
+\end{enumerate}
+
+\end{document}

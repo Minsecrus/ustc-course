@@ -1,0 +1,306 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年春季学期属性数据分析期末试卷（A 卷）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（2 分）设 $(Y_1, Y_2, Y_3)$ 服从参数为 $N$ 和 $(\pi_1, \pi_2, \pi_3)$ 的三项分布，则 $Y_1 + 2Y_2$ 和 $Y_3 - Y_2$ 之间的相关系数为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+\[
+  -\frac{\pi_1\pi_3 + \pi_1\pi_2 - 2\pi_2\pi_3 - 2\pi_2(1 - \pi_1)}{\sqrt{[\pi_1(1 - \pi_1) + 4\pi_2(1 - \pi_2) - 4\pi_1\pi_2][\pi_3(1 - \pi_3) + \pi_2(1 - \pi_2) + \pi_2\pi_3]}}.
+\]
+\ExamErrata{分子应为 $-[\pi_1\pi_3 - \pi_1\pi_2 + 2\pi_2\pi_3 + 2\pi_2(1 - \pi_2)]$（原解答误写 $\pi_1\pi_2$、$2\pi_2\pi_3$ 的符号且将末项 $1 - \pi_2$ 误写为 $1 - \pi_1$）；分母第二因子末项应为 $+2\pi_2\pi_3$}
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）记 Fisher 精确检验的 P 值为 $p$，则 $p$ 是否为一个统计量？\underline{\hspace{1.5cm}}（填“是”或“否”），当 $p$ 小于 $0.05$ 时拒绝原假设导致的第一类错误率（\qquad）（单选）
+\begin{enumerate}[label=(\Alph*)]
+  \item 等于 $0.05$
+  \item 大于 $0.05$
+  \item 小于 $0.05$
+  \item 不能确定
+\end{enumerate}
+\end{examq}
+\begin{examans}
+D。\ExamNote{原解答未填写第一空（$p$ 仅依赖样本观测值，故为统计量）；另因分布离散性，Fisher 精确检验的实际第一类错误率保证不超过 $0.05$}
+\end{examans}
+
+\item
+\begin{examq}
+（4 分）负二项分布关于计数测度的密度函数为 $\dfrac{\Gamma(y + k)}{\Gamma(k)\Gamma(y + 1)}\left(\dfrac{k}{\mu + k}\right)^k \left(1 - \dfrac{k}{\mu + k}\right)^y$，$y = 0, 1, 2, \dots$，其为指数族分布（至少一个未知参数）的一个条件是 \underline{\hspace{2.5cm}}，此时自然参数为 \underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+$k$ 固定，$\log\!\left(1 - \dfrac{k}{\mu + k}\right)$（或 $\log\dfrac{\mu}{\mu + k}$）。
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）在回溯性研究中，关于 logistic 回归和 probit 回归的说法正确的有（\qquad）（多选）
+\begin{enumerate}[label=(\Alph*)]
+  \item 斜率同时等于 $0$ 或同时不等于 $0$
+  \item 斜率可以一个为 $0$ 一个不为 $0$
+  \item 预测结果一般接近
+  \item 预测结果一般相差较大
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B, C。
+\end{examans}
+
+\item
+\begin{examq}
+（4 分）在实际问题中，为避免估计高维冗余参数，可以采用条件似然进行统计推断，其关键步骤是 \underline{\hspace{8cm}}。
+\end{examq}
+\begin{examans}
+（1）找冗余参数的充分统计量，（2）求给定该充分统计量时的条件似然函数并极大化之。
+\end{examans}
+
+\item
+\begin{examq}
+（8 分）假设在两场比赛中姚明的投篮命中率均比易建联高，则易建联的平均投篮命中率是否可能比姚明更高？如果可能，请构造一个具体的数值例子加以说明。
+\end{examq}
+\begin{examans}
+可能。构造的例子需确保：
+\begin{enumerate}[label=(\arabic*)]
+  \item 单场比赛中姚明的投篮命中率高于易建联；
+  \item 易建联在两场比赛的平均命中率高于姚明。
+\end{enumerate}
+\ExamNote{原解答未给出具体数值例子}
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）用 $D$ 表示个体患某疾病这一事件，$E$ 表示个体暴露于某风险这一事件，则称
+\[
+  AR = 1 - P(D \mid \bar{E}) / P(D)
+\]
+为可归因风险。现随机地从人群中找 $n$ 个暴露于风险的个体和 $n$ 个未暴露于风险的个体，发现其中分别有 $n_1$ 和 $n_2$ 个人患病，设人群中暴露于风险的比例 $\pi$ 已知。
+\begin{enumerate}[label=(\roman*)]
+  \item 求 $AR$ 的一个相合估计量 $\widehat{AR}$；
+  \item 求 $\widehat{AR}$ 的渐近分布，据此构造 $AR$ 的近似水平为 $1 - \alpha$ 的置信区间；
+  \item 将 $AR$ 写成关于相对风险 $RR = P(D \mid E) / P(D \mid \bar{E})$ 的函数，则 $\pi$ 未知时能否利用该关系式估计 $RR$？简要说明理由。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+  \item 因为
+  \begin{align*}
+    P(D) &= P(D \mid \bar{E})P(\bar{E}) + P(D \mid \bar{E})P(\bar{E}) \\
+         &= P(D \mid \bar{E})\pi + P(D \mid \bar{E})(1 - \pi),
+  \end{align*}
+  \ExamErrata{两行首项中的 $\bar{E}$ 均应为 $E$，即 $P(D \mid E)P(E) = P(D \mid E)\pi$}
+  所以
+  \[
+    \widehat{AR} = 1 - \frac{n_2/n}{(n_1/n)\pi + (n_2/n)(1 - \pi)} = 1 - \frac{n_2}{n_1\pi + n_2(1 - \pi)}.
+  \]
+  \item 记 $\hat{\pi} = (\hat{\pi}_1, \hat{\pi}_2) = \left(\dfrac{n_1}{n}, \dfrac{n_2}{n}\right)$，则
+  \[
+    \hat{\pi} \to AR\left(\begin{pmatrix} \pi_1 \\ \pi_2 \end{pmatrix}, \frac{1}{n}\begin{pmatrix} \pi_1(1 - \pi_1) & 0 \\ 0 & \pi_2(1 - \pi_2) \end{pmatrix}\right),
+  \]
+  \ExamErrata{此处 $AR$ 应为渐近正态记号 $AN$}
+  从而由 $\delta$ 法知 $\widehat{AR} \to AN(AR, \sigma^2(\pi))$，其中
+  \[
+    \sigma^2(\pi) = \frac{\pi^2 n_1 n_2 \bigl[n_2(1 - n_1/n) + n_1(1 - n_2/n)\bigr]}{[(1 - \pi)n_1 + \pi n_2]^4}.
+  \]
+  \ExamErrata{此式实为渐近方差的代入估计量，且分母误将 $\pi$ 与 $1 - \pi$ 互换，应为 $[\pi n_1 + (1 - \pi)n_2]^4$}
+  所以 $AR$ 的近似水平 $(1 - \alpha)100\%$ 的 CI 为 $\widehat{AR} \pm u_{\alpha/2}\sigma(\pi)$。
+  \item $AR$ 在 $\pi$ 未知时不可相合估计，但 $RR$ 可相合估计。\ExamNote{原解答未写出 $AR$ 关于 $RR$ 的显式函数及简要理由}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）配对随机变量 $(X, Y)$ 的 $n$ 个 i.i.d. 观测结果可以汇总为 $2 \times 2$ 列联表（总体平均表），也可以表示成 $n$ 个 $2 \times 2$ 列联表（特定个体表）。
+\begin{enumerate}[label=(\roman*)]
+  \item 试证明相应的 McNemar 检验统计量和 CMH 检验统计量相等：
+  \[
+    \frac{(n_{12} - n_{21})^2}{n_{12} + n_{21}} = \frac{\left[\sum_{k=1}^{n}(n_{11k} - n_{1+k}n_{+1k}/n_{++k})\right]^2}{\sum_{k=1}^{n} n_{1+k}n_{+1k}n_{2+k}n_{+2k}/[n_{++k}^2(n_{++k} - 1)]},
+  \]
+  其中 $n_{ij}$ 为总体列联表计数，$n_{ijk}$ 为特定个体表计数，$n_{i+k} = \sum_{j=1}^{2} n_{ijk}$，$n_{+jk} = \sum_{i=1}^{2} n_{ijk}$，$n_{++k} = \sum_{i=1}^{2}\sum_{j=1}^{2} n_{ijk}$。
+  \item 上述两个检验统计量是否适用于配对病例-对照数据？简要说明理由。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+  \item 首先，$n_{1+k} = n_{2+k} = 1$，$n_{++k} = 2$。其次，根据 4 种不同情形得到下表：
+  \begin{center}
+  \begin{tabular}{ccccc}
+    \toprule
+    $n_{11k}$ & $n_{+1k}$ & $n_{11k} - \frac{1}{2}n_{+1k}$ & $n_{+1k}(2 - n_{+1k})$ & 计数 \\
+    \midrule
+    $1$ & $2$ & $0$ & $0$ & $n_{11}$ \\
+    $1$ & $1$ & $\frac{1}{2}$ & $1$ & $n_{12}$ \\
+    $0$ & $1$ & $-\frac{1}{2}$ & $1$ & $n_{21}$ \\
+    $0$ & $0$ & $0$ & $0$ & $n_{22}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  因此
+  \begin{align*}
+    \text{左式} &= \Bigl[\sum_k \bigl(n_{11k} - \tfrac{1}{2}n_{+1k}\bigr)\Bigr]^2 \Big/ \sum_k n_{+1k}(2 - n_{+1k})/4 \\
+                &= \bigl(\tfrac{1}{2}n_{12} - \tfrac{1}{2}n_{21}\bigr)^2 \Big/ \tfrac{1}{4}(n_{12} + n_{21}) \\
+                &= \frac{(n_{12} - n_{21})^2}{n_{12} + n_{21}} = \text{右边}.
+  \end{align*}
+  \ExamErrata{此处“左式”与“右边”写反，应分别对应题干等式的右式（CMH）与左式（McNemar）}
+  \item 适用，因为检验对象是优势比，其在病例-对照研究中可相合估计。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）考虑如下一类特殊的相依 $k$（$> 1$）重 Bernoulli 试验：记 $k$ 个试验结果为 $Y_1, \dots, Y_k$，设给定 $p$ 时 $Y_1, \dots, Y_k$ 相互独立且都服从参数为 $p$ 的 Bernoulli 分布，并且 $p$ 服从均值为 $\mu$、标准差为 $\sigma$（$> 0$）的 beta 分布。
+\begin{enumerate}[label=(\roman*)]
+  \item 试求 $Y = \sum_{l=1}^{k} Y_l$ 的均值与方差。
+  \item (i) 中结果与参数为 $k$ 和 $\mu$ 的二项分布的均值和方差比较有何异同？试直观解释造成差异的原因。
+  \item 考虑将 $\bm{Y} = (Y_1, \dots, Y_k)$ 作为响应变量，$X$ 作为自变量，对 $(\bm{Y}, X)$ 的 $n$ 个独立观测建立多类别 logit 回归模型，则相应统计推断应如何进行适当调整？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+  \item 因为 $Y_l \mid p \sim B(1, p)$，$p \sim (\mu, \sigma^2)$，所以
+  \[
+    EY_l = E[E(Y_l \mid p)] = Ep = \mu \implies EY = k\mu.
+  \]
+  \begin{align*}
+    \mathrm{var}(Y) &= E[\mathrm{var}(Y \mid p)] + \mathrm{var}[E(Y \mid p)] \\
+                    &= E[kp(1 - p)] + \mathrm{var}(kp) \\
+                    &= k\mu - k(\sigma^2 + \mu^2) + k^2\sigma^2 \\
+                    &= k\mu(1 - \mu) + k(k - 1)\sigma^2.
+  \end{align*}
+  \item 两者均值都是 $k\mu$。当 $k > 1$ 时，$Y$ 的方差大于 $B(k, \mu)$ 的方差 $k\mu(1 - \mu)$，差异来源于 $p$ 的随机性。
+  \item 方差估计应进行调整，可考虑引入一个散布参数。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（25 分）设某基因座上有两个等位基因 $\mathrm{A}$ 和 $\mathrm{B}$（在人群中的频率分别为 $p$ 和 $q = 1 - p$），记基因型 $\mathrm{AA}$、$\mathrm{AB}$、$\mathrm{BB}$ 的频率为 $p^2 + fpq$、$2(1 - f)pq$ 和 $q^2 + fpq$，其中 $f$ 为近交系数。从人群中抽得一个简单随机样本，统计得到样本中基因型为 $\mathrm{AA}$、$\mathrm{AB}$、$\mathrm{BB}$ 的个体数分别为 $n_0$、$n_1$、$n_2$。求假设检验问题 $H_0 : f = 0 \leftrightarrow H_1 : f \ne 0$ 的似然比统计量 $\mathrm{LR}$、Wald 统计量 $W$ 和得分统计量 $S$。
+\end{examq}
+\begin{examans}
+似然函数为
+\[
+  L(p, f) = (p^2 + fpq)^{n_0}[2(1 - f)pq]^{n_1}(q^2 + fpq)^{n_2},
+\]
+故似然比统计量为
+\[
+  LR = 2\log\frac{(n_0/n)^{n_0}(n_1/n)^{n_1}(n_2/n)^{n_2}}{\tilde{p}^{2n_0}[2\tilde{p}(1 - \tilde{p})]^{n_1}(1 - \tilde{p})^{2n_1}},\qquad \text{其中 } \tilde{p} = \frac{2n_0 + n_1}{2n} \text{ 为 } H_0 \text{ 之下 } p \text{ 的 MLE。}
+\]
+\ExamErrata{分母末项指数误写为 $2n_1$，应为 $2n_2$}
+
+记 $p_0 = p^2 + fpq$，$p_1 = 2(1 - f)pq$，$p_2 = q^2 + fpq$，则 $\hat{p}_0 = n_0/n$，$\hat{p}_1 = n_1/n$，$\hat{p}_2 = n_2/n$ 分别为 $p_0, p_1, p_2$ 的 MLE。联立 $\hat{p}_0 = p + fpq$，$\hat{p}_1 = 2(1 - f)pq$，解得 $p$ 与 $f$ 的 MLE\ExamErrata{联立首式右端 $p$ 漏写平方，应为 $\hat{p}_0 = p^2 + fpq$}：
+\[
+  \hat{p} = \frac{2\hat{p}_0 + \hat{p}_1}{2} = \tilde{p}, \qquad \hat{f} = \frac{\hat{p}_0 - \hat{p}^2}{\hat{p}\hat{q}} = \frac{4n_0 n_2 - n_1^2}{(2n_0 + n_1)(2n_2 + n_1)}.
+\]
+计算 $l(p, f) = \log L(p, f)$ 的一、二阶导函数，代入 Wald 与得分统计量表达式：
+\begin{align*}
+  W &= \hat{f}^2\bigl[\ddot{l}_{ff}(\hat{p}, \hat{f}) - \ddot{l}_{fp}^2(\hat{p}, \hat{f})\ddot{l}_{pp}^{-1}(\hat{p}, \hat{f})\bigr], \\
+  S &= \ddot{l}_f^2(\tilde{p}, 0) \Big/ \bigl[\ddot{l}_{ff}(\tilde{p}, 0) - \ddot{l}_{fp}^2(\tilde{p}, 0)\ddot{l}_{pp}^{-1}(\tilde{p}, 0)\bigr].
+\end{align*}
+\ExamErrata{样本 Fisher 信息阵为 $-\ddot{l}$，故 $W$ 的方括号前及 $S$ 的分母前均漏写负号；另 $S$ 分子中的 $\ddot{l}_f^2$ 应为一阶导数的平方 $\dot{l}_f^2$}\ExamNote{原解答未将 $W$ 与 $S$ 进一步展开为关于 $n_0, n_1, n_2$ 的显式表达式}
+\end{examans}
+\end{enumerate}
+
+\end{document}

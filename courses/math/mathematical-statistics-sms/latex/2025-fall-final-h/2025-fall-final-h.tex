@@ -1,0 +1,166 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年秋季学期数理统计进阶（MATH3016）期末试卷（回忆版）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（30 分）调查 $n$ 个人对某件事是否支持：支持用“1”表示，不支持用“0”表示，假设每个人对该事件支持的可能性为 $p$，$0 < p < 1$. 各人之间相互独立，记调查结果为 $X_1, \cdots, X_n$（$X_i$ 取值 $0$ 或 $1$）. 当 $n \to \infty$ 时，请分别给出：
+\begin{enumerate}[label=\alph*)]
+  \item $p$ 和 $\eta = p(1 - p)$ 的一个相合估计量 $\hat{p}_n$ 和 $\hat{\eta}_n$，说明理由；
+  \item 上述 a) 中 $\hat{p}_n$ 和 $\hat{\eta}_n$ 的渐近分布，说明理由；
+  \item $p$ 和 $\eta$ 的置信水平为 $1 - \alpha$ 的一个近似置信区间.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（30 分）设样本 $X_1, \cdots, X_n\ \mathrm{i.i.d.} \sim \mathrm{Poisson}(\lambda)$，其 p.m.f.\ 为
+\[
+  f(x \mid \lambda) = \frac{\lambda^x}{x!} e^{-\lambda}, \quad x = 0, 1, 2, \cdots
+\]
+$\lambda > 0$ 未知.
+\begin{enumerate}[label=\alph*)]
+  \item 请给出 $\lambda$ 的极大似然估计 $\hat{\lambda}_{\mathrm{MLE}}$ 及其渐近分布；
+  \item 样本方差 $S^2$ 是 $\lambda$ 的矩估计之一，请给出 $S^2$ 的渐近分布；
+
+  提示：$E X_i^3 = \lambda(\lambda^2 + 3\lambda + 1)$，$E X_i^4 = \lambda(\lambda^3 + 6\lambda^2 + 7\lambda + 1)$
+  \item 求 $\hat{\lambda}_{\mathrm{MLE}}$ 关于 $S^2$ 的 $\mathrm{ARE}$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）设样本 $X_1, \cdots, X_n\ \mathrm{i.i.d.} \sim X$，$\varphi$ 是 $(-\infty, \infty)$ 上一个处处连续可微函数，满足：对参数空间任意 $\theta$ 值，$E_\theta[\varphi(X - \theta)]$，$E_\theta|\varphi(X - \theta)|^2$ 以及 $E_\theta \varphi'(X - \theta)$ 均存在有限，且 $E_\theta \varphi'(X - \theta) \ne 0$. 假设 $\theta_0$ 是方程 $E_\theta \varphi(X - \theta) = 0$ 的唯一解，而 $\hat{\theta}_n$ 是 $\sum_{i=1}^{n} \varphi(X_i - \theta) = 0$ 的解（对一切 $n$ 和样本均存在），并且满足 $\hat{\theta}_n \xrightarrow{\mathrm{a.s.}} \theta_0$.
+\begin{enumerate}[label=\alph*)]
+  \item 证明 $\sqrt{n}(\hat{\theta}_n - \theta_0) \xrightarrow{d} \mathcal{N}\!\left(0, \dfrac{E_{\theta_0}[\varphi(X - \theta_0)]^2}{|E_{\theta_0}\varphi'(X - \theta_0)|^2}\right)$；
+  \item 设
+  \[
+    \varphi(x) = \begin{cases}
+      x, & |x| \le 1/2, \\
+      \sgn(x)/2, & |x| > 1/2,
+    \end{cases}
+  \]
+  总体 $X \sim U(\theta - 1, \theta + 1)$，请给出 $\theta$ 基于估计量 $\hat{\theta}_n$ 的置信水平 $1 - \alpha$ 的一个近似置信区间.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）观察一个四面体的骰子是否均匀，投掷了 100 次，记录数据如下
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+点数 & 1 & 2 & 3 & 4 \\
+\hline
+次数 & 20 & 30 & 40 & 10 \\
+\hline
+\end{tabular}
+\end{center}
+问：骰子是否均匀？请给出一个近似水平 $\alpha = 0.10$ 的似然比检验结果.
+\end{examq}
+\end{enumerate}
+
+后附 $\chi^2$ 分布表（略）.
+
+\ExamRecallNote{本次考试允许携带计算器，且考前通知了不考察 Wald 检验、计分检验和拟合优度检验。}
+
+\end{document}

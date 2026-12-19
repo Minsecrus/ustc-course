@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2020 年春季学期群与代数表示论期末试卷}
+
+（本卷中，$F$ 为域，群均为有限群，表示（模）均为有限维表示（模）。从 7 道大题中选取 5 道做，满分 100 分，多做的题不计入总分。需要有详细解题过程。）
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+设 $(V, \rho)$ 为群 $G$ 的 $F$-表示。令 $V^* := \operatorname{Hom}_F(V, F)$ 为 $V$ 的对偶空间。考虑映射 $\rho^* : G \to \operatorname{GL}(V^*)$，其中 $\rho^*(g)(f)(v) := f(g^{-1}v),\ \forall g \in G, f \in V^*, v \in V$。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $(V^*, \rho^*)$ 为 $G$ 的 $F$-表示，称为 $(V, \rho)$ 的对偶表示；\score{4}
+\item $(V, \rho)$ 不可约当且仅当 $(V^*, \rho^*)$ 不可约；\score{4}
+\item $\chi_{\rho^*}(g) = \chi_\rho(g^{-1}),\ \forall g \in G$，其中 $\chi_{\rho^*}, \chi_\rho$ 分别为 $\rho^*, \rho$ 的 $F$-特征标；\score{4}
+\item 若 $(V_1, \rho_1), (V_2, \rho_2)$ 均为 $G$ 的不可约 $F$-表示，则单位表示 $(F, 1)$ 为 $V_1$ 与 $V_2$ 的张量积 $(V_1 \otimes V_2, \rho_1 \otimes \rho_2)$ 的 $F$-子表示当且仅当有表示同构 $(V_2, \rho_2) \cong (V_1^*, \rho_1^*)$。\score{8}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$n$ 次对称群 $S_n$ 在集合 $X = \{x_1, \cdots, x_n\}$ 上有一自然作用，由此诱导出 $S_n$ 的置换表示 $(FX, \rho)$。令 $V = \left\{\sum_{i=1}^n a_i x_i \mid a_i \in F,\ \sum_{i=1}^n a_i = 0\right\}$。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $(V, \rho|_V)$ 为 $(FX, \rho)$ 的 $n - 1$ 维 $F$-子表示；\score{2}
+\item 若 $\operatorname{Char} F \ne 2$，则 $\operatorname{Hom}_G(V, V) = F$；\ExamErrata{原文写作 $G$，应为 $S_n$}\score{4}
+\item 若 $\operatorname{Char} F$ 不整除 $n$，则 $V$ 是 $S_n$ 的不可约 $F$-表示；\score{4}
+\item 求所有 $6$ 阶群的所有不可约实表示（同构意义下）。\score{10}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $G = S_4,\ H = S_3$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $H$ 的复特征标表；\score{3}
+\item $\forall g \in G,\ h \in C_g$，证明：$|\{x \in G \mid x^{-1}gx = h\}| = |C_G(g)|$，其中 $C_g$ 为 $g$ 在 $G$ 中的共轭类，$C_G(g)$ 为 $g$ 在 $G$ 中的中心化子；\score{3}
+\item 求 $H$ 的每个不可约复特征标 $\chi$ 的诱导复特征标 $\chi^G$；\score{7}
+\item 在 (2) 的基础上利用行列正交关系求 $G$ 的复特征标表。\score{7}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $A$ 是有限维 $F$-代数。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明下述命题等价：\score{14}
+\begin{enumerate}[label=(\alph*)]
+\item $A$ 是半单代数（即左正则 $A$-模 ${}_A A$ 是半单模）；
+\item 任一左 $A$-模是半单模；
+\item 任一左 $A$-模是投射模；
+\item 任一左 $A$-模是内射模；
+\end{enumerate}
+\item 设 $0 \ne a \in A$，考虑左乘映射 $l_a : A \to A$ 及右乘映射 $r_a : A \to A$，其中 $l_a(x) = ax,\ r_a(x) = xa,\ \forall x \in A$。证明：\score{6}
+\begin{enumerate}[label=(\alph*)]
+\item $l_a$ 是右 $A$-模同态；$r_a$ 是左 $A$-模同态；
+\item 若 $F$ 是代数闭域且 $A$ 是交换代数，则 $A$ 上的单模必是 $1$ 维的。
+\end{enumerate}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $A$ 是有限维 $F$-代数。考虑函子 $(-)^* := \operatorname{Hom}_F(-, F) : A\text{-}\mathrm{mod} \to \mathrm{mod}\text{-}A$。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $\forall M \in A\text{-}\mathrm{mod}$，有左 $A$-模同构：$M \cong M^{**}$；\score{4}
+\item $(-)^*$ 是 fully faithful 函子，即有 $F$-同构：\score{4}
+\[
+\operatorname{Hom}_A(M, N) \xrightarrow{\sim} \operatorname{Hom}_A(M^*, N^*); \quad f \mapsto f^*;
+\]
+\ExamErrata{$(-)^*$ 为反变函子，右侧应为 $\operatorname{Hom}_A(N^*, M^*)$}
+\item $(-)^*$ 将投射模变成内射模；将内射模变成投射模；\score{4}
+\item $S$ 是单模当且仅当 $S^*$ 是单模；\score{4}
+\item 设 $e \in A$ 为幂等元，$M \in A\text{-}\mathrm{mod}$。则有左 $eAe$-模同构：$\operatorname{Hom}_A(Ae, M) \cong eM$。\score{4}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+证明：有限维半单代数是对称代数。\score{20}
+\end{examq}
+
+\item
+\begin{examq}
+设 $H$ 是 Frobenius 群 $G$ 的 Frobenius 补。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $\forall g \in G,\ {}^g H$ 也是 $G$ 的 Frobenius 补；且 $G$ 的任一 Frobenius 补为某个 ${}^g H$；\score{6}
+\item 若 $\theta \in \operatorname{cf}_\C(H)$ 且 $\theta(1) = 0$，则 $(\theta^G)_H = \theta$；\score{4}
+\item 若 $\theta = \varphi - \varphi(1)\mathbf{1}_H$，其中 $\varphi \in \operatorname{Irr}_\C(H)$，$\mathbf{1}_H$ 为 $H$ 的单位复特征标，则 $\theta^G + \varphi(1)\mathbf{1}_G \in \operatorname{Irr}_\C(G)$；\score{5}
+\item 若 $N$ 是相应的 Frobenius 核，$(V, \rho) \in \overline{\operatorname{Irr}_F(G)}$ 且 $U$ 是 $(V, \rho_N)$（即 $(V, \rho)$ 在 $N$ 上的限制表示）的不可约 $F$-子表示，则 $gU \in \overline{\operatorname{Irr}_F(N)},\ \forall g \in G$。\score{5}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

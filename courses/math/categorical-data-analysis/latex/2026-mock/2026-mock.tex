@@ -1,0 +1,442 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2026 年属性数据分析模拟试卷}
+
+\section*{一、填空/选择题（共 25 分）}
+\begin{enumerate}[label=\arabic*)]
+\item
+\begin{examq}
+（3 分）设 $(Y_1, Y_2, Y_3) \sim \operatorname{Mult}(N; \pi_1, \pi_2, \pi_3)$。令 $A = Y_1 + Y_2$，$B = Y_2 + Y_3$，则 $\operatorname{Cov}(A, B) = \underline{\hspace{2.5cm}}$，$\rho(A, B) = \underline{\hspace{3cm}}$。
+\end{examq}
+\begin{examans}
+因 $A = N - Y_3$，$B = N - Y_1$，
+\[
+\operatorname{Cov}(A, B) = \operatorname{Cov}(Y_3, Y_1) = -N\pi_1\pi_3.
+\]
+又 $\operatorname{Var}(A) = N(1 - \pi_3)\pi_3$，$\operatorname{Var}(B) = N(1 - \pi_1)\pi_1$，故
+\[
+\rho(A, B) = -\frac{\pi_1\pi_3}{\sqrt{\pi_3(1 - \pi_3)\pi_1(1 - \pi_1)}} = -\sqrt{\frac{\pi_1\pi_3}{(1 - \pi_1)(1 - \pi_3)}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）Fisher 精确检验的 $P$ 值 $p$ 是否为统计量？\underline{\hspace{1.8cm}}（填“是”或“否”）。采用规则 $p < 0.05$ 拒绝原假设时，第一类错误率 \underline{\hspace{2cm}} $0.05$（填“等于/不大于/不小于/不能确定”）。
+\end{examq}
+\begin{examans}
+是；不大于。Fisher 精确检验在离散分布下通常偏保守，拒绝概率不超过名义水平。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）在病例--对照研究中，若前瞻性关系满足 $\operatorname{logit} P(Y = 1 \mid x) = \alpha + \beta^\top x$，通常可以相合估计的是 \underline{\hspace{3.5cm}}，通常不能直接相合估计的是 \underline{\hspace{3.5cm}}。
+\end{examq}
+\begin{examans}
+可相合估计斜率参数 $\beta$ 以及由斜率给出的暴露优势比；通常不能直接相合估计截距 $\alpha$、发病概率或风险比。
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）广义线性模型由三部分构成：\underline{\hspace{2.2cm}}、\underline{\hspace{2.2cm}}、\underline{\hspace{2.2cm}}。二项分布的典则联系函数是 \underline{\hspace{2.2cm}}。
+\end{examq}
+\begin{examans}
+随机部分、系统部分、联系函数；二项分布典则联系为 $\operatorname{logit}$。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）Poisson 回归 $\log \mu_i = \log t_i + \alpha + \beta x_i$ 中，$\log t_i$ 称为 \underline{\hspace{2.8cm}}；在暴露量相同且其他变量不变时，$x$ 增加 1，均值/率乘以 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+offset（偏置项/暴露量偏置项）；乘以 $\exp(\beta)$。
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）配对二分数据表中，不一致对计数为 $n_{10}$ 与 $n_{01}$。McNemar 检验统计量为 \underline{\hspace{3cm}}；在原假设下，给定 $n^* = n_{10} + n_{01}$ 后，$n_{10} \mid n^* \sim \underline{\hspace{2.5cm}}$。
+\end{examq}
+\begin{examans}
+\[
+W = \frac{(n_{10} - n_{01})^2}{n_{10} + n_{01}}, \qquad n_{10} \mid n^* \sim B(n^*, 1/2).
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）名义三类别响应以第 3 类为基线：$\log(\pi_1/\pi_3) = \eta_1$，$\log(\pi_2/\pi_3) = \eta_2$。则 $\pi_1 = \underline{\hspace{2.8cm}}$，$\pi_2 = \underline{\hspace{2.8cm}}$，$\pi_3 = \underline{\hspace{2.8cm}}$。
+\end{examq}
+\begin{examans}
+\[
+\pi_1 = \frac{\e^{\eta_1}}{1 + \e^{\eta_1} + \e^{\eta_2}}, \qquad \pi_2 = \frac{\e^{\eta_2}}{1 + \e^{\eta_1} + \e^{\eta_2}}, \qquad \pi_3 = \frac{1}{1 + \e^{\eta_1} + \e^{\eta_2}}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）Poisson GLM 出现超散布时，常用 $\hat{\phi} = \underline{\hspace{2.2cm}}$ 估计散布参数，并将常规模型标准误乘以 \underline{\hspace{1.8cm}}。
+\end{examq}
+\begin{examans}
+$\hat{\phi} = X^2/\mathit{df}$；乘以 $\sqrt{\hat{\phi}}$。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）$2 \times 2$ 表中 $\mathrm{OR} = 1$ 等价于 \underline{\hspace{2cm}}。在疾病罕见时，$\mathrm{OR}$ 近似 \underline{\hspace{1.8cm}}；病例--对照研究通常能稳健估计 \underline{\hspace{1.8cm}}，而不能直接估计 \underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+独立；$\mathrm{RR}$；$\mathrm{OR}$；$\mathrm{RR}$ 或风险本身。
+\end{examans}
+
+\item
+\begin{examq}
+（2 分）采用条件似然处理高维冗余参数的关键步骤是：\underline{\hspace{4.2cm}}；\par\noindent 然后 \underline{\hspace{5cm}}。
+\end{examq}
+\begin{examans}
+找到冗余参数的充分统计量；给定该统计量构造条件似然并对感兴趣参数极大化。
+\end{examans}
+\end{enumerate}
+
+\section*{二、解答题（共 75 分）}
+\begin{enumerate}[label=\arabic*)]
+\item
+\begin{examq}
+（10 分）某疾病检测试剂的灵敏度为 $0.92$，特异度为 $0.96$。
+\begin{enumerate}[label=(\roman*)]
+\item 若人群患病率为 $0.005$，求阳性预测值 $\mathrm{PPV}$，并说明阳性结果是否足以支持大规模确诊决策。
+\item 若人群患病率为 $0.10$，再次求 $\mathrm{PPV}$。简要解释患病率为何会显著影响 $\mathrm{PPV}$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+由 Bayes 公式，
+\[
+\mathrm{PPV} = \frac{p \cdot \mathrm{sens}}{p \cdot \mathrm{sens} + (1 - p)(1 - \mathrm{spec})}.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item 当 $p = 0.005$，
+\[
+\mathrm{PPV} = \frac{0.005 \times 0.92}{0.005 \times 0.92 + 0.995 \times 0.04} \approx 0.104.
+\]
+即阳性者中真正患病比例约为 $10.4\%$，假阳性占多数，不适合仅凭阳性结果作大规模确诊决策，应复核或结合更高特异度检测。
+\item 当 $p = 0.10$，
+\[
+\mathrm{PPV} = \frac{0.10 \times 0.92}{0.10 \times 0.92 + 0.90 \times 0.04} \approx 0.719.
+\]
+患病率越高，阳性样本中真阳性来源越多；患病率很低时，即使特异度较高，庞大的非患病人群仍会产生大量假阳性。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）构造一个具体数值例子说明 Simpson 悖论：在青年组和老年组内，甲地死亡率都高于乙地；但不分层合并后，乙地总体死亡率高于甲地。请给出表格并解释原因。
+\end{examq}
+\begin{examans}
+一个例子如下：
+\begin{center}
+\begin{tabular}{c|rrr|rrr}
+\toprule
+ & \multicolumn{3}{c|}{甲地} & \multicolumn{3}{c}{乙地} \\
+年龄层 & 死亡 & 总数 & 死亡率 & 死亡 & 总数 & 死亡率 \\
+\midrule
+青年 & 99 & 9900 & 1.0\% & 5 & 1000 & 0.5\% \\
+老年 & 10 & 100 & 10.0\% & 720 & 9000 & 8.0\% \\
+\midrule
+合计 & 109 & 10000 & 1.09\% & 725 & 10000 & 7.25\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+分层看，甲地在青年和老年两层的死亡率都高于乙地；但甲地样本几乎都在低风险的青年层，乙地样本大多在高风险的老年层，因此合并后乙地总体死亡率更高。这是年龄构成混杂导致的 Simpson 悖论。
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）两组随访数据如下，设事件数服从独立 Poisson 分布，并建立 $\log \mu_i = \log t_i + \alpha + \beta x_i$，其中 $x = 1$ 表示处理组，$x = 0$ 表示对照组。
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+组别 & $x$ & 事件数 $y$ & 暴露量 $t$ \\
+\midrule
+对照组 & 0 & 24 & 1200 \\
+处理组 & 1 & 18 & 1800 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*)]
+\item 求 $\hat{\alpha}, \hat{\beta}$，并解释 $\exp(\hat{\beta})$。
+\item 构造率比 $\exp(\beta)$ 的近似 $95\%$ Wald 置信区间。
+\item 用 Wald 检验检验 $H_0 : \beta = 0$，给出统计量和近似 $P$ 值。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+\item 两组率分别为
+\[
+\hat{\lambda}_0 = \frac{24}{1200} = 0.020, \qquad \hat{\lambda}_1 = \frac{18}{1800} = 0.010.
+\]
+故
+\[
+\hat{\alpha} = \log(0.020) = -3.912, \qquad \hat{\beta} = \log(0.010) - \log(0.020) = \log(0.5) = -0.693.
+\]
+$\exp(\hat{\beta}) = 0.5$，表示处理组事件发生率估计为对照组的一半。
+\item 对两组 Poisson 率比，
+\[
+\widehat{\mathit{SE}}(\hat{\beta}) = \sqrt{\frac{1}{18} + \frac{1}{24}} = 0.312.
+\]
+因此
+\begin{align*}
+\beta &: -0.693 \pm 1.96(0.312) = [-1.304, -0.082], \\
+\exp(\beta) &: [\e^{-1.304}, \e^{-0.082}] = [0.271, 0.921].
+\end{align*}
+\item
+\[
+Z = \frac{-0.693}{0.312} = -2.22, \qquad Z^2 = 4.94.
+\]
+近似 $P$ 值为 $P(\chi_1^2 \ge 4.94) \approx 0.026$。在 $5\%$ 水平下拒绝 $H_0$，处理组率显著较低。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）二值解释变量 $X$ 与二值响应 $Y$ 的独立样本列联表如下：
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $Y = 1$ & $Y = 0$ & 合计 \\
+\midrule
+$X = 1$ & 45 & 55 & 100 \\
+$X = 0$ & 25 & 75 & 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+考虑 logistic 模型 $P(Y = 1 \mid X = x) = \operatorname{expit}(\alpha + \beta x)$。
+\begin{enumerate}[label=(\roman*)]
+\item 求 $\hat{\alpha}, \hat{\beta}$，并给出 $\mathrm{OR} = \exp(\beta)$ 的估计及 $95\%$ Wald 置信区间。
+\item 在 $H_0 : \beta = 0$ 下求得分检验统计量，并说明其与 $2 \times 2$ 独立性 Pearson 卡方检验的关系。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+\item
+\[
+\hat{\alpha} = \log \frac{25}{75} = -1.099, \qquad \hat{\beta} = \log \frac{45/55}{25/75} = 0.898.
+\]
+优势比估计为
+\[
+\widehat{\mathrm{OR}} = \e^{0.898} = \frac{45 \times 75}{55 \times 25} = 2.455.
+\]
+其对数标准误为
+\[
+\widehat{\mathit{SE}}\{\log(\widehat{\mathrm{OR}})\} = \sqrt{\frac{1}{45} + \frac{1}{55} + \frac{1}{25} + \frac{1}{75}} = 0.306.
+\]
+故 $95\%$ Wald 区间为
+\[
+\exp\{0.898 \pm 1.96(0.306)\} = [1.347, 4.473].
+\]
+\item 在 $H_0$ 下，公共成功概率估计为 $\hat{\pi} = 70/200 = 0.35$。得分为
+\[
+U_\beta = 45 - 100(0.35) = 10,
+\]
+校正掉截距后的信息量为
+\[
+I_{\beta\beta \cdot \alpha} = \frac{100 \times 100}{200}\hat{\pi}(1 - \hat{\pi}) = 11.375.
+\]
+故
+\[
+S = \frac{U_\beta^2}{I_{\beta\beta \cdot \alpha}} = \frac{100}{11.375} = 8.79.
+\]
+该统计量恰好等于此 $2 \times 2$ 表独立性检验的 Pearson 卡方统计量，近似 $P$ 值为 $P(\chi_1^2 \ge 8.79) \approx 0.0030$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）某名义三分类响应 $Y \in \{A, B, C\}$ 以 $C$ 为基线，拟合模型
+\[
+\log \frac{\pi_A}{\pi_C} = -1 + 0.4x, \qquad \log \frac{\pi_B}{\pi_C} = 0.5 - 0.2x.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item 求 $x = 2$ 时三个类别的拟合概率。
+\item 解释两个斜率系数的含义。
+\item 若去掉 $x$ 后模型离差为 $138.6$，完整模型离差为 $128.8$，检验 $x$ 的整体作用。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+\item 当 $x = 2$ 时，
+\[
+\eta_A = -1 + 0.4(2) = -0.2, \qquad \eta_B = 0.5 - 0.2(2) = 0.1.
+\]
+分母
+\[
+1 + \e^{-0.2} + \e^{0.1} = 2.924.
+\]
+故
+\[
+\hat{\pi}_A = 0.280, \qquad \hat{\pi}_B = 0.378, \qquad \hat{\pi}_C = 0.342.
+\]
+\item $x$ 增加 $1$，类别 $A$ 相对基线 $C$ 的 odds 乘以 $\e^{0.4} = 1.49$；类别 $B$ 相对基线 $C$ 的 odds 乘以 $\e^{-0.2} = 0.82$。
+\item 完整模型比约简模型少 $2$ 个参数\ExamErrata{原文为“少 $2$ 个参数”，应为“多 $2$ 个参数”}，故
+\[
+\Delta D = 138.6 - 128.8 = 9.8, \qquad \mathit{df} = 2.
+\]
+近似 $P = P(\chi_2^2 \ge 9.8) = \e^{-9.8/2} \approx 0.00745$，说明 $x$ 对名义响应的整体作用显著。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）同一批 $n = 200$ 个对象接受两种二分判断方法 $X$ 与 $Y$，配对结果如下：
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $Y = 1$ & $Y = 0$ & 合计 \\
+\midrule
+$X = 1$ & 60 & 28 & 88 \\
+$X = 0$ & 12 & 100 & 112 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*)]
+\item 估计两个边缘成功率之差 $P(X = 1) - P(Y = 1)$，并给出近似 $95\%$ Wald 置信区间。
+\item 作 McNemar 检验，给出统计量与近似 $P$ 值。
+\item 写出配对条件 logistic 模型中只由不一致对贡献的条件似然，并估计配对优势比及其 $95\%$ Wald 置信区间。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\roman*)]
+\item
+\[
+\hat{d} = \hat{P}(X = 1) - \hat{P}(Y = 1) = \frac{28 - 12}{200} = 0.080.
+\]
+配对差的方差估计为
+\[
+\widehat{\operatorname{Var}}(\hat{d}) = \frac{1}{n}\left\{\frac{n_{10} + n_{01}}{n} - \hat{d}^2\right\} = \frac{1}{200}(0.2 - 0.0064) = 0.000968,
+\]
+标准误为 $0.0311$。$95\%$ Wald 区间为
+\[
+0.080 \pm 1.96(0.0311) = [0.019, 0.141].
+\]
+\item
+\[
+W = \frac{(28 - 12)^2}{28 + 12} = 6.40.
+\]
+近似 $P = P(\chi_1^2 \ge 6.40) \approx 0.0114$，在 $5\%$ 水平下拒绝两个边缘成功率相同的原假设。
+\item 条件 logistic 中，只有不一致对提供关于 $\beta$ 的信息。若 $\beta$ 表示 $X$ 相对 $Y$ 的 log odds，则
+\[
+L_c(\beta) = \left(\frac{\e^\beta}{1 + \e^\beta}\right)^{28}\left(\frac{1}{1 + \e^\beta}\right)^{12}.
+\]
+因此
+\[
+\hat{\beta} = \log \frac{28}{12} = 0.847, \qquad \widehat{\mathrm{OR}}_{\mathrm{paired}} = \frac{28}{12} = 2.333.
+\]
+标准误为
+\[
+\widehat{\mathit{SE}}(\hat{\beta}) = \sqrt{\frac{1}{28} + \frac{1}{12}} = 0.345.
+\]
+$95\%$ Wald 区间为
+\[
+\exp\{0.847 \pm 1.96(0.345)\} = [1.187, 4.589].
+\]
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

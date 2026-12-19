@@ -1,0 +1,621 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期数理统计期末试卷}
+
+\section*{一、填空及判断题（15 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+设 $X_1,\cdots,X_n,X_{n+1} \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu,\sigma^2)$，若
+\[
+\frac{\overline{X}_n - X_{n+1}}{\sqrt{b_n \sum_{i=1}^n X_i^2 - c_n (\overline{X}_n)^2}} \sim t_{n-1}
+\]
+其中 $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$，则 $b_n = \underline{\hspace{2cm}}$，$c_n = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+答案：$b_n = \dfrac{n+1}{n(n-1)}$，$c_n = \dfrac{n+1}{n-1}$。
+
+先将分子归一化为 $N(0,1)$：
+\[
+\overline{X}_n \sim N\!\left(\mu, \frac{\sigma^2}{n}\right), \qquad \overline{X}_n - X_{n+1} \sim N\!\left(0, \frac{(n+1)\sigma^2}{n}\right)
+\]
+则
+\[
+\frac{\overline{X}_n - X_{n+1}}{\sqrt{\frac{(n+1)\sigma^2}{n}}} \sim N(0,1)
+\]
+再处理分母：
+\[
+\frac{\sum_{i=1}^n (X_i - \overline{X}_n)^2}{\sigma^2} \sim \chi^2(n-1)
+\]
+其中
+\begin{align*}
+\sum_{i=1}^n (X_i - \overline{X}_n)^2
+&= \sum_{i=1}^n X_i^2 - 2\overline{X}_n \sum_{i=1}^n X_i + n\overline{X}_n^2 \\
+&= \sum_{i=1}^n X_i^2 - n\overline{X}_n^2
+\end{align*}
+则
+\[
+\frac{\sum_{i=1}^n X_i^2 - n\overline{X}_n^2}{(n-1)\sigma^2} \sim \frac{\chi^2(n-1)}{n-1}
+\]
+也就是
+\[
+\frac{\dfrac{\overline{X}_n - X_{n+1}}{\sqrt{\frac{(n+1)\sigma^2}{n}}}}{\sqrt{\dfrac{\sum_{i=1}^n X_i^2 - n\overline{X}_n^2}{(n-1)\sigma^2}}} \sim t_{n-1}
+\]
+其中分子分母的独立性来自正态总体的 $\overline{X}_n$ 与 $S^2$ 独立\ExamNote{且 $X_{n+1}$ 与 $(X_1,\ldots,X_n)$ 独立，从而亦与 $S^2$ 独立}。
+
+化简得到
+\[
+\frac{\overline{X}_n - X_{n+1}}{\sqrt{\frac{n+1}{n(n-1)}\sum_{i=1}^n X_i^2 - \frac{n+1}{n-1}(\overline{X}_n)^2}} \sim t_{n-1}
+\]
+就有
+\[
+b_n = \frac{n+1}{n(n-1)}, \qquad c_n = \frac{n+1}{n-1}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+设 $X \sim N(\mu, 2)$，求 $\mu$ 的 $95\%$ 置信区间长度小于 $1$ 所需的最小样本量 \underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+答案：$n \ge 31$。
+
+已知方差，则置信区间为
+\[
+\left[\overline{X} - \sqrt{\frac{2}{n}}\,u_{\alpha/2},\; \overline{X} + \sqrt{\frac{2}{n}}\,u_{\alpha/2}\right]
+\]
+代入数值即得。
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干，仅保留参考答案。}
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干，仅保留参考答案。}
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干，仅保留参考答案。}
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干，仅保留参考答案。}
+\end{examq}
+\begin{examans}
+$\checkmark;\,\checkmark;\,\times$
+\end{examans}
+
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干，仅保留参考答案。}
+\end{examq}
+\begin{examans}
+样本量小导致有些格子计数小于 5。
+\end{examans}
+\end{enumerate}
+
+\section*{二、（15 分）}
+\begin{examq}
+证明来自总体分布 $U(\theta, 2\theta)$ 的 $n$ 个样本 $(X_1,\ldots,X_n)$ 的统计量 $(X_{(1)}, X_{(n)})$ 是极小充分统计量但不是完全统计量。
+\end{examq}
+\begin{examans}
+均匀总体下的充分完全统计量。
+
+通过因子分解定理说明充分统计量：根据题意有样本联合密度
+\[
+f(\bm{x};\theta) = \frac{\mathbb{I}_{\{\theta < x_i < 2\theta,\, i=1,2,\ldots,n\}}}{\theta^n} = \theta^{-n}\mathbb{I}_{\{x_{(n)}/2 < \theta < x_{(1)}\}}.
+\]
+因此由因子分解定理知 $T = (X_{(1)}, X_{(n)})$ 是 $\theta$ 的充分统计量。
+
+通过定理 2.6.2 说明极小充分统计量：对任意 $\bm{x}$ 和 $\bm{y}$，
+\[
+\frac{f(\bm{x};\theta)}{f(\bm{y};\theta)} = \frac{\mathbb{I}_{\{x_{(n)}/2 < \theta < x_{(1)}\}}}{\mathbb{I}_{\{y_{(n)}/2 < \theta < y_{(1)}\}}}
+\]
+要使得上式与 $\theta$ 无关，当且仅当
+\[
+(x_{(1)}, x_{(n)}) = (y_{(1)}, y_{(n)})
+\]
+因此由定理 2.6.2 知 $T = (X_{(1)}, X_{(n)})$ 是 $\theta$ 的极小充分统计量。
+
+构造函数或利用辅助统计量说明不完全性：
+
+法一：注意到
+\[
+\mathbb{E}_\theta[X_{(1)}] = \theta + \frac{1}{n+1}\theta = \frac{n+2}{n+1}\theta, \qquad \mathbb{E}_\theta[X_{(n)}] = \theta + \frac{n}{n+1}\theta = \frac{2n+1}{n+1}\theta,
+\]
+上式来自 $n$ 个独立同分布的 $U(0,1)$ 的次序统计量满足
+\[
+U_{(1)} \sim \beta(1,n), \qquad U_{(n)} \sim \beta(n,1).
+\]
+取 $g(x_{(1)}, x_{(n)}) = (2n+1)x_{(1)} - (n+2)x_{(n)}$，则
+\[
+\mathbb{E}_\theta[g(X_{(1)}, X_{(n)})] = 0, \qquad \forall\,\theta > 0,
+\]
+但函数 $g$ 并不几乎处处为零。因此 $(X_{(1)}, X_{(n)})$ 不是 $\theta$ 的完全统计量。
+
+法二：注意到 $X_i/\theta \sim U(1,2)$，构造辅助统计量
+\[
+T = \frac{X_{(n)}}{X_{(1)}} = \frac{X_{(n)}/\theta}{X_{(1)}/\theta},
+\]
+于是 $T$ 的分布与 $\theta$ 无关，是一个辅助统计量。因此 $(X_{(1)}, X_{(n)})$ 不是 $\theta$ 的完全统计量\ExamNote{由 Basu 定理的逆否命题：若 $(X_{(1)}, X_{(n)})$ 为完全充分统计量，则其应与任意辅助统计量独立，与非常数辅助统计量 $T$ 为其函数矛盾}。
+\end{examans}
+
+\section*{三、（15 分）}
+\begin{examq}
+设 $X$ 的概率分布为：
+\begin{center}
+\begin{tabular}{c|ccc}
+$X$ & $1$ & $2$ & $3$ \\ \hline
+$P(X)$ & $2\theta$ & $3\theta$ & $1 - 5\theta$
+\end{tabular}
+\end{center}
+取出 $20$ 个样本，其中有 $6$ 个取值为 $1$，有 $8$ 个取值为 $2$，有 $6$ 个取值为 $3$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\theta$ 的最大似然估计和矩估计，并判断该估计是否无偏；
+\item 求 $\theta$ 的一致最小方差无偏估计（UMVUE），并比较其方差与 C-R 下界。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 矩估计：根据题意有
+\[
+\mathbb{E}[X] = 1 \times 2\theta + 2 \times 3\theta + 3 \times (1 - 5\theta) = 3 - 7\theta.
+\]
+因此反解得 $\theta$ 的矩估计量为
+\[
+\hat{\theta}_M(\bm{X}) = \frac{3 - \overline{X}}{7}.
+\]
+由 $\overline{x} = \dfrac{1 \times 6 + 2 \times 8 + 3 \times 6}{20} = 2$ 知 $\theta$ 的矩估计值为
+\[
+\hat{\theta}_M(\bm{x}) = 1/7.
+\]
+而
+\[
+\mathbb{E}_\theta\!\left[\hat{\theta}_M(\bm{X})\right] = \mathbb{E}_\theta\!\left(\frac{3 - \overline{X}}{7}\right) = \frac{3 - \mathbb{E}(\overline{X})}{7} = \theta.
+\]
+所以矩估计 $\hat{\theta}_M(\bm{X})$ 是 $\theta$ 的无偏估计。
+
+最大似然估计：记 $n_j = \sum_{i=1}^n \mathbb{I}_{(X_i = j)},\; j = 1, 2, 3$。由分布列知 $\theta$ 的似然函数为
+\[
+L(\theta) = (2\theta)^{n_1}(3\theta)^{n_2}(1 - 5\theta)^{n_3} = 2^{n_1}3^{n_2}\theta^{n - n_3}(1 - 5\theta)^{n_3}.
+\]
+由对数似然方程
+\[
+\frac{\partial \log L(\theta)}{\partial \theta} = \frac{n - n_3}{\theta} - \frac{5n_3}{1 - 5\theta} = 0 \Rightarrow \theta = \frac{n - n_3}{5n}.
+\]
+经微分检验其确为似然函数的最大值点，因此 $\theta$ 的最大似然估计为
+\[
+\hat{\theta}_L(\bm{X}) = \frac{1}{5n}\sum_{i=1}^n \mathbb{I}_{(X_i \ne 3)}.
+\]
+由样本观测值知其估计值为
+\[
+\hat{\theta}_L(\bm{x}) = 0.14.
+\]
+而
+\[
+\mathbb{E}_\theta\!\left[\hat{\theta}_L(\bm{X})\right] = \mathbb{E}_\theta\!\left(\frac{1}{5n}\sum_{i=1}^n \mathbb{I}_{(X_i \ne 3)}\right) = \frac{1}{5n}\sum_{i=1}^n (5\theta) = \theta.
+\]
+所以最大似然估计 $\hat{\theta}_L(\bm{X})$ 也是 $\theta$ 的无偏估计。
+
+(2) 一致最小方差无偏估计：样本联合密度函数为
+\[
+f(\bm{x};\theta) = (2\theta)^{n_1}(3\theta)^{n_2}(1 - 5\theta)^{n_3} = 2^{n_1}3^{n_2}\theta^n \exp\!\left\{n_3 \log\frac{1 - 5\theta}{\theta}\right\}.
+\]
+自然参数空间 $\Theta^* = \{\eta : -\infty < \eta < \infty\}$ 有内点，于是 $T(\bm{X}) = n_3$ 是 $\theta$ 的充分完全统计量。从而由 Lehmann-Scheff\'e 定理知，$\hat{\theta}_L(\bm{X})$ 作为基于 $n_3$ 的无偏估计是 $\theta$ 的 UMVUE，其方差
+\[
+\operatorname{Var}_\theta\!\left[\hat{\theta}_L(\bm{X})\right] = \frac{\operatorname{Var}_\theta(I(X_1 \ne 3))}{25n} = \frac{5\theta(1 - 5\theta)}{25n} = \frac{\theta(1 - 5\theta)}{5n}.
+\]
+而 $n$ 个样本的 Fisher 信息量
+\[
+I(\theta) = -\mathbb{E}_\theta\!\left[\frac{\partial^2 \log L(\theta)}{\partial \theta^2}\right] = \mathbb{E}_\theta\!\left[\frac{n - n_3}{\theta^2} - \frac{25n_3}{(1 - 5\theta)^2}\right] = \frac{5n\theta}{\theta^2} - \frac{25n(1 - 5\theta)}{(1 - 5\theta)^2} = \frac{5n}{\theta(1 - 5\theta)}.
+\]
+\ExamErrata{原文两处减号均应为加号：$\frac{\partial^2 \log L(\theta)}{\partial \theta^2} = -\frac{n-n_3}{\theta^2} - \frac{25n_3}{(1-5\theta)^2}$，故 $I(\theta) = \mathbb{E}_\theta\!\left[\frac{n-n_3}{\theta^2} + \frac{25n_3}{(1-5\theta)^2}\right] = \frac{5n\theta}{\theta^2} + \frac{25n(1-5\theta)}{(1-5\theta)^2} = \frac{5n}{\theta(1-5\theta)}$，最终结果不变}
+
+因而 Cram\'er-Rao 下界为
+\[
+1 / I(\theta) = \operatorname{Var}_\theta\!\left[\hat{\theta}_L(\bm{X})\right],
+\]
+即一致最小方差无偏估计 $\hat{\theta}_L(\bm{X})$ 的方差达到 $\theta$ 的无偏估计方差的下界。
+\end{examans}
+
+\section*{四、（12 分）}
+\begin{examq}
+设 $(X_1,\ldots,X_m)$ 来自某总体分布；$(Y_1,\ldots,Y_n)$ 来自另外的总体分布；设 $\overline{X} = 70$，$\overline{Y} = 80$，样本容量 $n = m = 26$，样本方差 $S_1^2 = 10$，$S_2^2 = 12$。
+\begin{enumerate}[label=(\arabic*)]
+\item 假设总体服从正态分布：判断两总体方差是否相同；判断两总体均值是否相同。
+\item 若去掉正态性假设，检验两总体均值是否相同。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\ExamNote{原题未指定显著性水平与实际背景，参考解答中方差齐性检验取 $\alpha = 0.2$、均值检验取 $\alpha = 0.05$，并将两总体表述为“两班学生成绩”。}
+
+(1)
+
+i.\ 两正态总体方差齐性检验：假设检验问题为
+\[
+H_0 : \sigma_1^2 = \sigma_2^2 \longleftrightarrow H_1 : \sigma_1^2 \ne \sigma_2^2.
+\]
+取检验统计量为
+\[
+F(\bm{X}, \bm{Y}) = \frac{S_2^2}{S_1^2} \stackrel{H_0}{\sim} F_{n-1, m-1}.
+\]
+由 $F$ 检验知水平 $\alpha = 0.2$ 的检验拒绝域为
+\[
+D = \left\{(\bm{X}, \bm{Y}) : F(\bm{X}, \bm{Y}) > F_{25,25}(0.1)\text{ 或 } F(\bm{X}, \bm{Y}) < F_{25,25}(0.9) = \frac{1}{F_{25,25}(0.1)}\right\}.
+\]
+现有
+\[
+F(\bm{x}, \bm{y}) = s_2^2 / s_1^2 = 1.2 \in (1/1.68,\, 1.68)
+\]
+所以不能拒绝原假设，可认为方差齐性。
+
+ii.\ 两正态总体均值差的检验：假设检验问题为
+\[
+H_0 : \mu_1 = \mu_2 \longleftrightarrow H_1 : \mu_1 \ne \mu_2.
+\]
+由于我们认为方差齐性，所以可取检验统计量为
+\[
+T(\bm{X}, \bm{Y}) = \frac{\overline{Y} - \overline{X}}{S_w\sqrt{1/m + 1/n}} \stackrel{H_0}{\sim} t_{m+n-2}
+\]
+其中 $(m+n-2)S_w^2 = (m-1)S_1^2 + (n-1)S_2^2$。由 $t$ 检验知水平 $\alpha = 0.05$ 的检验拒绝域为
+\[
+D = \left\{(\bm{X}, \bm{Y}) : |T(\bm{X}, \bm{Y})| > t_{50}(0.025)\right\}
+\]
+现有
+\[
+T(\bm{x}, \bm{y}) = \frac{80 - 70}{\sqrt{11} \times \sqrt{1/13}} = 10.9 > 2.01
+\]
+所以拒绝原假设，认为两班学生成绩均值有显著差异。
+
+(2) 两一般总体均值差的检验：假设检验问题仍为
+\[
+H_0 : \mu_1 = \mu_2 \longleftrightarrow H_1 : \mu_1 \ne \mu_2.
+\]
+此时可用大样本检验，取检验统计量为
+\[
+Z(\bm{X}, \bm{Y}) = \frac{\overline{Y} - \overline{X}}{\sqrt{S_1^2/m + S_2^2/n}} \xrightarrow{H_0} N(0,1), \qquad \text{as } m, n \to \infty.
+\]
+由 $z$ 检验知水平 $\alpha = 0.05$ 的检验拒绝域为
+\[
+D = \left\{(\bm{X}, \bm{Y}) : |Z(\bm{X}, \bm{Y})| > u_{0.025}\right\}.
+\]
+现有
+\[
+Z(\bm{x}, \bm{y}) = \frac{80 - 70}{\sqrt{10/26 + 12/26}} = 10.9 > 1.96
+\]
+所以拒绝原假设，认为两班学生成绩均值有显著差异。
+\end{examans}
+
+\section*{五、（15 分）}
+\begin{examq}
+设有 $n$ 个样本 $(X_1,\ldots,X_n)$ 来自 $\mathrm{Beta}(2,\beta)$ 分布\ExamErrata{题干写作 $\mathrm{Beta}(2,\beta)$，但参考解答实际按伽马分布 $\Gamma(2,\beta)$（密度 $\beta^2 x\,\mathrm{e}^{-\beta x},\; x > 0$）求解}。检验假设：
+\[
+H_0 : \beta = 1 \;\leftrightarrow\; H_1 : \beta \ne 1
+\]
+求似然比检验，Wald 检验和得分检验。
+\end{examq}
+\begin{examans}
+伽马总体下的三大检验。
+
+似然比检验：由题意知似然函数
+\[
+L(\beta) = \prod_{i=1}^n \beta^2 x \exp\{-\beta x\} = \beta^{2n}\exp\!\left\{-\beta \sum_{i=1}^n x_i\right\}\prod_{i=1}^n x_i, \qquad \beta > 0
+\]
+\ExamErrata{连乘号内 $x$ 漏写下标 $i$，应为 $x_i$}
+
+由对数似然方程
+\[
+\frac{\partial \log L(\beta)}{\partial \beta} = \frac{2n}{\beta} - \sum_{i=1}^n x_i = 0 \Rightarrow \beta = \frac{2n}{\sum_{i=1}^n x_i}.
+\]
+经微分检验其确为似然函数的最大值点，因此 $\beta$ 的最大似然估计为 $\hat{\beta} = 2/\overline{X}$。于是似然比检验统计量
+\[
+\Lambda(\bm{X}) = \frac{\sup_{\beta > 0} L(\beta)}{\sup_{\beta = 1} L(\beta)} = \frac{L(\hat{\beta})}{L(1)} = \frac{(2/\overline{X})^{2n}\exp\{-2n\}}{\exp\{-\overline{X}\}} = (2/\overline{X})^{2n}\exp\{\overline{X} - 2n\}
+\]
+\ExamErrata{分母 $L(1)$ 漏写因子 $n$，应为 $\exp\{-n\overline{X}\}$，故 $\Lambda(\bm{X}) = (2/\overline{X})^{2n}\exp\{n\overline{X} - 2n\}$}
+
+由似然比检验统计量的极限分布知
+\[
+2\log \Lambda(\bm{X}) = 4n\log\frac{2}{\overline{X}} + 2\overline{X} - 4n \xrightarrow{H_0} \chi_1^2, \qquad \text{as } n \to \infty
+\]
+\ExamErrata{同上，应为 $4n\log\frac{2}{\overline{X}} + 2n\overline{X} - 4n$}
+
+因此水平为 $\alpha$ 的似然比检验的拒绝域为
+\[
+D = \left\{\bm{X} : 4n\log\frac{2}{\overline{X}} + 2\overline{X} - 4n > \chi_1^2(\alpha)\right\}.\text{\ExamErrata{同上，应为 $2n\overline{X}$}}
+\]
+
+Wald 检验：由似然函数计算 $n$ 个样本的 Fisher 信息量为
+\[
+I_n(\beta) = -\mathbb{E}_\beta\!\left[\frac{\partial^2 \log L(\beta)}{\partial \beta^2}\right] = \frac{2n}{\beta^2}
+\]
+所以 Wald 检验统计量为
+\[
+W(\bm{X}) = (\hat{\beta} - 1)^2 I_n(\hat{\beta}) = 2n(1 - 1/\hat{\beta})^2 = 2n(1 - \overline{X}/2)^2 \xrightarrow{H_0} \chi_1^2, \qquad \text{as } n \to \infty.
+\]
+因此水平为 $\alpha$ 的 Wald 检验的拒绝域为
+\[
+D = \left\{\bm{X} : 2n(1 - \overline{X}/2)^2 > \chi_1^2(\alpha)\right\}.
+\]
+
+得分检验：得分函数为
+\[
+U_n(\beta) = \frac{\partial \log L(\beta)}{\partial \beta} = \frac{2n}{\beta} - \sum_{i=1}^n x_i.
+\]
+所以得分检验统计量为
+\[
+S(\bm{X}) = [U_n(1)]^2 I_n^{-1}(1) = \left(2n - \sum_{i=1}^n X_i\right)^2 / (2n) = n(2 - \overline{X})^2 / 2 \xrightarrow{H_0} \chi_1^2, \qquad \text{as } n \to \infty.
+\]
+因此水平为 $\alpha$ 的得分检验的拒绝域为
+\[
+D = \left\{\bm{X} : n(2 - \overline{X})^2 / 2 > \chi_1^2(\alpha)\right\}.
+\]
+该形式与 Wald 检验的形式是一致的。
+\end{examans}
+
+\section*{六、（10 分）}
+\begin{examq}
+男女舒张压检测数据如下：共检测男性 $16$ 人，其中舒张压 $< 60$ 的有 $4$ 人，$> 90$ 的有 $2$ 人；共检测女性 $21$ 人，其中舒张压 $< 60$ 的有 $5$ 人，$> 90$ 的有 $2$ 人。
+
+是否能认为男女舒张压分布相同？
+\end{examq}
+\begin{examans}
+未合并列的齐性检验（酌情扣分）：首先根据题目描述写出列联表如下：
+\begin{center}
+\begin{tabular}{c|ccc|c}
+舒张压 & $< 60$ & $60 \sim 90$ & $> 90$ & 合计 \\ \hline
+男性人数 & $4$ & $10$ & $2$ & $16$ \\
+女性人数 & $5$ & $14$ & $2$ & $21$ \\ \hline
+合计 & $9$ & $24$ & $4$ & $37$
+\end{tabular}
+\end{center}
+要检验的假设为 $H_0$：男女性舒张压分布没有显著差异。取检验统计量为
+\[
+K(\bm{X}) = n\sum_{i=1}^r \sum_{j=1}^s \frac{(n_{ij} - n_{i\cdot}n_{\cdot j}/n)^2}{n_{i\cdot}n_{\cdot j}} \xrightarrow{H_0} \chi_{(r-1)(s-1)}^2, \qquad \text{as } n \to \infty.
+\]
+因此水平 $\alpha$ 的检验拒绝域为
+\[
+D = \left\{\bm{X} : K(\bm{X}) > \chi_{(r-1)(s-1)}^2(\alpha)\right\}.
+\]
+由样本观测值计算检验统计量值时，可以考虑等价形式
+\[
+K(\bm{x}) = n\left(\sum_{i=1}^r \sum_{j=1}^s \frac{n_{ij}^2}{n_{i\cdot}n_{\cdot j}} - 1\right) = 0.1040 < \chi_2^2(0.2) = 3.22.
+\]
+因此不拒绝原假设，认为男女性舒张压没有显著差异。
+
+合并列的齐性检验：由于有格子点计数过小，需要合并首尾两列得列联表如下：
+\begin{center}
+\begin{tabular}{c|cc|c}
+舒张压 & 正常 & 过低或过高 & 合计 \\ \hline
+男性人数 & $10$ & $6$ & $16$ \\
+女性人数 & $14$ & $7$ & $21$ \\ \hline
+合计 & $24$ & $13$ & $37$
+\end{tabular}
+\end{center}
+要检验的假设为 $H_0$：男女性舒张压分布没有显著差异。取检验统计量为
+\[
+K(\bm{X}) = n\sum_{i=1}^r \sum_{j=1}^s \frac{(n_{ij} - n_{i\cdot} \cdot n_{\cdot j}/n)^2}{n_{i\cdot} \cdot n_{\cdot j}} \xrightarrow{H_0} \chi_{(r-1)(s-1)}^2, \qquad \text{as } n \to \infty.
+\]
+因此水平 $\alpha$ 的检验拒绝域为
+\[
+D = \left\{\bm{X} : K(\bm{X}) > \chi_{(r-1)(s-1)}^2(\alpha)\right\}.
+\]
+由样本观测值计算检验统计量值时，可以考虑 $2 \times 2$ 列联表的等价形式
+\[
+K(\bm{x}) = \frac{n\,(n_{11}n_{22} - n_{12}n_{21})^2}{n_{1\cdot}n_{\cdot 1}n_{2\cdot}n_{\cdot 2}} = 0.0692 < \chi_1^2(0.2) = 1.64.
+\]
+因此不拒绝原假设，认为男女性舒张压没有显著差异。
+\end{examans}
+
+\section*{七、（18 分）}
+\begin{examq}
+$n$ 个样本 $(X_1,\ldots,X_n)$ 来自总体分布 $X \sim \Gamma\!\left(\alpha, \frac{1}{\theta}\right)$，其中 $\alpha$ 已知，先验密度为 $\pi(\theta) = \frac{1}{\theta}$，损失函数为
+\[
+L^2(d,\theta) = \frac{1}{\theta^2}(d - \theta)^2
+\]
+求贝叶斯解并证明其为 Minimax 解。
+\end{examq}
+\begin{examans}
+后验分布的计算：样本 $\bm{X} = (X_1,\ldots,X_n)$ 的联合概率密度函数为
+\[
+f(\bm{x}\mid\theta) = \prod_{i=1}^n \frac{1}{\theta^\alpha \Gamma(\alpha)} x_i^{\alpha - 1}\exp\!\left\{-\frac{x_i}{\theta}\right\} = \frac{\theta^{-n\alpha}}{[\Gamma(\alpha)]^n}\exp\!\left\{-\frac{1}{\theta}\sum_{i=1}^n x_i\right\}\prod_{i=1}^n x_i^{\alpha - 1}.
+\]
+因此在无信息先验 $\pi(\theta) = (1/\theta)I_{(0,\infty)}(\theta)$ 下，$\theta$ 的后验密度为
+\[
+\pi(\theta\mid\bm{x}) \propto f(\bm{x}\mid\theta)\pi(\theta) \propto \theta^{-n\alpha - 1}\exp\!\left\{-\frac{1}{\theta}\sum_{i=1}^n x_i\right\}, \qquad \theta > 0.
+\]
+添加归一化常数后可知 $\theta$ 的后验分布为
+\[
+\theta \mid \bm{X} = \bm{x} \sim \Gamma^{-1}\!\left(n\alpha,\; \sum_{i=1}^n x_i\right).
+\]
+加权平方损失下的 Bayes 估计：在加权平方损失下，$\theta$ 的 Bayes 估计为
+\[
+\hat{\theta}_B(\bm{X}) = \frac{\mathbb{E}(\theta^{-1}\mid\bm{X})}{\mathbb{E}(\theta^{-2}\mid\bm{X})} = \frac{\dfrac{n\alpha}{n\overline{X}}}{\dfrac{n\alpha(n\alpha + 1)}{(n\overline{X})^2}} = \frac{n\overline{X}}{n\alpha + 1}.
+\]
+\textbf{RK}：在矩存在的条件下有
+\begin{align*}
+X &\sim \Gamma(\alpha, \beta) & &\text{有 } \forall\, n \in \Z,\quad \mathbb{E}[X^n] = \frac{\Gamma(\alpha + n)}{\Gamma(\alpha)\beta^n} \\
+Y &\sim \Gamma^{-1}(\alpha, \beta) & &\text{有 } \forall\, n \in \Z,\quad \mathbb{E}[Y^n] = \frac{\Gamma(\alpha - n)\beta^n}{\Gamma(\alpha)}
+\end{align*}
+事实上，$\Gamma$ 分布的 $n$ 阶矩就是 $\Gamma^{-1}$ 分布的 $-n$ 阶矩。
+
+验证该 Bayes 估计为 Minimax 估计：Bayes 估计 $\hat{\theta}_B(\bm{X})$ 的风险函数，注意 $n\overline{X} = \sum_{i=1}^n X_i \sim \Gamma\!\left(n\alpha, \frac{1}{\theta}\right)$，
+\begin{align*}
+R\!\left(\hat{\theta}_B(\bm{X}), \theta\right)
+&= \mathbb{E}\!\left[\frac{(n\overline{X}/(n\alpha + 1) - \theta)^2}{\theta^2}\right] \\
+&= \frac{1}{\theta^2}\mathbb{E}\!\left(\frac{n\overline{X} + \theta}{n\alpha + 1} - \theta - \frac{\theta}{n\alpha + 1}\right)^2 \\
+&= \frac{1}{\theta^2}\left[\operatorname{Var}\!\left(\frac{n\overline{X} + \theta}{n\alpha + 1}\right) + \frac{\theta^2}{(n\alpha + 1)^2}\right] \\
+&= \frac{1}{n\alpha + 1}
+\end{align*}
+为常数，所以 $\theta$ 的 Bayes 估计 $\hat{\theta}_B(\bm{X}) = n\overline{X}/(n\alpha + 1)$ 是 $\theta$ 的 Minimax 估计\ExamNote{因 $\pi(\theta)=1/\theta$ 为广义（非正常）先验，严格证明极小极大性通常还需构造适当先验序列（如 $\theta \sim \Gamma^{-1}(\eps,\eps)$，令 $\eps \to 0^+$）验证其极限贝叶斯风险等于 $\frac{1}{n\alpha+1}$}。
+\end{examans}
+
+\section*{八、（20 分，附加题）}
+\begin{examq}
+将 Hardy-Weinberg 定律简化如下：$n$ 个样本 $(X_1,\ldots,X_n)$ 来自总体分布 $X$，设 $X$ 的概率分布为：
+\begin{center}
+\begin{tabular}{c|ccc}
+$X$ & $1$ & $2$ & $3$ \\ \hline
+$P(X)$ & $p^2$ & $2p(1-p)$ & $(1-p)^2$
+\end{tabular}
+\end{center}
+对于检验问题：
+\[
+H_0 : p \le p_0 \;\leftrightarrow\; H_1 : p > p_0
+\]
+求 UMPT。
+\end{examq}
+\begin{examans}
+先说明样本分布族是单参数指数族：样本联合概率质量函数为
+\begin{align*}
+f(\bm{x}; p)
+&= (p^2)^{n_0}\,[2p(1 - p)]^{n_1}\,[(1 - p)^2]^{n_2} \\
+&= 2^{n_1} p^{2n_0 + n_1}(1 - p)^{n_1 + 2n_2} \\
+&= 2^{n_1}(1 - p)^{2n}\exp\!\left\{(2n_0 + n_1)\log\frac{p}{1 - p}\right\}.
+\end{align*}
+这是单参数指数族，且 $Q(p) = \log\frac{p}{1 - p}$ 为 $p$ 的严格单调增函数，$T = T(\bm{X}) = 2n_0 + n_1$。
+
+根据推论 5.4.2 给出检验的 UMPT：注意到原检验问题等价于
+\[
+H_0 : \theta \le \theta_0 \longleftrightarrow H_1 : \theta > \theta_0
+\]
+其中 $\theta_0 = \log\frac{p_0}{1 - p_0}$。由推论 5.4.2 知，离散型要补上随机化常数，假设检验的 UMPT 可取为
+\[
+\phi(T) = \begin{cases}
+1, & T > c \\
+r, & T = c \\
+0, & T < c
+\end{cases}
+\]
+\begin{samepage}
+其中常数 $c$ 和 $r$ 满足条件
+\[
+c = \arg\min_{c'} \left\{\mathrm{P}_{p_0}(T > c) \le \alpha\right\}, \qquad r = \frac{\alpha - \mathrm{P}_{p_0}(T > c)}{\mathrm{P}_{p_0}(T = c)}.
+\]
+\ExamErrata{大括号内 $c$ 应为 $c'$}
+\end{samepage}
+
+确定检验函数中的常数 $c$ 和 $r$：记
+\[
+p_t = \sum_{1 \le i, j \le n,\, i + j \le n,\, 2i + j = t} \frac{n!}{i!\,j!\,(n - i - j)!}\,2^i p_0^{2i + j}(1 - p_0)^{j + 2(n - i - j)},
+\]
+\ExamErrata{求和下界应为 $0 \le i, j \le n$，且系数 $2^i$ 应为 $2^j$（对应 $n_1 = j$ 的因子 $2^{n_1}$）；事实上 $T \sim B(2n, p_0)$，故 $p_t = \binom{2n}{t}p_0^t(1 - p_0)^{2n - t}$}
+
+则
+\[
+\mathrm{P}_{p_0}(T = c) = p_c, \qquad \mathrm{P}_{p_0}(T > c) = \sum_{t = c + 1}^{n} p_t.
+\]
+\ExamErrata{求和上界应为 $2n$（因 $T = 2n_0 + n_1$ 的最大取值为 $2n$）}
+\end{examans}
+
+\end{document}

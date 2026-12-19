@@ -1,0 +1,211 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2017 年秋季学期随机过程（B）期末试卷}
+
+\section*{一、判断是非与填空（20 分）}
+
+\begin{enumerate}[label=（\arabic*）]
+
+\item
+\begin{examq}
+（每空 2 分）设 $X = \{X_n, \ge 0\}$\ExamErrata{原文漏写 $n$，应为 $\{X_n, n \ge 0\}$}为一不可约、有限（$N$ 个）状态的马氏链，且其转移概率矩阵 $P$ 为双随机的（行和与列和均为 $1$），则：
+
+\vspace{2pt}
+\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+$a.$ $X$ 的平稳分布不一定存在（\qquad）； &
+$b.$ $X$ 的平稳分布存在但不必唯一（\qquad）； \\[4pt]
+$c.$ $X$ 的平稳分布为 $\left(\frac{1}{N}, \frac{1}{N}, \dots, \frac{1}{N}\right)$（\qquad）； &
+$d.$ $X$ 的极限分布为 $\left(\frac{1}{N}, \frac{1}{N}, \dots, \frac{1}{N}\right)$（\qquad）。
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+（每空 3 分）设公路上某观察站红、黄、蓝三种颜色的汽车到达数分别是强度为 $2$、$3$ 和 $5$（辆/分钟）的泊松过程。则：
+
+\vspace{2pt}
+$a.$ 第一辆车到达的平均时间为（\qquad）；\qquad
+$b.$ 红车首先到达的概率为（\qquad）；
+
+$c.$ 在第一辆红车到达之前恰好到达 $k$ 辆非红车的概率为（\qquad）。
+\end{examq}
+
+\item
+\begin{examq}
+（3 分）有关某种商品的销售状况共有 $24$ 个季度的连续数据（$1$——畅销，$0$——滞销）：
+\begin{center}
+$1,\, 1,\, 0,\, 1,\, 0,\, 0,\, 1,\, 1,\, 1,\, 0,\, 1,\, 0,$\\[2pt]
+$1,\, 1,\, 0,\, 0,\, 1,\, 1,\, 0,\, 1,\, 0,\, 1,\, 1,\, 1,$
+\end{center}
+若该商品销售状况满足齐次马氏链，则据以上数据可估计出该马氏链的转移概率矩阵 $P$ 为（\qquad）。
+\end{examq}
+
+\end{enumerate}
+
+\section*{二、（15 分）}
+
+\begin{examq}
+设到达某计数器的脉冲数 $\{N(t), t \ge 0\}$ 是一速率为 $\lambda$ 的泊松过程，每个脉冲被记录的概率均为 $p$，且各脉冲是否被记录是相互独立的。现以 $N_1(t)$ 表示被记录的脉冲数，试求 $N_1(t)$ 的矩母函数 $g_{N_1(t)}(v)$ 以及 $EN_1(t)$、$\operatorname{Var}[N_1(t)]$ 和 $\operatorname{Cov}(N_1(s), N_1(t))$。
+\end{examq}
+
+\section*{三、（20 分）}
+
+\begin{examq}
+设马氏链 $\{X_n, n \ge 0\}$ 的转移概率矩阵为：
+\[
+P = \begin{array}{c@{\,}c}
+\begin{array}{c} 1\vphantom{\frac{1}{3}} \\[6pt] 2\vphantom{\frac{1}{3}} \\[6pt] 3\vphantom{\frac{1}{3}} \end{array} &
+\begin{pmatrix}
+\frac{1}{3} & \frac{2}{3} & 0 \\[6pt]
+\frac{1}{3} & 0 & \frac{2}{3} \\[6pt]
+0 & \frac{1}{3} & \frac{2}{3}
+\end{pmatrix}
+\end{array}
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $X_0 = 3$，试求：$\pi_i(1) = P\{X_1 = i\}$，$\pi_i(2) = P\{X_2 = i\}$（$i = 1, 2, 3$），并求：$E(X_1)$ 和 $E(X_2)$；
+\item 试求该马氏链的极限分布：$\pi_j = \lim_{n \to \infty} p_{i,j}^{(n)}$（$i, j = 1, 2, 3$）；
+\item 当初始分布 $\pi_i(0)$（$i = 1, 2, 3$）为什么分布时，该马氏链为严格平稳过程？并求此时的 $E(X_n)$。
+\end{enumerate}
+\end{examq}
+
+\section*{四、（15 分）}
+
+\begin{examq}
+把一些球逐个随机地放到 $a$ 个格子中去，若 $n$ 个球放进了 $k$ 个格子，则称系统在时刻 $n$ 的状态为 $k$。试用一马氏链 $\{X_n, n \ge 0\}$ 描述此系统，并且
+\begin{enumerate}[label=（\arabic*）]
+\item 写出该马氏链的转移概率矩阵 $P$，并讨论其状态分类；
+\item 证明过程由状态 $k$（$0 \le k \le a - 1$）出发，必然进入状态 $a$；
+\item 试求放满 $a$ 个格子的平均时间（假定 $X_0 = 0$）。
+\end{enumerate}
+\end{examq}
+
+\section*{五、（15 分）}
+
+\begin{examq}
+设有随机过程 $X(t) = A\cos(\omega_0 t + \Theta)$，其中 $\Theta$ 服从均匀分布 $U(0, 2\pi)$，$A$ 服从瑞利分布：
+\[
+A \sim f(x) = \frac{x}{\sigma^2} \exp\!\left(-\frac{x^2}{2\sigma^2}\right), \quad (x > 0)
+\]
+且 $A$ 与 $\Theta$ 独立，
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $\{X(t), t \in \R\}$ 为宽平稳过程；
+\item 试求 $\{X(t), t \in \R\}$ 的功率谱密度函数 $S(\omega)$。
+\end{enumerate}
+\end{examq}
+
+\section*{六、（15 分）}
+
+\begin{examq}
+在下列四个关于 $\omega$ 的函数中：
+\begin{align*}
+S_1(\omega) &= \frac{\omega^2 + 9}{(\omega^2 + 4)(\omega + 1)^2}, &
+S_2(\omega) &= \frac{\omega^2 + 64}{\omega^4 + 29\omega^2 + 100}, \\[6pt]
+S_3(\omega) &= \frac{\omega^2 - 4}{\omega^4 + 4\omega^2 + 3}, &
+S_4(\omega) &= \frac{\omega^2 \cos\omega}{\omega^4 + 1}.
+\end{align*}
+\begin{enumerate}[label=（\arabic*）]
+\item 哪一个可以作为一个平稳过程 $\{X(t), t \in \R\}$（均值为 $0$）的功率谱密度函数？并求其所对应的协方差函数 $R(\tau)$；
+\item 该平稳过程的均值是否具有遍历性？为什么？
+\end{enumerate}
+\end{examq}
+
+\end{document}

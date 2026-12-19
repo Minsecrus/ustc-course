@@ -1,0 +1,228 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2017 年秋季学期时间序列分析期末补考试卷}
+
+\section*{一、填空题（每题 2 分，共 25 分）}
+\ExamNote{原卷大题标题标注为“共 25 分，每题 2 分”，实际共 9 小题 17 空。}
+\begin{enumerate}
+\item
+\begin{examq}
+某一观察值序列 $t$ 期的附近观察值为 $x_{t-1} = 5$，$x_{t-1} = 5.4$，$x_t = 5.8$，$x_{t+1} = 6.2$，$x_{t+2} = 6.3$，使用 $4$ 期中心移动平均法估计 $\hat{x}_t = \underline{\hspace{2cm}}$。\ExamErrata{第一个 $x_{t-1} = 5$ 疑为 $x_{t-2} = 5$}
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathrm{ARMA}(2,1)$：$X_t = 0.5 X_{t-1} + a X_{t-2} + \epsilon_t - 0.1 \epsilon_{t-1}$，当 $a$ 满足 \underline{\hspace{3cm}} 时，模型平稳。
+\end{examq}
+
+\item
+\begin{examq}
+设随机变量 $U$ 与 $V$ 独立同分布，且二阶矩存在。令 $X_t = U + Vt,\, t \in T$，则序列 $\{X_t, t \in T\}$ 的自相关函数 $\rho(s,t) = \underline{\hspace{2.5cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathrm{AR}(p)$ 模型
+\[
+X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p} + \epsilon_t
+\]
+的传递形式为 $X_t = \mu + \sum_{k=0}^{\infty} \psi_k \epsilon_{t-k}$，则 $\sum_{k=0}^{\infty} \psi_k \left(\frac{1}{2}\right)^k = \underline{\hspace{2.5cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+写出季节模型 $\mathrm{ARIMA}(0,0,1) \times (0,0,1)_{12}$ 的表达式 \underline{\hspace{4cm}}，并计算 $\rho_1 = \underline{\hspace{1.8cm}}$，$\rho_{12} = \underline{\hspace{1.8cm}}$，$\rho_{13} = \underline{\hspace{1.8cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+某一观察值序列最后 $4$ 期的观察值为 $x_{t-3} = 5$，$x_{t-2} = 5.4$，$x_{t-1} = 5.8$，$x_t = 6.2$，使用 $4$ 期移动平均法预测 $\hat{x}_t = \underline{\hspace{2cm}}$。\ExamErrata{疑为 $\hat{x}_{t+1}$}
+\end{examq}
+
+\item
+\begin{examq}
+$X_t \sim \mathrm{ARIMA}(0,1,0)$，把 $X_t$ 称为 \underline{\hspace{2.5cm}}，其序列 $X_t$ 的自相关 $\rho(s,t)$ 为 \underline{\hspace{2.5cm}}。为了检验序列是否是此 $\mathrm{ARIMA}(0,1,0)$ 序列，我们会对序列进行 \underline{\hspace{2.5cm}} 检验。该检验的备择假设为 \underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+已知 $\mathrm{AR}(1)$ 模型：$X_t = 0.5 + 0.8 X_{t-1} + \epsilon_t,\, \epsilon_t \sim \mathrm{WN}(0, \sigma^2)$。$EX_t = \underline{\hspace{2cm}}$，自相关系数 $\rho_1 = \underline{\hspace{2cm}}$，偏相关系数 $\phi_{11} = \underline{\hspace{2cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+对于满足 $\mathrm{AR}(p)$ 模型
+\[
+X_t = \phi_0 + \phi_1 X_t + \cdots + \phi_p X_{t-p} + \epsilon_t
+\]
+的序列 $\{X_t, t = 0, \pm 1, \pm 2, \dots\}$ 来说，已知 $X_t, X_{t-1}, \dots$ 时，$\hat{X}_t$ 的预测误差 $e_t(l)$ 的均方误差 $Ee_t(l)^2$ 趋于 \underline{\hspace{2.5cm}}，$l \to \infty$。（用 $X_t$ 的协方差函数表示）\ExamErrata{式右第二项原文为 $\phi_1 X_t$，应为 $\phi_1 X_{t-1}$；$\hat{X}_t$ 疑为 $\hat{X}_{t+l}$（或 $\hat{X}_t(l)$）}
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题（每题 5 分，共 15 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+写出 $\mathrm{GARCH}(p,q)$ 模型。
+\end{examq}
+
+\item
+\begin{examq}
+写出 $\mathrm{ARIMA}(1,1,1)$ 模型。
+\end{examq}
+
+\item
+\begin{examq}
+写出平稳过程的定义。
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（每题 15 分，共 60 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+考虑如下的时间序列模型 $\mathrm{ARMA}(1,2)$
+\[
+X_t = 0.8 X_{t-1} + \epsilon_t + 0.7 \epsilon_{t-1} + 0.6 \epsilon_{t-2}, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2),
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 写出 $k$ 阶自相关系数 $\rho_k,\, k \ge 0$ 满足的递推式。
+\item 写出该模型的简便形式，并说明该序列的平稳性和可逆性。
+\item 如果是平稳的，写出该模型的传递形式。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设时间序列 $\{X_t\}$ 来自 $\mathrm{ARMA}(2,1)$ 过程，满足
+\[
+(1 - L + 0.5 L^2) X_t = (1 + 0.4 L) \epsilon_t.
+\]
+其中 $\{\epsilon_t\}$ 是白噪声序列，并且 $E\epsilon_t = 0,\, \mathrm{Var}(\epsilon_t) = \sigma^2$。判断该过程的平稳可逆性。
+\end{examq}
+
+\item
+\begin{examq}
+下列样本的自相关系数和偏相关系数是基于零均值的平稳序列（样本量为 $500$）计算得到的，样本方差为 $2.997$。
+
+\begin{tabular}{@{}l@{\;}*{11}{r}@{}}
+ACF:  & 0.340; & 0.321; & 0.370; & 0.106; & 0.139; & 0.171; & 0.081; & 0.049; & 0.124; & 0.088; & 0.009 \\
+PACF: & 0.340; & 0.494; & 0.058; & 0.086; & 0.040; & 0.008; & 0.063; & 0.025; & 0.030; & 0.032; & 0.038
+\end{tabular}
+
+根据所给的信息，给出模型的初步确定，并且根据自己得到的模型给出相应的参数估计，要求写出计算过程。
+\end{examq}
+
+\item
+\begin{examq}
+考虑 $\mathrm{ARMA}(1,1)$ 序列
+\[
+X_t = \theta_0 + \theta_1 X_{t-1} + \epsilon_t + \theta_2 \epsilon_{t-1}, \quad \epsilon_t \sim \mathrm{WN}(0,1),
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 参数 $\theta_0, \theta_1, \theta_2$ 满足什么条件序列是平稳可逆的序列？
+\item 求 $\theta_0, \theta_1, \theta_2$ 的矩估计，给出推导过程。
+\item 给定时间序列 $\{X_t, t \le T\}$，给出均方误差最小准则的 $k$ 步线性预测 $\hat{X}_{T+k}$。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

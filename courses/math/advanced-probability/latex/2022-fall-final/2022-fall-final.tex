@@ -1,0 +1,164 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2022 年秋季学期高等概率论期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\ExamNote{作业一第 5 题}
+
+设 $\mathcal{C}$ 为 $\Omega$ 上的某些集类，则对任意 $A \subset \Omega$ 定义：
+\[
+A \cap \mathcal{C} = \{A \cap B;\, B \in \mathcal{C}\}
+\]
+记 $\sigma_A(A \cap \mathcal{C})$ 为 $A \cap \mathcal{C}$ 在 $A$ 上生成的 $\sigma$ 代数，证明：
+\[
+\sigma_A(A \cap \mathcal{C}) = A \cap \sigma(\mathcal{C})
+\]
+\end{examq}
+
+\item
+\begin{examq}
+\ExamNote{作业二第 13 题}
+
+设 $X$ 为只取正整数值的可积随机变量。证明：
+\[
+\mathbb{E}[x] = \sum_{n=1}^{\infty} \mathbb{P}(X \ge n)
+\]
+如果 $X$ 仅是非负可积的随机变量，则有
+\[
+\mathbb{E}[x] = \int_0^{\infty} (1 - F(x))\dd x
+\]
+其中 $F(x)$，$x > 0$，是 $X$ 的分布函数。\ExamErrata{以上两式左端的 $x$ 均应为随机变量 $X$}
+\end{examq}
+
+\item
+\begin{examq}
+\ExamNote{作业四第 9 题}
+
+设 $X \in L_2(\Omega, \mathcal{F}, \mathbb{P})$，定义条件方差 $\operatorname{Var}(X \mid \mathcal{G}) := \mathbb{E}[(X - \mathbb{E}[X \mid \mathcal{G}])^2]$\ExamErrata{定义右端漏写条件 $\mid \mathcal{G}$，标准定义为 $\operatorname{Var}(X \mid \mathcal{G}) := \mathbb{E}[(X - \mathbb{E}[X \mid \mathcal{G}])^2 \mid \mathcal{G}]$}，其中 $\mathcal{G} \subset \mathcal{F}$ 是任意 $\sigma$ 代数。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $\operatorname{Var}(X) = \mathbb{E}[\operatorname{Var}(x \mid \mathcal{G})] + \operatorname{Var}(\mathbb{E}[X \mid \mathcal{G}])$
+\item 如果 $\sigma$ 代数 $\mathcal{G}_1 \subset \mathcal{G}_2 \subset \mathcal{F}$，则 $\mathbb{E}[\operatorname{Var}(x \mid \mathcal{G}_2)] \le \mathbb{E}[\operatorname{Var}(x \mid \mathcal{G}_1)]$\ExamErrata{(1)(2) 中 $\operatorname{Var}(x \mid \cdot)$ 内的 $x$ 均应为随机变量 $X$}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\ExamNote{就这道不是作业题}
+
+$X, X_n$ 为 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的随机变量。证明 $X_n \xrightarrow{L_1} X$ 等价于：
+\[
+\limsup_{A \in \mathcal{F}} \left|\int X_n \dd\mathbb{P} - \int X \dd\mathbb{P}\right| \to 0
+\]
+\ExamErrata{原式积分域漏写 $A$，且 $\limsup_{A \in \mathcal{F}} \cdots \to 0$ 混用了极限与上确界记号；应为 $\lim_{n \to \infty} \sup_{A \in \mathcal{F}} \left|\int_A X_n \dd\mathbb{P} - \int_A X \dd\mathbb{P}\right| = 0$，且隐含 $X, X_n \in L_1$}
+\end{examq}
+
+\item
+\begin{examq}
+\ExamNote{作业四第 3 题 + 作业五第 17 题}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $X_1, \dots, X_n$ 是一列 i.i.d.\ 的随机变量，令 $S_n = \sum_{i=1}^n X_i$，求 $\mathbb{E}[X_j \mid S_n]$，$j = 1, 2, \dots, n$。
+\item 同（1），证明若 $\mathbb{E}[X_1]$ 存在，则 $\{S_n\}_{n \in \N}$ 一致可积。\ExamErrata{此处疑漏除数 $n$，经典结论为 $\{S_n / n\}_{n \in \N}$ 一致可积；且（1）（2）均需 $\mathbb{E}[|X_1|] < \infty$}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

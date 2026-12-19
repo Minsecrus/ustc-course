@@ -1,0 +1,150 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年秋季学期广义相对论期末试卷（回忆版，AI 重构）}
+
+\ExamRecallNote{本卷根据评课社区回忆内容结合课程讲义由 AI（Gemini 3）重构生成，并非真题原卷。}
+
+\section*{一、解答题}
+\begin{examq}
+2022 年，事件视界望远镜（EHT）发布了银河系中心黑洞 Sgr A* 的首张照片（如下图所示）。已知 Sgr A* 的质量约为 $M = 4 \times 10^6 M_\odot$，距离地球约为 $D = 8\,\mathrm{kpc}$。
+
+\begin{center}
+\includegraphics[width=0.38\textwidth]{fig_01.png}\par\smallskip
+{\small 图 1：银河系中心超大质量黑洞 Sgr A* 的影像}
+\end{center}
+
+请回答以下问题：
+
+\subsection*{第一部分：史瓦西黑洞（Schwarzschild Black Hole）}
+假设 Sgr A* 是一个不带自转的史瓦西黑洞。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出史瓦西黑洞的\textbf{视界半径}（Schwarzschild Radius）$R_s$ 的表达式（用 $G, M, c$ 表示），并估算其数值（以太阳半径或天文单位为参考，数量级正确即可）。
+\item 即使黑洞不发光，我们也能看到一个明亮的光环（光子层）包围着中心的暗区（黑洞阴影）。计算史瓦西黑洞的\textbf{黑洞阴影}（Black Hole Shadow）在无穷远处观测者眼中的视半径 $b_{\mathrm{shadow}}$。（提示：利用光子在有效势中的临界碰撞参数 $b_c = 3\sqrt{3}M$）。\ExamNote{此处提示采用自然单位制 $G = c = 1$。}
+\item 考虑引力红移效应。若一个发射源静止在 $r = 4GM/c^2$ 处发射频率为 $\nu_e$ 的光子，求无穷远处观测者接收到的频率 $\nu_\infty$ 与 $\nu_e$ 的比值。
+\item 假设有物质通过吸积盘落入黑洞。在史瓦西度规下，最内稳定圆轨道（ISCO）位于 $r_{\mathrm{ISCO}} = 6GM/c^2$。若粒子从无穷远静止开始下落，盘旋至 ISCO 处并将结合能全部释放，计算该过程的\textbf{质能转化效率} $\eta$。（已知 ISCO 处粒子的比能量为 $E/m = \sqrt{8/9}$）。\ExamNote{此处比能量取 $c = 1$；恢复 $c$ 时应为 $E/(mc^2) = \sqrt{8/9}$。}
+\end{enumerate}
+
+\subsection*{第二部分：克尔黑洞（Kerr Black Hole）}
+实际上，天体通常具有角动量。现在假设 Sgr A* 是一个旋转的克尔黑洞，角动量为 $J$。
+\begin{enumerate}[label=(\arabic*),resume]
+\item 写出克尔黑洞事件视界半径 $r_+$ 的表达式（用 $M$ 和单位质量角动量 $a = J/M$ 表示）。\ExamNote{此处采用自然单位制 $G = c = 1$。}
+\item 什么是\textbf{极限克尔黑洞}（Extreme Kerr Black Hole）？此时自转参量 $a$ 满足什么条件？其视界半径是多少？
+\item 简述与史瓦西黑洞相比，快速旋转的克尔黑洞的阴影形状会发生什么定性的变化？（提示：考虑参考系拖曳效应及多普勒效应导致的亮度不对称）。
+\end{enumerate}
+
+\subsection*{第三部分：引力波辐射（Gravitational Waves）}
+现在考虑一个理想化的模型：在 Sgr A* 黑洞（视为中心固定的大质量质点 $M$）周围，有三个质量均为 $m$ 的气体云团（视为质点，且 $m \ll M$）。这三个云团分布在一个\textbf{等边三角形}的三个顶点上，且该等边三角形的中心即为黑洞。系统在同一平面内绕黑洞作圆周运动，云团到黑洞的距离均为 $R$。
+\begin{enumerate}[label=(\arabic*),resume]
+\item 根据广义相对论，引力波辐射主要源于质量分布的四极矩变化。请解释：为什么一个轴对称的物体（如完美的球体或椭球体）绕其对称轴旋转时，\textbf{不会}产生引力波辐射？
+\item 利用牛顿力学（或史瓦西度规的弱场近似），写出这三个云团绕黑洞运动的角速度 $\omega$。（提示：需考虑中心黑洞的引力以及三个云团之间的互引力，若 $m \ll M$，可忽略云团间互引力做近似，或者列出完整表达式）。
+\item 建立合适的坐标系（如令黑洞位于原点，云团在 $xy$ 平面内）。写出该三质点系统的质量四极矩张量 $Q_{ij} = \sum m(3x_i x_j - r^2 \delta_{ij})$ 的表达式。
+\item 根据四极辐射公式 $P = \dfrac{G}{5c^5}\langle \dddot{Q}_{ij}\dddot{Q}^{ij}\rangle$，计算该系统辐射的\textbf{引力波功率 $P$ 以及引力波振幅}。\ExamErrata{与 (10) 中 $Q_{ij} = \sum m(3x_i x_j - r^2\delta_{ij})$ 的定义（约化四极矩的 $3$ 倍）配套时，系数应为 $\dfrac{G}{45c^5}$；若保留 $\dfrac{G}{5c^5}$，则 (10) 中应定义为 $Q_{ij} = \sum m\bigl(x_i x_j - \tfrac{1}{3}r^2\delta_{ij}\bigr)$。}
+
+（提示：利用三角函数求和性质：$\displaystyle\sum_{n=0}^{2} \cos[2(\omega t + 2\pi n/3)] = ?$）
+\end{enumerate}
+
+\subsection*{第四部分：总结与展望}
+\begin{enumerate}[label=(\arabic*),resume]
+\item 结合第一张黑洞照片（EHT）以及上述物理知识，简要谈谈你对“黑洞不仅是数学解，而是真实存在的物理实体”的理解。
+\end{enumerate}
+\end{examq}
+
+\end{document}

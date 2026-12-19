@@ -1,0 +1,310 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2026 年春季学期复分析期中试卷（韦勇班）}
+
+\noindent 注：$B(z_0,r)=\{z\in\C,\,|z-z_0|<r\}$ 指的是圆心在 $z_0$，半径为 $r$ 的圆盘。
+
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设 $f(z)$ 是一个整函数，假设存在正实数 $A$、$B$ 和 $a$，使得对 $|z|$ 足够大时，有 $|f(z)|\le A+B|z|^a$。证明 $f(z)$ 是一个次数不超过 $[a]$ 的多项式。
+\end{examq}
+\begin{examans}
+设 $f$ 在 $\C$ 上的幂级数展开为 $\displaystyle f(z)=\sum_{n=0}^{\infty} a_n z^n$。由 Cauchy 不等式，对足够大的 $r>0$，
+\[
+|a_n| = \frac{1}{n!}|f^{(n)}(0)| \le \frac{\max_{|z|=r}|f(z)|}{r^n} \le \frac{A+Br^a}{r^n}.
+\]
+若 $n>a$，让 $r\to\infty$，可得 $a_n=0$。故 $f$ 是次数不超过 $[a]$ 的多项式。
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）已知 $\int_{-\infty}^{\infty}\e^{-\pi x^2}\dd x=1$。用复分析方法证明 $\e^{-\pi x^2}$ 是其自身的傅里叶变换，即对 $\forall\,\xi\in\R$，
+\[
+\e^{-\pi\xi^2} = \int_{-\infty}^{\infty} \e^{-\pi x^2}\e^{-2\pi\ii x\xi}\dd x.
+\]
+（提示：考虑顶点为 $-R, R, R+\ii\xi, -R+\ii\xi$ 的矩形围道，对函数 $\e^{-\pi z^2}$ 应用 Cauchy 积分定理）
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  >=Stealth,
+  axis/.style={->, line width=0.55pt},
+  contour/.style={
+    line width=0.75pt,
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position 0.5 with {\arrow{>[length=4.5pt,width=3.5pt]}}
+    }
+  }
+]
+  % Axes
+  \draw[axis] (-4.4,0) -- (4.3,0);
+  \draw[axis] (0,-0.55) -- (0,2.75);
+
+  % Rectangle contour segments with counterclockwise arrows
+  \draw[contour] (-2.7,0) -- (0,0);
+  \draw[contour] (0,0) -- (2.7,0);
+  \draw[contour] (2.7,0) -- (2.7,1.85);
+  \draw[contour] (2.7,1.85) -- (0,1.85);
+  \draw[contour] (0,1.85) -- (-2.7,1.85);
+  \draw[contour] (-2.7,1.85) -- (-2.7,0);
+
+  % Labels
+  \node[below] at (-2.7,-0.06) {$-R$};
+  \node[below left] at (-0.02,-0.02) {$0$};
+  \node[below] at (2.7,-0.06) {$R$};
+  \node[above] at (-2.7,1.92) {$-R+\ii\xi$};
+  \node[above] at (2.7,1.92) {$R+\ii\xi$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+当 $\xi=0$ 时，结论即为已知公式。设 $\xi>0$，考虑整函数 $F(z)=\e^{-\pi z^2}$。取顶点为 $-R, R, R+\ii\xi, -R+\ii\xi$ 的矩形围道 $Q_R$。由 Cauchy 积分定理，
+\[
+\int_{\partial Q_R} \e^{-\pi z^2}\dd z = 0.
+\]
+让 $R\to\infty$，底边积分趋于 $1$。右边竖边的积分满足
+\[
+\left|\int_0^\xi \e^{-\pi(R+\ii y)^2}\ii\dd y\right| \le \xi\e^{-\pi R^2+\pi\xi^2} \to 0,\quad \text{as } R\to\infty
+\]
+左边竖边同理趋于 $0$。顶边积分为
+\[
+\int_R^{-R} \e^{-\pi(x+\ii\xi)^2}\dd x = -\e^{\pi\xi^2}\int_{-R}^R \e^{-\pi x^2}\e^{-2\pi\ii x\xi}\dd x.
+\]
+令 $R\to\infty$，得到
+\[
+0 = 1 - \e^{\pi\xi^2}\int_{-\infty}^{\infty}\e^{-\pi x^2}\e^{-2\pi\ii x\xi}\dd x.
+\]
+因此
+\[
+\int_{-\infty}^{\infty}\e^{-\pi x^2}\e^{-2\pi\ii x\xi}\dd x = \e^{-\pi\xi^2}.
+\]
+当 $\xi<0$ 时，取下半平面的矩形，证明相同。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $f\in H(B(0,1))\cap C(\overline{B(0,1)})$，且对任意 $|z|=1$，有 $|f(z)|=1$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明若 $f$ 在 $B(0,1)$ 中没有零点，则 $f$ 为常数。
+\item 证明 $f$ 在 $B(0,1)$ 中的零点个数有限。记所有零点为 $a_1,\dots,a_m$，按重数计数（即零点总个数为 $m$，一个 $k$ 阶零点按 $k$ 个重合的零点计数），并证明存在 $\theta\in\R$，使得
+\[
+f(z) = \e^{\ii\theta}\prod_{j=1}^{m}\frac{a_j-z}{1-\overline{a_j}z}.
+\]
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 由最大模原理，$|f(z)|\le 1,\ \forall\, z\in B(0,1)$。又因为 $f$ 在 $B(0,1)$ 中无零点，故 $1/f\in H(B(0,1))$，并且 $1/f\in C(\overline{B(0,1)})$。再次由最大模原理，$|1/f(z)|\le 1,\ \forall\, z\in B(0,1)$。于是 $|f(z)|=1$ 对所有 $z\in B(0,1)$ 成立。因此最大模在内部取到，$f$ 必为常数。
+\item 首先由零点的孤立性以及 $f$ 在 $B(0,1)$ 边界上非零，知 $f$ 在 $B(0,1)$ 中的零点个数有限。记为 $a_1,\dots,a_m$，此处我们约定 $k$ 重零点为 $k$ 个重合的一阶零点。令
+\[
+\varphi(z) = \prod_{j=1}^{m}\frac{a_j-z}{1-\overline{a_j}z}.
+\]
+则 $\varphi$ 在 $B(0,1)$ 中的零点与 $f$ 的零点完全相同，且重数相同，并且 $|\varphi(z)|=1$ 对 $|z|=1$ 成立。于是 $h(z)=f(z)/\varphi(z)\in H(B(0,1))\cap C(\overline{B(0,1)})$ 且在 $B(0,1)$ 中无零点。在边界 $|z|=1$ 上，也有 $|h(z)|=1$。由 (a)，$h$ 必为常数。因此存在 $\theta\in\R$，$f(z)=\e^{\ii\theta}\varphi(z)$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $\varphi:[0,1]\to\C$ 连续。对 $z\in B(0,1)$，定义 $\displaystyle F(z)=\int_0^1 \frac{\varphi(t)}{1-tz}\dd t$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $F$ 在 $B(0,1)$ 上连续。
+\item 设 $\gamma\subset B(0,1)$ 是任意可求长闭曲线。证明 $\displaystyle\int_\gamma F(z)\dd z=0$，并由此说明 $F$ 在 $B(0,1)$ 全纯。
+\item 证明 $F$ 在 $0$ 处有幂级数展开 $\displaystyle F(z)=\sum_{n=0}^{\infty} a_n z^n,\ |z|<1$，并写出 $a_n$ 的表达式。
+\item 当 $\varphi(t)\equiv 1$ 时，证明 $\displaystyle F(z)=\sum_{n=0}^{\infty}\frac{z^n}{n+1},\ |z|<1$，并说明该幂级数的收敛半径为 $1$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 对任意 $z_0\in B(0,1)$，取 $0<r<1$ 使得 $|z_0|<r$。对任意 $|z|\le r$，
+\[
+|F(z)-F(z_0)| \le \int_0^1 \varphi(t)\frac{t|z-z_0|}{|1-tz||1-tz_0|}\dd t \le \frac{\max_{t\in[0,1]}\varphi(t)}{(1-r)^2}|z-z_0|
+\]
+（原文如此，此处 $\varphi(t)$ 漏写绝对值）。因此 $F$ 在 $z_0$ 处连续，由 $z_0$ 任意性，$F$ 在 $B(0,1)$ 上连续。
+\item 设 $\gamma\subset B(0,1)$ 为任一可求长闭曲线。由紧性，可取 $r<1$ 使得 $\gamma\subset B(0,r)$。对 $\forall\, z\in\gamma$，$t\in[0,1]$，
+\[
+\left|\frac{\varphi(t)}{1-tz}\right| \le \frac{1}{1-r}\max_{t\in[0,1]}\varphi(t)
+\]
+一致有界（原文如此，此处 $\varphi(t)$ 漏写绝对值），所以可交换积分次序：
+\[
+\int_\gamma F(z)\dd z = \int_\gamma \int_0^1 \frac{\varphi(t)}{1-tz}\dd t\dd z = \int_0^1 \varphi(t)\left(\int_\gamma \frac{1}{1-tz}\dd z\right)\dd t.
+\]
+对每个 $t\in[0,1]$，函数 $z\mapsto (1-tz)^{-1}$ 在 $B(0,1)$ 中全纯，由 Cauchy 积分定理可得 $\displaystyle\int_\gamma \frac{1}{1-tz}\dd z=0$。因此 $\displaystyle\int_\gamma F(z)\dd z=0$。再由 Morera 定理，$F\in H(B(0,1))$。
+\item 当 $|z|<1$ 时，$\displaystyle\frac{1}{1-tz}=\sum_{n=0}^{\infty} t^n z^n$。若 $|z|\le r<1$，则 $\displaystyle\sum_{n=0}^{\infty}|t^n z^n|\le \sum_{n=0}^{\infty} r^n<\infty$，级数一致收敛，所以可逐项积分：
+\[
+F(z) = \int_0^1 \varphi(t)\sum_{n=0}^{\infty} t^n z^n\dd t = \sum_{n=0}^{\infty}\underbrace{\left(\int_0^1 \varphi(t)t^n\dd t\right)}_{a_n} z^n.
+\]
+\item 当 $\varphi\equiv 1$ 时，$\displaystyle a_n=\int_0^1 t^n\dd t=\frac{1}{n+1}$。因此 $\displaystyle F(z)=\sum_{n=0}^{\infty}\frac{z^n}{n+1},\ |z|<1$。由于 $\displaystyle\lim_{n\to\infty}\left(\frac{1}{n+1}\right)^{1/n}=1$，故收敛半径为 $1$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设 $P(z)=z^7-5z^3+z-1$。求 $P$ 在环域 $D_1=\left\{z\in\C,\,\frac{1}{4}<|z|<1\right\}$ 和 $D_2=\{z\in\C,\,1<|z|<2\}$ 中的零点个数分别为多少。
+\end{examq}
+\begin{examans}
+在 $|z|=1/4$ 上，取主项 $-1$。有
+\[
+|z^7-5z^3+z| \le \left(\frac{1}{4}\right)^7 + 5\left(\frac{1}{4}\right)^3 + \frac{1}{4} < 1.
+\]
+由 Rouch\'e 定理，$P$ 与常数 $-1$ 在 $|z|<1/4$ 中零点个数相同，为 $0$。
+
+在 $|z|=1$ 上，取主项 $-5z^3$。有
+\[
+|z^7+z-1| \le 1+1+1 = 3 < 5 = |-5z^3|.
+\]
+由 Rouch\'e 定理，$P$ 与 $-5z^3$ 在 $|z|<1$ 中零点个数相同，为 $3$。
+
+在 $|z|=2$ 上，取主项 $z^7$。有
+\[
+|-5z^3+z-1| \le 5\cdot 2^3 + 2 + 1 = 43 < 128 = |z^7|.
+\]
+由 Rouch\'e 定理，$P$ 与 $z^7$ 在 $|z|<2$ 中零点个数相同，为 $7$。$P$ 在三条圆周上均无零点。因此 $P$ 在 $D_1$ 中有 $3-0=3$ 个零点，在 $D_2$ 中有 $7-3=4$ 个零点。
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）对 $|a|<1$，已知 $\varphi_a(z)=\dfrac{a-z}{1-\overline{a}z}$ 是 $B(0,1)$ 的全纯自同构。
+\begin{enumerate}[label=(\alph*)]
+\item 证明对任意 $z\in B(0,1)$，有 $\varphi_a\circ\varphi_a(z)=z$。
+\item 设 $f:B(0,1)\to B(0,1)$ 全纯。应用 Schwarz 引理证明 Schwarz--Pick 不等式：
+\[
+\left|\frac{f(a)-f(z)}{1-\overline{f(a)}f(z)}\right| \le \left|\frac{a-z}{1-\overline{a}z}\right|,\qquad z,a\in B(0,1).
+\]
+\item 设 $f:B(0,1)\to B(0,1)$ 全纯，并且 $f$ 有两个不同的不动点。证明 $f(z)\equiv z$。
+\item 设 $f:B(0,1)\to B(0,1)$ 全纯，且 $f(0)=0,\,f'(0)=0$。证明对任意 $z\in B(0,1)$，均有 $|f(z)|\le |z|^2$。如果存在 $z_0\in B(0,1)\setminus\{0\}$，使得 $|f(z_0)|=|z_0|^2$，证明存在实数 $\theta$，使得 $f(z)=\e^{\ii\theta}z^2$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 直接计算得
+\[
+\varphi_a\circ\varphi_a(z) = \frac{a-\frac{a-z}{1-\bar{a}z}}{1-\bar{a}\frac{a-z}{1-\bar{a}z}} = z
+\]
+且满足 $\varphi_a(0)=a,\,\varphi_a(a)=0$。
+\item 令 $g(\omega)=\varphi_{f(a)}\circ f\circ\varphi_a(\omega)$。则 $g:B(0,1)\to B(0,1)$ 全纯，且 $g(0)=\varphi_{f(a)}(f(a))=0$。由 Schwarz 引理，$|g(w)|\le |w|,\,w\in B(0,1)$。取 $w=\varphi_a(z)$，利用 $\varphi_a\circ\varphi_a(z)=z$，得
+\[
+|\varphi_{f(a)}(f(z))| \le |\varphi_a(z)|,
+\]
+即为所求不等式。
+\item 设两个不同不动点为 $a,b\in B(0,1)$，$a\neq b$。令 $g=\varphi_a\circ f\circ\varphi_a$。则 $g:B(0,1)\to B(0,1)$ 全纯，且 $g(0)=0$。令 $c=\varphi_a(b)\neq 0$。因为 $f(b)=b$，所以 $g(c)=c$。由 Schwarz 引理的等号情形，
+\[
+g(\omega) = \e^{\ii\theta}\omega,\qquad \forall\,\omega\in B(0,1).
+\]
+再由 $g(c)=c$ 且 $c\neq 0$，得 $\e^{\ii\theta}=1$，故 $g(\omega)=\omega$。因此 $f(z)\equiv z$。
+\item 仿照 Schwarz 引理的证明，由 $f(0)=0,\,f'(0)=0$，$f$ 在 $B(0,1)$ 内幂级数展开为
+\[
+f(z) = f(0) + f'(0)z + \frac{1}{2}f''(0)z^2 + \cdots = z^2 g(z),\qquad z\in B(0,1)
+\]
+其中 $g(z)$ 在 $B(0,1)$ 上全纯，取 $0<r<1$，当 $|z|=r$ 时，
+\[
+|g(z)| = \frac{|f(z)|}{|z|^2} \le \frac{1}{r^2}.
+\]
+由最大模原理，在 $B(0,r)$ 内也有 $|g(z)|\le 1/r^2$。让 $r\to 1$，即得 $|g(z)|\le 1,\,z\in B(0,1)$。因此对任意 $z\in B(0,1)$，均有 $|f(z)|\le |z|^2$。若存在 $z_0\neq 0$ 使得 $|f(z_0)|=|z_0|^2$，则全纯函数 $g(z)$ 在内部取到最大模，从而存在实数 $\theta$，使得 $g(z)=\e^{\ii\theta}$。因此 $f(z)=z^2g(z)=\e^{\ii\theta}z^2$。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\end{document}

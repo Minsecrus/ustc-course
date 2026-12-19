@@ -67,12 +67,12 @@ def lint(tex: Path, do_compile=False):
     res['has_answers'] = has_answers(s)
     if re.search(r'\\section\*?\{\s*(?:参考)?(?:解答|答案)', body):
         res['problems'].append('separate 参考解答/答案 section found: answers must be interleaved per question in examans')
-    head = b[:1600]
-    # look only before first enumerate item / section with number
+    # look only before the first examq block (avoid matching legitimate question text)
+    mq = re.search(r'^\\begin\{examq\}', b, re.M)
+    head = b[:mq.start()] if mq else b[:1600]
     for pat, msg in HEAD_BANNED:
         if re.search(pat, head):
-            # allow 得分 inside score tables of questions far below? restrict to first 600 chars for 得分
-            if msg.startswith('卷首含"得分"') and not re.search(pat, b[:700]):
+            if msg.startswith('卷首含"得分"') and not re.search(pat, head[:700]):
                 continue
             res['problems'].append(msg)
     n_inc = len(re.findall(r'\\includegraphics', body))
@@ -86,8 +86,9 @@ def lint(tex: Path, do_compile=False):
             cand = [tex.parent / f] + [tex.parent / (f + e) for e in ('.png', '.jpg', '.jpeg', '.pdf')]
             if not any(c.exists() for c in cand):
                 res['problems'].append(f'includegraphics target missing: {f}')
-    if '原卷字迹不清' in body:
-        res['warnings'].append('contains 原卷字迹不清 markers: %d' % body.count('原卷字迹不清'))
+    n_illeg = body.count('原卷字迹不清') + len(re.findall(r'\\ExamIllegible(?![A-Za-z])', body))
+    if n_illeg:
+        res['warnings'].append('contains 原卷字迹不清 markers: %d' % n_illeg)
     if do_compile:
         sys.path.insert(0, str(ROOT / 'scripts'))
         from build_unit import build

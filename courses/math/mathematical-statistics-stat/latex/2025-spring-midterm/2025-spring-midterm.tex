@@ -1,0 +1,474 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期数理统计期中试卷}
+
+\section*{一、填空选择题（每空 2 分）}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+设 $X_1, X_2, \dots, X_n, X_{n+1}$ 为来自同一正态总体的一组简单随机样本，且记 $\overline{X} = \frac{1}{n}\sum_{i=1}^{n} X_i$ 及 $S^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \overline{X})^2$．若统计量 $c_n(X_{n+1} - \overline{X})/S$ 服从 $t$ 分布，则常数 $c_n = \underline{\hspace{2cm}}$，$t$ 分布的自由度为 \underline{\hspace{2cm}}，且与 $\sum_{i=1}^{n+1} X_i$ 的相关系数为 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+答案：$\sqrt{\dfrac{n}{n+1}}$；$n-1$；$0$．\ExamNote{因 $t$ 分布对称，参考解答写为 $(\pm)\sqrt{\frac{n}{n+1}}$；$n-1$；$0$，即取负号亦成立。}
+
+首先对于正态分布，$\overline{X}$ 与 $S^2$ 是独立的，这说明了 $t$ 分布的分子分母的独立性．\ExamNote{同时 $X_{n+1}$ 与 $(X_1,\dots,X_n)$ 独立，故 $X_{n+1}-\overline{X}$ 与 $S^2$ 独立。}
+
+由 $t$ 分布的定义：
+\begin{equation*}
+t_{n-1} = \frac{N(0,1)}{\sqrt{\dfrac{\chi^2(n-1)}{n-1}}} \tag{1}
+\end{equation*}
+再有
+\begin{align*}
+\frac{(n-1)S^2}{\sigma^2} &\sim \chi^2(n-1) \tag{2} \\
+X_{n+1} - \overline{X} \sim N(\mu, \sigma^2) - N\!\left(\mu, \frac{\sigma^2}{n}\right) &= N\!\left(0, \frac{n+1}{n}\sigma^2\right) \tag{3}
+\end{align*}
+(3) 式来自两个变量的独立性．则
+\begin{equation*}
+\sqrt{\frac{n}{n+1}}\,(X_{n+1} - \overline{X})/S \sim t_{n-1} \tag{4}
+\end{equation*}
+特别的，正负号来自 $t$ 分布是对称的（没有负号也没算错）．
+
+数理统计涉及独立性的几乎只有 Basu 定理一个，猜测它们独立，即相关系数为 $0$．把 $(X_1, \dots, X_{n+1})$ 视为样本，则由于指数族的性质，关于 $\lambda$ \ExamErrata{原文参数记号误写为 $\lambda$，固定 $\sigma^2$ 时应为正态总体均值 $\mu$} 有充分完全统计量 $T = \sum_{i=1}^{n+1} X_i$．我们不考虑常数部分，则
+\begin{equation*}
+\frac{(X_{n+1}) - (\overline{X})}{S} = \frac{(X_{n+1} - \mu) - (\overline{X} - \mu)}{S} \tag{5}
+\end{equation*}
+是与 $\mu$ 无关的统计量（即辅助量），因此由 Basu 定理它们独立，进而相关系数为 $0$．
+\end{examans}
+
+\item
+\begin{examq}
+设统计量 $\hat{\theta}$ 为总体参数 $\theta$ 的一个点估计，下列说法一般不成立的是（\qquad）
+\begin{enumerate}[label=（\Alph*）, itemsep=2pt, topsep=2pt]
+\item 若 $\hat{\theta}$ 为 $\theta$ 的矩估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的矩估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的最大似然估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的最大似然估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的无偏估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的无偏估计
+\item 若 $\hat{\theta}$ 为 $\theta$ 的相合估计，则 $\hat{\theta}^2$ 为 $\theta^2$ 的相合估计
+\end{enumerate}
+\end{examq}
+\begin{examans}
+答案：C．
+
+一般一个随机变量的二阶矩不等于其一阶矩的平方，因此 C 错误．
+\end{examans}
+
+\item
+\begin{examq}
+如果极小充分统计量存在，那么充分完全统计量必是极小充分统计量，但是极小充分统计量不一定是完全的．这种说法（\qquad）
+\par（A）正确 \qquad （B）错误
+\end{examq}
+\begin{examans}
+答案：A．
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, \dots, X_n$ 为来自于正态总体 $N(\mu, 1)$ 的简单随机样本，若要求参数 $\mu$ 的置信系数为 $95\%$ 的置信区间长度不超过 $1$，则至少需要抽取的样本量 $n$ 为（\qquad）
+\par（A）$14$ \qquad （B）$16$ \qquad （C）$18$ \qquad （D）$20$
+\end{examq}
+\begin{examans}
+答案：B．
+
+注意方差已知，则置信区间为 $\left[\overline{X} - \dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}},\, \overline{X} + \dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}}\right]$，代入数值 $\sigma = 1$ 即可．\ExamNote{区间长度 $\frac{2u_{0.025}}{\sqrt{n}} = \frac{3.92}{\sqrt{n}} \le 1 \implies n \ge 15.3664$，故至少取 $n = 16$。}
+\end{examans}
+
+\item
+\begin{examq}
+在给定一组样本值和先验下，采用后验期望作为感兴趣参数 $\theta$ 的估计，得到估计值 $\hat{\theta} = 5$．下述说法正确的是（\qquad）\ExamErrata{原文题干为 $\hat{\theta} = 5$，选项（A）--（D）均为 $1.5$，两者数值不一致，疑为排印笔误}
+\begin{enumerate}[label=（\Alph*）, itemsep=2pt, topsep=2pt]
+\item 在重复抽取样本意义下 $\theta$ 的无偏估计值为 $1.5$
+\item $\hat{\theta} = 1.5$ 是 $\theta$ 的有效估计
+\item 估计值 $1.5$ 是最小后验均方误差估计
+\item 估计值 $1.5$ 是 $\theta$ 的相合估计
+\end{enumerate}
+\end{examq}
+\begin{examans}
+答案：C．
+\end{examans}
+\end{enumerate}
+
+\section*{二、（16 分）}
+\begin{examq}
+随机调查了某保险公司 $n$ 个独立的车险索赔额 $X_1, \dots, X_n$（单位：千元），得到如下样本直方图和正态 Q--Q 图．据此回答：
+\begin{center}
+\includegraphics[width=0.62\textwidth]{fig_01.png}
+\end{center}
+\begin{enumerate}[label=（\arabic*）, itemsep=2pt, topsep=2pt]
+\item 该样本来自的总体分布有何特点？可以选择什么分布作为总体分布？给出理由．
+\item 试选择合适的参数统计模型，并讨论参数的充分完全统计量．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）总体分布为单峰且峰偏左（右偏分布），且正态 Q--Q 图在第一象限对角线 $y = x$ 的下方\ExamErrata{由图可见，正态 Q--Q 图中样本点整体呈上凹弯曲，在右端（第一象限）位于参考直线（并非 $y = x$）的上方而非下方}；我们可以选择 $\Gamma$ 分布、卡方分布（也是一种 $\Gamma$ 分布）等符合要求的分布．
+
+（2）以总体分布为 $\Gamma$ 分布：$X \sim \Gamma(\alpha, \beta)$ 为例．
+
+样本 $(X_1, \dots, X_n)$ 有联合密度：
+\begin{equation*}
+f(\vec{x}; \alpha, \beta) = \frac{\beta^{n\alpha}}{\Gamma(\alpha)^n} \prod_{i=1}^{n} x_i^{\alpha-1} \e^{-\beta \sum_{i=1}^{n} x_i} \tag{6}
+\end{equation*}
+把密度写成指数族的形式：
+\begin{equation*}
+f(\vec{x}; \alpha, \beta) = \frac{\beta^{n\alpha}}{\Gamma(\alpha)^n} \e^{(\alpha-1)\sum_{i=1}^{n} \ln(x_i) - \beta \sum_{i=1}^{n} x_i} \tag{7}
+\end{equation*}
+自然参数分别为 $\alpha - 1,\ \beta$\ExamErrata{若对应充分完全统计量取 $\bigl(\sum_{i=1}^n \ln(X_i), \sum_{i=1}^n X_i\bigr)$，则第二个自然参数应为 $-\beta$}，自然空间显然有内点，同时由因子分解定理\ExamNote{因子分解定理给出充分性；完全性由满秩指数族定理（自然参数空间含内点）得出}，有充分完全统计量
+\[
+T = \left(\sum_{i=1}^{n} \ln(X_i),\ \sum_{i=1}^{n} X_i\right).
+\]
+特别的，若选择了卡方分布，则充分完全统计量为 $T = \sum_{i=1}^{n} \ln(X_i)$．\ExamNote{此处将卡方分布自由度视为连续正实参数，则自然参数空间含内点；若自由度仅取正整数，需另行验证完全性。}
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+设 $X_1, \dots, X_n$ 为来自均匀总体 $U(\theta, \theta + 1)$ 的简单样本，其中 $\theta \in \R$ 为未知参数．试：
+\begin{enumerate}[label=（\arabic*）, itemsep=2pt, topsep=2pt]
+\item 证明 $T = \bigl(X_{(1)}, X_{(n)}\bigr)$ 为 $\theta$ 的极小充分统计量但不是完全统计量．
+\item 求 $\theta$ 的最大似然估计，并讨论其相合性．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）首先要利用因子分解定理证明 $\bigl(X_{(1)}, X_{(n)}\bigr)$ 是充分统计量．
+
+样本联合密度：
+\begin{equation*}
+f(\vec{x}; \theta) = \mathbb{I}_{\theta < X_{(1)} < X_{(n)} < \theta + 1} \tag{8}
+\end{equation*}
+\ExamNote{此处默认 $n \ge 2$，且严格按样本实现值记号应写为 $\mathbb{I}_{\theta < x_{(1)} < x_{(n)} < \theta + 1}$。}
+则 $h(\bm{X}) = 1$，$g\bigl(X_{(1)}, X_{(n)}; \theta\bigr) = \mathbb{I}_{\theta < X_{(1)} < X_{(n)} < \theta + 1}$．由因子分解定理可以知道 $\bigl(X_{(1)}, X_{(n)}\bigr)$ 是充分统计量．
+
+下面再取相同总体中的 $n$ 个样本 $(Y_1, \dots, Y_n)$，构造似然比：
+\begin{align*}
+\frac{f(\vec{x}; \theta)}{f(\vec{y}; \theta)} = C(\vec{x}, \vec{y})
+&\iff \frac{\mathbb{I}_{\theta < X_{(1)} < X_{(n)} < \theta + 1}}{\mathbb{I}_{\theta < Y_{(1)} < Y_{(n)} < \theta + 1}} = C(\vec{x}, \vec{y}) \\
+&\iff \bigl(X_{(1)}, X_{(n)}\bigr) = \bigl(Y_{(1)}, Y_{(n)}\bigr) \tag{9}
+\end{align*}
+其中 $C(\vec{x}, \vec{y})$ 表示仅与 $\vec{x}, \vec{y}$ 有关的常数，这就说明了 $\bigl(X_{(1)}, X_{(n)}\bigr)$ 是极小充分统计量．
+
+下面通过充分统计量来构造辅助量（与 $\theta$ 无关的统计量）来说明 $T = \bigl(X_{(1)}, X_{(n)}\bigr)$ 不是完全统计量．
+
+设 $Z_i = X_i - \theta \sim U(0,1)$，则
+\[
+Z_{(n)} - Z_{(1)} = \bigl((X_{(n)} - \theta) - (X_{(1)} - \theta)\bigr) \sim \beta(n-1, 2)
+\]
+与 $\theta$ 无关．上面的结论来自 $U(0,1)$ 的极差分布为 $\beta(n-1, 2)$．
+
+取 $a, b$ 使得
+\[
+P(Z_{(n)} - Z_{(1)} > a) = P(Z_{(n)} - Z_{(1)} < b) > 0,
+\]
+再取
+\[
+\varphi(x) = \begin{cases}
+1, & x > a,\\
+1, & x < b,\\
+0, & \text{其他},
+\end{cases}
+\]
+则 $\mathbb{E}[\varphi(T)] = 0$ 但是 $\varphi(T)$ 显然不处处为 $0$，\ExamErrata{第二分段应为 $-1$ 而非 $1$，且需取 $0 < b < a < 1$ 使两区间不重叠，并将 $\varphi(T)$ 理解为 $\varphi(X_{(n)} - X_{(1)})$（同时结论要求 $n \ge 2$）}则 $T$ 不是完全统计量．
+
+\textbf{RK}：对于二元的充分统计量要说明其不是完全的，往往通过相减和相除构造辅助量，再取如 $\varphi$ 这样的函数进行说明．
+
+（2）接下来求 $\theta$ 的最大似然估计．由式 (8) 可以看出
+\begin{equation*}
+f(\vec{x}; \theta) = \begin{cases}
+1, & X_{(n)} - 1 < \theta < X_{(1)},\\
+0, & \text{其他}.
+\end{cases} \tag{10}
+\end{equation*}
+则 $\theta$ 的最大似然估计 $\hat{\theta}_{\mathrm{MLE}}$ 为 $\bigl(X_{(n)} - 1, X_{(1)}\bigr)$ 中的任何值．
+
+下面利用 Markov 不等式证明其弱相合性．只需说明 $t X_{(1)} + (1-t)(X_{(n)} - 1)$ 对于 $\theta$ 的相合性即可，其中 $0 < t < 1$\ExamNote{即使 $t$ 依赖样本，因 $X_{(n)}-1 < \hat{\theta}_{\mathrm{MLE}} < X_{(1)}$，亦有 $|\hat{\theta}_{\mathrm{MLE}} - \theta| \le (X_{(1)} - \theta) + (\theta + 1 - X_{(n)})$，同样可证相合性}：
+\begin{align*}
+P\bigl(\bigl|t X_{(1)} + (1-t)(X_{(n)} - 1) - \theta\bigr| \ge \eps\bigr)
+&\le \frac{\mathbb{E}\bigl[\bigl|t X_{(1)} + (1-t)(X_{(n)} - 1) - \theta\bigr|\bigr]}{\eps} \\
+&\le \frac{\mathbb{E}\bigl[|t X_{(1)} - t\theta|\bigr] + \mathbb{E}\bigl[|(1-t)(X_{(n)} - 1) - (1-t)\theta|\bigr]}{\eps}.
+\end{align*}
+而
+\begin{align*}
+X_{(1)} - \theta &\sim \beta(1, n), \tag{11} \\
+X_{(n)} - \theta &\sim \beta(n, 1). \tag{12}
+\end{align*}
+则 $\mathbb{E}[X_{(1)}] = \theta + \frac{1}{n+1}$，$\mathbb{E}[X_{(n)}] = \theta + \frac{n}{n+1}$．注意关系 $\theta < X_{(1)} < X_{(n)} < \theta + 1$，代入 Markov 不等式后令 $n \to \infty$ 即证弱收敛．\ExamNote{即上界等于 $\frac{1}{(n+1)\eps} \to 0$。}
+\end{examans}
+
+\section*{四、（25 分）}
+\begin{examq}
+某厂生产的产品分为三个质量等级（$X = 1, 2, 3$），各等级产品的分布如下：
+\begin{center}
+\begin{tabular}{c|ccc}
+\hline
+$X$ & $1$ & $2$ & $3$ \\
+\hline
+$P$ & $\theta$ & $2\theta$ & $1 - 3\theta$ \\
+\hline
+\end{tabular}
+\end{center}
+其中 $\theta \in (0, 1/3)$ 未知．为了解该厂产品的质量分布情况，从该厂产品中随机有放回抽取 $20$ 件产品检测后发现一等品有 $5$ 件，二等品有 $7$ 件，三等品有 $8$ 件．试：
+\begin{enumerate}[label=（\arabic*）, itemsep=2pt, topsep=2pt]
+\item 求 $\theta$ 的矩估计和最大似然估计量，是否都为无偏估计？给出估计值．
+\item 求 $\theta$ 的最小方差无偏估计量，其方差是否达到了 Cramér--Rao 下界？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）$\mathbb{E}[X] = 3 - 4\theta$，则 $\theta$ 的矩估计为 $\hat{\theta}_M = \dfrac{3 - \overline{X}}{4}$，它自然是无偏的（因为就是拿期望算出来的）．
+
+记 $n_k = \sum_{i=1}^{n} \mathbb{I}_{X_i = k}$，则 $(X_1, \dots, X_n)$ 有联合密度：
+\[
+f(\vec{x}; \theta) = \theta^{n_1} (2\theta)^{n_2} (1 - 3\theta)^{n_3}.
+\]
+则
+\begin{align*}
+\ln f(\vec{x}; \theta) &= n_1 \ln\theta + n_2 \ln(2\theta) + n_3 \ln(1 - 3\theta) \tag{13} \\
+\frac{\partial \ln f(\vec{x}; \theta)}{\partial \theta} &= \frac{n_1}{\theta} + \frac{n_2}{\theta} - \frac{3n_3}{1 - 3\theta} = 0 \tag{14}
+\end{align*}
+有
+\[
+\hat{\theta}_{\mathrm{MLE}} = \frac{n - n_3}{3n}.
+\]
+又 $n_3 \sim B(n, 1 - 3\theta)$，则
+\[
+\mathbb{E}[\hat{\theta}_{\mathrm{MLE}}] = \frac{1}{3} - \frac{\mathbb{E}[n_3]}{3n} = \frac{1}{3} - \frac{n(1 - 3\theta)}{3n} = \theta,
+\]
+即 $\hat{\theta}_{\mathrm{MLE}}$ 为无偏估计．代入数值有 $\hat{\theta}_M = 0.2125$，$\hat{\theta}_{\mathrm{MLE}} = 0.2$．
+
+（2）化为自然指数族的形式：
+\begin{align*}
+f(\vec{x}; \theta) &= \e^{n_2 \ln 2} \e^{n_1 \ln\theta + n_2 \ln\theta + n_3 \ln(1 - 3\theta)} \tag{15} \\
+&= \e^{n_2 \ln 2} \e^{\ln\theta} \e^{n_3 \ln\!\left(\frac{1 - 3\theta}{\theta}\right)} \tag{16}
+\end{align*}
+其中 $h(\bm{X}) = \e^{n_2 \ln 2}$，$C(\theta) = \e^{\ln\theta} = \theta$，\ExamErrata{由 $n_1 + n_2 = n - n_3$，式 (16) 中间因子应为 $\e^{n\ln\theta}$，故 $C(\theta) = \e^{n\ln\theta} = \theta^n$}自然参数为 $\ln\!\left(\dfrac{1 - 3\theta}{\theta}\right)$．
+
+又 $\theta \in \left(0, \frac{1}{3}\right)$，则自然参数空间有内点，且由因子分解定理\ExamNote{同第二题，完全性由满秩指数族定理得出}，$T = n_3$ 为 $\theta$ 的充分完全统计量．同时注意到 $\hat{\theta}_{\mathrm{MLE}}$ 无偏且为充分完全统计量的函数，它也就是 $\theta$ 的 UMVUE．
+
+注意 UMVUE 能达到 C--R 下界 $\iff$ 分布为单参数指数族且 UMVUE 为充分完全统计量 $T(\vec{x})$ 的线性函数．所以本题的 UMVUE 能达到 C--R 下界．
+
+下面额外给出数值验证：
+\begin{equation*}
+\operatorname{Var}(\hat{\theta}_{\mathrm{MLE}}) = \frac{\operatorname{Var}(n_3)}{9n^2} = \frac{3n\theta(1 - 3\theta)}{9n^2} = \frac{\theta(1 - 3\theta)}{3n}, \tag{17}
+\end{equation*}
+$n$ 个样本的 Fisher 信息量：
+\begin{align*}
+I(\theta) &= -\mathbb{E}\!\left[\frac{\partial^2}{\partial \theta^2} \ln f(\vec{x}; \theta)\right] \\
+&= -\mathbb{E}\!\left[-\frac{n_1}{\theta^2} - \frac{n_2}{\theta^2} - \frac{9n_3}{(1 - 3\theta)^2}\right] \tag{18} \\
+&= \frac{3n}{\theta(1 - 3\theta)}.
+\end{align*}
+对于 $\theta$ 和 $n$ 个样本的 Fisher 信息量 $I(\theta)$，其 C--R 下界为
+\[
+\frac{1}{I(\theta)} = \frac{\theta(1 - 3\theta)}{3n}.
+\]
+这就说明了 UMVUE 的方差能达到 C--R 下界．
+
+\textbf{RK}：对于 $n$ 个样本的 Fisher 信息量 $I(\theta)$，$g(\theta)$ 的 C--R 下界为 $\dfrac{[g'(\theta)]^2}{I(\theta)}$；对于单个样本（总体）的 Fisher 信息量 $\widetilde{I(\theta)}$，$g(\theta)$ 的 C--R 下界为 $\dfrac{[g'(\theta)]^2}{n I(\theta)}$\ExamErrata{分母中的 $I(\theta)$ 应为单样本 Fisher 信息量 $\widetilde{I(\theta)}$}．这实际上是因为 $I(\theta)$ 是 $\widetilde{I(\theta)}$ 的 $n$ 倍，另外对于 Fisher 信息阵仍有相同的规律．
+\end{examans}
+
+\section*{五、（25 分）}
+\begin{examq}
+调查发现人们每天使用手机的时间（单位：分钟）服从正态分布 $N(\mu, \sigma^2)$，其中 $\mu \in \R, \sigma^2 > 0$ 为未知参数．现随机调查了 $25$ 个人每天使用手机时间，得到样本均值 $\overline{x} = 180$ 分钟，样本标准差 $s = 20$ 分钟．若取先验分布为 $\pi(\mu, \sigma^2) \propto \sigma^{-2}$．试：
+\begin{enumerate}[label=（\arabic*）, itemsep=2pt, topsep=2pt]
+\item 求 $\sigma^2$ 的边际后验分布，并给出 $\sigma^2$ 的后验期望估计值．
+\item 求一个人每天平均使用手机时长 $\mu$ 的 $95\%$ 置信区间和可信区间，两者的解释有何不同？
+\end{enumerate}
+
+\medskip
+\noindent 附表：上分位数 $u_{0.025} = 1.960$，$u_{0.05} = 1.645$，$t_{24}(0.025) = 2.06$，$t_{24}(0.05) = 1.71$．
+
+\noindent 伽马分布、逆伽马分布与 $t$ 分布概率密度函数：
+\begin{align*}
+\mathrm{Ga}(\alpha, \beta) &: f(x) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha-1} \e^{-\beta x}, \quad \alpha, \beta, x > 0. \\
+\mathrm{Inv\,Ga}(\alpha, \beta) &: f(x) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{-\alpha-1} \e^{-\frac{\beta}{x}}, \quad \alpha, \beta, x > 0. \\
+t_n &: f(x) = \frac{\Gamma\!\left(\dfrac{n+1}{2}\right)}{\Gamma\!\left(\dfrac{n}{2}\right)\sqrt{n\pi}} \left(1 + \frac{x^2}{n}\right)^{-(n+1)/2}, \quad -\infty < x < \infty.
+\end{align*}
+\end{examq}
+\begin{examans}
+（1）先解释一下 $\pi(\mu, \sigma^2) \propto \sigma^{-2}$ 的含义，它表示先验分布与 $\mu$ 成常数倍的关系，但不意味着先验分布给出的只有 $\sigma$ 的信息，因此按照这个先验分布算出来的后验分布是 $\mu$ 与 $\sigma$ 的联合分布，如果要求某一个参数的分布还需要对另一个参数进行积分．
+
+样本联合密度为：
+\begin{equation*}
+f(\vec{x}; \mu, \sigma^2) = (2\pi\sigma^2)^{-\frac{n}{2}} \e^{-\frac{\sum_{i=1}^{n}(x_i - \mu)^2}{2\sigma^2}} \tag{19}
+\end{equation*}
+后验联合密度为：
+\begin{equation*}
+\pi(\mu, \sigma^2 \mid \vec{x}) \propto f(\vec{x}; \mu, \sigma^2) \cdot \pi(\mu, \sigma^2) \propto (\sigma^2)^{-\frac{n}{2}-1} \e^{-\frac{\sum(x_i - \overline{X})^2 + n(\overline{X} - \mu)^2}{2\sigma^2}} \tag{20}
+\end{equation*}
+其中用到了
+\[
+\sum_{i=1}^{n} (x_i - \mu)^2 = \sum_{i=1}^{n} (x_i - \overline{X})^2 + n(\overline{X} - \mu)^2.
+\]
+接下来对参数 $\mu$ 做积分来得到 $\sigma^2$ 的后验密度：
+\begin{align*}
+\pi(\sigma^2 \mid \vec{x}) &= \int_{-\infty}^{+\infty} \pi(\mu, \sigma^2 \mid \vec{x}) \dd\mu \\
+&= (\sigma^2)^{-\frac{n}{2}-1} \e^{-\frac{\sum_{i=1}^{n}(x_i - \overline{X})^2}{2\sigma^2}} \int_{-\infty}^{+\infty} \e^{-\frac{n(\overline{X} - \mu)^2}{2\sigma^2}} \dd\mu \tag{21} \\
+&= (\sigma^2)^{-\frac{n}{2}-\frac{1}{2}} \e^{-\frac{\sum_{i=1}^{n}(x_i - \overline{X})^2}{2\sigma^2}}
+\end{align*}
+\ExamErrata{第 2、3 个等号略去了归一化常数，严格应写为 $\propto$。}
+
+式 (26)\ExamErrata{原文误引为“式 (26)”，实际指上式 (21) 右端的积分}来自 $N\!\left(\overline{X}, \dfrac{\sigma^2}{n}\right)$ 的密度的积分为 $1$，即
+\[
+\int_{-\infty}^{+\infty} \e^{-\frac{n(\overline{X} - \mu)^2}{2\sigma^2}} \dd\mu = \left(\frac{2\pi\sigma^2}{n}\right)^{\frac{1}{2}}.
+\]
+则
+\[
+\sigma^2 \mid \vec{x} \sim \Gamma^{-1}\!\left(-\frac{n}{2} + \frac{1}{2},\ \frac{\sum(x_i - \overline{X})^2}{2}\right)
+\]
+\ExamErrata{由 $(\sigma^2)^{-\frac{n}{2}-\frac{1}{2}} = (\sigma^2)^{-\alpha-1}$ 得第一参数应为 $\alpha = \frac{n}{2} - \frac{1}{2} = \frac{n-1}{2}$（而非 $-\frac{n}{2} + \frac{1}{2}$），代入 $n = 25, s = 20$ 得 $\sigma^2 \mid \vec{x} \sim \mathrm{Inv\,Ga}(12, 4800)$。}
+
+最后
+\[
+\hat{\sigma}^2_E = \frac{\sum_{i=1}^{n}(x_i - \overline{X})^2}{2\left(-\frac{n}{2} - \frac{1}{2}\right)} = 480
+\]
+\ExamErrata{逆伽马分布 $\mathrm{Inv\,Ga}(\alpha, \beta)$ 的期望为 $\frac{\beta}{\alpha - 1}$（$\alpha > 1$），故应为 $\hat{\sigma}^2_E = \frac{(n-1)s^2}{n - 3} = \frac{24 \times 400}{22} = \frac{4800}{11} \approx 436.36$（原文分母符号及数值均有误）。}
+
+\textbf{RK}：在矩存在的条件下有
+\begin{align*}
+X \sim \Gamma(\alpha, \beta) &\quad \text{有 }\forall n \in \Z \quad \mathbb{E}[X^n] = \frac{\Gamma(\alpha + n)}{\Gamma(\alpha)\beta^n}, \\
+Y \sim \Gamma^{-1}(\alpha, \beta) &\quad \text{有 }\forall n \in \Z \quad \mathbb{E}[Y^n] = \frac{\Gamma(\alpha - n)\beta^n}{\Gamma(\alpha)}.
+\end{align*}
+事实上，$\Gamma$ 分布的 $n$ 阶矩就是 $\Gamma^{-1}$ 分布的 $-n$ 阶矩．
+
+（2）先解释一下置信区间与可信区间的区别：
+\begin{itemize}
+\item 置信区间：经过多次重复实验，$\mu$ 落在置信区间的频率趋于 $95\%$．\ExamNote{严格来说，置信区间中 $\mu$ 为固定未知常数，随机区间在重复抽样中覆盖 $\mu$ 的频率趋于 $95\%$。}
+\item 可信区间：相当于把 $\mu$ 视为随机变量，$\mu$ 落在可信区间的概率为 $95\%$．
+\end{itemize}
+
+构造置信区间：未知 $\mu, \sigma^2$，取
+\[
+\frac{\sqrt{n}(\overline{X} - \mu)}{S} \sim t_{n-1},
+\]
+那么置信区间为：
+\[
+\left[\overline{X} - \frac{t_{n-1}(\frac{\alpha}{2}) S}{\sqrt{n}},\ \overline{X} + \frac{t_{n-1}(\frac{\alpha}{2}) S}{\sqrt{n}}\right].
+\]
+代入数值为 $[171.76, 188.24]$．
+
+构造可信区间：首先要求出 $\mu$ 的后验分布：
+\begin{align*}
+\pi(\mu \mid \vec{x}) &= \int_0^{+\infty} \pi(\mu, \sigma^2 \mid \vec{x}) \dd\sigma^2 \\
+&= \int_0^{+\infty} (\sigma^2)^{-\frac{n}{2}-1} \e^{-\frac{\sum(x_i - \overline{X})^2 + n(\overline{X} - \mu)^2}{2\sigma^2}} \dd\sigma^2 \tag{22} \\
+&\stackrel{t = \frac{1}{\sigma^2}}{=} \int_0^{+\infty} t^{\frac{n}{2}-1} \e^{-\frac{t\left(\sum(x_i - \overline{X})^2 + n(\overline{X} - \mu)^2\right)}{2}} \dd t
+\end{align*}
+\ExamErrata{第 2、3 个等号略去了归一化常数，严格应写为 $\propto$。}
+
+设 $\alpha = \dfrac{n}{2}$，$\beta = \dfrac{\sum_{i=1}^{n}(x_i - \overline{X})^2 + n(\overline{X} - \mu)^2}{2}$，有 $\Gamma(\alpha, \beta)$ 的密度的积分为 $1$，即
+\[
+\int_0^{+\infty} \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha-1} \e^{-\beta x} = 1\text{，}
+\]
+\ExamErrata{上式原文漏写积分微元 $\mathrm{d}x$。}
+则
+\begin{align*}
+\pi(\mu \mid \vec{x}) &\propto \frac{\Gamma(\alpha)}{\beta^\alpha} \\
+&= \frac{\Gamma\!\left(\frac{n}{2}\right)}{\left(\dfrac{\sum_{i=1}^{n}(x_i - \overline{X})^2 - n(\overline{X} - \mu)^2}{2}\right)^{\frac{n}{2}}} \tag{23}
+\end{align*}
+\ExamErrata{分母括号内应为加号 $+$（即 $\sum_{i=1}^{n}(x_i - \overline{X})^2 + n(\overline{X} - \mu)^2$），而非减号 $-$。}
+
+接下来的计算意义不大，因为考试时没有提供非标准 $t$ 分布的密度：
+\[
+t_v(\mu, \sigma^2) \sim f(x) = \frac{\Gamma\!\left(\frac{v+1}{2}\right)}{\sigma\sqrt{v\pi}\,\Gamma\!\left(\frac{v}{2}\right)} \left(1 + \frac{(x + \mu)^2}{v\sigma^2}\right)^{-\frac{v+1}{2}}
+\]
+\ExamErrata{分子中的 $(x + \mu)^2$ 应为 $(x - \mu)^2$。}
+
+代入数值可以得到
+\begin{align*}
+\mu \mid \vec{x} &\sim t_{24}(180, 16), \\
+\frac{\mu \mid \vec{x} - 180}{4} &\sim t_{24}.
+\end{align*}
+取其上下 $\dfrac{\alpha}{2}$ 分位数，得到的可信区间也为 $[171.76, 188.24]$．
+\end{examans}
+\end{document}

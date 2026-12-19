@@ -1,0 +1,339 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2017 年春季学期微分方程 II 期末试卷（供题题库）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设 $U \subseteq \R^n$ 是边界光滑的有界开集。设 $\{w_k\} \subseteq H_0^1(U)$ 是 $-\Delta$（零边值条件）的特征函数（构成 $H_0^1(U)$ 的一组正交基），$f \in L^2(U)$，$u_m = \sum_{k=1}^m d_m^k w_k$ 满足
+\[
+\int_U Du_m \cdot Dw_k \dd x = \int_U f w_k \dd x. \quad (k = 1, 2, \dots, m)
+\]
+证明：存在 $\{u_m\}$ 的子列，在 $H_0^1(U)$ 中弱收敛到如下方程的弱解 $u$：
+\[
+\begin{cases}
+-\Delta u = f & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\par\ExamNote{Galerkin Method for Poisson Equation, Ch7, Ex.4}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U \subseteq \R^n$ 是边界光滑的有界开集。设 $\{w_k\} \subseteq H_0^1(U)$ 是 $-\Delta$（零边值条件）的特征函数（构成 $H_0^1(U)$ 的一组正交基），$\mathbf{f} \in L^2(0,T;L^2(U))$，$g \in L^2(U)$。设
+\[
+\mathbf{u}_m(t) := \sum_{k=1}^m d_m^k(t) w_k
+\]
+满足
+\[
+d_m^k(0) = (g, w_k)_{L^2(U)}, \quad (\mathbf{u}_m', w_k) + B[\mathbf{u}_m, w_k; t] = (\mathbf{f}, w_k), \quad 0 \le t \le T,\ k = 1, 2, \dots, m.
+\]
+其中
+\[
+B[u, v; t] := \int_U \sum_{i,j=1}^n a^{ij}(\cdot, t) u_{x_i} v_{x_j} + \sum_{i=1}^n b^i(\cdot, t) u_{x_i} v + c(\cdot, t) uv \dd x,
+\]
+$\forall u, v \in H_0^1(U)$，$\text{a.e. } 0 \le t \le T$，$a^{ij}, b^i, c \in L^\infty(U_T)$。
+
+证明：存在只与 $U, T, a^{ij}, b^i, c$ 有关的正常数 $C$，使得
+\[
+\sup_{0 \le t \le T} \|\mathbf{u}_m(t)\|_{L^2(U)} + \|\mathbf{u}_m\|_{L^2(0,T;H_0^1(U))} \le C\bigl(\|\mathbf{f}\|_{L^2(0,T;L^2(U))} + \|g\|_{L^2(U)}\bigr).
+\]
+\ExamErrata{原文未明写矩阵 $(a^{ij})$ 的一致椭圆性条件及 $\{w_k\}$ 在 $L^2(U)$ 中为标准正交基}
+\par\ExamNote{抛物方程能量估计}
+\end{examq}
+
+\item
+\begin{examq}
+设
+\[
+\begin{cases}
+\partial_t^2 u = \partial_x^2 u & \text{in } (t,x) \in (0,\infty) \times (0,1), \\
+u = 0 & \text{on } \{x=0\} \cup \{x=1\}, \\
+u(0,x) = \sin(\pi x),\ \partial_t u(0,x) = x.
+\end{cases}
+\]
+证明：$E(t) := \int_0^1 (\partial_t u)^2 + (\partial_x u)^2 \dd x$ 是常数，并计算这个常数。
+\par\ExamNote{1D 零边值波方程的能量守恒}
+\end{examq}
+
+\item
+\begin{examq}
+设 $u(t,x) \in C^{1,2}([0,+\infty) \times \R^d)$，$f(x) \in C^2(\R^d) \cap L^1(\R^d)$ 满足微分方程 $\partial_t u - \Delta u = 0$，$u(0,x) = f(x)$。证明：
+\[
+\|u\|_{L^p(\R^d)} \le C t^{-\frac{d}{2}\left(1 - \frac{1}{p}\right)} \|f\|_{L^1(\R^d)}, \quad 1 \le p < +\infty.
+\]
+\par\ExamNote{热方程的衰减估计}
+\end{examq}
+
+\item
+\begin{examq}
+设 $u(x,t)$ 是如下热方程的光滑解：
+\[
+\begin{cases}
+\partial_t u - \Delta u = f & \text{in } \R^n \times (0,T], \\
+u = g & \text{on } \R \times \{t=0\}.
+\end{cases}
+\]
+\ExamErrata{原文此处写作 $\R \times \{t=0\}$，应为 $\R^n \times \{t=0\}$}
+
+其中 $f \in L^2(0,T;L^2(\R^n))$，$g \in C^1(\R^n)$，$Dg \in L^2(\R^n)$。
+
+证明：
+\[
+\sup_{0 \le t \le T} \int_{\R^n} |Du|^2 \dd x + \int_0^T \int_{\R^n} (\partial_t u)^2 + |D^2 u|^2 \dd x \dd t \le C \left(\int_0^T \int_{\R^n} f^2 \dd x \dd t + \int_{\R^n} |Dg|^2 \dd x\right).
+\]
+\par\ExamNote{课本 7.1.3 节，热方程解的正则性的先验估计}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U = (0,1)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 方程
+\[
+\begin{cases}
+u'' + \lambda u = 0 & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+在 $\lambda$ 取何值时有非零解？并计算此时的 $\lambda$ 及对应的解 $u$。
+\item 对于方程
+\[
+\begin{cases}
+u'' + \dfrac{\pi^2}{2} u = x & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+证明：该方程的解 $u$ 存在且唯一，满足
+\[
+\int_0^1 u^2 \dd x \le \frac{4}{3\pi^4}.
+\]
+\end{enumerate}
+\par\ExamNote{椭圆方程的特征值问题}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U = (0,2\pi) \times (0,2\pi)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 方程
+\[
+\begin{cases}
+\Delta u + \lambda u = 0 & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+在 $\lambda$ 取何值时有非零解？并计算此时的 $\lambda$ 及对应的解 $u$。
+\item 证明：方程
+\[
+\begin{cases}
+\Delta u + \dfrac{5}{4} u = ax + by + c & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+有 $H_0^1$ 弱解的充分必要条件是 $a = b = 0$。
+\item 用 Lax-Milgram 定理证明
+\[
+\begin{cases}
+\Delta u + \dfrac{1}{4} u = x^2 + y^2 & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+存在唯一 $H_0^1$ 弱解 $u$。并证明：$\int_U u^2 \le 128\pi^2/3$。\ExamErrata{经检验，该上界与右端 $x^2+y^2$ 在 $(0,2\pi)^2$ 上不符（由主特征函数分量即可得 $\int_U u^2 > 128\pi^2/3$）}
+\end{enumerate}
+\par\ExamNote{椭圆方程的特征值问题、二择一，计算特征值用分离变量法。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U \subseteq \R^n$ 是边界光滑的有界开集。$L$ 是 $U$ 上的一致椭圆算子，$\Sigma$ 是 $L$ 的全体特征值构成的集合。设 $f \in L^2(U)$，$\lambda \notin \Sigma$，$u \in H_0^1(U)$ 是如下方程的唯一弱解：
+\[
+\begin{cases}
+Lu + \lambda u = f & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\ExamErrata{若按 $Lu = \lambda u$ 定义特征值集合 $\Sigma$，则条件应为 $-\lambda \notin \Sigma$}
+
+证明存在仅依赖于 $\lambda, U, L$ 的正常数 $C$，使得
+\[
+\|u\|_{L^2(U)} \le C\|f\|_{L^2(U)}.
+\]
+\par\ExamNote{课本定理，第三存在性定理的推论}
+\end{examq}
+
+\item
+\begin{examq}
+设具有紧支集的函数 $u \in H^1(\R^n) \cap L^6(\R^n)$ 是半线性方程 $-\Delta u + u^3 = f$ in $\R^n$ 的弱解，其中 $f \in L^2(\R^n)$，证明：$u \in H^2(\R^n)$。
+\par\ExamNote{课本第六章习题 7，令 $c(u)=u^3$。}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U \subseteq \R^n$ 是边界光滑的有界开集。设 $f \in C(\bar{U})$，$g \in C(\partial U)$，$a(x) \ge 0$。证明：方程
+\[
+\begin{cases}
+-\Delta u + u = f & \text{in } U, \\
+\dfrac{\partial u}{\partial \nu} + a(x)u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\ExamErrata{边界条件右端为 $0$，条件中的 $g \in C(\partial U)$ 未使用（疑原边界条件为 $\frac{\partial u}{\partial \nu} + a(x)u = g$）}
+
+有唯一解 $u \in C^2(U) \cap C^1(\bar{U})$。
+\par\ExamNote{极大值原理}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U \subseteq \R^n$ 是边界光滑的有界开集，问方程
+\[
+\begin{cases}
+-\Delta u + u = 1 & \text{in } U, \\
+\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U.
+\end{cases}
+\]
+是否有恒大于 $0$ 的解 $u \in C^2(U) \cap C^1(\bar{U})$？
+\par\ExamNote{极大值原理}
+\end{examq}
+
+\item
+\begin{examq}
+设 $d \ge 3$，有界、连通且边界光滑的开集 $U \subset \R^d$ 是关于 $0$ 的星形域，即对于任意 $x \in \bar{U}$，$\{ax \mid 0 \le a \le 1\} \subseteq \bar{U}$。且已知 $x \cdot \nu(x) \ge 0$ on $\partial U$。设 $u \in C^2(\bar{U})$ 满足方程：
+\[
+\begin{cases}
+-\Delta u = |u|^{p-1}u & \text{in } U, \\
+u = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：
+\[
+\int_U |Du|^2 \dd x = \int_U |u|^{p+1} \dd x.
+\]
+\item 利用在方程两边同时乘以 $(x \cdot Du)$ 并在 $U$ 上积分，证明：
+\[
+\left(\frac{d-2}{2}\right)\int_U |Du|^2 \dd x + \frac{1}{2}\int_{\partial U} |Du|^2 (\nu \cdot x) \dd S = \frac{d}{p+1}\int_U |u|^{p+1} \dd x.
+\]
+\item 证明当 $p > \frac{d+2}{d-2}$ 时，原方程只有零解。
+\end{enumerate}
+\par\ExamNote{Derrick-Pohozaev Identity, Chapter 9.4}
+\end{examq}
+
+\item
+\begin{examq}
+设 $u \in C^2(\R^d \times (0,\infty))$ 满足方程 $\partial_t^2 u - \Delta u = 0$ in $\R^d \times (0,\infty)$。固定 $(x_0, t_0) \in \R^d \times (0,\infty)$，定义该点处的光锥为
+\[
+K(x_0, t_0) = \{(x,t) \mid 0 \le t \le t_0,\ |x - x_0| \le t_0 - t\}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：
+\[
+E(t) = \frac{1}{2}\int_{B(x_0, t_0 - t)} (\partial_t u(x,t))^2 + |Du(x,t)|^2 \dd x, \quad 0 \le t \le t_0
+\]
+单调递减。
+\item 若在 $B(x_0, t_0) \times \{t=0\}$ 上 $u = \partial_t u = 0$，证明：$u = 0$。\ExamErrata{此处指在光锥 $K(x_0, t_0)$ 上 $u = 0$}
+\end{enumerate}
+\par\ExamNote{波动方程有限传播速度，课本第二章最后一个定理}
+\end{examq}
+\end{enumerate}
+
+\end{document}

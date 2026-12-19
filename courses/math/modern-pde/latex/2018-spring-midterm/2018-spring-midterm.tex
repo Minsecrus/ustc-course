@@ -1,0 +1,192 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2018 年春季学期微分方程 II 期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 叙述弱导数的定义，并简单描述定义的动机；
+\item 设 $U \subseteq \R^n$ 是区域，$u$ 在 $U$ 上的经典导数 a.e. 存在，问：$u$ 在 $U$ 上的弱导数是否存在？若是，请证明；若否，举出反例并验证。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 叙述 Sobolev 空间的定义；
+\item 设 $U = B(0, 1/2) \subseteq \R^n$，令 $u(x) = |\log |x||^a$，给出 $a, n, p$ 满足的条件使得 $u \in W^{1,p}(U)$；
+\item 将 $U$ 换成 $B(0,2) \setminus B(0, 1/2)$，求 $a, n$ 的条件使得 $u \in H^1(U)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 < p < \infty$，$U$ 是有界开区域。
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $u \in L^1_{\mathrm{loc}}(U)$ 且弱导数 $\nabla u$ 存在。若 $f \in C^1(\R)$ 满足 $\sup_{x \in \R} |f'(x)| < \infty$，证明复合函数 $f \circ u$ 的弱导数存在并满足 $\nabla(f \circ u) = (f' \circ u)\nabla u$；
+\item Evans 5.18 题；
+\item 证明：若 $u \in W^{1,p}(U)$，则 $|u| \in W^{1,p}(U)$ 并计算其弱导数和 $W^{1,p}$ 范数。
+\item 若 $u \in W^{1,p}(U)$，证明对任意常数 $c$ 有 $\nabla u = 0$ a.e. on $\{x : u(x) = c\}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $1 < p < \infty$，$U$ 是有界开区域并且边界 $C^1$，$n \ge 2$。
+\begin{enumerate}[label=(\arabic*)]
+\item 叙述定义：$L^p(U)$ 上的序列弱收敛；
+\item 设 $\{u_k\}$ 是 $W^{1,p}$ 中的有界序列，证明：存在子列 $\{u_{k_j}\}$，$u \in W^{1,p}$，使得 $u_{k_j} \to u$ in $W^{1,p}$；\ExamErrata{原文写作强收敛箭头 $\to$，应为弱收敛 $u_{k_j} \rightharpoonup u$}
+\item 设 $\{u_k\}$ 是 $W^{1,p}$ 中的非负有界序列，且 $1 \le p < n$。证明存在子列 $\{u_{k_j}\}$，$u \in W^{1,p}$，使得
+\[
+\int_U u_{k_j}^{p^*-1} v \dd x \to \int_U u^{p^*-1} v \dd x.
+\]
+\ExamErrata{原文未注明 $v$ 的所属空间（通常为任意 $v \in L^{p^*}(U)$），且本小题 $1 \le p < n$ 与大题条件 $1 < p < \infty$ 边界处不一致（$p=1$ 时 $W^{1,1}$ 不自反）}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $1 \le p \le q \le \infty$，$u \in L^p \cap L^q$。证明 $\|u\|_{L^r} \le \|u\|_{L^p}^a \|u\|_{L^q}^{1-a}$，其中 $0 \le a \le 1$，$1/r = a/p + (1-a)/q$；
+\item 设 $1 < p < n$，$1 \le q < r < p^*$，对某个 $a \in (0,1)$ 和某个常数 $C > 0$ 有
+\[
+\|u\|_{L^r(\R^n)} \le c \|u\|_{L^q}^\theta \|\nabla u\|_{L^p}^{1-\theta}, \quad \forall u \in W^{1,p} \cap L^q.
+\]
+\ExamErrata{原文文字中写作 $a \in (0,1)$、$C > 0$，不等式中写作 $\theta$、$c$，应为同一对参数}
+
+用 scaling 方法求 $\theta$ 并证明这个不等式。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $U$ 是有界开区域，$n \ge 2$，$2 \le p < \infty$。考虑 $p$-Laplacian 方程：
+\[
+\begin{cases}
+\Delta_p u := \operatorname{div}(|\nabla u|^{p-2}\nabla u) = f(x) & \text{in } U, \\
+u(x) = 0 & \text{on } \partial U.
+\end{cases}
+\]
+称 $u \in W_0^{1,p}$ 是该方程的弱解是指：对任意 $\phi \in W_0^{1,p}$ 成立
+\[
+\int_U |\nabla u|^{p-2}\nabla u \cdot \nabla \phi = \int_U f \phi \dd x.
+\]
+\ExamErrata{由 $\Delta_p u = f$ 分部积分所得弱形式应为 $-\int_U |\nabla u|^{p-2}\nabla u \cdot \nabla\phi \dd x = \int_U f\phi \dd x$（即原方程与弱形式及下方能量泛函差一负号）；且此式左端原文漏写 $\dd x$}
+
+现已知该问题的能量泛函为
+\[
+E[u] = \frac{1}{p}\int_U |\nabla u|^p \dd x - \int_U fu \dd x.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$u_*$ 是如上边值问题的弱解，当且仅当 $E[u]$ 在 $u_*$ 处的 Fr\'echet 导数是 $0$；
+\item 证明：存在常数 $u > 0$ 使得 $E[u] \ge -C$，$\forall u \in W_0^{1,p}$；\ExamErrata{原文此处写作 $u > 0$，应为 $C > 0$}
+\item 设 $\{u_k\}$ 是 $W_0^{1,p}$ 中的有界序列，证明：存在子列 $\{u_{k_j}\} \in W_0^{1,p}$，使得
+\[
+E\Bigl[\liminf_j u_{k_j}\Bigr] \le \liminf_j E[u_{k_j}];
+\]
+\ExamErrata{原文写作 $\{u_{k_j}\} \in W_0^{1,p}$，应为 $\{u_{k_j}\} \subset W_0^{1,p}$；另对一般函数列通常写作弱极限 $E[u_*] \le \liminf_j E[u_{k_j}]$（取子列几乎处处收敛时二者一致）}
+\item 证明：存在 $u_* \in W_0^{1,p}$ 使得 $E[u_*] = \inf_{u \in W_0^{1,p}} E[u]$，从而 $u_*$ 为如上边值问题的解。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,193 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2006 年秋季学期数学物理方程（B）期末试卷}
+
+\section*{一、\textnormal{（20 分）}求解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+u_{tt} - u_{xx} = x + t, & (t > 0,\; -\infty < x < +\infty), \\[6pt]
+u\big|_{t=0} = \sin x, & u_t\big|_{t=0} = 4x.
+\end{cases}
+\]
+\end{examq}
+
+\section*{二、\textnormal{（20 分）}求解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+\Delta_3 u = 0, & (1 < r < 2), \\[6pt]
+u\big|_{r=1} = 0, & u\big|_{r=2} = 1 + \cos \theta,
+\end{cases}
+\]
+其中 $(r, \theta, \varphi)$ 为球坐标。
+\end{examq}
+
+\section*{三、\textnormal{（24 分）}求解以下固有值问题\textnormal{（计算结果中要明确指出固有值和固有函数）}}
+\begin{examq}
+\begin{enumerate}
+\item
+\[
+\begin{cases}
+Y''(x) + \lambda Y(x) = 0, & (0 < x < 1), \\[6pt]
+Y'(0) = Y'(1) = 0.
+\end{cases}
+\]
+\item
+\[
+\begin{cases}
+x^2 Y'' + xY' + (\lambda x^2 - 1)Y = 0, & (0 < x < b), \\[6pt]
+|Y(0)| < +\infty, & Y(b) = 0.
+\end{cases}
+\]
+\item
+\[
+\begin{cases}
+\Delta_2 u + \lambda u = 0, & (0 < x < 2,\; 0 < y < 3), \\[6pt]
+u\big|_{x=0} = u\big|_{x=2} = u\big|_{y=0} = u\big|_{y=3} = 0.
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{四、设初值问题}
+\begin{examq}
+\[
+(*) \begin{cases}
+u_t = 2u_x + f(t, x), & (t > 0,\; -\infty < x < +\infty), \\[6pt]
+u\big|_{t=0} = \varphi(x).
+\end{cases}
+\]
+\begin{enumerate}
+\item （10 分）求上述初值问题的基本解 $U(t, x)$。
+\item （10 分）求初值问题 $(*)$ 的解。
+\end{enumerate}
+\end{examq}
+
+\section*{五、设平面区域 $D = \{(x, y) \mid y > x\}$，}
+\begin{examq}
+\begin{enumerate}
+\item （10 分）求 $D$ 内格林函数 $G$：
+\[
+\begin{cases}
+\Delta_2 G = -\delta(x - \xi, y - \eta), & ((x, y) \in D,\; (\xi, \eta) \in D), \\[6pt]
+G\big|_{y=x} = 0.
+\end{cases}
+\]
+\item （6 分）求边值问题
+\[
+\begin{cases}
+\Delta_2 u = -f(x, y), & ((x, y) \in D), \\[6pt]
+u\big|_{y=x} = \varphi(x)
+\end{cases}
+\]
+的解。
+\end{enumerate}
+\end{examq}
+
+\vspace{6pt}
+\hrule
+\section*{参考公式}
+\[
+P_n(x) = \frac{1}{2^n n!} \frac{\dd^n}{\dd x^n}(x^2 - 1)^n.
+\]
+
+\end{document}

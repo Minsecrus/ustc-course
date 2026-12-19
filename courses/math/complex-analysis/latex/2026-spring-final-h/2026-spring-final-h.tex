@@ -1,0 +1,177 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年春季学期复分析（H）期末试卷（英文班）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+Recall the Fourier transform:
+\[
+\hat{f}(\xi) = \int_{\mathbb{R}} f(x) e^{-2\pi i \xi x} \dd x
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item Calculate $\hat{f}_a(\xi)$, where $f_a(x) = \dfrac{1}{\cosh(\pi a x)}$.
+\item Prove that:
+\[
+\sum_{n=-\infty}^{\infty} \frac{1}{\cosh\!\left(\pi a \left(n + \frac{1}{2}\right)\right)} = \frac{1}{a} \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{\cosh\!\left(\frac{\pi n}{a}\right)}
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $f$ be an entire function satisfying $f(\Omega) \cap \Omega = \varnothing$ for any open set $\Omega$ with diameter $< 1$. Prove that $f(z) = z + c$, where $c \in \mathbb{C}$, $|c| \ge 1$.
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item Prove that whenever $\Re(s) > 1$
+\[
+M(s) := \zeta(s)\Gamma(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1} \dd x
+\]
+\item You are given that
+\[
+\frac{1}{e^x - 1} = \frac{1}{x} - \frac{1}{2} + \frac{1}{12}x + h(x), \quad h(x) = \mathcal{O}(x^3) \text{ as } x \to 0.
+\]
+Prove that $M(s)$ can be analytically continued to $\Re(s) > -3$ via the following formula:
+\[
+M(s) = \int_1^\infty \frac{x^{s-1}}{e^x - 1} \dd x + \frac{1}{s - 1} - \frac{1}{2s} + \frac{1}{12(s + 1)} + \int_0^1 x^{s-1} h(x) \dd x
+\]
+\item Prove that: $\zeta(0) = -\dfrac{1}{2}$, $\zeta(-1) = -\dfrac{1}{12}$, $\zeta(-2) = 0$, and $\operatorname{Res}_{s=1} \zeta(s) = 1$.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $f$ be an entire function satisfying:
+\begin{enumerate}[label=(\arabic*)]
+\item $\exists C > 0,\ 0 < B < \pi$ such that $|f(x + iy)| \le C e^{B|y|}$,
+\item $f(n) = 0,\ \forall n \in \mathbb{Z}$,
+\end{enumerate}
+Prove that $f \equiv 0$.
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item Consider $q(z) = z + i\sqrt{z^2 - 1}$ [sic] defined on $\Omega = \mathbb{C} \setminus ((-\infty, -1) \cup (1, \infty))$. Prove that $q$ conformally maps $\Omega$ onto the upper half-plane $\mathbb{H}$.
+\item Find a conformal mapping $\varphi : \Omega \to \mathbb{D}$ such that $\varphi(0) = 0$ and $\varphi'(0) > 0$.
+\item Let $\Omega \subset \mathbb{C}$ be a domain. If a function $g(z, z_0)$ is harmonic in $\Omega \setminus \{z_0\}$, vanishes identically on the boundary $\partial\Omega$, and satisfies that $g(z, z_0) + \ln|z - z_0|$ can be harmonically extended near the pole $z_0$, then it is called the Green's function on $\Omega$ with pole at $z_0$. In particular, when $z_0 = 0$, if $\varphi : \Omega \to \mathbb{D}$ is a conformal mapping satisfying $\varphi(0) = 0$, the Green's function can be directly written as $g(z, 0) = -\ln|\varphi(z)|$. Find the Green's function $g(z, 0)$ at $z = 0$ for the domain $\Omega$.
+\item Investigating the boundary behavior, onto which arcs of $\partial\mathbb{D}$ does $\varphi$ map $(1, \infty)$ and $(-\infty, -1)$ respectively?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+Let $\Lambda = \mathbb{Z} + \tau\mathbb{Z}$, where $\tau \in \mathbb{C}$, $\Im(\tau) > 0$, and $P$ be a fundamental parallelogram. Suppose $f$ is an elliptic function with no zeros or poles on $\partial P$. Let $Q$ be the set of zeros and poles of $f$ inside $P$. For $q \in Q$, denote $\operatorname{ord}_f(q)$ as the multiplicity of the zero or pole, which is positive for zeros and negative for poles.
+\begin{enumerate}[label=(\arabic*)]
+\item Recalling that you can use the residue theorem on $\int_{\partial P}$, prove that:
+\[
+\sum_{q \in Q} \operatorname{ord}_f(q) = 0, \qquad \sum_{q \in Q} q \operatorname{ord}_f(q) \in \Lambda
+\]
+\item Let $a, b, c, d$ be four distinct points inside $P$. Suppose $f$ has simple zeros at $a, b$ and simple poles at $c, d$. Prove that $a + b - c - d \in \Lambda$.
+\item Conversely, given $a + b - c - d \in \Lambda$, construct an elliptic function $f$ that has simple zeros at $a, b$ and simple poles at $c, d$.
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

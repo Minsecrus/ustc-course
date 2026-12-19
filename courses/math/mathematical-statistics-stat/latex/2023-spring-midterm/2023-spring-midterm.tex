@@ -1,0 +1,239 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期数理统计期中试卷（残卷）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+设从总体
+\[
+  \begin{array}{c|cccc}
+    X & 0 & 1 & 2 & 3 \\
+    \hline
+    \mathbb{P} & 3\theta/4 & \theta/4 & 2\theta & 1 - 3\theta
+  \end{array}
+\]
+（其中 $0 < \theta < 1/3$）中抽取的一个简单样本 $X_1, \dots, X_n$，试
+\begin{enumerate}[label=（\arabic*）]
+  \item 将样本分布表示为指数族自然形式，指出自然参数及自然参数空间。
+  \item 求 $\theta$ 的最大似然估计量 $\hat{\theta}$，其是否为一致最小方差无偏估计？
+  \item 证明 $\hat{\theta}$ 具有相合性和渐近正态性。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）样本联合密度为
+\[
+  f(x_1, \cdots, x_n; \theta) = \left(\frac{3\theta}{4}\right)^{n_0} \left(\frac{\theta}{4}\right)^{n_1} \cdot (2\theta)^{n_2} \cdot (1 - 3\theta)^{n_3}
+\]
+这里 $n_i$ 为 $n$ 个样本中取值为 $i$ 的个数，把样本联合密度写成指数族的形式为
+\[
+  f(x_1, \cdots, x_n; \theta) = \left(\frac{3}{4}\right)^{n_0} \left(\frac{1}{4}\right)^{n_1} \cdot 2^{n_2} \cdot e^{(n - n_3)\ln\theta + n_3\ln(1 - 3\theta)}
+\]
+其中
+\begin{align*}
+  h(\bm{X}) &= \left(\frac{3}{4}\right)^{n_0} \left(\frac{1}{4}\right)^{n_1} 2^{n_2} \\
+  C(\theta) &= e^{n\ln\theta}
+\end{align*}
+自然参数为 $\varphi = \ln\dfrac{1 - 3\theta}{\theta}$
+
+又 $0 < \theta < \frac{1}{3}$，则自然参数空间为 $\mathbb{R}$
+
+由因子分解定理和自然参数空间有内点，充分完全统计量为 $T(\bm{X}) = n_3$
+
+（2）
+\[
+  \ln f(x_1, \cdots, x_n; \theta) \propto (n - n_3)\ln\theta + n_3\ln(1 - 3\theta)
+\]
+\ExamErrata{此处 $\propto$ 实指相差一个与 $\theta$ 无关的加性常数}
+
+令
+\[
+  \frac{\partial \ln f}{\partial \theta} = \frac{n - n_3}{\theta} - \frac{3n_3}{1 - 3\theta} = 0
+\]
+解得
+\[
+  \hat{\theta}_{\mathrm{MLE}} = \frac{n - n_3}{3n}
+\]
+又 $n_3 \sim \mathrm{B}(n, 1 - 3\theta)$
+\[
+  \mathbb{E}[n_3] = n(1 - 3\theta) \qquad \mathbb{E}\!\left[\hat{\theta}_{\mathrm{MLE}}\right] = \theta
+\]
+也就是 MLE 为无偏估计量，且它是充分完全统计量的函数，则其为 UMVUE
+
+（3）相合性：
+
+强相合：注意
+\[
+  n_3 \sim \mathrm{B}(n, 1 - 3\theta)
+\]
+为 $n$ 个 $\mathrm{B}(1, 1 - 3\theta)$ 的独立和
+
+由 SLLN
+\[
+  \frac{n_3}{n} \xrightarrow{\mathrm{a.s.}} 1 - 3\theta
+\]
+则
+\[
+  \frac{n - n_3}{3n} \xrightarrow{\mathrm{a.s.}} \theta
+\]
+即强相合
+
+弱相合：
+\begin{enumerate}[label=\roman*.]
+  \item 直接由强相合得到
+  \item 由 Chebyshev 不等式
+  \[
+    P\!\left(|\hat{\theta}_{\mathrm{MLE}} - \theta| \ge \epsilon\right) \le \frac{\operatorname{Var}\!\left(\hat{\theta}_{\mathrm{MLE}}\right)}{\epsilon^2}
+  \]
+  另一方面
+  \begin{align*}
+    \operatorname{Var}(\hat{\theta}_{\mathrm{MLE}}) &= \operatorname{Var}\!\left(\frac{n - n_3}{3n}\right) = \operatorname{Var}\!\left(\frac{n_3}{3n}\right) \\
+    &= \frac{1}{9n^2}\operatorname{Var}(n_3) = \frac{\theta(1 - 3\theta)}{3n}
+  \end{align*}
+  则
+  \[
+    \lim_{n \to \infty} P(|\hat{\theta}_{\mathrm{MLE}} - \theta| \ge \varepsilon) \leqslant \frac{\theta(1 - 3\theta)}{3n\varepsilon^2} \to 0
+  \]
+  \ExamErrata{右端仍含 $n$，应先不取极限再令 $n \to \infty$，或对右端亦取极限}
+
+  就说明了弱收敛\ExamErrata{此处应为“弱相合”}
+\end{enumerate}
+
+渐近正态性：
+\begin{enumerate}[label=\roman*.]
+  \item MLE 的渐近正态性
+  \[
+    \sqrt{n}\!\left(\hat{\theta}_{\mathrm{MLE}} - \theta\right) \xrightarrow{D} N\!\left(0, \frac{1}{I(\theta)}\right)
+  \]
+  这里总体（单个样本）的 Fisher 信息量为
+  \[
+    I(\theta) = -\mathbb{E}\!\left[\frac{\partial^2 \ln f(x, \theta)}{\partial \theta^2}\right]
+  \]
+  其中 $f(x, \theta)$ 为总体的密度
+  \[
+    \mathbb{E}\!\left[\frac{\partial^2 \ln f(x, \theta)}{\partial \theta^2}\right] = \ln'' f(x = 0, \theta) P(X = 0) + \cdots + \ln'' f(x = 3, \theta) P(X = 3)
+  \]
+  \ExamErrata{$\ln'' f(x = i, \theta)$ 指 $\left.\frac{\partial^2}{\partial\theta^2}\ln f(x, \theta)\right|_{x=i}$}
+
+  得到
+  \[
+    I(\theta) = \frac{3}{\theta} + \frac{9}{1 - 3\theta}
+  \]
+  则
+  \[
+    \sqrt{n}\!\left(\hat{\theta}_{\mathrm{MLE}} - \theta\right) \xrightarrow{D} N\!\left(0, \frac{\theta(1 - 3\theta)}{3}\right)
+  \]
+  \item CLT
+  \[
+    \sqrt{n}\!\left(\frac{n_3}{n} - (1 - 3\theta)\right) \xrightarrow{D} N(0, (1 - 3\theta)3\theta)
+  \]
+  则
+  \[
+    \sqrt{n}\!\left(\hat{\theta}_{\mathrm{MLE}} - \theta\right) \xrightarrow{D} N\!\left(0, \frac{\theta(1 - 3\theta)}{3}\right)
+  \]
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+附表：$u_{0.025} = 1.960,\ u_{0.05} = 1.645,\ \Phi(1.36) = 0.9131,\ \Phi(1.4) = 0.9192$.
+
+\end{document}

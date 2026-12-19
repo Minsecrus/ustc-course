@@ -1,0 +1,162 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2026 年秋季学期量子场论期中试卷（回忆版）}
+
+\ExamRecallNote{本试卷为回忆版，实际表述与试卷不符，且可能会有错漏，请以原卷为准}
+
+时空度规 $\eta_{\mu\nu} = \diag(1, -1, -1, -1)$
+
+\begin{enumerate}
+\item
+\begin{examq}
+解答下列问题
+\begin{enumerate}[label=(\arabic*)]
+\item 已知 Dirac 方程的拉格朗日密度为
+\[
+\mathcal{L} = \bar{\psi}(\ii\gamma^\mu \partial_\mu - m)\psi
+\]
+导出 $\psi$ 满足的 Dirac 方程，其是否也满足 Klein-Gordon 方程？证明你的结论。
+\item 已知静质量不为 $0$ 的矢量场 $A_\mu$ 的拉格朗日密度为
+\[
+\mathcal{L} = -\frac{1}{4} F_{\mu\nu} F^{\mu\nu} + \frac{1}{2} m^2 A_\mu A^\mu
+\]
+其中 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$。导出 $A_\mu$ 满足的运动方程，$A_\mu$ 是否也满足 Klein-Gordon 方程？证明你的结论。
+\item 在四维时空中，为了使得理论可以被重整化，下面哪些相互作用项不能出现在体系的拉格朗日密度里？说明理由。(a) $\phi^4$ \ (b) $\bar{\psi}\gamma^\mu \psi A_\mu$ \ (c) $\bar{\psi}\psi\bar{\psi}\psi$ \ (d) $\bar{\psi}\psi\phi$，其中 $\phi$ 是标量场，$\psi$ 是旋量场，$A_\mu$ 是矢量场。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$\phi^4$ 理论中，某实标量场的拉格朗日密度为：
+\[
+\mathcal{L} = \frac{1}{2} \partial_\mu \phi \partial^\mu \phi - \frac{1}{2} m^2 \phi^2 - \frac{\lambda}{4!} \phi^4
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\phi$ 的运动方程，耦合常数 $\lambda$ 是否可以为负数？说明理由。
+\item 正则量子化该标量场，写出场算符满足的 Heisenberg 方程。问是否能将 (1) 得到的方程中的 $\phi$ 直接替换为场算符 $\hat{\phi}$ 就能得到场算符满足的方程？利用等时对易关系证明你的结论。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设复标量场 $\phi$ 的拉格朗日密度为：
+\[
+\mathcal{L} = \ii\phi^* \partial_0 \phi - \frac{1}{2m} \bm{\nabla}\phi^* \cdot \bm{\nabla}\phi
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\phi$ 和 $\phi^*$ 满足的运动方程，设平面波解 $\phi = \e^{\ii(\vec{p}\cdot\vec{x} - \omega t)}$，求 $\omega$ 与 $\vec{p}$ 的关系。
+\item 写出正则动量 $\pi$ 和共轭正则动量 $\pi^*$，导出体系的哈密顿密度 $\mathcal{H}$。
+\item 正则量子化该复标量场，写出场算符满足的等时对易关系，通过相对论标量场类似的做法，引入产生湮灭算符，将场算符表达为产生湮灭算符的线性组合，重新用产生和湮灭算符写出哈密顿算符 $\hat{H}$ 的表达式。
+\item 根据上面的讨论，除了明显不满足洛伦兹协变外，非相对论的量子场论和相对论的量子场论还有哪些不同？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+回答以下问题
+\begin{enumerate}[label=(\arabic*)]
+\item 在本课程中，我们遇到的第一次无穷发散是在 Klein-Gordon 场的量子化后的哈密顿量出现的，请说明这个发散的物理来源，并说明我们是如何处理的，以及这样处理的依据是什么。
+\item 自由粒子的量子场论和有相互作用的量子场论有什么不同？根据你的理解说明。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

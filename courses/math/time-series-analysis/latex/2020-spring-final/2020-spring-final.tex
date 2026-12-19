@@ -1,0 +1,329 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期时间序列分析期末试卷}
+
+\section*{一、填空题（34 分，每题只有 1 空的每空 3 分，有两空的每空 2 分）}
+\ExamErrata{本大题共 7 道 1 空题与 3 道 2 空题，按上述规则合计 33 分，原卷标为 34 分。}
+\begin{enumerate}
+\item
+\begin{examq}
+下面的过程，若 $\alpha < 1$，
+\[
+X_t = \mu + \alpha \sum_{j<t} \varepsilon_j + \varepsilon_t, \quad \epsilon \sim \mathrm{WN}(0, \sigma^2)
+\]
+是\underline{\hspace{2cm}}过程（hint：填写 $\mathrm{ARIMA}(p,d,q)$，确定 $p,d,q$）。
+\end{examq}
+\begin{examans}
+$\mathrm{ARIMA}(0,1,1)$
+\end{examans}
+
+\item
+\begin{examq}
+如下模型
+\[
+(1 - B)(1 - B^4)(1 - 0.43 B^4) Y_t = (1 + 0.22 B)(1 + 0.88 B^4) e_t
+\]
+是一个周期为\underline{\hspace{1.8cm}}的季节模型，记为\underline{\hspace{3.5cm}}。
+\end{examq}
+\begin{examans}
+$4$，$\mathrm{ARIMA}(0,1,1) \times (1,1,1)_4$
+\end{examans}
+
+\item
+\begin{examq}
+设 $Y_t$ 是个白噪声序列，模拟一条 $n = 400$ 的 $Y_t$ 序列。若我们进行研究其一阶协方差 $\gamma_1$ 的估计 $\hat{\gamma}_1$，则 $\hat{\gamma}_1$ 的 $95\%$ 的置信区间\underline{\hspace{3.5cm}}。
+\end{examq}
+\begin{examans}
+$[\hat{\gamma}_1 - 0.098\hat{\gamma}_0,\, \hat{\gamma}_1 + 0.098\hat{\gamma}_0]$
+\end{examans}
+
+\item
+\begin{examq}
+考虑如下的平稳过程，$EA = EB = EAB = 0$，$EA^2 = EB^2 = \sigma^2$，
+\[
+X_t = A \cos(\omega t) + B \sin(\omega t), \quad \omega \in [0, \pi]
+\]
+证明基于 $X_1, X_2, X_3$ 作最佳线性预测 $E[X_4 \mid X_3, X_2, X_1] = \underline{\hspace{3cm}}$。
+\end{examq}
+\begin{examans}
+$2\cos\omega\, X_3 - X_2$
+\end{examans}
+
+\item
+\begin{examq}
+某一观测值序列最后 4 期的观测值为 $x_{t-3} = 5$，$x_{t-2} = 5.4$，$x_{t-1} = 5.8$，$x_t = 6.2$，使用 4 期移动平均法预测 $\hat{x}_{t+2}$ \underline{\hspace{2cm}}
+\end{examq}
+\begin{examans}
+$5.75$
+\end{examans}
+
+\item
+\begin{examq}
+考虑 $\mathrm{ARCH}(1)$ 模型 $\epsilon_t = v_t \sqrt{\alpha_0 + \alpha_1 \epsilon_{t-1}^2}$，其中 $v_t$ 为高斯白噪声序列 $\mathrm{WN}(0, 1)$。则 $\epsilon_t$ 的条件方差为\underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+$\alpha_0 + \alpha_1 \epsilon_{t-1}^2$
+\end{examans}
+
+\item
+\begin{examq}
+$Y_t = \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t$，已知 $\rho_1 = 0.4$，$\rho_2 = 0.2$，则 $\varphi_1 = \underline{\hspace{2cm}}$，$\varphi_2 = \underline{\hspace{2cm}}$。
+\end{examq}
+\begin{examans}
+$\dfrac{8}{21}$，$\dfrac{1}{21}$
+\end{examans}
+
+\item
+\begin{examq}
+零均值平稳列 $X_t$ 满足\underline{\hspace{4cm}}称为非决定性序列，非决定性序列平稳列满足\underline{\hspace{4cm}}称为纯非决定的。
+\end{examq}
+\begin{examans}
+用 $\{X_t, t \le n\}$ 对 $X_{n+1}$ 做线性预测的误差非 $0$，$\lim_{k \to \infty} \sigma_k = \gamma_0$ \ExamErrata{若 $\sigma_k$ 表示预测误差标准差，则应为 $\lim_{k \to \infty} \sigma_k^2 = \gamma_0$（即 $\lim_{k \to \infty} \sigma_k = \sqrt{\gamma_0}$）；若 $\sigma_k$ 表示预测均方误差则原式成立。}
+\end{examans}
+
+\item
+\begin{examq}
+对于满足 $\mathrm{MA}(q)$ 模型
+\[
+X_t = \mu + \epsilon_t - \theta_1 \epsilon_{t-1} - \cdots - \theta_q \epsilon_{t-q}
+\]
+的序列 $\{X_t, t = 0, \pm 1, \pm 2, \dots\}$ 来说，已知 $X_t, X_{t-1}, \dots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$（$0 < l \le q$）的均方误差为\underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+$(1 + \theta_1^2 + \cdots + \theta_{l-1}^2)\sigma^2$
+\end{examans}
+
+\item
+\begin{examq}
+若 $\{X_t, t \in T\}$ 为白噪声序列，则协方差函数 $\gamma(s, t) = \underline{\hspace{2cm}}$，$t, s \in T$，$t \neq s$。
+\end{examq}
+\begin{examans}
+$0$
+\end{examans}
+\end{enumerate}
+
+\section*{二、（12 分）}
+\begin{examq}
+考虑以下 $\mathrm{ARMA}(1,1)$ 模型
+\[
+(1 - 0.4 B) X_t = (1 + 0.8 B) \varepsilon_t, \quad \varepsilon_t \sim \mathrm{WN}(0, \sigma^2),
+\]
+计算 $X_{t+k}$ 与 $\varepsilon_t$ 的互相关系数函数 $\rho_{X,\varepsilon}(k)$。$\left(\rho_{X,\varepsilon}(k) = \dfrac{\operatorname{Cov}(X_{t+k}, \varepsilon_t)}{\sqrt{\operatorname{Var}(X_{t+k})\operatorname{Var}(\varepsilon_t)}}\right)$
+\end{examq}
+\begin{examans}
+\begin{align*}
+X_t &= \frac{1 + 0.8\mathscr{B}}{1 - 0.4\mathscr{B}} \epsilon_t \\
+    &= (1 + 0.8\mathscr{B}) \sum_{i=0}^{\infty} 0.4^i \mathscr{B}^i \epsilon_t \\
+    &= \epsilon_t + 3 \sum_{i=1}^{\infty} 0.4^i \epsilon_{t-i}
+\end{align*}
+故 $\operatorname{Var}(X_t) = \left[1 + 9 \sum_{i=1}^{\infty} 0.4^{2i}\right]\sigma^2 = \dfrac{19}{7}\sigma^2$，
+\[
+\operatorname{Cov}(X_{t+k}, \epsilon_t) = \begin{cases}
+\sigma^2, & k = 0, \\
+3 \times 0.4^k \sigma^2, & k > 0, \\
+0, & k < 0.
+\end{cases}
+\]
+$\operatorname{Var}(\epsilon_t) = \sigma^2$，故
+\[
+\rho_{X,\epsilon}(k) = \begin{cases}
+0, & k < 0, \\
+\sqrt{\dfrac{7}{19}}, & k = 0, \\
+\sqrt{\dfrac{7}{19}} \times 3 \times 0.4^k, & k > 0.
+\end{cases}
+\]
+\ExamNote{原参考解答批注：“有些同学把根号化成了小数，也被认为是正确的。”}
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+设 $\{X_t, t = \pm 1, \pm 2, \dots\}$ 是满足 $\mathrm{AR}(2)$ 模型
+\[
+X_t = \frac{1}{9} X_{t-2} + \epsilon_t, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2)
+\]
+的 $\mathrm{AR}(2)$ 序列。求
+\begin{enumerate}[label=\arabic*)]
+\item 已知 $X_t, X_{t-1}, \dots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$。
+\item 试求 1) 中 $\hat{X}_t(l)$ 的均方误差 $E[e_t(l)^2]$，$l = 1, 2, \dots$（用 $\{X_t, t = \pm 1, \pm 2, \dots\}$ 的自协方差函数表示。）
+\item 试求极限 $\lim_{l \to \infty} E[e_t(l)^2]$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+讨论：$l = 2k$ 时，$\hat{X}_t(l) = \dfrac{1}{9^k} X_t$；$l = 2k - 1$ 时，$\hat{X}_t(l) = \dfrac{1}{9^k} X_{t-1}$。
+
+对应的预测方差为 $\operatorname{Var}(\hat{X}_t(l) - X_{t+l}) = \left(1 + \dfrac{1}{9^{2k}}\right)\gamma_0 - \dfrac{2}{9^k}\gamma_{2k}$。
+
+由此易知预测方差趋于 $\gamma_0$。
+\end{examans}
+
+\section*{四、（18 分）}
+\begin{examq}
+设 $Y_t$ 为 $t$ 时段股票的收益，$X_t$ 为这个时段的通货膨胀率，假定 $\mathrm{GARCH\text{-}M}$ 模型为 $Y_t = 0.05 + 0.3 X_t + 0.2 h_t + \epsilon_t$，其中 $\epsilon_t = v_t \sqrt{1 + 0.05 \epsilon_{t-1}^2}$，$h_t = \operatorname{Var}(\epsilon_t \mid \epsilon_{t-1}, \dots)$ 和 $v_t$ 为相互独立的 $N(0, 1)$ 随机变量\ExamErrata{原文语序有误，应为“$h_t = \operatorname{Var}(\epsilon_t \mid \epsilon_{t-1}, \dots)$，且 $v_t$ 为相互独立的 $N(0,1)$ 随机变量”。}。求
+\begin{enumerate}[label=(\arabic*)]
+\item $E(Y_t \mid X_t = 0.1,\, \epsilon_{t-1} = 0.6)$ 为多少？
+\item $\operatorname{Var}(Y_t \mid X_t = 0.1,\, \epsilon_{t-1} = 0.6)$ 为多少？
+\item $Y_t$ 在给定 $X_t$ 及 $\epsilon_{t-1}$ 下的分布是否为正态？为什么？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+参见 1、2 习题课讲义。
+
+参见 2019 年期末试卷，答案为 $0.2836$，$1.018$，是正态分布。\ExamNote{原解答未给出第 (3) 问的理由。}
+\end{examans}
+
+\section*{五、（16 分）}
+对于 $\mathrm{ARMA}(1,1)$ 模型
+\[
+X_t = \phi_0 + \phi_1 X_{t-1} + \varepsilon_t - \theta_1 \varepsilon_{t-1}
+\]
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+试求模型的传递形式。
+\end{examq}
+\begin{examans}
+\begin{align*}
+(1 - \phi_1 \mathscr{B}) X_t &= \phi_0 + (1 - \theta_1 \mathscr{B}) \epsilon_t \\
+X_t &= \frac{\phi_0}{1 - \phi_1 \mathscr{B}} + \frac{1 - \theta_1 \mathscr{B}}{1 - \phi_1 \mathscr{B}} \epsilon_t \\
+    &= \frac{\phi_0}{1 - \phi_1} + (1 - \theta_1 \mathscr{B}) \sum_{i=0}^{\infty} \phi_1^i \mathscr{B}^i \epsilon_t \\
+    &= \frac{\phi_0}{1 - \phi_1} + (1 - \theta_1 \mathscr{B}) \sum_{i=0}^{\infty} \phi_1^i \epsilon_{t-i} \\
+    &= \frac{\phi_0}{1 - \phi_1} + \sum_{i=1}^{\infty} \phi_1^i \epsilon_{t-i} - \theta_1 \sum_{i=1}^{\infty} \phi_1^i \epsilon_{t-i-1} \\
+    &= \frac{\phi_0}{1 - \phi_1} + \epsilon_t + \left(1 - \frac{\theta_1}{\phi_1}\right) \sum_{i=1}^{\infty} \phi_1^i \epsilon_{t-i}
+\end{align*}
+\ExamErrata{倒数第二行两处求和下限原解答均误写为 $i = 1$，应为 $i = 0$（漏写 $\epsilon_t$ 与 $-\theta_1 \epsilon_{t-1}$）；末行结果正确（需假设 $|\phi_1| < 1$ 且 $\phi_1 \neq 0$；若写作 $(\phi_1 - \theta_1)\sum_{i=1}^{\infty} \phi_1^{i-1} \epsilon_{t-i}$ 则同时涵盖 $\phi_1 = 0$）。}
+\end{examans}
+
+\item
+\begin{examq}
+试求模型的逆转形式。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\epsilon_t &= \frac{1 - \phi_1 \mathscr{B}}{1 - \theta_1 \mathscr{B}} X_t - \frac{\phi_0}{1 - \theta_1 \mathscr{B}} \\
+           &= -\frac{\phi_0}{1 - \theta_1} + X_t + \left(1 - \frac{\phi_1}{\theta_1}\right) \sum_{i=1}^{\infty} \theta_1^i X_{t-i}
+\end{align*}
+\ExamNote{此处需假设 $|\theta_1| < 1$ 且 $\theta_1 \neq 0$；若 $\theta_1 = 0$，则 $\epsilon_t = -\phi_0 + X_t - \phi_1 X_{t-1}$。}
+\end{examans}
+
+\item
+\begin{examq}
+试求满足模型的 $\mathrm{ARMA}(1,1)$ 序列 $\{X_t, t = 0, \pm 1, \pm 2, \cdots\}$ 的均值和自协方差函数。
+\end{examq}
+\begin{examans}
+对 1. 中结果求期望，得 $E(X_t) = \dfrac{\phi_0}{1 - \phi_1}$。
+
+$k = 0$ 时：
+\begin{align*}
+\operatorname{Cov}(X_t, X_t) &= \left[1 + \left(1 - \frac{\theta_1}{\phi_1}\right)^2 \frac{\phi_1^2}{1 - \phi_1^2}\right]\sigma^2 \\
+                             &= \left[1 + \frac{(\phi_1 - \theta_1)^2}{1 - \phi_1^2}\right]\sigma^2
+\end{align*}
+
+$k > 0$ 时：
+\begin{align*}
+\operatorname{Cov}(X_t, X_{t+k}) &= \left[\left(1 - \frac{\theta_1}{\phi_1}\right)\phi_1^k + \left(1 - \frac{\theta_1}{\phi_1}\right)^2 \frac{\theta_1^{k+2}}{1 - \phi_1^2}\right]\sigma^2 \\
+                                 &= \left[\left(1 - \frac{\theta_1}{\phi_1}\right) + \frac{(\theta_1 - \phi_1)^2}{1 - \phi_1^2}\right]\phi_1^k \sigma^2
+\end{align*}
+\ExamErrata{$k > 0$ 时第一行分式分子原解答误写为 $\theta_1^{k+2}$，应为 $\phi_1^{k+2}$；第二行结果正确（对 $k < 0$，由对称性有 $\operatorname{Cov}(X_t, X_{t+k}) = \operatorname{Cov}(X_t, X_{t-k})$）。}
+\end{examans}
+\end{enumerate}
+
+\end{document}

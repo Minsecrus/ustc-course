@@ -1,0 +1,162 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期广义相对论期末试卷（回忆版，AI 重构）}
+
+\ExamRecallNote{本卷根据评课社区回忆内容结合课程讲义由 AI（Gemini 3）重构生成，并非真题原卷。}
+
+\section*{一、解答题}
+\begin{enumerate}
+\item
+\begin{examq}
+在狭义相对论的闵可夫斯基空间（Minkowski Spacetime）中，麦克斯韦方程组（Maxwell Equations）可以写为协变形式。
+\begin{enumerate}[label=（\arabic*）]
+\item 定义电磁场张量 $F^{\mu\nu}$。已知电场 $\bm{E}$ 和磁场 $\bm{B}$，写出 $F^{\mu\nu}$ 的分量形式（矩阵形式）。
+\item \textbf{[EX]} 证明非齐次麦克斯韦方程组 $\nabla \cdot \bm{E} = 4\pi \rho$ 和 $\nabla \times \bm{B} - \dfrac{\partial \bm{E}}{\partial t} = 4\pi \bm{J}$ 可以统一写为：
+\[
+\partial_\alpha F^{\alpha\beta} = -4\pi J^\beta,
+\]
+其中 $J^\beta = (\rho, \bm{J})$ 是四维电流密度矢量。
+\end{enumerate}
+
+根据广义协变原理（Principle of General Covariance），将上述麦克斯韦方程组推广到一般的黎曼空间（Riemannian Space）。
+
+\begin{enumerate}[label=（\arabic*）,resume]
+\item 写出黎曼空间中推广后的麦克斯韦方程组形式。
+\item 说明在黎曼空间中，普通的偏导数 $\partial_\mu$ 应替换为什么数学运算？并写出该运算对二阶张量 $F^{\mu\nu}$ 的具体表达式（利用克里斯托费尔符号 $\Gamma^\lambda_{\mu\nu}$）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+考虑一个由地球和太阳组成的双星系统（视为质点），假设它们绕共同质心作圆周运动。根据广义相对论，该系统会通过引力波辐射损失能量。
+\begin{enumerate}[label=（\arabic*）]
+\item \textbf{[EX]} 写出双星系统的四极矩引力辐射功率公式（Quadrupole Formula）。\\（提示：$P = -\dfrac{\mathrm{d}E}{\mathrm{d}t} = \dfrac{32}{5}\dfrac{G^4}{c^5}\cdots$）
+\item 由于能量损失，地球绕太阳的轨道半径 $r$ 和公转周期 $T$ 会随时间变化。利用牛顿力学中的能量-轨道半径关系 $E = -\dfrac{GMm}{2r}$ 和开普勒第三定律，推导轨道周期变化率 $\dot{T}$ 与 $T$ 的关系式。
+\item \textbf{[EX]} 假设初始时刻 $t = 0$ 时周期为 $T_0$，计算周期 $T(t)$ 随时间 $t$ 的函数关系。说明该系统会导致周期减小还是增大？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+在史瓦西度规（Schwarzschild Metric）描述的球对称引力场中，考虑一个有质量粒子的运动。度规形式为：
+\[
+ds^2 = -\left(1 - \frac{2GM}{r}\right) dt^2 + \left(1 - \frac{2GM}{r}\right)^{-1} dr^2 + r^2 d\Omega^2.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 写出粒子在赤道平面（$\theta = \pi/2$）运动的有效势能（Effective Potential）$V_{\mathrm{eff}}(r)$ 的表达式。
+\item \textbf{[EX]} 证明对于有质量粒子，存在一个最内稳定圆轨道（Innermost Stable Circular Orbit, ISCO）。计算该轨道的半径 $r_{\mathrm{ISCO}}$（用中心天体质量 $M$ 表示）。
+\item 计算粒子在 ISCO 轨道上的单位质量引力势能（或具体的能量 $E$）。\ExamNote{此处“具体的能量”系英文 specific energy（单位质量能量/比能）的直译。}
+\end{enumerate}
+\end{examq}
+
+\newpage
+\item
+\begin{examq}
+本题考察中子星和白矮星的相关物理性质。
+\begin{enumerate}[label=（\arabic*）]
+\item \textbf{[EX]} 对于由简并费米子气体（如电子或中子）组成的致密星体，计算其费米能（Fermi Energy）$E_F$ 与粒子数密度 $n$ 的关系。（分相对论性和非相对论性两种情况讨论）。
+\item \textbf{[EX]} 估算中子星的\textbf{最小自转周期}。假设中子星质量 $M \approx 1.4 M_\odot$，半径 $R \approx 10\,\mathrm{km}$，利用牛顿引力下的质量脱落极限（Keplerian limit）进行估算。
+\item \textbf{[EX]} 中子星的非球对称性（椭率 $\epsilon$）会导致引力波辐射。若已知某中子星的自转频率为 $f$，距离地球为 $d$，且观测到的引力波特征应变振幅为 $h_0$，请根据四极辐射公式推导计算该中子星椭率 $\epsilon$ 的表达式。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

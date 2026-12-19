@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2016 年秋季学期时间序列分析期中试卷（A 卷）}
+
+\section*{一、填空题（每空 2 分）}
+\begin{enumerate}
+
+\item
+\begin{examq}
+考虑 $\mathrm{AR}(1)$ 模型 $X_t = \phi X_{t-1} + \epsilon_t$，令 $Y_k = X_{2k}$，$k = 1, 2, \dots$，序列 $Y_k$ 是什么模型？\underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+考虑季节模型
+\[
+X_t = (1 - \theta_1 B)(1 - \theta_{12} B^{12})\epsilon_t,
+\]
+则 $\rho_{11} = \underline{\hspace{2.5cm}}$，$\rho_{12} = \underline{\hspace{2.5cm}}$，$\rho_{13} = \underline{\hspace{2.5cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+关于随机游走序列 $X_t = X_{t-1} + \epsilon_t$，$\epsilon_t \sim \mathrm{WN}(0, \sigma^2)$。则 $\mu_t = E X_t = \underline{\hspace{2cm}}$，$\operatorname{Var}(Y_t) = \underline{\hspace{2cm}}$\ExamErrata{原文如此，疑为 $\operatorname{Var}(X_t)$。}，$\gamma_{s,t} = E X_s X_t = \underline{\hspace{2cm}}$。
+\end{examq}
+
+\item
+\begin{examq}
+在下列表填上相对应的指数平滑法
+\begin{center}
+\begin{tabular}{|c|c|p{4.5cm}|}
+\hline
+线性趋势 & 季节效应 & \centering 选择指数平滑类型 \tabularnewline \hline
+无 & 无 & \\ \hline
+有 & 无 & \\ \hline
+有 & 有 & \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+$\mathrm{ARMA}(p, 2)$ 模型
+\[
+X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p} + \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2}
+\]
+可逆域为 \underline{\hspace{4.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+Dickey-Fuller 检验的零假设是说被检验的时间序列 \underline{\hspace{3cm}}。当随机误差项不存在自相关时，用 \underline{\hspace{2.5cm}} 进行单位根检验；当随机误差项存在自相关时，用 \underline{\hspace{2.5cm}} 进行单位根检验。
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathrm{AR}(p)$ 模型
+\[
+X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p} + \epsilon_t
+\]
+的传递形式为 $X_t = \mu + \sum_{k=0}^{\infty} \psi_k \epsilon_{t-k}$，则 $\sum_{k=0}^{\infty} \psi_k \left(\frac{1}{2}\right)^k = \underline{\hspace{3cm}}$。（假设 $\phi_0, \phi_1, \dots, \phi_p$ 已知）
+\end{examq}
+
+\item
+\begin{examq}
+对于满足 $\mathrm{MA}(q)$ 模型
+\[
+X_t = \mu + \epsilon_t - \theta_1 \epsilon_{t-1} - \cdots - \theta_q \epsilon_{t-q}
+\]
+的序列 $\{X_t, t = 0, \pm 1, \pm 2, \dots\}$ 来说，已知 $X_t, X_{t-1}, \dots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$（$0 < l \le q$）的均方误差为 \underline{\hspace{3cm}}。
+\end{examq}
+
+\end{enumerate}
+
+\section*{二、（20分）}
+\begin{examq}
+设 $\{X_t, t = \pm 1, \pm 2, \dots\}$ 是满足 $\mathrm{AR}(2)$ 模型
+\[
+X_t = \phi_1 X_{t-1} - \frac{\phi_1^2}{4} X_{t-2} + \epsilon_t, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2), \quad |\phi_1| < 2
+\]
+的 $\mathrm{AR}(2)$ 序列。求
+\begin{enumerate}[label=(\arabic*)]
+\item 已知 $X_t, X_{t-1}, \dots$ 时，$X_{t+l}$ 的最佳线性预测 $\hat{X}_t(l)$。
+\item 试求 (1) 中 $\hat{X}_t(l)$ 的均方误差 $E[e_t(l)^2]$，$l = 1, 2, \dots$。（用 $\{X_t, t = \pm 1, \pm 2, \dots\}$ 的自协方差函数表示。）
+\item 试求极限 $\lim_{t \to \infty} E[e_t(l)^2]$。\ExamErrata{原文如此，疑为 $\lim_{l \to \infty} E[e_t(l)^2]$。}
+\end{enumerate}
+\end{examq}
+
+\section*{三、（15分）}
+\begin{examq}
+设 $\{X_t\}$ 和 $\{Y_t\}$ 为两个互不相关的时间序列，令 $Z(t) = X(t) + Y(t)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $X_t$ 为可逆的 $\mathrm{ARIMA}(0,0,1)$ 序列，$Y_t$ 为 $\mathrm{ARIMA}(0,1,0)$ 序列，请问 $Z_t$ 为哪种序列？
+\item 若 $X_t$ 为 $\mathrm{ARIMA}(1,1,0)$ 序列，$Y_t$ 为 $\mathrm{ARIMA}(0,1,1)$ 序列，请问 $Z_t$ 为哪种序列？
+\end{enumerate}
+\end{examq}
+
+\section*{四、（15分）}
+\begin{examq}
+考虑下面的时间序列
+\[
+Y_t = 0.4 Y_{t-1} + 0.45 Y_{t-2} + \epsilon_t + \epsilon_{t-1} + 0.25 \epsilon_{t-2}, \quad \epsilon_t \sim \mathrm{WN}(0, \sigma^2).
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 写出该模型的简化形式；
+\item 检验该模型是否满足平稳和可逆条件；
+\item 如果是平稳的写出传递形式。
+\end{enumerate}
+\end{examq}
+
+\section*{五、（20分）}
+\begin{examq}
+考虑如下平稳时间序列模型
+\[
+X_t = \epsilon_t - 0.4 \epsilon_{t-1} + 0.6 \epsilon_{t-2}, \quad \epsilon_t \sim \mathrm{WN}(0, 3)
+\]
+我们关注的是 $U_t = X_t + X_{t+1}$，基于 $t$ 之前历史信息 $\{X_s, s \le t\}$ 预测 $U_{t+1}$，则最佳的线性预测是多少？（求出表达式）预测的误差多少？
+\end{examq}
+
+\end{document}

@@ -1,0 +1,240 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2001 年秋季学期数学物理方程期末试卷}
+
+\noindent\ExamNote{前七题中选做六题，第八题必做。试卷中 $a > 0$ 是常数。}
+
+\section*{一、\textnormal{（15 分）}解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+\dfrac{\partial^2 u}{\partial t^2} = a^2 \dfrac{\partial^2 u}{\partial x^2} + 2x, & (t > 0,\; -\infty < x < \infty), \\[8pt]
+u(t, x)\big|_{t=0} = 0, & \dfrac{\partial u}{\partial t}\Big|_{t=0} = 3x^2.
+\end{cases}
+\]
+\end{examq}
+
+\section*{二、\textnormal{（15 分）}}
+\begin{examq}
+线性偏微分算子 $L = \dfrac{\partial^2}{\partial x^2} - \dfrac{\partial^2}{\partial x \partial y} - 2\dfrac{\partial^2}{\partial y^2}$，
+\begin{enumerate}
+\item 求方程 $L[u] = 0$ 的通解；
+\item 解定解问题
+\[
+\begin{cases}
+L[u] = 0, & (y > 0,\; -\infty < x < +\infty), \\[6pt]
+u(x, y)\big|_{y=0} = \sin x, & \dfrac{\partial}{\partial y}\Big|_{y=0} = 0.
+\end{cases}
+\]
+\ExamErrata{第二式原文漏写 $u$，应为 $\dfrac{\partial u}{\partial y}\Big|_{y=0} = 0$。}
+\end{enumerate}
+\end{examq}
+
+\section*{三、解定解问题\textnormal{（15 分）}}
+\begin{examq}
+\begin{enumerate}
+\item
+\[
+\begin{cases}
+\dfrac{\partial u}{\partial t} = a^2 \dfrac{\partial^2 u}{\partial x^2}, & (t > 0,\; 0 < x < l), \\[8pt]
+u(t, x)\big|_{x=0} = \dfrac{\partial u}{\partial x}\Big|_{x=l} = 0, \\[8pt]
+u(t, x)\big|_{t=0} = \phi(x), & (\phi(0) = 0).
+\end{cases}
+\]
+\item
+\[
+\begin{cases}
+\dfrac{\partial u}{\partial t} = a^2 \dfrac{\partial^2 u}{\partial x^2}, & (t > 0,\; 0 < x < l), \\[8pt]
+u(t, x)\big|_{x=0} = u_0, & \dfrac{\partial u}{\partial x}\Big|_{x=l} = \dfrac{q_0}{k}, \\[8pt]
+u(t, x)\big|_{t=0} = u_0.
+\end{cases}
+\]
+其中 $u_0, q_0, k$ 为常数。
+\end{enumerate}
+\end{examq}
+
+\section*{四、\textnormal{（15 分）}}
+\begin{examq}
+\begin{enumerate}
+\item 求解 Laplace 方程的边值问题
+\[
+\begin{cases}
+\Delta_2 u = 0, & (r = \sqrt{x^2 + y^2} < 1), \\[6pt]
+\dfrac{\partial u}{\partial r}\Big|_{r=1} = \cos^2 \theta - \sin^2 \theta.
+\end{cases}
+\]
+\item 如果把边界条件改为 $\dfrac{\partial}{\partial r}\Big|_{r=1} = f(\theta)$，$f(\theta) = f(\theta + 2\pi)$ 且有一阶连续导数及分段二阶连续导数，上述边值问题是否一定有解？为什么？\ExamErrata{原文漏写 $u$，应为 $\dfrac{\partial u}{\partial r}\Big|_{r=1} = f(\theta)$。}
+\end{enumerate}
+\end{examq}
+
+\section*{五、\textnormal{（15 分）}解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+\dfrac{\partial^2 u}{\partial t^2} = a^2 \dfrac{\partial^2 u}{\partial x^2}, & (t > 0,\; x > 0), \\[8pt]
+\left(u - \dfrac{\partial u}{\partial x}\right)\Big|_{x=0} = 0, \\[8pt]
+u(t, x)\big|_{t=0} = 1, & \dfrac{\partial u}{\partial t}\Big|_{t=0} = 0.
+\end{cases}
+\]
+\end{examq}
+
+\section*{六、\textnormal{（15 分）}}
+\begin{examq}
+\begin{enumerate}
+\item 解定解问题
+\[
+\begin{cases}
+\dfrac{\partial^2 G}{\partial x^2} + \dfrac{\partial^2 G}{\partial y^2} = -\delta(x - \xi, y - \eta), & (x > 0,\; \xi < +\infty;\; y > 0,\; \eta < +\infty), \\[8pt]
+G(x, y; \xi, \eta)\big|_{x=0} = G(x, y; \xi, \eta)\big|_{y=0} = 0.
+\end{cases}
+\]
+\ExamErrata{定义域原文写作 $(x > 0, \xi < +\infty;\; y > 0, \eta < +\infty)$，疑为 $(0 < x, \xi < +\infty;\; 0 < y, \eta < +\infty)$。}
+\item 利用 1) 中的 $G(x, y; \xi, \eta)$ 写出定解问题
+\[
+\begin{cases}
+\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} = 0, & (x > 0;\; y > 0), \\[8pt]
+u(x, y)\big|_{x=0} = \phi(y), & u(x, y)\big|_{y=0} = \psi(x). \quad (\phi(0) = \psi(0))
+\end{cases}
+\]
+解的积分公式。
+\end{enumerate}
+\end{examq}
+
+\section*{七、\textnormal{（15 分）}}
+\begin{examq}
+求初值问题
+\[
+\begin{cases}
+\dfrac{\partial u}{\partial t} = a^2 \Delta_2 u + b_1 \dfrac{\partial u}{\partial x} + b_2 \dfrac{\partial u}{\partial y} + cu + f(t, x, y), & (t > 0,\; -\infty < x, y < +\infty), \\[8pt]
+u(t, x, y)\big|_{t=0} = \phi(x, y).
+\end{cases}
+\]
+的基本解，并利用基本解写出此定解问题解的积分公式（$b_1, b_2, c$ 是常数）。
+\end{examq}
+
+\section*{八、\textnormal{（10 分）}用分离变量法求解边值问题}
+\begin{examq}
+\[
+\begin{cases}
+\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + x \dfrac{\partial}{\partial x}\left(x \dfrac{\partial}{\partial x}\right) = 0, & (1 < x < \e,\; 0 < y < 1,\; 0 < z < +\infty), \\[8pt]
+u(x, y, z)\big|_{x=1} = u(x, y, z)\big|_{x=\e} = 0, \\[6pt]
+\dfrac{\partial u}{\partial y}\Big|_{y=0} = \dfrac{\partial u}{\partial y}\Big|_{y=1} = 0, \\[8pt]
+\left(u - \dfrac{\partial}{\partial z}\right)\Big|_{z=0} = \psi(x, y), & \text{且 } z \to \infty \text{ 时，} u(x, y, z) \text{ 有界。}
+\end{cases}
+\]
+\ExamErrata{第一式第一项原文写作 $\dfrac{\partial^2 u}{\partial x^2}$，结合区域与边界条件疑为 $\dfrac{\partial^2 u}{\partial z^2}$；第三项原文漏写 $u$，疑为 $x\dfrac{\partial}{\partial x}\!\left(x\dfrac{\partial u}{\partial x}\right)$。第四式原文漏写 $u$，应为 $\left(u - \dfrac{\partial u}{\partial z}\right)\Big|_{z=0} = \psi(x, y)$。}
+\end{examq}
+
+\vspace{6pt}
+\hrule
+\section*{参考公式}
+\[
+\int_0^{+\infty} \e^{-a^2 x^2} \cos bx \dd x = \frac{\sqrt{\pi}}{2a} \e^{-\frac{b^2}{4a^2}}; \quad
+L\left[\frac{1}{\sqrt{\pi t}} \e^{-\frac{a^2}{4t}}\right] = \frac{\e^{-a\sqrt{p}}}{\sqrt{p}}; \quad
+L[l^n] = \frac{n!}{p^{n+1}}, \; n = 0, 1, 2, 3, \cdots;
+\]
+\[
+L[\e^{\lambda t} f(t)] = \bar{f}(p - \lambda); \quad
+L[f(t - \tau)] = \e^{-p\tau} \bar{f}(p), \quad \text{其中 } \bar{f}(p) = L[f(t)].
+\]
+\ExamErrata{第三式原文写作 $L[l^n]$，应为 $L[t^n]$。}
+
+\end{document}

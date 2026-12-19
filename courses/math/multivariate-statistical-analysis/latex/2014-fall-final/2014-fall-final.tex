@@ -1,0 +1,363 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2014 年秋季学期多元统计分析期末试卷}
+
+\begin{enumerate}[itemsep=10pt]
+\item[一、]
+\begin{examq}
+（16 分）设 $\mathbf{X}_1, \mathbf{X}_2, \cdots, \mathbf{X}_{20}$ 为来自总体 $N_6(\mu, \bm{\Sigma})$，容量 $n = 20$ 的一个随机样本，试给出下列结果：
+\begin{enumerate}[label=\arabic*.]
+  \item $\mu$ 和 $\bm{\Sigma}$ 的极大似然估计；
+  \item $(\mathbf{X}_1 - \mu)^T \bm{\Sigma}^{-1} (\mathbf{X}_1 - \mu)$ 的分布；
+  \item $\overline{\mathbf{X}}$ 和 $\sqrt{n}(\overline{\mathbf{X}} - \mu)$ 的分布；
+  \item $(n - 1)\mathbf{S}$ 的分布。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\displaystyle \hat{\mu} = \frac{\sum_{n=1}^{20} X_n}{20}$，$\displaystyle \hat{\Sigma} = \frac{1}{20}\sum_{n=1}^{20} (X_n - \hat{\mu})(X_n - \hat{\mu})^T$。
+  \item $\chi_6^2$。
+  \item $\displaystyle \bar{X} \sim N_6\!\left(\mu, \frac{\Sigma}{20}\right)$，$\sqrt{n}(\bar{X} - \mu) \sim N_6(0, \Sigma)$。
+  \item 服从自由度为 $n - 1$ 的威沙特分布。\ExamNote{更完整地写为 $W_6(19, \Sigma)$，即自由度为 $n - 1 = 19$、参数阵为 $\Sigma$ 的 $6$ 维威沙特分布。}
+\end{enumerate}
+\end{examans}
+
+\item[二、]
+\begin{examq}
+（12 分）设 $A = \begin{bmatrix} 9 & -2 \\ -2 & 6 \end{bmatrix}$。
+\begin{enumerate}[label=\arabic*.]
+  \item 写出 $A$ 的谱分解；
+  \item 求 $A^{-1}$ 及 $A^{-1}$ 的特征值和特征向量。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item
+  \[
+  \det(\lambda I - A) = \begin{vmatrix} \lambda - 9 & 2 \\ 2 & \lambda - 6 \end{vmatrix} = (\lambda - 5)(\lambda - 10),
+  \]
+  \[
+  \therefore\ \lambda_1 = 10, \quad \lambda_2 = 5.
+  \]
+  解 $(A - \lambda_1 I)x = 0$ 得
+  \[
+  e_1 = \left(\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}\right)^T.
+  \]
+  解 $(A - \lambda_2 I)x = 0$ 得
+  \[
+  e_2 = \left(-\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}\right)^T.
+  \]
+  \ExamErrata{此处 $e_1, e_2$ 对调：对应 $\lambda_1 = 10$ 的单位特征向量应为 $e_1 = \left(-\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}\right)^T$（或取其负号），对应 $\lambda_2 = 5$ 的应为 $e_2 = \left(\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}\right)^T$。}
+  \[
+  \therefore\ A = \lambda_1 e_1 e_1^T + \lambda_2 e_2 e_2^T.
+  \]
+
+  \item
+  \begin{align*}
+  A^{-1} &= \lambda_1^{-1} e_1 e_1^T + \lambda_2^{-1} e_2 e_2^T \\
+         &= \begin{pmatrix} \dfrac{9}{50} & -\dfrac{1}{25} \\[8pt] -\dfrac{1}{25} & \dfrac{3}{25} \end{pmatrix}.
+  \end{align*}
+  特征值为
+  \[
+  \mu_1 = \lambda_1^{-1} = \frac{1}{10}, \qquad \mu_2 = \lambda_2^{-1} = \frac{1}{5}.
+  \]
+  对应特征向量仍为
+  \[
+  e_1 = \left(\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}\right)^T, \qquad e_2 = \left(-\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}\right)^T.
+  \]
+  \ExamErrata{因第 (1) 问 $e_1, e_2$ 对调，正确结果应为 $A^{-1} = \begin{pmatrix} \frac{3}{25} & \frac{1}{25} \\ \frac{1}{25} & \frac{9}{50} \end{pmatrix}$；$\mu_1 = \frac{1}{10}$ 对应的单位特征向量应为 $\left(-\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}\right)^T$，$\mu_2 = \frac{1}{5}$ 对应的应为 $\left(\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}\right)^T$。}
+\end{enumerate}
+\end{examans}
+
+\item[三、]
+\begin{examq}
+（20 分）设 $\mathbf{X}$ 服从 $\mu = \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}$ 和 $\Sigma = \begin{bmatrix} 4 & 1 & -1 \\ 1 & 5 & 0 \\ -1 & 0 & 2 \end{bmatrix}$ 的 $N_3(\mu, \bm{\Sigma})$。
+\begin{enumerate}[label=\arabic*.]
+  \item 求 $Y = X_1 + X_2 + X_3$ 的概率分布；
+  \item $X_1$ 和 $X_2 + X_3$ 相互独立吗？为什么？
+  \item 求条件分布 $X_1 \mid X_2 = 0.5$；
+  \item 求条件分布 $X_1 \mid (X_2 = 0.5, X_3 = 3)$；
+  \item 求满足 $\|\alpha\| = 1$ 时，$\operatorname{Var}(\alpha^T X)$ 的最大值。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item
+  \[
+  Y = C^T X = \begin{pmatrix} 1 & 1 & 1 \end{pmatrix} \begin{pmatrix} X_1 \\ X_2 \\ X_3 \end{pmatrix}, \qquad \text{其中 } C = \begin{pmatrix} 1 & 1 & 1 \end{pmatrix}^T.
+  \]
+  \[
+  Y \sim N(C^T \mu, C^T \Sigma C),
+  \]
+  即
+  \[
+  Y \sim N(2, 11).
+  \]
+
+  \item
+  \[
+  \begin{pmatrix} X_1 \\ X_2 + X_3 \end{pmatrix} = A X, \qquad \text{其中 } A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}.
+  \]
+  \[
+  \therefore\ \begin{pmatrix} X_1 \\ X_2 + X_3 \end{pmatrix} \sim N(A\mu, A\Sigma A^T),
+  \]
+  其中
+  \[
+  A\Sigma A^T = \begin{pmatrix} 4 & 0 \\ 0 & 7 \end{pmatrix}.
+  \]
+  $\therefore$ 相互独立。
+
+  \item
+  \[
+  \begin{pmatrix} X_1 \\ X_2 \end{pmatrix} \sim N\!\left(\begin{pmatrix} 1 \\ 7 \end{pmatrix}, \begin{pmatrix} 4 & 1 \\ 1 & 5 \end{pmatrix}\right)
+  \]
+  \ExamErrata{原文均值向量第二分量误印为 $7$，应为 $-1$（下式已按 $-1$ 算出正确结果）。}
+  \[
+  \therefore\ X_1 \mid X_2 = 0.5 \sim N\!\left(\frac{13}{10}, \frac{19}{5}\right).
+  \]
+
+  \item
+  \begin{align*}
+  E\bigl[X_1 \mid (X_2 = 0.5, X_3 = 3)\bigr] &= 1 + \begin{pmatrix} 1 & -1 \end{pmatrix} \begin{pmatrix} 0.2 & 0 \\ 0 & 0.5 \end{pmatrix} \left[\begin{pmatrix} 0.5 \\ 3 \end{pmatrix} - \begin{pmatrix} -1 \\ 2 \end{pmatrix}\right] = -\frac{1}{5}, \\
+  \operatorname{Var}\bigl[X_1 \mid (X_2 = 0.5, X_3 = 3)\bigr] &= 4 - \begin{pmatrix} 1 & -1 \end{pmatrix} \begin{pmatrix} 0.2 & 0 \\ 0 & 0.5 \end{pmatrix} \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \frac{33}{10}.
+  \end{align*}
+  \[
+  \therefore\ X_1 \mid (X_2 = 0.5, X_3 = 3) \sim N\!\left(-\frac{1}{5}, \frac{33}{10}\right).
+  \]
+  \ExamErrata{条件期望算式的结果应为 $1 + 0.3 - 0.5 = \frac{4}{5}$，故条件分布应为 $N\!\left(\frac{4}{5}, \frac{33}{10}\right)$。}
+
+  \item
+  \[
+  \max_{\|\alpha\| = 1} \operatorname{Var}(\alpha^T X) = \max_{\|\alpha\| = 1} \alpha^T \Sigma \alpha = \lambda_1(\Sigma) = 5.700.
+  \]
+\end{enumerate}
+\end{examans}
+
+\item[四、]
+\begin{examq}
+（20 分）假设 $(X_1, X_2)^T$ 的协方差阵为 $\Sigma = \begin{bmatrix} 8 & 2 \\ 2 & 5 \end{bmatrix}$。
+\begin{enumerate}[label=\arabic*.]
+  \item 求 $X_1, X_2$ 的第一主成分，以及第一主成分的贡献率；
+  \item 若有一个正交公因子，试利用主成分方法求负荷矩阵 $\Lambda$、特殊因子方差矩阵 $\Psi$ 及残差矩阵。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item
+  \[
+  \det(\lambda I - \Sigma) = \begin{vmatrix} \lambda - 8 & -2 \\ -2 & \lambda - 5 \end{vmatrix} = (\lambda - 9)(\lambda - 4),
+  \]
+  \[
+  \therefore\ \lambda_1 = 9, \qquad \lambda_2 = 4.
+  \]
+  解 $(\Sigma - \lambda_1 I)x = 0$ 得
+  \[
+  e_1 = \left(\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}\right)^T.
+  \]
+  \[
+  \therefore\ Y_1 = e_1^T X = \frac{2}{\sqrt{5}} X_1 + \frac{1}{\sqrt{5}} X_2.
+  \]
+  贡献率为
+  \[
+  \frac{\lambda_1}{\lambda_1 + \lambda_2} = 0.69.
+  \]
+
+  \item
+  \[
+  \Lambda = \sqrt{\lambda_1}\, e_1 = \left(\frac{6}{\sqrt{5}} \quad \frac{3}{\sqrt{5}}\right)^T,
+  \]
+  \[
+  \Sigma - \Lambda \Lambda^T = \begin{pmatrix} 8 & 2 \\ 2 & 5 \end{pmatrix} - \begin{pmatrix} \dfrac{36}{5} & \dfrac{18}{5} \\[8pt] \dfrac{18}{5} & \dfrac{9}{5} \end{pmatrix} = \begin{pmatrix} \dfrac{4}{5} & -\dfrac{8}{5} \\[8pt] -\dfrac{8}{5} & \dfrac{16}{5} \end{pmatrix},
+  \]
+  \[
+  \therefore\ \Psi = \begin{pmatrix} \dfrac{4}{5} & 0 \\[8pt] 0 & \dfrac{16}{5} \end{pmatrix}, \qquad E = \begin{pmatrix} 0 & -\dfrac{8}{5} \\[8pt] -\dfrac{8}{5} & 0 \end{pmatrix}.
+  \]
+\end{enumerate}
+\end{examans}
+
+\item[五、]
+\begin{examq}
+（20 分）设 $\bar{x} = \begin{bmatrix} -1/2 \\ -1/2 \end{bmatrix}$ 和 $S = \begin{bmatrix} 8 & 2 \\ 2 & 5 \end{bmatrix}$ 分别为来自于总体 $N_2(\mu, \Sigma)$ 一个容量为 $n = 30$ 样本的均值向量和协方差矩阵。
+\begin{enumerate}[label=\arabic*.]
+  \item 在显著性水平 $\alpha = 0.1$ 下检验 $H_0 : \mu = \mu_{\mathbf{0}} \leftrightarrow H_1 : \mu \neq \mu_{\mathbf{0}}$，其中 $\mu_{\mathbf{0}} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$；
+  \item 求 $\mu$ 的置信度为 $90\%$ 的置信椭球及其半长轴和半短轴之长。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+  \item
+  \begin{align*}
+  n(\bar{x} - \mu_0)^T S^{-1} (\bar{x} - \mu_0) &= 18.54, \\
+  \frac{(n - 1)p}{n - p} F_{p, n-p}(\alpha) &= \frac{29 \times 2}{28} F_{2, 28}(0.1) = 5.18,
+  \end{align*}
+  \[
+  n(\bar{x} - \mu_0)^T S^{-1} (\bar{x} - \mu_0) > \frac{(n - 1)p}{n - p} F_{p, n-p}(\alpha).
+  \]
+  $\therefore$ 在显著性水平 $\alpha = 0.1$ 下拒绝 $H_0$。
+
+  \item $\mu$ 的 $90\%$ 置信椭球为
+  \[
+  n(\bar{x} - \mu)^T S^{-1} (\bar{x} - \mu) \le \frac{(n - 1)p}{n - p} F_{p, n-p}(\alpha) = 5.18.
+  \]
+  $S$ 的特征值为
+  \[
+  \lambda_1 = 9, \qquad \lambda_2 = 4.
+  \]
+  则长短半轴的长度分别为
+  \begin{align*}
+  \sqrt{\lambda_1} \sqrt{\frac{(n - 1)p}{n - p} F_{p, n-p}(\alpha)} &= 6.83, \\
+  \sqrt{\lambda_2} \sqrt{\frac{(n - 1)p}{n - p} F_{p, n-p}(\alpha)} &= 4.55.
+  \end{align*}
+  \ExamErrata{原文漏乘因子 $\frac{1}{\sqrt{n}} = \frac{1}{\sqrt{30}}$；由 $n(\bar{x}-\mu)^T S^{-1}(\bar{x}-\mu) \le c^2$ 知半长轴、半短轴长度应分别为 $\frac{6.83}{\sqrt{30}} \approx 1.25$ 和 $\frac{4.55}{\sqrt{30}} \approx 0.83$。}
+\end{enumerate}
+\end{examans}
+
+\item[六、]
+\begin{examq}
+（12 分）设两个二元随机向量 $X^{(1)}$ 和 $X^{(2)}$ 的联合协方差矩阵为：
+\[
+\operatorname{Cov}\!\left(\begin{bmatrix} X_1^{(1)} \\ X_2^{(1)} \\ \hline X_1^{(2)} \\ X_2^{(2)} \end{bmatrix}\right)
+= \Sigma
+= \left(\begin{array}{cc|cc}
+64 & 0 & 0 & 0 \\
+0 & 1 & 0.6 & 0 \\ \hline
+0 & 0.6 & 1 & 0 \\
+0 & 0 & 0 & 64
+\end{array}\right)
+\]
+求第一典型相关系数及相应的典型相关变量。
+\end{examq}
+\begin{examans}
+\begin{gather*}
+\Sigma_{11}^{-\frac{1}{2}} = \begin{pmatrix} \dfrac{1}{8} & 0 \\[8pt] 0 & 1 \end{pmatrix}, \qquad
+\Sigma_{22}^{-1} = \begin{pmatrix} 1 & 0 \\[8pt] 0 & \dfrac{1}{64} \end{pmatrix}, \\
+\Sigma_{11}^{-\frac{1}{2}} \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21} \Sigma_{11}^{-\frac{1}{2}} = \begin{pmatrix} 0 & 0 \\ 0 & 0.36 \end{pmatrix}, \\
+\lambda_1 = 0.36, \qquad \lambda_2 = 0, \\
+e_1 = \begin{pmatrix} 0 & 1 \end{pmatrix}^T, \\
+f_1 \propto \Sigma_{22}^{-\frac{1}{2}} \Sigma_{21} \Sigma_{11}^{-\frac{1}{2}} e_1, \\
+\therefore\ f_1 = \begin{pmatrix} 1 & 0 \end{pmatrix}^T.
+\end{gather*}
+所以第一典型相关系数及相应的典型相关变量为
+\begin{align*}
+\therefore\ U_1 &= \begin{pmatrix} 0 & 1 \end{pmatrix} \begin{pmatrix} \dfrac{1}{8} & 0 \\[8pt] 0 & 1 \end{pmatrix} X^{(1)} = X_2^{(1)}, \\
+V_1 &= \begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \\[8pt] 0 & \dfrac{1}{8} \end{pmatrix} X^{(2)} = X_1^{(2)}, \\
+\operatorname{Corr}(U_1, V_1) &= \sqrt{\lambda_1} = 0.6.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\begin{examq}
+\vspace{1.2em}
+\begin{center}
+附：$F$ 和 $t$ 分布的部分上 $\alpha$ 分位点：\\[6pt]
+\begin{tabular}{@{}llll@{}}
+$F_{2,28}(0.1) = 2.503$, & $F_{2,29}(0.1) = 2.495$, & $F_{2,30}(0.1) = 2.489$, & $F_{2,31}(0.1) = 2.482$ \\
+$F_{2,28}(0.05) = 3.340$, & $F_{2,29}(0.05) = 3.328$, & $F_{2,30}(0.05) = 3.316$, & $F_{2,31}(0.05) = 3.305$ \\
+$t_{28}(0.1) = 1.313$, & $t_{29}(0.1) = 1.311$, & $t_{30}(0.1) = 1.310$, & $t_{31}(0.1) = 1.309$ \\
+$t_{28}(0.05) = 1.701$, & $t_{29}(0.05) = 1.699$, & $t_{30}(0.05) = 1.697$, & $t_{31}(0.05) = 1.696$ \\
+$t_{28}(0.025) = 2.048$, & $t_{29}(0.025) = 2.045$, & $t_{30}(0.025) = 2.042$, & $t_{31}(0.025) = 2.040$
+\end{tabular}
+\end{center}
+\end{examq}
+
+\end{document}

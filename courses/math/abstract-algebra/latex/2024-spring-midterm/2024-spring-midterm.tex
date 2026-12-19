@@ -1,0 +1,194 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2024 年春季学期近世代数期中试卷}
+
+$\mathbb{Z}_n$ 总是表示整数模 $n$ 加法群。以下题目，除第一题与第二题外，均需要给出计算过程与证明过程。
+
+\section*{一、判断题，只需判断下面陈述是对还是错，无需写出证明（每小题 3 分，共 33 分）。}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+$27$ 阶群的中心一定至少有 $3$ 个元素。
+\end{examq}
+\item
+\begin{examq}
+$8$ 阶群必为阿贝尔群。
+\end{examq}
+\item
+\begin{examq}
+循环群的商群必为循环群。
+\end{examq}
+\item
+\begin{examq}
+$31$ 阶群必为循环群。
+\end{examq}
+\item
+\begin{examq}
+设群 $G$ 由元素 $a$ 与 $b$ 生成，且 $a$ 与 $b$ 的阶分别为 $m$ 与 $n$。则 $|G| \le mn$。
+\end{examq}
+\item
+\begin{examq}
+设 $G$ 为有限生成自由阿贝尔群。则存在 $G$ 的真子群 $A$ 使得 $G$ 与 $A$ 同构。
+\end{examq}
+\item
+\begin{examq}
+存在 $48$ 阶非交换单群。
+\end{examq}
+\item
+\begin{examq}
+$100$ 阶群中必有 $4$ 阶元素。
+\end{examq}
+\item
+\begin{examq}
+$25$ 阶群必为阿贝尔群。
+\end{examq}
+\item
+\begin{examq}
+记 $S = \{A \in M_n(\mathbb{Z}) \mid \det(A) \neq 0\}$，即 $S$ 是由所有行列式非零的 $n \times n$ 整系数方阵构成的集合。则 $S$ 按照矩阵的乘法构成群。
+\end{examq}
+\item
+\begin{examq}
+设 $N$ 为群 $M$ 的正规子群，$M$ 为群 $G$ 的正规子群。则 $N$ 定为 $G$ 的正规子群。
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题，只需写出答案，无需写出计算过程（15 分）。}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设 $G = \mathbb{Z}_{30}$ 且 $A$ 是 $G$ 中由 $\overline{5}$ 生成的子群。计算 $[G : A]$。
+\end{examq}
+\item
+\begin{examq}
+写出 $\mathbb{Z}_9 \oplus \mathbb{Z}_3 \oplus \mathbb{Z}_{15} \oplus \mathbb{Z}_{25}$ 的初等因子与不变因子。
+\end{examq}
+\item
+\begin{examq}
+写出 $1000$ 阶阿贝尔群所有可能的初等因子与对应的不变因子。
+\end{examq}
+\end{enumerate}
+
+\section*{三、（10 分）}
+\begin{examq}
+找出所有从加法群 $\mathbb{Z}_{12}$ 到加法群 $\mathbb{Z}_{20}$ 的群同态。
+\end{examq}
+
+\section*{四、（8 分）}
+\begin{examq}
+设 $A$ 为群 $G$ 的子群，且 $[G : A] = 2$。求证对任意的 $g \in G$ 有 $g^2 \in A$。
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+设 $H$ 与 $K$ 均为群 $G$ 的正规子群，且 $G = HK$。求证存在群同构 $G/(H \cap K) \cong G/H \times G/K$。
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+设 $|G| = 360$ 且 $G$ 为单群。设 $G$ 存在阶为 $60$ 的子群。求证 $G$ 必同构于 $A_6$。
+\end{examq}
+
+\section*{七、（14 分）}
+\begin{examq}
+找出 $A_4$ 的所有正规子群与所有西罗子群，并计算所有西罗子群的个数。
+\end{examq}
+
+\end{document}

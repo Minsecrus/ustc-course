@@ -1,0 +1,575 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\newcommand{\cnum}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\footnotesize](char){#1};}}
+
+\begin{document}
+\ExamTitle{2016 年中国科学技术大学自主选拔学业能力测试物理探究试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（12 分）利用图 1(a) 实验装置及数字化信息系统获得了小车加速度 $a$ 与钩码的质量 $m$ 的对应数据，如图 1(b) 所示．实验中小车（含发射器）的质量为 $M = 200\,\mathrm{g}$，实验时选择了不可伸长的轻质细绳和轻的定滑轮，小车加速度由位移传感器及其相连的计算机得到．回答下列问题：
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.44\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.88,>=Stealth]
+  % Track
+  \fill[black!80] (0,0) rectangle (5.4,-0.16);
+  \node[below,font=\footnotesize] at (2.8,-0.18) {轨道};
+  % Pulley on left
+  \draw[thick] (-0.28,0.12) circle (0.18);
+  \draw[line width=0.8pt] (0,-0.02) -- (-0.22,0.08);
+  % String
+  \draw[line width=0.6pt] (-0.28,0.30) -- (1.05,0.30);
+  \draw[line width=0.6pt] (-0.46,0.12) -- (-0.46,-0.75);
+  % Hanging weight
+  \draw[thick,fill=white] (-0.64,-0.75) rectangle (-0.28,-1.12);
+  \draw[thick] (-0.58,-0.75) -- (-0.58,-0.68) arc (180:0:0.12) -- (-0.34,-0.75);
+  \node[left,font=\footnotesize] at (-0.64,-0.94) {钩码};
+  % Cart
+  \draw[thick,fill=white] (1.05,0.14) rectangle (1.95,0.52);
+  \draw[thick,fill=white] (1.23,0.08) circle (0.08);
+  \draw[thick,fill=white] (1.77,0.08) circle (0.08);
+  \node[right,font=\footnotesize] at (1.95,0.34) {小车};
+  % Transmitter on cart
+  \draw[thick,pattern=north east lines] (1.18,0.52) rectangle (1.82,0.92);
+  \draw[line width=0.6pt] (1.35,1.02) -- (1.50,0.92);
+  \node[above,font=\scriptsize] at (1.22,0.98) {位移传感器（发射器）};
+  % Receiver at right end
+  \draw[thick,pattern=north east lines] (4.35,0.0) rectangle (4.98,0.62);
+  \draw[line width=0.6pt] (4.82,0.92) -- (4.67,0.62);
+  \node[above,font=\scriptsize] at (4.78,0.94) {位移传感器（接收器）};
+\end{tikzpicture}
+
+\vspace{4pt}
+(a)
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.52\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.4cm,
+  height=5.2cm,
+  axis lines=left,
+  axis line style={-Stealth, line width=0.7pt},
+  xmin=0, xmax=300,
+  ymin=0, ymax=6.6,
+  xtick={50,100,150,200,250},
+  minor xtick={25,75,125,175,225,275},
+  ytick={1,2,3,4,5,6},
+  tick style={black, line width=0.5pt},
+  tick label style={font=\footnotesize},
+  xlabel={$m/\mathrm{g}$},
+  ylabel={$a/(\mathrm{m/s^2})$},
+  xlabel style={at={(ticklabel* cs:1.0)}, anchor=west, font=\footnotesize},
+  ylabel style={at={(ticklabel* cs:1.0)}, anchor=west, rotate=-90, font=\footnotesize},
+  clip=false,
+]
+  \addplot[only marks, mark=square*, mark size=1.4pt, black] coordinates {
+    (10, 0.25)
+    (15, 0.47)
+    (19, 0.68)
+    (29, 1.09)
+    (48, 1.81)
+    (98, 3.18)
+    (149, 4.16)
+    (199, 4.89)
+    (250, 5.47)
+  };
+  \node[below left, font=\footnotesize] at (axis cs:0,0) {$0$};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{2pt}
+(b)
+\end{minipage}
+
+\vspace{4pt}
+{\small 图 1：实验装置 $a$--$m$ 及其关系图}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*)]
+\item 根据该实验数据的结果，小车的加速度 $a$ 与钩码的质量 $m$ 的关系如何？
+\item 由图 1(b) 可知，$a$--$m$ 图线不经过原点，可能的原因是什么？如何消除？
+\item 若利用该实验装置来验证“在小车质量不变的情况下，小车的加速度与作用力成正比”的结论，并直接以钩码所受重力 $mg$ 作为小车受到的合外力，则实验中应采取何改进措施？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 小车的加速度 $a$ 与钩码的质量 $m$ 成非线性关系．
+\item $a$--$m$ 图线不经过原点的原因是存在摩擦力，调节轨道的倾斜度以平衡摩擦力．
+\item 钩码的质量 $m$ 应远小于小车的质量 $M$．
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）在内截面积为 $S$ 的长直均匀玻璃管里用水银柱封闭一定质量的空气，然后竖直倒插入水银槽内，稳定时露出槽内水银面的水银柱高为 $h$．
+\begin{enumerate}[label=(\arabic*)]
+\item 试求玻璃管顶离槽内水银面的高度 $H$ 与管内的空气压强 $p$ 的关系；
+\item 保持温度 $T$ 不变，慢慢向上稍微提升玻璃管（管口仍在槽内水银面下），管内的空气的体积 $V$ 和压强 $p$ 以及水银柱高度 $h$ 各自如何变化？
+\item 若开始时管内没有封入空气，倒插后提升玻璃管，水银柱高度如何变化？
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % Mercury trough
+  \fill[pattern=north east lines, pattern color=black!65] (-1.3,-1.05) rectangle (1.3,0);
+  \draw[line width=0.9pt] (-1.3,0.4) -- (-1.3,-1.05) -- (1.3,-1.05) -- (1.3,0.4);
+  % Liquid surface
+  \draw[line width=0.7pt] (-1.3,0) -- (1.3,0);
+  % Glass tube (clear white interior over hatching)
+  \fill[white] (-0.18,-0.65) rectangle (0.18,2.65);
+  % Mercury column inside tube
+  \fill[pattern=north east lines, pattern color=black!65] (-0.18,-0.65) rectangle (0.18,1.75);
+  \draw[line width=0.9pt] (-0.18,-0.65) -- (-0.18,2.65) -- (0.18,2.65) -- (0.18,-0.65);
+  \draw[line width=0.7pt] (-0.18,1.75) -- (0.18,1.75);
+  % Dimension H
+  \draw[line width=0.5pt] (-0.95,2.65) -- (-0.22,2.65);
+  \draw[<->, line width=0.6pt] (-0.72,0) -- (-0.72,2.65) node[midway, left] {$H$};
+  % Dimension h
+  \draw[line width=0.5pt] (0.22,1.75) -- (0.95,1.75);
+  \draw[<->, line width=0.6pt] (0.72,0) -- (0.72,1.75) node[midway, right] {$h$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\small 图 2}
+\end{minipage}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 根据理想气体状态方程，有
+\[
+p(H - h)S = C\text{（常量）}.
+\]
+\ExamNote{原解答未进一步代入 $p + \rho g h = p_0$ 消去 $h$，即 $H = \frac{C}{pS} + \frac{p_0 - p}{\rho g}$．}
+\item 高度 $h$ 增大，压强 $p$ 减小，体积 $V$ 增大．
+\item 在玻璃管足够长的条件下，水银柱的高度先增大后不变．
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）劲度系数为 $k = 1\,\mathrm{N/m}$ 的轻弹簧连接着两个质量均为 $m = 2\,\mathrm{kg}$ 的小球，静止于光滑水平桌面上．另一质量为 $M = 10\,\mathrm{kg}$ 的小球 $1$，以速度 $v_0$ 撞向小球 $2$，$v_0$ 的方向沿着两小球 $2$ 和 $3$ 的连线方向，设碰撞为弹性的且碰撞时间极短．
+\begin{enumerate}[label=(\arabic*)]
+\item 试问第一次碰撞刚结束时三个小球的速度分别是多少？
+\item 第一次碰撞后，小球 $1$、$2$ 有可能再次发生碰撞，试求第一次碰撞与可能的第二次碰撞之间小球 $1$、$2$ 的位置随时间的变化关系；
+\item 试由前面的结论判断小球 $1$、$2$ 是否会发生第二次碰撞？如果发生，试估算前两次碰撞之间的时间间隔约为多少？如果不会发生，解释原因．
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[line width=0.8pt] (-0.5,0) -- (5.8,0);
+  % Ball 1
+  \draw[thick, fill=white] (0.2,0.32) circle (0.32);
+  \node[above] at (0.2,0.68) {$M$};
+  \node[below] at (0.2,-0.02) {$1$};
+  \draw[->, line width=0.8pt] (0.52,0.32) -- (1.35,0.32) node[midway, above] {$v_0$};
+  % Ball 2
+  \draw[thick, fill=white] (2.65,0.28) circle (0.28);
+  \node[above] at (2.65,0.60) {$m$};
+  \node[below] at (2.65,-0.02) {$2$};
+  % Spring
+  \draw[thick, decorate, decoration={coil, segment length=4.5pt, amplitude=4.5pt, aspect=0.5, pre length=3pt, post length=3pt}]
+    (2.93,0.28) -- (4.82,0.28);
+  % Ball 3
+  \draw[thick, fill=white] (5.1,0.28) circle (0.28);
+  \node[above] at (5.1,0.60) {$m$};
+  \node[below] at (5.1,-0.02) {$3$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\small 图 3}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 对小球 $1$、$2$ 组成的系统，根据动量守恒定律和机械能守恒定律，有
+\begin{align*}
+M v_0 &= M v_1 + m v_2, \tag*{\cnum{1}} \\
+\frac{1}{2} M v_0^2 &= \frac{1}{2} M v_1^2 + \frac{1}{2} m v_2^2. \tag*{\cnum{2}}
+\end{align*}
+联立 \cnum{1}\cnum{2} 式，得
+\begin{align*}
+v_1 &= \frac{M - m}{M + m} v_0 = \frac{2}{3} v_0, \\
+v_2 &= \frac{2M}{M + m} v_0 = \frac{5}{3} v_0.
+\end{align*}
+\ExamNote{碰撞时间极短，小球 $3$ 的速度仍为 $v_3 = 0$．}
+
+\item 小球 $1$ 的位置随时间的变化关系为
+\[
+x_1 = \frac{2}{3} v_0 t.
+\]
+小球 $2$、$3$ 组成的系统不受外力，故质心做匀速直线运动，质心速度为 $v_C = \frac{m v_2}{m + m} = \frac{5}{6} v_0$．以质心为参考系，小球 $2$ 做简谐运动且对应的弹簧劲度系数为 $2k$，则 $\omega = \sqrt{\frac{2k}{m}}$，$A = \frac{v_2 - v_C}{\omega} = \frac{5}{6} v_0 \sqrt{\frac{m}{2k}}$．所以小球 $2$ 的位置随时间的变化关系为
+\[
+x_2 = \frac{5}{6} v_0 \sqrt{\frac{m}{2k}} \sin \sqrt{\frac{2k}{m}}\, t.
+\]
+\ExamErrata{此处漏写质心位移项 $\frac{5}{6} v_0 t$，正确应为 $x_2 = \frac{5}{6} v_0 t + \frac{5}{6} v_0 \sqrt{\frac{m}{2k}} \sin \sqrt{\frac{2k}{m}}\, t$，见下文第 (3) 问方程．}
+
+\item 若小球 $1$、$2$ 发生第二次碰撞，则 $x_1 = x_2$，即
+\[
+\frac{2}{3} v_0 t = \frac{5}{6} v_0 t + \frac{5}{6} v_0 \sqrt{\frac{m}{2k}} \sin \sqrt{\frac{2k}{m}}\, t.
+\]
+化简，得
+\[
+-t = 5 \sin t.
+\]
+求解超越方程，得
+\[
+t = 4.1\,\mathrm{s}.
+\]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）电鳗、电鳐等电鱼能借助起电斑的生物电池产生电流．起电斑是生理发电装置．如图 4 所示的南美洲电鳗体中的起电斑并排成 $140$ 行，每行串有 $5000$ 个起电斑，沿着身体延伸分布．经检测，每个起电斑能产生 $0.15\,\mathrm{V}$ 的电动势并具有 $0.25\,\Omega$ 的内阻．该起电斑阵列一端在该动物的头部而另一端接近其尾部，藉电鳗周围的水形成回路．此种装置能击晕或击毙游近电鳗的鱼，但不会伤害自己．试定量解释这两方面的原因，假设电鳗周围的水具有等效电阻 $800\,\Omega$．
+
+\begin{center}
+\begin{minipage}[b]{0.42\linewidth}
+\centering
+\includegraphics[width=0.92\linewidth]{fig_04.png}
+
+\vspace{4pt}
+{\small 图 4}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.54\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % Top and bottom rails
+  \draw[line width=0.8pt] (0,2.2) -- (5.5,2.2);
+  \draw[line width=0.8pt] (0,0) -- (5.5,0);
+  % External resistor R on left
+  \draw[line width=0.8pt] (0,2.2) -- (0,1.65);
+  \draw[line width=0.8pt, fill=white] (-0.18,0.55) rectangle (0.18,1.65);
+  \draw[line width=0.8pt] (0,0.55) -- (0,0);
+  \node[left] at (-0.22,1.1) {$R$};
+  % Battery branches macro
+  \foreach \x in {1.2, 2.2, 3.2, 5.5} {
+    \draw[line width=0.8pt] (\x,2.2) -- (\x,1.18);
+    \draw[line width=0.8pt] (\x-0.28,1.18) -- (\x+0.28,1.18);
+    \draw[line width=1.6pt] (\x-0.14,0.98) -- (\x+0.14,0.98);
+    \draw[line width=0.8pt] (\x,0.98) -- (\x,0);
+    \node[above left, inner sep=1.5pt, font=\small] at (\x-0.02,1.22) {$E$};
+    \node[above right, inner sep=1.5pt, font=\small] at (\x+0.02,1.22) {$r$};
+    \draw[->, line width=0.7pt] (\x+0.16,0.68) -- (\x+0.16,0.32);
+    \node[right, font=\small] at (\x+0.16,0.50) {$I$};
+  }
+  % Dots between 3rd and last branch
+  \draw[dotted, line width=1.1pt] (3.85,1.08) -- (4.9,1.08);
+  % Bottom annotations: 140I and 140行
+  \draw[line width=0.6pt] (1.2,-0.15) -- (1.2,-0.55);
+  \draw[line width=0.6pt] (5.5,-0.15) -- (5.5,-0.55);
+  \draw[->, line width=0.6pt] (0.8,-0.35) -- (1.2,-0.35);
+  \node[left, font=\small] at (0.8,-0.35) {$140I$};
+  \draw[<-, line width=0.6pt] (1.2,-0.35) -- (2.75,-0.35);
+  \draw[->, line width=0.6pt] (3.95,-0.35) -- (5.5,-0.35);
+  \node[font=\small] at (3.35,-0.35) {$140$ 行};
+\end{tikzpicture}
+
+\vspace{4pt}
+{\small 图 5}
+\end{minipage}
+\end{center}
+\end{examq}
+\begin{examans}
+等效电路如图 5 所示，每行电动势 $E = 0.15\,\mathrm{V} \times 5000 = 750\,\mathrm{V}$，内阻 $r = 0.25\,\Omega \times 5000 = 1250\,\Omega$，等效电阻 $R = 800\,\Omega$．根据基尔霍夫定律，有
+\[
+E = 140 I R + I r.
+\]
+解得
+\[
+I = \frac{1}{151}\,\mathrm{A}.
+\]
+所以等效电阻两端的电压 $U_R = 140 I R \approx 741.72\,\mathrm{V}$，内阻电压 $U_r = I r \approx 8.28\,\mathrm{V}$．可见，电鳗周围的水中的电压很大，而电鳗体内的电压很低，电流很小．
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）一金属导线单位长度的电阻为 $\rho$，折成等腰三角形，直角边长 $a$，在 $t = 0$ 时刻从图示位置开始以匀速 $v$ 进入以 $B = B_0 - kt$ 规律变化的均匀磁场中，其中 $k$ 为大于零的常数．当三角形的水平直角边进入一半时，求：
+\begin{enumerate}[label=(\arabic*)]
+\item 导线内的动生电动势；
+\item 导线内的感生电动势；
+\item 导线内的电流强度．
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Magnetic field region
+  \draw[dashed, line width=0.8pt] (0,0) rectangle (3.5,2.7);
+  \foreach \x in {0.35, 0.90, 1.45, 2.00, 2.55, 3.10} {
+    \foreach \y in {0.30, 0.78, 1.26, 1.74, 2.22} {
+      \node[font=\small] at (\x,\y) {$\times$};
+    }
+  }
+  \node[fill=white, inner sep=1pt] at (1.725,1.02) {$B$};
+  % Right isosceles triangle touching left boundary
+  \draw[line width=1.1pt] (0,0.45) -- (-1.45,0.45) -- (-1.45,1.90) -- cycle;
+  \node[left] at (-1.48,1.18) {$a$};
+  % Velocity arrow
+  \draw[->, line width=0.8pt] (-1.15,0.18) -- (-0.25,0.18) node[midway, below] {$v$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\small 图 6}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 当三角形的水平直角边进入一半时，磁感应强度为
+\[
+B = B_0 - k \cdot \frac{a}{2v}.
+\]
+则动生电动势为
+\[
+E_{\text{动}} = B \cdot \frac{a}{2} \cdot v = \frac{B_0 a v}{2} - \frac{k a^2}{4}.
+\]
+\item 感生电动势为
+\[
+E_{\text{感}} = \left|\frac{\Delta B}{\Delta t}\right| \cdot S = \frac{1}{8} k a^2.
+\]
+\item 感应电动势为
+\[
+E = |E_{\text{动}} - E_{\text{感}}| = \left|\frac{B_0 a v}{2} - \frac{3 k a^2}{8}\right|.
+\]
+则电流强度为
+\[
+I = \frac{E}{R} = \frac{\left|\dfrac{B_0 a v}{2} - \dfrac{3 k a^2}{8}\right|}{(2 + \sqrt{2}) a \rho} = \frac{|4 B_0 v - 3 k a|}{8(2 + \sqrt{2})\rho}.
+\]
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）三棱镜的顶角 $\alpha$ 为 $60^\circ$，在三棱镜两侧对称位置上放置焦距均为 $f = 30\,\mathrm{cm}$ 的两个完全相同的凸透镜 $L_1$ 和 $L_2$．若在前焦平面上距主光轴下方 $h = 15\,\mathrm{cm}$ 处放一单色光源 $S$，发现其像 $S'$ 与 $S$ 对于该光学系统是左右对称的，试求该三棱镜的折射率 $n$．
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Optical axis
+  \draw[line width=0.8pt] (-4.1,0) -- (4.1,0);
+  % Lenses L1 and L2
+  \draw[<->, line width=1.0pt] (-2.4,-1.05) -- (-2.4,1.05);
+  \node[below] at (-2.4,-1.05) {$L_1$};
+  \draw[<->, line width=1.0pt] (2.4,-1.05) -- (2.4,1.05);
+  \node[below] at (2.4,-1.05) {$L_2$};
+  % Equilateral prism centered at origin
+  \draw[line width=1.0pt] (-1.35,-0.80) -- (1.35,-0.80) -- (0,1.54) -- cycle;
+  \node[below] at (0,1.25) {$\alpha$};
+  \node[above right, inner sep=2pt] at (-1.05,-0.75) {$n$};
+  % Source S and image S'
+  \draw[line width=0.8pt] (-3.35,0) -- (-3.35,-0.45);
+  \fill (-3.35,-0.45) circle (0.08);
+  \node[above] at (-3.35,0.02) {$F$};
+  \node[left] at (-3.35,-0.22) {$h$};
+  \node[below] at (-3.35,-0.48) {$S$};
+  \draw[line width=0.8pt] (3.35,0) -- (3.35,-0.45);
+  \fill (3.35,-0.45) circle (0.08);
+  \node[below] at (3.35,-0.48) {$S'$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\small 图 7}
+\end{center}
+\end{examq}
+\begin{examans}
+根据对称性作出通过凸透镜光心的光线，如图 8 所示．根据折射定律，有
+\[
+n = \frac{\sin\left(\theta + \dfrac{\alpha}{2}\right)}{\sin\dfrac{\alpha}{2}}. \tag*{\cnum{1}}
+\]
+根据几何关系，有
+\begin{align*}
+\sin\theta &= \frac{h}{\sqrt{h^2 + f^2}}, \tag*{\cnum{2}} \\
+\cos\theta &= \frac{f}{\sqrt{h^2 + f^2}}. \tag*{\cnum{3}}
+\end{align*}
+联立 \cnum{1}\cnum{2}\cnum{3} 式，得
+\[
+n = 1.67.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  % Optical axis
+  \draw[line width=0.8pt] (-4.1,0) -- (4.1,0);
+  % Lenses L1 and L2
+  \draw[<->, line width=1.0pt] (-2.4,-1.05) -- (-2.4,1.05);
+  \node[below] at (-2.4,-1.05) {$L_1$};
+  \draw[<->, line width=1.0pt] (2.4,-1.05) -- (2.4,1.05);
+  \node[below] at (2.4,-1.05) {$L_2$};
+  % Prism (wider equilateral prism so interior rays and angle labels have ample space)
+  \coordinate (Top) at (0,1.821);
+  \coordinate (BL) at (-1.60,-0.95);
+  \coordinate (BR) at (1.60,-0.95);
+  \draw[line width=1.0pt] (BL) -- (Top) -- (BR) -- cycle;
+  \node[above right, inner sep=2pt] at (-1.28,-0.88) {$n$};
+  % Ray from S(-3.35,-0.35) through L1 center(-2.4,0) to left face
+  % Slope = 0.35/0.95 = 0.36842; left face y = 1.732*x + 1.821
+  % Intersection P1 = (-0.687, 0.631), P2 = (0.687, 0.631)
+  \coordinate (S) at (-3.35,-0.35);
+  \coordinate (Sp) at (3.35,-0.35);
+  \coordinate (P1) at (-0.687,0.631);
+  \coordinate (P2) at (0.687,0.631);
+  \draw[line width=0.8pt] (S) -- (P1) -- (P2) -- (Sp);
+  % Source S and image S'
+  \draw[line width=0.8pt] (-3.35,0) -- (S);
+  \fill (S) circle (0.07);
+  \node[above] at (-3.35,0.02) {$F$};
+  \node[left] at (-3.35,-0.18) {$h$};
+  \node[below] at (-3.35,-0.38) {$S$};
+  \draw[line width=0.8pt] (3.35,0) -- (Sp);
+  \fill (Sp) circle (0.07);
+  \node[below] at (3.35,-0.38) {$S'$};
+  % Normals at P1 (150 deg outward, -30 deg inward) and P2 (30 deg outward, 210 deg inward)
+  \draw[dashed, line width=0.65pt] ($(P1)+(150:0.95)$) -- ($(P1)+(-30:0.95)$);
+  \draw[dashed, line width=0.65pt] ($(P2)+(30:0.95)$) -- ($(P2)+(-150:0.95)$);
+  % Horizontal reference line left of P1
+  \draw[dashed, line width=0.5pt] (P1) -- ++(-0.85,0);
+  % Angle arcs at P1: normal=150, horizontal=180, incoming=200.2
+  \draw[line width=0.6pt] ($(P1)+(150:0.58)$) arc (150:180:0.58);
+  \node[font=\footnotesize, fill=white, inner sep=0.6pt] at ($(P1)+(165:0.86)$) {$\frac{\alpha}{2}$};
+  \draw[line width=0.6pt] ($(P1)+(180:0.44)$) arc (180:200.2:0.44);
+  \node[font=\footnotesize, fill=white, inner sep=0.6pt] at ($(P1)+(191:0.70)$) {$\theta$};
+  % Angle inside right face at P2: horizontal=180, inward normal=210
+  \draw[line width=0.6pt] ($(P2)+(180:0.48)$) arc (180:210:0.48);
+  \node[font=\footnotesize, fill=white, inner sep=0.6pt] at ($(P2)+(195:0.76)$) {$\frac{\alpha}{2}$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\small 图 8}
+\end{minipage}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）在一个验证光的波粒二象性的康普顿散射实验中，具有电子静止能量的硬光子射向静止的电子，碰撞后光子的动量为反冲电子动量的一半，求反冲电子的运动速度．
+\end{examq}
+\begin{examans}
+设碰撞后反冲电子的动量为 $p$，则光子的动量为 $\frac{1}{2} p$．根据能量守恒定律，有
+\[
+2 m_0 c^2 = \frac{1}{2} p c + \sqrt{p^2 c^2 + m_0^2 c^4}.
+\]
+式中 $m_0$ 表示电子的静止质量．解得
+\[
+p = \frac{2\sqrt{13} - 4}{3} m_0 c. \tag*{\cnum{1}}
+\]
+设反冲电子的速度为 $v$，则有
+\[
+p = \frac{m_0}{\sqrt{1 - \left(\dfrac{v}{c}\right)^2}} \cdot v. \tag*{\cnum{2}}
+\]
+联立 \cnum{1}\cnum{2} 式，得
+\[
+v = 0.73 c.
+\]
+\end{examans}
+
+\end{enumerate}
+\end{document}

@@ -1,0 +1,195 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期复分析（H）期中试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+(10 pionts)（原文如此） Recall by definition we have
+\begin{align*}
+\mathrm{d}z &= \mathrm{d}x + \ii\mathrm{d}y \\
+\mathrm{d}\bar{z} &= \mathrm{d}x - \ii\mathrm{d}y
+\end{align*}
+Given a smooth function $f(x, y)$ in two variables, we now define
+\begin{align*}
+\partial f &= \frac{\mathrm{d}f}{\mathrm{d}z}\mathrm{d}z &
+\partial(f\mathrm{d}z + g\mathrm{d}\bar{z}) &= \frac{\mathrm{d}g}{\mathrm{d}z}\mathrm{d}z \wedge \mathrm{d}\bar{z} \\
+\bar{\partial} f &= \frac{\mathrm{d}f}{\mathrm{d}\bar{z}}\mathrm{d}\bar{z} &
+\bar{\partial}(f\mathrm{d}z + g\mathrm{d}\bar{z}) &= \frac{\mathrm{d}g}{\mathrm{d}\bar{z}}\mathrm{d}\bar{z} \wedge \mathrm{d}z\quad\text{（原文如此）}
+\end{align*}
+\begin{enumerate}[label=(\alph*)]
+\item Prove:
+\begin{align*}
+\mathrm{d}f &= \partial f + \bar{\partial} f \\
+\Delta f\mathrm{d}z \wedge \mathrm{d}\bar{z} &= 4\partial\bar{\partial} f = -4\bar{\partial}\partial f
+\end{align*}
+\item Write $\dfrac{\partial}{\partial z}$, $\dfrac{\partial}{\partial\bar{z}}$ and the Laplace operator $\Delta$ in polar coordinates.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20 pionts) Compute the following integrals
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\int_{|z|=1} \frac{\cos^3(z)}{z^3}\dd z$
+\item $\displaystyle\int_{0}^{\infty} \frac{x^{\frac{1}{3}}}{1+x^2}\dd x$
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(15 pionts) Count the number of zeros of the function $z^7 + z^5 + 9z^4 + 8z^3 + 7z + 8$ in the right half plane.
+\end{examq}
+
+\item
+\begin{examq}
+(10 pionts) Prove the Liouville's theorem for harmonic functions: If $u$ is a bounded harmonic function on $\C$, then $u$ is a constant.
+\end{examq}
+
+\item
+\begin{examq}
+(15 pionts) Prove the following statements:
+\begin{enumerate}[label=(\alph*)]
+\item If $u$ is a harmonic function, $f$ is a holomorphic, then $u \circ f$ is still harmonic.
+\item If $u$ is a positive harmonic function on $\R^2 - \{0\}$, then $u$ is a constant.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(20 pionts) Let $f$ be an entire function and let $a, b > 0$ be positive constants.
+\begin{enumerate}[label=(\alph*)]
+\item If $|f(z)| \leq a\sqrt{|z|} + b$ for all $z$, prove that $f$ is a constant.
+\item What can we say about $f$ if
+\[
+|f(z)| \leq a|z|^{\frac{n}{2}} + b,\quad n \in \N
+\]
+for all $z$?
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(10 pionts) Prove that, if a holomorphic function $f$ over the unit disc $\mathbb{D}$ can be continuously extended to an arc $\gamma \subset \{z \mid |z| = 1\}$ of positive length and takes value $0$ on this arc $\gamma$, then $f \equiv 0$.
+\end{examq}
+
+\item
+\begin{examq}
+(20 pionts) Let, for $R > 1$,
+\[
+A = \{z \in \C \mid 1 < |z| < R\}
+\]
+Find the automorphism group $\operatorname{Aut}(A)$ of $A$ by the following steps:
+\begin{enumerate}[label=(\alph*)]
+\item Assume $\phi \in \operatorname{Aut}(A)$. If a sequence $\{w_j\}$ in $A$ converges to the boundary, then so does the sequence $\{\phi(w_j)\}$.
+\item Moreover, if $|w_j| \to 1$, then either for all such sequences, $|\phi(w_j)| \to 1$ or $|\phi(w_j)| \to R$. And in the second case, if $|w_j| \to R$, then $|\phi(w_j)| \to 1$ (Similar for the first case).
+\item Find out the automorphism group finally.
+\item True or false: If we assume,
+\begin{align*}
+A_1 &= \{z \in \C \mid R_1 < |z| < R_2\} \\
+A_2 &= \{z \in \C \mid S_1 < |z| < S_2\}
+\end{align*}
+then $A_1$ is conformally equivalent to $A_2$ iff $\dfrac{R_2}{R_1} = \dfrac{S_2}{S_1}$. Tell me your answer and explain why (do not require details).
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

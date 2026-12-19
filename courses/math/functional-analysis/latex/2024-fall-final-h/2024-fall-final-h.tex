@@ -1,0 +1,154 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期泛函分析（H）期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+对积分方程\score{10}
+\[
+x(t) - \int_0^t x(t - s)\e^{-s^2}\dd x = y(t),\quad \forall t \in [0, 1].
+\]
+（注：积分微元原文写作 $\mathrm{d}x$，原文如此。）其中 $y(t) \in C[0, 1]$ 为一给定函数。试证明：存在唯一解 $x(t) \in C[0, 1]$。
+\end{examq}
+
+\item
+\begin{examq}
+设 $M$ 为 Banach 空间 $X$ 的一个闭子空间。证明：$({}^\perp M)^\perp = M$。\score{15}
+\end{examq}
+
+\item
+\begin{examq}
+设 $X$ 是实 $B^*$ 空间。若点列 $\{x_n\}_{n=1}^\infty \subseteq X$ 是 $X$ 中 Cauchy 列，且 $x_n \rightharpoonup \theta$。证明：$x_n \to \theta$。\score{15}
+\end{examq}
+
+\item
+\begin{examq}
+设 $A, B$ 为复 $B$ 空间 $X$ 上的两个有界线性算子。证明：若 $A - B$ 为紧算子，则\score{20}
+\[
+\sigma(A) \setminus \sigma_p(A) \subseteq \sigma(B)\text{ 和 }\sigma(B) \setminus \sigma_p(B) \subseteq \sigma(A).
+\]
+进一步在复 Hilbert 空间 $\ell^2$ 上定义算子
+\[
+T : (x_1, x_2, \cdots, x_n, \cdots) \mapsto \left(\frac{2x_1}{1}, \frac{2x_2 + 2x_1}{2}, \cdots, \frac{2x_n + n x_{n-1}}{n}, \cdots\right),
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 证明：$T$ 是 $\ell^2$ 上 Fredholm 算子，且 $\operatorname{ind}(T) = -1$。
+\item 求 $T$ 的谱集 $\sigma(T)$ 和谱半径 $r_\sigma(T)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $H$ 是一个有内积 $\langle \cdot, \cdot \rangle$ 的实 Hilbert 空间，$\|\cdot\|$ 是 $H$ 上由此内积诱导的范数。若 $T : H \to H$ 是一个线性算子，$D(T) = H$，且存在 $C > 0$ 使得\score{20}
+\[
+\langle T(x), x \rangle \geqslant C\|x\|^2,
+\]
+对任意的 $x \in H$ 成立。证明：$T$ 是既单又满的有界线性算子。
+\end{examq}
+
+\item
+\begin{examq}
+若 $V$ 是 $L^2[0, 1]$ 上的一个闭子空间，且 $V \subseteq C[0, 1]$。证明：$\dim(V) < +\infty$。\score{20}
+\end{examq}
+\end{enumerate}
+
+\end{document}

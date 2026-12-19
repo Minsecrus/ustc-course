@@ -1,0 +1,482 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+\providecommand{\circled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt] (char) {\footnotesize #1};}}
+
+\begin{document}
+\ExamTitle{2015 年春季学期多元统计分析期末试卷}
+
+\section*{一、（计 26 分）}
+\begin{examq}
+设 $X \sim N_3(\mu, \Sigma)$，其中 $\mu = (-3, 1, 4)^T$，
+\[\Sigma = \begin{bmatrix} 1 & -2 & 0 \\ -2 & 5 & 0 \\ 0 & 0 & 2 \end{bmatrix},\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+（2 分 $\times$ 4）下列各对随机变量独立吗？为什么？
+
+$X_1$ 和 $X_2$；\quad $(X_1, X_2)$ 和 $X_3$；\quad $\dfrac{X_1 + X_2}{2}$ 和 $X_3$；\quad $X_2$ 和 $X_2 - \dfrac{5}{2}X_1 - X_3$。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\operatorname{Cov}(X_1, X_2) = -2 &\quad \therefore \text{不独立}\\
+\operatorname{Cov}((X_1, X_2), X_3) = 0 &\quad \therefore \text{独立}\\
+\because (X_1, X_2) \text{ 与 } X_3 \text{ 独立} &\quad \therefore \frac{X_1 + X_2}{2} \text{ 与 } X_3 \text{ 独立}\\
+\operatorname{Cov}\!\left(X_2, X_2 - \frac{5}{2}X_1 - X_3\right) = 10 &\quad \therefore \text{不独立}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（3 分 $\times$ 2）求 $X_1 - 2X_2$ 与 $X_2 + 2X_3$ 的联合分布及其相关系数。
+\end{examq}
+\begin{examans}
+\[\begin{pmatrix} X_1 - 2X_2 \\ X_2 + 2X_3 \end{pmatrix} = AX \sim N(A\mu, A\Sigma A^T) = N\!\left(\begin{pmatrix} -5 \\ 9 \end{pmatrix}, \begin{pmatrix} 29 & -12 \\ -12 & 13 \end{pmatrix}\right)\]
+其中
+\[A = \begin{pmatrix} 1 & -2 & 0 \\ 0 & 1 & 2 \end{pmatrix}\]
+\[\operatorname{Corr}(X_1 - 2X_2, X_2 + 2X_3) = -\frac{12}{\sqrt{377}}\]
+\end{examans}
+
+\item
+\begin{examq}
+（3 分 $\times$ 2）求：
+\begin{enumerate}[label=(\alph*).]
+\item 在给定 $(X_1 = x_1, X_2 = x_2)$ 条件下，$X_3$ 的条件分布；
+\item $E(X_3 \mid X_1, X_2)$ 与 $X_1$ 的相关系数。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item $\because X_3$ 与 $(X_1, X_2)$ 独立，$\therefore X_3 \mid (X_1 = x_1, X_2 = x_2) \sim N(4, 2)$。
+\item $E(X_3 \mid X_1, X_2) = 4$，$\therefore \operatorname{Corr}(E(X_3 \mid X_1, X_2), X_1) = 0$。\ExamErrata{严格而言常数 $4$ 的方差为 $0$，与 $X_1$ 的相关系数无定义；此处协方差为 $0$。}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（3 分 $\times$ 2）设
+\[S = (X - \mu)^T \Sigma^{-1} (X - \mu) \le \chi^2_{0.05}(3),\]
+则下面结论对吗？为什么？
+\begin{enumerate}[label=(\alph*).]
+\item $S$ 的中心为 $\mu$；
+\item 来自总体 $X$ 的一个随机观测，其落入 $S$ 的概率为 $0.95$；
+\item $S$ 的体积与 $\Sigma$ 的行列式的值成比例。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\alph*)]
+\item 正确，$S$ 是以 $\mu$ 为中心的椭球。
+\item 正确。
+\[(X - \mu)^T \Sigma^{-1}(X - \mu) \sim \chi^2_3,\]
+\[\therefore P\!\left((X - \mu)^T \Sigma^{-1}(X - \mu) \le \chi^2_{0.05}(3)\right) = 0.95.\]
+\item 错误，与 $|\Sigma|^{-\frac{1}{2}}$ 成正比。\ExamErrata{原参考解答指数符号有误：椭球体积公式与 $|\Sigma|^{\frac{1}{2}}$ 成正比（并非与 $|\Sigma|$ 成正比，故结论“错误”不变）。}
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+
+\section*{二、（计 19 分）}
+\begin{examq}
+从二元正态总体 $X$ 中抽取容量为 $42$ 的样本，样本均值向量为 $\bar{x} = (0.564, 0.603)^T$，样本协方差阵为
+\[S = \begin{bmatrix} 0.0144 & 0.0117 \\ 0.0117 & 0.0146 \end{bmatrix},\]
+$S$ 的特征值为 $0.026$ 和 $0.002$，相应的特征向量为 $(0.704, 0.710)^T$ 和 $(-0.710, 0.704)^T$。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+（5 分）在显著性水平 $\alpha = 0.05$ 下检验假设
+\[H_0 : \mu = \begin{bmatrix} 0.562 \\ 0.589 \end{bmatrix}, \quad H_1 : \mu \ne \begin{bmatrix} 0.562 \\ 0.589 \end{bmatrix}.\]
+\end{examq}
+\begin{examans}
+\begin{gather*}
+n(\bar{x} - \mu_0)^T S^{-1}(\bar{x} - \mu_0) = 1.703\\
+\frac{(n - 1)p}{n - p} F_{p, n - p}(\alpha) = 6.626\\
+n(\bar{x} - \mu_0)^T S^{-1}(\bar{x} - \mu_0) < \frac{(n - 1)p}{n - p} F_{p, n - p}(\alpha)
+\end{gather*}
+$\therefore$ 接受 $H_0$。\ExamErrata{使用原题给出的近似特征值 $0.026$ 与 $0.002$（及相应特征向量）计算得 $1.703$；若直接求 $S^{-1}$ 计算，则 $n(\bar{x} - \mu_0)^T S^{-1}(\bar{x} - \mu_0) \approx 1.274$（$S$ 的较小特征值约为 $0.0028$），两种算法均接受 $H_0$。}
+\end{examans}
+
+\item
+\begin{examq}
+（6 分）求 $\mu$ 的 $95\%$ 的置信域，并画出草图。
+\end{examq}
+\begin{examans}
+$\mu$ 的 $95\%$ 置信域为
+\[n(\bar{x} - \mu_0)^T S^{-1}(\bar{x} - \mu_0) < \frac{(n - 1)p}{n - p} F_{p, n - p}(\alpha) = 6.626\]
+\ExamErrata{此处 $\mu_0$ 应为 $\mu$；置信域一般含边界（取 $\le$），且原参考解答未附草图。}
+\end{examans}
+
+\item
+\begin{examq}
+（8 分）对 $\mu$ 的分量分别求同时 $T^2$ 区间和同时庞弗罗尼区间。
+\end{examq}
+\begin{examans}
+同时 $T^2$ 区间：
+\[\bar{x}_i - \sqrt{\frac{p(n - 1)}{n - p} F_{p, n - p}(\alpha)}\sqrt{\frac{S_{ii}}{n}} \le \mu_i \le \bar{x}_i + \sqrt{\frac{p(n - 1)}{n - p} F_{p, n - p}(\alpha)}\sqrt{\frac{S_{ii}}{n}}\]
+代入得
+\begin{align*}
+0.516 &\le \mu_1 \le 0.612\\
+0.555 &\le \mu_2 \le 0.651
+\end{align*}
+同时庞弗罗尼区间：
+\[\bar{x}_i - t_{n - 1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{S_{ii}}{n}} \le \mu_i \le \bar{x}_i + t_{n - 1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{S_{ii}}{n}}\]
+代入得
+\begin{align*}
+0.521 &\le \mu_1 \le 0.607\\
+0.560 &\le \mu_2 \le 0.646
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\section*{三、（计 21 分）}
+\begin{examq}
+来自总体 $X = (X_1, \dots, X_7)^T$ 的容量为 $3000$ 的样本所得的样本相关系数矩阵为
+\[R = \begin{pmatrix}
+1     & 0.402 & 0.395 & 0.301 & 0.305 & 0.399 & 0.340 \\
+0.402 & 1     & 0.618 & 0.150 & 0.135 & 0.206 & 0.183 \\
+0.395 & 0.618 & 1     & 0.321 & 0.289 & 0.363 & 0.345 \\
+0.301 & 0.150 & 0.321 & 1     & 0.846 & 0.759 & 0.661 \\
+0.305 & 0.135 & 0.289 & 0.846 & 1     & 0.797 & 0.800 \\
+0.399 & 0.206 & 0.363 & 0.759 & 0.797 & 1     & 0.736 \\
+0.340 & 0.183 & 0.345 & 0.661 & 0.800 & 0.736 & 1
+\end{pmatrix}\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+（$10 = 2 + 2 + 3 + 3$ 分）$R$ 的特征值为 $3.82, 1.49, 0.65, 0.36, 0.34, 0.23, 0.11$，相应的特征向量为
+
+\hspace*{1.5em}$(0.285, 0.211, 0.294, 0.435, 0.453, 0.453, 0.434)$，\\
+\hspace*{1.5em}$(-0.351, -0.643, -0.515, 0.240, 0.282, 0.167, 0.182)$，\\
+\hspace*{1.5em}$(0.877, -0.246, -0.387, -0.113, -0.079, 0.028, -0.027)$，\\
+\hspace*{1.5em}$(-0.088, 0.686, -0.693, 0.126, 0.127, 0.023, -0.090)$，\\
+\hspace*{1.5em}$(-0.076, -0.098, -0.112, -0.604, -0.024, -0.065, 0.776)$，\\
+\hspace*{1.5em}$(0.112, -0.010, 0.029, 0.330, 0.270, -0.873, 0.208)$，\\
+\hspace*{1.5em}$(-0.023, 0.020, -0.074, 0.500, -0.787, 0.024, 0.352)$。
+
+求第二主成分的贡献率；估计第一样本主成分和第二样本主成分的相关系数；给出第一样本主成分的得分公式；求第一样本主成分与标准化后的 $X_7$ 样本观测之间的相关系数。
+\end{examq}
+\begin{examans}
+\[\frac{\lambda_2}{7} = 0.213\]
+\[\operatorname{Corr}(Y_1, Y_2) = 0\]
+\[Y_1 = e_1^T X = 0.285 X_1 + 0.211 X_2 + 0.294 X_3 + 0.435 X_4 + 0.453 X_5 + 0.453 X_6 + 0.434 X_7\]
+\ExamErrata{由样本相关系数矩阵 $R$ 求得的主成分应作用在标准化变量 $Z = (Z_1, \dots, Z_7)^T$ 上，即 $Y_1 = e_1^T Z$。}
+\[\operatorname{Corr}(Y_1, Z_7) = 0.434\]
+\ExamErrata{漏乘 $\sqrt{\lambda_1}$，应为 $\operatorname{Corr}(Y_1, Z_7) = e_{17}\sqrt{\lambda_1} = 0.434\sqrt{3.82} \approx 0.848$。}
+\end{examans}
+
+\item
+\begin{examq}
+（$11 = 3 + 3 + 5$ 分）对数据进行因子分析，$2$ 个公因子模型下因子载荷的极大似然估计如下
+\[\begin{bmatrix}
+0.270 & 0.031 & 0.209 & 0.856 & 0.957 & 0.812 & 0.799 \\
+0.483 & 0.792 & 0.764 & 0.165 & 0.122 & 0.256 & 0.221
+\end{bmatrix}^T\]
+求相应于 $X_7$ 的公共性方差和特殊方差；求 $X_5$ 和 $X_6$ 相关系数的估计；简述因子得分的回归方法是如何实现的，必要的步骤要写清楚。
+\end{examq}
+\begin{examans}
+\[\Sigma = LL^T + \Psi\]
+求得相应于 $X_7$ 的共性方差为 $0.687$，特殊方差为 $0.313$。
+\[\operatorname{Corr}(X_5, X_6) = 0.808\]
+因子得分的回归方法是指：
+
+我们先把 $L$ 和 $\Psi$ 当作已知的处理，假设 $F$ 和 $\epsilon$ 为联合正态分布的，于是利用多元正态分布的性质有
+\[E(F \mid x) = L^T \Sigma^{-1}(x - \mu)\]
+我们取极大似然估计 $\hat{L}$ 和 $\hat{\Psi}$ 为真值，得到
+\[\hat{f}_j = \hat{L}^T S^{-1}(x_j - \bar{x}), \quad j = 1, 2, \dots, n\]
+\end{examans}
+\end{enumerate}
+
+\section*{四、（计 10 分）}
+\begin{examq}
+利用完全连接法进行聚类分析，距离矩阵如下：
+\[\begin{pmatrix}
+0 & 33 & 37 & 24 & 31 & 36 & 39 \\
+  & 0  & 42 & 22 & 39 & 42 & 35 \\
+  &    & 0  & 41 & 45 & 30 & 42 \\
+  &    &    & 0  & 41 & 32 & 40 \\
+  &    &    &    & 0  & 46 & 48 \\
+  &    &    &    &    & 0  & 34 \\
+  &    &    &    &    &    & 0
+\end{pmatrix}.\]
+\end{examq}
+\begin{examans}
+\[\begin{pmatrix}
+0 & 33 & 37 & 24           & 31 & 36 & 39 \\
+  & 0  & 42 & \circled{22} & 39 & 42 & 35 \\
+  &    & 0  & 41           & 45 & 30 & 42 \\
+  &    &    & 0            & 41 & 32 & 40 \\
+  &    &    &              & 0  & 46 & 48 \\
+  &    &    &              &    & 0  & 34 \\
+  &    &    &              &    &    & 0
+\end{pmatrix}
+\begin{array}{c} 7 \\ 6 \\ 5 \\ 4 \\ 3 \\ 2 \\ 1 \end{array}\]
+将 $4, 6$ 聚为一类 $\circled{46}$：
+\begin{align*}
+d_{(46)1} &= \max\{d_{41}, d_{61}\} = 40\\
+d_{(46)2} &= \max\{d_{42}, d_{62}\} = 42\\
+d_{(46)3} &= \max\{d_{43}, d_{63}\} = 41\\
+d_{(46)5} &= \max\{d_{45}, d_{65}\} = 42\\
+d_{(46)7} &= \max\{d_{47}, d_{67}\} = 33
+\end{align*}
+新的距离矩阵为：
+\[\begin{pmatrix}
+0 & 37 & 31 & 36           & 39 & 33 \\
+  & 0  & 45 & \circled{30} & 42 & 42 \\
+  &    & 0  & 46           & 48 & 41 \\
+  &    &    & 0            & 34 & 42 \\
+  &    &    &              & 0  & 40 \\
+  &    &    &              &    & 0
+\end{pmatrix}
+\begin{array}{c} 7 \\ 5 \\ 3 \\ 2 \\ 1 \\ \circled{46} \end{array}\]
+将 $2, 5$ 聚为一类 $\circled{25}$：
+\begin{align*}
+d_{(25)(46)} &= \max\{d_{2(46)}, d_{5(46)}\} = 42\\
+d_{(25)1} &= \max\{d_{21}, d_{51}\} = 42\\
+d_{(25)3} &= \max\{d_{23}, d_{53}\} = 46\\
+d_{(25)7} &= \max\{d_{27}, d_{57}\} = 37
+\end{align*}
+新的距离矩阵为：
+\[\begin{pmatrix}
+0 & \circled{31} & 39 & 33 & 37 \\
+  & 0            & 48 & 41 & 46 \\
+  &              & 0  & 40 & 42 \\
+  &              &    & 0  & 42 \\
+  &              &    &    & 0
+\end{pmatrix}
+\begin{array}{c} 7 \\ 3 \\ 1 \\ \circled{46} \\ \circled{25} \end{array}\]
+将 $3, 7$ 聚为一类 $\circled{37}$：
+\begin{align*}
+d_{(37)(25)} &= \max\{d_{3(25)}, d_{7(25)}\} = 46\\
+d_{(37)46} &= \max\{d_{3(46)}, d_{7(46)}\} = 41\\
+d_{(37)1} &= \max\{d_{31}, d_{71}\} = 48
+\end{align*}
+新的距离矩阵为：
+\[\begin{pmatrix}
+0 & \circled{40} & 42 & 48 \\
+  & 0            & 42 & 41 \\
+  &              & 0  & 46 \\
+  &              &    & 0
+\end{pmatrix}
+\begin{array}{c} 1 \\ \circled{46} \\ \circled{25} \\ \circled{37} \end{array}\]
+将 $1$ 和 $\circled{46}$ 聚为 $\circled{146}$：
+\begin{align*}
+d_{(146)(25)} &= \max\{d_{1(25)}, d_{(46)(25)}\} = 42\\
+d_{(146)37} &= \max\{d_{1(37)}, d_{(46)(37)}\} = 48
+\end{align*}
+新的距离矩阵为：
+\[\begin{pmatrix}
+0 & 46 & 48 \\
+  & 0  & \circled{42} \\
+  &    & 0
+\end{pmatrix}
+\begin{array}{c} \circled{37} \\ \circled{25} \\ \circled{146} \end{array}\]
+将 $\circled{25}$ 和 $\circled{146}$ 聚为 $(25146)$：
+\[d_{(25146)(37)} = \max\{d_{(25)(37)}, d_{(146)(37)}\} = 48\]
+新的距离矩阵为：
+\[\begin{pmatrix}
+0 & \circled{48} \\
+  & 0
+\end{pmatrix}
+\begin{array}{c} \circled{37} \\ (25146) \end{array}\]
+最后 $\circled{37}$ 和 $(25146)$ 聚为 $(3725146)$。
+\end{examans}
+
+\section*{五、（计 10 分）}
+\begin{examq}
+设某种疾病的发病率为 $10\%$，针对有病和无病的两组对象分别各自进行了 $A$ 和 $B$ 的两种检测，检测精度见下表：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+\hline
+检测结果 & $A$ 和 $B$ 均为阳性 & $A$ 阳性 $B$ 阴性 & $A$ 阴性 $B$ 阳性 & $A$ 和 $B$ 均为阴性 \\
+\hline
+患病组概率 & $0.90$ & $0.01$ & $0.05$ & $0.04$ \\
+无病组概率 & $0.04$ & $0.06$ & $0.08$ & $0.82$ \\
+\hline
+\end{tabular}
+\end{center}
+若将有病误判为无病的损失是将无病误判为有病的损失的 $20$ 倍，试构造分类准则使得期望的错分代价最小。
+\end{examq}
+\begin{examans}
+记有病为 $1$，无病为 $0$，则
+\[\mathrm{ECM} = c(1 \mid 0)P(1 \mid 0)\pi_0 + c(0 \mid 1)P(0 \mid 1)\pi_1\]
+由题意 $\pi_0 = 0.9$，$\pi_1 = 0.1$，$\dfrac{c(0 \mid 1)}{c(1 \mid 0)} = 20$，不妨设 $c(0 \mid 1) = 20$，$c(1 \mid 0) = 1$，则
+\[\mathrm{ECM} = 0.9 P(1 \mid 0) + 2 P(0 \mid 1)\]
+要使得 $\mathrm{ECM}$ 最小，则 $A$、$B$ 均为阳性应判为 $1$，$A$、$B$ 均为阴性应判为 $0$，所以共有四种情况列举如下：
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$A$、$B$ 均为阳性 & $A$ 阴，$B$ 阳 & $A$ 阳，$B$ 阴 & $A$、$B$ 均为阴性 & $\mathrm{ECM}$ \\
+\hline
+$1$ & $1$ & $1$ & $0$ & $0.242$ \\
+\hline
+$1$ & $1$ & $0$ & $0$ & $0.270$ \\
+\hline
+$1$ & $0$ & $1$ & $0$ & $0.208$ \\
+\hline
+$1$ & $0$ & $0$ & $0$ & $0.236$ \\
+\hline
+\end{tabular}
+\end{center}
+\ExamErrata{原参考解答表格第二、三行的 $\mathrm{ECM}$ 数值写反：第 2 行（判 $A,B$ 均为阳性或 $A$ 阴 $B$ 阳为 $1$）应为 $0.9(0.04+0.08)+2(0.01+0.04)=0.208$，第 3 行（判 $A,B$ 均为阳性或 $A$ 阳 $B$ 阴为 $1$）应为 $0.9(0.04+0.06)+2(0.05+0.04)=0.270$；下文给出的最优决策 $\delta(x)$ 本身正确（对应 $\mathrm{ECM}=0.208$）。}
+
+$\mathrm{ECM}$ 最小对应的决策为
+\[\delta(x) = \begin{cases} 1, & A\text{、}B\text{ 均为阳性或 }A\text{ 阴 }B\text{ 阳} \\ 0, & A\text{、}B\text{ 均为阴性或 }A\text{ 阳 }B\text{ 阴} \end{cases}\]
+\end{examans}
+
+\section*{六、（计 14 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（7 分）设 $X$ 和 $Y$ 是 $p$ 维和 $q$ 维随机变量，且存在二阶矩，设 $p \le q$。它们的第 $j$ 对典型变量分别为 $a_j^T X$ 和 $b_j^T Y$，典型相关系数为 $\lambda_j$（$j = 1, \dots, p$）。令 $X^* = CX + \alpha$，$Y^* = DY + \beta$，其中 $C, D$ 分别为 $p \times p, q \times q$ 阶非奇异阵，$\alpha, \beta$ 分别为 $p$ 维，$q$ 维随机向量\ExamErrata{“随机向量”疑为“常向量”（否则一般不成立）}。试证明 $X^*$、$Y^*$ 的第 $j$ 对典型变量为 $C^{-1} a_j X^*$、$D^{-1} b_j Y^*$\ExamErrata{应为 $((C^{-1})^T a_j)^T X^* = a_j^T C^{-1} X^*$ 和 $((D^{-1})^T b_j)^T Y^* = b_j^T D^{-1} Y^*$}，并求出相应的典型相关系数。
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\item
+\begin{examq}
+（7 分）设 $X_1, \dots, X_n$ 是来自正态总体 $N_p(\mu, \Sigma)$ 的一个随机样本，对于如下的假设检验：
+\[H_0 : \mu = \mu_0 \leftrightarrow H_1 : \mu \ne \mu_0\]
+证明基于 Hotelling $T^2$ 统计量的检验与基于似然比检验统计量的检验是等价的。
+\end{examq}
+\begin{examans}
+\begin{align*}
+\text{似然比} = \Lambda &= \frac{\max\limits_{\Sigma} L(\mu_0, \Sigma)}{\max\limits_{\mu, \Sigma} L(\mu, \Sigma)} = \left(\frac{|\hat{\Sigma}|}{|\hat{\Sigma}_0|}\right)^{\frac{n}{2}}\\
+\Lambda^{\frac{2}{n}} = \frac{|\hat{\Sigma}|}{|\hat{\Sigma}_0|} &= \frac{\left|\sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})'\right|}{\left|\sum_{j=1}^n (x_j - \mu_0)(x_j - \mu_0)'\right|}
+\end{align*}
+令
+\[A = \begin{bmatrix} \sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})' & \sqrt{n}(\bar{x} - \mu_0) \\ \sqrt{n}(\bar{x} - \mu_0)' & -1 \end{bmatrix} = \begin{bmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{bmatrix}\]
+$\because |A| = |A_{22}||A_{11} - A_{12} A_{22}^{-1} A_{21}| = |A_{11}||A_{22} - A_{21} A_{11}^{-1} A_{12}|$
+
+$\therefore (-1)\left|\sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})' + n(\bar{x} - \mu_0)(\bar{x} - \mu_0)'\right|$
+\[= \left|\sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})'\right| \left|-1 - n(\bar{x} - \mu_0)'\!\left(\sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})'\right)^{-1}(\bar{x} - \mu_0)\right|\]
+又因为
+\begin{align*}
+\sum_{j=1}^n (x_j - \mu_0)(x_j - \mu_0)'
+&= \sum_{j=1}^n (x_j - \bar{x} + \bar{x} - \mu_0)(x_j - \bar{x} + \bar{x} - \mu_0)'\\
+&= \sum_{j=1}^n (x_j - \bar{x})(x_j - \bar{x})' + n(\bar{x} - \mu_0)(\bar{x} - \mu_0)'
+\end{align*}
+\begin{align*}
+\therefore |n\hat{\Sigma}_0| &= |n\hat{\Sigma}|\left(1 + \frac{T^2}{n - 1}\right)\\
+\therefore \Lambda^{\frac{2}{n}} &= \frac{|\hat{\Sigma}|}{|\hat{\Sigma}_0|} = \left(1 + \frac{T^2}{n - 1}\right)^{-1}
+\end{align*}
+$\therefore$ 似然比检验与基于 $T^2$ 统计量的检验等价。
+\end{examans}
+\end{enumerate}
+
+\begin{examq}
+\medskip
+\begin{center}
+附：$F$ 和 $t$ 分布的部分上 $\alpha$ 分位点：
+
+\smallskip
+\begin{tabular}{llll}
+$F_{2,40}(0.0125) = 4.899$, & $F_{2,40}(0.025) = 4.051$, & $F_{2,40}(0.05) = 3.232$, & $F_{2,40}(0.1) = 2.440$ \\
+$F_{2,41}(0.0125) = 4.886$, & $F_{2,41}(0.025) = 4.042$, & $F_{2,41}(0.05) = 3.226$, & $F_{2,41}(0.1) = 2.437$ \\
+$F_{2,42}(0.0125) = 4.873$, & $F_{2,42}(0.025) = 4.033$, & $F_{2,42}(0.05) = 3.220$, & $F_{2,42}(0.1) = 2.434$ \\
+$t_{40}(0.0125) = 2.329$, & $t_{40}(0.025) = 2.021$, & $t_{40}(0.05) = 1.684$, & $t_{40}(0.1) = 1.303$ \\
+$t_{41}(0.0125) = 2.327$, & $t_{41}(0.025) = 2.020$, & $t_{41}(0.05) = 1.683$, & $t_{41}(0.1) = 1.303$ \\
+$t_{42}(0.0125) = 2.325$, & $t_{42}(0.025) = 2.018$, & $t_{42}(0.05) = 1.682$, & $t_{42}(0.1) = 1.302$
+\end{tabular}
+\end{center}
+\end{examq}
+
+\end{document}

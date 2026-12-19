@@ -1,0 +1,171 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期代数学期中试卷}
+
+\begin{center}
+（本试卷中 $R$ 表示含幺交换环）\\
+\ExamNote{授课教师：刘永强；整理：周佳诺}
+\end{center}
+
+\begin{enumerate}
+\item
+\begin{examq}
+求出 PID 上的所有有限生成投射模、内射模和平坦模并证明。
+\end{examq}
+
+\item
+\begin{examq}
+设 $R = \Z_6$，$R$ 的理想 $I = (3)$ 作为 $R$-模是投射、内射、平坦的吗？证明你的结论。
+\end{examq}
+
+\item
+\begin{examq}
+设有 $R$-模组成的交换图：
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+ \&  \&  \& 0 \ar[d] \\
+ \& A \ar[r] \ar[d] \& B \ar[r] \ar[d] \& C \ar[d] \\
+0 \ar[r] \& A' \ar[r] \ar[d] \& B' \ar[r] \ar[d] \& C' \\
+ \& A'' \ar[r] \ar[d] \& B'' \ar[d] \& \\
+ \& 0 \& 0 \&
+\end{tikzcd}
+\]
+其中每行每列都正合。证明 $A'' \to B''$ 为单射。
+\end{examq}
+
+\item
+\begin{examq}
+设 $R$ 为 PID，$M$ 为有限生成 $R$-模，证明对于任意素理想 $P$\ExamErrata{此处 $P$ 应为非零素理想；若 $P=(0)$，则 $P^n M=0$ 且 $R/P$ 未必为域}有
+\[
+\operatorname{rank}(M) = \lim_{n \to \infty} \mathrm{d}_P(P^n M)
+\]
+（注：$\mathrm{d}_P(M) = \dim_{R/P}(M/PM)$）
+\end{examq}
+
+\item
+\begin{examq}
+设 $\mathsf{C}$ 为范畴，$f, g \colon X \to Y$ 为两个态射。称态射 $h \colon H \to X$ 为 $f$ 和 $g$ 的 equalizer，如果 $fh = gh$ 且对任意满足 $fu = gu$ 的态射 $u \colon U \to X$，唯一存在态射 $s \colon U \to H$ 使得 $u = hs$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明如果 equalizer 存在则在相差一个同构的意义下唯一。
+\item 证明 equalizer 必为单射。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+设 $R = k[x, y]$，其中 $k$ 为交换环。设有 $R$-模 $M_1 = k[x, y, y^{-1}]/k[x, y]$ 和 $M_2 = k[x, y, x^{-1}]/k[x, y]$。设 $M = M_1 \oplus M_2$，证明
+\[
+M \otimes_R M \otimes_R M = 0.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+设 $A = \{(1, n), (n, 1), (n, n)\} \subset \Z^2$，$M$ 为 $A$ 生成的 $\Z^2$ 的子 $\Z$-模。证明 $M$ 是自由 $\Z$-模，$\Z^2/M = \Z_{n-1}$，且不能在 $A$ 中选取 $M$ 的一组基。\ExamErrata{原文未注明整数 $n$ 的范围；如 $n=0$ 或 $n=\pm 1$ 时可在 $A$ 中选取 $M$ 的一组基，应限定 $n \ge 2$ 等}
+\end{examq}
+
+\item
+\begin{examq}
+设 $M$ 是有限生成 $R$-模，$f \colon R^m \to M$ 为满射。证明 $\ker(f)$ 是有限生成 $R$-模。\ExamErrata{原卷将第一处“有限生成”划去并手写批注为 finitely-presented（即有限表示：$R^n \to R^m \to M \to 0$）；一般非 Noether 环下仅假设有限生成时结论不成立}
+\end{examq}
+\end{enumerate}
+
+\end{document}

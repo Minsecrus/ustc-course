@@ -1,0 +1,219 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2006 年春季学期数学物理方程（A）期末试卷}
+
+\section*{一、\textnormal{（10 分）}求解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+x \dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y} = 0, \\[8pt]
+u\big|_{y=0} = x^2.
+\end{cases}
+\]
+\end{examq}
+
+\section*{二、\textnormal{（12 分）}求解定解问题}
+\begin{examq}
+\[
+\begin{cases}
+u_{xx} + 2u_{xy} - 3u_{yy} = 1, \\[6pt]
+u(x, 0) = 3x^2, & u_y(x, 0) = \dfrac{x}{2}.
+\end{cases}
+\]
+\end{examq}
+
+\section*{三、\textnormal{（12 分）}求解以下固有值问题\textnormal{（计算结果中要明确指出固有值和固有函数）}}
+\begin{examq}
+\begin{enumerate}
+\item
+\[
+\begin{cases}
+\dfrac{1}{x}(XY')' + \lambda Y = 0, & (0 < x < 1), \\[8pt]
+|Y(0)| < +\infty, & Y(1) = 0.
+\end{cases}
+\]
+\ExamErrata{原文写作 $\dfrac{1}{x}(XY')'$，疑为 $\dfrac{1}{x}(xY')'$。}
+\item
+\[
+\begin{cases}
+Y'' + \lambda Y = 0, & (0 < x < 2), \\[6pt]
+Y(0) = 0, & Y'(2) = 0.
+\end{cases}
+\]
+\end{enumerate}
+\end{examq}
+
+\section*{四、\textnormal{（14 分，超纲）}}
+\begin{examq}
+写出泛函
+\[
+J[u(x, y)] = \iint_{x^2 + y^2 \le 1} \left[\left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial u}{\partial y}\right)^2 - 2xyu\right] \dd x \dd y
+\]
+的 Euler 方程并求出满足边界条件 $u\big|_{x^2 + y^2 = 1} = 1$ 的极小元。
+\end{examq}
+
+\section*{五、\textnormal{（8 分）}}
+\begin{examq}
+将函数 $f(x) = \delta(x)$ 在 $[-1, 1]$ 上按 Legendre 多项式 $P_n(x)$ 展开。
+\end{examq}
+
+\section*{六、\textnormal{（14 分）}求定解问题}
+\begin{examq}
+\[
+\begin{cases}
+u_{tt} = u_{xx} + \cos 3\pi x, & (x \in [0, 1],\; t > 0), \\[6pt]
+u_x(t, 0) = u_x(t, 1) = 0, \\[6pt]
+u_t(0, x) = 0, & u(0, x) = 2\cos \pi x + 4\cos 2\pi x.
+\end{cases}
+\]
+\end{examq}
+
+\section*{七、\textnormal{（14 分）}}
+\begin{examq}
+求函数 $f_1(x) = \delta(x - 1)$，$f_2(x) = \e^{\ii x}$，$f_3(x) = \cos x$ 的 Fourier 变换 $\mathcal{F}[f_1(x)], \mathcal{F}[f_2(x)], \mathcal{F}[f_3(x)]$ 并利用 Fourier 变换求初值问题
+\[
+\begin{cases}
+u_t = 2u_{xx} + u + f(t, x), & (t > 0,\; -\infty < x < +\infty), \\[6pt]
+u\big|_{t=0} = \phi(x).
+\end{cases}
+\]
+的基本解，再利用相应公式解出此初值问题。
+\end{examq}
+
+\section*{八、\textnormal{（10 分）}}
+\begin{examq}
+已知半空间的场位方程的第一边值问题为：
+\[
+\begin{cases}
+\Delta_3 u = -f(x, y, z), & (x > 0), \\[6pt]
+u\big|_{x=0} = \phi(y, z).
+\end{cases}
+\tag{1}
+\]
+\begin{enumerate}
+\item 写出此边值问题的 Green 函数 $G$ 满足的定解问题，并求出 Green 函数 $G$。
+\item 当在半空间的场位方程的第一边值问题 (1) 中取 $f(x, y, z) = 0$ 时，导出解 $u(x, y, z)$ 的积分公式。
+\end{enumerate}
+\end{examq}
+
+\section*{九、\textnormal{（6 分）}}
+\begin{examq}
+用球函数将以下函数展开：
+\[
+f(\theta, \varphi) = \sin^2 \theta \left(\cos^2 \varphi + 15\cos \theta \cos 2\varphi\right).
+\]
+\end{examq}
+
+\vspace{6pt}
+\hrule
+\section*{参考公式}
+\begin{enumerate}
+\item
+\[
+(1 - 2xt + t^2)^{-\frac{1}{2}} = \sum_{n=0}^{+\infty} P_n(x) t^n, \quad (|t| < 1,\; |x| \le 1)
+\]
+\item
+\[
+P_n^m(x) = (1 - x^2)^{\frac{m}{2}} \frac{\dd^m}{\dd x^m} P_n(x), \; (m \le n); \quad P_n(x) = \frac{1}{2^n n!} \frac{\dd^n}{\dd x^n}(x^2 - 1)^n, \; (n = 0, 1, 2, \cdots)
+\]
+\end{enumerate}
+
+\end{document}

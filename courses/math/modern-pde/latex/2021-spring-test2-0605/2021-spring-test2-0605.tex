@@ -1,0 +1,245 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年春季学期微分方程 II 第二次阶段测验试卷（6 月 5 日）}
+
+除特别说明外，试卷中的 $U$ 均为 $\R^n$ 中的有界区域，$\partial U \in C^\infty$。
+
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $\partial U \in C^1$，则边值问题
+\[
+\begin{cases}
+\Delta u - u = 1 & \text{in } U \\
+\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U
+\end{cases}
+\]
+的解 $u \in C^2(U) \cap C^1(\bar{U})$ 在 $U$ 内是否可能是严格正的？
+\item 设 $f \in L^2(U)$。利用变分法证明方程
+\[
+\begin{cases}
+-\Delta u = f & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+存在唯一弱解 $u \in H_0^1(U)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设 $U = (0,2) \times (0,2)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求
+\[
+\begin{cases}
+\Delta u + \lambda u = 0 & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+的第一、第二特征值及对应的特征函数。
+\item 对于哪些 $a$，方程
+\[
+\begin{cases}
+\Delta u + 2\pi^2 u = x^2 y^2 - axy & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+至少有一解？
+\item 证明：方程
+\[
+\begin{cases}
+\Delta u + \dfrac{\pi^2}{4} u = x & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+存在唯一弱解 $u \in H_0^1(U)$，且满足 $\|u\|_{L^2(U)}^2 \le \dfrac{256}{3\pi^4}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $U = \{x = (x_1, x_2) \mid 1 < |x| < 3\}$，计算 $\displaystyle\inf_{u - (|x|-1) \in H_0^1(U)} \int_U \left(|\nabla u|^2 - 2u\right) \dd x$。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $u \in H^1(U)$ 为方程
+\[
+Lu = -\Delta u + c(x)u = f \quad \text{in } U
+\]
+的弱解，$c \in L^\infty(U)$，$f \in L^2(U)$。证明：对于任意有界区域 $V \subset\subset U$，
+\begin{enumerate}[label=(\arabic*)]
+\item $\|Du\|_{L^2(V)} \le C\left(\|f\|_{L^2(U)} + \|u\|_{L^2(U)}\right)$，
+\item $\|D^2 u\|_{L^2(V)} \le C\left(\|f\|_{L^2(U)} + \|u\|_{L^2(U)}\right)$，其中 $C$ 仅依赖于 $n, V, U$ 及 $L$ 的系数。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $f, g \in C^0(\bar{U})$。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $u \in C^2(U) \cap C^0(\bar{U})$ 满足方程
+\[
+\begin{cases}
+\Delta u = f & \text{in } U \\
+u = g & \text{on } \partial U,
+\end{cases}
+\]
+证明：$\|u\|_{L^\infty(\bar{U})} \le C\left(\|f\|_{L^\infty(\bar{U})} + \|g\|_{L^\infty(\partial U)}\right)$，其中 $C$ 仅依赖于 $\operatorname{diam}(U)$。
+\item 若 $u \in C^2(U) \cap C^0(\bar{U})$ 满足方程
+\[
+\begin{cases}
+\displaystyle\sum_{i,j=1}^n a^{ij} u_{x_i x_j} = f & \text{in } U \\
+u = g & \text{on } \partial U,
+\end{cases}
+\]
+其中 $a^{ij} = a^{ji}$，$a^{ij} \in C^0(\bar{U})$（$i,j = 1,\dots,n$），存在常数 $0 < \lambda \le \Lambda < +\infty$ 使得对于几乎处处的 $x \in U$，$\xi \in \R^n$，$\lambda |\xi|^2 \le \sum_{i,j=1}^n a^{ij}(x)\xi_i \xi_j \le \Lambda |\xi|^2$，证明：$\|u\|_{L^\infty(\bar{U})} \le C\left(\|f\|_{L^\infty(\bar{U})} + \|g\|_{L^\infty(\partial U)}\right)$，其中 $C$ 仅依赖于 $\operatorname{diam}(U), \lambda, \Lambda$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 算子 $L$ 定义为 $Lu := -\Delta u + c(x)u$，$u \in H^1(U)$，其中 $c \in L^\infty(U)$ 为非负函数，若
+\[
+\begin{cases}
+Lu_1 \le Lu_2 & \text{in } \mathcal{D}'(U) \\
+u_1 \le u_2 & \text{on } \partial U
+\end{cases}
+\]
+证明：$u_1 \le u_2$ in $U$。
+\item 考虑方程
+\[
+\begin{cases}
+-\Delta u + \sin u = 1 & \text{in } U \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+① 给出方程的上解 $\bar{u} \in H^1(U)$，下解 $\underline{u} \in H^1(U)$。\\
+② 证明：以上方程存在弱解 $u \in H_0^1(U)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）对于 $\sigma > 0$，考虑 $u_\sigma \in H^1(U)$ 为如下问题的解：
+\[
+\sigma \int_U \nabla u_\sigma \cdot \nabla v \dd x + \int_U u_\sigma v \dd x = \int_U fv \dd x, \quad \forall v \in H^1(U)
+\]
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $f \in L^2(U)$，则以上问题存在唯一解。
+\item 以上问题对应的 Euler-Lagrange 方程为
+\[
+\begin{cases}
+-\sigma \Delta u + u = f & \text{in } U \\
+\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U.
+\end{cases}
+\]
+\item 当 $\sigma \to +\infty$ 时，$u_\sigma \to \dfrac{1}{|U|} \displaystyle\int_U f(x) \dd x$ in $H^1(U)$。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,169 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2007 年秋季学期复变函数（A）期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（25 分 = 5 分 $\times$ 5）简答题．
+\begin{enumerate}[label=(\arabic*)]
+  \item 试在复平面上画出满足 $|z| < 1 - \operatorname{Re} z$ 的点集的图形．
+  \item 设 $f(z) = xy^2 + \ii x^2 y$，问：复变函数 $f(z)$ 在何处满足柯西-黎曼（Cauchy-Riemann）方程．
+  \item 求下列值：(a) $\operatorname{Ln}\ii$；(b) $\ii^{\ii}$．
+  \item 求下列函数 $f(z)$ 的奇点（不包含 $\infty$）且指出其类型．如果是极点，给出它的阶数：
+  \begin{enumerate}[label=(\alph*)]
+    \item $f(z) = \frac{\sin z}{z - \pi}$
+    \item $f(z) = \frac{1}{z^3(\e^{z^3} - 1)}$
+  \end{enumerate}
+  (2) 求下列值：(a) $\operatorname{Ln}\ii$；(b) $\ii^{\ii}$．（原文如此）
+  \item 设 $D$ 是一个以正三角形为边界的有界区域，而 $G$ 为一个以椭圆为边界的有界区域，问：是否存在单叶解析函数 $w = f(z)$ 将 $D$ 映满 $G$．（回答“存在”或“不存在”，并且简要地给出理由．）
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）求一个解析函数 $f(z)$，使其实部为 $u(x,y) = y^3 - 3x^2 y$，且满足 $f(\ii) = 1 + \ii$．
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $0 < a < b$，求函数 $f(z) = \frac{1}{(z - a)(z - b)}$ 在域 $D : a < |z| < b$ 内的罗朗（Laurent）展开．
+\end{examq}
+
+\item
+\begin{examq}
+（25 分 = 5 分 $\times$ 5）计算题．
+\begin{enumerate}[label=(\arabic*)]
+  \item $\int_{|z+3\ii|=1} \frac{\cos z}{z + \ii}\dd z$
+  \item $\int_{|z+\ii|=1} \frac{\e^z}{1 + z^2}\dd z$
+  \item $\int_{|z|=\frac{1}{3}} \sin\frac{1004}{z}\dd z$
+  \item $\int_{|z|=4} \frac{z^{2007}}{z^{2008} - 1}\dd z$
+  \item $\int_{0}^{+\infty} \frac{x\sin mx}{(x^2 + a^2)^2}\dd x,\ (m > 0, a > 0)$
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）利用拉氏变换解微分方程：
+\[
+\begin{cases}
+  y''(t) + 2y'(t) - 3y(t) = \e^{-t}, \\
+  y(0) = 0,\ y'(0) = 1.
+\end{cases}
+\]
+\end{examq}
+
+\item
+\begin{examq}
+（7 分）求一保形变换 $w = f(z)$，将半带域 $D : -\frac{\pi}{2} < \operatorname{Re} z < \frac{\pi}{2},\ \operatorname{Im} z > 0$ 映射为上半平面 $\operatorname{Im} w > 0$．
+\end{examq}
+
+\item
+\begin{examq}
+（7 分）求方程 $kz^4 = \sin z \ (k > 2)$ 在圆 $|z| < 1$ 内根的个数．
+\end{examq}
+
+\item
+\begin{examq}
+（6 分）设 $f(z)$ 是在有界域 $D$ 上解析的非常值函数，并且在有界闭域 $D + C$ 上连续，其中 $C$ 为 $D$ 的边界．如果存在实数 $a$ 使得 $|f(z)| = a,\ \forall z \in C$，证明：在 $D$ 内至少存在一个点 $z_0$ 使得 $f(z_0) = 0$．
+\end{examq}
+\end{enumerate}
+\end{document}

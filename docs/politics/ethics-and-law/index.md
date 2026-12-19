@@ -1,0 +1,6 @@
+# 思想道德与法治
+
+| 试卷 | 在线阅读 | PDF | LaTeX |
+| :--- | :--- | :--- | :---: |
+| 2022 年秋季学期思想道德与法治期末试卷（回忆版） | [试题](/politics/ethics-and-law/2022-fall-final) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/ethics-and-law/pdf/2022-fall-final.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/ethics-and-law/latex/2022-fall-final/2022-fall-final.tex) |
+| 2021 年秋季学期思想道德与法治机考题库 | [试题](/politics/ethics-and-law/2021-fall-question-bank)<br>[答案](/politics/ethics-and-law/2021-fall-question-bank-answers)<br>[试题+答案](/politics/ethics-and-law/2021-fall-question-bank-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/ethics-and-law/pdf/2021-fall-question-bank.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/ethics-and-law/pdf/2021-fall-question-bank-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/ethics-and-law/pdf/2021-fall-question-bank-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/ethics-and-law/latex/2021-fall-question-bank/2021-fall-question-bank.tex) |

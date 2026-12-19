@@ -1,0 +1,403 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年春季学期概率论与数理统计期末试卷}
+
+\section*{一、（30 分，每小题 3 分）填空题或单选题}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+设事件 $A$ 和 $B$ 相互独立且 $\mathrm{P}(A) = \mathrm{P}(B)$，若 $\mathrm{P}(A \cup B) = 0.64$，则 $\mathrm{P}(A) = \underline{\hspace{2cm}}$．
+\end{examq}
+\begin{examans}
+$\dfrac{2}{5}$
+\end{examans}
+
+\item
+\begin{examq}
+已知现在的电子邮件里有一半是垃圾邮件，而某软件能以 $99\%$ 的概率正确识别垃圾邮件，但也会以 $5\%$ 的概率误将常规邮件识别为垃圾邮件。若一封电子邮件被该软件识别为垃圾邮件，则它其实是常规邮件的概率是 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+$\dfrac{5}{104}$
+\end{examans}
+
+\item
+\begin{examq}
+设 $x, y$ 为任意给定的实数，对独立的随机变量 $X, Y$，下列中不一定正确的是（\qquad）
+\par\begin{tabular}{@{}p{0.62\linewidth}@{\hspace{1em}}p{0.32\linewidth}@{}}
+(A) 若 $\mathrm{P}(Y = y) > 0$，则 $\mathrm{P}(X \le x \mid Y = y) = \mathrm{P}(X \le x)$ & (B) $X^2$ 与 $Y^2$ 相互独立 \\
+(C) 随机事件 $\{X = x\}$ 与 $\{Y = y\}$ 相互独立 & (D) $X$ 与 $Y$ 不相关
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+将 $n$ 根短绳的 $2n$ 个端头随机两两连接，以 $a_n$ 表示最终所连成圈的个数的期望（注意圈也可由多根绳子构成），则 $\lim_{n\to\infty}(a_n/\ln n) =$（\qquad）
+\par\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+(A) $0$ & (B) $\dfrac{1}{2}$ & (C) $1$ & (D) $2$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+设 $X, Y$ 为相互独立且服从均匀分布 $U(0, 1)$ 的随机变量。若分别记随机变量 $Z = \max\{X, Y\},\ W = \min\{X, Y\}$，则协方差 $\mathrm{Cov}(Z, W) = \underline{\hspace{2cm}}$．
+\end{examq}
+\begin{examans}
+$\dfrac{1}{36}$
+\end{examans}
+
+\item
+\begin{examq}
+设随机变量 $X_n$ 服从自由度为 $n$ 的 $\chi^2$ 分布，则当 $n \to \infty$ 时，$X_n/n$ 依概率收敛到 \underline{\hspace{2cm}}．
+\end{examq}
+\begin{examans}
+$1$
+\end{examans}
+
+\item
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 为来自正态总体 $N(0, \sigma^2)$ 的简单随机样本，且以 $\overline{X}$ 和 $S^2$ 分别表示样本均值和样本方差，则下列统计量中服从 $F$ 分布的是（\qquad）
+\par\begin{tabular}{@{}*{4}{p{0.23\linewidth}}@{}}
+(A) $(n-1)\overline{X}^2/S^2$ & (B) $n\overline{X}^2/S^2$ & (C) $(n+1)\overline{X}^2/S^2$ & (D) $\overline{X}^2/S^2$
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+对一给定总体的某个参数的无偏估计，下述表述一定正确的是（\qquad）
+\par\begin{tabular}{@{}p{0.40\linewidth}@{\hspace{1em}}p{0.54\linewidth}@{}}
+(A) 无偏估计优于有偏估计 & (B) 无偏估计的个数至多有限个 \\
+(C) 无偏估计一定存在 & (D) 若总体期望存在但未知，则样本均值为无偏估计
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+已知一设备生产出的零件的长度服从正态分布 $N(\mu, \sigma^2)$，其中 $\mu, \sigma^2$ 均未知。现从中随机抽取 $16$ 个产品，测得样本均值和样本标准差分别为 $20$ 厘米和 $0.1$ 厘米，则方差 $\sigma^2$ 的置信系数为 $0.9$ 的置信区间为 \underline{\hspace{2cm}}（精确到小数点后三位）．
+\end{examq}
+\begin{examans}
+$[0.006, 0.021]$
+\end{examans}
+
+\item
+\begin{examq}
+设 $Z_n$ 为服从 $\chi^2_n$ 分布的随机变量，若在 $3 \times 5$ 列联表独立性检验中，由样本求得的检验统计量的值为 $z_0$，则该假设检验的 $p$ 值大约为（\qquad）．
+\par\begin{tabular}{@{}*{4}{p{0.23\linewidth}}@{}}
+(A) $\mathrm{P}(Z_8 \ge z_0)$ & (B) $\mathrm{P}(Z_8 \le z_0)$ & (C) $\mathrm{P}(Z_{14} \ge z_0)$ & (D) $\mathrm{P}(Z_{14} \le z_0)$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、（18 分）}
+\begin{examq}
+设随机向量 $(X, Y)$ 的联合概率密度函数为 $f(x, y) = x\e^{-x(y+1)},\ x, y > 0$．
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+分别求 $X$ 和 $Y$ 的边缘密度函数 $f_1(x)$ 和 $f_2(y)$．
+\end{examq}
+\begin{examans}
+由联合密度和边缘密度的关系可知\ExamNote{本大题每小题 6 分；变量取值范围缺失或出错，一处扣 1 分}，
+\begin{align*}
+f_1(x) &= \int_0^\infty x\e^{-x(y+1)}\dd y = \e^{-x}, & x &> 0, \\
+f_2(y) &= \int_0^\infty x\e^{-x(y+1)}\dd x = \frac{1}{(y+1)^2}, & y &> 0.
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+通过计算说明在给定 $X = x\ (x > 0)$ 的条件下 $Y$ 服从指数分布，并指出参数．
+\end{examq}
+\begin{examans}
+由条件密度函数公式和 (1)，可知在 $X = x > 0$ 的条件下 $Y$ 的条件密度函数为
+\[
+f_{Y|X}(y \mid x) = \frac{f(x, y)}{f_1(x)} = \frac{x\e^{-x(y+1)}}{\e^{-x}} = x\e^{-xy},\quad y > 0,
+\]
+即此时 $Y$ 的条件分布是参数为 $x$ 的指数分布．
+\end{examans}
+
+\item
+\begin{examq}
+计算期望 $\mathrm{E}Y,\ \mathrm{E}[Y \mid X]$ 和 $\mathrm{E}[XY]$．
+\end{examq}
+\begin{examans}
+由 (1) 可知，$\mathrm{E}Y = \int_0^\infty \frac{y}{(y+1)^2}\dd y = \infty$，即期望 $\mathrm{E}Y$ 不存在。而由 (2) 及指数分布的性质可知，对任一 $x > 0$，有 $\mathrm{E}[Y \mid X = x] = \frac{1}{x}$，故 $\mathrm{E}[Y \mid X] = \frac{1}{X}$。再由全期望公式，
+\[
+\mathrm{E}[XY] = \mathrm{E}[\mathrm{E}(XY \mid X)] = \mathrm{E}[X\mathrm{E}(Y \mid X)] = \mathrm{E}\!\left[X \cdot \frac{1}{X}\right] = 1.
+\]
+上述结果也可由 $\mathrm{E}[XY] = \int_0^\infty \int_0^\infty xyf(x, y)\dd x\dd y$ 直接计算得出．
+\end{examans}
+\end{enumerate}
+
+\section*{三、（18 分）}
+\begin{examq}
+设随机变量 $X$ 和 $Y$ 相互独立，且分别服从参数为 $\lambda$ 和 $\mu$ 的指数分布。记随机变量 $Z = \min\{X, Y\}$．
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+试求概率 $\mathrm{P}(Z = X)$．
+\end{examq}
+\begin{examans}
+易知 $\mathrm{P}(Z = X) = \mathrm{P}(X < Y)$，故由连续型全概率公式可知\ExamNote{本大题每小题 6 分}
+\[
+\mathrm{P}(Z = X) = \int_0^\infty \mathrm{P}(Y > x \mid X = x)f_X(x)\dd x = \int_0^\infty \lambda\e^{-(\lambda+\mu)x}\dd x = \frac{\lambda}{\lambda+\mu}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+试求随机变量 $W = \max\{X - Y, 0\}$ 的分布函数 $F_W(w)$．
+\end{examq}
+\begin{examans}
+首先由 (1) 可知，$\mathrm{P}(W = 0) = \mathrm{P}(X < Y) = \frac{\lambda}{\lambda+\mu}$。而对任一 $w > 0$，
+\[
+\mathrm{P}(W > w) = \mathrm{P}(X - Y > w) = \int_0^\infty \mathrm{P}(X > y + w)\mu\e^{-\mu y}\dd y = \int_0^\infty \mu\e^{-\lambda(y+w)-\mu y}\dd y = \frac{\mu}{\lambda+\mu}\e^{-\lambda w}.
+\]
+从而，分布函数 $F_W(w)$ 为\ExamNote{注意下式的完整性，不完整至少扣 1 分}
+\[
+F_W(w) = \begin{cases}
+0, & w < 0; \\[4pt]
+\dfrac{\lambda}{\lambda+\mu}, & w = 0; \\[8pt]
+1 - \dfrac{\mu}{\lambda+\mu}\e^{-\lambda w}, & w > 0.
+\end{cases}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+问 $Z$ 是否与示性变量 $I_{\{X < Y\}}$（亦即与随机事件 $\{X < Y\}$）独立？需写出证明过程．
+\end{examq}
+\begin{examans}
+独立。我们只需证明对任一 $z > 0$，事件 $\{Z > z\}$ 与 $\{X < Y\}$ 相互独立即可。由
+\[
+\mathrm{P}(X < Y, Z > z) = \mathrm{P}(z < X < Y) = \frac{\lambda}{\lambda+\mu}\e^{-(\lambda+\mu)z} = \mathrm{P}(X < Y) \cdot \mathrm{P}(Z > z),
+\]
+即知结论成立．\ExamNote{结论 2 分，证明过程 4 分}
+\end{examans}
+\end{enumerate}
+
+\section*{四、（20 分）}
+\begin{examq}
+设 $X_1, X_2, \cdots, X_n$ 为抽自总体 $X$ 的一组简单随机样本，且 $X$ 的概率密度函数为 $f(x; \theta) = -\theta^x \ln\theta \cdot I_{(0,\infty)}(x)$，其中 $0 < \theta < 1$ 为一未知参数．
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+试求 $\theta$ 的矩估计 $\hat{\theta}$．
+\end{examq}
+\begin{examans}
+由于总体期望\ExamNote{本大题每小题 5 分}
+\[
+\mathrm{E}X = \int_0^\infty -x\theta^x \ln\theta\dd x = -\frac{1}{\ln\theta},
+\]
+可知 $\theta$ 的矩估计 $\hat{\theta} = \exp\{-1/\overline{X}\}$，其中 $\overline{X}$ 为样本均值．
+\end{examans}
+
+\item
+\begin{examq}
+试求 $h(\theta) = (\ln\theta)^{-1}$ 的最大似然估计 $\hat{h}$．
+\end{examq}
+\begin{examans}
+先求 $\theta$ 的最大似然估计。由似然函数 $L(\theta) = -\theta^{\sum_{i=1}^n X_i}(\ln\theta)^n$\ExamErrata{原文漏写因子 $(-1)^n$，应为 $L(\theta) = (-\ln\theta)^n \theta^{\sum_{i=1}^n X_i}$}知对数似然函数为
+\[
+l(\theta) = -\ln\theta \sum_{i=1}^n X_i - n\ln\ln\theta.
+\]
+\ExamErrata{因 $0 < \theta < 1$ 故 $\ln\theta < 0$，且原式整体符号有误（实为 $-l(\theta)$）；应为 $l(\theta) = \ln\theta \sum_{i=1}^n X_i + n\ln(-\ln\theta)$}\par
+令
+\[
+\frac{\partial l}{\partial\theta} = -\frac{1}{\theta}\sum_{i=1}^n X_i - \frac{n}{\theta\ln\theta} = 0,
+\]
+\ExamErrata{承上式整体符号有误，应为 $\frac{\partial l}{\partial\theta} = \frac{1}{\theta}\sum_{i=1}^n X_i + \frac{n}{\theta\ln\theta} = 0$，不影响驻点方程}\par
+再化简可得 $\overline{X} + \frac{1}{\ln\theta} = 0$。由此可知，$\theta$ 的最大似然估计也为 $\exp\{-1/\overline{X}\}$。从而，$h(\theta) = (\ln\theta)^{-1}$ 的最大似然估计 $\hat{h} = -\overline{X}$．
+\end{examans}
+
+\item
+\begin{examq}
+上一小题中，估计量 $\hat{h}$ 是否为无偏估计？证明你的结论．
+\end{examq}
+\begin{examans}
+为无偏估计。这是因为由 (1) 和 (2) 可知，
+\[
+\mathrm{E}[\hat{h}] = -\mathrm{E}[\overline{X}] = -\mathrm{E}X = (\ln\theta)^{-1}.
+\]
+\end{examans}
+
+\item
+\begin{examq}
+试求常数 $b > 0$，使得对任一实数 $x$，均有
+\[
+\lim_{n\to\infty} \mathrm{P}\!\left(\frac{\sqrt{n}\bigl(\hat{h} - (\ln\theta)^{-1}\bigr)}{b} \le x\right) = \Phi(x)
+\]
+成立，其中 $\Phi(\cdot)$ 为标准正态分布函数．
+\end{examq}
+\begin{examans}
+由独立同分布场合下的中心极限定理（或 Lindeberg-L\'evy CLT）可知 $b = \sqrt{\mathrm{Var}(X)}$。而由
+\[
+\mathrm{E}[X^2] = \int_0^\infty -x^2 \theta^x \ln\theta\dd x = \frac{2}{\ln^2\theta}
+\]
+及 (1) 可知，$\mathrm{Var}(X) = 1/(\ln^2\theta)$。故 $b = -(\ln\theta)^{-1}$．
+\end{examans}
+\end{enumerate}
+
+\section*{五、（14 分）}
+\begin{examq}
+从甲乙两班中随机抽取部分同学，获得他们的《概率论与数理统计》期末考试成绩如下：
+\begin{center}
+\begin{tabular}{c|*{13}{c}}
+甲 & 85 & 72 & 94 & 69 & 88 & 87 & 64 & 74 & 63 & 86 & 99 & 91 & 82 \\ \hline
+乙 & 93 & 96 & 70 & 82 & 71 & 99 & 84 & 95 & 78 & 68 & 77 & 88 &
+\end{tabular}
+\end{center}
+假设甲班和乙班的学生成绩独立地分别服从 $N(\mu_1, 195)$ 和 $N(\mu_2, 120)$ 分布，其中 $\mu_1, \mu_2$ 均未知．
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+在显著性水平 $\alpha = 0.05$ 下，对如下检验问题做出决策：
+\[
+H_0 : \mu_1 = \mu_2 \longleftrightarrow H_1 : \mu_1 - \mu_2 = -1.8.
+\]
+\end{examq}
+\begin{examans}
+首先通过计算可以得到两班成绩的样本均值分别为 $\bar{x} = 81.0769,\ \bar{y} = 83.4167$。在原假设 $H_0$ 成立条件下，检验统计量\ExamNote{本大题每小题 7 分}
+\[
+T = \frac{\bar{x} - \bar{y}}{\sqrt{\dfrac{195}{13} + \dfrac{120}{12}}} = \frac{\bar{x} - \bar{y}}{5} \sim N(0, 1).
+\]
+故在显著性水平 $\alpha = 0.05$ 下，拒绝域为 $T < -u_{0.05} = -1.645$。代入数值后计算可得 $T = -0.4679 > -1.645$，从而我们应接受 $H_0$．
+\end{examans}
+
+\item
+\begin{examq}
+在 $H_1$ 成立条件下计算上述检验的功效函数值．
+\end{examq}
+\begin{examans}
+在备择假设 $H_1$ 成立下，检验统计量 $T \sim N(-1.8, 1)$\ExamErrata{因 $T = (\bar{x} - \bar{y})/5$，在 $H_1 \colon \mu_1 - \mu_2 = -1.8$ 下应为 $T \sim N(-0.36, 1)$；下文计算已按 $-1.8/5$ 正确处理}，故功效函数值为
+\begin{align*}
+\mathrm{P}_{H_1}(T < -u_{0.05}) &= \mathrm{P}_{H_1}\!\left(\frac{\bar{x} - \bar{y}}{5} < -u_{0.05}\right) \\
+&= \mathrm{P}_{H_1}\!\left(\frac{\bar{x} - \bar{y} + 1.8}{5} < \frac{1.8}{5} - 1.645\right) \\
+&= \Phi(-1.285) \\
+&= 1 - \Phi(1.285) \\
+&= 0.1.
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\par\medskip\noindent\textbf{附录}\quad 上分位数：$u_{0.025} = 1.96$，$u_{0.05} = 1.645$，$u_{0.1} = 1.285$，$u_{0.2} = 0.845$，$u_{0.3} = 0.525$，$t_{23}(0.05) = 1.7139$，$t_{23}(0.025) = 2.0687$，$t_{24}(0.05) = 1.7109$，$t_{24}(0.025) = 2.0639$，$\chi^2_{15}(0.05) = 24.996$，$\chi^2_{15}(0.95) = 7.261$，$\chi^2_{15}(0.10) = 22.307$，$\chi^2_{15}(0.90) = 8.547$．
+
+\end{document}

@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2022 年秋季学期贝叶斯分析期末试卷}
+
+\begin{enumerate}[label=\textbf{\chinese*、},leftmargin=*,itemsep=10pt]
+\item
+\begin{examq}
+（20 分）设 $X = (X_1, \dots, X_n)$ 为来自正态分布 $N(\theta, \sigma^2)$ 的简单样本，试求：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\theta, \sigma)$ 相互独立时的无信息先验；
+\item $(\theta, \sigma)$ 不相互独立时的无信息先验；
+\item $(\theta, \sigma)$ 的共轭先验。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设 $X_1, \dots, X_n$ 为来自二项总体 $B(1, \theta)$ 的简单样本，先验分布 $\pi$ 为 $\operatorname{Beta}(a, b)$，即 $\pi(\theta) = \frac{1}{B(a, b)}\theta^{a-1}(1 - \theta)^{b-1}$。试
+\begin{enumerate}[label=(\arabic*)]
+\item 求后验均值估计 $\hat{\theta}$，说明此估计相比于最大似然估计的合理性。
+\item 求 $\theta$ 的 $1 - \alpha$ 最大后验密度（HPD）可信区间。
+\item 证明 $\hat{\theta}$ 具有后验渐近正态性。\ExamErrata{此处“后验渐近正态性”通常指 $\theta$ 的后验分布具有渐近正态性，或指 $\hat{\theta}$ 的渐近正态性}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设 $X_1, \dots, X_n$ 为来自 $N(\theta, 1)$ 的简单样本，考虑假设检验问题 $H_0 : \theta = 0 \leftrightarrow H_1 : \theta \neq 0$。假定 $\theta$ 的先验密度为
+\[
+\pi(\theta) = \begin{cases}
+\dfrac{1}{2}, & \theta = 0 \\[6pt]
+\dfrac{1}{4}\e^{-|\theta|}, & \theta \neq 0
+\end{cases}
+\]
+试
+\begin{enumerate}[label=(\arabic*)]
+\item 求假设 $H_0$ 成立的后验概率，以及检验问题的贝叶斯因子。
+\item 记决策 $a_0$ 表示接受 $H_0$，$a_1$ 表示接受 $H_1$，两个决策的损失函数为
+\[
+L(\theta, a_0) = \begin{cases}
+0, & \theta = 0, \\
+1, & \theta \neq 0.
+\end{cases}
+\qquad
+L(\theta, a_1) = \begin{cases}
+2, & \theta = 0, \\
+0, & \theta \neq 0.
+\end{cases}
+\]
+求此时检验问题的贝叶斯解。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设 $X_1, \dots, X_n$ 为来自 $N(\theta, 1)$ 的简单样本，$\theta$ 的先验分布为 $N(0, \tau^2)$。考虑假设检验问题 $H_0 : \theta \le 0 \leftrightarrow H_1 : \theta > 0$。损失函数取为 0--1 损失。则
+\begin{enumerate}[label=(\arabic*)]
+\item 求贝叶斯决策 $\delta$。
+\item 证明贝叶斯风险 $R_\pi(\delta)$ 为
+\[
+R_\pi(\delta) = 2 \int_{\theta > 0} \Phi(-\sqrt{n}\theta)\pi(\theta)\dd\theta
+\]
+其中 $\pi(\cdot)$ 表示 $\theta$ 的先验分布 $N(0, \tau^2)$ 的密度。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）考虑回归模型
+\[
+y_i = \beta_1 x_{i1} + \cdots + \beta_p x_{ip} + e_i = x_i' \beta + e_i, \quad i = 1, \dots, n
+\]
+其中 $\sum_{i=1}^n y_i = 0$，$\sum_{i=1}^n x_{ij} = 0$，$\sum_{i=1}^n x_{ij}^2 = n$，$j = 1, \dots, p$。$e_1, \dots, e_n$ 为独立同分布的 $N(0, \sigma^2)$ 误差。假设 $\beta = (\beta_1, \dots, \beta_p)$ 是可交换的参数，有如下 Spike-and-slab 分层先验：
+\begin{align*}
+\beta_j \mid \gamma, \tau^2 &\sim \gamma N(0, \tau^2 \sigma^2) + (1 - \gamma) N(0, 0.0001) \\
+\tau^2 &\sim IG(0.5, 0.5), \quad \text{for } j = 1, \dots, p \\
+\sigma^2 &\sim IG(0.5, 0.5) \\
+\gamma &\sim B(1, \pi_0)
+\end{align*}
+\ExamErrata{原文写为 $\beta_j \mid \gamma, \tau^2$ 且 $\tau^2 \sim IG(0.5, 0.5),\ \text{for } j = 1, \dots, p$，右端含 $\sigma^2$ 且 $\tau^2$、$\gamma$ 未标下标 $j$（疑指 $\beta_j \mid \gamma, \tau^2, \sigma^2$，且 $\tau^2$ 或应为 $\tau_j^2$，或为公共超参数时无需 $\text{for } j = 1, \dots, p$）}其中 $IG(a, b)$ 表示逆伽马分布，密度为 $\frac{b^a}{\Gamma(a)} x^{-a-1} \exp\!\left(-\frac{b}{x}\right)$。试
+\begin{enumerate}[label=(\arabic*)]
+\item 写出参数 $\beta, \sigma^2, \gamma, \tau^2$ 的全条件分布。
+\item 写出 WinBUGS 程序代码。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,418 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\usepackage{dsfont}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2023 年多元统计分析（A）期末试卷}
+
+\begin{enumerate}[label=\arabic*.,itemsep=6pt]
+\item
+\begin{examq}
+法国 Decastar 巡回赛是世界上最大的国际田联十项全能（decathlon）赛事，比赛次序如下：
+\begin{quote}\vspace{-3pt}
+第一天：100 米，跳远，铅球，跳高，400 米；\\
+第二天：100 米栏，铁饼，撑杆跳，标枪，1500 米。
+\vspace{-3pt}\end{quote}
+其中径赛跑步类以时间度量成绩（单位：秒，时间值越小越好），田赛包括跳跃和投掷项目，以高度或距离度量成绩（单位：米，值越大越好）。对 2004 年该赛事前 13 名运动员 10 项成绩的\textbf{相关系数}矩阵做主成分分析，前两个主成分 PC1 和 PC2 的载荷（即主成分方向）如下表所示
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & 100 米 & 跳远 & 铅球 & 跳高 & 400 米 & 100 米栏 & 铁饼 & 撑杆跳 & 标枪 & 1500 米 \\
+\midrule
+PC1 & $0.48$ & $-0.37$ & $-0.20$ & $-0.19$ & $0.34$ & $0.50$ & $-0.31$ & $0.03$ & $-0.01$ & $-0.31$ \\
+PC2 & $0.03$ & $0.00$ & $-0.43$ & $0.27$ & $-0.33$ & $-0.20$ & $-0.19$ & $-0.53$ & $-0.33$ & $-0.40$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+请回答如下问题：
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\begin{enumerate}[label=(\alph*)]
+  \item 根据上述载荷，解释第一主成分 PC1 的含义。
+  \item 已知前两个主成分 PC1 和 PC2 的标准差分别为 $1.76, 1.42$，计算它们的累计方差贡献率。
+  \item 分析运动员的 PC 散点图（右图，数字代表运动员，大小代表名次），第一名（数字 1）的投掷类成绩如何（好、中、差）？他的 4 个径赛项目表现各如何（好、中、差）？最后一名（数字 13）有什么特点？
+  \item 跳高和撑杆跳是正相关还是负相关？图中跳远和 100 米方向相反说明了什么？1500 米作为径赛项目与其它径赛项目类似吗？简单解释原因。
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\scriptsize]
+  % 外框（数据范围：x ∈ [-3.46, 3.76], y ∈ [-3.24, 3.23]）
+  \draw[line width=0.5pt] (-3.46,-3.24) rectangle (3.76,3.23);
+  % 刻度与标签
+  \foreach \x in {-3,-2,-1,0,1,2,3} {
+    \draw[line width=0.5pt] (\x,-3.24) -- (\x,-3.42);
+    \node[below,inner sep=1.5pt] at (\x,-3.42) {\x};
+  }
+  \foreach \y in {-3,-2,-1,0,1,2,3} {
+    \draw[line width=0.5pt] (-3.46,\y) -- (-3.64,\y);
+    \node[left,inner sep=2pt,rotate=90,anchor=south] at (-3.72,\y) {\y};
+  }
+  \node[below,inner sep=1pt] at (0.15,-4.05) {PC1};
+  \node[rotate=90] at (-4.38,0) {PC2};
+  % 载荷箭头
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (1.45,0.09);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-1.665,0.00);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-0.90,-1.935);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-0.855,1.215);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (1.53,-1.485);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (2.25,-0.90);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-1.395,-0.855);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (0.135,-2.385);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-0.045,-1.485);
+  \draw[-{Straight Barb[length=4pt,width=4pt]},line width=0.45pt] (0,0) -- (-1.395,-1.80);
+  % 项目标签
+  \node[font=\tiny,anchor=south west,inner sep=1pt] at (1.30,0.13) {100米};
+  \node[font=\tiny,anchor=south east,inner sep=1pt] at (-1.68,0.03) {跳远};
+  \node[font=\tiny,anchor=north,inner sep=2pt] at (-0.95,-1.96) {铅球};
+  \node[font=\tiny,anchor=south,inner sep=1.5pt] at (-0.92,1.22) {跳高};
+  \node[font=\tiny,anchor=north,inner sep=1.5pt] at (1.55,-1.52) {400米};
+  \node[font=\tiny,anchor=north,inner sep=1.5pt] at (2.22,-0.94) {100米栏};
+  \node[font=\tiny,anchor=north,inner sep=1.5pt] at (-1.45,-0.87) {铁饼};
+  \node[font=\tiny,anchor=north,inner sep=1.5pt] at (0.13,-2.42) {撑杆跳};
+  \node[font=\tiny,anchor=north,inner sep=1.5pt] at (-0.08,-1.52) {标枪};
+  \node[font=\tiny,anchor=north east,inner sep=1.5pt] at (-1.30,-1.84) {1500米};
+  % 13 名运动员散点编号
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-1.42,-1.38) {1};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-2.68,-1.61) {2};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-2.71,-0.07) {3};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (0.26,-1.40) {4};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (0.81,-1.00) {5};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-1.17,0.95) {6};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-0.79,2.58) {7};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (-1.38,1.54) {8};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (2.24,0.06) {9};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (0.88,-1.37) {10};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (0.68,0.59) {11};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (2.05,2.22) {12};
+  \node[font=\scriptsize\bfseries,inner sep=0pt] at (3.18,-1.24) {13};
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+\begin{examans}
+（仅供参考，允许其它合理的解释）key：径赛用时越小越好，田赛项目成绩越大越好。
+\begin{enumerate}[label=(\alph*)]
+  \item $\mathrm{PC1} =$ 除撑杆跳和标枪之外其它项目的总评。\\
+  或 $\mathrm{PC1}$ 代表整体运动能力。\\
+  或 $\mathrm{PC1} =$ 短跑 $-$ 投掷 $=$ 速度 $-$ 力量（允许其它合理的说法）。
+  \item 方差贡献率：\\
+  $\mathrm{PC1}$：$76^2 / 10 = 0.30976$；\ExamErrata{原文漏印“$1.$”，应为 $1.76^2 / 10 = 0.30976$。} $\mathrm{PC2} = 1.42^2 / 10 = 0.20164$。累计：$0.30976 + 0.20164 = 0.5114$。
+  \item 第一名投掷类成绩较好。100 米较好，1500 米很差，400 米中等（与 1 方向垂直）。100 米栏较好或中等（与 1 方向负相关或接近垂直）。\\
+  最后一名的短跑成绩、跳高、跳远成绩比较差，其它项目（投掷和 1500 米）成绩都一般，他没有特别突出的项目。
+  \item 跳高和撑杆跳负相关，前者对腿部力量要求高，后者对上肢力量要求高。\\
+  100 米用时和跳远距离负相关，这说明跑得越快，跳得越远。\\
+  1500 米与其它短跑项目接近正交（不相似），前者要求体能和耐力，后者要求速度和爆发力。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+国际天文学联合会于 2006 年将冥王星（Pluto）移除了太阳系九大行星之列，这主要是因为此前冥王星的质量被错误地高估了。冥王星所属的柯伊伯带（Kuiper）在太阳系的外围，聚集了大量小行星和彗星，有观点认为即使在该区域内冥王星在若干指标上也不是很突出，冥王星的降级在某种意义上说明了星体类型的定义不是一件容易的事情。一项研究收集了柯伊伯带 10 个较大行星（包含冥王星）的 5 个指标：
+\begin{quote}\vspace{-3pt}
+Brightness：校正距离后的亮度；Albedo：光反射率；Distance：轨道与太阳之间最远的距离；Diameter：星体直径；Year：发现年份（年份越早代表越容易被发现。冥王星被发现于 1930 年，其它行星在 2003 年左右被发现）。
+\vspace{-3pt}\end{quote}
+假设两因子模型，基于\textbf{相关系数}矩阵得到因子载荷的极大似然估计如下：
+
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+变量 & Brightness & Albedo & Diameter & Distance & Year \\
+\midrule
+因子 $F_1$ & $0.99$ & $0.97$ & $0.81$ & $0.12$ & $-0.39$ \\
+因子 $F_2$ & $0.00$ & $0.12$ & $-0.58$ & $0.42$ & $0.87$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 请解释两个因子的含义。
+  \item 试计算各个变量的特殊方差。两因子模型对哪个或哪些变量拟合较差？
+  \item 总方差等于多少？试计算因子 $F_1, F_2$ 分别解释总方差的比例及两者的累计方差解释比例。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（仅供参考，允许其它合理的解答）
+\begin{enumerate}[label=(\alph*)]
+  \item $F_1 := \text{Brightness} + \text{Albedo} + \text{Diameter} - 0.39 \times \text{Year}$ 代表光亮度。\\
+  $F_2 = 0.87 \times \text{Year} + 0.42 \times \text{Distance} - 0.58 \times \text{Diameter}$，$F_2$ 大致代表距离。
+  \item $\text{uniqueness} = 1 - \text{载荷行平方和}$，例如 Brightness 的特殊方差 $1 - 0.99^2 = 0.02$。
+  \begin{center}
+  \begin{tabular}{@{}cccccc@{}}
+  \toprule
+  变量 & Brightness & Albedo & Diameter & Distance & Year \\
+  \midrule
+  特殊方差 & $0.0199$ & $0.0447$ & $0.0075$ & \textcolor{red}{$0.8092$} & $0.0910$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  两因子模型对 Distance 拟合较差。
+  \item 总方差 $= 5$。两个因子的方差贡献：$F_1 = 2.7436$，$F_2 = 1.2841$。\\
+  方差解释/贡献率：$F_1 : 0.5487$，$F_2 : 0.2568$，累计：$0.806$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+聚合层次聚类方法在初始步骤将每个物件看作一个类，然后不断合并距离最小的类，其中两个类的单连结距离（single-linkage）定义为两个类元素之间距离的最小值。现假设 5 个物件 $a$--$e$ 的距离矩阵如下
+\[
+D = \bordermatrix{
+  & a & b & c & d & e \cr
+a & 0 & 1 & 3 & 4 & 4 \cr
+b & 1 & 0 & 2 & 3 & 5 \cr
+c & 3 & 2 & 0 & 3 & 5 \cr
+d & 4 & 3 & 3 & 0 & 2 \cr
+e & 4 & 5 & 5 & 2 & 0
+}
+\]
+试应用单连结聚合层次聚类方法进行聚类，画出树图。
+\end{examq}
+\begin{examans}
+解：$d_{ab} = 1$ 最小，首先合并 $a, b$。四个类 $(ab), c, d, e$ 的单连结距离矩阵：
+\[
+D = \bordermatrix{
+  & ab & c & d & e \cr
+ab & 0 & 2 & 3 & 4 \cr
+c  & 2 & 0 & 3 & 5 \cr
+d  & 3 & 3 & 0 & 2 \cr
+e  & 4 & 5 & 2 & 0
+}
+\]
+$d_{(ab)c} = 2$ 最小，合并 $(ab), c$，得到 3 个类：$(abc), d, e$，其（单连结）距离矩阵
+\[
+D = \bordermatrix{
+  & abc & d & e \cr
+abc & 0 & 3 & 4 \cr
+d   & 3 & 0 & 2 \cr
+e   & 4 & 2 & 0
+}
+\]
+最小距离 $d_{de} = 2$，合并得到两类 $(abc), (de)$，它们的单连结距离 $d_{(abc)(de)} = \min_{i=a,b,c;\,j=d,e} d_{ij} = 3$。
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=1.65cm,font=\scriptsize]
+  % 树图标题
+  \node[font=\footnotesize\bfseries] at (2.8,3.28) {Cluster Dendrogram};
+  % Height 纵轴（1.0 到 3.0）
+  \draw[line width=0.5pt] (0,1.0) -- (0,3.0);
+  \foreach \h in {1.0,1.5,2.0,2.5,3.0} {
+    \draw[line width=0.5pt] (0,\h) -- (-0.12,\h);
+    \node[left,inner sep=2pt,rotate=90,anchor=south] at (-0.20,\h) {\h};
+  }
+  \node[rotate=90] at (-0.75,2.0) {Height};
+  % 树状连线（叶节点：C=0.6, A=1.8, B=2.8, D=4.0, E=5.0）
+  \draw[line width=0.5pt] (1.8,0.8) -- (1.8,1.0) -- (2.8,1.0) -- (2.8,0.8);
+  \draw[line width=0.5pt] (0.6,1.8) -- (0.6,2.0) -- (2.3,2.0) -- (2.3,1.0);
+  \draw[line width=0.5pt] (4.0,1.8) -- (4.0,2.0) -- (5.0,2.0) -- (5.0,1.8);
+  \draw[line width=0.5pt] (1.45,2.0) -- (1.45,3.0) -- (4.5,3.0) -- (4.5,2.0);
+  % 叶节点标签
+  \node[rotate=90,anchor=east,inner sep=2pt] at (0.6,1.76) {C};
+  \node[rotate=90,anchor=east,inner sep=2pt] at (1.8,0.76) {A};
+  \node[rotate=90,anchor=east,inner sep=2pt] at (2.8,0.76) {B};
+  \node[rotate=90,anchor=east,inner sep=2pt] at (4.0,1.76) {D};
+  \node[rotate=90,anchor=east,inner sep=2pt] at (5.0,1.76) {E};
+  % 底部说明
+  \node[align=center,font=\scriptsize] at (2.8,0.25) {as.dist(D)\\hclust (*, ``single'')};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+假设 $X$ 是 $n \times p$ 矩阵（行为样本，列为变量），假设 $\mathbf{u} \in \R^n$ 为 $n$ 个样本的某种重要性计分，$\mathbf{v} \in \R^p$ 为 $p$ 个变量的重要性计分，$\|\mathbf{u}\| = \|\mathbf{v}\| = 1$。假设存在非 $0$ 常数 $c_1, c_2$ 使得
+\[
+X\mathbf{v} = c_1 \mathbf{u}, \qquad X^\top \mathbf{u} = c_2 \mathbf{v},
+\]
+证明 $c_1 = c_2$，其最大值为 $X$ 的最大奇异值，并说明何时达到最大。
+\end{examq}
+\begin{examans}
+证明：
+
+由 $X\mathbf{v} = c_1 \mathbf{u}$，左乘 $\mathbf{u}^\top$ 得 $\mathbf{u}^\top X \mathbf{v} = c_1 \mathbf{u}^\top \mathbf{u} = c_1$。
+
+由 $X^\top \mathbf{u} = c_2 \mathbf{v} \Rightarrow \mathbf{v}^\top X^\top \mathbf{u} = c_2 \mathbf{v}^\top \mathbf{v} = c_2$，即 $\mathbf{u}^\top X \mathbf{v} = c_2$，所以 $c_1 = c_2$。
+
+应用 Cauchy--Schwarz 不等式及二次型的极大值定理，得
+\[
+c_1 = c_2 = \mathbf{u}^\top X \mathbf{v} \le \sqrt{\mathbf{u}^\top \mathbf{u} \cdot \mathbf{v}^\top X^\top X \mathbf{v}} = \sqrt{\lambda_{\max}(X^\top X)} = \text{最大奇异值}.
+\]
+\ExamErrata{此处第二处“$=$”应为“$\le$”；且原解答未写出达到最大值的条件：当 $\mathbf{v}$ 与 $\mathbf{u}$ 分别取 $X$ 的最大奇异值对应的右、左奇异向量（且配号使得 $c_1 = c_2 > 0$）时达到最大。}
+\end{examans}
+
+\item
+\begin{examq}
+假设 $W = (w_{ij})$ 是元素非负的 $n \times p$ 矩阵，$m = n + p$，$r = \rank(W)$。构造对称矩阵 $A$ 如下
+\[
+A_{m \times m} = \begin{pmatrix} 0 & W \\ W^\top & 0 \end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item 假设 $W$ 有奇异值分解 $W = U\Gamma V^\top$，其中 $\Gamma = \diag(\gamma_1, \dots, \gamma_r)$ 是 $r \times r$ 对角矩阵，$\gamma_1 \ge \dots \ge \gamma_r > 0$ 为 $W$ 的奇异值，$U, V$ 分别是 $n \times r$ 和 $p \times r$ 矩阵，满足 $U^\top U = V^\top V = I_r$。证明 $A$ 的所有非零特征根为 $\gamma_1 \ge \dots \ge \gamma_r > 0 > -\gamma_r \ge \dots \ge -\gamma_1$，且 $\begin{pmatrix} U \\ V \end{pmatrix}$ 和 $\begin{pmatrix} U \\ -V \end{pmatrix}$ 的各列分别为正特征根和负特征根对应的特征向量。
+  \item 记 $\mathds{1}_m = (1, \dots, 1)^\top \in \R^m$，度数向量 $\mathbf{d} = A\mathds{1}_m$，度数对角矩阵 $D = \diag(\mathbf{d}) > 0$。令拉普拉斯矩阵 $L = D - A$。对任何 $\mathbf{x} = (\mathbf{u}^\top, \mathbf{v}^\top)^\top \in \R^m$，其中 $\mathbf{u} = (u_1, \dots, u_n)^\top \in \R^n, \mathbf{v} = (v_1, \dots, v_p)^\top \in \R^p$，证明
+  \[
+  \mathbf{x}^\top L \mathbf{x} = \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^p w_{ij}(u_i - v_j)^2,
+  \]
+  \ExamErrata{此处多出系数 $\frac{1}{2}$，正确式为 $\sum_{i=1}^n \sum_{j=1}^p w_{ij}(u_i - v_j)^2$。}
+  由此说明 $L$ 是非负定矩阵，且最小特征根为 $0$，$\mathds{1}_m$ 是对应的特征向量。
+  \item 记号同 (b)，令无符号拉普拉斯矩阵 $Q = D + A$，证明 $Q$ 是非负定矩阵，最小特征根为 $0$，特征向量为 $(\mathds{1}_n^\top, -\mathds{1}_p^\top)^\top$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+证明：
+\begin{enumerate}[label=(\alph*)]
+  \item 由 $W = U\Gamma V^\top \Rightarrow WV = U\Gamma,\ W^\top U = V\Gamma$，所以
+  \[
+  \begin{pmatrix} 0 & W \\ W^\top & 0 \end{pmatrix} \begin{pmatrix} U \\ V \end{pmatrix} = \begin{pmatrix} WV \\ W^\top U \end{pmatrix} = \begin{pmatrix} U\Gamma \\ V\Gamma \end{pmatrix} = \begin{pmatrix} U \\ V \end{pmatrix} \Gamma,
+  \]
+  这说明 $\begin{pmatrix} U \\ V \end{pmatrix}$ 各列是特征根 $\Gamma$ 的特征向量。类似地，
+  \[
+  \begin{pmatrix} 0 & W \\ W^\top & 0 \end{pmatrix} \begin{pmatrix} U \\ -V \end{pmatrix} = \begin{pmatrix} -WV \\ W^\top U \end{pmatrix} = \begin{pmatrix} -U\Gamma \\ V\Gamma \end{pmatrix} = \begin{pmatrix} -U \\ V \end{pmatrix} \Gamma = \begin{pmatrix} U \\ -V \end{pmatrix} (-\Gamma),
+  \]
+  这说明 $\begin{pmatrix} U \\ -V \end{pmatrix}$ 各列是负特征根 $-\Gamma$ 的特征向量。\ExamNote{原解答未补证 $A$ 无其余非零特征根；实际上 $\rank(A) = 2\rank(W) = 2r$，故 $A$ 恰有上述 $2r$ 个非零特征根。}
+
+  \item[(c)] 记 $r_i = \sum_{j=1}^p w_{ij},\ c_j = \sum_{i=1}^n w_{ij}$ 分别为第 $i$ 行、第 $j$ 列的总和。$D_r = \diag(r_1, \dots, r_n),\ D_c = \diag(c_1, \dots, c_p),\ D = \diag(D_r, D_c)$，则
+  \begin{align*}
+  (\mathbf{u}^\top, \mathbf{v}^\top) \begin{pmatrix} D_r & W \\ W^\top & D_c \end{pmatrix} \begin{pmatrix} \mathbf{u} \\ \mathbf{v} \end{pmatrix}
+  &= \mathbf{u}^\top D_r \mathbf{u} + \mathbf{v}^\top D_c \mathbf{v} + 2\mathbf{u}^\top W \mathbf{v} \\
+  &= \sum_{i=1}^n r_i u_i^2 + \sum_{j=1}^p c_j v_j^2 + 2\sum_{i,j} w_{ij} u_i v_j \\
+  &= \sum_{i=1}^n \sum_{j=1}^p w_{ij} u_i^2 + \sum_{j=1}^p \sum_{i=1}^n w_{ij} v_j^2 + 2\sum_{i,j} w_{ij} u_i v_j \\
+  &= \sum_{i=1}^n \sum_{j=1}^p w_{ij}(u_i + v_j)^2 \ge 0.
+  \end{align*}
+  对任何 $\mathbf{x}$ 成立，所以 $Q$ 是正定矩阵\ExamErrata{应为“非负定矩阵”（半正定矩阵）。}，取所有 $u_i = 1, v_j = -1$，上式为 $0$，所以 $0$ 是最小特征根（特征向量可取为 $(\mathds{1}_n^\top, -\mathds{1}_p^\top)^\top$）。
+
+  \item[(b)] 证明与 (c) 类似，不同的是交叉项前面为负号，$0$ 特征根的特征向量为 $\mathds{1}_m$。
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+假设 $W_{p \times p} \sim W_p(n)$, $n \ge p$, $\mathbf{x}_{p \times 1} \sim N_p(\mathbf{0}, I_p)$，且 $W$ 与 $\mathbf{x}$ 独立。试证明
+\[
+\frac{|W|}{|W + \mathbf{x}\mathbf{x}^\top|} \sim \operatorname{Beta}\!\left(\frac{n - p + 1}{2}, \frac{p}{2}\right),
+\]
+其中 $|A|$ 表示方阵 $A$ 的行列式，$\operatorname{Beta}(\alpha, \beta)$ 代表参数为 $\alpha > 0, \beta > 0$ 的 beta 分布。
+\end{examq}
+\begin{examans}
+证明：因为 $|I_p + A_{p \times q} B_{q \times p}| = |I_q + BA|$，所以
+\[
+\frac{|W|}{|W + \mathbf{x}\mathbf{x}^\top|}
+= \frac{|W|}{|W|\,|I_p + W^{-1}\mathbf{x}\mathbf{x}^\top|}
+= \frac{|W|}{|W|(1 + \mathbf{x}^\top W^{-1}\mathbf{x})}
+= \frac{1}{1 + \mathbf{x}^\top W^{-1}\mathbf{x}}.
+\]
+记 $y = \mathbf{x}^\top \mathbf{x} / \mathbf{x}^\top W^{-1}\mathbf{x}$，因为 $y \mid \mathbf{x} \sim \chi^2_{n-p+1}$，该分布与 $\mathbf{x}$ 无关，所以 $y \sim \chi^2_{n-p+1}$ 且 $y \perp\!\!\!\perp \mathbf{x}$，进而 $y \perp\!\!\!\perp \mathbf{x}^\top \mathbf{x}$，而 $\mathbf{x}^\top \mathbf{x} \sim \chi^2_p$，所以
+\[
+\frac{1}{1 + \mathbf{x}^\top W^{-1}\mathbf{x}}
+= \frac{1}{1 + \mathbf{x}^\top \mathbf{x} / y}
+= \frac{y}{y + \mathbf{x}^\top \mathbf{x}}
+\sim \frac{\chi^2_{n-p+1}}{\chi^2_{n-p+1} + \chi^2_p}
+\sim \operatorname{Beta}\!\left(\frac{n - p + 1}{2}, \frac{p}{2}\right).
+\]
+其中最后用到了事实：若 $\xi \sim \chi^2_m,\ \eta \sim \chi^2_n,\ \xi \perp\!\!\!\perp \eta$，则 $\xi / (\xi + \eta) \sim \operatorname{Beta}(m/2, n/2)$。
+\end{examans}
+\end{enumerate}
+
+\end{document}

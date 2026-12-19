@@ -1,0 +1,169 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2025 年春季学期近世代数期末试卷}
+
+$\mathbb{Z}$ 总表示整数环。设 $p$ 为素数，$\mathbb{Z}_p$ 表示 $p$ 元域。
+
+\begin{enumerate}
+\item
+\begin{examq}
+确定环 $\mathbb{R}[x]/((x^3 - 1)^3)$ 的全部素理想和极大理想。
+\end{examq}
+\item
+\begin{examq}
+找到所有环同态 $\varphi : \mathbb{Z} \to \mathbb{Z}_{20}$。
+\end{examq}
+\item
+\begin{examq}
+设 $t_1, \dots, t_n \in \mathbb{R}$ 两两不同，$a_1, \dots, a_n \in \mathbb{R}$。令 $I_i = (x - t_i)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 验证：$I_i + I_j = \mathbb{R}[x], \forall i \neq j$。
+\item 计算 $\bigcap_{i=1}^n I_i$。
+\item 求证：存在多项式 $f(x)$，满足 $\deg f \leqslant n - 1$，$f(t_i) = a_i$，$\forall 1 \leqslant i \leqslant n$。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+计算 $\mathbb{Z}[\sqrt{-3}]$ 的所有单位（unit）。判断在这个环中，$2$ 是否可约，是否是素元。
+\end{examq}
+\item
+\begin{examq}
+记 $\xi_5 = \exp \frac{2\pi i}{5}$。设 $K = \mathbb{Q}(\lambda + \lambda^{-1})$\ExamErrata{原文前面定义 $\xi_5$，此处及下文疑将 $\xi_5$ 误写为 $\lambda$}，$L = \mathbb{Q}(\lambda)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 计算 $[L : \mathbb{Q}]$，计算 $\lambda$ 在 $\mathbb{Q}$ 上的极小多项式。
+\item 计算 $L : K$\ExamErrata{疑指扩域次数 $[L : K]$}，计算 $\lambda$ 在 $K$ 上的极小多项式。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item 计算 $x^8 - 1$ 在 $\mathbb{Q}[x]$ 中的所有不可约因子。
+\item 计算 $x^8 - 1$ 在 $\mathbb{Z}_3[x]$ 中的所有不可约因子。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+证明 $f(x) = x^3 + 9x + 6$ 在 $\mathbb{Q}[x]$ 中不可约。设 $u$ 为 $f$ 的某个根。计算 $1 + u$ 在 $\mathbb{Q}(u)$ 中的逆，写成 $\{1, u, u^2\}$ 的线性组合。
+\end{examq}
+\item
+\begin{examq}
+设域 $K$ 上不可约多项式 $f(x)$ 的次数为 $n \geqslant 1$。考虑任意非零多项式 $g(x) \in K[x]$。设 $h(x)$ 为 $f(g(x))$ 的某个不可约因子，求证 $h$ 的次数一定被 $n$ 整除。
+\end{examq}
+\item
+\begin{examq}
+设 $R$ 为含幺交换环。证明：如下命题等价。
+\begin{enumerate}[label=(\arabic*)]
+\item $R$ 只有一个极大理想。
+\item 若 $M$ 为 $R$ 中所有非单位元素构成的集合，则 $M$ 是一个理想。
+\item $R$ 中存在极大理想 $M$，使得对任意的 $m \in M$，$1 + m$ 是单位。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+设 $f(x, y)$ 是域 $K$ 上非零不可约多项式。
+\begin{enumerate}[label=(\arabic*)]
+\item 视 $f(x, y) \in K(y)[x]$。证明：在环 $K(y)[x]$ 中，$f(x, y)$ 要么是单位（unit），要么仍是不可约的。
+\item 考虑非零多项式 $g(x, y) \in K[x, y]$，且设 $g(x, y)$ 不被 $f(x, y)$ 整除。求证：$f(x, y) = g(x, y) = 0$ 在 $K$ 中至多只有有限多组解。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}

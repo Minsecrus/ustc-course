@@ -1,0 +1,148 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{2019 年春季学期概率论期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+袋中有编号为 $1, 2, 3, 4, 5$ 的五个小球，从中任取三个球，用 $X$ 表示取出的球中编号\ExamErrata{原文漏字，疑为“最大编号”、“最小编号”或“中间的编号”等}. 指出概率空间并求其上随机变量 $X$ 的分布列.
+\end{examq}
+
+\item
+\begin{examq}
+阿里巴巴全球数学竞赛分析、几何、代数、计算四个组别参赛人数比例分别为 $20\%$、$20\%$、$30\%$、$30\%$，每个组别决赛获奖概率分别为 $1\%$、$1\%$、$2\%$、$2\%$. 若随机挑一个参赛者（每人只能参加一个组别），发现他获奖，问他来自分析组概率多大？
+\end{examq}
+
+\item
+\begin{examq}
+微信朋友圈单位时间分享的讯息条数服从参数为 $\lambda$ 泊松分布，若在相邻时间间隔内新增讯息条数是相互独立的，求在两个单位的时间间隔内发现 $k$ 条讯息的概率.
+\end{examq}
+
+\item
+\begin{examq}
+$X, Y$ 为离散随机变量，均值为零，方差为 $1$，协方差为 $\rho$，证明
+\[
+\mathbb{E}(\max\{|X|, |Y|\}) \le \sqrt{1 + \sqrt{1 - \rho^2}}.
+\]
+\end{examq}
+
+\item
+\begin{examq}
+$X, Y, Z$ 为整数值随机变量，服从相同的分布，若 $X$ 与 $Y$ 独立，并且 $XY$ 与 $Z$ 同分布. 试回答
+\begin{enumerate}[label={(\arabic*)}]
+\item 当 $Z$ 取有限多个值时，找出所有符合条件的非平凡分布.
+\item 当 $Z$ 可能取无限多个值时，(1) 中结论是否成立？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+直线上简单随机游动 $S_n = \sum_{i=1}^{n} X_k$\ExamErrata{求和下标为 $i$ 而被加项为 $X_k$，应为 $X_i$}，$S_0 = 0$，这里 $P(X_1) = p$\ExamErrata{漏写“$=1$”，应为 $P(X_1 = 1) = p$}，$P(X_1 = -1) = 1 - p$，$0 < p < 1$. 试计算：
+\begin{enumerate}[label={(\arabic*)}]
+\item 协方差 $\operatorname{Cov}(S_m, S_n)$;
+\item 当 $Y$ 服从参数为 $p$ 的几何分布且与 $\{X_k\}$ 独立时，方差 $\operatorname{Var}(S_Y)$;
+\item 对正整数 $k$，$S_{n+k}$ 关于 $S_n$ 的条件分布列 $f_{S_{n+k}|S_n}$ 与条件期望 $\mathbb{E}(S_{n+k}|S_n)$;
+\item $P(S_1 \ge -1, S_2 \ge -1, \dots, S_{2n-2} \ge -1, S_{2n-1} = -1).$
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\end{document}
