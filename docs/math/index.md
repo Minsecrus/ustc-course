@@ -81,10 +81,10 @@
 | :--- | :---: | :---: |
 | [复变函数（A/B）](/math/complex-functions/) | 4 | 2018–2022 |
 | [数学物理方程（A/B）](/math/equations-of-mathematical-physics/) | 10 | 2014–2021 |
-| [线性代数 A1](/math/linear-algebra-a1/) | 3 | 2014–2023 |
-| [线性代数 A2](/math/linear-algebra-a2/) | 5 | 2014–2026 |
-| [线性代数 B1](/math/linear-algebra-b1/) | 43 | 2008–2026 |
-| [线性代数 B2](/math/linear-algebra-b2/) | 2 | 2020–2023 |
+| [线性代数 A1](/math/linear-algebra-a1/) | 14 | 2014–2026 |
+| [线性代数 A2](/math/linear-algebra-a2/) | 15 | 2014–2026 |
+| [线性代数 B1](/math/linear-algebra-b1/) | 50 | 2008–2026 |
+| [线性代数 B2](/math/linear-algebra-b2/) | 8 | 2020–2025 |
 | [数学分析 A1](/math/mathematical-analysis-a1/) | 17 | 2015–2026 |
 | [数学分析 A2](/math/mathematical-analysis-a2/) | 23 | 2016–2026 |
 | [数学分析 A3](/math/mathematical-analysis-a3/) | 13 | 2016–2026 |

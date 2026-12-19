@@ -466,6 +466,8 @@ def fix_math(tex: str) -> str:
     s = re.sub(r'\\begin\{flalign(\*?)\}', r'\\begin{align\1}', s)
     s = re.sub(r'\\end\{flalign(\*?)\}', r'\\end{align\1}', s)
     s = re.sub(r'\\footnotemark(?:\[[^\]]*\])?', '', s)
+    s = re.sub(r'\\reflectbox\{\s*\$?\\ddots\$?\s*\}',
+               r'\\mathinner{\\raisebox{1pt}{.}\\mkern2mu\\raisebox{4pt}{.}\\mkern2mu\\raisebox{7pt}{.}}', s)
     # KaTeX lacks \bordermatrix: convert to a labeled array with a vertical/horizontal rule
     while '\\bordermatrix' in s:
         mb = re.search(r'\\bordermatrix\s*\{', s)

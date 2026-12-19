@@ -1,0 +1,206 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2023 年秋季学期线性代数 A2 期中试卷（一）}
+
+\textbf{说明：}需给出详细解答过程。结果需化简。禁止使用课本习题或其他参考书中的结论。
+
+\begin{enumerate}
+\item
+\begin{examq}
+设实二次型 $Q(x) = \displaystyle\sum_{1 \leqslant i < j \leqslant 4} (x_i + x_j)^2$，其中 $x = (x_1, x_2, x_3, x_4)^T$。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 求对称实方阵 $S$ 使得 $Q(x) = x^T S x$。
+\item 求 $\dfrac{Q(x)}{x^T x}$ 的取值范围。
+\item 求所有实数 $\lambda$，使得 $Q(x) \geqslant \lambda x_1^2$，$\forall x$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $S = \begin{pmatrix} 3 & 1 & 1 & 1 \\ 1 & 3 & 1 & 1 \\ 1 & 1 & 3 & 1 \\ 1 & 1 & 1 & 3 \end{pmatrix}$。\score{5}
+\item $S$ 的特征值 $2, 2, 2, 6$。$\dfrac{x^T S x}{x^T x}$ 的取值范围 $[2, 6]$。\score{5}
+\item $Q(x) \geqslant \lambda x_1^2 \Leftrightarrow S - \lambda E_{11}$ 半正定 $\Leftrightarrow \det(S - \lambda E_{11}) \geqslant 0 \Leftrightarrow \lambda \leqslant \dfrac{12}{5}$。\score{10}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设 $V = \{Q_A(x) = x^T A x \mid A \in \R^{2 \times 2}\}$，其中 $x = (x_1, x_2)^T$。\score{15}
+\begin{enumerate}[label=(\arabic*)]
+\item 求证：$V$ 在函数的加法、数乘运算下构成实线性空间。
+\item 设 $\rho : \R^{2 \times 2} \to V$，$A \mapsto Q_A(x)$。证明或否定 $\rho$ 是同构映射。
+\item 求 $V$ 的一个基，并给出任意 $Q_A(x)$ 在此基下的坐标。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item 验证运算封闭 + 八条性质。\score{5}
+\item $\rho$ 不是单射，故不是同构映射。\score{5}
+\item $Q_A$ 在基 $Q_1 = x_1^2$，$Q_2 = x_1 x_2$，$Q_3 = x_2^2$ 下坐标 $(a_{11}, a_{12} + a_{21}, a_{22})$。\score{5}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设实线性空间 $V = \{f \in \R[x] \mid \deg(f) \leqslant 2\}$，取定实数 $a_1 < a_2 < a_3$，记 $f_1 = (x - a_2)(x - a_3)$，$f_2 = (x - a_1)(x - a_3)$，$f_3 = (x - a_1)(x - a_2)$，$g_1 = 1$，$g_2 = x - a_1$，$g_3 = (x - a_1)(x - a_2)$。\score{20}
+\begin{enumerate}[label=(\arabic*)]
+\item 求证：$\{f_1, f_2, f_3\}$ 和 $\{g_1, g_2, g_3\}$ 都是 $V$ 的基。
+\item 求从 $\{f_1, f_2, f_3\}$ 到 $\{g_1, g_2, g_3\}$ 的过渡矩阵。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=(\arabic*)]
+\item $\dim V = 3$。设 $\lambda_1, \lambda_2, \lambda_3 \in \R$ 使得 $\lambda_1 f_1(x) + \lambda_2 f_2(x) + \lambda_3 f_3(x) = 0$。取 $x = a_1, a_2, a_3$，解得 $\lambda_1 = \lambda_2 = \lambda_3 = 0$。故 $f_1, f_2, f_3$ 线性无关。
+
+$(g_1\ g_2\ g_3) = (1\ x\ x^2)A$，$A$ 是单位上三角方阵，得 $g_1, g_2, g_3$ 线性无关。\score{10}
+\item 设 $(g_1(x)\ g_2(x)\ g_3(x)) = (f_1(x)\ f_2(x)\ f_3(x))P$。取 $x = a_1, a_2, a_3$，得
+\[
+\begin{pmatrix}
+1 & & \\
+1 & a_2 - a_1 & \\
+1 & a_3 - a_1 & (a_3 - a_1)(a_3 - a_2)
+\end{pmatrix}
+=
+\begin{pmatrix}
+d_1 & & \\
+& d_2 & \\
+& & d_3
+\end{pmatrix} P
+\]
+其中 $d_i = \prod_{j \neq i} (a_i - a_j)$。由此可得过渡矩阵 $P$。\score{10}
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+设实线性空间 $V$ 由所有 $\R \to \R$ 连续函数构成。$V$ 的子空间
+\[
+V_1 = \left\{ \sum_{k=0}^{2} a_k \sin^k x \;\middle|\; a_0, a_1, a_2 \in \R \right\}, \quad
+V_2 = \left\{ \sum_{k=0}^{2} a_k \cos^k x \;\middle|\; a_0, a_1, a_2 \in \R \right\}.
+\]
+分别求 $V_1 \cap V_2$ 和 $V_1 + V_2$ 的一个基。\score{15}
+\end{examq}
+\begin{examans}
+$V_1 = \Span(1, \sin x, \cos 2x)$，$V_2 = \Span(1, \cos x, \cos 2x)$。\score{5}
+
+设 $\lambda_1, \lambda_2, \lambda_3, \lambda_4 \in \R$ 使得 $\lambda_1 + \lambda_2 \sin x + \lambda_3 \cos x + \lambda_4 \cos 2x = 0$。取 $x = 0, \pi, \pm\frac{\pi}{2}$，解得 $\lambda_1 = \lambda_2 = \lambda_3 = \lambda_4 = 0$。故 $1, \sin x, \cos x, \cos 2x$ 线性无关。\score{5}
+
+$V_1 \cap V_2$ 有基 $\{1, \cos 2x\}$，$V_1 + V_2$ 有基 $\{1, \sin x, \cos x, \cos 2x\}$。\score{5}
+\end{examans}
+
+\item
+\begin{examq}
+设实线性空间 $V_0 = \{x \in \R^{n \times 1} \mid Ax = \mathbf{0}\}$，$V_1 = \{x \in \R^{n \times 1} \mid Ax = x\}$，其中 $A \in \R^{n \times n}$ 满足 $A^2 = A$。求证：$\R^{n \times 1} = V_0 \oplus V_1$。\score{15}
+\end{examq}
+\begin{examans}
+设 $\alpha \in V_0 \cap V_1$，则 $\alpha = A\alpha = \mathbf{0}$。\score{5}
+
+对于任意 $\alpha \in \R^{n \times 1}$，易验证 $\alpha - A\alpha \in V_0$，$A\alpha \in V_1$，故 $\alpha \in V_0 + V_1$。\score{5}
+
+综上，$\R^{n \times 1} = V_0 \oplus V_1$。\score{5}
+\end{examans}
+
+\item
+\begin{examq}
+设实线性空间 $V = \{f \in \R[x] \mid f(1) = f(2) = 0\}$。分别求 $V$ 和 $\R[x]/V$ 的一个基。\score{15}
+\end{examq}
+\begin{examans}
+$V = \{(x - 1)(x - 2)q(x) \mid p \in \R[x]\}$（原文如此）。$V$ 有基 $\{(x - 1)(x - 2)x^k \mid k \in \N\}$。\score{6}
+
+对于任意 $f \in \R[x]$，存在 $q, r \in \R[x]$，使得 $f(x) = (x - 1)(x - 2)q(x) + r(x)$ 并且 $\deg r(x) \leqslant 1$。即 $[f] = [r] = r_0[1] + r_1[x]$。故 $\R[x]/V$ 有基 $[1], [x]$。\score{9}
+\end{examans}
+\end{enumerate}
+
+\end{document}

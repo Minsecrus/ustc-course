@@ -1,0 +1,184 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2021 年秋季学期线性代数 A2 期中试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设实线性空间 $V$ 中向量 $\alpha_1, \alpha_2, \cdots, \alpha_n$ 线性无关，$n \geqslant 3$，求向量组 $S = \{\alpha_i - \alpha_j \mid 1 \leqslant i < j \leqslant n\}$ 的秩．
+\end{examq}
+\begin{examans}
+一方面，$\alpha_i - \alpha_j = (\alpha_1 - \alpha_j) - (\alpha_1 - \alpha_i)$．另一方面，若 $\lambda_2, \cdots, \lambda_n \in \R$ 使得
+\[
+\lambda_2(\alpha_1 - \alpha_2) + \cdots + \lambda_n(\alpha_1 - \alpha_n) = (\lambda_2 + \cdots + \lambda_n)\alpha_1 - \lambda_2\alpha_2 - \cdots - \lambda_n\alpha_n = \mathbf{0},
+\]
+则 $\lambda_2 = \cdots = \lambda_n = 0$．故 $\alpha_1 - \alpha_2, \cdots, \alpha_1 - \alpha_n$ 是 $S$ 的极大线性无关组．因此，$\rank(S) = n - 1$．
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设 $A = \begin{pmatrix} & I_{n-1} \\ 0 & \end{pmatrix}$．（1）证明：$V = \{X \in \R^{n \times n} \mid AX = X A^T\}$ 在矩阵的加法和数乘运算下构成实线性空间．（2）求 $V$ 的维数和一组基．
+\end{examq}
+\begin{examans}
+（1）略．（2）$V = \{X \mid x_{i+1,j} = x_{i,j+1},\ \forall i, j\}$，$X = \begin{pmatrix} t_1 & t_2 & \cdots & t_n \\ t_2 & \cdots & t_n & 0 \\ \vdots & \reflectbox{$\ddots$} & \reflectbox{$\ddots$} & \vdots \\ t_n & 0 & \cdots & 0 \end{pmatrix}$．$\dim V = n$．
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $A \in \R^{n \times n}$，$r = \rank(A)$，$U$ 是 $A$ 的行向量组生成的 $\R^n$ 的子空间，$V$ 是 $A$ 的列向量组生成的 $\R^n$ 的子空间．证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\dim U = \dim V = r$．
+\item $U = V$ 当且仅当存在可逆方阵 $P, Q$ 使得 $P A P^T = \begin{pmatrix} Q & O \\ O & O \end{pmatrix}$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $A = (\beta_1 \ \cdots \ \beta_r)\begin{pmatrix} \alpha_1^T \\ \vdots \\ \alpha_r^T \end{pmatrix}$，则 $\alpha_1, \cdots, \alpha_r$ 是 $U$ 的基，$\beta_1, \cdots, \beta_r$ 是 $V$ 的基．
+\item （$\Rightarrow$）若 $U = V$，则存在可逆方阵 $Q \in \R^{r \times r}$ 使得 $(\beta_1 \ \cdots \ \beta_r) = (\alpha_1 \ \cdots \ \alpha_r) Q$．把 $(\alpha_1 \ \cdots \ \alpha_r)$ 扩充为可逆方阵 $P^{-1}$，则 $P A P^T = \begin{pmatrix} Q & O \\ O & O \end{pmatrix}$．
+
+（$\Leftarrow$）设 $P^{-1} = (\gamma_1 \ \cdots \ \gamma_n)$．由 $A = (\gamma_1 \ \cdots \ \gamma_r) Q \begin{pmatrix} \gamma_1^T \\ \vdots \\ \gamma_r^T \end{pmatrix}$，得 $U = V = \operatorname{Span}(\gamma_1, \cdots, \gamma_r)$．
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）设 $V_1, V_2$ 都是 $\mathbb{F}$ 上线性空间 $V$ 的子空间，$W = V_1 \cap V_2$．证明：
+\[
+(V_1 + V_2)/W = (V_1/W) \oplus (V_2/W).
+\]
+\end{examq}
+\begin{examans}
+（i）$V_1/W$ 和 $V_2/W$ 都是 $(V_1 + V_2)/W$ 的子空间．（ii）$\forall \alpha \in V_1 + V_2$，$\alpha = v_1 + v_2 \Rightarrow [\alpha] = [v_1] + [v_2]$，其中 $v_i \in V_i$．即 $(V_1 + V_2)/W \subset (V_1/W) + (V_2/W)$．（iii）$[\alpha] \in (V_1/W) \cap (V_2/W) \Rightarrow \alpha \in V_1 \cap V_2 \Rightarrow [\alpha] = \mathbf{0}$．即 $(V_1/W) \cap (V_2/W) = \{\mathbf{0}\}$．
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）设实线性空间 $V = \{ax^2 + bx + c \mid a, b, c \in \R\}$，$x$ 是变元，$\mathcal{A} \in L(V)$ 分别把 $(x + 1)^2, (x + 2)^2, (x + 3)^2$ 映射成 $(x - 3)^2, (x - 2)^2, (x - 1)^2$．求 $\mathcal{A}$ 在 $V$ 的基 $x^2, x, 1$ 下的矩阵表示．
+\end{examq}
+\begin{examans}
+$\mathcal{A} : f(x) \mapsto f(x - 4)$．故 $A = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & -8 \\ 1 & -4 & 16 \end{pmatrix}$（原文如此）．
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）设实线性空间 $V = \{f(x)\e^{-x} \mid f \in \R[x],\ \deg f \leqslant n\}$，$x$ 是变元，$S = \{\alpha_0, \alpha_1, \cdots, \alpha_n\}$ 是 $V$ 的基，$\alpha_k = x^k \e^{-x},\ \forall k$，$S^*$ 是 $S$ 的对偶基，$\mathcal{A} \in L(V) : g(x) \mapsto g'(x)$，$\mathcal{A}^*$ 是 $\mathcal{A}$ 的伴随映射，$\sigma \in V^* : g \mapsto \int_0^{+\infty} g(x)\dd x$．
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$\mathcal{A}$ 是可逆变换．
+\item 求 $\sigma$ 在 $S^*$ 下的坐标．
+\item 求 $\mathcal{A}^*(\sigma)$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=（\arabic*）]
+\item 由 $\mathcal{A} : f(x)\e^{-x} \mapsto \bigl(f'(x) - f(x)\bigr)\e^{-x}$，得 $\mathcal{A} + \mathcal{I} : f(x)\e^{-x} \mapsto f'(x)\e^{-x}$．因此，$(\mathcal{A} + \mathcal{I})^n = \mathcal{O}$（原文如此），$\mathcal{A}^{-1} = -\sum_{k=1}^{n} C_n^k \mathcal{A}^{k-1}$（原文如此）．
+\item $\sigma$ 在 $S^*$ 下坐标 $= (\sigma(\alpha_0), \sigma(\alpha_1), \cdots, \sigma(\alpha_n)) = (0!, 1!, \cdots, n!)$．
+\item $\mathcal{A}^*(\sigma) : f(x)\e^{-x} \mapsto \sigma\bigl(\mathcal{A}(f(x)\e^{-x})\bigr) = -f(0)$．
+\end{enumerate}
+\end{examans}
+
+\item
+\begin{examq}
+（20 分）设 $V$ 是 $\mathbb{F}$ 上的线性空间，$\mathcal{A} \in L(V)$．证明：$V = \operatorname{Im} \mathcal{A} \oplus \operatorname{Ker} \mathcal{A}$ 当且仅当 $\mathcal{A}$ 在 $\operatorname{Im} \mathcal{A}$ 上的限制映射是一一映射．
+\end{examq}
+\begin{examans}
+记 $U = \operatorname{Im} \mathcal{A}$，$W = \operatorname{Ker} \mathcal{A}$．
+
+（$\Rightarrow$）（i）$\alpha \in U$ 使得 $\mathcal{A}\alpha = 0 \Rightarrow \alpha \in U \cap W = \{\mathbf{0}\}$．故 $\mathcal{A}|_U$ 是单射．（ii）$\forall \alpha \in \operatorname{Im} U$（原文如此），存在 $u \in U,\ w \in W$ 使得 $\alpha = \mathcal{A}(u + w) = \mathcal{A}u$．故 $\mathcal{A}|_U$ 是满射．
+
+（$\Leftarrow$）（i）$\forall \alpha \in V$，存在 $u \in U$ 使得 $\mathcal{A}\alpha = \mathcal{A}u \Rightarrow \alpha - u \in W$．故 $V = U + W$．（ii）$\forall \alpha \in U \cap W$，由 $\mathcal{A}|_U$ 可逆，$\mathcal{A}\alpha = \mathbf{0} \Rightarrow \alpha = \mathbf{0}$．即 $U \cap W = \{\mathbf{0}\}$．
+\end{examans}
+\end{enumerate}
+
+\end{document}

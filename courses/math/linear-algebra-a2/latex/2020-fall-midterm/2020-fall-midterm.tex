@@ -1,0 +1,192 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2020 年秋季学期线性代数 A2 期中试卷}
+
+\noindent 说明：第 1 题 10 分，第 2～7 题各 15 分，共 100 分．
+
+\begin{enumerate}
+\item
+\begin{examq}
+求 $\begin{pmatrix} x & x^2 & x^3 \\ x^2 & x^4 & x^6 \\ x^3 & x^6 & x^9 \end{pmatrix} \in \R[x]^{3 \times 3}$ 的模相抵标准形．
+\end{examq}
+\begin{examans}
+由初等模变换或者 $D_1 = x$，$D_2 = x^4(x - 1)$，$D_3 = x^{10}(x - 1)^3(x + 1)$，可得模相抵标准形为 $\diag\bigl(x,\ x^3(x - 1),\ x^6(x - 1)^2(x + 1)\bigr)$．
+\end{examans}
+
+\item
+\begin{examq}
+设复方阵 $A$ 满足 $d_A(x) = \varphi_A(x) = (x - x^3)^6$．求 $B = A^4$ 的特征多项式、最小多项式和初等因子组．
+\end{examq}
+\begin{examans}
+$A$ 的 Jordan 标准形为 $\diag\bigl(J_6(1), J_6(-1), J_6(0)\bigr)$，$A^4$ 的 Jordan 标准形为
+
+$\diag\bigl(J_6(1), J_6(1), J_2(0), J_2(0), 0, 0\bigr)$，初等因子组 $\{(x - 1)^6, (x - 1)^6, x^2, x^2, x, x\}$，$\varphi_B = x^6(x - 1)^{12}$，$d_B = x^2(x - 1)^6$．
+\end{examans}
+
+\item
+\begin{examq}
+设 $P = J_n(1)$ 是 $n$ 阶 Jordan 块．求复线性空间 $\C^{n \times n}$ 上的线性变换 $\mathcal{A}(X) = P^{-1} X P$ 的所有特征值及其对应的特征子空间．
+\end{examq}
+\begin{examans}
+$\mathcal{A}(X) = \lambda X\ (X \neq O)$ $\Rightarrow XP = \lambda PX$ $\Rightarrow (\lambda P - I)X = X(P - I)$ $\Rightarrow (\lambda P - I)^n X = X(P - I)^n = O$ $\Rightarrow \lambda = 1$ $\Rightarrow$ 特征值空间（原文如此）$= \{f(P) \mid f \in \C[x]\}$．
+\end{examans}
+
+\item
+\begin{examq}
+设 $n$ 阶复方阵 $A$ 的每行、每列都恰有一个非零元素．证明：存在可逆复方阵 $P$，使得 $P^{-1} A P$ 是对角阵．
+\end{examq}
+\begin{examans}
+$A$ 可置换相似成 $\diag(A_1, \cdots, A_k)$ 形式，每个 $A_i$ 形如
+\[
+\begin{pmatrix}
+ & a_1 & & \\
+ & & \ddots & \\
+ & & & a_{p-1} \\
+a_p & & &
+\end{pmatrix},
+\]
+$a_1, \cdots, a_p \neq 0$，其它元素都是 $0$．$A_i^p = (a_1 \cdots a_p) I \Rightarrow d_{A_i}$ 无重根 $\Rightarrow A_i$ 可相似成对角阵．故 $A$ 可相似成对角阵．
+\end{examans}
+
+\item
+\begin{examq}
+证明或否定：对于任意可逆实方阵 $A$，存在实方阵 $B$，使得 $A = B^3$．
+\end{examq}
+\begin{examans}
+结论正确．不妨设 $d_A = \varphi_A = p^n$，其中 $p \in \R[x]$ 不可约．
+
+情形 1：$p(x) = x - a$．$A$ 与 $J_n(a)$ 实相似．设 $C = J_n(\sqrt[3]{a})$，则 $C^3$ 与 $A$ 实相似，故存在实方阵 $B$ 使得 $B^3 = A$．
+
+情形 2：$p(x) = (x - w)(x - \bar{w})$，$w \notin \R$．$A$ 与 $\diag\bigl(J_n(w), J_n(\bar{w})\bigr)$ 复相似．设实方阵
+\[
+C = \begin{pmatrix}
+C_1 & E & & \\
+ & C_1 & \ddots & \\
+ & & \ddots & E \\
+ & & & C_1
+\end{pmatrix},
+\]
+其中 $E = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$，$C_1 = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$ 满足 $(a + b\ii)^3 = w$，则 $C$ 与 $\diag\bigl(J_n(a + b\ii), J_n(a - b\ii)\bigr)$ 复相似，$C^3$ 与 $A$ 复相似，进而 $C^3$ 与 $A$ 实相似．故存在实方阵 $B$ 使得 $B^3 = A$．
+\end{examans}
+
+\item
+\begin{examq}
+设 $\mathcal{D} : f(x) \mapsto f'(x)$ 是实线性空间 $V = \R[x]$ 上的微分变换，$U$ 是 $\mathcal{D}$-不变子空间．证明：若 $U \neq V$，则存在 $\alpha \in V$ 使得 $U = \{f(\mathcal{D})\alpha \mid f \in V\}$．
+\end{examq}
+\begin{examans}
+$\forall \alpha \in U$，$\operatorname{Span}(\alpha, \mathcal{D}\alpha, \cdots, \mathcal{D}^k \alpha) = \R_{k+1}[x]$，其中 $k = \deg \alpha$．若 $\max_{\alpha \in U} \deg \alpha = \infty$，则 $U = V$．否则，设 $\alpha \in U$ 使得 $\deg \alpha$ 最大，则 $U = \{f(\mathcal{D})\alpha \mid f \in V\}$．
+\end{examans}
+
+\item
+\begin{examq}
+设 $V$ 是数域 $\mathbb{F}$ 上的线性空间，$\mathcal{A}$ 是 $V$ 上的线性变换，$f, g \in \mathbb{F}[x]$ 互素．证明：
+\[
+\operatorname{Ker} f(\mathcal{A})g(\mathcal{A}) = \operatorname{Ker} f(\mathcal{A}) \oplus \operatorname{Ker} g(\mathcal{A}).
+\]
+\end{examq}
+\begin{examans}
+根据 Bezout 定理，存在 $u, v \in \mathbb{F}[x]$，使得 $uf + vg = \gcd(f, g) = 1$．
+
+易知 $\operatorname{Ker} f(\mathcal{A})$ 和 $\operatorname{Ker} g(\mathcal{A})$ 都是 $\operatorname{Ker} f(\mathcal{A})g(\mathcal{A})$ 的子空间．
+
+对任意 $\alpha \in \operatorname{Ker} f(\mathcal{A})g(\mathcal{A})$，有 $\alpha = \alpha_1 + \alpha_2$，其中 $\alpha_1 = u(\mathcal{A})f(\mathcal{A})\alpha \in \operatorname{Ker} g(\mathcal{A})$，$\alpha_2 = v(\mathcal{A})g(\mathcal{A})\alpha \in \operatorname{Ker} f(\mathcal{A})$．故 $\operatorname{Ker} f(\mathcal{A})g(\mathcal{A}) \subset \operatorname{Ker} f(\mathcal{A}) + \operatorname{Ker} g(\mathcal{A})$．
+
+特别，当 $\alpha \in \operatorname{Ker} f(\mathcal{A}) \cap \operatorname{Ker} g(\mathcal{A})$ 时，由 $\alpha_1 = \alpha_2 = 0$，得 $\alpha = 0$．
+
+综上，$V$（原文如此）$= \operatorname{Ker} f(\mathcal{A}) \oplus \operatorname{Ker} g(\mathcal{A})$．
+\end{examans}
+\end{enumerate}
+
+\end{document}

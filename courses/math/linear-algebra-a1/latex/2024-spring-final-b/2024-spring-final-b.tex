@@ -1,0 +1,294 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2024 年春季学期线性代数 A1 期末试卷（B 卷）}
+
+说明：需给出详细解答和证明过程，结果须化简．禁止引用课本习题或其他参考书中的结论．
+
+\section*{一、（15 分）}
+\begin{examq}
+求多项式矩阵
+\[
+\begin{pmatrix}
+1+x & 1+x^2 & 1+x^3 \\
+1+x^2 & 1+x^3 & 1+x^4 \\
+1+x^3 & 1+x^4 & 1+x^5
+\end{pmatrix}
+\]
+的 Smith 标准形．
+\end{examq}
+\begin{examans}
+作初等变换，
+\begin{align*}
+\begin{pmatrix}
+1+x & 1+x^2 & 1+x^3 \\
+1+x^2 & 1+x^3 & 1+x^4 \\
+1+x^3 & 1+x^4 & 1+x^5
+\end{pmatrix}
+&\xrightarrow{\text{行变换}}
+\begin{pmatrix}
+1+x & 1+x^2 & 1+x^3 \\
+x^2-x & x^3-x^2 & x^4-x^3 \\
+x^3-x^2 & x^4-x^3 & x^5-x^4
+\end{pmatrix} \\
+&\xrightarrow{\text{行变换}}
+\begin{pmatrix}
+1+x & 1+x^2 & 1+x^3 \\
+x^2-x & x^3-x^2 & x^4-x^3 \\
+0 & 0 & 0
+\end{pmatrix}
+\xrightarrow{\text{列变换}}
+\begin{pmatrix}
+1+x & 1-x & 1-x \\
+x^2-x & 0 & 0 \\
+0 & 0 & 0
+\end{pmatrix} \\
+&\xrightarrow{\text{列变换}}
+\begin{pmatrix}
+1+x & 1-x & 0 \\
+x^2-x & 0 & 0 \\
+0 & 0 & 0
+\end{pmatrix}
+\xrightarrow{\text{列变换}}
+\begin{pmatrix}
+2 & 1-x & 0 \\
+x^2-x & 0 & 0 \\
+0 & 0 & 0
+\end{pmatrix} \\
+&\xrightarrow{\text{行变换}}
+\begin{pmatrix}
+1 & 1-x & 0 \\
+0 & \frac{1}{2}x(x-1)^2 & 0 \\
+0 & 0 & 0
+\end{pmatrix}
+\xrightarrow{\text{列变换}}
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & x(x-1)^2 & 0 \\
+0 & 0 & 0
+\end{pmatrix}.
+\tag*{\textnormal{（15 分）}}
+\end{align*}
+\end{examans}
+
+\section*{二、（20 分）}
+\begin{examq}
+设实方阵 $A = \begin{pmatrix} 1 & -2 & 4 \\ -2 & -2 & -2 \\ 4 & -2 & 1 \end{pmatrix}$．
+\begin{enumerate}
+\item[(1)] 求 $A$ 的特征多项式与最小多项式；
+\item[(2)] 求可逆方阵 $P$ 及对角阵 $\Lambda$，使得 $A = P\Lambda P^{-1}$；
+\item[(3)] 求 $e^A$．这里 $e^A = \sum_{k=0}^\infty \dfrac{A^k}{k!}$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+$\varphi_A = x^3 - 27x - 54 = (x-6)(x+3)^2$．\hfill\mbox{\textnormal{（5 分）}}
+
+特征值 $\lambda_1 = 6$，$\lambda_2 = \lambda_3 = -3$．相应特征向量 $\alpha_1 = (2, -1, 2)^T$，$\alpha_2 = (1, 2, 0)^T$，$\alpha_3 = (-1, 0, 1)^T$．设 $P = (\alpha_1, \alpha_2, \alpha_3)$，$\Lambda = \diag(\lambda_1, \lambda_2, \lambda_3)$，则 $A = P\Lambda P^{-1}$．\hfill\mbox{\textnormal{（5 分）}}
+
+$d_A = d_\Lambda = (x-6)(x+3)$．\hfill\mbox{\textnormal{（2 分）}}
+
+$e^\Lambda = \diag(e^6, e^{-3}, e^{-3})$，$P^{-1} = \dfrac{1}{9}\begin{pmatrix} 2 & -1 & 2 \\ 1 & 4 & 1 \\ -4 & 2 & 5 \end{pmatrix}$，\hfill\mbox{\textnormal{（4 分）}}
+\[
+e^A = P e^\Lambda P^{-1} = \frac{1}{9}
+\begin{pmatrix}
+4e^6 + 5e^{-3} & -2e^6 + 2e^{-3} & 4e^6 - 4e^{-3} \\
+-2e^6 + 2e^{-3} & e^6 + 8e^{-3} & -2e^6 + 2e^{-3} \\
+e^6 - e^{-3} & -2e^6 + 2e^{-3} & 4e^6 + 5e^{-3}
+\end{pmatrix}.
+\tag*{\textnormal{（4 分）}}
+\]
+（注：$(3,1)$ 元原文如此，按对称性实际应为 $4e^6 - 4e^{-3}$．）
+\end{examans}
+
+\section*{三、（15 分）}
+\begin{examq}
+\begin{enumerate}
+\item[(1)] 求证：若 $3$ 阶复方阵 $A, B$ 有相同的特征多项式和最小多项式，则 $A$ 与 $B$ 相似．
+\item[(2)] 举例：复方阵 $A$ 与 $B$ 不相似，但 $A, B$ 有相同的秩、特征多项式和最小多项式．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）若 $\deg(d_A) = 3$，则 $d_A = \varphi_A$，$A$ 相似于 $d_A$ 的友方阵 $C$．\hfill\mbox{\textnormal{（3 分）}}
+
+若 $\deg(d_A) = 2$，设 $\dfrac{\varphi_A(x)}{d_A(x)} = x - a$，则 $A$ 相似于 $\diag(C, a)$，$C$ 是 $d_A$ 的友方阵．\hfill\mbox{\textnormal{（3 分）}}
+
+若 $\deg(d_A) = 1$，设 $d_A(x) = x - a$，则 $A$ 相似于 $a I_3$．\hfill\mbox{\textnormal{（3 分）}}
+
+（2）$A = \diag(J_3(0), J_3(0), 0)$ 与 $B = \diag(J_3(0), J_2(0), J_2(0))$ 不相似，$\rank(A) = \rank(B) = 4$，$\varphi_A(x) = \varphi_B(x) = x^7$，$d_A(x) = d_B(x) = x^3$．\hfill\mbox{\textnormal{（6 分）}}
+\end{examans}
+
+\section*{四、（15 分）}
+\begin{examq}
+设 $A = (a_{ij}) \in \R^{20\times 20}$，其中 $a_{ij} = \begin{cases} 1, & i < j \\ 0, & i \geqslant j \end{cases}$．分别求 $A$、$A^2$、$A^3$ 的 Jordan 标准形．
+\end{examq}
+\begin{examans}
+$\varphi_A = x^{20}$，$A$ 的特征值都是 $0$，几何重数 $1$，故 $A \sim J_{20}(0)$．\hfill\mbox{\textnormal{（5 分）}}
+
+$B = A^2$ 满足 $\rank(B^k) = \max(20 - 2k, 0)$，$B \sim \diag(J_{10}(0), J_{10}(0))$．\hfill\mbox{\textnormal{（5 分）}}
+
+$C = A^3$ 满足 $\rank(C^k) = \max(20 - 3k, 0)$，$C \sim \diag(J_7(0), J_7(0), J_6(0))$．\hfill\mbox{\textnormal{（5 分）}}
+\end{examans}
+
+\section*{五、（20 分）}
+\begin{examq}
+设实方阵 $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$．
+\begin{enumerate}
+\item[(1)] 求正交方阵 $P$ 和对角元素皆正的下三角方阵 $L$，使得 $A = PL$；
+\item[(2)] 证明：上述 $P$ 和 $L$ 是唯一的．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）设 $A = (\alpha_1, \alpha_2, \alpha_3)$．对 $\alpha_3, \alpha_2, \alpha_1$ 作 Gram-Schmidt 标准正交化，得 $\beta_1 = \alpha_3$，$\beta_2 = \alpha_2 - \dfrac{1}{2}\beta_1 = \left(1, \dfrac{1}{2}, -\dfrac{1}{2}\right)^T$，$\beta_3 = \alpha_1 - \dfrac{1}{2}\beta_1 - \dfrac{1}{3}\beta_2 = \left(\dfrac{2}{3}, -\dfrac{2}{3}, \dfrac{2}{3}\right)^T$．\hfill\mbox{\textnormal{（7 分）}}
+\begin{align*}
+(\alpha_1, \alpha_2, \alpha_3)
+&= (\beta_1, \beta_2, \beta_3)
+\begin{pmatrix}
+\frac{1}{2} & \frac{1}{2} & 1 \\
+\frac{1}{3} & 1 & 0 \\
+1 & 0 & 0
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 & \frac{2}{\sqrt{6}} & \frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}}
+\end{pmatrix}
+\begin{pmatrix}
+\sqrt{2} & 0 & 0 \\
+0 & \frac{\sqrt{6}}{2} & 0 \\
+0 & 0 & \frac{2}{\sqrt{3}}
+\end{pmatrix}
+\begin{pmatrix}
+\frac{1}{2} & \frac{1}{2} & 1 \\
+\frac{1}{3} & 1 & 0 \\
+1 & 0 & 0
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+\frac{1}{\sqrt{3}} & \frac{2}{\sqrt{6}} & 0 \\
+-\frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}} \\
+\frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}}
+\end{pmatrix}
+\begin{pmatrix}
+\frac{2}{\sqrt{3}} & 0 & 0 \\
+\frac{\sqrt{6}}{6} & \frac{\sqrt{6}}{2} & 0 \\
+\frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} & \sqrt{2}
+\end{pmatrix}
+= PL.
+\tag*{\textnormal{（8 分）}}
+\end{align*}
+
+（2）若 $A = P_1 L_1 = P_2 L_2$，则 $P_2^{-1} P_1 = L_2 L_1^{-1}$ 既是正交方阵、又是下三角方阵、并且对角元素皆正，故 $P_2^{-1} P_1 = L_2 L_1^{-1} = I$．\hfill\mbox{\textnormal{（5 分）}}
+\end{examans}
+
+\section*{六、（15 分）}
+\begin{examq}
+设 $\lambda_1, \cdots, \lambda_n \in \C$ 是 $A \in \R^{n\times n}$ 的所有特征值，$\sigma_1, \cdots, \sigma_r$ 是 $A$ 的所有奇异值．求证：
+\begin{enumerate}
+\item[(1)] $\lambda_1 + \cdots + \lambda_n \leqslant \sigma_1 + \cdots + \sigma_r$；
+\item[(2)] $|\lambda_1|^2 + \cdots + |\lambda_n|^2 \leqslant \sigma_1^2 + \cdots + \sigma_r^2$．
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）设 $A = P\Sigma Q$ 是奇异值分解，由正交方阵的对角元素皆 $\in [-1, 1]$，\hfill\mbox{\textnormal{（4 分）}}
+
+得 $\lambda_1 + \cdots + \lambda_n = \operatorname{tr}(A) = \operatorname{tr}(\Sigma QP) \leqslant \operatorname{tr}(\Sigma) = \sigma_1 + \cdots + \sigma_r$．\hfill\mbox{\textnormal{（4 分）}}
+
+（2）根据 Schur 定理，存在酉方阵 $U$，使得 $B = U^{-1} A U$ 是上三角方阵，其中 $B$ 的对角元素为 $\lambda_1, \cdots, \lambda_n$．\hfill\mbox{\textnormal{（3 分）}}
+
+故 $\sigma_1^2 + \cdots + \sigma_r^2 = \operatorname{tr}(A^H A) = \operatorname{tr}(B^H B) \geqslant |\lambda_1|^2 + \cdots + |\lambda_n|^2$．\hfill\mbox{\textnormal{（4 分）}}
+\end{examans}
+
+\end{document}

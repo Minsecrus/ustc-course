@@ -1,0 +1,230 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2021 年秋季学期线性代数 A2 期末试卷（A 卷）}
+
+\section*{一、（50 分）}
+\noindent 设 $V = \C^{2 \times 2}$ 是实数域 $\R$ 上的线性空间，$\rho(X, Y) = \operatorname{tr}\bigl(\overline{X^T} Y + X \overline{Y^T}\bigr)$，$X, Y \in V$．
+
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+证明：$\rho$ 是 $V$ 上的内积．并求内积空间 $(V, \rho)$ 的一组标准正交基．
+\end{examq}
+\begin{examans}
+验证 $\rho$ 满足双线性、对称性、正定性，过程略．从而 $\rho$ 是内积．（6 分）
+
+$V$ 的一组标准正交基 $T = \left\{\frac{1}{\sqrt{2}} E_{11}, \frac{1}{\sqrt{2}} E_{12}, \frac{1}{\sqrt{2}} E_{21}, \frac{1}{\sqrt{2}} E_{22}, \frac{\ii}{\sqrt{2}} E_{11}, \frac{\ii}{\sqrt{2}} E_{12}, \frac{\ii}{\sqrt{2}} E_{21}, \frac{\ii}{\sqrt{2}} E_{22}\right\}$．（4 分）
+\end{examans}
+
+\item
+\begin{examq}
+证明：$\mathcal{A}(X) = 2\overline{X} + 3X^T$ 是 $V$ 上的可逆线性变换．并求 $\mathcal{A}^{-1}(X)$ 的表达式．
+\end{examq}
+\begin{examans}
+验证 $\mathcal{A}$ 保加法和数乘，过程略．从而 $\mathcal{A}$ 是线性变换．（4 分）
+
+设 $\mathcal{A}^{-1}(X) = a\overline{X} + bX^T$．由 $\begin{cases} 2a + 3b = 1 \\ 3a + 2b = 0 \end{cases}$ 解得 $a = -\frac{2}{5}$，$b = \frac{3}{5}$．（6 分）
+\end{examans}
+
+\item
+\begin{examq}
+求 $\mathcal{A}$ 在内积空间 $(V, \rho)$ 上的伴随变换 $\mathcal{A}^*$．
+\end{examq}
+\begin{examans}
+$\mathcal{A}$ 在 $T$ 下的矩阵 $A = \diag\left(5, \begin{pmatrix} 2 & 3 \\ 3 & 2 \end{pmatrix}, 5, 1, \begin{pmatrix} -2 & 3 \\ 3 & -2 \end{pmatrix}, 1\right)$．（5 分）
+
+由于 $A$ 是对称方阵，故 $\mathcal{A}^* = \mathcal{A}$．（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+求 $\mathcal{A}$ 的所有特征值及其所有特征向量．并求 $\mathcal{A}$ 的最小多项式．
+\end{examq}
+\begin{examans}
+$A$ 与 $\diag(5, 5, 5, 1, 1, 1, -1, -5)$ 相似，故 $\mathcal{A}$ 的特征值为 $5, 1, -1, -5$．（4 分）
+
+$5$ 的特征向量 $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$，$1$ 的特征向量 $\begin{pmatrix} \ii a & \ii b \\ -\ii b & \ii c \end{pmatrix}$（原文如此），其中 $a, b, c \in \R$ 不全为 $0$．
+
+$-1$ 的特征向量 $\begin{pmatrix} 0 & b \\ -b & 0 \end{pmatrix}$，$-5$ 的特征向量 $\begin{pmatrix} 0 & \ii b \\ -\ii b & 0 \end{pmatrix}$，其中 $b \in \R$ 不为 $0$．（4 分）
+
+$d_{\mathcal{A}}(x) = (x - 5)(x - 1)(x + 1)(x + 5) = x^4 - 26x^2 + 25$．（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+把 $V$ 分解成一些 $\mathcal{A}$-循环子空间的直和 $V = V_1 \oplus \cdots \oplus V_k$，使得 $k$ 最小．
+\end{examq}
+\begin{examans}
+设 $V_i$ 由 $X_i$ 生成．$d_{\mathcal{A}}(x)$ 无重根 $\Rightarrow d_{\mathcal{A}, X_i}(x)$ 无重根 $\Rightarrow k \ge 3$．（5 分）
+
+$X_1 = \begin{pmatrix} 1 + \ii & 1 + \ii \\ -1 - \ii & 0 \end{pmatrix}$，$X_2 = \begin{pmatrix} 0 & 1 + \ii \\ 1 - \ii & 0 \end{pmatrix}$（原文如此），$X_3 = \begin{pmatrix} 0 & 0 \\ 0 & 1 + \ii \end{pmatrix}$ 满足要求．（5 分）
+\end{examans}
+\end{enumerate}
+
+\section*{二、（20 分）}
+\noindent 设 $\mathcal{A}$ 是 $n$ 维实内积空间 $V$ 上的任意线性变换．证明：
+
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+$\mathcal{A}$ 可以表示成 $V$ 上两个规范变换的乘积．
+\end{examq}
+\begin{examans}
+任取 $V$ 的一组标准正交基 $T = \{e_1, \cdots, e_n\}$，设 $\mathcal{A}$ 在 $T$ 下的矩阵是 $A$．
+
+根据奇异值分解定理，存在正交方阵 $U, V$ 和对角阵 $\Sigma$，使得 $A = U \Sigma V$．（5 分）
+
+设线性变换 $\mathcal{B}, \mathcal{C}$ 在 $T$ 下的矩阵分别是 $B = U \Sigma U^{-1}$ 和 $C = U V$．由 $A = BC$，$B$ 是对称方阵，$C$ 是正交方阵，得 $\mathcal{A} = \mathcal{B}\mathcal{C}$，$\mathcal{B}$ 是自伴变换，$\mathcal{C}$ 是正交变换，$\mathcal{B}, \mathcal{C}$ 都是规范变换．（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+$\mathcal{A}$ 可以表示成 $V$ 上三个自伴变换的乘积．
+\end{examq}
+\begin{examans}
+根据正交相似标准形定理，存在正交方阵 $P$，使得
+\[
+P^{-1} C P = \diag\left(\begin{pmatrix} \cos\theta_1 & -\sin\theta_1 \\ \sin\theta_1 & \cos\theta_1 \end{pmatrix}, \cdots, \begin{pmatrix} \cos\theta_s & -\sin\theta_s \\ \sin\theta_s & \cos\theta_s \end{pmatrix}, I, -I\right) \tag*{（5 分）}
+\]
+$= S_1 S_2$，其中
+\[
+S_1 = \diag\left(\begin{pmatrix} -\sin\theta_1 & \cos\theta_1 \\ \cos\theta_1 & \sin\theta_1 \end{pmatrix}, \cdots, \begin{pmatrix} -\sin\theta_s & \cos\theta_s \\ \cos\theta_s & \sin\theta_s \end{pmatrix}, I, -I\right)
+\]
+和
+\[
+S_2 = \diag\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \cdots, \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, I\right)
+\]
+都是对称方阵．设线性变换 $\mathcal{C}_1, \mathcal{C}_2$ 在 $T$ 下的矩阵分别是 $C_1 = P S_1 P^{-1}$，$C_2 = P S_2 P^{-1}$．由 $C = C_1 C_2$，$C_1, C_2$ 都是对称方阵，得 $\mathcal{C} = \mathcal{C}_1 \mathcal{C}_2$，$\mathcal{C}_1, \mathcal{C}_2$ 都是自伴变换．故 $\mathcal{A} = \mathcal{B}\mathcal{C}_1\mathcal{C}_2$．（5 分）
+\end{examans}
+\end{enumerate}
+
+\section*{三、（30 分）}
+\noindent 设 $G = \bigl\{A \in \R^{3 \times 3} \mid \det(Au, v, w) = \det(u, Av, w),\ \forall u, v, w \in \R^3\bigr\}$．
+
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+证明：若 $A \in G$，则 $\det(Au, v, w) = \det(u, v, Aw)$，$\forall u, v, w \in \R^3$．
+\end{examq}
+\begin{examans}
+$\det(Au, v, w) = -\det(Au, w, v) = -\det(u, Aw, v) = \det(u, v, Aw)$．（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+证明：若 $A, B \in G$，则 $BA = AB \in G$．
+\end{examq}
+\begin{examans}
+根据（1），$\det(ABu, v, w) = \det(Bu, v, Aw) = \det(u, Bv, Aw) = -\det(Bv, u, Aw) = -\det(ABv, u, w) = \det(u, ABv, w)$．故 $AB \in G$．（5 分）
+
+$\det(BAu, v, w) = \det(Au, Bv, w) = \det(u, ABv, w) = \det(ABu, v, w) \Rightarrow BA = AB$．（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+求所有 $A \in G$．
+\end{examq}
+\begin{examans}
+注意到
+\[
+\det(u, v, w) = w_1 u^T \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix} v + w_2 u^T \begin{pmatrix} 0 & 0 & -1 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix} v + w_3 u^T \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} v. \tag*{（5 分）}
+\]
+由 $\det(Au, v, w) = \det(u, Av, w)$，可得 $A^T P_i = P_i A$，$\forall i = 1, 2, 3$．（5 分）
+
+其中 $P_1 = E_{23} - E_{32}$，$P_2 = E_{31} - E_{13}$，$P_3 = E_{12} - E_{21}$．解得 $A = a I_3$，$a \in \R$．（5 分）
+\end{examans}
+\end{enumerate}
+
+\end{document}
