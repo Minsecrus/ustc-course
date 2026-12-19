@@ -27,6 +27,16 @@ export default defineConfig({
   description: '中国科学技术大学历年试卷：统一 LaTeX/TikZ 源码、文字版 PDF 与在线阅读',
   cleanUrls: true,
   ignoreDeadLinks: true,
+  vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^.*\/VPDocOutlineItem\.vue$/,
+          replacement: path.join(__dirname, 'theme/components/OutlineItem.vue'),
+        },
+      ],
+    },
+  },
   markdown: {
     // 公式在浏览器端用 KaTeX 渲染：构建期只输出 TeX 源码（v-pre 让 Vue 原样跳过）。
     // 构建期渲染（MathJax SVG 或 KaTeX HTML）会把 9.5 MB 的 Markdown 膨胀到数百 MB，构建必然 OOM。
