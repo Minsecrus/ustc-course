@@ -1,0 +1,361 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{automata}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期编译原理与技术期末试卷（A 卷）}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=10pt]
+\item[一、]
+\begin{examq}
+构造一个最简的 DFA，它接受所有能被 3 整除的二进制非负整数（包含空串）。
+\begin{enumerate}[label=\arabic*.]
+\item 画出最简 DFA 结构。
+\item 写出对应的上下文无关文法。
+\item 写出对应的正规式。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=2.4cm,every state/.style={minimum size=8mm,inner sep=0pt},auto]
+\node[state,accepting] (q0) {0};
+\node[state,right=of q0] (q1) {1};
+\node[state,right=of q1] (q2) {2};
+\path[->]
+  (q0) edge[loop below] node {0} ()
+  (q0) edge node {1} (q1)
+  (q1) edge[bend right=50,swap] node {1} (q0)
+  (q1) edge node {0} (q2)
+  (q2) edge[bend left=50] node {0} (q1)
+  (q2) edge[loop above] node {1} ();
+\end{tikzpicture}
+\end{center}
+
+2、（5 分）
+\begin{align*}
+S&\to 0S\mid 1A\mid \varepsilon\\
+A&\to 0B\mid 1S\\
+B&\to 0A\mid 1B
+\end{align*}
+
+3、（5 分）
+\[
+(0\mid 1\,(01^*0)^*\,1)^*
+\]
+\end{examans}
+
+\item[二、]
+\begin{examq}
+计算下列文法各非终结符的开始符号集合和后继符号集合，并构造 LL(1) 分析表。（15 分）
+\begin{align*}
+S&\to aBS\mid bAS\mid \varepsilon\\
+A&\to bAA\mid a\\
+B&\to aBB\mid b
+\end{align*}
+\end{examq}
+\begin{examans}
+\begin{gather*}
+\mathrm{FIRST}(S)=\{a,b,\varepsilon\},\quad \mathrm{FIRST}(A)=\{a,b\},\quad \mathrm{FIRST}(B)=\{a,b\}\\
+\mathrm{FOLLOW}(S)=\{\$\},\quad \mathrm{FOLLOW}(A)=\{a,b,\$\},\quad \mathrm{FOLLOW}(B)=\{a,b,\$\}
+\end{gather*}
+（每个 1 分）
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & $a$ & $b$ & $\$$ \\ \hline
+$S$ & $S\to aBS$ & $S\to bAS$ & $S\to\varepsilon$ \\ \hline
+$A$ & $A\to a$ & $A\to bAA$ & \\ \hline
+$B$ & $B\to aBB$ & $B\to b$ & \\ \hline
+\end{tabular}
+\end{center}
+（每空 1 分）
+\end{examans}
+
+\item[三、]
+\begin{examq}
+由文法 $E\to E{=}E\mid E+E\mid (E)\mid \mathbf{num}\mid \mathbf{id}$ 产生的表达式包括赋值表达式，即 \texttt{a=5} 的语义是将 5 赋给 \texttt{a}，而 \texttt{a=(b=5)} 把 5 赋给 \texttt{b}，然后再赋给 \texttt{a}。
+\begin{enumerate}[label=\arabic*、]
+\item 写一个语法制导定义，利用属性“.val”完成值的运算和赋值，利用属性“.var”检查赋值表达式的左部是否为左值。
+\item 修改该文法，使得赋值表达式的左部必然是左值。要求该文法是 SLR 的，且至多只引入两个新的非终结符。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、（10 分）
+
+\begin{tabular}{@{}ll@{}}
+$E\to\mathbf{num}$ & \texttt{E.val=num; E.var=FALSE;}\\
+$E\to\mathbf{id}$ & \texttt{E.val=id.val; E.var=TRUE;}\\
+$E\to(E_1)$ & \texttt{E.val=E1.val; E.var=E1.var;}\\
+$E\to E_1+E_2$ & \texttt{E.val=E1.val+E2.val; E.var=FALSE;}\\
+$E\to E_1=E_2$ & \texttt{if (E1.var) E.val=E2.val; E1.val=E2.val; E.var=FALSE; else}\\
+ & \texttt{print("error");}
+\end{tabular}
+
+2、（5 分）
+\begin{align*}
+E&\to V{=}E\mid T+E\mid T\\
+T&\to (E)\mid \mathbf{num}\mid V\\
+V&\to \mathbf{id}
+\end{align*}
+\end{examans}
+
+\item[四、]
+\begin{examq}
+关于活动记录（按高地址在下的格式，\texttt{long} 为 8 个字节）
+\begin{enumerate}[label=\arabic*、]
+\item 分别画出 C 语言和 Pascal 语言的活动记录结构。解释两者差异的原因。
+\item 若某 C 语言函数中有程序段 \verb|{long i=4; long a[0][4]; long j=8;}|，且通过了编译。请画出该函数被调用时，这三个局部数据的内存分配情况（假设为它们分配地址前，栈顶地址为 \texttt{***100}）。并回答：\texttt{sizeof(a)} 的值是多少？\texttt{a[0][0]} 的值是多少？并解释理由。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、（8 分）
+
+\begin{minipage}[t]{0.3\textwidth}
+C 语言活动记录结构
+
+\begin{tabular}{|p{2.2cm}|}
+\hline 临时数据\\ \hline 局部数据\\ \hline 机器状态\\ \hline 控制链\\ \hline 返回值\\ \hline 参数\\ \hline
+\end{tabular}
+\end{minipage}\qquad
+\begin{minipage}[t]{0.3\textwidth}
+Pascal 语言活动记录结构
+
+\begin{tabular}{|p{2.2cm}|}
+\hline 临时数据\\ \hline 局部数据\\ \hline 机器状态\\ \hline 访问链\\ \hline 控制链\\ \hline 返回值\\ \hline 参数\\ \hline
+\end{tabular}
+\end{minipage}
+
+C 语言没有访问链，因为 C 语言的函数声明不能嵌套，运行时只能访问全局变量（静态数据区）和局部变量（栈顶活动记录），因此无须使用访问链。
+
+2、（7 分）
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0) rectangle (3,1);
+\draw (0,1) rectangle (3,2);
+\node at (1.5,0.5) {$i=4$};
+\node at (1.5,1.5) {$j=8$};
+\node[left] at (-0.2,2) {\texttt{***0F0}};
+\node[left] at (-0.2,1) {\texttt{***0F8}};
+\node[left] at (-0.2,0) {\texttt{***100}};
+\end{tikzpicture}
+\end{center}
+\texttt{sizeof(a)=0}。因为 \texttt{sizeof} 的定义是元素个数乘上元素类型长度。
+
+\texttt{a[0][0]=4}。因为 \texttt{a} 指向 \texttt{***0F8}，但未实际分配存储单元。
+\end{examans}
+
+\item[五、]
+\begin{examq}
+为 C 语句 \texttt{x=(a-b)+(a-c)} 产生代码（汇编语言），假定所有变量都是静态的，有 R0、R1 两个寄存器可用于保存中间计算结果。
+\begin{enumerate}[label=\arabic*、]
+\item 写出三地址中间代码（不做优化）。
+\item 写出代价最小的目标代码，并计算总代价。
+\item 对应（2）中产生的每一条目标代码，给出该代码执行后的\textbf{每个寄存器}的寄存器描述，以及该代码执行后\textbf{发生了变化}的名字地址描述。（20 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、（4 分）
+\begin{verbatim}
+t1=a-b
+t2=a-c
+t3=t1+t2
+x=t3
+\end{verbatim}
+
+2、（6 分）
+
+\begin{tabular}{@{}ll@{}}
+\texttt{MOV a, R0} & 代价 2\\
+\texttt{MOV R0, R1} & 代价 1\\
+\texttt{SUB b, R0} & 代价 2\\
+\texttt{SUB c, R1} & 代价 2\\
+\texttt{ADD R0, R1} & 代价 1\\
+\texttt{MOV x, R1} & 代价 2
+\end{tabular}
+
+总代价 10
+
+3、（10 分）
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & 寄存器描述 & 名字地址描述\\
+\midrule
+\texttt{MOV a, R0} & R0 中含 a，R1 未用 & a 在 a 和 R0 中\\
+\texttt{MOV R0, R1} & R0,R1 中含 a & a 在 a,R0,R1 中\\
+\texttt{SUB b, R0} & R0 中含 t1，R1 中含 a & a 在 a,R1 中，t1 在 R0 中\\
+\texttt{SUB c, R1} & R0 中含 t1，R1 中含 t2 & a 在 a 中，t2 在 R1 中\\
+\texttt{ADD R0, R1} & R0 中含 t1，R1 中含 t3 & t3 在 R1 中\\
+\texttt{MOV x, R1} & R0 中含 t1，R1 中含 t3 & x 在 x 和 R1 中\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examans}
+
+\item[六、]
+\begin{examq}
+考虑如下程序流图，进行如下针对“循环”的分析：
+\begin{enumerate}[label=\arabic*、]
+\item 设计一个数据流问题来计算每个节点的支配节点集合，包括相应的迁移函数、合流方程、边界条件、各节点的初始化条件。
+\item 根据定义直接写出程序块 B1、B2、B3、B4、B5 的支配节点集合。
+\item 列出流图中的所有回边，并写出对应的自然循环。
+\item 流图中给出了部分程序代码，优化它们（k2 在 B3、B5 块均有引用，其它变量没有其它使用）。（20 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,blk/.style={draw,minimum width=3.2cm,align=left,anchor=north,font=\ttfamily\small,inner sep=4pt}]
+\node[blk,minimum height=0.7cm] (B1) at (0,0) {};
+\node[blk,text width=2.9cm] (B2) at (0,-1.4) {i=1\\j=4};
+\node[blk,text width=2.9cm] (B3) at (0,-3.2) {k1=i*2\\k2=j+k1\\i=i+1};
+\node[blk,text width=2.9cm] (B4) at (0,-5.3) {if i<=10 goto B3};
+\node[blk,minimum height=0.7cm] (B5) at (0,-6.8) {};
+\foreach \b in {B1,B2,B3,B4,B5} \node[left=0.3cm,font=\small] at (\b.west) {\b};
+\draw[->] (B1) -- (B2);
+\draw[->] (B2) -- (B3);
+\draw[->] (B3) -- (B4);
+\draw[->] (B4) -- (B5);
+% B4 -> B3 回边
+\draw[->] ([xshift=0.6cm]B4.south) -- ++(0,-0.3) -- ++(0.9,0) |- ([yshift=0.3cm,xshift=0.45cm]B3.north) -- ([xshift=0.45cm]B3.north);
+% B1 -> B5
+\draw[->] ([xshift=-0.6cm]B1.south) -- ++(0,-0.25) -- ++(-1.0,0) |- ([yshift=0.3cm,xshift=-0.6cm]B5.north) -- ([xshift=-0.6cm]B5.north);
+% B5 -> B1 回边
+\draw[->] ([xshift=0.6cm]B5.south) -- ++(0,-0.3) -- ++(1.5,0) |- ([yshift=0.4cm,xshift=0.45cm]B1.north) -- ([xshift=0.45cm]B1.north);
+\node[font=\small] at (0,-8.0) {题六图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1、（5 分）
+
+迁移函数：$\mathrm{OUT}[B]=\mathrm{IN}[B]\cup B$
+
+合流方程：$\mathrm{IN}[B]=\bigcap_{\text{对 }B\text{ 的所有前驱 }P}\mathrm{OUT}[P]$
+
+边界条件：$\mathrm{OUT}[\mathit{ENTRY}]=\emptyset$
+
+各节点的初始化条件：$\mathrm{OUT}[B]=U$
+
+2、（5 分）
+
+B1 的支配节点集合为 \{B1\}
+
+B2 的支配节点集合为 \{B1、B2\}
+
+B3 的支配节点集合为 \{B1、B2、B3\}
+
+B4 的支配节点集合为 \{B1、B2、B3、B4\}
+
+B5 的支配节点集合为 \{B1、B5\}
+
+3、（4 分）
+
+回边 B4$\to$B3，对应的循环为 \{B3,B4\}
+
+回边 B5$\to$B1，对应的循环为 \{B1,B2,B3,B4,B5\}
+
+4、（6 分）
+\begin{verbatim}
+B2: k2=4
+B3: k2=k2+2
+B4: if k2<24 goto B3
+\end{verbatim}
+\end{examans}
+\end{enumerate}
+\end{document}

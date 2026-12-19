@@ -1,0 +1,145 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2013 年秋季学期力学期中试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话、短信咨询等。不能简单给出结果，需写出分析过程。涉及到计算题如没有计算器可以估算。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+一个圆半径为 $3.8\times10^4\,\mathrm{cm}$，请给出其带不确定度的面积数值。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+请给出估算你竖直向上抛出一个球时出手速度的办法。忽略空气阻力。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+小球从同一位置以相同的初速率 $v_0$，在同一竖直平面上朝着不同方向斜抛出去，如果抛射角 $\theta$ 可在 $0\sim\pi$ 范围内连续变化，试问各轨道最高点连成的曲线是什么类型的曲线？（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+游艺会上经常有用筷子夹乒乓球的项目。设乒乓球的半径为 $r$，质量可以不考虑，筷子与乒乓球表面之间的静摩擦系数为 $\mu$，为顺利地将乒乓球夹起，你会用筷子的端部还是中部夹球？筷子与乒乓球接触的位置与两根筷子相对转动的转轴之间的距离应满足什么要求？如果不忽略乒乓球的质量 $m$，你会得出什么结论？（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+自行车的脚踏板是通过其中轴顶端的螺纹固定在曲轴的端部的。为了使踏板越用越紧而不是越用越松，在安装时左右踏板螺纹的旋进方向是不一样的，分别是正扣（向右旋、顺时针）和反扣（向左旋、逆时针）。请问：左脚的脚踏板和右脚的脚踏板，哪个是正扣哪个是反扣？为什么？请给出你的分析过程。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+已知以很低的轨道绕地球运行的卫星周期约为 86 分钟，据此能否估测地球的平均密度？为什么？（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+两质量相等的天体相距 $8.0\times10^{10}\,\mathrm{m}$，以 12.6 年的周期相互绕行。（1）两个天体为什么不会由于万有引力的作用撞在一起？（2）每个天体的质量应该为多少？（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+一质量为 $15.0\,\mathrm{kg}$ 的物体以 $5.5\,\mathrm{m/s}$ 的速率自左向右运动，另一质量为 $10.0\,\mathrm{kg}$ 的物体以 $4.0\,\mathrm{m/s}$ 的速率自右向左运动，两者发生正碰撞。试求下面几种情况下碰撞后物体运动的速率，并对结果是否合理进行分析：（1）两物体粘在一起；（2）碰撞是弹性的；（3）碰撞后第一个物体静止；（4）碰撞后第二个物体静止；（5）碰撞后第一个物体以 $4.0\,\mathrm{m/s}$ 的速率自右向左运动。（15 分）
+\end{examq}
+\end{enumerate}
+\end{document}

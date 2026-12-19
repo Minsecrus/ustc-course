@@ -1,0 +1,257 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2024 年春季学期电磁学（H）期末试卷（回忆版）}
+
+\ExamRecallNote{考试时间为 2024 年 7 月 3 日（周三）8:30--10:45。本试卷为回忆版，题目表述与原卷严重不符，仅保证了物理图像与所给条件与试卷一致；本试卷仅为协助 24 级以后的严济慈物理科技英才班同学进行考前复习而整理。课程授课教师与原卷命题教师为叶邦角老师，部分题目为全校公共试题。}
+
+\begin{enumerate}[label=\chinese*、, leftmargin=2.2em, itemsep=1em]
+\item
+\begin{examq}
+如图，同轴导体间充满绝对磁导率分别为 $\mu_1,\mu_2,\mu_3$ 的介质，介质分界面与半径重合且均分导体间隙。导体内部为半径为 $a$ 的导线，电流 $I$ 均匀分布在导线；外部为半径为 $b$ 的薄导体板，与导线电流等大反向的面电流分布在导体板上。求：
+\begin{enumerate}[label=\arabic*.]
+\item 空间中各处的磁感应强度和磁场强度；
+\item 导线与介质界面处的传导电流和磁化电流；
+\item 同轴导体单位长度的磁场能；
+\item 同轴导体单位长度的电感。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw (0,0) circle (2.0);
+\draw (0,0) circle (0.6);
+\foreach \a in {90,210,330} \draw (\a:0.6) -- (\a:2.0);
+\draw (0,0) circle (0.08); \fill (0,0) circle (0.025);
+\node at (-0.3,0.05) {$I$};
+\node at (0.3,0.0) {$a$};
+\draw[-{Stealth}] (0,0) -- (45:0.6);
+\draw[{Stealth}-{Stealth}] (250:0.6) -- (250:2.0);
+\node at (-0.55,-1.25) {$b$};
+\node at (0.5,1.2) {$\mu_1$};
+\node at (0,-1.35) {$\mu_2$};
+\node at (-1.0,1.15) {$\mu_3$};
+\draw (20:2.0) circle (0.09); \fill (20:2.0) circle (0.025);
+\node at (2.3,0.65) {$I$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+已知粒子质量为 $m$，带电荷量 $q$，以初速度 $v_0$ 射入非均匀磁场 $B(r)$ 中，粒子与磁感线夹角为 $\theta_0$，入射处磁感应强度为 $B_0$。已知运动过程中粒子的回旋磁矩 $\mu$ 为守恒量，求：
+\begin{enumerate}[label=\arabic*.]
+\item 粒子的等效磁矩 $\mu$；
+\item 任意位置粒子的回旋半径 $R$；
+\item 任意位置粒子回转一周后，粒子螺旋轨迹间的距离 $h$；
+\item 证明：粒子运行圆形轨道的磁通量近似为守恒量；
+\item 若在某位置粒子回头运动，求该处的磁感应强度 $B_l$。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+如图，半径为 $R$ 的非导体圆环上均匀分布电荷 $Q$；圆环内部有一同心共面超导圆环，半径为 $a\,(a\ll R)$，超导圆环上电流大小为 $I_0$。某时刻因温度升高超过临界温度，超导圆环失去超导性，电流 $I(t)$ 随时间快速衰减，忽略磁场的二级响应。求：
+\begin{enumerate}[label=\arabic*.]
+\item 非导体圆环和超导圆环之间的互感；
+\item 非导体圆环的角速度与时间的关系，并计算圆环的终末角速度。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[-{Stealth}] (-2.0,0) -- (2.0,0) node[below right] {$x$};
+\draw[-{Stealth}] (0,-1.9) -- (0,2.0) node[right] {$y$};
+\draw (0,0) circle (1.15);
+\draw (0,0) circle (0.38);
+\draw[-{Stealth}] (0,0) -- (135:1.15) node[pos=0.65, above right=-1pt] {$R$};
+\draw[-{Stealth}] (0,0) -- (45:0.38);
+\node at (0.22,-0.2) {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+如图：半径为 $R$ 的导体环上通有电流 $I$。
+
+参考公式：
+\[
+\nabla\cdot\bm B=\frac1r\frac{\partial}{\partial r}(rB_r)+\frac{\partial}{\partial\varphi}B_\varphi+\frac{\partial}{\partial z}B_z
+\]
+\ExamErrata{第二项应为 $\dfrac1r\dfrac{\partial}{\partial\varphi}B_\varphi$}
+\[
+\nabla\times\bm B=\left(\frac1r\frac{\partial B_z}{\partial\varphi}-\frac{\partial B_\varphi}{\partial z}\right)\bm e_r+\left(\frac{\partial B_r}{\partial z}-\frac{\partial B_z}{\partial r}\right)\bm e_\varphi+\frac1r\left(\frac{\partial(rB_\varphi)}{\partial r}-\frac{\partial B_r}{\partial\varphi}\right)\bm e_z
+\]
+求：
+\begin{enumerate}[label=\arabic*.]
+\item 圆环轴线上任意一点的磁感应强度；
+\item 在圆环轴线上 $z$ 处，若径向偏移 $r\,(r\ll R)$，根据磁场的无源特性 $\nabla\cdot\bm B=0$，近似地计算偏移后位置的磁感应强度径向分量 $B_r$；
+\item 实际上在偏移 $r$ 后，磁感应强度的轴向分量 $z$ 与原本 $z$ 处的轴向分量发生了微小变化，根据 $\nabla\times\bm B=0$，利用 2.\ 中结果近似地计算偏移后位置的磁感应强度轴向分量 $B_z$；
+\item 由 2.\ 和 3.\ 的结果写出，在 $r\ll z$ 时 $(r,z)$ 处的磁感应强度 $B$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[line width=1.6pt, gray!70!black] (0,0) ellipse (0.4 and 1.4);
+\draw (-1.0,0) -- (-0.4,0);
+\draw[-{Stealth}] (0.4,0) -- (5.0,0) node[below right] {$z$};
+\draw[-{Stealth}, thick] (-0.36,0.65) -- (-0.32,0.25);
+\node at (-0.6,0.75) {$I$};
+\draw[-{Stealth}] (3.6,0) -- (3.6,0.3);
+\node at (3.8,0.25) {$r$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+如图，巴克球（Bucky Ball）是一种儿童益智玩具，其可被近似看为磁化强度为 $M$、半径为 $a$ 的固有磁化球。球内的磁感应强度均匀分布，球外磁感应强度可等效为磁矩产生的磁场。求：
+\begin{enumerate}[label=\arabic*.]
+\item 球内外的磁感应强度 $B$ 和磁场强度 $H$；
+\item 已知磁化能密度 $w_{\text{磁化能}}=-\dfrac12\bm M\cdot\bm B$，求巴克球内总磁化能；
+\item 若两个巴克球并列接触放置，磁化强度同向，求两个巴克球之间的作用力大小；
+\item 若无限个巴克球并列接触放置，磁化强度同向，求第一个巴克球受到的作用力大小（已知：$\displaystyle\sum_{n=1}^{\infty}\frac1{n^4}=\frac{\pi^4}{90}$）。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\shade[ball color=gray!40] (0,1.6) circle (0.32);
+\shade[ball color=gray!40] (0.6,1.45) circle (0.32);
+\shade[ball color=gray!40] (3.2,1.5) circle (0.55);
+\fill[orange!80] (3.1,1.25) rectangle (3.3,1.55);
+\fill[orange!80] (3.0,1.55) -- (3.4,1.55) -- (3.2,1.85) -- cycle;
+\node at (3.95,1.6) {\small $M$};
+\foreach \x in {0,0.65} {
+  \shade[ball color=gray!40] (\x,0) circle (0.3);
+  \fill[orange!80] (\x-0.17,-0.06) rectangle (\x+0.05,0.06);
+  \fill[orange!80] (\x+0.05,-0.13) -- (\x+0.05,0.13) -- (\x+0.2,0) -- cycle;
+}
+\foreach \x in {2.2,2.85,3.5,4.15,4.8} {
+  \shade[ball color=gray!40] (\x,0) circle (0.3);
+  \fill[orange!80] (\x-0.17,-0.06) rectangle (\x+0.05,0.06);
+  \fill[orange!80] (\x+0.05,-0.13) -- (\x+0.05,0.13) -- (\x+0.2,0) -- cycle;
+}
+\node at (5.75,0) {$\cdots\cdots$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+如图，一个长为 $l$、半径为 $R$ 的密绕螺线管 $(l\gg R)$，忽略漏磁与边缘效应。螺线管内通有缓慢变化的电流 $I(t)$，忽略磁场的二级响应。求：
+\begin{enumerate}[label=\arabic*.]
+\item 空间中磁场与涡旋电场的分布；
+\item 螺线管内总的位移电流的大小；
+\item 若 $\ddot I=0$，求螺线管内电磁场的总能量；
+\item 若 $\ddot I=0$，电磁场能量守恒定律为：
+\[
+\frac{\partial}{\partial t}\iiint_V w\dd V+\oiint_s\bm S\cdot\dd\bm s=-\iiint_V\bm j\cdot\bm E\dd V
+\]
+写出 $\bm S$ 与 $w$ 的表达式。根据全空间电磁场能量守恒定律，证明：外界对系统输入的功率等于单位时间磁场能量的变化。
+\item 在螺线管内半径界面处，根据电磁场能量守恒定律，证明：能量流入界面的功率等于单位时间磁场能量的变化。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[gray!55] (-0.7,0) rectangle (0.7,4);
+\fill[gray!55] (0,0) ellipse (0.7 and 0.15);
+\fill[gray!30] (0,4) ellipse (0.7 and 0.15);
+\draw (0,4) ellipse (0.7 and 0.15);
+\draw (-0.7,4) -- (-0.7,0);
+\draw (0.7,4) -- (0.7,0);
+\draw (-0.7,0) arc[start angle=180, end angle=360, x radius=0.7, y radius=0.15];
+\foreach \y in {0.2,0.42,...,3.6} \draw[thick] (-0.7,\y) .. controls (-0.2,\y-0.05) and (0.3,\y+0.12) .. (0.7,\y+0.25);
+\draw[-{Stealth}, thick] (0.1,0.35) -- (0.4,0.45);
+\node at (0.25,0.05) {$I$};
+\foreach \x in {-0.54,-0.36,...,0.56} \draw[-{Stealth}] (\x,4.0) -- (\x,4.55);
+\node at (0.25,4.8) {$B$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

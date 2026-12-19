@@ -1,0 +1,651 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\usepackage{listings}
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4,
+  upquote=true,
+  showstringspaces=false
+}
+\newcommand{\blank}[1]{\textcircled{\small #1}\underline{\hspace{3cm}}}
+\newcommand{\fillblank}{\underline{\hspace{2cm}}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2021 年春季学期计算机程序设计补考试卷}
+
+\section*{一、选择题（每题 1 分，共 22 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+表示关系 $12\le x\le y$ 的 C 语言表达式为：（\qquad）
+
+A) \lstinline@(12<=x)&(x<=y)@\qquad B) \lstinline@(x>=12)&&(x<=y)@\qquad C) \lstinline@12<=x<=y@\qquad D) \lstinline@(x>=12)||(x<=y)@
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+若已知 \lstinline@int a=5@，\lstinline@double b=2@，则表达式 \lstinline@a/b+1@ 的值为（\qquad）
+
+A) 1\qquad B) 2\qquad C) 3\qquad D) 3.5
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+下列形式中不合法的常量是（\qquad）
+
+A) \lstinline@2.E8@\qquad B) \lstinline@-.28@\qquad C) \lstinline@-028@\qquad D) \lstinline@2e-8@
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+已知 a、b 是 \lstinline@short int@ 型变量（占用 2 个字节），\lstinline@a = 32767@，计算 \lstinline@b = a++@ 后，a、b 的值分别为多少（\qquad）
+
+A) \lstinline@a = 32767; b = 32767;@\qquad B) \lstinline@a = 32768; b = 32768;@
+
+C) \lstinline@a = -32767; b = 32768;@\qquad D) \lstinline@a = -32768; b = 32767;@
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+x、i、j、k 都是 \lstinline@int@ 型变量，执行表达式 \lstinline@x=(i=31, j=25, k=16)@ 后 x 的值是（\qquad）
+
+A) 0\qquad B) 31\qquad C) 25\qquad D) 16
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+构成 C 程序的三种基本结构是（\qquad）
+
+A) 顺序结构、转移结构、递归结构\qquad B) 顺序结构、嵌套结构、递归结构
+
+C) 顺序结构、选择结构、循环结构\qquad D) 选择结构、循环结构、嵌套结构
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列优先级最低的算符是（\qquad）
+
+A) \lstinline@=@\qquad B) \lstinline@&@\qquad C) \lstinline@||@\qquad D) \lstinline@&&@
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+若有 \lstinline@int a=100,b;@ 则关于循环语句 \lstinline@for(b=100;a!=b;++a,++b) printf("***");@ 的正确说法是（\qquad）
+
+A) 循环体只执行一次\qquad B) 死循环\qquad C) 循环体一次也不执行\qquad D) 输出 \lstinline@***@
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+已知 \lstinline@int a=5, b=8, c=6@，那么 \lstinline@a < b > c + 1@ 的值是（\qquad）
+
+A) 0\qquad B) 1\qquad C) 2\qquad D) 7
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+若有 \lstinline@char ch[] = "abc"@，则 \lstinline@ch[3]@ 的内容是（\qquad）
+
+A) \lstinline@'c'@\qquad B) 未知\qquad C) 不合法\qquad D) \lstinline@'\0'@
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+C 语言中的标识符只能由三种字符构成，分别是：英文字母、（\qquad）
+
+A) 下划线、点号\qquad B) 数字、点号\qquad C) 数字、下划线\qquad D) 下划线、所有可打印字符
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+设有 \lstinline@char s[5],c;@ 则调用 \lstinline@scanf@ 能正确读入数据的是（\qquad）
+
+A) \lstinline@scanf("%s%c",s,c);@\qquad B) \lstinline@scanf("%d%c",&s,&c);@
+
+C) \lstinline@scanf("%d%c",s,&c);@\qquad D) \lstinline@scanf("%s%c",s,&c);@
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+有程序段如下，下面描述中正确的是（\qquad）
+\begin{lstlisting}
+int k=10;
+while(k=0)  k=k-1;
+\end{lstlisting}
+A) while 循环体执行 10 次\qquad B) 循环是无限循环
+
+C) 循环体语句一次也不执行\qquad D) 循环体语句执行 1 次
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+设 a、b 为 \lstinline@double@ 型变量，且 \lstinline@a=5.5@、\lstinline@b=2.5@，则表达式 \lstinline@(int)a+b/b@ 的值是（\qquad）
+
+A) 6.500000\qquad B) 6\qquad C) 3\qquad D) 6.000000
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+设 \lstinline@int x=1, y=1;@ 表达式 \lstinline@(!x||y--)@ 的值是（\qquad）
+
+A) 0\qquad B) 1\qquad C) 2\qquad D) $-1$
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+有定义 \lstinline@double (*p1)[4];@ 其中标识符 p1 是（\qquad）
+
+A) 4 个指向 \lstinline@double@ 型变量的指针
+
+B) 指向 4 个 \lstinline@double@ 型变量的函数指针
+
+C) 一个指向由 4 个 \lstinline@double@ 型元素组成的一维数组的指针
+
+D) 具有 4 个指针元素的一维数组，每个元素都指向 \lstinline@double@ 型量
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下对指针说法正确的是（\qquad）
+
+A) 指针是地址\qquad B) 指针不能为空\qquad C) 指针是一种数据类型\qquad D) 指针中可以存放多个变量
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+以下哪个不是 C 语言的数据类型（\qquad）
+
+A) 枚举\qquad B) 字符串\qquad C) 数组\qquad D) 空类型
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+C 程序中，若函数无返回值，则应该对函数说明的类型是（\qquad）
+
+A) \lstinline@int@\qquad B) \lstinline@null@\qquad C) \lstinline@char@\qquad D) \lstinline@void@
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+若有定义 \lstinline@int a[3][4];@ 则对 a 数组元素不正确的引用是（\qquad）
+
+A) \lstinline@a[0][2*1]@\qquad B) \lstinline@a[1][3]@\qquad C) \lstinline@a[0][4]@\qquad D) \lstinline@a[4-2][0]@
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+设有如下定义：\lstinline@struct jan{int a;float b;}c2,*p;@ 若有 \lstinline@p=&c2;@ 则对 c2 中的成员 a 的正确引用是（\qquad）
+
+A) \lstinline@(*p).c2.a@\qquad B) \lstinline@(*p).a@\qquad C) \lstinline@p->c2.a@\qquad D) \lstinline@p.c2.a@
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+以下不正确的描述是（\qquad）
+
+A) 使用 while 和 do-while 循环时，循环变量初始化的操作应在循环语句之前完成
+
+B) while 循环是先判断表达式后执行循环体语句
+
+C) do-while 和 for 循环均是先执行循环体语句，后判断表达式
+
+D) for、while、do-while 循环中的循环体均可以由空语句构成
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空（每空 1 分，共 8 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+定义 \lstinline@char a= 'B';@ 语句 \lstinline@printf("%c",a-'A'+'a');@ 的执行结果是\fillblank。
+\end{examq}
+\begin{examans}
+\lstinline@b@
+\end{examans}
+
+\item
+\begin{examq}
+设有定义：\lstinline@int a[2][3]={1,2,3,4,5,6},(*p)[3]=a;@ 则 \lstinline@*(*a+1)@ 的值为\fillblank，\lstinline@*(*(a+1))@ 的值为\fillblank，\lstinline@*p[1]@ 的值为\fillblank，\lstinline@(*p)[1]@ 的值为\fillblank。
+\end{examq}
+\begin{examans}
+2；4；4；2
+\end{examans}
+
+\item
+\begin{examq}
+文件操作时主要用到的两个指针是\underline{\hspace{3cm}}和\underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+文件指针；文件读写位置指针
+\end{examans}
+
+\item
+\begin{examq}
+字符串结束标识是\fillblank。
+\end{examq}
+\begin{examans}
+\lstinline@'\0'@
+\end{examans}
+\end{enumerate}
+
+\section*{三、程序填空（每空 1 分，共 10 分）}
+在程序有编号处填上适当的语句，使程序实现题目要求的功能。
+\begin{enumerate}
+\item
+\begin{examq}
+将数组中元素顺序逆转。
+\begin{lstlisting}[escapechar=`]
+#include "stdio.h"
+invert(int *s, int num)
+{ int *t,k;
+  t=s+num;
+  while(`\blank{1}`)
+  {  k=*s; *s=*t; `\blank{2}`;
+     `\blank{3}`;
+     `\blank{4}`;
+  }
+}
+int main()
+{ int i,n=10,a[10]={1,2,3,4,5,6,7,8,9,10};
+  invert(`\blank{5}`);
+  for(i=0;i<10;i++)
+    printf("%d ",a[i]);
+  printf("\n");
+  return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\textcircled{\small 1} \lstinline@s<t@\qquad
+\textcircled{\small 2} \lstinline@*t=k@\qquad
+\textcircled{\small 3} \lstinline@++s@\qquad
+\textcircled{\small 4} \lstinline@--t@\qquad
+\textcircled{\small 5} \lstinline@a,n-1@
+\end{examans}
+
+\item
+\begin{examq}
+求出 2$\sim$2000 间所有素数，并把它们写入文本文件“prime.txt”中，每行写 5 个素数。
+\begin{lstlisting}[escapechar=`]
+#include "stdio.h"
+#include "math.h"
+int main( )
+{  int i, j, k, s=0;
+   FILE  *fp;
+   if(`\blank{6}`==NULL)
+   {  printf("can't create file\n");
+      exit(0);
+   }
+   for(i=2; i<2000 ; i++)
+   {  for(k=(int)sqrt(i), j=2; `\blank{7}`; j++)
+         if(`\blank{8}`) break;
+      if(j>k)
+      {  fprintf(`\blank{9}`);
+         s=s+1;
+         if(s%5 ==0) `\blank{10}`;
+      }
+   }
+   return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\textcircled{\small 6} \lstinline@(fp=fopen("prime.txt","w"))@\qquad
+\textcircled{\small 7} \lstinline@j<=k+1@\qquad
+\textcircled{\small 8} \lstinline@i%j==0@
+
+\textcircled{\small 9} \lstinline@fp,"%d ",i@\qquad
+\textcircled{\small 10} \lstinline@fprintf(fp,"\n")@
+\end{examans}
+\end{enumerate}
+
+\section*{四、写出程序运行结果（每小题 4 分，共 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+\begin{lstlisting}
+#include<stdio.h>
+#define S(a,b) a*b
+int main()
+{
+    int x=3,y=4;
+    int s;
+    s=S(x+y,x-y);
+    printf("s=%d,x=%d,y=%d\n",s,x,y);
+    return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+s=11,x=3,y=4
+\end{verbatim}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include<stdio.h>
+struct m{
+    int x;
+    int *y;
+} *p;
+int a[4]={12,33,-40,100};
+struct m b[4]={{10,&a[2]},{9,&a[3]},{8,&a[0]},{7,&a[1]}};
+int  main()
+{   p=b;
+    printf("%d\n",++p->x);
+    printf("%d\n",(++p)->x);
+    printf("%d\n",++(*p->y));
+    return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+11
+9
+101
+\end{verbatim}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include<stdio.h>
+void fun(int *a)
+{
+    a[0]=a[1];
+}
+int main()
+{   int a[10]={10,9,8,7,6,5,4,3,2,1},i;
+    for(i=2;i>=0;i--)
+        fun(&a[i]);
+    for(i=0;i<10;i++)
+        printf("%d ",a[i]);
+    printf("\n");
+    return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+7 7 7 7 6 5 4 3 2 1
+\end{verbatim}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include<stdio.h>
+int test(int *a,int b[]) {
+    a[1]=3;(*a)++;*(b+2)=7;
+    printf("in:a1=%d,b2=%d\n",*(a+1),b[2]); }
+int main()
+{   int a[3],b[4],*pa,*pb;
+    pa=a,pb=b;test(pa,pb);
+    printf("a1=%d,b2=%d\n",*(a+1),b[2]);
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+in:a1=3,b2=7
+a1=3,b2=7
+\end{verbatim}
+\end{examans}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+int main()
+{   int i,j=0,a=0;
+    for(i=0;i<5;i++)
+        do{
+            if(j%3)break;
+            a++; ++j;
+        }while(j<10);
+    printf("%d,%d\n",j,a);
+    return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{verbatim}
+1,1
+\end{verbatim}
+\end{examans}
+\end{enumerate}
+
+\section*{五、编程应用题（共 40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）编写函数，从键盘接收一个十进制正整数，将其转换成 2 进制的形式输出。
+\end{examq}
+\begin{examans}
+\ExamNoAns\ExamNote{原解答此题仅批注“进制转换不考”}
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）五个人名存储为 \lstinline@char *name[]={"Peter", "Mike", "String", "Alen", "Refel"};@ 编程实现按字典序对人名进行排序并输出，功能函数要求如下：
+
+\textcircled{\small 1} 编写比较字符串大小的函数 strcompare
+
+\textcircled{\small 2} 编写将人名按字典次序从小到大排序的函数 strsort
+
+\textcircled{\small 3} 编写 main 函数，分别调用上述函数\textcircled{\small 2}和函数\textcircled{\small 3}，完成题目要求的功能\ExamErrata{疑为“函数\textcircled{\small 1}和函数\textcircled{\small 2}”}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）学生记录如下，创建链表存储若干学生记录，直到输入 \lstinline@'#'@ 结束，之后通过输入一个学号查找某个学生对应的记录并输出该生的全部信息。
+\begin{lstlisting}
+struct student
+{   char name[16];   //姓名
+    char no[10];     //学号
+    float score;     //成绩
+    struct student *next;
+};
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\begin{lstlisting}
+int main(){
+    struct student *head,*p,*q;  q=(struct student *)malloc(sizeof(struct student));
+    while(1){
+        struct student *now=(struct student *)malloc(sizeof(struct student));
+        scanf("%s",now->name);
+        if((now->name)[0]=='#') break;
+        scanf("%s",now->no);
+        scanf("%f",now->score);
+        if(head==NULL) head=p=now;
+        else p->next=now;
+    }
+    scanf("%s",q->no);
+    while(strcmp(head->no,q->no)) head=head->next;
+    printf("%s\n%s\n%f\n",head->name,head->no,head->score);
+}
+\end{lstlisting}
+\ExamErrata{原解答中 \texttt{scanf("\%f",now->score)} 漏写 \texttt{\&}；\texttt{head} 未初始化为 \texttt{NULL}；\texttt{else} 分支后未执行 \texttt{p=now}，且未置 \texttt{next} 为 \texttt{NULL}}
+\end{examans}
+\end{enumerate}
+\end{document}

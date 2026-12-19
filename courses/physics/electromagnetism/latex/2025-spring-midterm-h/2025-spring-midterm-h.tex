@@ -1,0 +1,384 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期电磁学（H）期中试卷（回忆版）}
+
+\ExamRecallNote{本试卷为中国科学技术大学 2025 年春季学期电磁学 H 课程试卷，出题人为叶邦角教授等。本卷为整理者的回忆版本，难免有错误或疏漏，解答也有值得商榷之处。}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+正方体边长 $2a$，在每个面的面心放置一个电偶极子，大小为 $p$，方向都朝向同一个方向，这个方向任意。求正方体体心的电场。
+\end{examq}
+\begin{examans}
+一个电偶极子在相对它位矢 $\boldsymbol{r}$ 处的电场为：
+\[
+\boldsymbol{E}=-\frac{\boldsymbol{p}}{4\pi\varepsilon_0 r^3}+\frac{3\left(\boldsymbol{p}\cdot\boldsymbol{e}_r\right)\boldsymbol{e}_r}{4\pi\varepsilon_0 r^3}
+\]
+以中心为原点建立直角坐标系，则合电场可以写为：
+\[
+\boldsymbol{E}=\sum_{i=1}^{6}\left[-\frac{\boldsymbol{p}}{4\pi\varepsilon_0 a^3}+\frac{3\left(\boldsymbol{p}\cdot\boldsymbol{e}_{i\to O}\right)\boldsymbol{e}_{i\to O}}{4\pi\varepsilon_0 a^3}\right]=-\frac{6\boldsymbol{p}}{4\pi\varepsilon_0 a^3}+\frac{3}{4\pi\varepsilon_0 a^3}\sum_{i=1}^{6}\left(\boldsymbol{p}\cdot\boldsymbol{e}_{i\to O}\right)\boldsymbol{e}_{i\to O}
+\]
+对于上下两个电偶极子，第二项中的求和为：
+\[
+\left(\boldsymbol{p}\cdot\boldsymbol{e}_{1\to O}\right)\boldsymbol{e}_{1\to O}+\left(\boldsymbol{p}\cdot\boldsymbol{e}_{2\to O}\right)\boldsymbol{e}_{2\to O}=\left(\boldsymbol{p}\cdot\boldsymbol{e}_z\right)\boldsymbol{e}_z+\left(\boldsymbol{p}\cdot\left(-\boldsymbol{e}_z\right)\right)\left(-\boldsymbol{e}_z\right)=2p_z\boldsymbol{e}_z
+\]
+其它方位的电偶极子同理，则总电场为：
+\[
+\boldsymbol{E}=-\frac{6\boldsymbol{p}}{4\pi\varepsilon_0 a^3}+\frac{3}{4\pi\varepsilon_0 a^3}\left(2p_x\boldsymbol{e}_x+2p_y\boldsymbol{e}_y+2p_z\boldsymbol{e}_z\right)=-\frac{6\boldsymbol{p}}{4\pi\varepsilon_0 a^3}+\frac{6\boldsymbol{p}}{4\pi\varepsilon_0 a^3}=\boldsymbol{0}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+半径为 $R$ 的导体球接地，在距离球心 $d$ 处放置一个电偶极子 $p$，方向为正好背离球心的方向。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+求所有电像的位置以及电荷量（或偶极矩）。
+\end{examq}
+\begin{examans}
+以球心向电偶极子的方向为 $z$ 轴，建立球坐标。将电偶极子 $p$ 看作两个相距 $l\ll R,d$ 的点电荷 $\pm q$，有 $p=ql$，即正电荷 $q$ 位于距离球心 $d+\frac{l}{2}$ 处，负电荷 $-q$ 位于距离球心 $d-\frac{l}{2}$ 处。它们分别的像电荷为：
+\begin{itemize}
+\item 在距离球心 $\frac{R^2}{d+\frac{l}{2}}\approx \frac{R^2}{d}\left(1-\frac{l}{2d}\right)$ 处的电荷 $-\frac{R}{d+\frac{l}{2}}q=-\frac{R}{d}\left(1-\frac{l}{2d}\right)q$。
+\item 在距离球心 $\frac{R^2}{d-\frac{l}{2}}\approx \frac{R^2}{d}\left(1+\frac{l}{2d}\right)$ 处的电荷 $\frac{R}{d-\frac{l}{2}}q=\frac{R}{d}\left(1+\frac{l}{2d}\right)q$。
+\end{itemize}
+它们的总电量为 $-\frac{R}{d}\left(1-\frac{l}{2d}\right)q+\frac{R}{d}\left(1+\frac{l}{2d}\right)q=\frac{R}{d^2}ql=\frac{R}{d^2}p$，零阶近似位于距离球心 $\frac{R^2}{d}$ 处。另外，两个像电荷的零阶项一正一负，组成一个像电偶极子，为 $\left(\frac{R}{d}q\right)\left[\frac{R^2}{d}\left(1+\frac{l}{2d}\right)-\frac{R^2}{d}\left(1-\frac{l}{2d}\right)\right]=\frac{R^3}{d^3}ql=\frac{R^3}{d^3}p$，它的方向与原电偶极子相同。总结为两个不同的像电荷或像电偶极子：
+\begin{itemize}
+\item 在距离球心 $\frac{R^2}{d}$ 处的像电荷 $\frac{R}{d^2}p$。
+\item 在距离球心 $\frac{R^2}{d}$ 处的像电偶极子 $\frac{R^3}{d^3}p$，方向与原电偶极子同向，即背离球心。
+\end{itemize}
+\end{examans}
+\item
+\begin{examq}
+求空间中电势的分布和系统的电场能。前者可以引入位置参数而不全部用球坐标表达。
+\end{examq}
+\begin{examans}
+为表达方便，设场点 P 到原电偶极子和像的距离分别为 $r_1,r_2$，到两处的连线分别与 $z$ 轴正向夹角为 $\alpha_1,\alpha_2$，可以表达为位置的函数：
+\begin{align*}
+r_1\left(r,\theta\right)&=\sqrt{r^2+d^2-2dr\cos\theta}\\
+r_2\left(r,\theta\right)&=\sqrt{r^2+\left(\frac{R^2}{d}\right)^2-2\frac{R^2}{d}r\cos\theta}\\
+\alpha_1\left(r,\theta\right)&=\arccos\frac{r \cos\theta-d}{\sqrt{r^2+d^2-2dr\cos\theta}}\\
+\alpha_2\left(r,\theta\right)&=\arccos\frac{r \cos\theta-\frac{R^2}{d}}{\sqrt{r^2+\left(\frac{R^2}{d}\right)^2-2\frac{R^2}{d}r\cos\theta}}
+\end{align*}
+空间电势分布由像电荷、像电偶极子和原电偶极子三部分产生，为：
+\[
+\varphi\left(\boldsymbol{r}\right)=\frac{1}{4\pi\varepsilon_0}\left(\frac{\frac{R}{d^2}p}{r_2}+\frac{\frac{R^3}{d^3}p\cos\alpha_2}{r_2^2}+\frac{p\cos\alpha_1}{r_1^2}\right)
+\]
+再求系统的电场能，用公式 $W_\text{e}=\iiint \frac{1}{2}\rho \varphi \,\mathrm{d}V$，由于导体球接地，所以只要算电偶极子部分的电场能即可：
+\[
+W_\text{e}=\frac{1}{2}q \varphi\left(\boldsymbol{r}_+\right)+\frac{1}{2}\left(-q\right) \varphi\left(\boldsymbol{r}_-\right)\approx\frac{1}{2}q\boldsymbol{\nabla}\varphi \cdot \boldsymbol{l}=-\frac{1}{2}\boldsymbol{p}\cdot\boldsymbol{E}
+\]
+导体球在电偶极子处产生的电场即像电荷和像电偶极子在该处产生的电场，为：
+\[
+\boldsymbol{E}=\frac{1}{4\pi\varepsilon_0}\frac{\frac{R}{d^2}p}{\left(d-\frac{R^2}{d}\right)^2}\boldsymbol{e}_z+\frac{1}{4\pi\varepsilon_0}\frac{2\frac{R^3}{d^3}p}{\left(d-\frac{R^2}{d}\right)^3}\boldsymbol{e}_z=\frac{p}{4\pi\varepsilon_0}\frac{R\left(d^2+R^2\right)}{\left(d^2-R^2\right)^3}\boldsymbol{e}_z
+\]
+则电场能为：
+\[
+W_\text{e}=-\frac{1}{2}\boldsymbol{p}\cdot\boldsymbol{E}=-\frac{p^2}{8\pi\varepsilon_0}\frac{R\left(d^2+R^2\right)}{\left(d^2-R^2\right)^3}
+\]
+\end{examans}
+\item
+\begin{examq}
+求电偶极子的受力。
+\end{examq}
+\begin{examans}
+采用虚功原理求受力。设电偶极子到球心距离为 $z$，上式中将 $d$ 代换成 $z$，将电场能看作 $z$ 的函数：
+\[
+W_\text{e}\left(z\right)=-\frac{1}{2}\boldsymbol{p}\cdot\boldsymbol{E}=-\frac{p^2}{8\pi\varepsilon_0}\frac{R\left(z^2+R^2\right)}{\left(z^2-R^2\right)^3}
+\]
+设用一个外力 $F_\text{ext}$ 沿 $z$ 方向将电偶极子拉动虚位移 $\mathrm{d}z$，则由虚功原理，有：
+\[
+F_\text{ext}\delta z=\delta W_\text{e} =\frac{\mathrm{d}W_\text{e}}{\mathrm{d}z}\delta z\quad\Rightarrow F_\text{ext}=\frac{\mathrm{d}W_\text{e}}{\mathrm{d}z}
+\]
+而由受力平衡，电偶极子受到的电场力为 $F_\text{e}=-F_\text{ext}=-\frac{\mathrm{d}W_\text{e}}{\mathrm{d}z}$（以 $z$ 为正方向），则：
+\[
+F_\text{e}=-\frac{\mathrm{d}W_\text{e}}{\mathrm{d}z}=\frac{p^2}{2\pi\varepsilon_0}\frac{Rz\left(z^2+2R^2\right)}{\left(z^2-R^2\right)^4}
+\]
+\ExamErrata{按上式求导，右端应带负号，与下式一致}
+
+代入 $z=d$ 得到：
+\[
+F_\text{e}=-\frac{p^2}{2\pi\varepsilon_0}\frac{Rd\left(d^2+2R^2\right)}{\left(d^2-R^2\right)^4}
+\]
+正方向为 $z$ 轴正向，即远离球心的方向。因此为引力。
+\end{examans}
+\item
+\begin{examq}
+假定这个导体球半径趋于无穷大，而电偶极子到导体球表面的距离 $h=d-R$ 不变，这时就等效于一个无穷大导体平板。在此极限下，求电偶极子的受力。
+\end{examq}
+\begin{examans}
+在上一问中代入 $h=d-R$，并认为 $h\ll R$ 作近似有：
+\[
+F_\text{e}=-\frac{p^2}{2\pi\varepsilon_0}\frac{R\left(R+h\right)\left(\left(R+h\right)^2+2R^2\right)}{\left(\left(R+h\right)^2-R^2\right)^4}\approx-\frac{3p^2R^4}{32\pi \varepsilon_0 h^4}
+\]
+\ExamErrata{按左式取极限应为 $-\dfrac{3p^2}{32\pi\varepsilon_0 h^4}$，原文多了因子 $R^4$}
+
+为引力。这也就给出了一个电偶极子在无限大导体平板上受到的力。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+考虑两个半径分别为 $a,b$ 的介质球 1,2（1 在 2 左边），相对介电常数都是 $\varepsilon_\text{r}$，相距 $d\gg a,b$，在空间中加上向右的匀强电场 $E_0$。（已知：一个半径为 $R$、相对介电常数为 $\varepsilon_\text{r}$ 的球体在外电场 $E_0$ 的作用下会产生一个电偶极矩 $p=4\pi \varepsilon_0 \alpha R^3 E_0$，其中常数 $\alpha=\frac{\varepsilon_\text{r}-1}{\varepsilon_\text{r}+2}$）本题中我们只考虑电偶极矩而不考虑电四极矩。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+要求考虑一阶近似，求两个球的电偶极矩。
+\end{examq}
+\begin{examans}
+先考虑零阶近似，两个球各自在外场 $E_0$ 的极化下先产生一个电偶极矩（以与 $E_0$ 同向为正方向，下同）：
+\[
+p_{10}=4\pi\varepsilon_0\alpha a^3 E_0,\qquad p_{20}=4\pi\varepsilon_0\alpha b^3 E_0
+\]
+随后两个电偶极矩都会在对方处产生一个附加电场：
+\[
+E_{12}=\frac{1}{4\pi\varepsilon_0}\frac{2p_{10}}{d^3}=\frac{2\alpha a^3 }{d^3}E_0,\qquad
+E_{21}=\frac{1}{4\pi\varepsilon_0}\frac{2p_{20}}{d^3}=\frac{2\alpha b^3 }{d^3}E_0
+\]
+这个电场会让另一个球产生一个新的极化：
+\begin{align*}
+\Delta p_{1}&=4\pi\varepsilon_0\alpha a^3 E_{21}=\frac{8\pi\varepsilon_0 \alpha^2a^3b^3}{d^3}E_0\\
+\Delta p_{2}&=4\pi\varepsilon_0\alpha b^3 E_{12}=\frac{8\pi\varepsilon_0 \alpha^2a^3b^3}{d^3}E_0
+\end{align*}
+则在一阶近似下两个球的电偶极矩分别为：
+\begin{align*}
+p_{1}&=4\pi\varepsilon_0\alpha a^3 E_0+\frac{8\pi\varepsilon_0 \alpha^2a^3b^3}{d^3}E_0\\
+p_{2}&=4\pi\varepsilon_0\alpha b^3 E_0+\frac{8\pi\varepsilon_0 \alpha^2a^3b^3}{d^3}E_0
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+求两个介质球内部电场。
+\end{examq}
+\begin{examans}
+内部电场由三部分产生，原电场 $E_0$，自身极化产生的退极化场，以及另一个球在自身处的电场（在计算另一个球在自身处的电场时直接用零阶近似即可）：
+\begin{align*}
+E_1&=E_0-\frac{p_1}{4\pi\varepsilon_0 a^3}+E_{21}=E_0-\left(\alpha E_0+\frac{2\alpha^2 b^3}{d^3}E_0\right)+\frac{2\alpha b^3 }{d^3}E_0=\left(1-\alpha\right)E_0\\
+E_2&=E_0-\frac{p_2}{4\pi\varepsilon_0 a^3}+E_{12}=E_0-\left(\alpha E_0+\frac{2\alpha^2 a^3}{d^3}E_0\right)+\frac{2\alpha a^3 }{d^3}E_0=\left(1-\alpha\right)E_0
+\end{align*}
+\ExamErrata{$E_2$ 式中分母疑为 $4\pi\varepsilon_0 b^3$}
+\end{examans}
+\item
+\begin{examq}
+如果将两个球换为导体球，求两个球的电偶极矩和内部电场。
+\end{examq}
+\begin{examans}
+当两球为导体时，即 $\varepsilon_0\to+\infty$\ExamErrata{疑为 $\varepsilon_\text{r}\to+\infty$}，此时 $\alpha=\frac{\varepsilon_\text{r}-1}{\varepsilon_\text{r}+2}\to 1$，则有：
+\[
+E_1=E_2=0
+\]
+这符合我们对于导体内部无静电场的认知。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+空间中有半径 $a$ 的导体球；外面从半径 $a$ 到半径 $b$ 包裹着一层相对介电常数 $\varepsilon_\text{r}$，电导率 $\sigma$ 的漏电介质；再半径 $b$ 外面整个空间都填充相对介电常数为 $1$，电导率为 $\sigma_0$ 的介质。在初始状态下，让导体球带电 $Q_0$。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+求系统的电阻、电容、初始状态静电能。
+\end{examq}
+\begin{examans}
+电容和电阻容易求得：
+\begin{align*}
+C&=\frac{Q}{\varphi}=\frac{Q}{\int_a^b \frac{1}{4\pi\varepsilon_0\varepsilon_\text{r}}\frac{Q}{r^2}\mathrm{d}r+\int_b^{+\infty} \frac{1}{4\pi\varepsilon_0}\frac{Q}{r^2}\mathrm{d}r}=\frac{4\pi\varepsilon_0}{\frac{1}{\varepsilon_\text{r}}\left(\frac{1}{a}-\frac{1}{b}\right)+\frac{1}{b}}\\
+R&=\int_a^b \frac{\mathrm{d}r}{\sigma \cdot 4\pi r^2} +\int_b^{+\infty} \frac{\mathrm{d}r}{\sigma_0 \cdot 4\pi r^2}=\frac{1}{4\pi}\left(\frac{1}{\sigma}\left(\frac{1}{a}-\frac{1}{b}\right)+\frac{1}{\sigma_0 b}\right)
+\end{align*}
+当带电 $Q_0$ 时，当做电容器的储能得到：
+\[
+W_{\text{e}0}=\frac{Q_0^2}{2C}=\frac{\frac{1}{\varepsilon_\text{r}}\left(\frac{1}{a}-\frac{1}{b}\right)+\frac{1}{b}}{8\pi\varepsilon_0}Q_0^2
+\]
+\end{examans}
+\item
+\begin{examq}
+求在漏电过程中任意时刻 $t$ 任意半径 $r$ 处，电场强度 $\boldsymbol{E}$ 和传导电流密度 $\boldsymbol{j}$。
+\end{examq}
+\begin{examans}
+设在 $r$ 以内包裹的所有自由电荷量为 $q=q\left(r,t\right)$，由电位移矢量的 Gauss 定理，$r$ 处的电场 $\boldsymbol{E}=E\left(r,t\right)\boldsymbol{e}_r$ 满足：
+\[
+4\pi r^2 D=q\quad\Rightarrow \quad E=
+\begin{dcases}
+\frac{D}{\varepsilon_0\varepsilon_\text{r}}=\frac{q}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}&a<r<b\\
+\frac{D}{\varepsilon_0}=\frac{q}{4\pi\varepsilon_0r^2}&r>b
+\end{dcases}
+\]
+设电流为 $\boldsymbol{j}=j\left(r,t\right)\boldsymbol{e}_r$，它满足 Ohm 定律。考虑一个半径 $r$ 的球面的电荷通量，由电荷守恒：
+\[
+4\pi r^2 j=-\frac{\partial q}{\partial t}
+\]
+这里：
+\[
+j=
+\begin{dcases}
+\sigma E=\frac{\sigma q}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}&a<r<b\\
+\sigma_0 E=\frac{\sigma_0 q}{4\pi\varepsilon_0r^2}&r>b
+\end{dcases}
+\]
+代入上式得到：
+\begin{align*}
+\frac{\sigma q}{\varepsilon_0\varepsilon_\text{r}}=-\frac{\partial q}{\partial t}&\quad a<r<b\\
+\frac{\sigma_0 q}{\varepsilon_0}=-\frac{\partial q}{\partial t}&\quad r>b
+\end{align*}
+由于上式与 $r$ 无关，退化为常微分方程。结合初始条件 $q\left(r,t=0\right)=Q_0$，解得：
+\[
+q\left(r,t\right)=
+\begin{dcases}
+Q_0 \mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}&a<r<b\\
+Q_0 \mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}&r>b
+\end{dcases}
+\]
+将上式的解代入 $E,j$ 中即可得到：
+\begin{align*}
+E\left(r,t\right)&=
+\begin{dcases}
+\frac{q}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}=\frac{Q_0}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}\mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}&a<r<b\\
+\frac{q}{4\pi\varepsilon_0r^2}=\frac{Q_0}{4\pi\varepsilon_0r^2}\mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}&r>b
+\end{dcases}\\
+j\left(r,t\right)&=
+\begin{dcases}
+\frac{\sigma q}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}=\frac{\sigma Q_0}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}\mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}&a<r<b\\
+\frac{\sigma_0 q}{4\pi\varepsilon_0r^2}=\frac{\sigma_0 Q_0}{4\pi\varepsilon_0r^2}\mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}&r>b
+\end{dcases}
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+求两种介质的分界面（半径 $b$ 处）任意时刻 $t$ 的自由电荷量。
+\end{examq}
+\begin{examans}
+要求出分界面处的自由电荷量，只需在半径 $b$ 的内外无限靠近分界面处各作一个球面，它们内部所包含的自由电荷量之差即为分界面处自由电荷量：
+\[
+\Delta q \left(t\right)=q\left(r=b_+,t\right)-q\left(r=b_-,t\right)=Q_0\left( \mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}-\mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}\right)
+\]
+\end{examans}
+\item
+\begin{examq}
+使用焦耳热功率密度，计算整个漏电过程中产生的焦耳热。
+\end{examq}
+\begin{examans}
+先求出任意位置任意时刻的热功率密度：
+\[
+\omega\left(r,t\right)=jE=
+\begin{dcases}
+\frac{\sigma Q_0}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}\mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}\cdot\frac{Q_0}{4\pi\varepsilon_0\varepsilon_\text{r}r^2}\mathrm{e}^{-\frac{\sigma}{\varepsilon_0\varepsilon_\text{r}}t}=\frac{\sigma Q_0^2}{16\pi^2\varepsilon_0^2\varepsilon_\text{r}r^4}\mathrm{e}^{-\frac{2\sigma}{\varepsilon_0\varepsilon_\text{r}^2}t}&a<r<b\\
+\frac{\sigma_0 Q_0}{4\pi\varepsilon_0r^2}\mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}\cdot\frac{Q_0}{4\pi\varepsilon_0r^2}\mathrm{e}^{-\frac{\sigma_0}{\varepsilon_0}t}=\frac{\sigma_0 Q_0^2}{16\pi^2\varepsilon_0^2r^4}\mathrm{e}^{-\frac{2\sigma_0}{\varepsilon_0}t}&r>b
+\end{dcases}
+\]
+\ExamErrata{第一行最右端疑为 $\frac{\sigma Q_0^2}{16\pi^2\varepsilon_0^2\varepsilon_\text{r}^2r^4}\mathrm{e}^{-\frac{2\sigma}{\varepsilon_0\varepsilon_\text{r}}t}$，与下式一致}
+
+由此计算在整个放电时间中整个空间电流产生的热：
+\begin{multline*}
+Q=\int_0^{+\infty}\iiint  \omega\,\mathrm{d}V\mathrm{d}t\\
+=\int_0^{+\infty}\left[\int_a^b \frac{\sigma Q_0^2}{16\pi^2\varepsilon_0^2\varepsilon_\text{r}^2r^4}\mathrm{e}^{-\frac{2\sigma}{\varepsilon_0\varepsilon_\text{r}}t}4\pi r^2\mathrm{d}r+\int_b^{+\infty}\frac{\sigma_0 Q_0^2}{16\pi^2\varepsilon_0^2r^4}\mathrm{e}^{-\frac{2\sigma_0}{\varepsilon_0}t}4\pi r^2\mathrm{d}r\right]\mathrm{d}t
+\end{multline*}
+积分得：
+\[
+Q=\frac{\frac{1}{\varepsilon_\text{r}}\left(\frac{1}{a}-\frac{1}{b}\right)+\frac{1}{b}}{8\pi\varepsilon_0}Q_0^2=W_\text{e}
+\]
+恰好等于初始时刻电容器的储能，说明所有的能量都转化为了电流的热耗散。
+\end{examans}
+\end{enumerate}
+\end{enumerate}
+\end{document}

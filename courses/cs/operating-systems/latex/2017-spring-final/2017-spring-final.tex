@@ -1,0 +1,204 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2017 年春季学期操作系统原理与设计期末试卷（回忆版）}
+
+\ExamRecallNote{本卷第二至四大题原卷仅记录了题目的考点/题型，未给出具体题干。}
+
+\section*{一、填空题（1分*10）}
+\begin{enumerate}
+\item
+\begin{examq}
+调用 \texttt{fork()} 三次，将会产生\underline{\hspace{1.5cm}}个子进程。
+\end{examq}
+\item
+\begin{examq}
+抖动是\underline{\hspace{2cm}}，原因\underline{\hspace{6cm}}。
+\end{examq}
+\item
+\begin{examq}
+\underline{\hspace{2cm}}技术是一种可以推迟甚至避免复制数据的技术。内核此时并不是复制整个进程空间，而是让父进程和子进程共享同一个副本。
+\end{examq}
+\item
+\begin{examq}
+置换策略有\underline{\hspace{1.5cm}}和\underline{\hspace{1.5cm}}。
+\end{examq}
+\item
+\begin{examq}
+基于 i386 架构的机器启动时首先进入总线为\underline{\hspace{1.5cm}}位的实模式，改变\underline{\hspace{1.5cm}}后，进入\underline{\hspace{1.5cm}}模式。
+\end{examq}
+\end{enumerate}
+
+\section*{一、名词解释（4分*5）}
+\ExamNote{原卷此处大题序号重复为“一、”，照录。}
+\begin{enumerate}
+\item
+\begin{examq}
+cache
+\end{examq}
+\item
+\begin{examq}
+静态重定位
+\end{examq}
+\item
+\begin{examq}
+多线程模型
+\end{examq}
+\item
+\begin{examq}
+system call
+\end{examq}
+\item
+\begin{examq}
+convoy effect
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题}
+\begin{enumerate}
+\item
+\begin{examq}
+操作系统发展的动力有哪些？
+\end{examq}
+\item
+\begin{examq}
+什么是内部碎片，采取什么措施可以避免产生内部碎片？
+\end{examq}
+\item
+\begin{examq}
+什么是 bss 段，bss 段清零有什么作用。
+\end{examq}
+\item
+\begin{examq}
+FAT 计算
+\end{examq}
+\item
+\begin{examq}
+硬件保护的措施是？
+\end{examq}
+\item
+\begin{examq}
+死锁预防与死锁避免有何异同？
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题}
+\begin{enumerate}
+\item
+\begin{examq}
+磁盘调度\quad SCAN 算法
+\end{examq}
+\item
+\begin{examq}
+TLB + 两级页表\quad 由 EAT 计算缺页率
+\end{examq}
+\end{enumerate}
+
+\section*{四、综合题}
+\begin{enumerate}
+\item
+\begin{examq}
+CPU 调度算法间的联系
+\end{examq}
+\item
+\begin{examq}
+记录型信号量编程题
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,464 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期人工智能基础期末试卷（A 卷）}
+
+\section*{一、（10 分）是非题}
+\begin{enumerate}
+\item
+\begin{examq}
+广度优先搜索是代价一致搜索的特例。（\qquad）
+\end{examq}
+\begin{examans}
+\ExamNote{本卷参考答案为学生整理，不一定正确，仅供参考。}
+
+对。广度优先搜索可以被看作是代价一致搜索的一种特例，其中每一步的代价都相同，因此选择路径时只考虑节点的深度。
+\end{examans}
+\item
+\begin{examq}
+深度优先搜索扩展的结点个数不会少于使用可采纳启发式的 A* 搜索算法。（\qquad）
+\end{examq}
+\begin{examans}
+错。
+\end{examans}
+\item
+\begin{examq}
+在命题逻辑中，以下关系成立：$A\Leftrightarrow B\models \neg A\vee B$。（\qquad）
+\end{examq}
+\begin{examans}
+对。
+\end{examans}
+\item
+\begin{examq}
+越复杂的模型越能有效的发现数据中的规律。（\qquad）
+\end{examq}
+\begin{examans}
+错。复杂模型可以有更强的表达能力，但过于复杂的模型可能会过拟合数据，即在训练数据上表现很好，但在测试数据上表现不好。因此，模型复杂度需要适当平衡。
+\end{examans}
+\item
+\begin{examq}
+主元分析（PCA）可以起到去噪的作用。（\qquad）
+\end{examq}
+\begin{examans}
+错。主元分析通过降维保留数据中方差最大的方向，可以有效减少噪声，提高数据质量。
+\ExamNote{此处所判“错”与其后的解释（PCA 可以减少噪声）相互矛盾，仅供参考。}
+\end{examans}
+\end{enumerate}
+
+\section*{二、（10 分）单项选择题}
+\begin{enumerate}
+\item
+\begin{examq}
+如果问题存在最优解，并且搜索的单步耗散相同，则下面几种搜索算法中，（\qquad）必然可以得到该最优解。
+\begin{enumerate}[label=\Alph*.]
+\item 深度优先搜索
+\item 深度有限搜索
+\item 迭代深入深度优先搜索
+\item 遗传算法
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C。迭代深入深度优先搜索（Iterative Deepening Depth-First Search, IDDFS）在所有单步耗散相同的情况下，结合了深度优先搜索和广度优先搜索的优点，可以找到最优解。
+\end{examans}
+\item
+\begin{examq}
+以下哪个一阶逻辑语句语法和语义上正确的表达了“每一个孩子都爱自己的母亲或父亲”：（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item $\forall x\ \mathit{Child}(x)\Rightarrow \mathit{Loves}(x,\mathit{Mother}(x)\vee \mathit{Father}(x))$
+\item $\forall x\ \neg\mathit{Child}(x)\vee \mathit{Loves}(x,\mathit{Mother}(x))\vee \mathit{Loves}(x,\mathit{Father}(x))$
+\item $\forall x\ \mathit{Child}(x)\wedge(\mathit{Loves}(x,\mathit{Mother}(x))\vee \mathit{Loves}(x,\mathit{Father}(x)))$
+\item $\forall x\ \mathit{Child}(x)\Rightarrow \mathit{Loves}(x,\mathit{Mother}(x))\wedge \mathit{Loves}(x,\mathit{Father}(x))$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B。选项 B 用了经典逻辑重写技巧，使语句表达正确。
+\end{examans}
+\item
+\begin{examq}
+搜索下列公式集，其中不可合一的是（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item $\{\,p(f(x),z),\ p(y,f(a))\,\}$
+\item $\{\,p(f(a),f(x)),\ p(y,y)\,\}$
+\item $\{\,p(x,x),\ p(y,f(y))\,\}$
+\item $\{\,p(a,x,h(g(z))),\ p(z,h(y),h(y))\,\}$
+\end{enumerate}
+注：其中 $x,y,z$ 为变量，$a$ 为常量，$f,h,g$ 为函数，$p$ 为谓词。
+\end{examq}
+\begin{examans}
+C。
+\end{examans}
+\item
+\begin{examq}
+搜索引擎会观察用户在返回的搜索结果中点击了哪一个网页，通过这样的方式学习更好的搜索排序规则。如果说机器学习是针对某个任务 T，随着经验 E 的累积提高性能标准 P，那么在搜索引擎的例子中，任务 T 是什么？（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item 对用户的查询返回一个有序的网页列表
+\item 观察用户在返回的搜索结果中点击了哪一个网页
+\item 搜索引擎返回的结果的准确度
+\item 以上皆不是
+\end{enumerate}
+\end{examq}
+\begin{examans}
+A。任务 T 是对用户的查询返回一个有序的网页列表，这是搜索引擎的主要目标。
+\end{examans}
+\item
+\begin{examq}
+考虑一个在三维空间当中以 $\mathbf{w}^{\mathrm{T}}\mathbf{x}+b=0$ 为分类超平面的支持向量机，其中 $\mathbf{w}=(1,2,3)^{\mathrm{T}}$，$b=4$。以下哪些正例点（即 $y=+1$）将被正确分类？（\qquad）
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+A. $\mathbf{x}=(-2,-3,4)^{\mathrm{T}}$ & B. $\mathbf{x}=(-1,-3,0)^{\mathrm{T}}$\\
+C. $\mathbf{x}=(-4,-5,3)^{\mathrm{T}}$ & D. $\mathbf{x}=(-4,-3,1)^{\mathrm{T}}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+A。判定公式为 $\mathbf{w}^{\mathrm{T}}\mathbf{x}+b>0$，代入各点进行计算：
+\begin{itemize}
+\item A：$(1)(-2)+(2)(-3)+(3)(4)+4=-2-6+12+4=8>0$；
+\item B：$(1)(-1)+(2)(-3)+(3)(0)+4=-1-6+0+4=-3<0$；
+\item C：$(1)(-4)+(2)(-5)+(3)(3)+4=-4-10+9+4=-1<0$；
+\item D：$(1)(-4)+(2)(-3)+(3)(1)+4=-4-6+3+4=-3<0$。
+\end{itemize}
+\end{examans}
+\end{enumerate}
+
+\section*{三、（16 分）}
+\begin{examq}
+求解一个问题，这个问题涉及从 100 到 999 的自然数。已知两个数 S 和 G，以及一个名为 \textit{bad} 的数字集合。一个数可以在某一位加一或减一“移动”至另一个数，例如 678 可移动至 679，234 可移动至 134。数之间的移动需要满足以下约束：
+\begin{itemize}
+\item 不可对为“9”的数位加一，不可对为“0”的数位减一。即不允许进位，所有的数位都在 0 到 9 之间取值。
+\item 不可将当前的数移动到 \textit{bad} 集合中的某个数。
+\item 在两个连续的移动中不可对同一位进行操作。
+\end{itemize}
+由于每一个数只有三位，在开始状态最多只有 6 个可能的移动。而第一步之后的移动都不能改变在上一步变化过的数位，因此至多只有 4 种可能的选择。你的任务是使用 A* 搜索来寻找由 S 到 G 的路径，要求移动的次数尽可能的小。（16 分）
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+请列出要使用 A* 搜索求解问题状态描述中（非节点描述）需要包括的信息。
+\end{examq}
+\begin{examans}
+要使用 A* 搜索求解该问题，状态描述中需要包括以下信息：
+\begin{enumerate}[label=\arabic*.]
+\item 当前的数（当前状态）；
+\item 当前数的上一移动改变的数位（避免两次连续移动同一位）；
+\item 移动的步数（用于计算 $g$ 值）。
+\end{enumerate}
+\end{examans}
+\item
+\begin{examq}
+为 A* 搜索设计一个启发函数，要求是可采纳的，并且不需要大量的数学计算，在可采纳的同时使其尽可能的好。解释该启发函数是可采纳的原因。
+\end{examq}
+\begin{examans}
+启发函数 $h(n)$ 为当前数与目标数 G 的每一位的差的绝对值之和，即 $h(n)=\sum_{i=1}^{3}|S_i-G_i|$。
+
+这是一个可采纳的启发函数，因为它低估了从当前状态到目标状态的最小代价（最小的步数）。每一位上的差的绝对值表示在最理想情况下需要的最小步数。
+\end{examans}
+\item
+\begin{examq}
+与本特定问题无关，解释在 A* 搜索中 $f,g,h$ 函数分别的定义是什么。
+\end{examq}
+\begin{examans}
+\begin{itemize}
+\item $f(n)$：总代价函数，表示从初始节点 S 到目标节点 G 的总估计代价，$f(n)=g(n)+h(n)$。
+\item $g(n)$：从起始节点 S 到当前节点 $n$ 的实际代价（路径代价）。
+\item $h(n)$：启发函数，表示从当前节点 $n$ 到目标节点 G 的估计代价。
+\end{itemize}
+\end{examans}
+\item
+\begin{examq}
+当 $S=567$，$G=777$，$\mathit{bad}=\{666,667\}$ 时，使用你的启发函数利用 A* 搜索来找到一个由 S 到 G 的解。画出相应的搜索树，在搜索树中的每一个节点需要标出对应的状态（包括用于区分不同状态的所有信息），以及这个节点的 $f,g,h$ 函数值。在扩展一个节点时，需要标出相应的扩展顺序（搜索树的初始节点标为 1，下一个要扩展的节点标为 2，以此类推）。此外，在扩展一个节点时，需要给出所有合法的后继节点。
+
+\textbf{注意：}如果节点的 $f$ 值相同，可考虑节点的深度，优先选择 $g$ 函数值较大的节点扩展；如果 $g$ 函数值也相同，则可随机选择。
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+\end{enumerate}
+
+\section*{四、（12 分）}
+\begin{examq}
+给定如下的博弈树，图中数字表明了该节点的效用值：
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=1cm,
+  n/.style={circle,draw,minimum size=6.5mm,inner sep=0pt,font=\small},
+  e/.style={-{Stealth[length=4pt]}}]
+\node[n] (r) at (7.5,3) {};
+\node[n] (L) at (3.5,2) {};
+\node[n] (R) at (11.5,2) {};
+\foreach \i/\x in {1/1.5,2/5.5,3/9.5,4/13.5} \node[n] (m\i) at (\x,1) {};
+\foreach \i/\x/\v in {1/0.5/99,2/2.5/95,3/4.5/18,4/6.5/22,5/8.5/99,6/10.5/05,7/12.5/88,8/14.5/06}
+  \node[n] (s\i) at (\x,0) {\v};
+\draw[e] (r)--node[above left,font=\small]{left} (L);
+\draw[e] (r)--node[above right,font=\small]{right} (R);
+\draw[e] (L)--(m1); \draw[e] (L)--(m2); \draw[e] (R)--(m3); \draw[e] (R)--(m4);
+\draw[e] (m1)--(s1); \draw[e] (m1)--(s2); \draw[e] (m2)--(s3); \draw[e] (m2)--(s4);
+\draw[e] (m3)--(s5); \draw[e] (m3)--(s6); \draw[e] (m4)--(s7); \draw[e] (m4)--(s8);
+\foreach \i/\a/\b in {1/99/08,2/90/17,3/18/18,4/22/28,5/99/08,6/05/16,7/83/06,8/06/15}{
+  \draw[e] (s\i)--++(-0.35,-0.65) node[below,font=\small]{\a};
+  \draw[e] (s\i)--++(0.35,-0.65) node[below,font=\small]{\b};
+}
+\foreach \y/\t in {3/Max,2/Min,1/Max,0/Min} \node[anchor=east,font=\small] at (-0.5,\y) {\t};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 如果搜索深度是 3，则 Max 在第一次行动时候应该选择 left 还是 right 作为后继？此时 Max 节点的 minmax 值是多少？（注意第四层节点中的数字为在无法获取整棵博弈树信息的情况下对该层的极小极大值的估计。）
+\item 如果搜索深度是 4，则 Max 在第一次行动时应该选择 left 还是 right 作为后继？此时 Max 节点的 minmax 值是多少？不论此次选择与 (1) 中是否相同，请说明原因。
+\item 使用整个博弈树的信息，按从左到右的顺序进行 $\alpha$-$\beta$ 剪枝搜索，试标明各生成节点的倒推值，并指出何处发生剪枝。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{五、（10 分）}
+\begin{examq}
+在某个城市，60\% 的成年人是男性，40\% 的成年人是女性。其中 9.5\% 的男性成年人抽烟，而 1.7\% 的女性成年人抽烟。假设在一个调查中遇到了一个抽烟的个体，那么这个个体为男性的概率是多少？
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+
+\section*{六、（16 分）}
+\begin{examq}
+考虑下图所示的贝叶斯网络，其中包括五个布尔随机变量 $I=\mathit{Intelligent}$（聪明），$H=\mathit{Honest}$（诚实），$P=\mathit{Popular}$（受欢迎），$L=\mathit{LotsOfCampaignFunds}$（有大量竞选资金），$E=\mathit{Elected}$（当选）。
+\begin{center}
+\begin{tikzpicture}[
+  bn/.style={circle,draw,thick,minimum size=11mm,font=\Large\itshape},
+  e/.style={-{Stealth[length=6pt]},thick},
+  cpt/.style={draw,inner sep=1.5pt,font=\scriptsize}]
+\node[bn] (I) at (0,4) {I};
+\node[bn] (H) at (3.6,3.7) {H};
+\node[bn] (L) at (6,3.2) {L};
+\node[bn] (P) at (4,1.6) {P};
+\node[bn] (E) at (4.2,-0.4) {E};
+\draw[e] (I)--(P); \draw[e] (H)--(P); \draw[e] (H)--(L); \draw[e] (L)--(P); \draw[e] (P)--(E);
+\node[cpt,above left=-1mm and -2mm of I] {\begin{tabular}{c}\textbf{P(I)}\\\hline .5\end{tabular}};
+\node[cpt,above=1mm of H] {\begin{tabular}{c}\textbf{P(H)}\\\hline .1\end{tabular}};
+\node[cpt,above=2mm of L] {\begin{tabular}{c|c}\textbf{H} & \textbf{P(L)}\\\hline T & .3\\ F & .9\end{tabular}};
+\node[cpt,anchor=north east] at (1.9,2.3) {\begin{tabular}{ccc|c}\textbf{I} & \textbf{H} & \textbf{L} & \textbf{P(P)}\\\hline
+T & T & T & .9\\ T & T & F & .4\\ T & F & T & .8\\ T & F & F & .2\\
+F & T & T & .8\\ F & T & F & .3\\ F & F & T & .8\\ F & F & F & .1\end{tabular}};
+\node[cpt,right=2mm of E] {\begin{tabular}{c|c}\textbf{P} & \textbf{P(E)}\\\hline T & .6\\ F & .1\end{tabular}};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+单选：以下关于该贝叶斯网络结构的那个等式哪一个是\underline{不正确}的（先不考虑 CPT）？（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item $\mathbf{P}(I,L)=\mathbf{P}(I)\mathbf{P}(L)$
+\item $\mathbf{P}(E\mid P,L)=\mathbf{P}(E\mid P,L,H)$
+\item $\mathbf{P}(P\mid I,H)=\mathbf{P}(P\mid I,H,L)$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C。分析：
+\begin{itemize}
+\item A. $\mathbf{P}(I,L)=\mathbf{P}(I)\mathbf{P}(L)$：这意味着 $I$ 和 $L$ 是独立的。从图中可以看出，$I$ 和 $L$ 之间没有直接的边，因此它们是独立的。因此这条是正确的。
+\item B. $\mathbf{P}(E\mid P,L)=\mathbf{P}(E\mid P,L,H)$：节点 $E$ 直接依赖于 $P$，而不依赖于 $L$ 或 $H$，这意味着给定 $P$ 时 $L$ 和 $H$ 不影响 $E$。所以这条也是正确的。
+\item C. $\mathbf{P}(P\mid I,H)=\mathbf{P}(P\mid I,H,L)$：节点 $P$ 直接依赖于 $I$、$H$ 和 $L$，所以给定 $I$ 和 $H$，$P$ 仍然依赖于 $L$。因此这条是不正确的。
+\end{itemize}
+\end{examans}
+\item
+\begin{examq}
+计算 $P(i,h,\neg l,p,\neg e)$。
+\end{examq}
+\begin{examans}
+根据贝叶斯网络的定义，
+\[
+P(i,h,\neg l,p,\neg e)=P(i)\,P(h)\,P(\neg l\mid h)\,P(p\mid i,h,\neg l)\,P(\neg e\mid p).
+\]
+从 CPT 表中查得 $P(i)=0.5$，$P(h)=0.1$，$P(\neg l\mid h)=0.7$，$P(p\mid i,h,\neg l)=0.4$，$P(\neg e\mid p)=0.4$，代入得
+\[
+P(i,h,\neg l,p,\neg e)=0.5\times0.1\times0.7\times0.4\times0.4=0.0056.
+\]
+\end{examans}
+\item
+\begin{examq}
+计算一个人在他是诚实的，拥有的竞选资金很少，当选成功等前提下，他是聪明的概率有多大。
+\end{examq}
+\begin{examans}
+需要计算 $P(I=i\mid H=h,L=\neg l,E=e)$。由贝叶斯公式
+\[
+P(i\mid h,\neg l,e)=\frac{P(i,h,\neg l,e)}{P(h,\neg l,e)}.
+\]
+分子：
+\[
+P(i,h,\neg l,e)=\sum_{P}P(i)\,P(h)\,P(\neg l\mid h)\,P(P\mid i,h,\neg l)\,P(e\mid P),
+\]
+其中 $P(i)=0.5$，$P(h)=0.1$，$P(\neg l\mid h)=0.7$；$P(p\mid i,h,\neg l)=0.4$，$P(e\mid p)=0.6$；$P(\neg p\mid i,h,\neg l)=0.6$，$P(e\mid\neg p)=0.1$。所以
+\[
+\begin{aligned}
+P(i,h,\neg l,e)&=0.5\times0.1\times0.7\times(0.4\times0.6+0.6\times0.1)\\
+&=0.5\times0.1\times0.7\times(0.24+0.06)=0.5\times0.1\times0.7\times0.3=0.0105.
+\end{aligned}
+\]
+分母：
+\[
+P(h,\neg l,e)=\sum_{I}P(I)\sum_{P}P(h)\,P(\neg l\mid h)\,P(P\mid I,h,\neg l)\,P(e\mid P).
+\]
+对于 $I=\neg i$，$P(\neg i)=0.5$，对应的概率值为
+\[
+\begin{aligned}
+P(h,\neg l,e\mid \neg i)&=0.5\times0.1\times0.9\times(0.8\times0.6+0.2\times0.1)\\
+&=0.5\times0.1\times0.9\times(0.48+0.02)=0.5\times0.1\times0.9\times0.5=0.0225.
+\end{aligned}
+\]
+\ExamErrata{按 CPT 应有 $P(\neg l\mid h)=0.7$、$P(p\mid\neg i,h,\neg l)=0.3$，此项应为 $0.5\times0.1\times0.7\times(0.3\times0.6+0.7\times0.1)=0.00875$，从而 $P(h,\neg l,e)=0.01925$，所求概率约为 $0.545$}
+
+所以 $P(h,\neg l,e)=0.0105+0.0225=0.033$，因此
+\[
+P(i\mid h,\neg l,e)=\frac{0.0105}{0.033}=0.318,
+\]
+即聪明的概率为 0.318。
+\end{examans}
+\end{enumerate}
+
+\section*{七、（14 分）}
+\begin{examq}
+考虑在一个数据集中每一个数据点 $\mathbf{x}_i$ 都有一个非负的权值 $r_i$，相应的，加权后的最小二乘分类问题为（此处已忽略 $b$）
+\[
+\min_{\mathbf{w}}\sum_i r_i\bigl(y_i-\mathbf{w}^{\mathrm{T}}\mathbf{x}_i\bigr)^2
+\]
+请对该优化问题进行求解。
+
+注：关于向量求导规则如下
+\[
+\begin{aligned}
+\mathrm{d}(\mathbf{A}\mathbf{x}+\mathbf{b})^{\mathrm{T}}\mathbf{C}(\mathbf{D}\mathbf{x}+\mathbf{e})&=\bigl((\mathbf{A}\mathbf{x}+\mathbf{b})^{\mathrm{T}}\mathbf{C}\mathbf{D}+(\mathbf{D}\mathbf{x}+\mathbf{e})^{\mathrm{T}}\mathbf{C}^{\mathrm{T}}\mathbf{A}\bigr)\,\mathrm{d}\mathbf{x}\\
+\mathrm{d}(\mathbf{A}\mathbf{x}+\mathbf{b})^{\mathrm{T}}(\mathbf{A}\mathbf{x}+\mathbf{b})&=\bigl(2(\mathbf{A}\mathbf{x}+\mathbf{b})^{\mathrm{T}}\mathbf{A}\bigr)\,\mathrm{d}\mathbf{x}
+\end{aligned}
+\]
+\end{examq}
+\begin{examans}
+将目标函数表示成矩阵形式。定义：$\mathbf{X}$ 是 $n\times d$ 的数据矩阵，其中每一行是一个数据点 $\mathbf{x}_i^{\mathrm{T}}$；$\mathbf{y}$ 是 $n\times1$ 的标签向量，其中每个元素是 $y_i$；$\mathbf{R}$ 是对角权重矩阵，其对角元素是 $r_i$。则目标函数
+\[
+J(\mathbf{w})=\sum_i r_i(y_i-\mathbf{w}^{\mathrm{T}}\mathbf{x}_i)^2=(\mathbf{y}-\mathbf{X}\mathbf{w})^{\mathrm{T}}\mathbf{R}(\mathbf{y}-\mathbf{X}\mathbf{w}).
+\]
+对 $\mathbf{w}$ 求导并令导数为零以找到最小值。由
+\[
+\nabla_{\mathbf{w}}J(\mathbf{w})=\nabla_{\mathbf{w}}\bigl[\mathbf{y}^{\mathrm{T}}\mathbf{R}\mathbf{y}-2\mathbf{y}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w}+\mathbf{w}^{\mathrm{T}}\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w}\bigr],
+\]
+分三部分求导：
+\begin{enumerate}[label=\arabic*.]
+\item $\mathbf{y}^{\mathrm{T}}\mathbf{R}\mathbf{y}$ 不依赖于 $\mathbf{w}$，其导数为零；
+\item $\nabla_{\mathbf{w}}(-2\mathbf{y}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w})=-2\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{y}$；
+\item $\nabla_{\mathbf{w}}(\mathbf{w}^{\mathrm{T}}\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w})=2\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w}$。
+\end{enumerate}
+于是
+\[
+\nabla_{\mathbf{w}}J(\mathbf{w})=-2\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{y}+2\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w}=0
+\ \Longrightarrow\
+\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}\mathbf{w}=\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{y}.
+\]
+假设 $\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X}$ 可逆，得
+\[
+\mathbf{w}=(\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{X})^{-1}\mathbf{X}^{\mathrm{T}}\mathbf{R}\mathbf{y}.
+\]
+\end{examans}
+
+\section*{八、（12 分）}
+\begin{examq}
+K-means 聚类算法的终止条件就是收敛，请证明 K-means 可以保证收敛性。
+\end{examq}
+\begin{examans}
+K-means 聚类算法在每次迭代中都会减少（或至少不增加）聚类的总内距离，因此它必然会收敛到某个状态。
+\end{examans}
+\end{document}

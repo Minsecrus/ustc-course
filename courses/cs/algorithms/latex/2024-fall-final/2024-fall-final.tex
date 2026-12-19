@@ -1,0 +1,589 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{fnode/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\sffamily\small},
+  fe/.style={-{Stealth[length=2mm]},semithick},
+  fl/.style={font=\sffamily\scriptsize},
+  hn/.style={circle,draw,inner sep=0pt,minimum size=2.2mm},
+  ha/.style={-{Stealth[length=1.5mm]}}}
+\newcommand{\FlowNodes}{%
+  \node[fnode] (S) at (0,0) {S};
+  \node[fnode] (A) at (1.6,1.1) {A};
+  \node[fnode] (B) at (1.6,-1.1) {B};
+  \node[fnode] (C) at (3.4,1.1) {C};
+  \node[fnode] (T) at (3.4,-1.1) {T};}
+% 哈密顿回路规约的基本图：#1 为颜色
+\newcommand{\HamBase}[1]{%
+  \foreach \i in {1,2,3} {
+    \foreach \j in {1,...,9} {
+      \node[hn,draw=#1,fill=#1!35!white] (r\i-\j) at ({(\j-1)*0.9},{-(\i-1)*1.0}) {};
+    }
+    \foreach \j [evaluate=\j as \k using int(\j+1)] in {1,...,8} {
+      \draw[ha,#1] (r\i-\j) -- (r\i-\k);
+      \draw[ha,#1] (r\i-\k) to[bend left=55] (r\i-\j);
+    }
+  }
+  \node[hn,draw=#1,fill=#1!35!white,minimum size=3mm,font=\tiny] (s) at (3.6,0.75) {$s$};
+  \node[hn,draw=#1,fill=#1!35!white,minimum size=3mm,font=\tiny] (t) at (3.6,-2.75) {$t$};
+  \draw[ha,#1] (r1-1) -- (r2-1); \draw[ha,#1] (r2-1) -- (r3-1);
+  \draw[ha,#1] (r1-9) -- (r2-9); \draw[ha,#1] (r2-9) -- (r3-9);
+  \draw[ha,#1] (r1-1) to[out=-75,in=180] (3.2,-0.42) to[out=0,in=105] (r2-9);
+  \draw[ha,#1] (r1-9) to[out=-105,in=0] (3.9,-0.62) to[out=180,in=75] (r2-1);
+  \draw[ha,#1] (r2-1) to[out=-75,in=180] (3.2,-1.42) to[out=0,in=105] (r3-9);
+  \draw[ha,#1] (r2-9) to[out=-105,in=0] (3.9,-1.62) to[out=180,in=75] (r3-1);
+  \draw[ha,#1] (s) -- (r1-1); \draw[ha,#1] (s) -- (r1-9);
+  \draw[ha,#1] (r3-1) to[out=-60,in=180] (t); \draw[ha,#1] (r3-9) to[out=-120,in=0] (t);
+  \draw[ha,#1] (t) to[out=180,in=-90] (-0.75,-1.0) to[out=90,in=180] (s);
+}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2024 年秋季学期算法基础期末试卷}
+
+\textbf{主定理}：令 $a\ge1$ 和 $b>1$ 是常数，$f(n)$ 是一个函数，$T(n)$ 是定义在非负整数上的递归式：
+\[
+T(n)=aT(n/b)+f(n)
+\]
+其中我们将 $n/b$ 解释为 $\lfloor n/b\rfloor$ 或 $\lceil n/b\rceil$。那么 $T(n)$ 有如下渐进界：
+\begin{enumerate}[label=\arabic*.]
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=O(n^{\log_b a-\varepsilon})$，则 $T(n)=\Theta(n^{\log_b a})$。
+\item 若对整数 $k\ge0$ 有 $f(n)=\Theta(n^{\log_b a}\lg^k n)$，则 $T(n)=\Theta(n^{\log_b a}\lg^{k+1}n)$。
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=\Omega(n^{\log_b a+\varepsilon})$，且对某个常数 $c<1$ 和所有足够大的 $n$ 有 $af(n/b)\le cf(n)$，则 $T(n)=\Theta(f(n))$。
+\end{enumerate}
+
+\section*{一、判断题（根据表述判断正误，并简要说明理由；每题 5 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 递归式 $T(n)=T\left(\left\lfloor\frac n5\right\rfloor\right)+T\left(\left\lceil\frac{7n}{10}\right\rceil+6\right)+\Theta(n)$ 的解为 $T(n)=\Theta(n\log n)$。
+\end{examq}
+\begin{examans}
+错误。\textbf{证明：假设 $T(n)=\Omega(n\log n)$。}若存在常数 $c>0$ 使得 $T(n)\ge cn\log n$ 对足够大 $n$ 成立，则有：
+\[
+cn\log n\le c\left(\frac n5\log\frac n5\right)+c\left(\frac{7n}{10}\log\frac{7n}{10}\right)+\Theta(n).
+\]
+注意：$\log\frac n5=\log n-\log5$，$\log\frac{7n}{10}=\log n-\log\frac{10}{7}$。代入得：
+\[
+cn\log n\le cn\left(\frac15(\log n-\log5)+\frac7{10}\Bigl(\log n-\log\frac{10}7\Bigr)\right)+\Theta(n).
+\]
+合并系数：$\frac15+\frac7{10}=0.9$。故近似为：$cn\log n\le0.9cn\log n+\Theta(n)$。这意味着：$0.1cn\log n\le\Theta(n)$，即对大 $n$ 来说，$n\log n$ 无法由线性项 $\Theta(n)$ 限制。这与假设 $T(n)=\Omega(n\log n)$ 矛盾。因此，$T(n)=\Theta(n\log n)$ 不成立。
+\end{examans}
+
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 如果一棵红黑树的所有节点都是黑色的，那么它一定是一棵完美平衡的二叉树。
+\end{examq}
+\begin{examans}
+正确。从任一节点到其每个叶子的所有路径上的黑色节点数相同，每条路径上的节点数量一致，因此树是平衡的，且所有叶子节点的深度相同。
+\end{examans}
+
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 对于长度为 $m$ 的模式串，KMP 算法和有限自动机算法的预处理时间均为 $\Theta(m)$。
+\end{examq}
+\begin{examans}
+错误。有限自动机的预处理时间为 $O(m|\Sigma|)$，KMP 的预处理时间为 $\Theta(m)$。
+\end{examans}
+
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 经典 0/1 背包问题的动态规划解法有着多项式时间复杂度，因此可以得出该问题属于 P 问题。
+\end{examq}
+\begin{examans}
+错误。0/1 背包问题的动态规划解法属于伪多项式时间复杂度问题，而不是严格的多项式时间复杂度问题。
+\end{examans}
+
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 假定在一个权重函数为 $w$ 的有向图 $G$ 上运行 Johnson 算法，如果图 $G$ 包含一条权重为 0 的环路 $c$，那么对于环路 $c$ 上的每条边 $(u,v)$，重新赋权后 $\hat w(u,v)>0$。
+\end{examq}
+\begin{examans}
+错误。任何环的总权重在重新加权过程中保持不变，将环 $c$ 视为一个具有相同起点和终点的路径，$\hat w(c)=w(c)+h(v_0)-h(v_k)=w(c)=0$，而重新加权后不存在负权边，这必然意味着它们每一条边的权重单独都等于零。重新赋权后 $\hat w(u,v)=0$。
+\end{examans}
+
+\item
+\begin{examq}
+(\textbf{T},\quad\textbf{F}) 对于同一个输入图，Kruskal 算法返回的最小生成树相同。
+\end{examq}
+\begin{examans}
+错误。Kruskal 算法在处理具有相同权重的边时，选择哪条边加入生成树是不确定的。
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（根据题目要求写出解答过程；每题 10 分，共 40 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+对哈希表 $h$ 进行研究，哈希表的初始容量为 $C$，支持以下操作：
+\begin{itemize}
+\item \textbf{INSERT$(x,h)$ 插入操作}：将 $x$ 插入哈希表 $h$。然后，当哈希表中的元素数 $k>0.5C$ 时，将触发哈希表扩容，将哈希表容量扩增为原来的 2 倍，然后将原先哈希表里的元素重新插入扩容后的哈希表。
+\item \textbf{QUERY$(x,h)$ 查询操作}：查询 $x$ 是否在哈希表 $h$ 中。
+\end{itemize}
+对于 INSERT, QUERY 组成的长度为 $n\,(n\gg C)$ 的操作序列，请你给出它的一个最坏摊还时间复杂度。
+\end{examq}
+\begin{examans}
+采用聚合分析。单个元素插入操作的时间复杂度 $O(1)$。查询操作的时间复杂度为 $O(1)$。扩容操作的时间复杂度为 $O(n)$，但是扩容次数是有限的，为 $O(\log n)$ 次，所有扩容代价的累积应该为 $O(n)=O(C)+O(2C)+O(4C)+\dots+O(n)$，均摊后，则扩容的代价为常数 $O(1)$。
+
+因此，摊还代价应该为 $O(1)$。
+\end{examans}
+
+\item
+\begin{examq}
+给定无向图 $G=(V,E)$，$|V|=n$，$|E|=m$，以及参数 $k\le n$，选择一个边的集合 $E'\subseteq E$，使得图 $G'=(V,E')$ 恰好有 $k$ 个连通块。请设计时间复杂度为 $O(m\log m)$ 的算法，判断是否存在一个这样的一个边集 $E'$。如果存在，则输出 $E'$ 中边的权值和的最小值。请给出伪代码、算法解释以及时间复杂度分析。不需要证明算法的正确性。
+
+例：对于图 $G$，顶点集合为 $V=\{1,2,3,4\}$，边的集合为 $E=\{(1,2,10),(2,3,20),(3,4,30),(1,4,40)\}$，参数 $k=3$。选择 $E'=\{(1,2,10)\}$ 或 $E'=\{(2,3,20)\}$ 或 $E'=\{(3,4,30)\}$，或 $E'=\{(1,4,40)\}$，则图 $G'$ 恰好有 3 个连通块，其中最小的边权值和为 10。
+\end{examq}
+\begin{examans}
+算法分析：参考 kruskal 算法流程，初始 $G_0=(V,\emptyset)$ 有 $n$ 个连通块，需要从小到大添加边，如果某次添加的边会导致图中形成环，则丢弃这条边。如果可以添加 $n-k$ 条这样的边 $E'$，那么 $(V,E')$ 就恰好有 $k$ 个连通块，且选择的 $E'$ 的权值和是最小的。
+
+时间复杂度分析：给边集排序时间复杂度 $O(m\log m)$，并查集复杂度 $O(m)$，所以最终时间复杂度为 $O(m\log m+m)=O(m\log m)$。
+
+伪代码：
+\begin{verbatim}
+kruskal(V, E, k)
+    sort E
+    add_edge_count = 0
+    sum_edge_value = 0
+    for (u, v) in E
+        if u and v are not connected in union_find set
+            connect u and v in union_find set
+            add_edge_count = add_edge_count + 1
+            sum_edge_value = sum_edge_value + (u, v)'s value
+        if add_edge_count >= k
+            output sum_edge_value
+    if add_edge_count < k
+        output no
+\end{verbatim}
+\ExamErrata{按上文算法分析，伪代码中的判断条件疑应为 \texttt{add\_edge\_count >= n-k} 与 \texttt{add\_edge\_count < n-k}}
+\end{examans}
+
+\item
+\begin{examq}
+下图是一个有向图的网络流，源节点为 $s$，汇点为 $t$，请根据 FORD-FULKERSON 方法求解出该图从 $s$ 到 $t$ 的最大流。（画出每一步的残存网络和网络流图，并标明增广路径）。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\FlowNodes
+\draw[fe] (S) -- node[above left] {20} (A);
+\draw[fe] (S) -- node[below left] {20} (B);
+\draw[fe] (A) -- node[above] {5} (C);
+\draw[fe] (A) -- node[left] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8} (C);
+\draw[fe] (C) -- node[right] {16} (T);
+\draw[fe] (B) -- node[below] {10} (T);
+\node at (1.7,-2.1) {流网络图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+左列为每一步的残存网络（标明增广路径），右列为对应的网络流图：
+\begin{center}
+\begin{tikzpicture}[scale=0.85,every node/.append style={font=\sffamily\scriptsize},fnode/.append style={minimum size=6mm}]
+% 第 1 步
+\begin{scope}
+\FlowNodes
+\node[anchor=west] at (-0.4,1.7) {S->B->T};
+\draw[fe] (S) -- node[above left] {20} (A);
+\draw[fe] (A) -- node[above] {5} (C);
+\draw[fe] (A) -- node[pos=0.4,right] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8} (C);
+\draw[fe] (C) -- node[right] {16} (T);
+\draw[fe] (B) to[bend right=15] node[pos=0.45,above right=-1pt] {10} (S);
+\draw[fe] (S) to[bend right=15] node[below left=-1pt] {10} (B);
+\draw[fe] (T) -- node[below] {10} (B);
+\end{scope}
+\begin{scope}[xshift=6cm]
+\FlowNodes
+\draw[fe] (S) -- node[above left] {20} (A);
+\draw[fe] (S) -- node[below left] {10/10} (B);
+\draw[fe] (A) -- node[above] {5} (C);
+\draw[fe] (A) -- node[left] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8} (C);
+\draw[fe] (C) -- node[right] {16} (T);
+\draw[fe] (B) -- node[below] {10/10} (T);
+\end{scope}
+% 第 2 步
+\begin{scope}[yshift=-3.6cm]
+\FlowNodes
+\node[anchor=west] at (-0.4,1.7) {S->A->C->T};
+\draw[fe] (S) to[bend left=15] node[above left=-1pt] {15} (A);
+\draw[fe] (A) to[bend left=15] node[pos=0.5,below right=-1pt] {5} (S);
+\draw[fe] (C) -- node[above] {5} (A);
+\draw[fe] (A) -- node[pos=0.4,right] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8} (C);
+\draw[fe] (T) to[bend left=15] node[left] {5} (C);
+\draw[fe] (C) to[bend left=15] node[right] {11} (T);
+\draw[fe] (B) to[bend right=15] node[pos=0.45,above right=-1pt] {10} (S);
+\draw[fe] (S) to[bend right=15] node[below left=-1pt] {10} (B);
+\draw[fe] (T) -- node[below] {10} (B);
+\end{scope}
+\begin{scope}[xshift=6cm,yshift=-3.6cm]
+\FlowNodes
+\draw[fe] (S) -- node[above left] {5/20} (A);
+\draw[fe] (S) -- node[below left] {10/10} (B);
+\draw[fe] (A) -- node[above] {5/5} (C);
+\draw[fe] (A) -- node[left] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8} (C);
+\draw[fe] (C) -- node[right] {5/16} (T);
+\draw[fe] (B) -- node[below] {10/10} (T);
+\end{scope}
+% 第 3 步
+\begin{scope}[yshift=-7.2cm]
+\FlowNodes
+\node[anchor=west] at (-0.4,1.7) {S->B->C->T};
+\draw[fe] (S) to[bend left=15] node[above left=-1pt] {15} (A);
+\draw[fe] (A) to[bend left=15] node[pos=0.5,below right=-1pt] {5} (S);
+\draw[fe] (C) -- node[above] {5} (A);
+\draw[fe] (A) -- node[pos=0.4,right] {10} (B);
+\draw[fe] (C) -- node[pos=0.45,above left=-1pt] {8} (B);
+\draw[fe] (T) to[bend left=15] node[left] {13} (C);
+\draw[fe] (C) to[bend left=15] node[right] {3} (T);
+\draw[fe] (B) to[bend right=15] node[pos=0.45,above right=-1pt] {18} (S);
+\draw[fe] (S) to[bend right=15] node[below left=-1pt] {2} (B);
+\draw[fe] (T) -- node[below] {10} (B);
+\end{scope}
+\begin{scope}[xshift=6cm,yshift=-7.2cm]
+\FlowNodes
+\draw[fe] (S) -- node[above left] {5/20} (A);
+\draw[fe] (S) -- node[below left] {18/20} (B);
+\draw[fe] (A) -- node[above] {5/5} (C);
+\draw[fe] (A) -- node[left] {10} (B);
+\draw[fe] (B) -- node[pos=0.55,above left=-1pt] {8/8} (C);
+\draw[fe] (C) -- node[right] {13/16} (T);
+\draw[fe] (B) -- node[below] {10/10} (T);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+如图所示，最大流为 23。
+\end{examans}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=(\alph*)]
+\item 写出 P、NP 问题的定义，并说明如何证明 NP-hard 和 NPC (NP-complete) 问题。
+\item 若 $P\ne NP$，画出韦恩图描述 P、NP、NP-hard 和 NPC (NP-complete) 问题之间的包含关系。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(a)
+\begin{itemize}
+\item P 问题是指多项式时间内可解的判定问题。
+\item NP 问题是指多项式时间内可验证的判定问题。
+\item 证明 NP-hard：如果对于每个问题 $A\in NP$，都有 $A\le_p B$，则问题 B 是 NP-hard。（NP-hard 问题不一定是 NP 问题，但是所有 NP 问题都能在多项式时间内规约到该问题。）
+\item 证明 NPC (NP-complete)：如果 B 是 NP-hard，并且 $B\in NP$，则 B 是 NP-complete。（NPC 问题具有两个性质：(1) NPC 问题是一个 NP 问题，(2) 所有的 NP 问题都可以在多项式时间内归约为 NPC 问题。）
+\end{itemize}
+
+(b)
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\draw (0,0) circle (1.3);
+\draw[densely dotted] (0,-0.78) ellipse (0.68 and 0.48);
+\draw[black!60] (-1.5,3.4) .. controls (-1.5,-1.0) and (1.5,-1.0) .. (1.5,3.4);
+\node at (0,2.3) {\textbf{NP-Hard}};
+\node at (0,0.7) {\textbf{NP-Complete}};
+\node at (-0.8,-0.05) {\textbf{NP}};
+\node at (0,-0.78) {\textbf{P}};
+\draw[densely dotted,black!50] (-2.0,-1.3) -- (2.4,-1.3);
+\node[font=\small] at (0,-1.75) {$\mathrm{P}\ne\mathrm{NP}$};
+\draw[-{Stealth}] (2.2,-2.3) -- (2.2,3.4);
+\node[rotate=90,font=\sffamily\tiny] at (2.0,-0.3) {Complexity};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{三、综合题（根据题目要求写出解答过程；每题 15 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+设有一行 $n$ 个方格，每个方格中包含 4 个正整数。游戏开始时，你将一个标记（token）放在最左边的方格上。每一步，你都需要从标记所在的方格中选取其中一个整数（该格内的 4 个正整数可任选其一），根据选定的整数，将标记向右移动相应的格数。如果标记在移动中越过了最右侧的方格，则游戏结束。你的目标是使得游戏的移动步数尽可能多。
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\sffamily\small]
+\foreach \a/\b/\c/\d [count=\i] in {1/8/4/2, 5/2/3/6, 2/7/1/8, 3/8/9/4, 7/2/1/6, 3/8/4/9, 6/9/7/10, 4/8/6/3, 5/7/2/9, 1/4/3/8, 5/9/7/2, 10/2/7/6, 3/5/1/4} {
+  \draw[thick] ({\i*1.15-0.4},-0.4) rectangle ({\i*1.15+0.4},0.4);
+  \node (p\i-1) at ({\i*1.15-0.2},0.18) {\a};
+  \node (p\i-2) at ({\i*1.15+0.2},0.18) {\b};
+  \node (p\i-3) at ({\i*1.15-0.2},-0.2) {\c};
+  \node (p\i-4) at ({\i*1.15+0.2},-0.2) {\d};
+}
+\foreach \p in {p1-3,p5-3,p6-1,p9-3,p11-4,p13-3}
+  \draw[red!80!black,thick] (\p) circle (0.17);
+\foreach \x/\y in {1/5,5/6,6/9,9/11,11/13} {
+  \draw[thick,-{Stealth}] ({\x*1.15+0.1},0.4) -- ({\x*1.15+0.3},0.75) -- ({\y*1.15-0.25},0.75) -- ({\y*1.15-0.1},0.42);
+}
+\draw[thick,-{Stealth}] ({13*1.15+0.1},0.4) -- ({13*1.15+0.3},0.75) -- ({13*1.15+1.0},0.75);
+\end{tikzpicture}
+
+这是一个允许六步移动的示例。（这不是最长的合法移动序列。）
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item 证明一个显而易见的贪心策略（即每一步总是选择该格中最小的整数进行移动）并不总能给出最多的移动步数。你的证明应给出一个小的反例，并说明一个优于该贪心策略的移动序列。
+\item 描述并分析一个高效的算法来确定在给定的实例下能获得的最大合法移动次数。理想情况下，该算法的时间复杂度应为 $O(n)$。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(a) 反例示意：
+\[
+\text{方格序列: }[\{1,2,3,4\},\{10,10,10,10\},\{1,1,1,1\},\{1,1,1,1\},\{1,1,1,1\},\{1,1,1,1\},\{1,1,1,1\}]
+\]
+在此例中，假设标记从最左格开始。如果使用贪心策略，只能走 2 步，但如果第一个选别的数字，均多于两步。
+
+(b1) 向前搜索：利用动态规划的思想来解决该问题，可以将状态定义为：“从第 $i$ 个格子开始，最多能走多少步（包括从该格出发的这一步）”。记 $dp[i]$ 表示当标记位于第 $i$ 个方格时所能实现的最大移动次数（包括当前这一步）。如果从第 $i$ 个方格选定的数字使得下一步越过了最后的方格，那么从 $i$ 出发的移动次数为 1（因为这一步直接结束游戏）。否则，从 $i$ 出发的最大移动次数为 $1+dp[i+k]$，这里 $k$ 是从当前格子所选的移动步数中的一个。
+
+为了方便计算，可以从后往前计算 $dp$ 数组。当 $i$ 大于 $n$ 时，没有格子可走，因此 $dp[i]=0$。当 $i\le n$ 时，我们根据格子 $i$ 中的 4 个数字，找到所有可能的下一步位置 $i+k$，并取这些可能性中能使 $dp[i]$ 最大的路径。
+
+复杂度分析：该算法只需对每一个方格进行一次处理，并在每个方格中进行常数（4 次）操作来更新状态，因此时间复杂度为 $O(n)$。空间复杂度为 $O(n)$ 用于存储 $dp$ 数组。
+
+(b2) 向后搜索 1. 从左到右依次处理方格并记录“到达该方格时，已经能够实现的最大移动次数”。2. 对于每一个方格 $i$ 和该格中的 4 个数值 $a_{i,1},a_{i,2},a_{i,3},a_{i,4}$，计算跳转位置 $j=i+a_{i,x}$。如果 $j$ 超出了最右的方格，则从此结束游戏；否则根据 $i$ 的最优结果更新 $j$ 的状态。3. 由于你从左到右一次遍历并更新，且每个格的后继状态只需 $O(1)$ 时间（4 个数的跳转），整个过程可在 $O(n)$ 时间内完成。
+\end{examans}
+
+\item
+\begin{examq}
+在一个虚拟商品交易市场中，不同商品之间存在交换比率。例如，1 单位的商品 $A$ 可以交换成 2 单位的商品 $B$，1 单位的商品 $B$ 可以交换成 0.5 单位的商品 $C$。通过商品之间的多次交换，有可能通过一系列循环交易从初始商品获得更多的收益。
+
+假设市场中有 $n$ 种商品 $\{g_1,g_2,\dots,g_n\}$ 和一个 $n\times n$ 的交易比率矩阵 $E$，其中 $E[i,j]$ 表示 1 单位商品 $g_i$ 可以交换得到的商品 $g_j$ 的数量。
+\begin{enumerate}[label=(\alph*)]
+\item 请设计一个有效（多项式时间复杂度）算法，判断是否存在一个商品序列
+\[
+\langle g_{i_1},g_{i_2},\dots,g_{i_k}\rangle,
+\]
+使得：
+\[
+E[i_1,i_2]\cdot E[i_2,i_3]\cdot\ldots\cdot E[i_{k-1},i_k]\cdot E[i_k,i_1]>1.
+\]
+换句话说，是否存在一个交易路径可以使初始商品经过若干轮交易后获得收益。请给出伪代码，并分析算法的时间复杂度。
+\item 如果存在这样的商品序列，请设计一个多项式时间复杂度的算法输出这个序列（即使初始商品获得最大收益的循环路径）。给出伪代码，并分析算法的时间复杂度。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(a) 将交易比率矩阵 $E$ 转换为加法图中的权重矩阵 $W$，定义：
+\[
+W[i,j]=-\log(E[i,j]).
+\]
+则原问题变为：\textbf{判断图中是否存在一个负权环。}
+
+\textbf{解决方法：}利用 \textbf{Bellman-Ford 算法}检测负权环：
+\begin{enumerate}[label=\arabic*.]
+\item 将距离数组 dist 和前驱数组 pred 初始化。
+\item 迭代 $n-1$ 次，松弛所有边。
+\item 如果在第 $n$ 次迭代仍存在可以被松弛的边，则图中存在负权环。
+\end{enumerate}
+\textbf{时间复杂度：}$O(n^3)$，其中 $n$ 是商品个数。
+
+(b) \textbf{算法思路：}当检测到负权环时，沿着前驱节点回溯，提取该环的路径。
+
+\textbf{步骤：}
+\begin{enumerate}[label=\arabic*.]
+\item 在检测到负权环时，从某个被松弛的节点开始逆向追踪前驱节点，直到回到相同节点。
+\item 输出该路径作为商品序列。
+\end{enumerate}
+\textbf{时间复杂度：}
+\begin{itemize}
+\item 转换矩阵 $E\to W$：$O(n^2)$
+\item Bellman-Ford 检测负权环：$O(n^3)$
+\item 路径追踪：$O(n)$。
+\end{itemize}
+总时间复杂度为：$O(n^3)$。
+
+\textbf{输出：}如果存在盈利循环，算法会输出具体的商品序列 $\langle g_{i_1},g_{i_2},\dots,g_{i_k}\rangle$。
+\end{examans}
+\end{enumerate}
+
+\section*{四、附加题（根据题目要求写出解答过程；题目二选一，每题 10 分，共 10 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+重走西游路之最佳打卡路线
+
+你手中有一张山西省的交通地图 $G=(V,E,w)$（加权有向图），其中每个节点 $v\in V$ 表示一个景点，每条边 $(u,v)\in E$ 表示从景点 $u$ 到景点 $v$ 的一条路线，$w_{uv}$ 则表示经过边 $(u,v)$ 所需的时间。重走西游路的最佳打卡路线为依次游览 $v_0,v_1,\dots,v_k$ 共 $k\,(k<|V|)$ 个景点。
+
+你的目标是在图 $G$ 中找到一条最短路径，该路径依次访问 $v_0,v_1,\dots,v_k$，可以选择多次访问顶点。（路径必须包含 $v_0,v_1,\dots,v_k$ 作为子序列；路径可以多次访问某个顶点。例如，路径 $v_0,v_3,v_1,u_4,v_2,v_3,\dots,v_k$ 是合法的。）
+
+幸运的是，你在 ChatGPT 上发现了一个山西旅行规划助手，名为 Paths Wukong，它可以计算在给定加权图中从给定起点 $s$ 到目标点 $t$ 的最短路径，每次调用 API 仅需支付 1 元的费用。显然你可以通过支付 $k$ 元（调用 $k$ 次）来解决此问题，调用 Paths Wukong $(v_0,v_1,G),(v_1,v_2,G),\dots,(v_{k-1},v_k,G)$ 并将它们的结果拼接在一起。但为了节约 API 调用成本，请描述如何通过调用 Paths Wukong 仅支付 1 元来解决此问题。
+\end{examq}
+\begin{examans}
+为了构造图 $G'$，我们从原始图 $G$ 的 $k$ 个拷贝的不交并集开始，使用上标来表示这些不同的拷贝 $G^1,G^2,\dots,G^k$。具体来说，对于 $V$ 中的每个顶点 $v$，我们在 $V'$ 中创建 $v^1,v^2,\dots,v^k$ 的拷贝；对于每条边 $(u,v)\in E$，我们在 $E'$ 中构造边 $(u^1,v^1),(u^2,v^2),\dots,(u^k,v^k)$，它们的权重为 $w(u,v)$。然后，我们添加边 $(v_2^1,v_2^2),(v_3^2,v_3^3),\dots,(v_k^{k-1},v_k^k)$，这些边的权重为 0，来完成图 $G'$。最后，我们设置起点 $s=v_0^1$ 和目标点 $t=v_k^k$，并调用 Paths Wukong $(s,t,G')$。
+
+直观上，子图 $G^i$ 表示路径在访问 $v_0,v_1,\dots,v_{i-1}$ 的情形，并且当前目标是访问 $v_i$。一旦路径访问了 $v_i$，它可以沿着权重为 0 的边 $(v_i^i,v_i^{i+1})$，表示 $v_i$ 已被访问。（路径可以选择不沿着这些边前进，但最终必须如此才能到达 $G^k$ 中的目标顶点 $t$。）
+
+一旦我们在 $G'$ 中找到了最短路径，我们可以将其转换为 $G$ 中的路径，只需将每个顶点 $u^i\in V'$ 替换为 $u\in V$，然后移除任何循环边 $(v_i,v_i)$（由于权重为 0 的边 $(v_i^i,v_i^{i+1})$ 造成的）。直观上，我们只需要将 $G$ 的 $k$ 个拷贝压平为一个单一图即可。
+\end{examans}
+
+\item
+\begin{examq}
+NP-hard
+
+已知 3SAT 问题为 NP-hard 问题，证明哈密顿回路问题是 NP-hard 问题。
+
+哈密顿回路问题的定义：给定一个无向图 $G=(V,E)$，判断是否存在一条经过图中每个顶点恰好一次的回路。
+\end{examq}
+\begin{examans}
+\textbf{规约}
+\begin{itemize}
+\item 3SAT 实例：$X=\{x_1,x_2,\dots,x_n\}$，$C=\{C_1,C_2,\dots,C_m\}$
+\item 哈密顿回路实例：$G=(V,E)$
+\end{itemize}
+(1) 对于每个变量 $x_i$，创建 $3m+3$ 个顶点，命名为 $v_{i,1},v_{i,2},\dots,v_{i,3m+3}$，并且对于每个 $1\le j\le 3m+2$，添加边 $(v_{i,j},v_{i,j+1})$ 和 $(v_{i,j+1},v_{i,j})$，如图 1 所示。对于构成的路径左右往返，如果从左往右，则 $x_i=1$，如果从右往左，则 $x_i=0$。
+
+(2) 对于每个 $1\le i\le n-1$，添加边 $(v_{i,1},v_{i+1,1})$、$(v_{i,1},v_{i+1,3m+3})$、$(v_{i,3m+3},v_{i+1,1})$、$(v_{i,3m+3},v_{i+1,3m+3})$。
+
+(3) 添加两个节点 $s,t$，添加边 $(s,v_{1,1})$、$(s,v_{1,3m+3})$、$(v_{3m+3,3m+3},t)$、$(v_{3m+3,1},t)$。\ExamErrata{后两条边的下标疑为 $(v_{n,3m+3},t)$、$(v_{n,1},t)$}
+
+(4) 添加边 $(t,s)$。
+
+目前为止构造了图 2。
+
+设现在构造的图为 $G'$，我们可以看出其中有哈密顿回路，且从 $t$ 出发到达 $s$，再经过各个 $v$，最后到达 $t$，记为 $A$。
+
+现在开始子句约束：
+
+(5) 对于每个子句 $C_a$，创建一个节点 $c_a$，假设 $C_a=z_i\vee z_j\vee z_k$，则如果
+\[
+z_i=x_i
+\]
+则添加边 $(v_{i,3a},c_a)$ 和 $(c_a,v_{i,3a+1})$
+\[
+z_i=\bar{x}_i
+\]
+则添加边 $(v_{i,3a+1},c_a)$ 和 $(c_a,v_{i,3a})$
+
+我们能看到，如果 $x_i=1$ 使得 $C_a=1$，则说明可以将 $c_a$ 加入哈密顿回路中。因此图 $G$ 中的回路当且仅当 $C_a=1$。
+
+\textbf{证明多项式时间规约}
+
+$G$ 中有 $(3m+3)\times n+2$ 个顶点，$(3m+2)\times2\times n+4(n-1)+5$ 条边，因此多项式规约。
+
+\textbf{结论}
+
+如果有一个真值赋值，则说明每个 $C_a=1$，因此可加入点，使用构造得 $G$ 中有 $HC$。如果 $G$ 中有 $HC$，则表示 $HC$ 经过去每个 $c_a$，因此每个 $C_a$ 真值赋值：如果从左到右，则 $x_i=1$，否则 $x_i=0$。
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \j in {1,...,9} \node[hn,fill=gray!35] (q\j) at ({(\j-1)*0.9},0) {};
+\foreach \j [evaluate=\j as \k using int(\j+1)] in {1,...,8} {
+  \draw[ha] (q\j) -- (q\k);
+  \draw[ha] (q\k) to[bend left=55] (q\j);
+}
+\node[font=\small] at (3.6,-0.75) {图 1};
+\end{tikzpicture}
+
+\bigskip
+\begin{tikzpicture}
+\HamBase{black}
+\draw[{Stealth}-{Stealth},green!45!black,thick] (7.75,0) -- node[right,font=\sffamily\small\bfseries] {$n$} (7.75,-2.0);
+\draw[{Stealth}-{Stealth},green!45!black,thick] (-0.1,-3.25) -- node[fill=white,font=\sffamily\small\bfseries] {3k + 3} (7.3,-3.25);
+\node[font=\small] at (3.6,-3.75) {图 2};
+\end{tikzpicture}
+
+\bigskip
+\begin{tikzpicture}
+\fill[blue!30,draw=black] (1.45,0.32) rectangle (3.05,-2.32);
+\HamBase{gray}
+\foreach \i in {1,2,3} \node[right,font=\sffamily\small] at ($(r\i-9)+(0.2,0)$) {$x_{\i}$};
+\node[draw,fill=gray!40,font=\sffamily\small] (C1) at (6.4,1.6) {$C_1=x_1\vee\overline{x_2}\vee x_3$};
+\draw[-{Stealth},very thick,red!70!black] (r1-3) -- (C1.south west);
+\draw[-{Stealth},very thick,red!70!black] ([xshift=6pt]C1.south west) -- (r1-4);
+\draw[-{Stealth},very thick,green!45!black] (r2-4) -- ([xshift=-10pt]C1.south);
+\draw[-{Stealth},very thick,green!45!black] ([xshift=-4pt]C1.south) -- (r2-3);
+\draw[-{Stealth},very thick,blue!70!black] (r3-3) -- ([xshift=-12pt]C1.south east);
+\draw[-{Stealth},very thick,blue!70!black] ([xshift=-6pt]C1.south east) -- (r3-4);
+\node[font=\small] at (3.6,-3.4) {图 3};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{document}

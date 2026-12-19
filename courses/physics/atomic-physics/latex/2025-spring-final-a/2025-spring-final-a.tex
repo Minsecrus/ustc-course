@@ -1,0 +1,333 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}[1][2.0cm]{\,\underline{\hspace{#1}}\,}
+\newcommand{\choices}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+    A.\ #1 & B.\ #2 \\[2pt]
+    C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+\newcommand{\choicesrow}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+\newcommand{\jj}[2]{\left(#1,#2\right)}
+
+\begin{document}
+\ExamTitle{2025 年春季学期原子物理（A）期末试卷（回忆版）}
+
+\textbf{物理学常数}
+
+\textbf{基本常数：}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.02\textwidth}}p{0.50\textwidth}@{}}
+电子电荷 $e = 1.60\times 10^{-19}\,\mathrm{C}$ &
+Planck 常数 $h = 6.63\times 10^{-34}\,\mathrm{J\cdot s}$ \\
+真空光速 $c = 3.00\times 10^{8}\,\mathrm{m/s}$ &
+真空磁导率 $\mu_0 = 4\pi\times 10^{-7}\,\mathrm{N\cdot A^{-2}}$ \\
+真空介电常数 $\varepsilon_0 = 8.85\times 10^{-12}\,\mathrm{C^2\cdot J^{-1}\cdot m^{-1}}$ &
+玻尔兹曼常数 $k = 8.62\times 10^{-5}\,\mathrm{eV\cdot K^{-1}}$ \\
+阿伏伽德罗常数 $N_A = 6.022\times 10^{23}\,\mathrm{mol^{-1}}$ &
+\end{tabular}
+}
+
+\textbf{原子相关常数：}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.02\textwidth}}p{0.50\textwidth}@{}}
+电子质量 $m_e = 9.11\times 10^{-31}\,\mathrm{kg} = 0.511\,\mathrm{MeV}/c^2$ &
+原子质量单位 $u = 1.66\times 10^{-27}\,\mathrm{kg} = 931\,\mathrm{MeV}/c^2$ \\
+玻尔半径 $a_1 = 0.529\times 10^{-10}\,\mathrm{m}$ &
+Rydberg 常数 $R_\infty = 1.0973731\times 10^{7}\,\mathrm{m^{-1}}$ \\[2pt]
+\multicolumn{2}{@{}l@{}}{Bohr 磁子 $\mu_B = \dfrac{e\hbar}{2m_e} = 0.927\times 10^{-23}\,\mathrm{J\cdot T^{-1}} = 5.788\times 10^{-5}\,\mathrm{eV\cdot T^{-1}}$} \\[6pt]
+\multicolumn{2}{@{}l@{}}{精细结构常数 $\alpha = \dfrac{e^2}{4\pi\varepsilon_0\hbar c} = \dfrac{1}{137.036}$}
+\end{tabular}
+}
+
+\textbf{组合常数：}
+$\dfrac{e^2}{4\pi\varepsilon_0} = 1.44\,\mathrm{fm\cdot MeV}$，\quad $m_ec^2 = 0.511\,\mathrm{MeV}$，\quad $hc = 1.240\,\mathrm{nm\cdot keV}$
+
+\ExamRecallNote{本试卷为回忆版，并对解答题的排版进行了一定的调整.}
+
+\section*{一、选择题（每小题 3 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+正电子为中心粒子与电子组成电子偶素，则其巴尔末系最长的波长为
+\choicesrow{656.5 nm}{1313.0 nm}{328.3 nm}{164.1 nm}
+\end{examq}
+\item
+\begin{examq}
+在一次使用金箔做 $\alpha$ 粒子散射实验的过程中，探测器分别在散射角 $120^\circ$ 和 $60^\circ$ 处，相同时间内测量到的粒子数之比为
+\choicesrow{1:1}{1:2}{1:4}{1:9}
+\end{examq}
+\item
+\begin{examq}
+在计算电子的德布罗意波长时，使用非相对论性动量，则当电子的动能为多大时，计算的误差为 10\%
+\choicesrow{0.105 MeV}{0.215 MeV}{0.420 MeV}{0.053 MeV}
+\end{examq}
+\item
+\begin{examq}
+某粒子在一维无限深势阱中运动，势阱的宽度为 $L$. 先将势阱宽度改为 $\dfrac{L}{2}$，则
+\choices{粒子的能量变为一半}{粒子的能量变为四倍，概率波更加密集}{粒子的波函数不变，只有能量变化}{粒子的能级不变，简并度上升}
+\end{examq}
+\item
+\begin{examq}
+在研究锶原子 ($\mathrm{Sr}^+$, Z=42)\ExamErrata{锶的原子序数应为 38} 在磁场中的跃迁时，最外层电子：上一能级为 $J_1 = \dfrac{1}{2}$，下一能级为 $J_2 = \dfrac{5}{2}$. 则在平行磁场方向可以探测到几条谱线?
+\choicesrow{4 条}{2 条}{6 条}{10 条}
+\end{examq}
+\item
+\begin{examq}
+考虑精细结构，碱金属原子的第一辅线系（漫线系）分裂为几条线
+\choicesrow{1 条}{2 条}{3 条}{4 条}
+\end{examq}
+\item
+\begin{examq}
+若把氦原子的两个电子换成两个自旋 $\dfrac{3}{2}$ 的粒子，则 $n=1$ 能级的简并度为
+\choicesrow{3}{9}{6}{10}
+\end{examq}
+\item
+\begin{examq}
+对于非等效电子 2p3d，考虑 jj 耦合，忽略剩余静电势，则能级的能量从低到高排列为
+\par\nobreak\vspace{2pt}\noindent
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+A.\ $\jj{\frac12}{\frac12} < \jj{\frac12}{\frac32} < \jj{\frac32}{\frac32} < \jj{\frac12}{\frac52}$ &
+B.\ $\jj{\frac12}{\frac32} < \jj{\frac12}{\frac52} < \jj{\frac32}{\frac32} < \jj{\frac32}{\frac52}$ \\[8pt]
+C.\ $\jj{\frac12}{\frac12} < \jj{\frac12}{\frac32} < \jj{\frac12}{\frac52} < \jj{\frac32}{\frac32}$ &
+D.\ $\jj{\frac12}{\frac32} < \jj{\frac32}{\frac32} < \jj{\frac12}{\frac52} < \jj{\frac32}{\frac52}$
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+关于不同原子的 X 射线，下列说法正确的是
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item 与阳极靶材料无关，有相仿结构，形成谱线系
+\item 与阳极靶材料无关，无相仿结构，形成谱线系
+\item 与阳极靶材料有关，无相仿结构，形成谱线系
+\item 与阳极靶材料有关，有相仿结构，形成谱线系
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+对于 HCl 原子（H 原子序数为 1，Cl 原子序数为 35），测得其一组稳定间隔的吸收谱如下（单位：$\mathrm{cm^{-1}}$）：82.03, 103.73, 124.30, 145.03, 165.51, 185.86. 则 HCl 的两原子核间距为
+\choicesrow{0.258 nm}{0.171 nm}{0.516 nm}{0.129 nm}
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（每小题 3 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.,start=11]
+\item
+\begin{examq}
+分别用粒子束强度（数密度）和能量均相同的 $\alpha$ 粒子束和质子束轰击镍靶 (Ni, Z = 28) 和钼靶 (Mo, Z = 42)（$\alpha$ 粒子轰击镍，质子轰击钼），在相对于靶的同一方位的探测器在单位时间接收到的粒子数相同，忽略金属原子的排列情况与金属密度区别，则镍靶和钼靶的厚度比为\blank.
+\end{examq}
+\item
+\begin{examq}
+若基态氢原子中心的磁场强度为 13 T，则 $\mathrm{He}^+$ 中 $n=3$ 能级的电子在中心产生的磁场为\blank.
+\end{examq}
+\item
+\begin{examq}
+忽略原子核的运动，氢原子莱曼系第一条谱线的波长，与三次电离 Be ($\mathrm{Z}=4$) 的\blank 跃迁的谱线波长相同.
+\end{examq}
+\item
+\begin{examq}
+薛定谔将量子系统随时间的演化用一个方程高度概括为\blank.
+\end{examq}
+\item
+\begin{examq}
+不考虑电子自旋与相对论效应，对于氢原子 $n=3$ 上的电子，总的简并度为\blank；考虑精细结构后分裂为\blank 个能级，各自的简并度分别为\blank.
+\end{examq}
+\item
+\begin{examq}
+基态氢原子（不考虑超精细结构）在强度为 0.5 T 的磁场中，能级间隔为\blank.
+\end{examq}
+\item
+\begin{examq}
+简述多电子原子中的中心力近似：\blank.
+\end{examq}
+\item
+\begin{examq}
+对于 $\mathrm{d}^5$ 的电子，考虑 L-S 耦合，其基态为\blank，总磁矩为（以玻尔磁矩 $\mu_B$ 为单位）\blank，在弱磁场中分裂为\blank 个能级.
+\end{examq}
+\item
+\begin{examq}
+钼元素 (Mo, Z = 42) $\mathrm{K}_\alpha$ 线波长为 $\lambda_{\mathrm{Mo}}$，另有一 Y 元素 $\mathrm{K}_\alpha$ 线波长为 $\lambda_{\mathrm{Y}} = 1.54\lambda_{\mathrm{Mo}}$，则 Y 元素的原子序数为\blank.
+\end{examq}
+\item
+\begin{examq}
+拉曼散射的重要性体现在其可以研究\blank 分子的\blank 能级和\blank 能级.
+\end{examq}
+\end{enumerate}
+
+\section*{三、解答题（共 40 分）}
+\begin{enumerate}[label=\arabic*.,start=21]
+\item
+\begin{examq}
+考虑一个由铅核 ${}^{208}\mathrm{Pb}$（Z = 82）与一个 $\pi^-$ 介子（其质量为 $m_\pi = 273\,m_e$）构成的类似氢原子的束缚体系. 用质子轰击该体系，仅考虑玻尔模型：
+
+（1）想要发生非弹性碰撞，试问质子所需的最小动能为多少?
+
+（2）若质子恰好具有上述最小动能，则发生非弹性碰撞后 $\pi^-$ 介子的速度和轨道大小变化分别为多少?
+\end{examq}
+\item
+\begin{examq}
+对于二次电离氦离子 $\mathrm{He}^{++}$ 与一个 $\mu^-$ 谬子结合所形成的类似氢原子的体系（$m_{\mathrm{He}} = 7294\,m_e$，$m_\mu = 207\,m_e$），回答以下问题：
+
+（1）该体系的 $n=2$ 能级中，$2p$ 能级由于自然劈裂效应将分裂为多少个能级? 请分别写出每个能级对应的 $(L,S,J)$ 值，并计算自然劈裂所导致的能级间隔；
+
+（2）若对该体系施加一弱匀强磁场，试求当磁场强度为多少时，$2p$ 态中自然劈裂能级中最高子能级的分裂间隔恰为自然劈裂能级间隔的 $\dfrac{1}{10000}$.
+\end{examq}
+\item
+\begin{examq}
+在斯特恩-盖拉赫（Stern--Gerlach）实验中，氢原子被激发至 $3d$ 态后，以速度 $v = 1000\,\mathrm{m/s}$ 沿 $x$ 方向通过一个高度不均匀的磁场区域. 磁场沿 $z$ 方向的梯度为 $\dfrac{\partial B}{\partial z} = 10\,\mathrm{T/m}$，装置如图所示，其中 $d_1 = 0.1\,\mathrm{m}$ 与 $d_2 = 0.4\,\mathrm{m}$（如图所示）. 忽略重力、碰撞与电场影响. 若该氢原子处于简并度最高的能级，试问：
+
+（1）通过装置后在显示屏上将分裂出几条条纹?
+
+（2）相邻条纹之间的垂直间距为多少?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,gray!20!black]
+  % 原子炉
+  \draw (1.7,0.35) -- (1.7,1.05) -- (0,1.05) -- (0,-1.05) -- (1.7,-1.05) -- (1.7,-0.35);
+  % 狭缝
+  \draw (2.9,0.25) -- (2.9,1.05);
+  \draw (2.9,-0.25) -- (2.9,-1.05);
+  % 磁极
+  \draw (4.1,1.85) -- (4.1,0.45) -- (5.4,0.45) -- (5.4,1.85);
+  \draw (4.1,-1.65) -- (4.1,-0.45) -- (5.4,-0.45) -- (5.4,-1.65);
+  % 屏
+  \draw (7.3,1.85) -- (7.3,-1.65);
+  % 束线
+  \draw[densely dashed] (1.45,0) -- (5.0,0);
+  \draw[densely dashed] (5.0,0) -- (7.3,0.7);
+  \draw[densely dashed] (5.0,0) -- (7.3,-0.45);
+  % Delta z
+  \draw (7.3,0.7) -- (8.15,0.7);
+  \draw (7.3,-0.45) -- (8.15,-0.45);
+  \draw[->] (7.75,1.1) -- (7.75,0.72);
+  \draw[->] (7.75,-0.85) -- (7.75,-0.47);
+  \node at (7.75,0.12) {$\Delta z$};
+  % x 轴
+  \draw[-{Stealth[length=2mm]}] (7.95,-0.95) -- (8.95,-0.95);
+  \node at (8.35,-1.25) {$x$};
+  % d1, d2
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (4.1,-1.95) -- (5.4,-1.95);
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (5.4,-1.95) -- (7.3,-1.95);
+  \node at (4.75,-2.4) {$d_1$};
+  \node at (6.35,-2.4) {$d_2$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+在温度 $T = 400\,\mathrm{K}$ 下，研究氯化氢（HCl）分子的拉曼散射特性，已知以下实验信息（不考虑跃迁速率，忽略非谐性和离心畸变）：
+
+（1）HCl 分子的一个大拉曼位移中，观测到反斯托克斯线与斯托克斯线的强度比为 $1:3000$. 试计算 HCl 分子中原子间相互作用力常数；
+
+（2）在同样温度下，测得 HCl 分子的远红外吸收谱中各转动跃迁强度之比为（波长从大到小）$1:2.78:3.98:4.43:4.20\cdots$，其拉曼光谱中 S 支的前四条斯托克斯线（即 $S(0)$ 到 $S(3)$）的小拉曼位移.
+\end{examq}
+\end{enumerate}
+\end{document}

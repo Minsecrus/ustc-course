@@ -1,0 +1,261 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2011 年秋季学期力学期末试卷}
+
+\textbf{说明：}开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话咨询等。涉及到计算如没有计算器可以估算。
+
+\section*{一、（15 分）}
+\begin{examq}
+如图所示，挖一条笔直的隧道穿过地球，假设隧道壁无摩擦，试确定一个人在重力作用下从 A 点（初速度为零）经过隧道到达 B 点需要多长时间。考虑两种情况：(1) 隧道穿过地心；(2) 隧道不经过地心。地球质量为 $M_E$，半径为 $R_E$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\fill[gray!35] (0,0) circle (2);
+\draw[thick] (0,0) circle (2);
+\draw[thick,white] (-2,0) -- (2,0);
+\draw (-2,0) -- (2,0);
+\fill (-2,0) circle (1.5pt) node[left] {A};
+\fill (2,0) circle (1.5pt) node[right] {B};
+\draw (0,0) -- (55:2) node[pos=0.6,left] {$R_E$};
+\node at (-2.2,2.1) {(1)};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\fill[gray!35] (0,0) circle (2);
+\draw[thick] (0,0) circle (2);
+\draw (130:2) -- (50:2);
+\fill (130:2) circle (1.5pt) node[above left] {A};
+\fill (50:2) circle (1.5pt) node[above right] {B};
+\draw (0,0) -- (130:2);
+\draw (0,0) -- (50:2);
+\draw (0,0) -- (-15:2) node[pos=0.6,below] {$R_E$};
+\fill (0,0) circle (1.2pt);
+\node at (-2.2,2.1) {(2)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{二、（10 分）}
+\begin{examq}
+一音叉发出的声音为中音 C（$261.63\,\mathrm{Hz}$），从高楼顶端由静止开始自由下落，加速度为 $9.80\,\mathrm{m/s^2}$。请问音叉下落多远后，在楼下地面上的人听起来音叉的频率变为中音 D（$293.66\,\mathrm{Hz}$）？假设楼房足够高。
+\end{examq}
+
+\section*{三、（15 分）}
+\begin{examq}
+如图所示，一中空圆管两端密封，质量为 $M$，长度为 $L$，转动惯量为 $ML^2/10$。管中有两个厚度可以忽略的圆盘，质量为 $m$，半径为 $r$，两圆盘相距 $l$ 被一根细线系在中央转轴上。整个系统可以绕中央转轴转动，管壁和圆盘之间无摩擦。如果 $l=0.6$ 米，$L=2.0$ 米，$M=0.8$ 千克，$m=0.4$ 千克，当系统旋转的角速度达到一定值，使细线中的张力达到 108 牛顿时，细线断裂，两圆盘开始向管子两端运动直到它们到达管子末端和末端的管壁发生完全非弹性碰撞。细线断裂的那一刻起，整个系统的动力被切断。求：
+
+(1) 角速度为什么值时，细线断裂；
+
+(2) 圆盘和管壁末端发生完全非弹性碰撞之后，系统的角速度；
+
+(3) 分别求细线断裂的瞬间和碰撞之后系统的总动能。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (-4,0) rectangle (4,1);
+\draw[thick] (-1.2,0) -- (-1.2,1);
+\draw[thick] (1.2,0) -- (1.2,1);
+\node[left] at (-1.2,0.5) {$m$};
+\node[right] at (1.2,0.5) {$m$};
+\draw (-1.2,0.5) -- (1.2,0.5);
+\draw[dashed] (0,-0.9) -- (0,2.4);
+\draw[-{Stealth}] (-0.5,-0.6) arc[start angle=200,end angle=340,x radius=0.53,y radius=0.18];
+\draw (-4,1.2) -- (-4,2.4); \draw (4,1.2) -- (4,2.4);
+\draw[{Stealth}-{Stealth}] (-4,2.2) -- (4,2.2) node[midway,fill=white] {$L$};
+\draw (-1.2,1.1) -- (-1.2,1.75); \draw (1.2,1.1) -- (1.2,1.75);
+\draw[{Stealth}-{Stealth}] (-1.2,1.55) -- (1.2,1.55) node[pos=0.3,fill=white,inner sep=1pt] {$l$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+如图所示，当跑步者的脚在地面上向后蹬时，地表厚度为 8 毫米的一层土壤受到剪切应力作用。如果在 15 平方厘米的面积上受到 25 牛顿的剪切力，求该层土壤形变的角度 $\theta$。土壤的剪切模量为 $1.9\times10^5$ 牛顿/平方米。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) -- (3,0) -- (3.4,0.5) -- (0.4,0.5) -- cycle;
+\draw[dashed] (0,0) -- (0,0.5);
+\fill[gray!60] (0.6,0.55) -- (3.1,0.55) -- (3.1,0.95) -- (1.4,1.3) -- (1.4,3.0) -- (0.6,3.0) -- cycle;
+\draw[-{Stealth},thick] (2.6,0.5) -- (3.9,0.5) node[right] {$25\,\mathrm{N}$};
+\draw[-{Stealth},thick] (0.8,0) -- (-0.5,0) node[left] {$25\,\mathrm{N}$};
+\draw (0,0.5) -- (0,-0.6);
+\draw (0,-0.35) arc (-90:-38.7:0.35);
+\node at (0.38,-0.55) {$\theta$};
+\end{tikzpicture}
+\end{center}
+\ExamNote{原图为跑步者的脚踩在一薄层土壤上的示意图，此处为示意重绘。}
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+一大型水罐中水深 5 米，假设在罐侧距地面 $h$ 处打一小孔，求下面两种情况下高度 $h$ 为何值时流出水流喷射的水平距离最远：(1) 水罐顶部是开口的；(2) 水罐顶部密封，水面上气压为 1.1 个大气压。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (-0.6,0) -- (5.2,0);
+\fill[gray!35] (0,0) rectangle (2,3);
+\draw[thick] (0,3.6) -- (0,0) -- (2,0) -- (2,3.6);
+\draw[{Stealth}-{Stealth}] (-0.4,0) -- (-0.4,3) node[midway,left] {5 米};
+\draw[{Stealth}-{Stealth}] (2.4,0) -- (2.4,1.3) node[midway,right] {$h$};
+\draw[dashed] (2,1.3) .. controls (3.2,1.3) and (4.0,0.8) .. (4.6,0);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+将一 S 形弯管在水平面内放置，在中心与水平面垂直的方向另有一管与其联通，整个系统可以以垂直的那个管子为轴在水平面内自由转动。当有液体沿垂直的那个管子注入，从 S 形的管子两端喷出时，系统会在水平面内逆时针转动。如果将整个系统放入水中，并从中间垂直的管子往外抽水，系统，主要是弯成 S 形的管子，将会有什么反应？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw[thick] (0,0) -- (0,2.5) -- (1.0,2.5);
+\draw[thick] (0,0) -- (0,-2.5) -- (-1.0,-2.5);
+\draw (0,0) circle (0.15);
+\draw (1.0,2.5) -- (1.5,2.75); \draw (1.0,2.5) -- (1.55,2.5); \draw (1.0,2.5) -- (1.5,2.25);
+\draw (-1.0,-2.5) -- (-1.5,-2.75); \draw (-1.0,-2.5) -- (-1.55,-2.5); \draw (-1.0,-2.5) -- (-1.5,-2.25);
+\end{tikzpicture}
+\end{center}
+\ExamNote{原图为 S 形管的俯视示意图，中心小圆为垂直管，两端为喷口；原图部分被裁切，此处为示意重绘。}
+\end{examq}
+
+\section*{七、（15 分）}
+\begin{examq}
+如图所示，星球 A、B 绕中心天体公转的周期分别为 $T$ 和 $2T$。计划从星球 A 发射一个飞行器飞往 B 星球，请问应该在什么时间发射飞行器、如何设计其飞行轨道？给出有关的关键参数。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) circle (1.6);
+\draw (0,0) circle (2.54);
+\fill (0,0) circle (2pt);
+\fill (1.6,0) circle (1.5pt) node[right] {A};
+\fill (2.54,0) circle (1.5pt) node[right] {B};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{八、（15 分）}
+\begin{examq}
+如图所示，Mary 在她的飞船上放置了两个钟 A 和 B，相距 100 光分，在 A 和 B 的中点放置一个灯泡。Jamal 在另一艘飞船上，站在时钟 C 旁边。当灯泡的光到达某个时钟时，该时钟显示的时间立刻被置为零。Mary 的飞船以 $0.6c$ 的速度相对于 Jamal 的飞船向左运动。当灯泡从时钟 C 的正上方经过的瞬间，灯泡点亮，时钟 C 的时间在同一时刻被置为零。问：对于 Jamal 来说，
+
+(1) 光从灯泡发出到达时钟 A 用了多长时间，此时时钟 C 的读数是多少？
+
+(2) 光到达时钟 B 时，时钟 C 的读数是多少？
+
+(3) 光到达时钟 B 时，时钟 A 的读数是多少？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw (0,1.6) rectangle (9,4);
+\draw (0,0) rectangle (9,1.5);
+\draw[thick] (0.9,2.2) rectangle (1.9,3.4); \node at (1.4,2.8) {B};
+\draw[thick] (5.4,2.2) rectangle (6.4,3.4); \node at (5.9,2.8) {A};
+\draw (3.65,2.9) circle (0.22); \draw (3.55,2.68) -- (3.55,2.5) -- (3.75,2.5) -- (3.75,2.68);
+\node at (3.65,3.6) {\small $v=0.6c$};
+\foreach \x in {0.9,3.1,5.4,8.1} { \draw[-{Stealth}] (\x,2.8) -- ++(-0.6,0); \node[above] at (\x-0.3,2.8) {\small $v$}; }
+\node at (7.7,2.4) {Mary};
+\node at (2.2,0.75) {\small $v=0$};
+\draw[thick] (4.0,0.2) rectangle (5.2,1.3); \node at (4.6,0.75) {C};
+\node at (6.6,0.75) {Jamal};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{document}

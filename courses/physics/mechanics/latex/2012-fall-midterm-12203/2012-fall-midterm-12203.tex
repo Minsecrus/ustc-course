@@ -1,0 +1,152 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2012 年秋季学期力学期中试卷（12203 班）}
+
+\ExamNote{原卷题头为“1220301、02、05 力学期中考试题（2012.11）”。}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（25 分）一石子在飞行时受到的空气阻力为其速度的 $km$ 倍（$m$ 为石子的质量，$k$ 为常数），以大小为 $v_0$ 的初速度竖直向上抛出石子，解出石子速度与时间的运动方程，说明当时间 $t$ 很久很久之后，石子速度是多少。当初速度大小不变，方向变成水平方向时，求出运动方程。
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）在一条宽度为 $b$、河水以速率 $v$ 向北流的运河，在北纬 $\lambda$ 处，求东岸的河水水面比西岸的高多少。（地球自转角速度是 $\omega$，当地重力加速度为 $g$）
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）从喷泉中喷出的水柱，把一个质量为 $m$ 的圆筒倒顶在空中。水以恒定的速率 $v_0$ 从面积为 $S$ 的小孔中喷出，射向空中（不考虑空气阻力和水流的发散问题）。在冲击桶底后，有比例为 $\alpha$ 的水附在桶底，随即顺内壁流下，其速度可略，其余则以原速竖直溅下，水的密度为 $\rho$，试求水桶停留的高度 $H$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (-0.6,0) -- (2.2,0);
+\draw[{Stealth}-{Stealth}] (-0.9,0) -- node[left] {$H$} (-0.9,4.4);
+\draw (0.1,4.4) -- (0.25,3.6) (1.3,4.4) -- (1.15,3.6);
+\draw (0.0,4.4) -- (1.4,4.4);
+\draw (0.25,3.6) -- (0.25,3.45) (1.15,3.6) -- (1.15,3.45);
+\draw (0.66,0) .. controls (0.66,2.0) and (0.5,3.8) .. (0.15,4.4);
+\draw (0.74,0) .. controls (0.74,2.0) and (0.9,3.8) .. (1.25,4.4);
+\node at (0.7,-0.5) {题 3 图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）如图所示，三个质量分别为 $3m$、$2m$ 和 $1m$ 的小球 A、B 和 C，由两根长度相同的细绳相连，放置在光滑的水平面上，它们的位置正好位于正三角形的三个顶点，且此时绳是被拉直的。现给小球一个沿 BC 方向的、大小为 $v_0$ 的水平速度，试求：两根绳子刚被拉紧时小球 C 的速度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (C) at (0,0); \coordinate (B) at (2.4,0); \coordinate (A) at (1.2,2.078);
+\draw (C) -- (B) -- (A);
+\fill (A) circle (2.5pt) node[left] {A};
+\fill (B) circle (2.5pt) node[below right] {B};
+\fill (C) circle (2.5pt) node[left] {C};
+\draw[-{Stealth},thick] ($(A)+(0.2,0)$) -- ++(0.9,0) node[right] {$v_0$};
+\draw (B) ++(-0.45,0) arc[start angle=180,end angle=120,radius=0.45];
+\node at ($(B)+(-0.45,0.25)$) {\scriptsize $60^\circ$};
+\node at (1.2,-0.7) {题 4 图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

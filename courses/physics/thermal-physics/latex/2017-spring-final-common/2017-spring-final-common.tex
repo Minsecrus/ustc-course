@@ -1,0 +1,281 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\providecommand{\dbar}{\text{\dj}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期热学期末考试公共试题}
+\begin{enumerate}
+\item
+\begin{examq}
+三维平衡态理想气体的速度分布函数满足麦克斯韦速度分布：
+$f(v_x,v_y,v_z)=\left(\dfrac{m}{2\pi kT}\right)^{\frac32}\e^{\frac{-m}{2kT}(v_x^2+v_y^2+v_z^2)}$。
+若表面活性物质的分子在液面上作二维自由运动，可以看作处于平衡态的二维气体，其温度为 $T$，分子质量为 $m$。试写出二维气体中分子的速度分布和速率分布，并求平均速率 $\overline{v}$，最概然速率 $v_m$ 和方均根速率 $v_s$。（15 分）
+\end{examq}
+\begin{examans}
+温度为 $T$ 的二维气体处于平衡态，故满足麦克斯韦速度分布，分子速度分布为
+\[
+f(v_x,v_y)\dd v_x\dd v_y=\frac{m}{2\pi kT}\e^{-\frac{m}{2kT}(v_x^2+v_y^2)}\dd v_x\dd v_y \quad\text{……（4）}
+\]
+速率分布为
+\[
+F(v)\dd v=\int_0^{2\pi}\frac{m}{2\pi kT}\e^{-\frac{mv^2}{2kT}}v\dd v\dd\theta=\frac{m}{kT}\e^{-\frac{mv^2}{2kT}}v\dd v \quad\text{……（4）}
+\]
+平均速率为
+\[
+\overline{v}=\frac{m}{kT}\int_0^{\infty}\e^{-\frac{mv^2}{2kT}}v^2\dd v=\sqrt{\frac{\pi kT}{2m}} \quad\text{……（2）}
+\]
+速率平方的平均值为
+\[
+\overline{v^2}=\frac{m}{kT}\int_0^{\infty}\e^{-\frac{mv^2}{2kT}}v^3\dd v=\frac{2kT}{m} \quad\text{（2）}
+\]
+因此方均根速率为
+\[
+v_s=\sqrt{\overline{v^2}}=\sqrt{\frac{2kT}{m}} \quad\text{……（1）}
+\]
+最概然速率 $v_m$ 由条件
+\[
+\frac{\mathrm{d}}{\mathrm{d}v}\left(\e^{-\frac{mv^2}{2kT}}v\right)=0
+\]
+确定。由此可得
+\[
+v_m=\sqrt{\frac{kT}{m}} \quad\text{……（2）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+某人吹出的肥皂泡初始时半径为 $R_1$，肥皂水的厚度为 $d$（$d\ll R_1$），肥皂泡内是温度为 $T_1$ 的理想气体，定容热容量为常数 $C_v$，而环境温度为 $T_0$（$T_0<T_1$），压强为 $p_0$。已知肥皂水的表面张力系数为 $\alpha$，传热系数为 $\kappa$，计算时忽略肥皂水的热容量和厚度的变化，并认为肥皂泡为球形，且传热过程缓慢，系统处于准静态变化过程。
+\begin{enumerate}[label=（\arabic*）]
+\item 求肥皂泡内的温度与其半径的关系。
+\item 求肥皂泡初始时半径减小的速度。
+\end{enumerate}
+（10 分）
+\end{examq}
+\begin{examans}
+（1）由曲面的压强关系和理想气体方程，有
+\[
+p=p_0+\frac{4\alpha}{r}=\frac{\nu RT}{V}
+\]
+摩尔数 $\nu$ 由初始条件定出：
+\[
+\nu=\left(p_0+\frac{4\alpha}{R_1}\right)\frac{4\pi R_1^3}{3RT_1}
+\]
+因而可得温度 $T$ 与半径 $r$ 的关系
+\[
+T=C(p_0r^3+4\alpha r^2),\qquad C=\frac{T_1}{p_0R_1^3+4\alpha R_1^2}
+\]
+（2）由傅里叶关系及热力学第一定律
+\[
+\frac{\mathrm{d}Q}{\mathrm{d}t}=-\kappa\frac{\mathrm{d}T}{\mathrm{d}x}A=-\kappa\frac{T-T_0}{d}4\pi r^2,\qquad \mathrm{d}Q=C_v\dd T+p\dd V
+\]
+消去 $\mathrm{d}Q$，代入 $T(r)$、$p(r)$ 关系，并应用初始条件，有
+\[
+C_vC(3p_0R_1^2+8\alpha R_1)\frac{\mathrm{d}r}{\mathrm{d}t}+\left(p_0+\frac{4\alpha}{R_1}\right)4\pi R_1^2\frac{\mathrm{d}r}{\mathrm{d}t}=-\kappa\frac{T_1-T_0}{d}4\pi R_1^2
+\]
+则
+\[
+\frac{\mathrm{d}r}{\mathrm{d}t}=-\kappa\frac{T_1-T_0}{Dd}4\pi R_1^2,\qquad D=C_vC(3p_0R_1^2+8\alpha R_1)+4\pi R_1(p_0R_1+4\alpha)
+\]
+（完整的结果为：）
+\[
+\frac{\mathrm{d}r}{\mathrm{d}t}=-\frac{4\pi\kappa R_1^3}{d}\,\frac{(T_1-T_0)(p_0R_1+4\alpha)}{C_vT_1(3p_0R_1+8\alpha)+4\pi R_1^2(p_0R_1+4\alpha)^2}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+在绝热容器中有 A, B 两种气体，分别占据容器的左、右两边，其定容热容量分别为 $C_A$ 和 $C_B$；中间由刚性的、可以交换热量的板隔开，开始时 A 和 B 的初始温度分别为 $T_A$ 和 $T_B$：
+\begin{enumerate}[label=\alph*)]
+\item 求系统达到平衡状态时的温度 $T_f$ 和前后的熵变 $\Delta S$；
+\item 如果将利用某种热机，使得上述的过程成为一个可逆过程，讨论在这种情形下系统达到平衡时的温度 $T_f'$ 和前后的熵变 $\Delta S'$。
+\end{enumerate}
+（15 分）
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\draw (0,0) rectangle (3.4,2);
+\draw (1.6,0) -- (1.6,2);
+\node at (0.6,1.4) {$A$};
+\node at (0.6,0.6) {$C_A$};
+\node at (2.3,1.4) {$B$};
+\node at (2.3,0.6) {$C_B$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+a) 对于整个系统而言显然有
+\[
+\Delta Q=\Delta Q_A+\Delta Q_B=0 \quad\text{（1）}
+\]
+其中
+\[
+\Delta Q_A=C_A(T_f-T_A) \quad\text{（2）}\qquad
+\Delta Q_B=C_B(T_f-T_B) \quad\text{（3）}
+\]
+将（2）和（3）代入到（1）式得到
+\[
+\Delta Q_A+\Delta Q_B=C_A(T_f-T_A)+C_B(T_f-T_B)=0 \quad\text{（4）}
+\]
+解得
+\[
+T_f=\frac{C_AT_A+C_BT_B}{C_A+C_B} \quad\text{（5）}
+\]
+熵是广延量，其变化满足
+\[
+\Delta S=\Delta S_A+\Delta S_B \quad\text{（6）}
+\]
+其中
+\[
+\Delta S_A=\int\frac{\dbar Q_A}{T}=\int_{T_A}^{T_f}C_A\frac{\mathrm{d}T}{T}=C_A\ln\frac{T_f}{T_A} \quad\text{（7）}
+\]
+\[
+\Delta S_B=\int\frac{\dbar Q_B}{T}=\int_{T_B}^{T_f}C_B\frac{\mathrm{d}T}{T}=C_B\ln\frac{T_f}{T_B} \quad\text{（8）}
+\]
+将（7）和（8）代入（6）得到
+\[
+\Delta S=\Delta S_A+\Delta S_B=C_A\ln\frac{C_AT_A+C_BT_B}{T_A(C_A+C_B)}+C_B\ln\frac{C_AT_A+C_BT_B}{T_B(C_A+C_B)} \quad\text{（9）}
+\]
+b) 若整个系统经历绝热可逆过程，则总熵保持不变，即
+\[
+\Delta S=\Delta S_A+\Delta S_B=0 \quad\text{（1）}
+\]
+在（a）中已经求得
+\[
+\Delta S_A=C_A\ln\frac{T_f}{T_A} \quad\text{（2）}\qquad
+\Delta S_B=C_B\ln\frac{T_f}{T_B} \quad\text{（3）}
+\]
+将（2）和（3）代入（1）得
+\[
+\Delta S=\Delta S_A+\Delta S_B=C_A\ln\frac{T_f}{T_A}+C_B\ln\frac{T_f}{T_B}=0 \quad\text{（4）}
+\]
+计算整理后得到
+\[
+\left(\frac{T_f}{T_A}\right)^{C_A}\left(\frac{T_f}{T_B}\right)^{C_B}=1 \quad\text{（5）}
+\]
+得到
+\[
+T_f=T_A^{\frac{C_A}{C_A+C_B}}\,T_B^{\frac{C_B}{C_A+C_B}} \quad\text{（6）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+已知 0℃时的水银的饱和蒸气压为 $2.1\times10^{-2}\,\mathrm{Pa}$，在 0～15℃范围内水银的汽化热为 $3.16\times10^{5}\,\mathrm{J/kg}$。水银扩散泵的冷却水温度为 15℃，若此扩散泵不另设水银冷凝陷阱，问此泵所能达到的极限真空度（饱和蒸气压）是多少？如果汽化热数据不变，请问在 $-15$℃时的极限真空度（饱和蒸气压）是多少？（水银的摩尔质量 200.6\,g/mol）
+
+（建议 10 分）
+\end{examq}
+\begin{examans}
+水银扩散泵所能达到的极限真空就是水银蒸气的饱和蒸气压。由克拉柏龙方程有
+\[
+\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{L_{V,m}}{T(V_g-V_l)}\approx\frac{L_{V,m}}{TV_g}=\frac{pL_{V,m}}{RT^2}
+\]
+积分得
+\[
+p=p_0\e^{\frac{L_{V,m}}{RT_0}-\frac{L_{V,m}}{RT}}
+\]
+摩尔汽化热
+\[
+L_{V,m}=3.16\times10^5\times200.6\times10^{-3}\,\mathrm{J/mol}=6.34\times10^4\,\mathrm{J/mol}
+\]
+15℃时极限真空度为 $p=9.0\times10^{-2}\,\mathrm{Pa}$。
+
+$-15$℃时极限真空度为 $p=4.1\times10^{-3}\,\mathrm{Pa}$。
+\end{examans}
+\end{enumerate}
+\end{document}

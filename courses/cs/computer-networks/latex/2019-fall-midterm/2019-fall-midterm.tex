@@ -1,0 +1,390 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2019 年秋季学期计算机网络期中试卷}
+
+\section*{一、单选题（10 分，每题 2 分）}
+\ExamErrata{共 10 题、每题 2 分，合计应为 20 分；全卷三大题合计 100 分}
+\begin{enumerate}
+\item
+\begin{examq}
+分组在交换网络中需要经历各种延迟，以下哪种延迟对分组的端到端延迟贡献最大（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+（A）传输延迟 & （B）传播延迟 & （C）排队延迟 & （D）不好说
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+以下哪种设备上运行了完整的协议栈（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+（A）终端 & （B）路由器 & （C）交换机 & （D）以上都是
+\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+协议是以下哪两个实体之间通信时需要遵循的规则？（\qquad）
+
+\begin{tabular}{@{}*{2}{p{0.46\linewidth}}@{}}
+（A）同一个系统的相邻层实体之间 & （B）不同系统的相同层实体之间 \\
+（C）不同系统的不同层实体之间 & （D）以上都是
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+以下关于电子邮件系统的说法，哪一个是正确的（\qquad）
+
+（A）用户信箱是邮件服务器中的一块内存区域
+
+（B）发信人的用户代理将邮件发送到收信人的邮件服务器
+
+（C）收信人的邮件服务器将邮件推送给收信人的用户代理
+
+（D）邮件报文在邮件服务器之间逐跳转发
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+以下哪个协议不能用于访问用户信箱（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+（A）HTTP & （B）POP3 & （C）SMTP & （D）IMAP
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+以下有关 DNS 的说法，哪一个是正确的（\qquad）
+
+（A）因特网上的每台主机都需要一个域名
+
+（B）一个域名唯一映射到一个 IP 地址
+
+（C）本地域名服务器不属于域名服务器层次
+
+（D）域名解析每次都要从查询根域名服务器开始
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+以下关于 DNS 的说法，哪一个是错误的（\qquad）
+
+（A）DNS 请求报文总是使用 UDP 传输
+
+（B）DNS 响应报文可以使用 UDP 或 TCP 传输
+
+（C）当 DNS 响应报文需要可靠传输时使用 TCP
+
+（D）当 DNS 响应报文太大时使用 TCP
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+传输层最基本的功能是（\qquad）
+
+\begin{tabular}{@{}*{2}{p{0.46\linewidth}}@{}}
+（A）可靠传输 & （B）实现进程-进程通信 \\
+（C）流量控制 & （D）拥塞控制
+\end{tabular}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+主机 A 向主机 B 发送了一个 TCP 段，序号为 90，包含 100 个字节的数据，主机 B 正确收到后发送一个 TCP 段进行确认，以下关于该 TCP 段中的确认序号，哪一个说法是正确的（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+（A）必定是 91 & （B）必定是 190 & （C）可能小于 90 & （D）不可能大于 190
+\end{tabular}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+套接字（socket）提供的通信服务是（\qquad）
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}
+（A）主机到主机 & （B）主机到进程 & （C）进程到主机 & （D）进程到进程
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（50 分，共 6 题）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）设有一个采用 GBN 的数据传输过程：发送方有 4 个分组（pkt0--pkt3）要发送，发送窗口大小为 3，pkt1 在发送过程中丢失，其余分组都没有丢失。在下面的时间线图中，仿照示例，补充完整 4 个分组的发送和接收过程。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\node at (0,0.3) {Sender};
+\node at (5,0.3) {Receiver};
+\draw[->] (0,0) -- (0,-5.2);
+\draw[->] (5,0) -- (5,-5.2);
+\draw[->] (0,-0.5) node[left] {Send pkt0} -- (5,-1.7);
+\draw[->] (0,-1.65) node[left] {Send pkt1} -- (2,-2.05) node[right] {loss};
+\draw[->] (0,-2.45) node[left] {Send pkt2} -- (5,-3.85);
+\draw[->] (5,-1.7) node[right] {Deliver pkt0, send ack0} -- (0,-3.45);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\ExamNoAns
+\end{examans}
+\item
+\begin{examq}
+（10 分）一个基于重传的可靠传输协议通常包含以下要素：差错编码，确认，重传，定时器，分组序号。请解释为什么需要这些要素。
+\end{examq}
+\begin{examans}
+参见教材第 151 页。
+\end{examans}
+\item
+\begin{examq}
+（5 分）通信网络中转发数据有两种基本的方法：电路交换和分组交换。
+\begin{enumerate}[label=（\arabic*）]
+\item 说明电路交换和分组交换有哪些不同？（至少说出 2 点）
+\item 为什么 Internet 选择使用分组交换而不是电路交换？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）电路交换：恒定速率，时延不变；静默期闲置，不够经济。
+
+分组交换：不恒定速率，时延可变；提供更好的带宽共享，充分利用。
+
+（2）计算机的数据是突发式地出现在传输线路的，线路上真正传输数据的时间是很短的，大部分时间都是空闲的。突发数据需要分组交换来处理，电路交换会极大地浪费通信资源。
+\end{examans}
+\item
+\begin{examq}
+（5 分）主机 A 向主机 B 发起一个 TCP 连接，假设主机 A 和主机 B 选择的起始序号分别为 129 和 38，将下表中三次握手交换的报文段的相关信息填充完整。
+
+\begin{center}
+\begin{tabular}{|*{5}{p{0.15\textwidth}|}}
+\hline
+报文段 & SYN flag & ACK flag & Seq number & ACK number \\
+\hline
+1 & & & & \\
+\hline
+2 & & & & \\
+\hline
+3 & & & & \\
+\hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+报文段 & SYN & ACK & seq & ack \\
+\hline
+1 & 1 & 0 & 129 & --- \\
+\hline
+2 & 1 & 1 & 38 & 130 \\
+\hline
+3 & 0 & 1 & 130 & 39 \\
+\hline
+\end{tabular}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+（10 分）一个 web 服务器可以在 80 端口上同时为大量客户提供服务，而 web 应用是基于 TCP 连接的，因此 TCP 协议支持点-多点连接，请问这个说法是否正确？并请说明原因。
+\end{examq}
+\begin{examans}
+不正确，参见教材第 129 页。
+\end{examans}
+\item
+\begin{examq}
+（10 分）TCP 确认报文段在 TCP 协议设计中具有非常重要的作用，它被用于确认已收到的报文段，检测丢失的报文段，调整超时定时器的设置、在流量控制和拥塞控制中发挥作用等，请简要说明 TCP 确认报文段是如何发挥以上作用的。
+\end{examq}
+\begin{examans}
+通过确认号字段确认已收到的报文段；
+
+结合序号字段、确认号字段，通过超时和冗余 ACK 检测丢失报文段；
+
+超时重传时（也即认为报文段丢失），调整超时定时器；
+
+通过窗口字段，接收方告知发送方允许发送的数据量，进行流量、拥塞控制。
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算题（30 分，共 3 题）}
+\begin{enumerate}
+\item
+\begin{examq}
+（10 分）采用非持久 HTTP、非流水线持久 HTTP、流水线持久 HTTP 分别下载一个具有 $n$ 个小图片的网页，忽略发送时间，以上三种方案所需要的最小时间分别是多少？（注意：要求写出计算数据）
+\end{examq}
+\begin{examans}
+非持久 HTTP：$2(n+1)$ RTT；
+
+非流水线持久 HTTP：$(n+2)$ RTT；
+
+流水线持久 HTTP：$3$ RTT。
+\end{examans}
+\item
+\begin{examq}
+（10 分）主机 B 向主机 A 通过一条新建的 TCP 连接发送一批数据，最大报文段长度（MSS）为 1\,KB，假设主机 A 每次发送一整个拥塞窗口的数据，待发送出去的报文段都得到了确认或确信已丢失了，再调整拥塞窗口发送下一批数据。每一次发送称为一轮，下表为每一轮发送时的拥塞窗口大小，请回答以下问题。
+\begin{enumerate}[label=（\arabic*）]
+\item 起始时，A 设置的拥塞窗口门限是多少？
+\item 哪几轮发送处于慢启动阶段？
+\item 哪几轮发送处于拥塞避免阶段？
+\item 第 6 轮、第 8 轮中分别发生了什么事？
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{|c|*{12}{c|}}
+\hline
+轮次 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\hline
+拥塞窗口（KB） & 1 & 2 & 4 & 8 & 9 & 10 & 5 & 6 & 1 & 2 & 3 & 4 \\
+\hline
+\end{tabular}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）8 或 9。
+
+（2）1--4，9--12。\ExamErrata{与（3）所列第 11、12 轮重叠}
+
+（3）5--6，7--8，11--12。
+
+（4）第 6 轮：冗余 ACK；第 8 轮：超时。
+\end{examans}
+\item
+\begin{examq}
+（10 分）假设 A 和 B 为两个卫星地面站，它们之间存在一条 10\,Mbps 的微波信道，A 和 B 之间的单向传播延迟为 250\,ms，A 向 B 发送一系列长度为 50000 比特的分组，B 每收到一个分组就立即在反向信道上发送一个确认，忽略确认分组的发送时间。
+\begin{enumerate}[label=（\arabic*）]
+\item 如果采用停-等协议，这条信道的最大利用率是多少？
+\item 如果采用滑动窗口协议，且发送窗口为 10，这条信道的最大利用率是多少？
+\item 如果希望充分利用信道资源，你会选取多大的发送窗口？相应地，分组序号至少需要多少位？
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）$1/101$。
+
+（2）$10/101$。
+
+（3）发送窗口取 101；分组序号至少 7 位（GBN）。
+\end{examans}
+\end{enumerate}
+\end{document}

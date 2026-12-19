@@ -1,0 +1,280 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2020 年秋季学期力学（A）期末试卷（向守平班）（回忆版）}
+
+\ExamRecallNote{本卷为学生回忆版（主讲：向守平；习题课：丁桂军），各题标题为回忆者所加。}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+\textbf{停不下来的漏水的桶}
+
+一个有旋转对称表面的旋转体，其中装满某种液体，其对称轴沿竖直方向，其底部有一小孔，半径为 $r_0$，要使液体从底部小孔流出的过程中液面下降的速率恒定，试求旋转体的方程。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\clip (-3,0) rectangle (3,1.6);
+\fill[blue!12] (-1,0) .. controls (-1.5,0.4) and (-1.75,2.5) .. (-1.85,4.2) -- (1.85,4.2) .. controls (1.75,2.5) and (1.5,0.4) .. (1,0) -- cycle;
+\end{scope}
+\draw[thick] (-1.0,0) .. controls (-1.5,0.4) and (-1.75,2.5) .. (-1.85,4.2);
+\draw[thick] (1.0,0) .. controls (1.5,0.4) and (1.75,2.5) .. (1.85,4.2);
+\draw[thick] (-1,0) -- (-0.08,0) (0.08,0) -- (1,0);
+\draw[-{Stealth}] (-2.3,0) -- (2.4,0) node[below] {$x$};
+\draw[-{Stealth}] (0,-0.4) -- (0,4.5) node[right] {$z$};
+\end{tikzpicture}
+
+图 1：停不下来的漏水的桶
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{飞来少年}
+
+一个静止的，绕过圆心的竖直轴光滑旋转且转动惯量为 $I_0$，半径为 $R$ 的圆盘静止在光滑水平桌面上。一个质量为 $m$ 的小孩以 $v_0$ 的速度飞来，且运动轨迹刚好和圆盘相切，之后小孩与圆盘瞬时间相对静止，求：
+
+（1）圆盘的初始角速度 $\omega$。
+
+（2）如果之后圆盘受到一个与圆盘角速度的平方成正比的阻力矩 $M=-k\omega^2$，求当圆盘角速度降为初始值的一半时所用的时间。
+
+（3）在（2）条件下求阻力做的功。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) circle (2);
+\fill (0,0) circle (1pt) node[below=2pt] {$O$};
+\draw (0,0) -- node[right] {$R$} (0,2);
+\draw (0,2.5) circle (0.12);
+\draw (0,2.38) -- (0,2.1) (0,2.1) -- (-0.1,2) (0,2.1) -- (0.1,2) (-0.15,2.28) -- (0.15,2.28);
+\draw[-{Stealth}] (0.25,2.25) -- (0.85,2.25) node[right] {$v_0$};
+\end{tikzpicture}
+
+图 2：飞来少年
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{卷不倒的球}
+
+匀质小球从半球顶端自静止下滑，已知小球的半径为 $r$，半球的半径为 $R$，为保证小球在 $\phi=45^\circ$ 内纯滚动，求半球的静摩擦系数 $\mu$ 的范围。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);
+\draw[thick] (150:2.5) arc[start angle=150,end angle=25,radius=2.5];
+\draw[thick] (0,2.85) circle (0.35);
+\node at (0,3.45) {$m$};
+\draw[-{Stealth}] (0,2.85) -- (0,3.17);
+\node[right] at (0,2.95) {\small $r$};
+\draw[dashed] (0,2.5) -- (O);
+\node[left] at (0,1.3) {$R$};
+\fill (O) circle (1pt) node[below] {$O$};
+\coordinate (C) at (50:2.85);
+\coordinate (P) at (50:2.5);
+\draw[dashed] (O) -- (C);
+\draw (0,0.6) arc[start angle=90,end angle=50,radius=0.6];
+\node at (75:0.85) {\small $\phi$};
+\draw[thick] (C) circle (0.35);
+\fill (C) circle (1pt);
+\draw[-{Stealth}] (C) -- ++(0,-0.8) node[below] {$mg$};
+\draw[-{Stealth}] (C) -- ++(50:0.9) node[right] {$N$};
+\draw[-{Stealth}] (P) -- ++(140:0.7) node[above] {$f$};
+\node at ($(P)+(-0.75,-0.25)$) {$M$};
+\draw[-{Stealth}] ($(C)+(70:0.5)$) arc[start angle=70,end angle=10,radius=0.5];
+\node[right] at ($(C)+(0.5,0.25)$) {$\omega$};
+\draw[-{Stealth}] (C) -- ++(-40:0.9) node[right] {$v_C$};
+\end{tikzpicture}
+
+图 3：卷不倒的球
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{长了腿的飞板}
+
+如下图所示各已知参量，一薄板连接两根弹簧架在两根相同薄圆筒上，弹簧初始位于原长。$t=0$ 时一质量为 $m_0$ 的小物块以 $v_0$ 速度水平从右向左飞来，与薄板瞬间粘合为一体，求此时薄板的速度。之后的运动过程中，薄板是否做简谐运动？如果是，写出薄板的运动方程并求出薄板的最大位移；如果不是，求出薄板的最大位移。假设薄板与圆筒，圆筒与地面均不打滑。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (-4,2.2) -- (-4,0) -- (4,0) -- (4,2.2);
+\draw[-{Stealth}] (4,0) -- (4.8,0) node[below] {$x$};
+\draw (0,0) -- (0,0.12);
+\node[below] at (0,0) {$O$};
+\draw (-0.8,0.45) circle (0.45) node {$m$};
+\draw (0.8,0.45) circle (0.45) node {$m$};
+\draw[thick] (-2.4,0.9) rectangle (2.4,1.55);
+\node at (0,1.22) {$M$};
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=4pt}] (-4,1.22) -- (-2.4,1.22);
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=4pt}] (2.4,1.22) -- (4,1.22);
+\node[above] at (-3.2,1.4) {$k$};
+\node[above] at (3.2,1.4) {$k$};
+\end{tikzpicture}
+
+图 4：长了腿的飞板
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{双峰贯耳}
+
+如图所示，在声源 $A,B$ 间有以观察者以 $u_O$ 的速度运动，同时声源 $B$ 也以 $u_B$ 速度运动，已知声源 $A,B$ 发出声音的频率均为 $\nu$，声音在空气中的传播速度为 $u$。求：
+
+（1）观察者听到声源 $A$ 传来声音的频率。
+
+（2）观察者听到声源 $B$ 传来声音的频率。
+
+（3）观察者听到的拍频。
+
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) -- (8,0);
+\foreach \x/\l in {0/A,4/Observer,8/B} {\fill (\x,0) circle (2pt); \node[below] at (\x,0) {$\mathit{\l}$};}
+\draw[-{Stealth},thick] (4,0.4) -- (5,0.4) node[above] {$u_O$};
+\draw[-{Stealth},thick] (8,0.4) -- (9,0.4) node[above] {$u_B$};
+\end{tikzpicture}
+
+图 5：双峰贯耳
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{色散光波拳}
+
+对于两同向传播叠加的，波动方程分别为 $y_1=A\cos(\omega t-kx)$ 和 $y_2=A\cos((\omega+\Delta\omega)t-(k+\Delta k)x)$，求：
+
+（1）两列波各自的相速度。
+
+（2）两列波合成的群速度。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{测不准的我们与测的准的题}
+
+一飞船以 $\frac{4}{5}c$ 的速度远离地球，某一时刻飞船向地球发射一无线电信号，信号被地球反射回来后被飞船接收，飞船中测得从发射到收到信号的时间间隔为 $\Delta t'$，求：（答案中无需化简光速）
+
+（1）飞船中测得当地球接收到信号时，飞船和地球的距离。
+
+（2）当飞船接收到信号时，地球测得飞船和地球的距离。
+\end{examq}
+\end{enumerate}
+
+\section*{附：回忆者提示}
+{\small
+第一题：舒幼生力学 P229 6-29。基本的伯努利方程应用题，似乎水面下降速率需要自己设出来。
+
+第二题：这个题太基础了，等于送分题。类似杨维纮力学与理论力学（上册）的 P295 8-19。
+
+第三题：舒幼生力学 P200 5-54。注意能量的计算要考虑全面，即柯尼希定理的每一项都要计算。
+
+第四题：改编物理学难题集萃（上册）P235 题 13。本题属于整张卷子中可能是最难的一道题。思路：1. 速度牵连——即板的速度是圆筒质心速度 2 倍。2. 圆筒的转动惯量是 $mr^2$。3. 可以运用向老师和丁老师均强调过的总机械能恒定进行对时间求导找简谐运动运动关系。
+
+第五题：基本的多普勒效应应用题。注意拍频加上绝对值。
+
+第六题：色散基本题。对 $y_1,y_2$ 函数的 $\cos$ 括号内部分求导为零即可。
+
+第七题：舒幼生力学 P352 8-33。搞清楚本征长度和本征参考系，洛伦兹变换简单应用。
+}
+\end{document}

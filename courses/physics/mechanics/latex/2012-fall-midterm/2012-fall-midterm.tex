@@ -1,0 +1,171 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2012 年秋季学期力学期中试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话咨询等。需写出分析过程，涉及到计算题如没有计算器可以估算。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+假设太阳到地球的距离已知，请设计一个简便易行安全，你自己（最多再找一个同学帮忙）就可以实施的方法，估测太阳的大小。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+杂耍小丑将五个小球轮流上抛，时时都有四个小球在空中。如果每个小球上升的最大高度都是 $h$，问小球留在手中的最长时间是多少？忽略空气阻力。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+在汽车儿童座椅的设计过程中，工程师考虑以下条件：一个重 $12\,\mathrm{kg}$ 的儿童坐在固定于汽车内的儿童座椅中。假设该汽车和其他车辆发生迎面碰撞。车子初始速度为 $45\,\mathrm{km\cdot h^{-1}}$，碰撞时，该速度在 $0.2\,\mathrm{s}$ 内降至 $0\,\mathrm{km\cdot h^{-1}}$。假设碰撞过程中，车辆加速度恒定。请估算碰撞过程中，儿童座椅的安全带要提供多大的水平力才可以将儿童固定在座椅中。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+建筑师要在山上建房子。山坡的倾角为 $45^\circ$。为避免房屋建成后可能出现的滑坡，他计划通过施工将山坡的倾角降低。假设不同土层之间的静摩擦系数为 $0.5$，他必须将山坡的倾角减低为多少才能避免滑坡的危险？（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+你骑自行车能以 $9.5\,\mathrm{km\cdot h^{-1}}$ 的速率沿倾角为 $7.0^\circ$ 的山路自由滑下。如果阻力与速率的平方成正比，即 $f=cv^2$，请给出 $c$。如果你要以 $25\,\mathrm{km\cdot h^{-1}}$ 的速率下山，必须平均用多大的力？假设你和自行车的总质量为 $80.0\,\mathrm{kg}$。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+湖面上有两艘同样的小船 A 和 B，与岸的距离相等。A 船上有一人用力收绳，绳的另一端固定在岸上，船向岸移动。B 船则是岸上与船上各有一人用力收绳，船向岸移动。三人的用力相同，问：哪一艘船先靠岸？请给出你的分析。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+如果我国的交通规则由原来的右侧通行改为左侧通行，那么一天的长度是增加、减少还是不变？请给出你的分析。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+如图，质量为 $M$ 的圆环用质量可忽略的细线悬挂在天花板上，圆环上串着两个质量均为 $m$ 的小球，两小球自圆环顶端从静止开始同时向两边滑下，忽略摩擦力。试求：1) 在圆环不动的条件下，悬线中张力随 $\cos\theta$ 的变化、张力 $T$ 的极小值及相应的角 $\theta$；2) 小球与圆环的质量比 $m/M$ 至少为多大时圆环才有可能上升、圆环开始上升时的角 $\theta$。（15 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) circle (2);
+\fill (0,0) circle (1.2pt) node[below] {$O$};
+\draw (0,2) -- (0,3.6);
+\draw[thick] (-0.9,3.6) -- (0.9,3.6);
+\foreach \x in {-0.8,-0.6,...,0.8} \draw (\x,3.6) -- (\x+0.15,3.8);
+\draw[dashed] (0,0) -- (125:2) (0,0) -- (55:2);
+\draw[dashed] (0,0) -- (0,2);
+\fill (125:2) circle (2.5pt); \fill (55:2) circle (2.5pt);
+\node[above left] at (125:2) {$m$};
+\node[above right] at (55:2) {$m$};
+\draw (0,0.7) arc[start angle=90,end angle=125,radius=0.7];
+\draw (0,0.7) arc[start angle=90,end angle=55,radius=0.7];
+\node at (102:1.0) {\small $\theta$};
+\node at (78:1.0) {\small $\theta$};
+\node at (45:1.3) {$R$};
+\node at (230:2.35) {$M$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+从地球表面，沿与竖直方向成 $\theta$ 角的方向发射一质量为 $m$ 的物体，初速度 $v_0$ 等于 $\sqrt{gR}$，忽略空气阻力和地球转动的影响，但地球的大小和形状必须考虑，问物体上升多高？物体的运动轨迹属于什么曲线？$R$ 为地球半径。（15 分）
+\end{examq}
+\end{enumerate}
+\end{document}

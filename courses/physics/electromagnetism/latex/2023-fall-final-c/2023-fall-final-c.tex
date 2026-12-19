@@ -1,0 +1,542 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期电磁学（C）期末试卷}
+
+\section*{一、【18 分】}
+\begin{examq}
+一个理想螺线管 A，管长为 $l$，半径为 $R_1$，绕有线圈 $n_1$ 匝，载有电流 $I_1$，其中铁芯的相对磁导率为 $\mu_r$。
+
+1. 计算螺线管 A 的自感系数。
+
+2. 计算螺线管 A 的磁能密度。
+
+3. 假设螺线管 A 连接一个电阻 $R$ 放电（电流由 $I_1$ 衰减到 $0$），求能流密度与放电时的输出功率。
+
+4. 假设螺线管 A 外套有共轴螺线管 B，半径为 $R_2\ (R_2>R_1)$，B 绕有线圈 $n_2$ 匝，A, B 分别载有电流 $I_1,I_2$，两个螺线管完全耦合，并且磁通互相增强。计算两个螺线管储存的总磁能。
+\end{examq}
+\begin{examans}
+1. 一匝圆环产生的磁感应强度为
+\[
+B_0=\frac{\mu_r\mu_0}{4\pi}\frac{I_1(2\pi R_1)}{R_1^2}=\frac{\mu_r\mu_0I_1}{2R_1},
+\]
+因此，铁芯内部的磁感应强度为
+\[
+B=n_1B_0=\frac{\mu_r\mu_0n_1I_1}{2R_1}.
+\]
+磁通量为
+\[
+\Phi=n_1B\left(\pi R_1^2\right)=\frac{\pi\mu_r\mu_0n_1^2R_1I_1}{2},
+\]
+自感系数为
+\[
+L=\frac{\Phi}{I_1}=\frac{\pi\mu_r\mu_0n_1^2R_1}{2}.
+\]
+
+2. 磁能密度为
+\[
+u_m=\frac12BH=\frac{B^2}{2\mu_r\mu_0}=\frac{\mu_r\mu_0n_1^2I_1^2}{8R_1^2}.
+\]
+
+3. RL 电路满足常微分方程
+\[
+0=RI+L\frac{\mathrm{d}I}{\mathrm{d}t},
+\]
+因此
+\[
+\frac{\mathrm{d}I}{I}=-\frac RL\,\mathrm{d}t,
+\]
+根据初始条件 $I\big|_{t=0}=I_1$ 可得
+\[
+I=I_1\e^{-Rt/L}.
+\]
+根据第 1 题，铁芯内部的磁感应强度为
+\[
+B=\frac{\mu_r\mu_0n_1I_1\e^{-Rt/L}}{2R_1},
+\]
+根据法拉第电磁感应定律可得，距离铁芯中轴线 $r$ 处的电场强度为
+\[
+E=-\frac{1}{2\pi r}\frac{\partial B}{\partial t}=\frac{\mu_r\mu_0n_1I_1\e^{-Rt/L}R}{4\pi rR_1L}.
+\]
+\ExamErrata{此式量纲不符；由 $E\cdot 2\pi r=-\pi r^2\,\partial B/\partial t$ 应为 $E=-\frac r2\frac{\partial B}{\partial t}$（$r<R_1$），以下能流密度与功率随之受影响}
+
+因此，能流密度为
+\[
+S=EH=\frac{EB}{\mu_r\mu_0}=\frac{\mu_r\mu_0n_1^2I_1^2\e^{-2Rt/L}R}{8\pi rR_1^2L}.
+\]
+输出功率为
+\[
+\text{Power}=\int_0^{R_1}S(2\pi r)\,\mathrm{d}r=\frac{\mu_r\mu_0n_1^2I_1^2\e^{-2Rt/L}R}{4R_1L}.
+\]
+
+4. 总磁能为
+\[
+\text{Energy}=\frac12LI_1^2+\frac12L'I_2^2+\sqrt{LL'}I_1I_2=\frac14\pi\mu_r\mu_0\left(n_1\sqrt{R_1}I_1+n_2\sqrt{R_2}I_2\right)^2.
+\]
+\end{examans}
+
+\section*{二、【10 分】}
+\begin{examq}
+如图所示，三根无限长导线平行排布，设导线的半径为 $R$，每两根导线的距离都是 $a\ (R\ll a)$。三根导线通有电流 $I=I_0\sin\omega t$，求
+
+1. $I_1$ 处的磁感应强度 $\mathbf{B}$。
+
+2. $I_1$ 上单位长度导线长时间平均受力 $\langle\mathbf{F}\rangle$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>={Stealth[length=6pt]}]
+\coordinate (A) at (0,3.03);
+\coordinate (B) at (-1.75,0);
+\coordinate (C) at (1.75,0);
+\draw (A)--(B) node[midway,above left] {$a$};
+\draw (A)--(C) node[midway,above right] {$a$};
+\draw (B)--(C);
+\node[below] at (0,0) {$a$};
+\draw[very thick,->] (0,0)--(0,3.6) node[right] {$y$};
+\draw[very thick,->] (0,0)--(2.7,0) node[above] {$x$};
+\foreach \p in {A,B,C} {\draw[fill=white] (\p) circle (0.16); \fill (\p) circle (0.06);}
+\node[right] at (0.2,3.03) {$I_1$};
+\node[below] at (-1.75,-0.2) {$I_2$};
+\node[below] at (1.75,-0.2) {$I_3$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1. 磁感应强度大小为
+\[
+B=\frac{\sqrt3\mu_0I}{2\pi a},
+\]
+方向向左，因此磁感应强度为
+\[
+\mathbf{B}=-\frac{\sqrt3\mu_0I}{2\pi a}\mathbf{i}=-\frac{\sqrt3\mu_0I_0\sin\omega t}{2\pi a}\mathbf{i}.
+\]
+
+2. 单位长度导线受力为
+\[
+\mathbf{F}=I\mathbf{k}\times\mathbf{B}=-\frac{\sqrt3\mu_0I_0^2\sin^2\omega t}{2\pi a}\mathbf{j}=-\frac{\sqrt3\mu_0I_0^2(1-\cos2\omega t)}{4\pi a}\mathbf{j},
+\]
+因此
+\[
+\langle\mathbf{F}\rangle=-\frac{\sqrt3\mu_0I_0^2}{4\pi a}\mathbf{j}.
+\]
+\end{examans}
+
+\section*{三、【10 分】}
+\begin{examq}
+如图所示，两个同轴圆柱面通有相反电流 $I$，内外半径分别为 $R_1,R_2$，两柱面之间充满绝对磁导率为 $\mu_1,\mu_2,\mu_3$ 的三种磁介质，且三种介质各占 $1/3$ 空间。求
+
+1. 空间磁感应强度，磁场强度分布。
+
+2. 介质 1 内部及其界面上的磁化电流密度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[red!30] (30:1) arc[start angle=30,end angle=150,radius=1]--(150:2.4) arc[start angle=150,end angle=30,radius=2.4]--cycle;
+\fill[green!30] (150:1) arc[start angle=150,end angle=270,radius=1]--(270:2.4) arc[start angle=270,end angle=150,radius=2.4]--cycle;
+\fill[cyan!30] (270:1) arc[start angle=270,end angle=390,radius=1]--(30:2.4) arc[start angle=30,end angle=-90,radius=2.4]--cycle;
+\draw (0,0) circle (1);
+\draw (0,0) circle (2.4);
+\foreach \t in {30,150,270} \draw (\t:1)--(\t:2.4);
+\node at (90:1.75) {$\mu_1$};
+\node at (190:1.75) {$\mu_2$};
+\node at (330:1.75) {$\mu_3$};
+\fill (0,0) circle (1.5pt);
+\draw[dashed] (0,0)--(-45:1) node[midway,above right] {\small $R_1$};
+\draw[dashed] (0,0)--(235:2.4) node[pos=0.8,right] {\small $R_2$};
+\node at (-0.35,0.55) {$\odot$};
+\node at (-0.05,0.68) {\small $I$};
+\node at (-2.0,2.0) {$\otimes$};
+\node at (-1.72,2.17) {\small $I$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1. 磁感应强度与磁场强度关系为
+\[
+B_i=\mu_iH_1,\qquad i=1,\,2,\,3.
+\]
+\ExamErrata{疑为 $B_i=\mu_iH_i$}
+
+选取半径为 $r$ 的环路，因为环路在边界的切向量与边界垂直，所以根据边界条件，
+\[
+B_1=B_2=B_3.
+\]
+因为 $H_1,H_2,H_3$ 在平行于边界的分量为 $0$，所以也满足边界条件。
+
+根据 $\displaystyle\int_{\partial S}\mathbf{H}\cdot\mathrm{d}\mathbf{s}=\int_S\mathbf{J}\cdot\mathrm{d}\mathbf{A}$ 可得
+\[
+\frac23\pi rH_1+\frac23\pi rH_2+\frac23\pi rH_3=I,
+\]
+因此
+\[
+B_1=B_2=B_3=\frac{3I}{2\pi r\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)},
+\]
+\[
+H_1=\frac{3I}{2\pi r\mu_1\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)},\quad
+H_2=\frac{3I}{2\pi r\mu_2\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)},\quad
+H_3=\frac{3I}{2\pi r\mu_3\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)}.
+\]
+
+2. 因为 $\curl\left(\dfrac1r\hat\theta\right)=0$，所以介质内部没有磁化电流。
+
+因为磁化强度与左表面、右表面均是垂直的「磁化强度 $\mathbf{M}$ 是磁场强度 $\mathbf{H}$、磁感应强度 $\mathbf{B}$ 的线性组合」，所以介质左表面、右表面没有磁化电流。
+
+对于介质上表面、下表面，情况就不同了。上表面外部磁化强度为零，因为外部没有磁介质，所以磁化电流密度为
+\[
+0-\left(\lim_{r\nearrow R_2}\frac{B_1}{\mu_0}-H_1\right)=-\frac{3I}{2\pi R_2\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)}\left(\frac1{\mu_0}-\frac1{\mu_1}\right).
+\]
+负号表示方向纸面向内。
+
+下表面外部磁化强度同样为零，因为外部没有磁介质，所以磁化电流密度为
+\[
+\left(\lim_{r\searrow R_2}\frac{B_1}{\mu_0}-H_1\right)-0=\frac{3I}{2\pi R_1\left(\frac1{\mu_1}+\frac1{\mu_2}+\frac1{\mu_3}\right)}\left(\frac1{\mu_0}-\frac1{\mu_1}\right).
+\]
+\ExamErrata{此处极限下标疑为 $r\searrow R_1$}
+
+正号表示方向纸面向外。
+\end{examans}
+
+\section*{四、【15 分】}
+\begin{examq}
+一根直导线通有稳恒电流 $I_0$，旁边有一个长方形的导线框架，边长分别为 $a,b$，质量为 $m$，总电阻为 $R$，初始静止在距离直导线为 $l$ 处，如图所示。若直导线上由于开关断开使其电流 $I_0$ 变为 $0$，求此时线圈的运动速度（不考虑重力）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>={Stealth[length=7pt]}]
+\draw[very thick] (0,-0.2)--(0,5.2);
+\draw[very thick,->] (0,2.4)--(0,3.4);
+\node[right] at (0.1,3.1) {$I_0$};
+\draw (1.5,0.6) rectangle (3.5,4.8);
+\node[right] at (3.5,2.7) {$b$};
+\draw[<->,>={Stealth[length=4pt]}] (0,0.6)--(1.5,0.6);
+\node[below] at (0.75,0.6) {$l$};
+\node[below] at (2.5,0.6) {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+当直导线电流为 $I$ 时，导线框架的磁通量为
+\[
+\Phi=\int_l^{l+a}\frac{\mu_0I}{2\pi r}b\,\mathrm{d}r=\frac{\mu_0Ib}{2\pi}\log\frac{l+a}{l}.
+\]
+导线框架的感应电流为
+\[
+i=-\frac1R\frac{\mathrm{d}\Phi}{\mathrm{d}t}=-\frac{\mu_0b}{2\pi R}\frac{\mathrm{d}I}{\mathrm{d}t}\log\frac{l+a}{l}.
+\]
+导线框架受到的作用力为
+\[
+F=-\frac{\mu_0I}{2\pi l}ib+\frac{\mu_0I}{2\pi(l+a)}ib=\frac{\mu_0^2ab^2}{4\pi^2l(l+a)R}\,I\frac{\mathrm{d}I}{\mathrm{d}t}\log\frac{l+a}{l}.
+\]
+因此，当 $I$ 从 $I_0$ 变为 $0$ 后，导线框架的运动速度为
+\[
+v=\int_0^\infty\frac Fm\,\mathrm{d}t=\frac{\mu_0^2ab^2}{4\pi^2l(l+a)Rm}\log\frac{l+a}{l}\int_{I_0}^0I\,\mathrm{d}I=-\frac{\mu_0^2ab^2I_0^2}{8\pi^2l(l+a)Rm}\log\frac{l+a}{l}.
+\]
+\end{examans}
+
+\section*{五、【15 分】}
+\begin{examq}
+1. 计算一个磁化强度为 $\mathbf{M}$ 的均匀磁化球球内任意一点的磁感应强度（因为一个均匀磁化球的磁化电流在球内各处的磁感应强度处处相等，因此只需计算其在球心处所产生的磁感应强度）。
+
+2. 一个相对磁导率为 $\mu_r$ 的顺磁性介质球，半径为 $R$，放置在均匀外磁场 $\mathbf{B}_0$ 中，外磁场方向沿 $z$ 轴，磁介质球被均匀磁化，求该磁介质球的磁化强度 $\mathbf{M}$。
+\end{examq}
+\begin{examans}
+1. 根据题目提示，球内部的磁感应强度是均匀的。假设球内部的磁感应强度与磁场强度为 $\mathbf{B}_1$。关于球外部的磁感应强度计算，可以将球视为位于球心的磁矩。这个磁矩为
+\[
+\mathbf{m}=\frac43\pi R^3\mathbf{M},
+\]
+因此，在球外部，靠近球面的磁感应强度为
+\[
+\mathbf{B}_2=\frac{\mu_0}{4\pi}\left(-\frac{\mathbf{m}}{R^3}+\frac{3(\mathbf{m}\cdot\mathbf{r})\mathbf{r}}{R^5}\right)=\frac{\mu_0}{3}\left(-\mathbf{M}+3(\mathbf{M}\cdot\hat r)\hat r\right).
+\]
+根据边界条件
+\[
+\mathbf{B}_1\cdot\hat r=\mathbf{B}_2\cdot\hat r,
+\]
+可得
+\[
+\mathbf{B}_1\cdot\hat r=\frac23\mu_0\mathbf{M}\cdot\hat r,
+\]
+根据 $\hat r$ 的任意性可得
+\[
+\mathbf{B}_1=\frac23\mu_0\mathbf{M}.
+\]
+
+2. 根据第 1 题，球内部的磁感应强度为
+\[
+\mathbf{B}_1=\mathbf{B}_0+\frac23\mu_0\mathbf{M}.
+\]
+在球外部，靠近球面的磁感应强度为
+\[
+\mathbf{B}_2=\mathbf{B}_0+\frac{\mu_0}{3}\left(-\mathbf{M}+3(\mathbf{M}\cdot\hat r)\hat r\right).
+\]
+容易验证，在垂直于球面方向的分量，二者磁感应强度是相等的。在球面切平面的投影分量，二者磁场强度分别为
+\[
+\begin{aligned}
+\mathbf{H}_1^\top&=\frac{1}{\mu_0\mu_r}\left(\mathbf{B}_1-(\mathbf{B}_1\cdot\hat r)\hat r\right)=\frac{1}{\mu_0\mu_r}\left(\mathbf{B}_0+\frac23\mu_0\mathbf{M}-\left(\left(\mathbf{B}_0+\frac23\mu_0\mathbf{M}\right)\cdot\hat r\right)\hat r\right),\\
+\mathbf{H}_2^\top&=\frac{1}{\mu_0}\left(\mathbf{B}_2-(\mathbf{B}_2\cdot\hat r)\hat r\right)=\frac{1}{\mu_0}\left(\mathbf{B}_0-\frac13\mu_0\mathbf{M}-\left(\left(\mathbf{B}_0-\frac13\mu_0\mathbf{M}\right)\cdot\hat r\right)\hat r\right).
+\end{aligned}
+\]
+根据边界条件 $\mathbf{H}_1^\top=\mathbf{H}_2^\top$ 可得
+\[
+\mathbf{B}_0+\frac23\mu_0\mathbf{M}=\mu_r\left(\mathbf{B}_0-\frac13\mu_0\mathbf{M}\right),
+\]
+因此
+\[
+\mathbf{M}=\frac{3(\mu_r-1)}{2+\mu_r}\frac{\mathbf{B}_0}{\mu_0}.
+\]
+\end{examans}
+
+\section*{六、【20 分】}
+\begin{examq}
+考虑一个无限长的圆柱形离子云（等离子体），半径为 $R$，离子数密度均匀且大小为 $n_0$，每个离子的电荷量为 $+e$，质量为 $m$。离子云由真空包围，离子云绕中心轴（$z$ 轴）以匀角速度 $\omega$ 转动，假设转动是非相对论的。求
+
+1. 半径为 $r\ (r<R)$ 的电场强度和磁感应强度。
+
+2. 半径为 $r\ (r<R)$ 的一个离子受到的总作用力，并求电场力和磁场力的比值。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=6pt]}]
+\fill[black!65] (-2,0)--(-2,-4.8) arc[start angle=180,end angle=360,x radius=2,y radius=0.4]--(2,0)--cycle;
+\draw (-2,0)--(-2,-4.8) arc[start angle=180,end angle=360,x radius=2,y radius=0.4]--(2,0);
+\filldraw[fill=black!25] (0,0) ellipse (2 and 0.4);
+\draw (0,-0.05)--(0,-5.6);
+\draw[->] (0,0)--(0,1.3) node[right] {$z$};
+\fill (0,0) circle (2pt);
+\draw[dashed] (0,0)--(2,0);
+\node[above] at (1.2,0.05) {$R$};
+\draw[->] (-0.45,0.7) arc[start angle=190,end angle=-10,x radius=0.45,y radius=0.15];
+\node[right] at (0.4,0.85) {$\omega$};
+\node[white] at (1.0,-2.6) {$n_0,e$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1. 选取半径为 $r'$、高度为 $h$ 的闭合圆柱面「图中未画出」，根据高斯定理可得
+\[
+E(2\pi r'h)=\frac{\pi(r')^2hn_0e}{\epsilon_0},\qquad E=\frac{r'n_0e}{2\epsilon_0}.
+\]
+选取内侧距离中轴线为 $r''$，长度为 $l$ 的环路，如图所示。
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>={Stealth[length=5pt]}]
+\fill[black!65] (-2,0)--(-2,-4.2) arc[start angle=180,end angle=360,x radius=2,y radius=0.4]--(2,0)--cycle;
+\draw (-2,0)--(-2,-4.2) arc[start angle=180,end angle=360,x radius=2,y radius=0.4]--(2,0);
+\filldraw[fill=black!25] (0,0) ellipse (2 and 0.4);
+\fill (0,0) circle (2pt);
+\draw[thick] (1.4,-1.1) rectangle (2.6,-3.2);
+\draw[thick,->] (1.4,-1.8)--(1.4,-2.0);
+\draw[thick,->] (2.6,-2.0)--(2.6,-1.8);
+\end{tikzpicture}
+\end{center}
+因为 $r$ 处的电流密度为
+\[
+J=n_0e\omega r,
+\]
+所以根据环路定理可得
+\[
+Bl=\mu_0\int_{r''}^RJl\,\mathrm{d}r=\frac12\mu_0n_0e\omega l\left(R^2-(r'')^2\right),
+\]
+\[
+B=\frac12\mu_0n_0e\omega\left(R^2-(r'')^2\right).
+\]
+
+2. 电场力为
+\[
+F_e=eE=\frac{rn_0e^2}{2\epsilon_0}.
+\]
+磁场力为
+\[
+F_m=e\omega rB=\frac12\mu_0n_0e^2\omega^2r\left(R^2-r^2\right).
+\]
+总作用力为 $F_e+F_m$。
+
+这两者的比值为
+\[
+\frac{F_e}{F_m}=\frac{c^2}{\omega^2\left(R^2-r^2\right)}.
+\]
+因此，电场力是远大于磁场力的。
+\end{examans}
+
+\section*{七、【12 分】}
+\begin{examq}
+1. 写出麦克斯韦方程组的积分形式。
+
+2. 真空中沿 $x$ 轴正向传播的平面电磁波，磁场分量平行于 $z$ 轴，其波动表达式为 $H=H_0\cos(kx-\omega t+\phi_0)$，其中频率为 $\omega$，波数为 $k$，幅值为 $H_0$，初相位为 $\phi_0$，在 $t=0$ 时波形如图，求电场振幅 $E_0$，并尝试在图中定性画出电场 $t=0$ 时的波形。
+
+3. 求 $t_1$ 时间内该电磁波辐射到垂直于 $x$ 轴的平面上单位面积的平均能量。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>={Stealth[length=6pt]}]
+\draw[->] (0,0)--(0,2.2) node[right] {$y$};
+\draw[->] (0,0)--(4.5,0) node[below] {$x$};
+\draw[->] (0.8,1.6)--(-0.9,-1.6) node[right] {$z$};
+\node[left] at (0,0.1) {$O$};
+\fill (0,0) circle (1.5pt);
+\fill (0.3,0.6) circle (1.5pt);
+\node[right] at (0.35,0.6) {$-H_0/2$};
+\fill (-0.75,-1.4) circle (1.5pt);
+\node[left] at (-0.75,-1.4) {$H_0$};
+\draw[dashed] (-0.75,-1.4)--(0.2,-1.4);
+\draw (0.3,0.6) .. controls (0.15,-0.4) and (-0.1,-1.6) .. (0.5,-1.3)
+  -- (3.3,1.0) .. controls (3.8,1.4) and (4.1,1.4) .. (3.9,0.6) -- (3.75,0);
+\draw[->] (3.2,2.1)--(4.3,2.1);
+\node[above] at (3.4,2.1) {$k$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1. 「这用得着写吗」\ExamNote{原解答未给出本小问的具体内容}
+
+2. 波形如图所示。
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>={Stealth[length=6pt]}]
+\draw[->] (0,-1.6)--(0,2.2);
+\draw[->] (0,0)--(4.5,0);
+\draw[->] (0.8,1.6)--(-0.9,-1.6);
+\fill (0,0) circle (1.5pt);
+\fill (0.3,0.6) circle (1.5pt);
+\draw (0.3,0.6) .. controls (0.15,-0.4) and (-0.1,-1.6) .. (0.5,-1.3)
+  -- (3.3,1.0) .. controls (3.8,1.4) and (4.1,1.4) .. (3.9,0.6) -- (3.75,0);
+\node at (1.4,-1.0) {$H$};
+\draw[red] (0,-0.8) .. controls (0.3,0.4) and (0.4,1.8) .. (1.1,1.75) .. controls (1.8,1.7) and (1.8,0.3) .. (2.05,0)
+  .. controls (2.3,-1.4) and (2.5,-1.75) .. (3.0,-1.75) .. controls (3.5,-1.75) and (3.6,-0.6) .. (3.75,0);
+\node[red] at (1.75,1.85) {$E$};
+\draw[->] (3.2,2.1)--(4.3,2.1);
+\end{tikzpicture}
+\end{center}
+磁感应强度的振幅为
+\[
+B_0=\mu_0H_0,
+\]
+因此，电场强度的振幅为
+\[
+E_0=cB_0=c\mu_0H_0.
+\]
+
+3. 根据图片，当 $x=0,\ t=0$ 时，$H=-H_0/2$。因此
+\[
+\cos\phi_0=-\frac12,\qquad \phi_0=\frac{2\pi}{3},\ \frac{4\pi}{3}.
+\]
+并且
+\[
+\left.\frac{\partial H}{\partial x}\right|_{x=0,\ t=0}=-kH_0\sin\phi_0>0,
+\]
+这表明
+\[
+\sin\phi_0<0,
+\]
+因此
+\[
+\phi_0=\frac{4\pi}{3}.
+\]
+能流密度为
+\[
+\begin{aligned}
+S=EH&=E_0H_0\cos^2\left(kx-\omega t+\frac{4\pi}{3}\right)\\
+&=c\mu_0H_0^2\cos^2\left(kx-\omega t+\frac{4\pi}{3}\right)\\
+&=\frac12c\mu_0H_0^2+\frac12c\mu_0H_0^2\cos\left(2kx-2\omega t+\frac{2\pi}{3}\right).
+\end{aligned}
+\]
+因此，在 $(0,t_1)$ 辐射的单位面积平均能量为
+\[
+\frac{\text{the average of energy}}{\text{area}}=\frac1{t_1}\int_0^{t_1}S\,\mathrm{d}t=\frac12c\mu_0H_0^2-\frac12c\mu_0H_0^2\frac{\sin\omega t_1}{\omega t_1}\sin\left(2kx-\omega t_1+\frac{\pi}{6}\right).
+\]
+\end{examans}
+\end{document}

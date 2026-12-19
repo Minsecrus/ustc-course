@@ -1,0 +1,435 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期力学（B）期末试卷（A 卷）}
+
+可能用到的物理常数：$g=9.8\,\mathrm{m\cdot s^{-2}}$；$G=6.754\times10^{-11}\,\mathrm{m^{-3}\cdot kg^{-1}\cdot s^{-1}}$\ExamErrata{$G$ 通常取 $6.674\times10^{-11}$，单位应为 $\mathrm{m^{3}\cdot kg^{-1}\cdot s^{-2}}$}；$c=3.0\times10^{8}\,\mathrm{m\cdot s^{-1}}$；$R_{\mathrm e}=6.4\times10^{6}\,\mathrm{m}$。
+
+\section*{一、填空题（18 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（6 分）如图所示在地球上以很大的初速度 $\vec v_0$，沿水平方向成 $\alpha$ 角发射一枚炮弹 $m_0$。则炮弹所能达到最大高度为（\underline{\hspace{3cm}}）及达到最大高度时速度为（\underline{\hspace{3cm}}）？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (L) at (150:1.5);
+\coordinate (T) at (0,3.6);
+\draw[thick] (O) circle (1.5);
+\draw[thick] (L) to[out=85,in=180] (T) to[out=0,in=95] (15:1.5);
+\draw (O)--(T) node[midway,right]{$r$};
+\draw (O)--(L) node[midway,above]{$R$};
+\fill (O) circle (1.2pt) node[below]{$o$};
+\draw[->] (T)--++(1.1,0) node[above]{$v$};
+\draw[->] (L)--++(85:1.1) node[left]{$v_0$};
+\draw[dashed] ($(L)+(240:0.5)$)--($(L)+(60:0.9)$);
+\draw ($(L)+(60:0.55)$) arc (60:85:0.55);
+\node at ($(L)+(73:0.8)$) {\scriptsize $\alpha$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{gather*}
+r=\frac{Gm_0+\sqrt{G^2m_0^{\,2}-(2Gm_0-v_0^2R)Rv_0^2\cos^2\alpha}}{2Gm_0/R-v_0^2},\\
+v=\frac{Gm_0\mp\sqrt{G^2m_0^{\,2}-(2Gm_0-v_0^2R)Rv_0^2\cos^2\alpha}}{Rv_0\cos\alpha}
+\end{gather*}
+\ExamErrata{式中 $Gm_0$ 的 $m_0$ 应为地球质量（题干中 $m_0$ 为炮弹质量）}
+\end{examans}
+
+\item
+\begin{examq}
+（6 分）如图所示质量为 $m_0$ 人站在轨道上的小车上（人的两脚连线沿小车运动的半径方向），小车以速度 $\vec v$ 沿无倾斜的半径为 $R$ 的圆轨道运动。质心高度距脚底距离为 $L$，两脚间距为 $d$。求人的两只脚与车面之间的总摩擦力（\underline{\hspace{2cm}}）以及每只脚对车的压力（\underline{\hspace{2cm}}）（\underline{\hspace{2cm}}）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw (-0.3,0)--(5.4,0);
+\fill[pattern=north east lines] (-0.3,0) rectangle (5.4,-0.15);
+\draw[thin] (0,0)--(0,3.6);
+\node[above right] at (0,0) {$o$};
+\draw (2.2,0.4) rectangle (4.2,0.62);
+\draw (2.5,0.2) circle (0.2);
+\draw (3.9,0.2) circle (0.2);
+\draw (3.0,0.62)--(3.0,1.4);
+\draw (3.4,0.62)--(3.4,1.4);
+\draw (2.85,1.4) rectangle (3.55,2.6);
+\draw (3.2,2.95) circle (0.3);
+\fill (3.2,2.0) circle (1.5pt);
+\node[above left] at (3.2,2.0) {$m$};
+\draw[->] (3.2,2.0)--(4.7,2.0) node[right]{$m\dfrac{v^2}{R}$};
+\draw[->] (3.2,2.0)--(3.2,1.55);
+\node[right] at (3.55,1.6) {$mg$};
+\draw[->,red,thick] (3.0,0.62)--(3.0,1.25);
+\draw[->,red,thick] (3.4,0.62)--(3.4,1.35);
+\node[red,left] at (2.95,1.25) {$\vec F_{N1}$};
+\node[red,right] at (3.45,1.3) {$\vec F_{N2}$};
+\draw[->,blue,thick] (3.2,0.62)--(2.0,0.62);
+\node[left] at (3.0,0.78) {\scriptsize $A$};
+\node[right] at (3.4,0.78) {\scriptsize $B$};
+\draw[<->] (0,3.4)--(3.2,3.4) node[midway,above]{$R$};
+\draw[thin] (3.2,3.25)--(3.2,3.5);
+\draw[<->] (1.6,0.62)--(1.6,2.0) node[midway,left]{$L$};
+\draw[thin] (1.5,2.0)--(2.85,2.0);
+\draw[<->] (3.0,0.02)--(3.4,0.02);
+\node[right] at (3.45,-0.3) {\scriptsize $d$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\[
+F_{\mathrm f}=m_0\frac{v^2}{R},\qquad
+F_{\mathrm{N1}}=\frac12m_0g-\frac{m_0v^2L}{Rd},\qquad
+F_{\mathrm{N2}}=\frac12m_0g+\frac{m_0v^2L}{Rd}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）一鸟类学家在野外观察一只希见的大鸟落在树枝上，他测得 4(s) 内树枝来回摆了 6 次，等该大鸟飞走后，他用 1(kg) 的砝码系在细绳上，测出树枝弯下 12(cm)。于是他很快算出该大鸟的质量为（\underline{\hspace{2cm}}）。
+\end{examq}
+\begin{examans}
+920(g)
+\end{examans}
+
+\item
+\begin{examq}
+（3 分）A、B 为两个汽笛，其频率均为 500(Hz)。A 是静止的，B 以 $60(\mathrm{m\cdot s^{-1}})$ 的速率向右运动。在两个汽笛之间有一观察者 $O$，以 $30(\mathrm{m\cdot s^{-1}})$ 的速率也向右运动。已知空气中的声速为 $330(\mathrm{m\cdot s^{-1}})$。则观察者听到的拍频（\underline{\hspace{3cm}}）。
+\end{examq}
+\begin{examans}
+7 Hz
+\end{examans}
+\end{enumerate}
+
+\section*{二、讨论题（每题 8 分，共 16 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+若物体相对于一个参考系的运动速度 $|u|<c$，则对任意参考系亦有 $|u'|<c$。
+\end{examq}
+\begin{examans}
+设物体在时间 $\mathrm dt$ 内的位移为 $\mathrm dx$，由间隔不变性有：
+\[
+c^2\mathrm dt^2-(\mathrm dx^2+\mathrm dy^2+\mathrm dz^2)=c^2\mathrm dt'^2-(\mathrm dx'^2+\mathrm dy'^2+\mathrm dz'^2)
+\]
+因为 $\begin{cases}\dfrac{\mathrm dx}{\mathrm dt}=u\\[2mm] \dfrac{\mathrm dx'}{\mathrm dt'}=u'\end{cases}$，则有 $(c^2-u^2)\mathrm dt^2=(c^2-u'^2)\mathrm dt'^2$。
+
+由于 $|u|<c$，于是得：$c^2-u^2>0$，则 $c^2-u'^2>0$，所以 $|u'|<c$。
+\end{examans}
+
+\item
+\begin{examq}
+势函数与力是何关系？试讨论对于保守力可引入势函数描述该力场。
+\end{examq}
+\begin{examans}
+若力 $\vec F$ 为保守力，则总可以找到一个标量函数 $U$，使得 $\vec F=-\nabla U$，其中 $U$ 就是“势函数”。
+
+根据保守力的定义，可知在某一确定的保守力场中，任取一个标准点“P”，则从 P 点到空间中的一个特定点，此保守力所做的功必定是该点空间位置的函数。设这个位置函数为 $-U(x,y,z)$，某点 M 的位置函数为 $-U(M)$，点 N 的势函数为 $-U(N)$，则
+\[
+\int_M^N\vec F\cdot\mathrm d\vec r=\int_M^P\vec F\cdot\mathrm d\vec r+\int_P^N\vec F\cdot\mathrm d\vec r
+\]
+其中 $\displaystyle\int_P^N\vec F\cdot\mathrm d\vec r=-U(N)$，$\displaystyle\int_M^P\vec F\cdot\mathrm d\vec r=-[-U(M)]$，所以
+\[
+\int_M^N\vec F\cdot\mathrm d\vec r=U(M)-U(N)
+\]
+故此位置函数即“位函数”或“势函数”就可描述该力场了，且有 $\vec F=-\nabla U$。
+\end{examans}
+\end{enumerate}
+
+\section*{三、证明题（每题 8 分，共 16 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+某个在平面上运动的质点，其速度的 $x$ 分量 $\dot x\approx c$ 为常量。试证：其加速度值 $a=\dfrac{v^3}{c\rho}$，式中 $v$ 为速率，$\rho$ 为曲率半径。
+\end{examq}
+\begin{examans}
+\ExamNote{原参考解答此题给出的是开普勒第二定律的证明，与本题（证明 $a=v^3/(c\rho)$）不对应，本题实际暂无对应解答。以下照录原参考解答该题位置的内容。}
+
+证：设在 $\mathrm dt$ 时间内，行星相对太阳扫过的角度为 $\mathrm d\theta$。行星在 $\mathrm dt$ 时间内扫过的面积则可以表示为：
+$\mathrm dA=\frac12(r+\mathrm dr)r\,\mathrm d\theta\approx\frac12r^2\,\mathrm d\theta$。
+
+单位时间内扫过的面积则可以表示为：$\dfrac{\mathrm dA}{\mathrm dt}=\dfrac12r^2\dfrac{\mathrm d\theta}{\mathrm dt}=\dfrac12rv_\theta$。
+
+以行星为研究对象，以太阳处 O 点为参考点，角动量守恒：
+\[
+\vec L=\vec r\times m\vec v=r\vec e_r\times m(v_r\vec e_r+\vec e_\theta)=rmv_\theta\vec k=\vec C
+\]
+大小：$L=rmv_\theta=C$，得证开普勒第二定律：$\dfrac{\mathrm dA}{\mathrm dt}=\dfrac12r^2\dfrac{\mathrm d\theta}{\mathrm dt}=\dfrac12rv_\theta=\dfrac{C}{2m}$。
+\end{examans}
+
+\item
+\begin{examq}
+$O'x'y'$ 与 $Oxy$ 坐标系各对应轴平行，$O'$ 相对于 $O$ 沿 $x$ 轴以 $v_0$ 作匀速直线运动，对于 $O$ 系质点动能定理为 $F\Delta x=\frac12mv_2^2-\frac12mv_1^2$，$\vec v_1$，$\vec v_2$ 沿 $x$ 轴。由伽利略变换可证：相对于 $O'$ 系，动能定理也取这种形式。
+\end{examq}
+\begin{examans}
+证明：根据伽利略变换和题意
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->] (0,0)--(2.4,0) node[right]{$x$};
+\draw[->] (0,0)--(0,2) node[left]{$y$};
+\draw[->] (0,0)--(-0.7,-0.7) node[left]{$z$};
+\node[below left] at (0,0) {$O$};
+\draw[->,blue,densely dashed] (0.9,0.6)--(2.3,0.6) node[right]{$x'$};
+\draw[->,blue,densely dashed] (0.9,0.6)--(0.9,2.1) node[left]{$y'$};
+\draw[->,blue,densely dashed] (0.9,0.6)--(0.6,0.3) node[left]{$z'$};
+\node[above right] at (0.9,0.6) {\scriptsize $O'$};
+\node[below,align=center] at (0.8,0) {\scriptsize 1\\[-2pt] \scriptsize $\vec v_1$};
+\node[below,align=center] at (1.6,0) {\scriptsize 2\\[-2pt] \scriptsize $\vec v_2$};
+\end{tikzpicture}
+\end{center}
+\[
+\begin{cases}x=x'+v_0t\\ y=y'\\ z=z'\\ t=t'\end{cases}
+\ \Longrightarrow\
+\begin{cases}\dfrac{\mathrm dx_1}{\mathrm dt}=\dfrac{\mathrm dx_1'}{\mathrm dt}+v_0\\[2mm]
+\dfrac{\mathrm dx_2}{\mathrm dt}=\dfrac{\mathrm dx_2'}{\mathrm dt}+v_0\\[2mm]
+\Delta x=\Delta x'+v_0\Delta t\end{cases}
+\]
+于是 $F\Delta x=F\Delta x'+Fv_0\Delta t$，
+\begin{align*}
+F\Delta x&=\frac12mv_2^2-\frac12mv_1^2=\frac12m(v_2'+v_0)^2-\frac12m(v_1'+v_0)^2\\
+&=\frac12mv_2'^2-\frac12mv_1'^2+(mv_2'-mv_1')v_0
+\end{align*}
+又由于 $F\Delta t=mv_2'-mv_1'$，所以 $F\Delta x'=\frac12mv_2'^2-\frac12mv_1'^2$。
+\end{examans}
+\end{enumerate}
+
+\section*{四、计算题（共 50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（8 分）某质量为 $m$(kg) 的质点受到两个力的作用：一个是有心力 $\vec f_1=f(r)\dfrac{\vec r}{r}$(N)。另一个是摩擦力 $\vec f_2=-\lambda\vec V$(N)（其中 $\lambda>0$），其中 $\vec V(\mathrm{m\cdot s^{-1}})$ 是质点的速度。若该质点初始时对 $r=0$(m) 点的角动量是 $\vec L_0(\mathrm{kg\cdot m^2\cdot s^{-1}})$。求以其后时刻它的角动量。
+\end{examq}
+\begin{examans}
+按极坐标列出方程
+\begin{align*}
+m(\ddot r-r\dot\theta^2)&=f(r)-\lambda\dot r &&\text{2 分}\\
+m(2\dot r\dot\theta+r\ddot\theta)&=-\lambda r\dot\theta &&\text{2 分}
+\end{align*}
+第二式可以改写成
+\[
+\frac1r\frac{d}{dt}(mr^2\dot\theta)=-\lambda r\dot\theta
+\]
+若令 $L=mr^2\dot\theta$，则
+\[
+\frac{dL}{dt}=-\frac{\lambda}{m}L \tag*{2 分}
+\]
+所以
+\[
+L=L_0e^{-\frac{\lambda}{m}t} \tag*{2 分}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）如图所示一飞船从地球发射到达火星。已知地球到太阳的平均距离为 1(A.U.)，火星到太阳的平均距离为 1.5(A.U.)。假定飞船被发射到一个围绕太阳的椭圆轨道上，以地球轨道为近日点而以火星轨道为远日点。（1）求轨道方程 $r=\dfrac{\lambda(1+\varepsilon)}{1+\varepsilon\cos\theta}$ 的参数 $\lambda$ 和 $\varepsilon$；（2）利用开普勒第三定律计算沿此轨道到达火星所需要的时间；（3）为了最节约燃料，从地球上应向什么方向发射飞船？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) circle (2);
+\draw[thick] (0,0) circle (1);
+\draw[thick] (-0.5,0) ellipse (1.5 and 0.75);
+\fill[blue!60] (0,0) circle (1.5pt);
+\node[below] at (0,-0.05) {\small 太阳};
+\node at (0,0.4) {\small 飞船轨道};
+\node at (0,1.3) {\small 地球轨道};
+\node at (0,-1.5) {\small 火星轨道};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）记 $R_1$ 为日地距离，$R_2$ 为火星至太阳的距离，有
+\[
+R_1=\frac{\lambda(1+\varepsilon)}{1+\varepsilon}=\lambda,\qquad R_2=\frac{\lambda(1+\varepsilon)}{1-\varepsilon} \tag*{2 分}
+\]
+上两式可求出：$\lambda=1\,\mathrm{A.U.}$，$\varepsilon=0.2$。\hfill 2 分
+
+（2）由开普勒第三定律，$\dfrac{T^2}{a^3}=C$。地球公转周期为 $T_1$，飞船的公转周期为 $T$，有\hfill 1 分
+\[
+T^2=\left(\frac{R_1+R_2}{2R_1}\right)^3T_1^2=1.25^3T_1^2 \tag*{2 分}
+\]
+所以：
+\[
+T=1.25^{3/2}T_1=1.4\text{（年）} \tag*{1 分}
+\]
+因此，飞船需要 0.7 年沿着此轨道运行到火星。\hfill 1 分
+
+（3）为了节省燃料，火箭应沿地球公转轨道的切线方向发射，并注意它同地球自转方向同一方向。\hfill 3 分
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）设某人进行高台跳水，跳台高 10(m)。分别就以下两种情况估算在某人在落水前能完成多少个空中 360 度转体。(1) 某人身体保持直线向前自然倒下进行“直身前空翻”（设重心与跳台等高时，脚才与跳台脱离）；(2) 某人向前自然倒下，当重心与跳台等高时，身体立刻抱成球形，进行“团身前空翻”。（提示：细棒关于中心的转动惯量为 $\frac1{12}ml^2$，圆球关于直径的转动惯量为 $\frac25mR^2$）
+\end{examq}
+\begin{examans}
+（1）\underline{方法一：}设人身高为 $h$，由能量守恒方程
+\begin{align*}
+\tfrac12mgh&=\tfrac12I\omega^2+\tfrac12mV_c^2 \tag*{(1)\quad 2 分}\\
+V_c&=\tfrac12h\omega \tag*{(2)\quad 1 分}
+\end{align*}
+得到 $\omega=\sqrt{\dfrac{3g}{h}}$。下落时间由 $V_ct+\frac12gt^2=H$ 算出，圈数由 $n=\dfrac{\omega t}{2\pi}$ 算出。
+
+设 $h=1.8$ m，算得 $\omega=4.04$ rad/s，$V_c=3.64$ m/s，$t=1.1$ s，
+\[
+n=0.71 \tag*{3 分}
+\]
+（注：由设定不同，前面 $\omega$，$V_c$，$t$ 结果可以不同，但 $n$ 应小于 1）
+
+\underline{方法二：}如不用能量守恒，用以脚为转轴的重力矩作用下的转动方程解出 $\omega$ 亦可，前面 (1)，(2) 变为 (5)，(6)，其他不变：
+\[
+I\ddot\varphi=-\frac{mgh}{2}\cos\varphi\qquad\text{积分限从 }\pi/2\text{ 到 }0 \tag*{(5)\quad 2 分}
+\]
+$\varphi$ 的正负和积分限可以与上面不同，结果正确即可。这里的 $I$ 值应取 $mh^2/3$。\hfill (6)\quad 1 分
+
+写出 $\omega$ 后，下面过程同上。
+
+（2）由直身变团身为角动量守恒
+\begin{align*}
+I_1\omega_1&=I_2\omega_2 \tag*{(7)\quad 2 分}\\
+mh^2\omega_1&=2/5R^2\omega_2 \tag*{(8)\quad 1 分}
+\end{align*}
+\ExamErrata{按后文 $\omega_2=33.1$ rad/s 的数值，(8) 式应为 $\frac1{12}mh^2\omega_1=\frac25mR^2\omega_2$}
+
+其中 $R$ 由 $2\pi R=h$ 近似估算。将前面设定值带入，$R=0.287$ m，$\omega_1$，$V_c$，$t$ 同前，
+\[
+\omega_2=33.1\ \mathrm{rad/s},\qquad n=5.79 \tag*{3 分}
+\]
+（注：$R$ 值不做计算，直接估算也可，不应小于上面结果；$\omega_2$ 值由 $R$ 不同，应小于上面结果；圈数可以由 $R$ 估值不同，在 2 到 6 间变动，不应超过 6 圈）
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）在弦线上传播的波，其表达式为 $y=3\cos\left[2\pi\left(\dfrac{t}{0.1}-\dfrac{x}{10}\right)-\dfrac{\pi}{2}\right]$(m)，在弦线上形成驻波，在 $x=1$(m) 处为波节。试求：(1) 此叠加的波的表达式；(2) 其应形成驻波的表达式；(3) 若弦线的线密度为 $1.0\times10^2(\mathrm{g\cdot m^{-1}})$，则相邻两波节之间的总能量。
+\end{examq}
+\begin{examans}
+（1）要形成驻波，叠加的波的表达式为 $y'=3\cos\left[2\pi\left(\dfrac{t}{0.1}+\dfrac{x}{10}\right)+\varphi\right]$，其中 $\varphi$ 待定。\hfill 2 分
+
+在 $x=1$(m) 处为波节，两波在此振动相位相反，即
+\[
+2\pi\cdot\frac1{10}+\varphi-\left(-2\pi\cdot\frac1{10}-\frac{\pi}{2}\right)=(2n+1)\pi
+\]
+则
+\[
+\varphi=(2n+1)\pi-2\pi\cdot\frac1{10}-\frac{\pi}{2}=\frac1{10}\pi\quad(\text{取 }n=0) \tag*{3 分}
+\]
+\ExamErrata{中间一步应为 $(2n+1)\pi-2\times2\pi\cdot\frac1{10}-\frac{\pi}{2}$，结果 $\frac1{10}\pi$ 正确}
+
+所以
+\[
+y'=3\cos\left[2\pi\left(\frac{t}{0.1}+\frac{x}{10}\right)+\frac1{10}\pi\right]\text{(m)} \tag*{2 分}
+\]
+
+（2）
+\begin{align*}
+y+y'&=3\cos\left[2\pi\left(\frac{t}{0.1}-\frac{x}{10}\right)-\frac{\pi}{2}\right]+3\cos\left[2\pi\left(\frac{t}{0.1}+\frac{x}{10}\right)+\frac1{10}\pi\right]\\
+&=6\cos\left(\frac{\pi}{5}x+\frac{3}{10}\pi\right)\cos\left(20\pi t-\frac15\pi\right)\text{(m)} \tag*{3 分}
+\end{align*}
+
+（3）由所给的波的表达式可知波长 $\lambda=10$ m，相邻两个波节之间的距离为 $\frac12\lambda=5$ m，今 $x=1$ m 为波节，$x=6$ m 处是相邻的波节。在相邻的波节间驻波的总能量保持不变。当弦线各点处于平衡位置时，势能为 0，各点速度的大小达到它的最大值。相邻两波节间的总能量等于这时这段弦线的总动能。\hfill 3 分
+
+$x$ 处质元的最大速率为
+\[
+\left[\frac{\partial(y+y')}{\partial t}\right]_{\max}=6\times20\pi\cos\left(\frac{\pi}{5}x+\frac{3}{10}\pi\right) \tag*{2 分}
+\]
+\begin{align*}
+E&=\int_1^6\frac12\eta\left[\frac{\partial(y+y')}{\partial t}\right]_{\max}^2\mathrm dx=\frac12\,\frac{1.0\times10^{-3}}{10^{-2}}(6\times20\pi)^2\int_1^6\cos^2\left(\frac{\pi}{5}x+\frac{3}{10}\pi\right)\mathrm dx\\
+&=\frac12\times10^{-1}\times36\times400\pi^2\times\frac12\times5=1.78\times10^4\text{(J)} \tag*{3 分}
+\end{align*}
+\end{examans}
+\end{enumerate}
+\end{document}

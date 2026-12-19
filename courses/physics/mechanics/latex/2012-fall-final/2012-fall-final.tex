@@ -1,0 +1,173 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2012 年秋季学期力学期末试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话咨询等。需写出分析过程，涉及到计算题如没有计算器可以估算。
+
+\section*{一、（15 分）}
+\begin{examq}
+在光滑的水平地面上，质量分别为 $2m$ 和 $m$ 的小球 B 和 C 用一根劲度系数为 $k$ 的均匀轻质弹簧链接，开始时 B 和 C 静止，弹簧处于自由长度状态。如图所示，使 B 具有朝着 C 的初速度 $v_0$，在 \{B，C，弹簧\} 系统质心系中，B 和 C 相对于质心是否做简谐振动？为什么？如果是在做简谐振动，请确定振动角频率和 B 相对于质心振动的振幅。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-0.8,-0.25) rectangle (6.2,0);
+\draw (-0.8,0) -- (6.2,0);
+\fill[gray!60] (0.4,0.4) circle (0.4);
+\draw (0.4,0.4) circle (0.4);
+\fill[gray!60] (5.0,0.35) circle (0.35);
+\draw (5.0,0.35) circle (0.35);
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=4pt}] (0.8,0.4) -- (4.65,0.4);
+\node[left] at (0,0.4) {$2m$};
+\node[right] at (5.35,0.35) {$m$};
+\node[below] at (0.4,-0.25) {B};
+\node[below] at (5.0,-0.25) {C};
+\node[above] at (2.7,0.65) {$k$};
+\draw[-{Stealth}] (0.1,1.1) -- (1.1,1.1) node[midway,above] {$v_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{二、（15 分）}
+\begin{examq}
+一根线密度为 $\rho$ 的细绳中有一频率为 $\nu$，振幅为 $A$ 的简谐横波以速率 $v$ 自左向右传播，遇到墙壁上的固定点发生反射。请分析墙壁上固定点的受力情况。
+\end{examq}
+
+\section*{三、（10 分）}
+\begin{examq}
+将一 S 形弯管在水平面内放置，在中心与水平面垂直的方向另有一管与其联通，整个系统可以以垂直的那个管子为轴在水平面内自由转动。当有液体沿垂直的那个管子注入，从 S 形的管子两端喷出时，系统会在水平面内逆时针转动。如果将整个系统放入水中，并从中间垂直的管子往外抽水，系统，主要是弯成 S 形的管子，将会有什么反应？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw[thick] (0,0) -- (0,2.5) -- (1.0,2.5);
+\draw[thick] (0,0) -- (0,-2.5) -- (-1.0,-2.5);
+\draw (0,0) circle (0.15);
+\draw (1.0,2.5) -- (1.5,2.75); \draw (1.0,2.5) -- (1.55,2.5); \draw (1.0,2.5) -- (1.5,2.25);
+\draw (-1.0,-2.5) -- (-1.5,-2.75); \draw (-1.0,-2.5) -- (-1.55,-2.5); \draw (-1.0,-2.5) -- (-1.5,-2.25);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{四、（15 分）}
+\begin{examq}
+一口深井上有一个辘轳，辘轳的质量为 $M_w$，半径为 $R$。一根绳子绕在辘轳上，下面吊着一个装满水的桶，质量为 $M_b$，绳子质量为 $M_c$，长度为 $L$。当你把桶提到最高点的时候，手打滑了，桶掉下去，当桶下落的距离为 $d$ 时，桶的速度为多大？（$d<L$）摩擦力和空气阻力可忽略。
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+请解释为什么会出现一个粒子的动量增加了 5\%，但速度只增加了 1\% 的现象\textcolor{red}{[据上下文补]}？
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+一根长度为 $L$，杨氏模量为 $Y$ 的均匀弹性细棒，两端加大小为 $F$ 的正压力，使其压缩。请问细棒中的弹性能为多少？
+\end{examq}
+
+\section*{七、（10 分）}
+\begin{examq}
+请用自己的语言解释一下刚体的章动。
+\end{examq}
+
+\section*{八、（15 分）}
+\begin{examq}
+讲义讨论孪生子佯谬的例 10.3 在求解第 (1) 问时说，对于 $K'$ 系，宇航员起飞时天体上的钟预先走了 6.4 年。为什么？有同学认为，根据洛伦兹变换式
+\[ t'=\frac{t-\dfrac{v}{c^2}x}{\sqrt{1-v^2/c^2}}, \]
+因为 $x$ 是正的，$t=0$，所以 $t'$ 应是负的；也就是说在飞船和地球上的钟都为 0 时天体上的钟读数为负，实际上应是慢了。问题出在哪？
+\end{examq}
+\end{document}

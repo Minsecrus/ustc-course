@@ -1,0 +1,310 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2006 年秋季学期数据结构及其算法期末试卷}
+\ExamNote{本卷所附解答均为原卷上的学生手写作答与批注，未经核对，仅供参考。原卷所附扫描页不完整：应用题第 3 题的图及其后的试题（含第三大题）缺失。}
+
+\section*{一、选择和填空（1$\sim$6 题，每题 2 分，其余每题 4 分，共 28 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+在线性表中最常用的操作是获取第 $i$ 个元素，则采用（\qquad）存储方式最节省时间。
+
+A、顺序表\qquad B、单链表\qquad C、双向链表\qquad D、单循环链表
+\end{examq}
+\begin{examans}
+（手写）A
+\end{examans}
+\item
+\begin{examq}
+在一个单链表中，\verb|*p| 结点不是最后结点，在 \verb|*p| 之后插入结点 \verb|*s|，则执行（\qquad）。
+\begin{enumerate}[label=\Alph*、]
+\item \verb|s->next = p; p->next = s;|
+\item \verb|s->next = p->next; p->next = s;|
+\item \verb|s->next = p; p = s;|
+\item \verb|p->next = s; s->next = p;|
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B
+\end{examans}
+\item
+\begin{examq}
+两个序列如下：L1 = \{25, 57, 48, 37, 92, 86, 12, 33\}，L2 = \{25, 37, 33, 12, 48, 57, 86, 92\}，用冒泡排序方法分别对序列 L1 和 L2 进行排序，交换次序较少的是序列\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+（手写）L2（页边批注“逆序”）。
+\end{examans}
+\item
+\begin{examq}
+关键字集合 \{50, 26, 38, 80, 70, 90, 8, 30, 40, 20\} 进行快速排序，第一趟排序后的结果是\underline{\hspace{5cm}}。
+\end{examq}
+\begin{examans}
+（手写）$\{26\ 38\ 40\ 30\ 8\}\ 50\ \{90\ 70\ 80\}$（括号内前三个数被划线，开头处有涂改，\ExamIllegible）
+\end{examans}
+\item
+\begin{examq}
+设一个栈 s 和队列 Q 初态皆为空，元素 1,2,3,4,5,6 依次进栈，一个元素出栈后即进队列 Q，若这 5 个元素队列的次序是 3,5,4,6,2,1，则栈 s 至少应容纳\underline{\hspace{2cm}}个元素。\ExamErrata{原文作“5 个元素”，题中实有 6 个元素}
+\end{examq}
+\begin{examans}
+（手写）4
+\end{examans}
+\item
+\begin{examq}
+用一维数组 Q[0..49] 存放一个循环队列，队头指示器 front 指向队头元素的位置，队尾指示器 rear 指向队尾元素的下一个位置，队列中的元素个数最多不超过 49。当 front = 49，rear = 23 时，队列中有\underline{\hspace{2cm}}个元素。
+\end{examq}
+\begin{examans}
+（手写）24（页边写有公式 $(\text{rear}-\text{front}+m) \bmod m$，旁注“mod 50”）。
+\end{examans}
+\item
+\begin{examq}
+已知 5 个字符的权值分别为 4，2，15\ExamIllegible[该数字有重叠笔画，疑为 15 或 18]，7，5，构造相应哈夫曼树，其带权路径长度（WPL）值 =\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+（手写）52
+\end{examans}
+\item
+\begin{examq}
+已知哈希表下标范围为 0$\sim$9，哈希散列函数为 $H(key)=key \bmod 9$，处理冲突方法采用线性探测再散列法（$d=1,-1,2,-2,\cdots$），依次插入关键字序列 8，18，25，44，34，21，19，23 后的哈希表是\underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+（手写，照原样转录）
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\ \hline
+34 & 19 & 18 & 21 &  & 23 &  & 25 & 8 & 44\\ \hline
+\end{tabular}
+\end{examans}
+\item
+\begin{examq}
+设栈 S = \{1,2,3,4,5,6,7\}，其中 7 为栈顶元素。请写出调用 algo(S) 后，栈 S 内容为\underline{\hspace{3cm}}。（这里 Pop 和 DeQueue 都直接返回元素值）
+\begin{verbatim}
+void algo(Stack &S)
+{
+  int i=0; Queue Q; Stack T;
+  InitQueue(Q); InitStack(T);
+  while (!StackEmpty(S)) {
+    if ((i=!i)!=0) Push(T,Pop(S));
+    else EnQueue(Q,Pop(S));
+  }
+  while (!QueueEmpty(Q)) Push(S,DeQueue(Q));
+  while (!StackEmpty(T)) Push(S,Pop(T));
+}
+\end{verbatim}
+\end{examq}
+\begin{examans}
+（原卷未作答，仅圈出 \verb|(i=!i)!=0|。）
+\end{examans}
+\item
+\begin{examq}
+下面函数 f 的返回值为 1，$-1$ 和 0 时，分别表示\underline{\hspace{5cm}}。
+\begin{verbatim}
+int f(char s1[], char s2[])
+{
+  int i=0, j=0;
+  while(s1[i] && s2[j]) {
+    if (s1[i] > s2[j]) return 1;
+    else if (s1[i] < s2[j]) return -1;
+    else i++, j++;
+  }
+  if (s1[i]) return 1;
+  else if (s2[j]) return -1;
+  else return 0;
+}
+\end{verbatim}
+\ExamNote{原卷 \texttt{else} 分支中的分隔符印刷不清，按语法记作逗号。}
+\end{examq}
+\begin{examans}
+（手写）s1 的字符串比 s2 字符串大、小、相等。
+\end{examans}
+\end{enumerate}
+
+\section*{二、应用题（共 50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+某一森林由以下双亲--孩子有序对给出：(\#,A), (A,B), (B,C), (B,D), (B,E), (\#,F), (F,G), (\#,H), (H,I), (H,J), (I,K)：（14 分）
+\begin{enumerate}[label=\arabic*)]
+\item 写出后序遍历森林的序列；（3 分）
+\item 转化为相应的二叉树；（4 分）
+\item 写出 2) 中二叉树的中序遍历序列；（3 分）
+\item 用 2) 中二叉树的树根作为实参，调用下面的算法，写出算法执行的结果；（4 分）
+\end{enumerate}
+\begin{verbatim}
+int TD(BiTree T) {
+    if (!T) return 0;
+    else {
+        h1=TD(T->lchild);
+        h2=TD(T->rchild);
+        return (h1+1>h2 ? h1+1 : h2);
+    }
+}
+\end{verbatim}
+\end{examq}
+\begin{examans}
+（手写）1) CDEBA GF KIJH。
+
+2) 所画二叉树：
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=6mm,inner sep=1pt},
+  level distance=10mm, level 1/.style={sibling distance=34mm}, level 2/.style={sibling distance=16mm},
+  level 3/.style={sibling distance=12mm}, level 4/.style={sibling distance=10mm}]
+\node {A}
+  child {node {B}
+    child {node {C}
+      child[missing] {}
+      child {node {D}
+        child[missing] {}
+        child {node {E}}}}
+    child[missing] {}}
+  child {node {F}
+    child {node {G}}
+    child {node {H}
+      child {node {I}
+        child {node {K}}
+        child {node {J}}}
+      child[missing] {}}};
+\end{tikzpicture}
+\end{center}
+
+3) CDEBAGFKIJH。
+
+4) 未作答。（页首另有手写“4|2|70”字样，含义不明。）
+\end{examans}
+\item
+\begin{examq}
+设有一个稀疏矩阵 M 如图，（10 分）
+\begin{enumerate}[label=\arabic*)]
+\item 写出其三元组顺序表。（3 分）
+\item 给出其转置矩阵 T 的三元组顺序表。（3 分）
+\item 完成表格内容。num[col] 表示 M 中第 col 列非零元素数；rpos[col] 表示 T 中第 col 行在 T.data[] 中起始位置。（4 分）
+\end{enumerate}
+\[
+M=\begin{pmatrix}
+0&4&0&0&0&0&0\\
+0&0&0&3&0&0&1\\
+8&0&0&0&0&0&0\\
+0&0&0&5&0&0&0\\
+0&7&0&0&0&2&0
+\end{pmatrix}
+\qquad
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+col & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+num[col] & & & & & & & \\ \hline
+rpos[col] & 1 & & & & & & \\ \hline
+\end{tabular}
+\]
+\end{examq}
+\item
+\begin{examq}
+如下图（假设节点字母在前的节点其物理存储也在前）（14 分）
+\begin{enumerate}[label=\arabic*)]
+\item 画出邻接矩阵存储结构示意图；（3 分）
+\item 根据邻接矩阵，绘出从顶点 A 出发的深度优先生成树；（3 分）
+\item 根据邻接矩阵，绘出从顶点 \ExamIllegible[疑为 E] 出发的广度优先生成树；（4 分）
+\item 根据普里姆（Prim）算法，求它的最小生成树；（4 分）
+\end{enumerate}
+\ExamNote{原卷此题所附的图缺失。}
+\end{examq}
+\end{enumerate}
+\end{document}

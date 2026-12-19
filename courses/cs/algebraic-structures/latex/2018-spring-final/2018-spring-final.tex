@@ -1,0 +1,161 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2018 年春季学期代数结构期末试卷（回忆版）}
+
+\begin{enumerate}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $6x-4y=2$ 的整数解。
+\item $\Sigma=\{A,B,C,D\}$，$\Sigma^{+}$ 是非空行，给出 $\Sigma^{+}$ 的归纳定义。$\Sigma^{+}$ 可数吗？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$\langle G,*\rangle$ 是群，$a$ 是 22 阶元，$b$ 是 7 阶元，$a^{8x-12}=e$，$b^{x}=b$。求 $x$ 模 77 的解。
+\end{examq}
+
+\item
+\begin{examq}
+$\{2,3,6,12,24,36\}$
+\begin{enumerate}[label=（\arabic*）]
+\item 作出 Hasse 图。
+\item $\{2,3,6,12\}$ 的最大元、最小元、极大元、极小元、最大下界、最小上界。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item $(1\ 2\ 4)(1\ 3\ 4)=\,?$
+\item 证明 $\{(1\ 2),(1\ 3\ 4)\}$ 的生成子群是 4 阶对称群 $S_4$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$f\colon A\to B$，定义 $A$ 上的关系
+\[
+xRy \iff f(x)=f(y)
+\]
+证明：$R$ 是 $A$ 上的等价关系。
+\end{examq}
+
+\item
+\begin{examq}
+证明：循环群的同态像也是循环群。
+\end{examq}
+
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item $\langle G,*\rangle$ 是群，$|G|\ge 2$，$\forall a\in G$，$a^{2}=e$，则存在整数 $n$ 使得 $|G|=2^{n}$。
+\item $\langle A,\oplus,*,1,0\rangle$ 是布尔代数，$a+b=(a*b')\oplus(b*a')$，则 $\langle A,+\rangle$ 是交换群。
+\item $\langle A,\oplus,*,1,0\rangle$ 是有限布尔代数，利用（1）（2）证明 $|A|=2^{n}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+$\langle R,+,*\rangle$ 是环，$|R|\ge 3$，$\forall a\in R$，$a^{2}=a$，则 $R$ 中有零因子。
+\end{examq}
+\end{enumerate}
+\end{document}

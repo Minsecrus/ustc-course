@@ -1,0 +1,545 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年春季学期力学（B）期末试卷（A 卷）}
+
+\textbf{说明：}共八道大题。本次考试允许携带一张写满笔记的 A4 纸。
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+在地球上纬度为 $\varphi$ 的实验室中做傅科摆实验。单摆的振动角频率为 $\omega$，地球自西向东转动的角频率为 $\Omega$（$\Omega\ll\omega$）。如图取实验室参考系里北方向（N）为 $y$ 方向，东方向为 $x$ 方向。
+\begin{enumerate}[label=（\alph*）]
+\item （7 分）并简要分析 $x$ 和 $y$ 方向傅科摆的受力情况。
+\item （5 分）简述傅科摆的实验现象。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (0,0) circle (1.3);
+\draw (0,0) ellipse (1.3 and 0.18);
+\draw[-{Stealth}] (0,0) -- (0,1.75) node[left] {$\Omega$};
+\draw[dashed] (0,0) -- (45:1.3);
+\draw[dashed] (0,0) -- (1.3,0);
+\draw (0.3,0) arc (0:45:0.3);
+\node at (22:0.62) {\small $\varphi$};
+\draw[-{Stealth}] (45:1.3) -- ($(45:1.3)+(135:0.45)$) node[right] {N};
+\draw[-{Stealth}] (2.4,-0.4) -- (2.4,0.6) node[right] {N,$y$};
+\draw[-{Stealth}] (2.4,-0.4) -- (3.5,-0.4) node[right] {E,$x$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（a）科里奥利力：$F_c=2m\dot{\vec x}\times\vec\Omega+2m\dot{\vec y}\times\vec\Omega$。
+
+其在 $xy$ 平面的分量为：$F_{c,xy}=2m\vec\Omega\dot y\sin\varphi\,\hat x-2m\vec\Omega\dot x\sin\varphi\,\hat y$。（3 分）
+
+单摆回复力为：$F_0=-m\omega^2x\hat x-m\omega^2y\hat y$。（3 分）
+
+合力为：$F_x=\bigl(2m\vec\Omega\dot y\sin\varphi-m\omega^2x\bigr)\hat x-\bigl(2m\vec\Omega\dot x\sin\varphi+m\omega^2y\bigr)\hat y$。（1 分）
+
+（b）在这个力的作用下，单摆的振动平面会在 $xy$ 平面发生转动。（3 分）其转动角速度为 $\Omega\sin\varphi$。（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）螺线划规，如图所示，杆 $AC$ 和曲柄 $DF$ 铰接，并穿过固定于点 $B$ 的套筒。取点 $B$ 为极坐标的极点，直线 $BF$ 为极轴，已知极角 $\theta=kt$（$k$ 为常数），$BF=DF=a$，$DE=b$。试求点 $E$ 的极坐标形式的运动方程，轨迹方程，以及速度和加速度的大小。
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (F) at (2.4,0);
+\coordinate (D) at (30:4.157);
+\coordinate (E) at (30:4.75);
+\coordinate (C) at (30:5.6);
+\coordinate (A) at (210:0.55);
+\draw[dash dot] (-0.8,0) -- (3.3,0);
+\draw[line width=5pt] (A) -- (C);
+\draw[line width=3.6pt,white] ($(A)+(30:0.03)$) -- ($(C)+(210:0.03)$);
+\draw[line width=4pt] (D) -- (F);
+\draw[line width=2.6pt,white] ($(D)!0.04!(F)$) -- ($(D)!0.96!(F)$);
+\draw[fill=white,rotate=30] (-0.3,-0.2) rectangle (0.3,0.2);
+\draw[fill=white] (B) circle (2pt);
+\draw (-0.05,-0.05) -- (-0.05,-0.4);
+\draw (0.15,-0.05) -- (0.15,-0.4);
+\foreach \t in {-0.1,0.1,0.3} \draw (\t-0.05,-0.4) -- (\t+0.05,-0.3);
+\draw[fill=white] (D) circle (2pt);
+\draw[fill=white] (F) circle (2pt);
+\draw (F) -- ($(F)+(-0.2,-0.35)$) -- ($(F)+(0.2,-0.35)$) -- cycle;
+\draw ($(F)+(-0.35,-0.35)$) -- ($(F)+(0.35,-0.35)$);
+\foreach \t in {-0.25,-0.05,0.15} \draw ($(F)+(\t,-0.35)$) -- ($(F)+(\t-0.1,-0.5)$);
+\fill (E) circle (2.2pt);
+\draw (0.9,0) arc (0:30:0.9);
+\node at (15:1.15) {$\theta$};
+\node[below left] at (A) {$A$};
+\node[above left] at ($(B)+(0,0.2)$) {$B$};
+\node[above left] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\node[above right] at (C) {$C$};
+\node[right] at ($(F)+(0.05,0.12)$) {$F$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+点 $E$ 的运动方程为
+\begin{align*}
+\theta&=kt,\\
+r&=BD+DE=2a\cos\theta+b=2a\cos kt+b \tag*{（2 分）}
+\end{align*}
+轨迹方程
+\[
+r=2a\cos\theta+b \tag*{（2 分）}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);
+\coordinate (F) at (2.4,0);
+\coordinate (D) at (30:4.157);
+\coordinate (E) at (30:4.75);
+\coordinate (C) at (30:5.6);
+\coordinate (A) at (210:0.55);
+\draw[dash dot] (-0.8,0) -- (3.3,0);
+\draw[line width=5pt] (A) -- (C);
+\draw[line width=3.6pt,white] ($(A)+(30:0.03)$) -- ($(C)+(210:0.03)$);
+\draw[line width=4pt] (D) -- (F);
+\draw[line width=2.6pt,white] ($(D)!0.04!(F)$) -- ($(D)!0.96!(F)$);
+\draw[fill=white,rotate=30] (-0.3,-0.2) rectangle (0.3,0.2);
+\draw[fill=white] (B) circle (2pt);
+\draw[fill=white] (D) circle (2pt);
+\draw[fill=white] (F) circle (2pt);
+\draw (F) -- ($(F)+(-0.2,-0.35)$) -- ($(F)+(0.2,-0.35)$) -- cycle;
+\draw ($(F)+(-0.35,-0.35)$) -- ($(F)+(0.35,-0.35)$);
+\fill (E) circle (2.2pt);
+\draw (0.9,0) arc (0:30:0.9);
+\node at (15:1.15) {$\theta$};
+\node[below left] at (A) {$A$};
+\node[below right] at ($(B)+(0.1,-0.1)$) {$B$};
+\node[below right] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\node[above right] at (C) {$C$};
+\node[right] at ($(F)+(0.05,0.12)$) {$F$};
+\draw ($(B)+(120:0.25)$) -- ($(B)+(120:1.1)$);
+\draw ($(E)+(120:0.15)$) -- ($(E)+(120:1.1)$);
+\draw[{Stealth}-{Stealth}] ($(B)+(120:0.9)$) -- ($(E)+(120:0.9)$) node[midway,above left] {$r$};
+\end{tikzpicture}
+\end{center}
+速度
+\begin{align*}
+v_r&=\dot r=-2ak\sin kt,\\
+v_\theta&=r\dot\theta=k(2a\cos kt+b),\\
+v&=\sqrt{v_r^2+v_\theta^2}=k\sqrt{4a^2+b^2+4ab\cos kt} \tag*{（3 分）}
+\end{align*}
+加速度
+\begin{align*}
+a_r&=\ddot r-r\dot\theta^2=-2ak^2\cos kt-k^2(2a\cos kt+b)=-4ak^2\cos kt-k^2b,\\
+a_\theta&=2\dot r\dot\theta+r\ddot\theta=2k\dot r=-4ak^2\sin kt,\\
+a&=\sqrt{a_r^2+a_\theta^2}=k^2\sqrt{16a^2+b^2+8ab\cos kt} \tag*{（3 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）（1）一个球形物体以角速度 $\omega$ 转动，如果仅有引力阻碍球的离心分解，此物体的最小密度是多少？由此估算巨蟹座中转数为每秒 30 转的脉冲星的最小密度。这脉冲星是我国在 1054 年就观察到的超新星爆的结果。（2）如果脉冲星的质量与太阳的质量相当（$\approx2\times10^{30}\,\mathrm{kg}$ 或 $3\times10^5M_e$，$M_e$ 为地球质量），此脉冲星的最大可能半径是多少？（3）若脉冲星的密度与核物质相当，它的半径是多少？核物质密度约为 $1.2\times10^{17}\,\mathrm{kg/m^3}$。
+\end{examq}
+\begin{examans}
+（1）设此球体半径为 $R$，质量为 $m$。考虑球体赤道上的质元 $\Delta m$，它所受到的离心惯性力最大 $f^*=\Delta m\omega^2R$，若不被分解，它所受到的引力至少等于离心惯性力，即
+\begin{align*}
+&Gm\Delta m/R^2=\Delta m\omega^2R \tag*{（2 分）}\\
+&\therefore\ m=\omega^2R^3/G \tag*{（1 分）}
+\end{align*}
+而 $m=4\pi R^3\rho/3$，代入上式，可求得，
+\[
+\rho=\frac{3\omega^2}{4\pi G} \tag*{（1 分）}
+\]
+脉冲星的最小密度
+\[
+\rho=\frac{3\times(30\times2\pi)^2}{4\pi\times6.51\times10^{-11}}\approx1.3\times10^{14}\,\mathrm{kg/m^3} \tag*{（2 分）}
+\]
+\ExamErrata{原文引力常量写作 $6.51\times10^{-11}$，通常取 $G=6.67\times10^{-11}\,\mathrm{N\cdot m^2/kg^2}$，结果约为 $1.27\times10^{14}\,\mathrm{kg/m^3}$}
+
+（2）据密度公式，$m=\rho V=4\pi R^3\rho/3$，$\therefore R^3=3m/(4\pi\rho)$，
+\[
+R=\sqrt[3]{3\times2\times10^{30}/(4\times3.14\times1.3\times10^{14})}=1.5\times10^2\,\mathrm{km} \tag*{（2 分）}
+\]
+（3）
+\[
+R=\sqrt[3]{3\times2\times10^{30}/(4\times3.14\times1.2\times10^{17})}=16\,\mathrm{km} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（18 分）在固定斜面的 $O$ 点上方 $h=1.60\,\mathrm{m}$ 处有一小球从静止自由落下。已知斜面是光滑的，倾角为 $\theta=15^\circ$，小球与斜面法向碰撞恢复系数为 $e=0.60$，忽略空气阻力。试求：
+\begin{enumerate}[label=（\arabic*）]
+\item 小球碰后达到的最高点与 $O$ 点的高度差 $h_{\max}$。
+\item 设小球碰后落在斜面上 $P$ 点，则 $O$ 点与 $P$ 点的距离 $S$ 是多少？
+\item 小球与斜面碰撞后，其机械能损失的百分数是多少？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-1.6,0.429) -- (3.86,-1.035);
+\draw (-1.6,-1.035) -- (5,-1.035);
+\fill (0,2.6) circle (3pt);
+\draw[dashed] (0,2.5) -- (0,0);
+\node[left] at (0,1.4) {$h$};
+\draw[thick,domain=0:3.86,samples=60] plot (\x,{1.233*\x-0.389*\x*\x});
+\node[below left] at (0,0) {$O$};
+\node[below] at (1.5,-0.42) {$S$};
+\node[above right] at (3.86,-1.035) {$P$};
+\draw (2.76,-1.035) arc (180:165:1.1);
+\node at (2.45,-0.93) {\small $\theta$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）如图，取直角坐标 $Oxy$ 及 $Ox'y'$，$x$ 轴沿斜面切向，$y$ 轴沿斜面法向，$x'$ 轴为水平方向，$y'$ 轴为竖直方向，原点 $O$ 为碰撞点。设碰前小球速度为 $v_1$，碰后为 $v_2$，设 $v_2$ 与 $y$ 轴夹角为 $\theta'$，$v_2$ 与 $x'$ 轴夹角为 $\alpha$。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (-1.6,0.429) -- (3.86,-1.035);
+\draw[-{Stealth}] (3.86,-1.035) -- (4.8,-1.287) node[below] {$x$};
+\draw (-1.6,-1.035) -- (5,-1.035);
+\draw[dashed,-{Stealth}] (0,0) -- (0,2.7) node[left] {$y'$};
+\node[left] at (0,1.9) {$h$};
+\draw[-{Stealth}] (0,0) -- (75:2.6) node[right] {$y$};
+\draw[-{Stealth}] (0,0) -- (0,-0.9) node[left] {$v_1$};
+\draw[dashed,-{Stealth}] (0,0) -- (4.3,0) node[right] {$x'$};
+\draw[thick,domain=0:3.86,samples=60] plot (\x,{1.233*\x-0.389*\x*\x});
+\draw[-{Stealth},thick] (0,0) -- (51:0.95) node[left] {$v_2$};
+\draw[dashed] (1.3,0.977) -- (3.6,0.977);
+\draw[{Stealth}-{Stealth}] (3.4,0) -- (3.4,0.977) node[midway,right] {$h_{\max}$};
+\draw (0,0.7) arc (90:75:0.7);
+\node at (82:0.95) {$\theta$};
+\draw (75:1.55) arc (75:51:1.55);
+\node at (63:1.8) {$\theta'$};
+\draw (0.6,0) arc (0:51:0.6);
+\node at (25:0.8) {$\alpha$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1.5,-0.42) {$S$};
+\node[above right] at (3.86,-1.035) {$P$};
+\draw (2.76,-1.035) arc (180:165:1.1);
+\node at (2.45,-0.93) {\small $\theta$};
+\end{tikzpicture}
+\end{center}
+小球碰前速度为
+\[
+v_1=\sqrt{2gh} \tag*{（1 分）}
+\]
+$v_1$ 的两个分量为
+\[
+\begin{cases}v_{1x}=v_1\sin\theta\\ v_{1y}=-v_1\cos\theta\end{cases} \tag*{（2 分）}
+\]
+因斜面光滑，故碰撞前、后小球的速度沿斜面切向（即沿 $x$ 轴）的分量不变，有
+\[
+v_{2x}=v_{1x}=v_1\sin\theta \tag*{（1 分）}
+\]
+由小球与斜面法向恢复系数的定义为
+\[
+e=\frac{v_{2y}}{-v_{1y}} \tag*{（1 分）}
+\]
+可得
+\[
+v_{2y}=-ev_{1y}=ev_1\cos\theta \tag*{（1 分）}
+\]
+所以碰后小球的速度为
+\[
+v_2=\sqrt{v_{2x}^2+v_{2y}^2}=\sqrt{\sin^2\theta+e^2\cos^2\theta}\,\sqrt{2gh}=3.55\,\mathrm{m/s} \tag*{（1 分）}
+\]
+碰后 $v_2$ 的方向用 $\theta'$ 表示（见图），为
+\begin{align*}
+&\tan\theta'=\frac{v_{2x}}{v_{2y}}=\frac1e\tan\theta,\\
+&\theta'=24.06^\circ \tag*{（1 分）}
+\end{align*}
+小球碰后做斜抛运动的射高 $h_{\max}$ 为
+\[
+h_{\max}=\frac{v_2^2\sin^2\alpha}{2g}=0.39\,\mathrm{m} \tag*{（1 分）}
+\]
+（用到 $\alpha=\frac{\pi}{2}-\theta-\theta'=50.94^\circ$）
+
+（2）在 $Ox'y'$ 坐标系中，小球做斜抛运动的轨迹方程为
+\[
+y'=x'\tan\alpha-\frac{g}{2v_2^2\cos^2\alpha}x'^2 \tag*{（2 分）}
+\]
+斜面方程为
+\[
+y'=-x'\tan\theta' \tag*{（1 分）}
+\]
+\ExamErrata{斜面方程应为 $y'=-x'\tan\theta$，下面的结果按此得出}
+
+由以上两式，解出小球落在斜面上的 $P$ 点的 $x'$ 坐标为
+\[
+x'=\frac{2v_2^2\sin^2(\theta+\theta')}{g}\bigl[\cot(\theta+\theta')+\tan\theta\bigr] \tag*{（1 分）}
+\]
+$O$ 点与 $P$ 点的距离 $S$ 为：
+\[
+S=\frac{x'}{\cos\theta}=\frac{2v_2^2\sin^2(\theta+\theta')}{g\cos\theta}\bigl[\cot(\theta+\theta')+\tan\theta\bigr]=1.59\,\mathrm{m} \tag*{（2 分）}
+\]
+（3）小球因碰撞损失的机械能为
+\[
+\Delta E=\frac12 mv_1^2-\frac12 mv_2^2 \tag*{（1 分）}
+\]
+则损失的百分数为
+\[
+\frac{\Delta E}{E}=\frac{\frac12 mv_1^2-\frac12 mv_2^2}{\frac12 mv_1^2}=1-\Bigl(\frac{v_2}{v_1}\Bigr)^2=1-(\sin^2\theta+e^2\cos^2\theta)=60\% \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+考虑质量为 $m$ 的飞船绕质量为 $M$ 的星球 $O$ 飞行，设 $m$ 相对于 $M$ 的位置矢量为 $\mathbf r$，运动速度为 $\mathbf v$，角动量为 $\mathbf L$。
+\begin{enumerate}[label=（\alph*）]
+\item （5 分）求证 Runge-Lenz 矢量 $\mathbf B=\mathbf v\times\mathbf L-GMm\mathbf r/r$ 是守恒量。
+\item （7 分）在飞船轨迹为椭圆时，求飞船轨迹半长轴与飞船机械能 $E$ 的关系。
+\item （6 分）如图所示，若初始时刻飞船绕星球作圆周运动。在 $A$ 点（$\theta=45^\circ$）时，飞船开始加速，速度增加的方向径向，达到新的椭圆轨道。求变速后新轨道的长轴的指向。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (1.1);
+\draw[-{Stealth}] (0,0) -- (1.8,0) node[below] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,1.8) node[left] {$y$};
+\fill (0,0) circle (1.5pt);
+\node[left] at (-0.1,0) {$O$};
+\draw[dashed] (0,0) -- (45:1.1);
+\draw[-{Stealth}] (45:1.1) -- (45:1.8) node[above] {$\Delta v_r$};
+\node[right] at (45:1.15) {$A$};
+\draw (0.35,0) arc (0:45:0.35);
+\node[right] at (0.3,0.18) {\scriptsize $\theta=45^\circ$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（a）因为 $\bm L$ 是守恒量，所以有：
+\[
+\frac{\mathrm d}{\mathrm dt}(\bm v\times\bm L)=\frac{\mathrm d\bm v}{\mathrm dt}\times\bm L=m\frac{\mathrm d\bm v}{\mathrm dt}\times(\bm r\times\bm v)=-\frac{GMm}{r^3}\bm r\times(\bm r\times\bm v) \tag*{（2 分）}
+\]
+对最后的式子中的叉乘展开有：
+\begin{align*}
+\frac{\mathrm d}{\mathrm dt}(\bm v\times\bm L)&=-\frac{GMm}{r^3}\bigl[\bm r(\bm v\cdot\bm r)-r^2\bm v\bigr]=-GMm\Bigl[\frac{\bm r}{r^2}\frac{\mathrm dr}{\mathrm dt}-\frac1r\frac{\mathrm d\bm r}{\mathrm dt}\Bigr]\\
+&=GMm\Bigl[\bm r\frac{\mathrm d}{\mathrm dt}\Bigl(\frac1r\Bigr)+\frac1r\frac{\mathrm d\bm r}{\mathrm dt}\Bigr]=GMm\frac{\mathrm d}{\mathrm dt}\Bigl(\frac{\bm r}{r}\Bigr) \tag*{（3 分）}
+\end{align*}
+从而有：$\dfrac{\mathrm d}{\mathrm dt}\Bigl(\bm v\times\bm L-GMm\dfrac{\bm r}{r}\Bigr)=0$。
+
+（b）飞船机械能的表达式为：$E=\frac12 m\dot r^2+\frac12 m\omega^2r-\frac{GMm}{r}$。\ExamErrata{第二项应为 $\frac12 m\omega^2r^2$}
+
+考虑到 $\bm L=m\bm r\times\bm v=m\bm r\times(\bm\omega\times\bm r)=mr^2\bm\omega$，从而有
+\[
+E=\frac12 m\dot r^2+\frac12\frac{L^2}{mr^2}-\frac{GMm}{r} \tag*{（2 分）}
+\]
+在椭圆轨道时，$E<0$。在椭圆轨道长轴的两个端点有：$\dot r=0$。从而有两个端点的方程满足：
+\[
+r^2+\frac{GMm}{E}r-\frac{L^2}{2mE}=0 \tag*{（2 分）}
+\]
+这样椭圆两个端点到星球的距离为：
+\[
+r_\pm=-\frac{GMm}{2E}\pm\sqrt{\Bigl(\frac{GMm}{2E}\Bigr)^2+\frac{L^2}{2mE}} \tag*{（2 分）}
+\]
+这样，半长轴为：
+\[
+a=\frac{r_++r_-}{2}=-\frac{GMm}{2E} \tag*{（1 分）}
+\]
+（c）在圆周运动时，Runge-Lenz 矢量为零。（2 分）
+
+由于变速沿径向方向，变速后飞船角动量不变。（1 分）
+
+这样，在 $A$ 点，变速后的 Runge-Lenz 矢量为：$\mathbf B=\Delta\mathbf v_r\times\mathbf L$，其方向是沿着 $\theta=135^\circ$ 的方向，这也是椭圆的长轴方向。（3 分）
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）长为 $R$，质量分布不均匀的细杆，线密度为 $\lambda=\lambda_0\sqrt{r/R}$。离 $O$ 点越远密度越大。细杆可绕 $O$ 轴在铅直平面转动。如图所示。忽略一切摩擦，将杆从水平位置释放。求
+\begin{enumerate}[label=\arabic*)]
+\item 杆关于 $O$ 轴的转动惯量 $I_0$；
+\item 杆的质心位置；
+\item 杆转到铅直位置时，杆具有的角速度 $\omega$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\fill[gray!60] (-0.5,0.6) -- (0.5,0.6) -- (0,0) -- cycle;
+\draw[line width=7pt,gray!70,line cap=round] (0,0) -- (-38:3.2);
+\fill (0,0) circle (3pt);
+\draw[gray!40!black,thick] (0,0) circle (4.5pt);
+\node[left] at (-0.25,0) {$O$};
+\draw[thick,-{Stealth}] ($(-38:3.2)+(0.6,0.1)$) arc (10:-50:0.55);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）关于 $O$ 点的转动惯量
+\[
+I_0=\int r^2\,\mathrm dm=\int_0^R r^2\lambda_0\sqrt{\frac rR}\,\mathrm dr=\frac{\lambda_0}{\sqrt R}\int_0^R r^{\frac52}\,\mathrm dr=\frac27\lambda_0R^3 \tag*{（3 分）}
+\]
+（2）杆的质量为
+\[
+m=\int\mathrm dm=\int_0^R\lambda_0\sqrt{\frac rR}\,\mathrm dr=\frac{\lambda_0}{\sqrt R}\int_0^R r^{\frac12}\,\mathrm dr=\frac{\lambda_0}{\sqrt R}\frac23R^{\frac32}=\frac23\lambda_0R \tag*{（2 分）}
+\]
+杆的质心位置为
+\[
+r_c=\frac{\int r\,\mathrm dm}{m}=\frac{\int_0^R r\lambda_0\sqrt{\frac rR}\,\mathrm dr}{\frac23\lambda_0R}=\frac{\frac{\lambda_0}{\sqrt R}\int_0^R r^{\frac32}\,\mathrm dr}{\frac23\lambda_0R}=\frac{\frac{\lambda_0}{\sqrt R}\frac25R^{\frac52}}{\frac23\lambda_0R}=\frac35R \tag*{（3 分）}
+\]
+（3）由机械能守恒，并设水平位置为重力 0 势能点
+\[
+0=\frac12I_0\omega^2-mgr_c \tag*{（2 分）}
+\]
+则
+\[
+\omega=\sqrt{\frac{2mgr_c}{I_0}}=\sqrt{\frac{2\times\frac23\lambda_0Rg\times\frac35R}{\frac27\lambda_0R^3}}=\sqrt{\frac{14g}{5R}} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）如图所示，一个半径为 $R$ 的匀质细圆环被截断一段圆弧之后的质量为 $m$，$O'$ 点为新圆环上的对称点。将该圆环以 $O'$ 点固定在墙面上，则它可以作为一个复摆运动。求其运动周期。
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-57:1.6) arc (-57:237:1.6);
+\fill (0,1.6) circle (1.5pt) node[above] {$O'$};
+\fill (0,0) circle (1.5pt) node[left] {$O$};
+\draw[-{Stealth}] (0,0) -- (-20:1.6) node[midway,below] {$R$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+如下图所示，设圆环的质心在 $C$ 点，其与 $O'$ 的距离为 $r_c$，则由复摆的周期公式可得：
+\[
+T=2\pi\sqrt{\frac{I_{o'}}{mgr_c}}\quad\text{（3 分）（可直接引用，也可推导出来）}
+\]
+已知绕圆环中心 $O$ 点的转动惯量为 $I_o=mR^2$。（2 分）
+
+则根据平行轴定理可知，$I_o=I_c+m(R-r_c)^2$，$I_{o'}=I_c+mr_c^2$。（2 分）
+
+合并可得 $I_{o'}=2mRr_c$。（1 分）
+
+从而有 $T=2\pi\sqrt{\dfrac{2R}{g}}$。（2 分）
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-57:1.6) arc (-57:237:1.6);
+\fill (0,1.6) circle (1.5pt) node[above] {$O'$};
+\fill (0,0) circle (1.5pt) node[left] {$O$};
+\fill (0,0.55) circle (1.5pt) node[left] {$C$};
+\draw[-{Stealth}] (0,0.55) -- (0,1.55) node[midway,right] {$r_c$};
+\draw[-{Stealth}] (0,0) -- (-20:1.6) node[midway,below] {$R$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）在同一直线上相向传播的两列同频率同振幅的简谐波，甲波在 $A$ 点是波峰时乙波在 $B$ 点是波谷，$A$、$B$ 两点相距 $20.0\,\mathrm m$。已知两波的频率为 $100\,\mathrm{Hz}$，波速为 $200\,\mathrm{m/s}$。求 $AB$ 连线上静止不动点的位置。
+\end{examq}
+\begin{examans}
+波长 $\lambda=\dfrac vf=\dfrac{200\,\mathrm{m/s}}{100\,\mathrm{Hz}}=2.00\,\mathrm m$，得 $\overline{AB}=20.0\,\mathrm m=10\lambda$。（1 分）
+
+以 $A$ 点为原点，由 $A$ 指向 $B$ 为坐标轴。
+\begin{align*}
+u_{\text{甲}}(x,t)&=A\cos\Bigl[2\pi\Bigl(\frac tT-\frac x\lambda\Bigr)+\varphi_{\text{甲}}\Bigr] \tag*{（2 分）}\\
+u_{\text{乙}}(x,t)&=A\cos\Bigl[2\pi\Bigl(\frac tT+\frac x\lambda\Bigr)+\varphi_{\text{乙}}\Bigr] \tag*{（2 分）}
+\end{align*}
+当甲波在 $A$ 点是波峰时，$t=0$。有：
+\begin{gather*}
+u_{\text{甲}}(0,0)=A\cos\varphi_{\text{甲}}=A,\\
+u_{\text{乙}}(10\lambda,0)=A\cos(20\pi+\varphi_{\text{乙}})=-A,
+\end{gather*}
+由此得：$\varphi_{\text{甲}}=0$，$\varphi_{\text{乙}}=\pi$。（2 分）
+
+所以合成波（驻波）为
+\[
+U=u_{\text{甲}}(x,t)+u_{\text{乙}}(x,t)=2A\sin\frac{2\pi t}{T}\sin\frac{2\pi x}{\lambda} \tag*{（2 分）}
+\]
+在 $AB$ 连线上的波节为从 $A$ 点往 $B$ 点 $1.0\,\mathrm m$ 处起，其间每隔半波长 $1.0\,\mathrm m$ 有一个，共 19 个（注：考虑 A、B 两点也是节点，所以 21 个也算正确）。（1 分）
+\end{examans}
+\end{enumerate}
+\end{document}

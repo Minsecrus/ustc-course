@@ -1,0 +1,184 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2008 年秋季学期力学期末试卷}
+
+\section*{一、问答题（每题 5 分，共 35 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+在物理学中为什么大家都很关注“不变量”？力学中经常见到的“不变量”有哪些？
+\end{examq}
+\item
+\begin{examq}
+为什么在静止流体中的一点，各个方向的压强都是相同的？
+\end{examq}
+\item
+\begin{examq}
+在枪管和炮管的内表面为什么要刻上螺旋线？
+\end{examq}
+\item
+\begin{examq}
+什么是弹性体的泊松比？为什么它小于 $0.5$？
+\end{examq}
+\item
+\begin{examq}
+对于一个振动系统，是在过阻尼时衰减快，还是在临界阻尼时衰减快？为什么？
+\end{examq}
+\item
+\begin{examq}
+为什么在某些介质中传播的 X 光速度可以超过真空中的光速？如何解释它与相对论的假定并不相违背？如果提问者强调他用的是单色波，你怎么解释？
+\end{examq}
+\item
+\begin{examq}
+试写出“洛伦兹变换”。它与“伽利略变换”不同的原因是什么？根本不同在什么地方？
+\end{examq}
+\end{enumerate}
+
+\section*{二、（10 分）}
+\begin{examq}
+由光滑钢丝弯成竖直平面内一条曲线，质点穿在此钢丝上，可沿着它滑动。已知其切向加速度为 $-g\sin\theta$，$\theta$ 是曲线切向与水平方向的夹角。试求质点在各处的速率。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (-0.3,0) -- (6.2,0) node[below] {$x$};
+\draw[-{Stealth}] (0,-0.6) -- (0,4.2) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick] (0.4,-0.6) .. controls (1.2,1.8) and (2.0,3.2) .. (2.7,3.2)
+  .. controls (3.6,3.2) and (4.2,1.2) .. (5.0,1.0) .. controls (5.4,0.9) and (5.8,1.0) .. (6.0,1.05);
+\coordinate (A) at (2.03,2.75);
+\fill (A) circle (1.5pt);
+\draw[dashed] ($(A)+(-1.2,-1.0)$) -- ($(A)+(1.1,0.92)$);
+\draw[dashed] (A) -- ($(A)+(0.9,0)$);
+\draw ($(A)+(0.55,0)$) arc (0:40:0.55);
+\node at ($(A)+(0.8,0.22)$) {\small $\theta$};
+\draw[-{Stealth},thick] (A) -- ($(A)+(0,-1.3)$) node[right] {$g$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{三、（10 分）}
+\begin{examq}
+一半径为 $R$，质量为 $m$ 的均匀实心圆柱置于一与水平面成 $\theta$ 角的斜面上，圆柱的轴线与水平面平行。令 $a$ 为圆柱轴线沿着斜面的加速度，圆柱与斜面之间的净摩擦系数为 $\mu$，在 $\theta$ 小于某一临界角 $\theta_c$ 时圆柱将沿斜面无滑动地滚下。试求：
+
+1. 临界角 $\theta_c$ 为多少？
+
+2. 当 $\theta<\theta_c$ 时，加速度是多少？
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+一截面面积为 $A$，长度为 $L$，杨氏模量为 $Y$ 的均匀弹性圆棒，沿长度方向能够承受的最大应力为 $\sigma$，试求在破裂前存贮在棒中的弹性能。
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+一弹簧的自由长度为 $l_0$，其下挂有一质量为 $m$ 的物体，长度变为 $l_0+h$。当整个系统静止时，有一个质量也为 $m$ 的物体从相对高度 $h$ 处自由下落至第一个物体上，并发生完全非弹性碰撞，这时系统发生运动。试证明它是简谐运动，并求出运动的周期、振幅。
+\end{examq}
+
+\section*{六、（15 分）}
+\begin{examq}
+一质量为 $m$ 的粒子，在一恒力 $F$ 的作用下，沿着 $x$ 方向，自静止开始运动。试写出在考虑狭义相对论效应后，在速度为 $v$ 时的加速度 $a$ 的表达式，以及速度 $v$ 随时间 $t$ 的变化关系。
+\end{examq}
+
+\section*{七、（10 分）}
+\begin{examq}
+一静止在实验室中，质量为 $M$ 的粒子裂变为静止质量分别为 $m_1$ 和 $m_2$ 的两部分。试确定这两部分的相对论动能 $T_1$ 和 $T_2$。
+\end{examq}
+\end{document}

@@ -1,0 +1,216 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年秋季学期微机原理与系统（B）期末试卷（回忆版）}
+
+\ExamRecallNote{本卷由 Lyncien 回忆整理（2018.12.24），仅第三大题第 (1) 问附有答案。}
+
+\section*{一、简答题（10*6\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item 什么是单片机
+\item 什么是单板机
+\item 为什么说选择主板就是选择控制芯片电路
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以下两个段，偏移量为 100H 和 101H 的位置存储的数据分别是？
+
+\begin{center}
+\ttfamily
+\begin{tabular}{|p{0.42\textwidth}|p{0.42\textwidth}|}
+\hline
+DSEG1 SEGMENT & DSEG2 SEGMENT\\
+\quad ORG 100H & \quad ORG 100H\\
+\quad DATA1 DB\ \ ‘AB’ & \quad DATA2 DW\ \ ‘AB’\\
+DSEG1 ENDS & DSEG2 ENDS\\
+\hline
+\end{tabular}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+\texttt{MOV AX,[BX]}，BX 的内容已知，需要几个总线周期？
+\end{examq}
+\item
+\begin{examq}
+AX=5678H，BX=ADBCH，执行 \texttt{SUB AL,BL} 后，AX=？，标志位 O/S/C/Z 分别是？
+\end{examq}
+\item
+\begin{examq}
+把 EAX 清零，写出 3 种方法，哪种效率最高？
+\end{examq}
+\item
+\begin{examq}
+判断指令正误，指出错误原因
+\begin{enumerate}[label=（\arabic*）]
+\item \texttt{MOV AX,BL}
+\item \texttt{XCHG [BX],[DI]}
+\item \texttt{OUT 200H,AL}
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+？\ExamRecallNote{本题原回忆稿缺失，仅记为“？”。}
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item GDT 和 LDT 都是一个系统段，正确？不正确？原因
+\item 为了快速处理中断，IDTR 直接给出了 IDT 的地址，正确吗？不正确？原因
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+编写程序段，计算 Z=SIN（X+Y），X,Y,Z 为已定义的双精度浮点数变量
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item IEEE754 规定的规范的单精度和双精度浮点数都有一个隐藏位 1，为什么扩展精度的浮点数没有隐藏位？
+\item Pentium 处理器寄存器是 32 位的，数据总线是 64 位的，这样有什么好处？
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{二、编程题（10\%+16\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+编写宏 \texttt{MEDIAN3 X,Y,Z,RESULT}。X,Y,Z,RESULT 为长度 16 位，计算 X,Y,Z 的中位数，存在 RESULT 中。
+\end{examq}
+\item
+\begin{examq}
+定义字节变量 RESULT，数组 ARRAY，判断长度为 NUMBER 的数组中存储的字符串是否为回文数？例如，“12321”是回文数，“12345”不是。若是，RESULT=1，否则为 0。
+\end{examq}
+\end{enumerate}
+
+\section*{三、接口题（14\%）}
+\begin{examq}
+\emph{图片}（PA 端口接 8 个 LED0--7，PC\_7 接开关，A1A2 接 82C55 的 A0A1，3-8 译码器的 Y4 接 82C55 的 CE\#，A7 接 3-8 译码器 G1，A6A5 接或门再接 3-8 译码器 G2A\#，A4A3A0 接 3-8 译码器的 CBA），
+
+功能：开关闭合，LED0--3 亮，4--7 灭；开关断开，LED0--3 灭，4--7 亮。
+\end{examq}
+\ExamRecallNote{原题附有接口电路图，回忆稿未提供图片，仅以上述文字描述连接关系。}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+写出 PA，PC，控制端口的地址
+\end{examq}
+\begin{examans}
+90H，94H，96H
+\end{examans}
+\item
+\begin{examq}
+满足以上功能的 82C55 初始化代码
+\end{examq}
+\item
+\begin{examq}
+满足以上功能的代码
+\end{examq}
+\item
+\begin{examq}
+若上面 D0--D7 改为接至 8086 的 D8--D15，可以吗？为什么？
+\end{examq}
+\end{enumerate}
+\end{document}

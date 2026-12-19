@@ -1,0 +1,303 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{shapes.geometric}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2019 年秋季学期图论期末试卷}
+
+\section*{一}
+\begin{enumerate}
+\item
+\begin{examq}
+给出 $K_5-e$ 与 $K_{3,3}-e$ 的一种平面嵌入，其中 $e$ 为 $K_5$ 或 $K_{3,3}$ 的任意一条边。
+\end{examq}
+\item
+\begin{examq}
+证明：$K_5$ 不是平面图。
+\end{examq}
+\begin{examans}
+利用平面图的性质：若 $G$ 是连通的简单平面图，则有 $v-\varepsilon+\phi=2$，$\varepsilon\le 3v-6$，$\delta\le 5$。
+
+$K_5$ 中，$10=\varepsilon>3v-6=3\times 5-6=9$，矛盾。
+
+拓展：证明 $K_{3,3}$ 不是平面图。
+\[
+4\phi\le\sum \deg(f)=2\varepsilon=18\Rightarrow \phi\le 4,
+\qquad
+2=v-\varepsilon+\phi\le 6-9+4=1,
+\]
+矛盾。
+\end{examans}
+\end{enumerate}
+
+\section*{二}
+\begin{examq}
+某公司有 4 个员工 $x_1,x_2,x_3,x_4$，四份工作 $y_1,y_2,y_3,y_4$，每个人适合做的工作分别为：
+\[
+\begin{aligned}
+&x_1: y_1,y_2,y_3\\
+&x_2: y_1,y_2\\
+&x_3: y_3,y_4\\
+&x_4: y_3
+\end{aligned}
+\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+请将该问题抽象为二分图；
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,vx/.style={ellipse,draw,minimum width=9mm,minimum height=6mm,inner sep=1pt}]
+\foreach \i/\x in {1/0,2/1,3/2.1,4/3.1}{
+  \node[vx] (x\i) at (\x,1.3) {$x_\i$};
+  \node[vx] (y\i) at (\x,0) {$y_\i$};
+}
+\draw (x1)--(y1) (x1)--(y2) (x1)--(y3) (x2)--(y1) (x2)--(y2) (x3)--(y3) (x3)--(y4) (x4)--(y3);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+以 $M=x_1y_1$ 为初始匹配求出最佳工作分配方案，给出计算过程。
+\end{examq}
+\end{enumerate}
+
+\section*{三}
+\begin{examq}
+证明：任意图 $G$ 的顶点着色的色数 $\le \Delta(G)+1$，其中 $\Delta(G)$ 为 $G$ 的最大度数。
+\end{examq}
+\begin{examans}
+考虑给 $G$ 的任意一个顶点着色时，$v$ 最多有 $\Delta(G)$ 个相邻顶点，至多会使用 $\Delta(G)$ 种颜色，则对 $v$ 使用第 $\Delta(G)+1$ 种颜色可保障不会有同颜色顶点相邻。
+\end{examans}
+
+\section*{四}
+\begin{examq}
+我们将图 $G$ 中所有顶点的度数按照从大到小的顺序排列，称为图 $G$ 的度数序列。证明：
+\begin{enumerate}
+\item $6,6,5,4,3,3,2$ 和 $6,6,5,4,3,3,1$ 都不是简单图的度数序列；
+\item 若 $d_1,d_2,\dots,d_n$ 是简单图的度数序列，则 $d_1+d_2+\cdots+d_n$ 是偶数。
+\end{enumerate}
+\end{examq}
+
+\section*{五}
+\begin{examq}
+假设 $P=v_1v_2\dots v_k$ 是简单图 $G$ 中的最长轨道，且 $\deg(v_1)+\deg(v_k)\ge k$。证明：存在 $2\le i\le k$，使得 $v_1v_i$ 与 $v_{i-1}v_k$ 是简单图 $G$ 的边。
+\end{examq}
+\begin{examans}
+反证法。
+
+由最长轨道可知，$v_1$ 和 $v_k$ 只能和 $v_1,\dots,v_k$ 中的点相连，否则会与最长轨道矛盾。
+
+则 $v_1,v_k$ 会与 $v_1,\dots,v_k$ 中的点至少连了 $k$ 条边。
+
+然后再考虑 $(v_1v_2,v_1v_k),(v_1v_3,v_2v_k),\dots,(v_1v_k,v_{k-1}v_k)$，这 $k-1$ 个二元组，如果二元组中的两个都包含在这 $k$ 条边里面，矛盾，所以每个二元组中两个里面只能取一个。又由于只有 $k-1$ 个二元组，但要取出 $k$ 条边，所以必定会有一个二元组里面的两条边都取到。
+\end{examans}
+
+\section*{六}
+\begin{enumerate}
+\item
+\begin{examq}
+下图给出了一个网络以及该网络上的一个流函数，请求出一条可增载轨道 $P$，求出可增载的流量 $l(p)$，并且更新流函数。
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>={Stealth[length=2mm]},
+  v/.style={circle,draw,thick,inner sep=0pt,minimum size=2mm},
+  every node/.style={font=\small}]
+\node[v] (s) at (0,0) {};
+\node[v] (a) at (1,1.2) {};
+\node[v] (b) at (1,-1.2) {};
+\node[v] (c) at (3,1.2) {};
+\node[v] (d) at (3,-1.2) {};
+\node[v] (t) at (4,0) {};
+\draw[->] (s) -- node[above left] {15,3} (a);
+\draw[->] (s) -- node[above right=-1pt] {4,2} (b);
+\draw[->] (a) -- node[above] {12,5} (c);
+\draw[->] (b) -- node[above] {10,4} (d);
+\draw[->] (c) -- node[above right] {7,3} (t);
+\draw[->] (d) -- node[above left=-1pt] {10,2} (t);
+\draw[->] (c) -- node[pos=0.15,left=3pt] {3,2} (b);
+\draw[->] (d) -- node[pos=0.85,right=3pt] {5,2} (a);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+任给网络 $N$ 的流函数 $f$，$P$ 为关于 $f$ 的可增载轨道，定义 $N$ 上新的边权函数 $f^*$ 为：
+\[
+f^*(e)=\begin{cases}
+f(e), & e\text{ 不是 }P\text{ 上的边},\\
+f(e)+l(p), & e\text{ 是 }P\text{ 上的正向边},\\
+f(e)-l(p), & e\text{ 是 }P\text{ 上的反向边}.
+\end{cases}
+\]
+证明：$f^*$ 为 $N$ 上的流函数。
+\end{examq}
+\begin{examans}
+利用流函数的定义：
+\[
+\begin{aligned}
+&(1)\ \text{任给 } e\in E(D),\ \text{都有 } c(e)\ge f(e)\ge 0;\\
+&(2)\ \text{任给 } v\in V(D)-\{s,t\},\ \text{都有 } \sum_{e\in\alpha(v)} f(e)-\sum_{e\in\beta(v)} f(e)=0.
+\end{aligned}
+\]
+利用可增载量的定义：
+\[
+l(e)=\begin{cases}
+c(e)-f(e), & e\text{ 是正向边},\\
+f(e), & e\text{ 是反向边},
+\end{cases}
+\qquad
+l(P)=\min_{e\in E(P)} l(e).
+\]
+证明时，
+\begin{itemize}
+\item 对于流函数定义中的 (1)，对于 $e$，讨论 $e$ 不在 $P$ 上，$e$ 是 $P$ 上的正向边，$e$ 是 $P$ 上的反向边三种情况；
+\item 对于流函数定义中的 (2)，对于 $v$，讨论 $v$ 不在 $P$ 上，$v$ 在 $P$ 上。对于 $v$ 在 $P$ 上时，要讨论 $P$ 上与 $v$ 相邻的边 $e_1$ 和 $e_2$，$e_1\in\alpha(v)$，$e_2\in\beta(v)$ 是正向边或者反向边共四种情况（情况还是很多的）。
+\end{itemize}
+
+由于 $e_1$ 和 $e_2$ 都是正向边，$e_1\in\alpha(v)$，$e_2\in\beta(v)$，且 $\overline{f}(e_1)=f(e_1)+l(P)$，$\overline{f}(e_2)=f(e_2)+l(P)$。对于 $\alpha(v)$ 和 $\beta(v)$ 中其余的边 $e$，则有 $\overline{f}(e)=f(e)$。因此
+\[
+\begin{aligned}
+&\sum_{e\in\alpha(v)}\overline{f}(e)-\sum_{e\in\beta(v)}\overline{f}(e)\\
+={}&\Bigl[\sum_{e\in\alpha(v)-\{e_1\}}\overline{f}(e)+\overline{f}(e_1)\Bigr]-\Bigl[\sum_{e\in\beta(v)-\{e_2\}}\overline{f}(e)+\overline{f}(e_2)\Bigr]\\
+={}&\Bigl[\sum_{e\in\alpha(v)-\{e_1\}}f(e)+\bigl(f(e_1)+l(P)\bigr)\Bigr]-\Bigl[\sum_{e\in\beta(v)-\{e_2\}}f(e)+\bigl(f(e_2)+l(P)\bigr)\Bigr]\\
+={}&\Bigl[\sum_{e\in\alpha(v)}f(e)+l(P)\Bigr]-\Bigl[\sum_{e\in\beta(v)}f(e)+l(P)\Bigr]\\
+={}&0.
+\end{aligned}
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{七}
+\begin{examq}
+\begin{enumerate}
+\item 请将下图随意定向成有向图；
+\item 给出你所定向的有向图的关联矩阵；
+\item 用有向图的关联矩阵求出下图的生成图个数。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,
+  v/.style={circle,draw,thick,inner sep=0pt,minimum size=2mm},
+  every node/.style={font=\small}]
+\node[v,label=left:$V_1$] (v1) at (0,0) {};
+\node[v,label=above:$V_2$] (v2) at (1.8,1.55) {};
+\node[v,label=right:$V_3$] (v3) at (3.55,0) {};
+\node[v,label=below:$V_5$] (v5) at (1.05,-1.95) {};
+\node[v,label=below:$V_4$] (v4) at (2.85,-1.95) {};
+\draw (v2) -- node[pos=0.27,left] {$e_1$} (v5);
+\draw (v2) -- node[pos=0.27,left] {$e_2$} (v4);
+\draw (v2) to[bend right=12] node[pos=0.55,above right=-2pt] {$e_3$} (v3);
+\draw (v2) to[bend left=30] node[pos=0.5,above right] {$e_4$} (v3);
+\draw (v1) -- node[pos=0.22,below] {$e_5$} (v3);
+\draw (v1) -- node[left] {$e_6$} (v5);
+\draw (v5) -- node[below] {$e_7$} (v4);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+第 3 小问利用如下定理：
+
+\textbf{定理 10.15.} 设 $G$ 是无环连通无向图，将 $G$ 的每条边任意定向，得到一个有向图 $D$。则有 $G$ 的生成树个数为
+\[
+\tau(G)=\det\bigl(B_f(D)\times B_f^{T}(D)\bigr).
+\]
+\ExamNote{原参考解答仅给出所用定理，未给出具体计算。}
+\end{examans}
+\end{document}

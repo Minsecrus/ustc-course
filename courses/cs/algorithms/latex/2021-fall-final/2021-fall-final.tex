@@ -1,0 +1,299 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年秋季学期算法基础期末试卷（A 卷）}
+
+\textbf{主定理}：令 $a\ge 1$ 和 $b>1$ 是常数，$f(n)$ 是一个函数，$T(n)$ 是定义在非负整数上的递归式：
+\[ T(n)=aT(n/b)+f(n) \]
+其中我们将 $n/b$ 解释为 $\lfloor n/b\rfloor$ 或 $\lceil n/b\rceil$。那么 $T(n)$ 有如下渐进界：
+\begin{enumerate}
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=O(n^{\log_b a-\varepsilon})$，则 $T(n)=\Theta(n^{\log_b a})$。
+\item 若对整数 $k\ge 0$ 有 $f(n)=\Theta(n^{\log_b a}\lg^k n)$，则 $T(n)=\Theta(n^{\log_b a}\lg^{k+1} n)$。
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=\Omega(n^{\log_b a+\varepsilon})$，且对某个常数 $c<1$ 和所有足够大的 $n$ 有 $af(n/b)\le cf(n)$，则 $T(n)=\Theta(f(n))$。
+\end{enumerate}
+
+\section*{一、判断题}
+（根据表述判断正误，并简要说明理由；每题 5 分，共 30 分）
+\begin{enumerate}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 设 $T(1)=O(1)$. 递归式 $T(n)=2T(\frac{n}{2})+n\log n$ 的解是 $T(n)=\Theta(n^2\log n)$。
+
+Set $T(1)=O(1)$. The solution of the recurrence $T(n)=2T(\frac{n}{2})+n\log n$ is $T(n)=\Theta(n^2\log n)$.
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 给定 $n$ 个 $k$ 位二进制数，当 $k=O(n)$ 时，计数排序的运行时间为 $\Theta(n)$。
+
+Given $n$ $k$-digit binary numbers, counting sort correctly sorts them in $\Theta(n)$ time when $k=O(n)$.
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 对于最小生成树的 Prim's 算法，如果使用二叉堆来实现最小优先队列，那么它的时间复杂度是 $O(E+V\lg V)$，其中 $E$ 是边的个数，$V$ 是顶点个数。
+
+For minimum spanning-tree problem, if Prim's algorithm uses binary min-heap to implement the min-priority queue, then its time complexity is $O(E+V\lg V)$, where $E$ is the number of edges and $V$ is the number of vertices.
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 对于一个无负边的有向图，Dijkstra 算法在求单源最短路径时，每条边只需要松弛一次。
+
+For a directed graph with no negative edge weights, Dijkstra's algorithm only needs to relax each edge once when finding the single-source shortest path.
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 最坏情况下，基于二叉堆的堆排序的时间复杂度为 $O(n^2)$，其中 $n$ 是输入规模。
+
+In the worst case, the time complexity of heapsort (binary heap) is $O(n^2)$, where $n$ is the input size.
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) KMP 算法的主要思想是比较字符串的哈希值。
+
+The main idea of KMP is comparing the hash value of strings.
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题}
+（根据题目要求写出解答过程；每题 10 分，共 40 分）
+\begin{enumerate}
+\item
+\begin{examq}
+在一个数据结构上执行 $n$ 次操作。对于第 $i$ 次操作成本 ($1\le i\le n$) 的定义如下：如果 $i$ 是 2 的幂，那么该次操作成本为 $i$；否则操作成本为 1。请使用聚合分析 (Aggregate Analysis) 来确定每次操作的摊还成本（Amortized Cost）。
+
+Suppose we perform a sequence of $n$ operations on a data structure in which the $i$th operation costs $i$ if $i$ is a power of 2, and 1 otherwise. Use aggregate analysis to determine the amortized cost per operation.
+\end{examq}
+\item
+\begin{examq}
+对于模式串 $aaabbab$，计算其对应的前缀函数 (Prefix Function)。
+
+Compute the prefix function $\pi$ for the pattern $aaabbab$. 对于模式串 $aaabbab$，画出其串匹配自动机。
+
+Given pattern $aaabbab$, draw its string matching automata.
+\end{examq}
+\item[2.]
+\begin{examq}
+有 $n$ 个文件需存放在一个顺序读写的磁带上，其中第 $i$ 个文件的大小定义为 $l_i$，读写的频率定义为 $f_i$。当所有文件均放置在磁带上后，定义第 $k$ 个文件的读写时间为磁带上前 $k$（包含 $k$）个文件的大小之和。请设计合理的算法，将 $n$ 个文件按照一定顺序放在磁带上（文件不可切割），使得所有文件平均的读写时间最小。
+
+There are $n$ files to be stored on a sequentially read-write tape, where the size of the $i$th file is defined as $l_i$, and the frequency of read and write of the $i$th file is defined as $f_i$. When all files are placed on the tape, define the read/write time for the $k$th file as the sum of the sizes of the first $k$ files on the tape. Design an algorithm to place $n$ files on the tape in a certain order (files are not allowed to be partitioned), so that the average read and write time of all files is minimized.
+\end{examq}
+\ExamNote{原卷此题题号与上一题重复，均为 2}
+\item[3.]
+\begin{examq}
+快速排序的平均时间复杂度为 $O(n\log n)$，但是在最坏情况下其时间复杂度可达到 $O(n^2)$。
+
+（1）请说明快排的随机化版本并不能降低快速排序在最坏情况下的时间复杂度的原因。
+
+（2）请给出一种改进方法使得快速排序在最坏情况下的时间复杂度为 $O(n\log n)$，简述你的设计思想。
+
+The expected running time and the worst case running time of quicksort is $O(n\log n)$ and $O(n^2)$, respectively.
+
+(1) Show that the randomized version of quicksort could not improve the worst case time complexity.
+
+(2) Show how quicksort can be made to run in $O(n\log n)$ time in the worst case.
+\end{examq}
+\item[4.]
+\begin{examq}
+请画图描述在下列两种情况下，P、NP、NPC（NP-Complete）、NP-hard 之间的相互关系。
+
+（1）假设 $\mathrm{P}\neq\mathrm{NP}$
+
+（2）假设 $\mathrm{P}=\mathrm{NP}$
+
+Please use diagram to show the relationships among P, NP, NPC (NP-Complete) and NP-hard.
+
+(1) Assume $\mathrm{P}\neq\mathrm{NP}$
+
+(2) Assume $\mathrm{P}=\mathrm{NP}$
+\end{examq}
+\end{enumerate}
+
+\section*{三、综合题}
+（根据题目要求写出解答过程；每题 15 分，共 30 分）
+\begin{enumerate}
+\item
+\begin{examq}
+下图是某个有向图的一个网络流，源节点为 $A$，汇点为 $F$，请根据 \textsc{ford-fulkerson} 方法求解下列问题：
+
+1）给出该网络流的残存网络。
+
+2）寻找增广路径，求出一个更大的流，重复这个过程，直到获得原始流网络的一个最大流。（画出每一步的残存网络和网络流图，标明增广路径）
+
+The following figure is a network flow of a directed graph. The source is $A$ and the sink is $F$. Please solve the following problems according to the \textsc{ford-fulkerson} method:
+
+1) Give the residual network of this network flow.
+
+2) Find an augmenting path to get a larger flow, and repeat this process until a maximum flow of the original flow network is obtained. (Draw the residual network and flow network of each step, and indicate the augmentation path)
+\begin{center}
+\begin{tikzpicture}[>=Stealth,very thick,
+  nd/.style={circle,draw,minimum size=9mm,inner sep=0pt,font=\large\sffamily},
+  lab/.style={inner sep=1.5pt,font=\small}]
+\node[nd] (A) at (0,0) {A};
+\node[nd] (B) at (2.3,1.2) {B};
+\node[nd] (D) at (2.3,-1.2) {D};
+\node[nd] (C) at (5,1.2) {C};
+\node[nd] (E) at (5,-1.2) {E};
+\node[nd] (F) at (7.3,0) {F};
+\draw[->] (A) -- node[lab,above left]{10/14} (B);
+\draw[->] (A) -- node[lab,below left]{11} (D);
+\draw[->] (B) -- node[lab,above]{8/10} (C);
+\draw[->] (B) -- node[lab,left]{2/7} (D);
+\draw[->] (E) -- node[lab,right,pos=0.4]{4} (B);
+\draw[->] (C) -- node[lab,right]{7} (E);
+\draw[->] (D) -- node[lab,below]{2/12} (E);
+\draw[->] (C) -- node[lab,above right]{8/9} (F);
+\draw[->] (E) -- node[lab,below right]{2/8} (F);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+给定一个有向无环图 $G=(V,E)$，其中的任一条边 $(i,j)\in E$ 的权重定义为实数 $w_{ij}$。节点 $s$ 到节点 $t$ 的简单路径的权重定义为该简单路径上所有边的权重之和。使用动态规划求解给定起点 $s$ 到终点 $t$ 的权重最大简单路径的权重，请设计一个你认为时间复杂度最优的算法。题目保证至少存在一条从 $s$ 到 $t$ 的简单路径。
+
+（1）请给出算法的主要思想，并给出伪代码。
+
+（2）请分析你给出的算法的时间复杂度。
+
+Given a directed acyclic graph $G=(V,E)$, the weight of any edge $(i,j)\in E$ is defined as a real number $w_{ij}$. The weight of a simple path from node $s$ to node $t$ is defined as the sum of the weights of all edges on that simple path. Use dynamic programming to solve the weight of the largest simple path given the starting point $s$ to the end point $t$, please design an algorithm that you think has the optimal time complexity. Suppose there is at least one simple path from $s$ to $t$.
+
+(1) Please give the main idea of your algorithm and give the pseudo code.
+
+(2) Please analyze the time complexity of the algorithm you gave.
+\end{examq}
+\end{enumerate}
+
+\section*{四、附加题}
+（根据题目要求写出解答过程；\textbf{题目二选一，每题 10 分，共 10 分}）
+\begin{enumerate}
+\item
+\begin{examq}
+在 $k$-中心问题中，给定一个无向完全图 $G(V,E)$，对图中任意的两点 $i,j\in V$，他们之间的距离 $d_{i,j}\ge 0$。我们假定 $d_{ii}=0$，$d_{ij}=d_{ji}$ 对任意的 $i,j\in V$ 成立，并且图中的距离满足三角不等式。在这个问题中，我们将选取一个点集 $S\subseteq V$，$|S|=k$ 作为 $k$ 聚类中心。我们定义点 $i$ 到集合 $S\subseteq V$ 的距离为 $d(i,S)=\min_{j\in S}d_{ij}$。点集 $S$ 的半径为 $\max_{i\in V}d(i,S)$。我们的目标是找到一个由 $k$ 个点构成的集合来最小化该集合的半径。
+
+设计多项式时间的算法，选取一个由 $k$ 个点构成的集合。尽可能最小化这一集合的半径。分析其时间复杂度，并证明其近似比。
+
+In the $k$-center problem, we are given as input an undirected, complete graph $G=(V,E)$, with a distance $d_{ij}\ge 0$ between each pair of vertices $i,j\in V$. We assume $d_{ii}=0$, $d_{ji}=d_{ij}$ for each $i,j\in V$, and that the distances obey the triangle inequality. We are also given a positive integer $k$ as input. In this problem, we will choose a set $S\subseteq V$, $|S|=k$, of $k$ cluster centers. Each vertex will assign itself to its closest cluster center, grouping the vertices into $k$ different clusters. For the $k$-center problem, the objective is to minimize the maximum distance of a vertex to its cluster center. Formally, we define the distance of a vertex $i$ from a set $S\subseteq V$ of vertices to be $d(i,S)=\min_{j\in S}d_{ij}$. Then the corresponding radius to $S$ is equal to $\max_{i\in V}d(i,S)$, and the goal of the $k$-center problem is to find a set of size $k$ of minimum radius.
+
+Design a polynomial-time algorithm that picks a set of $k$ points. Minimize the radius of this set as much as possible. Analyze its time complexity and prove its approximate ratio.
+\end{examq}
+\item
+\begin{examq}
+你站在一个 $m$ 条路的中间汇聚点（如图所示），此处有一标识，告知沿某条路距离此点 $x$ 处有一个海盗宝藏目前无人认领。然而，该标志没有说明宝物在哪条路上或哪个方向上，也没有告诉你这里与宝藏之间的距离。你的目标是找到宝藏，同时尽量减少你所耗费的路程。所以如果你走在正确的道路且正确的方向上永远不转身，你的成本是最优解 $x$（因为你走了 $x$ 距离后会找到宝藏）。但是，如果你走错了方向，从不转身，那么你的成本将是无限的（因为你会一直走下去）。在这一问题中设 $x$ 为整数。设计一个确定性的竞争比为 $O(m)$ 的算法。并证明这一算法的竞争比。
+
+You are currently standing on a road next to a sign. The road has $m$ directions to choose from. This sign tells you that somewhere along the road there is a pirate treasure that is sitting in plain sight and yet which is currently unclaimed. Unfortunately, the sign does not say whether the treasure is to which direction, and also does not tell you the distance from the treasure. Your goal is to find the treasure while minimizing the amount that you travel. Let $x$ denote the distance from the sign to the treasure (which you do not know). So if you walk in the correct direction and never turn around, your cost will be $x$ (since you will find the treasure after walking distance $x$). However, if you walk in the incorrect direction and never turn around, then your cost will be infinite (since you will keep walking forever). You may assume that $x$ is an integer. Design a deterministic $O(m)$-competitive algorithm for this problem (and prove that it is $O(m)$-competitive).
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,font=\small\sffamily]
+\draw[<->] (-2.6,2.0) -- (2.6,-2.0);
+\draw[<->] (-2.6,-2.0) -- (2.6,2.0);
+\draw[<->] (-3.0,0) -- (3.4,0);
+\fill[red] (0,0) circle (2.5pt);
+\node at (-1.7,1.8) {path 1};
+\node at (-2.1,0.9) {$\cdots$};
+\node at (-1.8,0.3) {path i};
+\node at (-2.1,-0.7) {$\cdots$};
+\node at (-1.6,-1.7) {path m};
+\node at (0,1.3) {your position};
+\draw[->] (0,1.05) -- (0,0.15);
+\draw[thin] (0.1,-0.1) -- (2.6,-0.1);
+\draw[thin] (2.6,-0.1) -- (2.6,0);
+\draw[thin] (1.35,-0.1) -- (1.35,-0.2) node[below]{x};
+\node at (2.6,0.3) {treasure};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

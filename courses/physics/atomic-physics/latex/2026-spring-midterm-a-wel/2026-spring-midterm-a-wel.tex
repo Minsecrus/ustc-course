@@ -1,0 +1,242 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}[1][2.0cm]{\,\underline{\hspace{#1}}\,}
+\newcommand{\choicesrow}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+
+\begin{document}
+\ExamTitle{2026 年春季学期原子物理（A）期中试卷}
+
+\textbf{物理常数}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}@{\hspace{0.02\textwidth}}p{0.54\textwidth}@{}}
+电子电荷：$e = 1.60\times 10^{-19}\,\mathrm{C}$ &
+电子质量：$m_e = 9.11\times 10^{-31}\,\mathrm{kg} = 0.511\,\mathrm{MeV}/c^2$ \\
+中子质量：$1836\,m_e$ &
+真空光速：$c = 3.0\times 10^{8}\,\mathrm{m\cdot s^{-1}}$ \\
+Planck 常数：$h = 6.63\times 10^{-34}\,\mathrm{J\cdot s}$ &
+玻尔兹曼常数：$k = 8.62\times 10^{-5}\,\mathrm{eV\cdot K^{-1}}$ \\
+组合常数：$hc = 1240\,\mathrm{eV\cdot nm}$ &
+第一玻尔半径：$a_0 = 4\pi\varepsilon_0\hbar^2/(m_ee^2) = 0.53\times 10^{-10}\,\mathrm{m}$
+\end{tabular}
+}
+
+\section*{一、单项选择题（每小题 6 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+卢瑟福 $\alpha$ 粒子散射实验中，绝大多数 $\alpha$ 粒子直线穿过金箔的主要原因是（\qquad）
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item $\alpha$ 粒子能量极高，不受库仑力作用；
+\item 原子绝大部分空间是空的；
+\item 金箔中原子电子对 $\alpha$ 粒子的阻碍作用极小；
+\item 原子核体积很小，$\alpha$ 粒子易穿过.
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+卢瑟福散射实验中，瞄准距离减小，$\alpha$ 粒子的偏转角（\qquad）
+\choicesrow{不变；}{增大；}{减小；}{无法确定.}
+\end{examq}
+\item
+\begin{examq}
+能量为 $10\,\mathrm{GeV}$ 的电子与质子，其物质波波长的比例为（\qquad）
+\choicesrow{$1:1836$；}{$1836:1$；}{$1:1$；}{$1:938$.}
+\end{examq}
+\item
+\begin{examq}
+已知中子的直径为 $10^{-15}\,\mathrm{m}$，如果电子限制在中子内，采用无限深方势阱模型估计电子的最低能量为（\qquad）
+\choicesrow{$620\,\mathrm{MeV}$；}{$1240\,\mathrm{MeV}$；}{$3.8\times 10^{5}\,\mathrm{MeV}$；}{$1.5\times 10^{6}\,\mathrm{MeV}$.}
+\end{examq}
+\item
+\begin{examq}
+$e/m$ 为电子的荷质比，$\mathbf{L}$、$\mathbf{S}$ 和 $\mathbf{J}$ 分别为电子的总轨道角动量、总自旋角动量和总角动量，则原子的总磁矩为（\qquad）
+\choicesrow{$-\dfrac{e}{2m}(\mathbf{L}+2\mathbf{S})$}{$-\dfrac{e}{m}(\mathbf{L}+2\mathbf{S})$}{$-\dfrac{e}{2m}(2\mathbf{L}+\mathbf{S})$}{$-\dfrac{e}{2m}(\mathbf{L}+\mathbf{S})$}
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（每空 3 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+原子核的尺度数量级约为\blank[2.5cm]m，原子的尺度数量级约为\blank[2.5cm]m.
+\end{examq}
+\item
+\begin{examq}
+微观粒子的运动状态用波函数 $\psi(x,y,z,t)$ 描述，对波函数的统计解释是：\blank[4cm]
+
+在球坐标下，设粒子的波函数为 $\psi(r,\theta,\varphi)$，该粒子在球壳 $(r,r+\mathrm{d}r)$ 内被观测到的概率为：\blank[4cm]
+
+在 $(\theta,\varphi)$ 方向立体角元 $\mathrm{d}\Omega$ 中找到粒子的概率为：\blank[4cm]。
+\end{examq}
+\item
+\begin{examq}
+按照氢原子的玻尔理论，$n=4$ 时只有一个能级。若考虑精细结构，则此能级将分裂为\blank 个能级，若再考虑兰姆移位，则此能级将分裂为\blank 个能级。
+\end{examq}
+\item
+\begin{examq}
+原子的 $4f$ 轨道上占据一个电子，该能级在强磁场中会分裂成\blank 个能级。
+\end{examq}
+\item
+\begin{examq}
+在斯特恩-盖拉赫实验中，原子态 ${}^5F_1$ 的束流将分裂成\blank 条，原子态 ${}^2P_{3/2}$ 的束流将分裂成\blank 条。
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（每题 20 分，共 40 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+如图所示，在斯特恩-盖拉赫实验中，一束处于 $3d$ 态的氢原子以速率 $v = 600\,\mathrm{m/s}$ 通过一个极不均匀的横向磁场，最终打在探测屏上。已知磁场的梯度为 $\partial B/\partial z = 1.2\,\mathrm{T/m}$，磁极的纵向长度 $d_1 = 0.05\,\mathrm{m}$，磁极端面到探测屏的长度 $d_2 = 0.12\,\mathrm{m}$。已知电子的自旋为 $1/2$，自旋朗德 $g$ 因子为 2，考虑 $L$-$S$ 耦合：
+
+(a) 写出 $3d$ 态的氢原子的所有谱项；
+
+(b) 氢原子处于简并度最高的原子态，则在该原子态下，在屏上可以接受到几条束线?
+
+(c) 在劈裂的氢原子束线中，相邻两束间距是多少?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.6pt]
+  % 原子炉
+  \draw (1.0,0.25) -- (1.0,0.5) -- (0,0.5) -- (0,-0.5) -- (1.0,-0.5) -- (1.0,-0.25);
+  % 狭缝
+  \draw (2.5,0.15) -- (2.5,0.75);
+  \draw (2.5,-0.15) -- (2.5,-0.75);
+  % 磁极
+  \draw[pattern=north west lines] (3.5,0.25) rectangle (5.4,1.0);
+  \draw[pattern=north west lines] (3.5,-0.25) rectangle (5.4,-1.0);
+  % 屏
+  \draw (7.9,1.5) -- (7.9,-1.7);
+  % 中心束线
+  \draw[dashed] (1.25,0) -- (9.0,0);
+  % 偏转束线
+  \draw[dotted] (3.5,0) .. controls (4.45,0) .. (5.4,0.25) -- (7.9,0.75);
+  \draw[dotted] (3.5,0) .. controls (4.45,0) .. (5.4,-0.25) -- (7.9,-0.75);
+  % z 标注
+  \draw[dashed] (7.9,0.75) -- (9.0,0.75);
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (8.6,0.75) -- (8.6,0);
+  \node[right] at (8.65,0.375) {$z$};
+  % d1, d2
+  \draw[dashed,gray] (3.5,-1.0) -- (3.5,-1.75);
+  \draw[dashed,gray] (5.4,-1.0) -- (5.4,-1.75);
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (3.5,-1.55) -- (5.4,-1.55);
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (5.4,-1.55) -- (7.9,-1.55);
+  \node at (4.45,-1.95) {$d_1$};
+  \node at (6.65,-1.95) {$d_2$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+对于氦离子 $\mathrm{He}^+$，请计算：
+
+(a) 无外场时 $2p$ 能级的精细结构分裂是多少?
+
+(b) 当磁感应强度为多大时，$3\,{}^2D_{3/2}$ 谱项相邻成分间的间隔为 $2p$ 能级的精细结构分裂的 $1/100$。
+\end{examq}
+\end{enumerate}
+\end{document}

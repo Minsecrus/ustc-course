@@ -1,0 +1,436 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2005 年秋季学期数据结构期末试卷}
+\ExamNote{原卷标注日期为 2005.11.25；本卷所附解答均为原卷上的学生手写作答与批注，未经核对，仅供参考。原卷所附扫描页不完整：填空题第 4 题后半与第 5 题、算法设计第 3 题缺失，应用题所引图 (a)、图 (b) 及第 5、8 题的图亦未见于原卷。}
+
+\section*{一、选择题（每个空只有一个正确答案）}
+\begin{enumerate}
+\item
+\begin{examq}
+数据结构一般包括三个方面的内容（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 操作对象、逻辑存储和数据映象
+\item 逻辑结构、存储结构和数据运算
+\item 顺序结构、链式结构和索引结构
+\item 算法、算法分析和算法描述
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B
+\end{examans}
+\item
+\begin{examq}
+在数据结构中，从逻辑上可以把数据结构分为（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 动态结构和静态结构
+\item 紧凑结构和非紧凑结构
+\item 线性结构和非线性结构
+\item 内部结构和外部结构
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）C。页边批注：线性：线性表、栈、队列；非线性：图、树。
+\end{examans}
+\item
+\begin{examq}
+在有 $n$ 个结点的完全二叉树中，编号最大的分支结点的编号是（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item $\lfloor n/2\rfloor$
+\item $\lceil n/2\rceil$
+\item $\lfloor n/2\rfloor+1$
+\item $\lceil n/2\rceil+1$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）A。页边批注：用特值法，即找最后一个结点的父结点。
+\end{examans}
+\item
+\begin{examq}
+线性表若采用链式存储结构存储时，要求内存中可用存储单元（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 不一定连续的
+\item 部分地址必须是连续的
+\item 必须是连续的
+\item 一定是不连续的
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）A
+\end{examans}
+\item
+\begin{examq}
+一个栈的入栈序列是 1，2，3，4，则栈的不可能的输出序列是（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 1，2，4，3
+\item 2，1，3，4
+\item 1，4，3，2
+\item 4，3，1，2
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）D
+\end{examans}
+\item
+\begin{examq}
+采用邻接表存储的图的深度优先搜索遍历算法类似于二叉树的（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 按层遍历
+\item 前序遍历
+\item 中序遍历
+\item 后序遍历
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B。（A 旁批注“广度优先”。）
+\end{examans}
+\item
+\begin{examq}
+若构造一棵具有 $n$ 个结点的二叉排序树，最坏情况下，其深度不会超过（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item $n/2$
+\item $n$
+\item $(n+1)/2$
+\item $n+1$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B。页边批注：有序时插入，即退化为单支树；随机输入时平衡（p227）。
+\end{examans}
+\item
+\begin{examq}
+带头结点的单链表 head 为空的判定条件是（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item \verb|head==NULL|
+\item \verb|head->next==NULL|
+\item \verb|head->next==head|
+\item \verb|head!=NULL|
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B
+\end{examans}
+\item
+\begin{examq}
+在一个单链表中，若 \verb|*p| 结点不是终端结点，在 \verb|*p| 之后插入 \verb|*s| 结点，则执行（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item \verb|s->next=p; p->next=s;|
+\item \verb|s->next=p->next; p->next=s;|
+\item \verb|s->next=p->next; p=s;|
+\item \verb|p->next=s; s->next=p;|
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）B
+\end{examans}
+\item
+\begin{examq}
+设数组 data[m] 作为循环队列 SQ 的存储空间，front 为队头指针，rear 为队尾指针，则执行出队操作后其头指针 front 值为（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item \verb|front=(front+1)%m|
+\item \verb|front=(front+1)%(m-1)|
+\item \verb|front=(front-1)%m|
+\item \verb|front=front+1|
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）A
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题}
+\begin{enumerate}
+\item[1.]
+\begin{examq}
+一个 $n\times n$ 的下三角矩阵 A 中的元素 $a_{ij}\ (i\geq j,\ 1\leq i,j\leq n)$ 按行存于一个一维数组 $B[1..n(n+1)/2]$ 中，对其中的任一元素 $a_{ij}$，若在 B 中的位置为 $k$，则 $k=$\underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+（手写）$\dfrac{i(i-1)}{2}+j$（旁有推导 $(1+\cdots+(i-1))+j$）。
+\end{examans}
+\item[8.]
+\begin{examq}
+一棵哈夫曼树有 19 个结点，则其叶子结点的个数是\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+（手写）10（旁注 $2n-1=19$）。
+\end{examans}
+\ExamNote{原卷此题编号即为 8，排在第 1、2 题之间。}
+\item[2.]
+\begin{examq}
+将两个长度分别为 $m$ 和 $n\ (m>n)$ 的排好序的表归并成一个排好序的表，至少要进行\underline{\hspace{2cm}}次键值比较。
+\end{examq}
+\begin{examans}
+（手写）$n$（旁注 $\min\{m,n\}=n$）。
+\end{examans}
+\item[3.]
+\begin{examq}
+设二维数组 \verb|M: array[-1..4, 0..3] of integer|，每个元素（整数）占 2 个存储单元，元素按行的顺序存储，数组的起始地址为 200，元素 M[2,1] 的地址是\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+（手写）$200+[3\times4+1]\times2=226$。
+\end{examans}
+\item[4.]
+\begin{examq}
+线性表 $L=(a_1,a_2,\dots,a_n)$ 采用顺序存储，假定在不同的 $n+1$ 个位置上插入的概率\ExamIllegible[原卷此页到此为止，后文缺失]
+\end{examq}
+\item[6.]
+\begin{examq}
+有一个有序表为 [1, 3, 9, 12, 32, 41, 45, 62, 75, 77, 82, 95, 100]，当二分查找值为 82 的结点时，\underline{\hspace{1.5cm}}次比较后查找成功。
+\end{examq}
+\begin{examans}
+（手写）4
+\end{examans}
+\item[7.]
+\begin{examq}
+在一个无向图的邻接表中，若表结点的个数是 $m$，则图中边的条数是\underline{\hspace{2cm}}条。
+\end{examq}
+\begin{examans}
+（手写）$\dfrac{m}{2}$
+\end{examans}
+\item[8.]
+\begin{examq}
+设一个闭散列表的容量为 $m$，用线性探测法解决冲突，要插入一个键值，若插入成功，至多要进行\underline{\hspace{2cm}}次比较。
+\end{examq}
+\begin{examans}
+（手写）$m$
+\end{examans}
+\end{enumerate}
+
+\section*{三、应用题}
+\begin{enumerate}
+\item
+\begin{examq}
+已知一棵二叉树如图 (a) 所示，分别写出遍历该树的前、中、后序遍历序列。
+\end{examq}
+\begin{examans}
+（手写）前序：ABDEGCFH；中序：DBGEACHF；后序：DGEBHFCA。
+\end{examans}
+\item
+\begin{examq}
+对于一个栈，给出输入项 1，2，3。如果输入（入栈）顺序为：1、2、3，试给出全部可能的输出（出栈）序列。
+\end{examq}
+\begin{examans}
+（手写）1,2,3；2,1,3；3,2,1；2,3,1；1,3,2。
+\end{examans}
+\item
+\begin{examq}
+已知一组电文由 7 种字符组成，字符在电文中出现的频率分别是 8，11，13\textcolor{red}{[据上下文补]}，5，17，25，21，用这 7 个字符设计哈夫曼树和哈夫曼编码（6 分）。
+\end{examq}
+\begin{examans}
+（手写）所画哈夫曼树（左分支为 0、右分支为 1）：
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small},
+  level distance=11mm, level 1/.style={sibling distance=48mm}, level 2/.style={sibling distance=24mm},
+  level 3/.style={sibling distance=13mm}]
+\node {100}
+  child {node {55}
+    child {node {25}}
+    child {node {30}
+      child {node {13}}
+      child {node {17}}}}
+  child {node {45}
+    child {node {21}}
+    child {node {24}
+      child {node {11}}
+      child {node {13}
+        child {node {5}}
+        child {node {8}}}}};
+\end{tikzpicture}
+\end{center}
+编码：a（8）：1111；b（11）：110；c（13）：010；d（5）：1110；e（17）：011；f（25）：00；g（21）：10。
+\end{examans}
+\item
+\begin{examq}
+给有如上图 (b) 的一无向图，完成下述要求：（8 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 若按顺序输入顶点对（边）：(1,3)，(2,3)，(3,4)，(1,2)，(3,5)，(4,1)，(2,5)，用头插法画出邻接表。
+\item 分别写出从顶点 $v_4$ 为出发点的 DFS 和 BFS 序列。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（手写）(1) 邻接表：
+\[
+\begin{aligned}
+&1\to4\to3\\
+&2\to5\to1\to3\\
+&3\to5\to4\to2\to1\\
+&4\to1\to3\\
+&5\to2\to3
+\end{aligned}
+\]
+(2) DFS：4 1 2 5 3；BFS：4 1 3 2 5。
+\end{examans}
+\item
+\begin{examq}
+按普里姆算法画出下图从\textcircled{\small 1}出发的一棵最小生成树。
+\end{examq}
+\item
+\begin{examq}
+已知关键字序列 (40, 17, 60, 18, 73, 7, 85, 24, 65, 32)，写出快速排序的每一趟排序结果（按升序）；写出建成小根堆的每一步结果。
+\end{examq}
+\begin{examans}
+（手写）快速排序各趟：
+\begin{itemize}
+\item $\{17\ 24\ 18\ 7\}\ 40\ \{85\ 73\ 65\ 60\}$（第一趟有涂改，括号前另写有“32”，\ExamIllegible[部分数字]）
+\item $\{7\ 17\ 24\ 18\}\ 32\ 40\ \{60\ 73\ 65\}\ 85$
+\item $7\ \{17\ 24\ 18\}\ 32\ 40\ 60\ \{73\ 65\}\ 85$
+\item $7\ 17\ \{24\ 18\}\ 32\ 40\ 60\ 65\ 73\ 85$
+\end{itemize}
+建小根堆部分仅有一幅以 40 为根的草图，\ExamIllegible，未转录。
+\end{examans}
+\item
+\begin{examq}
+选取散列函数（哈希函数）$H(key)=(3\times key)\bmod 11$。用线性探测法处理冲突；试在 0—10 的散列（哈希）地址空间中对关键字序列（14, 23, 01, 38, 20, 35, 27, 55, 32, 12），构造散列表，并求等概率情况下查找成功和不成功的平均查找长度。
+\end{examq}
+\begin{examans}
+（手写）题末“查找成功”下写有“26”，“不成功”下写有“6”，无过程。
+\end{examans}
+\item
+\begin{examq}
+已知给定的二叉树是由森林变换过来的。
+\begin{enumerate}[label=(\arabic*)]
+\item 将该二叉树还原成森林；
+\item 写出森林的先根遍历序列和后根遍历序列。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{四、算法设计}
+\begin{enumerate}
+\item[1.]
+\begin{examq}
+已知一个以 head 为头结点指针的单链表，试用冒泡排序法对链表按数据域值从小到大进行排序。
+\end{examq}
+\item[2.]
+\begin{examq}
+已知存在一棵以 T 为根结点指针的二叉排序树，试写一个递归算法 Search(T, k) 查找树中结点关键字为 $k$ 的结点，若找到则返回其结点地址，否则返回空指针。并分析其时间复杂度。
+\end{examq}
+\begin{examans}
+（手写，前有一段划掉的草稿）
+\begin{verbatim}
+Search(T, k){
+    if(!T) return NULL;
+    if(T->data==k) return T;
+    else if(!search(T->lchild,k))
+        return search(T->rchild,k);
+    else return search(T->lchild,k);
+}
+\end{verbatim}
+（未写时间复杂度分析。）
+\end{examans}
+\item[4.]
+\begin{examq}
+设计算法以判断有 $n$ 个顶点的无向图 G 是否是一棵树；若是，则返回 true，否则返回 false。
+
+（注：本算法中可以调用以下几个函数：
+
+firstadj(G,v)——返回图 G 中顶点 v 的第一个邻接点的号码，若不存在，则返回 0；
+
+nextadj(G,v,w)——返回图 G 中顶点 v 的邻接点中处于 w 之后的邻接点的号码，若不存在，则返回 0；
+
+另外，如果涉及到栈或队列操作，可直接采用引用的形式，不必写出其实现形式）
+\end{examq}
+\item[5.]
+\begin{examq}
+已知顺序表有整型数组 data 和整型变量 listlen 两个分量，前者下标范围从 0 到 $n$，用于存放元素的值，后者记录表中的实际元素个数，并已知 data 中的元素按从小到大的次序排列，设计算法以删除表中重复的元素，并要求时间复杂度为 $O(n)$。例如，对表 $\{1,1,2,3,3,4,6,8,9,9\}$ 执行的结果为 $\{1,2,3,4,6,8,9\}$。
+\end{examq}
+\end{enumerate}
+\end{document}

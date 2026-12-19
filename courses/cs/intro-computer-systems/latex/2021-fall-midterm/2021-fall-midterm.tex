@@ -1,0 +1,412 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年秋季学期计算机系统概论期中试卷}
+
+\section*{PART A: Short answers (20 points)}
+
+\begin{enumerate}[label=\textbf{A\arabic*}]
+\item
+\begin{examq}
+(3 points): Add the two hexadecimal 2's complement integers below:
+\begin{center}
+\begin{tabular}{@{}r@{}}
+x985\\
+\underline{$+$\quad x4123}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+(3 points): The result of adding two floating point numbers x7F800000 and xFF800000.
+\end{examq}
+
+\item
+\begin{examq}
+(3 points): I need a memory that contains a total of 4G Bytes. If the size of instruction or the data stored in each memory location is 32-bit, what are the address space and the addressability of the memory?
+\end{examq}
+
+\item
+\begin{examq}
+(3 points): What's the largest positive normalized number that \textbf{\textit{can be represented}} using the 32-bit IEEE floating point number?
+\end{examq}
+
+\item
+\begin{examq}
+(3 points): What's the smallest positive integer that a \textbf{\textit{normalized}} floating point number with $n$-bit fraction \textbf{\textit{cannot represent}}? Assume the number of bit of the \textbf{\textit{exponent}} is large enough.
+\end{examq}
+
+\item
+\begin{examq}
+(5 points): Consider the following LC-3 instruction (x3500 is the address where the instruction is located):
+\begin{center}
+x3500\qquad LD R5,\underline{\hspace{2cm}} ; we want to load register R5 with the value x2BFF
+\end{center}
+Where could the value x2BFF be stored in memory? Please give the memory address range.
+\end{examq}
+\end{enumerate}
+
+\section*{PART B: Digital Logic Structures (29 points)}
+
+\begin{enumerate}[label=\textbf{B\arabic*}]
+\item
+\begin{examq}
+\begin{enumerate}[label=\roman*)]
+\item (4 points) Prove that NOR is logically complete.
+\item (4 points) Implement 2-4 decoder use only NOR and NOT gates.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[dashed,thick] (0,0) rectangle (4,6);
+\draw[thick] (0.6,6) -- (0.6,6.8) node[above] {$\mathrm{A}_1$};
+\draw[thick] (1.8,6) -- (1.8,6.8) node[above] {$\mathrm{A}_0$};
+\foreach \y/\l in {4.6/00,3.3/01,2.0/10,0.7/11}{
+  \draw[thick] (4,\y) -- (5,\y) node[right] {\l};}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+(10 points): Rock/paper/scissors（石头/布/剪刀）is a two-person game which most of you played in your childhood. During each round of the game, the two players simultaneously form one of three SHAPES (rock, paper, or scissors) with an outstretched arm. If one player shows rock and the other shows scissors, the player showing rock wins (since rock crushes scissors). Similarly paper covers rock, and scissors cuts paper. If both players choose the same shape, the round ends in a draw（平局）. The players continue to play rounds as long as they wish to play the game.
+
+Zhang San has devised a strategy for rock/paper/scissors. The strategy is as follow:
+\begin{itemize}
+\item He always plays ``scissors'' in the first round.
+\item He plays the same shape again unless he lost the last three rounds. In that case, he plays the shape his opponent played in the previous round.
+\end{itemize}
+
+\textbf{Your job:} Construct a finite state machine for what Zhang San should play in the current round. The input is the shape that his opponent plays in the current round. On your finite state machine designate ``rock'' as ``R'', ``paper'' as ``P'', and ``scissors'' as ``S''.
+
+\textbf{Note:} Your finite state machine will not provide any signals to designate the winner or loser of a round. It will also not designate when the players stop playing the game.
+
+\textbf{Hint:} If Zhang San plays the same shape as his opponent, the round ends in a draw (i.e., Zhang San did not lose that round).
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+  \draw[thick] (2.5*\i,-2.5*\j) circle (0.4);}}
+\draw[thick,-{Stealth}] (-1.3,0) -- (-0.4,0);
+\node[above] at (-1.4,0.3) {Initial state};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+(11 points) Shown below is a transistor circuit, having four inputs (A, B, C, D) and one output (out). Also shown is the truth table for this circuit. The gates of some of the transisors are not labeled, and the outputs of some of the input combinations in the truth table are not shown.
+
+\textbf{Your job:} Complete the transistor diagram by labeling the missing inputs to the gates, and by adding the missing outputs to the truth table. Every input combination produces an ouput of either 0 or 1. The result will be a transistor diagram and the truth table describing its behavior.
+\begin{center}
+\begin{minipage}{0.55\linewidth}\centering
+\begin{circuitikz}[scale=0.8, transform shape]
+\tikzset{blank/.style={draw,minimum width=0.3cm,minimum height=0.4cm,inner sep=0pt}}
+% top PMOS
+\node[pmos,emptycircle] (p1) at (0,8) {};
+\node[pmos,emptycircle] (p2) at (2,8) {};
+\node[pmos,emptycircle] (p3) at (4.2,8) {};
+\foreach \p in {p1,p2,p3}{\draw (\p.S) -- ++(0,0.3) -- ++(-0.2,0) -- ++(0.4,0);}
+\draw (p1.G) -- ++(-0.4,0) node[blank,left] {};
+\draw (p2.G) -- ++(-0.2,0) node[left] {D};
+\draw (p3.G) -- ++(-0.4,0) node[blank,left] {};
+\draw (p1.D) |- (1,6.9) -| (p2.D);
+\node[pmos,emptycircle] (p4) at (1,6) {};
+\draw (1,6.9) -- (p4.S);
+\draw (p4.G) -- ++(-0.4,0) node[blank,left] {};
+\draw (p4.D) |- (2.2,4.9);
+\draw (p3.D) |- (2.2,4.9);
+\draw (2.2,4.9) -- (2.2,4.6) node[circ] {} -- (6.2,4.6) node[right] {OUT};
+% NMOS
+\node[nmos] (n5) at (2.2,3.7) {};
+\draw (2.2,4.6) -- (n5.D);
+\draw (n5.G) -- ++(-0.4,0) node[blank,left] {};
+\draw (n5.S) -- (2.2,2.8);
+\draw (1.4,2.8) -- (3.4,2.8);
+\node[nmos] (n6) at (1.4,2.0) {};
+\node[nmos] (n7) at (1.4,0.6) {};
+\node[nmos] (n8) at (3.4,1.3) {};
+\draw (1.4,2.8) -- (n6.D);
+\draw (n6.S) -- (n7.D);
+\draw (3.4,2.8) -- (n8.D);
+\draw (n6.G) -- ++(-0.4,0) node[blank,left] {};
+\draw (n7.G) -- ++(-0.2,0) node[left] {D};
+\draw (n8.G) -- ++(-0.2,0) node[left] {B};
+\draw (n7.S) -- ++(0,-0.2) node[ground] {};
+\draw (n8.S) -- ++(0,-0.9) node[ground] {};
+\end{circuitikz}
+\end{minipage}%
+\begin{minipage}{0.35\linewidth}\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+A & B & C & D & OUT\\\hline
+0&0&0&0& \\\hline
+0&0&0&1& \\\hline
+0&0&1&0& \\\hline
+0&0&1&1&1\\\hline
+0&1&0&0& \\\hline
+0&1&0&1& \\\hline
+0&1&1&0&0\\\hline
+0&1&1&1& \\\hline
+1&0&0&0& \\\hline
+1&0&0&1& \\\hline
+1&0&1&0&1\\\hline
+1&0&1&1&0\\\hline
+1&1&0&0& \\\hline
+1&1&0&1& \\\hline
+1&1&1&0& \\\hline
+1&1&1&1& \\\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{PART C: The Von Neumann Model (20 points)}
+
+For the following question, refer to the LC-3 Von Neumann Model below. The current PC and register file is provided, and the LC-3 computer is about to perform a FETCH.
+
+\begin{enumerate}[label=\textbf{C\arabic*}]
+\item
+\begin{examq}
+(4 points) The data in memory locations x3080, x3081 and x3082 are indicated in hexadecimal on the diagram. For each data word shown in memory, translate them into LC-3 assembly language.
+\begin{center}
+\begin{tabular}{|c|p{11cm}|}
+\hline
+Address & \centering\arraybackslash LC-3\\\hline
+x3080 & \\\hline
+x3081 & \\\hline
+x3082 & \\\hline
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+(16 points) In the diagram below, the LC-3 is about to start the instruction cycle for the instruction at x3080. Update the diagram to reflect the state of the machine after the execution of \textbf{three} full instruction cycles (before fetch the forth instruction). Clearly denote the final values in the following components within the diagram below.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (3.4,6.9) {Register File};
+\foreach \v [count=\i from 0] in {x1843,x1842,x098B,xFFF1,x4251,x5341,x0002,xD249}{
+  \draw (2.6,6.6-0.5*\i) rectangle (4.4,6.1-0.5*\i);
+  \node[anchor=west] at (2.65,6.35-0.5*\i) {\v};
+  \node[left] at (2.4,6.35-0.5*\i) {R\i};}
+\node at (6.2,6.3) {MAR}; \draw (5.4,5.9) rectangle (7.0,5.3);
+\node at (6.2,4.4) {MDR}; \draw (5.4,4.0) rectangle (7.0,3.4);
+\node at (3.0,2.3) {PC}; \draw (2.3,1.9) rectangle (3.7,1.3); \node at (3.0,1.6) {x3080};
+\node at (5.3,2.3) {IR}; \draw (4.6,1.9) rectangle (6.0,1.3);
+\draw (8.2,7.6) rectangle (10.0,1.8);
+\node at (9.1,7.15) {Memory};
+\draw (8.2,6.6) -- (10.0,6.6);
+\foreach \a/\v [count=\i from 0] in {x3080/x1440,x3081/x5705,x3082/x7680,x3083/x0000,x3084/x1111,x3085/x2222}{
+  \draw (8.2,6.6-0.6*\i-0.6) -- (10.0,6.6-0.6*\i-0.6);
+  \node at (9.1,6.3-0.6*\i) {\v};
+  \node[right] at (10.2,6.3-0.6*\i) {\a};}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\roman*)]
+\item (4 points) Register File
+\begin{center}
+\begin{tabular}{|l|*{8}{p{1.05cm}|}}
+\hline
+Component & \centering R0 & \centering R1 & \centering R2 & \centering R3 & \centering R4 & \centering R5 & \centering R6 & \centering\arraybackslash R7\\\hline
+Value(Hex) & & & & & & & & \\\hline
+\end{tabular}
+\end{center}
+\item (4 points) IR and PC
+\begin{center}
+\begin{tabular}{|l|p{3.5cm}|p{3.5cm}|}
+\hline
+Component & \centering IR & \centering\arraybackslash PC\\\hline
+Value(Hex) & & \\\hline
+\end{tabular}
+\end{center}
+\item (4 points) MAR and MDR
+\begin{center}
+\begin{tabular}{|l|p{3.5cm}|p{3.5cm}|}
+\hline
+Component & \centering MAR & \centering\arraybackslash MDR\\\hline
+Value(Hex) & & \\\hline
+\end{tabular}
+\end{center}
+\item (4 points) Memory
+\begin{center}
+\begin{tabular}{|l|*{6}{p{1.45cm}|}}
+\hline
+Address & \centering x3080 & \centering x3081 & \centering x3082 & \centering x3083 & \centering x3084 & \centering\arraybackslash x3085\\\hline
+Value(Hex) & & & & & & \\\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{PART D: The LC-3 (30 points)}
+
+\begin{enumerate}[label=\textbf{D\arabic*.}]
+\item
+\begin{examq}
+(5 points) The code below is an program to multiply two positive integers in R1 and R2 respectively. The result is written into R0.
+\begin{center}
+\begin{tabular}{l|c|l}
+\cline{2-2}
+x3000 & 0101 0000 0010 0000 & AND R0 $\leftarrow$ R0, \#0\\\cline{2-2}
+x3001 & 0001 0010 0111 1111 & ADD R1 $\leftarrow$ R1, \#-1\\\cline{2-2}
+x3002 & 0000 1000 0000 0010 & BRn\quad x3005\\\cline{2-2}
+x3003 & 0001 0000 1000 0000 & ADD R0 $\leftarrow$ R2, R0\\\cline{2-2}
+x3004 & 0000 1111 1111 1100 & BRnzp x3001\\\cline{2-2}
+x3005 & 1111 0000 0010 0101 & HALT\\\cline{2-2}
+\end{tabular}
+\end{center}
+What results will be stored in R0 if we replace the instruction in x3003 with \textbf{\textit{ADD R0 $\boldsymbol{\leftarrow}$ R0, R1}}? Use R1 or R2 to represent your answer.
+\end{examq}
+
+\item
+\begin{examq}
+(5 points) The LC-3 ISA contains an instruction LDR. After the instruction is decoded, the following operations (called micro-instructions) are carried out to complete the processing of the LDR instruction:
+\begin{quote}
+MAR $\leftarrow$ BaseR + SEXT(Offset6) ; set up the memory address\\
+MDR $\leftarrow$ Memory[MAR] ; read mem at BaseR + offset\\
+DR $\leftarrow$ MDR ; load DR
+\end{quote}
+We want to add a new instruction \textbf{\textit{MOVE DR, SR}} that would copy \textbf{\textit{the data}} in memory location whose address is in SR and store it into the memory location whose address is in DR. What sequence of microinstructions of \textbf{\textit{MOVE}}, following the decode operation, would be?
+\end{examq}
+
+\item
+\begin{examq}
+(20 points) The program starts at x3000 and compares two numbers that are stored in x3100 and x3101 respectively, and it puts the larger number in R1. If the numbers are equal, then R1 is set equal to 0. The program only uses R1, R2, R3, and R4, and all these registers are initialized with 0.
+\begin{enumerate}[label=\roman*)]
+\item (10 points) Fill in the remaining entries in the program.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Address & Instruction\\\hline
+x3000 & 0010 0100 1111 1111\\\hline
+x3001 & 0010 \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}}\\\hline
+x3002 & 1001 1000 1111 1111\\\hline
+x3003 & 0001 \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}}\\\hline
+x3004 & 0001 0011 0000 0010\\\hline
+x3005 & 0000 \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}}\\\hline
+x3006 & 0000 1000 0000 0001\\\hline
+x3007 & 0000 0010 0000 0010\\\hline
+x3008 & \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}}\\\hline
+x3009 & 0000 1110 0000 0001\\\hline
+x3010 & \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}} \underline{\hspace{0.7cm}}\\\hline
+x3011 & 1111 0000 0010 0101\\\hline
+\end{tabular}
+\end{center}
+\ExamErrata{按十六进制顺序，x3009 之后的 x3010、x3011 疑应为 x300A、x300B}
+\item (10 points) Assume the value in address x3100 is x1001 and the value in x3101 is x0090. Please fill in the remaining entries in the following table.
+\begin{center}
+\small
+\begin{tabular}{|l|*{7}{c|}}
+\hline
+ & \textbf{IR} & \textbf{MAR} & \textbf{MDR} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4}\\\hline
+\textbf{Initially} & {-}{-}{-}{-} & {-}{-}{-}{-} & {-}{-}{-}{-} & x0000 & x0000 & x0000 & x0000\\\hline
+\textbf{After instruction at x3000} & x24FF & & & x0000 & & x0000 & x0000\\\hline
+\textbf{After instruction at x3001} & & & & x0000 & & & x0000\\\hline
+\textbf{After instruction at x3002} & x98FF & x3002 & & x0000 & & & \\\hline
+\textbf{After instruction at x3003} & & & & x0000 & & & \\\hline
+\textbf{After instruction at x3004} & x1302 & & x1302 & & & & \\\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

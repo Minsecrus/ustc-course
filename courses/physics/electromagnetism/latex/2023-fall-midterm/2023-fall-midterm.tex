@@ -1,0 +1,637 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期电磁学期中试卷}
+
+\section*{一、填空【11 分】}
+\begin{enumerate}
+\item
+\begin{examq}
+一边长为 $a$ 的正三角形顶点上分别放置了电量为 $q,2q,2q$ 的三个点电荷，则三角形重心 $O$ 处的电场强度为\underline{\hspace{2cm}}，方向为\underline{\hspace{2cm}}。将一个电量为 $q$ 的电荷从无穷远处移动到 $O$ 点，外力需做功\underline{\hspace{2cm}}。
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (0,0) -- (2.5,0) node[above] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,3.7) node[right] {$y$};
+\draw[gray] (-1.5,0) -- (1.5,0) -- (0,2.598) -- cycle;
+\draw[gray] (-1.5,0) -- (0.75,1.299);
+\draw[gray] (1.5,0) -- (-0.75,1.299);
+\fill (0,2.598) circle (2pt) node[right] {$q$};
+\fill (-1.5,0) circle (2pt) node[below left] {$2q$};
+\fill (1.5,0) circle (2pt) node[below right] {$2q$};
+\node at (0.15,1.1) {\small $O$};
+\node at (-0.95,1.45) {$a$};
+\node at (0.95,1.45) {$a$};
+\node at (0,-0.3) {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+评分说明：对于不能得满分的情况，分为以下五种，分别记为情况 I, II, III, IV, V：
+I. 答案正确但是过程较少；II. 答案错误但是思路正确；III. 答案正确但是思路错误或者没有过程；IV. 答案错误、过程错误较多但与正确答案有一定联系；V. 答案错误并与正确答案相去甚远或仅作答很小的一部分。比情况 I 更好的情况，得满分；比情况 V 更差的情况，得 0 分。
+
+第一空答案：$\dfrac{3q}{4\pi\epsilon_0a^2}$
+「2 分。等价表达式都得满分，但是回答 $\dfrac{3q}{4\pi\epsilon_0a^2},\dfrac{3q^2}{4\pi\epsilon_0a^2},\dfrac{3q^2}{4\pi\epsilon_0a}$ 不得分」；\ExamErrata{所列“不得分”的第一个表达式与正确答案相同，疑有误}
+
+第二空答案：$e_x$
+「2 分。回答“竖直向上”“$X$ 轴正方向”“$\mathbf i$ 方向”都得满分，但是回答 $-e_x$ 不得分」；\ExamErrata{按题图坐标系，竖直向上为 $y$ 轴正方向}
+
+第三空答案：$\dfrac{5\sqrt3q^2}{4\pi\epsilon_0a}$
+「2 分。等价表达式都得满分，但是回答 $\dfrac{5\sqrt3q}{4\pi\epsilon_0a},\dfrac{5\sqrt3q}{4\pi\epsilon_0a^2},\dfrac{5\sqrt3q^2}{4\pi\epsilon_0a^2}$ 不得分」。
+\end{examans}
+\item
+\begin{examq}
+已知 5 个薄导体板相互靠得很近，带电量如右图，单位为库伦，若导体板达到静电平衡，则各板 10 个表面从左至右的电荷量分别为\underline{\hspace{5cm}}库伦。
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x/\q in {0/+8,1/-5,2/-11,3/+7,4/-3} {
+  \fill[gray] (\x-0.05,0) rectangle (\x+0.05,3);
+  \node at (\x,3.3) {\ttfamily \q};
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+答案：$-2,\ 10,\ -10,\ 5,\ -5,\ -6,\ 6,\ 1,\ -1,\ -2$
+「5 分。每个正确得 0.5 分，并将最后得分四舍五入」。
+\end{examans}
+\end{enumerate}
+
+\section*{二、【12 分】}
+\begin{examq}
+半径为 $R_1$ 的导体球外套一个与它同心的导体球壳，壳的内外半径分别为 $R_2,R_3$，球与壳之间充满空气，壳外也是空气。使球带电 $Q$。
+\begin{enumerate}[label=\arabic*.]
+\item 求这个系统储存的静电能。
+\item 如果用导线把球与球壳连接，系统的静电能又如何？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\fill[gray] (0,0) circle (2.2);
+\fill[white] (0,0) circle (1.95);
+\draw (0,0) circle (2.2) (0,0) circle (1.95);
+\fill[gray!80] (0,0) circle (1.2);
+\draw (0,0) circle (1.2);
+\draw[dashed] (0,0) -- (90:2.2) node[pos=0.88, right] {\small $R_3$};
+\draw[dashed] (0,0) -- (60:1.95) node[pos=0.8, right] {\small $R_2$};
+\draw[dashed] (0,0) -- (40:1.2) node[pos=0.75, right] {\small $R_1$};
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 根据高斯定理，电场强度为
+\[
+\mathbf E=\begin{cases}
+\mathbf 0, & r<R_1,\\[2pt]
+\dfrac{Q}{4\pi\epsilon_0r^2}\hat{\mathbf r}, & R_1<r<R_2,\\[2pt]
+\mathbf 0, & R_2<r<R_3,\\[2pt]
+\dfrac{Q}{4\pi\epsilon_0r^2}\hat{\mathbf r}, & r>R_3,
+\end{cases}
+\]
+电能为
+\[
+W=\int_{\mathbb R^3}\frac12\epsilon_0\mathbf E^2\dd V=\left(\int_{R_1}^{R_2}+\int_{R_3}^{\infty}\right)\frac12\epsilon_0\left(\frac{Q}{4\pi\epsilon_0r^2}\right)^2 4\pi r^2\dd r=\frac{Q^2}{8\pi\epsilon_0}\left(\frac1{R_1}-\frac1{R_2}+\frac1{R_3}\right).
+\]
+「8 分。情况 I -- V 分别得 7, 5, 3, 2, 1 分」。
+
+(2) 接上导线后，导体球与导体球壳电势相等。令此时导体球带电量为 $q$，根据高斯定理，电场强度为
+\[
+\mathbf E=\begin{cases}
+\mathbf 0, & r<R_1,\\[2pt]
+\dfrac{q}{4\pi\epsilon_0r^2}\hat{\mathbf r}, & R_1<r<R_2,\\[2pt]
+\mathbf 0, & R_2<r<R_3,\\[2pt]
+\dfrac{Q}{4\pi\epsilon_0r^2}\hat{\mathbf r}, & r>R_3,
+\end{cases}
+\]
+电势为
+\[
+V(r)=\int_r^{\infty}\mathbf E\cdot\dd\mathbf R=\begin{cases}
+\dfrac{Q}{4\pi\epsilon_0R_3}+\dfrac{q}{4\pi\epsilon_0}\left(\dfrac1{R_1}-\dfrac1{R_2}\right), & r<R_1,\\[8pt]
+\dfrac{Q}{4\pi\epsilon_0R_3}+\dfrac{q}{4\pi\epsilon_0}\left(\dfrac1{r}-\dfrac1{R_2}\right), & R_1<r<R_2,\\[8pt]
+\dfrac{Q}{4\pi\epsilon_0R_3}, & R_2<r<R_3,\\[8pt]
+\dfrac{Q}{4\pi\epsilon_0R}, & R>R_3,
+\end{cases}
+\]
+\ExamErrata{最后一行的 $R$ 应为 $r$}
+
+因为导体球与导体球壳电势相等，所以
+\[
+\frac{Q}{4\pi\epsilon_0R_3}+\frac{q}{4\pi\epsilon_0}\left(\frac1{R_1}-\frac1{R_2}\right)=\frac{Q}{4\pi\epsilon_0R_3},\qquad q=0,
+\]
+所以电场强度为
+\[
+\mathbf E=\begin{cases}
+\mathbf 0, & r<R_3,\\[2pt]
+\dfrac{Q}{4\pi\epsilon_0r^2}\hat{\mathbf r}, & r>R_3,
+\end{cases}
+\]
+电能为
+\[
+W=\int_{\mathbb R^3}\frac12\epsilon_0\mathbf E^2\dd V=\int_{R_3}^{\infty}\frac12\epsilon_0\left(\frac{Q}{4\pi\epsilon_0r^2}\right)^2 4\pi r^2\dd r=\frac{Q^2}{8\pi\epsilon_0R_3}.
+\]
+「4 分。情况 I -- V 分别得 3, 3, 1, 1, 0 分」
+\end{examans}
+
+\section*{三、【11 分】}
+\begin{examq}
+内外两层导体球壳半径分别为 $R_1,R_2$，厚度忽略不计。在腔内离球心的距离为 $d$ 处 $(d<R_1)$ 固定一点电荷 $q$，选无穷远为电势零点。
+\begin{enumerate}[label=\arabic*.]
+\item 求球心 $O$ 处的电势。
+\item 若内外两层导体球壳内 $(R_1<r<R_2)$ 充满绝对介电常数为 $\epsilon$ 的电介质，求球心 $O$ 处的电势。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw (0,0) circle (1.1) (0,0) circle (2.1);
+\draw[dashed] (0,0) -- (135:1.1) node[pos=0.6, left] {\small $R_1$};
+\draw[dashed] (0,0) -- (230:2.1) node[pos=0.9, right] {\small $R_2$};
+\draw[dashed] (0,0) -- (0.6,0) node[midway, above] {\small $d$};
+\fill (0,0) circle (2pt) node[below] {\small $O$};
+\fill[red] (0.6,0) circle (2pt) node[below] {\small $q$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 如图所示，令内部的导体球壳内半径与外半径分别为 $R_1-\delta_1,R_1$，内表面与外表面分别记为 $S_1,S_2$；外部的导体球壳内半径与外半径分别为 $R_2-\delta_2,R_2$，内表面与外表面分别记为 $S_3,S_4$。
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[gray] (0,0) circle (2.2); \fill[white] (0,0) circle (2.05);
+\fill[gray] (0,0) circle (1.3); \fill[white] (0,0) circle (1.15);
+\draw (0,0) circle (2.2) (0,0) circle (2.05) (0,0) circle (1.3) (0,0) circle (1.15);
+\node at (135:2.45) {\small S4};
+\node at (135:1.75) {\small S3};
+\node at (128:1.5) {\small S2};
+\node at (115:0.9) {\small S1};
+\fill (0,0) circle (2.5pt) node[below] {\small O};
+\fill (0.4,0) circle (2.5pt) node[below] {\small q};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\Roman*.]
+\item 选取半径为 $r_1\,(R_1-\delta_1<r_1<R_1)$ 的球面「高斯面」，根据高斯定理，可得表面 $S_1$ 带电量为 $-q$；
+\item 根据内球壳总体不带电的性质，可得表面 $S_2$ 带电量为 $q$；
+\item 选取半径为 $r_2\,(R_2-\delta_2<r_2<R_2)$ 的球面「高斯面」，根据高斯定理，可得表面 $S_3$ 带电量为 $-q$；
+\item 根据外球壳总体不带电的性质，可得表面 $S_4$ 带电量为 $q$。
+\end{enumerate}
+而表面 $S_1,S_2,S_3,S_4$ 均为球面，球面与球心 $O$ 处的距离处处相等。因此，球心 $O$ 处的电势为
+\[
+V=\lim_{\delta_1\to0,\delta_2\to0}\frac1{4\pi\epsilon_0}\left(\frac qd-\frac{q}{R_1-\delta_1}+\frac q{R_1}-\frac q{R_2-\delta_2}+\frac q{R_2}\right)=\frac{q}{4\pi\epsilon_0d}.
+\]
+「5 分。情况 I -- V 分别得 4, 4, 4, 2, 1 分」
+
+(2) 由 (1) 可得，表面 $S_1$ 带电量为 $-q$，表面 $S_2$ 自由电荷的电量为 $q$，表面 $S_3$ 自由电荷的电量为 $-q$，表面 $S_4$ 带电量为 $q$。令表面 $S_2,S_3$ 极化电荷的电量分别为 $q_2',q_3'$，电介质内部极化电荷的密度为 $\rho'$。
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[gray] (0,0) circle (2.2); \fill[yellow!90!orange] (0,0) circle (2.05);
+\fill[gray] (0,0) circle (1.3); \fill[white] (0,0) circle (1.15);
+\draw (0,0) circle (2.2) (0,0) circle (2.05) (0,0) circle (1.3) (0,0) circle (1.15);
+\node at (135:2.45) {\small S4};
+\node at (135:1.75) {\small S3};
+\node at (128:1.5) {\small S2};
+\node at (115:0.9) {\small S1};
+\fill (0,0) circle (2.5pt) node[below] {\small O};
+\fill (0.4,0) circle (2.5pt) node[below] {\small q};
+\end{tikzpicture}
+\end{center}
+选取半径为 $r_3\,(R_1<r_3<R_2-\delta_2)$ 的球面「高斯面」，根据高斯定理，电位移矢量为
+\[
+D=\frac{q}{4\pi r_3^2},
+\]
+因此，极化矢量为
+\[
+P=D-\epsilon_0E=\left(1-\frac{\epsilon_0}{\epsilon}\right)D=\left(1-\frac{\epsilon_0}{\epsilon}\right)\frac{q}{4\pi r_3^2},\qquad
+\rho'=-\operatorname{div}\mathbf P\equiv0,
+\]
+因此，极化电荷只分布在表面 $S_2,S_3$ 上。
+\[
+q_2'=-\int_{\partial B(0,r_3)}\mathbf P\cdot\dd\mathbf A=-P(r_3)4\pi r_3^2=-\left(1-\frac{\epsilon_0}{\epsilon}\right)q,\qquad
+q_3'=-q_2'=\left(1-\frac{\epsilon_0}{\epsilon}\right)q,
+\]
+因此，球心 $O$ 处的电势为
+\[
+\begin{aligned}
+V&=\lim_{\delta_1\to0,\delta_2\to0}\frac1{4\pi\epsilon_0}\left(\frac qd-\frac{q}{R_1-\delta_1}+\frac q{R_1}-\frac q{R_2-\delta_2}+\frac q{R_2}+\frac{q_2'}{R_1}+\frac{q_3'}{R_2-\delta_2}\right)\\
+&=\frac{q}{4\pi\epsilon_0}\left(\frac1d-\left(1-\frac{\epsilon_0}{\epsilon}\right)\left(\frac1{R_1}-\frac1{R_2}\right)\right).
+\end{aligned}
+\]
+「6 分。情况 I -- V 分别得 5, 5, 4, 3, 1 分」
+\end{examans}
+
+\section*{四、【12 分】}
+\begin{examq}
+一人在雷雨天站在大地表面。设大地的电导率为 $\sigma$。雷电通过离人水平距离为 $L$，半径为 $R$，上表面与地面齐平，电导率为 $\sigma_0$ 的导体半球向大地流入强度为 $I$ 的电流。求
+\begin{enumerate}[label=\arabic*.]
+\item 当人向雷电击中方向迈出距离为 $a$ 的一步时两脚之间的电势差。
+\item 半球面上和大地中的电荷分布。
+\item 大地所发的焦耳热功率密度分布。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (-0.3,0) rectangle (6.6,-4.2);
+\draw (0.25,0) arc[start angle=180, end angle=360, radius=0.75];
+\node at (1,-0.4) {\small $\sigma_0$};
+\draw[-{Stealth}] (0.25,2.2) -- (0.25,1.1);
+\draw (0.25,1.1) -- (0.25,0);
+\node[right] at (0.25,1.7) {\small $I$};
+\draw (5.4,2.25) circle (0.3);
+\draw (5.4,1.95) -- (5.4,1.3);
+\draw (5.4,1.3) -- (4.75,0.6) -- (4.75,0);
+\draw (5.4,1.3) -- (6.05,0.6) -- (6.05,0);
+\draw[thin] (4.75,0) -- (4.75,-1.0);
+\draw[thin] (6.05,0) -- (6.05,-1.5);
+\draw[{Stealth}-{Stealth}] (1,-1.0) -- node[above] {\small $L-a$} (4.75,-1.0);
+\draw[{Stealth}-{Stealth}] (1,-1.5) -- node[below] {\small $L$} (6.05,-1.5);
+\node at (3.5,-2.6) {\small $\sigma$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 电流密度分布为
+\[
+J=\frac{I}{2\pi r^2},\quad r>0,
+\]
+电场强度分布为
+\[
+E=\begin{cases}
+\dfrac{I}{2\pi\sigma_0r^2}, & 0<r<R,\\[6pt]
+\dfrac{I}{2\pi\sigma r^2}, & r>R,
+\end{cases}
+\]
+因此两脚之间的电势差为
+\[
+V=\int_{L-a/2}^{L+a/2}E\dd r=\frac{I}{2\pi\sigma}\left(\frac1{L-a/2}-\frac1{L+a/2}\right)=\frac{I}{2\pi\sigma}\frac{a}{L^2-a^2/4}\approx\frac{I}{2\pi\sigma}\frac{a}{L^2}.
+\]
+「5 分。表达式可能不尽相同，但是只要在 $a\ll L$ 的情况下，近似结果与答案相同则得满分；计算结果为负值，但是绝对值近似结果与答案相同也得满分。情况 I -- V 分别得 4, 4, 3, 2, 1 分」
+
+(2) 半球面上的电荷面密度为
+\[
+\rho_S=\epsilon_0\left(\lim_{r\searrow R}E-\lim_{r\nearrow R}E\right)\equiv\frac{\epsilon_0I}{2\pi R^2}\left(\frac1\sigma-\frac1{\sigma_0}\right),
+\]
+大地中的电荷密度为
+\[
+\rho=\epsilon_0(\operatorname{div}\mathbf E)\equiv0.
+\]
+「5 分。情况 I -- V 分别得 4, 4, 3, 2, 1 分」
+
+(3) 焦耳热功率密度为
+\[
+p=\frac{J^2}{\sigma}=\frac{I^2}{4\pi^2r^4\sigma}.
+\]
+「2 分。情况 I -- V 分别得 1, 1, 1, 1, 1 分」
+\end{examans}
+
+\section*{五、【15 分】}
+\begin{examq}
+一半径为 $R$ 的导体球的球心位于 $x$ 轴上的 $O$ 点处，置于平行于 $x$ 轴的均匀外场 $E_0$ 中，并达到静电平衡，求
+\begin{enumerate}[label=\arabic*.]
+\item 导体球表面的电荷面密度。
+\item 导体球在外场 $E_0$ 中的电势能。
+\item $x$ 轴上距离球心为 $r\,(r\gg R)$ 处的电场强度。
+\end{enumerate}
+「提示：静电平衡下的导体球可等效为位于球心处的电偶极子」
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[gray!70] (0,0) circle (1.6);
+\draw (0,0) circle (1.6);
+\foreach \y in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2} \draw[-{Stealth}] (-3,\y) -- (3,\y);
+\fill (0,0) circle (2pt) node[above right] {\small $O$};
+\node at (2.7,1.6) {$E_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 导体球在外场中极化，产生的感应电荷相当于下图所示的情况，根据习题 1.12 的结论，可以得出，在下图所示的情况中，空白区域内部电场是匀强电场，电场强度为
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[blue] (-0.25,0) circle (1.6);
+\fill[red] (0.25,0) circle (1.6);
+\begin{scope}
+\clip (-0.25,0) circle (1.6);
+\fill[white] (0.25,0) circle (1.6);
+\end{scope}
+\draw (-0.25,0) circle (1.6) (0.25,0) circle (1.6);
+\node at (-1.8,1.5) {$-\rho$};
+\node at (1.8,1.5) {$\rho$};
+\draw[-{Stealth}] (-0.2,0) -- (0.2,0);
+\node[above] at (0,0) {\small $\mathbf d$};
+\end{tikzpicture}
+\end{center}
+\[
+\mathbf E=-\frac{\rho}{3\epsilon_0}\mathbf d,
+\]
+这个电场强度与外电场抵消了，因为导体球内部电场强度为 $\mathbf 0$，所以
+\[
+\mathbf E+\mathbf E_0=\mathbf 0,\qquad \mathbf d=\frac{3\epsilon_0}{\rho}\mathbf E_0,
+\]
+等效的电偶极矩为
+\[
+\mathbf p=q\mathbf d=\rho\frac43\pi R^3\mathbf d=4\pi\epsilon_0R^3\mathbf E_0,
+\]
+因此导体球表面的电荷面密度为
+\[
+\rho_S=\epsilon_0\lim_{r\searrow R}\mathbf E\cdot\mathbf n=\epsilon_0\left(E_0\cos\theta+\frac{2p\cos\theta}{4\pi\epsilon_0R^3}\right)=3\epsilon_0E_0\cos\theta.
+\]
+「9 分。表达式与高斯定理、电荷面密度计算相关至少能得 5 分，如果过程与题目相关性较大至少能得 6 分」
+
+(2) 电势能为
+\[
+W=-pE_0=qd=-4\pi\epsilon_0R^3E_0^2.
+\]
+\ExamErrata{中间等式 $=qd$ 疑有误}
+「3 分。情况 I -- V 分别得 2, 2, 2, 1, 1 分」
+
+(3) 电场强度为
+\[
+\mathbf E=\mathbf E_0+\mathbf E_p=\mathbf E_0+\frac{2\mathbf p}{4\pi\epsilon_0r^3}=\left(1+\frac{2R^3}{r^3}\right)\mathbf E_0.
+\]
+「3 分。情况 I -- V 分别得 2, 2, 2, 1, 1 分」
+\end{examans}
+
+\section*{六、【14 分】}
+\begin{examq}
+如图，一带电圆盘 $A$ 的半径为 $a$，一带电球 $B$ 的半径为 $b$，二者的中心距离为 $d$，中心连线和圆盘面垂直，圆盘 $A$ 电荷均匀分布，面电荷密度为 $\sigma_a$，球 $B$ 的电量为 $Q_B$，其体电荷密度按照 $\rho_B=C\e^{r/b}$ 的形式随半径变化，$C$ 是待定常数。忽略静电感应，求
+\begin{enumerate}[label=\arabic*.]
+\item 球 $B$ 电荷分布形式中的常数 $C$。
+\item 圆盘 $A$ 对球 $B$ 的库伦力作用。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[gray!25] (0,0) ellipse (2.1 and 0.5);
+\draw (0,0) ellipse (2.1 and 0.5);
+\fill[gray!70] (0,3.6) circle (1.0);
+\draw (0,3.6) circle (1.0);
+\draw[dashed, thick] (0,0) -- (0,3.6);
+\fill (0,0) circle (2pt) (0,3.6) circle (2pt);
+\draw[dashed] (0,0) -- (1.85,-0.25) node[pos=0.6, above] {\small $a$};
+\draw[dashed] (0,3.6) -- ++(45:1.0);
+\node at (0.6,3.85) {\small $b$};
+\node[right] at (0,1.6) {\small $d$};
+\node at (-1.4,3.6) {\small $B$};
+\node at (-1.5,0.7) {\small $A$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 对于 B 球，在距离球心为 $r$--$r+\dd r$ 的区域 $B(0,r+\dd r)\setminus B^0(0,r)$ 内，电荷量为
+\[
+\dd Q_B=\rho_B4\pi r^2\dd r=C\e^{r/b}4\pi r^2\dd r,
+\]
+因此，
+\[
+Q_B=\int_0^bC\e^{r/b}4\pi r^2\dd r=4\pi Cb^3\int_0^1x^2\e^x\dd x=4\pi(\e-2)Cb^3,
+\]
+其中 $x=r/b$，因此，
+\[
+C=\frac{Q_B}{4\pi(\e-2)b^3}.
+\]
+「8 分。表达式包含 $\int\rho_B\dd V,\ \int\rho_B4\pi r^2\dd r$ 至少能得 7 分，如果不是等价表达式则得 0 分」
+
+(2) 根据高斯定理，B 球在球外产生的电场强度为
+\[
+\mathbf E=\frac{Q_B}{4\pi\epsilon_0R^2}\hat{\mathbf R},
+\]
+投影到 $Z$ 轴的分量为
+\[
+E_z=-\frac{Q_B}{4\pi\epsilon_0(r^2+d^2)}\frac{d}{(r^2+d^2)^{1/2}}=-\frac{Q_B}{4\pi\epsilon_0}\frac{d}{(r^2+d^2)^{3/2}},
+\]
+对于盘 A，在距离圆心为 $r$--$r+\dd r$ 的区域 $B(0,r+\dd r)\setminus B^0(0,r)$ 内，电荷量为
+\[
+\dd Q_A=\sigma_A2\pi r\dd r,
+\]
+这个区域受到的电场力为
+\[
+\dd F_{BA}=E_z\dd Q_A=-\frac{\sigma_AQ_B}{2\epsilon_0}\frac{rd}{(r^2+d^2)^{3/2}}\dd r,
+\]
+因此盘 A 受到的总电场力为
+\[
+F_{BA}=-\frac{\sigma_AQ_B}{2\epsilon_0}\int_0^a\frac{rd}{(r^2+d^2)^{3/2}}\dd r=-\frac{\sigma_AQ_B}{2\epsilon_0}\int_0^{a/d}\frac{x}{(1+x^2)^{3/2}}\dd x=-\frac{\sigma_AQ_B}{2\epsilon_0}\left(1-\frac{1}{\sqrt{1+(a/d)^2}}\right),
+\]
+盘 A 对球 B 的库仑力作用为
+\[
+F_{AB}=-F_{BA}=\frac{\sigma_AQ_B}{2\epsilon_0}\left(1-\frac{1}{\sqrt{1+(a/d)^2}}\right),
+\]
+方向为 $Z$ 轴正方向。
+
+「6 分。表达式与受力计算或电场强度相关至少能得 5 分，如果只有文字说明，没有表达式则得 0 分」
+\end{examans}
+
+\section*{七、【25 分】}
+\begin{examq}
+圆柱体导体半径为 $a$，长度为 $l$，外面套一个与它共轴且等长的导体圆筒，筒的外半径为 $b$，两筒之间充满两层厚度相同的均匀导电介质，从内层到外层电导率分别为 $\sigma_1,\sigma_2$，介电常数分别为 $\epsilon_1,\epsilon_2$，如图所示，忽略边缘效应。假设从圆柱通向圆筒的恒定电流为 $I$，求
+\begin{enumerate}[label=\arabic*.]
+\item 导体圆柱与圆筒之间的电阻。
+\item 导体圆柱与圆筒之间的电容。
+\item 导电介质内电流密度分布，电场强度分布和电势差 $V_{AC},V_{CB}$。
+\item 各交界面上的自由，极化以及总电荷面密度。
+\item 外筒表面受到的静电压强。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,4) ellipse (2.4 and 0.8);
+\draw (0,4) ellipse (1.6 and 0.53);
+\draw (0,4) ellipse (0.8 and 0.27);
+\draw (-2.4,4) -- (-2.4,0);
+\draw (2.4,4) -- (2.4,0);
+\draw (-2.4,0) arc[start angle=180, end angle=360, x radius=2.4, y radius=0.8];
+\draw[dashed] (2.4,0) arc[start angle=0, end angle=180, x radius=2.4, y radius=0.8];
+\fill (0,4) circle (1.5pt) (0,0) circle (1.5pt);
+\draw[dashed] (0,4) -- (0.8,4) node[pos=0.55, above] {\small $a$};
+\draw[dashed] (0,4) -- (-2.3,3.75);
+\node at (-1.2,4.05) {\small $b$};
+\node at (-2.65,4.3) {\small B};
+\node at (-1.75,4.35) {\small C};
+\node at (-0.85,4.3) {\small A};
+\node at (-2.65,2.0) {\small $l$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 电阻为
+\[
+R=\frac1{\sigma_1}\int_a^{(a+b)/2}\frac{\dd r}{2\pi rl}+\frac1{\sigma_2}\int_{(a+b)/2}^b\frac{\dd r}{2\pi rl}=\frac1{2\pi l}\left(\frac1{\sigma_1}\log\frac{a+b}{2a}+\frac1{\sigma_2}\log\frac{2b}{a+b}\right).
+\]
+「3 分。情况 I -- V 分别得 2, 2, 2, 1, 1 分」
+
+(2) 令内筒与外筒带电量分别为 $Q,-Q$，根据高斯定理，电场强度为
+\[
+E=\begin{cases}
+\dfrac{Q}{2\pi\epsilon_1rl}, & a<r<\dfrac{a+b}2,\\[8pt]
+\dfrac{Q}{2\pi\epsilon_2rl}, & \dfrac{a+b}2<r<b,
+\end{cases}
+\]
+内筒与外筒的电势差为
+\[
+V=\int_a^bE\dd r=\frac{Q}{2\pi l}\left(\frac1{\epsilon_1}\log\frac{a+b}{2a}+\frac1{\epsilon_2}\log\frac{2b}{a+b}\right),
+\]
+电容为
+\[
+C=\frac QV=\frac{2\pi l}{\frac1{\epsilon_1}\log\frac{a+b}{2a}+\frac1{\epsilon_2}\log\frac{2b}{a+b}}.
+\]
+「3 分。情况 I -- V 分别得 2, 2, 2, 1, 1 分」
+
+(3) 电流密度为
+\[
+J=\frac{I}{2\pi rl},\quad a<r<b,
+\]
+电场强度为
+\[
+E=\frac J\sigma=\begin{cases}
+\dfrac{I}{2\pi\sigma_1rl}, & a<r<\dfrac{a+b}2,\\[8pt]
+\dfrac{I}{2\pi\sigma_2rl}, & \dfrac{a+b}2<r<b,
+\end{cases}
+\]
+电势差为
+\[
+V_{AC}=\int_a^{(a+b)/2}E\dd r=\frac{I}{2\pi\sigma_1l}\log\frac{a+b}{2a},\qquad
+V_{CB}=\int_{(a+b)/2}^bE\dd r=\frac{I}{2\pi\sigma_2l}\log\frac{2b}{a+b}.
+\]
+「10 分。得分分为两部分：a) 电流密度计算正确得 2 分，电场强度每个区域计算正确得 2 分，电势差每个计算正确得 2 分，这一部分得分记为 $A\,(A\le10)$；b) 表达式与题目相关得 2 分。最后得分为 $\max(A,2)$」
+
+(4) 电位移矢量为
+\[
+D=\epsilon E=\begin{cases}
+\dfrac{I}{2\pi rl}\dfrac{\epsilon_1}{\sigma_1}, & a<r<\dfrac{a+b}2,\\[8pt]
+\dfrac{I}{2\pi rl}\dfrac{\epsilon_2}{\sigma_2}, & \dfrac{a+b}2<r<b,
+\end{cases}
+\]
+极化矢量为
+\[
+P=D-\epsilon_0E=\begin{cases}
+\dfrac{I}{2\pi rl}\dfrac{\epsilon_1-\epsilon_0}{\sigma_1}, & a<r<\dfrac{a+b}2,\\[8pt]
+\dfrac{I}{2\pi rl}\dfrac{\epsilon_2-\epsilon_0}{\sigma_2}, & \dfrac{a+b}2<r<b,
+\end{cases}
+\]
+关于界面 A：
+\[
+\rho_{S,\mathrm{free}}=\lim_{r\searrow a}D=\frac{I}{2\pi al}\frac{\epsilon_1}{\sigma_1},\quad
+\rho_{S,\mathrm{ind}}=-\lim_{r\searrow a}P=-\frac{I}{2\pi al}\frac{\epsilon_1-\epsilon_0}{\sigma_1},\quad
+\rho_{S,\mathrm{total}}=\epsilon_0\lim_{r\searrow a}E=\frac{I}{2\pi al}\frac{\epsilon_0}{\sigma_1},
+\]
+关于界面 B：
+\[
+\rho_{S,\mathrm{free}}=-\lim_{r\nearrow b}D=-\frac{I}{2\pi bl}\frac{\epsilon_2}{\sigma_2},\quad
+\rho_{S,\mathrm{ind}}=\lim_{r\nearrow b}P=\frac{I}{2\pi bl}\frac{\epsilon_2-\epsilon_0}{\sigma_2},\quad
+\rho_{S,\mathrm{total}}=-\epsilon_0\lim_{r\nearrow b}E=-\frac{I}{2\pi bl}\frac{\epsilon_0}{\sigma_2},
+\]
+关于界面 C：
+\[
+\begin{aligned}
+\rho_{S,\mathrm{free}}&=\lim_{r\searrow(a+b)/2}D-\lim_{r\nearrow(a+b)/2}D=\frac{I}{\pi(a+b)l}\left(\frac{\epsilon_2}{\sigma_2}-\frac{\epsilon_1}{\sigma_1}\right),\\
+\rho_{S,\mathrm{ind}}&=-\left(\lim_{r\searrow(a+b)/2}P-\lim_{r\nearrow(a+b)/2}P\right)=-\frac{I}{\pi(a+b)l}\left(\frac{\epsilon_2-\epsilon_0}{\sigma_2}-\frac{\epsilon_1-\epsilon_0}{\sigma_1}\right),\\
+\rho_{S,\mathrm{total}}&=\epsilon_0\left(\lim_{r\searrow(a+b)/2}E-\lim_{r\nearrow(a+b)/2}E\right)=\frac{I}{\pi(a+b)l}\left(\frac{\epsilon_0}{\sigma_2}-\frac{\epsilon_0}{\sigma_1}\right),
+\end{aligned}
+\]
+「6 分。得分分为三部分：a) $r=a,b$ 处每个计算正确得 0.5 分，$r=(a+b)/2$ 处每个计算正确得 1 分，这一部分得分记为 $A\,(A\le6)$；b) $D,P$ 每个区域计算正确得 0.5 分，这一部分得分记为 $B\,(B\le2)$；c) 回答 $P=D-\epsilon_0E$ 或等价表达式得 1 分。最后得分为 $\max(A,B,1)$，并四舍五入」
+
+(5) 假设静电压强是 Pressure，静电力将外筒内表面向外推出体积 $\Delta\mathrm{Vol}$「非常小」，此时静电力做功为
+\[
+\mathrm{Work}=\mathrm{Pressure}\cdot\Delta\mathrm{Vol},
+\]
+做功转化为电场能量的变化，这个变化为
+\[
+\Delta\mathrm{Energy}\approx\left(\frac12\lim_{r\nearrow b}D\lim_{r\nearrow b}E\right)\Delta\mathrm{Vol}=\left(\frac12\frac{I}{2\pi bl}\frac{\epsilon_2}{\sigma_2}\frac{I}{2\pi\sigma_2bl}\right)\Delta\mathrm{Vol}=\left(\frac{I^2\epsilon_2}{8\pi^2b^2l^2\sigma_2^2}\right)\Delta\mathrm{Vol},
+\]
+\[
+\mathrm{Work}=\Delta\mathrm{Energy},
+\]
+因此，
+\[
+\mathrm{Pressure}=\frac{I^2\epsilon_2}{8\pi^2b^2l^2\sigma_2^2}.
+\]
+「3 分。情况 I -- V 分别得 2, 2, 2, 1, 1 分」
+\end{examans}
+\end{document}

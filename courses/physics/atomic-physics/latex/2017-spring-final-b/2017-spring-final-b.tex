@@ -1,0 +1,435 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}[1][2.0cm]{\,\underline{\hspace{#1}}\,}
+\newcommand{\choices}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+    A.\ #1 & B.\ #2 \\[1.5pt]
+    C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+\newcommand{\choicesrow}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+\newcommand{\term}[3]{{}^{#1}\mathrm{#2}_{#3}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期原子物理学（乙型）期末试卷}
+
+\textbf{物理学常数：}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.02\textwidth}}p{0.50\textwidth}@{}}
+电子电荷 $e = 1.60\times 10^{-19}\,\mathrm{C}$ &
+电子质量 $m_\mathrm{e} = 9.11\times 10^{-31}\,\mathrm{kg} = 0.511\,\mathrm{MeV}/c^2$ \\
+普朗克常数 $h = 6.63\times 10^{-34}\,\mathrm{J\cdot s}$ &
+真空光速 $c = 3.00\times 10^{8}\,\mathrm{m\cdot s^{-1}}$ \\
+真空磁导率 $\mu_0 = 4\pi\times 10^{-7}\,\mathrm{N\cdot A^{-2}}$ &
+真空介电常数 $\varepsilon_0 = 8.85\times 10^{-12}\,\mathrm{C^2\cdot J^{-1}\cdot m^{-1}}$ \\
+里德伯常数 $R_\infty = 10973731\,\mathrm{m^{-1}}$ &
+原子质量单位 $\mathrm{u} = 1.66\times 10^{-27}\,\mathrm{kg} = 931\,\mathrm{MeV}/c^2$ \\
+玻尔半径 $a_1 = 0.529\times 10^{-10}\,\mathrm{m}$ &
+阿伏伽德罗常数 $N_\mathrm{A} = 6.022\times 10^{23}\,\mathrm{mol^{-1}}$ \\
+玻尔兹曼常数 $k = 8.62\times 10^{-5}\,\mathrm{eV\cdot K^{-1}}$ & \\[2pt]
+\multicolumn{2}{@{}l@{}}{精细结构常数 $\alpha = \dfrac{e^2}{4\pi\varepsilon_0}\dfrac{1}{\hbar c} = \dfrac{1}{137.036}$，玻尔磁子 $\mu_B = \dfrac{e\hbar}{2m_\mathrm{e}} = 0.927\times 10^{-23}\,\mathrm{J\cdot T^{-1}}$}
+\end{tabular}
+
+\smallskip
+\textbf{组合常数：}
+$\dfrac{e^2}{4\pi\varepsilon_0} = 1.44\,\mathrm{fm\cdot MeV}$，$m_\mathrm{e}c^2 = 0.511\,\mathrm{MeV}$，$hc = 1.240\,\mathrm{nm\cdot keV}$
+}
+
+\section*{一、选择题（每题 3 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+玻尔模型不能够解释的实验结果是
+\choices{氢原子的巴尔末光谱线系}{类氢离子的光谱线系}{氢原子的精细结构光谱}{氢原子与氘原子光谱的差别}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+依据玻尔模型，氢原子的核外电子在 $n=3$ 的轨道时，角动量为
+\choicesrow{$\sqrt{12}\,\hbar$}{$3\hbar$}{$3.5\hbar$}{$2.5\hbar$}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+若考虑氢原子能级的精细结构，在不计入兰姆移位的条件下，主量子数 $n=3$ 时，氢原子可能的能量不同的能级数为
+\choicesrow{1}{2}{3}{4}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+K（钾）原子的价电子被激发到 4p 轨道，形成的原子态为
+\choicesrow{$4\,\term{1}{P}{2}$}{$4\,\term{2}{P}{3/2,5/2}$}{$4\,\term{2}{P}{1/2,3/2}$}{$4\,\term{2}{P}{1,2}$}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+Ti（钛）原子基态的电子组态为 $1\mathrm{s}^2 2\mathrm{s}^2 2\mathrm{p}^6 3\mathrm{s}^2 3\mathrm{p}^6 3\mathrm{d}^2 4\mathrm{s}^2$，基态能级为
+\choicesrow{$4\,\term{1}{S}{0}$}{$3\,\term{1}{D}{2}$}{$3\,\term{3}{F}{2}$}{$3\,\term{3}{F}{4}$}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+Ca（钙）原子的价电子在 3d4s 轨道，形成的原子态可表示为
+\choicesrow{$\term{1}{S}{0}$，$\term{3}{S}{1}$}{$\term{1}{D}{1}$，$\term{3}{D}{2,3,4}$}{$\term{1}{D}{2}$，$\term{3}{D}{1,2,3}$}{$\term{1}{P}{1}$，$\term{3}{P}{0,1,2}$}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+Ge（锗）原子某一激发态的电子组态为 $4\mathrm{s}^2 4\mathrm{p}5\mathrm{p}$，按照 LS 耦合的方式能形成的原子态为
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item $\term{1}{S}{1}$，$\term{1}{P}{2}$，$\term{1}{D}{3}$，$\term{3}{S}{1}$，$\term{3}{P}{2,1,0}$，$\term{3}{D}{3,2,1}$
+\item $\term{1}{S}{0}$，$\term{1}{P}{1}$，$\term{1}{D}{2}$，$\term{3}{S}{3}$，$\term{3}{P}{2,1,0}$，$\term{3}{D}{3,2,1}$
+\item $\term{1}{S}{0}$，$\term{1}{P}{1}$，$\term{1}{D}{2}$，$\term{3}{S}{1}$，$\term{3}{P}{2,1,0}$，$\term{3}{D}{3,2,1}$
+\item $\term{1}{S}{0}$，$\term{1}{P}{1}$，$\term{1}{D}{2}$，$\term{3}{S}{2,1,0}$，$\term{3}{P}{3,2,1}$，$\term{3}{D}{4,3,2}$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+基态 Na（钠）原子的价电子在 3s 轨道，价电子可以被激发到 3p、4s、3d 等轨道，若价电子被激发到 4s 轨道，该激发态的 Na 原子向低能级跃迁，最多能够发出的光谱线的数目为
+\choicesrow{0}{2}{3}{4}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+氢原子电子的波函数为
+\[
+\psi(r,\theta,\varphi) = \frac{1}{27\sqrt{\pi}}\left(\frac{1}{a_1}\right)^{3/2}\left(\frac{r}{a_1}\right)^{2}\e^{-\frac{r}{3a_1}}\sin\theta\cos\theta\,\e^{-\ii\varphi},
+\]
+式中 $a_1$ 为第一玻尔半径．则电子的轨道角动量在 $z$ 方向的分量为
+\choicesrow{$2\hbar$}{$-2\hbar$}{$-\hbar$}{$\hbar$}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+在弗兰克-赫兹实验中，当加速电压为某些特定值时，回路中的电流强度显著下降，说明
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item 系统接地不好
+\item 被加速电子被管中的 Hg 原子散射
+\item 被加速电子的能量与管中 Hg 原子的能级间隔匹配
+\item 管中 Hg 蒸汽的密度突然增大
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（每空 2 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+电子自旋角动量的大小为\blank，自旋磁矩的大小为\blank．
+\end{examq}
+\begin{examans}
+$\dfrac{\sqrt{3}}{2}\hbar$；$\sqrt{3}\,\mu_B$．
+\end{examans}
+\item
+\begin{examq}
+斯特恩-格拉赫实验中，一束基态的银原子通过有梯度的磁场后，分为\blank[1.5cm]束．
+\end{examq}
+\begin{examans}
+2
+\end{examans}
+\item
+\begin{examq}
+球坐标系中，氢原子中电子的径向波函数为 $R_{nl}(r)$，则电子在半径为 $r\sim r+\mathrm{d}r$ 的球壳中出现的几率为\blank[3cm]；若球谐函数为 $Y_{lm}(\theta,\varphi)$，则电子在 $\theta$ 范围为 $0\sim\dfrac{\pi}{2}$ 的立体角内出现的几率为\blank[3cm]．
+\end{examq}
+\begin{examans}
+$R_{nl}^2(r)\,r^2\,\mathrm{d}r$；$\displaystyle\int_0^{\pi/2}\!\!\int_0^{2\pi} Y_{lm}^2(\theta,\varphi)\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$．
+\end{examans}
+\item
+\begin{examq}
+C（碳）原子某一激发态的电子组态为 2p3d，按 LS 耦合的方式形成一系列原子态，其中单重态有\blank[3cm]；三重态有\blank[3.5cm]．在这些原子态中，能量最高的能级为\blank．
+\end{examq}
+\begin{examans}
+单重态：$\term{1}{P}{1}$，$\term{1}{D}{2}$，$\term{1}{F}{3}$；三重态：$\term{3}{P}{2,1,0}$，$\term{3}{D}{3,2,1}$，$\term{3}{F}{4,3,2}$；能量最高的能级为 $\term{1}{P}{1}$．
+\end{examans}
+\item
+\begin{examq}
+镓原子（Ga）基态的电子组态为 $1\mathrm{s}^2 2\mathrm{s}^2 2\mathrm{p}^6 3\mathrm{s}^2 3\mathrm{p}^6 3\mathrm{d}^{10} 4\mathrm{s}^2 4\mathrm{p}^1$．正一价镓离子的两组与其基态最近邻的三重态能级比基态高出的波数（$\mathrm{cm^{-1}}$）依次为 47367.51，47814.05，48749.74；113815.92，113842.19，113883.19．则可推断这两个三重态分别为\blank[3cm]和\blank[3cm]．
+\end{examq}
+\begin{examans}
+$\term{3}{P}{2,1,0}$；$\term{3}{D}{3,2,1}$．
+\end{examans}
+\end{enumerate}
+
+\section*{三、简答题（共 10 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（本题 3 分）简述玻尔的氢原子理论。
+\end{examq}
+\begin{examans}
+（1）定态假设：原子只能处在一系列不连续的稳定状态中，这些稳定状态称为定态；
+
+（2）频率假设：原子在不同定态跃迁时，发射或吸收光子的频率等于两个定态能量间隔的 $1/h$；
+
+（3）轨道角动量量子化假设：电子绕原子核运动的轨道角动量只能是 $h/2\pi$ 的整数倍。
+\end{examans}
+\item
+\begin{examq}
+（本题 2 分）简述什么是泡利不相容原理。
+\end{examq}
+\begin{examans}
+泡利不相容原理指的是，在任意一个原子中，不可能有两个或两个以上的电子处于同一个量子态。
+\end{examans}
+\item
+\begin{examq}
+（本题 3 分）简述什么是 LS 耦合，什么是 jj 耦合。
+\end{examq}
+\begin{examans}
+LS 耦合是指原子中各电子的轨道角动量和自旋角动量各自耦合成总轨道角动量和总自旋角动量，总轨道角动量和总自旋角动量再耦合成总角动量。
+
+jj 耦合是指自旋-轨道相互作用很强时，每个电子的自旋-轨道相互作用使它的轨道角动量与自旋角动量耦合成每个电子的总角动量，每个电子的总角动量再耦合成总角动量。
+\end{examans}
+\item
+\begin{examq}
+（本题 2 分）简述什么是正常塞曼效应。
+\end{examq}
+\begin{examans}
+正常塞曼效应指在弱磁场中，镉原子的 $\term{1}{D}{2}\to\term{1}{P}{1}$ 间跃迁的谱线在磁场中分裂为 3 条。
+\end{examans}
+\end{enumerate}
+
+\section*{四、计算题（每题 10 分，共 40 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+已知某种 $\alpha$ 粒子的动能为 $1.0\,\mathrm{MeV}$，垂直入射到单位截面积质量为 $1.0\,\mathrm{mg/cm^2}$ 的金箔上，试求所有散射角 $\theta$ 在 $0^\circ$ 到 $60^\circ$ 内的 $\alpha$ 粒子占 $\alpha$ 粒子总数的百分比。（已知金的摩尔质量 $M_\mathrm{mol} = 197\,\mathrm{g/cm^3}$\ExamErrata{单位应为 $\mathrm{g/mol}$}，原子序数 $Z=79$。阿伏伽德罗常数为 $N_\mathrm{A} = 6.02\times 10^{23}\,\mathrm{mol^{-1}}$）
+\end{examq}
+\begin{examans}
+\begin{align*}
+\frac{\mathrm{d}n}{n} &= \left(\frac{1}{4\pi\varepsilon_0}\right)^2\left(\frac{zZe^2}{4E}\right)^2 Nt\,\frac{1}{\sin^4(\theta/2)}\,\mathrm{d}\Omega && \text{（3 分）}\\
+\mathrm{d}\Omega &= 2\pi\sin\theta\,\mathrm{d}\theta = 4\pi\sin(\theta/2)\cos(\theta/2)\,\mathrm{d}\theta && \text{（1 分）}\\
+Nt &= \frac{\eta}{m_\mathrm{Au}} = \frac{\eta}{M_\mathrm{mol}/N_A} = 3.056\times 10^{22}\,\mathrm{m^{-2}} && \text{（2 分）}
+\end{align*}
+$\therefore$ 散射角在 $60^\circ$ 到 $180^\circ$ 内的 $\alpha$ 粒子数占 $\alpha$ 粒子总数的百分比
+\begin{align*}
+\frac{\Delta n}{n} = \frac{\int\mathrm{d}n}{n} &= \int_{\pi/3}^{\pi}\left(\frac{1}{4\pi\varepsilon_0}\right)^2\left(\frac{zZe^2}{4E}\right)^2 Nt\,\frac{4\pi\cos(\theta/2)}{\sin^3(\theta/2)}\,\mathrm{d}\theta\\
+&= 12\pi\left(\frac{1}{4\pi\varepsilon_0}\right)^2\left(\frac{zZe^2}{4E}\right)^2 Nt = 0.372\% && \text{（2 分）}
+\end{align*}
+$\therefore$ $0^\circ$ 到 $60^\circ$ 内的 $\alpha$ 粒子数占 $\alpha$ 粒子总数的百分比
+\[
+= 1 - \frac{\Delta n}{n} = 99.628\% \qquad \text{（2 分）}
+\]
+\end{examans}
+\item
+\begin{examq}
+质量为 $m$ 的粒子在一维势场 $V(x) = \dfrac{1}{2}m\omega^2x^2$ 中运动.
+
+（1）写出它的定态薛定谔方程；
+
+（2）试由不确定关系 $\Delta x\Delta p\approx\hbar$，证明粒子的最低能量 $\approx\dfrac{1}{2}\hbar\omega$.
+\end{examq}
+\begin{examans}
+（1）
+\begin{align*}
+&-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2u(x)}{\mathrm{d}x} + V(x) = Eu(x) \Rightarrow \frac{\mathrm{d}^2u(x)}{\mathrm{d}x} + \frac{2m}{\hbar^2}(E-V)u(x) = 0\\
+&\Rightarrow \frac{\mathrm{d}^2u(x)}{\mathrm{d}x} + \frac{2m}{\hbar^2}\left(E-\frac{1}{2}m\omega^2x^2\right)u(x) = 0 \qquad\text{（3 分）}
+\end{align*}
+\ExamErrata{原文二阶导数分母写作 $\mathrm{d}x$，应为 $\mathrm{d}x^2$；第一式左边原文漏写 $V(x)$ 后的 $u(x)$}
+
+（2）$\Delta x = 2x$，$\Delta p_x = \sqrt{\left\langle (p-\overline{p_x})^2\right\rangle} = \sqrt{\left\langle p_x^2\right\rangle}$ \hfill（1 分）
+\begin{gather*}
+\because\ E = E_\mathrm{k} + E_\mathrm{p} = \frac{p_x^2}{2m} + \frac{1}{2}m\omega^2x^2\\
+\therefore\ p_x^2 = 2mE - m^2\omega^2\left\langle x^2\right\rangle = 2mE - \frac{1}{4}m^2\omega^2\left\langle\Delta x\right\rangle^2 \qquad\text{（2 分）}
+\end{gather*}
+由不确定关系 $\Delta x\Delta p\approx\hbar$ 得
+\begin{gather*}
+\left\langle\Delta x\right\rangle^2\cdot\left(2mE - \frac{1}{4}m^2\omega^2\left\langle\Delta x\right\rangle^2\right)\approx\hbar^2\\
+\Rightarrow 2mE - \frac{1}{4}m^2\omega^2\left\langle\Delta x\right\rangle^2 \approx \frac{\hbar^2}{\left\langle\Delta x\right\rangle^2}\\
+\Rightarrow 2mE \approx \frac{1}{4}m^2\omega^2\left\langle\Delta x\right\rangle^2 + \frac{\hbar^2}{\left\langle\Delta x\right\rangle^2} \ge 2\sqrt{\frac{1}{4}m^2\omega^2\left\langle\Delta x\right\rangle^2\cdot\frac{\hbar^2}{\left\langle\Delta x\right\rangle^2}} = m\hbar\omega \qquad\text{（3 分）}\\
+\therefore\ E \ge \frac{1}{2}\hbar\omega \qquad\text{（1 分）}
+\end{gather*}
+\end{examans}
+\item
+\begin{examq}
+考虑氢原子 $n=2$ 和 $n=3$ 的激发态：
+
+（1）不考虑精细结构，画出它们的能级图；
+
+（2）考虑原子精细结构后画出新能级且标明其原子态；
+
+（3）标出所有可能发生的跃迁。
+\end{examq}
+\begin{examans}
+（1）（2）能级图如下（（1）2 分，（2）4 分）：
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=1.4pt] (0,4.2) -- (3.6,4.2) node[above right] {$n=3$};
+  \draw[line width=1.4pt] (0,2.2) -- (3.6,2.2) node[above right] {$n=2$};
+  \foreach \y in {3.85,3.4,2.9} \draw[dashed] (3.6,4.2) -- (6.3,\y);
+  \foreach \y in {1.8,1.2} \draw[dashed] (3.6,2.2) -- (6.3,\y);
+  \foreach \y in {3.85,3.4,2.9,1.8,1.2} \draw[line width=1.4pt] (6.3,\y) -- (9.6,\y);
+  \node[right] at (9.7,3.85) {$3\,{}^2D_{5/2}$};
+  \node[right] at (9.7,3.4) {$3\,{}^2P_{3/2}\quad 3\,{}^2D_{3/2}$};
+  \node[right] at (9.7,2.9) {$3\,{}^2S_{1/2}\quad 3\,{}^2P_{1/2}$};
+  \node[right] at (9.7,1.8) {$2\,{}^2P_{3/2}$};
+  \node[right] at (9.7,1.2) {$2\,{}^2S_{1/2}\quad 2\,{}^2P_{1/2}$};
+\end{tikzpicture}
+\end{center}
+
+（3）所有可能的跃迁：
+\begin{gather*}
+3\,{}^2S_{1/2}\leftrightarrow 2\,{}^2P_{1/2}\qquad 3\,{}^2S_{1/2}\leftrightarrow 2\,{}^2P_{3/2}\\
+3\,{}^2P_{1/2}\leftrightarrow 2\,{}^2S_{1/2}\qquad 3\,{}^2P_{3/2}\leftrightarrow 2\,{}^2S_{1/2}\\
+3\,{}^2D_{3/2}\leftrightarrow 2\,{}^2P_{3/2}\qquad 3\,{}^2D_{3/2}\leftrightarrow 2\,{}^2P_{1/2}\qquad 3\,{}^2D_{5/2}\leftrightarrow 2\,{}^2P_{3/2}
+\end{gather*}
+\hfill（4 分）
+\end{examans}
+\item
+\begin{examq}
+某原子的电子组态是 $1\mathrm{s}^2 2\mathrm{s}^2 2\mathrm{p}^6 3\mathrm{s}^2 3\mathrm{p}^2$，问此电子组态可能组成哪些原子态（以惯用的光谱符号 ${}^{2S+1}L_J$ 表示这些原子态），并指出该原子的基态原子态。
+\end{examq}
+\begin{examans}
+最外层电子为等效电子 $3\mathrm{p}^2$：
+\[
+l_1 = 1,\ l_2 = 1 \Rightarrow L = 2,1,0,\qquad s_1 = \frac{1}{2},\ s_2 = \frac{1}{2} \Rightarrow S = 1,0 \qquad\text{（2 分）}
+\]
+等效电子组态满足 $L+S=$ 偶数：
+
+当 $L=2$ 时，$S=0$，$J=2$，$\therefore\ \term{1}{D}{2}$；
+
+当 $L=1$ 时，$S=1$，$J=2,1,0$，$\therefore\ \term{3}{P}{2,1,0}$；
+
+当 $L=0$ 时，$S=0$，$J=0$，$\therefore\ \term{1}{S}{0}$。\hfill（4 分）
+
+对于基态，由洪德定则（1）$S$ 取最大值 $S=1$；
+
+（2）$S=1$ 时，$L$ 取最大值 $L=1$；
+
+（3）由于最外层只有 2 个电子，不到满壳层电子数的一半，\hfill（3 分）
+
+所以 $J$ 越小，能量越小，故取 $J=0$。
+
+因而基态原子态为 $\term{3}{P}{0}$。\hfill（1 分）
+\end{examans}
+\end{enumerate}
+\end{document}

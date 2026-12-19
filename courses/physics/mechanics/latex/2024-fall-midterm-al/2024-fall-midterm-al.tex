@@ -1,0 +1,305 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{
+  fermion/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}},
+  boson/.style={decorate,decoration={snake,amplitude=.6mm,segment length=2.2mm}},
+  gluon/.style={decorate,decoration={coil,amplitude=1mm,segment length=1.2mm,aspect=0.6}}
+}
+\begin{document}
+\ExamTitle{2024 年秋季学期力学（AL）期中试卷}
+
+全卷分卷 I 与卷 II 两部分，共 120 分。
+
+\section*{卷 I（9:45--11:15，共 70 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）如图所示，一个刚性圆形车轮，半径为 $R$，质量为 $m$ 且均匀分布。轮轨本身的直径可忽略，近似为一线形轮。轮中心有可光滑转动的轴承。轮轨与轮中心轴承之间用刚性辐条连接，辐条质量可忽略。轮轨上有一刹车片。刹车时，刹车片从车轮两侧挤压轮轨，各产生一个垂直于车轮所在平面，指向轮轨方向的力。两侧挤压力大小相同，单侧压力为 $N$。当车轮线速度较快 $v\ge v_0$ 时，刹车片与车轮之间的摩擦系数与 $v$ 成正比，比例系数为 $\alpha$；当车轮速度较慢 $v\le v_0$ 时，摩擦系数为定值 $v_0\alpha$。初始时，车轮转动角速度为 $\omega_0$，且无主动力。某时刻刹车，求多长时间后车轮停止。可用已知参数：$R$、$v_0$、$N$、$\alpha$、$\omega_0$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+% front view
+\draw[line width=1.6pt] (0,0) circle (1.2);
+\foreach \a in {90,30,-60,-120,180} \draw (0,0) -- (\a:1.2);
+\fill[cyan!60!blue] (0,0) circle (2pt);
+\draw[-{Stealth}] (60:1.55) arc (60:120:1.55);
+\node at (90:1.85) {$\omega_0$};
+% oblique view
+\begin{scope}[xshift=3.4cm]
+\draw[blue,thick] (-1.4,-0.45) -- (1.6,0.55);
+\draw[line width=1.6pt,fill=white] (0,0) ellipse (0.38 and 1.2);
+\foreach \a in {90,30,-60,-120,180} \draw (0,0) -- ({0.38*cos(\a)},{1.2*sin(\a)});
+\draw[blue,thick] (0.38,0.127) -- (1.6,0.55);
+\fill[blue] (0,0) circle (2pt);
+\end{scope}
+% side view with brake
+\begin{scope}[xshift=6.6cm]
+\draw[line width=4pt,cyan!50!blue,line cap=round] (0,-1.3) -- (0,1.0);
+\draw[very thick] (-0.18,0.95) -- (-0.18,1.35) -- (0.18,1.35) -- (0.18,0.95);
+\draw[very thick] (0,1.35) -- (0,1.55);
+\draw[-{Stealth}] (-0.8,1.15) -- (-0.25,1.15);
+\draw[-{Stealth}] (0.8,1.15) -- (0.25,1.15);
+\node[above] at (-0.6,1.15) {$N$};
+\node[above] at (0.6,1.15) {$N$};
+\end{scope}
+\end{tikzpicture}
+
+第 1 题图
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）一立方体物块，质量为 $M$，横截面面积为 $S$。在空气中沿着垂直于横截面的方向运动。空气中单位体积分子数为 $n$，每个分子质量为 $m$。物块与空气分子的碰撞视为弹性碰撞。忽略空气分子本身的随机运动速度，忽略立方体侧面与空气分子的相互作用，忽略空气分子之间的相互作用。求证：当 $M\gg m$ 时，立方体所受空气阻力大小与其速度的平方成正比，并求比例系数。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）给定 $S$、$S'$ 两个惯性参考系，其中 $S'$ 相对于 $S$ 以 $v_0$ 匀速运动。一束光子沿着 $v_0$ 的方向运动。在 $S$ 参考系中，测量光子束得到的光速为 $v_c$；在 $S'$ 参考系中，测量光子束得到的光速为 $v_c'$。数值上 $v_0<v_c'<v_c$。两次实验测量相互独立。在 $S$、$S'$ 系测量误差分别为 $\Delta_1$、$\Delta_2$。假设实验误差估计足够保守，即真实光速 100\% 概率处于测量值 $\pm\Delta$ 的范围内。若自然界存在比光速更快的速度，求该速度的上限。可用已知参数：$v_0$、$v_c$、$v_c'$、$\Delta_1$、$\Delta_2$。注：本题目中依然承认牛顿第一定律。要求根据题意求出严格速度上限，不要耍“因为 $a<b$，所以对于任意 $c>b$，$c$ 都可以在逻辑上认为是 $a$ 的上限”的花样。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）定义作用量：
+\[
+I=\int_{t_1}^{t_2}L\bigl(x(t),\dot x(t)\bigr)\,\mathrm{d}t
+\]
+给定 $t_1$ 时刻的坐标 $x(t=t_1)$ 和 $t_2$ 时刻的坐标 $x(t=t_2)$。求 $I$ 取极值所对应的演化方程。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）一艘无主动力飞船，总质量为 $M$，以圆轨道匀速绕行星球飞行。星球质量为 $M_E$。轨道半径为 $R$。星球半径为 $R_0<R$。某时刻，飞船在其运动所在的直线上抛射出一个子舱，质量为 $m$。抛射能量有限，子舱和飞船在抛射后的速度方向与原速度方向依然同向。抛射后，飞船与子舱依然处于无主动力状态。随后，子舱以相切的方式在星球表面降落。求抛射后瞬间飞船的速度。万有引力常数为 $G$。可用已知参数：$M$、$M_E$、$m$、$R$、$R_0$、$G$。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）求 $y=\sin x$ 在 $x=\left[0,\dfrac{\pi}{2}\right]$ 区间内任意 $x$ 处的曲率半径。
+\end{examq}
+\end{enumerate}
+
+\section*{卷 II（11:20--12:20，共 50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+\textbf{强子对撞实验上的中性双玻色子过程（50 分）}
+
+\textbf{背景介绍：}
+
+高能强子对撞实验可以产生各种不同的物理反应。在众多的物理反应中，有一类双玻色子产生过程。这类过程会通过弱相互作用产生两个矢量玻色子，而后矢量玻色子会继续衰变。矢量玻色子的衰变末态可以是各种类型费米子，但一般实验上会选取轻子末态进行测量。这使得双玻色子物理过程末态可以含有多个轻子。这种多轻子末态在强子实验上几乎只能通过双玻色子物理过程产生。于是，双玻色子物理过程天然就具有纯度高、本底低的特点。对于某些稀有物理现象，双玻色子过程就成为了理想的测量途径。
+
+图 1 是强子对撞实验上中性双玻色子 $pp(q\bar q)\to ZZ\to e^+e^-e^+e^-$ 过程的主要贡献费曼图。这是各类双玻色子过程中最稀有的物理过程。如前所述，该过程从初态一对正反夸克产生两个中性 $Z$ 玻色子，这两个 $Z$ 玻色子随后再各自衰变到一对电子（带正、负电荷的电子一般统称为电子）。于是，该过程末态产生了多达 4 个电子，这是非常特殊的物理末态。虽然 $ZZ$ 过程反应几率很低，但通过 4 电子末态选择 $ZZ$ 过程的纯度极高。其他各类物理过程，无论是真实产生 4 电子末态但是并非 $ZZ$ 过程（比如 $Z\gamma$ 过程，其中 $Z$ 和 $\gamma$ 各自衰变成一对电子），还是因为误判产生 4 电子末态（比如 $Z+b\bar b$ 过程，其中 $Z$ 衰变成一对电子，$b$ 和 $\bar b$ 被探测器误判成一对电子），对 4 电子末态的贡献只占真实 $ZZ$ 过程的不到 5\%。因此，$ZZ$ 过程成为了强子实验上本底最低的物理反应之一。这种高纯度优势使得我们可以精确测量 $ZZ$ 过程的反应几率。由于 $ZZ$ 过程是标准模型预言的极稀有过程，因此测量 $ZZ$ 过程相当于是在很高的精度层面检验标准模型相关计算。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw (-1.8,0.9) node[left] {$q$} -- (0,0.8);
+\draw (-1.8,-0.9) node[left] {$\bar q$} -- (0,-0.8);
+\draw (0,0.8) -- (0,-0.8);
+\draw[boson] (0,0.8) -- node[above=1mm] {$Z$} (1.6,0.8);
+\draw[boson] (0,-0.8) -- node[below=1mm] {$Z$} (1.6,-0.8);
+\draw (1.6,0.8) -- (2.8,1.3) node[right] {$\ell^+$};
+\draw (1.6,0.8) -- (2.8,0.35) node[right] {$\ell^-$};
+\draw (1.6,-0.8) -- (2.8,-0.35) node[right] {$\ell^+$};
+\draw (1.6,-0.8) -- (2.8,-1.3) node[right] {$\ell^-$};
+\end{tikzpicture}
+
+图 1：$ZZ$ 过程主要贡献的费曼图
+\end{center}
+
+在强子实验上，$ZZ$ 过程可以通过图 1 以外的方式产生。图 2 给出了同样能够产生两个中性玻色子的物理反应机制。例如图 2(b) 给出了初态两个胶子通过 box 图产生 $ZZ$、图 2(c) 给出了通过 Higgs 产生 $ZZ$、图 2(d) 给出了通过 fusion 方式产生 $ZZ$ 的费曼图。这些不同的方式都能产生两个中性玻色子 $Z$，每个 $Z$ 也都能继续衰变到一对电子。因此，实验观测到的 4 电子末态原则上是无法区分图 2 中的各种产生机制的。但是，这些不同的产生机制在运动学层面还是有不同的。最典型的，就是两个 $Z$ 玻色子的角度、能量之间的关联度是不一样的。比如，图 1 中的 $q\bar q$ 初态的主费曼图，其产生的两个 $Z$ 玻色子原则上可以具有更接近的动量方向角度和能量。而图 2(b)、图 2(c) 的两种胶子初态费曼图，其产生的两个 $Z$ 玻色子的相对角度就会大一些。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=0.78]
+% (a)
+\begin{scope}
+\draw[fermion] (0,0.6) -- (-1.4,1.3) node[left] {$\bar q$};
+\draw[fermion] (0,-0.6) -- (0,0.6);
+\draw[fermion] (-1.4,-1.3) node[left] {$q$} -- (0,-0.6);
+\draw[boson] (0,0.6) -- (1.4,1.3) node[right] {$Z$};
+\draw[boson] (0,-0.6) -- (1.4,-1.3) node[right] {$Z$};
+\node at (0,-1.9) {(a)};
+\end{scope}
+% (b)
+\begin{scope}[xshift=4.4cm]
+\draw[gluon] (-1.4,1.3) node[left] {$g$} -- (-0.5,0.5);
+\draw[gluon] (-1.4,-1.3) node[left] {$g$} -- (-0.5,-0.5);
+\draw[fermion] (-0.5,0.5) -- (0.5,0.5);
+\draw[fermion] (0.5,0.5) -- (0.5,-0.5);
+\draw[fermion] (0.5,-0.5) -- (-0.5,-0.5);
+\draw[fermion] (-0.5,-0.5) -- (-0.5,0.5);
+\draw[boson] (0.5,0.5) -- (1.4,1.3) node[right] {$Z$};
+\draw[boson] (0.5,-0.5) -- (1.4,-1.3) node[right] {$Z$};
+\node at (0,-1.9) {(b)};
+\end{scope}
+% (c)
+\begin{scope}[xshift=8.8cm]
+\draw[gluon] (-1.4,1.3) node[left] {$g$} -- (-0.7,0.6);
+\draw[gluon] (-1.4,-1.3) node[left] {$g$} -- (-0.7,-0.6);
+\draw[fermion] (-0.7,-0.6) -- (-0.7,0.6);
+\draw[fermion] (-0.7,0.6) -- (0.1,0);
+\draw[fermion] (0.1,0) -- (-0.7,-0.6);
+\draw[dashed,thick] (0.1,0) -- node[below] {$H^*$} (1.1,0);
+\draw[boson] (1.1,0) -- (1.5,1.3) node[right] {$Z$};
+\draw[boson] (1.1,0) -- (1.5,-1.3) node[right] {$Z$};
+\node at (0.2,-1.9) {(c)};
+\end{scope}
+% (d)
+\begin{scope}[xshift=13.6cm]
+\draw[fermion] (-1.3,1.3) node[left] {$q_1$} -- (-0.6,1.1);
+\draw[fermion] (-0.6,1.1) -- (1.3,1.3) node[right] {$q_3$};
+\draw[fermion] (-1.3,-1.3) node[left] {$q_2$} -- (-0.6,-1.1);
+\draw[fermion] (-0.6,-1.1) -- (1.3,-1.3) node[right] {$q_4$};
+\draw[boson] (-0.6,1.1) -- (0.2,0);
+\draw[boson] (-0.6,-1.1) -- (0.2,0);
+\draw[boson] (0.2,0) -- (1.3,0.55) node[right] {$Z$};
+\draw[boson] (0.2,0) -- (1.3,-0.55) node[right] {$Z$};
+\node at (0,-1.9) {(d)};
+\end{scope}
+\end{tikzpicture}
+
+图 2：能够产生 $ZZ$ 过程的各种费曼图
+\end{center}
+
+对于一个质子-质子对撞的强子实验，我们以如下方式建立坐标系：如图 3 所示，两束质子各自加速到 $6.5\,\mathrm{TeV}$ 进行对撞，动量大小相等方向相反。$z$ 轴正方向以其中一个束流为准，并以此建立标准右手直角坐标系。物理反应都从坐标原点 $O$ 处发生。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[-{Stealth}] (0,-1.1) -- (0,1.6) node[right] {$y$};
+\draw[-{Stealth}] (-3.2,0) -- (3.2,0) node[below right] {$z$};
+\draw[-{Stealth}] (-1.2,-1.1) -- (1.2,1.1) node[right] {$x$};
+\draw[line width=2.5pt,blue!60!black,-{Stealth[length=3mm]}] (-2.9,0) -- (-0.05,0);
+\draw[line width=2.5pt,blue!60!black,-{Stealth[length=3mm]}] (2.6,0) -- (0.05,0);
+\node[above,blue!60!black] at (-2.3,0.05) {proton};
+\node[above,blue!60!black] at (2.0,0.05) {proton};
+\end{tikzpicture}
+
+图 3：质子-质子对撞坐标系
+\end{center}
+
+定义表示方向和动量大小的物理量 rapidity：
+\[
+Y=\frac12\ln\frac{E+P_z}{E-P_z}
+\]
+其中 $E$ 是能量，$P_z$ 是 $z$ 方向动量分量。显然，这是一个既相关于动量大小、又相关于动量方向的物理量。强子对撞实验上粒子动量极高，属于极端相对论情况。因此我们在相对论情况下给出能量、动量的关系：
+\[
+E^2=P^2+M^2
+\]
+其中 $P$ 是总动量，$M$ 在上式关系中定义为不变质量。这里按自然单位制进行计算，取光速 $c=1$（无量纲）。前面说到的 $ZZ$ 过程不同产生机制下两个 $Z$ 玻色子的运动学关系不同，就可以体现在它们的 rapidity 上。比如，实验上常见的处理方式是计算两个 $Z$ 玻色子的 rapidity 的差值的绝对值：$|Y_1-Y_2|$。
+
+\textbf{求解问题：}
+
+表 1 给出了一个典型的 4 电子末态事例。在这个事例中，末态的 4 个电子被探测，其动量以及动量分量均被测量。假设表 1 中所给测量数值没有误差，并认为该事例就是来自于一个真实的 $ZZ$ 过程，求该事例中两个 $Z$ 玻色子的 rapidity 差的绝对值：$|Y_1-Y_2|$。计算中，电子作为基本粒子，其不变质量较小，可忽略。此外，$Z$ 玻色子寿命较短，其不变质量原则上可以取任意值，只是取不同值的概率不同。实际上，$Z$ 玻色子不变质量的取值分布具有一个很尖的峰型结构。因此，此题目中，我们忽略 $Z$ 玻色子不变质量分布的宽度，认为 $Z$ 玻色子的质量为固定值：$91\,\mathrm{GeV}$。所有计算均在自然单位制下进行。
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+ & $P_x$ & $P_y$ & $P_z$\\
+\midrule
+电子 1 & 259.368 & $-9.330$ & 267.967\\
+电子 2 & 13.396 & 85.838 & 88.848\\
+电子 3 & 39.979 & 178.473 & 35.525\\
+电子 4 & 111.065 & 42.743 & 72.616\\
+\bottomrule
+\end{tabular}
+
+表 1：某 4 电子末态事例中电子的动量。单位：GeV，自然单位制
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

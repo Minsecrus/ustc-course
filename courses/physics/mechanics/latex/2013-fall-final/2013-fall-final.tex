@@ -1,0 +1,145 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2013 年秋季学期力学期末试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话、短信咨询等。不能简单给出结果，需写出分析过程。涉及到计算题如没有计算器可以估算。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+长为 $2l$ 的轻质细绳两端固定在同一高度相距 $2d$（$d<l$）的 A、B 两点。细绳上穿有一个小重球可以沿绳无摩擦地滑动。试求小球在包含 A、B 两点在内的竖直平面内小幅振荡的周期。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+在“声压级”的定义中需要用到压强的有效振幅（相对于平衡压强）$P$。请导出其大小与位移振幅、频率等的关系。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+半径为 $10\,\mathrm{cm}$ 的均匀圆柱体以 10 转/秒的角速度绕几何轴旋转。现把其横着放到水平桌面上，任其运动，于是它开始在桌面上连滚带滑。设圆柱体表面与桌面之间的滑动摩擦系数为 $0.10$，问：要经过多长时间后圆柱体的运动变为纯滚动？（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+某种材料的杨氏模量为 $2.0\times10^8\,\mathrm{N/m^2}$。如果用它做成厚 $3.0\,\mathrm{mm}$，横截面积 $5.0\,\mathrm{cm^2}$ 的圆垫，当圆垫沿轴向被压缩 $1.0\,\mathrm{mm}$ 时其中储存了多少能量？（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+一根长 $30\,\mathrm{cm}$ 的不可伸长的轻质细线，一端固定在装满水的圆筒形容器中底部与中心相距 $20\,\mathrm{cm}$ 处，另一端系有一个小木球。容器绕自身竖直对称轴转动，如果线偏离竖直线角 $30^\circ$，求容器转动的角速度。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+一圆柱形纯净水桶，横截面面积 $400\,\mathrm{cm^2}$，上端与大气相通，可以通过装在底部的阀门放水，开始时桶内水面距阀门高 $35\,\mathrm{cm}$。完全打开阀门接满容量为 $100\,\mathrm{ml}$ 的水杯需要 $5\,\mathrm{s}$。问：不考虑黏滞，将桶中的水全部放完需多长时间？（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+已知某介子静止时的寿命是 $2.6\times10^{-8}\,\mathrm{s}$。请问，它必需以多大的速度运动，才能在衰变前走过 15 米。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+一高速列车以 $0.6c$ 的速率沿平直轨道运行。车上有甲、乙二人，甲在车厢后部，乙在车厢前部，相距 10 米。当列车经过一站台时，站台上的人突然看到甲先向乙开枪，过了 12.5 毫微秒后，乙又向甲开枪。因而站台上的人作证说，是甲挑起了枪战。假如你正在这节车厢中，你会怎样说？（15 分）
+\end{examq}
+\end{enumerate}
+\end{document}

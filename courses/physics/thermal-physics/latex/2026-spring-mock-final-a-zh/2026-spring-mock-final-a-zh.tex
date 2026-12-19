@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期热学（A）期末考试预考试卷（朱弘班）（回忆版）}
+
+\textbf{说明：}本试卷为回忆版，题目表述和数据与原卷严重不符，仅供参考。
+
+\section*{一、选择题}
+\begin{enumerate}
+\item
+\begin{examq}
+1\,mol 范德瓦尔斯气体的状态方程为 $\left(p+\dfrac{a}{V^2}\right)(V-b)=RT$。
+
+（1）$p+\dfrac{a}{V^2}$ 为气体的压强
+
+（2）$\dfrac{a}{V^2}$ 来自于内部分子的引力
+
+（3）$V-b$ 为气体可压缩的体积
+
+以上说法正确的有（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item （1）和（3）正确
+\item （1）和（2）正确
+\item （2）和（3）正确
+\item 以上三个说法都正确
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+缺失
+\end{examq}
+\item
+\begin{examq}
+缺失
+\end{examq}
+\item
+\begin{examq}
+缺失
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题}
+\begin{enumerate}
+\item
+\begin{examq}
+1\,mol 单原子理想气体，等压过程、等温过程、绝热过程，熵变。
+\end{examq}
+\item
+\begin{examq}
+液体的粘滞系数 $\eta$ 随温度的升高而降低，与气体不同，请分析原因。
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题}
+\begin{enumerate}
+\item
+\begin{examq}
+绝热容器内用绝热隔板隔开两部分气体，体积均为 $V_0$，压强均为 $p_0$，一部分是温度为 $3T_0$ 的氩气，另一部分是 $5T_0$ 的氮气。抽取隔板，系统平衡后，求（1）温度；（2）压强；（3）系统总熵变；（4）氮气也替换为氩气，重解（3）。
+\end{examq}
+\item
+\begin{examq}
+初始温度为 300\,K 的单原子理想气体绝热膨胀，体积从 $1\times10^{-3}\,\mathrm{m^3}$ 膨胀到 $2\times10^{-3}\,\mathrm{m^3}$，分别就以下情况求末态温度：（a）自由膨胀；（b）可逆膨胀；（c）节流膨胀。然后考虑气体的范德瓦尔斯方程，重新求解。
+\end{examq}
+\item
+\begin{examq}
+一制冷机工作于温度恒为 $T_0$ 的热源和封闭绝热容器内的空气之间，将空气从 $T_0$ 加热到 $T_1$，求（1）最小做功；（2）求总熵变，并证明总熵变不小于零。
+\end{examq}
+\item
+\begin{examq}
+（1）质量为 4\,kg、温度为 100\,℃ 的铜块落入温度恒定为 10\,℃ 的水中，最后达到平衡态，求系统总熵变；
+
+（2）相同的铜块从高 10\,m 处静止下落，落入水中，求熵变；
+
+（3）两个铜块温度分别为 10\,℃ 和 100\,℃，两铜块热接触后发生热传导，最后达到热平衡态，求熵变。
+\end{examq}
+\item
+\begin{examq}
+某单原子分子满足以下分布律 $F(\varepsilon)\dd\varepsilon=A\e^{-\frac{\varepsilon}{kT}}\dd\varepsilon$。
+
+（1）求归一化系数 $A=?$
+
+（2）求动能 $\varepsilon$ 大于 $kT$ 的分子数的百分比；
+
+（3）求平均动能；
+
+（4）这种分子有多少自由度？
+
+（5）求出这种分子的速率分布、速度分布。
+\end{examq}
+\item
+\begin{examq}
+已知冰的熔解热，水的密度，冰的密度，在 1\,atm、0\,℃ 的条件下，1\,mol 冰完全融化为水，求（1）对外做功；（2）内能变化；（3）熵变；（4）焓变；（5）化学势的变化。
+\end{examq}
+\end{enumerate}
+
+\section*{附加题}
+\begin{enumerate}
+\item
+\begin{examq}
+证明麦克斯韦关系 $-\left(\dfrac{\partial S}{\partial V}\right)_T=\left(\dfrac{\partial p}{\partial T}\right)_V$。
+\end{examq}
+\item
+\begin{examq}
+证明 $p=\dfrac{1}{3}u(T)$。
+\end{examq}
+\item
+\begin{examq}
+证明 Stefan-Boltzmann 公式 $u=aT^4$。
+\end{examq}
+\end{enumerate}
+\end{document}

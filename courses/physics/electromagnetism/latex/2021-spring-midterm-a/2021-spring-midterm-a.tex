@@ -1,0 +1,256 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年春季学期电磁学（A）期中试卷}
+\ExamNote{原卷注明：有部分魔改}
+
+\section*{一}
+\begin{examq}
+（1）如图所示，已知该平面为一电荷面密度为 $\sigma$ 的均匀带电平板，证明在如图所示的点处的由图上的面积元产生的电场强度的 $z$ 轴分量为
+\[
+\vec{E}=\frac{\sigma\,\mathrm{d}\Omega}{4\pi\epsilon_0}
+\]
+其中 $\mathrm{d}\Omega$ 为该面积元对该点所张的立体角的大小。
+
+（2）设某正方体仅有相对的某两个面上分别均匀带有面密度为 $+\sigma$ 和 $-\sigma$ 的电荷，求正方体中心处的场强大小。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0.95,-2.05)--(3.85,-2.05)--(3.25,-4.37)--(0.35,-4.37)--cycle;
+\draw[dashed,-{Stealth[length=4pt]}] (2.1,-3.2)--(2.1,-0.25);
+\node[left] at (2.1,-0.3) {$z$};
+\coordinate (P) at (2.1,-0.9);
+\node[left] at (P) {$\mathrm{d}\Omega$};
+\draw[dashed] (2.45,-3.6)--(2.95,-3.55)--(2.95,-3.95)--(2.45,-3.95)--cycle;
+\foreach \c in {(2.45,-3.6),(2.95,-3.55),(2.95,-3.95),(2.45,-3.95)} \draw[dashed] (P)--\c;
+\end{tikzpicture}
+
+图 1
+\end{center}
+\end{examq}
+
+\section*{二}
+\begin{examq}
+对如图所示的空心圆柱体，已知其单位长度的面电荷密度为 $\lambda$，求其一半的半圆柱体部分受到的单位长度的力的大小。
+
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (0.6);
+\draw (-0.6,0)--(0.6,0);
+\draw (0,0.6)--(1.9,0.6) arc[start angle=90,end angle=-90,radius=0.6]--(0,-0.6);
+\end{tikzpicture}
+
+图 2
+\end{center}
+\end{examq}
+
+\section*{三}
+\begin{examq}
+（1）考虑如图所示的球体，半径为 $R$，中间有一半径为 $0.5R$ 的空腔，其均匀带电为 $Q$，求其所在全空间的电场。
+
+（2）考虑在其空腔中心放置一个点电荷 $q$，求其所在全空间的电场。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\draw (0,0) circle (2);
+\draw (0,1) circle (1);
+\draw[-{Stealth[length=4pt]}] (0,0)--(2,0) node[right] {\small $R$};
+\draw[-{Stealth[length=4pt]}] (0,0)--(0,1) node[right] {\small $0.5R$};
+\node at (0,-2.5) {\small (a)};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw (0,0) circle (2);
+\draw (0,1) circle (1);
+\draw[-{Stealth[length=4pt]}] (0,0)--(2,0) node[right] {\small $R$};
+\fill (0,1) circle (2pt) node[below] {\small $q$};
+\node at (0,-2.5) {\small (b)};
+\end{scope}
+\end{tikzpicture}
+
+图 3
+\end{center}
+\end{examq}
+
+\section*{四}
+\begin{examq}
+如图所示为某金属导体空腔球，其内外半径为 $R_1,R_2$，距球心距离为 $a,b$ 处分别存在点电荷 $q_1,q_2$。
+
+（1）求 $q_2$ 所受作用力；
+
+（2）求 $q_1$ 所受作用力；
+
+（3）求球的外表面电势；
+
+（4）求球所受的作用力。
+
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (2);
+\draw (0,0) circle (1);
+\draw[dashed] (0,0)--(0,2);
+\node[right] at (0,2) {\small $R_2$};
+\node[right] at (0,1) {\small $R_1$};
+\draw[dashed] (0,0)--(3,0);
+\fill (3,0) circle (1.6pt);
+\node[below] at (2.6,0) {\small $b$};
+\node[below] at (3,-0.05) {\small $q_2$};
+\draw[dashed] (0,0)--(0,-0.44);
+\fill (0,-0.44) circle (1.6pt);
+\node[left] at (0,-0.33) {\small $a$};
+\node[below] at (0,-0.48) {\small $q_1$};
+\end{tikzpicture}
+
+图 4
+\end{center}
+
+\ExamNote{原卷此处附言：本题是比较易错的题目，主要问题在于如何考虑电像法和电荷守恒的统一，请注意电像法计算出来的感应电荷只是一种等效的理想模型，更加基本和具有优先级的应当是高斯定理和电荷守恒}
+\end{examq}
+
+\section*{四}
+\ExamNote{原卷此题题号重复为“四”}
+
+\begin{examq}
+如图所示的导体球层由两半和一个空腔组成，内外半径为 $R_1$，$R_2$，一半由导电率为 $\sigma_1$，介电常数为 $\epsilon_1$ 的物质组成，另一半由导电率为 $\sigma_2$，介电常数为 $\epsilon_2$ 的物质组成，先在球心和外壳处连接有一个电压为 $U$ 的电源，求：
+
+（1）总球电阻和球内的电流分布；
+
+（2）球内的电场分布；
+
+（3）整个球的产热功率。
+
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (2);
+\draw (0,0) circle (1);
+\draw (-2,0)--(-1,0);
+\draw (1,0)--(2,0);
+\draw[dashed] (0,0)--(0,2);
+\node[right] at (0,2) {\small $R_2$};
+\node[right] at (0,1) {\small $R_1$};
+\node at (-1.25,0.8) {\small $\sigma_1,\epsilon_1$};
+\node at (-1.25,-0.75) {\small $\sigma_2,\epsilon_2$};
+\end{tikzpicture}
+
+图 5
+\end{center}
+\end{examq}
+
+\section*{五}
+\begin{examq}
+在某介质中，放入一个介质球，其相对介电常数为 $\epsilon_{r1}$，外部的介质的相对介电常数为 $\epsilon_{r2}$，球的半径为 $R$，求：
+
+（1）球的自能；
+
+（2）球内和球外的极化电荷密度，和球面上的极化电荷密度；
+
+（3）球的极化能，并代入 $\epsilon_{r2}=1,\ \epsilon_{r1}=2$ 计算。
+
+\begin{center}
+\begin{tikzpicture}
+\draw (-1.5,-1.5) rectangle (1.5,1.5);
+\draw (0,0) circle (1);
+\node at (0,0) {$\epsilon_{r1}$};
+\node at (-1.25,0) {$\epsilon_{r2}$};
+\end{tikzpicture}
+
+图 6
+\end{center}
+\end{examq}
+\end{document}

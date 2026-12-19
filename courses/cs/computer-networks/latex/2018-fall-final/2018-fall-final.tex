@@ -1,0 +1,344 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2018 年秋季学期计算机网络期末试卷（回忆版）}
+\ExamRecallNote{本卷为考后回忆整理（整理于 2019.01.08）。}
+
+\section*{一、选择题（10 $\times$ 4\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+2018 年中国政府工作报告对过去 5 年工作回顾关于创新驱动发展成果，提到\underline{\hspace{2cm}}广泛融入各行各业。
+
+A. 互联网\qquad B. 移动支付\qquad C. 电子商务\qquad D. 共享经济
+\end{examq}
+\item
+\begin{examq}
+从网络分层体系结构来看，不属于网络层的功能是
+
+A. 差错控制\qquad B. 流量控制\qquad C. 数据转发\qquad D. 设备间通信
+\end{examq}
+\item
+\begin{examq}
+滑动窗口协议回退 N 步的接收方采用\underline{\hspace{2cm}}方式确认收到的帧。
+
+A. 逐个确认\qquad B. 累计确认\qquad C. 否定确认\qquad D. 选择确认
+\end{examq}
+\item
+\begin{examq}
+差错检测加重传适用于
+
+A. 出错概率高的情况\qquad B. 出错概率低的情况\qquad C. 无线信道\qquad D. 单向信道
+\end{examq}
+\item
+\begin{examq}
+关于 ALOHA，错误的是
+\begin{enumerate}[label=\Alph*.]
+\item 可用于无线网络的信道分配
+\item 可用于有线局域网
+\item 适用于网络负载重的情况
+\item 适用于网络负载轻的情况
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以太网 MAC 协议的最小帧长的作用
+
+A. 冲突检测\qquad B. 冲突避让\qquad C. 冲突增强\qquad D. 安全传输
+\end{examq}
+\item
+\begin{examq}
+IEEE 802.11 MAC 协议使用\underline{\hspace{2cm}}控制帧通知隐藏终端互相避让
+
+A. 信标（Beacon）\qquad B. RTS\qquad C. CTS\qquad D. ACK
+\end{examq}
+\item
+\begin{examq}
+IPv4 首部分段偏移量的单位是\underline{\hspace{1.5cm}}字节
+
+A. 1\qquad\qquad B. 2\qquad\qquad C. 4\qquad\qquad D. 8
+\end{examq}
+\item
+\begin{examq}
+关于 UDP 检验和，错误的是
+\begin{enumerate}[label=\Alph*.]
+\item 伪首部包含非零字段，故检验和不可能为 0
+\item 无法提高 UDP 的可靠性
+\item 接收方计算检验和有误时，丢弃报文，但报文中的部分参数出错可能引发 ICMP 向源节点报错
+\item UDP 检验和的计算和 TCP 检验和的计算一样
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+FTP 的控制连接使用的端口号是
+
+A. 20\qquad\qquad B. 21\qquad\qquad C. 25\qquad\qquad D. 80
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题（5 $\times$ 4\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+网络分层体系结构
+\end{examq}
+\item
+\begin{examq}
+分析面向连接服务的主要优点和缺点
+\end{examq}
+\item
+\begin{examq}
+分组交换原理
+\end{examq}
+\item
+\begin{examq}
+使用无分类地址的路由器为什么要用最长掩码匹配方式查找路由表
+\end{examq}
+\item
+\begin{examq}
+使用 NAT 技术的依据
+\end{examq}
+\end{enumerate}
+
+\section*{三、综合题（40\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+使用最长匹配原则选择端口（6\%）
+
+\begin{minipage}[t]{0.32\linewidth}\small\setlength{\tabcolsep}{4pt}
+（1）114.112.15.108\\[2pt]
+\begin{tabular}{|l|c|}
+\hline
+Prefix & Link interface\\ \hline
+114.112.10.0/23 & 1\\ \hline
+114.112.14.0/23 & 2\\ \hline
+114.112.18.0/23 & 3\\ \hline
+Otherwise & 0\\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\small\setlength{\tabcolsep}{4pt}
+（2）114.112.15.108\\[2pt]
+\begin{tabular}{|l|c|}
+\hline
+Prefix & Link interface\\ \hline
+114.112.10.0/23 & 1\\ \hline
+114.112.14.0/23 & 2\\ \hline
+114.112.15.0/24 & 4\\ \hline
+114.112.18.0/23 & 3\\ \hline
+Otherwise & 0\\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\small\setlength{\tabcolsep}{4pt}
+（3）114.112.12.108\\[2pt]
+\begin{tabular}{|l|c|}
+\hline
+Prefix & Link interface\\ \hline
+114.112.10.0/23 & 1\\ \hline
+114.112.14.0/23 & 2\\ \hline
+114.112.15.0/24 & 4\\ \hline
+114.112.18.0/23 & 3\\ \hline
+Otherwise & 0\\ \hline
+\end{tabular}
+\end{minipage}
+\end{examq}
+\item
+\begin{examq}
+TCP（12\%）
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=6.5cm, xmin=0, xmax=45, ymin=0, ymax=40,
+  xtick={0,5,...,45}, ytick={0,5,...,40}, grid=major, grid style={dashed,gray!60},
+  tick label style={font=\footnotesize}]
+\addplot[blue, thick, mark=o, mark size=1.6pt] coordinates {
+(1,1)(2,2)(3,4)(4,8)(5,16)(6,32)(7,33)(8,34)(9,35)(10,36)
+(11,1)(12,2)(13,4)(14,8)(15,16)(16,18)(17,19)(18,20)(19,21)(20,22)(21,23)(22,24)
+(23,15)(24,16)(25,17)(26,18)(27,19)(28,20)(29,21)(30,22)(31,23)(32,24)(33,25)(34,26)(35,27)(36,28)
+(37,1)(38,2)(39,4)(40,8)(41,14)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ExamNote{图中横轴为传输轮次（Round），纵轴为拥塞窗口 cwnd；原图未标注坐标轴名称。}
+\end{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+是 TCP Reno 还是 TCP Tahoe，为什么？
+\end{examq}
+\item
+\begin{examq}
+初始的 ssthresh 是多少？
+\end{examq}
+\item
+\begin{examq}
+Round10 发生了什么？Round11 的 cwnd 和 ssthresh 分别是多少？
+\end{examq}
+\item
+\begin{examq}
+Round22 发生了什么？Round23 的 cwnd 和 ssthresh 分别是多少？
+\end{examq}
+\item
+\begin{examq}
+Round36 发生了什么？Round37 的 cwnd 和 ssthresh 分别是多少？
+\end{examq}
+\end{enumerate}
+\item
+\begin{examq}
+使用距离向量算法迭代计算每个路由器的向量表（8\%）
+
+\begin{center}
+\begin{tikzpicture}[r/.style={draw,circle,minimum size=9mm,fill=gray!15}]
+\node[r] (x) at (0,1.8) {};
+\node[r] (y) at (-1.6,0) {};
+\node[r] (z) at (1.6,0) {};
+\node[above=1mm] at (x.north) {$x$};
+\node[below=1mm] at (y.south) {$y$};
+\node[below=1mm] at (z.south) {$z$};
+\draw (x) -- node[left,font=\small] {3} (y);
+\draw (x) -- node[right,font=\small] {4} (z);
+\draw (y) -- node[below,font=\small] {8} (z);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+A 与 B 进行 TCP 传输，填空（7\%）
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small, y=1.35cm]
+\node at (0,0.4) {Host A};
+\node at (6,0.4) {Host B};
+\draw[->,blue!60] (0,0) -- (0,-7.8);
+\draw[->,blue!60] (6,0) -- (6,-7.8);
+\draw[->] (0,-0.6) -- node[above,sloped,pos=0.6] {Seq=32, 8 bytes of data} (6,-1.1);
+\draw[->] (0,-1.1) -- (4.2,-1.25) node[right] {\Large $\times$};
+\node[above] at (2.0,-1.2) {Seq=40, 20 bytes of data};
+\draw[->] (0,-1.7) -- node[above,sloped,pos=0.6] {Seq=60, 5 bytes of data} (6,-2.2);
+\draw[->] (0,-2.3) -- node[above,sloped,pos=0.6] {Seq=65, 5 bytes of data} (6,-2.8);
+\draw[->] (6,-2.2) -- (0,-3.6) node[above right,pos=0.92] {Ack=\underline{\hspace{8mm}}};
+\draw[->] (6,-2.8) -- (0,-4.3) node[above right,pos=0.92] {Ack=\underline{\hspace{8mm}}};
+\draw[->] (0,-4.45) -- node[above,sloped,pos=0.6] {Seq=40, 20 bytes of data} (6,-5.0);
+\draw[->] (6,-5.6) -- (0,-6.9) node[above right,pos=0.75] {Ack=\underline{\hspace{8mm}}};
+\draw[thick] (-0.6,-1.05) -- (-0.3,-1.05) (-0.6,-4.45) -- (0,-4.45);
+\draw[thick] (-0.45,-1.05) -- (-0.45,-4.45);
+\node[left] at (-0.5,-3.3) {Time out};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+RSA 算法，$p=3$，$q=11$（7\%）
+\end{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+求 $n$，$z$。
+\end{examq}
+\item
+\begin{examq}
+选择 $e=3$，$d=7$ 可以吗？原因。
+\end{examq}
+\item
+\begin{examq}
+用 $(e,n)$ 加密 $M=9$，得到 $C$；用 $(d,n)$ 解密 $C$，给出过程。
+\end{examq}
+\end{enumerate}
+\end{enumerate}
+\end{document}

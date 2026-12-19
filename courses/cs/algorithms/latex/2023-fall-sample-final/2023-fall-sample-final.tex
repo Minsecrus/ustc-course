@@ -1,0 +1,360 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{shapes.geometric}
+\tikzset{fnode/.style={ellipse,draw,thick,minimum width=9mm,minimum height=7.5mm,inner sep=0pt,font=\sffamily\bfseries},
+  fedge/.style={-{Stealth[length=3mm]},line width=1.8pt}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期算法基础期末样卷}
+\textbf{主定理}：令 $a\ge 1$ 和 $b>1$ 是常数，$f(n)$ 是一个函数，$T(n)$ 是定义在非负整数上的递归式：
+\[ T(n)=aT(n/b)+f(n) \]
+其中我们将 $n/b$ 解释为 $\lfloor n/b\rfloor$ 或 $\lceil n/b\rceil$。那么 $T(n)$ 有如下渐进界：
+\begin{enumerate}[label=\arabic*.]
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=O(n^{\log_b a-\varepsilon})$，则 $T(n)=\Theta(n^{\log_b a})$。
+\item 若对整数 $k\ge 0$ 有 $f(n)=\Theta(n^{\log_b a}\lg^k n)$，则 $T(n)=\Theta(n^{\log_b a}\lg^{k+1} n)$。
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=\Omega(n^{\log_b a+\varepsilon})$，且对某个常数 $c<1$ 和所有足够大的 $n$ 有 $af(n/b)\le cf(n)$，则 $T(n)=\Theta(f(n))$。
+\end{enumerate}
+
+\section*{一、判断题（根据表述判断正误，如果命题错误请简要说明理由；每题 5 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 递归式 $T(n)=5T(\frac{n}{2})+n^{2.5}+n^{1.5}$ 的解满足 $T(n)=\Theta(n^{2.5})$。
+\end{examq}
+\begin{examans}
+正确。注意到 $2^{2.5}=5.65$，易验证存在 $c<1$，$af(n/b)\le cf(n)$，且存在 $\varepsilon>0$，使得 $f(n)=\Omega\left(n^{\log_b a+\varepsilon}\right)$，故 $T(n)=\Theta(n^{2.5})$。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 红黑树是高度平衡的二叉树，其左右子树的高度差不超过 $2$。
+\end{examq}
+\begin{examans}
+错误。可以举出反例，左子树上有两层红色节点，而右子树上没有红色节点。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 任意给定一个带权图 $G$，无论其权重如何，其最小生成树是唯一的。
+\end{examq}
+\begin{examans}
+错误。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 最坏情况下，基于二叉堆的堆排序的时间复杂度为 $O(n^2)$，其中 $n$ 是输入规模。
+\end{examq}
+\begin{examans}
+正确，最坏情况下，堆排序的时间复杂度为 $O(n\lg n)$，因此也一定是 $O(n^2)$。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 在 Johnson 最短路径算法中，任意两点间的最短路径权重在重新赋权前后均不变。
+\end{examq}
+\begin{examans}
+错误。最短路径不变，但最短路径的权重可能改变。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 有且仅有两个字符串 $t\in\{0,1\}^\star$ 满足：各位置上的前缀函数值依次为 $0,1,2,3,2,1,0$。
+\end{examq}
+\begin{examans}
+错误。因为 $\pi[4]=3$，所以 $t[1:3]=t[2:4]$，即 $t[1]=t[2]=t[3]=t[4]$。若 $t[4]=t[5]$，则 $\pi[5]=4$，若 $t[4]\ne t[5]$，则 $\pi[5]=0$，无论如何都不可能使得 $\pi[5]=2$，因此 $t$ 不存在。
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（根据题目要求写出解答过程；每题 10 分，共 40 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+在“红黑树森林”上进行操作，操作共有两种：
+\begin{itemize}
+\item $\mathrm{MakeTree}(T,x)$：在森林中新建一棵红黑树 $T$，$T$ 中只有唯一的元素 $x$；
+\item $\mathrm{Union}(T_1,T_2)$：如果 $T_1$ 所含元素个数多于 $T_2$，将 $T_2$ 中的所有元素添加到 $T_1$ 中，然后将 $T_2$ 从森林中删去，否则，将 $T_1$ 中的所有元素添加到 $T_2$ 中，然后将 $T_1$ 从森林中删去。
+\end{itemize}
+请使用合适的方法给出由 MakeTree、Union 所组成的操作序列（序列长度为 $n$）在一个初始为空的红黑树森林上运行的最坏摊还时间的一个尽量紧确的渐近上界。（用 $O$ 记号表示）
+\end{examq}
+\begin{examans}
+采用聚合分析。对于每个元素，初始时，它所在的树大小为 $1$，当它第一次作为“小树”的成员被移动到“大树”后，它所在的树大小至少变为 $2$，以此类推，每次移动都至少使其所在的树大小翻倍，因此每个元素至多被移动了 $O(\lg n)$ 次。一共 $O(n)$ 个元素，每次移动用时 $O(\lg n)$，故序列总运行时间 $O\left(n\lg^2 n\right)$，即每次操作的最坏摊还代价为 $O\left(\lg^2 n\right)$。
+\end{examans}
+
+\item
+\begin{examq}
+候鸟越冬时自北向南迁徙（假设迁徙路径为直线，长度为 $n$ 公里），因路途遥远，需要在途中的树林进行休息（每次休息半天），以摄食补充体力。假设每两次休息间，候鸟至多能飞行 $y$ 公里（匀速飞行）。出发时，候鸟已经经过了充分休整。
+
+(a) 现已知路途中树林位置分布（共 $k$ 座树林，从近到远分别距离迁徙路径起点 $l_i$（$1\le i\le k$）公里），请设计候鸟的休息策略，以尽早完成迁徙；你的策略应当具有线性最坏时间复杂度。
+
+(b) 请证明 (a) 中给出的休息策略的最优性。
+\end{examq}
+\begin{examans}
+(a) 每次选取 $y$ 公里范围内，可以到达的最远树林进行休息；
+
+(b) 假设前述休息策略给出的休息点序列为 $g_1,g_2,\ldots,g_m$。而最优休息策略给出的休息点序列为 $o_1,o_2,\ldots,o_m$。因 $g_1$ 是第一次可以到达的最远休息点，所以 $o_2-g_1<o_2-o_1$，故可以用 $g_1$ 替换 $o_1$。因此，我们可以通过局部最优，来构造全局最优解。
+\end{examans}
+
+\item
+\begin{examq}
+请看下面的流网络图，根据 \textsc{Ford-Fulkerson} 方法求解该图从 $s$ 到 $t$ 的最大流（画出残存网络和网络流图，标明增广路径）。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\sffamily\bfseries}]
+\node[fnode] (s) at (0,2) {s};
+\node[fnode] (a) at (-2,0.6) {a};
+\node[fnode] (b) at (2,0.6) {b};
+\node[fnode] (t) at (0,-0.8) {t};
+\draw[fedge] (s) -- node[above left] {4/4} (a);
+\draw[fedge] (s) -- node[above right] {0/3} (b);
+\draw[fedge] (a) -- node[above] {2/2} (b);
+\draw[fedge] (a) -- node[below left] {2/4} (t);
+\draw[fedge] (b) -- node[below right] {2/2} (t);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+增广路径：$s\to b\to a\to t$。流量增加 $2$。
+\end{examans}
+
+\item
+\begin{examq}
+(a) 用自己的话简要描述你对 NP 问题、NPC 问题、NP-hard 问题的理解。
+
+(b) 判断以下命题正误并简要说明理由：若 $L_1,L_2$ 满足 $L_1\le_p L_2$ 且 $L_2\le_p L_1$，则 $L_1,L_2$ 要么都是 NP-hard 问题，要么都不是 NP-hard 问题。
+\end{examq}
+\begin{examans}
+(a) 问题定义：
+\begin{itemize}
+\item NP 问题指的是在多项式时间内可以被验证的问题。
+\item NP-hard 问题不一定是 NP 问题，但是所有 NP 问题都能在多项式时间内规约到该问题。
+\item NPC 问题具有两个性质：(1) NPC 问题是一个 NP 问题，(2) 所有的 NP 问题都可以在多项式时间内归约为 NPC 问题。
+\end{itemize}
+
+(b) 命题正确。否则，不妨设 $L_1\in\mathrm{NPH}$ 但 $L_2\notin\mathrm{NPH}$，那么 $\forall L\in\mathrm{NP}$，$L\le_p L_1$，又因为 $L_1\le_p L_2$，结合“$\le_p$”的传递性，知：$\forall L\in\mathrm{NP}$，$L\le_p L_2$，即 $L_2\in\mathrm{NPH}$，矛盾！
+\end{examans}
+\end{enumerate}
+
+\section*{三、综合题（根据题目要求写出解答过程；每题 15 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+\textbf{3SUM}
+
+给定三组整数列表 $a_1,\ldots,a_n$，$b_1,\ldots,b_n$，$c_1,\ldots,c_n$，判断是否存在 $i,j,k$ 使得 $a_i+b_j+c_k=0$，若存在，请给出一组解。
+
+(a) 请设计一个最坏时间复杂度尽可能优的算法解决题干中问题。
+
+(b) 假设列表中所有元素都在 $[-M,M]$ 的范围内（$M>n$）。设计一个最坏时间复杂度为 $O(M\log M)$ 的算法解决题干中问题。
+
+提示：第二问可能需要使用快速多项式乘法。
+\end{examq}
+\begin{examans}
+(a) $O(n^2\lg n)$ 方法：$\forall i,j$，直接计算 $a_i+b_j$。然后对第三个列表进行排序，会使用 $O(n\lg n)$ 次运算。最终，对在第一步中计算出来的每个和 $a_i+b_j$，我们进行二分搜索来判断 $-(a_i+b_j)$ 是否在第三个列表中。总的时间复杂度即 $O(n^2\lg n)$。
+
+$O(n^2)$ 方法：对前两个列表进行排序，然后遍历第三个列表，对每个 $c_k$，在前两个列表中使用双指针向内搜索法寻找 $a_i+b_j=-c_k$，每次搜索用时 $O(n)$。总用时 $O(n^2)$。
+
+(b) 首先，对三个列表进行排序。然后，将所有元素各加 $M$。此时问题转化为：对于递增非负整数数列 $a,b,c$，寻找 $i,j,k$ 使得 $a_i+b_j+c_k=3M$。令 $S$ 为 $a$-列表的元素集，$T$ 为 $b$-列表的元素集。构造多项式 $A(x)=\sum_{i\in S}x^i$，$B(x)=\sum_{j\in T}x^j$，$D(x)=A(x)B(x)$，则在 $D(x)$ 中，$x^p$ 前的系数为：$|\{i\in S,\ j\in T: i+j=p\}|$。使用 FFT 算法，计算 $D(x)$ 各项系数共用时 $O(M\lg M)$。遍历 $D(x)$ 中各非零项 $x^p$，在 $c$-列表中二分搜索寻找 $c_k=3M-p$。一旦找到了某个满足条件的 $c_k$，则遍历 $a$-列表各元素 $a_i$，在 $b$-列表中二分搜索寻找 $b_j=3M-c_k-a_i$，最终找到的 $(i,j,k)$ 即为一组解。最坏时间复杂度 $O(M\lg M)$。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{叠叠乐}
+
+(a) 在一次图书漂流活动中，小明需要将收集到的旧书叠起来以充分利用存储室的空间。为了保证叠起来的书保持稳定，要求上层书的尺寸（长宽分别为 $p\times q$）必须严格小于下层书的尺寸（长宽分别为 $r\times s$），即 $p<r$ 且 $q<s$。此外，为了便于统计书名和书的数量，所有书的书脊必须朝向同一面（即书的长宽不能调换）。现在已知有 $n$ 本旧书，它们的长宽分别为 $a_i\times b_i$（$1\le i\le n$，$a_i>b_i$），试设计最坏时间复杂度尽可能优的算法求这些书最多可能叠多少层。
+
+(b) 积木同样可以堆叠。不过，积木的尺寸有三个维度，分别是长、宽、高。每块积木都能够以任意方向进行堆叠（即可以选择任意一面作为底面，底面的长宽也可以调换）。为了保持稳定，要求上层积木的底面（尺寸为 $p\times q$）必须严格小于下层积木的顶面（尺寸为 $r\times s$），即 $p<r$ 且 $q<s$，或 $p<s$ 且 $q<r$。现在已知有 $n$ 种尺寸各异的积木（尺寸为 $a_i\times b_i\times c_i$（$1\le i\le n$）），每种尺寸的积木至少有三块，试设计最坏时间复杂度为 $O(n^2)$ 的算法求这些积木最多可能叠多高。
+\end{examq}
+\begin{examans}
+(a) 解法 1，同 (b)，只需要简化摆放方式为 $(a_i,b_i,1)$ 即可。时间复杂度为 $O(n^2)$。
+
+解法 2，基于二分查找的动态规划，时间复杂度为 $O(n\lg n)$。
+
+设 $f[j]$ 表示经过排序后的第二维度 $s$ 的前 $i$ 个元素可以组成的长度为 $j$ 的最长严格递增子序列的末尾元素的最小值，如果不存在长度为 $j$ 的最长严格递增子序列，对应的 $f$ 值无定义。在定义范围内，可以看出 $f$ 值是严格单调递增的，因为越长的子序列的末尾元素显然越大。
+
+在进行状态转移时，我们考虑当前的元素 $s_i$：
+\begin{itemize}
+\item 如果 $s_i$ 大于 $f$ 中的最大值，那么 $s_i$ 就可以接在 $f$ 中的最大值之后，形成一个长度更长的严格递增子序列；
+\item 否则我们找出 $f$ 中比 $r_i$ 严格小的最大的元素 $f[j_0]$，即 $f[j_0]<s_i\le f[j_0+1]$，那么 $s_i$ 可以接在 $f[j_0]$ 之后，形成一个长度为 $j_0+1$ 的严格递增子序列，因此需要对 $f[j_0]+1$ 进行更新：
+\[ f[j_0+1]=s_i \]
+我们可以在 $f$ 上进行二分查找，找出满足要求的 $j_0$。
+\end{itemize}
+\ExamErrata{“比 $r_i$ 严格小”疑为“比 $s_i$ 严格小”；“对 $f[j_0]+1$ 进行更新”疑为“对 $f[j_0+1]$ 进行更新”}
+
+在遍历所有的 $s_i$ 之后，$f$ 中最后一个有定义的元素的下标增加 $1$（下标从 $0$ 开始）即为最长严格递增子序列的长度。
+
+(b) 将每种积木的尺寸 $a_i,b_i,c_i$ 整理为 $x_i\le y_i\le z_i$ 的形式，并构造 3 种摆放方式 $(x_i,y_i,z_i)$、$(x_i,z_i,y_i)$ 和 $(y_i,z_i,x_i)$。（每种积木可能的摆放方式）（或者构造 6 种摆放方式）
+
+对所有摆放方式（共 $O(n)$ 种）按 $x,y,z$ 的字典顺序进行排序，时间复杂度为 $O(n\lg n)$。得到排序后的摆放方式序列 $\{P_i \mid P_i=(r_i,s_i,t_i)\}$。
+
+采用动态规划，求解以各个排列方式的积木为最底部的积木最大高度 $h(P_i)$。
+
+$h(P_1)=t_1$（$P_1$ 不能叠放在其他积木上，最大高度为自身高度 $t_1$）。积木 $P_i$ 只可能叠放在积木 $P_j$（$1\le j\le i-1$）下方（因为经过排序，后续积木的底面比积木 $P_i$ 长或宽），且要求 $r_i>r_j$ 且 $s_i>s_j$（前面的积木的底面至少有一个维度小于等于积木 $P_i$）。故有，通过动态规划，每次都选取使得积木塔尽可能高的排列方式：
+\[ h(P_i)=t_i+\max\,\{0\}\cup\{h(P_j) \mid 1\le j\le i-1,\ r_i>r_j,\ s_i>s_j\} \]
+求 $h(P_i)$ 的时间复杂度为 $O(n)$。共求 $O(n)$ 次，时间复杂度为 $O(n^2)$。
+
+最后对所有 $h(P_i)$ 求 $\max$，时间复杂度为 $O(n)$。
+
+总时间复杂度为 $O(n^2)$。
+\end{examans}
+\end{enumerate}
+
+\section*{四、附加题（根据题目要求写出解答过程；题目二选一，每题 10 分，共 10 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+\textbf{砸金蛋}
+
+在 LINKE 团队 2023 年年终师生交流会上，小牛参与了“砸金蛋”游戏。游戏规则如下：
+
+主持人拿出 $n$ 枚金蛋排成一排，每枚金蛋内有一张纸条，纸条上写有一个整数。金蛋内的数字满足以下条件：
+\begin{itemize}
+\item 相邻两枚金蛋内的数字之差恰好为 $1$
+\item 至少有一枚金蛋内的数字为 $0$
+\end{itemize}
+例如：$1,2,3,2,3,2,1,0,-1,-2,-1,0$ 即为一个合法的金蛋数字序列。
+
+游戏开始后，小牛可以砸开任意一个金蛋并查看其内的数字，如果数字是 $0$，则游戏结束，否则游戏继续，直到砸出的数字是 $0$ 为止。记游戏结束时剩余未砸开的金蛋数量为 $k$，则小牛可获得价值 $k$ 元的豪华奖品。
+
+请你帮助小牛设计一个具有最优常数渐近竞争比的确定性算法，以最大化小牛的收益。
+
+记金蛋数字序列为 $s$，$s$ 的长度（即金蛋个数）为 $\mathrm{len}(s)$，“常数渐近竞争比”指的是当金蛋数量充分大时，算法的竞争比趋于一个有限常数：
+\[ r_\infty=\lim_{n\to\infty}\left(\max_{\mathrm{len}(s)\ge n}\frac{\mathrm{OPT}(s)}{\mathrm{ALG}(s)}\right) \]
+$\mathrm{ALG}(s)$ 是你所设计的算法以 $s$ 为输入时，小牛获得的奖品价值；$\mathrm{OPT}(s)$ 是掌握完全信息的最优算法以 $s$ 为输入时，小牛获得的奖品价值，在此问题中，显然 $\mathrm{OPT}(s)=\mathrm{len}(s)-1$。
+
+算法设计、渐近竞争比计算、最优性证明占比分别为 2 分、2 分、6 分。
+\end{examq}
+\begin{examans}
+首先砸开第一个蛋，若为偶数，则之后依次砸开第 $3,5,7,\ldots$ 个金蛋，若为奇数，则之后依次砸开第 $2,4,6,\ldots$ 个金蛋。显然，当金蛋总数为 $n$ 时，至多砸开 $\left\lceil\frac{n+1}{2}\right\rceil$ 个蛋就能砸出 $0$，故：
+\begin{gather*}
+\max_{\mathrm{len}(s)=n}\frac{\mathrm{OPT}(s)}{\mathrm{ALG}(s)}=\frac{n-1}{n-\left\lceil\frac{n+1}{2}\right\rceil}=
+\begin{cases} 2, & n\text{ 为奇数}\\ \frac{2n-2}{n-2}, & n\text{ 为偶数}\end{cases}\\
+\max_{\mathrm{len}(s)\ge n}\frac{\mathrm{OPT}(s)}{\mathrm{ALG}(s)}=
+\begin{cases} \frac{2n-4}{n-3}, & n\text{ 为奇数}\\ \frac{2n-2}{n-2}, & n\text{ 为偶数}\end{cases}\\
+r_\infty=\lim_{n\to\infty}\left(\max_{\mathrm{len}(s)\ge n}\frac{\mathrm{OPT}(s)}{\mathrm{ALG}(s)}\right)=2
+\end{gather*}
+即上述算法是渐近 2-竞争的。以下证明不存在更优的算法：
+
+显然，若要达到更优的常数渐近竞争比，当金蛋数量充分大时，算法在任意一个输入实例上所砸开的金蛋数都必须小于金蛋总数的一半。
+
+令金蛋数量为 $2k$，考虑以下 $k$ 组输入：$s_1,s_2,\ldots,s_k$，满足：
+\[ s_i[j]=\begin{cases} 1, & j\text{ 为奇数}\\ 2, & j\text{ 为偶数且 } j\ne 2i\\ 0, & j=2i \end{cases} \]
+假设 $A^\star$ 是更优的算法，记这 $k$ 组输入中使得 $A^\star$ 砸开金蛋数最多的输入实例为 $s_m$，则 $s_m[2],s_m[4],\ldots,s_m[2k]$ 中一定有某个 $s_m[2p]$ 没被砸开。易验证，当 $A^\star$ 以 $s_p$ 作为输入时，需要比 $s_m$ 多砸开一个蛋，这与 $s_m$ 是砸开金蛋数最多的输入实例矛盾，因此更优的算法不存在。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{虫洞}
+
+公元 2233 年，人类发明了虫洞科技，小花作为首席算法顾问参与了银河系虫洞线路的规划设计。每个虫洞都是双向的，且可以建造在任意两颗行星之间。通过前期调研，小花已经获知了各行星对之间虫洞建造代价的具体数值，不仅如此，她还发现这些建造代价满足非负性与三角不等式，后者意味着：对于星球 $u,v,w$，在 $u,v$ 和 $v,w$ 之间各建造一个虫洞的代价一定不小于直接在 $u,w$ 之间建造虫洞的代价。
+
+行星分为两类，一类为宜居行星，一类为非宜居行星。小花希望组建一张至少包含了所有宜居行星的超光速星际交通网络，使得网络内任意两颗行星都能通过一条虫洞路径相连。请你帮助小花设计一个多项式时间 2-近似确定性算法，以最小化总建造代价。
+
+算法设计、近似比证明占比分别为 4 分、6 分。
+\end{examq}
+\begin{examans}
+该问题被称为“度量斯坦纳树问题”（Metric Steiner Tree Problem），其与最小生成树的不同在于：斯坦纳树可以包含图中的一些“非必要点”以进一步最小化边权之和。
+
+算法设计：在由所有宜居行星构成的子图上找出最小生成树。
+
+该算法显然是一个多项式时间确定性算法，为证明它是 2-近似的，只需证明以下引理：对于原图中任意一棵斯坦纳树 $T_s$，都能找到一棵宜居行星子图中的生成树 $T_p$，使得 $T_p$ 的边权和不超过 $T_s$ 边权和的 $2$ 倍。
+
+引理证明：将 $T_s$ 的每条边都变成双重边，然后任意选取一个顶点，从该点出发找一条欧拉回路 $T_e$（因为每条边都变成了双重边，因此每个顶点的度数都为偶数，因此 $T_e$ 一定存在）。在 $T_e$ 中将所有非宜居行星以及所有已经访问过的宜居行星跳过，即得到了 $T_p$（这样得到的 $T_p$ 事实上一定是链状的）。由边权的三角不等式，直接跳过一些中间节点一定比沿着 $T_e$ 上的边走更短，因此 $T_p$ 的边权和一定不大于 $T_e$ 的边权和，而 $T_e$ 的边权和为 $T_s$ 边权和的 $2$ 倍，这就证明了引理。
+\end{examans}
+\end{enumerate}
+\end{document}

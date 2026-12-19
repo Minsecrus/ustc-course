@@ -1,0 +1,444 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\newcommand{\OptFour}[4]{\par\noindent\begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}A. #1 & B. #2 & C. #3 & D. #4\end{tabular}\par}
+\newcommand{\OptTwo}[4]{\par\noindent\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}A. #1 & B. #2 \\ C. #3 & D. #4\end{tabular}\par}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2020 年秋季学期光学期末模拟试卷}
+
+可能用到的常数：$h = 6.626\times10^{-34}\,\mathrm{J\cdot s}$、$c = 3.0\times10^{8}\,\mathrm{m/s}$、$b = 2.8978\times10^{-3}\,\mathrm{m\cdot K}$
+
+\section*{一、单项选择题（本题共 10 小题，共 40 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+下列关于衍射的说法，正确的是（4 分）\hfill（\qquad）
+
+(1) 发生明显的衍射要求障碍物的尺度合适，太大会向散射过渡，太小会向直线传播过渡；
+
+(2) 惠更斯指出波的传播过程，就是次波中心不断地衍生出新的次波的过程；
+
+(3) 基尔霍夫指出互补屏衍射场的复振幅之和等于自由传播波场的复振幅；
+
+(4) 根据障碍物到光源和接收屏的距离可将衍射分为菲涅耳衍射和夫琅禾费衍射。
+\OptFour{(1)(2)}{(3)(4)}{(1)(3)}{(2)(4)}
+\end{examq}
+\begin{examans}
+D
+
+解析：(1) 发生明显的衍射要求障碍物的尺度合适，太大会向直线传播过渡，太小会向散射过渡；(3) 巴俾涅指出互补屏衍射场的复振幅之和等于自由传播波场的复振幅；故 (2)(4) 正确，选 D。
+\end{examans}
+
+\item
+\begin{examq}
+对于菲涅耳衍射，图样中心总是亮点的为（4 分）\hfill（\qquad）
+\OptFour{圆屏衍射}{圆孔衍射}{二者都是}{二者都不是}
+\end{examq}
+\begin{examans}
+A
+
+解析：圆孔衍射的中心由具体参数决定，明暗不定；圆屏衍射的中心总是亮点，故选 A。
+\end{examans}
+
+\item
+\begin{examq}
+单缝夫琅禾费衍射实验中，照明光波长为 $550\,\mathrm{nm}$，单缝宽度为 $10\,\mu\mathrm{m}$，则屏幕上显示的中央主极大的角宽度为（4 分）\hfill（\qquad）
+\OptFour{$0.55\,\mathrm{rad}$}{$0.055\,\mathrm{rad}$}{$0.11\,\mathrm{rad}$}{$1.1\,\mathrm{rad}$}
+\end{examq}
+\begin{examans}
+C
+
+解析：由单缝夫琅禾费衍射的公式，零级主极大的角宽度为
+\[
+\Delta\theta_0 = 2\frac{\lambda}{a} = 2\times\frac{550\times10^{-9}}{10\times10^{-6}} = 0.11\,\mathrm{rad}
+\]
+故选 C。
+\end{examans}
+
+\item
+\begin{examq}
+一望远镜的物镜半径为 $30\,\mathrm{cm}$，则该望远镜对波长 $600\,\mathrm{nm}$ 的光的最小分辨角为（4 分）\hfill（\qquad）
+\OptFour{$2.44\times10^{-6}\,\mathrm{rad}$}{$1.22\times10^{-6}\,\mathrm{rad}$}{$1.22\times10^{-5}\,\mathrm{rad}$}{$2.44\times10^{-5}\,\mathrm{rad}$}
+\end{examq}
+\begin{examans}
+B
+
+解析：由圆孔夫琅禾费衍射图样的 Airy 斑公式，最小分辨角为
+\[
+\Delta\theta_m = 1.22\frac{\lambda}{D} = 1.22\frac{\lambda}{2R} = 1.22\times\frac{600^{-9}}{30\times2\times10^{-2}} = 1.22\times10^{-6}\,\mathrm{rad}
+\]
+\ExamErrata{分子 $600^{-9}$ 疑为 $600\times10^{-9}$}
+故选 B。
+\end{examans}
+
+\item
+\begin{examq}
+对某一特定波长的垂直入射光，衍射光栅的屏幕上只能出现零级一级主极大，现欲使屏幕上出现更高级次的主极大，应该（4 分）\hfill（\qquad）
+\OptTwo{换一个光栅常数更小的光栅}{换一个光栅常数更大的光栅}{将光栅向靠近屏幕的方向移动}{将光栅向远离屏幕的方向移动}
+\end{examq}
+\begin{examans}
+B
+
+解析：由光栅方程 $d\sin\theta = j\lambda$，想让 $j$ 变大，在 $\lambda$ 不变的情况下，应该使 $d$ 变大，即换一个光栅常数更大的光栅，故选 B。
+\end{examans}
+
+\item
+\begin{examq}
+波长为 $587.0\,\mathrm{nm}$ 的钠黄光以 $40^\circ$ 角入射到方解石制成的波片上，该波片的光轴平行于晶体表面，且垂直于光的入射面。已知晶片厚 $2\,\mathrm{mm}$，方解石的折射率为 $n_o = 1.65$，$n_e = 1.50$，则出射后两束光间的垂直距离为（4 分）\hfill（\qquad）
+\OptFour{$39.19\,\mu\mathrm{m}$}{$119.06\,\mu\mathrm{m}$}{$59.53\,\mu\mathrm{m}$}{$78.38\,\mu\mathrm{m}$}
+\end{examq}
+\begin{examans}
+D
+
+解析：对于 o 光，$n_o\sin i_o = \sin40^\circ$；对于 e 光，$n_e\sin i_e = \sin40^\circ$，解得 $i_o = 22.93^\circ$，$i_e = 25.37^\circ$；因此出射后光线间隔为
+\[
+\Delta s = d(\tan i_e - \tan i_o)\cos40^\circ = 0.07838\,\mathrm{mm} = 78.38\,\mu\mathrm{m}
+\]
+故选 D。
+\end{examans}
+
+\item
+\begin{examq}
+下列有关晶体偏振器的说法正确的是（4 分）\hfill（\qquad）
+
+(1) Nicol 棱镜由方解石晶体制成，该晶体每一个平行四边形表面有一对约为 $102^\circ$ 和 $78^\circ$ 的角，光轴通过由 3 个 $102^\circ$ 钝角构成的顶点，并与 3 个表面成相等角度；
+
+(2) Glan-Thompson 棱镜由两块方解石的直角三棱镜组成，对于 o 光直接射出，对于 e 光会发生全反射；
+
+(3) Wollaston 棱镜由两块冰洲石的直角三棱镜粘合而成，第一镜中的 o 光进入第二镜时会变为 e 光，而第一镜中 e 光进入第二镜时会变为 o 光；
+
+(4) Rochon 棱镜由两块冰洲石的直角三棱镜粘合而成，第一镜中无双折射，只有 e 光，而第二镜中有双折射。
+\OptFour{(1)(2)}{(3)(4)}{(1)(3)}{(2)(4)}
+\end{examq}
+\begin{examans}
+C
+
+解析：(2) Glan-Thompson 棱镜由两块方解石的直角三棱镜组成，对于 o 光会发生全反射，对于 e 光直接射出；(4) Rochon 棱镜由两块冰洲石的直角三棱镜粘合而成，第一镜中无双折射，只有 o 光，而第二镜中有双折射；故 (1)(3) 正确，选 C。
+\end{examans}
+
+\item
+\begin{examq}
+现仅有一个偏振片，则下列四组偏振光无法区分的一组为（4 分）\hfill（\qquad）
+\OptTwo{部分偏振光和椭圆偏振光}{部分偏振光和自然光}{线偏振光和部分偏振光}{圆偏振光和椭圆偏振光}
+\end{examq}
+\begin{examans}
+A
+
+解析：部分偏振光和自然光、圆偏振光和椭圆偏振光都可以通过观察强度是否有变化来进行判断，线偏振光和部分偏振光可以通过观察是否消光来进行判断，故选 A。
+\end{examans}
+
+\item
+\begin{examq}
+波长为 $325.3\,\mathrm{nm}$ 和 $643.2\,\mathrm{nm}$ 的两条谱线的瑞利散射强度之比为（4 分）\hfill（\qquad）
+\OptFour{3.91}{15.28}{0.2258}{0.06545}
+\end{examq}
+\begin{examans}
+B
+
+解析：由于瑞利散射的强度与波长的 4 次方成反比，因此两条谱线散射强度之比为
+\[
+\left(\frac{1/325.3}{1/643.2}\right)^4 = 15.28
+\]
+故选 B。
+\end{examans}
+
+\item
+\begin{examq}
+某测温仪测的人体辐射的峰值波长为 $9.307\,\mu\mathrm{m}$，则这个人的体温为（4 分）\hfill（\qquad）
+\OptFour{$36.1^\circ\mathrm{C}$}{$36.8^\circ\mathrm{C}$}{$37.5^\circ\mathrm{C}$}{$38.2^\circ\mathrm{C}$}
+\end{examq}
+\begin{examans}
+D
+
+解析：由 Wien 位移公式，这个人的体温为
+\[
+T = \frac{b}{\lambda_m} = \frac{2.8978\times10^{-3}}{9.307\times10^{-6}} - 273.15 = 38.20^\circ\mathrm{C}
+\]
+故选 D。
+\end{examans}
+\end{enumerate}
+
+\section*{二、填空题（本题共 3 小题，第 1 小题 8 分，第 2 小题 4 分，第 3 小题 6 分，共 18 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+康普顿散射实验证明光子具有\underline{\hspace{2cm}}，经过散射后部分波长\underline{\hspace{2cm}}（填“变大”或“变小”或“不变”）；提出实物粒子也有波动性的假设的科学家是\underline{\hspace{2cm}}，用于验证他的假设的实验是\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+动量（2 分）；变大（2 分）；德布罗意（2 分）；电子衍射实验（2 分）。
+\end{examans}
+
+\item
+\begin{examq}
+定性简述黑体辐射实验中黑体辐射本领随温度和波长的变化规律：\underline{\hspace{6cm}}
+
+\underline{\hspace{\linewidth}}。
+\end{examq}
+\begin{examans}
+温度越高，黑体的辐射本领越大（2 分），且辐射本领的极大值所对应的波长变小（2 分）。
+\end{examans}
+
+\item
+\begin{examq}
+解释下列生活中的现象。
+
+\begin{tabular}{@{\quad}p{0.45\linewidth}l@{}}
+（1）在白昼可以看见明亮的天空 & \underline{\hspace{2.5cm}} \\
+（2）人眼看到的云是白色的 & \underline{\hspace{2.5cm}} \\
+（3）将一块方解石放在试卷上文字出现重影 & \underline{\hspace{2.5cm}}
+\end{tabular}
+\end{examq}
+\begin{examans}
+瑞利散射（2 分）；米氏散射（2 分）；晶体的双折射（2 分）。（前两问只写散射的得 1 分）
+\end{examans}
+\end{enumerate}
+
+\section*{三、（10 分）}
+
+\begin{examq}
+（1）在单缝夫琅禾费衍射实验中，已知 $\lambda_1 = 450\,\mathrm{nm}$ 和 $\lambda_2 = 650\,\mathrm{nm}$ 的两束光垂直入射，单缝宽度为 $0.1\,\mathrm{mm}$，透镜焦距为 $50\,\mathrm{cm}$，求两束光第一级衍射亮条纹中心之间的距离。（6 分）
+
+（2）如果使用光栅常数为 $0.01\,\mathrm{mm}$ 的光栅代替单缝，其他条件均不变，此时两束光第一级主极大之间的距离。（4 分）
+\end{examq}
+\begin{examans}
+\textbf{【计算题给分规则】}计算题步骤中后面括号里的为写到该步骤得到的累积分数，以每一小问为基本单位。若该小问结果正确，前述步骤基本完整该小问即得满分，步骤不完整酌情扣分；若该小问结果错误，根据步骤完整度给分，当步骤完整时仅扣结果分，步骤不完整按照“找对不找错”的原则给分。
+
+（1）由单缝夫琅禾费衍射公式
+\[
+\frac{\pi a}{\lambda}\sin\theta = \frac{2j+1}{2}\pi
+\]
+取 $j = 1$，得
+\begin{align*}
+a\sin\theta_1 &= \frac{2j+1}{2}\lambda_1 = \frac{3}{2}\lambda_1 \\
+a\sin\theta_2 &= \frac{2j+1}{2}\lambda_2 = \frac{3}{2}\lambda_2 \tag*{(2 分)}\\
+\tan\theta_1 = \frac{x_1}{f} &\qquad \tan\theta_2 = \frac{x_2}{f} \tag*{(3 分)}
+\end{align*}
+由于 $\theta$ 很小，因此
+\[
+\sin\theta_1 \approx \tan\theta_1 \qquad \sin\theta_2 \approx \tan\theta_2
+\]
+因此
+\begin{gather*}
+x_1 = \frac{3}{2}\frac{f\lambda_1}{a} \qquad x_2 = \frac{3}{2}\frac{f\lambda_2}{a} \tag*{(4 分)}\\
+\Delta x = x_2 - x_1 = \frac{3}{2}\frac{f\Delta\lambda}{a} = \frac{3}{2}\times\frac{50\,\mathrm{cm}\times(650-450)\,\mathrm{nm}}{0.01\,\mathrm{cm}} = 1.5\,\mathrm{mm} \tag*{(6 分)}
+\end{gather*}
+
+（2）由光栅方程
+\[
+d\sin\theta = j\lambda
+\]
+取 $j = 1$，得
+\begin{gather*}
+d\sin\theta_1 = j\lambda_1 = \lambda_1 \qquad d\sin\theta_2 = j\lambda_2 = \lambda_2 \tag*{(8 分)}
+\end{gather*}
+由于 $\theta$ 很小，因此
+\[
+\sin\theta \approx \tan\theta = \frac{x}{f}
+\]
+因此
+\begin{gather*}
+\Delta x = x_2 - x_1 = \frac{f\Delta\lambda}{d} = \frac{50\,\mathrm{cm}\times(650-450)\,\mathrm{nm}}{0.001\,\mathrm{cm}} = 1\,\mathrm{cm} \tag*{(10 分)}
+\end{gather*}
+\end{examans}
+
+\section*{四、（10 分）}
+
+\begin{examq}
+在光电效应实验中，电子从逸出功为 $4.08\,\mathrm{eV}$ 的 Na 表面逸出。
+
+（1）计算该金属的截止频率和截止波长。（4 分）
+
+（2）现在分别用波长为 $200\,\mathrm{nm}$ 和 $400\,\mathrm{nm}$ 的光照射在金属上，判断是否会发生光电效应。如果能，计算出射电子的初动能；如果不能，请说明理由。（6 分）
+\end{examq}
+\begin{examans}
+（1）由 Einstein 光电效应方程
+\begin{gather*}
+h\nu = \frac{1}{2}mv^2 + W \tag*{(2 分)}
+\end{gather*}
+$v = 0$ 时，可计算截止频率和截止波长
+\begin{gather*}
+\nu_0 = \frac{W}{h} = \frac{4.08\times1.6\times10^{-19}}{6.626\times10^{-34}} = 9.85\times10^{14}\,\mathrm{Hz} \tag*{(3 分)}\\
+\lambda_0 = \frac{c}{\nu} = \frac{3\times10^{8}}{9.85\times10^{14}} = 3.0457\times10^{-7}\,\mathrm{m} = 304.57\,\mathrm{nm} \tag*{(4 分)}
+\end{gather*}
+
+（2）当入射光的频率大于截止频率时才会发生光电效应，由截止波长 $\lambda_0$ 为 $304.57\,\mathrm{nm}$，因此当截止波长小于 $\lambda_0$ 时才会发生光电效应，因此 $400\,\mathrm{nm}$ 的光照射在金属上不会发生光电效应，$200\,\mathrm{nm}$ 的光照射在金属上会发生光电效应。\hfill(7 分)
+
+对 $200\,\mathrm{nm}$ 的光而言，有
+\begin{gather*}
+h\frac{c}{\lambda} = E + W \tag*{(8 分)}
+\end{gather*}
+\begin{multline*}
+E = \frac{hc}{\lambda} - W = \frac{6.626\times10^{-34}\times3\times10^{8}}{200\times10^{-9}} - 4.08\times1.6\times10^{-19}\\
+= 3.411\times10^{-19}\,\mathrm{J} = 2.13\,\mathrm{eV} \tag*{(10 分)}
+\end{multline*}
+注：结果为 $3.411\times10^{-19}\,\mathrm{J}$ 或 $2.13\,\mathrm{eV}$ 都算正确，对 $400\,\mathrm{nm}$ 计算出 $E < 0$ 从而得到不会发生光电效应也算正确。
+\end{examans}
+
+\section*{五、（8 分）}
+
+\begin{examq}
+现有一束自然光和线偏振光组合而成的混合光通过偏振片，实验发现改变偏振片的取向透射光的光强可以变化 7 倍。试求入射光中两种光的光强占总入射光强的比例。
+\end{examq}
+\begin{examans}
+设入射光的光强为 $I_0$，其中自然光的光强为 $I_1$，线偏光的光强为 $I_2$，因此有 $I_0 = I_1 + I_2$。由马吕斯定律，该光束透过偏振片之后的光强为
+\begin{gather*}
+I = \frac{1}{2}I_1 + I_2\cos^2\alpha \tag*{(2 分)}
+\end{gather*}
+当 $\alpha = 0$ 时，$I$ 最大，为
+\begin{gather*}
+I_{\max} = \frac{1}{2}I_1 + I_2 \tag*{(4 分)}
+\end{gather*}
+当 $\alpha = \dfrac{\pi}{2}$ 时，$I$ 最小，为
+\begin{gather*}
+I_{\min} = \frac{1}{2}I_1 \tag*{(6 分)}\\
+I_{\max} = 7I_{\min}\\
+\frac{1}{2}I_1 + I_2 = \frac{7}{2}I_1\\
+I_2 = 3I_1 \tag*{(7 分)}
+\end{gather*}
+因此自然光占比 25\%，线偏光占比 75\%。\hfill(8 分)
+\end{examans}
+
+\section*{六、（14 分）}
+
+\begin{examq}
+一波长为 $600\,\mathrm{nm}$ 的单色光垂直入射到一衍射光栅上，已知第三级亮条纹出现在 $\sin\theta = 0.30$ 处，第四级发生缺级。求：
+
+（1）光栅常数；（4 分）
+
+（2）光栅上狭缝的最小宽度；（4 分）
+
+（3）在 $-90^\circ < \theta < 90^\circ$ 的范围内实际能够看到的全部级数。（6 分）
+\end{examq}
+\begin{examans}
+（1）由光栅方程
+\begin{gather*}
+d\sin\theta = j\lambda \tag*{(2 分)}\\
+d = \frac{j\lambda}{\sin\theta} = \frac{3\times600\,\mathrm{nm}}{0.30} = 6000\,\mathrm{nm} = 6\,\mu\mathrm{m} \tag*{(4 分)}
+\end{gather*}
+
+（2）由于第四级衍射条纹缺级，因此有
+\begin{gather*}
+\begin{cases}
+d\sin\varphi = 4\lambda\\
+a\sin\varphi = 2k\dfrac{\lambda}{2}
+\end{cases} \tag*{(6 分)}\\
+a = \frac{d}{4}k = 1.5k\,(\mu\mathrm{m}) \tag*{(7 分)}
+\end{gather*}
+因此，当 $k = 1$ 时，$a_{\min} = 1.5\,\mu\mathrm{m}$。\hfill(8 分)
+
+（3）由（1），$d\sin\theta = j\lambda$，有
+\begin{gather*}
+j = \frac{d\sin\theta}{\lambda} \tag*{(10 分)}
+\end{gather*}
+当 $\theta = \dfrac{\pi}{2}$ 时
+\begin{gather*}
+j = \frac{d}{\lambda} = \frac{6\,\mu\mathrm{m}}{600\,\mathrm{nm}} = 10 \tag*{(12 分)}
+\end{gather*}
+因此在 $-90^\circ < \theta < 90^\circ$ 范围内能看到 $k = 0, \pm1, \pm2, \pm3, \pm5, \pm6, \pm7, \pm9$，共 15 级条纹。\hfill(14 分)
+
+注：未考虑缺级多写能看到 $\pm4$ 和 $\pm8$ 级条纹的扣 2 分，除正确答案多写了 $\pm10$ 级条纹的扣 1 分，只写正号没写负号的扣 1 分。
+\end{examans}
+
+\end{document}

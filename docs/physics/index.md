@@ -4,11 +4,11 @@
 
 | 课程 | 试卷数 | 年份范围 |
 | :--- | :---: | :---: |
-| [原子物理](/physics/atomic-physics/) | 12 | 2004–2026 |
-| [电磁学（A/B/C/H）](/physics/electromagnetism/) | 3 | 2021–2026 |
-| [力学（A/B/H）](/physics/mechanics/) | 4 | 2020–2024 |
-| [光学](/physics/optics/) | 9 | 2006–2026 |
-| [热学](/physics/thermal-physics/) | 11 | 2004–2015 |
+| [原子物理](/physics/atomic-physics/) | 19 | 2004–2026 |
+| [电磁学（A/B/C/H）](/physics/electromagnetism/) | 27 | 2017–2026 |
+| [力学（A/B/H）](/physics/mechanics/) | 35 | 2006–2026 |
+| [光学](/physics/optics/) | 14 | 2006–2026 |
+| [热学](/physics/thermal-physics/) | 20 | 2004–2026 |
 
 ## 四大力学
 

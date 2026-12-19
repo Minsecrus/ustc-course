@@ -1,0 +1,388 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{automata}
+\tikzset{dfa/.style={>=Stealth,node distance=2.2cm,every state/.style={minimum size=8mm,inner sep=0pt},auto,initial text=}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2020 年春季学期编译原理 B 期末试卷（A 卷）}
+
+\begin{enumerate}[label=\arabic*.,itemsep=10pt]
+\item
+\begin{examq}
+在字母表 $\Sigma=\{0,1\}$ 上，
+\begin{enumerate}[label=\alph*)]
+\item 手工构造识别语言“以 00 结尾的串”的 NFA，且非 DFA。
+\item 手工构造识别 a）中语言的最简 DFA。
+\item 构造识别 a）中语言的正规式。
+\item 手工构造识别语言：能被 3 整除的二进制数（不含空串）的最简 DFA。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+a）（4 分）
+\begin{center}
+\begin{tikzpicture}[dfa]
+\node[state,initial] (a0) {0};
+\node[state,right=of a0] (a1) {1};
+\node[state,accepting,right=of a1] (a2) {2};
+\path[->] (a0) edge[loop above] node {0, 1} ()
+  (a0) edge node {0} (a1)
+  (a1) edge node {0} (a2);
+\end{tikzpicture}
+\end{center}
+
+b）（4 分）
+\begin{center}
+\begin{tikzpicture}[dfa]
+\node[state,initial] (b0) {0};
+\node[state,right=of b0] (b1) {1};
+\node[state,accepting,right=of b1] (b2) {0};
+\path[->] (b0) edge[loop above] node {1} ()
+  (b0) edge node {0} (b1)
+  (b1) edge[bend right=45,swap] node {1} (b0)
+  (b1) edge node {0} (b2)
+  (b2) edge[loop above] node {0} ()
+  (b2) edge[bend left=40] node {1} (b0);
+\end{tikzpicture}
+\end{center}
+\ExamNote{原图中第三个（接受）状态的标号即为“0”}
+
+c）$(0|1)^*00$（4 分）
+
+d）（3 分）
+\begin{center}
+\begin{tikzpicture}[dfa]
+\node[state,initial] (d0) {0};
+\node[state,right=of d0] (d1) {1};
+\node[state,right=of d1] (d2) {2};
+\node[state,accepting,right=2.6cm of d2] (d3) {3};
+\path[->] (d0) edge node {1} (d1)
+  (d0) edge[bend right=30,swap] node {0} (d3)
+  (d1) edge node {0} (d2)
+  (d1) edge[bend right=15,swap] node[pos=0.3] {1} (d3)
+  (d2) edge[bend right=45,swap] node {0} (d1)
+  (d2) edge[loop above] node {1} ()
+  (d3) edge[loop above] node {0} ()
+  (d3) edge[bend right=50,swap] node {1} (d1);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+根据以下递归下降的预测分析函数伪代码（其中，带引号的都表示终结符），
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{verbatim}
+void S() {
+    if (lookahead=='for') {
+        L(); S(); } }
+void L() {
+    if (lookahead=='for') {
+        match ('for'); E(); S();
+        match('next'); }
+    else error();}
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{verbatim}
+void E() {
+    if (lookahead=='id') {
+        match ('id'); match('=');
+        match('num'); match('to');
+        match('num');}
+    else error();}
+\end{verbatim}
+\end{minipage}
+\begin{enumerate}[label=\alph*)]
+\item 写出对应的文法。
+\item 写出所有非终结符的 first 集合与 follow 集合。
+\item 构造该文法的 LL(1) 预测分析表。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+a)
+\begin{align*}
+S&\to LS\mid\varepsilon\\
+L&\to \mathbf{for}\ E\ S\ \mathbf{next}\\
+E&\to \mathbf{id} = \mathbf{num}\ \mathbf{to}\ \mathbf{num} \qquad\text{（4 分）}
+\end{align*}
+
+b)
+\begin{gather*}
+\mathrm{first}(S)=\{\mathbf{for},\varepsilon\},\quad \mathrm{follow}(S)=\{\mathbf{next},\$\}\\
+\mathrm{first}(L)=\{\mathbf{for}\},\quad \mathrm{follow}(L)=\{\mathbf{for},\mathbf{next},\$\}\\
+\mathrm{first}(E)=\{\mathbf{id}\},\quad \mathrm{follow}(E)=\{\mathbf{for},\mathbf{next}\}\qquad\text{（6 分）}
+\end{gather*}
+
+c)
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \textbf{for} & \textbf{next} & \textbf{id} & $=$ $|$ \textbf{num} $|$ \textbf{to} & $\$$\\ \hline
+$S$ & $S\to LS$ & $S\to\varepsilon$ & & & $S\to\varepsilon$\\ \hline
+$L$ & $L\to\mathbf{for}\ E\ S\ \mathbf{next}$ & & & & \\ \hline
+$E$ & & & $E\to\mathbf{id}=\mathbf{num}\ \mathbf{to}\ \mathbf{num}$ & & \\ \hline
+\end{tabular}
+\end{center}
+（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+为 $\{0,1\}$ 构成的能被 2 整除的非空二进制串，
+\begin{enumerate}[label=\alph*)]
+\item 编写一个 LR 文法。（最好是 SLR 文法）
+\item 为该文法编写一个语法制导定义，判断该二进制串是否能够被 4 整除。
+\item 为该文法编写一个语法制导定义，判断该二进制串是否能够被 8 整除。
+\item 如果你编写的是 SLR 文法，请写出项目集，并构造 SLR 分析表；如果你编写的不是 SLR 文法，请找出其中的移进-规约和规约-规约冲突（如果有的话）。
+\end{enumerate}
+提醒：0 是可以被 4 和 8 整除的。（20 分）
+\end{examq}
+\begin{examans}
+a) SLR 文法：$S\to L0$；\ $L\to L1\mid L0\mid\varepsilon$\qquad（5 分）
+
+b)
+\begin{flalign*}
+&L\to L1\mid\varepsilon\quad\{L.len=0;\}&\\
+&L\to L_10\quad\{L.len=L_1.len+1\}&\\
+&S\to L0\quad\{\text{if }(L.len\ge1)\ \text{print(“能被 4 整除”); else print(“不能被 4 整除”);}\}&
+\end{flalign*}
+（5 分）
+
+c)
+\begin{flalign*}
+&L\to L1\mid\varepsilon\quad\{L.len=0;\}&\\
+&L\to L_10\quad\{L.len=L_1.len+1\}&\\
+&S\to L0\quad\{\text{if }(L.len\ge2)\ \text{print(“能被 8 整除”); else print(“不能被 8 整除”);}\}&
+\end{flalign*}
+（5 分）
+
+d) $S'\to S$；\ $S\to L0$；\ $L\to L1\mid L0\mid\varepsilon$
+
+\begin{tabular}{@{}p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}@{}}
+$I_0$: & $I_1$: & $I_3$:\\
+$S'\to\cdot S$ & $S'\to S\cdot$ & $S\to L0\cdot$\\
+$S\to\cdot L0$ & $I_2$: & $L\to L0\cdot$\\
+$L\to\cdot L1$ & $S\to L\cdot 0$ & $I_4$:\\
+$L\to\cdot L0$ & $L\to L\cdot 1$ & $L\to L1\cdot$\\
+$L\to\cdot$ & $L\to L\cdot 0$ &
+\end{tabular}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & 0 & 1 & $\$$ & $S$ & $L$\\ \hline
+0 & r, $L\to\varepsilon$ & r, $L\to\varepsilon$ & & 1 & 2\\ \hline
+1 & & & acc & & \\ \hline
+2 & s3 & s4 & & & \\ \hline
+3 & r, $L\to L0$ & r, $L\to L0$ & r, $S\to L0$ & & \\ \hline
+4 & r, $L\to L1$ & r, $L\to L1$ & & & \\ \hline
+\end{tabular}
+\end{center}
+（5 分）
+\end{examans}
+
+\item
+\begin{examq}
+简要说明什么是类型化语言？什么是类型检查？请列举类型化语言的优点（不少于 3 条）。（10 分）
+\end{examq}
+\begin{examans}
+类型化语言是为每种运算的各运算对象和运算结果都定义了所允许的类型的语言。（2 分）
+
+类型检查是检查程序中运算对象和运算结果是否符合类型系统定义，发现类型错误。（2 分）
+
+优点是：编译时尽早发现错误；程序多模块可以相互独立的开发；更有效地安排空间和访问方式。（6 分）
+\end{examans}
+
+\item
+\begin{examq}
+访问链记录的是什么？用途是什么？C 语言为什么没有访问链？控制链记录的是什么？作用是什么？C 语言为什么需要控制链？（10 分）
+\end{examq}
+\begin{examans}
+访问链记录了名字作用域覆盖到本函数/过程的函数/过程的活动记录在活动记录栈中的位置，以便访问它们的名字。（3 分）
+
+C 语言只有全局变量和局部变量之分。在函数内只能访问本活动记录的名字和全局的名字，因此不需要访问链。（2 分）
+
+控制链用于记录调用本函数/过程的上一级函数/过程的活动记录基地址，以便函数/过程返回时恢复基地址。（3 分）
+
+C 语言支持函数间调用，因此需要控制链来恢复活动记录栈中的基地址。（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+程序片段 \verb|int i=1; printf("%d, %d, %d, %d, ", i++, i++, i=2, i); printf("%d", i);| 在某编译环境下的执行结果为 \texttt{2, 2, 2, 1, 4}。请分析该编译器可能采取了什么策略，导致了这个结果？（10 分）
+\end{examq}
+\begin{examans}
+该编译器计算实参时，按照从右到左的顺序执行，导致第一个 printf 语句的后两个显示结果为 2，1，并且 i 的值改为了 2。在处理 ++ 运算时，先取值，后运算，而该运算延迟到了 printf 函数执行之后才进行。因此第一个 printf 语句的前两个 i++ 的取值均取为 2。在 printf 函数后，两次 ++ 执行，i 的值改为 4。因此第二个 printf 语句的结果为 4。
+\end{examans}
+
+\item
+\begin{examq}
+在代码生成过程中，需要维护寄存器描述和名字的地址描述。请问，什么是寄存器描述？什么是名字的地址描述？它们是如何发挥作用的？（10 分）
+\end{examq}
+\begin{examans}
+寄存器描述记录了每个寄存器当中保存了哪些名字的值。（3 分）
+
+名字的地址描述记录了每个名字的值可以在哪些位置找到。（3 分）
+
+生成目标代码时，可以通过名字的地址描述找到适合取值的地址，通过寄存器描述来优化分配寄存器，来提高所生成代码的执行效率。（4 分）
+\end{examans}
+
+\item
+\begin{examq}
+有以下中间代码，该段代码之前已对 i 进行了赋值，之后仅变量 d 保持活跃。
+
+\begin{minipage}[t]{0.4\textwidth}
+\begin{verbatim}
+    j=4
+    k=50
+    d=0
+L1: t1=j*i
+    if t1>k goto L2
+    t2=d+t1
+\end{verbatim}
+\end{minipage}
+\begin{minipage}[t]{0.4\textwidth}
+\begin{verbatim}
+    d=t2
+    t3=i+1
+    i=t3
+    goto L1
+L2:
+\end{verbatim}
+\end{minipage}
+\begin{enumerate}[label=\alph*)]
+\item 划分程序块，并画出程序流图。
+\item 手工优化该代码。（10 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\par\noindent\begin{minipage}[t]{0.5\textwidth}
+a)
+
+\begin{tikzpicture}[>=Stealth,blk/.style={draw,align=center,font=\ttfamily\small,minimum width=2.6cm,inner sep=3pt}]
+\node[blk] (B1) at (0,0) {j=4\\k=50\\d=0};
+\node[blk,below=0.6cm of B1] (B2) {t1=j*i\\if t1>k goto B4};
+\node[blk,below=0.6cm of B2] (B3) {t2=d+t1\\d=t2\\t3=i+1\\i=t3};
+\foreach \b in {B1,B2,B3} \node[left=0.05cm,font=\small\bfseries] at (\b.west) {\b};
+\node[font=\small\bfseries,anchor=west] (B4) at ($(B2.south east)+(0.9,-0.2)$) {B4};
+\draw[->] (B1) -- (B2);
+\draw[->] (B2) -- (B3);
+\draw[->] ([xshift=0.6cm]B2.south) |- (B4.west);
+\draw[->] (B3.south) -- ++(0,-0.3) -- ++(-2.4,0) |- ([xshift=-0.5cm,yshift=0.25cm]B2.north) -- ([xshift=-0.5cm]B2.north);
+\end{tikzpicture}
+
+（5 分）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+b)
+\begin{verbatim}
+    t1=4*i
+    d=0
+L1: if t1>50 goto L2
+    d=d+t1
+    t1= t1+4
+    goto L1
+L2:
+\end{verbatim}
+（5 分）
+\end{minipage}
+\end{examans}
+\end{enumerate}
+\end{document}

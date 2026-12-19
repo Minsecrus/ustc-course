@@ -1,0 +1,337 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}{\underline{\hspace{2cm}}}
+\newcommand{\nm}{\,\mathrm{nm}}
+
+\begin{document}
+\ExamTitle{2024 年秋季学期光学（A）期末试卷}
+
+\begin{enumerate}[label=\arabic*.]
+\item 空气中光的折射率取近似为 $1$，真空中光速约为 $3\times10^{8}\,\mathrm{m/s}$；
+\item 计算保留四位有效数字.
+\end{enumerate}
+
+\section*{一、选择题（单选，每题 3 分，共 15 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+从同一光源分振幅得到的两列频率相同、振幅相同、相位差稳定的平面波，它们的偏振分别被半波片或四分之一波片改变后，进行干涉，干涉条纹可见度为 0. 若其中一列波为左旋圆偏振，另外一列波的偏振为 \blank.
+
+\makebox[0.25\linewidth][l]{A. 线偏振}\makebox[0.25\linewidth][l]{B. 椭圆偏振}\makebox[0.25\linewidth][l]{C. 右旋圆偏振}D. 自然光
+\end{examq}
+
+\item
+\begin{examq}
+单色平面波正入射狭缝在透镜的焦面上形成衍射图案，当狭缝宽度扩大两倍并向上平移，零级衍射光斑中心的光强变为原来的 \blank 倍、位置 \blank.
+
+\makebox[0.25\linewidth][l]{A. 2，不变}\makebox[0.25\linewidth][l]{B. 2，向下移动}\makebox[0.25\linewidth][l]{C. 4，不变}D. 4，向下移动
+\end{examq}
+
+\item
+\begin{examq}
+自然光经过下面 \blank 个光学器件或者物理过程后有可能变成线偏振光：
+\begin{enumerate}[label=（\arabic*）]
+\item 两种各向同性介质表面的反射光；
+\item 两种各向同性介质表面的折射光；
+\item 正入射半波片的透射光；
+\item 不均匀介质的散射光；
+\item 经过单缝后的衍射光.
+\end{enumerate}
+
+\makebox[0.25\linewidth][l]{A. 1}\makebox[0.25\linewidth][l]{B. 2}\makebox[0.25\linewidth][l]{C. 3}D. 4
+\end{examq}
+
+\item
+\begin{examq}
+诗词“白云飘，袅绕青烟上九霄，斜阳无限好，红霞一抹任逍遥”中的绚丽色彩主要是白光受到散射形成的，其中散射类型相同的是 \blank.
+
+\makebox[0.25\linewidth][l]{A. 白云、青烟}\makebox[0.25\linewidth][l]{B. 白云、红霞}\makebox[0.25\linewidth][l]{C. 青烟、红霞}D. 白云、青烟、红霞
+\end{examq}
+
+\item
+\begin{examq}
+下列关于激光器的描述中错误的是（\qquad）
+\begin{enumerate}[label=\Alph*.]
+\item 激光器的主要组成部分是泵浦源，激活介质和谐振腔
+\item 实际情况中达到粒子数反转通常需要寿命较长的亚稳态存在
+\item 实际激光系统中通常使用二能级系统达到粒子数反转
+\item 激活介质和谐振腔都可以对激光的谱线宽度造成影响
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（每题 3 分，共 18 分）}
+\begin{enumerate}[label=\arabic*.,start=6]
+\item
+\begin{examq}
+波长 $\lambda=500\nm$ 的两列平面波发生干涉，波矢分别为 $\bm{k}_1=k_0(0.01,0.02,0.99975)$ 和 $\bm{k}_2=(-0.01,0.02,0.99960)$\ExamErrata{$\bm k_2$ 疑漏写因子 $k_0$}，$k=\dfrac{2\pi}{\lambda}$. 已知有个微小物体运动方向为 $(0.6,0.8,0)$，在 0.1 秒内接收到 10000 次该物体反射亮条纹的光信号，物体运动速度大小为 \blank.
+\end{examq}
+
+\item
+\begin{examq}
+杨氏双缝干涉实验装置中，中心波长为 $600\nm$ 的扩展光源依次经过宽度为 $a$ 的狭缝 $\mathrm{S}_0$ 和间距为 $d=0.5\,\mathrm{mm}$ 的双缝在观察屏上形成干涉条纹，其中单缝到双缝之间距离为 $20\,\mathrm{cm}$，双缝和观察屏之间距离为 $2\,\mathrm{m}$，求条纹间距 \blank mm；随着缝宽 $a$ 的增加，干涉条纹反衬度下降，条纹第一次完全消失的时候，缝宽 $a$ 为 \blank mm.
+\end{examq}
+
+\item
+\begin{examq}
+牛顿环干涉条纹来源于平凸镜和地面玻璃\ExamErrata{疑为“平面玻璃”}之间空气隙形成的等厚干涉，已知透镜曲率半径 $R=2\,\mathrm{m}$，第 $j$ 级暗纹直径 $d_j=3\,\mathrm{mm}$，第 $j+4$ 级暗纹直径 $d_{j+4}=5\,\mathrm{mm}$. 则波长为 \blank mm. 按压凸透镜使得玻璃板和透镜接触更加紧密，条纹移动方向为 \blank. 如果换成白光照明，同一级亮纹中 \blank（红/紫）色靠近中心.
+\end{examq}
+
+\item
+\begin{examq}
+人眼的瞳孔直径大约 $5\nm$\ExamErrata{疑为 $5\,\mathrm{mm}$}，将眼球等效为焦距约 $2\,\mathrm{cm}$ 的薄透镜，人眼观测发光平均波长 $550\nm$ 的两颗恒星：太阳直径约为 $1.4\times10^{9}\,\mathrm{m}$，距离地球约为 $1.5\times10^{11}\,\mathrm{m}$，视网膜上太阳像直径为 \blank $\mu$m；另外一颗恒星直径大约是太阳的十倍，到地球的距离为太阳到地球的一万倍，视网膜上该恒星像的直径为 \blank $\mu$m.
+\end{examq}
+
+\item
+\begin{examq}
+方解石为单轴晶体，在光波长 $546\nm$ 处，o 光折射率和 e 光主折射率分别为 $n_o=1.662$，$n_e=1.488$. 方解石用于制作波长 $546\nm$ 的半波片，晶体光轴应 \blank 波片表面，最薄厚度是 \blank $\mu$m. 波长 $546\nm$ 自然光强度 $I_0$，正入射透振方向正交的两个偏振片，在偏振片间插入该半波片后，初始出射光强为 0，转动波片光轴，出射光强逐渐增加到 $\dfrac{I_0}{8}$，则光轴转过的角度为 \blank.
+\end{examq}
+
+\item
+\begin{examq}
+区分部分偏振光和椭圆偏振光的方法为：\blank.
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题}
+\begin{enumerate}[label=\arabic*.,start=12]
+\item
+\begin{examq}
+（12 分）一个烧杯内水深 $4\,\mathrm{cm}$，杯底有一枚硬币，在水面上方置一焦距为 $30\,\mathrm{cm}$ 的薄透镜，硬币中心位于透镜光轴上，若透镜上方的观察者通过透镜观察到硬币的像就在原处，求透镜应置于距水面多高的位置.（水的折射率为 $\dfrac43$.）
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）\ExamErrata{各小问分值之和为 $3+6+6=15$ 分，与题首 12 分不符}如图，一束中心波长为 $795\nm$、功率为 $P_0$ 的自然光从空气正入射装有水的玻璃皿中，已知空气折射率为 1，玻璃折射率为 1.5，水折射率为 1.33.
+
+已知正入射时振幅反射率和折射率的菲涅耳公式为：
+\[
+\tilde r_p=\frac{n_2-n_1}{n_2+n_1}=-\tilde r_s,\qquad \tilde t_p=\tilde t_s=\frac{2n_1}{n_2+n_1}
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求水中光功率；（3 分）
+\item 为了增加水中光功率，可以在玻璃外壁和内壁镀单层增透膜. 假设镀膜材料折射率为 1.2，求外壁和内壁的增透膜最小厚度；（6 分）
+\item 推导光在薄膜内多次干涉后的光强透射率，并据此计算镀了（2）中设计的两层增透膜后，水中的光功率.（6 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,-1.6) rectangle (1.1,1.6);
+\draw[-{Stealth[length=4pt]}] (-1.5,0) -- (0,0);
+\draw[-{Stealth[length=4pt]}] (0,0) -- (1.1,0);
+\draw[-{Stealth[length=4pt]}] (1.1,0) -- (2.6,0);
+\node[above,font=\small] at (-0.75,0) {空气};
+\node[above,font=\small] at (0.55,0) {玻璃};
+\node[above,font=\small] at (1.8,0) {水};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）菲涅耳圆孔衍射实验如图所示，波长 $500\nm$ 的点光源 S 和观测点 P 在轴上，圆孔直径 $D=2\,\mathrm{mm}$，光源 $S$ 到圆孔边缘距离 $R=1\,\mathrm{m}$，$\mathrm{B}_0$ 在轴上，且 $|\mathrm{SB}_0|=R$，P 到 $\mathrm{B}_0$ 的距离为 $b=1\,\mathrm{m}$. 圆孔不在，光自由传播到 P 点时光强为 $I_0$.
+\begin{enumerate}[label=（\arabic*）]
+\item 求圆孔包含了多少个半波带以及 P 点的光强；（4 分，提示半波带方程为 $\dfrac1R+\dfrac1b=\dfrac{m\lambda}{\rho_m^2}$）
+\item 在圆孔中心安装黑白波带片（只让奇数半波带透光）后，求 P 点光强；（4 分）
+\item 若在圆孔中心安装的是正负相位波带片，即奇数和偶数（小数部分向上取整）半波带之间相差 $180^\circ$ 相位，求 P 点光强.（4 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[dashed,gray] (-1.2,0) -- (4.2,0);
+\draw[very thick] (0,1.6) -- (0,0.8);
+\draw[very thick] (0,-0.8) -- (0,-1.6);
+\draw[dashed,gray] (0,0.8) -- (0,-0.8);
+\coordinate (S) at (-0.8,0);
+\draw (S) -- (0,0.8);
+\draw (S) -- (0,-0.8);
+\draw (0,0.8) arc[start angle=45,end angle=-45,radius=1.1314];
+\fill (S) circle (1pt);
+\node[below left] at (S) {S};
+\node[above left] at (-0.35,0.45) {$R$};
+\node[font=\small] at (-0.15,0.15) {$D$};
+\node[below right] at (0.33,0) {$\mathrm{B}_0$};
+\node[above] at (2.3,0) {$b$};
+\fill (4,0) circle (1pt);
+\node[below] at (4,0) {P};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（14 分）钠黄光两条谱线分别为 $589.0\nm$ 和 $589.6\nm$，现采用如图所示闪耀光栅光谱仪分辨这两条谱线，钠黄光正入射单缝衍射单元，闪耀角为 $\theta_B$. 已知光栅衍射单元总数为 $N=500$，光栅常数 $d=1\,\mu\mathrm{m}$. 入射和出射角相对于光栅法线进行定义.
+\begin{enumerate}[label=（\arabic*）]
+\item 写出第 $j$ 级干涉主极大位置 $\theta_j$ 所满足的光栅方程；（2 分）
+\item 推导第 $j$ 级干涉主极大的角分辨本领、半角宽度和最小分辨波长；（4 分）
+\item 求能够分辨钠黄光两条谱线的最低级次 $j$；（4 分）
+\item 设计闪耀角 $\theta_B$，使得衍射单元零级衍射中心刚好和钠黄光中心波长的 $j$ 级干涉主极大重合.（4 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0.3,6.5) -- (0,6.4) -- (0,-0.6) -- (0.3,-0.7);
+\foreach \i in {0,1,2,3} {
+  \pgfmathsetmacro{\yt}{6.5-1.6*\i}
+  \draw (0.3,\yt) -- (1.1,\yt-1.3) -- (0.3,\yt-1.6);
+  \coordinate (V) at (0.9,\yt-0.975);
+  \draw[dashed] (V) -- ++(2.8,0);
+  \draw[dashed] (V) -- ++(18:2.9);
+  \draw[-{Stealth[length=4pt]}] (V) -- ++(45:1.7);
+  \draw (V) ++(1.3,0) arc[start angle=0,end angle=18,radius=1.3];
+  \node[font=\small] at ($(V)+(9:1.75)$) {$\theta_B$};
+  \draw (V) ++(0.75,0) arc[start angle=0,end angle=45,radius=0.75];
+  \node[font=\small] at ($(V)+(78:0.75)$) {$\theta_j$};
+}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（14 分）如图所示装置类似于迈克尔逊干涉仪，自然光沿着 $z$ 方向传播，中心波长 $\lambda=600\nm$，光谱宽度 $\Delta\lambda=3\nm$，光强为 $I_0$. 经过透振方向沿 $xy$ 对角线的起偏器 P1 后入射到偏振分束器 PBS. $y$ 方向线偏振光被 PBS 反射，$x$ 方向线偏振光经 PBS 透射，这两种线偏振光经过加载磁场大小为 $B$ 的磁致旋光介质 R1 和 R2 后线偏振方向分别转动 $45^\circ$，经反射镜 M1 和 M2 反射后的光偏振方向又被 R1 和 R2 转动 $45^\circ$，经过 PBS 后到达检偏器 P2，并探测过检偏器 P2 后的光强.
+\begin{enumerate}[label=（\arabic*）]
+\item 为什么被 M1 和 M2 反射后的光经过 PBS 后会全部到达 P2？（4 分）
+\item 将检偏器 P2 的透振方向转动到 $xy$ 对角线后，调整 M1 和 M2 位置得到最大光强 $\dfrac{I_0}{2}$，沿 $z$ 方向移动 M1，光强逐渐减小到 0 时停止，求此时移动的距离；（5 分）
+\item 在（2）的基础上，M1 沿着 $z$ 方向继续移动一段距离后，发现光强在 $\dfrac{I_0}{4}$ 附近几乎不变，求移动的最小距离.（5 分）
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+% 坐标系
+\draw[-{Stealth[length=4pt]}] (-3.6,3) -- (-3.6,4) node[left] {$x$};
+\draw[-{Stealth[length=4pt]}] (-3.6,3) -- (-2.4,3) node[right] {$z$};
+\draw (-3.6,3) circle (2.5pt); \fill (-3.6,3) circle (0.8pt);
+\node[below left] at (-3.6,3) {$y$};
+% 光路
+\draw[-{Stealth[length=4pt]}] (-4,0) -- (4.5,0);
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (0,-2.8) -- (0,4.4);
+% P1
+\draw[fill=gray!60] (-2.85,-0.75) rectangle (-2.65,0.75);
+\node[below] at (-2.75,-0.8) {P1};
+% PBS
+\draw (-0.75,-0.75) rectangle (0.75,0.75);
+\draw (-0.75,-0.75) -- (0.75,0.75);
+\node[above left] at (-0.6,0.75) {PBS};
+% R1
+\draw[fill=gray!50] (-0.9,2.6) rectangle (0.9,3.4);
+\draw[fill=gray!25] (0,2.6) ellipse (0.9 and 0.12);
+\node[left] at (-0.9,3.1) {R1};
+\draw[-{Stealth[length=4pt]}] (1.3,2.6) -- (1.3,3.5) node[midway,right] {$B$};
+% M1
+\draw[fill=gray!30] (-1.2,4.4) rectangle (1.2,4.55);
+\node[left] at (-1.2,4.5) {M1};
+% R2
+\draw[fill=gray!50] (2.0,-0.85) rectangle (2.8,0.85);
+\draw[fill=gray!25] (2.0,0) ellipse (0.12 and 0.85);
+\node[above] at (2.4,0.9) {R2};
+\draw[-{Stealth[length=4pt]}] (2.0,-1.3) -- (2.8,-1.3) node[midway,below] {$B$};
+% M2
+\draw[fill=gray!30] (4.5,-1.4) rectangle (4.65,1.4);
+\node[above] at (4.6,1.45) {M2};
+% P2
+\draw[fill=gray!60] (-1.0,-2.95) rectangle (1.0,-2.8);
+\node[right] at (1.0,-2.88) {P2};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

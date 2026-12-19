@@ -1,0 +1,230 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年春季学期电磁学（A）期末试卷}
+\ExamNote{原卷注明：有部分魔改}
+
+\section*{一}
+\begin{examq}
+已知如图所示，在某匀强磁场，磁感应强度为 $B_0$ 中，有一圆形线圈，其半径为 $a$，电阻为 $R$，电感为 $L$，现在绕某直径以 $\omega$ 的角速度旋转，求
+
+（1）线圈中电流 $I(t)$；
+
+（2）线圈的平均功率；
+
+（3）维持线圈转动所需要的力矩大小。
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\foreach \i in {-3,...,3} \foreach \j in {-5,...,5} \node at (\i,\j) {$\times$};
+\draw (0,0) circle (4);
+\draw[dashed] (0,5.8)--(0,-7);
+\draw[-{Stealth[length=3pt]}] (0,0)--(4,0) node[right] {\small $a$};
+\draw[-{Stealth[length=3pt]}] (-0.4,5.2) arc[start angle=180,end angle=360,x radius=0.4,y radius=0.4] node[above right=-1pt] {\small $\omega$};
+\node[right] at (0,-6) {\small $B_0$};
+\end{tikzpicture}
+
+图 7
+\end{center}
+\end{examq}
+
+\section*{二}
+\begin{examq}
+已知某均匀磁化的超导球位于某均匀磁场 $B_0$ 中，其内部磁感应强度为 $0$，此超导球的半径为 $R$。
+
+（1）利用边值关系求出超导球的磁矩；
+
+（2）求距球为 $r$ 处的磁感应强度大小；
+
+（3）求球边界上的磁化电流，利用磁介质极化的相关知识计算；
+
+（4）用磁介质极化的方法求出球的磁矩，并比较两种方法计算的磁矩；
+
+（5）当均匀磁场变为 $B(t)$ 时，求球在远处产生的涡旋电场。
+\end{examq}
+
+\section*{三}
+\begin{examq}
+我们定义一组新的电场强度和磁感应强度
+\[
+E'=E\cos(\theta)+cB\sin(\theta)
+\]
+\[
+cB'=-E\sin(\theta)+cB\cos(\theta)
+\]
+其中 $c$ 为光速。
+
+（1）写出 Maxwell 方程组的微分和积分形式；
+
+（2）写出上述“电场强度”和“磁感应强度”所满足的，在真空无源下的新的 Maxwell 方程组形式；
+
+（3）计算新的“能流密度”$S$ 和“能量密度”$\omega$。
+\end{examq}
+
+\section*{四}
+\begin{examq}
+对如图所示的半圆环：其由两半组成，内部的磁导率为 $\mu_1$，外部的为 $\mu_2$。内环半径为 $a$，外环半径为 $3a$，高度为 $2a$，环的外侧绕制了单位长度的数密度为 $n$ 的导线，每根导线所通电流为 $I$，半圆环以外的区域均为真空，求
+
+（1）求内部的磁感应大小；
+
+（2）求内部的磁场能量；
+
+（3）求磁化电流的面密度；
+
+（4）求圆环的电感。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw (-3,0) arc[start angle=180,end angle=0,radius=3];
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-3,0)--(-1,0) (1,0)--(3,0);
+\draw (-3,0) rectangle (-1,-2);
+\draw (-2,0)--(-2,-2);
+\draw (1,0)--(1,-2) (2,0)--(2,-2) (3,0)--(3,-2);
+\draw (0,-2)--(3,-2);
+\node at (-2.5,-1) {\small $\mu_2$};
+\node at (-1.5,-1) {\small $\mu_1$};
+\node[left] at (-3,-1) {\small $2a$};
+\node[below] at (-2.5,-2) {\small $a$};
+\node[below] at (-1.5,-2) {\small $a$};
+\node[below] at (1,-2) {\small $a$};
+\end{tikzpicture}
+
+图 8
+\end{center}
+\end{examq}
+
+\section*{五}
+\begin{examq}
+如图所示为某无限长圆柱螺线管的剖面，其单位长度的导线数量为 $N$，通过导线的电流为 $I(t)=I_0\sin\omega t$，管的半径为 $R$。
+
+（1）求不同半径处的涡旋电场 $E$；
+
+（2）事实上，涡旋电场考虑其随时间的变化，会产生相对应的感应磁场，请求出管心处感应磁场 $B(0,t)$ 与距管中心 $r$ 处感应磁场 $B(r,t)$ 的差值 $\Delta B$；
+
+（3）考虑 $r\ll cT$，其中 $T$ 为电流的周期，证明此时 $\Delta B$ 足够小可以忽略，并进一步说明涡旋电场产生的磁场完全可以忽略；
+
+（4）在管中心处放置一个足够小的，半径为 $b$，带电量为 $Q$ 的均匀球体，从静止开始，仅受到涡旋电场进行绕直径的无摩擦旋转，求在 $t=\frac{\pi}{\omega}$ 时，球体的角动量大小。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) circle (3);
+\draw (0,0) circle (0.75);
+\draw[dashed,-{Stealth[length=3pt]}] (0,0)--(0,3) node[right] {\small $R$};
+\draw[-{Stealth[length=3pt]}] (0,0.6)--(0,0.75) node[right] {\small $b$};
+\node at (0.6,0) {\small $Q$};
+\node at (-1.85,1.1) {\small $I(t)=I_0\sin(\omega t)$};
+\end{tikzpicture}
+
+图 9
+\end{center}
+\end{examq}
+
+\section*{六}
+\begin{examq}
+设某电磁波满足 $\vec{E}=\vec{E}_{max}\cos(k_x\cdot x+k_y\cdot y-\omega t)$。
+
+（1）求波矢 $\vec{k}$ 的大小，并求出此方向的一个单位矢量；
+
+（2）求 $\vec{B}$；
+
+（3）求平均能流密度和能量密度。
+\end{examq}
+
+\end{document}

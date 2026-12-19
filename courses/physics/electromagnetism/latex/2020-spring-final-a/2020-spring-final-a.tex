@@ -1,0 +1,248 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2020 年春季学期电磁学（A）期末试卷}
+
+\section*{第一题（10 分）}
+\begin{examq}
+一半径为 $a$ 的导体小线圈，电阻为 $R$，开始时与一个半径为 $b$（$b\gg a$）的大线圈共面且同心，固定大线圈，并在其中维持恒定电流 $I$，使小线圈绕其直径以匀角速度 $\omega$ 转动（线圈自感可以忽略），求：(1) 两线圈的互感系数；(2) 小线圈中的感应电流；(3) 维持小线圈转动需要的外力矩；(4) 大线圈中的感应电动势。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[blue!70,thick] (0,0) circle (1.9);
+\draw[red,thick] (0,0) circle (0.42);
+\draw[dash dot] (0,-2.2) -- (0,2.3);
+\draw[->] (0,0) -- (130:1.9) node[pos=0.55,above right] {$b$};
+\draw[->] (0,0) -- (-110:0.42);
+\node at (-0.15,-0.12) {$a$};
+\draw[->] (-0.22,1.35) arc (200:340:0.24 and 0.1);
+\node at (0.5,1.3) {$\omega$};
+\draw[->,red,thick] (-1.9,0.12) -- (-1.9,-0.08);
+\node[left] at (-1.9,0) {$I$};
+\draw[->,red,thick] (1.9,-0.08) -- (1.9,0.12);
+\node[right] at (1.9,0) {$I$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{第二题（20 分）}
+\begin{examq}
+一个半径为 $R$ 的介质球（见左图所示），相对介电常数为 $\varepsilon_{r1}$，球内均匀带电，总带电量为 $Q$，置于一个无限大相对介电常数为 $\varepsilon_{r2}$ 的介质中。求（1）球内和球外的电场；（2）系统的总静电能；（3）该介质球的等效电容值；（4）如果该球为导体球（见右图所示），球外介质是导电介质，电导率是 $\sigma$，求介质中电场随时间的变化规律，并求电荷全部到达无限远处过程中导电介质中产生的焦耳热。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[pattern=dots,pattern color=gray] (0,0) rectangle (4,3.6);
+\draw[gray!60] (0,0) rectangle (4,3.6);
+\fill[white] (2,1.8) circle (1.05);
+\draw[gray!70] (2,1.8) circle (1.05);
+\draw[->,thick] (2,1.8) -- ++(40:1.05) node[pos=0.4,above left] {$R$};
+\node at (1.55,2.15) {$Q$};
+\node at (1.6,1.15) {$\varepsilon_{r1}$};
+\node[fill=white,inner sep=1pt] at (0.6,3.1) {$\varepsilon_{r2}$};
+\begin{scope}[xshift=4.6cm]
+\fill[pattern=dots,pattern color=gray] (0,0) rectangle (4,3.6);
+\draw[gray!60] (0,0) rectangle (4,3.6);
+\fill[blue!12] (2,1.8) circle (1.05);
+\draw[gray!70] (2,1.8) circle (1.05);
+\draw[->,thick] (2,1.8) -- ++(40:1.05) node[pos=0.4,above left] {$R$};
+\node[fill=white,inner sep=1pt] at (2,3.05) {$Q$};
+\node[fill=white,inner sep=1pt,align=center] at (0.6,2.6) {$\varepsilon_r$\\$\sigma$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{第三题（20 分）}
+\begin{examq}
+（1）一个同轴电缆，内实心导体的半径为 $a$，外导体圆筒的内半径为 $b$，外半径为 $c$，导体的相对磁导率都为 $\mu_{r1}$，内外筒之间充满相对磁导率为 $\mu_{r2}$ 的磁介质，内外筒沿轴线方向通有等量反向的电流 $I$，电流均匀分布，见左图。求各区间的磁感应强度，磁场强度和磁化强度，并求单位长度的自感系数。
+
+（2）一个同轴电缆如果内圆柱体是空心的导体，半径为 $R_1$，外筒是薄导体筒，半径为 $R_2$，长度为 $d$，不考虑边缘效应，内外筒之间填充电磁介质，介质的电导率为 $\sigma$，相对介电常数为 $\varepsilon_r$，相对磁导率为 $\mu_r$，见右图所示，若该同轴电缆单位长度的自感、电容和电阻分别为 $L$、$C$ 和 $R$，证明：$RC=$ 常数，$L/R=$ 常数，$LC=$ 常数，三个常数只与电磁介质特性有关，请给出三个常数值。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[blue!15] (0,0) circle (2);
+\fill[orange!8] (0,0) circle (1.65);
+\fill[blue!15] (0,0) circle (0.65);
+\draw[blue!50] (0,0) circle (2) (0,0) circle (1.65) (0,0) circle (0.65);
+\fill[red] (0,0) circle (0.06);
+\draw[->] (0,0) -- (40:0.65) node[pos=0.6,below right=-2pt] {$a$};
+\draw[->] (0,0) -- (160:1.65) node[pos=0.55,above] {$b$};
+\draw[->] (0,0) -- (190:2) node[pos=0.6,below] {$c$};
+\node at (0,-0.35) {\small$\mu_{r1}$};
+\node at (-1.35,-1.0) {\small$\mu_{r1}$};
+\node at (-0.65,-0.95) {\small$\mu_{r2}$};
+\begin{scope}[xshift=5cm]
+\fill[orange!8] (0,0) circle (2);
+\draw[blue!70,very thick] (0,0) circle (2);
+\fill[white] (0,0) circle (0.8);
+\draw[blue!50] (0,0) circle (0.8);
+\fill[red] (0,0) circle (0.06);
+\draw[->] (0,0) -- (155:2) node[pos=0.6,above] {$R_2$};
+\draw[->] (0,0) -- (45:0.8) node[pos=0.9,above left] {$R_1$};
+\node at (0,-1.35) {$\mu_r,\varepsilon_r,\sigma$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{第四题（18 分）}
+\begin{examq}
+内、外半径分别为 $a$、$b$ 的固定导体球壳，球心位于原点 $O$。已知带电量为 $e$ 的点电荷位于 $A$ 点 $\left(OA=2b\right)$ 时，导体球壳对其所施加的静电力恰好为零。
+
+（1）试求导体球壳所带电量；
+
+（2）如果将点电荷 $e$ 从 $A$ 点移至无穷远处，外界需要抵抗静电力做多大功？
+
+（3）如果将点电荷 $e$ 从 $O$ 点移至 $B$ 点 $\left(OB=a/2\right)$，外界需要抵抗静电力做多大功？
+\end{examq}
+
+\section*{第五题（14 分）}
+\begin{examq}
+自由空间中传播的单色平面电磁波，已知磁场为
+\[
+\vec B\left(x,y,z,t\right)=10^{-4}\cos\left(\frac{8\pi}{3}\times10^6x+2\pi\times10^6y+\omega t\right)\hat z\ \left(\mathrm{T}\right)
+\]
+其中 $\omega$ 为大于零的常数。真空中的光速设为 $c=3.0\times10^8\ \mathrm{m/s}$。
+
+（1）试确定沿着电磁波传播方向的单位矢量；
+
+（2）试确定电磁波的波长和频率；
+
+（3）确定电场强度；
+
+（4）求电磁场的平均能量密度以及平均能量流密度的大小（计算中出现的 $\pi$ 保留，不必代入具体数值）。
+\end{examq}
+
+\section*{第六题（18 分）}
+\begin{examq}
+（1）电极化强度为 $\vec P$ 的均匀极化介质球，已知其在球内产生的电场是均匀的，而在球外产生的电场则与位于球心处的电偶极子所产生的电场相同。由此可知球内的电场为
+\[
+\vec E_{\text{内}}=\underline{\hspace{3cm}}\text{。}
+\]
+
+（2）磁化强度为 $\vec M$ 的均匀磁化介质球，已知其在球内产生的磁场是均匀的，而在球外产生的磁场则与位于球心处的磁偶极子所产生的磁场相同。由此可知球内的磁场为
+\[
+\vec B_{\text{内}}=\underline{\hspace{3cm}}\text{。}
+\]
+
+（3）设 $O$ 是一块很大的电介质内部远离边界的一点，已知 $O$ 点的电场强度为 $\vec E_0$、电极化强度为 $\vec P$，因此 $\vec D_0=\varepsilon_0\vec E_0+\vec P$。用 $\vec E$ 和 $\vec D$ 分别表示挖出一个以 $O$ 点为中心的很小空腔后 $O$ 点处的电场强度和电位移矢量。试就三种不同的空腔形状，完成下表（用 $\vec E_0$、$\vec P$ 表示 $\vec E$，用 $\vec D_0$、$\vec P$ 表示 $\vec D$）：
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|>{\centering\arraybackslash\bfseries}p{5cm}|p{4.2cm}|p{4.2cm}|}
+\hline
+空腔形状 & \centering $\vec E=\vec E\left(\vec E_0,\vec P\right)$ & \centering\arraybackslash $\vec D=\vec D\left(\vec D_0,\vec P\right)$ \\ \hline
+球形 & & \\ \hline
+对称轴平行于 $\vec P$ 的细长圆柱 & & \\ \hline
+对称轴平行于 $\vec P$ 的薄圆盘 & & \\ \hline
+\end{tabular}
+\end{center}
+
+（4）设 $O$ 是一块很大的磁介质内部远离边界的一点，已知 $O$ 点的磁感应强度为 $\vec B_0$、磁化强度为 $\vec M$，因此 $\vec H_0=\vec B_0/\mu_0-\vec M$。用 $\vec B$ 和 $\vec H$ 分别表示挖出一个以 $O$ 点为中心的很小空腔后 $O$ 点处的磁感应强度和磁场强度。试就三种不同的空腔形状，完成下表（用 $\vec B_0$、$\vec M$ 表示 $\vec B$，用 $\vec H_0$、$\vec M$ 表示 $\vec H$）：
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|>{\centering\arraybackslash\bfseries}p{5cm}|p{4.2cm}|p{4.2cm}|}
+\hline
+空腔形状 & \centering $\vec B=\vec B\left(\vec B_0,\vec M\right)$ & \centering\arraybackslash $\vec H=\vec H\left(\vec H_0,\vec M\right)$ \\ \hline
+球形 & & \\ \hline
+对称轴平行于 $\vec M$ 的细长圆柱 & & \\ \hline
+对称轴平行于 $\vec M$ 的薄圆盘 & & \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\end{document}

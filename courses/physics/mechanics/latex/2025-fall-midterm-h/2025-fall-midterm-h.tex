@@ -1,0 +1,149 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2025 年秋季学期力学（H）期中试卷（回忆版）}
+
+\textbf{全卷说明：}考试时间 120 分钟，满分 100 分。\ExamRecallNote{本试卷为回忆版（25 物 wanzhao\_ysy 整理），仅供参考，具体以正式试卷为准。老师在考试之前提醒：这个试卷不是按照难度排序的，所以请合理安排做题顺序。部分题目中部分物理量有意或无意地少给或者多给，请自行甄别。}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（简答题，5 分）一个轻质弹簧，劲度系数为 $k$，悬挂在天花板上，处于自然长度。在弹簧下端挂一个质量为 $m$ 的物块。设平衡位置时弹簧的伸长量为 $y_0$，以弹簧原长时的自由端为坐标原点。由能量守恒，得出 $\frac12 ky_0^2=mgy_0$，从而导出 $y_0=\frac{2mg}{k}$。请指出以上推导过程的错误。
+\end{examq}
+
+\item
+\begin{examq}
+（简答题，5 分）将一个可以视为质点的球竖直上抛，设空气阻力与速度成正比，问上升和下降过程哪个用时较长？
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设在光滑水平面上有四个弹簧，劲度系数均为 $k$，原长为 $a$，分别位于 $\left(\frac{\sqrt2}{2}a,\frac{\sqrt2}{2}a\right)$，$\left(\frac{\sqrt2}{2}a,-\frac{\sqrt2}{2}a\right)$，$\left(-\frac{\sqrt2}{2}a,-\frac{\sqrt2}{2}a\right)$，$\left(-\frac{\sqrt2}{2}a,\frac{\sqrt2}{2}a\right)$ 的位置，一个质点位于 $(x,y)$，且与这 4 个弹簧相连。求这个质点受力的情况。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设一质子质量为 $m$，电荷量为 $e$，和一重原子核质量为 $M$，电荷量为 $Ze$。质子以初速度 $v_0$ 从无穷远处射向重原子核，瞄准参数为 $b$，其中瞄准参数定义为重原子核到质子初始速度方向所在直线的垂直距离。求质子的偏转角。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）设一硬币，其半径为 $r$，硬币平面与竖直方向夹角为 $\theta$。硬币的质心绕原点做圆周运动（定点运动），且硬币与地面接触点处的瞬时速度为零。该接触点到原点的距离为 $R$。硬币质心的速度大小为 $v$。求硬币最高点在地面参考系中的速度和加速度。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设一质点质量为 $m$，带电荷量为 $q$，以初速度 $v_0$ 从原点射出。空间中存在匀强磁场 $\vec B_0$，其方向与质点的初速度方向垂直。同时，质点受到阻力作用，阻力大小与速度大小成正比，方向与速度方向相反，比例系数为 $k$。求质点从原点运动到最终静止点时的位移大小 $s_0$。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）考虑一匀质杆，初始时竖直放置在光滑水平面上。当杆受到一微小扰动而倒下时，证明杆与水平面的接触点不能一直保持静止。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）设有一个空间站，质量为 $M$，和一个飞船，质量为 $m$。两者初始时连接在一起，沿半径为 $nR$ 的圆形轨道绕地球运动，其中 $n=1.25$，$R$ 为地球半径。现在，两者分离，飞船进入一个新轨道，其远地点到地心的距离为 $8nR$。
+
+（1）求分离瞬间空间站和飞船的速度。
+
+（2）若飞船绕行一周后与空间站重新相遇，求质量比 $m/M$。
+\end{examq}
+\end{enumerate}
+\end{document}

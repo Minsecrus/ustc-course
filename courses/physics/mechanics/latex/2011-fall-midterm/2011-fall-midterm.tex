@@ -1,0 +1,220 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2011 年秋季学期力学期中试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话咨询等。涉及到计算题如没有计算器可以估算。
+
+\section*{一、（5 分）}
+\begin{examq}
+试估算专家楼前池塘或水上报告厅下水面的面积。
+\end{examq}
+
+\section*{二、（10 分）}
+\begin{examq}
+质点的运动方程为 $\begin{cases} x=x(t)\\ y=y(t)\end{cases}$，在计算质点的速度和加速度时，有人先求出 $r=\sqrt{x^2+y^2}$，然后根据 $v=\dfrac{\mathrm{d}r}{\mathrm{d}t}$ 和 $a=\dfrac{\mathrm{d}^2r}{\mathrm{d}t^2}$ 求得 $v$ 和 $a$ 的值。也有人先计算出速度和加速度的分量，再合成求得 $v$ 和 $a$ 的值，即为
+\[ v=\sqrt{\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)^2+\left(\frac{\mathrm{d}y}{\mathrm{d}t}\right)^2}\quad\text{和}\quad a=\sqrt{\left(\frac{\mathrm{d}^2x}{\mathrm{d}t^2}\right)^2+\left(\frac{\mathrm{d}^2y}{\mathrm{d}t^3}\right)^2}. \]
+这两种方法哪一种正确？为什么？
+
+\ExamErrata{原文 $a$ 式中第二项分母为 $\mathrm{d}t^3$，疑为 $\mathrm{d}t^2$}
+\end{examq}
+
+\section*{三、（10 分）}
+\begin{examq}
+结合所学内容谈谈你对这幅漫画的理解。
+
+\begin{center}
+\includegraphics[width=0.95\linewidth]{fig_01.png}
+\end{center}
+\end{examq}
+
+\section*{四、（10 分）}
+\begin{examq}
+一架救援飞机要将救援物资扔给和飞机垂直高度差为 235 米的山峰上的遇险者。如果飞机以 250 千米/小时的水平速度飞行，求
+
+(1) 飞机必须在离遇险者水平距离为多少的地方就提前扔下救援物资，以保证物资落在遇险者的附近；
+
+(2) 如果飞机在离遇险者 425 米处就提前扔下救援物资，那么必须给物资多大的垂直速度（向下或者向上），才能保证物资落在遇险者的附近；
+
+(3) 在 (2) 的情况中，物资落地时速度为多少？
+\end{examq}
+
+\section*{五、（10 分）}
+\begin{examq}
+试举一个动量守恒但动量矩不守恒的例子。
+\end{examq}
+
+\section*{六、（10 分）}
+\begin{examq}
+质量为 $m$ 的小圆环套在一光滑圆杆上，圆杆绕垂直轴在水平面内以角速度 $\omega$ 转动，小圆环以速度 $v_0$ 自转轴处沿圆杆向外运动。试求小圆环到达距转轴 $r$ 处时的速度大小 $v$，以及这时圆杆对小圆环的作用力。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,-0.6) -- (0,2.2);
+\draw[thick] (0,0.4) -- (4.5,0.4);
+\draw[-{Stealth}] (-0.35,1.75) arc[start angle=200,end angle=-20,x radius=0.37,y radius=0.15];
+\node[right] at (0.5,1.75) {$\omega$};
+\draw (2.6,0.4) ellipse (0.06 and 0.1);
+\node[below] at (2.6,0.3) {$r$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{七、（15 分）}
+\begin{examq}
+以与地面 $\theta$ 的夹角、$v$ 的初速度向上倾斜发射一个质量为 $m$ 的飞行器，该飞行器能达到的最大高度为多少？其轨道是不是椭圆的一部分？如果是，导出其轨道的半长轴；如果不是，说明其轨道是什么。
+\end{examq}
+
+\section*{八、（10 分）}
+\begin{examq}
+一个质量为 $m$ 的小物体被放置于无摩擦的半圆柱体（半径为 $R$）上，同时被一根细绳牵引滑过圆柱体的顶部，如图所示。用积分法计算，把该物体以恒定速率从圆柱体底部移动到顶部所做的功的大小。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-2.6,-0.2) rectangle (2.6,0);
+\draw (-2.6,0) -- (2.6,0);
+\draw[thick] (2.3,0) arc (0:180:2.3);
+\draw (0,0) -- (40:2.3) node[pos=0.6,above left] {$R$};
+\draw (0.55,0) arc (0:40:0.55);
+\node at (20:0.85) {$\theta$};
+\fill (40:2.38) circle (2.5pt);
+\node[right] at (40:2.55) {$m$};
+\draw (40:2.3) arc (40:90:2.42);
+\draw[-{Stealth}] (0,2.42) -- (-2.8,2.42) node[above right] {$F$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{九、（10 分）}
+\begin{examq}
+质量为 $m$ 的两个小球 A 和 B，用一长为 $l$ 的轻质细杆连接，一开始竖立在光滑的桌面上，后受扰动而倾倒。试描述这一系统的运动，并求 A 球将要接触桌面的瞬间两个小球的速度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-1.5,-0.2) rectangle (1.5,0);
+\draw (-1.5,0) -- (1.5,0);
+\draw[thick] (0,0.06) -- (0,2.5);
+\fill (0,2.5) circle (2pt) node[right] {A};
+\fill (0,0.06) circle (2pt) node[above right] {B};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\section*{十、（10 分）}
+\begin{examq}
+想象一个凹面薄圆盘，密度为 $\rho$，半径为 $R$，圆盘厚度 $\tau$ 从圆盘中心向外呈线性增加，即 $\tau=Kr$，$K$ 为常数。如右图所示。试计算圆盘中轴线上距圆盘距离为 $x_0$ 的点 $M_0$ 所受的引力（写出积分式即可）。$\tau$ 相对于 $x_0$ 很小。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) ellipse (0.55 and 1.9);
+\draw[thick] (0.35,0) ellipse (0.55 and 1.9);
+\draw (0.35,1.9) -- (0,1.9);
+\draw (0.35,-1.9) -- (0,-1.9);
+\draw (0.35,0) ellipse (0.22 and 0.75);
+\fill (0.35,0) circle (1.2pt) node[below left] {$O$};
+\draw (0.35,0) -- (0.75,1.55) node[pos=0.6,right] {\small $R$};
+\draw (-2.0,-0.5) -- (0.35,0);
+\draw (0.35,0) -- (2.4,0.42);
+\draw (0.35,0) -- (3.6,-1.0);
+\fill (3.0,-0.82) circle (1.2pt) node[above right] {$M_0$};
+\node[below] at (1.9,-0.45) {\small $x_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{document}

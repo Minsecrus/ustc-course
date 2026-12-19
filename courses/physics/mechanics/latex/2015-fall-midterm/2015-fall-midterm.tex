@@ -1,0 +1,160 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2015 年秋季学期力学期中试卷}
+
+\textbf{说明：}本次考试为闭卷考试，请大家严格遵守闭卷考试的各项纪律。\underline{不能简单给出结果，需写出分析过程}。涉及到计算如没有计算器可以估算。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+试估算水上报告厅下面池塘里的水量。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+你站在高为 $h$ 的楼顶以 $v$ 的速率向旁边的空地扔一颗高尔夫球。你该如何扔才能使球飞得最远？给出这个最远距离，并判断一下你的结果是不是合理。忽略空气阻力，假设楼下的空地完全是水平的。（20 分）
+\end{examq}
+
+\item
+\begin{examq}
+假设在无风的天气里你悬吊在静止的热气球下面，请给出几种关于你\textbf{正下方}地面上一点的“定义”，并分析它们之间的关系。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+某人在骑自行车，假设人与车的总质量为 $M$，质心位置与两车轮轴构成一个锐角为 $30^\circ$ 的直角三角形，如图。车轮半径为 $r$，两轮心相距 $L$。突遇紧急情况，他停止踏踩，并刹车使两轮不再转动且与地面发生滑动摩擦，加速度为 $-a$。请给出两车轮所受地面的摩擦力各是多少，方向如何？（20 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (R) at (0,0); \coordinate (F) at (2.4,0); \coordinate (C) at (0.6,1.039);
+\draw (-0.8,-0.55) -- (3.3,-0.55);
+\draw (R) circle (0.55); \draw (F) circle (0.55);
+\fill (R) circle (1pt); \fill (F) circle (1pt);
+% frame
+\draw (R) -- (1.0,0) -- (0.55,0.95) -- cycle;
+\draw (1.0,0) -- (1.95,0.85) -- (0.55,0.95);
+\draw (F) -- (1.95,0.85) -- (1.85,1.15);
+\draw (1.0,0) circle (0.12);
+\draw (0.4,0.95) -- (0.75,0.95);
+% rider
+\draw (0.42,1.75) circle (0.22);
+\draw[rounded corners=2pt] (0.25,1.0) rectangle (0.62,1.52);
+\draw (0.55,1.4) -- (1.6,1.2) -- (1.85,1.15);
+\draw (0.5,1.0) -- (1.15,0.75) -- (1.0,0.05);
+% dashed right triangle
+\draw[dashed] (R) -- (C) -- (F) -- cycle;
+\fill (C) circle (1.3pt);
+\draw (F) ++(150:0.5) arc[start angle=150,end angle=180,radius=0.5];
+\node at ($(F)+(165:0.75)$) {\scriptsize $30^\circ$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+对于“保守力”的定义有两种表述方式。试写出这两种表述方式并证明这两种表述方式实际上是等价的。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+(1) 光滑的水平桌面上平躺着长为 $L$ 质量为 $M$ 的一段金属细链，一端从桌面上一小孔中垂下很小一部分。因为没有摩擦，金属链会开始下滑，计算当细链全部离开桌面时的速度。(2) 同样的细链放在同样的桌面上，不过这次是堆在一起处于小孔的上方，也是有很小一部分从小孔中垂下，同样不考虑摩擦，计算当细链全部离开桌面时的速度。(3) 两个结果是不是相同？分析原因。（20 分）
+\end{examq}
+\end{enumerate}
+\end{document}

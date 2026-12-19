@@ -1,0 +1,170 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2023 年春季学期算法基础期末试卷（陈雪班）}
+提示：可以直接使用如下定理不用证明：
+\begin{enumerate}[label=\arabic*.]
+\item 判断无向图 $G$ 是否有大小为 $k$ 的匹配是属于 P 的。
+\item 判断三正则无向图 $G$（即每个点度数都恰为三）是否有大小为 $k$ 的独立集是属于 NPC 的。
+\item 裴蜀定理。
+\end{enumerate}
+
+\begin{enumerate}[label=\textbf{题目 \arabic*.},leftmargin=*,itemsep=8pt]
+\item
+\begin{examq}
+将下列问题与算法匹配（5 分）：
+
+问题为：最大流，最小生成树，最短路径。
+
+算法为：Dijkstra，BFS，Prim，Kruskal，Floyd-Warshall，Ford-Fulkerson。
+\end{examq}
+
+\item
+\begin{examq}
+问题 $A$ 可以 Karp 归约到问题 $B$，则下列说法正确的有（5 分）：
+\begin{enumerate}[label=\arabic*.]
+\item 若 $B\in\mathrm{P}$，则 $A\in\mathrm{P}$。
+\item 若 $B\in\mathrm{NP}$，则 $A\in\mathrm{NP}$。
+\item 若 $B\in\mathrm{NPC}$，则 $A\in\mathrm{NPC}$。
+\item 若 $B\notin\mathrm{NPC}$，则 $A\notin\mathrm{NPC}$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+给定一张无向简单图 $G$，边带权 $w(e)>0$，求图权重最小的非平凡环（环的权值定义为环上所有边权值相加）（18 分）。
+\end{examq}
+
+\item
+\begin{examq}
+给定一张有向图 $G$，点编号从 $1$ 到 $|V|$。对每个 $i$ 求 $r_i=\max\{j \mid \text{存在 } j \text{ 到 } i \text{ 路径}\}$（18 分）。
+\end{examq}
+
+\item
+\begin{examq}
+给定一张二分图 $G=(U,V,E)$（$U,V,E$ 分别为左右部点集与边集），而边有边权 $w(e)$，将下列问题写成对应的规划问题（$6+6+7$ 分）。
+
+（1）求 $G$ 权值和最大的匹配，用 $0-1$ 整数规划问题来写。
+
+（2）在匹配边最多的情况下，求 $G$ 权值和最大的匹配，用 $0-1$ 整数规划问题来写。注意你不能直接使用 $G$ 的最大匹配数，你能使用的只有 $w(e)$ 的一些组合（如 $\sum$，$\max$）。而且目标函数也不一定要是权值和，只要通过这个问题解得的对应变量可以还原回 $G$ 的满足要求的一个匹配即可。
+
+（3）在（2）的条件下把每个变量的取值范围放宽到 $[0,1]$，使其变为一般的线性规划问题，写出这个问题的对偶问题。
+\end{examq}
+
+\item
+\begin{examq}
+给定整数 $a,b,c$，令 $d=\gcd(a,b,c)$，解决如下问题（$5+10$ 分）。
+
+（1）证明存在整数 $x,y,z$ 使得 $ax+by+cz=d$。
+
+（2）给出一个算法，输入整数 $a,b,c$，求出对应的 $x,y,z$ 与 $d=\gcd(a,b,c)$。
+\end{examq}
+
+\item
+\begin{examq}
+给定一张二分图 $G=(U,V,E)$，而 $F$ 是边集 $E$ 的一个子集，解决如下这些问题（$5+5+10$ 分）。
+
+（1）问题为：判断是否存在大小至少为 $k$ 的集合 $F$，使得 $U$ 中的每个点至多与 $F$ 中的一条边有连接，而 $V$ 中的每个点至多与 $F$ 中的两条边有连接。证明这个判断问题是属于 P 的。
+
+（2）问题为：判断是否存在大小至少为 $k$ 的集合 $F$，使得 $U$ 中的每个点至多与 $F$ 中的一条边有连接，而 $V$ 中的每个点与 $F$ 中要么两条边有连接要么没有边有连接。证明这个判断问题是属于 P 的。
+
+（2）\ExamErrata{原卷此小问重复编号为“（2）”，应为“（3）”}问题为：判断是否存在大小至少为 $k$ 的集合 $F$，使得 $U$ 中的每个点至多与 $F$ 中的一条边有连接，而 $V$ 中的每个点与 $F$ 中要么三条边有连接要么没有边有连接。证明这个判断问题是属于 NPC 的。
+\end{examq}
+\end{enumerate}
+\end{document}

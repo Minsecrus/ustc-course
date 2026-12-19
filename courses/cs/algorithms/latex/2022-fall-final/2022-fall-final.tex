@@ -1,0 +1,425 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\pgfdeclarelayer{background}\pgfsetlayers{background,main}
+\tikzset{fnode/.style={circle,draw,thick,fill=white,minimum size=7mm,inner sep=0pt},
+  fedge/.style={-{Stealth[length=2.5mm]},thick},
+  aug/.style={draw=orange!85!red,dashed,line width=3.2pt,dash pattern=on 5pt off 2.5pt}}
+\newcommand{\FlowNet}[9]{% labels: sv1, sv3, v1v2, v1v3, v4v1, v3v4, v4v2, v2t, v4t
+  \node[fnode] (s) at (0,0) {$s$};
+  \node[fnode] (v1) at (2,1.3) {$v_1$};
+  \node[fnode] (v3) at (2,-1.3) {$v_3$};
+  \node[fnode] (v2) at (4.6,1.3) {$v_2$};
+  \node[fnode] (v4) at (4.6,-1.3) {$v_4$};
+  \node[fnode] (t) at (6.6,0) {$t$};
+  \draw[fedge] (s) -- node[above left] {#1} (v1);
+  \draw[fedge] (s) -- node[below left] {#2} (v3);
+  \draw[fedge] (v1) -- node[above] {#3} (v2);
+  \draw[fedge] (v1) -- node[right] {#4} (v3);
+  \draw[fedge] (v4) -- node[above right,pos=0.55] {#5} (v1);
+  \draw[fedge] (v3) -- node[below] {#6} (v4);
+  \draw[fedge] (v4) -- node[right] {#7} (v2);
+  \draw[fedge] (v2) -- node[above right] {#8} (t);
+  \draw[fedge] (v4) -- node[below right] {#9} (t);}
+\newcommand{\StackBox}[3]{% x position, list of items bottom->top, caption
+  \draw (#1,0) rectangle ++(1.5,2.4);
+  \foreach \v [count=\k from 0] in {#2} {
+    \draw[blue!60] (#1,0.3*\k) rectangle ++(1.5,0.3);
+    \node[font=\scriptsize] at (#1+0.75,0.3*\k+0.15) {\v};}
+  \node[font=\tiny,align=left,text width=1.6cm,anchor=north west] at (#1,-0.15) {#3};}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年秋季学期算法基础期末试卷（A 卷）}
+\textbf{主定理}：令 $a\ge 1$ 和 $b>1$ 是常数，$f(n)$ 是一个函数，$T(n)$ 是定义在非负整数上的递归式：
+\[ T(n)=aT(n/b)+f(n) \]
+其中我们将 $n/b$ 解释为 $\lfloor n/b\rfloor$ 或 $\lceil n/b\rceil$。那么 $T(n)$ 有如下渐进界：
+\begin{enumerate}[label=\arabic*.]
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=O(n^{\log_b a-\varepsilon})$，则 $T(n)=\Theta(n^{\log_b a})$。
+\item 若对整数 $k\ge 0$ 有 $f(n)=\Theta(n^{\log_b a}\lg^k n)$，则 $T(n)=\Theta(n^{\log_b a}\lg^{k+1} n)$。
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=\Omega(n^{\log_b a+\varepsilon})$，且对某个常数 $c<1$ 和所有足够大的 $n$ 有 $af(n/b)\le cf(n)$，则 $T(n)=\Theta(f(n))$。
+\end{enumerate}
+
+\section*{一、判断题（根据表述判断正误，并简要说明理由；每题 5 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 设 $T(1)=O(1)$。递归式 $T(n)=4T(\frac{n}{2})+n^2\log n$ 的解是 $T(n)=\Theta(n^2\log n)$。
+\end{examq}
+\begin{examans}
+F，$T(n)=\Theta(n^2\log^2 n)$。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 对于红黑树中的每一个结点 $x$，$x$ 的左子树和右子树的高度差至多为 $1$。
+\end{examq}
+\begin{examans}
+F，错误。每一个结点的左子树高度不会超过右子树高度的两倍，右子树的高度也不会超过左子树高度的两倍。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 对于最小生成树的 Prim's 算法，如果使用斐波那契堆来实现最小优先队列，那么它的时间复杂度是 $O(E\lg V)$，其中 $E$ 是边的个数，$V$ 是顶点个数。
+\end{examq}
+\begin{examans}
+F，最小优先队列用二叉堆来实现的时间复杂度是 $O(E\lg V)$，斐波那契堆来实现的时间复杂度是 $O(E+V\lg V)$。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 相比于动态规划算法，贪心算法不一定能取到最优解，但当问题具有最优子结构时，贪心算法一定取到最优解。
+\end{examq}
+\begin{examans}
+F，贪心问题取最优解的需要问题具有贪心选择性质，即全局最优解可以由局部最优解推出。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 求解单源最短路径问题中，Bellman-Ford 算法相较于 Dijkstra 算法有两个优点：适用于图中包含权值（weight）为负数的边，并相比于 Dijkstra 算法有更优的时间复杂度。
+\end{examq}
+\begin{examans}
+F，没有更小的复杂度。
+\end{examans}
+
+\item
+\begin{examq}
+\textbf{(T,\quad F)} 字符串匹配 KMP 算法需要根据主串和模式串计算出 next 数组。
+\end{examq}
+\begin{examans}
+F，不需要主串。
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（根据题目要求写出解答过程；每题 10 分，共 40 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+在一个名为翻转堆栈的数据结构上进行操作，翻转堆栈仅支持 Flipping-Push() 函数。在每次 Flipping-Push() 中，首先压栈，并检查堆栈中的对象数目数是否是 $2$ 的幂（$2^i$）。如果是，则堆栈中的所有对象将翻转。请使用合适的方法分析 Flipping-Push() 函数的平摊代价。堆栈反转的代价等于堆栈现有对象数目 $*2$。
+
+例如我们使用 Flipping-Push() 将对象 1,2,3,4 压入堆栈中，堆栈中的内容在每次压栈后为：
+\begin{center}
+\begin{tikzpicture}
+\StackBox{0}{1}{插入 1，并翻转，代价 1（只有一个元素所以翻转代价为 0）}
+\StackBox{2.2}{1,2}{插入 2，代价 1}
+\StackBox{4.9}{2,1}{翻转，代价 2+2}
+\StackBox{7.1}{2,1,3}{插入 3，代价 1}
+\StackBox{9.6}{4,3,1,2}{插入 4，并翻转，代价 1+4+4}
+\draw[-{Latex[open]},line width=3pt,draw=blue!50] (3.85,1.6) -- (4.75,1.6);
+\node[font=\tiny] at (4.3,1.85) {翻转};
+\draw[-{Latex[open,length=2mm]},line width=4pt,draw=gray] (0.6,2.9) -- (0.6,2.25);
+\node[font=\tiny,align=center,anchor=west] at (0.75,2.65) {压栈方向};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+例如聚集分析：对第 $i$ 次操作，若 $i=2^m$，则进行堆反转，$c(i)=i+i$。否则 $c(i)=1$，则平摊代价总和 $\le n+(4n-1)\le 5n$。平摊代价为 $5$。
+\end{examans}
+
+\item
+\begin{examq}
+对于一个带权有向图 $G=\langle V,E\rangle$，当图中没有负边时，Dijkstra 算法能够解决单源最短路径搜索问题。
+
+（1）请分析并举例说明 Dijkstra 算法当图中存在负边时可能出现错误的原因。
+
+（2）请在 Dijkstra 算法的基础上进行改进，使改进后的算法满足：只要图中不存在负边环，算法可以正确搜索有负边的带权有向图中单源最短路径。请给出改进算法的伪代码描述。
+\end{examq}
+\begin{examans}
+（1）说明：Dijkstra 是基于贪心思想设计的算法，每次扩展都在找局部最优解，负边权会破坏此过程中的最优性，从而使 Dijkstra 发生错误。
+
+举例：$G$ 如下图所示，$1$ 为源点，则最小优先队列 $Q=\{1,2,3,4\}$，\\
+取出 $u\leftarrow 1$，$d(3)=1$，$d(2)=2$，此时 $Q=\{3,2,4\}$，\\
+取出 $u\leftarrow 3$，$d(4)=2$，此时 $Q=\{2,4\}$，\\
+取出 $u\leftarrow 2$，$d(3)=0$，此时 $Q=\{4\}$，\\
+取出 $u\leftarrow 4$，$4$ 出度为 $0$，不进行任何更新，则此时的结果 $d(4)=2$，路径为 $1\to 3\to 4$。\\
+但显然如果路径是 $1\to 2\to 3\to 4$ 的话 $d(4)$ 才是最小，为 $1$。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[fnode,minimum size=9mm] (a) at (0,0) {1};
+\node[fnode,minimum size=9mm] (b) at (2,0.9) {2};
+\node[fnode,minimum size=9mm] (c) at (4,0) {3};
+\node[fnode,minimum size=9mm] (d) at (6,0) {4};
+\draw[fedge] (a) to[bend left=20] node[above left] {\textbf{2}} (b);
+\draw[fedge] (b) to[bend left=20] node[above right,text=red] {\textbf{$-$2}} (c);
+\draw[fedge] (a) to[bend right=30] node[below] {\textbf{1}} (c);
+\draw[fedge] (c) -- node[below] {\textbf{1}} (d);
+\end{tikzpicture}
+\end{center}
+
+（2）改进后的算法如下：
+
+\textsc{ModifiedDijkstra}$(G,w,s)$\\[2pt]
+\begin{tabular}{@{}r@{\quad}l@{}}
+1. & \textsc{Initialize-Single-Source}$(G,s)$\\
+2. & $S=\emptyset$\\
+3. & $Q=G.V$\\
+4. & \textbf{while} $Q\ne\emptyset$ \textbf{do}\\
+5. & \quad $u=\textsc{Extract-Min}(Q)$\\
+6. & \quad $S=S\cup\{u\}$\\
+7. & \quad \textbf{for} each vertex $v\in G.\mathit{Adj}[u]$\\
+8. & \quad\quad \textbf{if} $v.d>u.d+w(u,v)$\\
+9. & \quad\quad\quad $v.d=u.d+w(u,v)$\\
+10. & \quad\quad\quad $v.\pi=u$\\
+11. & \quad\quad\quad \textbf{if} $v\in Q$, \textbf{then} \textsc{Decrease-Key}$(Q,v,v.d)$\\
+12. & \quad\quad\quad \textbf{else} \textsc{Insert}$(Q,v)$ and $S=S\setminus\{v\}$.
+\end{tabular}
+\end{examans}
+
+\item
+\begin{examq}
+下图是某个有向图的一个网络流，源节点为 $s$，汇点为 $t$，请根据 \textsc{Ford-Fulkerson} 方法求解该图从 $s$ 到 $t$ 的最大流（画出每一步的残存网络和网络流图，标明增广路径）。
+\begin{center}
+\begin{tikzpicture}
+\FlowNet{3}{3}{1}{20}{4}{10}{2}{3}{13}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（残存网络略）
+\begin{center}
+\begin{tikzpicture}[scale=0.62,every node/.style={transform shape,font=\small}]
+\FlowNet{3}{3/3}{1}{20}{4}{3/10}{2}{3}{3/13}
+\begin{pgfonlayer}{background}\draw[aug] (s.center) -- (v3.center) -- (v4.center) -- (t.center);\end{pgfonlayer}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,every node/.style={transform shape,font=\small}]
+\FlowNet{1/3}{3/3}{1/1}{20}{4}{3/10}{2}{1/3}{3/13}
+\begin{pgfonlayer}{background}\draw[aug] (s.center) -- (v1.center) -- (v2.center) -- (t.center);\end{pgfonlayer}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,every node/.style={transform shape,font=\small}]
+\FlowNet{3/3}{3/3}{1/1}{3/20}{4}{5/10}{2/2}{3/3}{3/13}
+\begin{pgfonlayer}{background}\draw[aug] (s.center) -- (v1.center) -- (v3.center) -- (v4.center) -- (v2.center) -- (t.center);\end{pgfonlayer}
+\end{tikzpicture}
+\end{center}
+\ExamErrata{第三幅图中 $v_1\to v_3$ 的标注 3/20 与流量守恒不符（$s\to v_1$ 流入 3，$v_1\to v_2$ 流出 1），疑为 2/20}
+\end{examans}
+
+\item
+\begin{examq}
+请画图描述在下列两种情况下，P、NP、NPC（NP-Complete）、NP-hard 之间的相互关系。
+
+（1）假设 $\mathrm{P}\ne\mathrm{NP}$；
+
+（2）假设 $\mathrm{P}=\mathrm{NP}$。
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,every node/.style={font=\small\sffamily}]
+% left: P != NP
+\draw[thick] (0,1.7) circle (1.7);
+\draw[dotted,thick] (0,0.62) ellipse (0.95 and 0.58);
+\node at (0,0.62) {P};
+\node at (-1.0,1.7) {NP};
+\draw (-2.2,6.5) .. controls (-2.2,0.6) and (2.2,0.6) .. (2.2,6.5);
+\node[font=\footnotesize\sffamily] at (0,2.75) {NP-Complete};
+\node at (0,4.9) {NP-Hard};
+% right: P = NP
+\draw[thick] (6.8,1.7) circle (1.7);
+\node[align=center] at (6.8,1.7) {P = NP =\\NP-Complete};
+\draw (4.65,6.5) .. controls (4.65,4.0) and (4.72,2.44) .. (5.20,1.12);
+\draw (8.95,6.5) .. controls (8.95,4.0) and (8.88,2.44) .. (8.40,1.12);
+\node at (6.8,4.9) {NP-Hard};
+% axis
+\draw[dotted] (-2.8,0) -- (9.8,0);
+\draw[-{Stealth}] (3.4,-1.6) -- (3.4,6.5);
+\node[rotate=90,font=\tiny\sffamily] at (3.2,1.0) {Complexity};
+\node[font=\small\rmfamily] at (0,-0.8) {$\mathrm{P}\ne\mathrm{NP}$};
+\node[font=\small\rmfamily] at (6.8,-0.8) {$\mathrm{P}=\mathrm{NP}$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{三、综合题（根据题目要求写出解答过程；每题 15 分，共 30 分）}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+期中考试后，老师为了鼓励小朋友，给大家发糖果。老师让 $n$ 个小朋友站成一排，根据每个小朋友的考试成绩，按照以下要求分发糖果：
+\begin{itemize}
+\item 每个小朋友至少分到 $1$ 个糖果。
+\item 相邻两个小朋友中，得分更高的小朋友会获得更多的糖果。
+\end{itemize}
+请给出一个时间复杂度为 $O(n)$ 的算法，说明：老师至少需要准备多少糖果？并说明算法为什么可以给出糖果最小值。
+\end{examq}
+\begin{examans}
+规则定义：设学生 A 和学生 B 左右相邻，A 在 B 左边；\\
+左规则：当 $\mathit{Score}_B>\mathit{Score}_A$ 时，B 的糖比 A 的糖数量多。\\
+右规则：当 $\mathit{Score}_A>\mathit{Score}_B$ 时，A 的糖比 B 的糖数量多。\\
+相邻的学生中，评分高的学生必须获得更多的糖果等价于所有学生满足左规则且满足右规则。
+
+算法流程：先从左至右遍历学生成绩，按照以下规律，并记录在数组 left 中：\\
+先给所有学生 $1$ 颗糖；\\
+若 $\mathit{Score}_{i+1}>\mathit{Score}_i$，则第 $i+1$ 个小朋友比第 $i$ 个小朋友多一颗糖。\\
+若 $\mathit{Score}_{i+1}\le\mathit{Score}_i$，则第 $i+1$ 个小朋友的糖数量不变。\\
+同理，在此规则下从右至左遍历学生成绩并记录在 right 中，可以保证所有学生糖数量满足右规则。\\
+最终，取以上 2 轮遍历 left 和 right 对应学生糖果数的最大值，这样则同时满足左规则和右规则，即得到每个同学的最少糖果数量。
+
+可行性说明：设学生 A 和学生 B 左右相邻，A 在 B 左边；$A=B$ 的情况不用考虑两人糖果的多少。假设 $A<B$，此时设 $\mathit{left}[A]=x$，$\mathit{left}[B]=\mathit{left}[A]+1=x+1$，$\mathit{right}[A]=1$，$\mathit{right}[B]=y\ge 1$，因此 $\max\{x,1\}<\max\{x+1,y\}$。$A>B$ 的情况同理。
+
+另一边需要说明糖果数目不能取得更少，由于学生 $i$ 的糖果至少要比 $\mathit{left}[i]$ 和 $\mathit{right}[i]$ 都大，才能同时满足左规则和右规则。否则，不满足某一边规则，就无法满足评分高的学生必须获得更多的糖果。
+\end{examans}
+
+\item
+\begin{examq}
+现有一个长度为 $n$ 的数组 $A=[a_0,a_1,\ldots,a_{n-1}]$，玩家在每轮中可以选取其中一个元素 $a_i$，他将会获得本轮收益为 $a_{i-1}\times a_i\times a_{i+1}$，其中如果 $i-1$ 超出数组边界，则设 $a_{i-1}=1$，如果 $i+1$ 超出数组边界，则设 $a_{i+1}=1$。被选择的元素 $a_i$ 会从数组中删除。玩家重复上述操作，直至数组为空。
+
+玩家希望获得最大总收益。请设计一个关于 $n$ 的多项式时间算法解决该问题。
+
+示例：\\
+假设数组 $A=[3,1,5,8]$，\\
+选择元素 $1$ 后，当轮收益为 $3\times1\times5$，数组调整为 $A=[3,5,8]$。\\
+选择元素 $5$ 后，当轮收益为 $3\times5\times8$，数组调整为 $A=[3,8]$。\\
+选择元素 $3$ 后，当轮收益为 $1\times3\times8$，数组调整为 $A=[8]$。\\
+选择元素 $8$ 后，当轮收益为 $1\times8\times1$，数组调整为 $A=[\,]$，游戏结束。\\
+玩家获得的总收益是 $3\times1\times5+3\times5\times8+1\times3\times8+1\times8\times1=167$。
+
+（1）请给出算法的主要思想，并给出伪代码。
+
+（2）请分析你给出的算法的时间复杂度。
+\end{examq}
+\begin{examans}
+基于递归思想，我们可以假设有两个元素 $(i,j)$，在这两个元素间内最后一次取走的是元素 $k$（$i<k<j$）的话（说明取走 $k$ 之后 $i$ 和 $j$ 变成相邻状态），那么这次取走之后就会在之前计算的最大值基础上继续加上 \verb|a[i]*a[k]*a[j]|。
+
+以此延伸，假如 $(i,j)$ 之间有不止一个元素，也就是除 $k$ 以外还有元素，那么如何求这个区间 $(i,j)$ 的最大乘积呢？
+
+定义 \verb|dp[i][j]| 为在区间 $(i,j)$ 上只能取走 $(i,j)$ 中间的数，但不能取走 $i,j$，最后得到的最大乘积和。继续假设有一个 $k$，这个 $k$ 是 $[i,j]$ 最后一个取走的数字，那么在取走 $k$ 之前已经进行了数个步骤确定了这些步骤的最大值，也就是说在取走 $k$ 后的最大乘积
+\begin{verbatim}
+sum = dp[i][j] = max(dp[i][j], (dp[i][k] + dp[k][j] + a[i] * a[k] * a[j]));
+\end{verbatim}
+对公式进行解释就是取走 $k$ 右边的所有数字得到的 \verb|dp[i][k]| 和取走 $k$ 左边的所有数字得到的最大值 \verb|dp[k][j]|。\ExamNote{原答案未给出伪代码与第（2）问的复杂度分析}
+\end{examans}
+\end{enumerate}
+
+\section*{四、附加题（根据题目要求写出解答过程；题目二选一，每题 10 分，共 10 分）}
+\ExamNote{试卷与答案卷中本大题两题的顺序相反，此处按试卷顺序排列}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+图 $G(V,E)$ 的顶点着色问题（vertex coloring）是指将图 $G$ 中的顶点进行着色，使得图中任意一条边上的两个顶点颜色不同。当且仅当图 $G$ 存在一个不多于 $k$ 种颜色进行着色的方案时，我们称图 $G$ 是可以 $k$-顶点着色的（$k$-vertex-colorable）。
+
+（1）证明：一个顶点度数最大值为 $\Delta$ 的图是可以 $\Delta+1$ 着色的。
+
+（2）证明：对于可以 3-顶点着色的图 $G(V,E)$ 中的任意一个顶点 $v$，他的邻居 $N(v)$ 是可以 2 染色的（邻居指与该顶点间有边的顶点集合）。
+
+（3）图 $G(V,E)$ 中含有 $n$ 条边。给出一个多项式时间的算法，对可以 3-顶点着色的图 $G(V,E)$ 最多使用 $O(\sqrt{n})$ 种颜色对其进行顶点着色。
+\end{examq}
+\begin{examans}
+1) 假定 $N(v)$ 不是二分图。那么他存在一个奇圈，每一个点都与点 $v$ 相邻。可以发现这样的一个图不能被三染色，与假设矛盾。
+
+2）逐个对图中的点进行染色即可完成。具体过程，对于一个尚未染色的点，将其染色为与他的邻居均不相同的颜色，重复上述过程直至所有的点都被染色为止。证明：由于顶点度数最大值为 $\Delta$，因此需要的颜色数量不会超过 $\Delta+1$。
+
+\ExamErrata{原答案 1)、2) 的内容与题目（1）（2）对调：1) 实为第（2）问的解答，2) 实为第（1）问的解答}
+
+3) 1. 考虑集合 $S=\{v\in V \mid d(v)\ge\sqrt{n}\}$。将其中的点 $v\in S$ 染色为 $c_{v1}$，$v$ 的邻居染色为 $c_{v2}$ 与 $c_{v3}$。2. 剩余的点最大度数小于 $\sqrt{n}$。根据第二问所述方式进行染色。
+
+上述算法多项式时间内可解。两个部分所用的颜色数均为 $O(\sqrt{n})$。因此所需要的颜色数为 $O(\sqrt{n})$。
+\end{examans}
+
+\item
+\begin{examq}
+考虑如下的 3 维匹配问题（3-Dimensional Matching Problem）。给定不相交的三个集合 $X$，$Y$ 和 $Z$，以及有序三元组集合 $T\subseteq X\times Y\times Z$。对于集合 $M\subseteq T$，如果 $X\cup Y\cup Z$ 中的任意一个元素在集合 $M$ 的三元组中最多被包含了一次，我们称 $M$ 是一个三维匹配（3-dimensional matching）。最大三维匹配问题是指找到 $T$ 中具有最多元素个数的三维匹配 $M$（即最大化 $|M|$）。
+
+请给出一个多项式时间的算法，使得能够找到给定问题的一个三维匹配，使得这个三维匹配的大小至少为该问题最优三维匹配大小的 $1/3$。
+\end{examq}
+\begin{examans}
+（答案卷中附有题例：$X=\{x_1,x_2,x_3,x_4\}$，$Y=\{y_1,y_2,y_3,y_4\}$，$Z=\{z_1,z_2,z_3,z_4\}$，$T=\{(x_1,y_1,z_1),(x_1,y_2,z_2),(x_2,y_2,z_3)\}$。$M=\{(x_1,y_1,z_1),(x_2,y_2,z_3)\}$ 是 $T$ 中的一个三维匹配，而 $N=\{(x_1,y_2,z_2),(x_2,y_2,z_3)\}$ 不是 $T$ 中的一个三维匹配。这是因为 $N$ 中的两个元素同时包含了 $y_2$。）
+
+在 3D-matching 中，每一个匹配中的边是一个三角形，类似于最大化二匹配问题。我们逐个添加三角形直到不能再添加三角形为止。
+
+证明：每一个使用上述算法获得的三维匹配，至多占用最优解中的 3 个三维匹配的点。可以通过反证法证明近似比。
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,533 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2026 年秋季学期力学（H）期中试卷（回忆版）}
+
+\ExamRecallNote{该试题为回忆版本，题解非评分标准和标答，仅供参考。}
+
+\begin{enumerate}[label=\textbf{第 \arabic* 题},leftmargin=0pt,itemindent=*,align=left]
+\item （5, 5 分）
+\begin{examq}
+
+(a) 杯子盛水后的总质量为 $m_1$，质量为 $m_2$ 的木块浮在水面上，木块对水的作用力等于木块重力 $m_2g$，因而这时桌面对杯底的支承力为 $(m_1+m_2)g$。若让木块从杯底自由释放，其将加速上浮，有人说这时桌面的支承力大于 $(m_1+m_2)g$，因为这时水对木块的浮力大于木块重力，由牛顿第三定律，木块对水的作用力也大于木块重力。你认为对吗？试说明之。
+
+(b) 天文学观测发现，许多星系外围的恒星绕星系中心旋转时，其轨道速度并没有随着距离增大而明显减小，而是近似保持恒定。假设恒星绕星系中心作圆周运动，且星系的质量分布均匀。根据牛顿力学，外围恒星的轨道速度应如何随距离变化？观测结果与这一预测不符，是否需要修改引力理论？
+\end{examq}
+\begin{examans}
+
+(a) 该说法不对。木块加速上浮时，木块有向上的加速度，但是会有等体积的水向下加速运动填补木块的位置，整体质心是向下加速的，故桌面对杯底的支持力小于 $(m_1+m_2)g$。此外，也不能直接使用阿基米德公式定量计算出结果，因为浮力公式仅适用于静流体。
+
+(b) 万有引力提供圆周运动向心力
+\begin{equation}
+G\frac{M(r)m}{r^2} = m\frac{v^2}{r} \tag{1}
+\end{equation}
+均匀分布下 $M(r) = \dfrac43\pi\rho r^3$，代入得到
+\begin{equation}
+v = \sqrt{\frac{4\pi G\rho}{3}}\,r \tag{2}
+\end{equation}
+牛顿力学预测轨道速度随距离 $r$ 线性增大。观测和该预测不符，不一定需要修改引力理论；主流解释是星系中存在暗物质，使得引力质量随半径的变化规律改变，从而恒星轨道速率近似不变。
+\end{examans}
+
+\item （10 分）
+\begin{examq}
+
+一架无人机 $P$ 在水平面内飞行。雷达站位于同一水平面内的 $O$ 点。无人机飞行过程中，雷达测得其径向速度恒为 $u > 0$（即无人机与雷达的距离以恒定速率增加），同时无人机自身始终以恒定速率 $v_0$ 飞行，显然 $v_0 > u$。取 $O$ 为原点建立极坐标系 $(r,\theta)$。初始时无人机距雷达为 $R$，其极角为 $\theta = 0$。
+
+（1）求无人机的运动学参量 $v_r, v_\theta, a_r, a_\theta$；
+
+（2）求无人机的轨迹方程 $r = r(\theta)$；
+
+（3）求无人机运动的切向加速度 $a_\tau$、法向加速度 $a_n$，并求曲率半径 $\rho$。
+\end{examq}
+\begin{examans}
+
+极坐标下速度分量为
+\begin{equation}
+v_r = \dot r,\quad v_\theta = r\dot\theta \tag{3}
+\end{equation}
+题设径向速度恒定 $v_r = u$，速率满足
+\begin{equation}
+v_0^2 = v_r^2 + v_\theta^2 \tag{4}
+\end{equation}
+代入 $v_r = u$ 解得角向速度
+\[
+v_\theta = \sqrt{v_0^2 - u^2}
+\]
+于是
+\[
+\boxed{v_r = u,\quad v_\theta = \sqrt{v_0^2 - u^2}}
+\]
+由 $\dot r = u$，$r\dot\theta = \sqrt{v_0^2-u^2}$，两式相除得到轨迹微分关系
+\begin{equation}
+\frac{\mathrm dr}{\mathrm d\theta} = \frac{\dot r}{\dot\theta} = \frac{ru}{\sqrt{v_0^2-u^2}} \tag{5}
+\end{equation}
+令 $k = \dfrac{u}{\sqrt{v_0^2-u^2}}$，分离变量积分
+\[
+\int_R^r \frac{\mathrm dr'}{r'} = k\int_0^\theta \mathrm d\theta', \qquad \ln\frac rR = k\theta
+\]
+得到轨迹方程
+\[
+\boxed{r(\theta) = R\exp\left(\frac{u}{\sqrt{v_0^2-u^2}}\theta\right)}
+\]
+极坐标加速度分量
+\begin{equation}
+a_r = \ddot r - r\dot\theta^2,\quad a_\theta = r\ddot\theta + 2\dot r\dot\theta \tag{6}
+\end{equation}
+$\dot r = u = \text{常数} \implies \ddot r = 0$；由 $r\dot\theta = \sqrt{v_0^2-u^2}$ 则 $\dot\theta = \dfrac{\sqrt{v_0^2-u^2}}{r}$。对时间求导：
+\[
+\ddot\theta = -\frac{u\sqrt{v_0^2-u^2}}{r^2}
+\]
+将 $\ddot r = 0$，$\dot\theta = \dfrac{\sqrt{v_0^2-u^2}}{r}$，$\ddot\theta = -\dfrac{u\sqrt{v_0^2-u^2}}{r^2}$ 代入 (6) 算出
+\[
+\boxed{a_r = -\frac{v_0^2-u^2}{r},\quad a_\theta = \frac{u\sqrt{v_0^2-u^2}}{r}}
+\]
+等角螺线的速度方向与径向夹角 $\alpha$ 恒定：$\tan\alpha = \dfrac{v_\theta}{v_r} = \dfrac{\sqrt{v_0^2-u^2}}{u}$。无人机速率 $v_0$ 不变，切向加速度
+\[
+\boxed{a_\tau = 0}
+\]
+加速度全部为法向分量，$a_n = \sqrt{a_r^2 + a_\theta^2}$
+\[
+\boxed{a_n = \frac{v_0\sqrt{v_0^2-u^2}}{r}}
+\]
+由法向加速度公式 $a_n = \dfrac{v_0^2}{\rho}$ 得
+\[
+\boxed{\rho = \frac{v_0r}{\sqrt{v_0^2-u^2}}}
+\]
+\end{examans}
+
+\item （10 分）
+\begin{examq}
+
+在北半球纬度为 $\lambda$ 的某处，一座喷泉将水以相对于地面大小为 $v_0$ 的速度沿当地竖直向上喷出。假设水滴离开喷口后不再与其他水滴相互作用。忽略空气阻力，且喷泉最大高度远小于地球半径，并以当地重力加速度 $g$ 为常量。在地球自转角速度 $\omega$ 的一阶近似下，求水滴返回喷口高度时的水平偏移。
+\end{examq}
+\begin{examans}
+
+取随地球自转的坐标系，原点位于喷口，$x$ 轴沿地平面指向南，$y$ 轴沿地平面指向东，$z$ 轴沿当地竖直向上。纬度 $\lambda$ 从赤道起算，则地球自转角速度在该坐标系中的分解为地轴单位矢量 $\hat{\bm\omega}$ 的分解，其水平分量指向北，即沿 $-x$ 方向，故有
+\begin{equation}
+\bm\omega = -\omega\cos\lambda\,\hat{\bm x} + \omega\sin\lambda\,\hat{\bm z} \tag{7}
+\end{equation}
+水滴的初速度为
+\begin{equation}
+\bm v(0) = v_0\,\hat{\bm z} \tag{8}
+\end{equation}
+在转动坐标系中，运动方程为
+\begin{equation}
+\ddot{\bm r} = -g\,\hat{\bm z} - 2\bm\omega\times\dot{\bm r} \tag{9}
+\end{equation}
+此方程中科里奥利项本身含 $\omega$，在小量 $\omega$ 的一阶近似下，只需把零阶（即 $\omega = 0$）的运动代入该项右端，用近似解 $t$ 时刻位置中的 $\omega$ 更高阶部分去求下一阶非零修正。零阶运动由 $g$ 为常量、竖直上抛给出
+\begin{equation}
+\bm r^{(0)}(t) = \Bigl(v_0t - \frac12gt^2\Bigr)\hat{\bm z} \tag{10}
+\end{equation}
+相应地零阶速度为
+\begin{equation}
+\dot{\bm r}^{(0)}(t) = (v_0 - gt)\hat{\bm z} \tag{11}
+\end{equation}
+将式 (7) 与式 (11) 代入式 (9) 右端，计算叉积
+\begin{equation}
+\bm\omega\times\dot{\bm r}^{(0)} = (-\omega\cos\lambda\,\hat{\bm x} + \omega\sin\lambda\,\hat{\bm z})\times(v_0 - gt)\hat{\bm z} \tag{12}
+\end{equation}
+于是三个分量的运动方程化为
+\begin{equation}
+\ddot x = 0\,,\qquad \ddot y = -2\omega(v_0 - gt)\cos\lambda\,,\qquad \ddot z = -g \tag{13}
+\end{equation}
+对 $x$ 方向积分得
+\begin{equation}
+x(t) = 0 \tag{14}
+\end{equation}
+对 $y$ 方向积分一次与两次分别得
+\begin{gather}
+\dot y(t) = -2\omega\cos\lambda\Bigl(v_0t - \frac12gt^2\Bigr) \tag{15}\\
+y(t) = -2\omega\cos\lambda\Bigl(\frac12v_0t^2 - \frac16gt^3\Bigr) \tag{16}
+\end{gather}
+对 $z$ 方向积分发现与式 (10) 一致，即无一阶 $z$ 方向修正。水滴返回喷口高度即 $z = 0$ 的时刻，由 $v_0t - \frac12gt^2 = 0$ 给出
+\begin{equation}
+T = \frac{2v_0}{g} \tag{17}
+\end{equation}
+将式 (17) 代入式 (16)
+\begin{equation}
+y(T) = -2\omega\cos\lambda\left(\frac12v_0\frac{4v_0^2}{g^2} - \frac16g\frac{8v_0^3}{g^3}\right) = -2\omega\cos\lambda\cdot\frac{2v_0^3}{3g^2} = -\frac{4\omega v_0^3\cos\lambda}{3g^2} \tag{18}
+\end{equation}
+综上水滴返回喷口高度时的水平偏移为
+\begin{equation}
+\Delta x = 0\,,\qquad \Delta y = -\frac{4\omega v_0^3\cos\lambda}{3g^2} \tag{19}
+\end{equation}
+偏移大小 $d = \frac{4\omega v_0^3}{3g^2}\cos\lambda$，由于 $y$ 轴指向东，$\Delta y < 0$ 表明水滴落在喷口的正西侧。上述结果只保留 $\omega$ 的一阶项，它的量级为 $\omega v_0T^2 \sim \omega T\cdot d_0$，其中 $d_0 \sim gT^2$ 为运动尺度，下一阶修正为 $\omega^2$ 阶的 $x$ 向（即南北向）偏移，在本近似下不予计入，这与竖直速度在上升段较大、上升段向西偏转占优的物理图像一致。
+
+若为从高空下落的自由落体运动，$v_0 = 0$，$T = v_0/g$，据 (16) 知 $\Delta y > 0$ 即落体偏东。
+\end{examans}
+
+\item （4, 5, 5, 4 分）
+\begin{examq}
+
+一车厢以水平加速度 $a$ 前进。车厢内一质量为 $m$ 的小球用一根长为 $l$、无质量的刚性轻杆系于车厢顶端，可在竖直面内绕悬挂点无摩擦地转动（取车厢为参考系）。
+
+(a) 小球在车内静止时处于平衡，求平衡时杆相对竖直方向的偏角 $\theta_0$。
+
+(b) 写出小球在任意角位置 $\theta$（相对竖直方向，逆时针为正）的切向动力学方程。
+
+(c) 若小球恰好能完成整圈转动，求它经过平衡点时所需的最小速率。
+
+(d) 若改用一根不可伸长的柔绳，重新讨论小球经过平衡点时所需的最小速率。
+\end{examq}
+\begin{examans}
+
+首先约定 $\theta$ 正方向为从杆竖直向下开始，顺时针旋转。
+
+(a) 车厢为非惯性系，小球受到重力 $mg$、惯性力 $ma$、杆的作用力。平衡时合力为零，切向合力为 0。
+\begin{equation}
+mg\sin\theta_0 = ma\cos\theta_0 \tag{20}
+\end{equation}
+整理得
+\begin{equation}
+\tan\theta_0 = \frac ag \implies \theta_0 = \arctan\frac ag \tag{21}
+\end{equation}
+
+(b) 等效重力加速度大小 $g_{\text{eq}} = \sqrt{g^2+a^2}$，等效重力方向沿平衡位置。对任意角度 $\theta$，切向合力提供切向加速度，切向加速度 $a_t = l\ddot\theta$。
+\begin{equation}
+-mg\sin\theta + ma\cos\theta = ml\ddot\theta \tag{22}
+\end{equation}
+
+(c) 刚性杆，恰好完成整圈转动的临界条件：在等效重力场的最高点（与平衡点相差 $\pi$），小球速度为 0。平衡点的动能完全转化为等效重力势能：
+\begin{equation}
+\frac12mv_0^2 = mg_{\text{eq}}\cdot2l \tag{23}
+\end{equation}
+代入 $g_{\text{eq}} = \sqrt{g^2+a^2}$
+\begin{equation}
+v_0 = \sqrt{4l\sqrt{g^2+a^2}} \tag{24}
+\end{equation}
+
+(d) 柔绳，绳只能提供拉力，临界条件：在等效重力场最高点，绳拉力为 0，等效重力提供向心力。设最高点速度为 $v_{\text{top}}$
+\begin{equation}
+mg_{\text{eq}} = m\frac{v_{\text{top}}^2}{l} \tag{25}
+\end{equation}
+由机械能守恒，平衡点到最高点势能增加 $2mg_{\text{eq}}l$
+\begin{equation}
+\frac12mv_0^2 = \frac12mv_{\text{top}}^2 + 2mg_{\text{eq}}l \tag{26}
+\end{equation}
+联立解得
+\begin{equation}
+v_0 = \sqrt{5l\sqrt{g^2+a^2}} \tag{27}
+\end{equation}
+\end{examans}
+
+\item （15 分）
+\begin{examq}
+
+质量为 $m$ 的质点在光滑水平面上运动，受到固定力心 $O$ 的中心力 $\bm F = -k\bm r$，$k > 0$。初始位置 $(x_0,y_0) = (l,0)$，初速度 $(v_{x0},v_{y0}) = (0,v_0)$，其中 $l > 0$，$v_0 > 0$。
+
+（1）求质点与 $O$ 的最大、最小距离。
+
+（2）写出质点径向运动的有效势能 $U_{\text{eff}}(r)$，并画出其随 $r$ 变化的示意曲线。
+
+（3）求轨道方程，及做圆周运动的条件。
+\end{examq}
+\begin{examans}
+
+首先写出 $x$、$y$ 方向的运动微分方程：
+\begin{equation}
+m\ddot x = -kx,\quad m\ddot y = -ky \tag{28}
+\end{equation}
+令 $\omega = \sqrt{\dfrac km}$，方程化为 $\ddot x + \omega^2x = 0$，$\ddot y + \omega^2y = 0$，简谐振动。结合初始条件 $t = 0$ 时 $x = l$，$\dot x = 0$；$y = 0$，$\dot y = v_0$，直接猜出解：
+\begin{equation}
+x(t) = l\cos\omega t,\quad y(t) = \frac{v_0}{\omega}\sin\omega t \tag{29}
+\end{equation}
+以原点为参考点，角动量守恒：
+\begin{equation}
+L = m(x\dot y - y\dot x) = mlv_0 \tag{30}
+\end{equation}
+系统总机械能（动能加弹性势能）守恒：
+\begin{equation}
+E = \frac12mv_0^2 + \frac12kl^2 \tag{31}
+\end{equation}
+
+（1）根据 (29) 得知轨迹为以 $O$ 为中心的椭圆，所以质点与 $O$ 的最大、最小距离为半长轴、半短轴
+\[
+r_{\max} = \max\left(l,\frac{v_0}{\omega}\right),\quad r_{\min} = \min\left(l,\frac{v_0}{\omega}\right)
+\]
+其中 $\omega = \sqrt{k/m}$。
+
+（2）中心力场径向有效势能定义为离心势能加上中心势能：
+\begin{equation}
+U_{\text{eff}}(r) = \frac{L^2}{2mr^2} + \frac12kr^2 \tag{32}
+\end{equation}
+代入 $L = mlv_0$
+\[
+U_{\text{eff}}(r) = \frac{m^2l^2v_0^2}{2mr^2} + \frac12kr^2 = \frac{ml^2v_0^2}{2r^2} + \frac12kr^2
+\]
+$U_{\text{eff}}(r)$ 在 $r > 0$ 上，$r \to 0^+$ 时 $U_{\text{eff}} \to +\infty$；$r \to +\infty$ 时 $U_{\text{eff}} \to +\infty$；求导取极小：$\dfrac{\mathrm dU_{\text{eff}}}{\mathrm dr} = -\dfrac{ml^2v_0^2}{r^3} + kr = 0$，极小点 $r_0 = \sqrt{\dfrac{mlv_0}{\sqrt k}}$，曲线是先减后增的 U 型。\ExamErrata{由 $r_0^4 = ml^2v_0^2/k$，疑为 $r_0 = \sqrt{\sqrt m\,lv_0/\sqrt k}$}
+
+（3）轨道方程，由参数解 $\dfrac xl = \cos\omega t$，$\dfrac{\omega y}{v_0} = \sin\omega t$，平方相加：
+\begin{equation}
+\frac{x^2}{l^2} + \frac{y^2}{(v_0/\omega)^2} = 1 \tag{33}
+\end{equation}
+这是椭圆轨道。圆周运动条件：椭圆长短半轴相等，$l = \dfrac{v_0}{\omega}$，即 $v_0 = l\sqrt{\dfrac km}$。
+\end{examans}
+
+\item （15 分）
+\begin{examq}
+
+一个半径为 $R$ 的水平圆盘绕通过圆心的竖直轴以恒定角速度 $\omega$ 转动。圆盘上放置一根长度为 $L$、质量为 $M$ 的均匀柔软细链，满足 $L < R$。细链沿圆盘的一条半径放置，其内端固定在距离转轴为 $r_0$ 的位置，外端自由，其中 $r_0 + L < R$。细链与圆盘之间的静摩擦系数为 $\mu$，重力加速度为 $g$。假设细链随圆盘一起转动，并始终保持径向伸直。求：
+
+(1) 若忽略摩擦力，求细链各处的张力分布 $T(r)$，并指出张力最大的位置。
+
+(2) 假设静摩擦力在整根细链上均达到最大值，且方向均指向圆心，求张力分布，并由此讨论这一假设成立的条件。
+
+(3) 若细链内端突然断开，讨论细链是否会立即沿径向向外滑动，并说明理由。
+\end{examq}
+\begin{examans}
+
+(1) 取随圆盘一起转动的参考系，设细链内端位于 $r_0$，外端位于 $r_1 = r_0 + L$，记 $x = r_1 - r$ 为截面 $r$ 到外端的距离。细链沿径向均匀分布，线密度为 $M/L$。以从截面 $r$ 到外端 $r_1$ 的这一段为研究对象，其质量为 $m = \dfrac ML(r_1 - r)$，质心距轴心为
+\begin{equation}
+r_c = \frac{1}{r_1 - r}\int_r^{r_1} r'\,\mathrm dr' = \frac{r + r_1}{2} \tag{34}
+\end{equation}
+忽略摩擦力时，这一段只受截面 $r$ 处内端一侧对它的张力 $T(r)$（指向圆心），外端自由，$T(r_1) = 0$。细链随盘做圆周运动，所需的向心力全部由张力提供，对这一段应用径向的牛顿第二定律得
+\begin{equation}
+T(r) = mr_c\omega^2 = \frac ML(r_1 - r)\cdot\frac{r + r_1}{2}\,\omega^2 = \frac{M\omega^2}{2L}\left(r_1^2 - r^2\right),\quad r_0 \le r \le r_1 \tag{35}
+\end{equation}
+由式 (35) 知 $T(r)$ 随 $r$ 增大而线性减小，故张力最大的位置在内端 $r = r_0$ 处，最大张力为
+\begin{equation}
+T_{\max} = T(r_0) = \frac{M\omega^2}{2L}\left[(r_0 + L)^2 - r_0^2\right] = \frac{M\omega^2}{2}(2r_0 + L) \tag{36}
+\end{equation}
+外端 $r = r_1$ 处 $T = 0$。
+
+(2) 设静摩擦力在整根细链上处处达到最大值且指向圆心，则单位长度细链受最大静摩擦力 $f_{\max} = \mu gM/L$。仍取 $r$ 到 $r_1$ 的一段：它受截面 $r$ 处的张力 $T(r)$（指向圆心）以及指向圆心、均匀分布的静摩擦力 $f_{\max}(r_1 - r)$，对其应用径向的牛顿第二定律得
+\begin{equation}
+T(r) + \frac{\mu gM}{L}(r_1 - r) = \frac ML(r_1 - r)\cdot\frac{r + r_1}{2}\,\omega^2 \tag{37}
+\end{equation}
+解得
+\begin{equation}
+T(r) = \frac{M\omega^2}{2L}\left(r_1^2 - r^2\right) - \frac{\mu gM}{L}(r_1 - r),\quad r_0 \le r \le r_1 \tag{38}
+\end{equation}
+由 $T'(r) = 0$ 可得张力极大值位置（二次函数顶点）
+\begin{equation}
+r^* = \frac{\mu g}{\omega^2} \tag{39}
+\end{equation}
+
+\textbf{分类讨论}
+\begin{enumerate}[label=\arabic*.]
+\item 当 $\dfrac{2\mu g}{2r_0 + L} < \omega^2 < \dfrac{2\mu g}{r_0 + L}$
+
+若仍让摩擦力在内端取最大值，则由式 (38) 得到 $T(r_0) < 0$，即内端附近所需的向心力连静摩擦上限都用不满，那里的实际静摩擦力不可能达到最大值，多余部分对应的 $T(r)$ 应截断为零。具体地说，记实际静摩擦力未用满的位置为 $r_{\mathrm b}$，则当 $r \ge r_{\mathrm b}$ 时静摩擦取满、$T(r)$ 由式 (38) 描述；当 $r_0 \le r \le r_{\mathrm b}$ 时静摩擦未用满、$T(r) = 0$。其中 $r_{\mathrm b}$ 由“外段所需向心力恰等于外段静摩擦上限”确定
+\begin{equation}
+\int_{r_{\mathrm b}}^{r_1}\frac ML\omega^2r'\,\mathrm dr' = \mu g\frac ML(r_1 - r_{\mathrm b}) \Longrightarrow r_{\mathrm b} = \frac{2\mu g}{\omega^2} - r_1 \tag{40}
+\end{equation}
+分类讨论条件保证了 $r_0 < r_{\mathrm b} < r_0 + L$。
+\item 当 $\dfrac{2\mu g}{2r_0 + L} < \omega^2$
+
+绳上处处有 $T(r) > 0$，此时对应角速度充分大以至于全体静摩擦力都不足以提供向心力，需要固定端提供额外拉力，即第二问所述情形。
+\item 当 $\omega^2 < \dfrac{\mu g}{r_0 + L}$
+
+绳上处处有 $T(r) < 0$，此时对应角速度过小以至于静摩擦力足以提供向心力，不需要固定端提供额外拉力。
+\end{enumerate}
+
+(3) 内端断开后，仅当角速度满足上述第二类情况时，细链立即沿径向向外滑动，否则细链（在整体仍随盘一起转动的前提下）不滑动。
+\end{examans}
+
+\item （10 分）
+\begin{examq}
+
+在光滑水平面上，质量均为 $m$ 的两小球 A、B 由一长为 $l$ 的轻杆相连，另一质量也为 $m$ 的小球 C 以速率 $v_0$ 向着与杆成 $\theta = 45^\circ$ 角的方向运动，与杆上 A 球发生弹性碰撞后，即沿垂直于原速度方向运动，试求碰后 A、B、C 各自的运动状态。
+\end{examq}
+\begin{examans}
+
+约定坐标系：$A$ 指向 $B$ 的方向与 $x$ 正轴夹角为 $\theta$，$C$ 初速度沿 $x$ 正方向，碰撞后 $C$ 沿 $y$ 负方向运动，碰后 $C$ 的速率记为 $v$；$AB$ 系统质心速度为 $\bm v_{\mathrm{cm}} = (v_\parallel, v_\perp)$，$AB$ 系统绕自身质心的角速度为 $\omega$，正方向垂直纸面向外。$AB$ 总质量 $2m$，$AB$ 绕质心转动惯量 $I = 2m\left(\frac l2\right)^2 = \frac12ml^2$。由系统动量守恒：
+\begin{equation}
+mv_0 = 2mv_\parallel,\quad 0 = -mv + 2mv_\perp \tag{41}
+\end{equation}
+弹性碰撞能量守恒：
+\begin{equation}
+\frac12mv_0^2 = \frac12mv^2 + \frac12(2m)\left(v_\parallel^2 + v_\perp^2\right) + \frac12I\omega^2 \tag{42}
+\end{equation}
+取碰撞瞬间 $A$ 点下方地面上的点为角动量参考点，$C$ 碰撞前后对 $A$ 点角动量均为 0，故 $AB$ 系统碰撞后对 $A$ 点总角动量为 0。$AB$ 质心相对 $A$ 的位矢为 $\dfrac l2(\cos\theta,\sin\theta)$，对 $A$ 点角动量等于质心平动角动量加上绕质心转动角动量：
+\begin{equation}
+2m\left(\frac l2\cos\theta\cdot v_\perp - \frac l2\sin\theta\cdot v_\parallel\right) + I\omega = 0 \tag{43}
+\end{equation}
+联立以上三式，适当消元可化为关于 $v$ 的一元二次方程：
+\[
+\left(3 + \cos^2\theta\right)v^2 - v_0\sin2\theta\cdot v - v_0^2\cos^2\theta = 0
+\]
+以及
+\[
+\omega l = v_0\sin\theta - v\cos\theta
+\]
+用求根公式，取 $v > 0$ 的根（如果允许负根，则后续 $\theta$ 只需代入 $45^\circ$、$135^\circ$，这题一共是四种物理图像）：
+\[
+v = v_0\cdot\frac{\sin2\theta + \sqrt{\sin^22\theta + 4(3 + \cos^2\theta)\cos^2\theta}}{2\left(3 + \cos^2\theta\right)}
+\]
+$A$ 球速度等于质心速度加上绕质心转动的速度，$A$ 相对质心位矢 $-\dfrac l2(\cos\theta,\sin\theta)$，转动速度 $\omega\times\bm r$：
+\[
+v_{Ax} = v_\parallel + \omega\cdot\frac l2\sin\theta,\quad v_{Ay} = v_\perp - \omega\cdot\frac l2\cos\theta
+\]
+$B$ 球相对质心位矢 $+\dfrac l2(\cos\theta,\sin\theta)$：
+\[
+v_{Bx} = v_\parallel - \omega\cdot\frac l2\sin\theta,\quad v_{By} = v_\perp + \omega\cdot\frac l2\cos\theta
+\]
+
+\begin{center}
+表 1：四种角度下碰后各小球速度（$C$ 沿 $-y$ 方向，$v_C = v$）
+
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{cccc}
+\toprule
+$\theta$ & $C$ 速度 & $A$ 速度 & $B$ 速度\\
+\midrule
+$45^\circ$ & $\dfrac{1+2\sqrt2}{7}v_0\,(-\hat{\bm y})$ & $\left(\dfrac{10-\sqrt2}{14}v_0, \dfrac{3\sqrt2-2}{14}v_0\right)$ & $\left(\dfrac{4+\sqrt2}{14}v_0, \dfrac{4+\sqrt2}{14}v_0\right)$\\
+$135^\circ$ & $\dfrac{2\sqrt2-1}{7}v_0\,(-\hat{\bm y})$ & $\left(\dfrac{10+\sqrt2}{14}v_0, \dfrac{-3\sqrt2-2}{14}v_0\right)$ & $\left(\dfrac{4-\sqrt2}{14}v_0, \dfrac{4-\sqrt2}{14}v_0\right)$\\
+$225^\circ$ & $\dfrac{1+2\sqrt2}{7}v_0\,(-\hat{\bm y})$ & $\left(\dfrac{10-\sqrt2}{14}v_0, \dfrac{3\sqrt2-2}{14}v_0\right)$ & $\left(\dfrac{4+\sqrt2}{14}v_0, \dfrac{4+\sqrt2}{14}v_0\right)$\\
+$315^\circ$ & $\dfrac{2\sqrt2-1}{7}v_0\,(-\hat{\bm y})$ & $\left(\dfrac{10+\sqrt2}{14}v_0, \dfrac{-3\sqrt2-2}{14}v_0\right)$ & $\left(\dfrac{4-\sqrt2}{14}v_0, \dfrac{4-\sqrt2}{14}v_0\right)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examans}
+
+\item （4, 4, 4 分）
+\begin{examq}
+
+一航天器在质量为 $M$ 的行星周围运动。它要从半径 $r_1$ 的圆轨道转移到半径 $r_2 > r_1$ 的圆轨道，采用 Hohmann 椭圆转移轨道：转移椭圆轨道的近点、远点到行星 $M$ 中心的距离分别为 $r_1$、$r_2$。
+
+(a) 写出半径为 $r$ 的圆周轨道上的速率公式，以及椭圆轨道在近点、远点的速率公式（用 $GM$、$r_1$、$r_2$ 表示）。
+
+(b) 求第一次点火（从 $r_1$ 圆轨道加速到转移椭圆近点）所需速度增量 $\Delta v_1$，以及第二次点火（在转移椭圆远点加速到 $r_2$ 圆轨道）所需速度增量 $\Delta v_2$。
+
+(c) 求转移时间 $t_{\text{trans}}$（转移椭圆轨道半周期），并检验当 $r_2 \to r_1$ 时 $\Delta v_1 + \Delta v_2 \to 0$。
+\end{examq}
+\begin{examans}
+
+(a) 对半径为 $r$ 的圆轨道，万有引力提供向心力
+\begin{equation}
+G\frac{Mm}{r^2} = m\frac{v_c^2}{r} \tag{44}
+\end{equation}
+\[
+v_c = \sqrt{\frac{GM}{r}}
+\]
+霍曼转移椭圆的半长轴 $a = \dfrac{r_1 + r_2}{2}$。椭圆轨道总机械能 $E = -\dfrac{GMm}{2a}$。在近点 $r = r_1$，机械能等于动能加引力势能
+\begin{equation}
+\frac12mv_p^2 - \frac{GMm}{r_1} = -\frac{GMm}{2a} \tag{45}
+\end{equation}
+解得
+\begin{equation}
+v_p = \sqrt{\frac{2GMr_2}{r_1(r_1 + r_2)}} \tag{46}
+\end{equation}
+同理，远点
+\begin{equation}
+v_a = \sqrt{\frac{2GM}{r_2} - \frac{GM}{a}} = \sqrt{\frac{2GMr_1}{r_2(r_1 + r_2)}} \tag{47}
+\end{equation}
+
+(b) 内圆轨道速度 $v_{c1} = \sqrt{\dfrac{GM}{r_1}}$，外圆轨道速度 $v_{c2} = \sqrt{\dfrac{GM}{r_2}}$。第一次点火在近点，速度增量
+\begin{equation}
+\Delta v_1 = v_p - v_{c1} = \sqrt{\frac{2GMr_2}{r_1(r_1 + r_2)}} - \sqrt{\frac{GM}{r_1}} \tag{48}
+\end{equation}
+第二次点火在远点，速度增量
+\begin{equation}
+\Delta v_2 = v_{c2} - v_a = \sqrt{\frac{GM}{r_2}} - \sqrt{\frac{2GMr_1}{r_2(r_1 + r_2)}} \tag{49}
+\end{equation}
+
+(c) 由开普勒第三定律 $T^2 = \dfrac{4\pi^2}{GM}a^3$，转移时间为椭圆轨道半周期
+\begin{equation}
+t_{\text{trans}} = \frac T2 = \pi\sqrt{\frac{a^3}{GM}} = \pi\sqrt{\frac{(r_1 + r_2)^3}{8GM}} \tag{50}
+\end{equation}
+取极限 $r_2 \to r_1 = r$，代入得 $\Delta v_1 \to \sqrt{\dfrac{GM}{r}} - \sqrt{\dfrac{GM}{r}} = 0$，$\Delta v_2 \to \sqrt{\dfrac{GM}{r}} - \sqrt{\dfrac{GM}{r}} = 0$，因此 $\Delta v_1 + \Delta v_2 \to 0$。
+\end{examans}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,473 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+% 本卷追加宏定义
+\providecommand{\dbar}{\text{\normalfont\dj}}
+\providecommand{\diff}{\mathrm{d}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期热学（B）期末试卷}
+
+可能用到的常数：$R=8.31\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$；$N_A=6.02\times10^{23}\ \mathrm{mol^{-1}}$；$1\ \mathrm{atm}=1.01\times10^{5}\ \mathrm{Pa}$；单原子分子 $C_{V,m}=\frac{3}{2}R$；双原子分子 $C_{V,m}=\frac{5}{2}R$。
+
+\section*{一、选择题（共 15 分，每题 3 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+在下列说法：
+
+(1) 可逆过程一定是准静态过程。
+
+(2) 准静态过程一定是可逆的。
+
+(3) 不可逆过程一定是非准静态过程。
+
+(4) 非准静态过程一定是不可逆的。
+
+中，哪些是正确的？
+\begin{enumerate}[label=\Alph*.]
+\item (1)、(4)
+\item (2)、(3)
+\item (1)、(2)、(3)、(4)
+\item (1)、(3)
+\end{enumerate}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+分别处于绝热容器两侧（中间有隔板）的两种不同种类的理想气体，抽去隔板混合前后（说明：$S$ 为熵，$U$ 为热力学内能，$H$ 为焓）：
+\begin{enumerate}[label=\Alph*.]
+\item $\Delta S=0$、$\Delta U=0$
+\item $\Delta H>0$、$\Delta U=0$
+\item $\Delta S=0$、$\Delta H=0$
+\item $\Delta S>0$、$\Delta U=0$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+在克拉珀龙方程中，当体积差 $V_1-V_2\to0$ 时，意味着：
+\begin{enumerate}[label=\Alph*.]
+\item 相变潜热趋于零；
+\item 相变压力对温度的敏感性趋于无限大；
+\item 系统不能发生相变；
+\item 化学势差为零。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+在标准状态下，若氧气（视为刚性双原子分子的理想气体）和氦气的体积比 $V_1/V_2=1/2$，则其内能之比 $U_1/U_2$ 为：
+\begin{enumerate}[label=\Alph*.]
+\item $3/10$
+\item $1/2$
+\item $5/6$
+\item $5/3$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+一定量的理想气体，分别经历如图（1）所示的 $abc$ 过程（图中虚线 $ac$ 为等温线），和图（2）所示的 $def$ 过程（图中虚线 $df$ 为绝热线）。请判断这两种过程是吸热还是放热。
+\begin{enumerate}[label=\Alph*.]
+\item $abc$ 过程吸热，$def$ 过程放热；
+\item $abc$ 过程放热，$def$ 过程吸热；
+\item $abc$ 过程和 $def$ 过程都吸热；
+\item $abc$ 过程和 $def$ 过程都放热。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\draw[->] (0,0) -- (3.1,0) node[right] {$V$};
+\draw[->] (0,0) -- (0,2.6) node[left] {$p$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (0.6,2.1) .. controls (1.1,1.1) and (1.7,0.6) .. (2.6,0.3);
+\draw[thick,postaction={decorate},decoration={markings,mark=at position 0.28 with {\arrow{>}}}]
+  (0.6,2.1) .. controls (0.85,0.75) and (1.4,0.35) .. (2.6,0.3);
+\node[above left] at (0.6,2.1) {$a$};
+\node[below] at (1.3,0.42) {$b$};
+\node[below right] at (2.6,0.3) {$c$};
+\node at (1.5,-0.55) {图（1）};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\draw[->] (0,0) -- (3.1,0) node[right] {$V$};
+\draw[->] (0,0) -- (0,2.6) node[left] {$p$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (0.6,2.1) .. controls (1.0,1.0) and (1.5,0.5) .. (2.3,0.25);
+\draw[thick,postaction={decorate},decoration={markings,mark=at position 0.3 with {\arrow{>}}}]
+  (0.6,2.1) .. controls (0.75,0.6) and (1.2,0.2) .. (2.3,0.25);
+\node[above left] at (0.6,2.1) {$d$};
+\node[left] at (0.78,0.85) {$e$};
+\node[below right] at (2.3,0.25) {$f$};
+\node at (1.5,-0.55) {图（2）};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（共 15 分，每题 5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+热力学第二定律的推论告诉我们在无穷小可逆过程中系统吸热和熵变有关系：$\diff S=\dbar Q/T$，但在实际中我们发现气体的绝热自由膨胀总是一个熵增的过程，请解释原因。
+\end{examq}
+\begin{examans}
+系统吸热和熵变关系：$\diff S=\dbar Q/T$ 仅对（理想的）可逆热力学过程成立，此时系统若经绝热过程（$\dbar Q=0$）演化则熵不变（2 分）。
+
+实际发生的热力学过程均为不可逆过程，对不可逆过程热力学第二定律的推论告诉我们此时有 $\diff S>\dbar Q/T$，系统若经绝热过程（$\dbar Q=0$）演化则熵增加，气体的绝热自由膨胀就是一个例子（3 分）。
+\end{examans}
+
+\item
+\begin{examq}
+家用冰箱常用蒸汽压缩式制冷机实现制冷，蒸汽压缩式制冷机通常包括压缩机、冷凝器、节流阀、蒸发器四个部分，请结合节流过程简述其制冷原理。
+\end{examq}
+\begin{examans}
+压缩机由外界做功将制冷剂（或称制冷气体）压缩成高温高压的气体（1 分）；冷凝器将高温高压的气体变为中温高压的液态制冷剂（1 分）；制冷剂通过节流阀，经过绝热节流膨胀变为低温低压的液体（2 分）；最后蒸发器让低温低压的制冷剂液体吸热，达到制冷效果（1 分）。
+\end{examans}
+
+\item
+\begin{examq}
+从微观角度看为什么实际气体的宏观性质和理想气体有差别？
+\end{examq}
+\begin{examans}
+气体由大量做无规则热运动的分子构成（2 分），实际气体分子之间存在着相互作用的引力和斥力，而理想气体模型忽略了气体分子之间的作用力以及分子本身的体积，因此在宏观性质上，它们存在差别（3 分）。
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算题与证明题（共 70 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（15 分）考虑潮湿空气在大气层中上升的问题。地面上有一团潮湿空气，其温度 $T_0=300\ \mathrm{K}$，压强 $p_0$ 为一个大气压，水蒸气的摩尔百分比为 $x$。把此气体当成是理想气体，其摩尔质量为 $m$，等压热容和等容热容的比值为 $\gamma=5/3$。在同等条件下，潮湿空气的密度低于干燥空气，因此潮湿空气会上升。假设气体上升过程是绝热的，且不考虑水蒸气凝结成水，求此气体的压强和温度随高度的变化。
+\end{examq}
+\begin{examans}
+底面积为 $A$、高度在 $z$ 至 $z+\Delta z$ 处的潮湿空气力学平衡方程为：
+\[
+\bigl(p(z)-p(z+\Delta z)\bigr)A=\nu mg\Longrightarrow\frac{\diff p}{\diff z}A\Delta z=-\nu mg \tag*{（3 分）}
+\]
+于是有：
+\[
+\frac{\diff p}{\diff z}=-\frac{\nu}{A\Delta z}mg=-\frac{p}{RT}mg\Longrightarrow\frac{\diff p}{p}=-\frac{mg}{RT}\diff z \tag*{（2 分）}
+\]
+对绝热过程有：
+\[
+p^{1-\gamma}T^{\gamma}\equiv\mathrm{Const.} \tag*{（2 分）}
+\]
+则有：
+\begin{gather*}
+(1-\gamma)p^{-\gamma}T^{\gamma}\diff p+\gamma p^{1-\gamma}T^{\gamma-1}\diff T=0\\
+\Longrightarrow(\gamma-1)\frac{\diff p}{p}=\gamma\frac{\diff T}{T}\\
+\Longrightarrow-\frac{mg}{RT}\diff z=\frac{\gamma}{\gamma-1}\frac{\diff T}{T}\\
+\Longrightarrow\diff T=-\frac{(\gamma-1)mg}{\gamma R}\diff z
+\end{gather*}
+两边积分可得：
+\[
+T(z)=T_0-\frac{(1-\gamma^{-1})mg}{R}z \tag*{（4 分）}
+\]
+代入到上面关于压强的公式，有：
+\[
+\frac{\diff p}{p}=-\frac{mg}{RT_0-(1-\gamma^{-1})mgz}\diff z=-\frac{1}{f-(1-\gamma^{-1})z}\diff z=\frac{\diff\ln\bigl(f-(1-\gamma^{-1})z\bigr)}{(1-\gamma^{-1})} \tag*{（2 分）}
+\]
+其中 $f=RT_0/mg$。两边积分可得：
+\[
+\ln\frac{p}{p_0}=\frac{1}{(1-\gamma^{-1})}\ln\frac{f-(1-\gamma^{-1})z}{f}=\frac{1}{(1-\gamma^{-1})}\ln\left(1-\frac{(1-\gamma^{-1})mgz}{RT_0}\right)
+\]
+即：
+\[
+p=p_0\left(1-\frac{(1-\gamma^{-1})mgz}{RT_0}\right)^{\frac{1}{1-\gamma^{-1}}} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（14 分）一块隔板将体积 $V$ 的绝热容器分为体积相等的两个部分，容器的左半部装有温度为 $T$ 的 $1\ \mathrm{mol}$ 范德瓦尔斯气体，它的定容比热 $C_V$ 是常数；右半部为真空。当抽去隔板后，气体膨胀，充满整个容器，试求：
+
+(1) 气体内能的变化 $\Delta U$；
+
+(2) 气体温度的变化 $\Delta T$，并从物理上解释温度变化的来源；
+
+(3) 气体熵的变化 $\Delta S$。
+\end{examq}
+\begin{examans}
+(1) 自由膨胀气体对外不做功，绝热过程与外界也没有热量交换。所以，自由膨胀气体的内能变化为零。\score{3}
+
+(2) 根据内能表达式有：
+\[
+\diff U=C_V\diff T+\left(\frac{\partial U}{\partial V}\right)_T\diff V=C_V\diff T+T\left(\frac{\partial P}{\partial T}\right)_V\diff V-P\diff V \tag*{（2 分）}
+\]
+代入范德瓦尔斯气体表达式，有：
+\[
+C_V\diff T=-T\left(\frac{\partial P}{\partial T}\right)_V\diff V+P\diff V
+\]
+对上式积分有：$\Delta T=-\dfrac{a}{C_VV}$\score{2}
+
+自由膨胀气体分子间距变大，分子的引力势能变大。这样，为了保持内能不变，动能要减小，所以温度降低。\score{2}
+
+(3) 气体熵变表达式为：
+\[
+T\diff S=\diff U+P\diff V=C_V\diff T+T\left(\frac{\partial P}{\partial T}\right)_V\diff V=C_V\diff T+\frac{RT}{V-b}\diff V \tag*{（3 分）}
+\]
+对上式积分有：$S=C_V\ln\dfrac{T-\frac{a}{C_VV}}{T}+R\ln\dfrac{V-b}{V/2-b}$\score{2}
+
+\ExamNote{题干未直接给出范德瓦尔斯修正系数 $a,b$，按往年题经验，修正系数 $a,b$ 默认可以直接假设并在最终答案中使用。}
+\end{examans}
+
+\item
+\begin{examq}
+（14 分）有一个暖气装置，用一个热机带动一个制冷机，制冷机从河水中吸热来加热暖气中的水。同时这暖气中的水又作为热机的低温热源。热机的高温热源（用燃烧煤炭释放的热量维持温度）的温度为 $T_1=327$~℃，河水温度为 $T_3=17$~℃，暖气系统中的水温维持 $T_2=57$~℃。设热机和制冷机都以理想气体为工作物质，分别以可逆卡诺循环和卡诺逆循环工作，那么每燃烧 $1\ \mathrm{kg}$ 的煤可以给暖气系统中的水提供多少热量？这些热量是煤燃烧所发热量的几倍？（煤的燃烧值为 $3.34\times10^{7}\ \mathrm{J\cdot kg^{-1}}$）
+\end{examq}
+\begin{examans}
+由题意有 $T_1=600\ \mathrm{K}$，$T_2=330\ \mathrm{K}$，$T_3=290\ \mathrm{K}$。
+
+燃烧 $1\ \mathrm{kg}$ 煤可以给热机提供 $Q_1=3.34\times10^{7}\ \mathrm{J}$ 热量。
+
+热机效率为：
+\[
+\eta=1-\frac{T_2}{T_1} \tag*{（2 分）}
+\]
+则热机对外做功：
+\[
+W=\eta Q_1 \tag*{（2 分）}
+\]
+热机对低温热源（暖气系统中的水）放热：
+\[
+Q_2=Q_1-W=\frac{T_2}{T_1}Q_1 \tag*{（2 分）}
+\]
+制冷机的制冷系数为：
+\[
+\varepsilon=\frac{T_3}{T_2-T_3} \tag*{（2 分）}
+\]
+用热机输出的功驱动制冷机，则制冷机对暖气中的水提供热量：
+\[
+Q_1'=Q_2'+W=(1+\varepsilon)W=\frac{(T_1-T_2)T_2}{T_1(T_2-T_3)} \tag*{（2 分）}
+\]
+\ExamErrata{最右端漏乘 $Q_1$}
+
+\ExamNote{$Q_2'$ 指河水向热机输入的热量。}
+
+则暖气系统中的水得到的总热量为：
+\[
+Q=Q_2+Q_1'=\left(\frac{T_2}{T_1}+\frac{(T_1-T_2)T_2}{T_1(T_2-T_3)}\right)Q_1=1.42\times10^{8}\ \mathrm{J} \tag*{（2 分）}
+\]
+这一热量是 $1\ \mathrm{kg}$ 煤燃烧释放热量的 $\dfrac{1.42\times10^{8}}{3.34\times10^{7}}=4.25$ 倍。\score{2}
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）室温下一定量理想气体氧气的体积为 $2.5\ \mathrm{L}$，压强为 $1\ \mathrm{atm}$，经过一多方过程后体积变为 $3.5\ \mathrm{L}$，压强为 $0.5\ \mathrm{atm}$，求：
+
+(1) 多方指数 $n$；
+
+(2) 内能的变化；
+
+(3) 吸收的热量；
+
+(4) 氧气膨胀时外界对系统所做的功。
+\end{examq}
+\begin{examans}
+(1) 对于多方过程：
+\[
+p_1V_1^n=p_2V_2^n=C \tag*{（2 分）}
+\]
+两边取对数：
+\[
+\ln p_1+n\ln V_1=\ln p_2+n\ln V_2 \tag*{（1 分）}
+\]
+\[
+n=\frac{\ln p_2-\ln p_1}{\ln V_1-\ln V_2}=\frac{\ln\frac{p_2}{p_1}}{\ln\frac{V_1}{V_2}}=\frac{\ln0.5}{\ln\frac{2.5}{3.5}}=2.06 \tag*{（1 分）}
+\]
+
+(2) 理想气体内能只与温度有关：
+\[
+\diff U=C_V\diff T=\nu C_{V,m}\diff T \tag*{（1 分）}
+\]
+\[
+\Delta U=\nu C_{V,m}(T_2-T_1)
+\]
+室温下双原子分子 $C_{V,m}=\frac{5}{2}R$，
+\begin{align*}
+\Delta U&=\frac{5}{2}\nu R(T_2-T_1)=\frac{5}{2}(p_2V_2-p_1V_1)\\
+&=\frac{5}{2}\times(0.5\ \mathrm{atm}\times3.5\ \mathrm{L}-1\ \mathrm{atm}\times2.5\ \mathrm{L})\times1.01325\times10^{5}\ \mathrm{Pa\cdot atm^{-1}}\,10^{-3}\,\mathrm{m^3\cdot L^{-1}}\\
+&=-80.5\ \mathrm{J}\quad\text{\ExamNote{答案有误，应为 $-189.4$ J。}} \tag*{（2 分）}
+\end{align*}
+
+(3) 设此多方过程的热容量为 $C$，
+\[
+C=\left(\frac{\delta Q}{\diff T}\right)_n=\frac{\diff U+p\diff V}{\diff T}=\frac{\diff U}{\diff T}+\frac{p\diff V}{\diff T}=C_V+\frac{p\diff V}{\diff T} \tag*{（2 分）}
+\]
+由多方过程：
+\[
+pV^n=\mathrm{Const.}\Longrightarrow V^n\diff p+pnV^{n-1}\diff V=0
+\]
+\[
+\Longrightarrow\frac{\diff p}{p}=-\frac{n}{V}\diff V \tag*{（2 分）}
+\]
+由理想气体状态方程：
+\[
+pV=\nu RT\Longrightarrow V\diff p+p\diff V=\nu R\diff T
+\]
+同除以状态方程，得：
+\[
+\frac{\diff p}{p}+\frac{\diff V}{V}=\frac{\diff T}{T}\Longrightarrow\frac{(1-n)\diff V}{V}=\frac{\diff T}{T}\Longrightarrow\frac{p\diff V}{\diff T}=\frac{pV}{T(1-n)}=\frac{\nu R}{1-n} \tag*{（2 分）}
+\]
+气体在此多方过程中吸热：
+\begin{align*}
+Q&=C\Delta T=\left(C_V+\frac{\nu R}{1-n}\right)(T_2-T_1)=\left(\frac{5}{2}\nu R+\frac{\nu R}{1-n}\right)(T_2-T_1)\\
+&=\left(2.5+\frac{1}{1-2.06}\right)(p_2V_2-p_1V_1)=-118.3\ \mathrm{J} \tag*{（1 分）}
+\end{align*}
+系统放热。
+
+(4) 外界对气体做功：
+\[
+W=\Delta Q-U=37.8\ \mathrm{J}\quad\text{\ExamNote{答案有误，应为 $71.1$ J。}} \tag*{（1 分）}
+\]
+\ExamNote{此题第 (3)(4) 问解法很绕。简单得多也是更常见的解法是先对 $W=-p\diff V$ 积分求出做功 $W$，再通过 $W=\Delta Q-U$ 求出吸热 $Q$。}
+
+\ExamNote{此题的标准答案求解过程仅适用于可逆过程，但理想气体多方过程不一定可逆，且题干没有说明该过程是可逆的。若不可逆，题干给出的条件则不足以求解，因而为应试只能视之为可逆过程。}
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）：
+
+(1) 请写出理想气体的麦克斯韦速率分布律，并说明其物理意义；
+
+(2) 分子动能 $\varepsilon_k=\frac{1}{2}mv^2$ 的分布律；
+
+(3) 求出分子的最可几动能（即出现概率最大）。
+\end{examq}
+\begin{examans}
+(1) 理想气体的麦克斯韦速率分布律为：
+\[
+f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-\frac{mv^2}{2kT}} \tag*{（2 分）}
+\]
+其物理意义为处于平衡态的理想气体中速率在 $v$ 附近单位速率间隔内的分子数占总的分子数比例。\score{2}
+
+(2) 由 $\dfrac{\diff N}{N}=f(v)\diff v=h(\varepsilon_k)\diff\varepsilon_k$ 可得：\score{2}
+\begin{align*}
+h(\varepsilon_k)&=f(v)\frac{\diff v}{\diff\varepsilon_k}=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-\frac{mv^2}{2kT}}\frac{\diff\sqrt{\frac{2\varepsilon_k}{m}}}{\diff\varepsilon_k}\\
+&=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{\varepsilon_k}{kT}}\frac{2\varepsilon_k}{m}\frac{1}{\sqrt{2m\varepsilon_k}}\\
+&=\frac{2}{\sqrt{\pi}}\left(\frac{1}{kT}\right)^{\frac{3}{2}}\sqrt{\varepsilon_k}\,e^{-\frac{\varepsilon_k}{kT}} \tag*{（2 分）}
+\end{align*}
+
+(3) 由 $\dfrac{\diff h(\varepsilon_k)}{\diff\varepsilon_k}=0$ 可得：\score{2}
+\[
+\frac{1}{2}\varepsilon_k^{-\frac{1}{2}}e^{-\frac{\varepsilon_k}{kT}}-\frac{1}{kT}e^{-\frac{\varepsilon_k}{kT}}\varepsilon_k^{\frac{1}{2}}=0 \tag*{（1 分）}
+\]
+可得平动动能的最概然值 $\varepsilon_{kp}$：
+\[
+\varepsilon_{kp}=\frac{1}{2}kT \tag*{（1 分）}
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

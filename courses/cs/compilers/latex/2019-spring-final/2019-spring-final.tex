@@ -1,0 +1,357 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{automata}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2019 年春季学期编译原理与技术期末试卷（A 卷）}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=10pt]
+\item[一、]
+\begin{examq}
+在字母表 $\Sigma=\{a,b\}$ 上，为语言：不含连续 3 个 a 的串（包括空串），
+\begin{enumerate}[label=\arabic*.]
+\item 构造描述该语言的正规式。
+\item 构造识别该语言的最简 DFA。
+\item 构造描述该语言的 LL 文法。（15 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1. $(b^*(a|aa)b)^*(a|aa|\varepsilon)$（5 分）\ExamErrata{此式无法生成 $b$、$bb$ 等不含 $a$ 的非空串，疑为 $(b|ab|aab)^*(a|aa|\varepsilon)$}
+
+2.（5 分）
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=2.2cm,every state/.style={minimum size=8mm,inner sep=0pt},auto,initial text=]
+\node[state,initial,accepting] (q0) {0};
+\node[state,accepting,right=of q0] (q1) {1};
+\node[state,accepting,right=of q1] (q2) {2};
+\path[->] (q0) edge node {a} (q1)
+  (q1) edge node {a} (q2)
+  (q0) edge[loop below] node {b} ()
+  (q1) edge[bend right=40,swap] node {b} (q0)
+  (q2) edge[bend right=50,swap] node {b} (q0);
+\end{tikzpicture}
+\end{center}
+
+3.（5 分）
+\begin{align*}
+S&\to bS\mid aA\mid\varepsilon\\
+A&\to bS\mid aB\mid\varepsilon\\
+B&\to bS\mid\varepsilon
+\end{align*}
+\end{examans}
+
+\item[二、]
+\begin{examq}
+为文法 $S\to aSbS\mid\varepsilon$，
+\begin{enumerate}[label=\arabic*.]
+\item 构造递归下降的预测分析函数。其中辅助函数
+\begin{verbatim}
+void match (terminal t) {
+    if (lookahead == t) lookahead = nextToken( );
+    else error( );
+}
+\end{verbatim}
+\item 计算 first(S) 和 follow(S)，构造 LL(1) 分析表。
+\item 构造 LR(1) 项目集及分析表。
+\item 它是 SLR 文法吗？为什么？（20 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1.（5 分）
+\begin{verbatim}
+void S(){
+    if (lookahead=='a') {
+        match('a'); S(); match('b'); S();
+    }
+}
+\end{verbatim}
+
+2.（5 分）\quad $\mathrm{first}(S)=\{a,\varepsilon\}$，\quad $\mathrm{follow}(S)=\{b,\$\}$
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & $a$ & $b$ & $\$$\\ \hline
+$S$ & $S\to aSbS$ & $S\to\varepsilon$ & $S\to\varepsilon$\\ \hline
+\end{tabular}
+\end{center}
+
+3.（8 分）
+
+\begin{tabular}{@{}p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}@{}}
+$I_0$: & $I_3$: & $I_6$:\\
+$S'\to\cdot S,\ \$$ & $S\to aS\cdot bS,\ \$$ & $S\to aS\cdot bS,\ b$\\
+$S\to\cdot aSbS,\ \$$ & $I_4$: & $I_7$:\\
+$S\to\cdot,\ \$$ & $S\to a\cdot SbS,\ b$ & $S\to aSbS\cdot,\ \$$\\
+$I_1$: & $S\to\cdot aSbS,\ b$ & $I_8$:\\
+$S'\to S\cdot,\ \$$ & $S\to\cdot,\ b$ & $S\to aSb\cdot S,\ b$\\
+$I_2$: & $I_5$: & $S\to\cdot aSbS,\ b$\\
+$S\to a\cdot SbS,\ \$$ & $S\to aSb\cdot S,\ \$$ & $S\to\cdot,\ b$\\
+$S\to\cdot aSbS,\ b$ & $S\to\cdot aSbS,\ \$$ & $I_9$:\\
+$S\to\cdot,\ b$ & $S\to\cdot,\ \$$ & $S\to aSbS\cdot,\ b$
+\end{tabular}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & $a$ & $b$ & $\$$ & $S$\\ \hline
+0 & s2 & & r, $S\to\varepsilon$ & 1\\ \hline
+1 & & & acc & \\ \hline
+2 & s4 & r, $S\to\varepsilon$ & & 3\\ \hline
+3 & & s5 & & \\ \hline
+4 & s4 & r, $S\to\varepsilon$ & & 6\\ \hline
+5 & s2 & & r, $S\to\varepsilon$ & 7\\ \hline
+6 & & s8 & & \\ \hline
+7 & & & r, $S\to aSbS$ & \\ \hline
+8 & s4 & r, $S\to\varepsilon$ & & 9\\ \hline
+9 & & r, $S\to aSbS$ & & \\ \hline
+\end{tabular}
+\end{center}
+
+4.（2 分）是 SLR 文法。
+
+因为：遇到 a 就移进；遇到 b 就先做 S 的规约，再将 b 移进；遇到 \$ 就做 S 的规约。所有动作无须参考搜索符。
+
+也可以列出 SLR 的项目集，表示其中无冲突：
+
+\begin{tabular}{@{}p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}@{}}
+$I_0$: & $I_2$: & $I_5$:\\
+$S'\to\cdot S$ & $S\to a\cdot SbS$ & $S\to aSb\cdot S$\\
+$S\to\cdot aSbS$ & $S\to\cdot aSbS$ & $S\to\cdot aSbS$\\
+$S\to\cdot$ & $S\to\cdot$ & $S\to\cdot$\\
+$I_1$: & $I_3$: & $I_7$:\\
+$S'\to S\cdot$ & $S\to aS\cdot bS$ & $S\to aSbS\cdot$
+\end{tabular}
+\end{examans}
+
+\item[三、]
+\begin{examq}
+为 $\{0,1\}$ 构成的非空二进制串构造一个 SLR 文法。为该文法写出一个语法制导定义，输出该二进制串的科学技术法表示。例如输入 00011000，输出 1.1000E4；输入 001，输出 1.E0；输入 000，输出 0.E0。要求只使用综合属性。（15 分）
+\end{examq}
+\begin{examans}
+文法：（5 分）
+\begin{align*}
+S&\to BL\\
+L&\to BL\mid\varepsilon\\
+B&\to 0\mid 1
+\end{align*}
+语法制导定义：（输出 01，2 分，输出指数 3 分，正确处理前导 0，2 分，正确处理小数点 1 分，指数值正确 2 分）
+\begin{verbatim}
+B->0  {B.value=0;}
+B->1  {B.value=1;}
+S->BS  {
+L->LB {if L.count==0 && B.value==1
+          {  L.count=1; print(B.value); print('.'); }
+       else if L.count>0
+          {  L.count+=1; print(B.value); }
+      }
+L->B  {if B.value==1
+          {  L.count=1; print(B.value); print('.'); }
+       else L.count=0;
+      }
+S->L  {if L.count==0
+          print('0.E0');
+       else
+          {  print('E'); print(L.value-1);}
+\end{verbatim}
+\ExamErrata{原文“S$\to$BS \{”一行不完整；语法制导定义所用产生式 $L\to LB\mid B$、$S\to L$ 与上面给出的文法不一致；末行 \texttt{L.value-1} 疑为 \texttt{L.count-1}}
+\end{examans}
+
+\item[四、]
+\begin{examq}
+下列两个类型表达式是否存在合一代换？如存在，写出最一般的合一代换。
+\begin{enumerate}[label=\arabic*.]
+\item $\mathrm{pointer}(\beta_1)\to(\mathrm{pointer}(\beta_1)\to\beta_2)$ 和 $\alpha_1\to\alpha_2$
+\item $\mathrm{pointer}(\beta_1)\to(\mathrm{pointer}(\beta_1)\to\beta_2)$ 和 $\alpha_1\to(\alpha_2\to\alpha_3)$
+\item $\mathrm{pointer}(\beta_1)\to(\mathrm{pointer}(\beta_1)\to\beta_2)$ 和 $\alpha_1\to(\alpha_2\to\alpha_2)$
+\item $\mathrm{pointer}(\beta_1)\to(\mathrm{pointer}(\beta_1)\to\beta_2)$ 和 $\alpha_1\to(\alpha_1\to\alpha_1)$\quad（10 分）
+\end{enumerate}
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.]
+\item $S(\alpha_1)=\mathrm{pointer}(\beta_1)$，$S(\alpha_2)=\mathrm{pointer}(\beta_1)\to\beta_2$（2 分）
+\item $S(\alpha_1)=\mathrm{pointer}(\beta_1)$，$S(\alpha_2)=\mathrm{pointer}(\beta_1)$，$S(\alpha_3)\to\beta_2$（3 分）
+\item $S(\alpha_1)=\mathrm{pointer}(\beta_1)$，$S(\alpha_2)=\mathrm{pointer}(\beta_1)$，$S(\beta_2)\to\mathrm{pointer}(\beta_1)$（3 分）
+\item $S(\alpha_1)=\mathrm{pointer}(\beta_1)$，$S(\beta_2)\to\mathrm{pointer}(\beta_1)$（2 分）
+\end{enumerate}
+\ExamErrata{第 2--4 小题中 $S(\alpha_3)\to\beta_2$、$S(\beta_2)\to\mathrm{pointer}(\beta_1)$ 的“$\to$”疑为“$=$”}
+\end{examans}
+
+\item[五、]
+\begin{examq}
+画出 C 语言活动记录的结构。说明程序（省略头文件包含部分）
+\begin{verbatim}
+void main(){
+    int i=10,j=20;
+    printf("%d,%d\n");
+}
+\end{verbatim}
+的输出是什么，为什么？（假定 printf 函数从右到左计算参数并入栈）（10 分）
+\end{examq}
+\begin{examans}
+从高地址到低地址依次为：形参、返回值、控制链、机器状态、局部数据（5 分）
+
+输出 20，10（2 分）
+
+printf 依次向栈中寻找参数，缺少时找到的是主调函数的局部变量。（3 分）
+\end{examans}
+
+\item[六、]
+\begin{examq}
+为问题：计算流图中每个结点的支配结点集合
+\begin{enumerate}[label=\arabic*.]
+\item 设计数据流方程，写出数据流分析的方向、迁移函数、汇合函数、边界条件、初始值。
+\item 直接写出以下流图中各程序块出口的支配结点集合（无须计算过程）。（15 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,blk/.style={draw,thick,minimum width=1.3cm,minimum height=0.6cm,font=\small}]
+\node[blk] (B1) at (1.9,0) {B1};
+\node[blk] (B2) at (1.9,-1.3) {B2};
+\node[blk] (B3) at (0.9,-2.6) {B3};
+\node[blk] (B4) at (2.9,-2.6) {B4};
+\node[blk] (B5) at (2.9,-3.9) {B5};
+\draw[->] ([xshift=-0.2cm]B1.north) ++(0,0.6) -- ([xshift=-0.2cm]B1.north);
+\draw[->] (B1) -- (B2);
+\draw[->] (B2) -- (B3.north east);
+\draw[->] (B2) -- (B4.north west);
+\draw[->] (B3) -- (B4);
+\draw[->] (B4) -- (B5);
+\draw[->] ([xshift=0.1cm]B3.south) -- ++(0,-0.3) -- ++(-1.0,0) |- ([xshift=-0.4cm,yshift=0.35cm]B2.north) -- ([xshift=-0.4cm]B2.north);
+\draw[->] ([xshift=0.25cm]B4.south) -- ++(0,-0.3) -- ++(0.6,0) |- ([xshift=0.2cm,yshift=0.6cm]B1.north) -- ([xshift=0.2cm]B1.north);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1.（10 分）
+
+分析方向：正向
+
+迁移函数：$\mathrm{OUT}[B]=\{B\}\cup\mathrm{IN}[B]$
+
+汇合函数：$\mathrm{IN}[B]=\bigcap_{P\text{ 是 }B\text{ 的前驱}}\mathrm{OUT}[P]$
+
+边界条件：$\mathrm{IN}[\mathrm{ENTRY}]=\Phi$
+
+初始值：$\mathrm{OUT}[B]=\Phi$ \ExamErrata{求支配结点（汇合取交集）时，初始值应为全集 $U$}
+
+2.（5 分）
+\begin{gather*}
+\mathrm{OUT}[B1]=\{B1\},\quad \mathrm{OUT}[B2]=\{B1,B2\},\quad \mathrm{OUT}[B3]=\{B1,B2,B3\}\\
+\mathrm{OUT}[B4]=\{B1,B2,B4\},\quad \mathrm{OUT}[B5]=\{B1,B2,B4,B5\}
+\end{gather*}
+\end{examans}
+
+\item[七、]
+\begin{examq}
+结构化高级语言不建议使用 goto 语句。对编译而言，请分别从生成代码的角度和从优化的角度考虑，goto 语句的存在是否有影响？（10 分）
+\end{examq}
+\begin{examans}
+从生成代码角度考虑，没有影响。汇编本身就包含转向语句。（5 分）
+
+从优化角度考虑，有影响。Goto 语句的存在不利于分析循环，流图可能不可规约。（5 分）
+\end{examans}
+
+\item[八、]
+\begin{examq}
+用不超过 50 个字描述，本课程的实验难度、工作量如何？（5 分）
+\end{examq}
+\begin{examans}
+略。
+\end{examans}
+\end{enumerate}
+\end{document}

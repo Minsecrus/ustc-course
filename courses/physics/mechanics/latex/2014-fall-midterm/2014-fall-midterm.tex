@@ -1,0 +1,144 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2014 年秋季学期力学期中试卷}
+
+\textbf{说明：}本次考试为开卷考试，可以翻阅自己携带的书籍、讲义、参考资料，但要独立完成，不能讨论、上网查询、电话、短信咨询等。不能简单给出结果，需写出分析过程。涉及到计算题如没有计算器可以估算。
+
+\begin{enumerate}[label=\chinese*、,leftmargin=2.5em]
+\item
+\begin{examq}
+“斯穆特（Smoot）”是什么单位（长度/时间/质量）？与国际单位制（米/秒/千克）的换算关系大概是什么？（5 分）
+\end{examq}
+
+\item
+\begin{examq}
+一沿 $x$ 轴运动的质点，加速度与位置的关系为 $a=4+9x^2$。如质点在原点处的速度为 $5\,\mathrm{m/s}$，试写出质点在任意位置处的速度值的表达式。（10 分）
+\end{examq}
+
+\item
+\begin{examq}
+将质量为 $m$ 的小球以速率 $v_0$ 竖直上抛。小球除受到重力作用外，还受到一与速率的平方成正比的空气粘滞阻力的作用。试确定小球回到出发点时的速率。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+自行车的脚踏板是通过其中轴顶端的螺纹固定在曲轴的端部的。为了使踏板越用越紧而不是越用越松，在安装时左右踏板螺纹的旋进方向是不一样的，分别是正扣（向右旋、顺时针）和反扣（向左旋、逆时针）。请问：左脚的脚踏板和右脚的脚踏板，哪个是正扣哪个是反扣？为什么？请给出你的分析过程。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+一炮弹被发射出去后，在其轨道最高点处爆炸，分成质量分别为原质量 $3/4$ 和 $1/4$ 的大小两块。爆炸点离发射点的水平距离为 $x_0$。已知小碎块落地点恰好为炮弹发射点，忽略空气阻力及地球曲率，求大碎块落地点离炮弹发射点的距离。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+试分析撑杆跳运动员从起跑到完成动作落地整个过程中各种能量的变化趋势，并给出相应的 $E$--$t$\textcolor{red}{[据上下文补]} 图像，说明整个过程中机械能守恒的适用范围。（15 分）
+\end{examq}
+
+\item
+\begin{examq}
+一个总质量为 $M$ 的小行星沿直线向地球中心飞来，NASA（美国宇航局）准备派飞船发射核弹将其炸成两块，从而改变其轨道，使大碎片距地心的最小距离不小于地球直径 $R_e$，从而避免撞上地球。设核弹爆炸时，小行星的速度为 $v_0$ 距离地球为 $R_0$，并假设小行星向地球冲来的速度因过大而无法改变，从而爆炸对小行星沿与地心连线方向的速度变化忽略不计。地球质量为 $M_e$。问：
+
+（1）假设核弹的爆炸能量能全部转化成小行星的动能，且爆炸将小行星炸成的一大一小两块碎片质量之比为 $\lambda$，且 $\lambda>1$，核弹爆炸的能量至少多大？（10 分）
+
+（2）假设爆炸后 NASA 在质量较小的碎块上安装了质量为 $M_p$ 的推进器，其单位时间喷出质量为 $\mu$、与小行星的相对速度为 $v_r$ 的燃料；当碎块距地心为 $R$、速度为 $v$ 时点燃推进器，燃料反冲方向与碎块速度方向相反。想以此来捕获此小行星（设在捕获期间小行星轨道高度不变），推进器至少需要工作多少时间才能将其送入绕地球运转的轨道（即捕获该碎块）？（15 分）
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（H）期末试卷（回忆版）}
+
+\ExamRecallNote{本试卷为回忆版，题目表述与原卷可能不完全一致。}
+
+共 4 题，每题 25 分，满分 100 分；每题 5 小问，每小问 5 分。
+
+\section*{第一题\quad Maxwell 线圈、梯度场与电磁感应}
+\begin{examq}
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item 单个圆形载流线圈，半径为 $R$，通有电流 $I$，轴线取为 $z$ 轴。求轴线上磁场 $\mathbf{B}(z)$。
+\item Maxwell 线圈：两相同圆线圈，半径均为 $R$，分别位于 $z=\pm b$，两线圈电流大小相同、方向相反。求中心附近轴线上轴向磁场的一阶近似。
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\begin{scope}
+\draw[dashed,gray] (-1.2,0) -- (1.3,0);
+\draw[->] (1.3,0) -- (1.5,0) node[right] {\small $z$};
+\draw[thick,blue!70!black] (0,0) ellipse (0.3 and 0.9);
+\fill (0,0) circle (1.2pt);
+\draw (0,0) -- (0.22,0.62) node[above right,inner sep=1pt] {\small $R$};
+\node at (0,-1.25) {\small $O$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[dashed,gray] (-1.6,0) -- (1.6,0);
+\draw[->] (1.6,0) -- (1.8,0) node[right] {\small $z$};
+\draw[thick,blue!70!black] (-0.7,0) ellipse (0.3 and 0.9);
+\draw[thick,blue!70!black] (0.7,0) ellipse (0.3 and 0.9);
+\draw (0.7,0) -- (0.92,0.62) node[above right,inner sep=1pt] {\small $R$};
+\node[below left] at (-0.75,0) {\small $-b$};
+\node[below right] at (0.45,0) {\small $+b$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 求中心附近径向磁场的一阶近似。
+\item 若线圈电流 $I=kt$，求中心附近感应电场 $\mathbf{E}$。
+\item 在 Maxwell 线圈中心附近放置一小圆线圈，半径 $a\ll b,R$，其法向（磁矩方向）与轴线夹角为 $\theta$。求小线圈与两个大线圈之间的总互感。
+\end{enumerate}
+\end{examq}
+
+\section*{第二题\quad 磁介质与磁化}
+\begin{examq}
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item 均匀磁化球 $\mathbf{M}=M\hat{\mathbf{z}}$，求：
+\begin{itemize}
+\item 磁化面电流；
+\item 球内外磁场 $B_\text{in}$、$B_\text{out}$。
+\end{itemize}
+\item 线性均匀磁介质球（相对磁导率 $\mu_r$）半径为 $R$，置于均匀外磁场 $\mathbf{B}_0$ 中。求磁感应强度 $\mathbf{B}$ 与磁化强度 $\mathbf{M}$。
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\begin{scope}
+\draw[thick,blue!70!black,fill=blue!6] (0,0) circle (1.1);
+\draw[very thick,red!75!black,->] (0,-0.9) -- (0,0.85);
+\node[right,red!75!black] at (0.05,0.1) {\small $\mathbf{M}=M\hat{\mathbf{z}}$};
+\node at (0,1.35) {\small $z$};
+\node at (0,-1.45) {\footnotesize 图 3\quad 均匀磁化球};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\foreach \x in {-1.6,-1.3,...,1.45} \draw[gray!50] (\x,-1.2) -- (\x,1.2);
+\draw[thick,orange!85!black,fill=white] (0,0) circle (0.8);
+\node at (0,0) {\small $\mu_r$};
+\draw[<->] (2.0,-1.0) -- (2.0,1.0);
+\node[right] at (2.0,0) {\small $\mathbf{B}_0$};
+\node at (0,-1.45) {\footnotesize 图 4\quad 均匀外磁场中的磁介质球};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 讨论 $\mu_r>1$、$\mu_r<1$、$\mu_r\to 0$、$\mu_r\to\infty$ 四种情形下，$\mathbf{B}$ 和 $\mathbf{H}$ 相对于真空外场 $\mathbf{B}_0$、$\mathbf{H}_0$ 的变化。
+\item 有限长细螺线管：半径 $a$、长度 $L$（$a\ll L$）、匝密度 $n$、电流 $I$。从无穷远处轴线上飞来一磁介质小球（$\mu_r<1$），半径 $R\ll a,L$，质量 $m_0$，初速度 $\mathbf{v}_0$ 平行轴线指向螺线管。求小球能穿过螺线管的临界速度 $v_c$。
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\fill[red!70!black] (-2.2,0.1) circle (0.13);
+\node[red!70!black,above] at (-1.95,0.15) {\small $\mathbf{v}_0$};
+\draw[dashed,gray] (-2.05,0.1) -- (1.2,0);
+\foreach \x in {0,0.08,...,1.0} \draw[gray] (\x,0.75) arc[start angle=90,end angle=270,x radius=0.25,y radius=0.75];
+\draw[gray] (0,0.75) -- (1.0,0.75) (0,-0.75) -- (1.0,-0.75);
+\draw[thick,blue!70!black] (0,0) ellipse (0.25 and 0.75);
+\draw[thick,blue!70!black] (1.0,0) ellipse (0.25 and 0.75);
+\node at (1.0,-0.05) {\small $z$};
+\end{tikzpicture}
+\end{center}
+\item 若 $v=\dfrac{1}{10}v_c$，把螺线管磁场视为磁矩场，求小球回头位置。
+\end{enumerate}
+\end{examq}
+
+\section*{第三题\quad 长螺线管中的时变电磁场}
+\begin{examq}
+长螺线管：长度 $L$、匝密度 $n$、半径 $a\ll L$，电流 $I=kt$，内部为真空。
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item 求螺线管内外磁场 $\mathbf{B}$ 以及内外感应电场 $\mathbf{E}$。
+\item 求螺线管内部电磁场总能量。
+\item 求单位面积应力以及螺线管\textbf{上半表面}所受的总电磁力。
+\item 计算表面处的 Poynting 矢量，证明流入螺线管内部的电磁能流率等于内部电磁场能量变化率。
+\item 若插入导体占据整个内部空间，导体电导率为 $\sigma$，磁导率为 $\mu$。求总焦耳热功率。
+\end{enumerate}
+\end{examq}
+
+\section*{第四题\quad Maxwell 方程与平面电磁波}
+\begin{examq}
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item 写出 Maxwell 方程组的微分形式。
+\item 均匀无耗介质：$\varepsilon$、$\mu$、$\sigma=0$。设
+\[
+\mathbf{E}=\mathbf{E}_0e^{-i(\omega t-\mathbf{k}\cdot\mathbf{r})},\qquad \mathbf{H}=\mathbf{H}_0e^{-i(\omega t-\mathbf{k}\cdot\mathbf{r})}.
+\]
+将 Maxwell 方程组化简（原卷就是这么问的）。
+\item 求波速与波阻抗 $\eta=\dfrac{E}{H}$。
+\item 均匀导电介质：$\varepsilon$、$\mu$、$\sigma$，无自由电荷。设
+\[
+\mathbf{E}=E(z)e^{-i\omega t}\hat{\mathbf{x}},\qquad \mathbf{H}=H(z)e^{-i\omega t}\hat{\mathbf{y}}.
+\]
+写出电场 $E$ 和磁场 $H$ 满足的微分方程（原卷就是这么问的）。
+\item 设
+\[
+\mathbf{E}=E_0e^{i(k'z-\omega t)}\hat{\mathbf{x}},\qquad \mathbf{H}=H_0e^{i(k'z-\omega t)}\hat{\mathbf{y}}.
+\]
+求 $k'$ 与波阻抗 $\eta$。（可使用矢量恒等式 $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$ 及 $\nabla\times(\nabla\times\mathbf{E})=\nabla(\nabla\cdot\mathbf{E})-\nabla^2\mathbf{E}$。）
+\end{enumerate}
+\end{examq}
+\end{document}

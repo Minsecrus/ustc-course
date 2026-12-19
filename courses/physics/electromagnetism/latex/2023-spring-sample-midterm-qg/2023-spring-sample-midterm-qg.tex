@@ -1,0 +1,388 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期电磁学期中考试样题（秦敢班）}
+
+物理常数：$e=1.602\times10^{-19}\,\mathrm{C}$，$\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$。注：非特别声明，取无穷远处为电势零点。
+
+\section*{一、填空题（30 分，2 分/小题）}
+\begin{enumerate}
+\item
+\begin{examq}
+相距 $1.06\times10^{-10}\,\mathrm{m}$ 的正负电子之间的静电力 $=$\underline{\hspace{2cm}}，相互作用能 $=$\underline{\hspace{2cm}}$\,\mathrm{eV}$。
+\end{examq}
+\begin{examans}
+$2.05\times10^{-8}\,\mathrm{N}$，$-13.6$。
+\end{examans}
+\item
+\begin{examq}
+半径分别为 $a$ 和 $b$（$b>a$）的同心金属薄球壳之间的电势差为 $U$，如果 $b$ 固定，$a$ 可调节，则当 $a=$\underline{\hspace{2cm}}时，内球壳外表附近有最小电场强度\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$b/2$，$4U/b$。
+\end{examans}
+\item
+\begin{examq}
+两个电容器并联后再与另一个电容器串联，这三个电容器的标称值均为 $6.0\,\mathrm{pF}$，$20\,\mathrm{V}$，该体系的总电容 $=$\underline{\hspace{2cm}}，总耐压值 $=$\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$4.0\,\mathrm{pF}$，$30\,\mathrm{V}$。
+\end{examans}
+\item
+\begin{examq}
+一无限大导体板位于 $z=0$ 平面，在 $(a,0,a)$ 和 $(-a,0,a)$ 处分别有两个点电荷 $+q$ 和 $-q$，则 $+q$ 所受总静电力大小 $=$\underline{\hspace{2cm}}，点 $(a,0,0)$ 处的面电荷密度 $=$\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$\dfrac{2\sqrt2-1}{32\pi\varepsilon_0}q^2$，$-\dfrac{25-\sqrt5}{50\pi}\dfrac{q}{a^2}$。\ExamErrata{第一空原文漏写 $1/a^2$，应为 $\dfrac{2\sqrt2-1}{32\pi\varepsilon_0}\dfrac{q^2}{a^2}$}
+\end{examans}
+\item
+\begin{examq}
+介电常数为 $\varepsilon$ 的无限大均匀介质中有一半径为 $R$ 的球形空腔，腔内充满体电荷密度为常数 $\rho_{\mathrm e}$ 的空间电荷，则腔内、外静电能分别为\underline{\hspace{2cm}}和\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$2\pi\rho_{\mathrm e}^2R^5/45\varepsilon_0$，$2\pi\rho_{\mathrm e}^2R^5/9\varepsilon$。
+\end{examans}
+\item
+\begin{examq}
+一根长 $l$，横截面 $S$ 的铜棒，电流强度为 $I$。已知铜的电导率是 $\sigma$，导电电子数密度为 $n$，则铜棒电阻 $=$\underline{\hspace{2cm}}，电子平均漂移速度 $=$\underline{\hspace{2cm}}，焦耳热功率 $=$\underline{\hspace{2cm}}。
+\end{examq}
+\begin{examans}
+$l/\sigma S$，$I/neS$，$I^2l/\sigma S$。
+\end{examans}
+\item
+\begin{examq}
+已知 $\mathscr{E}_1=\mathscr{E}_2=10\,\mathrm{V}$，$R_3=2\,\Omega$，$R_1=R_2=R_4=R_5=8\,\Omega$，$R_6=6\,\Omega$，则该电路的支路数 $=$\underline{\hspace{2cm}}，通过 $R_3$ 的电流强度 $=$\underline{\hspace{2cm}}。
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape, european resistors]
+\draw (0,3) -- (5,3);
+\draw (0,0) -- (5,0);
+\draw (0,3) to[R, l_=$R_1$] (0,1.5) to[R, l_=$R_2$] (0,0);
+\draw (3,3) to[R, l_=$R_4$] (3,1.5) to[R, l_=$R_5$] (3,0);
+% E1：左长细（正极）右短粗
+\draw (0,1.5) -- (0.9,1.5);
+\draw (0.9,1.2) -- (0.9,1.8);
+\draw[line width=2.2pt] (1.05,1.35) -- (1.05,1.65);
+\node at (1.0,0.9) {$\mathscr{E}_1$};
+\draw (1.05,1.5) -- (1.4,1.5) to[R, l=$R_3$] (2.6,1.5) -- (3,1.5);
+% E2：上短粗、下长细
+\draw (5,3) -- (5,2.55);
+\draw[line width=2.2pt] (4.85,2.55) -- (5.15,2.55);
+\draw (4.75,2.4) -- (5.25,2.4);
+\node at (4.4,2.5) {$\mathscr{E}_2$};
+\draw (5,2.4) -- (5,1.8) to[R, l_=$R_6$] (5,0);
+\fill (0,1.5) circle (2pt) (3,1.5) circle (2pt) (3,3) circle (2pt) (3,0) circle (2pt);
+\end{circuitikz}
+\end{center}
+\end{examq}
+\begin{examans}
+$6$，$1\,\mathrm{A}$。
+\end{examans}
+\end{enumerate}
+
+\section*{二、判断题（10 分，1 分/小题）}
+\begin{enumerate}
+\item
+\begin{examq}
+（\qquad）一个点电荷与带电体的距离越近，所受到的静电力越大。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）真空静电场情形下库仑定律与高斯定理不可以相互导出。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）闭合曲面上各点电场均为零时，面内必没有宏观电荷。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）一区域内场强处处为零，则该区域等电势；反之亦然。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）未接地的空腔导体，当腔内电荷位置改变后，导体外的电场不变。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）均匀带正电的细圆环，在环面的圆周之内，中心点的电势最低。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）水在电场作用下主要发生取向极化。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）一电介质只在表面带电荷，面电荷密度为 $\sigma$，则表面外侧附近的电场强度为 $\sigma/\varepsilon_0$。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）电介质中退极化场与外电场方向总是相反。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+（\qquad）平板电容器接上电源，在两极板之间缓慢插入电介质板，则电容器的储能变大。
+\end{examq}
+\begin{examans}
+$\surd$
+\end{examans}
+\end{enumerate}
+
+\section*{三、简答题（20 分，5 分/小题）}
+\begin{enumerate}
+\item
+\begin{examq}
+静电场的什么性质保证了引入“电势”的合理性？引入“电势”对求解静电场带来什么便利？
+\end{examq}
+\begin{examans}
+静电场的无旋性，即静电力做功与路径无关，保证了引入电势的合理性。电势是标量，原则上比求矢量型的电场强度更容易，而电势的负梯度即为电场强度。
+\end{examans}
+\item
+\begin{examq}
+静电平衡时，孤立导体表面各处的电荷可否异号？为什么？
+\end{examq}
+\begin{examans}
+孤立导体表面各处的电荷不可异号。如果可以异号，因为正电荷和负电荷在同一个导体，电势相同，所以正电荷发出的电场线不可能终止于负电荷，只能指向无穷远处；类似地，终止于负电荷的电场线只能来自无穷远处，于是正电荷电势 $>$ 无穷远处电势 $>$ 负电荷电势，与正负电荷等电势矛盾。
+\end{examans}
+\item
+\begin{examq}
+定性画出铁电体的电滞回线，标明横、纵坐标的物理量以及沿回线演化的箭头，箭头方向能不能反过来？
+\end{examq}
+\begin{examans}
+图略。箭头一定是逆时针，不能反向。可以从两个角度来解释：其一，若反向，极化强度对电场强度具有超前效应，违反因果关系；其二，若反向，非但没有电滞损耗，极化状态每循环一次，反而会凭空增加静电能。
+\end{examans}
+\item
+\begin{examq}
+为什么强电场中欧姆定律失效？
+\end{examq}
+\begin{examans}
+强电场中载流子可以获得与热运动平均速率相当的定向漂移速度，相邻两次的碰撞时间间隔与电场有关，最终使得电导率随电场改变，从而导致欧姆定律失效。
+\end{examans}
+\end{enumerate}
+
+\section*{四、计算题（40 分，其中第 1、2 题各 10 分，第 3 题 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+半径为 $a$ 的导体球 $A$ 的外面是一个内、外半径分别为 $b$ 和 $c$、带净电 $Q$ 的同心导体球壳 $B$，将 $A$ 接地，在静电平衡时，求
+\begin{enumerate}[label=(\arabic*)]
+\item $A$ 上的电量；
+\item 该体系的电容。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+(1) 设 $A$ 的电量为 $q$，则 $B$ 的内腔和外腔分别带电 $-q$ 和 $Q+q$，$U_B=(Q+q)/4\pi\varepsilon_0c$，
+\[
+U_A=U_B+q(1/a-1/b)/4\pi\varepsilon_0=Q/4\pi\varepsilon_0c+q(1/a-1/b+1/c)/4\pi\varepsilon_0=0,
+\]
+所以 $q=-abQ/(ab+bc-ac)$；
+
+(2) 法 1：总静电能
+\[
+W_{\mathrm e}=QU_B/2=Q^2(b-a)/(ab+bc-ac)/8\pi\varepsilon_0=Q^2/2C\ \to\ C=4\pi\varepsilon_0(ab+bc-ac)/(b-a),
+\]
+法 2：将体系视为 $A$、$B$ 间电容 $C_1=4\pi\varepsilon_0ab/(b-a)$ 和 $B$ 与无穷远处电容 $C_2=4\pi\varepsilon_0c$ 的并联，
+\[
+C=C_1+C_2=4\pi\varepsilon_0ab/(b-a)+4\pi\varepsilon_0c=4\pi\varepsilon_0(ab+bc-ac)/(b-a).
+\]
+\end{examans}
+\item
+\begin{examq}
+一半径为 $R$，厚度为 $h$（$h\ll R$）的均匀介质圆板被均匀极化，极化强度 $\bm P$ 平行于板面，求
+\begin{enumerate}[label=(\arabic*)]
+\item 面极化电荷密度；
+\item 圆板中心的退极化场强。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+以 $\bm P$ 方向为 $z$ 轴，设圆板侧面一点的法线与 $z$ 轴夹 $\theta$ 角，则 $\sigma_{\mathrm e}'=P\cos\theta$；底面的法线与 $\bm P$ 垂直，没有极化电荷。
+
+由对称性，中心的电场沿着 $-z$ 方向。任一面电荷元 $\sigma_{\mathrm e}'hR\dd\theta$ 在中心的电场 $z$ 分量为
+\[
+\mathrm dE_z'=-\cos\theta\,\sigma_{\mathrm e}'hR\dd\theta/4\pi\varepsilon_0R^2=-Ph\cos^2\theta\dd\theta/4\pi\varepsilon_0R,
+\]
+所以
+\[
+E'=-\int_0^{2\pi}\frac{Ph\cos^2\theta\dd\theta}{4\pi\varepsilon_0R}=-\frac{Ph}{4\varepsilon_0R}.
+\]
+\end{examans}
+\item
+\begin{examq}
+平板电容器极板长 $a$，宽 $b$，极板间距 $d$，极板间充有 $\varepsilon_1$ 和 $\varepsilon_2$ 两种电介质，体积各占一半，介质界面垂直于极板，当电容器加上电压 $U$ 时，求
+\begin{enumerate}[label=(\arabic*)]
+\item 每个电介质中的电位移和电场强度；
+\item 自由电荷密度和极化电荷密度；
+\item 电容器的宏观静电能；
+\item 若介质与极板间无摩擦，为维持平衡，应在介质上施加怎样的外力？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\fill[pattern=north east lines] (-1,0) rectangle (2.75,1);
+\fill[pattern=north west lines] (2.75,0) rectangle (6.5,1);
+\draw (-1,0) rectangle (6.5,1);
+\draw (2.75,0) -- (2.75,1);
+\draw (2.6,0) arc[start angle=180, end angle=0, radius=0.15];
+\draw[line width=1.6pt] (0,1) -- (5.5,1);
+\draw[line width=1.6pt] (0,0) -- (5.5,0);
+\node[fill=white, inner sep=1pt] at (1.3,0.5) {$\varepsilon_1$};
+\node[fill=white, inner sep=1pt] at (4.2,0.5) {$\varepsilon_2$};
+\node at (6.85,0.5) {$d$};
+\draw (0,0) -- (0,-1.2);
+\draw (5.5,0) -- (5.5,-1.2);
+\draw[{Latex}-{Latex}] (0,-0.75) -- node[fill=white, inner sep=2pt] {$a$} (5.5,-0.75);
+\draw (4.1,1) .. controls (4.1,4.2) and (8,3.8) .. (8,1.05);
+\draw (4.1,0) .. controls (4.1,-3.2) and (8,-2.8) .. (8,-0.05);
+\draw[fill=white] (8,1.0) circle (0.08);
+\draw[fill=white] (8,0.0) circle (0.08);
+\node[right] at (8.05,1.05) {$+$};
+\node[right] at (8.05,-0.05) {$-$};
+\node at (8.2,0.5) {$U$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) $E_1=E_2=U/d$，$D_1=\varepsilon_1E_1=\varepsilon_1U/d$，$D_2=\varepsilon_2U/d$，方向均竖直向下；
+
+(2) 正（负）极板的左半部分自由电荷面密度 $\sigma_{01\pm}=\pm D_1=\pm\varepsilon_1U/d$，
+
+正（负）极板的右半部分自由电荷面密度 $\sigma_{02\pm}=\pm D_2=\pm\varepsilon_2U/d$，
+
+介质 1 的上（下）表面的极化电荷面密度 $\sigma'_{1\text{上/下}}=\mp P_1=\mp(\varepsilon_1-\varepsilon_0)E_1=\mp(\varepsilon_1-\varepsilon_0)U/d$，
+
+介质 2 的上（下）表面的极化电荷面密度 $\sigma'_{2\text{上/下}}=\mp(\varepsilon_2-\varepsilon_0)U/d$；
+
+(3) $W_{\mathrm e0}=\dfrac12\varepsilon_0E^2abd=\dfrac12\varepsilon_0U^2ab/d$；
+
+(4) 设介质向右作虚位移 $x$，则
+\[
+C=\varepsilon_1(a/2+x)b/d+\varepsilon_2(a/2-x)b/d=C_0+2(\varepsilon_1-\varepsilon_2)xb/d,
+\]
+静电力 $F_{\mathrm e}=\partial(\tfrac12CU^2)/\partial x=2(\varepsilon_1-\varepsilon_2)bU^2/d$，
+
+平衡外力 $F=-F_{\mathrm e}=2(\varepsilon_2-\varepsilon_1)bU^2/d$，由介电常数小的介质指向介电常数大的介质。
+\ExamErrata{疑为 $C=C_0+(\varepsilon_1-\varepsilon_2)xb/d$，相应 $F_{\mathrm e}=(\varepsilon_1-\varepsilon_2)bU^2/(2d)$，$F=(\varepsilon_2-\varepsilon_1)bU^2/(2d)$}
+\end{examans}
+\end{enumerate}
+\end{document}

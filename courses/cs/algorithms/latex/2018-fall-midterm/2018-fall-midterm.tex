@@ -1,0 +1,165 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2018 年秋季学期算法基础期中试卷（回忆版）}
+
+\section*{一、简答题（$2\times 5\%$）}
+\begin{enumerate}
+\item
+\begin{examq}
+动态规划是一种分治方法，解释其时间性能优势体现在哪些方面？
+\end{examq}
+\item
+\begin{examq}
+构造一棵有 8 个（内部）结点的红黑树，使该红黑树的高度达到极大值。
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（$3\times 10\%$）}
+\begin{enumerate}
+\item
+\begin{examq}
+求解递归式 $T(n)=2T(n/2)+n\log n$ 的上界。
+\end{examq}
+\item
+\begin{examq}
+Tom 教授为 $n\times n$ 矩阵 $A$ 和 $B$ 相乘设计了一个分治算法，他将矩阵分解为 $a$ 次 $4\times 4$ 阶子矩阵相乘，其时间成本递归式为 $T(n)=aT(n/4)+O(n^2)$。如果要好于 Strassen 算法，$a$ 应该小于多少？
+\end{examq}
+\item
+\begin{examq}
+求 $\langle G,T,T,A,C,G\rangle$ 和 $\langle C,T,G,A,C,T,G,T\rangle$ 的一个 LCS（最长公共子序列），并给出其动态规划矩阵和用于构造解的附加信息矩阵和相关说明。
+\end{examq}
+\end{enumerate}
+
+\section*{三、算法设计与分析题（$4\times 15\%$）}
+\begin{enumerate}
+\item
+\begin{examq}
+在无序数组 $A[1..n]$ 中找第 $k$ 小元素问题有许多实际需求考虑，试：
+\begin{enumerate}[label=（\arabic*）]
+\item 如果需要 $m$ 次找不同的第 $k$ 小元素，可以先用 $O(n\log n)$ 的时间的算法排序，然后再返回不同的第 $k$ 小元素，分析 $m$ 大于多少时，好于 $m$ 次线性时间的基本算法单独调用代价？
+\item 如果数组元素经常有变动，用什么样数据结构来代替数组，并给出该数据结构设计。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+对于可能有重复元素的有序数值数组 $A[1..n]$，要求在 $O(\log n)$ 时间内完成：
+\begin{enumerate}[label=（\arabic*）]
+\item 给出数组中所有等于 $x$ 元素的下标范围并写出伪代码；
+\item 查找数组元素在开区间 $(a,b)$ 内的元素下标范围，并给出其伪代码。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+组合数 $C_n^m$ 表示从 $n$ 个物品中选出 $m$ 的方式数，对计算公式 $C_n^m=C_{n-1}^m+C_{n-1}^{m-1}$，试完成：
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $C_n^m$ 值的时间 $T(n)=O(n*m)$ 和空间 $S(n)=O(n*m)$ 的动态规划算法及伪代码。
+\item 如何将空间降为 $O(m)$ 或 $O(n)$，请说明改进思想及其相应修改的伪代码。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+找出两个长度分别为 $m$ 和 $n$ 字符串序列的最长公共子串（子串为下标连续的子序列），试：
+\begin{enumerate}[label=（\arabic*）]
+\item 先给出朴素算法的算法思想、伪代码及计算时间复杂度；
+\item 再给出算法改进思路或一个更有效的算法。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

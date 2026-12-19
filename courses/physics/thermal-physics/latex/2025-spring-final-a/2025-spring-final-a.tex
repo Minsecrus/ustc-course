@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+% 本卷追加宏定义：选择题选项排版
+\newcommand{\ChoiceFour}[4]{\par\noindent\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}A.~#1 & B.~#2 & C.~#3 & D.~#4\end{tabular}\par}
+\begin{document}
+\ExamTitle{2025 年春季学期热学（A）期末试卷（回忆版）}
+
+\noindent 说明：满分 100 分。本试卷为回忆版，题目表述与原卷严重不符，仅代表个人看法。
+
+\section*{一、单选题：每题 3 分，共 15 分}
+\begin{enumerate}
+\item
+\begin{examq}
+（3 分）在一个无限小的准静态过程中，外界对磁介质做功可表示为 $\mathrm{d}W=\mu_0H\,\mathrm{d}M$．式中 $H$ 为外磁场，$M$ 为介质的总磁矩，$M=mV$，$m$ 为磁化强度，$\mu_0$ 为真空磁导率．磁介质的总磁矩 $M$ 和内能 $U$ 分别为 $M=\dfrac{aH}{T}$，$U=C_MT$，则磁场不变时的热容量 $C_H=$（\qquad）
+\ChoiceFour{$C_M+\mu_0\dfrac{aH^2}{T^2}$}{$C_M-\mu_0\dfrac{aH^2}{T^2}$}{$C_M+\mu_0\dfrac{aH^2}{2T^2}$}{$C_M-\mu_0\dfrac{aH^2}{T}$}
+\end{examq}
+
+\item
+\begin{examq}
+（3 分）将 1\,kg 初温 0℃ 的水和 100℃ 的热源接触，水温达到 100℃ 时，系统的总熵变为（\qquad）
+\ChoiceFour{1304 J/K}{1120 J/K}{0 J/K}{184 J/K}
+\end{examq}
+
+\item
+\begin{examq}
+（3 分）液氦在 4.2\,K 时的饱和蒸汽压为 760\,mmHg，在 1.2\,K 时的饱和蒸汽压为 1\,mmHg，试估算这一温度区间内液氦的平均汽化热．（\qquad）
+\ChoiceFour{213 J/K}{40 J/K}{93 J/mol}{61 J/K}
+\end{examq}
+
+\item
+\begin{examq}
+（3 分）用 1\,atm 的空气吹一个半径 2.5\,cm 的肥皂泡，估算外界做功．已知表面张力系数 $\alpha=4.4\times10^{-2}\ \mathrm{N/m}$．（\qquad）
+\ChoiceFour{$1\times10^{-3}$ J}{$2\times10^{-3}$ J}{$3\times10^{-3}$ J}{$4\times10^{-3}$ J}
+\end{examq}
+
+\item
+\begin{examq}
+（3 分）密闭容器内装有一定量的同种理想气体，其平均碰撞频率为 $Z$，平均自由程为 $\lambda$．降低容器温度，下列说法正确的是（\qquad）
+\ChoiceFour{$Z$ 减小，$\lambda$ 不变}{$Z$ 和 $\lambda$ 都减小}{$Z$ 不变，$\lambda$ 减小}{$Z$ 和 $\lambda$ 都不变}
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题：6 小题，共 85 分}
+\begin{enumerate}[start=6]
+\item
+\begin{examq}
+（10 分）密闭绝热容器装有一定量标准状态的氦气，以 20\,m/s 的速度匀速运动．现在容器突然静止，一段时间后系统重新达到平衡态．忽略容器的热容．
+\begin{enumerate}[label=（\arabic*）]
+\item 估算氦气温度的变化；
+\item 估算气体对容器壁压强的变化．
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（14 分）考虑如图所示的循环过程，其中 A，B，C 点的温度分别为 $T_1$，$T_2$，$T_3$，连接 AB 和 CD 的过程为多方过程，多方指数 $n>1$，其余为等容过程．求循环效率．
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1]
+\draw[->] (-0.3,0) -- (3.5,0) node[below] {$V$};
+\draw[->] (0,-0.4) -- (0,3.2) node[left] {$P$};
+\node[below left] at (0,0) {O};
+\coordinate (A) at (2.5,0.35);
+\coordinate (B) at (0.75,1.6);
+\coordinate (C) at (0.75,3.0);
+\coordinate (D) at (2.5,0.9);
+\draw[thick] (B) .. controls (1.1,1.0) and (1.8,0.5) .. (A);
+\draw[thick] (C) .. controls (1.05,2.0) and (1.8,1.2) .. (D);
+\draw[thick] (B) -- (C);
+\draw[thick] (A) -- (D);
+\node[left] at (C) {C};
+\node[left] at (B) {B};
+\node[above right] at (D) {D};
+\node[below right] at (A) {A};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（16 分）现有 0℃ 的冰 0.5\,kg 和 23℃ 的水 2.5\,kg．将二者直接混合，最终温度为 $T_1$；通过可逆热机在二者间做功，最终温度为 $T_2$．证明 $T_2-T_1\approx0.7\ \mathrm{K}$．已知水的比热为 1\,kCal/kg，冰的熔化热为 80\,kCal/kg．
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）已知稀薄气体的发射光谱是离散的．密闭容器中装有一定量质量为 $m$，温度为 $T$ 的稀薄气体，发出波长为 $\lambda_0$ 的辐射．已知对于以速度 $u_x$ 朝向接收器运动的分子，接收器收到的辐射波长为 $\lambda=\lambda_0\left(1-\dfrac{u_x}{c}\right)$．
+\begin{enumerate}[label=（\arabic*）]
+\item 求出接收到波长的分布函数；
+\item 计算波长的方均偏差 $\sqrt{(\lambda-\lambda_0)^2}$，并估算其量级．
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）一艘失事飞船的舱壁被撞出一个面积 $A$ 的小洞，洞的线度远小于舱内气体平均自由程．假设飞船体积为 $V$，舱内充满质量为 $m$ 的理想双原子分子气体，初始时刻压强为 $P_0$，温度为 $T_0$．
+\begin{enumerate}[label=（\arabic*）]
+\item 假设飞船内温度保持不变，求压强随时间的变化 $P(t)$，并求出压强降低到原来 $\dfrac15$ 经过的时间；
+\item 求出泄流分子的平均动能；
+\item 利用（2）的结果，重新求解压强随时间的变化 $P(t)$．
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）已知水的等温压缩系数为 $\kappa$，表面张力系数为 $\sigma$．$\left(\kappa=-\dfrac{1}{V}\dfrac{\partial V}{\partial p}\right)$
+\begin{enumerate}[label=（\arabic*）]
+\item 求出半径为 $r$ 水滴的密度；
+\item 已知水在 4℃ 的等温压缩系数为 $\kappa=4.5\times10^{-5}\ \mathrm{atm^{-1}}$，表面张力系数为 $\sigma=7.28\times10^{-2}\ \mathrm{N/m}$，计算水滴的密度．
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

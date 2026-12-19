@@ -1,0 +1,352 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\blank}{\underline{\hspace{1.6cm}}}
+\newcommand{\nm}{\,\mathrm{nm}}
+% 法布里-珀罗腔纵模谱线示意图；#1 为附加标注
+\newcommand{\FPspectrum}[1]{%
+\begin{tikzpicture}[xscale=1.25,yscale=3]
+\draw (-4.6,0) -- (4.6,0);
+\draw[dashed,domain=-4.5:4.5,samples=120,smooth] plot (\x,{exp(-\x*\x/5.12)});
+\foreach \k in {-4,...,4} {
+  \pgfmathsetmacro{\g}{exp(-\k*\k/5.12)}
+  \draw[thick,domain=\k-0.48:\k+0.48,samples=161,smooth]
+    plot (\x,{\g*0.0004/((\x-\k)*(\x-\k)+0.0004)});
+}
+#1
+\end{tikzpicture}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2026 年春季学期光学（A）期中试卷}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item
+\begin{examq}
+下面哪一项不是获得稳定干涉条纹的条件（\qquad）。[3 分]
+
+A. 频率相同\quad B. 存在着相互平行的振动分量\quad C. 存在着稳定的位相差\quad D. 两干涉光束的振幅要相等
+\end{examq}
+\begin{examans}
+\textbf{D}（两束光的振幅可以不等，仅影响对比度，不影响干涉条纹的产生条件）
+\end{examans}
+
+\item
+\begin{examq}
+一束光从水（折射率 $n=1.33$）射向空气，问发生全反射时的入射角为 \blank${}^\circ$。（\qquad）[3 分]
+
+A. $48.8^\circ$\quad B. $41.3^\circ$\quad C. $53.1^\circ$\quad D. $36.9^\circ$
+\end{examq}
+\begin{examans}
+\textbf{A}（$n\sin i_c=1\Rightarrow i_c=\arcsin(1/1.33)=48.8^\circ$）
+\end{examans}
+
+\item
+\begin{examq}
+两束光的干涉条纹如图所示（图中峰值 0.9，谷值 0.7），求干涉可见度 \blank。（\qquad）[3 分]
+\ExamNote{原卷未附图}
+
+A. 0.2\quad B. 0.125\quad C. 0.9\quad D. 0.8
+\end{examq}
+\begin{examans}
+\textbf{B}（$\gamma=\dfrac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\dfrac{0.9-0.7}{0.9+0.7}=0.125$）
+\end{examans}
+
+\item
+\begin{examq}
+观察等倾条纹时，如用单色面光源代替单色点光源照明，则可观察到……（\qquad）[3 分]
+
+A. 圆环缩小\quad B. 圆环扩张\quad C. 圆环更明亮\quad D. 圆环消失
+\end{examq}
+\begin{examans}
+\textbf{C}（面光源由于非相干叠加，等倾条纹会更明亮）
+\end{examans}
+
+\item
+\begin{examq}
+振幅为 $A$、角频率为 $\omega$ 的平面单色波，其初始位相为 $\varphi_0$，波矢数为 $k$，传播方向与 $X,Y,Z$ 轴的夹角分别为 $\alpha_1,\alpha_2,\alpha_3$。其在 $z=0$ 平面的波前复振幅是 \underline{\hspace{2.2cm}}。[3 分]
+\end{examq}
+\begin{examans}
+$A\exp[\ii(kx\cos\alpha_1+ky\cos\alpha_2+\phi_0)]$
+\end{examans}
+
+\item
+\begin{examq}
+用一个偏振片 \blank（能或不能）将自然光和圆偏振光分开；若利用 3 个检偏器把水平线偏光转成竖直偏振光，最大转换效率为 \blank。[5 分]
+\end{examq}
+\begin{examans}
+\textbf{不能}；最大转换效率为 $\eta=(\cos^2 30^\circ)^3=27/64\approx42.2\%$
+\end{examans}
+
+\item
+\begin{examq}
+一台半导体连续激光器输出波长 $1310\nm$，线宽为 $500\,\mathrm{kHz}$，输出光的相干长度为 \blank。[3 分]
+\end{examq}
+\begin{examans}
+$600\,\mathrm{m}$（计算：$l_c=\dfrac{c}{\Delta f}=\dfrac{3\times10^8}{500\times10^3}=600\,\mathrm{m}$）
+\end{examans}
+
+\item
+\begin{examq}
+将一介质平板放置于水（水的折射率为 $4/3$）中。一束自然光入射到水面，经折射后照射到介质板上，通过调整自然光对水面的入射角，以及介质板面与水平面的夹角 $\theta$，可以使从水面和介质板表面反射的光均为线偏振光。若测得 $\theta=14^\circ$，试求介质板的折射率为 \blank。[3 分]
+\end{examq}
+\begin{examans}
+$1.638$（计算：水面布儒斯特角 $i_{1B}=\arctan(1/n_w)$；介质板处 $\tan i_3=n_3/n_w$，由几何关系求得）
+\end{examans}
+
+\item
+\begin{examq}
+会聚透镜使一个物在屏上成像。像的高度为 $9.9\,\mathrm{cm}$，保持屏和物不动，将透镜向屏移动，当第二次成像时，像的高度为 $17.6\,\mathrm{cm}$，则物的实际高度为 \blank cm。[3 分]
+\end{examq}
+\begin{examans}
+$13.2\,\mathrm{cm}$（计算：$y=\sqrt{y_1'y_2'}=\sqrt{9.9\times17.6}=13.2\,\mathrm{cm}$）
+\end{examans}
+
+\item
+\begin{examq}
+一束右旋圆偏振光从空气正入射到玻璃板上，迎着反射光的方向看，反射光的偏振态是 \blank。[3 分]
+\end{examq}
+\begin{examans}
+\textbf{左旋圆偏振光}（反射后旋向改变）
+\end{examans}
+
+\item
+\begin{examq}
+铷原子某吸收线 $\lambda=780.24\nm$，其频率线宽约为 $6\,\mathrm{MHz}$，问对应的谱宽 $\Delta\lambda_0=$ \blank。[3 分]
+\end{examq}
+\begin{examans}
+$1.22\times10^{-14}\,\mathrm{m}$（计算：$\Delta\lambda=\dfrac{\lambda^2}{c}\Delta f$）
+\end{examans}
+
+\item
+\begin{examq}
+在标准牛顿环的透镜和玻璃平板之间注入一种液体，相比空气薄膜条件下，第 5 个亮环的直径从 $1.62\,\mathrm{cm}$ 变为 $1.4\,\mathrm{cm}$，则这种液体的折射率为 \blank。[3 分]
+\end{examq}
+\begin{examans}
+$1.33$（计算：$r_k^2\propto\dfrac1n$，$n=(1.62/1.4)^2\approx1.33$）
+\end{examans}
+
+\item
+\begin{examq}
+在一次迈克尔逊干涉仪实验中，所用的最短标准具长度为 $0.38\,\mathrm{mm}$，如用氦氖激光（$632.8\nm$）作光源，实验时所测得的条纹变动数目应是 \blank。[3 分]
+\end{examq}
+\begin{examans}
+$1201$（计算：$\Delta N=2L/\lambda=(2\times0.38\times10^{-3})/(632.8\times10^{-9})\approx1201$）
+\end{examans}
+
+\item
+\begin{examq}
+如果光线从空气（$n_2=1$）正入射到玻璃（$n_1=1.5$）表面时，问透射光损耗 \blank。[3 分]
+\end{examq}
+\begin{examans}
+$4\%$（计算：损耗 $R=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2=\left(\dfrac{1.5-1}{1.5+1}\right)^2=0.04=4\%$）
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）汞灯中最显著的两条黄色谱线波长为 $\lambda_1=576.96\nm$ 和 $\lambda_2=579.07\nm$，设 $t=0$ 时两波列的波峰在 O 点重合，问：
+
+(1) 两波长的频率差是多少？（2 分）
+
+(2) 自 O 点起算，沿传播方向多远的地方两波列的波峰还会重合？（3 分）
+
+(3) 经过多长时间以后，在 O 点又会出现两波列的波峰重合的现象？（3 分）
+
+(4) 如果 O 点是在折射率为 1.5 的玻璃中，以上结果是否变化？（2 分）
+\end{examq}
+\begin{examans}
+(1) $\Delta f=\dfrac{c}{\lambda_1}-\dfrac{c}{\lambda_2}=1.89\times10^{12}\,\mathrm{Hz}$
+
+(2) $X_0=3.341\times10^{-2}\,\mathrm{m}$
+
+(3) $t=\dfrac{X_0}{c}=1.114\times10^{-10}\,\mathrm{s}$
+
+(4) 第 (1)(3) 问不变，第 (2) 问变化，$X'=X_0/n=2.227\times10^{-2}\,\mathrm{m}$
+\end{examans}
+
+\item
+\begin{examq}
+（11 分）如图，有一个等曲率双凸透镜嵌在某玻璃箱子壁上，玻璃箱内注满了水。球面半径为 $4\,\mathrm{cm}$，中心厚度 $3\,\mathrm{cm}$，透镜和水的折射率分别为 $1.60$ 和 $4/3$。透镜前 $4\,\mathrm{cm}$ 处物点 Q。
+\ExamNote{原卷未附图}
+
+(1) 计算两曲面的光焦度。（3 分）
+
+(2) 计算 Q 点像的位置。（5 分）
+
+(3) 给出像的放大倍数，并判断像的虚实以及方向。（3 分）
+\end{examq}
+\begin{examans}
+(1) $P_1=15\,\mathrm{m^{-1}}$，$P_2=6.67\,\mathrm{m^{-1}}$
+
+(2) 第一面成像 $S_1'=-16\,\mathrm{cm}$，作为第二面物 $S_2=19\,\mathrm{cm}$，最终像 $S_2'=-7.6\,\mathrm{cm}$（在透镜左侧 $7.6\,\mathrm{cm}$ 处）
+
+(3) 总放大率 $V=V_1V_2=12$。虚像，向上。
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）(1) 法布里-珀罗腔具有选频的作用，如图所示，它能将输入的非单色光中选择出一系列纵模谱线，用频率表示，它们是等间距的，请给出证明。并在图中标示出自由光谱区 $\Delta\nu$ 以及单模线宽 $\delta\nu$；（5 分）
+
+(2) 对于腔长为 $15\,\mathrm{cm}$ 的法布里-珀罗腔，若热胀冷缩致腔长变化为 $10^{-5}$（相对值），波长为 $0.7\,\mu\mathrm{m}$ 附近的谱线漂移量为多少？（5 分）
+
+\begin{center}
+\FPspectrum{}
+\end{center}
+\end{examq}
+\begin{examans}
+(1) 证明：相位条件 $2nh\cos i=j\lambda$。$\nu_j=\dfrac{jc}{2nh\cos i}$。$\Delta\nu=\nu_{j+1}-\nu_j=\dfrac{c}{2nh\cos i}$ 为常数。标示见图。
+
+\begin{center}
+\FPspectrum{
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (-1,0.6) -- (0,0.6) node[midway,above,font=\small] {$\Delta\nu$};
+  \draw[-{Stealth[length=4pt]}] (-0.4,0.4) -- (-0.03,0.4);
+  \draw[-{Stealth[length=4pt]}] (0.4,0.4) -- (0.03,0.4);
+  \node[below,font=\small] at (0.05,0.38) {$\delta\nu$};
+}
+\end{center}
+
+(2) $\Delta\lambda=\lambda\cdot\dfrac{\Delta h}{h}=0.7\,\mu\mathrm{m}\times10^{-5}=7\times10^{-12}\,\mathrm{m}$
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）某太赫兹通信实验采用波长 $\lambda=1.0\,\mathrm{mm}$（$1000\,\mu\mathrm{m}$）的连续太赫兹波进行杨氏双缝干涉实验。已知：双缝间距 $d=2.0\,\mathrm{cm}$，双缝到接收屏的距离 $D=3.0\,\mathrm{m}$，太赫兹波在空气中传播。
+
+(1) 求接收屏上相邻明纹的间距 $\Delta x$。（3 分）
+
+(2) 若在其中一缝后紧贴一薄介质片（$n=1.6$），发现中央明纹移至原第 4 级明纹位置，求该介质片的厚度 $t$。（4 分）
+
+(3) 若将整个装置放入折射率 $n=1.5$ 的介质中，其他条件不变，求新的条纹间距 $\Delta x'$。（3 分）
+
+(4) 简要说明：为什么太赫兹双缝干涉更容易观察到清晰、间距大的条纹？（2 分）
+\end{examq}
+\begin{examans}
+(1) $\Delta x=\dfrac{\lambda D}{d}=\dfrac{10^{-3}\times3}{0.02}=0.15\,\mathrm{m}$
+
+(2) $(n-1)t=4\lambda\Rightarrow t=\dfrac{4\lambda}{n-1}=6.67\,\mathrm{mm}$
+
+(3) $\Delta x'=\Delta x/n=0.1\,\mathrm{m}$
+
+(4) 太赫兹波长更长，根据 $\Delta x=\lambda D/d$，波长越大条纹间距越大。
+\end{examans}
+
+\item
+\begin{examq}
+（13 分）一滴油（$n_1=1.2$）滴在水面上（$n_2=4/3$），用白光垂直照射。从水下方看去，
+
+(1) 油滴外围最薄的区域是亮区还是暗区？（3 分）
+
+(2) 从油滴最薄的边缘数起，第 3 个红色（$\lambda=650\nm$）区域的油层约有多厚？（3 分）
+
+(3) 为什么彩色会随着油滴的变厚而逐渐消失？（2 分）
+
+(4) 如果垂直入射的白光经过一个干涉滤波片（厚度 $h=0.4\,\mu\mathrm{m}$，折射率 $n'=1.55$ 的透明膜，两边缘反射率 $R=0.98$ 的银膜），再照射在油滴上，肉眼看上去只剩下一种颜色，则该颜色的波长是多少？从边缘算起，油滴厚度达到多少时，干涉条纹将第一次消失？（5 分）
+\end{examq}
+\begin{examans}
+(1) \textbf{暗区}（从油 $n=1.2$ 到水 $n=1.33$ 有半波损失，从油到空气无。透射为暗区。）
+
+(2) $2n_1h=\dfrac52\lambda\Rightarrow h=677.08\nm$
+
+(3) 光程差超过相干长度，或不同级次光谱重叠。
+
+(4) 波长 $620\nm$（取 $k=2$）；消失厚度 $L=80.34\,\mu\mathrm{m}$。
+\end{examans}
+\end{enumerate}
+\end{document}

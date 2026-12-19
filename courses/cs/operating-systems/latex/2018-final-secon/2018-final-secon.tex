@@ -1,0 +1,183 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2018 年操作系统原理与设计期末试卷（secon 整理回忆版）}
+
+\ExamRecallNote{本卷由 secon 回忆整理，各部分题目不全，多数题只记录了考查内容。最后有两道附加题共 8 分，因此卷面满分 108 分。}
+
+\section*{第一部分：概念题}
+\ExamRecallNote{回忆者称这部分比较简单，抄书即可，但有些反例需要自己想，书和 PPT 都没有；不全，因为脑细胞都死在最后一题上了，记不清了。另称有些反例课上讲过，老师上课挺有意思，信息量比较大，注意记下有用的东西。}
+\begin{enumerate}
+\item
+\begin{examq}
+概念：PCB、FCB、优先级、程序、进程、管程。
+\end{examq}
+\item
+\begin{examq}
+举几个反例，如基于平均周转周期和最大等待时间的调度算法在什么情况下会产生冲突（总共三个）。
+\end{examq}
+\item
+\begin{examq}
+内存分配的算法的优劣性。
+\end{examq}
+\item
+\begin{examq}
+地址查找的范围以及与其相关的文件最大大小（有点绕）。
+\end{examq}
+\item
+\begin{examq}
+什么时候多线程不比单线程效率高？
+\end{examq}
+\end{enumerate}
+
+\section*{第二部分：应用题}
+\ExamRecallNote{回忆者称这部分更加简单，大部分考的是应用型；依旧不全。}
+\begin{enumerate}
+\item
+\begin{examq}
+用信号量处理一个互斥问题（抄书就行）。
+\end{examq}
+\item
+\begin{examq}
+用 LRU 算法、FIFO 算法、最优算法计算缺页次数，然后比较。
+\end{examq}
+\item
+\begin{examq}
+分析内存的分配如果溢出可能出现的问题，就是当你 copy 了一个长度大于 malloc 的空间的字符串会出现什么样子的问题。
+\end{examq}
+\item
+\begin{examq}
+对局部性进行考察，让你分析一个程序的缺页次数和效率的问题。
+\end{examq}
+\item
+\begin{examq}
+磁盘读写的电梯算法和 FCFS 算法的执行过程。
+\end{examq}
+\end{enumerate}
+
+\section*{第三大题}
+\begin{examq}
+基于一个比较现实的模型来分析系统的运行模式，本次考试的模型是短时间内的大量并发访问（双十一、世界杯），并以此来分析操作系统的模型。
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+一个请求，多个进程处理，如何实现互斥？
+\end{examq}
+\item
+\begin{examq}
+如何采用进程池和连接池来实现效率优化？
+\end{examq}
+\item
+\begin{examq}
+（第三、四题）分别问阻塞型进程和非阻塞型进程在处理大量并发请求时的不同表现。
+\end{examq}
+\setcounter{enumi}{4}
+\item
+\begin{examq}
+一个进程执行完后通过线性查找来寻找空闲 socket，这种方式在大量请求时会出什么问题？
+\end{examq}
+\end{enumerate}
+
+\section*{附加题（两题共 8 分）}
+\begin{examq}
+问两种浏览器服务器模型的执行上的优劣性的原因。
+\end{examq}
+\ExamRecallNote{回忆者认为附加题是上面第三大题的综合，其中很多机制在上面都有解释，不难。}
+\end{document}

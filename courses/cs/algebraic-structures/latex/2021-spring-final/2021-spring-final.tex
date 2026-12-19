@@ -1,0 +1,164 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2021 年春季学期代数结构期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+（16 分）
+\begin{enumerate}[label=(\arabic*)]
+\item 求解下列同余方程组
+\[
+\begin{cases}
+x= 1 \pmod 5\\
+x= 5 \pmod 6\\
+x= 4 \pmod 7\\
+x= 10 \pmod{11}
+\end{cases}
+\]
+\item 计算 $\phi(7800)$。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（12 分）设集合 $A=\{1,2,3,4\}$，$R$ 是集合 $A$ 上的关系，$R=\{(1,2),(2,1),(2,3),(3,4),(4,1)\}$，求 $R$ 的传递闭包和 $R^{2}$。
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）$R^{*}$ 是非零实数集合，$x,y\in R^{*}$，定义 $R^{*}$ 上的关系 $S$：$xSy\iff x\cdot y>0$，
+\begin{enumerate}[label=(\arabic*)]
+\item 证明：$S$ 是 $R^{*}$ 上的等价关系，并写出所有等价类；
+\item 如果将 $R^{*}$ 改为实数集合 $R$，那么 $S$ 还是 $R$ 上的等价关系吗？为什么？
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（15 分）对部分序集 $\langle\{3,5,9,15,24,45\},\mid\,\rangle$，回答以下问题：
+\begin{enumerate}[label=(\arabic*)]
+\item 画出 Hasse 图，求极大元和极小元，存在最大元和最小元吗？
+\item 找出 $\{3,5\}$ 的所有上界，如果存在，求 $\{3,5\}$ 的最小上界；
+\item 找出 $\{15,45\}$ 的所有下界，如果存在，求 $\{15,45\}$ 的最大下界。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（11 分）设 $H$ 是群 $G$ 的非空子集。证明：$H$ 是 $G$ 的子群的充分必要条件是：对任意的 $a,b\in H$，有 $a^{-1}b\in H$。
+\end{examq}
+
+\item
+\begin{examq}
+（11 分）设 $f$ 是群 $G$ 到 $G'$ 的同构映射，$b\in G$。证明：$b$ 与 $f(b)$ 的阶相同。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）试证明：具有 3 个或更多元素的链（线性序集）不是有补格。
+\end{examq}
+
+\item
+\begin{examq}
+（10 分）设 $f$ 是环 $R$ 到环 $R'$ 的同态满射，$I$ 是 $R$ 的理想，证明：$f(I)=R'\iff I+\operatorname{Ker}f=R$。
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,183 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年春季学期算法基础期中试卷（陈雪班，回忆版）}
+\section*{一、选择题}
+\begin{examq}
+共五道选择题，考查小引理的简单使用，例如红黑树黑高和节点度的关系，不会很偏。\ExamRecallNote{回忆者未记起具体题目。}
+\end{examq}
+\begin{examans}
+不偏不代表不难，这个中心思想贯穿以下全文。
+\end{examans}
+
+\section*{二、解答题}
+\begin{enumerate}
+\item
+\begin{examq}
+给定有序序列 $a_{1\ldots n}$，$b_{1\ldots n}$，设计算法在 $O(\log n)$ 时间内找到第 $n$ 大元素。即，subject to $k = \mathit{Merge}(a,b)[n]$。
+\end{examq}
+\begin{examans}
+有递归和二分两种方法。我只想到了二分。假设 $a_{n/2} > b_{n/2}$，那么最大元素一定介于 $a_{n/2\ldots n}$ 与 $b_{1\ldots n/2}$ 之间，移动指针即可。
+
+由于在两个数组上跑，需要稍微注意一点细节。我是最后想出来的，没太管好像也没怎么扣分。
+\end{examans}
+
+\item
+\begin{examq}
+给定序列 $a$，统计
+\[
+\text{count } (\mathrm{i},\mathrm{j},\mathrm{k}),\ \text{subject to}\quad
+i<j<k \wedge a[i]<a[j] \wedge a[i]>a[k].
+\]
+\ExamRecallNote{回忆者未写明本题的复杂度要求；与之对比的作业题要求 $O(N\log N)$。}
+\end{examq}
+\begin{examans}
+这位更是重量级。
+
+首先是一道作业题供大家欣赏：给定序列 $A$，在 $O(n\log n)$ 时间内计算逆序数 $\sigma(A)$。使用归并可以巧妙地解决这道题。对我来说属于是有点有趣，仔细想也许能想出来的地步。
+
+此题还有第二问：
+\[
+\text{count } (\mathrm{i},\mathrm{j},\mathrm{k}),\ \text{subject to}\quad
+i<j<k \wedge a[i]<a[j] \wedge a[j]>a[k],
+\]
+要求复杂度亦为 $O(N\log N)$。
+
+作业没写出来，看了答案，大为震撼。具体来说，你需要在归并的时候，统计所有 $a[i]<a[j]$ 以及 $a[j]>a[k]$ 的个数，然后将它们依 $j$ 乘起来，即
+\[
+\mathit{count} = \sum_j I(a[i]<a[j]) * I(a[j]>a[k]),
+\]
+$I$ 表示符合这个关系式的个数，我们约定 $i<j<k$。
+
+现在属于看答案能看懂的范畴。让我们看看考题（即本题）：看仔细了，只有最后一个条件变了一点点，但是问题的性质变了亿点点。
+
+作业题中的\textbf{信息}是\emph{完全分治}的，即你一旦选定 $j$，所有 $i,k$ 是不是正好就全部被隔开？可是考题变了，现在你不管选定哪个，都无法完全分治，则简单归并彻底失效。
+
+其解决方法很复杂，简单来说，我们统计 $I_{i<j}, I_{i>k}, I_{k<j}, I_{k>j}\ldots\ldots$，总而言之，统计所有的\emph{序对}。序对分为\emph{顺序对}和\emph{逆序对}，然后我们通过线性组合顺序对和逆序对的方式来表示出上面这个数（被称为领奖台数，因为正好中间最高，左边比右边高）。
+
+此题值得一做。它还能进一步推广至多元序对以及任意序数的统计效率。是否都是 $O(n\log n)$？我猜测是的，因为可以在有限时间内用二元序对线性组合出任何序，而二元序对可以通过归并求出。
+
+此题还说明了 $O(N\log N)$ 统计数据能力的极限在哪里，对于理解算法大有裨益。
+\end{examans}
+
+\item[3--5.]
+\begin{examq}
+第 3～5 题。\ExamRecallNote{回忆者未记录题干，仅称"好像都是普通的 DP 或者贪心"。}
+\end{examq}
+\begin{examans}
+好像都是普通的 DP 或者贪心。Q5 遗憾写错，因本人先入为主想去套作业的贪心思路：先变成 Decision Problem，然后去贪这个判定问题的 Boundary。
+
+这是一个非常有用的方法，顺带一提。在处理很麻烦的问题时（比如某些 NPC 的特例，可用 P 算法解决）很有用。然而考试一般都是 $O(N)$ 的贪心，变成判定问题往往更麻烦了，因为判定问题自己起码是个 $O(N)$。
+
+一般数组上贪心三条路：
+\begin{enumerate}[label=\arabic*.]
+\item 顺序贪。
+\item 变成前缀和，再顺序贪。子数组和问题。这题比顾乃杰讲得好太多，我之前上 gnj 的课就没弄明白过。
+\item 倒序贪。LCS，schedule 问题（这个算是倒着的顺序贪）。
+\end{enumerate}
+
+然后就是不要死记硬背那个最优性原理。陈雪老师好就好在不纠结这些无聊的细节。有时候过于关注这个会导致妨碍对于问题的本质考量。
+
+最后，前半学期的算法就是，OBS，lemma，key OBS，powerful lemma，再加上一点 trick 和 magic，Bingo，你做出来了。
+
+学会了吗？
+\end{examans}
+\end{enumerate}
+\end{document}

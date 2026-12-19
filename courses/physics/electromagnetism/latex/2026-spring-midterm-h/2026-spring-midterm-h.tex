@@ -1,0 +1,171 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（H）期中试卷}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\linewidth}
+\textbf{柱坐标散度：}
+\[ \nabla\cdot\vec A=\frac{1}{r}\frac{\partial(rA_r)}{\partial r}+\frac{1}{r}\frac{\partial A_\varphi}{\partial\varphi}+\frac{\partial A_z}{\partial z} \]
+\textbf{球坐标散度：}
+\[ \nabla\cdot\vec A=\frac{1}{r^2}\frac{\partial(r^2A_r)}{\partial r}+\frac{1}{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta}+\frac{1}{r\sin\theta}\frac{\partial A_\varphi}{\partial\varphi} \]
+\textbf{数学积分：}
+\[ \int_0^\pi\!\!\int_0^R\frac{r\,\mathrm{d}r\,\mathrm{d}\theta}{\sqrt{R^2+r^2+2Rr\cos\theta}}=2R \]
+\[ \int_0^R\frac{1}{\sqrt{R^2-r^2}\sqrt{z^2+r^2}}\,r\,\mathrm{d}r=\arctan\left(\frac{R}{z}\right),\quad\text{但该结果对 } z=0 \text{ 不适用。} \]
+\end{minipage}}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+\item
+\begin{examq}
+\textbf{（25 分）}一个均匀带电球，总电量为 $q$，半径为 $R$，介电常数为 $\varepsilon_{r1}$；放置在无限大介质中，相对介电常数为 $\varepsilon_{r2}$；求：
+(1) 带电球的自能（10 分）；
+(2) 球内和球外的极化电荷体密度（8 分）；
+(3) 球面和无限远处表面上的总极化电荷（7 分）。
+\end{examq}
+
+\item \textbf{（25 分）}
+
+\textbf{2.1.}
+\begin{examq}
+一个半径为 $R$ 的均匀介质球，相对介电常数为 $\varepsilon_r$，放置在均匀电场 $E_0$ 中，求：
+(1) 介质球的等效电偶极矩（4 分）；
+(2) 球内和球外的电场强度（4 分）；
+(3) 当 $\varepsilon_r\to\infty$ 时，等效电偶极矩和球内外的电场强度（2 分）。
+\end{examq}
+
+\textbf{2.2.}
+\begin{examq}
+两个相同的带电介质球，半径为 $R$，电量为 $Q$，相对介电常数均为 $\varepsilon_r$，两球球心之间的距离为 $d$，$d\gg R$，近似到偶极矩为止，求：
+(4) 每个球的等效电偶极矩（6 分）；
+(5) 两个球之间的相互作用力（6 分）；
+(6) 当 $\varepsilon_r\to\infty$ 时，两个球之间的作用力，并与两个点电荷模型（电量均为 $Q$，距离为 $d$）之间库仑力比较，给出两种模型作用力的比值（3 分）。
+\end{examq}
+
+\item \textbf{（25 分）}
+
+\textbf{3.1}
+\begin{examq}
+总电量为 $Q$ 的电荷分布在一个半径为 $R$ 的无限薄的导体圆盘上，假设电荷为均匀分布。
+(1) 证明均匀带电导体圆盘不是等势体（提示：比较圆盘中心 $O$ 点和边缘处 $A$ 点的电势）（4 分）；
+(2) 在这种电荷分布下，则该带电圆盘的静电能为多少（4 分）？
+(3) 导体圆盘的等效电容为多少（3 分）？
+\end{examq}
+
+\textbf{3.2}
+\begin{examq}
+带电量为 $Q$ 的导体圆盘，实际电荷为不均匀分布，且已知电荷面密度分布为：
+\[ \sigma=\frac{\sigma_0}{2\sqrt{1-(r/R)^2}},\qquad\text{这里 } \sigma_0=\frac{Q}{\pi R^2} \]
+(4) 该圆盘的电势为多少？等效电容为多少（5 分）？
+(5) 该圆盘的静电能为多少（3 分）？
+(6) 该带电圆盘在轴线上 $z$ 点处产生的电势为多少？（3 分）；
+(7) 若该圆盘接地，在轴线上距离圆盘中心 $O$ 为 $z$ 处放置一个点电荷 $q$，求导体圆盘上的感应电荷量（3 分）。
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{（25 分 + 附加分 10 分）}三个同心导体球面，半径分别为 $a$，$b$ 和 $c$，$a$ 和 $b$ 两个球面之间填充有导电介质，电导率为 $\sigma_1$，介电常数为 $\varepsilon_1$，均为常数；$b$ 和 $c$ 两个球面之间填充有导电材料，电导率为 $\sigma_2=kr^2$，$k$ 为常数，介电常数为 $\varepsilon_2$。内球面 $a$ 和外球面 $c$ 接到一个外电源上，电源电压为 $U$，系统已经达到稳定。求：
+(1) 总电阻和总电容（6 分）；
+(2) 两个材料中的电场强度（6 分）；
+(3) 两种材料中的电荷体密度（6 分）；
+(4) 三个球面上的自由电荷面密度（7 分）；
+(5*附加题 10 分) 如果去掉电源（此时设为 $t=0$），由于体电荷密度极小，可以忽略它的一切贡献；求两种材料中的电场强度随时间的变化关系。
+\end{examq}
+\end{enumerate}
+\end{document}

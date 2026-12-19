@@ -1,0 +1,542 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{shapes.geometric}
+\tikzset{
+  hn/.style={circle,draw,minimum size=6mm,inner sep=0pt,font=\small},
+  keep/.style={ellipse,draw,minimum width=13mm,minimum height=8mm,inner sep=0pt,font=\small},
+  rl/.style={-{Stealth[length=5pt]}},
+}
+% 二项堆中“不变”的子树：#1 父结点名，#2 新结点名
+\newcommand{\KeepIII}[2]{\node[keep,below=4mm of #1] (#2) {不变};
+  \draw (#1.250)--(#2.120) (#1.270)--(#2.90) (#1.290)--(#2.60);}
+\newcommand{\KeepII}[2]{\node[keep,below=4mm of #1] (#2) {不变};
+  \draw (#1.235)--(#2.140) (#1.305)--(#2.40);}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2009 年秋季学期算法基础期末试卷}
+
+\section*{一、基本题（20 分，每小题 5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+已知 $f(n)=n+2\sqrt{n}$，$g(n)=n^{2}$，请证明 $f(n)=O(g(n))$；
+\end{examq}
+\begin{examans}
+\textbf{a. 方法一（极限法）}
+
+证明：因为
+\[
+\lim_{n\to\infty}\frac{f(n)}{g(n)}=\lim_{n\to\infty}\frac{n+2\sqrt{n}}{n^{2}}=\lim_{n\to\infty}\frac{n^{-\frac12}}{n}=\lim_{n\to\infty}\frac{1}{n^{\frac32}}=0,
+\]
+所以 $f(n)=O(g(n))$。
+
+\textbf{b. 方法二（定义法）}
+
+证明：当 $n>1$ 时，有 $0\le f(n)\le c\,g(n)$。
+
+取 $c=2$ 时，设 $h(n)=c\,g(n)-f(n)=2n^{2}-n-2\sqrt{n}$。
+
+当 $n>1$ 时，$h'(n)=4n-1-\dfrac{1}{\sqrt{n}}>0$；
+
+又因为 $h(2)=8-2-2\sqrt{2}>0$，
+
+所以当 $n>1$ 时，$h(n)>0$，故 $f(n)=O(g(n))$。
+\end{examans}
+\item
+\begin{examq}
+请举例说明存在函数 $f(n)$，使得 $f(n)\ne O(n)$ 且 $f(n)\ne\Omega(n)$；
+\end{examq}
+\begin{examans}
+1）$f(n)=n^{2}(1+\sin(n))$；
+
+2）$f(n)=\begin{cases}1, & n\text{ 为奇数},\\ n^{2}, & n\text{ 为偶数};\end{cases}$
+
+3）$f(n)=n^{(1+\sin n)}$。
+\end{examans}
+\item
+\begin{examq}
+求解递归方程 $T(n)=8\cdot T(n/2)+n$\quad（给出量级和推导过程）
+\end{examq}
+\begin{examans}
+主定理 case 1。
+\[
+\begin{aligned}
+&\mathrm{T}(n)=8\,\mathrm{T}(n/2)+n,\\
+&a=8,\ b=2,\quad \log_b a=\log_2 8=3;\\
+&\text{取 }\varepsilon=2>0\text{，有 }f(n)=O(n^{3-2});\\
+&\text{所以 }\mathrm{T}(n)=\Theta(n^{3}).
+\end{aligned}
+\]
+\end{examans}
+\item
+\begin{examq}
+求解递归方程 $T(n)=9\cdot T(n/3)+n^{3}\log n$\quad（给出量级和推导过程）
+\end{examq}
+\begin{examans}
+主定理 case 3。
+\[
+\begin{aligned}
+&\mathrm{T}(n)=9\,\mathrm{T}(n/3)+n^{3}\log n,\\
+&a=9,\ b=3,\quad \log_b a=\log_3 9=2;\\
+&\text{存在 }\varepsilon>0\text{，使得 }f(n)=n^{3}\log n=\Omega(n^{\log_b a+\varepsilon})=\Omega(n^{2+\varepsilon});\\
+&\text{取 }c=\tfrac13<1\text{，得 }af(n/b)=9f(n/3)=\frac{n^{3}}{3}\log\frac{n}{3}=\frac{n^{3}\log n}{3}-\frac{n^{3}\log 3}{3}\\
+&\qquad<\frac13 n^{3}\log n=cf(n)\text{；满足条件 }af(n/b)<cf(n)\text{，所以 }\mathrm{T}(n)=\Theta(n^{3}\log n).
+\end{aligned}
+\]
+\end{examans}
+\end{enumerate}
+
+\section*{二、计算题（40 分，每小题 10 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+有下图所示的二项堆，请给出在该二项堆中执行 Extract-Min 操作的过程。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.95cm]
+\node[font=\small] (head) at (-0.6,-0.35) {$\mathit{Head}(H)$};
+\node[hn] (r5) at (0.6,0) {5};
+\node[hn] (r3) at (2.6,0) {3};
+\node[hn] (r4) at (6.4,0) {4};
+\node[hn] (r2) at (14.6,0) {2};
+\draw[rl] (-1.2,0)--(r5); \draw[rl] (r5)--(r3); \draw[rl] (r3)--(r4); \draw[rl] (r4)--(r2);
+% 3
+\node[hn] (a16) at (2.0,-1) {16}; \node[hn] (a18) at (2.0,-2) {18}; \node[hn] (a9) at (3.1,-1) {9};
+\draw (r3)--(a16) (a16)--(a18) (r3)--(a9);
+% 4
+\node[hn] (b17) at (5.0,-1) {17}; \node[hn] (b21) at (4.5,-2) {21}; \node[hn] (b25) at (4.5,-3) {25};
+\node[hn] (b23) at (5.4,-2) {23}; \node[hn] (b14) at (6.3,-1) {14}; \node[hn] (b26) at (6.3,-2) {26};
+\node[hn] (b12) at (7.3,-1) {12};
+\draw (r4)--(b17) (b17)--(b21) (b21)--(b25) (b17)--(b23) (r4)--(b14) (b14)--(b26) (r4)--(b12);
+% 2
+\node[hn] (c6) at (10.5,-1) {6};
+\node[hn] (c8) at (9.3,-2) {8}; \node[hn] (c11) at (8.7,-3) {11}; \node[hn] (c15) at (8.7,-4) {15};
+\node[hn] (c13) at (9.6,-3) {13};
+\node[hn] (c10) at (10.5,-2) {10}; \node[hn] (c20) at (10.5,-3) {20};
+\node[hn] (c22) at (11.4,-2) {22};
+\node[hn] (c7) at (12.9,-1) {7}; \node[hn] (c19) at (12.4,-2) {19}; \node[hn] (c35) at (12.4,-3) {35};
+\node[hn] (c33) at (13.3,-2) {33};
+\node[hn] (c24) at (14.2,-1) {24}; \node[hn] (c28) at (14.2,-2) {28};
+\node[hn] (c27) at (15.2,-1) {27};
+\draw[rl] (r2)--(c6);
+\draw (c6)--(c8) (c8)--(c11) (c11)--(c15) (c8)--(c13) (c6)--(c10) (c10)--(c20) (c6)--(c22);
+\draw (r2)--(c7) (c7)--(c19) (c19)--(c35) (c7)--(c33) (r2)--(c24) (c24)--(c28) (r2)--(c27);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+过程如下：
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {1};
+\node[hn] (p5) at (0.6,0) {5}; \node[hn] (p3) at (2.4,0) {3}; \node[hn] (p4) at (4.2,0) {4};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p3); \draw[rl] (p3)--(p4);
+\node[hn] (q16) at (1.8,-1) {16}; \node[hn] (q18) at (1.8,-2) {18}; \node[hn] (q9) at (3.0,-1) {9};
+\draw (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepIII{p4}{k4}
+\node[hn] (p2) at (9.6,0) {2}; \draw[rl] (6.6,0)--(p2);
+\node[hn] (q6) at (8.0,-1.2) {6}; \draw (p2)--(q6);
+\KeepIII{q6}{k6}
+\KeepIII{p2}{k2}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {2};
+\node[font=\small] at (-0.5,0.35) {head1};
+\node[hn] (p5) at (0.6,0) {5}; \node[hn] (p3) at (2.4,0) {3}; \node[hn] (p4) at (4.2,0) {4};
+\draw[rl] (-0.8,0)--(p5); \draw[rl] (p5)--(p3); \draw[rl] (p3)--(p4);
+\node[hn] (q16) at (1.8,-1) {16}; \node[hn] (q18) at (1.8,-2) {18}; \node[hn] (q9) at (3.0,-1) {9};
+\draw (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepIII{p4}{k4}
+\node[font=\small] at (5.5,0.35) {head2};
+\node[hn] (s27) at (6.6,0) {27}; \node[hn] (s24) at (7.8,0) {24}; \node[hn] (s7) at (9.4,0) {7}; \node[hn] (s6) at (11.2,0) {6};
+\draw[rl] (5.2,0)--(s27); \draw[rl] (s27)--(s24); \draw[rl] (s24)--(s7); \draw[rl] (s7)--(s6);
+\node[hn] (s28) at (7.8,-1) {28}; \draw (s24)--(s28);
+\KeepII{s7}{k7}
+\KeepIII{s6}{k6}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {3};
+\node[hn] (p5) at (0.6,0) {5}; \node[hn] (p27) at (1.8,0) {27}; \node[hn] (p24) at (3.0,0) {24};
+\node[hn] (p3) at (4.8,0) {3}; \node[hn] (p7) at (6.8,0) {7}; \node[hn] (p4) at (8.6,0) {4}; \node[hn] (p6) at (10.4,0) {6};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p27); \draw[rl] (p27)--(p24); \draw[rl] (p24)--(p3);
+\draw[rl] (p3)--(p7); \draw[rl] (p7)--(p4); \draw[rl] (p4)--(p6);
+\node[hn] (q28) at (3.0,-1) {28}; \draw (p24)--(q28);
+\node[hn] (q16) at (4.2,-1) {16}; \node[hn] (q18) at (4.2,-2) {18}; \node[hn] (q9) at (5.4,-1) {9};
+\draw (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepII{p7}{k7} \KeepIII{p4}{k4} \KeepIII{p6}{k6}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {4};
+\node[hn] (p5) at (0.6,0) {5}; \node[hn] (p24) at (2.2,0) {24};
+\node[hn] (p3) at (4.0,0) {3}; \node[hn] (p7) at (6.0,0) {7}; \node[hn] (p4) at (7.8,0) {4}; \node[hn] (p6) at (9.6,0) {6};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p24); \draw[rl] (p24)--(p3);
+\draw[rl] (p3)--(p7); \draw[rl] (p7)--(p4); \draw[rl] (p4)--(p6);
+\node[hn] (q27) at (0.6,-1) {27}; \draw (p5)--(q27);
+\node[hn] (q28) at (2.2,-1) {28}; \draw (p24)--(q28);
+\node[hn] (q16) at (3.4,-1) {16}; \node[hn] (q18) at (3.4,-2) {18}; \node[hn] (q9) at (4.6,-1) {9};
+\draw (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepII{p7}{k7} \KeepIII{p4}{k4} \KeepIII{p6}{k6}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {5};
+\node[hn] (p5) at (0.8,0) {5};
+\node[hn] (p3) at (4.0,0) {3}; \node[hn] (p7) at (6.0,0) {7}; \node[hn] (p4) at (7.8,0) {4}; \node[hn] (p6) at (9.6,0) {6};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p3);
+\draw[rl] (p3)--(p7); \draw[rl] (p7)--(p4); \draw[rl] (p4)--(p6);
+\node[hn] (q24) at (0.2,-1) {24}; \node[hn] (q28) at (0.2,-2) {28}; \node[hn] (q27) at (1.4,-1) {27};
+\draw (p5)--(q24) (q24)--(q28) (p5)--(q27);
+\node[hn] (q16) at (3.4,-1) {16}; \node[hn] (q18) at (3.4,-2) {18}; \node[hn] (q9) at (4.6,-1) {9};
+\draw (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepII{p7}{k7} \KeepIII{p4}{k4} \KeepIII{p6}{k6}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {6};
+\node[hn] (p5) at (0.8,0) {5};
+\node[hn] (p3) at (4.2,0) {3}; \node[hn] (p4) at (7.4,0) {4}; \node[hn] (p6) at (9.4,0) {6};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p3); \draw[rl] (p3)--(p4); \draw[rl] (p4)--(p6);
+\node[hn] (q24) at (0.2,-1) {24}; \node[hn] (q28) at (0.2,-2) {28}; \node[hn] (q27) at (1.4,-1) {27};
+\draw (p5)--(q24) (q24)--(q28) (p5)--(q27);
+\node[hn] (q7) at (3.0,-1) {7}; \node[hn] (q16) at (4.4,-1) {16}; \node[hn] (q18) at (4.4,-2) {18}; \node[hn] (q9) at (5.4,-1) {9};
+\draw (p3)--(q7) (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepII{q7}{k7} \KeepIII{p4}{k4} \KeepIII{p6}{k6}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+\node[draw=red,thick,font=\small\bfseries] at (-1.2,-1) {7};
+\node[hn] (p5) at (0.8,0) {5};
+\node[hn] (p3) at (4.2,0) {3}; \node[hn] (p4) at (8.6,0) {4};
+\draw[rl] (-0.4,0)--(p5); \draw[rl] (p5)--(p3); \draw[rl] (p3)--(p4);
+\node[hn] (q24) at (0.2,-1) {24}; \node[hn] (q28) at (0.2,-2) {28}; \node[hn] (q27) at (1.4,-1) {27};
+\draw (p5)--(q24) (q24)--(q28) (p5)--(q27);
+\node[hn] (q7) at (3.0,-1) {7}; \node[hn] (q16) at (4.4,-1) {16}; \node[hn] (q18) at (4.4,-2) {18}; \node[hn] (q9) at (5.4,-1) {9};
+\draw (p3)--(q7) (p3)--(q16) (q16)--(q18) (p3)--(q9);
+\KeepII{q7}{k7}
+\node[hn] (q6) at (7.4,-1) {6}; \draw (p4)--(q6);
+\KeepIII{q6}{k6}
+\node[keep] (k4) at (9.4,-1.1) {不变};
+\draw (p4.260)--(k4.130) (p4.285)--(k4.100) (p4.310)--(k4.70);
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+已知有两个序列 $\bm{X}=\text{“11201012”}$，$\bm{Y}=\text{“21011021”}$，计算出 $\bm{X}$ 和 $\bm{Y}$ 的一个最长公共子序列（给出计算过程）。
+\end{examq}
+\begin{examans}
+最长公共子序列为：\textbf{2 0 1 1 2} 或 \textbf{2 0 1 0 1} 或 \textbf{1 0 1 1 2} 或 \textbf{2 1 0 1 2} 或 \textbf{1 0 1 0 2}。
+
+最长公共子序列长度为 5。
+\end{examans}
+\item
+\begin{examq}
+已知有一段电文，共出现了 8 种字符，各字符出现次数分别为：A 3 次，B 5 次，C 12 次，D 15 次，E 6 次，F 2 次，G 9 次，H 4 次，现在要求对此段电文进行 3 进制编码（采用前缀码），如何编码才能使编码后的电文总长度最小？请给出你的编码方案（给出编码树）。
+\end{examq}
+\begin{examans}
+编码树如下：
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.1cm,lf/.style={draw,minimum size=6mm,font=\small},el/.style={font=\small,midway,fill=white,inner sep=1pt}]
+\node[hn] (n56) at (5.4,0) {56};
+\node[hn] (n14) at (2.6,-1) {14}; \node[hn] (n27) at (5.4,-1) {27}; \node[hn] (n15) at (8.2,-1) {15};
+\draw (n56)--node[el]{0}(n14) (n56)--node[el]{1}(n27) (n56)--node[el]{2}(n15);
+\node[lf] at (8.2,-1.8) {D};
+\node[hn] (n5) at (1.0,-2) {5}; \node[hn] (n4) at (2.6,-2) {4}; \node[hn] (n5b) at (3.6,-2) {5};
+\draw (n14)--node[el]{0}(n5) (n14)--node[el]{1}(n4) (n14)--node[el]{2}(n5b);
+\node[lf] at (2.6,-2.8) {H}; \node[lf] at (3.6,-2.8) {B};
+\node[hn] (n6) at (4.6,-2) {6}; \node[hn] (n9) at (5.4,-2) {9}; \node[hn] (n12) at (6.4,-2) {12};
+\draw (n27)--node[el]{0}(n6) (n27)--node[el]{1}(n9) (n27)--node[el]{2}(n12);
+\node[lf] at (4.6,-2.8) {E}; \node[lf] at (5.4,-2.8) {G}; \node[lf] at (6.4,-2.8) {C};
+\node[hn] (n0) at (0.0,-3) {0}; \node[hn] (n2) at (1.0,-3) {2}; \node[hn] (n3) at (2.0,-3) {3};
+\draw (n5)--node[el]{0}(n0) (n5)--node[el]{1}(n2) (n5)--node[el]{2}(n3);
+\node[lf] at (0.0,-3.8) {0}; \node[lf] at (1.0,-3.8) {F}; \node[lf] at (2.0,-3.8) {A};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{llll}
+\textbf{A：0 0 2} & \textbf{B：0 2} & \textbf{C：1 2} & \textbf{D：2}\\
+\textbf{E：1 0} & \textbf{F：0 0 1} & \textbf{G：1 1} & \textbf{H：0 1}\qquad \textbf{最优：102/56}
+\end{tabular}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+请给出下图的一棵最小生成树，图中给出了顶点编号和边的权值：
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,v/.style={circle,draw,minimum size=5.5mm,inner sep=0pt,font=\small},
+  w/.style={font=\small,fill=white,inner sep=1pt}]
+\node[v] (1) at (0.5,2.4) {1};   \node[v] (2) at (1.7,3.55) {2};  \node[v] (3) at (1.15,0.5) {3};
+\node[v] (4) at (2.85,1.3) {4};  \node[v] (5) at (3.1,3.0) {5};   \node[v] (6) at (5.0,3.85) {6};
+\node[v] (7) at (4.1,0.25) {7};  \node[v] (8) at (5.8,1.05) {8};  \node[v] (9) at (7.75,0.5) {9};
+\node[v] (10) at (6.7,2.15) {10};\node[v] (11) at (7.7,3.55) {11};\node[v] (12) at (8.8,2.15) {12};
+\draw (1)--node[w]{16}(2);  \draw (1)--node[w]{10}(3);  \draw (1)--node[w,pos=0.5]{12}(10);
+\draw (2)--node[w,pos=0.65]{7}(3); \draw (2)--node[w]{2}(5); \draw (2)--node[w,pos=0.3]{13}(4);
+\draw (3)--node[w,pos=0.4]{1}(5); \draw (3)--node[w]{21}(7); \draw (4)--node[w]{15}(7);
+\draw (5)--node[w]{9}(6);   \draw (5)--node[w,pos=0.55]{4}(11); \draw (6)--node[w]{8}(11);
+\draw (6)--node[w,pos=0.6]{3}(7); \draw (6)--node[w,pos=0.35]{20}(8); \draw (7)--node[w]{18}(8);
+\draw (7)--node[w]{17}(9);  \draw (8)--node[w]{19}(10); \draw (10)--node[w]{5}(9);
+\draw (11)--node[w]{6}(9);  \draw (11)--node[w]{11}(12); \draw (12)--node[w]{14}(9);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+最小生成树：
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,v/.style={circle,draw,minimum size=5.5mm,inner sep=0pt,font=\small},
+  w/.style={font=\small,fill=white,inner sep=1pt}]
+\node[v] (1) at (0.5,2.4) {1};   \node[v] (2) at (1.7,3.55) {2};  \node[v] (3) at (1.15,0.5) {3};
+\node[v] (4) at (2.85,1.3) {4};  \node[v] (5) at (3.1,3.0) {5};   \node[v] (6) at (5.0,3.85) {6};
+\node[v] (7) at (4.1,0.25) {7};  \node[v] (8) at (5.8,1.05) {8};  \node[v] (9) at (7.75,0.5) {9};
+\node[v] (10) at (6.7,2.15) {10};\node[v] (11) at (7.7,3.55) {11};\node[v] (12) at (8.8,2.15) {12};
+\draw (1)--node[w]{10}(3);  \draw (2)--node[w]{2}(5);  \draw (2)--node[w,pos=0.3]{13}(4);
+\draw (3)--node[w,pos=0.4]{1}(5); \draw (5)--node[w,pos=0.55]{4}(11); \draw (6)--node[w]{8}(11);
+\draw (6)--node[w,pos=0.6]{3}(7); \draw (7)--node[w]{18}(8); \draw (10)--node[w]{5}(9);
+\draw (11)--node[w]{6}(9);  \draw (11)--node[w]{11}(12);
+\end{tikzpicture}
+\end{center}
+总权值为：81
+\end{examans}
+\end{enumerate}
+
+\section*{三、阅读并分析算法（20 分，每小题 10 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+给出下述函数的运行结果，将其表示成 $n$ 的函数：
+
+\begin{tabbing}
+\hspace*{2em}\=\textbf{Function}\quad Pesky($n$)\\
+\>1.\quad \=$r:=0$;\\
+\>2.\>\textbf{for} $i:=1$ \textbf{to} $n$ \textbf{do}\\
+\>3.\>\qquad\textbf{for} $j:=1$ \textbf{to} $i$ \textbf{do}\\
+\>4.\>\qquad\qquad\textbf{for} $k:=j$ \textbf{to} $i+j$ \textbf{do}\\
+\>5.\>\qquad\qquad\qquad$r:=r+1$\\
+\>6.\>return($r$)
+\end{tabbing}
+\end{examq}
+\begin{examans}
+\[
+\begin{aligned}
+r(n)&=\sum_{1\le i\le n}\sum_{1\le j\le i}\sum_{j\le k\le i+j}1=\sum_{1\le i\le n}\sum_{1\le j\le i}(i+1)=\sum_{1\le i\le n}i(i+1)=\sum_{1\le i\le n}i^{2}+\sum_{1\le i\le n}1\\
+&=\frac16 n(n+1)(2n+1)+\frac12 n(n+1)\\
+&=\frac13 n(n+1)(n+2)
+\end{aligned}
+\]
+\ExamErrata{第一行最后一个等号处原文写作 $\sum i^{2}+\sum 1$，应为 $\sum i^{2}+\sum i$；其后计算按后者进行，结果正确}
+\end{examans}
+\item
+\begin{examq}
+已知下述算法被调用时的初值为 P[1..12] = “AABCAAABCAAA”，数组 Next[1..12] 全为 0，请给出算法运行后数组 Next[1..12] 的值。
+
+\begin{tabbing}
+\hspace*{2em}\=NewPass(P)\\
+\>1.\quad \=j $\leftarrow$ 0;\\
+\>2.\>m $\leftarrow$ Length(P);\\
+\>3.\>For i $\leftarrow$ 1 to m do\\
+\>4.\>\qquad Next[i] $\leftarrow$ j;\\
+\>5.\>\qquad While j $>$ 0 and P[i] $\ne$ P[j] do\\
+\>6.\>\qquad\qquad j $\leftarrow$ Next[j];\\
+\>7.\>\qquad j $\leftarrow$ j + 1;\\
+\>8.\>Return
+\end{tabbing}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tabular}{|c|*{12}{c|}}
+\hline
+序列 & \textbf{A} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{A} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{A} & \textbf{A}\\\hline
+\textbf{i} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\hline
+\textbf{j} & 1 & 2 & 1 & 1 & 2 & 3 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+\textbf{next} & 0 & 1 & 2 & 1 & 1 & 2 & 3 & 3 & 4 & 5 & 6 & 7\\\hline
+\end{tabular}
+\end{center}
+\end{examans}
+\end{enumerate}
+
+\section*{四、算法设计（20 分，每题 10 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+已知某班共有 $n$ 个同学参加算法课程考试，课程的成绩从 0 至 100，由于学校教务部门要求任课教师根据考试成绩进行试卷分析，也就是对任意输入的整数 $a$ 和 $b$（注：$0\le a<b\le 100$）要求统计出成绩\textbf{大于等于} $a$ 且\textbf{小于} $b$ 的\textbf{学生数}和占总人数的\textbf{百分比}。为了便于快速完成统计工作，现要求编写算法：对学生考试成绩做预处理，预处理所需时间不超过 $O(n)$，使得在预处理后，能够对任意输入的整数 $a$ 和 $b$（注：$0\le a<b\le 100$），只需 $O(1)$ 的时间就能统计出成绩\textbf{大于等于} $a$ 且\textbf{小于} $b$ 的\textbf{学生数}和占总人数的\textbf{百分比}。
+\end{examq}
+\begin{examans}
+a. 算法思想
+
+按照题目的要求本题应该写出两个子过程，一个是 Preprocessing，一个是 Query。其中 Preprocessing 采用 Counting Sort 的思想实现，但只计数不排序，Query 实现时需要注意边界问题。
+
+b. 伪码
+
+\noindent\begin{minipage}[t]{0.4\linewidth}
+\begin{tabbing}
+\textbf{Preprocessing}(A, 100)\\
+\qquad\=\textbf{for} i $\leftarrow$ 0 to 100\\
+\>\qquad\textbf{do} C[i] $\leftarrow$ 0\\
+\>\textbf{for} j $\leftarrow$ 1 to length[A]\\
+\>\qquad\textbf{do} C[A[j]] $\leftarrow$ C[A[j]]+1\\
+\>\textbf{for} i $\leftarrow$ 1 to 100\\
+\>\qquad\textbf{do} C[i] $\leftarrow$ C[i]+C[i$-$1]
+\end{tabbing}
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.56\linewidth}
+\begin{tabbing}
+\textbf{Query}(C,100,a,b)\\
+\qquad\=\textbf{if} (b$-$1) $<$ a or b $<$ 1 or a $>$ k \quad\textbf{then return} 0\\
+\>\textbf{if} a $<$ 0 \textbf{then} a $\leftarrow$ 0\\
+\>\textbf{if} (b$-$1) $>$ k \textbf{then} b $\leftarrow$ k+1\\
+\>\textbf{if} a $\ne$ 0 \textbf{then return} C[b$-$1]$-$C[a$-$1] and\\
+\>\qquad\qquad (C[b$-$1]$-$C[a$-$1])/ C[100]*100\\
+\>\textbf{else return} C[b$-$1] and C[b$-$1] / C[100]*100
+\end{tabbing}
+\end{minipage}
+\end{examans}
+\item
+\begin{examq}
+已知有一个带权的无向图 $G$，该图表示一个网络，其顶点表示路由器，边表示连接两个路由器的链路（双向），边上的权值表示链路的带宽，图中任意两顶点之间均有路径相通，路径的带宽定义为路径上所有边的最小权值（最小带宽），设 $a$ 和 $b$ 是图 $G$ 上给定的两顶点，请设计算法，求出由 $a$ 至 $b$ 的一条最大带宽路径。
+\end{examq}
+\begin{examans}
+a. 算法思想
+
+根据题意，修改 Dijkstra 算法。
+
+带宽：路径上所有边的最小权值（最小带宽）。
+
+要求：求出 a 到 b 的一条最大带宽路径。
+
+b. 伪码
+
+\noindent\begin{minipage}[t]{0.46\linewidth}
+\begin{tabbing}
+\textbf{Modify-Dijkstra}(G, w, a)\\
+\qquad\=Initialize(G, a)\\
+\>S $\leftarrow\emptyset$\\
+\>Q $\leftarrow$ V[G]\\
+\>\textbf{while} Q $\ne\emptyset$\\
+\>\qquad\=\textbf{do} u $\leftarrow$ Extract-MAX(Q)\\
+\>\>\qquad\=S $\leftarrow$ S $\cup$ \{u\}\\
+\>\>\>\textbf{for} each vertex $v\in$ Adj[u]\\
+\>\>\>\qquad\textbf{do} Relax(u, v, w)
+\end{tabbing}
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\begin{tabbing}
+\textbf{Initialize}(G, a)\\
+\qquad\=\textbf{for} each vertex v $\in$ V[G]\\
+\>\qquad\=\textbf{do} d[v] $\leftarrow$ 0\\
+\>\>\qquad pi[v] $\leftarrow$ Nil\\
+\>d[a] $\leftarrow$ MAX\\[6pt]
+\textbf{Relax}(u, v, w)\\
+\>t = min \{d[u], w(u, v)\}\\
+\>\textbf{if} d[v] $<$ t\\
+\>\qquad then d[v] $\leftarrow$ t\\
+\>//在优先队列中要加上 increasekey 操作\\
+\>\qquad\qquad pi[v] $\leftarrow$ u
+\end{tabbing}
+\end{minipage}
+\end{examans}
+\end{enumerate}
+\end{document}

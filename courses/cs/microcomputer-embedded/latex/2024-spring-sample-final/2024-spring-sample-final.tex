@@ -1,0 +1,758 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fixed,keepspaces=true,showstringspaces=false,
+  escapeinside={(*}{*)},xleftmargin=1em,frame=none}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\cc}[1]{\textcircled{\small #1}}
+\newenvironment{stmts}{\begin{enumerate}[label=\Roman*.,leftmargin=4em,itemsep=0pt,topsep=2pt]}{\end{enumerate}}
+\newcommand{\optsthree}[6]{\par\noindent\hspace*{1.5em}\begin{tabular}{@{}p{0.29\linewidth}p{0.29\linewidth}p{0.33\linewidth}@{}}#1&#3&#5\\#2&#4&#6\end{tabular}\par}
+\newcommand{\optstwo}[4]{\par\noindent\hspace*{1.5em}\begin{tabular}{@{}p{0.44\linewidth}p{0.44\linewidth}@{}}#1&#3\\#2&#4\end{tabular}\par}
+\def\h{0.32}
+\newcommand{\seg}[5]{\draw[fill=#4] (#2,#1) -- (#2+0.05,#1+\h) -- (#3-0.05,#1+\h) -- (#3,#1) -- (#3-0.05,#1-\h) -- (#2+0.05,#1-\h) -- cycle;
+  \node at ({(#2+#3)/2},#1) {#5};}
+\newcommand{\tr}[2]{\seg{#1}{#2+0.03}{#2+0.16}{blue!20}{}}
+\begin{document}
+\ExamTitle{2024 年春季学期计算机原理与嵌入式系统期末题型示意卷}
+
+\begin{center}\small 课程编号：EE2003\qquad 开课院系：信息科学技术学院\qquad 考试形式：半开卷\end{center}
+
+{\small
+\textbf{题型示意卷说明：}
+\begin{enumerate}[label=（\arabic*）,itemsep=0pt,topsep=2pt]
+\item 各题型占比非最终考题占比，仅用于题型示意。
+\item 最终考题题型不超越本卷范围。
+\item 各章节知识点分值占比非最终考题分值占比。
+\item 各小题分值非最终考题分值。
+\item 样卷不提供参考答案。
+\end{enumerate}
+}
+
+\section*{一、填空题（10 分，请直接在试卷上答题）}
+\begin{examq}
+\textbf{请将学号前 2 个字符替换为“PB”，然后把中间 8 个字符左右反转后作为 16 进制的数位。如学号 PB22012345，得到 16 进制数 0x4321022B；再如，学号 IJ23061374，则得到 16 进制数 0x7316032B。回答问题 1\textasciitilde 5。}
+\end{examq}
+\begin{enumerate}[label=\arabic*、]
+\item
+\begin{examq}
+若该 16 进制数为原码表示的数值。把这个数表示为补码后的二进制比特串为\newline\blank[4cm]。
+\end{examq}
+\item
+\begin{examq}
+若该 16 进制数为补码表示的数值。则这个数原码对应的二进制比特串为\newline\blank[4cm]。
+\end{examq}
+\item
+\begin{examq}
+若该 16 进制数表示的是定点小数，且小数点在最低比特的左边。则这种定点小数表示法可以表示的数值范围为\blank[5cm]。
+\end{examq}
+\item
+\begin{examq}
+若该 16 进制数对应的是 C 程序中 float 类型变量 $x$，则 $x$ 所表达的数值为\newline\blank[5cm]（给出表达式即可）。
+\end{examq}
+\item
+\begin{examq}
+现将该 16 进制数存储在计算机的主存储器中，存放地址为 0x0001 0100 \textasciitilde{} 0x0001 0104。在下面 2 张表中分别填写大端格式和小端格式时各地址对应存储单元的内容（填写 16 进制格式）。
+
+\begin{center}
+\begin{tabular}{|c|p{2.2cm}|}
+\hline
+\multicolumn{2}{|c|}{大端格式}\\ \hline
+0x0001 0103 & \\ \hline
+0x0001 0102 & \\ \hline
+0x0001 0101 & \\ \hline
+0x0001 0100 & \\ \hline
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{|c|p{2.2cm}|}
+\hline
+\multicolumn{2}{|c|}{小端格式}\\ \hline
+0x0001 0103 & \\ \hline
+0x0001 0102 & \\ \hline
+0x0001 0101 & \\ \hline
+0x0001 0100 & \\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+\blank{}、\blank{}和控制相关冲突会导致指令流水线出现断流。
+\end{examq}
+\item
+\begin{examq}
+常见存储器类型有\blank[3cm]、\blank[3cm]和光存储器等。
+\end{examq}
+\item
+\begin{examq}
+主存块到 Cache 块的地址映射包括直接相联映射、\blank[3.5cm]、\blank[3.5cm]三种地址映射方案。
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3/M4 中断向量表中保存的是\blank[5.5cm]。
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 内部的 NVIC 支持\blank{}个外部中断的管理。
+\end{examq}
+\end{enumerate}
+
+\section*{二、单项选择题（30 分，请试卷首页答题卡上答题）}
+\begin{enumerate}[label=\arabic*、,start=11]
+\item
+\begin{examq}
+已知带符号整数用补码表示。变量 X，Y，Z 的机器数分别为 FFFDH，FFDFH，7FFCH，下列结论中，正确的是（\qquad）
+\begin{enumerate}[label=\Alph*),itemsep=0pt,topsep=2pt]
+\item 若 X，Y，Z 为无符号整数，则 Z<X<Y
+\item 若 X，Y，Z 为无符号整数，则 X<Y<Z
+\item 若 X，Y，Z 为带符号整数，则 X<Y<Z
+\item 若 X，Y，Z 为带符号整数，则 Y<X<Z
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+理想情况下下列处理器类型中，CPI（Cycle Per Instruction）为 1 的是（\qquad）
+\begin{stmts}
+\item 单周期 CPU（指令周期等于 T 周期）
+\item 多周期 CPU（指令周期对应多个 T 周期）
+\item 基本流水线 CPU
+\item 超标量流水线 CPU
+\end{stmts}
+\optstwo{A) 仅 I、II}{B) 仅 I、III}{C) 仅 II、IV}{D) 仅 III、IV}
+\end{examq}
+\item
+\begin{examq}
+2016 年 6 月，由国家并行计算机工程技术研究中心研制的“神威$\cdot$太湖之光”在全球超级计算机 TOP500 榜单上排名第一。其浮点运算速度为 93.0146 PFLOPS，这说明该计算机每秒完成的浮点数操作次数为（\qquad）
+\optstwo{A) $9.3\times10^{13}$ 次}{B) $9.3\times10^{15}$ 次}{C) 9.3 千万亿次}{D) 9.3 亿亿次}
+\end{examq}
+\item
+\begin{examq}
+以下关于微程序控制器中机器指令、微指令、微操作描述正确的是（\qquad）
+\begin{stmts}
+\item 每一条机器指令分解为若干条微指令
+\item 每一条机器指令对应一条微指令来执行
+\item 每一条微指令对应一个微操作
+\item 每一条微指令对应若干个微操作
+\item 每一条微指令对应若干条机器指令
+\end{stmts}
+\optsthree{A) I、II}{B) I、III}{C) II、III}{D) III、IV}{E) IV、V}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于典型 ROM 说法正确的是（\qquad）
+\begin{stmts}
+\item Mask ROM（掩模 ROM）中的数据用户不能修改
+\item ROM 芯片中字线用来选中存储单元，而位线用于数据的输入和输出
+\item PROM (Programmable ROM) 可以利用外围电路实现数据的多次写入
+\item EPROM (Erasable PROM) 可以利用外围电路实现数据的多次修改
+\item EEPROM (Electrically EPROM) 可以利用外围电路实现数据的多次修改
+\item Flash 和 E$^2$PROM 都基于浮置栅中是否存有电荷来实现“0”或“1”的逻辑状态存储
+\item NAND Flash 比 NOR Flash 存储密度更高是因为少一个选通管
+\end{stmts}
+\optsthree{A) I、II、III}{B) II、III、IV}{C) I、II、V}{D) V、VI、VII}{E) IV、V、VII}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于 Cache 说法正确的是（\qquad）
+\begin{enumerate}[label=\Alph*),itemsep=0pt,topsep=2pt]
+\item 贯穿读出（Look Through）方式下，CPU 得到的所有数据均从 Cache 中读出的
+\item 旁路读出（Look Aside）方式下，CPU 得到的所有数据均从 Cache 中读出的
+\item 写通方式（Write Through）方式下，CPU 写入存储器的数据可能不经过 Cache
+\item 写回方式（Write Back）方式下，CPU 写入存储器的数据可能不经过 Cache
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以下关于总线时序说法正确的是（\qquad）
+\begin{stmts}
+\item AHB Lite 支持多主控设备
+\item AHB 的突发传输不仅支持单个数据的传输，也支持数据块的传输
+\item AHB 的突发传输在传输开始前必须指定传输数据的长度
+\item AHB 所传输的数据本身和数据的地址需要在同一个时钟周期推送到总线上
+\item AHB 所传输的数据本身和数据的地址必须在\underline{不}同的时钟周期推送到总线上
+\item AHB 的 Split 功能提供了灵活性，但不利于提高总线利用率
+\end{stmts}
+\optsthree{A) I、IV}{B) II、IV}{C) II、V}{D) III、V}{E) II、VI}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于 AHB 说法正确的是（\qquad）
+\begin{stmts}
+\item AHB Lite 支持多主控设备
+\item AHB 的突发传输不仅支持单个数据的传输，也支持数据块的传输
+\item AHB 的突发传输在传输开始前必须指定传输数据的长度
+\item AHB 所传输的数据本身和数据的地址需要在同一个时钟周期推送到总线上
+\item AHB 所传输的数据本身和数据的地址必须在\underline{不}同的时钟周期推送到总线上
+\item AHB 的 Split 功能提供了灵活性，但不利于提高总线利用率
+\end{stmts}
+\optsthree{A) I、IV}{B) II、IV}{C) II、V}{D) III、V}{E) II、VI}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于“I/O 端口”说法正确的是（\qquad）
+\begin{stmts}
+\item 一个 I/O 接口只能有一个 I/O 端口
+\item I/O 端口本质上是具备存储能力的电路单元
+\item 一般的 I/O 接口电路中常包括控制端口、数据端口、状态端口
+\item I/O 端口的地址可以和主存中存储单元地址统一编址
+\item I/O 端口的地址必须位于独立于主存的地址空间
+\item I/O 端口统一编址情形，I/O 端口的地址必须位于高位地址段
+\end{stmts}
+\optstwo{A) I、II、III\newline B) II、III、IV}{C) III、IV、V}{D) IV、V、VI}{E) A\textasciitilde E 均不合题意\ExamErrata{选项自身在 A\textasciitilde E 之内，疑为“A\textasciitilde D”}}
+\end{examq}
+\item
+\begin{examq}
+以下关于 SPI 总线说法正确的是（\qquad）
+\begin{stmts}
+\item SPI 是全双工通信总线，即主设备读从设备、主设备写从设备可同时进行
+\item 采用 SPI 通信时，主设备和从设备是共用时钟信号的
+\item SPI 主设备通过 CS\# 信号指示从设备数据传输的开始与结束
+\item SPI 是同步通信总线
+\item SPI 总线是串行通信总线
+\item 从设备向主设备发送数据既可以在时钟上升沿，也可以在时钟的下降沿
+\item 接收设备采样数据线的时间总是滞后发送设备推送数据半个周期
+\end{stmts}
+\optstwo{A) 仅 I、II、III、IV\newline B) 仅 II、III、IV、V}{C) 仅 III、IV、V、VI}{D) 仅 IV、V、VI、VII}{E) A\textasciitilde D 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于 Cortex-M3/M4 操作状态与操作模式说法正确的是（\qquad）
+\begin{stmts}
+\item 特权线程模式下可以通过置位 CONTROL 寄存器 nPRIV 位进入非特权模式
+\item 非特权线程模式下可以通过置零 CONTROL 寄存器 nPRIV 位进入特权模式
+\item 处理模式下可以通过置零 CONTROL 寄存器 nPRIV 位进入特权线程模式
+\item 非特权模式下访问 CONTROL 寄存器会触发 Usage Fault 异常
+\item 非特权线程模式下访问存储器可能会触发 MemManage Fault 异常
+\item 处理模式下可以通过置零 CONTROL 寄存器 nPRIV 位进入特权线程模式
+\item 处理模式下只能使用 MSP 而不能使用 PSP
+\item 线程模式下只能使用 PSP 而不能使用 MSP
+\end{stmts}
+\ExamNote{原卷 III 与 VI 两条内容相同，照录。}
+\begin{enumerate}[label=\Alph*),itemsep=0pt,topsep=2pt]
+\item I、II、III、IV、V
+\item II、III、IV、V、VI
+\item III、IV、V、VI、VII
+\item IV、V、VI、VII、VIII
+\item A\textasciitilde E 均不合题意\ExamErrata{选项自身在 A\textasciitilde E 之内，疑为“A\textasciitilde D”}
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 采用的是以下哪种堆栈（\qquad）
+\optstwo{A) Full Ascending Stack}{B) Full Descending Stack}{C) Empty Ascending Stack}{D) Empty Descending Stack}
+\end{examq}
+\item
+\begin{examq}
+以下关于 Cortex-M3/M4 存储器子系统说法正确的是（\qquad）
+\begin{stmts}
+\item 4GB 的存储器映射关系是固定不变的
+\item 既可以配置为大端模式，也可以配置为小端模式
+\item 所有 Cortex-M3/M4 的存储器访问指令都支持非对齐的数据传输
+\item 4GB 空间所有区域均可以采用位段（Bit-Band）操作方式来访问
+\item 位段操作能保障“读$\to$修改$\to$写”的流程不被其他操作打断
+\item 处理器读存储器时，存储器系统会检查所访问区域的存储器访问属性
+\item 非特权线程访问内核私有区域可能会触发 MemManage Fault 异常
+\item 处理器不会改变代码的执行顺序，因而不需要存储器屏障指令
+\end{stmts}
+\optsthree{A) I、II、III、IV}{B) II、III、IV、V}{C) III、IV、V、VI}{D) IV、V、VI、VII}{E) V、VI、VII、VIII}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于 Cortex-M3/M4 中断/异常机制说法正确的是（\qquad）
+\begin{stmts}
+\item 特殊寄存器 PRIMASK 和 FAULTMASK 均用于中断屏蔽
+\item 与 PRIMASK 不同的是，FAULTMASK 无需清理，当负责错误处理的异常处理程序返回时，会自动复位 FAULTMASK
+\item 特殊寄存器 BASEPRI 采用了可伸缩的设计
+\item 每个异常都会处于激活、非激活、挂起、激活并挂起之一的某一个状态
+\item 每个异常都有一个独立的优先级寄存器
+\item 异常的优先级寄存器只能由特权访问等级代码访问
+\item 中断优先级寄存器中数值越小，表示对应中断源的优先级越高
+\item 多个相同优先级的异常同时发生时，处理器会先处理异常类型号低的异常
+\item 中断使能、中断禁止采用了 2 个独立的寄存器
+\item 特定中断源的中断使能或禁止用寄存器中的 1 位来实现
+\end{stmts}
+\optstwo{A) I、II、III、IV、V\newline B) II、III、IV、V、VI}{C) III、IV、V、VI、VII\newline D) IV、V、VI、VII、VIII}{E) V、VI、VII、VIII、IX\newline F) VI、VII、VIII、IX、X}{G) A\textasciitilde F 均不合题意}
+\end{examq}
+\item
+\begin{examq}
+以下关于 STM32F103 说法正确的是（\qquad）
+\begin{stmts}
+\item 最小硬件系统至少应包含电源、时钟、复位电路模块
+\item 其中断向量表存放的起始地址可以由用户随意指定
+\item 其 SysTick 计数时钟来源可以配置
+\item 各个 GPIO、TIM 等模块可以由用户指定连接在 APB1 或 APB2 上
+\item 既支持大端模式也支持小端模式
+\item 其多数引脚支持引脚功能复用
+\item 其各定时器模块只能对 SysTick 进行计数
+\end{stmts}
+\optsthree{A) I、II、III}{B) II、III、IV}{C) III、V、VI}{D) IV、V、VI}{E) V、VI、VII}{F) A\textasciitilde E 均不合题意}
+\end{examq}
+\end{enumerate}
+
+\section*{三、判断题（11 分，打 $\checkmark$ 或 $\times$，请试卷首页答题卡上答题）}
+\begin{enumerate}[label=\arabic*、,start=26]
+\item
+\begin{examq}
+Cortex-M3 处理器内核采用了冯诺依曼结构的三级流水线。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 处理器工作在线程模式下时，代码一定是非特权的。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中某些特殊寄存器只有特权访问等级才能执行。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+在单主控设备、多从控设备的情形下是不需要总线仲裁的。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+AHB 所传输的数据及其地址必须在同一个时钟周期推送到总线上。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+冯$\cdot$诺依曼结构和哈佛结构是两种不同的 ISA。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 系列处理器支持 Thumb-2 指令集。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中 MOV 指令可将数据从一个寄存器送到存储器的特定位置。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中异常的类型号越小，该异常所对应的优先级就越高。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+存储器字扩展时，各芯片不同位数据线分别与数据总线 $\mathrm{D}_7$\textasciitilde$\mathrm{D}_0$ 位并联。（\qquad）
+\end{examq}
+\item
+\begin{examq}
+非特权线程试图访问内核私有区域，将导致 MemUsage 类异常。（\qquad）
+\end{examq}
+\end{enumerate}
+
+\section*{四、简答题（9 分，每题 3 分，\underline{5 题选做 3 题}，在稿纸上答题）}
+\begin{enumerate}[label=\arabic*、,start=37]
+\item
+\begin{examq}
+简述 MIPS 作为计算机性能评价指标的优缺点。
+\end{examq}
+\item
+\begin{examq}
+简要对比 SRAM 和 DRAM。
+\end{examq}
+\item
+\begin{examq}
+简述 TCM 与高速缓存 Cache 的异同。
+\end{examq}
+\item
+\begin{examq}
+简述 Cortex-M3 与 Cortex-M4 使用两个堆栈的优点。
+\end{examq}
+\item
+\begin{examq}
+简述 Cortex-M 处理器的中断优先级分组机制。
+\end{examq}
+\end{enumerate}
+\section*{五、设计及综合题（40 分，每题 10 分，\underline{6 题选做 4 题}，在稿纸上答题）}
+\begin{enumerate}[label=\arabic*、,start=42]
+\item
+\begin{examq}
+某计算机寄存器宽度是 32 位，主存地址为 32 位，按字节编址（即每存储单元 1B），使用大端模式（低字节存放在地址最大的单元），\underline{未}使用虚拟存储器技术。数据 Cache 与主存之间均采用组相联映射方式，Cache line 中数据字段大小为 16B，数据 Cache 容量为 16KB，代码运行前数据 Cache 为空。有如下 C 语言程序段：
+\begin{center}
+\texttt{for(int k=8191; k>=0; k=k-1)\quad s[k]=0x0800 0000 + k;}
+\end{center}
+若数组 s 及变量 k 均为 int 型，int 型数据占 4B；变量 k 分配在寄存器中，数组 s 在主存中的起始地址为 0800 0000H。请回答下列问题。
+\begin{enumerate}[label=（\arabic*）]
+\item 已知该计算机采用补码表示法，写出 s[6] 的真值（写出表达式即可）。
+\item 列出 s[6] 所占用的 4 个存储单元的地址。
+\item 写出 s[6] 所占用的 4B 中最高地址所对应字节的二进制值。
+\item 列出 s[6] 载入 Cache 后，其 4B 各自对应的 Cache 地址。
+\item 代码执行过程中，访问数组 s 的数据 Cache 缺失次数是多少？
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+某系统采用 STM32F407 处理器（Cortex-M4，32 根地址线，32 根数据线），存储器按字节编址。根据图 1 信息，回答下列问题。
+\begin{enumerate}[label=（\arabic*）]
+\item 该系统（芯）片内 SRAM 容量为多少 KB？
+\item 该系统（芯）片内 Flash 容量为多少 KB？
+\item 该系统（芯）片外存储的容量和有效地址范围是？
+\item 若采用规格为 128K $\times$ 8-bit 的 SRAM 芯片实现（3）中的片外存储，给出片外扩展 SRAM 存储器子系统与 CPU 的连接示意图（要求体现地址线连接关系）。
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.62\textwidth]{fig_01.png}\\[2pt]
+{\small 图 1\quad 某 STM32 系统的片内存储器}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+参考附录 3，分析图 2 中总线操作时序。回答下列问题。
+\begin{enumerate}[label=（\arabic*）]
+\item HTRANS[1:0] 信号“???”应该为什么取值？
+\item HADDR[31:0] 信号“地址 A”和“地址 B”应该为什么取值？
+\item HRDATA[31:0] 中数据 1、数据 2、数据 3、数据 4 对应的地址分别是什么？
+\item HRDATA[31:0] 中数据 1、数据 2、数据 3、数据 4 的含义分别是什么？
+\item 若数据 1 的传输是由指令“LDR R1, [R0]”引起的，该指令执行后 R0 和 R1 中保存的值是什么？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=0.62cm,font=\small]
+% grid
+\foreach \i in {1,...,7}{
+  \draw[densely dotted,green!50!black] (\i-1,1.3) -- (\i-1,-11.4);
+  \node[above right,inner sep=1pt] at (\i-1,1.3) {T\i};}
+% labels
+\node[left] at (-0.35,0) {HCLK};
+\node[left] at (-0.35,-1.8) {HTRANS[1:0]};
+\node[left] at (-0.35,-3.6) {HADDR[31:0]};
+\node[left] at (-0.35,-5.4) {HBURST[2:0]};
+\node[left,align=right,font=\footnotesize] at (-0.35,-7.2) {HWRITE\\HSIZE[1:0]\\HPROT[3:0]};
+\node[left] at (-0.35,-9) {HREADY};
+\node[left] at (-0.35,-10.8) {HRDATA[31:0]};
+% HCLK
+\draw (-0.35,-\h) -- (0,-\h)
+  \foreach \i in {0,...,5}{ -- (\i,\h) -- (\i+0.5,\h) -- (\i+0.5,-\h) -- (\i+1,-\h)} -- (6,\h) -- (6.35,\h);
+% HTRANS
+\seg{-1.8}{-0.35}{0.03}{white}{}\tr{-1.8}{0}\seg{-1.8}{0.16}{1.03}{white}{NONSEQ}\tr{-1.8}{1}
+\seg{-1.8}{1.16}{3.03}{white}{SEQ}\tr{-1.8}{3}\seg{-1.8}{3.16}{4.03}{white}{\color{red}???}\tr{-1.8}{4}
+\seg{-1.8}{4.16}{5.03}{white}{SEQ}\tr{-1.8}{5}\seg{-1.8}{5.16}{6.03}{white}{}\tr{-1.8}{6}\seg{-1.8}{6.16}{6.35}{white}{}
+% HADDR
+\seg{-3.6}{-0.35}{0.03}{white}{}\tr{-3.6}{0}\seg{-3.6}{0.16}{1.03}{white}{0x38}\tr{-3.6}{1}
+\seg{-3.6}{1.16}{3.03}{white}{0x3C}\tr{-3.6}{3}\seg{-3.6}{3.16}{4.03}{white}{\color{red}地址A}\tr{-3.6}{4}
+\seg{-3.6}{4.16}{5.03}{white}{\color{red}地址B}\tr{-3.6}{5}\seg{-3.6}{5.16}{6.03}{white}{}\tr{-3.6}{6}\seg{-3.6}{6.16}{6.35}{white}{}
+% HBURST
+\seg{-5.4}{-0.35}{0.03}{white}{}\tr{-5.4}{0}\seg{-5.4}{0.16}{5.03}{white}{WRAP4}\tr{-5.4}{5}
+\seg{-5.4}{5.16}{6.03}{white}{}\tr{-5.4}{6}\seg{-5.4}{6.16}{6.35}{white}{}
+% control
+\seg{-7.2}{-0.35}{0.03}{white}{}\tr{-7.2}{0}\seg{-7.2}{0.16}{5.03}{white}{突发传输的控制\quad SIZE=WORD}\tr{-7.2}{5}
+\seg{-7.2}{5.16}{6.03}{white}{}\tr{-7.2}{6}\seg{-7.2}{6.16}{6.35}{white}{}
+% HREADY
+\draw (-0.35,-9+\h) -- (1.03,-9+\h) -- (1.2,-9-\h) -- (2.1,-9-\h) -- (2.27,-9+\h) -- (6.03,-9+\h) -- (6.2,-9-\h) -- (6.35,-9-\h);
+\fill[blue!20,draw=black] (1.03,-9+\h) -- (1.13,-9+\h) -- (1.27,-9-\h) -- (1.2,-9-\h) -- cycle;
+\fill[blue!20,draw=black] (2.1,-9-\h) -- (2.17,-9-\h) -- (2.27,-9+\h) -- (2.2,-9+\h) -- cycle;
+\fill[blue!20,draw=black] (6.03,-9+\h) -- (6.13,-9+\h) -- (6.27,-9-\h) -- (6.2,-9-\h) -- cycle;
+\foreach \x in {0,3,4,5}{\fill[blue!20,draw=black] (\x+0.03,-9+\h) -- (\x+0.16,-9+\h) -- (\x+0.095,-9-0.2) -- cycle;}
+% HRDATA
+\seg{-10.8}{-0.35}{0.03}{white}{}\tr{-10.8}{0}\seg{-10.8}{0.16}{1.06}{white}{}
+\seg{-10.8}{1.06}{2.58}{blue!20}{}\seg{-10.8}{2.58}{3.06}{white}{\scriptsize 数据1}
+\seg{-10.8}{3.06}{3.58}{blue!20}{}\seg{-10.8}{3.58}{4.06}{white}{\scriptsize 数据2}
+\seg{-10.8}{4.06}{4.58}{blue!20}{}\seg{-10.8}{4.58}{5.06}{white}{\scriptsize 数据3}
+\seg{-10.8}{5.06}{5.58}{blue!20}{}\seg{-10.8}{5.58}{6.03}{white}{\scriptsize 数据4}
+\tr{-10.8}{6}\seg{-10.8}{6.16}{6.35}{white}{}
+\end{tikzpicture}\\[2pt]
+{\small 图 2\quad 某 STM32 系统的总线操作示意图}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+在一个 STM32 点亮 LED 的应用中，部分程序代码如附录 1 所示。请回答以下问题。
+\begin{enumerate}[label=（\arabic*）]
+\item 简述 GPIO\_Configuration 函数对 IO 接口配置的步骤。
+\item 分析该程序，LED 分别连接在哪些 IO 引脚上？请画出一个简明硬件连线图；根据此连线图，当引脚输出高电平时，是点亮还是熄灭 LED？
+\item 分析循环点亮 LED 代码，补充相应的注释\cc{1}\cc{2}。
+\item 可以用定时器实现精确循环（点亮）功能。已知系统时钟为 72MHz，采用定时器 TIM2 产生周期为 500ms 的定时时间间隔（控制 LED 的亮灭）。请简述定时器配置的主要步骤，并补充完整定时函数的空余部分\cc{3}\cc{4}。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+在实验所用 STM32F407 实验箱上用拨动开关 DIP0/DIP1 控制 LED0/LED1 亮灭。硬件连接如图 3 所示。拟设计的程序功能为：拨动开关 DIP0/DIP1 由不接地（PE4==1/PE5==1）拨动至接地（PE4==0/PE5==0）时，触发中断来实现 LED0 和 LED1 亮灭切换。部分代码如附录 2 所示。请结合课程知识，分析附录 1 代码，回答以下问题。
+\begin{center}
+\begin{circuitikz}[font=\small,european resistors]
+\draw (0,-0.4) rectangle (2.6,6.0);
+\node[font=\small\bfseries] at (1.3,5.6) {STM32F407};
+\node[left] at (2.6,4.6) {PG10};
+\node[left] at (2.6,3.2) {PG11};
+\node[left] at (2.6,1.8) {PE4};
+\node[left] at (2.6,0.4) {PE5};
+\draw (6.6,4.6) to[R] (5.0,4.6) to[empty diode, l_=LED0] (2.6,4.6);
+\draw (6.6,3.2) to[R] (5.0,3.2) to[empty diode, l_=LED1] (2.6,3.2);
+\draw (6.6,3.2) -- (6.6,5.9) node[above] {VCC(3.3V)};
+\draw (6.35,5.9) -- (6.85,5.9);
+\draw (2.6,1.8) to[push button, l=DIP0] (5.0,1.8) -- (6.6,1.8) node[ground,rotate=90] {};
+\draw (2.6,0.4) to[push button, l=DIP1] (5.0,0.4) -- (6.6,0.4) node[ground,rotate=90] {};
+\end{circuitikz}\\[2pt]
+{\small 图 3\quad 实验箱的 I/O 引脚连接示意图}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 根据附录 3 表 1 关于 GPIO 寄存器的描述，解释代码行\cc{1}和\cc{2}的含义。
+\item 简要说明 main() 函数所实现的功能。
+\item 根据附录 3 信息，写出 EXTI9\_5\_IRQHandler() 函数的入口地址。
+\item 修改 EXTI9\_5\_IRQHandler() 函数代码，实现如下功能：在 DIP0 接地（PE4==0）时保持原有功能，而 DIP0 不接地时点亮 LED0 并熄灭 LED1。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{附录 1：STM32 点亮 LED 的主程序代码片段}
+\begin{examq}
+\begin{lstlisting}
+void GPIO_Configuration(void)
+{
+  GPIO_InitTypeDef GPIO_InitStructure;
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2|GPIO_Pin_3;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+}
+//(*\ldots*)
+while (1)
+  {
+  /*(*循环点亮*) LED*/
+  GPIO_WriteBit(GPIOA, GPIO_Pin_2, (BitAction)0x01);   //(*\cc{1}*)
+  Delay(0XFFFFF);
+  GPIO_WriteBit(GPIOA, GPIO_Pin_2, (BitAction)0x00);   //(*\cc{2}*)
+  Delay(0XFFFFF);
+  GPIO_WriteBit(GPIOA, GPIO_Pin_3, (BitAction)0x01);
+  Delay(0XFFFFF);
+  GPIO_WriteBit(GPIOA, GPIO_Pin_3, (BitAction)0x00);
+  Delay(0XFFFFF);
+  }
+//(*\ldots*)
+void TIM2_Delay500MS ( )
+{
+  TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure ;
+  RCC_APB1PeriphClockCmd (RCC_APB1Periph_TIM2, ENABLE) ;
+  TIM_TimeBaseStructure.TIM_Prescaler=  (*\cc{3}*) ;
+  TIM_TimeBaseStructure.TIM_Period=  (*\cc{4}*) ;
+  TIM_TimeBaseStructure.TIM_CounterMode= TIM_CounterMode_Up ;
+  TIM_TimeBaseInit (TIM2, &TIM_TimeBaseStructure) ;
+  TIM_ClearFlag ( TIM2 , TIM_FLAG_Update ) ;
+  TIM_Cmd (TIM2, ENABLE) ;
+  while (TIM_GetFlagStatus (TIM2, TIM_FLAG_Update) ==RESET) ;
+}
+\end{lstlisting}
+\end{examq}
+
+\section*{附录 2：中断相关代码（main.c）}
+\begin{examq}
+\begin{lstlisting}
+//(*此处略去头文件信息*)
+#define LED0_IsOn()     GPIO_ReadInputDataBit (GPIOG,GPIO_Pin_10)//(*读取*)PG10
+
+void LED0_Config (void) ;
+void KEY0_Config(void) ;
+void EXTI_Config (void) ;
+void NVIC_Config (void) ;
+
+int main (void)
+{
+    LED0_Config ( ) ;//
+    KEY0_Config ( ) ;//
+    EXTI_Config ( ) ;//
+    NVIC_Config ( ) ;//
+    while (1) ;
+}
+
+void EXTI_Config (void)
+{
+    EXTI_InitTypeDef EXTI_InitStructure;
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_SYSCFG, ENABLE);
+    SYSCFG_EXTILineConfig(EXTI_PortSourceGPIOE, GPIO_PinSource5);
+    EXTI_InitStructure.EXTI_Line= EXTI_Line5;
+    EXTI_InitStructure.EXTI_Mode= EXTI_Mode_Interrupt;
+    EXTI_InitStructure.EXTI_Trigger=EXTI_Trigger_Falling;
+    EXTI_InitStructure.EXTI_LineCmd= ENABLE;
+    EXTI_Init(&EXTI_InitStructure) ;
+}
+
+void NVIC_Config (void)
+{
+    NVIC_InitTypeDef NVIC_InitStructure;
+    NVIC_PriorityGroupConfig (NVIC_PriorityGroup_1) ;
+    NVIC_InitStructure.NVIC_IRQChannel= EXTI9_5_IRQn;
+    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority= 0;
+    NVIC_InitStructure.NVIC_IRQChannelSubPriority= 1;
+    NVIC_InitStructure.NVIC_IRQChannelCmd= ENABLE;
+    NVIC_Init ( &NVIC_InitStructure) ;
+}
+void LED0_Config (void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure;
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOE | RCC_AHB1Periph_GPIOG, ENABLE);
+    GPIO_InitStructure.GPIO_Pin = GPIO_Pin_11 | GPIO_Pin_10;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;
+    GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
+    GPIO_Init(GPIOG, &GPIO_InitStructure);
+}
+void KEY0_Config (void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure;
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOE, ENABLE);
+    GPIO_InitStructure.GPIO_Pin  = GPIO_Pin_4 | GPIO_Pin_5;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
+    GPIO_Init (GPIOE, &GPIO_InitStructure) ;
+}
+
+void EXTI9_5_IRQHandler (void)
+{
+    if (EXTI_GetITStatus (EXTI_Line5) != RESET)
+        {
+            if (LED0_IsOn())
+                GPIOG->BSRR = 0x0C000000     //(*\cc{1}*)
+            else
+                GPIOG->BSRR = 0x00000C00;    //(*\cc{2}*)
+            EXTI_ClearITPendingBit (EXTI_Line5) ;
+        }
+}
+
+void EXTI4_IRQHandler (void) { }
+\end{lstlisting}
+\ExamErrata{代码行\cc{1}原卷行末缺分号}
+\end{examq}
+
+\section*{附录 3：STM32F407 系列 MCU 相关信息}
+\begin{examq}
+\begin{center}
+表 1\quad STM32F407 的 GPIO\_BSRR 寄存器位定义\\[4pt]
+{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{*{16}{c}}
+31&30&29&28&27&26&25&24&23&22&21&20&19&18&17&16\\ \hline
+\multicolumn{1}{|c|}{BR15}&\multicolumn{1}{c|}{BR14}&\multicolumn{1}{c|}{BR13}&\multicolumn{1}{c|}{BR12}&\multicolumn{1}{c|}{BR11}&\multicolumn{1}{c|}{BR10}&\multicolumn{1}{c|}{BR9}&\multicolumn{1}{c|}{BR8}&\multicolumn{1}{c|}{BR7}&\multicolumn{1}{c|}{BR6}&\multicolumn{1}{c|}{BR5}&\multicolumn{1}{c|}{BR4}&\multicolumn{1}{c|}{BR3}&\multicolumn{1}{c|}{BR2}&\multicolumn{1}{c|}{BR1}&\multicolumn{1}{c|}{BR0}\\ \hline
+15&14&13&12&11&10&9&8&7&6&5&4&3&2&1&0\\ \hline
+\multicolumn{1}{|c|}{BS15}&\multicolumn{1}{c|}{BS14}&\multicolumn{1}{c|}{BS13}&\multicolumn{1}{c|}{BS12}&\multicolumn{1}{c|}{BS11}&\multicolumn{1}{c|}{BS10}&\multicolumn{1}{c|}{BS9}&\multicolumn{1}{c|}{BS8}&\multicolumn{1}{c|}{BS7}&\multicolumn{1}{c|}{BS6}&\multicolumn{1}{c|}{BS5}&\multicolumn{1}{c|}{BS4}&\multicolumn{1}{c|}{BS3}&\multicolumn{1}{c|}{BS2}&\multicolumn{1}{c|}{BS1}&\multicolumn{1}{c|}{BS0}\\ \hline
+\end{tabular}}
+\end{center}
+
+GPIO\_BSRR[31:16]\qquad BRy: Port x reset bit y (y=0..15)\\
+\hspace*{2em}BRy 为 1，表示 Port x 的输出数据寄存器（ODRx）的 y 位置 0，即 Port x 的 y 位输出 0\\
+GPIO\_BSRR[15:0]\quad BSy: Port x set bit y (y=0..15)\\
+\hspace*{2em}BSy 为 1，表示 Port x 的输出数据寄存器（ODRx）的 y 位置 1，即 Port x 的 y 位输出 1
+
+\begin{center}
+表 2\quad STM32F407 系列 MCU 的中断向量表（部分）\\[4pt]
+{\small
+\begin{tabular}{|l|l|p{1.5cm}|l|p{4.6cm}|l|}
+\hline
+\textbf{Position} & \textbf{Priority} & \textbf{Type of priority} & \textbf{Acronym} & \textbf{Description} & \textbf{Address}\\ \hline
+- & - & - & - & Reserved & 0x0000\_0000\\ \hline
+- & -3 & fixed & Reset & Reset & 0x0000\_0004\\ \hline
+ & & & & & \\ \hline
+- & 4 & settable & Debug Monitor & Debug Monitor & 0x0000 0030\\ \hline
+- & - & - & - & Reserved & 0x0000 0034\\ \hline
+- & 5 & settable & PendSV & Pendable request for system service & 0x0000 0038\\ \hline
+- & 6 & settable & SysTick & System tick timer & 0x0000\_003C\\ \hline
+0 & 7 & settable & WWDG & Window Watchdog interrupt & 0x0000\_0040\\ \hline
+1 & 8 & settable & PVG & PVD through EXTI line detection interrupt & 0x0000\_0040\\ \hline
+10 & 17 & settable & EXTI4 & EXTI Line0 interrupt & 0x0000\_0068\\ \hline
+23 & 30 & settable & EXTI9\_5 & EXTI Line[9:5] interrupts & 0x0000\_009C\\ \hline
+28 & 35 & settable & TIM2 & TIM2 global interrupt & 0x0000\_00B0\\ \hline
+37 & 44 & settable & USART1 & USART1 global interrupt & 0x0000\_00D4\\ \hline
+38 & 45 & settable & USART2 & USART2 global interrupt & 0x0000\_00D8\\ \hline
+39 & 46 & settable & USART3 & USART3 global interrupt & 0x0000\_00DC\\ \hline
+\end{tabular}}
+\end{center}
+\ExamNote{表 2 照录原卷，其中 PVD 一行地址与 WWDG 行相同、EXTI4 一行描述为“EXTI Line0 interrupt”，均为原文如此。}
+\end{examq}
+
+\section*{附录 4：ARM 汇编指令相关信息}
+\begin{examq}
+\textbf{ADD 指令}\\
+加法指令，典型语法是“\textbf{ADD Rd, Rn, Rm}”，该指令将 Rn+Rm 的结果存入 Rd。
+
+\textbf{LDR 指令}\\
+从存储器读取字数据至寄存器。典型语法为“\textbf{LDR Rd, [Rn, \#offset]}”，该指令从存储器位置 Rn+offset 读取一个字存入寄存器 Rd。若指定操作数选址方式为前变址寻址（从位置 Rn+offset 读取一个字，更新 Rn 为 Rn+offset），其典型语法为“\textbf{LDR Rd, [Rn, \#offset]!}”。若指定操作数选址方式为后变址寻址（从位置 Rn 读取一个字，更新 Rn 为 Rn+offset），其典型语法为“\textbf{LDR Rd, [Rn], \#offset}”。
+\end{examq}
+\end{document}

@@ -1,0 +1,184 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（A）期末试卷（陶小平班）（回忆版）}
+
+\ExamRecallNote{本试卷为回忆版，部分题目细节记忆不全，部分表述可能与原卷有出入，但已力求题意清晰无歧义，并确保物理图像与原始试题一致。疏漏之处，敬请各位同学海涵！另外，本试卷第三题与第五题为公共题，具体的情况可以参见对应题号下的说明。}
+
+\begin{enumerate}[label=\textbf{\chinese*、},leftmargin=2.2em]
+\item
+\begin{examq}
+平行板电容器，极板间距为 $d$。极板间填满介电常数为 $\varepsilon$、电导率为 $\sigma$ 的导电介质。$t=0$ 时刻电容器带电量为 $q_0$。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 极板间的传导电流；
+\item 极板间的位移电流；
+\item 极板间的磁场。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+如图 1 所示，截面半径为 $R$ 的无限长圆柱，表面电荷面密度为 $\sigma$，以角速度 $\omega$ 绕其对称轴逆时针旋转，角加速度为 $\beta$。圆柱外部区域存在垂直于纸面向外的匀强磁场 $B_0$。导体棒 $ab$ 长度为 $2R$，位于圆柱下方，且 $b$ 在 $a$ 右侧。在 $t=0$ 时刻，棒的一端 $a$ 位于距轴心 O 为 $2R$ 处，且 $Oa\perp ab$。棒以速度 $v$ 沿与水平方向成 $45^\circ$ 斜向右上的方向运动。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 圆柱内部（$r<R$）的 $\mathbf{E}_r$；
+\item 圆柱外部（$r>R$）的 $\mathbf{E}_r$；
+\item $t=0$ 时刻导体棒 $ab$ 两端的电势差 $U_{ab}$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+\draw[very thick] (0,0) circle (1);
+\fill (0,0) circle (1.5pt);
+\node at (-0.45,0.05) {O};
+\draw[<->] (0.08,0.05) -- (45:0.98);
+\node at (0.05,0.55) {$R$};
+\draw[very thick,->] (-0.25,1.35) arc[start angle=60,end angle=110,radius=0.6];
+\node at (0.25,1.35) {$\omega$};
+\node at (2.3,0.1) {$\odot B_0$};
+\draw[dashed] (0,0) -- (0,-2);
+\draw[dashed] (0,0) -- (2,-2);
+\draw[<->] (-0.3,-1) -- (-0.3,-2);
+\node[left] at (-0.3,-1.5) {$R$};
+\draw[very thick] (0,-2) -- (2,-2);
+\draw (0,-1.82) -- (0.18,-1.82) -- (0.18,-2);
+\draw[thick,->] (0.6,-2) -- ++(45:0.75);
+\node at (1.25,-1.35) {$v$};
+\draw (0.9,-2) arc[start angle=0,end angle=45,radius=0.3];
+\node at (1.1,-1.85) {\scriptsize $45^\circ$};
+\node[below left] at (0,-2) {$a$};
+\node[below right] at (2,-2) {$b$};
+\node[below] at (1,-2) {$2R$};
+\end{tikzpicture}
+
+图 1：第二题图
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+本题为公共题，即 26 春《电磁学 (H)》期末考试卷中涉及“Maxwell 线圈”的那一题。共五小问。
+\end{examq}
+
+\item
+\begin{examq}
+如图 2 所示，传输线内导体半径为 $a$，外导体半径为 $b$。内导体为实心导体，外导体为导体薄层，两者流过反向的电流 $I$，且内导体的电流只分布在导体表面。内外导体之间的区域被两种磁介质填充：上半部分磁导率为 $\mu_1$，下半部分磁导率为 $\mu_2$。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 各区域的磁场强度 $\mathbf{H}$；
+\item 内导体与介质毗邻处的传导电流密度、磁化电流密度以及总电流密度；
+\item 单位长度传输线的电感；
+\item 内导体单位长度所受的磁场力。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[line width=2pt] (0,0) circle (1.5);
+\draw[line width=2pt] (0,0) circle (0.45);
+\draw[line width=2pt] (-1.5,0) -- (-0.45,0) (0.45,0) -- (1.5,0);
+\node at (-0.3,0.9) {$\mu_1$};
+\node at (-0.3,-0.9) {$\mu_2$};
+\end{tikzpicture}
+
+图 2：第四题图
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+本题为公共题，即 26 春《电磁学 (H)》期末考试卷中涉及“磁介质与磁化”的那一题。共五小问，其中前三小问关于均匀磁化球，后两小问涉及螺线管。
+\end{examq}
+\end{enumerate}
+\end{document}

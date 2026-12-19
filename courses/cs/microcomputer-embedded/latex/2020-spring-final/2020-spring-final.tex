@@ -1,0 +1,441 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fixed,keepspaces=true,showstringspaces=false,
+  escapeinside={(*}{*)},xleftmargin=1em,frame=none}
+\newcommand{\blank}{\underline{\hspace{2cm}}}
+\begin{document}
+\ExamTitle{2020 年春季学期微机原理与嵌入式系统期末试卷（A 卷）}
+
+\section*{一、填空题（共 20 分）}
+\begin{enumerate}[label=\arabic*．]
+\item
+\begin{examq}
+冯$\cdot$诺依曼从逻辑结构上将计算机划分为\blank{}、\blank{}、\blank{}、输入设备和输出设备五大部件．
+\end{examq}
+\item
+\begin{examq}
+在字长 $n=8$ 的计算机中，考虑补码表示法，一个有符号整数 1000 0000b 表示的十进制真值是\blank{}，一个无符号整数 1111 1111b 表示的十进制真值是\blank{}．
+\end{examq}
+\item
+\begin{examq}
+\blank{}、\blank{}和控制相关冲突会导致指令流水线出现断流．
+\end{examq}
+\item
+\begin{examq}
+常见存储器类型有\blank{}、\blank{}和光存储器等．
+\end{examq}
+\item
+\begin{examq}
+主存块到 Cache 块的地址映射包括\blank{}、\blank{}、\blank{}三种地址映射方案．
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 处理器进入异常处理子程序之前需要把\blank{}、\blank{}、LR、R0\textasciitilde R3、R12 等寄存器的值保护起来．
+\end{examq}
+\item
+\begin{examq}
+常见的 I/O 端口编址方式有\blank{}、\blank{}两种．
+\end{examq}
+\item
+\begin{examq}
+一个 8 位有符号数“1000 0001b”经符号扩展转换至 16 位有符号数，结果为\blank{}．
+\end{examq}
+\item
+\begin{examq}
+总线操作周期一般可以分为：请求及仲裁、\blank{}、\blank{}及结束等阶段．
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3/M4 中断向量表中保存的是\underline{\hspace{6cm}}．
+\end{examq}
+\end{enumerate}
+
+\section*{二、单项选择题（共 10 分）}
+\begin{enumerate}[label=\arabic*．,start=11]
+\item
+\begin{examq}
+以下属于串行接口的是（\qquad）．
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A．I$^2$C & B．PCI & C．AHB & D．APB
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 内部的 NVIC 支持（\qquad）个外部中断的管理．
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A．127 & B．128 & C．240 & D．255
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 采用的是以下哪种堆栈（\qquad）．
+
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+A．Full Ascending Stack & C．Empty Ascending Stack\\
+B．Full Descending Stack & D．Empty Descending Stack
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 处理器中寄存器 R14 代表了（\qquad）．
+
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+A．通用寄存器 & C．程序计数器\\
+B．链接寄存器 & D．程序状态寄存器
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+以下关于 Cortex-M3 描述正确的有（\qquad）．
+\begin{enumerate}[label=\Alph*．]
+\item 存储器访问指令只能支持对齐数据传输
+\item 特定的存储器区域可支持位段（Bit-Band，也称作位带）操作
+\item 存放在 SRAM（0x2000 0000 — 0x3FFF FFFF）区的代码是不允许执行的
+\item Cortex-M3 不会改变代码的执行顺序，因此不需要存储器屏障指令
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以下关于 T32 指令集寻址方式描述不正确的是（\qquad）．
+\begin{enumerate}[label=\Alph*．]
+\item 前变址寻址时，当前操作数地址由基址与偏移加和形成
+\item 后变址寻址时，当前操作数地址即基址寄存器中的数值
+\item 寄存器间接寻址时，把基址寄存器的值与地址偏移量相加得到操作数地址
+\item 立即数寻址时，操作数本身包含在指令中
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以下关于微型计算机存储器系统描述不正确的是（\qquad）．
+
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+A．内存即主存储器 & C．闪存属于 ROM\\
+B．缓存的访问速度快于闪存 & D．内存属于 ROM
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+以下关于微机和嵌入式系统说法不正确的是（\qquad）．
+\begin{enumerate}[label=\Alph*．]
+\item 嵌入式系统的内核小
+\item 嵌入式系统的专用性强
+\item 嵌入式系统针对多任务执行优化
+\item 在通用任务处理方面微机比嵌入式系统有优势
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+以下关于指令周期说法正确的是（\qquad）．
+
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+A．指令周期就是 T 周期（时钟周期） & C．时钟频率越高，时钟周期就越长\\
+B．总线周期就是 T 周期（时钟周期） & D．CPU 周期也称为总线周期
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+以下关于 AHB 说法正确的是（\qquad）．
+\begin{enumerate}[label=\Alph*．]
+\item AHB Lite 支持多主控设备
+\item AHB 的突发传输不仅支持单个数据的传输，也支持数据块的传输
+\item AHB 的突发传输在传输开始前必须指定传输数据的长度
+\item AHB 所传输的数据本身和数据的地址需要在同一个时钟周期推送到总线上
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+
+\section*{三、判断题（共 10 分）}
+\begin{enumerate}[label=\arabic*．,start=21]
+\item
+\begin{examq}
+Cortex-M3 处理器内核采用了冯诺依曼结构的三级流水线．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 处理器工作在线程模式下时，代码一定是非特权的．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中某些特殊寄存器只有特权访问等级才能访问．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+在单主控设备、多从控设备的情形下是不需要总线仲裁的．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+AHB 所传输的数据及其地址必须在同一个时钟周期推送到总线上．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+冯$\cdot$诺依曼结构和哈佛结构是两种不同的 ISA．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 系列处理器支持 Thumb-2 指令集．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中 MOV 指令可将数据从一个寄存器送到寄存器的特定位置．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+Cortex-M3 中异常的类型号越小，该异常所对应的优先级就越高．（\qquad）
+\end{examq}
+\item
+\begin{examq}
+存储器字扩展时，各芯片不同位数据线分别与数据总线 $\mathrm{D}_7$\textasciitilde$\mathrm{D}_0$ 位并联．（\qquad）
+\end{examq}
+\end{enumerate}
+
+\section*{四、简答题（共 24 分）}
+\begin{enumerate}[label=\arabic*．,start=31]
+\item
+\begin{examq}
+作为一种性能指标，MIPS 是否能客观反映计算机的运算速度？为什么？
+\end{examq}
+\item
+\begin{examq}
+简述机器指令、微程序、微指令的联系．
+\end{examq}
+\item
+\begin{examq}
+简要对比 SRAM 和 DRAM．
+\end{examq}
+\item
+\begin{examq}
+为什么 AMBA 总线中没有定义电气特性和机械特性？
+\end{examq}
+\item
+\begin{examq}
+接口电路的输入需要用缓冲器，而输出需要用锁存器．为什么？
+\end{examq}
+\item
+\begin{examq}
+简述 Cortex-M 处理器的中断优先级分组机制．
+\end{examq}
+\end{enumerate}
+
+\section*{五、程序设计题（共 16 分）}
+\begin{enumerate}[label=\arabic*．,start=37]
+\item
+\begin{examq}
+阅读以下代码并回答问题（提示：汇编指令可参考附录 1）．
+\begin{center}
+\ttfamily
+\begin{tabular}{@{}l@{\qquad}l@{}}
+MOV R0，\#76 & \\
+MOV R0，\#-1 & \\
+CMP R0，R1 & \\
+MOVH1 R2，\#100 & ;\textcircled{\small 1}\\
+MOVLS R2，\#50 & ;\textcircled{\small 2}\\
+LOOP B LOOP &
+\end{tabular}
+\end{center}
+\ExamErrata{原卷“MOVH1”疑为“MOVHI”（附录 1 中条件码助记符为 HI）}
+\begin{enumerate}[label=（\arabic*）]
+\item 这段代码的功能是？
+\item 执行这段代码后 R2 寄存器里完整内容是什么？（注意 R2 位数，写出 16 进制数值）
+\item 如果代码\textcircled{\small 1}和代码\textcircled{\small 2}分别改为 \texttt{MOVGT R2，\#100} 和 \texttt{MOVLE R2，\#50}．那么执行完这段代码后 R2 寄存器里完整内容是什么？（写出 16 进制数值）
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+汇编程序中调用 C 函数实现求两个整数相加的和（汇编程序和 C 函数要有完整代码）．
+\end{examq}
+\end{enumerate}
+
+\section*{六、综合设计题（共 20 分）}
+\begin{examq}
+在一个 STM32 点亮 LED 的应用中，部分程序代码如附录 2 所示．请回答以下问题．
+\end{examq}
+\begin{enumerate}[label=\arabic*．,start=39]
+\item
+\begin{examq}
+简述 GPIO\_Configuration 函数对 IO 接口配置的步骤．
+\end{examq}
+\item
+\begin{examq}
+分析该程序，LED 分别连接在哪些 IO 引脚上？请画出一个简明硬件连线图；根据此连线图，当引脚输出高电平时，是点亮还是熄灭 LED？
+\end{examq}
+\item
+\begin{examq}
+分析循环点亮 LED 代码，补充相应的注释\textcircled{\small 1}\textcircled{\small 2}．
+\end{examq}
+\item
+\begin{examq}
+可以用定时器实现精确循环（点亮）功能．已知系统时钟为 72MHz，采用定时器 TIM2 产生周期为 500ms 的定时时间间隔（控制 LED 的亮灭）．请简述定时器配置的主要步骤，并补充完整定时函数的空余部分\textcircled{\small 3}\textcircled{\small 4}．
+\end{examq}
+\end{enumerate}
+
+\section*{附录 1：ARM 汇编指令相关信息}
+\begin{examq}
+\textbf{CMP 指令}
+
+寄存器内数值与立即数比较的汇编语法为“\texttt{CMP[cond] [q]<Rd>，<Ra>}”，该指令将更新标志位 APSR.N、APSR.Z、APSR.C、APSR.V．CMP 指令类似 SUB 指令（如“\texttt{SUB R2，R1}”指令 R2-R1 的结果存入 R2），只不过 CMP 指令仅更新标识位，但不写目的寄存器．
+
+\textbf{B 指令}
+
+跳转指令，其典型汇编语法为“\texttt{B[cond] <label>}”．
+
+\textbf{T32 指令集的条件码含义}
+
+\begin{center}
+表 1\quad 整数运算时 T32 指令集的条件码含义（仅含部分条件码）\\[2pt]
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{条件码} & \textbf{助记符} & \textbf{含义} & \textbf{APSR 标志位取值}\\ \hline
+0000 & EQ & 等于 & Z == 1\\ \hline
+0010 & CS & 产生了进位 & C == 1\\ \hline
+0100 & MI & 负数 & N == 1\\ \hline
+0110 & VS & 溢出 & V == 1\\ \hline
+1000 & HI & 无符号比较大于 & C == 1 且 Z == 0\\ \hline
+1001 & LS & 无符号比较小于等于 & C == 0 或 Z == 1\\ \hline
+1010 & GE & 有符号比较大于等于 & N == V\\ \hline
+1011 & LT & 有符号比较小于 & N != V\\ \hline
+1100 & GT & 有符号比较大于 & Z == 0 且 N == V\\ \hline
+1101 & LE & 有符号比较小于等于 & Z == 1 或 N != V\\ \hline
+\end{tabular}
+\end{center}
+\end{examq}
+
+\section*{附录 2：综合设计题程序代码}
+\begin{examq}
+\begin{lstlisting}
+void GPIO_Configuration(void)
+{
+   GPIO_InitTypeDef GPIO_InitStructure;
+   GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2 | GPIO_Pin_3;
+   GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+   GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+   GPIO_Init(GPIOA, &GPIO_InitStructure);
+}
+//(*\ldots*)
+while (1)
+{
+   /*(*循环点亮*)LED*/
+   GPIO_WriteBit(GPIOA, GPIO_Pin2, (BitAction)0x01);  //(*\textcircled{\small 1}*)
+   Delay(0xFFFFF);
+   GPIO_WriteBit(GPIOA, GPIO_Pin2, (BitAction)0x00);  //(*\textcircled{\small 2}*)
+   Delay(0xFFFFF);
+   GPIO_WriteBit(GPIOA, GPIO_Pin3, (BitAction)0x01);
+   Delay(0xFFFFF);
+   GPIO_WriteBit(GPIOA, GPIO_Pin3, (BitAction)0x00);
+   Delay(0xFFFFF);
+}
+//(*\ldots*)
+void TIM2_Delay500MS()
+{
+   TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure;
+   RCC_APB | PeriphClockCmd(RCC_APB | Prtiph_TIM2, ENABLE);
+   TIM_TimeBaseStructure.TIM_Prescaler = (*\textcircled{\small 3}*);
+   TIM_TimeBaseStructure.TIM_Period = (*\textcircled{\small 4}*);
+   TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;
+   TIM_TimeBaseInit(TIM2, &TIM_TimeBaseStructure);
+   TIM_ClearFlag(TIM2, TIM_FLAG_Update);
+   TIM_Cmd(TIM2, ENABLE);
+   while (TIM_GetFlagStatus(TIM2, TIM_FLAG_Update) == RESET);
+}
+\end{lstlisting}
+\ExamErrata{时钟使能一行原卷如此，疑为 \texttt{RCC\_APB1PeriphClockCmd(RCC\_APB1Periph\_TIM2, ENABLE);}}
+\end{examq}
+\end{document}

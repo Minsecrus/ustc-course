@@ -1,0 +1,432 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\ev}[1]{\vec{e}_{#1}}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2017 年春季学期电磁学期末考试公共试题}
+
+\begin{center}（总分 50 分）\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（15 分）两个无限大载流平面间距为 $d$，载有电流密度为 $i$，电流方向相反，但每块平面中间都有一个小槽，小槽宽度为 $a$，两条槽中无电流，且距离也为 $d$. 求三个区域（I, II, III）中 A、B 和 C 三点处的磁感应强度大小与方向，距离见图所示，平面的厚度不计。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt]
+  % ---- 左图：带槽的两块载流平面 ----
+  \begin{scope}
+    \def\para#1#2{\filldraw[fill=gray!35,draw=blue!50!black] (#1,#2) -- ++(1.55,0) -- ++(0.6,1.2) -- ++(-1.55,0) -- cycle;}
+    \para{0}{2.2}\para{1.62}{2.2}
+    \para{0}{0}\para{1.62}{0}
+    \draw[red,very thick,-{Stealth[length=2mm]}] (0.75,2.6) -- (0.85,3.0) node[right,black] {$i$};
+    \draw[red,very thick,-{Stealth[length=2mm]}] (2.4,2.6) -- (2.5,3.0) node[right,black] {$i$};
+    \draw[red,very thick,-{Stealth[length=2mm]}] (0.85,0.9) -- (0.75,0.5) node[right,black] {$i$};
+    \draw[red,very thick,-{Stealth[length=2mm]}] (2.5,0.9) -- (2.4,0.5) node[right,black] {$i$};
+    % a
+    \draw (2.15,3.4) -- (2.15,3.75); \draw (2.22,3.4) -- (2.22,3.75);
+    \draw[-{Stealth[length=1.5mm]}] (1.85,3.6) -- (2.15,3.6);
+    \draw[-{Stealth[length=1.5mm]}] (2.52,3.6) -- (2.22,3.6);
+    \node at (2.55,3.85) {$a$};
+    % d
+    \draw (3.0,2.2) -- (4.0,2.2); \draw (3.0,0) -- (4.0,0);
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (3.8,0) -- (3.8,2.2) node[midway,right] {$d$};
+  \end{scope}
+  % ---- 右图：截面 ----
+  \begin{scope}[xshift=5.3cm]
+    \def\yT{2.6}\def\yB{0.6}
+    \filldraw[fill=blue!8,draw=black] (0,\yT-0.08) rectangle (5.0,\yT+0.08);
+    \filldraw[fill=blue!8,draw=black] (0,\yB-0.08) rectangle (5.0,\yB+0.08);
+    \filldraw[fill=white,draw=black] (2.35,\yT-0.08) rectangle (2.65,\yT+0.08);
+    \filldraw[fill=white,draw=black] (2.35,\yB-0.08) rectangle (2.65,\yB+0.08);
+    \foreach \x in {0.3,1.1,1.9,3.0,3.8,4.6} {
+      \node[inner sep=0pt] at (\x,\yT) {\scriptsize$\otimes$};
+      \node[inner sep=0pt] at (\x,\yB) {\scriptsize$\odot$};
+    }
+    \draw[dash dot] (2.5,-0.9) -- (2.5,4.0);
+    \fill (2.5,3.6) circle (1.2pt) node[right=2pt] {A};
+    \fill (2.5,1.6) circle (1.2pt) node[right=2pt] {B};
+    \fill (2.5,-0.4) circle (1.2pt) node[right=2pt] {C};
+    \node at (0.3,3.5) {I};
+    \node at (0.3,1.6) {II};
+    \node at (0.3,-0.3) {III};
+    % r (A)
+    \draw (1.6,3.6) -- (2.45,3.6);
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (1.8,3.6) -- (1.8,\yT+0.08) node[midway,left] {$r$};
+    % d/2, d/2
+    \draw (1.6,1.6) -- (2.45,1.6);
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (1.8,\yT-0.08) -- (1.8,1.6) node[midway,left] {$d/2$};
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (1.8,1.6) -- (1.8,\yB+0.08) node[midway,left] {$d/2$};
+    % r (C)
+    \draw (1.6,-0.4) -- (2.45,-0.4);
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (1.8,\yB-0.08) -- (1.8,-0.4) node[midway,left] {$r$};
+    % a
+    \draw[{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (2.35,\yT-0.22) -- (2.65,\yT-0.22);
+    \node at (2.85,\yT-0.38) {$a$};
+    % d
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (4.6,\yT-0.08) -- (4.6,\yB+0.08) node[midway,right] {$d$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+本题可以用叠加原理求解，把每个无电流的槽等效于两个电流方向相反、大小为 $I = ia$ 的叠加，结果就为无电流的槽。因此相当于整个无限大载流平面（无槽）面电流为 $i$，和两根无限长直导线，电流为 $I$，$i$ 方向与 $I$ 相反所产生的磁感应强度的叠加。
+
+如图，一个无限大载流平面的磁场可利用安培环路定理，有
+\[
+\oint\vec{B}\cdot\mathrm{d}\vec{l} = \mu_0I,\qquad 2BL = \mu_0iL,\qquad B = \frac{\mu_0}{2}i,
+\]
+方向如图所示。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt]
+  \begin{scope}
+    \filldraw[fill=blue!8,draw=black] (0,-0.08) rectangle (5.0,0.08);
+    \foreach \x in {0.3,1.1,1.9,2.9,3.7,4.5} \node[inner sep=0pt] at (\x,0) {\scriptsize$\otimes$};
+    \draw[blue!60,-{Stealth[length=2mm]}] (0,0.6) -- (4.8,0.6);
+    \draw[blue!60,-{Stealth[length=2mm]}] (4.8,-0.6) -- (0,-0.6);
+    \draw[red] (1.4,-0.75) rectangle (3.4,0.75);
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \filldraw[fill=blue!8,draw=black] (0,0.62) rectangle (4.2,0.78);
+    \filldraw[fill=blue!8,draw=black] (0,-0.78) rectangle (4.2,-0.62);
+    \foreach \x in {0.3,1.0,1.7,2.4,3.1,3.8} {
+      \node[inner sep=0pt] at (\x,0.7) {\scriptsize$\otimes$};
+      \node[inner sep=0pt] at (\x,-0.7) {\scriptsize$\odot$};
+    }
+    \foreach \y in {0.3,0,-0.3} \draw[blue!60,-{Stealth[length=2mm]}] (4.0,\y) -- (0.2,\y);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+两个无限大载流平面，电流方向相反。叠加后磁场为：I, III 区域为零；中间区域（II）的磁场为
+\[
+\vec{B} = -\mu_0i\,\ev{z},
+\]
+$\ev{z}$ 方向水平向右为正方向。
+
+一根无限长直导线产生的磁场，由安培环路定理有
+\[
+B\cdot 2\pi r = \mu_0ia,\qquad\text{即}\quad B = \frac{\mu_0ia}{2\pi r}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,line width=0.5pt]
+  \draw[red,dashed] (0,1) circle (1);
+  \draw[green!40!black,dashed] (0,-1) circle (1);
+  \draw[red,dashed] (0,1) circle (3);
+  \draw[blue!60,dashed] (0,-1) circle (3);
+  \node[draw,circle,inner sep=1.2pt] at (-0.25,1) {\scriptsize$\bullet$};
+  \node at (0.35,1) {$I$};
+  \node[inner sep=0pt] at (-0.25,-1) {$\otimes$};
+  \node at (0.35,-1) {$I$};
+  \tikzset{bv/.style={-{Stealth[length=1.8mm]},thick}}
+  % 顶点 (0,2)
+  \draw[bv,red] (0,2) -- (-0.8,2) node[above,black] {\scriptsize$\vec{B}_1$};
+  \draw[bv,green!40!black] (0,2) -- (0.8,2) node[above,black] {\scriptsize$\vec{B}_2$};
+  % 中点 (0,0)
+  \draw[bv,red] (0,0.05) -- (0.8,0.05) node[above right=-2pt,black] {\scriptsize$\vec{B}_1$};
+  \draw[bv,green!40!black] (0,-0.08) -- (0.8,-0.08) node[below right=-2pt,black] {\scriptsize$\vec{B}_2$};
+  % 底点 (0,-2)
+  \draw[bv,red] (0,-2) -- (0.8,-2) node[below,black] {\scriptsize$\vec{B}_1$};
+  \draw[bv,green!40!black] (0,-2) -- (-0.8,-2) node[above,black] {\scriptsize$\vec{B}_2$};
+\end{tikzpicture}
+\end{center}
+
+A 点由两根无限长导线产生的磁场大小为
+\begin{align*}
+\vec{B}_A &= -\frac{\mu_0ia}{2\pi r}\ev{z} + \frac{\mu_0ia}{2\pi(r+d)}\ev{z}\\
+&= -\frac{\mu_0ia}{2\pi}\left(\frac{1}{r}-\frac{1}{r+d}\right)\ev{z} = -\frac{\mu_0ia}{2\pi}\frac{d}{r(r+d)}\ev{z}
+\end{align*}
+B 点由两根无限长导线产生的磁场大小为
+\[
+\vec{B}_B = \frac{\mu_0ia}{\pi d}\ev{z} + \frac{\mu_0ia}{\pi d}\ev{z} = \frac{2\mu_0ia}{\pi d}\ev{z}
+\]
+C 点由两根无限长导线产生的磁场大小为
+\[
+\vec{B}_C = \vec{B}_A = -\frac{\mu_0ia}{2\pi}\frac{d}{r(r+d)}\ev{z}
+\]
+综合以上结果，得到 A, B, C 三点的磁感应强度为
+\[
+\begin{cases}
+A\text{点：}\quad \vec{B}_A = -\dfrac{\mu_0ia}{2\pi}\dfrac{d}{r(r+d)}\ev{z}\\[10pt]
+B\text{点：}\quad \vec{B}_B = \mu_0i\left(\dfrac{2a}{\pi d}-1\right)\ev{z}\\[10pt]
+C\text{点：}\quad \vec{B}_C = -\dfrac{\mu_0ia}{2\pi}\dfrac{d}{r(r+d)}\ev{z}
+\end{cases}
+\]
+\end{examans}
+\item
+\begin{examq}
+（15 分）一同轴电缆，中心是半径为 $a$ 的圆柱实心导线，外部是半径为 $b$ 的导体薄圆筒，之间充满相对磁导率为 $\mu_r$ 的介质。电流从实心圆柱导线流进，从外筒流出，设内、外导线电流分布均匀，求：
+
+(1) 介质内外 $\bm{B}$、$\bm{H}$ 和 $\bm{M}$ 的分布；（6 分）
+
+(2) 界面处的磁化电流密度；（6 分）
+
+(3) 电缆单位长度的自感系数。（8 分）
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.6pt]
+  % 外筒
+  \draw (0,1.1) -- (4.5,1.1);
+  \draw (0,-1.1) -- (4.5,-1.1);
+  \draw (4.5,1.1) arc[start angle=90,end angle=-90,x radius=0.4,y radius=1.1];
+  \draw[densely dashed] (4.5,1.1) arc[start angle=90,end angle=270,x radius=0.4,y radius=1.1];
+  \draw (0,0) ellipse[x radius=0.4,y radius=1.1];
+  % 内芯
+  \filldraw[fill=gray!50] (0,0.3) -- (1.0,0.3) arc[start angle=90,end angle=-90,x radius=0.12,y radius=0.3] -- (0,-0.3) -- cycle;
+  \filldraw[fill=gray!35] (0,0) ellipse[x radius=0.12,y radius=0.3];
+  \draw[densely dashed] (1.1,0.3) -- (4.4,0.3);
+  \draw[densely dashed] (1.1,-0.3) -- (4.4,-0.3);
+  % 电流
+  \draw[-{Stealth[length=2.2mm]}] (3.4,-0.55) -- (2.4,-0.55) node[pos=0,right] {$I$};
+  % 标注
+  \draw (0,0) -- (0.08,0.25); \node at (0.32,0.08) {\small$a$};
+  \draw[-{Stealth[length=1.5mm]}] (0,0) -- (0.3,-1.03); \node at (0.48,-0.72) {\small$b$};
+  \node at (-0.15,-0.55) {\small$\mu_r$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由安培环路定理，有
+\[
+\oint\vec{H}\cdot\mathrm{d}\vec{l} = \sum I
+\]
+有：
+\begin{gather*}
+r<a,\quad 2\pi rH_1 = \frac{I}{\pi a^2}\pi r^2,\quad H_1 = \frac{I}{2\pi a^2}r,\quad B_1 = \frac{\mu_0Ir}{2\pi a^2},\quad M_1 = 0\\
+a<r<b,\quad H_2 = \frac{I}{2\pi r},\quad B_2 = \frac{\mu_0\mu_rI}{2\pi r},\quad M_2 = \frac{(\mu_r-1)I}{2\pi r}\\
+r>b,\quad H_3 = 0,\quad B_3 = 0,\quad M_3 = 0
+\end{gather*}
+
+（2）内表面，$r=a$ 处，
+\[
+i_{m1} = \vec{n}\times(\vec{M}_1-\vec{M}_2) = -\vec{n}\times\vec{M}_2 = -(\mu_r-1)\frac{I}{2\pi a}\vec{n}\times\vec{e}_l = (\mu_r-1)\frac{I}{2\pi a}\vec{e},
+\]
+$\vec{e}_l$ 为电流右旋方向单位矢量，$\vec{e}$ 为电流方向单位矢量。
+
+外表面，$r=b$ 处
+\[
+i_{m2} = \vec{n}\times(\vec{M}_2-\vec{M}_3) = \vec{n}\times\vec{M}_2 = (\mu_r-1)\frac{I}{2\pi b}\vec{n}\times\vec{e}_l = (1-\mu_r)\frac{I}{2\pi b}\vec{e}
+\]
+
+（3）能量密度：
+\[
+\begin{cases}
+r<a, & \omega_{m1} = \dfrac{1}{2}B_1H_1 = \dfrac{\mu_0I^2r^2}{8\pi^2a^4}\\[10pt]
+a<r<b, & \omega_{m2} = \dfrac{1}{2}B_2H_2 = \dfrac{\mu_0\mu_rI^2}{8\pi^2r^2}\\[10pt]
+r>b, & \omega_{m3} = 0
+\end{cases}
+\]
+磁场的能量：$W_m = \displaystyle\iiint_V\omega_m\,r\,\mathrm{d}\varphi\,\mathrm{d}r\,\mathrm{d}z$
+\[
+\begin{cases}
+W_{m1} = \dfrac{\mu_0lI^2}{16\pi}, & r<a\\[10pt]
+W_{m2} = \dfrac{\mu_0\mu_rlI^2}{4\pi}\ln\dfrac{b}{a}, & a<r<b\\[10pt]
+W_{m3} = 0, & r>b
+\end{cases}
+\]
+磁场能量为：$W = W_{m1}+W_{m2}+W_{m3} = \dfrac{1}{2}LI^2$
+
+所以单位长度的自感系数 $L_0$ 为：
+\[
+L_0 = \frac{\mu_0}{2\pi}\left[\frac{1}{4}+\mu_r\ln\frac{b}{a}\right]
+\]
+\end{examans}
+\item
+\begin{examq}
+（20 分）一个半径为 $a$ 的大线圈接到一个电动势为 $\mathscr{E}$ 的电源上，使之通有电流 $I$，其轴上有一个无限小线圈，两者共轴，小线圈面积为 $S$，电阻为 $r$.
+
+(1) 设 $t=0$ 时刻两者距离为 $z_0$，此时小线圈沿轴运动的速度为 $v$，求小线圈中感应电流大小和方向。（6 分）
+
+(2) 求出此时小线圈受到的安培力；（提示 $\vec{F} = m\dfrac{\partial B}{\partial z}\ev{z}$，$m$ 为小线圈的磁矩）（4 分）
+
+(3) 在线圈运动过程中，为了维持大线圈中的电流 $I$ 不变，则需要改变其电动势的值，请给出 $\Delta\mathscr{E}$ 的大小，是增加还是减少？（10 分）（近似认为此时的 $v$ 为常数）
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.6pt]
+  % 轴
+  \draw (-1.3,0) -- (0,0);
+  \draw[-{Stealth[length=2.2mm]}] (0.55,0) -- (7.6,0) node[below=3pt] {$z$};
+  \draw (0,0) -- (0,1.9);
+  % 大线圈
+  \draw[line width=1.1pt] (-0.12,-1.32) .. controls (-0.75,-1.0) and (-0.75,1.6) .. (0,1.6)
+        .. controls (0.75,1.6) and (0.75,-1.0) .. (0.12,-1.32);
+  \draw[red,very thick,-{Stealth[length=2mm]}] (-0.58,0.2) -- (-0.58,-0.3);
+  \node[red] at (-0.9,0) {$I$};
+  \draw[red,very thick,-{Stealth[length=1.6mm]}] (0.56,-0.05) -- (0.56,0.3);
+  % 小线圈与 v
+  \draw[red,thick] (6.0,0) circle (0.13);
+  \draw[red,thick,-{Stealth[length=2mm]}] (6.13,0) -- (6.7,0);
+  \node[red] at (6.55,0.3) {$v$};
+  % z0
+  \draw (6.0,0.13) -- (6.0,1.0);
+  \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (0,0.75) -- (6.0,0.75) node[midway,above] {$z_0$};
+  % 电源回路
+  \draw (-0.12,-1.32) -- (-0.12,-1.75);
+  \draw (0.12,-1.32) -- (0.12,-1.55) -- (0.9,-1.55) -- (0.9,-1.85);
+  \draw (-1.3,-1.85) rectangle (1.6,-2.75);
+  \filldraw[fill=blue!45,draw=blue!30!black] (-0.65,-1.95) rectangle (0.55,-1.75);
+  \fill[white] (-0.35,-2.85) rectangle (0.25,-2.65);
+  \draw[red!70!black,line width=2pt] (-0.3,-2.95) -- (-0.3,-2.55);
+  \draw[red!70!black,line width=1pt] (-0.15,-2.85) -- (-0.15,-2.65);
+  \draw[red!70!black,line width=2pt] (0.0,-2.95) -- (0.0,-2.55);
+  \draw[red!70!black,line width=1pt] (0.15,-2.85) -- (0.15,-2.65);
+  \draw[-{Stealth[length=1.8mm]}] (0.35,-3.15) -- (-0.45,-2.3);
+  \node at (1.05,-2.3) {$\mathscr{E}$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）大线圈在轴线上的磁感应强度为
+\[
+B(z) = \frac{\mu_0}{2}\frac{Ia^2}{(a^2+z^2)^{3/2}}
+\]
+小线圈在 $t=0$ 瞬间的磁通量为
+\[
+\Phi = \vec{B}\cdot\vec{S} = BS = \frac{\mu_0}{2}\frac{Ia^2S}{(a^2+z^2)^{3/2}}
+\]
+小线圈中的感应电流为
+\[
+i = \frac{\mathscr{E}}{r} = -\frac{1}{r}\frac{\mathrm{d}\Phi}{\mathrm{d}t} = -\frac{S}{r}\frac{\mathrm{d}B}{\mathrm{d}z}\cdot\frac{\mathrm{d}z}{\mathrm{d}t} = \frac{3\mu_0}{2r}\frac{Ia^2Svz}{(a^2+z^2)^{5/2}}
+\]
+即
+\[
+i(z_0) = \frac{3\mu_0Ia^2Sv}{2r}\frac{z_0}{(a^2+z_0^2)^{5/2}}
+\]
+电流的方向同 $I$，即按右手螺旋方向为 $z$ 正方向。
+
+（2）小线圈的磁矩为 $\vec{m} = iS\ev{z}$，其所受到的梯度力为
+\begin{align*}
+\vec{F} = m\frac{\partial B}{\partial z}\ev{z} &= m\left(-\frac{3\mu_0Ia^2}{2}\frac{z}{(a^2+z^2)^{5/2}}\right)\ev{z}\\
+&= \left(\frac{3\mu_0Ia^2S^2v}{2r}\frac{z}{(a^2+z^2)^{5/2}}\right)\left(-\frac{3\mu_0Ia^2}{2}\frac{z}{(a^2+z^2)^{5/2}}\right)\ev{z}\\
+&= -\left(\frac{3\mu_0Ia^2S}{2}\right)^2\frac{z^2v}{r(a^2+z^2)^5}\ev{z}
+\end{align*}
+$z$ 用 $z_0$ 代入，即为小线圈在 $z_0$ 处受到的作用力，其方向沿 $-z$ 方向，即为阻尼力。
+
+（3）无源小线圈向右运动，而远离大线圈时，其贡献于后者的正向磁通量 $\Phi_{21}$ 要减少，相应的互感电动势 $\mathscr{E}_{21}$ 为正向，即 $\mathscr{E}_{21}>0$，为维持 $I$ 不变，有源大线圈中的电动势需要改变一个 $\Delta\mathscr{E}$，即使 $\Delta\mathscr{E}+\mathscr{E}_{21} = 0$，即
+\[
+\Delta\mathscr{E} = -\mathscr{E}_{21} = -\left(-\frac{\mathrm{d}\Phi_{21}}{\mathrm{d}t}\right) = M\frac{\mathrm{d}i}{\mathrm{d}t}
+\]
+由上面（1）的磁通量结果，可以得到两线圈之间的互感系数为
+\[
+M = \frac{\Phi}{I} = \frac{\mu_0}{2}\frac{a^2S}{(a^2+z^2)^{3/2}}
+\]
+由（1）得到的 $i$，有
+\begin{align*}
+\frac{\mathrm{d}i}{\mathrm{d}t} &= \frac{3\mu_0a^2ISv}{2r}\frac{\mathrm{d}}{\mathrm{d}t}\frac{z}{(a^2+z^2)^{5/2}} = \frac{3\mu_0a^2ISv^2}{2r}\frac{1-\dfrac{5z^2}{z^2+a^2}}{(a^2+z^2)^{5/2}}\\
+&= \frac{3\mu_0a^2ISv^2}{2r}\frac{a^2-4z^2}{(a^2+z^2)^{7/2}}
+\end{align*}
+最终有
+\begin{align*}
+\Delta\varepsilon = M\frac{\mathrm{d}i}{\mathrm{d}t} &= \frac{\mu_0}{2}\frac{a^2S}{(a^2+z^2)^{3/2}}\cdot\frac{3\mu_0a^2ISv^2}{2r}\frac{a^2-4z^2}{(a^2+z^2)^{7/2}}\\
+&= \frac{3\mu_0^2a^4IS^2v^2}{4r}\frac{a^2-4z^2}{(a^2+z^2)^{52}}
+\end{align*}
+\ExamErrata{末式分母指数原文作 52，应为 $3/2+7/2 = 5$}
+
+可见，$\Delta\mathscr{E}>0$ 或 $\Delta\mathscr{E}<0$ 取决于 $(a^2-4z^2)$，当
+\[
+z>a/2\text{ 时，}\Delta\mathscr{E}<0;\qquad z<a/2\text{ 时，}\Delta\mathscr{E}>0.
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

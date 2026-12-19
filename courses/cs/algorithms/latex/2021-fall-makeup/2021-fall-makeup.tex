@@ -1,0 +1,334 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{fn/.style={circle,draw,thick,minimum size=8mm,inner sep=0pt,font=\sffamily},
+  fl/.style={inner sep=1pt,font=\footnotesize},
+  aug/.style={draw=orange,dashed,line width=2.2pt,opacity=0.75}}
+\newcommand{\FlowNodes}{%
+  \node[fn] (A) at (0,0) {A};
+  \node[fn] (B) at (2.3,1.2) {B};
+  \node[fn] (D) at (2.3,-1.2) {D};
+  \node[fn] (C) at (5,1.2) {C};
+  \node[fn] (E) at (5,-1.2) {E};
+  \node[fn] (F) at (7.3,0) {F};}
+\newcommand{\FlowGraph}[9]{% AB AD BC BD EB CE DE CF EF
+\begin{tikzpicture}[>=Stealth,thick,scale=0.72,every node/.append style={transform shape}]
+\FlowNodes
+\draw[->] (A) -- node[fl,above left]{#1} (B);
+\draw[->] (A) -- node[fl,below left]{#2} (D);
+\draw[->] (B) -- node[fl,above]{#3} (C);
+\draw[->] (B) -- node[fl,left]{#4} (D);
+\draw[->] (E) -- node[fl,right,pos=0.4]{#5} (B);
+\draw[->] (C) -- node[fl,right]{#6} (E);
+\draw[->] (D) -- node[fl,below]{#7} (E);
+\draw[->] (C) -- node[fl,above right]{#8} (F);
+\draw[->] (E) -- node[fl,below right]{#9} (F);
+\end{tikzpicture}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年秋季学期算法基础补考试卷}
+
+\textbf{主定理}：令 $a\ge 1$ 和 $b>1$ 是常数，$f(n)$ 是一个函数，$T(n)$ 是定义在非负整数上的递归式：
+\[ T(n)=aT(n/b)+f(n) \]
+其中我们将 $n/b$ 解释为 $\lfloor n/b\rfloor$ 或 $\lceil n/b\rceil$。那么 $T(n)$ 有如下渐进界：
+\begin{enumerate}
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=O(n^{\log_b a-\varepsilon})$，则 $T(n)=\Theta(n^{\log_b a})$。
+\item 若对整数 $k\ge 0$ 有 $f(n)=\Theta(n^{\log_b a}\lg^k n)$，则 $T(n)=\Theta(n^{\log_b a}\lg^{k+1} n)$。
+\item 若对某个常数 $\varepsilon>0$ 有 $f(n)=\Omega(n^{\log_b a+\varepsilon})$，且对某个常数 $c<1$ 和所有足够大的 $n$ 有 $af(n/b)\le cf(n)$，则 $T(n)=\Theta(f(n))$。
+\end{enumerate}
+
+\section*{一、判断题}
+（根据表述判断正误，并简要说明理由；每题 6 分，共 30 分）
+\begin{enumerate}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 递归式 $T(n)=3T(\dfrac{n}{2})+n\lg n$ 的解为 $T(n)=\Theta(n^{\lg 3})$。
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 对于一个无序的数组，可以在 $O(n)$ 的时间内求出，从这数组的第 $\lfloor\sqrt{n}\rfloor$ 小的数到第 $2\lfloor\sqrt{n}\rfloor$ 小的数的所有数之和。
+\end{examq}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 对于最小生成树的 Prim's 算法，如果使用二叉最小优先队列来实现，那么它的时间复杂度是 $O(E+V\lg V)$，其中 $E$ 是边的个数，$V$ 是顶点个数。
+\end{examq}
+\begin{examans}
+错误，二叉最小优先队列来实现的时间复杂度是 $O(E\lg V)$，上述时间复杂度需要用斐波那契堆来实现。
+\end{examans}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 对于一个无负边的有向图，Dijkstra 算法在求单源最短路径时，每条边只需要松弛一次。
+\end{examq}
+\begin{examans}
+正确，Dijkstra 只需要计算每条边一次。
+\end{examans}
+\item
+\begin{examq}
+(\textbf{T},\quad \textbf{F}) 多项式时间近似模式（PTAS）是这样一种近似算法：它的输入除了该问题的实例外，还有一个值 $\varepsilon>0$，使得对于任何固定的 $\varepsilon$，该模式是一个 $(1+\varepsilon)$ 的近似算法并且都以其输入实例规模 $n$ 的多项式时间运行。
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题}
+（根据题目要求写出解答过程；每题 10 分，共 40 分）
+\begin{enumerate}
+\item
+\begin{examq}
+分治策略（Divide-and-Conquer）是我们在算法设计中经常用到的方法。同时，递归式与分治方法紧密相关，它可以用来刻画分治算法的运行时间。请说明何为分治策略以及你所知道的求解递归式的方法。
+\end{examq}
+\item
+\begin{examq}
+数据库中存储了大小为 $n$，取值范围在 0 到 750 区间的整数数组，要求数据库对该数组做某种线性时间的预处理，使得对于任意的统计某个区间 $[a,b]$，$a,b\in[0,k]$\ExamErrata{疑为 $a,b\in[0,750]$} 元素个数的查询需求，该数据库可以在 $O(1)$ 时间内返回结果。
+\end{examq}
+\item
+\begin{examq}
+对于 $n$ 件物品，背包容量为 $W$ 的 0/1 背包问题，其中第 $i$ 件物品的价值为 $v_i$，重量为 $w_i$。请写出用动态规划求解该问题的时间复杂度，并解释为什么该算法被称为伪多项式时间算法。
+\end{examq}
+\item
+\begin{examq}
+计算 KMP 算法中对应于模式 $P=ababbabbabbababbabb$ 的前缀函数 $\pi$.
+\end{examq}
+\end{enumerate}
+
+\section*{三、综合题}
+（根据题目要求写出解答过程；每题 15 分，共 30 分）
+\begin{enumerate}
+\item
+\begin{examq}
+下图是某个有向图的一个网络流，源节点为 $A$，汇点为 $F$，请根据 \textsc{ford-fulkerson} 方法求解下列问题：
+
+1）给出该网络流的残存网络。
+
+2）寻找增广路径，求出一个更大的流，重复这个过程，直到获得原始流网络的一个最大流。（画出每一步的残存网络和网络流图，标明增广路径）
+\begin{center}
+\begin{tikzpicture}[>=Stealth,very thick]
+\FlowNodes
+\draw[->] (A) -- node[fl,above left]{10/14} (B);
+\draw[->] (A) -- node[fl,below left]{11} (D);
+\draw[->] (B) -- node[fl,above]{8/10} (C);
+\draw[->] (B) -- node[fl,left]{2/7} (D);
+\draw[->] (E) -- node[fl,right,pos=0.4]{4} (B);
+\draw[->] (C) -- node[fl,right]{7} (E);
+\draw[->] (D) -- node[fl,below]{2/12} (E);
+\draw[->] (C) -- node[fl,above right]{8/9} (F);
+\draw[->] (E) -- node[fl,below right]{2/8} (F);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+1）残存网络：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=0.85,every node/.append style={transform shape}]
+\FlowNodes
+\draw[->] (A) to[bend left=12] node[fl,above left]{4} (B);
+\draw[->] (B) to[bend left=12] node[fl,below right]{10} (A);
+\draw[->] (A) -- node[fl,below left]{11} (D);
+\draw[->] (B) to[bend right=12] node[fl,left]{5} (D);
+\draw[->] (D) to[bend right=12] node[fl,right]{2} (B);
+\draw[->] (B) to[bend left=12] node[fl,above]{2} (C);
+\draw[->] (C) to[bend left=12] node[fl,below]{8} (B);
+\draw[->] (C) to[bend left=12] node[fl,above right]{1} (F);
+\draw[->] (F) to[bend left=12] node[fl,below left]{8} (C);
+\draw[->] (C) -- node[fl,right]{7} (E);
+\draw[->] (E) -- node[fl,right,pos=0.35]{4} (B);
+\draw[->] (E) to[bend right=12] node[fl,above]{2} (D);
+\draw[->] (D) to[bend right=12] node[fl,below]{10} (E);
+\draw[->] (F) to[bend right=12] node[fl,above left]{2} (E);
+\draw[->] (E) to[bend right=12] node[fl,below right]{6} (F);
+\end{tikzpicture}
+\end{center}
+
+2）增广路径，不是唯一的：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=0.72,every node/.append style={transform shape}]
+\FlowNodes
+\draw[aug] (A.center) -- (D.center) -- (E.center) -- (F.center);
+\draw[->] (A) to[bend left=12] node[fl,above left]{4} (B);
+\draw[->] (B) to[bend left=12] node[fl,below right]{10} (A);
+\draw[->] (A) -- node[fl,below left]{11} (D);
+\draw[->] (B) to[bend right=12] node[fl,left]{5} (D);
+\draw[->] (D) to[bend right=12] node[fl,right]{2} (B);
+\draw[->] (B) to[bend left=12] node[fl,above]{2} (C);
+\draw[->] (C) to[bend left=12] node[fl,below]{8} (B);
+\draw[->] (C) to[bend left=12] node[fl,above right]{1} (F);
+\draw[->] (F) to[bend left=12] node[fl,below left]{8} (C);
+\draw[->] (C) -- node[fl,right]{7} (E);
+\draw[->] (E) -- node[fl,right,pos=0.35]{4} (B);
+\draw[->] (E) to[bend right=12] node[fl,above]{2} (D);
+\draw[->] (D) to[bend right=12] node[fl,below]{10} (E);
+\draw[->] (F) to[bend right=12] node[fl,above left]{2} (E);
+\draw[->] (E) to[bend right=12] node[fl,below right]{6} (F);
+\end{tikzpicture}\quad
+\FlowGraph{10/14}{6/11}{8/10}{2/7}{4}{7}{8/12}{8/9}{8/8}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=0.72,every node/.append style={transform shape}]
+\FlowNodes
+\draw[aug] (A.center) -- (B.center) -- (C.center) -- (F.center);
+\draw[->] (A) to[bend left=12] node[fl,above left]{4} (B);
+\draw[->] (B) to[bend left=12] node[fl,below right]{10} (A);
+\draw[->] (D) to[bend right=12] node[fl,above right]{5} (A);
+\draw[->] (A) to[bend right=12] node[fl,below left]{6} (D);
+\draw[->] (B) to[bend right=12] node[fl,left]{5} (D);
+\draw[->] (D) to[bend right=12] node[fl,right]{2} (B);
+\draw[->] (B) to[bend left=12] node[fl,above]{2} (C);
+\draw[->] (C) to[bend left=12] node[fl,below]{8} (B);
+\draw[->] (C) to[bend left=12] node[fl,above right]{1} (F);
+\draw[->] (F) to[bend left=12] node[fl,below left]{8} (C);
+\draw[->] (C) -- node[fl,right]{7} (E);
+\draw[->] (E) -- node[fl,right,pos=0.35]{4} (B);
+\draw[->] (E) to[bend right=12] node[fl,above]{8} (D);
+\draw[->] (D) to[bend right=12] node[fl,below]{4} (E);
+\draw[->] (F) -- node[fl,below right]{8} (E);
+\end{tikzpicture}\quad
+\FlowGraph{11/14}{6/11}{9/10}{2/7}{4}{7}{8/12}{9/9}{8/8}
+\end{center}
+\ExamErrata{第二张残存网络图中 $A$、$D$ 间两边的标注与流 6/11 不符：应为 $A\to D$ 残存容量 5、$D\to A$ 为 6}
+\end{examans}
+\item
+\begin{examq}
+给定一个无向图 $G=(V,E)$，假设其所有边的权重各不相同。我们定义一个第二小生成树：假设 $\mathscr{T}$ 是图 $G$ 的所有生成树的集合，$T$ 是图 $G$ 的最小生成树，那么图 $G$ 的第二小生成树 $T_2$ 满足 $w(T_2)=\min_{T'\in\mathscr{T}-T}w(T')$，其中 $w(T')$ 代表了生成树 $T'$ 的权重之和。
+
+（1）请给出一个例子，说明第二小生成树不是唯一的。
+
+（2）请证明，存在边 $(u,v)\in T$ 和边 $(x,y)\notin T$ 满足 $T-(u,v)+(x,y)$ 是图 $G$ 的一棵第二小生成树。
+\end{examq}
+\end{enumerate}
+
+\section*{四、附加题}
+（根据题目要求写出解答过程；每题 10 分，共 10 分）
+\begin{enumerate}
+\item
+\begin{examq}
+\ExamNote{原卷此处未印题干，仅给出解答}
+\end{examq}
+\begin{examans}
+算法：选择任意一个点到集合 $S$ 中。之后当集合 $S$ 中的元素个数小于 $k$ 时，计算所有点到集合 $S$ 的距离，并将距离最远的点添加到集合 $S$ 中。当集合 $S$ 中元素个数为 $k$ 时算法结束。
+
+时间复杂度：$O(n^3)$
+
+近似比：2
+
+证明：对于最优的聚类中心集合，设他的半径为 $r^*$，可以将他们按照所选的聚类中心集合划分为 $k$ 个类别。那么同一类别中的点，距离不会超过 $2r^*$。如果我们寻找的 $k$ 个点属于上述不同的类别，那么所有点距离他们的距离不会超过 $2r^*$。如果我们找到的点中有属于同一类别的两个点，这两个点之间的距离不会超过 $2r^*$，这也就意味着所有点距离我们所选的聚类中心集合不会超过 $2r^*$ 的距离。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.2cm,xmin=0,xmax=8,ymin=0,ymax=6,grid=major,
+  xtick={0,...,8},ytick={0,...,6},tick label style={font=\scriptsize}]
+\addplot[black,thick,mark=o,mark options={blue,thick,scale=1.1}] coordinates
+  {(0,6) (2,3) (5,4) (7,5) (8,2) (6,1) (1,0) (0,6)};
+\end{axis}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.2cm,xmin=0,xmax=8,ymin=0,ymax=6,grid=major,
+  xtick={0,...,8},ytick={0,...,6},tick label style={font=\scriptsize}]
+\addplot[black,thick,mark=o,mark options={blue,thick,scale=1.1}] coordinates
+  {(0,6) (5,4) (7,5) (8,2) (6,1) (2,3) (1,0) (0,6)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ExamNote{原卷在此附上面两图，未说明其对应的题目}
+\end{examans}
+\item
+\begin{examq}
+\ExamNote{原卷此处未印题干，仅给出解答}
+\end{examq}
+\begin{examans}
+算法设计（2）将 $m$ 个路口依次编号为 $1,2,\dots,m$，第 $k$ 次寻找时，依次在每条路上前进 $2^{k-1}$ 的距离，在前进过程中找到宝藏则算法终止，若未找到宝藏，则原路返回，并从路口进入下一条道路，直到 $m$ 条道路全部寻找结束。第 $k$ 次寻找若未找到宝藏，则开始进行第 $k+1$ 次寻找。所需要的路程最多是 $8m$\ExamErrata{疑为 $8mx$，即竞争比为 $8m$}。
+\end{examans}
+\end{enumerate}
+\end{document}

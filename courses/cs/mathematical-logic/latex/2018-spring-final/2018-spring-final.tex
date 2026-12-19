@@ -1,0 +1,270 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期数理逻辑期末试卷（回忆版）}
+
+\begin{center}\small 说明：题目据两份学生回忆稿整理；“解答”取自其中一份整理稿的笔记（并非官方参考答案），照录其内容，部分题目无解答。\end{center}
+
+\section*{一、判断题（每题 3 分，共 24 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+$(p\to q)\to((r\to\neg p)\to(r\to\neg q))$ 是重言式。
+\ExamRecallNote{另一份回忆稿此处写作 $p\to q\to((r\to\neg p)\to(r\to\neg q))$，缺少前件外层括号。}
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+“所有的自然数是整数”不能在 $L$ 中表达，但能在 $K$ 中较好地表达。
+\end{examq}
+\begin{examans}
+$\checkmark$
+\end{examans}
+\item
+\begin{examq}
+$\varGamma$ 的一个正规模型不一定把 $\approx$ 解释为相等。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+$f(a,x_2)$ 对 $R_1^2(b,x_1)\to\forall x_1R_2^2(x_1,x_2)$ 中的 $x_2$ 是自由的。
+\end{examq}
+\begin{examans}
+$\checkmark$
+\end{examans}
+\item
+\begin{examq}
+递归函数是 $K_N$ 可表示的。
+\end{examq}
+\begin{examans}
+$\checkmark$
+\end{examans}
+\item
+\begin{examq}
+$\vdash p$ 的判定可以使用真值表方法。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+$\varGamma\vDash p$，则 $p$ 的每个模型也是 $\varGamma$ 的模型。
+\end{examq}
+\begin{examans}
+$\times$
+\end{examans}
+\item
+\begin{examq}
+\ExamRecallNote{两份回忆稿此小题均为空白，未回忆出题目。}
+\end{examq}
+\end{enumerate}
+
+\section*{二、简答题（每题 5 分，共 15 分，不超过 200 字）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+本学期你学习数理逻辑的最大收获是什么？
+\end{examq}
+\begin{examans}
+最大的收获是让自己一定程度上克服了对直觉的依赖，转而借助逻辑来考虑事情。这种品质是十分重要的。在数学发展的历史上，就有很多克服直觉而获得的新创造，甚至是推翻了原有不合理的理论。比如哥德尔就能够在大家都在依照自己的直觉、想要尝试去证明完备的大势之下，毅然证明出了哥德尔不完备性定理。
+\end{examans}
+\item
+\begin{examq}
+直观地解释“模型”的含义。
+\end{examq}
+\begin{examans}
+模型相当于一个给定的问题的讨论域，在这个讨论域下，前提集的内容都是成立的，那么也就能够以此为基础去进行推导，进而得到其他命题的真伪。
+\end{examans}
+\item
+\begin{examq}
+G\"odel 不完全性定理证明的主要步骤？
+\end{examq}
+\begin{examans}
+$1^\circ$ 先构造一个公式 $p(\overline{m})$，其直观理解是“它从 $K_N$ 不可证”；
+
+$2^\circ$ 证明 $\vdash p(\overline{m})$ 和 $\vdash\neg p(\overline{m})$ 都不成立；
+
+$3^\circ$ 从而得到不完备。
+\end{examans}
+\end{enumerate}
+
+\section*{三、（20 分）}
+\begin{examq}
+$\vdash p\to\neg\neg p$ 的直接证明和简化证明。
+\end{examq}
+\begin{examans}
+\textbf{直接证明：}整理稿此处贴了一张截图，标题为“双否律的直接证明\textcolor{red}{[据上下文补]}”（截图顶部被裁去一半），内容如下：
+\ExamNote{截图证明的是 $\vdash\neg\neg p\to p$，与本题所求 $\vdash p\to\neg\neg p$ 方向相反，照录。}
+{\small
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item $\neg\neg p\to((\neg\neg p\to\neg\neg p)\to\neg\neg p)$\hfill($L1$)
+\item $(\neg\neg p\to((\neg\neg p\to\neg\neg p)\to\neg\neg p))\to((\neg\neg p\to(\neg\neg p\to\neg\neg p))\to(\neg\neg p\to\neg\neg p))$\hfill($L2$)
+\item $(\neg\neg p\to(\neg\neg p\to\neg\neg p))\to(\neg\neg p\to\neg\neg p)$\hfill$MP(1)(2)$
+\item $\neg\neg p\to(\neg\neg p\to\neg\neg p)$\hfill($L1$)
+\item $\neg\neg p\to\neg\neg p$\hfill$MP(3)(4)$
+\item $\neg\neg p\to(\neg\neg\neg\neg p\to\neg\neg p)$\hfill($L1$)
+\item $(\neg\neg\neg\neg p\to\neg\neg p)\to(\neg p\to\neg\neg\neg p)$\hfill($L3$)
+\item $((\neg\neg\neg\neg p\to\neg\neg p)\to(\neg p\to\neg\neg\neg p))\to(\neg\neg p\to((\neg\neg\neg\neg p\to\neg\neg p)\to(\neg p\to\neg\neg\neg p)))$\hfill($L1$)
+\item $\neg\neg p\to((\neg\neg\neg\neg p\to\neg\neg p)\to(\neg p\to\neg\neg\neg p))$\hfill$MP(7)(8)$
+\item $(\neg\neg p\to((\neg\neg\neg\neg p\to\neg\neg p)\to(\neg p\to\neg\neg\neg p)))\to((\neg\neg p\to(\neg\neg\neg\neg p\to\neg\neg p))\to(\neg\neg p\to(\neg p\to\neg\neg\neg p)))$\hfill($L2$)
+\item $(\neg\neg p\to(\neg\neg\neg\neg p\to\neg\neg p))\to(\neg\neg p\to(\neg p\to\neg\neg\neg p))$\hfill$MP(9)(10)$
+\item $\neg\neg p\to(\neg\neg\neg\neg p\to\neg\neg p)$\hfill($L1$)
+\item $\neg\neg p\to(\neg p\to\neg\neg\neg p)$\hfill$MP(11)(12)$
+\item $(\neg p\to\neg\neg\neg p)\to(\neg\neg p\to p)$\hfill($L3$)
+\item $((\neg p\to\neg\neg\neg p)\to(\neg\neg p\to p))\to(\neg\neg p\to((\neg p\to\neg\neg\neg p)\to(\neg\neg p\to p)))$\hfill($L1$)
+\item $\neg\neg p\to((\neg p\to\neg\neg\neg p)\to(\neg\neg p\to p))$\hfill$MP(14)(15)$
+\item $(\neg\neg p\to((\neg p\to\neg\neg\neg p)\to(\neg\neg p\to p)))\to((\neg\neg p\to(\neg p\to\neg\neg\neg p))\to(\neg\neg p\to(\neg\neg p\to p)))$\hfill($L2$)
+\item $(\neg\neg p\to(\neg p\to\neg\neg\neg p))\to(\neg\neg p\to(\neg\neg p\to p))$\hfill$MP(16)(17)$
+\item $\neg\neg p\to(\neg\neg p\to p)$\hfill$MP(13)(18)$
+\item $(\neg\neg p\to(\neg\neg p\to p))\to((\neg\neg p\to\neg\neg p)\to(\neg\neg p\to p))$\hfill($L2$)
+\item $(\neg\neg p\to\neg\neg p)\to(\neg\neg p\to p)$\hfill$MP(19)(20)$
+\item $\neg\neg p\to p$\hfill$MP(5)(21)$
+\end{enumerate}
+}
+
+\textbf{简化证明：}整理稿原文仅为“课本 $P_{26}$”。
+\end{examans}
+
+\section*{四、（15 分）}
+\begin{examq}
+$\vdash\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2\forall x_1R_1^2(x_1,x_2)$ 是否正确？证明你的结论。
+\end{examq}
+\begin{examans}
+设 $M=\{N,\varnothing,\{\ge\}\}$，$I$ 把 $x_2$ 指派成 $0$，那么 $I(\forall x_1R_1^2(x_1,x_2))=t$，但 $I(\neg\exists x_2\forall x_1R_1^2(x_1,x_2))=f$，从而
+\[
+\nvDash\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2\forall x_1R_1^2(x_1,x_2),
+\]
+也就是
+\[
+\nvdash\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2\forall x_1R_1^2(x_1,x_2).
+\]
+\end{examans}
+
+\section*{五、（12 分）}
+\begin{examq}
+将公式 $(\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2R_1^1(x_2))\to\forall x_1\forall x_2R_2^2(x_1,x_2)$ 化为前束合取范式。
+\end{examq}
+\begin{examans}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $(\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2R_1^1(x_2))\to\forall x_3\forall x_4R_2^2(x_3,x_4)$
+\item $\forall x_3\forall x_4((\forall x_1R_1^2(x_1,x_2)\to\neg\exists x_2R_1^1(x_2))\to R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4((\forall x_1R_1^2(x_1,x_2)\to\forall x_2\neg R_1^1(x_2))\to R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4((\exists x_1(R_1^2(x_1,x_2)\to\forall x_2\neg R_1^1(x_2)))\to R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4\forall x_1((\forall x_5(R_1^2(x_1,x_2)\to\neg R_1^1(x_5)))\to R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4\forall x_1\exists x_5((R_1^2(x_1,x_2)\to\neg R_1^1(x_5))\to R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4\forall x_1\exists x_5(\neg(\neg R_1^2(x_1,x_2)\vee\neg R_1^1(x_5))\vee R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4\forall x_1\exists x_5((R_1^2(x_1,x_2)\wedge R_1^1(x_5))\vee R_2^2(x_3,x_4))$
+\item $\forall x_3\forall x_4\forall x_1\exists x_5((R_1^2(x_1,x_2)\vee R_2^2(x_3,x_4))\wedge(R_1^1(x_5)\vee R_2^2(x_3,x_4)))$
+\end{enumerate}
+\end{examans}
+
+\section*{六、（14 分）}
+\begin{examq}
+$\varGamma$ 是公式集，其中的公式都形如 $p(a_1,a_2)$，直观解释为 $a_1$ 是 $a_2$ 的父母，谓词 $A(a_1,a_2)$ 的直观解释为 $a_1$ 是 $a_2$ 的祖先，且有
+\[
+\varGamma\cup\{A(x_1,x_2)\leftrightarrow p(x_1,x_2)\}\vdash A(a_1,a_2)
+\]
+试写出 $p(x_1,x_2)$ 在一阶逻辑中的形式。
+\end{examq}
+\end{document}

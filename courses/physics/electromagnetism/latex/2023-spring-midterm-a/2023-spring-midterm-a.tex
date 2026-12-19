@@ -1,0 +1,246 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2023 年春季学期电磁学（A）期中试卷}
+
+\section*{一、重叠带电球的运动与静电能}
+\begin{examq}
+某电中性球体由均匀带正电的实心球核与均匀带负电的电子球（初始时二者完全重叠）构成。$t=0$ 时刻，在外电场作用下，负电电子球整体发生位移（位移矢量为 $-\bm\delta_0$），球体半径为 $R$，且满足 $\delta_0\ll R$；已知负电电子球中电子数密度为 $n$，单个电子质量为 $m$，且正电实心球核始终保持静止。撤去外电场后，求解以下问题：
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[-{Stealth}] (-2.4,0) -- (2.8,0) node[below right] {$x$};
+\draw[-{Stealth}] (0,-2.2) -- (0,2.3) node[left] {$y$};
+\fill[red!15] (0,0) circle (1.55);
+\draw[red!80!black, thick] (0,0) circle (1.55);
+\fill[blue!12] (-0.65,0) circle (1.55);
+\draw[blue, thick, dashed] (-0.65,0) circle (1.55);
+\fill (0,0) circle (1.2pt) node[above=3pt] {$O_+$};
+\fill (-0.65,0) circle (1.2pt) node[above=3pt] {$O_-$};
+\node[blue] at (-1.05,-0.05) {$-\rho$};
+\node[red!80!black] at (1.25,0) {$+\rho$};
+\draw[-{Stealth}, very thick] (-0.05,-0.3) -- (-0.65,-0.3);
+\node at (-0.35,-0.6) {$-\bm\delta_0$};
+\foreach \y in {-1.05,-0.35,0.35,1.05} \draw[gray, -{Stealth}] (2.0,\y) -- (2.7,\y);
+\node[gray] at (2.3,1.55) {$\bm E_{\mathrm{ext}}$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 求单个电子的位移随时间的变化规律 $\bm\delta=\bm\delta(t)$；
+\item 求由位移 $\bm\delta$ 引起的全空间静电能；
+\item 利用虚功原理求整个负电电子球所受的电场力，并推导其运动规律。
+\end{enumerate}
+\end{examq}
+
+\section*{二、介质中的镜像法应用}
+\begin{examq}
+\textbf{(1) 不接地导体球壳的镜像法}
+
+一半径为 $R$ 的不接地导体球壳，在球壳内部距球心 $d$ 处（$d<R$）放置一点电荷 $q$。试求：
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) circle (1.7);
+\draw[dashed, gray] (0,0) -- (1.85,0);
+\draw[dashed] (0,0) -- (52:2.7);
+\fill (52:2.7) circle (1.2pt) node[above right] {$P(r,\theta)$};
+\node at (52:1.0) [left=2pt] {$R$};
+\draw (0.5,0) arc[start angle=0, end angle=52, radius=0.5];
+\node at (26:0.75) {$\theta$};
+\fill (0,0) circle (1.2pt) node[below left] {$O$};
+\fill[red] (1.1,0) circle (1.6pt) node[above, black] {$q$};
+\draw[{Stealth}-{Stealth}] (0,-0.2) -- node[below] {$d$} (1.1,-0.2);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(1.\arabic*)]
+\item 球壳内、外区域的电势分布（用球坐标 $r,\theta$ 表示）；
+\item 球壳内、外区域的电场强度分布（用球坐标 $r,\theta$ 表示）；
+\item 导体球壳表面的面电荷密度分布。
+\end{enumerate}
+
+\textbf{(2) 接地球壳填充介质的镜像法}
+
+一半径为 $R$ 的接地导体球壳，球壳内部填充相对介电常数为 $\varepsilon_r$ 的均匀介质，在球壳内部距球心 $d$ 处（$d<R$）放置一点电荷 $q$。试求：
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[cyan!10] (0,0) circle (1.7);
+\draw[thick] (0,0) circle (1.7);
+\draw (0,0) -- (135:1.7);
+\node at (135:1.0) [right=1pt] {$R$};
+\draw[dashed] (0,0) -- (1.85,0);
+\draw[dashed] (0,0) -- (52:2.7);
+\fill (52:2.7) circle (1.2pt) node[above right] {$P(r,\theta)$};
+\draw (0.5,0) arc[start angle=0, end angle=52, radius=0.5];
+\node at (26:0.75) {$\theta$};
+\fill (0,0) circle (1.2pt) node[below left] {$O$};
+\fill[red] (1.1,0) circle (1.6pt) node[above, black] {$q$};
+\draw[{Stealth}-{Stealth}] (0,-0.2) -- node[below] {$d$} (1.1,-0.2);
+\draw (20:1.7) -- ++(0.55,0) -- ++(0,-0.3);
+\draw ($(20:1.7)+(0.37,-0.3)$) -- ++(0.36,0);
+\draw ($(20:1.7)+(0.43,-0.4)$) -- ++(0.24,0);
+\draw ($(20:1.7)+(0.49,-0.5)$) -- ++(0.12,0);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(2.\arabic*)]
+\item 球壳内部的电势分布与电场强度分布；
+\item 导体球壳表面的自由电荷面密度分布；
+\item 导体球壳表面的极化电荷面密度分布。
+\end{enumerate}
+\end{examq}
+
+\section*{三、球形电容器的电容、储能与漏电特性}
+\begin{examq}
+两个同心导体球壳，内球壳的半径为 $a$，外球壳的半径为 $b$，两球壳间填充相对介电常数为 $\varepsilon_r$ 的均匀电介质；初始时内球壳带电量为 $q_1$，外球壳带电量为 $q_2$。求解以下问题：
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[green!10] (0,0) circle (1.7);
+\draw (0,0) circle (1.7);
+\fill[white] (0,0) circle (0.7);
+\draw (0,0) circle (0.7);
+\foreach \a in {25,70,110,155,205,250,290,335} \draw[blue, -{Stealth}] (\a:0.95) -- (\a:1.35);
+\draw (0,0) -- (60:1.7) node[pos=0.85, right] {$b$};
+\draw (0,0) -- (-40:0.7) node[pos=0.6, above right] {$a$};
+\fill (0,0) circle (1pt);
+\node at (-0.25,-0.1) {$O$};
+\node at (0,-0.35) {$q_1$};
+\node at (0,1.3) {$\varepsilon_r$};
+\node at (0,-1.95) {$q_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 求该球形电容器系统的电容；
+\item 求该电容器系统的静电储能；
+\item 若填充的电介质存在漏电现象（电导率为 $\sigma$，相对介电常数仍为 $\varepsilon_r$），求内球壳带电量随时间的变化关系 $q_1=q_1(t)$；
+\item 求 (3) 中漏电过程中产生的总焦耳热。
+\end{enumerate}
+\end{examq}
+
+\section*{四、均匀电场中的介质球}
+\begin{examq}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\foreach \y in {-1,-0.5,0,0.5,1} {
+  \draw[gray, -{Stealth}] (-3.4,\y*1.55) -- (-2.4,\y*1.55);
+  \draw[gray, -{Stealth}] (2.4,\y*1.55) -- (3.4,\y*1.55);
+}
+\fill[orange!12] (0,0) circle (1.75);
+\draw[thick] (0,0) circle (1.75);
+\draw[dashed, gray] (-3.5,0) -- (3.5,0);
+\draw (0,0) -- (135:1.75) node[pos=0.5, right] {$R$};
+\draw[dashed] (0,0) -- (48:2.1);
+\fill (48:2.1) circle (1.1pt) node[above right=-2pt] {$P(r,\theta)$};
+\draw (0.4,0) arc[start angle=0, end angle=48, radius=0.4];
+\node at (24:0.6) {$\theta$};
+\fill (0,0) circle (1.1pt);
+\node at (-0.2,-0.3) {$O$};
+\foreach \y in {0.8,0.25,-0.3,-0.85} \node[red] at (1.5,\y) {$+$};
+\foreach \y in {0.8,0.25,-0.3,-0.85} \node[blue] at (-1.5,\y) {$-$};
+\node at (-2.9,-0.5) {$\varepsilon_{r1}$};
+\node at (0,-0.9) {$\varepsilon_{r2}$};
+\node[gray] at (3.3,1.95) {$\bm E_0$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 无限大均匀介质（相对介电常数为 $\varepsilon_{r1}$）中存在初始均匀电场 $\bm E_0$，现将一半径为 $R$、相对介电常数为 $\varepsilon_{r2}$ 的均匀介质球置于该电场中，试求：全空间的电势分布与电场强度分布；介质球表面的极化电荷面密度分布。
+\item 求上述介质球的等效电偶极矩 $\bm p$。
+\item 分别讨论 $\varepsilon_{r1}=1$（介质球置于真空中）和 $\varepsilon_{r2}=1$（真空球置于介质中）两种情形下，球内、外电场强度的大小关系。
+\item 若将 (1) 中介质球表面的极化电荷面密度固定，随后撤去外电场 $\bm E_0$（此时 $\varepsilon_{r1}=1$，即介质球置于真空中），试求：全空间的电势分布与电场强度分布；球内、外的电位移矢量 $\bm D$。
+\item 求 (4) 中系统的总静电能。
+\item 在 (4) 的基础上（$\varepsilon_{r1}=1$），从介质球内部挖去一半径为 $r$（$r<R$）的同心空心球（空心区域为真空），试求：全空间的电势分布与电场强度分布；该系统的总静电能。
+\end{enumerate}
+\end{examq}
+\end{document}

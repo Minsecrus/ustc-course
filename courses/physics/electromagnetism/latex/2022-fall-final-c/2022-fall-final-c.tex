@@ -1,0 +1,626 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\grad}{\operatorname{grad}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2022 年秋季学期电磁学（C）期末试卷}
+
+\section*{一、【共 10 分】}
+\begin{examq}
+默写 Maxwell 方程组，并且证明它同时应证了电荷守恒定律。
+\end{examq}
+\begin{examans}
+\[
+\begin{cases}
+\Div\mathbf{D}=\rho, & (1)\\
+\Div\mathbf{B}\equiv 0, & (2)\\
+\curl\mathbf{E}=-\dfrac{\partial\mathbf{B}}{\partial t}, & (3)\\
+\curl\mathbf{H}=\mathbf{J}+\dfrac{\partial\mathbf{D}}{\partial t}, & (4)
+\end{cases}
+\]
+「如果没有明确说明，最好写上电磁介质中的 Maxwell 方程组」
+
+因为 $\Div\circ\curl\equiv 0$，对 (4) 的两边求散度可得
+\[
+0=\Div\left(\mathbf{J}+\frac{\partial\mathbf{D}}{\partial t}\right)=\Div\mathbf{J}+\frac{\partial(\Div\mathbf{D})}{\partial t},
+\]
+根据 (1) 可得
+\[
+\Div\mathbf{J}+\frac{\partial\rho}{\partial t}=0,
+\]
+应证了电荷守恒定律。
+\end{examans}
+
+
+\section*{二、【共 15 分】}
+\begin{examq}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw (0,0) ellipse (0.9 and 1.7);
+\draw[-{Stealth[length=6pt]}] (-0.9,0.15)--(-0.9,-0.1);
+\draw[dashed] (0,0)--(0.5,1.35);
+\node at (0.15,1.0) {$R$};
+\draw (0,0)--(2.4,0);
+\fill (0,0) circle (1.5pt);
+\fill (2.4,0) circle (1.5pt);
+\node[below] at (1.3,0) {$r$};
+\draw[-{Stealth[length=3pt]}] (0.35,0.45) arc[start angle=90,end angle=-75,x radius=0.18,y radius=0.45];
+\node at (0.32,-0.2) {\small $\omega$};
+\end{tikzpicture}\hspace{1.2cm}%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw (-2,0)--(-2,-0.45) arc[start angle=180,end angle=360,x radius=2,y radius=0.6]--(2,0);
+\draw (0,0) ellipse (2 and 0.6);
+\draw (0,0) ellipse (1.55 and 0.43);
+\draw[-{Stealth[length=7pt]}] (0,-2) -- (0,1.7);
+\node[left] at (0,1.3) {$I$};
+\fill (0,0) circle (1.3pt);
+\draw[dashed] (0,0)--(1.34,0.22) node[above,pos=0.7] {\small $r_1$};
+\draw[dashed] (0,0)--(1.3,-0.9) node[left,pos=0.75] {\small $r_2$};
+\node[left] at (-2,-0.2) {$h$};
+\end{tikzpicture}\hspace{1.2cm}%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw (0,0) ellipse (0.45 and 1.7);
+\draw[fill=white] (0.45,0) ellipse (0.45 and 1.7);
+\node at (0.5,0.2) {$A$};
+\draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}] (0,-1.85)--(0.45,-1.85);
+\node[below] at (0.22,-1.85) {$d$};
+\end{tikzpicture}
+\end{center}
+
+如左边的图所示，电子做圆周运动，其角速度为 $\omega$，半径为 $R$，电子的电荷量为 $-e$。
+
+(1) 求在轴线上，距离圆心为 $r$ 处的磁感应强度。
+
+(2) 求电子做圆周运动对应的磁矩 $\mathbf{m}$。
+
+(3) 令电子做圆周运动对应的角动量「以圆心为参考点」为 $\mathbf{L}$，证明 $\mathbf{m}=-\dfrac{e}{2m_e}\mathbf{L}$，其中 $m_e$ 是电子的质量。
+\end{examq}
+\begin{examans}
+(1) 电子运动等效的电流强度为
+\[
+I=\frac{-e}{T}=-\frac{e}{2\pi/\omega}=-\frac{e\omega}{2\pi},
+\]
+因此，在轴线上，距离圆心为 $r$ 处的磁感应强度为
+\[
+B=\frac{\mu_0IR^2}{2(R^2+r^2)^{3/2}}=-\frac{\mu_0e\omega R^2}{4\pi(R^2+r^2)^{3/2}}.
+\]
+
+(2) 电子做圆周运动对应的磁矩为
+\[
+m=I\pi R^2=-\frac12 e\omega R^2.
+\]
+
+(3) 电子做圆周运动对应的角动量「以圆心为参考点」为
+\[
+L=m_e\omega R^2,
+\]
+因此
+\[
+\mathbf{m}=-\frac{e}{2m_e}\mathbf{L}.
+\]
+\end{examans}
+
+\section*{三、【共 15 分】}
+\begin{examq}
+如中间的图所示，环形螺线管的高度为 $h$，内半径与外半径分别为 $r_1,r_2$，上面绕有 $N$ 匝线圈「图中未画出」。环形螺线管的轴线处有一根无限长直导线，通过的电流强度为 $I$。
+
+(1) 求环形螺线管内部的磁感应强度。
+
+(2) 求环形螺线管与无限长直导线之间的互感系数。
+
+(3) 求环形螺线管内部的磁场能量。
+\end{examq}
+\begin{examans}
+(1) 选取半径为 $r\ (r_1<r<r_2)$ 的环路，根据磁场的环路定理可得
+\[
+B(r)2\pi r=\mu_0I,
+\]
+因此
+\[
+B(r)=\frac{\mu_0I}{2\pi r}.
+\]
+
+(2) 环形螺线管横截面的磁通量为
+\[
+\Phi=\int_{r_1}^{r_2}B(r)h\,\mathrm{d}r=\frac{\mu_0Ih}{2\pi}\log\frac{r_2}{r_1},
+\]
+互感系数为
+\[
+M=\frac{N\Phi}{I}=\frac{\mu_0Nh}{2\pi}\log\frac{r_2}{r_1}.
+\]
+
+(3) 环形螺线管内部的磁能密度为
+\[
+u_m(r)=\frac{B(r)^2}{2\mu_0}=\frac{\mu_0I^2}{8\pi^2r^2},
+\]
+环形螺线管内部的磁场能量为
+\[
+W=\int_{r_1}^{r_2}u_m(r)2\pi rh\,\mathrm{d}r=\frac{\mu_0I^2h}{4\pi}\log\frac{r_2}{r_1}.
+\]
+\end{examans}
+
+\section*{四、【共 15 分】}
+\begin{examq}
+如右边的图所示，电容器由两块圆形导体板构成，两块导体板的面积均为 $A$，它们之间的距离为 $d$，现在让左边的导体板带上 $q=q_0\sin\omega t$ 的电荷量，其中 $q_0,\omega$ 是常数。
+
+(1) 求两块导体板之间的位移电流 $\mathbf{J}_D$。
+
+(2) 求两块导体板之间的磁感应强度。
+
+(3) 求流入电容器的功率。
+\end{examq}
+\begin{examans}
+(1) 电容器内部的电场强度为
+\[
+E=\frac{q}{\epsilon_0A}=\frac{q_0}{\epsilon_0A}\sin\omega t,
+\]
+位移电流为
+\[
+J_D=\epsilon_0\frac{\partial E}{\partial t}=\frac{q_0\omega}{A}\cos\omega t.
+\]
+
+(2) 选取半径为 $r\ (r<\sqrt{A/\pi})$ 的环路，根据 Maxwell 方程组可得
+\[
+B(r)2\pi r=\mu_0J_D\pi r^2,
+\]
+因此
+\[
+B(r)=\frac12\mu_0J_Dr=\frac{\mu_0q_0\omega r}{2A}\cos\omega t,
+\]
+
+(3) 电容器的电容为
+\[
+C=\frac{\epsilon_0A}{d},
+\]
+电容器储存的能量为
+\[
+W=\frac{q^2}{2C}=\frac{q_0^2d}{2\epsilon_0A}\sin^2\omega t,
+\]
+流入电容器的功率为
+\[
+P=\frac{\mathrm{d}W}{\mathrm{d}t}=\frac{q_0^2d\omega}{2\epsilon_0A}\sin 2\omega t.
+\]
+\end{examans}
+
+\section*{五、【共 15 分】}
+\begin{examq}
+\ExamNote{整理者注：原题目有表述问题，无法作答，整理者修改了一下题目}
+
+在真空中，可能存在磁场满足 $\curl\mathbf{B}(x,y,z,t)=a\mathbf{B}(x,y,z,t)$，$\mathbf{B}(x,y,z,t)$ 是在时刻 $t$ 时 $\mathbf{r}=(x,y,z)$ 处的磁感应强度，$a>0$。
+
+(1) 证明这样的磁场满足 Maxwell 方程组。
+
+(2) 「无法作答」请在平面直角坐标系中，构建出一种满足题目情况的磁场。
+\end{examq}
+\begin{examans}
+(1) 因为 $\Div\circ\curl\equiv 0$，对 $\curl\mathbf{B}=a\mathbf{B}$ 的两边求散度可得
+\[
+a\Div\mathbf{B}=0,
+\]
+因此
+\[
+\Div\mathbf{B}=0.
+\]
+
+(2) 根据 Maxwell 方程组
+\[
+\curl\mathbf{B}=\frac{1}{c^2}\frac{\partial\mathbf{E}}{\partial t},\qquad
+\curl\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t},
+\]
+「在真空中，电流密度 $\mathbf{J}\equiv 0$」
+
+因此
+\[
+a\mathbf{B}=\frac{1}{c^2}\frac{\partial\mathbf{E}}{\partial t},
+\]
+两边求旋度得
+\[
+a\curl\mathbf{B}=\frac{1}{c^2}\curl\left(\frac{\partial\mathbf{E}}{\partial t}\right)=\frac{1}{c^2}\frac{\partial(\curl\mathbf{E})}{\partial t}=-\frac{1}{c^2}\frac{\partial^2\mathbf{B}}{\partial t^2},
+\]
+因此
+\[
+a^2\mathbf{B}=-\frac{1}{c^2}\frac{\partial^2\mathbf{B}}{\partial t^2},
+\]
+令 $\mathbf{B}(x,y,z,t)=\mathbf{F}(x,y,z)g(t)$，其中 $\mathbf{F}(x,y,z)\neq 0$，可得
+\[
+a^2\mathbf{F}(x,y,z)g(t)=-\frac{1}{c^2}\mathbf{F}(x,y,z)g''(t),
+\]
+\[
+g''(t)+(ac)^2g(t)=0,
+\]
+\[
+g(t)=C_1\e^{\ii act}+C_2\e^{-\ii act},
+\]
+其中 $C_1,C_2$ 均为常数。
+
+令
+\[
+g(t)=\e^{-\ii act},
+\]
+因为 $\curl\mathbf{B}=a\mathbf{B}$，$\Div\mathbf{B}=0$，所以
+\[
+\curl\mathbf{F}=a\mathbf{F},\qquad \Div\mathbf{F}=0,
+\]
+而 $\curl\circ\curl=\grad\circ\Div-\Delta$，对 $\curl\mathbf{F}=a\mathbf{F}$ 的两边求旋度可得
+\[
+\grad\circ\Div\mathbf{F}-\Delta\mathbf{F}=a\curl\mathbf{F},
+\]
+因此
+\[
+-\Delta\mathbf{F}=a\curl\mathbf{F}=a^2\mathbf{F},\qquad \Delta\mathbf{F}+a^2\mathbf{F}=0,
+\]
+令 $\mathbf{F}=(F_1,F_2,F_3)$，可得
+\[
+\begin{cases}
+\Delta F_1+a^2F_1=0,\\
+\Delta F_2+a^2F_2=0,\\
+\Delta F_3+a^2F_3=0,
+\end{cases}
+\]
+可得
+\[
+\begin{cases}
+F_1=F_{10}\e^{\ii a_{11}x}\e^{\ii a_{12}y}\e^{\ii a_{13}z},\\
+F_2=F_{20}\e^{\ii a_{21}x}\e^{\ii a_{22}y}\e^{\ii a_{23}z},\\
+F_3=F_{30}\e^{\ii a_{31}x}\e^{\ii a_{32}y}\e^{\ii a_{33}z},
+\end{cases}
+\]
+其中 $F_{10},F_{20},F_{30},a_{11},\dots,a_{33}$ 均为常数，并且满足
+\[
+\begin{cases}
+a_{11}^2+a_{12}^2+a_{13}^2=a^2,\\
+a_{21}^2+a_{22}^2+a_{23}^2=a^2,\\
+a_{31}^2+a_{32}^2+a_{33}^2=a^2,
+\end{cases}
+\]
+代入 $\curl\mathbf{F}=a\mathbf{F}$，可得
+\[
+\begin{cases}
+a_{11}=a_{21}=a_{31},\\
+a_{12}=a_{22}=a_{32},\\
+a_{13}=a_{23}=a_{33},
+\end{cases}
+\]
+否则指数项无法抵消。令这三行分别等于 $a_1,a_2,a_3$，因此
+\[
+a_1^2+a_2^2+a_3^2=a^2,
+\]
+$F_1,F_2,F_3$ 可以化为
+\[
+\begin{cases}
+F_1=F_{10}\e^{\ii a_1x}\e^{\ii a_2y}\e^{\ii a_3z},\\
+F_2=F_{20}\e^{\ii a_1x}\e^{\ii a_2y}\e^{\ii a_3z},\\
+F_3=F_{30}\e^{\ii a_1x}\e^{\ii a_2y}\e^{\ii a_3z},
+\end{cases}
+\]
+代入 $\curl\mathbf{F}=a\mathbf{F}$，可得
+\[
+\begin{cases}
+\ii(a_2F_{30}-a_3F_{20})=aF_{10},\\
+\ii(a_3F_{10}-a_1F_{30})=aF_{20},\\
+\ii(a_1F_{20}-a_2F_{10})=aF_{30},
+\end{cases}
+\]
+为了简化计算，令
+\[
+a_1=a_2=a_3=\frac{a}{\sqrt3},
+\]
+可得
+\[
+\begin{cases}
+\ii(F_{30}-F_{20})=\sqrt3F_{10},\\
+\ii(F_{10}-F_{30})=\sqrt3F_{20},\\
+\ii(F_{20}-F_{10})=\sqrt3F_{30},
+\end{cases}
+\]
+可得
+\[
+\begin{cases}
+F_{10}=A,\\
+F_{20}=A\e^{2\pi\ii/3},\\
+F_{30}=A\e^{4\pi\ii/3},
+\end{cases}
+\]
+其中 $A$ 是一个常数。因此
+\[
+\begin{cases}
+F_1=A\e^{\ii a(x+y+z)/\sqrt3},\\
+F_2=A\e^{2\pi\ii/3}\e^{\ii a(x+y+z)/\sqrt3},\\
+F_3=A\e^{4\pi\ii/3}\e^{\ii a(x+y+z)/\sqrt3},
+\end{cases}
+\]
+代入 $\mathbf{B}(x,y,z,t)=\mathbf{F}(x,y,z)g(t)$，可得
+\[
+\begin{cases}
+B_1=A\e^{\ii a((x+y+z)/\sqrt3-ct)},\\
+B_2=A\e^{2\pi\ii/3}\e^{\ii a((x+y+z)/\sqrt3-ct)},\\
+B_3=A\e^{4\pi\ii/3}\e^{\ii a((x+y+z)/\sqrt3-ct)},
+\end{cases}
+\]
+这个是方程 $\curl\mathbf{B}=a\mathbf{B}$ 其中一个解。
+\end{examans}
+
+\section*{六、【共 15 分】}
+\begin{examq}
+如图所示，导体球壳的半径为 $R$，北极点与南极点均连接一根无限长直导线，电流从南极点连接的无限长直导线流入，从北极点连接的无限长直导线流出。
+
+(1) 求球壳上任意一点的电流密度。
+
+(2) 求赤道面上任意一点附近的磁感应强度。
+
+(3) 已知球内部的磁感应强度处处为 $0$。根据边界条件，求球面上任意一点附近的磁感应强度。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>={Stealth[length=5pt]}]
+\draw (0,0) circle (1.6);
+\draw (0,1.6) arc[start angle=90,end angle=270,x radius=0.75,y radius=1.6];
+\draw (0,1.6) arc[start angle=90,end angle=-90,x radius=0.75,y radius=1.6];
+\draw[dashed] (1.6,0) arc[start angle=0,end angle=180,x radius=1.6,y radius=0.3];
+\draw (-1.6,0) arc[start angle=180,end angle=360,x radius=1.6,y radius=0.3];
+\draw[->] (0,-2.2)--(0,-1.75);
+\draw (0,-1.75)--(0,2.2);
+\draw[->] (0,1.6)--(0,2.05);
+\node[left] at (-0.05,1.95) {\small $I$};
+\node[left] at (-0.05,-1.95) {\small $I$};
+\fill (0,1.6) circle (1.3pt) node[above right] {\scriptsize 北极点};
+\fill (0,-1.6) circle (1.3pt) node[below right] {\scriptsize 南极点};
+\node[below right] at (0,-0.3) {\scriptsize 赤道面};
+\foreach \x/\y in {-1.6/0.05,1.6/0.05,-0.75/-0.2,0.75/-0.2} \draw[->] (\x,\y-0.1)--(\x,\y+0.02);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+令 $U=(0,\pi)\times(0,2\pi)\subseteq\R^2$，定义映射 $X:U\to\R^3$ 满足
+\[
+X(\phi,\theta)=R(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),
+\]
+$X$ 是浸入。因此，球上的任意一点都可以用两个变量 $(\phi,\theta)$ 表示，如图所示。
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>={Stealth[length=4pt]}]
+\draw (0,0) circle (1.6);
+\draw[dashed] (1.6,0) arc[start angle=0,end angle=180,x radius=1.6,y radius=0.3];
+\draw (-1.6,0) arc[start angle=180,end angle=360,x radius=1.6,y radius=0.3];
+\draw[->] (0,0)--(0,2.1);
+\draw[->] (0,0)--(1.9,-0.05);
+\draw[->] (0,0)--(-1.5,-1.1);
+\fill (0,0) circle (1.3pt);
+\fill (0.75,0.85) circle (1.3pt) node[above] {\scriptsize $(\phi,\theta)$};
+\draw[dashed] (0,0)--(0.75,0.85);
+\draw[dashed] (0.75,0.85)--(0.75,-0.2);
+\draw[dashed] (0,0)--(0.75,-0.2);
+\fill (0.75,-0.2) circle (1.3pt);
+\draw (0,0.4) arc[start angle=90,end angle=48,radius=0.4];
+\node at (0.12,0.58) {\scriptsize $\phi$};
+\draw (-0.12,-0.25) arc[start angle=245,end angle=330,radius=0.28];
+\node at (0.0,-0.45) {\scriptsize $\theta$};
+\end{tikzpicture}
+\end{center}
+
+(1) 选取区域
+\[
+A=\{(\phi,\theta):\phi\equiv\phi_0,\ \theta\in(0,2\pi)\}\subseteq U,
+\]
+$X(A)$ 的长度为
+\[
+L(A)=2\pi R\sin\phi_0,
+\]
+因此，$X(\phi_0,\theta)$ 的电流密度为
+\[
+J(\phi_0,\theta)=\frac{I}{L(A)}=\frac{I}{2\pi R\sin\phi_0}.
+\]
+
+(2) 原解答直接认为赤道面附近的磁感应强度没有 $z$ 方向分量，根据环路定理
+\[
+B\,2\pi R=\mu_0I,\qquad B=\frac{\mu_0I}{2\pi R}.
+\]
+
+(3) 定义 $\hat\phi$ 方向为 $\phi$ 增大的方向，$\hat\theta$ 方向为 $\theta$ 增大的方向，1 记为导体外部，2 记为导体内部。
+
+因为 $\Div\mathbf{B}\equiv 0$，所以在边界两侧，$B_1^\perp=B_2^\perp$，所以 $B_1^\perp\equiv 0$，只需要考虑平行于球面的分量。
+
+因为 $\curl\mathbf{B}=\mu_0\mathbf{J}$「此题与位移电流无关」，所以在边界两侧，$B_1^\top-B_2^\top=\mu_0J$，其中 $J$ 是面电流密度垂直于纸面的分量，所以 $B_1^\top=\mu_0J$。
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=4pt]},font=\small]
+\foreach \s/\lab/\dir/\cross in {0/\phi/\phi/0,6.2/\theta/\theta/1}{
+\begin{scope}[xshift=\s cm]
+\fill[gray!35] (0,-1.6) rectangle (5,0);
+\draw (0,0)--(5,0);
+\node at (2.5,1.0) {导体外部};
+\node at (2.5,-0.9) {导体内部};
+\draw (1.2,-0.25) rectangle (3.7,0.25);
+\draw[->] (3.0,0.25)--(2.4,0.25);
+\draw[->] (1.9,-0.25)--(2.5,-0.25);
+\node at (1.25,0.45) {$\gamma$};
+\node at (3.35,-0.1) {\scriptsize $I$};
+\draw[->] (3.9,0.12)--(4.8,0.12) node[above left=0pt and 2pt] {$B_{1\lab}$};
+\draw[->] (3.9,-0.12)--(4.8,-0.12) node[below left=1pt and -6pt] {$B_2=0$};
+\draw[->] (4.0,1.4)--(4.6,1.4) node[above left] {$\hat{\dir}$};
+\ifnum\cross=1 \foreach \x in {1.5,1.75,...,3.3} \node at (\x,-0.12) {\scriptsize$\otimes$}; \else \draw[->] (2.9,-0.12)--(1.9,-0.12); \fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\ExamNote{原解答注：图片标注有误，应该是“球壳外部”“球壳内部”}
+
+如左图所示，因为面电流密度垂直于纸面的分量为 $0$，可以得出在导体外部，磁感应强度在 $\hat\phi$ 方向的分量为 $0$，即
+\[
+B_1^\phi\equiv 0,
+\]
+如右图所示，因为面电流密度垂直于纸面的分量为 $J=\dfrac{I}{2\pi R\sin\phi}$，可以得出在导体外部，磁感应强度在 $\hat\theta$ 方向的分量为 $\mu_0J$，即
+\[
+B_1^\theta=\mu_0J=\frac{\mu_0I}{2\pi R\sin\phi},
+\]
+因此，$X(\phi,\theta)$ 附近的磁感应强度为
+\[
+B(\phi,\theta)=\sqrt{(B_1^\phi)^2+(B_1^\theta)^2}=\frac{\mu_0I}{2\pi R\sin\phi}.
+\]
+\end{examans}
+
+\section*{七、【共 15 分】}
+\begin{examq}
+圆盘的半径为 $a$，厚度为 $d$。部分区域有磁场分布，方向垂直于圆盘，大小为
+\[
+B=\begin{cases}
+B_0+\lambda t, & 0\le r<R,\\
+0, & R\le r\le a,
+\end{cases}
+\]
+其中 $r$ 是圆盘上的任意一点与圆心之间的距离，$R$ 是常数，$R<a$。
+
+(1) 如果圆盘是导体，求圆盘上任意一点的电场强度。
+
+(2) 如果圆盘是导体，电导率为 $\sigma$，求圆盘耗散的焦耳热总功率。
+
+(3) 如果圆盘是绝缘体，并均匀分布电荷，其中电荷密度为 $\rho$，圆盘的质量为 $m$，求圆盘在任意时刻 $t_0$ 的角速度。
+\end{examq}
+\begin{examans}
+(1) 根据电磁感应定律可得
+
+I. 当 $0\le r<R$ 时
+\[
+E(r)2\pi r=-\frac{\partial B}{\partial t}\pi r^2,\qquad E(r)=-\frac r2\lambda,
+\]
+
+II. 当 $R\le r\le a$ 时
+\[
+E(r)2\pi r=-\frac{\partial B}{\partial t}\pi R^2,\qquad E(r)=-\frac{R^2}{2r}\lambda.
+\]
+
+(2) 焦耳热功率密度为
+\[
+p=\frac{J^2}{\sigma}=\sigma E^2,
+\]
+圆盘耗散的焦耳热总功率为
+\[
+\begin{aligned}
+P&=\int_0^a p(2\pi rd)\,\mathrm{d}r=2\pi\lambda^2\sigma d\left(\int_0^R\left(-\frac r2\right)^2r\,\mathrm{d}r+\int_R^a\left(-\frac{R^2}{2r}\right)^2r\,\mathrm{d}r\right)\\
+&=\frac18\pi\lambda^2\sigma R^4d\left(1+4\log\frac aR\right).
+\end{aligned}
+\]
+
+(3) 内半径与外半径分别为 $r,r+\mathrm{d}r$ 的圆环带电量为
+\[
+\mathrm{d}q=\rho(2\pi rd)\,\mathrm{d}r,
+\]
+受到的电场力力矩为
+\[
+\mathrm{d}\tau=rE\,\mathrm{d}q=\begin{cases}
+-(\pi\rho\lambda d)r^3\,\mathrm{d}r, & 0\le r<R,\\
+-(\pi\rho\lambda R^2d)r\,\mathrm{d}r, & R\le r\le a,
+\end{cases}
+\]
+圆盘受到的总力矩为
+\[
+\tau=\int_0^R-(\pi\rho\lambda d)r^3\,\mathrm{d}r+\int_R^a-(\pi\rho\lambda dR^2)r\,\mathrm{d}r=-\frac14\pi\rho\lambda R^2d(2a^2-R^2),
+\]
+圆盘的转动惯量为
+\[
+I=\frac12ma^2,
+\]
+因此，圆盘的角加速度为
+\[
+\dot\omega=\frac{\tau}{I}=\left(\frac{R^2}{2a^2}-1\right)\frac{\pi\rho\lambda R^2d}{m},
+\]
+圆盘在任意时刻 $t_0$ 的角速度为
+\[
+\omega=\dot\omega t_0=\left(\frac{R^2}{2a^2}-1\right)\frac{\pi\rho\lambda R^2dt_0}{m}.
+\]
+\end{examans}
+\end{document}

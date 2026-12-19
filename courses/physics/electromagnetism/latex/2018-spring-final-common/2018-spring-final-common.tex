@@ -1,0 +1,412 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2018 年春季学期电磁学期末考试公共试题}
+
+\begin{center}
+（任意矢量 $\vec A$ 满足：$\nabla\times\left(\nabla\times\vec A\right)=\nabla\left(\nabla\cdot\vec A\right)-\nabla^2\vec A$）
+\end{center}
+
+\section*{一、公共题（共 50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（17 分）\textbf{磁镜}
+
+（1）一个半径为 $R$，电流为 $I$ 的电流圆环，求在轴线上的磁感应强度。（5 分）
+
+（2）设两个线圈各有 $N$ 匝线圈，通以相同的电流为 $I$，两个线圈的半径都为 $R$. 如果两个线圈之间的距离为 $10R$，这时两个线圈之间的磁场就形成了一个磁镜，带电粒子在磁镜中磁矩是守恒量。宇宙射线中的带电粒子在各个方向均匀进入这个磁镜中，则什么角度范围内的带电粒子进入这个磁镜后会被捕获？（6 分）
+
+（3）带电粒子在磁镜中运动，如果磁感应强度为 $B$ 处的回旋半径 $a$，证明：（6 分）
+\[
+a\sqrt{B}=\text{不变量}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-1.6,0) -- (4.2,0) node[right] {$x$};
+\foreach \x in {0,2.4} {
+  \draw[line width=3pt,red!60!black] (\x,0) ellipse (0.35 and 1.6);
+  \draw[line width=0.8pt,brown!60] (\x+0.12,0) ellipse (0.33 and 1.52);
+}
+\draw[dashed] (2.4,1.6) -- (1.2,1.6);
+\draw[<->] (1.2,0) -- node[left] {$R$} (1.2,1.6);
+\draw (0,-1.6) -- (-0.6,-2.0) -- (-1.2,-2.0);
+\draw (2.4,-1.6) -- (1.8,-2.0) -- (-0.6,-2.0);
+\draw[->] (-1.4,-2.0) -- (-1.0,-2.0);
+\node[above] at (-1.3,-2.0) {$I$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）设电流环的轴线为 $x$ 轴，在圆环上取一段圆弧，则该电流元在轴线上的磁感应强度为：
+\[
+dB=\frac{\mu_0}{4\pi}\frac{IRd\varphi}{r^2}=\frac{\mu_0}{4\pi}\frac{IRd\varphi}{\left(R^2+x^2\right)}
+\]
+方向垂直于 $r$ 方向，整个电流环在该点叠加的磁感应强度沿 $x$ 轴方向，所以
+\[
+B=\int_0^{2\pi}\frac{\mu_0}{4\pi}\frac{IRd\varphi}{\left(R^2+x^2\right)}\sin\theta
+=\int_0^{2\pi}\frac{\mu_0}{4\pi}\frac{IR^2d\varphi}{\left(R^2+x^2\right)^{3/2}}
+=\frac{\mu_0}{2}\frac{IR^2}{\left(R^2+x^2\right)^{3/2}}
+\]
+
+（2）载流 $N$ 匝圆线圈（位于坐标原点）在轴线上某点的磁感应强度为：
+\[
+B_x=\frac{\mu_0}{2}\frac{NIR^2}{\left(R^2+x^2\right)^{3/2}}
+\]
+坐标原点取在两个线圈的中心处，假设两个线圈中心距离为 $d$，则两组线圈叠加的磁场为：
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-3,0) -- (4.3,0) node[below right] {$x$};
+\draw[line width=2pt,blue!60] (-1.5,-1.3) -- (-1.5,1.3);
+\draw[line width=2pt,blue!60] (1.5,-1.3) -- (1.5,1.3);
+\node[above] at (-1.5,1.35) {\textbf{线圈 I}};
+\node[above] at (1.5,1.35) {\textbf{线圈 II}};
+\draw[<->] (-1.5,0.9) -- node[above] {$d$} (1.5,0.9);
+\fill (0,0) circle (0.06) node[below left] {$O$};
+\fill[red] (0.5,0) circle (0.06) node[above,red] {$P$};
+\draw[<->,blue!70] (0,-0.25) -- node[below,black] {$x$} (0.5,-0.25);
+\draw[<->] (0.5,-0.25) -- node[above,font=\small] {$d/2-x$} (1.5,-0.25);
+\draw[<->] (-1.5,-0.7) -- node[below] {$d/2+x$} (0.5,-0.7);
+\end{tikzpicture}
+\end{center}
+\[
+B_x=\frac{\mu_0}{2}\frac{NIR^2}{\left(R^2+\left(\dfrac d2+x\right)^2\right)^{3/2}}
++\frac{\mu_0}{2}\frac{NIR^2}{\left(R^2+\left(\dfrac d2-x\right)^2\right)^{3/2}}
+\]
+如果两个线圈之间的距离为 $10R$，则每个线圈中心处的磁场为最大，其值为
+\[
+\begin{aligned}
+B_{\max}&=\frac{\mu_0}{2}\frac{NIR^2}{\left(R^2+\left(5R+5R\right)^2\right)^{3/2}}
++\frac{\mu_0}{2}\frac{NIR^2}{\left(R^2+\left(5R-5R\right)^2\right)^{3/2}}\\
+&=\frac{\mu_0}{2}\frac{NIR^2}{\left(101R^2\right)^{3/2}}+\frac{\mu_0}{2}\frac{NI}{R}
+\approx\frac{\mu_0}{2}\frac{NI}{1000R}+\frac{\mu_0}{2}\frac{NI}{R}
+\approx\frac{\mu_0}{2}\frac{NI}{R}
+\end{aligned}
+\]
+中心处磁场为最小，其值为：
+\[
+B_{\min}=\frac{\mu_0}{2}\frac{NIR^2}{\left(26R^2\right)^{3/2}}+\frac{\mu_0}{2}\frac{NIR^2}{\left(26R^2\right)^{3/2}}
+=\frac{\mu_0NI}{\sqrt{17576}\,R}\approx0.0075\frac{\mu_0NI}{R}
+\]
+带电粒子在磁镜中磁矩是守恒量，磁矩为
+\[
+\mu=SI=\pi R^2\frac{q}{T}=\frac12\frac{mv_\perp^2}{B}=\frac{mv^2\sin^2\theta}{2B}
+\]
+所以
+\[
+\frac{\frac12mv^2\sin^2\theta}{B_{\min}}=\frac{\frac12mv^2}{B_{\max}}
+\]
+\[
+\sin\theta=\sqrt{\frac{B_{\min}}{B_{\max}}}=\sqrt{\frac{0.0075}{0.5}}=0.1228
+\]
+\[
+\theta=7.06^\circ
+\]
+即宇宙射线中的带电粒子是以水平轴线成 $14.12^\circ$ 的左右两个锥体之外上下两个锥体内进入该磁镜时，会被磁镜捕获。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[blue!45] (0.3,2.2) -- (5.7,2.2) -- (3,1.1) -- cycle;
+\fill[blue!45] (0.3,0) -- (5.7,0) -- (3,1.1) -- cycle;
+\draw[blue!60!black] (0.3,0) rectangle (5.7,2.2);
+\draw[blue!60!black,thick,fill=white] (0,-0.1) rectangle (0.3,2.3);
+\draw[blue!60!black,thick,fill=white] (5.7,-0.1) rectangle (6.0,2.3);
+\draw[red,dash dot] (-0.1,1.1) -- (6.1,1.1);
+\draw[red] (3.9,1.1) arc (0:22.2:0.9);
+\node[right] at (3.95,1.0) {$14.12^\circ$};
+\draw[red,->] (2.4,3.4) -- (2.8,2.0);
+\draw[red,->] (3.2,3.5) -- (3.0,2.0);
+\draw[red,->] (4.0,3.4) -- (3.2,2.0);
+\node at (2.2,3.6) {$\mu^{\pm}$};
+\end{tikzpicture}
+\end{center}
+
+（3）因为带电粒子在 $B$ 处的回旋半径为
+\[
+a=\frac{mv\sin\theta}{qB},\quad\text{则 }a^2=\frac{m^2v^2\sin^2\theta}{q^2B^2}
+\]
+\[
+\mu=\frac{\frac12mv^2\sin^2\theta}{B},\quad v^2\sin^2\theta=\frac{2\mu B}{m}\text{，代入上式，有}
+\]
+\[
+a^2=\frac{m^22\mu B}{q^2B^2m}=\frac{2m\mu}{q^2B}
+\]
+即：
+\[
+a\sqrt{B}=\sqrt{\frac{2m\mu}{q^2}}=\text{守恒量}
+\]
+因为电量，质量（非相对论）和磁矩都是不变量；所以该式是不变量。
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）\textbf{同轴电缆}
+
+同轴电缆的内导体是半径为 $a$ 的空心圆柱，外导体是半径为 $b$ 的薄圆柱面，其厚度可以忽略不计，内、外导体间填充有绝对磁导率分别为 $\mu_1$、$\mu_2$ 和 $\mu_3$ 的三种磁介质，每种磁介质均占三分之一的圆柱间体积，分界面正好沿半径方向，如图所示. 设内圆柱面内沿轴线方向流有大小相等，方向相反的电流，电流面密度为 $i$；求：
+
+（1）各区域的磁感应强度和磁场强度；（8 分）
+
+（2）同轴电缆单位长度所储存的磁场能量；（4 分）
+
+（3）同轴电缆单位长度的自感。（4 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\def\ra{0.75}\def\rb{2.2}
+\fill[green!8] (90:\rb) arc (90:210:\rb) -- (210:\ra) arc (210:90:\ra) -- cycle;
+\fill[blue!15] (-30:\rb) arc (-30:90:\rb) -- (90:\ra) arc (90:-30:\ra) -- cycle;
+\fill[orange!12] (210:\rb) arc (210:330:\rb) -- (330:\ra) arc (330:210:\ra) -- cycle;
+\draw[blue!60!black,thick] (0,0) circle (\rb);
+\draw[blue!60!black,thick] (0,0) circle (\ra);
+\foreach \t in {90,210,330} \draw[blue!60!black,thick] (\t:\ra) -- (\t:\rb);
+\node at (160:1.5) {$\mu_1$};
+\node at (40:1.6) {$\mu_2$};
+\node at (270:1.5) {$\mu_3$};
+\draw[->] (0,0) -- (30:\ra) node[midway,above left=-1pt] {$a$};
+\draw[->] (0,0) -- (\rb,0) node[pos=0.75,above] {$b$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由安培环路定律，得：
+\[
+\begin{cases}
+\vec H_0=0 & (0<r<a)\\[2pt]
+\vec H_1+\vec H_2+\vec H_3=\dfrac{3i2\pi a}{2\pi r}\vec e_\phi=\dfrac{3ia}{r}\vec e_\phi & (a<r<b)\\[6pt]
+\vec H_4=0 & (r>b)
+\end{cases}
+\]
+由于 $\vec B=\mu\vec H$，所以
+\[
+\begin{cases}
+\vec B_0=0 & (0<r<a)\\[2pt]
+\dfrac{\vec B_1}{\mu_1}+\dfrac{\vec B_2}{\mu_2}+\dfrac{\vec B_3}{\mu_3}=\dfrac{3ia}{r}\vec e_\phi & (a<r<b)\\[6pt]
+\vec B_4=0 & (r>b)
+\end{cases}
+\]
+因为同轴电缆线内外导体间的磁场沿 $\varphi$，即沿圆柱体的圆周方向，在三种介质分界面上只有法向分量，由边界条件知，$B_1=B_2=B_3$，所以
+\[
+\vec B_1=\vec B_2=\vec B_3=\frac{3ia}{r\left(\dfrac1{\mu_1}+\dfrac1{\mu_2}+\dfrac1{\mu_3}\right)}\vec e_\phi=\frac{3\mu'ia}{r}\vec e_\phi,\quad(a<r<b)
+\]
+$\vec e_\varphi$ 是沿圆周方向的单位矢量，按圆柱体内电流的右手螺线方向；$\dfrac1{\mu'}=\dfrac1{\mu_1}+\dfrac1{\mu_2}+\dfrac1{\mu_3}$.
+
+（2）长度为 $l$ 的同轴电缆内的磁场能量为
+\[
+\begin{aligned}
+W_m&=\frac12\int_a^b\frac{B_1^2}{\mu_1}\frac23\pi rl\,dr+\frac12\int_a^b\frac{B_2^2}{\mu_2}\frac23\pi rl\,dr+\frac12\int_a^b\frac{B_3^2}{\mu_3}\frac23\pi rl\,dr\\
+&=3\pi\mu'i^2a^2l\ln\left(\frac ba\right)
+\end{aligned}
+\]
+单位长度的磁能为：$\dfrac{W_m}{l}=3\pi\mu'i^2a^2\ln\left(\dfrac ba\right)$
+
+（3）由 $W_m=\dfrac12LI^2$；得到：$W_m=\dfrac12L\left(2\pi ai\right)^2=2\pi^2a^2Li^2$
+
+单位长度的自感为：
+\[
+L=\frac{2W_m}{I^2l}=\frac{W_m}{2\pi^2a^2i^2l}=\frac{3\pi\mu'i^2a^2l\ln\left(\dfrac ba\right)}{2\pi^2a^2i^2l}=\frac{3\mu'}{2\pi}\ln\left(\frac ba\right)
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（17 分）\textbf{“涡流”}
+
+（1）一个半径为 $a$，非常薄（厚度为 $b$）的导体圆盘放置在 $xy$ 平面上，导体的电导率为 $\sigma$，磁导率为 $\mu_0$，原点在圆盘中心，空间加上磁场为：$\vec B=B_0\cos\left(\omega t+\varphi\right)\vec e_z$，请给出圆盘上半径为 $r$ 处的涡流密度 $j_f$.（6 分）
+
+（2）请求出圆盘的总磁矩，并给出远处 $P$ 点（$r\gg a$）由涡流产生的磁感应强度。（6 分）
+
+（3）导体置于随时间变化的磁场中时，导体内部会出现“涡流”，即导体中自由电子在涡旋电场作用下形成的电流，涡旋电流又产生磁场，相当于一种“自激”效应。如果导体的电导率为 $\sigma$，磁导率为 $\mu_0$，当涡流达到稳恒流动时（$\nabla\cdot\vec j_f=0$），请证明：涡流密度 $j_f$ 满足以下方程：（5 分）
+\[
+\nabla^2\vec j_f=\sigma\mu_0\frac{\partial\vec j_f}{\partial t}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,-0.9) -- (0,3.2) node[right] {$z$};
+\fill[blue!30] (-1.2,-0.3) -- (-1.2,0) arc (180:360:1.2 and 0.22) -- (1.2,-0.3) arc (0:-180:1.2 and 0.22);
+\fill[blue!20] (0,0) ellipse (1.2 and 0.22);
+\draw[blue!50!black] (0,0) ellipse (1.2 and 0.22);
+\draw[blue!50!black] (-1.2,0) -- (-1.2,-0.3) arc (180:360:1.2 and 0.22) -- (1.2,0);
+\draw[->,blue!60] (0,0) -- (1.2,2.9) node[pos=0.55,left] {$\bm{R}$};
+\fill[red] (1.2,2.9) circle (0.06) node[above right,black] {$P$};
+\draw (0,0.9) arc (90:67.5:0.9);
+\node at (0.25,1.15) {$\theta$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）取一半径为 $r$ 的圆，根据电磁感应定律，由于涡旋电场沿圆的切线方向，大小处处相等，故
+\[
+2\pi rE=-\frac{\partial B}{\partial t}\pi r^2=B_0\omega\pi r^2\sin\left(\omega t+\varphi\right)
+\]
+\[
+\vec E=\frac{B_0\omega r}{2}\sin\left(\omega t+\varphi\right)\vec e_\theta
+\]
+所以，有：
+\[
+\vec j_f=\sigma\vec E=\frac{B_0\sigma\omega r}{2}\sin\left(\omega t+\varphi\right)\vec e_\theta
+\]
+
+（2）圆盘的磁矩为：
+\[
+dm=\pi r^2dI=\pi r^2j_fb\,dr=\frac{\pi B_0\sigma b\omega\sin\left(\omega t+\varphi\right)r^3dr}{2}
+\]
+总磁矩为：
+\[
+m=\int_0^adm=\frac{\pi B_0\sigma b\omega\sin\left(\omega t+\varphi\right)}{2}\int_0^ar^3dr=\frac{\pi B_0\sigma b\omega a^4\sin\left(\omega t+\varphi\right)}{8}
+\]
+\[
+\vec m=m\vec e_z
+\]
+\[
+\begin{cases}
+B_r=\dfrac{\mu_0}{4\pi}\dfrac{2m_{/\!/}}{R^3}=\dfrac{\mu_0}{16}\dfrac{B_0\sigma b\omega a^4\sin\left(\omega t+\varphi\right)}{R^3}\cos\theta\\[10pt]
+B_\theta=-\dfrac{\mu_0}{4\pi}\dfrac{m_\perp}{R^3}=-\dfrac{\mu_0}{32}\dfrac{B_0\sigma b\omega a^4\sin\left(\omega t+\varphi\right)}{R^3}\sin\theta
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,-0.9) -- (0,3.2) node[right] {$z$};
+\fill[blue!30] (-1.2,-0.3) -- (-1.2,0) arc (180:360:1.2 and 0.22) -- (1.2,-0.3) arc (0:-180:1.2 and 0.22);
+\fill[blue!20] (0,0) ellipse (1.2 and 0.22);
+\draw[blue!50!black] (0,0) ellipse (1.2 and 0.22);
+\draw[blue!50!black] (-1.2,0) -- (-1.2,-0.3) arc (180:360:1.2 and 0.22) -- (1.2,0);
+\draw[->,blue!60] (0,0) -- (1.2,2.9) node[pos=0.55,left] {$\bm{R}$};
+\fill[red] (1.2,2.9) circle (0.06);
+\draw[->,red,thick] (1.2,2.9) -- (1.43,3.46) node[above right,black] {$\vec B_r$};
+\draw[->,red,thick] (1.2,2.9) -- (1.72,2.68) node[right,black] {$\vec B_\theta$};
+\draw (0,0.9) arc (90:67.5:0.9);
+\node at (0.25,1.15) {$\theta$};
+\end{tikzpicture}
+\end{center}
+或者总磁感应强度为：（这部分可计算，如没有计算不扣分）
+\[
+B=\sqrt{B_r^2+B_\theta^2}=\frac{\mu_0}{32}\frac{B_0\sigma b\omega a^4\sin\left(\omega t+\varphi\right)}{R^3}\sqrt{1+3\cos^2\theta}
+\]
+方向，与 $r$ 方向成 $\alpha$ 角度，其值为：
+\[
+\tan\alpha=\frac{B_\theta}{B_r}=\frac12\tan\theta
+\]
+
+（3）根据电磁感应定律，有
+\[
+\nabla\times\vec E=-\frac{\partial\vec B}{\partial t}
+\]
+稳定的涡流满足：$\nabla\cdot\vec j=0$，涡流产生的磁感应强度满足 $\nabla\times\vec B=\mu_0\vec j_f$，
+
+根据欧姆定律，$\vec j_f=\sigma\vec E$，代入上式
+\[
+\nabla\times\sigma\vec E=-\sigma\frac{\partial\vec B}{\partial t},\quad\nabla\times\vec j_f=-\sigma\frac{\partial\vec B}{\partial t}
+\]
+对该式两边用 $\nabla$ 左叉乘，则
+\[
+\nabla\times\left(\nabla\times\vec j_f\right)=-\sigma\frac{\partial\left(\nabla\times\vec B\right)}{\partial t}=-\sigma\mu_0\frac{\partial\vec j_f}{\partial t}
+\]
+因为：
+\[
+\nabla\times\left(\nabla\times\vec j_f\right)=\nabla\left(\nabla\cdot\vec j_f\right)-\nabla^2\vec j_f=-\nabla^2\vec j_f
+\]
+最终得：
+\[
+\nabla^2\vec j_f=\sigma\mu_0\frac{\partial\vec j_f}{\partial t}
+\]
+\end{examans}
+\end{enumerate}
+\end{document}

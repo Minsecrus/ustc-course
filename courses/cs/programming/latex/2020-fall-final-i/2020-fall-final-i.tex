@@ -1,0 +1,452 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\usepackage{listings}
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4,
+  upquote=true,
+  showstringspaces=false
+}
+\newcommand{\blank}[1][2cm]{\underline{\hspace{#1}}}
+
+\begin{document}
+\ExamTitle{2020 年秋季学期程序设计 I 期末试卷}
+
+\section*{一、选择题（2 分 $\times$ 10）}
+\begin{enumerate}
+\item
+\begin{examq}
+关于主函数 main，下述哪种定义方式是不符合 C89 或 C99 标准的（\qquad）。
+
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+(A) \verb|int main( )| & (B) \verb|int main(void)| \\
+(C) \verb|int main(int argc,char *argv[])| & (D) \verb|void main( )|
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+若变量 x,y 已正确定义并赋值，以下符合 C 语言语法的表达式是（\qquad）。
+
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+(A) \verb|x+1=y| & (B) \verb|++x，y=x--| \\
+(C) \verb|x=z+10=z+y| & (D) \verb|double(x)/10|
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+以下叙述不正确的是（\qquad）。
+
+(A) 逗号运算符的运算级最低。
+
+(B) ABC 和 abc 是两个不同的变量。
+
+(C) 若 a 和 b 类型相同，在执行 a=b 后，b 的自身值不变。
+
+(D) \verb|'a'| 和 \verb|"a"| 是完全等价的常量。
+\end{examq}
+
+\item
+\begin{examq}
+有以下一段代码，执行后输出结果是（\qquad）。
+\begin{lstlisting}
+int a=5; /*将5赋值给整型变量a
+a++,a+=3; 将变量a自增后加3后赋值给变量a*/
+printf("%d\n",a);
+\end{lstlisting}
+(A) 5\qquad\qquad (B) 6\qquad\qquad (C) 8\qquad\qquad (D) 9
+\end{examq}
+
+\item
+\begin{examq}
+下列叙述中正确的是（\qquad）。
+
+(A) 在 switch 语句中，不一定使用 break 语句。
+
+(B) 在 switch 语句中必须使用 default。
+
+(C) break 语句必须与 switch 语句中的 case 配对使用。
+
+(D) break 语句只能用于 switch 语句。
+\end{examq}
+
+\item
+\begin{examq}
+下能对一维数组 a 进行初始化的语句是（\qquad）。
+
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+(A) \verb|int a[5]=(0,1,2,3,4)| & (B) \verb|int a(5)={}| \\
+(C) \verb|int a[3]={0,1,2}| & (D) \verb|int a{5}={10*1}|
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+以下叙述中不正确的是（\qquad）。
+
+(A) 在不同的函数中可以使用相同名字的变量。
+
+(B) 程序中有调用关系的函数必须放在同一个源文件中。
+
+(C) 在一个函数内定义的变量，其变量名只在本函数范围内有效。
+
+(D) 函数中的形式参数是局部变量。
+\end{examq}
+
+\item
+\begin{examq}
+有以下一段代码，执行后输出结果是（\qquad）。
+\begin{lstlisting}
+char *s[]={"one","two","three"},*p;
+p=s[1];
+printf("%c,%s\n",*(p+1),s[0]);
+\end{lstlisting}
+(A) n,two\qquad\qquad (B) t,one\qquad\qquad (C) w,one\qquad\qquad (D) o,two
+\end{examq}
+
+\item
+\begin{examq}
+设有以下说明语句：
+\begin{lstlisting}
+typedef struct stu
+{ int a;
+  float b;
+} stutype;
+\end{lstlisting}
+则下面叙述中错误的是（\qquad）。
+
+(A) struct 是结构类型的关键字
+
+(B) struct stu 是用户定义的结构类型
+
+(C) a 和 b 都是结构成员名
+
+(D) stutype 是用户定义的结构体变量名
+\end{examq}
+
+\item
+\begin{examq}
+若 fp 是指向某文件的指针，且已读到文件末尾，则库函数 feof(fp) 的返回值（\qquad）
+
+(A) EOF\qquad\qquad (B) $-1$\qquad\qquad (C) 非零值\qquad\qquad (D) NULL
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（30 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+\blank 是 C 语言的主要组成部分，程序总是从 \blank 开始执行的。
+\end{examq}
+
+\item
+\begin{examq}
+算法有五大特性，包括确定性、有零个或多个输入、有一个或多个输出、\blank、\blank。
+\end{examq}
+
+\item
+\begin{examq}
+若有定义语句 \verb|int b=2;| 则表达式 \verb!(b<<2)/(3||b)! 的值是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+C 语言中的标识符的第一个字符必须是 \blank 或 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+若有说明：\verb|int a[][4]={{4,1,2,3},{4,5,6},{6,7}};| 则数组 a 的第一维的大小为 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+在 C 语言中，数组名表示数组在内存中的 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+C 语言中的变量按存储类型可以分为四种，其相应的关键字分别是：\blank、\blank、\blank、\blank。
+\end{examq}
+
+\item
+\begin{examq}
+多数运算符结合性是从左到右，只有三个优先级是从右至左结合的，它们是 \blank、\blank、\blank。
+\end{examq}
+
+\item
+\begin{examq}
+设 \verb|int a=1,b=2;| 经表达式 \verb|a=a^b,b=a^b,a=a^b|，运算后 a 的值是 \blank，b 的值是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+对于 \verb|char *pa[4];| 和 \verb|char (*pa)[4];| 这两种定义方式的区别在于：
+
+前者是 \blank[5cm]，后者是 \blank[5cm]。
+\end{examq}
+
+\item
+\begin{examq}
+设 \verb|int a[3][2]={2,4,6,8,10};| 则 \verb|*(a[1]+1)| 的值是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+有函数 \verb|fun ( float x ) { float y; y= 3*x-4; return y; }|，如果调用函数 fun(1.5)，则其返回值是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+有函数声明为 \verb|fun((exp1,exp2),(exp3,exp4,exp5));| 该函数调用语句含有 \blank 个实参。
+\end{examq}
+
+\item
+\begin{examq}
+文件数据格式分为文本文件（又称 \blank）和二进制文件；按读/写方式分为顺序文件和 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+用 typedef 定义一个 10 个元素的整型数组类型 ARR，再用 ARR 定义一个 10 个元素的整型数组 \blank。（2 分）
+\end{examq}
+
+\item
+\begin{examq}
+对于关系运算符、算术运算符、赋值运算符，将它们按优先级从高到低进行排列 \blank[3cm]。（3 分）
+\end{examq}
+\end{enumerate}
+
+\section*{三、读程序（4 分 $\times$ 5）}
+\begin{enumerate}
+\item
+\begin{examq}
+如下代码：
+\begin{lstlisting}
+void f( int y,int *x)
+{y=y+*x; *x=*x+y;}
+
+int main( )
+{  int x=3,y=5;
+   f(y,&x);
+   printf("%d,%d\n",x,y);
+}
+\end{lstlisting}
+执行后输出的结果是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+如下代码：
+\begin{lstlisting}
+int main()
+{
+  char a,b;
+  a='A'+'6'-'3'; b=a+'5'-'3';
+  printf("%d,%c\n",a,b);
+}
+\end{lstlisting}
+执行后输出的结果是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+如下代码：
+\begin{lstlisting}
+#include <stdio.h>
+int main()
+{
+    int k=1,n=263,r=1;
+    do{
+            k*= n%10 ; n/=10 ;
+            r+= n;
+    } while (n) ;
+    printf("%d,%d\n",k,r);
+}
+\end{lstlisting}
+执行后输出的结果是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+在一个中文字符等于 3 个英文字符的编译环境运行如下代码：
+\begin{lstlisting}
+int  main()
+{ int i;
+  char name[4][6]=
+ {"一二", "三", "abcdef", "12345"};
+
+  for(i=0;i<4;i++)
+     printf("\n%s ",name[i]);
+}
+\end{lstlisting}
+执行后输出的结果是 \blank。
+\end{examq}
+
+\item
+\begin{examq}
+下面程序的功能是：将 n 个无序整数从小到大排序；判断下面程序的正误，如果错误请改正过来：
+\begin{lstlisting}
+#include <stdio.h>
+int  main()
+{
+  int a[100], i, j, p, t, n=20 ;
+  for ( j = 0; j<n ; j++ )  scanf("%d", &a[j]),
+  for ( j = 0; j<n-1 ; j++ )
+  {
+    p = j;
+    for ( i=j+1; i<n-1 ; i++ )
+        if ( a[p]>a[i] )  t=i;
+    if ( p!=i )
+    {   t = a[j]; a[j] = a[p]; a[p] = t; }
+  }
+  for ( j = 0; j<n ; j++ )  printf("%d", a[j]);
+}
+\end{lstlisting}
+\end{examq}
+\end{enumerate}
+
+\section*{四、程序设计（10 分 $\times$ 3）}
+\begin{enumerate}
+\item
+\begin{examq}
+输入某年某月某日（Date），判断这一天是这一年的第几天？使用如下定义的结构体来表示日期。
+\begin{lstlisting}
+typedef struct{
+    int year;
+    int month;
+    int day;
+}Date;
+\end{lstlisting}
+\end{examq}
+
+\item
+\begin{examq}
+给定 n 对括号，求使括号正确配对的字符串种类数。例如 1 对括号：\texttt{()} 1 种可能，2 对括号：\texttt{()()}、\texttt{(())} 2 种可能，3 对括号：\texttt{((()))}、\texttt{()(())}、\texttt{()()()}、\texttt{(())()}、\texttt{(()())} 5 种可能。该类问题的解满足计算机数学（又称组合数学）领域一个经典数列：卡特兰数（catalan number），它经常出现在各种计数问题中。令 \texttt{c(0)=1,c(1)=1}，catalan 数满足递推式：
+\begin{center}
+\verb|c(n)= c(0)*c(n-1)+c(1)*c(n-2) + ... + c(n-1)c(0)  (n>=2)|。
+\end{center}
+对于一个给定的整数 n，请使用\textbf{递归的方式}计算卡特兰数列的第 n 项。注意，n 从 0 开始计数。
+\end{examq}
+
+\item
+\begin{examq}
+给定两个线性链表，实现函数 merge()，对其进行合并，并使其中成员变量 score 保持升序排列。如果其中一个链表的 score 是 \verb|1->3->5|，另一个链表中的 score 是 \verb|2->4->6|。则合并后的链表中的 score 是 \verb|1->2->3->4->5->6|。最后实现函数 save() 对链表中的 score 部分输出保存到文件 score.data 中。
+\begin{lstlisting}
+struct  Grade_Info
+{
+  int  score;
+  struct  Grade_Info  *next;
+};
+typedef  struct  Grade_Info  NODE;
+NODE *Create_LinkList( ); //已经定义和实现好，可以直接调用
+\end{lstlisting}
+\end{examq}
+\end{enumerate}
+\end{document}

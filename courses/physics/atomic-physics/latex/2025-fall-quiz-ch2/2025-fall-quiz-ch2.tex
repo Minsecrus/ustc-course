@@ -1,0 +1,225 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+% === 本卷追加定义 ===
+\newcommand{\choices}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+    A.\ #1 & B.\ #2 \\[1.5pt]
+    C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+\newcommand{\choicesrow}[4]{%
+  \par\nobreak\vspace{1pt}\nobreak\noindent
+  \begin{tabular}{@{}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabular}%
+}
+
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年秋季学期原子物理第二章小测验试卷}
+
+\section*{选择题}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+如果粒子以低速 ($v\ll c$) 运动时，德布罗意波长为 $\lambda$，当它的动能增至原来的 2 倍时，其德布罗意波长应为：
+\choicesrow{$2\lambda$}{$\lambda/2$}{$\lambda/\sqrt{2}$}{$\sqrt{2}\lambda$}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+在经典理论中，波和粒子是两个完全独立的概念，而在量子力学中认为实物粒子具有波粒二象性，即认为波和粒子可统一起来，这个统一应理解为：
+\choices{粒子的定域性和波的广延性}{粒子的轨道和波的周期性变化}{粒子的颗粒性和波的叠加性}{粒子和波都能传递能量}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+将基态 $\mathrm{He}^+$ 离子剥离成裸核，需要的能量为：
+\choicesrow{13.6 eV}{27.2 eV}{24.6 eV}{54.4 eV}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+依照玻尔理论，氢原子各定态的总能量 $E_n$、角动量 $l_n$、电子轨道半径 $r_n$ 及线速度 $V_n$ 与量子数 $n$ 的关系依次如下：
+\choices{$E_n\propto n^{-2}$，$l_n\propto n^{-1}$，$r_n\propto n^{2}$，$V_n\propto n$}{$E_n\propto n^{-2}$，$l_n\propto n$，$r_n\propto n^{2}$，$V_n\propto n^{-1}$}{$E_n\propto n^{2}$，$l_n\propto n$，$r_n\propto n^{-2}$，$V_n\propto n^{-1}$}{$E_n\propto n^{2}$，$l_n\propto n$，$r_n\propto n^{2}$，$V_n\propto n^{-1}$}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+对波函数的下列描述，其中不正确的是：
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item 波函数是对概率密度的一种描述；
+\item 波函数是对粒子统计行为的一种描述；
+\item 波函数必须是有限、连续、单值的；
+\item 由于粒子在整个空间找到的概率为 1，因而波函数绝对值不能大于一。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+在中心力场中运动的粒子的能量本征值仅由径向方程决定，因此：
+\choices{与角动量无关}{与角动量的 $Z$ 分量无关}{与粒子的轨道运动无关}{与粒子的角动量量子数无关}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+在不同中心力场中运动的粒子，它们的定态波函数的差别：
+\choices{仅仅在于径向部分，由势场决定}{仅仅在于角度部分，与势场无关}{不大}{仅仅在于径向部分，与势场无关}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+在量子力学中，处在波函数 $\psi$ 描述的状态中的粒子，其任何一个力学量 $A$ 的平均值可以写成：
+\choicesrow{$\overline{A} = (\psi^*,\hat{A}\psi)$}{$\overline{A} = \int\psi^*\hat{A}\psi\,\mathrm{d}\tau$}{$\overline{A} = (\psi,\hat{A}\psi^*)$}{$\overline{A} = \int\psi\hat{A}\psi\,\mathrm{d}\tau$}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+一个电子被限制在 $x$ 与 $x+\Delta x$ 处两个不可穿透的墙之间，$\Delta x = 0.05\,\mathrm{nm}$，则电子的最低能量为：
+\choicesrow{0.2 eV}{1.5 eV}{15 eV}{150 eV}
+\end{examq}
+\begin{examans}
+D
+\[
+u(x) = \begin{cases} \sqrt{\dfrac{2}{a}}\sin\dfrac{n\pi}{a}x, & 0\le x\le a\\[4pt] 0, & x<0 \text{ or } x>a \end{cases},\qquad E = E_n = \frac{\pi^2\hbar^2}{2ma^2}n^2,\quad n = 1,2,3,\dots
+\]
+\[
+E = \frac{\pi^2(\hbar c)^2}{2mc^2a^2} = \frac{\pi^2(197\,\mathrm{eV\,nm})^2}{2\times 0.511\,\mathrm{MeV}\times(0.05\,\mathrm{nm})^2} \sim 150\,\mathrm{eV}
+\]
+利用驻波条件 $p = \dfrac{h}{\lambda} = \dfrac{h}{2a}$，$E = \dfrac{p^2}{2m} = \dfrac{h^2}{8ma^2}$
+\end{examans}
+\item
+\begin{examq}
+$t=0$ 时刻，一基态氚原子（${}^3\mathrm{H}$）通过放出 $\beta$ 射线衰变为氦离子（${}^3\mathrm{He}^+$），以下关于氦离子中电子的状态波函数说法正确的是：
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+\item $t=0$ 时刻为氢原子基态，$t>0$ 时刻为氦原子基态
+\item $t=0$ 时刻为氢原子基态，$t>0$ 时刻为氦原子基态与各个激发态叠加态
+\item $t=0$ 时刻为氦原子基态，$t>0$ 时刻为氦原子基态
+\item $t=0$ 时刻为氦原子基态，$t>0$ 时刻为氦原子基态与各个激发态叠加态
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B
+
+$t=0$ 时刻电子波函数为氢原子本征态，故为氢原子基态；$t>0$ 时刻原子核变为氦核，电子波函数将由氢原子基态波函数演化为氦原子波函数，波函数按照态叠加原理构成
+\[
+\Psi(t>0) = \sum_n c_n\phi_n\e^{-\ii E_nt/\hbar}
+\]
+其中 $\phi_n$、$E_n$ 为氦原子 $n$ 态的波函数与本征能量，$c_n$ 为展开系数，$c_n$ 通过 $t=0$ 时刻氦原子各个 $n$ 态的波函数与氢原子基态波函数积分得到。
+\end{examans}
+\end{enumerate}
+\end{document}

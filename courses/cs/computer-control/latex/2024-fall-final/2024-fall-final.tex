@@ -1,0 +1,325 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{blk/.style={draw,rectangle,minimum height=8mm,minimum width=10mm,inner sep=3pt},
+  sumn/.style={draw,circle,minimum size=4mm,inner sep=0pt}}
+\begin{document}
+\ExamTitle{2024 年秋季学期计算机控制基础期末试卷（A 卷）}
+
+\section*{一、（10 分）判断题}
+\begin{enumerate}[label={[\quad]\ \arabic*.},leftmargin=4.5em]
+\item
+\begin{examq}
+自动控制是指在有人直接参与的情况下，使机器、设备或生产过程的某个工作状态或参数自动地按照预定的规律运行。
+\end{examq}
+\item
+\begin{examq}
+任意线性系统都可以用传递函数来建模。
+\end{examq}
+\item
+\begin{examq}
+若要求系统的快速性越好，则闭环极点应距离虚轴越远越好。
+\end{examq}
+\item
+\begin{examq}
+线性系统是稳定的，则系统对参考输入信号的跟踪误差渐近趋于零。
+\end{examq}
+\item
+\begin{examq}
+利用伯德图可以方便地得到增益裕度和相角裕度。
+\end{examq}
+\item
+\begin{examq}
+对于二阶系统而言，其开环系统的相角裕度与闭环系统的超调量对应。
+\end{examq}
+\item
+\begin{examq}
+积分控制可以改善系统的动态性能。
+\end{examq}
+\item
+\begin{examq}
+影响闭环系统稳态误差的因素包括开环传递函数和输入信号函数。
+\end{examq}
+\item
+\begin{examq}
+一个线性系统能观性反映的是能否在有限的时间内通过观测输出量，识别出系统的状态。
+\end{examq}
+\item
+\begin{examq}
+采样是将时间上连续的信号转换成时间上离散的脉冲或数字序列的过程；保持是将离散的采样信号恢复到连续信号的过程。
+\end{examq}
+\end{enumerate}
+
+\section*{二、（15 分）选择题}
+\begin{enumerate}
+\item
+\begin{examq}
+关于系统状态空间中状态变量的选取，结论正确的是（\qquad）。
+\begin{enumerate}[label=\Alph*.]
+\item 选取状态变量是唯一的，其状态变量的个数也是唯一的
+\item 选取状态变量不是唯一的，其状态变量的个数也不是唯一的
+\item 选取状态变量是唯一的，其状态变量的个数不是唯一的
+\item 选取状态变量不是唯一的，其状态变量的个数是唯一的
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+某系统的传递函数为 $G(s)=\dfrac{2500}{(s+20)(s^2+10s+125)}$。利用主导极点的概念，估算系统的超调量为（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. $\approx5\%$ & B. $\approx20\%$ & C. $\approx50\%$ & D. 没有超调
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+对于一阶环节 $G(s)=\dfrac{1}{Ts+1}$，当频率为 $\omega=\dfrac{1}{T}$ 时，相角为（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. $45^\circ$ & B. $-45^\circ$ & C. $90^\circ$ & D. $-90^\circ$
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+对控制系统的基本要求包括（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 稳定性 & B. 快速性 & C. 准确性 & D. 以上都是
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+考虑广义被控对象的传递函数为 $G(z)=\dfrac{z+0.9}{(z-1)(z-0.9)}$，拟采用基于极点配置的直接数字设计实现闭环系统对阶跃输入序列的稳态误差为零。在闭环 $Z$ 传递函数选取中，错误的选取为（\qquad）。
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+A. $W_c(z)=0.3421\dfrac{z+0.9}{z^2-0.4z+0.05}$ & B. $W_c(z)=\dfrac{1}{z}$\\[3ex]
+C. $W_c(z)=0.7895\dfrac{z+0.9}{z+0.5}$ & D. $W_c(z)=\dfrac{0.6661}{z^2-0.4114z+0.07753}$
+\end{tabular}
+\end{examq}
+\end{enumerate}
+
+\section*{三、（20 分）简答题}
+\begin{enumerate}
+\item
+\begin{examq}
+（6 分）简述开环控制系统与闭环控制系统优缺点。
+\end{examq}
+\item
+\begin{examq}
+（4 分）简述增大 PD 控制中的微分项系数对系统性能的影响。
+\end{examq}
+\item
+\begin{examq}
+（5 分）简述离散等效设计的设计步骤及其应用限制。
+\end{examq}
+\item
+\begin{examq}
+（5 分）简述计算机控制系统中信号转换过程。
+\end{examq}
+\end{enumerate}
+
+\section*{四、（15 分）}
+\begin{examq}
+考虑如图 1 所示计算机控制系统。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (in) at (0,0) {$r(t)$};
+\node[sumn] (sum) at (1.4,0) {};
+\coordinate (s1) at (2.0,0);
+\coordinate (s2) at (2.8,0);
+\node[blk] (k) at (3.6,0) {$K$};
+\node[blk] (zoh) at (6.6,0) {$\dfrac{1-\mathrm{e}^{-Ts}}{s}$};
+\node[blk] (g) at (9.2,0) {$\dfrac{s+2}{s^2}$};
+\coordinate (outc) at (10.4,0);
+\draw[->] (in) -- (sum);
+\draw (sum) -- (s1);
+\draw (s1) -- ++(0.7,0.3);
+\node[above] at (2.2,0.05) {$e(t)$};
+\node[below] at (2.4,-0.05) {$T$};
+\draw[->] (s2) -- (k);
+\draw[->] (k) -- (zoh);
+\draw[->] (zoh) -- (g);
+\draw[->] (g) -- (outc) -- ++(0.7,0) node[above left] {$y(t)$};
+\draw[->] (outc) |- (5.5,-1.2) -| (sum);
+\node at ($(sum)+(-0.35,-0.35)$) {$+$};
+\node at ($(sum)+(0.15,-0.42)$) {$-$};
+\end{tikzpicture}
+
+\textbf{图 1\quad 题四系统}
+\end{center}
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+求系统的开环 $Z$ 传递函数；
+\end{examq}
+\item
+\begin{examq}
+当 $K=5$，$T=0.2$ 时，分析系统的稳定性；
+\end{examq}
+\item
+\begin{examq}
+当输入为 $r(t)=t^2$ 时，求系统稳态误差值。
+\end{examq}
+\end{enumerate}
+
+\section*{五、（22 分）}
+\begin{examq}
+考虑如下系统（可近似描述盘旋直升机纵向运动）。
+\[
+\dot x=\begin{bmatrix}-0.4&0&-0.01\\1&0&0\\-1.4&9.8&-0.02\end{bmatrix}x+\begin{bmatrix}6.3\\0\\9.8\end{bmatrix}u,\qquad
+y=\begin{bmatrix}0&0&1\end{bmatrix}x
+\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+确定系统的开环极点；
+\end{examq}
+\item
+\begin{examq}
+确定全状态反馈控制律 $u=Kx$ 将控制极点配置在 $-1\pm j1$ 和 $-2$；
+\end{examq}
+\item
+\begin{examq}
+为系统设计一个观测器使得观测器极点在 $-4\pm j4\sqrt3$ 和 $-8$；
+\end{examq}
+\item
+\begin{examq}
+利用上述设计的反馈增益和观测器确定输出反馈控制器，计算输出反馈控制器（从 $y$ 到 $u$）的传递函数 $C(s)$；
+\end{examq}
+\item
+\begin{examq}
+用后向差分法计算题 4 中 $C(s)$ 的离散等效数字控制器（采样周期 $T=0.1$ 秒）。
+\end{examq}
+\end{enumerate}
+
+\section*{六、（18 分）}
+\begin{examq}
+考虑如图 2 所示的单位负反馈控制系统。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=12mm]
+\node (in) {$r(t)$};
+\node[sumn, right=10mm of in] (sum) {};
+\node[blk, right=of sum] (gc) {$G_c(s)$};
+\node[blk, right=of gc] (g) {$\dfrac{1}{s(s+1)(s+2)}$};
+\coordinate[right=12mm of g] (outc);
+\draw[->] (in) -- (sum);
+\draw[->] (sum) -- (gc);
+\draw[->] (gc) -- (g);
+\draw[->] (g) -- (outc) -- ++(7mm,0) node[above left] {$y(t)$};
+\draw[->] (outc) |- ++(0,-12mm) -| (sum);
+\node at ($(sum)+(-3.5mm,-3.5mm)$) {$+$};
+\node at ($(sum)+(1.5mm,-4.2mm)$) {$-$};
+\end{tikzpicture}
+
+\textbf{图 2\quad 题六系统}
+\end{center}
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+采用比例增益 $G_c(s)=K$。试确定 $K$ 的取值满足闭环系统的相角裕度 $\geq45^\circ$；
+\end{examq}
+\item
+\begin{examq}
+在满足相角裕度 $\geq45^\circ$ 的前提下，设计合适的滞后补偿器 $D(s)$，得到滞后控制控制 $G_c(s)=KD(s)$ 使得闭环系统还满足速度误差常数 $\geq2$ 的额外要求。
+\end{examq}
+\end{enumerate}
+\end{document}

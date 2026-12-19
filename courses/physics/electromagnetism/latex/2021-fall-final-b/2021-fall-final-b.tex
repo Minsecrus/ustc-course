@@ -1,0 +1,629 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年秋季学期电磁学期末试卷（B 卷）}
+
+\section*{第一题\quad 单选题（30 分，共 10 题，每题 3 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+关于安培力是否满足牛顿第三定律，下列说法正确的是：（\qquad）
+\begin{enumerate}[label=\Alph*、]
+\item 电流元之间的相互作用力通常不满足牛顿第三定律，闭合电流回路之间通常也不满足。
+\item 电流元之间的相互作用力通常不满足牛顿第三定律，但闭合电流回路之间满足。
+\item 电流元之间的相互作用力满足牛顿第三定律，但闭合电流回路之间通常不满足。
+\item 电流元之间以及闭合电流回路之间的相互作用力通常均不满足牛顿第三定律。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+半径为 $a$ 的圆形电流 $I$ 在圆心处的磁感应强度为：（\qquad）
+
+A、$\dfrac{\mu_0I}{2a}$\qquad\qquad B、$\dfrac{\mu_0I}{4a}$\qquad\qquad C、$\dfrac{\mu_0I}{a}$\qquad\qquad D、$\dfrac{\mu_0I}{2a^2}$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+真空中无限长直导线，距离导线 $R$ 处的磁感应强度为：（\qquad）
+
+A、$\dfrac{\mu_0I}{2\pi R^2}$\qquad\qquad B、$\dfrac{\mu_0I}{\pi R^2}$\qquad\qquad C、$\dfrac{\mu_0I}{\pi R}$\qquad\qquad D、$\dfrac{\mu_0I}{2\pi R}$
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+带电量为 $q$ 的粒子以线速度 $v$ 沿着半径为 $R$ 的圆做匀速圆周运动，其磁矩为：（\qquad）
+
+A、$\dfrac12qRv$\qquad\qquad B、$qRv$\qquad\qquad C、$\dfrac12qR^2v$\qquad\qquad D、$qR^2v$
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+关于顺磁材料固有磁矩说法正确的是：（\qquad）
+\begin{enumerate}[label=\Alph*、]
+\item 分子固有磁矩不为零；无外场时整体宏观磁矩不为零。
+\item 分子固有磁矩为零；无外场时整体宏观磁矩不为零。
+\item 分子固有磁矩不为零；无外场时整体宏观磁矩为零。
+\item 分子固有磁矩为零；无外场时整体宏观磁矩为零。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+当反铁磁材料的温度高于奈尔温度后，其磁性通常会变为什么磁性：（\qquad）
+
+A、顺磁性\qquad\qquad B、抗磁性\qquad\qquad C、铁磁性\qquad\qquad D、亚铁磁性
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+如图在方向指向纸面的均匀磁场中，有两个在纸平面内做匀角速度转动的导体细杆。其中一个为半圆形导体细杆，其直径为 $d$（$=OA$），绕着 $O$ 点转动，转动角速度为 $\omega$；另一个为直导体细杆，杆长度 $O'A'$ 与另一导体的直径相同，同样为 $d$，绕着 $O'$ 点转动，转动角速度同样为 $\omega$。则两个导体两端产生的动生电动势 $\varepsilon_{OA}$，与 $\varepsilon_{O'A'}$ 有：（\qquad）
+
+A、$\varepsilon_{OA}>\varepsilon_{O'A'}$\qquad\qquad B、$\varepsilon_{OA}<\varepsilon_{O'A'}$\qquad\qquad C、$\varepsilon_{OA}=\varepsilon_{O'A'}$\qquad\qquad D、$\varepsilon_{OA}=-\varepsilon_{O'A'}$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \x in {0,...,11} \foreach \y in {0,...,5}
+  \node[gray,font=\scriptsize] at (\x*0.8,\y*0.8) {$\otimes$};
+\draw[line width=1.5pt] (4.0,3.2) arc (0:-180:1.45);
+\draw[dashed] (1.1,3.2) -- (4.0,3.2);
+\draw[<->] (1.1,3.45) -- node[above,fill=white,inner sep=1pt] {$d$} (4.0,3.45);
+\fill (1.1,3.2) circle (0.06) node[left,fill=white,inner sep=1pt] {$O$};
+\fill (4.0,3.2) circle (0.06) node[above right,fill=white,inner sep=1pt] {$A$};
+\draw[->] (4.3,2.6) -- (4.3,3.0);
+\node[font=\small] at (4.55,2.75) {$\omega$};
+\draw[line width=1.5pt] (5.5,3.2) -- (8.4,3.2);
+\draw[<->] (5.5,3.45) -- node[above,fill=white,inner sep=1pt] {$d$} (8.4,3.45);
+\node[below,fill=white,inner sep=1pt] at (5.5,3.1) {$O'$};
+\node[below right,fill=white,inner sep=1pt] at (8.3,3.15) {$A'$};
+\draw[->] (8.55,2.95) -- (8.55,3.25);
+\node[font=\small] at (8.8,3.1) {$\omega$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列哪个不是电感的单位：（\qquad）
+
+A、亨利\qquad\qquad B、韦伯/安培\qquad\qquad C、伏特*秒/安培\qquad\qquad D、伏特/安培
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+计算以下电感网络上 $A$ 到 $B$ 两点间的等效电感值（电感间的互感可以忽略）：（\qquad）
+
+A、10 mH\qquad\qquad B、15 mH\qquad\qquad C、17.5 mH\qquad\qquad D、20 mH
+
+\begin{center}
+\begin{circuitikz}[scale=0.9]
+\draw (-0.8,0) node[left] {$A$} -- (0,0);
+\draw (0,-0.9) -- (0,0.9);
+\draw (0,0.9) to[L, l=10\,mH] (2.4,0.9) to[L, l=10\,mH] (4.8,0.9);
+\draw (0,-0.9) to[L, l_=5\,mH] (2.4,-0.9) to[L, l_=15\,mH] (4.8,-0.9);
+\draw (4.8,-0.9) -- (4.8,0.9);
+\draw (4.8,0) to[L, l_=5\,mH] (7.2,0) -- (8.0,0) node[right] {$B$};
+\end{circuitikz}
+\end{center}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+关于涡旋电场下列说法不正确的是：（\qquad）
+\begin{enumerate}[label=\Alph*、]
+\item 涡旋电场是由变化的磁场产生的。
+\item 空间中某处的涡旋电场的旋度由此处的磁感应强度的对时间导数决定。
+\item 如空间中某处的磁感应强度的对时间导数为零，则此处的涡旋电场也为零。
+\item 涡旋电场是非保守力场。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\end{enumerate}
+
+\section*{第二题\quad 简答题（20 分，共 2 题，每题 10 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+已知一横截面为矩形的密绕环形螺线管的内径为 $R$，线圈宽度为 $a$，高度为 $h$，线圈总匝数为 $N$，通以电流 $I$，线圈内没有磁介质，求（1）线圈内的磁感应强度分布（5 分）；（2）通过线圈任意横截面的磁通量（5 分）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) ellipse (2.6 and 0.85);
+\draw (0,0) ellipse (1.95 and 0.55);
+\draw[dashed] (0,0) ellipse (2.25 and 0.7);
+\draw (-2.6,0) -- (-2.6,-0.5);
+\draw (2.6,0) -- (2.6,-0.5);
+\draw (-2.6,-0.5) arc (180:360:2.6 and 0.85);
+\draw[dashed] (-1.95,0) -- (-1.95,-0.5);
+\draw[dashed] (1.95,0) -- (1.95,-0.5);
+\draw[dashed] (-1.95,-0.5) arc (180:360:1.95 and 0.55);
+\draw[dashed] (-1.95,-0.5) arc (180:0:1.95 and 0.55);
+\draw[dashed] (-2.6,-0.5) arc (180:0:2.6 and 0.85);
+\draw (-2.6,0) -- (-1.95,0) (2.6,0) -- (1.95,0);
+\draw (-2.6,-0.5) -- (-1.95,-0.5) (2.6,-0.5) -- (1.95,-0.5);
+\draw[->,thick] (0,0) -- (1.2,0.43) node[pos=0.55,above] {$R$};
+\node[above] at (2.3,0.02) {$a$};
+\draw[<->] (2.9,0) -- node[right] {$h$} (2.9,-0.5);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+如图所示，已知空间中分布有磁感应强度大小为 $B$ 沿着 $z$ 方向的均匀磁场，一带电粒子的质量为 $m$，带电量为 $q$（$q>0$），初始位置在坐标原点，初始速度为 $V$，初速度方向为 $yz$ 平面内，且与 $y$ 轴的夹角为 45 度。不忽略重力的情况下（重力沿着 $-z$ 方向）求（1）带电粒子运动轨迹的 $x,y,z$ 三个分量随时间变化的方程（5 分）；（2）经过多长时间以后速度的大小达到最小值，最小值为多少。（5 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->,thick] (0,0) -- (0,2.2) node[right] {$z$};
+\draw[->,thick] (0,0) -- (2.6,0) node[below right] {$y$};
+\draw[->,thick] (0,0) -- (-1.2,-1.2) node[left] {$x$};
+\draw[->] (0,0) -- (1.0,1.0) node[above right] {$V$};
+\draw[dotted] (0,1.0) -- (1.0,1.0) -- (1.0,0);
+\draw (0.4,0) arc (0:45:0.4);
+\node at (0.7,0.27) {\small $45^\circ$};
+\draw[->] (-0.6,1.3) -- (-0.6,1.8);
+\node[right] at (-0.6,1.55) {$B$};
+\shade[ball color=gray!30] (0,0) circle (0.08);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{第三题\quad 计算题（50 分，共 3 题）}
+\begin{enumerate}
+\item
+\begin{examq}
+（18 分）两个同轴的圆柱面半径分别为 $a$ 和 $b$，$b>a$，高度为 $h$，且 $h\gg b$。内圆柱面带 $+Q$ 电荷，外圆柱面带 $-Q$ 的电荷，两个圆柱面共同沿中心轴以匀角速度 $\omega$ 转动，忽略边缘效应。
+
+（1）求空间的磁感应强度分布（5 分）；
+
+（2）计算两个圆柱面单位面积的磁场力，并与电场力相比较；（5 分）
+
+（3）计算磁场的能量（3 分）；
+
+（4）计算两个圆柱面在转动状态下各自的自感系数和它们之间的互感系数。（5 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) ellipse (1.6 and 0.35);
+\draw (0,0) ellipse (0.95 and 0.2);
+\draw (-1.6,0) -- (-1.6,-3.6);
+\draw (1.6,0) -- (1.6,-3.6);
+\draw (-1.6,-3.6) arc (180:360:1.6 and 0.35);
+\draw[dashed] (-1.6,-3.6) arc (180:0:1.6 and 0.35);
+\draw[dashed] (-0.95,0) -- (-0.95,-3.6);
+\draw[dashed] (0.95,0) -- (0.95,-3.6);
+\draw[dashed] (0,-3.6) ellipse (0.95 and 0.2);
+\draw[->] (0,0) -- (0,1.2) node[left] {$z$};
+\draw[->] (0.25,0.75) arc (0:-300:0.25 and 0.08);
+\node at (0.5,0.8) {$\omega$};
+\draw[->] (0,0) -- (-1.6,0) node[pos=0.65,above] {$b$};
+\draw[->] (0,0) -- (0.95,0) node[pos=0.6,above] {$a$};
+\node[right] at (1.6,0.05) {$Q$};
+\node[right] at (1.6,-1.6) {$-Q$};
+\draw[dashed] (-1.6,0) -- (-2.1,0);
+\draw[dashed] (-1.6,-3.6) -- (-2.1,-3.6);
+\draw[<->] (-2.0,0) -- node[left] {$h$} (-2.0,-3.6);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）内外圆柱面的电荷面密度为：
+\[
+\sigma_1=\frac{Q}{2\pi ah},\quad\sigma_2=-\frac{Q}{2\pi bh}
+\]
+两个圆柱面转动形成面电流密度 $i$，
+\[
+i_1=\sigma_1v=\sigma_1\omega a=\frac{Q}{2\pi ah}\omega a=\frac{Q\omega}{2\pi h}
+\]
+\[
+i_2=\sigma_2v=\sigma_2\omega b=-\frac{Q}{2\pi bh}\omega b=-\frac{Q\omega}{2\pi h}
+\]
+两个圆柱面的面电流等效于两个螺线管，对应的 $nI=i$，不考虑边缘效应，螺线管只在内部产生磁场，因此有：
+\[
+\vec B_1=\vec B_1'+\vec B_2'=\left(\mu_0i_1+\mu_0i_2\right)\vec e_z=\left(\frac{\mu_0Q\omega}{2\pi h}-\frac{\mu_0Q\omega}{2\pi h}\right)\vec e_z=0,\quad r<a
+\]
+\[
+\vec B_2=\vec B_1'+\vec B_2'=0+\mu_0i_2\vec e_z=-\frac{\mu_0Q\omega}{2\pi h}\vec e_z,\quad a<r<b
+\]
+\[
+\vec B_3=\vec B_1'+\vec B_2'=0+0=0,\quad r>b
+\]
+
+（2）先计算电场力：根据高斯定理 $\displaystyle\oiint_S\vec E\cdot d\vec S=\frac{Q}{\varepsilon_0}$，可以计算出三个区域的电场强度。
+\[
+2\pi rhE_1=0\quad\Rightarrow\quad E_1=0,\quad r<a
+\]
+\[
+2\pi rhE_2=\frac{Q}{\varepsilon_0}\quad\Rightarrow\quad\vec E_2=\frac{Q}{2\pi\varepsilon_0h}\frac1r\vec e_r,\quad a<r<b
+\]
+\[
+2\pi rhE_3=\frac{Q-Q}{\varepsilon_0}\quad\Rightarrow\quad E_3=0,\quad r>b
+\]
+内圆柱面单位面积的静电力为：
+\[
+f_{Ea}=\frac12\left(E_1\left(r=a^-\right)+E_2\left(r=a^+\right)\right)\sigma=\frac{Q}{4\pi\varepsilon_0h}\frac1a\cdot\frac{Q}{2\pi ah}=\frac{Q^2}{8\pi^2\varepsilon_0a^2h^2}\text{，方向沿径向向外}
+\]
+外圆柱面单位面积的静电力为：
+\[
+f_{Eb}=\frac12\left(E_2\left(r=b^-\right)+E_3\left(r=b^+\right)\right)\sigma=-\frac{Q^2}{8\pi^2\varepsilon_0b^2h^2}\text{，方向沿径向向内}
+\]
+再计算磁场力。
+
+内圆柱面单位面积的磁场力为：
+\[
+\vec f_{Ba}=\sigma_1\vec v\times\left(\frac{\vec B_1+\vec B_2}{2}\right)=\frac{Q}{2\pi ah}\omega a\vec e_\varphi\times\frac12\left(-\frac{\mu_0Q\omega}{2\pi h}\vec e_z\right)=-\frac{\mu_0Q^2\omega^2}{8\pi^2h^2}\vec e_r
+\]
+外圆柱面单位面积的磁场力为：
+\[
+\vec f_{Bb}=\sigma_2\vec v\times\left(\frac{\vec B_2+\vec B_3}{2}\right)=\frac{-Q}{2\pi bh}\omega b\vec e_\varphi\times\frac12\left(-\frac{\mu_0Q\omega}{2\pi h}\vec e_z\right)=+\frac{\mu_0Q^2\omega^2}{8\pi^2h^2}\vec e_r
+\]
+只需比较外圆柱面的电场力与磁场力，因为 $c^2=\dfrac{1}{\varepsilon_0\mu_0}$，所以有：
+\[
+\left|\frac{f_{Eb}}{f_{Bb}}\right|=\frac{\dfrac{Q^2}{8\pi^2\varepsilon_0b^2h^2}}{\dfrac{\mu_0Q^2\omega^2}{8\pi^2h^2}}=\frac{1}{\varepsilon_0\mu_0b^2\omega^2}=\frac{c^2}{v_b^2}
+\]
+
+（3）由于磁场只局限在两个圆柱面之间，而且为均匀磁场，因此磁能为：
+\[
+W_B=\frac{1}{2\mu_0}B^2\cdot\pi\left(b^2-a^2\right)h=\frac{1}{2\mu_0}\left(\frac{\mu_0Q\omega}{2\pi h}\right)^2\pi\left(b^2-a^2\right)h=\frac{\mu_0Q^2\omega^2}{8\pi h}\left(b^2-a^2\right)
+\]
+
+（4）圆柱面转动形成的电流强度为：$I=ih=\dfrac{Q\omega}{2\pi h}\cdot h=\dfrac{Q\omega}{2\pi}$
+
+内圆柱面，根据磁能的表达式：$W_{Ba}=\dfrac12L_aI^2$，
+\[
+W_{Ba}=\frac{1}{2\mu_0}B_1'^2\cdot\pi a^2h=\frac{1}{2\mu_0}\left(\frac{\mu_0Q\omega}{2\pi h}\right)^2\pi a^2h=\frac{\mu_0Q^2\omega^2a^2}{8\pi h}
+\]
+求得内圆柱面自感系数为：
+\[
+L_a=\frac{2W_{Ba}}{I^2}=\frac{2\cdot\dfrac{\mu_0Q^2\omega^2}{8\pi h}a^2}{\left(\dfrac{Q\omega}{2\pi}\right)^2}=\frac{\mu_0\pi}{h}a^2
+\]
+\textbf{【另解】}内圆柱面截面的磁通量为：
+\[
+\Phi_a=\pi a^2B_1'=\pi a^2\frac{\mu_0Q\omega}{2\pi h}=\frac{\mu_0Q\omega}{2h}a^2
+\]
+\[
+L_a=\frac{\Phi_a}{I}=\frac{\mu_0Q\omega}{2h}a^2\cdot\frac{2\pi}{Q\omega}=\frac{\mu_0\pi}{h}a^2
+\]
+对外圆柱面有：
+\[
+W_{Bb}=\frac{1}{2\mu_0}B_2'^2\cdot\pi b^2h=\frac{1}{2\mu_0}\left(\frac{\mu_0Q\omega}{2\pi h}\right)^2\pi b^2h=\frac{\mu_0Q^2\omega^2b^2}{8\pi h}
+\]
+\[
+L_b=\frac{2W_{Bb}}{I^2}=\frac{2\cdot\dfrac{\mu_0Q^2\omega^2}{8\pi h}b^2}{\left(\dfrac{Q\omega}{2\pi}\right)^2}=\frac{\mu_0\pi}{h}b^2
+\]
+现在求两个圆柱面之间的互感系数：外部圆柱的电流 $I$ 在内部圆柱面中产生的磁感应强度为：
+\[
+\vec B_2'=\mu_0\vec i_2=-\frac{\mu_0Q\omega}{2\pi h}\vec e_z,\quad r<a
+\]
+磁通量为：
+\[
+\Phi_{ab}=\pi a^2B_2'=\pi a^2\frac{\mu_0Q\omega}{2\pi h}=\frac{\mu_0Q\omega}{2h}a^2
+\]
+\[
+M=\frac{\Phi_{ab}}{I}=\frac{\mu_0Q\omega}{2h}a^2\cdot\frac{2\pi}{Q\omega}=\frac{\mu_0\pi}{h}a^2
+\]
+\[
+M^2<L_1L_2
+\]
+\textbf{【另解】}由于互感磁能为
+\[
+W_{ab}=W_B-W_{Ba}-W_{Bb}=-\frac{\mu_0\omega^2Q^2}{4\pi h}a^2=MI^2
+\]
+所以互感系数为
+\[
+M=\frac{W_{ab}}{I^2}=-\mu_0\frac{\pi a^2}{h}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）
+
+（1）一个半径为 $R$ 的磁化球，磁化强度 $M$ 沿 $z$ 轴方向，且均匀磁化。已知球内磁感应强度是均匀的，球外为等效磁偶极矩产生的磁场，求球内外的磁感应强度；（8 分）
+
+（2）一个相对磁导率为 $\mu_r$ 的顺磁性磁介质球，放置在均匀外磁场 $B_0$ 中，磁场方向沿 $z$ 轴，介质球被均匀磁化，求球内外的磁感应强度。（7 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\shade[inner color=white,outer color=blue!35] (0,0) circle (1.3);
+\draw[blue!50!black] (0,0) circle (1.3);
+\begin{scope}
+\clip (0,0) circle (1.3);
+\foreach \x in {-1.05,-0.7,-0.35,0.35,0.7,1.05}
+  \draw[->,red!80!black,thick] (\x,-1.4) -- (\x,1.2);
+\end{scope}
+\draw[->,thick] (0,0) -- (0,1.8) node[right] {$z$};
+\draw[->,thick] (0,0) -- (60:1.3);
+\draw (0,0.45) arc (90:60:0.45);
+\node at (0.17,0.65) {$\theta$};
+\node[below] at (0,-0.05) {$\vec M$};
+\begin{scope}[xshift=4.3cm]
+\shade[ball color=blue!45] (0,0) circle (1.3);
+\foreach \x in {-1.6,-1.0,-0.4,0.4,1.0,1.6}
+  \draw[->,red] (\x,-1.4) -- (\x,1.6);
+\draw[->,thick] (0,0) -- (0,1.8) node[right] {$z$};
+\node[red] at (1.3,1.75) {$\vec B_0$};
+\node[white] at (0,-0.7) {$\mu_r$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由题目已知球内磁场为均匀的，因此只需求出球心处的磁感应强度。
+磁化球表面的磁化电流为：
+\[
+\vec i=\vec n\times\vec M=M\sin\theta\vec e_\phi
+\]
+球面圆环带上的电流为：$dI=M\sin\theta R\,d\theta$，该圆环电流在球心处的磁感应强度为：
+\[
+dB_0=\frac{\mu_0}{2}\frac{r^2dI}{\left(z^2+r^2\right)^{3/2}}=\frac{\mu_0}{2}\frac{R^2\sin^2\theta M\sin\theta R\,d\theta}{\left(R^2\sin^2\theta+R^2\cos^2\theta\right)^{3/2}}=\frac{\mu_0}{2}\sin^3\theta M\,d\theta
+\]
+\[
+\begin{aligned}
+B_0&=\frac{\mu_0M}{2}\int_0^\pi\sin^3\theta\,d\theta=-\frac{\mu_0M}{2}\int_0^\pi\sin^2\theta\,d\cos\theta=-\frac{\mu_0M}{2}\int_0^\pi\left(1-\cos^2\theta\right)d\cos\theta\\
+&=-\frac{\mu_0M}{2}\left(\cos\theta-\frac13\cos^3\theta\right)\bigg|_0^\pi=-\frac{\mu_0M}{2}\left[\left(-1-\frac13(-1)\right)-\left(1-\frac13\right)\right]=-\frac{\mu_0M}{2}\left(-\frac43\right)=\frac23\mu_0M
+\end{aligned}
+\]
+球内磁场各处大小均与球心处磁感应强度的值相同，方向均沿 $M$ 方向。
+
+磁化球等效于一个磁矩，该磁矩为：
+\[
+\vec m=\vec MV=\frac43\pi R^3\vec M
+\]
+球外的磁感应强度为该磁矩产生，因此为：
+\[
+\vec B_{\text{外}}=\frac{\mu_0}{4\pi}\left[\frac{3\left(\vec m\cdot\vec r\right)}{r^5}\vec r-\frac{\vec m}{r^3}\right]
+\]
+\textbf{【另解】}磁化球等效于一个磁矩，该磁矩为：
+\[
+\vec m=\vec MV=\frac43\pi R^3\vec M
+\]
+设球内外的磁感应强度分别为 $\vec B_{\text{内}}=B_0\hat z$ 和
+\[
+\vec B_{\text{外}}=\frac{\mu_0}{4\pi r^3}\left[3\left(\vec m\cdot\hat r\right)\hat r-\vec m\right]=\mu_0M\frac{R^3}{3r^3}\left[\left(2\cos\theta\right)\hat r+\left(\sin\theta\right)\hat\theta\right]
+\]
+由磁感应强度的法向分量连续，$\hat r\cdot\left(\vec B_{\text{外}}-\vec B_{\text{内}}\right)_{r=R}=0$，得到
+\[
+B_0=\frac23\mu_0M
+\]
+
+（2）磁介质球在均匀的外磁场中将被磁化，假设磁化强度为 $M$，对顺磁性材料，则磁介质内部（球心）的总磁感应强度为：
+\[
+\vec B=\vec B_0+\vec B'=\vec B_0+\frac23\mu_0\vec M
+\]
+根据磁介质的特性方程：
+\[
+\vec M=\left(\mu_r-1\right)\vec H=\left(\mu_r-1\right)\frac{\vec B}{\mu_0\mu_r}
+\]
+有
+\[
+\vec B=\vec B_0+\frac23\mu_0\left(\mu_r-1\right)\frac{\vec B}{\mu_0\mu_r}=B_0+\frac{2\left(\mu_r-1\right)}{3\mu_r}\vec B
+\]
+因此
+\[
+\vec B=\frac{3\mu_r}{\mu_r+2}\vec B_0
+\]
+磁化强度为
+\[
+\vec M=\left(\mu_r-1\right)\frac{\vec B}{\mu_0\mu_r}=\left(\mu_r-1\right)\frac{1}{\mu_0\mu_r}\cdot\frac{3\mu_r}{\mu_r+2}\vec B_0=\frac{3\left(\mu_r-1\right)}{\mu_0\left(\mu_r+2\right)}\vec B_0
+\]
+球外的磁感应强度等效于一个放在球心的磁矩 $\vec m=\vec MV=\dfrac{4\pi\left(\mu_r-1\right)R^3}{\mu_0\left(\mu_r+2\right)}\vec B_0$ 和一个均匀磁场 $\vec B_0$ 叠加，即
+\[
+\vec B_{\text{外}}=\frac{\mu_0}{4\pi}\left[\frac{3\left(\vec m\cdot\vec r\right)}{r^5}\vec r-\frac{\vec m}{r^3}\right]+\vec B_0
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（17 分）一个平行板电容器由两个半径为 $R$ 的金属圆盘组成，初始间距为 $h_0$，下极板保持静止，上极板以速度 $v$ 匀速离开下极板，因此在 $t$ 时刻的间距为 $h(t)=h_0+vt$，设任何时刻均有 $h\ll R$，即忽略边缘效应和磁场变化带来的电场，并假设速度 $v$ 很小，求：
+
+（1）若下极板带电量为 $-Q_0$，上极板带电为 $+Q_0$，求两个极板之间的磁场；（5 分）
+
+（2）两个极板之间始终接有恒定的电源，电压为 $U$，求两个极板之间的磁场，并求玻印廷矢量；（7 分）
+
+（3）两个极板之间始终接有恒定的电源的情况下，求从电容器侧面单位时间流出的能量，并求电源所接收到的功率。（5 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[gray!35] (0,1.8) ellipse (1.7 and 0.4);
+\draw (0,1.8) ellipse (1.7 and 0.4);
+\fill[gray!35] (0,0) ellipse (1.7 and 0.4);
+\draw (0,0) ellipse (1.7 and 0.4);
+\draw[->,thick] (0,1.8) -- (0,2.8) node[right] {$v$};
+\node at (-1.8,2.6) {$(+Q_0)$};
+\node at (-1.8,-0.75) {$(-Q_0)$};
+\draw[<->] (-1.9,0.05) -- node[left] {$h(t)$} (-1.9,1.75);
+\draw[->,thick] (0.3,0) -- (-1.7,0) node[pos=0.4,above] {$R$};
+\draw[dashed] (1.7,1.8) -- (2.6,1.8) -- (2.6,1.2);
+\draw[dashed] (1.7,0) -- (2.6,0) -- (2.6,0.6);
+\draw[thick] (2.25,1.2) -- (2.95,1.2);
+\draw[thick] (2.4,0.95) -- (2.8,0.95);
+\draw[thick] (2.25,0.75) -- (2.95,0.75);
+\draw[thick] (2.4,0.6) -- (2.8,0.6);
+\node at (3.1,1.45) {$+$};
+\node at (3.1,0.4) {$-$};
+\node at (3.6,0.9) {$(U)$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）取垂直于电容器极板方向为 $z$ 方向，即极板沿 $z$ 轴运动，电容为：
+\[
+C=\frac{\varepsilon_0\pi R^2}{h_0+vt}
+\]
+两个极板之间的电势差为：
+\[
+V=\frac{Q_0}{C}=Q_0\frac{h_0+vt}{\varepsilon_0\pi R^2}
+\]
+电场强度为：
+\[
+E=\frac Vh=\frac{Q_0}{\varepsilon_0\pi R^2}
+\]
+由于电量保持恒定，因此，两个极板之间的位移电流为零，此外两个极板之间的传导电流也为零，所以，两个极板之间的磁感应强度为零。（说明：此时电容器内部存储的静电能是增加的，
+$W_E=\dfrac{Q_0^2}{2C}=\dfrac{Q_0^2}{2\varepsilon_0\pi R^2}\left(h_0+vt\right)$，$\dfrac{dW_E}{dt}=\dfrac{Q_0^2}{2\varepsilon_0\pi R^2}vt$\ExamErrata{疑为 $\dfrac{Q_0^2}{2\varepsilon_0\pi R^2}v$}，增加的能量来自于移动极板的外力做功，由于极板匀速运动，外力必须等于极板的静电力，证明略。）
+
+\textbf{【另解】}由于忽略边缘效应，因此，空间中磁场可以认为是电荷均匀分布的无限大平面垂直于平面运动时所产生的。而速度 $v$ 很小，因此，磁场与电流满足 BS 定律。而由于每一个与极板垂直的平面均为电流分布的对称平面，由此可断定，空间各点的磁感应强度为零。
+
+（2）两个极板之间接上电源，电压不变，即：
+\[
+\vec E=-\frac Uh\vec e_z=-\frac{U}{h_0+vt}\vec e_z
+\]
+电场随时间变化，因此有位移电流，对应产生的磁感应强度为：
+\[
+2\pi rB=\mu_0I_D=\pi\mu_0r^2\frac{dD}{dt}=\pi\varepsilon_0\mu_0r^2U\frac{v}{\left(h_0+vt\right)^2}
+\]
+\[
+\vec B=\frac{\varepsilon_0\mu_0rU}{2}\frac{v}{\left(h_0+vt\right)^2}\vec e_\varphi=\frac{rU}{2c^2}\frac{v}{\left(h_0+vt\right)^2}\vec e_\varphi
+\]
+\[
+\vec S=\frac{1}{\mu_0}\vec E\times\vec B=\frac{1}{\mu_0}\left(-\frac{U}{h_0+vt}\vec e_z\right)\times\left[\frac{rU}{2c^2}\frac{v}{\left(h_0+vt\right)^2}\vec e_\varphi\right]=\frac{rU^2}{2\mu_0c^2}\frac{v}{\left(h_0+vt\right)^3}\vec e_r=\frac{r\varepsilon_0U^2}{2}\frac{v}{\left(h_0+vt\right)^3}\vec e_r
+\]
+方向为从电容器侧面指向外。
+
+（3）单位时间从电容器侧面流出的能量为：
+\[
+-\iint\vec S\cdot d\vec s=S\left(r=R\right)\cdot2\pi R\left(h_0+vt\right)=\frac{\varepsilon_0\pi R^2U^2v}{\left(h_0+vt\right)^2}=\frac{\varepsilon_0\pi R^2U^2v}{\left(h_0+vt\right)^2}
+\]
+电源回路中的传导电流为：$I=\dfrac{dQ}{dt}=\dfrac{d\left(CU\right)}{dt}=-U\varepsilon_0\pi R^2\dfrac{v}{\left(h_0+vt\right)^2}$
+
+这个电流是流到电源的，因此电源接收到的功率为：
+\[
+P=-UI=\frac{U^2\varepsilon_0\pi R^2v}{\left(h_0+vt\right)^2}
+\]
+正好等于单位时间从电容器侧面流出的能流，即电容器从侧面流出的能量是由电源接收的。
+
+（说明：（3）本问题简化了能量的讨论，只计算独立的两部分：单位面积的流出能量和电源接收的能量，避免去讨论整个系统能量守恒问题，因为整个系统能量守恒满足：
+\[
+-\iint\vec S\cdot d\vec s=\frac{dW}{dt}+\vec F\cdot\vec v
+\]
+$W$ 是整个电容器内部的电场和磁场能量，$F$ 是保持极板匀速运动需要的力，可以证明该等式成立，证明过程略。）
+\end{examans}
+\end{enumerate}
+\end{document}

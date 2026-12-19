@@ -1,0 +1,340 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年秋季学期力学（A）期末试卷}
+
+\textbf{说明：}本次考试为半开卷考试。不能简单给出结果，需写出分析过程。涉及到计算如没有计算器可以估算。
+
+\section*{一、简要回答题（每题 5 分，共 25 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item
+\begin{examq}
+地球上为什么会有潮汐现象？太阳和月球哪一个对地球上潮汐的影响大？为什么？
+\end{examq}
+\begin{examans}
+引力与距离 $r$ 的平方成反比、引力的梯度与 $r$ 的立方成反比，距离越小，梯度越大；天体不同位置的距离 $r$ 不一致，存在引力差，进而产生潮汐现象。（3 分）地月之间的距离比日地之间的小很多，所以月球的影响大。（2 分）
+\end{examans}
+
+\item
+\begin{examq}
+分析并估算你平时正常行走时所受科氏力的大小。合肥纬度约为 $30^\circ$。
+\end{examq}
+\begin{examans}
+取行走速度 $V=1\,\mathrm{m/s}$，人体质量 $m=65\,\mathrm{kg}$（速度和质量设置合理，1 分）
+
+地球自转角速度 $\omega=7.3\times10^{-5}\,\mathrm{rad/s}$（1 分）
+
+$F_{\mathrm{cor}}=2m\vec\omega\times\vec v$（1 分）
+
+南北向行走：$F_{\mathrm{cor}1}=2m\omega\sin(30^\circ)=4.75\times10^{-3}\,\mathrm N$，（1 分）
+
+东西向行走：$F_{\mathrm{cor}2}=2m\omega\sin(90^\circ)=9.49\times10^{-3}\,\mathrm N$，（1 分）
+
+所以，$4.75\times10^{-3}\,\mathrm N<F_{\mathrm{cor}}<9.49\times10^{-3}\,\mathrm N$（未讨论方向的区别只给其中一个的 1 分）
+\ExamNote{两式中已代入 $V=1\,\mathrm{m/s}$}
+\end{examans}
+
+\item
+\begin{examq}
+往暖水瓶灌水时会听到发出的声音声调逐渐升高，解释这一现象产生的物理原因。
+\end{examq}
+\begin{examans}
+向暖水瓶灌水时水与瓶壁撞击会激发声波。由于暖水瓶一端封闭一端开放，声波形成驻波，其波长满足：
+\[
+\lambda=\frac{2L}{n+\frac12},\qquad(n=0,1,2,\dots)
+\]
+其中，$L$ 是暖水瓶中未注水的部分，尤其是基频波长为 $\lambda=4L$。对应的频率 $\nu=c/\lambda$，随着 $L$ 减小频率增大，因此声调升高。
+
+提到驻波，得 2 分，给出驻波波长关系得 2 分，其余部分 1 分。
+\end{examans}
+
+\item
+\begin{examq}
+在狭义相对论中，事件的时序依赖于参考系的选择，不再是绝对的。这样会不会导致有因果关系的两个事件在某个参考系中先后次序颠倒？为什么？
+\end{examq}
+\begin{examans}
+不会（2 分）。设两个事件在一个参考系中的时空坐标为 $(t_1,x_1)$，$(t_2,x_2)$，为了书写简单，将空间位置信息用一维表示。两个事件有因果关系，可知 $\dfrac{x_2-x_1}{t_2-t_1}<c$。由洛伦兹变换，可以验证两事件的时间差 $t_2-t_1$ 的符号是确定的（不可能随参考系的选择而改变）。（3 分）
+\end{examans}
+
+\item
+\begin{examq}
+欧洲大型强子对撞机 LHC 是目前世界上能量最高的强子对撞机。科学家利用一系列复杂的加速设备将质子的能量增加到 $6.8\times10^{12}\,\mathrm{eV}$，其速度非常接近光速。控制两束该能量的质子相向运动，以地面为参考建立静止的坐标系，假设它们初始时刻的速度都可以认为是光速 $c$，且分别沿 $x$ 轴的正方向和负方向相向运动，在坐标原点处发生碰撞。请问，在地面上的科学家看来，这两束质子的相对速度是多少？是否违背狭义相对论中爱因斯坦光速不变原理？请做出解释。
+\end{examq}
+\begin{examans}
+在地面科学家看来，两束质子的相对运动速度是 $2c$。（2 分）
+
+这不违背爱因斯坦光速不变原理，狭义相对论里只规定了在任何一个惯性参考系，物体的运动速度不能超过真空光速，但两个质子（A 和 B）之间的相对速度是在科学家（C）看来的速度，并不是在 A 看来 B 的速度。在 C 看来 A 的速度没有超光速，在 C 看来，B 也没有超光速。因此，并不违背光速不变原理。（3 分）
+\end{examans}
+\end{enumerate}
+
+\section*{二、（15 分）}
+\begin{examq}
+参考系 $K'$ 相对于惯性系 $K$ 以速度 $\vec v$ 匀速运动。在参考系 $K$ 中，一质量为 $m$ 的物体在常力 $\vec F$ 作用下沿与 $\vec v$ 相同的方向直线运动，速度由 $\vec u_1$ 变为 $\vec u_2$。在参考系 $K'$ 中观察，该物体的速度和动能变化为多少？与参考系 $K$ 中的结果是否相同？伽利略变换在这种情况下适用吗？如何解释？
+\end{examq}
+\begin{examans}
+由伽利略变换，参考系 $K'$ 中，物体运动速度由 $\vec u_1-\vec v$ 变为 $\vec u_2-\vec v$，变化了 $\vec u_2-\vec u_1$；与参考系 $K$ 中的结果相同。（2 分）
+
+动能变化为
+\[
+\frac12m\bigl[(u_2-v)^2-(u_2-v)^2\bigr]=\frac12m(u_2^2-u_2^2)-m(u_2-u_1)v
+\]
+\ExamErrata{两处方括号/圆括号中的第二项应分别为 $(u_1-v)^2$ 与 $u_1^2$}
+
+与参考系 $K$ 中的结果不同，相差 $m(u_2-u_1)v$。（3 分）
+
+伽利略变换仍适用，原因是在两个参考系中力的作用距离不同，所以做功大小不同。
+
+都是惯性系，加速度相同，$a=F/m=\dfrac{u_2-u_1}{\Delta t}$。力的作用时间保持相同，设为 $\Delta t$，$\Delta t=\dfrac{u_2-u_1}{F}m$。（2 分）
+
+在参考系 $K$ 中，位移为 $s$，有 $s=u_1t+\frac12a(\Delta t)^2$，$Fs=\frac12m(u_2^2-u_1^2)$。（3 分）\ExamErrata{$u_1t$ 应为 $u_1\Delta t$}
+
+在参考系 $K'$ 中，位移为 $s'$，有 $s'=(u_1-v)\Delta t+\frac12a(\Delta t)^2=s-v\Delta t$，（3 分）
+
+所以有，$Fs'=Fs-Fv\Delta t=\frac12m(u_2^2-u_1^2)-m(u_2-u_1)v$，与动能变化相等，伽利略变换适用。（2 分）
+\end{examans}
+
+\section*{三、（20 分）}
+\begin{examq}
+将一个半径 1 米的光滑金属圆环挂在水平的钉子上，(1) 使其在垂直于钉子的平面内作小幅摆动。其摆动是不是简谐振动？如果是，计算其摆动周期；如果不是，请说明理由。(2) 使上述圆环在平行于钉子的平面内作小幅摆动（即摆动方向与钉子平行）。其摆动是不是简谐振动？如果是，计算其摆动周期；如果不是，请说明理由。（忽略悬挂点的移动）
+\end{examq}
+\begin{examans}
+（1）圆环对中心轴的转动惯量：$I_0=MR^2$。（2 分）
+
+由平行轴定理，圆环对挂点的转动惯量：$I=I_0+MR^2=2MR^2$。（3 分）
+
+则复摆方程：$I\ddot\varphi+mgr\sin\varphi=0$，（$\varphi\approx\sin\varphi$）（2 分）
+
+周期公式：
+\[
+T=2\pi\sqrt{\frac{I}{mgr}}=2\pi\sqrt{\frac{2mr^2}{mgr}}=2\pi\sqrt{\frac{2r}{g}} \tag*{（2 分）}
+\]
+代入数值，$T=2.84\,\mathrm s$。（1 分）
+
+（2）由正交轴定理，圆环绕直径的转动惯量 $I=I_0/2=MR^2/2$。（3 分）
+
+同样由平行轴定理，圆环绕挂点的转动惯量：$I=MR^2+MR^2/2=3MR^2/2$。（2 分）
+
+周期公式：
+\[
+T=2\pi\sqrt{\frac{I}{mgr}}=2\pi\sqrt{\frac{3mr^2}{2mgr}}=2\pi\sqrt{\frac{3r}{2g}} \tag*{（4 分）}
+\]
+代入数值，$T=2.46\,\mathrm s$。（1 分）
+\end{examans}
+
+\section*{四、（10 分）}
+\begin{examq}
+一平面简谐波自左向右传播，在其传播方向上相距 $2\,\mathrm{cm}$ 的 A、B 两点，B 点相位落后 A 点 $\pi/6$。已知波源的频率为 $10\,\mathrm{Hz}$，求波长与波速。若波源在 A 点左侧一定距离处以 $40\,\mathrm{cm/s}$ 的速度沿从 A 到 B 的方向运动，B 点的相位将比 A 点落后多少？
+\end{examq}
+\begin{examans}
+\[
+\Delta\varphi=\frac{2\pi\Delta x}{\lambda},\quad\lambda=\frac{2\pi\Delta x}{\Delta\varphi}=\frac{2\pi\times2\,\mathrm{cm}}{\pi/6}=24\,\mathrm{cm}. \tag*{（3 分）}
+\]
+\[
+c=\nu\lambda=10\,\mathrm{Hz}\times24\,\mathrm{cm}=240\,\mathrm{cm/s}. \tag*{（2 分）}
+\]
+因多普勒效应，
+\[
+\lambda'=\lambda-v_s/\nu=(24-40/10)\,\mathrm{cm}=20\,\mathrm{cm}. \tag*{（3 分）}
+\]
+则 B 点的相位将比 A 点落后
+\[
+\Delta\varphi=\frac{2\pi\Delta x}{\lambda'}=\frac{2\pi\times2}{20}=\frac{\pi}{5}. \tag*{（2 分）}
+\]
+\end{examans}
+
+\section*{五、（20 分）}
+\begin{examq}
+相距 $H$ 的两块平行板之间充满粘滞系数为 $\eta$ 的液体，液体中有一面积为 $S$ 的薄板以速度 $v$ 平行两板水平移动，由于粘性带动液体运动。假设垂直方向速度大小的分布规律是线性的，求当薄板距离其中一边为 $h$ 时受到的阻力。在何位置受到的阻力最小？
+\begin{center}
+\begin{tikzpicture}
+\fill[pattern=north east lines] (0,1.6) rectangle (5,1.75);
+\draw (0,1.6) -- (5,1.6);
+\fill[pattern=north east lines] (0,-0.15) rectangle (5,0);
+\draw (0,0) -- (5,0);
+\draw[{Stealth}-{Stealth}] (0.2,0) -- (0.2,1.6) node[midway,right] {$H$};
+\draw[fill=gray!50] (1.5,0.5) rectangle (3.4,0.58);
+\draw[{Stealth}-{Stealth}] (1.3,0) -- (1.3,0.54) node[midway,left] {$h$};
+\draw[-{Stealth}] (3.7,0.54) -- (4.5,0.54) node[above] {$v$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+平板带动两侧液体流动，速度呈线性分布，至边界流速为 0，板处速度为 $v$。（2 分）
+
+平板一边受到的粘滞应力为：
+\[
+\tau_1=\eta\cdot\frac{v}{H-h} \tag*{（4 分）}
+\]
+平板另一边受到的粘滞应力为：
+\[
+\tau_2=\eta\cdot\frac{v}{h} \tag*{（4 分）}
+\]
+两侧粘滞力方向一致，合力为：
+\[
+F=(\tau_1+\tau_2)\cdot S=\eta\cdot\frac{vH}{(H-h)h} \tag*{（6 分）}
+\]
+要求阻力最小则分母最大，所以有：$H-h=h$，即 $h=\dfrac H2$。（3 分）
+
+即板在中间位置时受到的阻力最小为：
+\[
+F_{\min}=\frac{4\eta v}{H} \tag*{（1 分）}
+\]
+\ExamErrata{上两式右端均漏乘面积 $S$，应为 $\eta S\frac{vH}{(H-h)h}$ 与 $\frac{4\eta Sv}{H}$}
+\end{examans}
+
+\section*{六、（10 分）}
+\begin{examq}
+如右图所示，有一直木棒静止于地面 S 系（$Oxy$），测得木棒长度为 $L_1$，与 $x$ 轴夹角 $\theta_1=30^\circ$。现使木棒沿 $x$ 轴正方向以高速 $v$ 运动（$S'$ 系）。当在 S 系中的静止观察者测得木棒与 $x$ 轴夹角 $\theta_2=45^\circ$ 时，观察者测得的木棒长度 $L_2$ 为多大？$v$ 又为多大？
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}] (0,0) -- (3.2,0) node[below] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,3.0) node[left] {$y$};
+\node[below] at (0,0) {$O$};
+\draw (0,0) -- (2.6,2.5);
+\draw (0.6,0) arc (0:44:0.6);
+\node at (22:0.9) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{常用物理量：}
+
+\begin{tabular}{@{}ll@{}}
+万有引力常数 $G=6.6742\times10^{-11}\,\mathrm{N\cdot m^2\cdot kg^{-2}}$ & 月球平均半径 $R_{\text{月}}=1.74\times10^{6}\,\mathrm m$\\
+地球平均半径 $R_{\text{地}}=6.37\times10^{6}\,\mathrm m$ & 月球质量 $M_{\text{月}}=7.35\times10^{22}\,\mathrm{kg}$\\
+地球质量 $M_{\text{地}}=5.97\times10^{24}\,\mathrm{kg}$ & 日地平均距离 $1.496\times10^{11}\,\mathrm m$\\
+太阳质量 $M_{\text{日}}=1.99\times10^{30}\,\mathrm{kg}$ & 地月平均距离 $3.844\times10^{8}\,\mathrm m$
+\end{tabular}
+\end{examq}
+\begin{examans}
+在 $S'$ 系中，木棒在 $x'$ 轴和 $y'$ 轴的空间间隔分别为
+\[
+\Delta x'=L_1\cos\theta_1=\frac{\sqrt3}{2}L_1,\qquad\Delta y'=L_1\sin\theta_1=\frac12L_1\qquad(1)\quad\text{2 分}
+\]
+根据洛伦兹长度收缩，在 S 系中空间间隔
+\begin{align*}
+&\Delta x=\sqrt{1-v^2/c^2}\,\Delta x'=\frac{\sqrt3}{2}L_1\sqrt{1-v^2/c^2}\qquad(2)\quad\text{1 分}\\
+&\Delta y=\Delta y'=\frac12L_1\qquad(3)\quad\text{1 分}
+\end{align*}
+根据题意，
+\begin{align*}
+&\Delta x=L_2\cos\theta_2=\frac{\sqrt2}{2}L_2\qquad(4)\quad\text{1 分}\\
+&\Delta y=L_2\sin\theta_2=\frac{\sqrt2}{2}L_2\qquad(5)\quad\text{1 分}
+\end{align*}
+联立 (3) 和 (5) 可得
+\[
+L_2=\frac{\sqrt2}{2}L_1\qquad(6)\quad\text{2 分}
+\]
+由 (2) 和 (4) 可得 $\frac{\sqrt2}{2}L_2=\sqrt{1-v^2/c^2}\,\frac{\sqrt3}{2}L_1$，代入 (6) 可得
+\[
+v=\frac{\sqrt6}{3}c\quad\text{2 分}
+\]
+又：根据 (4) 和 (5) 可得
+\[
+\tan\theta_2=\frac{\Delta y}{\Delta x}=\frac{1}{\sqrt{1-v^2/c^2}}\frac{\Delta'_y}{\Delta'_x}=\frac{1}{\sqrt{1-v^2/c^2}}\tan\theta_2
+\]
+\ExamErrata{最右端应为 $\tan\theta_1$}
+
+代入 (1)--(3)，同样可解得
+\[
+v=\frac{\sqrt6}{3}c
+\]
+\end{examans}
+\end{document}

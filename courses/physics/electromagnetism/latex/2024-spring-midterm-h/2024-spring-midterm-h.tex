@@ -1,0 +1,183 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2024 年春季学期电磁学（H）期中试卷（回忆版）}
+
+\ExamRecallNote{考试时间为 2024 年 5 月 16 日（周四）19:00--21:20。本试卷为回忆版，题目表述与原卷严重不符，仅保证了物理图像与所给条件与试卷一致；本试卷仅为协助 24 级以后的严济慈物理科技英才班同学进行考前复习而整理。课程授课教师与原卷命题教师为叶邦角老师。}
+
+\begin{enumerate}[label=\chinese*、, leftmargin=2.2em, itemsep=1em]
+\item
+\begin{examq}
+在真空中有一相对介电常数为 $\varepsilon_r$ 的导体球，球半径为 $R$，使其均匀带电 $Q$。求：
+\begin{enumerate}[label=\arabic*.]
+\item 球内部的极化电荷和球表面的极化电荷；
+\item 球内部的静电能、球外部的静电能和总静电能；
+\item 系统的宏观静电能和极化静电能；
+\item 若球的电导率为 $\sigma$，求任意时间 $t$、距离球心 $r$ 的球内部的电场强度和电流密度；
+\item 到达平衡态时产生的焦耳热。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+有一样品（尺度为 mm），可看作无限大接地平面，距离平面 $d$ 处有一探头（尺度为 nm），探头可近似看作一半径为 $R$ 的导体球，$d$ 为球心到平板的距离。求：
+\begin{enumerate}[label=\arabic*.]
+\item 在零阶近似下，二者之间的电容；
+\item 在一阶近似下（点电荷模型），二者之间的电容；并求探头受到的作用力；
+\item 在二阶近似下（电偶极子模型），二者之间的电容（已知导体球在匀强电场中的感应电偶极子为 $p_0=4\pi\varepsilon_0a^3E_0$）；
+\item 在二阶近似下，探头受到的作用力（用梯度力公式 $\bm F=(\bm p\cdot\nabla)\bm E$ 计算）；
+\item 在二阶近似下，将探头移到无穷远处所需要做的功。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,-1.6) -- (0,1.6);
+\foreach \y in {-1.5,-1.3,...,1.5} \draw (0,\y) -- (-0.18,\y-0.18);
+\draw[dashed, gray] (0,0) -- (3.6,0);
+\node at (2.0,-0.3) {$d$};
+\draw (3.8,0) circle (0.2);
+\draw[-{Stealth}] (3.8,0) -- (3.94,0.14);
+\node at (4.15,0.25) {\small $R$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+在无限大电导率为 $\sigma_0$ 的空间内，有均匀电流场 $\bm j_0$，场中有一电导率为 $\sigma$ 的导体球，已知导体球内部由球表面所带电荷产生的电场为均匀电场，球外部由球产生的电场可看作电偶极子产生的电场。求：
+\begin{enumerate}[label=\arabic*.]
+\item 球内和球外的电势分布；
+\item 球内和球外的电场分布；
+\item 感应电偶极子的大小和球表面的电荷分布；
+\item 球电导率 $\sigma$ 为多少时有最大焦耳功率？并求出这个最大功率。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\foreach \y in {-1.25,-0.75,-0.25,0.25,0.75,1.25} \draw[blue!60, -{Stealth}] (0,\y) -- (6.5,\y);
+\shade[ball color=blue!70] (3.4,0.1) circle (0.75);
+\node[white] at (3.6,0.35) {\small $\sigma$};
+\node at (1.7,0.95) {\small $\sigma_0$};
+\node at (5.4,1.05) {\small $\bm j_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+无限大平面被一条水平直线分为两部分，有一半径为 $R$、密度为 $\rho$ 的导体球，球心过水平直线。在球外部，水平直线下侧充满密度为 $\rho_1$、相对介电常数为 $\varepsilon_1$ 的液体；上侧充满密度为 $\rho_2$、相对介电常数为 $\varepsilon_2$ 的液体。其中 $\rho_1>2\rho$，$\rho_2\ll\rho$。求：
+\begin{enumerate}[label=\arabic*.]
+\item 当球所带电荷量 $Q$ 为多少时球可以在该位置保持平衡；
+\item 上半球和下半球所带的自由电荷、极化电荷和总电荷；
+\item 系统的电容；
+\item 若下半介质和上半介质电导率分别为 $\sigma_{\text{导}1}$、$\sigma_{\text{导}2}$，求达到平衡时产生的焦耳热；
+\item 介质的总电阻和耗散时间常数 $\tau$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[gray!35] (0,1.1) rectangle (3.8,2.3);
+\fill[gray!65] (0,0) rectangle (3.8,1.1);
+\fill[white] (1.9,1.1) circle (0.6);
+\draw (0,0) rectangle (3.8,2.3);
+\draw (1.9,1.1) circle (0.6);
+\draw[-{Stealth}] (1.9,1.1) -- ++(50:0.6);
+\node at (2.35,1.5) {\small $R$};
+\node at (1.55,1.0) {\small $\rho$};
+\node at (0.7,1.6) {\small $\rho_2,\varepsilon_2$};
+\node at (0.7,0.6) {\small $\rho_1,\varepsilon_1$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

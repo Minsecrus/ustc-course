@@ -1,0 +1,1113 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usepackage{listings}
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4,
+  upquote=true,
+  showstringspaces=false,
+  escapeinside={<@}{@>}
+}
+\newcommand{\blank}[1]{\underline{\makebox[3em]{(#1)}}}
+\newcommand{\stu}{{\color{black!65}【另一份学生解答】}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2021 年秋季学期计算机程序设计期末试卷（B 卷）}
+
+\ExamNote{答案以官方参考答案为准；“另一份学生解答”为另一份学生整理的解答（含说明），与官方答案不一致处并列给出}
+
+\section*{一、单选题（共 26 分，第 1$\sim$20 题每题 1 分，第 21$\sim$24 题每题 1.5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+关于 C 语言程序下列错误的是（\qquad）
+
+A) 每个 C 程序都必须在某个位置包含一个 \texttt{main()} 函数
+
+B) 每个 C 程序都是由函数和变量组成的
+
+C) 每个 C 程序都从 main 函数的起点开始执行
+
+D) 由于 main 函数不能被任何函数调用，所以它不能带参数
+\end{examq}
+\begin{examans}
+B
+
+\stu D。main 函数可以被其他函数及其自己调用，也可以添加命令行参数。
+\end{examans}
+
+\item
+\begin{examq}
+下列 C 语言用户标识符中合法的是（\qquad）
+
+A) \texttt{\_sum}\qquad B) \texttt{2year}\qquad C) \texttt{long}\qquad D) \texttt{Mr.Wang}
+\end{examq}
+\begin{examans}
+A
+
+\stu A。B 不能数字开头，C 保留关键字，D 中 \texttt{.} 在标识符中是非法字符。
+\end{examans}
+
+\item
+\begin{examq}
+将两个 8 位有符号数运算后的结果按 8 位无符号数处理其值为 160，实际上它代表（\qquad）
+
+A) $-95$\qquad B) $-96$\qquad C) $-128$\qquad D) $-160$
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+逻辑运算符两侧运算对象的数据类型（\qquad）
+
+A) 只能是 0 或 1\qquad B) 只能是 0 或非 0 正数
+
+C) 只能是整型或字符型数据\qquad D) 可以是任何类型的数据
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+以下程序所表示的分段函数是（\qquad）
+\begin{lstlisting}
+#include<stdio.h>
+int main(){
+    int x,y;
+    printf("Enter x:");
+    scanf("%d",&x);
+    y=x>=0?2*x+1:0;
+    printf("x=%d:f(x)=%d",x,y);
+    return 0;
+}
+\end{lstlisting}
+\begin{tabular}{ll}
+A) $f(x)=\begin{cases}0 & (x\le 0)\\ 2x+1 & (x>0)\end{cases}$ &
+\qquad B) $f(x)=\begin{cases}0 & (x\ge 0)\\ 2x+1 & (x<0)\end{cases}$ \\[4ex]
+C) $f(x)=\begin{cases}2x+1 & (x<0)\\ 0 & (x\ge 0)\end{cases}$ &
+\qquad D) $f(x)=\begin{cases}0 & (x<0)\\ 2x+1 & (x\ge 0)\end{cases}$
+\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+设有语句：\lstinline!int a=2,b=3,c=4; float x=3.5,y=4.8;!
+则表达式 \lstinline|!(a+b)+c-1&&b+c/2| 和表达式 \lstinline!x+a%3*(int)(x+y)%2/4! 的值分别为（\qquad）
+
+A) 0 和 3.50000\qquad B) 1 和 3.50000\qquad C) 0 和 4.50000\qquad D) 1 和 4.50000
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+执行下列程序后，变量 \texttt{i} 的值是（\qquad）
+\begin{lstlisting}
+int i=10,b=1;
+switch ( i ) {
+    case 9:     ++i;
+    case 10:    i*2;
+    case 11:    b=(i=++b,i+3,i/3);
+            break;
+    default :   i+=1;
+}
+\end{lstlisting}
+A) 20\qquad B) 2\qquad C) 11\qquad D) 1
+\end{examq}
+\begin{examans}
+B
+
+\stu B。执行 case 10 和 case 11 中的内容。
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的输出结果是（\qquad）
+\begin{lstlisting}
+#include<stdio.h>
+int main() {
+    int a,b;
+    for(a=1,b=1;a<=100;a++) {
+        if(b>=10) break;
+        if(b%3==1) {
+            b+=3;
+            continue;
+        }
+    }
+    printf("%d\n",a);
+    return 0;
+}
+\end{lstlisting}
+A) 101\qquad B) 6\qquad C) 15\qquad D) 4
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+在 C 语言程序中，有关函数的定义正确的是（\qquad）
+
+A) 函数的定义可以嵌套，但函数的调用不可以嵌套
+
+B) 函数的定义不可以嵌套，但函数的调用可以嵌套
+
+C) 函数的定义和函数的调用均不可以嵌套
+
+D) 函数的定义和函数的均可以嵌套
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的正确运行结果是（\qquad）
+\begin{lstlisting}
+#include<stdio.h>
+int f(int a) {
+    int b = 0;
+    static int c = 4;
+    b++; c++;
+    return(a + b + c);
+}
+int main() {
+    int a = 2, i;
+    for (i = 0; i< 3; i++)
+        printf("%4d", f(a));
+    return 0;
+}
+\end{lstlisting}
+A) 8\quad 8\quad 8\qquad B) 8\quad 11\quad 14\qquad C) 8\quad 10\quad 12\qquad D) 8\quad 9\quad 10
+\end{examq}
+\begin{examans}
+D
+
+\stu D（其实空格有问题）。
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的运行结果是（\qquad）
+\begin{lstlisting}
+int a[2][3] = {0,1,2,3,4,5};
+int *p = &a[0][0];
+printf("%d", p[1*3+0]);
+\end{lstlisting}
+A) 2\qquad B) 3\qquad C) 4\qquad D) 5
+\end{examq}
+\begin{examans}
+B
+
+\stu B。\lstinline!p[1*3+0]! 也就是 \lstinline!a[1][0]!，也就是第四个元素。
+\end{examans}
+
+\item
+\begin{examq}
+如下代码中，要获得“103”，以下描述不正确的是（\qquad）
+\begin{lstlisting}
+struct ND   {
+    int id;
+    struct ND *next;
+}*p,*q,*r;
+p=(struct ND*)malloc(sizeof(struct ND)); p->id=101;
+q=(struct ND*)malloc(sizeof(struct ND)); q->id=102;
+r=(struct ND*)malloc(sizeof(struct ND)); r->id=103;
+p->next=q;
+q->next=r;
+\end{lstlisting}
+A) \lstinline!r->id!\qquad B) \lstinline!r->next->id!\qquad C) \lstinline!q->next->id!\qquad D) \lstinline!p->next->next->id!
+\end{examq}
+\begin{examans}
+B
+
+\stu B。表示内容为 \lstinline!r->id!。
+\end{examans}
+
+\item
+\begin{examq}
+以下代码的输出结果是（\qquad）
+\begin{lstlisting}
+int a[2][3]={1,2,3,4,5,6};
+int (*p)[3]=&a[0];
+printf("%d,",(*++p)[1]);
+p=a;
+printf("%d",(*p)[1]);
+\end{lstlisting}
+A) 2,2\qquad B) 2,5\qquad C) 4,2\qquad D) 5,2
+\end{examq}
+\begin{examans}
+D
+
+\stu D。\lstinline!(*++p)[1]! 即 \lstinline!a[1][1]!，\lstinline!(*p)[1]! 即 \lstinline!p[0][1]!。
+\end{examans}
+
+\item
+\begin{examq}
+\begin{lstlisting}
+int mystrlen(char *s) {
+    int n;
+    for (n = 0; *s != '\0'; s++)
+        n++;
+    return n;
+}
+int main() {
+    char s[10]="USTC";
+    char *p1="USTC";
+    char *p2=p1;
+    ***
+}
+\end{lstlisting}
+在主函数中 \texttt{***} 处调用 mystrlen 函数的错误语句是（\qquad）
+
+A) \lstinline!mystrlen(s);!\qquad B) \lstinline!mystrlen(&s[0]);!\qquad C) \lstinline!mystrlen(p1);!\qquad D) \lstinline!mystrlen(*p2);!
+\end{examq}
+\begin{examans}
+D
+
+\stu D。\lstinline!*p2! 是 char 类型，参数不对。
+\end{examans}
+
+\item
+\begin{examq}
+已知 \lstinline!char x[]="hello", y[]={'h','e','l','l','o'};! 则关于两个数组长度的正确描述是（\qquad）
+
+A) 相同\qquad B) \texttt{x} 大于 \texttt{y}\qquad C) \texttt{x} 小于 \texttt{y}\qquad D) 以上答案都不对
+\end{examq}
+\begin{examans}
+B
+
+\stu B。\texttt{x} 末尾有 \lstinline!'\0'!，\texttt{y} 无。
+\end{examans}
+
+\item
+\begin{examq}
+已知学生记录及变量的定义如下
+\begin{lstlisting}
+struct student {
+    int no;
+    char name[20];
+    char gender;
+    struct{int year,month,day;}birth;
+}
+struct student s,*ps;
+ps=&s;
+\end{lstlisting}
+以下能给 \texttt{s} 中的 \texttt{year} 成员赋值 2005 的语句是（\qquad）
+
+A) \lstinline!s.year=2005;!\qquad B) \lstinline!ps.year=2005;!\qquad C) \lstinline!ps->year=2005;!\qquad D) \lstinline!s.birth.year=2005;!
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+当运行时输入：\texttt{abcd\$abcde}，下面程序的运行结果是（\qquad）
+\begin{lstlisting}
+#include<stdio.h>
+int main() {
+    while(putchar(getchar())!='$');
+    printf("end");
+}
+\end{lstlisting}
+A) \texttt{abcd\$abcde}\qquad B) \texttt{abcdend}\qquad C) \texttt{abcd\$end}\qquad D) \texttt{abcd\$abcdeend}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+
+\item
+\begin{examq}
+下列语句中，将 \texttt{p} 定义成一个指针型变量的是（\qquad）。
+
+A) \lstinline!double *p[5];!\qquad B) \lstinline!double (*p)[5];!\qquad C) \lstinline!double *p(5);!\qquad D) \lstinline!double *p();!
+\end{examq}
+\begin{examans}
+B
+
+\stu B。A 是数组类型，C 不合法，D 是函数类型。
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的运行结果是（\qquad）
+\begin{lstlisting}
+#include <stdio.h>
+void fun(int x) {
+    if(x/2>0)
+        fun(x/2-2);
+    printf("%d ",x);
+}
+int main() {
+    fun(20);
+    printf("\n");
+    return(0);
+}
+\end{lstlisting}
+A) 20 8 2 $-1$\qquad B) 2 8 20\qquad C) 8\qquad D) $-1$ 2 8 20
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+
+\item
+\begin{examq}
+以下代码运行后，\texttt{i,j,k,m,n} 的输出结果为（\qquad）
+\begin{lstlisting}
+#include <string.h>
+int main() {
+    char *ps="0123456789";
+    char buffer[]="Hello";
+    int i=sizeof(ps);
+    int j=sizeof(*ps);
+    int k=strlen(ps);
+    int m=strlen(buffer);
+    int n=sizeof(buffer);
+    printf("%d %d %d %d %d\n",i,j,k,m,n);
+}
+\end{lstlisting}
+A) 8 1 10 5 6\qquad B) 8 4 10 5 6\qquad C) 1 1 11 6 5\qquad D) 8 1 10 5 5
+\end{examq}
+\begin{examans}
+A
+
+\stu A。\texttt{ps} 是指针，在 64 位程序中大小为 8 字节；\lstinline!*ps! 是 char 类型；ps 数组有 10+1（\lstinline!'\0'!）个元素；buffer 字符串有 5 个元素；数组大小为 6（\lstinline!'\0'!）。
+\end{examans}
+
+\item
+\begin{examq}
+以下说法错误的是（\qquad）
+
+A) 指针是一种保存变量地址的变量。
+
+B) 一般情况下，同其它类型的变量一样，指针也可以初始化。
+
+C) 对指针有意义的初始化只能是表示地址的表达式。
+
+D) 指针若赋值 NULL 则指向 0x0 这个地址。
+\end{examq}
+\begin{examans}
+C
+
+\stu D。NULL 表示不指向任意内容，具体根据编译器实现，一般为 0x0。
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的运行结果是（\qquad）
+\begin{lstlisting}
+#include <stdio.h>
+void fun(int *p, int n) {
+    int i,t;
+    for(i=0;i<n/2;i++)  {
+        t=*(p+i);
+        p[i]=p[n-1-i];
+        *(p+n-1-i)=t;
+    }
+}
+int main() {
+    int i,a[10]={9,8,7,6,5,4,3,2,1,0};
+    fun(a,10);
+    printf("%3d",a[5]);
+}
+\end{lstlisting}
+A) 5\qquad B) 6\qquad C) 4\qquad D) 7
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+
+\item
+\begin{examq}
+以下程序的运行结果是（\qquad）
+\begin{lstlisting}
+struct {
+    int id;
+    char name[15];
+}stu[4]={2101,"Darkness",2102,"Gorgeous",2103,"Light",2104,"Tread"},*p=stu;
+p++;
+printf("%c\n",++p->name[1]);
+\end{lstlisting}
+A) E\qquad B) o\qquad C) p\qquad D) L
+\end{examq}
+\begin{examans}
+C
+
+\stu C。\texttt{++} 最后执行。
+\end{examans}
+
+\item
+\begin{examq}
+若有函数定义如下：
+\begin{lstlisting}
+int func(int n) {
+    if (n>0)
+        return n+func(n-1);
+    return 0;
+}
+\end{lstlisting}
+则 \texttt{func(10)} 的值为（\qquad）。
+
+A. 0\qquad B. 10\qquad C. 45\qquad D. 55
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\end{enumerate}
+
+\section*{二、多选题（共 9 分，每题 1.5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+以下表达式的值是整型的有（\qquad）
+
+A: \lstinline!sizeof(double)!\qquad B: \lstinline!3.5-0.5!\qquad C: \lstinline!'x'!\qquad D: \lstinline!3.5>0.5!
+\end{examq}
+\begin{examans}
+ACD
+
+\stu AD。
+\end{examans}
+
+\item
+\begin{examq}
+设 \texttt{x}、\texttt{y} 和 \texttt{z} 是 int 型变量，且 \texttt{x=3,y=4,z=5}，则下面表达式中值为 0 的是（\qquad）
+
+A) \lstinline!'x'&&'y'!\qquad B) \lstinline!x>=y;!\qquad C) \lstinline!x||y+z&&y-z!\qquad D) \lstinline-!((x<y)&&!z||1)-
+\end{examq}
+\begin{examans}
+BD
+\end{examans}
+
+\item
+\begin{examq}
+以下关于编译预处理的叙述中正确的是（\qquad）
+
+A) 预处理命令行必须以 \# 开始
+
+B) 一条有效的预处理命令必须单独占据一行
+
+C) 预处理命令行只能位于源程序中所有语句之前
+
+D) 预处理命令不是 C 语言本身的组成部分
+\end{examq}
+\begin{examans}
+ABD
+
+\stu ABD。预处理命令可以在其他位置（似乎是任意位置，例如 \texttt{\#ifdef}），预处理命令由预处理器处理，不由编译器（核心）处理，不属于 C 语言本身。
+\end{examans}
+
+\item
+\begin{examq}
+若有说明语句如下：
+\begin{lstlisting}
+char a[]="It is mine";
+char *p=a;
+\end{lstlisting}
+则以下正确的叙述是（\qquad）
+
+A) \lstinline!a+2! 表示的是字符 \lstinline!'t'! 所在存储单元的地址
+
+B) \texttt{p} 指向另外的字符串时，字符串的长度不受限制
+
+C) \lstinline!*(p+i)! 等价于 \lstinline!p[i]!
+
+D) \texttt{a} 中只能存放 10 个字符
+\end{examq}
+\begin{examans}
+BC
+
+\stu BC。D：\texttt{a} 大小是 11，该种初始化方式会添加 \lstinline!'\0'!。
+\end{examans}
+
+\item
+\begin{examq}
+在一个单链表结构中，指针 \texttt{p} 指向链表的倒数第二个结点，指针 \texttt{s} 指向新结点，则能将 \texttt{s} 所指的结点插入到链表末尾的语句组是（\qquad）
+
+A) \lstinline!p=p->next; s->next=p; p->next=s!
+
+B) \lstinline!p=(*p).next; (*s).next=(*p).next; (*p).next=s!
+
+C) \lstinline!s->next=NULL; p=p->next; p->next=s!
+
+D) \lstinline!p=p->next; s->next=p->next; p->next=s!
+\end{examq}
+\begin{examans}
+BCD
+\end{examans}
+
+\item
+\begin{examq}
+以下说法正确的是（\qquad）
+
+A) 在函数之外定义的变量是全局变量
+
+B) 全局变量可以被本文件中的其他函数访问
+
+C) 局部变量仅仅在其所在的函数内部范围内有效
+
+D) 静态（static）变量的生存期贯穿于整个程序的运行期间
+\end{examq}
+\begin{examans}
+ABCD
+
+\stu ABD。C 语言的早期版本只允许在函数开头定义局部变量，因此可以认为 C 正确（现在版本允许在函数内的任意大括号内定义局部变量，只在该大括号内可用）。
+\end{examans}
+\end{enumerate}
+
+\section*{三、填空（共 10 分，每空 1 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+已定义 \lstinline!float x = 213.82631;! 语句 \lstinline!printf("%-4.2f\n",x);! 的输出结果是\blank{1}。
+\end{examq}
+\begin{examans}
+(1) 213.82 \ExamErrata{按 \texttt{\%-4.2f} 四舍五入输出应为 213.83}
+
+\stu 213.83。
+\end{examans}
+
+\item
+\begin{examq}
+若有以下定义：\lstinline!char c ='\X41';! 则变量 C 中包含的字符个数为\blank{2}。
+\end{examq}
+\begin{examans}
+(2) 1
+
+\stu 1。\lstinline!\X41! 表示用 16 进制表示的 ASCII 码。
+\end{examans}
+
+\item
+\begin{examq}
+有定义 \lstinline!char str[]="\nUSTC\n2021";! 则表达式 \lstinline!sizeof(str) /sizeof(str[0])! 的值是：\blank{3}。
+\end{examq}
+\begin{examans}
+(3) 11
+
+\stu 11。10 个字符加 \lstinline!'\0'!。
+\end{examans}
+
+\item
+\begin{examq}
+若有以下定义：\lstinline!char array[2]="0", *p=array;! 则表达式 \lstinline!(*p++) == '\0'! 的值为：\blank{4}。
+\end{examq}
+\begin{examans}
+(4) 0
+
+\stu 0。\lstinline!*p++! 是取 \texttt{p} 指向内容，为 \lstinline!'0'!，然后把 \texttt{p} 自增，\lstinline!'0'! 值是 48，不是 0。
+\end{examans}
+
+\item
+\begin{examq}
+程序中有下列程序语句：（2 分）
+\begin{lstlisting}
+unsigned char x=100, y=200;
+do{
+    x = x+y, y = x-y, x = x-y;
+}while (0);
+printf ("%d %d\n", x, y);
+\end{lstlisting}
+输出结果应为：\blank{5}\quad\blank{6}
+\end{examq}
+\begin{examans}
+(5) 200\qquad (6) 100
+\end{examans}
+
+\item
+\begin{examq}
+设有定义 \lstinline!char x, y;! 请写出描述“\texttt{x}, \texttt{y} 同时为小写字母或者同时为大写字母”的表达式：\blank{7}
+\end{examq}
+\begin{examans}
+(7)
+\begin{lstlisting}
+(x>='A' && y>='A' && x<='Z' && y<='Z' || x>='a' && y>='a' && x<='z' && y<='z')
+\end{lstlisting}
+\stu
+\begin{lstlisting}
+(((x>='a')&&(x<='z'>))&&((y>='a')&&y<='z'))
+||(((x>='A')&&(x<='Z'))&&((y>='A')&&(y<='Z')))
+\end{lstlisting}
+\ExamErrata{学生解答中 \texttt{(x<='z'>)} 多了一个 \texttt{>}}
+\end{examans}
+
+\item
+\begin{examq}
+现已定义 \lstinline!int i=100;! 执行语句 \lstinline|while(i-- >0){ if (!i) break;}| 后，\texttt{i} 的值为\blank{8}。
+\end{examq}
+\begin{examans}
+(8) 0
+\end{examans}
+
+\item
+\begin{examq}
+\lstinline!printf("%d", EOF);! 结果是：\blank{9}。
+\end{examq}
+\begin{examans}
+(9) $-1$
+\end{examans}
+
+\item
+\begin{examq}
+有定义 \lstinline!int i=1, a[10][5]={1,2,3,4,5,6,7,8,9,10}, (*p)[5]=a;! 则表达式 \lstinline!*(*(p+i)+5)! 的值为\blank{10}。
+\end{examq}
+\begin{examans}
+(10) 0
+
+\stu 0。表达式等价于 \lstinline!a[2][0]!，未被初始化赋值的部分。
+\end{examans}
+\end{enumerate}
+
+\section*{四、程序填空题（共 30 分，每空 1.5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+统计给定数组 \texttt{a} 中素数的个数并输出。
+\begin{lstlisting}
+#include <stdio.h>
+int prinum(int *a) {
+    int count=0,i,j,k;
+    for(i=0;i<10;i++)   {
+       for (j=2;j<=a[i]-1;j++)
+           if(<@\blank{1}@>) <@\blank{2}@>;
+              break;
+       if(<@\blank{3}@>)
+           count++;
+    }
+    return count;
+}
+int main()
+{   int a[10]={11,3,50,17,81,9,10,101,111,12};
+    printf("prime numbers are: %d \n", prinum(<@\blank{4}@>) );
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+(1) \lstinline!a[i]&j==0! \ExamErrata{疑为 \texttt{a[i]\%j==0}}\qquad (2) \lstinline!break!\qquad (3) \lstinline!j==a[i]!\qquad (4) \lstinline!a!
+
+\stu (1) \lstinline|(a[i]%j)!=0|\qquad (2) \lstinline!continue!\qquad (3) \lstinline!j==a[i]!\qquad (4) \lstinline!a!
+\end{examans}
+
+\item
+\begin{examq}
+统计字符串中字母的个数，请填空。
+\begin{lstlisting}
+int main() {
+   char str[50];
+   int i, <@\blank{5}@>;
+   scanf("%s", <@\blank{6}@>);
+   for(i=0; <@\blank{7}@>;i++)
+     if(<@\blank{8}@>)    j++;
+   printf("j=%d\n",j);
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+(5) \lstinline!j=0!\qquad (6) \lstinline!str!\qquad (7) \lstinline|str[i]!='\0'| 或 \lstinline!i<strlen(str)!
+
+(8) \lstinline!str[i]>='A'&&str[i]<='Z'||str[i]>='a'&&str[i]<='z'!
+
+\stu (7) \lstinline|str[i]!='\0'|；(8) \lstinline!((str[i]>='a')&&(str[i]<='z'))||((str[i]>='A')&&(str[i]<='Z'))!；其余同上。
+\end{examans}
+
+\item
+\begin{examq}
+下数组 \texttt{a} 中存放 \texttt{N} 个由小到大排列的有序整数。把从键盘输入的整数 \texttt{m} 插入到数组 \texttt{a} 中，使插入后的数组 \texttt{a} 仍然有序，请填空。
+\begin{lstlisting}
+#define N 6
+int main() {
+   int i,j,m;
+   int a[<@\blank{9}@>]={10,20,30,40,50,60};
+   scanf("%d",&m);
+   for(j=0;j<N;j++)
+      if(<@\blank{10}@><a[j])  break;
+   for(i=N;i>j;i--)
+      a[i]=a[<@\blank{11}@>];
+   a[j]=<@\blank{12}@>;
+   for(i=0;i<N+1;i++)
+         printf("%d",a[i]);
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+(9) \lstinline!N+1!\qquad (10) \lstinline!m!\qquad (11) \lstinline!i-1!\qquad (12) \lstinline!m!
+\end{examans}
+
+\item
+\begin{examq}
+下列函数 \texttt{tax} 根据收入金额 \texttt{salary}（$\ge 0$）对应不同税率计算应缴税额，并返回应缴税额。税率计算公式 $f(x)$ 如下：
+\[
+f(x)=\begin{cases}
+0, & x<1000\\
+5\%, & 1000\le x<3500\\
+10\%, & 3500\le x<5000\\
+15\%, & x\ge 5000
+\end{cases}
+\]
+\begin{lstlisting}
+float tax(int salary){
+    switch (<@\blank{13}@>)   {
+        case 0:
+        case 1:
+            return 0;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            <@\blank{14}@>;
+        case 7:
+        case 8:
+        case 9:
+            return salary*0.1;
+        default:
+            <@\blank{15}@>;
+    };
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+(13) \lstinline!salary/500!\qquad (14) \lstinline!return salary*0.05;!\qquad (15) \lstinline!return salary*0.15;!
+\end{examans}
+
+\item
+\begin{examq}
+折半查找算法。已知数组中的元素按照从小到大排列，本函数使用折半查找算法从数组中查找指定数字。若找到该数字，则返回该元素的下标；若未找到该数字，则返回 $-1$。
+\begin{lstlisting}
+#include <stdio.h>
+#define N  11
+int binary_search (int *a, int n, int key){
+     int low=0, mid, high=n-1;
+     while (low <= high) {
+        mid = (low + high) / 2;
+        if (key > a[mid])
+            low = <@\blank{16}@>;
+        else if (key == a[mid])
+            return <@\blank{17}@>;
+        else
+            high = <@\blank{18}@>;
+      }
+    return <@\blank{19}@>;
+}
+
+int main(){
+    int a[N]={5, 13, 19, 21, 37, 56, 64, 75, 80, 88, 92};
+    int key, index;
+    printf("Input key: \n");
+    scanf("%d", &key);
+    index = binary_search(<@\blank{20}@>);
+    if (index < 0)
+        printf("The key is not found!\n");
+    else
+        printf("index=%d, key=%d\n", index, key);
+    return 0;
+}
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+(16) \lstinline!mid+1!\qquad (17) \lstinline!mid! 或 \lstinline!(mid)!\qquad (18) \lstinline!mid-1!\qquad (19) \lstinline!-1!\qquad (20) \lstinline!a,N,key! 或 \lstinline!a,11,key!
+
+\stu (18) \lstinline!mid!；(20) 未给出；其余同上。
+\end{examans}
+\end{enumerate}
+
+\section*{五、编程题（共 25 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+（5 分）编写计算并返回字符串 \texttt{str2} 在字符串 \texttt{str1} 中的起始位置（从 1 开始计数）的函数，其中 \texttt{str1} 和 \texttt{str2} 都是函数的参数，找不到时返回 0。
+\end{examq}
+\begin{examans}
+\ExamNote{官方参考答案未给出编程题解答，以下为另一份学生解答}
+\begin{lstlisting}
+int find_str(char *str1, char *str2)
+{
+    int i, j, flag = -1;
+    for (i = 0, j = 0; str1[i] != NULL; i++)
+    {
+        while (str1[i] == str2[j] && str1[i] && str2[j])
+        {
+            i++;
+            j++;
+            if (str2[j] == NULL)
+            {
+                flag = i - j;
+                return flag;
+            }
+        }
+        j = 0;
+    }
+    return flag;
+}
+\end{lstlisting}
+\ExamNote{该解答返回从 0 开始计数的位置、找不到时返回 $-1$，与题目要求（从 1 开始计数、找不到返回 0）不一致}
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）某公司员工基本信息为：姓名（\texttt{name}，7 个汉字以内）、工资号（\texttt{id}，整形数据）和每月工资（\texttt{salary}，在 float 范围内），员工数量为 \texttt{N}。结构体数组和主函数代码如下：
+\begin{lstlisting}
+#include<stdio.h>
+#define N 5
+struct employee {
+    char name[30];
+    int id;
+    float salary;
+} empy[N];
+int main() {
+    indata(empy);
+    sort(empy);
+    findata(empy);
+    foutdata(empy);
+    return 0;
+}
+\end{lstlisting}
+要求完成如下函数。
+
+（1）输入函数 \texttt{indata}，从键盘输入公司员工的信息到结构体数组中；（2 分）
+
+（2）排序函数 \texttt{sort}，按 \texttt{salary} 从低到高用插入排序法完成升序排序；（5 分）
+
+（3）写入文件函数 \texttt{findata}，将结构体数组信息写入文件 \verb|d:\employee.txt| 中；（2 分）
+
+（4）读取文件函数 \texttt{foutdata}，从文件 \verb|d:\employee.txt| 中读出员工信息并在屏幕上输出。（3 分）
+
+函数原型如下：
+\begin{lstlisting}
+void indata(struct employee empy[]);
+void sort(struct employee empy[]);
+void findata(struct employee empy[]);
+void foutdata(struct employee empy[]);
+\end{lstlisting}
+\end{examq}
+\begin{examans}
+\ExamNote{以下为另一份学生解答}
+\begin{lstlisting}
+#include <stdio.h>
+#define N 5
+struct employee
+{
+    char name[30];
+    int id;
+    float salary;
+} empy[N];
+void indata(struct employee *empy)
+{
+    for (int i = 0; i < N; i++)
+    {
+        scanf("%s%d%f", empy[i].name, &empy[i].id, &empy[i].salary);
+    }
+}
+void sort(struct employee *empy)
+{
+    int i, j;
+    struct employee tmp;
+    for (i = 0; i < N - 1; i++)
+        for (j = 0; j < N - 1 - i; j++)
+            if (empy[j].id > empy[j + 1].id)
+            {
+                tmp = empy[j];
+                empy[j] = empy[j + 1];
+                empy[j + 1] = tmp;
+            }
+}
+int main()
+{
+    indata(empy);
+    sort(empy);
+    findata(empy);
+    foutdata(empy);
+    return 0;
+}
+\end{lstlisting}
+\ExamNote{该解答的 \texttt{sort} 按 \texttt{id} 冒泡排序，而题目要求按 \texttt{salary} 插入排序；且未给出 \texttt{findata}、\texttt{foutdata} 的实现}
+\end{examans}
+
+\item
+\begin{examq}
+（8 分）Link 节点定义和 main 函数如下，
+\begin{lstlisting}
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Link {
+    char c;
+    struct Link *next;
+}link;
+int main () {
+    link *h = initlink( 5 );
+    h = reverselink(h);
+    return 0;
+}
+\end{lstlisting}
+(1) 请实现 \texttt{initlink} 函数，形参为链表长度，从键盘读入字符 \texttt{c} 值，用头插法建立链表（3 分）
+
+(2) 请实现 \texttt{reverselink} 函数，实现链表原地逆置。原地逆置是指，不使用额外链表节点，借助若干指针，完成链表逆置。（5 分）
+\end{examq}
+\begin{examans}
+\ExamNote{以下为另一份学生解答}
+\begin{lstlisting}
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Link
+{
+    char c;
+    struct Link *next;
+} link;
+
+link *initlink(int num)
+{
+    link *head = (link *)malloc(sizeof(link));
+    head->next=NULL;
+    link *tmp = head;
+    for (int i = 0; i < num; i++)
+    {
+        tmp=(link*)malloc(sizeof(link));
+        tmp->next = head->next;
+        head->next=tmp;
+        scanf("%c", &(tmp->c));
+    }
+    return head;
+}
+link *reverselink(link *L)
+{
+    link *p;
+    p = L->next;
+    L->next = NULL;
+    while (p != NULL)
+    {
+        link *tmp;
+        tmp = p->next;
+        p->next = L->next;
+        L->next = p;
+        p = tmp;
+    }
+    return L;
+}
+int main()
+{
+    link *h = initlink(5);
+    h = reverselink(h);
+    while (h->next != NULL)
+    {
+        h = h->next;
+        printf("%c", h->c);
+    }
+    return 0;
+}
+\end{lstlisting}
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,486 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2012 年力学期中试卷}
+
+\section*{一、选择题（1--8 题为单选，9、10 题为多选，每小题 2 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+在曲线运动中 $\vec v$ 表示质点运动的速度，则可以判断：\hfill 选\underline{\hspace{2.5cm}}
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.5\linewidth}@{}}
+(A) 一定有 $\dfrac{\mathrm{d}|\vec v|}{\mathrm{d}t}\ge\left|\dfrac{\mathrm{d}\vec v}{\mathrm{d}t}\right|$ &
+(B) 一定有 $\dfrac{\mathrm{d}|\vec v|}{\mathrm{d}t}=\left|\dfrac{\mathrm{d}\vec v}{\mathrm{d}t}\right|$ \\[12pt]
+(C) 一定有 $\dfrac{\mathrm{d}|\vec v|}{\mathrm{d}t}\le\left|\dfrac{\mathrm{d}\vec v}{\mathrm{d}t}\right|$ &
+(D) $\dfrac{\mathrm{d}|\vec v|}{\mathrm{d}t}$ 和 $\left|\dfrac{\mathrm{d}\vec v}{\mathrm{d}t}\right|$ 的大小之间无确定关系
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+如图 1 所示，跨过两个质量忽略不计的定滑轮的轻绳，一端挂重物 $m_2$ 和 $m_3$，另一端挂重物 $m_1$，且有 $m_1=m_2+m_3$，当 $m_2$ 和 $m_3$ 绕着铅直轴旋转时：\hfill 选\underline{\hspace{2.5cm}}
+
+(A) $m_1$ 上升 \qquad (B) $m_1$ 下降 \qquad (C) $m_1$ 与 $m_2$ 和 $m_3$ 保持平衡
+
+(D) 当 $m_2$ 和 $m_3$ 不旋转，而 $m_1$ 在水平面上绕铅直轴旋转时，两边保持平衡
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,4) circle (0.3); \fill (0,4) circle (1.5pt);
+\draw (3.2,3.7) circle (0.3); \fill (3.2,3.7) circle (1.5pt);
+\draw[thick] (0,4.3) -- (3.2,4.0);
+\draw[thick] (-0.3,4) -- (-0.3,0.6);
+\draw[dashed] (-0.3,4) -- (-1.1,0.6) (-0.3,4) -- (0.5,0.6);
+\draw[dashed] (-0.3,0.6) ellipse (0.8 and 0.2);
+\fill (-0.3,0.6) circle (2pt) node[right] {$m_1$};
+\draw[thick] (3.5,3.7) -- (3.5,1.2);
+\draw[thick] (2.6,0.4) -- (3.5,1.2) -- (4.4,0.4) -- cycle;
+\draw[dashed] (3.5,0.4) ellipse (0.9 and 0.22);
+\fill (2.6,0.4) circle (2pt) node[left] {$m_2$};
+\fill (4.4,0.4) circle (2pt) node[right] {$m_3$};
+\node at (1.6,-0.4) {图 1};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+质量为 $m$ 的 A 球和原来静止的 B 球发生对心完全弹性碰撞，则 B 球取下列的哪一质量时，B 球获得的动量最大。\hfill 选\underline{\hspace{2.5cm}}
+
+(A) $0.1m$ \qquad (B) $m$ \qquad (C) $2m$ \qquad (D) $10m$
+\end{examq}
+
+\item
+\begin{examq}
+下面几种关于摩擦力做功正确的说法是：\hfill 选\underline{\hspace{2.5cm}}
+
+\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+(A) 摩擦力不可能做正功 & (B) 摩擦外力不可能做正功 \\
+(C) 摩擦内力不可能对整个体系做正功 & (D) 静摩擦力做功不可能不为零
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+对质点系的内力，它的总功 $A_i$，总力矩 $M_i$ 和总冲量 $J_i$，下列说法正确的是：\hfill 选\underline{\hspace{2.5cm}}
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+(A) $A_i=0,\ M_i=0,\ J_i=0$ & (B) $A_i\ne0,\ M_i=0,\ J_i=0$ \\
+(C) $A_i=0,\ M_i\ne0,\ J_i=0$ & (D) $A_i\ne0,\ M_i=0,\ J_i\ne0$
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+质心系是一个“好”的参考系，下列说法错误的是：\hfill 选\underline{\hspace{2.5cm}}
+
+(A) 在质心系中，孤立体系的动量恒为零
+
+(B) 非孤立体系的质心系也是惯性系
+
+(C) 非孤立体系的质心系不是惯性系，但功能定理和机械能守恒定律仍适用
+
+(D) 质点系的动量等于质心的动量，但质点系的动能不等于质心系的动能
+\end{examq}
+
+\item
+\begin{examq}
+一质点受力为 $F=F_0\e^{-kx}$，若质点在 $x=0$ 处的速度为零，此质点所能达到的最大动能为：
+
+(A) $F_0/k$ \qquad (B) $F_0/(k\e^k)$ \qquad (C) $F_0k$ \qquad (D) $F_0k/\e^k$ \hfill 选\underline{\hspace{2.5cm}}
+\end{examq}
+
+\item
+\begin{examq}
+一人造地球卫星到地球中心 $O$ 的最大距离和最小距离分别是 $R_A$ 和 $R_B$，设卫星对应的角动量分别是 $L_A$、$L_B$，动能分别是 $E_{KA}$、$E_{KB}$，则应有：\hfill 选\underline{\hspace{2.5cm}}
+
+\begin{tabular}{@{}p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}@{}}
+(A) $L_B>L_A,\ E_{KA}>E_{KB}$ & (B) $L_B>L_A,\ E_{KA}=E_{KB}$ & (C) $L_B=L_A,\ E_{KA}=E_{KB}$ \\
+(D) $L_B<L_A,\ E_{KA}=E_{KB}$ & (E) $L_B=L_A,\ E_{KA}<E_{KB}$ &
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+在下列关于动量的表述中，不正确的是：\hfill 选\underline{\hspace{2.5cm}}
+
+(A) 质点始末位置的动量相等，表明其动量一定守恒
+
+(B) 动量守恒是指运动全过程中动量时时处处相等
+
+(C) 系统的内力无论为多大，只要合外力为零，系统的动量必守恒
+
+(D) 内力不影响系统的总动量，但要影响其总动能
+
+(E) 内力对系统内各质点的动量没有影响
+\end{examq}
+
+\item
+\begin{examq}
+在下列关于功和能的表述中，正确的是：\hfill 选\underline{\hspace{2.5cm}}
+
+(A) 保守力做正功时，系统的相关势能增加
+
+(B) 质点在保守力场中沿任意闭合路径运动一周，保守力对其做功为零
+
+(C) 作用力与反作用力大小相等，方向相反，所以两者做功的代数和必为零
+
+(D) 只要有摩擦力存在，系统的机械能就不可能守恒
+
+(E) 质点系机械能的改变与保守内力无关
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（第 1 题每空 1 分，其余每空 2 分，共 26 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+如图 2 所示，一质点以初速度 $\vec v_0$，与水平方向成 $\theta_0$ 角度抛出，不计空气阻力，在\underline{\hspace{2cm}}点的曲率半径最小，其值为\underline{\hspace{2.5cm}}，在\underline{\hspace{2cm}}点的曲率半径最大，其值为\underline{\hspace{2.5cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (0,0) -- (7,0) node[below] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,3) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,domain=0:6.35,samples=60] plot (\x,{0.244*\x*(6-\x)});
+\draw[-{Stealth},thick] (0,0) -- (0.6,0.88) node[left] {$\boldsymbol v_0$};
+\draw (0.45,0) arc[start angle=0,end angle=56,radius=0.45];
+\node at (0.75,0.3) {$\theta_0$};
+\fill (1.8,1.845) circle (1.5pt) node[below] {$A$};
+\draw[-{Stealth},thick] (1.8,1.845) -- (2.66,2.35) node[above] {$\boldsymbol v_A$};
+\draw (1.8,1.845) -- (2.6,1.845);
+\draw (2.3,1.845) arc[start angle=0,end angle=30,radius=0.5];
+\node at (2.45,2.0) {\small $\alpha$};
+\fill (3,2.196) circle (1.5pt) node[below] {$B$};
+\fill (4.7,1.49) circle (1.5pt) node[above right] {$C$};
+\fill (6,0) circle (1.5pt) node[above right] {$D$};
+\draw[-{Stealth},thick] (6,0) -- (6.5,-0.73) node[right] {$\boldsymbol v_D$};
+\node at (3,-0.6) {图 2};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+如图 3 所示，在光滑水平面上，固定放置一板壁。板壁与水平面垂直，它的 $AB$ 和 $CD$ 部分是平板，$BC$ 部分是半径为 $R$ 的半圆柱面。一质量为 $m$ 的物块在光滑水平面上以初速率 $v_0$ 沿壁滑动，物块与壁之间的摩擦系数为 $\mu$，则物块沿板壁从点 $D$ 滑出时的速率为\underline{\hspace{2.5cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) -- (4.6,0) -- (5.3,3.4) -- (0.4,3.4) -- cycle;
+\draw[very thick] (0.9,3.0) -- (3.2,3.0) arc[start angle=90,end angle=-90,radius=1.2] -- (0.9,0.6);
+\node[above] at (1.0,3.0) {$A$};
+\node[above] at (2.6,3.0) {$B$};
+\node[below] at (3.0,0.6) {$C$};
+\node[below] at (1.1,0.6) {$D$};
+\draw (1.0,2.35) rectangle (1.5,2.85);
+\draw[-{Stealth}] (1.55,2.6) -- (2.3,2.6) node[right] {$v_0$};
+\draw (1.0,0.75) rectangle (1.5,1.25);
+\draw[-{Stealth}] (0.95,1.0) -- (0.35,1.0) node[left] {$v$};
+\node at (2.3,-0.4) {图 3};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+如下图示，系统置于以 $a=\dfrac12 g$ 的加速度上升的升降机内，$A$、$B$ 两物体质量相同均为 $m$，$A$ 所在的桌面是水平的，绳子和定滑轮质量均不计，而 $A$ 与水平桌面之间的滑动摩擦系数为 $\mu$，则绳中张力为\underline{\hspace{2.5cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) rectangle (3.2,3);
+\fill[pattern=dots] (1.75,0) rectangle (1.95,2.0);
+\draw (0,2.0) -- (1.95,2.0) -- (1.95,0);
+\draw (0.3,2.0) rectangle (1.1,2.4) node[midway] {$A$};
+\draw (2.05,2.2) circle (0.18);
+\draw (1.1,2.38) -- (2.05,2.38);
+\draw (2.23,2.2) -- (2.23,1.3);
+\draw (2.0,0.95) rectangle (2.46,1.3);
+\node[below] at (2.23,0.95) {$B$};
+\draw[-{Stealth},thick] (3.6,1.1) -- (3.6,2.0) node[midway,right] {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+一质点在保守力场中沿 $x$ 轴（在 $x>0$ 的范围内）运动，其势能为 $V(x)=\dfrac{kx}{x^2+a^2}$，这里 $k$、$a$ 均为大于零的常数，则质点所受的保守力的表达式为：\underline{\hspace{3cm}}，质点的平衡位置的 $x$ 坐标为\underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+如图 4 所示，在光滑水平面上，用劲度系数为 $k$ 的弹簧连接两物体 $m_1$ 和 $m_2$，$m_1$ 紧靠墙，在 $m_2$ 上施力将弹簧压缩 $x_0$，以 $m_1$、$m_2$ 和弹簧为系统，当外力撤去后，则质心加速度的最大值为\underline{\hspace{2.5cm}}，系统质心速度的最大值为\underline{\hspace{2.5cm}}（注：这里“最大值”指加速度或速度的绝对值的最大值）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-0.25,0) rectangle (0,1.2);
+\fill[pattern=north east lines] (0,-0.2) rectangle (7.2,0);
+\draw (0,1.2) -- (0,0) -- (7.6,0);
+\draw[-{Stealth}] (7.2,0) -- (7.8,0) node[below] {$x$};
+\draw (0,0) rectangle (1.1,0.9);
+\node[above] at (0.55,0.9) {$m_1$};
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=4pt}] (1.1,0.4) -- (3.4,0.4);
+\node[above] at (2.25,0.55) {$k$};
+\draw (3.4,0) rectangle (4.5,0.9);
+\node[above] at (3.95,0.9) {$m_2$};
+\fill (6.5,0) circle (1.2pt) node[above] {$O$};
+\draw[{Bar}-{Stealth}] (5.5,-0.5) -- (4.5,-0.5);
+\draw[-{Stealth}] (5.5,-0.5) -- (6.5,-0.5);
+\draw (6.5,-0.35) -- (6.5,-0.65);
+\node[fill=white,inner sep=1pt] at (5.5,-0.5) {$x_0$};
+\node at (3,-0.9) {图 4};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+一个气体分子具有 $300\,\mathrm{m/s}$ 的速率，与另一个最初静止的相同质量的气体分子发生弹性碰撞，碰后，第一个分子沿着和最初运动方向成 $60^\circ$ 的方向运动，则入射分子碰撞后的速率为\underline{\hspace{2.5cm}}，靶分子碰撞后的速率为\underline{\hspace{2.5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+如下图所示，$O$ 为有心力场的力心，排斥力 $f(r)$ 与距离平方成反比 $f(r)=\dfrac{k}{r^2}$，这里 $k$ 为一常量，规定无穷远处为势能零点，则此力场的势能为\underline{\hspace{2.5cm}}。一质量为 $m$ 的粒子以速度 $v_0$、瞄准距离 $b$ 从远处入射，则它能到达的最近距离 $R$ 为\underline{\hspace{2.5cm}}，此时的速率 $v$ 为\underline{\hspace{2.5cm}}。
+\ExamNote{原卷此处未附图。}
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（共 64 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（本题 12 分）如图 5 所示，一半径为 $R$ 的轮子在水平面上以角速度 $\omega$ 作匀速无滑动滚动，试求：
+
+(1) 滑轮上一点 P 的运动轨迹，只需写出 P 点的 $x$ 坐标和 $y$ 坐标随时间的变化即可（4 分）；
+
+(2) P 点的速度和加速度（4 分）；
+
+(3) 轨迹线在 A 点和 B 点处的曲率半径（4 分）。
+
+（注：初始时刻，滑轮上的 P 点与地面的接触点取为固定在地面上的坐标系的原点 $O$）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-1.6,0) -- (7.4,0);
+\draw[-{Stealth}] (7.2,0) -- (7.7,0) node[below] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,2.6) node[right] {$y$};
+\draw (0,1) circle (1);
+\draw[dashed] (2.0,1) circle (1);
+\draw[dashed] (3.7,1) circle (1);
+\draw[very thick,domain=-0.9:7.0,samples=120,smooth] plot ({\x-sin(\x r)},{1-cos(\x r)});
+\fill (0,1) circle (1.5pt) node[left] {$O'$};
+\draw (0,1) -- (0.571,1);
+\fill (0.571,1) circle (1.5pt) node[above] {$A$};
+\fill (3.1416,2) circle (1.5pt) node[above] {$B$};
+\fill (5.80,0.91) circle (1.5pt) node[right] {$C$};
+\node[above left] at (6.28,0) {$D$};
+\node[below] at (0,0) {$O$};
+\node at (-0.3,0.3) {$P$};
+\node at (3.1,-0.4) {图 5};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 15 分）如图 6 所示，以角速度 $\omega$ 绕中心竖直轴匀速旋转的水平大圆盘上有一弦心距为 $d$ 的足够长的直弦槽，槽内有一质量为 $m$ 的小物块从槽中央 $O$ 处以初始相对速率 $v_0$ 沿槽运动，已知小物块与槽侧壁光滑接触，与槽底间的摩擦系数为 $\mu$。试求：
+
+(1) 为使滑块最终停住，$\mu$ 应为何值？（8 分）
+
+(2) 在 (1) 的条件下，滑块对槽侧壁的正压力 $N$ 与路程 $x$ 之间的关系（4 分）；
+
+(3) 物块停止前的总路程（3 分）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (Op) at (0,0);
+\draw (152:3.2) arc[start angle=152,end angle=28,radius=3.2];
+\draw (-2.12,2.37) -- (2.12,2.37);
+\draw (-2.12,2.43) -- (2.12,2.43);
+\draw[-{Stealth}] (0,2.4) -- (3.1,2.4) node[right] {$x$};
+\fill (0,2.4) circle (1.5pt);
+\node[above] at (0,2.45) {$O$};
+\node[below left] at (0,2.35) {$m$};
+\draw[-{Stealth}] (0.05,2.25) -- (0.45,2.25) node[below] {\small $v_0$};
+\draw (Op) -- node[left] {$d$} (0,2.37);
+\draw (Op) -- (1.1,2.37);
+\fill (1.1,2.4) circle (1.5pt);
+\fill (Op) circle (1.5pt) node[below] {$O'$};
+\draw[-{Stealth}] (0.6,3.65) arc[start angle=60,end angle=120,radius=1.2] node[left] {$\omega$};
+\node at (2.2,0.2) {图 6};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 10 分）某人用木桶从深井中打水，木桶的质量为 $m_0$，刚开始提桶（$t=0$）时，桶内装有质量为 $m$ 的水，由于桶的底部有一个面积为 $S$ 的小洞，桶内的水以相对于桶的恒定速率 $u$ 从洞口流出，令水的密度为 $\rho$，试求：
+
+(1) 若人以恒定的速率向上提桶，求提桶力随时间的变化关系（5 分）；
+
+(2) 若人以恒力 $F$ 向上提桶，求水桶在 $t$ 时刻的速率，设 $t=0$ 时桶静止（5 分）。
+\end{examq}
+
+\item
+\begin{examq}
+（本题 12 分）如图 7 所示，在铅直平面内有一光滑的半圆形管道，圆的半径为 $R$。管内有一条长度正好为半圆周长 $\pi R$ 的链条，其线密度为 $\rho$，如下图所示，若由于微小的扰动，链条从管口向外滑出，试求：
+
+(1) 当链条恰好从管口全部滑出时的速度（5 分）；
+
+(2) 当链条从管口滑出的长度为 $x=\dfrac13\pi R$ 时的速度和加速度（7 分）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-1.8,0) arc[start angle=180,end angle=0,radius=1.8] -- cycle;
+\draw (-1.8,0) arc[start angle=180,end angle=0,radius=1.8] -- cycle;
+\draw (-2.1,0) arc[start angle=180,end angle=0,radius=2.1];
+\draw (-1.95,0) ellipse (0.15 and 0.06);
+\foreach \a in {0,6,...,120} \draw (\a:1.95) circle (0.075);
+\foreach \y in {0.15,0.3,...,1.81} \draw (1.95,-\y) circle (0.075);
+\draw[{Stealth}-{Stealth}] (2.5,0) -- node[right] {$x$} (2.5,-1.85);
+\draw (2.1,0) -- (2.65,0) (2.1,-1.85) -- (2.65,-1.85);
+\node at (0,-1.2) {图 7};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 15 分）宇宙飞船绕一行星作半径为 $R_0$ 的圆轨道飞行，飞行速率为 $v_0$，如图 8a 所示，飞船现在 A 点，船长想用增大切向速率的办法把轨道改变为经过 B 点的椭圆形，B 点到行星中心的距离为 $3R_0$，试求：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[-{Stealth}] (-3.6,0) -- (1.8,0);
+\draw[-{Stealth}] (0,-1.9) -- (0,2.2);
+\draw (0,0) circle (1);
+\draw (-1,0) ellipse (2 and 1.732);
+\node[above left] at (0,0) {$O$};
+\fill (1,0) circle (1.5pt) node[below right] {$A$};
+\node[above left] at (-3,0) {$B$};
+\draw[{Stealth}-{Stealth}] (-3,-0.15) -- node[below] {$3R_0$} (0,-0.15);
+\node[below] at (0.5,0) {$R_0$};
+\draw[-{Stealth},thick] (1,0) -- (1,0.6) node[right] {$v_0$};
+\draw[-{Stealth},thick] (1,0.6) -- (1,1.0) node[right] {$\Delta v$};
+\node at (-2.4,-1.9) {图 8a};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.8]
+\draw[-{Stealth}] (-1.6,0) -- (1.9,0);
+\draw[-{Stealth}] (0,-1.0) -- (0,2.4);
+\draw (0,0) circle (1);
+\draw (0,0.667) ellipse (1.155 and 1.333);
+\node[above left] at (0,0) {$O$};
+\fill (1,0) circle (1.5pt) node[above left] {$A$};
+\node[below] at (0.5,0) {$R_0$};
+\draw[-{Stealth},thick] (1,0) -- (1,0.8) node[right] {$v_0$};
+\draw[-{Stealth},thick] (1,0) -- (1.5,0) node[above] {$\Delta v$};
+\node at (1.4,-0.9) {图 8b};
+\end{tikzpicture}
+\end{center}
+
+(1) 飞船在 A 点的速率必须增到多少？（5 分）
+
+(2) 从 A 到 B 的航行要多少时间？（6 分）
+
+(3) 如图 8b 所示，若飞船在 A 点不增加切向速率，而是增加向外的径向速度分量，使得飞船以后沿半长轴为 $\dfrac43R_0$ 的椭圆运动，试求飞船需获得的径向速度 $\Delta v$ 是多少？（4 分）
+
+（注意：结果用 $R_0$ 和 $v_0$ 来表示）
+\end{examq}
+\end{enumerate}
+\end{document}

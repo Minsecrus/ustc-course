@@ -1,0 +1,389 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2009 年秋季学期数据结构及其算法期末试卷}
+
+\section*{一、判断题（每题 1 分，共 10 分）}
+\ExamNote{原卷本大题题号从 19 起编，照录。}
+\begin{enumerate}[start=19]
+\item
+\begin{examq}
+采用顺序存储结构表示的线性表可以随机地访问任一个数据元素。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+栈和队列都是限制存取位置的线性结构。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+不管原始数据的初始排列状态如何，快速排序都是速度最快的一种排序方法。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+若输入序列为 1,2,3,4,5,6，则通过一个栈可以输出序列 1,3,2,5,6,4。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+当要求时间复杂度为 $O(n\log_2 n)$ 的稳定排序算法时，可以采用堆排序或归并排序。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+在二叉树的先序序列中，若结点 A 在结点 B 之前，则结点 A 一定是结点 B 的祖先。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+如果一个完全二叉树的按层次遍历序列是大顶堆（最大堆），则在该二叉树中每个结点的值均 $\ge$ 其所有子孙的值。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+图 G 有 $n$ 个顶点和 $e$ 条边。用邻接矩阵表示法存储图 G 时，存储空间的大小只取决于 $n$，与 $e$ 无关。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+散列表的基本思想是用记录的关键码的值来确定记录的存储地址。\hfill（\qquad）
+\end{examq}
+\item
+\begin{examq}
+哈希表的存储空间越大，查找效率越高。\hfill（\qquad）
+\end{examq}
+\end{enumerate}
+
+\section*{二、选择和填空（1--6 题每题 1 分，7--10 题每题 2 分，共 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+设有一个带头结点的非空双向循环链表，指针域 prior 指向结点的直接前驱，指针域 next 指向直接后继。设指针 P 指向链表中的一个结点，指针 Q 指向一个待插入的新结点，能正确将 *Q 插入到 *P 之前的语句是（\qquad）。
+\begin{verbatim}
+A. Q->prior=P->prior;  Q->next=P;  P->prior=Q;  P->prior->next=Q;
+B. P->prior=Q;  Q->next=P;  P->prior->next=Q;  Q->prior=P;
+C. Q->prior=P->prior;  Q->prior->next=Q;  P->prior=Q;  Q->next=P;
+\end{verbatim}
+D. 前三者都不正确
+\end{examq}
+\item
+\begin{examq}
+对由 $n\,(n>0)$ 个不同字符组成的电文采用二进制 Huffman 编码，每个字符编码的长度最长可达到（\qquad）个二进制位。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. $n-1$ & B. $n/2$ & C. $n+1$ & D. $n$
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+若串 S1=“ABCDEFG”，S2=“123”，则执行以下操作的结果是（\qquad）。
+\begin{verbatim}
+concat(replace(S1.substring(S1.index(S1, 'E', 1, 3), S2, "XY")
+\end{verbatim}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. ABCD123XY & B. XYABC123G & C. ABC123GXY & D. ABCXY123
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+下列算法中经一趟排序未必能选出一个元素放在其最终位置的是（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 选择 & B. 起泡 & C. 堆 & D. 归并
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+以数组 A[0..m-1] 实现的循环队列中，其头尾指针分别为 front 和 rear，队列中最多存放 $m-1$ 个元素，则队列中的元素个数为（\qquad）。
+
+\begin{tabular}{@{}p{0.25\linewidth}p{0.2\linewidth}p{0.25\linewidth}p{0.22\linewidth}@{}}
+A. (rear-front+m)\%m & B. rear-front+1 & C. (front-rear+m)\%m & D. (rear-front)\%m
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+对稀疏矩阵进行压缩存储的目的是（\qquad）。
+
+\begin{tabular}{@{}p{0.3\linewidth}p{0.4\linewidth}@{}}
+A. 便于运算 & B. 便于输入和输出\\
+C. 节省存储空间 & D. 降低运算的时间复杂度
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+如果二叉排序树上包含了关键字值分别为 (16, 28, 40, 37, 19, 30) 等多个结点，则下列序列中（\qquad）不可能是在二叉排序树上查找关键字值等于 37 的结点而得到的比较序列。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 16, 40, 28, 37 & B. 19, 28, 40, 37 & C. 40, 30, 28, 37 & D. 40, 16, 30, 37
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+若以 (2, 3, 6, 7, 10) 作为叶子结点的权值构造 Huffman 树，则其带权路径长度是（\qquad）。
+\end{examq}
+\item
+\begin{examq}
+已知函数如下：\verb|int f(int x){return ((x!=0)?x*f(x-1):2);}|。则 f(f(1)) 的返回值是\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+对有 890 个结点的完全二叉树 T 按自上而下、自左而右的次序编号，树根的编号为 1，111 号结点位于 T 的第\underline{\hspace{1.5cm}}层，是 T\underline{\hspace{1.5cm}}子树上的结点；以 111 号结点为根的子树上有\underline{\hspace{1.5cm}}个结点；中序遍历以 111 号结点为根的子树时，最后被访问的结点的编号是\underline{\hspace{1.5cm}}。
+\end{examq}
+\end{enumerate}
+
+\section*{三、应用题（共 5 题，50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+利用 Prim 算法和 Kruskal 算法，分别求出下图的最小生成树，把生成过程在右侧图中表示出来（画出生成树的边，并标出边生成的先后顺序 1、2、3……）。\score{10}
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,
+  v/.style={circle,draw,minimum size=6.5mm,inner sep=0pt,font=\scriptsize},
+  w/.style={font=\scriptsize\bfseries,inner sep=1pt}]
+\begin{scope}
+\node[v] (1) at (-1,1.5) {V1};
+\node[v] (3) at (1,1.5) {V3};
+\node[v] (2) at (-2,0) {V2};
+\node[v] (4) at (0,0) {V4};
+\node[v] (7) at (2,0) {V7};
+\node[v] (5) at (-1,-1.5) {V5};
+\node[v] (6) at (1,-1.5) {V6};
+\draw (1) -- node[w,above] {60} (3);
+\draw (1) -- node[w,left] {50} (2);
+\draw (1) -- node[w,pos=0.35,right] {65} (4);
+\draw (3) -- node[w,pos=0.35,left] {52} (4);
+\draw (3) -- node[w,right] {45} (7);
+\draw (2) -- node[w,above] {75} (4);
+\draw (4) -- node[w,above] {42} (7);
+\draw (2) -- node[w,left] {40} (5);
+\draw (4) -- node[w,pos=0.6,left] {50} (5);
+\draw (4) -- node[w,pos=0.6,right] {30} (6);
+\draw (5) -- node[w,above] {70} (6);
+\end{scope}
+\foreach \dx/\name in {5.3/Kruskal 算法,10.6/Prim 算法}{
+\begin{scope}[xshift=\dx*0.85cm]
+\node[v] at (-1,1.5) {V1};
+\node[v] at (1,1.5) {V3};
+\node[v] at (-2,0) {V2};
+\node[v] at (0,0) {V4};
+\node[v] at (2,0) {V7};
+\node[v] at (-1,-1.5) {V5};
+\node[v] at (1,-1.5) {V6};
+\node[font=\small\bfseries] at (0,-2.4) {\name};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+已知如下 AOE 图（图中权值为天数），请回答以下问题：\score{12}
+\begin{enumerate}[label=(\arabic*)]
+\item 列表给出每项活动 $a_i$ 的最早开始时间 $e(a_i)$ 和最迟开始时间 $l(a_i)$；
+\item 完成此项工程至少需要多少时间；
+\item 哪些活动是关键活动；
+\item 是否存在某项活动，当其提高速度后，可以缩短整个工程的工期。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>={Stealth[length=2mm]},
+  v/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small\bfseries},
+  lab/.style={font=\scriptsize\bfseries}]
+\node[v] (1) at (0,0) {V1};
+\node[v] (2) at (1.2,1.25) {V2};
+\node[v] (3) at (1.2,-1.25) {V3};
+\node[v] (4) at (3,1.25) {V4};
+\node[v] (5) at (3,-1.25) {V5};
+\node[v] (6) at (5,1.25) {V6};
+\node[v] (7) at (4.1,0) {V7};
+\node[v] (8) at (5,-1.25) {V8};
+\node[v] (9) at (6,-0.1) {V9};
+\node[v] (10) at (6.9,0.85) {V10};
+\draw[->] (1) -- node[lab,above left] {a1=5} (2);
+\draw[->] (1) -- node[lab,below left] {a2=6} (3);
+\draw[->] (2) -- node[lab,above] {a3=3} (4);
+\draw[->] (3) -- node[lab,pos=0.55,left=3pt] {a4=6} (4);
+\draw[->] (3) -- node[lab,above] {a5=3} (5);
+\draw[->] (4) -- node[lab,pos=0.4,left] {a6=3} (5);
+\draw[->] (4) -- node[lab,above] {a7=4} (6);
+\draw[->] (5) -- node[lab,right=1pt] {a8=1} (7);
+\draw[->] (5) -- node[lab,above] {a9=4} (8);
+\draw[->] (7) -- node[lab,above] {a10=5} (9);
+\draw[->] (8) -- node[lab,below right] {a11=2} (9);
+\draw[->] (6) -- node[lab,above] {a12=4} (10);
+\draw[->] (9) -- node[lab,left] {a13=2} (10);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+依次读入给定的整数序列 \{7, 16, 4, 8, 20, 9, 6\}，完成下列操作：\score{10}
+\begin{enumerate}[label=(\arabic*)]
+\item 构造一棵二叉排序树，计算在等概率情况下该二叉排序树的平均查找长度 ASL；
+\item 若变更序列中元素的排列，可构造出平均查找长度达到最小的二叉排序树，列出满足上述要求的序列中的第一个元素。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+现有一有向图如下图所示，求从顶点 V1 到顶点 V4 顶点最短路径及其长度，要求给出求解过程。\score{10}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,>={Stealth[length=2mm]},
+  v/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small\bfseries},
+  w/.style={font=\small\bfseries}]
+\node[v] (1) at (0,2) {V1};
+\node[v] (2) at (1.5,2) {V2};
+\node[v] (3) at (2.7,1) {V3};
+\node[v] (4) at (1.5,0) {V4};
+\node[v] (5) at (0,0) {V5};
+\draw[->] (1) -- node[w,above] {30} (2);
+\draw[->] (2) -- node[w,above right] {18} (3);
+\draw[->] (3) -- node[w,below right] {12} (4);
+\draw[->] (1) -- node[w,left] {10} (5);
+\draw[->] (5) -- node[w,below] {50} (4);
+\draw[->] (5) -- node[w,pos=0.25,left=2pt] {15} (2);
+\draw[->] (4) -- node[w,pos=0.25,right=2pt] {20} (1);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+以二叉链表作为二叉树的存储结构，阅读算法 f5，并回答问题：\score{8}
+\begin{enumerate}[label=(\arabic*)]
+\item 设二叉树 T 如图所示，写出执行 f5(T) 的返回值；
+\item 简述算法 f5 的功能。
+\end{enumerate}
+\begin{minipage}[c]{0.55\linewidth}
+\begin{verbatim}
+int f5(BiTree* T){
+    int m, n;
+    if (!T)return 0;
+    else {
+        m = f5(T->lchild);
+        n = f5(T->rchild);
+        if (m > n)return m + 1;
+        else return n + 1;
+    }
+}
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\begin{tikzpicture}[>={Stealth[length=1.8mm]},
+  n/.style={circle,draw,minimum size=5.5mm,inner sep=0pt,font=\small\bfseries},
+  level distance=1cm,
+  level 1/.style={sibling distance=1.4cm},
+  level 2/.style={sibling distance=1.1cm},
+  level 3/.style={sibling distance=0.9cm},
+  edge from parent/.style={draw,->}]
+\node[n] {A}
+  child {node[n] {B}
+    child {node[n] {D}}
+    child {node[n] {E}
+      child {node[n] {F}}
+      child {node[n] {G}}}}
+  child {node[n] {C}};
+\end{tikzpicture}
+\end{minipage}
+\end{examq}
+\end{enumerate}
+
+\section*{四、算法设计（共 20 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+设一棵二叉树以二叉链表为存储结构，结点结构为 (lchild, data, rchild)，设计一个算法求二叉树中层次数为 L 的结点数。\score{9}
+\end{examq}
+\item
+\begin{examq}
+已知不带头结点的单链表 L，链表中结点结构为 (data, next)，其中 data 为数据域，next 为指针域。请编写一算法，将该链表按结点数据域值的大小重新链接。要求处理过程中不得开辟任何结点空间。\score{11}
+\end{examq}
+\end{enumerate}
+\end{document}

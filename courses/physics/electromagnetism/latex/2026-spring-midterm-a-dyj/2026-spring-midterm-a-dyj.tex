@@ -1,0 +1,185 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（A）期中试卷（邓友金班）（回忆版）}
+
+\ExamRecallNote{考试与写回忆版试卷中间时间间隔有点小长，可能细节上有些出入，但是题目内容应该是一致的。}
+
+\section*{一、填空题}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+空间中有自由电荷分布 $\rho$，电场满足的方程用微分形式表示为\underline{\hspace{3cm}}，电势满足的方程为\underline{\hspace{3cm}}。
+\end{examq}
+\item
+\begin{examq}
+电荷守恒方程的微分形式为\underline{\hspace{3.5cm}}，积分形式为\underline{\hspace{3.5cm}}，这个方程还有一个名字是\underline{\hspace{2.5cm}}。
+\end{examq}
+\item
+\begin{examq}
+有三个孤立导体 1、2、3，电容系数 $C_{12}$ 的含义为\underline{\hspace{6cm}}，电压系数 $p_{11}$ 的含义为\underline{\hspace{6cm}}。
+\end{examq}
+\item
+\begin{examq}
+有一半径为 $R$ 的均匀带电薄圆盘，中心的电势为 $\varphi_0$，无穷远处电势为 0，在与圆盘中心距离为 $r$ $(r\gg R)$ 处，电势的主要贡献为\underline{\hspace{3cm}}（即保留领头项），电场的主要贡献为\underline{\hspace{3cm}}，圆环边缘的电势为\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+如下图所示，9 个电偶极子摆在正方形的顶点、各边中点与中心处，每个电偶极子大小均为 $p$，与水平方向的夹角均为 $\theta$，正方形的边长为 $2a$，则中心电偶极子的静电能为\underline{\hspace{2.5cm}}。
+\begin{center}
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[thick] (0,0) rectangle (2,2);
+\draw[thick] (1,0) -- (1,2) (0,1) -- (2,1);
+\foreach \x in {0,1,2} \foreach \y in {0,1,2} {
+  \pgfmathtruncatemacro{\s}{mod(\x+\y,2)}
+  \ifnum\s=0
+    \draw[thick,->] (\x-0.2,\y-0.12) -- (\x+0.2,\y+0.12);
+  \else
+    \draw[thick,->] (\x-0.2,\y+0.12) -- (\x+0.2,\y-0.12);
+  \fi
+}
+\end{tikzpicture}
+
+图 1：第五题图
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+均匀带电圆环的线密度为 $\lambda$，半径为 $R$，轴线沿 $z$ 轴方向，$(0,0,z)$ $(z\ll R)$ 处的电场为\underline{\hspace{3cm}}，$(x,y,z)$ $(r\ll R)$ 处的电场为\underline{\hspace{3cm}}。
+\end{examq}
+\end{enumerate}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item[二、]
+\begin{examq}
+一导体球壳半径为 $a$，带电 $Q$ $(Q>0)$，球外距离球心 $d$ $(d>a)$ 处有一点电荷 $q$ $(q>0)$，若导体球与点电荷之间为吸引力，$\dfrac{q}{Q}$ 应满足什么条件？
+\end{examq}
+
+\item[三、]
+\begin{examq}
+有一无限大导体板，在导体板上方 $d$ 处有一电偶极子 $\boldsymbol{p}$，$\boldsymbol{p}$ 与板平行：
+\begin{enumerate}[label=（\arabic*）]
+\item 将 $\boldsymbol{p}$ 移到无穷远处，外力抵抗电场力做功为多少？
+\item 将 $\boldsymbol{p}$ 移到与板垂直的位形，外力抵抗电场力做功为多少？
+\item 由虚功原理，求出 $\boldsymbol{p}$ 在原位形的受力；并求出 $\boldsymbol{p}$ 与感应电荷的相互作用能，以及感应电荷的自能。
+\end{enumerate}
+\end{examq}
+
+\item[四、]
+\begin{examq}
+两层绝缘介质构成两个同心球，内半径为 $a$，外半径为 $b$，内部介质 1 的相对介电常数为 $\varepsilon_{r1}$，外部介质 2 的相对介电常数为 $\varepsilon_{r2}$，介质 1 球内均匀分布着自由电荷 $q$，求：
+\begin{enumerate}[label=（\arabic*）]
+\item 全空间电场分布；
+\item 系统的静电能；
+\item 介质内极化电荷密度、极化面电荷密度分布。
+\end{enumerate}
+\end{examq}
+
+\item[五、]
+\begin{examq}
+一对同心导体球壳与其间的介质构成电容器，内球为正极，半径为 $R_1$，外球为负极，半径为 $R_3$，正负极间电势差为 $V$；介质的电导率分布为 $\sigma(r)=kr^2$，当 $R_1<r<R_2$ 时，介质相对介电常数为 $\varepsilon_{r1}$，当 $R_2<r<R_3$ 时，介质相对介电常数为 $\varepsilon_{r2}$，求：
+\begin{enumerate}[label=（\arabic*）]
+\item 电容器的总电容 $C$ 和总电阻 $R$；
+\item 电容器内部的电场分布 $E(r)$；
+\item 电容器内自由电荷密度分布与分界面上的自由电荷；
+\item 电容器焦耳热耗散功率。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

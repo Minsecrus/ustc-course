@@ -1,0 +1,429 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2008 年秋季学期数据结构及其算法期末试卷}
+
+\section*{一、选择和填空（选择每题 1 分，填空每题 2 分，共 26 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+按增长率升序排列函数 $2^{100}$, $(2/3)^n$, $n^n$, $n$, $n^{3/2}$, $\log_2 n$, $n\log_2 n$：\underline{\hspace{4cm}}。
+\end{examq}
+\item
+\begin{examq}
+$n$ 个结点的完全二叉树中，叶子结点数是\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+如果进站的车厢序列为 123，则可能得到的出站车厢序列是\underline{\hspace{4cm}}。
+\end{examq}
+\item
+\begin{examq}
+对 $n$ 个结点的单链表查找值为 $x$ 的结点，在查找成功的情况下，平均需比较\underline{\hspace{2cm}}个结点。
+\end{examq}
+\item
+\begin{examq}
+树高为 $h$ 的二叉树上只有度为 0 和 2 的结点，则它所包含的结点数至少为\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+已知一个图的邻接矩阵表示，计算第 $i$ 个结点的入度方法是\underline{\hspace{4cm}}。
+\end{examq}
+\item
+\begin{examq}
+有一个长度为 12 的有序表，按二分查找法对该表进行查找，在表内各元素等概率情况下，查找成功所需的平均比较次数为\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+已知 5 个字符的权值分别为 4，2，3，7，5，构造相应的 Huffman 树，其带权路径长度（WPL）为\underline{\hspace{2cm}}。
+\end{examq}
+\item
+\begin{examq}
+按照二叉树的定义，具有 3 个结点的二叉树有（\qquad）种。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 3 & B. 4 & C. 5 & D. 6
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+某二叉树的前序遍历结点访问顺序是 abdgcefh，中序遍历结点访问顺序是 dgbaechf，则其后序遍历结点访问顺序是（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. bdgcefha & B. gdbecfba & C. bdgaechf & D. gdbehfca
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+图的深度优先遍历算法类似于二叉树的（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 先序遍历 & B. 中序遍历 & C. 后序遍历 & D. 层序遍历
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+判断一个有向图是否存在回路，除了可以利用拓扑排序方法外，还可以利用（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 求关键路径法 & B. 求最短路径法 & C. 广度优先遍历法 & D. 深度优先遍历法
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+线性表若采取链式存储结构，则要求内存中可用存储单元的地址（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 必须是连续的 & B. 部分地址必须是连续的 & C. 一定是不连续的 & D. 连续与否都行
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+设有 1000 个无序元素，希望用最快的速度挑选出其中前 3 个最大的元素，最好采用（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 起泡排序 & B. 快速排序 & C. 堆排序 & D. 归并排序
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+在待排序的元素序列基本有序的前提下，效率最高的排序方法是（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 插入排序 & B. 选择排序 & C. 快速排序 & D. 归并排序
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+以下关于 $n$ 个结点连通网的最小生成树的描述中，错误的是（\qquad）。
+
+\begin{tabular}{@{}p{0.18\linewidth}p{0.18\linewidth}p{0.34\linewidth}p{0.2\linewidth}@{}}
+A. 含 $n-1$ 条边 & B. 没有回路 & C. 含权值最小的 $n-1$ 条边 & D. 含 $n$ 个结点
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+设有两个串 p 和 q，求 q 在 p 中首次出现的位置的运算称作（\qquad）。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. 连接 & B. 模式匹配 & C. 求子串 & D. 求串长
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+在具有 $n$ 个单元的循环队列中，队满时共有（\qquad）个元素。
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. $n/2$ & B. $n-1$ & C. $\log_2 n$ & D. $n^2$
+\end{tabular}
+\end{examq}
+\end{enumerate}
+
+\section*{二、应用题（共五题，50 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+给定一组关键字 (14, 3, 17, 32, 9, 31, 6, 12, 24, 7, 20)，写出用下列算法从小到大排序时第一趟结束时的序列：\score{9}
+
+(1) 起泡排序\qquad (2) 归并排序\qquad (3) 基数排序
+\end{examq}
+\item
+\begin{examq}
+按照低下标优先存储的原则存储整数数组 A[8][7][6][5]，每个整数占用 4 个字节。假设第一个元素的地址是 100，试计算下列几个元素的存储地址：$a_{0000}$、$a_{1111}$、$a_{1234}$。\score{6}
+\end{examq}
+\item
+\begin{examq}
+已知后缀表达式为“abcde+f*/-g*+h-”，其中所有运算符都是双目运算符。\score{10}
+\begin{enumerate}[label=(\arabic*)]
+\item 画出等价的表达式二叉树；
+\item 写出等价的、包含括号的中缀表达式；
+\item 用表达式二叉树的树根的一个空栈 S 为实参，调用下面算法，写出算法执行后全局变量 m 的值。
+\begin{verbatim}
+int m = 0;//全局变量
+void cal(BiTree* T, Stack& S) {
+    if (!T) return;
+    push(S, T);
+    if (m < StackLength(S))m = StackLength(S);
+    cal(T->lchild, S);
+    cal(T->rchild, S);
+    pop(S);
+}
+\end{verbatim}
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+AOE 网 G 及其存储结构如图 1 所示，其存储类型定义如下：\score{14}
+\begin{verbatim}
+#define N 20
+typedef struct {
+    int arcs[N][N];           //邻接矩阵
+    char vexs[N];             //存放顶点的数组
+    int vexnum, arcnum, kind; //顶点数、边数、图的类型
+}MGraph;
+\end{verbatim}
+\begin{center}
+\begin{minipage}{0.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,>={Stealth[length=2mm]},
+  v/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small\bfseries},
+  lab/.style={font=\scriptsize\bfseries}]
+\node[v] (1) at (0,0) {V1};
+\node[v] (4) at (1.5,1.3) {V4};
+\node[v] (3) at (1.5,0) {V3};
+\node[v] (2) at (1.5,-1.3) {V2};
+\node[v] (7) at (3.2,1.3) {V7};
+\node[v] (6) at (3.2,0) {V6};
+\node[v] (5) at (3.2,-1.3) {V5};
+\node[v] (8) at (4.6,0) {V8};
+\draw[->] (1) -- node[lab,above left] {a3=30} (4);
+\draw[->] (1) -- node[lab,above] {a2=5} (3);
+\draw[->] (1) -- node[lab,below left] {a1=6} (2);
+\draw[->] (2) -- node[lab,left] {a4=11} (3);
+\draw[->] (4) -- node[lab,left] {a5=8} (3);
+\draw[->] (2) -- node[lab,below] {a6=43} (5);
+\draw[->] (2) -- node[lab,above,pos=0.45,sloped] {a7=6} (6);
+\draw[->] (3) -- node[lab,above] {a8=13} (6);
+\draw[->] (4) -- node[lab,below,pos=0.45,sloped] {a9=18} (6);
+\draw[->] (4) -- node[lab,above] {a10=12} (7);
+\draw[->] (6) -- node[lab,right] {a11=38} (5);
+\draw[->] (6) -- node[lab,right] {a12=24} (7);
+\draw[->] (5) -- node[lab,below right] {a13=8} (8);
+\draw[->] (7) -- node[lab,above right] {a14=22} (8);
+\node[font=\small] at (2.3,-2) {图 1};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r|c|c|c|c|c|c|c|c|}
+\multicolumn{1}{r}{G.vexs} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7}\\
+\cline{2-9}
+ & V1 & V2 & V3 & V4 & V5 & V6 & V7 & V8\\
+\cline{2-9}
+\end{tabular}
+
+\medskip
+\begin{tabular}{r|c|c|c|c|c|c|c|c|}
+\multicolumn{1}{r}{G.arcs} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} & \multicolumn{1}{c}{5} & \multicolumn{1}{c}{6} & \multicolumn{1}{c}{7}\\
+\cline{2-9}
+0 & $\infty$ & 6 & 5 & 30 & $\infty$ & $\infty$ & $\infty$ & $\infty$\\ \cline{2-9}
+1 & $\infty$ & $\infty$ & 11 & $\infty$ & 43 & 6 & $\infty$ & $\infty$\\ \cline{2-9}
+2 & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & 12 & $\infty$ & $\infty$\\ \cline{2-9}
+3 & $\infty$ & $\infty$ & 8 & $\infty$ & $\infty$ & 18 & 12 & $\infty$\\ \cline{2-9}
+4 & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & 8\\ \cline{2-9}
+5 & $\infty$ & $\infty$ & $\infty$ & $\infty$ & 38 & $\infty$ & 24 & $\infty$\\ \cline{2-9}
+6 & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & 22\\ \cline{2-9}
+7 & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$\\ \cline{2-9}
+\end{tabular}
+\end{minipage}
+\end{center}
+\ExamErrata{图 1 中 a8=13，而邻接矩阵中 G.arcs[2][5]=12，二者不一致}
+
+求解下列问题：
+\begin{enumerate}[label=(\arabic*)]
+\item 用 G 和 int v=0 做实参，执行算法调用 DFS1(G, v);。写出算法的输出序列。
+\begin{verbatim}
+int visited[N] = { 0 };//全局数组
+void DFS1(MGraph G, int v) {
+    int i;
+    printf(G.vexs[v]);
+    visited[v] = 1;
+    for (i = 0; i < G.vexnum; i++)
+        if (!visited[i] && G.arcs[v][i] != ∞)DFS1(G, i);
+}//DFS1
+\end{verbatim}
+\item 用 G 和 int v=0 做实参，执行算法调用 DFS2(G, v);。写出算法的输出序列。
+\begin{verbatim}
+int visited[N] = { 0 };//全局数组
+void DFS2(MGraph G, int v) {
+    int i;
+    visited[v] = 1;
+    for (i = 0; i < G.vexnum; i++)
+        if (!visited[i] && G.arcs[v][i] != ∞)DFS2(G, i);
+    printf(G.vexs[v]);
+}//DFS2
+\end{verbatim}
+\item 写出 AOE 网中每个顶点的最早发生时间和最迟发生时间、每个活动的最早开始时间和最迟开始时间；写出 AOE 网的关键路径；哪些活动提前一天完成将导致整个工程提前一天完成。
+
+\begin{center}
+每个顶点的最早发生时间 ve 和最迟发生时间 vl
+
+\begin{tabular}{|c|*{8}{p{0.6cm}|}}
+\hline
+顶点 & \centering V1 & \centering V2 & \centering V3 & \centering V4 & \centering V5 & \centering V6 & \centering V7 & \centering\arraybackslash V8\\ \hline
+ve & & & & & & & & \\ \hline
+vl & & & & & & & & \\ \hline
+\end{tabular}
+
+\medskip
+每个活动的最早开始时间 e(i) 和最迟开始时间 l(i)
+
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|*{14}{c|}}
+\hline
+活动 & a1 & a2 & a3 & a4 & a5 & a6 & a7 & a8 & a9 & a10 & a11 & a12 & a13 & a14\\ \hline
+e(i) & & & & & & & & & & & & & & \\ \hline
+l(i) & & & & & & & & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+有 10 个元素欲形成二叉检索树，元素值和概率的对应关系如下表，按照某种次序插入二叉检索树后形成图 2。\score{11}
+\begin{center}
+\begin{tabular}{|c|*{10}{c|}}
+\hline
+元素的值 & 26 & 14 & 23 & 1 & 66 & 20 & 55 & 5 & 18 & 9\\ \hline
+概率 & 0.25 & 0.1 & 0.08 & 0.02 & 0.1 & 0.14 & 0.12 & 0.06 & 0.08 & 0.05\\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 请将这 10 个元素填写到下图所示的二叉检索树中。
+\item 求这棵二叉检索树在查找成功情况下的平均查找长度 ASL。
+\item 现要删除值为 18 的元素，画出删除操作后二叉检索树的形状。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]},
+  n/.style={circle,draw,minimum size=6.5mm,inner sep=0pt},
+  level distance=1.1cm,
+  level 1/.style={sibling distance=2.4cm},
+  level 2/.style={sibling distance=1.6cm},
+  level 3/.style={sibling distance=1.1cm},
+  edge from parent/.style={draw,->}]
+\node[n] {}
+  child {node[n] {}
+    child {node[n] {}
+      child {node[n] {}}
+      child {node[n] {}
+        child {node[n] {}}
+        child[missing]}}
+    child {node[n] {}
+      child[missing]
+      child {node[n] {}}}}
+  child {node[n] {}
+    child[missing]
+    child {node[n] {}}};
+\node at (0,-5) {图 2};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{三、算法设计（共 24 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+利用两个栈 S1 和 S2 来模拟一个队列。若不存在栈溢出问题，则请写出用栈的操作来实现队列的入队列 EnQueue 和出队列 DeQueue 的算法。\score{8}
+\end{examq}
+\item
+\begin{examq}
+现有一个单链表（每个结点包含 data 域和 next 域，不带头结点），其头指针为 pHead，假设其内容已从小到大排好序。\score{12}
+\begin{enumerate}[label=(\arabic*)]
+\item 完成一个折半查找算法 BiSearch(pHead, key, low, high)，若找到则返回相应的序号，否则返回 $-1$。要求空间复杂度为 $O(1)$。（8 分）
+\item 若找不到，则将 key 插入到其中适当位置，使得该链表仍然有序。（4 分）
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+编写一个算法，判断一个二叉树是否是完全二叉树。设二叉树的根为 T，每个结点的三个域分别是 data、lchild 和 rchild。\score{4}
+\end{examq}
+\end{enumerate}
+\end{document}

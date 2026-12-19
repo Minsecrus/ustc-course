@@ -1,0 +1,529 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\usepackage{listings}
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=1em,
+  xrightmargin=0.5em,
+  tabsize=4,
+  upquote=true,
+  showstringspaces=false
+}
+\newcommand{\opt}[1]{\makebox[0.24\linewidth][l]{#1}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+\ExamTitle{2019 年秋季学期程序设计 I 期中试卷}
+
+\section*{一、选择题（每题 2 分，30 题，共计 60 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+C 语言程序从（\qquad）开始执行。
+
+A) 程序中第一条可执行语句\qquad B) 程序中第一个函数
+
+C) 程序中的 main 函数\qquad D) 包含文件中的第一个函数
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+下面是合法标识符的是（\qquad）。
+
+\opt{A) \lstinline@C*s@}\opt{B) \lstinline@3_t@}\opt{C) \lstinline@typedef@}\opt{D) \lstinline@x@}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+表达式 \lstinline@10!=9@ 的值是（\qquad）。
+
+\opt{A) true}\opt{B) 非零值}\opt{C) 0}\opt{D) 1}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+\lstinline@int a=2;@ 下列等式，浮点型变量 b 的结果不为 0.5 的是（\qquad）。
+
+\opt{A) \lstinline@b=1.0/a@}\opt{B) \lstinline@b=(float)(1/a)@}
+
+\opt{C) \lstinline@b=1/(float)a@}\opt{D) \lstinline@b=1/(a*1.0)@}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+在 C 语言中，以\underline{\hspace{1.5cm}}作为字符串结束标志（\qquad）。
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}A) \lstinline@'\n'@ & B) \lstinline@' '@ & C) \lstinline@'0'@ & D) \lstinline@'\0'@\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+C 语言中的简单数据类型包括（\qquad）。
+
+A) 整型、实型、逻辑型\qquad B) 整型、实型、逻辑型、字符型
+
+C) 整型、字符型、逻辑型\qquad D) 整型、实型、字符型
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+设 a 为 int 型变量，执行下列赋值语句后，a 的取值分别是（\qquad）。
+
+\qquad\lstinline@a=125.534;    a=(int)125.521%4;    a=5<<2;@
+
+\opt{A) 125,31,1}\opt{B) 125,1,20}\opt{C) 125,31,20}\opt{D) 125.534,2,20}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+设有如下程序段，下面描述中正确是（\qquad）。
+
+\qquad\lstinline@int k=10; while(k=0)  k=k-1;@
+
+A) 循环执行一次\qquad B) 循环是无限循环
+
+C) 循环体语句一次也不执行\qquad D) 循环体语句执行一次
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+以下程序的输出结果为（\qquad）。
+\begin{lstlisting}
+int i;
+void prt( )
+{ for(i=5;i<8;i++)    printf("%c",'*');
+  printf("\t");
+}
+main( )
+{  for(i=5;i<=8;i++)  prt( );
+}
+\end{lstlisting}
+\begin{tabular}{@{}p{0.22\linewidth}l@{}}A) \lstinline@***@ & B) \lstinline@***    ***    ***    ***@\\[2pt]
+C) \lstinline@***      ***@ & D) \lstinline@*    *    *@\end{tabular}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+C 语言中 while 和 do-while 循环的主要区别是（\qquad）。
+
+A) do-while 的循环体至少无条件执行一次
+
+B) while 的循环控制条件比 do-while 的循环控制条件严格
+
+C) do-while 允许从外部转到循环体内
+
+D) do-while 的循环体不能是复合语句
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+若 x 为 int 型变量，则执行以下语句后，x 的值为（\qquad）。
+
+\qquad\lstinline@x=6; x+=x-=x*x;@
+
+\opt{A) 36}\opt{B) $-60$}\opt{C) 60}\opt{D) $-24$}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+已知字母 A 的 ASCII 码为十进制数 65，且 c2 为字符型，则执行语句 \lstinline@c2='A'+'6'-'3'@ 后，c2 为（\qquad）。
+
+\opt{A) D}\opt{B) 68}\opt{C) 不确定的值}\opt{D) C}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+设 C 语言中，一个 int 型数据在内存中占 2 个字节，则 unsigned int 型数据的取值范围为（\qquad）。
+
+\opt{A) 0～255}\opt{B) 0～32767}\opt{C) 0～65535}\opt{D) 0～2147483647}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+设有说明：\lstinline@char w; int x; float y; double z;@ 则表达式 \lstinline@w*x+z-y@ 值的数据类型为（\qquad）。
+
+\opt{A) float}\opt{B) char}\opt{C) int}\opt{D) double}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+执行语句 \lstinline@for(i=1;i++<4; );@ 后变量 i 的值是（\qquad）。
+
+\opt{A) 3}\opt{B) 4}\opt{C) 5}\opt{D) 不定}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+有以下程序片段：
+\begin{lstlisting}
+Int k =0;
+While(k=1){k++}
+\end{lstlisting}
+则此片段执行的次数为（\qquad）。
+
+\opt{A) 1 次}\opt{B) 无限次}\opt{C) 语法错误}\opt{D) 一次不执行}
+\end{examq}
+\begin{examans}
+B, C
+\end{examans}
+\item
+\begin{examq}
+有以下程序片段
+\begin{lstlisting}
+#include <stdio.h>
+main(){
+    int x=011;
+    printf("%d\n",++x);
+}
+\end{lstlisting}
+程序运行后的输出结果是（\qquad）。
+
+\opt{A) 12}\opt{B) 11}\opt{C) 10}\opt{D) 9}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\item
+\begin{examq}
+下面不正确的字符常量是（\qquad）。
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}A) \lstinline@"c"@ & B) \lstinline@'\\''@ & C) \lstinline@''@ & D) \lstinline@'K'@\end{tabular}
+\end{examq}
+\begin{examans}
+A, B, C
+\end{examans}
+\item
+\begin{examq}
+已知 \lstinline@int x=10,y=20,z=30;@ 以下语句执行后 x, y, z 的值是（\qquad）。
+
+\qquad\lstinline@if(x>y) z=x; x=y; y=z;@
+
+A) x=10, y=20, z=30\qquad B) x=20, y=30, z=30
+
+C) x=20, y=30, z=10\qquad D) x=20, y=30, z=20
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+\begin{lstlisting}
+#include <stdio.h>
+main()
+{int a=1,b=0;
+ if(!a) b++;
+ else if(a==0)  if(a) b+=2;
+ else b+=3;
+ printf("%d\n",b);
+}
+\end{lstlisting}
+程序运行后的输出结果是（\qquad）。
+
+\opt{A) 0}\opt{B) 1}\opt{C) 2}\opt{D) 3}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+有以下程序
+\begin{lstlisting}
+#include <stdio.h>
+main()
+{int c=0,k;
+ for(k=1;k<3;k++)
+ switch(k)
+ {default:c+=k;
+  case 2:c++;break;
+  case 4:c+=2;break;
+ }
+ printf("%d\n",c);
+}
+\end{lstlisting}
+程序运行后的输出结果是（\qquad）。
+
+\opt{A) 3}\opt{B) 5}\opt{C) 7}\opt{D) 9}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+若有如下语句
+\begin{lstlisting}
+int x=3;
+do{printf("%d\n",x-=2);}     while(!(--x));
+\end{lstlisting}
+则上面程序段（\qquad）。
+
+A) 输出的是 1\qquad B) 输出的是 1 和 $-2$
+
+C) 输出的是 3 和 0\qquad D) 是死循环
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+在 C 语言中，char 型数据在内存中的存储形式是（\qquad）。
+
+\opt{A) 补码}\opt{B) 反码}\opt{C) 原码}\opt{D) ASCII 码}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+设 x、y 和 z 是 int 型变量，且 x=3，y=4，z=5，则下面表达式中值为 0 是（\qquad）。
+
+A) \lstinline@'x'&&'y'@
+
+B) \lstinline@x<=y@
+
+C) \lstinline@x||y+z&&y-z@
+
+D) \lstinline@!((x<y)&&!z||1)@
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+设整型变量 i 值为 2，表达式 \lstinline@i+(++i)@ 的结果是（\qquad）。
+
+\opt{A) 6}\opt{B) 12}\opt{C) 15}\opt{D) 表达式出错}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+设整型变量 m, n, a, b, c, d 均为 1，执行 \lstinline@(m=a>b)&&(n=c>d)@ 后，m, n 的值是（\qquad）。
+
+\opt{A) 0，0}\opt{B) 0，1}\opt{C) 1，0}\opt{D) 1，1}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\item
+\begin{examq}
+以下选项中，（\qquad）是不正确的 C 语言字符型常量。
+
+\begin{tabular}{@{}*{4}{p{0.22\linewidth}}@{}}A) \lstinline@'a'@ & B) \lstinline@'\x41'@ & C) \lstinline@'\101'@ & D) \lstinline@"a"@\end{tabular}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+下列关于 C 语言的说法错误的是（\qquad）。
+
+A) C 程序的工作过程是编辑、编译、连接、运行
+
+B) C 语言不区分大小写。
+
+C) C 程序的三种基本结构是顺序、选择、循环
+
+D) C 程序从 main 函数开始执行
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+（\qquad）不是构成 C 语言的基本数据类型。
+
+\opt{A) 整型}\opt{B) 浮点型}\opt{C) 字符型}\opt{D) 字符串}
+\end{examq}
+\begin{examans}
+D
+\end{examans}
+\item
+\begin{examq}
+$-1$ 的补码为（\qquad）。
+
+\opt{A) 10000001}\opt{B) 00000001}\opt{C) 11111111}\opt{D) 11111110}
+\end{examq}
+\begin{examans}
+C
+\end{examans}
+\end{enumerate}
+
+\section*{二、程序题（3 题，共计 40 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+有一个分数序列：2/1，3/2，5/3，8/5，13/8，……编程求这个序列的前 20 项之和。\score{10}
+\end{examq}
+\begin{examans}
+\ExamNote{原卷仅给出评分细节，无参考程序}
+
+评分细节：
+\begin{enumerate}[label=\arabic*.]
+\item 类型为 double。
+\end{enumerate}
+\end{examans}
+\item
+\begin{examq}
+编写程序，用来判断一个整数是否为素数。\score{10}
+\end{examq}
+\begin{examans}
+\ExamNote{原卷仅给出评分细节，无参考程序}
+
+评分细节：
+\begin{enumerate}[label=\arabic*.]
+\item 如果范围是 1 到 n，扣 2 分；
+\item 表达出思想即可，细节酌情扣分。
+\end{enumerate}
+\end{examans}
+\item
+\begin{examq}
+将三个数排序并按升序输出，写出你想到的最优解法。\score{10+10}
+\end{examq}
+\begin{examans}
+\ExamNote{原卷仅给出评分细节，无参考程序}
+
+评分细节：
+\begin{enumerate}[label=\arabic*.]
+\item 不使用任何算法，满分 10 分；
+\item 使用冒泡排序，满分 15 分；
+\item 使用快速排序，满分 20 分；
+\item 细节酌情扣分，使用其他排序算法，酌情加分，鼓励课外学习。
+\end{enumerate}
+\end{examans}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,221 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{电磁学期中试卷（LRD 班）（回忆版）}
+
+\begin{enumerate}[label=\arabic*、,leftmargin=2em]
+\item
+\begin{examq}
+已知 $\varepsilon_1<\varepsilon_2<\varepsilon_3$，求三处电容大小关系。（$d_1=2d_2=2d_3$，$S_1=S_2=S_3$）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) -- (5,0);
+\draw (0,2) -- (5,2);
+\draw (2.4,0) -- (2.4,2);
+\draw (2.4,1) -- (5,1);
+\node at (1.2,1) {1};
+\node at (3.7,1.5) {2};
+\node at (3.7,0.5) {3};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+$\mathbf{D}=\varepsilon_0\mathbf{E}+\mathbf{P}$ 的适用范围是\underline{\hspace{2cm}}介质。
+\end{examq}
+
+\item
+\begin{examq}
+如图所示，试比较左右两个面元（$\sigma$）处的电通量大小和电场强度大小。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-2.0,0) -- (4.2,0);
+\draw[thick] (0,0) circle (1.4);
+\draw (-1.4,0) circle (0.12);
+\draw (1.4,0) circle (0.12);
+\draw (0,0) circle (0.1);
+\draw (2.8,0) circle (0.1);
+\node[above] at (0,0.15) {$+q$};
+\node[above] at (2.8,0.15) {$+q$};
+\node[below left] at (-1.5,-0.05) {$\sigma$};
+\node[below right] at (1.35,-0.1) {$\sigma$};
+\node[below] at (-0.7,-0.05) {$a$};
+\node[below] at (0.7,-0.05) {$a$};
+\node[below] at (2.1,-0.05) {$a$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+用一弹簧吊起一个接地金属，再将一个带电小球放在其正下方，则弹簧长度变长还是变短？
+\end{examq}
+
+\item
+\begin{examq}
+灯泡 L1，L2（完全相同）串联，现在 L2 断路了，把 L2 的灯丝搭起来后再让通电，则 L1 的亮度比之前亮还是暗？
+\end{examq}
+
+\item
+\begin{examq}
+已知一段导线的参数：电阻率 $\rho$、横截面积 $S$、长度 $L$，在 $t$ 时间内发热 $Q$，求导线内的电场强度。
+\end{examq}
+
+\item
+\begin{examq}
+电场能有三个公式：
+\textcircled{\small 1} $W_e=\iiint_{(V)}u\,\mathrm{d}q$；
+\textcircled{\small 2} $W_e=\int U\,\mathrm{d}q/2$；
+\textcircled{\small 3} $W_e=\iiint_{(V)}\mathbf{D}\cdot\mathbf{E}\,\mathrm{d}V$，
+以普通平行板电容器为例解释三个公式的物理意义，并推出电容器的储能。已知单极板带电 $Q$、$U$。
+\end{examq}
+
+\item
+\begin{examq}
+平面柱坐标系中，某电容器的两板方程为：$D_1$：$R_1<r<R_2$，$\theta=0$，$0<z<H$；$D_2$：$R_1<r<R_2$，$\theta=\alpha$，$0<z<H$，求两板间的电容。
+\end{examq}
+
+\item
+\begin{examq}
+已知 $\varepsilon_1<\varepsilon_2<\varepsilon_3$，$d=d_1=2d_2=2d_3$，$S_1=S_2=S_3=S/2$。
+
+（1）求电容器中场强 $E_{\max}$、$E_{\min}$。
+
+（2）求 $\oint \vec E\cdot\mathrm{d}\vec l$，路径如图所示，并解释这个结果说明了什么。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) -- (0,3.6);
+\draw (1.0,0) -- (1.0,3.6);
+\draw (2.1,0) -- (2.1,3.6);
+\draw (0,1.8) -- (1.0,1.8);
+\node at (0.5,2.6) {2};
+\node at (0.5,0.9) {3};
+\node at (1.55,2.5) {1};
+\draw (0.15,1.7) rectangle (0.85,1.9);
+\draw[-{Stealth}] (0.6,1.9) -- (0.4,1.9);
+\draw[-{Stealth}] (0.4,1.7) -- (0.6,1.7);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+如图，两个球是一样大的，半径都为 $R$，电荷密度都为 $\rho$，两球圆心之间距离为 $d$，蓝色部分代表实心，求中间空腔内的场强。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}[even odd rule]
+\fill[cyan!70!blue] (0,0) circle (0.8) (0.9,0) circle (0.8);
+\end{scope}
+\draw (0,0) circle (0.8);
+\draw (0.9,0) circle (0.8);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+平面柱坐标系中，某体 $V$：$R_1<r<R_2$，$0<z<d$，$0<\theta<\alpha$，已知电导率 $\sigma$，分别求 $V$ 三对相对的面之间的电阻。
+\end{examq}
+\end{enumerate}
+\end{document}

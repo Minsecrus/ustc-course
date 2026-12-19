@@ -1,0 +1,160 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（A）期中试卷（卢三班）}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item
+\begin{examq}
+（30 分）在 $t=0$ 时刻，总电量 $Q$ 均匀分布在一个半径为 $R$ 的球形区域内，该区域内共有 $N$ 个相互独立的带电粒子 $(N\gg 1)$，即每个带电粒子的电量为 $q=Q/N$。设初始时刻这些粒子处于静止状态。
+\begin{enumerate}[label=(\arabic*)]
+\item 求初始时刻球内外的电场和电势分布（6 分）；
+\item 求初始时刻该电荷系统的静电能（6 分）；
+\item 由于这些粒子带同号电荷，由于库仑力相互排斥，粒子之间距离有序增加，但始终保持对称分布。在 $t=0$ 时刻位于 $r_0$ 处的粒子，在 $t$ 时刻位于 $r_s$ 处 $(r_s>r_0)$，求 $t$ 时刻 $r_s$ 处的电场强度（6 分）；
+\item 求 $t=0$ 时刻位于 $r_0$ 处的粒子从球内扩展到无穷远处时获得的动能，并求出动能的最大值，以及获得最大动能的那些粒子的初始位置（6 分）。
+\item 求所有粒子运动到无限远时的总动能（6 分）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（25 分）无限大平面被一条水平直线分为两部分，有一半径为 $R$、密度为 $\rho$ 的导体球，球心过水平直线。在球外部，水平直线下侧充满密度为 $\rho_1$、相对介电常数为 $\varepsilon_{r1}$ 的液体；上侧充满密度为 $\rho_2$、相对介电常数为 $\varepsilon_{r2}$ 的液体。其中 $\rho_1>2\rho$，$\rho_2<\rho$，$\varepsilon_{r1}>\varepsilon_{r2}$。求：
+\begin{enumerate}[label=(\arabic*)]
+\item 当球所带电荷量 $Q$ 为多少时球可以在该位置保持平衡（15 分）；
+\item 上半球和下半球所带的自由电荷、极化电荷（10 分）。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1,>=Stealth]
+\fill[black!20] (0,1.5) rectangle (5.5,3);
+\fill[black!35] (0,0) rectangle (5.5,1.5);
+\draw (0,0) rectangle (5.5,3);
+\draw (0,1.5) -- (5.5,1.5);
+\fill[white] (2.75,1.5) circle (0.75);
+\draw (2.75,1.5) circle (0.75);
+\draw[->] (2.75,1.5) -- ++(45:0.75);
+\node at (2.95,1.95) {\small $R$};
+\node at (2.3,1.4) {$\rho$};
+\node at (1,2.05) {$\rho_2,\varepsilon_2$};
+\node at (1,0.95) {$\rho_1,\varepsilon_1$};
+\end{tikzpicture}
+
+\ExamNote{原卷此图排在第 3 题之后，按图中标注归入本题}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+空间中存在一沿 $z$ 轴正方向的匀强电场 $\mathbf{E}_0=E_0\hat{\mathbf{e}}_z$。现将一个半径为 $R$、相对介电常数为 $\varepsilon_r$ 的均匀线性电介质球置于该电场中。设球心位于坐标原点，且球外为真空（$\varepsilon_0$）。已知退极化场为 $\mathbf{E}'=-\frac{1}{3\varepsilon_0}\mathbf{P}$，请完成以下任务：
+\begin{enumerate}[label=(\arabic*)]
+\item 已知球外电场可视为原匀强电场与球心处一个等效点偶极子的叠加场，并求出该电介质球的总电偶极矩 $\mathbf{p}$（6 分）。
+\item 计算电介质球表面产生的极化电荷面密度 $\sigma_e'$（4 分）。
+\item 分别求出球内（$r<R$）和球外（$r>R$）各区域的电势 $\Phi(r,\theta)$ 以及电场强度 $\mathbf{E}$ 的解析表达式（15 分）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）空间中有半径 $a$ 的导体球；外面从半径 $a$ 到半径 $b$ 包裹着一层相对介电常数 $\varepsilon_r$，电导率 $\sigma$ 的漏电介质；再半径 $b$ 外面整个空间都填充相对介电常数为 1，电导率为 $\sigma_0$ 的介质。在初始状态下，让导体球带电 $Q_0$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求在漏电过程中任意时刻 $t$ 任意半径 $r$ 处，电场强度 $\mathbf{E}$ 和传导电流密度 $\mathbf{j}$。
+\item 计算整个漏电过程中产生的焦耳热。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

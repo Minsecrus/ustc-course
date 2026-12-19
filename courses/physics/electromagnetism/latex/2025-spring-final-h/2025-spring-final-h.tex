@@ -1,0 +1,415 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2025 年春季学期电磁学（H）期末试卷（回忆版）}
+
+\ExamRecallNote{本试卷为中国科学技术大学 2025 年春季学期电磁学 H 课程试卷，出题人为叶邦角教授等。本卷为整理者的回忆版本，难免有错误或疏漏，解答也有值得商榷之处。}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+一电阻率和粗细均匀导体圆环半径为 $R$，以环心建立极坐标在 $\theta=0$ 位置，用直导线从无穷远处沿径向引入电流 $I$，并在 $\theta=\theta_0$ 位置，用另一根直导线从环上将电流沿径向引向无穷远处。求环心处磁感应强度。
+\end{examq}
+\begin{examans}
+两根直导线在环心显然不产生磁场。考虑圆环上的电流，两侧的电阻之比为 $\theta_0:\left(2\pi-\theta_0\right)$，则电流之比为 $\left(2\pi-\theta_0\right):\theta_0$。又由于两边的长度之比恰好是 $\theta_0:\left(2\pi-\theta_0\right)$，所以两边产生的磁场大小恰好相等，而方向相反，则环心处没有磁场。
+\end{examans}
+
+\item
+\begin{examq}
+空间中有一导体空心圆筒半径 $R$，周围的空间被分为三块，绝对磁导率分别为 $\mu_1,\mu_2,\mu_3$，且相对圆心的张角分别为 $\theta_1,\theta_2,\theta_3$，现在在圆筒上沿轴向通电流 $I$。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1);
+\foreach \a in {0,110,250} {
+  \draw[thick] (\a:1) -- (\a:2.6);
+  \draw[dashed] (0,0) -- (\a:1);
+}
+\draw (0:0.3) arc[start angle=0,end angle=110,radius=0.3];
+\draw (110:0.18) arc[start angle=110,end angle=250,radius=0.18];
+\draw (250:0.42) arc[start angle=250,end angle=360,radius=0.42];
+\node at (50:0.6) {\small $\theta_1$};
+\node at (180:0.45) {\small $\theta_2$};
+\node at (310:0.72) {\small $\theta_3$};
+\node at (45:2) {$\mu_1$};
+\node at (178:2) {$\mu_2$};
+\node at (315:2) {$\mu_3$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+求三个介质内的磁感应强度和磁场强度分布。
+\end{examq}
+\begin{examans}
+由于磁感应强度在分界面上的法向连续性，三个介质中的磁感应强度相同为 $B$，根据磁场强度的环路定理有：
+\[
+\oint\boldsymbol{H}\cdot\mathrm{d}\boldsymbol{l}=\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)Br=I\quad\Rightarrow \quad B=\frac{I}{\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)r}
+\]
+各个区域的磁场强度也容易求出：
+\[
+H_i=\frac{B}{\mu_i}=\frac{\frac{1}{\mu_i} I}{\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)r}
+\]
+\end{examans}
+\item
+\begin{examq}
+求圆筒表面各个区域的自由电流和磁化电流分布。
+\end{examq}
+\begin{examans}
+自由电流分布可以通过磁场强度的边值关系 $\Delta\boldsymbol{H}\times \boldsymbol{n} =\boldsymbol{i}^\text{cond}$ 求出，这里研究圆筒表面，由于筒内部无磁场，有：
+\[
+i_i^\text{cond}=H_i\left(r=R\right)=\frac{\frac{1}{\mu_i} I}{\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)R}
+\]
+要求磁化电流，可以先求磁化强度：
+\[
+M_i=\frac{\mu_i-\mu_0}{\mu_0}H_i=\frac{\left(\frac{1}{\mu_0}-\frac{1}{\mu_i}\right) I}{\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)r}
+\]
+则根据 $\boldsymbol{M}\times \boldsymbol{n}=\boldsymbol{i}^\text{mag}$ 磁化电流面密度为：
+\[
+i_i^\text{mag}=M\left(r=R\right)=\frac{\mu_i-\mu_0}{\mu_0}H_i=\frac{\left(\frac{1}{\mu_0}-\frac{1}{\mu_i}\right) I}{\left(\frac{\theta_1}{\mu_1}+\frac{\theta_2}{\mu_2}+\frac{\theta_3}{\mu_3}\right)R}
+\]
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+真空中的同轴电缆，内外半径分别为 $a,b$ 且为薄圆筒。
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+向内外圆筒中分别输入方向相反电流 $I$，求空间中磁感应强度分布以及同轴电缆的单位长度自感。
+\end{examq}
+\begin{examans}
+磁感应强度：
+\[
+B\left(r\right)=
+\begin{dcases}
+0&r<a\\
+\frac{\mu_0 I}{2\pi r}&a<r<b\\
+0&r>b
+\end{dcases}
+\]
+单位长度电感为：
+\[
+L=\frac{\int_a^b \frac{\mu_0 I}{2\pi r}\mathrm{d}r}{I}=\frac{\mu_0}{2\pi}\ln\frac{b}{a}
+\]
+\end{examans}
+\item
+\begin{examq}
+现在把电流改为一个随时间变化的电流，变化率恒定为 $k$，已知半径 $r=a$ 处涡旋电场强度为 $E_a$，求涡旋电场。
+\end{examq}
+\begin{examans}
+由于 $r<a$ 内部无磁场，因此电场无散无旋，又由于边界上为恒定值 $E_a$，则内部电场为恒定值 $E=E_a$，同理外部也是匀强电场 $E=E_b$。考虑两个筒之间的部分，做一个纵截面内的长方形环路，从 $a$ 到 $r$，长度为 $l$，对它列涡旋电场的环路定理有 $\oint \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{l}=-\iint\frac{\partial}{\partial t}\boldsymbol{B}\cdot\mathrm{d}\boldsymbol{S}$，有：
+\[
+El-E_a l=\int_a^r \frac{\partial}{\partial t}B\left(r^\prime\right)l\,\mathrm{d}r^\prime=\frac{\mu_0 kl}{2\pi}\ln\frac{r}{a}\quad\Rightarrow\quad E\left(r\right)=E_a+\frac{\mu_0 k}{2\pi}\ln\frac{r}{a}
+\]
+代入 $r=b$ 可以算出 $E_b=E_a+\frac{\mu_0 k}{2\pi}\ln\frac{b}{a}$，这也就是外部的匀强电场的场强。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+在一个半径为 $R$ 球面上均匀地布置 $N\gg 1$ 个经线圈导线，现在北极点发出电流 $I$，流过这些经线后在南极汇合。设 A,B 两点在赤道面上，分别距离球心 $a,b$ 且有 $a<R<b$。
+\begin{center}
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[thick] (0,0) circle (2);
+\draw[thick] (0,0) ellipse (2 and 0.45);
+\foreach \r in {0.55,1.3} {
+  \draw[thick] (0,2) arc[start angle=90,end angle=270,x radius=\r,y radius=2];
+  \draw[thick] (0,2) arc[start angle=90,end angle=-90,x radius=\r,y radius=2];
+  \draw[->] (-\r,0.9) -- ++(0,-0.05);
+  \draw[->] (\r,0.9) -- ++(0,-0.05);
+}
+\draw[thick] (0,2) -- (0,-2);
+\draw[->] (0,0.9) -- ++(0,-0.05);
+\draw[->] (-1.95,0.6) -- ++(-0.02,-0.08);
+\draw[->] (1.95,0.6) -- ++(0.02,-0.08);
+\draw[->] (-2.35,1.2) -- (-2.05,0.55);
+\node at (-2.5,1.35) {$I$};
+\fill (0,2) circle (2.2pt) node[above] {N};
+\fill (0,-2) circle (2.2pt) node[below] {S};
+\fill (0,0) circle (1.5pt);
+\fill (0.9,0) circle (1.5pt) node[above] {A};
+\draw (0,0) -- (4.6,0);
+\fill (4.6,0) circle (1.5pt) node[above] {B};
+\draw[->] (0,0) -- (50:2) node[pos=0.75,above left] {$R$};
+\draw[<->] (0,-0.25) -- (0.9,-0.25) node[midway,below] {$a$};
+\draw[<->] (0,-0.75) -- (4.6,-0.75) node[midway,fill=white] {$b$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+求 A,B 两点的位移电流密度。
+\end{examq}
+\begin{examans}
+由于北极点总是流出电流，南极点总是流入电流，两个极点都有电荷的积累。设南极点的积累电荷为 $Q=Q\left(t\right)$，则有 $I=\frac{\mathrm{d}Q}{\mathrm{d}t}$。则 A,B 两点的位移电流是由于南北极点在场点产生的电场随时间变化导致。所以我们先求 A,B 点电场：
+\begin{align*}
+\boldsymbol{E}_\text{A}&=\frac{1}{4\pi\varepsilon_0}\frac{2QR}{\left(R^2+a^2\right)^{\frac{3}{2}}}\boldsymbol{e}_z\\
+\boldsymbol{E}_\text{B}&=\frac{1}{4\pi\varepsilon_0}\frac{2QR}{\left(R^2+b^2\right)^{\frac{3}{2}}}\boldsymbol{e}_z
+\end{align*}
+则位移电流密度为：
+\begin{align*}
+\boldsymbol{j}_\text{A}^\text{D}&=\varepsilon_0\frac{\partial }{\partial t}\boldsymbol{E}_\text{A}=\frac{1}{4\pi}\frac{2IR}{\left(R^2+a^2\right)^{\frac{3}{2}}}\boldsymbol{e}_z\\
+\boldsymbol{j}_\text{B}^\text{D}&=\varepsilon_0\frac{\partial }{\partial t}\boldsymbol{E}_\text{B}=\frac{1}{4\pi}\frac{2IR}{\left(R^2+b^2\right)^{\frac{3}{2}}}\boldsymbol{e}_z
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+求 A,B 两点的磁场。
+\end{examq}
+\begin{examans}
+求磁场用环路定理 $\oint \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{l}=\mu_0\iint\left(\boldsymbol{j}^\text{cond}+\boldsymbol{j}^\text{D}\right)\cdot \mathrm{d}\boldsymbol{S}$。对于 A 点，取半径 $a$ 的环路，中间没有传导电流，故只要计算位移电流的通量（上一问已经算出了 $a$ 处的位移电流密度，只要将 $a$ 改为 $r$ 即为球内赤道面上任意一点的位移电流密度）：
+\begin{gather*}
+2\pi a B_\text{A}=\mu_0\int_0^a \frac{1}{4\pi}\frac{2IR}{\left(R^2+r^2\right)^{\frac{3}{2}}} 2\pi r\,\mathrm{d}r=\mu_0 I\left(1-\frac{R}{\sqrt{R^2+a^2}}\right)\\
+\Rightarrow \quad \boldsymbol{B}_\text{A}=\frac{\mu_0 I}{2\pi a}\left(1-\frac{R}{\sqrt{R^2+a^2}}\right)\boldsymbol{e}_\phi
+\end{gather*}
+B 点同理，但是这里传导电流不再为零：
+\begin{gather*}
+2\pi b B_\text{B}=\mu_0\left(\int_0^b \frac{1}{4\pi}\frac{2IR}{\left(R^2+r^2\right)^{\frac{3}{2}}} 2\pi r\,\mathrm{d}r-I\right)=-\mu_0 I\frac{R}{\sqrt{R^2+b^2}}\\
+\Rightarrow \quad \boldsymbol{B}_\text{B}=-\frac{\mu_0 I}{2\pi b}\frac{R}{\sqrt{R^2+b^2}}\boldsymbol{e}_\phi
+\end{gather*}
+\end{examans}
+\item
+\begin{examq}
+设 $t=0$ 时刻南北极都没有净电荷且电流恒定，求任意时刻 A 点的能量密度和能流密度。
+\end{examq}
+\begin{examans}
+此时 $Q\left(t\right)=It$。计算能量密度：
+\begin{align*}
+w_\text{A}&=\frac{1}{2}\varepsilon_0 \boldsymbol{E}_\text{A}^2+\frac{1}{2\mu_0}\boldsymbol{B}_\text{A}^2=\frac{I^2R^2t^2}{8\pi^2\varepsilon_0\left(R^2+a^2\right)^3}+\frac{\mu_0 I^2}{8\pi^2 a^2}\left(1-\frac{R}{\sqrt{R^2+a^2}}\right)^2\\
+w_\text{B}&=\frac{1}{2}\varepsilon_0 \boldsymbol{E}_\text{B}^2+\frac{1}{2\mu_0}\boldsymbol{B}_\text{B}^2=\frac{I^2R^2t^2}{8\pi^2\varepsilon_0\left(R^2+b^2\right)^3}+\frac{\mu_0 I^2R^2}{8\pi^2 b^2\left(R^2+b^2\right)}
+\end{align*}
+计算能流密度：
+\begin{align*}
+\boldsymbol{S}_\text{A}&=\boldsymbol{E}_\text{A}\times\frac{1}{\mu_0}\boldsymbol{B}_\text{A}=-\frac{I^2Rt}{4\pi^2\varepsilon_0\left(R^2+a^2\right)^{\frac{3}{2}}}\left(1-\frac{R}{\sqrt{R^2+a^2}}\right)\boldsymbol{e}_r\\
+\boldsymbol{S}_\text{B}&=\boldsymbol{E}_\text{B}\times\frac{1}{\mu_0}\boldsymbol{B}_\text{B}=\frac{I^2R^2t}{4\pi^2\varepsilon_0\left(R^2+a^2\right)^2}\boldsymbol{e}_r
+\end{align*}
+\ExamErrata{按 $\boldsymbol{E}\times\boldsymbol{B}/\mu_0$ 计算，$\boldsymbol{S}_\text{A}$ 分母疑漏因子 $a$；$\boldsymbol{S}_\text{B}$ 疑为 $\dfrac{I^2R^2t}{4\pi^2\varepsilon_0 b\left(R^2+b^2\right)^2}\boldsymbol{e}_r$}
+
+原题只要求求出 A 点的能量密度和能流密度。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+如图，两个线圈匝数分别为 $N_1,N_2$，电流分别为 $I_1,I_2$，认为铁芯的相对磁导率 $\mu_\text{r} \gg 1$。有两处空气隙，尺寸相同，厚度为 $h$，正对面积为 $S$。
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\def\Lo{0}\def\Li{1}\def\Co{2.5}\def\Ci{3.5}\def\Ro{5.3}\def\Ri{6.3}
+\def\T{0}\def\Tw{-0.9}\def\Gt{-2.1}\def\Gb{-2.8}\def\Bw{-4}\def\B{-5}
+\draw[very thick,fill=black!8] (\Lo,\T) -- (\Ri,\T) -- (\Ri,\Gt) -- (\Ro,\Gt) -- (\Ro,\Tw) -- (\Ci,\Tw) -- (\Ci,\Bw) -- (\Ro,\Bw) -- (\Ro,\Gb) -- (\Ri,\Gb) -- (\Ri,\B) -- (\Lo,\B) -- (\Lo,\Gb) -- (\Li,\Gb) -- (\Li,\Bw) -- (\Co,\Bw) -- (\Co,\Tw) -- (\Li,\Tw) -- (\Li,\Gt) -- (\Lo,\Gt) -- cycle;
+% coil N1 on the central limb
+\foreach \k in {0,1,2,3} {
+  \pgfmathsetmacro{\y}{-1.4-0.55*\k}
+  \draw[thick] (\Co,\y) -- (\Ci,\y);
+  \draw[thick] (\Ci,\y) arc[start angle=90,end angle=-90,x radius=0.2,y radius=0.14];
+  \ifnum\k<3
+    \draw[thick] (\Co,\y-0.28) arc[start angle=90,end angle=270,x radius=0.2,y radius=0.135];
+  \fi
+}
+\draw[thick,->] (\Co-0.9,-1.4) -- (\Co-0.3,-1.4);
+\draw[thick] (\Co-0.3,-1.4) -- (\Co,-1.4);
+\node[above] at (\Co-0.6,-1.4) {$I_1$};
+\draw[thick,->] (\Co,-3.33) -- (\Co-0.6,-3.33);
+\draw[thick] (\Co-0.6,-3.33) -- (\Co-0.9,-3.33);
+\node at (\Co-0.42,-2.2) {$N_1$};
+% coil N2 on the bottom yoke
+\foreach \k in {0,1,2,3} {
+  \pgfmathsetmacro{\x}{3.95+0.35*\k}
+  \draw[thick] (\x,\Bw) -- (\x,\B);
+  \draw[thick] (\x,\Bw) arc[start angle=180,end angle=0,x radius=0.12,y radius=0.15];
+  \ifnum\k<3
+    \draw[thick] (\x+0.24,\B) arc[start angle=180,end angle=360,x radius=0.055,y radius=0.15];
+  \fi
+}
+\draw[thick,<-] (3.95,\B+0.3) -- (3.95,-5.9);
+\draw[thick,->] (5.24,\Bw) -- (5.24,-5.9);
+\node at (4.6,-5.65) {$N_2$};
+\node[right] at (5.24,-5.75) {$I_2$};
+% gap 1 dimensions
+\draw[<->] (\Lo,\Gt+0.3) -- (\Li,\Gt+0.3) node[midway,fill=white,inner sep=1pt] {$S$};
+\draw[->] (\Li+0.35,\Gt+0.55) -- (\Li+0.35,\Gt);
+\draw[->] (\Li+0.35,\Gb-0.55) -- (\Li+0.35,\Gb);
+\draw (\Li+0.22,\Gt) -- (\Li+0.48,\Gt) (\Li+0.22,\Gb) -- (\Li+0.48,\Gb);
+\node at (\Li+0.35,-2.45) {$h$};
+\node[left] at (\Lo-0.2,-2.45) {缝隙 1};
+% gap 2 dimensions
+\draw[<->] (\Ro,\Gt+0.3) -- (\Ri,\Gt+0.3) node[midway,fill=white,inner sep=1pt] {$S$};
+\draw[->] (\Ro-0.35,\Gt+0.55) -- (\Ro-0.35,\Gt);
+\draw[->] (\Ro-0.35,\Gb-0.55) -- (\Ro-0.35,\Gb);
+\draw (\Ro-0.48,\Gt) -- (\Ro-0.22,\Gt) (\Ro-0.48,\Gb) -- (\Ro-0.22,\Gb);
+\node at (\Ro-0.35,-2.45) {$h$};
+\node[right] at (\Ri+0.2,-2.45) {缝隙 2};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{examq}
+求两处缝隙分别的磁感应强度和磁场强度。
+\end{examq}
+\begin{examans}
+两处线圈的磁动势分别为 $E_{1}=N_1I_1$，$E_{2}=N_2I_2$，空气隙的磁阻均为 $R=\frac{h}{\mu_0 S}$，根据磁路定理列方程：
+\[
+R\Phi_1=E_2,\qquad R\Phi_2=E_1+E_2
+\]
+\ExamErrata{第一式疑为 $R\Phi_1=E_1$，与下面 $\Phi_1$ 的结果一致}
+
+解得两个空气隙的磁通量：
+\begin{align*}
+\Phi_1&=\frac{E_2}{R}=\frac{\mu_0 N_1 I_1}{h}S\\
+\Phi_2&=\frac{E_1+E_2}{R}=\frac{\mu_0 \left(N_1 I_1+N_2 I_2\right)}{h}S
+\end{align*}
+因此可得磁感应强度和磁场强度：
+\begin{align*}
+B_1&=\frac{\Phi_1}{S}=\frac{\mu_0 N_1 I_1}{h},& H_1&=\frac{B_1}{\mu_0}=\frac{N_1 I_1}{h}\\
+B_2&=\frac{\Phi_2}{S}=\frac{\mu_0 \left(N_1 I_1+N_2 I_2\right)}{h},& H_2&=\frac{B_2}{\mu_0}=\frac{N_1 I_1+N_2 I_2}{h}
+\end{align*}
+\end{examans}
+\item
+\begin{examq}
+求两个线圈分别的自感以及互感。
+\end{examq}
+\begin{examans}
+将两个线圈分开看待，线圈 1 在自身中产生的磁通为 $\frac{2\mu_0 N_1 I_1}{h}S$，线圈 2 在自身中产生的磁通为 $\frac{\mu_0 N_2 I_2}{h}S$，则它们的自感分别为（要乘上自身的匝数得到全磁通）：
+\[
+L_1=\frac{2\mu_0 N_1^2}{h}S,\qquad L_2=\frac{\mu_0 N_1^2}{h}S
+\]
+\ExamErrata{$L_2$ 疑为 $\dfrac{\mu_0 N_2^2}{h}S$}
+
+并且线圈 2 在线圈 1 中产生的磁通为 $\frac{\mu_0N_2 I_2}{h}S$，则互感为（也要乘上线圈 1 的匝数）：
+\[
+M=\frac{\mu_0 N_1 N_2}{h}S
+\]
+\end{examans}
+\item
+\begin{examq}
+求左边缝隙处上下铁芯之间的吸力。
+\end{examq}
+\begin{examans}
+求上下铁芯之间的引力，可用静磁压强公式：
+\[
+F=w_m S=\frac{1}{2\mu_0}B_1^2 S=\frac{\mu_0 N_1^2 I_1^2 S^2}{2h^2}
+\]
+\ExamErrata{按中间式计算，最右端应为 $\dfrac{\mu_0 N_1^2 I_1^2 S}{2h^2}$}
+
+另外也可以用磁荷观点以及电磁类比得到同样的结果，不再赘述。
+\end{examans}
+\end{enumerate}
+
+\item
+\begin{examq}
+在相对介电常数、相对磁导率分别为 $\varepsilon_\text{r},\mu_\text{r}$ 的介质中有电磁波 $\boldsymbol{E}=\boldsymbol{E}_0\mathrm{e}^{-\mathrm{i}\left(\omega t-\boldsymbol{k}\cdot \boldsymbol{r}\right)}$，$\boldsymbol{B}=\boldsymbol{B}_0\mathrm{e}^{-\mathrm{i}\left(\omega t-\boldsymbol{k}\cdot \boldsymbol{r}\right)}$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\boldsymbol{k}\cdot\boldsymbol{E}=0$，$\boldsymbol{k}\cdot\boldsymbol{B}=0$。
+\item 证明 $\sqrt{\varepsilon_0\varepsilon_\text{r}}E_0=\frac{B_0}{\sqrt{\mu_0\mu_\text{r}}}$。
+\item 证明波速为 $v=\frac{c}{n}$，其中 $n=\frac{1}{\sqrt{\mu_\text{r}\varepsilon_\text{r}}}$\ExamErrata{应为 $n=\sqrt{\mu_\text{r}\varepsilon_\text{r}}$}。
+\item 求电磁波的能量密度 $w$ 和能流密度 $S$。
+\item 证明 $\boldsymbol{S}=\frac{c}{n}w\boldsymbol{e}_{k}$，其中 $\boldsymbol{e}_{k}=\frac{\boldsymbol{k}}{k}$ 为波矢方向的单位矢量。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+本题就是证明基本结论，在任意一本教科书上都能找到答案，在此略去。
+\end{examans}
+\end{enumerate}
+\end{document}

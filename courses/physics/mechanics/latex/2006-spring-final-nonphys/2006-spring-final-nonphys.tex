@@ -1,0 +1,420 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{ground/.style={pattern=north east lines,draw=none}}
+\begin{document}
+\ExamTitle{2006 年春季学期力学考试试卷（非物理专业）}
+
+\section*{一、选择题（共 12 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（本题 3 分）\quad 0329
+
+如图所示，几个不同倾角的光滑斜面，有共同的底边，顶点也在同一竖直面上。若使一物体（视为质点）从斜面上端由静止滑到下端的时间最短，则斜面的倾角应选\hfill（\qquad）
+
+\begin{tabular}{@{}llll}
+(A) $30^\circ$ & \quad (B) $45^\circ$ & \quad (C) $60^\circ$ & \quad (D) $75^\circ$
+\end{tabular}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) -- (2,0) -- (2,7.46);
+\foreach \a in {30,45,60,75} {
+  \draw (0,0) -- (2,{2*tan(\a)});
+  \node[right] at (2,{2*tan(\a)-0.15}) {\small $\a^\circ$};
+}
+\draw[{Stealth}-{Stealth}] (0,-0.3) -- node[below] {$l$} (2,-0.3);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 3 分）\quad 0508
+
+质点沿半径为 $R$ 的圆周作匀速率运动，每 $t$ 秒转一圈。在 $2t$ 时间间隔中，其平均速度大小与平均速率大小分别为：\hfill（\qquad）
+
+\begin{tabular}{@{}llll}
+(A) $2\pi R/t$，$2\pi R/t$ & \qquad (B) $0$，$2\pi R/t$ & \qquad (C) $0$，$0$ & \qquad (D) $2\pi R/t$，$0$
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 3 分）\quad 5382
+
+质点作半径为 $R$ 的变速圆周运动时的加速度大小为：（$v$ 表示任一时刻质点的速率）\hfill（\qquad）
+
+\begin{tabular}{@{}llll}
+(A) $\dfrac{\mathrm{d}v}{\mathrm{d}t}$ & \qquad (B) $\dfrac{v^2}{R}$ & \qquad (C) $\dfrac{\mathrm{d}v}{\mathrm{d}t}+\dfrac{v^2}{R}$ & \qquad (D) $\sqrt{\left(\dfrac{\mathrm{d}v}{\mathrm{d}t}\right)^2+\dfrac{v^4}{R^2}}$
+\end{tabular}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 3 分）\quad 4172
+
+一宇宙飞船相对地球以 $0.8c$（$c$ 表示真空中光速）的速度飞行。一光脉冲从船尾传到船头，飞船上的观察者测得飞船长为 $90\,\mathrm{m}$，地球上的观察者测得光脉冲从船尾发出和到达船头两个事件的空间间隔为\hfill（\qquad）
+
+\begin{tabular}{@{}llll}
+(A) $90\,\mathrm{m}$ & \qquad (B) $54\,\mathrm{m}$ & \qquad (C) $270\,\mathrm{m}$ & \qquad (D) $150\,\mathrm{m}$
+\end{tabular}
+\end{examq}
+\end{enumerate}
+
+\section*{二、填空题（共 45 分）}
+\ExamNote{原卷填空题第 5 题之后直接为第 7 题，无第 6 题；现存各题分值合计 40 分。}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（本题 5 分）\quad 0257
+
+灯距地面高度为 $h_1$，一个人身高为 $h_2$，在灯下以匀速率 $v$ 沿水平直线行走，如图所示。则他的头顶在地上的影子 $M$ 点沿地面移动的速度 $v_M=$\underline{\hspace{3cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[ground] (-0.8,-0.25) rectangle (6.3,0);
+\draw (-0.8,0) -- (6.3,0);
+\draw[thick] (0,0) -- (0,3);
+\draw[thick] (-0.35,2.8) -- (0,3) -- (0.35,2.8);
+\fill (0,2.85) circle (1.5pt);
+\node[left] at (0,1.5) {$h_1$};
+\draw[thick] (2,0) -- (2,1.2);
+\fill (2,1.32) circle (3pt);
+\node[left] at (2,0.7) {$h_2$};
+\draw[dashed] (0,2.85) -- (4.85,0);
+\node[above] at (4.85,0.05) {$M$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 0262
+
+一质点沿半径为 $R$ 的圆周运动，其路程 $S$ 随时间 $t$ 变化的规律为
+\[ S=bt-\tfrac{1}{2}ct^2\quad\text{(SI)}, \]
+式中 $b$、$c$ 为大于零的常数，且 $b^2>Rc$。
+
+(1) 质点运动的切向加速度 $a_\tau=$\underline{\hspace{3cm}}；法向加速度 $a_\mathrm{n}=$\underline{\hspace{3cm}}。
+
+(2) 质点运动经过 $t=$\underline{\hspace{3cm}}时，$|a_\tau|=a_\mathrm{n}$。
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 0606
+
+半径为 $R$ 的圆盘绕通过其中心且与盘面垂直的水平轴以角速度 $\omega$ 转动。若一质量为 $m$ 的小碎块从盘的边缘裂开，恰好沿竖直方向上抛。小碎块所能达到的最大高度 $h=$\underline{\hspace{3cm}}。（以圆盘中心所在位置为参考点）
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 0626
+
+在粗糙的水平桌面上放着质量为 $M$ 的物体 A，在 A 上放有一表面粗糙的小物体 B，其质量为 $m$。当用水平恒力 $\vec F$ 推 A 使它作加速运动时，试分别画出 A 和 B 的受力图。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[ground] (-2,-0.25) rectangle (3.6,0);
+\draw (-2,0) -- (3.6,0);
+\draw[thick] (0,0) rectangle (2.4,1.6);
+\node at (1.2,0.8) {A};
+\node[right] at (2.4,1.0) {$M$};
+\draw[thick] (0.5,1.6) rectangle (1.5,2.5);
+\node at (1.0,2.05) {B};
+\node[right] at (1.5,2.1) {$m$};
+\draw[-{Stealth},thick] (-1.6,0.8) -- (0,0.8);
+\node[above] at (-1.2,0.8) {$\vec F$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 0728
+
+如图所示，质点 $P$ 的质量为 $2\,\mathrm{kg}$，位置矢量为 $\vec r$，速度为 $\vec v$，它受到力 $\vec F$ 的作用。这三个矢量均在 $Oxy$ 平面内，且 $r=3.0\,\mathrm{m}$，$v=4.0\,\mathrm{m/s}$，$F=2\,\mathrm{N}$，则该质点对原点 $O$ 的角动量 $\vec L=$\underline{\hspace{3.5cm}}；作用在质点的力对原点的力矩 $\vec M=$\underline{\hspace{3.5cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (0,0) -- (4.2,0) node[right] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,3.2) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\coordinate (P) at (40:2.6);
+\draw[-{Stealth}] (0,0) -- (P) node[pos=0.5,below right] {$\vec r$};
+\fill (P) circle (1.5pt) node[below right] {$P$};
+\draw[dashed] (P) -- ($(P)+(40:1.1)$);
+\draw[-{Stealth},thick] (P) -- ($(P)+(70:1.3)$) node[above] {$\vec F$};
+\draw[-{Stealth},thick] (P) -- ($(P)+(190:1.3)$) node[left] {$\vec v$};
+\draw ($(P)+(40:0.55)$) arc (40:70:0.55);
+\node at ($(P)+(45:1.0)$) {\small $30^\circ$};
+\draw ($(P)+(190:0.55)$) arc (190:220:0.55);
+\node at ($(P)+(205:0.9)$) {\small $30^\circ$};
+\end{tikzpicture}
+
+{\small 图中两处夹角标注字迹不清，标为 $30^\circ$\textcolor{red}{[据上下文补]}}
+\end{center}
+\end{examq}
+
+\setcounter{enumi}{6}
+\item
+\begin{examq}
+（本题 5 分）\quad 3077
+
+一平面简谐波沿 $x$ 轴负方向传播。已知 $x=-1\,\mathrm{m}$ 处质点的振动方程为 $y=A\cos(\omega t+\phi)$，若波速为 $u$，则此波的波动方程为：\underline{\hspace{5cm}}。
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 5198
+
+已知一驻波在 $t$ 时刻各点振动到最大位移处，其波形如图(A)所示；一行波在 $t$ 时刻的波形如图(B)所示。试分别在图(A)、图(B)上注明所示的 a、b、c、d 四点此时的运动速度的方向（设为横波）。
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.9,yscale=0.7]
+\begin{scope}
+\draw[-{Stealth}] (0,0) -- (6.4,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-1.4) -- (0,1.5) node[left] {$y$};
+\node[left] at (0,0) {$O$};
+\draw[thick,domain=0.4:5.6,samples=80] plot (\x,{sin(deg(2*pi*(\x-0.4)/5.2))});
+\foreach \t/\l/\p in {0.07/a/above left,0.38/b/above right,0.62/c/below left,0.88/d/below right} {
+  \fill ({0.4+5.2*\t},{sin(360*\t)}) circle (1.5pt) node[\p] {\small \l};
+}
+\node at (6.0,1.0) {图(A)};
+\end{scope}
+\begin{scope}[yshift=-3.6cm]
+\draw[-{Stealth}] (0,0) -- (6.4,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-1.4) -- (0,1.5) node[left] {$y$};
+\node[left] at (0,0) {$O$};
+\draw[thick,domain=0.4:5.6,samples=80] plot (\x,{sin(deg(2*pi*(\x-0.4)/5.2))});
+\foreach \t/\l/\p in {0.07/a/above left,0.38/b/above right,0.70/c/below left,0.85/d/below right} {
+  \fill ({0.4+5.2*\t},{sin(360*\t)}) circle (1.5pt) node[\p] {\small \l};
+}
+\draw[-{Stealth}] (3.4,0.7) -- (4.3,0.7) node[midway,above] {\small ?};
+\node at (6.0,1.0) {图(B)};
+\end{scope}
+\end{tikzpicture}
+
+{\small 图(B)中箭头旁字母\ExamIllegible[疑为 $u$ 或 $c$]}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 5 分）\quad 0164
+
+如图所示的匀质大圆盘，质量为 $M$，半径为 $R$，如果在大圆盘中挖去图示的一个小圆盘。则挖去小圆盘后剩余部分对于过 $O$ 点且垂直于盘面的转轴的转动惯量为：\underline{\hspace{3cm}}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}[even odd rule]
+\fill[pattern=north west lines] (0,0) circle (2) (1,0) circle (1);
+\end{scope}
+\draw[thick] (0,0) circle (2);
+\draw[thick] (1,0) circle (1);
+\fill (0,0) circle (1.5pt) node[left] {$O$};
+\draw (0,0) -- (150:2) node[pos=0.55,above,fill=white,inner sep=1pt] {$R$};
+\fill (1,0) circle (1.2pt);
+\draw (1,0) -- (2,0) node[pos=0.5,above,fill=white,inner sep=1pt] {\small $r$};
+\end{tikzpicture}
+
+{\small 图中小圆盘半径标注\ExamIllegible[疑为 $r$]；图中小圆盘边缘过 $O$ 点且与大圆盘内切。}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{三、计算题（共 43 分）}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（本题 5 分）\quad 0258
+
+一质点从静止开始作直线运动，开始加速度为 $a$，此后加速度随时间均匀增加，经过时间 $\tau$ 后，加速度为 $2a$，经过时间 $2\tau$ 后，加速度为 $3a$，……。求经过时间 $n\tau$ 后，该质点的加速度和走过的距离。
+\end{examq}
+
+\item
+\begin{examq}
+（本题 8 分）\quad 0548
+
+在 28 天里，月亮沿半径为 $4.0\times10^8\,\mathrm{m}$ 的圆轨道绕地球一周。月球的质量为 $7.35\times10^{22}\,\mathrm{kg}$，地球的半径为 $6.37\times10^3\,\mathrm{km}$。若在地球参照系中观察，求在 14 天里，月球动量增量的大小。
+\end{examq}
+
+\item
+\begin{examq}
+（本题 10 分）\quad 0085
+
+在地面上，有一向右作匀速直线运动的车厢，车厢内一水平轻弹簧的一端与车厢的后挡板相连，另一端连接质量为 $m$ 的物体 A。设车厢地板光滑，物体的平衡位置为 $O$ 点。起始时，物体在平衡位置左边 $O'$ 点处，且相对车厢静止；释放后，当物体运动到平衡位置 $O$ 点时，获得相对于车厢的速度 $\vec V_r$，$\vec V_r$ 与车厢运动方向相同。假定整个过程中，车厢的速度 $\vec V_e$ 保持不变，在地面参照系中求：
+
+(1) 物体由 $O'$ 点运动到 $O$ 点的过程中，弹簧对物体的作用力所作的功 $W_1$。
+
+(2) 车厢的后挡板对弹簧的作用力所作的功 $W_2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[ground] (-0.5,-1.1) rectangle (9.5,-0.85);
+\draw (-0.5,-0.85) -- (9.5,-0.85);
+\draw[thick] (0,1.6) -- (0,0) -- (8.8,0) -- (8.8,1.6);
+\draw[thick] (1.5,-0.42) circle (0.42);
+\fill (1.5,-0.42) circle (1.2pt);
+\draw[thick] (6.5,-0.42) circle (0.42);
+\fill (6.5,-0.42) circle (1.2pt);
+\draw[decorate,decoration={zigzag,segment length=6pt,amplitude=5pt}] (0,0.45) -- (3.3,0.45);
+\node[above] at (1.7,0.8) {$k$};
+\draw[thick] (3.3,0) rectangle (4.2,0.9);
+\node at (3.75,0.45) {A};
+\node[below] at (3.75,0) {$O'$};
+\fill (5.5,0) circle (1.2pt);
+\node[above] at (5.5,0) {$O$};
+\draw[-{Stealth}] (8.8,0.4) -- (9.6,0.4) node[below] {$\vec V_e$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 10 分）\quad 0473
+
+如图所示，将一块质量为 $M$ 的平板 $PQ$ 放在倔强系数为 $k$ 的轻弹簧上。现有一质量为 $m$ 的小球在光滑的桌面上，桌面与平板 $PQ$ 的高度差为 $h$。现给小球一个水平初速度 $v_0$，使小球落到平板上与平板发生弹性碰撞。问：弹簧的最大压缩量是多少？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[ground] (0,3) rectangle (2.4,2.75);
+\draw[thick] (0,3) -- (2.4,3);
+\draw[thick] (2.4,3) -- (2.4,2.75);
+\draw (0.8,3.22) circle (0.22);
+\node[left] at (0.5,3.25) {$m$};
+\draw[-{Stealth}] (1.1,3.25) -- (2.1,3.25) node[above] {$\vec v_0$};
+\draw[dashed] (2.4,2.75) -- (2.4,1.2);
+\draw[{Stealth}-{Stealth}] (0.8,3) -- (0.8,1.2) node[midway,left] {$h$};
+\draw (0,1.2) -- (2.4,1.2);
+\node[below] at (2.4,1.2) {$P$};
+\draw[thick] (2.55,1.2) rectangle (5.8,1.45);
+\node[above] at (4.6,1.45) {$M$};
+\node[right] at (5.8,1.3) {$Q$};
+\draw[decorate,decoration={zigzag,segment length=5pt,amplitude=5pt}] (4.2,-0.6) -- (4.2,1.2);
+\fill[ground] (1.5,-0.85) rectangle (6.5,-0.6);
+\draw (1.5,-0.6) -- (6.5,-0.6);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（本题 10 分）
+
+一半径为 $r$ 的大理石小球，在半径为 $R$ 的浅碟中来回无滑动地滚动。已知 $R\gg r$，求小球的微小振动频率。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[dashed] (-3,0) -- (3,0);
+\draw[thick] (-3,0) arc (180:360:3);
+\draw[dashed] (0,0) -- (0,-3) node[midway,left] {$R$};
+\coordinate (C) at (-50:2.3);
+\draw (0,0) -- ($(C)!-0.5!(0,0)$);
+\draw (0,-0.8) arc (-90:-50:0.8);
+\node at (-70:1.1) {$\theta$};
+\draw[thick] (C) circle (0.7);
+\fill (C) circle (1.2pt);
+\draw[-{Stealth}] (C) -- ($(C)+(0,-1.2)$) node[below] {$m\vec g$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

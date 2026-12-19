@@ -1,0 +1,431 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{shapes.geometric}
+\tikzset{blk/.style={draw,rectangle,minimum height=8mm,minimum width=10mm,inner sep=3pt},
+  sumn/.style={draw,circle,minimum size=4mm,inner sep=0pt}}
+\begin{document}
+\ExamTitle{2023 年秋季学期计算机控制基础期末试卷（A 卷）}
+
+\section*{一、（10 分）判断题}
+\begin{enumerate}[label={[\quad]\ \arabic*.},leftmargin=4.5em]
+\item
+\begin{examq}
+传递函数不仅取决于系统的结构和参数，还与系统的输入有关。
+\end{examq}
+\item
+\begin{examq}
+状态空间模型把系统的输入、输出和状态联系起来，进而建立内部状态变量和外部输入、输出的联系。
+\end{examq}
+\item
+\begin{examq}
+A/D 转换是将数字信号转化成连续时间信号的过程。
+\end{examq}
+\item
+\begin{examq}
+考虑一阶系统 $G(s)=\dfrac{1}{Ts+1}$，$T>0$。如果 $T$ 越小，则调节时间越短。
+\end{examq}
+\item
+\begin{examq}
+等效离散化后系统的 $Z$ 传递函数与采样周期有关。如果采样周期越大，则系统的稳定性越高。
+\end{examq}
+\item
+\begin{examq}
+对数幅值增益曲线的渐近线在高频段斜率负的越大，系统稳态性能越好。
+\end{examq}
+\item
+\begin{examq}
+开环控制可以降低外部扰动对系统输出的影响。
+\end{examq}
+\item
+\begin{examq}
+对参考输入的系统型数是由闭环传递函数位于原点处极点个数定义。
+\end{examq}
+\item
+\begin{examq}
+单独采用比例控制一般难以同时满足系统的动态和稳态性能要求。
+\end{examq}
+\item
+\begin{examq}
+如果 $Z$ 传递函数所有极点都在左半平面，则该离散线性系统是稳定的。
+\end{examq}
+\end{enumerate}
+
+\section*{二、（10 分）选择题}
+\begin{enumerate}
+\item
+\begin{examq}
+下列哪种措施对改善系统的稳态性能没有效果？（\qquad）
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+A. 增加积分环节 & B. 增大比例积分控制\\
+C. 增加比例微分环节 & D. 增加滞后补偿
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+考虑二阶系统 $G(s)=\dfrac{\omega_n^2}{s^2+2\varsigma\omega_n s+\omega_n^2}$，$0<\varsigma<1$。若保持阻尼比 $\varsigma$ 不变，增大无阻尼固有频率 $\omega_n$，则可以（\qquad）
+
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+A. 增加调节时间 & B. 减少调节时间\\
+C. 增加超调量 & D. 减小超调量
+\end{tabular}
+\end{examq}
+\item
+\begin{examq}
+若系统的特征方程为 $D(s)=s^3+2s^2+2s+8=0$，则该系统是（\qquad）
+
+A. 稳定的\qquad\qquad B. 不稳定的\qquad\qquad C. 不能判断
+\end{examq}
+\item
+\begin{examq}
+若某补偿器的传递函数为 $\dfrac{10s+10}{10s+1}$，则该补偿器属于（\qquad）
+
+A. 超前补偿\qquad\qquad B. 滞后补偿\qquad\qquad C. 不能判断
+\end{examq}
+\item
+\begin{examq}
+若某系统具有如图 1 所示的伯德图，则该系统的传递函数为（\qquad）
+
+\begin{center}
+\begin{tikzpicture}
+\begin{semilogxaxis}[name=mag, width=9cm, height=4.2cm, xmin=1e-2, xmax=1e2, ymin=-65, ymax=5,
+  ytick={0,-20,-40,-60}, ylabel={幅值（dB）}, xticklabels={}, grid=both, title={伯德图},
+  ylabel style={font=\small}, tick label style={font=\footnotesize}]
+\addplot[thick, domain=1e-2:1e2, samples=200] {-10*log10(1+(10*x)^2)};
+\end{semilogxaxis}
+\begin{semilogxaxis}[at={(mag.south west)}, anchor=north west, yshift=-3mm, width=9cm, height=4.2cm,
+  xmin=1e-2, xmax=1e2, ymin=-92, ymax=2, ytick={0,-45,-90}, ylabel={相位（deg）},
+  xlabel={频率（rad/s）}, grid=both, ylabel style={font=\small}, xlabel style={font=\small},
+  tick label style={font=\footnotesize}]
+\addplot[thick, domain=1e-2:1e2, samples=200] {-atan(10*x)};
+\end{semilogxaxis}
+\end{tikzpicture}
+
+\textbf{图 1\quad 题二、5 系统的伯德图}
+\end{center}
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+A. $\dfrac{1}{s}$ & B. $\dfrac{1}{s+1}$ & C. $\dfrac{1}{10s+1}$ & D. $\dfrac{1}{0.1s+1}$
+\end{tabular}
+\end{examq}
+\end{enumerate}
+
+\section*{三、（20 分）简答题}
+\begin{enumerate}
+\item
+\begin{examq}
+（3 分）描述系统的数学模型有哪些？
+\end{examq}
+\item
+\begin{examq}
+（4 分）写出连续时间 PID 控制器的传递函数及其时域表达式。
+\end{examq}
+\item
+\begin{examq}
+（3 分）通常采取何种措施可以应对微分环节对噪声的放大作用？
+\end{examq}
+\item
+\begin{examq}
+（6 分）简述在计算机控制系统软件实现时控制器的算法实现方式及其特点。
+\end{examq}
+\item
+\begin{examq}
+（4 分）简述直接数字设计法设计数字控制器的基本原则。
+\end{examq}
+\end{enumerate}
+
+\section*{四、（15 分）}
+\begin{examq}
+考虑如图 2 所示计算机控制系统，其中采样周期 $T=1$ 秒。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=8mm]
+\node (in) {$r(t)$};
+\node[sumn, right=10mm of in] (sum) {};
+\coordinate[right=5mm of sum] (s1);
+\coordinate[right=8mm of s1] (s2);
+\node[blk, right=6mm of s2] (b1) {$\dfrac{2z}{z-1}$};
+\node[blk, right=of b1] (b2) {$\dfrac{1-\mathrm{e}^{-sT}}{s}$};
+\node[blk, right=of b2] (b3) {$\dfrac{1}{s+1}$};
+\coordinate[right=12mm of b3] (outc);
+\node[right=2mm of outc] (out) {$y(t)$};
+\draw[->] (in) -- (sum);
+\draw (sum) -- (s1);
+\draw (s1) -- ++(7mm,3.5mm);
+\node[above] at ($(s1)!0.5!(s2)+(0,1mm)$) {$e$};
+\node[below] at ($(s1)!0.5!(s2)$) {$T$};
+\draw[->] (s2) -- (b1);
+\draw[->] (b1) -- (b2);
+\draw[->] (b2) -- (b3);
+\draw[->] (b3) -- (outc) -- (out);
+\draw[->] (outc) |- ++(0,-12mm) -| (sum);
+\node at ($(sum)+(-3mm,-3.5mm)$) {\small $+$};
+\node at ($(sum)+(1.5mm,-4mm)$) {\small $-$};
+\end{tikzpicture}
+
+\textbf{图 2\quad 题四系统}
+\end{center}
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+求系统的闭环 $Z$ 传递函数；
+\end{examq}
+\item
+\begin{examq}
+判断闭环系统的稳定性；
+\end{examq}
+\item
+\begin{examq}
+当 $r(t)=1(t)$ 时，求闭环系统在采样点 $kT$ 的输出序列 $y(kT)$。
+\end{examq}
+\end{enumerate}
+
+\section*{五、（20 分）}
+\begin{examq}
+考虑如下系统
+\[
+\dot x=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}x+\begin{bmatrix}0\\1\end{bmatrix}u,\quad y=\begin{bmatrix}1&0\end{bmatrix}x
+\]
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+判断系统的能控性和能观性；
+\end{examq}
+\item
+\begin{examq}
+设计连续时间状态反馈控制器 $u=Kx+K_r r$ 使得闭环系统的极点在 $-1\pm j\sqrt3$，且对单位阶跃输入的稳态误差为零；
+\end{examq}
+\item
+\begin{examq}
+若采用数字控制器控制该系统，求该被控对象的等效离散化状态空间表达式（采样周期 $T=1$ 秒），及其 $Z$ 传递函数 $G(z)$。
+\end{examq}
+\end{enumerate}
+
+\section*{六、（25 分）}
+\begin{examq}
+考虑如图 3 所示的单位负反馈控制系统。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=12mm]
+\node (in) {$r(t)$};
+\node[sumn, right=10mm of in] (sum) {};
+\node[blk, right=of sum] (d) {$D(s)$};
+\node[blk, right=of d] (g) {$\dfrac{K}{s(s+2)}$};
+\coordinate[right=12mm of g] (outc);
+\node[right=2mm of outc] (out) {$y(t)$};
+\draw[->] (in) -- (sum);
+\draw[->] (sum) -- (d);
+\draw[->] (d) -- (g);
+\draw[->] (g) -- (outc) -- (out);
+\draw[->] (outc) |- ++(0,-12mm) -| (sum);
+\node at ($(sum)+(-3mm,-3.5mm)$) {\small $+$};
+\node at ($(sum)+(1.5mm,-4mm)$) {\small $-$};
+\end{tikzpicture}
+
+\textbf{图 3\quad 题六系统}
+\end{center}
+\end{examq}
+\begin{enumerate}
+\item
+\begin{examq}
+当 $D(s)=1$ 时，如果期望闭环系统对于单位斜坡输入的稳态误差 $\leq 0.05$，确定被控对象中参数 $K$ 的取值范围；
+\end{examq}
+\item
+\begin{examq}
+任取满足题 1 稳态误差要求的 $K$ 值，计算闭环系统的超调量和调节时间；
+\end{examq}
+\item
+\begin{examq}
+取题 2 中的 $K$ 值时，计算闭环系统的增益穿越频率和相角裕度；
+\end{examq}
+\item
+\begin{examq}
+设计超前补偿器 $D(s)$ 使得闭环系统的相角裕度 $\geq 45^\circ$；
+\end{examq}
+\item
+\begin{examq}
+用双线性变换法计算题 4 补偿器的离散等效数字控制器（采样周期 $T=0.1$ 秒）。
+\end{examq}
+\end{enumerate}
+
+\section*{附：公式表}
+\begin{examq}
+\begin{enumerate}
+\item 典型信号拉普拉斯变换和 $Z$ 变换
+\[
+\renewcommand{\arraystretch}{1.6}
+\begin{array}{|c|c|c|}
+\hline
+f(t) & F(s) & F(z)\\ \hline
+\delta(t) & 1 & 1\\ \hline
+\mathbf{1}(t) & \frac{1}{s} & \frac{z}{z-1}\\ \hline
+t & \frac{1}{s^2} & \frac{Tz}{(z-1)^2}\\ \hline
+t^2 & \frac{2}{s^3} & \frac{T^2z(z+1)}{(z-1)^3}\\ \hline
+\mathrm{e}^{-at} & \frac{1}{s+a} & \frac{z}{z-\mathrm{e}^{-aT}}\\ \hline
+\sin(\omega t) & \frac{\omega}{s^2+\omega^2} & \frac{z\sin(\omega T)}{z^2-2z\cos(\omega T)+1}\\ \hline
+\cos(\omega t) & \frac{s}{s^2+\omega^2} & \frac{z^2-z\cos(\omega T)}{z^2-2z\cos(\omega T)+1}\\ \hline
+\end{array}
+\]
+\item 矩阵指数
+\[
+\mathrm{e}^{At}=\sum_{k=0}^{\infty}\frac{1}{k!}A^kt^k=Q\mathrm{e}^{\Lambda t}Q^{-1}\quad(\Lambda=Q^{-1}AQ)\quad=L^{-1}[(sI-A)^{-1}]
+\]
+\item 连续状态空间模型 $(A,B,C,D)$ 与传递函数 $G(s)$ 的关系为
+\[
+G(s)=C(sI-A)^{-1}B+D=\frac{C\cdot\operatorname{adj}(sI-A)\cdot B+D\det(sI-A)}{\det(sI-A)}
+\]
+离散状态空间模型 $(F,G,C,D)$ 与 $Z$ 传递函数 $G(z)$ 的关系为
+\[
+G(s)=C(zI-F)^{-1}G+D=\frac{C\cdot\operatorname{adj}(zI-F)\cdot G+D\det(zI-F)}{\det(zI-F)}
+\]
+\ExamErrata{等式左端原文作 $G(s)$，疑为 $G(z)$}
+\item 连续时间状态空间方程的解为
+\[
+x(t)=\mathrm{e}^{At}x(0)+\int_0^t\mathrm{e}^{A(t-\tau)}Bu(\tau)\,\mathrm{d}\tau
+\]
+离散时间状态空间方程的解为
+\[
+x(k)=F^kx(0)+\sum_{i=0}^{k-1}F^{k-i-1}Gu(i)
+\]
+\item 连续状态空间系统的等效离散化前后矩阵之间的关系
+\[
+F=\mathrm{e}^{AT},\quad G=\int_0^T\mathrm{e}^{At}\,\mathrm{d}t\,B
+\]
+\item 欠阻尼二阶系统的动态性能指标
+\[
+t_r=\frac{\pi-\beta}{\omega_n\sqrt{1-\zeta^2}},\quad t_s=\frac{4}{\zeta\omega_n},\quad M_p=\mathrm{e}^{-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}}
+\]
+\item 误差常数
+\[
+K_p=\lim_{s\to0}G_o(s),\quad K_v=\lim_{s\to0}sG_o(s),\quad K_a=\lim_{s\to0}s^2G_o(s)
+\]
+\item 双线性变换
+\[
+s=\frac{z-1}{z+1}\quad\text{或}\quad s=\frac{2}{T}\,\frac{z-1}{z+1}
+\]
+\item 相角裕度与阻尼比的关系
+\[
+PM\approx100\zeta,\quad \zeta\leq0.7
+\]
+\item 能控性与能观性矩阵
+\[
+\mathcal{C}=[B,AB,A^2B,\cdots,A^{n-1}B],\quad
+\mathcal{O}=\begin{bmatrix}C\\CA\\\cdots\\CA^{n-1}\end{bmatrix}
+\]
+\item 超前补偿环节最大超前相角以及对应频率
+\[
+\omega_{\max}=\frac{1}{T_{\text{lead}}\sqrt{\beta}},\quad \sin(\phi_{\max})=\frac{1-\beta}{1+\beta}
+\]
+\item 阿克曼公式
+\[
+K=[0,\cdots,0,1]\mathcal{C}^{-1}\alpha_c(A),\quad L=\alpha_e(A)\mathcal{O}^{-1}[0,\cdots,0,1]^T
+\]
+\item 参考输入增益矩阵
+\[
+K_r=-\frac{1}{C(A-BK)^{-1}B}
+\]
+\item 后向差分与双线性变换法
+\[
+D(z)=D(s)\big|_{s=\frac{1}{T}\frac{z-1}{z}},\qquad D(z)=D(s)\big|_{s=\frac{2}{T}\frac{z-1}{z+1}}
+\]
+\end{enumerate}
+\end{examq}
+\end{document}

@@ -1,0 +1,356 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\usetikzlibrary{shapes.gates.logic.US}
+\newcommand{\ALUshape}[4]{% name, x, y, label
+  \draw[thick,fill=white] (#2-0.45,#3+1) -- (#2+0.45,#3+0.45) -- (#2+0.45,#3-0.45) -- (#2-0.45,#3-1)
+    -- (#2-0.45,#3-0.25) -- (#2-0.25,#3) -- (#2-0.45,#3+0.25) -- cycle;
+  \coordinate (#1-a) at (#2-0.45,#3+0.6);
+  \coordinate (#1-b) at (#2-0.45,#3-0.6);
+  \coordinate (#1-o) at (#2+0.45,#3);
+  \node[font=\tiny,align=center] at (#2+0.08,#3) {#4};}
+\begin{document}
+\ExamTitle{2017 年春季学期计算机组成原理期末试卷（回忆版）}
+\ExamRecallNote{本卷为考后回忆整理，多数题目只记录了考查要点。}
+
+\section*{一、简单题（40 分 = 5 分 $\times$ 8）}
+\begin{enumerate}
+\item
+\begin{examq}
+现代计算机优化冯诺依曼结构
+\end{examq}
+\item
+\begin{examq}
+指令类型 \& 寻址方式
+\end{examq}
+\item
+\begin{examq}
+中断系统组成
+\end{examq}
+\item
+\begin{examq}
+总线同步异步时序图
+\end{examq}
+\item
+\begin{examq}
+快表慢表作用
+\end{examq}
+\item
+\begin{examq}
+示意图表示指令周期、机器周期、访存周期、总线周期、DMA 周期之间关系
+\end{examq}
+\item
+\begin{examq}
+CPU 设计步骤
+\end{examq}
+\item
+\begin{examq}
+PC，手机区别
+\end{examq}
+\end{enumerate}
+
+\section*{二、综合题（60 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+用 4 位 Booth 算法计算 $3\times4$（7 分）
+\end{examq}
+\item
+\begin{examq}
+cache 直接映射，判断 hit/miss（8 分）
+\end{examq}
+\item
+\begin{examq}
+disk/DMA controller，作用，工作方式（7 分）
+\end{examq}
+\item
+\begin{examq}
+计算存储器单个芯片全部以及总容量，位数（8 分）
+\end{examq}
+\item
+\begin{examq}
+abs instruction: why MIPS don't have? If have, what format?
+\end{examq}
+\item
+\begin{examq}
+pipeline（10 分）
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.5cm,>=Stealth]
+\foreach \c in {1,...,14} {\node[font=\small] at (\c-0.5,1) {\c};}
+\draw[thick] (0,0.6) -- (14,0.6);
+\foreach \c in {0,...,14} {\draw[thick] (\c,0.6) -- (\c,1.4); \draw[dashed] (\c,0.6) -- (\c,-9.2);}
+\newcommand{\stg}[3]{\draw[<->] (#2-1,#1) -- (#2,#1); \node[font=\scriptsize,above] at (#2-0.5,#1-0.12) {#3};}
+\foreach \lab/\r in {指令 1/0,指令 2/1,指令 3/2,指令 4/3,指令 5/4,指令 6/5,指令 7/6,指令 15/7,指令 16/8}
+  {\node[font=\small,anchor=east] at (-0.15,-\r-0.5) {\lab};}
+% 指令 1
+\foreach \c/\s in {1/FI,2/DI,3/CO,4/FO,5/EI,6/WO} {\stg{-0.6}{\c}{\s}}
+% 指令 2
+\foreach \c/\s in {2/FI,3/DI,4/CO,5/FO,6/EI,7/WO} {\stg{-1.6}{\c}{\s}}
+% 指令 3
+\foreach \c/\s in {3/FI,4/DI,5/CO,6/FO,7/EI,8/WO} {\stg{-2.6}{\c}{\s}}
+% 指令 4
+\foreach \c/\s in {4/FI,5/DI,6/CO,7/FO} {\stg{-3.6}{\c}{\s}}
+% 指令 5
+\foreach \c/\s in {5/FI,6/DI,7/CO} {\stg{-4.6}{\c}{\s}}
+% 指令 6
+\foreach \c/\s in {6/FI,7/DI} {\stg{-5.6}{\c}{\s}}
+% 指令 7
+\stg{-6.6}{7}{FI}
+% 指令 15
+\foreach \c/\s in {8/FI,9/DI,10/CO,11/FO,12/EI,13/WO} {\stg{-7.6}{\c}{\s}}
+% 指令 16
+\foreach \c/\s in {9/FI,10/DI,11/CO,12/FO,13/EI,14/WO} {\stg{-8.6}{\c}{\s}}
+\draw[red,thick] (1.7,-2.5) -- (2.05,-2.05) -- (8,-2.05) -- (8,-7.0) -- (6,-7.0) -- cycle;
+\end{tikzpicture}
+\end{center}
+\ExamNote{原图图题被截断，\ExamIllegible[图题]。}
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+跳转指令是？
+\end{examq}
+\item
+\begin{examq}
+延迟槽可插入几条指令？
+\end{examq}
+\item
+\begin{examq}
+为减少流水线损失可采取哪些措施？
+\end{examq}
+\end{enumerate}
+\item
+\begin{examq}
+指令执行（15 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth, line width=0.5pt,
+  box/.style={draw,thick,fill=white},
+  mux/.style={draw,thick,rounded corners=4pt,minimum width=4mm,minimum height=15mm,inner sep=0pt,font=\tiny,align=center,fill=white},
+  ctl/.style={draw=orange!80!black,thick,fill=white},
+  sig/.style={orange!80!black},
+  lab/.style={font=\tiny,inner sep=1pt},
+  dot/.style={circle,fill,inner sep=0.8pt}]
+% PC 与指令存储器
+\node[box,minimum width=6mm,minimum height=9mm,font=\scriptsize] (pc) at (0,0) {PC};
+\draw[box] (1.2,-1.6) rectangle (3.6,0.9);
+\node[lab,anchor=west,align=left] at (1.25,0.15) {Read\\address};
+\node[lab,anchor=east,align=right] at (3.55,-0.75) {Instruction\\{[31--0]}};
+\node[lab,anchor=south west,align=left] at (1.3,-1.5) {Instruction\\memory};
+\draw[->] (pc.east) -- (1.2,0);
+\node[dot] at (0.7,0) {};
+% PC + 4 加法器
+\ALUshape{addf}{1.8}{4.3}{Add}
+\draw[->] (0.7,0) |- (addf-a);
+\node[lab,font=\scriptsize] (four) at (0.85,3.7) {4};
+\draw[->] (four) -- (addf-b);
+% 指令总线
+\draw[thick] (3.6,-0.65) -- (3.85,-0.65);
+\draw[thick] (3.85,2.8) -- (3.85,-3.0);
+% 控制单元
+\foreach \y/\s in {3.75/RegDst,3.49/Branch,3.23/MemRead,2.97/MemtoReg,2.71/ALUOp,2.45/MemWrite,2.19/ALUSrc,1.93/RegWrite}
+  {\node[lab,sig,anchor=west] at (7.45,\y) {\s};}
+\draw[ctl] (6.4,2.8) ellipse (0.65 and 1.15);
+\node[lab,sig,font=\scriptsize] at (6.4,2.8) {Control};
+\draw[sig] (6.766,3.75) -- (7.45,3.75);
+\draw[sig] (6.920,3.49) -- (7.45,3.49);
+\draw[sig] (7.003,3.23) -- (7.45,3.23);
+\draw[sig] (7.043,2.97) -- (7.45,2.97);
+\draw[sig] (7.048,2.71) -- (7.45,2.71);
+\draw[sig] (7.019,2.45) -- (7.45,2.45);
+\draw[sig] (6.951,2.19) -- (7.45,2.19);
+\draw[sig] (6.825,1.93) -- (7.45,1.93);
+\draw[->,thick] (3.85,2.8) -- (5.75,2.8); \node[lab,anchor=south east] at (5.72,2.82) {Instruction [31--26]};
+% 寄存器堆
+\draw[box] (6.9,-2.25) rectangle (9.4,1.1);
+\node[lab,anchor=west,align=left] at (6.95,0.7) {Read\\register 1};
+\node[lab,anchor=west,align=left] at (6.95,0.0) {Read\\register 2};
+\node[lab,anchor=west,align=left] at (6.95,-0.9) {Write\\register};
+\node[lab,anchor=west,align=left] at (6.95,-1.8) {Write\\data};
+\node[lab,anchor=east,align=right] at (9.35,0.3) {Read\\data 1};
+\node[lab,anchor=east,align=right] at (9.35,-0.6) {Read\\data 2};
+\node[lab,font=\scriptsize,anchor=south east] at (9.35,-2.2) {Registers};
+\draw[->,thick] (3.85,0.7) -- (6.9,0.7) node[lab,above,pos=0.35] {Instruction [25--21]};
+\draw[->,thick] (3.85,0.0) -- (6.9,0.0) node[lab,above,pos=0.35] {Instruction [20--16]};
+\node[dot] at (5.4,0) {};
+% RegDst 多路选择器
+\node[mux] (m1) at (6.6,-0.9) {0\\[1pt]M\\u\\x\\[1pt]1};
+\draw[->] (5.4,0) |- (6.38,-0.5);
+\draw[->,thick] (3.85,-1.3) -- (6.38,-1.3); \node[lab,anchor=south west] at (3.87,-1.28) {Instruction [15--11]};
+\draw[->] (m1.east) -- (6.9,-0.9);
+\draw[sig] (m1.south) -- ++(0,-0.25) node[lab,below] {RegDst};
+\draw[sig] (7.9,1.1) -- (7.9,1.35) node[lab,above] {RegWrite};
+% 符号扩展
+\draw[box] (8.6,-3.0) ellipse (0.5 and 0.65);
+\node[lab,align=center] at (8.6,-3.0) {Sign\\extend};
+\draw[->,thick] (3.85,-3.0) -- (8.1,-3.0) node[lab,above,pos=0.3] {Instruction [15--0]};
+\draw (7.85,-3.15) -- (7.95,-2.85); \node[lab,above] at (7.8,-2.95) {16};
+\draw (9.35,-3.15) -- (9.45,-2.85); \node[lab,above] at (9.5,-2.95) {32};
+\node[dot] at (7.4,-3.0) {};
+% Shift left 2 与分支加法器
+\draw[box] (9.8,2.9) ellipse (0.45 and 0.4);
+\node[lab,align=center] at (9.8,2.9) {Shift\\left 2};
+\draw[->] (9.1,-3.0) -- (9.8,-3.0) -- (9.8,2.5);
+\node[dot] at (9.8,-1.2) {};
+\ALUshape{addb}{11.8}{4.2}{Add\\ALU\\result}
+\draw[->] (9.8,3.3) |- (addb-b);
+\draw[->] (addf-o) -- (10.6,4.3) -- (10.6,5.0) -- (14.2,5.0);
+\node[dot] at (10.6,4.8) {};
+\draw[->] (10.6,4.8) -- (addb-a);
+% PC 多路选择器
+\node[mux] (mpc) at (14.4,4.6) {0\\[1pt]M\\u\\x\\[1pt]1};
+\draw[->] (addb-o) -- (14.2,4.2);
+\draw[->] (mpc.east) -- (15.0,4.6) -- (15.0,5.6) -- (-0.6,5.6) -- (-0.6,0) -- (pc.west);
+% ALUSrc 多路选择器与 ALU
+\node[mux] (m2) at (10.8,-0.9) {0\\[1pt]M\\u\\x\\[1pt]1};
+\draw[->] (9.4,-0.6) -- (10.6,-0.6);
+\node[dot] at (10.1,-0.6) {};
+\draw[->] (9.8,-1.2) -- (10.6,-1.2);
+\draw[sig] (m2.south) -- ++(0,-0.2) node[lab,right] {ALUSrc};
+\ALUshape{alu}{11.8}{-0.3}{ALU\\ALU\\result}
+\draw[->] (9.4,0.3) -- (alu-a);
+\draw[->] (m2.east) -- (alu-b);
+% ALU control
+\draw[ctl] (11.8,-4.0) ellipse (0.55 and 0.5);
+\node[lab,sig,align=center] at (11.8,-4.0) {ALU\\control};
+\draw[->] (7.4,-3.0) -- (7.4,-4.0) -- (11.25,-4.0) node[lab,above,pos=0.62] {Instruction [5--0]};
+\draw[->,sig] (11.8,-3.5) -- (11.8,-1.03);
+\draw[sig] (11.8,-4.5) -- ++(0,-0.2) node[lab,right] {ALUOp};
+% 数据存储器
+\draw[box] (13.0,-2.5) rectangle (15.0,0.4);
+\node[lab,anchor=west] at (13.05,-0.3) {Address};
+\node[lab,anchor=west,align=left] at (13.05,-2.1) {Write\\data};
+\node[lab,anchor=east,align=right] at (14.95,-0.3) {Read\\data};
+\node[lab,align=center,font=\scriptsize] at (14.1,-1.2) {Data\\memory};
+\draw[->] (alu-o) -- (13.0,-0.3);
+\node[dot] at (12.6,-0.3) {};
+\draw[->] (10.1,-0.6) -- (10.1,-2.1) -- (13.0,-2.1);
+\draw[sig] (13.5,0.4) -- ++(0,0.3) node[lab,above] {MemWrite};
+\draw[sig] (14.2,-2.5) -- ++(0,-0.25) node[lab,right] {MemRead};
+% MemtoReg 多路选择器
+\node[mux] (m3) at (15.6,-0.6) {1\\[1pt]M\\u\\x\\[1pt]0};
+\draw[->] (15.0,-0.3) -- (15.4,-0.3);
+\draw[->] (12.6,-0.3) -- (12.6,-2.95) -- (15.25,-2.95) -- (15.25,-0.9) -- (15.4,-0.9);
+\draw[sig] (m3.north) -- ++(0,0.3) node[lab,above] {MemtoReg};
+\draw[->] (m3.east) -- (16.1,-0.6) -- (16.1,-5.1) -- (6.6,-5.1) -- (6.6,-1.8) -- (6.9,-1.8);
+% 与门
+\node[and gate US,draw,thick,logic gate inputs=nn,scale=0.6] (andg) at (13.4,2.6) {};
+\draw[->] (12.25,0.05) node[lab,sig,above right] {Zero} -- (12.8,0.05) |- (andg.input 2);
+\draw[sig] (andg.input 1) -- ++(-0.35,0) node[lab,left] {Branch};
+\draw[->,sig] (andg.output) -| (mpc.south);
+\end{tikzpicture}
+\end{center}
+\ExamNote{原图为 MIPS 单周期数据通路（图题被截断，\ExamIllegible[图题]）；为便于阅读，控制单元各输出信号以信号名标注于其所控制部件处，未逐条绘出连线。}
+\end{examq}
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+and、sw 指令执行过程？
+\end{examq}
+\item
+\begin{examq}
+执行中的控制信号？
+\end{examq}
+\item
+\begin{examq}
+若采用单周期，则指令周期长度是？
+\end{examq}
+\end{enumerate}
+\end{enumerate}
+\end{document}

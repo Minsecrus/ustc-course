@@ -1,0 +1,501 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\newcommand{\cn}[1]{\textcircled{\small #1}}
+\newcommand{\cnn}[1]{\textcircled{\tiny #1}}
+
+\ExamHasAnswerstrue
+
+\begin{document}
+
+\ExamTitle{2025 年春季学期力学（B）期末试卷}
+
+\section*{一、选择题（共 15 分，每题 3 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+\ExamNote{原卷仅给出选择题答案，未收录本题题干}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干}
+\end{examq}
+\begin{examans}
+B
+\end{examans}
+\item
+\begin{examq}
+\ExamNote{原卷未收录本题题干}
+\end{examq}
+\begin{examans}
+A
+\end{examans}
+\end{enumerate}
+
+\section*{二、简答题（共 15 分，每题 5 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+请给出至少一种宇航员在太空中称量体重的方法。
+\end{examq}
+\begin{examans}
+在失重状态下，无法通过测量重力来得到质量。
+
+方法 1：可以根据牛顿第二定律，通过测量在一定的推力作用下，宇航员移动的速度变化率来得到质量（但加速度测量有一定的困难）；
+
+方法 2：通过机械能守恒来得到人体质量：将一个弹簧进行压缩，使其具有一定的弹性势能 $E$，放开弹簧使宇航员在弹簧弹力作用下弹出，通过高速摄像机测得宇航员移动速率。根据此运动过程机械能守恒，弹簧的弹性势能完全转化为宇航员的动能来计算得到宇航员的质量。注意：宇航员在整个过程中尽量保持身体放松不动。由于飞船质量远大于宇航员质量，可忽略飞船速率的变化，也可根据已知的飞船质量对结果进行校正。
+
+方法 3：根据动量守恒来得到人体质量。让宇航员以一定速度碰撞一已知质量的物体，通过高速摄像机测得宇航员和已知质量的物体碰撞前后的运动速率，根据动量守恒定律，求出宇航员的质量。
+
+方法 4：……
+
+（注：只需举出一种方法即可，需要说明较详细的测量过程和应用的物理学规律。方法只要符合物理学原理，具有一定的可行性即可得 5 分。）
+\end{examans}
+
+\item
+\begin{examq}
+如果一门在英国校准好瞄准器的大炮，直接运到南半球的马尔维纳斯群岛使用而未重新校准，炮弹将会产生怎样的偏差？请解释原因。
+\end{examq}
+\begin{examans}
+地球自转，为非惯性系，要考虑惯性离心力和科里奥利力（1 分）。重力是物体与地球的万有引力和物体惯性离心力，则仅考虑物体的重力和科里奥利力（1 分）。在北半球，科里奥利力在速度的右方，将导致炮弹往右偏，瞄准器必须向速度的左方偏离一定的角度（1 分）。马尔维纳斯群岛在南半球，科里奥利力在速度的左方，若瞄准器不加调整、采用在英国出厂时做的修正的话，则更偏向速度的左方（2 分）。
+
+（注：分析清晰、全面、合理，即可得 5 分）
+\end{examans}
+
+\item
+\begin{examq}
+太空中的空间站相对于地球高速飞行。试分析空间站上的钟和地球上的钟哪个走得慢。
+\end{examq}
+\begin{examans}
+哪个钟走得慢取决于在什么参考系中看，从地球参考系看，空间站上的钟走得慢（2 分）；从空间站参考系看，地球上的钟走得慢（2 分）。总之，相对于观察者（参考系）运动的钟走得慢（1 分）。
+
+（注：若用广义相对论分析，综合考虑引力和运动效应，引力使空间站的钟比地表走得快，高速运动使空间站的钟比地表走得慢。对于近地轨道空间站（如 ISS），运动效应占主导，因此空间站上的钟比地球上的钟走得慢；对高轨道卫星（如 GPS 卫星），GPS 卫星的时钟比地球上的钟走得快。以上考虑广义相对论，也可以算对，给 5 分。）
+\end{examans}
+\end{enumerate}
+
+\section*{三、计算与证明题（70 分）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+一小孩在水平地面上以初速度 $v_0$ 斜向上抛出一小球。在与抛出点水平距离为 $L$ 处有一竖直光滑墙面，小球与墙面发生弹性碰撞。已知小球在运动过程中，当其恰好位于抛出点正上方时，速度方向为水平向右。忽略小球大小，不计空气阻力。求抛出时初速度与水平方向的夹角。
+\end{examq}
+\begin{examans}
+设水平方向为 $x$ 轴，竖直方向为 $y$ 轴，抛前速度与水平方向成 $\alpha$ 角。由运动的独立性，球在水平方向做匀速直线运动
+\begin{align*}
+v_x &= v_0\cos\alpha \tag*{\cn{1}\qquad（2 分）}
+\end{align*}
+碰墙后速度反向，但仍做匀速直线运动，球在竖直方向做匀减速运动
+\begin{align*}
+v_y &= v_0\sin\alpha - gt \tag*{\cn{2}\qquad（2 分）}
+\end{align*}
+由题设，设 $t'$ 时刻，球到小孩的头顶上方，此时球速度方向沿水平方向，即
+\begin{align*}
+v_0\sin\alpha - gt' &= 0 \tag*{\cn{3}\qquad（2 分）}
+\end{align*}
+且
+\begin{align*}
+v_x t' &= 2L \tag*{\cn{4}\qquad（2 分）}
+\end{align*}
+由题意 $v_0 = 16\ \mathrm{m\cdot s^{-1}}$，$L = 5.0\ \mathrm{m}$。\ExamNote{题干中未给出这组数值}
+
+解 \cn{1}--\cn{4} 方程可得
+\begin{align*}
+\alpha &= \frac{1}{2}\arcsin\frac{4gL}{v_0^2} \tag*{（2 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+一颗质量为 $m$ 的卫星在距地面高度为 $h$ 的圆形轨道上绕地球运行。某时刻卫星发生爆炸，爆炸瞬间卫星切向速度 $v_\tau$，法向速度 $v_n$。忽略爆炸前后卫星质量的变化。已知地球质量为 $M$，半径为 $R$。求爆炸后卫星绕地球运行的近地点高度和远地点高度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thick] (0,0) circle (1);
+\draw[dashed,thick] (0,0) circle (1.3);
+\draw (0,0) -- (0,1);
+\draw (0,0) -- (1,0) node[pos=0.6,below]{$R$};
+\node[left] at (0,0) {$O$};
+\draw[-{Latex},thick] (0,1.3) -- (1.3,1.3) node[above]{$v_\tau$};
+\draw[-{Latex},thick] (0,1.3) -- (0,0.9);
+\node[left] at (-0.05,1.05) {$v_n$};
+\fill[red] (0,1.3) circle (2.5pt);
+\node[above] at (0,1.38) {$m$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+爆炸过程中，以及爆炸前后，卫星对地心的角动量始终守恒，故应有：
+\begin{align*}
+L = mv_\tau r = mv'r' \tag*{\cn{1}\qquad（2 分）}
+\end{align*}
+其中 $r'$ 是新轨道最低点或最高点处距地心的距离，$\vec v'$ 则是在相应位置的速度，此时 $\vec v' \perp \vec r'$。
+
+爆炸后，卫星、地球系统机械能守恒：
+\begin{align*}
+\frac12 mv_\tau^2 + \frac12 mv_n^2 - \frac{GMm}{r} = \frac12 mv'^2 - \frac{GMm}{r'} \tag*{\cn{2}\qquad（2 分）}
+\end{align*}
+由牛顿定律：
+\begin{gather*}
+\frac{GMm}{r^2} = \frac{mv_\tau^2}{r},\quad r = h + R\\
+\therefore\ GM = v_\tau^2 r \tag*{\cn{3}\qquad（3 分）}
+\end{gather*}
+将 \cn{1} 式、\cn{3} 式代入 \cn{2} 式并化简得
+\begin{gather*}
+(v_\tau^2 - v_n^2)r'^2 - 2v_\tau^2 rr' + v_\tau^2 r^2 = 0\\
+\therefore\ \bigl[(v_\tau + v_n)r' - v_\tau r\bigr]\bigl[(v_\tau - v_n)r' - v_\tau r\bigr] = 0\\
+\therefore\ r'_1 = \frac{v_\tau r}{v_\tau - v_n},\qquad r'_2 = \frac{v_\tau r}{v_\tau + v_n} \tag*{（3 分）}
+\end{gather*}
+远地点：$h_1 = r'_1 - R$\hfill（1 分）
+
+近地点：$h_2 = r'_2 - R$\hfill（1 分）
+\end{examans}
+
+\item
+\begin{examq}
+如图所示，一根轻质细绳一端固定于竖直杆上的某点，另一端系一质量为 $m$ 的小球。小球在水平面内绕竖直杆做匀速圆周运动，此时绳长为 $l_1$，绳与竖直杆之间的夹角为 $\theta_1$。现缓慢向上拉动绳子，小球逐渐上升，最终稳定在绳长为 $l_2$、绳与竖直杆夹角为 $\theta_2$ 的圆周轨道上运动。忽略空气阻力及所有摩擦，求在整个缓慢上拉过程中，拉力所做的功。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+% force diagram
+\coordinate (Q) at (0,0.6);
+\draw[dashed] (Q) -- ++(0,0.9) coordinate (Qu);
+\draw[-{Latex},thick] (Q) -- ++(40:1.0) coordinate (QF) node[right]{$F$};
+\draw[-{Latex},thick] (Q) -- ++(0,-1.1) node[right]{$mg$};
+\fill (Q) circle (2pt);
+\pic[draw,"$\theta$",angle radius=0.45cm,angle eccentricity=1.45] {angle=QF--Q--Qu};
+% apparatus
+\draw[fill=white] (2.0,-0.95) -- (4.6,-0.95) -- (5.1,-0.6) -- (2.5,-0.6) -- cycle;
+\draw (2.0,-0.95) -- (2.0,-1.07) -- (4.6,-1.07) -- (5.1,-0.72) -- (5.1,-0.6);
+\draw (4.6,-0.95) -- (4.6,-1.07);
+\draw[fill=white] (3.48,-0.78) rectangle (3.62,1.7);
+\coordinate (P) at (3.55,1.6);
+\coordinate (Dn) at (3.55,0.5);
+\coordinate (B2) at (2.45,0.85);
+\coordinate (B1) at (4.45,0.2);
+\draw (P) -- (B2); \fill (B2) circle (3pt);
+\draw (P) -- (B1); \fill (B1) circle (3pt);
+\node[above left] at ($(P)!0.55!(B2)$) {$l_2$};
+\node[above right] at ($(P)!0.55!(B1)$) {$l_1$};
+\pic[draw,"$\theta_2$",angle radius=0.35cm,angle eccentricity=1.9] {angle=B2--P--Dn};
+\pic[draw,"$\theta_1$",angle radius=0.65cm,angle eccentricity=1.45] {angle=Dn--P--B1};
+\draw[-{Latex},thick] (3.55,-1.07) -- (3.55,-1.8) node[left]{$F$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+隔离小球，受力情况如图所示，应用牛顿第二定律，有：
+\begin{align*}
+F\sin\theta &= mv^2/(l\sin\theta) \tag*{\cn{1}\qquad（1 分）}\\
+F\cos\theta &= mg \tag*{\cn{2}\qquad（1 分）}
+\end{align*}
+由 \cn{1}、\cn{2} 式可得
+\[
+\frac{\sin\theta}{\cos\theta} = \frac{v^2}{gl\sin\theta}
+\]
+所以
+\begin{align*}
+v = \sqrt{gl/\cos\theta}\,\sin\theta \tag*{\cn{3}\qquad（2 分）}
+\end{align*}
+当 $\theta = \theta_1$ 时
+\begin{align*}
+v_1 = \sqrt{gl_1/\cos\theta_1}\,\sin\theta_1 \tag*{（1 分）}
+\end{align*}
+当 $\theta = \theta_2$ 时
+\begin{align*}
+v_2^2 = \frac{gl_2\sin^2\theta_2}{\cos\theta_2} = \frac32 gl_2 \tag*{（1 分）}
+\end{align*}
+\ExamNote{此步相当于取 $\theta_2 = 60^\circ$（$\sin^2\theta_2/\cos\theta_2 = 3/2$），题干未给出该条件}
+
+且可得
+\begin{align*}
+l_2 = \frac{2v_2^2}{3g} \tag*{\cn{4}\qquad（2 分）}
+\end{align*}
+由于作用质点上的力对管轴的力矩始终等于零，可得其角动量守恒：
+\begin{gather*}
+mv_1l_1\sin\theta_1 = mv_2l_2\sin\theta_2\\
+\therefore\ v_2 = \frac{l_1\sin\theta_1}{l_2\sin\theta_2}v_1 \tag*{（2 分）}
+\end{gather*}
+将 \cn{4} 式代入，可求得：
+\begin{align*}
+v_2 = \sqrt{gl_1}\sqrt[3]{\frac{3\sin^2\theta_1}{2\sqrt{\cos\theta_1}\sin\theta_2}} \tag*{（1 分）}
+\end{align*}
+根据质点动能定理：
+\begin{align*}
+A_F = \Delta E_k + \Delta E_P = \frac12 m\bigl(v_2^2 - v_1^2\bigr) + mg(l_1\cos\theta_1 - l_2\cos\theta_2) \tag*{（2 分）}
+\end{align*}
+代入上面的表达式，有：
+\begin{multline*}
+A_F = \frac12 mgl_1\left(\left(\frac{3\sin^2\theta_1}{2\sqrt{\cos\theta_1}\sin\theta_2}\right)^{\frac23} - \frac{(\sin\theta_1)^2}{\cos\theta_1}\right)\\
++ mgl_1\left(\cos\theta_1 - \frac23\left(\frac{3\sin^2\theta_1}{2\sqrt{\cos\theta_1}\sin\theta_2}\right)^{2/3}\cos\theta_2\right) \tag*{（1 分）}
+\end{multline*}
+\end{examans}
+
+\item
+\begin{examq}
+如图所示，一质量为 $M$、长度为 $L$ 的均匀细铁杆可在竖直平面内绕光滑水平转轴 $O$ 转动。铁杆从水平位置静止释放。当铁杆转动至竖直位置时，杆的末端恰好与一质量为 $m$ 的均匀实心小球发生完全弹性碰撞。碰撞后小球沿水平方向飞出，向下运动 $h$ 后落到粗糙地面上。忽略空气阻力和滚动摩擦。
+
+（1）求杆和球碰撞后瞬间小球的速度大小；
+
+（2）已知 $h/L = 6$，$M/m = 3$，若小球与地面发生两次弹性碰撞后恰好达到纯滚动，求最终纯滚动的速度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[pattern=north east lines] (-2.4,0) rectangle (0,-0.18);
+\draw[thick] (-2.4,0) -- (0,0) -- (0,-2.6) -- (4.2,-2.6);
+\fill[pattern=north east lines] (0,-0.18) rectangle (0.18,-2.6);
+\fill[pattern=north east lines] (0.18,-2.6) rectangle (4.2,-2.78);
+\coordinate (O) at (-0.62,1.9);
+\draw[line width=2pt] (O) -- (-2.3,1.9);
+\draw[line width=2pt] (O) -- (-0.62,0.25);
+\fill (O) circle (2pt) node[above right]{$O$};
+\node[above] at (-1.5,1.95) {$L$};
+\draw[-{Latex}] (-1.6,1.55) to[bend right=40] (-1.1,1.25);
+\draw[thick] (-0.36,0.25) circle (0.25);
+\node[right] at (0.15,-1.3) {$h$};
+\node[above] at (3.3,-2.6) {粗糙};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）铁杆转动惯量 $I_M = \dfrac13 ML^2$，当铁杆即将撞上小球时，铁杆能量守恒：
+\begin{align*}
+\frac12 I_M\omega_0^2 = Mg\frac L2 \tag*{\cn{1}\qquad（2 分）}
+\end{align*}
+撞击后，由于弹性碰撞系统能量守恒，有：
+\begin{align*}
+\frac12 I_M\omega_1^2 + \frac12 mv_0^2 = Mg\frac L2 \tag*{\cn{2}\qquad（2 分）}
+\end{align*}
+系统相对于铁杆转轴没有受到外部冲量矩，故角动量守恒：
+\begin{align*}
+I_M\omega_0 = mv_0L - I_M\omega_1 \tag*{\cn{3}\qquad（2 分）}
+\end{align*}
+联立方程 \cn{1}--\cn{3}，代入铁杆转动惯量，得：
+\begin{align*}
+v_0 = \frac{\sqrt{12gL}}{1 + 3\dfrac mM} \tag*{\cn{4}\qquad（1 分）}
+\end{align*}
+
+（2）在与地面碰撞前，小球做平抛运动，即将触地时水平方向速度保持不变
+\[
+v_x = v_0
+\]
+竖直方向速度：
+\begin{align*}
+v_y = \sqrt{2gh} \tag*{\cn{5}\qquad（1 分）}
+\end{align*}
+第一次碰撞后，小球竖直方向速度大小不变，方向向上，小球受到 $y$ 方向冲量为：
+\begin{align*}
+J_y = N\Delta t = 2mv_y \tag*{\cn{6}}
+\end{align*}
+假设小球碰撞过程中与地面一直保持滑动，那么摩擦力产生的水平冲量为：
+\begin{align*}
+J_x = -\mu N\Delta t = m\Delta v_x \tag*{\cn{7}}
+\end{align*}
+小球水平速度变化：
+\begin{align*}
+\Delta v_x = -2\mu v_y \tag*{\cn{8}\qquad（2 分）}
+\end{align*}
+摩擦力产生的相对于小球球心的冲量矩为：
+\begin{align*}
+H = \mu N\Delta tR = I_m\Delta\omega \tag*{\cn{9}}
+\end{align*}
+小球转速变化：
+\begin{align*}
+\Delta\omega = \frac{5\mu v_y}{R} \tag*{\cnn{10}\qquad（2 分）}
+\end{align*}
+当小球连续与地面碰撞两次后，小球底部相对地面的速度为：
+\begin{align*}
+v_r = v_x + 2\Delta v_x - 2R\Delta\omega = v_0 - 14\mu v_y \tag*{\cnn{11}\qquad（2 分）}
+\end{align*}
+将式 \cn{4}、\cn{5} 代入式 \cnn{11}，代入 $h = 6L$、$\dfrac Mm = 3$，有：
+\begin{align*}
+v_r = (1 - 28\mu)\sqrt{3gL} \tag*{\cnn{12}\qquad（2 分）}
+\end{align*}
+当 $\mu = \dfrac1{28}$ 时，$v_r = 0$。这意味着小球恰好在与地面碰撞两次后底部速度为 0，在之后的碰撞中，由于小球底部速度为 0，小球和地面之间没有横向相对运动趋势，地面不施加摩擦力，小球水平速度和转动速度不变，速度为：
+\begin{align*}
+v_{\text{final}} = v_x + 2\Delta v_x = \frac57\sqrt{3gL} \tag*{\cnn{13}\qquad（2 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+一列正向传播的波在 $t = 0$ 时的波形如图所示，入射波在 $D$ 点反射。已知该波的波速为 $u$，频率为 $\nu$，振幅为 $A$。
+
+（1）求 $t = 0$ 时刻 $B$ 点的振动方程，及入射波波函数；
+
+（2）求反射波波函数；
+
+（3）求合成波的波节和波腹位置。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[-{Latex}] (-0.4,0) -- (4.3,0);
+\draw[thick,domain=0:3.6,samples=120] plot (\x,{0.6*sin(150*\x)});
+\foreach \x in {0.6,1.8,3.0} \draw (\x,-0.06) -- (\x,0.06);
+\node[above] at (1.8,0.05) {$B$};
+\draw[-{Latex}] (0.75,0.8) -- (1.2,0.8);
+\fill[pattern=north east lines] (3.6,-0.8) rectangle (3.78,0.8);
+\draw[thick] (3.6,-0.8) -- (3.6,0.8);
+\fill (3.6,0) circle (1.8pt);
+\node[below left] at (3.6,0) {$D$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由图可知 $t = 0$ 时刻，$B$ 点达到负的最大位移，所以其初相为 $\pi$，振动方程为
+\begin{align*}
+y_B = A\cos(2\pi\nu t + \pi) \tag*{（2 分）}
+\end{align*}
+波函数为
+\begin{align*}
+y = A\cos\left(2\pi\nu t + \pi - \frac{2\pi}{\lambda}x\right) = A\cos\left[2\pi\nu\left(t - \frac xu\right) + \pi\right] \tag*{（1 分）}
+\end{align*}
+
+（2）根据 $t = 0$ 时刻入射波波形图，$D$ 点位移为 0，且向正方向运动，所以振动的初相为 $-\dfrac\pi2$。入射波在 $D$ 点的振动方程为
+\begin{align*}
+y_{\text{入}D} = A\cos\left(2\pi\nu t - \frac\pi2\right) \tag*{（2 分）}
+\end{align*}
+$D$ 是节点，反射波、入射波在 $D$ 点反相，所以反射波在 $D$ 点引起振动的方程为
+\begin{align*}
+y_{\text{反}D} = A\cos\left(2\pi\nu t - \frac\pi2 + \pi\right) = A\cos\left(2\pi\nu t + \frac\pi2\right) \tag*{（2 分）}
+\end{align*}
+反射波沿 $x$ 负向传播，其波函数为
+\begin{align*}
+y_{\text{反}} = A\cos\left[2\pi\nu\left(t + \frac xu\right) + \frac\pi2\right] \tag*{（1 分）}
+\end{align*}
+由入射波在 $D$ 点的振动方程可写出入射波波函数，为
+\begin{align*}
+y_{\text{入}} = A\cos\left[2\pi\nu\left(t - \frac xu\right) - \frac\pi2\right] \tag*{（1 分）}
+\end{align*}
+
+（3）合成波的波函数
+\begin{align*}
+y = y_{\text{入}} + y_{\text{反}} = 2A\cos\left[2\pi\frac\nu u x + \frac\pi2\right]\cos(2\pi\nu t) \tag*{（3 分）}
+\end{align*}
+波腹：由 $2\pi\dfrac\nu u x + \dfrac\pi2 = n\pi$ 得
+\begin{align*}
+x = \left(\frac n2 - \frac14\right)\cdot\frac u\nu\quad (n = 0, -1, -2, \cdots) \tag*{（2 分）}
+\end{align*}
+波节：由 $2\pi\dfrac\nu u x + \dfrac\pi2 = \left(n + \dfrac12\right)\pi$，可得
+\begin{align*}
+x = \frac n2\cdot\frac u\nu\quad (n = 0, -1, -2, \cdots) \tag*{（2 分）}
+\end{align*}
+\end{examans}
+\end{enumerate}
+
+\end{document}

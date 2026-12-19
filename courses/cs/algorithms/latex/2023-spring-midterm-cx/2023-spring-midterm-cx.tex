@@ -1,0 +1,333 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\tikzset{subtri/.style={draw},
+  cn/.style={circle,draw,inner sep=0.5pt,minimum size=5mm},
+  dn/.style={circle,draw,inner sep=0pt,minimum size=2mm}}
+\newcommand{\SubTri}[1]{\draw (#1.south) -- ++(-0.4,-1.2) -- ++(0.8,0) -- cycle;}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2023 年春季学期算法基础期中试卷（陈雪班）}
+
+先白送 10 分（加一下可以发现下面的题总分只有 90）。
+
+\begin{enumerate}[label=\textbf{题目 \arabic*.},leftmargin=*,itemsep=8pt]
+\item
+\begin{examq}
+下列正确的有（3 分）：
+\begin{enumerate}[label=\arabic*.]
+\item $n2^{\sqrt{\log n}}=n^{1+o(1)}$
+\item $n^4=\Omega(n)$
+\item $n^2=O(n^3+2^n)$
+\item $n=\Theta(2^n)$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、2、3。（民间答案原文："123 123 2 123"，依次为题目 1--4 的答案。）
+\end{examans}
+
+\item
+\begin{examq}
+下列正确的有（3 分）：
+\begin{enumerate}[label=\arabic*.]
+\item $T(n)=2T(n/2)+n\log n\Longrightarrow T(n)=\Theta(n\log^2 n)$
+\item $T(n)=T(n-1)+n^3\Longrightarrow T(n)=\Theta(n^4)$
+\item $T(n)=9T(n/3)+n^2\Longrightarrow T(n)=\Theta(n^3)$
+\item $T(n)=\sqrt{n}\,T(\sqrt{n})+n\Longrightarrow T(n)=\Theta(n\log n)$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、2、3。\ExamErrata{按主定理，选项 3 应为 $T(n)=\Theta(n^2\log n)$，疑不应选}
+\end{examans}
+
+\item
+\begin{examq}
+往大小为 $n$ 的哈希表中插入元素，当插入元素冲突概率达到 10\% 时，对插入元素数量的估计准确的是（2 分）：
+\begin{enumerate}[label=\arabic*.]
+\item $\Theta(1)$
+\item $\Theta(\sqrt{n})$
+\item $\Theta(n/\log n)$
+\item $\Theta(n)$
+\end{enumerate}
+\end{examq}
+\begin{examans}
+2。
+\end{examans}
+
+\item
+\begin{examq}
+红黑树可在 $O(\log n)$ 内支持的操作有（2 分）：
+\begin{enumerate}[label=\arabic*.]
+\item 查找最大最小值
+\item 删除指定的元素
+\item 删除第 $k$ 大的元素
+\item 合并两棵红黑树
+\end{enumerate}
+\end{examq}
+\begin{examans}
+1、2、3。
+\end{examans}
+
+\item
+\begin{examq}
+证明：对 $n$ 个元素执行快速排序算法递归树的树高为 $O(\log n)$ 级别。（10 分）
+\end{examq}
+\begin{examans}
+（快速排序决策树期望树高。）
+
+\textbf{证明.} 设 $X_n$ 为对 $n$ 个数快速排序决策树树高的随机变量，而 $Y_n=2^{X_n}$。
+
+可写出 $\mathbb{E}(X_n)$ 的递归式：
+\[
+\mathbb{E}(X_n)=\frac1n\sum_{i=1}^{n}\bigl(\mathbb{E}(\max\{X_{i-1},X_{n-i}\})+1\bigr)
+\]
+值得注意的是 $\max$ 的期望不等于期望的 $\max$，这是我们要引入 $Y_n$ 的原因。看一下 $Y_n$ 的「递推式」：
+\[
+\mathbb{E}(Y_n)\le\frac1n\sum_{i=1}^{n}\bigl(2\cdot\mathbb{E}(Y_{i-1}+Y_{n-i})\bigr)=\frac4n\sum_{i=0}^{n-1}Y_i
+\]
+接下来用归纳法易证：$\mathbb{E}Y_n\le cn^3$，则 $\mathbb{E}X_n=O(\mathbb{E}Y_n)=O(\log n)$。\hfill$\square$
+\end{examans}
+
+\item
+\begin{examq}
+Hadamard 变换：
+
+有一长度为 $2^n$ 的数列 $x(0\sim 2^n-1)$，对其执行 Hadamard 变换得到 $\hat{x}(0\sim 2^n-1)$。
+\[
+\hat{x}(v)=\sum_{u\in\{0,1\}^n}(-1)^{\langle v,u\rangle}x(u)
+\]
+其中 $\langle v,u\rangle$ 表示两个向量的内积：
+\[
+\langle v,u\rangle=\sum_{i=1}^{n}v_i\cdot u_i
+\]
+设计算法快速执行 Hadamard 变换。（15 分）
+\end{examq}
+\begin{examans}
+如果 $v$ 为偶数（二进制最后一位为 0），则 $\forall u\in\{0,1\}^n,\ \langle v,u\rangle=\langle\lfloor v/2\rfloor,\lfloor u/2\rfloor\rangle$，故：
+\[
+\hat{x}(v)=\sum_{u\text{ is even}}(-1)^{\langle\lfloor v/2\rfloor,\lfloor u/2\rfloor\rangle}x(u)+\sum_{u\text{ is odd}}(-1)^{\langle\lfloor v/2\rfloor,\lfloor u/2\rfloor\rangle}x(u)
+\]
+同理分析可得出 $v$ 为奇数时候的表达式：
+\[
+\hat{x}(v)=\sum_{u\text{ is even}}(-1)^{\langle\lfloor v/2\rfloor,\lfloor u/2\rfloor\rangle}x(u)-\sum_{u\text{ is odd}}(-1)^{\langle\lfloor v/2\rfloor,\lfloor u/2\rfloor\rangle}x(u)
+\]
+注意到 $\lfloor v/2\rfloor,\lfloor u/2\rfloor$ 都是 $n-1$ 位二进制数，则按照奇偶位分治我们就递归到了更加简单的子问题，之后流程与 FFT 完全一致。时间复杂度为 $O(n\log n)$。
+\end{examans}
+
+\item
+\begin{examq}
+两个长度为 $n$ 的序列 $x_1,x_2,\dots,x_n$ 与 $w_1,w_2,\dots,w_n$。设计算法求如下两个函数的最小值：（25 分）
+\begin{gather*}
+f_1(y)=\sum_{i=1}^{n}w_i(y-x_i)^2\\
+f_2(y)=\sum_{i=1}^{n}w_i|y-x_i|
+\end{gather*}
+\end{examq}
+\begin{examans}
+（两个函数的最大值。\ExamErrata{题目要求的是最小值}）
+
+对 $f_1(y)$ 求导可得：
+\[
+f_1'(y)=\sum_{i=1}^{n}w_i\,(2y-2x_i)
+\]
+令 $f_1'(y)=0$ 得：
+\[
+y=\frac{\sum_{i=1}^{n}w_ix_i}{\sum_{i=1}^{n}w_i}
+\]
+这就是 $f_1(y)$ 的最小值点，时间复杂度为 $O(n)$。
+
+先对 $x_{1\sim n}$ 从小到大排序，然后对 $f_2(y)$ 求导得：
+\[
+f_2'(y)=-\sum_{i=1}^{p}w_i+\sum_{i=p+1}^{n}w_i\ (x\in[x_p,x_{p+1}])
+\]
+\ExamErrata{区间条件疑为 $y\in[x_p,x_{p+1}]$}
+
+那再 for 一遍，看哪一个区间 $f_2'(y)$ 变符号了，那么最小值点就在这个点附近的 $O(1)$ 个点。
+
+时间复杂度为 $O(n\log n)$，排序的复杂度。
+\end{examans}
+
+\item
+\begin{examq}
+一棵大小为 $n$ 的树 $T$，根节点为 root。一个节点 $u$ 的权值为 $u.w$，孩子序列为 $u.child$。设计算法求树的最大带权—$d$ 独立集（一个点集合其中两两点距离不小于 $d$，集合的权值为内部所有点权值之和，要求权值最大的这样的集合）。（15 分）
+\end{examq}
+\begin{examans}
+设计一个动态规划，设 $f[u,i]$ 表示选完 $u$ 子树内的点，最后一个选的点与 $u$ 的距离为 $i$ 的最多选点个数。
+
+考虑一种特殊的转移方式，一个一个孩子子树加入的转移。看下图辅助理解。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+% 第一个孩子合并
+\begin{scope}
+\node at (-0.7,0.9) {$u$ 有 $k$ 个孩子};
+\node[cn] (u) at (0,0) {$u$};
+\node[cn] (v) at (-1,-1) {$v$};
+\node[dn] (c2) at (-0.3,-1) {};
+\node at (0.45,-1) {$\cdots$};
+\node[dn] (ck) at (1.4,-1) {};
+\draw (u)--(v) (u)--(c2) (u)--(ck);
+\SubTri{v}\SubTri{c2}\SubTri{ck}
+\draw[->] (v.north east) to[bend right=40] (u.west);
+\node[right] at (0.25,0.2) {$f[u,0]=u.w$};
+\node at (0.1,-2.75) {第一个孩子合并};
+\end{scope}
+% 第二个孩子合并
+\begin{scope}[xshift=5.2cm]
+\node[cn] (u) at (0,0) {$u$};
+\node[dn] (c1) at (-1,-1) {};
+\node[cn] (v) at (-0.3,-1) {$v$};
+\node at (0.45,-1) {$\cdots$};
+\node[dn] (ck) at (1.4,-1) {};
+\draw (u)--(c1) (u)--(v) (u)--(ck);
+\SubTri{c1}\SubTri{v}\SubTri{ck}
+\draw[rounded corners=6pt] (-0.1,0.45) -- (0.4,0.1) -- (-0.55,-1.15) -- (-0.5,-2.4) -- (-1.6,-2.4) -- (-1.5,-1.0) -- cycle;
+\draw[->] (v.north east) to[bend right=30] (u.south east);
+\draw[->] (-0.1,0.45) -- (0.1,1.0) node[above] {$f[u,*]$};
+\node at (0.1,-2.75) {第二个孩子合并};
+\end{scope}
+% 第 p 个孩子合并
+\begin{scope}[xshift=2.6cm,yshift=-4.4cm]
+\node at (-2.6,-0.9) {$\Longrightarrow$};
+\node[cn] (u) at (0,0) {$u$};
+\node[dn] (c1) at (-1.3,-1) {};
+\node at (-0.85,-1) {$\cdots$};
+\node[dn] (cp) at (-0.4,-1) {};
+\node[cn] (v) at (0.35,-1) {$v$};
+\node at (1.0,-1) {$\cdots$};
+\node[dn] (ck) at (1.9,-1) {};
+\draw (u)--(c1) (u)--(cp) (u)--(v) (u)--(ck);
+\SubTri{c1}\SubTri{cp}\SubTri{v}\SubTri{ck}
+\draw[rounded corners=6pt] (-0.1,0.45) -- (0.4,0.1) -- (0.05,-1.0) -- (-0.05,-2.4) -- (-1.85,-2.4) -- (-1.75,-1.0) -- cycle;
+\draw[->] (v.north east) to[bend right=30] (u.south east);
+\draw[->] (-0.1,0.45) -- (0.1,1.0) node[above] {$f[u,*]$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-1.7,-2.5) -- (-0.0,-2.5) node[midway,below=4pt] {$p-1$ 个};
+\node at (0.1,-3.55) {第 $p$ 个孩子合并};
+\node[right] at (2.6,-1.0) {$\cdots\cdots$\quad $k$ 个全部合并完};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+初始化为 $f[u,0]=u.w,\ f[u,i]=0\ (i\ge1)$，考虑加入一个儿子 $v$ 的子树时如何转移。
+\begin{itemize}
+\item 儿子部分不选点，没有更新。
+\item 已加入部分不选点，全部从儿子部分过继过来。即 $f[u,i]=\max\{f[u,i],f[v,i+1]\}$。\ExamErrata{按 $f$ 的定义疑为 $f[v,i-1]$}
+\item 已加入部分和儿子部分都选点，不妨设儿子部分最后一个选的点与 $v$ 距离为 $j$，则当且仅当 $i+j+1\ge d$ 的时候可以转移，转移到 $\min\{i,j+1\}$ 的位置，即
+\[
+f[u,\min\{i,j+1\}]=\max\{f[u,\min\{i,j+1\}],\ f[u,i]+f[v,j]\}.
+\]
+\end{itemize}
+这样转移要加入一个辅助数组 $g[u,i]$，转移时将当前的 $f[u,i]$ 全部拷贝到 $g[u,i]$ 上，然后用 $g[u,i]$ 代替上述转移式等号右边的 $f$，防止转移时 $f$ 互相影响。
+
+这样直接转移是 $O(nd^2)$ 时间复杂度的，第三种转移在用一个前缀和优化可做到 $O(n)$ 时间复杂度。还可以用长链剖分（超纲知识）优化到线性。
+\end{examans}
+
+\item
+\begin{examq}
+一个长度为 $n$ 的序列 $a_1,a_2,\dots,a_n$，设计算法求长度为 $k$ 的严格递增子序列的个数。（15 分）
+\end{examq}
+\begin{examans}
+设 $f[i,j]$ 表示以 $i$ 为结尾，长度为 $j$ 的子序列数量。则转移方程为：
+\[
+f[i,j]=\sum_{k<i\text{ and }a_k<a_i}f[k,j-1]
+\]
+用一棵平衡树维护，通过插入顺序满足 $k<i$ 的限制，然后用 $a_i$ 为平衡树的比较关键字，然后再维护子树内 $f$ 的和，则可以 $O(\log n)$ 内转移。
+
+时间复杂度为 $O(nk\log n)$。
+\end{examans}
+\end{enumerate}
+\end{document}

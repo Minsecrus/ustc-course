@@ -1,0 +1,189 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2019 年代数结构期末试卷}
+
+\begin{enumerate}
+\item
+\begin{examq}
+【9 分】已知存在一些正整数 $n$，满足：
+\begin{enumerate}[label=(\arabic*)]
+\item $2^{n}-n$ 是 3 的整数倍；
+\item $3^{n}-n$ 是 5 的整数倍；
+\item $5^{n}-n$ 是 2 的整数倍。
+\end{enumerate}
+求同时满足条件 (1)(2)(3) 的 $n$ 的最小值？
+\end{examq}
+
+\item
+\begin{examq}
+【10 分】证明：若两个正整数 $a,b$ 互素，则存在正整数 $m,n$，使得 $a^{m}+b^{n}\equiv 1 \pmod{ab}$。
+\end{examq}
+
+\item
+\begin{examq}
+【9 分】计算下列置换的运算：
+\begin{enumerate}[label=(\arabic*)]
+\item
+\[
+\begin{pmatrix} 1 & 2 & 3 & 4\\ 2 & 4 & 3 & 1 \end{pmatrix}\circ
+\begin{pmatrix} 1 & 2 & 3 & 4\\ 4 & 3 & 2 & 1 \end{pmatrix}
+\]
+\item
+\[
+\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6\\ 4 & 5 & 2 & 6 & 3 & 1 \end{pmatrix}^{3}
+\]
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+【11 分】设 $N$ 是正整数集，定义 $N$ 上的二元关系 $R=\{\langle x,y\rangle \mid x,y\in N\wedge x+y\text{ 是偶数}\}$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $R$ 是 $N$ 上的一个等价关系；
+\item 求该等价关系确定的等价类集合。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+【12 分】设 $A=\{a,b,c,d\}$，$A$ 上的二元关系 $R_1$ 和 $R_2$ 定义如下：
+\[
+R_1=\{(a,b),(b,c),(c,d),(d,a)\}
+\]
+\[
+R_2=I_A\cup\{(a,b),(b,a),(c,d),(d,c)\}
+\]
+其中 $I_A$ 为 $A$ 上的恒等关系。
+\begin{enumerate}[label=(\arabic*)]
+\item 试分别指出 $R_1$ 和 $R_2$ 所具有的性质（即是否具有自反性，不自反性，对称性，反对称性和传递性）；
+\item 试求出 $R_1\circ R_2$，$R_1^{+}$ 和 $R_2^{+}$（传递闭包）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+【13 分】集合 $S$ 上运算 $*$ 满足结合律，$H$ 和 $K$ 为 $S$ 的非空子集，$\langle H,*\rangle$ 和 $\langle K,*\rangle$ 为群，且群 $H,K$ 除了单位元以外无相同元素，对于群 $H,K$ 内的任意元素 $h\in H$ 和 $k\in K$ 有 $h*k=k*h$。若 $HK=\{h*k\mid h\in H,k\in K\}$ 是 $S$ 的子集，
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $G=HK$ 关于乘法 $*$ 构成一个群。
+\item 证明 $H,K$ 都是 $G$ 的正规子群。
+\item 证明商群 $G/H$ 与 $K$ 同构。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+【12 分】设 $\langle G,*\rangle$ 是一个群，
+\[
+H=\{a\mid a\in G\text{ 且对于所有 } b\in G,\ a*b=b*a\}
+\]
+证明 $\langle H,*\rangle$ 是正规子群。
+\end{examq}
+
+\item
+\begin{examq}
+【13 分】已知实数集 $R$ 对于普通的加法和乘法是一个含幺环（乘法存在单位元），对于任意 $a,b\in R$，定义 (1) $a\oplus b=a+b-1$；(2) $a\otimes b=a+b-ab$。证明 $R$ 关于 $\oplus$ 和 $\otimes$ 也构成一个含幺环。
+\end{examq}
+
+\item
+\begin{examq}
+【11 分】$Q[x]$ 是有理数集 $Q$ 上多项式全体，$\Delta$ 为正整数，$S=\{a+b\sqrt{\Delta}\mid a\in Q,b\in Q\}$，定义 $\Psi\colon Q[x]\to S$，$\Psi(f(x))=f(\sqrt{\Delta})$，证明 $\Psi$ 为满环同态映射，求 $\operatorname{Ker}\Psi$。
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,267 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2026 年春季学期电磁学（A）期中试卷（陶小平班）（回忆版）}
+
+\textbf{考试时间：}120 分钟\qquad \textbf{满分：}100 分
+
+\ExamRecallNote{本试卷为回忆版，部分题目细节记忆不全，部分表述可能与原卷有出入，但已力求题意清晰无歧义，并确保物理图像与原始试题一致。疏漏之处，敬请各位同学海涵！}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+\item
+\begin{examq}
+半径为 $R$ 的电介质球，其介电常数为 $\varepsilon$，球心处有一点电荷 $Q$，球外为真空。
+\begin{enumerate}[label=（\arabic*）]
+\item 忘了。
+\item 忘了。
+\item 忘了。
+\item 求球外空间（也可能是全空间，记不清了）的静电场能量。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+电偶极子 $\vec p=q\vec l$ 沿 $x$ 轴正向放置，中心位于原点，$r\gg l$ 处有一点电荷 $Q$。分别讨论两种位置（如图 1）：
+\begin{enumerate}[label=（\arabic*）]
+\item 点电荷 $Q$ 在电偶极子的中垂线上，位于偶极子下方 $r$ 处；
+\item 点电荷 $Q$ 在电偶极子的延长线上，位于偶极子右侧 $r$ 处。
+\end{enumerate}
+求在上述两种情况下，电偶极子受到点电荷 $Q$ 的静电力、力矩和静电能。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\fill (0,0) circle (1.5pt) node[left] {$O$};
+\draw[-{Stealth},very thick] (0,0) -- (0.8,0) node[right] {$\vec p$};
+\draw[dashed] (0,0) -- (0,-2.2);
+\fill (0,-2.2) circle (2pt) node[below] {$Q$};
+\draw[{Stealth}-{Stealth}] (0.4,-0.2) -- (0.4,-2.2) node[midway,right] {$r$};
+\end{scope}
+\begin{scope}[xshift=4.5cm,yshift=-0.6cm]
+\fill (0,0) circle (1.5pt) node[above left] {$O$};
+\draw[-{Stealth},very thick] (0,0) -- (0.8,0) node[above] {$\vec p$};
+\draw[dotted,thick] (0.8,0) -- (2.8,0);
+\fill (2.8,0) circle (2pt) node[right] {$Q$};
+\draw[{Stealth}-{Stealth}] (0,-0.35) -- (2.8,-0.35) node[midway,below] {$r$};
+\end{scope}
+\end{tikzpicture}
+
+图 1：（左）2（1）情形；（右）2（2）情形
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+一个均匀带正电（总电量 $+Q$）的细圆环，半径为 $R$，圆环平面与 $x$ 轴垂直，圆心位于原点 $x=0$。一个质量为 $m$、电量为 $-q$ 的小球（视为点电荷），穿在一个与 $x$ 轴重合的光滑细杆上，在 $x=A$ 处从静止释放，且 $A\ll R$（如图 2）。分析小球的运动情况（注：原题表述如此，但改卷时的要求是写出小球的 $x(t)$ 方程）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (-2.2,0) -- (2.2,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-1.6) -- (0,1.6) node[above] {$y$};
+\draw[blue,thick] (0,0) ellipse (0.55 and 1.4);
+\node[above right] at (0.5,0.75) {$+Q$};
+\fill (0,0) circle (1.2pt) node[above left] {$O$};
+\node[red,below] at (0.25,-0.02) {\small $R$};
+\fill[red] (1.1,0) circle (2.5pt);
+\node[red,above] at (1.1,0.05) {$-q$};
+\draw[dashed] (1.1,-0.1) -- (1.1,-0.25);
+\node[below] at (1.1,-0.25) {$A$};
+\end{tikzpicture}
+
+图 2：带电圆环与小球初始位置（圆环平面垂直于纸面）
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+一个接地的导体球壳，半径为 $R$，球心 $O$ 位于原点，$x$ 轴与球壳交于两点：左端 $A$（负半轴）、右端 $B$（正半轴）。在 $OB$ 的中点（即 $x=\frac{R}{2}$）处放置一个电量为 $+q$ 的点电荷。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 点电荷 $q$ 所受的静电力；
+\item 球壳内表面 $A$、$B$ 两处的电荷面密度；
+\item 球壳内表面 $A$、$B$ 两处的静电压强（注：陶老师课堂上多次介绍过静电压强的概念）。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+上半空间被介电常数为 $\varepsilon_1$ 的电介质充满，下半空间被介电常数为 $\varepsilon_2$ 的电介质充满。两个半无限大空间的交界面（平面）上有一个带电小球，小球球心恰好在界面平面上，半径为 $R$，总电量为 $Q$。
+\begin{enumerate}[label=（\arabic*）]
+\item 求全空间的电场强度 $E$ 分布；
+\item 求小球表面的自由电荷和束缚电荷分布。
+\end{enumerate}
+现将上述电介质替换为导电介质，其电导率分别为 $\sigma_1$（上半空间）和 $\sigma_2$（下半空间），介电常数仍为 $\varepsilon_1,\varepsilon_2$：
+\begin{enumerate}[label=（\arabic*）,start=3]
+\item 若 $t=0$ 时小球带电量为 $q$，求 $E$ 随 $t$ 变化的表达式；
+\item 若小球不再带电，改为通过导线注入恒定电流 $I$，求电流密度 $j$ 和电场强度 $E$ 的分布。
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+电路如图 3 所示，每根导线的电阻均为 $R=1\,\Omega$，电源电动势分别为 $\mathcal{E}_1=3\,\mathrm{V}$、$\mathcal{E}_2=1.5\,\mathrm{V}$，三个电容器的电容均为 $C=1\,\mu\mathrm{F}$。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 流过电源 $\mathcal{E}_1$ 和 $\mathcal{E}_2$ 的电流；
+\item 连接在 $B_1$ 与 $B_2$ 两点之间的电容器上所带的电荷量。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,line width=0.9pt]
+\coordinate (A1) at (0,3);
+\coordinate (A2) at (4,3);
+\coordinate (B1) at (0,0);
+\coordinate (B2) at (4,0);
+\coordinate (A3) at (1.2,4);
+\coordinate (A4) at (5.4,4);
+\coordinate (B3) at (1.2,1);
+\coordinate (B4) at (5.2,1);
+% back face and connectors
+\draw (A3) -- (A4) -- (B4);
+\draw (A3) -- (B3);
+\draw (A1) -- (A3);
+\draw (A2) -- (A4);
+\draw (B1) -- (B3);
+\draw (B2) -- (B4);
+% A1--A2 with E1
+\draw (A1) -- (1.85,3);
+\draw (1.85,2.7) -- (1.85,3.3);
+\draw (2.05,2.85) -- (2.05,3.15);
+\draw (2.05,3) -- (A2);
+\node[below] at (1.95,2.7) {$\mathcal{E}_1$};
+% B3--B4 with E2
+\draw (B3) -- (3.05,1);
+\draw (3.05,0.7) -- (3.05,1.3);
+\draw (3.25,0.85) -- (3.25,1.15);
+\draw (3.25,1) -- (B4);
+\node[above] at (3.15,1.3) {$\mathcal{E}_2$};
+% A1--B1 capacitor
+\draw (A1) -- (0,1.6); \draw (-0.3,1.6) -- (0.3,1.6);
+\draw (-0.3,1.4) -- (0.3,1.4); \draw (0,1.4) -- (B1);
+\node[left] at (-0.3,1.5) {$C$};
+% A2--B2 capacitor
+\draw (A2) -- (4,2.25); \draw (3.7,2.25) -- (4.3,2.25);
+\draw (3.7,2.05) -- (4.3,2.05); \draw (4,2.05) -- (B2);
+\node[left] at (3.7,2.15) {$C$};
+% B1--B2 capacitor
+\draw (B1) -- (1.9,0); \draw (1.9,-0.3) -- (1.9,0.3);
+\draw (2.1,-0.3) -- (2.1,0.3); \draw (2.1,0) -- (B2);
+\node[below] at (2,-0.3) {$C$};
+\node[left] at (A1) {$A_1$};
+\node[below right] at (A2) {$A_2$};
+\node[above left] at (A3) {$A_3$};
+\node[above right] at (A4) {$A_4$};
+\node[below left] at (B1) {$B_1$};
+\node[below right] at (B2) {$B_2$};
+\node[above right] at (1.2,1.0) {$B_3$};
+\node[right] at (B4) {$B_4$};
+\end{tikzpicture}
+
+图 3：电路图
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+圆柱电容器，长度为 $L$，内半径为 $a$，外半径为 $b$，电源电压为 $U$。初始状态下，内外圆柱之间充满介电常数为 $\varepsilon$ 的均匀电介质。现用外力缓慢地将电介质从电容器中抽出（抽出过程中保持电容器与电源连接或断开，分两种情形）。
+\begin{enumerate}[label=（\arabic*）]
+\item 若抽出过程中电容器带电量 $Q$ 保持不变，求外力所做的功 $W_{\text{外}}$ 以及电容器静电能的改变量 $\Delta E$；
+\item 若抽出过程中电容器两端电压保持为 $U$ 不变，求外力所做的功 $W_{\text{外}}$ 以及电源所做的功 $W_{\text{电源}}$。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

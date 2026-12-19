@@ -1,0 +1,207 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2018 年秋季学期算法基础期末试卷（回忆版）}
+
+\section*{一、简答题（4 $\times$ 5\%）}
+\begin{enumerate}[label=（\arabic*）]
+\item
+\begin{examq}
+写出快速排序和归并排序的最坏时间复杂度，说明为什么实际应用更多使用快速排序而不是归并排序。
+\end{examq}
+\item
+\begin{examq}
+对于 $n$ 个元素的二叉堆和二项堆，分别对于哪个操作更具有时间优势？
+\end{examq}
+\item
+\begin{examq}
+说明动态规划解题的一般过程/步骤。
+\end{examq}
+\item
+\begin{examq}
+MR 算法对于一般的伪素数检测算法作了哪些改进措施？
+\end{examq}
+\end{enumerate}
+
+\section*{二、计算题（4 $\times$ 10\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item $T(n)=T(2n/3)+1$，求解 $T(n)$。
+\item 求解线性同余方程组：$X\equiv 4 \pmod 5$，$X\equiv 5 \pmod{11}$。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+用动态规划方法计算下面多段图 $s$ 到 $t$ 的最短路径，给出计算过程。
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1.05cm,
+  v/.style={circle,draw=green!55!black,thick,minimum size=7mm,inner sep=0pt,font=\small},
+  e/.style={draw=blue!60!white},
+  w/.style={font=\small,fill=white,inner sep=1pt}]
+\node at (0,4.1) {V1}; \node at (2,4.5) {V2}; \node at (4,4.2) {V3}; \node at (6.5,4.2) {V4}; \node at (9,4.1) {V5};
+\node[v] (1) at (0,1.5) {1};
+\node[v] (2) at (2,3.5) {2}; \node[v] (3) at (2,2.2) {3}; \node[v] (4) at (2,0.8) {4}; \node[v] (5) at (2,-0.6) {5};
+\node[v] (6) at (4,2.8) {6}; \node[v] (7) at (4,1.5) {7}; \node[v] (8) at (4,0.1) {8};
+\node[v] (9) at (6.5,2.8) {9}; \node[v] (10) at (6.5,1.5) {10}; \node[v] (11) at (6.5,0.1) {11};
+\node[v] (12) at (9,1.5) {12};
+\draw[e] (1)--node[w,pos=0.45]{9}(2); \draw[e] (1)--node[w,pos=0.5]{3}(3);
+\draw[e] (1)--node[w,pos=0.5]{7}(4); \draw[e] (1)--node[w,pos=0.45]{2}(5);
+\draw[e] (2)--node[w,pos=0.55]{4}(6); \draw[e] (2)--node[w,pos=0.75]{2}(7); \draw[e] (2)--node[w,pos=0.15]{1}(8);
+\draw[e] (3)--node[w,pos=0.75]{2}(6); \draw[e] (3)--node[w,pos=0.3]{7}(7);
+\draw[e] (4)--node[w,pos=0.45]{11}(8);
+\draw[e] (5)--node[w,pos=0.25]{11}(7); \draw[e] (5)--node[w,pos=0.55]{8}(8);
+\draw[e] (6)--node[w,pos=0.5]{6}(9); \draw[e] (6)--node[w,pos=0.8]{5}(11);
+\draw[e] (7)--node[w,pos=0.75]{4}(9); \draw[e] (7)--node[w,pos=0.25]{3}(10);
+\draw[e] (8)--node[w,pos=0.25]{5}(10); \draw[e] (8)--node[w,pos=0.5]{6}(11);
+\draw[e] (9)--node[w,pos=0.5]{$\infty$}(12); \draw[e] (10)--node[w,pos=0.5]{2}(12); \draw[e] (11)--node[w,pos=0.5]{5}(12);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\item
+\begin{examq}
+0-1 背包问题中，如果所有物品按价值递增的顺序和按重量递减的顺序是一样的，则可以贪心地选择价值率最高的物品，证明贪心解就是最优解。
+\end{examq}
+\item
+\begin{examq}
+\begin{enumerate}[label=（\arabic*）]
+\item Kruskal 算法的贪心策略是什么？用该算法求下图的最小生成树。
+\item 该算法需要合并操作，应该用我们学过的哪种数据结构来实现？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,
+  v/.style={circle,draw=green!55!black,very thick,minimum size=8mm,inner sep=0pt},
+  e/.style={draw=blue!60!white},
+  w/.style={font=\small,fill=white,inner sep=1pt}]
+\node[v] (1) at (0,3) {1}; \node[v] (2) at (2.5,3) {2}; \node[v] (3) at (3.8,1.7) {3};
+\node[v] (6) at (1.3,1.7) {6}; \node[v] (5) at (0,0.3) {5}; \node[v] (4) at (2.5,0.3) {4};
+\draw[e] (1)--node[w]{16}(2); \draw[e] (1)--node[w]{21}(6); \draw[e] (1)--node[w]{19}(5);
+\draw[e] (2)--node[w]{11}(6); \draw[e] (2)--node[w]{5}(3); \draw[e] (2)--node[w]{6}(4);
+\draw[e] (6)--node[w]{14}(4); \draw[e] (6)--node[w]{33}(5); \draw[e] (5)--node[w]{4}(4);
+\draw[e] (3)--node[w]{6}(4);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{三、设计题（15\% + 15\% + 10\%）}
+\begin{enumerate}
+\item
+\begin{examq}
+写出递归版本的二分查找，在 $A[1..n]$ 上查找 $x$，不存在返回 0，并分析时间复杂度。
+\end{examq}
+\item
+\begin{examq}
+$A[1..n]$ 为数组，其中 $1\le A[i]\le n+1$，且每个元素都不相同，即数组中缺失了一个数，在使用 $O(1)$ 额外空间的条件下，
+\begin{enumerate}[label=（\arabic*）]
+\item 若数组已有序，设计算法在 $O(\lg n)$ 时间找到这个缺失的数，并写出伪代码；
+\item 若数组无序，设计算法在 $O(n)$ 时间找出缺失的数，只需要说明算法的思想。
+\end{enumerate}
+\end{examq}
+\item
+\begin{examq}
+对于字符串匹配
+\begin{enumerate}[label=（\arabic*）]
+\item 课堂上学过的最坏时间复杂度为线性时间的算法有哪些？
+\item 之前的匹配算法都是严格匹配，现在考虑 1-缺陷匹配，即允许最多一个字符不同（海明距离为 1），设计有效算法实现找出所有的 1-缺陷匹配，并给出时间复杂度（有效算法即非朴素算法）。
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,310 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2002 年秋季学期数据结构期末试卷}
+\ExamNote{原卷标注日期为 2003.1；本卷所附解答均为原卷上的学生手写作答与批注，未经核对，仅供参考。}
+
+\section*{一、填空题（24 分，每空 1.5 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+假设一循环队列用数组 A[0..m-1] 存放其元素值，已知其头尾指针分别是 front（指向队头元素）和 rear（指向队尾元素的下一个），则当前队列中元素的个数是\underline{\hspace{3cm}}。
+\end{examq}
+\begin{examans}
+（手写）\texttt{(rear - front + m) \% m}
+\end{examans}
+\item
+\begin{examq}
+栈和队列均是运算受限的线性表，栈的特点是\underline{\hspace{2.5cm}}，队列的特点是\underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+（手写）先进后出；先进先出。
+\end{examans}
+\item
+\begin{examq}
+若已知一个栈的入栈序列是 $1,2,3,\dots,n$，其输出序列为 $p_1,p_2,p_3,\dots,p_n$，若 $p_1=n$，则 $p_i\ (1<i<n+1)$ 为\underline{\hspace{2.5cm}}。
+\end{examq}
+\begin{examans}
+（手写）$n+1-i$
+\end{examans}
+\item
+\begin{examq}
+\ExamIllegible[被手写字遮挡]度为 $k\ (k\geq 1)$ 的二叉哈夫曼树中，至少有\underline{\hspace{2cm}}个结点，至多有\underline{\hspace{2cm}}个结点。
+\end{examq}
+\begin{examans}
+（手写）$2k-1$；$2^k-1$。（题首页边另有手写“高”字。）
+\end{examans}
+\item
+\begin{examq}
+具有 5 个结点的不同形态的二叉树有\underline{\hspace{2cm}}棵，具有 5 个结点的不同形态的树有\underline{\hspace{2cm}}棵。
+\end{examq}
+\begin{examans}
+（手写）第一空所填数字涂改，\ExamIllegible；旁有组合数算式（分子部分\ExamIllegible）：$\dfrac{\cdots}{n+1}=\dfrac{\cdots}{6}=\dfrac{10\times9\times8\times7\times6}{5\times4\times3\times2\times1}\Big/6$。第二空后写有“34”。（页边另有手写批注，\ExamIllegible。）
+\end{examans}
+\item
+\begin{examq}
+在平衡二叉树中插入一个结点后造成了不平衡，设最低的不平衡结点为 A，并已知插入前，A 的左孩子的平衡因子为 $-1$，右孩子的平衡因子为 0，则应做\underline{\hspace{2cm}}型调整以使其平衡。
+\end{examq}
+\item
+\begin{examq}
+高度为 5 的完全二叉树中至少有\underline{\hspace{2cm}}个 2 度结点，至多有\underline{\hspace{2cm}}个结点有左孩子。
+\end{examq}
+\begin{examans}
+（手写）第一空：7（有涂改，旁圈注 $2^{?}-1$，指数\ExamIllegible）；第二空：15（旁圈注 $2^4-1$）。
+\end{examans}
+\item
+\begin{examq}
+具有 8 个顶点的无向图至少应有\underline{\hspace{2cm}}条边才能确保它是一个连通图，至多有\underline{\hspace{2cm}}条边才能保证它仍是一个非连通图。
+\end{examq}
+\begin{examans}
+（手写）7；21（旁注 $C_7^2$）。
+\end{examans}
+\item
+\begin{examq}
+判断一个有向图是否存在回路除了可以用拓扑排序方法外，还可以用\underline{\hspace{4cm}}方法。
+\end{examq}
+\item
+\begin{examq}
+广义表 $(((a),()),((a,b),a),b)$ 的表头是\underline{\hspace{3cm}}，表尾是\underline{\hspace{3cm}}。
+\end{examq}
+\end{enumerate}
+
+\section*{二、解答题（41 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+试推导含 $n$ 个结点的完全 $k$ 叉树的深度 $H$。（5 分）
+\end{examq}
+\begin{examans}
+（手写）$[\log_2 n]+1$；$\left\lceil \log_k(nk-n\cdots)\right\rceil+1$（括号内末项涂改，\ExamIllegible）。
+\end{examans}
+\item
+\begin{examq}
+某二叉树的先序遍历结点访问顺序是 abdgcefh，中序遍历的结点访问顺序是 dgbaechf，试写出其后序遍历的结点访问顺序，并画出该二叉树。（8 分）
+\end{examq}
+\begin{examans}
+（手写）后序遍历：gdbehfca。所画二叉树：
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=6mm,inner sep=1pt},
+  level distance=11mm, level 1/.style={sibling distance=30mm}, level 2/.style={sibling distance=16mm}]
+\node {a}
+  child {node {b}
+    child {node {d}
+      child[missing] {}
+      child {node {g}}}
+    child[missing] {}}
+  child {node {c}
+    child {node {e}}
+    child {node {f}
+      child {node {h}}
+      child[missing] {}}};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\item
+\begin{examq}
+画出下图所示无向图中的最小生成树和深度优先生成树（从 A 出发）。（10 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, v/.style={circle,draw,minimum size=7mm,inner sep=0pt},
+  w/.style={midway,fill=white,inner sep=1pt,font=\small}]
+\node[v] (A) at (0.85,-2.5) {A};
+\node[v] (B) at (2.45,-0.8) {B};
+\node[v] (C) at (2.45,-3.55) {C};
+\node[v] (D) at (4.75,-2.45) {D};
+\node[v] (E) at (6.35,-0.8) {E};
+\node[v] (F) at (8.45,-1.4) {F};
+\node[v] (G) at (6.8,-3.6) {G};
+\node[v] (H) at (10,-3.65) {H};
+\draw (A) -- node[w] {4} (B);
+\draw (A) -- node[w] {3} (C);
+\draw (B) -- node[w] {5} (C);
+\draw (B) -- node[w] {5} (D);
+\draw (C) -- node[w] {5} (D);
+\draw (B) -- node[w] {4} (E);
+\draw (D) -- node[w] {4} (E);
+\draw (D) -- node[w] {5} (G);
+\draw (E) -- node[w] {4} (F);
+\draw (F) -- node[w] {2} (G);
+\draw (F) -- node[w] {4} (H);
+\draw (G) -- node[w] {2} (H);
+\end{tikzpicture}
+\end{center}
+\ExamNote{原卷题干作“画出右图所示……”；图中 AB、FH 两条边的权值被手写记号部分遮挡，按残存笔画识读为 4。}
+\end{examq}
+\begin{examans}
+（手写）学生在图中用“$\surd$”标记了边 AB、AC、BE、EF、FH、GH，D–G 边处亦有记号（\ExamIllegible）；另手绘了一棵从 A 出发的生成树草图（\ExamIllegible，未转录）。
+\end{examans}
+\item
+\begin{examq}
+画出关键字插入序列为
+\[
+[45,\ 24,\ 53,\ 12,\ 30,\ 6,\ 16,\ 18]
+\]
+的二叉排序树以及在此基础上删除关键字 24 之后的二叉排序树。（10 分）
+\end{examq}
+\begin{examans}
+（手写）所画二叉排序树：
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm,inner sep=1pt},
+  level distance=11mm, level 1/.style={sibling distance=30mm}, level 2/.style={sibling distance=18mm},
+  level 3/.style={sibling distance=12mm}]
+\node {45}
+  child {node {24}
+    child {node {12}
+      child {node {6}}
+      child {node {16}
+        child[missing] {}
+        child {node {18}}}}
+    child {node {30}}}
+  child {node {53}};
+\end{tikzpicture}
+\end{center}
+（结点 6 在原卷中被页边裁切，仅见连线。）删除 24 之后的二叉排序树另有手绘草图及圈注，\ExamIllegible，未转录。
+\end{examans}
+\item
+\begin{examq}
+已知字母 A、B、C、D、E、F、G 出现的概率分别是 0.03, 0.02, 0.10, 0.12, 0.15, 0.28, 0.30，试为其设计哈夫曼编码。（8 分）
+\end{examq}
+\begin{examans}
+（手写，另附手绘哈夫曼树）A：11111，B：11110，C：1110，D：110，E：10，F：00，G：01。
+\end{examans}
+\end{enumerate}
+
+\section*{三、算法设计（35 分）}
+\begin{enumerate}
+\item
+\begin{examq}
+现有一大块空闲区（简称被管理内存区）可用于动态存储管理，请按如下管理模式为其编写初始化 xinit、分配 xalloc 和释放 xfree 算法。（20 分）
+
+1）系统为被管理内存区引入一个目录信息，其信息结构定义如下：
+\begin{verbatim}
+typedef struct area{
+    char  *startptr;   // 被管理内存区的起始地址
+    int   size;        // 被管理内存区的大小
+    char  *curptr;     // 被管理内存区当前可分配的起始地址
+}Area;
+Area areaInfo;         // 当前的被管理内存区的目录信息
+\end{verbatim}
+
+2）在实际运行中，被管理内存区或者是一整块空闲区；或者被分隔成两部分：前半部为已分配区（由多次分配的区间顺序组成），后半部为空闲区（起始位置存放在 areaInfo.curptr 中）。
+
+3）引入一个双向循环链表（已分配目录表，其结点空间通过 malloc 获得，不占用被管理内存区）来记载已分配区中的各次分配情况，每一次分配对应于表中的一个结点，该结点记载相应分配区的目录信息，存储结构如下：
+\begin{verbatim}
+typedef struct node{
+    struct node  *prev, *next;  // 直接前驱结点和直接后继结点的指针
+    char         *startptr;     // 该次分配的内存区起始地址
+    int          size;          // 该次分配的内存区的大小（字节数）
+    char         flag;          // 0-在用，1-不再使用，但空间尚未回收
+}Node, *DLink;
+\end{verbatim}
+
+当有分配请求时，根据所需分配的 size，从 areaInfo.curptr 指向的空闲区中\ExamIllegible[疑为“去”]分配。若当前被管理内存区所剩的空闲空间不够，则返回 NULL；否则修改 areaInfo.curptr，在已分配目录表的表尾增加一个记载当前被分配区的目录信息的结点（flag 置为 0），并返回当前被分配区的起始地址。
+
+当要释放某内存区时，若该内存区不是最近分配的，则将该内存区对应的目录信息结点（该结点显然不是表尾结点）的 flag 置为 1；否则回收该区域，释放对应的目录结点；若被回收区域前面的分配区也已经不再使用，则也一并回收。
+\end{examq}
+\item
+\begin{examq}
+试写一个算法，在以邻接矩阵方式存储的有向图 G 中求顶点 $v_i$ 到顶点 $v_j$ 的长度为 $k$ 的简单路径数。（15 分）
+\end{examq}
+\end{enumerate}
+\end{document}

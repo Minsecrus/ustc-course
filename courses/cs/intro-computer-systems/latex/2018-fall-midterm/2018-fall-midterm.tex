@@ -1,0 +1,456 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\newcommand{\twomux}[3]{% name, x, y : 2-to-1 mux, inputs on top, select on right, output at bottom
+  \draw[thick] (#2-0.6,#3+0.4) -- (#2+0.6,#3+0.4) -- (#2+0.4,#3-0.4) -- (#2-0.4,#3-0.4) -- cycle;
+  \node[font=\scriptsize] at (#2,#3-0.12) {MUX};
+  \node[font=\tiny] at (#2-0.3,#3+0.25) {0};
+  \node[font=\tiny] at (#2+0.3,#3+0.25) {1};
+  \coordinate (#1-i0) at (#2-0.3,#3+0.4);
+  \coordinate (#1-i1) at (#2+0.3,#3+0.4);
+  \coordinate (#1-s) at (#2+0.5,#3);
+  \coordinate (#1-o) at (#2,#3-0.4);}
+\newcommand{\dff}[3]{% name, x, y : D flip-flop box
+  \draw[thick] (#2,#3-0.5) rectangle (#2+1.2,#3+0.5);
+  \draw (#2,#3+0.38) -- (#2+0.15,#3+0.25) -- (#2,#3+0.12);
+  \node[font=\scriptsize,anchor=west] at (#2+0.02,#3-0.25) {D};
+  \node[font=\scriptsize,anchor=east] at (#2+1.18,#3+0.25) {Q};
+  \coordinate (#1-d) at (#2,#3-0.25);
+  \coordinate (#1-c) at (#2,#3+0.25);
+  \coordinate (#1-q) at (#2+1.2,#3+0.25);}
+\begin{document}
+\ExamTitle{2018 年秋季学期计算机系统概论期中试卷}
+
+\section*{PART A: Short answers (28 points)}
+
+\begin{enumerate}[label=\textbf{A\arabic*}]
+\item
+\begin{examq}
+\textbf{(3 points)} Add the two hexadecimal 2's complement integers below:
+\begin{center}
+\begin{tabular}{@{}r@{}}
+x90A\\
+\underline{$+$\quad x2018}
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(3 points)} The IR (Instruction Register) holds the instruction that is to be executed. Given that the instruction bits can be hold in the MDR, why is IR necessary?
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(3 points)} Perform the following logical representations. Express your answers in hexadecimal notation.
+\begin{center}
+x1958 AND (x1958 OR x2015) AND (x2018 OR (x1958 AND x2018))
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(3 points)} About IEEE.
+\ExamNote{原卷此题仅有这一句，未给出具体题目。}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(4 points)} Given two 6-bit inputs A and B, where A=x30 and B=x12. If C is a 6-bit output from an adder, where C=A+B, answer the following questions:
+\begin{enumerate}[label=\arabic*.]
+\item (2 points) Assuming that A, B, and C are treated as unsigned numbers, is C a valid result? If not, explain why not. If yes, write the values of C in decimal.
+\item (2 points) Assuming that A, B, and C are treated as 2's complement numbers, is C a valid result? If not, explain why not. If yes, write the value of C in decimal.
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(4 points)} Is the pair of functions $f_1$, $f_2$ together logically complete? Prove that your answer is correct. Hint: prove that the two functions can construct the AND, OR and NOT functions.
+\begin{center}
+\begin{tabular}{cccc}
+A & B & $f_1$ & $f_2$\\
+0 & 0 & 1 & 0\\
+0 & 1 & 1 & 0\\
+1 & 0 & 0 & 1\\
+1 & 1 & 0 & 0
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(4 points)} Consider the following LC-3 instruction (x3500 is the address at which the instruction is located):
+\begin{center}
+x3500\quad LD R5, \underline{\hspace{1.5cm}}\ ; we want to put the value x2333 in register R5.
+\end{center}
+Given the above instruction, what is the range of memory addresses at which the value x2BFF can be stored such that the above instruction can be executed successfully?
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(4 points)} The current LC-3 memory contains a total of 1 Megabit. If we were to extend it to be byte-addressable as well as DWORD-addressable (a DWORD is 32 bits) without changing its size, and without changing the size of the instructions (16 bits), how many bits would be necessary in the following registers?
+\ExamNote{原卷此处未列出具体寄存器。}
+\end{examq}
+\end{enumerate}
+
+\section*{PART B: Digital Logic Structure (35 points)}
+
+\begin{enumerate}[label=\textbf{B\arabic*}]
+\item
+\begin{examq}
+\textbf{(7 points)} Using only one decoder, three 2-input AND and three NOT gates, implement a circuit that takes 3-bit a2a1a0 and two position bits p1p0 as input, a 3-bit b2b1b0 as output. The circuit needs to reset (sets to 0) the value of the bit at the position p1p0 in input a2a1a0. E.g., for input a2a1a0=111 and p1p0=01, output b2b1b0=101. For p1p0=11, no bits should be cleared.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) rectangle (8,4.5);
+\foreach \x/\n in {3.5/2,5/1,6.5/0}{
+  \draw (\x,4.5) -- (\x,4.85) node[above] {a\n};
+  \draw (\x,0) -- (\x,-0.35) node[below] {b\n};}
+\draw (0,3.3) -- (-0.35,3.3) node[left] {p1};
+\draw (0,1.2) -- (-0.35,1.2) node[left] {p0};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10 points)}
+\begin{enumerate}[label=\roman*)]
+\item (5 points) The input ``0101110101'' is fed into the FSM shown below serially, one bit at a time, starting with the most left bit. If the machine is initially in state S1S0=00, what series of state transitions does the state machine go through upon receiving the input? Note: in the table below, at time $n$, the state (S1S0) represents the transformation state after input at time $n-1$.
+\begin{center}
+\begin{tikzpicture}[st/.style={draw,circle,minimum size=1.6cm,align=center,font=\small},
+  >={Stealth[length=2mm]},lab/.style={font=\small}]
+\node[st] (s00) at (0,4) {S1S0=00\\Z=0};
+\node[st] (s01) at (6,4) {S1S0=01\\Z=0};
+\node[st] (s10) at (0,0) {S1S0=10\\Z=0};
+\node[st] (s11) at (6,0) {S1S0=11\\Z=1};
+\draw[->] (s00) to[loop above] node[lab,left,pos=0.2] {A=0} (s00);
+\draw[->] (s01) to[loop above] node[lab,right,pos=0.8] {A=1} (s01);
+\draw[->] (s00) to[bend left=25] node[lab,above] {A=1} (s01);
+\draw[->] (s01) to[bend right=20] node[lab,above left,pos=0.3] {A=0} (s10);
+\draw[->] (s10) to[bend left=30] node[lab,left] {A=0} (s00);
+\draw[->] (s10) to[bend left=25] node[lab,above] {A=1} (s11);
+\draw[->] (s11) to[bend left=25] node[lab,below] {A=0} (s10);
+\draw[->] (s11) to[bend right=30] node[lab,right] {A=1} (s01);
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|}
+\hline
+Time & State (S1S0) & Input (A)\\\hline
+0 & 00 & 0\\\hline
+1 & & 1\\\hline
+2 & & 0\\\hline
+3 & & 1\\\hline
+4 & & 1\\\hline
+5 & & 1\\\hline
+6 & & 0\\\hline
+7 & & 1\\\hline
+8 & & 0\\\hline
+9 & & 1\\\hline
+\end{tabular}
+\end{center}
+\item (5 points) The FSM from part (i) represents a sequence recognizer which outputs 1 (Z=1) when it decode the sequence 101. The output Z is a function of the current state (S1S0) only. Draw the output logic for this sequence recognizer. You can use no more than 3 gates.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0) rectangle (7,4);
+\draw (-1,3.2) node[left] {S1} -- (0.4,3.2);
+\draw (-1,0.7) node[left] {S0} -- (0.4,0.7);
+\draw (6.6,1.9) -- (8,1.9) node[right] {Z};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(8 points)} Describe what the following sequential circuit does in a sentence. Assume that the output Q3Q2Q1Q0 is initially 0000.
+\begin{center}
+\begin{circuitikz}[scale=0.85, transform shape]
+\def\yA{6}\def\yB{4.5}\def\yC{3}\def\yD{1.5}
+\coordinate (bA) at (2.0,0);\coordinate (bB) at (1.5,0);\coordinate (bC) at (1.0,0);
+\dff{f0}{6.2}{\yA}
+\dff{f1}{6.2}{\yB}
+\dff{f2}{6.2}{\yC}
+\dff{f3}{6.2}{\yD}
+% outputs and feedback buses: Q3 -> x=0.5, Q2 -> x=1.0, Q1 -> x=1.5, Q0 -> x=2.0
+\foreach \i/\xr/\yt/\xb in {0/7.8/7.0/2.0, 1/8.1/7.3/1.5, 2/8.4/7.6/1.0, 3/8.7/7.9/0.5}{
+  \draw (f\i-q) -- ($(f\i-q)+(2,0)$) node[right] {Q\i};
+  \draw ($(f\i-q)+(\xr-7.4,0)$) node[circ]{} -- (\xr,\yt) -- (\xb,\yt);}
+\draw (2.0,7.0) -- (2.0,0.95);
+\draw (1.5,7.3) -- (1.5,0.95);
+\draw (1.0,7.6) -- (1.0,0.75);
+\draw (0.5,7.9) -- (0.5,0.75);
+% D0 = NOT Q0
+\node[american not port, scale=0.7] (n0) at (4.9,\yA-0.25) {};
+\draw (n0.out) -- (f0-d);
+\draw (n0.in) -- (n0.in -| bA) node[circ]{};
+% D1 = Q1 XOR Q0
+\node[american xor port, scale=0.7] (x1) at (4.9,\yB-0.25) {};
+\draw (x1.out) -- (f1-d);
+\draw (x1.in 1) -- (x1.in 1 -| bA) node[circ]{};
+\draw (x1.in 2) -- (x1.in 2 -| bB) node[circ]{};
+% D2 = Q2 XOR (Q1 AND Q0)
+\node[american xor port, scale=0.7] (x2) at (4.9,\yC-0.25) {};
+\node[american and port, scale=0.7] (a2) at (3.4,\yC+0.25) {};
+\draw (x2.out) -- (f2-d);
+\draw (a2.out) -- ++(0.2,0) |- (x2.in 1);
+\draw (a2.in 1) -- (a2.in 1 -| bA) node[circ]{};
+\draw (a2.in 2) -- (a2.in 2 -| bB) node[circ]{};
+\draw (x2.in 2) -- (x2.in 2 -| bC) node[circ]{};
+% D3 = Q3 XOR (Q2 AND Q1 AND Q0)
+\node[american xor port, scale=0.7] (x3) at (4.9,\yD-0.25) {};
+\node[american and port, number inputs=3, scale=0.7] (a3) at (3.4,\yD+0.25) {};
+\draw (x3.out) -- (f3-d);
+\draw (a3.out) -- ++(0.2,0) |- (x3.in 1);
+\draw (a3.in 1) -- (a3.in 1 -| bA) node[circ]{};
+\draw (a3.in 2) -- (a3.in 2 -| bB) node[circ]{};
+\draw (a3.in 3) -- (a3.in 3 -| bC) node[circ]{};
+\draw (x3.in 2) -- ++(-0.3,0) |- (0.5,0.75);
+% clock
+\draw (5.85,0.2) -- (5.85,\yA+0.25);
+\foreach \i in {0,1,2,3}{\draw ($(f\i-c)+(-0.35,0)$) -- (f\i-c);}
+\foreach \i in {1,2,3}{\node[circ] at ($(f\i-c)+(-0.35,0)$) {};}
+\draw (5.55,-0.4) rectangle (6.15,0.2);
+\draw (5.7,-0.25) -- (5.7,0.05) -- (5.85,0.05) -- (5.85,-0.25) -- (6.0,-0.25) -- (6.0,0.05);
+\node[font=\scriptsize,below] at (5.85,-0.4) {CLK};
+\end{circuitikz}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(10 points)} An 8-to-1 mux (shown below) outputs one of the eight sources, A, B, C, D, E, F, G, H, depending on S[2:0], as shown. Note the value of S[2:0] corresponding to each source is shown just below the input to the mux. For example, when S[2:0]=001, B is provided to the output.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,3) -- (10,3) -- (9,0) -- (1,0) -- cycle;
+\foreach \i/\n/\c in {0/A/000,1/B/001,2/C/010,3/D/011,4/E/100,5/F/101,6/G/110,7/H/111}{
+  \pgfmathsetmacro{\x}{1.1+1.1*\i}
+  \draw (\x,3) -- (\x,3.8) node[above] {\n};
+  \node[below] at (\x,3) {\c};}
+\draw (9.5,1.5) -- (11,1.5) node[right] {S[2:0]};
+\draw (10.1,1.3) -- (10.3,1.7);
+\node[below,font=\small] at (10.25,1.35) {3};
+\draw (5,0) -- (5,-0.8) node[below] {OUT};
+\end{tikzpicture}
+\end{center}
+We can implement an 8-to-1 mux with a logic circuit of 2-to-1 muxes, as shown below. In this case, the 0 and 1 below the two inputs to each mux correspond to the value of the select line that will cause that input to be provided to the output of that MUX.
+
+Note that only two of the sources are shown. Note also that none of the select bits are labeled.
+
+\textbf{Your task: complete the 8-to-1 mux.}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\twomux{m1}{1}{6}\twomux{m2}{2.6}{6}\twomux{m3}{4.2}{6}\twomux{m4}{5.8}{6}
+\twomux{m5}{1.8}{4}\twomux{m6}{5}{4}
+\twomux{m7}{3.4}{2}
+% top inputs
+\foreach \m in {m1,m2,m4}{
+  \draw (\m-i0) -- ++(0,0.5) node[above] {\underline{\hspace{0.8em}}};
+  \draw (\m-i1) -- ++(0,0.5) node[above] {\underline{\hspace{0.8em}}};}
+\draw (m3-i0) -- ++(0,0.5) node[above] {B};
+\draw (m3-i1) -- ++(0,0.5) node[above] {D};
+% top-row select
+\foreach \m in {m1,m2,m3}{\draw (\m-s) -- ++(0.2,0) |- (6.5,5.4);}
+\draw (m4-s) -- (7.4,6) node[right] {S[\ \,]};
+\draw (6.5,6) node[circ]{} -- (6.5,5.4);
+\foreach \m in {m2,m3}{\node[circ] at ($(\m-s)+(0.2,-0.6)$) {};}
+% top outputs to middle
+\draw (m1-o) -- ++(0,-0.75) -| (m5-i0);
+\draw (m2-o) -- ++(0,-0.75) -| (m5-i1);
+\draw (m3-o) -- ++(0,-0.75) -| (m6-i0);
+\draw (m4-o) -- ++(0,-0.75) -| (m6-i1);
+% middle select
+\draw (m6-s) -- (6.6,4) node[right] {S[\ \,]};
+\draw (5.75,4) node[circ]{} -- (5.75,3.35) -| ($(m5-s)+(0.2,0)$) -- (m5-s);
+% middle outputs to bottom
+\draw (m5-o) -- ++(0,-0.75) -| (m7-i0);
+\draw (m6-o) -- ++(0,-0.75) -| (m7-i1);
+% bottom
+\draw (m7-s) -- (4.8,2) node[right] {S[\ \,]};
+\draw (m7-o) -- ++(0,-0.6) node[below] {OUT};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{PART C: The Von Neumann Model (20 points)}
+
+For the following question, refer to the LC-3 Von Neumann Model below. The current PC and register file is provided, and the LC-3 computer is about to perform a FETCH.
+
+\begin{enumerate}[label=\textbf{C\arabic*}]
+\item
+\begin{examq}
+\textbf{(4 points)} The data in memory locations x3080, x3081 and x3082 are indicated in hexadecimal on the diagram. For each data word shown in memory, translate them into LC-3 assembly language.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|p{9cm}|}
+\hline
+Address & \centering\arraybackslash LC-3\\\hline
+x3080 & \\\hline
+x3081 & \\\hline
+x3082 & \\\hline
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(16 points)} In the diagram below, the LC-3 is about to start the instruction cycle for the instruction at x3080. Update the diagram to reflect the state of the machine after the execution of three full instruction cycles (before fetch the forth instruction). Clearly write the final values in the following components within the diagram below.
+\begin{enumerate}[label=\roman*)]
+\item (4 points) Register File
+\item (4 points) IR and PC
+\item (4 points) MAR and MDR
+\item (4 points) Memory
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% register file
+\node at (3.4,6.9) {Register File};
+\foreach \v [count=\i from 0] in {x008E,x1842,x098B,xFFF1,x4251,x5341,x0002,xD249}{
+  \draw (2.6,6.5-0.5*\i) rectangle (4.2,6.0-0.5*\i);
+  \node at (3.4,6.25-0.5*\i) {\v};
+  \node[left] at (2.6,6.25-0.5*\i) {R\i};}
+% MAR, MDR
+\node at (6.2,6.1) {MAR}; \draw (5.4,5.8) rectangle (7.0,5.1);
+\node at (6.2,4.4) {MDR}; \draw (5.4,4.1) rectangle (7.0,3.4);
+% PC, IR
+\node at (0.9,1.6) {PC}; \draw (0.2,1.3) rectangle (1.6,0.6); \node at (0.9,0.95) {x3080};
+\node at (3.0,1.6) {IR}; \draw (2.3,1.3) rectangle (3.7,0.6);
+% memory
+\node at (8.9,8.6) {Memory};
+\draw (8.2,8.3) rectangle (9.6,0.6);
+\foreach \a/\v [count=\i from 0] in {x3080/x1441,x3081/x5705,x3082/x7680,x3083/,x3084/,x3085/}{
+  \draw (8.2,6.0-0.4*\i) -- (9.6,6.0-0.4*\i);
+  \node at (8.9,5.8-0.4*\i) {\v};
+  \node[right] at (9.6,5.8-0.4*\i) {\a};}
+\draw (8.2,3.6) -- (9.6,3.6);
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+
+\section*{PART D: LC-3 Programming (16 points)}
+
+\begin{enumerate}[label=\textbf{D\arabic*}]
+\item
+\begin{examq}
+\textbf{(10 points)} The code below is an incomplete program to multiply two positive integers in R1 and R2 respectively. The result is written into R0. This code is missing the very first instruction in x3000 and part of the instruction in x3004. Provide these missing parts.
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+x3000 & \underline{\hspace{3.5cm}} & \underline{\hspace{2.2cm}}\\\hline
+x3001 & 0001 0010 0111 1111 & ADD R1,R1,\#-1\\\hline
+x3002 & 0000 1000 0000 0010 & BRn x3005\\\hline
+x3003 & 0001 0000 1000 0000 & ADD R0,R2,R0\\\hline
+x3004 & 0000 \underline{\hspace{0.8cm}} \underline{\hspace{0.5cm}}1 1111 & BR\underline{\hspace{0.6cm}} x3001\\\hline
+x3005 & 1111 0000 0010 0101 & HALT\\\hline
+\end{tabular}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+\textbf{(6 points)} Assuming the code above is completed to correctly calculate R1*R2, what function would be calculated if the instruction in x3003 were replaced with the following. Phrase your answer in terms of R1 and R2.
+\begin{enumerate}[label=\alph*)]
+\item ADD R0,R0,\#-1
+\item ADD R0,R0,R1
+\end{enumerate}
+\end{examq}
+\end{enumerate}
+\end{document}

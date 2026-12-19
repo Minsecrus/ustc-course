@@ -1,0 +1,183 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2012 年秋季学期力学期末试卷（A 卷）}
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（20 分）设质量分别为 $m_1$、$m_2$ 的两个质点相距 $l$，开始时均处于静止状态，其间仅有万有引力相互作用。
+
+（1）假设 $m_1$ 固定不动，$m_2$ 将要经过多长时间后与 $m_1$ 相碰。
+
+（2）假设 $m_1$ 也可动，两者将经过多少时间后相碰。
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）如图，质量为 $m$ 的长方形箱子放在光滑的水平地面上。箱内有一质量为 $m$ 的小滑块，滑块与箱底之间无摩擦。开始时箱子不动，滑块以恒定的速度 $v_0$ 从箱子的 A 壁向 B 壁处运动。然后与 B 壁碰撞。假定滑块与箱壁每碰撞一次，两者相对速度大小变为该次碰撞前相对速度的 $e$ 倍，$e=(1/2)^{1/4}$。
+
+（1）要使滑块与箱子这一系统的动能的总损耗不超过其初始动能的 $40\%$，滑块与箱壁最多可碰撞多少次？
+
+（2）从滑块开始运动到上述次数的碰撞期间，箱子的平均速度是多少？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[pattern=north east lines] (-0.2,-0.15) rectangle (6.8,0);
+\draw (-0.2,0) -- (6.8,0);
+\draw[thick] (0,0) rectangle (5.6,3.6);
+\node[right] at (0,2.0) {$A$};
+\node[left] at (5.6,1.8) {$B$};
+\draw (0,0) rectangle (0.8,0.65);
+\draw[-{Stealth},thick] (0.9,0.33) -- (1.6,0.33) node[right] {$v_0$};
+\node at (2.8,-0.6) {题 2 图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）一个有阻尼的弹簧振子系统，$m=1\,\mathrm{kg}$，$k=100\,\mathrm{N/m}$，处于临界阻尼情况，从 $t=0$ 时，$x_0=2.5\,\mathrm{cm}$，$\dot x=-30\,\mathrm{cm/s}$ 开始运动。问物体将于几秒后到达平衡位置？达到平衡位置后最远能移动多大距离？
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）一质量为 $m$，半径为 $R$ 的匀质圆柱体放置在与水平面成 $\theta$ 角的斜面上，如图所示。圆柱体和斜面之间的摩擦因数为 $\mu$，若要让圆柱体无滑动地沿斜面滚下来，问 $\theta$ 角的上限是多少。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) -- (6,0) -- (0,2.4) -- cycle;
+\coordinate (T) at (2.6,1.36);
+\coordinate (Oc) at ($(T)+(0.371*0.85,0.928*0.85)$);
+\draw (Oc) circle (0.85);
+\fill (Oc) circle (1.2pt);
+\draw (Oc) -- ++(0.75,0) node[midway,above] {\small $R$};
+\node at ($(Oc)+(-0.4,0.3)$) {\small $m$};
+\draw (5.2,0) arc[start angle=180,end angle=158.2,radius=0.8];
+\node at (4.9,0.18) {\small $\theta$};
+\node at (3,-0.6) {题 4 图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+
+\item
+\begin{examq}
+（20 分）地球到 $x$ 星的距离为 $l=6$ 光年，宇宙飞船相对地球的速率为 $v=0.6c$，航天员（设为 $K'$ 系）经过地球时和他在地球上的朋友（设为 $K$ 系）对好了钟 $t=t'=0$，航天员到达 $x$ 星时同时观察两个人的钟，直接观察自己的钟 $t'$，并用望远镜观察地球上朋友的钟，问 $t'$ 的读数和地球上朋友的钟的读数分别是多少？
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[-{Stealth}] (0,0) -- (8,0) node[below] {$K$ 系};
+\draw[-{Stealth}] (0,-1.4) -- (8,-1.4) node[below] {$K'$ 系};
+\draw (0.6,0.55) circle (0.55);
+\draw (0.05,0.55) -- (1.15,0.55) (0.6,0) -- (0.6,1.1);
+\draw (0.6,0.55) ellipse (0.25 and 0.55);
+\draw (0.6,0.55) ellipse (0.55 and 0.22);
+\node[below] at (0.6,0) {$O$};
+\node[align=center] at (0.6,1.75) {\small 地球\\[-2pt]\small $t=0$ 年};
+\draw (6.8,0.45) circle (0.45);
+\node[align=center] at (6.8,1.6) {\small X 星\\[-2pt]\small （距地球 6 光年）};
+\draw (0.2,-1.2) -- (1.6,-1.2) arc[start angle=90,end angle=-90,radius=0.2] -- (0.2,-1.6) -- (0,-1.75) -- (0.1,-1.4) -- (0,-1.05) -- cycle;
+\node[above] at (3.0,-1.15) {\small $v=0.6c$};
+\node[below] at (0.6,-1.7) {\small $t'=0$ 年};
+\node at (4,-2.5) {题 5 图};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\end{enumerate}
+\end{document}

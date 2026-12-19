@@ -1,0 +1,543 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\ExamHasAnswerstrue
+\begin{document}
+\ExamTitle{2021 年春季学期力学（B）期末试卷（A 卷）}
+
+\textbf{说明：}共八道大题。本次考试允许携带一张写满笔记的 A4 纸，但不允许使用包括计算器在内的所有电子产品。
+
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{examq}
+（10 分）古人为了表示生潮的时刻，把发生在早晨的涨潮叫潮，发生在晚上的涨潮叫汐。请利用本课程的知识简要解释为什么一天内出现两次涨潮。
+\end{examq}
+\begin{examans}
+\textcolor{red}{本答案只做参考，如果有使用不同方法解题，也可以类似地按步骤给分。}
+
+地球潮汐现象由地球运动时受太阳和月球的引力引起，其中月球的作用占主导地位。在相对地球静止的参考系中，地球上海水受月球引力和地球绕月球转动非惯性参考系中的惯性离心力双重作用。（5 分）
+
+其中惯性离心力如图所示红线所示，在地球任意位置都是不变的，它大小由地球质心与月球的距离所决定，在地球质心处与月球引力正好抵消。而当海水靠近月球时（图中 D 位置），月球引力大小超过惯性离心力，海水出现一次涨潮。而海水在背离月球位置（图中 B 位置），惯性离心力大小超过月球引力，海水也会出现一次涨潮。（5 分）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[gray!25] (0,0) ellipse (1.6 and 1.05);
+\draw[dashed] (0,0) ellipse (1.6 and 1.05);
+\shade[ball color=gray!8] (0,0) circle (1);
+\draw (0,0) circle (1);
+\draw[red,very thick,-{Stealth}] (-1.05,0) -- (-1.75,0);
+\draw[gray!60!black,thick,-{Stealth}] (-1.05,0) -- (-0.75,0);
+\draw[red,very thick,-{Stealth}] (0,0) -- (-0.7,0);
+\draw[gray!60!black,thick,-{Stealth}] (0,0) -- (0.7,0);
+\draw[red,very thick,-{Stealth}] (1.05,0) -- (0.35,0);
+\draw[gray!60!black,thick,-{Stealth}] (1.05,0) -- (2.4,0);
+\node[above] at (0,1.05) {C};
+\node[below] at (0,-1.05) {A};
+\node at (0,-1.75) {地球};
+\node[below left] at (-1.45,0) {B};
+\node[above right] at (1.5,0) {D};
+\shade[ball color=gray!40] (5,0) circle (0.3);
+\node at (5,-0.75) {月亮};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）曲柄 $OA=r$，绕定轴 $O$ 以匀角速度 $\omega$ 转动，连杆 $AB$ 用铰链与曲柄端点 $A$ 连接，并可在具有铰链的滑套 $N$ 内滑动。当 $\varphi=0$ 时，$A$ 端位于滑套 $N$ 处。已知 $AB=L>2r$，求当 $\varphi=0$ 时，连杆上 $B$ 点的速度，加速度的大小，切向加速度，法向加速度和轨道的曲率半径。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (O) at (0,0);
+\coordinate (A) at (60:1.5);
+\coordinate (N) at (1.5,0);
+\coordinate (B) at ($(A)!3.6cm!(N)$);
+\draw[dashed] (O) circle (1.5);
+\draw[dashed] (O) -- (N);
+\draw[line width=4pt,gray!50] (O) -- (A);
+\draw (O) -- (A);
+\draw[line width=3pt,gray!50] (A) -- (B);
+\draw (A) -- (B);
+\draw[fill=white,rotate around={-60:(N)}] ($(N)+(-0.35,-0.14)$) rectangle ($(N)+(0.35,0.14)$);
+\draw[fill=white] (N) circle (2pt);
+\draw (-0.18,-0.3) -- (0,0) -- (0.18,-0.3);
+\draw (-0.3,-0.3) -- (0.3,-0.3);
+\fill[pattern=north east lines] (-0.3,-0.45) rectangle (0.3,-0.3);
+\draw[fill=white] (O) circle (2.5pt);
+\draw[fill=white] (A) circle (2.5pt);
+\draw (0.4,0) arc (0:60:0.4);
+\node at (30:0.62) {$\varphi$};
+\draw[-{Stealth}] (80:1.05) arc (80:115:1.05);
+\node at (100:1.3) {$\omega$};
+\node[left] at ($(O)!0.55!(A)+(-0.1,0.05)$) {$r$};
+\node[left] at (-0.05,0.12) {$O$};
+\node[above] at ($(A)+(0,0.08)$) {$A$};
+\node[right] at ($(N)+(0.3,0.15)$) {$N$};
+\node[right] at (B) {$B$};
+\draw ($(A)+(30:0.15)$) -- ($(A)+(30:1.15)$);
+\draw ($(B)+(30:0.15)$) -- ($(B)+(30:1.15)$);
+\draw[{Stealth}-{Stealth}] ($(A)+(30:1.0)$) -- ($(B)+(30:1.0)$) node[midway,right] {$L$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+取直角坐标 $Oxy$，$x$ 轴沿 $ON$ 方向，$y$ 轴竖直向上。则 $B$ 点坐标为
+\begin{gather*}
+x=r\cos\varphi+l\cos\Bigl(\frac{\pi}{2}-\frac{\varphi}{2}\Bigr)=r\cos\varphi+l\sin\frac{\varphi}{2},\\
+y=r\sin\varphi-l\sin\Bigl(\frac{\pi}{2}-\frac{\varphi}{2}\Bigr)=r\sin\varphi-l\cos\frac{\varphi}{2},\\
+\dot x=-r\sin\varphi\,\dot\varphi-l\cos\frac{\varphi}{2}\,\frac{\dot\varphi}{2}=-r\omega\sin\varphi+\frac12 l\omega\cos\frac{\varphi}{2},\\
+\dot y=r\omega\cos\varphi+\frac12 l\omega\sin\frac{\varphi}{2},
+\end{gather*}
+\ExamErrata{中间一步 $l\cos\frac{\varphi}{2}\,\frac{\dot\varphi}{2}$ 前应为“$+$”号，与最右端结果一致；解答中 $l$ 即题中的 $L$}
+\[
+v=\sqrt{\dot x^2+\dot y^2}=\Bigl[(r\omega)^2+\Bigl(\frac12 l\omega\Bigr)^2-rl\omega^2\sin\frac{\varphi}{2}\Bigr]^{1/2}\tag*{（2 分）}
+\]
+\begin{gather*}
+\ddot x=-r\omega^2\cos\varphi-\frac14 l\omega^2\sin\frac{\varphi}{2},\\
+\ddot y=-r\omega^2\sin\varphi+\frac14 l\omega^2\cos\frac{\varphi}{2},
+\end{gather*}
+\[
+a=\sqrt{\ddot x^2+\ddot y^2}=\Bigl[(r\omega^2)^2+\Bigl(\frac14 l\omega^2\Bigr)^2-\frac12 rl\omega^4\sin\frac{\varphi}{2}\Bigr]^{1/2}\tag*{（2 分）}
+\]
+\[
+a_\tau=\frac{\mathrm{d}v}{\mathrm{d}t}=\frac{1}{2v}\frac{\mathrm{d}v^2}{\mathrm{d}t}=-\frac{1}{4v}rl\omega^3\cos\frac{\varphi}{2}\tag*{（2 分）}
+\]
+$\varphi=0$ 时：
+\begin{align*}
+v&=\omega\Bigl(r^2+\frac14 l^2\Bigr)^{1/2} \tag*{（1 分）}\\
+a&=\omega^2\Bigl(r^2+\frac{1}{16}l^2\Bigr)^{1/2}=\frac14\omega^2(16r^2+l^2)^{1/2} \tag*{（1 分）}\\
+a_\tau&=-\frac{1}{4\omega\bigl(r^2+\frac14 l^2\bigr)^{1/2}}rl\omega^3=-\frac{rl\omega^2}{2(4r^2+l^2)^{1/2}} \tag*{（1 分）}\\
+a_n&=(a^2-a_\tau^2)^{1/2}=\frac{8r^2+l^2}{4(4r^2+l^2)^{1/2}}\omega^2 \tag*{（1 分）}\\
+\rho&=\frac{v^2}{a_n}=\frac{(4r^2+l^2)^{3/2}}{8r^2+l^2} \tag*{（2 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（10 分）竖直发射一火箭，已知火箭初始质量 $m_0$，燃料相对火箭喷射速率 $u$，重力加速度为 $g$。
+\begin{enumerate}[label=（\arabic*）]
+\item 若火箭燃料质量变化率为一常数 $m_1$（kg/s），求火箭速度与时间关系。
+\item 若火箭以等加速度 $a$ 飞行，求火箭质量与时间变化关系。
+\end{enumerate}
+\end{examq}
+\begin{examans}
+（1）由动量定理可得
+\[
+m\frac{\mathrm{d}v}{\mathrm{d}t}+u\frac{\mathrm{d}m}{\mathrm{d}t}=-mg
+\]
+代入 $m=m_0-m_1t$，
+\[
+\mathrm{d}v=-\frac{m_1u}{m_0-m_1t}\mathrm{d}t-g\mathrm{d}t \tag*{（3 分）}
+\]
+\ExamErrata{按上式代入应为 $\mathrm{d}v=\frac{m_1u}{m_0-m_1t}\mathrm{d}t-g\mathrm{d}t$，与下面的积分结果一致}
+
+两侧积分，由初始条件 $t=0$ 时，$m=m_0$，
+\[
+v=u\ln\frac{m_0}{m_0-m_1t}-gt \tag*{（2 分）}
+\]
+（2）同样由动量定理 $\dfrac{\mathrm{d}p}{\mathrm{d}t}=F$，
+\[
+m\frac{\mathrm{d}v}{\mathrm{d}t}+u\frac{\mathrm{d}m}{\mathrm{d}t}=-mg
+\]
+代入 $\dfrac{\mathrm{d}v}{\mathrm{d}t}=a$，
+\[
+m(a+g)=-u\frac{\mathrm{d}m}{\mathrm{d}t}\quad\Rightarrow\quad\frac{a+g}{u}\mathrm{d}t=-\frac{\mathrm{d}m}{m} \tag*{（3 分）}
+\]
+两侧积分，由初始条件 $t=0$ 时，$m=m_0$，
+\[
+m=m_0\e^{-\frac{(a+g)}{u}t} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）如图所示，初始时刻飞船绕某星球（$O$ 点）作半径为 $R_0$，速率为 $v_0$ 的圆周运动。在运动到 $A$ 点时，飞船开始加速，轨道变成远端过 $B$ 点的椭圆，其中 $BO=3R_0$。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 加速后，飞船在 $A$ 点的速率变为多少？
+\item 新轨道上的运动周期是多少？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[-{Stealth}] (-4.6,0) -- (2.2,0);
+\draw[-{Stealth}] (0,-2.5) -- (0,2.7);
+\draw (0,0) circle (1.3);
+\draw[dashed] (-1.3,0) ellipse (2.6 and 2.25);
+\node[above left] at (0,0) {$O$};
+\node[above left] at (1.3,0) {$A$};
+\node[above left] at (-3.9,0) {$B$};
+\draw[-{Stealth},thick] (1.3,0) -- (1.3,1.0) node[right] {$v_0$};
+\draw (-3.9,-0.1) -- (-3.9,-0.8);
+\draw (1.3,-0.1) -- (1.3,-0.8);
+\draw[{Stealth}-{Stealth}] (-3.9,-0.6) -- (0,-0.6) node[midway,below] {$3R_0$};
+\draw[{Stealth}-{Stealth}] (0,-0.6) -- (1.3,-0.6) node[midway,below] {$R_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由有效势能的分析可知，对椭圆轨道和圆轨道，其轨迹的长轴的两个端点到轨道的一个焦点的距离满足：
+\[
+r_1+r_2=-\frac{GMm}{E} \tag*{（2 分）}
+\]
+这里 $E$ 是总能量：$E=-\dfrac{GMm}{R}+\dfrac12 mv^2$，所以加速后的能量是加速前的能量 $1/2$（因为总能量为负）。
+
+初始时刻，在 $A$ 点：
+\[
+E_0=-\frac{GMm}{R_0}+\frac12 mv_0^2=-\frac12 mv_0^2 \tag*{（2 分）}
+\]
+加速后瞬间，在 $A$ 点：
+\[
+E_1=-\frac{GMm}{R_0}+\frac12 mv_1^2=-\frac12 mv_0^2\times\frac12=-\frac14 mv_0^2 \tag*{（2 分）}
+\]
+从而得：
+\[
+v_1=\sqrt{\frac32}\,v_0 \tag*{（1 分）}
+\]
+（2）根据开普勒第三定律，有：
+\[
+\frac{T_0^2}{R_0^3}=\frac{T_1^2}{R_1^3} \tag*{（3 分）}
+\]
+这里 $R_1$ 为椭圆轨道的半长轴，根据题中的条件有：$R_1=2R_0$。这样，可得
+\[
+T_1=2\sqrt2\,T_0=2\sqrt2\,\frac{2\pi R_0}{v_0} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（12 分）两个半径均为 $R$，质量分别为 $3m$ 和 $m$ 的圆盘 A、B 均在同一轴上，均可绕轴无摩擦地旋转。A 盘的初始角速度为 $\omega_0$，B 盘开始时静止，现将上盘放下，使两盘互相接触。若两盘间的摩擦系数为 $\mu$，试问：
+\begin{enumerate}[label=（\arabic*）]
+\item 经过多少时间两盘以相同角速度旋转？
+\item 它们共同旋转的角速度为多大？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\fill[gray!70] (-0.07,-0.75) rectangle (0.07,-1.7);
+\draw[fill=white] (0,-0.3) ellipse (1.6 and 0.5);
+\draw[fill=white] (0,0.4) ellipse (1.6 and 0.5);
+\fill[gray!70] (-0.07,0.4) rectangle (0.07,1.5);
+\node at (-2.0,0.4) {A};
+\node at (-1.0,0.45) {$3m$};
+\node at (-2.0,-0.35) {B};
+\node at (-1.0,-0.4) {$m$};
+\draw[thick,-{Stealth}] (1.75,0.1) arc (-40:40:0.4);
+\node at (2.35,0.35) {$\omega_0$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+上盘与下盘间的摩擦力矩改变两圆盘角动量。根据摩擦力的方向和与转轴中心的位置，可以确定，圆盘 A 上任意微元产生的力矩都是沿着转轴方向。
+
+考虑圆盘 A 上离转轴距离为 $r\to r+\mathrm{d}r$ 间的微元对圆盘 B 产生的摩擦力矩
+\[
+\mathrm{d}M=r\,\mathrm{d}f=r\times\mu g\,\mathrm{d}m=r\times\mu g\times\frac{3m}{\pi R^2}2\pi r\,\mathrm{d}r \tag*{（2 分）}
+\]
+积分得到圆盘 A 对圆盘 B 产生的总力矩为
+\[
+M=\int_0^R\frac{6\mu mg}{R^2}r^2\,\mathrm{d}r=2\mu mgR \tag*{（2 分）}
+\]
+\begin{align*}
+&\text{圆盘 A 的转动：}I_A(\omega-\omega_0)=-M\Delta t \tag*{（2 分）}\\
+&\text{圆盘 B 的转动：}I_B(\omega-0)=M\Delta t \tag*{（2 分）}\\
+&\text{其中}\quad I_A=\frac32 mR^2,\ I_B=\frac12 mR^2 \tag*{（2 分）}
+\end{align*}
+解得：
+\[
+\omega=\frac34\omega_0,\quad \Delta t=\frac{3\omega_0R}{16\mu g} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（13 分）一半径为 $R$ 的匀质实心圆球从静止开始沿一倾角为 $\theta$ 粗糙斜面纯滚动而下，球从上端滚到下端球心高度相差为 $h$，求：
+\begin{enumerate}[label=（\arabic*）]
+\item 小球转动角加速度；
+\item 小球滚到下端时质心的速度。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\def\th{25}
+\draw (0,0) -- (5.8,0);
+\draw (0,0) -- (\th:5.3);
+\coordinate (C1) at ($(\th:1.4)+(\th+90:0.55)$);
+\coordinate (C2) at ($(\th:3.9)+(\th+90:0.55)$);
+\draw[thick] (C1) circle (0.55);
+\draw[thick] (C2) circle (0.55);
+\draw[-{Stealth}] ($(C2)+(60:0.7)$) arc (60:130:0.7);
+\draw[dashed] (C1) -- (C1 -| 6.3,0);
+\draw[dashed] (C2) -- (C2 -| 6.3,0);
+\draw[-{Stealth}] ($(C2 -| 6.0,0)+(0,0.9)$) -- (C2 -| 6.0,0);
+\draw[-{Stealth}] ($(C1 -| 6.0,0)+(0,-0.9)$) -- (C1 -| 6.0,0);
+\node at ($(C1 -| 6.0,0)!0.5!(C2 -| 6.0,0)$) {$h$};
+\draw (0.8,0) arc (0:\th:0.8);
+\node at (\th/2:1.1) {$\theta$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\begin{center}
+\begin{tikzpicture}
+\def\th{20}
+\draw (0,0) -- (4.2,0);
+\draw (0,0) -- (\th:4.4);
+\coordinate (P) at (\th:2.8);
+\coordinate (C) at ($(P)+(\th+90:0.5)$);
+\draw[thick] (C) circle (0.5);
+\draw[-{Stealth}] ($(C)+(40:0.65)$) arc (40:140:0.65);
+\node at ($(C)+(0,0.95)$) {$\omega$};
+\draw[-{Stealth},thick,green!50!black] (P) -- ($(P)+(\th:0.6)$) node[below right] {$f$};
+\draw[-{Stealth},thick] (C) -- ($(C)+(0,-1.0)$) node[below] {$mg$};
+\draw[-{Stealth}] (\th:1.9) ++(\th+90:0.35) -- ++(\th+180:0.9) node[above left] {$x$};
+\draw (0.6,0) arc (0:\th:0.6);
+\node at (\th/2:0.85) {$\theta$};
+\end{tikzpicture}
+\end{center}
+（1）沿 $x$ 方向的力：重力分量，摩擦力
+\[
+mg\sin\theta-f=ma_c \tag*{（1 分）}
+\]
+对质心的力矩：摩擦力矩
+\[
+fR=I_c\alpha \tag*{（2 分）}
+\]
+\[
+I_c=\frac25 mR^2 \tag*{（1 分）}
+\]
+纯滚动条件：$a_c=R\alpha$。（2 分）
+
+得：
+\[
+a_c=\frac57 g\sin\theta \tag*{（1 分）}
+\]
+（2）纯滚动静摩擦力不做功，机械能守恒：
+\[
+mgh=\frac12 mv_c^2+\frac12 I_c\omega^2 \tag*{（2 分）}
+\]
+纯滚动条件 $v_c=R\omega$。（2 分）
+
+得
+\[
+v_c=\sqrt{\frac{10}{7}gh} \tag*{（2 分）}
+\]
+\end{examans}
+
+\item
+\begin{examq}
+（15 分）质量为 $m$ 的重物悬挂在弹性系数为 $k$ 的弹簧下端，平衡于 $O$ 点。从 $t=0$ 开始，弹簧端 $O'$ 以 $x'=a\sin\omega t$ 作上下振动。设系统的阻尼因数 $\beta$ 小于系统的本征频率 $\omega_0=(k/m)^{1/2}$，求重物在任意 $t>0$ 时刻的位置 $x(t)$ 的具体表达式。
+\begin{center}
+\begin{tikzpicture}
+\fill (0,3) circle (1.5pt);
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=3.5pt}] (0,3) -- (0,1.25);
+\draw (0,1.25) -- (0,1.2);
+\draw (-0.25,0.7) rectangle (0.25,1.2);
+\node[left] at (-0.25,0.95) {$m$};
+\node[left] at (-0.12,2.1) {$k$};
+\fill (0.9,3) circle (1.5pt) node[right] {$O'$};
+\draw[-{Stealth}] (0.9,3) -- (0.9,-0.2) node[right] {$x$};
+\draw (0.8,0.95) -- (0.9,0.95);
+\node[right] at (0.95,0.95) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+\textcolor{red}{\textbf{本题重点在于驱动力形式是 $\sin\omega t$，而不是通常课堂讲的 $\cos\omega t$。}}
+
+系统运动满足阻尼振子模型：
+\[
+m\ddot x+h\dot x=k(x'-x)
+\]
+代入 $x'$ 的运动条件有：
+\[
+m\ddot x+h\dot x+kx=ka\sin(\omega t)
+\]
+阻尼因数 $\beta=h/2m$，弹簧的本征频率 $\omega_0=(k/m)^{1/2}$，方程变为：
+\[
+\ddot x+2\beta\dot x+\omega_0^2x=a\omega_0^2\sin(\omega t) \tag*{（4 分）}
+\]
+方程的通解为：
+\[
+x(t)=A_0\e^{-\beta t}\cos(\omega_ft+\varphi_f)+B\sin(\omega t-\varphi) \tag*{（4 分）}
+\]
+这里
+\begin{align*}
+\omega_f&=\sqrt{\omega_0^2-\beta^2} \tag*{（1 分）}\\
+B&=\frac{a\omega_0^2}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}} \tag*{（1 分）}\\
+\tan\varphi&=\frac{2\beta\omega}{\omega_0^2-\omega^2} \tag*{（1 分）}
+\end{align*}
+由初始条件 $t=0$，$x=0$，$v=0$ 得：
+\begin{gather*}
+A_0\cos(\varphi_f)-B\sin(\varphi)=0,\\
+-\beta A_0\cos(\varphi_f)-\omega_fA_0\sin(\varphi_f)+B\omega\cos(\varphi)=0,
+\end{gather*}
+从而得：
+\begin{align*}
+A_0&=B\sqrt{\sin^2\varphi+\Bigl(\frac{\omega\cos(\varphi)-\beta\sin(\varphi)}{\omega_f}\Bigr)^2} \tag*{（2 分）}\\
+\tan\varphi_f&=\frac{\omega\cos\varphi-\beta\sin\varphi}{\omega_f\sin\varphi} \tag*{（2 分）}
+\end{align*}
+\end{examans}
+
+\item
+\begin{examq}
+（16 分）如图所示一拉直绳子左端固定于墙上，绳子的简谐波自 $x$ 轴正方向远处沿 $x$ 轴负方向入射而来。入射波在坐标原点 $O$ 的振动为 $\xi_0=A\cos\omega t\,(\mathrm{m})$，$O$ 点与墙相距 $\frac54\lambda\,(\mathrm{m})$，其中 $\lambda$ 为入射波的波长。入射波遇绳子固定于墙的端点将发生反射，反射波的振幅仍为 $A\,(\mathrm{m})$，角频率仍为 $\omega\,(\mathrm{rad\cdot s^{-1}})$，波长仍为 $\lambda\,(\mathrm{m})$，但相位有 $\pi$ 突变，使绳子固定端合振动为 0。求：
+\begin{enumerate}[label=（\arabic*）]
+\item 入射波的波方程；
+\item 反射波的波方程；
+\item 叠加后的波方程，并画出其波形曲线。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\fill[pattern=north east lines] (-0.25,-0.8) rectangle (0,0.8);
+\draw[thick] (0,-0.8) -- (0,0.8);
+\node[left] at (-0.3,0) {墙};
+\draw[-{Stealth}] (0,0) -- (5,0) node[below] {$x$};
+\fill (2.2,0) circle (1.5pt) node[below] {$O$};
+\node[above] at (1.1,0) {$\frac54\lambda$};
+\end{tikzpicture}
+\end{center}
+\end{examq}
+\begin{examans}
+（1）由已知的入射波在原点 $O$ 的振动，可得左行的入射波为
+\[
+\xi_{\mathrm{IN}}=A\cos\Bigl(\omega t+\frac{2\pi}{\lambda}x\Bigr)\ (\mathrm{m}) \tag*{（2 分）}
+\]
+（2）传播到反射点的相位为
+\[
+\omega t-\frac{2\pi}{\lambda}\cdot\frac54\lambda=\omega t-\frac52\pi \tag*{（2 分）}
+\]
+反射后相位有 $\pi$ 突变，故反射波在反射点的相位为 $\omega t-\frac72\pi$，在 $O$ 点的相位又比反射点的相位落后 $\frac52\pi$，故反射波在 $O$ 点的相位为
+\[
+\omega t-\frac72\pi-\frac52\pi=\omega t-6\pi \tag*{（2 分）}
+\]
+据此，反射波的数学表达式为
+\[
+\xi_{\mathrm{OUT}}=A\cos\Bigl(\omega t-\frac{2\pi}{\lambda}x-6\pi\Bigr)\ (\mathrm{m})
+\]
+或等效地改述成
+\[
+\xi_{\mathrm{OUT}}=A\cos\Bigl(\omega t-\frac{2\pi}{\lambda}x\Bigr)\ (\mathrm{m}) \tag*{（2 分）}
+\]
+（3）绳中的合成波为
+\[
+\xi=\xi_{\mathrm{IN}}+\xi_{\mathrm{OUT}}=2A\cos\Bigl(\frac{2\pi}{\lambda}x\Bigr)\cos\omega t\ (\mathrm{m}) \tag*{（2 分）}
+\]
+此即为驻波方程。当 $\frac{2\pi}{\lambda}x=(2k+1)\frac{\pi}{2}$，$k=0,\pm1,\pm2,\cdots$ 时振幅为 0，对应波节，波节的位置可表述为
+\[
+x=\Bigl(k+\frac12\Bigr)\frac{\lambda}{2}\ (\mathrm{m}),\quad k=0,\pm1,\pm2,\cdots \tag*{（2 分）}
+\]
+类似地可导得振幅最大的各点，即波腹的位置为
+\[
+x=k\frac{\lambda}{2}\ (\mathrm{m}),\quad k=0,\pm1,\pm2,\cdots \tag*{（2 分）}
+\]
+驻波波形解图见下图：（2 分）
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[pattern=north east lines] (-2.75,-0.9) rectangle (-2.5,0.9);
+\draw[thick] (-2.5,-0.9) -- (-2.5,0.9);
+\node[left] at (-2.8,0.3) {墙};
+\draw[-{Stealth}] (-2.5,0) -- (3.0,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-0.9) -- (0,1.0) node[right] {$\xi$};
+\draw[domain=-2.5:2.5,samples=120] plot (\x,{0.6*cos(180*\x)});
+\draw[dashed,domain=-2.5:2.5,samples=120] plot (\x,{-0.6*cos(180*\x)});
+\node[left] at (0,0.75) {$A$};
+\node[left] at (0,-0.6) {$-A$};
+\foreach \p/\l in {-2/{-\lambda},-1/{-\lambda/2},1/{\lambda/2},2/{\lambda}}
+  \node[below] at (\p,-0.65) {$\l$};
+\end{tikzpicture}
+\end{center}
+\end{examans}
+\end{enumerate}
+\end{document}
