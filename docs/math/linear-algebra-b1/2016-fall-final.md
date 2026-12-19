@@ -1,0 +1,122 @@
+---
+title: "2016 年秋季学期线性代数 B1 期末试卷"
+---
+
+# 2016 年秋季学期线性代数 B1 期末试卷
+
+<div class="exam-links">
+
+**试题** / [答案](/math/linear-algebra-b1/2016-fall-final-answers) / [试题+答案](/math/linear-algebra-b1/2016-fall-final-with-answers) · [下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-final/2016-fall-final.tex)
+
+</div>
+
+<div class="exam-body" v-pre>
+<h2 class="unnumbered" id="一填空题5-分-times-5-20-分原文如此">一、填空题（5 分 <span class="tex-math">\times</span> 5 = 20 分）（原文如此）</h2>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>若 <span class="tex-math tex-display">\begin{cases}
+x_1 - 2x_2 + x_3 - x_4 = 1, \\
+x_1 - x_2 + x_3 + x_4 = 2, \\
+3x_1 - 4x_2 + 3x_3 + x_4 = t
+\end{cases}</span> 有解，则参数 <span class="tex-math">t = \underline{\hspace{2cm}}</span>．</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>若向量 <span class="tex-math">\alpha_1 = (1, 1, 1),\, \alpha_2 = (1, 2, 3),\, \alpha_3 = (2, 3, t)</span> 生成的 <span class="tex-math">\mathbb{R}^3</span> 中的 <span class="tex-math">2</span> 维子空间，则参数 <span class="tex-math">t = \underline{\hspace{2cm}}</span>．</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A = \begin{pmatrix} 1 &amp; 2 &amp; 2 \\ 2 &amp; 1 &amp; 2 \\ 2 &amp; 2 &amp; 1 \end{pmatrix}</span>，则 <span class="tex-math">A</span> 的相合规范型为 <span class="blank"></span>．</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>二次曲面方程 <span class="tex-math">2x^2 - 3y^2 - 3z^2 - 2yz - 5 = 0</span> 表示的曲面类型是 <span class="blank"></span>．</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>实二次型 <span class="tex-math">Q(x, y, z) = x^2 + y^2 + 3z^2 + 2txy + 2txz + 2yz</span> 为正定当且仅当参数 <span class="tex-math">t</span> 满足 <span class="blank"></span>．</p>
+</dd>
+</dl>
+</div>
+
+## 二、判断题（每题 5 分，共 25 分）
+
+<div class="exam-body" v-pre>
+<dl class="exam-list">
+<dt><span>1.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶方阵，则 <span class="tex-math">\operatorname{rank}A = \operatorname{rank}A^2</span>．</p>
+</dd>
+<dt><span>2.</span></dt>
+<dd>
+<p>若 <span class="tex-math">0</span> 是矩阵 <span class="tex-math">A</span> 的特征值，则 <span class="tex-math">A</span> 一定是奇异矩阵．</p>
+</dd>
+<dt><span>3.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶方阵，若对任意 <span class="tex-math">n</span> 维列向量 <span class="tex-math">x</span> 都有 <span class="tex-math">x^T Ax = 0</span>，则 <span class="tex-math">A</span> 为反对称方阵．</p>
+</dd>
+<dt><span>4.</span></dt>
+<dd>
+<p>若 <span class="tex-math">A, B</span> 是 <span class="tex-math">n</span> 阶正定矩阵，则 <span class="tex-math">AB</span> 也是 <span class="tex-math">n</span> 阶正定矩阵．</p>
+</dd>
+<dt><span>5.</span></dt>
+<dd>
+<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶方阵，则 <span class="tex-math">A</span> 是正交矩阵当且仅当 <span class="tex-math">A</span> 的 <span class="tex-math">n</span> 个行向量组成的 <span class="tex-math">n</span> 维实数组空间的标准正交基（原文如此）．</p>
+</dd>
+</dl>
+</div>
+
+## 三、（14 分）
+
+<div class="exam-body" v-pre>
+<p>在 <span class="tex-math">\mathbb{R}^3</span> 中定义线性变换 <span class="tex-math">\mathcal{A}(x, y, z) = (x + 2y,\, x - 3z,\, 2y - z)</span>．</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求 <span class="tex-math">\mathcal{A}</span> 在基 <span class="tex-math">\alpha_1 = (1, 0, 0),\, \alpha_2 = (1, 1, 0),\, \alpha_3 = (1, 1, 1)</span> 下的表示矩阵．</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>是否存在基 <span class="tex-math">\beta_1, \beta_2, \beta_3</span>，使得 <span class="tex-math">\mathcal{A}</span> 在该基下的表示矩阵为 <span class="tex-math">\begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 3 \\ -1 &amp; 0 &amp; 1 \end{pmatrix}</span>．</p>
+</dd>
+</dl>
+</div>
+
+## 四、（14 分）
+
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">V = \{f(x) = a_0 + a_1 x + a_2 x^2\}</span> 为次数不超过 <span class="tex-math">2</span> 的实系数多项式构成的线性空间．</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>证明：<span class="tex-math">(f(x), g(x)) = f(0)g(0) + f(1)g(1) + f(2)g(2)</span> 定义了 <span class="tex-math">V</span> 上的一个内积．</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>应用 Schmidt 正交化方法将向量值（原文如此） <span class="tex-math">\{1, x\}</span> 改造成相对 (1) 中所定义内积的标准正交向量组．</p>
+</dd>
+</dl>
+</div>
+
+## 五、（14 分）
+
+<div class="exam-body" v-pre>
+<p>设 <span class="tex-math">M</span> 是 <span class="tex-math">2n</span> 阶方阵 <span class="tex-math">\begin{pmatrix} I &amp; A \\ A &amp; I \end{pmatrix}</span>，其中 <span class="tex-math">A</span> 是满足 <span class="tex-math">A^2 = I</span> 的 <span class="tex-math">n</span> 阶对称实方阵．</p>
+<dl class="exam-list">
+<dt><span>(1)</span></dt>
+<dd>
+<p>求矩阵 <span class="tex-math">M</span> 的所有特征值；</p>
+</dd>
+<dt><span>(2)</span></dt>
+<dd>
+<p>可逆矩阵 <span class="tex-math">P</span>（原文如此），使得 <span class="tex-math">P^{-1} MP</span> 为对角矩阵．</p>
+</dd>
+</dl>
+</div>
+
+## 六、（8 分）
+
+<div class="exam-body" v-pre>
+<p>假设 <span class="tex-math">A</span> 和 <span class="tex-math">B</span> 都是 <span class="tex-math">n</span> 阶正定矩阵．证明：<span class="tex-math">\det A \cdot \det B \leqslant \left(\dfrac{1}{n}\operatorname{tr} AB\right)^n</span>．</p>
+</div>
