@@ -11,7 +11,7 @@ title: "2010 年春季学期光学（乙型）期末试卷参考解答"
 </div>
 
 <div class="exam-body" v-pre>
-<p><span>（注：原卷含部分重复题号与同题变体，以下按原顺序保留全部题目与题号。）</span></p>
+<p><span class="exam-note">（注：原卷含部分重复题号与同题变体，以下按原顺序保留全部题目与题号）</span></p>
 <h2 class="unnumbered" id="一选择或填空题共-30-分每题-3-分">一、选择或填空题（共 <span class="tex-math">30</span> 分，每题 <span class="tex-math">3</span> 分）</h2>
 <dl class="exam-list">
 <dt><span>1、</span></dt>
@@ -134,7 +134,7 @@ title: "2010 年春季学期光学（乙型）期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>1、</span></dt>
 <dd>
-<p>（原卷未附解答）</p>
+<p><span class="exam-note">（注：原卷未附解答）</span></p>
 </dd>
 <dt><span>1、</span></dt>
 <dd>
@@ -147,7 +147,7 @@ title: "2010 年春季学期光学（乙型）期末试卷参考解答"
 </dd>
 <dt><span>2、</span></dt>
 <dd>
-<p>（原卷未附解答）</p>
+<p><span class="exam-note">（注：原卷未附解答）</span></p>
 </dd>
 <dt><span>3、</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2011-spring-final) / **答案** / [试题+答案](/math/probability-and-statistics/2011-spring-final-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
+[试题](/math/probability-and-statistics/2011-spring-final) / **答案** / [试题+答案](/math/probability-and-statistics/2011-spring-final-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
 
 </div>
 
@@ -90,7 +90,7 @@ E\widehat{\sigma^2}&amp;=\frac1n\sum_i E(y_i-a_i\hat{\mu})^2=\frac1n\sum_i E\big
 <dd>
 <p>记 <span class="tex-math">X_i,Y_j</span> 分别为甲企业和乙企业的样本，则由 <span class="tex-math">\bar{X}=1081.429</span>，<span class="tex-math">S_X^2=129447.6</span>，<span class="tex-math">\bar{Y}=1456.25</span>，<span class="tex-math">S_Y^2=181026.8</span>，有</p>
 <p>（1）假设可以表述为 <span class="tex-math">H_0:\sigma_1^2=\sigma_2^2\leftrightarrow H_1:\sigma_1^2\neq\sigma_2^2</span>。检验统计量 <span class="tex-math">0.175=F_{0.975}(6,7)&lt;T=\dfrac{S_X^2}{S_Y^2}=0.7151&lt;F_{0.025}(6,7)=5.119</span>，故没有足够的理由认为两家企业工人工资方差不同。</p>
-<p>（2）由 (1) 的结果，可以认为两组样本方差是相同的，故对假设 <span class="tex-math">H_0:\mu_1\geq\mu_2\leftrightarrow H_1:\mu_1&lt;\mu_2</span>，检验统计量 <span class="tex-math tex-display">T=\frac{\bar{X}-\bar{Y}}{\sqrt{\frac{15}{728}\bigl(6S_X^2+7S_Y^2\bigr)}}=-1.8265&lt;t_{0.05}(13)=1.771\text{（原文如此）}</span> 所以拒绝零假设，故有充足的理由认为甲企业的平均工资低于乙企业的平均工资。</p>
+<p>（2）由 (1) 的结果，可以认为两组样本方差是相同的，故对假设 <span class="tex-math">H_0:\mu_1\geq\mu_2\leftrightarrow H_1:\mu_1&lt;\mu_2</span>，检验统计量 <span class="tex-math tex-display">T=\frac{\bar{X}-\bar{Y}}{\sqrt{\frac{15}{728}\bigl(6S_X^2+7S_Y^2\bigr)}}=-1.8265&lt;t_{0.05}(13)=1.771</span> <span class="exam-errata">（勘误：左侧检验临界值应为 <span class="tex-math">-t_{0.05}(13)=-1.771</span>）</span> 所以拒绝零假设，故有充足的理由认为甲企业的平均工资低于乙企业的平均工资。</p>
 </dd>
 </dl>
 </div>

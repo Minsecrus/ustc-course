@@ -6,7 +6,7 @@ title: "2021 年春季学期微分方程 II（H）期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/modern-pde/2021-spring-midterm-h-answers) / [试题+答案](/math/modern-pde/2021-spring-midterm-h-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
+**试题** / [答案](/math/modern-pde/2021-spring-midterm-h-answers) / [试题+答案](/math/modern-pde/2021-spring-midterm-h-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
 
 </div>
 
@@ -71,8 +71,8 @@ title: "2021 年春季学期微分方程 II（H）期中试卷"
 <dd>
 <p>Show that there exists a constant <span class="tex-math">\mu\ge0</span> such that for each <span class="tex-math">f\in H^{-1}(\Omega)</span> and <span class="tex-math">g\in H^1(\Omega)</span>, the boundary-value problem <span class="tex-math tex-display">\begin{cases}
 Lu=f &amp; \text{in } \Omega\\
-u=g &amp; \text{on } \Omega\text{（原文如此）},
-\end{cases} \tag{14}</span> has a unique weak solution <span class="tex-math">u\in H^1(\Omega)</span>, provided that <span class="tex-math">c(x)\ge-\mu</span>, <span class="tex-math">x\in\Omega</span>.</p>
+u=g &amp; \text{on } \Omega,
+\end{cases} \tag{14}</span> <span class="exam-errata">（勘误：式 (14) 边界条件原文作 on <span class="tex-math">\Omega</span>，应为 on <span class="tex-math">\partial\Omega</span>）</span> has a unique weak solution <span class="tex-math">u\in H^1(\Omega)</span>, provided that <span class="tex-math">c(x)\ge-\mu</span>, <span class="tex-math">x\in\Omega</span>.</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>

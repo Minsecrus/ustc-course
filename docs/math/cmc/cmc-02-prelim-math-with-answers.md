@@ -6,7 +6,7 @@ title: "第 2 届全国大学生数学竞赛初赛（数学类）试卷及参考
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-02-prelim-math) / [答案](/math/cmc/cmc-02-prelim-math-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-prelim-math-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-prelim-math/cmc-02-prelim-math.tex)
+[试题](/math/cmc/cmc-02-prelim-math) / [答案](/math/cmc/cmc-02-prelim-math-answers) / **试题+答案** · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-prelim-math-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-prelim-math/cmc-02-prelim-math.tex)
 
 </div>
 
@@ -109,5 +109,5 @@ g(x)=\begin{cases}1,x\in\bigcup\limits_{m=0}^{n-1}A_m,\\[2pt] 0,x\notin\bigcup\l
 \end{align*}</span> 易见，可取到适当的 <span class="tex-math">p,q</span> 满足 <span class="tex-math">P=Q=\dfrac{a-I}{2}</span>，从而 <span class="tex-math tex-display">\begin{align*}
 \int_0^{+\infty}\left[\varphi(t)\right]^2\,\mathrm{d}t+\int_0^{+\infty}\left[\varphi^{-1}(t)\right]^2\,\mathrm{d}t&amp;\ge\frac1a\left[\frac{(a-I)^2}{4}I+aI\right]\\
 &amp;=\frac{2}{\sqrt2}\frac{(a+I)^2}{4}\ge\frac12a^{\frac32}.
-\end{align*}</span> （原文如此. 按上一步 <span class="tex-math">\frac{2}{\sqrt a}(QP+aI)</span>，此处应为 <span class="tex-math">\frac{2}{\sqrt a}\Big[\frac{(a-I)^2}{4}+aI\Big]=\frac{2}{\sqrt a}\frac{(a+I)^2}{4}</span>，原文的 <span class="tex-math">\frac1a</span>、方括号内多出的因子 <span class="tex-math">I</span> 及 <span class="tex-math">\frac{2}{\sqrt2}</span> 应为笔误.）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：按上一步 <span class="tex-math">\frac{2}{\sqrt a}(QP+aI)</span>，此处应为 <span class="tex-math">\frac{2}{\sqrt a}\Big[\frac{(a-I)^2}{4}+aI\Big]=\frac{2}{\sqrt a}\frac{(a+I)^2}{4}</span>，原文的 <span class="tex-math">\frac1a</span>、方括号内多出的因子 <span class="tex-math">I</span> 及 <span class="tex-math">\frac{2}{\sqrt2}</span> 应为笔误）</span></p>
 </div>

@@ -106,7 +106,7 @@ title: "2015 年秋季学期光学（甲型）期末试卷参考解答"
 <dt><span>（2）</span></dt>
 <dd>
 <p><span class="tex-math">\rho_1 = 3\text{ mm}</span>，<span class="tex-math">\rho_2 = 4.24\text{ mm}</span>，<span class="tex-math">\rho_3 = 5.20\text{ mm}</span>， <span class="tex-math">\rho_4 = 6\text{ mm}</span>，<span class="tex-math">\rho_5 = 6.71\text{ mm}</span>，<span class="tex-math">\rho_6 = 7.35\text{ mm}</span>， <span class="tex-math">\rho_7 = 7.94\text{ mm}</span>，<span class="tex-math">\rho_8 = 8.49\text{ mm}</span>，<span class="tex-math">\rho_9 = 9\text{ mm}</span>。</p>
-<p><span class="tex-math">\rho_{\text{奇}} \to \rho_{\text{偶}}</span> 涂黑。<span class="tex-math">I = \text{\textcolor{#c00}{[原卷字迹不清]}}\, I_0</span>。</p>
+<p><span class="tex-math">\rho_{\text{奇}} \to \rho_{\text{偶}}</span> 涂黑。<span class="tex-math">I = \text{?}\, I_0</span><span class="exam-illegible">[原卷字迹不清]</span>。</p>
 </dd>
 <dt><span>（3）</span></dt>
 <dd>

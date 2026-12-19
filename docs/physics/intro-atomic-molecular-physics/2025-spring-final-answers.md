@@ -6,7 +6,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷参考�
 
 <div class="exam-links">
 
-[试题](/physics/intro-atomic-molecular-physics/2025-spring-final) / **答案** / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2025-spring-final) / **答案** / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷参考�
 <p>超精细 B 系数来自核电四极矩与电子的电场梯度之间的耦合（2 分）。</p>
 <p>（b）<span class="tex-math">^{87}</span>Rb 原子 <span class="tex-math">5S_{1/2}</span> 态的超精细分裂没有超精细 B 系数贡献。（2 分）</p>
 <p>超精细 B 系数出现的条件是需要电子角动量和核子角动量量子数同时大于 <span class="tex-math">1/2</span>，而 Rb 原子基态的电子角动量只有 <span class="tex-math">1/2</span>，不满足上述条件。（2 分）</p>
-<p>（c）由超级细（原文如此）能级分裂的表达式得： <span class="tex-math tex-display">\begin{align*}
+<p>（c）由超精细能级分裂的表达式得： <span class="tex-math tex-display">\begin{align*}
 E_1&amp;=E_{F=3}-E_{F=2}=3A+B\quad\text{（2 分）}\\
 E_2&amp;=E_{F=2}-E_{F=1}=2A-B\quad\text{（2 分）}
 \end{align*}</span> 从而有： <span class="tex-math tex-display">A=\frac{E_1+E_2}{5}\quad\text{（1 分）},\qquad B=\frac{2E_1-3E_2}{5}\quad\text{（1 分）}</span></p>
@@ -75,9 +75,9 @@ E_{F=2,m_F=2}&amp;=\frac{3A}{4}+g_Jm_J\mu_BB=\frac{3A}{4}+\mu_BB
 <p>根据 Maxwell 方程知，在氢原子中，<span class="tex-math">\nabla\times\mathbf E=0</span>，所以有：<span class="tex-math">\mathbf p\times\mathbf E+\mathbf E\times\mathbf p=0</span></p>
 <p>（b）根据 Pauli 矩阵的性质可得：<span class="tex-math">(\bm\sigma\cdot\bm p)^2=p^2</span>，这样可得： <span class="tex-math tex-display">\begin{align*}
 U&amp;=(\bm\sigma\cdot\bm p)^2e\Phi+e\Phi(\bm\sigma\cdot\bm p)^2-2(\bm\sigma\cdot\bm p)e\Phi(\bm\sigma\cdot\bm p)=[\bm\sigma\cdot\bm p,[\bm\sigma\cdot\bm p,e\Phi]]\quad\text{（3 分）}\\
-[\bm\sigma\cdot\bm p,e\Phi]&amp;=\bm\sigma\cdot[\bm p,e\Phi]=-ie\hbar\nabla\Phi\ \text{（原文如此）}=ie\hbar\bm\sigma\cdot\bm E\quad\text{（1 分）}\\
+[\bm\sigma\cdot\bm p,e\Phi]&amp;=\bm\sigma\cdot[\bm p,e\Phi]=-ie\hbar\nabla\Phi=ie\hbar\bm\sigma\cdot\bm E\quad\text{（1 分）}\\
 U&amp;=[\bm\sigma\cdot\bm p,ie\hbar\bm\sigma\cdot\bm E]=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]\quad\text{（1 分）}
-\end{align*}</span> 根据 Pauli 矩阵的另一个性质：<span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+i\bm\sigma\cdot(\bm A\times\bm B)</span>，可得： <span class="tex-math tex-display">U=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]=ie\hbar[\bm p,\bm E]+e\hbar\bm\sigma\cdot(\bm E\times\bm p-\bm p\times\bm E)\quad\text{（1 分）}</span> 代入 (a) 的结论有：<span class="tex-math">U=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)</span>（1 分）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第 2 行 <span class="tex-math">-ie\hbar\nabla\Phi</span> 漏写 <span class="tex-math">\bm\sigma\cdot</span>）</span> 根据 Pauli 矩阵的另一个性质：<span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+i\bm\sigma\cdot(\bm A\times\bm B)</span>，可得： <span class="tex-math tex-display">U=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]=ie\hbar[\bm p,\bm E]+e\hbar\bm\sigma\cdot(\bm E\times\bm p-\bm p\times\bm E)\quad\text{（1 分）}</span> 代入 (a) 的结论有：<span class="tex-math">U=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)</span>（1 分）</p>
 <p>（c）根据 Maxwell 方程，对氢原子有： <span class="tex-math tex-display">\begin{align*}
 \nabla\cdot\bm E&amp;=\frac{\rho(e)}{\varepsilon_0}=\frac{e}{\varepsilon_0}\delta(\bm r)\quad\text{（2 分）}\\
 \bm\sigma\cdot(\bm E\times\bm p)&amp;=\frac{e}{4\pi\varepsilon_0}\frac{1}{r^3}\bm\sigma\cdot(\bm r\times\bm p)=\frac{e}{4\pi\varepsilon_0}\frac{1}{r^3}\frac{2}{\hbar}\bm S\cdot\bm L\quad\text{（2 分）}
@@ -89,7 +89,7 @@ U&amp;=[\bm\sigma\cdot\bm p,ie\hbar\bm\sigma\cdot\bm E]=ie\hbar[(\bm\sigma\cdot\
 <dt><span>5.</span></dt>
 <dd>
 <p>（a）<span class="tex-math">(6s6p)\,{}^1P_1</span> 中电子处于自旋单态，这样，它电子的空间波函数需要满足电子交换对称；而 <span class="tex-math">(6s6p)\,{}^3P_1</span> 中电子处于自旋三重态，电子的空间波函数需要满足电子交换反对称。（2 分）</p>
-<p>空间波函数交换反对称的两个电子的距离要比交换对称的情况更远，这样，电子空间波函数交换反对称的态具有的库伦（原文如此）作用势能也要更低。（2 分）</p>
+<p>空间波函数交换反对称的两个电子的距离要比交换对称的情况更远，这样，电子空间波函数交换反对称的态具有的库仑作用势能也要更低。（2 分）</p>
 <p>（b）基态到 <span class="tex-math">(6s6p)\,{}^1P_1</span> 态跃迁是被允许的偶极跃迁，跃迁速率相对较高，是个强跃迁，对原子有很好的减速效果，并可以俘获较多的原子。但由于其自然寿命较短，原子冷却的温度较高。（3 分）</p>
 <p>基态到 <span class="tex-math">(6s6p)\,{}^3P_1</span> 跃迁速率相对较低，是个弱跃迁，直接用于冷却热原子效率较低。但由于其自然寿命较长，在第一级磁光阱基础上，将冷却光切换到该跃迁附近，可以对被束缚的原子做进一步冷却。（3 分）</p>
 <p>（c）基态到 <span class="tex-math">(6s6p)\,{}^3P_1</span> 跃迁的线宽为：<span class="tex-math">\Gamma=\dfrac{1}{\tau}</span></p>

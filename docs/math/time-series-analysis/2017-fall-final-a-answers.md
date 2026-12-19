@@ -6,7 +6,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-[试题](/math/time-series-analysis/2017-fall-final-a) / **答案** / [试题+答案](/math/time-series-analysis/2017-fall-final-a-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
+[试题](/math/time-series-analysis/2017-fall-final-a) / **答案** / [试题+答案](/math/time-series-analysis/2017-fall-final-a-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）参考解�
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p><span class="tex-math">X_t = (1-\theta_1 B)(1-\theta_{12} B)\varepsilon_t</span>（原文如此，<span class="tex-math">B</span> 应为 <span class="tex-math">B^{12}</span>），<span class="tex-math">\varepsilon_t \sim \mathrm{WN}(0,\sigma^2)</span>； <span class="tex-math tex-display">\rho_1=\frac{-\theta_1}{1+\theta_1^2},\qquad
+<p><span class="tex-math">X_t = (1-\theta_1 B)(1-\theta_{12} B)\varepsilon_t</span><span class="exam-errata">（勘误：第二个 <span class="tex-math">B</span> 应为 <span class="tex-math">B^{12}</span>）</span>，<span class="tex-math">\varepsilon_t \sim \mathrm{WN}(0,\sigma^2)</span>； <span class="tex-math tex-display">\rho_1=\frac{-\theta_1}{1+\theta_1^2},\qquad
 \rho_{12}=\frac{-\theta_{12}}{1+\theta_{12}^2},\qquad
 \rho_{13}=\frac{\theta_1\theta_{12}}{(1+\theta_{12}^2)(1+\theta_1^2)}.</span></p>
 </dd>
@@ -102,10 +102,10 @@ X_t &amp;= \frac{1+0.7B+0.6B^2}{1-0.8B}\varepsilon_t
 \Rightarrow\ \mathit{Var}(X_t) &amp;= \frac{1+\theta_2^2+2\theta_1\theta_2}{1-\theta_1^2}
 \end{align*}</span> <span class="tex-math tex-display">\begin{align*}
 \gamma(1) &amp;= \mathit{Cov}(X_t, X_{t-1})\\
-&amp;= \mathit{Cov}(\theta_0 + \theta_1 X_{t-1} + Z_T + \theta_2 Z_{T-1}, X_{t-1})\ \text{（原文如此）}\\
+&amp;= \mathit{Cov}(\theta_0 + \theta_1 X_{t-1} + Z_T + \theta_2 Z_{T-1}, X_{t-1})\\
 &amp;= \theta_1\mathit{Var}(X_t) + \theta_2\mathit{Cov}(Z_{t-1}, X_{t-1})\\
 &amp;= \theta_1\gamma(0) + \theta_2 * 1
-\end{align*}</span> So we get: <span class="tex-math tex-display">\rho(1) = \frac{\gamma(1)}{\gamma(0)} = \theta_1 + \theta_2 * \frac{1-\theta_1^2}{1+\theta_2^2+2\theta_1\theta_2}</span> <span class="tex-math tex-display">\begin{cases}
+\end{align*}</span> <span class="exam-errata">（勘误：第二行下标原文作 <span class="tex-math">Z_T, Z_{T-1}</span>，应为 <span class="tex-math">Z_t, Z_{t-1}</span>）</span> So we get: <span class="tex-math tex-display">\rho(1) = \frac{\gamma(1)}{\gamma(0)} = \theta_1 + \theta_2 * \frac{1-\theta_1^2}{1+\theta_2^2+2\theta_1\theta_2}</span> <span class="tex-math tex-display">\begin{cases}
 E(X_t) = \dfrac{\theta_0}{1-\theta_1} = \bar{X}\\[2ex]
 \mathit{Var}(X_t) = \dfrac{1+\theta_2^2+2\theta_1\theta_2}{1-\theta_1^2} = S^2 = \dfrac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n}\\[2ex]
 \rho(1) = \theta_1 + \theta_2 * \dfrac{1-\theta_1^2}{1+\theta_2^2+2\theta_1\theta_2} = \hat{\rho}(1) = \dfrac{\sum_{i=1}^{n-1}(x_i-\bar{x})(x_{i+1}-\bar{x})}{\sum_{i=1}^{n}(x_i-\bar{x})^2}
@@ -116,12 +116,12 @@ E(X_t) = \dfrac{\theta_0}{1-\theta_1} = \bar{X}\\[2ex]
 <p><span class="tex-math tex-display">\begin{align*}
 X_{T+1} &amp;= \theta_0 + \theta_1 X_T + Z_{T+1} + \theta_2 Z_T = \theta_0 + \theta_1 X_T + \theta_2 Z_T + Z_{T+1}\\
 X_{T+2} &amp;= \theta_0 + \theta_1 X_{T+1} + Z_{T+2} + \theta_2 Z_{T+1}\\
-&amp;= \theta_0 + \theta_1(\theta_0 + \theta_1 X_T + Z_{T+1} + \theta_2 Z_T) + Z_{T+1} + \theta_2 Z_T\ \text{（原文如此）}\\
+&amp;= \theta_0 + \theta_1(\theta_0 + \theta_1 X_T + Z_{T+1} + \theta_2 Z_T) + Z_{T+1} + \theta_2 Z_T\\
 &amp;= \theta_0(1+\theta_1) + \theta_1(\theta_1 X_T + \theta_2 Z_T) + (\theta_1+\theta_2)Z_{T+1} + Z_{T+2}\\
 X_{T+3} &amp;= \theta_0 + \theta_1 X_{T+2} + Z_{T+3} + \theta_2 Z_{T+2}\\
 &amp;= \theta_0(1+\theta_1+\theta_1^2) + \theta_1^3 X_T + \theta_1^2\theta_2 Z_T + \theta_1(\theta_1+\theta_2)Z_{T+1} + (\theta_1+\theta_2)Z_{T+2} + Z_{T+3}\\
 &amp;= \theta_0(1+\theta_1+\theta_1^2) + \theta_1^2(\theta_1 X_T + \theta_2 Z_T) + (\theta_1+\theta_2)(\theta_1 Z_{T+1} + Z_{T+2}) + Z_{T+3}
-\end{align*}</span> 类推可得 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：<span class="tex-math">X_{T+2}</span> 展开第二行末尾原文作 <span class="tex-math">Z_{T+1} + \theta_2 Z_T</span>，应为 <span class="tex-math">Z_{T+2} + \theta_2 Z_{T+1}</span>）</span> 类推可得 <span class="tex-math tex-display">\begin{align*}
 X_{T+k} = {}&amp;\theta_0\bigl(1+\theta_1+\theta_1^2+\cdots+\theta_1^{k-1}\bigr) + \theta_1^{k-1}(\theta_1 X_T + \theta_2 Z_T) + Z_{T+k}\\
 &amp;+ (\theta_1+\theta_2)\bigl(\theta_1^{k-2}Z_{T+1} + \theta_1^{k-3}Z_{T+2} + \cdots + Z_{T+k-1}\bigr)
 \end{align*}</span> 于是 <span class="tex-math tex-display">X_{T+1,T} = E(X_{T+1}\,|\,I_T) = E(\theta_0 + \theta_1 X_T + \theta_2 Z_T + Z_{T+1}\,|\,I_T) = \theta_0 + \theta_1 X_T + \theta_2 Z_T</span> <span class="tex-math tex-display">\begin{align*}
@@ -135,10 +135,10 @@ X_{T+k,T} &amp;= E(X_{T+k}\,|\,I_T)\\
 <dt><span>(4)</span></dt>
 <dd>
 <p>Based on the direct deviation in part (c), we can also easily derive the forecast error as: <span class="tex-math tex-display">e_{T+1,T} = X_{T+1} - X_{T+1,T} = Z_{T+1}</span> In general, for <span class="tex-math">k \ge 2</span>, we have: <span class="tex-math tex-display">\begin{align*}
-e_{T+K,T}\ \text{（原文如此）} &amp;= X_{T+k} - X_{T+k,T}\\
+e_{T+K,T} &amp;= X_{T+k} - X_{T+k,T}\\
 &amp;= Z_{T+k} + (\theta_1+\theta_2)\bigl(\theta_1^{k-2}Z_{T+1} + \theta_1^{k-3}Z_{T+2} + \cdots + Z_{T+k-1}\bigr)\\
 &amp;= Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}
-\end{align*}</span> Therefore, the mean of <span class="tex-math">e_{T+k,T}</span> is <span class="tex-math tex-display">E\bigl[e_{T+k,T}\bigr] = E[Z_{T+1}] = 0\ \text{（原文如此，此处应为 } k=1\text{ 的情形）}</span> For <span class="tex-math">k \ge 2</span>, we have: <span class="tex-math tex-display">E\bigl[e_{T+k,T}\bigr] = E\Biggl[Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}\Biggr] = 0</span> The variance of <span class="tex-math">e_{T+k,T}</span> is <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：左端下标原文作 <span class="tex-math">e_{T+K,T}</span>，应为 <span class="tex-math">e_{T+k,T}</span>）</span> Therefore, the mean of <span class="tex-math">e_{T+k,T}</span> is <span class="tex-math tex-display">E\bigl[e_{T+k,T}\bigr] = E[Z_{T+1}] = 0</span> <span class="exam-errata">（勘误：此处左端原文作 <span class="tex-math">e_{T+k,T}</span>，应为 <span class="tex-math">k=1</span> 的情形 <span class="tex-math">e_{T+1,T}</span>）</span> For <span class="tex-math">k \ge 2</span>, we have: <span class="tex-math tex-display">E\bigl[e_{T+k,T}\bigr] = E\Biggl[Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}\Biggr] = 0</span> The variance of <span class="tex-math">e_{T+k,T}</span> is <span class="tex-math tex-display">\begin{align*}
 \mathit{Var}\bigl[e_{T+k,T}\bigr] &amp;= \mathit{Var}\Biggl[Z_{T+k} + (\theta_1+\theta_2)\sum_{i=0}^{k-2}\theta_1^i Z_{T+k-i-1}\Biggr]\\
 &amp;= \mathit{Var}[Z_{T+k}] + (\theta_1+\theta_2)^2\sum_{i=0}^{k-2}\theta_1^{2i}\mathit{Var}[Z_{T+k-i-1}]\\
 &amp;= 1 + (\theta_1+\theta_2)^2\,\frac{1-\theta_1^{2(k-1)}}{1-\theta_1^2}
@@ -179,12 +179,12 @@ e_{T+K,T}\ \text{（原文如此）} &amp;= X_{T+k} - X_{T+k,T}\\
 <dt><span>(2)</span></dt>
 <dd>
 <p><span class="tex-math">-0.6+0.4&lt;1</span>，<span class="tex-math">-0.6-0.4&lt;1</span>，所以可逆.</p>
-<p>逆转形式把两个虚根解出来，<span class="tex-math">\lambda_1, \lambda_1</span>（原文如此）<span class="tex-math">= \dfrac{0.4\pm\sqrt{-0.08}}{2}</span> <span class="tex-math tex-display">\begin{align*}
+<p>逆转形式把两个虚根解出来，<span class="tex-math">\lambda_1, \lambda_1 = \dfrac{0.4\pm\sqrt{-0.08}}{2}</span><span class="exam-errata">（勘误：原文重复写为 <span class="tex-math">\lambda_1, \lambda_1</span>，应为 <span class="tex-math">\lambda_1, \lambda_2</span>）</span> <span class="tex-math tex-display">\begin{align*}
 X_t &amp;= (1-\lambda_1 B)(1-\lambda_2 B)\varepsilon_t\\
 \varepsilon_t &amp;= \frac{1}{(1-\lambda_1 B)(1-\lambda_2 B)}X_t\\
 &amp;= \Bigl(\frac{\lambda_2/(\lambda_2-\lambda_1)}{1-\lambda_1 B} - \frac{\lambda_1/(\lambda_2-\lambda_1)}{1-\lambda_2 B}\Bigr)X_t\\
-&amp;= \frac{\lambda_2}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_1^k X_{t-j} - \frac{\lambda_1}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_2^k X_{t-j}\ \text{（原文如此）}
-\end{align*}</span></p>
+&amp;= \frac{\lambda_2}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_1^k X_{t-j} - \frac{\lambda_1}{\lambda_2-\lambda_1}\sum_{k=0}^{\infty}\lambda_2^k X_{t-j}
+\end{align*}</span> <span class="exam-errata">（勘误：末行求和项中的 <span class="tex-math">X_{t-j}</span> 应为 <span class="tex-math">X_{t-k}</span>）</span></p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>

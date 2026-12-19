@@ -6,7 +6,7 @@ title: "2026 年春季学期数学分析 B2 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2026-spring-final) / [答案](/math/mathematical-analysis-b2/2026-spring-final-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-final/2026-spring-final.tex)
+[试题](/math/mathematical-analysis-b2/2026-spring-final) / [答案](/math/mathematical-analysis-b2/2026-spring-final-answers) / **试题+答案** · [下载 PDF（105 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 
@@ -37,7 +37,7 @@ title: "2026 年春季学期数学分析 B2 期末试卷及参考解答"
 <dt><span>4.</span></dt>
 <dd>
 <p>设 <span class="tex-math">L</span> 为 <span class="tex-math">|x|+|y|=1</span> 所围成的正向曲线，计算 <span class="tex-math">\displaystyle\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{|x|+|y|}</span>。</p>
-<p><strong>【解答】</strong> 在 <span class="tex-math">L</span> 上 <span class="tex-math">|x|+|y|=1</span>，所以 <span class="tex-math">\displaystyle\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{|x|+|y|}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)</span>。 <span class="tex-math tex-display">\text{原积分}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)\xlongequal{\text{Green 公式}}2\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4.</span> （原文如此：按 Green 公式应为 <span class="tex-math">\displaystyle\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4</span>。）</p>
+<p><strong>【解答】</strong> 在 <span class="tex-math">L</span> 上 <span class="tex-math">|x|+|y|=1</span>，所以 <span class="tex-math">\displaystyle\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{|x|+|y|}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)</span>。 <span class="tex-math tex-display">\text{原积分}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)\xlongequal{\text{Green 公式}}2\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4.</span> <span class="exam-errata">（勘误：按 Green 公式应为 <span class="tex-math">\displaystyle\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4</span>）</span></p>
 </dd>
 </dl>
 </dd>
@@ -45,7 +45,7 @@ title: "2026 年春季学期数学分析 B2 期末试卷及参考解答"
 <dd>
 <p>（本题 10 分）计算曲面积分 <span class="tex-math">\displaystyle\iint_S(xy+yz+zx)\,\mathrm{d}S</span>，其中 <span class="tex-math">S</span> 为锥面 <span class="tex-math">z=\sqrt{x^2+y^2}</span> 被柱面 <span class="tex-math">x^2+y^2=2x</span> 所截下部分。</p>
 <p><strong>【解答】</strong> 曲面关于 <span class="tex-math">xOz</span> 面对称，所以 <span class="tex-math">\displaystyle\iint_S(xy+yz)\,\mathrm{d}S=0</span>。</p>
-<p>曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span>，投影区域 <span class="tex-math">D:(x-1)^2+y^2\le1</span>。 <span class="tex-math tex-display">z_x=\frac{x}{x^2+y^2},\quad z_y=\frac{y}{x^2+y^2},\quad\,\mathrm{d}S=\sqrt2\,\mathrm{d}x\,\mathrm{d}y,</span> （原文如此，应为 <span class="tex-math">z_x=\dfrac{x}{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z_y=\dfrac{y}{\sqrt{x^2+y^2}}</span>。） <span class="tex-math tex-display">\text{原式}=\iint_Szx\,\mathrm{d}S=\iint_Dx\sqrt{x^2+y^2}\sqrt2\,\mathrm{d}x\,\mathrm{d}y=\frac{64}{15}\sqrt2.</span></p>
+<p>曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span>，投影区域 <span class="tex-math">D:(x-1)^2+y^2\le1</span>。 <span class="tex-math tex-display">z_x=\frac{x}{x^2+y^2},\quad z_y=\frac{y}{x^2+y^2},\quad\,\mathrm{d}S=\sqrt2\,\mathrm{d}x\,\mathrm{d}y,</span> <span class="exam-errata">（勘误：应为 <span class="tex-math">z_x=\dfrac{x}{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z_y=\dfrac{y}{\sqrt{x^2+y^2}}</span>）</span> <span class="tex-math tex-display">\text{原式}=\iint_Szx\,\mathrm{d}S=\iint_Dx\sqrt{x^2+y^2}\sqrt2\,\mathrm{d}x\,\mathrm{d}y=\frac{64}{15}\sqrt2.</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
@@ -79,7 +79,7 @@ I&amp;=\iiint_\Omega\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\par
 <dd>
 <p>（本题共 15 分）设 <span class="tex-math">F(t)=\displaystyle\int_1^{+\infty}\frac{\arctan(tx)}{x^2\sqrt{x^2-1}}\,\mathrm{d}x</span>。</p>
 <p>(1) 证明对任何 <span class="tex-math">t</span> 积分收敛，且可微；(2) 计算 <span class="tex-math">F'(t)</span> 及 <span class="tex-math">F(t)</span>。</p>
-<p><strong>【解答】</strong> (1) <span class="tex-math">x=1</span> 为瑕点，<span class="tex-math">F(t)=\left(\displaystyle\int_1^2+\int_2^{+\infty}\right)\dfrac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x</span>。由于 <span class="tex-math">|\arctan(tx)|\le\frac\pi2</span>， <span class="tex-math tex-display">x\to1^+\text{ 时，}\frac1{x^2\sqrt{x^2-1}}\sim\frac1{\sqrt{2(x-1)}}\text{，瑕积分}\int_1^2\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="tex-math tex-display">x\to+\infty\text{ 时，}\left|\frac1{x^2\sqrt{x^2-1}}\right|\le\frac1{x^3}\text{，无穷积分}\int_2^{+\infty}\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> （原文如此：严格地应为 <span class="tex-math">x\ge2</span> 时 <span class="tex-math">\left|\dfrac1{x^2\sqrt{x^2-1}}\right|\le\dfrac2{x^3}</span>，结论不变。）</p>
+<p><strong>【解答】</strong> (1) <span class="tex-math">x=1</span> 为瑕点，<span class="tex-math">F(t)=\left(\displaystyle\int_1^2+\int_2^{+\infty}\right)\dfrac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x</span>。由于 <span class="tex-math">|\arctan(tx)|\le\frac\pi2</span>， <span class="tex-math tex-display">x\to1^+\text{ 时，}\frac1{x^2\sqrt{x^2-1}}\sim\frac1{\sqrt{2(x-1)}}\text{，瑕积分}\int_1^2\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="tex-math tex-display">x\to+\infty\text{ 时，}\left|\frac1{x^2\sqrt{x^2-1}}\right|\le\frac1{x^3}\text{，无穷积分}\int_2^{+\infty}\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="exam-errata">（勘误：严格地应为 <span class="tex-math">x\ge2</span> 时 <span class="tex-math">\left|\dfrac1{x^2\sqrt{x^2-1}}\right|\le\dfrac2{x^3}</span>，结论不变）</span></p>
 <p>所以对任意 <span class="tex-math">t\in\mathbb{R}</span> 积分均收敛。</p>
 <p>记 <span class="tex-math">f(x,t)=\dfrac{\arctan(tx)}{x^2\sqrt{x^2-1}}</span>，<span class="tex-math">\dfrac{\partial f}{\partial t}=\dfrac1{x(1+t^2x^2)\sqrt{x^2-1}}</span>。由于 <span class="tex-math">f(x,t)</span>，<span class="tex-math">f'_t(x,t)</span> 在 <span class="tex-math">[1,+\infty)\times(-\infty,+\infty)</span> 上连续；<span class="tex-math">\displaystyle\int_1^{+\infty}f(x,t)\,\mathrm{d}x</span> 对任意 <span class="tex-math">t</span> 收敛；对任意 <span class="tex-math">t\in\mathbb{R}</span>，<span class="tex-math">\left|\dfrac{\partial f}{\partial t}\right|\le\dfrac1{x\sqrt{x^2-1}}</span>，且 <span class="tex-math">\displaystyle\int_1^{+\infty}\frac1{x\sqrt{x^2-1}}\,\mathrm{d}x=\frac\pi2</span> 收敛，由魏尔斯特拉斯判别法，<span class="tex-math">\displaystyle\int_1^{+\infty}\frac{\partial f}{\partial t}\,\mathrm{d}x</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 上一致收敛。所以 <span class="tex-math">F(t)</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 内可微，且可积分下求导。</p>
 <p>(2) <span class="tex-math tex-display">\begin{align*}

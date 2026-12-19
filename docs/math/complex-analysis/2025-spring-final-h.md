@@ -6,7 +6,7 @@ title: "2025 年春季学期复分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2025-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2025-spring-final-h/2025-spring-final-h.tex)
+[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2025-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2025-spring-final-h/2025-spring-final-h.tex)
 
 </div>
 
@@ -30,7 +30,7 @@ title: "2025 年春季学期复分析（H）期末试卷"
 <dl class="exam-list">
 <dt><span>•</span></dt>
 <dd>
-<p>这定义了一个 <span class="tex-math">\Re(z) &gt; 1</span>（原文如此）上的全纯函数.</p>
+<p>这定义了一个 <span class="tex-math">\Re(z) &gt; 1</span><span class="exam-errata">（勘误：变量应为 <span class="tex-math">s</span>，即 <span class="tex-math">\Re(s) &gt; 1</span>）</span>上的全纯函数.</p>
 </dd>
 <dt><span>•</span></dt>
 <dd>

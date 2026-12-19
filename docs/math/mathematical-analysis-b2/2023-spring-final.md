@@ -22,7 +22,7 @@ title: "2023 年春季学期数学分析 B2 期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>求曲面积分 <span class="tex-math">I=\displaystyle\iint_\Sigma4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(1-z^2)\,\mathrm{d}x\,\mathrm{d}y</span>，其中 <span class="tex-math">\Sigma</span> 是由曲线（原文如此）<span class="tex-math">z=x^2+y^2</span>（<span class="tex-math">0\le z\le2</span>），方向取下侧。</p>
+<p>求曲面积分 <span class="tex-math">I=\displaystyle\iint_\Sigma4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(1-z^2)\,\mathrm{d}x\,\mathrm{d}y</span>，其中 <span class="tex-math">\Sigma</span> 是由曲线<span class="exam-errata">（勘误：应为“曲面”）</span><span class="tex-math">z=x^2+y^2</span>（<span class="tex-math">0\le z\le2</span>），方向取下侧。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>

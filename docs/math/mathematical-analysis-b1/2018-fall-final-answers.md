@@ -6,7 +6,7 @@ title: "2018 年秋季学期数学分析 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2018-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2018-fall-final-with-answers) · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/math/mathematical-analysis-b1/2018-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2018-fall-final-with-answers) · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -44,7 +44,7 @@ title: "2018 年秋季学期数学分析 B1 期末试卷参考解答"
 &amp;=\int\frac1{(x+1)^2(x-1)}\,\mathrm{d}x
 =\int\left[\frac14\left(\frac1{x-1}-\frac1{x+1}\right)-\frac1{2(x+1)^2}\right]\,\mathrm{d}x\\
 &amp;=\frac14\ln\frac{x-1}{x+1}+\frac12\frac1{x+1}+C.
-\end{aligned}</span> （原文如此；对数内应加绝对值，即 <span class="tex-math">\frac14\ln\left|\frac{x-1}{x+1}\right|</span>。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：对数内应加绝对值，即 <span class="tex-math">\frac14\ln\left|\frac{x-1}{x+1}\right|</span>）</span></p>
 <p><strong>注意</strong>，不写常数 <span class="tex-math">C</span> 扣 1 分。</p>
 <p><strong>手写解答（孙旭磊）：</strong> <span class="tex-math tex-display">\begin{aligned}
 \int\frac{\,\mathrm{d}x}{(x-1)(x+1)^2}

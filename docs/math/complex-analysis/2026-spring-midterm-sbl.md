@@ -6,7 +6,7 @@ title: "2026 年春季学期复分析期中试卷（宋百林班）"
 
 <div class="exam-links">
 
-[下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-sbl.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-sbl/2026-spring-midterm-sbl.tex)
+[下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-sbl.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-sbl/2026-spring-midterm-sbl.tex)
 
 </div>
 
@@ -23,7 +23,7 @@ title: "2026 年春季学期复分析期中试卷（宋百林班）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（10 分）设 <span class="tex-math">f(z)=\sqrt[3]{(1-z)(z+1)^2}</span>，确定 <span class="tex-math">f</span> 在 <span class="tex-math">\mathbb{C}\setminus[-1,1]</span> 的单值全纯分值（原文如此），使得 <span class="tex-math">f</span> 在 <span class="tex-math">[-1,1]</span> 的上岸取正值。并计算 <span class="tex-math">f(-\mathrm{i})</span>。</p>
+<p>（10 分）设 <span class="tex-math">f(z)=\sqrt[3]{(1-z)(z+1)^2}</span>，确定 <span class="tex-math">f</span> 在 <span class="tex-math">\mathbb{C}\setminus[-1,1]</span> 的单值全纯分支，使得 <span class="tex-math">f</span> 在 <span class="tex-math">[-1,1]</span> 的上岸取正值。并计算 <span class="tex-math">f(-\mathrm{i})</span>。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

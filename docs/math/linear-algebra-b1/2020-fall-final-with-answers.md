@@ -6,7 +6,7 @@ title: "2020 年秋季学期线性代数 B1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2020-fall-final) / [答案](/math/linear-algebra-b1/2020-fall-final-answers) / **试题+答案** · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/math/linear-algebra-b1/2020-fall-final) / [答案](/math/linear-algebra-b1/2020-fall-final-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -121,7 +121,7 @@ title: "2020 年秋季学期线性代数 B1 期末试卷及参考解答"
       3 &amp; 20 &amp; 11 \\
       0 &amp; -16 &amp; 10 \\
       5 &amp; -15 &amp; 7
-    \end{pmatrix}</span> （原文如此；<span class="tex-math">(1,2)</span> 元应为 <span class="tex-math">-20</span>）。</p>
+    \end{pmatrix}</span> <span class="exam-errata">（勘误：<span class="tex-math">(1,2)</span> 元应为 <span class="tex-math">-20</span>）</span>。</p>
 </dd>
 </dl>
 </dd>
@@ -164,11 +164,11 @@ title: "2020 年秋季学期线性代数 B1 期末试卷及参考解答"
 <dt><span>6.</span></dt>
 <dd>
 <p>设 <span class="tex-math">A, B</span> 是两个 <span class="tex-math">n</span> 阶实对称矩阵，满足条件 <span class="tex-math">AB = BA</span>。求证：存在 <span class="tex-math">n</span> 阶正交方阵 <span class="tex-math">P</span>，使得 <span class="tex-math">P^T AP</span> 与 <span class="tex-math">P^T BP</span> 都是对角矩阵。（10分）</p>
-<p><strong>【解答】</strong> <strong>证</strong>因为 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶实对称矩阵，所以存在 <span class="tex-math">n</span> 阶正交矩阵 <span class="tex-math">P_1</span>，使得 <span class="tex-math tex-display">P_1^T A P_1 = \operatorname{diag}(\lambda_1 I_{n_1}, \lambda_2 I_{n_2}, \cdots, \lambda_m I_{n_m}),</span> 其中 <span class="tex-math">\lambda_1, \lambda_2, \cdots, \lambda_m</span> 是 <span class="tex-math">A</span> 的全部不同的特征值。由于 <span class="tex-math">AB = BA</span>，所以 <span class="tex-math tex-display">(P_1^T A P_1)(P_1^T B P_1) = (P_1^T B P_1)(P_1^T A P_1).</span> 从而不难明白 <span class="tex-math tex-display">P_1^T B P_1 = \operatorname{diag}(B_1, B_2, \cdots, B_m),</span> 其中 <span class="tex-math">B_i</span> 是 <span class="tex-math">n_i</span> 阶实对称矩阵，<span class="tex-math">i = 1, 2, \cdots, m</span>。于是存在 <span class="tex-math">n_i</span> 阶正交矩阵 <span class="tex-math">T_i</span>，使得 <span class="tex-math">T_i' B_i T_i</span> 为对角矩阵，<span class="tex-math">i = 1, 2, \cdots, m</span>。令 <span class="tex-math">P = P_1 P_2</span>，其中 <span class="tex-math tex-display">P_2 = \operatorname{diag}(T_1, T_2, \cdots, T_m).</span> 显然 <span class="tex-math">P_2</span> 是（原文如此；此处缺“正交矩阵”），从而 <span class="tex-math">P</span> 也是 <span class="tex-math">n</span> 阶正交矩阵，且 <span class="tex-math tex-display">\begin{align*}
+<p><strong>【解答】</strong> <strong>证</strong>因为 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶实对称矩阵，所以存在 <span class="tex-math">n</span> 阶正交矩阵 <span class="tex-math">P_1</span>，使得 <span class="tex-math tex-display">P_1^T A P_1 = \operatorname{diag}(\lambda_1 I_{n_1}, \lambda_2 I_{n_2}, \cdots, \lambda_m I_{n_m}),</span> 其中 <span class="tex-math">\lambda_1, \lambda_2, \cdots, \lambda_m</span> 是 <span class="tex-math">A</span> 的全部不同的特征值。由于 <span class="tex-math">AB = BA</span>，所以 <span class="tex-math tex-display">(P_1^T A P_1)(P_1^T B P_1) = (P_1^T B P_1)(P_1^T A P_1).</span> 从而不难明白 <span class="tex-math tex-display">P_1^T B P_1 = \operatorname{diag}(B_1, B_2, \cdots, B_m),</span> 其中 <span class="tex-math">B_i</span> 是 <span class="tex-math">n_i</span> 阶实对称矩阵，<span class="tex-math">i = 1, 2, \cdots, m</span>。于是存在 <span class="tex-math">n_i</span> 阶正交矩阵 <span class="tex-math">T_i</span>，使得 <span class="tex-math">T_i' B_i T_i</span> 为对角矩阵，<span class="tex-math">i = 1, 2, \cdots, m</span>。令 <span class="tex-math">P = P_1 P_2</span>，其中 <span class="tex-math tex-display">P_2 = \operatorname{diag}(T_1, T_2, \cdots, T_m).</span> 显然 <span class="tex-math">P_2</span> 是<span class="exam-errata">（勘误：此处缺“正交矩阵”）</span>，从而 <span class="tex-math">P</span> 也是 <span class="tex-math">n</span> 阶正交矩阵，且 <span class="tex-math tex-display">\begin{align*}
   P^T AP &amp;= P_2^T P_1^T A P_1 P_2 = P_2^T \operatorname{diag}(\lambda_1 I_{n_1}, \lambda_2 I_{n_2}, \cdots, \lambda_m I_{n_m}) P_2 \\
-         &amp;= \operatorname{diag}(T_1'(\lambda_1)I_{n_1}, T_2'(\lambda_2)I_{n_2} \cdots, T_m'(\lambda_m)I_{n_m}) \quad\text{（原文如此；各块右侧缺 $T_i$）} \\
+         &amp;= \operatorname{diag}(T_1'(\lambda_1)I_{n_1}, T_2'(\lambda_2)I_{n_2} \cdots, T_m'(\lambda_m)I_{n_m}) \\
          &amp;= \operatorname{diag}(\lambda_1 I_{n_1}, \lambda_2 I_{n_2}, \cdots, \lambda_m I_{n_m}),
-\end{align*}</span> <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：上式第二行各块右侧缺 <span class="tex-math">T_i</span>（且应写作 <span class="tex-math">T_i'(\lambda_i I_{n_i})T_i</span>））</span> <span class="tex-math tex-display">\begin{align*}
   P^T BP &amp;= P_2^T P_1^T B P_1 P_2 = P_2^T \operatorname{diag}(B_1, B_2, \cdots, B_m) P_2 \\
          &amp;= \operatorname{diag}(T_1' B_1 T_1, T_2' B_2 T_2, \cdots, T_m' B_m T_m).
 \end{align*}</span> 即 <span class="tex-math">P^T AP</span> 与 <span class="tex-math">P^T BP</span> 都是对角矩阵。</p>

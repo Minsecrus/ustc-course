@@ -6,7 +6,7 @@ title: "2019 年春季学期复分析期中试卷（第二套）"
 
 <div class="exam-links">
 
-[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-alt.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-alt/2019-spring-midterm-alt.tex)
+[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-alt.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-alt/2019-spring-midterm-alt.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ title: "2019 年春季学期复分析期中试卷（第二套）"
 <dl class="exam-list">
 <dt><span>1）</span></dt>
 <dd>
-<p>（原文如此）<span class="tex-math">\int_0^\infty\frac{x^{1-\alpha}}{1+x^2}\,dx</span>，<span class="tex-math">0&lt;\alpha&lt;2</span>，</p>
+<p><span class="exam-note">（注：原卷此处编号作“1）”，与下项“ii)”不统一）</span> <span class="tex-math">\int_0^\infty\frac{x^{1-\alpha}}{1+x^2}\,dx</span>，<span class="tex-math">0&lt;\alpha&lt;2</span>，</p>
 </dd>
 <dt><span>ii)</span></dt>
 <dd>

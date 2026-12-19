@@ -6,7 +6,7 @@ title: "2024 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2024-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2024-fall-final-a/2024-fall-final-a.tex)
+[下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2024-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2024-fall-final-a/2024-fall-final-a.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2024 年秋季学期复变函数（A）期末试卷"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p><span class="tex-math">f(z) = \dfrac{\mathrm{e}^{z^2} - 1}{x^2(\sin z + \cos z)} + \sin\left(\dfrac{1 + z^2}{1 - z^2}\right)</span>（原文如此），指出 <span class="tex-math">f(z)</span> 的所有奇点（不包含 <span class="tex-math">\infty</span>），并指出每个奇点的类型（极点指出阶数）.</p>
+<p><span class="tex-math">f(z) = \dfrac{\mathrm{e}^{z^2} - 1}{x^2(\sin z + \cos z)} + \sin\left(\dfrac{1 + z^2}{1 - z^2}\right)</span><span class="exam-errata">（勘误：分母原文作 <span class="tex-math">x^2</span>，应为 <span class="tex-math">z^2</span>）</span>，指出 <span class="tex-math">f(z)</span> 的所有奇点（不包含 <span class="tex-math">\infty</span>），并指出每个奇点的类型（极点指出阶数）.</p>
 </dd>
 <dt><span>(6)</span></dt>
 <dd>
@@ -51,7 +51,7 @@ title: "2024 年秋季学期复变函数（A）期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>求函数 <span class="tex-math">f(z = \dfrac{z^2 \mathrm{e}^{3z}}{(z - 1)^3}</span>（原文如此）在区域 <span class="tex-math">\{z \in \mathbb{C}: 0 &lt; |z - 1| &lt; \infty\}</span> 内的罗朗（Laurent）展开.</p>
+<p>求函数 <span class="tex-math">f(z = \dfrac{z^2 \mathrm{e}^{3z}}{(z - 1)^3}</span><span class="exam-errata">（勘误：原文漏右括号，应为 <span class="tex-math">f(z)</span>）</span>在区域 <span class="tex-math">\{z \in \mathbb{C}: 0 &lt; |z - 1| &lt; \infty\}</span> 内的罗朗（Laurent）展开.</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>

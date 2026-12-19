@@ -6,7 +6,7 @@ title: "2016 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2016-spring-midterm) / [答案](/math/linear-algebra-b1/2016-spring-midterm-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-spring-midterm/2016-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2016-spring-midterm) / [答案](/math/linear-algebra-b1/2016-spring-midterm-answers) / **试题+答案** · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-spring-midterm/2016-spring-midterm.tex)
 
 </div>
 
@@ -173,7 +173,7 @@ x_1 + x_2 + \lambda x_3 = -2.
 \alpha = \begin{pmatrix} 1 \\ 1 \\ 1 \\ \vdots \\ 1 \end{pmatrix},\quad
 \beta = \begin{pmatrix} 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \end{pmatrix},</span> 则 <span class="tex-math">J</span> 可逆且 <span class="tex-math">A = J + \alpha\beta</span>. 下面证明两个引理：</p>
 <p><strong>引理 1.</strong>设 <span class="tex-math">A \in F^{m \times n}</span>，<span class="tex-math">B \in F^{n \times m}</span>，则 <span class="tex-math tex-display">\det(I_m - AB) = \det(I_n - BA).</span></p>
-<p><strong>引理 2.</strong>设 <span class="tex-math">A \in F^{m \times n}</span>，<span class="tex-math">B \in F^{n \times m}</span>，则 <span class="tex-math">I_n - AB</span>（原文如此）可逆当且仅当 <span class="tex-math">I_m - BA</span>（原文如此）可逆，且 <span class="tex-math">(I_m - AB)^{-1} = I_m + A(I_n - BA)^{-1}B</span>.</p>
+<p><strong>引理 2.</strong>设 <span class="tex-math">A \in F^{m \times n}</span>，<span class="tex-math">B \in F^{n \times m}</span>，则 <span class="tex-math">I_n - AB</span> 可逆当且仅当 <span class="tex-math">I_m - BA</span> 可逆，且 <span class="tex-math">(I_m - AB)^{-1} = I_m + A(I_n - BA)^{-1}B</span>.<span class="exam-errata">（勘误：下标对调：应为 <span class="tex-math">I_m - AB</span> 与 <span class="tex-math">I_n - BA</span>）</span></p>
 <p><em>引理 1 的证明：</em>对分块矩阵 <span class="tex-math">\begin{pmatrix} I_n &amp; 0 \\ 0 &amp; I_m - AB \end{pmatrix}</span> 做初等变换得到 <span class="tex-math tex-display">\begin{align*}
 &amp;\begin{pmatrix} I_n &amp; -B \\ 0 &amp; I_m \end{pmatrix}
 \begin{pmatrix} I_n &amp; 0 \\ A &amp; I_m \end{pmatrix}
@@ -218,7 +218,7 @@ A_4 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},</span> 求 (I) 到 (
 <p>求 <span class="tex-math">\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}</span> 在基 (I) 下的坐标.</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> （注：配套参考解答中第 5 题的矩阵数据与本卷不一致，且缺少第 (3) 小问，故此处暂缺与本卷匹配的解答。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：配套参考解答中第 5 题的矩阵数据与本卷不一致，且缺少第 (3) 小问，故此处暂缺与本卷匹配的解答）</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -233,7 +233,7 @@ A_4 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},</span> 求 (I) 到 (
 <p>设 <span class="tex-math">W_1 = \{x \in F^n \mid Ax = x\}</span>，<span class="tex-math">W_2 = \{x \in F^n \mid Ax = -x\}</span>. 证明：<span class="tex-math">W_1</span> 及 <span class="tex-math">W_2</span> 为 <span class="tex-math">F^n</span> 的子空间，并且 <span class="tex-math">W_1</span> 的一组基与 <span class="tex-math">W_2</span> 的一组基合并起来构成 <span class="tex-math">F^n</span> 的一组基.</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> <strong>注.</strong>从后半学期的角度来看，这里实际上就是要证明 <span class="tex-math">A</span> 可以相似对角化到矩阵 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; 0 \end{pmatrix}</span>（原文如此）.</p>
+<p><strong>【解答】</strong> <strong>注.</strong>从后半学期的角度来看，这里实际上就是要证明 <span class="tex-math">A</span> 可以相似对角化到矩阵 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; 0 \end{pmatrix}</span>.<span class="exam-errata">（勘误：由 <span class="tex-math">A^2=I</span>，应为 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; -I_{n-r} \end{pmatrix}</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -242,7 +242,7 @@ A_4 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},</span> 求 (I) 到 (
 <dt><span>(2)</span></dt>
 <dd>
 <p>首先证明 <span class="tex-math">W_1</span> 是 <span class="tex-math">F^n</span> 的子空间，只需要验证对于加法与数乘封闭. 首先，对于任意的 <span class="tex-math">x_1, x_2 \in W_1</span>，有 <span class="tex-math tex-display">A(x_1 + x_2) = Ax_1 + Ax_2 = x_1 + x_2,</span> 所以 <span class="tex-math">W_1</span> 关于加法封闭. 对任意的 <span class="tex-math">x \in W_1</span>，<span class="tex-math">\alpha \in F</span>，有 <span class="tex-math tex-display">A(\alpha x) = \alpha A(x) = \alpha x,</span> 所以 <span class="tex-math">W_1</span> 关于数乘封闭. 综上 <span class="tex-math">W_1</span> 是 <span class="tex-math">F^n</span> 的子空间，类似可得 <span class="tex-math">W_2</span> 是 <span class="tex-math">F^n</span> 的子空间. 下面来证明后半部分.</p>
-<p>首先 <span class="tex-math">\dim(W_1) = n - \operatorname{rank}(A - I)</span>，<span class="tex-math">\dim(W_2) = n - \operatorname{rank}(A + I)</span>，结合 (1) 可以知道 <span class="tex-math tex-display">\dim(W_1) + \dim(W_2) = n.</span> 于是，如果取出 <span class="tex-math">W_1</span> 的一组基 <span class="tex-math">\{\alpha_i\}</span>，<span class="tex-math">i = 1, \cdots, r</span>，则可以取出 <span class="tex-math">W_2</span> 的一组基 <span class="tex-math">\{\beta_j\}</span>，<span class="tex-math">j = i</span>（原文如此）<span class="tex-math">, \cdots, n - r</span>. 下面只需要证明 <span class="tex-math">\{\alpha_1, \cdots, \alpha_r, \beta_1, \cdots, \beta_{n-r}\}</span> 线性无关.</p>
+<p>首先 <span class="tex-math">\dim(W_1) = n - \operatorname{rank}(A - I)</span>，<span class="tex-math">\dim(W_2) = n - \operatorname{rank}(A + I)</span>，结合 (1) 可以知道 <span class="tex-math tex-display">\dim(W_1) + \dim(W_2) = n.</span> 于是，如果取出 <span class="tex-math">W_1</span> 的一组基 <span class="tex-math">\{\alpha_i\}</span>，<span class="tex-math">i = 1, \cdots, r</span>，则可以取出 <span class="tex-math">W_2</span> 的一组基 <span class="tex-math">\{\beta_j\}</span>，<span class="tex-math">j = i, \cdots, n - r</span><span class="exam-errata">（勘误：下标原文作 <span class="tex-math">j=i</span>，应为 <span class="tex-math">j=1</span>）</span>. 下面只需要证明 <span class="tex-math">\{\alpha_1, \cdots, \alpha_r, \beta_1, \cdots, \beta_{n-r}\}</span> 线性无关.</p>
 <p>假设它们线性相关，则存在一系列系数 <span class="tex-math">\lambda_i, \mu_j</span>，使得 <span class="tex-math tex-display">\lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r + \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r} = 0.</span> 等式两边同时作用 <span class="tex-math">A</span> 得到 <span class="tex-math tex-display">A(\lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r + \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r})
 = \lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r - \mu_1 \beta_1 - \cdots - \mu_{n-r} \beta_{n-r} = 0.</span> 记 <span class="tex-math">\alpha = \lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r</span>，<span class="tex-math">\beta = \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r}</span>，则上述两个方程就变成了 <span class="tex-math tex-display">\alpha + \beta = 0,\qquad \alpha - \beta = 0.</span> 于是得到 <span class="tex-math">\alpha = \beta = 0</span>，再结合 <span class="tex-math">\alpha, \beta</span> 的定义及 <span class="tex-math">\{\alpha_i\}, \{\beta_j\}</span> 分别是一组基，可以得到 <span class="tex-math">\lambda_i = \mu_j = 0</span>（<span class="tex-math">i = 1, \cdots, r</span>，<span class="tex-math">j = 1, \cdots, n - r</span>）. 所以 <span class="tex-math">\{\alpha_1, \cdots, \alpha_r, \beta_1, \cdots, \beta_{n-r}\}</span> 线性无关，从而它们是 <span class="tex-math">F^n</span> 中的一组基.</p>
 </dd>

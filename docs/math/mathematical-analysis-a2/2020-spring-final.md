@@ -30,7 +30,7 @@ title: "2020 年春季学期数学分析 A2 期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>且（原文如此，疑为“求”）<span class="tex-math">x^2+2y^2+3z^2=21</span> 上与 <span class="tex-math">x+4y+6z=0</span> 平行的切平面。</p>
+<p>且<span class="exam-errata">（勘误：原文作“且”，疑为“求”）</span><span class="tex-math">x^2+2y^2+3z^2=21</span> 上与 <span class="tex-math">x+4y+6z=0</span> 平行的切平面。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

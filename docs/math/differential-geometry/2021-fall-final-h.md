@@ -23,7 +23,7 @@ title: "2021 年秋季学期微分几何（H）期末试卷"
 </dd>
 <dt><span>三、</span></dt>
 <dd>
-<p>设 <span class="tex-math">p</span> 为正则曲面 <span class="tex-math">\Sigma</span> 上一点，<span class="tex-math">K(p)</span> 为 <span class="tex-math">p</span> 处 Gauss 曲率，<span class="tex-math">L(r),A(r)</span> 分别为以 <span class="tex-math">p</span> 为圆心的测地圆周长和半径（原文如此）。证明：<span class="tex-math">\pi^2K(P)=\lim\limits_{r\to0}\dfrac{4\pi A(r)-L(r)^2}{r^4}</span>.</p>
+<p>设 <span class="tex-math">p</span> 为正则曲面 <span class="tex-math">\Sigma</span> 上一点，<span class="tex-math">K(p)</span> 为 <span class="tex-math">p</span> 处 Gauss 曲率，<span class="tex-math">L(r),A(r)</span> 分别为以 <span class="tex-math">p</span> 为圆心的测地圆周长和半径<span class="exam-errata">（勘误：“半径”应为“面积”）</span>。证明：<span class="tex-math">\pi^2K(P)=\lim\limits_{r\to0}\dfrac{4\pi A(r)-L(r)^2}{r^4}</span>.</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>

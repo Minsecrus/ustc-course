@@ -6,7 +6,7 @@ title: "2022 年秋季学期线性代数 B2 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b2/2022-fall-final-answers) / [试题+答案](/math/linear-algebra-b2/2022-fall-final-with-answers) · [下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2022-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2022-fall-final/2022-fall-final.tex)
+**试题** / [答案](/math/linear-algebra-b2/2022-fall-final-answers) / [试题+答案](/math/linear-algebra-b2/2022-fall-final-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2022-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2022-fall-final/2022-fall-final.tex)
 
 </div>
 
@@ -39,7 +39,7 @@ title: "2022 年秋季学期线性代数 B2 期末试卷"
 </dd>
 <dt><span>、</span></dt>
 <dd>
-<p>给定矩阵 <span class="tex-math">A \in F^{m\times n},\ B \in F^{n\times p}</span>。定义线性映射 <span class="tex-math">\mathcal{A} : x \in F^n \to Ax \in F^m</span> 与 <span class="tex-math">\mathcal{B} : y \in F^p \to By \in F^n</span>。记 <span class="tex-math">U = \ker(\mathcal{AB})</span>，求证：<span class="tex-math">\operatorname{Im}(\mathcal{B}\mid u) \subset \ker(\mathcal{A})</span>（原文如此），并由此证明 <span class="tex-math">r(AB) \ge r(A) + r(B) - n</span>。</p>
+<p>给定矩阵 <span class="tex-math">A \in F^{m\times n},\ B \in F^{n\times p}</span>。定义线性映射 <span class="tex-math">\mathcal{A} : x \in F^n \to Ax \in F^m</span> 与 <span class="tex-math">\mathcal{B} : y \in F^p \to By \in F^n</span>。记 <span class="tex-math">U = \ker(\mathcal{AB})</span>，求证：<span class="tex-math">\operatorname{Im}(\mathcal{B}\mid u) \subset \ker(\mathcal{A})</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">\mathcal{B}\mid u</span>，应为限制 <span class="tex-math">\mathcal{B}|_U</span>）</span>，并由此证明 <span class="tex-math">r(AB) \ge r(A) + r(B) - n</span>。</p>
 </dd>
 <dt><span>、</span></dt>
 <dd>

@@ -16,7 +16,7 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类低年级组）�
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成共行向量（原文如此）的一个极大无关组，则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
+<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成其行向量的一个极大无关组，则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
 <p><strong>【解答】</strong> <span class="tex-math">\begin{pmatrix}1&amp;0&amp;1\\0&amp;-4&amp;2\\1&amp;2&amp;0\end{pmatrix}</span>  or <span class="tex-math">\begin{pmatrix}3/2&amp;1&amp;1\\1&amp;2&amp;0\\1&amp;0&amp;1\end{pmatrix}</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>

@@ -6,7 +6,7 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类高年级组）�
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-10-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-10-final-math-upper-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-10-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-10-final-math-upper/cmc-10-final-math-upper.tex)
+**试题** / [答案](/math/cmc/cmc-10-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-10-final-math-upper-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-10-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-10-final-math-upper/cmc-10-final-math-upper.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类高年级组）�
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成共行向量（原文如此）的一个极大无关组. 则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
+<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成其行向量的一个极大无关组. 则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -119,7 +119,7 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类高年级组）�
 <p><span class="tex-math">s(x)</span> 在区间 <span class="tex-math">[a,b]</span> 上二阶连续可导.</p>
 </dd>
 </dl>
-<p><span>（原试题页此处缺少待证结论，以下两条据官方参考解答中的题面复述补出.）</span></p>
+<p><span class="exam-note">（注：原试题页此处缺少待证结论，以下两条据官方参考解答中的题面复述补出）</span></p>
 <p>1) 对区间 <span class="tex-math">[a,b]</span> 的任意实函数 <span class="tex-math">f(x)</span>，存在唯一的 <span class="tex-math">s(x)\in S[a,b]</span> 满足： <span class="tex-math tex-display">s(x_i)=f(x_i),\ i=0,1,\dots,n,\ s''(a)=s''(b)=0.</span> 2) 设 <span class="tex-math">f(x)\in C^2[a,b]</span>，则对满足 1) 的函数 <span class="tex-math">s(x)</span> 有 <span class="tex-math tex-display">\int_a^b\left(s''(x)\right)^2\,\mathrm{d}x\le\int_a^b\left(f''(x)\right)^2\,\mathrm{d}x,</span> 且等号成立当且仅当 <span class="tex-math">s(x)=f(x)</span>.</p>
 </div>
 

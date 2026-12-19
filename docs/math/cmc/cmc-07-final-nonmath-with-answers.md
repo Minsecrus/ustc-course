@@ -6,7 +6,7 @@ title: "第 7 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-07-final-nonmath) / [答案](/math/cmc/cmc-07-final-nonmath-answers) / **试题+答案** · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-nonmath/cmc-07-final-nonmath.tex)
+[试题](/math/cmc/cmc-07-final-nonmath) / [答案](/math/cmc/cmc-07-final-nonmath-answers) / **试题+答案** · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-nonmath/cmc-07-final-nonmath.tex)
 
 </div>
 
@@ -56,9 +56,9 @@ f(2k+1)&amp;=2\cdot(2k+1)!+\frac{(2k+1)!}{2!}+\frac{(2k+1)!}{3!}+\cdots+\frac{(2
 <div class="exam-body" v-pre>
 <p>设 <span class="tex-math">f(u,v)</span> 在全平面上有连续的偏导数，证明：曲面 <span class="tex-math">f\left(\dfrac{x-a}{z-c},\dfrac{y-b}{z-c}\right)=0</span> 的所有切平面都交于点 <span class="tex-math">(a,b,c)</span>.</p>
 <p><strong>【解答】</strong> 记 <span class="tex-math">F(x,y,z)=f\left(\dfrac{x-a}{z-c},\dfrac{y-b}{z-c}\right)</span>，则 <span class="tex-math tex-display">(F_x,F_y,F_z)=\left(\frac{f_1}{z-c},\frac{f_2}{z-c},\frac{-(x-a)f_1-(y-b)f_2}{(z-c)^2}\right)</span> 取曲面的法向量 <span class="tex-math tex-display">\vec{n}=\bigl((z-c)f_1,\ (z-c)f_2,\ -(x-a)f_1-(y-b)f_2\bigr).</span> 记 <span class="tex-math">(x,y,z)</span> 为曲面上的点，<span class="tex-math">(X,Y,Z)</span> 为切面上的点，则曲面上过点 <span class="tex-math">(x,y,z)</span> 的切平面方程为 <span class="tex-math tex-display">\begin{gathered}
-\bigl[(z-c)f_1\bigr](X-c)\text{（原文如此）}+\bigl[(z-c)f_2\bigr](Y-y)\\
+\bigl[(z-c)f_1\bigr](X-c)+\bigl[(z-c)f_2\bigr](Y-y)\\
 -\bigl[(x-a)f_1+(y-b)f_2\bigr](Z-z)=0
-\end{gathered}</span> 容易验证，对任意 <span class="tex-math">(x,y,z)\ (z\ne c)</span>，<span class="tex-math">(X,Y,Z)=(a,b,c)</span> 都满足上述切平面方程.</p>
+\end{gathered}</span> <span class="exam-errata">（勘误：上式第一项中的 <span class="tex-math">(X-c)</span> 应为 <span class="tex-math">(X-x)</span>）</span> 容易验证，对任意 <span class="tex-math">(x,y,z)\ (z\ne c)</span>，<span class="tex-math">(X,Y,Z)=(a,b,c)</span> 都满足上述切平面方程.</p>
 </div>
 
 ## 三、（本题满分 14 分）

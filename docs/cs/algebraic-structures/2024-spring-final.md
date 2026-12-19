@@ -6,7 +6,7 @@ title: "2024 年春季学期代数结构期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2024-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2024-spring-final/2024-spring-final.tex)
+[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algebraic-structures/pdf/2024-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algebraic-structures/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "2024 年春季学期代数结构期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>证明：若 <span class="tex-math">m</span> 与 <span class="tex-math">n</span> 互素，则 <span class="tex-math">m^{\varphi(n)}+n^{\varphi(m)}=1\pmod{mn}</span>（原文如此）。</p>
+<p>证明：若 <span class="tex-math">m</span> 与 <span class="tex-math">n</span> 互素，则 <span class="tex-math">m^{\varphi(n)}+n^{\varphi(m)}=1\pmod{mn}</span>。<span class="exam-errata">（勘误：此处 <span class="tex-math">=</span> 应为同余号 <span class="tex-math">\equiv</span>）</span></p>
 </dd>
 </dl>
 </dd>

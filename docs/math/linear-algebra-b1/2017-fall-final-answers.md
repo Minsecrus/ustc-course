@@ -6,7 +6,7 @@ title: "2017 年秋季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2017-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2017-fall-final-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2017-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2017-fall-final/2017-fall-final.tex)
+[试题](/math/linear-algebra-b1/2017-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2017-fall-final-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2017-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 
@@ -114,14 +114,14 @@ e_4 = \frac{\beta_4}{|\beta_4|} = \begin{pmatrix} \frac{1}{2} \\ -\frac{1}{2} \\
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（注：原参考解答将题中 <span class="tex-math">\alpha_2 = (1, -2, -1)^T</span> 误抄为 <span class="tex-math">\alpha_2 = (1, -2, -2)^T</span>，以下为原解答基于 <span class="tex-math">\alpha_2 = (1, -2, -2)^T</span> 给出的计算过程，原文如此，与原题干不符．）</p>
+<p><span class="exam-errata">（勘误：原参考解答将题中 <span class="tex-math">\alpha_2 = (1, -2, -1)^T</span> 误抄为 <span class="tex-math">\alpha_2 = (1, -2, -2)^T</span>，以下为原解答基于误抄向量给出的计算过程，与题干不符）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
 <p>我们知道，实对称矩阵属于不同特征值的特征向量是互相垂直的，所以特征值 <span class="tex-math">3</span> 的特征向量一定与 <span class="tex-math">\alpha_1, \alpha_2</span> 垂直．设 <span class="tex-math">\alpha_3 = \begin{pmatrix} x_1 &amp; x_2 &amp; x_3 \end{pmatrix}^T</span> 是属于特征值 <span class="tex-math">3</span> 的特征向量，则通过与 <span class="tex-math">\alpha_1, \alpha_2</span> 内积等于 <span class="tex-math">0</span> 可以得到如下方程组： <span class="tex-math tex-display">\begin{cases}
 -x_1 - x_2 + x_3 = 0, \\
 x_1 - 2x_2 - 2x_3 = 0.
-\end{cases}</span> 解方程得到 <span class="tex-math tex-display">\alpha_3 = t\begin{pmatrix} -4 &amp; 1 &amp; -3 \end{pmatrix}^T.</span> （原文如此，未注明 <span class="tex-math">t \neq 0</span>．）</p>
+\end{cases}</span> 解方程得到 <span class="tex-math tex-display">\alpha_3 = t\begin{pmatrix} -4 &amp; 1 &amp; -3 \end{pmatrix}^T.</span> <span class="exam-errata">（勘误：未注明 <span class="tex-math">t \neq 0</span>）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -141,13 +141,13 @@ x_1 - 2x_2 - 2x_3 = 0.
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>本题考虑使用数学归纳法．首先，对 <span class="tex-math">n = 2</span>， <span class="tex-math tex-display">\det(A) \leqslant a_{11} a_{22} - a_{12}^2 \leqslant a_{11} a_{22}\quad\text{（原文如此，第一个 $\leqslant$ 应为 $=$）}</span> 结论成立．假设 <span class="tex-math">n - 1</span> 时情况成立，下面考虑 <span class="tex-math">n</span> 的情况．</p>
+<p>本题考虑使用数学归纳法．首先，对 <span class="tex-math">n = 2</span>， <span class="tex-math tex-display">\det(A) \leqslant a_{11} a_{22} - a_{12}^2 \leqslant a_{11} a_{22}</span> <span class="exam-errata">（勘误：第一个 <span class="tex-math">\leqslant</span> 应为 <span class="tex-math">=</span>）</span> 结论成立．假设 <span class="tex-math">n - 1</span> 时情况成立，下面考虑 <span class="tex-math">n</span> 的情况．</p>
 <p>对矩阵 <span class="tex-math">A</span> 进行如下分块： <span class="tex-math tex-display">A = \begin{pmatrix} A_{n-1} &amp; \alpha \\ \alpha^T &amp; a_{nn} \end{pmatrix},</span> 其中 <span class="tex-math">A_{n-1}</span> 是 <span class="tex-math">n - 1</span> 阶方阵．由于 <span class="tex-math">A</span> 正定，所以 <span class="tex-math">A</span> 的各阶顺序主子式大于 <span class="tex-math">0</span>，所以 <span class="tex-math">A_{n-1}</span> 的各阶顺序主子式大于 <span class="tex-math">0</span>，所以 <span class="tex-math">A_{n-1}</span> 正定，所以 <span class="tex-math">A_{n-1}</span> 可逆．对 <span class="tex-math">A</span> 做合同变换如下： <span class="tex-math tex-display">\begin{align*}
 &amp;\begin{pmatrix} I_{n-1} &amp; 0 \\ -\alpha^T A_{n-1}^{-1} &amp; 1 \end{pmatrix}
 \begin{pmatrix} A_{n-1} &amp; \alpha \\ \alpha^T &amp; a_{nn} \end{pmatrix}
 \begin{pmatrix} I_{n-1} &amp; -A_{n-1}^{-1} \alpha \\ 0 &amp; 1 \end{pmatrix} \\
-&amp;\qquad = \begin{pmatrix} A_{n-1} &amp; 0 \\ 0 &amp; a_{nn} - \alpha^T A_{n-1} \alpha \end{pmatrix}\quad\text{（原文如此，$A_{n-1}$ 应为 $A_{n-1}^{-1}$）}.
-\end{align*}</span> 注意到上述合同变换所用到的初等矩阵的行列式都为 <span class="tex-math">1</span>，因此 <span class="tex-math">A</span> 的行列式就是上述准对角阵的行列式，即 <span class="tex-math tex-display">\det(A) = \det(A_{n-1})(a_{nn} - \alpha^T A_{n-1} \alpha)\quad\text{（原文如此，$A_{n-1}$ 应为 $A_{n-1}^{-1}$）}.</span> 因为 <span class="tex-math">A_{n-1}</span> 正定，所以 <span class="tex-math tex-display">\alpha^T A_{n-1} \alpha \geqslant 0\quad\text{（原文如此，$A_{n-1}$ 应为 $A_{n-1}^{-1}$）}.</span> 所以就可以得到 <span class="tex-math tex-display">\det(A) \leqslant \det(A_{n-1}) a_{nn} = a_{nn} d_{n-1}.</span></p>
+&amp;\qquad = \begin{pmatrix} A_{n-1} &amp; 0 \\ 0 &amp; a_{nn} - \alpha^T A_{n-1} \alpha \end{pmatrix}.
+\end{align*}</span> <span class="exam-errata">（勘误：右下角中 <span class="tex-math">A_{n-1}</span> 应为 <span class="tex-math">A_{n-1}^{-1}</span>）</span> 注意到上述合同变换所用到的初等矩阵的行列式都为 <span class="tex-math">1</span>，因此 <span class="tex-math">A</span> 的行列式就是上述准对角阵的行列式，即 <span class="tex-math tex-display">\det(A) = \det(A_{n-1})(a_{nn} - \alpha^T A_{n-1} \alpha).</span> <span class="exam-errata">（勘误：二次型中 <span class="tex-math">A_{n-1}</span> 应为 <span class="tex-math">A_{n-1}^{-1}</span>）</span> 因为 <span class="tex-math">A_{n-1}</span> 正定，所以 <span class="tex-math tex-display">\alpha^T A_{n-1} \alpha \geqslant 0.</span> <span class="exam-errata">（勘误：<span class="tex-math">A_{n-1}</span> 应为 <span class="tex-math">A_{n-1}^{-1}</span>）</span> 所以就可以得到 <span class="tex-math tex-display">\det(A) \leqslant \det(A_{n-1}) a_{nn} = a_{nn} d_{n-1}.</span></p>
 </dd>
 </dl>
 </div>

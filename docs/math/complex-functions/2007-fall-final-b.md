@@ -74,7 +74,7 @@ title: "2007 年秋季学期复变函数（B）期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（12 分）用 Laplace 变换的方法求解处值问题（原文如此）： <span class="tex-math tex-display">\begin{cases}
+<p>（12 分）用 Laplace 变换的方法求解初值问题： <span class="tex-math tex-display">\begin{cases}
   y'' - 2y' + 2y = t \\
   y(0) = 0,\ y'(0) = 1
 \end{cases}</span></p>
@@ -85,7 +85,7 @@ title: "2007 年秋季学期复变函数（B）期末试卷"
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>（7 分）设 <span class="tex-math">f(z)</span> 和 <span class="tex-math">g(z)</span> 区域 <span class="tex-math">D</span> 内解析（原文如此），<span class="tex-math">a_1, a_2, \cdots, a_n, \cdots</span> 是 <span class="tex-math">D</span> 内的一个点列，<span class="tex-math">\lim_{n\to+\infty} a_n = a \in D</span>，如果对于任意的 <span class="tex-math">k</span>，都有 <span class="tex-math">f(a_k) = g(a_k)</span>，求证：在 <span class="tex-math">D</span> 内恒有 <span class="tex-math">f(z) = g(z)</span> 成立．</p>
+<p>（7 分）设 <span class="tex-math">f(z)</span> 和 <span class="tex-math">g(z)</span> 在区域 <span class="tex-math">D</span> 内解析，<span class="tex-math">a_1, a_2, \cdots, a_n, \cdots</span> 是 <span class="tex-math">D</span> 内的一个点列，<span class="tex-math">\lim_{n\to+\infty} a_n = a \in D</span>，如果对于任意的 <span class="tex-math">k</span>，都有 <span class="tex-math">f(a_k) = g(a_k)</span>，求证：在 <span class="tex-math">D</span> 内恒有 <span class="tex-math">f(z) = g(z)</span> 成立．</p>
 </dd>
 </dl>
 </div>

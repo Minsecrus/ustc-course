@@ -14,7 +14,7 @@ title: "2019 年秋季学期微分几何期中试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">S : \vec{r} = \vec{r}(u, v) = (u, v, f(u, v))^{T}</span>，<span class="tex-math">(u, v) \in D</span> 为 <span class="tex-math">\mathbb{R}^{3}</span> 中的光滑参数曲面。其中，<span class="tex-math">D</span> 为 <span class="tex-math">\mathbb{R}^{2}</span> 上的的（原文如此）单连通区域。计算曲面 <span class="tex-math">S</span> 的 Gauss 曲率和平均曲率。</p>
+<p>（20 分）设 <span class="tex-math">S : \vec{r} = \vec{r}(u, v) = (u, v, f(u, v))^{T}</span>，<span class="tex-math">(u, v) \in D</span> 为 <span class="tex-math">\mathbb{R}^{3}</span> 中的光滑参数曲面。其中，<span class="tex-math">D</span> 为 <span class="tex-math">\mathbb{R}^{2}</span> 上的单连通区域。计算曲面 <span class="tex-math">S</span> 的 Gauss 曲率和平均曲率。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -49,7 +49,7 @@ title: "2019 年秋季学期微分几何期中试卷"
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>原卷此处下方有手写批注“<span class="tex-math">\tau = 0</span>，<span style="color: red">[原卷字迹不清]</span>”。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>原卷此处下方有手写批注“<span class="tex-math">\tau = 0</span>，<span class="exam-illegible">[原卷字迹不清]</span>”。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 </div>

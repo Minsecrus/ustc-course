@@ -6,7 +6,7 @@ title: "2025 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2025-spring-midterm) / [答案](/math/linear-algebra-b1/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2025-spring-midterm/2025-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2025-spring-midterm) / [答案](/math/linear-algebra-b1/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2025-spring-midterm/2025-spring-midterm.tex)
 
 </div>
 
@@ -80,7 +80,7 @@ B = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}.</span>
 8 &amp; 5 &amp; 7
 \end{pmatrix}
 = \begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \alpha_3 \end{pmatrix} T.</span> 由 <span class="tex-math">|T| = 0</span>，可知 <span class="tex-math">\operatorname{rank}(\beta_1, \beta_2, \beta_3) = \operatorname{rank}(T) &lt; 3</span>，<span class="tex-math">\therefore \beta_1, \beta_2, \beta_3</span> 线性相关．<br />
-（注：原卷第 2 页另附手写线性相关关系式：<span class="tex-math">-11(2\alpha_1 - \alpha_2 + 8\alpha_3) + 5(-\alpha_1 + 5\alpha_2 + 5\alpha_3) + 9(3\alpha_1 - 4\alpha_2 + 7\alpha_3) = 0</span>．）</p>
+<span class="exam-note">（注：原卷第 2 页另附手写线性相关关系式：<span class="tex-math">-11(2\alpha_1 - \alpha_2 + 8\alpha_3) + 5(-\alpha_1 + 5\alpha_2 + 5\alpha_3) + 9(3\alpha_1 - 4\alpha_2 + 7\alpha_3) = 0</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -125,7 +125,7 @@ x_1  &amp;+{}&amp; ax_2 &amp;-{}&amp; 2x_3 &amp;= 2 \\
 <p>在有解的情况下，给出方程组的通解．</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> <strong>解：</strong> 记 <span class="tex-math">A = \begin{pmatrix} 1 &amp; 2 &amp; 5 \\ 1 &amp; a &amp; -2 \\ 2 &amp; 5 &amp; a \end{pmatrix}</span>．计算得 <span class="tex-math">|A| = (a - 3)(a - 9)</span>（注：原参考答案此处误印为 <span class="tex-math">(a - 3)(3 - 9)</span>）．</p>
+<p><strong>【解答】</strong> <strong>解：</strong> 记 <span class="tex-math">A = \begin{pmatrix} 1 &amp; 2 &amp; 5 \\ 1 &amp; a &amp; -2 \\ 2 &amp; 5 &amp; a \end{pmatrix}</span>．计算得 <span class="tex-math">|A| = (a - 3)(a - 9)</span><span class="exam-errata">（勘误：原参考答案此处误印为 <span class="tex-math">(a - 3)(3 - 9)</span>）</span>．</p>
 <p><strong>情形 1：</strong> 当 <span class="tex-math">a \neq 3</span> 且 <span class="tex-math">a \neq 9</span> 时，方程组有唯一解．利用 Cramer 法则，可求得唯一解 <span class="tex-math tex-display">\left( \frac{3a - 20}{a - 9},\; \frac{1}{9 - a},\; \frac{1}{9 - a} \right)^{\mathrm{T}}.</span></p>
 <p><strong>情形 2：</strong> 当 <span class="tex-math">a = 3</span> 时， <span class="tex-math tex-display">\begin{pmatrix}
 1 &amp; 2 &amp; 5 &amp; 3 \\

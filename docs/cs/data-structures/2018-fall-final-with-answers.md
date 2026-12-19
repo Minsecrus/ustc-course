@@ -6,7 +6,7 @@ title: "2018 年秋季学期数据结构及其算法期末试卷（A 卷）及�
 
 <div class="exam-links">
 
-[试题](/cs/data-structures/2018-fall-final) / [答案](/cs/data-structures/2018-fall-final-answers) / **试题+答案** · [下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2018-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/cs/data-structures/2018-fall-final) / [答案](/cs/data-structures/2018-fall-final-answers) / **试题+答案** · [下载 PDF（128 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2018-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -129,7 +129,7 @@ C. <code>[gc, ax, eb, cd, bb]ff[da, ha]</code> D. <code>[ax, bb, cd, da]ff[eb, g
 <dt><span>5.</span></dt>
 <dd>
 <p>程序段 <code>i=0; while (i*i&lt;=n) s+=(i++);</code> 的时间复杂度是<span class="blank"></span>。</p>
-<p><strong>【解答】</strong> <span class="tex-math">o(\sqrt{n})</span>（原文如此）</p>
+<p><strong>【解答】</strong> <span class="tex-math">o(\sqrt{n})</span><span class="exam-errata">（勘误：渐近记号应为大 <span class="tex-math">O</span>，即 <span class="tex-math">O(\sqrt{n})</span>）</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -724,7 +724,7 @@ void func (int a[],int k,int n){
 <pre><code>void GetMinVal(NODE* pHead,int&amp; minx){
     return minx=pHead-&gt;next?min(minx,min(GetMinVal(pHead-&gt;next),pHead-&gt;next-&gt;val)):pHead-&gt;val;
 }</code></pre>
-<p>（参考答案代码原文如此：<code>void</code> 函数带返回值，递归调用缺少参数。）</p>
+<p><span class="exam-errata">（勘误：参考答案代码中 <code>void</code> 函数带返回值，递归调用缺少参数）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -736,7 +736,7 @@ void func (int a[],int k,int n){
         if(i!=k)swap(i-&gt;val,k-&gt;val);
     }
 }</code></pre>
-<p>（参考答案代码原文如此：<code>k</code> 应声明为 <code>NODE*</code>，<code>j=k</code> 应为 <code>k=j</code>。）</p>
+<p><span class="exam-errata">（勘误：参考答案代码中 <code>k</code> 应声明为 <code>NODE*</code>，<code>j=k</code> 应为 <code>k=j</code>）</span></p>
 </dd>
 </dl>
 </dd>
@@ -779,7 +779,7 @@ double ASL(const node* p){
     Calc(p,nodeNum,sum);
     return (double)sum/nodeNum;
 }</code></pre>
-<p>（参考答案代码原文如此：<code>Calc</code> 中的两处递归调用写成了 <code>Check</code>。）</p>
+<p><span class="exam-errata">（勘误：参考答案代码中 <code>Calc</code> 中的两处递归调用写成了 <code>Check</code>）</span></p>
 </dd>
 </dl>
 </dd>

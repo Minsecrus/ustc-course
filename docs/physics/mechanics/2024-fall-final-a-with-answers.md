@@ -6,7 +6,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）及参考解
 
 <div class="exam-links">
 
-[试题](/physics/mechanics/2024-fall-final-a) / [答案](/physics/mechanics/2024-fall-final-a-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
+[试题](/physics/mechanics/2024-fall-final-a) / [答案](/physics/mechanics/2024-fall-final-a-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）及参考解
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/mechanics/2024-fall-final-a-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>
-<p><strong>【解答】</strong> 最终答案 <span class="tex-math">1/15\,m</span> 或 <span class="tex-math">1/30\,M</span>（原文如此，略去了因子 <span class="tex-math">v_0^2</span>）。第一步利用动量守恒计算完全非弹性碰撞后的速度；第二步可利用多种方法计算最大势能损耗，比如利用碰撞后初始动能减系统质心动能。答案正确 15 分；只有方法（方程）正确而计算错误 10 分；方法（方程）有误 0 分。</p>
+<p><strong>【解答】</strong> 最终答案 <span class="tex-math">1/15\,m</span> 或 <span class="tex-math">1/30\,M</span><span class="exam-errata">（勘误：略去了因子 <span class="tex-math">v_0^2</span>）</span>。第一步利用动量守恒计算完全非弹性碰撞后的速度；第二步可利用多种方法计算最大势能损耗，比如利用碰撞后初始动能减系统质心动能。答案正确 15 分；只有方法（方程）正确而计算错误 10 分；方法（方程）有误 0 分。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -93,7 +93,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）及参考解
 <p>（15 分）如图，地面上有两艘飞船 A 和 B，相距 <span class="tex-math">1\,\mathrm{km}</span>，用一根弹性绳连接，弹性绳恰好处于原长. 飞船的中点处建有一座信号站，与某时刻向两艘飞船同时发出光信号. 地面系中，两艘飞船在 <span class="tex-math">t=0</span> 时刻接收到光信号，并以很大的加速度几乎瞬间加速到 <span class="tex-math">v=0.8c</span> 向右运动.</p>
 <p>（1）求地面系认为 <span class="tex-math">t=1\,\mathrm{s}</span> 时两艘飞船的距离.</p>
 <p>（2）地面系认为弹性绳是否伸长？若伸长，求弹性绳的伸长量；若否，说明理由.</p>
-<p>（3）完成加速后，飞船系认为认为（原文如此）弹性绳是否伸长？说明理由.</p>
+<p>（3）完成加速后，飞船系认为弹性绳是否伸长？说明理由.</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/mechanics/2024-fall-final-a-with-answers-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
 </div>

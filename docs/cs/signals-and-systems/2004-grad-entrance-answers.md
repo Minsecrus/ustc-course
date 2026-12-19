@@ -6,7 +6,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2004-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2004-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [下载 PDF（132 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
 
 </div>
 
@@ -107,9 +107,9 @@ y_0[n]&amp;=\mathrm{IDFT}\{Y_0(k)\}=\mathrm{IDFT}\big\{X_0(k)\hat H_1(k)+\mathrm
 <dd>
 <p><span class="tex-math">h(t)</span> 可以写成 <span class="tex-math tex-display">h(t)=\frac{1}{2T}\mathrm{Sa}\Big(\frac{\pi}{T}t\Big)*\Big[\delta(t)+2\delta\Big(t-\frac{T}{2}\Big)+\delta(t-T)\Big] \tag*{（3分）}</span> 由于 <span class="tex-math tex-display">\frac{1}{T}\mathrm{Sa}\Big(\frac{\pi}{T}t\Big)\ \xleftrightarrow{\ \mathscr{F}\ }\ H_{\mathrm{LP}}(\omega)=\begin{cases}1, &amp; |\omega|&lt;\pi/T\\ 0, &amp; |\omega|&gt;\pi/T\end{cases} \tag*{（2分）}</span> 利用傅里叶变换的时域卷积性质，可以得到该连续时间 LTI 系统的频率响应 <span class="tex-math">H(\omega)</span> <span class="tex-math tex-display">\begin{align*}
 H(\omega)&amp;=\frac{1}{2}H_{\mathrm{LP}}(\omega)\Big[1+2\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}+\mathrm{e}^{-\mathrm{j}\omega T}\Big]\\
-&amp;=\frac{1}{2}H_{\mathrm{LP}}(\omega)\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}\Big[\mathrm{e}^{\mathrm{j}\frac{\omega T}{2}}+\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}\Big]^2\quad\text{（原文如此）}\\
+&amp;=\frac{1}{2}H_{\mathrm{LP}}(\omega)\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}\Big[\mathrm{e}^{\mathrm{j}\frac{\omega T}{2}}+\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}}\Big]^2\\
 &amp;=\frac{1}{2}(1+\cos\omega T)H_{\mathrm{LP}}(\omega)\mathrm{e}^{-\mathrm{j}\frac{\omega T}{2}} \tag*{（5分）}
-\end{align*}</span> 因此，有 <span class="tex-math tex-display">\left.\begin{aligned}
+\end{align*}</span> <span class="exam-errata">（勘误：第二行括号内指数原文作 <span class="tex-math">\pm\mathrm{j}\frac{\omega T}{2}</span>，应为 <span class="tex-math">\pm\mathrm{j}\frac{\omega T}{4}</span>）</span> 因此，有 <span class="tex-math tex-display">\left.\begin{aligned}
 &amp;|H(\omega)|=\begin{cases}\dfrac{1+\cos\omega T}{2}, &amp; |\omega|&lt;\pi/T\\[1ex] 0, &amp; |\omega|&gt;\pi/T\end{cases}\\
 &amp;\varphi(\omega)=-\frac{\omega T}{2}
 \end{aligned}\right\}\text{（1分）}</span> 幅频响应 <span class="tex-math">|H(\omega)|</span> 和相频响应 <span class="tex-math">\varphi(\omega)</span> 的图形如下图所示（每图 1 分），它是一个具有线性相位的升余弦低通滤波器。（2分）</p>
@@ -195,7 +195,7 @@ h[n]&amp;=\mathscr{Z}^{-1}\{H(z)\}=\mathscr{Z}^{-1}\Big\{\frac{(1+z^{-1})^{2N}}{
 &amp;y_c(t)=x_c(t)*\Big[\sum_{l=0}^{\infty}\alpha^l\delta(t-lT_0)\Big]\\
 &amp;\text{故它是一个单位冲激响应 } h(t)=\sum_{l=0}^{\infty}\alpha^l\delta(t-lT_0) \text{ 的因果 LTI 系统，}\\
 &amp;\text{系统稳定的条件为 } |\alpha|&lt;1.
-\end{aligned}\right\}\text{（3分）}</span> 其系统函数 <span class="tex-math tex-display">H(s)=\mathscr{L}\{h(t)\}=\sum_{l=0}^{\infty}\big(\alpha\mathrm{e}^{-sT_0}\big)^l=\frac{1}{1-\alpha\mathrm{e}^{-sT_0}}\qquad\text{（\textcolor{#c00}{[原卷字迹不清：此处分值已涂改]}）}</span> 它的逆系统的系统函数为 <span class="tex-math tex-display">H_I(s)=\frac{1}{H(s)}=1-\alpha\mathrm{e}^{-sT_0} \tag*{（2分）}</span> 此逆系统既因果，又稳定。逆系统的单位冲激响应为 <span class="tex-math tex-display">h_I(t)=\delta(t)-\alpha\delta(t-T_0) \tag*{（1分）}</span> 其方框图实现如下图所示。（2分）</p>
+\end{aligned}\right\}\text{（3分）}</span> 其系统函数 <span class="tex-math tex-display">H(s)=\mathscr{L}\{h(t)\}=\sum_{l=0}^{\infty}\big(\alpha\mathrm{e}^{-sT_0}\big)^l=\frac{1}{1-\alpha\mathrm{e}^{-sT_0}}</span> <span class="exam-illegible">[原卷字迹不清：此处分值已涂改]</span> 它的逆系统的系统函数为 <span class="tex-math tex-display">H_I(s)=\frac{1}{H(s)}=1-\alpha\mathrm{e}^{-sT_0} \tag*{（2分）}</span> 此逆系统既因果，又稳定。逆系统的单位冲激响应为 <span class="tex-math tex-display">h_I(t)=\delta(t)-\alpha\delta(t-T_0) \tag*{（1分）}</span> 其方框图实现如下图所示。（2分）</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-17.svg" alt="图 17" loading="lazy" /></span></div>
 </div>
@@ -206,7 +206,7 @@ h[n]&amp;=\mathscr{Z}^{-1}\{H(z)\}=\mathscr{Z}^{-1}\Big\{\frac{(1+z^{-1})^{2N}}{
 <p>抽样信号 <span class="tex-math tex-display">\begin{align*}
 y_p(t)&amp;=y_c(t)\cdot\sum_{n=-\infty}^{\infty}\delta(t-nT)=\sum_{n=-\infty}^{\infty}y_c(nT)\delta(t-nT)\\
 &amp;=\sum_{n=-\infty}^{\infty}\Big\{\sum_{l=0}^{\infty}\alpha^l x_c[(n-2l)T]\Big\}\delta(t-nT)
-\end{align*}</span> 转换成的离散时间序列 <span class="tex-math tex-display">y[n]=y_c(nT)=\sum_{l=0}^{\infty}\alpha^l x_c[(n-2l)\text{\textcolor{#c00}{[原卷字迹不清]}}] \tag*{（3分）}</span> 为使题图中最后的输出恢复成 <span class="tex-math">x_c(t)</span>，则理想内插滤波器 <span class="tex-math">H_L(\omega)</span> 的输入应为 <span class="tex-math">x_p(t)=\displaystyle\sum_{n=-\infty}^{\infty}x_c(nT)\delta(t-nT)</span>，故序列/冲激串转换器前的离散时间系统的输出应为 <span class="tex-math tex-display">x[n]=x_c(nT) \tag*{（2分）}</span> 因此，离散时间系统的系统函数 <span class="tex-math">H_d(z)</span> 应为 <span class="tex-math tex-display">H_d(z)=\frac{X(z)}{Y(z)}=\frac{X(z)}{\mathscr{Z}\Big\{\sum\limits_{l=0}^{\infty}(\alpha z^{-2})^l\Big\}}=\frac{X(z)}{X(z)\big/(1-\alpha z^{-2})}=1-\alpha z^{-2} \tag*{（2分）}</span> <span class="tex-math tex-display">h_d[n]=\mathscr{Z}^{-1}\{H_d(z)\}=\mathscr{Z}^{-1}\{1-\alpha z^{-2}\}=\delta[n]-\alpha\delta[n-2] \tag*{（1分）}</span> 其差分方程表示为 <span class="tex-math tex-display">x[n]=y[n]-\alpha y[n-2] \tag*{（1分）}</span> 其中 <span class="tex-math">y[n]</span> 是离散时间系统的输入，<span class="tex-math">x[n]</span> 为输出。它的三种基本单元构成的实现结构如下图所示。（2分）</p>
+\end{align*}</span> 转换成的离散时间序列 <span class="tex-math tex-display">y[n]=y_c(nT)=\sum_{l=0}^{\infty}\alpha^l x_c[(n-2l)\,?] \tag*{（3分）}</span> <span class="exam-illegible">[原卷字迹不清：上式 <span class="tex-math">(n-2l)</span> 后字迹不清，据上文应为 <span class="tex-math">T</span>]</span> 为使题图中最后的输出恢复成 <span class="tex-math">x_c(t)</span>，则理想内插滤波器 <span class="tex-math">H_L(\omega)</span> 的输入应为 <span class="tex-math">x_p(t)=\displaystyle\sum_{n=-\infty}^{\infty}x_c(nT)\delta(t-nT)</span>，故序列/冲激串转换器前的离散时间系统的输出应为 <span class="tex-math tex-display">x[n]=x_c(nT) \tag*{（2分）}</span> 因此，离散时间系统的系统函数 <span class="tex-math">H_d(z)</span> 应为 <span class="tex-math tex-display">H_d(z)=\frac{X(z)}{Y(z)}=\frac{X(z)}{\mathscr{Z}\Big\{\sum\limits_{l=0}^{\infty}(\alpha z^{-2})^l\Big\}}=\frac{X(z)}{X(z)\big/(1-\alpha z^{-2})}=1-\alpha z^{-2} \tag*{（2分）}</span> <span class="tex-math tex-display">h_d[n]=\mathscr{Z}^{-1}\{H_d(z)\}=\mathscr{Z}^{-1}\{1-\alpha z^{-2}\}=\delta[n]-\alpha\delta[n-2] \tag*{（1分）}</span> 其差分方程表示为 <span class="tex-math tex-display">x[n]=y[n]-\alpha y[n-2] \tag*{（1分）}</span> 其中 <span class="tex-math">y[n]</span> 是离散时间系统的输入，<span class="tex-math">x[n]</span> 为输出。它的三种基本单元构成的实现结构如下图所示。（2分）</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-answers-fig-18.svg" alt="图 18" loading="lazy" /></span></div>
 </div>

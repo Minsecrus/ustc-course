@@ -6,7 +6,7 @@ title: "2023 年春季学期热力学与统计物理（A）期末试卷参考解
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2023-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2023-spring-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2023-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2023-spring-final-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -121,7 +121,7 @@ m^2 &amp;= \overline{(n_\uparrow-n_\downarrow)^2}=\overline{n_\uparrow^2+n_\down
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>（原解答第 3、4 问合并给出，接上一问结果） <span class="tex-math tex-display">m^2=\frac{2e^{-\beta(\varepsilon-\mu)}}{1+2e^{-\beta(\varepsilon-\mu)}+e^{-\beta(2\varepsilon+U-2\mu)}}
+<p><span class="exam-note">（注：原解答第 3、4 问合并给出，接上一问结果）</span> <span class="tex-math tex-display">m^2=\frac{2e^{-\beta(\varepsilon-\mu)}}{1+2e^{-\beta(\varepsilon-\mu)}+e^{-\beta(2\varepsilon+U-2\mu)}}
 =\begin{cases}
 0 &amp; \mu&lt;\varepsilon\\
 1 &amp; \varepsilon&lt;\mu&lt;2\varepsilon+U\\

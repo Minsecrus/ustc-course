@@ -6,7 +6,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [下载 PDF（918 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
+**试题** / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2025-spring-final-with-answers) · [下载 PDF（921 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 
@@ -14,9 +14,9 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷"
 <p><strong>物理常数：</strong>普朗克常数 <span class="tex-math">h=6.63\times10^{-34}\,\mathrm{J\cdot s}</span>；玻尔兹曼常数 <span class="tex-math">k_B=1.38\times10^{-23}\,\mathrm{J/K}</span>。</p>
 <p><strong>超精细结构 A、B 系数：</strong> <span class="tex-math tex-display">E=A\,\bm I\cdot\bm J+B\,\frac{3(\bm I\cdot\bm J)^2+\frac32(\bm I\cdot\bm J)-I(I+1)J(J+1)}{2I(2I-1)J(2J-1)}</span></p>
 <p><strong>Pauli 矩阵性质：</strong><span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+\bm i\bm\sigma\cdot(\bm A\times\bm B)</span></p>
-<p>对氢原子主量子数为 <span class="tex-math">n</span>，轨道量子数为 <span class="tex-math">L</span> 时， <span class="tex-math tex-display">\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^2}\frac{1}{a_0}\ \text{（原文如此）},\qquad
+<p>对氢原子主量子数为 <span class="tex-math">n</span>，轨道量子数为 <span class="tex-math">L</span> 时， <span class="tex-math tex-display">\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^2}\frac{1}{a_0},\qquad
 \left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^3\left(L+\frac12\right)}\frac{1}{a_0^2},\qquad
-\left\langle\frac{1}{r^3}\right\rangle_{n,L}=\frac{1}{n^3L\left(L+\frac12\right)(L+1)}\frac{1}{a_0^3}</span> 这里 <span class="tex-math">a_0</span> 是玻尔半径。</p>
+\left\langle\frac{1}{r^3}\right\rangle_{n,L}=\frac{1}{n^3L\left(L+\frac12\right)(L+1)}\frac{1}{a_0^3}</span> <span class="exam-errata">（勘误：第一式左端应为 <span class="tex-math">\left\langle\frac{1}{r}\right\rangle_{n,L}</span>）</span> 这里 <span class="tex-math">a_0</span> 是玻尔半径。</p>
 <p><strong>Breit-Rabi 公式（忽略核磁矩）：</strong> <span class="tex-math tex-display">E_{F=I\pm1/2}=-\frac{\Delta E_{hfs}}{2(2I+1)}\pm\frac{\Delta E_{hfs}}{2}\left(1+\frac{4mx}{2I+1}+x^2\right)^{\frac12},</span> 这里，<span class="tex-math">x=\dfrac{g_J\mu_BB}{\Delta E_{hfs}}</span>。</p>
 <p><strong>Rb 原子参数：</strong><span class="tex-math">^{87}</span>Rb 核自旋 <span class="tex-math">I=3/2</span>。</p>
 <div class="center">
@@ -61,7 +61,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷"
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/intro-atomic-molecular-physics/2025-spring-final-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
 </div>
 <p>(a)（4 分）请简要分析 <span class="tex-math">(6s6p)\,{}^1P_1</span> 能量比 <span class="tex-math">(6s6p)\,{}^3P_1</span> 高的原因。</p>
-<p>(b)（6 分）在实验中，通常先使用 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^1P_1</span> 跃迁作为冷却光实现第一极（原文如此）MOT（蓝 MOT）。然后再将磁光阱的激光频率切换到 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^3P_1</span> 跃迁附近，将第一级 MOT 转换为第二级 MOT（绿 MOT）。请简单分析这个操作先后顺序的原因。</p>
+<p>(b)（6 分）在实验中，通常先使用 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^1P_1</span> 跃迁作为冷却光实现第一级 MOT（蓝 MOT）。然后再将磁光阱的激光频率切换到 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^3P_1</span> 跃迁附近，将第一级 MOT 转换为第二级 MOT（绿 MOT）。请简单分析这个操作先后顺序的原因。</p>
 <p>(c)（5 分）请估算绿 MOT 中原子的激光冷却的多普勒极限温度。</p>
 </dd>
 <dt><span>6.</span></dt>

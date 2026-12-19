@@ -6,7 +6,7 @@ title: "2023 年春季学期现代原子与分子物理导论期末试卷参考�
 
 <div class="exam-links">
 
-[试题](/physics/intro-atomic-molecular-physics/2023-spring-final) / **答案** / [试题+答案](/physics/intro-atomic-molecular-physics/2023-spring-final-with-answers) · [下载 PDF（910 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2023-spring-final) / **答案** / [试题+答案](/physics/intro-atomic-molecular-physics/2023-spring-final-with-answers) · [下载 PDF（913 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -93,7 +93,7 @@ H' &amp;= 0, &amp;&amp; r&gt;R\quad\text{（3 分）}
 <dd>
 <p>（a）偶极近似就是在跃迁波长远大于原子等效尺寸（波尔半径）的情况下，将跃迁矩阵元中的 <span class="tex-math">\mathrm{e}^{ikr}</span> 近似为 1。（成立条件 2 分，近似结果 2 分）</p>
 <p>（b）在电偶极跃迁条件下，<span class="tex-math">|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle</span> 可以跃迁到：<span class="tex-math">|5\mathrm{P}_{3/2}\ F=0, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=1, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=1\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=2\rangle</span>（写对一个态给 1 分，写错一个扣 1 分）</p>
-<p>（c）磁光阱中，激光波长应该选在 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=2, m_F=\pm 2\rangle</span> 到 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=3, m_F=\pm 3\rangle</span>（原文如此）跃迁波长的红失谐位置（跃迁的 <span class="tex-math">m_F</span> 写成单一正号或负号都可以，跃迁写对给 2 分，红失谐写对给 2 分）。</p>
+<p>（c）磁光阱中，激光波长应该选在 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=2, m_F=\pm 2\rangle</span> 到 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=3, m_F=\pm 3\rangle</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">5\mathrm{S}_{1/2}</span>，应为 <span class="tex-math">5\mathrm{P}_{3/2}</span>）</span>跃迁波长的红失谐位置（跃迁的 <span class="tex-math">m_F</span> 写成单一正号或负号都可以，跃迁写对给 2 分，红失谐写对给 2 分）。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

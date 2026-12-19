@@ -83,7 +83,7 @@ title: "2023 年春季学期近世代数期末试卷（B 卷）"
 </dd>
 <dt><span>(6)</span></dt>
 <dd>
-<p>设<span class="tex-math">K</span>是域，<span class="tex-math">x</span>是一个未定元，视<span class="tex-math">K(x^2+x+1)</span>为<span class="tex-math">K(x)</span>的子域. 请问<span class="tex-math">K(x)/K(x^2+x+1)</span>是否是代数扩张？如果是，请问扩张次数次数为多少.（原文如此）</p>
+<p>设<span class="tex-math">K</span>是域，<span class="tex-math">x</span>是一个未定元，视<span class="tex-math">K(x^2+x+1)</span>为<span class="tex-math">K(x)</span>的子域. 请问<span class="tex-math">K(x)/K(x^2+x+1)</span>是否是代数扩张？如果是，请问扩张次数为多少.</p>
 </dd>
 </dl>
 </div>

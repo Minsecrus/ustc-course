@@ -6,7 +6,7 @@ title: "2012 年秋季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2012-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2012-fall-final/2012-fall-final.tex)
+[下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2012-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2012-fall-final/2012-fall-final.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2012 年秋季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶实对称矩阵，且 <span class="tex-math">A^2 = -A</span>，则 <span class="tex-math">A</span> 的规范性（原文如此）为 <span class="tex-math">\underline{\hspace{2cm}}</span>.</p>
+<p>设 <span class="tex-math">A</span> 是 <span class="tex-math">n</span> 阶实对称矩阵，且 <span class="tex-math">A^2 = -A</span>，则 <span class="tex-math">A</span> 的规范型为 <span class="tex-math">\underline{\hspace{2cm}}</span>.</p>
 </dd>
 </dl>
 </div>
@@ -109,7 +109,7 @@ title: "2012 年秋季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（10 分）已知三阶矩阵 <span class="tex-math">A</span> 和三维列向量 <span class="tex-math">X</span>，求（原文如此）向量组 <span class="tex-math">X, AX, A^2X</span> 线性无关，且满足 <span class="tex-math">A^3X = 3AX - 2A^2X</span>，记 <span class="tex-math">P = (X\ AX\ A^2X)</span>. 求：</p>
+<p>（10 分）已知三阶矩阵 <span class="tex-math">A</span> 和三维列向量 <span class="tex-math">X</span>，求<span class="exam-errata">（勘误：疑为“若”或“设”）</span>向量组 <span class="tex-math">X, AX, A^2X</span> 线性无关，且满足 <span class="tex-math">A^3X = 3AX - 2A^2X</span>，记 <span class="tex-math">P = (X\ AX\ A^2X)</span>. 求：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

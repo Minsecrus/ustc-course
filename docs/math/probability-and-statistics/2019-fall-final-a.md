@@ -6,7 +6,7 @@ title: "2019 年秋季学期概率论与数理统计（A）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/probability-and-statistics/2019-fall-final-a-answers) / [试题+答案](/math/probability-and-statistics/2019-fall-final-a-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-a/2019-fall-final-a.tex)
+**试题** / [答案](/math/probability-and-statistics/2019-fall-final-a-answers) / [试题+答案](/math/probability-and-statistics/2019-fall-final-a-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-a/2019-fall-final-a.tex)
 
 </div>
 
@@ -101,14 +101,14 @@ title: "2019 年秋季学期概率论与数理统计（A）期末试卷"
 <dd>
 <p>（12 分）某次考试共有 100 道选择题，每道题都是 4 选 1.</p>
 <p>(1) 设某考生一点也不懂，完全靠蒙，求答对 20 题以上 40 题以下的概率是多少？</p>
-<p>(2) 设另一考生平常模拟考试的正确率时（原文如此）85%，求他答对 90 题以上的概率有多大？</p>
+<p>(2) 设另一考生平常模拟考试的正确率是 85%，求他答对 90 题以上的概率有多大？</p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
 <p>（15 分）设 <span class="tex-math">X_1,\dots,X_n</span> 为来自均匀总体 <span class="tex-math">U(-\theta,\theta)</span> 的简单随机样本，</p>
 <p>(1) 求 <span class="tex-math">\theta</span> 的矩估计 <span class="tex-math">\hat\theta_1</span> 和极大似然估计 <span class="tex-math">\hat\theta_2</span>；</p>
 <p>(2) <span class="tex-math">\hat\theta_1</span> 和 <span class="tex-math">\hat\theta_2</span> 是否是无偏的？若否，请修正。</p>
-<p>(3) 请问修正后的估计那个（原文如此）更有效？</p>
+<p>(3) 请问修正后的估计哪个更有效？</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>
@@ -145,7 +145,7 @@ title: "2019 年秋季学期概率论与数理统计（A）期末试卷"
 </dd>
 <dt><span>五、</span></dt>
 <dd>
-<p>（13 分）做一下（原文如此）试验比较人对红光或绿光的反应时间（单位 s）. 随机抽取了 8 人做实验，结果如下：</p>
+<p>（13 分）做一下<span class="exam-errata">（勘误：疑为“以下”或“一项”）</span>试验比较人对红光或绿光的反应时间（单位 s）. 随机抽取了 8 人做实验，结果如下：</p>
 <div class="center">
 <table>
 <thead>

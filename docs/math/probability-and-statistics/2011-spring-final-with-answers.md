@@ -6,7 +6,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2011-spring-final) / [答案](/math/probability-and-statistics/2011-spring-final-answers) / **试题+答案** · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
+[试题](/math/probability-and-statistics/2011-spring-final) / [答案](/math/probability-and-statistics/2011-spring-final-answers) / **试题+答案** · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
 
 </div>
 
@@ -120,7 +120,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷及参考解答"
 <dt><span>四、</span></dt>
 <dd>
 <p>某种疾病的发病率为 0.005，现随机调查 1000 人，考虑事件 <span class="tex-math">A=</span>“在调查的人中发病人数在 3 至 7 个人”，试：</p>
-<p>（1）使用 Possion（原文如此）逼近方法求 <span class="tex-math">P(A)</span>；</p>
+<p>（1）使用 Poisson 逼近方法求 <span class="tex-math">P(A)</span>；</p>
 <p>（2）使用中心极限定理求 <span class="tex-math">P(A)</span>。</p>
 <p><strong>【解答】</strong> （1）<span class="tex-math">\sum\limits_{k=3}^{7}\dfrac{5^k}{k!}\mathrm{e}^{-5}=0.742</span></p>
 <p>（2）<span class="tex-math">2\Phi\Bigl(\dfrac{2}{\sqrt{5\times 0.995}}\Bigr)-1=2\Phi(0.897)-1=0.63</span>。</p>
@@ -140,7 +140,7 @@ E\widehat{\sigma^2}&amp;=\frac1n\sum_i E(y_i-a_i\hat{\mu})^2=\frac1n\sum_i E\big
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>为了了解甲乙两企业的职工工资水平，分别从两个企业各随机抽取若干名职工调查，的（原文如此）如下数据（单位：元）：</p>
+<p>为了了解甲乙两企业的职工工资水平，分别从两个企业各随机抽取若干名职工调查，得如下数据（单位：元）：</p>
 <div class="center">
 <table>
 <thead>
@@ -176,7 +176,7 @@ E\widehat{\sigma^2}&amp;=\frac1n\sum_i E(y_i-a_i\hat{\mu})^2=\frac1n\sum_i E\big
 <p>（2）甲企业职工平均工资是否低于乙企业职工平均工资（<span class="tex-math">\alpha=0.05</span>）</p>
 <p><strong>【解答】</strong> 记 <span class="tex-math">X_i,Y_j</span> 分别为甲企业和乙企业的样本，则由 <span class="tex-math">\bar{X}=1081.429</span>，<span class="tex-math">S_X^2=129447.6</span>，<span class="tex-math">\bar{Y}=1456.25</span>，<span class="tex-math">S_Y^2=181026.8</span>，有</p>
 <p>（1）假设可以表述为 <span class="tex-math">H_0:\sigma_1^2=\sigma_2^2\leftrightarrow H_1:\sigma_1^2\neq\sigma_2^2</span>。检验统计量 <span class="tex-math">0.175=F_{0.975}(6,7)&lt;T=\dfrac{S_X^2}{S_Y^2}=0.7151&lt;F_{0.025}(6,7)=5.119</span>，故没有足够的理由认为两家企业工人工资方差不同。</p>
-<p>（2）由 (1) 的结果，可以认为两组样本方差是相同的，故对假设 <span class="tex-math">H_0:\mu_1\geq\mu_2\leftrightarrow H_1:\mu_1&lt;\mu_2</span>，检验统计量 <span class="tex-math tex-display">T=\frac{\bar{X}-\bar{Y}}{\sqrt{\frac{15}{728}\bigl(6S_X^2+7S_Y^2\bigr)}}=-1.8265&lt;t_{0.05}(13)=1.771\text{（原文如此）}</span> 所以拒绝零假设，故有充足的理由认为甲企业的平均工资低于乙企业的平均工资。</p>
+<p>（2）由 (1) 的结果，可以认为两组样本方差是相同的，故对假设 <span class="tex-math">H_0:\mu_1\geq\mu_2\leftrightarrow H_1:\mu_1&lt;\mu_2</span>，检验统计量 <span class="tex-math tex-display">T=\frac{\bar{X}-\bar{Y}}{\sqrt{\frac{15}{728}\bigl(6S_X^2+7S_Y^2\bigr)}}=-1.8265&lt;t_{0.05}(13)=1.771</span> <span class="exam-errata">（勘误：左侧检验临界值应为 <span class="tex-math">-t_{0.05}(13)=-1.771</span>）</span> 所以拒绝零假设，故有充足的理由认为甲企业的平均工资低于乙企业的平均工资。</p>
 </dd>
 </dl>
 </div>

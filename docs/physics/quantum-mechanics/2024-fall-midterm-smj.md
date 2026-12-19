@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期中试卷（石名俊班）"
 
 <div class="exam-links">
 
-[下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-smj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-smj/2024-fall-midterm-smj.tex)
+[下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-smj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-smj/2024-fall-midterm-smj.tex)
 
 </div>
 
@@ -65,7 +65,7 @@ title: "2024 年秋季学期量子力学（A）期中试卷（石名俊班）"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>现在对 Mach-Zehnder 干涉仪做一些改动，将第一个分束器 BS 改为极化分束器 PBS.“极化”原本是光学的概念，这里我们只是做一个名词上的借用. 极化分束器对粒子的作用为：在粒子通过极化分束器时，只有自旋状态为 <span class="tex-math">|0\rangle</span> 的粒子能从水平方向通过，即路径为 <span class="tex-math">|H\rangle</span>；只有自旋状态为 <span class="tex-math">|1\rangle</span> 的粒子能从竖直方向通过，即路径为 <span class="tex-math">|1\rangle</span>（原文如此）.</p>
+<p>现在对 Mach-Zehnder 干涉仪做一些改动，将第一个分束器 BS 改为极化分束器 PBS.“极化”原本是光学的概念，这里我们只是做一个名词上的借用. 极化分束器对粒子的作用为：在粒子通过极化分束器时，只有自旋状态为 <span class="tex-math">|0\rangle</span> 的粒子能从水平方向通过，即路径为 <span class="tex-math">|H\rangle</span>；只有自旋状态为 <span class="tex-math">|1\rangle</span> 的粒子能从竖直方向通过，即路径为 <span class="tex-math">|1\rangle</span><span class="exam-errata">（勘误：原文作路径 <span class="tex-math">|1\rangle</span>，疑为竖直路径 <span class="tex-math">|V\rangle</span>）</span>.</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/quantum-mechanics/2024-fall-midterm-smj-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 <p>图 1：将 Mach-Zehnder 干涉仪的第一个分束器改为极化分束器 (polarizing beam splitter)</p>

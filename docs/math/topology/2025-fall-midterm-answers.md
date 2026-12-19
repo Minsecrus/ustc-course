@@ -6,7 +6,7 @@ title: "2025 年秋季学期拓扑学期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/topology/2025-fall-midterm) / **答案** / [试题+答案](/math/topology/2025-fall-midterm-with-answers) · [下载 PDF（46 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2025-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2025-fall-midterm/2025-fall-midterm.tex)
+[试题](/math/topology/2025-fall-midterm) / **答案** / [试题+答案](/math/topology/2025-fall-midterm-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2025-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2025-fall-midterm/2025-fall-midterm.tex)
 
 </div>
 
@@ -189,7 +189,7 @@ title: "2025 年秋季学期拓扑学期中试卷参考解答"
 </dd>
 <dt><span>•</span></dt>
 <dd>
-<p>验证（原卷此处所标分值已被划去）</p>
+<p>验证<span class="exam-note">（注：原卷此处所标分值已被划去）</span></p>
 </dd>
 </dl>
 </dd>

@@ -6,7 +6,7 @@ title: "2025 年春季学期热力学与统计物理（A）期中试卷参考解
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2025-spring-midterm) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2025-spring-midterm-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2025-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2025-spring-midterm/2025-spring-midterm.tex)
+[试题](/physics/thermodynamics-statistical-physics/2025-spring-midterm) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2025-spring-midterm-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2025-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2025-spring-midterm/2025-spring-midterm.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "2025 年春季学期热力学与统计物理（A）期中试卷参考解
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>把系统分为相同的两个部分，<span class="tex-math">U_1=U_2=U/2</span>，<span class="tex-math">S_1=S_2=S/2</span>，<span class="tex-math">L_1=L_2=L/2</span>，这两部分达到平衡时满足 <span class="tex-math tex-display">dU_i=TdS_i+fdL_i\qquad\qquad i=1,2</span> 由稳定性条件，保持 <span class="tex-math">S,L</span> 不变时，系统达到稳定平衡态，<span class="tex-math">U</span> 极小。假设 <span class="tex-math">S_1</span> 变为 <span class="tex-math">S_1+\Delta S</span>，<span class="tex-math">L_1</span> 变为 <span class="tex-math">L_1+\Delta L</span>，那么 <span class="tex-math">S_2,L_2</span> 相应变为 <span class="tex-math">S_2-\Delta S</span>，<span class="tex-math">L_2-\Delta S</span>（原文如此）。系统总能量改变为 <span class="tex-math tex-display">\begin{align*}
+<p>把系统分为相同的两个部分，<span class="tex-math">U_1=U_2=U/2</span>，<span class="tex-math">S_1=S_2=S/2</span>，<span class="tex-math">L_1=L_2=L/2</span>，这两部分达到平衡时满足 <span class="tex-math tex-display">dU_i=TdS_i+fdL_i\qquad\qquad i=1,2</span> 由稳定性条件，保持 <span class="tex-math">S,L</span> 不变时，系统达到稳定平衡态，<span class="tex-math">U</span> 极小。假设 <span class="tex-math">S_1</span> 变为 <span class="tex-math">S_1+\Delta S</span>，<span class="tex-math">L_1</span> 变为 <span class="tex-math">L_1+\Delta L</span>，那么 <span class="tex-math">S_2,L_2</span> 相应变为 <span class="tex-math">S_2-\Delta S</span>，<span class="tex-math">L_2-\Delta S</span><span class="exam-errata">（勘误：应为 <span class="tex-math">L_2-\Delta L</span>）</span>。系统总能量改变为 <span class="tex-math tex-display">\begin{align*}
 \Delta U&amp;=\frac12\Big[\frac{\partial^2U_1}{\partial S_1^2}+\frac{\partial^2U_2}{\partial S_2^2}\Big]\Delta S^2+\frac12\Big[\frac{\partial^2U_1}{\partial L_1^2}+\frac{\partial^2U_2}{\partial L_2^2}\Big]\Delta L^2\\
 &amp;\quad+\Big[\frac{\partial^2U_1}{\partial S_1\partial L_1}+\frac{\partial^2U_2}{\partial S_2\partial L_2}\Big]\Delta L\Delta S\\
 &amp;=\frac{\partial^2U}{\partial S^2}\Delta S^2+\frac{\partial^2U}{\partial L^2}\Delta L^2+2\frac{\partial^2U}{\partial L\partial S}\Delta L\Delta S
@@ -122,7 +122,7 @@ p_W&amp;=\frac{8T_W}{3V_W-1}-\frac{3}{V_W^2}=4T_W-3
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>临界点下点变线（原文如此）经过临界点，斜率为 4；临界点以上的 Widom 线也经过临界点，斜率也是 4。因此 Widom 线可以看成是相变线的延续。</p>
+<p>临界点下相变线经过临界点，斜率为 4；临界点以上的 Widom 线也经过临界点，斜率也是 4。因此 Widom 线可以看成是相变线的延续。</p>
 </dd>
 </dl>
 </dd>

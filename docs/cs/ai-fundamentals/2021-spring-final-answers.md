@@ -6,7 +6,7 @@ title: "2021 年春季学期人工智能基础期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/ai-fundamentals/2021-spring-final) / **答案** / [试题+答案](/cs/ai-fundamentals/2021-spring-final-with-answers) · [下载 PDF（121 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/ai-fundamentals/pdf/2021-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/ai-fundamentals/latex/2021-spring-final/2021-spring-final.tex)
+[试题](/cs/ai-fundamentals/2021-spring-final) / **答案** / [试题+答案](/cs/ai-fundamentals/2021-spring-final-with-answers) · [下载 PDF（128 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/ai-fundamentals/pdf/2021-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/ai-fundamentals/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 
@@ -49,7 +49,7 @@ title: "2021 年春季学期人工智能基础期末试卷参考解答"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p><strong>(B)</strong> <span class="tex-math">P(C\mid A,B)P(A)P(B)</span>（原文如此）。</p>
+<p><strong>(B)</strong> <span class="tex-math">P(C\mid A,B)P(A)P(B)</span><span class="exam-errata">（勘误：由链式法则应为 (C) <span class="tex-math">P(A,B\mid C)P(C)</span>，选项 (B) 误将 <span class="tex-math">P(B\mid A)</span> 写作 <span class="tex-math">P(B)</span>）</span>。</p>
 <p>解释：<span class="tex-math">P(A,B,C)</span> 可以用联合概率的链式规则表示，即 <span class="tex-math">P(A,B,C)=P(A)P(B\mid A)P(C\mid A,B)</span>。选项 (B) 是最接近这种形式的表示，其中 <span class="tex-math">P(A)P(B)</span> 表示顺序上的 <span class="tex-math">P(A)</span> 和 <span class="tex-math">P(B\mid A)</span>，而 <span class="tex-math">P(C\mid A,B)</span> 则是最后一步的条件概率。</p>
 </dd>
 <dt><span>3.</span></dt>
@@ -282,7 +282,7 @@ title: "2021 年春季学期人工智能基础期末试卷参考解答"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>求解 <span class="tex-math">w</span> 和 <span class="tex-math">b</span>：将 <span class="tex-math">x_1</span>, <span class="tex-math">x_2</span>（原文如此）代入约束条件，得到：<span class="tex-math">2w_1+3w_2+b=1</span>，<span class="tex-math">w_1+w_2+b=-1</span>。解方程组，得到 <span class="tex-math">w_1=2</span>, <span class="tex-math">w_2=-2</span>, <span class="tex-math">b=-3</span>（原文如此）。</p>
+<p>求解 <span class="tex-math">w</span> 和 <span class="tex-math">b</span>：将 <span class="tex-math">x_1</span>, <span class="tex-math">x_2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">x_3</span>）</span>代入约束条件，得到：<span class="tex-math">2w_1+3w_2+b=1</span>，<span class="tex-math">w_1+w_2+b=-1</span>。解方程组，得到 <span class="tex-math">w_1=2</span>, <span class="tex-math">w_2=-2</span>, <span class="tex-math">b=-3</span><span class="exam-errata">（勘误：所给解不满足前述方程组，且最大间隔解应为 <span class="tex-math">w_1=2/5, w_2=4/5, b=-11/5</span>）</span>。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

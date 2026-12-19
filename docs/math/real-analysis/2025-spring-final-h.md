@@ -6,7 +6,7 @@ title: "2025 年春季学期实分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-final-h/2025-spring-final-h.tex)
+[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-final-h/2025-spring-final-h.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2025 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>下列正确是否正确（原文如此）（证明或举反例）：（10分）</p>
+<p>下列是否正确（证明或举反例）：（10分）</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -66,7 +66,7 @@ title: "2025 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>假设 <span class="tex-math">[0,1] \cap \mathbb{Q}= \{r_1, r_2, \dots\}</span>，记 <span class="tex-math">I_n = \left(r_n - \frac{1}{2^n}, r_n + \frac{1}{2^n}\right)</span>，证明（10分） <span class="tex-math tex-display">\sum_{n=1}^\infty \chi_{I_n}(x) \in L^2[0,1] \setminus \mathcal{R}[0,1].</span> （注：<span class="tex-math">\mathcal{R}[0,1]</span> 通常指 <span class="tex-math">[0,1]</span> 上的 Riemann 可积函数类，这里保持原题符号）</p>
+<p>假设 <span class="tex-math">[0,1] \cap \mathbb{Q}= \{r_1, r_2, \dots\}</span>，记 <span class="tex-math">I_n = \left(r_n - \frac{1}{2^n}, r_n + \frac{1}{2^n}\right)</span>，证明（10分） <span class="tex-math tex-display">\sum_{n=1}^\infty \chi_{I_n}(x) \in L^2[0,1] \setminus \mathcal{R}[0,1].</span> <span class="exam-note">（注：<span class="tex-math">\mathcal{R}[0,1]</span> 通常指 <span class="tex-math">[0,1]</span> 上的 Riemann 可积函数类，这里保持原题符号）</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

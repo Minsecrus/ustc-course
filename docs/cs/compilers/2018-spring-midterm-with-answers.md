@@ -6,7 +6,7 @@ title: "2018 年春季学期编译原理期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/compilers/2018-spring-midterm) / [答案](/cs/compilers/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[试题](/cs/compilers/2018-spring-midterm) / [答案](/cs/compilers/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/compilers/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/compilers/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -107,7 +107,7 @@ title: "2018 年春季学期编译原理期中试卷及参考解答"
 <p>删去 <span class="tex-math">S_3</span>：<span class="tex-math">S_1</span> 上得自环 11，<span class="tex-math">S_2</span> 上得自环 00，<span class="tex-math">S_1</span> 与 <span class="tex-math">S_2</span> 之间得到标记为 10 和 01 的两条边。</p>
 <p>删去 <span class="tex-math">S_2</span>：<span class="tex-math">S_0</span> 上得自环 <span class="tex-math">1(00)^{*}1</span>；<span class="tex-math">S_1</span> 上除自环 11 外又得自环 <span class="tex-math">10(00)^{*}01</span>；<span class="tex-math">S_0</span> 与 <span class="tex-math">S_1</span> 之间除原有的两条 0 边外，又得到标记为 <span class="tex-math">10(00)^{*}1</span> 和 <span class="tex-math">1(00)^{*}01</span> 的两条边。</p>
 <p>删去 <span class="tex-math">S_1</span>：<span class="tex-math">S_0</span> 上得自环 <span class="tex-math">1(00)^{*}1</span> 与 <span class="tex-math">(0\mid 1(00)^{*}01)(11\mid 10(00)^{*}01)(0\mid 1(00)^{*}01)</span>，其中最后一个因子里的 <span class="tex-math">1(00)^{*}01</span> 被批改者红笔划去，改为 <span class="tex-math">10(00)^{*}1</span>。</p>
-<p>得正规式： <span class="tex-math tex-display">\bigl(\,((0\mid 1(00)^{*}01)(11\mid 10(00)^{*}01)(0\mid 10(00)^{*}1))\mid(1(00)^{*}1)\,\bigr)^{*}</span> （其中 <span class="tex-math">10(00)^{*}1</span> 为红笔更正；中间因子 <span class="tex-math">(11\mid 10(00)^{*}01)</span> 后缺少 <span class="tex-math">{}^{*}</span>，原文如此。）</p>
+<p>得正规式： <span class="tex-math tex-display">\bigl(\,((0\mid 1(00)^{*}01)(11\mid 10(00)^{*}01)(0\mid 10(00)^{*}1))\mid(1(00)^{*}1)\,\bigr)^{*}</span> <span class="exam-errata">（勘误：其中 <span class="tex-math">10(00)^{*}1</span> 为红笔更正；中间因子 <span class="tex-math">(11\mid 10(00)^{*}01)</span> 后缺少 <span class="tex-math">{}^{*}</span>）</span></p>
 </dd>
 <dt><span>3、</span></dt>
 <dd>
@@ -283,7 +283,7 @@ S&amp;\underset{lm}{\Rightarrow}aB\underset{lm}{\Rightarrow}aaBB\underset{lm}{\R
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/compilers/2018-spring-midterm-with-answers-fig-13.svg" alt="图 13" loading="lazy" /></span></div>
 </div>
-<p>(2)(3)(4) <span style="color: red">[原卷字迹不清]</span>（此处有一块被涂抹遮盖）</p>
+<p>(2)(3)(4) <span class="exam-illegible">[原卷字迹不清：此处有一块被涂抹遮盖]</span></p>
 <p>在 LR(1) 项目集 <span class="tex-math">I_{14}</span> 中，<span class="tex-math">B\to cC\cdot,\ \$/e</span> 和 <span class="tex-math">B\to cC\cdot e,\ \$/e</span> 存在移进—归约冲突，所以文法 G3 不是 LR(1) 文法，因此也绝不是 LALR(1)、SLR(1) 文法。</p>
 <p>另一份答卷：这个文法不是 SLR(1) 文法，不是 LALR(1) 文法，不是 LR(1) 文法。对串 bcdbcdae 的分析，有 <span class="tex-math tex-display">\begin{gather*}
 S\Rightarrow A\Rightarrow bB\Rightarrow bcC\Rightarrow bcdA\Rightarrow bcdbB\Rightarrow bcdbcCe\Rightarrow bcdbcdAe\Rightarrow bcdbcdae\\

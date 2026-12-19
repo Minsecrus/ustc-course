@@ -6,7 +6,7 @@ title: "2016 年秋季学期理论力学期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/theoretical-mechanics/2016-fall-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/2016-fall-final-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2016-fall-final/2016-fall-final.tex)
+[试题](/physics/theoretical-mechanics/2016-fall-final) / **答案** / [试题+答案](/physics/theoretical-mechanics/2016-fall-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2016-fall-final/2016-fall-final.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2016 年秋季学期理论力学期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>该系统为空间振子，其拉格朗日量为： <span class="tex-math tex-display">L=\frac{1}{2}m(\dot{x}^2+\dot{y}^2)+\frac{1}{2}k\,(x^2+y^2)\qquad\text{（原文如此）}</span> 代入欧拉-拉格朗日方程得： <span class="tex-math tex-display">m\ddot{x}+kx=0,\quad m\ddot{y}+ky=0</span> 动力学方程的解为： <span class="tex-math tex-display">x=x_0\cos(\omega t+\varphi_{10}),\qquad y=y_0\cos(\omega t+\varphi_{20})</span> 其中 <span class="tex-math">\omega^2=\frac{k}{m}</span>，不妨令： <span class="tex-math tex-display">\omega t+\varphi_{10}\equiv\varphi,\ \omega t+\varphi_{20}\equiv\varphi+\delta</span> 则： <span class="tex-math tex-display">x=x_0\cos\varphi,\quad y=y_0\cos(\varphi+\delta)=y_0(\cos\varphi\cos\delta-\sin\varphi\sin\delta)</span> 解得： <span class="tex-math tex-display">\cos\varphi=\frac{x}{x_0},\qquad \sin\varphi=-\frac{y}{y_0\sin\delta}+\operatorname{ctg}\delta\,\frac{x}{x_0}</span> 利用：<span class="tex-math">\cos^2\varphi+\sin^2\varphi=1</span>，最终得到系统的轨迹为： <span class="tex-math tex-display">\frac{x^2}{x_0^2}+\frac{y^2}{y_0^2}-2\cos\delta\,\frac{xy}{x_0y_0}=\sin^2\delta</span> 这是一个以原点为中心的椭圆。当 <span class="tex-math">\delta=0,\pi</span> 时，椭圆方程退化为直线方程： <span class="tex-math tex-display">\left(\frac{x}{x_0}\mp\frac{y}{y_0}\right)^2=0</span></p>
+<p>该系统为空间振子，其拉格朗日量为： <span class="tex-math tex-display">L=\frac{1}{2}m(\dot{x}^2+\dot{y}^2)+\frac{1}{2}k\,(x^2+y^2)</span> <span class="exam-errata">（勘误：势能项符号有误，应为 <span class="tex-math">-\frac{1}{2}k(x^2+y^2)</span>）</span> 代入欧拉-拉格朗日方程得： <span class="tex-math tex-display">m\ddot{x}+kx=0,\quad m\ddot{y}+ky=0</span> 动力学方程的解为： <span class="tex-math tex-display">x=x_0\cos(\omega t+\varphi_{10}),\qquad y=y_0\cos(\omega t+\varphi_{20})</span> 其中 <span class="tex-math">\omega^2=\frac{k}{m}</span>，不妨令： <span class="tex-math tex-display">\omega t+\varphi_{10}\equiv\varphi,\ \omega t+\varphi_{20}\equiv\varphi+\delta</span> 则： <span class="tex-math tex-display">x=x_0\cos\varphi,\quad y=y_0\cos(\varphi+\delta)=y_0(\cos\varphi\cos\delta-\sin\varphi\sin\delta)</span> 解得： <span class="tex-math tex-display">\cos\varphi=\frac{x}{x_0},\qquad \sin\varphi=-\frac{y}{y_0\sin\delta}+\operatorname{ctg}\delta\,\frac{x}{x_0}</span> 利用：<span class="tex-math">\cos^2\varphi+\sin^2\varphi=1</span>，最终得到系统的轨迹为： <span class="tex-math tex-display">\frac{x^2}{x_0^2}+\frac{y^2}{y_0^2}-2\cos\delta\,\frac{xy}{x_0y_0}=\sin^2\delta</span> 这是一个以原点为中心的椭圆。当 <span class="tex-math">\delta=0,\pi</span> 时，椭圆方程退化为直线方程： <span class="tex-math tex-display">\left(\frac{x}{x_0}\mp\frac{y}{y_0}\right)^2=0</span></p>
 </dd>
 <dt><span>二、</span></dt>
 <dd>
@@ -69,8 +69,8 @@ W_y(y)=\int\sqrt{2m\Bigl(E-\frac{\alpha^2}{2m}-mgy\Bigr)}\,dy=-\frac{2\sqrt{2m}}
 \end{gathered}</span> 最终： <span class="tex-math tex-display">W(x,y)=\alpha x-\frac{2\sqrt{2m}}{3mg}\left(E-\frac{\alpha^2}{2m}-mgy\right)^{3/2}</span></p>
 <p>（2） <span class="tex-math tex-display">Q_1=\frac{\partial W}{\partial\alpha}=x+\frac{\alpha}{mg}\sqrt{E-\frac{\alpha^2}{2m}-mgy}</span> <span class="tex-math tex-display">Q_2=-t+\frac{\partial W}{\partial E}=-t-\frac{1}{mg}\sqrt{E-\frac{\alpha^2}{2m}-mgy}</span> 解得： <span class="tex-math tex-display">\begin{gathered}
 x(t)=Q_1+\frac{\alpha}{m}(t+Q_2)\\
-y(t)=\frac{E-\alpha^2/2m}{mg}-\frac{1}{2}g(t+Q_1)^2\quad\text{（原文如此）}
-\end{gathered}</span> 由初始条件得： <span class="tex-math tex-display">Q_1=Q_2=0,\ \alpha=mv_0,\ E=mgh+\frac{1}{2}mv_0^2</span> 即： <span class="tex-math tex-display">\begin{gathered}
+y(t)=\frac{E-\alpha^2/2m}{mg}-\frac{1}{2}g(t+Q_1)^2
+\end{gathered}</span> <span class="exam-errata">（勘误：末项中 <span class="tex-math">Q_1</span> 应为 <span class="tex-math">Q_2</span>）</span> 由初始条件得： <span class="tex-math tex-display">Q_1=Q_2=0,\ \alpha=mv_0,\ E=mgh+\frac{1}{2}mv_0^2</span> 即： <span class="tex-math tex-display">\begin{gathered}
 x(t)=v_0t\\
 y(t)=h-\frac{1}{2}gt^2
 \end{gathered}</span></p>

@@ -6,7 +6,7 @@ title: "2017 年春季学期实分析期中试卷（西区）"
 
 <div class="exam-links">
 
-[下载 PDF（37 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2017-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2017-spring-midterm/2017-spring-midterm.tex)
+[下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2017-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -42,7 +42,7 @@ title: "2017 年春季学期实分析期中试卷（西区）"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>设 <span class="tex-math">W \subseteq [0,1]</span> 不可测，求证：存在 <span class="tex-math">\varepsilon\in (0,1)</span>，使得对任意满足 <span class="tex-math">m(E) \ge \varepsilon_0</span>（原文如此）的可测集 <span class="tex-math">E</span>，都有 <span class="tex-math">E \cap W</span> 不可测。</p>
+<p>设 <span class="tex-math">W \subseteq [0,1]</span> 不可测，求证：存在 <span class="tex-math">\varepsilon\in (0,1)</span>，使得对任意满足 <span class="tex-math">m(E) \ge \varepsilon_0</span><span class="exam-errata">（勘误：前文为 <span class="tex-math">\varepsilon</span>，此处写作 <span class="tex-math">\varepsilon_0</span>）</span>的可测集 <span class="tex-math">E</span>，都有 <span class="tex-math">E \cap W</span> 不可测。</p>
 </dd>
 </dl>
 </dd>

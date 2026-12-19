@@ -6,7 +6,7 @@ title: "2025 年春季学期运筹学基础期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/operations-research/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/operations-research/latex/2025-spring-final/2025-spring-final.tex)
+[下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/operations-research/pdf/2025-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/operations-research/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 
@@ -88,7 +88,7 @@ x_i\ge 0,\ i=1,2,\ldots,6
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>求出此表中的 <span class="tex-math">a,b,c,d,e,f,g</span>（原文如此）的值；</p>
+<p>求出此表中的 <span class="tex-math">a,b,c,d,e,f,g</span><span class="exam-errata">（勘误：题面与表中并无未知数 <span class="tex-math">g</span>）</span>的值；</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

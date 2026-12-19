@@ -6,7 +6,7 @@ title: "2018 年秋季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2018-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2018-fall-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/math/linear-algebra-b1/2018-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2018-fall-final-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -86,7 +86,7 @@ title: "2018 年秋季学期线性代数 B1 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>正确的． 注意到 <span class="tex-math">A</span> 的行列式为特征值的乘积，所以 <span class="tex-math">A</span> 的行列式为 <span class="tex-math">0</span>，所以 <span class="tex-math">A</span> 可逆（原文如此，应为“不可逆”）．</p>
+<p>正确的． 注意到 <span class="tex-math">A</span> 的行列式为特征值的乘积，所以 <span class="tex-math">A</span> 的行列式为 <span class="tex-math">0</span>，所以 <span class="tex-math">A</span> 可逆<span class="exam-errata">（勘误：应为“不可逆”）</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -101,8 +101,7 @@ title: "2018 年秋季学期线性代数 B1 期末试卷参考解答"
 <p>正确的． 首先，因为 <span class="tex-math">A</span> 正定，所以顺序主子式全正，所以 <span class="tex-math">A_1</span> 正定．因为 <span class="tex-math">A</span> 是实对称阵，所以 <span class="tex-math">C = B^T</span>．对 <span class="tex-math">A</span> 做合同变换可得 <span class="tex-math tex-display">\begin{pmatrix} I &amp; 0 \\ -B^T &amp; I \end{pmatrix}
 \begin{pmatrix} A_1 &amp; B \\ B^T &amp; A_2 \end{pmatrix}
 \begin{pmatrix} I &amp; -B \\ 0 &amp; I \end{pmatrix}
-= \begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T B \end{pmatrix}
-\quad\text{（原文如此，漏写 $A_1^{-1}$）}.</span> 合同变换保持正定性不变，再次考察顺序主子式可得 <span class="tex-math">A_2 - B^T B</span>（原文如此，应为 <span class="tex-math">A_2 - B^T A_1^{-1} B</span>）正定．注意到正定矩阵加上半正定矩阵仍然是正定矩阵，所以 <span class="tex-math tex-display">A_2 = (A_2 - B^T B) + B^T B\quad\text{（原文如此）}</span> 仍为正定矩阵．从而 <span class="tex-math">A_1 + A_2</span> 正定．</p>
+= \begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T B \end{pmatrix}.</span> <span class="exam-errata">（勘误：上式漏写 <span class="tex-math">A_1^{-1}</span>（右乘矩阵中 <span class="tex-math">-B</span> 应为 <span class="tex-math">-A_1^{-1}B</span>，右下块应为 <span class="tex-math">A_2-B^T A_1^{-1}B</span>，且需同时左乘其转置））</span> 合同变换保持正定性不变，再次考察顺序主子式可得 <span class="tex-math">A_2 - B^T B</span><span class="exam-errata">（勘误：应为 <span class="tex-math">A_2 - B^T A_1^{-1} B</span>）</span>正定．注意到正定矩阵加上半正定矩阵仍然是正定矩阵，所以 <span class="tex-math tex-display">A_2 = (A_2 - B^T B) + B^T B</span> <span class="exam-errata">（勘误：上式两处 <span class="tex-math">B^T B</span> 均应为 <span class="tex-math">B^T A_1^{-1} B</span>）</span> 仍为正定矩阵．从而 <span class="tex-math">A_1 + A_2</span> 正定．</p>
 </dd>
 </dl>
 </div>
@@ -116,14 +115,14 @@ title: "2018 年秋季学期线性代数 B1 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>因为 <span class="tex-math">Ax = b</span> 是有解的非齐次线性方程组，所以 <span class="tex-math">A \neq 0</span>．又因为题中给出了 <span class="tex-math">Ax = b</span> 的三个线性无关解，所以 <span class="tex-math">Ax = 0</span> 的解空间至少是 <span class="tex-math">2</span> 维的．所以 <span class="tex-math">\operatorname{rank}(A) \leqslant 1</span>，则 <span class="tex-math">\operatorname{rank}(A) = 1</span>．设 <span class="tex-math">Ax = 0</span> 有两个线性无关的解为 <span class="tex-math">x_1, x_2</span>，则 <span class="tex-math">Ax = b</span> 的通解可以表示为 <span class="tex-math tex-display">x = \alpha_1 + t_1 x_1 + t_2 x_2.</span> 而 <span class="tex-math">\alpha_2 - \alpha_1 = \begin{pmatrix} 0 &amp; -1 &amp; 1 \end{pmatrix}</span> 与 <span class="tex-math">\alpha_3 - \alpha_1 = \begin{pmatrix} -1 &amp; 0 &amp; 1 \end{pmatrix}</span>（原文如此，均漏写转置 <span class="tex-math">T</span>）线性无关，所以可以令 <span class="tex-math tex-display">\begin{align*}
+<p>因为 <span class="tex-math">Ax = b</span> 是有解的非齐次线性方程组，所以 <span class="tex-math">A \neq 0</span>．又因为题中给出了 <span class="tex-math">Ax = b</span> 的三个线性无关解，所以 <span class="tex-math">Ax = 0</span> 的解空间至少是 <span class="tex-math">2</span> 维的．所以 <span class="tex-math">\operatorname{rank}(A) \leqslant 1</span>，则 <span class="tex-math">\operatorname{rank}(A) = 1</span>．设 <span class="tex-math">Ax = 0</span> 有两个线性无关的解为 <span class="tex-math">x_1, x_2</span>，则 <span class="tex-math">Ax = b</span> 的通解可以表示为 <span class="tex-math tex-display">x = \alpha_1 + t_1 x_1 + t_2 x_2.</span> 而 <span class="tex-math">\alpha_2 - \alpha_1 = \begin{pmatrix} 0 &amp; -1 &amp; 1 \end{pmatrix}</span> 与 <span class="tex-math">\alpha_3 - \alpha_1 = \begin{pmatrix} -1 &amp; 0 &amp; 1 \end{pmatrix}</span><span class="exam-errata">（勘误：两向量均漏写转置 <span class="tex-math">T</span>）</span> 线性无关，所以可以令 <span class="tex-math tex-display">\begin{align*}
 x_1 &amp;= \alpha_2 - \alpha_1 = \begin{pmatrix} 0 &amp; -1 &amp; 1 \end{pmatrix}, \\
 x_2 &amp;= \alpha_3 - \alpha_1 = \begin{pmatrix} -1 &amp; 0 &amp; 1 \end{pmatrix}.
 \end{align*}</span> 则 <span class="tex-math">Ax = 0</span> 的通解为 <span class="tex-math tex-display">x = t_1 x_1 + t_2 x_2.</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>同 (1)，同解（原文如此，应为“通解”）为 <span class="tex-math tex-display">x = \alpha_1 + t_1 x_1 + t_2 x_2.</span></p>
+<p>同 (1)，通解为 <span class="tex-math tex-display">x = \alpha_1 + t_1 x_1 + t_2 x_2.</span></p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -166,7 +165,7 @@ x_2 &amp;= \alpha_3 - \alpha_1 = \begin{pmatrix} -1 &amp; 0 &amp; 1 \end{pmatrix
 x_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},\quad
 x_3 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}.</span> 标准正交化后得到 <span class="tex-math tex-display">e_1 = \begin{pmatrix} -\frac{\sqrt{2}}{2} \\ 0 \\ \frac{\sqrt{2}}{2} \end{pmatrix},\quad
 e_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},\quad
-e_3 = \begin{pmatrix} \frac{\sqrt{2}}{2} \\ 0 \\ \frac{\sqrt{2}}{2} \end{pmatrix}.</span> 所以可以取 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_2 \end{pmatrix}^T</span>（原文如此，应为 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，且原解答未写出正交变换 <span class="tex-math">x = Py</span>）．</p>
+e_3 = \begin{pmatrix} \frac{\sqrt{2}}{2} \\ 0 \\ \frac{\sqrt{2}}{2} \end{pmatrix}.</span> 所以可以取 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_2 \end{pmatrix}^T</span><span class="exam-errata">（勘误：应为 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，且原解答未写出正交变换 <span class="tex-math">x = Py</span>）</span>．</p>
 </dd>
 </dl>
 </dd>
@@ -181,12 +180,11 @@ Ax &amp;= 0, \\
 \end{align*}</span> 记它们的解空间为 <span class="tex-math">V_1, V_2</span>，那么只需要证明 <span class="tex-math">\dim(V_1) + \dim(V_2) = n</span> 即可证明 <span class="tex-math">A</span> 可对角化．由齐次线性方程组解的结构可以知道 <span class="tex-math tex-display">\begin{align*}
 \dim(V_1) &amp;= n - \operatorname{rank}(A), \\
 \dim(V_2) &amp;= n - \operatorname{rank}(A - 2I).
-\end{align*}</span> 所以只需要证明 <span class="tex-math">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) = n</span>．一方面，由 Sylvester 秩不等式可以得到 <span class="tex-math tex-display">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) \leqslant n - \operatorname{rank}\bigl(A(A - 2I)\bigr) = n
-\quad\text{（原文如此，符号应为 $+$）}.</span> 另一方面， <span class="tex-math tex-display">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) \geqslant \operatorname{rank}\bigl(A - (A - 2I)\bigr) = n.</span> 结合上面两个不等式就可以得到 <span class="tex-math">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) = n</span>，命题得证．</p>
+\end{align*}</span> 所以只需要证明 <span class="tex-math">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) = n</span>．一方面，由 Sylvester 秩不等式可以得到 <span class="tex-math tex-display">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) \leqslant n - \operatorname{rank}\bigl(A(A - 2I)\bigr) = n.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">n</span> 后减号应为 <span class="tex-math">+</span>）</span> 另一方面， <span class="tex-math tex-display">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) \geqslant \operatorname{rank}\bigl(A - (A - 2I)\bigr) = n.</span> 结合上面两个不等式就可以得到 <span class="tex-math">\operatorname{rank}(A) + \operatorname{rank}(A - 2I) = n</span>，命题得证．</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>假设向量组线性相关，则存在非零的实数（原文如此，应为“不全为零的实数”）<span class="tex-math">\lambda_1, \cdots, \lambda_s</span>，使得 <span class="tex-math tex-display">\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s = 0.</span> 则有 <span class="tex-math tex-display">(\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s)^T A (\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s) = 0.</span> 但是把上面的等式左侧展开，利用 <span class="tex-math">\alpha_i^T A \alpha_j = 0,\ 1 \leqslant i &lt; j \leqslant s</span> 就可以得到 <span class="tex-math tex-display">\lambda_1^2 \alpha_1^T A \alpha_1 + \cdots + \lambda_s^2 \alpha_s^T A \alpha_s = 0.</span> 由于 <span class="tex-math">A &gt; 0</span>，所以 <span class="tex-math">\alpha_i^T A \alpha_i &gt; 0</span>．所以上面的等式左侧是一系列大于零的数的和（原文如此，应为“非负且至少有一项大于零的数的和”），不可能等于 <span class="tex-math">0</span>，矛盾．则原向量组线性无关．</p>
+<p>假设向量组线性相关，则存在非零的实数<span class="exam-errata">（勘误：应为“不全为零的实数”）</span> <span class="tex-math">\lambda_1, \cdots, \lambda_s</span>，使得 <span class="tex-math tex-display">\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s = 0.</span> 则有 <span class="tex-math tex-display">(\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s)^T A (\lambda_1 \alpha_1 + \cdots + \lambda_s \alpha_s) = 0.</span> 但是把上面的等式左侧展开，利用 <span class="tex-math">\alpha_i^T A \alpha_j = 0,\ 1 \leqslant i &lt; j \leqslant s</span> 就可以得到 <span class="tex-math tex-display">\lambda_1^2 \alpha_1^T A \alpha_1 + \cdots + \lambda_s^2 \alpha_s^T A \alpha_s = 0.</span> 由于 <span class="tex-math">A &gt; 0</span>，所以 <span class="tex-math">\alpha_i^T A \alpha_i &gt; 0</span>．所以上面的等式左侧是一系列大于零的数的和<span class="exam-errata">（勘误：应为“非负且至少有一项大于零的数的和”）</span>，不可能等于 <span class="tex-math">0</span>，矛盾．则原向量组线性无关．</p>
 </dd>
 </dl>
 </div>

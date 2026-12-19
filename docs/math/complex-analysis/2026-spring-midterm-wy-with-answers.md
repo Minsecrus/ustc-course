@@ -6,7 +6,7 @@ title: "2026 年春季学期复分析期中试卷（韦勇班）及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/complex-analysis/2026-spring-midterm-wy) / [答案](/math/complex-analysis/2026-spring-midterm-wy-answers) / **试题+答案** · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-wy-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-wy/2026-spring-midterm-wy.tex)
+[试题](/math/complex-analysis/2026-spring-midterm-wy) / [答案](/math/complex-analysis/2026-spring-midterm-wy-answers) / **试题+答案** · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-wy-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-wy/2026-spring-midterm-wy.tex)
 
 </div>
 
@@ -76,11 +76,11 @@ title: "2026 年春季学期复分析期中试卷（韦勇班）及参考解答"
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>对任意 <span class="tex-math">z_0\in B(0,1)</span>，取 <span class="tex-math">0&lt;r&lt;1</span> 使得 <span class="tex-math">|z_0|&lt;r</span>。对任意 <span class="tex-math">|z|\le r</span>， <span class="tex-math tex-display">|F(z)-F(z_0)| \le \int_0^1 \varphi(t)\frac{t|z-z_0|}{|1-tz||1-tz_0|}\,\mathrm{d}t \le \frac{\max_{t\in[0,1]}\varphi(t)}{(1-r)^2}|z-z_0|</span> （原文如此，此处 <span class="tex-math">\varphi(t)</span> 漏写绝对值）。因此 <span class="tex-math">F</span> 在 <span class="tex-math">z_0</span> 处连续，由 <span class="tex-math">z_0</span> 任意性，<span class="tex-math">F</span> 在 <span class="tex-math">B(0,1)</span> 上连续。</p>
+<p>对任意 <span class="tex-math">z_0\in B(0,1)</span>，取 <span class="tex-math">0&lt;r&lt;1</span> 使得 <span class="tex-math">|z_0|&lt;r</span>。对任意 <span class="tex-math">|z|\le r</span>， <span class="tex-math tex-display">|F(z)-F(z_0)| \le \int_0^1 \varphi(t)\frac{t|z-z_0|}{|1-tz||1-tz_0|}\,\mathrm{d}t \le \frac{\max_{t\in[0,1]}\varphi(t)}{(1-r)^2}|z-z_0|</span> <span class="exam-errata">（勘误：此处 <span class="tex-math">\varphi(t)</span> 漏写绝对值）</span>。因此 <span class="tex-math">F</span> 在 <span class="tex-math">z_0</span> 处连续，由 <span class="tex-math">z_0</span> 任意性，<span class="tex-math">F</span> 在 <span class="tex-math">B(0,1)</span> 上连续。</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>设 <span class="tex-math">\gamma\subset B(0,1)</span> 为任一可求长闭曲线。由紧性，可取 <span class="tex-math">r&lt;1</span> 使得 <span class="tex-math">\gamma\subset B(0,r)</span>。对 <span class="tex-math">\forall\, z\in\gamma</span>，<span class="tex-math">t\in[0,1]</span>， <span class="tex-math tex-display">\left|\frac{\varphi(t)}{1-tz}\right| \le \frac{1}{1-r}\max_{t\in[0,1]}\varphi(t)</span> 一致有界（原文如此，此处 <span class="tex-math">\varphi(t)</span> 漏写绝对值），所以可交换积分次序： <span class="tex-math tex-display">\int_\gamma F(z)\,\mathrm{d}z = \int_\gamma \int_0^1 \frac{\varphi(t)}{1-tz}\,\mathrm{d}t\,\mathrm{d}z = \int_0^1 \varphi(t)\left(\int_\gamma \frac{1}{1-tz}\,\mathrm{d}z\right)\,\mathrm{d}t.</span> 对每个 <span class="tex-math">t\in[0,1]</span>，函数 <span class="tex-math">z\mapsto (1-tz)^{-1}</span> 在 <span class="tex-math">B(0,1)</span> 中全纯，由 Cauchy 积分定理可得 <span class="tex-math">\displaystyle\int_\gamma \frac{1}{1-tz}\,\mathrm{d}z=0</span>。因此 <span class="tex-math">\displaystyle\int_\gamma F(z)\,\mathrm{d}z=0</span>。再由 Morera 定理，<span class="tex-math">F\in H(B(0,1))</span>。</p>
+<p>设 <span class="tex-math">\gamma\subset B(0,1)</span> 为任一可求长闭曲线。由紧性，可取 <span class="tex-math">r&lt;1</span> 使得 <span class="tex-math">\gamma\subset B(0,r)</span>。对 <span class="tex-math">\forall\, z\in\gamma</span>，<span class="tex-math">t\in[0,1]</span>， <span class="tex-math tex-display">\left|\frac{\varphi(t)}{1-tz}\right| \le \frac{1}{1-r}\max_{t\in[0,1]}\varphi(t)</span> 一致有界<span class="exam-errata">（勘误：此处 <span class="tex-math">\varphi(t)</span> 漏写绝对值）</span>，所以可交换积分次序： <span class="tex-math tex-display">\int_\gamma F(z)\,\mathrm{d}z = \int_\gamma \int_0^1 \frac{\varphi(t)}{1-tz}\,\mathrm{d}t\,\mathrm{d}z = \int_0^1 \varphi(t)\left(\int_\gamma \frac{1}{1-tz}\,\mathrm{d}z\right)\,\mathrm{d}t.</span> 对每个 <span class="tex-math">t\in[0,1]</span>，函数 <span class="tex-math">z\mapsto (1-tz)^{-1}</span> 在 <span class="tex-math">B(0,1)</span> 中全纯，由 Cauchy 积分定理可得 <span class="tex-math">\displaystyle\int_\gamma \frac{1}{1-tz}\,\mathrm{d}z=0</span>。因此 <span class="tex-math">\displaystyle\int_\gamma F(z)\,\mathrm{d}z=0</span>。再由 Morera 定理，<span class="tex-math">F\in H(B(0,1))</span>。</p>
 </dd>
 <dt><span>(c)</span></dt>
 <dd>

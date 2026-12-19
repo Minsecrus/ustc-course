@@ -6,7 +6,7 @@ title: "2018 年春季学期线性代数 A1 期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2018-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2018-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -30,7 +30,7 @@ title: "2018 年春季学期线性代数 A1 期中试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A, B \in \mathbb{C}^{m \times n}</span>（原文如此），若 <span class="tex-math">AB = 0</span>，则 <span class="tex-math">BA = 0</span>？</p>
+<p>设 <span class="tex-math">A, B \in \mathbb{C}^{m \times n}</span><span class="exam-errata">（勘误：使 <span class="tex-math">AB, BA</span> 均有意义应为 <span class="tex-math">B \in \mathbb{C}^{n \times m}</span> 或 <span class="tex-math">m = n</span>）</span>，若 <span class="tex-math">AB = 0</span>，则 <span class="tex-math">BA = 0</span>？</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -46,7 +46,7 @@ title: "2018 年春季学期线性代数 A1 期中试卷"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A \in \mathbb{C}^{m \times n}, \bm{b} \in \mathbb{C}^{n \times 1}</span>（原文如此），若线性方程组 <span class="tex-math">A\bm{x} = \bm{b}</span> 有唯一解，则 <span class="tex-math">A</span> 可逆？</p>
+<p>设 <span class="tex-math">A \in \mathbb{C}^{m \times n}, \bm{b} \in \mathbb{C}^{n \times 1}</span><span class="exam-errata">（勘误：<span class="tex-math">\bm{b}</span> 应属于 <span class="tex-math">\mathbb{C}^{m \times 1}</span>）</span>，若线性方程组 <span class="tex-math">A\bm{x} = \bm{b}</span> 有唯一解，则 <span class="tex-math">A</span> 可逆？</p>
 </dd>
 </dl>
 </div>

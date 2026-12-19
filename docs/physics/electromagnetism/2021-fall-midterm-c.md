@@ -62,7 +62,7 @@ title: "2021 年秋季学期电磁学（C）期中试卷"
 </dd>
 <dt><span>五、</span></dt>
 <dd>
-<p>（原卷此题题号与上题重复，均为“五”，原文如此）</p>
+<p><span class="exam-note">（注：原卷此题题号与上题重复，均为“五”）</span></p>
 <p>（1）把平行板电容器的两极板接到电源上（接通 <span class="tex-math">K</span>），然后在电容器的左半区域放入介电常量为 <span class="tex-math">\varepsilon</span> 的电介质。计算 <span class="tex-math">A</span>，<span class="tex-math">B</span> 两点的场强以及电容器中能量。</p>
 <p>（2）对电容器充电后，先将 <span class="tex-math">K</span> 开关断开，再在左半区放入介电常量为 <span class="tex-math">\varepsilon</span> 的电介质，此时 <span class="tex-math">A</span>、<span class="tex-math">B</span> 处的电场强度相比于（1）有何变化？（12）</p>
 <div class="center">
@@ -71,11 +71,11 @@ title: "2021 年秋季学期电磁学（C）期中试卷"
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>一个半径为 <span class="tex-math">R</span> 的带点球（原文如此），电荷体密度在球内随球心距离 <span class="tex-math">r</span> 成正比，即 <span class="tex-math">\rho=Ar</span>（<span class="tex-math">A</span> 为常数）。求：</p>
+<p>一个半径为 <span class="tex-math">R</span> 的带电球，电荷体密度在球内随球心距离 <span class="tex-math">r</span> 成正比，即 <span class="tex-math">\rho=Ar</span>（<span class="tex-math">A</span> 为常数）。求：</p>
 <p>（1）球内球外各处电场；</p>
 <p>（2）球内球外各处电势；</p>
 <p>（3）球体等效电容。</p>
-<p>（原卷本题未标分值）</p>
+<p><span class="exam-note">（注：原卷本题未标分值）</span></p>
 </dd>
 <dt><span>七、</span></dt>
 <dd>

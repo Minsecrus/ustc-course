@@ -6,7 +6,7 @@ title: "2017 年春季学期信号与系统期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2017-spring-final) / [答案](/cs/signals-and-systems/2017-spring-final-answers) / **试题+答案** · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-final/2017-spring-final.tex)
+[试题](/cs/signals-and-systems/2017-spring-final) / [答案](/cs/signals-and-systems/2017-spring-final-answers) / **试题+答案** · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-final/2017-spring-final.tex)
 
 </div>
 
@@ -59,7 +59,7 @@ x(t)=x_0(t)+x_0(t-2)\xrightarrow{\ CFT\ }X(\omega)&amp;=X_0(\omega)+X_0(\omega)\
 &amp;=[u(\omega+\pi/2)-u(\omega-\pi/2)](1+\mathrm{e}^{-j2\omega})\\
 &amp;=[u(\omega+\pi/2)-u(\omega-\pi/2)](\mathrm{e}^{j\omega}+\mathrm{e}^{-j\omega})\mathrm{e}^{-j\omega}\\
 &amp;=2\cos\omega\,\mathrm{e}^{-j\omega}[u(\omega+\pi/2)-u(\omega-\pi/2)]
-\end{align*}</span> 所以，<span class="tex-math">|X(\omega)|=2\cos\omega[u(\omega+\pi/2)-u(\omega-\pi/2)]</span>，<span class="tex-math">\varphi(\omega)=e^{-j\omega}</span>（原文如此）。</p>
+\end{align*}</span> 所以，<span class="tex-math">|X(\omega)|=2\cos\omega[u(\omega+\pi/2)-u(\omega-\pi/2)]</span>，<span class="tex-math">\varphi(\omega)=e^{-j\omega}</span><span class="exam-errata">（勘误：<span class="tex-math">\varphi(\omega)</span> 应为 <span class="tex-math">-\omega</span>）</span>。</p>
 <div class="center">
 <p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></p>
 </div>
@@ -133,7 +133,7 @@ x[n]&amp;=IDFT\{X[k]\}=\frac{1}{8}\sum_{k=0}^{7}X_ke^{j\frac{2k\pi}{8}n}=\frac{1
 </div>
 <p>根据 DFS 的公式 <span class="tex-math">X_k=\dfrac{1}{N}\displaystyle\sum_{k=0}^{N-1}x[n]e^{-j\frac{2k\pi}{N}n}</span> 计算得到，<span class="tex-math">X_k=\dfrac{1}{8}</span>，<span class="tex-math">k=0,\pm1,\cdots</span></p>
 <p>所以，<span class="tex-math">x[n]</span> 的 DTFT 为 <span class="tex-math">X(\Omega)=\dfrac{\pi}{4}\displaystyle\sum_{k=-\infty}^{\infty}\delta(\Omega-k\pi/2)</span>， <span class="tex-math tex-display">Y(\Omega)=X(\Omega)H(\Omega)=\frac{\pi}{16}\sum_{k=-\infty}^{\infty}\delta\Bigl[\Omega-(2k-1)\frac{\pi}{2}\Bigr]+\frac{\pi}{8}\sum_{k=-\infty}^{\infty}\delta[\Omega-(2k-1)\pi]</span> 得到 <span class="tex-math">Y_0=0</span>，<span class="tex-math">Y_1=1/32</span>，<span class="tex-math">Y_2=1/16</span>，<span class="tex-math">Y_3=1/32</span>， <span class="tex-math tex-display">y[n]=\frac{1}{4}\sum_{k=0}^{3}Y_ke^{j\frac{2k\pi}{4}n}=\frac{1}{16}e^{j\pi n}+\frac{1}{32}[e^{j\pi n/2}+e^{-j\pi n/2}]
-=\frac{1}{16}\Bigl[(-1)^n+2\cos\frac{\pi n}{2}\Bigr]\quad\text{（原文如此）}</span></p>
+=\frac{1}{16}\Bigl[(-1)^n+2\cos\frac{\pi n}{2}\Bigr]</span> <span class="exam-errata">（勘误：余弦项系数多乘了 <span class="tex-math">2</span>，应为 <span class="tex-math">\frac{1}{16}\bigl[(-1)^n+\cos\frac{\pi n}{2}\bigr]</span>）</span></p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
 </div>
@@ -147,7 +147,7 @@ x[n]&amp;=IDFT\{X[k]\}=\frac{1}{8}\sum_{k=0}^{7}X_ke^{j\frac{2k\pi}{8}n}=\frac{1
 <dt><span>1.</span></dt>
 <dd>
 <p>试求该微分方程所描述的 LTI 系统的系统函数 <span class="tex-math">H(s)</span>，并画出 <span class="tex-math">H(s)</span> 在 <span class="tex-math">s</span> 平面的零极点分布和收敛域；（5 分）</p>
-<p><strong>【解答】</strong> 系统函数 <span class="tex-math tex-display">H(s)=\frac{s^2-3s+2}{s^2+5s+6}=\frac{(s-1)(s-2)}{(s+2)(s+3)}</span> 因为系统因果，所以收敛域为 <span class="tex-math">\mathrm{Re}\{s\}&gt;2</span>（原文如此）。</p>
+<p><strong>【解答】</strong> 系统函数 <span class="tex-math tex-display">H(s)=\frac{s^2-3s+2}{s^2+5s+6}=\frac{(s-1)(s-2)}{(s+2)(s+3)}</span> 因为系统因果，所以收敛域为 <span class="tex-math">\mathrm{Re}\{s\}&gt;2</span><span class="exam-errata">（勘误：极点为 <span class="tex-math">-2,-3</span>，因果系统收敛域应为 <span class="tex-math">\mathrm{Re}\{s\}&gt;-2</span>）</span>。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-final-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
 </div>

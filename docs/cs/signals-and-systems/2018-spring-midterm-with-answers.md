@@ -6,7 +6,7 @@ title: "2018 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2018-spring-midterm) / [答案](/cs/signals-and-systems/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2018-spring-midterm) / [答案](/cs/signals-and-systems/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（124 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -75,7 +75,7 @@ g_1=-(h_1\times g_0)/h_0\\
 g_2=-(h_2\times g_0+h_1\times g_1)/h_0\\
 g_3=-(h_3\times g_0+h_2\times g_1+h_1\times g_2)/h_0\\
 \cdots
-\end{cases}</span> （手写批注：<span class="tex-math">g_1=-\dfrac{h_1}{h_0^2}</span>；<span class="tex-math">g_2</span> 的化简式<span style="color: red">[原卷字迹不清]</span>。）</p>
+\end{cases}</span> （手写批注：<span class="tex-math">g_1=-\dfrac{h_1}{h_0^2}</span>；<span class="tex-math">g_2</span> 的化简式<span class="exam-illegible">[原卷字迹不清]</span>。）</p>
 </dd>
 <dt><span>6、</span></dt>
 <dd>
@@ -176,7 +176,7 @@ y(t)&amp;=y_1(t)-2y_1(t-2)+2y_1(t-6)-y_1(t-8)\\
 <dt><span>1.</span></dt>
 <dd>
 <p>该系统在 <span class="tex-math">x(t)=u(t)</span> 时的零状态响应 <span class="tex-math">y_{zs}(t)</span> 和零输入响应 <span class="tex-math">y_{zi}(t)</span>；（16 分）</p>
-<p><strong>【解答】</strong> 解：1. 表示该因果系统的方程简化为 <span class="tex-math">\dfrac{d^2y(t)}{dt^2}+3\dfrac{dy(t)}{dt}+2y(t)=x(t)*[\delta'(t)+2\delta(t)]</span>（原文如此）</p>
+<p><strong>【解答】</strong> 解：1. 表示该因果系统的方程简化为 <span class="tex-math">\dfrac{d^2y(t)}{dt^2}+3\dfrac{dy(t)}{dt}+2y(t)=x(t)*[\delta'(t)+2\delta(t)]</span><span class="exam-errata">（勘误：由原方程右端应为 <span class="tex-math">\delta'(t)+\delta(t)</span>）</span></p>
 <p>该系统可以表示为两个因果系统的级联，其中表示系统 1 的方程为： <span class="tex-math tex-display">\frac{d^2y(t)}{dt^2}+3\frac{dy(t)}{dt}+2y(t)=x(t)</span> 系统 2 的单位冲激响应为 <span class="tex-math">h_2(t)=\delta'(t)+\delta(t)</span>。</p>
 <p>则整个系统在 <span class="tex-math">x(t)=u(t)</span> 时的零状态响应 <span class="tex-math">y_{zs}(t)=u(t)*h(t)=u(t)*h_1(t)*h_2(t)</span>，其中 <span class="tex-math">h_1(t)</span> 是系统 1 的单位冲激响应： <span class="tex-math tex-display">\frac{d^2h_1(t)}{dt^2}+3\frac{dh_1(t)}{dt}+2h_1(t)=\delta(t)</span> 利用方程两边奇异函数匹配的方法，可以得到 <span class="tex-math">h_1(t)</span> 应满足的非零初始条件的齐次方程： <span class="tex-math tex-display">\begin{cases}
 \dfrac{d^2h_1(t)}{dt^2}+3\dfrac{dh_1(t)}{dt}+2h_1(t)=0\\[2mm]

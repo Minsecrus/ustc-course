@@ -6,7 +6,7 @@ title: "2017 年秋季学期数学分析 B3 期末试卷（A 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-b3/2017-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2017-fall-final-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2017-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2017-fall-final/2017-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-b3/2017-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2017-fall-final-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2017-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 
@@ -53,7 +53,7 @@ title: "2017 年秋季学期数学分析 B3 期末试卷（A 卷）"
 <dt><span>问题五</span></dt>
 <dd>
 <p>（12分）设<span class="tex-math">f</span>是<span class="tex-math">\mathbb R</span>上的<span class="tex-math">2\pi</span>周期函数且在任何紧致区间上黎曼可积。</p>
-<p><strong>5A</strong>证明必定存在<span class="tex-math">x_0\in\mathbb R</span>使得<span class="tex-math">\lim_{N\to\infty}\sigma_Nf(x_0)=f(x_0)</span>，其中 <span class="tex-math tex-display">\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-y)K_N(y)\,\mathrm{d}y,\qquad K_N(x)=\frac1{N+1}\left(\frac{\sin\frac{(N+1)y}{2}}{\sin\frac y2}\right)^2.</span> （<span class="tex-math">K_N</span> 定义式中左右两边的自变量原文如此。）</p>
+<p><strong>5A</strong>证明必定存在<span class="tex-math">x_0\in\mathbb R</span>使得<span class="tex-math">\lim_{N\to\infty}\sigma_Nf(x_0)=f(x_0)</span>，其中 <span class="tex-math tex-display">\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-y)K_N(y)\,\mathrm{d}y,\qquad K_N(x)=\frac1{N+1}\left(\frac{\sin\frac{(N+1)y}{2}}{\sin\frac y2}\right)^2.</span> <span class="exam-errata">（勘误：<span class="tex-math">K_N</span> 定义式中左端自变量为 <span class="tex-math">x</span>，右端为 <span class="tex-math">y</span>，二者不一致）</span></p>
 <p><strong>5B</strong>证明在区间<span class="tex-math">[-\pi,\pi]</span>上满足上述性质的点<span class="tex-math">x_0</span>的全体构成一个不可数集合。</p>
 </dd>
 <dt><span>问题六</span></dt>
@@ -62,7 +62,7 @@ title: "2017 年秋季学期数学分析 B3 期末试卷（A 卷）"
 </dd>
 <dt><span>问题七</span></dt>
 <dd>
-<p>（20分）称函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span>为<em>径向函数</em>，是指：对于任意的<span class="tex-math">x,y\in\mathbb R^d</span>，只要<span class="tex-math">|x|=|y|</span>，就有<span class="tex-math">f(x)=f(y)</span>，这里<span class="tex-math">|\cdot|</span>是<span class="tex-math">\mathbb R^d</span>上的欧氏范数。称函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span><em>适当衰减</em>，是指<span class="tex-math">f</span>连续并且存在<span class="tex-math">C&gt;0</span>，对于任意<span class="tex-math">x\in\mathbb R^d</span>成立<span class="tex-math">|f(x)|\le\frac{C}{1+|x|^{n+1}}</span>（指数原文如此）。</p>
+<p>（20分）称函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span>为<em>径向函数</em>，是指：对于任意的<span class="tex-math">x,y\in\mathbb R^d</span>，只要<span class="tex-math">|x|=|y|</span>，就有<span class="tex-math">f(x)=f(y)</span>，这里<span class="tex-math">|\cdot|</span>是<span class="tex-math">\mathbb R^d</span>上的欧氏范数。称函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span><em>适当衰减</em>，是指<span class="tex-math">f</span>连续并且存在<span class="tex-math">C&gt;0</span>，对于任意<span class="tex-math">x\in\mathbb R^d</span>成立<span class="tex-math">|f(x)|\le\frac{C}{1+|x|^{n+1}}</span><span class="exam-errata">（勘误：指数中 <span class="tex-math">n</span> 应为 <span class="tex-math">d</span>）</span>。</p>
 <p><strong>7A</strong>设函数<span class="tex-math">f:\mathbb R^d\to\mathbb R</span>适当衰减。证明 <span class="tex-math tex-display">f^\sharp(\xi):=\int_{\mathbb R^d}f(x)\cos(x\cdot\xi)\,\mathrm{d}x,\qquad\xi\in\mathbb R^d,</span> 为在<span class="tex-math">\mathbb R^d</span>上处处有定义的一致连续函数，这里<span class="tex-math">x\cdot\xi</span>为<span class="tex-math">\mathbb R^d</span>上向量<span class="tex-math">x</span>与<span class="tex-math">\xi</span>的欧氏内积。</p>
 <p><strong>7B</strong>设<span class="tex-math">f:\mathbb R^d\to\mathbb R</span>为适当衰减的径向函数。证明<span class="tex-math">f^\sharp:\mathbb R^d\to\mathbb R</span>是径向函数。</p>
 </dd>

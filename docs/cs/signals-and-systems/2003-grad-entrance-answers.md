@@ -6,7 +6,7 @@ title: "2003 年硕士研究生入学考试信号与系统试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2003-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [下载 PDF（170 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2003-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2003-grad-entrance-with-answers) · [下载 PDF（173 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2003-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2003-grad-entrance/2003-grad-entrance.tex)
 
 </div>
 
@@ -21,7 +21,7 @@ y_{zi}[0]&amp;=0.5(y_{zi}[-1]+y_{zi}[-2])=0.5(2-2)=0 \tag*{（该值和以下 3 
 y_{zi}[1]&amp;=0.5(y_{zi}[0]+y_{zi}[-1])=0.5(0+2)=1\\
 y_{zi}[2]&amp;=0.5(y_{zi}[1]+y_{zi}[0])=0.5(1+0)=0.5\\
 y_{zi}[3]&amp;=0.5(y_{zi}[2]+y_{zi}[1])=0.5(0.5+1)=0.75\text{，依此类推，计算出 } y_{zi}[4]\text{、}y_{zi}[5]\ \cdots
-\end{align*}</span> 再求当前输入 <span class="tex-math">x[n]=\delta[n]</span> 造成的零状态响应 <span class="tex-math">y_{zs}[n]</span>，它就是原差分方程表示的因果 LTI 系统的单位冲激响应，且 <span class="tex-math">y_{zs}[n]=0</span>，<span class="tex-math">n&lt;0</span>，只要用如下后推方程，逐个递推出 <span class="tex-math">y_{zs}[n]</span>，<span class="tex-math">n\ge 0</span>。 <span class="tex-math tex-display">y_{zs}[n]=\delta[n]-\delta[n-2]+0.5\bigl(y_{zs}[n-1]+y_{zs}[n-2]\bigr)\tag*{(1.1-2)\qquad（这一段得 3 分）}</span> （原文如此：题设差分方程右边为 <span class="tex-math">x[n]-x[n-3]</span>。）</p>
+\end{align*}</span> 再求当前输入 <span class="tex-math">x[n]=\delta[n]</span> 造成的零状态响应 <span class="tex-math">y_{zs}[n]</span>，它就是原差分方程表示的因果 LTI 系统的单位冲激响应，且 <span class="tex-math">y_{zs}[n]=0</span>，<span class="tex-math">n&lt;0</span>，只要用如下后推方程，逐个递推出 <span class="tex-math">y_{zs}[n]</span>，<span class="tex-math">n\ge 0</span>。 <span class="tex-math tex-display">y_{zs}[n]=\delta[n]-\delta[n-2]+0.5\bigl(y_{zs}[n-1]+y_{zs}[n-2]\bigr)\tag*{(1.1-2)\qquad（这一段得 3 分）}</span> <span class="exam-errata">（勘误：题设差分方程右边为 <span class="tex-math">x[n]-x[n-3]</span>）</span></p>
 <p>由此递推出 <span class="tex-math">y_{zs}[n]</span> 的头 4 个序列值如下：（以下 4 个序列值每个得 1 分） <span class="tex-math tex-display">\begin{align*}
 y_{zs}[0]&amp;=\delta[0]-\delta[-2]+0.5(y_{zs}[-1]+y_{zs}[-2])=1-0+0.5(0+0)=1\\
 y_{zs}[1]&amp;=\delta[1]-\delta[-1]+0.5(y_{zs}[0]+y_{zs}[-1])=0-0+0.5(1+0)=0.5\\
@@ -186,7 +186,7 @@ X(z)&amp;=\sum_{k=0}^{\infty}(-1)^k\frac{z^{-4k}}{1-z^{-1}}=\frac{1}{1-z^{-1}}\s
 <p>由于 <span class="tex-math">N</span> 点的 FFT 程序可以计算一个 <span class="tex-math">N</span> 点复序列 <span class="tex-math">x[n]</span> 的 DFT 系数 <span class="tex-math">X(k)</span>，因此，用一个 <span class="tex-math">N</span> 点 FFT 程序同时计算两个 <span class="tex-math">N</span> 点实序列 <span class="tex-math">x_1[n]</span> 和 <span class="tex-math">x_2[n]</span> 的 DFT 的方法如下：首先令： <span class="tex-math tex-display">x_1[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X_1(k)\text{ 和 }x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X_2(k)\text{，及 }x[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)</span> ，把两个 <span class="tex-math">N</span> 点实序列 <span class="tex-math">x_1[n]</span> 和 <span class="tex-math">x_2[n]</span> 分别作为实部和虚部，构成一个 <span class="tex-math">N</span> 点复序列 <span class="tex-math">x[n]</span>，即 <span class="tex-math tex-display">x[n]=x_1[n]+\mathrm{j}x_2[n]\tag*{(1.5-1)\qquad（得 1 分）}</span> 根据 DFT 的线性性质，则有 <span class="tex-math tex-display">\begin{align*}
 x[n]=x_1[n]+\mathrm{j}x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)&amp;=\mathrm{DFT}\{x_1[n]\}+\mathrm{j}\times\mathrm{DFT}\{x_2[n]\}\\
 &amp;=X_1(k)+\mathrm{j}X_2(k)\tag*{(1.5-2)\qquad（得 2 分）}
-\end{align*}</span> 又上式右边可以看出：<span class="tex-math">X_1(k)</span> 是 <span class="tex-math">X(k)</span> 的实部序列，<span class="tex-math">X_2(k)</span> 是 <span class="tex-math">X(k)</span> 的实部序列（原文如此），并根据 DFT 的有关对称性质，可以得到 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> 又上式右边可以看出：<span class="tex-math">X_1(k)</span> 是 <span class="tex-math">X(k)</span> 的实部序列，<span class="tex-math">X_2(k)</span> 是 <span class="tex-math">X(k)</span> 的实部序列<span class="exam-errata">（勘误：应为“虚部序列”）</span>，并根据 DFT 的有关对称性质，可以得到 <span class="tex-math tex-display">\begin{align*}
 &amp;X_1(k)=\operatorname{Re}\{X(k)\}=0.5\{X(k)+X^*(N-k)\}\qquad k=0,1,2\cdots N-1\qquad\text{(1.5-3)\qquad（得 4 分）}\\
 \text{和}\quad&amp;X_2(k)=\operatorname{Im}\{X(k)\}=-0.5\mathrm{j}\{X(k)-X^*(N-k)\}\qquad k=0,1,2\cdots N-1\qquad\text{(1.5-4)\qquad（得 4 分）}
 \end{align*}</span> 上面两式中的上标 <span class="tex-math">*</span> 表示取共轭运算（下同）。</p>
@@ -210,9 +210,9 @@ x[n]=x_1[n]+\mathrm{j}x_2[n]\ \xleftrightarrow{\ \ \mathrm{DFT}\ \ }\ X(k)&amp;=
 </div>
 <p>系统的单位冲激响应 <span class="tex-math">h(t)</span> 是 <span class="tex-math">\{H(s),\ R_h\}</span> 的反拉氏变换可以写成 <span class="tex-math tex-display">H(s)=H_0(s)\mathrm{e}^{-2s}\text{，}\ -1.5&lt;\operatorname{Re}\{s\}&lt;1\text{ 其中，}\mathrm{e}^{-2s}\text{ 的反拉氏变换是 }\delta(t-2)\text{，}\tag*{（得 1 分）}</span> <span class="tex-math">H_0(s)=\dfrac{3s-0.5}{(s-1)(s+1.5)}</span>，<span class="tex-math">-1.5&lt;\operatorname{Re}\{s\}&lt;1</span> 的反拉氏变换 <span class="tex-math">h_0(t)</span> 可以用部分分式展开法求， <span class="tex-math tex-display">\begin{align*}
 H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{s\}&lt;1\Bigr\}\\
-&amp;=\Bigl\{\frac{1}{s-1}+\frac{2}{s-1.5},\quad -1.5&lt;\operatorname{Re}\{s\}&lt;1\Bigr\}\quad\text{（原文如此）}\\
+&amp;=\Bigl\{\frac{1}{s-1}+\frac{2}{s-1.5},\quad -1.5&lt;\operatorname{Re}\{s\}&lt;1\Bigr\}\\
 &amp;=\Bigl\{\frac{1}{s-1},\quad \operatorname{Re}\{s\}&lt;1\Bigr\}+\Bigl\{\frac{2}{s+1.5},\quad 1.5&lt;\operatorname{Re}\{s\}\Bigr\}\tag*{（得 3 分）}
-\end{align*}</span> 利用拉氏变换对： <span class="tex-math tex-display">\mathrm{e}^{-at}u(t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \frac{1}{s+a},\quad \operatorname{Re}\{s\}&gt;-a
+\end{align*}</span> <span class="exam-errata">（勘误：第 2 行分母 <span class="tex-math">s-1.5</span> 应为 <span class="tex-math">s+1.5</span>，第 3 行收敛域应为 <span class="tex-math">\operatorname{Re}\{s\}&gt;-1.5</span>）</span> 利用拉氏变换对： <span class="tex-math tex-display">\mathrm{e}^{-at}u(t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \frac{1}{s+a},\quad \operatorname{Re}\{s\}&gt;-a
 \qquad\text{和}\qquad
 -\mathrm{e}^{-at}u(-t)\ \xleftrightarrow{\ \ \mathrm{L}\ \ }\ \frac{1}{s+a},\quad \operatorname{Re}\{s\}&lt;-a</span> 可以求得 <span class="tex-math">h_0(t)=2\mathrm{e}^{-1.5t}u(t)-\mathrm{e}^{t}u(-t)</span>（得 2 分）</p>
 <p>再利用拉氏变换的时域卷积性质，求得 <span class="tex-math tex-display">h(t)=h_0(t)*\delta(t-2)=2\mathrm{e}^{-1.5(t-2)}u(t-2)-\mathrm{e}^{t-2}u(-t+2)\tag*{(2.1-1)\qquad（得 1 分）}</span></p>
@@ -220,7 +220,7 @@ H_0(s)&amp;=\Bigl\{\frac{3s-0.5}{(s-1)(s+1.5)},\quad -1.5&lt;\operatorname{Re}\{
 <dt><span>2.</span></dt>
 <dd>
 <p>由 (2.1-1) 式可知，<span class="tex-math">h(t)\ne 0</span>，<span class="tex-math">t&lt;0</span>，故这个连续时间 LTI 系统非因果，也就不可能用三种连续时间基本单元（相加器、数乘器和积分器）来实现。（得 1 分）</p>
-<p>只要把图 2.1-1 中的 <span class="tex-math">s=1</span> 的一阶极点移到 <span class="tex-math">s=-1</span>，收敛域改成 <span class="tex-math">\operatorname{Re}\{s\}&gt;1</span>，如图 2.1-2 所示，就设计出与原系统幅频特性完全相同、且既因果又稳定，这个因果稳定滤波器的系统函数为 <span class="tex-math tex-display">H_1(s)=\frac{3s-0.5}{(s+1)(s+1.5)}\text{，}\quad \operatorname{Re}\{s\}&gt;1\tag*{(2.1-2)\qquad（得 3 分）}</span> 为了要把 <span class="tex-math">H_1(s)</span> 用并联结构实现，需将上式的 <span class="tex-math">H_1(s)</span> 部分分式展开成 <span class="tex-math tex-display">H_1(s)=\frac{10}{s+1.5}-\frac{7}{s+1}\tag*{(2.1-3)\qquad（得 2 分）}</span> 按照上式，本小题所要求的滤波器用连续时间数乘器、相加器和经济区（原文如此）组成的并联结构实现的，方框图或信号流图分别如图 2.2-1 或图 2.2-2 所示，（只要画对其中一个得 4 分）</p>
+<p>只要把图 2.1-1 中的 <span class="tex-math">s=1</span> 的一阶极点移到 <span class="tex-math">s=-1</span>，收敛域改成 <span class="tex-math">\operatorname{Re}\{s\}&gt;1</span>，如图 2.1-2 所示，就设计出与原系统幅频特性完全相同、且既因果又稳定，这个因果稳定滤波器的系统函数为 <span class="tex-math tex-display">H_1(s)=\frac{3s-0.5}{(s+1)(s+1.5)}\text{，}\quad \operatorname{Re}\{s\}&gt;1\tag*{(2.1-2)\qquad（得 3 分）}</span> 为了要把 <span class="tex-math">H_1(s)</span> 用并联结构实现，需将上式的 <span class="tex-math">H_1(s)</span> 部分分式展开成 <span class="tex-math tex-display">H_1(s)=\frac{10}{s+1.5}-\frac{7}{s+1}\tag*{(2.1-3)\qquad（得 2 分）}</span> 按照上式，本小题所要求的滤波器用连续时间数乘器、相加器和经济区<span class="exam-errata">（勘误：应为“积分器”）</span>组成的并联结构实现的，方框图或信号流图分别如图 2.2-1 或图 2.2-2 所示，（只要画对其中一个得 4 分）</p>
 <div class="center">
 <p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-11.svg" alt="图 11" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2003-grad-entrance-answers-fig-12.svg" alt="图 12" loading="lazy" /></span></p>
 </div>

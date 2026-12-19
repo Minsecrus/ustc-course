@@ -6,7 +6,7 @@ title: "第 6 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-06-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-06-final-nonmath-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-nonmath/cmc-06-final-nonmath.tex)
+**试题** / [答案](/math/cmc/cmc-06-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-06-final-nonmath-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-06-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-06-final-nonmath/cmc-06-final-nonmath.tex)
 
 </div>
 
@@ -50,7 +50,7 @@ title: "第 6 届全国大学生数学竞赛决赛（非数学类）试卷"
 ## 三、（本题 14 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">A_1,A_2,B_1,B_1</span>（原文如此）均为 <span class="tex-math">n</span> 阶方阵，其中 <span class="tex-math">A_2,B_2</span> 可逆. 证明：存在可逆矩阵 <span class="tex-math">P,Q</span> 使得 <span class="tex-math">PA_iQ=B_i\ (i=1,2)</span> 成立的充要条件是 <span class="tex-math">A_1A_2^{-1}</span> 和 <span class="tex-math">B_1B_2^{-1}</span> 相似.</p>
+<p>设 <span class="tex-math">A_1,A_2,B_1,B_1</span><span class="exam-errata">（勘误：末项应为 <span class="tex-math">B_2</span>）</span>均为 <span class="tex-math">n</span> 阶方阵，其中 <span class="tex-math">A_2,B_2</span> 可逆. 证明：存在可逆矩阵 <span class="tex-math">P,Q</span> 使得 <span class="tex-math">PA_iQ=B_i\ (i=1,2)</span> 成立的充要条件是 <span class="tex-math">A_1A_2^{-1}</span> 和 <span class="tex-math">B_1B_2^{-1}</span> 相似.</p>
 </div>
 
 ## 四、（本题 14 分）

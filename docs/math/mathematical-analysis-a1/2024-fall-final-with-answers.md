@@ -6,7 +6,7 @@ title: "2024 年秋季学期数学分析 A1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a1/2024-fall-final) / [答案](/math/mathematical-analysis-a1/2024-fall-final-answers) / **试题+答案** · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2024-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2024-fall-final/2024-fall-final.tex)
+[试题](/math/mathematical-analysis-a1/2024-fall-final) / [答案](/math/mathematical-analysis-a1/2024-fall-final-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2024-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2024-fall-final/2024-fall-final.tex)
 
 </div>
 
@@ -88,7 +88,7 @@ title: "2024 年秋季学期数学分析 A1 期末试卷及参考解答"
 </dd>
 <dt><span>问题 7.</span></dt>
 <dd>
-<p>已知 <span class="tex-math">f(x)\in C^3(-\infty,+\infty)</span>，且 <span class="tex-math">|f(x)|</span>，<span class="tex-math">|f'''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上均有界。证明：<span class="tex-math">|f'(x)|</span>，<span class="tex-math">|f''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上有界。记 <span class="tex-math">M_i=\sup\limits_{x\in\mathbb R}f^{(i)}(x)</span>（<span class="tex-math">i=0,1,2,3</span>）（原文如此）。证明： <span class="tex-math tex-display">M_1\le\frac12(9M_0^2M_3)^{\frac13}.</span></p>
+<p>已知 <span class="tex-math">f(x)\in C^3(-\infty,+\infty)</span>，且 <span class="tex-math">|f(x)|</span>，<span class="tex-math">|f'''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上均有界。证明：<span class="tex-math">|f'(x)|</span>，<span class="tex-math">|f''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上有界。记 <span class="tex-math">M_i=\sup\limits_{x\in\mathbb R}f^{(i)}(x)</span>（<span class="tex-math">i=0,1,2,3</span>）<span class="exam-errata">（勘误：应为 <span class="tex-math">M_i=\sup_{x\in\mathbb R}|f^{(i)}(x)|</span>）</span>。证明： <span class="tex-math tex-display">M_1\le\frac12(9M_0^2M_3)^{\frac13}.</span></p>
 <p><strong>【解答】</strong> （1）已知 <span class="tex-math">f\in C^3(\mathbb{R})</span>、<span class="tex-math">M_0=\sup_{\mathbb{R}}|f|</span> 与 <span class="tex-math">M_3=\sup_{\mathbb{R}}|f'''|</span> 有限，证明 <span class="tex-math">f',f''</span> 均有界。</p>
 <p>对任意 <span class="tex-math">x\in\mathbb{R}</span>、<span class="tex-math">h&gt;0</span>，在 <span class="tex-math">x</span> 对 <span class="tex-math">f(x\pm h)</span> 作二阶 Taylor 展开，两个余项的绝对值均不超过 <span class="tex-math">M_3h^3/6</span>。相减并取绝对值，得到 <span class="tex-math">2h|f'(x)|\le2M_0+M_3h^3/3</span>。相加并移去 <span class="tex-math">2f(x)</span>，得到 <span class="tex-math tex-display">h^2|f''(x)|\le |f(x+h)+f(x-h)-2f(x)|+\frac{M_3h^3}{3}
 \le 4M_0+\frac{M_3h^3}{3}.</span> 取 <span class="tex-math">h=1</span>，即得对所有 <span class="tex-math">x</span> 成立的界 <span class="tex-math">|f'(x)|\le M_0+M_3/6</span>、<span class="tex-math">|f''(x)|\le4M_0+M_3/3</span>。零参数情形也包含在上述估计中。</p>

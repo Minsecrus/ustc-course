@@ -6,7 +6,7 @@ title: "热学期末试卷（第二套）"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/thermal-physics/undated-final-set2-answers) / [试题+答案](/physics/thermal-physics/undated-final-set2-with-answers) · [下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex)
+**试题** / [答案](/physics/thermal-physics/undated-final-set2-answers) / [试题+答案](/physics/thermal-physics/undated-final-set2-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "热学期末试卷（第二套）"
 </dd>
 <dt><span>（三）</span></dt>
 <dd>
-<p>将一电池与与（原文如此）一浸在水中的电阻器联接后放电，试问在下列情况下的热量、功及内能的变化分别是怎样的？(1)以水及电阻丝为系统；(2)以水为系统；(3)以电池为系统；(4)以电池、电阻丝、水为系统。</p>
+<p>将一电池与一浸在水中的电阻器联接后放电，试问在下列情况下的热量、功及内能的变化分别是怎样的？(1)以水及电阻丝为系统；(2)以水为系统；(3)以电池为系统；(4)以电池、电阻丝、水为系统。</p>
 </dd>
 <dt><span>（四）</span></dt>
 <dd>
@@ -30,7 +30,7 @@ title: "热学期末试卷（第二套）"
 </dd>
 <dt><span>（五）</span></dt>
 <dd>
-<p>17（原文如此）试判断下列结论是否正确？为什么？(1)不可逆过程一定是自发的而自发过程一定是不可逆的；(2)自发过程的熵总是增加的；(3)在绝热过程中<span class="tex-math">\mathrm{d}Q=0</span>，所以<span class="tex-math">\mathrm{d}S=0</span>。(4)为了计算从初态出发经绝热不可逆过程达到终态的熵变，可设计一个联接初末态的某<span style="color: red">[据上下文补]</span>一绝热可逆过程进行计算。</p>
+<p>17<span class="exam-note">（注：原卷此处保留题号 17）</span>试判断下列结论是否正确？为什么？(1)不可逆过程一定是自发的而自发过程一定是不可逆的；(2)自发过程的熵总是增加的；(3)在绝热过程中<span class="tex-math">\mathrm{d}Q=0</span>，所以<span class="tex-math">\mathrm{d}S=0</span>。(4)为了计算从初态出发经绝热不可逆过程达到终态的熵变，可设计一个联接初末态的某<span style="color: red">[据上下文补]</span>一绝热可逆过程进行计算。</p>
 </dd>
 <dt><span>（六）</span></dt>
 <dd>

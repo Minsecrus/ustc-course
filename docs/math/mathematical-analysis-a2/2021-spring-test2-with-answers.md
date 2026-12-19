@@ -6,7 +6,7 @@ title: "2021 年春季学期数学分析 A2 第二次单元测试试卷及参考
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a2/2021-spring-test2) / [答案](/math/mathematical-analysis-a2/2021-spring-test2-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test2/2021-spring-test2.tex)
+[试题](/math/mathematical-analysis-a2/2021-spring-test2) / [答案](/math/mathematical-analysis-a2/2021-spring-test2-answers) / **试题+答案** · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test2/2021-spring-test2.tex)
 
 </div>
 
@@ -35,7 +35,7 @@ r^4\cos\theta\sin^2\theta\,\,\mathrm{d}r\,\mathrm{d}\theta\\
 </dd>
 <dt><span>(c)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\iiint\limits_\Omega\frac{\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}{(1+x+y+z)^3}</span>，其中 <span class="tex-math">\Omega</span> 为平面 <span class="tex-math">z=0</span>，<span class="tex-math">y=0</span>，<span class="tex-math">z=0</span>（原文如此）和平面 <span class="tex-math">x+y+z=1</span> 所围成的四面体；</p>
+<p><span class="tex-math">\displaystyle\iiint\limits_\Omega\frac{\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}{(1+x+y+z)^3}</span>，其中 <span class="tex-math">\Omega</span> 为平面 <span class="tex-math">z=0</span>，<span class="tex-math">y=0</span>，<span class="tex-math">z=0</span><span class="exam-errata">（勘误：第一个 <span class="tex-math">z=0</span> 应为 <span class="tex-math">x=0</span>）</span> 和平面 <span class="tex-math">x+y+z=1</span> 所围成的四面体；</p>
 <p><strong>【解答】</strong> （按坐标平面 <span class="tex-math">x=0</span>，<span class="tex-math">y=0</span>，<span class="tex-math">z=0</span> 理解。）在 <span class="tex-math">x+y+z=s</span> 上，第一卦限的截面为面积 <span class="tex-math">\sqrt3s^2/2</span> 的等边三角形，而层间法向距离为 <span class="tex-math">\,\mathrm{d}s/\sqrt3</span>。故 <span class="tex-math tex-display">\begin{aligned}
 I&amp;=\frac12\int_0^1\frac{s^2}{(1+s)^3}\,\,\mathrm{d}s\\
 &amp;=\frac12\int_1^2\left(\frac1t-\frac2{t^2}+\frac1{t^3}\right)\,\,\mathrm{d}t

@@ -6,7 +6,7 @@ title: "2025 年秋季学期几何学基础期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/foundations-of-geometry/2025-fall-final) / [答案](/math/foundations-of-geometry/2025-fall-final-answers) / **试题+答案** · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-final/2025-fall-final.tex)
+[试题](/math/foundations-of-geometry/2025-fall-final) / [答案](/math/foundations-of-geometry/2025-fall-final-answers) / **试题+答案** · [下载 PDF（132 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 
@@ -57,7 +57,7 @@ title: "2025 年秋季学期几何学基础期末试卷及参考解答"
 <p>考虑射影二次曲线 <span class="tex-math">\mathcal{C}</span>：写出曲线 <span class="tex-math">\mathcal{C}</span> 方程的齐次化方程，并求曲线 <span class="tex-math">\mathcal{C}</span> 的所有无穷远点的齐次坐标。</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> （注：参考解答卷中本题题干为“判断函数 <span class="tex-math">y=\frac{x}{\sqrt{3}}+\frac{1}{x}</span> 的图像 <span class="tex-math">C</span> ……”。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：参考解答卷中本题题干为“判断函数 <span class="tex-math">y=\frac{x}{\sqrt{3}}+\frac{1}{x}</span> 的图像 <span class="tex-math">C</span> ……”）</span></p>
 <p>证明. <strong>1. 判断是否为二次曲线</strong></p>
 <p>整理得 <span class="tex-math tex-display">x^2-\sqrt{3}\,xy+\sqrt{3}=0.</span> 这是关于 <span class="tex-math">x,y</span> 的二次方程，因此 <span class="tex-math">C</span> 是二次曲线（双曲线）。</p>
 <p><strong>2. (1) 等距变换化为标准形</strong></p>
@@ -100,7 +100,7 @@ y=X\sin\theta+Y\cos\theta.
 </div>
 <p>(2) 当母线 <span class="tex-math">L_1</span> 与轴线 <span class="tex-math">L_0</span> 异面时，</p>
 <p>(i) <span class="tex-math">L_1</span> 与 <span class="tex-math">L_0</span> 垂直时，<span class="tex-math">a\neq b</span>，<span class="tex-math">c=0</span>，所得曲面为平面去掉一个圆. <span class="tex-math tex-display">\text{方程为 } z=1\quad\Big(x,y\in\mathbb{R}^2\setminus\Big\{(x,y): x^2+y^2&lt;\frac{(a-b)^2}{a^2+b^2}\Big\}\Big).</span></p>
-<p>(ii) <span class="tex-math">L_1</span> 与 <span class="tex-math">L_2</span>（原文如此）不垂直时，<span class="tex-math">a\neq b</span>，<span class="tex-math">c\neq0</span>，所得曲面为旋转单叶双曲面.</p>
+<p>(ii) <span class="tex-math">L_1</span> 与 <span class="tex-math">L_2</span><span class="exam-errata">（勘误：<span class="tex-math">L_2</span> 应为 <span class="tex-math">L_0</span>）</span>不垂直时，<span class="tex-math">a\neq b</span>，<span class="tex-math">c\neq0</span>，所得曲面为旋转单叶双曲面.</p>
 <div class="minipage">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/math/foundations-of-geometry/2025-fall-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>
@@ -169,7 +169,7 @@ y=X\sin\theta+Y\cos\theta.
 <p>设 <span class="tex-math">p,q</span> 为 <span class="tex-math">\mathcal{S}</span> 上任意两点，证明：存在 <span class="tex-math">\pm T\in G(\mathcal{S})</span>，使得 <span class="tex-math">T(p)=q</span>。</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> （注：参考解答卷中第 (3) 问题干为“证明：存在 <span class="tex-math">T\in G(\mathcal{S})</span>，使得 <span class="tex-math">T(p)=q</span>”。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：参考解答卷中第 (3) 问题干为“证明：存在 <span class="tex-math">T\in G(\mathcal{S})</span>，使得 <span class="tex-math">T(p)=q</span>”）</span></p>
 <p>证明. 1,2 略。注意 2 中乘法封闭性、单位元存在性、乘法结合律、逆元存在性必须都验证。</p>
 <p>3. <strong>Step 1:</strong> 首先利用仿射变换（或者等距变换）将曲面方程变为 <span class="tex-math">a^2x^2-b^2y^2+c^2z^2+1=0</span>，<span class="tex-math">a,b,c\neq0</span>。进一步利用仿射变换 <span class="tex-math">x\mapsto x/a</span>，<span class="tex-math">y\mapsto y/b</span>，<span class="tex-math">z\mapsto z/c</span> 将曲面方程变为 <span class="tex-math">x^2-y^2+z^2+1=0</span>。只需对这一标准型曲面证明 3 即可（说明原因！）。</p>
 <p><strong>Step 2:</strong> 因为曲面 <span class="tex-math">x^2-y^2+z^2+1=0</span> 在绕 <span class="tex-math">y</span> 轴旋转下不变，若 <span class="tex-math">p,q</span> 有相同 <span class="tex-math">y</span> 坐标则第三问可用旋转达成。故可假设 <span class="tex-math">p,q</span> 在 <span class="tex-math">xy</span> 平面上。故问题归结为：设 <span class="tex-math">p,q</span> 为双曲线 <span class="tex-math">C_0: x^2-y^2=1</span> 上的两个点，在存在 <span class="tex-math">\mathbb{R}^2</span> 上的线性变换 <span class="tex-math">T</span> 使得 <span class="tex-math">T(C_0)=C_0</span> 且 <span class="tex-math">T(p)=q</span>。</p>
@@ -242,7 +242,7 @@ y=X\sin\theta+Y\cos\theta.
 <div class="minipage">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/math/foundations-of-geometry/2025-fall-final-with-answers-fig-06.svg" alt="图 6" loading="lazy" /></span></div>
 </div>
-<p>故不动轴方程为 <span class="tex-math">L</span>：<span class="tex-math">\overrightarrow{OP}+t\omega=\dfrac12\left(\vec{b}+\dfrac{\omega\times\vec{b}}{2\tan\frac{\alpha}{2}}\right)+t\omega</span>（原文如此），<span class="tex-math">t\in\mathbb{R}</span>. <span class="tex-math">\square</span></p>
+<p>故不动轴方程为 <span class="tex-math">L</span>：<span class="tex-math">\overrightarrow{OP}+t\omega=\dfrac12\left(\vec{b}+\dfrac{\omega\times\vec{b}}{2\tan\frac{\alpha}{2}}\right)+t\omega</span><span class="exam-errata">（勘误：括号内分母应为 <span class="tex-math">\tan\frac{\alpha}{2}</span>（多出系数 <span class="tex-math">2</span>））</span>，<span class="tex-math">t\in\mathbb{R}</span>. <span class="tex-math">\square</span></p>
 </dd>
 </dl>
 </div>

@@ -6,7 +6,7 @@ title: "2018 年秋季学期复变函数（B）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2018-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2018-fall-final-b/2018-fall-final-b.tex)
+[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2018-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2018-fall-final-b/2018-fall-final-b.tex)
 
 </div>
 
@@ -95,7 +95,7 @@ y(0)=0,\ y'(0)=0.
 ## 五、（8 分）
 
 <div class="exam-body" v-pre>
-<p>已知 <span class="tex-math">f(z)</span> 在复平面上除了二级极点 <span class="tex-math">z_1=0</span> 和一级级点（原文如此）<span class="tex-math">z_2=2</span> 外都解析，并且有 <span class="tex-math tex-display">\lim_{z\to+\infty}\frac{f(z)}{z+3}=1,\quad f(1)=8,\ f(3)=-\frac49,\ f(-1)=-\frac23,\ f(-2)=-\frac74</span> 求 <span class="tex-math">f(z)</span> 的表示式。</p>
+<p>已知 <span class="tex-math">f(z)</span> 在复平面上除了二级极点 <span class="tex-math">z_1=0</span> 和一级极点 <span class="tex-math">z_2=2</span> 外都解析，并且有 <span class="tex-math tex-display">\lim_{z\to+\infty}\frac{f(z)}{z+3}=1,\quad f(1)=8,\ f(3)=-\frac49,\ f(-1)=-\frac23,\ f(-2)=-\frac74</span> 求 <span class="tex-math">f(z)</span> 的表示式。</p>
 </div>
 
 ## 六、（5 分）

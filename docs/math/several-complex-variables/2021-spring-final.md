@@ -6,7 +6,7 @@ title: "2021 年春季学期多复变函数论期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/several-complex-variables/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/several-complex-variables/latex/2021-spring-final/2021-spring-final.tex)
+[下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/several-complex-variables/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/several-complex-variables/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2021 年春季学期多复变函数论期末试卷"
 <dl class="exam-list">
 <dt><span>6.</span></dt>
 <dd>
-<p><span class="tex-math">\Omega \subset \mathbb{C}^n</span>, <span class="tex-math">\forall v \in C^\infty(\Omega, \mathbb{C})</span>, show that there exist <span class="tex-math">u_1, \dots, u_n \in C^\infty(\Omega, \mathbb{C})</span>, s.t. <span class="tex-math tex-display">\sum_{j=1}^{n} \frac{\partial u}{\partial z_j} = v \quad \text{on } \Omega.</span> （原文如此：分子手写为 <span class="tex-math">\partial u</span>，应指 <span class="tex-math">\partial u_j</span>。）</p>
+<p><span class="tex-math">\Omega \subset \mathbb{C}^n</span>, <span class="tex-math">\forall v \in C^\infty(\Omega, \mathbb{C})</span>, show that there exist <span class="tex-math">u_1, \dots, u_n \in C^\infty(\Omega, \mathbb{C})</span>, s.t. <span class="tex-math tex-display">\sum_{j=1}^{n} \frac{\partial u}{\partial z_j} = v \quad \text{on } \Omega.</span> <span class="exam-errata">（勘误：分子原文手写为 <span class="tex-math">\partial u</span>，应指 <span class="tex-math">\partial u_j</span>）</span></p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2020 年春季学期数理方程（B）期末试卷（毕业年级重修
 
 <div class="exam-links">
 
-**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
+**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
 
 </div>
 
@@ -144,7 +144,7 @@ u\big|_{y=1} = \varphi(x).
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p><span class="tex-math">\frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}e^{i\lambda x}d\lambda = \frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}\cos\lambda x\,d\lambda = \frac{1}{2a\sqrt{\pi t}}\exp\left(-\frac{x^2}{4a^2t}\right)</span>（原文如此）</p>
+<p><span class="tex-math">\frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}e^{i\lambda x}d\lambda = \frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}\cos\lambda x\,d\lambda = \frac{1}{2a\sqrt{\pi t}}\exp\left(-\frac{x^2}{4a^2t}\right)</span><span class="exam-errata">（勘误：第一个等号不成立，左端应为 <span class="tex-math">\frac{1}{2\pi}\int_{-\infty}^{+\infty}</span> 或取实部（因虚部 <span class="tex-math">\sin\lambda x</span> 在 <span class="tex-math">(0,+\infty)</span> 上积分不为零））</span></p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>

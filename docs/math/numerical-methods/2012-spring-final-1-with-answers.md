@@ -6,7 +6,7 @@ title: "2012 年春季学期计算方法（B）期末试卷（第一套）及参
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2012-spring-final-1) / [答案](/math/numerical-methods/2012-spring-final-1-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2012-spring-final-1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2012-spring-final-1/2012-spring-final-1.tex)
+[试题](/math/numerical-methods/2012-spring-final-1) / [答案](/math/numerical-methods/2012-spring-final-1-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2012-spring-final-1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2012-spring-final-1/2012-spring-final-1.tex)
 
 </div>
 
@@ -97,7 +97,7 @@ title: "2012 年春季学期计算方法（B）期末试卷（第一套）及参
 </tbody>
 </table>
 </div>
-<p>（表中“0.675”原文如此。）</p>
+<p><span class="exam-errata">（勘误：表中“0.675”按等距节点应为“0.625”）</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
@@ -206,8 +206,8 @@ title: "2012 年春季学期计算方法（B）期末试卷（第一套）及参
 <p><strong>【解答】</strong> （原卷只写了 Jacobi 迭代部分，且未写完；Gauss-Seidel 迭代未作答。） <span class="tex-math tex-display">\begin{aligned}
 x_1+2x_2-2x_3&amp;=1\\
 x_1+x_2+x_3&amp;=2\\
-2x_1+x_2+x_3&amp;=3\quad\text{（原文如此）}
-\end{aligned}</span> Jacobi： <span class="tex-math tex-display">\begin{aligned}
+2x_1+x_2+x_3&amp;=3
+\end{aligned}</span> <span class="exam-errata">（勘误：第三式应为 <span class="tex-math">2x_1+2x_2+x_3=3</span>）</span> Jacobi： <span class="tex-math tex-display">\begin{aligned}
 x_1^{(k+1)}&amp;=-2x_2^{(k)}+2x_3^{(k)}+1\\
 x_2^{(k+1)}&amp;=-x_1^{(k)}-x_3^{(k)}+2\\
 x_3^{(k+1)}&amp;=-2x_1^{(k)}-x_2^{(k)}+3

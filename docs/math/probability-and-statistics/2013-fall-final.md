@@ -6,7 +6,7 @@ title: "2013 年秋季学期概率论与数理统计期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/probability-and-statistics/2013-fall-final-answers) / [试题+答案](/math/probability-and-statistics/2013-fall-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-fall-final/2013-fall-final.tex)
+**试题** / [答案](/math/probability-and-statistics/2013-fall-final-answers) / [试题+答案](/math/probability-and-statistics/2013-fall-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-fall-final/2013-fall-final.tex)
 
 </div>
 
@@ -52,7 +52,7 @@ title: "2013 年秋季学期概率论与数理统计期末试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>假设 <span class="tex-math">\theta</span> 的一个无偏估计量为 <span class="tex-math">\theta</span>（原文如此），其在一组样本下的值为 <span class="tex-math">1.2</span>，则下述描述正确的是<span class="blank"></span>.</p>
+<p>假设 <span class="tex-math">\theta</span> 的一个无偏估计量为 <span class="tex-math">\theta</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\hat\theta</span>）</span>，其在一组样本下的值为 <span class="tex-math">1.2</span>，则下述描述正确的是<span class="blank"></span>.</p>
 <p>(A) <span class="tex-math">E\hat\theta=1.2</span> (B) <span class="tex-math">\theta=1.2</span> (C) 估计量 <span class="tex-math">\hat\theta</span> 不存在系统性误差 (D) <span class="tex-math">\hat\theta</span> 是 <span class="tex-math">\theta</span> 的相合估计</p>
 </dd>
 <dt><span>7.</span></dt>

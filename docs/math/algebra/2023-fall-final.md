@@ -6,7 +6,7 @@ title: "2023 年秋季学期代数学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebra/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebra/latex/2023-fall-final/2023-fall-final.tex)
+[下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebra/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebra/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -116,7 +116,7 @@ title: "2023 年秋季学期代数学期末试卷"
 </dd>
 <dt><span>(v)</span></dt>
 <dd>
-<p>计算 <span class="tex-math">G</span> 的任意不可约非线性表示的特征标（只需给出出在 <span class="tex-math">a,b</span> 的取值）（原文如此）.</p>
+<p>计算 <span class="tex-math">G</span> 的任意不可约非线性表示的特征标（只需给出在 <span class="tex-math">a,b</span> 的取值）.</p>
 </dd>
 </dl>
 </dd>

@@ -83,7 +83,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）"
 <p>（15 分）如图，地面上有两艘飞船 A 和 B，相距 <span class="tex-math">1\,\mathrm{km}</span>，用一根弹性绳连接，弹性绳恰好处于原长. 飞船的中点处建有一座信号站，与某时刻向两艘飞船同时发出光信号. 地面系中，两艘飞船在 <span class="tex-math">t=0</span> 时刻接收到光信号，并以很大的加速度几乎瞬间加速到 <span class="tex-math">v=0.8c</span> 向右运动.</p>
 <p>（1）求地面系认为 <span class="tex-math">t=1\,\mathrm{s}</span> 时两艘飞船的距离.</p>
 <p>（2）地面系认为弹性绳是否伸长？若伸长，求弹性绳的伸长量；若否，说明理由.</p>
-<p>（3）完成加速后，飞船系认为认为（原文如此）弹性绳是否伸长？说明理由.</p>
+<p>（3）完成加速后，飞船系认为弹性绳是否伸长？说明理由.</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/mechanics/2024-fall-final-a-fig-05.svg" alt="图 5" loading="lazy" /></span></div>
 </div>

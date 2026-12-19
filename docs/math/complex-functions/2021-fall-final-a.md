@@ -6,7 +6,7 @@ title: "2021 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2021-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2021-fall-final-a/2021-fall-final-a.tex)
+[下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2021-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2021-fall-final-a/2021-fall-final-a.tex)
 
 </div>
 
@@ -99,7 +99,7 @@ y(0) = 0.
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f : D \to \mathbb{C}</span> 为区域 <span class="tex-math">D</span> 内的解析函数（原文如此），<span class="tex-math">\gamma</span> 为 <span class="tex-math">D</span> 内简单闭曲线，其内部包含于 <span class="tex-math">D</span>。设 <span class="tex-math">a</span> 为 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内部的 <span class="tex-math">n</span> 阶零点，<span class="tex-math">b</span> 为 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内部的 <span class="tex-math">m</span> 阶极点，<span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内除了 <span class="tex-math">b</span> 外没有其它奇点，在 <span class="tex-math">\gamma</span> 上没有零点和奇点。证明： <span class="tex-math tex-display">\int_{\gamma} \frac{f'(z)}{f(z)}\sin z\,\mathrm{d}z = 2\pi\mathrm{i}(n\sin a - m\sin b).</span></p>
+<p>设 <span class="tex-math">f : D \to \mathbb{C}</span> 为区域 <span class="tex-math">D</span> 内的解析函数<span class="exam-errata">（勘误：因 <span class="tex-math">f</span> 在 <span class="tex-math">b</span> 处有极点，此处应为亚纯函数（或在 <span class="tex-math">D\setminus\{b\}</span> 内解析））</span>，<span class="tex-math">\gamma</span> 为 <span class="tex-math">D</span> 内简单闭曲线，其内部包含于 <span class="tex-math">D</span>。设 <span class="tex-math">a</span> 为 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内部的 <span class="tex-math">n</span> 阶零点，<span class="tex-math">b</span> 为 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内部的 <span class="tex-math">m</span> 阶极点，<span class="tex-math">f(z)</span> 在 <span class="tex-math">\gamma</span> 内除了 <span class="tex-math">b</span> 外没有其它奇点，在 <span class="tex-math">\gamma</span> 上没有零点和奇点。证明： <span class="tex-math tex-display">\int_{\gamma} \frac{f'(z)}{f(z)}\sin z\,\mathrm{d}z = 2\pi\mathrm{i}(n\sin a - m\sin b).</span></p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

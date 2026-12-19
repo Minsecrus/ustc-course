@@ -6,7 +6,7 @@ title: "2019 年春季学期数学分析 B2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2019-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2019-spring-final-with-answers) · [下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-final/2019-spring-final.tex)
+[试题](/math/mathematical-analysis-b2/2019-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2019-spring-final-with-answers) · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2019 年春季学期数学分析 B2 期末试卷参考解答"
 <dt><span>二、</span></dt>
 <dd>
 <p>首先弄清楚所求曲面的定义域。记 <span class="tex-math">D=\{(x,y)\mid x^2+y^2\leqslant2x\}</span>。它是一个半径为 1 的圆，面积为 <span class="tex-math">\sigma(D)=\pi</span>。</p>
-<p>对于曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span> 有 <span class="tex-math">z'_x=\frac x{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z'_x=\frac y{\sqrt{x^2+y^2}}</span>（原文如此，后者应为 <span class="tex-math">z'_y</span>）。</p>
+<p>对于曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span> 有 <span class="tex-math">z'_x=\frac x{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z'_x=\frac y{\sqrt{x^2+y^2}}</span><span class="exam-errata">（勘误：后者应为 <span class="tex-math">z'_y</span>）</span>。</p>
 <p>于是，利用求曲面 <span class="tex-math">z=f(x,y)</span>，<span class="tex-math">(x,y)\in D</span> 面积的公式 <span class="tex-math tex-display">\sigma(S)=\iint_D\sqrt{1+(f'_x)^2+(f'_y)^2}\,\mathrm{d}x\,\mathrm{d}y</span> 那么所求曲面面积为 <span class="tex-math tex-display">\begin{align*}
 S&amp;=\iint_D\sqrt{1+(z'_x)^2+(z'_y)^2}\,\mathrm{d}x\,\mathrm{d}y\\
 &amp;=\iint_D\sqrt{1+\frac{x^2}{x^2+y^2}+\frac{y^2}{x^2+y^2}}\,\mathrm{d}x\,\mathrm{d}y\\
@@ -82,8 +82,8 @@ I&amp;=\iiint\limits_V\sqrt{1-\frac{x^2}{a^2}-\frac{y^2}{b^2}-\frac{z^2}{c^2}}\,
 ={}&amp;\iint_{x^2+y^2&lt;1}y\sqrt{1-x^2-y^2}\frac1{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\,\mathrm{d}y-{}\\
 &amp;\qquad\iint_{x^2+y^2&lt;1}y\sqrt{1-y^2-z^2}\frac1{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\,\mathrm{d}y\\
 ={}&amp;0
-\end{align*}</span> （原文如此，最后一个被积函数中的 <span class="tex-math">\sqrt{1-y^2-z^2}</span> 应为 <span class="tex-math">\sqrt{1-x^2-y^2}</span>。）</p>
-<p>方法 2：记 <span class="tex-math">\vec F=\frac2{\sqrt3}y\mathbf i-\frac2{\sqrt3}x\mathbf j+y\mathbf k</span>。则在 <span class="tex-math">S</span> 上 <span class="tex-math">\nabla\times\vec v=\vec F</span>。因为 <span class="tex-math">\vec F</span> 在 <span class="tex-math">B=\{x^2+y^2+y^2\leqslant1\}</span>（原文如此，应为 <span class="tex-math">x^2+y^2+z^2\leqslant1</span>）上光滑。故，由 Gauss 公式，有 <span class="tex-math tex-display">\iint_S\nabla\times\vec v\cdot\,\mathrm{d}\vec S=\iint_S\vec F\cdot\,\mathrm{d}\vec S=\iiint_B\operatorname{div}\vec F\,\mathrm{d}\sigma=0.</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：最后一个被积函数中的 <span class="tex-math">\sqrt{1-y^2-z^2}</span> 应为 <span class="tex-math">\sqrt{1-x^2-y^2}</span>）</span></p>
+<p>方法 2：记 <span class="tex-math">\vec F=\frac2{\sqrt3}y\mathbf i-\frac2{\sqrt3}x\mathbf j+y\mathbf k</span>。则在 <span class="tex-math">S</span> 上 <span class="tex-math">\nabla\times\vec v=\vec F</span>。因为 <span class="tex-math">\vec F</span> 在 <span class="tex-math">B=\{x^2+y^2+y^2\leqslant1\}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">x^2+y^2+z^2\leqslant1</span>）</span>上光滑。故，由 Gauss 公式，有 <span class="tex-math tex-display">\iint_S\nabla\times\vec v\cdot\,\mathrm{d}\vec S=\iint_S\vec F\cdot\,\mathrm{d}\vec S=\iiint_B\operatorname{div}\vec F\,\mathrm{d}\sigma=0.</span></p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>
@@ -126,8 +126,8 @@ a_n&amp;=2\int_0^1f(x)\cos n\pi x\,\mathrm{d}x=2\int_0^1\cosh(x-1)\cos n\pi x\,\
 <p>3) 第三个问题涉及到二阶导数，显然不能直接对参变量求导，因此对 (1) 式右端分部积分，得 <span class="tex-math tex-display">\begin{align*}
 F'(t)&amp;=-\frac1t\int_0^{+\infty}\frac{(1-x^2)\sin tx}{(1+x^2)^2}\,\mathrm{d}x\\
 &amp;=-\frac1t\int_0^{+\infty}\frac{\sin tx}{(1+x^2)^2}\,\mathrm{d}x+\frac2t\int_0^{+\infty}\frac{x^2\sin tx}{(1+x^2)^2}\,\mathrm{d}x.
-\end{align*}</span> （原文如此：第二行第一个积分的分母应为 <span class="tex-math">1+x^2</span>。）</p>
-<p>故， <span class="tex-math tex-display">tF'(t)+F(t)=2\int_0^{+\infty}\frac{x^2\sin tx}{(1+x^2)^2}\,\mathrm{d}x.\tag{2}</span> 上式还可表为 <span class="tex-math tex-display">tF'(t)-F(t)=-2\int_0^{+\infty}\frac{\sin tx}{(1+x^2)^2}\,\mathrm{d}x.\tag{3}</span> 因为 <span class="tex-math">\frac{\sin tx}{(1+x^2)^2}</span> 关于 <span class="tex-math">t</span> 的导函数为 <span class="tex-math">\frac{x\cos tx}{(1+x^2)^2}</span>，它有控制函数 <span class="tex-math">\frac x{(1+x^2)^2}</span>。根据 Weierestrass 判别法知 <span class="tex-math">tF'(t)-F(t)</span> 在 <span class="tex-math">(0,+\infty)</span> 上可导，且 <span class="tex-math tex-display">(tF'(t)-F(t))'=-2\int_0^{+\infty}\frac{x\cos tx}{(1+x^2)^2}\,\mathrm{d}x.</span> 这说明 <span class="tex-math">F(x)</span>（原文如此，即 <span class="tex-math">F(t)</span>）在 <span class="tex-math">(0,+\infty)</span> 上有二阶导数，且 <span class="tex-math tex-display">tF''(t)=-2\int_0^{+\infty}\frac{x\cos tx}{(1+x^2)^2}\,\mathrm{d}x.</span> 对上式右端分部积分，得 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：第二行第一个积分的分母应为 <span class="tex-math">1+x^2</span>）</span></p>
+<p>故， <span class="tex-math tex-display">tF'(t)+F(t)=2\int_0^{+\infty}\frac{x^2\sin tx}{(1+x^2)^2}\,\mathrm{d}x.\tag{2}</span> 上式还可表为 <span class="tex-math tex-display">tF'(t)-F(t)=-2\int_0^{+\infty}\frac{\sin tx}{(1+x^2)^2}\,\mathrm{d}x.\tag{3}</span> 因为 <span class="tex-math">\frac{\sin tx}{(1+x^2)^2}</span> 关于 <span class="tex-math">t</span> 的导函数为 <span class="tex-math">\frac{x\cos tx}{(1+x^2)^2}</span>，它有控制函数 <span class="tex-math">\frac x{(1+x^2)^2}</span>。根据 Weierestrass 判别法知 <span class="tex-math">tF'(t)-F(t)</span> 在 <span class="tex-math">(0,+\infty)</span> 上可导，且 <span class="tex-math tex-display">(tF'(t)-F(t))'=-2\int_0^{+\infty}\frac{x\cos tx}{(1+x^2)^2}\,\mathrm{d}x.</span> 这说明 <span class="tex-math">F(x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">F(t)</span>）</span>在 <span class="tex-math">(0,+\infty)</span> 上有二阶导数，且 <span class="tex-math tex-display">tF''(t)=-2\int_0^{+\infty}\frac{x\cos tx}{(1+x^2)^2}\,\mathrm{d}x.</span> 对上式右端分部积分，得 <span class="tex-math tex-display">\begin{align*}
 tF''(t)&amp;=\left.\frac{\cos tx}{1+x^2}\right|_{x=0}^{x=+\infty}-\int_0^{+\infty}\frac{-t\sin tx}{1+x^2}\,\mathrm{d}x\\
 &amp;=-1+t\int_0^{+\infty}\frac{\sin tx}{1+x^2}\,\mathrm{d}x\\
 &amp;=-1+tF(t).

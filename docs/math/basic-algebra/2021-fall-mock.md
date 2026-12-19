@@ -6,7 +6,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/basic-algebra/2021-fall-mock-answers) / [试题+答案](/math/basic-algebra/2021-fall-mock-with-answers) · [下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
+**试题** / [答案](/math/basic-algebra/2021-fall-mock-answers) / [试题+答案](/math/basic-algebra/2021-fall-mock-with-answers) · [下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
 
 </div>
 
@@ -28,7 +28,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>已知 <span class="tex-math">P(x)</span> 是 <span class="tex-math">n</span> 次实系数多项式，并且 <span class="tex-math">k = 0, 1, \cdots, n - 1</span> 时，<span class="tex-math">P(k) = k/(k + 1)</span>（原文如此）。求 <span class="tex-math">P(n)</span>。</p>
+<p>已知 <span class="tex-math">P(x)</span> 是 <span class="tex-math">n</span> 次实系数多项式，并且 <span class="tex-math">k = 0, 1, \cdots, n - 1</span> 时，<span class="tex-math">P(k) = k/(k + 1)</span><span class="exam-errata">（勘误：仅有 <span class="tex-math">n</span> 个条件，通常应为 <span class="tex-math">k = 0, 1, \cdots, n</span> 并求 <span class="tex-math">P(n+1)</span>）</span>。求 <span class="tex-math">P(n)</span>。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -55,7 +55,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>证明：任意两个相邻质数一定不是某个质数的二倍（原文如此）。</p>
+<p>证明：任意两个相邻质数一定不是某个质数的二倍。<span class="exam-errata">（勘误：题意应为“任意两个相邻质数之和一定不是某个质数的二倍”）</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

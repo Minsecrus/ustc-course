@@ -6,7 +6,7 @@ title: "2006 年春季学期原子物理学（普通物理 3）期末试卷（�
 
 <div class="exam-links">
 
-[下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2006-spring-final-scgy/2006-spring-final-scgy.tex)
+[下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2006-spring-final-scgy.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2006-spring-final-scgy/2006-spring-final-scgy.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2006 年春季学期原子物理学（普通物理 3）期末试卷（�
 <table>
 <tbody>
 <tr>
-<td style="text-align: left;">电子电荷 <span class="tex-math">e=1.60\times10^{-19}\,\mathrm{C}=3.0\times10^{-10}</span> c.g.s.e.（原文如此）</td>
+<td style="text-align: left;">电子电荷 <span class="tex-math">e=1.60\times10^{-19}\,\mathrm{C}=3.0\times10^{-10}</span> c.g.s.e.<span class="exam-errata">（勘误：应为 <span class="tex-math">4.80\times10^{-10}\,\mathrm{esu}</span>）</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">电子质量 <span class="tex-math">m_e=9.11\times10^{-31}\,\mathrm{kg}=9.11\times10^{-28}\,\mathrm{g}=0.511\,\mathrm{MeV}/c^2</span></td>
@@ -61,7 +61,7 @@ title: "2006 年春季学期原子物理学（普通物理 3）期末试卷（�
 <dd>
 <p>Rutherford 的 <span class="tex-math">\alpha</span> 粒子散射理论中，关于微分散射截面（有效散射截面）的正确表述是</p>
 <p>(a) 金箔的面积 (b) 金箔被 <span class="tex-math">\alpha</span> 粒子轰击的面积 (c) 金箔中每一个原子的横截面积<br />
-(d) 一个 Rutherfold（原文如此）原子附近的圆环的面积，凡是瞄向该圆环的 <span class="tex-math">\alpha</span> 粒子，都将被散射到某一空间立体角中。</p>
+(d) 一个 Rutherford 原子附近的圆环的面积，凡是瞄向该圆环的 <span class="tex-math">\alpha</span> 粒子，都将被散射到某一空间立体角中。</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

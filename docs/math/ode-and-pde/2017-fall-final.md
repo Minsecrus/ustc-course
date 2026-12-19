@@ -6,7 +6,7 @@ title: "2017 年秋季学期微分方程 I 期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2017-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2017-fall-final/2017-fall-final.tex)
+[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2017-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 
@@ -99,8 +99,8 @@ title: "2017 年秋季学期微分方程 I 期末试卷"
 <p>（6 分）求证：如果 <span class="tex-math">u</span> 满足 <span class="tex-math tex-display">\begin{cases}
       u_t = u_{xx} - c(t,x)u + u, &amp; (t,x) \in U_T, \\[3pt]
       u(t,0) = u(t,l) = 0, &amp; t \in (0,T], \\[3pt]
-      u(0,x) - \sin\left(\dfrac{\pi}{l}x\right), &amp; x \in [0,l],\quad\text{（原文如此）}
-    \end{cases}</span> 则 <span class="tex-math">u(t,x) \ge 0</span>，<span class="tex-math">\forall (t,x) \in U_T</span>.</p>
+      u(0,x) - \sin\left(\dfrac{\pi}{l}x\right), &amp; x \in [0,l],
+    \end{cases}</span> <span class="exam-errata">（勘误：初值条件中 <span class="tex-math">-</span> 疑为 <span class="tex-math">=</span>）</span> 则 <span class="tex-math">u(t,x) \ge 0</span>，<span class="tex-math">\forall (t,x) \in U_T</span>.</p>
 </dd>
 </dl>
 </dd>

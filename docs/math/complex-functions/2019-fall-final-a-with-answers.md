@@ -6,7 +6,7 @@ title: "2019 年秋季学期复变函数（A）期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/complex-functions/2019-fall-final-a) / [答案](/math/complex-functions/2019-fall-final-a-answers) / **试题+答案** · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex)
+[试题](/math/complex-functions/2019-fall-final-a) / [答案](/math/complex-functions/2019-fall-final-a-answers) / **试题+答案** · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex)
 
 </div>
 
@@ -105,9 +105,9 @@ f(0) = f'(0) &amp;= 0,
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{aligned}
 \sum_{n=1}^{\infty} n^2 z^n
 &amp;= \sum_{n=1}^{\infty} \bigl[(n+1)(n+2) - 3(n+1) + 1\bigr] z^n \\
-&amp;= \sum_{n=1}^{\infty} [z^{n+2}]'' - 3\sum_{n=1}^{\infty} [z^{n+1}]'' + \sum_{n=1}^{\infty} z^n \qquad\text{（原文如此）} \\
+&amp;= \sum_{n=1}^{\infty} [z^{n+2}]'' - 3\sum_{n=1}^{\infty} [z^{n+1}]'' + \sum_{n=1}^{\infty} z^n \\
 &amp;= \frac{z^2 + z}{(1-z)^3}.
-\end{aligned}</span> 取 <span class="tex-math">z = \dfrac{1}{2} \implies 6</span>。</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：第二行第二项应为 <span class="tex-math">[z^{n+1}]'</span>，原文作 <span class="tex-math">[z^{n+1}]''</span>）</span> 取 <span class="tex-math">z = \dfrac{1}{2} \implies 6</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -147,7 +147,7 @@ f(0) = f'(0) &amp;= 0,
 <dt><span>(3)</span></dt>
 <dd>
 <p>（6分）设 <span class="tex-math">f(z) = \dfrac{z(\sin z - z)}{(z^3+1)(z+1)^3}</span>，设 <span class="tex-math">C : |z| = R &gt; 0</span> 为圆周，方向取正向，其中 <span class="tex-math">R \ne 1</span>，试计算 <span class="tex-math">\Delta_C \arg f(z)</span>。</p>
-<p>（注：2026 版真题汇编中本题被标记为错题（2024，于许雷叶老师班）。）</p>
+<p><span class="exam-note">（注：2026 版真题汇编中本题被标记为错题（2024，于许雷叶老师班））</span></p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
@@ -161,10 +161,10 @@ f(0) = f'(0) &amp;= 0,
 <p>而 <span class="tex-math tex-display">\begin{aligned}
 w_s = Q_{n_s}(z'_{n_s})
 &amp;= \sum_{j=n_s+1}^{\infty} \frac{{z'_{n_s}}^j}{j!}
-\le \sum_{j=n_s+1}^{\infty} \frac{R^j}{j!} \qquad\text{（原文如此）} \\
+\le \sum_{j=n_s+1}^{\infty} \frac{R^j}{j!} \\
 &amp;= \frac{R^{n_s+1}}{(n_s+1)!} \cdot e^{\theta R} \quad (\theta \in (0,1)) \\
 &amp;\le \frac{R^{n_s+1}}{(n_s+1)!} e^R.
-\end{aligned}</span> 故 <span class="tex-math">s \to \infty</span> 时，<span class="tex-math">n_s \to \infty</span>，<span class="tex-math">w_s \to 0</span>，矛盾，得证。</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：复数不能直接比较大小，此处应取模 <span class="tex-math">|w_s| \le \sum_{j=n_s+1}^{\infty} \frac{R^j}{j!}</span>）</span> 故 <span class="tex-math">s \to \infty</span> 时，<span class="tex-math">n_s \to \infty</span>，<span class="tex-math">w_s \to 0</span>，矛盾，得证。</p>
 <p>原卷蓝笔批注：利用 Taylor 展式余项 <span class="tex-math tex-display">e^x = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + \frac{x^{n+1}}{(n+1)!}\cdot e^{\theta x}.</span></p>
 </dd>
 </dl>

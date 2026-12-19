@@ -6,7 +6,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/probability-and-statistics/2011-spring-final-answers) / [试题+答案](/math/probability-and-statistics/2011-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
+**试题** / [答案](/math/probability-and-statistics/2011-spring-final-answers) / [试题+答案](/math/probability-and-statistics/2011-spring-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2011-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2011-spring-final/2011-spring-final.tex)
 
 </div>
 
@@ -106,7 +106,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷"
 <dt><span>四、</span></dt>
 <dd>
 <p>某种疾病的发病率为 0.005，现随机调查 1000 人，考虑事件 <span class="tex-math">A=</span>“在调查的人中发病人数在 3 至 7 个人”，试：</p>
-<p>（1）使用 Possion（原文如此）逼近方法求 <span class="tex-math">P(A)</span>；</p>
+<p>（1）使用 Poisson 逼近方法求 <span class="tex-math">P(A)</span>；</p>
 <p>（2）使用中心极限定理求 <span class="tex-math">P(A)</span>。</p>
 </dd>
 <dt><span>五、</span></dt>
@@ -118,7 +118,7 @@ title: "2011 年春季学期概率论与数理统计期末试卷"
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>为了了解甲乙两企业的职工工资水平，分别从两个企业各随机抽取若干名职工调查，的（原文如此）如下数据（单位：元）：</p>
+<p>为了了解甲乙两企业的职工工资水平，分别从两个企业各随机抽取若干名职工调查，得如下数据（单位：元）：</p>
 <div class="center">
 <table>
 <thead>

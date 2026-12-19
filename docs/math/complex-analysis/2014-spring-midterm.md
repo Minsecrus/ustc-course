@@ -6,7 +6,7 @@ title: "2014 年春季学期复分析期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2014-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2014-spring-midterm/2014-spring-midterm.tex)
+[下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2014-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2014-spring-midterm/2014-spring-midterm.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2014 年春季学期复分析期中试卷"
 </dd>
 <dt><span>（2）</span></dt>
 <dd>
-<p>设 <span class="tex-math">\Omega \in \mathbb{C}</span>（原文如此）为给定的区域，则 <span class="tex-math">\Omega</span> 上的全纯函数都存在原函数。</p>
+<p>设 <span class="tex-math">\Omega \in \mathbb{C}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\Omega \subset \mathbb{C}</span>）</span>为给定的区域，则 <span class="tex-math">\Omega</span> 上的全纯函数都存在原函数。</p>
 </dd>
 <dt><span>（3）</span></dt>
 <dd>
@@ -30,7 +30,7 @@ title: "2014 年春季学期复分析期中试卷"
 </dd>
 <dt><span>（4）</span></dt>
 <dd>
-<p>设 <span class="tex-math">f(z)</span> 为区域 <span class="tex-math">\Omega</span> 上的全纯函数，且多（原文如此）任意 <span class="tex-math">z \in \Omega</span> 有 <span class="tex-math">f'(z) \neq 0</span>，则 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\Omega</span> 上是单叶函数。</p>
+<p>设 <span class="tex-math">f(z)</span> 为区域 <span class="tex-math">\Omega</span> 上的全纯函数，且对任意 <span class="tex-math">z \in \Omega</span> 有 <span class="tex-math">f'(z) \neq 0</span>，则 <span class="tex-math">f(z)</span> 在 <span class="tex-math">\Omega</span> 上是单叶函数。</p>
 </dd>
 </dl>
 </dd>

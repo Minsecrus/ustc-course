@@ -6,7 +6,7 @@ title: "2020 年秋季学期概率论与数理统计（B）期末试卷及参考
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2020-fall-final) / [答案](/math/probability-and-statistics/2020-fall-final-answers) / **试题+答案** · [下载 PDF（113 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/math/probability-and-statistics/2020-fall-final) / [答案](/math/probability-and-statistics/2020-fall-final-answers) / **试题+答案** · [下载 PDF（119 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -111,7 +111,7 @@ title: "2020 年秋季学期概率论与数理统计（B）期末试卷及参考
 <p>(4) 利用密度变换公式或者几何概型，可知 <span class="tex-math">V</span> 的概率密度函数为 <span class="tex-math tex-display">h(v)=\begin{cases}
 v, &amp; 0&lt;v\le 1;\\
 2-v, &amp; 1&lt;v&lt;2.
-\end{cases}</span> （原文如此）</p>
+\end{cases}</span> <span class="exam-errata">（勘误：对于 <span class="tex-math">V=2|X-X^*|</span>，正确密度应为 <span class="tex-math">h(v)=1-\frac{v}{2}</span>（<span class="tex-math">0&lt;v&lt;2</span>））</span></p>
 <p>注：若上述密度函数表达式中变量范围缺乏或不正确，按每处扣分.</p>
 </div>
 

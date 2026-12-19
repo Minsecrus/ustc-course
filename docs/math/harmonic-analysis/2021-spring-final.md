@@ -6,7 +6,7 @@ title: "2021 年春季学期调和分析期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2021-spring-final/2021-spring-final.tex)
+[下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 
@@ -115,7 +115,7 @@ title: "2021 年春季学期调和分析期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>若 <span class="tex-math">p &gt; 1</span>，证明：<span class="tex-math">\mathrm{BMO} = \{\lambda \log w : \lambda &gt; 0, w \in A_p\}</span>（注：原件“<span class="tex-math">=</span>”上方有手写批注“<span class="tex-math">\supset</span>”）。</p>
+<p>若 <span class="tex-math">p &gt; 1</span>，证明：<span class="tex-math">\mathrm{BMO} = \{\lambda \log w : \lambda &gt; 0, w \in A_p\}</span><span class="exam-note">（注：原件“<span class="tex-math">=</span>”上方有手写批注“<span class="tex-math">\supset</span>”）</span>。</p>
 </dd>
 </dl>
 <p><strong>6,</strong> 设 <span class="tex-math">K</span> 是缓增广函，且在 <span class="tex-math">\mathbb{R}^n - \{0\}</span> 上，<span class="tex-math">K \in C^1(\mathbb{R}^n - \{0\})</span>。对于任意 <span class="tex-math">f \in \mathcal{S}</span>，定义算子 <span class="tex-math">Tf = K * f</span>。假设 <span class="tex-math">K</span> 及算子 <span class="tex-math">T</span> 满足：</p>

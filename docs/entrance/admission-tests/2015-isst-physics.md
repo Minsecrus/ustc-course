@@ -6,7 +6,7 @@ title: "2015 年中国科学技术大学自主选拔学业能力测试物理探�
 
 <div class="exam-links">
 
-[下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-physics.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-physics/2015-isst-physics.tex)
+[下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/admission-tests/pdf/2015-isst-physics.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/admission-tests/latex/2015-isst-physics/2015-isst-physics.tex)
 
 </div>
 
@@ -81,7 +81,7 @@ title: "2015 年中国科学技术大学自主选拔学业能力测试物理探�
 ## 七、（20 分）
 
 <div class="exam-body" v-pre>
-<p><span class="tex-math">\mu</span> 子是第二代轻子，静止质量为 <span class="tex-math">m_0 = 106\,\mathrm{MeV}/c^2</span>，固体寿命（原文如此）为 <span class="tex-math">\tau_0 = 2.20 \times 10^{-6}\,\mathrm{s}</span>．</p>
+<p><span class="tex-math">\mu</span> 子是第二代轻子，静止质量为 <span class="tex-math">m_0 = 106\,\mathrm{MeV}/c^2</span>，固有寿命为 <span class="tex-math">\tau_0 = 2.20 \times 10^{-6}\,\mathrm{s}</span>．</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -92,5 +92,5 @@ title: "2015 年中国科学技术大学自主选拔学业能力测试物理探�
 <p>由于地磁场的影响，<span class="tex-math">\mu^+</span> 子的轨道会偏转．设在地球赤道平面上方 <span class="tex-math">h = 10^4\,\mathrm{m}</span> 处产生的 <span class="tex-math">\mu^+</span> 子竖直入射，则到达地面时偏离原来方向多远？假定地磁场能延伸到 <span class="tex-math">10^4\,\mathrm{m}</span> 的高空，大小为 <span class="tex-math">B = 1\,\mathrm{Gs}</span>（高斯），沿地轴方向．</p>
 </dd>
 </dl>
-<p>（<span class="tex-math">e = 1.6 \times 10^{-19}\,\mathrm{C}</span>，<span class="tex-math">1\,\mathrm{MeV} = 1.6 \times 0^{-13}\,\mathrm{J}</span>（原文如此））</p>
+<p>（<span class="tex-math">e = 1.6 \times 10^{-19}\,\mathrm{C}</span>，<span class="tex-math">1\,\mathrm{MeV} = 1.6 \times 0^{-13}\,\mathrm{J}</span>）<span class="exam-errata">（勘误：上式漏写 <span class="tex-math">1</span>，应为 <span class="tex-math">1.6 \times 10^{-13}\,\mathrm{J}</span>）</span></p>
 </div>

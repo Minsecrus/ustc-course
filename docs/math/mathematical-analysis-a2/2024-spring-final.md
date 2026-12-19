@@ -6,7 +6,7 @@ title: "2024 年春季学期数学分析 A2 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-a2/2024-spring-final-answers) / [试题+答案](/math/mathematical-analysis-a2/2024-spring-final-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2024-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2024-spring-final/2024-spring-final.tex)
+**试题** / [答案](/math/mathematical-analysis-a2/2024-spring-final-answers) / [试题+答案](/math/mathematical-analysis-a2/2024-spring-final-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2024-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 
@@ -21,7 +21,7 @@ x^2\arctan\dfrac yx-y^2\arctan\dfrac xy,&amp;xy\ne0,\\[2mm]
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">a&gt;b&gt;0&gt;c</span>，求函数 <span class="tex-math">f(x,y)=(ax^2+by^2+cz^2)\mathrm{e}^{-x^2-y^2-z^2}</span> 的全部极值。（原文如此，<span class="tex-math">f(x,y)</span> 应为 <span class="tex-math">f(x,y,z)</span>）</p>
+<p>（20 分）设 <span class="tex-math">a&gt;b&gt;0&gt;c</span>，求函数 <span class="tex-math">f(x,y)=(ax^2+by^2+cz^2)\mathrm{e}^{-x^2-y^2-z^2}</span> 的全部极值。<span class="exam-errata">（勘误：<span class="tex-math">f(x,y)</span> 应为 <span class="tex-math">f(x,y,z)</span>）</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>

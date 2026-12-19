@@ -6,7 +6,7 @@ title: "2017 年春季学期实分析（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2017-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2017-spring-midterm-h/2017-spring-midterm-h.tex)
+[下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2017-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2017-spring-midterm-h/2017-spring-midterm-h.tex)
 
 </div>
 
@@ -18,11 +18,11 @@ title: "2017 年春季学期实分析（H）期中试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f</span> 在 <span class="tex-math">[0,1]</span> 上单调递增，求证：存在数列 <span class="tex-math">\{x_n\} \subseteq [0,1]</span>，使得（10分） <span class="tex-math tex-display">m(f([0,1])) = \sum_{n=1}^{\infty} \bigl(f(x_n+) - f(x_n-)\bigr)\quad\text{（原文如此）}</span></p>
+<p>设 <span class="tex-math">f</span> 在 <span class="tex-math">[0,1]</span> 上单调递增，求证：存在数列 <span class="tex-math">\{x_n\} \subseteq [0,1]</span>，使得（10分） <span class="tex-math tex-display">m(f([0,1])) = \sum_{n=1}^{\infty} \bigl(f(x_n+) - f(x_n-)\bigr)</span> <span class="exam-errata">（勘误：左端应为 <span class="tex-math">m([f(0),f(1)]\setminus f([0,1]))</span>，或右端应为 <span class="tex-math">f(1)-f(0)-\sum_{n=1}^{\infty}(f(x_n+)-f(x_n-))</span>（端点处取单侧跃度））</span></p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f</span> 为 <span class="tex-math">\mathbb{R}</span> 是（原文如此）实值函数，令（15分） <span class="tex-math tex-display">E = \left\{x \in \mathbb{R}: \lim_{y\to x} f(y)\text{ 存在}\right\}.</span> 求证 <span class="tex-math">E</span> 是 <span class="tex-math">G_\delta</span> 集。</p>
+<p>设 <span class="tex-math">f</span> 为 <span class="tex-math">\mathbb{R}</span> 上实值函数，令（15分） <span class="tex-math tex-display">E = \left\{x \in \mathbb{R}: \lim_{y\to x} f(y)\text{ 存在}\right\}.</span> 求证 <span class="tex-math">E</span> 是 <span class="tex-math">G_\delta</span> 集。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -34,7 +34,7 @@ title: "2017 年春季学期实分析（H）期中试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f</span> 为 <span class="tex-math">\mathbb{R}</span> 是（原文如此）实值函数，求证：<span class="tex-math">f</span> 可测当且仅当存在多项式列 <span class="tex-math">\{f_n\}</span>，<span class="tex-math">f_n \xrightarrow{\mathrm{a.e.}} f\text{ as } n \to \infty</span>。<br />
+<p>设 <span class="tex-math">f</span> 为 <span class="tex-math">\mathbb{R}</span> 上实值函数，求证：<span class="tex-math">f</span> 可测当且仅当存在多项式列 <span class="tex-math">\{f_n\}</span>，<span class="tex-math">f_n \xrightarrow{\mathrm{a.e.}} f\text{ as } n \to \infty</span>。<br />
 （10分）</p>
 </dd>
 <dt><span>7.</span></dt>

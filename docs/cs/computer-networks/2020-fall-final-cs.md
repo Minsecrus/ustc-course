@@ -6,7 +6,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）"
 
 <div class="exam-links">
 
-**试题** / [答案](/cs/computer-networks/2020-fall-final-cs-answers) / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex)
+**试题** / [答案](/cs/computer-networks/2020-fall-final-cs-answers) / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex)
 
 </div>
 
@@ -130,7 +130,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>一个子网 IP 地址为 <span class="tex-math">10.80.0.0</span>，子网掩码为 <span class="tex-math">225.224.0.0</span>（原文如此）的网络，它的网络地址、广播地址、最小用户地址、最大用户地址分别是？</p>
+<p>一个子网 IP 地址为 <span class="tex-math">10.80.0.0</span>，子网掩码为 <span class="tex-math">225.224.0.0</span><span class="exam-errata">（勘误：应为 <span class="tex-math">255.224.0.0</span>）</span>的网络，它的网络地址、广播地址、最小用户地址、最大用户地址分别是？</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -138,7 +138,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>假定图中的节点为网络路由器、直线为相邻节点间的通信链路、直线上的数字为相邻节点间的通信距离，并且每个路由器至其它路由器的初始值均为 <span class="tex-math">\infty</span>，请使用若干表（每次的一个表对应路由器间交换的路由表）来说明每个路由器（基于距离向量算法）是如何获知至其他路由器的路由表。当距离相同时选用 IP 地址小的节点（假定 IP 地址顺序为 <span class="tex-math">A&lt;B&lt;C&lt;D&lt;E&lt;F</span>）。例如当 <span class="tex-math">A\to B\to C</span> 与 <span class="tex-math">A\to E\to C</span> 地址相同（原文如此）时，选用 <span class="tex-math">A\to B\to C</span>。</p>
+<p>假定图中的节点为网络路由器、直线为相邻节点间的通信链路、直线上的数字为相邻节点间的通信距离，并且每个路由器至其它路由器的初始值均为 <span class="tex-math">\infty</span>，请使用若干表（每次的一个表对应路由器间交换的路由表）来说明每个路由器（基于距离向量算法）是如何获知至其他路由器的路由表。当距离相同时选用 IP 地址小的节点（假定 IP 地址顺序为 <span class="tex-math">A&lt;B&lt;C&lt;D&lt;E&lt;F</span>）。例如当 <span class="tex-math">A\to B\to C</span> 与 <span class="tex-math">A\to E\to C</span> 地址相同<span class="exam-errata">（勘误：应为“距离相同”）</span>时，选用 <span class="tex-math">A\to B\to C</span>。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/computer-networks/2020-fall-final-cs-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 </div>

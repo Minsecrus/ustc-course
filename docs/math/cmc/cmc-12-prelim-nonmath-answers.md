@@ -6,7 +6,7 @@ title: "第 12 届全国大学生数学竞赛初赛（非数学类）试卷参�
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-12-prelim-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-12-prelim-nonmath-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-prelim-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-prelim-nonmath/cmc-12-prelim-nonmath.tex)
+[试题](/math/cmc/cmc-12-prelim-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-12-prelim-nonmath-with-answers) · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-prelim-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-prelim-nonmath/cmc-12-prelim-nonmath.tex)
 
 </div>
 
@@ -89,8 +89,8 @@ I&amp;=\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x\int_0^{+\infty}\frac{\sin(x
 <div class="exam-body" v-pre>
 <p><strong>【思路一】</strong>改写曲线方程可得参数方程为 <span class="tex-math tex-display">\begin{cases}z=2\\ x^2+y^2=4\end{cases}\Rightarrow\begin{cases}x=2\cos\theta\\ y=2\sin\theta\\ z=2\end{cases}</span> 其中 <span class="tex-math">\theta:0\to 2\pi</span>. 由于曲线上 <span class="tex-math">z=2</span>，积分定义在积分曲线上，故 <span class="tex-math">\,\mathrm{d}z=0</span>. 于是由曲线积分的直接参数方程计算方法，得 <span class="tex-math tex-display">\begin{align*}
 I&amp;=\oint_{\Gamma}\left|\sqrt{3}y-x\right|\,\mathrm{d}x=-\int_0^{2\pi}\left|2\sqrt{3}\sin\theta-2\cos\theta\right|2\sin\theta\,\mathrm{d}\theta\\
-&amp;=-8\int_0^{2\pi}\left|\frac{\sqrt{3}}{2}\sin\theta-\frac{1}{2}\cos\theta\right|\sin\theta\,\mathrm{d}\theta-8\int_0^{2\pi}\left|\cos\left(\theta+\frac{\pi}{3}\right)\right|\sin\theta\,\mathrm{d}\theta\ \text{（原文如此）}
-\end{align*}</span> 令 <span class="tex-math">\theta+\dfrac{\pi}{3}=t</span>，根据周期函数的积分性质，得 <span class="tex-math tex-display">\begin{align*}
+&amp;=-8\int_0^{2\pi}\left|\frac{\sqrt{3}}{2}\sin\theta-\frac{1}{2}\cos\theta\right|\sin\theta\,\mathrm{d}\theta-8\int_0^{2\pi}\left|\cos\left(\theta+\frac{\pi}{3}\right)\right|\sin\theta\,\mathrm{d}\theta
+\end{align*}</span> <span class="exam-errata">（勘误：中间两个积分间漏写等号）</span> 令 <span class="tex-math">\theta+\dfrac{\pi}{3}=t</span>，根据周期函数的积分性质，得 <span class="tex-math tex-display">\begin{align*}
 I&amp;=-8\int_{\frac{\pi}{3}}^{2\pi+\frac{\pi}{3}}|\cos t|\sin\left(t-\frac{\pi}{3}\right)\,\mathrm{d}t=-8\int_{-\pi}^{\pi}|\cos t|\sin\left(t-\frac{\pi}{3}\right)\,\mathrm{d}t\\
 &amp;=-4\int_{-\pi}^{\pi}|\cos t|\left(\sin t-\sqrt{3}\cos t\right)\,\mathrm{d}t=8\sqrt{3}\int_0^{\pi}|\cos t|\cos t\,\mathrm{d}t\quad\left(u=t-\frac{\pi}{2}\right)\\
 &amp;=-8\sqrt{3}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}|\sin u|\sin u\,\mathrm{d}u=0

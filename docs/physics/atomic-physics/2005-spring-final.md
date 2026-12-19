@@ -6,7 +6,7 @@ title: "2005 年春季学期原子物理学（普通物理 3）期末试卷（3 
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/atomic-physics/2005-spring-final-answers) / [试题+答案](/physics/atomic-physics/2005-spring-final-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2005-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2005-spring-final/2005-spring-final.tex)
+**试题** / [答案](/physics/atomic-physics/2005-spring-final-answers) / [试题+答案](/physics/atomic-physics/2005-spring-final-with-answers) · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2005-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2005-spring-final/2005-spring-final.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2005 年春季学期原子物理学（普通物理 3）期末试卷（3 
 <table>
 <tbody>
 <tr>
-<td style="text-align: left;">电子电荷 <span class="tex-math">e=1.60\times10^{-19}\,\mathrm{C}=3.0\times10^{-10}</span> c.g.s.e.（原文如此）</td>
+<td style="text-align: left;">电子电荷 <span class="tex-math">e=1.60\times10^{-19}\,\mathrm{C}=3.0\times10^{-10}</span> c.g.s.e.<span class="exam-errata">（勘误：高斯单位制下应为 <span class="tex-math">4.80\times10^{-10}\,\mathrm{esu}</span>）</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">电子质量 <span class="tex-math">m_e=9.11\times10^{-31}\,\mathrm{kg}=9.11\times10^{-28}\,\mathrm{g}=0.511\,\mathrm{MeV}/c^2</span></td>

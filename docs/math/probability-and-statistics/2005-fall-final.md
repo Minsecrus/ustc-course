@@ -14,7 +14,7 @@ title: "2005 年秋季学期概率论与数理统计期末试卷"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>设昆虫产卵个数服从参数为 <span class="tex-math">\lambda</span> 的 Possion（原文如此）分布，而每个卵孵化成幼虫的概率为 <span class="tex-math">p</span>，且各卵是否成虫彼此之间没有关系。试求：</p>
+<p>设昆虫产卵个数服从参数为 <span class="tex-math">\lambda</span> 的 Poisson 分布，而每个卵孵化成幼虫的概率为 <span class="tex-math">p</span>，且各卵是否成虫彼此之间没有关系。试求：</p>
 <p>（1）一个昆虫产生 <span class="tex-math">k</span> 个后代的概率；</p>
 <p>（2）若某个昆虫产生 <span class="tex-math">k</span> 个后代，求它产生 <span class="tex-math">m</span> 个卵的概率。</p>
 </dd>

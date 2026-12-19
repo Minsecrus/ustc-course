@@ -6,7 +6,7 @@ title: "2025 年春季学期毛泽东思想和中国特色社会主义理论体�
 
 <div class="exam-links">
 
-[下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/mao-thought/pdf/2025-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/mao-thought/latex/2025-spring-final-a/2025-spring-final-a.tex)
+[下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/politics/mao-thought/pdf/2025-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/politics/mao-thought/latex/2025-spring-final-a/2025-spring-final-a.tex)
 
 </div>
 
@@ -43,7 +43,7 @@ title: "2025 年春季学期毛泽东思想和中国特色社会主义理论体�
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>阅读以下材料，问答问题（原文如此）。</p>
+<p>阅读以下材料，回答问题。</p>
 <p>材料一：毛泽东在《新民主主义论》中指出“中国革命的历史进程，必须分为两步，其第一步是民主主义的革命，其第二步是社会主义的革命……第一步的任务是推翻帝国主义和封建势力，建立新民主主义社会；第二步的任务才是完成社会主义革命，建立社会主义社会……新民主主义社会是一个过渡性质的社会，其经济形态包含国营经济、合作经济、私人资本主义经济、个体经济和国家资本主义经济五种成分。”</p>
 <p>材料二：1953 年中共中央《关于党在过渡时期总路线的学习和宣传提纲》明确提出：“从中华人民共和国成立，到社会主义改造基本完成，这是一个过渡时期。党在过渡时期的总路线和总任务，是要在一个相当长的时期内，逐步实现国家的社会主义工业化，并逐步实现国家对农业、对手工业和对资本主义工商业的社会主义改造。”1956 年，中国宣布三大改造基本完成，新民主主义社会仅存续约 7 年即转入社会主义社会。</p>
 <p>材料三：过去有种观点认为，“新民主主义社会构想本应是一个长期稳定的发展阶段，但实践中的快速终结导致了一系列问题，为后续发展埋下隐患”“社会主义初级阶段正在做着新民主主义应当做的事，实质上就是新民主主义，就是补新民主主义之课”“倒退回了新民主主义社会”。</p>

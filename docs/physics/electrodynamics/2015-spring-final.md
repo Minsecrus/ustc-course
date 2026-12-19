@@ -6,7 +6,7 @@ title: "2015 年春季学期电动力学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2015-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2015-spring-final/2015-spring-final.tex)
+[下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2015-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2015-spring-final/2015-spring-final.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ title: "2015 年春季学期电动力学期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>（2 分）真空中的光速 <span class="tex-math">c</span> 可以通过测量真空的电导率（原文如此）<span class="tex-math">\varepsilon_0</span> 和磁导率 <span class="tex-math">\mu_0</span> 求得，写出该公式并写出 <span class="tex-math">c</span> 的数值（一位有效数字）。</p>
+<p>（2 分）真空中的光速 <span class="tex-math">c</span> 可以通过测量真空的电导率<span class="exam-errata">（勘误：应为“电容率”或“介电常数”）</span><span class="tex-math">\varepsilon_0</span> 和磁导率 <span class="tex-math">\mu_0</span> 求得，写出该公式并写出 <span class="tex-math">c</span> 的数值（一位有效数字）。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -107,7 +107,7 @@ title: "2015 年春季学期电动力学期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>证明电势 <span class="tex-math">\varphi(\vec{r})</span> 满足微分方程 <span class="tex-math tex-display">\nabla^2\varphi+\frac{d\ln\varepsilon}{dr}\,\frac{\partial V}{\partial r}=0</span> （式中 <span class="tex-math">V</span> 原文如此）</p>
+<p>证明电势 <span class="tex-math">\varphi(\vec{r})</span> 满足微分方程 <span class="tex-math tex-display">\nabla^2\varphi+\frac{d\ln\varepsilon}{dr}\,\frac{\partial V}{\partial r}=0</span> <span class="exam-errata">（勘误：式中 <span class="tex-math">V</span> 应为 <span class="tex-math">\varphi</span>）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

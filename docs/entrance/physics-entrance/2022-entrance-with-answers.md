@@ -6,7 +6,7 @@ title: "2022 年新生入学考试（物理）试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/entrance/physics-entrance/2022-entrance) / [答案](/entrance/physics-entrance/2022-entrance-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/physics-entrance/pdf/2022-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/latex/2022-entrance/2022-entrance.tex)
+[试题](/entrance/physics-entrance/2022-entrance) / [答案](/entrance/physics-entrance/2022-entrance-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/physics-entrance/pdf/2022-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/physics-entrance/latex/2022-entrance/2022-entrance.tex)
 
 </div>
 
@@ -41,11 +41,11 @@ title: "2022 年新生入学考试（物理）试卷及参考解答"
 \left.
 \begin{aligned}
 &amp;\text{同理，只有 $A$ 流入时，$AB$ 有 $\frac{I}{6}$，$BC$ 有 $\frac{I}{30}$；} \\
-&amp;\text{只有 $B$（原文如此）流出时，$AB$ 有 $\frac{I}{30}$，$BC$ 有 $\frac{I}{6}$；} \\
+&amp;\text{只有 $B$ 流出时，$AB$ 有 $\frac{I}{30}$，$BC$ 有 $\frac{I}{6}$；} \\
 &amp;\text{故 $AB$ 上会有 $\left(\frac{I}{6} + \frac{I}{30}\right)\times 2 = \frac{2}{5}I$。} \\
 &amp;U_{AC} = \frac{2}{5}I \cdot 2r, \qquad R_{ac} = \frac{U_{AC}}{I} = \frac{4}{5}r.
 \end{aligned}
-\right\}\ \text{不确定}</span></p>
+\right\}\ \text{不确定}</span> <span class="exam-errata">（勘误：上式“只有 <span class="tex-math">B</span> 流出”应为“只有 <span class="tex-math">C</span> 流出”）</span></p>
 <p>③ 看成 <span class="tex-math">R_{ab} = r \parallel R_{\text{其他部分}}</span>。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/entrance/physics-entrance/2022-entrance-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
@@ -94,7 +94,7 @@ v_1 = v_1' + v_2'
 P_{\text{散}} &amp;= \Delta P_{\text{散}}\cdot 4\pi R_{\text{地}}^2 = \sigma T_{\text{地}}^4 \cdot 4\pi R_{\text{地}}^2, \\
 P_{\text{吸}} &amp;= \sigma T_{\text{日}}^4 \cdot 4\pi R_{\text{日}}^2 \cdot \frac{\pi R_{\text{地}}^2}{4\pi r^2}.
 \end{align*}</span> 由 <span class="tex-math">P_{\text{散}} = P_{\text{吸}}</span> 得 <span class="tex-math tex-display">T_{\text{日}} = 5941\ \mathrm{K}.</span></p>
-<p>（注：原手写稿下文仅书“三.”后留白，缺失第三至六题解答。）</p>
+<p><span class="exam-note">（注：原手写稿下文仅书“三.”后留白，缺失第三至六题解答。）</span></p>
 </div>
 
 ## 七、
@@ -127,7 +127,7 @@ P_{\text{吸}} &amp;= \sigma T_{\text{日}}^4 \cdot 4\pi R_{\text{日}}^2 \cdot 
 </div>
 <p>能量守恒：<span class="tex-math">T_a = T_b + T_B + Q</span>。</p>
 <p>动量守恒：<span class="tex-math">P_a^2 + P_b^2 - 2P_a P_b \cos\theta = P_B^2</span>，其中 <span class="tex-math">P_i = \sqrt{2m_i T_i}\ (i = a, B, b)</span>。</p>
-<p>运用高超的数学化简（痛苦）得 <span class="tex-math tex-display">Q = T_a - T_b - \sqrt{\frac{m_a T_a + m_b T_b - 2\sqrt{m_a T_a}\sqrt{m_b T_b}\cos\theta}{m_B}}\quad\text{（原文如此）}</span></p>
+<p>运用高超的数学化简（痛苦）得 <span class="tex-math tex-display">Q = T_a - T_b - \sqrt{\frac{m_a T_a + m_b T_b - 2\sqrt{m_a T_a}\sqrt{m_b T_b}\cos\theta}{m_B}}</span> <span class="exam-errata">（勘误：等式末项不应带根号，应为 <span class="tex-math">\dfrac{m_a T_a + m_b T_b - 2\sqrt{m_a m_b T_a T_b}\cos\theta}{m_B}</span>）</span></p>
 <p>（2）代入（1）中的公式得 <span class="tex-math">Q = 1.58\ \mathrm{MeV}</span>，故为放能反应。</p>
 <p>阈动能： <span class="tex-math tex-display">\begin{align*}
 P_\alpha &amp;= P_O + P_p, \\

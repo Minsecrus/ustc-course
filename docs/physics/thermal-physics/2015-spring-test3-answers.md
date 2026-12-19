@@ -27,7 +27,7 @@ N_R=S\int_0^L n(x)\,\mathrm{d}x=\frac12\lambda SL^2 \tag{3}
 \end{equation*}</span> 上式与式 (1) 比较即得 <span class="tex-math">t=0</span> 时管中放射性分子数的密度梯度大小为 <span class="tex-math tex-display">\begin{equation*}
 \lambda=\frac{n_0}{L}=1.3\times10^{25}\,\mathrm{m^{-4}} \tag{4}
 \end{equation*}</span></p>
-<p>(2) 由扩散的 Fick 定律，单位时间通过通过（原文如此）管子中点的横截面从左侧迁移到右侧放射性分子数为 <span class="tex-math tex-display">\begin{equation*}
+<p>(2) 由扩散的 Fick 定律，单位时间通过管子中点的横截面从左侧迁移到右侧放射性分子数为 <span class="tex-math tex-display">\begin{equation*}
 \Delta N=-D\frac{\mathrm{d}n}{\mathrm{d}x}S \tag{5}
 \end{equation*}</span> 其中 <span class="tex-math">D</span> 为扩散系数。采用局域平衡近似。利用平衡态理想气体公式可知 <span class="tex-math tex-display">\begin{equation*}
 D=\frac13\bar{v}\bar{\lambda}=\frac23\frac{1}{\pi d^2n_0}\sqrt{\frac{kT}{\pi m}} \tag{6}
@@ -67,7 +67,7 @@ D=\frac13\bar{v}\bar{\lambda}=\frac23\frac{1}{\pi d^2n_0}\sqrt{\frac{kT}{\pi m}}
 \end{equation*}</span> 这表示相图上相平衡曲线的斜率等于一级相变中摩尔熵和摩尔体积突变量的比率。以 <span class="tex-math">L</span> 表示 <span class="tex-math">1\,\mathrm{mol}</span> 物质相变潜热，则 <span class="tex-math">L=T(s_2-s_1)</span> <span class="tex-math tex-display">\begin{equation*}
 \frac{\mathrm{d}p}{\mathrm{d}T}=\frac{L}{T(v_2-v_1)} \tag{6}
 \end{equation*}</span> 此方程称为 Clapeyron-Clausius 方程。</p>
-<p>[Clapeyron-Clausius 方程另一种推导方法] (利用 Carrot（原文如此）定理) 设想某一物质的 1 相在 1、2 两相共存区内经历一可逆 Carrot 微循环，如图所示。<span class="tex-math">\nu\,\mathrm{mol}</span> 某种液体从温度为 <span class="tex-math">T+\mathrm{d}T</span>、压强为 <span class="tex-math">p+\mathrm{d}p</span>，且全部处于 1 相的 A 点出发，先后经过如下四个过程：(1) A <span class="tex-math">\to</span> B，等温加热使之全部变为 2 相；(2) B <span class="tex-math">\to</span> C，绝热微小膨胀，使温度降为 <span class="tex-math">T</span>，压强降为 <span class="tex-math">p</span>；(3) C <span class="tex-math">\to</span> D，在温度 <span class="tex-math">T</span>、压强 <span class="tex-math">p</span> 下等温压缩；(4) D <span class="tex-math">\to</span> A，绝热压缩回到初态 A。由于在绝热膨胀及绝热压缩过程中温度、压强变化 <span class="tex-math">\mathrm{d}T</span>、<span class="tex-math">\mathrm{d}p</span> 均很小，在 <span class="tex-math">p</span>-<span class="tex-math">V</span> 图上可近似以两相共存区中的梯形来表示这一循环。</p>
+<p>[Clapeyron-Clausius 方程另一种推导方法] (利用 Carnot 定理) 设想某一物质的 1 相在 1、2 两相共存区内经历一可逆 Carnot 微循环，如图所示。<span class="tex-math">\nu\,\mathrm{mol}</span> 某种液体从温度为 <span class="tex-math">T+\mathrm{d}T</span>、压强为 <span class="tex-math">p+\mathrm{d}p</span>，且全部处于 1 相的 A 点出发，先后经过如下四个过程：(1) A <span class="tex-math">\to</span> B，等温加热使之全部变为 2 相；(2) B <span class="tex-math">\to</span> C，绝热微小膨胀，使温度降为 <span class="tex-math">T</span>，压强降为 <span class="tex-math">p</span>；(3) C <span class="tex-math">\to</span> D，在温度 <span class="tex-math">T</span>、压强 <span class="tex-math">p</span> 下等温压缩；(4) D <span class="tex-math">\to</span> A，绝热压缩回到初态 A。由于在绝热膨胀及绝热压缩过程中温度、压强变化 <span class="tex-math">\mathrm{d}T</span>、<span class="tex-math">\mathrm{d}p</span> 均很小，在 <span class="tex-math">p</span>-<span class="tex-math">V</span> 图上可近似以两相共存区中的梯形来表示这一循环。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/thermal-physics/2015-spring-test3-answers-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 <p>第 1 图：物质经历相变的卡诺循环</p>

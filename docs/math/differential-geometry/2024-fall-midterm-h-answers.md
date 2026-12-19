@@ -6,7 +6,7 @@ title: "2024 年秋季学期微分几何（H）期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/differential-geometry/2024-fall-midterm-h) / **答案** / [试题+答案](/math/differential-geometry/2024-fall-midterm-h-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-midterm-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-midterm-h/2024-fall-midterm-h.tex)
+[试题](/math/differential-geometry/2024-fall-midterm-h) / **答案** / [试题+答案](/math/differential-geometry/2024-fall-midterm-h-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-midterm-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-midterm-h/2024-fall-midterm-h.tex)
 
 </div>
 
@@ -27,7 +27,7 @@ title: "2024 年秋季学期微分几何（H）期中试卷参考解答"
   &amp;= \left.\bigl(\mathrm{e}^{2+2t}\cdot 2\cos(-t) + \mathrm{e}^{2+2t}\sin t\bigr)\right|_{t=0} \\
   &amp;= 2\mathrm{e}^2.
 \end{aligned}</span></p>
-<p>（倒数第二行中 <span class="tex-math">+\mathrm{e}^{2+2t}\sin t</span> 原文如此，按求导应为 <span class="tex-math">-\mathrm{e}^{2+2t}\sin t</span>，在 <span class="tex-math">t=0</span> 处均取 <span class="tex-math">0</span>。）</p>
+<p><span class="exam-errata">（勘误：倒数第二行中 <span class="tex-math">+\mathrm{e}^{2+2t}\sin t</span> 应为 <span class="tex-math">-\mathrm{e}^{2+2t}\sin t</span>，在 <span class="tex-math">t=0</span> 处均取 <span class="tex-math">0</span>）</span></p>
 <p>（也可以用 <span class="tex-math">\mathrm{d}f(v_p) = \left(\dfrac{\partial f}{\partial x}\,\mathrm{d}x + \dfrac{\partial f}{\partial y}\,\mathrm{d}y + \dfrac{\partial f}{\partial z}\,\mathrm{d}z\right)(v_p)</span>。）</p>
 </dd>
 <dt><span>(2)</span></dt>
@@ -147,7 +147,7 @@ title: "2024 年秋季学期微分几何（H）期中试卷参考解答"
   &amp;= (1 - \rho\kappa)t + (\rho' - \rho'\sigma\tau)n + \bigl(\rho\tau + (\rho'\sigma)'\bigr)b. \tag*{$\langle 2\rangle$}
 \end{align*}</span> 易见 <span class="tex-math">1 - \rho\kappa \equiv 0</span>，<span class="tex-math">1 - \sigma\tau \equiv 0</span>。</p>
 <p>注意到 <span class="tex-math">\rho^2 + (\rho'\sigma)^2 \equiv \text{常数}</span>，求导得 <span class="tex-math">2\rho\rho' + 2(\rho'\sigma)(\rho'\sigma)' \equiv 0</span>。回忆 <span class="tex-math">\rho' \ne 0</span>，则 <span class="tex-math tex-display">(\rho'\sigma)' = -\frac{2\rho\rho'}{2\rho'\sigma} = -\frac{\rho}{\sigma} = -\rho\tau.</span> 故而 <span class="tex-math">\rho\tau + (\rho'\sigma)' \equiv 0</span>。</p>
-<p>代入 <span class="tex-math">\langle 2\rangle</span> 式得 <span class="tex-math">\dfrac{\mathrm{d}}{\mathrm{d}s}(r + \rho n + \rho'\sigma b) \equiv 0</span>，即 <span class="tex-math">r + \rho n + \rho'\sigma b \equiv c</span> 为常向量。故而 <span class="tex-math">r - c = -\rho n - \rho'\sigma b</span> 模长 <span class="tex-math">\rho^2 + (\rho'\sigma)^2</span> 为常数（原文如此，严格而言为模长的平方）。即 <span class="tex-math">r</span> 落在一个球面上。 <span class="tex-math">\square</span></p>
+<p>代入 <span class="tex-math">\langle 2\rangle</span> 式得 <span class="tex-math">\dfrac{\mathrm{d}}{\mathrm{d}s}(r + \rho n + \rho'\sigma b) \equiv 0</span>，即 <span class="tex-math">r + \rho n + \rho'\sigma b \equiv c</span> 为常向量。故而 <span class="tex-math">r - c = -\rho n - \rho'\sigma b</span> 模长 <span class="tex-math">\rho^2 + (\rho'\sigma)^2</span> 为常数<span class="exam-errata">（勘误：严格而言为模长的平方）</span>。即 <span class="tex-math">r</span> 落在一个球面上。 <span class="tex-math">\square</span></p>
 </dd>
 </dl>
 </dd>

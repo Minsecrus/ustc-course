@@ -6,7 +6,7 @@ title: "2013 年春季学期概率论与数理统计期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2013-spring-final) / [答案](/math/probability-and-statistics/2013-spring-final-answers) / **试题+答案** · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-spring-final/2013-spring-final.tex)
+[试题](/math/probability-and-statistics/2013-spring-final) / [答案](/math/probability-and-statistics/2013-spring-final-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-spring-final/2013-spring-final.tex)
 
 </div>
 
@@ -219,6 +219,6 @@ P(A) &amp;= P(A|B_0)P(B_0)+P(A|B_1)P(B_1)+P(A|B_2)P(B_2)\\
 </dl>
 <p><strong>【解答】</strong> 该批产品该指标的平均值为 <span class="tex-math">89.70</span> 和样本标准差为 <span class="tex-math">1.09</span>. 据此</p>
 <p>(1) 检验统计量 <span class="tex-math">|\sqrt{n}(\bar X-90)/S|=1.946&lt;t_{49}(0.025)=2.010</span>，因此在 <span class="tex-math">0.05</span> 水平下不能拒绝该批产品该指标的平均值为 <span class="tex-math">90</span> 的原假设.</p>
-<p>(2) 检验统计量 <span class="tex-math">(n-1)S^2=58.22&lt;\chi^2_{49}(0.05)=66.339</span>，因此在 <span class="tex-math">0.05</span> 水平下不能能否认（原文如此）该批产品该指标的标准差不超过 <span class="tex-math">1</span> 的原假设.</p>
-<p>(3) 置信区间为 <span class="tex-math">\bigl[\bar X-\frac{S}{\sqrt n}t_{n-1}(0.025),\ \bar X+\frac{S}{\sqrt n}t_{n-1}(0.025)\bigr]=[89.39,90.01]</span> 其包含了 <span class="tex-math">90</span> 这一点，因此在 <span class="tex-math">0.05</span> 水平下不能拒绝该批产品该指标的平均值为 <span class="tex-math">90</span> 的原假设. 该置信区间为检验检验（原文如此）问题 (1) 的接受域.</p>
+<p>(2) 检验统计量 <span class="tex-math">(n-1)S^2=58.22&lt;\chi^2_{49}(0.05)=66.339</span>，因此在 <span class="tex-math">0.05</span> 水平下不能否认该批产品该指标的标准差不超过 <span class="tex-math">1</span> 的原假设.</p>
+<p>(3) 置信区间为 <span class="tex-math">\bigl[\bar X-\frac{S}{\sqrt n}t_{n-1}(0.025),\ \bar X+\frac{S}{\sqrt n}t_{n-1}(0.025)\bigr]=[89.39,90.01]</span> 其包含了 <span class="tex-math">90</span> 这一点，因此在 <span class="tex-math">0.05</span> 水平下不能拒绝该批产品该指标的平均值为 <span class="tex-math">90</span> 的原假设. 该置信区间为检验问题 (1) 的接受域.</p>
 </div>

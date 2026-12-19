@@ -23,7 +23,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p><strong>稳定</strong>的连续时间 LTI 系统的频率响为（原文如此）<span class="tex-math">H(\omega)=\dfrac{1-\mathrm{e}^{-(\mathrm{j}\omega+1)}}{\mathrm{j}\omega+1}</span>，试求其单位<strong>阶跃</strong>响应 <span class="tex-math">s(t)</span>；</p>
+<p><strong>稳定</strong>的连续时间 LTI 系统的频率响应为 <span class="tex-math">H(\omega)=\dfrac{1-\mathrm{e}^{-(\mathrm{j}\omega+1)}}{\mathrm{j}\omega+1}</span>，试求其单位<strong>阶跃</strong>响应 <span class="tex-math">s(t)</span>；</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

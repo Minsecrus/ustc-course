@@ -6,7 +6,7 @@ title: "2010 年春季学期电子技术基础（2）期末试卷及参考解答
 
 <div class="exam-links">
 
-[试题](/cs/analog-electronics/2010-spring-final) / [答案](/cs/analog-electronics/2010-spring-final-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2010-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2010-spring-final/2010-spring-final.tex)
+[试题](/cs/analog-electronics/2010-spring-final) / [答案](/cs/analog-electronics/2010-spring-final-answers) / **试题+答案** · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2010-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2010-spring-final/2010-spring-final.tex)
 
 </div>
 
@@ -47,7 +47,7 @@ title: "2010 年春季学期电子技术基础（2）期末试卷及参考解答
 <p><strong>【解答】</strong> （原卷手写草稿，图中两二极管旁另标注 <span class="tex-math">0.7</span>）</p>
 <p>当 <span class="tex-math">v_i &gt; 3.7\,\mathrm{V}</span> 时，<span class="tex-math">v_o = 3.7\,\mathrm{V}</span>；</p>
 <p>当 <span class="tex-math">v_i &lt; -3.7\,\mathrm{V}</span> 时，<span class="tex-math">v_o = -3.7\,\mathrm{V}</span>；</p>
-<p>当 <span class="tex-math">-3.7\,\mathrm{V} &lt; v_i &lt; 3.7\,\mathrm{V}</span> 时，<span class="tex-math">v_o = 0</span>（原文如此）。</p>
+<p>当 <span class="tex-math">-3.7\,\mathrm{V} &lt; v_i &lt; 3.7\,\mathrm{V}</span> 时，<span class="tex-math">v_o = 0</span>。<span class="exam-errata">（勘误：两二极管均截止时应为 <span class="tex-math">v_o = v_i</span>）</span></p>
 </dd>
 <dt><span><strong>三、</strong></span></dt>
 <dd>
@@ -60,8 +60,8 @@ title: "2010 年春季学期电子技术基础（2）期末试卷及参考解答
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2010-spring-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>
 </div>
-<p><strong>【解答】</strong> （原卷手写草稿，公式前的文字<span style="color: red">[原卷字迹不清]</span>） <span class="tex-math tex-display">v_o = -\frac{1}{RC}\int v_I\,\mathrm{d}t;\qquad
-v_o = -RC\,\frac{\mathrm{d}v_I}{\mathrm{d}t}.</span> 手写 <span class="tex-math">v_o</span> 波形草图（按原草稿重绘；纵轴刻度字迹潦草，似为 <span class="tex-math">0.1\,\mathrm{V}</span>；图旁另有一小草图<span style="color: red">[原卷字迹不清]</span>）：</p>
+<p><strong>【解答】</strong> （原卷手写草稿，公式前的文字<span class="exam-illegible">[原卷字迹不清]</span>） <span class="tex-math tex-display">v_o = -\frac{1}{RC}\int v_I\,\mathrm{d}t;\qquad
+v_o = -RC\,\frac{\mathrm{d}v_I}{\mathrm{d}t}.</span> 手写 <span class="tex-math">v_o</span> 波形草图（按原草稿重绘；纵轴刻度字迹潦草，似为 <span class="tex-math">0.1\,\mathrm{V}</span>；图旁另有一小草图<span class="exam-illegible">[原卷字迹不清]</span>）：</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2010-spring-final-with-answers-fig-04.svg" alt="图 4" loading="lazy" /></span></div>
 </div>
@@ -84,7 +84,7 @@ v_o = -RC\,\frac{\mathrm{d}v_I}{\mathrm{d}t}.</span> 手写 <span class="tex-mat
 </div>
 <p><strong>【解答】</strong> （原卷手写草稿，仅有第（1）问）</p>
 <p>（1）<span class="tex-math">I_{CQ} = \dfrac{(12-6)\,\mathrm{V}}{3\,\mathrm{k}\Omega} = 2\,\mathrm{mA}</span>，<span class="tex-math">I_{BQ} = 20\,\mu\mathrm{A}</span>，<span class="tex-math">V_{BEQ} = 0.7\,\mathrm{V}</span>， <span class="tex-math tex-display">\therefore\ R_b = \frac{12\,\mathrm{V} - 0.7\,\mathrm{V}}{20\,\mu\mathrm{A}} = 565\,\mathrm{k}\Omega.</span></p>
-<p>（2）草稿仅见 <span class="tex-math">|-\beta R_L'|</span>、<span class="tex-math">|-100\cdot(R_L\parallel R_c)|</span> 等字样，另有小信号等效电路草图<span style="color: red">[原卷字迹不清]</span>，未完成。</p>
+<p>（2）草稿仅见 <span class="tex-math">|-\beta R_L'|</span>、<span class="tex-math">|-100\cdot(R_L\parallel R_c)|</span> 等字样，另有小信号等效电路草图<span class="exam-illegible">[原卷字迹不清]</span>，未完成。</p>
 </dd>
 <dt><span><strong>五、</strong></span></dt>
 <dd>

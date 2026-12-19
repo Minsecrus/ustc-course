@@ -6,7 +6,7 @@ title: "第 9 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-09-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-09-final-nonmath-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-nonmath/cmc-09-final-nonmath.tex)
+**试题** / [答案](/math/cmc/cmc-09-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-09-final-nonmath-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-nonmath/cmc-09-final-nonmath.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "第 9 届全国大学生数学竞赛决赛（非数学类）试卷"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p>设 <span class="tex-math">a,b,c,d</span> 是互不相同的正实数，<span class="tex-math">x,y,z,w</span> 是实数，满足 <span class="tex-math tex-display">a^x=bcd,\quad b^y=cda,\quad e^z\text{（原文如此）}=dab,\quad d^w=abc,</span> 则行列式 <span class="tex-math">\begin{vmatrix}
+<p>设 <span class="tex-math">a,b,c,d</span> 是互不相同的正实数，<span class="tex-math">x,y,z,w</span> 是实数，满足 <span class="tex-math tex-display">a^x=bcd,\quad b^y=cda,\quad e^z=dab,\quad d^w=abc,</span> <span class="exam-errata">（勘误：原文作 <span class="tex-math">e^z</span>，疑为 <span class="tex-math">c^z</span>）</span> 则行列式 <span class="tex-math">\begin{vmatrix}
 -x &amp; 1 &amp; 1 &amp; 1\\
 1 &amp; -y &amp; 1 &amp; 1\\
 1 &amp; 1 &amp; -z &amp; 1\\
@@ -45,7 +45,7 @@ title: "第 9 届全国大学生数学竞赛决赛（非数学类）试卷"
 ## 二、（本题满分 11 分）
 
 <div class="exam-body" v-pre>
-<p>设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">(0,1)</span> 内连续，且存在两两互异的点 <span class="tex-math tex-display">x_1,x_2,x_3,x_4\in(0,1)\text{，使得 } a=\frac{f(x_1)-f(x_2)}{x_1-x_2}&lt;\frac{f(x_3)-f(x_4)}{x_3-x_4}=\beta.\ \text{（式中 $a$ 原文如此）}</span> 证明：对任意 <span class="tex-math">\lambda\in(\alpha,\beta)</span>，存在互异的点 <span class="tex-math">x_5,x_6\in(0,1)</span>，使得 <span class="tex-math">\lambda=\dfrac{f(x_5)-f(x_6)}{x_5-x_6}</span>.</p>
+<p>设函数 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">(0,1)</span> 内连续，且存在两两互异的点 <span class="tex-math tex-display">x_1,x_2,x_3,x_4\in(0,1)\text{，使得 } a=\frac{f(x_1)-f(x_2)}{x_1-x_2}&lt;\frac{f(x_3)-f(x_4)}{x_3-x_4}=\beta.</span> <span class="exam-errata">（勘误：式中 <span class="tex-math">a</span> 疑为 <span class="tex-math">\alpha</span>）</span> 证明：对任意 <span class="tex-math">\lambda\in(\alpha,\beta)</span>，存在互异的点 <span class="tex-math">x_5,x_6\in(0,1)</span>，使得 <span class="tex-math">\lambda=\dfrac{f(x_5)-f(x_6)}{x_5-x_6}</span>.</p>
 </div>
 
 ## 三、（本题满分 11 分）
@@ -67,7 +67,7 @@ title: "第 9 届全国大学生数学竞赛决赛（非数学类）试卷"
 ## 五、（本题满分 12 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">x=(x_1,x_2,\cdots,x_n)^T\in R^n</span>，定义 <span class="tex-math tex-display">H(x)=\sum_{i=1}^{n}x_i^2-\sum_{i=1}^{n-1}x_ix_{j+1},\quad n\geq 2.\ \text{（原文如此）}</span></p>
+<p>设 <span class="tex-math">x=(x_1,x_2,\cdots,x_n)^T\in R^n</span>，定义 <span class="tex-math tex-display">H(x)=\sum_{i=1}^{n}x_i^2-\sum_{i=1}^{n-1}x_ix_{j+1},\quad n\geq 2.</span> <span class="exam-errata">（勘误：下标 <span class="tex-math">j+1</span> 疑为 <span class="tex-math">i+1</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

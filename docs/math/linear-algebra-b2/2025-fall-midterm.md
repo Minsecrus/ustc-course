@@ -6,7 +6,7 @@ title: "2025 年秋季学期线性代数 B2 期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2025-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2025-fall-midterm/2025-fall-midterm.tex)
+[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2025-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2025-fall-midterm/2025-fall-midterm.tex)
 
 </div>
 
@@ -24,7 +24,7 @@ c + a_{21} &amp; c + a_{22} &amp; \cdots &amp; c + a_{2n} \\
 \vdots     &amp; \vdots     &amp;        &amp; \vdots     \\
 c + a_{n1} &amp; c + a_{n2} &amp; \cdots &amp; c + a_{nn}
 \end{vmatrix}
-= |A| + c \sum_{i=1}^{d}\sum_{j=1}^{d} A_{ij}.</span> （原文如此）</p>
+= |A| + c \sum_{i=1}^{d}\sum_{j=1}^{d} A_{ij}.</span> <span class="exam-errata">（勘误：求和上限 <span class="tex-math">d</span> 应为 <span class="tex-math">n</span>）</span></p>
 </dd>
 <dt><span><strong>、</strong></span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2019 年秋季学期线性代数 B1 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2019-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2019-fall-midterm-with-answers) · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-midterm/2019-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2019-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2019-fall-midterm-with-answers) · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-midterm/2019-fall-midterm.tex)
 
 </div>
 
@@ -84,7 +84,7 @@ title: "2019 年秋季学期线性代数 B1 期中试卷参考解答"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>错误的. 考虑 <span class="tex-math">A = \begin{pmatrix} 1 &amp; 0 \end{pmatrix}, B = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</span>. 则 <span class="tex-math">AB = 0, A^T B^T = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}</span>（原文如此）. 他们的秩显然不同.</p>
+<p>错误的. 考虑 <span class="tex-math">A = \begin{pmatrix} 1 &amp; 0 \end{pmatrix}, B = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</span>. 则 <span class="tex-math">AB = 0, A^T B^T = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}</span><span class="exam-errata">（勘误：<span class="tex-math">A^T B^T</span> 应为 <span class="tex-math">\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}</span>）</span>. 他们的秩显然不同.</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

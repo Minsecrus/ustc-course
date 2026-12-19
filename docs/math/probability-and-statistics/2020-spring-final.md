@@ -6,7 +6,7 @@ title: "2020 年春季学期概率论与数理统计（B）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-spring-final/2020-spring-final.tex)
+[下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -44,7 +44,7 @@ title: "2020 年春季学期概率论与数理统计（B）期末试卷"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>设 <span class="tex-math">\mathrm{P}(X\ge 0,Y\ge 0)=3/7</span>，<span class="tex-math">\mathrm{P}(X\ge 0)=\mathrm{P}(X\ge 0)</span>（原文如此）<span class="tex-math">=4/7</span>，则 <span class="tex-math">\mathrm{P}(\max\{X,Y\}\ge 0)=</span><span class="blank"></span>.</p>
+<p>设 <span class="tex-math">\mathrm{P}(X\ge 0,Y\ge 0)=3/7</span>，<span class="tex-math">\mathrm{P}(X\ge 0)=\mathrm{P}(X\ge 0)</span><span class="exam-errata">（勘误：第二个 <span class="tex-math">\mathrm{P}(X\ge 0)</span> 应为 <span class="tex-math">\mathrm{P}(Y\ge 0)</span>）</span> <span class="tex-math">=4/7</span>，则 <span class="tex-math">\mathrm{P}(\max\{X,Y\}\ge 0)=</span><span class="blank"></span>.</p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>
@@ -80,7 +80,7 @@ title: "2020 年春季学期概率论与数理统计（B）期末试卷"
 <dd>
 <p>（15 分）设随机变量 <span class="tex-math">X</span> 和 <span class="tex-math">Y</span> 独立同分布于参数为 1 的指数分布，他们的密度函数为 <span class="tex-math">f(x)=\mathrm{e}^{-x}</span>，<span class="tex-math">x&gt;0</span>。记 <span class="tex-math">U=X+Y</span>，<span class="tex-math">V=X/(X+Y)</span>.</p>
 <p>(1) 求随机向量 <span class="tex-math">(U,V)</span> 的联合密度;</p>
-<p>(2) 分别求出随机变量 <span class="tex-math">X</span> 和 <span class="tex-math">Y</span>（原文如此）的边缘密度，并判断随机变量 <span class="tex-math">U</span> 和 <span class="tex-math">V</span> 是否相互独立.</p>
+<p>(2) 分别求出随机变量 <span class="tex-math">X</span> 和 <span class="tex-math">Y</span><span class="exam-errata">（勘误：应为“<span class="tex-math">U</span> 和 <span class="tex-math">V</span>”）</span>的边缘密度，并判断随机变量 <span class="tex-math">U</span> 和 <span class="tex-math">V</span> 是否相互独立.</p>
 </dd>
 <dt><span><strong>四、</strong></span></dt>
 <dd>

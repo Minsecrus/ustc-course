@@ -115,7 +115,7 @@ title: "线性电子线路期末试卷（年份不详）"
 ## 七、（15 分）
 
 <div class="exam-body" v-pre>
-<p>已知运放内部电路共有三个极点，转角频率分别为为（原文如此）<span class="tex-math">f_1 = 0.5\,\mathrm{MHz}</span>、<span class="tex-math">f_2 = 10\,\mathrm{MHz}</span> 和 <span class="tex-math">f_3 = 100\,\mathrm{MHz}</span>，其中 <span class="tex-math">f_1</span> 由运放内部 R、C 电路确定，<span class="tex-math">R = 30\,k\Omega</span>。有频率补偿端。运放的中频开环电压增益为 <span class="tex-math">80\,\mathrm{dB}</span>。</p>
+<p>已知运放内部电路共有三个极点，转角频率分别为<span class="tex-math">f_1 = 0.5\,\mathrm{MHz}</span>、<span class="tex-math">f_2 = 10\,\mathrm{MHz}</span> 和 <span class="tex-math">f_3 = 100\,\mathrm{MHz}</span>，其中 <span class="tex-math">f_1</span> 由运放内部 R、C 电路确定，<span class="tex-math">R = 30\,k\Omega</span>。有频率补偿端。运放的中频开环电压增益为 <span class="tex-math">80\,\mathrm{dB}</span>。</p>
 <div class="minipage">
 <dl class="exam-list">
 <dt><span>（1）</span></dt>

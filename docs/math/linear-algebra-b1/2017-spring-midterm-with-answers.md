@@ -6,7 +6,7 @@ title: "2017 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2017-spring-midterm) / [答案](/math/linear-algebra-b1/2017-spring-midterm-answers) / **试题+答案** · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2017-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2017-spring-midterm/2017-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2017-spring-midterm) / [答案](/math/linear-algebra-b1/2017-spring-midterm-answers) / **试题+答案** · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2017-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -119,7 +119,7 @@ x_1 + 2x_2 - 3x_3 + 4x_4 = 2, \\
 \vdots &amp; \vdots &amp; \ddots &amp; \ddots &amp; \vdots \\
 0 &amp; 0 &amp; \cdots &amp; \frac{1}{2} &amp; -\frac{1}{2} \\
 \frac{1}{2} &amp; 0 &amp; \cdots &amp; 0 &amp; \frac{1}{2}
-\end{pmatrix}\text{（原文如此，应为 } A^{-1}\text{）}.</span></p>
+\end{pmatrix}.</span> <span class="exam-errata">（勘误：上式左端 <span class="tex-math">A</span> 应为 <span class="tex-math">A^{-1}</span>）</span></p>
 </div>
 
 ## 五、（本题 16 分）
@@ -144,7 +144,7 @@ x_1 + 2x_2 - 3x_3 + 4x_4 = 2, \\
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>由 <span class="tex-math">x^k = [(x + 1) - 1]^k</span> 及二项式展开可知 <span class="tex-math">\mathbb{P}_3[x]</span> 任一元素可由 <span class="tex-math">S</span> 线性表示．下证 <span class="tex-math">S</span> 是现线性无关的（原文如此）．设 <span class="tex-math">\lambda_0 + \lambda_1(x + 1) + \lambda_2(x + 2)^2 + \lambda_3(x + 1)^3 = 0</span>（原文如此，应为 <span class="tex-math">(x + 1)^2</span>），<span class="tex-math">x</span> 分别取四个不同的实数，再由 Vandermonde 行列式的性质知 <span class="tex-math">\lambda_0 = \cdots = \lambda_3 = 0</span>．</p>
+<p>由 <span class="tex-math">x^k = [(x + 1) - 1]^k</span> 及二项式展开可知 <span class="tex-math">\mathbb{P}_3[x]</span> 任一元素可由 <span class="tex-math">S</span> 线性表示．下证 <span class="tex-math">S</span> 是线性无关的．设 <span class="tex-math">\lambda_0 + \lambda_1(x + 1) + \lambda_2(x + 2)^2 + \lambda_3(x + 1)^3 = 0</span><span class="exam-errata">（勘误：第三项 <span class="tex-math">(x+2)^2</span> 应为 <span class="tex-math">(x+1)^2</span>）</span>，<span class="tex-math">x</span> 分别取四个不同的实数，再由 Vandermonde 行列式的性质知 <span class="tex-math">\lambda_0 = \cdots = \lambda_3 = 0</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

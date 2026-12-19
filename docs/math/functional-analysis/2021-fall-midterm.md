@@ -6,7 +6,7 @@ title: "2021 年秋季学期泛函分析期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2021-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2021-fall-midterm/2021-fall-midterm.tex)
+[下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2021-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2021-fall-midterm/2021-fall-midterm.tex)
 
 </div>
 
@@ -18,7 +18,7 @@ title: "2021 年秋季学期泛函分析期中试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>证 <span class="tex-math tex-display">\left\{f \in L^2[1, +\infty) : \int_1^{+\infty} \frac{f(t)}{t} = 0\right\}</span> （原文如此）在 <span class="tex-math">L^2[1, +\infty)</span> 上是闭子空间。</p>
+<p>证 <span class="tex-math tex-display">\left\{f \in L^2[1, +\infty) : \int_1^{+\infty} \frac{f(t)}{t} = 0\right\}</span> <span class="exam-errata">（勘误：上式积分漏写 <span class="tex-math">\mathrm{d}t</span>）</span>在 <span class="tex-math">L^2[1, +\infty)</span> 上是闭子空间。</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

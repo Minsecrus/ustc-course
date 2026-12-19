@@ -6,7 +6,7 @@ title: "2019 年春季学期近世代数（H）期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/abstract-algebra/2019-spring-final-h) / **答案** / [试题+答案](/math/abstract-algebra/2019-spring-final-h-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/abstract-algebra/pdf/2019-spring-final-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/latex/2019-spring-final-h/2019-spring-final-h.tex)
+[试题](/math/abstract-algebra/2019-spring-final-h) / **答案** / [试题+答案](/math/abstract-algebra/2019-spring-final-h-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/abstract-algebra/pdf/2019-spring-final-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/latex/2019-spring-final-h/2019-spring-final-h.tex)
 
 </div>
 
@@ -93,11 +93,11 @@ n_1 &amp; &amp; &amp; \\
 </dd>
 <dt><span>七、</span></dt>
 <dd>
-<p>由于 <span class="tex-math">F_{3^2}</span> 的所有元素均满足 <span class="tex-math">x(x^8-1)=x^{3^2}-x=0</span>，所以 <span class="tex-math">x^{3^2}-x</span> 分解为 <span class="tex-math">F_3</span> 上所有一次、二次不可约多项式的乘积。 <span class="tex-math tex-display">x^8-1=(x+1)(x-1)(x^2+1)(x^2+x-1)(x^2-x-1).</span> 由于 <span class="tex-math">x^{20}-1\mid x^{80}-1\mid x^{3^4}-1</span>（原文如此），所以 <span class="tex-math">x^{20}-1</span> 分解为一些 <span class="tex-math">F_3</span> 上一些一次、二次、四次不可约多项式的乘积。而 <span class="tex-math">(x^{20}-1,x^8-1)=x^4-1=(x+1)(x-1)(x^2+1)</span>，所以 <span class="tex-math">x^{20}-1</span> 的其他因子均为 4 次不可约多项式。 <span class="tex-math tex-display">\begin{align*}
+<p>由于 <span class="tex-math">F_{3^2}</span> 的所有元素均满足 <span class="tex-math">x(x^8-1)=x^{3^2}-x=0</span>，所以 <span class="tex-math">x^{3^2}-x</span> 分解为 <span class="tex-math">F_3</span> 上所有一次、二次不可约多项式的乘积。 <span class="tex-math tex-display">x^8-1=(x+1)(x-1)(x^2+1)(x^2+x-1)(x^2-x-1).</span> 由于 <span class="tex-math">x^{20}-1\mid x^{80}-1\mid x^{3^4}-1</span><span class="exam-errata">（勘误：原文末项作 <span class="tex-math">x^{3^4}-1</span>，应为 <span class="tex-math">x^{3^4}-x</span>）</span>，所以 <span class="tex-math">x^{20}-1</span> 分解为一些 <span class="tex-math">F_3</span> 上一些一次、二次、四次不可约多项式的乘积。而 <span class="tex-math">(x^{20}-1,x^8-1)=x^4-1=(x+1)(x-1)(x^2+1)</span>，所以 <span class="tex-math">x^{20}-1</span> 的其他因子均为 4 次不可约多项式。 <span class="tex-math tex-display">\begin{align*}
 x^{20}-1&amp;=(x^{10}-1)(x^{10}+1)=(x^5-1)(x^5+1)(x^2+1)(x^8-x^6+x^4-x^2+1)\\
 &amp;=(x-1)(x^4+x^3+x^2+x+1)(x+1)(x^4-x^3+x^2-x+1)(x^2+1)\\
 &amp;\qquad\cdot(x^4+x^3-x+1)(x^4-x^3+x+1).
-\end{align*}</span> <span class="tex-math">x^8-x^6+x^4-x^2+1=(x^4+x^3-x-1)(x^4-x^3+x-1)</span>（原文如此）的分解可能有些复杂，需要点计算量。</p>
+\end{align*}</span> <span class="tex-math">x^8-x^6+x^4-x^2+1=(x^4+x^3-x-1)(x^4-x^3+x-1)</span><span class="exam-errata">（勘误：常数项符号有误，正确分解为 <span class="tex-math">(x^4+x^3-x+1)(x^4-x^3+x+1)</span>）</span>的分解可能有些复杂，需要点计算量。</p>
 </dd>
 </dl>
 </div>

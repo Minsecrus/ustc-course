@@ -6,7 +6,7 @@ title: "2024 年春季学期热力学与统计物理（A）期中试卷及参考
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2024-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-midterm/2024-spring-midterm.tex)
+[试题](/physics/thermodynamics-statistical-physics/2024-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-answers) / **试题+答案** · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-midterm/2024-spring-midterm.tex)
 
 </div>
 
@@ -152,7 +152,7 @@ dF &amp;= -SdT + \mathcal{F}dl + \sigma dA = -SdT - \frac{2V\mathcal{F}}{\pi r^3
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>如果把右边液氦加热，温度提高 <span class="tex-math">\Delta T</span>，两边液面的高度会发生什么变化（不考虑液氦的蒸发）？假设液氦的摩尔体积随温度变化很小，重力加速度为 <span class="tex-math">g \simeq 10\,\mathrm{m/^2}</span>（原文如此），那么达到新的平衡后，两边液面高度相差多少？</p>
+<p>如果把右边液氦加热，温度提高 <span class="tex-math">\Delta T</span>，两边液面的高度会发生什么变化（不考虑液氦的蒸发）？假设液氦的摩尔体积随温度变化很小，重力加速度为 <span class="tex-math">g \simeq 10\,\mathrm{m/^2}</span><span class="exam-errata">（勘误：单位应为 <span class="tex-math">\mathrm{m/s^2}</span>）</span>，那么达到新的平衡后，两边液面高度相差多少？</p>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">d\mu = -sdT + vdp</span> 超流液氦的 <span class="tex-math">s</span> 和 <span class="tex-math">v</span> 均可以当成零，因此平衡时超流液氦的化学势是常数。由此正常液氦的化学势也是常数， <span class="tex-math tex-display">\begin{align*}
 0 &amp;= -sdT + vdp \qquad\qquad \Rightarrow \qquad \frac{dp}{dT} = \frac{s}{v} \\
 \Delta p &amp;= \rho g \Delta h = \int_T^{T+\Delta T} \frac{s}{v}dT \\

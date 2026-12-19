@@ -6,7 +6,7 @@ title: "2016 年春季学期电动力学期中试卷（核科学与技术学院�
 
 <div class="exam-links">
 
-[下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2016-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2016-spring-midterm/2016-spring-midterm.tex)
+[下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2016-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2016-spring-midterm/2016-spring-midterm.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2016 年春季学期电动力学期中试卷（核科学与技术学院�
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>如图示平行板电容器由两块很薄的原型机板（原文如此）组成两极板之间通过与对称轴重合的导线供以电流 <span class="tex-math">I = I_0 \cos\omega t</span>，极板半径为 <span class="tex-math">a</span>，相互距离为 <span class="tex-math">d</span>，假定 <span class="tex-math">d \ll a \ll c/\omega</span>（<span class="tex-math">c</span> 为光速），求：</p>
+<p>如图示平行板电容器由两块很薄的圆形极板组成两极板之间通过与对称轴重合的导线供以电流 <span class="tex-math">I = I_0 \cos\omega t</span>，极板半径为 <span class="tex-math">a</span>，相互距离为 <span class="tex-math">d</span>，假定 <span class="tex-math">d \ll a \ll c/\omega</span>（<span class="tex-math">c</span> 为光速），求：</p>
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>
@@ -32,7 +32,7 @@ title: "2016 年春季学期电动力学期中试卷（核科学与技术学院�
 <dt><span>2.</span></dt>
 <dd>
 <p>一半径为 <span class="tex-math">R</span>，带电 <span class="tex-math">Q</span> 的导体球，球外有一点电荷 <span class="tex-math">q</span>，与球心相距为 <span class="tex-math">d</span>，试求：</p>
-<p>（1）球内外的电势分布；（2）电荷 <span class="tex-math">q</span> 所受到的力；（3）若 <span class="tex-math">q</span>、<span class="tex-math">Q</span> 同号，在什么条件下导体球与电荷 <span class="tex-math">Q</span>（原文如此）之间的相互作用力变为吸引力？</p>
+<p>（1）球内外的电势分布；（2）电荷 <span class="tex-math">q</span> 所受到的力；（3）若 <span class="tex-math">q</span>、<span class="tex-math">Q</span> 同号，在什么条件下导体球与电荷 <span class="tex-math">Q</span><span class="exam-errata">（勘误：应为“点电荷 <span class="tex-math">q</span>”）</span>之间的相互作用力变为吸引力？</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

@@ -61,7 +61,7 @@ title: "2015 年春季学期热学第二次测验试卷"
 </dd>
 <dt><span>1.8</span></dt>
 <dd>
-<p>某一不可逆热机经过一个循环，按照克劳修斯等式（原文如此），其从外界热源吸收的热量与外界热源的温度之比的总和一定小于零。若将该热机进行反向循环，则仍按照 Clausius 不等式，相应热温比的总和 （）<br />
+<p>某一不可逆热机经过一个循环，按照克劳修斯等式<span class="exam-errata">（勘误：应为“克劳修斯不等式”）</span>，其从外界热源吸收的热量与外界热源的温度之比的总和一定小于零。若将该热机进行反向循环，则仍按照 Clausius 不等式，相应热温比的总和 （）<br />
 (A) 大于零，表明与 Clausius 不等式矛盾；<br />
 (B) 大于零，不表明与 Clausius 不等式矛盾；<br />
 (C) 小于零，但该循环的不可逆部分吸热、温度与反向循环不完全相同；<br />
@@ -81,7 +81,7 @@ title: "2015 年春季学期热学第二次测验试卷"
 </dd>
 <dt><span>1.12</span></dt>
 <dd>
-<p>密封容器中装有含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 两种铀同位素的的（原文如此）六氟化铀（UF<span class="tex-math">_6</span>）混合气体处于平衡态，温度为 <span class="tex-math">T</span>。含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的六氟化铀分子质量分别记为 <span class="tex-math">m_1</span>、<span class="tex-math">m_2</span>。现在容器壁上开一个小孔，使得混合气体通过该小孔泻出，并将泻出气体设法收集到另一个初始为真空的容器中。流出混合气体的容器保持温度 <span class="tex-math">T</span> 不变，则收集泻流气体的容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比与原容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比的比值为 （）</p>
+<p>密封容器中装有含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 两种铀同位素的六氟化铀（UF<span class="tex-math">_6</span>）混合气体处于平衡态，温度为 <span class="tex-math">T</span>。含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的六氟化铀分子质量分别记为 <span class="tex-math">m_1</span>、<span class="tex-math">m_2</span>。现在容器壁上开一个小孔，使得混合气体通过该小孔泻出，并将泻出气体设法收集到另一个初始为真空的容器中。流出混合气体的容器保持温度 <span class="tex-math">T</span> 不变，则收集泻流气体的容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比与原容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比的比值为 （）</p>
 </dd>
 <dt><span>1.13</span></dt>
 <dd>

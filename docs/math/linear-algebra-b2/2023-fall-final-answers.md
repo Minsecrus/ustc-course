@@ -6,7 +6,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b2/2023-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b2/2023-fall-final-with-answers) · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2023-fall-final/2023-fall-final.tex)
+[试题](/math/linear-algebra-b2/2023-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b2/2023-fall-final-with-answers) · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
 <dt><span>(1)</span></dt>
 <dd>
 <p><span class="tex-math">(1, 0, 0)</span>。</p>
-<p>线性变换在两组基下的矩阵相似，所以它们的迹相等，则 <span class="tex-math">a = 1</span>；另外它们的秩也相等，则 <span class="tex-math">b = c = 0</span>。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>线性变换在两组基下的矩阵相似，所以它们的迹相等，则 <span class="tex-math">a = 1</span>；另外它们的秩也相等，则 <span class="tex-math">b = c = 0</span>。<span class="exam-errata">（勘误：仅由迹与秩相等不足以推出 <span class="tex-math">b=c=0</span>；结合实对称矩阵平方的迹 <span class="tex-math">\operatorname{tr}(A^2)=4+a^2+2b^2+2c^2=5</span> 可严格推出 <span class="tex-math">b=c=0</span>）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -50,7 +50,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p>设 <span class="tex-math">\{f_1, f_2, \dots, f_n\}</span> 为 <span class="tex-math">\{\alpha_1, \alpha_2, \dots, \alpha_n\}</span> 的对偶基。由 <span class="tex-math">f_i(\cos(jx)) = \delta_{ij}</span>，对 <span class="tex-math">p(x) = \sum_{j=1}^n p_j \sin(jx) \in V</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>，有 <span class="tex-math tex-display">f_i(p) = \sum_{i=1}^{\pi} p_j f_i(\alpha_j) = p_i = \frac{1}{\pi}\int_0^{2\pi} p(x)\cos(ix)\,\mathrm{d}x.</span></p>
+<p>设 <span class="tex-math">\{f_1, f_2, \dots, f_n\}</span> 为 <span class="tex-math">\{\alpha_1, \alpha_2, \dots, \alpha_n\}</span> 的对偶基。由 <span class="tex-math">f_i(\cos(jx)) = \delta_{ij}</span>，对 <span class="tex-math">p(x) = \sum_{j=1}^n p_j \sin(jx) \in V</span><span class="exam-errata">（勘误：此处 <span class="tex-math">\sin(jx)</span> 应为 <span class="tex-math">\cos(jx)</span>；下式求和指标 <span class="tex-math">\sum_{i=1}^{\pi}</span> 应为 <span class="tex-math">\sum_{j=1}^{n}</span>）</span>，有 <span class="tex-math tex-display">f_i(p) = \sum_{i=1}^{\pi} p_j f_i(\alpha_j) = p_i = \frac{1}{\pi}\int_0^{2\pi} p(x)\cos(ix)\,\mathrm{d}x.</span></p>
 </dd>
 </dl>
 </div>
@@ -62,7 +62,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
     1 &amp; 0 &amp; 0 \\
     0 &amp; \lambda - 2 &amp; 0 \\
     0 &amp; 0 &amp; (\lambda - 2)^2
-  \end{pmatrix}.</span> Jordan 标准形为 <span class="tex-math tex-display">J = (J_2(2), 2).</span> （注：原解答未单独列出行列式因子、不变因子及初等因子组。）</p>
+  \end{pmatrix}.</span> Jordan 标准形为 <span class="tex-math tex-display">J = (J_2(2), 2).</span> <span class="exam-note">（注：原解答未单独列出行列式因子、不变因子及初等因子组）</span></p>
 </div>
 
 ## 三、（10 分）
@@ -89,7 +89,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
 <dd>
 <p>我们先证明一个引理：</p>
 <p>如果 <span class="tex-math">W</span> 是 <span class="tex-math">\mathscr{A}</span> 的不变子空间，那么 <span class="tex-math">W</span> 是 <span class="tex-math">f(\mathscr{A})</span> 的不变子空间，这里 <span class="tex-math">f</span> 是任意多项式。</p>
-<p>证：这是因为 <span class="tex-math">\operatorname{Im}(\mathscr{A}^k) \subseteq \operatorname{Im}(\mathscr{A})</span> 且 <span class="tex-math">V</span> 的任意一个子空间都是数乘变换的不变子空间。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>证：这是因为 <span class="tex-math">\operatorname{Im}(\mathscr{A}^k) \subseteq \operatorname{Im}(\mathscr{A})</span> 且 <span class="tex-math">V</span> 的任意一个子空间都是数乘变换的不变子空间。<span class="exam-errata">（勘误：由 <span class="tex-math">\mathscr{A}(W) \subseteq W</span> 经归纳可得 <span class="tex-math">\mathscr{A}^k(W) \subseteq W</span>，进而对任意多项式 <span class="tex-math">f</span> 有 <span class="tex-math">f(\mathscr{A})(W) \subseteq W</span>）</span></p>
 <p>我们再证明第三问。首先特征值 <span class="tex-math">1</span> 和 <span class="tex-math">2</span> 的根子空间都是二维的（代数重数都是 <span class="tex-math">2</span>）。</p>
 <p>由引理我们知道 <span class="tex-math">W</span> 是 <span class="tex-math">\mathscr{A} - \lambda I</span> 的不变子空间。事实上，<span class="tex-math">W</span> 是 <span class="tex-math">\mathscr{A} - \lambda I</span> 的不变子空间等价于 <span class="tex-math">W</span> 是 <span class="tex-math">\mathscr{A}</span> 的不变子空间，因为存在一个一次的多项式使得 <span class="tex-math">f(\mathscr{A} - \lambda I) = \mathscr{A}</span>。由此自然推出：</p>
 <p>如果 <span class="tex-math">W</span> 不包含 <span class="tex-math">\mathscr{A}</span> 的所有特征子空间，那么一定有某个特征值的特征子空间不在 <span class="tex-math">W</span> 中，这个特征子空间同时是 <span class="tex-math">\mathscr{A}</span> 与 <span class="tex-math">\mathscr{A} - \lambda I</span> 的不变子空间，进而这个特征值对应的根子空间不在 <span class="tex-math">W</span> 中（否则取根子空间任意一个向量，它经过 <span class="tex-math">\mathscr{A} - \lambda I</span> 作用后一定是特征向量，不包含在 <span class="tex-math">W</span> 中，那么就与 <span class="tex-math">W</span> 是不变子空间矛盾了）。</p>
@@ -121,7 +121,7 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
     f(x) \equiv 2\lambda_{2k+1} \pmod{\varphi_{A_{k+1}}(x)}, \\
     \cdots \\
     f(x) \equiv 2\lambda_n \pmod{\varphi_{A_m}(x)}.
-  \end{cases}</span> 此方程必有解 <span class="tex-math">f(x)</span>，并注意到 <span class="tex-math">\varphi_{A_k}(x)</span> 零化 <span class="tex-math">A_k</span>，那么 <span class="tex-math">f(A_k) = 2a_k I_{n_k}</span>（或者 <span class="tex-math">2\lambda_k</span>）。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>也就是存在 <span class="tex-math">f(x)</span> 使得 <span class="tex-math">f(B) = B + B^T</span>，则 <span class="tex-math">B^T = f(B) - B \triangleq g(B)</span>，<span class="tex-math">g(x)</span> 就满足要求。</p>
+  \end{cases}</span> 此方程必有解 <span class="tex-math">f(x)</span>，并注意到 <span class="tex-math">\varphi_{A_k}(x)</span> 零化 <span class="tex-math">A_k</span>，那么 <span class="tex-math">f(A_k) = 2a_k I_{n_k}</span>（或者 <span class="tex-math">2\lambda_k</span>）。<span class="exam-errata">（勘误：合并相同实部/特征值后，上式末行与此处下标应统一为 <span class="tex-math">1,\dots,m</span>）</span>也就是存在 <span class="tex-math">f(x)</span> 使得 <span class="tex-math">f(B) = B + B^T</span>，则 <span class="tex-math">B^T = f(B) - B \triangleq g(B)</span>，<span class="tex-math">g(x)</span> 就满足要求。</p>
 </div>
 
 ## 六、（10 分）
@@ -147,13 +147,4 @@ title: "2023 年秋季学期线性代数 B2 期末试卷参考解答"
 <p><span class="tex-math">(A^{-1})^T aa^T (A^{-1}) = A^{-1}aa^T A^{-1}</span> 与 <span class="tex-math">aa^T</span> 相合，又 <span class="tex-math">aa^T</span> 为半正定对称阵，那么 <span class="tex-math">A^{-1}aa^T A^{-1}</span> 也为半正定阵，特征值大于等于 <span class="tex-math">0</span>。所以 <span class="tex-math">I + A^{-1}aa^T A^{-1}</span> 特征值大于等于 <span class="tex-math">1</span>，为正定阵。证毕。</p>
 </dd>
 </dl>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr />
-<ol>
-<li id="fn1"><p>原文如此；注：仅由相似矩阵迹相等得 <span class="tex-math">a=1</span> 后，若再结合实对称矩阵平方的迹相等 <span class="tex-math">\operatorname{tr}(A^2)=4+a^2+2b^2+2c^2=2^2+1^2+0^2=5</span>，可严格推出 <span class="tex-math">b=c=0</span>。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>原文如此，此处 <span class="tex-math">\sin(jx)</span> 应为 <span class="tex-math">\cos(jx)</span>；下式求和指标原文印作 <span class="tex-math">\sum_{i=1}^{\pi}</span>，应为 <span class="tex-math">\sum_{j=1}^{n}</span>。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>原文如此；严格地说，由 <span class="tex-math">\mathscr{A}(W) \subseteq W</span> 经归纳可得 <span class="tex-math">\mathscr{A}^k(W) \subseteq W</span>，进而对任意多项式 <span class="tex-math">f</span> 有 <span class="tex-math">f(\mathscr{A})(W) \subseteq W</span>。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>原文如此；合并相同实部/特征值后，末行与前文下标应统一为 <span class="tex-math">1,\dots,m</span>。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section>
 </div>

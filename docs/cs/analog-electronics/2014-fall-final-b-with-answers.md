@@ -6,7 +6,7 @@ title: "2014 年秋季学期线性电子线路（B）期末试卷（A 卷）及�
 
 <div class="exam-links">
 
-[试题](/cs/analog-electronics/2014-fall-final-b) / [答案](/cs/analog-electronics/2014-fall-final-b-answers) / **试题+答案** · [下载 PDF（127 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-fall-final-b/2014-fall-final-b.tex)
+[试题](/cs/analog-electronics/2014-fall-final-b) / [答案](/cs/analog-electronics/2014-fall-final-b-answers) / **试题+答案** · [下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-fall-final-b/2014-fall-final-b.tex)
 
 </div>
 
@@ -164,8 +164,8 @@ title: "2014 年秋季学期线性电子线路（B）期末试卷（A 卷）及�
 </div>
 <p><strong>【解答】</strong> 1）<span class="tex-math">h_{ie} = r_b + (\beta + 1)\dfrac{26\,\mathrm{mV}}{2\,\mathrm{mA}} = 898\,\Omega</span> <span class="tex-math tex-display">\begin{align*}
   \text{差模增益}\ A_d &amp;= V_o / V_d = \frac{\beta R_C}{h_{ie} + R} = \frac{60 \times 5}{0.898 + 1} \approx 158 \\
-  \text{共模增益}\ A_c &amp;= \frac{-\beta R_C}{h_{ie} + R + 2(\beta + 1) r_o} = \frac{60 \times 5}{0.898 + 1 + 2 \times 61 \times 20} \approx -0.125 \quad\text{（原文如此）}
-\end{align*}</span></p>
+  \text{共模增益}\ A_c &amp;= \frac{-\beta R_C}{h_{ie} + R + 2(\beta + 1) r_o} = \frac{60 \times 5}{0.898 + 1 + 2 \times 61 \times 20} \approx -0.125
+\end{align*}</span> <span class="exam-errata">（勘误：中间分数分子漏写负号，且计算值约为 <span class="tex-math">-0.123</span>）</span></p>
 <p>2）T2 集电极的静态电压为 <span class="tex-math">V_{CQ} = 12 - R_c \times (I_Q / 2) = 2\,\mathrm{V}</span>。</p>
 <p>因为 <span class="tex-math">r_o = \infty</span>，所以共模增益 <span class="tex-math">A_c = 0</span>， <span class="tex-math tex-display">V_o = V_{CQ} + A_d V_d = 2 + 158 \times (15 - (-5)) \times 10^{-3} / 2 = 3.59\,\mathrm{V}</span></p>
 </div>
@@ -215,8 +215,8 @@ title: "2014 年秋季学期线性电子线路（B）期末试卷（A 卷）及�
 <p>2）<span class="tex-math">F_{\max} = 10^{-3}</span>；</p>
 <p>（原卷手写演算： <span class="tex-math tex-display">\begin{gather*}
 -3\times 45^\circ \lg\frac{f_p}{2\times 10^5} = -180^\circ \ \to\ \frac{f_p}{2\times 10^5} = 10^{4/3}; \\
-20\lg|A(f_p)| = 80 - \text{\textcolor{#c00}{[原卷字迹不清]}}\lg\frac{f_p}{2\times 10^6} = 80 - \text{\textcolor{#c00}{[原卷字迹不清]}}\lg\frac{2\times 10^5 \times 10^{4/3}}{2\times 10^6}
-\end{gather*}</span> 手写演算至此为止。）</p>
+20\lg|A(f_p)| = 80 - \textcolor{#c00}{\text{[?]}}\lg\frac{f_p}{2\times 10^6} = 80 - \textcolor{#c00}{\text{[?]}}\lg\frac{2\times 10^5 \times 10^{4/3}}{2\times 10^6}
+\end{gather*}</span> <span class="exam-illegible">[原卷字迹不清：上式两处系数字迹不清]</span> 手写演算至此为止。）</p>
 <p>3）此时新的相频波特图易得到相位交界频率 <span class="tex-math">f_p = 2 \times 10^6</span>， <span class="tex-math tex-display">A_v(f_p) = 80 - 20\lg\left(\frac{f_p}{10^5}\right) = 80 - 26 = 54\,(\mathrm{dB})</span> 则增益裕量 <span class="tex-math">= 0\,\mathrm{dB} - (54 + 20\lg(F_{\max})) = 6\,(\mathrm{dB})</span>。</p>
 <p>若考虑到 <span class="tex-math">f_p = 2 \times 10^6</span> 处的 <span class="tex-math">6\,\mathrm{dB}</span> 波特图误差，则 <span class="tex-math">A_v(f_p) = 54 - 6 = 48\,(\mathrm{dB})</span>，此时增益裕量 <span class="tex-math">= 12\,(\mathrm{dB})</span>。（以上两个答案都算正确）</p>
 </div>

@@ -6,7 +6,7 @@ title: "2020 年秋季学期实用随机过程期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-answers) / [试题+答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2020-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2020-fall-midterm/2020-fall-midterm.tex)
+**试题** / [答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-answers) / [试题+答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2020-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2020-fall-midterm/2020-fall-midterm.tex)
 
 </div>
 
@@ -58,7 +58,7 @@ title: "2020 年秋季学期实用随机过程期中试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（20 分，每小题 10 分）（原文如此）设 <span class="tex-math">\{N(t), t \ge 0\}</span> 是强度为 <span class="tex-math">1</span> 的齐次 Poisson 过程，事件发生时刻序列记为 <span class="tex-math">\{S_n, n \ge 1\}</span>，求 <span class="tex-math">\mathsf{E}\!\left[\sum_{k=1}^{N(t)} \log S_k\right]</span>.</p>
+<p>（20 分，每小题 10 分）<span class="exam-errata">（勘误：原卷标注“每小题 10 分”，但此处仅见一问）</span>设 <span class="tex-math">\{N(t), t \ge 0\}</span> 是强度为 <span class="tex-math">1</span> 的齐次 Poisson 过程，事件发生时刻序列记为 <span class="tex-math">\{S_n, n \ge 1\}</span>，求 <span class="tex-math">\mathsf{E}\!\left[\sum_{k=1}^{N(t)} \log S_k\right]</span>.</p>
 </dd>
 </dl>
 </div>

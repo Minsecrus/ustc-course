@@ -6,7 +6,7 @@ title: "2026 年春季学期数学分析 B2 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2026-spring-midterm) / [答案](/math/mathematical-analysis-b2/2026-spring-midterm-answers) / **试题+答案** · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-midterm/2026-spring-midterm.tex)
+[试题](/math/mathematical-analysis-b2/2026-spring-midterm) / [答案](/math/mathematical-analysis-b2/2026-spring-midterm-answers) / **试题+答案** · [下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-midterm/2026-spring-midterm.tex)
 
 </div>
 
@@ -88,7 +88,7 @@ I&amp;=\int_0^{2\pi}\frac{\sin^2y}{y^2}\left(\int_0^yx\,\mathrm{d}x\right)\,\mat
 <dd>
 <p>（本题共 10 分）设函数 <span class="tex-math">f(u,v)</span> 具有连续的偏导数，且对实数 <span class="tex-math">t&gt;0</span> 满足 <span class="tex-math">f(tu,tv)=t^2f(u,v)</span>，<span class="tex-math">f(1,2)=0</span>，<span class="tex-math">f'_u(1,2)=3</span>，求极限 <span class="tex-math tex-display">\lim_{x\to0}\frac{f(x-\sin x+1,\sqrt{1+x^3}+1)}{x^3}.</span></p>
 <p><strong>【解答】</strong> 两边对 <span class="tex-math">t</span> 求导得： <span class="tex-math tex-display">f(tu,tv)=t^2f(u,v)\Longrightarrow uf'_u(tu,tv)+vf'_v(tu,tv)=2tf(u,v).</span> 由于 <span class="tex-math">f(u,v)</span> 有连续偏导数，可知 <span class="tex-math">t=1</span> 时上式成立，代入点 <span class="tex-math">(u,v)=(1,2)</span>，已知 <span class="tex-math">f(1,2)=0</span>，<span class="tex-math">f'_u(1,2)=3</span>，得 <span class="tex-math">f'_v(1,2)=-\frac32</span>。</p>
-<p>利用函数在 <span class="tex-math">(1,2)</span> 可微 <span class="tex-math tex-display">f(x-\sin x+1,\sqrt{1+x^3}+1)-f(1,2)=f'_u(1,2)(x-\sin x)+f'_u(1,2)(\sqrt{1+x^3}+1-2)+o(\rho)</span> （原文如此，第二项系数应为 <span class="tex-math">f'_v(1,2)</span>），其中 <span class="tex-math">\rho=\sqrt{(x-\sin x)^2+(\sqrt{1+x^3}-1)^2}</span>。</p>
+<p>利用函数在 <span class="tex-math">(1,2)</span> 可微 <span class="tex-math tex-display">f(x-\sin x+1,\sqrt{1+x^3}+1)-f(1,2)=f'_u(1,2)(x-\sin x)+f'_u(1,2)(\sqrt{1+x^3}+1-2)+o(\rho)</span> <span class="exam-errata">（勘误：上式第二项系数应为 <span class="tex-math">f'_v(1,2)</span>）</span>，其中 <span class="tex-math">\rho=\sqrt{(x-\sin x)^2+(\sqrt{1+x^3}-1)^2}</span>。</p>
 <p>利用 <span class="tex-math">x\to0</span> 时，<span class="tex-math">x-\sin x\sim\frac16x^3</span>，<span class="tex-math">\sqrt{1+x^3}-1\sim\frac12x^3</span>，因此所求极限 <span class="tex-math tex-display">\lim_{x\to0}\frac{f(x-\sin x+1,\sqrt{1+x^3}+1)}{x^3}=\lim_{x\to0}\frac{3(x-\sin x)-\frac32(\sqrt{1+x^3}-1)+o(\rho)}{x^3}=-\frac14.</span></p>
 </dd>
 <dt><span>七、</span></dt>

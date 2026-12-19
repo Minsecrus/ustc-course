@@ -6,7 +6,7 @@ title: "2026 年春季学期数学分析 A2 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a2/2026-spring-midterm) / [答案](/math/mathematical-analysis-a2/2026-spring-midterm-answers) / **试题+答案** · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2026-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2026-spring-midterm/2026-spring-midterm.tex)
+[试题](/math/mathematical-analysis-a2/2026-spring-midterm) / [答案](/math/mathematical-analysis-a2/2026-spring-midterm-answers) / **试题+答案** · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2026-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2026-spring-midterm/2026-spring-midterm.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2026 年春季学期数学分析 A2 期中试卷及参考解答"
 <dl class="exam-list">
 <dt></dt>
 <dd>
-<p>（10<span class="tex-math">\times</span>2）（原文如此；实有 3 小题，每题 10 分）计算题。给出必要的计算步骤：</p>
+<p>（10<span class="tex-math">\times</span>2）<span class="exam-errata">（勘误：实有 3 小题，每题 10 分）</span>计算题。给出必要的计算步骤：</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>

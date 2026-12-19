@@ -6,7 +6,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（张志勇班）（
 
 <div class="exam-links">
 
-[试题](/physics/computational-physics/2022-fall-final-zzy) / [答案](/physics/computational-physics/2022-fall-final-zzy-answers) / **试题+答案** · [下载 PDF（127 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-zzy-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-zzy/2022-fall-final-zzy.tex)
+[试题](/physics/computational-physics/2022-fall-final-zzy) / [答案](/physics/computational-physics/2022-fall-final-zzy-answers) / **试题+答案** · [下载 PDF（128 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-zzy-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-zzy/2022-fall-final-zzy.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（张志勇班）（
 </dd>
 <dt><span>三、</span></dt>
 <dd>
-<p>为什么 Metropolis 方法可以应用于无法归一化的分布密度函数(5)用 Metropolis 方法抽样自由度为 4 的 <span class="tex-math">\chi^2</span> 分布 <span class="tex-math tex-display">f(x)=\frac{1}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)}x^{\frac{n}{2}-1}e^{-x}\quad\text{（原文如此）}</span> 抽样步骤或流程图(5)</p>
+<p>为什么 Metropolis 方法可以应用于无法归一化的分布密度函数(5)用 Metropolis 方法抽样自由度为 4 的 <span class="tex-math">\chi^2</span> 分布 <span class="tex-math tex-display">f(x)=\frac{1}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)}x^{\frac{n}{2}-1}e^{-x}</span> <span class="exam-errata">（勘误：指数应为 <span class="tex-math">e^{-x/2}</span>）</span> 抽样步骤或流程图(5)</p>
 <p><strong>【解答】</strong> Metropolis 方法只用到目标分布在新旧状态处的比值 <span class="tex-math">\pi(x')/\pi(x_i)</span>。若 <span class="tex-math">\pi(x)=C\tilde{\pi}(x)</span>，归一化常数 <span class="tex-math">C</span> 在比值中相消，因此即使 <span class="tex-math">C</span> 不知道，也可以按未归一化密度 <span class="tex-math">\tilde{\pi}(x)</span> 抽样。</p>
 <p>自由度为 4 的 <span class="tex-math">\chi^2</span> 分布为 <span class="tex-math">\pi(x)\propto xe^{-x/2},\ x\ge 0</span>。可采用对称随机游走试探：给定当前状态 <span class="tex-math">x_i</span>，产生 <span class="tex-math tex-display">x'=x_i+\delta(2\xi_1-1).</span> 若 <span class="tex-math">x'&lt;0</span>，直接拒绝；若 <span class="tex-math">x'\ge 0</span>，计算接受率 <span class="tex-math tex-display">A=\min\Bigl\{1,\ \frac{x'e^{-x'/2}}{x_ie^{-x_i/2}}\Bigr\}=\min\Bigl\{1,\ \frac{x'}{x_i}e^{-(x'-x_i)/2}\Bigr\}.</span> 再产生 <span class="tex-math">\xi_2\sim U(0,1)</span>。若 <span class="tex-math">\xi_2&lt;A</span>，令 <span class="tex-math">x_{i+1}=x'</span>；否则令 <span class="tex-math">x_{i+1}=x_i</span>。重复迭代，丢弃热化段后得到样本。</p>
 </dd>

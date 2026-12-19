@@ -6,7 +6,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2019-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2019-spring-final-with-answers) · [下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
+[试题](/math/linear-algebra-b1/2019-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2019-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -118,8 +118,7 @@ x_2 - x_3 + 3x_4 = 3.
 x_2 = \begin{pmatrix} -2 \\ 0 \\ 1 \end{pmatrix}, \quad
 x_3 = \begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}.</span> 经过正交化之后得到一组标准正交基 <span class="tex-math tex-display">e_1 = \begin{pmatrix} \frac{1}{3} \\ \frac{2}{3} \\ \frac{2}{3} \end{pmatrix}, \quad
 e_2 = \begin{pmatrix} -\frac{2\sqrt{5}}{5} \\ 0 \\ \frac{\sqrt{5}}{5} \end{pmatrix}, \quad
-e_3 = \begin{pmatrix} -\frac{2\sqrt{5}}{15} \\ \frac{\sqrt{5}}{3} \\ \frac{4\sqrt{5}}{15} \end{pmatrix}
-\text{（原文如此，正交化后第三分量应为 $-\tfrac{4\sqrt{5}}{15}$）}.</span> 令 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix},</span> 即 <span class="tex-math tex-display">P^{\mathrm{T}} A P = \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix}.</span></p>
+e_3 = \begin{pmatrix} -\frac{2\sqrt{5}}{15} \\ \frac{\sqrt{5}}{3} \\ \frac{4\sqrt{5}}{15} \end{pmatrix}.</span> <span class="exam-errata">（勘误：向量 <span class="tex-math">e_3</span> 第三分量应为 <span class="tex-math">-\frac{4\sqrt{5}}{15}</span>）</span> 令 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix},</span> 即 <span class="tex-math tex-display">P^{\mathrm{T}} A P = \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix}.</span></p>
 <p>(2) 结合 (1)，方程的标准型为 <span class="tex-math tex-display">6\tilde{x}^2 - 3\tilde{y}^2 - 3\tilde{z}^2 = -1,</span> 所以是单叶双曲面．</p>
 </dd>
 <dt><span>5.</span></dt>

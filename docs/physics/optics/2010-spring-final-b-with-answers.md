@@ -11,7 +11,7 @@ title: "2010 年春季学期光学（乙型）期末试卷及参考解答"
 </div>
 
 <div class="exam-body" v-pre>
-<p><span>（注：原卷含部分重复题号与同题变体，以下按原顺序保留全部题目与题号。）</span></p>
+<p><span class="exam-note">（注：原卷含部分重复题号与同题变体，以下按原顺序保留全部题目与题号）</span></p>
 <h2 class="unnumbered" id="一选择或填空题共-30-分每题-3-分">一、选择或填空题（共 <span class="tex-math">30</span> 分，每题 <span class="tex-math">3</span> 分）</h2>
 <dl class="exam-list">
 <dt><span>1、</span></dt>
@@ -208,7 +208,7 @@ title: "2010 年春季学期光学（乙型）期末试卷及参考解答"
 <dt><span>1、</span></dt>
 <dd>
 <p>写出光的五种偏振态，并论述如何用基本光学元件（波片，偏振片等）区分五种偏振态。</p>
-<p><strong>【解答】</strong> （原卷未附解答）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：原卷未附解答）</span></p>
 </dd>
 <dt><span>1、</span></dt>
 <dd>
@@ -224,7 +224,7 @@ title: "2010 年春季学期光学（乙型）期末试卷及参考解答"
 <dt><span>2、</span></dt>
 <dd>
 <p>在迈克尔逊干涉仪中，入射光为氦氖激光器，波长 <span class="tex-math">632.8</span> 纳米，测得条纹变动 <span class="tex-math">180</span> 次。问反射镜移动的距离是多少？</p>
-<p><strong>【解答】</strong> （原卷未附解答）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：原卷未附解答）</span></p>
 </dd>
 <dt><span>3、</span></dt>
 <dd>

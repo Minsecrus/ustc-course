@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B3 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2023-fall-midterm) / [答案](/math/mathematical-analysis-b3/2023-fall-midterm-answers) / **试题+答案** · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b3/2023-fall-midterm) / [答案](/math/mathematical-analysis-b3/2023-fall-midterm-answers) / **试题+答案** · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -72,7 +72,7 @@ title: "2023 年秋季学期数学分析 B3 期中试卷及参考解答"
 <dt><span>6.</span></dt>
 <dd>
 <p>（12 分）设 <span class="tex-math">D</span> 为 <span class="tex-math">\mathbb R</span> 的非空子集。设 <span class="tex-math">D</span> 上的函数列 <span class="tex-math">\{f_n\}</span> 逐点收敛于 <span class="tex-math">D</span> 上的函数 <span class="tex-math">f</span>，并且对于任意 <span class="tex-math">x\in D</span> 与任意收敛于 <span class="tex-math">x</span> 的点列 <span class="tex-math">\{x_n\}\subset D</span>，成立 <span class="tex-math tex-display">\lim_{n\to\infty}f_n(x_n)=f(x).</span> 证明：<span class="tex-math">f</span> 连续。</p>
-<p><strong>【解答】</strong> 这题从课本定理 15.36 的证明改编而来，以下叙述证明概要。 任给 <span class="tex-math">x\in D</span>，任给 <span class="tex-math">D\ni x_n\to x</span>（2 分）。任给 <span class="tex-math">\{f_n\}</span> 的子列 <span class="tex-math">\{f_{n_k}\}</span>，成立 <span class="tex-math">f_{n_k}(x_n)\to f(x)</span>（原文如此，应为 <span class="tex-math">f_{n_k}(x_k)\to f(x)</span>）（4 分）。选正整数列 <span class="tex-math">k_1&lt;k_2&lt;\cdots\nearrow+\infty</span>，对于任意 <span class="tex-math">n</span>，成立 <span class="tex-math tex-display">|f_{k_n}(x_n)-f(x_n)|&lt;\frac1n\quad\text{（3 point）}.</span> 最后，<span class="tex-math">|f(x_n)-f(x)|\le|f(x_n)-f_{n_k}(x_n)|+|f_{k_n}(x_n)-f(x)|\to0</span>（原文如此，第一项应为 <span class="tex-math">|f(x_n)-f_{k_n}(x_n)|</span>）（3 分）。</p>
+<p><strong>【解答】</strong> 这题从课本定理 15.36 的证明改编而来，以下叙述证明概要。 任给 <span class="tex-math">x\in D</span>，任给 <span class="tex-math">D\ni x_n\to x</span>（2 分）。任给 <span class="tex-math">\{f_n\}</span> 的子列 <span class="tex-math">\{f_{n_k}\}</span>，成立 <span class="tex-math">f_{n_k}(x_n)\to f(x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">f_{n_k}(x_k)\to f(x)</span>）</span>（4 分）。选正整数列 <span class="tex-math">k_1&lt;k_2&lt;\cdots\nearrow+\infty</span>，对于任意 <span class="tex-math">n</span>，成立 <span class="tex-math tex-display">|f_{k_n}(x_n)-f(x_n)|&lt;\frac1n\quad\text{（3 point）}.</span> 最后，<span class="tex-math">|f(x_n)-f(x)|\le|f(x_n)-f_{n_k}(x_n)|+|f_{k_n}(x_n)-f(x)|\to0</span><span class="exam-errata">（勘误：第一项应为 <span class="tex-math">|f(x_n)-f_{k_n}(x_n)|</span>）</span>（3 分）。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

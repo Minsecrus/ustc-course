@@ -6,7 +6,7 @@ title: "2024 年秋季学期数学分析 B1 期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2024-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2024-fall-final-with-answers) · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2024-fall-final/2024-fall-final.tex)
+[试题](/math/mathematical-analysis-b1/2024-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2024-fall-final-with-answers) · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2024-fall-final/2024-fall-final.tex)
 
 </div>
 
@@ -89,7 +89,7 @@ f(x)=\sum_{n=1}^{\infty}\frac{c_n}{n+1}x^{n+1},</span> 其中 <span class="tex-m
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>（注：评分版参考解答中本题标为 8 分，下列评分标记按 8 分计。）</p>
+<p><span class="exam-note">（注：评分版参考解答中本题标为 8 分，下列评分标记按 8 分计）</span></p>
 <p>这是正项级数。因为 <span class="tex-math">\ln\left(1+\frac{1}{1+n^2x}\right)&lt;\frac{1}{1+n^2x}&lt;\frac{1}{n^2x}</span> <span class="tex-math">(x&gt;0)</span>，故，由 <span class="tex-math">\sum\limits_{n=1}^{\infty}\dfrac{1}{n^2}</span> 收敛，可知原级数在 <span class="tex-math">(0,1)</span> 收敛。（3分）</p>
 <p>因为 <span class="tex-math tex-display">\sup_{0&lt;x&lt;1}\ln\left(1+\frac{1}{1+n^2x}\right)=\ln2\not\to0\ (n\to\infty),</span> 所以原级数在 <span class="tex-math">(0,1)</span> 上不一致收敛。（3分）</p>
 <p>对任意 <span class="tex-math">\delta\in(0,1)</span>， <span class="tex-math tex-display">\ln\left(1+\frac{1}{1+n^2x}\right)&lt;\frac{1}{1+n^2\delta}&lt;\frac{1}{n^2\delta}\quad(x\in[\delta,1)).</span> 由 Weierstrass 判别法可知，原级数在 <span class="tex-math">[\delta,1)</span> 上一致收敛。级数的通项在该区间上连续，故，原级数的和函数在该区间上也连续。于是，原级数的和函数在 <span class="tex-math">(0,1)</span> 上连续。（2分）</p>
@@ -102,15 +102,15 @@ f(x)=\sum_{n=1}^{\infty}\frac{c_n}{n+1}x^{n+1},</span> 其中 <span class="tex-m
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>（注：评分版参考解答中本题标为“10 分，每小题 5 分”，小题编号为 (i)(ii)。）</p>
+<p><span class="exam-note">（注：评分版参考解答中本题标为“10 分，每小题 5 分”，小题编号为 (i)(ii)）</span></p>
 <p>由 <span class="tex-math">\frac2\pi x\leqslant\sin x</span> <span class="tex-math">\left(0\leqslant x\leqslant\frac\pi2\right)</span>，可知 <span class="tex-math">n\geqslant2</span> 时， <span class="tex-math tex-display">0\leqslant u_n=\int_0^1\frac{1}{(1+\sin x)^n}\,\mathrm{d}x\leqslant\int_0^1\frac{1}{(1+\frac2\pi x)^n}\,\mathrm{d}x=\frac{1}{n-1}\cdot\frac\pi2.</span> 故，<span class="tex-math">\lim\limits_{n\to\infty}u_n=0</span>。</p>
 <p><strong>点评版解答：</strong>对任意的 <span class="tex-math">1&gt;\varepsilon&gt;0</span>，取 <span class="tex-math">a=\dfrac\varepsilon2</span>，则 <span class="tex-math tex-display">u_n=\int_0^a\frac{\,\mathrm{d}x}{(1+\sin x)^n}+\int_a^1\frac{\,\mathrm{d}x}{(1+\sin x)^n},</span> 其中 <span class="tex-math tex-display">\int_0^a\frac{\,\mathrm{d}x}{(1+\sin x)^n}&lt;a=\frac\varepsilon2\ (n\ge1),</span> 当 <span class="tex-math">x\in[a,1]</span> 时 <span class="tex-math">1+\sin x\ge1+\sin a</span>，所以 <span class="tex-math tex-display">0&lt;\int_a^1\frac{\,\mathrm{d}x}{(1+\sin x)^n}\le\int_a^1\frac{\,\mathrm{d}x}{(1+\sin a)^n}=\frac{1-a}{(1+\sin a)^n}\to0\ (n\to\infty),</span> 所以存在 <span class="tex-math">N&gt;0</span>，当 <span class="tex-math">n&gt;N</span> 时 <span class="tex-math tex-display">0&lt;\int_a^1\frac{\,\mathrm{d}x}{(1+\sin x)^n}\le\frac\varepsilon2,</span> 即当 <span class="tex-math">n&gt;N</span> 时 <span class="tex-math">0&lt;u_n&lt;\varepsilon</span>，<span class="tex-math">\lim\limits_{n\to\infty}u_n=0</span>。也可直接利用不等式 <span class="tex-math">\sin x\ge\dfrac2\pi x</span>，因此 <span class="tex-math tex-display">0&lt;u_n=\int_0^1\frac{\,\mathrm{d}x}{(1+\sin x)^n}\le\int_0^1\frac{\,\mathrm{d}x}{(1+\frac2\pi x)^n}=\frac{1}{n-1}\frac\pi2\to0.</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>显然 <span class="tex-math">\{u_n\}</span> 是单调递减的，因此由 Lebniz（原文如此）定理知 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n</span> 收敛。再根据 <span class="tex-math">\sin x\leqslant x</span> <span class="tex-math">\left(0\leqslant x\leqslant\frac\pi2\right)</span>，得 <span class="tex-math tex-display">u_n=\int_0^1\frac{1}{(1+\sin x)^n}\,\mathrm{d}x\geqslant\int_0^1\frac{1}{(1+x)^n}\,\mathrm{d}x=\frac{1}{n-1}\left(1-\frac{1}{2^{n-1}}\right).</span> 由 <span class="tex-math">\sum\limits_{n=1}^{\infty}\dfrac{1}{(n-1)2^{n-1}}</span> 收敛，<span class="tex-math">\sum\limits_{n=1}^{\infty}\dfrac{1}{n-1}</span> 发散，可得 <span class="tex-math">\sum\limits_{n=1}^{\infty}u_n</span> 发散。故，级数 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n</span> 条件收敛。</p>
+<p>显然 <span class="tex-math">\{u_n\}</span> 是单调递减的，因此由 Leibniz 定理知 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n</span> 收敛。再根据 <span class="tex-math">\sin x\leqslant x</span> <span class="tex-math">\left(0\leqslant x\leqslant\frac\pi2\right)</span>，得 <span class="tex-math tex-display">u_n=\int_0^1\frac{1}{(1+\sin x)^n}\,\mathrm{d}x\geqslant\int_0^1\frac{1}{(1+x)^n}\,\mathrm{d}x=\frac{1}{n-1}\left(1-\frac{1}{2^{n-1}}\right).</span> 由 <span class="tex-math">\sum\limits_{n=1}^{\infty}\dfrac{1}{(n-1)2^{n-1}}</span> 收敛，<span class="tex-math">\sum\limits_{n=1}^{\infty}\dfrac{1}{n-1}</span> 发散，可得 <span class="tex-math">\sum\limits_{n=1}^{\infty}u_n</span> 发散。故，级数 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^{n-1}u_n</span> 条件收敛。</p>
 <p><strong>点评版解答：</strong>对 <span class="tex-math">x\in[0,1]</span>，<span class="tex-math">(1+\sin x)^n&lt;(1+\sin x)^{n+1}</span>，因此 <span class="tex-math">u_n</span> 递减，级数 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^nu_n</span> 收敛。再由 <span class="tex-math">1+\sin x\le1+x</span> <span class="tex-math">(x\in[0,1])</span>，所以 <span class="tex-math tex-display">u_n\ge\int_0^1\frac{\,\mathrm{d}x}{(1+x)^n}=\frac{1}{n-1}\left(1-\frac{1}{2^{n-1}}\right),</span> 其中 <span class="tex-math">\sum\limits_{n=2}^{\infty}\dfrac{1}{n-1}</span> 发散，<span class="tex-math">\sum\limits_{n=2}^{\infty}\dfrac{1}{(n-1)2^{n-1}}</span> 收敛，所以 <span class="tex-math">\sum\limits_{n=2}^{\infty}\dfrac{1}{n-1}\left(1-\dfrac{1}{2^{n-1}}\right)</span> 发散，推出 <span class="tex-math">\sum\limits_{n=1}^{\infty}u_n</span> 发散，因此 <span class="tex-math">\sum\limits_{n=1}^{\infty}(-1)^nu_n</span> 条件收敛。</p>
-<p><strong>点评：</strong>要证明级数条件收敛，就是要证明技术（原文如此，应为“级数”）本身收敛，但通项取绝对值后发散。所以难点在证明 <span class="tex-math">\sum\limits_{n=1}^{\infty}|(-1)^nu_n|=\sum\limits_{n=1}^{\infty}u_n</span> 发散。</p>
+<p><strong>点评：</strong>要证明级数条件收敛，就是要证明级数本身收敛，但通项取绝对值后发散。所以难点在证明 <span class="tex-math">\sum\limits_{n=1}^{\infty}|(-1)^nu_n|=\sum\limits_{n=1}^{\infty}u_n</span> 发散。</p>
 </dd>
 </dl>
 </dd>
@@ -120,7 +120,7 @@ f(x)=\sum_{n=1}^{\infty}\frac{c_n}{n+1}x^{n+1},</span> 其中 <span class="tex-m
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>（注：评分版参考解答中本题标为“12 分，每小题 6 分”，下列评分标记按每小题 6 分计。）</p>
+<p><span class="exam-note">（注：评分版参考解答中本题标为“12 分，每小题 6 分”，下列评分标记按每小题 6 分计）</span></p>
 <p>设 <span class="tex-math">F(x)=\alpha+\displaystyle\int_1^x\left(\frac{f(t)}{t}\right)^2\,\mathrm{d}t</span>，则 <span class="tex-math">F(x)</span> 可导，<span class="tex-math">F(1)=\alpha</span>，<span class="tex-math">f(x)\le F(x)</span> <span class="tex-math">(x\ge1)</span>， <span class="tex-math tex-display">F'(x)=\left(\frac{f(x)}{x}\right)^2\le\left(\frac{F(x)}{x}\right)^2.</span>（2分） <span class="tex-math tex-display">\frac{F'(x)}{F^2(x)}\le\frac{1}{x^2}\Longrightarrow\frac1\alpha-\frac{1}{F(x)}\le1-\frac1x,</span> <span class="tex-math tex-display">\Longrightarrow f(x)\le F(x)&lt;\frac{1}{\frac1\alpha-1+\frac1x}&lt;\frac{\alpha}{1-\alpha}\quad(x\ge1).</span>（4分）</p>
 <p><strong>点评：</strong>虽然 <span class="tex-math">f(x)</span> 并不一定可导，但是连续，所以右边记为 <span class="tex-math">F(x)</span> 是可导的（连续函数的变上限积分），因此重点放在 <span class="tex-math">F(x)</span> 上，通过解方程给出 <span class="tex-math tex-display">f(x)\le F(x)&lt;\frac{\alpha}{1-\alpha}\quad(x\ge1).</span></p>
 </dd>

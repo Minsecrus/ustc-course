@@ -22,7 +22,7 @@ title: "第 10 届全国大学生数学竞赛决赛（数学类高年级组）�
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成共行向量（原文如此）的一个极大无关组. 则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
+<p>设 <span class="tex-math">A</span> 为实对称方阵，<span class="tex-math">(1,0,1)</span> 和 <span class="tex-math">(1,2,0)</span> 构成其行向量的一个极大无关组. 则有 <span class="tex-math">A=</span><span class="blank"></span>.</p>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">A=\begin{pmatrix}1 &amp; 0 &amp; 1\\ 0 &amp; -4 &amp; 2\\ 1 &amp; 2 &amp; 0\end{pmatrix}
 \quad\text{or}\quad
 \begin{pmatrix}3/2 &amp; 1 &amp; 1\\ 1 &amp; 2 &amp; 0\\ 1 &amp; 0 &amp; 1\end{pmatrix}.</span></p>
@@ -165,7 +165,7 @@ n=\frac{\gamma_u\times\gamma_v}{\left|\gamma_u\times\gamma_v\right|}=\frac{1}{\s
 <p><span class="tex-math">s(x)</span> 在区间 <span class="tex-math">[a,b]</span> 上二阶连续可导.</p>
 </dd>
 </dl>
-<p><span>（原试题页此处缺少待证结论，以下两条据官方参考解答中的题面复述补出.）</span></p>
+<p><span class="exam-note">（注：原试题页此处缺少待证结论，以下两条据官方参考解答中的题面复述补出）</span></p>
 <p>1) 对区间 <span class="tex-math">[a,b]</span> 的任意实函数 <span class="tex-math">f(x)</span>，存在唯一的 <span class="tex-math">s(x)\in S[a,b]</span> 满足： <span class="tex-math tex-display">s(x_i)=f(x_i),\ i=0,1,\dots,n,\ s''(a)=s''(b)=0.</span> 2) 设 <span class="tex-math">f(x)\in C^2[a,b]</span>，则对满足 1) 的函数 <span class="tex-math">s(x)</span> 有 <span class="tex-math tex-display">\int_a^b\left(s''(x)\right)^2\,\mathrm{d}x\le\int_a^b\left(f''(x)\right)^2\,\mathrm{d}x,</span> 且等号成立当且仅当 <span class="tex-math">s(x)=f(x)</span>.</p>
 <p><strong>【解答】</strong> (1) 记 <span class="tex-math">h_i=x_{i+1}-x_i,\ s_i(x)=s(x)\bigr|_{[x_i,x_{i+1}]}</span>，则 <span class="tex-math">s_i(x)</span> 是一个三次多项式，<span class="tex-math">i=0,1,\dots,n-1</span>，记 <span class="tex-math tex-display">M_i=s''(x_i),\ i=0,1,\dots,n,</span> 则 <span class="tex-math">s_i''(x)=\dfrac{x_{i+1}-x}{h_i}M_i+\dfrac{x-x_i}{h_i}M_{i+1}</span>，于是 <span class="tex-math tex-display">s_i(x)=\frac{(x_{i+1}-x)^3}{6h_i}M_{i+1}+\frac{(x-x_i)^3}{6h_i}M_i+A_i(x-x_i)+B_i,</span> 其中 <span class="tex-math">A_i,B_i</span> 为常数. 由 <span class="tex-math">s_i(x_i)=f(x_i),\ s_i(x_{i+1})=f(x_{i+1})</span> 可得 <span class="tex-math">A_i=f(x_i)-M_i\dfrac{h_i^2}{6}</span>， <span class="tex-math tex-display">B_i=\frac{f(x_{i+1})-f(x_i)}{h_i}-\frac{h_i}{6}(M_{i+1}-M_i).</span> 再由 <span class="tex-math">s_{i-1}'(x_i)=s_i'(x_i)</span> 可得 <span class="tex-math tex-display">\begin{align*}
 &amp;\frac{h_{i-1}}{6}M_{i-1}+\frac{h_{i-1}}{3}M_i+\frac{f(x_i)-f(x_{i-1})}{h_{i-1}}\\

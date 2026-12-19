@@ -6,7 +6,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）参考解答
 
 <div class="exam-links">
 
-[试题](/physics/mechanics/2024-fall-final-a) / **答案** / [试题+答案](/physics/mechanics/2024-fall-final-a-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
+[试题](/physics/mechanics/2024-fall-final-a) / **答案** / [试题+答案](/physics/mechanics/2024-fall-final-a-with-answers) · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2024-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2024-fall-final-a/2024-fall-final-a.tex)
 
 </div>
 
@@ -47,7 +47,7 @@ title: "2024 年秋季学期力学（A）期末试卷（回忆版）参考解答
 <dl class="exam-list">
 <dt><span>6.</span></dt>
 <dd>
-<p>最终答案 <span class="tex-math">1/15\,m</span> 或 <span class="tex-math">1/30\,M</span>（原文如此，略去了因子 <span class="tex-math">v_0^2</span>）。第一步利用动量守恒计算完全非弹性碰撞后的速度；第二步可利用多种方法计算最大势能损耗，比如利用碰撞后初始动能减系统质心动能。答案正确 15 分；只有方法（方程）正确而计算错误 10 分；方法（方程）有误 0 分。</p>
+<p>最终答案 <span class="tex-math">1/15\,m</span> 或 <span class="tex-math">1/30\,M</span><span class="exam-errata">（勘误：略去了因子 <span class="tex-math">v_0^2</span>）</span>。第一步利用动量守恒计算完全非弹性碰撞后的速度；第二步可利用多种方法计算最大势能损耗，比如利用碰撞后初始动能减系统质心动能。答案正确 15 分；只有方法（方程）正确而计算错误 10 分；方法（方程）有误 0 分。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

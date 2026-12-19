@@ -6,7 +6,7 @@ title: "2020 年春季学期实分析（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2020-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2020-spring-midterm-h/2020-spring-midterm-h.tex)
+[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2020-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2020-spring-midterm-h/2020-spring-midterm-h.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2020 年春季学期实分析（H）期中试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设有可积函数列 <span class="tex-math">f_n</span> 和 <span class="tex-math">f</span>，满足 <span class="tex-math">\int_0^1 |f_n(x) - f(x)| \le \frac{1}{n^2}</span>（原文如此），<span class="tex-math">\forall n</span>。证明 <span class="tex-math">f_n \xrightarrow{\mathrm{a.e.}} f</span>。</p>
+<p>设有可积函数列 <span class="tex-math">f_n</span> 和 <span class="tex-math">f</span>，满足 <span class="tex-math">\int_0^1 |f_n(x) - f(x)| \le \frac{1}{n^2}</span><span class="exam-errata">（勘误：积分漏写 <span class="tex-math">\mathrm{d}x</span>）</span>，<span class="tex-math">\forall n</span>。证明 <span class="tex-math">f_n \xrightarrow{\mathrm{a.e.}} f</span>。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -42,7 +42,7 @@ title: "2020 年春季学期实分析（H）期中试卷"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f : [0.1] \to [-1,1]</span>（原文如此）满足：<span class="tex-math">\forall n</span>，<span class="tex-math">\forall x_1, x_2, \dots, x_n \in [0,1]</span> 都有 <span class="tex-math">\left|\sum_{k=1}^n f(x_k)\right| \le 1</span>。证明：<span class="tex-math">f = 0\ \mathrm{a.e.}</span></p>
+<p>设 <span class="tex-math">f : [0,1] \to [-1,1]</span> 满足：<span class="tex-math">\forall n</span>，<span class="tex-math">\forall x_1, x_2, \dots, x_n \in [0,1]</span> 都有 <span class="tex-math">\left|\sum_{k=1}^n f(x_k)\right| \le 1</span>。证明：<span class="tex-math">f = 0\ \mathrm{a.e.}</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

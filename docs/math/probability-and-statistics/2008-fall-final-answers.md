@@ -6,7 +6,7 @@ title: "2008 年秋季学期概率论与数理统计期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2008-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2008-fall-final-with-answers) · [下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2008-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2008-fall-final/2008-fall-final.tex)
+[试题](/math/probability-and-statistics/2008-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2008-fall-final-with-answers) · [下载 PDF（46 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2008-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2008-fall-final/2008-fall-final.tex)
 
 </div>
 
@@ -42,7 +42,7 @@ title: "2008 年秋季学期概率论与数理统计期末试卷参考解答"
 </dd>
 <dt><span>（6）</span></dt>
 <dd>
-<p>a（原文如此）</p>
+<p>a<span class="exam-errata">（勘误：原答案疑误或识别错位，正确答案为 <span class="tex-math">-1</span>）</span></p>
 </dd>
 <dt><span>（7）</span></dt>
 <dd>
@@ -76,7 +76,7 @@ title: "2008 年秋季学期概率论与数理统计期末试卷参考解答"
 </dd>
 <dt><span>（3）</span></dt>
 <dd>
-<p><span class="tex-math">\mathrm{Var}(\tilde\theta_1)=\dfrac1n\theta^2</span>（原文如此），<span class="tex-math">\mathrm{Var}(\tilde\theta_2)=\dfrac{1}{n(n+1)}\theta^2</span>（原文如此）</p>
+<p><span class="tex-math">\mathrm{Var}(\tilde\theta_1)=\dfrac1n\theta^2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{1}{3n}\theta^2</span>）</span>，<span class="tex-math">\mathrm{Var}(\tilde\theta_2)=\dfrac{1}{n(n+1)}\theta^2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{1}{n(n+2)}\theta^2</span>）</span></p>
 </dd>
 </dl>
 <p>六、</p>

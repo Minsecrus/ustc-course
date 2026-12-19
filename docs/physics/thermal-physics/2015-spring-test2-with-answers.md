@@ -6,7 +6,7 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/2015-spring-test2) / [答案](/physics/thermal-physics/2015-spring-test2-answers) / **试题+答案** · [下载 PDF（139 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2015-spring-test2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2015-spring-test2/2015-spring-test2.tex)
+[试题](/physics/thermal-physics/2015-spring-test2) / [答案](/physics/thermal-physics/2015-spring-test2-answers) / **试题+答案** · [下载 PDF（150 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2015-spring-test2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2015-spring-test2/2015-spring-test2.tex)
 
 </div>
 
@@ -68,7 +68,7 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 </dd>
 <dt><span>1.8</span></dt>
 <dd>
-<p>某一不可逆热机经过一个循环，按照克劳修斯等式（原文如此），其从外界热源吸收的热量与外界热源的温度之比的总和一定小于零。若将该热机进行反向循环，则仍按照 Clausius 不等式，相应热温比的总和 （）<br />
+<p>某一不可逆热机经过一个循环，按照克劳修斯等式<span class="exam-errata">（勘误：应为“克劳修斯不等式”）</span>，其从外界热源吸收的热量与外界热源的温度之比的总和一定小于零。若将该热机进行反向循环，则仍按照 Clausius 不等式，相应热温比的总和 （）<br />
 (A) 大于零，表明与 Clausius 不等式矛盾；<br />
 (B) 大于零，不表明与 Clausius 不等式矛盾；<br />
 (C) 小于零，但该循环的不可逆部分吸热、温度与反向循环不完全相同；<br />
@@ -83,7 +83,7 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 <dt><span>1.10</span></dt>
 <dd>
 <p>van der Waals 气体经过绝热自由膨胀，则关于其内能 <span class="tex-math">U</span> 与熵 <span class="tex-math">S</span> 的变化，下面哪一个正确？ （）</p>
-<p><strong>【解答】</strong> A（原文如此）</p>
+<p><strong>【解答】</strong> A<span class="exam-errata">（勘误：绝热自由膨胀 <span class="tex-math">\Delta U=0</span>、<span class="tex-math">\Delta S&gt;0</span>，应为 D）</span></p>
 </dd>
 <dt><span>1.11</span></dt>
 <dd>
@@ -92,7 +92,7 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 </dd>
 <dt><span>1.12</span></dt>
 <dd>
-<p>密封容器中装有含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 两种铀同位素的的（原文如此）六氟化铀（UF<span class="tex-math">_6</span>）混合气体处于平衡态，温度为 <span class="tex-math">T</span>。含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的六氟化铀分子质量分别记为 <span class="tex-math">m_1</span>、<span class="tex-math">m_2</span>。现在容器壁上开一个小孔，使得混合气体通过该小孔泻出，并将泻出气体设法收集到另一个初始为真空的容器中。流出混合气体的容器保持温度 <span class="tex-math">T</span> 不变，则收集泻流气体的容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比与原容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比的比值为 （）</p>
+<p>密封容器中装有含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 两种铀同位素的六氟化铀（UF<span class="tex-math">_6</span>）混合气体处于平衡态，温度为 <span class="tex-math">T</span>。含 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的六氟化铀分子质量分别记为 <span class="tex-math">m_1</span>、<span class="tex-math">m_2</span>。现在容器壁上开一个小孔，使得混合气体通过该小孔泻出，并将泻出气体设法收集到另一个初始为真空的容器中。流出混合气体的容器保持温度 <span class="tex-math">T</span> 不变，则收集泻流气体的容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比与原容器中 <span class="tex-math">^{235}</span>U、<span class="tex-math">^{238}</span>U 的丰度比的比值为 （）</p>
 <p><strong>【解答】</strong> D</p>
 </dd>
 <dt><span>1.13</span></dt>
@@ -126,9 +126,9 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 <div class="exam-body" v-pre>
 <p>热机经历一个循环，在该循环中与多个热源交换热量，在热机从其中吸取热量的热源中，最高温度为 <span class="tex-math">T_1</span>；在热机从其中放出热量的热源中，最低温度为 <span class="tex-math">T_2</span>。则该热机的效率不超过 <span class="tex-math">1-\dfrac{T_2}{T_1}</span>。(1) 请根据 Clausius 不等式给出证明；(2) 请借助温-熵图给出证明。</p>
 <p><strong>【解答】</strong> (1) 根据 Clausius 不等式，热机经历一个循环， <span class="tex-math tex-display">\sum_i \frac{Q_i}{T_i}\le 0 \tag{1}</span> 其中 <span class="tex-math">Q_i</span> 为热机从温度为 <span class="tex-math">T_i</span> 的热源吸收的热量（吸热时 <span class="tex-math">Q_i</span> 为正，放热时 <span class="tex-math">Q_i</span> 负）。若设 <span class="tex-math">Q_j</span> 为热机从温度为 <span class="tex-math">T_j</span> 的热源吸收的热量，<span class="tex-math">Q_k</span> 为热机从温度为 <span class="tex-math">T_k</span> 的热源放出的热量，<span class="tex-math">Q_j</span>、<span class="tex-math">Q_k</span> 都为正，则上式可以改写为 <span class="tex-math tex-display">\sum_j \frac{Q_{1j}}{T_j}\le \sum_k \frac{Q_{2k}}{T_k} \tag{2}</span></p>
-<p>按题意，在热机从其中吸取热量的热源中，最高温度为 <span class="tex-math">T_1</span>；在热机从其中放出热量的热源中，最低温度为 <span class="tex-math">T_2</span>。也就是 <span class="tex-math">T_j\le T_1</span>，<span class="tex-math">T_2\le T_k</span>，这样 <span class="tex-math tex-display">\frac{1}{T_1}\sum_j Q_{1j}\le \sum_j\frac{Q_{1j}}{T_j}\le\sum_k\frac{Q_{2k}}{T_k}\le\frac{1}{T_2}\sum_k Q_k \tag{3}</span> 也就有 <span class="tex-math tex-display">\frac{\sum\limits_j Q_{1j}}{\sum\limits_k Q_{2k}}\ge\frac{T_2}{T_1} \tag{4}</span> （原文如此）</p>
-<p>按热力学第一定律，热机在该循环中对外所做的功为 <span class="tex-math tex-display">W'=\sum_j Q_{1j}-\sum_k Q_{2k} \tag{5}</span> 则热机效率满足 <span class="tex-math tex-display">\eta=\frac{W'}{\sum\limits_j Q_{1j}}=1-\frac{\sum\limits_j Q_{1j}}{\sum\limits_k Q_{2k}}\le 1-\frac{T_2}{T_1} \tag{6}</span> （原文如此）</p>
-<p>(2) 考虑任意一个可逆的循环，在温熵图上可由如图[图暂略]（原文如此）的封闭曲线 C 表示。设曲线 C 上最高温度为 <span class="tex-math">T_1</span>，最低温度为 <span class="tex-math">T_2</span>，与 <span class="tex-math">T_1</span>、<span class="tex-math">T_2</span> 等温线的交点（切点）分别为 a、c；设曲线 C 上熵最小值为 <span class="tex-math">S_1</span>，熵最大值为 <span class="tex-math">S_2</span>，与 <span class="tex-math">S_1</span>、<span class="tex-math">S_2</span> 等熵线的交点（切点）分别为 d、b。</p>
+<p>按题意，在热机从其中吸取热量的热源中，最高温度为 <span class="tex-math">T_1</span>；在热机从其中放出热量的热源中，最低温度为 <span class="tex-math">T_2</span>。也就是 <span class="tex-math">T_j\le T_1</span>，<span class="tex-math">T_2\le T_k</span>，这样 <span class="tex-math tex-display">\frac{1}{T_1}\sum_j Q_{1j}\le \sum_j\frac{Q_{1j}}{T_j}\le\sum_k\frac{Q_{2k}}{T_k}\le\frac{1}{T_2}\sum_k Q_k \tag{3}</span> 也就有 <span class="tex-math tex-display">\frac{\sum\limits_j Q_{1j}}{\sum\limits_k Q_{2k}}\ge\frac{T_2}{T_1} \tag{4}</span> <span class="exam-errata">（勘误：由 (3) 应得 <span class="tex-math">\frac{\sum_k Q_{2k}}{\sum_j Q_{1j}}\ge\frac{T_2}{T_1}</span>；且 (3) 最右端 <span class="tex-math">Q_k</span> 应为 <span class="tex-math">Q_{2k}</span>）</span></p>
+<p>按热力学第一定律，热机在该循环中对外所做的功为 <span class="tex-math tex-display">W'=\sum_j Q_{1j}-\sum_k Q_{2k} \tag{5}</span> 则热机效率满足 <span class="tex-math tex-display">\eta=\frac{W'}{\sum\limits_j Q_{1j}}=1-\frac{\sum\limits_j Q_{1j}}{\sum\limits_k Q_{2k}}\le 1-\frac{T_2}{T_1} \tag{6}</span> <span class="exam-errata">（勘误：中间项分式倒置，应为 <span class="tex-math">1-\frac{\sum_k Q_{2k}}{\sum_j Q_{1j}}</span>）</span></p>
+<p>(2) 考虑任意一个可逆的循环，在温熵图上可由如图[图暂略]<span class="exam-note">（注：原解答此处缺图）</span>的封闭曲线 C 表示。设曲线 C 上最高温度为 <span class="tex-math">T_1</span>，最低温度为 <span class="tex-math">T_2</span>，与 <span class="tex-math">T_1</span>、<span class="tex-math">T_2</span> 等温线的交点（切点）分别为 a、c；设曲线 C 上熵最小值为 <span class="tex-math">S_1</span>，熵最大值为 <span class="tex-math">S_2</span>，与 <span class="tex-math">S_1</span>、<span class="tex-math">S_2</span> 等熵线的交点（切点）分别为 d、b。</p>
 <p>这个循环中封闭曲线 C 上相应的 dab 段为吸热，吸热 <span class="tex-math">Q_1</span> 为该曲线到 <span class="tex-math">S</span> 轴所围的面积 <span class="tex-math">A_1</span>，而封闭曲线 C 上相应的 bcd 段为放热，放热 <span class="tex-math">Q_2</span> 为该曲线到 <span class="tex-math">S</span> 轴所围的面积 <span class="tex-math">A_2</span>。这样封闭曲线 C 循环的效率为 <span class="tex-math tex-display">\eta=\frac{Q_1-Q_2}{Q_1}=1-\frac{Q_2}{Q_1}=1-\frac{A_2}{A_1} \tag{7}</span> 从图中看出， <span class="tex-math tex-display">A_2\ge T_2\left(S_2-S_1\right),\quad A_1\le T_1\left(S_2-S_1\right) \tag{8}</span> 这样 <span class="tex-math tex-display">\eta=1-\frac{A_2}{A_1}\le 1-\frac{T_2\left(S_2-S_1\right)}{T_1\left(S_2-S_1\right)}=1-\frac{T_2}{T_1} \tag{9}</span> 也就是 <span class="tex-math tex-display">\eta\le 1-\frac{T_2}{T_1} \tag{10}</span></p>
 <p>对于不可逆循环，把循环用等熵线划分，每个区间足够小而使得热机从其中吸取热量的热源中以及从其中放出热量的热源的温度 <span class="tex-math">T_{1j}</span>、<span class="tex-math">T_{2k}</span> 都是恒定，即对于该小分区相应的微循环，由高温 <span class="tex-math">T_{1j}</span> 与低温 <span class="tex-math">T_{2k}</span> 两个微过程（不一定可逆）和两条绝热线对应的绝热过程（可逆）组成，而热机的整个循环等价地看作由全体这样的微循环总的合成结果。对于不可逆循环，存在某个（或者某些）微循环，其中的高温 <span class="tex-math">T_{1j}</span> 微过程或低温 <span class="tex-math">T_{2k}</span> 微过程不可逆，按 Carnot 定理，该微循环的效率一定小于同样的高温 <span class="tex-math">T_{1j}</span> 或低温 <span class="tex-math">T_{2k}</span> 可逆的微过程加上绝热线的可逆微过程组成的微循环（微 Carnot 循环）的效率。因而整个循环效率小于可逆循环的效率，因此对于不可逆循环必有 <span class="tex-math tex-display">\eta&lt;1-\frac{T_2}{T_1} \tag{11}</span></p>
 <p>[说明] 本题第 (2) 小题是作业题，同学们都做过。然而大家卷子上做的都不完全，看不到有对不可逆循环的情形加以正确讨论的，缺少这一讨论，对解题来说就是存在漏洞。本题的答题情况反映了同学平时作业存在不足，平时作业存在漏洞，一直带到考试当中。</p>
@@ -163,7 +163,7 @@ title: "2015 年春季学期热学第二次测验试卷及参考解答"
 <p>(1) 请导出此时离地面高度 <span class="tex-math">z</span> 处的压强、分子数密度的表达式；</p>
 <p>(2) 检验所得结果在 <span class="tex-math">\alpha\to 0</span> 即为 Boltzmann 分布所给相应结果；</p>
 <p>(3) 取 <span class="tex-math">z=2000\,\mathrm{m}</span>，计算第 (1) 小题所得结果相对 Boltzmann 分布结果修正的百分比。</p>
-<p><strong>【解答】</strong> (1) 考虑气体中底为面元 <span class="tex-math">\Delta S</span>、棱沿 <span class="tex-math">z</span> 方向、高为 <span class="tex-math">\Delta z</span> 的气体薄柱体，该薄柱体沿 <span class="tex-math">z</span> 方向受力平衡给出 <span class="tex-math tex-display">-p\left(z+\Delta z\right)\Delta S-p\left(z\right)\Delta S+nmg\Delta S\Delta z=0 \tag{1}</span> （原文如此）</p>
+<p><strong>【解答】</strong> (1) 考虑气体中底为面元 <span class="tex-math">\Delta S</span>、棱沿 <span class="tex-math">z</span> 方向、高为 <span class="tex-math">\Delta z</span> 的气体薄柱体，该薄柱体沿 <span class="tex-math">z</span> 方向受力平衡给出 <span class="tex-math tex-display">-p\left(z+\Delta z\right)\Delta S-p\left(z\right)\Delta S+nmg\Delta S\Delta z=0 \tag{1}</span> <span class="exam-errata">（勘误：按 (2) 及受力方向，应为 <span class="tex-math">-p(z+\Delta z)\Delta S+p(z)\Delta S-nmg\Delta S\Delta z=0</span>）</span></p>
 <p>左边最后一项中取该薄柱体中总数为 <span class="tex-math">n\Delta S\Delta z</span> 的粒子受力全部相同。这样 <span class="tex-math tex-display">-p\left(z+\Delta z\right)+p\left(z\right)=nmg\Delta z \tag{2}</span> 理想气体状态方程 <span class="tex-math">p=nkT</span>，得 <span class="tex-math tex-display">\frac{\mathrm{d}p}{p}=-\frac{mg}{kT}\mathrm{d}z=-\frac{\mu g}{R\left(T_0-\alpha z\right)}\mathrm{d}z \tag{3}</span> 对此式两边进行积分给出 <span class="tex-math tex-display">\ln\frac{p}{p_0}=\frac{\mu g}{R\alpha}\ln\frac{\left(T_0-\alpha z\right)}{T_0} \tag{4}</span> 其中 <span class="tex-math">p_0</span> 为地面附近的大气压强。离地面高度 <span class="tex-math">z</span> 处的压强 <span class="tex-math tex-display">p=p_0\mathrm{e}^{\frac{\mu g}{R\alpha}\ln\left(1-\frac{\alpha z}{T_0}\right)}=p_0\left(1-\frac{\alpha z}{T_0}\right)^{\frac{\mu g}{R\alpha}} \tag{5}</span> 由理想气体状态方程 <span class="tex-math">p=nkT</span>，得分子数密度 <span class="tex-math tex-display">n=\frac{p}{kT}=\frac{p_0}{k\left(T_0-\alpha z\right)}\left(1-\frac{\alpha z}{T_0}\right)^{\frac{\mu g}{R\alpha}}=n_0\left(1-\frac{\alpha z}{T_0}\right)^{\frac{\mu g}{R\alpha}-1} \tag{6}</span></p>
 <p>(2) <span class="tex-math">\alpha\to 0</span>，由 L’Hôpital 法则 <span class="tex-math tex-display">\ln\frac{p}{p_0}=\lim_{\alpha\to 0}\frac{\mu g}{R\alpha}\ln\frac{\left(T_0-\alpha z\right)}{T_0}=-\frac{\mu g}{RT_0}z=-\frac{mg}{kT_0}z \tag{7}</span> 即给出（结合理想气体状态方程 <span class="tex-math">p=nkT</span>） <span class="tex-math tex-display">p_B=p_0\mathrm{e}^{-\frac{mg}{kT_0}z},\quad n_B=n_0\mathrm{e}^{-\frac{mg}{kT_0}z} \tag{8}</span> 此即 Boltzmann 分布所给结果。</p>
 <p>(3) 按题设取 <span class="tex-math">z=2000\,\mathrm{m}</span>，再取 <span class="tex-math">T_0=300\,\mathrm{K}</span> 计算得 <span class="tex-math tex-display">p=0.793p_0,\quad p_B=0.797p_0;\qquad n=0.826n_0,\quad n_B=0.797n_0 \tag{9}</span> 对于压强其相对误差为 0.47%，基本可以忽略。对于分子数密度其相对误差为 3.6%。</p>

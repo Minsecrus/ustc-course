@@ -6,7 +6,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-2-with-answers) · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex)
+**试题** / [答案](/physics/atomic-physics/2016-spring-final-2-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-2-with-answers) · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final-2/2016-spring-final-2.tex)
 
 </div>
 
@@ -127,7 +127,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）"
 </tr>
 </tbody>
 </table>
-<p>（选项中的 <span class="tex-math">h</span> 原卷如此印刷，应为 <span class="tex-math">\hbar</span>，原文如此）</p>
+<p><span class="exam-errata">（勘误：选项中的 <span class="tex-math">h</span> 原卷如此印刷，应为 <span class="tex-math">\hbar</span>）</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>
@@ -198,7 +198,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>黑体在加热过程中，其辐射本领最大的波长，由 0.60 <span class="tex-math">\mu</span>m 变成了了（原文如此）0.40 <span class="tex-math">\mu</span>m．则总辐射本领增加了</p>
+<p>黑体在加热过程中，其辐射本领最大的波长，由 0.60 <span class="tex-math">\mu</span>m 变成了 0.40 <span class="tex-math">\mu</span>m．则总辐射本领增加了</p>
 <hr />
 <p>height -1.6pt depth 2pt倍．</p>
 </dd>
@@ -253,7 +253,7 @@ title: "2016 年春季学期原子物理期末试卷（第二套）"
 <p><span class="tex-math">\hbar c=197.3\,\mathrm{MeV\cdot fm}</span><span class="tex-math">hc=1.24\times10^{-6}\,\mathrm{m\cdot eV}</span></p>
 <p>真空磁导率 <span class="tex-math">\mu_0=4\pi\times10^{-7}\,\mathrm{N\cdot A^{-2}}</span>真空介电常数 <span class="tex-math">\varepsilon_0=8.85\times10^{-12}\,\mathrm{C^2\cdot J^{-1}\cdot m^{-1}}</span></p>
 <p>阿伏伽德罗常数 <span class="tex-math">N_A=6.022\times10^{23}\,\mathrm{mol^{-1}}</span>玻尔兹曼常数 <span class="tex-math">k=8.62\times10^{-5}\,\mathrm{eV\cdot K^{-1}}</span></p>
-<p>电荷单位 <span class="tex-math">e=1.602\times10^{-19}\,\mathrm{C}</span>原子单位 <span class="tex-math">1\,\mathrm{u}=1.66\times10^{27}\,\mathrm{kg}</span>（原文如此）<span class="tex-math">=931.5\,\mathrm{MeV}/c^2</span></p>
+<p>电荷单位 <span class="tex-math">e=1.602\times10^{-19}\,\mathrm{C}</span>原子单位 <span class="tex-math">1\,\mathrm{u}=1.66\times10^{27}\,\mathrm{kg}=931.5\,\mathrm{MeV}/c^2</span><span class="exam-errata">（勘误：指数漏负号，应为 <span class="tex-math">1.66\times10^{-27}\,\mathrm{kg}</span>）</span></p>
 <p>电子质量 <span class="tex-math">m_e=0.511\,\mathrm{MeV}/c^2=9.11\times10^{-31}\,\mathrm{kg}</span></p>
 <p>电子的经典半径 <span class="tex-math">r_e=e^2/(4\pi\varepsilon_0m_ec^2)=2.818\times10^{-15}\,\mathrm{m}</span></p>
 <p>精细结构常数 <span class="tex-math">\alpha=e^2/(4\pi\varepsilon_0\hbar c)\approx1/137.036</span></p>

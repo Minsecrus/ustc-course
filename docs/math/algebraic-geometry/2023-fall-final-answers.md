@@ -6,7 +6,7 @@ title: "2023 年秋季学期代数几何初步期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/algebraic-geometry/2023-fall-final) / **答案** / [试题+答案](/math/algebraic-geometry/2023-fall-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-geometry/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-geometry/latex/2023-fall-final/2023-fall-final.tex)
+[试题](/math/algebraic-geometry/2023-fall-final) / **答案** / [试题+答案](/math/algebraic-geometry/2023-fall-final-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-geometry/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-geometry/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -73,7 +73,7 @@ X&amp;=V(x^2-yz,\ xz-xw)\\
 &amp;=V(x^2-yz,\ x)\cup V(x^2-yz,\ z-w)\\
 &amp;=V(yz,\ x)\cup V(x^2-yz,\ z-w)\\
 &amp;=V(x,y)\cup V(x,z)\cup V(x^2-yz,\ z-w).
-\end{align*}</span> 记 <span class="tex-math tex-display">X_1=V(x,y)\cong\mathbb{P}^1,\qquad X_1=V(x,z)\cong\mathbb{P}^1\text{（原文如此）},\qquad X_3=V(x^2-yz,\ z-w).</span> 显然 <span class="tex-math">X_1,X_2</span> 都是不可约的且是光滑的。下面证明 <span class="tex-math">X_3\cong\mathbb{P}^1</span>，从而 <span class="tex-math">X_3</span> 也是光滑不可约的。</p>
+\end{align*}</span> 记 <span class="tex-math tex-display">X_1=V(x,y)\cong\mathbb{P}^1,\qquad X_1=V(x,z)\cong\mathbb{P}^1,\qquad X_3=V(x^2-yz,\ z-w).</span> <span class="exam-errata">（勘误：中间 <span class="tex-math">X_1=V(x,z)</span> 应为 <span class="tex-math">X_2=V(x,z)</span>）</span> 显然 <span class="tex-math">X_1,X_2</span> 都是不可约的且是光滑的。下面证明 <span class="tex-math">X_3\cong\mathbb{P}^1</span>，从而 <span class="tex-math">X_3</span> 也是光滑不可约的。</p>
 <p>实际上，考虑 <span class="tex-math">X_3'=V(x^2-yz)\subset\mathbb{P}^2</span>，以及态射 <span class="tex-math tex-display">\phi': X_3'\to X_3,\qquad [x,y,z]\mapsto[x,y,z,z].</span> 则 <span class="tex-math">\phi'</span> 是同构，其逆态射为 <span class="tex-math tex-display">(\phi')^{-1}: X_3\to X_3',\qquad [x,y,z,w]\to[x,y,z].</span> 再考虑态射 <span class="tex-math tex-display">\phi'': \mathbb{P}^1\to X_3',\qquad [s,t]\mapsto[st,s^2,t^2].</span> 则 <span class="tex-math">\phi''</span> 也是同构，其逆态射为 <span class="tex-math tex-display">(\phi'')^{-1}: X_3'\to\mathbb{P}^1,\qquad
 (\phi'')^{-1}([x,y,z])=\begin{cases}[y,x], &amp; \text{若 } y\ne 0;\\ [x,z], &amp; \text{若 } z\ne 0.\end{cases}</span> 显然，<span class="tex-math">X_1,X_2,X_3</span> 两两互不包含。因此，有</p>
 <dl class="exam-list">
@@ -102,7 +102,7 @@ X&amp;=V(x^2-yz,\ xz-xw)\\
 </dd>
 <dt><span>(ii)</span></dt>
 <dd>
-<p>此题 5 分。结果正确得得（原文如此）5 分，结果错误的得 0 分。但结果正确过程特别荒谬的，得 2 分。</p>
+<p>此题 5 分。结果正确得 5 分，结果错误的得 0 分。但结果正确过程特别荒谬的，得 2 分。</p>
 </dd>
 <dt><span>(iii)</span></dt>
 <dd>

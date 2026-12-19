@@ -6,7 +6,7 @@ title: "2017 年春季学期热力学与统计物理（A）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2017-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2017-spring-midterm/2017-spring-midterm.tex)
+[下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2017-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2017 年春季学期热力学与统计物理（A）期中试卷"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>气体中的声速 <span class="tex-math">C^2=1/(\rho\kappa_S)</span>，其中 <span class="tex-math">\rho=M/V</span> 是气体质量密度，<span class="tex-math">\kappa_s=-\frac{1}{V}\bigl(\frac{\partial P}{\partial V}\bigr)_S</span>（原文如此）是绝热压缩系数。在低压下，一摩尔某气体的状态方程可以用如下方程近似： <span class="tex-math tex-display">\frac{pV}{RT}=1+\frac{B}{V}</span> 其中 <span class="tex-math">p</span>，<span class="tex-math">V</span> 分别是压强和体积，<span class="tex-math">R</span> 是理想气体常数，维理系数 <span class="tex-math">B</span> 是温度 <span class="tex-math">T</span> 的函数，由分子间的相互作用决定。已知压强为零时，该气体的等压热容 <span class="tex-math">C_p^0</span> 为和温度无关的常数。</p>
+<p>气体中的声速 <span class="tex-math">C^2=1/(\rho\kappa_S)</span>，其中 <span class="tex-math">\rho=M/V</span> 是气体质量密度，<span class="tex-math">\kappa_s=-\frac{1}{V}\bigl(\frac{\partial P}{\partial V}\bigr)_S</span><span class="exam-errata">（勘误：偏导数分子分母颠倒，应为 <span class="tex-math">\kappa_S=-\frac{1}{V}\bigl(\frac{\partial V}{\partial P}\bigr)_S</span>）</span> 是绝热压缩系数。在低压下，一摩尔某气体的状态方程可以用如下方程近似： <span class="tex-math tex-display">\frac{pV}{RT}=1+\frac{B}{V}</span> 其中 <span class="tex-math">p</span>，<span class="tex-math">V</span> 分别是压强和体积，<span class="tex-math">R</span> 是理想气体常数，维理系数 <span class="tex-math">B</span> 是温度 <span class="tex-math">T</span> 的函数，由分子间的相互作用决定。已知压强为零时，该气体的等压热容 <span class="tex-math">C_p^0</span> 为和温度无关的常数。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
@@ -68,7 +68,7 @@ title: "2017 年春季学期热力学与统计物理（A）期中试卷"
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p><span class="tex-math">N_1</span> 物质 1（原文如此）和 <span class="tex-math">N_2</span> 摩尔物质 2 混合后系统的 Gibbs 自由能变为 <span class="tex-math tex-display">G(T,p,N_1,N_2)=N[x_1g_1+x_2g_2+x_1x_2(a+b/T)],</span> 其中 <span class="tex-math">g_i=\mu_i^0(T,p)+RT\ln x_i</span>，<span class="tex-math">\mu_i^0(T,p)</span> 是纯净的第 <span class="tex-math">i</span> 种物质的化学势，<span class="tex-math">x_i=N_i/N</span> 是混合物中第 <span class="tex-math">i</span> 种物质的摩尔含量，<span class="tex-math">N=N_1+N_2</span> 是总摩尔数，<span class="tex-math">a</span> 和 <span class="tex-math">b</span> 是常数。</p>
+<p><span class="tex-math">N_1</span> 摩尔物质 1 和 <span class="tex-math">N_2</span> 摩尔物质 2 混合后系统的 Gibbs 自由能变为 <span class="tex-math tex-display">G(T,p,N_1,N_2)=N[x_1g_1+x_2g_2+x_1x_2(a+b/T)],</span> 其中 <span class="tex-math">g_i=\mu_i^0(T,p)+RT\ln x_i</span>，<span class="tex-math">\mu_i^0(T,p)</span> 是纯净的第 <span class="tex-math">i</span> 种物质的化学势，<span class="tex-math">x_i=N_i/N</span> 是混合物中第 <span class="tex-math">i</span> 种物质的摩尔含量，<span class="tex-math">N=N_1+N_2</span> 是总摩尔数，<span class="tex-math">a</span> 和 <span class="tex-math">b</span> 是常数。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>

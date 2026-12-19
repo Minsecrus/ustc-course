@@ -6,7 +6,7 @@ title: "2019 年春季学期数学分析 B2 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2019-spring-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2019-spring-midterm-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-midterm/2019-spring-midterm.tex)
+[试题](/math/mathematical-analysis-b2/2019-spring-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2019-spring-midterm-with-answers) · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2019-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2019-spring-midterm/2019-spring-midterm.tex)
 
 </div>
 
@@ -21,7 +21,7 @@ title: "2019 年春季学期数学分析 B2 期中试卷参考解答"
 <dt><span>2.</span></dt>
 <dd>
 <p>不在一个平面上。直接在曲线上找到 4 个点，证明这 4 个点不在一个平面上即可。</p>
-<p>考虑一个旋转 <span class="tex-math">y=\frac1{\sqrt2}(u+v)</span> 和 <span class="tex-math">z=\frac1{\sqrt2}(u-v)</span>。则 <span class="tex-math">y^2+z^2=u^2+v^2</span>。原方程变为 <span class="tex-math tex-display">\begin{cases}x=\frac12(u^2-v^2)\\x^2+u^2+v^2=2.\end{cases}</span> 将 <span class="tex-math">v=0</span> 代入，得 <span class="tex-math">2x=u^2</span> 和 <span class="tex-math">x^2+u^2=2</span>，解 <span class="tex-math">x^2+2x+1=3</span> 得 <span class="tex-math tex-display">x=-1\pm\sqrt3.</span> 舍去负值。得两个点 <span class="tex-math tex-display">(x,u,v)=\big(1+\sqrt3,\pm\sqrt{2\sqrt3-2},0\big).</span> （原文如此，<span class="tex-math">x</span> 坐标应为 <span class="tex-math">-1+\sqrt3</span>。）</p>
+<p>考虑一个旋转 <span class="tex-math">y=\frac1{\sqrt2}(u+v)</span> 和 <span class="tex-math">z=\frac1{\sqrt2}(u-v)</span>。则 <span class="tex-math">y^2+z^2=u^2+v^2</span>。原方程变为 <span class="tex-math tex-display">\begin{cases}x=\frac12(u^2-v^2)\\x^2+u^2+v^2=2.\end{cases}</span> 将 <span class="tex-math">v=0</span> 代入，得 <span class="tex-math">2x=u^2</span> 和 <span class="tex-math">x^2+u^2=2</span>，解 <span class="tex-math">x^2+2x+1=3</span> 得 <span class="tex-math tex-display">x=-1\pm\sqrt3.</span> 舍去负值。得两个点 <span class="tex-math tex-display">(x,u,v)=\big(1+\sqrt3,\pm\sqrt{2\sqrt3-2},0\big).</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">x</span> 坐标应为 <span class="tex-math">-1+\sqrt3</span>）</span></p>
 <p>类似的，将 <span class="tex-math">u=0</span> 代入。找到另外两个点， <span class="tex-math tex-display">(x,u,v)=\big(1-\sqrt3,0,\pm\sqrt{2\sqrt3-2}\big).</span> 可以直接验证它们是不共面的。</p>
 </dd>
 <dt><span>3.</span></dt>
@@ -31,7 +31,7 @@ title: "2019 年春季学期数学分析 B2 期中试卷参考解答"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>计算得 <span class="tex-math tex-display">\begin{cases}\dfrac{\partial f}{\partial x}=2x+y^2+1\\[2mm]\dfrac{\partial f}{\partial y}=2xy.\end{cases}</span> （原文如此，应为 <span class="tex-math">\frac{\partial f}{\partial x}=2x+y^2-1</span>。）求解得到区域中的驻点三个：</p>
+<p>计算得 <span class="tex-math tex-display">\begin{cases}\dfrac{\partial f}{\partial x}=2x+y^2+1\\[2mm]\dfrac{\partial f}{\partial y}=2xy.\end{cases}</span> <span class="exam-errata">（勘误：上式应为 <span class="tex-math">\frac{\partial f}{\partial x}=2x+y^2-1</span>）</span>求解得到区域中的驻点三个：</p>
 <p>点 <span class="tex-math">(0,\pm1)</span>，对应函数值 <span class="tex-math">f(0,\pm1)=0</span>；</p>
 <p>点 <span class="tex-math">(1/2,0)</span>，对应函数值 <span class="tex-math">f(1/2,0)=-1/4</span>。</p>
 <p>研究边界。将 <span class="tex-math">y^2=2-x^2</span> 代入，可得一元函数（定义在 <span class="tex-math">[-2,2]</span>） <span class="tex-math tex-display">\varphi(x)=-x^3+x^2+x.</span> 解 <span class="tex-math">\varphi'(x)=-3x^2+2x+1=0</span> 得 <span class="tex-math">x=1</span> 或 <span class="tex-math">x=-1/3</span>。</p>
@@ -57,7 +57,7 @@ f(x,y+h)&amp;=f(x,y)+b(x,y)h+O(h^{3/2}).
 <dt><span>6.</span></dt>
 <dd>
 <p>考虑线性变换 <span class="tex-math">x=\sqrt2u</span>，<span class="tex-math">y=\sqrt3v</span>，<span class="tex-math">z=2w</span>。问题变成求单位球，被平面 <span class="tex-math tex-display">\sqrt2u+\sqrt3v+2w=1</span> 分割得到的两块中体积较小的一块的体积。然后乘以倍数 <span class="tex-math">2\sqrt6</span>。</p>
-<p>求原点到上述平面的距离，由公式得 <span class="tex-math tex-display">d=\frac1{\sqrt{2+3+4}}=\frac13.</span> 较小的一块是半径为 1，高为 <span class="tex-math">2/3</span> 的球缺。直接用体积公式 <span class="tex-math tex-display">\widetilde V=\pi H^2(R-H/3)=\pi\frac49\left(1-\frac29\right)=\frac{28}{81}\pi.</span> 最终答案 <span class="tex-math tex-display">V=\frac{56}{81}\sqrt6.</span> （原文如此，漏写因子 <span class="tex-math">\pi</span>，应为 <span class="tex-math">V=\frac{56}{81}\sqrt6\,\pi</span>。）</p>
+<p>求原点到上述平面的距离，由公式得 <span class="tex-math tex-display">d=\frac1{\sqrt{2+3+4}}=\frac13.</span> 较小的一块是半径为 1，高为 <span class="tex-math">2/3</span> 的球缺。直接用体积公式 <span class="tex-math tex-display">\widetilde V=\pi H^2(R-H/3)=\pi\frac49\left(1-\frac29\right)=\frac{28}{81}\pi.</span> 最终答案 <span class="tex-math tex-display">V=\frac{56}{81}\sqrt6.</span> <span class="exam-errata">（勘误：上式漏写因子 <span class="tex-math">\pi</span>，应为 <span class="tex-math">V=\frac{56}{81}\sqrt6\,\pi</span>）</span></p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

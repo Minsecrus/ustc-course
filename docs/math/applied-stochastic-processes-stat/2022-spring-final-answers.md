@@ -6,7 +6,7 @@ title: "2022 年春季学期实用随机过程期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2022-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2022-spring-final-with-answers) · [下载 PDF（115 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2022-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2022-spring-final/2022-spring-final.tex)
+[试题](/math/applied-stochastic-processes-stat/2022-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2022-spring-final-with-answers) · [下载 PDF（122 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2022-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -29,7 +29,7 @@ title: "2022 年春季学期实用随机过程期末试卷参考解答"
     &amp;= \mathsf{E}\bigl[\mathsf{E}[(Z_i - Z_{i-1})(Z_j - Z_{j-1}) \mid Z_1, \dots, Z_i]\bigr] \\
     &amp;= \mathsf{E}\bigl[(Z_i - Z_{i-1})\,\mathsf{E}[Z_j - Z_{j-1} \mid Z_1, \dots, Z_i]\bigr] \\
     &amp;= \mathsf{E}\bigl[(Z_i - Z_{i-1})(Z_i - Z_i)\bigr] = 0.
-\end{align*}</span> （注：参考解答中写作 <span class="tex-math">\mathsf{E}[X_i] = 0</span>，当 <span class="tex-math">i = 1</span> 时虽未必有 <span class="tex-math">\mathsf{E}[Z_1] = 0</span>，但因 <span class="tex-math">j \ge 2</span> 时 <span class="tex-math">\mathsf{E}[X_j] = 0</span>，故 <span class="tex-math">\mathrm{Cov}(X_1, X_j) = \mathsf{E}[X_1 X_j] = 0</span> 仍然成立。）</p>
+\end{align*}</span> <span class="exam-note">（注：参考解答中写作 <span class="tex-math">\mathsf{E}[X_i] = 0</span>，当 <span class="tex-math">i = 1</span> 时虽未必有 <span class="tex-math">\mathsf{E}[Z_1] = 0</span>，但因 <span class="tex-math">j \ge 2</span> 时 <span class="tex-math">\mathsf{E}[X_j] = 0</span>，故 <span class="tex-math">\mathrm{Cov}(X_1, X_j) = \mathsf{E}[X_1 X_j] = 0</span> 仍然成立。）</span></p>
 <p>(6) <strong>正确</strong>。从 <span class="tex-math">0</span> 状态到达其他任意状态的平均时间为正无穷，但是到达其他状态的概率是 <span class="tex-math">1</span>。</p>
 </dd>
 <dt><span>2.</span></dt>

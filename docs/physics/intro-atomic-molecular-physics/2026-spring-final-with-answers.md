@@ -6,7 +6,7 @@ title: "2026 年春季学期现代原子与分子物理导论期末试卷及参�
 
 <div class="exam-links">
 
-[试题](/physics/intro-atomic-molecular-physics/2026-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2026-spring-final-answers) / **试题+答案** · [下载 PDF（382 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2026-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2026-spring-final/2026-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2026-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2026-spring-final-answers) / **试题+答案** · [下载 PDF（384 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2026-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 
@@ -30,7 +30,7 @@ title: "2026 年春季学期现代原子与分子物理导论期末试卷及参�
 <p>（6 分）(b) 氢原子 <span class="tex-math">2P_{1/2}</span> 态能级分裂为 <span class="tex-math">F=1</span> 和 <span class="tex-math">F=0</span> 两个态的主要物理机制是什么？</p>
 <p>（8 分）(c) 对氢原子 2P 态，超精细分裂的 A 系数正比于 <span class="tex-math">\dfrac{L(L+1)}{J(J+1)}\left\langle\dfrac{1}{r^3}\right\rangle</span>，这里，<span class="tex-math">L</span> 和 <span class="tex-math">J</span> 分别为电子的轨道角动量和总角动量。求氢原子 <span class="tex-math">2P_{3/2}</span> 超精细分裂和 <span class="tex-math">2P_{1/2}</span> 态超精细分裂的比值是多少？</p>
 <p><strong>【解答】</strong> (a) 氢原子 2P 态分裂成 <span class="tex-math">2P_{3/2}</span> 和 <span class="tex-math">2P_{1/2}</span> 态是精细分裂，它产生的主要物理机制是自旋-轨道耦合（或者核绕电子相对运动产生的磁场与电子角动量的耦合）。</p>
-<p>(b) 氢原子 <span class="tex-math">1S_{1/2}</span>（原文如此）态分裂成 <span class="tex-math">F=1</span> 和 <span class="tex-math">F=0</span> 态是超精细分裂，它产生的主要物理机制是氢原子核自旋的磁偶极与电子自旋的磁偶极之间的偶极-偶极相互作用（3 分）以及电子绕核自旋运动产生的磁场与核自旋的耦合（3 分）</p>
+<p>(b) 氢原子 <span class="tex-math">1S_{1/2}</span><span class="exam-errata">（勘误：题干问的是 <span class="tex-math">2P_{1/2}</span> 态）</span>态分裂成 <span class="tex-math">F=1</span> 和 <span class="tex-math">F=0</span> 态是超精细分裂，它产生的主要物理机制是氢原子核自旋的磁偶极与电子自旋的磁偶极之间的偶极-偶极相互作用（3 分）以及电子绕核自旋运动产生的磁场与核自旋的耦合（3 分）</p>
 <p>(c) 由题干可得，<span class="tex-math">2P_{3/2}</span> 与 <span class="tex-math">2P_{1/2}</span> 的 A 系数比值为 <span class="tex-math">A_{3/2}/A_{1/2}=1/5</span>（2 分）</p>
 <p>由超精细作用的能级表达式为 <span class="tex-math">E=A\,I\cdot J=\dfrac{A}{2}\left[F(F+1)-I(I+1)-J(J+1)\right]</span>，</p>
 <p>所以，超精细分裂为：<span class="tex-math">\Delta E=\dfrac{A}{2}\left[F(F+1)-F'(F'+1)\right]</span></p>

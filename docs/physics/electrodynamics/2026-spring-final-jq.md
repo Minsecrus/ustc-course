@@ -43,7 +43,7 @@ title: "2026 年春季学期电动力学期末试卷（贾青班）"
 <dt><span>二、</span></dt>
 <dd>
 <p>一波导的横截面是直角边长为 <span class="tex-math">a</span>，斜边长为 <span class="tex-math">\sqrt{2}a</span> 的等腰直角三角形。</p>
-<p>（1）分别求 TM、TE、TME（原文如此）波的电场，以及对应的截止频率；</p>
+<p>（1）分别求 TM、TE、TEM 波的电场，以及对应的截止频率；</p>
 <p>（2）什么模式不能在波导中传播？为什么？（15分）</p>
 </dd>
 <dt><span>三、</span></dt>

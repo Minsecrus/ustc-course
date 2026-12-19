@@ -6,7 +6,7 @@ title: "2021 年春季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2021-spring-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2021-spring-midterm-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2021-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2021-spring-midterm/2021-spring-midterm.tex)
+**试题** / [答案](/math/linear-algebra-b1/2021-spring-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2021-spring-midterm-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2021-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2021-spring-midterm/2021-spring-midterm.tex)
 
 </div>
 
@@ -75,7 +75,7 @@ title: "2021 年春季学期线性代数 B1 期中试卷"
 2x_1 - x_2 + x_3 + x_4 = 1, \\
 x_1 + 2x_2 - x_3 + 4x_4 = 2, \\
 x_1 + 7x_2 - 4x_3 + 11x_4 = \lambda
-\end{cases}</span> 有解，并求处（原文如此）它的通解．（12分）</p>
+\end{cases}</span> 有解，并求出它的通解．（12分）</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

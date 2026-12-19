@@ -6,7 +6,7 @@ title: "2010 年春季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2010-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2010-spring-midterm/2010-spring-midterm.tex)
+[下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2010-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2010-spring-midterm/2010-spring-midterm.tex)
 
 </div>
 
@@ -95,7 +95,7 @@ x_1 + x_2 + 4x_3 + 4x_4 = 9 \\
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（12 分）设 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m \in F^n</span> 为一组列向量，<span class="tex-math">A = (\bm{a}_1, \dots, \bm{a}_m)</span> 是以 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m</span> 为列构成的 <span class="tex-math">n \times m</span> 阶矩阵. <span class="tex-math">A</span> 经过一系列的初等行变换后变为矩阵 <span class="tex-math">B = (\bm{b}_1, \dots, \bm{b}_m)</span>，这里 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m \in F^n</span>（原文如此）为矩阵 <span class="tex-math">B</span> 的列. 试证明：若 <span class="tex-math">\{\bm{a}_1, \dots, \bm{a}_r\}</span> 为 <span class="tex-math">\{\bm{a}_1, \dots, \bm{a}_m\}</span> 的极大无关组，则 <span class="tex-math">\{\bm{b}_1, \dots, \bm{b}_r\}</span> 为 <span class="tex-math">\{\bm{b}_1, \dots, \bm{b}_m\}</span> 的极大无关组.</p>
+<p>（12 分）设 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m \in F^n</span> 为一组列向量，<span class="tex-math">A = (\bm{a}_1, \dots, \bm{a}_m)</span> 是以 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m</span> 为列构成的 <span class="tex-math">n \times m</span> 阶矩阵. <span class="tex-math">A</span> 经过一系列的初等行变换后变为矩阵 <span class="tex-math">B = (\bm{b}_1, \dots, \bm{b}_m)</span>，这里 <span class="tex-math">\bm{a}_1, \dots, \bm{a}_m \in F^n</span><span class="exam-errata">（勘误：此处应为 <span class="tex-math">\bm{b}_1, \dots, \bm{b}_m \in F^n</span>）</span> 为矩阵 <span class="tex-math">B</span> 的列. 试证明：若 <span class="tex-math">\{\bm{a}_1, \dots, \bm{a}_r\}</span> 为 <span class="tex-math">\{\bm{a}_1, \dots, \bm{a}_m\}</span> 的极大无关组，则 <span class="tex-math">\{\bm{b}_1, \dots, \bm{b}_r\}</span> 为 <span class="tex-math">\{\bm{b}_1, \dots, \bm{b}_m\}</span> 的极大无关组.</p>
 </dd>
 </dl>
 </div>

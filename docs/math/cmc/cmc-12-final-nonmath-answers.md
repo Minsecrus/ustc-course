@@ -6,7 +6,7 @@ title: "第 12 届全国大学生数学竞赛决赛（非数学类）试卷参�
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-12-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-12-final-nonmath-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-final-nonmath/cmc-12-final-nonmath.tex)
+[试题](/math/cmc/cmc-12-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-12-final-nonmath-with-answers) · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-final-nonmath/cmc-12-final-nonmath.tex)
 
 </div>
 
@@ -54,7 +54,7 @@ u_z\big|_{P_0}&amp;=xy\left(1+e^{xyz}\right)\Big|_{P_0}=1+e^{-1}
 ## 二、（12 分）
 
 <div class="exam-body" v-pre>
-<p>令 <span class="tex-math">f(x)=\sqrt{\dfrac{1+x}{1-x}}\sqrt[4]{\dfrac{1+2x}{1-2x}}\sqrt[6]{\dfrac{1+3x}{1-3x}}\cdots\sqrt[2n]{\dfrac{1+nx}{1-nx}}-1</span>，则 <span class="tex-math">f(0)=1</span>（原文如此），且 <span class="tex-math tex-display">\begin{aligned}
+<p>令 <span class="tex-math">f(x)=\sqrt{\dfrac{1+x}{1-x}}\sqrt[4]{\dfrac{1+2x}{1-2x}}\sqrt[6]{\dfrac{1+3x}{1-3x}}\cdots\sqrt[2n]{\dfrac{1+nx}{1-nx}}-1</span>，则 <span class="tex-math">f(0)=1</span><span class="exam-errata">（勘误：按此定义 <span class="tex-math">f(0)=0</span>；下文取 <span class="tex-math">\ln f(x)</span> 实将末尾 <span class="tex-math">-1</span> 剔除，不含 <span class="tex-math">-1</span> 时 <span class="tex-math">f(0)=1</span>）</span>，且 <span class="tex-math tex-display">\begin{aligned}
 \ln f(x)&amp;=\frac{1}{2}\ln\frac{1+x}{1-x}+\frac{1}{4}\ln\frac{1+2x}{1-2x}+\frac{1}{6}\ln\frac{1+3x}{1-3x}+\cdots+\frac{1}{2n}\ln\frac{1+nx}{1-nx}\\
 \frac{f'(x)}{f(x)}&amp;=\frac{1}{2}\left(\frac{1}{1+x}+\frac{1}{1-x}\right)+\frac{1}{4}\left(\frac{2}{1+2x}+\frac{2}{1-2x}\right)+\\
 &amp;\qquad\cdots+\frac{1}{2n}\left(\frac{n}{1+nx}+\frac{n}{1-nx}\right)
@@ -94,7 +94,7 @@ AB&amp;=QDQ^{\mathrm{T}}QD^{\frac{1}{2021}}Q^{\mathrm{T}}=QDD^{\frac{1}{2021}}Q^
 <p>【思路一】当 <span class="tex-math">x=y</span> 时，<span class="tex-math">\displaystyle\sum_{n=0}^{\infty}\frac{A_n(x,x)}{n+1}=\sum_{n=0}^{\infty}x^n=\frac{1}{1-x}</span>，等式成立.</p>
 <p>当 <span class="tex-math">x\ne y</span> 时，注意到 <span class="tex-math">A_n(x,y)=A_n(y,x)</span>，故可设 <span class="tex-math">0&lt;x&lt;y&lt;1</span>，因为 <span class="tex-math tex-display">\sum_{n=0}^{\infty}\frac{A_n(x,y)}{n+1}=\sum_{n=0}^{\infty}\frac{x^n}{n+1}\sum_{k=0}^{n}\left(\frac{y}{x}\right)^k=\frac{1}{y-x}\sum_{n=1}^{\infty}\frac{y^n-x^n}{n}=\frac{1}{y-x}\ln\frac{1-x}{1-y}</span> 所以不等式化为 <span class="tex-math tex-display">\frac{2}{2-x-y}\le\frac{1}{y-x}\ln\frac{1-x}{1-y}\le\frac{1}{2}\left(\frac{1}{1-x}+\frac{1}{1-y}\right).\tag{$*$}</span> 对于 <span class="tex-math">0\le t&lt;1</span>，有 <span class="tex-math tex-display">\frac{1}{2}\ln\frac{1+t}{1-t}=\sum_{n=0}^{\infty}\frac{t^{2n+1}}{2n+1},\quad
 \frac{1}{2}\left(\frac{1}{1-t}+\frac{1}{1+t}\right)=\frac{1}{1-t^2}=\sum_{n=0}^{\infty}t^{2n}</span> 所以 <span class="tex-math">t\le\dfrac{1}{2}\ln\dfrac{1+t}{1-t}\le\dfrac{t}{2}\left(\dfrac{1}{1-t}+\dfrac{1}{1+t}\right)</span>. 令 <span class="tex-math">t=\dfrac{y-x}{2-x-y}</span>，则 <span class="tex-math">0&lt;t&lt;1</span>，代入上式即得所证不等式 <span class="tex-math">(*)</span> 成立.</p>
-<p>【思路二】因为 <span class="tex-math">\dfrac{2}{2-x-y}=\displaystyle\sum_{n=0}^{\infty}\left(\frac{x+y}{2}\right)^n</span>，<span class="tex-math">\dfrac{1}{1-x}=\displaystyle\sum_{n=0}^{\infty}x^n</span>，所以问题转换为 <span class="tex-math tex-display">\sum_{n=0}^{\infty}\left(\frac{x+y}{2}\right)^n\le\sum_{n=0}^{\infty}\frac{A_n(x,y)}{n+1}\le\sum_{n=0}^{\infty}\frac{1}{2}\left(x^n+y^n\right)</span> 这只需证明：对任意 <span class="tex-math">n\ge0</span>，都有 <span class="tex-math tex-display">\left(\frac{x+y}{2}\right)^n\le\frac{A_n(x,x)}{n+1}\le\frac{1}{2}\left(x^n+y^n\right)\quad\text{（原文如此）}</span> 其中 <span class="tex-math">0&lt;x,y&lt;1</span>.</p>
+<p>【思路二】因为 <span class="tex-math">\dfrac{2}{2-x-y}=\displaystyle\sum_{n=0}^{\infty}\left(\frac{x+y}{2}\right)^n</span>，<span class="tex-math">\dfrac{1}{1-x}=\displaystyle\sum_{n=0}^{\infty}x^n</span>，所以问题转换为 <span class="tex-math tex-display">\sum_{n=0}^{\infty}\left(\frac{x+y}{2}\right)^n\le\sum_{n=0}^{\infty}\frac{A_n(x,y)}{n+1}\le\sum_{n=0}^{\infty}\frac{1}{2}\left(x^n+y^n\right)</span> 这只需证明：对任意 <span class="tex-math">n\ge0</span>，都有 <span class="tex-math tex-display">\left(\frac{x+y}{2}\right)^n\le\frac{A_n(x,x)}{n+1}\le\frac{1}{2}\left(x^n+y^n\right)</span> <span class="exam-errata">（勘误：<span class="tex-math">A_n(x,x)</span> 应为 <span class="tex-math">A_n(x,y)</span>）</span> 其中 <span class="tex-math">0&lt;x,y&lt;1</span>.</p>
 <p>用数学归纳法. <span class="tex-math">n=0,1</span> 时，显然. 假设 <span class="tex-math">n=p</span> 时，结论成立，当 <span class="tex-math">n=p+1</span> 时， <span class="tex-math tex-display">\begin{aligned}
 A_{p+1}(x,y)&amp;=\sum_{k=0}^{p+1}x^{p+1-k}y^k=x^{p+1}+yA_p(x,y)\\
 A_{p+1}(x,y)&amp;=\sum_{k=0}^{p+1}x^{p+1-k}y^k=y^{p+1}+xA_p(x,y)

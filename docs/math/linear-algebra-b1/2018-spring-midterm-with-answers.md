@@ -6,7 +6,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2018-spring-midterm) / [答案](/math/linear-algebra-b1/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-spring-midterm/2018-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2018-spring-midterm) / [答案](/math/linear-algebra-b1/2018-spring-midterm-answers) / **试题+答案** · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-spring-midterm/2018-spring-midterm.tex)
 
 </div>
 
@@ -27,13 +27,13 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p><span class="tex-math">A = \begin{pmatrix} 3 &amp; 0 &amp; 4 &amp; 0 \\ 2 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; -7 &amp; 0 &amp; 0 \\ 5 &amp; 3 &amp; -2 &amp; 2 \end{pmatrix}</span>，第四行个（原文如此）元素代数余子式之和为 <span class="blank"></span>。</p>
+<p><span class="tex-math">A = \begin{pmatrix} 3 &amp; 0 &amp; 4 &amp; 0 \\ 2 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; -7 &amp; 0 &amp; 0 \\ 5 &amp; 3 &amp; -2 &amp; 2 \end{pmatrix}</span>，第四行各元素代数余子式之和为 <span class="blank"></span>。</p>
 <p><strong>【解答】</strong> 由行列式的展开定义，答案等于 <span class="tex-math tex-display">\begin{vmatrix}
     3 &amp; 0 &amp; 4 &amp; 0 \\
     2 &amp; 2 &amp; 2 &amp; 2 \\
     0 &amp; -7 &amp; 0 &amp; 0 \\
     1 &amp; 1 &amp; 1 &amp; 1
-  \end{vmatrix}.</span> 计算即得答案是 <span class="tex-math">336</span>（原文如此；注：第 2 行为第 4 行的 <span class="tex-math">2</span> 倍，故该行列式实际值为 <span class="tex-math">0</span>）。</p>
+  \end{vmatrix}.</span> 计算即得答案是 <span class="tex-math">336</span><span class="exam-errata">（勘误：第 2 行为第 4 行的 <span class="tex-math">2</span> 倍，故该行列式实际值为 <span class="tex-math">0</span>）</span>。</p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
@@ -58,7 +58,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
 <dt><span>(5)</span></dt>
 <dd>
 <p><span class="tex-math">\alpha_1 = (a, 0, c)</span>，<span class="tex-math">\alpha_2 = (b, c, 0)</span>，<span class="tex-math">\alpha_3 = (0, a, b)</span> 线性无关，则 <span class="tex-math">a, b, c</span> 满足 <span class="blank"></span>。</p>
-<p><strong>【解答】</strong> 三个向量线性无关等价于它们排列而成的方阵可逆，等价于它们排列而成的方阵的行列式为 <span class="tex-math">0</span>（原文如此；应为不为 <span class="tex-math">0</span>）。 <span class="tex-math tex-display">\begin{vmatrix}
+<p><strong>【解答】</strong> 三个向量线性无关等价于它们排列而成的方阵可逆，等价于它们排列而成的方阵的行列式为 <span class="tex-math">0</span><span class="exam-errata">（勘误：应为不为 <span class="tex-math">0</span>）</span>。 <span class="tex-math tex-display">\begin{vmatrix}
     a &amp; 0 &amp; c \\
     b &amp; c &amp; 0 \\
     0 &amp; a &amp; b
@@ -81,7 +81,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
 <dd>
 <p>如果 <span class="tex-math">A, B \in \mathbb{R}^{m\times n}</span>，<span class="tex-math">\operatorname{tr}((A - B)(A^T - B^T)) = 0</span>，则 <span class="tex-math">A = B</span>。</p>
 <p><strong>【解答】</strong> 正确的。</p>
-<p>注意到 <span class="tex-math">\operatorname{tr}((A - B)(A^T - B^T))</span> 是 <span class="tex-math">A - B</span> 所有元素的平方的和，所以 <span class="tex-math">\operatorname{tr}((A - B)(A^T - B^T)) = 0</span> 等价于 <span class="tex-math">A - B = 0</span>，等于（原文如此）<span class="tex-math">A = B</span>。</p>
+<p>注意到 <span class="tex-math">\operatorname{tr}((A - B)(A^T - B^T))</span> 是 <span class="tex-math">A - B</span> 所有元素的平方的和，所以 <span class="tex-math">\operatorname{tr}((A - B)(A^T - B^T)) = 0</span> 等价于 <span class="tex-math">A - B = 0</span>，等于<span class="exam-errata">（勘误：应为“等价于”）</span><span class="tex-math">A = B</span>。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -93,7 +93,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
     0 &amp; \cdots &amp; 0 &amp; \lambda_i &amp; 0 &amp; \cdots &amp; 0 \\
     \vdots &amp; &amp; \vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
     0 &amp; \cdots &amp; 0 &amp; \lambda_r &amp; 0 &amp; \cdots &amp; 1
-  \end{pmatrix}</span> （原文如此；主对角线上除第 <span class="tex-math">i</span> 项为 <span class="tex-math">\lambda_i</span> 外其余均为 <span class="tex-math">1</span>）是一个可逆矩阵，所以两个向量组的秩相同，从而两个向量组都线性无关。</p>
+  \end{pmatrix}</span> <span class="exam-errata">（勘误：上式主对角线上除第 <span class="tex-math">i</span> 项为 <span class="tex-math">\lambda_i</span> 外其余均为 <span class="tex-math">1</span>）</span>是一个可逆矩阵，所以两个向量组的秩相同，从而两个向量组都线性无关。</p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
@@ -224,7 +224,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷及参考解答"
   = \begin{pmatrix} I_n - BA &amp; 0 \\ A &amp; I_m \end{pmatrix},</span> <span class="tex-math tex-display">\begin{pmatrix} I_n &amp; B \\ 0 &amp; I_m \end{pmatrix}
   \begin{pmatrix} I_n - BA &amp; 0 \\ 0 &amp; I_m \end{pmatrix}
   \begin{pmatrix} I_n &amp; 0 \\ A &amp; I_m \end{pmatrix}
-  = \begin{pmatrix} I_n - BA &amp; B \\ A &amp; I_m \end{pmatrix}</span> （原文如此；此处左上块应为 <span class="tex-math">I_n</span>）。</p>
+  = \begin{pmatrix} I_n - BA &amp; B \\ A &amp; I_m \end{pmatrix}</span> <span class="exam-errata">（勘误：上式右端左上块应为 <span class="tex-math">I_n</span>）</span>。</p>
 <p>综上，左右两个矩阵相抵，从而秩相同，从而原等式成立。</p>
 </dd>
 </dl>

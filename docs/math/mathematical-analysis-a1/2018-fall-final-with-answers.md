@@ -6,7 +6,7 @@ title: "2018 年秋季学期数学分析 A1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a1/2018-fall-final) / [答案](/math/mathematical-analysis-a1/2018-fall-final-answers) / **试题+答案** · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2018-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/math/mathematical-analysis-a1/2018-fall-final) / [答案](/math/mathematical-analysis-a1/2018-fall-final-answers) / **试题+答案** · [下载 PDF（124 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2018-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -80,7 +80,7 @@ l&amp;=\int_0^{\pi/2}3c^2\sin t\cos t\sqrt{\frac{\sin^2t}{b^2}+\frac{\cos^2t}{a^
 <p>设 <span class="tex-math">[0,1]\cap\mathbb Q=\{r_1,r_2,\ldots,r_n,\ldots\}</span>，其中 <span class="tex-math">\mathbb Q</span> 表示有理数集，<span class="tex-math">f_n(x)=\chi_{\{r_1,r_2,\ldots,r_n\}}(x)</span>，其中 <span class="tex-math">\displaystyle\chi_A(x)=\begin{cases}1,&amp;x\in A,\\0,&amp;x\notin A,\end{cases}</span> 问下式是否成立（需说明理由）： <span class="tex-math tex-display">\lim_{n\to+\infty}\int_0^1 f_n(x)\,\mathrm{d}x=\int_0^1\lim_{n\to+\infty}f_n(x)\,\mathrm{d}x\ ?</span> （注：此处的积分是普通的黎曼积分。）</p>
 <p><strong>【解答】</strong> 设 <span class="tex-math">x\in[0,1]</span>，<span class="tex-math">\lim_{n\to+\infty}f_n(x)=\chi_{\mathbb Q}(x)</span> 为 Dirichlet 函数。（4分）</p>
 <p><span class="tex-math">\chi_{\mathbb Q}(x)</span> 不可积。（3分）</p>
-<p>故右边式子不存在，自然不成立。（4分）（原文如此）</p>
+<p>故右边式子不存在，自然不成立。（4分）<span class="exam-errata">（勘误：原解答分值合计 <span class="tex-math">4+3+4=11</span> 分，与题面 <span class="tex-math">10</span> 分不一致）</span></p>
 <p>注：写成立的至多4分（一般1–2分）（与前面的评分标准无关）；Dirichlet 写错扣0.5分（写成 D 函数也行啊……）；称左边式子不存在的，倒扣5分。</p>
 </div>
 

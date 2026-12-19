@@ -6,7 +6,7 @@ title: "2026 年春季学期数学分析 B2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2026-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2026-spring-final-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-final/2026-spring-final.tex)
+[试题](/math/mathematical-analysis-b2/2026-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2026-spring-final-with-answers) · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2026-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 
@@ -33,14 +33,14 @@ title: "2026 年春季学期数学分析 B2 期末试卷参考解答"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>在 <span class="tex-math">L</span> 上 <span class="tex-math">|x|+|y|=1</span>，所以 <span class="tex-math">\displaystyle\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{|x|+|y|}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)</span>。 <span class="tex-math tex-display">\text{原积分}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)\xlongequal{\text{Green 公式}}2\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4.</span> （原文如此：按 Green 公式应为 <span class="tex-math">\displaystyle\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4</span>。）</p>
+<p>在 <span class="tex-math">L</span> 上 <span class="tex-math">|x|+|y|=1</span>，所以 <span class="tex-math">\displaystyle\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{|x|+|y|}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)</span>。 <span class="tex-math tex-display">\text{原积分}=\oint_L(x\,\mathrm{d}y-y\,\mathrm{d}x)\xlongequal{\text{Green 公式}}2\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4.</span> <span class="exam-errata">（勘误：按 Green 公式应为 <span class="tex-math">\displaystyle\iint_{|x|+|y|\le1}2\,\mathrm{d}x\,\mathrm{d}y=4</span>）</span></p>
 </dd>
 </dl>
 </dd>
 <dt><span>二、</span></dt>
 <dd>
 <p>曲面关于 <span class="tex-math">xOz</span> 面对称，所以 <span class="tex-math">\displaystyle\iint_S(xy+yz)\,\mathrm{d}S=0</span>。</p>
-<p>曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span>，投影区域 <span class="tex-math">D:(x-1)^2+y^2\le1</span>。 <span class="tex-math tex-display">z_x=\frac{x}{x^2+y^2},\quad z_y=\frac{y}{x^2+y^2},\quad\,\mathrm{d}S=\sqrt2\,\mathrm{d}x\,\mathrm{d}y,</span> （原文如此，应为 <span class="tex-math">z_x=\dfrac{x}{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z_y=\dfrac{y}{\sqrt{x^2+y^2}}</span>。） <span class="tex-math tex-display">\text{原式}=\iint_Szx\,\mathrm{d}S=\iint_Dx\sqrt{x^2+y^2}\sqrt2\,\mathrm{d}x\,\mathrm{d}y=\frac{64}{15}\sqrt2.</span></p>
+<p>曲面 <span class="tex-math">z=\sqrt{x^2+y^2}</span>，投影区域 <span class="tex-math">D:(x-1)^2+y^2\le1</span>。 <span class="tex-math tex-display">z_x=\frac{x}{x^2+y^2},\quad z_y=\frac{y}{x^2+y^2},\quad\,\mathrm{d}S=\sqrt2\,\mathrm{d}x\,\mathrm{d}y,</span> <span class="exam-errata">（勘误：应为 <span class="tex-math">z_x=\dfrac{x}{\sqrt{x^2+y^2}}</span>，<span class="tex-math">z_y=\dfrac{y}{\sqrt{x^2+y^2}}</span>）</span> <span class="tex-math tex-display">\text{原式}=\iint_Szx\,\mathrm{d}S=\iint_Dx\sqrt{x^2+y^2}\sqrt2\,\mathrm{d}x\,\mathrm{d}y=\frac{64}{15}\sqrt2.</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
@@ -67,7 +67,7 @@ I&amp;=\iiint_\Omega\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\par
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>(1) <span class="tex-math">x=1</span> 为瑕点，<span class="tex-math">F(t)=\left(\displaystyle\int_1^2+\int_2^{+\infty}\right)\dfrac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x</span>。由于 <span class="tex-math">|\arctan(tx)|\le\frac\pi2</span>， <span class="tex-math tex-display">x\to1^+\text{ 时，}\frac1{x^2\sqrt{x^2-1}}\sim\frac1{\sqrt{2(x-1)}}\text{，瑕积分}\int_1^2\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="tex-math tex-display">x\to+\infty\text{ 时，}\left|\frac1{x^2\sqrt{x^2-1}}\right|\le\frac1{x^3}\text{，无穷积分}\int_2^{+\infty}\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> （原文如此：严格地应为 <span class="tex-math">x\ge2</span> 时 <span class="tex-math">\left|\dfrac1{x^2\sqrt{x^2-1}}\right|\le\dfrac2{x^3}</span>，结论不变。）</p>
+<p>(1) <span class="tex-math">x=1</span> 为瑕点，<span class="tex-math">F(t)=\left(\displaystyle\int_1^2+\int_2^{+\infty}\right)\dfrac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x</span>。由于 <span class="tex-math">|\arctan(tx)|\le\frac\pi2</span>， <span class="tex-math tex-display">x\to1^+\text{ 时，}\frac1{x^2\sqrt{x^2-1}}\sim\frac1{\sqrt{2(x-1)}}\text{，瑕积分}\int_1^2\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="tex-math tex-display">x\to+\infty\text{ 时，}\left|\frac1{x^2\sqrt{x^2-1}}\right|\le\frac1{x^3}\text{，无穷积分}\int_2^{+\infty}\frac{\arctan tx}{x^2\sqrt{x^2-1}}\,\mathrm{d}x\text{ 收敛。}</span> <span class="exam-errata">（勘误：严格地应为 <span class="tex-math">x\ge2</span> 时 <span class="tex-math">\left|\dfrac1{x^2\sqrt{x^2-1}}\right|\le\dfrac2{x^3}</span>，结论不变）</span></p>
 <p>所以对任意 <span class="tex-math">t\in\mathbb{R}</span> 积分均收敛。</p>
 <p>记 <span class="tex-math">f(x,t)=\dfrac{\arctan(tx)}{x^2\sqrt{x^2-1}}</span>，<span class="tex-math">\dfrac{\partial f}{\partial t}=\dfrac1{x(1+t^2x^2)\sqrt{x^2-1}}</span>。由于 <span class="tex-math">f(x,t)</span>，<span class="tex-math">f'_t(x,t)</span> 在 <span class="tex-math">[1,+\infty)\times(-\infty,+\infty)</span> 上连续；<span class="tex-math">\displaystyle\int_1^{+\infty}f(x,t)\,\mathrm{d}x</span> 对任意 <span class="tex-math">t</span> 收敛；对任意 <span class="tex-math">t\in\mathbb{R}</span>，<span class="tex-math">\left|\dfrac{\partial f}{\partial t}\right|\le\dfrac1{x\sqrt{x^2-1}}</span>，且 <span class="tex-math">\displaystyle\int_1^{+\infty}\frac1{x\sqrt{x^2-1}}\,\mathrm{d}x=\frac\pi2</span> 收敛，由魏尔斯特拉斯判别法，<span class="tex-math">\displaystyle\int_1^{+\infty}\frac{\partial f}{\partial t}\,\mathrm{d}x</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 上一致收敛。所以 <span class="tex-math">F(t)</span> 在 <span class="tex-math">(-\infty,+\infty)</span> 内可微，且可积分下求导。</p>
 <p>(2) <span class="tex-math tex-display">\begin{align*}

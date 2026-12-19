@@ -6,7 +6,7 @@ title: "2017 年秋季学期复变函数（B）期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/complex-functions/2017-fall-final-b) / [答案](/math/complex-functions/2017-fall-final-b-answers) / **试题+答案** · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2017-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2017-fall-final-b/2017-fall-final-b.tex)
+[试题](/math/complex-functions/2017-fall-final-b) / [答案](/math/complex-functions/2017-fall-final-b-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2017-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2017-fall-final-b/2017-fall-final-b.tex)
 
 </div>
 
@@ -152,11 +152,11 @@ title: "2017 年秋季学期复变函数（B）期末试卷及参考解答"
 </dd>
 </dl>
 <p><strong>【解答】</strong> (1) 因为 <span class="tex-math tex-display">f^{(n)}(z) = \frac{n!}{2\pi\mathrm{i}} \int_{|w|=r} \frac{f(w)}{(w - z)^{n+1}} \,\mathrm{d}w</span> 由长大不等式得 <span class="tex-math tex-display">\begin{align*}
-|f^{(n)}(0)| &amp;= \left|\frac{n!}{2\pi\mathrm{i}} \int_{|w|=r} \frac{f(w)}{(w - z)^{n+1}} \,\mathrm{d}w\right| \quad\text{（原文如此）} \\
+|f^{(n)}(0)| &amp;= \left|\frac{n!}{2\pi\mathrm{i}} \int_{|w|=r} \frac{f(w)}{(w - z)^{n+1}} \,\mathrm{d}w\right| \\
 &amp;\le \frac{n!}{2\pi} \max_{|z|\le r}|f(z)| \int_{|w|=r} \frac{|\,\mathrm{d}w|}{|w|^{n+1}} \\
 &amp;\le \frac{n! M(r)}{2\pi} \frac{2\pi r}{r^{n+1}} \\
 &amp;= \frac{n! M(r)}{r^n}
-\end{align*}</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：首行积分分母应为 <span class="tex-math">w^{n+1}</span>，原文作 <span class="tex-math">(w-z)^{n+1}</span>）</span></p>
 <p>(2) 假设 <span class="tex-math">f(z)</span> 在 <span class="tex-math">|z| &lt; \dfrac{|a_0| r}{|a_0| + M(r)}</span> 内有零点 <span class="tex-math">z_0</span>，令 <span class="tex-math tex-display">g(z) = \frac{f(z)}{z - z_0} = \frac{f(z) - f(z_0)}{z - z_0}</span> 可得 <span class="tex-math tex-display">\lim_{z \to z_0} g(z) = f'(z_0)</span> 由 Riemann 定理可知，<span class="tex-math">g</span> 可解析开拓到 <span class="tex-math">D(0, r)</span>。</p>
 <p>将 <span class="tex-math">z = 0</span> 代入，且由最大模原理可知， <span class="tex-math tex-display">\frac{|f(0)|}{|z_0|} = \frac{|a_0|}{|z_0|} = |g(0)| \le \max_{|z|=r}|g(z)| = \max_{|z|=r}\frac{|f(z)|}{|z - z_0|} \le \frac{M(r)}{r - |z_0|}</span> 整理得 <span class="tex-math tex-display">\frac{|a_0| r}{M(r) + |a_0|} \le |z_0|</span> 与 <span class="tex-math">\dfrac{|a_0| r}{M(r) + |a_0|} &gt; |z_0|</span> 矛盾，故假设不成立。 <span class="tex-math">\blacksquare</span></p>
 </div>

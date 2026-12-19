@@ -6,7 +6,7 @@ title: "2023 年秋季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2023-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2023-fall-midterm-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2023-fall-midterm/2023-fall-midterm.tex)
+**试题** / [答案](/math/linear-algebra-b1/2023-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2023-fall-midterm-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ title: "2023 年秋季学期线性代数 B1 期中试卷"
 x_1+3x_2-x_3=1,\\
 2x_1+2\lambda x_2-10x_3=0,\\
 3x_1+8x_2+(\lambda-3)=4.
-\end{cases}</span> （原文如此，原卷第三式漏印 <span class="tex-math">x_3</span>。）</p>
+\end{cases}</span> <span class="exam-errata">（勘误：原卷第三式漏印 <span class="tex-math">x_3</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -102,7 +102,7 @@ x_1+3x_2-x_3=1,\\
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>证明 <span class="tex-math">S=\{f_1,\dots,f_n,g_1,\dots,g_n\}</span> 是一组解。（原文如此）</p>
+<p>证明 <span class="tex-math">S=\{f_1,\dots,f_n,g_1,\dots,g_n\}</span> 是一组解<span class="exam-errata">（勘误：原文作“一组解”，应为“一组基”）</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

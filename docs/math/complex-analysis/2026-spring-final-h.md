@@ -6,7 +6,7 @@ title: "2026 年春季学期复分析（H）期末试卷（英文班）"
 
 <div class="exam-links">
 
-[下载 PDF（39 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-final-h/2026-spring-final-h.tex)
+[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-final-h/2026-spring-final-h.tex)
 
 </div>
 
@@ -67,7 +67,7 @@ title: "2026 年春季学期复分析（H）期末试卷（英文班）"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>Consider <span class="tex-math">q(z) = z + i\sqrt{z^2 - 1}</span> [sic] defined on <span class="tex-math">\Omega = \mathbb{C} \setminus ((-\infty, -1) \cup (1, \infty))</span>. Prove that <span class="tex-math">q</span> conformally maps <span class="tex-math">\Omega</span> onto the upper half-plane <span class="tex-math">\mathbb{H}</span>.</p>
+<p>Consider <span class="tex-math">q(z) = z + i\sqrt{z^2 - 1}</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">z + i\sqrt{1 - z^2}</span>（以主支计））</span> defined on <span class="tex-math">\Omega = \mathbb{C} \setminus ((-\infty, -1) \cup (1, \infty))</span>. Prove that <span class="tex-math">q</span> conformally maps <span class="tex-math">\Omega</span> onto the upper half-plane <span class="tex-math">\mathbb{H}</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

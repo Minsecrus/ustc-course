@@ -6,7 +6,7 @@ title: "2025 年春季学期数学分析 B2 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2025-spring-midterm) / [答案](/math/mathematical-analysis-b2/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2025-spring-midterm/2025-spring-midterm.tex)
+[试题](/math/mathematical-analysis-b2/2025-spring-midterm) / [答案](/math/mathematical-analysis-b2/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2025-spring-midterm/2025-spring-midterm.tex)
 
 </div>
 
@@ -35,7 +35,7 @@ title: "2025 年春季学期数学分析 B2 期中试卷及参考解答"
 <dt><span>(4)</span></dt>
 <dd>
 <p>设 <span class="tex-math">\Omega</span> 是球面 <span class="tex-math">x^2+y^2+z^2=1</span> 与平面 <span class="tex-math">z=0</span> 所围成的上半部分，试求 <span class="tex-math tex-display">I=\iiint_\Omega(x^3+y^5+z)\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.</span></p>
-<p><strong>【解答】</strong> 根据对称性，我们有 <span class="tex-math tex-display">I=\int_\Omega z\,\mathrm{d}V=\frac{\pi abc^2}{4}.</span> （原文如此：本题中 <span class="tex-math">a=b=c=1</span>，即 <span class="tex-math">I=\dfrac\pi4</span>。）</p>
+<p><strong>【解答】</strong> 根据对称性，我们有 <span class="tex-math tex-display">I=\int_\Omega z\,\mathrm{d}V=\frac{\pi abc^2}{4}.</span> <span class="exam-note">（注：本题中 <span class="tex-math">a=b=c=1</span>，即 <span class="tex-math">I=\dfrac\pi4</span>）</span></p>
 <p>参考：方法很多种。如果答案错误，方法有一定的合理性，可以适当给分，但得分建议不超过5分。</p>
 <p><strong>补充解答：</strong>区域关于 <span class="tex-math">x=0</span> 与 <span class="tex-math">y=0</span> 两平面对称，<span class="tex-math">x^3</span>、<span class="tex-math">y^5</span> 分别是 <span class="tex-math">x</span>、<span class="tex-math">y</span> 的奇函数，积分为零。高度 <span class="tex-math">z</span> 处截面积为 <span class="tex-math">\pi(1-z^2)</span>，故 <span class="tex-math tex-display">I=\pi\int_0^1z(1-z^2)\,\mathrm{d}z=\frac\pi4.</span></p>
 </dd>
@@ -56,7 +56,7 @@ title: "2025 年春季学期数学分析 B2 期中试卷及参考解答"
 <dt><span>三、</span></dt>
 <dd>
 <p>（12分）试证：方程 <span class="tex-math">z^3-2xz+y-2z+1=0</span> 在点 <span class="tex-math">P_0(0,0,1)</span> 附近确定隐函数 <span class="tex-math">z=z(x,y)</span>，并求该函数在 <span class="tex-math">(x,y)=(0,0)</span> 处的二阶 Taylor 展开式。</p>
-<p><strong>【解答】</strong> 记 <span class="tex-math">F(x,y,z)=z^3-2xz+y-2z+1</span>。注意到 <span class="tex-math tex-display">F(0,0,1)=0,\quad F'_z(0,0,1)=1\ne0,\quad F\in C^\infty,</span> 由隐函数定理知道，在点 <span class="tex-math">P_0(1,1,1)</span>（原文如此，应为 <span class="tex-math">P_0(0,0,1)</span>）附近确定一个光滑的隐函数 <span class="tex-math">z=z(x,y)</span> 使得 <span class="tex-math">z(0,0)=1</span>。4分</p>
+<p><strong>【解答】</strong> 记 <span class="tex-math">F(x,y,z)=z^3-2xz+y-2z+1</span>。注意到 <span class="tex-math tex-display">F(0,0,1)=0,\quad F'_z(0,0,1)=1\ne0,\quad F\in C^\infty,</span> 由隐函数定理知道，在点 <span class="tex-math">P_0(1,1,1)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">P_0(0,0,1)</span>）</span> 附近确定一个光滑的隐函数 <span class="tex-math">z=z(x,y)</span> 使得 <span class="tex-math">z(0,0)=1</span>。4分</p>
 <p><strong>方法1.</strong> 计算1、2阶偏导数（部分正确可以适当给分，如一个偏导数1分，但不超过4分），代入公式得到正确结果得8分。</p>
 <p><strong>方法2.</strong> 设 <span class="tex-math">z=1+\varphi_1(x,y)+\varphi_2(x,y)+o(x^2+y^2)</span>，其中 <span class="tex-math">\varphi_1(x,y),\varphi_2(x,y)</span> 分别是关于 <span class="tex-math">x</span> 和 <span class="tex-math">y</span> 的齐1、2次多项式，代入方程可以得到 <span class="tex-math tex-display">\varphi_1+\varphi_2+3\varphi_1^2-2x\varphi_1-2x+y+o(x^2+y^2)=0,</span> 从而有：<span class="tex-math">\varphi_1(x,y)=2x-y</span>，<span class="tex-math">\varphi_2(x,y)=10xy-8x^2-3y^2</span>。也就是说： <span class="tex-math tex-display">z=1+2x-y+10xy-8x^2-3y^2+o(x^2+y^2).</span></p>
 </dd>

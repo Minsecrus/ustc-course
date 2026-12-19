@@ -6,7 +6,7 @@ title: "2016 年秋季学期计算方法（B）期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2016-fall-final-a) / [答案](/math/numerical-methods/2016-fall-final-a-answers) / **试题+答案** · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2016-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2016-fall-final-a/2016-fall-final-a.tex)
+[试题](/math/numerical-methods/2016-fall-final-a) / [答案](/math/numerical-methods/2016-fall-final-a-answers) / **试题+答案** · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2016-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2016-fall-final-a/2016-fall-final-a.tex)
 
 </div>
 
@@ -49,7 +49,7 @@ title: "2016 年秋季学期计算方法（B）期末试卷（A 卷）及参考�
 <dt><span>(5)</span></dt>
 <dd>
 <p>（6 分）已知 <span class="tex-math">f(1)=0.12,\ f(2)=0.25,\ f(3)=0.20</span>，则用 Simpson 公式得到的函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[1,3]</span> 上的数值积分为<span class="blank"></span>，差商 <span class="tex-math">f[1,2,3]=\underline{\hspace{1.5cm}}</span></p>
-<p><strong>【解答】</strong> 0.22（原文如此）（3 分），<span class="tex-math">-0.09</span>（3 分）。</p>
+<p><strong>【解答】</strong> 0.22<span class="exam-errata">（勘误：计算值应为 <span class="tex-math">0.44</span>）</span>（3 分），<span class="tex-math">-0.09</span>（3 分）。</p>
 </dd>
 </dl>
 </div>
@@ -64,7 +64,7 @@ x_1+5x_2-2x_3=13\\
 \end{cases}</span> 提示：<span class="tex-math">A=LU</span>，其中 <span class="tex-math">U</span> 为单位上三角阵，<span class="tex-math">L</span> 为下三角阵，称为 <span class="tex-math">A</span> 的 Courant 分解。</p>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{pmatrix}1&amp;5&amp;-2\\3&amp;2&amp;-1\\3&amp;-4&amp;5\end{pmatrix}
 =\begin{pmatrix}1&amp;0&amp;0\\3&amp;-13&amp;0\\3&amp;-19&amp;\frac{48}{13}\end{pmatrix}
-\begin{pmatrix}1&amp;5&amp;-2\\0&amp;1&amp;\frac{-5}{13}\\0&amp;0&amp;1\end{pmatrix}</span> <span class="tex-math">Ly=b</span>, <span class="tex-math tex-display">y=\begin{pmatrix}13\\[2pt]\frac{51}{13}\\[2pt]\frac{97}{4}\end{pmatrix}\ \text{（原文如此）}</span> <span class="tex-math">Ux=y</span> <span class="tex-math tex-display">x=\begin{pmatrix}-7\\2\\-5\end{pmatrix}</span></p>
+\begin{pmatrix}1&amp;5&amp;-2\\0&amp;1&amp;\frac{-5}{13}\\0&amp;0&amp;1\end{pmatrix}</span> <span class="tex-math">Ly=b</span>, <span class="tex-math tex-display">y=\begin{pmatrix}13\\[2pt]\frac{51}{13}\\[2pt]\frac{97}{4}\end{pmatrix}</span> <span class="exam-errata">（勘误：<span class="tex-math">y_3</span> 应为 <span class="tex-math">-5</span>）</span> <span class="tex-math">Ux=y</span> <span class="tex-math tex-display">x=\begin{pmatrix}-7\\2\\-5\end{pmatrix}</span></p>
 </div>
 
 ## 三、（12 分）
@@ -128,7 +128,7 @@ x_1+5x_2-2x_3=13\\
 </dd>
 </dl>
 <p><strong>【解答】</strong> 1)．迭代矩阵 <span class="tex-math tex-display">I-\alpha A=\begin{pmatrix}1-3\alpha&amp;-2\alpha\\-\alpha&amp;1-2\alpha\end{pmatrix}</span> （6 分）</p>
-<p>2)．谱半径 <span class="tex-math tex-display">\det\begin{pmatrix}\lambda-1+3\alpha&amp;2\alpha\\\alpha&amp;\lambda-1+2\alpha\end{pmatrix}=(\lambda-1+4\alpha)(\lambda-1+\alpha)</span> 谱半径为 <span class="tex-math">\min(|4\alpha-1|,|\alpha-1|)</span>（原文如此）（2 分）</p>
+<p>2)．谱半径 <span class="tex-math tex-display">\det\begin{pmatrix}\lambda-1+3\alpha&amp;2\alpha\\\alpha&amp;\lambda-1+2\alpha\end{pmatrix}=(\lambda-1+4\alpha)(\lambda-1+\alpha)</span> 谱半径为 <span class="tex-math">\min(|4\alpha-1|,|\alpha-1|)</span><span class="exam-errata">（勘误：谱半径应为 <span class="tex-math">\max(|4\alpha-1|,|\alpha-1|)</span>）</span>（2 分）</p>
 <p>分析可得 <span class="tex-math">0&lt;\alpha&lt;\frac12</span>（2 分）</p>
 <p><span class="tex-math">\alpha=\frac25</span> 收敛最快（2 分）。</p>
 </div>
@@ -148,7 +148,7 @@ x_1+5x_2-2x_3=13\\
 </dd>
 </dl>
 <p><strong>【解答】</strong> 1)． <span class="tex-math tex-display">\frac{f(7.0)-l_1(7.0)}{f(7.0)-l_2(7.0)}\approx\frac{7.0-2.0}{7.0-10.0}</span> <span class="tex-math tex-display">f(7.0)\approx\frac{5l_2(7.0)+3.0l_1(7.0)}{8.0}=0.31875</span> <span class="tex-math tex-display">f(7.0)-l_1(7.0)\approx0.31875-0.325=-0.00625</span></p>
-<p>2)．<span style="color: red">[原答案此小题仅有一个等号“<span class="tex-math">=</span>”，无具体内容]</span></p>
+<p>2)．<span class="exam-note">（注：原答案此小题仅有一个等号“<span class="tex-math">=</span>”，无具体内容）</span></p>
 </div>
 
 ## 七、（12 分）
@@ -165,6 +165,6 @@ x_1+5x_2-2x_3=13\\
 <p>当 <span class="tex-math">\alpha=-1</span> 时，说明格式是几步几阶显式还是隐式格式。</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> 1)．<span style="color: red">[原答案此小题空白]</span></p>
-<p>2)．2 阶 Runge-Kutta 格式（原文如此）（2 分）</p>
+<p><strong>【解答】</strong> 1)．<span class="exam-note">（注：原答案此小题空白）</span></p>
+<p>2)．2 阶 Runge-Kutta 格式<span class="exam-errata">（勘误：该格式为两步三阶隐式线性多步格式，非 2 阶 Runge-Kutta 格式）</span>（2 分）</p>
 </div>

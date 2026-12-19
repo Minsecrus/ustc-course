@@ -6,7 +6,7 @@ title: "2021 年秋季学期计算方法（B）期末试卷（A 卷）及参考�
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2021-fall-final-a) / [答案](/math/numerical-methods/2021-fall-final-a-answers) / **试题+答案** · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2021-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2021-fall-final-a/2021-fall-final-a.tex)
+[试题](/math/numerical-methods/2021-fall-final-a) / [答案](/math/numerical-methods/2021-fall-final-a-answers) / **试题+答案** · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2021-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2021-fall-final-a/2021-fall-final-a.tex)
 
 </div>
 
@@ -153,7 +153,7 @@ f_3(X)=4x_1+x_2^2-\ln(x_3+2)=0
 <p>取初始向量 <span class="tex-math">X^{(0)}=(1,1,1)^T</span>，求出 <span class="tex-math">F(X)</span> 在 <span class="tex-math">X^{(0)}</span> 处的 Jacobi 矩阵，并计算 <span class="tex-math">X^{(1)}</span>，即经过一次 Newton 迭代后的 <span class="tex-math">X</span>。（注意：计算过程保留 4 位小数）</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> （1）<span class="tex-math">X^{(k+!)}=X^{(k)}-J^{-1}\big(X^{(k)}\big)F\big(X^{(k)}\big)</span>（原文如此，<span class="tex-math">X^{(k+!)}</span> 应为 <span class="tex-math">X^{(k+1)}</span>）；</p>
+<p><strong>【解答】</strong> （1）<span class="tex-math">X^{(k+!)}=X^{(k)}-J^{-1}\big(X^{(k)}\big)F\big(X^{(k)}\big)</span><span class="exam-errata">（勘误：<span class="tex-math">X^{(k+!)}</span> 应为 <span class="tex-math">X^{(k+1)}</span>）</span>；</p>
 <p>（2） <span class="tex-math tex-display">J(X)=\begin{pmatrix}
 2x_1 &amp; e^{x_2} &amp; \dfrac{\pi}{2}\sin\Big(\dfrac{\pi}{2}x_3\Big)\\[8pt]
 3x_1^2 &amp; 3x_2^2 &amp; -1\\[4pt]

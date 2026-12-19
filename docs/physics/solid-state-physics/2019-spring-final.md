@@ -40,7 +40,7 @@ title: "2019 年春季学期固体物理（A）期末试卷"
 ## 二、（15 分）
 
 <div class="exam-body" v-pre>
-<p>铜基高温超导体结构中有铜氧（CuO<span class="tex-math">_2</span>）面如下左图所示，其中实心圆代表 Cu 原子，空心圆代表 O 原（原文如此）。</p>
+<p>铜基高温超导体结构中有铜氧（CuO<span class="tex-math">_2</span>）面如下左图所示，其中实心圆代表 Cu 原子，空心圆代表 O 原子。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/solid-state-physics/2019-spring-final-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 </div>
@@ -134,7 +134,7 @@ title: "2019 年春季学期固体物理（A）期末试卷"
 ## 六、（15 分）
 
 <div class="exam-body" v-pre>
-<p>在晶体 <span class="tex-math">X</span> 射线衍射结果分析中，晶体体学家（原文如此）一般采用晶体学单胞作为基础。如把体心立方、面心立方布拉菲格子看成是简单立方格子上加上基元的结果。氯化钠结构如左下图所示，结构为边长为 <span class="tex-math">a</span> 的面心立方结构，正离子（实心点）位于面心立方布拉菲格子格点，负离子（空心点）位于 <span class="tex-math">a/2(\hat{x}+\hat{y}+\hat{z})</span> 等位置。设正离子原子形状因子为 <span class="tex-math">f_+</span>，负离子原子形状因子为 <span class="tex-math">f_-</span>，请求该结构的几何结构因子（Geometrical structure factor）。如果 <span class="tex-math">f_+=f_-</span>，几何结构因子会发生什么变化？</p>
+<p>在晶体 <span class="tex-math">X</span> 射线衍射结果分析中，晶体学家一般采用晶体学单胞作为基础。如把体心立方、面心立方布拉菲格子看成是简单立方格子上加上基元的结果。氯化钠结构如左下图所示，结构为边长为 <span class="tex-math">a</span> 的面心立方结构，正离子（实心点）位于面心立方布拉菲格子格点，负离子（空心点）位于 <span class="tex-math">a/2(\hat{x}+\hat{y}+\hat{z})</span> 等位置。设正离子原子形状因子为 <span class="tex-math">f_+</span>，负离子原子形状因子为 <span class="tex-math">f_-</span>，请求该结构的几何结构因子（Geometrical structure factor）。如果 <span class="tex-math">f_+=f_-</span>，几何结构因子会发生什么变化？</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/solid-state-physics/2019-spring-final-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>

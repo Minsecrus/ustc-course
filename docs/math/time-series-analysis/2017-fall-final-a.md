@@ -6,7 +6,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/time-series-analysis/2017-fall-final-a-answers) / [试题+答案](/math/time-series-analysis/2017-fall-final-a-with-answers) · [下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
+**试题** / [答案](/math/time-series-analysis/2017-fall-final-a-answers) / [试题+答案](/math/time-series-analysis/2017-fall-final-a-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2017-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2017-fall-final-a/2017-fall-final-a.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p><span class="tex-math">X_t \sim \mathrm{ARIMA}(0, 1, 0)</span>，把 <span class="tex-math">X_t</span> 称为 <span class="blank"></span>，其序列 <span class="tex-math">X_t</span> 的的（原文如此）自相关函数 <span class="tex-math">\rho(s, t)</span> 为 <span class="blank"></span>. 为了检验序列是否是此 ARIMA <span class="tex-math">(0,1,0)</span> 序列，我们会对序列进行 <span class="blank"></span> 检验，该检验的备择假设为 <span class="blank"></span>.</p>
+<p><span class="tex-math">X_t \sim \mathrm{ARIMA}(0, 1, 0)</span>，把 <span class="tex-math">X_t</span> 称为 <span class="blank"></span>，其序列 <span class="tex-math">X_t</span> 的自相关函数 <span class="tex-math">\rho(s, t)</span> 为 <span class="blank"></span>. 为了检验序列是否是此 ARIMA <span class="tex-math">(0,1,0)</span> 序列，我们会对序列进行 <span class="blank"></span> 检验，该检验的备择假设为 <span class="blank"></span>.</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -44,7 +44,7 @@ title: "2017 年秋季学期时间序列分析期末试卷（A 卷）"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>对于满足平稳 <span class="tex-math">\mathrm{AR}(p)</span> 模型 <span class="tex-math tex-display">X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p}</span> （原文如此，式中无 <span class="tex-math">\epsilon_t</span> 项）的序列 <span class="tex-math">\{X_t, t = 0, \pm 1, \pm 2, \dots\}</span> 来说，已知 <span class="tex-math">X_t, X_{t-1}, \dots</span> 时，<span class="tex-math">X_{t+l}</span> 的最佳线性预测 <span class="tex-math">\hat{X}_t(l)</span> 的预测误差 <span class="tex-math">e_t(l)</span> 的均方误差 <span class="tex-math">E e_t(l)^2</span> 趋于 <span class="blank"></span>，<span class="tex-math">l \to \infty</span>.（用 <span class="tex-math">X_t</span> 的协方差函数表示）</p>
+<p>对于满足平稳 <span class="tex-math">\mathrm{AR}(p)</span> 模型 <span class="tex-math tex-display">X_t = \phi_0 + \phi_1 X_{t-1} + \cdots + \phi_p X_{t-p}</span> <span class="exam-errata">（勘误：上式漏写白噪声项 <span class="tex-math">\varepsilon_t</span>）</span>的序列 <span class="tex-math">\{X_t, t = 0, \pm 1, \pm 2, \dots\}</span> 来说，已知 <span class="tex-math">X_t, X_{t-1}, \dots</span> 时，<span class="tex-math">X_{t+l}</span> 的最佳线性预测 <span class="tex-math">\hat{X}_t(l)</span> 的预测误差 <span class="tex-math">e_t(l)</span> 的均方误差 <span class="tex-math">E e_t(l)^2</span> 趋于 <span class="blank"></span>，<span class="tex-math">l \to \infty</span>.（用 <span class="tex-math">X_t</span> 的协方差函数表示）</p>
 </dd>
 </dl>
 </div>

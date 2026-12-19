@@ -6,7 +6,7 @@ title: "2022 年秋季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2022-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2022-fall-midterm/2022-fall-midterm.tex)
+[下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2022-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2022-fall-midterm/2022-fall-midterm.tex)
 
 </div>
 
@@ -103,9 +103,9 @@ x_1 &amp; x_2 &amp; x_3 &amp; \cdots &amp; x_n - a_n
 <dt><span>5.</span></dt>
 <dd>
 <p>考虑 <span class="tex-math">\mathbb{R}^{2\times 2}</span> 中的两组基 <span class="tex-math tex-display">\begin{align*}
-\Gamma_1 &amp;: A_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix},\quad A_2 = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix},\quad A_3 = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{pmatrix},\quad A_1 = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\text{（原文如此）} \\
+\Gamma_1 &amp;: A_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix},\quad A_2 = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix},\quad A_3 = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{pmatrix},\quad A_1 = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix} \\
 \Gamma_2 &amp;: B_1 = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{pmatrix},\quad B_2 = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix},\quad B_3 = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix},\quad B_4 = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}.
-\end{align*}</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：<span class="tex-math">\Gamma_1</span> 中第四个矩阵标作 <span class="tex-math">A_1</span>，应为 <span class="tex-math">A_4</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -127,7 +127,7 @@ x_1 &amp; x_2 &amp; x_3 &amp; \cdots &amp; x_n - a_n
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>证明：存在 <span class="tex-math">B \in \mathbb{R}^{m\times n}</span>（原文如此），满足 <span class="tex-math">AB = O</span>，<span class="tex-math">BA = O</span>，<span class="tex-math">\operatorname{rank}(B) = m - r</span>．</p>
+<p>证明：存在 <span class="tex-math">B \in \mathbb{R}^{m\times n}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">B \in \mathbb{R}^{n\times m}</span>）</span>，满足 <span class="tex-math">AB = O</span>，<span class="tex-math">BA = O</span>，<span class="tex-math">\operatorname{rank}(B) = m - r</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

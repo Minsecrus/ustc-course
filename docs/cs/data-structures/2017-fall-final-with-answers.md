@@ -6,7 +6,7 @@ title: "2017 年秋季学期数据结构及其算法期末试卷（A 卷）及�
 
 <div class="exam-links">
 
-[试题](/cs/data-structures/2017-fall-final) / [答案](/cs/data-structures/2017-fall-final-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2017-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2017-fall-final/2017-fall-final.tex)
+[试题](/cs/data-structures/2017-fall-final) / [答案](/cs/data-structures/2017-fall-final-answers) / **试题+答案** · [下载 PDF（118 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/data-structures/pdf/2017-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/data-structures/latex/2017-fall-final/2017-fall-final.tex)
 
 </div>
 
@@ -48,7 +48,7 @@ C. 都是先进先出  D. 没有共同点</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>10.（原文如此）设有 6 个结点的无向连通图，该图至少应有（）条边。</p>
+<p>10.<span class="exam-note">（注：原卷此处题号印作 10）</span>设有 6 个结点的无向连通图，该图至少应有（）条边。</p>
 <p>A. 5 B. 6 C. 7 D. 8</p>
 <p><strong>【解答】</strong> A</p>
 </dd>

@@ -6,7 +6,7 @@ title: "2024 年春季学期线性代数 B1 期中试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2024-spring-midterm-a) / **答案** / [试题+答案](/math/linear-algebra-b1/2024-spring-midterm-a-with-answers) · [下载 PDF（111 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2024-spring-midterm-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2024-spring-midterm-a/2024-spring-midterm-a.tex)
+[试题](/math/linear-algebra-b1/2024-spring-midterm-a) / **答案** / [试题+答案](/math/linear-algebra-b1/2024-spring-midterm-a-with-answers) · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2024-spring-midterm-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2024-spring-midterm-a/2024-spring-midterm-a.tex)
 
 </div>
 
@@ -147,9 +147,9 @@ title: "2024 年春季学期线性代数 B1 期中试卷（A 卷）参考解答"
     1 &amp; 0 &amp; -1 &amp; 0 &amp; -a-1 \\
     a+3 &amp; 0 &amp; 0 &amp; 0 &amp; -a^2-a
   \end{pmatrix}.
-\end{align*}</span> （原文如此；做行变换累加第二、三行时，后两步最后一行的右端项实际应依次为 <span class="tex-math">-a^2-2a-1</span> 与 <span class="tex-math">-a^2-2a-2</span>。）</p>
-<p><strong>Case 2.1:</strong> <span class="tex-math">a = -3</span>（原文误印为 <span class="tex-math">a \ne -3</span>）。</p>
-<p>此时注意到增广矩阵的最后一行对应的方程是 <span class="tex-math">0 = -12</span>（原文如此；按正确右端项 <span class="tex-math">-a^2-2a-2</span> 代入 <span class="tex-math">a = -3</span> 应得 <span class="tex-math">0 = -5</span>），矛盾，从而方程组无解。</p>
+\end{align*}</span> <span class="exam-errata">（勘误：做行变换累加第二、三行时，后两步最后一行的右端项实际应依次为 <span class="tex-math">-a^2-2a-1</span> 与 <span class="tex-math">-a^2-2a-2</span>）</span></p>
+<p><strong>Case 2.1:</strong> <span class="tex-math">a = -3</span><span class="exam-errata">（勘误：原文误印为 <span class="tex-math">a \ne -3</span>）</span>。</p>
+<p>此时注意到增广矩阵的最后一行对应的方程是 <span class="tex-math">0 = -12</span><span class="exam-errata">（勘误：按正确右端项 <span class="tex-math">-a^2-2a-2</span> 代入 <span class="tex-math">a = -3</span> 应得 <span class="tex-math">0 = -5</span>）</span>，矛盾，从而方程组无解。</p>
 <p><strong>Case 2.2:</strong> <span class="tex-math">a \ne 1, -3</span>。</p>
 <p>此时系数矩阵的行列式非零（我们通过初等变换已经几乎将系数矩阵变换成了一个对角阵），所以原方程有唯一解，解为 <span class="tex-math tex-display">\bm{x} = \begin{pmatrix}
     \dfrac{-a^2-2a-2}{a+3} \\[8pt]
@@ -202,7 +202,7 @@ title: "2024 年春季学期线性代数 B1 期中试卷（A 卷）参考解答"
     1 &amp; 0 &amp; 0 &amp; 0
   \end{vmatrix}
   = x^4.
-\end{align*}</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：将第 <span class="tex-math">4</span> 行从前 <span class="tex-math">3</span> 行减去后，第 <span class="tex-math">1</span> 列前 <span class="tex-math">3</span> 项应为 <span class="tex-math">0</span>，行列式结果仍为 <span class="tex-math">x^4</span>）</span></p>
 </div>
 
 ## 五、（10 分）
@@ -263,11 +263,11 @@ title: "2024 年春季学期线性代数 B1 期中试卷（A 卷）参考解答"
 <dt><span>(2)</span></dt>
 <dd>
 <p>容易验证 <span class="tex-math">f_j(x) \in V_k</span>。下面先验证它们线性无关。事实上这点也是比较显然的，因为 <span class="tex-math">f_j(x)</span> 的次数不相同。假设存在一系列常数 <span class="tex-math">\{\alpha_1, \dots, \alpha_{n-1}\}</span>，使得 <span class="tex-math tex-display">\sum_{j=1}^{n-1} \alpha_j f_j(x) = 0.</span> 比较两边各次项系数就可以得到 <span class="tex-math">\alpha_j = 0</span>，从而 <span class="tex-math">f_j(x)</span> 线性无关。</p>
-<p>假设 <span class="tex-math">g(x) = a_0 + a_1 x + \cdots + a_{n-1} x^{n-1} \in V_k</span>，那么就可以得到 <span class="tex-math tex-display">\int_0^k f(x)\,\mathrm{d}x = \sum_{i=0}^{n-1} \frac{k^{i+1}}{i+1} a_i = 0.</span> （原文如此，此处 <span class="tex-math">f(x)</span> 指代 <span class="tex-math">g(x)</span>。） 很容易发现这是一个关于 <span class="tex-math">a_0, \dots, a_{n-1}</span> 的线性方程，并且解空间（即 <span class="tex-math">V_k</span>）的维数是 <span class="tex-math">n - 1</span>。而我们已经证明向量组 <span class="tex-math">\{f_1, \dots, f_{n-1}\}</span> 线性无关，而恰好其中有 <span class="tex-math">n - 1</span> 个向量，从而它们就是 <span class="tex-math">V_k</span> 的一组基。</p>
+<p>假设 <span class="tex-math">g(x) = a_0 + a_1 x + \cdots + a_{n-1} x^{n-1} \in V_k</span>，那么就可以得到 <span class="tex-math tex-display">\int_0^k f(x)\,\mathrm{d}x = \sum_{i=0}^{n-1} \frac{k^{i+1}}{i+1} a_i = 0.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">f(x)</span> 应为 <span class="tex-math">g(x)</span>）</span> 很容易发现这是一个关于 <span class="tex-math">a_0, \dots, a_{n-1}</span> 的线性方程，并且解空间（即 <span class="tex-math">V_k</span>）的维数是 <span class="tex-math">n - 1</span>。而我们已经证明向量组 <span class="tex-math">\{f_1, \dots, f_{n-1}\}</span> 线性无关，而恰好其中有 <span class="tex-math">n - 1</span> 个向量，从而它们就是 <span class="tex-math">V_k</span> 的一组基。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p><strong>法一：</strong> 假设 <span class="tex-math">g(x) = a_0 + a_1 x + \cdots + a_{n-1} x^{n-1} \in \bigcap_{k=1}^n V_k</span>，则有 <span class="tex-math tex-display">\int_0^k f(x)\,\mathrm{d}x = \sum_{i=0}^{n-1} \frac{k^{i+1}}{i+1} a_i = 0,\qquad k = 1, \dots, n.</span> （原文如此，此处 <span class="tex-math">f(x)</span> 指代 <span class="tex-math">g(x)</span>。）对应的线性方程组可以写成如下的形式： <span class="tex-math tex-display">\begin{pmatrix}
+<p><strong>法一：</strong> 假设 <span class="tex-math">g(x) = a_0 + a_1 x + \cdots + a_{n-1} x^{n-1} \in \bigcap_{k=1}^n V_k</span>，则有 <span class="tex-math tex-display">\int_0^k f(x)\,\mathrm{d}x = \sum_{i=0}^{n-1} \frac{k^{i+1}}{i+1} a_i = 0,\qquad k = 1, \dots, n.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">f(x)</span> 应为 <span class="tex-math">g(x)</span>）</span>对应的线性方程组可以写成如下的形式： <span class="tex-math tex-display">\begin{pmatrix}
       1 &amp; 1 &amp; \cdots &amp; 1 \\
       2 &amp; 2^2 &amp; \cdots &amp; 2^n \\
       \vdots &amp; \vdots &amp; &amp; \vdots \\
@@ -302,14 +302,7 @@ title: "2024 年春季学期线性代数 B1 期中试卷（A 卷）参考解答"
 <dd>
 <p>首先，我们证明如果存在一个 <span class="tex-math">k \in \mathbb{N}_+</span>，使得 <span class="tex-math">r(\bm{A}^k) = r(\bm{A}^{k+1})</span>，那么 <span class="tex-math tex-display">r(\bm{A}^k) = r(\bm{A}^{k+1}) = r(\bm{A}^{k+2}) = \cdots.</span> 根据归纳法，我们只需要证明 <span class="tex-math">r(\bm{A}^{k+1}) = r(\bm{A}^{k+2})</span> 即可。首先 <span class="tex-math tex-display">r(\bm{A}^{k+2}) = r(\bm{A}^{k+1} \cdot \bm{A}) \le r(\bm{A}^{k+1}).</span> 下面只需要证明 <span class="tex-math">r(\bm{A}^{k+2}) \ge r(\bm{A}^{k+1})</span>。考虑下面三个线性方程组： <span class="tex-math tex-display">\bm{A}^k \bm{x} = \bm{0},\qquad \bm{A}^{k+1} \bm{x} = \bm{0},\qquad \bm{A}^{k+2} \bm{x} = \bm{0}.</span> 它们的解空间分别记作 <span class="tex-math">V_0, V_1, V_2</span>。注意到有一个显然的包含关系 <span class="tex-math">V_0 \subseteq V_1 \subseteq V_2</span>。</p>
 <p>结合 <span class="tex-math">r(\bm{A}^k) = r(\bm{A}^{k+1})</span> 得到 <span class="tex-math">\dim(V_0) = \dim(V_1)</span>，从而 <span class="tex-math">V_0 = V_1</span>。那么我们接下来证明 <span class="tex-math">V_2 \subseteq V_1</span>。对任意 <span class="tex-math">\bm{x} \in V_2</span>，有 <span class="tex-math tex-display">\bm{A}^{k+2} \bm{x} = \bm{A}^{k+1} \cdot \bm{A}\bm{x} = \bm{0},</span> 从而我们得到 <span class="tex-math">\bm{A}\bm{x} \in V_1</span>。结合 <span class="tex-math">V_0 = V_1</span> 得到 <span class="tex-math">\bm{A}\bm{x} \in V_0</span>，于是有 <span class="tex-math tex-display">\bm{A}^k \cdot \bm{A}\bm{x} = \bm{0},</span> 即 <span class="tex-math">\bm{A}^{k+1}\bm{x} = \bm{0}</span>，所以 <span class="tex-math">\bm{x} \in V_1</span>。这就证明了 <span class="tex-math">V_2 \subseteq V_1</span>，于是 <span class="tex-math">\dim(V_2) \le \dim(V_1)</span>，所以就得到了 <span class="tex-math">\operatorname{rank}(\bm{A}^{k+2}) \ge \operatorname{rank}(\bm{A}^{k+1})</span>。再结合之前已经证明过的 <span class="tex-math">\operatorname{rank}(\bm{A}^{k+2}) \le \operatorname{rank}(\bm{A}^{k+1})</span>，我们就得到了 <span class="tex-math">\operatorname{rank}(\bm{A}^{k+1}) = \operatorname{rank}(\bm{A}^{k+2})</span>。</p>
-<p>现在我们距离本题中得到的结论还差一步，那就是证明存在一个 <span class="tex-math">k \le n</span>，使得 <span class="tex-math">r(\bm{A}^k) = r(\bm{A}^{k+1})</span>。首先，如果 <span class="tex-math">\bm{A}</span> 可逆，那么 <span class="tex-math">\bm{A}^k</span> 可逆（<span class="tex-math">\forall\, k</span>），这样的话题目中的结论就自然成立了，所以我们下面只考虑 <span class="tex-math">\bm{A}</span> 不可逆的情况。我们假设这样的 <span class="tex-math">k</span> 不存在，那么就有 <span class="tex-math">r(\bm{A}^k) &gt; r(\bm{A}^{k+1})</span>。（注意，按照逻辑来讲，这里得到的应该是 <span class="tex-math">r(\bm{A}^k) \ne r(\bm{A}^{k+1})</span>，但是之前已经证明过了 <span class="tex-math">r(\bm{A}^k) \le r(\bm{A}^{k+1})</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>，所以这里就直接得到了 <span class="tex-math">r(\bm{A}^k) &gt; r(\bm{A}^{k+1})</span>。）将这个结论稍微变形一下就得到了 <span class="tex-math tex-display">r(\bm{A}^{k+1}) \le r(\bm{A}^k) - 1.</span> 那么利用归纳法（或者只是简单的递推）就可以得到 <span class="tex-math tex-display">r(\bm{A}^n) \le r(\bm{A}) - (n - 1).</span> 由于 <span class="tex-math">\bm{A}</span> 不可逆，所以 <span class="tex-math">r(\bm{A}) \le n - 1</span>，从而 <span class="tex-math">r(\bm{A}^n) \le 0</span>，这迫使 <span class="tex-math">r(\bm{A}^n) = 0</span>，即 <span class="tex-math">\bm{A}</span> 是零矩阵<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>，那么题目中的结论自然成立。综上，我们得到了原结论成立。</p>
+<p>现在我们距离本题中得到的结论还差一步，那就是证明存在一个 <span class="tex-math">k \le n</span>，使得 <span class="tex-math">r(\bm{A}^k) = r(\bm{A}^{k+1})</span>。首先，如果 <span class="tex-math">\bm{A}</span> 可逆，那么 <span class="tex-math">\bm{A}^k</span> 可逆（<span class="tex-math">\forall\, k</span>），这样的话题目中的结论就自然成立了，所以我们下面只考虑 <span class="tex-math">\bm{A}</span> 不可逆的情况。我们假设这样的 <span class="tex-math">k</span> 不存在，那么就有 <span class="tex-math">r(\bm{A}^k) &gt; r(\bm{A}^{k+1})</span>。（注意，按照逻辑来讲，这里得到的应该是 <span class="tex-math">r(\bm{A}^k) \ne r(\bm{A}^{k+1})</span>，但是之前已经证明过了 <span class="tex-math">r(\bm{A}^k) \le r(\bm{A}^{k+1})</span><span class="exam-errata">（勘误：实际已证得的是 <span class="tex-math">r(\bm{A}^k) \ge r(\bm{A}^{k+1})</span>）</span>，所以这里就直接得到了 <span class="tex-math">r(\bm{A}^k) &gt; r(\bm{A}^{k+1})</span>。）将这个结论稍微变形一下就得到了 <span class="tex-math tex-display">r(\bm{A}^{k+1}) \le r(\bm{A}^k) - 1.</span> 那么利用归纳法（或者只是简单的递推）就可以得到 <span class="tex-math tex-display">r(\bm{A}^n) \le r(\bm{A}) - (n - 1).</span> 由于 <span class="tex-math">\bm{A}</span> 不可逆，所以 <span class="tex-math">r(\bm{A}) \le n - 1</span>，从而 <span class="tex-math">r(\bm{A}^n) \le 0</span>，这迫使 <span class="tex-math">r(\bm{A}^n) = 0</span>，即 <span class="tex-math">\bm{A}</span> 是零矩阵<span class="exam-errata">（勘误：应为 <span class="tex-math">\bm{A}^n</span> 是零矩阵）</span>，那么题目中的结论自然成立。综上，我们得到了原结论成立。</p>
 </dd>
 </dl>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr />
-<ol>
-<li id="fn1"><p>原文如此，实际已证得的是 <span class="tex-math">r(\bm{A}^k) \ge r(\bm{A}^{k+1})</span>。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>原文如此，应为 <span class="tex-math">\bm{A}^n</span> 是零矩阵。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section>
 </div>

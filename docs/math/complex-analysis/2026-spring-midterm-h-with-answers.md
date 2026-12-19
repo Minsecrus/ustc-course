@@ -6,7 +6,7 @@ title: "2026 年春季学期复分析（H）期中试卷（英文班）及参考
 
 <div class="exam-links">
 
-[试题](/math/complex-analysis/2026-spring-midterm-h) / [答案](/math/complex-analysis/2026-spring-midterm-h-answers) / **试题+答案** · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-h/2026-spring-midterm-h.tex)
+[试题](/math/complex-analysis/2026-spring-midterm-h) / [答案](/math/complex-analysis/2026-spring-midterm-h-answers) / **试题+答案** · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2026-spring-midterm-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2026-spring-midterm-h/2026-spring-midterm-h.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2026 年春季学期复分析（H）期中试卷（英文班）及参考
 <dt><span>1.</span></dt>
 <dd>
 <p>Let <span class="tex-math">f</span> be a holomorphic function in the open unit disk <span class="tex-math">D = \{z \in \mathbb{C} \mid |z| &lt; 1\}</span>. If <span class="tex-math">|f(z)| \equiv 1</span> for all <span class="tex-math">z \in D</span>, show that <span class="tex-math">f</span> is a constant function.</p>
-<p><strong>【解答】</strong> By hypothesis, <span class="tex-math">|f(z)| = 1</span> everywhere in <span class="tex-math">D</span>. Since <span class="tex-math">f</span> is holomorphic on <span class="tex-math">D</span>, its modulus <span class="tex-math">|f(z)|</span> attains its local maximum (which is <span class="tex-math">1</span>) at any interior point in <span class="tex-math">D</span>. According to the Maximum Modulus Principle, if the modulus of a non-constant [sic] holomorphic function attains a maximum in the interior of a domain, the function must be constant. Therefore, <span class="tex-math">f(z)</span> must be a constant function.</p>
+<p><strong>【解答】</strong> By hypothesis, <span class="tex-math">|f(z)| = 1</span> everywhere in <span class="tex-math">D</span>. Since <span class="tex-math">f</span> is holomorphic on <span class="tex-math">D</span>, its modulus <span class="tex-math">|f(z)|</span> attains its local maximum (which is <span class="tex-math">1</span>) at any interior point in <span class="tex-math">D</span>. According to the Maximum Modulus Principle, if the modulus of a non-constant holomorphic function attains a maximum in the interior of a domain, the function must be constant.<span class="exam-errata">（勘误：此处应删去 non-constant，或改为 cannot attain a maximum）</span> Therefore, <span class="tex-math">f(z)</span> must be a constant function.</p>
 <p><em>(Alternative proof: Since <span class="tex-math">|f|^2 = u^2 + v^2 = 1</span>, taking partial derivatives yields <span class="tex-math">uu_x + vv_x = 0</span> and <span class="tex-math">uu_y + vv_y = 0</span>. Applying the Cauchy-Riemann equations <span class="tex-math">u_x = v_y</span> and <span class="tex-math">u_y = -v_x</span>, we get <span class="tex-math">uu_x - vu_y = 0</span> and <span class="tex-math">vu_x + uu_y = 0</span>. Since <span class="tex-math">u^2 + v^2 = 1 \neq 0</span>, the only solution is <span class="tex-math">u_x = u_y = v_x = v_y = 0</span>, implying <span class="tex-math">f</span> is constant.)</em></p>
 </dd>
 <dt><span>2.</span></dt>
@@ -94,8 +94,8 @@ title: "2026 年春季学期复分析（H）期中试卷（英文班）及参考
 f(z) &amp;= \sum_{n=1}^{\infty} \frac{z^n}{n} - \sum_{n=1}^{\infty} \frac{z^n}{n+1} \\
      &amp;= -\log(1 - z) - \frac{1}{z}\sum_{n=1}^{\infty} \frac{z^{n+1}}{n+1} \\
      &amp;= -\log(1 - z) - \frac{1}{z}\bigl(-\log(1 - z) - z\bigr) \\
-     &amp;= 1 + \left(1 - \frac{1}{z}\right)\log(1 - z) \quad \text{[sic]}
-\end{align*}</span> where <span class="tex-math">\log</span> denotes the principal branch of the complex logarithm.</p>
+     &amp;= 1 + \left(1 - \frac{1}{z}\right)\log(1 - z)
+\end{align*}</span> <span class="exam-errata">（勘误：上式末行系数符号有误，应为 <span class="tex-math">1+\left(\frac{1}{z}-1\right)\log(1-z)</span>）</span> where <span class="tex-math">\log</span> denotes the principal branch of the complex logarithm.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

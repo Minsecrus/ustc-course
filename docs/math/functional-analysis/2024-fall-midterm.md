@@ -6,7 +6,7 @@ title: "2024 年秋季学期泛函分析期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/functional-analysis/2024-fall-midterm-answers) / [试题+答案](/math/functional-analysis/2024-fall-midterm-with-answers) · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2024-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2024-fall-midterm/2024-fall-midterm.tex)
+**试题** / [答案](/math/functional-analysis/2024-fall-midterm-answers) / [试题+答案](/math/functional-analysis/2024-fall-midterm-with-answers) · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2024-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2024-fall-midterm/2024-fall-midterm.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2024 年秋季学期泛函分析期中试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（每题 5 分）请从 4 个选项中选出唯一正确的选项。如果正确选项数个数（原文如此）不是 1，请填写 <span class="tex-math">E</span>。</p>
+<p>（每题 5 分）请从 4 个选项中选出唯一正确的选项。如果正确选项个数不是 1，请填写 <span class="tex-math">E</span>。</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -140,7 +140,7 @@ title: "2024 年秋季学期泛函分析期中试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>（10 分）进一步假设我们有一簇 <span class="tex-math">(M_i, g_i)</span> 上的一致有界调和函数。由 Cheng-Yau 的梯度估计知道，它们一致 Lipchitz（原文如此）。从而我们得到 <span class="tex-math">X</span> 上的一簇实值函数 <span class="tex-math">f_i,\ i = 1, 2, \ldots</span>，它们一致有界，且一致 Lipchitz（原文如此），换句话说，存在 <span class="tex-math">L</span> 使得对于任意的 <span class="tex-math">i</span>，任意的 <span class="tex-math">x, y \in X</span>，我们有 <span class="tex-math">|f_i(x) - f_i(y)| \le L d(x, y)</span>。请利用这些信息证明 <span class="tex-math">f_i</span> 有一致收敛的子列。</p>
+<p>（10 分）进一步假设我们有一簇 <span class="tex-math">(M_i, g_i)</span> 上的一致有界调和函数。由 Cheng-Yau 的梯度估计知道，它们一致 Lipschitz。从而我们得到 <span class="tex-math">X</span> 上的一簇实值函数 <span class="tex-math">f_i,\ i = 1, 2, \ldots</span>，它们一致有界，且一致 Lipschitz，换句话说，存在 <span class="tex-math">L</span> 使得对于任意的 <span class="tex-math">i</span>，任意的 <span class="tex-math">x, y \in X</span>，我们有 <span class="tex-math">|f_i(x) - f_i(y)| \le L d(x, y)</span>。请利用这些信息证明 <span class="tex-math">f_i</span> 有一致收敛的子列。</p>
 </dd>
 </dl>
 </dd>

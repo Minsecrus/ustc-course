@@ -127,7 +127,7 @@ title: "2007 年秋季学期电子电路基础期末试卷（B 卷）"
 </dd>
 <dt><span><strong>七、</strong></span></dt>
 <dd>
-<p>分析该电路能否振荡？如果能振荡，求出其振荡频率，如果不能振荡，请改正并求出振荡频率。（<span class="tex-math">10'</span>）（原卷题号重复，原文如此）</p>
+<p>分析该电路能否振荡？如果能振荡，求出其振荡频率，如果不能振荡，请改正并求出振荡频率。（<span class="tex-math">10'</span>）<span class="exam-note">（注：原卷题号重复）</span></p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2007-fall-final-b-fig-22.svg" alt="图 22" loading="lazy" /></span></div>
 </div>
@@ -150,7 +150,7 @@ title: "2007 年秋季学期电子电路基础期末试卷（B 卷）"
 </dd>
 <dt><span><strong>十、</strong></span></dt>
 <dd>
-<p><strong>附加题</strong>（<span class="tex-math">10'</span>，任意选做其中一道题目。）（原卷题号重复，原文如此）</p>
+<p><strong>附加题</strong>（<span class="tex-math">10'</span>，任意选做其中一道题目。）<span class="exam-note">（注：原卷题号重复）</span></p>
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2019 年秋季学期复变函数（B）补考试卷"
 
 <div class="exam-links">
 
-[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-makeup-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-makeup-b/2019-fall-makeup-b.tex)
+[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-makeup-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-makeup-b/2019-fall-makeup-b.tex)
 
 </div>
 
@@ -38,7 +38,8 @@ title: "2019 年秋季学期复变函数（B）补考试卷"
 <p><span class="tex-math">f(z) = \mathrm{e}^x(\cos y + \mathrm{i}\sin y)</span></p>
 </dd>
 </dl>
-<h2 class="unnumbered" id="三计算复积分30-分-10-分-times-3原文如此">三、计算复积分（30 分 = 10 分 <span class="tex-math">\times</span> 3，原文如此）</h2>
+<h2 class="unnumbered" id="三计算复积分30-分-10-分-times-3">三、计算复积分（30 分 = 10 分 <span class="tex-math">\times</span> 3）</h2>
+<p><span class="exam-errata">（勘误：本大题共 5 小题，分值标注“30 分 = 10 分 <span class="tex-math">\times</span> 3”不一致）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -69,7 +70,7 @@ title: "2019 年秋季学期复变函数（B）补考试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\int_0^{2\mathrm{i}} \frac{1}{(10 - 8\cos\theta)^2}\,\mathrm{d}\theta</span>（原文如此）.</p>
+<p><span class="tex-math">\displaystyle\int_0^{2\mathrm{i}} \frac{1}{(10 - 8\cos\theta)^2}\,\mathrm{d}\theta</span><span class="exam-errata">（勘误：积分上限疑为 <span class="tex-math">2\pi</span>）</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

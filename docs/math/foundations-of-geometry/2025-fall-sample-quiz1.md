@@ -6,12 +6,12 @@ title: "2025 年秋季学期几何学基础第一次小测试卷（题型示例�
 
 <div class="exam-links">
 
-[下载 PDF（27 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-sample-quiz1/2025-fall-sample-quiz1.tex)
+[下载 PDF（29 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2025-fall-sample-quiz1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2025-fall-sample-quiz1/2025-fall-sample-quiz1.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<p>考虑空间中三个点（原文如此）<span class="tex-math">A(2,0,2)</span>, <span class="tex-math">B(2,0,1)</span>, <span class="tex-math">C(1,1,3)</span>, <span class="tex-math">D(7,3,0)</span>.</p>
+<p>考虑空间中三个点<span class="exam-errata">（勘误：此处列出了四个点 <span class="tex-math">A,B,C,D</span>）</span><span class="tex-math">A(2,0,2)</span>, <span class="tex-math">B(2,0,1)</span>, <span class="tex-math">C(1,1,3)</span>, <span class="tex-math">D(7,3,0)</span>.</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

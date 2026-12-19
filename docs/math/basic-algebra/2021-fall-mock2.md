@@ -6,7 +6,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷（迫真版）"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock2/2021-fall-mock2.tex)
+[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock2/2021-fall-mock2.tex)
 
 </div>
 
@@ -81,7 +81,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷（迫真版）"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p><span class="tex-math">R</span> 是交换环，<span class="tex-math">f(x) = \sum_{k=0}^{n} a_k x^n \in R[x]</span>（原文如此），证明：</p>
+<p><span class="tex-math">R</span> 是交换环，<span class="tex-math">f(x) = \sum_{k=0}^{n} a_k x^n \in R[x]</span><span class="exam-errata">（勘误：<span class="tex-math">x^n</span> 应为 <span class="tex-math">x^k</span>）</span>，证明：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

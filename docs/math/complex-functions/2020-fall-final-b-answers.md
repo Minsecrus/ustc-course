@@ -6,7 +6,7 @@ title: "2020 年秋季学期复变函数（B）期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/complex-functions/2020-fall-final-b) / **答案** / [试题+答案](/math/complex-functions/2020-fall-final-b-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2020-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2020-fall-final-b/2020-fall-final-b.tex)
+[试题](/math/complex-functions/2020-fall-final-b) / **答案** / [试题+答案](/math/complex-functions/2020-fall-final-b-with-answers) · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2020-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2020-fall-final-b/2020-fall-final-b.tex)
 
 </div>
 
@@ -54,12 +54,12 @@ title: "2020 年秋季学期复变函数（B）期末试卷参考解答"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>该函数 <span class="tex-math">f</span> 在 <span class="tex-math">|z| &lt; 4</span> 中有 <span class="tex-math">1</span> 阶极点 <span class="tex-math">0, \pi</span>（原文如此，漏计极点 <span class="tex-math">-\pi</span>）且 <span class="tex-math tex-display">\operatorname{Res}[f, 0] = -\frac{1}{30}, \qquad
+<p>该函数 <span class="tex-math">f</span> 在 <span class="tex-math">|z| &lt; 4</span> 中有 <span class="tex-math">1</span> 阶极点 <span class="tex-math">0, \pi</span><span class="exam-errata">（勘误：漏计极点 <span class="tex-math">-\pi</span>）</span>且 <span class="tex-math tex-display">\operatorname{Res}[f, 0] = -\frac{1}{30}, \qquad
 \operatorname{Res}[f, \pi] = \frac{1}{(\pi + 6)(5 - \pi)},</span> 因此该积分为 <span class="tex-math tex-display">2\pi i\left(-\frac{1}{30} + \frac{1}{(\pi + 6)(5 - \pi)}\right) = \frac{\pi^2(\pi + 1)i}{15(\pi + 6)(5 - \pi)}.</span></p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p>函数 <span class="tex-math">\displaystyle R(z) = \frac{1}{z^2 + 2z + 3}</span>（原文如此）在上半平面有 <span class="tex-math">1</span> 阶极点 <span class="tex-math">-1 + 2i</span>，因此 <span class="tex-math tex-display">\operatorname{Res}[R(z)e^{iz}, -1 + 2i] = \frac{e^{-2-i}}{4i} = \frac{-\sin 1 - i\cos 1}{4e^2},</span> 原积分等于 <span class="tex-math tex-display">\operatorname{Re}\!\left[\int_{-\infty}^{+\infty} \frac{e^{ix}}{x^2 + 2x + 5}\,\mathrm{d}x\right]
+<p>函数 <span class="tex-math">\displaystyle R(z) = \frac{1}{z^2 + 2z + 3}</span><span class="exam-errata">（勘误：分母应为 <span class="tex-math">z^2 + 2z + 5</span>）</span>在上半平面有 <span class="tex-math">1</span> 阶极点 <span class="tex-math">-1 + 2i</span>，因此 <span class="tex-math tex-display">\operatorname{Res}[R(z)e^{iz}, -1 + 2i] = \frac{e^{-2-i}}{4i} = \frac{-\sin 1 - i\cos 1}{4e^2},</span> 原积分等于 <span class="tex-math tex-display">\operatorname{Re}\!\left[\int_{-\infty}^{+\infty} \frac{e^{ix}}{x^2 + 2x + 5}\,\mathrm{d}x\right]
 = \operatorname{Re}\!\left[2\pi i\,\frac{-\sin 1 - i\cos 1}{4e^2}\right]
 = \frac{\pi \cos 1}{2e^2}.</span></p>
 </dd>
@@ -87,7 +87,7 @@ title: "2020 年秋季学期复变函数（B）期末试卷参考解答"
 <dd>
 <p><strong>证明.</strong>设 <span class="tex-math">R' &gt; |a|</span>，则函数 <span class="tex-math">\dfrac{f(z)}{z - a}</span> 在 <span class="tex-math">|z| &gt; R'</span> 上解析，因此由多连通区域的柯西积分定理，对任意 <span class="tex-math">R'' &gt; R' + |a|</span>， <span class="tex-math tex-display">\int_{|z|=R'} \frac{f(z)}{z - a}\,\mathrm{d}z = \int_{|z-a|=R''} \frac{f(z)}{z - a}\,\mathrm{d}z.</span> 由长大不等式 <span class="tex-math tex-display">\left|\int_{|z-a|=R''} \frac{f(z)}{z - a}\,\mathrm{d}z - 2\pi i f(a)\right|
 = \left|\int_{|z-a|=R''} \frac{f(z) - f(a)}{z - a}\,\mathrm{d}z\right|
-\le 2\pi \max_{|z-a|=R''} |f(z) - f(a)|.</span> 令 <span class="tex-math">R' \to +\infty</span>（原文如此），则 <span class="tex-math tex-display">\int_{|z|=R'} \frac{f(z)}{z - a}\,\mathrm{d}z = \int_{|z-a|=R''} \frac{f(z)}{z - a}\,\mathrm{d}z = 2\pi i f(a).</span> 设 <span class="tex-math">D</span> 为区域 <span class="tex-math">R &lt; |z| &lt; R'</span>，<span class="tex-math">C</span> 为其边界。由多连通区域的柯西积分定理 <span class="tex-math tex-display">\int_{|z|=R'} \frac{f(z)}{z - a}\,\mathrm{d}z - \int_{|z|=R} \frac{f(z)}{z - a}\,\mathrm{d}z
+\le 2\pi \max_{|z-a|=R''} |f(z) - f(a)|.</span> 令 <span class="tex-math">R' \to +\infty</span><span class="exam-errata">（勘误：应为 <span class="tex-math">R'' \to +\infty</span>）</span>，则 <span class="tex-math tex-display">\int_{|z|=R'} \frac{f(z)}{z - a}\,\mathrm{d}z = \int_{|z-a|=R''} \frac{f(z)}{z - a}\,\mathrm{d}z = 2\pi i f(a).</span> 设 <span class="tex-math">D</span> 为区域 <span class="tex-math">R &lt; |z| &lt; R'</span>，<span class="tex-math">C</span> 为其边界。由多连通区域的柯西积分定理 <span class="tex-math tex-display">\int_{|z|=R'} \frac{f(z)}{z - a}\,\mathrm{d}z - \int_{|z|=R} \frac{f(z)}{z - a}\,\mathrm{d}z
 = \int_{C} \frac{f(z)}{z - a}\,\mathrm{d}z = 2\pi i f(a),</span> 因此 <span class="tex-math tex-display">\int_{|z|=R} \frac{f(z)}{z - a}\,\mathrm{d}z = 0.</span></p>
 </dd>
 </dl>

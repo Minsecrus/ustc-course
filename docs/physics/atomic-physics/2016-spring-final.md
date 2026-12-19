@@ -6,7 +6,7 @@ title: "2016 年春季学期原子物理学（A）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/atomic-physics/2016-spring-final-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-with-answers) · [下载 PDF（105 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final/2016-spring-final.tex)
+**试题** / [答案](/physics/atomic-physics/2016-spring-final-answers) / [试题+答案](/physics/atomic-physics/2016-spring-final-with-answers) · [下载 PDF（111 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -141,7 +141,7 @@ title: "2016 年春季学期原子物理学（A）期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p><span class="tex-math">\mathrm{Ti}</span> 原子 <span class="tex-math">3\mathrm{d}^3 4\mathrm{s}</span> 组态形成的 <span class="tex-math">5</span> 重态能级相对于基态分别高出 <span class="tex-math">6556.833\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6598.764\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6661.004\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6742.755\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6842.965.0\,\mathrm{cm}^{-1}</span>（原文如此），该 <span class="tex-math">5</span> 重态为 <span class="blank"></span>，其中能量最低能级的总角动量量子数 <span class="tex-math">J =</span> <span class="blank"></span>。</p>
+<p><span class="tex-math">\mathrm{Ti}</span> 原子 <span class="tex-math">3\mathrm{d}^3 4\mathrm{s}</span> 组态形成的 <span class="tex-math">5</span> 重态能级相对于基态分别高出 <span class="tex-math">6556.833\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6598.764\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6661.004\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6742.755\,\mathrm{cm}^{-1}</span>、<span class="tex-math">6842.965.0\,\mathrm{cm}^{-1}</span><span class="exam-errata">（勘误：多出小数部分 .0，应为 <span class="tex-math">6842.965\,\mathrm{cm}^{-1}</span>）</span>，该 <span class="tex-math">5</span> 重态为 <span class="blank"></span>，其中能量最低能级的总角动量量子数 <span class="tex-math">J =</span> <span class="blank"></span>。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2024 年秋季学期线性代数 A2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a2/2024-fall-final) / **答案** / [试题+答案](/math/linear-algebra-a2/2024-fall-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2024-fall-final/2024-fall-final.tex)
+[试题](/math/linear-algebra-a2/2024-fall-final) / **答案** / [试题+答案](/math/linear-algebra-a2/2024-fall-final-with-answers) · [下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2024-fall-final/2024-fall-final.tex)
 
 </div>
 
@@ -24,7 +24,7 @@ title: "2024 年秋季学期线性代数 A2 期末试卷参考解答"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p><span class="tex-math">\sqrt{15}</span>（原文如此）。（5分）</p>
+<p><span class="tex-math">\sqrt{15}</span><span class="exam-errata">（勘误：由 Cauchy-Schwarz 不等式，最大值应为 <span class="tex-math">3\sqrt{3}</span>）</span>。（5分）</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

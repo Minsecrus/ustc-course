@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程（B）模拟试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
+**试题** / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-with-answers) · [下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
 
 </div>
 
@@ -64,8 +64,8 @@ u(x,y,0;t) = u(x,y,1;t) = 0
 <p>求解定解问题。 <span class="tex-math tex-display">\begin{cases}
 u_{tt} = a^2\Delta_3 u\ (t &gt; 0,\ r &gt; 0)\\
 u|_{r=0}\ \text{有界},\ r = \sqrt{x^2+y^2+z^2}\\
-u|_{t-0} = 0,\ u_t|_{t-0} = \left(1+r^2\right)^{-2}\ \text{（原文如此）}
-\end{cases}</span></p>
+u|_{t-0} = 0,\ u_t|_{t-0} = \left(1+r^2\right)^{-2}
+\end{cases}</span> <span class="exam-errata">（勘误：第三行下标 <span class="tex-math">t-0</span> 应为 <span class="tex-math">t=0</span>）</span></p>
 </div>
 
 ## 七、（本题 15 分）
@@ -98,7 +98,7 @@ u|_{t=0} = 0
 <dd>
 <p><span class="tex-math">\nu</span> 阶 Bessel 方程：<span class="tex-math">x^2y'' + xy' + \left(x^2-\nu^2\right)y = 0</span>；<span class="tex-math">\nu</span> 阶 Bessel 函数： <span class="tex-math tex-display">J_\nu(x) = \sum_{k=0}^{+\infty}\frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}\left(\frac{x}{2}\right)^{2k+\nu};\qquad
 \text{Bessel 函数的母函数：}\ e^{\frac{x}{2}\left(\zeta-\zeta^{-1}\right)} = \sum_{n=-\infty}^{+\infty}J_n(x)\zeta^n</span> Bessel 函数在三类边界条件下的模平方： <span class="tex-math tex-display">N_{\nu 1n}^2 = \frac{a^2}{2}J_{\nu+1}^2(\omega_{1n}a),\qquad
-N_{\nu 2n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2}\right]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu 3n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\right]J_\nu^2(\omega_{3n}a)\quad\text{（原文如此）}</span></p>
+N_{\nu 2n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2}\right]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu 3n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\right]J_\nu^2(\omega_{3n}a)</span> <span class="exam-errata">（勘误：括号内第二项分母 <span class="tex-math">\omega_{2n}^2</span> 应为 <span class="tex-math">\omega_{3n}^2</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

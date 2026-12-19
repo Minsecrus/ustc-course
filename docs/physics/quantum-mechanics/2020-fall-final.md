@@ -6,7 +6,7 @@ title: "2020 年秋季学期量子力学（A）期末试卷（杨焕雄班）"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/quantum-mechanics/2020-fall-final-answers) / [试题+答案](/physics/quantum-mechanics/2020-fall-final-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2020-fall-final/2020-fall-final.tex)
+**试题** / [答案](/physics/quantum-mechanics/2020-fall-final-answers) / [试题+答案](/physics/quantum-mechanics/2020-fall-final-with-answers) · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2020 年秋季学期量子力学（A）期末试卷（杨焕雄班）"
 <p>③（5 分）求 <span class="tex-math">t&gt;0</span> 时刻的状态波函数 <span class="tex-math">\psi(x,\ t)</span>.</p>
 <p>④（10 分）给出 <span class="tex-math">t&gt;0</span> 时刻振子位置坐标与动量的期望值。这两个期望值各自在什么条件下达到它们的最大值？</p>
 <p>⑤（2 分）描写该量子体系随时间演化过程中的表现行为。</p>
-<p>（本题小问编号 ③④⑤ 原文如此）</p>
+<p><span class="exam-note">（注：本题小问编号 ③④⑤ 照录原卷）</span></p>
 </dd>
 </dl>
 </div>

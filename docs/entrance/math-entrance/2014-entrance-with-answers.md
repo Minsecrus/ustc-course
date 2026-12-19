@@ -6,7 +6,7 @@ title: "2014 年新生入学考试（数学）试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/entrance/math-entrance/2014-entrance) / [答案](/entrance/math-entrance/2014-entrance-answers) / **试题+答案** · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
+[试题](/entrance/math-entrance/2014-entrance) / [答案](/entrance/math-entrance/2014-entrance-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
 
 </div>
 
@@ -35,7 +35,7 @@ title: "2014 年新生入学考试（数学）试卷及参考解答"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>今有三个样本点：<span class="tex-math">x = 1.0, y = 0.9;\ x = 2.0, y = 1,9</span>（原文如此）；<span class="tex-math">x = 3.0, y = 3.2</span>，问它们的回归直线方程是？</p>
+<p>今有三个样本点：<span class="tex-math">x = 1.0, y = 0.9;\ x = 2.0, y = 1.9</span>；<span class="tex-math">x = 3.0, y = 3.2</span>，问它们的回归直线方程是？</p>
 <p><strong>【解答】</strong> <span class="tex-math">y = 1.15x - 0.3</span></p>
 </dd>
 <dt><span>5.</span></dt>
@@ -83,7 +83,7 @@ S'(\theta) &amp;= \frac{\sin\theta + \cos\theta + \cos 2\theta(\sin\theta - \cos
 <dt><span>11.</span></dt>
 <dd>
 <p>初始时，甲盒子里有 <span class="tex-math">5</span> 个红球，乙盒子里面有 <span class="tex-math">5</span> 个白球。每次操作从甲乙两盒中同时分别取出一个球，并放入另一个盒子。<span class="tex-math">n</span> 次操作后，设甲中有 <span class="tex-math">X_n</span> 个红球，问 <span class="tex-math">X_1,\, X_2,\, \lim_{n \to +\infty} X_n</span> 分布列、数学期望。并探究 <span class="tex-math">X_n</span> 分布列、数学期望的求法。</p>
-<p><strong>【解答】</strong> <span class="tex-math">E(F_1) = 4</span>（原文如此，题干记作 <span class="tex-math">X_n</span>，下同）</p>
+<p><strong>【解答】</strong> <span class="tex-math">E(F_1) = 4</span><span class="exam-errata">（勘误：题干记作 <span class="tex-math">X_n</span>，下同）</span></p>
 <div class="center">
 <table>
 <thead>
@@ -127,17 +127,18 @@ S'(\theta) &amp;= \frac{\sin\theta + \cos\theta + \cos 2\theta(\sin\theta - \cos
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><span class="tex-math">P(F_1) = c</span>（原文如此）</td>
+<td style="text-align: center;"><span class="tex-math">P(F_1) = c</span></td>
 <td style="text-align: center;"><span class="tex-math">0</span></td>
 <td style="text-align: center;"><span class="tex-math">0</span></td>
 <td style="text-align: center;"><span class="tex-math">0</span></td>
 <td style="text-align: center;"><span class="tex-math">0.64</span></td>
 <td style="text-align: center;"><span class="tex-math">0.32</span></td>
-<td style="text-align: center;"><span class="tex-math">0.04\text{oo}</span>（原文如此）</td>
+<td style="text-align: center;"><span class="tex-math">0.04\text{oo}</span></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><span class="exam-errata">（勘误：上表左列应为 <span class="tex-math">P(F_2 = c)</span>，最右格 <span class="tex-math">0.04\text{oo}</span> 多印字母 oo）</span></p>
 </div>
 <div class="minipage">
 <p><span class="tex-math">\lim\limits_{n \to +\infty} E(F_n) = 2.5</span></p>
@@ -168,7 +169,7 @@ S'(\theta) &amp;= \frac{\sin\theta + \cos\theta + \cos 2\theta(\sin\theta - \cos
 </table>
 </div>
 </div>
-<p>求法：记 <span class="tex-math">f_{n,c} = P(F_n = c)</span>，并定义 <span class="tex-math">f_{n,0} = f_{n,6} = 0</span>，则有 <span class="tex-math tex-display">f_{n,c} = \frac{(c+1)^2}{25} f_{n,c+1} + \frac{(n-(c-1))^2}{25} f_{n,c-1} + \frac{2c(n-c)}{25} f_{n,c}\quad (1 \le c \le 5)</span> （原文如此）</p>
+<p>求法：记 <span class="tex-math">f_{n,c} = P(F_n = c)</span>，并定义 <span class="tex-math">f_{n,0} = f_{n,6} = 0</span>，则有 <span class="tex-math tex-display">f_{n,c} = \frac{(c+1)^2}{25} f_{n,c+1} + \frac{(n-(c-1))^2}{25} f_{n,c-1} + \frac{2c(n-c)}{25} f_{n,c}\quad (1 \le c \le 5)</span> <span class="exam-errata">（勘误：递推式右端应为 <span class="tex-math">f_{n-1,\cdot}</span>，且分子中 <span class="tex-math">n</span> 应为盒中球数 <span class="tex-math">5</span>）</span></p>
 </dd>
 </dl>
 </div>

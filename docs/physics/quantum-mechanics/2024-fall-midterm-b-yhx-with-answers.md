@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期中试卷（B 卷）（杨焕�
 
 <div class="exam-links">
 
-[试题](/physics/quantum-mechanics/2024-fall-midterm-b-yhx) / [答案](/physics/quantum-mechanics/2024-fall-midterm-b-yhx-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-b-yhx-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-b-yhx/2024-fall-midterm-b-yhx.tex)
+[试题](/physics/quantum-mechanics/2024-fall-midterm-b-yhx) / [答案](/physics/quantum-mechanics/2024-fall-midterm-b-yhx-answers) / **试题+答案** · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-midterm-b-yhx-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-midterm-b-yhx/2024-fall-midterm-b-yhx.tex)
 
 </div>
 
@@ -95,7 +95,7 @@ title: "2024 年秋季学期量子力学（A）期中试卷（B 卷）（杨焕�
 </dd>
 <dt><span><span class="tex-math">\circ</span></span></dt>
 <dd>
-<p>选择 <span class="tex-math">F</span> 表象，则 Hilbert 空间的正交归一基矢选择为 <span class="tex-math">\{|\psi_i\rangle;\ i=1,2\}</span>. 力学量算符 <span class="tex-math">\hat{F}</span> 由实对角矩阵 <span class="tex-math tex-display">F^{(F)}=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}</span> 注意到 <span class="tex-math">\langle \psi_i|\psi_j\rangle=\delta_{ij}</span>，我们看到 <span class="tex-math">F</span> 属于本征值 <span class="tex-math">f_1=1</span> 和 <span class="tex-math">f_2=2</span>（原文如此）的本征函数分别为： <span class="tex-math tex-display">\psi_1^{(F)}=\begin{bmatrix}\langle \psi_1|\psi_1\rangle\\ \langle \psi_2|\psi_1\rangle\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix},\qquad
+<p>选择 <span class="tex-math">F</span> 表象，则 Hilbert 空间的正交归一基矢选择为 <span class="tex-math">\{|\psi_i\rangle;\ i=1,2\}</span>. 力学量算符 <span class="tex-math">\hat{F}</span> 由实对角矩阵 <span class="tex-math tex-display">F^{(F)}=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}</span> 注意到 <span class="tex-math">\langle \psi_i|\psi_j\rangle=\delta_{ij}</span>，我们看到 <span class="tex-math">F</span> 属于本征值 <span class="tex-math">f_1=1</span> 和 <span class="tex-math">f_2=2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">f_2=0</span>）</span>的本征函数分别为： <span class="tex-math tex-display">\psi_1^{(F)}=\begin{bmatrix}\langle \psi_1|\psi_1\rangle\\ \langle \psi_2|\psi_1\rangle\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix},\qquad
 \psi_2^{(F)}=\begin{bmatrix}\langle \psi_1|\psi_2\rangle\\ \langle \psi_2|\psi_2\rangle\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}</span> 力学量算符 <span class="tex-math">\hat{G}</span> 对于 <span class="tex-math">F</span> 表象基矢的作用规则是： <span class="tex-math tex-display">\begin{aligned}
 \hat{G}\,|\psi_1\rangle&amp;=\sqrt{\frac{1}{3}}\,|\phi_1\rangle-\sqrt{\frac{2}{3}}\,|\phi_2\rangle\\
 &amp;=-\frac{1}{3}|\psi_1\rangle+\frac{2\sqrt{2}}{3}|\psi_2\rangle\\

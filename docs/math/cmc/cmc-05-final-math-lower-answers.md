@@ -6,7 +6,7 @@ title: "第 5 届全国大学生数学竞赛决赛（数学类低年级组）试
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-05-final-math-lower) / **答案** / [试题+答案](/math/cmc/cmc-05-final-math-lower-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-final-math-lower-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-final-math-lower/cmc-05-final-math-lower.tex)
+[试题](/math/cmc/cmc-05-final-math-lower) / **答案** / [试题+答案](/math/cmc/cmc-05-final-math-lower-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-final-math-lower-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-final-math-lower/cmc-05-final-math-lower.tex)
 
 </div>
 
@@ -31,7 +31,7 @@ title: "第 5 届全国大学生数学竞赛决赛（数学类低年级组）试
 ## 三、（本题 15 分）
 
 <div class="exam-body" v-pre>
-<p>(1) <span class="tex-math">A</span> 有 <span class="tex-math">n</span> 各线性无关的特征向量，故 <span class="tex-math">A</span> 可对角化. 设 <span class="tex-math">\lambda_0</span> 是 <span class="tex-math">A</span> 的一个特征值，考察 <span class="tex-math">A-\lambda_0I</span>，它有一个 <span class="tex-math">n-1</span> 阶子式不为 0，结果 <span class="tex-math">\mathit{rand}(A-\lambda_0I)=n-1</span>（原文如此）. 故 <span class="tex-math">\lambda_0</span> 的重数为 1，从而 <span class="tex-math">A</span> 有 <span class="tex-math">n</span> 个各不相同的特征值：<span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_n</span>.</p>
+<p>(1) <span class="tex-math">A</span> 有 <span class="tex-math">n</span> 各线性无关的特征向量，故 <span class="tex-math">A</span> 可对角化. 设 <span class="tex-math">\lambda_0</span> 是 <span class="tex-math">A</span> 的一个特征值，考察 <span class="tex-math">A-\lambda_0I</span>，它有一个 <span class="tex-math">n-1</span> 阶子式不为 0，结果 <span class="tex-math">\operatorname{rank}(A-\lambda_0I)=n-1</span>. 故 <span class="tex-math">\lambda_0</span> 的重数为 1，从而 <span class="tex-math">A</span> 有 <span class="tex-math">n</span> 个各不相同的特征值：<span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_n</span>.</p>
 <p>(2) <span class="tex-math">\forall X_1,X_2\in W,\ \forall\mu\in\mathbb{R}</span>，显然 <span class="tex-math">X_1+\mu X_2\in W</span>，故 <span class="tex-math">W</span> 为 <span class="tex-math">\mathbb{R}</span> 上的向量空间. 让 <span class="tex-math tex-display">A=P\begin{pmatrix}\lambda_1 &amp; 0 &amp; 0\newline  0 &amp; \ddots &amp; 0\newline  0 &amp; 0 &amp; \lambda_n\end{pmatrix}P^{-1},</span> 于是 <span class="tex-math tex-display">\begin{align*}
   XA=AX &amp;\Leftrightarrow XP\begin{pmatrix}\lambda_1 &amp; 0 &amp; 0\newline  0 &amp; \ddots &amp; 0\newline  0 &amp; 0 &amp; \lambda_n\end{pmatrix}P^{-1}=P\begin{pmatrix}\lambda_1 &amp; 0 &amp; 0\newline  0 &amp; \ddots &amp; 0\newline  0 &amp; 0 &amp; \lambda_n\end{pmatrix}P^{-1}X\\
   &amp;\Leftrightarrow P^{-1}XP\begin{pmatrix}\lambda_1 &amp; 0 &amp; 0\newline  0 &amp; \ddots &amp; 0\newline  0 &amp; 0 &amp; \lambda_n\end{pmatrix}=\begin{pmatrix}\lambda_1 &amp; 0 &amp; 0\newline  0 &amp; \ddots &amp; 0\newline  0 &amp; 0 &amp; \lambda_n\end{pmatrix}P^{-1}XP.

@@ -6,7 +6,7 @@ title: "2017 年春季学期计算方法（B）期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2017-spring-final-a) / **答案** / [试题+答案](/math/numerical-methods/2017-spring-final-a-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2017-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2017-spring-final-a/2017-spring-final-a.tex)
+[试题](/math/numerical-methods/2017-spring-final-a) / **答案** / [试题+答案](/math/numerical-methods/2017-spring-final-a-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2017-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 
@@ -101,7 +101,7 @@ title: "2017 年春季学期计算方法（B）期末试卷（A 卷）参考解�
 <div class="exam-body" v-pre>
 <p><span class="tex-math tex-display">\begin{pmatrix} 4 &amp; 5.1\\ 5.1 &amp; 6.59\end{pmatrix}
 \begin{pmatrix} \ln a\\ b\end{pmatrix}
-=\begin{pmatrix} 3.77\\ 5.069\end{pmatrix}</span> <span class="tex-math tex-display">\ln a=-2.8788,\quad b=2.9971,\quad a=e^{-2.8788}=0.0562</span> <span class="tex-math tex-display">y(x)=0.0562e^{2.9971}\ \text{（原文如此，指数中缺 $x$）}</span></p>
+=\begin{pmatrix} 3.77\\ 5.069\end{pmatrix}</span> <span class="tex-math tex-display">\ln a=-2.8788,\quad b=2.9971,\quad a=e^{-2.8788}=0.0562</span> <span class="tex-math tex-display">y(x)=0.0562e^{2.9971}</span> <span class="exam-errata">（勘误：指数中缺 <span class="tex-math">x</span>，应为 <span class="tex-math">e^{2.9971x}</span>）</span></p>
 </div>
 
 ## 三．（12 分）
@@ -111,7 +111,7 @@ title: "2017 年春季学期计算方法（B）期末试卷（A 卷）参考解�
 \int_{1.2}^{1.8} f(x)\,dx&amp;=\int_{1.2}^{1.3} f(x)\,dx+\int_{1.3}^{1.7} f(x)\,dx+\int_{1.7}^{1.8} f(x)\,dx\\
 &amp;=\frac{0.05}{3}[3.90+4\cdot 4.20+3.70]+\frac{0.2}{3}[3.90+4\cdot 4.20+3.70]\\
 &amp;\phantom{={}}\ \frac{0.05}{3}[3.90+4\cdot 4.20+3.70]=2.68
-\end{aligned}</span> （原文如此：后两项方括号内的数值照抄了第一项；按表中数据应分别为 <span class="tex-math">[3.70+4\cdot 4.30+5.10]</span> 与 <span class="tex-math">[5.10+4\cdot 5.60+4.90]</span>，各项相加结果为 <span class="tex-math">2.68</span>。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：后两项方括号内的数值照抄了第一项；按表中数据应分别为 <span class="tex-math">[3.70+4\cdot 4.30+5.10]</span> 与 <span class="tex-math">[5.10+4\cdot 5.60+4.90]</span>，各项相加结果为 <span class="tex-math">2.68</span>）</span></p>
 </div>
 
 ## 四．（15 分）
@@ -134,11 +134,11 @@ x_3^{(k+1)}&amp;=-\alpha x_1^{(k+1)}+b_3
 <p>按题意，积分区间为 <span class="tex-math">[x_{n-3},x_{n+1}]</span>；积分节点为 <span class="tex-math">\{x_n,x_{n-1},x_{n-2}\}</span>。 <span class="tex-math tex-display">\begin{aligned}
 y_{n+1}=y_{n-3}+\int_{x_{n-3}}^{x_{n+1}}\big[&amp;l_0(x)f(x_n,y(x_n))+l_1(x)f(x_{n-1},y(x_{n-1}))\\
 &amp;+l_1(x)f(x_{n-1},y(x_{n-1}))\big]dx
-\end{aligned}</span> （原文如此：第三项应为 <span class="tex-math">l_2(x)f(x_{n-2},y(x_{n-2}))</span>。） <span class="tex-math tex-display">y_{n+1}=y_{n-3}+h[a_0f(x_n,y_n)+a_1f(x_{n-1},y_{n-1})+a_2f(x_{n-2},y_{n-2})]\qquad\text{（5 分）}</span> 积分系数： <span class="tex-math tex-display">\begin{aligned}
+\end{aligned}</span> <span class="exam-errata">（勘误：第三项应为 <span class="tex-math">l_2(x)f(x_{n-2},y(x_{n-2}))</span>）</span> <span class="tex-math tex-display">y_{n+1}=y_{n-3}+h[a_0f(x_n,y_n)+a_1f(x_{n-1},y_{n-1})+a_2f(x_{n-2},y_{n-2})]\qquad\text{（5 分）}</span> 积分系数： <span class="tex-math tex-display">\begin{aligned}
 a_0h&amp;=\int_{x_{n-3}}^{x_{n+1}}\frac{(x-x_{n-1})(x-x_{n-2})}{(x_n-x_{n-1})(x_n-x_{n-2})}\,dx=\frac{8}{3}h\\[4pt]
 a_1h&amp;=\int_{x_{n-1}}^{x_{n+1}}\frac{(x-x_n)(x-x_{n-2})}{(x_{n-1}-x_n)(x_{n-1}-x_{n-2})}\,dx=-\frac{4}{3}h\\[4pt]
 a_2h&amp;=\int_{x_{n-1}}^{x_{n+1}}\frac{(x-x_n)(x-x_{n-1})}{(x_{n-2}-x_n)(x_{n-2}-x_{n-1})}\,dx=\frac{8}{3}h
-\end{aligned}\qquad\text{（9 分）}</span> （原文如此：<span class="tex-math">a_1h</span>、<span class="tex-math">a_2h</span> 的积分下限应为 <span class="tex-math">x_{n-3}</span>。）</p>
+\end{aligned}\qquad\text{（9 分）}</span> <span class="exam-errata">（勘误：<span class="tex-math">a_1h</span>、<span class="tex-math">a_2h</span> 的积分下限应为 <span class="tex-math">x_{n-3}</span>）</span></p>
 <p>计算格式： <span class="tex-math tex-display">\begin{aligned}
 y_{n+1}&amp;=y_{n-3}+\frac{h}{3}[8f(x_n,y_n)-4f(x_{n-1},y_{n-1})+8f(x_{n-2},y_{n-2})]\\
 y_{n+1}&amp;=y_{n-3}+\frac{4h}{3}[2f(x_n,y_n)-f(x_{n-1},y_{n-1})+2f(x_{n-2},y_{n-2})]

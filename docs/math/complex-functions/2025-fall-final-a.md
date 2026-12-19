@@ -6,7 +6,7 @@ title: "2025 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2025-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2025-fall-final-a/2025-fall-final-a.tex)
+[下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2025-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2025-fall-final-a/2025-fall-final-a.tex)
 
 </div>
 
@@ -79,7 +79,7 @@ title: "2025 年秋季学期复变函数（A）期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>（9 分）求保形变换 <span class="tex-math">w = w(z)</span>，将区域 <span class="tex-math">D = \{z \in \mathbb{C}: |z| &gt; 1,\; |z - 1| &lt; 1\}</span> 变为单位圆内 <span class="tex-math">|w| &lt; 1</span>，且使得 <span class="tex-math">w\!\left(1 + \dfrac{\sqrt{3}}{2}\mathrm{i}\right) = 1</span>（原文如此）（请划出必要的示意图，原文如此）.</p>
+<p>（9 分）求保形变换 <span class="tex-math">w = w(z)</span>，将区域 <span class="tex-math">D = \{z \in \mathbb{C}: |z| &gt; 1,\; |z - 1| &lt; 1\}</span> 变为单位圆内 <span class="tex-math">|w| &lt; 1</span>，且使得 <span class="tex-math">w\!\left(1 + \dfrac{\sqrt{3}}{2}\mathrm{i}\right) = 1</span><span class="exam-errata">（勘误：该点在 <span class="tex-math">D</span> 内部而非边界，疑为 <span class="tex-math">w\!\left(1+\frac{\sqrt{3}}{2}\mathrm{i}\right)=0</span> 或 <span class="tex-math">w\!\left(\frac{1}{2}+\frac{\sqrt{3}}{2}\mathrm{i}\right)=1</span>）</span>（请画出必要的示意图）.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

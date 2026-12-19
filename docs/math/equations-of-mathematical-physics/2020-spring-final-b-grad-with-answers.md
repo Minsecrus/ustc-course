@@ -6,7 +6,7 @@ title: "2020 年春季学期数理方程（B）期末试卷（毕业年级重修
 
 <div class="exam-links">
 
-[试题](/math/equations-of-mathematical-physics/2020-spring-final-b-grad) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / **试题+答案** · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
+[试题](/math/equations-of-mathematical-physics/2020-spring-final-b-grad) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-b-grad-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-b-grad-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-b-grad/2020-spring-final-b-grad.tex)
 
 </div>
 
@@ -38,7 +38,7 @@ u(0,y) = y^2,\quad u(x,0) = \sin x.
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\frac{\partial^2 u}{\partial x\partial y} = 20 \xrightarrow{\text{积分}} u(x,y) = 20xy + f(x) + g(y).</span> 代入初值条件 <span class="tex-math tex-display">\begin{cases}
 u(0,y) = g(y) = y^2,\\
 u(x,0) = f(x) = \sin x.
-\end{cases}</span> <span class="tex-math tex-display">\Rightarrow\ u(t,x)\text{（原文如此）} = 20xy + y^2 + \sin x.</span></p>
+\end{cases}</span> <span class="tex-math tex-display">\Rightarrow\ u(t,x) = 20xy + y^2 + \sin x.</span> <span class="exam-errata">（勘误：上式左端 <span class="tex-math">u(t,x)</span> 应为 <span class="tex-math">u(x,y)</span>）</span></p>
 </dd>
 </dl>
 </div>
@@ -91,7 +91,7 @@ u(t,0) = u(t,1),\quad u_x(t,0) = u_x(t,1)
 <p><strong>【解答】</strong> 令 <span class="tex-math">u(t,x) = T(t)X(x)</span>，有 <span class="tex-math tex-display">\frac{T''(t)}{T(t)} = \frac{X''(x)}{X(x)} = -\lambda.</span> 解固有值问题 <span class="tex-math tex-display">\begin{cases}
 X''(x) + \lambda X(x) = 0,\\
 X(0) = X(1),\quad X'(0) = X'(1).
-\end{cases}</span> 由 S-L 定理，含 I 类周期边界条件，<span class="tex-math">\lambda = k^2 &gt; 0</span>（原文如此）.</p>
+\end{cases}</span> 由 S-L 定理，含 I 类周期边界条件，<span class="tex-math">\lambda = k^2 &gt; 0</span><span class="exam-errata">（勘误：周期边界条件还应包含特征值 <span class="tex-math">\lambda = 0</span>，即 <span class="tex-math">\lambda = k^2 \ge 0</span>）</span>.</p>
 <p>通解 <span class="tex-math">X(x) = A\cos kx + B\sin kx</span>. 代入边界条件： <span class="tex-math tex-display">\begin{cases}
 X(0) = A = A\cos k + B\sin k = X(1),\\
 X'(0) = kB = -kA\sin k + kB\cos k = X'(1).
@@ -216,7 +216,7 @@ u\big|_{t=\frac{1}{a}} = \varphi(s).
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p><span class="tex-math">\frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}e^{i\lambda x}d\lambda = \frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}\cos\lambda x\,d\lambda = \frac{1}{2a\sqrt{\pi t}}\exp\left(-\frac{x^2}{4a^2t}\right)</span>（原文如此）</p>
+<p><span class="tex-math">\frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}e^{i\lambda x}d\lambda = \frac{1}{\pi}\int_0^{+\infty} e^{-a^2\lambda^2 t}\cos\lambda x\,d\lambda = \frac{1}{2a\sqrt{\pi t}}\exp\left(-\frac{x^2}{4a^2t}\right)</span><span class="exam-errata">（勘误：第一个等号不成立，左端应为 <span class="tex-math">\frac{1}{2\pi}\int_{-\infty}^{+\infty}</span> 或取实部（因虚部 <span class="tex-math">\sin\lambda x</span> 在 <span class="tex-math">(0,+\infty)</span> 上积分不为零））</span></p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>

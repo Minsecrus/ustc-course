@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛决赛（非数学类）试卷参�
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-11-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-11-final-nonmath-with-answers) · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-final-nonmath/cmc-11-final-nonmath.tex)
+[试题](/math/cmc/cmc-11-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-11-final-nonmath-with-answers) · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-final-nonmath/cmc-11-final-nonmath.tex)
 
 </div>
 
@@ -78,7 +78,7 @@ B+E+F=0\\
 ={}&amp;x_3\int_0^{2\pi}\left(\frac{\partial^2 f}{\partial u^2}\sin^2\varphi-\frac{1}{2}\sin 2\varphi\frac{\partial^2 f}{\partial u\partial v}\right)\,\mathrm{d}\varphi\\
 &amp;-x_3\int_0^{2n}\left(\frac{1}{2}\sin 2\varphi\frac{\partial^2 f}{\partial u\partial v}-\cos^2\varphi\frac{\partial^2 f}{\partial v^2}\right)\,\mathrm{d}\varphi\\
 ={}&amp;x_3\int_0^{2\pi}\left(\frac{\partial^2 f}{\partial u^2}\sin^2\varphi-\frac{\partial^2 f}{\partial u\partial v}\sin 2\varphi+\frac{\partial^2 f}{\partial v^2}\cos^2\varphi\right)\,\mathrm{d}\varphi
-\end{aligned}</span> （以上两式中的 <span class="tex-math">\dfrac{\partial^2 f}{\partial u\partial u}</span> 与积分上限 <span class="tex-math">2x</span>、<span class="tex-math">2n</span> 原文如此。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：以上两式中 <span class="tex-math">\frac{\partial^2 f}{\partial u\partial u}</span> 应为 <span class="tex-math">\frac{\partial^2 f}{\partial u\partial v}</span>，积分上限 <span class="tex-math">2x</span>、<span class="tex-math">2n</span> 均应为 <span class="tex-math">2\pi</span>）</span></p>
 <p>所以 <span class="tex-math">x_3\left(\dfrac{\partial^2F}{\partial x_1^2}+\dfrac{\partial^2F}{\partial x_2^2}-\dfrac{\partial^2F}{\partial x_3^2}\right)-\dfrac{\partial F}{\partial x_3}=0</span>.</p>
 </div>
 
@@ -105,7 +105,7 @@ B+E+F=0\\
 f&amp;=\sum_{i=1}^{2021}\sum_{j=1}^{201}a_{ij}z_iz_j\\
 &amp;=\sum_{i=1}^{2011}\sum_{j=1}^{2021}\iiint\left[\chi_i(t,u,v)z_i\right]\left[\chi_j(t,u,v)z_j\right]\,\mathrm{d}t\,\mathrm{d}u\,\mathrm{d}v\\
 &amp;=\iiint_\Omega\sum_{i=1}^{2021}\left[\chi_i(t,u,v)z_i\right]^2\,\mathrm{d}t\,\mathrm{d}u\,\mathrm{d}v\ge 0
-\end{aligned}</span> （上式及二次型定义中求和上限 2011、201 原文如此。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：上式及二次型定义中求和上限 <span class="tex-math">2011</span>、<span class="tex-math">201</span> 均应为 <span class="tex-math">2021</span>）</span></p>
 <p>另一方面，存在正交变换 <span class="tex-math">Z=PY</span> 使得 <span class="tex-math">f</span> 化为 <span class="tex-math tex-display">f=\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_{2021}y_{2021}^2</span> 其中 <span class="tex-math">\lambda_1,\lambda_2,\cdots,\lambda_{2021}</span> 为 <span class="tex-math">A</span> 的全部特征值. 因为二次型 <span class="tex-math">f\ge 0</span>，所以 <span class="tex-math">A</span> 的特征值 <span class="tex-math">\lambda_i\ge 0,\ (i=1,2,\cdots,2021)</span>. 于是 <span class="tex-math tex-display">\begin{aligned}
 |E+A|&amp;=\left|P^{-1}(E+A)P\right|\\
 &amp;=(1+\lambda_1)(1+\lambda_2)\cdots(1+\lambda_{2021})\ge 1.

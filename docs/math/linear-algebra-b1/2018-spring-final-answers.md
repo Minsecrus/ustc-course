@@ -6,7 +6,7 @@ title: "2018 年春季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2018-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2018-spring-final-with-answers) · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-spring-final/2018-spring-final.tex)
+[试题](/math/linear-algebra-b1/2018-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2018-spring-final-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-spring-final/2018-spring-final.tex)
 
 </div>
 
@@ -49,7 +49,7 @@ title: "2018 年春季学期线性代数 B1 期末试卷参考解答"
 <dt><span>(4)</span></dt>
 <dd>
 <p><span class="tex-math tex-display">\alpha = \alpha_1 + \alpha_3 = \frac{1}{2}\beta_3 + \frac{1}{2}\beta_1 - \beta_2,</span> 所以 <span class="tex-math">\alpha</span> 在基 (II) 下的坐标为 <span class="tex-math">\begin{pmatrix} \frac{1}{2} &amp; -1 &amp; \frac{1}{2} \end{pmatrix}</span>.</p>
-<p>（注：原参考解答复述题干时将 <span class="tex-math">\beta_3</span> 误写作 <span class="tex-math">\alpha_1 + \alpha_2 + 3\alpha_3</span>，其求解过程与本卷 <span class="tex-math">\beta_3 = \alpha_1 + \alpha_2 + 2\alpha_3</span> 一致。）</p>
+<p><span class="exam-errata">（勘误：原参考解答复述题干时将 <span class="tex-math">\beta_3</span> 误写作 <span class="tex-math">\alpha_1 + \alpha_2 + 3\alpha_3</span>，其求解过程与本卷 <span class="tex-math">\beta_3 = \alpha_1 + \alpha_2 + 2\alpha_3</span> 一致）</span></p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
@@ -81,7 +81,7 @@ t &amp; 1 &amp; 0 \\
 <dt><span>(1)</span></dt>
 <dd>
 <p>错误的。</p>
-<p>记题中两矩阵分别为 <span class="tex-math">A, B</span>. 下面证明 <span class="tex-math">A</span> 不可对角化. 考虑 <span class="tex-math">1</span> 对应的特征子空间，即方程 <span class="tex-math">(A - I)x = 0</span> 的解. 容易知道解空间的一组基为 <span class="tex-math tex-display">x = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}.</span> 但是 <span class="tex-math">1</span> 的代数重数是 <span class="tex-math">2</span>，所以特征值 <span class="tex-math">1</span> 的几何重数小于代数充数（原文如此），则 <span class="tex-math">A</span> 不可对角化，从而无法相似于 <span class="tex-math">B</span>.</p>
+<p>记题中两矩阵分别为 <span class="tex-math">A, B</span>. 下面证明 <span class="tex-math">A</span> 不可对角化. 考虑 <span class="tex-math">1</span> 对应的特征子空间，即方程 <span class="tex-math">(A - I)x = 0</span> 的解. 容易知道解空间的一组基为 <span class="tex-math tex-display">x = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}.</span> 但是 <span class="tex-math">1</span> 的代数重数是 <span class="tex-math">2</span>，所以特征值 <span class="tex-math">1</span> 的几何重数小于代数重数，则 <span class="tex-math">A</span> 不可对角化，从而无法相似于 <span class="tex-math">B</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -100,9 +100,8 @@ t &amp; 1 &amp; 0 \\
 \begin{pmatrix} A_1 &amp; B \\ B^T &amp; A_2 \end{pmatrix}
 \begin{pmatrix} I &amp; -B \\ 0 &amp; I \end{pmatrix}
 =
-\begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T B \end{pmatrix}
-\quad\text{（原文如此）}.</span> 合同变换保持正定性不变，再次考察顺序主子式可得 <span class="tex-math">A_2 - B^T B</span> 正定. 注意到正定矩阵加上半正定矩阵仍然是正定矩阵，所以 <span class="tex-math tex-display">A_2 = (A_2 - B^T B) + B^T B</span> 仍为正定矩阵.</p>
-<p>（注：原式合同变换中遗漏了 <span class="tex-math">A_1^{-1}</span>，正确形式应为 <span class="tex-math">\begin{pmatrix} I &amp; 0 \\ -B^T A_1^{-1} &amp; I \end{pmatrix} \begin{pmatrix} A_1 &amp; B \\ B^T &amp; A_2 \end{pmatrix} \begin{pmatrix} I &amp; -A_1^{-1} B \\ 0 &amp; I \end{pmatrix} = \begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T A_1^{-1} B \end{pmatrix}</span>，且因 <span class="tex-math">A_1</span> 正定故 <span class="tex-math">B^T A_1^{-1} B</span> 半正定。）</p>
+\begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T B \end{pmatrix}.</span> 合同变换保持正定性不变，再次考察顺序主子式可得 <span class="tex-math">A_2 - B^T B</span> 正定. 注意到正定矩阵加上半正定矩阵仍然是正定矩阵，所以 <span class="tex-math tex-display">A_2 = (A_2 - B^T B) + B^T B</span> 仍为正定矩阵.</p>
+<p><span class="exam-errata">（勘误：原式合同变换遗漏 <span class="tex-math">A_1^{-1}</span>，应为 <span class="tex-math">\begin{pmatrix} I &amp; 0 \\ -B^T A_1^{-1} &amp; I \end{pmatrix}</span> <span class="tex-math">\begin{pmatrix} A_1 &amp; B \\ B^T &amp; A_2 \end{pmatrix}</span> <span class="tex-math">\begin{pmatrix} I &amp; -A_1^{-1} B \\ 0 &amp; I \end{pmatrix}</span> <span class="tex-math">= \begin{pmatrix} A_1 &amp; 0 \\ 0 &amp; A_2 - B^T A_1^{-1} B \end{pmatrix}</span>，且因 <span class="tex-math">A_1</span> 正定故 <span class="tex-math">B^T A_1^{-1} B</span> 半正定）</span></p>
 </dd>
 </dl>
 </div>

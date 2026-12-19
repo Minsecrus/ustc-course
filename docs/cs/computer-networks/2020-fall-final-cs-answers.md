@@ -6,7 +6,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）参�
 
 <div class="exam-links">
 
-[试题](/cs/computer-networks/2020-fall-final-cs) / **答案** / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex)
+[试题](/cs/computer-networks/2020-fall-final-cs) / **答案** / [试题+答案](/cs/computer-networks/2020-fall-final-cs-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-cs-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-cs/2020-fall-final-cs.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ title: "2020 年秋季学期计算机网络期末试卷（计算机学院）参�
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>(1) 802.3：冲突检测；(2) 02.11（原文如此）：冲突避免。2 个要点各 4 分。</p>
+<p>(1) 802.3：冲突检测；(2) 802.11：冲突避免。2 个要点各 4 分。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2005 年硕士研究生入学考试信号与系统试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2005-grad-entrance) / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / **试题+答案** · [下载 PDF（179 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2005-grad-entrance) / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / **试题+答案** · [下载 PDF（186 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
 
 </div>
 
@@ -85,8 +85,8 @@ s(t)=tu(t)-(t-1)u(t-1)\quad\text{（1 分）}\tag{2-6}
 Y_1(s)=\frac{\pi}{s(s^2+\pi^2)}(1-\mathrm{e}^{-2s})=\frac{1}{\pi}\left[\frac{1}{s}-\frac{s}{s^2+\pi^2}\right](1-\mathrm{e}^{-2s})\quad\text{（2 分）}\tag{2-7}
 \end{equation*}</span> 上式反拉氏变换得到 <span class="tex-math tex-display">\begin{align*}
 y_1(t)&amp;=\frac{1}{\pi}[1-\cos\pi t]u(t)*[\delta(t)-\delta(t-2)]\\
-&amp;=\frac{1}{\pi}\bigl\{(1-\cos\pi t)u(t)-[1-\cos\pi(t-1)]u(t-1)\bigr\}\text{（原文如此）}\quad\text{（2 分）}\tag{2-8}
-\end{align*}</span> <span class="tex-math">y_1(t)</span> 的波形见前面图 1.8（1 分）</p>
+&amp;=\frac{1}{\pi}\bigl\{(1-\cos\pi t)u(t)-[1-\cos\pi(t-1)]u(t-1)\bigr\}\quad\text{（2 分）}\tag{2-8}
+\end{align*}</span> <span class="exam-errata">（勘误：式 (2-8) 第二项应为 <span class="tex-math">[1-\cos\pi(t-2)]u(t-2)</span>）</span> <span class="tex-math">y_1(t)</span> 的波形见前面图 1.8（1 分）</p>
 </dd>
 <dt><span>二、</span></dt>
 <dd>
@@ -101,7 +101,7 @@ y_1(t)&amp;=\frac{1}{\pi}[1-\cos\pi t]u(t)*[\delta(t)-\delta(t-2)]\\
 <p>该系统的零输入响应 <span class="tex-math">y_{\mathrm{zi}}[n]</span>（至少计算出前 4 个序列值）；（6 分）</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> <strong>1．解：</strong>零状态响应 <span class="tex-math">y_{\mathrm{zs}}[n]</span> 的方程可以化为： <span class="tex-math tex-display">y_{\mathrm{zs}}[n]-0.5y_{\mathrm{zs}}[n-1]=x[n]-x[n-1]-x[n-2]-x[n-3]-x[n-4]-2x[n-5]\text{；}</span> 即 <span class="tex-math tex-display">y_{\mathrm{zs}}[n]=0.5y_{\mathrm{zs}}[n-1]+x[n]-x[n-1]-x[n-2]-x[n-3]-x[n-4]-2x[n-5]\text{；（3 分）}</span> 且有 <span class="tex-math">y_{\mathrm{zi}}[n]=0</span>，<span class="tex-math">n&lt;0</span>（1 分）（原文如此）</p>
+<p><strong>【解答】</strong> <strong>1．解：</strong>零状态响应 <span class="tex-math">y_{\mathrm{zs}}[n]</span> 的方程可以化为： <span class="tex-math tex-display">y_{\mathrm{zs}}[n]-0.5y_{\mathrm{zs}}[n-1]=x[n]-x[n-1]-x[n-2]-x[n-3]-x[n-4]-2x[n-5]\text{；}</span> 即 <span class="tex-math tex-display">y_{\mathrm{zs}}[n]=0.5y_{\mathrm{zs}}[n-1]+x[n]-x[n-1]-x[n-2]-x[n-3]-x[n-4]-2x[n-5]\text{；（3 分）}</span> 且有 <span class="tex-math">y_{\mathrm{zi}}[n]=0</span>，<span class="tex-math">n&lt;0</span>（1 分）<span class="exam-errata">（勘误：此处求零状态响应，原文误作 <span class="tex-math">y_{\mathrm{zi}}[n]=0</span>，应为 <span class="tex-math">y_{\mathrm{zs}}[n]=0</span>）</span></p>
 <p>当输入 <span class="tex-math">x[n]=\delta[n]</span> 时，递推计算出的零状态响应 <span class="tex-math">y_{\mathrm{zs}}[n]</span> 的前 6 个序列值分别为： <span class="tex-math tex-display">\begin{align*}
 &amp;y_{\mathrm{zs}}[0]=1\text{；（1 分）}\\
 &amp;y_{\mathrm{zs}}[1]=-1/2\text{；（1 分）}\\
@@ -110,7 +110,7 @@ y_1(t)&amp;=\frac{1}{\pi}[1-\cos\pi t]u(t)*[\delta(t)-\delta(t-2)]\\
 &amp;y_{\mathrm{zs}}[4]=-29/16\text{；（1 分）}\\
 &amp;y_{\mathrm{zs}}[5]=-93/32\text{。（1 分）}
 \end{align*}</span></p>
-<p><strong>2．解：</strong>零输入响应 <span class="tex-math">y_{\mathrm{zi}}[n]</span> 的递推方程可以化为： <span class="tex-math tex-display">y_{\mathrm{zi}}[n]=0.5y_{\mathrm{zi}}[n-1]\text{；且有 }y_{\mathrm{zi}}[-1]=y[-1]=-1\text{（原文如此）；（2 分）}</span> 递推计算出的零状态响应 <span class="tex-math">y_{\mathrm{zi}}[n]</span> 的前 4 个序列值分别为： <span class="tex-math tex-display">\begin{align*}
+<p><strong>2．解：</strong>零输入响应 <span class="tex-math">y_{\mathrm{zi}}[n]</span> 的递推方程可以化为： <span class="tex-math tex-display">y_{\mathrm{zi}}[n]=0.5y_{\mathrm{zi}}[n-1]\text{；且有 }y_{\mathrm{zi}}[-1]=y[-1]=-1\text{；（2 分）}</span> <span class="exam-errata">（勘误：题干给定 <span class="tex-math">y[-1]=1</span>，原文误作 <span class="tex-math">-1</span>（后续递推值亦据此计算））</span> 递推计算出的零状态响应 <span class="tex-math">y_{\mathrm{zi}}[n]</span> 的前 4 个序列值分别为： <span class="tex-math tex-display">\begin{align*}
 &amp;y_{\mathrm{zi}}[0]=-1/2\text{；（1 分）}\\
 &amp;y_{\mathrm{zi}}[1]=-1/4\text{；（1 分）}\\
 &amp;y_{\mathrm{zi}}[2]=-1/8\text{；（1 分）}\\
@@ -140,7 +140,7 @@ y_1(t)&amp;=\frac{1}{\pi}[1-\cos\pi t]u(t)*[\delta(t)-\delta(t-2)]\\
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>该周期序列 <span class="tex-math">\tilde{x}[n]</span> 通过单位冲激响应为 <span class="tex-math">h[n]=(-1)^2\dfrac{\sin^2(\pi n/2)}{\pi^2n^2}</span>（原文如此）的数字滤波器后的输出 <span class="tex-math">y[n]</span>，并概画出它的序列图形。（12 分）</p>
+<p>该周期序列 <span class="tex-math">\tilde{x}[n]</span> 通过单位冲激响应为 <span class="tex-math">h[n]=(-1)^2\dfrac{\sin^2(\pi n/2)}{\pi^2n^2}</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">(-1)^2</span>，参考解答按 <span class="tex-math">(-1)^n</span> 求解）</span>的数字滤波器后的输出 <span class="tex-math">y[n]</span>，并概画出它的序列图形。（12 分）</p>
 </dd>
 </dl>
 <p><strong>【解答】</strong> <strong>1．解：</strong>先利用 IDFT 求 <span class="tex-math">x[n]</span>，<span class="tex-math">0\le n\le7</span>：</p>
@@ -200,8 +200,8 @@ X_{\mathrm{P}}(\omega)=\left\{\frac{1}{2\pi}X(\omega)*P(\omega)\right\}H_0(\omeg
 X_{\mathrm{P}}(\omega)=\frac{1}{T}\left\{\sum_{k=-\infty}^{\infty}X\Bigl(\omega-k\frac{2\pi}{T}\Bigr)\right\}\frac{T}{2}\mathrm{Sa}\Bigl(\frac{\omega T}{4}\Bigr)\mathrm{e}^{-\mathrm{j}\frac{\omega T}{4}}\quad\text{（3 分）}\tag{5-4}
 \end{equation*}</span> 其中，<span class="tex-math">\mathrm{e}^{-\mathrm{j}\frac{\omega T}{4}}</span> 是移线性相移因子。<span class="tex-math">X_{\mathrm{P}}(\omega)</span> 的实部如图 5.2 所示。（1 分）</p>
 <p>如果要从 <span class="tex-math">x_{\mathrm{P}}(t)</span> 恢复出 <span class="tex-math">x(t)</span>，只要把 <span class="tex-math">X_{\mathrm{P}}(\omega)</span> 变成 <span class="tex-math">X(\omega)</span> 即可。由图 5.1 和图 5.2，以及 (5-4) 式可知，为了 <span class="tex-math">X(\omega)=X_{\mathrm{P}}(\omega)H_{\mathrm{L}}(\omega)</span>，重构滤波器 <span class="tex-math">H_{\mathrm{L}}(\omega)</span> 应为 <span class="tex-math tex-display">\begin{equation*}
-H_{\mathrm{L}}(\omega)=\begin{cases}\dfrac{2}{\mathrm{Sa}(\omega T/4)}\mathrm{e}^{\mathrm{j}\frac{\omega T}{4}}, &amp; |\omega|&lt;\dfrac{\pi}{T}\\[3mm] 0, &amp; |\omega|&lt;\pi/T\text{（原文如此）}\end{cases}\text{，其中，}\frac{\pi}{T}=8\pi\times10^3\text{（3 分）}\tag{5-5}
-\end{equation*}</span> 所求重构滤波器 <span class="tex-math">H_{\mathrm{L}}(\omega)</span> 的幅频特性 <span class="tex-math">|H_{\mathrm{L}}(\omega)|</span> 和相频特性 <span class="tex-math">\varphi_{\mathrm{L}}(\omega)</span> 如图 5.2 所示（1 分）</p>
+H_{\mathrm{L}}(\omega)=\begin{cases}\dfrac{2}{\mathrm{Sa}(\omega T/4)}\mathrm{e}^{\mathrm{j}\frac{\omega T}{4}}, &amp; |\omega|&lt;\dfrac{\pi}{T}\\[3mm] 0, &amp; |\omega|&lt;\pi/T\end{cases}\text{，其中，}\frac{\pi}{T}=8\pi\times10^3\text{（3 分）}\tag{5-5}
+\end{equation*}</span> <span class="exam-errata">（勘误：式 (5-5) 第二分支条件应为 <span class="tex-math">|\omega|&gt;\pi/T</span>）</span> 所求重构滤波器 <span class="tex-math">H_{\mathrm{L}}(\omega)</span> 的幅频特性 <span class="tex-math">|H_{\mathrm{L}}(\omega)|</span> 和相频特性 <span class="tex-math">\varphi_{\mathrm{L}}(\omega)</span> 如图 5.2 所示（1 分）</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2005-grad-entrance-with-answers-fig-11.svg" alt="图 11" loading="lazy" /></span></div>
 </div>

@@ -6,7 +6,7 @@ title: "2023 年春季学期计算机原理与嵌入式系统期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（201 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/microcomputer-embedded/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/microcomputer-embedded/latex/2023-spring-final/2023-spring-final.tex)
+[下载 PDF（205 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/microcomputer-embedded/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/microcomputer-embedded/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -176,7 +176,7 @@ title: "2023 年春季学期计算机原理与嵌入式系统期末试卷"
 <tbody>
 <tr>
 <td style="text-align: left;">A) I、II</td>
-<td style="text-align: left;">C) II、IIII（原文如此）</td>
+<td style="text-align: left;">C) II、IIII</td>
 <td style="text-align: left;">E) IV、VI</td>
 </tr>
 <tr>
@@ -186,6 +186,7 @@ title: "2023 年春季学期计算机原理与嵌入式系统期末试卷"
 </tr>
 </tbody>
 </table>
+<p><span class="exam-errata">（勘误：选项 C 原文作“II、IIII”，疑为“II、III”或“II、IV”）</span></p>
 </dd>
 <dt><span>10.</span></dt>
 <dd>
@@ -849,11 +850,11 @@ title: "2023 年春季学期计算机原理与嵌入式系统期末试卷"
 </dd>
 <dt><span>IV.</span></dt>
 <dd>
-<p>存储空间 SRAM 区域中有 1MB 位段区被映射为 32MB 位段带名区域（原文如此）</p>
+<p>存储空间 SRAM 区域中有 1MB 位段区被映射为 32MB 位段带名区域<span class="exam-errata">（勘误：疑为“位带别名区域”）</span></p>
 </dd>
 <dt><span>V.</span></dt>
 <dd>
-<p>存储空间外部 RAM 区域中有 1MB 位段区被映射为 32MB 位段带名区域（原文如此）</p>
+<p>存储空间外部 RAM 区域中有 1MB 位段区被映射为 32MB 位段带名区域<span class="exam-errata">（勘误：疑为“位带别名区域”）</span></p>
 </dd>
 <dt><span>VI.</span></dt>
 <dd>
@@ -1391,7 +1392,7 @@ void EXTI9_5_IRQHandler (void)
 void EXTI4_IRQHandler (void)
 {
 }</code></pre>
-<p>（注：代码行①末尾缺分号，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码行①末尾缺分号，保留原样）</span></p>
 </div>
 
 ## 附录 2：USART 相关代码（stm32f4xx.h、main.c）
@@ -1600,7 +1601,7 @@ BSy 为 1，表示 Port x 的输出数据寄存器（ODRx）的 y 位置 1，即
 <td style="text-align: left;">17</td>
 <td style="text-align: left;">settable</td>
 <td style="text-align: left;">EXTI4</td>
-<td style="text-align: left;">EXTI Line0 interrupt（原文如此）</td>
+<td style="text-align: left;">EXTI Line0 interrupt</td>
 <td style="text-align: left;">0x0000_0068</td>
 </tr>
 <tr>
@@ -1645,6 +1646,7 @@ BSy 为 1，表示 Port x 的输出数据寄存器（ODRx）的 y 位置 1，即
 </tr>
 </tbody>
 </table>
+<p><span class="exam-errata">（勘误：表 2 中 EXTI4 的 Description 原文作 EXTI Line0 interrupt，应为 EXTI Line4 interrupt）</span></p>
 </div>
 </div>
 </div>

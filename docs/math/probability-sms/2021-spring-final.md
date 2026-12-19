@@ -6,7 +6,7 @@ title: "2021 年春季学期概率论期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-sms/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-sms/latex/2021-spring-final/2021-spring-final.tex)
+[下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-sms/pdf/2021-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-sms/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 
@@ -22,11 +22,11 @@ title: "2021 年春季学期概率论期末试卷"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（15分）设 <span class="tex-math">U, V</span> 为独立地均匀地取自 <span class="tex-math">n</span> 维单位超立方体上两点，<span class="tex-math">X_n</span> 表示两点欧氏距离。证明 <span class="tex-math tex-display">\mathbb{E}(X_n)/\sqrt{n} \to 1/\sqrt{6}, \quad n \to \infty.</span> （注：另一版本作『单位超立方体内部两点』。）</p>
+<p>（15分）设 <span class="tex-math">U, V</span> 为独立地均匀地取自 <span class="tex-math">n</span> 维单位超立方体上两点，<span class="tex-math">X_n</span> 表示两点欧氏距离。证明 <span class="tex-math tex-display">\mathbb{E}(X_n)/\sqrt{n} \to 1/\sqrt{6}, \quad n \to \infty.</span> <span class="exam-note">（注：另一版本作『单位超立方体内部两点』）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>（15分）设 <span class="tex-math">\{X_k\}</span> 相互独立且服从指数分布，<span class="tex-math">\mathbb{E}(X_k) = \mu_k</span>。证明若 <span class="tex-math tex-display">\lim_{n \to \infty} \frac{\max\{\mu_1, \dots, \mu_n\}}{\sum_{k=1}^{n} \mu_k} = 0,</span> 则 <span class="tex-math tex-display">\frac{1}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} \sum_{k=1}^{n} (X_k - \mu_k) \xrightarrow{\mathrm{D}} N(0, 1).</span> （注：另一版本附勘误：条件改为 <span class="tex-math">\displaystyle \lim_{n \to +\infty} \frac{\max\{\mu_1, \cdots, \mu_n\}}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} = 0</span>。）</p>
+<p>（15分）设 <span class="tex-math">\{X_k\}</span> 相互独立且服从指数分布，<span class="tex-math">\mathbb{E}(X_k) = \mu_k</span>。证明若 <span class="tex-math tex-display">\lim_{n \to \infty} \frac{\max\{\mu_1, \dots, \mu_n\}}{\sum_{k=1}^{n} \mu_k} = 0,</span> 则 <span class="tex-math tex-display">\frac{1}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} \sum_{k=1}^{n} (X_k - \mu_k) \xrightarrow{\mathrm{D}} N(0, 1).</span> <span class="exam-errata">（勘误：另一版本将条件改为 <span class="tex-math">\lim_{n \to +\infty} \frac{\max\{\mu_1, \cdots, \mu_n\}}{\sqrt{\sum_{k=1}^{n} \mu_k^2}} = 0</span>）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -38,7 +38,7 @@ title: "2021 年春季学期概率论期末试卷"
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>（15分）高斯随机矩阵定义为 <span class="tex-math">A_n = (a_{ij}^{(n)})_{i,j=1}^{2}</span>，其中 <span class="tex-math">\{a_{ij}^{(n)} : 1 \le i, j \le 2,\, n = 1, 2, \dots\}</span> 为独立同标椎（原文如此）正态分布随机变量列。<span class="tex-math">|\mathbf{x}|</span> 表示 <span class="tex-math">2</span> 维列向量 <span class="tex-math">\mathbf{x}</span> 的标准欧氏范数，试回答</p>
+<p>（15分）高斯随机矩阵定义为 <span class="tex-math">A_n = (a_{ij}^{(n)})_{i,j=1}^{2}</span>，其中 <span class="tex-math">\{a_{ij}^{(n)} : 1 \le i, j \le 2,\, n = 1, 2, \dots\}</span> 为独立同标准正态分布随机变量列。<span class="tex-math">|\mathbf{x}|</span> 表示 <span class="tex-math">2</span> 维列向量 <span class="tex-math">\mathbf{x}</span> 的标准欧氏范数，试回答</p>
 <dl class="exam-list">
 <dt><span>(i)</span></dt>
 <dd>

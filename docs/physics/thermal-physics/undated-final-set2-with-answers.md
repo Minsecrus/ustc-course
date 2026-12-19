@@ -6,7 +6,7 @@ title: "热学期末试卷（第二套）及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/undated-final-set2) / [答案](/physics/thermal-physics/undated-final-set2-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex)
+[试题](/physics/thermal-physics/undated-final-set2) / [答案](/physics/thermal-physics/undated-final-set2-answers) / **试题+答案** · [下载 PDF（113 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set2/undated-final-set2.tex)
 
 </div>
 
@@ -23,7 +23,7 @@ C_{n,m}=C_{V,m}\cdot\frac{\gamma-n}{1-n}=C_{V,m}-\frac{R}{n-1} \tag{2}
 C_m=C_{V,m}-\frac{R}{n-1}=C_{V,m}-R=C_{V,m}-\frac{a_0^2}{VT} \tag{3}
 \end{equation*}</span> 解法2：沿某一路径<span class="tex-math">l</span>的热容可表示为 <span class="tex-math tex-display">\begin{equation*}
 C_{l,m}=\left(\frac{\mathrm{d}Q}{\mathrm{d}T}\right)_l=\left(\frac{\mathrm{d}U_m+p\,\mathrm{d}V_m}{\mathrm{d}T}\right)_l=\left(\frac{\partial U_m}{\partial T}\right)_l+p\left(\frac{\partial V_m}{\partial T}\right)_l \tag{4}
-\end{equation*}</span> 由于理想气体只是温度的函数（原文如此），所以上式第一项就是<span class="tex-math">C_{V,m}</span>，而第二项中的偏微商可由多方过程方程求出。把(1)式写为<span class="tex-math">V_m=\dfrac{a_0^2}{RT}</span>，可以得到 <span class="tex-math tex-display">\begin{equation*}
+\end{equation*}</span> 由于理想气体只是温度的函数<span class="exam-errata">（勘误：缺“内能”，应为“由于理想气体的内能只是温度的函数”）</span>，所以上式第一项就是<span class="tex-math">C_{V,m}</span>，而第二项中的偏微商可由多方过程方程求出。把(1)式写为<span class="tex-math">V_m=\dfrac{a_0^2}{RT}</span>，可以得到 <span class="tex-math tex-display">\begin{equation*}
 \left(\frac{\partial V_m}{\partial T}\right)_l=-\frac{a_0^2}{RT^2} \tag{5}
 \end{equation*}</span> 由于上式是对路径<span class="tex-math">l</span>的多方过程方程作的偏微商，所以其下标以<span class="tex-math">l</span>表示。将(5)式代入(4)式，同样可以得到 <span class="tex-math tex-display">C_m=C_{V,m}-\frac{a_0^2}{V_mT}</span></p>
 </dd>
@@ -35,7 +35,7 @@ C_{l,m}=\left(\frac{\mathrm{d}Q}{\mathrm{d}T}\right)_l=\left(\frac{\mathrm{d}U_m
 </dd>
 <dt><span>（三）</span></dt>
 <dd>
-<p>将一电池与与（原文如此）一浸在水中的电阻器联接后放电，试问在下列情况下的热量、功及内能的变化分别是怎样的？(1)以水及电阻丝为系统；(2)以水为系统；(3)以电池为系统；(4)以电池、电阻丝、水为系统。</p>
+<p>将一电池与一浸在水中的电阻器联接后放电，试问在下列情况下的热量、功及内能的变化分别是怎样的？(1)以水及电阻丝为系统；(2)以水为系统；(3)以电池为系统；(4)以电池、电阻丝、水为系统。</p>
 <p><strong>【解答】</strong> 答：(1) 以水及电阻丝为系统，这是一个绝热系统。在过程中电池对系统作功，系统内能增加。系统与外界没有热量的吸收与释放。(2) 以水为系统；水是吸热的，所以内能增加。水的体积可以认为不变，所以水不作功。(3) 以电池为系统；电池对外作功，内能减少。一般说来电池有内阻，电池克服内阻作的功变为热量向外释放。(4) 以电池、电阻丝、水为系统。外界对系统既无功的交往，也无热量吸放，总内能不变。</p>
 </dd>
 <dt><span>（四）</span></dt>
@@ -45,7 +45,7 @@ C_{l,m}=\left(\frac{\mathrm{d}Q}{\mathrm{d}T}\right)_l=\left(\frac{\mathrm{d}U_m
 </dd>
 <dt><span>（五）</span></dt>
 <dd>
-<p>17（原文如此）试判断下列结论是否正确？为什么？(1)不可逆过程一定是自发的而自发过程一定是不可逆的；(2)自发过程的熵总是增加的；(3)在绝热过程中<span class="tex-math">\mathrm{d}Q=0</span>，所以<span class="tex-math">\mathrm{d}S=0</span>。(4)为了计算从初态出发经绝热不可逆过程达到终态的熵变，可设计一个联接初末态的某<span style="color: red">[据上下文补]</span>一绝热可逆过程进行计算。</p>
+<p>17<span class="exam-note">（注：原卷此处保留题号 17）</span>试判断下列结论是否正确？为什么？(1)不可逆过程一定是自发的而自发过程一定是不可逆的；(2)自发过程的熵总是增加的；(3)在绝热过程中<span class="tex-math">\mathrm{d}Q=0</span>，所以<span class="tex-math">\mathrm{d}S=0</span>。(4)为了计算从初态出发经绝热不可逆过程达到终态的熵变，可设计一个联接初末态的某<span style="color: red">[据上下文补]</span>一绝热可逆过程进行计算。</p>
 <p><strong>【解答】</strong> (1) 不可逆过程不一定是自发的。因为只有无耗散的准静态过程才是可逆过程，由此归纳出四种不可逆因素，即力学不可逆因素（例如自由膨胀，或气体自发地从高压流向低压）、热学不可逆因素（即热量自发地从高温流向低温）、化学不可逆因素（例如扩散）、耗散不可逆因素（例如摩擦生热）。上述这些现象都是自发的。可以认为只要包含上述四种不可逆因素中的任何一种的过程就是不可逆过程。也就是说，只要在任何的可逆过程中再附加上任何一种不可逆因素，它就是不可逆过程。例如在可逆卡诺循环中附加上有摩擦的情况，这就是不可逆的卡诺循环。而循环过程并不是自发的。</p>
 <p>自发过程不一定是不可逆的。只有与热相联系的自发过程才是不可逆的。例如地球围绕了太阳转动，这是力学中的自发过程，但是它没有与热相联系，因而是可逆的。</p>
 <p>(2) “自发过程的熵总是增加的”是错误的。按照熵增加原理，绝热的不可逆过程的熵是增加的，所以与热相联系的绝热的自发过程的熵一定是增加的，而不与热相联系的自发过程的熵是不变的；</p>
@@ -71,7 +71,7 @@ C_{l,m}=\left(\frac{\mathrm{d}Q}{\mathrm{d}T}\right)_l=\left(\frac{\mathrm{d}U_m
 <p>题图</p>
 </div>
 <p>在<span class="tex-math">p</span>—<span class="tex-math">T</span>图中如直线(1)所示。</p>
-<p>(2) 在相变过程中，系统应该处于气-液共存区，这时如固定容器体积继续加热，则在<span class="tex-math">p</span>—<span class="tex-math">V</span>图上是按照一条竖直向上的直线变化。在就要看起始点在什么位置（原文如此）。设临界体积为<span class="tex-math">V_c</span>，则当系统从<span class="tex-math">V=V_1&lt;V_c</span>的<span class="tex-math">b</span>点出发开始等体加热时，其变化过程如<span class="tex-math">p</span>—<span class="tex-math">V</span>图中直线(2)所示。当系统从<span class="tex-math">V=V_1&gt;V_c</span>（原文如此）的<span class="tex-math">c</span>点出发开始等体加热时，其变化过程如<span class="tex-math">p</span>—<span class="tex-math">V</span>图中直线(3)所示。注意到在<span class="tex-math">p</span>—<span class="tex-math">T</span>图上的直线(1)和饱和蒸汽压曲线的交点<span class="tex-math">f</span>点对应于<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的通过<span class="tex-math">b</span>点到达<span class="tex-math">f</span>点的直线线段。所以<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的直线(2)在<span class="tex-math">p</span>—<span class="tex-math">T</span>图上可以以<span class="tex-math">a-d\to(2)</span>表示。而<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的直线(1)（原文如此）在<span class="tex-math">p</span>—<span class="tex-math">T</span>图可以以<span class="tex-math">a-e\to(3)</span>表示。</p>
+<p>(2) 在相变过程中，系统应该处于气-液共存区，这时如固定容器体积继续加热，则在<span class="tex-math">p</span>—<span class="tex-math">V</span>图上是按照一条竖直向上的直线变化。在就要看起始点在什么位置<span class="exam-errata">（勘误：疑为“这”）</span>。设临界体积为<span class="tex-math">V_c</span>，则当系统从<span class="tex-math">V=V_1&lt;V_c</span>的<span class="tex-math">b</span>点出发开始等体加热时，其变化过程如<span class="tex-math">p</span>—<span class="tex-math">V</span>图中直线(2)所示。当系统从<span class="tex-math">V=V_1&gt;V_c</span><span class="exam-errata">（勘误：图中 <span class="tex-math">c</span> 点对应 <span class="tex-math">V_2</span>，应为 <span class="tex-math">V=V_2&gt;V_c</span>）</span>的<span class="tex-math">c</span>点出发开始等体加热时，其变化过程如<span class="tex-math">p</span>—<span class="tex-math">V</span>图中直线(3)所示。注意到在<span class="tex-math">p</span>—<span class="tex-math">T</span>图上的直线(1)和饱和蒸汽压曲线的交点<span class="tex-math">f</span>点对应于<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的通过<span class="tex-math">b</span>点到达<span class="tex-math">f</span>点的直线线段。所以<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的直线(2)在<span class="tex-math">p</span>—<span class="tex-math">T</span>图上可以以<span class="tex-math">a-d\to(2)</span>表示。而<span class="tex-math">p</span>—<span class="tex-math">V</span>图上的直线(1)<span class="exam-errata">（勘误：应为直线(3)）</span>在<span class="tex-math">p</span>—<span class="tex-math">T</span>图可以以<span class="tex-math">a-e\to(3)</span>表示。</p>
 </dd>
 </dl>
 </div>

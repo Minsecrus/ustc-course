@@ -79,7 +79,7 @@ title: "2024 年春季学期实用随机过程期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>对于人员（原文如此，应为“任意”）<span class="tex-math">0 &lt; s &lt; t</span>，证明 <span class="tex-math">B(s) - \dfrac{s}{t} B(t)</span> 与 <span class="tex-math">B(t)</span> 相互独立。</p>
+<p>对于任意 <span class="tex-math">0 &lt; s &lt; t</span>，证明 <span class="tex-math">B(s) - \dfrac{s}{t} B(t)</span> 与 <span class="tex-math">B(t)</span> 相互独立。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

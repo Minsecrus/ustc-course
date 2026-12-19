@@ -6,7 +6,7 @@ title: "2021 年秋季学期线性代数 B2 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b2/2021-fall-final-answers) / [试题+答案](/math/linear-algebra-b2/2021-fall-final-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2021-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2021-fall-final/2021-fall-final.tex)
+**试题** / [答案](/math/linear-algebra-b2/2021-fall-final-answers) / [试题+答案](/math/linear-algebra-b2/2021-fall-final-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b2/pdf/2021-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b2/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 
@@ -66,5 +66,5 @@ title: "2021 年秋季学期线性代数 B2 期末试卷"
 ## 六、（10 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">A, B</span> 为同阶实对称方阵，且 <span class="tex-math">A \ge B \ge 0</span>（即 <span class="tex-math">A \ge 0,\ B \ge 0</span> 且 <span class="tex-math">B - A \ge 0</span>（原文如此））. 证明：<span class="tex-math">\sqrt{A} \ge \sqrt{B}</span>.</p>
+<p>设 <span class="tex-math">A, B</span> 为同阶实对称方阵，且 <span class="tex-math">A \ge B \ge 0</span>（即 <span class="tex-math">A \ge 0,\ B \ge 0</span> 且 <span class="tex-math">B - A \ge 0</span><span class="exam-errata">（勘误：应为 <span class="tex-math">A - B \ge 0</span>）</span>）. 证明：<span class="tex-math">\sqrt{A} \ge \sqrt{B}</span>.</p>
 </div>

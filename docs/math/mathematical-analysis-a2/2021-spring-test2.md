@@ -6,7 +6,7 @@ title: "2021 年春季学期数学分析 A2 第二次单元测试试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-a2/2021-spring-test2-answers) / [试题+答案](/math/mathematical-analysis-a2/2021-spring-test2-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test2/2021-spring-test2.tex)
+**试题** / [答案](/math/mathematical-analysis-a2/2021-spring-test2-answers) / [试题+答案](/math/mathematical-analysis-a2/2021-spring-test2-with-answers) · [下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test2/2021-spring-test2.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2021 年春季学期数学分析 A2 第二次单元测试试卷"
 </dd>
 <dt><span>(c)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\iiint\limits_\Omega\frac{\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}{(1+x+y+z)^3}</span>，其中 <span class="tex-math">\Omega</span> 为平面 <span class="tex-math">z=0</span>，<span class="tex-math">y=0</span>，<span class="tex-math">z=0</span>（原文如此）和平面 <span class="tex-math">x+y+z=1</span> 所围成的四面体；</p>
+<p><span class="tex-math">\displaystyle\iiint\limits_\Omega\frac{\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}{(1+x+y+z)^3}</span>，其中 <span class="tex-math">\Omega</span> 为平面 <span class="tex-math">z=0</span>，<span class="tex-math">y=0</span>，<span class="tex-math">z=0</span><span class="exam-errata">（勘误：第一个 <span class="tex-math">z=0</span> 应为 <span class="tex-math">x=0</span>）</span> 和平面 <span class="tex-math">x+y+z=1</span> 所围成的四面体；</p>
 </dd>
 <dt><span>(d)</span></dt>
 <dd>

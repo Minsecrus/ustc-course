@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-answers) / [试题+答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-with-answers) · [下载 PDF（36 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2023-fall-test1-wj/2023-fall-test1-wj.tex)
+**试题** / [答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-answers) / [试题+答案](/math/mathematical-analysis-b1/2023-fall-test1-wj-with-answers) · [下载 PDF（35 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2023-fall-test1-wj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2023-fall-test1-wj/2023-fall-test1-wj.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">f(x)</span> 在为一个（原文如此）<span class="tex-math">[a,b]</span> <span class="tex-math">(a&gt;0)</span> 上单调递增且恒取正值的连续函数，证明：<span class="tex-math">\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)</span>。</p>
+<p>（20 分）设 <span class="tex-math">f(x)</span> 为在 <span class="tex-math">[a,b]</span> <span class="tex-math">(a&gt;0)</span> 上单调递增且恒取正值的连续函数，证明：<span class="tex-math">\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)</span>。</p>
 </dd>
 <dt><span>五、</span></dt>
 <dd>

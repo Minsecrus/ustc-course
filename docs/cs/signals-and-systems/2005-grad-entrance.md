@@ -6,7 +6,7 @@ title: "2005 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2005-grad-entrance-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
+**试题** / [答案](/cs/signals-and-systems/2005-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2005-grad-entrance-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2005-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2005-grad-entrance/2005-grad-entrance.tex)
 
 </div>
 
@@ -58,7 +58,7 @@ title: "2005 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>该周期序列 <span class="tex-math">\tilde{x}[n]</span> 通过单位冲激响应为 <span class="tex-math">h[n]=(-1)^2\dfrac{\sin^2(\pi n/2)}{\pi^2n^2}</span>（原文如此）的数字滤波器后的输出 <span class="tex-math">y[n]</span>，并概画出它的序列图形。（12 分）</p>
+<p>该周期序列 <span class="tex-math">\tilde{x}[n]</span> 通过单位冲激响应为 <span class="tex-math">h[n]=(-1)^2\dfrac{\sin^2(\pi n/2)}{\pi^2n^2}</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">(-1)^2</span>，参考解答按 <span class="tex-math">(-1)^n</span> 求解）</span>的数字滤波器后的输出 <span class="tex-math">y[n]</span>，并概画出它的序列图形。（12 分）</p>
 </dd>
 </dl>
 </dd>

@@ -6,7 +6,7 @@ title: "2021 年春季学期实用随机过程期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2021-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2021-spring-final-with-answers) · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2021-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2021-spring-final/2021-spring-final.tex)
+[试题](/math/applied-stochastic-processes-stat/2021-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2021-spring-final-with-answers) · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2021-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2021-spring-final/2021-spring-final.tex)
 
 </div>
 
@@ -75,7 +75,7 @@ title: "2021 年春季学期实用随机过程期末试卷参考解答"
 <dt><span>2.</span></dt>
 <dd>
 <p>(1) 必须成功发生一次 <span class="tex-math">X_i = 1</span> 过程才能到达时刻 <span class="tex-math">1</span>，即 <span class="tex-math">N(0) + 1 \sim \mathrm{Ge}(p)</span>，其分布律为 <span class="tex-math tex-display">\mathsf{P}(N(0) = k) = p(1 - p)^k, \qquad k = 0, 1, 2, \dots</span> （参考解答简记为 <span class="tex-math">N(0) \sim \mathrm{Ge}(p)</span>。）</p>
-<p>(2) 必须成功发生三次 <span class="tex-math">X_i = 1</span> 过程才能到达时刻 <span class="tex-math">3</span>，即 <span class="tex-math">N(2) + 1 \sim \mathrm{NB}(3, p)</span>，其分布律为 <span class="tex-math tex-display">\mathsf{P}(N(2) = k) = \binom{k}{2} p^3 (1 - p)^{k-2}, \qquad k = 2, 3, 4, \dots</span> （注：参考解答此处笔误作 <span class="tex-math">N(3) \sim \mathrm{NB}(3, p)</span>，题意所求为时刻 <span class="tex-math">2</span> 处的更新个数 <span class="tex-math">N(2)</span>。）</p>
+<p>(2) 必须成功发生三次 <span class="tex-math">X_i = 1</span> 过程才能到达时刻 <span class="tex-math">3</span>，即 <span class="tex-math">N(2) + 1 \sim \mathrm{NB}(3, p)</span>，其分布律为 <span class="tex-math tex-display">\mathsf{P}(N(2) = k) = \binom{k}{2} p^3 (1 - p)^{k-2}, \qquad k = 2, 3, 4, \dots</span> <span class="exam-errata">（勘误：参考解答此处笔误作 <span class="tex-math">N(3) \sim \mathrm{NB}(3, p)</span>，题意所求为时刻 <span class="tex-math">2</span> 处的更新个数 <span class="tex-math">N(2)</span>）</span></p>
 <p>(3) 由基本更新定理， <span class="tex-math tex-display">\lim_{t \to \infty} \frac{\mathsf{E}[N(t)]}{t} = \frac{1}{\mathsf{E}[X_1]} = \frac{1}{p}.</span></p>
 </dd>
 <dt><span>3.</span></dt>
@@ -142,7 +142,7 @@ title: "2021 年春季学期实用随机过程期末试卷参考解答"
     \frac{1}{N} q &amp; \frac{1}{N} p + \frac{N-1}{N} q &amp; \frac{N-1}{N} p &amp; \cdots &amp; 0 &amp; 0 \\
     \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
     0 &amp; 0 &amp; 0 &amp; \cdots &amp; q &amp; p
-  \end{pmatrix}.</span> （注：参考解答矩阵第一行前两项误作 <span class="tex-math">p, q</span>，据上式 <span class="tex-math">P_{0,0} = q</span>、<span class="tex-math">P_{0,1} = p</span> 改正。）</p>
+  \end{pmatrix}.</span> <span class="exam-errata">（勘误：参考解答矩阵第一行前两项误作 <span class="tex-math">p, q</span>，据上式 <span class="tex-math">P_{0,0} = q</span>、<span class="tex-math">P_{0,1} = p</span> 改正）</span></p>
 <p>(2) 当 <span class="tex-math">0 &lt; p &lt; 1</span> 时，所有状态都互通，因此不可约；有限状态不可约 Markov 链的所有状态都正常返；又因 <span class="tex-math">P_{k,k} &gt; 0</span>，所有状态都非周期（周期为 <span class="tex-math">1</span>）。</p>
 <p>(3) 此时转移矩阵为 <span class="tex-math tex-display">\mathbf{P} = \begin{pmatrix}
     \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 \\
@@ -161,7 +161,7 @@ title: "2021 年春季学期实用随机过程期末试卷参考解答"
     \frac{1}{8} &amp; \frac{3}{8} &amp; \frac{3}{8} &amp; \frac{1}{8} \\
     \frac{1}{8} &amp; \frac{3}{8} &amp; \frac{3}{8} &amp; \frac{1}{8} \\
     \frac{1}{8} &amp; \frac{3}{8} &amp; \frac{3}{8} &amp; \frac{1}{8}
-  \end{pmatrix}.</span> （注：参考解答未单列文字解释。）</p>
+  \end{pmatrix}.</span> <span class="exam-note">（注：参考解答未单列文字解释）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

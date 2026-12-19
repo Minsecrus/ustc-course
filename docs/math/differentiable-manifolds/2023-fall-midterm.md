@@ -6,7 +6,7 @@ title: "2023 年秋季学期微分流形期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（105 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differentiable-manifolds/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differentiable-manifolds/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differentiable-manifolds/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differentiable-manifolds/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -67,7 +67,7 @@ title: "2023 年秋季学期微分流形期中试卷"
 </dd>
 <dt><span>()</span></dt>
 <dd>
-<p>对于 <span class="tex-math">M</span> 的余维数为 <span class="tex-math">r</span> 的光滑子流形 <span class="tex-math">S</span>，一定存在光滑函数 <span class="tex-math">f \in M \to \mathbb{R}^r</span>（原文如此）使得 <span class="tex-math">0</span> 是 <span class="tex-math">f</span> 的正则值，且 <span class="tex-math">f^{-1}(0) = S</span>。</p>
+<p>对于 <span class="tex-math">M</span> 的余维数为 <span class="tex-math">r</span> 的光滑子流形 <span class="tex-math">S</span>，一定存在光滑函数 <span class="tex-math">f \in M \to \mathbb{R}^r</span><span class="exam-errata">（勘误：此处 <span class="tex-math">\in</span> 应为冒号 <span class="tex-math">:</span>）</span>使得 <span class="tex-math">0</span> 是 <span class="tex-math">f</span> 的正则值，且 <span class="tex-math">f^{-1}(0) = S</span>。</p>
 </dd>
 <dt><span>()</span></dt>
 <dd>

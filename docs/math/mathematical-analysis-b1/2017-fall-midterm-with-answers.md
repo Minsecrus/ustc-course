@@ -6,7 +6,7 @@ title: "2017 年秋季学期数学分析 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2017-fall-midterm) / [答案](/math/mathematical-analysis-b1/2017-fall-midterm-answers) / **试题+答案** · [下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2017-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2017-fall-midterm/2017-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b1/2017-fall-midterm) / [答案](/math/mathematical-analysis-b1/2017-fall-midterm-answers) / **试题+答案** · [下载 PDF（121 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2017-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2017-fall-midterm/2017-fall-midterm.tex)
 
 </div>
 
@@ -101,7 +101,7 @@ title: "2017 年秋季学期数学分析 B1 期中试卷及参考解答"
 &amp;=\frac12\lim_{x\to0}\frac{3x^2}{x\sin x}=\frac32\lim_{x\to0}\frac x{\sin x}=\frac32.
 \end{align*}</span> <strong>解析（吴天）：</strong> <span class="tex-math tex-display">\lim_{x\to0}\frac{x\left(e^{\frac x2}-1\right)\ln(1+x^2)}{(\sin x-x\cos x)\tan x}
 =\lim_{x\to0}\frac{x\cdot\frac x2\cdot x^2}{\sin x(\tan x-x)}
-=\lim_{x\to0}\frac{\frac12x^3}{x+\frac{x^3}3+o(x^3)-x}=\frac32.</span> <strong>手写解答（孙旭磊）：</strong> <span class="tex-math tex-display">=\lim_{x\to0}\frac{x\cdot\frac x2\cdot x^2}{\left[\left(x-\frac{x^3}6\right)-x\left(1-\frac{x^2}2\right)\right]x}=\frac34\text{（原文如此，按此式计算应为 }\tfrac32\text{）}.</span></p>
+=\lim_{x\to0}\frac{\frac12x^3}{x+\frac{x^3}3+o(x^3)-x}=\frac32.</span> <strong>手写解答（孙旭磊）：</strong> <span class="tex-math tex-display">=\lim_{x\to0}\frac{x\cdot\frac x2\cdot x^2}{\left[\left(x-\frac{x^3}6\right)-x\left(1-\frac{x^2}2\right)\right]x}=\frac34.</span> <span class="exam-errata">（勘误：原文结果作 <span class="tex-math">\frac{3}{4}</span>，按此式计算应为 <span class="tex-math">\frac{3}{2}</span>）</span></p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -198,7 +198,7 @@ f'_-(0)=\lim_{x\to0^-}\frac{(2a-1)x-0}{x-0}=2a-1,</span> 只有当 <span class="
 <p>（15 分）设函数 <span class="tex-math">y=y(x)</span> 在 <span class="tex-math">\mathbb R</span> 上可导且满足方程 <span class="tex-math">y+2^y-x-\sin x=1</span>。求 <span class="tex-math">y'(0)</span>。</p>
 <p><strong>【解答】</strong> <strong>参考答案：</strong>记 <span class="tex-math">a=y(0)</span>。在方程中令 <span class="tex-math">x=0</span>，得 <span class="tex-math">a+2^a=1</span>。因为函数 <span class="tex-math">f(t)=t+2^t</span> 的导数 <span class="tex-math">f'(t)=1+2^t\ln2</span> 为正数，说明 <span class="tex-math">f(t)</span> 在 <span class="tex-math">\mathbb R</span> 上严格递增，只有当 <span class="tex-math">t=0</span> 时，有 <span class="tex-math">f(0)=1</span>。故 <span class="tex-math">a=y(0)=0</span>。</p>
 <p>方程两边关于 <span class="tex-math">x</span> 求导，得 <span class="tex-math tex-display">y'(x)+2^y\ln2\cdot y'(x)-x-\cos x=0.</span> 令 <span class="tex-math">x=0</span>，得 <span class="tex-math tex-display">y'(0)+\ln2\cdot y'(0)-1=0.</span> 故 <span class="tex-math">y'(0)=\dfrac1{1+\ln2}</span>。</p>
-<p>（原文如此。对 <span class="tex-math">x</span> 求导时 <span class="tex-math">x</span> 的导数应为 <span class="tex-math">1</span>，正确的式子为 <span class="tex-math">y'+2^y\ln2\cdot y'-1-\cos x=0</span>，从而 <span class="tex-math">y'(0)=\dfrac2{1+\ln2}</span>，与下面两种解答一致。）</p>
+<p><span class="exam-errata">（勘误：对 <span class="tex-math">x</span> 求导时 <span class="tex-math">x</span> 的导数应为 <span class="tex-math">1</span>，正确的式子为 <span class="tex-math">y'+2^y\ln2\cdot y'-1-\cos x=0</span>，从而 <span class="tex-math">y'(0)=\dfrac{2}{1+\ln 2}</span>，与下文解答一致）</span></p>
 <p><strong>注意：</strong>如果仅将结果用 <span class="tex-math">y(0)</span> 表示，而不把 <span class="tex-math">y(0)</span> 算出来，给 10 分。</p>
 <p><strong>解析（吴天）：</strong>令 <span class="tex-math">x=0</span>，有：<span class="tex-math">y(0)+2^{y(0)}=1</span>，由于 <span class="tex-math">(x+2^x)'=1+2^x\ln2&gt;0</span>，故其严格递增，从而 <span class="tex-math">y(0)=0</span> 是唯一解。</p>
 <p>在题设两侧对 <span class="tex-math">x</span> 求导，有：<span class="tex-math">y'+2^y\ln2\cdot y'-1-\cos x=0</span>。令 <span class="tex-math">x=0</span>，有：<span class="tex-math">y'(0)=\dfrac2{1+\ln2}</span>。</p>
@@ -227,8 +227,8 @@ f'_-(0)=\lim_{x\to0^-}\frac{(2a-1)x-0}{x-0}=2a-1,</span> 只有当 <span class="
 <dd>
 <p>（8 分）设 <span class="tex-math">f(x)</span> 在区间 <span class="tex-math">[a,b]</span> 上可导。假设存在 <span class="tex-math">x_0\in(a,b]</span> 使得 <span class="tex-math">f'(x_0)=0</span>。求证：存在 <span class="tex-math">\xi\in(a,b)</span>，使得 <span class="tex-math">\displaystyle f'(\xi)=\frac{f(\xi)-f(a)}{b-a}</span>。</p>
 <p><strong>【解答】</strong> <strong>参考答案：</strong>构造函数 <span class="tex-math">F(x)=(f(x)-f(a))e^{-\frac x{b-a}}</span>。则 <span class="tex-math">F(x)</span> 在 <span class="tex-math">[a,b]</span> 可导， <span class="tex-math tex-display">F'(x)=e^{-\frac x{b-a}}\left(f'(x)-\frac{f(x)-f(a)}{b-a}\right),</span> 且有 <span class="tex-math">F(a)=0</span>。</p>
-<p>若存在 <span class="tex-math">c\in(0,b]</span>（原文如此，应为 <span class="tex-math">(a,b]</span>）使得 <span class="tex-math">f(c)=f(a)</span>，则 <span class="tex-math">F(c)=0</span>。根据洛尔定理，存在 <span class="tex-math">\xi\in(a,c)</span> 使得 <span class="tex-math">F'(\xi)=0</span>。此时结论得证。 （4 分）</p>
-<p>若在 <span class="tex-math">(0,b]</span> 上 <span class="tex-math">f(x)\ne f(a)</span>，根据介值定理，不妨设恒有 <span class="tex-math">f(x)&gt;f(a)</span>。因而 <span class="tex-math">F(x)</span> 在 <span class="tex-math">(0,b]</span> 上恒为正数。由于 <span class="tex-math">F(a)=0</span>，根据微分中值定理，存在 <span class="tex-math">\eta\in(a,b)</span> 使得 <span class="tex-math">F'(\eta)=\dfrac{F(b)-F(a)}{b-a}&gt;0</span>。又根据条件，<span class="tex-math">F'(x_0)=-\dfrac{f(x_0)-f(a)}{b-a}&lt;0</span>（原文如此，漏写正因子 <span class="tex-math">e^{-\frac{x_0}{b-a}}</span>，不影响符号），这说明 <span class="tex-math">F'(x)</span> 既可取到正值，也可取到负值。根据 Darboux 定理，存在 <span class="tex-math">\xi\in(a,b)</span> 使得 <span class="tex-math">F'(\xi)=0</span>。</p>
+<p>若存在 <span class="tex-math">c\in(0,b]</span><span class="exam-errata">（勘误：区间应为 <span class="tex-math">(a,b]</span>）</span>使得 <span class="tex-math">f(c)=f(a)</span>，则 <span class="tex-math">F(c)=0</span>。根据洛尔定理，存在 <span class="tex-math">\xi\in(a,c)</span> 使得 <span class="tex-math">F'(\xi)=0</span>。此时结论得证。 （4 分）</p>
+<p>若在 <span class="tex-math">(0,b]</span> 上 <span class="tex-math">f(x)\ne f(a)</span>，根据介值定理，不妨设恒有 <span class="tex-math">f(x)&gt;f(a)</span>。因而 <span class="tex-math">F(x)</span> 在 <span class="tex-math">(0,b]</span> 上恒为正数。由于 <span class="tex-math">F(a)=0</span>，根据微分中值定理，存在 <span class="tex-math">\eta\in(a,b)</span> 使得 <span class="tex-math">F'(\eta)=\dfrac{F(b)-F(a)}{b-a}&gt;0</span>。又根据条件，<span class="tex-math">F'(x_0)=-\dfrac{f(x_0)-f(a)}{b-a}&lt;0</span><span class="exam-errata">（勘误：漏写正因子 <span class="tex-math">e^{-\frac{x_0}{b-a}}</span>，不影响符号）</span>，这说明 <span class="tex-math">F'(x)</span> 既可取到正值，也可取到负值。根据 Darboux 定理，存在 <span class="tex-math">\xi\in(a,b)</span> 使得 <span class="tex-math">F'(\xi)=0</span>。</p>
 <p>总之，在所给条件下，<span class="tex-math">F'(x)</span> 总有零点，于是结论成立。 （8 分）</p>
 <p><strong>解析（吴天）：</strong>考察 <span class="tex-math">g(x)=e^{-\frac x{b-a}}(f(x)-f(a))</span>。只需证 <span class="tex-math">\exists\xi\in(a,b)</span>，s.t. <span class="tex-math">g'(\xi)=0</span> 即可。</p>
 <p>若存在 <span class="tex-math">\eta\in(a,b]</span>，s.t. <span class="tex-math">f(\eta)=f(a)</span>，则由 Rolle 定理，<span class="tex-math">\exists\xi\in(a,\eta)\subseteq(a,b)</span>，s.t. <span class="tex-math">g'(\xi)=0</span>。</p>

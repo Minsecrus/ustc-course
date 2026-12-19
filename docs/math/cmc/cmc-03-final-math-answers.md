@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-03-final-math) / **答案** / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex)
+[试题](/math/cmc/cmc-03-final-math) / **答案** / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex)
 
 </div>
 
@@ -46,8 +46,8 @@ g\left(\frac{m\pi+\frac{\pi}{4}}{k_0}\right)&amp;\le-\frac{\sqrt2}{2}+\sum_{i=1}
 ## 四、（本题 10 分）
 
 <div class="exam-body" v-pre>
-<p>令 <span class="tex-math">x_n=\ln a_n</span>，则由题设条件有 <span class="tex-math tex-display">\lim_{n\to\infty}x_n=0\quad \lim_{n\to\infty}x_n&lt;+\infty,\quad \lim_{n\to\infty}\frac1n\sum_{k=1}^n x_k=0.</span> <span>（原文如此，前两式同样应分别为下极限与上极限.）</span></p>
-<p>首先假设所有的 <span class="tex-math">x_n\ge 0</span>. 由上面第二式可知存在 <span class="tex-math">A&gt;0</span>，使得所有的 <span class="tex-math">x_n\le A</span>. 容易知道 <span class="tex-math">0\le x\le\ln 2</span> 时，成立不等式 <span class="tex-math">\mathrm{e}^x\le 1+2x</span>. 对于固定的 <span class="tex-math">n</span>，令 <span class="tex-math tex-display">S_n=\{\,i\in Z\mid 1\le i\le n,\ x_i\le\ln 2\,\},</span> 有 <span class="tex-math">\dfrac1n\displaystyle\sum_{k=1}^n x_k\le\frac1n\sum_{k\in T_n}x_k&gt;\frac{|T_n|}{n}\ln 2\ge 2</span>（原文如此），因此 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{|T_n|}{n}=0</span>. 由于 <span class="tex-math tex-display">\begin{align*}
+<p>令 <span class="tex-math">x_n=\ln a_n</span>，则由题设条件有 <span class="tex-math tex-display">\lim_{n\to\infty}x_n=0\quad \lim_{n\to\infty}x_n&lt;+\infty,\quad \lim_{n\to\infty}\frac1n\sum_{k=1}^n x_k=0.</span> <span class="exam-errata">（勘误：前两式同样应分别为下极限与上极限）</span></p>
+<p>首先假设所有的 <span class="tex-math">x_n\ge 0</span>. 由上面第二式可知存在 <span class="tex-math">A&gt;0</span>，使得所有的 <span class="tex-math">x_n\le A</span>. 容易知道 <span class="tex-math">0\le x\le\ln 2</span> 时，成立不等式 <span class="tex-math">\mathrm{e}^x\le 1+2x</span>. 对于固定的 <span class="tex-math">n</span>，令 <span class="tex-math tex-display">S_n=\{\,i\in Z\mid 1\le i\le n,\ x_i\le\ln 2\,\},</span> 有 <span class="tex-math">\dfrac1n\displaystyle\sum_{k=1}^n x_k\le\frac1n\sum_{k\in T_n}x_k&gt;\frac{|T_n|}{n}\ln 2\ge 2</span><span class="exam-errata">（勘误：首个不等号应为 <span class="tex-math">\ge</span>，且末项 <span class="tex-math">\ge 2</span> 疑为笔误）</span>，因此 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{|T_n|}{n}=0</span>. 由于 <span class="tex-math tex-display">\begin{align*}
 \frac1n\sum_{k=1}^n \mathrm{e}^{x_k}&amp;=\frac1n\sum_{k\in S_n}\mathrm{e}^{x_k}+\frac1n\sum_{k\in T_n}\mathrm{e}^{x_k}\le\frac1n\sum_{k\in S_n}(1+2x_k)+\frac{|T_n|}{n}\mathrm{e}^A\\
 &amp;\le 1-\frac{|T_n|}{n}(1-\mathrm{e}^A)+\frac2n\sum_{k=1}^n x_k
 \end{align*}</span> 并且 <span class="tex-math">\dfrac1n\displaystyle\sum_{k=1}^n \mathrm{e}^{x_k}\ge \mathrm{e}^{\frac1n\sum_{k=1}^n x_k}</span>，由夹逼准则得 <span class="tex-math tex-display">\lim_{n\to\infty}\frac1n\sum_{k=1}^n a_k=\lim_{n\to\infty}\frac1n\sum_{k=1}^n \mathrm{e}^{x_k}=1.</span></p>

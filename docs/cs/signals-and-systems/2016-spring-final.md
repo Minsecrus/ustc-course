@@ -91,7 +91,7 @@ title: "2016 年春季学期信号与系统期末试卷"
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p>已知实的离散时间因果 LTI 系统的零、极点如图 5（原文如此）所示，且它在输入为 <span class="tex-math">x[n]=\cos(\pi n)</span> 时的输出为 <span class="tex-math">y[n]=(-1)^n</span>.{提示：在有限 z 平面上没有零点}（共 15 分）</p>
+<p>已知实的离散时间因果 LTI 系统的零、极点如图 5<span class="exam-errata">（勘误：下图实际编号为图 4）</span>所示，且它在输入为 <span class="tex-math">x[n]=\cos(\pi n)</span> 时的输出为 <span class="tex-math">y[n]=(-1)^n</span>.{提示：在有限 z 平面上没有零点}（共 15 分）</p>
 <div class="minipage">
 <dl class="exam-list">
 <dt><span>(1)</span></dt>

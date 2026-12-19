@@ -23,7 +23,7 @@ title: "2023 年春季学期数学分析 B2 期末试卷及参考解答"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>求曲面积分 <span class="tex-math">I=\displaystyle\iint_\Sigma4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(1-z^2)\,\mathrm{d}x\,\mathrm{d}y</span>，其中 <span class="tex-math">\Sigma</span> 是由曲线（原文如此）<span class="tex-math">z=x^2+y^2</span>（<span class="tex-math">0\le z\le2</span>），方向取下侧。</p>
+<p>求曲面积分 <span class="tex-math">I=\displaystyle\iint_\Sigma4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(1-z^2)\,\mathrm{d}x\,\mathrm{d}y</span>，其中 <span class="tex-math">\Sigma</span> 是由曲线<span class="exam-errata">（勘误：应为“曲面”）</span><span class="tex-math">z=x^2+y^2</span>（<span class="tex-math">0\le z\le2</span>），方向取下侧。</p>
 <p><strong>【解答】</strong> 补平面 <span class="tex-math">\Sigma_1</span>：<span class="tex-math">z=2</span>（<span class="tex-math">x^2+y^2\le2</span>）取上侧，由高斯公式得： <span class="tex-math tex-display">\begin{align*}
 I&amp;=\left(\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right)4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+(1-z^2)\,\mathrm{d}x\,\mathrm{d}y\\
 &amp;=\iiint_\Omega0\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z+\iint_D3\,\mathrm{d}x\,\mathrm{d}y=3\iint_D\,\mathrm{d}x\,\mathrm{d}y=6\pi.

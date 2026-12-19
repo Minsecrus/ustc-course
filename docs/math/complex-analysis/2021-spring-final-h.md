@@ -6,7 +6,7 @@ title: "2021 年春季学期复分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2021-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2021-spring-final-h/2021-spring-final-h.tex)
+[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2021-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2021-spring-final-h/2021-spring-final-h.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2021 年春季学期复分析（H）期末试卷"
 ## 二、（10 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">f(z)</span> 是域 <span class="tex-math">\Omega</span>（原文如此）上的全纯函数，若 <span class="tex-math">f(z) \neq 0,\ \forall z \in \Omega</span>，证明：存在 <span class="tex-math">\Omega</span> 上的全纯函数 <span class="tex-math">g(z)</span>，使得 <span class="tex-math">f(z) = e^{g(z)}</span>。</p>
+<p>设 <span class="tex-math">f(z)</span> 是域 <span class="tex-math">\Omega</span><span class="exam-errata">（勘误：原题缺“单连通”条件）</span>上的全纯函数，若 <span class="tex-math">f(z) \neq 0,\ \forall z \in \Omega</span>，证明：存在 <span class="tex-math">\Omega</span> 上的全纯函数 <span class="tex-math">g(z)</span>，使得 <span class="tex-math">f(z) = e^{g(z)}</span>。</p>
 </div>
 
 ## 三、（10 分）

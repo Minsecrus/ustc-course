@@ -6,7 +6,7 @@ title: "2025 年秋季学期复变函数（B）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2025-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2025-fall-final-b/2025-fall-final-b.tex)
+[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2025-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2025-fall-final-b/2025-fall-final-b.tex)
 
 </div>
 
@@ -74,7 +74,7 @@ title: "2025 年秋季学期复变函数（B）期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>求函数 <span class="tex-math">k\ln\!\left(\dfrac{1}{z} + \mathrm{i}\right)</span>（原文如此）在 <span class="tex-math">z = 1</span> 点的泰勒展开并求收敛半径.</p>
+<p>求函数 <span class="tex-math">k\ln\!\left(\dfrac{1}{z} + \mathrm{i}\right)</span><span class="exam-errata">（勘误：<span class="tex-math">k</span> 未定义，疑为多余字符或常数笔误）</span>在 <span class="tex-math">z = 1</span> 点的泰勒展开并求收敛半径.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

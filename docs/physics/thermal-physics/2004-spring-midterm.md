@@ -6,7 +6,7 @@ title: "2004 年春季学期热学期中试卷（物理系 1、2 班及材料系
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/thermal-physics/2004-spring-midterm-answers) / [试题+答案](/physics/thermal-physics/2004-spring-midterm-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-midterm/2004-spring-midterm.tex)
+**试题** / [答案](/physics/thermal-physics/2004-spring-midterm-answers) / [试题+答案](/physics/thermal-physics/2004-spring-midterm-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-midterm/2004-spring-midterm.tex)
 
 </div>
 
@@ -22,15 +22,15 @@ title: "2004 年春季学期热学期中试卷（物理系 1、2 班及材料系
 </dd>
 <dt><span>（三）</span></dt>
 <dd>
-<p>处于低温下的真空容器器壁可吸附气体分子，这叫做“低温泵”，它是提高真空度的一种简便方法．考虑一半径为 <span class="tex-math">0.1\,\mathrm{m}</span> 的球形容器，器壁上有一面积为 <span class="tex-math">1\,\mathrm{cm}^3</span>（原文如此）的区域被冷却到液氮温度（77 K），其余部分及整个容器均保持 300 K．初始时刻容器中的水蒸气压强为 <span class="tex-math">1.33\,\mathrm{Pa}</span>，设每个水分子碰到这一小区域上均能被吸附或被凝结在上面，试问要使容器的压强减小为 <span class="tex-math">1.33\times10^{-4}\,\mathrm{Pa}</span>，需多少时间？</p>
+<p>处于低温下的真空容器器壁可吸附气体分子，这叫做“低温泵”，它是提高真空度的一种简便方法．考虑一半径为 <span class="tex-math">0.1\,\mathrm{m}</span> 的球形容器，器壁上有一面积为 <span class="tex-math">1\,\mathrm{cm}^3</span><span class="exam-errata">（勘误：面积单位应为 <span class="tex-math">\mathrm{cm}^2</span>）</span>的区域被冷却到液氮温度（77 K），其余部分及整个容器均保持 300 K．初始时刻容器中的水蒸气压强为 <span class="tex-math">1.33\,\mathrm{Pa}</span>，设每个水分子碰到这一小区域上均能被吸附或被凝结在上面，试问要使容器的压强减小为 <span class="tex-math">1.33\times10^{-4}\,\mathrm{Pa}</span>，需多少时间？</p>
 </dd>
 <dt><span>（四）</span></dt>
 <dd>
-<p>热容为 <span class="tex-math">C</span> 的物体处于温度为 <span class="tex-math">T_0</span> 的媒质中，若以 <span class="tex-math">P_0</span> 的功率加热，它能够达到的最高温度为 <span class="tex-math">T_1</span>，而系统的漏热遵从牛顿冷却定律 <span class="tex-math">\dfrac{\mathrm{d}Q}{\mathrm{d}t}=-A(T-T_0)</span>．其中 <span class="tex-math">A</span> 是一个常数．试问当加热电路切断以后，物体温度从 <span class="tex-math">T_1</span> 降低到 <span class="tex-math">\dfrac{T_1+T_0}{2}</span> 以需要（原文如此）的时间是多少？</p>
+<p>热容为 <span class="tex-math">C</span> 的物体处于温度为 <span class="tex-math">T_0</span> 的媒质中，若以 <span class="tex-math">P_0</span> 的功率加热，它能够达到的最高温度为 <span class="tex-math">T_1</span>，而系统的漏热遵从牛顿冷却定律 <span class="tex-math">\dfrac{\mathrm{d}Q}{\mathrm{d}t}=-A(T-T_0)</span>．其中 <span class="tex-math">A</span> 是一个常数．试问当加热电路切断以后，物体温度从 <span class="tex-math">T_1</span> 降低到 <span class="tex-math">\dfrac{T_1+T_0}{2}</span> 所需要的时间是多少？</p>
 </dd>
 <dt><span>（五）</span></dt>
 <dd>
-<p>某种单原子理想气体按照能量的概率分布可表示为： <span class="tex-math tex-display">F(\varepsilon)\,\mathrm{d}\varepsilon=A\exp\{-\varepsilon/kT)\,\mathrm{d}\varepsilon\quad\text{（原文如此）}</span> 其中 <span class="tex-math">A</span> 为归一化因子．试计算：（1）<span class="tex-math">A=?</span>；（2）能量 <span class="tex-math">\varepsilon</span> 高于 <span class="tex-math">kT</span> 的分子百分数；（3）气体分子的平均能量；（4）这种气体分子有些什么自由度，并举出可适用于这种气体模型的一个实例；（5）这种气体分子的速率分布表达式及速度分布表达式．</p>
+<p>某种单原子理想气体按照能量的概率分布可表示为： <span class="tex-math tex-display">F(\varepsilon)\,\mathrm{d}\varepsilon=A\exp\{-\varepsilon/kT)\,\mathrm{d}\varepsilon</span> <span class="exam-errata">（勘误：原文左花括号与右圆括号不匹配，应为 <span class="tex-math">\exp(-\varepsilon/kT)</span>）</span> 其中 <span class="tex-math">A</span> 为归一化因子．试计算：（1）<span class="tex-math">A=?</span>；（2）能量 <span class="tex-math">\varepsilon</span> 高于 <span class="tex-math">kT</span> 的分子百分数；（3）气体分子的平均能量；（4）这种气体分子有些什么自由度，并举出可适用于这种气体模型的一个实例；（5）这种气体分子的速率分布表达式及速度分布表达式．</p>
 </dd>
 <dt><span>（六）</span></dt>
 <dd>

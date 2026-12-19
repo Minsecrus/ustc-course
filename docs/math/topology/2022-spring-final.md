@@ -6,7 +6,7 @@ title: "2022 年春季学期拓扑学期末试卷（A 卷）"
 
 <div class="exam-links">
 
-[下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2022-spring-final/2022-spring-final.tex)
+[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -72,7 +72,7 @@ title: "2022 年春季学期拓扑学期末试卷（A 卷）"
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>设 <span class="tex-math">x</span> 是拓扑空间 <span class="tex-math">X</span> 的一点，<span class="tex-math">V</span> 是 <span class="tex-math">x</span> 的一个开领域（原文如此），并有同胚映射 <span class="tex-math">f\colon V \to {E^n}_+</span> 使得 <span class="tex-math">f(x) = 0</span>，则 <span class="tex-math">x</span> 没有同胚于 <span class="tex-math">E^n</span> 的开领域。</p>
+<p>设 <span class="tex-math">x</span> 是拓扑空间 <span class="tex-math">X</span> 的一点，<span class="tex-math">V</span> 是 <span class="tex-math">x</span> 的一个开邻域，并有同胚映射 <span class="tex-math">f\colon V \to {E^n}_+</span> 使得 <span class="tex-math">f(x) = 0</span>，则 <span class="tex-math">x</span> 没有同胚于 <span class="tex-math">E^n</span> 的开邻域。</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>

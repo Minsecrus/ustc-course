@@ -185,7 +185,7 @@ title: "2020 年春季学期拓扑学（H）期末试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f : X \to Y,\ g : X \to Y</span> 军事（原文如此）连续映射。证明：<span class="tex-math">A := \{x \mid f(x) \ne g(x)\}</span> 是 <span class="tex-math">X</span> 中的开集，并据此得出若 <span class="tex-math">f, g</span> 在 <span class="tex-math">X</span> 的稠密子集上取值相等，则二者恒等。</p>
+<p>设 <span class="tex-math">f : X \to Y,\ g : X \to Y</span> 均是连续映射。证明：<span class="tex-math">A := \{x \mid f(x) \ne g(x)\}</span> 是 <span class="tex-math">X</span> 中的开集，并据此得出若 <span class="tex-math">f, g</span> 在 <span class="tex-math">X</span> 的稠密子集上取值相等，则二者恒等。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

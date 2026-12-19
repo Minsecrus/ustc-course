@@ -6,7 +6,7 @@ title: "2024 年秋季学期数学分析 B1 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2024-fall-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2024-fall-midterm-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2024-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2024-fall-midterm/2024-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b1/2024-fall-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2024-fall-midterm-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2024-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2024-fall-midterm/2024-fall-midterm.tex)
 
 </div>
 
@@ -61,7 +61,7 @@ title: "2024 年秋季学期数学分析 B1 期中试卷参考解答"
 <dt><span>4.</span></dt>
 <dd>
 <p><span class="tex-math">\displaystyle f'(x)=\frac{1}{(f(x)+1)^2\mathrm{e}^{f(x)}}=\frac{f^2(x)+1}{x(f(x)+1)^2}</span>.</p>
-<p>（注：此式在 <span class="tex-math">x&gt;0</span> 且 <span class="tex-math">x\ne2/\mathrm{e}</span> 时成立；在 <span class="tex-math">x=2/\mathrm{e}</span>（对应 <span class="tex-math">f(x)=-1</span>）处，反函数没有有限导数。）</p>
+<p><span class="exam-note">（注：此式在 <span class="tex-math">x&gt;0</span> 且 <span class="tex-math">x\ne2/\mathrm{e}</span> 时成立；在 <span class="tex-math">x=2/\mathrm{e}</span>（对应 <span class="tex-math">f(x)=-1</span>）处，反函数没有有限导数）</span></p>
 </dd>
 </dl>
 </dd>
@@ -81,11 +81,11 @@ f'(x)=\begin{cases}\mathrm{e}^{10(x-2)-x^2}(10-2x),&amp;x&gt;2,\\ \mathrm{e}^{10
 </dd>
 <dt><span>五、</span></dt>
 <dd>
-<p>因为 <span class="tex-math">(x^3-1)f(x)=x-1</span>，所以根据 Leibniz 公式，有 <span class="tex-math tex-display">\sum_{k=0}^n\binom nk(x^3-1)^{(k)}f^{(n-k)}(x)=0,\quad n=2,3,\cdots.</span> 由此 <span class="tex-math tex-display">(x^3-1)f^{(n)}(x)+3nx^2f^{(n-1)}(x)+3n(n-1)xf^{(n-2)}(x)+n(n-1)(n-2)f^{(n-3)}(x)=0.</span> 在 <span class="tex-math">x=0</span> 点，有 <span class="tex-math tex-display">f^{(n)}(0)+n(n-1)(n-2)f^{(n-3)}(0)=0.\ \text{（原文如此）}</span> 易知 <span class="tex-math">f(0)=1</span>，<span class="tex-math">f'(0)=-1</span>，<span class="tex-math">f''(0)=0</span>。故，由上面的递推公式，可得 <span class="tex-math tex-display">\begin{align*}
+<p>因为 <span class="tex-math">(x^3-1)f(x)=x-1</span>，所以根据 Leibniz 公式，有 <span class="tex-math tex-display">\sum_{k=0}^n\binom nk(x^3-1)^{(k)}f^{(n-k)}(x)=0,\quad n=2,3,\cdots.</span> 由此 <span class="tex-math tex-display">(x^3-1)f^{(n)}(x)+3nx^2f^{(n-1)}(x)+3n(n-1)xf^{(n-2)}(x)+n(n-1)(n-2)f^{(n-3)}(x)=0.</span> 在 <span class="tex-math">x=0</span> 点，有 <span class="tex-math tex-display">f^{(n)}(0)+n(n-1)(n-2)f^{(n-3)}(0)=0.</span> <span class="exam-errata">（勘误：首项应为 <span class="tex-math">-f^{(n)}(0)</span>，详见下）</span> 易知 <span class="tex-math">f(0)=1</span>，<span class="tex-math">f'(0)=-1</span>，<span class="tex-math">f''(0)=0</span>。故，由上面的递推公式，可得 <span class="tex-math tex-display">\begin{align*}
 &amp;f^{(3n)}(0)=(-1)^n(3n)!,\\
 &amp;f^{(3n+1)}(0)=(-1)^{n+1}(3n+1)!,\\
 &amp;f^{(3n+2)}(0)=0.
-\end{align*}</span> （注：令 <span class="tex-math">x=0</span> 时 <span class="tex-math">(x^3-1)f^{(n)}(x)</span> 一项给出 <span class="tex-math">-f^{(n)}(0)</span>，故递推式应为 <span class="tex-math">-f^{(n)}(0)+n(n-1)(n-2)f^{(n-3)}(0)=0</span>，相应地 <span class="tex-math">f^{(3n)}(0)=(3n)!</span>，<span class="tex-math">f^{(3n+1)}(0)=-(3n+1)!</span>；这可由 <span class="tex-math">f(x)=\frac{1-x}{1-x^3}=1-x+x^3-x^4+\cdots</span> 验证。所求 <span class="tex-math">f^{(3n+2)}(0)=0</span> 不受影响。）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：令 <span class="tex-math">x=0</span> 时 <span class="tex-math">(x^3-1)f^{(n)}(x)</span> 一项给出 <span class="tex-math">-f^{(n)}(0)</span>，故递推式应为 <span class="tex-math">-f^{(n)}(0)+n(n-1)(n-2)f^{(n-3)}(0)=0</span>，相应地 <span class="tex-math">f^{(3n)}(0)=(3n)!</span>，<span class="tex-math">f^{(3n+1)}(0)=-(3n+1)!</span>；可由 <span class="tex-math">f(x)=\frac{1-x}{1-x^3}=1-x+x^3-x^4+\cdots</span> 验证。所求 <span class="tex-math">f^{(3n+2)}(0)=0</span> 不受影响）</span></p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>

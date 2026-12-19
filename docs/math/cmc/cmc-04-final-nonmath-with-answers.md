@@ -6,7 +6,7 @@ title: "第 4 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-04-final-nonmath) / [答案](/math/cmc/cmc-04-final-nonmath-answers) / **试题+答案** · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-final-nonmath/cmc-04-final-nonmath.tex)
+[试题](/math/cmc/cmc-04-final-nonmath) / [答案](/math/cmc/cmc-04-final-nonmath-answers) / **试题+答案** · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-final-nonmath/cmc-04-final-nonmath.tex)
 
 </div>
 
@@ -54,7 +54,7 @@ title: "第 4 届全国大学生数学竞赛决赛（非数学类）试卷及参
 ## 二、（本题 15 分）
 
 <div class="exam-body" v-pre>
-<p>设曲面 <span class="tex-math">\Sigma: z^2=x^2+y^2</span>，<span class="tex-math">1\le z\le z</span>（原文如此，应为 <span class="tex-math">1\le z\le 2</span>），其面密度为常数 <span class="tex-math">\rho</span>. 求在原点处的质量为 1 的质点和 <span class="tex-math">\Sigma</span> 之间的引力（记引力常数为 <span class="tex-math">G</span>）.</p>
+<p>设曲面 <span class="tex-math">\Sigma: z^2=x^2+y^2</span>，<span class="tex-math">1\le z\le z</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">1\le z\le z</span>，应为 <span class="tex-math">1\le z\le 2</span>）</span>，其面密度为常数 <span class="tex-math">\rho</span>. 求在原点处的质量为 1 的质点和 <span class="tex-math">\Sigma</span> 之间的引力（记引力常数为 <span class="tex-math">G</span>）.</p>
 <p><strong>【解答】</strong> 设引力 <span class="tex-math">\vec F=\left(F_x,F_y,F_z\right)</span>. 由对称性记 <span class="tex-math">r=\sqrt{x^2+y^2+z^2}</span>，从原点出发过点 <span class="tex-math">(x,y,z)</span> 的射线与 <span class="tex-math">z</span> 轴的夹角为 <span class="tex-math">\theta</span>. 则有 <span class="tex-math">\cos\theta=\dfrac zr</span>. 质点和面积微元之间的引力为 <span class="tex-math">\,\mathrm{d}S</span> 之间的引力为 <span class="tex-math">\,\mathrm{d}F=G\dfrac{\rho\,\mathrm{d}S}{r^2}</span>，而 <span class="tex-math">\,\mathrm{d}F_z=G\dfrac{\rho\,\mathrm{d}S}{r^2}\cos\theta=G\rho\dfrac{z}{r^3}\,\mathrm{d}S</span>，所以 <span class="tex-math tex-display">F_z=\iint_{\Sigma}G\rho\frac{z}{r^3}\,\mathrm{d}S.</span> 在 <span class="tex-math">z</span> 轴上的区间 <span class="tex-math">[1,2]</span> 上取小区间 <span class="tex-math">[z,z+\,\mathrm{d}z]</span>，相应于该小区间有 <span class="tex-math">\,\mathrm{d}S=2\pi z\sqrt2\,\mathrm{d}z</span>. 而 <span class="tex-math">r=\sqrt{2z^2}=\sqrt2z</span>，就有 <span class="tex-math tex-display">F_z=\iint_{\Sigma}G\rho\frac{z}{r^3}\,\mathrm{d}S=\int_1^2G\rho\frac{2\sqrt2\pi z^2}{2\sqrt2z^3}\,\mathrm{d}z=G\rho\pi\int_1^2\frac1z\,\mathrm{d}z=G\rho\pi\ln2.</span></p>
 </div>
 

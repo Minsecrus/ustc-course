@@ -6,7 +6,7 @@ title: "2023 年春季学期现代原子与分子物理导论期末试卷及参�
 
 <div class="exam-links">
 
-[试题](/physics/intro-atomic-molecular-physics/2023-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2023-spring-final-answers) / **试题+答案** · [下载 PDF（927 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2023-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2023-spring-final-answers) / **试题+答案** · [下载 PDF（932 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ E_{F=1,m_F=0} &amp;= -\frac{\Delta E_{hfs}}{2(2I+1)} - \frac{\Delta E_{hfs}}{2}\
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（15 分（原文如此））考虑一类氢原子核模型为电荷均匀分布、半径为 <span class="tex-math">R</span> 的球体，设改（原文如此）原子核的总电荷为 <span class="tex-math">Ze</span>，无穷远处的电势为零，求</p>
+<p>（15 分）<span class="exam-errata">（勘误：原文标 <span class="tex-math">15</span> 分，各小问分值之和为 <span class="tex-math">13</span> 分）</span>考虑一类氢原子核模型为电荷均匀分布、半径为 <span class="tex-math">R</span> 的球体，设该原子核的总电荷为 <span class="tex-math">Ze</span>，无穷远处的电势为零，求</p>
 <p>（a）（6 分）该原子核电势的径向分布函数 <span class="tex-math">V(r)</span>。</p>
 <p>（b）（7 分）使用一阶微扰理论和首页给出的波函数形式，计算该非点电荷的原子核引起的 <span class="tex-math">n</span>S 态原子能级的变化。</p>
 <p><strong>【解答】</strong> （a）类比于引力，半径为 <span class="tex-math">R</span> 的电荷 <span class="tex-math">Ze</span> 对距离为 <span class="tex-math">r</span> 的电子的库伦作用力为： <span class="tex-math tex-display">\begin{align*}
@@ -93,7 +93,7 @@ H' &amp;= 0, &amp;&amp; r&gt;R\quad\text{（3 分）}
 <p>分析原子光谱中的多普勒展宽及其抑制机制。</p>
 <p>（a）（4 分）请解释原子光谱中多普勒展宽产生的机制；</p>
 <p>（b）（4 分）光谱的功率展宽和多普勒展宽分别单独呈什么线型？</p>
-<p>（b）（原文如此）（6 分）请简要解释饱和吸收光谱抑制多普勒展宽的原理。</p>
+<p>（b）<span class="exam-note">（注：原卷小问标号重复，依解答应为（c））</span>（6 分）请简要解释饱和吸收光谱抑制多普勒展宽的原理。</p>
 <p><strong>【解答】</strong> （a）光谱中的多普勒展宽是由于运动的原子会产生多普勒频移（2 分），而原子速度又呈现麦克斯韦分布（2 分），所以原子共振线的多普勒频移也呈现出与速度相关的的分布，这个分布就是多普勒展宽的来源。</p>
 <p>（b）光谱的功率展宽呈洛伦兹线型（2 分），而多普勒展宽呈高斯线型（2 分）。</p>
 <p>（c）饱和吸收光谱中，波长相同的一束强光与一束弱光相向传播。（2 分）</p>
@@ -107,7 +107,7 @@ H' &amp;= 0, &amp;&amp; r&gt;R\quad\text{（3 分）}
 <p>（c）（4 分）在 <span class="tex-math">^{87}</span>Rb 磁光阱中，请解释冷却光的波长应该如何选择？</p>
 <p><strong>【解答】</strong> （a）偶极近似就是在跃迁波长远大于原子等效尺寸（波尔半径）的情况下，将跃迁矩阵元中的 <span class="tex-math">\mathrm{e}^{ikr}</span> 近似为 1。（成立条件 2 分，近似结果 2 分）</p>
 <p>（b）在电偶极跃迁条件下，<span class="tex-math">|5\mathrm{S}_{1/2}\ F=1, m_F=1\rangle</span> 可以跃迁到：<span class="tex-math">|5\mathrm{P}_{3/2}\ F=0, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=1, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=1, m_F=1\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=0\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=1\rangle</span>，<span class="tex-math">|5\mathrm{P}_{3/2}\ F=2, m_F=2\rangle</span>（写对一个态给 1 分，写错一个扣 1 分）</p>
-<p>（c）磁光阱中，激光波长应该选在 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=2, m_F=\pm 2\rangle</span> 到 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=3, m_F=\pm 3\rangle</span>（原文如此）跃迁波长的红失谐位置（跃迁的 <span class="tex-math">m_F</span> 写成单一正号或负号都可以，跃迁写对给 2 分，红失谐写对给 2 分）。</p>
+<p>（c）磁光阱中，激光波长应该选在 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=2, m_F=\pm 2\rangle</span> 到 <span class="tex-math">|5\mathrm{S}_{1/2}\ F=3, m_F=\pm 3\rangle</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">5\mathrm{S}_{1/2}</span>，应为 <span class="tex-math">5\mathrm{P}_{3/2}</span>）</span>跃迁波长的红失谐位置（跃迁的 <span class="tex-math">m_F</span> 写成单一正号或负号都可以，跃迁写对给 2 分，红失谐写对给 2 分）。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

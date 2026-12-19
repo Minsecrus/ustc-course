@@ -6,7 +6,7 @@ title: "2022 年秋季学期代数学基础期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2022-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2022-fall-midterm/2022-fall-midterm.tex)
+[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2022-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2022-fall-midterm/2022-fall-midterm.tex)
 
 </div>
 
@@ -105,7 +105,7 @@ x\equiv 1 \pmod{15}
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>若奇素数 <span class="tex-math">p&gt;3</span>, 则 <span class="tex-math tex-display">p^2 \,\Big|\, \sum_{i=1}^{p-1}\frac{(p-1)!}{k}.</span> （求和指标 <span class="tex-math">i</span> 与被加项中的 <span class="tex-math">k</span> 不一致，原文如此）</p>
+<p>若奇素数 <span class="tex-math">p&gt;3</span>, 则 <span class="tex-math tex-display">p^2 \,\Big|\, \sum_{i=1}^{p-1}\frac{(p-1)!}{k}.</span> <span class="exam-errata">（勘误：求和指标 <span class="tex-math">i</span> 与被加项中的 <span class="tex-math">k</span> 不一致）</span></p>
 </dd>
 </dl>
 </div>

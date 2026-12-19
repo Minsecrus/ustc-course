@@ -6,7 +6,7 @@ title: "2019 年秋季学期概率论与数理统计（B）期末试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2019-fall-final-b) / **答案** / [试题+答案](/math/probability-and-statistics/2019-fall-final-b-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-b/2019-fall-final-b.tex)
+[试题](/math/probability-and-statistics/2019-fall-final-b) / **答案** / [试题+答案](/math/probability-and-statistics/2019-fall-final-b-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-fall-final-b-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-fall-final-b/2019-fall-final-b.tex)
 
 </div>
 
@@ -97,7 +97,7 @@ z^n, &amp; y\ge z.
 vw &amp; uw &amp; uv\\
 -vw &amp; (1-u)w &amp; (1-u)w\\
 0 &amp; -w &amp; 1-v
-\end{vmatrix}=vw^2.</span> （第 2 行第 3 列元素 <span class="tex-math">(1-u)w</span> 原文如此.）</p>
+\end{vmatrix}=vw^2.</span> <span class="exam-errata">（勘误：第 2 行第 3 列元素应为 <span class="tex-math">(1-u)v</span>）</span></p>
 <p>由 <span class="tex-math">(X,Y,Z)</span> 的联合密度函数 <span class="tex-math">f(x,y,z)=\mathrm{e}^{-(x+y+z)}</span>，<span class="tex-math">x,y,z&gt;0</span>，及密度变换公式可得所求随机向量 <span class="tex-math">(U,V,W)</span> 的联合密度函数为 <span class="tex-math tex-display">p(u,v,w)=vw^2\mathrm{e}^{-w},\quad 0&lt;u,v&lt;1,\ w&gt;0.</span> （如果上述表达式正确，但没有说明取值范围，扣 1–2 分.）</p>
 </dd>
 <dt><span>(2)</span></dt>

@@ -6,7 +6,7 @@ title: "第 9 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-09-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-09-final-math-upper-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-math-upper/cmc-09-final-math-upper.tex)
+**试题** / [答案](/math/cmc/cmc-09-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-09-final-math-upper-with-answers) · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-math-upper/cmc-09-final-math-upper.tex)
 
 </div>
 
@@ -108,7 +108,7 @@ a&amp;a&amp;\cdots&amp;a&amp;1
 ## 八、（本题 10 分）（数值分析）
 
 <div class="exam-body" v-pre>
-<p>推导求解线性方程组的共梯度法（原文如此）的计算格式，并证明该格式经有限步迭代后收敛.</p>
+<p>推导求解线性方程组的共轭梯度法的计算格式，并证明该格式经有限步迭代后收敛.</p>
 </div>
 
 ## 九、（本题 10 分）（复变函数）

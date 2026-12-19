@@ -6,7 +6,7 @@ title: "2018 年秋季学期数学分析 A1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a1/2018-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-a1/2018-fall-final-with-answers) · [下载 PDF（115 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2018-fall-final/2018-fall-final.tex)
+[试题](/math/mathematical-analysis-a1/2018-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-a1/2018-fall-final-with-answers) · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2018-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -74,7 +74,7 @@ l&amp;=\int_0^{\pi/2}3c^2\sin t\cos t\sqrt{\frac{\sin^2t}{b^2}+\frac{\cos^2t}{a^
 <div class="exam-body" v-pre>
 <p>设 <span class="tex-math">x\in[0,1]</span>，<span class="tex-math">\lim_{n\to+\infty}f_n(x)=\chi_{\mathbb Q}(x)</span> 为 Dirichlet 函数。（4分）</p>
 <p><span class="tex-math">\chi_{\mathbb Q}(x)</span> 不可积。（3分）</p>
-<p>故右边式子不存在，自然不成立。（4分）（原文如此）</p>
+<p>故右边式子不存在，自然不成立。（4分）<span class="exam-errata">（勘误：原解答分值合计 <span class="tex-math">4+3+4=11</span> 分，与题面 <span class="tex-math">10</span> 分不一致）</span></p>
 <p>注：写成立的至多4分（一般1–2分）（与前面的评分标准无关）；Dirichlet 写错扣0.5分（写成 D 函数也行啊……）；称左边式子不存在的，倒扣5分。</p>
 </div>
 

@@ -6,7 +6,7 @@ title: "1998 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1998-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1998-grad-entrance/1998-grad-entrance.tex)
+[下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1998-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1998-grad-entrance/1998-grad-entrance.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "1998 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p>由如下差分方程描述的离散时间因果系统 <span class="tex-math tex-display">y[n]-\frac{1}{3}y[n-1]=x[n]-\left(\frac{1}{2}\right)^{n}\sum_{k=-\infty}^{n-1}x[k]\left(\frac{1}{2}\right)^{-k}</span> 已知 <span class="tex-math">y=[-1]=-3</span>（原文如此），试求当输入 <span class="tex-math">x[n]=u[n]</span> 时系统的输出 <span class="tex-math">y[n]</span>，并写出其中的零输入响应和零状态响应分量。（12 分）</p>
+<p>由如下差分方程描述的离散时间因果系统 <span class="tex-math tex-display">y[n]-\frac{1}{3}y[n-1]=x[n]-\left(\frac{1}{2}\right)^{n}\sum_{k=-\infty}^{n-1}x[k]\left(\frac{1}{2}\right)^{-k}</span> 已知 <span class="tex-math">y=[-1]=-3</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">y[-1]=-3</span>）</span>，试求当输入 <span class="tex-math">x[n]=u[n]</span> 时系统的输出 <span class="tex-math">y[n]</span>，并写出其中的零输入响应和零状态响应分量。（12 分）</p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>

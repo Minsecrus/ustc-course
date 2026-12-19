@@ -6,7 +6,7 @@ title: "2024 年春季学期复分析（H）期末试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（45 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2024-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2024-spring-final-h/2024-spring-final-h.tex)
+[下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2024-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2024-spring-final-h/2024-spring-final-h.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "2024 年春季学期复分析（H）期末试卷（回忆版）"
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>求所有有零点且满足在 <span class="tex-math">\partial B(0, 1)</span> 上满足 <span class="tex-math">|f| \equiv 1</span> 函数 <span class="tex-math">f</span>.（原文如此）</p>
+<p>求所有有零点且在 <span class="tex-math">\partial B(0, 1)</span> 上满足 <span class="tex-math">|f| \equiv 1</span> 的函数 <span class="tex-math">f</span>.</p>
 </dd>
 </dl>
 </dd>
@@ -61,7 +61,7 @@ title: "2024 年春季学期复分析（H）期末试卷（回忆版）"
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>设 <span class="tex-math">D \neq \mathbb{C}</span> 为单连通区域, 且全纯映射 <span class="tex-math">f : D \to D</span>, 有存在点 <span class="tex-math">z_1, z_2</span>（原文如此）, 使 <span class="tex-math">f(z_1) = z_1,\ f(z_2) = z_2,\ z_1 \neq z_2</span>. 证明: <span class="tex-math">f(z) = z</span>.</p>
+<p>设 <span class="tex-math">D \neq \mathbb{C}</span> 为单连通区域, 且全纯映射 <span class="tex-math">f : D \to D</span>, 存在点 <span class="tex-math">z_1, z_2</span>, 使 <span class="tex-math">f(z_1) = z_1,\ f(z_2) = z_2,\ z_1 \neq z_2</span>. 证明: <span class="tex-math">f(z) = z</span>.</p>
 </dd>
 </dl>
 </dd>

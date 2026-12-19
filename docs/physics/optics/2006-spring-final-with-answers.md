@@ -6,7 +6,7 @@ title: "2006 年春季学期光学期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/optics/2006-spring-final) / [答案](/physics/optics/2006-spring-final-answers) / **试题+答案** · [下载 PDF（110 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2006-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2006-spring-final/2006-spring-final.tex)
+[试题](/physics/optics/2006-spring-final) / [答案](/physics/optics/2006-spring-final-answers) / **试题+答案** · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2006-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2006-spring-final/2006-spring-final.tex)
 
 </div>
 
@@ -87,7 +87,7 @@ title: "2006 年春季学期光学期末试卷及参考解答"
 </tbody>
 </table>
 <p><strong>【解答】</strong> D</p>
-<p><span>（原卷手写答案：D；题旁有手写公式 <span class="tex-math">f</span> 及分式，<span style="color: red">[原卷字迹不清]</span>。）</span></p>
+<p><span class="exam-note">（注：原卷手写答案：D；题旁有手写公式 <span class="tex-math">f</span> 及分式，<span class="exam-illegible">[原卷字迹不清]</span>）</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -203,7 +203,7 @@ title: "2006 年春季学期光学期末试卷及参考解答"
 <p>均为同心圆，且半径均与 <span class="tex-math">\sqrt{k}</span> 成正比。</p>
 </dd>
 </dl>
-<p><span>（注：原卷手写草稿按 <span class="tex-math">Y_{10} = \sqrt{10 R\lambda}</span> 得 <span class="tex-math">R = 400\,\mathrm{m}</span>，此处采用参考解答。）</span></p>
+<p><span class="exam-note">（注：原卷手写草稿按 <span class="tex-math">Y_{10} = \sqrt{10 R\lambda}</span> 得 <span class="tex-math">R = 400\,\mathrm{m}</span>，此处采用参考解答）</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -234,7 +234,7 @@ title: "2006 年春季学期光学期末试卷及参考解答"
 <p>由 <span class="tex-math">2nt\cos\theta_m = m\lambda</span> 和 <span class="tex-math">2nt\cos\theta_{m+1} = (m+1)\lambda</span>， <span class="tex-math tex-display">\therefore \text{条纹间距}\ \Delta\theta = \frac{\lambda}{2nt\sin\theta_m}</span> 而同一级条纹的角宽度由 <span class="tex-math">2nt\cos\theta_m = m\lambda</span> 可得 <span class="tex-math">2nt\sin\theta_m\,\delta\theta = m\delta\lambda</span>， <span class="tex-math tex-display">\therefore \delta\theta = \frac{m\delta\lambda}{2nt\sin\theta_m}\qquad \text{而}\ \delta\theta = \frac{1}{500}\Delta\theta</span> 代入数值可得 <span class="tex-math">\delta\lambda = 10^{-3}\,\text{\AA}</span>。由于这个波长的条纹是在 <span class="tex-math">5000\,\text{\AA}</span> 的条纹的外侧，这个波长应小于 <span class="tex-math">5000\,\text{\AA}</span>，因此 <span class="tex-math">\lambda = 4999.999\,\text{\AA}</span>。</p>
 </dd>
 </dl>
-<p><span>（注：原卷手写草稿写为 <span class="tex-math">m = \lambda/(2d)</span> 与 <span class="tex-math">\delta\lambda/\lambda = 1/(kd)</span>，此处采用参考解答。）</span></p>
+<p><span class="exam-note">（注：原卷手写草稿写为 <span class="tex-math">m = \lambda/(2d)</span> 与 <span class="tex-math">\delta\lambda/\lambda = 1/(kd)</span>，此处采用参考解答）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

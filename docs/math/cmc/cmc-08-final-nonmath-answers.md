@@ -6,7 +6,7 @@ title: "第 8 届全国大学生数学竞赛决赛（非数学类）试卷参考
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-08-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-08-final-nonmath-with-answers) · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-nonmath/cmc-08-final-nonmath.tex)
+[试题](/math/cmc/cmc-08-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-08-final-nonmath-with-answers) · [下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-nonmath/cmc-08-final-nonmath.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "第 8 届全国大学生数学竞赛决赛（非数学类）试卷参考
 <dt><span>1、</span></dt>
 <dd>
 <p><span class="tex-math">y-3z=0</span>.</p>
-<p>【思路一】：取 <span class="tex-math">x=0</span>，则有 <span class="tex-math">\begin{cases}y^2-4z^2=2\\ y^2+z^2=4\end{cases}</span>，解该方程组，得 <span class="tex-math">5z^2=2\Rightarrow z=\pm\sqrt{\dfrac25}</span>，代入第二个方程，得 <span class="tex-math">y^2+\dfrac25=4\Rightarrow y=\pm\sqrt{\dfrac{18}{5}}=\pm3\sqrt{\dfrac25}</span>，于是取点为 <span class="tex-math">\left(0,\sqrt{\dfrac25},3\sqrt{\dfrac{18}{5}}\right)</span>（原文如此）为交线上的点，且与直线垂直，直线的参数方程可以记成 <span class="tex-math">\begin{cases}x=0,\\ y=t,\\ z=-3t\end{cases}</span> 所以直线的方向向量可以取为 <span class="tex-math">\vec{s}=(0,1,-3)</span>，从而由直线的点法式方程，可得平面方程为 <span class="tex-math tex-display">y-3\sqrt{\frac25}-3\left(z-\sqrt{\frac25}\right)=0\Rightarrow y-3z-3\sqrt{\frac25}+3\sqrt{\frac25}=0\Rightarrow y-3z=0.</span></p>
+<p>【思路一】：取 <span class="tex-math">x=0</span>，则有 <span class="tex-math">\begin{cases}y^2-4z^2=2\\ y^2+z^2=4\end{cases}</span>，解该方程组，得 <span class="tex-math">5z^2=2\Rightarrow z=\pm\sqrt{\dfrac25}</span>，代入第二个方程，得 <span class="tex-math">y^2+\dfrac25=4\Rightarrow y=\pm\sqrt{\dfrac{18}{5}}=\pm3\sqrt{\dfrac25}</span>，于是取点为 <span class="tex-math">\left(0,\sqrt{\dfrac25},3\sqrt{\dfrac{18}{5}}\right)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\left(0,3\sqrt{\dfrac25},\sqrt{\dfrac25}\right)</span>）</span>为交线上的点，且与直线垂直，直线的参数方程可以记成 <span class="tex-math">\begin{cases}x=0,\\ y=t,\\ z=-3t\end{cases}</span> 所以直线的方向向量可以取为 <span class="tex-math">\vec{s}=(0,1,-3)</span>，从而由直线的点法式方程，可得平面方程为 <span class="tex-math tex-display">y-3\sqrt{\frac25}-3\left(z-\sqrt{\frac25}\right)=0\Rightarrow y-3z-3\sqrt{\frac25}+3\sqrt{\frac25}=0\Rightarrow y-3z=0.</span></p>
 <p>【思路二】：在 <span class="tex-math">\begin{cases}\dfrac{x^2}{4}+\dfrac{y^2}{2}-2z^2=1\\ x^2+y^2+z^2=4\end{cases}</span> 中消去 <span class="tex-math">z</span>，得 <span class="tex-math tex-display">\frac{x^2}{4}+\frac{y^2}{2}-2\left(4-x^2-y^2\right)=1,\ \text{即}\ 9x^2+10y^2=36</span> 直线 <span class="tex-math">\begin{cases}x=0\\ 3y+z=0\end{cases}</span> 的方向向量为 <span class="tex-math">\vec{s}=(1,0,0)\times(0,3,1)=(0,-1,3)</span>，并且所求平面方程与直线垂直，所以所求平面的一个法向量为 <span class="tex-math">\vec{n}=(0,-1,3)</span>，交线上其中一点为 <span class="tex-math">(2,0,0)</span>，因此所求平面方程为 <span class="tex-math">y-3z=0</span>.</p>
 </dd>
 <dt><span>2、</span></dt>

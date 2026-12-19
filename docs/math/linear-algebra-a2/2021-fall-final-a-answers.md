@@ -6,7 +6,7 @@ title: "2021 年秋季学期线性代数 A2 期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a2/2021-fall-final-a) / **答案** / [试题+答案](/math/linear-algebra-a2/2021-fall-final-a-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2021-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2021-fall-final-a/2021-fall-final-a.tex)
+[试题](/math/linear-algebra-a2/2021-fall-final-a) / **答案** / [试题+答案](/math/linear-algebra-a2/2021-fall-final-a-with-answers) · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2021-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2021-fall-final-a/2021-fall-final-a.tex)
 
 </div>
 
@@ -33,14 +33,14 @@ title: "2021 年秋季学期线性代数 A2 期末试卷（A 卷）参考解答"
 <dt><span>（4）</span></dt>
 <dd>
 <p><span class="tex-math">A</span> 与 <span class="tex-math">\operatorname{diag}(5, 5, 5, 1, 1, 1, -1, -5)</span> 相似，故 <span class="tex-math">\mathcal{A}</span> 的特征值为 <span class="tex-math">5, 1, -1, -5</span>．（4 分）</p>
-<p><span class="tex-math">5</span> 的特征向量 <span class="tex-math">\begin{pmatrix} a &amp; b \\ b &amp; c \end{pmatrix}</span>，<span class="tex-math">1</span> 的特征向量 <span class="tex-math">\begin{pmatrix} \mathrm{i}a &amp; \mathrm{i}b \\ -\mathrm{i}b &amp; \mathrm{i}c \end{pmatrix}</span>（原文如此），其中 <span class="tex-math">a, b, c \in \mathbb{R}</span> 不全为 <span class="tex-math">0</span>．</p>
+<p><span class="tex-math">5</span> 的特征向量 <span class="tex-math">\begin{pmatrix} a &amp; b \\ b &amp; c \end{pmatrix}</span>，<span class="tex-math">1</span> 的特征向量 <span class="tex-math">\begin{pmatrix} \mathrm{i}a &amp; \mathrm{i}b \\ -\mathrm{i}b &amp; \mathrm{i}c \end{pmatrix}</span><span class="exam-errata">（勘误：<span class="tex-math">(2,1)</span> 元应为 <span class="tex-math">\mathrm{i}b</span>）</span>，其中 <span class="tex-math">a, b, c \in \mathbb{R}</span> 不全为 <span class="tex-math">0</span>．</p>
 <p><span class="tex-math">-1</span> 的特征向量 <span class="tex-math">\begin{pmatrix} 0 &amp; b \\ -b &amp; 0 \end{pmatrix}</span>，<span class="tex-math">-5</span> 的特征向量 <span class="tex-math">\begin{pmatrix} 0 &amp; \mathrm{i}b \\ -\mathrm{i}b &amp; 0 \end{pmatrix}</span>，其中 <span class="tex-math">b \in \mathbb{R}</span> 不为 <span class="tex-math">0</span>．（4 分）</p>
 <p><span class="tex-math">d_{\mathcal{A}}(x) = (x - 5)(x - 1)(x + 1)(x + 5) = x^4 - 26x^2 + 25</span>．（2 分）</p>
 </dd>
 <dt><span>（5）</span></dt>
 <dd>
 <p>设 <span class="tex-math">V_i</span> 由 <span class="tex-math">X_i</span> 生成．<span class="tex-math">d_{\mathcal{A}}(x)</span> 无重根 <span class="tex-math">\Rightarrow d_{\mathcal{A}, X_i}(x)</span> 无重根 <span class="tex-math">\Rightarrow k \ge 3</span>．（5 分）</p>
-<p><span class="tex-math">X_1 = \begin{pmatrix} 1 + \mathrm{i}&amp; 1 + \mathrm{i}\\ -1 - \mathrm{i}&amp; 0 \end{pmatrix}</span>，<span class="tex-math">X_2 = \begin{pmatrix} 0 &amp; 1 + \mathrm{i}\\ 1 - \mathrm{i}&amp; 0 \end{pmatrix}</span>（原文如此），<span class="tex-math">X_3 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 + \mathrm{i}\end{pmatrix}</span> 满足要求．（5 分）</p>
+<p><span class="tex-math">X_1 = \begin{pmatrix} 1 + \mathrm{i}&amp; 1 + \mathrm{i}\\ -1 - \mathrm{i}&amp; 0 \end{pmatrix}</span>，<span class="tex-math">X_2 = \begin{pmatrix} 0 &amp; 1 + \mathrm{i}\\ 1 - \mathrm{i}&amp; 0 \end{pmatrix}</span><span class="exam-errata">（勘误：<span class="tex-math">(2,1)</span> 元疑为 <span class="tex-math">1 + \mathrm{i}</span>）</span>，<span class="tex-math">X_3 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 + \mathrm{i}\end{pmatrix}</span> 满足要求．（5 分）</p>
 </dd>
 </dl>
 </div>

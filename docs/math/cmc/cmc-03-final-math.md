@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-03-final-math-answers) / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex)
+**试题** / [答案](/math/cmc/cmc-03-final-math-answers) / [试题+答案](/math/cmc/cmc-03-final-math-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-math/cmc-03-final-math.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷"
 
 <div class="exam-body" v-pre>
 <p>设正数列 <span class="tex-math">a_n</span> 满足 <span class="tex-math tex-display">\lim_{n\to\infty}a_n=1,\quad \lim_{n\to\infty}a_n&lt;+\infty,\quad \lim_{n\to\infty}\sqrt[n]{a_1a_2\cdots a_n}=1.</span> 求证：<span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=1</span>.</p>
-<p><span>（原文如此。按题意及解答，前两式应分别为下极限 <span class="tex-math">\varliminf\limits_{n\to\infty}a_n=1</span> 与上极限 <span class="tex-math">\varlimsup\limits_{n\to\infty}a_n&lt;+\infty</span>，原排版中极限号上、下的横线缺失。）</span></p>
+<p><span class="exam-errata">（勘误：按题意及解答，前两式应分别为下极限 <span class="tex-math">\varliminf\limits_{n\to\infty}a_n=1</span> 与上极限 <span class="tex-math">\varlimsup\limits_{n\to\infty}a_n&lt;+\infty</span>，原排版极限号上、下横线缺失）</span></p>
 </div>
 
 ## 五、（本题 15 分）
@@ -44,7 +44,7 @@ title: "第 3 届全国大学生数学竞赛决赛（数学类）试卷"
 ## 六、（本题 20 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span> 是数域 <span class="tex-math">F</span> 上两个矩阵几何（原文如此），称他们在 <span class="tex-math">F</span> 上相似，如果存在 <span class="tex-math">F</span> 上与 <span class="tex-math">i\in I</span> 无关的可逆矩阵 <span class="tex-math">P</span>，使得 <span class="tex-math">P^{-1}A_iP=B_i</span>，<span class="tex-math">\forall i\in I</span>. 证明：有理数域 <span class="tex-math">Q</span> 上两个矩阵集合 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span>，如果它们在实数域 <span class="tex-math">R</span> 上相似，则它们在有理数域 <span class="tex-math">Q</span> 上也相似.</p>
+<p>设 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span> 是数域 <span class="tex-math">F</span> 上两个矩阵集合，称他们在 <span class="tex-math">F</span> 上相似，如果存在 <span class="tex-math">F</span> 上与 <span class="tex-math">i\in I</span> 无关的可逆矩阵 <span class="tex-math">P</span>，使得 <span class="tex-math">P^{-1}A_iP=B_i</span>，<span class="tex-math">\forall i\in I</span>. 证明：有理数域 <span class="tex-math">Q</span> 上两个矩阵集合 <span class="tex-math">\{A_i\}_{i\in I}</span>，<span class="tex-math">\{B_i\}_{i\in I}</span>，如果它们在实数域 <span class="tex-math">R</span> 上相似，则它们在有理数域 <span class="tex-math">Q</span> 上也相似.</p>
 </div>
 
 ## 七、（本题 15 分）

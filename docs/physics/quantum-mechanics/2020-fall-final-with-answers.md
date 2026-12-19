@@ -6,7 +6,7 @@ title: "2020 年秋季学期量子力学（A）期末试卷（杨焕雄班）及
 
 <div class="exam-links">
 
-[试题](/physics/quantum-mechanics/2020-fall-final) / [答案](/physics/quantum-mechanics/2020-fall-final-answers) / **试题+答案** · [下载 PDF（158 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/physics/quantum-mechanics/2020-fall-final) / [答案](/physics/quantum-mechanics/2020-fall-final-answers) / **试题+答案** · [下载 PDF（159 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2020-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -86,7 +86,7 @@ H&amp;=\frac{1}{2m}(p_x^2+p_y^2)+\frac{1}{8m}q^2B^2(x^2+y^2)+\frac{qB}{2m}(yp_x-
 <p>③（5 分）求 <span class="tex-math">t&gt;0</span> 时刻的状态波函数 <span class="tex-math">\psi(x,\ t)</span>.</p>
 <p>④（10 分）给出 <span class="tex-math">t&gt;0</span> 时刻振子位置坐标与动量的期望值。这两个期望值各自在什么条件下达到它们的最大值？</p>
 <p>⑤（2 分）描写该量子体系随时间演化过程中的表现行为。</p>
-<p>（本题小问编号 ③④⑤ 原文如此）</p>
+<p><span class="exam-note">（注：本题小问编号 ③④⑤ 照录原卷）</span></p>
 <p><strong>【解答】</strong> （以下解答中的 ①②③ 依次对应题中小问 ③④⑤。）</p>
 <p>① 波函数的时间演化算符是 <span class="tex-math">U=\exp(-iHt/\hbar)</span>， <span class="tex-math tex-display">\begin{aligned}
 \psi(x,\ t)&amp;=U\psi(x,0)\\

@@ -46,7 +46,7 @@ title: "2014 年春季学期电动力学期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>(<strong>3 分</strong>) 电偶极、磁偶极以及电四极辐射场的场强矢量对于场点与辐射源之间距离 <span class="tex-math">r</span> 的依赖关系分别是什么？（原卷此题题号与上一题重复，原文如此）</p>
+<p>(<strong>3 分</strong>) 电偶极、磁偶极以及电四极辐射场的场强矢量对于场点与辐射源之间距离 <span class="tex-math">r</span> 的依赖关系分别是什么？<span class="exam-note">（注：原卷此题题号与上一题重复）</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

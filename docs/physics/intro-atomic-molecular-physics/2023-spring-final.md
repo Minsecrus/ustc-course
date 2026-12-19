@@ -6,7 +6,7 @@ title: "2023 年春季学期现代原子与分子物理导论期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/intro-atomic-molecular-physics/2023-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2023-spring-final-with-answers) · [下载 PDF（892 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
+**试题** / [答案](/physics/intro-atomic-molecular-physics/2023-spring-final-answers) / [试题+答案](/physics/intro-atomic-molecular-physics/2023-spring-final-with-answers) · [下载 PDF（896 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -56,7 +56,7 @@ title: "2023 年春季学期现代原子与分子物理导论期末试卷"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（15 分（原文如此））考虑一类氢原子核模型为电荷均匀分布、半径为 <span class="tex-math">R</span> 的球体，设改（原文如此）原子核的总电荷为 <span class="tex-math">Ze</span>，无穷远处的电势为零，求</p>
+<p>（15 分）<span class="exam-errata">（勘误：原文标 <span class="tex-math">15</span> 分，各小问分值之和为 <span class="tex-math">13</span> 分）</span>考虑一类氢原子核模型为电荷均匀分布、半径为 <span class="tex-math">R</span> 的球体，设该原子核的总电荷为 <span class="tex-math">Ze</span>，无穷远处的电势为零，求</p>
 <p>（a）（6 分）该原子核电势的径向分布函数 <span class="tex-math">V(r)</span>。</p>
 <p>（b）（7 分）使用一阶微扰理论和首页给出的波函数形式，计算该非点电荷的原子核引起的 <span class="tex-math">n</span>S 态原子能级的变化。</p>
 </dd>
@@ -65,7 +65,7 @@ title: "2023 年春季学期现代原子与分子物理导论期末试卷"
 <p>分析原子光谱中的多普勒展宽及其抑制机制。</p>
 <p>（a）（4 分）请解释原子光谱中多普勒展宽产生的机制；</p>
 <p>（b）（4 分）光谱的功率展宽和多普勒展宽分别单独呈什么线型？</p>
-<p>（b）（原文如此）（6 分）请简要解释饱和吸收光谱抑制多普勒展宽的原理。</p>
+<p>（b）<span class="exam-note">（注：原卷小问标号重复，依解答应为（c））</span>（6 分）请简要解释饱和吸收光谱抑制多普勒展宽的原理。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

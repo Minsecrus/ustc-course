@@ -6,7 +6,7 @@ title: "第 9 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-09-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-09-final-math-upper-with-answers) · [下载 PDF（143 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-math-upper-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-math-upper/cmc-09-final-math-upper.tex)
+[试题](/math/cmc/cmc-09-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-09-final-math-upper-with-answers) · [下载 PDF（147 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-final-math-upper-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-final-math-upper/cmc-09-final-math-upper.tex)
 
 </div>
 
@@ -156,7 +156,7 @@ b\cos u&amp;a\sin u&amp;0\\
 <p>ii) 如果 <span class="tex-math">B=0</span>，则有 <span class="tex-math">\displaystyle\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u=</span> 常数；</p>
 <p>iii) 如果 <span class="tex-math">A\neq0</span>，<span class="tex-math">B\neq0</span>，则有 <span class="tex-math tex-display">v\equiv f(u)=c\int\left(a^2\sin^2u+b^2\cos^2u\right)^{\frac12}\,\mathrm{d}u,\quad c\neq0</span> (2) 由于 <span class="tex-math">b=a</span>，由（8）确定的测地线方程（3）简化为 <span class="tex-math tex-display">\mathbf r(u)=\left\{a\cos u,a\sin u,c_1u+c_2\right\},\quad c_1,c_2\in\mathbb{R},\ c_1\neq0 \tag{9}</span> 因此，对于给定的点 <span class="tex-math">Q\left(a\cos u_0,a\sin u_0,v_0\right)</span></p>
 <p>i) 如果 <span class="tex-math">u_0=0</span>，则所求的最短曲线为连接 <span class="tex-math">P,Q</span> 的直母线段：<span class="tex-math">0\le v\le v_0</span>；</p>
-<p>ii) 如果 <span class="tex-math">u_0=0</span>（原文如此），则所求的最短曲线为连接 <span class="tex-math">P,Q</span> 的正截椭圆劣弧段： <span class="tex-math">u_0\le u\le0</span>（如果 <span class="tex-math">u_0&lt;0</span>）或 <span class="tex-math">0\le u\le u_0</span>（如果 <span class="tex-math">u_0&gt;0</span>）；</p>
+<p>ii) 如果 <span class="tex-math">u_0=0</span><span class="exam-errata">（勘误：此处条件应为 <span class="tex-math">v_0=0</span>（且 <span class="tex-math">u_0\neq 0</span>））</span>，则所求的最短曲线为连接 <span class="tex-math">P,Q</span> 的正截椭圆劣弧段： <span class="tex-math">u_0\le u\le0</span>（如果 <span class="tex-math">u_0&lt;0</span>）或 <span class="tex-math">0\le u\le u_0</span>（如果 <span class="tex-math">u_0&gt;0</span>）；</p>
 <p>iii) 如果 <span class="tex-math">u_0\neq0</span>，<span class="tex-math">v_0\neq0</span>，则当测地线通过点 <span class="tex-math">P</span> 时，可设 <span class="tex-math">c_2=0</span>. 再令 <span class="tex-math">c_1u_0=v_0</span> 得 <span class="tex-math">c_1=u_0^{-1}v_0</span>. 从而所求的最短曲线方程为 <span class="tex-math">\mathbf r(u)=\left\{a\cos u,a\sin u,\left(u_0^{-1}v_0\right)u\right\}</span>，其中当 <span class="tex-math">u_0&lt;0</span> 时，<span class="tex-math">u\in\left[u_0,0\right]</span>；当 <span class="tex-math">u_0&gt;0</span> 时，<span class="tex-math">u\in\left[0,u_0\right]</span>.</p>
 </div>
 

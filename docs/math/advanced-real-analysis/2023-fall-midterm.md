@@ -6,7 +6,7 @@ title: "2023 年秋季学期高等实分析期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2023-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -23,7 +23,7 @@ title: "2023 年秋季学期高等实分析期中试卷（回忆版）"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">f</span> 是 <span class="tex-math">\overline{\mathcal{M}}</span>-可测函数.（原文如此）</p>
+<p><span class="tex-math">f</span> 是 <span class="tex-math">\overline{\mathcal{M}}</span>-可测函数.<span class="exam-errata">（勘误：仅设 <span class="tex-math">f</span> 有界不足以推出其 <span class="tex-math">\overline{\mathcal{M}}</span>-可测，原文疑漏条件）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

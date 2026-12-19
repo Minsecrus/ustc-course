@@ -6,7 +6,7 @@ title: "2020 年秋季学期数学分析 B3 期末试卷（回忆版）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-b3/2020-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2020-fall-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-final/2020-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-b3/2020-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2020-fall-final-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2020 年秋季学期数学分析 B3 期末试卷（回忆版）"
 <p>（15分）令<span class="tex-math">\gamma(t)=x_0+tv</span>，<span class="tex-math">x_0,v\in\mathbb R^3</span>为固定向量，<span class="tex-math">|v|=1</span>。令 <span class="tex-math tex-display">F(x,t)=|x-\gamma(t)|-t,\qquad t\ge0.</span> 证明：</p>
 <p>（1）对固定的<span class="tex-math">x\in\mathbb R^3</span>，<span class="tex-math">F(x,t)</span>关于<span class="tex-math">t</span>单调递减；</p>
 <p>（2）<span class="tex-math">\lim\limits_{t\to\infty}F(x,t)</span>存在；</p>
-<p>（3）令<span class="tex-math">g_\gamma(x)=\lim\limits_{t\to\infty}F(x,t)</span>，证明<span class="tex-math">g_\gamma(t)</span>（原文如此，应为<span class="tex-math">g_\gamma(x)</span>）一致连续。</p>
+<p>（3）令<span class="tex-math">g_\gamma(x)=\lim\limits_{t\to\infty}F(x,t)</span>，证明<span class="tex-math">g_\gamma(t)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">g_\gamma(x)</span>）</span>一致连续。</p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>
@@ -44,7 +44,7 @@ title: "2020 年秋季学期数学分析 B3 期末试卷（回忆版）"
 </dd>
 <dt><span>七、</span></dt>
 <dd>
-<p>（16分）始（原文如此，应为“设”）<span class="tex-math">\mathbb M(3)</span>为9维实线性空间，令<span class="tex-math">M=\{A\in\mathbb M(3)\mid AA^T=I_3\}</span>。</p>
+<p>（16分）设<span class="tex-math">\mathbb M(3)</span>为9维实线性空间，令<span class="tex-math">M=\{A\in\mathbb M(3)\mid AA^T=I_3\}</span>。</p>
 <p>（1）证明存在<span class="tex-math">I_3</span>一个邻域<span class="tex-math">V</span>，<span class="tex-math">M\cap V</span>为<span class="tex-math">\mathbb M(3)</span>中3维曲面；</p>
 <p>（2）<span class="tex-math">M\cap V</span>可以表示为<span class="tex-math">A=(a_{ij})</span>中哪三个变量的图？（选择题，选项未回忆）</p>
 <p>（3）证明<span class="tex-math">M</span>为<span class="tex-math">\mathbb M(3)</span>中3维曲面；</p>

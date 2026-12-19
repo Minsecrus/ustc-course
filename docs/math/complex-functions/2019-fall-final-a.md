@@ -6,7 +6,7 @@ title: "2019 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/complex-functions/2019-fall-final-a-answers) / [试题+答案](/math/complex-functions/2019-fall-final-a-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex)
+**试题** / [答案](/math/complex-functions/2019-fall-final-a-answers) / [试题+答案](/math/complex-functions/2019-fall-final-a-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2019-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2019-fall-final-a/2019-fall-final-a.tex)
 
 </div>
 
@@ -116,7 +116,7 @@ f(0) = f'(0) &amp;= 0,
 <dt><span>(3)</span></dt>
 <dd>
 <p>（6分）设 <span class="tex-math">f(z) = \dfrac{z(\sin z - z)}{(z^3+1)(z+1)^3}</span>，设 <span class="tex-math">C : |z| = R &gt; 0</span> 为圆周，方向取正向，其中 <span class="tex-math">R \ne 1</span>，试计算 <span class="tex-math">\Delta_C \arg f(z)</span>。</p>
-<p>（注：2026 版真题汇编中本题被标记为错题（2024，于许雷叶老师班）。）</p>
+<p><span class="exam-note">（注：2026 版真题汇编中本题被标记为错题（2024，于许雷叶老师班））</span></p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>

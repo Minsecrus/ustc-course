@@ -6,7 +6,7 @@ title: "2025 年春季学期电动力学期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/electrodynamics/2025-spring-final) / **答案** / [试题+答案](/physics/electrodynamics/2025-spring-final-with-answers) · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2025-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2025-spring-final/2025-spring-final.tex)
+[试题](/physics/electrodynamics/2025-spring-final) / **答案** / [试题+答案](/physics/electrodynamics/2025-spring-final-with-answers) · [下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2025-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 
@@ -78,8 +78,7 @@ I_3&amp;=F^{\mu\nu}F_{\nu\lambda}F^{\lambda}{}_{\mu}=\eta_{\sigma\mu}F^{\mu\nu}F
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>答： <span class="tex-math tex-display">I_4=2\left(\frac{\bm{E}^2}{c^2}-\bm{B}^2\right)^2+\frac{4}{c^2}\big(\bm{E}\cdot\bm{B}\big)^2=\frac{1}{2}I_2+\frac{1}{4}\tilde{I}_2
-\quad\text{（原文如此）}</span> 理由如下（不要求）。引入辅助的二阶张量 <span class="tex-math">G^{\mu}{}_{\rho}:=F^{\mu\nu}F_{\nu\rho}</span>，其诸分量的物理内涵是： <span class="tex-math tex-display">\begin{align*}
+<p>答： <span class="tex-math tex-display">I_4=2\left(\frac{\bm{E}^2}{c^2}-\bm{B}^2\right)^2+\frac{4}{c^2}\big(\bm{E}\cdot\bm{B}\big)^2=\frac{1}{2}I_2+\frac{1}{4}\tilde{I}_2</span> <span class="exam-errata">（勘误：最右端漏写平方，应为 <span class="tex-math">\frac{1}{2}I_2^2+\frac{1}{4}\tilde{I}_2^2</span>）</span> 理由如下（不要求）。引入辅助的二阶张量 <span class="tex-math">G^{\mu}{}_{\rho}:=F^{\mu\nu}F_{\nu\rho}</span>，其诸分量的物理内涵是： <span class="tex-math tex-display">\begin{align*}
 G^0{}_0&amp;=F^{0i}F_{i0}=E^iE_i/c^2=\bm{E}^2/c^2,\\
 G^0{}_j&amp;=F^{0i}F_{ij}=\epsilon_{ijk}E^iB^k/c=-\frac{1}{c}\big(\bm{E}\times\bm{B}\big)_j,\\
 G^i{}_0&amp;=F^{ij}F_{j0}=\epsilon^{ijk}B_kE_j/c=\frac{1}{c}\big(\bm{E}\times\bm{B}\big)^i,\\

@@ -131,7 +131,7 @@ title: "2015 年秋季学期泛函分析（H）期中试卷"
 <dl class="exam-list">
 <dt><span><span class="tex-math">\square</span> 4.</span></dt>
 <dd>
-<p>For any <span class="tex-math">f \in L^2(\mathbb{R})</span> we define <span class="tex-math">Lf</span> be the function [sic] <span class="tex-math tex-display">(Lf)(x) = f(|x|).</span></p>
+<p>For any <span class="tex-math">f \in L^2(\mathbb{R})</span> we define <span class="tex-math">Lf</span> to be the function <span class="tex-math tex-display">(Lf)(x) = f(|x|).</span></p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
@@ -161,7 +161,7 @@ title: "2015 年秋季学期泛函分析（H）期中试卷"
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>Any infinitely dimensional Frechét [sic] space contains a subspace that is not closed.</p>
+<p>Any infinitely dimensional Fréchet space contains a subspace that is not closed.</p>
 </dd>
 </dl>
 </dd>

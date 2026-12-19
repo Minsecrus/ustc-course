@@ -66,11 +66,11 @@ title: "2013 年春季学期线性代数 B1 期末试卷（二）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（10 分）给定对角矩阵 <span class="tex-math">A = \operatorname{diag}(1, 1, 2)</span>，令 <span class="tex-math">V</span> 是所有与 <span class="tex-math">A</span> 都可以变换（原文如此）的三阶实对称方阵全体。</p>
+<p>（10 分）给定对角矩阵 <span class="tex-math">A = \operatorname{diag}(1, 1, 2)</span>，令 <span class="tex-math">V</span> 是所有与 <span class="tex-math">A</span> 都可以变换<span class="exam-errata">（勘误：应为“可以交换”）</span>的三阶实对称方阵全体。</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>证明：在矩阵通常的数乘与加法运算下，<span class="tex-math">V</span> 构成实数域的一个线性变换（原文如此）；</p>
+<p>证明：在矩阵通常的数乘与加法运算下，<span class="tex-math">V</span> 构成实数域的一个线性变换<span class="exam-errata">（勘误：应为“线性空间”）</span>；</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

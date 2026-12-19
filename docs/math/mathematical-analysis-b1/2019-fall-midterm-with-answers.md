@@ -6,7 +6,7 @@ title: "2019 年秋季学期数学分析 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2019-fall-midterm) / [答案](/math/mathematical-analysis-b1/2019-fall-midterm-answers) / **试题+答案** · [下载 PDF（121 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2019-fall-midterm/2019-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b1/2019-fall-midterm) / [答案](/math/mathematical-analysis-b1/2019-fall-midterm-answers) / **试题+答案** · [下载 PDF（129 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2019-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2019-fall-midterm/2019-fall-midterm.tex)
 
 </div>
 
@@ -58,7 +58,7 @@ title: "2019 年秋季学期数学分析 B1 期中试卷及参考解答"
 &amp;=\lim_{x\to x_0}\frac{f'(x_0)-f'(x)}{f'(x_0)\bigl((f(x)-f(x_0))+(x-x_0)f'(x_0)\bigr)}\cdots(1)\\
 &amp;=\lim_{x\to x_0}\frac{-\dfrac{f'(x)-f'(x_0)}{x-x_0}}{f'(x_0)\left(\dfrac{f(x)-f(x_0)}{x-x_0}+f'(x_0)\right)}\\
 &amp;=-\frac{f''(x_0)}{2(f'(x_0))^2}\cdots(2)
-\end{align*}</span> （原文如此：按 L’Hospital 法则，(1) 式及下一式分母中的 <span class="tex-math">(x-x_0)f'(x_0)</span>、<span class="tex-math">f'(x_0)</span> 应为 <span class="tex-math">(x-x_0)f'(x)</span>、<span class="tex-math">f'(x)</span>；因 <span class="tex-math">f'</span> 在 <span class="tex-math">x_0</span> 连续，不影响结果。）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：按 L’Hospital 法则，(1) 式及下一式分母中的 <span class="tex-math">(x-x_0)f'(x_0)</span>、<span class="tex-math">f'(x_0)</span> 应为 <span class="tex-math">(x-x_0)f'(x)</span>、<span class="tex-math">f'(x)</span>；因 <span class="tex-math">f'</span> 在 <span class="tex-math">x_0</span> 连续，不影响结果）</span></p>
 <p><strong>说明</strong>上式 (1) 用到 L’Hospital 法则，(2) 运用的是导数的定义。</p>
 <p><strong>错解</strong>(1) 运用带 Lagrange 余项的 Taylor 定理；(2) 直接运用两次 L’Hospital 法则。出现上述错误的原因是，<span class="tex-math">f(x)</span> 在 <span class="tex-math">x_0</span> 处二阶可导只能说明 <span class="tex-math">f(x)</span> 在 <span class="tex-math">x_0</span> 附近存在一阶导数，但在 <span class="tex-math">x_0</span> 附近不一定存在二阶导数。</p>
 <p><strong>手写解答（孙旭磊）：</strong> <span class="tex-math tex-display">\text{原式}=\lim_{x\to x_0}\frac{(x-x_0)f'(x_0)-[f(x)-f(x_0)]}{[f(x)-f(x_0)](x-x_0)f'(x_0)}
@@ -81,7 +81,7 @@ f^{(n)}(0)&amp;=\left.\left[x^2\bigl(\ln(1-x^2)\bigr)^{(n)}+\binom n12x\bigl(\ln
 \end{align*}</span></p>
 <p><strong>注意</strong>运用 Leibniz 公式时，不要遗漏二项式系数。</p>
 <p><strong>手写解答（孙旭磊）：</strong> <span class="tex-math tex-display">f^{(n)}(0)=2\bigl[\ln(1-x^2)\bigr]^{(n-2)}_{x=0}=2\left[\frac{-2x}{1-x^2}\right]^{(n-3)}_{x=0}.</span> 设 <span class="tex-math">g(x)=\dfrac{2x}{x^2-1}</span>，则 <span class="tex-math">(x^2-1)g(x)=2x</span>， <span class="tex-math tex-display">(x^2-1)g^{(k)}(x)+k\cdot2xg^{(k-1)}(x)+k(k-1)g^{(k-2)}(x)=0,\quad k\ge2\text{ 时}.</span> 令 <span class="tex-math">x=0</span>，得 <span class="tex-math">g^{(k)}(0)=k(k-1)g^{(k-2)}(0)</span>。又 <span class="tex-math">\because g(0)=0</span>，<span class="tex-math">g'(0)=-2</span>， <span class="tex-math tex-display">\therefore g^{(k)}(0)=\begin{cases}0,&amp;k\text{ 为偶},\\-2\cdot k!,&amp;k\text{ 为奇},\end{cases}\qquad
-\therefore f^{(n)}(0)=\begin{cases}0,&amp;n\text{ 为奇},\\-4\cdot(n-3)!,&amp;n\text{ 为偶}.\end{cases}</span> （原文如此：手稿第一步漏掉了二项式系数，<span class="tex-math">x^2</span> 的二阶导数项应为 <span class="tex-math">\binom n2\cdot2=n(n-1)</span>，故偶数 <span class="tex-math">n</span> 时应为 <span class="tex-math">-2n(n-1)(n-3)!=\dfrac{2n!}{2-n}</span>，与上面的解答一致。）</p>
+\therefore f^{(n)}(0)=\begin{cases}0,&amp;n\text{ 为奇},\\-4\cdot(n-3)!,&amp;n\text{ 为偶}.\end{cases}</span> <span class="exam-errata">（勘误：手稿第一步漏掉了二项式系数，<span class="tex-math">x^2</span> 的二阶导数项应为 <span class="tex-math">\binom n2\cdot2=n(n-1)</span>，故偶数 <span class="tex-math">n</span> 时应为 <span class="tex-math">-2n(n-1)(n-3)!=\dfrac{2n!}{2-n}</span>，与上面的解答一致）</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

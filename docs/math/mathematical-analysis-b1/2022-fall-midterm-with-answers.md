@@ -6,7 +6,7 @@ title: "2022 年秋季学期数学分析 B1 期中试卷（A 卷）及参考解�
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2022-fall-midterm) / [答案](/math/mathematical-analysis-b1/2022-fall-midterm-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2022-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2022-fall-midterm/2022-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b1/2022-fall-midterm) / [答案](/math/mathematical-analysis-b1/2022-fall-midterm-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2022-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2022-fall-midterm/2022-fall-midterm.tex)
 
 </div>
 
@@ -24,7 +24,7 @@ title: "2022 年秋季学期数学分析 B1 期中试卷（A 卷）及参考解�
 <dd>
 <p>设有参数曲线 <span class="tex-math">\begin{cases}x=t\sin t+\cos t,\\ y=\sin t.\end{cases}</span> 则 <span class="tex-math">\dfrac{\,\mathrm{d}y}{\,\mathrm{d}x}=</span><span class="blank"></span>，<span class="tex-math">\dfrac{\mathrm d^2y}{\,\mathrm{d}x^2}=</span><span class="blank"></span>。</p>
 <p><strong>【解答】</strong> <span class="tex-math">\dfrac1t</span>； <span class="tex-math">-\dfrac1{t^3\cos t}</span>。</p>
-<p><strong>思路.</strong><span class="tex-math">\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{\frac{\mathrm dy}{\mathrm dt}}{\frac{\mathrm dx}{\mathrm dt}}=\dfrac1t</span>，<span class="tex-math">\dfrac{\mathrm d^2y}{\mathrm dx^2}=\dfrac{\mathrm d}{\mathrm dx}\Bigl(\dfrac{\mathrm dy}{\mathrm dx}\Bigr)=\dfrac{\frac{\mathrm d}{\mathrm dt}(1/t)}{\frac{\mathrm dx}{\mathrm dt}}=\dfrac{-1/t^2}{t\cot(t)}</span>（原文如此，分母应为 <span class="tex-math">t\cos t</span>）。</p>
+<p><strong>思路.</strong><span class="tex-math">\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{\frac{\mathrm dy}{\mathrm dt}}{\frac{\mathrm dx}{\mathrm dt}}=\dfrac1t</span>，<span class="tex-math">\dfrac{\mathrm d^2y}{\mathrm dx^2}=\dfrac{\mathrm d}{\mathrm dx}\Bigl(\dfrac{\mathrm dy}{\mathrm dx}\Bigr)=\dfrac{\frac{\mathrm d}{\mathrm dt}(1/t)}{\frac{\mathrm dx}{\mathrm dt}}=\dfrac{-1/t^2}{t\cot(t)}</span><span class="exam-errata">（勘误：分母应为 <span class="tex-math">t\cos t</span>）</span>。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -40,7 +40,7 @@ title: "2022 年秋季学期数学分析 B1 期中试卷（A 卷）及参考解�
 <dd>
 <p>若 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{\sin x+f(x)}{x^3}=0</span>，则 <span class="tex-math">\displaystyle\lim_{x\to0}\frac{\tan x+f(x)}{x^3}=</span><span class="blank"></span>。</p>
 <p><strong>【解答】</strong> <span class="tex-math">\dfrac12</span>。</p>
-<p><strong>思路.</strong>由条件可知 <span class="tex-math">f(x)=-\sin(x)+o(x^3)=-x+\frac{x^3}6+o(x^3)</span>，故 <span class="tex-math">\tan(x)+f(x)=x+\frac{x^3}3+o(x)-x+\frac{x^3}6+o(x^3)=\frac{x^3}2+o(x^3)</span>（式中 <span class="tex-math">o(x)</span> 原文如此，应为 <span class="tex-math">o(x^3)</span>）。</p>
+<p><strong>思路.</strong>由条件可知 <span class="tex-math">f(x)=-\sin(x)+o(x^3)=-x+\frac{x^3}6+o(x^3)</span>，故 <span class="tex-math">\tan(x)+f(x)=x+\frac{x^3}3+o(x)-x+\frac{x^3}6+o(x^3)=\frac{x^3}2+o(x^3)</span><span class="exam-errata">（勘误：式中 <span class="tex-math">o(x)</span> 应为 <span class="tex-math">o(x^3)</span>）</span>。</p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
@@ -222,7 +222,7 @@ title: "2022 年秋季学期数学分析 B1 期中试卷（A 卷）及参考解�
 <p><strong>【解答】</strong> <strong>解.</strong>曲线 <span class="tex-math">y=f(x)</span> 在点 <span class="tex-math">P(x,f(x))</span> 处的切线方程为 <span class="tex-math tex-display">Y-f(x)=f'(x)(X-x).</span> 若令 <span class="tex-math">Y=0</span>，则 <span class="tex-math">X=x-\frac{f(x)}{f'(x)}</span>。这说明截距 <span class="tex-math">u=x-\frac{f(x)}{f'(x)}</span>。经计算，我们有 <span class="tex-math tex-display">\lim_{x\to0}u=\lim_{x\to0}\left(x-\frac{f(x)}{f'(x)}\right)=-\lim_{x\to0}\frac{f(x)}{f'(x)}=-\lim_{x\to0}\frac{\frac{f(x)-f(0)}x}{\frac{f'(x)-f'(0)}x}=-\frac{f'(0)}{f''(0)}=0.</span> 我们没有假设 <span class="tex-math">f''</span> 连续，因此上面的计算不能用洛必达法则。另外，上面的计算表明，<span class="tex-math">x\to0</span> 时 <span class="tex-math">u(x)</span> 是一个无穷小量；我们必须验证这一点，下面才可以用 <span class="tex-math">\frac00</span> 型的洛必达法则。函数 <span class="tex-math">f(x)</span> 有麦克劳林公式 <span class="tex-math tex-display">f(x)=f(0)+f'(0)x+\frac{f''(0)}2x^2+o(x^2)=\frac{f''(0)}2x^2+o(x^2).</span> 于是 <span class="tex-math tex-display">\begin{align*}
 \lim_{x\to0}\frac ux&amp;\overset{\frac00}{=\!=}1-\lim_{x\to0}\frac{f(x)}{xf'(x)}=\lim_{x\to0}\frac{\frac{f''(0)}2x^2+o(x^2)}{xf'(x)}=1-\lim_{x\to0}\frac{\frac{f''(0)}2+o(1)}{\frac{f'(x)-f'(0)}x}\\
 &amp;=1-\frac12\cdot\frac{f''(0)}{f''(0)}=\frac12.
-\end{align*}</span> （第一行第二个等号后原文如此，应为 <span class="tex-math">1-\lim\limits_{x\to0}\frac{\frac{f''(0)}2x^2+o(x^2)}{xf'(x)}</span>。）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第一行第二个等号后应为 <span class="tex-math">1-\lim\limits_{x\to0}\frac{\frac{f''(0)}2x^2+o(x^2)}{xf'(x)}</span>）</span></p>
 <p>这说明 <span class="tex-math">u</span> 是 1 阶无穷小量。由此可知 <span class="tex-math tex-display">\lim_{x\to0}\frac{x^2f(u)}{f(x)\sin^2u}\overset{\sin(u)\sim u}{=\!=\!=\!=}\lim_{x\to0}\frac{x^2\left(\frac{f''(0)}2u^2+o(u^2)\right)}{u^2\left(\frac{f''(0)}2x^2+o(x^2)\right)}=1.</span></p>
 </div>
 

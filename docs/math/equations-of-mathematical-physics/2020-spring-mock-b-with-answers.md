@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程（B）模拟试卷及参考解答
 
 <div class="exam-links">
 
-[试题](/math/equations-of-mathematical-physics/2020-spring-mock-b) / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / **试题+答案** · [下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
+[试题](/math/equations-of-mathematical-physics/2020-spring-mock-b) / [答案](/math/equations-of-mathematical-physics/2020-spring-mock-b-answers) / **试题+答案** · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-mock-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-mock-b/2020-spring-mock-b.tex)
 
 </div>
 
@@ -54,7 +54,7 @@ u(0,t) - h u_x(0,t) = u_1,\ u(l,t) + h u_x(l,t) = u_2\\
 u(x,0) = u_0
 \end{cases}</span></p>
 <p><strong>【解答】</strong> 解：首先求解定解问题。根据定解问题可知，利用分离变量法求解。由于边界条件非齐次，所以先将边界条件齐次化</p>
-<p>令： <span class="tex-math tex-display">u(x,t) = v(x,t) + w(x,t)</span> 其中， <span class="tex-math tex-display">w(x,t) = \frac{u_2-u_1}{l+2h}(h+x) + u_2 \quad\text{（原文如此）}</span> ……（5 分）</p>
+<p>令： <span class="tex-math tex-display">u(x,t) = v(x,t) + w(x,t)</span> 其中， <span class="tex-math tex-display">w(x,t) = \frac{u_2-u_1}{l+2h}(h+x) + u_2</span> <span class="exam-errata">（勘误：上式末尾常数项应为 <span class="tex-math">+u_1</span>）</span> ……（5 分）</p>
 <p>则，<span class="tex-math">v(x,t)</span> 满足定解问题： <span class="tex-math tex-display">\begin{cases}
 v_t - a^2 v_{xx} = 0\\
 v(0,t) - h v_x(0,t) = 0\\
@@ -98,7 +98,7 @@ Z''(z) - \gamma Z(z) = 0
 \alpha = -m^2\pi^2,\ X_m(x) = a_m\sin m\pi x,\ m = 1, 2, \cdots\\
 \beta = -n^2\pi^2,\ Y_n(y) = b_n\sin n\pi y,\ n = 1, 2, \cdots\\
 \gamma = -l^2\pi^2,\ Z_l(z) = c_l\sin l\pi z,\ l = 1, 2, \cdots
-\end{gathered}</span> 将 <span class="tex-math">\mu = \alpha + \beta + \gamma = -(m^2+n^2+l^2)\pi^2</span> 带入关于 <span class="tex-math">T</span> 的常微分方程得： <span class="tex-math tex-display">T'' + a^2\left(n^2+m^2+l^2\right)T = 0 \quad\text{（原文如此）}</span> 记： <span class="tex-math tex-display">a^2\left(m^2+n^2+l^2\right)\pi^2 = \omega^2</span> 于是得： <span class="tex-math tex-display">T_{m,n,l}(t) = A'_{mnl}\cos\omega t + B'_{mnl}\sin\omega t</span> 因此，方程的形式解为： <span class="tex-math tex-display">u(x,y,z;t) = \sum_{m,n,l=1}^{\infty}\left(A_{mnl}\cos\omega t + B_{mnl}\sin\omega t\right)\cdot\sin m\pi x\sin n\pi y\sin l\pi z</span> ……（10 分）</p>
+\end{gathered}</span> 将 <span class="tex-math">\mu = \alpha + \beta + \gamma = -(m^2+n^2+l^2)\pi^2</span> 带入关于 <span class="tex-math">T</span> 的常微分方程得： <span class="tex-math tex-display">T'' + a^2\left(n^2+m^2+l^2\right)T = 0</span> <span class="exam-errata">（勘误：上式漏写因子 <span class="tex-math">\pi^2</span>）</span> 记： <span class="tex-math tex-display">a^2\left(m^2+n^2+l^2\right)\pi^2 = \omega^2</span> 于是得： <span class="tex-math tex-display">T_{m,n,l}(t) = A'_{mnl}\cos\omega t + B'_{mnl}\sin\omega t</span> 因此，方程的形式解为： <span class="tex-math tex-display">u(x,y,z;t) = \sum_{m,n,l=1}^{\infty}\left(A_{mnl}\cos\omega t + B_{mnl}\sin\omega t\right)\cdot\sin m\pi x\sin n\pi y\sin l\pi z</span> ……（10 分）</p>
 <p>将定解条件在固有函数系上展开，比较对应项系数，得 <span class="tex-math tex-display">A_{111} = 1,\ A_{mnl} = 0\ (m, n, l \ne 1),\ B_{mnl} = 0</span> 因此，定解问题的解为： <span class="tex-math tex-display">u(x,y,z;t) = \cos\sqrt{3}\pi at\sin\pi x\sin\pi y\sin\pi z</span> ……（15 分）</p>
 </div>
 
@@ -124,8 +124,8 @@ u|_{r=a} = 0,\ u|_{r=2a} = u_0
 <p>求解定解问题。 <span class="tex-math tex-display">\begin{cases}
 u_{tt} = a^2\Delta_3 u\ (t &gt; 0,\ r &gt; 0)\\
 u|_{r=0}\ \text{有界},\ r = \sqrt{x^2+y^2+z^2}\\
-u|_{t-0} = 0,\ u_t|_{t-0} = \left(1+r^2\right)^{-2}\ \text{（原文如此）}
-\end{cases}</span></p>
+u|_{t-0} = 0,\ u_t|_{t-0} = \left(1+r^2\right)^{-2}
+\end{cases}</span> <span class="exam-errata">（勘误：第三行下标 <span class="tex-math">t-0</span> 应为 <span class="tex-math">t=0</span>）</span></p>
 <p><strong>【解答】</strong> 解：由于定解问题具有对称性，只和 <span class="tex-math">r</span> 相关，所以定解问题可以写作： <span class="tex-math tex-display">\begin{cases}
 u_{tt} = a^2\dfrac{1}{r^2}\dfrac{\partial}{\partial r}\left(r^2\dfrac{\partial}{\partial r}\right)u\ (t &gt; 0,\ r &gt; 0)\\
 u|_{r=0}\ \text{有界},\ r = \sqrt{x^2+y^2+z^2}\\
@@ -159,13 +159,12 @@ T_n(0) = 0
 0, &amp; t &lt; t_0
 \end{cases}</span> ……（10 分）</p>
 <p>由定解问题形式知，解的积分表达式为： <span class="tex-math tex-display">u(x,t) = \int_0^t\int_0^l A\sin\omega t_0\, G(x,t;x_0,t_0)\,\mathrm{d}x_0\mathrm{d}t_0</span> 所以，定解问题的解为： <span class="tex-math tex-display">\begin{aligned}
-u(x,t) &amp;= \int_0^t\int_0^l A\sin\omega t_0\,\frac{2}{l}\sum_{n=0}^{\infty}\cos\frac{n\pi x_0}{l}\cos\frac{n\pi x}{l}\,\mathrm{e}^{-\left(\frac{nxu}{l}\right)^2(t-t_0)}\,\mathrm{d}x_0\mathrm{d}t_0 \quad\text{（原文如此）}\\
-&amp;= \frac{2A}{l}\sum_{n=0}^{\infty}\mathrm{e}^{-\left(\frac{m\pi a}{l}\right)^2}\cos\frac{n\pi x}{l}\int_0^t\mathrm{e}^{\left(\frac{n\pi\alpha}{l}\right)^2 t_0}\sin\omega t_0\,\mathrm{d}t_0\int_0^l\cos\frac{n\pi x_0}{l}\,\mathrm{d}x_0 \quad\text{（原文如此）}
-\end{aligned}</span> 又： <span class="tex-math tex-display">\int_0^1\cos\frac{n\pi x_0}{l}\,\mathrm{d}x_0 = \begin{cases}
+u(x,t) &amp;= \int_0^t\int_0^l A\sin\omega t_0\,\frac{2}{l}\sum_{n=0}^{\infty}\cos\frac{n\pi x_0}{l}\cos\frac{n\pi x}{l}\,\mathrm{e}^{-\left(\frac{nxu}{l}\right)^2(t-t_0)}\,\mathrm{d}x_0\mathrm{d}t_0\\
+&amp;= \frac{2A}{l}\sum_{n=0}^{\infty}\mathrm{e}^{-\left(\frac{m\pi a}{l}\right)^2}\cos\frac{n\pi x}{l}\int_0^t\mathrm{e}^{\left(\frac{n\pi\alpha}{l}\right)^2 t_0}\sin\omega t_0\,\mathrm{d}t_0\int_0^l\cos\frac{n\pi x_0}{l}\,\mathrm{d}x_0
+\end{aligned}</span> <span class="exam-errata">（勘误：第一行指数中的 <span class="tex-math">\frac{nxu}{l}</span> 应为 <span class="tex-math">\frac{n\pi a}{l}</span>；第二行首指数应为 <span class="tex-math">-\left(\frac{n\pi a}{l}\right)^2 t</span>，积分内指数中 <span class="tex-math">\alpha</span> 应为 <span class="tex-math">a</span>）</span> 又： <span class="tex-math tex-display">\int_0^1\cos\frac{n\pi x_0}{l}\,\mathrm{d}x_0 = \begin{cases}
 l, &amp; n = 0\\
 0, &amp; n \ne 0
-\end{cases}
-\quad\text{（原文如此）}</span> 所以，解为： <span class="tex-math tex-display">u(x,t) = \frac{2A}{l}\int_0^t\sin\omega t_0\,\mathrm{d}t_0\cdot l = \frac{A}{\omega}(1 - \cos\omega t)</span> ……（15 分）</p>
+\end{cases}</span> <span class="exam-errata">（勘误：上式积分上限 <span class="tex-math">1</span> 应为 <span class="tex-math">l</span>）</span> 所以，解为： <span class="tex-math tex-display">u(x,t) = \frac{2A}{l}\int_0^t\sin\omega t_0\,\mathrm{d}t_0\cdot l = \frac{A}{\omega}(1 - \cos\omega t)</span> ……（15 分）</p>
 </div>
 
 ## 参考公式
@@ -188,7 +187,7 @@ l, &amp; n = 0\\
 <dd>
 <p><span class="tex-math">\nu</span> 阶 Bessel 方程：<span class="tex-math">x^2y'' + xy' + \left(x^2-\nu^2\right)y = 0</span>；<span class="tex-math">\nu</span> 阶 Bessel 函数： <span class="tex-math tex-display">J_\nu(x) = \sum_{k=0}^{+\infty}\frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}\left(\frac{x}{2}\right)^{2k+\nu};\qquad
 \text{Bessel 函数的母函数：}\ e^{\frac{x}{2}\left(\zeta-\zeta^{-1}\right)} = \sum_{n=-\infty}^{+\infty}J_n(x)\zeta^n</span> Bessel 函数在三类边界条件下的模平方： <span class="tex-math tex-display">N_{\nu 1n}^2 = \frac{a^2}{2}J_{\nu+1}^2(\omega_{1n}a),\qquad
-N_{\nu 2n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2}\right]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu 3n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\right]J_\nu^2(\omega_{3n}a)\quad\text{（原文如此）}</span></p>
+N_{\nu 2n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2}\right]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu 3n}^2 = \frac{1}{2}\left[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\right]J_\nu^2(\omega_{3n}a)</span> <span class="exam-errata">（勘误：括号内第二项分母 <span class="tex-math">\omega_{2n}^2</span> 应为 <span class="tex-math">\omega_{3n}^2</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

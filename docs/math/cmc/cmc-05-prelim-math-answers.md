@@ -6,7 +6,7 @@ title: "第 5 届全国大学生数学竞赛初赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-05-prelim-math) / **答案** / [试题+答案](/math/cmc/cmc-05-prelim-math-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-prelim-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-prelim-math/cmc-05-prelim-math.tex)
+[试题](/math/cmc/cmc-05-prelim-math) / **答案** / [试题+答案](/math/cmc/cmc-05-prelim-math-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-05-prelim-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-05-prelim-math/cmc-05-prelim-math.tex)
 
 </div>
 
@@ -28,7 +28,7 @@ title: "第 5 届全国大学生数学竞赛初赛（数学类）试卷参考解
 ## 三、（本题 15 分）
 
 <div class="exam-body" v-pre>
-<p>(1) 由条件 <span class="tex-math">0&lt;x_2=f(x_1)&lt;x_1</span>，归纳可证得 <span class="tex-math">0&lt;x_{n+1}&lt;x_n</span>，于是 <span class="tex-math">\{x_n\}</span> 有极限，设为 <span class="tex-math">x_0</span>. 由 <span class="tex-math">f</span> 的连续性及 <span class="tex-math">x_{n+1}=f(x_n)</span>，得 <span class="tex-math">x_0=f(x_0)</span>. 又因为当 <span class="tex-math">x&gt;0</span> 时，<span class="tex-math">f(x)&gt;x</span>（原文如此），所以只有 <span class="tex-math">x_0=0</span>，即 <span class="tex-math">\lim\limits_{n\to\infty}x_n=0</span>.</p>
+<p>(1) 由条件 <span class="tex-math">0&lt;x_2=f(x_1)&lt;x_1</span>，归纳可证得 <span class="tex-math">0&lt;x_{n+1}&lt;x_n</span>，于是 <span class="tex-math">\{x_n\}</span> 有极限，设为 <span class="tex-math">x_0</span>. 由 <span class="tex-math">f</span> 的连续性及 <span class="tex-math">x_{n+1}=f(x_n)</span>，得 <span class="tex-math">x_0=f(x_0)</span>. 又因为当 <span class="tex-math">x&gt;0</span> 时，<span class="tex-math">f(x)&gt;x</span><span class="exam-errata">（勘误：应为 <span class="tex-math">f(x)&lt;x</span>）</span>，所以只有 <span class="tex-math">x_0=0</span>，即 <span class="tex-math">\lim\limits_{n\to\infty}x_n=0</span>.</p>
 <p>(2) 由 Stolz 定理和 L’Hospital 法则， <span class="tex-math tex-display">\begin{align*}
   \lim_{n\to\infty}nx_n
   &amp;=\lim_{n\to\infty}\frac{n}{1/x_n}=\lim_{n\to\infty}\frac{1}{1/x_{n+1}-1/x_n}\\

@@ -6,7 +6,7 @@ title: "2025 年春季学期热力学与统计物理（A）期中试卷及参考
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2025-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（114 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2025-spring-midterm/2025-spring-midterm.tex)
+[试题](/physics/thermodynamics-statistical-physics/2025-spring-midterm) / [答案](/physics/thermodynamics-statistical-physics/2025-spring-midterm-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2025-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2025-spring-midterm/2025-spring-midterm.tex)
 
 </div>
 
@@ -19,7 +19,7 @@ title: "2025 年春季学期热力学与统计物理（A）期中试卷及参考
 <dt><span>1.</span></dt>
 <dd>
 <p>利用热力学系统的稳定性条件，证明达到热力学平衡态后 <span class="tex-math">\left(\frac{\partial S}{\partial T}\right)_L&gt;0</span> 以及 <span class="tex-math">\left(\frac{\partial f}{\partial L}\right)_T&gt;0</span>。</p>
-<p><strong>【解答】</strong> 把系统分为相同的两个部分，<span class="tex-math">U_1=U_2=U/2</span>，<span class="tex-math">S_1=S_2=S/2</span>，<span class="tex-math">L_1=L_2=L/2</span>，这两部分达到平衡时满足 <span class="tex-math tex-display">dU_i=TdS_i+fdL_i\qquad\qquad i=1,2</span> 由稳定性条件，保持 <span class="tex-math">S,L</span> 不变时，系统达到稳定平衡态，<span class="tex-math">U</span> 极小。假设 <span class="tex-math">S_1</span> 变为 <span class="tex-math">S_1+\Delta S</span>，<span class="tex-math">L_1</span> 变为 <span class="tex-math">L_1+\Delta L</span>，那么 <span class="tex-math">S_2,L_2</span> 相应变为 <span class="tex-math">S_2-\Delta S</span>，<span class="tex-math">L_2-\Delta S</span>（原文如此）。系统总能量改变为 <span class="tex-math tex-display">\begin{align*}
+<p><strong>【解答】</strong> 把系统分为相同的两个部分，<span class="tex-math">U_1=U_2=U/2</span>，<span class="tex-math">S_1=S_2=S/2</span>，<span class="tex-math">L_1=L_2=L/2</span>，这两部分达到平衡时满足 <span class="tex-math tex-display">dU_i=TdS_i+fdL_i\qquad\qquad i=1,2</span> 由稳定性条件，保持 <span class="tex-math">S,L</span> 不变时，系统达到稳定平衡态，<span class="tex-math">U</span> 极小。假设 <span class="tex-math">S_1</span> 变为 <span class="tex-math">S_1+\Delta S</span>，<span class="tex-math">L_1</span> 变为 <span class="tex-math">L_1+\Delta L</span>，那么 <span class="tex-math">S_2,L_2</span> 相应变为 <span class="tex-math">S_2-\Delta S</span>，<span class="tex-math">L_2-\Delta S</span><span class="exam-errata">（勘误：应为 <span class="tex-math">L_2-\Delta L</span>）</span>。系统总能量改变为 <span class="tex-math tex-display">\begin{align*}
 \Delta U&amp;=\frac12\Big[\frac{\partial^2U_1}{\partial S_1^2}+\frac{\partial^2U_2}{\partial S_2^2}\Big]\Delta S^2+\frac12\Big[\frac{\partial^2U_1}{\partial L_1^2}+\frac{\partial^2U_2}{\partial L_2^2}\Big]\Delta L^2\\
 &amp;\quad+\Big[\frac{\partial^2U_1}{\partial S_1\partial L_1}+\frac{\partial^2U_2}{\partial S_2\partial L_2}\Big]\Delta L\Delta S\\
 &amp;=\frac{\partial^2U}{\partial S^2}\Delta S^2+\frac{\partial^2U}{\partial L^2}\Delta L^2+2\frac{\partial^2U}{\partial L\partial S}\Delta L\Delta S
@@ -148,7 +148,7 @@ p_W&amp;=\frac{8T_W}{3V_W-1}-\frac{3}{V_W^2}=4T_W-3
 <dt><span>4.</span></dt>
 <dd>
 <p>在非常靠近临界点时，可以用热力学方法求出 vdW 流体的气液边界线的斜率为 4。利用上小题结果，是否可以把 Widom 线看成是气液边界线的延续？</p>
-<p><strong>【解答】</strong> 临界点下点变线（原文如此）经过临界点，斜率为 4；临界点以上的 Widom 线也经过临界点，斜率也是 4。因此 Widom 线可以看成是相变线的延续。</p>
+<p><strong>【解答】</strong> 临界点下相变线经过临界点，斜率为 4；临界点以上的 Widom 线也经过临界点，斜率也是 4。因此 Widom 线可以看成是相变线的延续。</p>
 </dd>
 </dl>
 </dd>

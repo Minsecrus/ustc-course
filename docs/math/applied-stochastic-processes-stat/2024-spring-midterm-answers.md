@@ -6,7 +6,7 @@ title: "2024 年春季学期实用随机过程期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2024-spring-midterm) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2024-spring-midterm-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2024-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2024-spring-midterm/2024-spring-midterm.tex)
+[试题](/math/applied-stochastic-processes-stat/2024-spring-midterm) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2024-spring-midterm-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2024-spring-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2024-spring-midterm/2024-spring-midterm.tex)
 
 </div>
 
@@ -31,11 +31,11 @@ title: "2024 年春季学期实用随机过程期中试卷参考解答"
 <p>服务时间 <span class="tex-math">G</span> 的密度为 <span class="tex-math tex-display">g(x) = \begin{cases}
       \dfrac{1}{2}, &amp; 1 &lt; x &lt; 3, \\[6pt]
       0, &amp; \text{其他}.
-    \end{cases}</span> 其分布函数为（原文如此） <span class="tex-math tex-display">G(x) = \begin{cases}
+    \end{cases}</span> 其分布函数为<span class="exam-errata">（勘误：下式中 <span class="tex-math">0</span> 与 <span class="tex-math">1</span> 写反且区间右端点 <span class="tex-math">2</span> 应为 <span class="tex-math">3</span>，正确为 <span class="tex-math">G(x)=0\ (x&lt;1),\ (x-1)/2\ (1\le x\le 3),\ 1\ (x&gt;3)</span>）</span> <span class="tex-math tex-display">G(x) = \begin{cases}
       1, &amp; x &lt; 1, \\[4pt]
       \dfrac{x-1}{2}, &amp; 1 \le x \le 2, \\[6pt]
       0, &amp; x &gt; 2.
-    \end{cases}</span> 则服务时间的生存函数为（原文如此） <span class="tex-math tex-display">\bar{G}(x) = 1 - G(x) = \begin{cases}
+    \end{cases}</span> 则服务时间的生存函数为<span class="exam-errata">（勘误：下式中 <span class="tex-math">0</span> 与 <span class="tex-math">1</span> 写反且区间右端点 <span class="tex-math">2</span> 应为 <span class="tex-math">3</span>，正确为 <span class="tex-math">\bar{G}(x)=1\ (x&lt;1),\ (3-x)/2\ (1\le x\le 3),\ 0\ (x&gt;3)</span>）</span> <span class="tex-math tex-display">\bar{G}(x) = 1 - G(x) = \begin{cases}
       0, &amp; x &lt; 1, \\[4pt]
       \dfrac{3-x}{2}, &amp; 1 \le x \le 2, \\[6pt]
       1, &amp; x &gt; 2.
@@ -125,7 +125,7 @@ title: "2024 年春季学期实用随机过程期中试卷参考解答"
 <dt><span>ii.</span></dt>
 <dd>
 <p><span class="tex-math">x \le s &lt; t+x</span> 时，</p>
-<p><span class="tex-math">A(t+x) &gt; s</span> 就说明在时刻 <span class="tex-math">t+s</span>（原文如此）距离上一次更新的时间间隔大于 <span class="tex-math">s</span>，也就大于 <span class="tex-math">x</span>，所以 <span class="tex-math">(t, t+x)</span> 时间段内不可能发生更新，这就说明 <span class="tex-math">t</span> 时刻距离下一次更新的时间间隔大于 <span class="tex-math">x</span>，即 <span class="tex-math">Y(t) &gt; x</span> 必然发生， <span class="tex-math tex-display">\mathrm{P}(Y(t) &gt; x \mid A(t+x) &gt; s) = 1.</span></p>
+<p><span class="tex-math">A(t+x) &gt; s</span> 就说明在时刻 <span class="tex-math">t+s</span><span class="exam-errata">（勘误：应为 <span class="tex-math">t+x</span>）</span>距离上一次更新的时间间隔大于 <span class="tex-math">s</span>，也就大于 <span class="tex-math">x</span>，所以 <span class="tex-math">(t, t+x)</span> 时间段内不可能发生更新，这就说明 <span class="tex-math">t</span> 时刻距离下一次更新的时间间隔大于 <span class="tex-math">x</span>，即 <span class="tex-math">Y(t) &gt; x</span> 必然发生， <span class="tex-math tex-display">\mathrm{P}(Y(t) &gt; x \mid A(t+x) &gt; s) = 1.</span></p>
 </dd>
 </dl>
 <p><strong>RK</strong>：更新间隔服从参数为 <span class="tex-math">\lambda</span> 的指数分布的更新过程事实上就是参数为 <span class="tex-math">\lambda</span> 的 Poisson 过程.</p>
@@ -140,15 +140,15 @@ title: "2024 年春季学期实用随机过程期中试卷参考解答"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>花样“121”给花样“212”提供了花样“21”，并注意到“21”没有重叠，因此（原文如此） <span class="tex-math tex-display">\mathbb{E}[N_{212 \mid 121}] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{21}] = 21 - 6 = 15.</span> 类似的，花样“212”给花样“121”提供了花样“12”，并注意到“12”没有重叠，因此（原文如此） <span class="tex-math tex-display">\mathbb{E}[N_{121 \mid 212}] = \mathbb{E}[N_{121}] - \mathbb{E}[N_{12}] = 14 - 6 = 8.</span></p>
+<p>花样“121”给花样“212”提供了花样“21”，并注意到“21”没有重叠，因此<span class="exam-errata">（勘误：下式将 <span class="tex-math">\mathbb{E}[N_{212}]=14</span> 误代入为 <span class="tex-math">21</span>，应得 <span class="tex-math">14-6=8</span>）</span> <span class="tex-math tex-display">\mathbb{E}[N_{212 \mid 121}] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{21}] = 21 - 6 = 15.</span> 类似的，花样“212”给花样“121”提供了花样“12”，并注意到“12”没有重叠，因此<span class="exam-errata">（勘误：下式将 <span class="tex-math">\mathbb{E}[N_{121}]=21</span> 误代入为 <span class="tex-math">14</span>，应得 <span class="tex-math">21-6=15</span>）</span> <span class="tex-math tex-display">\mathbb{E}[N_{121 \mid 212}] = \mathbb{E}[N_{121}] - \mathbb{E}[N_{12}] = 14 - 6 = 8.</span></p>
 </dd>
 <dt><span>(3)+(4)</span></dt>
 <dd>
 <p>设 <span class="tex-math">P_A = P(\text{花样“121”于花样“212”之前发生})</span>，<span class="tex-math">M = \min(N_{121}, N_{212})</span>. 对花样“121”是否于花样“212”之前发生取条件，有 <span class="tex-math tex-display">\begin{align*}
     \mathbb{E}[N_{121}] &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121} - M] \\
-    &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121} - M \mid \text{花样“121”于花样“212”之前发生}](1 - P_A) \quad\text{（原文如此）} \\
+    &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121} - M \mid \text{花样“121”于花样“212”之前发生}](1 - P_A) \\
     &amp;= \mathbb{E}[M] + \mathbb{E}[N_{121 \mid 212}](1 - P_A).
-\end{align*}</span> 类似的， <span class="tex-math tex-display">\mathbb{E}[N_{212}] = \mathbb{E}[M] + \mathbb{E}[N_{212 \mid 121}]\,P_A.</span> 最后（原文如此） <span class="tex-math tex-display">P_A = \frac{\mathbb{E}[N_{212}] + \mathbb{E}[N_{121 \mid 212}] - \mathbb{E}[N_{121}]}{\mathbb{E}[N_{212 \mid 121}] + \mathbb{E}[N_{121 \mid 212}]} = \frac{1}{23},</span> <span class="tex-math tex-display">\mathbb{E}[M] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{212 \mid 121}]\,P_A = \frac{307}{23}.</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：上式第二行条件应为“花样‘212’于花样‘121’之前发生”（与系数 <span class="tex-math">1-P_A</span> 对应））</span> 类似的， <span class="tex-math tex-display">\mathbb{E}[N_{212}] = \mathbb{E}[M] + \mathbb{E}[N_{212 \mid 121}]\,P_A.</span> 最后<span class="exam-errata">（勘误：因前步 <span class="tex-math">\mathbb{E}[N_{212\mid 121}]</span> 与 <span class="tex-math">\mathbb{E}[N_{121\mid 212}]</span> 数值互换，此处正确结果应为 <span class="tex-math">P_A = 8/23</span>，<span class="tex-math">\mathbb{E}[M] = 258/23</span>）</span> <span class="tex-math tex-display">P_A = \frac{\mathbb{E}[N_{212}] + \mathbb{E}[N_{121 \mid 212}] - \mathbb{E}[N_{121}]}{\mathbb{E}[N_{212 \mid 121}] + \mathbb{E}[N_{121 \mid 212}]} = \frac{1}{23},</span> <span class="tex-math tex-display">\mathbb{E}[M] = \mathbb{E}[N_{212}] - \mathbb{E}[N_{212 \mid 121}]\,P_A = \frac{307}{23}.</span></p>
 </dd>
 </dl>
 </dd>

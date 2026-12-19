@@ -6,7 +6,7 @@ title: "2020 年春季学期数学分析 B2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2020-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2020-spring-final-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-final/2020-spring-final.tex)
+[试题](/math/mathematical-analysis-b2/2020-spring-final) / **答案** / [试题+答案](/math/mathematical-analysis-b2/2020-spring-final-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2020-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2020 年春季学期数学分析 B2 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p><strong>参考答案：</strong>按变上限公式求导，注意被积函数是二元函数 <span class="tex-math">f(\xi,\eta)</span>，因此 <span class="tex-math tex-display">\frac{\mathrm df}{\mathrm d\alpha}=\frac{\mathrm df}{\mathrm d\xi}\frac{\mathrm d\xi}{\alpha}+\frac{\mathrm df}{\mathrm d\eta}\frac{\mathrm d\eta}{\alpha}</span> （原文如此，即 <span class="tex-math">\dfrac{\mathrm df}{\mathrm d\alpha}=\dfrac{\partial f}{\partial\xi}\dfrac{\mathrm d\xi}{\mathrm d\alpha}+\dfrac{\partial f}{\partial\eta}\dfrac{\mathrm d\eta}{\mathrm d\alpha}</span>。）</p>
+<p><strong>参考答案：</strong>按变上限公式求导，注意被积函数是二元函数 <span class="tex-math">f(\xi,\eta)</span>，因此 <span class="tex-math tex-display">\frac{\mathrm df}{\mathrm d\alpha}=\frac{\mathrm df}{\mathrm d\xi}\frac{\mathrm d\xi}{\alpha}+\frac{\mathrm df}{\mathrm d\eta}\frac{\mathrm d\eta}{\alpha}</span> <span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{\mathrm df}{\mathrm d\alpha}=\dfrac{\partial f}{\partial\xi}\dfrac{\mathrm d\xi}{\mathrm d\alpha}+\dfrac{\partial f}{\partial\eta}\dfrac{\mathrm d\eta}{\mathrm d\alpha}</span>）</span></p>
 <p><strong>补充说明</strong>按此写出结果：令 <span class="tex-math">g(x,\alpha)=f(x+\alpha,x-\alpha)</span>，则 <span class="tex-math">g_\alpha=f_1-f_2</span> 连续，由含参变量积分的求导公式 <span class="tex-math tex-display">\begin{aligned}
 F'(\alpha)={}&amp;-\sin\alpha\,f(\cos\alpha+\alpha,\cos\alpha-\alpha)-\cos\alpha\,f(\sin\alpha+\alpha,\sin\alpha-\alpha)\\
 &amp;+\int_{\sin\alpha}^{\cos\alpha}\big[f_1(x+\alpha,x-\alpha)-f_2(x+\alpha,x-\alpha)\big]\,\mathrm{d}x,
@@ -22,7 +22,7 @@ F'(\alpha)={}&amp;-\sin\alpha\,f(\cos\alpha+\alpha,\cos\alpha-\alpha)-\cos\alpha
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p><span class="tex-math tex-display">\int_0^8\,\mathrm{d}z\iint_{x^2+y^2=2z}(x^2+y^2)\,\mathrm{d}x\,\mathrm{d}y=\int_0^8\,\mathrm{d}z\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{\sqrt{2z}}r^3\,\mathrm{d}r=\frac{1024\pi}3</span> （原文如此，二重积分区域应为 <span class="tex-math">x^2+y^2\le2z</span>。）</p>
+<p><span class="tex-math tex-display">\int_0^8\,\mathrm{d}z\iint_{x^2+y^2=2z}(x^2+y^2)\,\mathrm{d}x\,\mathrm{d}y=\int_0^8\,\mathrm{d}z\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{\sqrt{2z}}r^3\,\mathrm{d}r=\frac{1024\pi}3</span> <span class="exam-errata">（勘误：二重积分区域应为 <span class="tex-math">x^2+y^2\le2z</span>）</span></p>
 </dd>
 <dt><span>三、</span></dt>
 <dd>
@@ -38,14 +38,14 @@ F'(\alpha)={}&amp;-\sin\alpha\,f(\cos\alpha+\alpha,\cos\alpha-\alpha)-\cos\alpha
 </dd>
 <dt><span>五、</span></dt>
 <dd>
-<p>加盖和底并利用 Gauss 公式 <span class="tex-math">S=\Sigma+S_++S_-</span> <span class="tex-math tex-display">\int_Sx\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y=9\pi</span> <span class="tex-math tex-display">\int_{S_-}=0,\quad\int_{S_+}x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y=\int_{x^2+y^2=1}3\,\mathrm{d}x\,\mathrm{d}y=3\pi</span> （原文如此，最后的积分区域应为 <span class="tex-math">x^2+y^2\le1</span>。）所以 <span class="tex-math">I=6\pi</span>。或用其它方法。</p>
+<p>加盖和底并利用 Gauss 公式 <span class="tex-math">S=\Sigma+S_++S_-</span> <span class="tex-math tex-display">\int_Sx\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y=9\pi</span> <span class="tex-math tex-display">\int_{S_-}=0,\quad\int_{S_+}x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y=\int_{x^2+y^2=1}3\,\mathrm{d}x\,\mathrm{d}y=3\pi</span> <span class="exam-errata">（勘误：最后的积分区域应为 <span class="tex-math">x^2+y^2\le1</span>）</span>所以 <span class="tex-math">I=6\pi</span>。或用其它方法。</p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>
-<p>利用奇偶性 <span class="tex-math">b_n=0</span> <span class="tex-math tex-display">a_0=1,\ a_n=\frac1\pi\int_{\frac\pi2}^{\frac\pi2}\cos nx\,\mathrm{d}x=\frac2{n\pi}\sin\frac{n\pi}2=\begin{cases}0, &amp; n=2k\\[1mm]\frac{2(-1)^k}{(2k+1)\pi} &amp; n=2k+1\end{cases}</span> （原文如此，积分下限应为 <span class="tex-math">-\frac\pi2</span>。） <span class="tex-math tex-display">\frac12+\sum_{k=0}^{\infty}\frac{2(-1)^k}{(2k+1)\pi}\cos(2k+1)x=\begin{cases}1 &amp; |x|&lt;\frac\pi2\\[1mm]0 &amp; \frac\pi2&lt;|x|\le\pi\\[1mm]\frac12 &amp; x=\pm\frac\pi2\end{cases}</span></p>
+<p>利用奇偶性 <span class="tex-math">b_n=0</span> <span class="tex-math tex-display">a_0=1,\ a_n=\frac1\pi\int_{\frac\pi2}^{\frac\pi2}\cos nx\,\mathrm{d}x=\frac2{n\pi}\sin\frac{n\pi}2=\begin{cases}0, &amp; n=2k\\[1mm]\frac{2(-1)^k}{(2k+1)\pi} &amp; n=2k+1\end{cases}</span> <span class="exam-errata">（勘误：积分下限应为 <span class="tex-math">-\frac\pi2</span>）</span> <span class="tex-math tex-display">\frac12+\sum_{k=0}^{\infty}\frac{2(-1)^k}{(2k+1)\pi}\cos(2k+1)x=\begin{cases}1 &amp; |x|&lt;\frac\pi2\\[1mm]0 &amp; \frac\pi2&lt;|x|\le\pi\\[1mm]\frac12 &amp; x=\pm\frac\pi2\end{cases}</span></p>
 </dd>
 <dt><span>（2）</span></dt>
 <dd>
@@ -55,7 +55,7 @@ F'(\alpha)={}&amp;-\sin\alpha\,f(\cos\alpha+\alpha,\cos\alpha-\alpha)-\cos\alpha
 </dd>
 <dt><span>七、</span></dt>
 <dd>
-<p>根据相切条件 <span class="tex-math tex-display">(F'_x,F'_y,F'_z)=t(G'_x,G'_y,G'_z)</span> 推得 <span class="tex-math tex-display">yz=t\frac{2x}{a^2},\ xz=t\frac{2y}{b^2},\ xy=t\frac{2z}{c^2},</span> 两边分别乘以 <span class="tex-math">x,y,z</span> 得 <span class="tex-math tex-display">\lambda=t\frac{x^2}{a^2}=t\frac{y^2}{b^2}=t\frac{z^2}{c^2},</span> 相加得 <span class="tex-math">3\lambda=t</span>，因此切点（第一象限） <span class="tex-math tex-display">x_0=\frac a{\sqrt3},\ y_0=\frac b{\sqrt3},\ z_0=\frac c{\sqrt3},</span> 代入第一个方程得 <span class="tex-math tex-display">\lambda=x_0y_0z_0=\frac{abc}{3\sqrt3}</span> （原文如此：乘以 <span class="tex-math">x,y,z</span> 后应为 <span class="tex-math">\lambda=2t\frac{x^2}{a^2}=2t\frac{y^2}{b^2}=2t\frac{z^2}{c^2}</span>，相加得 <span class="tex-math">3\lambda=2t</span>；漏写的因子 2 不影响切点与结果。）</p>
+<p>根据相切条件 <span class="tex-math tex-display">(F'_x,F'_y,F'_z)=t(G'_x,G'_y,G'_z)</span> 推得 <span class="tex-math tex-display">yz=t\frac{2x}{a^2},\ xz=t\frac{2y}{b^2},\ xy=t\frac{2z}{c^2},</span> 两边分别乘以 <span class="tex-math">x,y,z</span> 得 <span class="tex-math tex-display">\lambda=t\frac{x^2}{a^2}=t\frac{y^2}{b^2}=t\frac{z^2}{c^2},</span> 相加得 <span class="tex-math">3\lambda=t</span>，因此切点（第一象限） <span class="tex-math tex-display">x_0=\frac a{\sqrt3},\ y_0=\frac b{\sqrt3},\ z_0=\frac c{\sqrt3},</span> 代入第一个方程得 <span class="tex-math tex-display">\lambda=x_0y_0z_0=\frac{abc}{3\sqrt3}</span> <span class="exam-errata">（勘误：乘以 <span class="tex-math">x,y,z</span> 后应为 <span class="tex-math">\lambda=2t\frac{x^2}{a^2}=2t\frac{y^2}{b^2}=2t\frac{z^2}{c^2}</span>，相加得 <span class="tex-math">3\lambda=2t</span>；漏写的因子 2 不影响切点与结果）</span></p>
 </dd>
 <dt><span>八、</span></dt>
 <dd>

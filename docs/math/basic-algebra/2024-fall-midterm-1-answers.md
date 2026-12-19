@@ -6,7 +6,7 @@ title: "2024 年秋季学期代数学基础期中试卷（第一套）参考解�
 
 <div class="exam-links">
 
-[试题](/math/basic-algebra/2024-fall-midterm-1) / **答案** / [试题+答案](/math/basic-algebra/2024-fall-midterm-1-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2024-fall-midterm-1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2024-fall-midterm-1/2024-fall-midterm-1.tex)
+[试题](/math/basic-algebra/2024-fall-midterm-1) / **答案** / [试题+答案](/math/basic-algebra/2024-fall-midterm-1-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2024-fall-midterm-1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2024-fall-midterm-1/2024-fall-midterm-1.tex)
 
 </div>
 
@@ -105,7 +105,7 @@ title: "2024 年秋季学期代数学基础期中试卷（第一套）参考解�
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>由带余除法，存在 <span class="tex-math">q, r \in \mathbb{Z}</span> 且 <span class="tex-math">0 \le r &lt; d_0</span> 使得 <span class="tex-math">h = d_0 q + r</span>，则 <span class="tex-math tex-display">a^h \equiv (a^{d_0})^q \cdot a^r \equiv a^r \pmod m</span> （注：原件手写此处将 <span class="tex-math">(a^{d_0})^q</span> 笔误作 <span class="tex-math">(a^{q_0})^d</span>）。于是 <span class="tex-math tex-display">m \mid (a^h - 1) \iff a^h \equiv 1 \pmod m \iff a^r \equiv 1 \pmod m \iff r = 0 \iff d_0 \mid h.</span> <em>评分标准：</em>“<span class="tex-math">\Leftarrow</span>”与“<span class="tex-math">\Rightarrow</span>”分别为 <span class="tex-math">3</span> 分与 <span class="tex-math">2</span> 分，不分先后。</p>
+<p>由带余除法，存在 <span class="tex-math">q, r \in \mathbb{Z}</span> 且 <span class="tex-math">0 \le r &lt; d_0</span> 使得 <span class="tex-math">h = d_0 q + r</span>，则 <span class="tex-math tex-display">a^h \equiv (a^{d_0})^q \cdot a^r \equiv a^r \pmod m</span> <span class="exam-errata">（勘误：原件手写此处将 <span class="tex-math">(a^{d_0})^q</span> 笔误作 <span class="tex-math">(a^{q_0})^d</span>）</span>于是 <span class="tex-math tex-display">m \mid (a^h - 1) \iff a^h \equiv 1 \pmod m \iff a^r \equiv 1 \pmod m \iff r = 0 \iff d_0 \mid h.</span> <em>评分标准：</em>“<span class="tex-math">\Leftarrow</span>”与“<span class="tex-math">\Rightarrow</span>”分别为 <span class="tex-math">3</span> 分与 <span class="tex-math">2</span> 分，不分先后。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -144,7 +144,7 @@ title: "2024 年秋季学期代数学基础期中试卷（第一套）参考解�
   \underbrace{S_3,\; \{\mathrm{Id}\}}_{1\text{分}},\;
   \underbrace{\{(1\;2\;3), \mathrm{Id}\}}_{2\text{分}}.
 \end{align*}</span> <em>评分标准补充：</em>平凡的不写倒扣，没有 <span class="tex-math">0.5</span> 档位。</p>
-<p><em>编者注：</em>原件手写此处将 <span class="tex-math">3</span> 阶子群（即交错群 <span class="tex-math">A_3 = \langle (1\;2\;3) \rangle</span>）误写为 <span class="tex-math">\{(1\;2\;3), \mathrm{Id}\}</span>（遗漏了元素 <span class="tex-math">(1\;3\;2)</span>，原文如此），完整应为 <span class="tex-math">\{(1\;2\;3), (1\;3\;2), \mathrm{Id}\}</span>。</p>
+<p><span class="exam-errata">（勘误：原件手写此处将 <span class="tex-math">3</span> 阶子群（即交错群 <span class="tex-math">A_3 = \langle (1\;2\;3) \rangle</span>）误写为 <span class="tex-math">\{(1\;2\;3), \mathrm{Id}\}</span>（遗漏元素 <span class="tex-math">(1\;3\;2)</span>），完整应为 <span class="tex-math">\{(1\;2\;3), (1\;3\;2), \mathrm{Id}\}</span>）</span></p>
 </dd>
 </dl>
 </div>

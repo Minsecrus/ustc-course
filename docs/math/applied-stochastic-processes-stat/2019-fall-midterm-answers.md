@@ -6,7 +6,7 @@ title: "2019 年秋季学期实用随机过程期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2019-fall-midterm) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2019-fall-midterm-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2019-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2019-fall-midterm/2019-fall-midterm.tex)
+[试题](/math/applied-stochastic-processes-stat/2019-fall-midterm) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2019-fall-midterm-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2019-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2019-fall-midterm/2019-fall-midterm.tex)
 
 </div>
 
@@ -21,7 +21,7 @@ title: "2019 年秋季学期实用随机过程期中试卷参考解答"
 \end{align*}</span> 由此有 <span class="tex-math">E_{1,m} = \dfrac{1}{m+1}</span>，进而计算得 <span class="tex-math tex-display">\begin{align*}
   E_{2,m} &amp;= \frac{2}{m+2}\left(1 + \frac{1}{m+1}\right) = \frac{2}{m+1}, \\
   E_{3,m} &amp;= \frac{3}{m+3}\left(1 + \frac{2}{m+1}\right) = \frac{3}{m+1}.
-\end{align*}</span> （注：原稿 <span class="tex-math">E_{3,m}</span> 括号内笔误作 <span class="tex-math">\frac{2}{m+2}</span>，此处按前式更正为 <span class="tex-math">\frac{2}{m+1}</span>。） 猜想： <span class="tex-math tex-display">E_{n,m} = \frac{n}{m+1}. \tag*{\text{（10 分）}}</span> 由数学归纳法证之。 （16 分）</p>
+\end{align*}</span> <span class="exam-note">（注：原稿 <span class="tex-math">E_{3,m}</span> 括号内笔误作 <span class="tex-math">\frac{2}{m+2}</span>，此处按前式更正为 <span class="tex-math">\frac{2}{m+1}</span>。）</span> 猜想： <span class="tex-math tex-display">E_{n,m} = \frac{n}{m+1}. \tag*{\text{（10 分）}}</span> 由数学归纳法证之。 （16 分）</p>
 <p><strong>解法二（Sol 2）：</strong>给 <span class="tex-math">n</span> 个红球编号 <span class="tex-math">1, 2, \dots, n</span>。令 <span class="tex-math tex-display">I_k = \begin{cases}
     1, &amp; \text{红球}\, k \,\text{在所有黑球之前}, \\
     0, &amp; \text{otherwise},

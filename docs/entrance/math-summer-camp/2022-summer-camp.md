@@ -6,7 +6,7 @@ title: "2022 年数学学院保研夏令营试卷"
 
 <div class="exam-links">
 
-[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-summer-camp/pdf/2022-summer-camp.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-summer-camp/latex/2022-summer-camp/2022-summer-camp.tex)
+[下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-summer-camp/pdf/2022-summer-camp.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-summer-camp/latex/2022-summer-camp/2022-summer-camp.tex)
 
 </div>
 
@@ -130,7 +130,7 @@ Q : sl_n \times sl_n &amp;\to \mathbb{R} \\
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（10 分）设 <span class="tex-math">A \in [0, 1]</span>（原文如此）满足 <span class="tex-math tex-display">1 = m_*(A) + m_*([0, 1] \setminus A).</span> 其中 <span class="tex-math">m_*</span> 表示 Lebesgue 外测度。求证：<span class="tex-math">A</span> 可测。</p>
+<p>（10 分）设 <span class="tex-math">A \in [0, 1]</span><span class="exam-errata">（勘误：应为 <span class="tex-math">A \subseteq [0, 1]</span>）</span> 满足 <span class="tex-math tex-display">1 = m_*(A) + m_*([0, 1] \setminus A).</span> 其中 <span class="tex-math">m_*</span> 表示 Lebesgue 外测度。求证：<span class="tex-math">A</span> 可测。</p>
 <p>（提示一种可行的思路：考虑找到一个开集 <span class="tex-math">O</span>，和一个紧集 <span class="tex-math">K</span>，使得 <span class="tex-math">K \subset A \subset O</span>，而且 <span class="tex-math">O - K</span> 的测度可以任意小。这两个集合分别利用 <span class="tex-math">A</span> 和 <span class="tex-math">[0, 1] \setminus A</span> 的外测度定义找到。）</p>
 </dd>
 <dt><span>7.</span></dt>

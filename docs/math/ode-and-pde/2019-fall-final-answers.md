@@ -6,7 +6,7 @@ title: "2019 年秋季学期微分方程 I 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/ode-and-pde/2019-fall-final) / **答案** / [试题+答案](/math/ode-and-pde/2019-fall-final-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2019-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2019-fall-final/2019-fall-final.tex)
+[试题](/math/ode-and-pde/2019-fall-final) / **答案** / [试题+答案](/math/ode-and-pde/2019-fall-final-with-answers) · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2019-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 
@@ -71,7 +71,7 @@ title: "2019 年秋季学期微分方程 I 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>1、</span></dt>
 <dd>
-<p>（原参考解答此处标题为“题一解答”（原文如此），实为本大题第 1 小题。）</p>
+<p><span class="exam-note">（注：原参考解答此处标题为“题一解答”，实为本大题第 1 小题）</span></p>
 <p>[1，5分] 令 <span class="tex-math tex-display">u(t,x) = T(t)X(x),</span> 由方程得 <span class="tex-math tex-display">\frac{T''}{a^2 T} = \frac{X''}{X} = -\lambda,</span> 对应固有值问题为 <span class="tex-math tex-display">\begin{cases}
     X'' + \lambda X = 0, \\
     X(0) = X(l) = 0.

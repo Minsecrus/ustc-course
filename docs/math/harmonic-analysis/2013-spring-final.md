@@ -6,7 +6,7 @@ title: "2013 年春季学期调和分析期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（37 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2013-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2013-spring-final/2013-spring-final.tex)
+[下载 PDF（36 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2013-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2013-spring-final/2013-spring-final.tex)
 
 </div>
 
@@ -30,7 +30,7 @@ title: "2013 年春季学期调和分析期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f \in L^p(\mathbb{R})</span>，<span class="tex-math">1 &lt; p &lt; \infty</span>。证明：<span class="tex-math">H(Hf)) = -f</span> a.e.（原文如此）</p>
+<p>设 <span class="tex-math">f \in L^p(\mathbb{R})</span>，<span class="tex-math">1 &lt; p &lt; \infty</span>。证明：<span class="tex-math">H(Hf) = -f</span> a.e.</p>
 </dd>
 </dl>
 </div>

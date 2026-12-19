@@ -6,7 +6,7 @@ title: "2014 年春季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2014-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2014-spring-midterm/2014-spring-midterm.tex)
+[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2014-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2014-spring-midterm/2014-spring-midterm.tex)
 
 </div>
 
@@ -44,7 +44,7 @@ title: "2014 年春季学期线性代数 B1 期中试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>三维空间中，向量 <span class="tex-math">\bm{a}, \bm{b}, \bm{c}</span> 共面的充要条件（原文如此） <span class="tex-math">\bm{a} + \bm{b},\, \bm{b} + \bm{c},\, \bm{c} + \bm{a}</span> 为共面。</p>
+<p>三维空间中，向量 <span class="tex-math">\bm{a}, \bm{b}, \bm{c}</span> 共面的充要条件 <span class="tex-math">\bm{a} + \bm{b},\, \bm{b} + \bm{c},\, \bm{c} + \bm{a}</span> 为共面<span class="exam-errata">（勘误：原句语序有误，应为“共面的充要条件是 <span class="tex-math">\bm{a}+\bm{b},\,\bm{b}+\bm{c},\,\bm{c}+\bm{a}</span> 共面”）</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2019 年春季学期复分析期中试卷（李皓昭班）"
 
 <div class="exam-links">
 
-[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-lhz.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-lhz/2019-spring-midterm-lhz.tex)
+[下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-lhz.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-lhz/2019-spring-midterm-lhz.tex)
 
 </div>
 
@@ -23,7 +23,7 @@ title: "2019 年春季学期复分析期中试卷（李皓昭班）"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\int_{|z|=2a} \frac{\mathrm{e}^z}{z^2+a^2},\quad a &gt; 0.\quad\text{（原文如此）}</span></p>
+<p><span class="tex-math">\displaystyle\int_{|z|=2a} \frac{\mathrm{e}^z}{z^2+a^2},\quad a &gt; 0.</span><span class="exam-errata">（勘误：原文漏写 <span class="tex-math">\mathrm{d}z</span>）</span></p>
 </dd>
 </dl>
 </dd>
@@ -41,7 +41,7 @@ title: "2019 年春季学期复分析期中试卷（李皓昭班）"
 </dd>
 <dt><span>五、</span></dt>
 <dd>
-<p>（10 分）叙述 Schwarz 引理，并利用它证明如下结论：若 <span class="tex-math">f</span> 是单位圆盘 <span class="tex-math">\mathbb{D}</span> 上的全纯函数（原文如此），<span class="tex-math">z_0 \in \mathbb{D}</span>，则成立 <span class="tex-math tex-display">\left|\frac{f(z) - f(z_0)}{1 - \overline{f(z_0)}f(z)}\right| \leq \left|\frac{z - z_0}{1 - \bar{z}_0 z}\right|.</span></p>
+<p>（10 分）叙述 Schwarz 引理，并利用它证明如下结论：若 <span class="tex-math">f</span> 是单位圆盘 <span class="tex-math">\mathbb{D}</span> 上的全纯函数<span class="exam-errata">（勘误：漏条件 <span class="tex-math">f(\mathbb{D})\subseteq\mathbb{D}</span>（即 <span class="tex-math">|f(z)|&lt;1</span> 或 <span class="tex-math">|f(z)|\le 1</span>））</span>，<span class="tex-math">z_0 \in \mathbb{D}</span>，则成立 <span class="tex-math tex-display">\left|\frac{f(z) - f(z_0)}{1 - \overline{f(z_0)}f(z)}\right| \leq \left|\frac{z - z_0}{1 - \bar{z}_0 z}\right|.</span></p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>
@@ -63,7 +63,7 @@ title: "2019 年春季学期复分析期中试卷（李皓昭班）"
 </dd>
 <dt><span>八、</span></dt>
 <dd>
-<p>（10 分）设 <span class="tex-math">0 &lt; a_1 &lt; a_2 &lt; \cdots &lt; a_n</span>（原文如此），证明：</p>
+<p>（10 分）设 <span class="tex-math">0 &lt; a_1 &lt; a_2 &lt; \cdots &lt; a_n</span><span class="exam-errata">（勘误：原卷漏写 <span class="tex-math">a_0</span>，应为 <span class="tex-math">0 &lt; a_0 &lt; a_1 &lt; a_2 &lt; \cdots &lt; a_n</span>）</span>，证明：</p>
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>

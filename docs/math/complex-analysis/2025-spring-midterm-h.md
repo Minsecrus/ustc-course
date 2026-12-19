@@ -6,14 +6,14 @@ title: "2025 年春季学期复分析（H）期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2025-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2025-spring-midterm-h/2025-spring-midterm-h.tex)
+[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2025-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2025-spring-midterm-h/2025-spring-midterm-h.tex)
 
 </div>
 
 ## 一、
 
 <div class="exam-body" v-pre>
-<p>给定光滑的实值函数 <span class="tex-math">f : \mathbb{R}\to \mathbb{R}</span>，构造整函数 <span class="tex-math">\tilde{f}</span> 使得 <span class="tex-math">\tilde{f}|_{\mathbb{R}} = f</span>。（原文如此）</p>
+<p>给定光滑的实值函数 <span class="tex-math">f : \mathbb{R}\to \mathbb{R}</span>，构造整函数 <span class="tex-math">\tilde{f}</span> 使得 <span class="tex-math">\tilde{f}|_{\mathbb{R}} = f</span>。<span class="exam-errata">（勘误：仅光滑而无实解析条件时一般不存在此类整函数，回忆版条件疑有误）</span></p>
 </div>
 
 ## 二、

@@ -6,7 +6,7 @@ title: "2019 年春季学期复分析（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-h/2019-spring-midterm-h.tex)
+[下载 PDF（46 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2019-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2019-spring-midterm-h/2019-spring-midterm-h.tex)
 
 </div>
 
@@ -14,15 +14,15 @@ title: "2019 年春季学期复分析（H）期中试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>(10 pionts)（原文如此） Recall by definition we have <span class="tex-math tex-display">\begin{align*}
+<p>(10 points) Recall by definition we have <span class="tex-math tex-display">\begin{align*}
 \mathrm{d}z &amp;= \mathrm{d}x + \mathrm{i}\mathrm{d}y \\
 \mathrm{d}\bar{z} &amp;= \mathrm{d}x - \mathrm{i}\mathrm{d}y
 \end{align*}</span> Given a smooth function <span class="tex-math">f(x, y)</span> in two variables, we now define <span class="tex-math tex-display">\begin{align*}
 \partial f &amp;= \frac{\mathrm{d}f}{\mathrm{d}z}\mathrm{d}z &amp;
 \partial(f\mathrm{d}z + g\mathrm{d}\bar{z}) &amp;= \frac{\mathrm{d}g}{\mathrm{d}z}\mathrm{d}z \wedge \mathrm{d}\bar{z} \\
 \bar{\partial} f &amp;= \frac{\mathrm{d}f}{\mathrm{d}\bar{z}}\mathrm{d}\bar{z} &amp;
-\bar{\partial}(f\mathrm{d}z + g\mathrm{d}\bar{z}) &amp;= \frac{\mathrm{d}g}{\mathrm{d}\bar{z}}\mathrm{d}\bar{z} \wedge \mathrm{d}z\quad\text{（原文如此）}
-\end{align*}</span></p>
+\bar{\partial}(f\mathrm{d}z + g\mathrm{d}\bar{z}) &amp;= \frac{\mathrm{d}g}{\mathrm{d}\bar{z}}\mathrm{d}\bar{z} \wedge \mathrm{d}z
+\end{align*}</span> <span class="exam-errata">（勘误：末式分子中的 <span class="tex-math">g</span> 应为 <span class="tex-math">f</span>（即 <span class="tex-math">\frac{\partial f}{\partial \bar{z}}\mathrm{d}\bar{z}\wedge\mathrm{d}z</span>））</span></p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>

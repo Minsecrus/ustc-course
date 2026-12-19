@@ -6,7 +6,7 @@ title: "2022 年春季学期线性代数 B1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2022-spring-final) / [答案](/math/linear-algebra-b1/2022-spring-final-answers) / **试题+答案** · [下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2022-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2022-spring-final/2022-spring-final.tex)
+[试题](/math/linear-algebra-b1/2022-spring-final) / [答案](/math/linear-algebra-b1/2022-spring-final-answers) / **试题+答案** · [下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2022-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -53,7 +53,7 @@ title: "2022 年春季学期线性代数 B1 期末试卷及参考解答"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 与 <span class="tex-math">B</span> 都是阶 <span class="tex-math">n</span> 方阵（原文如此）且 <span class="tex-math">A</span> 可逆，则 <span class="tex-math">AB</span> 与 <span class="tex-math">BA</span> 相似。</p>
+<p>设 <span class="tex-math">A</span> 与 <span class="tex-math">B</span> 都是 <span class="tex-math">n</span> 阶方阵且 <span class="tex-math">A</span> 可逆，则 <span class="tex-math">AB</span> 与 <span class="tex-math">BA</span> 相似。</p>
 <p><strong>【解答】</strong> （暂无对应参考解答。）</p>
 </dd>
 <dt><span>2.</span></dt>

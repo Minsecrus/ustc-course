@@ -6,7 +6,7 @@ title: "2026 年秋季学期数学分析 A1 期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-a1/2026-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-a1/2026-fall-midterm-with-answers) · [下载 PDF（47 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2026-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2026-fall-midterm/2026-fall-midterm.tex)
+**试题** / [答案](/math/mathematical-analysis-a1/2026-fall-midterm-answers) / [试题+答案](/math/mathematical-analysis-a1/2026-fall-midterm-with-answers) · [下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2026-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2026-fall-midterm/2026-fall-midterm.tex)
 
 </div>
 
@@ -59,7 +59,7 @@ title: "2026 年秋季学期数学分析 A1 期中试卷"
 </dd>
 <dt><span>（2）</span></dt>
 <dd>
-<p>证明 <span class="tex-math">\min\limits_{x\in[0,1]}G(x)=\dfrac{M+m}{2}</span>（原文如此）.</p>
+<p>证明 <span class="tex-math">\min\limits_{x\in[0,1]}G(x)=\dfrac{M+m}{2}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{M-m}{2}</span>）</span>.</p>
 </dd>
 </dl>
 </dd>
@@ -83,7 +83,7 @@ title: "2026 年秋季学期数学分析 A1 期中试卷"
 </dd>
 <dt><span>10.</span></dt>
 <dd>
-<p>对于任意的 <span class="tex-math">x\in(0,1)</span> <span class="tex-math tex-display">\lim_{y\to0}\frac{f(x+y)+f(x-y)-2f(y)}{y}\quad\text{（原文如此）}</span> 总存在. 求证：任给 <span class="tex-math">0&lt;a&lt;b&lt;1</span>，在 <span class="tex-math">(a,b)</span> 上总有一点可导.</p>
+<p>对于任意的 <span class="tex-math">x\in(0,1)</span> <span class="tex-math tex-display">\lim_{y\to0}\frac{f(x+y)+f(x-y)-2f(y)}{y}</span> <span class="exam-errata">（勘误：分子中 <span class="tex-math">-2f(y)</span> 应为 <span class="tex-math">-2f(x)</span>）</span>总存在. 求证：任给 <span class="tex-math">0&lt;a&lt;b&lt;1</span>，在 <span class="tex-math">(a,b)</span> 上总有一点可导.</p>
 </dd>
 </dl>
 </div>

@@ -6,7 +6,7 @@ title: "2008 年春季学期原子物理学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2008-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2008-spring-final/2008-spring-final.tex)
+[下载 PDF（123 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2008-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2008-spring-final/2008-spring-final.tex)
 
 </div>
 
@@ -94,7 +94,7 @@ title: "2008 年春季学期原子物理学期末试卷"
 </dd>
 <dt><span>13.</span></dt>
 <dd>
-<p>氢原子的 <span class="tex-math">2p_{3/2}</span> 态的平均寿命为 <span class="tex-math">1.6\times10^{-19}</span>（原文如此）秒，该能级的自然宽度为</p>
+<p>氢原子的 <span class="tex-math">2p_{3/2}</span> 态的平均寿命为 <span class="tex-math">1.6\times10^{-19}</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">1.6\times10^{-9}</span> 秒（按此得选项 (B)））</span>秒，该能级的自然宽度为</p>
 <p>(A) 0.23 eV (B) <span class="tex-math">4.1\times10^{-7}</span> eV (C) <span class="tex-math">5.8\times10^{-16}</span> eV (D) 13.6 eV</p>
 </dd>
 <dt><span>14.</span></dt>
@@ -182,7 +182,7 @@ title: "2008 年春季学期原子物理学期末试卷"
 </dd>
 <dt><span>24.</span></dt>
 <dd>
-<p>Stern-Gelach（原文如此）实验中，他们成功观察到银原子束在不均匀磁场中的偏转，并且</p>
+<p>Stern-Gerlach 实验中，他们成功观察到银原子束在不均匀磁场中的偏转，并且</p>
 <p>(A) 由于银原子磁矩减小，观测到一个偏转束</p>
 <p>(B) 由于银原子磁矩有两个分量，观测到两个偏转束</p>
 <p>(C) 观测到 3 个偏转束，分别由中性原子、正离子、负离子形成</p>

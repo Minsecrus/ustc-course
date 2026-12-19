@@ -6,7 +6,7 @@ title: "2010 年春季学期概率论与数理统计期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2010-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2010-spring-final/2010-spring-final.tex)
+[下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2010-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2010-spring-final/2010-spring-final.tex)
 
 </div>
 
@@ -24,7 +24,7 @@ title: "2010 年春季学期概率论与数理统计期末试卷"
 </dd>
 <dt><span>（3）</span></dt>
 <dd>
-<p>设随机变量 <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 相互独立分别服从参数为 <span class="tex-math">\mu</span> 和 <span class="tex-math">\lambda</span> 的 Possion（原文如此）分布，则 <span class="tex-math">P(X=k\,|\,X+Y=n)=</span><span class="blank"></span>，即在给定 <span class="tex-math">X+Y=n</span> 的条件下，<span class="tex-math">X</span> 的条件分布为<span class="blank"></span>。</p>
+<p>设随机变量 <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 相互独立分别服从参数为 <span class="tex-math">\mu</span> 和 <span class="tex-math">\lambda</span> 的 Poisson 分布，则 <span class="tex-math">P(X=k\,|\,X+Y=n)=</span><span class="blank"></span>，即在给定 <span class="tex-math">X+Y=n</span> 的条件下，<span class="tex-math">X</span> 的条件分布为<span class="blank"></span>。</p>
 </dd>
 <dt><span>（4）</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2024 年秋季学期数学分析 B3 期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2024-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b3/2024-fall-final-with-answers) · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2024-fall-final/2024-fall-final.tex)
+[试题](/math/mathematical-analysis-b3/2024-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b3/2024-fall-final-with-answers) · [下载 PDF（115 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2024-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2024-fall-final/2024-fall-final.tex)
 
 </div>
 
@@ -42,7 +42,7 @@ title: "2024 年秋季学期数学分析 B3 期末试卷（A 卷）参考解答"
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>先构造一个 <span class="tex-math">(0,1)</span> 的开子集 <span class="tex-math">A</span>，想法来自于 Cantor 集的构造：取 <span class="tex-math">\{t_i=8^{-i}\}_{i=1}^{\infty}</span>，那么 <span class="tex-math">\sum_{i=1}^{\infty}2^it_i=\frac13&lt;\frac12</span>。易见如下可数个 <span class="tex-math">(0,1)</span> 中的开区间 <span class="tex-math tex-display">\left(\frac{2j+1}{2^i}-t_i,\ \frac{2j+1}{2^i}+t_i\right),\quad j=0,1,2,\ldots,2^i-1,\quad i=1,2,\ldots\tag{1}</span> 两两不交，且它们的长度之和小于 <span class="tex-math">\frac12</span>，记上述开区间的并集为 <span class="tex-math">A</span>。（原文如此：<span class="tex-math">j</span> 的范围应为 <span class="tex-math">0\le j\le 2^{i-1}-1</span>，区间才都落在 <span class="tex-math">(0,1)</span> 中且长度之和为 <span class="tex-math">\sum_i 2^it_i=\frac13</span>；又如 <span class="tex-math">i=1</span> 与 <span class="tex-math">i=3</span>、<span class="tex-math">j=1</span> 的两个区间都含 <span class="tex-math">\frac38</span> 附近的点，故这些区间并非两两不交，但下面的论证只用到长度之和小于 <span class="tex-math">\frac12</span>。）</p>
+<p>先构造一个 <span class="tex-math">(0,1)</span> 的开子集 <span class="tex-math">A</span>，想法来自于 Cantor 集的构造：取 <span class="tex-math">\{t_i=8^{-i}\}_{i=1}^{\infty}</span>，那么 <span class="tex-math">\sum_{i=1}^{\infty}2^it_i=\frac13&lt;\frac12</span>。易见如下可数个 <span class="tex-math">(0,1)</span> 中的开区间 <span class="tex-math tex-display">\left(\frac{2j+1}{2^i}-t_i,\ \frac{2j+1}{2^i}+t_i\right),\quad j=0,1,2,\ldots,2^i-1,\quad i=1,2,\ldots\tag{1}</span> 两两不交，且它们的长度之和小于 <span class="tex-math">\frac12</span>，记上述开区间的并集为 <span class="tex-math">A</span>。<span class="exam-errata">（勘误：<span class="tex-math">j</span> 的范围应为 <span class="tex-math">0\le j\le 2^{i-1}-1</span>，区间才都落在 <span class="tex-math">(0,1)</span> 中且长度之和为 <span class="tex-math">\sum_i 2^it_i=\frac13</span>；又如 <span class="tex-math">i=1</span> 与 <span class="tex-math">i=3</span>、<span class="tex-math">j=1</span> 的两个区间都含 <span class="tex-math">\frac38</span> 附近的点，故这些区间并非两两不交，但下面的论证只用到长度之和小于 <span class="tex-math">\frac12</span>）</span></p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
@@ -111,7 +111,7 @@ title: "2024 年秋季学期数学分析 B3 期末试卷（A 卷）参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>记 <span class="tex-math">S_{\pm}=\{X\in S:\det X=\pm1\}</span>，那么 <span class="tex-math">S_{\pm}</span> 都非空（2 分）。由于行列式函数 <span class="tex-math">\det:S\to\mathbb R</span> 连续， <span class="tex-math tex-display">S_-=(\det)^{-1}(-1.5,\,-0.5),\qquad S_+=(\det)^{-1}(0,5,\,1.5)</span> （原文如此，应为 <span class="tex-math">(0.5,\,1.5)</span>）都是 <span class="tex-math">S</span> 的非空不交开子集（2 分）。因此 <span class="tex-math">S</span> 不连通（2 分）。</p>
+<p>记 <span class="tex-math">S_{\pm}=\{X\in S:\det X=\pm1\}</span>，那么 <span class="tex-math">S_{\pm}</span> 都非空（2 分）。由于行列式函数 <span class="tex-math">\det:S\to\mathbb R</span> 连续， <span class="tex-math tex-display">S_-=(\det)^{-1}(-1.5,\,-0.5),\qquad S_+=(\det)^{-1}(0,5,\,1.5)</span> <span class="exam-errata">（勘误：上式原文作 <span class="tex-math">(0,5,\,1.5)</span>，应为 <span class="tex-math">(0.5,\,1.5)</span>）</span>都是 <span class="tex-math">S</span> 的非空不交开子集（2 分）。因此 <span class="tex-math">S</span> 不连通（2 分）。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -131,7 +131,7 @@ title: "2024 年秋季学期数学分析 B3 期末试卷（A 卷）参考解答"
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p>若能证明 <span class="tex-math">\mathrm{SO}(2)</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维 <span class="tex-math">C^1</span> 曲面，那么 <span class="tex-math">f|_{\mathrm{SO}(2)}</span> 为常值 <span class="tex-math">2</span>，从而第 3 步中的极小值点都不是严格的。由于 <span class="tex-math">\mathrm O(2)=\{A\in\mathbb M_2:AA^T=I_2\}</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维曲面。任取 <span class="tex-math">A\in\mathrm{SO}(2)\subset\mathrm O(2)</span>，存在 <span class="tex-math">4</span> 维开球 <span class="tex-math">B_\delta(A)</span> 使得 <span class="tex-math">B_\delta(A)\cap\mathrm O(2)</span> 可以表达成 <span class="tex-math">1</span> 维开集上的 <span class="tex-math">C^1</span> 映射的图像。当 <span class="tex-math">0&lt;\delta\ll1</span> 时，由 <span class="tex-math">\det</span> 的连续性，<span class="tex-math">B_\delta(A)\cap\mathrm O(2)</span> 中的矩阵的行列式等于 <span class="tex-math">1</span>，从而 <span class="tex-math">B_\delta(A)\cap\mathrm O(2)\subset\mathrm{SO}(\mathrm n)</span>（原文如此，应为 <span class="tex-math">\mathrm{SO}(2)</span>）。即证 <span class="tex-math">\mathrm{SO}(2)</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维子流形。事实上，<span class="tex-math">\mathrm O(2)</span> 恰好有两个相同维数的连通分支：<span class="tex-math">\mathrm{SO}(2)</span> 和 <span class="tex-math">\mathrm{NO}(2)=\{A\in\mathrm O(2):\det A=-1\}</span>。</p>
+<p>若能证明 <span class="tex-math">\mathrm{SO}(2)</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维 <span class="tex-math">C^1</span> 曲面，那么 <span class="tex-math">f|_{\mathrm{SO}(2)}</span> 为常值 <span class="tex-math">2</span>，从而第 3 步中的极小值点都不是严格的。由于 <span class="tex-math">\mathrm O(2)=\{A\in\mathbb M_2:AA^T=I_2\}</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维曲面。任取 <span class="tex-math">A\in\mathrm{SO}(2)\subset\mathrm O(2)</span>，存在 <span class="tex-math">4</span> 维开球 <span class="tex-math">B_\delta(A)</span> 使得 <span class="tex-math">B_\delta(A)\cap\mathrm O(2)</span> 可以表达成 <span class="tex-math">1</span> 维开集上的 <span class="tex-math">C^1</span> 映射的图像。当 <span class="tex-math">0&lt;\delta\ll1</span> 时，由 <span class="tex-math">\det</span> 的连续性，<span class="tex-math">B_\delta(A)\cap\mathrm O(2)</span> 中的矩阵的行列式等于 <span class="tex-math">1</span>，从而 <span class="tex-math">B_\delta(A)\cap\mathrm O(2)\subset\mathrm{SO}(\mathrm n)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\mathrm{SO}(2)</span>）</span>。即证 <span class="tex-math">\mathrm{SO}(2)</span> 是 <span class="tex-math">\mathbb M_2</span> 的 <span class="tex-math">1</span> 维子流形。事实上，<span class="tex-math">\mathrm O(2)</span> 恰好有两个相同维数的连通分支：<span class="tex-math">\mathrm{SO}(2)</span> 和 <span class="tex-math">\mathrm{NO}(2)=\{A\in\mathrm O(2):\det A=-1\}</span>。</p>
 </dd>
 </dl>
 </dd>

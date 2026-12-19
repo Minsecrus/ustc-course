@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程（A）期末试卷及参考解答
 
 <div class="exam-links">
 
-[试题](/math/equations-of-mathematical-physics/2020-spring-final-a) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-a-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-a/2020-spring-final-a.tex)
+[试题](/math/equations-of-mathematical-physics/2020-spring-final-a) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-a-answers) / **试题+答案** · [下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final-a/2020-spring-final-a.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ u &amp;= \frac{1}{5}\left(\sin 3(x+y) + 4(x+y)^2 + 4c\right) + \frac{1}{5}\left(
 ## 二、（12 分）
 
 <div class="exam-body" v-pre>
-<p>考虑如下形式的一阶线性方程：考虑如下形式的一阶线性方程：（原文如此） <span class="tex-math tex-display">\frac{\partial u}{\partial x} - y\frac{\partial u}{\partial y} = f(x,y)</span></p>
+<p>考虑如下形式的一阶线性方程： <span class="tex-math tex-display">\frac{\partial u}{\partial x} - y\frac{\partial u}{\partial y} = f(x,y)</span></p>
 <dl class="exam-list">
 <dt><span>1)</span></dt>
 <dd>
@@ -48,7 +48,7 @@ u &amp;= \frac{1}{5}\left(\sin 3(x+y) + 4(x+y)^2 + 4c\right) + \frac{1}{5}\left(
 y'' + \lambda y = 0,\quad (0 &lt; x &lt; 20) \\
 y(0) = 0,\quad y'(20) = 0.
 \end{cases}</span></p>
-<p><strong>【解答】</strong> 直接讨论或根据 Strum-Liouville（原文如此）定理，固有值 <span class="tex-math">\lambda &gt; 0</span>，故可令 <span class="tex-math">\lambda = \omega^2</span>，代入方程得到 <span class="tex-math tex-display">y(x) = A\cos\omega x + B\sin\omega x \tag*{（6分）}</span> 由 <span class="tex-math">y(0) = 0</span>，得出 <span class="tex-math">A = 0</span>，因此 <span class="tex-math">y(x) = B\sin\omega x</span>。再由另一边界条件 <span class="tex-math">y'(20) = B\omega\cos 20\omega = 0</span>，得出 <span class="tex-math">\cos 20\omega = 0</span>，即 <span class="tex-math tex-display">20\omega = n\pi + \frac{\pi}{2} \Longrightarrow \omega_n = \frac{n\pi + \frac{\pi}{2}}{20},\quad n = 0, 1, 2, \dots</span> <span class="tex-math tex-display">\text{固有值：}\lambda_n = \left(\frac{n\pi + \frac{\pi}{2}}{20}\right)^2,\qquad \text{固有函数：}y_n(x) = \sin\frac{n\pi + \frac{\pi}{2}}{20}x \tag*{（12分）}</span></p>
+<p><strong>【解答】</strong> 直接讨论或根据 Sturm-Liouville 定理，固有值 <span class="tex-math">\lambda &gt; 0</span>，故可令 <span class="tex-math">\lambda = \omega^2</span>，代入方程得到 <span class="tex-math tex-display">y(x) = A\cos\omega x + B\sin\omega x \tag*{（6分）}</span> 由 <span class="tex-math">y(0) = 0</span>，得出 <span class="tex-math">A = 0</span>，因此 <span class="tex-math">y(x) = B\sin\omega x</span>。再由另一边界条件 <span class="tex-math">y'(20) = B\omega\cos 20\omega = 0</span>，得出 <span class="tex-math">\cos 20\omega = 0</span>，即 <span class="tex-math tex-display">20\omega = n\pi + \frac{\pi}{2} \Longrightarrow \omega_n = \frac{n\pi + \frac{\pi}{2}}{20},\quad n = 0, 1, 2, \dots</span> <span class="tex-math tex-display">\text{固有值：}\lambda_n = \left(\frac{n\pi + \frac{\pi}{2}}{20}\right)^2,\qquad \text{固有函数：}y_n(x) = \sin\frac{n\pi + \frac{\pi}{2}}{20}x \tag*{（12分）}</span></p>
 </div>
 
 ## 四、（14 分）
@@ -83,7 +83,7 @@ u\big|_{t=0} = u_1 + R^2 - x^2 - y^2,
 <p>当 <span class="tex-math">u_1 = 1</span> 时，求解上述定解问题。</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> (1) 由于 <span class="tex-math">z</span> 方向无限长并且定解条件只与 <span class="tex-math">r</span> 有关，故借助柱坐标方程化为： <span class="tex-math tex-display">u_t = a^2\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial u}{\partial r}\right)\right]</span> 作分离变量，令 <span class="tex-math">u = T(t)H(r)</span>，得到 <span class="tex-math tex-display">\frac{T'}{a^2 T} = \frac{H'' + \frac{1}{r}H'}{H} = -\lambda</span> 结合边界条件，得零阶 Bessel 方程国有值（原文如此）问题： <span class="tex-math tex-display">\begin{cases}
+<p><strong>【解答】</strong> (1) 由于 <span class="tex-math">z</span> 方向无限长并且定解条件只与 <span class="tex-math">r</span> 有关，故借助柱坐标方程化为： <span class="tex-math tex-display">u_t = a^2\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial u}{\partial r}\right)\right]</span> 作分离变量，令 <span class="tex-math">u = T(t)H(r)</span>，得到 <span class="tex-math tex-display">\frac{T'}{a^2 T} = \frac{H'' + \frac{1}{r}H'}{H} = -\lambda</span> 结合边界条件，得零阶 Bessel 方程固有值问题： <span class="tex-math tex-display">\begin{cases}
 r^2 H'' + r H' + \lambda r^2 H = 0 \\
 H(0)\ \text{有界},\quad H(R) = 0
 \end{cases}</span> 和方程 <span class="tex-math tex-display">T' + \lambda a^2 T = 0.</span> 解固有值问题得到：固有值：<span class="tex-math">\lambda_n = \omega_n^2</span>，固有函数 <span class="tex-math">J_0(\omega_n r)</span>，而 <span class="tex-math">\omega_n</span> 是 <span class="tex-math">J_0(\omega R) = 0</span> 的第 <span class="tex-math">n</span> 个正根。相应地：<span class="tex-math">T_n(t) = \mathrm{e}^{-a^2\omega_n^2 t}</span>。设 <span class="tex-math tex-display">u(t,r) = \sum_{n=1}^{+\infty} C_n \mathrm{e}^{-a^2\omega_n^2 t} J_0(\omega_n r) \tag*{（7分）}</span> 再由初值条件： <span class="tex-math tex-display">u\big|_{t=0} = \sum_{n=1}^{+\infty} C_n J_0(\omega_n r) = R^2 - r^2</span> 根据 Bessel 函数系数确定公式 <span class="tex-math tex-display">\begin{align*}
@@ -124,7 +124,7 @@ A_n 2^n &amp;= \frac{2n+1}{2}\int_0^\pi f(\theta) P_n(\cos\theta)\sin\theta\,\ma
         &amp;= 2\int_{\cos\alpha}^1 (2n+1) P_n(x)\,\mathrm{d}x
          = 2\int_{\cos\alpha}^1 \left(P'_{n+1}(x) - P'_{n-1}(x)\right)\,\mathrm{d}x \\
         &amp;= 2\left(P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)\right),
-\end{align*}</span> 即 <span class="tex-math tex-display">A_n = \frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}},\quad n \ge 1</span> 因此 <span class="tex-math tex-display">u(r,\theta) = 2(1-\cos\alpha) + \sum_{n=1}^{+\infty} \left[\frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}}\right] r^n P_n(\cos\theta). \tag*{（14分，原文如此）}</span></p>
+\end{align*}</span> 即 <span class="tex-math tex-display">A_n = \frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}},\quad n \ge 1</span> 因此 <span class="tex-math tex-display">u(r,\theta) = 2(1-\cos\alpha) + \sum_{n=1}^{+\infty} \left[\frac{P_{n-1}(\cos\alpha) - P_{n+1}(\cos\alpha)}{2^{n-1}}\right] r^n P_n(\cos\theta). \tag*{（14分）}</span> <span class="exam-note">（注：原解答此处分值标注为 14 分，与大题总分 12 分不符）</span></p>
 </div>
 
 ## 七、（12 分）
@@ -140,7 +140,7 @@ u\big|_{t=0} = \delta(x-2) + 3\mathrm{e}^{-x^2}.
 \end{cases}</span> 解得： <span class="tex-math tex-display">\widehat{u} = \widehat{\varphi}(\lambda)\mathrm{e}^{(-\lambda^2 + 20\mathrm{i}\lambda + 1)t}. \tag*{（5分）}</span> 因此 <span class="tex-math tex-display">\begin{align*}
 u(t,x) &amp;= \frac{1}{2\pi}\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\mathrm{e}^{(-\lambda^2 + 20\mathrm{i}\lambda + 1)t}\mathrm{e}^{\mathrm{i}\lambda x}\,\mathrm{d}\lambda \\
        &amp;= \mathrm{e}^t \times \frac{1}{2\pi}\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\mathrm{e}^{-\lambda^2 t}\mathrm{e}^{\mathrm{i}\lambda(x+20t)}\,\mathrm{d}\lambda
-\end{align*}</span> 记 <span class="tex-math">h(x) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\mathrm{e}^{-\lambda^2 t}\mathrm{e}^{\mathrm{i}\lambda x}\,\mathrm{d}x</span>（原文如此），则由上式知：<span class="tex-math">u(t,x) = \mathrm{e}^t h(x+20t)</span>，而 <span class="tex-math tex-display">h(x) = F^{-1}\left[\widehat{\varphi}(\lambda)\mathrm{e}^{-\lambda^2 t}\right]
+\end{align*}</span> 记 <span class="tex-math">h(x) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} \widehat{\varphi}(\lambda)\mathrm{e}^{-\lambda^2 t}\mathrm{e}^{\mathrm{i}\lambda x}\,\mathrm{d}x</span><span class="exam-errata">（勘误：积分微元应为 <span class="tex-math">\mathrm{d}\lambda</span>）</span>，则由上式知：<span class="tex-math">u(t,x) = \mathrm{e}^t h(x+20t)</span>，而 <span class="tex-math tex-display">h(x) = F^{-1}\left[\widehat{\varphi}(\lambda)\mathrm{e}^{-\lambda^2 t}\right]
      = \varphi(x) * \frac{1}{2\sqrt{\pi t}}\exp\left\{-\frac{x^2}{4t}\right\}
      = \frac{1}{2\sqrt{\pi t}}\int_{-\infty}^{+\infty} \varphi(\xi)\exp\left\{-\frac{(x-\xi)^2}{4t}\right\}\,\mathrm{d}\xi</span> 而 <span class="tex-math tex-display">\delta(x-2) * \frac{1}{2\sqrt{\pi t}}\exp\left(-\frac{x^2}{4t}\right) = \frac{1}{2\sqrt{\pi t}}\exp\left(-\frac{(x-2)^2}{4t}\right)</span> <span class="tex-math tex-display">\mathrm{e}^{-x^2} * \frac{1}{2\sqrt{\pi t}}\exp\left\{-\frac{x^2}{4t}\right\} = \frac{1}{\sqrt{1+4t}}\mathrm{e}^{-\frac{1}{1+4t}x^2}</span> 这样 <span class="tex-math tex-display">u(t,x) = \mathrm{e}^t h(x+20t) = \frac{\mathrm{e}^t}{2\sqrt{\pi t}}\exp\left(-\frac{(x-2+20t)^2}{4t}\right) + \frac{3\mathrm{e}^t}{\sqrt{1+4t}}\mathrm{e}^{-\frac{1}{1+4t}(x+20t)^2} \tag*{（12分）}</span></p>
 </div>

@@ -6,7 +6,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2019-spring-final-answers) / [试题+答案](/math/linear-algebra-b1/2019-spring-final-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
+**试题** / [答案](/math/linear-algebra-b1/2019-spring-final-answers) / [试题+答案](/math/linear-algebra-b1/2019-spring-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -16,7 +16,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">\alpha_1, \alpha_2, \alpha_3</span> 是 <span class="tex-math">\mathbb{R}^3</span> 的一组基，则由基 <span class="tex-math">\alpha_1, \frac{1}{2}\alpha_2, \frac{1}{3}a_3</span>（原文如此）到 <span class="tex-math">\alpha_1 + \alpha_2, \alpha_2 + \alpha_3, \alpha_3 + \alpha_1</span> 的过渡矩阵为 <span class="tex-math">\underline{\hspace{2.5cm}}</span>．</p>
+<p>设 <span class="tex-math">\alpha_1, \alpha_2, \alpha_3</span> 是 <span class="tex-math">\mathbb{R}^3</span> 的一组基，则由基 <span class="tex-math">\alpha_1, \frac{1}{2}\alpha_2, \frac{1}{3}a_3</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">a_3</span>，应为 <span class="tex-math">\alpha_3</span>）</span>到 <span class="tex-math">\alpha_1 + \alpha_2, \alpha_2 + \alpha_3, \alpha_3 + \alpha_1</span> 的过渡矩阵为 <span class="tex-math">\underline{\hspace{2.5cm}}</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -85,7 +85,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设实二次型 <span class="tex-math">Q(x, y, z) = -2x^2 + y^2 + z^2 + 4xy + 4xz + 8xz</span>（原文如此，由解答知末项应为 <span class="tex-math">8yz</span>）．（18分）</p>
+<p>设实二次型 <span class="tex-math">Q(x, y, z) = -2x^2 + y^2 + z^2 + 4xy + 4xz + 8xz</span><span class="exam-errata">（勘误：由解答知末项应为 <span class="tex-math">8yz</span>）</span>．（18分）</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

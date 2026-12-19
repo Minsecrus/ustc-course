@@ -6,7 +6,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷及参�
 
 <div class="exam-links">
 
-[试题](/physics/intro-atomic-molecular-physics/2025-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / **试题+答案** · [下载 PDF（961 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
+[试题](/physics/intro-atomic-molecular-physics/2025-spring-final) / [答案](/physics/intro-atomic-molecular-physics/2025-spring-final-answers) / **试题+答案** · [下载 PDF（968 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/intro-atomic-molecular-physics/pdf/2025-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/intro-atomic-molecular-physics/latex/2025-spring-final/2025-spring-final.tex)
 
 </div>
 
@@ -14,9 +14,9 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷及参�
 <p><strong>物理常数：</strong>普朗克常数 <span class="tex-math">h=6.63\times10^{-34}\,\mathrm{J\cdot s}</span>；玻尔兹曼常数 <span class="tex-math">k_B=1.38\times10^{-23}\,\mathrm{J/K}</span>。</p>
 <p><strong>超精细结构 A、B 系数：</strong> <span class="tex-math tex-display">E=A\,\bm I\cdot\bm J+B\,\frac{3(\bm I\cdot\bm J)^2+\frac32(\bm I\cdot\bm J)-I(I+1)J(J+1)}{2I(2I-1)J(2J-1)}</span></p>
 <p><strong>Pauli 矩阵性质：</strong><span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+\bm i\bm\sigma\cdot(\bm A\times\bm B)</span></p>
-<p>对氢原子主量子数为 <span class="tex-math">n</span>，轨道量子数为 <span class="tex-math">L</span> 时， <span class="tex-math tex-display">\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^2}\frac{1}{a_0}\ \text{（原文如此）},\qquad
+<p>对氢原子主量子数为 <span class="tex-math">n</span>，轨道量子数为 <span class="tex-math">L</span> 时， <span class="tex-math tex-display">\left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^2}\frac{1}{a_0},\qquad
 \left\langle\frac{1}{r^2}\right\rangle_{n,L}=\frac{1}{n^3\left(L+\frac12\right)}\frac{1}{a_0^2},\qquad
-\left\langle\frac{1}{r^3}\right\rangle_{n,L}=\frac{1}{n^3L\left(L+\frac12\right)(L+1)}\frac{1}{a_0^3}</span> 这里 <span class="tex-math">a_0</span> 是玻尔半径。</p>
+\left\langle\frac{1}{r^3}\right\rangle_{n,L}=\frac{1}{n^3L\left(L+\frac12\right)(L+1)}\frac{1}{a_0^3}</span> <span class="exam-errata">（勘误：第一式左端应为 <span class="tex-math">\left\langle\frac{1}{r}\right\rangle_{n,L}</span>）</span> 这里 <span class="tex-math">a_0</span> 是玻尔半径。</p>
 <p><strong>Breit-Rabi 公式（忽略核磁矩）：</strong> <span class="tex-math tex-display">E_{F=I\pm1/2}=-\frac{\Delta E_{hfs}}{2(2I+1)}\pm\frac{\Delta E_{hfs}}{2}\left(1+\frac{4mx}{2I+1}+x^2\right)^{\frac12},</span> 这里，<span class="tex-math">x=\dfrac{g_J\mu_BB}{\Delta E_{hfs}}</span>。</p>
 <p><strong>Rb 原子参数：</strong><span class="tex-math">^{87}</span>Rb 核自旋 <span class="tex-math">I=3/2</span>。</p>
 <div class="center">
@@ -39,7 +39,7 @@ title: "2025 年春季学期现代原子与分子物理导论期末试卷及参�
 <p><strong>【解答】</strong> （b）<span class="tex-math">^{87}</span>Rb 原子 <span class="tex-math">5S_{1/2}</span> 态的超精细分裂没有超精细 B 系数贡献。（2 分）</p>
 <p>超精细 B 系数出现的条件是需要电子角动量和核子角动量量子数同时大于 <span class="tex-math">1/2</span>，而 Rb 原子基态的电子角动量只有 <span class="tex-math">1/2</span>，不满足上述条件。（2 分）</p>
 <p>（c）（6 分）根据试卷首页的超精细分裂表达式和图一，在只考虑 <span class="tex-math">^{87}</span>Rb 原子 <span class="tex-math">5P_{3/2}</span> 态的 <span class="tex-math">F=3</span>，<span class="tex-math">F=2</span> 和 <span class="tex-math">F=1</span> 态间的能级分裂情况下，用 <span class="tex-math">E_1</span> 和 <span class="tex-math">E_2</span> 表示 <span class="tex-math">5P_{3/2}</span> 态的超精细系数 <span class="tex-math">A</span> 和 <span class="tex-math">B</span>。</p>
-<p><strong>【解答】</strong> （c）由超级细（原文如此）能级分裂的表达式得： <span class="tex-math tex-display">\begin{align*}
+<p><strong>【解答】</strong> （c）由超精细能级分裂的表达式得： <span class="tex-math tex-display">\begin{align*}
 E_1&amp;=E_{F=3}-E_{F=2}=3A+B\quad\text{（2 分）}\\
 E_2&amp;=E_{F=2}-E_{F=1}=2A-B\quad\text{（2 分）}
 \end{align*}</span> 从而有： <span class="tex-math tex-display">A=\frac{E_1+E_2}{5}\quad\text{（1 分）},\qquad B=\frac{2E_1-3E_2}{5}\quad\text{（1 分）}</span></p>
@@ -104,9 +104,9 @@ E_{F=2,m_F=2}&amp;=\frac{3A}{4}+g_Jm_J\mu_BB=\frac{3A}{4}+\mu_BB
 <p>（b）（6 分）证明： <span class="tex-math tex-display">U=p^2e\Phi+e\Phi p^2-2(\bm\sigma\cdot\bm p)e\Phi(\bm\sigma\cdot\bm p)=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)</span></p>
 <p><strong>【解答】</strong> （b）根据 Pauli 矩阵的性质可得：<span class="tex-math">(\bm\sigma\cdot\bm p)^2=p^2</span>，这样可得： <span class="tex-math tex-display">\begin{align*}
 U&amp;=(\bm\sigma\cdot\bm p)^2e\Phi+e\Phi(\bm\sigma\cdot\bm p)^2-2(\bm\sigma\cdot\bm p)e\Phi(\bm\sigma\cdot\bm p)=[\bm\sigma\cdot\bm p,[\bm\sigma\cdot\bm p,e\Phi]]\quad\text{（3 分）}\\
-[\bm\sigma\cdot\bm p,e\Phi]&amp;=\bm\sigma\cdot[\bm p,e\Phi]=-ie\hbar\nabla\Phi\ \text{（原文如此）}=ie\hbar\bm\sigma\cdot\bm E\quad\text{（1 分）}\\
+[\bm\sigma\cdot\bm p,e\Phi]&amp;=\bm\sigma\cdot[\bm p,e\Phi]=-ie\hbar\nabla\Phi=ie\hbar\bm\sigma\cdot\bm E\quad\text{（1 分）}\\
 U&amp;=[\bm\sigma\cdot\bm p,ie\hbar\bm\sigma\cdot\bm E]=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]\quad\text{（1 分）}
-\end{align*}</span> 根据 Pauli 矩阵的另一个性质：<span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+i\bm\sigma\cdot(\bm A\times\bm B)</span>，可得： <span class="tex-math tex-display">U=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]=ie\hbar[\bm p,\bm E]+e\hbar\bm\sigma\cdot(\bm E\times\bm p-\bm p\times\bm E)\quad\text{（1 分）}</span> 代入 (a) 的结论有：<span class="tex-math">U=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)</span>（1 分）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第 2 行 <span class="tex-math">-ie\hbar\nabla\Phi</span> 漏写 <span class="tex-math">\bm\sigma\cdot</span>）</span> 根据 Pauli 矩阵的另一个性质：<span class="tex-math">(\bm\sigma\cdot\bm A)(\bm\sigma\cdot\bm B)=\bm A\cdot\bm B+i\bm\sigma\cdot(\bm A\times\bm B)</span>，可得： <span class="tex-math tex-display">U=ie\hbar[(\bm\sigma\cdot\bm p)(\bm\sigma\cdot\bm E)-(\bm\sigma\cdot\bm E)(\bm\sigma\cdot\bm p)]=ie\hbar[\bm p,\bm E]+e\hbar\bm\sigma\cdot(\bm E\times\bm p-\bm p\times\bm E)\quad\text{（1 分）}</span> 代入 (a) 的结论有：<span class="tex-math">U=e\hbar^2\nabla\cdot\bm E+2e\hbar\bm\sigma\cdot(\bm E\times\bm p)</span>（1 分）</p>
 <p>（c）（8 分）利用试卷首页给出的氢原子的波函数形式，计算对氢原子 <span class="tex-math">nP_{1/2}</span> 态 <span class="tex-math">U</span> 的期望值。</p>
 <p><strong>【解答】</strong> （c）根据 Maxwell 方程，对氢原子有： <span class="tex-math tex-display">\begin{align*}
 \nabla\cdot\bm E&amp;=\frac{\rho(e)}{\varepsilon_0}=\frac{e}{\varepsilon_0}\delta(\bm r)\quad\text{（2 分）}\\
@@ -124,8 +124,8 @@ U&amp;=[\bm\sigma\cdot\bm p,ie\hbar\bm\sigma\cdot\bm E]=ie\hbar[(\bm\sigma\cdot\
 </div>
 <p>(a)（4 分）请简要分析 <span class="tex-math">(6s6p)\,{}^1P_1</span> 能量比 <span class="tex-math">(6s6p)\,{}^3P_1</span> 高的原因。</p>
 <p><strong>【解答】</strong> （a）<span class="tex-math">(6s6p)\,{}^1P_1</span> 中电子处于自旋单态，这样，它电子的空间波函数需要满足电子交换对称；而 <span class="tex-math">(6s6p)\,{}^3P_1</span> 中电子处于自旋三重态，电子的空间波函数需要满足电子交换反对称。（2 分）</p>
-<p>空间波函数交换反对称的两个电子的距离要比交换对称的情况更远，这样，电子空间波函数交换反对称的态具有的库伦（原文如此）作用势能也要更低。（2 分）</p>
-<p>(b)（6 分）在实验中，通常先使用 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^1P_1</span> 跃迁作为冷却光实现第一极（原文如此）MOT（蓝 MOT）。然后再将磁光阱的激光频率切换到 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^3P_1</span> 跃迁附近，将第一级 MOT 转换为第二级 MOT（绿 MOT）。请简单分析这个操作先后顺序的原因。</p>
+<p>空间波函数交换反对称的两个电子的距离要比交换对称的情况更远，这样，电子空间波函数交换反对称的态具有的库仑作用势能也要更低。（2 分）</p>
+<p>(b)（6 分）在实验中，通常先使用 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^1P_1</span> 跃迁作为冷却光实现第一级 MOT（蓝 MOT）。然后再将磁光阱的激光频率切换到 <span class="tex-math">6s^2\,{}^1S_0\to(6s6p)\,{}^3P_1</span> 跃迁附近，将第一级 MOT 转换为第二级 MOT（绿 MOT）。请简单分析这个操作先后顺序的原因。</p>
 <p><strong>【解答】</strong> （b）基态到 <span class="tex-math">(6s6p)\,{}^1P_1</span> 态跃迁是被允许的偶极跃迁，跃迁速率相对较高，是个强跃迁，对原子有很好的减速效果，并可以俘获较多的原子。但由于其自然寿命较短，原子冷却的温度较高。（3 分）</p>
 <p>基态到 <span class="tex-math">(6s6p)\,{}^3P_1</span> 跃迁速率相对较低，是个弱跃迁，直接用于冷却热原子效率较低。但由于其自然寿命较长，在第一级磁光阱基础上，将冷却光切换到该跃迁附近，可以对被束缚的原子做进一步冷却。（3 分）</p>
 <p>(c)（5 分）请估算绿 MOT 中原子的激光冷却的多普勒极限温度。</p>

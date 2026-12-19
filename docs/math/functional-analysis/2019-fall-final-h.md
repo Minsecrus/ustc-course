@@ -6,7 +6,7 @@ title: "2019 年秋季学期泛函分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2019-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2019-fall-final-h/2019-fall-final-h.tex)
+[下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2019-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2019-fall-final-h/2019-fall-final-h.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2019 年秋季学期泛函分析（H）期末试卷"
 </dd>
 <dt><span>3、</span></dt>
 <dd>
-<p>求证：<span class="tex-math">L^4[0, 1]</span> 中的非空子集 <span class="tex-math">A</span> 有界，当且仅当：对 <span class="tex-math">A</span> 中的任何序列 <span class="tex-math">\{f_n\}</span>，必存在子列 <span class="tex-math">\{f_{n_k}\}</span> 和函数 <span class="tex-math">f \in L^4[0, 1]</span> 使得（15分） <span class="tex-math tex-display">\int_0^1 f_{n_k}(t) g(t) \to \int_0^1 f(t) g(t)\,\mathrm{d}t.\quad \forall g \in L^{4/3}[0, 1].</span> （注：左端积分原文漏写 <span class="tex-math">\mathrm{d}t</span>。）</p>
+<p>求证：<span class="tex-math">L^4[0, 1]</span> 中的非空子集 <span class="tex-math">A</span> 有界，当且仅当：对 <span class="tex-math">A</span> 中的任何序列 <span class="tex-math">\{f_n\}</span>，必存在子列 <span class="tex-math">\{f_{n_k}\}</span> 和函数 <span class="tex-math">f \in L^4[0, 1]</span> 使得（15分） <span class="tex-math tex-display">\int_0^1 f_{n_k}(t) g(t) \to \int_0^1 f(t) g(t)\,\mathrm{d}t.\quad \forall g \in L^{4/3}[0, 1].</span> <span class="exam-errata">（勘误：左端积分原文漏写 <span class="tex-math">\mathrm{d}t</span>）</span></p>
 </dd>
 <dt><span>4、</span></dt>
 <dd>
@@ -68,7 +68,7 @@ title: "2019 年秋季学期泛函分析（H）期末试卷"
 </dd>
 <dt><span>7、</span></dt>
 <dd>
-<p>设 <span class="tex-math">\{e_n\}_{n=1}^\infty</span> 是是（原文如此）Hilbert 空间 <span class="tex-math">H</span> 中的一个规范正交基，<span class="tex-math">\{\sigma_n\}_{n=1}^\infty \subset H</span> 满足 <span class="tex-math tex-display">\sum_{n=1}^\infty \|e_n - \sigma_n\|^2 &lt; \infty,</span> 且 <span class="tex-math">\{\sigma_n\}_{n=1}^\infty</span> 在如下意义下线性无关：即没有 <span class="tex-math">\sigma_n</span> 会落在其它 <span class="tex-math">\sigma_k\ (k \neq n)</span> 张成的线性子空间的闭包 <span class="tex-math">\overline{\operatorname{Span}\{\sigma_k : k \neq n\}}</span> 中。求证：<span class="tex-math">\{\sigma_n\}_{n=1}^\infty</span> 是 <span class="tex-math">H</span> 的一组 Schauder 基。（10分）</p>
+<p>设 <span class="tex-math">\{e_n\}_{n=1}^\infty</span> 是 Hilbert 空间 <span class="tex-math">H</span> 中的一个规范正交基，<span class="tex-math">\{\sigma_n\}_{n=1}^\infty \subset H</span> 满足 <span class="tex-math tex-display">\sum_{n=1}^\infty \|e_n - \sigma_n\|^2 &lt; \infty,</span> 且 <span class="tex-math">\{\sigma_n\}_{n=1}^\infty</span> 在如下意义下线性无关：即没有 <span class="tex-math">\sigma_n</span> 会落在其它 <span class="tex-math">\sigma_k\ (k \neq n)</span> 张成的线性子空间的闭包 <span class="tex-math">\overline{\operatorname{Span}\{\sigma_k : k \neq n\}}</span> 中。求证：<span class="tex-math">\{\sigma_n\}_{n=1}^\infty</span> 是 <span class="tex-math">H</span> 的一组 Schauder 基。（10分）</p>
 </dd>
 </dl>
 </div>

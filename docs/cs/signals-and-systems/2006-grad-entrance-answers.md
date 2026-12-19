@@ -6,7 +6,7 @@ title: "2006 年硕士研究生入学考试信号与系统试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2006-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2006-grad-entrance-with-answers) · [下载 PDF（133 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
+[试题](/cs/signals-and-systems/2006-grad-entrance) / **答案** / [试题+答案](/cs/signals-and-systems/2006-grad-entrance-with-answers) · [下载 PDF（141 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2006-grad-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2006-grad-entrance/2006-grad-entrance.tex)
 
 </div>
 
@@ -119,7 +119,7 @@ s(t)&amp;=\int_{-\infty}^{t}h(\tau)\,d\tau=h(t)*u(t)=\mathrm{e}^{-t}u(t)*u(t)-\m
 </div>
 <p>2. 因为收敛域包含单位圆，该滤波器稳定。（1分）</p>
 <p>该系统相当于一个一阶全通滤波器 <span class="tex-math">H_{1\mathrm{AP}}(z)=\dfrac{1-2z^{-1}}{1-\frac{1}{2}z^{-1}}</span> 与一个一阶高通滤波器 <span class="tex-math">H_2(z)=\dfrac{1}{1+\frac{1}{2}z^{-1}}</span> 的级联，因此，它是一个高通滤波器。（2分）</p>
-<p>它的幅频响应为 <span class="tex-math">\bigl|\tilde{H}(\Omega)\bigr|=\tilde{H}_{1\mathrm{AP}}(\Omega)\tilde{H}_2(\Omega)=2\left|\dfrac{1}{1+\mathrm{e}^{-\mathrm{j}\Omega}}\right|</span>（原文如此），其图形如右上图所示。（3分）</p>
+<p>它的幅频响应为 <span class="tex-math">\bigl|\tilde{H}(\Omega)\bigr|=\tilde{H}_{1\mathrm{AP}}(\Omega)\tilde{H}_2(\Omega)=2\left|\dfrac{1}{1+\mathrm{e}^{-\mathrm{j}\Omega}}\right|</span><span class="exam-errata">（勘误：应为 <span class="tex-math">|\tilde{H}_{1\mathrm{AP}}(\Omega)|\,|\tilde{H}_2(\Omega)|=2\bigl|\frac{1}{1+\frac{1}{2}\mathrm{e}^{-\mathrm{j}\Omega}}\bigr|</span>）</span>，其图形如右上图所示。（3分）</p>
 <p>3. 该系统的级联实现结构的方框图或信号流图如下：（6分）</p>
 <div class="center">
 <p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-answers-fig-12.svg" alt="图 12" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-answers-fig-13.svg" alt="图 13" loading="lazy" /></span></p>
@@ -155,7 +155,7 @@ y_{\text{稳态}}(t)&amp;=0.25\{[\sin 2(t-1)]u(t-1)-[\cos 2(t-1)]u(t-1)\} \qquad
 <dd>
 <p>1. 输入信号 <span class="tex-math">x(t)=\dfrac{\sin^2(4\pi\times 10^3 t)}{\pi^2t^2}=\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\times\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}</span>，</p>
 <p>由于 <span class="tex-math">\dfrac{\sin(4\pi\times 10^3 t)}{\pi t}\xleftrightarrow{\ \text{CFT}\ }R_{2W}(\omega)=\begin{cases}1, &amp; |\omega|&lt;2\times 10^3\\ 0, &amp; |\omega|&gt;2\times 10^3\end{cases}</span>（如左下图所示）（3分）</p>
-<p>利用傅里叶变换的频域卷积性质，可求得 <span class="tex-math">x(t)</span> 的频谱 <span class="tex-math">X(\omega)</span> 为 <span class="tex-math tex-display">X(\omega)=\frac{1}{2\pi}R_{2W}(\omega)*R_{2W}(\omega)\text{，频谱图形如右下狱（原文如此）所示。}
+<p>利用傅里叶变换的频域卷积性质，可求得 <span class="tex-math">x(t)</span> 的频谱 <span class="tex-math">X(\omega)</span> 为 <span class="tex-math tex-display">X(\omega)=\frac{1}{2\pi}R_{2W}(\omega)*R_{2W}(\omega)\text{，频谱图形如右下图所示。}
 \tag*{（3 分）}</span></p>
 <div class="center">
 <p><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-answers-fig-14.svg" alt="图 14" loading="lazy" /></span> <span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2006-grad-entrance-answers-fig-15.svg" alt="图 15" loading="lazy" /></span></p>

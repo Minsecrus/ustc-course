@@ -6,7 +6,7 @@ title: "2006 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2006-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2006-fall-final-a/2006-fall-final-a.tex)
+[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2006-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2006-fall-final-a/2006-fall-final-a.tex)
 
 </div>
 
@@ -60,7 +60,7 @@ title: "2006 年秋季学期复变函数（A）期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>求保形变换 <span class="tex-math">w = f(z)</span> 将有割痕 <span class="tex-math">(0, 1]</span> 的右半平面 <span class="tex-math">\operatorname{Re} z &gt; 0</span> 映为带形域 <span class="tex-math">-\pi &lt; \operatorname{Im}(w) &lt; \pi</span>，<span class="tex-math">\operatorname{Re}(z) &gt; 0</span>（原文如此）．</p>
+<p>求保形变换 <span class="tex-math">w = f(z)</span> 将有割痕 <span class="tex-math">(0, 1]</span> 的右半平面 <span class="tex-math">\operatorname{Re} z &gt; 0</span> 映为带形域 <span class="tex-math">-\pi &lt; \operatorname{Im}(w) &lt; \pi</span>，<span class="tex-math">\operatorname{Re}(z) &gt; 0</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\operatorname{Re}(w) &gt; 0</span>）</span>．</p>
 </dd>
 </dl>
 </dd>

@@ -6,7 +6,7 @@ title: "2008 年秋季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2008-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2008-fall-final/2008-fall-final.tex)
+[下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2008-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2008-fall-final/2008-fall-final.tex)
 
 </div>
 
@@ -16,7 +16,7 @@ title: "2008 年秋季学期线性代数 B1 期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A, B</span> 均为 <span class="tex-math">n</span> 阶方阵，<span class="tex-math">|A| = -3</span>，<span class="tex-math">|B| = -2</span>，则 <span class="tex-math">A^* = \underline{\hspace{2cm}}</span>（原文如此），<span class="tex-math">|B^{-1}| = \underline{\hspace{2cm}}</span>.</p>
+<p>设 <span class="tex-math">A, B</span> 均为 <span class="tex-math">n</span> 阶方阵，<span class="tex-math">|A| = -3</span>，<span class="tex-math">|B| = -2</span>，则 <span class="tex-math">A^* = \underline{\hspace{2cm}}</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">|A^*|</span>）</span>，<span class="tex-math">|B^{-1}| = \underline{\hspace{2cm}}</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -32,7 +32,7 @@ title: "2008 年秋季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
-<p>设 <span class="tex-math">n \geqslant 2</span>，<span class="tex-math">\beta_1 = (1, 2, \cdots, n)^T</span>，<span class="tex-math">\beta_2 = (2, 3, \cdots, n + 1)^T</span>，<span class="tex-math">\beta_n = (n, n + 1, \cdots, 2n - 1)^T</span>，则 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">\operatorname{rank}(\beta_1, \cdots, \beta_n) = \underline{\hspace{2cm}}</span>（原文如此）.</p>
+<p>设 <span class="tex-math">n \geqslant 2</span>，<span class="tex-math">\beta_1 = (1, 2, \cdots, n)^T</span>，<span class="tex-math">\beta_2 = (2, 3, \cdots, n + 1)^T</span>，<span class="tex-math">\beta_n = (n, n + 1, \cdots, 2n - 1)^T</span>，则 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">\operatorname{rank}(\beta_1, \cdots, \beta_n) = \underline{\hspace{2cm}}</span><span class="exam-errata">（勘误：措辞有误，意为 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">(\beta_1,\cdots,\beta_n)</span> 的秩；且 <span class="tex-math">\beta_2</span> 与 <span class="tex-math">\beta_n</span> 间略去“<span class="tex-math">\cdots</span>”）</span>.</p>
 </dd>
 <dt><span>(6)</span></dt>
 <dd>
@@ -46,7 +46,7 @@ P_2 = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 
 </dd>
 <dt><span>(8)</span></dt>
 <dd>
-<p><span class="tex-math">n</span> 维实向量 <span class="tex-math">X, Y</span>，满足 <span class="tex-math">|X + Y|^2 = |X|^2 + |Y|^2</span>，则 <span class="tex-math">X</span> 与 <span class="tex-math">Y = \underline{\hspace{2cm}}</span>（原文如此）.</p>
+<p><span class="tex-math">n</span> 维实向量 <span class="tex-math">X, Y</span>，满足 <span class="tex-math">|X + Y|^2 = |X|^2 + |Y|^2</span>，则 <span class="tex-math">X</span> 与 <span class="tex-math">Y = \underline{\hspace{2cm}}</span><span class="exam-errata">（勘误：原文多出“<span class="tex-math">=</span>”，或漏写“的内积”）</span>.</p>
 </dd>
 <dt><span>(9)</span></dt>
 <dd>
@@ -122,7 +122,7 @@ ax_1 + x_2 + 3x_3 + bx_4 = 1
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（8 分）设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶实矩阵，<span class="tex-math">A^2 = kA</span>（原文如此）. 证明：<span class="tex-math">A</span> 可相似对角化.</p>
+<p>（8 分）设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶实矩阵，<span class="tex-math">A^2 = kA</span><span class="exam-errata">（勘误：漏写条件 <span class="tex-math">k \neq 0</span>）</span>. 证明：<span class="tex-math">A</span> 可相似对角化.</p>
 </dd>
 </dl>
 </div>

@@ -6,7 +6,7 @@ title: "2013 年秋季学期概率论与数理统计期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2013-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2013-fall-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-fall-final/2013-fall-final.tex)
+[试题](/math/probability-and-statistics/2013-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2013-fall-final-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2013-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2013-fall-final/2013-fall-final.tex)
 
 </div>
 
@@ -60,7 +60,7 @@ title: "2013 年秋季学期概率论与数理统计期末试卷参考解答"
 ## 二、（10 分）
 
 <div class="exam-body" v-pre>
-<p>设需要买 <span class="tex-math">X</span> 瓶才能即（原文如此）得到 <span class="tex-math">A</span> 又得到 <span class="tex-math">B</span>，则对 <span class="tex-math">n\ge 2</span> 有 <span class="tex-math tex-display">P(X=n)=0.2^{n-1}\times 0.8+0.8^{n-1}\times 0.2.</span> 于是 <span class="tex-math tex-display">EX=\sum_{n=2}^{\infty}\bigl(n\times 0.2^{n-1}\times 0.8+n\times 0.8^{n-1}\times 0.2\bigr)=5.25.</span> 或者 <span class="tex-math tex-display">EX=0.2E(X|A)+0.8E(X|B)=0.2(1+1/0.8)+0.8(1+1/0.2)=5.25.</span></p>
+<p>设需要买 <span class="tex-math">X</span> 瓶才能既得到 <span class="tex-math">A</span> 又得到 <span class="tex-math">B</span>，则对 <span class="tex-math">n\ge 2</span> 有 <span class="tex-math tex-display">P(X=n)=0.2^{n-1}\times 0.8+0.8^{n-1}\times 0.2.</span> 于是 <span class="tex-math tex-display">EX=\sum_{n=2}^{\infty}\bigl(n\times 0.2^{n-1}\times 0.8+n\times 0.8^{n-1}\times 0.2\bigr)=5.25.</span> 或者 <span class="tex-math tex-display">EX=0.2E(X|A)+0.8E(X|B)=0.2(1+1/0.8)+0.8(1+1/0.2)=5.25.</span></p>
 </div>
 
 ## 三、（15 分）
@@ -76,7 +76,7 @@ title: "2013 年秋季学期概率论与数理统计期末试卷参考解答"
 <p>(2) 容易得出 <span class="tex-math tex-display">\begin{align*}
 &amp;EX=1.5,\quad EX^2=0.5(1+4)=2.5,\\
 &amp;EY=E(Y|X=1)P(X=1)+E(Y|X=2)P(X=2)=0.5(0.5+1)=0.75,\\
-&amp;EY^2=\frac56,\quad E(XY)==1.25\text{（原文如此）}.
+&amp;EY^2=\frac56,\quad E(XY)=1.25.
 \end{align*}</span> 进而 <span class="tex-math tex-display">\operatorname{Var}(X)=EX^2-(EX)^2=\frac14,\quad \operatorname{Var}(Y)=\frac{13}{48},\quad \operatorname{Cov}(X,Y)=EXY-EXEY=\frac18.</span> 最后 <span class="tex-math tex-display">\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}=\sqrt{\frac{3}{13}}.</span></p>
 </div>
 

@@ -6,7 +6,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2020-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2020-spring-final-with-answers) · [下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-spring-final/2020-spring-final.tex)
+[试题](/math/linear-algebra-b1/2020-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2020-spring-final-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷参考解答"
   e_2 &amp;= \frac{\beta_2}{|\beta_2|} = \frac{\sqrt{2}}{2}\alpha_2, \\
   \beta_3 &amp;= \alpha_3 - \langle \alpha_3, e_1 \rangle e_1 - \langle \alpha_3, e_2 \rangle e_2 = \alpha_3 - \alpha_1, \\
   e_3 &amp;= \frac{\beta_3}{|\beta_3|} = \alpha_1 + \alpha_3
-\end{align*}</span> （原文如此；由 <span class="tex-math">\beta_3 = \alpha_3 - \alpha_1</span> 且 <span class="tex-math">|\beta_3| = 1</span>，应为 <span class="tex-math">e_3 = \alpha_3 - \alpha_1</span>）。</p>
+\end{align*}</span> <span class="exam-errata">（勘误：由 <span class="tex-math">\beta_3 = \alpha_3 - \alpha_1</span> 且 <span class="tex-math">|\beta_3| = 1</span>，应为 <span class="tex-math">e_3 = \alpha_3 - \alpha_1</span>）</span></p>
 </dd>
 <dt><span>(6)</span></dt>
 <dd>
@@ -132,7 +132,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷参考解答"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>将第一行分别加到下面所有行，就将这个矩阵变成了上三角阵。所以矩阵的行列式就是对角元的乘积，即 <span class="tex-math">n!</span>。<span style="color: red">[原参考解答未给出 <span class="tex-math">A^{-1}</span> 的求解过程]</span></p>
+<p>将第一行分别加到下面所有行，就将这个矩阵变成了上三角阵。所以矩阵的行列式就是对角元的乘积，即 <span class="tex-math">n!</span>。<span class="exam-note">（注：原参考解答未给出 <span class="tex-math">A^{-1}</span> 的求解过程）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -166,7 +166,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷参考解答"
       -4 &amp; -2 &amp; 1
     \end{pmatrix}.</span> 计算该矩阵的特征值，是 <span class="tex-math">5, 5, -4</span>，对应的正交特征向量为 <span class="tex-math tex-display">x_1 = \begin{pmatrix} -\frac{\sqrt{2}}{2} \\ 0 \\ \frac{\sqrt{2}}{2} \end{pmatrix}, \quad
     x_2 = \begin{pmatrix} -\frac{\sqrt{5}}{5} \\ \frac{2\sqrt{5}}{5} \\ 0 \end{pmatrix}, \quad
-    x_3 = \begin{pmatrix} \frac{2}{3} \\ \frac{1}{3} \\ \frac{2}{3} \end{pmatrix}</span> （原文如此；注：<span class="tex-math">x_1, x_2</span> 并不正交，需在 <span class="tex-math">\lambda = 5</span> 的特征子空间内再作 Schmidt 正交化后才能构成正交矩阵 <span class="tex-math">P</span>）。令 <span class="tex-math">P = (x_1, x_2, x_3)</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix}
+    x_3 = \begin{pmatrix} \frac{2}{3} \\ \frac{1}{3} \\ \frac{2}{3} \end{pmatrix}</span> <span class="exam-errata">（勘误：<span class="tex-math">x_1, x_2</span> 并不正交，需在 <span class="tex-math">\lambda = 5</span> 的特征子空间内再作 Schmidt 正交化后才能构成正交矩阵 <span class="tex-math">P</span>）</span>令 <span class="tex-math">P = (x_1, x_2, x_3)</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix}
       5 &amp; 0 &amp; 0 \\
       0 &amp; 5 &amp; 0 \\
       0 &amp; 0 &amp; -4

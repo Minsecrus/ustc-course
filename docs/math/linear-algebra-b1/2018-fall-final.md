@@ -6,7 +6,7 @@ title: "2018 年秋季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2018-fall-final-answers) / [试题+答案](/math/linear-algebra-b1/2018-fall-final-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-final/2018-fall-final.tex)
+**试题** / [答案](/math/linear-algebra-b1/2018-fall-final-answers) / [试题+答案](/math/linear-algebra-b1/2018-fall-final-with-answers) · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -96,7 +96,7 @@ x_1 + x_2 + \lambda x_3 = \lambda^2
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>设实二次型 <span class="tex-math">Q(x_1, x_2, x_3) = x_1^2 + x_2^2 + x_3^2 + 2ax_1x_2 + 2x_1x_3 + 2bx_2x_3</span> 可以经过正交变换 <span class="tex-math">(x_1, x_2, x_3)^T = P(y_1, y_2, y_3)</span>（原文如此，漏写转置 <span class="tex-math">T</span>）化为标准型 <span class="tex-math">y_2^2 + 2y_3^2</span>．（15分）</p>
+<p>设实二次型 <span class="tex-math">Q(x_1, x_2, x_3) = x_1^2 + x_2^2 + x_3^2 + 2ax_1x_2 + 2x_1x_3 + 2bx_2x_3</span> 可以经过正交变换 <span class="tex-math">(x_1, x_2, x_3)^T = P(y_1, y_2, y_3)</span><span class="exam-errata">（勘误：右端漏写转置 <span class="tex-math">T</span>）</span> 化为标准型 <span class="tex-math">y_2^2 + 2y_3^2</span>．（15分）</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -114,7 +114,7 @@ x_1 + x_2 + \lambda x_3 = \lambda^2
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶正定矩阵，<span class="tex-math">\alpha_1, \alpha_s</span>（原文如此，应为 <span class="tex-math">\alpha_1, \cdots, \alpha_s</span>）为 <span class="tex-math">\mathbb{R}^n</span> 中的 <span class="tex-math">s</span> 个非零向量，且满足 <span class="tex-math">\alpha_i^T A \alpha_j = 0,\ 1 \leqslant i &lt; j \leqslant s</span>．证明：<span class="tex-math">\alpha_1, \cdots, \alpha_s</span> 线性无关．（8分）</p>
+<p>设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶正定矩阵，<span class="tex-math">\alpha_1, \alpha_s</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\alpha_1, \cdots, \alpha_s</span>）</span>为 <span class="tex-math">\mathbb{R}^n</span> 中的 <span class="tex-math">s</span> 个非零向量，且满足 <span class="tex-math">\alpha_i^T A \alpha_j = 0,\ 1 \leqslant i &lt; j \leqslant s</span>．证明：<span class="tex-math">\alpha_1, \cdots, \alpha_s</span> 线性无关．（8分）</p>
 </dd>
 </dl>
 </div>

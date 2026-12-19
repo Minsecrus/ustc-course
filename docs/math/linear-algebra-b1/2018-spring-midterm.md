@@ -25,7 +25,7 @@ title: "2018 年春季学期线性代数 B1 期中试卷"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p><span class="tex-math">A = \begin{pmatrix} 3 &amp; 0 &amp; 4 &amp; 0 \\ 2 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; -7 &amp; 0 &amp; 0 \\ 5 &amp; 3 &amp; -2 &amp; 2 \end{pmatrix}</span>，第四行个（原文如此）元素代数余子式之和为 <span class="blank"></span>。</p>
+<p><span class="tex-math">A = \begin{pmatrix} 3 &amp; 0 &amp; 4 &amp; 0 \\ 2 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; -7 &amp; 0 &amp; 0 \\ 5 &amp; 3 &amp; -2 &amp; 2 \end{pmatrix}</span>，第四行各元素代数余子式之和为 <span class="blank"></span>。</p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>

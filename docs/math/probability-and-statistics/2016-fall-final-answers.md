@@ -6,7 +6,7 @@ title: "2016 年秋季学期概率论与数理统计（B）期末试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2016-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2016-fall-final-with-answers) · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2016-fall-final/2016-fall-final.tex)
+[试题](/math/probability-and-statistics/2016-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2016-fall-final-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2016-fall-final/2016-fall-final.tex)
 
 </div>
 
@@ -95,7 +95,7 @@ z-2, &amp; 2\le z&lt;3;\\
 <div class="exam-body" v-pre>
 <p>由样本观测值得 <span class="tex-math">\bar x=8.5</span>，<span class="tex-math">s_1^2=3.83</span>，<span class="tex-math">n_1=10</span>；<span class="tex-math">\bar y=7.1</span>，<span class="tex-math">s_2^2=4.99</span>，<span class="tex-math">n_2=10</span>.（4分）</p>
 <p>先检验两总体的方差是否相等. 此时 <span class="tex-math">F=\frac{3.83}{4.99}=0.768</span>，而由附表可得 <span class="tex-math">F_{9,9}(0.025)=4.03</span>，<span class="tex-math">F_{9,9}(0.975)=1/4.03=0.248</span>. 因为 <span class="tex-math">0.248&lt;F&lt;4.03</span>，我们可以认为两总体方差相等.（7分）</p>
-<p>再检验两总体均值是否相等. 此时 <span class="tex-math">s_w^2=4.411</span>，而统计量 <span class="tex-math">t=\frac{\bar x-\bar y}{s_w\sqrt{1/n_1+1/n_2}}=-1.235</span>（原文如此）. 故由 <span class="tex-math">|t|&lt;t_{18}(0.025)=2.101</span>，我们也可认为两总体均值相等. 综上可知，我们可以认为两厂所生产电视机的寿命没有显著性差异.（7分）</p>
+<p>再检验两总体均值是否相等. 此时 <span class="tex-math">s_w^2=4.411</span>，而统计量 <span class="tex-math">t=\frac{\bar x-\bar y}{s_w\sqrt{1/n_1+1/n_2}}=-1.235</span><span class="exam-errata">（勘误：代入前值计算应为 <span class="tex-math">t\approx 1.491</span>（结论不变））</span>. 故由 <span class="tex-math">|t|&lt;t_{18}(0.025)=2.101</span>，我们也可认为两总体均值相等. 综上可知，我们可以认为两厂所生产电视机的寿命没有显著性差异.（7分）</p>
 </div>
 
 ## 六、（10 分）

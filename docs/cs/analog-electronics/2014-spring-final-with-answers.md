@@ -6,7 +6,7 @@ title: "2014 年春季学期电子技术基础（2）期末试卷及参考解答
 
 <div class="exam-links">
 
-[试题](/cs/analog-electronics/2014-spring-final) / [答案](/cs/analog-electronics/2014-spring-final-answers) / **试题+答案** · [下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-spring-final/2014-spring-final.tex)
+[试题](/cs/analog-electronics/2014-spring-final) / [答案](/cs/analog-electronics/2014-spring-final-answers) / **试题+答案** · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2014-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2014-spring-final/2014-spring-final.tex)
 
 </div>
 
@@ -45,7 +45,7 @@ title: "2014 年春季学期电子技术基础（2）期末试卷及参考解答
 <p>什么是反馈？负反馈放大电路有哪几种组态？如果要增大放大电路的输入阻抗，减小其输出阻抗，应该引入何种负反馈？</p>
 <p><strong>【解答】</strong> 把输出回路的电压或电流馈送到输入回路，称反馈。<br />
 四种负反馈组态：电压并联、电压串联、电流并联、电流串联。<br />
-要增大输入阻抗，应引入串联反馈；要减小输出阻抗，应引入电压反馈，综合来看，应该引入电压串联负发聩（原文如此）。</p>
+要增大输入阻抗，应引入串联反馈；要减小输出阻抗，应引入电压反馈，综合来看，应该引入电压串联负反馈。</p>
 </dd>
 <dt><span>7、</span></dt>
 <dd>
@@ -184,7 +184,7 @@ R_o &amp;= R_c = 5\,\mathrm{k}\Omega
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2014-spring-final-with-answers-fig-09.svg" alt="图 9" loading="lazy" /></span></div>
 </div>
 <div class="minipage">
-<p><span class="tex-math tex-display">u_o = \left(1 + \frac{R_3}{R_1}\right)\left(\frac{R_1}{R_2 + R_4}\right) u_{i1} - \frac{R_3}{R_1} u_{i2}</span> （原文如此，第二个括号内分子按推导应为 <span class="tex-math">R_4</span>。）</p>
+<p><span class="tex-math tex-display">u_o = \left(1 + \frac{R_3}{R_1}\right)\left(\frac{R_1}{R_2 + R_4}\right) u_{i1} - \frac{R_3}{R_1} u_{i2}</span> <span class="exam-errata">（勘误：第二个括号内分子按推导应为 <span class="tex-math">R_4</span>）</span></p>
 </div>
 </div>
 <p>已知反馈电阻 <span class="tex-math">R_3 = R_f = 20\,\mathrm{k}\Omega</span>，则 <span class="tex-math">R_1 = 5\,\mathrm{k}\Omega</span>，<span class="tex-math">R_2 = 0</span>，<span class="tex-math">R_4</span> 可取任意电阻值。</p>

@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛初赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-03-prelim-math) / **答案** / [试题+答案](/math/cmc/cmc-03-prelim-math-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-prelim-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-prelim-math/cmc-03-prelim-math.tex)
+[试题](/math/cmc/cmc-03-prelim-math) / **答案** / [试题+答案](/math/cmc/cmc-03-prelim-math-with-answers) · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-prelim-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-prelim-math/cmc-03-prelim-math.tex)
 
 </div>
 
@@ -17,11 +17,11 @@ title: "第 3 届全国大学生数学竞赛初赛（数学类）试卷参考解
 &amp;(\bar{x}-1)^2+(\bar{y}-2)^2+(\bar{z}-7)^2=(\bar{x}-4)^2+(\bar{y}-3)^2+(\bar{z}-3)^2\\
 ={}&amp;(\bar{x}-5)^2+(\bar{y}+1)^2+(\bar{z}-6)^2=\bigl(\bar{x}-\sqrt{7}\bigr)^2+\bigl(\bar{y}-\sqrt{7}\bigr)^2+(\bar{z})^2
 \end{align*}</span> 即 <span class="tex-math tex-display">\begin{cases}
-3\bar{x}+\bar{y}-\bar{z}=-10,\ \text{（原文如此）}\\
+3\bar{x}+\bar{y}-\bar{z}=-10,\\
 4\bar{x}-3\bar{y}-\bar{z}=4,\\
 \bigl(\sqrt{7}-1\bigr)\bar{x}+\bigl(\sqrt{7}-2\bigr)\bar{y}-7\bar{z}=-20.
 \end{cases}
-\qquad\Rightarrow\ (\bar{x},\bar{y},\bar{z})=(1,-1,3).</span> 而 <span class="tex-math">(\bar{x}-1)^2+(\bar{y}-2)^2+(\bar{z}-7)^2=25</span>. 于是所求球面方程为 <span class="tex-math tex-display">(x-1)^2+(y+1)^2+(z-3)^2=25.</span></p>
+\qquad\Rightarrow\ (\bar{x},\bar{y},\bar{z})=(1,-1,3).</span> <span class="exam-errata">（勘误：第一式原文作 <span class="tex-math">3\bar{x}+\bar{y}-\bar{z}=-10</span>，应为 <span class="tex-math">3\bar{x}+\bar{y}-4\bar{z}=-10</span>）</span> 而 <span class="tex-math">(\bar{x}-1)^2+(\bar{y}-2)^2+(\bar{z}-7)^2=25</span>. 于是所求球面方程为 <span class="tex-math tex-display">(x-1)^2+(y+1)^2+(z-3)^2=25.</span></p>
 </div>
 
 ## 二、（本题 10 分）

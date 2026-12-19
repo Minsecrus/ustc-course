@@ -6,7 +6,7 @@ title: "2014 年秋季学期计算方法（B）期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2014-fall-final) / [答案](/math/numerical-methods/2014-fall-final-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
+[试题](/math/numerical-methods/2014-fall-final) / [答案](/math/numerical-methods/2014-fall-final-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
 
 </div>
 
@@ -108,7 +108,7 @@ x^3, &amp; 0\le x\le 1,\\[2pt]
 </tbody>
 </table>
 </div>
-<p>（表中 0.675 原文如此。）</p>
+<p><span class="exam-errata">（勘误：表中 <span class="tex-math">0.675</span> 应为 <span class="tex-math">0.625</span>）</span></p>
 <p><strong>【解答】</strong> （原卷手写，中间求和过程未写完）</p>
 <p>复化梯形： <span class="tex-math tex-display">I_n(f)=\frac{h}{2}\Big[f(a)+2\sum_{i=1}^{n-1}f(x_i)+f(b)\Big]
 =\frac{0.125}{2}\big[1+2(\cdots\big]=3.2111.</span> 复化 Simpson： <span class="tex-math tex-display">I_n(f)=\frac{0.125}{3}\big[f(a)+\cdots 2(\cdots\big]=3.1946.</span></p>
@@ -166,7 +166,7 @@ x_{n+1}=x_n-\frac{x_n^3-x_n^2-1}{3x_n^2-2x_n}.</span> <span class="tex-math">x_1
 <dt><span>(2)</span></dt>
 <dd>
 <p>判断迭代序列：<span class="tex-math">x_{k+1}=1+\dfrac{1}{x_k^2}</span> 对初值 <span class="tex-math">x_0=1.5</span> 的收敛性，并简述理由。</p>
-<p><strong>【解答】</strong> （原卷手写）<span class="tex-math">\varphi(x)=1+\dfrac{1}{x^2}</span>，<span class="tex-math">\varphi'(x)=-\dfrac{2}{x^3}</span>，<span class="tex-math">\varphi(1.5)=0.5925</span>（原文如此）， 在 <span class="tex-math">[1.4,2]</span> 内 <span class="tex-math">|\varphi(x)|&lt;0.73</span>（原文如此）。</p>
+<p><strong>【解答】</strong> （原卷手写）<span class="tex-math">\varphi(x)=1+\dfrac{1}{x^2}</span>，<span class="tex-math">\varphi'(x)=-\dfrac{2}{x^3}</span>，<span class="tex-math">\varphi(1.5)=0.5925</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">\varphi(1.5)</span>，应为 <span class="tex-math">|\varphi'(1.5)|\approx 0.5926</span>）</span>， 在 <span class="tex-math">[1.4,2]</span> 内 <span class="tex-math">|\varphi(x)|&lt;0.73</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">|\varphi(x)|</span>，应为 <span class="tex-math">|\varphi'(x)|</span>）</span>。</p>
 </dd>
 </dl>
 </div>

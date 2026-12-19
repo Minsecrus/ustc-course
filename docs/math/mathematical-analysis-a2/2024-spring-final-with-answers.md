@@ -6,7 +6,7 @@ title: "2024 年春季学期数学分析 A2 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a2/2024-spring-final) / [答案](/math/mathematical-analysis-a2/2024-spring-final-answers) / **试题+答案** · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2024-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2024-spring-final/2024-spring-final.tex)
+[试题](/math/mathematical-analysis-a2/2024-spring-final) / [答案](/math/mathematical-analysis-a2/2024-spring-final-answers) / **试题+答案** · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2024-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 
@@ -33,7 +33,7 @@ x^2\arctan\dfrac yx-y^2\arctan\dfrac xy,&amp;xy\ne0,\\[2mm]
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">a&gt;b&gt;0&gt;c</span>，求函数 <span class="tex-math">f(x,y)=(ax^2+by^2+cz^2)\mathrm{e}^{-x^2-y^2-z^2}</span> 的全部极值。（原文如此，<span class="tex-math">f(x,y)</span> 应为 <span class="tex-math">f(x,y,z)</span>）</p>
+<p>（20 分）设 <span class="tex-math">a&gt;b&gt;0&gt;c</span>，求函数 <span class="tex-math">f(x,y)=(ax^2+by^2+cz^2)\mathrm{e}^{-x^2-y^2-z^2}</span> 的全部极值。<span class="exam-errata">（勘误：<span class="tex-math">f(x,y)</span> 应为 <span class="tex-math">f(x,y,z)</span>）</span></p>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{aligned}
 \frac{\partial f}{\partial x}&amp;=2x\exp(-x^2-y^2-z^2)\bigl(a-(ax^2+by^2+cz^2)\bigr),\\
 \frac{\partial f}{\partial y}&amp;=2y\exp(-x^2-y^2-z^2)\bigl(b-(ax^2+by^2+cz^2)\bigr),\\
@@ -91,7 +91,7 @@ x^2+y^2\ge1
 -\underbrace{\iint_{\Sigma_0}*}_{\text{\textcircled{3}}},</span> 其中 <span class="tex-math">*</span> 表示被积函数式。（5 分）</p>
 <p>①：用 Gauss 公式， <span class="tex-math tex-display">\text{\textcircled{1}}=\iiint_\Omega
 \frac{(-2x^2+y^2+z^2)+(x^2-2y^2+z^2)+(x^2+y^2-2z^2)}{(x^2+y^2+z^2)^{5/2}}
-\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=0.\qquad\text{（7 分）}</span> ②：<span class="tex-math">(x,y,z)=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta)</span>，<span class="tex-math">0\le\theta\le\pi</span>（原文如此，上半球面应为 <span class="tex-math">0\le\theta\le\frac\pi2</span>），<span class="tex-math">0\le\varphi\le2\pi</span>， <span class="tex-math tex-display">\vec n=(-\cos\theta\cos\varphi,-\cos\theta\sin\varphi,-\sin\theta),</span> <span class="tex-math tex-display">\text{\textcircled{2}}=\iint_{S^+}(-\cos^2\theta\cos^2\varphi-\cos^2\theta\sin^2\varphi-\sin^2\theta)\,\mathrm{d}\sigma
+\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=0.\qquad\text{（7 分）}</span> ②：<span class="tex-math">(x,y,z)=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta)</span>，<span class="tex-math">0\le\theta\le\pi</span><span class="exam-errata">（勘误：上半球面应为 <span class="tex-math">0\le\theta\le\frac\pi2</span>）</span>，<span class="tex-math">0\le\varphi\le2\pi</span>， <span class="tex-math tex-display">\vec n=(-\cos\theta\cos\varphi,-\cos\theta\sin\varphi,-\sin\theta),</span> <span class="tex-math tex-display">\text{\textcircled{2}}=\iint_{S^+}(-\cos^2\theta\cos^2\varphi-\cos^2\theta\sin^2\varphi-\sin^2\theta)\,\mathrm{d}\sigma
 =-\iint_{S^+}\,\mathrm{d}\sigma=-2\pi.\qquad\text{（9 分）}</span> ③：<span class="tex-math">\vec n=(0,0,-1)</span>，则 <span class="tex-math tex-display">\text{\textcircled{3}}=\iint_{\Sigma_0}(P,Q,0)\cdot(0,0,-1)\,\mathrm{d}\sigma=0.</span> 综上，原积分值为 <span class="tex-math">2\pi</span>。（10 分）</p>
 </dd>
 <dt><span>六、</span></dt>
@@ -101,7 +101,7 @@ x^2+y^2\ge1
 <p>在 <span class="tex-math">[a,b]^2</span> 上积分得： <span class="tex-math tex-display">\begin{aligned}
 &amp;\iint_{[a,b]^2}f(x)g(x)\,\mathrm{d}x\,\mathrm{d}y+\iint_{[a,b]^2}f(y)g(y)\,\mathrm{d}x\,\mathrm{d}y\\
 &amp;\qquad\ge\iint_{[a,b]^2}f(x)g(y)\,\mathrm{d}x\,\mathrm{d}y+\iint_{[a,b]^2}f(y)g(x)\,\mathrm{d}x\,\mathrm{d}y.\qquad\text{（8 分）}
-\end{aligned}</span> <span class="tex-math">\mathrm{LHS}=2\int_a^b f(x)g(x)\,\mathrm{d}x</span>（原文如此，应为 <span class="tex-math">2(b-a)\int_a^b f(x)g(x)\,\mathrm{d}x</span>），<span class="tex-math">\mathrm{RHS}=2\int_a^b f(x)\,\mathrm{d}x\int_a^b g(x)\,\mathrm{d}x</span>，证毕。（10 分）</p>
+\end{aligned}</span> <span class="tex-math">\mathrm{LHS}=2\int_a^b f(x)g(x)\,\mathrm{d}x</span><span class="exam-errata">（勘误：应为 <span class="tex-math">2(b-a)\int_a^b f(x)g(x)\,\mathrm{d}x</span>）</span>，<span class="tex-math">\mathrm{RHS}=2\int_a^b f(x)\,\mathrm{d}x\int_a^b g(x)\,\mathrm{d}x</span>，证毕。（10 分）</p>
 </dd>
 <dt><span>七、</span></dt>
 <dd>

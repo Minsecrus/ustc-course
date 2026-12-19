@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛初赛（数学类 A 卷）试卷�
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-11-prelim-math-a) / **答案** / [试题+答案](/math/cmc/cmc-11-prelim-math-a-with-answers) · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-a/cmc-11-prelim-math-a.tex)
+[试题](/math/cmc/cmc-11-prelim-math-a) / **答案** / [试题+答案](/math/cmc/cmc-11-prelim-math-a-with-answers) · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-prelim-math-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-prelim-math-a/cmc-11-prelim-math-a.tex)
 
 </div>
 
@@ -54,7 +54,7 @@ x^\alpha f(x)&amp;\leqslant\alpha\int_0^x t^{\alpha-1}\left(\int_0^t f(u)\,du\ri
 <p>先考虑 <span class="tex-math">f(P_1)\neq 0</span> 的情形，由 <span class="tex-math">(*)</span> 式有 <span class="tex-math tex-display">\frac{f_1(P_1)}{-f(P_1)}f(P_2)+f_1(P_2)=\frac{g(P_2)}{-f(P_1)}\neq 0.</span> 令 <span class="tex-math">k=\frac{f_1(P_1)}{-f(P_1)}</span>，由 <span class="tex-math">kf+f_1</span> 恒号可知：当 <span class="tex-math">\frac{g(P_2)}{-f(P_1)}&gt;0</span> 时，<span class="tex-math">\frac{f_1(P_1)}{-f(P_1)}f(P_1)+f_1(P_1)&gt;0</span>，明显上述不等式左边为零，矛盾.</p>
 <p>当 <span class="tex-math">\frac{g(P_2)}{-f(P_1)}&lt;0</span> 时，得 <span class="tex-math">\frac{f_1(P_1)}{-f(P_1)}f(P_1)+f_1(P_1)&lt;0</span>，不等式左边为零，矛盾.</p>
 <p>接下来考虑 <span class="tex-math">f(P_2)\neq 0</span> 的情形. 同样由 <span class="tex-math">(*)</span> 式有 <span class="tex-math tex-display">-\frac{f_1(P_2)}{f(P_2)}f(P_1)+f_1(P_1)=\frac{g(P_2)}{-f(P_2)}\neq 0.</span> 令 <span class="tex-math">k=-\frac{f_1(P_2)}{f(P_2)}</span>，类似地，由 <span class="tex-math">kf+f_1</span> 恒号可得矛盾. 断言获证. （15分）</p>
-<p>现在，<span class="tex-math">f</span> 与 <span class="tex-math">f_1</span> 线性相关，故存在一组不全为 <span class="tex-math">0</span> 得数 <span class="tex-math">\lambda_1\mu</span>（原文如此），使得 <span class="tex-math">\lambda_1f_1+\mu f=0</span>.</p>
+<p>现在，<span class="tex-math">f</span> 与 <span class="tex-math">f_1</span> 线性相关，故存在一组不全为 <span class="tex-math">0</span> 的数 <span class="tex-math">\lambda_1\mu</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\lambda_1,\mu</span>）</span>，使得 <span class="tex-math">\lambda_1f_1+\mu f=0</span>.</p>
 <p>若 <span class="tex-math">\lambda_1=0</span>，则 <span class="tex-math">\mu\neq 0</span>，因此有 <span class="tex-math">f=-\frac{\lambda_1}{\mu}f_1</span>. 若 <span class="tex-math">\lambda_1\neq 0</span>，则由 <span class="tex-math">\lambda_1f_1\neq 0</span> 知 <span class="tex-math">\mu\neq 0</span>，因此仍然有 <span class="tex-math">f=-\frac{\lambda_1}{\mu}f_1</span>.</p>
 <p>到此，我们实际上得到 <span class="tex-math">V=\{kf_1\mid k\in\mathbb{R}\}</span>. （18分）</p>
 <p>最后直接可知，<span class="tex-math">V</span> 按照通常的二次型加法和数乘构成一个实向量空间，并这个向量空间的维数是 <span class="tex-math">1</span>. （20分）</p>

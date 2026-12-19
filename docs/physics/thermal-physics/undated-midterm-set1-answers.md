@@ -6,7 +6,7 @@ title: "热学期中试卷（物理系第一套）参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/undated-midterm-set1) / **答案** / [试题+答案](/physics/thermal-physics/undated-midterm-set1-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-midterm-set1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-midterm-set1/undated-midterm-set1.tex)
+[试题](/physics/thermal-physics/undated-midterm-set1) / **答案** / [试题+答案](/physics/thermal-physics/undated-midterm-set1-with-answers) · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-midterm-set1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-midterm-set1/undated-midterm-set1.tex)
 
 </div>
 
@@ -21,14 +21,14 @@ title: "热学期中试卷（物理系第一套）参考解答"
 <dt><span>（二）</span></dt>
 <dd>
 <p>有气体逸出说明有粒子流，所以系统处于非平衡态。但是气体逸出非常缓慢，可以近似认为处于平衡态。</p>
-<p>单位时间内从单位面积小孔逸出的气体分子数为 <span class="tex-math tex-display">\frac{1}{4}n\bar{v} = \frac{1}{4}n\int_0^{\infty} v f(v)\,\mathrm{d}v .</span> 单位时间内从单位面积小孔逸出的速率从 <span class="tex-math">v\sim v+\mathrm{d}v</span><span style="color: red">[原卷字迹不清]</span>气体分子数为 <span class="tex-math tex-display">\frac{1}{4}n v f(v)\,\mathrm{d}v .</span> 逸出小孔气体分子的速率分布是 <span class="tex-math tex-display">F(v)\,\mathrm{d}v = \frac{\dfrac{1}{4}n v f(v)\,\mathrm{d}v}{\dfrac{1}{4}n\bar{v}} = \frac{v f(v)\,\mathrm{d}v}{\bar{v}}</span></p>
+<p>单位时间内从单位面积小孔逸出的气体分子数为 <span class="tex-math tex-display">\frac{1}{4}n\bar{v} = \frac{1}{4}n\int_0^{\infty} v f(v)\,\mathrm{d}v .</span> 单位时间内从单位面积小孔逸出的速率从 <span class="tex-math">v\sim v+\mathrm{d}v</span><span class="exam-illegible">[原卷字迹不清]</span>气体分子数为 <span class="tex-math tex-display">\frac{1}{4}n v f(v)\,\mathrm{d}v .</span> 逸出小孔气体分子的速率分布是 <span class="tex-math tex-display">F(v)\,\mathrm{d}v = \frac{\dfrac{1}{4}n v f(v)\,\mathrm{d}v}{\dfrac{1}{4}n\bar{v}} = \frac{v f(v)\,\mathrm{d}v}{\bar{v}}</span></p>
 </dd>
 <dt><span>（三）</span></dt>
 <dd>
 <p>(1) 所有小于 <span class="tex-math">v_p</span> 的分子的速率之和 <span class="tex-math">=\displaystyle\int_0^{v_p} v f(v)\,\mathrm{d}v</span>；</p>
 <p>所有小于 <span class="tex-math">v_p</span> 的分子的平均速率为 <span class="tex-math tex-display">\frac{\displaystyle\int_0^{v_p} v f(v)\,\mathrm{d}v}{\displaystyle\int_0^{v_p} f(v)\,\mathrm{d}v} .</span></p>
-<p>(2) <span class="tex-math tex-display">g(u)\,\mathrm{d}u = \frac{4}{\sqrt{\pi}}\exp(u^2)\cdot u^2\,\mathrm{d}u \quad\text{（原文如此）}</span></p>
-<p>(3) <span class="tex-math tex-display">N\int_{1-0.01}^{1+0.01} g(u)\,\mathrm{d}u \approx N g(1)\times 0.02 = \frac{2}{25\mathrm{e}\sqrt{\pi}} \quad\text{（原文如此）}</span></p>
+<p>(2) <span class="tex-math tex-display">g(u)\,\mathrm{d}u = \frac{4}{\sqrt{\pi}}\exp(u^2)\cdot u^2\,\mathrm{d}u</span> <span class="exam-errata">（勘误：指数中漏写负号，应为 <span class="tex-math">\exp(-u^2)</span>）</span></p>
+<p>(3) <span class="tex-math tex-display">N\int_{1-0.01}^{1+0.01} g(u)\,\mathrm{d}u \approx N g(1)\times 0.02 = \frac{2}{25\mathrm{e}\sqrt{\pi}}</span> <span class="exam-errata">（勘误：右端漏写因子 <span class="tex-math">N</span>）</span></p>
 </dd>
 <dt><span>（四）</span></dt>
 <dd>
@@ -36,7 +36,7 @@ title: "热学期中试卷（物理系第一套）参考解答"
 <p>(2) <span class="tex-math tex-display">\int_{kT}^{\infty}\frac{1}{kT}\exp\left(-\frac{\varepsilon}{kT}\right)\mathrm{d}\varepsilon = \frac{1}{\mathrm{e}}</span></p>
 <p>(3) <span class="tex-math tex-display">\bar{\varepsilon} = \int_0^{\infty}\varepsilon\cdot\frac{1}{kT}\exp\left(-\frac{\varepsilon}{kT}\right)\mathrm{d}\varepsilon = kT</span></p>
 <p>(4) 有 2 个自由度。因为是气体，所以是 2 个平动自由度。例如在低温下固体表面吸附的单分子层，假如能够忽略衬底分子与被吸附分子间相互作用，则单分子层可近似认为是 2 维理想气体。</p>
-<p>(5) 这是 2 维理想气体的麦克斯韦速度分布，所以速度分布表达式为 <span class="tex-math tex-display">f(v_x)\,\mathrm{d}v_x\,f(v_y)\,\mathrm{d}v_y = \left[\frac{m}{2\pi kT}\right]\exp\left[-\frac{m(v_x^2+v_y^2)}{2kT}\right]\mathrm{d}v_x\,\mathrm{d}v_y</span> 速率分布表达式为 <span class="tex-math tex-display">f(v)\,\mathrm{d}v = 2\pi v\,\mathrm{d}v\cdot\left[\frac{m}{2\pi kT}\right]\exp\left[-\frac{mv^2}{2kT}\right] = \left[\frac{m}{kT}\right]\exp\left[\frac{mv^2}{2kT}\right]v\,\mathrm{d}v \quad\text{（原文如此）}</span></p>
+<p>(5) 这是 2 维理想气体的麦克斯韦速度分布，所以速度分布表达式为 <span class="tex-math tex-display">f(v_x)\,\mathrm{d}v_x\,f(v_y)\,\mathrm{d}v_y = \left[\frac{m}{2\pi kT}\right]\exp\left[-\frac{m(v_x^2+v_y^2)}{2kT}\right]\mathrm{d}v_x\,\mathrm{d}v_y</span> 速率分布表达式为 <span class="tex-math tex-display">f(v)\,\mathrm{d}v = 2\pi v\,\mathrm{d}v\cdot\left[\frac{m}{2\pi kT}\right]\exp\left[-\frac{mv^2}{2kT}\right] = \left[\frac{m}{kT}\right]\exp\left[\frac{mv^2}{2kT}\right]v\,\mathrm{d}v</span> <span class="exam-errata">（勘误：末项指数中漏写负号，应为 <span class="tex-math">\exp\left[-\frac{mv^2}{2kT}\right]</span>）</span></p>
 </dd>
 <dt><span>（五）</span></dt>
 <dd>
@@ -51,10 +51,10 @@ title: "热学期中试卷（物理系第一套）参考解答"
 V\frac{\mathrm{d}n}{\mathrm{d}t} &amp;= -(1/4)\,n\bar{v}A \tag{1}
 \end{align}</span> 又 <span class="tex-math tex-display">\begin{align}
 p &amp;= nkT \tag{2}
-\end{align}</span> 因为是不变的（原文如此），由 (1)、(2) 式可以得到 <span class="tex-math tex-display">\begin{align}
+\end{align}</span> 因为是不变的<span class="exam-errata">（勘误：漏写符号 <span class="tex-math">T</span>，应为“因为 <span class="tex-math">T</span> 是不变的”）</span>，由 (1)、(2) 式可以得到 <span class="tex-math tex-display">\begin{align}
 p &amp;= p_0\exp[-(1/4)(A\bar{v}/V)t] \qquad\text{(3)}\\
-t &amp;= \frac{4V}{A\bar{v}}\ln\frac{p}{p_0} - \frac{4V}{A}\sqrt{\frac{\pi m}{8kT}}\ln\frac{p}{p_0}\quad\text{（原文如此）} \qquad\text{(4)}
-\end{align}</span></p>
+t &amp;= \frac{4V}{A\bar{v}}\ln\frac{p}{p_0} - \frac{4V}{A}\sqrt{\frac{\pi m}{8kT}}\ln\frac{p}{p_0} \qquad\text{(4)}
+\end{align}</span> <span class="exam-errata">（勘误：式 (4) 中两项之间应为等号，且 <span class="tex-math">\ln\frac{p}{p_0}</span> 应为 <span class="tex-math">\ln\frac{p_0}{p}</span>）</span></p>
 </dd>
 <dt><span>（七）</span></dt>
 <dd>
@@ -63,7 +63,7 @@ t &amp;= \frac{4V}{A\bar{v}}\ln\frac{p}{p_0} - \frac{4V}{A}\sqrt{\frac{\pi m}{8k
 </dd>
 <dt><span>（八）</span></dt>
 <dd>
-<p>设玻璃管长度为 <span class="tex-math">L</span>，建立坐标系，玻璃管两端的坐标分别为 <span class="tex-math">0</span>，<span class="tex-math">x</span>（原文如此）。问题是要求出温度沿 <span class="tex-math">x</span> 的分布。由于已经达到稳态，则各点的热流相等，所以 <span class="tex-math tex-display">\frac{\mathrm{d}q}{\mathrm{d}t} = k\sqrt{T}\,\frac{\mathrm{d}T}{\mathrm{d}x}A</span> 其中 <span class="tex-math">k</span> 为一个比例系数。也就是说 <span class="tex-math tex-display">\frac{\mathrm{d}T}{\mathrm{d}x}\sqrt{T} = C = \mathrm{const}</span> 对上式分离变量积分可以得到 <span class="tex-math tex-display">T = \left(\frac{3}{2}Cx + B\right)^{2/3}</span> 将边界条件 <span class="tex-math">T(0)=T_1</span>，<span class="tex-math">T(L)=T_2</span> 分别代入上式，得到 <span class="tex-math tex-display">T(x) = \left(\frac{T_2^{3/2}-T_1^{3/2}}{L}x + T_1^{3/2}\right)^{2/3}</span> 将 <span class="tex-math">x = L/2</span> 代入，得到 <span class="tex-math tex-display">T(L/2) = \left(\frac{1}{2}T_1^{3/2} + \frac{1}{2}T_2^{3/2}\right)^{2/3}</span></p>
+<p>设玻璃管长度为 <span class="tex-math">L</span>，建立坐标系，玻璃管两端的坐标分别为 <span class="tex-math">0</span>，<span class="tex-math">x</span><span class="exam-errata">（勘误：应为 <span class="tex-math">0</span>，<span class="tex-math">L</span>）</span>。问题是要求出温度沿 <span class="tex-math">x</span> 的分布。由于已经达到稳态，则各点的热流相等，所以 <span class="tex-math tex-display">\frac{\mathrm{d}q}{\mathrm{d}t} = k\sqrt{T}\,\frac{\mathrm{d}T}{\mathrm{d}x}A</span> 其中 <span class="tex-math">k</span> 为一个比例系数。也就是说 <span class="tex-math tex-display">\frac{\mathrm{d}T}{\mathrm{d}x}\sqrt{T} = C = \mathrm{const}</span> 对上式分离变量积分可以得到 <span class="tex-math tex-display">T = \left(\frac{3}{2}Cx + B\right)^{2/3}</span> 将边界条件 <span class="tex-math">T(0)=T_1</span>，<span class="tex-math">T(L)=T_2</span> 分别代入上式，得到 <span class="tex-math tex-display">T(x) = \left(\frac{T_2^{3/2}-T_1^{3/2}}{L}x + T_1^{3/2}\right)^{2/3}</span> 将 <span class="tex-math">x = L/2</span> 代入，得到 <span class="tex-math tex-display">T(L/2) = \left(\frac{1}{2}T_1^{3/2} + \frac{1}{2}T_2^{3/2}\right)^{2/3}</span></p>
 </dd>
 </dl>
 </div>

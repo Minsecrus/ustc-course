@@ -6,7 +6,7 @@ title: "2020 年秋季学期线性代数 A2 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a2/2020-fall-midterm) / [答案](/math/linear-algebra-a2/2020-fall-midterm-answers) / **试题+答案** · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2020-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2020-fall-midterm/2020-fall-midterm.tex)
+[试题](/math/linear-algebra-a2/2020-fall-midterm) / [答案](/math/linear-algebra-a2/2020-fall-midterm-answers) / **试题+答案** · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2020-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2020-fall-midterm/2020-fall-midterm.tex)
 
 </div>
 
@@ -27,7 +27,7 @@ title: "2020 年秋季学期线性代数 A2 期中试卷及参考解答"
 <dt><span>3.</span></dt>
 <dd>
 <p>设 <span class="tex-math">P = J_n(1)</span> 是 <span class="tex-math">n</span> 阶 Jordan 块．求复线性空间 <span class="tex-math">\mathbb{C}^{n \times n}</span> 上的线性变换 <span class="tex-math">\mathcal{A}(X) = P^{-1} X P</span> 的所有特征值及其对应的特征子空间．</p>
-<p><strong>【解答】</strong> <span class="tex-math">\mathcal{A}(X) = \lambda X\ (X \neq O)</span> <span class="tex-math">\Rightarrow XP = \lambda PX</span> <span class="tex-math">\Rightarrow (\lambda P - I)X = X(P - I)</span> <span class="tex-math">\Rightarrow (\lambda P - I)^n X = X(P - I)^n = O</span> <span class="tex-math">\Rightarrow \lambda = 1</span> <span class="tex-math">\Rightarrow</span> 特征值空间（原文如此）<span class="tex-math">= \{f(P) \mid f \in \mathbb{C}[x]\}</span>．</p>
+<p><strong>【解答】</strong> <span class="tex-math">\mathcal{A}(X) = \lambda X\ (X \neq O)</span> <span class="tex-math">\Rightarrow XP = \lambda PX</span> <span class="tex-math">\Rightarrow (\lambda P - I)X = X(P - I)</span> <span class="tex-math">\Rightarrow (\lambda P - I)^n X = X(P - I)^n = O</span> <span class="tex-math">\Rightarrow \lambda = 1</span> <span class="tex-math">\Rightarrow</span> 特征值空间<span class="exam-errata">（勘误：应为“特征子空间”）</span> <span class="tex-math">= \{f(P) \mid f \in \mathbb{C}[x]\}</span>．</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -63,7 +63,7 @@ C_1 &amp; E &amp; &amp; \\
 <p>易知 <span class="tex-math">\operatorname{Ker} f(\mathcal{A})</span> 和 <span class="tex-math">\operatorname{Ker} g(\mathcal{A})</span> 都是 <span class="tex-math">\operatorname{Ker} f(\mathcal{A})g(\mathcal{A})</span> 的子空间．</p>
 <p>对任意 <span class="tex-math">\alpha \in \operatorname{Ker} f(\mathcal{A})g(\mathcal{A})</span>，有 <span class="tex-math">\alpha = \alpha_1 + \alpha_2</span>，其中 <span class="tex-math">\alpha_1 = u(\mathcal{A})f(\mathcal{A})\alpha \in \operatorname{Ker} g(\mathcal{A})</span>，<span class="tex-math">\alpha_2 = v(\mathcal{A})g(\mathcal{A})\alpha \in \operatorname{Ker} f(\mathcal{A})</span>．故 <span class="tex-math">\operatorname{Ker} f(\mathcal{A})g(\mathcal{A}) \subset \operatorname{Ker} f(\mathcal{A}) + \operatorname{Ker} g(\mathcal{A})</span>．</p>
 <p>特别，当 <span class="tex-math">\alpha \in \operatorname{Ker} f(\mathcal{A}) \cap \operatorname{Ker} g(\mathcal{A})</span> 时，由 <span class="tex-math">\alpha_1 = \alpha_2 = 0</span>，得 <span class="tex-math">\alpha = 0</span>．</p>
-<p>综上，<span class="tex-math">V</span>（原文如此）<span class="tex-math">= \operatorname{Ker} f(\mathcal{A}) \oplus \operatorname{Ker} g(\mathcal{A})</span>．</p>
+<p>综上，<span class="tex-math">V</span><span class="exam-errata">（勘误：此处 <span class="tex-math">V</span> 应为 <span class="tex-math">\operatorname{Ker} f(\mathcal{A})g(\mathcal{A})</span>）</span> <span class="tex-math">= \operatorname{Ker} f(\mathcal{A}) \oplus \operatorname{Ker} g(\mathcal{A})</span>．</p>
 </dd>
 </dl>
 </div>

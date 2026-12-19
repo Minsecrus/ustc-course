@@ -6,7 +6,7 @@ title: "2025 年秋季学期代数几何期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/algebraic-geometry/2025-fall-final) / [答案](/math/algebraic-geometry/2025-fall-final-answers) / **试题+答案** · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-geometry/pdf/2025-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-geometry/latex/2025-fall-final/2025-fall-final.tex)
+[试题](/math/algebraic-geometry/2025-fall-final) / [答案](/math/algebraic-geometry/2025-fall-final-answers) / **试题+答案** · [下载 PDF（115 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/algebraic-geometry/pdf/2025-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/algebraic-geometry/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 
@@ -119,7 +119,7 @@ title: "2025 年秋季学期代数几何期末试卷及参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)|_U = \mathcal{O}_U \cdot \dfrac{1}{t(t+1)}</span>（原文如此），<span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)|_V = \mathcal{O}_V \cdot 1</span>。（7分）</p>
+<p><span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)|_U = \mathcal{O}_U \cdot \dfrac{1}{t(t+1)}</span><span class="exam-errata">（勘误：分母应为 <span class="tex-math">t(t-1)</span>）</span>，<span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)|_V = \mathcal{O}_V \cdot 1</span>。（7分）</p>
 <p><span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)_{[1,0]} = k[t]_{(t)} \cdot \dfrac{1}{t}</span>，<span class="tex-math">\mathcal{O}_{\mathbb{P}^1}(P + Q)_{[0,1]} = k[s]_{(s)} = \mathcal{O}_{\mathbb{P}^1, [0,1]}</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
@@ -249,7 +249,7 @@ title: "2025 年秋季学期代数几何期末试卷及参考解答"
 <div class="minipage">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/math/algebraic-geometry/2025-fall-final-with-answers-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 </div>
-<p>将 <span class="tex-math">x = \lambda y</span> 代入 <span class="tex-math">f(x, y) = 0</span>，得 <span class="tex-math">f(\lambda y, y) = a y^2 (y - h(\lambda))</span>，<span class="tex-math">h(\lambda) \in k[\lambda]</span>（原文如此）。</p>
+<p>将 <span class="tex-math">x = \lambda y</span> 代入 <span class="tex-math">f(x, y) = 0</span>，得 <span class="tex-math">f(\lambda y, y) = a y^2 (y - h(\lambda))</span>，<span class="tex-math">h(\lambda) \in k[\lambda]</span><span class="exam-errata">（勘误：一般情形下 <span class="tex-math">a</span> 依赖于 <span class="tex-math">\lambda</span> 且 <span class="tex-math">h(\lambda)=-g_2(\lambda,1)/g_3(\lambda,1)\in k(\lambda)</span>，而非必属 <span class="tex-math">k[\lambda]</span>）</span>。</p>
 <p>令 <span class="tex-math tex-display">\begin{align*}
       \phi &amp;: \mathbb{A}^1 \dashrightarrow C \cap \{Z \neq 0\}, &amp; \lambda &amp;\longmapsto \bigl(\lambda h(\lambda),\, h(\lambda)\bigr), \\
       \phi^{-1} &amp;: C \cap \{Z \neq 0\} \dashrightarrow \mathbb{A}^1, &amp; (x, y) &amp;\longmapsto x/y.

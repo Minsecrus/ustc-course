@@ -6,7 +6,7 @@ title: "2018 年秋季学期数学分析 B3 期末试卷（B 卷）及参考解�
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2018-fall-final-b) / [答案](/math/mathematical-analysis-b3/2018-fall-final-b-answers) / **试题+答案** · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2018-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2018-fall-final-b/2018-fall-final-b.tex)
+[试题](/math/mathematical-analysis-b3/2018-fall-final-b) / [答案](/math/mathematical-analysis-b3/2018-fall-final-b-answers) / **试题+答案** · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2018-fall-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2018-fall-final-b/2018-fall-final-b.tex)
 
 </div>
 
@@ -70,7 +70,7 @@ title: "2018 年秋季学期数学分析 B3 期末试卷（B 卷）及参考解�
 <dt><span>问题七</span></dt>
 <dd>
 <p>（14分）设<span class="tex-math">E=\left\{(x,y,z)\in\mathbb R^3\,\middle|\,\varphi(x,y,z):=\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{b^2}=1\right\}</span>，其中<span class="tex-math">a&gt;b&gt;0</span>为常数。</p>
-<p><strong>7A</strong> 证明<span class="tex-math">T</span>（原文如此，应为<span class="tex-math">E</span>）为<span class="tex-math">\mathbb R^3</span>中的<span class="tex-math">C^1</span>曲面。</p>
+<p><strong>7A</strong> 证明<span class="tex-math">T</span><span class="exam-errata">（勘误：应为 <span class="tex-math">E</span>）</span>为<span class="tex-math">\mathbb R^3</span>中的<span class="tex-math">C^1</span>曲面。</p>
 <p><strong>【解答】</strong> <strong>7A.</strong> 函数<span class="tex-math">\varphi</span>为光滑函数，且 <span class="tex-math tex-display">\nabla\varphi=(2x/a^2,\,2y/b^2,\,2z/b^2).</span> 若梯度为零，则<span class="tex-math">(x,y,z)=(0,0,0)</span>，与<span class="tex-math">\varphi=1</span>矛盾。因此<span class="tex-math">1</span>为正则值；或逐点对某一非零偏导应用隐函数定理，可知<span class="tex-math">E=\varphi^{-1}(1)</span>是<span class="tex-math">\mathbb R^3</span>中的二维<span class="tex-math">C^1</span>曲面。</p>
 <p><strong>7B</strong> 证明定义在<span class="tex-math">E</span>上的函数<span class="tex-math">f(x,y,z)=x^2+y^2+z^2</span>能取到最大值，并求出该值。</p>
 <p><strong>【解答】</strong> <strong>7B.</strong> <span class="tex-math">E=\varphi^{-1}(\{1\})</span>为闭集。由约束得<span class="tex-math">|x|\le a</span>，<span class="tex-math">|y|,|z|\le b</span>，所以<span class="tex-math">E</span>有界；又<span class="tex-math">(a,0,0)\in E</span>，故其非空。欧氏空间中闭有界集紧致，连续函数<span class="tex-math">f</span>在<span class="tex-math">E</span>上必取得最大值。</p>

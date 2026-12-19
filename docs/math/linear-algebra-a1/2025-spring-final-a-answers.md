@@ -6,7 +6,7 @@ title: "2025 年春季学期线性代数 A1 期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a1/2025-spring-final-a) / **答案** / [试题+答案](/math/linear-algebra-a1/2025-spring-final-a-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2025-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2025-spring-final-a/2025-spring-final-a.tex)
+[试题](/math/linear-algebra-a1/2025-spring-final-a) / **答案** / [试题+答案](/math/linear-algebra-a1/2025-spring-final-a-with-answers) · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2025-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2025-spring-final-a/2025-spring-final-a.tex)
 
 </div>
 
@@ -19,7 +19,7 @@ title: "2025 年春季学期线性代数 A1 期末试卷（A 卷）参考解答"
 <dt><span>1b.</span></dt>
 <dd>
 <p>设 <span class="tex-math">B = A^{1000}</span>，则 <span class="tex-math">I, B, B^2, B^3, B^4</span> 的秩依次为 <span class="tex-math">2025, 1025, 25, 0, 0</span>．（5 分）</p>
-<p>从而 <span class="tex-math">B</span> 的 Joran（原文如此）标准形由 <span class="tex-math">975</span> 个 <span class="tex-math">J_2(0)</span> 和 <span class="tex-math">25</span> 个 <span class="tex-math">J_3(0)</span> 构成．（10 分）</p>
+<p>从而 <span class="tex-math">B</span> 的 Jordan 标准形由 <span class="tex-math">975</span> 个 <span class="tex-math">J_2(0)</span> 和 <span class="tex-math">25</span> 个 <span class="tex-math">J_3(0)</span> 构成．（10 分）</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

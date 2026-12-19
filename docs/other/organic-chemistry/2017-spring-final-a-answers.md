@@ -6,7 +6,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-[试题](/other/organic-chemistry/2017-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [下载 PDF（964 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
+[试题](/other/organic-chemistry/2017-spring-final-a) / **答案** / [试题+答案](/other/organic-chemistry/2017-spring-final-a-with-answers) · [下载 PDF（966 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/other/organic-chemistry/pdf/2017-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/other/organic-chemistry/latex/2017-spring-final-a/2017-spring-final-a.tex)
 
 </div>
 
@@ -196,7 +196,7 @@ title: "2017 年春季学期有机化学 A(II) 期末试卷（A 卷）参考解�
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-img-53.png" alt="图 53" loading="lazy" /></span></div>
 </div>
 <p>B：<span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-46.svg" alt="图 46" loading="lazy" /></span> C：<span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-47.svg" alt="图 47" loading="lazy" /></span> D：<span class="tikz-fig chem"><img src="/assets/other/organic-chemistry/2017-spring-final-a-answers-fig-48.svg" alt="图 48" loading="lazy" /></span></p>
-<p>B：<span class="tex-math">\delta</span> 6.81(s, 4H)，芳环 H；8.58（原文如此）(s, 2H)，OH。 D：<span class="tex-math">\delta</span> 6.83(s, 4H)，芳环 H；3.75(s, 6H)，OCH<span class="tex-math">_3</span>。</p>
+<p>B：<span class="tex-math">\delta</span> 6.81(s, 4H)，芳环 H；8.58<span class="exam-errata">（勘误：题干作 8.59）</span>(s, 2H)，OH。 D：<span class="tex-math">\delta</span> 6.83(s, 4H)，芳环 H；3.75(s, 6H)，OCH<span class="tex-math">_3</span>。</p>
 </dd>
 </dl>
 </div>

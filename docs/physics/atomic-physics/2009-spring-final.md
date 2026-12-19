@@ -6,7 +6,7 @@ title: "2009 年春季学期原子物理学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2009-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2009-spring-final/2009-spring-final.tex)
+[下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2009-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2009-spring-final/2009-spring-final.tex)
 
 </div>
 
@@ -248,7 +248,7 @@ title: "2009 年春季学期原子物理学期末试卷"
 ## 六、（8%）
 
 <div class="exam-body" v-pre>
-<p>已知氢原子的归一化波函数为 <span class="tex-math tex-display">u_{nlm}(r,\theta,\varphi)=\frac{1}{8\sqrt{\pi}\,a_0^{3/2}}\,\frac{r}{a_0}\exp\left\{-\frac{r}{2a_0}\right\}\cos\theta\quad\text{（原文如此）}</span> 求电子的角动量算符的平均值，其中 <span class="tex-math tex-display">\hat{l}^2=-\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\,\frac{\partial}{\partial\theta}\right)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right],
+<p>已知氢原子的归一化波函数为 <span class="tex-math tex-display">u_{nlm}(r,\theta,\varphi)=\frac{1}{8\sqrt{\pi}\,a_0^{3/2}}\,\frac{r}{a_0}\exp\left\{-\frac{r}{2a_0}\right\}\cos\theta</span> <span class="exam-errata">（勘误：归一化系数应为 <span class="tex-math">\frac{1}{4\sqrt{2\pi}\,a_0^{3/2}}</span>（即 <span class="tex-math">\frac{1}{\sqrt{32\pi}\,a_0^{3/2}}</span>））</span> 求电子的角动量算符的平均值，其中 <span class="tex-math tex-display">\hat{l}^2=-\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\,\frac{\partial}{\partial\theta}\right)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right],
 \qquad
 \hat{l}_z=-\mathrm{i}\hbar\frac{\partial}{\partial\varphi}.</span></p>
 </div>

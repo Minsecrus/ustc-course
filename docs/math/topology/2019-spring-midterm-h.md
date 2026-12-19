@@ -6,7 +6,7 @@ title: "2019 年春季学期拓扑学（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2019-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2019-spring-midterm-h/2019-spring-midterm-h.tex)
+[下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2019-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2019-spring-midterm-h/2019-spring-midterm-h.tex)
 
 </div>
 
@@ -216,7 +216,7 @@ title: "2019 年春季学期拓扑学（H）期中试卷"
 </dd>
 <dt><span>（2）</span></dt>
 <dd>
-<p>设 <span class="tex-math">aA \subseteq X</span>（原文如此）至少含有两个点，证明 <span class="tex-math">A</span> 不连通；</p>
+<p>设 <span class="tex-math">aA \subseteq X</span><span class="exam-errata">（勘误：应为 <span class="tex-math">A \subseteq X</span>）</span>至少含有两个点，证明 <span class="tex-math">A</span> 不连通；</p>
 </dd>
 <dt><span>（3）</span></dt>
 <dd>

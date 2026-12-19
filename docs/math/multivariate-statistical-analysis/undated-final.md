@@ -6,7 +6,7 @@ title: "多元统计分析期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/multivariate-statistical-analysis/undated-final-answers) / [试题+答案](/math/multivariate-statistical-analysis/undated-final-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/multivariate-statistical-analysis/pdf/undated-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/multivariate-statistical-analysis/latex/undated-final/undated-final.tex)
+**试题** / [答案](/math/multivariate-statistical-analysis/undated-final-answers) / [试题+答案](/math/multivariate-statistical-analysis/undated-final-with-answers) · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/multivariate-statistical-analysis/pdf/undated-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/multivariate-statistical-analysis/latex/undated-final/undated-final.tex)
 
 </div>
 
@@ -113,7 +113,7 @@ title: "多元统计分析期末试卷"
   \lambda_1 &amp;= 1.96, &amp;\qquad e_1' &amp;= (0.625,\ 0.593,\ 0.507); \\
   \lambda_2 &amp;= 0.68, &amp;\qquad e_2' &amp;= (-0.219,\ -0.491,\ 0.843); \\
   \lambda_3 &amp;= 0.36, &amp;\qquad e_1' &amp;= (0.749,\ -0.638,\ -0.177).
-\end{alignat*}</span> <span>（原件第三行印作 <span class="tex-math">e_1'</span>，原文如此。）</span></p>
+\end{alignat*}</span> <span class="exam-errata">（勘误：原件第三行印作 <span class="tex-math">e_1'</span>，应为 <span class="tex-math">e_3'</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

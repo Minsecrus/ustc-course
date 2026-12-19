@@ -6,12 +6,13 @@ title: "2011 年春季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2011-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2011-spring-final/2011-spring-final.tex)
+[下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2011-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2011-spring-final/2011-spring-final.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<h2 class="unnumbered" id="填空题5-分-times-8-40-分原文如此">1. 填空题（5 分 <span class="tex-math">\times</span> 8 = 40 分）（原文如此）</h2>
+<h2 class="unnumbered" id="填空题5-分-times-8-40-分">1. 填空题（5 分 <span class="tex-math">\times</span> 8 = 40 分）</h2>
+<p><span class="exam-note">（注：原卷此处标 8 题，实际列出 9 小题）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -122,7 +123,7 @@ x_2 + 2x_3 + 2x_4 + 6x_5 = b \\
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（8 分）设 <span class="tex-math">V</span> 是欧式空间（原文如此），<span class="tex-math">b_1, \cdots, b_n</span> 是 <span class="tex-math">V</span> 中一组两两正交的非零向量，<span class="tex-math">\beta_i = \sum_{k=1}^n a_{ki} b_k</span>（<span class="tex-math">i = 1, \cdots, m</span>），<span class="tex-math">A = (a_{ij})_{n \times m}</span>. 证明：</p>
+<p>（8 分）设 <span class="tex-math">V</span> 是欧氏空间，<span class="tex-math">b_1, \cdots, b_n</span> 是 <span class="tex-math">V</span> 中一组两两正交的非零向量，<span class="tex-math">\beta_i = \sum_{k=1}^n a_{ki} b_k</span>（<span class="tex-math">i = 1, \cdots, m</span>），<span class="tex-math">A = (a_{ij})_{n \times m}</span>. 证明：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

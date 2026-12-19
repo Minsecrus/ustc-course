@@ -6,7 +6,7 @@ title: "第 4 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-04-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-04-final-nonmath-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-final-nonmath/cmc-04-final-nonmath.tex)
+**试题** / [答案](/math/cmc/cmc-04-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-04-final-nonmath-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-final-nonmath/cmc-04-final-nonmath.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "第 4 届全国大学生数学竞赛决赛（非数学类）试卷"
 ## 二、（本题 15 分）
 
 <div class="exam-body" v-pre>
-<p>设曲面 <span class="tex-math">\Sigma: z^2=x^2+y^2</span>，<span class="tex-math">1\le z\le z</span>（原文如此，应为 <span class="tex-math">1\le z\le 2</span>），其面密度为常数 <span class="tex-math">\rho</span>. 求在原点处的质量为 1 的质点和 <span class="tex-math">\Sigma</span> 之间的引力（记引力常数为 <span class="tex-math">G</span>）.</p>
+<p>设曲面 <span class="tex-math">\Sigma: z^2=x^2+y^2</span>，<span class="tex-math">1\le z\le z</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">1\le z\le z</span>，应为 <span class="tex-math">1\le z\le 2</span>）</span>，其面密度为常数 <span class="tex-math">\rho</span>. 求在原点处的质量为 1 的质点和 <span class="tex-math">\Sigma</span> 之间的引力（记引力常数为 <span class="tex-math">G</span>）.</p>
 </div>
 
 ## 三、（本题 15 分）

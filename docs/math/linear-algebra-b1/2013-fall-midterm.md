@@ -6,7 +6,7 @@ title: "2013 年秋季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2013-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2013-fall-midterm/2013-fall-midterm.tex)
+[下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2013-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2013-fall-midterm/2013-fall-midterm.tex)
 
 </div>
 
@@ -52,7 +52,7 @@ title: "2013 年秋季学期线性代数 B1 期中试卷"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>若齐次线性方程组 <span class="tex-math">AX = 0</span> 有非零解，则非齐次线性方程组 <span class="tex-math">AX = b</span>（<span class="tex-math">x \neq 0</span>）（原文如此）必有无穷多组解。</p>
+<p>若齐次线性方程组 <span class="tex-math">AX = 0</span> 有非零解，则非齐次线性方程组 <span class="tex-math">AX = b</span>（<span class="tex-math">x \neq 0</span>）<span class="exam-errata">（勘误：括号内 <span class="tex-math">x\neq 0</span> 应为 <span class="tex-math">b\neq 0</span>）</span>必有无穷多组解。</p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>

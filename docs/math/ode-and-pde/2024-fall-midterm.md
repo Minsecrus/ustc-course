@@ -6,7 +6,7 @@ title: "2024 年秋季学期微分方程引论期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/ode-and-pde/2024-fall-midterm-answers) / [试题+答案](/math/ode-and-pde/2024-fall-midterm-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2024-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2024-fall-midterm/2024-fall-midterm.tex)
+**试题** / [答案](/math/ode-and-pde/2024-fall-midterm-answers) / [试题+答案](/math/ode-and-pde/2024-fall-midterm-with-answers) · [下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/ode-and-pde/pdf/2024-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/ode-and-pde/latex/2024-fall-midterm/2024-fall-midterm.tex)
 
 </div>
 
@@ -90,7 +90,7 @@ x'' = f(t, x, x') \tag{E}
 </dd>
 <dt><span>(d)</span></dt>
 <dd>
-<p>（5分）证明：如果 <span class="tex-math">|\beta - b|</span> 充分小，那么存在 <span class="tex-math">x'' = f(t, x, x')</span> 的解 <span class="tex-math">\psi</span>，使得 <span class="tex-math">\psi(0) = \alpha</span>，<span class="tex-math">\psi(1) = \beta</span>。（提示：只要证明给定 <span class="tex-math">\beta</span>，可以用隐函数定理说明由 <span class="tex-math">\theta(1, a) = \beta</span> 可解出 <span class="tex-math">a = a(\beta)</span>。）（原文如此；原卷此问中 <span class="tex-math">a</span> 与 <span class="tex-math">\alpha</span> 对调，应为 <span class="tex-math">\psi(0) = a</span>、<span class="tex-math">\theta(1, \alpha) = \beta</span>、<span class="tex-math">\alpha = \alpha(\beta)</span>。）</p>
+<p>（5分）证明：如果 <span class="tex-math">|\beta - b|</span> 充分小，那么存在 <span class="tex-math">x'' = f(t, x, x')</span> 的解 <span class="tex-math">\psi</span>，使得 <span class="tex-math">\psi(0) = \alpha</span>，<span class="tex-math">\psi(1) = \beta</span>。（提示：只要证明给定 <span class="tex-math">\beta</span>，可以用隐函数定理说明由 <span class="tex-math">\theta(1, a) = \beta</span> 可解出 <span class="tex-math">a = a(\beta)</span>。）<span class="exam-errata">（勘误：原卷此问中 <span class="tex-math">a</span> 与 <span class="tex-math">\alpha</span> 对调，应为 <span class="tex-math">\psi(0) = a</span>、<span class="tex-math">\theta(1, \alpha) = \beta</span>、<span class="tex-math">\alpha = \alpha(\beta)</span>）</span></p>
 <p>（提醒：每一小问都可以用前面题目的结论，即使你无法证明。注意区分 <span class="tex-math">a</span> 与 <span class="tex-math">\alpha</span>）</p>
 </dd>
 </dl>

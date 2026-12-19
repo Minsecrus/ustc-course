@@ -21,7 +21,7 @@ title: "2025 年春季学期线性代数 A1 期末试卷（A 卷）及参考解�
 <dd>
 <p>（15 分）设 <span class="tex-math">A = J_{2025}(0)</span> 是 Jordan 块．求 <span class="tex-math">A^{1000}</span> 的 Jordan 标准形．</p>
 <p><strong>【解答】</strong> 设 <span class="tex-math">B = A^{1000}</span>，则 <span class="tex-math">I, B, B^2, B^3, B^4</span> 的秩依次为 <span class="tex-math">2025, 1025, 25, 0, 0</span>．（5 分）</p>
-<p>从而 <span class="tex-math">B</span> 的 Joran（原文如此）标准形由 <span class="tex-math">975</span> 个 <span class="tex-math">J_2(0)</span> 和 <span class="tex-math">25</span> 个 <span class="tex-math">J_3(0)</span> 构成．（10 分）</p>
+<p>从而 <span class="tex-math">B</span> 的 Jordan 标准形由 <span class="tex-math">975</span> 个 <span class="tex-math">J_2(0)</span> 和 <span class="tex-math">25</span> 个 <span class="tex-math">J_3(0)</span> 构成．（10 分）</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

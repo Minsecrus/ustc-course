@@ -145,7 +145,7 @@ title: "2025 年秋季学期拓扑学期中试卷及参考解答"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（14 分）设拓扑空间 <span class="tex-math">X</span> 紧致，<span class="tex-math">Y</span> 满足 T2 公理，<span class="tex-math">f : X \to Y</span> 为局部同胚（即任何 <span class="tex-math">x \in X</span> 有开领域 <span class="tex-math">V</span>，<span class="tex-math">f</span> 同胚的把 <span class="tex-math">V</span> 映为 <span class="tex-math">f(x)</span> 的开领域（原文如此）），则</p>
+<p>（14 分）设拓扑空间 <span class="tex-math">X</span> 紧致，<span class="tex-math">Y</span> 满足 T2 公理，<span class="tex-math">f : X \to Y</span> 为局部同胚（即任何 <span class="tex-math">x \in X</span> 有开邻域 <span class="tex-math">V</span>，<span class="tex-math">f</span> 同胚地把 <span class="tex-math">V</span> 映为 <span class="tex-math">f(x)</span> 的开邻域），则</p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
@@ -217,7 +217,7 @@ title: "2025 年秋季学期拓扑学期中试卷及参考解答"
 </dd>
 <dt><span>•</span></dt>
 <dd>
-<p>验证（原卷此处所标分值已被划去）</p>
+<p>验证<span class="exam-note">（注：原卷此处所标分值已被划去）</span></p>
 </dd>
 </dl>
 </dd>

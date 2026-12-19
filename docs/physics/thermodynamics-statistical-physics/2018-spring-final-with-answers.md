@@ -6,7 +6,7 @@ title: "2018 年春季学期热力学与统计物理（A）期末试卷及参考
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2018-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2018-spring-final-answers) / **试题+答案** · [下载 PDF（110 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2018-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2018-spring-final/2018-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2018-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2018-spring-final-answers) / **试题+答案** · [下载 PDF（114 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2018-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2018-spring-final/2018-spring-final.tex)
 
 </div>
 
@@ -64,7 +64,7 @@ Nk_B\Bigl[2+\ln2\Bigl(\dfrac{k_BT}{\varepsilon}\Bigr)^2\Bigr]=Nk_B\Bigl[2+\ln2+2
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p>位于 <span class="tex-math">\mathbf{r}=(x,y,z)</span> 处、动量为 <span class="tex-math">\mathbf{p}=(p_x,p_y,p_z)</span> 的带电粒子在磁场中的能量为 <span class="tex-math tex-display">\varepsilon=\frac{(p_x-By/2)^2+(p_y+eBx/2)^2+p_z^2}{2m}-\mu B,</span> （式中第一项原文如此）其中 <span class="tex-math">m</span>、<span class="tex-math">e</span> 和 <span class="tex-math">B</span> 分别是粒子质量、电荷和磁场强度。<span class="tex-math">\mu</span> 是粒子的磁矩，可能取值为 <span class="tex-math">\pm\mu_0</span>。体积为 <span class="tex-math">V</span> 的容器里有 <span class="tex-math">N</span> 个这样的粒子，粒子之间的相互作用可以忽略，系统的温度为 <span class="tex-math">T</span>。</p>
+<p>位于 <span class="tex-math">\mathbf{r}=(x,y,z)</span> 处、动量为 <span class="tex-math">\mathbf{p}=(p_x,p_y,p_z)</span> 的带电粒子在磁场中的能量为 <span class="tex-math tex-display">\varepsilon=\frac{(p_x-By/2)^2+(p_y+eBx/2)^2+p_z^2}{2m}-\mu B,</span> <span class="exam-errata">（勘误：式中第一项 <span class="tex-math">(p_x-By/2)^2</span> 漏写电荷 <span class="tex-math">e</span>，应为 <span class="tex-math">(p_x-eBy/2)^2</span>）</span>其中 <span class="tex-math">m</span>、<span class="tex-math">e</span> 和 <span class="tex-math">B</span> 分别是粒子质量、电荷和磁场强度。<span class="tex-math">\mu</span> 是粒子的磁矩，可能取值为 <span class="tex-math">\pm\mu_0</span>。体积为 <span class="tex-math">V</span> 的容器里有 <span class="tex-math">N</span> 个这样的粒子，粒子之间的相互作用可以忽略，系统的温度为 <span class="tex-math">T</span>。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>

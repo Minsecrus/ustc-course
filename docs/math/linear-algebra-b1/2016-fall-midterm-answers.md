@@ -6,7 +6,7 @@ title: "2016 年秋季学期线性代数 B1 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2016-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-fall-midterm-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-midterm/2016-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2016-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-fall-midterm-with-answers) · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-midterm/2016-fall-midterm.tex)
 
 </div>
 
@@ -20,9 +20,9 @@ title: "2016 年秋季学期线性代数 B1 期中试卷参考解答"
 \det(A - 2B)
 &amp;= \det\begin{pmatrix} -\alpha_1 &amp; -\alpha_2 &amp; \beta_1 - 2\beta_2 \end{pmatrix} \\
 &amp;= \det\begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \beta_1 - 2\beta_2 \end{pmatrix} \\
-&amp;= \det\begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \beta_1 \end{pmatrix} - 2\begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \beta_2 \end{pmatrix}\quad\text{（原文如此，漏写 $\det$）} \\
+&amp;= \det\begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \beta_1 \end{pmatrix} - 2\begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \beta_2 \end{pmatrix} \\
 &amp;= |A| - 2|B|.
-\end{align*}</span> 将 <span class="tex-math">|A - 2B| = -2</span> 与 <span class="tex-math">|A| = 1</span> 代入即得 <span class="tex-math">|B| = \frac{3}{2}</span>．</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第 3 行第二项漏写 <span class="tex-math">\det</span>）</span> 将 <span class="tex-math">|A - 2B| = -2</span> 与 <span class="tex-math">|A| = 1</span> 代入即得 <span class="tex-math">|B| = \frac{3}{2}</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -30,15 +30,15 @@ title: "2016 年秋季学期线性代数 B1 期中试卷参考解答"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>（原参考解答未收录此题解答．）</p>
+<p><span class="exam-note">（注：原参考解答未收录此题解答）</span></p>
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
 <p>书上有这样一个结论（例题）： <span class="tex-math tex-display">\operatorname{rank}(A^*) = \begin{cases}
 n, &amp; \operatorname{rank}(A) = n, \\
-n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 $1$）} \\
+n - 1, &amp; \operatorname{rank}(A) = n - 1, \\
 0, &amp; \operatorname{rank}(A) &lt; n - 1.
-\end{cases}</span> 利用这个结论可以得到这里 <span class="tex-math">\operatorname{rank}(A^*) = 0</span>，所以方程组的解空间维数为 <span class="tex-math">4</span>．</p>
+\end{cases}</span> <span class="exam-errata">（勘误：<span class="tex-math">\operatorname{rank}(A) = n - 1</span> 时 <span class="tex-math">\operatorname{rank}(A^*)</span> 应为 <span class="tex-math">1</span>）</span> 利用这个结论可以得到这里 <span class="tex-math">\operatorname{rank}(A^*) = 0</span>，所以方程组的解空间维数为 <span class="tex-math">4</span>．</p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>
@@ -88,7 +88,7 @@ n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 
 \vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots &amp; \vdots \\
 0 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 &amp; \frac{1}{2} \\
 0 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0
-\end{pmatrix},</span> 则 <span class="tex-math">J</span> 与上面这题的 <span class="tex-math">A</span> 就有一样的条件，即 <span class="tex-math">J^n = 0</span>．则原题等价于求 <span class="tex-math">(I + J)^{-1}</span>．注意到 <span class="tex-math">I</span> 与 <span class="tex-math">J</span> 可交换，则有等式成立： <span class="tex-math tex-display">(I + J)(I - J + J^2 - \cdots + (-1)^{n-1} J^{n-1}) = I - J^n = I\quad\text{（原文如此，严格应为 $I - (-J)^n = I$）}.</span> 于是 <span class="tex-math tex-display">(I + J)^{-1} = I - J + J^2 - \cdots + (-1)^{n-1} J^{n-1}.</span></p>
+\end{pmatrix},</span> 则 <span class="tex-math">J</span> 与上面这题的 <span class="tex-math">A</span> 就有一样的条件，即 <span class="tex-math">J^n = 0</span>．则原题等价于求 <span class="tex-math">(I + J)^{-1}</span>．注意到 <span class="tex-math">I</span> 与 <span class="tex-math">J</span> 可交换，则有等式成立： <span class="tex-math tex-display">(I + J)(I - J + J^2 - \cdots + (-1)^{n-1} J^{n-1}) = I - J^n = I.</span> <span class="exam-errata">（勘误：严格应为 <span class="tex-math">I - (-J)^n = I</span>）</span> 于是 <span class="tex-math tex-display">(I + J)^{-1} = I - J + J^2 - \cdots + (-1)^{n-1} J^{n-1}.</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -103,7 +103,7 @@ n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>记 <span class="tex-math">A = \begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \alpha_3 \end{pmatrix}</span>，则原命题等价于 <span class="tex-math">\operatorname{rank}(A) \neq \operatorname{rank}\begin{pmatrix} A &amp; b \end{pmatrix}</span>（原文如此，应为 <span class="tex-math">\beta</span>）．对 <span class="tex-math">\begin{pmatrix} A &amp; b \end{pmatrix}</span>（原文如此）做初等变换： <span class="tex-math tex-display">\begin{align*}
+<p>记 <span class="tex-math">A = \begin{pmatrix} \alpha_1 &amp; \alpha_2 &amp; \alpha_3 \end{pmatrix}</span>，则原命题等价于 <span class="tex-math">\operatorname{rank}(A) \neq \operatorname{rank}\begin{pmatrix} A &amp; b \end{pmatrix}</span><span class="exam-errata">（勘误：末列应为 <span class="tex-math">\beta</span>）</span>．对 <span class="tex-math">\begin{pmatrix} A &amp; b \end{pmatrix}</span><span class="exam-errata">（勘误：末列应为 <span class="tex-math">\beta</span>）</span> 做初等变换： <span class="tex-math tex-display">\begin{align*}
 \begin{pmatrix} a &amp; -2 &amp; -1 &amp; 1 \\ 2 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; 5 &amp; 4 &amp; b \end{pmatrix}
 &amp;\to \begin{pmatrix} a + 2 &amp; -1 &amp; 0 &amp; 1 \\ 2 &amp; 1 &amp; 1 &amp; 0 \\ -8 &amp; 1 &amp; 0 &amp; b \end{pmatrix} \\
 &amp;\to \begin{pmatrix} a - 6 &amp; 0 &amp; 0 &amp; 1 + b \\ 10 &amp; 0 &amp; 1 &amp; -b \\ -8 &amp; 1 &amp; 0 &amp; b \end{pmatrix}.
@@ -111,7 +111,7 @@ n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>初等变换同 (2)．原命题等价于 <span class="tex-math">\operatorname{rank}(A) = \operatorname{rank}\begin{pmatrix} A &amp; b \end{pmatrix} &lt; 3</span>（原文如此，应为 <span class="tex-math">\beta</span>），即 <span class="tex-math">a = 6,\, b \neq -1</span>（原文如此，应为 <span class="tex-math">b = -1</span>；原解答未求出所有表示方法）．</p>
+<p>初等变换同 (2)．原命题等价于 <span class="tex-math">\operatorname{rank}(A) = \operatorname{rank}\begin{pmatrix} A &amp; b \end{pmatrix} &lt; 3</span><span class="exam-errata">（勘误：末列应为 <span class="tex-math">\beta</span>）</span>，即 <span class="tex-math">a = 6,\, b \neq -1</span><span class="exam-errata">（勘误：应为 <span class="tex-math">b = -1</span>；原解答未求出所有表示方法）</span>．</p>
 </dd>
 </dl>
 </dd>
@@ -145,7 +145,7 @@ n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p><strong>Rmk.</strong> 从后半学期的角度来看，这里实际上就是要证明 <span class="tex-math">A</span> 可以相似对角化到矩阵 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; 0 \end{pmatrix}</span>（原文如此，应为 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; -I_{n-r} \end{pmatrix}</span>）．</p>
+<p><strong>Rmk.</strong> 从后半学期的角度来看，这里实际上就是要证明 <span class="tex-math">A</span> 可以相似对角化到矩阵 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; 0 \end{pmatrix}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\begin{pmatrix} I_r &amp; 0 \\ 0 &amp; -I_{n-r} \end{pmatrix}</span>）</span>．</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -154,7 +154,7 @@ n - 1, &amp; \operatorname{rank}(A) = n - 1,\quad\text{（原文如此，应为 
 <dt><span>(2)</span></dt>
 <dd>
 <p>首先证明 <span class="tex-math">W_1</span> 是 <span class="tex-math">F^n</span> 的子空间．只需要验证对于加法与数乘封闭．首先，对于任意的 <span class="tex-math">x_1, x_2 \in W_1</span>，有 <span class="tex-math tex-display">A(x_1 + x_2) = Ax_1 + Ax_2 = x_1 + x_2,</span> 所以 <span class="tex-math">W_1</span> 关于加法封闭．对任意的 <span class="tex-math">x \in W_1, \alpha \in F</span>，有 <span class="tex-math tex-display">A(\alpha x) = \alpha A(x) = \alpha x,</span> 所以 <span class="tex-math">W_1</span> 关于数乘封闭．综上 <span class="tex-math">W_1</span> 是 <span class="tex-math">F^n</span> 的子空间，类似可得 <span class="tex-math">W_2</span> 是 <span class="tex-math">F^n</span> 的子空间．下面来证明后半部分．</p>
-<p>首先 <span class="tex-math">\dim(W_1) = n - \operatorname{rank}(A - I)</span>，<span class="tex-math">\dim(W_2) = n - \operatorname{rank}(A + I)</span>，结合 (1) 可以知道 <span class="tex-math tex-display">\dim(W_1) + \dim(W_2) = n.</span> 于是，如果取出 <span class="tex-math">W_1</span> 的一组基 <span class="tex-math">\{\alpha_i\},\, i = 1, \cdots, r</span>，则可以取出 <span class="tex-math">W_2</span> 的一组基 <span class="tex-math">\{\beta_j\},\, j = i, \cdots, n - r</span>（原文如此，应为 <span class="tex-math">j = 1, \cdots, n - r</span>）．下面只需要证明 <span class="tex-math">\{\alpha_1, \cdots, \alpha_r, \beta_1, \cdots, \beta_{n-r}\}</span> 线性无关．假设它们线性相关，则存在一系列系数 <span class="tex-math">\lambda_i, \mu_j</span>（原文如此，未注明不全为零），使得 <span class="tex-math tex-display">\lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r + \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r} = 0.</span> 等式两边同时作用 <span class="tex-math">A</span> 得到 <span class="tex-math tex-display">\begin{align*}
+<p>首先 <span class="tex-math">\dim(W_1) = n - \operatorname{rank}(A - I)</span>，<span class="tex-math">\dim(W_2) = n - \operatorname{rank}(A + I)</span>，结合 (1) 可以知道 <span class="tex-math tex-display">\dim(W_1) + \dim(W_2) = n.</span> 于是，如果取出 <span class="tex-math">W_1</span> 的一组基 <span class="tex-math">\{\alpha_i\},\, i = 1, \cdots, r</span>，则可以取出 <span class="tex-math">W_2</span> 的一组基 <span class="tex-math">\{\beta_j\},\, j = i, \cdots, n - r</span><span class="exam-errata">（勘误：应为 <span class="tex-math">j = 1, \cdots, n - r</span>）</span>．下面只需要证明 <span class="tex-math">\{\alpha_1, \cdots, \alpha_r, \beta_1, \cdots, \beta_{n-r}\}</span> 线性无关．假设它们线性相关，则存在一系列系数 <span class="tex-math">\lambda_i, \mu_j</span><span class="exam-errata">（勘误：未注明不全为零）</span>，使得 <span class="tex-math tex-display">\lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r + \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r} = 0.</span> 等式两边同时作用 <span class="tex-math">A</span> 得到 <span class="tex-math tex-display">\begin{align*}
 A(\lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r + \mu_1 \beta_1 + \cdots + \mu_{n-r} \beta_{n-r})
 &amp;= \lambda_1 \alpha_1 + \cdots + \lambda_r \alpha_r - \mu_1 \beta_1 + \cdots - \mu_{n-r} \beta_{n-r} \\
 &amp;= 0.

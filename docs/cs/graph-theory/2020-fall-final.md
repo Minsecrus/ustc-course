@@ -6,7 +6,7 @@ title: "2020 年秋季学期图论期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/cs/graph-theory/2020-fall-final-answers) / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
+**试题** / [答案](/cs/graph-theory/2020-fall-final-answers) / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -45,7 +45,7 @@ title: "2020 年秋季学期图论期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>给出一个 <span class="tex-math">k</span> 连通图，及 <span class="tex-math">G</span> 中 <span class="tex-math">k</span> 个定点（原文如此）集合 <span class="tex-math">V'</span>，使得 <span class="tex-math">\omega(g-V')&gt;2</span>（原文如此）。</p>
+<p>给出一个 <span class="tex-math">k</span> 连通图，及 <span class="tex-math">G</span> 中 <span class="tex-math">k</span> 个顶点集合 <span class="tex-math">V'</span>，使得 <span class="tex-math">\omega(g-V')&gt;2</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">g</span>，应为 <span class="tex-math">G</span>）</span>。</p>
 </dd>
 </dl>
 </dd>
@@ -58,7 +58,7 @@ title: "2020 年秋季学期图论期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>对于不是奇圈的欧拉图，存在 2-边着色方案，使得两种颜色，在所有顶点出（原文如此）都出现。</p>
+<p>对于不是奇圈的欧拉图，存在 2-边着色方案，使得两种颜色，在所有顶点处都出现。</p>
 </dd>
 </dl>
 </dd>
@@ -75,7 +75,7 @@ title: "2020 年秋季学期图论期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>假定每条有向变（原文如此）的容量都大于 <span class="tex-math">0</span>，证明：网络中存在从源 <span class="tex-math">s</span> 到汇 <span class="tex-math">t</span> 的有向轨道，等价于最大流量大于 <span class="tex-math">0</span>。</p>
+<p>假定每条有向边的容量都大于 <span class="tex-math">0</span>，证明：网络中存在从源 <span class="tex-math">s</span> 到汇 <span class="tex-math">t</span> 的有向轨道，等价于最大流量大于 <span class="tex-math">0</span>。</p>
 </dd>
 </dl>
 <div class="center">

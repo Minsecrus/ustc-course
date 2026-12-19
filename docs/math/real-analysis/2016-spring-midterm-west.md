@@ -6,7 +6,7 @@ title: "2016 年春季学期实分析期中试卷（西区）"
 
 <div class="exam-links">
 
-[下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2016-spring-midterm-west.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2016-spring-midterm-west/2016-spring-midterm-west.tex)
+[下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2016-spring-midterm-west.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2016-spring-midterm-west/2016-spring-midterm-west.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2016 年春季学期实分析期中试卷（西区）"
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>令 <span class="tex-math">\mathcal{C}</span> 为 Cantor 集，<span class="tex-math">\Phi : [0,1] \to \mathcal{C}</span> 为单调递增且连续的双射（原文如此）。试构造一个 Lebesgue 可测集，但它不是一个 Borel 集。解释理由。</p>
+<p>令 <span class="tex-math">\mathcal{C}</span> 为 Cantor 集，<span class="tex-math">\Phi : [0,1] \to \mathcal{C}</span> 为单调递增且连续的双射<span class="exam-errata">（勘误：不存在 <span class="tex-math">[0,1]\to\mathcal{C}</span> 的连续双射；通常取 Cantor-Lebesgue 函数加 <span class="tex-math">x</span> 映射到 <span class="tex-math">[0,2]</span>）</span>。试构造一个 Lebesgue 可测集，但它不是一个 Borel 集。解释理由。</p>
 </dd>
 </dl>
 </dd>

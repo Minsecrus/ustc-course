@@ -6,7 +6,7 @@ title: "2018 年秋季学期高等实分析期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2018-fall-final/2018-fall-final.tex)
+[下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2018 年秋季学期高等实分析期末试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>设 <span class="tex-math">0 &lt; p_0 \le p_0 \le p \le p_1 \le \infty</span>（原文如此），证明如下包含关系：（20分） <span class="tex-math tex-display">L^{p_0,\infty} \cap L^{p_1,\infty} \subset L^p \subset L^{p,\infty} \subset L^{p_0} + L^{p_1}.</span></p>
+<p>设 <span class="tex-math">0 &lt; p_0 \le p_0 \le p \le p_1 \le \infty</span><span class="exam-errata">（勘误：原文多出重复项 <span class="tex-math">p_0 \le</span>，即 <span class="tex-math">0 &lt; p_0 \le p \le p_1 \le \infty</span>）</span>，证明如下包含关系：（20分） <span class="tex-math tex-display">L^{p_0,\infty} \cap L^{p_1,\infty} \subset L^p \subset L^{p,\infty} \subset L^{p_0} + L^{p_1}.</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

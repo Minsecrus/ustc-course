@@ -6,7 +6,7 @@ title: "2026 年春季学期电动力学期末试卷（王少杰班）（回忆�
 
 <div class="exam-links">
 
-[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2026-spring-final-wsj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2026-spring-final-wsj/2026-spring-final-wsj.tex)
+[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2026-spring-final-wsj.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2026-spring-final-wsj/2026-spring-final-wsj.tex)
 
 </div>
 
@@ -19,7 +19,7 @@ title: "2026 年春季学期电动力学期末试卷（王少杰班）（回忆�
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>已知一个矢量场 <span class="tex-math">F(x)</span> 的散度源和旋度源分别为：<span class="tex-math">\nabla\cdot F(x)=\rho(x)</span>，<span class="tex-math">\nabla\times F(x)-j(x)</span>（原文如此），<span class="tex-math">F</span> 可在全空间内积分，求 <span class="tex-math">F</span>。</p>
+<p>已知一个矢量场 <span class="tex-math">F(x)</span> 的散度源和旋度源分别为：<span class="tex-math">\nabla\cdot F(x)=\rho(x)</span>，<span class="tex-math">\nabla\times F(x)-j(x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\nabla\times F(x)=j(x)</span>）</span>，<span class="tex-math">F</span> 可在全空间内积分，求 <span class="tex-math">F</span>。</p>
 <p>（答案见课后 1-9）</p>
 </dd>
 <dt><span>3.</span></dt>

@@ -6,7 +6,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2019-fall-final) / [答案](/math/linear-algebra-b1/2019-fall-final-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-final/2019-fall-final.tex)
+[试题](/math/linear-algebra-b1/2019-fall-final) / [答案](/math/linear-algebra-b1/2019-fall-final-answers) / **试题+答案** · [下载 PDF（131 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 
@@ -25,7 +25,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 <p><strong>【解答】</strong> 因为 <span class="tex-math">A</span> 与 <span class="tex-math">B</span> 相似，所以它们的特征值相同，即 <span class="tex-math">B</span> 的特征值是 <span class="tex-math">1, 2, 3, 4</span>。下面证明 <span class="tex-math">B^{-1}</span> 的特征值就是 <span class="tex-math">B</span> 的特征值的倒数，因为这是一个可以普遍使用的结论，所以下面把它写成命题的形式。</p>
 <p><strong>命题.</strong> 若 <span class="tex-math">A</span> 可逆，有非零特征值 <span class="tex-math">\lambda</span>，则 <span class="tex-math">\dfrac{1}{\lambda}</span> 是 <span class="tex-math">A^{-1}</span> 的特征值。</p>
 <p><strong>证明：</strong>设 <span class="tex-math">\lambda</span> 对应的特征向量为 <span class="tex-math">x</span>，则有 <span class="tex-math">Ax = \lambda x</span>。两边同时乘 <span class="tex-math">A^{-1}</span> 得到 <span class="tex-math tex-display">x = A^{-1}Ax = \lambda A^{-1}x.</span> 因为这里 <span class="tex-math">\lambda \neq 0</span>，那么我们就可以把它除到左侧： <span class="tex-math tex-display">\frac{1}{\lambda} x = A^{-1}x,</span> 即 <span class="tex-math">\dfrac{1}{\lambda}</span> 是 <span class="tex-math">A^{-1}</span> 的特征值，且 <span class="tex-math">x</span> 是对应的特征向量。</p>
-<p>那么利用这个结论我们就可以知道 <span class="tex-math">B^{-1}</span> 的特征值为 <span class="tex-math">1, \frac{1}{2}, \frac{1}{3}, \frac{1}{3}</span>（原文如此），而 <span class="tex-math">B^{-1} - I</span> 的特征值就是 <span class="tex-math">B^{-1}</span> 的特征值减 <span class="tex-math">1</span>，所以 <span class="tex-math">B^{-1} - I</span> 的特征值是 <span class="tex-math">0, -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}</span>，从而 <span class="tex-math">B^{-1} - I</span> 的行列式就是特征值的乘积，就是 <span class="tex-math">0</span>。</p>
+<p>那么利用这个结论我们就可以知道 <span class="tex-math">B^{-1}</span> 的特征值为 <span class="tex-math">1, \frac{1}{2}, \frac{1}{3}, \frac{1}{3}</span><span class="exam-errata">（勘误：末项应为 <span class="tex-math">\frac{1}{4}</span>）</span>，而 <span class="tex-math">B^{-1} - I</span> 的特征值就是 <span class="tex-math">B^{-1}</span> 的特征值减 <span class="tex-math">1</span>，所以 <span class="tex-math">B^{-1} - I</span> 的特征值是 <span class="tex-math">0, -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}</span>，从而 <span class="tex-math">B^{-1} - I</span> 的行列式就是特征值的乘积，就是 <span class="tex-math">0</span>。</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
@@ -79,7 +79,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
-<p>若 <span class="tex-math">a \neq 0</span>，则类似 (1)（原文如此）可以得到 <span class="tex-math tex-display">A_{11} = A_{12} = A_{13} = a &gt; 0 \text{（原文如此）},</span> 所以 <span class="tex-math">|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13} = 3a^2 &gt; 0</span>。由 <span class="tex-math">A^T = A^*</span> 可知 <span class="tex-math tex-display">|A| = |A^*| = |A|^2,</span> 所以 <span class="tex-math">|A| = 1</span>，则 <span class="tex-math">3a^2 = 1</span>，结合 <span class="tex-math">a &gt; 0</span> 可知 <span class="tex-math">a = \pm\dfrac{\sqrt{3}}{3}</span>（原文如此）。</p>
+<p>若 <span class="tex-math">a \neq 0</span>，则类似 (1)<span class="exam-errata">（勘误：应指 (a)）</span> 可以得到 <span class="tex-math tex-display">A_{11} = A_{12} = A_{13} = a &gt; 0,</span> <span class="exam-errata">（勘误：由 <span class="tex-math">a \neq 0</span> 不能推出 <span class="tex-math">a &gt; 0</span>，漏讨论 <span class="tex-math">a &lt; 0</span>）</span> 所以 <span class="tex-math">|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13} = 3a^2 &gt; 0</span>。由 <span class="tex-math">A^T = A^*</span> 可知 <span class="tex-math tex-display">|A| = |A^*| = |A|^2,</span> 所以 <span class="tex-math">|A| = 1</span>，则 <span class="tex-math">3a^2 = 1</span>，结合 <span class="tex-math">a &gt; 0</span> 可知 <span class="tex-math">a = \pm\dfrac{\sqrt{3}}{3}</span><span class="exam-errata">（勘误：与上文“结合 <span class="tex-math">a &gt; 0</span>”矛盾；实际 <span class="tex-math">a</span> 可正可负，故 <span class="tex-math">a = \pm\frac{\sqrt{3}}{3}</span>）</span>。</p>
 </dd>
 </dl>
 </dd>
@@ -143,8 +143,8 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（8 分）设 <span class="tex-math">3</span> 阶实对称正交矩阵 <span class="tex-math">A</span> 非负定（原文如此），<span class="tex-math">|A| = -1</span>，且 <span class="tex-math">(1, 1, 1)^T</span> 为对应于特征值 <span class="tex-math">-1</span> 的特征向量，求 <span class="tex-math">A</span>。</p>
-<p><strong>【解答】</strong> 由于 <span class="tex-math">A</span> 是实对称阵，所以 <span class="tex-math">A</span> 的特征值全是实数。由于 <span class="tex-math">A</span> 非负定，所以 <span class="tex-math">A</span> 的特征值不全为负数（原文如此）。由于 <span class="tex-math">A</span> 是正交阵，所以 <span class="tex-math">A</span> 的特征值的模长为 <span class="tex-math">1</span>，结合 <span class="tex-math">A</span> 的特征值全是实数可知 <span class="tex-math">A</span> 的特征值只能是 <span class="tex-math">1</span> 或 <span class="tex-math">-1</span>。又由于 <span class="tex-math">A</span> 非负定，所以 <span class="tex-math">A</span> 的特征值不全为负数（原文如此）。从而 <span class="tex-math">A</span> 有一个特征值是 <span class="tex-math">1</span>。由题可得 <span class="tex-math">-1</span> 是 <span class="tex-math">A</span> 的特征值，下面考虑第三个特征值。若第三个特征值是 <span class="tex-math">-1</span>，则 <span class="tex-math">\det(A) = \prod_{i=1}^3 \lambda_i = 1</span>，矛盾，所以第三个特征值一定是 <span class="tex-math">1</span>。</p>
+<p>（8 分）设 <span class="tex-math">3</span> 阶实对称正交矩阵 <span class="tex-math">A</span> 非负定<span class="exam-errata">（勘误：“非负定”与特征值 <span class="tex-math">-1</span> 及 <span class="tex-math">|A| = -1</span> 矛盾）</span>，<span class="tex-math">|A| = -1</span>，且 <span class="tex-math">(1, 1, 1)^T</span> 为对应于特征值 <span class="tex-math">-1</span> 的特征向量，求 <span class="tex-math">A</span>。</p>
+<p><strong>【解答】</strong> 由于 <span class="tex-math">A</span> 是实对称阵，所以 <span class="tex-math">A</span> 的特征值全是实数。由于 <span class="tex-math">A</span> 非负定，所以 <span class="tex-math">A</span> 的特征值不全为负数<span class="exam-errata">（勘误：非负定应指全部特征值非负）</span>。由于 <span class="tex-math">A</span> 是正交阵，所以 <span class="tex-math">A</span> 的特征值的模长为 <span class="tex-math">1</span>，结合 <span class="tex-math">A</span> 的特征值全是实数可知 <span class="tex-math">A</span> 的特征值只能是 <span class="tex-math">1</span> 或 <span class="tex-math">-1</span>。又由于 <span class="tex-math">A</span> 非负定，所以 <span class="tex-math">A</span> 的特征值不全为负数<span class="exam-errata">（勘误：同上，非负定应指全部特征值非负）</span>。从而 <span class="tex-math">A</span> 有一个特征值是 <span class="tex-math">1</span>。由题可得 <span class="tex-math">-1</span> 是 <span class="tex-math">A</span> 的特征值，下面考虑第三个特征值。若第三个特征值是 <span class="tex-math">-1</span>，则 <span class="tex-math">\det(A) = \prod_{i=1}^3 \lambda_i = 1</span>，矛盾，所以第三个特征值一定是 <span class="tex-math">1</span>。</p>
 <p>我们已经求出了 <span class="tex-math">A</span> 的特征值，下面来考虑特征向量。我们知道实对称矩阵的属于不同特征值的特征向量彼此正交，所以属于 <span class="tex-math">1</span> 的特征向量 <span class="tex-math">x = (x_1, x_2, x_3)^T</span> 一定满足 <span class="tex-math tex-display">x_1 + x_2 + x_3 = 0.</span> 这个方程组的解空间的一组基为 <span class="tex-math tex-display">\alpha_1 = \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \quad
   \alpha_2 = \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}.</span> 而因为实对称阵一定可以相似对角化，所以一定有 <span class="tex-math">3</span> 个线性无关的特征向量，所以 <span class="tex-math">\alpha_1, \alpha_2</span> 就是特征值 <span class="tex-math">1</span> 的特征向量。所以记 <span class="tex-math tex-display">P = \begin{pmatrix}
     1 &amp; 1 &amp; 1 \\
@@ -176,7 +176,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
     2 + \frac{1}{2^n} \\[4pt]
     -\frac{1}{2^n} \\[4pt]
     2
-  \end{pmatrix}.</span> （注：原解答此处止于 <span class="tex-math">A^n\alpha</span>，未继续写出最终极限值。）</p>
+  \end{pmatrix}.</span> <span class="exam-note">（注：原解答此处止于 <span class="tex-math">A^n\alpha</span>，未继续写出最终极限值。）</span></p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
@@ -195,7 +195,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>假设向量组线性相关，则存在一系列常数使得 <span class="tex-math tex-display">\lambda_0 \alpha + \dots + \lambda_{n-1} T^{n-1}\alpha = 0.</span> 两边同时作用 <span class="tex-math">n - 1, n - 2, \dots, 1</span> 次（原文如此）即可依次得到 <span class="tex-math">\lambda_i = 0</span>。</p>
+<p>假设向量组线性相关，则存在一系列常数使得 <span class="tex-math tex-display">\lambda_0 \alpha + \dots + \lambda_{n-1} T^{n-1}\alpha = 0.</span> 两边同时作用 <span class="tex-math">n - 1, n - 2, \dots, 1</span> 次<span class="exam-errata">（勘误：应作用 <span class="tex-math">T^{n-1}, T^{n-2}, \dots, T, I</span>（最后还需用原式得 <span class="tex-math">\lambda_{n-1}=0</span>））</span> 即可依次得到 <span class="tex-math">\lambda_i = 0</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -210,9 +210,9 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
   e_1 &amp;= \frac{1}{|1|} = \frac{1}{\sqrt{2\pi}}, \\
   \alpha_2 &amp;= x - \langle x, e_1 \rangle e_1 = x, \\
   e_2 &amp;= \frac{x}{|x|} = \frac{\sqrt{6}\,x}{2\pi^{\frac{3}{2}}}, \\
-  \alpha_3 &amp;= \cos x - \langle \cos x, e_1 \rangle e_1 - \langle x, e_2 \rangle e_2 = \cos x \quad \text{（原文如此，最后一项内积应为 }\langle \cos x, e_2 \rangle\text{）}, \\
+  \alpha_3 &amp;= \cos x - \langle \cos x, e_1 \rangle e_1 - \langle x, e_2 \rangle e_2 = \cos x, \\
   e_3 &amp;= \frac{\cos x}{\sqrt{\pi}}.
-\end{align*}</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：<span class="tex-math">\alpha_3</span> 式中最后一项内积应为 <span class="tex-math">\langle \cos x, e_2 \rangle</span>）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -225,7 +225,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
   \end{pmatrix}.</span> 证明：当 <span class="tex-math">|x| &lt; 3</span> 时，<span class="tex-math">|A| &lt; 10^5</span>。</p>
 <p><strong>【解答】</strong> 先来证明一个引理。</p>
 <p><strong>引理.</strong> 设 <span class="tex-math">A</span> 的对角元全正，且 <span class="tex-math">A</span> 是严格主对角占优的对称矩阵，即对任意的 <span class="tex-math">i</span>，有 <span class="tex-math tex-display">|a_{ii}| &gt; \sum_{j=1,\, j\neq i}^{n} |a_{ij}|,</span> 则 <span class="tex-math">A &gt; 0</span>。</p>
-<p>先来证明 <span class="tex-math">A</span> 可逆。假设 <span class="tex-math">|A| = 0</span>，则方程组 <span class="tex-math">Ax = 0</span> 有非零解 <span class="tex-math">w = (w_1, w_2, \dots, w_n)^T</span>，记 <span class="tex-math">|w_i| = \max_{j=1}^{n} |w_j|</span>，考察第 <span class="tex-math">i</span> 个方程： <span class="tex-math tex-display">a_{i1} w_1 + \dots + a_{in} w_n = 0.</span> 注意到 <span class="tex-math">w_i \neq 0</span>，则 <span class="tex-math tex-display">-a_{ii} = a_{i1}\frac{w_1}{w_i} + \dots + a_{i,i-1}\frac{w_{i-1}}{w_i} + a_{i,i+1}\frac{w_{i+1}}{w_i} + \dots + a_{i,n}\frac{w_n}{w_i}.</span> 等式两边同时取绝对值，由绝对值的三角不等式可得 <span class="tex-math tex-display">|a_{ii}| \leqslant \sum_{k=1,\, k\neq i}^{n} |a_{ik}| |c_i| \leqslant \sum_{k=1,\, k\neq i}^{n} |a_{ik}| \quad \text{（原文如此）},</span> 这与 <span class="tex-math">A</span> 的严格主对角占优性质矛盾。因此 <span class="tex-math">|A| \neq 0</span>。下面考虑 <span class="tex-math">A</span> 的特征值。对 <span class="tex-math">A</span> 的特征多项式 <span class="tex-math">\det(\lambda I - A)</span>，当 <span class="tex-math">\lambda \leqslant 0</span> 时， <span class="tex-math tex-display">\det(\lambda I - A) = (-1)^n \det(-\lambda I + A),</span> 其中 <span class="tex-math">-\lambda \geqslant 0</span>，从而 <span class="tex-math">-\lambda I + A</span> 是严格主对角占优矩阵。由上面的结论可知，<span class="tex-math">-\lambda I + A</span> 可逆，从而 <span class="tex-math">\det(\lambda I - A) = (-1)^n \det(-\lambda I + A) \neq 0</span>。于是 <span class="tex-math">A</span> 的特征值不可能小于等于 <span class="tex-math">0</span>，而对称阵的特征值一定是实数，所以 <span class="tex-math">A</span> 的特征值全正。所以 <span class="tex-math">A</span> 正定。</p>
+<p>先来证明 <span class="tex-math">A</span> 可逆。假设 <span class="tex-math">|A| = 0</span>，则方程组 <span class="tex-math">Ax = 0</span> 有非零解 <span class="tex-math">w = (w_1, w_2, \dots, w_n)^T</span>，记 <span class="tex-math">|w_i| = \max_{j=1}^{n} |w_j|</span>，考察第 <span class="tex-math">i</span> 个方程： <span class="tex-math tex-display">a_{i1} w_1 + \dots + a_{in} w_n = 0.</span> 注意到 <span class="tex-math">w_i \neq 0</span>，则 <span class="tex-math tex-display">-a_{ii} = a_{i1}\frac{w_1}{w_i} + \dots + a_{i,i-1}\frac{w_{i-1}}{w_i} + a_{i,i+1}\frac{w_{i+1}}{w_i} + \dots + a_{i,n}\frac{w_n}{w_i}.</span> 等式两边同时取绝对值，由绝对值的三角不等式可得 <span class="tex-math tex-display">|a_{ii}| \leqslant \sum_{k=1,\, k\neq i}^{n} |a_{ik}| |c_i| \leqslant \sum_{k=1,\, k\neq i}^{n} |a_{ik}|,</span> <span class="exam-errata">（勘误：<span class="tex-math">|c_i|</span> 未定义，应为 <span class="tex-math">|w_k/w_i|</span>）</span> 这与 <span class="tex-math">A</span> 的严格主对角占优性质矛盾。因此 <span class="tex-math">|A| \neq 0</span>。下面考虑 <span class="tex-math">A</span> 的特征值。对 <span class="tex-math">A</span> 的特征多项式 <span class="tex-math">\det(\lambda I - A)</span>，当 <span class="tex-math">\lambda \leqslant 0</span> 时， <span class="tex-math tex-display">\det(\lambda I - A) = (-1)^n \det(-\lambda I + A),</span> 其中 <span class="tex-math">-\lambda \geqslant 0</span>，从而 <span class="tex-math">-\lambda I + A</span> 是严格主对角占优矩阵。由上面的结论可知，<span class="tex-math">-\lambda I + A</span> 可逆，从而 <span class="tex-math">\det(\lambda I - A) = (-1)^n \det(-\lambda I + A) \neq 0</span>。于是 <span class="tex-math">A</span> 的特征值不可能小于等于 <span class="tex-math">0</span>，而对称阵的特征值一定是实数，所以 <span class="tex-math">A</span> 的特征值全正。所以 <span class="tex-math">A</span> 正定。</p>
 <p>下面来回到这道题。注意到 <span class="tex-math">A</span> 是一个对称阵，所以 <span class="tex-math">A</span> 的特征值都是实数。对于这题的结论，我们可以联想到均值不等式： <span class="tex-math tex-display">\sqrt[5]{\prod_{i=1}^{5} \lambda_i} \leqslant \frac{\sum_{i=1}^{5} \lambda_i}{5}.</span> 假如能够使用均值不等式（条件是 <span class="tex-math">\lambda_i \geqslant 0</span>），那么结合 <span class="tex-math tex-display">|A| = \prod_{i=1}^{5} \lambda_i, \qquad \operatorname{tr}(A) = \sum_{i=1}^{5} \lambda_i</span> 就可以得到结论。那么问题就是均值不等式的使用条件是否成立。注意到，在题目条件下，<span class="tex-math">A</span> 一定是一个严格主对角占优矩阵，可以得到 <span class="tex-math">A</span> 正定从而 <span class="tex-math">A</span> 的特征值全部大于 <span class="tex-math">0</span>。再利用均值不等式即得 <span class="tex-math tex-display">|A| \leqslant 10^5,</span> 其中等号成立当且仅当 <span class="tex-math">A</span> 有五个相同的特征值，结合 <span class="tex-math">A</span> 是实对称阵，可以得到 <span class="tex-math">A</span> 相似于 <span class="tex-math">10I</span>，但是我们知道与 <span class="tex-math">10I</span> 相似的只有它本身，导致矛盾，因此等号无法取到。</p>
 </dd>
 <dt><span>6.</span></dt>
@@ -300,7 +300,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷及参考解答"
 <dt><span>(3)</span></dt>
 <dd>
 <p>在 (2) 中我们已经求出了 <span class="tex-math">T</span> 在一组基下的矩阵，所以我们可以先计算这个矩阵的特征向量。显然这个矩阵有唯一特征值 <span class="tex-math">-1</span>。考察方程组 <span class="tex-math">(-I - A)x = 0</span> 可得特征向量为 <span class="tex-math tex-display">\alpha_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad
-    \alpha_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},</span> 对应到 <span class="tex-math">V</span> 中的特征向量就是 <span class="tex-math">1, x</span>（原文如此）。</p>
+    \alpha_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},</span> 对应到 <span class="tex-math">V</span> 中的特征向量就是 <span class="tex-math">1, x</span><span class="exam-errata">（勘误：该基下第二基向量为 <span class="tex-math">x+2</span>，故应为 <span class="tex-math">1, x+2</span>）</span>。</p>
 </dd>
 </dl>
 </dd>

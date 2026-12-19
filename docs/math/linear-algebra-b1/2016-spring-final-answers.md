@@ -6,7 +6,7 @@ title: "2016 年春季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2016-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-spring-final-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-spring-final/2016-spring-final.tex)
+[试题](/math/linear-algebra-b1/2016-spring-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-spring-final-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -130,7 +130,7 @@ P = \begin{pmatrix}
 1 &amp; -\frac{1}{2} &amp; -2 \\
 1 &amp; \frac{1}{2} &amp; 0 \\
 0 &amp; 0 &amp; 1
-\end{pmatrix}\text{（原文如此）}.</span> 代入得 <span class="tex-math tex-display">x'^2 - \frac{1}{4}y'^2 + 2\!\left(x' + \frac{1}{2}y'\right) + 2z' - 1 = 0,</span> 配方得 <span class="tex-math tex-display">(x' + 1)^2 - \frac{1}{4}(y' - 2)^2 + 2\!\left(z' - \frac{1}{2}\right) = 0,</span> 故曲面为抛物型．</p>
+\end{pmatrix}.</span> <span class="exam-errata">（勘误：增广矩阵右块第 3 行及 <span class="tex-math">P</span> 的第 3 列应为 <span class="tex-math">(0,-2,1)^{\mathsf{T}}</span>（原文使 <span class="tex-math">P^{\mathsf{T}}AP</span> 不为对角阵））</span> 代入得 <span class="tex-math tex-display">x'^2 - \frac{1}{4}y'^2 + 2\!\left(x' + \frac{1}{2}y'\right) + 2z' - 1 = 0,</span> 配方得 <span class="tex-math tex-display">(x' + 1)^2 - \frac{1}{4}(y' - 2)^2 + 2\!\left(z' - \frac{1}{2}\right) = 0,</span> 故曲面为抛物型．</p>
 </div>
 
 ## 六、（8 分）

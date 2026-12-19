@@ -6,7 +6,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 
 <div class="exam-links">
 
-[试题](/physics/atomic-physics/2004-grad-entrance) / [答案](/physics/atomic-physics/2004-grad-entrance-answers) / **试题+答案** · [下载 PDF（139 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2004-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2004-grad-entrance/2004-grad-entrance.tex)
+[试题](/physics/atomic-physics/2004-grad-entrance) / [答案](/physics/atomic-physics/2004-grad-entrance-answers) / **试题+答案** · [下载 PDF（145 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2004-grad-entrance-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2004-grad-entrance/2004-grad-entrance.tex)
 
 </div>
 
@@ -206,7 +206,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 <dt><span>1.</span></dt>
 <dd>
 <p>试对氢原子、单电离的氦离子和二次电离的锂离子分别求其在主量子数 <span class="tex-math">n=3</span> 的状态中的最大与最小谱项值之间的波数间隔。（17 分）</p>
-<p><strong>【解答】</strong> （参考答案中本大题标题作“共 5 题，共有 86 分”（原文如此），各题分值之和实为 84 分。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：参考答案中本大题标题作“共 5 题，共有 86 分”，各题分值之和实为 84 分）</span></p>
 <p>对类氢离子，考虑相对论效应与自旋-轨道相互作用能： <span class="tex-math tex-display">E=-\frac{RhcZ^2}{n^2}-\frac{Rhc\alpha^2Z^4}{n^3}\left(\frac{1}{j+1/2}-\frac{3}{4n}\right)</span> <span class="tex-math">n=3</span>，<span class="tex-math">l=0,1,2</span>；<span class="tex-math">l=0</span>，<span class="tex-math">j=1/2</span>；<span class="tex-math">l=1</span>，<span class="tex-math">j=1/2,3/2</span>；<span class="tex-math">l=2</span>，<span class="tex-math">j=3/2,5/2</span>；</p>
 <p><span class="tex-math">\therefore</span> 共有三个不同能级：<span class="tex-math">E_{\max}</span> 对应 <span class="tex-math">j_{\max}=5/2</span>；（2分）</p>
 <p><span class="tex-math">E_{\min}</span> 对应 <span class="tex-math">j_{\min}=1/2</span>；（2分）</p>
@@ -214,7 +214,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 <p>氢原子 <span class="tex-math">Z=1</span>：</p>
 <p><span class="tex-math">\displaystyle \Delta\tilde{\nu}_{\mathrm{H}}=\frac{1.097\times10^7\times10^{-2}}{137^2\times3^3}\times\left(\frac{1}{1/2+1/2}-\frac{1}{5/2+1/2}\right)\mathrm{cm^{-1}}\approx0.144\,\mathrm{cm^{-1}}</span>（2分）</p>
 <p><span class="tex-math">\mathrm{He}^+</span><span class="tex-math">Z=2</span><span class="tex-math">\Delta\tilde{\nu}_{\mathrm{He}^+}=\Delta\tilde{\nu}_{\mathrm{H}}Z^4=0.144\times2^4\,\mathrm{cm^{-1}}=2.31\,\mathrm{cm^{-1}}</span>（2分）</p>
-<p><span class="tex-math">\mathrm{Li}^{++}</span><span class="tex-math">Z=3</span><span class="tex-math">\Delta\tilde{\nu}_{\mathrm{L}^{++}}</span>（原文如此）<span class="tex-math">=\Delta\tilde{\nu}_{\mathrm{H}}Z^4=0.144\times3^4\,\mathrm{cm^{-1}}=11.7\,\mathrm{cm^{-1}}</span>（2分）</p>
+<p><span class="tex-math">\mathrm{Li}^{++}</span><span class="tex-math">Z=3</span><span class="tex-math">\Delta\tilde{\nu}_{\mathrm{L}^{++}}</span><span class="exam-errata">（勘误：下标 <span class="tex-math">\mathrm{L}^{++}</span> 应为 <span class="tex-math">\mathrm{Li}^{++}</span>）</span> <span class="tex-math">=\Delta\tilde{\nu}_{\mathrm{H}}Z^4=0.144\times3^4\,\mathrm{cm^{-1}}=11.7\,\mathrm{cm^{-1}}</span>（2分）</p>
 <p>----（17 分）</p>
 </dd>
 <dt><span>2.</span></dt>
@@ -226,7 +226,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 <p>在 <span class="tex-math">x</span> 方向上，其解为 <span class="tex-math">u_x=A\cos k_1x+B\sin k_1x</span>， <span class="tex-math">\displaystyle E_x=\frac{\hbar^2k_1^2}{2m}</span>（2分）</p>
 <p>在 <span class="tex-math">x=0</span> 处的边界条件导致 <span class="tex-math">A=0</span>，<span class="tex-math">u_x=B\sin k_1x</span>（3分）</p>
 <p>在 <span class="tex-math">x=a</span> 处 <span class="tex-math">B\sin k_1a=0</span>，因此有</p>
-<p><span class="tex-math">k_1a=n\pi</span><span style="color: red">[据上下文补]</span>（原卷此处 <span class="tex-math">\pi</span> 印成乱码字符），<span class="tex-math">\displaystyle E_x=\frac{\hbar^2k_1^2}{2m}=\frac{\hbar^2n^2\pi^2}{2ma^2}</span>，<span class="tex-math">n=0,1,2,\cdots</span>（原文如此）（3分）</p>
+<p><span class="tex-math">k_1a=n\pi</span><span class="exam-note">（注：此处 <span class="tex-math">\pi</span> 原卷印成乱码，据上下文补）</span>，<span class="tex-math">\displaystyle E_x=\frac{\hbar^2k_1^2}{2m}=\frac{\hbar^2n^2\pi^2}{2ma^2}</span>，<span class="tex-math">n=0,1,2,\cdots</span><span class="exam-errata">（勘误：应为 <span class="tex-math">n=1,2,3,\cdots</span>（<span class="tex-math">n=0</span> 时波函数恒为零））</span>（3分）</p>
 <p>同样可求得 <span class="tex-math">E_y</span>，<span class="tex-math">E_z</span>。所以，有</p>
 <p><span class="tex-math">\displaystyle \psi=\sqrt{\frac{8}{abc}}\sin\frac{n\pi x}{a}\sin\frac{k\pi y}{b}\sin\frac{l\pi z}{c}</span>，（3分）</p>
 <p><span class="tex-math">\displaystyle E=\frac{\hbar^2\pi^2}{2m}\left(\frac{n^2}{a^2}+\frac{k^2}{b^2}+\frac{l^2}{c^2}\right)</span>，<span class="tex-math">n,k,l=1,2,3,\cdots</span>（3分）</p>
@@ -283,6 +283,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/atomic-physics/2004-grad-entrance-with-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
 </div>
+<p><span class="exam-errata">（勘误：图中纵轴单位标注为 eV，按前文计算实为 keV）</span></p>
 <p>(2) <span class="tex-math">V=80\,\mathrm{kV}</span> 时连续谱光子的最大能量：</p>
 <p><span class="tex-math">E_\gamma=e\cdot V=80\,\mathrm{keV}</span>（2分）</p>
 <p>因而从各个壳层击出的光电子最大动能：</p>
@@ -290,7 +291,7 @@ title: "2004 年中国科学院—中国科学技术大学硕士研究生入学�
 <p>L 层：<span class="tex-math">E_{e_2}=E_\gamma-|E_2|=80-10.9=69.1\,(\mathrm{keV})</span>（1分）</p>
 <p>M 层：<span class="tex-math">E_{e_3}=E_\gamma-|E_3|=80-2.3=77.7\,(\mathrm{keV})</span>（1分）</p>
 <p>(3) 同理从 <span class="tex-math">N</span> 壳层击出的光电子动能：</p>
-<p><span class="tex-math">E_{e_1}</span>（原文如此）<span class="tex-math">=E_\gamma-|E_4|=80-0.4=79.6\,(\mathrm{keV})</span>（1分）</p>
+<p><span class="tex-math">E_{e_1}</span><span class="exam-errata">（勘误：下标 <span class="tex-math">e_1</span> 应为 <span class="tex-math">e_4</span>）</span> <span class="tex-math">=E_\gamma-|E_4|=80-0.4=79.6\,(\mathrm{keV})</span>（1分）</p>
 <p>当 <span class="tex-math">n</span> 很大时，电子的结合能忽略不计，光电子的动能为</p>
 <p><span class="tex-math">E_e(n=\infty)=E_\gamma=80\,\mathrm{keV}</span>（1分）</p>
 <p>所以从 N 层以外各层击出的光电子动能范围为 <span class="tex-math">79.6\sim80\,\mathrm{keV}</span>（2分）</p>

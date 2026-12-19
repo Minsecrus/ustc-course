@@ -6,7 +6,7 @@ title: "2023 年春季学期黎曼几何期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/riemannian-geometry/2023-spring-final-answers) / [试题+答案](/math/riemannian-geometry/2023-spring-final-with-answers) · [下载 PDF（39 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemannian-geometry/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemannian-geometry/latex/2023-spring-final/2023-spring-final.tex)
+**试题** / [答案](/math/riemannian-geometry/2023-spring-final-answers) / [试题+答案](/math/riemannian-geometry/2023-spring-final-with-answers) · [下载 PDF（34 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemannian-geometry/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemannian-geometry/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -45,7 +45,7 @@ title: "2023 年春季学期黎曼几何期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>(25 marks) Let <span class="tex-math">(M,g)</span> be a Riemannian manifold, and <span class="tex-math">\gamma:[0,\ell]\to M</span> be a normal geodesic. We say that a vector filed（原文如此） <span class="tex-math">U(t)</span> along <span class="tex-math">\gamma</span> is <strong>almost parallel</strong> if there exists a parallel vector field <span class="tex-math">V(t)</span> along <span class="tex-math">\gamma</span> such that <span class="tex-math tex-display">U(t)=f(t)V(t),\quad\text{for some }f\in C^\infty(M).</span></p>
+<p>(25 marks) Let <span class="tex-math">(M,g)</span> be a Riemannian manifold, and <span class="tex-math">\gamma:[0,\ell]\to M</span> be a normal geodesic. We say that a vector field <span class="tex-math">U(t)</span> along <span class="tex-math">\gamma</span> is <strong>almost parallel</strong> if there exists a parallel vector field <span class="tex-math">V(t)</span> along <span class="tex-math">\gamma</span> such that <span class="tex-math tex-display">U(t)=f(t)V(t),\quad\text{for some }f\in C^\infty(M).</span></p>
 <dl class="exam-list">
 <dt><span>(i)</span></dt>
 <dd>

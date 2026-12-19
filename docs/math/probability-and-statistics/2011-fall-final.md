@@ -32,7 +32,7 @@ title: "2011 年秋季学期概率论与数理统计期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（6 分）设 <span class="tex-math">X\sim N(\mu,\sigma^2)</span>，样本 <span class="tex-math">X_1,\cdots,X_n</span> 来自总体 <span class="tex-math">X</span> 的一组样本，请问 <span class="tex-math">c</span> 取多少事（原文如此）使得 <span class="tex-math">c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2</span> 为 <span class="tex-math">\sigma^2</span> 的无偏估计？</p>
+<p>（6 分）设 <span class="tex-math">X\sim N(\mu,\sigma^2)</span>，样本 <span class="tex-math">X_1,\cdots,X_n</span> 来自总体 <span class="tex-math">X</span> 的一组样本，请问 <span class="tex-math">c</span> 取多少时使得 <span class="tex-math">c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2</span> 为 <span class="tex-math">\sigma^2</span> 的无偏估计？</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -71,7 +71,7 @@ title: "2011 年秋季学期概率论与数理统计期末试卷"
 </div>
 <p>(1) 求 <span class="tex-math">\theta</span> 的矩估计 <span class="tex-math">\theta_1</span> 和极大似然估计 <span class="tex-math">\theta_2</span>；并分别计算相应的估计值。</p>
 <p>(2) <span class="tex-math">\theta_1</span> 和 <span class="tex-math">\theta_2</span> 是否是无偏的？若否，请修正。</p>
-<p>(3) 请问修正后的估计那个（原文如此）更有效？</p>
+<p>(3) 请问修正后的估计哪个更有效？</p>
 </dd>
 <dt><span>五、</span></dt>
 <dd>
@@ -102,11 +102,11 @@ title: "2011 年秋季学期概率论与数理统计期末试卷"
 </tbody>
 </table>
 </div>
-<p>请问男性和女性对着（原文如此）三种类型的啤酒的偏好有显著差异吗？<span class="tex-math">(\alpha=0.05)</span></p>
+<p>请问男性和女性对这三种类型的啤酒的偏好有显著差异吗？<span class="tex-math">(\alpha=0.05)</span></p>
 </dd>
 <dt><span>六、</span></dt>
 <dd>
-<p>（15 分）为比较新旧两种肥料对产量的影响，研究者选择了面积相等、土壤等条件的相同的 <span class="tex-math">20</span> 块地（原文如此），分别施用新旧两种肥料，得到的产量数据如下：</p>
+<p>（15 分）为比较新旧两种肥料对产量的影响，研究者选择了面积相等、土壤等条件相同的 <span class="tex-math">20</span> 块地，分别施用新旧两种肥料，得到的产量数据如下：</p>
 <div class="center">
 <table>
 <thead>

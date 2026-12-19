@@ -6,7 +6,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2019-spring-final) / [答案](/math/linear-algebra-b1/2019-spring-final-answers) / **试题+答案** · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
+[试题](/math/linear-algebra-b1/2019-spring-final) / [答案](/math/linear-algebra-b1/2019-spring-final-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -16,7 +16,7 @@ title: "2019 年春季学期线性代数 B1 期末试卷及参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>设 <span class="tex-math">\alpha_1, \alpha_2, \alpha_3</span> 是 <span class="tex-math">\mathbb{R}^3</span> 的一组基，则由基 <span class="tex-math">\alpha_1, \frac{1}{2}\alpha_2, \frac{1}{3}a_3</span>（原文如此）到 <span class="tex-math">\alpha_1 + \alpha_2, \alpha_2 + \alpha_3, \alpha_3 + \alpha_1</span> 的过渡矩阵为 <span class="tex-math">\underline{\hspace{2.5cm}}</span>．</p>
+<p>设 <span class="tex-math">\alpha_1, \alpha_2, \alpha_3</span> 是 <span class="tex-math">\mathbb{R}^3</span> 的一组基，则由基 <span class="tex-math">\alpha_1, \frac{1}{2}\alpha_2, \frac{1}{3}a_3</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">a_3</span>，应为 <span class="tex-math">\alpha_3</span>）</span>到 <span class="tex-math">\alpha_1 + \alpha_2, \alpha_2 + \alpha_3, \alpha_3 + \alpha_1</span> 的过渡矩阵为 <span class="tex-math">\underline{\hspace{2.5cm}}</span>．</p>
 <p><strong>【解答】</strong> （题干中 <span class="tex-math">a_3</span> 应为 <span class="tex-math">\alpha_3</span>．）直接计算可得本题答案为 <span class="tex-math tex-display">\begin{pmatrix}
 1 &amp; 0 &amp; 1 \\
 2 &amp; 2 &amp; 0 \\
@@ -134,7 +134,7 @@ x_2 - x_3 + 3x_4 = 3.
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设实二次型 <span class="tex-math">Q(x, y, z) = -2x^2 + y^2 + z^2 + 4xy + 4xz + 8xz</span>（原文如此，由解答知末项应为 <span class="tex-math">8yz</span>）．（18分）</p>
+<p>设实二次型 <span class="tex-math">Q(x, y, z) = -2x^2 + y^2 + z^2 + 4xy + 4xz + 8xz</span><span class="exam-errata">（勘误：由解答知末项应为 <span class="tex-math">8yz</span>）</span>．（18分）</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -154,8 +154,7 @@ x_2 - x_3 + 3x_4 = 3.
 x_2 = \begin{pmatrix} -2 \\ 0 \\ 1 \end{pmatrix}, \quad
 x_3 = \begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}.</span> 经过正交化之后得到一组标准正交基 <span class="tex-math tex-display">e_1 = \begin{pmatrix} \frac{1}{3} \\ \frac{2}{3} \\ \frac{2}{3} \end{pmatrix}, \quad
 e_2 = \begin{pmatrix} -\frac{2\sqrt{5}}{5} \\ 0 \\ \frac{\sqrt{5}}{5} \end{pmatrix}, \quad
-e_3 = \begin{pmatrix} -\frac{2\sqrt{5}}{15} \\ \frac{\sqrt{5}}{3} \\ \frac{4\sqrt{5}}{15} \end{pmatrix}
-\text{（原文如此，正交化后第三分量应为 $-\tfrac{4\sqrt{5}}{15}$）}.</span> 令 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix},</span> 即 <span class="tex-math tex-display">P^{\mathrm{T}} A P = \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix}.</span></p>
+e_3 = \begin{pmatrix} -\frac{2\sqrt{5}}{15} \\ \frac{\sqrt{5}}{3} \\ \frac{4\sqrt{5}}{15} \end{pmatrix}.</span> <span class="exam-errata">（勘误：向量 <span class="tex-math">e_3</span> 第三分量应为 <span class="tex-math">-\frac{4\sqrt{5}}{15}</span>）</span> 令 <span class="tex-math">P = \begin{pmatrix} e_1 &amp; e_2 &amp; e_3 \end{pmatrix}</span>，则 <span class="tex-math tex-display">AP = P \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix},</span> 即 <span class="tex-math tex-display">P^{\mathrm{T}} A P = \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -3 \end{pmatrix}.</span></p>
 <p>(2) 结合 (1)，方程的标准型为 <span class="tex-math tex-display">6\tilde{x}^2 - 3\tilde{y}^2 - 3\tilde{z}^2 = -1,</span> 所以是单叶双曲面．</p>
 </dd>
 <dt><span>5.</span></dt>

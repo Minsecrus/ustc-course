@@ -6,7 +6,7 @@ title: "2014 年新生入学考试（数学）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/entrance/math-entrance/2014-entrance-answers) / [试题+答案](/entrance/math-entrance/2014-entrance-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
+**试题** / [答案](/entrance/math-entrance/2014-entrance-answers) / [试题+答案](/entrance/math-entrance/2014-entrance-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2014-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2014-entrance/2014-entrance.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2014 年新生入学考试（数学）试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>今有三个样本点：<span class="tex-math">x = 1.0, y = 0.9;\ x = 2.0, y = 1,9</span>（原文如此）；<span class="tex-math">x = 3.0, y = 3.2</span>，问它们的回归直线方程是？</p>
+<p>今有三个样本点：<span class="tex-math">x = 1.0, y = 0.9;\ x = 2.0, y = 1.9</span>；<span class="tex-math">x = 3.0, y = 3.2</span>，问它们的回归直线方程是？</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

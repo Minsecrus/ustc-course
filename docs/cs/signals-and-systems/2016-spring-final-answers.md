@@ -6,7 +6,7 @@ title: "2016 年春季学期信号与系统期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2016-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2016-spring-final-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
+[试题](/cs/signals-and-systems/2016-spring-final) / **答案** / [试题+答案](/cs/signals-and-systems/2016-spring-final-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -54,7 +54,7 @@ title: "2016 年春季学期信号与系统期末试卷参考解答"
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>（注：答案原文复述的题干为 <span class="tex-math">y[n]+\frac{1}{6}y[n-1]-\frac{1}{3}y[n-2]=x[n]-\frac{1}{2}x[n-1]-3x[n-2]</span>，并要求“写出系统函数”，其中 <span class="tex-math">y[n-1]</span> 项的符号与试卷不同；以下按答案原文转录。） <span class="tex-math tex-display">H(z)=\frac{1-\frac{1}{2}z^{-1}-3z^{-2}}{1+\frac{1}{6}z^{-1}-\frac{1}{3}z^{-2}}
+<p><span class="exam-note">（注：答案原文复述的题干为 <span class="tex-math">y[n]+\frac{1}{6}y[n-1]-\frac{1}{3}y[n-2]=x[n]-\frac{1}{2}x[n-1]-3x[n-2]</span>，并要求“写出系统函数”，其中 <span class="tex-math">y[n-1]</span> 项的符号与试卷不同；以下按答案原文转录。）</span> <span class="tex-math tex-display">H(z)=\frac{1-\frac{1}{2}z^{-1}-3z^{-2}}{1+\frac{1}{6}z^{-1}-\frac{1}{3}z^{-2}}
 =\frac{(1-2z^{-1})(1+\frac{3}{2}z^{-1})}{(1-\frac{1}{2}z^{-1})(1+\frac{2}{3}z^{-1})}
 \tag*{（2 分）}</span> <span class="tex-math tex-display">H(z)=\frac{(1-2z^{-1})(1+\frac{3}{2}z^{-1})}{(1-\frac{1}{2}z^{-1})(1+\frac{2}{3}z^{-1})}</span> 第一项是一个全通系统，具体用 <span class="tex-math">z=1</span>，也就是 <span class="tex-math">\Omega=0</span> 时带入，可得幅频响应为 <span class="tex-math">2</span>（1 分）</p>
 <p>第二项是一个高通系统，在 <span class="tex-math">\Omega=0</span>，可得幅频响应为 <span class="tex-math">5</span>，在 <span class="tex-math">\Omega=\pi</span>，可得幅频响应为 <span class="tex-math">1/5</span>（1 分）；</p>

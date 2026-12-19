@@ -6,7 +6,7 @@ title: "2024 年春季学期线性代数 A1 期末试卷（B 卷）及参考解�
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a1/2024-spring-final-b) / [答案](/math/linear-algebra-a1/2024-spring-final-b-answers) / **试题+答案** · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2024-spring-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2024-spring-final-b/2024-spring-final-b.tex)
+[试题](/math/linear-algebra-a1/2024-spring-final-b) / [答案](/math/linear-algebra-a1/2024-spring-final-b-answers) / **试题+答案** · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a1/pdf/2024-spring-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a1/latex/2024-spring-final-b/2024-spring-final-b.tex)
 
 </div>
 
@@ -101,7 +101,7 @@ x^2-x &amp; 0 &amp; 0 \\
 -2e^6 + 2e^{-3} &amp; e^6 + 8e^{-3} &amp; -2e^6 + 2e^{-3} \\
 e^6 - e^{-3} &amp; -2e^6 + 2e^{-3} &amp; 4e^6 + 5e^{-3}
 \end{pmatrix}.
-\tag*{\text{（4 分）}}</span> （注：<span class="tex-math">(3,1)</span> 元原文如此，按对称性实际应为 <span class="tex-math">4e^6 - 4e^{-3}</span>．）</p>
+\tag*{\text{（4 分）}}</span> <span class="exam-errata">（勘误：<span class="tex-math">(3,1)</span> 元原文作 <span class="tex-math">e^6 - e^{-3}</span>，按对称性实际应为 <span class="tex-math">4e^6 - 4e^{-3}</span>）</span></p>
 </div>
 
 ## 三、（15 分）

@@ -6,7 +6,7 @@ title: "第 12 届全国大学生数学竞赛决赛（数学类低年级组）�
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-12-final-math-lower-answers) / [试题+答案](/math/cmc/cmc-12-final-math-lower-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-final-math-lower.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-final-math-lower/cmc-12-final-math-lower.tex)
+**试题** / [答案](/math/cmc/cmc-12-final-math-lower-answers) / [试题+答案](/math/cmc/cmc-12-final-math-lower-with-answers) · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-12-final-math-lower.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-12-final-math-lower/cmc-12-final-math-lower.tex)
 
 </div>
 
@@ -74,7 +74,7 @@ title: "第 12 届全国大学生数学竞赛决赛（数学类低年级组）�
 ## 六、（15 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">g</span> 为 <span class="tex-math">\mathbb{R}</span> 上恒正的连续函数，对于正整数 <span class="tex-math">n</span> 以及 <span class="tex-math">x_0,y_0\in\mathbb{R}</span>，考怨（原文如此）微分方程 <span class="tex-math tex-display">\begin{cases}y'(x)=y^{\frac{1}{2n+1}}(x)g(x),\\ y\left(x_0\right)=y_0.\end{cases}\tag{1}</span> 证明：</p>
+<p>设 <span class="tex-math">g</span> 为 <span class="tex-math">\mathbb{R}</span> 上恒正的连续函数，对于正整数 <span class="tex-math">n</span> 以及 <span class="tex-math">x_0,y_0\in\mathbb{R}</span>，考虑微分方程 <span class="tex-math tex-display">\begin{cases}y'(x)=y^{\frac{1}{2n+1}}(x)g(x),\\ y\left(x_0\right)=y_0.\end{cases}\tag{1}</span> 证明：</p>
 <p>1、方程 (1) 有定义在整个 <span class="tex-math">\mathbb{R}</span> 上的解（称为<strong>全局解</strong>）；</p>
 <p>2、若 <span class="tex-math">y_0=0</span> 则方程 (1) 有无穷多个全局解；</p>
 <p>3、若 <span class="tex-math">y=y(x)</span> 是方程 (1) 的解，则 <span class="tex-math">y</span> 在 <span class="tex-math">\mathbb{R}</span> 上非负，或在 <span class="tex-math">\mathbb{R}</span> 上非正.</p>

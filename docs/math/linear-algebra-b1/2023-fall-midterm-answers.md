@@ -6,7 +6,7 @@ title: "2023 年秋季学期线性代数 B1 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2023-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2023-fall-midterm-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2023-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2023-fall-midterm-with-answers) · [下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -29,7 +29,7 @@ title: "2023 年秋季学期线性代数 B1 期中试卷参考解答"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（注：参考解答将 <span class="tex-math">\vec{a}_3</span> 误抄为 <span class="tex-math">(3,2,1)</span> 并因此改题为 <span class="tex-math">(2,2,1)</span> 求解，且在矩阵方程中将三向量按行排列；以下按参考解答原文转录，未另行重解。）</p>
+<p><span class="exam-errata">（勘误：参考解答将 <span class="tex-math">\vec{a}_3</span> 误抄为 <span class="tex-math">(3,2,1)</span> 并因此改题为 <span class="tex-math">(2,2,1)</span> 求解，且在矩阵方程中将三向量按行排列；以下按参考解答原文转录，未另行重解）</span></p>
 <p>本题有问题，这里把 <span class="tex-math">\vec{a}_3</span> 替换成 <span class="tex-math">\begin{pmatrix}2 &amp; 2 &amp; 1\end{pmatrix}</span>，下面给出解答。</p>
 <p>设坐标为 <span class="tex-math">\begin{pmatrix}x \\ y \\ z\end{pmatrix}</span>，则有 <span class="tex-math tex-display">\begin{pmatrix}1 &amp; 3 &amp; 5 \\ 2 &amp; 4 &amp; 6 \\ 2 &amp; 2 &amp; 1\end{pmatrix}
 \begin{pmatrix}x \\ y \\ z\end{pmatrix}
@@ -77,7 +77,7 @@ A^4=\begin{pmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1\e
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（注：参考解答按实方阵给出以下两种解法。）</p>
+<p><span class="exam-note">（注：参考解答按实方阵给出以下两种解法）</span></p>
 <p>正确的。</p>
 <p>先证明 <span class="tex-math">A</span> 可逆。注意到 <span class="tex-math">\operatorname{rank}(A)=\operatorname{rank}(A^*)</span> 在 <span class="tex-math">n=3</span> 时当且仅当 <span class="tex-math">A</span> 可逆或 <span class="tex-math">A</span> 是零矩阵，又由题目条件可知，<span class="tex-math">A</span> 可逆。那么两边同时取行列式得到 <span class="tex-math tex-display">\det(A)^2=\det(A^*)=(-1)^3\det(A).</span> 两边同时除以 <span class="tex-math">\det(A)</span> 得到 <span class="tex-math">\det(A)=-1&lt;0</span>。</p>
 <p>另解：先证明 <span class="tex-math">A</span> 可逆，下面假设 <span class="tex-math">A</span> 不可逆。两边同时右乘 <span class="tex-math">A</span>，得到 <span class="tex-math tex-display">\det(A)I=A^*A=-A^TA.\tag{1}</span> 因为 <span class="tex-math">A</span> 不是 <span class="tex-math">0</span> 矩阵，所以存在一个非零向量 <span class="tex-math">x</span> 使得 <span class="tex-math">Ax\neq 0</span>，在 <span class="tex-math">(1)</span> 式左边乘 <span class="tex-math">x^T</span>，右边乘 <span class="tex-math">x</span>，得到 <span class="tex-math tex-display">\det(A)x^Tx=-x^TA^TAx.</span> 此时有 <span class="tex-math">x^Tx&gt;0</span>，<span class="tex-math">x^TA^TAx=(Ax)^TAx&gt;0</span>，所以两边同时除以 <span class="tex-math">x^Tx</span> 得到 <span class="tex-math tex-display">\det(A)=-\frac{x^TA^TAx}{x^Tx}&lt;0,</span> 这与 <span class="tex-math">A</span> 不可逆矛盾。所以 <span class="tex-math">A</span> 可逆。那么两边同时取行列式得到 <span class="tex-math tex-display">\det(A)^2=\det(A^*)=(-1)^3\det(A).</span> 两边同时除以 <span class="tex-math">\det(A)</span> 得到 <span class="tex-math">\det(A)=-1&lt;0</span>。</p>
@@ -91,7 +91,7 @@ A^4=\begin{pmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1\e
 \end{cases}</span> 以 <span class="tex-math">x_1,x_2</span> 为基础解系。所以这里取 <span class="tex-math tex-display">\begin{align*}
 \vec{a}_2 &amp;= \begin{pmatrix}\frac{3}{2} &amp; -\frac{6}{5} &amp; 0 &amp; -1\end{pmatrix}^T,\\
 \vec{a}_3 &amp;= \begin{pmatrix}\frac{1}{2} &amp; -\frac{8}{5} &amp; 1 &amp; -1\end{pmatrix},
-\end{align*}</span> <span class="tex-math">\vec{a}_1=\vec{a}_4=\vec{a}_2</span> 即可。（注：此处参考解答将方程组系数向量误写为 <span class="tex-math">\vec{a}_2,\vec{a}_3</span> 且未补齐为 <span class="tex-math">6</span> 维列向量，原文如此。）</p>
+\end{align*}</span> <span class="tex-math">\vec{a}_1=\vec{a}_4=\vec{a}_2</span> 即可。<span class="exam-errata">（勘误：此处参考解答将方程组系数向量误写为 <span class="tex-math">\vec{a}_2,\vec{a}_3</span> 且未补齐为 <span class="tex-math">6</span> 维列向量）</span></p>
 </dd>
 </dl>
 </div>
@@ -99,7 +99,7 @@ A^4=\begin{pmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1\e
 ## 三、（本题 18 分）
 
 <div class="exam-body" v-pre>
-<p>（注：参考解答按第三式为 <span class="tex-math">3x_1+8x_2+(\lambda-3)x_3=4</span> 求解。）</p>
+<p><span class="exam-note">（注：参考解答按第三式为 <span class="tex-math">3x_1+8x_2+(\lambda-3)x_3=4</span> 求解）</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -134,7 +134,7 @@ A^4=\begin{pmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1\e
 <dt><span>(2)</span></dt>
 <dd>
 <p>直接根据 lemma1 得到 <span class="tex-math tex-display">A^{-1}=\frac{1}{x}\left(I_4+\begin{pmatrix}\frac{4}{x} \\ \frac{3}{x} \\ \frac{2}{x} \\ \frac{1}{x}\end{pmatrix}\begin{pmatrix}1 &amp; 1 &amp; 1 &amp; 1\end{pmatrix}\right)^{-1}
-=\frac{1}{x}\left(I_4+\begin{pmatrix}\frac{4}{x} \\ \frac{3}{x} \\ \frac{2}{x} \\ \frac{1}{x}\end{pmatrix}\frac{x}{x+10}\begin{pmatrix}1 &amp; 1 &amp; 1 &amp; 1\end{pmatrix}\right),</span> （注：上式第二个等号右端括号内的加号系原文如此，此处应为减号。）</p>
+=\frac{1}{x}\left(I_4+\begin{pmatrix}\frac{4}{x} \\ \frac{3}{x} \\ \frac{2}{x} \\ \frac{1}{x}\end{pmatrix}\frac{x}{x+10}\begin{pmatrix}1 &amp; 1 &amp; 1 &amp; 1\end{pmatrix}\right),</span> <span class="exam-errata">（勘误：上式第二个等号右端括号内的加号有误，应为减号）</span></p>
 <p>最终计算得到结果是 <span class="tex-math tex-display">\frac{1}{x(x+10)}\begin{pmatrix}x+6 &amp; -4 &amp; -4 &amp; -4 \\ -3 &amp; x+7 &amp; -3 &amp; -3 \\ -2 &amp; -2 &amp; x+8 &amp; -2 \\ -1 &amp; -1 &amp; -1 &amp; x+9\end{pmatrix}.</span></p>
 </dd>
 </dl>
@@ -188,14 +188,14 @@ t_2=x_1.
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>（注：参考解答此部分将记号切换为分块矩阵 <span class="tex-math">\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}</span>，且未写明换回 <span class="tex-math">XA-3BY=C</span> 的最后一步；以下按原文转录。）</p>
+<p><span class="exam-note">（注：参考解答此部分将记号切换为分块矩阵 <span class="tex-math">\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}</span>，且未写明换回 <span class="tex-math">XA-3BY=C</span> 的最后一步；以下按原文转录）</span></p>
 <p>设 <span class="tex-math">A=P_1\begin{pmatrix}I_r &amp; O \\ O &amp; O\end{pmatrix}Q_1</span>，<span class="tex-math">D=P_2\begin{pmatrix}I_s &amp; O \\ O &amp; O\end{pmatrix}Q_2</span>，其中 <span class="tex-math">P_1,P_2,Q_1,Q_2</span> 都是可逆方阵。设 <span class="tex-math tex-display">\begin{pmatrix}P_1^{-1} &amp; O \\ O &amp; P_2^{-1}\end{pmatrix}
 \begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}
 \begin{pmatrix}Q_1^{-1} &amp; O \\ O &amp; Q_2^{-1}\end{pmatrix}
 =\begin{pmatrix}I_r &amp; O &amp; B_1 &amp; B_2 \\ O &amp; O &amp; B_3 &amp; B_4 \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; O\end{pmatrix},</span> 则 <span class="tex-math tex-display">\begin{pmatrix}I_r &amp; O &amp; -B_1 &amp; O \\ O &amp; I &amp; -B_3 &amp; O \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; I\end{pmatrix}
 \begin{pmatrix}I_r &amp; O &amp; B_1 &amp; B_2 \\ O &amp; O &amp; B_3 &amp; B_4 \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; O\end{pmatrix}
 \begin{pmatrix}I_r &amp; O &amp; O &amp; -B_2 \\ O &amp; I &amp; O &amp; O \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; I\end{pmatrix}
-=\begin{pmatrix}I_r &amp; O &amp; O &amp; O \\ O &amp; O &amp; O &amp; B_4 \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; O\end{pmatrix}</span> 与 <span class="tex-math">\operatorname{rank}\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}</span> 相抵（原文如此）。由 <span class="tex-math">\operatorname{rank}\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}=r+s</span>，得 <span class="tex-math">B_4=O</span>，从而 <span class="tex-math tex-display">B=P_1\begin{pmatrix}B_1 &amp; B_2 \\ B_3 &amp; B_4\end{pmatrix}Q_2
+=\begin{pmatrix}I_r &amp; O &amp; O &amp; O \\ O &amp; O &amp; O &amp; B_4 \\ O &amp; O &amp; I_s &amp; O \\ O &amp; O &amp; O &amp; O\end{pmatrix}</span> 与 <span class="tex-math">\operatorname{rank}\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}</span> 相抵<span class="exam-errata">（勘误：原文多写 <span class="tex-math">\operatorname{rank}</span>，应为与 <span class="tex-math">\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}</span> 相抵）</span>。由 <span class="tex-math">\operatorname{rank}\begin{pmatrix}A &amp; B \\ O &amp; D\end{pmatrix}=r+s</span>，得 <span class="tex-math">B_4=O</span>，从而 <span class="tex-math tex-display">B=P_1\begin{pmatrix}B_1 &amp; B_2 \\ B_3 &amp; B_4\end{pmatrix}Q_2
 =AQ_1^{-1}\begin{pmatrix}B_1 &amp; B_2 \\ O &amp; O\end{pmatrix}Q_2
 +P_1\begin{pmatrix}O &amp; O \\ B_3 &amp; O\end{pmatrix}P_2^{-1}D.</span></p>
 </dd>

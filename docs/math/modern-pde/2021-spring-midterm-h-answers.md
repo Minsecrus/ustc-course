@@ -6,7 +6,7 @@ title: "2021 年春季学期微分方程 II（H）期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/modern-pde/2021-spring-midterm-h) / **答案** / [试题+答案](/math/modern-pde/2021-spring-midterm-h-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
+[试题](/math/modern-pde/2021-spring-midterm-h) / **答案** / [试题+答案](/math/modern-pde/2021-spring-midterm-h-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2021-spring-midterm-h-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
 
 </div>
 
@@ -55,7 +55,7 @@ v_\ell &amp;\to v, &amp;&amp;\text{in } W^{1,q}(\Omega).
 \end{align*}</span> Using (8), (9) and applying the generalized Hölder inequality to (7) imply that <span class="tex-math tex-display">\begin{align*}
 \int_\Omega|Du|^pdx&amp;\le C\int_\Omega|u||D^2u||Du|^{p-2}dx\\
 &amp;\le C\left(\int_\Omega|u|^pdx\right)^{1/p}\left(\int_\Omega|Du|^pdx\right)^{1/p}\left(\int_\Omega|Du|^pdx\right)^{\frac{p-2}{p}}
-\end{align*}</span> （上式第二个因子原文如此）which is equivalent to (6).</p>
+\end{align*}</span> <span class="exam-errata">（勘误：上式第二个因子原文作 <span class="tex-math">|Du|^p</span>，应为 <span class="tex-math">|D^2 u|^p</span>）</span> which is equivalent to (6).</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
@@ -74,7 +74,7 @@ v_\ell &amp;\to v, &amp;&amp;\text{in } W^{1,q}(\Omega).
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>Let <span class="tex-math">\Omega</span> be a bounded open set with a <span class="tex-math">C^1</span> boundary <span class="tex-math">\partial\Omega</span>. Assume <span class="tex-math">u\in W^{1,p}(\Omega)</span> for <span class="tex-math">n&gt;p</span>（原文如此）. Then <span class="tex-math">u</span> has a continuous version, still denoted by <span class="tex-math">u</span>, satisfying <span class="tex-math tex-display">\|u\|_{C^{0,\gamma}(\bar\Omega)}\le C\|u\|_{W^{1,p}(\Omega)}</span> for some constant <span class="tex-math">C=C(n,p,\Omega)</span>, where <span class="tex-math">\gamma=1-n/p</span>.</p>
+<p>Let <span class="tex-math">\Omega</span> be a bounded open set with a <span class="tex-math">C^1</span> boundary <span class="tex-math">\partial\Omega</span>. Assume <span class="tex-math">u\in W^{1,p}(\Omega)</span> for <span class="tex-math">n&gt;p</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">n&gt;p</span>，应为 <span class="tex-math">p&gt;n</span>）</span>. Then <span class="tex-math">u</span> has a continuous version, still denoted by <span class="tex-math">u</span>, satisfying <span class="tex-math tex-display">\|u\|_{C^{0,\gamma}(\bar\Omega)}\le C\|u\|_{W^{1,p}(\Omega)}</span> for some constant <span class="tex-math">C=C(n,p,\Omega)</span>, where <span class="tex-math">\gamma=1-n/p</span>.</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
@@ -117,8 +117,8 @@ D^\alpha u_m&amp;\to v_\alpha, &amp;&amp;\text{in } L^p(\Omega)
 \end{align*}</span> where we used the Poincaré inequality <span class="tex-math tex-display">\|u\|_{L^2(\Omega)}\le c_0\|Du\|_{L^2(\Omega)} \tag{15}</span> for <span class="tex-math">u\in H^1_0(\Omega)</span>. When <span class="tex-math">\mu_0</span> satisfies <span class="tex-math">\theta&gt;\mu_0c_0</span>, then <span class="tex-math tex-display">B[u,u]\ \ge\ (\theta-\mu_0c_0)\|Du\|^2_{L^2}\ \ge\ \frac{\theta-\mu_0c_0}{1+c_0}\|u\|^2_{H^1_0(\Omega)}.</span> Therefore, for any constant <span class="tex-math">\mu</span> satisfying <span class="tex-math">\theta&gt;\mu c_0</span>, the bilinear form <span class="tex-math">B[u,v]</span> satisfies the condition of Lax-Milgram theorem, provided that <span class="tex-math">c(x)\ge-\mu</span>.</p>
 <p><u>Step 2.</u> Let <span class="tex-math">\tilde u=u-g</span>. The problem (14) is equivalent to <span class="tex-math tex-display">\begin{cases}
 L\tilde u=f-Lg &amp; \text{in } \Omega\\
-\tilde u=0 &amp; \text{on } \Omega\text{（原文如此）}.
-\end{cases} \tag{16}</span> Note that <span class="tex-math">f-Lg\in H^{-1}(\Omega)</span>. The Lax-Milgram theorem implies that there exists a unique weak solution <span class="tex-math">\tilde u\in H^1_0(\Omega)</span> to the problem (16). In particular, <span class="tex-math">u=\tilde u+g\in H^1(\Omega)</span> is the unique weak solution to the problem (14).</p>
+\tilde u=0 &amp; \text{on } \Omega.
+\end{cases} \tag{16}</span> <span class="exam-errata">（勘误：式 (16) 边界条件原文作 on <span class="tex-math">\Omega</span>，应为 on <span class="tex-math">\partial\Omega</span>）</span> Note that <span class="tex-math">f-Lg\in H^{-1}(\Omega)</span>. The Lax-Milgram theorem implies that there exists a unique weak solution <span class="tex-math">\tilde u\in H^1_0(\Omega)</span> to the problem (16). In particular, <span class="tex-math">u=\tilde u+g\in H^1(\Omega)</span> is the unique weak solution to the problem (14).</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>

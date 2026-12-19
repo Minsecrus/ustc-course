@@ -6,7 +6,7 @@ title: "2021 年春季学期拓扑学（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2021-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
+[下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2021-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2021-spring-midterm-h/2021-spring-midterm-h.tex)
 
 </div>
 
@@ -50,7 +50,7 @@ title: "2021 年春季学期拓扑学（H）期中试卷"
 <dl class="exam-list">
 <dt><span>()</span></dt>
 <dd>
-<p>设 <span class="tex-math">(X,d)</span> 是度量空间且 <span class="tex-math">A\subset X</span>。定义 <span class="tex-math">d_A(x)\coloneqq \inf\limits_{a\in A} d(a,x)</span>。则 <span class="tex-math">d_A(x)</span> 当且仅当 <span class="tex-math">x\in A</span>（原文如此）</p>
+<p>设 <span class="tex-math">(X,d)</span> 是度量空间且 <span class="tex-math">A\subset X</span>。定义 <span class="tex-math">d_A(x)\coloneqq \inf\limits_{a\in A} d(a,x)</span>。则 <span class="tex-math">d_A(x)</span> 当且仅当 <span class="tex-math">x\in A</span><span class="exam-errata">（勘误：原题疑漏“<span class="tex-math">=0</span>”，即 <span class="tex-math">d_A(x)=0</span> 当且仅当 <span class="tex-math">x\in A</span>）</span></p>
 </dd>
 <dt><span>()</span></dt>
 <dd>
@@ -203,7 +203,7 @@ title: "2021 年春季学期拓扑学（H）期中试卷"
 </dd>
 <dt><span>(c)</span></dt>
 <dd>
-<p>证明对拓扑的“乘积运算（product operation）”是交换的、结合的。具体来说，证明：若指标集 <span class="tex-math">\Lambda</span> 有分解（decomposition）<span class="tex-math">\Lambda=\bigcup_\beta\Lambda_\beta</span>，其中 <span class="tex-math">\beta\ne\beta'</span> 时 <span class="tex-math">\Lambda_\beta\cap\Lambda_{\beta'}</span>（原文如此）. 那么 <span class="tex-math">\prod_{\alpha\in\Lambda}X_\alpha</span> 同构于 <span class="tex-math">\prod_\beta\Bigl(\prod_{\alpha\in\Lambda_\beta}X_\alpha\Bigr)</span>，其中每个乘积都被赋予了乘积拓扑</p>
+<p>证明对拓扑的“乘积运算（product operation）”是交换的、结合的。具体来说，证明：若指标集 <span class="tex-math">\Lambda</span> 有分解（decomposition）<span class="tex-math">\Lambda=\bigcup_\beta\Lambda_\beta</span>，其中 <span class="tex-math">\beta\ne\beta'</span> 时 <span class="tex-math">\Lambda_\beta\cap\Lambda_{\beta'}</span><span class="exam-errata">（勘误：原题漏写“<span class="tex-math">=\emptyset</span>”）</span>. 那么 <span class="tex-math">\prod_{\alpha\in\Lambda}X_\alpha</span> 同构于 <span class="tex-math">\prod_\beta\Bigl(\prod_{\alpha\in\Lambda_\beta}X_\alpha\Bigr)</span>，其中每个乘积都被赋予了乘积拓扑</p>
 </dd>
 </dl>
 </div>

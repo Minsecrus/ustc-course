@@ -6,7 +6,7 @@ title: "2018 年春季学期数学分析 B2 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b2/2018-spring-final) / [答案](/math/mathematical-analysis-b2/2018-spring-final-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2018-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2018-spring-final/2018-spring-final.tex)
+[试题](/math/mathematical-analysis-b2/2018-spring-final) / [答案](/math/mathematical-analysis-b2/2018-spring-final-answers) / **试题+答案** · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b2/pdf/2018-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b2/latex/2018-spring-final/2018-spring-final.tex)
 
 </div>
 
@@ -91,7 +91,7 @@ I'(\alpha)&amp;=\int_0^{+\infty}\sin x\cos\alpha x\,e^{-\beta x}\,\mathrm{d}x\\
 &amp;=\frac12\left[\frac1{1+\alpha}\cdot\frac1{1+\left(\frac\beta{1+\alpha}\right)^2}+\frac1{1-\alpha}\cdot\frac1{1+\left(\frac\beta{1-\alpha}\right)^2}\right]\\
 &amp;=\frac12\left[\frac{1+\alpha}{(1+\alpha)^2+\beta^2}+\frac{1-\alpha}{(1-\alpha)^2+\beta^2}\right].
 \end{align*}</span> 积分可得 <span class="tex-math tex-display">I(\alpha)=\frac14\ln\left[(1+\alpha)^2+\beta^2\right]-\frac14\ln\left[(1-\alpha)^2+\beta^2\right].\tag{1}</span> 根据 Abel 判别法可知 <span class="tex-math tex-display">\int_0^{+\infty}\frac{\sin x\sin\alpha x}xe^{-\beta x}\,\mathrm{d}x</span> 作为含参变量 <span class="tex-math">\beta</span> 的积分，在 <span class="tex-math">[0,+\infty)</span> 一致收敛。因此它在 <span class="tex-math">[0,+\infty)</span> 上连续。因此在 (1) 中令 <span class="tex-math">\beta=0</span>，得 <span class="tex-math tex-display">\int_0^{+\infty}\frac{\sin x\sin\alpha x}x\,\mathrm{d}x=\frac12\ln\left|\frac{1+\alpha}{1-\alpha}\right|.</span></p>
-<p><strong>注</strong>在证明中用到了 <span class="tex-math tex-display">\int_0^{+\infty}\sin x\cdot e^{ax}\,\mathrm{d}t=\frac1{1+a^2},\ (a&gt;0).</span> 只要分部积分两次即可得此式。（原文如此，应为 <span class="tex-math">\int_0^{+\infty}\sin x\cdot e^{-ax}\,\mathrm{d}x</span>。）</p>
+<p><strong>注</strong>在证明中用到了 <span class="tex-math tex-display">\int_0^{+\infty}\sin x\cdot e^{ax}\,\mathrm{d}t=\frac1{1+a^2},\ (a&gt;0).</span> 只要分部积分两次即可得此式。<span class="exam-errata">（勘误：上式应为 <span class="tex-math">\int_0^{+\infty}\sin x\cdot e^{-ax}\,\mathrm{d}x</span>）</span></p>
 <p><strong>补充说明</strong>上面第三个等号的换元只在 <span class="tex-math">1\pm\alpha&gt;0</span> 时直接成立；一般地，对每个实数 <span class="tex-math">k</span> 有 <span class="tex-math">\int_0^{+\infty}e^{-\beta x}\sin kx\,\mathrm{d}x=\dfrac k{\beta^2+k^2}</span>（取 <span class="tex-math">\int_0^{+\infty}e^{(-\beta+\mathrm ik)x}\,\mathrm{d}x</span> 的虚部即得），代入 <span class="tex-math">k=1\pm\alpha</span> 同样得到 <span class="tex-math">I'(\alpha)</span> 的最后表达式。又 <span class="tex-math">I(0)=0</span>，故积分常数为零。</p>
 </dd>
 </dl>

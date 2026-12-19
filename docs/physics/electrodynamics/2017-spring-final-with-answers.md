@@ -6,7 +6,7 @@ title: "2017 年春季学期电动力学期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/electrodynamics/2017-spring-final) / [答案](/physics/electrodynamics/2017-spring-final-answers) / **试题+答案** · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2017-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2017-spring-final/2017-spring-final.tex)
+[试题](/physics/electrodynamics/2017-spring-final) / [答案](/physics/electrodynamics/2017-spring-final-answers) / **试题+答案** · [下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2017-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2017-spring-final/2017-spring-final.tex)
 
 </div>
 
@@ -100,7 +100,7 @@ title: "2017 年春季学期电动力学期末试卷及参考解答"
 <p>设导线位于 <span class="tex-math">z</span> 轴上，则在 <span class="tex-math">P</span> 点的推迟矢量势为 <span class="tex-math tex-display">\vec{A}(s,t)=\hat{z}\frac{\mu_0}{4\pi}\int_{-\infty}^{+\infty}\frac{I(t_r)}{\mathbb{R}}dz=\hat{z}\frac{\mu_0I_0}{4\pi}\int\limits_{|z|\le\sqrt{c^2t^2-s^2}}\frac{dx}{\sqrt{s^2+z^2}}</span> 当 <span class="tex-math">t&lt;s/c</span> 时，矢量势为零，因而电磁场也为零。而当 <span class="tex-math">t\ge s/c</span> 时，有 <span class="tex-math tex-display">\begin{aligned}
 \vec{A}(s,t)&amp;=\hat{z}\frac{\mu_0I_0}{5\pi}\times2\int_0^{\sqrt{c^2t^2-s^2}}\frac{dx}{\sqrt{s^2+z^2}}=\hat{z}\frac{\mu_0I_0}{2\pi}\Big[\ln\Big(z+\sqrt{s^2+z^2}\Big)\Big]_0^{\sqrt{c^2t^2-s^2}}\\
 &amp;=\hat{z}\frac{\mu_0I_0}{2\pi}\ln\bigg(\frac{ct+\sqrt{c^2t^2-s^2}}{s}\bigg)
-\end{aligned}</span> （式中 <span class="tex-math">5\pi</span> 原文如此。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：上式分母原文作 <span class="tex-math">5\pi</span>，应为 <span class="tex-math">4\pi</span>）</span></p>
 <p>电场：<span class="tex-math">\vec{E}(s,t)=-\partial_t\vec{A}=-\hat{z}\dfrac{\mu_0I_0}{2\pi}\dfrac{c}{\sqrt{c^2t^2-s^2}}</span></p>
 <p>磁场：<span class="tex-math">\vec{B}(s,t)=\nabla\times\vec{A}=-\hat{\phi}\partial_sA_z=+\hat{\phi}\dfrac{\mu_0I_0}{2\pi s}\dfrac{ct}{\sqrt{c^2t^2-s^2}}</span></p>
 <p>(2) 当 <span class="tex-math">t\to\infty</span> 时回到了静态情形：<span class="tex-math">\vec{E}(s,t\to\infty)=0</span>  and  <span class="tex-math">\vec{B}(s,t\to\infty)=\hat{\phi}\dfrac{\mu_0I_0}{2\pi s}</span></p>

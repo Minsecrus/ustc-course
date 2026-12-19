@@ -6,7 +6,7 @@ title: "2015 年秋季学期高等实分析期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2015-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2015-fall-final/2015-fall-final.tex)
+[下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2015-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2015-fall-final/2015-fall-final.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2015 年秋季学期高等实分析期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设 <span class="tex-math">u(t,x) \in C^{1,2}([0,+\infty)\times\mathbb{R}^d)</span>，<span class="tex-math">f(x) \in C^2(\mathbb{R}^d)</span> 满足微分方程 <span class="tex-math">\partial_t u - \Delta u = 0</span>，<span class="tex-math">u(0,x) = f(x)</span>。证明： <span class="tex-math tex-display">\|u\|_{L^p(\mathbb{R}^d)} \le C t^{-\frac{d}{2}\left(\frac{1}{r}-\frac{1}{p}\right)} \|f\|_{L^r(\mathbb{R}^d)}, \quad 1 \le p \le r &lt; +\infty</span> （原文如此）</p>
+<p>设 <span class="tex-math">u(t,x) \in C^{1,2}([0,+\infty)\times\mathbb{R}^d)</span>，<span class="tex-math">f(x) \in C^2(\mathbb{R}^d)</span> 满足微分方程 <span class="tex-math">\partial_t u - \Delta u = 0</span>，<span class="tex-math">u(0,x) = f(x)</span>。证明： <span class="tex-math tex-display">\|u\|_{L^p(\mathbb{R}^d)} \le C t^{-\frac{d}{2}\left(\frac{1}{r}-\frac{1}{p}\right)} \|f\|_{L^r(\mathbb{R}^d)}, \quad 1 \le p \le r &lt; +\infty</span> <span class="exam-errata">（勘误：指标范围应为 <span class="tex-math">1 \le r \le p \le +\infty</span>）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

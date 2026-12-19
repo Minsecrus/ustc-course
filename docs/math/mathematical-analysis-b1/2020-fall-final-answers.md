@@ -6,7 +6,7 @@ title: "2020 年秋季学期数学分析 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2020-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2020-fall-final-with-answers) · [下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2020-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/math/mathematical-analysis-b1/2020-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2020-fall-final-with-answers) · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2020-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -158,7 +158,7 @@ f(x)&amp;=\frac1{x+1}-\frac1{x+2}=\frac1{(x+4)-3}-\frac1{(x+4)-2}=\frac13\cdot\f
 ## 八、（本题 10 分）
 
 <div class="exam-body" v-pre>
-<p><strong>证明</strong>令 <span class="tex-math">x_0</span> 是 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上的一个最大值点，并用 <span class="tex-math">C,D</span> 分别表示 <span class="tex-math">g(x)</span> 在 <span class="tex-math">[a,b]</span> 上的最小值与最大值，则从条件知最大值 <span class="tex-math">M=f(x_0)&gt;0</span>，以及 <span class="tex-math">0&lt;C&lt;D</span>（原文如此，应为 <span class="tex-math">0&lt;C\le D</span>）。</p>
+<p><strong>证明</strong>令 <span class="tex-math">x_0</span> 是 <span class="tex-math">f(x)</span> 在 <span class="tex-math">[a,b]</span> 上的一个最大值点，并用 <span class="tex-math">C,D</span> 分别表示 <span class="tex-math">g(x)</span> 在 <span class="tex-math">[a,b]</span> 上的最小值与最大值，则从条件知最大值 <span class="tex-math">M=f(x_0)&gt;0</span>，以及 <span class="tex-math">0&lt;C&lt;D</span><span class="exam-errata">（勘误：应为 <span class="tex-math">0&lt;C\le D</span>）</span>。</p>
 <p>1) 由 Stolz 定理推得：若 <span class="tex-math">x_n&gt;0</span> 且 <span class="tex-math">\lim\limits_{n\to\infty}x_n=l&gt;0</span>，则有 <span class="tex-math tex-display">\lim_{n\to\infty}\sqrt[n]{x_1\cdot x_2\cdots x_n}=\lim_{n\to\infty}\exp\left(\frac{\ln x_1+\ln x_2+\cdots+\ln x_n}n\right)=e^{\ln l}=l.\tag*{（2 分）}</span></p>
 <p>2) 显见 <span class="tex-math">I_n&gt;0</span>。由 Schwarz 不等式推得 <span class="tex-math tex-display">\begin{align*}
 I_n&amp;=\int_a^b(f(x))^n\cdot g(x)\,\mathrm{d}x\xlongequal{\text{简记}}\int_a^b(f^n\cdot g)=\int_a^b\left(f^{\frac{n-1}2}\sqrt g\cdot f^{\frac{n+1}2}\sqrt g\right)\\

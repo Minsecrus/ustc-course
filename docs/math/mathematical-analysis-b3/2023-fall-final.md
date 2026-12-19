@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B3 期末试卷（A 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-b3/2023-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2023-fall-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-final/2023-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-b3/2023-fall-final-answers) / [试题+答案](/math/mathematical-analysis-b3/2023-fall-final-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -78,7 +78,7 @@ title: "2023 年秋季学期数学分析 B3 期末试卷（A 卷）"
 <dt><span>(1)</span></dt>
 <dd>
 <p>（5 分）任取 <span class="tex-math">t_0\in(a,b)</span>，任取 <span class="tex-math">P_0=(x_0,y_0,z_0)\in f^{-1}(t_0)</span>，设 <span class="tex-math">\nabla f(P_0)</span> 的第三个分量 <span class="tex-math">\dfrac{\partial f}{\partial z}(P_0)\ne0</span>。证明：存在充分小的正数 <span class="tex-math">\delta</span>，存在 <span class="tex-math">\mathbb R^2</span> 中以 <span class="tex-math">(x_0,y_0)</span> 为心的小开圆盘 <span class="tex-math">V_0</span>，存在 <span class="tex-math">P_0\in\mathbb R^3</span> 的 Jordan 可测开邻域 <span class="tex-math">U_0</span> 以及 <span class="tex-math">C^1</span> 参数变换 <span class="tex-math tex-display">\Phi_0:V_0\times(t_0-\delta,t_0+\delta)\to U_0,\quad(x,y,t)\mapsto(x,y,\varphi_0(x,y,t)),</span> 使得 <span class="tex-math">f(x,y,\varphi_0(x,y,t))=t</span>；并求 <span class="tex-math">\Phi_0</span> 的 Jacobi 行列式。</p>
-<p><strong>提示：</strong>若 <span class="tex-math">f(P_0)</span>（原文如此，应为 <span class="tex-math">\nabla f(P_0)</span>）的第一或者第二个分量不等于零，那么成立类似结论。</p>
+<p><strong>提示：</strong>若 <span class="tex-math">f(P_0)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\nabla f(P_0)</span>）</span>的第一或者第二个分量不等于零，那么成立类似结论。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "第 4 届全国大学生数学竞赛初赛（数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-04-prelim-math-answers) / [试题+答案](/math/cmc/cmc-04-prelim-math-with-answers) · [下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-prelim-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-prelim-math/cmc-04-prelim-math.tex)
+**试题** / [答案](/math/cmc/cmc-04-prelim-math-answers) / [试题+答案](/math/cmc/cmc-04-prelim-math-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-04-prelim-math.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-04-prelim-math/cmc-04-prelim-math.tex)
 
 </div>
 
@@ -43,7 +43,7 @@ title: "第 4 届全国大学生数学竞赛初赛（数学类）试卷"
 ## 六、（15 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">f:[0,1]\to R</span> 可微， <span class="tex-math tex-display">f(0)=f(10,\ \int_0^1f(x)\,\mathrm{d}x=0\ \text{且}\ f'(x)\neq 1,\ \forall x\in[0,1].</span> （“<span class="tex-math">f(10,</span>”原文如此，应为“<span class="tex-math">f(1)</span>，”.）</p>
+<p>设 <span class="tex-math">f:[0,1]\to R</span> 可微， <span class="tex-math tex-display">f(0)=f(10,\ \int_0^1f(x)\,\mathrm{d}x=0\ \text{且}\ f'(x)\neq 1,\ \forall x\in[0,1].</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">f(10,</span> 应为 <span class="tex-math">f(1),</span>）</span></p>
 <p>求证：对于任意正整数 <span class="tex-math">n</span>，有 <span class="tex-math">\displaystyle\left|\sum_{k=0}^{n-1}f\left(\frac kn\right)\right|&lt;\frac12</span>.</p>
 </div>
 
@@ -54,7 +54,7 @@ title: "第 4 届全国大学生数学竞赛初赛（数学类）试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>矩阵方程 <span class="tex-math">AX=B</span> 有解但 <span class="tex-math">BY=A</span> 无解的重要条件（原文如此，应为“充要条件”，下同）是 <span class="tex-math">a\neq 2</span>，<span class="tex-math">b=\dfrac43</span>.</p>
+<p>矩阵方程 <span class="tex-math">AX=B</span> 有解但 <span class="tex-math">BY=A</span> 无解的重要条件<span class="exam-errata">（勘误：应为“充要条件”，下同）</span>是 <span class="tex-math">a\neq 2</span>，<span class="tex-math">b=\dfrac43</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

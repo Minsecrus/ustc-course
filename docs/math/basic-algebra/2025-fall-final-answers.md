@@ -6,7 +6,7 @@ title: "2025 年秋季学期代数学基础期末试卷（A 卷）参考解答"
 
 <div class="exam-links">
 
-[试题](/math/basic-algebra/2025-fall-final) / **答案** / [试题+答案](/math/basic-algebra/2025-fall-final-with-answers) · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2025-fall-final/2025-fall-final.tex)
+[试题](/math/basic-algebra/2025-fall-final) / **答案** / [试题+答案](/math/basic-algebra/2025-fall-final-with-answers) · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2025-fall-final/2025-fall-final.tex)
 
 </div>
 
@@ -97,7 +97,7 @@ x\equiv 2\pmod{5}\\
 ## 五、（10分）
 
 <div class="exam-body" v-pre>
-<p>不妨设 <span class="tex-math">n\ge m</span>，由带余除法存在整数 <span class="tex-math">q,r</span> 使得 <span class="tex-math">n=mq+r</span>，其中 <span class="tex-math">0\le r&lt;d</span>（原文如此），则 <span class="tex-math tex-display">x^n-1=x^{mq+r}-1=x^r[(x^m)^q-1]+(x^r-1).</span> 因此，<span class="tex-math">(x^m-1,x^n-1)=(x^n-1,x^r-1)</span>（原文如此）。利用欧几里得算法或辗转相除法，可得 <span class="tex-math tex-display">(x^m-1,x^n-1)=x^{(m,n)}-1.</span></p>
+<p>不妨设 <span class="tex-math">n\ge m</span>，由带余除法存在整数 <span class="tex-math">q,r</span> 使得 <span class="tex-math">n=mq+r</span>，其中 <span class="tex-math">0\le r&lt;d</span><span class="exam-errata">（勘误：此处 <span class="tex-math">d</span> 应为 <span class="tex-math">m</span>）</span>，则 <span class="tex-math tex-display">x^n-1=x^{mq+r}-1=x^r[(x^m)^q-1]+(x^r-1).</span> 因此，<span class="tex-math">(x^m-1,x^n-1)=(x^n-1,x^r-1)</span><span class="exam-errata">（勘误：右端应为 <span class="tex-math">(x^m-1,x^r-1)</span>）</span>。利用欧几里得算法或辗转相除法，可得 <span class="tex-math tex-display">(x^m-1,x^n-1)=x^{(m,n)}-1.</span></p>
 </div>
 
 ## 六、多项式中的平方和问题（10分）
@@ -147,7 +147,7 @@ g(x)^2+h(x)^2&amp;=\left(\frac{1+f(x)}{2}\right)^2+\left(\frac{1-f(x)}{2i}\right
 </dd>
 <dt><span>3).</span></dt>
 <dd>
-<p><span class="tex-math">a</span> 是模 <span class="tex-math">n=pq</span> 的二次剩余当且仅当 <span class="tex-math">\bigl(\tfrac{a}{p}\bigr)=\bigl(\tfrac{a}{p}\bigr)=1</span>（原文如此）。</p>
+<p><span class="tex-math">a</span> 是模 <span class="tex-math">n=pq</span> 的二次剩余当且仅当 <span class="tex-math">\bigl(\tfrac{a}{p}\bigr)=\bigl(\tfrac{a}{p}\bigr)=1</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\bigl(\tfrac{a}{p}\bigr)=\bigl(\tfrac{a}{q}\bigr)=1</span>（默认 <span class="tex-math">p,q</span> 为不同奇素数））</span>。</p>
 <p>若 <span class="tex-math">a</span> 是模 <span class="tex-math">n</span> 的二次剩余，则存在 <span class="tex-math">x</span> 使得 <span class="tex-math tex-display">x^2\equiv a\pmod{n}</span> 由于 <span class="tex-math">p\mid n</span>，有 <span class="tex-math">x^2\equiv a\pmod{p}</span>，所以 <span class="tex-math">\bigl(\tfrac{a}{p}\bigr)=1</span>。同理 <span class="tex-math">\bigl(\tfrac{a}{q}\bigr)=1</span>。</p>
 <p>若 <span class="tex-math">\bigl(\tfrac{a}{p}\bigr)=1</span> 且 <span class="tex-math">\bigl(\tfrac{a}{q}\bigr)=1</span>，则存在 <span class="tex-math">u,v</span> 使得 <span class="tex-math tex-display">u^2\equiv a\pmod{p},\qquad v^2\equiv a\pmod{q}</span> 由中国剩余定理，存在 <span class="tex-math">x</span> 同时满足 <span class="tex-math tex-display">x\equiv u\pmod{p},\qquad x\equiv v\pmod{q}</span> 则 <span class="tex-math">x^2\equiv a\pmod{p}</span> 且 <span class="tex-math">x^2\equiv a\pmod{q}</span>，从而 <span class="tex-math">x^2\equiv a\pmod{n}</span>。</p>
 <p>因此 <span class="tex-math">a</span> 是模 <span class="tex-math">n</span> 的二次剩余。</p>

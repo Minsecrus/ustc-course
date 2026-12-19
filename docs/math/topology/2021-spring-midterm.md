@@ -6,7 +6,7 @@ title: "2021 年春季学期拓扑学期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2021-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2021-spring-midterm/2021-spring-midterm.tex)
+[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2021-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2021-spring-midterm/2021-spring-midterm.tex)
 
 </div>
 
@@ -72,11 +72,11 @@ title: "2021 年春季学期拓扑学期中试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">q : X \to Y</span> 是连个（原文如此）拓扑空间之间的商映射，</p>
+<p>（20 分）设 <span class="tex-math">q : X \to Y</span> 是两个拓扑空间之间的商映射，</p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>若 <span class="tex-math">Y</span> 是连通空间，且对每个 <span class="tex-math">y \in Y</span>，<span class="tex-math">q^{-1}(Y)</span>（原文如此）是连通空间，证明 <span class="tex-math">X</span> 是连通空间。</p>
+<p>若 <span class="tex-math">Y</span> 是连通空间，且对每个 <span class="tex-math">y \in Y</span>，<span class="tex-math">q^{-1}(Y)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">q^{-1}(y)</span>，下同）</span> 是连通空间，证明 <span class="tex-math">X</span> 是连通空间。</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>

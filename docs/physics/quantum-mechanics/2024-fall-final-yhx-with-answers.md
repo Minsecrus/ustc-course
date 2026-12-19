@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期末试卷（杨焕雄班）及
 
 <div class="exam-links">
 
-[试题](/physics/quantum-mechanics/2024-fall-final-yhx) / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / **试题+答案** · [下载 PDF（143 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
+[试题](/physics/quantum-mechanics/2024-fall-final-yhx) / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / **试题+答案** · [下载 PDF（147 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
 
 </div>
 
@@ -116,7 +116,7 @@ E_0=\frac{3}{2}\hbar\omega=\frac{3\hbar\,|\alpha|}{2\sqrt{\mu}}
 <p>勒让德多项式 <span class="tex-math">P_l(x)</span> 的表达式是： <span class="tex-math tex-display">\begin{equation*}
 P_l(x)=\frac{1}{2^l\,l!}\frac{\partial^l}{\partial x^l}(x^2-1)^l
 \tag{21}
-\end{equation*}</span> 它具有性质：<span class="tex-math">P_l(x)=(-1)^lP_l(-x)</span>. 几个低阶勒让德多项式的显示表达式是：<span class="tex-math">P_0(x)=1</span>，<span class="tex-math">P_1(x)=x</span>，<span class="tex-math">P_2(x)=\frac{1}{2}(3x^2-1)</span>，<span class="tex-math">P_3=\frac{1}{2}(4x^3-3x)</span>（原文如此）.</p>
+\end{equation*}</span> 它具有性质：<span class="tex-math">P_l(x)=(-1)^lP_l(-x)</span>. 几个低阶勒让德多项式的显示表达式是：<span class="tex-math">P_0(x)=1</span>，<span class="tex-math">P_1(x)=x</span>，<span class="tex-math">P_2(x)=\frac{1}{2}(3x^2-1)</span>，<span class="tex-math">P_3=\frac{1}{2}(4x^3-3x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">P_3(x)=\frac{1}{2}(5x^3-3x)</span>）</span>.</p>
 <p><strong>【解答】</strong> (1). 全同费米子体系的完整波函数关于任意两个粒子自由度的交换具有反对称性. 所以，倘若二旋量粒子体系处在自旋3重态，其空间波函数必然关于二粒子的交换具有反对称性. 质心系中体系空间波函数的边界条件应为： <span class="tex-math tex-display">\begin{equation*}
 \psi_{\text{triple}}(r)\Big|_{r\to\infty}\sim e^{ikz}-e^{-ikz}+\big[f(\theta)-f(\pi-\theta)\big]\frac{e^{ikr}}{r}
 \tag{22}

@@ -6,7 +6,7 @@ title: "2015 年秋季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2015-fall-midterm) / [答案](/math/linear-algebra-b1/2015-fall-midterm-answers) / **试题+答案** · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2015-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2015-fall-midterm/2015-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2015-fall-midterm) / [答案](/math/linear-algebra-b1/2015-fall-midterm-answers) / **试题+答案** · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2015-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2015-fall-midterm/2015-fall-midterm.tex)
 
 </div>
 
@@ -64,7 +64,7 @@ title: "2015 年秋季学期线性代数 B1 期中试卷及参考解答"
 <dt><span>3.</span></dt>
 <dd>
 <p>线性方程组 <span class="tex-math">Ax = b</span> 有唯一解的充要条件是 <span class="tex-math">Ax = 0</span> 只有零解．</p>
-<p><strong>【解答】</strong> 对（原文如此）．</p>
+<p><strong>【解答】</strong> 对．<span class="exam-errata">（勘误：题干未明确 <span class="tex-math">A</span> 为方阵；若 <span class="tex-math">A</span> 非方阵，仅由 <span class="tex-math">Ax=0</span> 只有零解不能保证 <span class="tex-math">Ax=b</span> 有解）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -86,7 +86,7 @@ title: "2015 年秋季学期线性代数 B1 期中试卷及参考解答"
 <dt><span>1.</span></dt>
 <dd>
 <p>（6 分）设平面 <span class="tex-math">\pi</span> 过点 <span class="tex-math">(1, 2, 3)</span>，且在三个坐标轴上的截距相等，求平面 <span class="tex-math">\pi</span> 的方程．</p>
-<p><strong>【解答】</strong> 设平面方程为 <span class="tex-math">ax + ay + az - b = 0</span>．代入 <span class="tex-math">(1, 2, 3)</span> 得 <span class="tex-math">6a = b</span>，故平面方程为 <span class="tex-math">x + y + z - 6 = 0</span>（原文如此，未讨论截距为 <span class="tex-math">0</span> 的情形）．</p>
+<p><strong>【解答】</strong> 设平面方程为 <span class="tex-math">ax + ay + az - b = 0</span>．代入 <span class="tex-math">(1, 2, 3)</span> 得 <span class="tex-math">6a = b</span>，故平面方程为 <span class="tex-math">x + y + z - 6 = 0</span>．<span class="exam-errata">（勘误：未讨论截距为 <span class="tex-math">0</span> 的情形）</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -117,7 +117,7 @@ title: "2015 年秋季学期线性代数 B1 期中试卷及参考解答"
 </dd>
 <dt><span>(iii)</span></dt>
 <dd>
-<p><span class="tex-math">V = \dfrac{1}{3}\vec{S} \cdot \overrightarrow{AO} = 1</span>（原文如此）．</p>
+<p><span class="tex-math">V = \dfrac{1}{3}\vec{S} \cdot \overrightarrow{AO} = 1</span>．<span class="exam-errata">（勘误：按向量点积算得 <span class="tex-math">\frac{1}{3}|\vec{S}\cdot\overrightarrow{AO}|=\frac{1}{3}</span>）</span></p>
 </dd>
 </dl>
 </dd>
@@ -138,12 +138,12 @@ x_1 + 2x_2 - x_3 + 4x_4 = 2, \\
 1 &amp; 2 &amp; -1 &amp; 4 &amp; 2 \\
 0 &amp; -5 &amp; 3 &amp; -7 &amp; -3 \\
 0 &amp; 10 &amp; -6 &amp; 14 &amp; a - 1
-\end{pmatrix}.</span> 有解当且仅当 <span class="tex-math">a - 1 = -2 \cdot (-3) = 6</span>，即 <span class="tex-math">a = 7</span>．此时 <span class="tex-math tex-display">x_2 = \frac{1}{5}(3x_3 - 7x_4 + 3),</span> <span class="tex-math tex-display">x_1 = -2x_2 + x_3 - 4x_4 + 2 = -\frac{1}{5}x_3 - \frac{7}{5}x_4 + \frac{4}{5}\text{（原文如此，}x_4\text{ 系数应为 }-\frac{6}{5}\text{）}.</span></p>
+\end{pmatrix}.</span> 有解当且仅当 <span class="tex-math">a - 1 = -2 \cdot (-3) = 6</span>，即 <span class="tex-math">a = 7</span>．此时 <span class="tex-math tex-display">x_2 = \frac{1}{5}(3x_3 - 7x_4 + 3),</span> <span class="tex-math tex-display">x_1 = -2x_2 + x_3 - 4x_4 + 2 = -\frac{1}{5}x_3 - \frac{7}{5}x_4 + \frac{4}{5}.</span> <span class="exam-errata">（勘误：<span class="tex-math">x_4</span> 系数应为 <span class="tex-math">-\frac{6}{5}</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
 <p>（10 分）已知 <span class="tex-math">3</span> 阶矩阵 <span class="tex-math">A</span> 的伴随矩阵 <span class="tex-math">A^* = \begin{pmatrix} -5 &amp; 2 &amp; -1 \\ 10 &amp; -2 &amp; 2 \\ 7 &amp; -2 &amp; 1 \end{pmatrix}</span>，求 <span class="tex-math">A</span>．</p>
-<p><strong>【解答】</strong> 由 <span class="tex-math">|A^*| \to |A| \to A^{-1} \to A</span>．算得 <span class="tex-math">|A^*| = 4</span>，取 <span class="tex-math">|A| = 2</span>（原文如此，未讨论 <span class="tex-math">|A| = -2</span> 的情形），则 <span class="tex-math tex-display">A^{-1} = \begin{pmatrix}
+<p><strong>【解答】</strong> 由 <span class="tex-math">|A^*| \to |A| \to A^{-1} \to A</span>．算得 <span class="tex-math">|A^*| = 4</span>，取 <span class="tex-math">|A| = 2</span><span class="exam-errata">（勘误：未讨论 <span class="tex-math">|A| = -2</span> 的情形）</span>，则 <span class="tex-math tex-display">A^{-1} = \begin{pmatrix}
 -\frac{5}{2} &amp; 1 &amp; -\frac{1}{2} \\
 5 &amp; -1 &amp; 1 \\
 \frac{7}{2} &amp; -1 &amp; \frac{1}{2}
@@ -242,11 +242,11 @@ n, &amp; a \neq b \text{ 且 } a \neq -(n - 1)b.
 <dd>
 <p><span class="tex-math tex-display">\begin{align*}
 \operatorname{rank}\begin{pmatrix} A &amp; A \\ -A &amp; I \end{pmatrix}
-&amp;= \operatorname{rank}\begin{pmatrix} A^2 + A &amp; A \\ &amp; I \end{pmatrix}\text{（原文如此，右上角应为 } O\text{）} \\
+&amp;= \operatorname{rank}\begin{pmatrix} A^2 + A &amp; A \\ &amp; I \end{pmatrix} \\
 &amp;= \operatorname{rank}\begin{pmatrix} A^2 + A &amp; \\ &amp; I \end{pmatrix}
 \geqslant \operatorname{rank}I = n.
-\end{align*}</span> 取等号当且仅当 <span class="tex-math">A^2 + A = 0</span>，即等价于存在可逆矩阵 <span class="tex-math">P</span> 使得 <span class="tex-math">A = P^{-1}\begin{pmatrix} -I_r &amp; O \\ O &amp; O \end{pmatrix} P</span>．</p>
-<p>（原注：当 <span class="tex-math">\operatorname{rank}A = r,\, \operatorname{rank}(A + I) = n - r</span> 时，<span class="tex-math">Ax = 0</span> 的解空间 <span class="tex-math">\dim V_1 = n - r \implies \lambda_1 = 0</span> 对应有 <span class="tex-math">n - r</span> 个线性无关特征向量；<span class="tex-math">(A + I)x = 0</span> 的解空间 <span class="tex-math">\dim V_2 = n - (n - r) = r \implies \lambda_2 = -1</span> 对应有 <span class="tex-math">r</span> 个特征向量 <span class="tex-math">\implies A</span> 可相似于上三角阵（对角元为 <span class="tex-math">-1</span> 或 <span class="tex-math">0</span>）［原文如此］．）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第二行矩阵右上角应为 <span class="tex-math">O</span>）</span> 取等号当且仅当 <span class="tex-math">A^2 + A = 0</span>，即等价于存在可逆矩阵 <span class="tex-math">P</span> 使得 <span class="tex-math">A = P^{-1}\begin{pmatrix} -I_r &amp; O \\ O &amp; O \end{pmatrix} P</span>．</p>
+<p>（原注：当 <span class="tex-math">\operatorname{rank}A = r,\, \operatorname{rank}(A + I) = n - r</span> 时，<span class="tex-math">Ax = 0</span> 的解空间 <span class="tex-math">\dim V_1 = n - r \implies \lambda_1 = 0</span> 对应有 <span class="tex-math">n - r</span> 个线性无关特征向量；<span class="tex-math">(A + I)x = 0</span> 的解空间 <span class="tex-math">\dim V_2 = n - (n - r) = r \implies \lambda_2 = -1</span> 对应有 <span class="tex-math">r</span> 个特征向量 <span class="tex-math">\implies A</span> 可相似于上三角阵（对角元为 <span class="tex-math">-1</span> 或 <span class="tex-math">0</span>）．）<span class="exam-errata">（勘误：原注作“可相似于上三角阵”，实际 <span class="tex-math">A</span> 可相似对角化）</span></p>
 </dd>
 </dl>
 </dd>

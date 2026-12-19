@@ -6,7 +6,7 @@ title: "2023 年秋季学期组合学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/combinatorics/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/combinatorics/latex/2023-fall-final/2023-fall-final.tex)
+[下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/combinatorics/pdf/2023-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/combinatorics/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -31,7 +31,7 @@ title: "2023 年秋季学期组合学期末试卷"
 <dl class="exam-list">
 <dt><span>•</span></dt>
 <dd>
-<p>若 <span class="tex-math">A \in F</span>，<span class="tex-math">A \subseteq B</span>，则 <span class="tex-math">B \subseteq F</span>（原文如此）；</p>
+<p>若 <span class="tex-math">A \in F</span>，<span class="tex-math">A \subseteq B</span>，则 <span class="tex-math">B \subseteq F</span><span class="exam-errata">（勘误：应为 <span class="tex-math">B \in F</span>）</span>；</p>
 </dd>
 <dt><span>•</span></dt>
 <dd>
@@ -50,7 +50,7 @@ title: "2023 年秋季学期组合学期末试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>设 <span class="tex-math">A_1, \cdots, A_m</span> 均为 <span class="tex-math">[m]</span>（原文如此）的子集，<span class="tex-math">m &gt; n</span>。证明：存在指标集 <span class="tex-math">I, J \in [m]</span>，使得 <span class="tex-math">I \cap J = \varnothing</span>，<span class="tex-math">I \cup J \neq \varnothing</span>，使得 <span class="tex-math tex-display">\bigcup_{i \in I} A_i = \bigcup_{j \in J} A_j.</span></p>
+<p>设 <span class="tex-math">A_1, \cdots, A_m</span> 均为 <span class="tex-math">[m]</span><span class="exam-errata">（勘误：应为 <span class="tex-math">[n]</span>）</span>的子集，<span class="tex-math">m &gt; n</span>。证明：存在指标集 <span class="tex-math">I, J \in [m]</span>，使得 <span class="tex-math">I \cap J = \varnothing</span>，<span class="tex-math">I \cup J \neq \varnothing</span>，使得 <span class="tex-math tex-display">\bigcup_{i \in I} A_i = \bigcup_{j \in J} A_j.</span></p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>
@@ -58,7 +58,7 @@ title: "2023 年秋季学期组合学期末试卷"
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>对偏序集 <span class="tex-math">(P, \leqslant)</span>，定义二分图 <span class="tex-math">G = \langle X \cup Y, E \rangle</span>，其中 <span class="tex-math">X = \{x_a \colon a \in P\}</span>，<span class="tex-math">Y = \{y_a \colon a \in P\}</span>，<span class="tex-math">x_a y_a \in E</span>（原文如此）当且仅当 <span class="tex-math">a &gt; b</span>。</p>
+<p>对偏序集 <span class="tex-math">(P, \leqslant)</span>，定义二分图 <span class="tex-math">G = \langle X \cup Y, E \rangle</span>，其中 <span class="tex-math">X = \{x_a \colon a \in P\}</span>，<span class="tex-math">Y = \{y_a \colon a \in P\}</span>，<span class="tex-math">x_a y_a \in E</span><span class="exam-errata">（勘误：应为 <span class="tex-math">x_a y_b \in E</span>）</span>当且仅当 <span class="tex-math">a &gt; b</span>。</p>
 <p>利用 Konig 定理证明：在偏序集 <span class="tex-math">(P, \leqslant)</span> 中，存在一条反链 <span class="tex-math">A</span> 以及一个对 <span class="tex-math">(P, \leqslant)</span> 的 Hasse 图中边的划分 <span class="tex-math">C_1 \cup C_2 \cup \cdots \cup C_m</span>，其中 <span class="tex-math">C_i</span> 均为链，且满足 <span class="tex-math">|A| = m</span>。</p>
 </dd>
 </dl>

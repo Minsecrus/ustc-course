@@ -30,7 +30,7 @@ title: "2023 年秋季学期数学分析 B1 第一次单元测试试卷（吴健
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">f(x)</span> 在为一个（原文如此）<span class="tex-math">[a,b]</span> <span class="tex-math">(a&gt;0)</span> 上单调递增且恒取正值的连续函数，证明：<span class="tex-math">\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)</span>。</p>
+<p>（20 分）设 <span class="tex-math">f(x)</span> 为在 <span class="tex-math">[a,b]</span> <span class="tex-math">(a&gt;0)</span> 上单调递增且恒取正值的连续函数，证明：<span class="tex-math">\exists\,\xi\in(a,b):a^2f(b)+b^2f(a)=2\xi^2f(\xi)</span>。</p>
 <p><strong>【解答】</strong> 令 <span class="tex-math">G(x)=2x^2f(x)</span>、<span class="tex-math">C=a^2f(b)+b^2f(a)</span>。由 <span class="tex-math">f(b)\ge f(a)&gt;0</span> 和 <span class="tex-math">b&gt;a&gt;0</span>， <span class="tex-math tex-display">C-G(a)=a^2(f(b)-f(a))+(b^2-a^2)f(a)&gt;0,</span> <span class="tex-math tex-display">G(b)-C=(b^2-a^2)f(b)+b^2(f(b)-f(a))&gt;0.</span> <span class="tex-math">G</span> 连续，故由介值定理存在 <span class="tex-math">\xi\in(a,b)</span>，使 <span class="tex-math">\boxed{2\xi^2f(\xi)=a^2f(b)+b^2f(a)}</span>。</p>
 </dd>
 <dt><span>五、</span></dt>

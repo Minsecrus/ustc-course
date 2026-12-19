@@ -14,7 +14,7 @@ title: "2019 年秋季学期微分几何期中试卷及参考解答"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（20 分）设 <span class="tex-math">S : \vec{r} = \vec{r}(u, v) = (u, v, f(u, v))^{T}</span>，<span class="tex-math">(u, v) \in D</span> 为 <span class="tex-math">\mathbb{R}^{3}</span> 中的光滑参数曲面。其中，<span class="tex-math">D</span> 为 <span class="tex-math">\mathbb{R}^{2}</span> 上的的（原文如此）单连通区域。计算曲面 <span class="tex-math">S</span> 的 Gauss 曲率和平均曲率。</p>
+<p>（20 分）设 <span class="tex-math">S : \vec{r} = \vec{r}(u, v) = (u, v, f(u, v))^{T}</span>，<span class="tex-math">(u, v) \in D</span> 为 <span class="tex-math">\mathbb{R}^{3}</span> 中的光滑参数曲面。其中，<span class="tex-math">D</span> 为 <span class="tex-math">\mathbb{R}^{2}</span> 上的单连通区域。计算曲面 <span class="tex-math">S</span> 的 Gauss 曲率和平均曲率。</p>
 <p><strong>【解答】</strong> <em>Proof.</em> 计算可知 <span class="tex-math tex-display">\mathbf{r}_u = (1, 0, f_u),\quad \mathbf{r}_v = (0, 1, f_v),\quad \mathbf{n} = \frac{(-f_u, -f_v, 1)}{\sqrt{1 + f_u^2 + f_v^2}},</span> <span class="tex-math tex-display">\mathbf{r}_{uu} = (0, 0, f_{uu}),\quad \mathbf{r}_{uv} = (0, 0, f_{uv}),\quad \mathbf{r}_{vv} = (0, 0, f_{vv}).</span> 从而得出第一基本量： <span class="tex-math tex-display">\begin{align*}
   E &amp;= \langle \mathbf{r}_u, \mathbf{r}_u \rangle = 1 + f_u^2, \\
   F &amp;= \langle \mathbf{r}_u, \mathbf{r}_v \rangle = f_u f_v, \\
@@ -152,7 +152,7 @@ title: "2019 年秋季学期微分几何期中试卷及参考解答"
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>原卷此处下方有手写批注“<span class="tex-math">\tau = 0</span>，<span style="color: red">[原卷字迹不清]</span>”。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>原卷此处下方有手写批注“<span class="tex-math">\tau = 0</span>，<span class="exam-illegible">[原卷字迹不清]</span>”。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 </div>

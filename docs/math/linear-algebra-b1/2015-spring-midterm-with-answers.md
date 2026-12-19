@@ -6,7 +6,7 @@ title: "2015 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2015-spring-midterm) / [答案](/math/linear-algebra-b1/2015-spring-midterm-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2015-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2015-spring-midterm/2015-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2015-spring-midterm) / [答案](/math/linear-algebra-b1/2015-spring-midterm-answers) / **试题+答案** · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2015-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2015-spring-midterm/2015-spring-midterm.tex)
 
 </div>
 
@@ -49,7 +49,7 @@ title: "2015 年春季学期线性代数 B1 期中试卷及参考解答"
 <dt><span>1.</span></dt>
 <dd>
 <p>三个向量 <span class="tex-math">a, b, c</span> 共面，则 <span class="tex-math">a</span> 能写成 <span class="tex-math">b, c</span> 的线性组合．</p>
-<p><strong>【解答】</strong> 错误，例如取某坐标系后三个向量的坐标分别为 <span class="tex-math">a = (0, 0, 0),\, b = (1, 0, 0),\, c = (0, 1, 0)</span>，则 <span class="tex-math">a, b, c</span> 共面，但 <span class="tex-math">a</span> 不能写成 <span class="tex-math">b, c</span> 的线性组合（原文如此）．</p>
+<p><strong>【解答】</strong> 错误，例如取某坐标系后三个向量的坐标分别为 <span class="tex-math">a = (0, 0, 0),\, b = (1, 0, 0),\, c = (0, 1, 0)</span>，则 <span class="tex-math">a, b, c</span> 共面，但 <span class="tex-math">a</span> 不能写成 <span class="tex-math">b, c</span> 的线性组合．<span class="exam-errata">（勘误：此反例有误，<span class="tex-math">a = 0\cdot b + 0\cdot c</span> 可由 <span class="tex-math">b,c</span> 线性表出）</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -127,7 +127,7 @@ x_1 + x_2 + \lambda x_3 = \lambda^2
 \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\[6pt]
 \dfrac{1}{a_n a_1} &amp; \dfrac{1}{a_n a_2} &amp; \cdots &amp; \dfrac{1 - a_n s}{a_n^2}
 \end{pmatrix},
-\quad \text{其中 } s = 1 + \frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}.</span> <span class="tex-math tex-display">\det(A + B) = (-1)^{n-1} a_1 a_2 \cdots a_n \left(1 + \frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}\right)\text{（原文如此）}.</span></p>
+\quad \text{其中 } s = 1 + \frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}.</span> <span class="tex-math tex-display">\det(A + B) = (-1)^{n-1} a_1 a_2 \cdots a_n \left(1 + \frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}\right).</span> <span class="exam-errata">（勘误：应无因子 <span class="tex-math">(-1)^{n-1}</span>）</span></p>
 </div>
 
 ## 七、（10 分）
@@ -139,7 +139,7 @@ x_1 + x_2 + \lambda x_3 = \lambda^2
 \begin{pmatrix} I &amp; O \\ -C &amp; I \end{pmatrix}
 \begin{pmatrix} O &amp; -I \\ I &amp; O \end{pmatrix}
 =
-\begin{pmatrix} A &amp; O \\ I &amp; B \end{pmatrix}\text{（原文如此，第三矩阵应为 } \begin{pmatrix} I &amp; O \\ -B &amp; I \end{pmatrix}\text{）},</span> 所以 <span class="tex-math tex-display">\operatorname{rank}(AB) + n = \operatorname{rank}\begin{pmatrix} AB &amp; O \\ O &amp; I \end{pmatrix}
+\begin{pmatrix} A &amp; O \\ I &amp; B \end{pmatrix},</span> <span class="exam-errata">（勘误：第三矩阵应为 <span class="tex-math">\begin{pmatrix} I &amp; O \\ -B &amp; I \end{pmatrix}</span>）</span> 所以 <span class="tex-math tex-display">\operatorname{rank}(AB) + n = \operatorname{rank}\begin{pmatrix} AB &amp; O \\ O &amp; I \end{pmatrix}
 = \operatorname{rank}\begin{pmatrix} A &amp; O \\ I &amp; B \end{pmatrix}
 \ge \operatorname{rank}\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix}
 = \operatorname{rank}(A) + \operatorname{rank}(B).</span> 因为 <span class="tex-math">AB = O</span>，所以 <span class="tex-math">\operatorname{rank}(A) + \operatorname{rank}(B) \le n</span>．</p>

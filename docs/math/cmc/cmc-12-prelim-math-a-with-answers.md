@@ -29,7 +29,7 @@ title: "第 12 届全国大学生数学竞赛初赛（数学类 A 卷）试卷�
 </dd>
 </dl>
 <p><strong>【解答】</strong> (1) 由直线的两点式方程，直接可得过 <span class="tex-math">N,A</span> 两点的直线方程为 <span class="tex-math tex-display">\frac{x}{a_1}=\frac{y}{a_2}=\frac{z-1}{-1}.</span></p>
-<p>(2) 直线 <span class="tex-math">NA</span> 的参数方程为 <span class="tex-math tex-display">x=a_1t,\quad y=a_2t,\quad z=1-t</span> 将其代入球面方程，得 <span class="tex-math tex-display">(a_1t)^2+(a_2t)^2+(1-t)^2=1</span> 解得参数值为 <span class="tex-math">t=\dfrac{2}{a_1^2+a_2^2+1}</span> 或 <span class="tex-math">t=0</span>. 从容可得（原文如此）<span class="tex-math">A_1</span> 的坐标为 <span class="tex-math tex-display">A_1\left(\frac{2a_1}{a_1^2+a_2^2+1},\frac{2a_2}{a_1^2+a_2^2+1},\frac{a_1^2+a_2^2-1}{a_1^2+a_2^2+1}\right)</span> 同理可得 <span class="tex-math">B_1,C_1</span> 的坐标为 <span class="tex-math tex-display">\begin{aligned}
+<p>(2) 直线 <span class="tex-math">NA</span> 的参数方程为 <span class="tex-math tex-display">x=a_1t,\quad y=a_2t,\quad z=1-t</span> 将其代入球面方程，得 <span class="tex-math tex-display">(a_1t)^2+(a_2t)^2+(1-t)^2=1</span> 解得参数值为 <span class="tex-math">t=\dfrac{2}{a_1^2+a_2^2+1}</span> 或 <span class="tex-math">t=0</span>. 从而可得 <span class="tex-math">A_1</span> 的坐标为 <span class="tex-math tex-display">A_1\left(\frac{2a_1}{a_1^2+a_2^2+1},\frac{2a_2}{a_1^2+a_2^2+1},\frac{a_1^2+a_2^2-1}{a_1^2+a_2^2+1}\right)</span> 同理可得 <span class="tex-math">B_1,C_1</span> 的坐标为 <span class="tex-math tex-display">\begin{aligned}
 &amp;B_1\left(\frac{2b_1}{b_1^2+b_2^2+1},\frac{2b_2}{b_1^2+b_2^2+1},\frac{b_1^2+b_2^2-1}{b_1^2+b_2^2+1}\right)\\
 &amp;C_1\left(\frac{2c_1}{c_1^2+c_2^2+1},\frac{2c_2}{c_1^2+c_2^2+1},\frac{c_1^2+c_2^2-1}{c_1^2+c_2^2+1}\right)
 \end{aligned}</span></p>

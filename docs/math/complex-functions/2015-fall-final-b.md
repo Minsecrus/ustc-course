@@ -6,7 +6,7 @@ title: "2015 年秋季学期复变函数（B）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2015-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2015-fall-final-b/2015-fall-final-b.tex)
+[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2015-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2015-fall-final-b/2015-fall-final-b.tex)
 
 </div>
 
@@ -85,7 +85,7 @@ y(0) = 0,\ y'(0) = -3.
 \end{cases}</span></p>
 </div>
 
-## 六、（7 分）（原文如此）
+## 六、（7 分）（注：原卷题号重复）
 
 <div class="exam-body" v-pre>
 <p>设 <span class="tex-math">f(z)</span> 在不包含无穷远点的复平面上除了 <span class="tex-math">z = 2</span> 外都解析，<span class="tex-math">z = 2</span> 是 <span class="tex-math">f(z)</span> 的二级极点，当 <span class="tex-math">|z| &gt; 2015</span> 时，存在 <span class="tex-math">M &gt; 0</span>，使 <span class="tex-math">|f(z)| &lt; M</span>. 且有 <span class="tex-math">f(0) = 1</span>，<span class="tex-math">f(1) = 2</span>，<span class="tex-math">f(3) = 0</span>，求 <span class="tex-math">f(z)</span> 的表达式。</p>
@@ -94,6 +94,6 @@ y(0) = 0,\ y'(0) = -3.
 ## 七、（6 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">f(z)</span> 在以 <span class="tex-math">a</span> 点为中心的圆盘 <span class="tex-math">\overline{E} = \{|z - a| \le 1\}</span> 上解析，<span class="tex-math">M</span> 是 <span class="tex-math">|f(z)|</span> 在 <span class="tex-math">\overline{E}</span> 的最大值，记 <span class="tex-math">c = f'(a) - 2hM</span>，其中 <span class="tex-math">h &gt; 1</span> 为实数，求证 <span class="tex-math">f(z) = c</span> 在圆盘内部 <span class="tex-math">\overline{E} = \{|z - a| &lt; 1\}</span>（原文如此）中无解</p>
-<p>(2) 求 <span class="tex-math">\displaystyle\lim_{R\to+\infty} \int_{-R}^{+R} \frac{\cos x}{x^4 - 2x^2 + 4}\,\mathrm{d}x</span>.（原文如此，原卷第 3 页孤立行）</p>
+<p>设 <span class="tex-math">f(z)</span> 在以 <span class="tex-math">a</span> 点为中心的圆盘 <span class="tex-math">\overline{E} = \{|z - a| \le 1\}</span> 上解析，<span class="tex-math">M</span> 是 <span class="tex-math">|f(z)|</span> 在 <span class="tex-math">\overline{E}</span> 的最大值，记 <span class="tex-math">c = f'(a) - 2hM</span>，其中 <span class="tex-math">h &gt; 1</span> 为实数，求证 <span class="tex-math">f(z) = c</span> 在圆盘内部 <span class="tex-math">\overline{E} = \{|z - a| &lt; 1\}</span><span class="exam-errata">（勘误：开圆盘应记为 <span class="tex-math">E</span>，而非 <span class="tex-math">\overline{E}</span>）</span>中无解</p>
+<p>(2) 求 <span class="tex-math">\displaystyle\lim_{R\to+\infty} \int_{-R}^{+R} \frac{\cos x}{x^4 - 2x^2 + 4}\,\mathrm{d}x</span>.<span class="exam-note">（注：原卷第 3 页孤立行，无第 (1) 问）</span></p>
 </div>

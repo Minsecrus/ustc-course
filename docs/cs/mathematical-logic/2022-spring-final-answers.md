@@ -201,7 +201,7 @@ title: "2022 年春季学期数理逻辑期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span style="color: red">[原卷字迹不清]</span>（扫描件中未见第 (1) 步）</p>
+<p><span class="exam-illegible">[原卷字迹不清：扫描件中未见第 (1) 步]</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2024 年春季学期复分析期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/complex-analysis/2024-spring-final) / [答案](/math/complex-analysis/2024-spring-final-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2024-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2024-spring-final/2024-spring-final.tex)
+[试题](/math/complex-analysis/2024-spring-final) / [答案](/math/complex-analysis/2024-spring-final-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2024-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 
@@ -33,7 +33,7 @@ title: "2024 年春季学期复分析期末试卷及参考解答"
     f(z) &amp;= \frac{1}{1-z} - \frac{1}{2-z} \\
          &amp;= \sum_{n=0}^{\infty} z^n - \frac{1}{2}\sum_{n=0}^{\infty} \left(\frac{z}{2}\right)^n
           = \sum_{n=0}^{\infty} \left(1 - \frac{1}{2^{n+1}}\right) z^n.
-\end{align*}</span> 收敛半径 <span class="tex-math tex-display">R = \left(\limsup_{n\to\infty} \sqrt[n]{1 - \frac{1}{2^{n+1}}}\right)^{\frac{1}{n}} = 1</span> （注：原手写此处外层指数误作 <span class="tex-math">\frac{1}{n}</span>，应为 <span class="tex-math">-1</span>；或者用 Taylor 展开定理分析半径）.</p>
+\end{align*}</span> 收敛半径 <span class="tex-math tex-display">R = \left(\limsup_{n\to\infty} \sqrt[n]{1 - \frac{1}{2^{n+1}}}\right)^{\frac{1}{n}} = 1</span> <span class="exam-errata">（勘误：外层指数误作 <span class="tex-math">\frac{1}{n}</span>，应为 <span class="tex-math">-1</span>；或用 Taylor 展开定理分析半径）</span>.</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -142,7 +142,7 @@ title: "2024 年春季学期复分析期末试卷及参考解答"
 <dt><span>8.</span></dt>
 <dd>
 <p>设 <span class="tex-math">D</span> 为平面区域，<span class="tex-math">f</span> 为 <span class="tex-math">D</span> 上的全纯函数，<span class="tex-math">z_0</span> 为 <span class="tex-math">f</span> 的 <span class="tex-math">m</span> 阶零点（<span class="tex-math">m \ge 1</span>）. 证明：存在 <span class="tex-math">z_0</span> 的邻域 <span class="tex-math">U \subset D</span> 及 <span class="tex-math">U</span> 上的单叶全纯函数 <span class="tex-math">g</span> 使得当 <span class="tex-math">z \in U</span> 时，<span class="tex-math">f(z) = g(z)^m</span>.（10分）</p>
-<p><strong>【解答】</strong> 设 <span class="tex-math">f</span> 在 <span class="tex-math">B(z_0, r)</span> 内的 Taylor 展开为 <span class="tex-math">f(z) = \displaystyle\sum_{k=m}^{\infty} a_k (z - z_0)^k</span>，其中 <span class="tex-math">a_m \ne 0</span>. 考虑 <span class="tex-math">h(z) \triangleq \displaystyle\sum_{k=0}^{\infty} a_{k+m} {(z - z_0)}^k</span>，则 <span class="tex-math">h \in H(B(z_0, r))</span>，且 <span class="tex-math">f(z) = z^m h(z)</span>（注：原手写此处简记为 <span class="tex-math">z^m h(z)</span>，应为 <span class="tex-math">(z - z_0)^m h(z)</span>）。 因为 <span class="tex-math">h(z_0) = a_m \ne 0</span>，所以 <span class="tex-math">\exists\, r_1 &gt; 0</span>，s.t. <span class="tex-math">h</span> 在 <span class="tex-math">B(z_0, r_1)</span> 内恒不为 <span class="tex-math">0</span> <span class="tex-math tex-display">\Rightarrow \exists\, F \in H(B(z_0, r_1)),\;\text{s.t.}\; F(z)^m = h(z)
+<p><strong>【解答】</strong> 设 <span class="tex-math">f</span> 在 <span class="tex-math">B(z_0, r)</span> 内的 Taylor 展开为 <span class="tex-math">f(z) = \displaystyle\sum_{k=m}^{\infty} a_k (z - z_0)^k</span>，其中 <span class="tex-math">a_m \ne 0</span>. 考虑 <span class="tex-math">h(z) \triangleq \displaystyle\sum_{k=0}^{\infty} a_{k+m} {(z - z_0)}^k</span>，则 <span class="tex-math">h \in H(B(z_0, r))</span>，且 <span class="tex-math">f(z) = z^m h(z)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">(z - z_0)^m h(z)</span>）</span>。 因为 <span class="tex-math">h(z_0) = a_m \ne 0</span>，所以 <span class="tex-math">\exists\, r_1 &gt; 0</span>，s.t. <span class="tex-math">h</span> 在 <span class="tex-math">B(z_0, r_1)</span> 内恒不为 <span class="tex-math">0</span> <span class="tex-math tex-display">\Rightarrow \exists\, F \in H(B(z_0, r_1)),\;\text{s.t.}\; F(z)^m = h(z)
   \Rightarrow f(z) = \big((z - z_0) F(z)\big)^m.</span> 取 <span class="tex-math">g(z) = (z - z_0) F(z)</span>，则 <span class="tex-math">g'(z_0) = F(z_0) = (h(z_0))^{\frac{1}{m}} \ne 0 \Rightarrow g</span> 在 <span class="tex-math">z_0</span> 的一个邻域 <span class="tex-math">U</span> 内单叶.</p>
 </dd>
 <dt><span>9.</span></dt>

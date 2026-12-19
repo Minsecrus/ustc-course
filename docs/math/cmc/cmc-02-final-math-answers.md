@@ -6,7 +6,7 @@ title: "第 2 届全国大学生数学竞赛决赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-02-final-math) / **答案** / [试题+答案](/math/cmc/cmc-02-final-math-with-answers) · [下载 PDF（82 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-math/cmc-02-final-math.tex)
+[试题](/math/cmc/cmc-02-final-math) / **答案** / [试题+答案](/math/cmc/cmc-02-final-math-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-math/cmc-02-final-math.tex)
 
 </div>
 
@@ -88,7 +88,7 @@ title: "第 2 届全国大学生数学竞赛决赛（数学类）试卷参考解
 <div class="exam-body" v-pre>
 <p>首先证明 <span class="tex-math">\varphi=a\cdot\operatorname{tr}(-)</span>，这里 <span class="tex-math">\operatorname{tr}(-)</span> 是取迹映射： <span class="tex-math tex-display">\varphi(E_{ij})=\varphi(E_{i1}E_{1j})=\varphi(E_{1j}E_{i1})=\delta_{ij}\varphi(E_{11})</span> 其中 <span class="tex-math">E_{ij}</span> 是 <span class="tex-math">(i,j)</span> 位置为 1，其他位置为 0 的矩阵.</p>
 <p>取 <span class="tex-math">a=\varphi(E_{11})</span>，则 <span class="tex-math">\varphi(E_{ij})=a\cdot\operatorname{tr}(E_{ij})</span>，故 <span class="tex-math tex-display">\varphi=a\cdot\operatorname{tr}(),\ a\ne0.</span></p>
-<p>1．<span class="tex-math">(-,-)</span> 是双线性型，且是对称点（原文如此）.</p>
+<p>1．<span class="tex-math">(-,-)</span> 是双线性型，且是对称点<span class="exam-errata">（勘误：疑为“对称的”）</span>.</p>
 <p>设 <span class="tex-math">(X,Y)=0,\ \forall Y\in M_n(R)</span>，取 <span class="tex-math">Y=X^t</span>，<span class="tex-math">X</span> 的共轭转置，则 <span class="tex-math">(X,Y)=a\cdot\operatorname{tr}(XX^t)=0</span>. 有 <span class="tex-math">\operatorname{tr}(XX^t)=0</span>，故 <span class="tex-math">X=0</span>.</p>
 <p>2．证明 <span class="tex-math">\displaystyle\sum_{i=1}^{n^2}A_iB_i</span> 与任意 <span class="tex-math">A_k</span> 可交换：设 <span class="tex-math tex-display">\begin{aligned}
 B_iA_k&amp;=\sum_l x_lB_l,\ x_l=(B_iA_k,A_l);\ A_kA_i\\

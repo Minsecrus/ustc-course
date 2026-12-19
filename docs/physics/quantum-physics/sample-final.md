@@ -6,7 +6,7 @@ title: "量子物理期末试卷（样卷）"
 
 <div class="exam-links">
 
-[下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-physics/pdf/sample-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/latex/sample-final/sample-final.tex)
+[下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-physics/pdf/sample-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-physics/latex/sample-final/sample-final.tex)
 
 </div>
 
@@ -233,7 +233,7 @@ title: "量子物理期末试卷（样卷）"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>两个自旋为 1/2 的粒子组成复合系统，粒子 A 处于本征值 <span class="tex-math">S_{z,A}=+\hbar/2</span> 对应的本征态，粒子 B 处于本征值 <span class="tex-math">S_{x,A}=+\hbar/2</span>（原文如此）对应的本征态，则测得总自旋为零的概率是<span class="blank"></span>。</p>
+<p>两个自旋为 1/2 的粒子组成复合系统，粒子 A 处于本征值 <span class="tex-math">S_{z,A}=+\hbar/2</span> 对应的本征态，粒子 B 处于本征值 <span class="tex-math">S_{x,A}=+\hbar/2</span><span class="exam-errata">（勘误：下标应为 <span class="tex-math">S_{x,B}</span>）</span> 对应的本征态，则测得总自旋为零的概率是<span class="blank"></span>。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

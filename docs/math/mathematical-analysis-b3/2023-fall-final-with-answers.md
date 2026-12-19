@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B3 期末试卷（A 卷）及参考解�
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2023-fall-final) / [答案](/math/mathematical-analysis-b3/2023-fall-final-answers) / **试题+答案** · [下载 PDF（112 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-final/2023-fall-final.tex)
+[试题](/math/mathematical-analysis-b3/2023-fall-final) / [答案](/math/mathematical-analysis-b3/2023-fall-final-answers) / **试题+答案** · [下载 PDF（115 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -99,7 +99,7 @@ f(P_n)-f(Q_n)\ge\delta-\frac1n.
 <dt><span>(1)</span></dt>
 <dd>
 <p>（5 分）任取 <span class="tex-math">t_0\in(a,b)</span>，任取 <span class="tex-math">P_0=(x_0,y_0,z_0)\in f^{-1}(t_0)</span>，设 <span class="tex-math">\nabla f(P_0)</span> 的第三个分量 <span class="tex-math">\dfrac{\partial f}{\partial z}(P_0)\ne0</span>。证明：存在充分小的正数 <span class="tex-math">\delta</span>，存在 <span class="tex-math">\mathbb R^2</span> 中以 <span class="tex-math">(x_0,y_0)</span> 为心的小开圆盘 <span class="tex-math">V_0</span>，存在 <span class="tex-math">P_0\in\mathbb R^3</span> 的 Jordan 可测开邻域 <span class="tex-math">U_0</span> 以及 <span class="tex-math">C^1</span> 参数变换 <span class="tex-math tex-display">\Phi_0:V_0\times(t_0-\delta,t_0+\delta)\to U_0,\quad(x,y,t)\mapsto(x,y,\varphi_0(x,y,t)),</span> 使得 <span class="tex-math">f(x,y,\varphi_0(x,y,t))=t</span>；并求 <span class="tex-math">\Phi_0</span> 的 Jacobi 行列式。</p>
-<p><strong>提示：</strong>若 <span class="tex-math">f(P_0)</span>（原文如此，应为 <span class="tex-math">\nabla f(P_0)</span>）的第一或者第二个分量不等于零，那么成立类似结论。</p>
+<p><strong>提示：</strong>若 <span class="tex-math">f(P_0)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\nabla f(P_0)</span>）</span>的第一或者第二个分量不等于零，那么成立类似结论。</p>
 <p><strong>【解答】</strong> 令 <span class="tex-math">G(x,y,z)=(x,y,f(x,y,z))</span>。在 <span class="tex-math">P_0</span> 处 <span class="tex-math">\det DG=f_z\ne0</span>，由逆函数定理存在开邻域间的 <span class="tex-math">C^1</span> 逆。在其像内取闭包仍含于该像的细圆柱 <span class="tex-math">V_0\times(t_0-\delta,t_0+\delta)</span>，使其包含 <span class="tex-math">G(P_0)</span>。记逆在圆柱上的限制为 <span class="tex-math">\Phi_0=(x,y,\varphi_0(x,y,t))</span>，其开像为 <span class="tex-math">U_0</span>。则 <span class="tex-math">f\circ\Phi_0=t</span>， <span class="tex-math tex-display">\det D\Phi_0=\frac{\partial\varphi_0}{\partial t}=\frac1{f_z\circ\Phi_0}.</span> 圆柱闭包紧含于逆图定义域，逆在其邻域局部 Lipschitz；用有限张 Lipschitz 块覆盖分片光滑的圆柱边界，其像为零测集。紧闭包与同胚性给出 <span class="tex-math">\partial U_0=\Phi_0(\partial\text{圆柱})</span>（取上述邻域中的延拓），故 <span class="tex-math">U_0</span> 有界且 Jordan 可测。</p>
 </dd>
 <dt><span>(2)</span></dt>

@@ -6,7 +6,7 @@ title: "2014 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2014-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2014-grad-entrance/2014-grad-entrance.tex)
+[下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2014-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2014-grad-entrance/2014-grad-entrance.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2014 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>已知 <span class="tex-math">x(t)=tu(t)-2(t-1)u(t-1)+(t-2)u(t-2</span>（原文如此），试画出 <span class="tex-math">y(t)=x\Bigl(\dfrac{t-1}{2}\Bigr)</span> 的波形图，并计算 <span class="tex-math">y(t)</span> 的傅里叶变换。</p>
+<p>已知 <span class="tex-math">x(t)=tu(t)-2(t-1)u(t-1)+(t-2)u(t-2</span><span class="exam-errata">（勘误：末尾漏写右括号 <span class="tex-math">)</span>）</span>，试画出 <span class="tex-math">y(t)=x\Bigl(\dfrac{t-1}{2}\Bigr)</span> 的波形图，并计算 <span class="tex-math">y(t)</span> 的傅里叶变换。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -44,7 +44,7 @@ title: "2014 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>已知一个周期为 <span class="tex-math">N=6</span> 的周期序列 <span class="tex-math">x[n]</span>，当 <span class="tex-math">0\le n&lt;6</span> 的序列值依次为 <span class="tex-math">1,-1,0,2,-0,</span>（原文如此），计算 <span class="tex-math">x[n]</span> 的 6 点 DFT 系数 <span class="tex-math">X[k]</span> 以及 <span class="tex-math">x[n]</span> 的 DFS 系数 <span class="tex-math">F_k</span>，<span class="tex-math">k\in Z</span>。</p>
+<p>已知一个周期为 <span class="tex-math">N=6</span> 的周期序列 <span class="tex-math">x[n]</span>，当 <span class="tex-math">0\le n&lt;6</span> 的序列值依次为 <span class="tex-math">1,-1,0,2,-0,</span><span class="exam-errata">（勘误：仅给出 5 项且末项作 <span class="tex-math">-0,</span>，疑漏第 6 项）</span>，计算 <span class="tex-math">x[n]</span> 的 6 点 DFT 系数 <span class="tex-math">X[k]</span> 以及 <span class="tex-math">x[n]</span> 的 DFS 系数 <span class="tex-math">F_k</span>，<span class="tex-math">k\in Z</span>。</p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

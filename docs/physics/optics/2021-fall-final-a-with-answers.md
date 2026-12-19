@@ -6,7 +6,7 @@ title: "2021 年秋季学期光学期末试卷（A 卷）及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/optics/2021-fall-final-a) / [答案](/physics/optics/2021-fall-final-a-answers) / **试题+答案** · [下载 PDF（128 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2021-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2021-fall-final-a/2021-fall-final-a.tex)
+[试题](/physics/optics/2021-fall-final-a) / [答案](/physics/optics/2021-fall-final-a-answers) / **试题+答案** · [下载 PDF（139 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/optics/pdf/2021-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/optics/latex/2021-fall-final-a/2021-fall-final-a.tex)
 
 </div>
 
@@ -126,7 +126,7 @@ title: "2021 年秋季学期光学期末试卷（A 卷）及参考解答"
 \end{align*}</span> 考虑到 <span class="tex-math">\theta</span> 一般很小，光程差 <span class="tex-math">NS_2(N'S_2)</span> 远小于 <span class="tex-math">\dfrac{xd}{L}</span>。</p>
 <p>由图可知，光程差 <span class="tex-math">N'S_2 - NS_2 = d\theta</span>，所以（2分） <span class="tex-math tex-display">I(x) = 2I_0\left[1 + \cos\left(\frac{2\pi}{\lambda}\frac{d\cdot\theta}{2}\right)\cos\left(\frac{2\pi}{\lambda}\frac{xd}{L}\right)\right]</span> 条纹可见度，<span class="tex-math">V = \left|\cos\left(\dfrac{2\pi}{\lambda}\dfrac{d\cdot\theta}{2}\right)\right|</span>（2分）</p>
 <p>(2) 测星干涉仪的测量原理：从零开始逐渐增减双缝的间距，观察干涉条纹的可见度，当条纹可见度第一次为 <span class="tex-math">0</span> 时，记录当时的双缝的间距 <span class="tex-math">d</span>，从而计算出两星体到小孔的角间距是 <span class="tex-math">\theta</span>。（2分）</p>
-<p>从前面的计算知道，条纹可见度第一次为 <span class="tex-math">0</span> 时的条件为 <span class="tex-math tex-display">\frac{2\pi}{\lambda}\frac{d\cdot\theta}{2} = \frac{\pi}{2} \Rightarrow \theta = \frac{\lambda}{2d}</span> 依题意，装置可以测量的最小角间距（2分） <span class="tex-math tex-display">\theta = \frac{\lambda}{2d} = \frac{550\,\mathrm{nm}}{2 \times 6.1\,\mathrm{m}} \approx 9 \times 10^{-8}\,(^\circ) = 3.24 \times 10^{-4}\,(\text{秒})\text{（原文如此）}</span></p>
+<p>从前面的计算知道，条纹可见度第一次为 <span class="tex-math">0</span> 时的条件为 <span class="tex-math tex-display">\frac{2\pi}{\lambda}\frac{d\cdot\theta}{2} = \frac{\pi}{2} \Rightarrow \theta = \frac{\lambda}{2d}</span> 依题意，装置可以测量的最小角间距（2分） <span class="tex-math tex-display">\theta = \frac{\lambda}{2d} = \frac{550\,\mathrm{nm}}{2 \times 6.1\,\mathrm{m}} \approx 9 \times 10^{-8}\,(^\circ) = 3.24 \times 10^{-4}\,(\text{秒})</span> <span class="exam-errata">（勘误：计算有误：<span class="tex-math">\frac{550\,\mathrm{nm}}{2\times 6.1\,\mathrm{m}}\approx 4.51\times 10^{-8}\,\mathrm{rad}\approx 2.58\times 10^{-6}\,(^\circ)\approx 9.30\times 10^{-3}\,(\text{秒})</span>（原计算漏除以 <span class="tex-math">2</span> 且误将弧度作角度））</span></p>
 </dd>
 <dt><span>13、</span></dt>
 <dd>
@@ -185,7 +185,7 @@ title: "2021 年秋季学期光学期末试卷（A 卷）及参考解答"
 <p><strong>【解答】</strong> (1)（4 分） <span class="tex-math tex-display">\begin{align*}
   \frac{(n_e - n_o)d_1}{\lambda} &amp;= \frac{(1.5533 - 1.5442) \times 0.0179\,\mathrm{mm}}{650\,\mathrm{nm}} = \frac{1}{4} \\
   \frac{(n_e - n_o)d_1}{\lambda} &amp;= \frac{(1.5533 - 1.5442) \times 0.0358\,\mathrm{mm}}{650\,\mathrm{nm}} = \frac{1}{2}
-\end{align*}</span> <span>（注：原卷上式第二行分子中印作 <span class="tex-math">d_1</span>，代入数值实为 <span class="tex-math">d_2 = 0.0358\,\mathrm{mm}</span>。）</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：上式第二行分子中印作 <span class="tex-math">d_1</span>，代入数值实为 <span class="tex-math">d_2 = 0.0358\,\mathrm{mm}</span>）</span></p>
 <p>所以，<span class="tex-math">\mathrm{C}_1</span> 是四分之一波片；<span class="tex-math">\mathrm{C}_2</span> 是二分之一波片。</p>
 <p>(2)（4 分）<span class="tex-math">\mathrm{C}_1</span> 后是左旋圆偏振光，光强 <span class="tex-math">I_1 = \dfrac{1}{2}I_0</span>；<span class="tex-math">\mathrm{C}_2</span> 后是右旋圆偏振光，光强 <span class="tex-math">I_2 = \dfrac{1}{2}I_0</span>。</p>
 <p>(3)（4 分）<span class="tex-math">\mathrm{N}_2</span> 后是线偏振光，偏振方向垂直于纸面；光强 <span class="tex-math">I_3 = \dfrac{1}{4}I_0</span>。</p>

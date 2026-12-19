@@ -6,7 +6,7 @@ title: "2021 年春季学期实分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2021-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2021-spring-final-h/2021-spring-final-h.tex)
+[下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2021-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2021-spring-final-h/2021-spring-final-h.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2021 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设 <span class="tex-math">f \in L(E)</span>，证明： <span class="tex-math tex-display">\int_E |f(x)|^p \,\mathrm{d}x = \int_0^\infty p \lambda^{p-1} m(\{x \in E \mid f(x) &gt; \lambda\}) \,\mathrm{d}\lambda</span> （原文如此）</p>
+<p>设 <span class="tex-math">f \in L(E)</span>，证明： <span class="tex-math tex-display">\int_E |f(x)|^p \,\mathrm{d}x = \int_0^\infty p \lambda^{p-1} m(\{x \in E \mid f(x) &gt; \lambda\}) \,\mathrm{d}\lambda</span> <span class="exam-errata">（勘误：集合中 <span class="tex-math">f(x)</span> 疑漏写绝对值，应为 <span class="tex-math">|f(x)| &gt; \lambda</span>）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -48,7 +48,7 @@ title: "2021 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>设 <span class="tex-math">\{f_k\}</span> 为 <span class="tex-math">E</span> 上可数可测函数列，满足 <span class="tex-math tex-display">\int_E f_k^2 \,\mathrm{d}x \le 2021, \qquad \int_E f_k f_j \,\mathrm{d}x = 0, \quad \forall k \neq j</span> 证明： <span class="tex-math tex-display">\sum_{k=1}^{n^2} \int_E \left(\frac{1}{n^\beta} f_k\right)^2 \,\mathrm{d}x \le \frac{2021}{n^{2\beta - 2}}, \qquad \lim_{n\to\infty} \sum_{k=1}^{n^2} \left(\frac{1}{n^\beta} f_k\right)^2 = 0\ \mathrm{a.e.}\ x \in \mathbb{R}</span> （原文如此）</p>
+<p>设 <span class="tex-math">\{f_k\}</span> 为 <span class="tex-math">E</span> 上可数可测函数列，满足 <span class="tex-math tex-display">\int_E f_k^2 \,\mathrm{d}x \le 2021, \qquad \int_E f_k f_j \,\mathrm{d}x = 0, \quad \forall k \neq j</span> 证明： <span class="tex-math tex-display">\sum_{k=1}^{n^2} \int_E \left(\frac{1}{n^\beta} f_k\right)^2 \,\mathrm{d}x \le \frac{2021}{n^{2\beta - 2}}, \qquad \lim_{n\to\infty} \sum_{k=1}^{n^2} \left(\frac{1}{n^\beta} f_k\right)^2 = 0\ \mathrm{a.e.}\ x \in \mathbb{R}</span> <span class="exam-errata">（勘误：末尾 <span class="tex-math">x \in \mathbb{R}</span> 疑为 <span class="tex-math">x \in E</span>，且原题未给出 <span class="tex-math">\beta</span> 的取值条件（需 <span class="tex-math">\beta &gt; \frac{3}{2}</span>））</span></p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -56,7 +56,7 @@ title: "2021 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>设 <span class="tex-math">E</span> 零测，开集列 <span class="tex-math">\mathcal{O}_k \supset E</span>，<span class="tex-math">m(\mathcal{O}_k) &lt; \frac{1}{2^k}</span>，令 <span class="tex-math tex-display">\Phi(x) = \int_0^x \sum_{k=1}^\infty \chi_{\mathcal{O}_k}(t) \,\mathrm{d}t</span> 证明 <span class="tex-math">\Phi(x) \in C(\mathbb{R})</span>，且 <span class="tex-math">\Phi'(x) = 0, x \in E</span>（原文如此）。</p>
+<p>设 <span class="tex-math">E</span> 零测，开集列 <span class="tex-math">\mathcal{O}_k \supset E</span>，<span class="tex-math">m(\mathcal{O}_k) &lt; \frac{1}{2^k}</span>，令 <span class="tex-math tex-display">\Phi(x) = \int_0^x \sum_{k=1}^\infty \chi_{\mathcal{O}_k}(t) \,\mathrm{d}t</span> 证明 <span class="tex-math">\Phi(x) \in C(\mathbb{R})</span>，且 <span class="tex-math">\Phi'(x) = 0, x \in E</span><span class="exam-errata">（勘误：由 <span class="tex-math">E \subset \mathcal{O}_k</span> 对一切 <span class="tex-math">k</span> 成立，实际应证 <span class="tex-math">\Phi'(x) = +\infty</span>）</span>。</p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

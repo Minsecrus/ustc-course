@@ -6,7 +6,7 @@ title: "2023 年春季学期热力学与统计物理（A）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/thermodynamics-statistical-physics/2023-spring-final-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2023-spring-final-with-answers) · [下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
+**试题** / [答案](/physics/thermodynamics-statistical-physics/2023-spring-final-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2023-spring-final-with-answers) · [下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2023 年春季学期热力学与统计物理（A）期末试卷"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>一个系统中有 <span class="tex-math">N</span> 个可分辨的粒子，每个粒子可以处在 <span class="tex-math">|0\rangle</span> 和 <span class="tex-math">1\rangle</span>（原文如此）两个量子态上。这两个态的能量分别是 <span class="tex-math">0</span> 和 <span class="tex-math">\varepsilon</span>。体系的温度为 <span class="tex-math">T</span>。</p>
+<p>一个系统中有 <span class="tex-math">N</span> 个可分辨的粒子，每个粒子可以处在 <span class="tex-math">|0\rangle</span> 和 <span class="tex-math">1\rangle</span><span class="exam-errata">（勘误：漏写左竖线，应为 <span class="tex-math">|1\rangle</span>）</span>两个量子态上。这两个态的能量分别是 <span class="tex-math">0</span> 和 <span class="tex-math">\varepsilon</span>。体系的温度为 <span class="tex-math">T</span>。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>

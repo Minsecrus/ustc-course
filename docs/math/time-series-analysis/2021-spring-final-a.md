@@ -6,7 +6,7 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/time-series-analysis/2021-spring-final-a-answers) / [试题+答案](/math/time-series-analysis/2021-spring-final-a-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2021-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2021-spring-final-a/2021-spring-final-a.tex)
+**试题** / [答案](/math/time-series-analysis/2021-spring-final-a-answers) / [试题+答案](/math/time-series-analysis/2021-spring-final-a-with-answers) · [下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2021-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2021-spring-final-a/2021-spring-final-a.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>设 <span class="tex-math">X_t</span> 是随机游走序列，即 <span class="tex-math">X_t = X_{t-1} + \varepsilon_t</span>，<span class="tex-math">\varepsilon_t \sim WN(0, \sigma^2)</span>，则该序列的的自相关系数（原文如此）<span class="tex-math">\rho(t, s) = \mathrm{Corr}(X_t, X_s) = \underline{\hspace{3.0cm}}</span>。</p>
+<p>设 <span class="tex-math">X_t</span> 是随机游走序列，即 <span class="tex-math">X_t = X_{t-1} + \varepsilon_t</span>，<span class="tex-math">\varepsilon_t \sim WN(0, \sigma^2)</span>，则该序列的自相关系数 <span class="tex-math">\rho(t, s) = \mathrm{Corr}(X_t, X_s) = \underline{\hspace{3.0cm}}</span>。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>
@@ -86,7 +86,7 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）"
 ## 二、（20 分）
 
 <div class="exam-body" v-pre>
-<p>考虑以（原文如此）<span class="tex-math">\mathrm{ARMA}(2, 1)</span> 模型 <span class="tex-math tex-display">(1 - 0.8L + 0.64L^2)X_t = (1 - 0.4L)\varepsilon_t, \quad \varepsilon_t \sim N(0, \sigma^2),</span></p>
+<p>考虑以<span class="exam-errata">（勘误：疑为“以下”）</span><span class="tex-math">\mathrm{ARMA}(2, 1)</span> 模型 <span class="tex-math tex-display">(1 - 0.8L + 0.64L^2)X_t = (1 - 0.4L)\varepsilon_t, \quad \varepsilon_t \sim N(0, \sigma^2),</span></p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

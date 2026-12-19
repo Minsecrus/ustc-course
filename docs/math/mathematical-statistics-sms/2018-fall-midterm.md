@@ -6,7 +6,7 @@ title: "2018 年秋季学期数理统计期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-statistics-sms/pdf/2018-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-statistics-sms/latex/2018-fall-midterm/2018-fall-midterm.tex)
+[下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-statistics-sms/pdf/2018-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-statistics-sms/latex/2018-fall-midterm/2018-fall-midterm.tex)
 
 </div>
 
@@ -69,7 +69,7 @@ title: "2018 年秋季学期数理统计期中试卷"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>（10分）设 <span class="tex-math">X_1, \dots, X_n</span> 是从具有负二项分布的总体中抽取的简单样本，具体概率质量函数如下， <span class="tex-math tex-display">\mathbb{P}_\theta(X = x) = (x - 1)\theta^{2}(1 - \theta)^{x - 2}, \quad x = 2, 3, \dots</span> （注：原卷印刷此处 <span class="tex-math">\theta</span> 的指数被红笔划去并手写更正为 <span class="tex-math">2</span>。）而成功概率 <span class="tex-math">\theta</span> 服从具有如下密度函数 <span class="tex-math">\pi(\theta)</span> 的先验分布 <span class="tex-math tex-display">\pi(\theta) = 6\theta(1 - \theta), \quad 0 &lt; \theta &lt; 1.</span> 求 <span class="tex-math">\theta</span> 的后验分布 <span class="tex-math">\pi(\theta \mid \vec{x})</span> 及其 Bayes 估计 <span class="tex-math">\hat{\theta}_B</span>；</p>
+<p>（10分）设 <span class="tex-math">X_1, \dots, X_n</span> 是从具有负二项分布的总体中抽取的简单样本，具体概率质量函数如下， <span class="tex-math tex-display">\mathbb{P}_\theta(X = x) = (x - 1)\theta^{2}(1 - \theta)^{x - 2}, \quad x = 2, 3, \dots</span> <span class="exam-note">（注：原卷印刷此处 <span class="tex-math">\theta</span> 的指数被红笔划去并手写更正为 <span class="tex-math">2</span>。）</span>而成功概率 <span class="tex-math">\theta</span> 服从具有如下密度函数 <span class="tex-math">\pi(\theta)</span> 的先验分布 <span class="tex-math tex-display">\pi(\theta) = 6\theta(1 - \theta), \quad 0 &lt; \theta &lt; 1.</span> 求 <span class="tex-math">\theta</span> 的后验分布 <span class="tex-math">\pi(\theta \mid \vec{x})</span> 及其 Bayes 估计 <span class="tex-math">\hat{\theta}_B</span>；</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

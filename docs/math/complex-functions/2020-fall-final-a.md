@@ -6,7 +6,7 @@ title: "2020 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2020-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2020-fall-final-a/2020-fall-final-a.tex)
+[下载 PDF（71 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2020-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2020-fall-final-a/2020-fall-final-a.tex)
 
 </div>
 
@@ -16,7 +16,7 @@ title: "2020 年秋季学期复变函数（A）期末试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>设方程为 <span class="tex-math">\mathrm{e}^{x} = \sqrt{2} + \sqrt{2}\mathrm{i}</span>（原文如此），那么方程的全部根为：<span class="blank"></span>。</p>
+<p>设方程为 <span class="tex-math">\mathrm{e}^{x} = \sqrt{2} + \sqrt{2}\mathrm{i}</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">\mathrm{e}^z</span>）</span>，那么方程的全部根为：<span class="blank"></span>。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -24,11 +24,11 @@ title: "2020 年秋季学期复变函数（A）期末试卷"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>设函数 <span class="tex-math">f(x,y) = ax^3 + bx^2y + cxy^2 + dy^3</span> 是平面上的调和函数，其中 <span class="tex-math">a, b, c, d</span> 为是实数常数（原文如此）。那么实常数 <span class="tex-math">a, b, c, d</span> 应满足下面条件：<span class="blank"></span>。</p>
+<p>设函数 <span class="tex-math">f(x,y) = ax^3 + bx^2y + cxy^2 + dy^3</span> 是平面上的调和函数，其中 <span class="tex-math">a, b, c, d</span> 为实数常数。那么实常数 <span class="tex-math">a, b, c, d</span> 应满足下面条件：<span class="blank"></span>。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle \int_{0}^{\pi + 2t} \left(\mathrm{e}^{-z} - \cos\frac{z}{2}\right)\,\mathrm{d}z = \underline{\hspace{3cm}}</span>（原文如此）。</p>
+<p><span class="tex-math">\displaystyle \int_{0}^{\pi + 2t} \left(\mathrm{e}^{-z} - \cos\frac{z}{2}\right)\,\mathrm{d}z = \underline{\hspace{3cm}}</span><span class="exam-errata">（勘误：积分上限疑为 <span class="tex-math">\pi + 2\mathrm{i}</span>）</span>。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>

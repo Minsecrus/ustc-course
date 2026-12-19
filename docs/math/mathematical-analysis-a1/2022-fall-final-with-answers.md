@@ -6,7 +6,7 @@ title: "2022 年秋季学期数学分析 A1 期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-a1/2022-fall-final) / [答案](/math/mathematical-analysis-a1/2022-fall-final-answers) / **试题+答案** · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2022-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2022-fall-final/2022-fall-final.tex)
+[试题](/math/mathematical-analysis-a1/2022-fall-final) / [答案](/math/mathematical-analysis-a1/2022-fall-final-answers) / **试题+答案** · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2022-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2022-fall-final/2022-fall-final.tex)
 
 </div>
 
@@ -100,5 +100,5 @@ f(x)^2\le(x-a)\int_a^x f'(t)^2\,\mathrm dt
 &amp;\int_a^b\left(\int_a^x(f'(t))^2dt\right)\left(\int_a^x1\,dt\right)dx\\
 ={}&amp;\int_a^b(x-a)\int_a^x(f'(t))^2\,dt\,dx\\
 ={}&amp;\frac12(x-a)^2\Big|_{x=a}^{x=b}-\int_a^b\frac12(x-a)^2(f'(x))^2\,dx\quad\#
-\end{aligned}</span> （原卷中第一个式子写在题中 <span class="tex-math">(b+x-2a)(b-x)</span> 之下，以竖写的等号与之相连；其后的计算以竖写的等号连在题中 <span class="tex-math">\int_a^bf^2(x)dx</span> 之下。最后一行边界项中省略了因子 <span class="tex-math">\int_a^x(f'(t))^2dt</span>，原文如此。）</p>
+\end{aligned}</span> <span class="exam-note">（注：原卷中第一个式子写在题中 <span class="tex-math">(b+x-2a)(b-x)</span> 之下，以竖写的等号与之相连；其后的计算以竖写的等号连在题中 <span class="tex-math">\int_a^b f^2(x)\,dx</span> 之下）</span><span class="exam-errata">（勘误：最后一行边界项中省略了因子 <span class="tex-math">\int_a^x(f'(t))^2\,dt</span>）</span></p>
 </div>

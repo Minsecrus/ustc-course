@@ -6,7 +6,7 @@ title: "2016 年秋季学期数学分析 B3 期末试卷（A 卷）及参考解�
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2016-fall-final-a) / [答案](/math/mathematical-analysis-b3/2016-fall-final-a-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2016-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2016-fall-final-a/2016-fall-final-a.tex)
+[试题](/math/mathematical-analysis-b3/2016-fall-final-a) / [答案](/math/mathematical-analysis-b3/2016-fall-final-a-answers) / **试题+答案** · [下载 PDF（121 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2016-fall-final-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2016-fall-final-a/2016-fall-final-a.tex)
 
 </div>
 
@@ -66,7 +66,7 @@ title: "2016 年秋季学期数学分析 B3 期末试卷（A 卷）及参考解�
 <p>评分标准：完美解答给满分；仅有小的漏洞扣2分；有大的漏洞扣5分；一开始就有严重的逻辑错误而导致整个推理链条断裂得零分。</p>
 <p><strong>7B</strong>（10分）判断欧氏平面 <span class="tex-math">\mathbb R^2</span> 的子集 <span class="tex-math">B=\mathbb R^2\setminus\mathbb Q\times\mathbb Q</span> 是否连通并说明理由。</p>
 <p><strong>【解答】</strong> <span class="tex-math">B</span> 道路连通，从而连通。判断正确得四分。证明占六分。</p>
-<p>证明如下：任取 <span class="tex-math">B</span> 中两个不同的点 <span class="tex-math">(x_1,y_1)</span> 与 <span class="tex-math">(x_2,y_2)</span>。只需说明 <span class="tex-math">B</span> 中存在连接它们的折线。事实上，可以不妨设 <span class="tex-math">x_1\notin\mathbb Q</span>。如果 <span class="tex-math">y_2\notin\mathbb Q</span>，那么从 <span class="tex-math">(x_1,y_1)</span> 到 <span class="tex-math">(x_1,y_2)</span> 的水平线段与从 <span class="tex-math">(x_1,y_2)</span> 到 <span class="tex-math">(x_2,y_2)</span> 的铅直线段（原文如此，应为铅直线段与水平线段）都含于 <span class="tex-math">B</span>。如果 <span class="tex-math">y_2\in\mathbb Q</span>，那么 <span class="tex-math">x_2\notin\mathbb Q</span>。取 <span class="tex-math">y_3\notin\mathbb Q</span>，那么从 <span class="tex-math">(x_1,y_1)</span> 到 <span class="tex-math">(x_1,y_3)</span> 的铅直线段，从 <span class="tex-math">(x_1,y_3)</span> 到 <span class="tex-math">(x_2,y_3)</span> 的水平线段，与从 <span class="tex-math">(x_2,y_3)</span> 到 <span class="tex-math">(x_2,y_2)</span> 的铅直线段都含于 <span class="tex-math">B</span>。</p>
+<p>证明如下：任取 <span class="tex-math">B</span> 中两个不同的点 <span class="tex-math">(x_1,y_1)</span> 与 <span class="tex-math">(x_2,y_2)</span>。只需说明 <span class="tex-math">B</span> 中存在连接它们的折线。事实上，可以不妨设 <span class="tex-math">x_1\notin\mathbb Q</span>。如果 <span class="tex-math">y_2\notin\mathbb Q</span>，那么从 <span class="tex-math">(x_1,y_1)</span> 到 <span class="tex-math">(x_1,y_2)</span> 的水平线段与从 <span class="tex-math">(x_1,y_2)</span> 到 <span class="tex-math">(x_2,y_2)</span> 的铅直线段<span class="exam-errata">（勘误：应依次为铅直线段与水平线段）</span>都含于 <span class="tex-math">B</span>。如果 <span class="tex-math">y_2\in\mathbb Q</span>，那么 <span class="tex-math">x_2\notin\mathbb Q</span>。取 <span class="tex-math">y_3\notin\mathbb Q</span>，那么从 <span class="tex-math">(x_1,y_1)</span> 到 <span class="tex-math">(x_1,y_3)</span> 的铅直线段，从 <span class="tex-math">(x_1,y_3)</span> 到 <span class="tex-math">(x_2,y_3)</span> 的水平线段，与从 <span class="tex-math">(x_2,y_3)</span> 到 <span class="tex-math">(x_2,y_2)</span> 的铅直线段都含于 <span class="tex-math">B</span>。</p>
 <p>证明评分标准：完美解答给满分六分；仅有小的漏洞扣1分；有大的漏洞扣3分；一开始就有严重的逻辑错误而导致整个推理链条断裂得零分。</p>
 </dd>
 <dt><span>问题八<span class="tex-math">^*</span></span></dt>

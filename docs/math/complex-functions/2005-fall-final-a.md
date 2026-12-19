@@ -6,7 +6,7 @@ title: "2005 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2005-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2005-fall-final-a/2005-fall-final-a.tex)
+[下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2005-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2005-fall-final-a/2005-fall-final-a.tex)
 
 </div>
 
@@ -32,7 +32,7 @@ title: "2005 年秋季学期复变函数（A）期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>（8 分）已知 <span class="tex-math">A &gt; 1</span>，试求 Laurent 级数 <span class="tex-math">\sum_{n=-\infty}^{\infty} A^{-n}(z - 1)^n</span> 的收敛区域（原文如此）．</p>
+<p>（8 分）已知 <span class="tex-math">A &gt; 1</span>，试求 Laurent 级数 <span class="tex-math">\sum_{n=-\infty}^{\infty} A^{-n}(z - 1)^n</span> 的收敛区域<span class="exam-errata">（勘误：正负幂次分别要求 <span class="tex-math">|z-1|&lt;A</span> 与 <span class="tex-math">|z-1|&gt;A</span>，收敛区域为空集，疑为 <span class="tex-math">A^{-|n|}</span>）</span>．</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

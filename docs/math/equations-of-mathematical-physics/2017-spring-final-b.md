@@ -6,7 +6,7 @@ title: "2017 年春季学期数学物理方程（B）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/equations-of-mathematical-physics/2017-spring-final-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2017-spring-final-b-with-answers) · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2017-spring-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2017-spring-final-b/2017-spring-final-b.tex)
+**试题** / [答案](/math/equations-of-mathematical-physics/2017-spring-final-b-answers) / [试题+答案](/math/equations-of-mathematical-physics/2017-spring-final-b-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2017-spring-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2017-spring-final-b/2017-spring-final-b.tex)
 
 </div>
 
@@ -129,8 +129,8 @@ u(0,x) = \varphi(x).
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p><span class="tex-math">\nu</span> 阶 Bessel 方程：<span class="tex-math">x^2y'' + xy' + (x^2 - \nu^2)y = 0</span>；<span class="tex-math">\nu</span> 阶 Bessel 函数： <span class="tex-math tex-display">J_\nu(x) = \sum_{l=0}^{+\infty}(-1)^k\frac{1}{k!\,\Gamma(k + \nu + 1)}\Big(\frac{x}{2}\Big)^{2k+\nu}\ \text{（原文如此）};</span> Bessel 函数的母函数：<span class="tex-math">\mathrm{e}^{\frac{x}{2}}(\zeta - \zeta^{-1}) = \sum\limits_{n=-\infty}^{+\infty} J_n(x)\zeta^n</span>（原文如此）；Bessel 函数在三类边界条件下的模平方： <span class="tex-math tex-display">N_{\nu1n}^2 = \frac{a^2}{2}J_{\nu+1}^2(\omega_{1n}a),\quad
-N_{\nu2n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2}\Big]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu3n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\Big]J_\nu^2(\omega_{3n}a)\ \text{（原文如此）}.</span></p>
+<p><span class="tex-math">\nu</span> 阶 Bessel 方程：<span class="tex-math">x^2y'' + xy' + (x^2 - \nu^2)y = 0</span>；<span class="tex-math">\nu</span> 阶 Bessel 函数： <span class="tex-math tex-display">J_\nu(x) = \sum_{l=0}^{+\infty}(-1)^k\frac{1}{k!\,\Gamma(k + \nu + 1)}\Big(\frac{x}{2}\Big)^{2k+\nu};</span> <span class="exam-errata">（勘误：求和下标原文作 <span class="tex-math">l=0</span>，应为 <span class="tex-math">k=0</span>）</span> Bessel 函数的母函数：<span class="tex-math">\mathrm{e}^{\frac{x}{2}}(\zeta - \zeta^{-1}) = \sum\limits_{n=-\infty}^{+\infty} J_n(x)\zeta^n</span><span class="exam-errata">（勘误：指数应为 <span class="tex-math">\frac{x}{2}(\zeta - \zeta^{-1})</span>）</span>；Bessel 函数在三类边界条件下的模平方： <span class="tex-math tex-display">N_{\nu1n}^2 = \frac{a^2}{2}J_{\nu+1}^2(\omega_{1n}a),\quad
+N_{\nu2n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2}\Big]J_\nu^2(\omega_{2n}a),</span> <span class="tex-math tex-display">N_{\nu3n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2} + \frac{a^2\alpha^2}{\beta^2\omega_{3n}^2}\Big]J_\nu^2(\omega_{3n}a).</span> <span class="exam-errata">（勘误：分母原文作 <span class="tex-math">\omega_{2n}^2</span>，应为 <span class="tex-math">\omega_{3n}^2</span>）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -138,7 +138,7 @@ N_{\nu2n}^2 = \frac{1}{2}\Big[a^2 - \frac{\nu^2}{\omega_{2n}^2}\Big]J_\nu^2(\ome
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>拉普拉斯变换：<span class="tex-math">L[f(t)] = \displaystyle\int_0^{+\infty} f(t)\mathrm{e}^{-pt}</span>，<span class="tex-math">p = \sigma + is</span>；<span class="tex-math">L[\mathrm{e}^{\alpha t}] = \dfrac{1}{p - \alpha}</span>，<span class="tex-math">L[t^\alpha] = \dfrac{\Gamma(\alpha + 1)}{p^{\alpha+1}}</span>，<span class="tex-math">L[\sin t] = \dfrac{1}{p^2 + 1}</span>，<span class="tex-math">L[\cos t] = \dfrac{p}{p^2 + 1}</span>，<span class="tex-math">L\Big[\dfrac{1}{\sqrt{\pi t}}\mathrm{e}^{\frac{a^2}{4t}}\Big] = \dfrac{\mathrm{e}^{-a\sqrt{p}}}{\sqrt{p}}</span>（原文如此）。</p>
+<p>拉普拉斯变换：<span class="tex-math">L[f(t)] = \displaystyle\int_0^{+\infty} f(t)\mathrm{e}^{-pt}</span>，<span class="tex-math">p = \sigma + is</span>；<span class="tex-math">L[\mathrm{e}^{\alpha t}] = \dfrac{1}{p - \alpha}</span>，<span class="tex-math">L[t^\alpha] = \dfrac{\Gamma(\alpha + 1)}{p^{\alpha+1}}</span>，<span class="tex-math">L[\sin t] = \dfrac{1}{p^2 + 1}</span>，<span class="tex-math">L[\cos t] = \dfrac{p}{p^2 + 1}</span>，<span class="tex-math">L\Big[\dfrac{1}{\sqrt{\pi t}}\mathrm{e}^{\frac{a^2}{4t}}\Big] = \dfrac{\mathrm{e}^{-a\sqrt{p}}}{\sqrt{p}}</span><span class="exam-errata">（勘误：指数原文作 <span class="tex-math">\frac{a^2}{4t}</span>，应为 <span class="tex-math">-\frac{a^2}{4t}</span>；前文拉普拉斯变换定义亦漏写 <span class="tex-math">\mathrm{d}t</span>）</span>。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

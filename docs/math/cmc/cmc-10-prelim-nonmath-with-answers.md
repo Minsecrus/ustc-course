@@ -6,7 +6,7 @@ title: "第 10 届全国大学生数学竞赛初赛（非数学类）试卷及�
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-10-prelim-nonmath) / [答案](/math/cmc/cmc-10-prelim-nonmath-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-10-prelim-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-10-prelim-nonmath/cmc-10-prelim-nonmath.tex)
+[试题](/math/cmc/cmc-10-prelim-nonmath) / [答案](/math/cmc/cmc-10-prelim-nonmath-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-10-prelim-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-10-prelim-nonmath/cmc-10-prelim-nonmath.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "第 10 届全国大学生数学竞赛初赛（非数学类）试卷及�
 <dt><span>(1)</span></dt>
 <dd>
 <p>设 <span class="tex-math">\alpha\in(0,1)</span>，则 <span class="tex-math">\displaystyle\lim_{n\to+\infty}\left[(n+1)^{\alpha}-n^{\alpha}\right]=</span><span class="blank"></span>.</p>
-<p><strong>【解答】</strong> 【思路一】因为 <span class="tex-math">\left(1+\dfrac{1}{n}\right)^{\alpha}&lt;1+\dfrac{1}{n}</span>，所以 <span class="tex-math tex-display">0&lt;(n+1)^{\alpha}-n^{\alpha}=n^{\alpha}\left[\left(1+\frac{1}{n}\right)^{\alpha}-1\right]&lt;n^{\alpha}\left(1+\frac{1}{n}-1\right)=\frac{1}{n^{1-\alpha}}\to 0\ (n\to 0)\text{（原文如此）}</span> 所以由夹逼准则可得 <span class="tex-math">\displaystyle\lim_{n\to+\infty}\left[(n+1)^{\alpha}-n^{\alpha}\right]=0</span>.</p>
+<p><strong>【解答】</strong> 【思路一】因为 <span class="tex-math">\left(1+\dfrac{1}{n}\right)^{\alpha}&lt;1+\dfrac{1}{n}</span>，所以 <span class="tex-math tex-display">0&lt;(n+1)^{\alpha}-n^{\alpha}=n^{\alpha}\left[\left(1+\frac{1}{n}\right)^{\alpha}-1\right]&lt;n^{\alpha}\left(1+\frac{1}{n}-1\right)=\frac{1}{n^{1-\alpha}}\to 0\ (n\to 0)</span> <span class="exam-errata">（勘误：末处极限条件 <span class="tex-math">n\to 0</span> 应为 <span class="tex-math">n\to\infty</span>）</span> 所以由夹逼准则可得 <span class="tex-math">\displaystyle\lim_{n\to+\infty}\left[(n+1)^{\alpha}-n^{\alpha}\right]=0</span>.</p>
 <p>【思路二】 <span class="tex-math tex-display">\begin{align*}
 \lim_{n\to+\infty}\left[(n+1)^{\alpha}-n^{\alpha}\right]&amp;=\lim_{x\to0^+}\frac{(1+x)^{\alpha}-1}{x^{\alpha}}\\
 &amp;=\lim_{x\to0^+}\frac{\alpha x}{x^{\alpha}}=\alpha\lim_{x\to0^+}x^{1-\alpha}=0.
@@ -98,7 +98,7 @@ x=r\sin\varphi\cos\theta,\ y=r\sin\varphi\sin\theta,\ z=2+r\cos\varphi\\
 \end{gather*}</span> 于是有 <span class="tex-math tex-display">\iiint\limits_{(V_2)}\left(x^2+y^2\right)\,\mathrm{d}V=\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{\pi}\,\mathrm{d}\varphi\int_0^2r^2\sin^2\varphi\cdot r^2\sin\varphi\,\mathrm{d}r=\frac{256\pi}{15}</span> 第三部分：大球 <span class="tex-math">z=0</span> 下部分的积分 <span class="tex-math">(V_3)</span>，采用柱坐标： <span class="tex-math tex-display">\begin{gather*}
 x=r\cos\theta,\ y=r\sin\theta,\ 1-\sqrt{9-r^2}\leq z\leq0\\
 0\leq r\leq2\sqrt{2},\ 0\leq\theta\leq2\pi
-\end{gather*}</span> 于是有 <span class="tex-math tex-display">\iiint\limits_{(V_2)}\left(x^2+y^2\right)\,\mathrm{d}V=\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{2\sqrt{2}}r\,\mathrm{d}r\int_{1-\sqrt{9-r^2}}^{0}r^2\,\mathrm{d}z=\frac{136\pi}{5}</span> （上式积分区域 <span class="tex-math">(V_2)</span> 原文如此，应为 <span class="tex-math">(V_3)</span>）</p>
+\end{gather*}</span> 于是有 <span class="tex-math tex-display">\iiint\limits_{(V_2)}\left(x^2+y^2\right)\,\mathrm{d}V=\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{2\sqrt{2}}r\,\mathrm{d}r\int_{1-\sqrt{9-r^2}}^{0}r^2\,\mathrm{d}z=\frac{136\pi}{5}</span> <span class="exam-errata">（勘误：上式积分区域 <span class="tex-math">(V_2)</span> 应为 <span class="tex-math">(V_3)</span>）</span></p>
 <p>所以最终的积分为 <span class="tex-math tex-display">\begin{align*}
 \iiint\limits_{(V)}\left(x^2+y^2\right)\,\mathrm{d}V&amp;=\iiint\limits_{(V_1)}-\iiint\limits_{(V_2)}-\iiint\limits_{(V_3)}\\
 &amp;=\frac{648}{5}\pi-\frac{256}{15}\pi-\frac{136}{5}\pi=\frac{256}{3}\pi.

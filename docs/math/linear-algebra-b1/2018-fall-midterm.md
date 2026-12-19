@@ -6,7 +6,7 @@ title: "2018 年秋季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2018-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2018-fall-midterm-with-answers) · [下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-midterm/2018-fall-midterm.tex)
+**试题** / [答案](/math/linear-algebra-b1/2018-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2018-fall-midterm-with-answers) · [下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2018-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2018-fall-midterm/2018-fall-midterm.tex)
 
 </div>
 
@@ -82,7 +82,7 @@ title: "2018 年秋季学期线性代数 B1 期中试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>对 (1) 中的任意向量 <span class="tex-math">\xi_2, \xi_3</span>，证明：<span class="tex-math">\xi_1, \xi_2, \xi_3</span> 的线性无关（原文如此）.</p>
+<p>对 (1) 中的任意向量 <span class="tex-math">\xi_2, \xi_3</span>，证明：<span class="tex-math">\xi_1, \xi_2, \xi_3</span> 线性无关.</p>
 </dd>
 </dl>
 </dd>

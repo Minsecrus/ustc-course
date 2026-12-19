@@ -6,7 +6,7 @@ title: "2017 年秋季学期泛函分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（43 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2017-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2017-fall-final-h/2017-fall-final-h.tex)
+[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2017-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2017-fall-final-h/2017-fall-final-h.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2017 年秋季学期泛函分析（H）期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设 <span class="tex-math">K(x, y) = \sum_{n\in\mathbb{Z}} a_n e^{2\pi i(x+y)}</span>（原文如此），<span class="tex-math">\sum_n |a_n|^2 &lt; \infty</span>。求证：</p>
+<p>设 <span class="tex-math">K(x, y) = \sum_{n\in\mathbb{Z}} a_n e^{2\pi i(x+y)}</span><span class="exam-errata">（勘误：指数漏写 <span class="tex-math">n</span>，疑为 <span class="tex-math">e^{2\pi i n(x+y)}</span> 或 <span class="tex-math">e^{2\pi i n(x-y)}</span>）</span>，<span class="tex-math">\sum_n |a_n|^2 &lt; \infty</span>。求证：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

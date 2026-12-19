@@ -6,7 +6,7 @@ title: "2019 年秋季学期理论力学期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/theoretical-mechanics/2019-fall-final) / [答案](/physics/theoretical-mechanics/2019-fall-final-answers) / **试题+答案** · [下载 PDF（133 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2019-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2019-fall-final/2019-fall-final.tex)
+[试题](/physics/theoretical-mechanics/2019-fall-final) / [答案](/physics/theoretical-mechanics/2019-fall-final-answers) / **试题+答案** · [下载 PDF（138 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/theoretical-mechanics/pdf/2019-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/theoretical-mechanics/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 
@@ -34,7 +34,7 @@ p_{\varphi}=\frac{\partial L}{\partial\dot{\varphi}}=mr^2\sin^2\theta\,\dot{\var
 \end{equation*}</span> (2) <span class="tex-math">L</span> 不显含时间，所以广义能量（哈密顿量）为运动积分： <span class="tex-math tex-display">\begin{equation*}
 H=p_r\dot{r}+p_{\theta}\dot{\theta}+p_{\varphi}\dot{\varphi}-L=\frac{1}{2}m\left(\dot{r}^2+r^2\dot{\theta}^2+r^2\sin^2\theta\,\dot{\varphi}^2\right)=\text{const} \tag{3}
 \end{equation*}</span></p>
-<p><strong>2.</strong> 直角坐标系与球坐标系的关系有 <span class="tex-math">x=\tan\varphi</span>（原文如此），所以有 <span class="tex-math">\dot{\varphi}=\frac{x\dot{y}-\dot{x}y}{x^2+y^2}</span>。因此直角坐标系下拉格朗日函数为： <span class="tex-math tex-display">\begin{equation*}
+<p><strong>2.</strong> 直角坐标系与球坐标系的关系有 <span class="tex-math">x=\tan\varphi</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\frac{y}{x}=\tan\varphi</span>）</span>，所以有 <span class="tex-math">\dot{\varphi}=\frac{x\dot{y}-\dot{x}y}{x^2+y^2}</span>。因此直角坐标系下拉格朗日函数为： <span class="tex-math tex-display">\begin{equation*}
 L=\frac{1}{2}m\left(\dot{x}^2+\dot{y}^2+\dot{z}^2\right)+eb\frac{r-z}{r}\frac{x\dot{y}-\dot{x}y}{x^2+y^2}=\frac{1}{2}m\left(\dot{x}^2+\dot{y}^2+\dot{z}^2\right)+\frac{eb}{r}\frac{x\dot{y}-\dot{x}y}{r+z} \tag{4}
 \end{equation*}</span> 其中 <span class="tex-math">r=\sqrt{x^2+y^2+z^2}</span>。可得 <span class="tex-math tex-display">\begin{equation*}
 p_x=m\dot{x}-\frac{eb}{r(r+z)}y,\quad p_y=m\dot{y}+\frac{eb}{r(r+z)}x,\quad p_z=m\dot{z} \tag{5}
@@ -60,7 +60,7 @@ H=\frac{1}{2m}\left[\left(p_x+\frac{eb}{r(r+z)}y\right)^2+\left(p_y-\frac{eb}{r(
 <p>对此变换判断第三、第四种生成函数是否存在；若存在，则求出各生成函数表达式和哈密顿函数 <span class="tex-math">K(t,x_0,p_0)</span>。</p>
 </dd>
 </dl>
-<p><strong>【解答】</strong> （原卷第 1 小问旁有手写批注：用哈密顿力学求 <span class="tex-math">x(t)</span> 与 <span class="tex-math">p(t)</span>。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：原卷第 1 小问旁有手写批注：用哈密顿力学求 <span class="tex-math">x(t)</span> 与 <span class="tex-math">p(t)</span>）</span></p>
 <p><strong>(a)</strong> 变换关系 <span class="tex-math tex-display">\begin{equation*}
 \left\{\begin{aligned}
 &amp;x=x_0+\frac{p_0}{m}t+\frac{1}{2}gt^2\\

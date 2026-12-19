@@ -22,7 +22,7 @@ title: "1999 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>2)</span></dt>
 <dd>
-<p>已知离散时间序列 <span class="tex-math">x[n]</span> 的频谱 <span class="tex-math">X(\mathrm{e}^{\mathrm{j}\Omega})</span> 为 <span class="tex-math tex-display">X(\mathrm{e}^{\mathrm{j}\Omega})=\frac{\pi}{8}\sum_{k=-\infty}^{\infty}\frac{\sin[7k(\pi/16)]}{\sin[k(\pi/16)]}\,\mathrm{e}^{-\mathrm{j}3(\pi/8)}\,\delta\!\left(\Omega-k\frac{\pi}{8}\right)</span> 试问 <span class="tex-math">x[n]</span> 是什么信号？若是是（原文如此）能量信号，试计算其能量；若是功率受限信号，则计算其平均功率。</p>
+<p>已知离散时间序列 <span class="tex-math">x[n]</span> 的频谱 <span class="tex-math">X(\mathrm{e}^{\mathrm{j}\Omega})</span> 为 <span class="tex-math tex-display">X(\mathrm{e}^{\mathrm{j}\Omega})=\frac{\pi}{8}\sum_{k=-\infty}^{\infty}\frac{\sin[7k(\pi/16)]}{\sin[k(\pi/16)]}\,\mathrm{e}^{-\mathrm{j}3(\pi/8)}\,\delta\!\left(\Omega-k\frac{\pi}{8}\right)</span> 试问 <span class="tex-math">x[n]</span> 是什么信号？若是能量信号，试计算其能量；若是功率受限信号，则计算其平均功率。</p>
 </dd>
 <dt><span>3)</span></dt>
 <dd>
@@ -100,7 +100,7 @@ t_y=\int_{-\infty}^{\infty}ty(t)\,\mathrm{d}t\Big/\int_{-\infty}^{\infty}y(t)\,\
 <dl class="exam-list">
 <dt><span>1)</span></dt>
 <dd>
-<p>试问从 <span class="tex-math">x_c(t)</span> 到 <span class="tex-math">s_c(t)</span> 的系统是否是的 LTI 系统，若是，试写出它的 <span class="tex-math">h(t)</span>，它因果稳定码（原文如此）？然后求出它的逆系统的单位冲激响应 <span class="tex-math">h_1(t)</span>，这个逆系统因果、稳定吗？并画出用连续时间相加器、数乘器和纯延时器构成 <span class="tex-math">h(t)</span> 和 <span class="tex-math">h_1(t)</span> 的方框图。如果该逆系统能够实现，让接收信号 <span class="tex-math">s_c(t)</span> 通过它，就能恢复出 <span class="tex-math">x_c(t)</span>。但这个逆系统实际实现时有什么困难？（7 分）</p>
+<p>试问从 <span class="tex-math">x_c(t)</span> 到 <span class="tex-math">s_c(t)</span> 的系统是否是的 LTI 系统，若是，试写出它的 <span class="tex-math">h(t)</span>，它因果稳定吗？然后求出它的逆系统的单位冲激响应 <span class="tex-math">h_1(t)</span>，这个逆系统因果、稳定吗？并画出用连续时间相加器、数乘器和纯延时器构成 <span class="tex-math">h(t)</span> 和 <span class="tex-math">h_1(t)</span> 的方框图。如果该逆系统能够实现，让接收信号 <span class="tex-math">s_c(t)</span> 通过它，就能恢复出 <span class="tex-math">x_c(t)</span>。但这个逆系统实际实现时有什么困难？（7 分）</p>
 </dd>
 <dt><span>2)</span></dt>
 <dd>

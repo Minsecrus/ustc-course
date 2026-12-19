@@ -6,7 +6,7 @@ title: "2024 年秋季学期微分几何（H）期末试卷（回忆版）及参
 
 <div class="exam-links">
 
-[试题](/math/differential-geometry/2024-fall-final-h) / [答案](/math/differential-geometry/2024-fall-final-h-answers) / **试题+答案** · [下载 PDF（117 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-final-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-final-h/2024-fall-final-h.tex)
+[试题](/math/differential-geometry/2024-fall-final-h) / [答案](/math/differential-geometry/2024-fall-final-h-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2024-fall-final-h-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2024-fall-final-h/2024-fall-final-h.tex)
 
 </div>
 
@@ -126,7 +126,7 @@ title: "2024 年秋季学期微分几何（H）期末试卷（回忆版）及参
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
-<p>记 <span class="tex-math">W</span> 为 Weingarten 变换，则有 <span class="tex-math tex-display">W(\alpha'(s)) = W(u'(s) r_u + v'(s) r_v) = -u'(s) n_u - v'(s) n_v = -\frac{\mathrm{d}n}{\mathrm{d}s}.</span> 若 <span class="tex-math">\alpha(s)</span> 为曲率线，则 <span class="tex-math">\alpha'(s)</span> 为主方向，即 <span class="tex-math">\exists\,\lambda \in \mathbb{R}</span> 使得 <span class="tex-math">W(\alpha'(s)) = \lambda \alpha'(s)</span>，即 <span class="tex-math">-\frac{\mathrm{d}n}{\mathrm{d}s} = \lambda \alpha'(s)</span>。从而 <span class="tex-math tex-display">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = \langle -\lambda \alpha'(s), h(s) \rangle = 0.</span> 若 <span class="tex-math">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = 0</span>，又由 <span class="tex-math">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = 0</span>（原文如此，应为 <span class="tex-math">n(s)</span>）知 <span class="tex-math">\frac{\mathrm{d}n}{\mathrm{d}s} = \lambda \alpha'(s)</span> 对某个 <span class="tex-math">\lambda</span> 成立。故 <span class="tex-math">\alpha'(s)</span> 为主方向，从而 <span class="tex-math">\alpha(s)</span> 是曲率线。</p>
+<p>记 <span class="tex-math">W</span> 为 Weingarten 变换，则有 <span class="tex-math tex-display">W(\alpha'(s)) = W(u'(s) r_u + v'(s) r_v) = -u'(s) n_u - v'(s) n_v = -\frac{\mathrm{d}n}{\mathrm{d}s}.</span> 若 <span class="tex-math">\alpha(s)</span> 为曲率线，则 <span class="tex-math">\alpha'(s)</span> 为主方向，即 <span class="tex-math">\exists\,\lambda \in \mathbb{R}</span> 使得 <span class="tex-math">W(\alpha'(s)) = \lambda \alpha'(s)</span>，即 <span class="tex-math">-\frac{\mathrm{d}n}{\mathrm{d}s} = \lambda \alpha'(s)</span>。从而 <span class="tex-math tex-display">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = \langle -\lambda \alpha'(s), h(s) \rangle = 0.</span> 若 <span class="tex-math">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = 0</span>，又由 <span class="tex-math">\left\langle \frac{\mathrm{d}n}{\mathrm{d}s}, h(s) \right\rangle = 0</span><span class="exam-errata">（勘误：此处 <span class="tex-math">h(s)</span> 应为 <span class="tex-math">n(s)</span>）</span>知 <span class="tex-math">\frac{\mathrm{d}n}{\mathrm{d}s} = \lambda \alpha'(s)</span> 对某个 <span class="tex-math">\lambda</span> 成立。故 <span class="tex-math">\alpha'(s)</span> 为主方向，从而 <span class="tex-math">\alpha(s)</span> 是曲率线。</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>

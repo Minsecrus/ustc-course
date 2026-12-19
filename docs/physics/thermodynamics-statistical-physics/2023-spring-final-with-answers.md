@@ -6,7 +6,7 @@ title: "2023 年春季学期热力学与统计物理（A）期末试卷及参考
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2023-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2023-spring-final-answers) / **试题+答案** · [下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2023-spring-final) / [答案](/physics/thermodynamics-statistical-physics/2023-spring-final-answers) / **试题+答案** · [下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2023-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2023-spring-final/2023-spring-final.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2023 年春季学期热力学与统计物理（A）期末试卷及参考
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>一个系统中有 <span class="tex-math">N</span> 个可分辨的粒子，每个粒子可以处在 <span class="tex-math">|0\rangle</span> 和 <span class="tex-math">1\rangle</span>（原文如此）两个量子态上。这两个态的能量分别是 <span class="tex-math">0</span> 和 <span class="tex-math">\varepsilon</span>。体系的温度为 <span class="tex-math">T</span>。</p>
+<p>一个系统中有 <span class="tex-math">N</span> 个可分辨的粒子，每个粒子可以处在 <span class="tex-math">|0\rangle</span> 和 <span class="tex-math">1\rangle</span><span class="exam-errata">（勘误：漏写左竖线，应为 <span class="tex-math">|1\rangle</span>）</span>两个量子态上。这两个态的能量分别是 <span class="tex-math">0</span> 和 <span class="tex-math">\varepsilon</span>。体系的温度为 <span class="tex-math">T</span>。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
@@ -139,7 +139,7 @@ m^2 &amp;= \overline{(n_\uparrow-n_\downarrow)^2}=\overline{n_\uparrow^2+n_\down
 <dt><span>4.</span></dt>
 <dd>
 <p>画出温度为零时 <span class="tex-math">m</span> 和 <span class="tex-math">\mu</span> 的关系。</p>
-<p><strong>【解答】</strong> （原解答第 3、4 问合并给出，接上一问结果） <span class="tex-math tex-display">m^2=\frac{2e^{-\beta(\varepsilon-\mu)}}{1+2e^{-\beta(\varepsilon-\mu)}+e^{-\beta(2\varepsilon+U-2\mu)}}
+<p><strong>【解答】</strong> <span class="exam-note">（注：原解答第 3、4 问合并给出，接上一问结果）</span> <span class="tex-math tex-display">m^2=\frac{2e^{-\beta(\varepsilon-\mu)}}{1+2e^{-\beta(\varepsilon-\mu)}+e^{-\beta(2\varepsilon+U-2\mu)}}
 =\begin{cases}
 0 &amp; \mu&lt;\varepsilon\\
 1 &amp; \varepsilon&lt;\mu&lt;2\varepsilon+U\\

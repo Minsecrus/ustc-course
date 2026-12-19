@@ -6,7 +6,7 @@ title: "2024 年春季学期热力学与统计物理（A）期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-with-answers) · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-midterm/2024-spring-midterm.tex)
+**试题** / [答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-answers) / [试题+答案](/physics/thermodynamics-statistical-physics/2024-spring-midterm-with-answers) · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2024-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2024-spring-midterm/2024-spring-midterm.tex)
 
 </div>
 
@@ -86,7 +86,7 @@ title: "2024 年春季学期热力学与统计物理（A）期中试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>如果把右边液氦加热，温度提高 <span class="tex-math">\Delta T</span>，两边液面的高度会发生什么变化（不考虑液氦的蒸发）？假设液氦的摩尔体积随温度变化很小，重力加速度为 <span class="tex-math">g \simeq 10\,\mathrm{m/^2}</span>（原文如此），那么达到新的平衡后，两边液面高度相差多少？</p>
+<p>如果把右边液氦加热，温度提高 <span class="tex-math">\Delta T</span>，两边液面的高度会发生什么变化（不考虑液氦的蒸发）？假设液氦的摩尔体积随温度变化很小，重力加速度为 <span class="tex-math">g \simeq 10\,\mathrm{m/^2}</span><span class="exam-errata">（勘误：单位应为 <span class="tex-math">\mathrm{m/s^2}</span>）</span>，那么达到新的平衡后，两边液面高度相差多少？</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

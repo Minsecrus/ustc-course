@@ -6,7 +6,7 @@ title: "2021 年春季学期数学分析 A2 第三次单元测试试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-a2/2021-spring-test3-answers) / [试题+答案](/math/mathematical-analysis-a2/2021-spring-test3-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test3.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test3/2021-spring-test3.tex)
+**试题** / [答案](/math/mathematical-analysis-a2/2021-spring-test3-answers) / [试题+答案](/math/mathematical-analysis-a2/2021-spring-test3-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a2/pdf/2021-spring-test3.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a2/latex/2021-spring-test3/2021-spring-test3.tex)
 
 </div>
 
@@ -48,7 +48,7 @@ title: "2021 年春季学期数学分析 A2 第三次单元测试试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>设在 <span class="tex-math">\mathbb R^3</span> 空间中光滑曲面 <span class="tex-math">\Sigma</span> 围成闭区域 <span class="tex-math">\Omega</span>，外法向 <span class="tex-math">\mathbf n</span> 指向 <span class="tex-math">S</span>（原文如此）的正侧。函数 <span class="tex-math">u,v</span> 在 <span class="tex-math">\Omega</span> 上具有二阶的连续偏导数。证明（a–d 每题 5 分，e 题 10 分，共 30 分）</p>
+<p>设在 <span class="tex-math">\mathbb R^3</span> 空间中光滑曲面 <span class="tex-math">\Sigma</span> 围成闭区域 <span class="tex-math">\Omega</span>，外法向 <span class="tex-math">\mathbf n</span> 指向 <span class="tex-math">S</span><span class="exam-errata">（勘误：<span class="tex-math">S</span> 应为 <span class="tex-math">\Sigma</span>）</span>的正侧。函数 <span class="tex-math">u,v</span> 在 <span class="tex-math">\Omega</span> 上具有二阶的连续偏导数。证明（a–d 每题 5 分，e 题 10 分，共 30 分）</p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2020 年春季学期数学物理方程期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/equations-of-mathematical-physics/2020-spring-final) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-answers) / **试题+答案** · [下载 PDF（125 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final/2020-spring-final.tex)
+[试题](/math/equations-of-mathematical-physics/2020-spring-final) / [答案](/math/equations-of-mathematical-physics/2020-spring-final-answers) / **试题+答案** · [下载 PDF（131 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2020-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -46,9 +46,9 @@ u_2(0,x)=0,\quad u_{2t}(0,x)=0
 V_{tt}=V_{xx} &amp; (t&gt;0,\ -\infty&lt;x&lt;+\infty)\\
 V(0,x)=3x^2-\frac14\cos 2x,\quad V_t(0,x)=0
 \end{cases}</span> 应用达朗贝尔公式得 <span class="tex-math tex-display">\begin{align*}
-V&amp;=\frac32\left((x+t)^2+(x-t)^2\right)-\frac12\times\frac14\bigl(\cos 2(x+t)+\cos 2(x+t)\bigr)\text{（原文如此）}\\
+V&amp;=\frac32\left((x+t)^2+(x-t)^2\right)-\frac12\times\frac14\bigl(\cos 2(x+t)+\cos 2(x+t)\bigr)\\
 &amp;=3\left(x^2+t^2\right)-\frac14\cos 2x\cos 2t
-\end{align*}</span> 因此 <span class="tex-math tex-display">u_1=\frac14\cos 2x+3\left(x^2+t^2\right)-\frac14\cos 2x\cos 2t</span> 利用齐次化原理可得 <span class="tex-math tex-display">u_2=\frac12\int_0^t\int_{x-(t-\tau)}^{x+(t-\tau)}\xi^2\tau^2\,d\xi\,d\tau
+\end{align*}</span> <span class="exam-errata">（勘误：首行末项 <span class="tex-math">\cos 2(x+t)</span> 应为 <span class="tex-math">\cos 2(x-t)</span>）</span> 因此 <span class="tex-math tex-display">u_1=\frac14\cos 2x+3\left(x^2+t^2\right)-\frac14\cos 2x\cos 2t</span> 利用齐次化原理可得 <span class="tex-math tex-display">u_2=\frac12\int_0^t\int_{x-(t-\tau)}^{x+(t-\tau)}\xi^2\tau^2\,d\xi\,d\tau
 =\int_0^t\left[x^2(t-\tau)+\frac13(t-\tau)^3\right]\tau^2\,d\tau
 =\frac1{12}x^2t^4+\frac{t^6}{180}</span> 所以，由叠加原理可得 <span class="tex-math tex-display">u=u_1+u_2=\frac14\cos 2x+3\left(x^2+t^2\right)-\frac14\cos 2x\cos 2t+\frac1{12}x^2t^4+\frac{t^6}{180} \tag*{（12 分）}</span></p>
 </div>
@@ -127,8 +127,8 @@ u|_{z=0}=4-r^2, &amp; u|_{z=4}=0
 <p><strong>【解答】</strong> 使用柱坐标，并注意到泛定方程和定解条件不显含 <span class="tex-math">\theta</span>，可设 <span class="tex-math">u=u(r,z)</span>，对应柱标方程 <span class="tex-math tex-display">\frac{\partial^2u}{\partial r^2}+\frac1r\frac{\partial u}{\partial r}+\frac{\partial^2u}{\partial z^2}=0</span> 用分离变量 <span class="tex-math">u=R(r)Z(z)</span>，代入方程和边界条件，得 Bessel 方程固有值问题 <span class="tex-math tex-display">\begin{cases}
 r^2R''+rR'+\lambda r^2R=0\\
 R(0)\ \text{有界},\ R(2)=0
-\end{cases}</span> 和方程 <span class="tex-math tex-display">Z''-\lambda Z=0</span> 解固有值问题得到：固有值 <span class="tex-math tex-display">\lambda_n=\omega_n^2</span> 固有函数 <span class="tex-math tex-display">R_n(r)=J_0(\omega_nr)</span> <span class="tex-math">\omega_n</span> 是 <span class="tex-math">J_0(2\omega)=0</span> 的第 n 个正根. 相应地 <span class="tex-math tex-display">Z_n(z)=C_n\operatorname{ch}\omega_nz+D_n\operatorname{sh}\omega_nz</span> 所以，得到形式解 <span class="tex-math tex-display">u(r,z)=\sum_{n=1}^{+\infty}\left(C_n\operatorname{ch}\omega_nz+D_n\operatorname{sh}\omega_nz\right)J_0(\omega_nr) \tag*{（9 分）}</span> 代入初始条件可得 <span class="tex-math tex-display">u(r,0)=\sum_{n=1}^{+\infty}C_nJ_0(\omega_nx)\text{（原文如此）}=4-r^2,\quad
-u(r,4)=\sum_{n=1}^{+\infty}\left(C_n\operatorname{ch}4\omega_n+D_n\operatorname{sh}4\omega_n\right)J_0(\omega_nr)=0</span> 这样得到 <span class="tex-math tex-display">D_n=-\frac{\operatorname{ch}4\omega_n}{\operatorname{sh}4\omega_n}C_n</span> 和 <span class="tex-math tex-display">\begin{align*}
+\end{cases}</span> 和方程 <span class="tex-math tex-display">Z''-\lambda Z=0</span> 解固有值问题得到：固有值 <span class="tex-math tex-display">\lambda_n=\omega_n^2</span> 固有函数 <span class="tex-math tex-display">R_n(r)=J_0(\omega_nr)</span> <span class="tex-math">\omega_n</span> 是 <span class="tex-math">J_0(2\omega)=0</span> 的第 n 个正根. 相应地 <span class="tex-math tex-display">Z_n(z)=C_n\operatorname{ch}\omega_nz+D_n\operatorname{sh}\omega_nz</span> 所以，得到形式解 <span class="tex-math tex-display">u(r,z)=\sum_{n=1}^{+\infty}\left(C_n\operatorname{ch}\omega_nz+D_n\operatorname{sh}\omega_nz\right)J_0(\omega_nr) \tag*{（9 分）}</span> 代入初始条件可得 <span class="tex-math tex-display">u(r,0)=\sum_{n=1}^{+\infty}C_nJ_0(\omega_nx)=4-r^2,\quad
+u(r,4)=\sum_{n=1}^{+\infty}\left(C_n\operatorname{ch}4\omega_n+D_n\operatorname{sh}4\omega_n\right)J_0(\omega_nr)=0</span> <span class="exam-errata">（勘误：原文作 <span class="tex-math">J_0(\omega_n x)</span>，应为 <span class="tex-math">J_0(\omega_n r)</span>）</span> 这样得到 <span class="tex-math tex-display">D_n=-\frac{\operatorname{ch}4\omega_n}{\operatorname{sh}4\omega_n}C_n</span> 和 <span class="tex-math tex-display">\begin{align*}
 C_n&amp;=\frac{\int_0^2r\left(4-r^2\right)J_0(\omega_nr)\,dr}{N_{01}^2}\\
 &amp;=\frac1{N_{01}^2}\frac1{\omega_n^2}\int_0^{2\omega_n}t\left(4-\frac{t^2}{\omega_n^2}\right)J_0(t)\,dt\\
 &amp;=\frac1{N_{01}^2\omega_n^2}\left[\left(4-\frac{t^2}{\omega_n^2}\right)tJ_1(t)\Big|_0^{2\omega_n}+\frac2{\omega_n^2}\int_0^{2\omega_n}t^2J_1(t)\,dt\right]\\
@@ -164,11 +164,11 @@ u|_{t=0}=\varphi(x)
 \end{cases}</span> 解得 <span class="tex-math tex-display">\bar u=e^{5t}\bar\varphi(\lambda)e^{\left(-\lambda^2-2i\lambda\right)t} \tag*{（6 分）}</span> 由常用公式 (详见“数理方程经典问题专题整理”) <span class="tex-math tex-display">F^{-1}\left[e^{-\lambda^2t}\right]=\frac1{2\sqrt{\pi t}}\exp\left\{-\frac{x^2}{4t}\right\}</span> 可得 <span class="tex-math tex-display">\begin{align*}
 F^{-1}\left[e^{-\lambda^2t-2i\lambda t}\right]&amp;=\frac1{2\pi}\int_{-\infty}^{+\infty}e^{-\lambda^2t-2i\lambda t}e^{-i\lambda x}\,d\lambda
 =\frac1{2\pi}\int_{-\infty}^{+\infty}e^{-\lambda^2t}e^{-i\lambda(x+2t)}\,d\lambda\\
-&amp;=\exp\left\{-\frac{(x+2t)^2}{4t}\right\}\text{（原文如此）}
-\end{align*}</span> 所以可得解为 <span class="tex-math tex-display">\begin{align*}
+&amp;=\exp\left\{-\frac{(x+2t)^2}{4t}\right\}
+\end{align*}</span> <span class="exam-errata">（勘误：漏写系数 <span class="tex-math">\frac{1}{2\sqrt{\pi t}}</span>）</span> 所以可得解为 <span class="tex-math tex-display">\begin{align*}
 u(t,x)&amp;=e^{5t}F^{-1}\left[\bar\varphi(\lambda)e^{-\lambda^2t-2i\lambda t}\right]=\varphi(x)*\frac{e^{5t}}{2\sqrt{\pi t}}e^{-\frac{(x+2t)^2}{4t}}\\
 &amp;=\frac{e^{5t}}{2\sqrt{\pi t}}\int_{-\infty}^{+\infty}\varphi(\xi)\exp\left\{-\frac{(x-\xi+2t)^2}{4t}\right\}d\xi \tag*{（12 分）}
-\end{align*}</span> 当 <span class="tex-math">\varphi(x)=x</span>（原文如此）时，对应具体解为 <span class="tex-math tex-display">u_1(t,x)=\frac{4e^{5t}}{2\sqrt{\pi t}}\int_{-\infty}^{+\infty}(x-\xi)\exp\left\{-\frac{(\xi+2t)^2}{4t}\right\}d\xi=4e^{5t}(x+2t) \tag*{（16 分）}</span></p>
+\end{align*}</span> 当 <span class="tex-math">\varphi(x)=x</span><span class="exam-errata">（勘误：结合下式，应为 <span class="tex-math">\varphi(x)=4x</span>）</span> 时，对应具体解为 <span class="tex-math tex-display">u_1(t,x)=\frac{4e^{5t}}{2\sqrt{\pi t}}\int_{-\infty}^{+\infty}(x-\xi)\exp\left\{-\frac{(\xi+2t)^2}{4t}\right\}d\xi=4e^{5t}(x+2t) \tag*{（16 分）}</span></p>
 </div>
 
 ## 七、（14 分）

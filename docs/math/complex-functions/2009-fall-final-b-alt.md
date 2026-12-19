@@ -6,7 +6,7 @@ title: "2009 年秋季学期复变函数（B）期末试卷（第二套）"
 
 <div class="exam-links">
 
-[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2009-fall-final-b-alt.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2009-fall-final-b-alt/2009-fall-final-b-alt.tex)
+[下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2009-fall-final-b-alt.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2009-fall-final-b-alt/2009-fall-final-b-alt.tex)
 
 </div>
 
@@ -28,7 +28,7 @@ title: "2009 年秋季学期复变函数（B）期末试卷（第二套）"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>（<span class="tex-math">9</span> 分 <span class="tex-math">= 3</span> 分 <span class="tex-math">\times 3</span>；原文如此，原卷仅印出两小题）求解以下复方程：</p>
+<p>（<span class="tex-math">9</span> 分 <span class="tex-math">= 3</span> 分 <span class="tex-math">\times 3</span>）<span class="exam-note">（注：原卷仅印出两小题）</span>求解以下复方程：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -42,7 +42,7 @@ title: "2009 年秋季学期复变函数（B）期末试卷（第二套）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（<span class="tex-math">9</span> 分）已知复变函数 <span class="tex-math">f(z)</span> 解析，其实部 <span class="tex-math">u(x, y) = x^2 - y^2 + 2y</span>，且 <span class="tex-math">f(0) = \mathrm{i}</span>，求其虚部 <span class="tex-math">u(x, y)</span>（原文如此），并求 <span class="tex-math">f'(0)</span>.</p>
+<p>（<span class="tex-math">9</span> 分）已知复变函数 <span class="tex-math">f(z)</span> 解析，其实部 <span class="tex-math">u(x, y) = x^2 - y^2 + 2y</span>，且 <span class="tex-math">f(0) = \mathrm{i}</span>，求其虚部 <span class="tex-math">u(x, y)</span><span class="exam-errata">（勘误：虚部符号原文作 <span class="tex-math">u(x,y)</span>，应为 <span class="tex-math">v(x,y)</span>）</span>，并求 <span class="tex-math">f'(0)</span>.</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

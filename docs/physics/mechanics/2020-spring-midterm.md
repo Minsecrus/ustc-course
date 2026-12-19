@@ -6,7 +6,7 @@ title: "2020 年春季学期力学与热学期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2020-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2020-spring-midterm/2020-spring-midterm.tex)
+[下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/mechanics/pdf/2020-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/mechanics/latex/2020-spring-midterm/2020-spring-midterm.tex)
 
 </div>
 
@@ -34,7 +34,7 @@ title: "2020 年春季学期力学与热学期中试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>如图三所示，足球的质量为 <span class="tex-math">m</span>，半径为 <span class="tex-math">R</span>，在地面上作无滑动滚动，球心速度为 <span class="tex-math">\omega_0</span>（原文如此）。设地面的摩擦系数为 <span class="tex-math">\mu</span>，求球与光滑墙壁作完全弹性碰撞后的运动随时间的变化。（20 分）</p>
+<p>如图三所示，足球的质量为 <span class="tex-math">m</span>，半径为 <span class="tex-math">R</span>，在地面上作无滑动滚动，球心速度为 <span class="tex-math">\omega_0</span><span class="exam-errata">（勘误：速度符号疑为 <span class="tex-math">v_0</span>，或指角速度 <span class="tex-math">\omega_0</span>）</span>。设地面的摩擦系数为 <span class="tex-math">\mu</span>，求球与光滑墙壁作完全弹性碰撞后的运动随时间的变化。（20 分）</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/mechanics/2020-spring-midterm-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>

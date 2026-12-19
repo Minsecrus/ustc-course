@@ -6,7 +6,7 @@ title: "2016 年秋季学期泛函分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（39 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2016-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2016-fall-final-h/2016-fall-final-h.tex)
+[下载 PDF（38 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2016-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2016-fall-final-h/2016-fall-final-h.tex)
 
 </div>
 
@@ -38,7 +38,7 @@ title: "2016 年秋季学期泛函分析（H）期末试卷"
 </dd>
 <dt><span>7.</span></dt>
 <dd>
-<p>设 <span class="tex-math">M</span> 是 <span class="tex-math">L^2[0, 1]</span> 是闭子空间（原文如此），且 <span class="tex-math">M \subseteq C[0, 1]</span>，求证：<span class="tex-math">M</span> 是有限维的。</p>
+<p>设 <span class="tex-math">M</span> 是 <span class="tex-math">L^2[0, 1]</span> 的闭子空间，且 <span class="tex-math">M \subseteq C[0, 1]</span>，求证：<span class="tex-math">M</span> 是有限维的。</p>
 </dd>
 </dl>
 </div>

@@ -6,7 +6,7 @@ title: "1997 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-[下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1997-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1997-grad-entrance/1997-grad-entrance.tex)
+[下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/1997-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/1997-grad-entrance/1997-grad-entrance.tex)
 
 </div>
 
@@ -83,7 +83,7 @@ x_0[n]=\begin{cases}a^{n}, &amp; 0\le n\le M\\[3mm] 0, &amp; \text{其它 } n\en
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p>某连续 LTI 系统如下图所示，其中： 为积分器，并已知：<span class="tex-math">h_2(t)=\dfrac{\sin t}{\pi t}</span>，试求当系统在右图周期锯齿波输入时的书橱（原文如此），并概画出波形。（14 分）</p>
+<p>某连续 LTI 系统如下图所示，其中： 为积分器，并已知：<span class="tex-math">h_2(t)=\dfrac{\sin t}{\pi t}</span>，试求当系统在右图周期锯齿波输入时的输出，并概画出波形。（14 分）</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1997-grad-entrance-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/1997-grad-entrance-fig-04.svg" alt="图 4" loading="lazy" /></span></div>

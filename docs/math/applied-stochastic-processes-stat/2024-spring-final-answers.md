@@ -6,7 +6,7 @@ title: "2024 年春季学期实用随机过程期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2024-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2024-spring-final-with-answers) · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2024-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2024-spring-final/2024-spring-final.tex)
+[试题](/math/applied-stochastic-processes-stat/2024-spring-final) / **答案** / [试题+答案](/math/applied-stochastic-processes-stat/2024-spring-final-with-answers) · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2024-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2024-spring-final/2024-spring-final.tex)
 
 </div>
 
@@ -35,7 +35,7 @@ title: "2024 年春季学期实用随机过程期末试卷参考解答"
     4, &amp; i = 1, 2, \\
     12, &amp; i = 3, 4, 5, 6.
   \end{cases}</span></p>
-<p>（4）当然可逆，这是有限加权边图上的随机游走的结论之一。可以代入平稳方程一一验证： <span class="tex-math tex-display">\pi_i = \sum_j \pi_j P_{ji}.</span> （注：原解答此处写作平稳方程 <span class="tex-math">\pi_i = \sum_j \pi_j P_{ji}</span>，原文如此；严格验证时间可逆性应验证细致平衡方程 <span class="tex-math">\pi_i P_{ij} = \pi_j P_{ji}</span>。）</p>
+<p>（4）当然可逆，这是有限加权边图上的随机游走的结论之一。可以代入平稳方程一一验证： <span class="tex-math tex-display">\pi_i = \sum_j \pi_j P_{ji}.</span> <span class="exam-errata">（勘误：原解答此处写作平稳方程 <span class="tex-math">\pi_i = \sum_j \pi_j P_{ji}</span>；严格验证时间可逆性应验证细致平衡方程 <span class="tex-math">\pi_i P_{ij} = \pi_j P_{ji}</span>）</span></p>
 <p>（5）类似 (3)，仍然对存在的边赋权重 <span class="tex-math">w_{ij} = 1</span>， <span class="tex-math tex-display">\sum_{i, j} w_{ij} = 2(2 + \cdots + 2^{m-1}) = 2^{m+1} - 4.</span> 第一层的点（顶点 <span class="tex-math">0</span>）连接 <span class="tex-math">2</span> 条边，最后一层的点连接 <span class="tex-math">1</span> 条边，其余的点连接 <span class="tex-math">3</span> 条边，则 <span class="tex-math tex-display">\pi_i = \begin{cases}
     \frac{1}{2^m - 2}, &amp; i = 0, \\
     \frac{1}{2^{m+1} - 4}, &amp; i \text{ 在第 } m \text{ 层}, \\
@@ -60,8 +60,8 @@ title: "2024 年春季学期实用随机过程期末试卷参考解答"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（1）注意已经给定下一次转移的状态了，则： <span class="tex-math tex-display">T_{k, k+1} \sim \mathrm{Exp}(\lambda_i), \qquad T_{k, k-1} \sim \mathrm{Exp}(\mu_i).</span> （注：原解答下标 <span class="tex-math">i</span> 为原文如此，应为 <span class="tex-math">k</span>。）</p>
-<p>（2）独立，这是连续 Markov 链的定义（原文如此）。</p>
+<p>（1）注意已经给定下一次转移的状态了，则： <span class="tex-math tex-display">T_{k, k+1} \sim \mathrm{Exp}(\lambda_i), \qquad T_{k, k-1} \sim \mathrm{Exp}(\mu_i).</span> <span class="exam-errata">（勘误：原解答下标作 <span class="tex-math">i</span>，应为 <span class="tex-math">k</span>）</span></p>
+<p>（2）独立，这是连续 Markov 链的定义<span class="exam-errata">（勘误：“连续 Markov 链的定义”表述欠妥，独立性源于竞争指数钟的构造（若按实际跳转定义则不独立））</span>。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -96,7 +96,7 @@ title: "2024 年春季学期实用随机过程期末试卷参考解答"
   \mathbb{E}[X_{n+1} \mid X_1, \dots, X_n]
   &amp;= X_n \mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \\
   &amp;= X_n \int_{\mathbb{R}} \frac{f_1(x)}{f_0(x)} f_1(x)\,\mathrm{d}x.
-\end{align*}</span> 利用 Cauchy–Schwarz 积分不等式 <span class="tex-math">\left(\int fg\right)^2 \le \int f^2 \int g^2</span>，可以得到 <span class="tex-math tex-display">\left(\int_{\mathbb{R}} f_1(x)\,\mathrm{d}x\right)^2 \le \left(\int_{\mathbb{R}} f_0(x)\,\mathrm{d}x\right)\left(\int_{\mathbb{R}} \frac{f_1^2(x)}{f_0(x)}\,\mathrm{d}x\right).</span> 注意到密度的积分为 <span class="tex-math">1</span>，即 <span class="tex-math">\int_{\mathbb{R}} f_1(x)\,\mathrm{d}x = \int_{\mathbb{R}} f_0(x)\,\mathrm{d}x = 1</span>，则 <span class="tex-math tex-display">\int_{\mathbb{R}} \frac{f_1^2(x)}{f_0(x)}\,\mathrm{d}x \ge 1,</span> 从而 <span class="tex-math tex-display">\mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \ge 1.</span> 另外 <span class="tex-math">\mathbb{E}[|X_n|] &lt; \infty</span>（原文如此），则 <span class="tex-math">\{X_n, n \ge 1\}</span> 为下鞅。</p>
+\end{align*}</span> 利用 Cauchy–Schwarz 积分不等式 <span class="tex-math">\left(\int fg\right)^2 \le \int f^2 \int g^2</span>，可以得到 <span class="tex-math tex-display">\left(\int_{\mathbb{R}} f_1(x)\,\mathrm{d}x\right)^2 \le \left(\int_{\mathbb{R}} f_0(x)\,\mathrm{d}x\right)\left(\int_{\mathbb{R}} \frac{f_1^2(x)}{f_0(x)}\,\mathrm{d}x\right).</span> 注意到密度的积分为 <span class="tex-math">1</span>，即 <span class="tex-math">\int_{\mathbb{R}} f_1(x)\,\mathrm{d}x = \int_{\mathbb{R}} f_0(x)\,\mathrm{d}x = 1</span>，则 <span class="tex-math tex-display">\int_{\mathbb{R}} \frac{f_1^2(x)}{f_0(x)}\,\mathrm{d}x \ge 1,</span> 从而 <span class="tex-math tex-display">\mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \;\middle|\; X_1, \dots, X_n\right] \ge 1.</span> 另外 <span class="tex-math">\mathbb{E}[|X_n|] &lt; \infty</span><span class="exam-errata">（勘误：未证明 <span class="tex-math">\mathbb{E}[|X_n|] &lt; \infty</span>（需 <span class="tex-math">\int_{\mathbb{R}} \frac{f_1^2(x)}{f_0(x)}\,\mathrm{d}x &lt; \infty</span>））</span>，则 <span class="tex-math">\{X_n, n \ge 1\}</span> 为下鞅。</p>
 <p>（3）<span class="tex-math">X_n</span> 恒正，由下鞅的 Kolmogorov 不等式就有 <span class="tex-math tex-display">P\bigl(\max\{X_1, \dots, X_n\} &gt; a\bigr) \le \frac{\mathbb{E}[X_n]}{a} = \frac{\mathbb{E}[X_1]}{a} = \frac{1}{a}.</span></p>
 </dd>
 </dl>

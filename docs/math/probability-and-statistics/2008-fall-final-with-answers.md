@@ -6,7 +6,7 @@ title: "2008 年秋季学期概率论与数理统计期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2008-fall-final) / [答案](/math/probability-and-statistics/2008-fall-final-answers) / **试题+答案** · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2008-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2008-fall-final/2008-fall-final.tex)
+[试题](/math/probability-and-statistics/2008-fall-final) / [答案](/math/probability-and-statistics/2008-fall-final-answers) / **试题+答案** · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2008-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2008-fall-final/2008-fall-final.tex)
 
 </div>
 
@@ -52,7 +52,7 @@ title: "2008 年秋季学期概率论与数理统计期末试卷及参考解答"
 <dt><span>（6）</span></dt>
 <dd>
 <p>将一枚硬币连掷 <span class="tex-math">n</span> 次，以 <span class="tex-math">X</span> 与 <span class="tex-math">Y</span> 表示出现正面和反面的次数，则 <span class="tex-math">\rho_{X,Y}=</span>（）。</p>
-<p><strong>【解答】</strong> a（原文如此）</p>
+<p><strong>【解答】</strong> a<span class="exam-errata">（勘误：原答案疑误或识别错位，正确答案为 <span class="tex-math">-1</span>）</span></p>
 </dd>
 <dt><span>（7）</span></dt>
 <dd>
@@ -93,11 +93,11 @@ title: "2008 年秋季学期概率论与数理统计期末试卷及参考解答"
 <dt><span>（3）</span></dt>
 <dd>
 <p>问(2)中所得的无偏估计，哪个更有效？</p>
-<p><strong>【解答】</strong> <span class="tex-math">\mathrm{Var}(\tilde\theta_1)=\dfrac1n\theta^2</span>（原文如此），<span class="tex-math">\mathrm{Var}(\tilde\theta_2)=\dfrac{1}{n(n+1)}\theta^2</span>（原文如此）</p>
+<p><strong>【解答】</strong> <span class="tex-math">\mathrm{Var}(\tilde\theta_1)=\dfrac1n\theta^2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{1}{3n}\theta^2</span>）</span>，<span class="tex-math">\mathrm{Var}(\tilde\theta_2)=\dfrac{1}{n(n+1)}\theta^2</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\dfrac{1}{n(n+2)}\theta^2</span>）</span></p>
 </dd>
 </dl>
 <p>六、 甲、乙、丙三个工厂生产同一种产品，产品质量分为 1、2、3 三个等级（分别代表高、中、低）。今从三个厂共抽得 300 件产品，逐一检测，的结果如下图所示：</p>
-<p><span style="color: red">[原卷字迹不清]</span>（原卷此处的数据表缺失）</p>
+<p><span class="exam-illegible">[原卷字迹不清]</span>（原卷此处的数据表缺失）</p>
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>

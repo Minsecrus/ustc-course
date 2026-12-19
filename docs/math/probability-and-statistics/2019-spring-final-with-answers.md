@@ -6,7 +6,7 @@ title: "2019 年春季学期概率论与数理统计期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2019-spring-final) / [答案](/math/probability-and-statistics/2019-spring-final-answers) / **试题+答案** · [下载 PDF（111 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-spring-final/2019-spring-final.tex)
+[试题](/math/probability-and-statistics/2019-spring-final) / [答案](/math/probability-and-statistics/2019-spring-final-answers) / **试题+答案** · [下载 PDF（113 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2019-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -112,7 +112,7 @@ title: "2019 年春季学期概率论与数理统计期末试卷及参考解答"
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
-<p>请问修正后的估计那个（原文如此）更有效？</p>
+<p>请问修正后的估计哪个更有效？</p>
 </dd>
 </dl>
 <p><strong>【解答】</strong> (1) 由 <span class="tex-math">E(X)=0\times\frac{\theta}{4}+1\times(1-\theta)+2\times\frac{3\theta}{4}=1+\frac{\theta}{2}</span> 可得， <span class="tex-math tex-display">\hat\theta_1=2(\bar{X}-1),</span> 其中 <span class="tex-math">\bar{X}</span> 是样本均值. 代入观测数据可知，<span class="tex-math">\hat\theta_1=0.66</span>.</p>
@@ -203,7 +203,7 @@ title: "2019 年春季学期概率论与数理统计期末试卷及参考解答"
 </tbody>
 </table>
 </div>
-<p><span class="tex-math tex-display">T=\sum_{i=1}^{2}\sum_{j=1}^{3}\frac{(n_{ij}-E(n_{ij}))^2}{E(n_{ij})}=19.722,</span> （求和上限 2 原文如此）自由度为 6. 由于 <span class="tex-math">T&gt;\chi^2_{0.05}(6)=12.591</span>，则拒绝原假设，即作品《理智与情感》，《爱玛》以及《劝导》之间在选择常用词比例有显著差异.</p>
+<p><span class="tex-math tex-display">T=\sum_{i=1}^{2}\sum_{j=1}^{3}\frac{(n_{ij}-E(n_{ij}))^2}{E(n_{ij})}=19.722,</span> <span class="exam-errata">（勘误：上式外层求和上限 <span class="tex-math">2</span> 应为 <span class="tex-math">4</span>）</span>自由度为 6. 由于 <span class="tex-math">T&gt;\chi^2_{0.05}(6)=12.591</span>，则拒绝原假设，即作品《理智与情感》，《爱玛》以及《劝导》之间在选择常用词比例有显著差异.</p>
 </div>
 
 ## 五、（15分）

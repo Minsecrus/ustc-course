@@ -6,7 +6,7 @@ title: "2024 年秋季学期量子力学（A）期末试卷（杨焕雄班）"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / [试题+答案](/physics/quantum-mechanics/2024-fall-final-yhx-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
+**试题** / [答案](/physics/quantum-mechanics/2024-fall-final-yhx-answers) / [试题+答案](/physics/quantum-mechanics/2024-fall-final-yhx-with-answers) · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2024-fall-final-yhx.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2024-fall-final-yhx/2024-fall-final-yhx.tex)
 
 </div>
 
@@ -51,7 +51,7 @@ i\hbar\frac{\partial}{\partial t}\psi(\bm{r},t)=-\frac{\hbar^2}{2\mu}\left(\bm{\
 <p>勒让德多项式 <span class="tex-math">P_l(x)</span> 的表达式是： <span class="tex-math tex-display">\begin{equation*}
 P_l(x)=\frac{1}{2^l\,l!}\frac{\partial^l}{\partial x^l}(x^2-1)^l
 \tag{21}
-\end{equation*}</span> 它具有性质：<span class="tex-math">P_l(x)=(-1)^lP_l(-x)</span>. 几个低阶勒让德多项式的显示表达式是：<span class="tex-math">P_0(x)=1</span>，<span class="tex-math">P_1(x)=x</span>，<span class="tex-math">P_2(x)=\frac{1}{2}(3x^2-1)</span>，<span class="tex-math">P_3=\frac{1}{2}(4x^3-3x)</span>（原文如此）.</p>
+\end{equation*}</span> 它具有性质：<span class="tex-math">P_l(x)=(-1)^lP_l(-x)</span>. 几个低阶勒让德多项式的显示表达式是：<span class="tex-math">P_0(x)=1</span>，<span class="tex-math">P_1(x)=x</span>，<span class="tex-math">P_2(x)=\frac{1}{2}(3x^2-1)</span>，<span class="tex-math">P_3=\frac{1}{2}(4x^3-3x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">P_3(x)=\frac{1}{2}(5x^3-3x)</span>）</span>.</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

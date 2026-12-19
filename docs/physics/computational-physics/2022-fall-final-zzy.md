@@ -6,7 +6,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（张志勇班）（
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/computational-physics/2022-fall-final-zzy-answers) / [试题+答案](/physics/computational-physics/2022-fall-final-zzy-with-answers) · [下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-zzy.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-zzy/2022-fall-final-zzy.tex)
+**试题** / [答案](/physics/computational-physics/2022-fall-final-zzy-answers) / [试题+答案](/physics/computational-physics/2022-fall-final-zzy-with-answers) · [下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/computational-physics/pdf/2022-fall-final-zzy.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/computational-physics/latex/2022-fall-final-zzy/2022-fall-final-zzy.tex)
 
 </div>
 
@@ -36,7 +36,7 @@ title: "2022 年秋季学期计算物理（B）期末试卷（张志勇班）（
 </dd>
 <dt><span>三、</span></dt>
 <dd>
-<p>为什么 Metropolis 方法可以应用于无法归一化的分布密度函数(5)用 Metropolis 方法抽样自由度为 4 的 <span class="tex-math">\chi^2</span> 分布 <span class="tex-math tex-display">f(x)=\frac{1}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)}x^{\frac{n}{2}-1}e^{-x}\quad\text{（原文如此）}</span> 抽样步骤或流程图(5)</p>
+<p>为什么 Metropolis 方法可以应用于无法归一化的分布密度函数(5)用 Metropolis 方法抽样自由度为 4 的 <span class="tex-math">\chi^2</span> 分布 <span class="tex-math tex-display">f(x)=\frac{1}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)}x^{\frac{n}{2}-1}e^{-x}</span> <span class="exam-errata">（勘误：指数应为 <span class="tex-math">e^{-x/2}</span>）</span> 抽样步骤或流程图(5)</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>

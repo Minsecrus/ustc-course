@@ -6,7 +6,7 @@ title: "2007 年秋季学期复变函数（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2007-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2007-fall-final-a/2007-fall-final-a.tex)
+[下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2007-fall-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2007-fall-final-a/2007-fall-final-a.tex)
 
 </div>
 
@@ -41,7 +41,7 @@ title: "2007 年秋季学期复变函数（A）期末试卷"
 <p><span class="tex-math">f(z) = \frac{1}{z^3(\mathrm{e}^{z^3} - 1)}</span></p>
 </dd>
 </dl>
-<p>(2) 求下列值：(a) <span class="tex-math">\operatorname{Ln}\mathrm{i}</span>；(b) <span class="tex-math">\mathrm{i}^{\mathrm{i}}</span>．（原文如此）</p>
+<p>(2) 求下列值：(a) <span class="tex-math">\operatorname{Ln}\mathrm{i}</span>；(b) <span class="tex-math">\mathrm{i}^{\mathrm{i}}</span>．<span class="exam-note">（注：原卷此处重复印出第 (3) 小题且编号作 (2)）</span></p>
 </dd>
 <dt><span>(5)</span></dt>
 <dd>

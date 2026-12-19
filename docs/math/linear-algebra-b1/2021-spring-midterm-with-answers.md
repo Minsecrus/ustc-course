@@ -6,7 +6,7 @@ title: "2021 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2021-spring-midterm) / [答案](/math/linear-algebra-b1/2021-spring-midterm-answers) / **试题+答案** · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2021-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2021-spring-midterm/2021-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2021-spring-midterm) / [答案](/math/linear-algebra-b1/2021-spring-midterm-answers) / **试题+答案** · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2021-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2021-spring-midterm/2021-spring-midterm.tex)
 
 </div>
 
@@ -127,7 +127,7 @@ title: "2021 年春季学期线性代数 B1 期中试卷及参考解答"
 2x_1 - x_2 + x_3 + x_4 = 1, \\
 x_1 + 2x_2 - x_3 + 4x_4 = 2, \\
 x_1 + 7x_2 - 4x_3 + 11x_4 = \lambda
-\end{cases}</span> 有解，并求处（原文如此）它的通解．（12分）</p>
+\end{cases}</span> 有解，并求出它的通解．（12分）</p>
 <p><strong>【解答】</strong> 对增广系数矩阵做初等变换： <span class="tex-math tex-display">\begin{pmatrix}
 2 &amp; -1 &amp; 1 &amp; 1 &amp; 1 \\
 1 &amp; 2 &amp; -1 &amp; 4 &amp; 2 \\
@@ -149,9 +149,7 @@ x_1 + 7x_2 - 4x_3 + 11x_4 = \lambda
 x_1 + 2x_2 - x_3 + 4x_4 = 2.
 \end{cases}</span> 解得其通解为 <span class="tex-math tex-display">x = \begin{pmatrix} \frac{4}{5} \\ \frac{3}{5} \\ 0 \\ 0 \end{pmatrix}
 + t_1 \begin{pmatrix} \frac{3}{5} \\ -\frac{1}{5} \\ 1 \\ 0 \end{pmatrix}
-+ t_2 \begin{pmatrix} -\frac{7}{5} \\ -\frac{6}{5} \\ 0 \\ 1 \end{pmatrix}</span> （原文如此，由方程组解得两个齐次解向量前两分量次序有误，应为 <span class="tex-math">x = \begin{pmatrix} \frac{4}{5} \\ \frac{3}{5} \\ 0 \\ 0 \end{pmatrix}
-+ t_1 \begin{pmatrix} -\frac{1}{5} \\ \frac{3}{5} \\ 1 \\ 0 \end{pmatrix}
-+ t_2 \begin{pmatrix} -\frac{6}{5} \\ -\frac{7}{5} \\ 0 \\ 1 \end{pmatrix}</span>，<span class="tex-math">t_1, t_2 \in \mathbb{R}</span>）．</p>
++ t_2 \begin{pmatrix} -\frac{7}{5} \\ -\frac{6}{5} \\ 0 \\ 1 \end{pmatrix}</span> <span class="exam-errata">（勘误：由方程组解得两个齐次解向量前两分量次序有误，应为 <span class="tex-math">x = \begin{pmatrix} \frac{4}{5} \\ \frac{3}{5} \\ 0 \\ 0 \end{pmatrix} + t_1 \begin{pmatrix} -\frac{1}{5} \\ \frac{3}{5} \\ 1 \\ 0 \end{pmatrix} + t_2 \begin{pmatrix} -\frac{6}{5} \\ -\frac{7}{5} \\ 0 \\ 1 \end{pmatrix}</span>，<span class="tex-math">t_1, t_2 \in \mathbb{R}</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -162,9 +160,9 @@ x_1 + 2x_2 - x_3 + 4x_4 = 2.
 1 &amp; 1 &amp; \cdots &amp; 1 + a
 \end{pmatrix},</span> 其中 <span class="tex-math">a &gt; 0</span>，求 <span class="tex-math">\det A</span> 及 <span class="tex-math">A^{-1}</span>．（14分）</p>
 <p><strong>【解答】</strong> 记 <span class="tex-math tex-display">\alpha = \begin{pmatrix} 1 \\ 1 \\ 1 \\ \vdots \\ 1 \end{pmatrix}, \qquad
-\beta = \begin{pmatrix} 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \end{pmatrix},</span> 则 <span class="tex-math">J</span> 可逆（原文如此，此处 <span class="tex-math">J</span> 未定义，应指 <span class="tex-math">A</span> 可逆）且 <span class="tex-math">A = aI + \alpha\beta</span>．下面证明两个引理．</p>
+\beta = \begin{pmatrix} 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \end{pmatrix},</span> 则 <span class="tex-math">J</span> 可逆<span class="exam-errata">（勘误：此处 <span class="tex-math">J</span> 未定义，应指 <span class="tex-math">A</span> 可逆）</span>且 <span class="tex-math">A = aI + \alpha\beta</span>．下面证明两个引理．</p>
 <p><strong>引理 1．</strong> 设 <span class="tex-math">A \in F^{m\times n}, B \in F^{n\times m}</span>，则 <span class="tex-math tex-display">\det(I_m - AB) = \det(I_n - BA).</span></p>
-<p><strong>引理 2．</strong> 设 <span class="tex-math">A \in F^{m\times n}, B \in F^{n\times m}</span>，则 <span class="tex-math">I_n - AB</span> 可逆当且仅当 <span class="tex-math">I_m - BA</span> 可逆（原文如此，下标应为 <span class="tex-math">I_m - AB</span> 与 <span class="tex-math">I_n - BA</span>），且 <span class="tex-math tex-display">(I_m - AB)^{-1} = I_m + A(I_n - BA)^{-1}B.</span></p>
+<p><strong>引理 2．</strong> 设 <span class="tex-math">A \in F^{m\times n}, B \in F^{n\times m}</span>，则 <span class="tex-math">I_n - AB</span> 可逆当且仅当 <span class="tex-math">I_m - BA</span> 可逆<span class="exam-errata">（勘误：下标应为 <span class="tex-math">I_m - AB</span> 与 <span class="tex-math">I_n - BA</span>）</span>，且 <span class="tex-math tex-display">(I_m - AB)^{-1} = I_m + A(I_n - BA)^{-1}B.</span></p>
 <p><em>引理 1 的证明：</em> 对分块矩阵 <span class="tex-math">\begin{pmatrix} I_n &amp; 0 \\ 0 &amp; I_m - AB \end{pmatrix}</span> 做初等变换得到 <span class="tex-math tex-display">\begin{pmatrix} I_n &amp; -B \\ 0 &amp; I_m \end{pmatrix}
 \begin{pmatrix} I_n &amp; 0 \\ A &amp; I_m \end{pmatrix}
 \begin{pmatrix} I_n &amp; 0 \\ 0 &amp; I_m - AB \end{pmatrix}

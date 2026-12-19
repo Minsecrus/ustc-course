@@ -85,7 +85,7 @@ x(0) = -5,\quad y(0) = 6.
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>求幂级数（原文如此） <span class="tex-math">\displaystyle \sum_{n=1}^{\infty} \frac{\sin nt}{n!}</span> 的和函数。（7分）</p>
+<p>求幂级数<span class="exam-errata">（勘误：该级数为三角级数，非幂级数）</span> <span class="tex-math">\displaystyle \sum_{n=1}^{\infty} \frac{\sin nt}{n!}</span> 的和函数。（7分）</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

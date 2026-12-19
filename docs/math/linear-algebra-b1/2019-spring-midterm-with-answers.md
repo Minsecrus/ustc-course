@@ -6,7 +6,7 @@ title: "2019 年春季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2019-spring-midterm) / [答案](/math/linear-algebra-b1/2019-spring-midterm-answers) / **试题+答案** · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-midterm/2019-spring-midterm.tex)
+[试题](/math/linear-algebra-b1/2019-spring-midterm) / [答案](/math/linear-algebra-b1/2019-spring-midterm-answers) / **试题+答案** · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-spring-midterm/2019-spring-midterm.tex)
 
 </div>
 
@@ -138,12 +138,11 @@ x_1 + x_2 + \lambda x_3 = -2,
 1 &amp; \lambda &amp; a &amp; -2 \\
 1 &amp; 1 &amp; \lambda &amp; -2
 \end{pmatrix}
-\quad\text{（原文如此，$(2,3)$ 元应为 $1$）}
 \to \begin{pmatrix}
 0 &amp; 1 - \lambda &amp; 1 - \lambda^2 &amp; 3\lambda - 3 \\
 0 &amp; \lambda - 1 &amp; 1 - \lambda &amp; 0 \\
 1 &amp; 1 &amp; \lambda &amp; -2
-\end{pmatrix}.</span></p>
+\end{pmatrix}.</span> <span class="exam-errata">（勘误：上式第一个矩阵的 <span class="tex-math">(2,3)</span> 元 <span class="tex-math">a</span> 应为 <span class="tex-math">1</span>）</span></p>
 <dl class="exam-list">
 <dt><span>(a)</span></dt>
 <dd>
@@ -151,8 +150,7 @@ x_1 + x_2 + \lambda x_3 = -2,
 0 &amp; 0 &amp; 0 &amp; 0 \\
 0 &amp; 0 &amp; 0 &amp; 0 \\
 1 &amp; 1 &amp; 1 &amp; -1
-\end{pmatrix}
-\quad\text{（原文如此，$(3,4)$ 元应为 $-2$）},</span> 所以原方程组有无穷多组解（原参考解答未给出 <span class="tex-math">\lambda = 1</span> 时的通解）．</p>
+\end{pmatrix},</span> <span class="exam-errata">（勘误：上式矩阵的 <span class="tex-math">(3,4)</span> 元 <span class="tex-math">-1</span> 应为 <span class="tex-math">-2</span>）</span> 所以原方程组有无穷多组解（原参考解答未给出 <span class="tex-math">\lambda = 1</span> 时的通解）．</p>
 </dd>
 <dt><span>(b)</span></dt>
 <dd>
@@ -165,7 +163,7 @@ x_1 + x_2 + \lambda x_3 = -2,
 0 &amp; 0 &amp; 2 + \lambda &amp; -3 \\
 0 &amp; -1 &amp; 1 &amp; 0 \\
 1 &amp; 1 &amp; \lambda &amp; -2
-\end{pmatrix}.</span> 不难发现，<span class="tex-math">\lambda = -2</span> 时，方程的第一行就是 <span class="tex-math">0 = -3</span>，矛盾，此时方程组无解．当 <span class="tex-math">\lambda \neq -2</span> 时，直接解方程组得到 <span class="tex-math">x_1 = \frac{-3}{2 + \lambda}</span>，<span class="tex-math">x_2 = \frac{-3}{2 + \lambda}</span>，<span class="tex-math">x_3 = \frac{\lambda - 1}{\lambda + 2}</span>（原文如此，应为 <span class="tex-math">x_1 = \frac{\lambda - 1}{\lambda + 2}</span>，<span class="tex-math">x_2 = x_3 = \frac{-3}{\lambda + 2}</span>），此时方程组有唯一解．</p>
+\end{pmatrix}.</span> 不难发现，<span class="tex-math">\lambda = -2</span> 时，方程的第一行就是 <span class="tex-math">0 = -3</span>，矛盾，此时方程组无解．当 <span class="tex-math">\lambda \neq -2</span> 时，直接解方程组得到 <span class="tex-math">x_1 = \frac{-3}{2 + \lambda}</span>，<span class="tex-math">x_2 = \frac{-3}{2 + \lambda}</span>，<span class="tex-math">x_3 = \frac{\lambda - 1}{\lambda + 2}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">x_1 = \frac{\lambda - 1}{\lambda + 2}</span>，<span class="tex-math">x_2 = x_3 = \frac{-3}{\lambda + 2}</span>）</span>，此时方程组有唯一解．</p>
 </dd>
 </dl>
 </dd>

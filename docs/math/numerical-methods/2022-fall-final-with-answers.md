@@ -6,7 +6,7 @@ title: "2022 年秋季学期计算方法期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2022-fall-final) / [答案](/math/numerical-methods/2022-fall-final-answers) / **试题+答案** · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2022-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2022-fall-final/2022-fall-final.tex)
+[试题](/math/numerical-methods/2022-fall-final) / [答案](/math/numerical-methods/2022-fall-final-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2022-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2022-fall-final/2022-fall-final.tex)
 
 </div>
 
@@ -95,7 +95,7 @@ x_1+x_2+3x_3&amp;=-1\\
 <p>（2） 设 <span class="tex-math">A=(a_{ij})\in R^{n\times n}</span> 是<u>严格对角占优矩阵</u>，即 <span class="tex-math">A</span> 满足 <span class="tex-math tex-display">|a_{kk}|&gt;\sum_{j=1,j\ne k}^{n}|a_{jk}|,\quad k=1,2,\cdots,n,</span> 证明：对 <span class="tex-math">Ax=b</span> 用 Gauss 顺序消元法得到的上三角阵方程组与用 Gauss 列主元消元法得到的上三角阵方程组是完全相同的。</p>
 <p><strong>【解答】</strong> <strong>分析：</strong>本题的关键是注意到对 <span class="tex-math">A</span> 进行一步 Gauss 消去后剩下待处理的 <span class="tex-math">(n-1)\times(n-1)</span> 矩阵仍为严格列对角占优，这自然也保证了每步 Gauss 消去需要寻找的“列主元”就是对角线上的元素，于是归纳法保证了原结论成立，另外有一个去年考试很多同学犯的错误是只证明了对 <span class="tex-math">A</span> 的第一列进行一步 Gauss 消去后第二列仍满足严格对角占优，并没有点出剩下待处理的 <span class="tex-math">(n-1)\times(n-1)</span> 矩阵是严格列对角占优（虽然它们之间只差了一个“依此类推”），这样归纳法实际上是进行不下去的。</p>
 <p><strong>证明：</strong>首先证明一个引理：若 <span class="tex-math">A</span> 严格列对角占优，则对 <span class="tex-math">A</span> 进行一步 Gauss 消去后剩下待处理的 <span class="tex-math">(n-1)\times(n-1)</span> 矩阵仍为严格列对角占优。</p>
-<p>设 <span class="tex-math">A=A^{(0)}=(a_{ij}^{(0)})_{i,j=1}^n</span>，一步 Gauss 消去后得到的矩阵为 <span class="tex-math">A^{(1)}=(a_{ij}^{(1)})_{i,j=1}^n</span>，则我们需要证明 <span class="tex-math">\forall i=2,3,\cdots,n</span>，有 <span class="tex-math">|a_{jj}^{(1)}|&gt;\sum_{i=2,i\ne j}^n|a_{ij}((1)|</span>（原文如此），事实上， <span class="tex-math tex-display">\begin{align*}
+<p>设 <span class="tex-math">A=A^{(0)}=(a_{ij}^{(0)})_{i,j=1}^n</span>，一步 Gauss 消去后得到的矩阵为 <span class="tex-math">A^{(1)}=(a_{ij}^{(1)})_{i,j=1}^n</span>，则我们需要证明 <span class="tex-math">\forall i=2,3,\cdots,n</span>，有 <span class="tex-math">|a_{jj}^{(1)}|&gt;\sum_{i=2,i\ne j}^n|a_{ij}^{(1)}|</span>，事实上， <span class="tex-math tex-display">\begin{align*}
 &amp;|a_{jj}^{(1)}|&gt;\sum_{i=2,i\ne j}^{n}|a_{ij}^{(1)}|\\
 \Leftrightarrow{}&amp;\Bigl|a_{jj}^{(0)}-a_{1j}^{(0)}\frac{a_{j1}^{(0)}}{a_{11}^{(0)}}\Bigr|&gt;\sum_{i=2,i\ne j}^{n}\Bigl|a_{ij}^{(0)}-a_{1j}^{(0)}\frac{a_{i1}^{(0)}}{a_{11}^{(0)}}\Bigr|\\
 \Leftarrow{}&amp;|a_{jj}^{(0)}|-\Bigl|a_{1j}^{(0)}\frac{a_{j1}^{(0)}}{a_{11}^{(0)}}\Bigr|&gt;\sum_{i=2,i\ne j}^{n}\Bigl(|a_{ij}^{(0)}|+\Bigl|a_{1j}^{(0)}\frac{a_{i1}^{(0)}}{a_{11}^{(0)}}\Bigr|\Bigr)\\

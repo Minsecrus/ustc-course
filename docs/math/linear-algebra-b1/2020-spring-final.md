@@ -6,7 +6,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2020-spring-final-answers) / [试题+答案](/math/linear-algebra-b1/2020-spring-final-with-answers) · [下载 PDF（57 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-spring-final/2020-spring-final.tex)
+**试题** / [答案](/math/linear-algebra-b1/2020-spring-final-answers) / [试题+答案](/math/linear-algebra-b1/2020-spring-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -55,7 +55,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p><span class="tex-math">\forall \alpha \in \mathbb{R}</span>（原文如此），方阵 <span class="tex-math">\begin{pmatrix} 1 &amp; a \\ 0 &amp; 1 \end{pmatrix}</span> 与 <span class="tex-math">\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}</span> 相似。</p>
+<p><span class="tex-math">\forall \alpha \in \mathbb{R}</span><span class="exam-errata">（勘误：此处 <span class="tex-math">\alpha</span> 应为 <span class="tex-math">a</span>）</span>，方阵 <span class="tex-math">\begin{pmatrix} 1 &amp; a \\ 0 &amp; 1 \end{pmatrix}</span> 与 <span class="tex-math">\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}</span> 相似。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -63,7 +63,7 @@ title: "2020 年春季学期线性代数 B1 期末试卷"
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p>记 <span class="tex-math">V</span> 是所有 <span class="tex-math">3</span> 阶实方阵全体构成的集合，它在记作（原文如此）加法和数乘下构成一个 <span class="tex-math">9</span> 维实线性空间，那么 <span class="tex-math">V</span> 中对称方阵全体构成它的一个 <span class="tex-math">6</span> 维子空间。</p>
+<p>记 <span class="tex-math">V</span> 是所有 <span class="tex-math">3</span> 阶实方阵全体构成的集合，它在记作<span class="exam-errata">（勘误：疑为“矩阵”或“普通”）</span>加法和数乘下构成一个 <span class="tex-math">9</span> 维实线性空间，那么 <span class="tex-math">V</span> 中对称方阵全体构成它的一个 <span class="tex-math">6</span> 维子空间。</p>
 </dd>
 </dl>
 </div>

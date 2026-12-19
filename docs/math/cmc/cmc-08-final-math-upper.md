@@ -6,7 +6,7 @@ title: "第 8 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-08-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-08-final-math-upper-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-math-upper/cmc-08-final-math-upper.tex)
+**试题** / [答案](/math/cmc/cmc-08-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-08-final-math-upper-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-math-upper/cmc-08-final-math-upper.tex)
 
 </div>
 
@@ -39,7 +39,7 @@ title: "第 8 届全国大学生数学竞赛决赛（数学类高年级组）试
 </dd>
 <dt><span>(4)</span></dt>
 <dd>
-<p>记两个特征值为 1，2 的 2 阶实对称矩阵的全体为 <span class="tex-math">\Gamma</span>. <span class="tex-math">\forall A\in\Gamma</span>，<span class="tex-math">a_{12}</span>（原文如此）表示 <span class="tex-math">A</span> 的 <span class="tex-math">(2,1)</span> 位置元素，则集合 <span class="tex-math">\bigcup\limits_{A\in\Gamma}\{a_{21}\}</span> 的最小元等于<span class="blank"></span>.</p>
+<p>记两个特征值为 1，2 的 2 阶实对称矩阵的全体为 <span class="tex-math">\Gamma</span>. <span class="tex-math">\forall A\in\Gamma</span>，<span class="tex-math">a_{12}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">a_{21}</span>）</span>表示 <span class="tex-math">A</span> 的 <span class="tex-math">(2,1)</span> 位置元素，则集合 <span class="tex-math">\bigcup\limits_{A\in\Gamma}\{a_{21}\}</span> 的最小元等于<span class="blank"></span>.</p>
 </dd>
 </dl>
 </div>

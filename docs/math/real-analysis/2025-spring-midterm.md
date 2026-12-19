@@ -6,7 +6,7 @@ title: "2025 年春季学期实分析期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-midterm/2025-spring-midterm.tex)
+[下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-midterm/2025-spring-midterm.tex)
 
 </div>
 
@@ -21,7 +21,7 @@ title: "2025 年春季学期实分析期中试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>求证：<span class="tex-math">f</span> 可测且集合 <span class="tex-math">\{f &gt; 0\}</span> 可测 <span class="tex-math">\Rightarrow f</span> 可测（原文如此）</p>
+<p>求证：<span class="tex-math">f</span> 可测且集合 <span class="tex-math">\{f &gt; 0\}</span> 可测 <span class="tex-math">\Rightarrow f</span> 可测<span class="exam-errata">（勘误：原题假设与结论重复，疑有误印）</span></p>
 </dd>
 </dl>
 </dd>

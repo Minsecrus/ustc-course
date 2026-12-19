@@ -6,7 +6,7 @@ title: "2022 年春季学期实用随机过程期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/applied-stochastic-processes-stat/2022-spring-final-answers) / [试题+答案](/math/applied-stochastic-processes-stat/2022-spring-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2022-spring-final/2022-spring-final.tex)
+**试题** / [答案](/math/applied-stochastic-processes-stat/2022-spring-final-answers) / [试题+答案](/math/applied-stochastic-processes-stat/2022-spring-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2022-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2022-spring-final/2022-spring-final.tex)
 
 </div>
 
@@ -84,7 +84,7 @@ title: "2022 年春季学期实用随机过程期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p><span>（注：原扫描件中缺少第 4 题，本题据参考解答合集补全。）</span></p>
+<p><span class="exam-note">（注：原扫描件中缺少第 4 题，本题据参考解答合集补全。）</span></p>
 <p>（第 1 小题 10 分，第 2 小题 6 分，总 16 分）考虑分别具有参数 <span class="tex-math">\lambda_i, \mu_i</span> 的两个 <span class="tex-math">M/M/1</span> 系统，其中 <span class="tex-math">\lambda_i</span> 为顾客到达率，<span class="tex-math">\mu_i</span> 为服务率，<span class="tex-math">\lambda_i &lt; \mu_i</span>，<span class="tex-math">i = 1, 2</span>。假设它们共享同一个有限容量 <span class="tex-math">N</span> 的等待室，即当等待室满员时，所有潜在的到达者不管到哪一个队列都离开而消失。</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>

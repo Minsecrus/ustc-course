@@ -6,7 +6,7 @@ title: "2017 年春季学期信号与系统期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/signals-and-systems/2017-spring-midterm) / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / **试题+答案** · [下载 PDF（120 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
+[试题](/cs/signals-and-systems/2017-spring-midterm) / [答案](/cs/signals-and-systems/2017-spring-midterm-answers) / **试题+答案** · [下载 PDF（125 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2017-spring-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2017-spring-midterm/2017-spring-midterm.tex)
 
 </div>
 
@@ -37,13 +37,13 @@ title: "2017 年春季学期信号与系统期中试卷及参考解答"
 <dt><span>3、</span></dt>
 <dd>
 <p>对于以输入输出关系 <span class="tex-math">y(t)=e^{-2t}\displaystyle\int_{t-2}^{t}(e^{\tau})^2x(\tau)d\tau</span> 描述的系统，判断系统的记忆性、线性、时不变性、因果性、稳定性以及可逆性，如果系统是可逆的，试求它的逆系统的单位冲激响应。</p>
-<p><strong>【解答】</strong> （注：原答案所印题干中积分下限为 <span class="tex-math">-\infty</span>，以下印刷解答按此作答；红笔将下限改为 <span class="tex-math">t-2</span>，并补充了相应解答，见后。）</p>
+<p><strong>【解答】</strong> <span class="exam-note">（注：原答案所印题干中积分下限为 <span class="tex-math">-\infty</span>，以下印刷解答按此作答；红笔将下限改为 <span class="tex-math">t-2</span>，并补充了相应解答，见后）</span></p>
 <p>该输入输出关系可以表示为 <span class="tex-math">y(t)=x(t)*h(t)</span>，其中 <span class="tex-math">h(t)=e^{-2t}u(t)</span>，据此可以判断系统是有记忆的、线性的，时不变的，因果的、稳定的、可逆的。（各 1 分；原印“各 0.5 分，共 3 分”，手写将 0.5 改为 1）</p>
 <p>其逆系统单位冲激响应 <span class="tex-math">h_I(t)</span> 满足关系：<span class="tex-math">h_I(t)*h(t)=\delta(t)</span>。对 <span class="tex-math">h(t)</span> 做微分运算： <span class="tex-math tex-display">\frac{d}{dt}h(t)=\frac{d}{dt}\left(e^{-2t}u(t)\right)=\left(\frac{d}{dt}e^{-2t}\right)u(t)+e^{-2t}\frac{d}{dt}u(t)=-2e^{-2t}u(t)+\delta(t)</span> <span class="tex-math">h'(t)+2h(t)=\delta(t)</span>，那么 <span class="tex-math">h_I(t)=\delta'(t)+2\delta(t)</span>。（原印“3 分”，已被划去）</p>
-<p><strong>手写批注（积分下限为 <span class="tex-math">t-2</span> 时）：</strong><span class="tex-math">h(t)=e^{-2t}[u(t)-u(t-2)]</span>（其右侧另有一段被涂改、超出页边的手写式“<span class="tex-math">-e^{-2(t\,\cdots)}u(t-\cdots)</span>”，<span style="color: red">[原卷字迹不清]</span>）， <span class="tex-math tex-display">\begin{cases}
-h_1(t)+e^{-4}h_1(t-2)=\delta'(t)+2\delta(t)\quad\text{（原文如此，按推导应为“$-$”）}\\[2pt]
+<p><strong>手写批注（积分下限为 <span class="tex-math">t-2</span> 时）：</strong><span class="tex-math">h(t)=e^{-2t}[u(t)-u(t-2)]</span>（其右侧另有一段被涂改、超出页边的手写式“<span class="tex-math">-e^{-2(t\,\cdots)}u(t-\cdots)</span>”，<span class="exam-illegible">[原卷字迹不清]</span>）， <span class="tex-math tex-display">\begin{cases}
+h_1(t)+e^{-4}h_1(t-2)=\delta'(t)+2\delta(t)\\[2pt]
 h_1(t)=\displaystyle\sum_{k=0}^{+\infty}e^{-4k}\big(2\delta(t-2k)+\delta'(t-2k)\big)
-\end{cases}</span></p>
+\end{cases}</span> <span class="exam-errata">（勘误：上式第一行左端“<span class="tex-math">+</span>”按推导应为“<span class="tex-math">-</span>”）</span></p>
 <p><strong>补充解答：</strong> <span class="tex-math tex-display">\begin{aligned}
 &amp;2h(t)+h'(t)=\delta(t)-e^{-4}\delta(t-2)\\
 \Rightarrow\ &amp;\sum_{k=0}^{+\infty}e^{-4k}[2h(t-2k)+h'(t-2k)]=\delta(t)\\
@@ -56,7 +56,7 @@ h_1(t)=\displaystyle\sum_{k=0}^{+\infty}e^{-4k}\big(2\delta(t-2k)+\delta'(t-2k)\
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2017-spring-midterm-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>
-<p><strong>【解答】</strong> <span class="tex-math">y(t)=R_{xf}(t)=\displaystyle\int_{-\infty}^{\infty}x(\tau)f^*(\tau-t)d\tau=x(t)*f^*(-t)</span>，那么图 1.5（原文如此）所示系统是 LTI 系统，它的单位冲激响应 <span class="tex-math">h(t)=f^*(-t)</span>。（2分）</p>
+<p><strong>【解答】</strong> <span class="tex-math">y(t)=R_{xf}(t)=\displaystyle\int_{-\infty}^{\infty}x(\tau)f^*(\tau-t)d\tau=x(t)*f^*(-t)</span>，那么图 1.5<span class="exam-errata">（勘误：应为“图 1.4”）</span>所示系统是 LTI 系统，它的单位冲激响应 <span class="tex-math">h(t)=f^*(-t)</span>。（2分）</p>
 <p>系统具有线性、时不变性。（1分）</p>
 <p>系统的有记忆性、因果性、稳定性要根据 <span class="tex-math">h(t)</span> 来判断，即：</p>
 <p>如果 <span class="tex-math">h(t)=0,\ t\neq0</span>，那么系统具有无记忆性。（1分）</p>

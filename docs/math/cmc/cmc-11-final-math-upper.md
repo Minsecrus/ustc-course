@@ -6,7 +6,7 @@ title: "第 11 届全国大学生数学竞赛决赛（数学类高年级组）�
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-11-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-11-final-math-upper-with-answers) · [下载 PDF（78 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-final-math-upper/cmc-11-final-math-upper.tex)
+**试题** / [答案](/math/cmc/cmc-11-final-math-upper-answers) / [试题+答案](/math/cmc/cmc-11-final-math-upper-with-answers) · [下载 PDF（81 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-11-final-math-upper.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-11-final-math-upper/cmc-11-final-math-upper.tex)
 
 </div>
 
@@ -70,7 +70,7 @@ title: "第 11 届全国大学生数学竞赛决赛（数学类高年级组）�
 ## 六、（本题 10 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">f(z)</span> 在 <span class="tex-math">|z|\le R\ (R&gt;0)</span> 内解析且满足 <span class="tex-math tex-display">|f(z)|\le M\ (M&gt;0),\quad f(0)\ne0.</span> 证明：<span class="tex-math">F(z)</span>（原文如此）在圆 <span class="tex-math">|z|\le\dfrac{R}{3}</span> 内零点个数（零点的重数计算在内）不超过 <span class="tex-math">\dfrac{1}{\ln2}\ln\dfrac{M}{|f(0)|}</span>.</p>
+<p>设 <span class="tex-math">f(z)</span> 在 <span class="tex-math">|z|\le R\ (R&gt;0)</span> 内解析且满足 <span class="tex-math tex-display">|f(z)|\le M\ (M&gt;0),\quad f(0)\ne0.</span> 证明：<span class="tex-math">F(z)</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">F(z)</span>，应为 <span class="tex-math">f(z)</span>）</span>在圆 <span class="tex-math">|z|\le\dfrac{R}{3}</span> 内零点个数（零点的重数计算在内）不超过 <span class="tex-math">\dfrac{1}{\ln2}\ln\dfrac{M}{|f(0)|}</span>.</p>
 </div>
 
 ## 七、（本题 10 分）

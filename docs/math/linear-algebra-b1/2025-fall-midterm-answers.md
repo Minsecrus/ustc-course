@@ -6,7 +6,7 @@ title: "2025 年秋季学期线性代数 B1 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2025-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2025-fall-midterm-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2025-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2025-fall-midterm/2025-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2025-fall-midterm) / **答案** / [试题+答案](/math/linear-algebra-b1/2025-fall-midterm-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2025-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2025-fall-midterm/2025-fall-midterm.tex)
 
 </div>
 
@@ -61,7 +61,7 @@ title: "2025 年秋季学期线性代数 B1 期中试卷参考解答"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>正确. 理由这里给出关键点供参考. 例如， <span class="tex-math tex-display">\alpha_1 = \frac{1}{2}(\alpha_1 - \alpha_2) + \frac{1}{2}(\alpha_2 - \alpha_3) + \frac{1}{2}(\alpha_3 - \alpha_4) + \frac{1}{2}(\alpha_4 - \alpha_5) + \frac{1}{2}(\alpha_5 - \alpha_6) + \frac{1}{2}(\alpha_6 + \alpha_1).</span> 而 <span class="tex-math">\alpha_2 = \alpha_1 - (\alpha_1 - \alpha_2)</span>，再将上式带入（原文如此）替换第一个 <span class="tex-math">\alpha_1</span>. 其他都可依次类似得到.</p>
+<p>正确. 理由这里给出关键点供参考. 例如， <span class="tex-math tex-display">\alpha_1 = \frac{1}{2}(\alpha_1 - \alpha_2) + \frac{1}{2}(\alpha_2 - \alpha_3) + \frac{1}{2}(\alpha_3 - \alpha_4) + \frac{1}{2}(\alpha_4 - \alpha_5) + \frac{1}{2}(\alpha_5 - \alpha_6) + \frac{1}{2}(\alpha_6 + \alpha_1).</span> 而 <span class="tex-math">\alpha_2 = \alpha_1 - (\alpha_1 - \alpha_2)</span>，再将上式代入替换第一个 <span class="tex-math">\alpha_1</span>. 其他都可依次类似得到.</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -139,7 +139,7 @@ cb_{41} &amp; cb_{42} + db_{41} &amp; b_{43} &amp; b_{44}
 <p>下证：向量组 <span class="tex-math">\beta, A\beta, A^2\beta, A^3\beta, A^4\beta, A^5\beta</span> 线性无关.</p>
 <p>假设 <span class="tex-math">k_0 \beta + k_1 A\beta + k_2 A^2\beta + k_3 A^3\beta + k_4 A^4\beta + k_5 A^5\beta = \mathbf{0}</span> (1).</p>
 <p>注意到当 <span class="tex-math">m \geqslant 6</span> 时总有 <span class="tex-math">A^m \beta = \mathbf{0}</span>. 上面 (1) 式两边左边乘以矩阵 <span class="tex-math">A^5</span>，得 <span class="tex-math">k_0 A^5 \beta = \mathbf{0}</span>. 而 <span class="tex-math">A^5 \beta \neq \mathbf{0}</span>，从而 <span class="tex-math">k_0 = 0</span>.</p>
-<p>带入（原文如此）<span class="tex-math">k_0 = 0</span>，于是 (1) 式变成 <span class="tex-math">k_1 A\beta + k_2 A^2\beta + k_3 A^3\beta + k_4 A^4\beta + k_5 A^5\beta = \mathbf{0}</span> (2).</p>
+<p>代入 <span class="tex-math">k_0 = 0</span>，于是 (1) 式变成 <span class="tex-math">k_1 A\beta + k_2 A^2\beta + k_3 A^3\beta + k_4 A^4\beta + k_5 A^5\beta = \mathbf{0}</span> (2).</p>
 <p>上面 (2) 式两边左边乘以矩阵 <span class="tex-math">A^4</span>，同理可得 <span class="tex-math">k_1 = 0</span>. 依次同理类似操作可得 <span class="tex-math">k_2 = k_3 = k_4 = k_5 = 0</span>.</p>
 <p>因此，向量组 <span class="tex-math">\beta, A\beta, A^2\beta, A^3\beta, A^4\beta, A^5\beta</span> 线性无关. 从而 <span class="tex-math">\operatorname{rank}(S) = 6</span>.</p>
 </div>

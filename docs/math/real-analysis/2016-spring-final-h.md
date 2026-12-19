@@ -6,7 +6,7 @@ title: "2016 年春季学期实分析（H）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/real-analysis/2016-spring-final-h-answers) / [试题+答案](/math/real-analysis/2016-spring-final-h-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2016-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2016-spring-final-h/2016-spring-final-h.tex)
+**试题** / [答案](/math/real-analysis/2016-spring-final-h-answers) / [试题+答案](/math/real-analysis/2016-spring-final-h-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2016-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2016-spring-final-h/2016-spring-final-h.tex)
 
 </div>
 
@@ -44,7 +44,7 @@ title: "2016 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>证明：上式取等号当且仅当 <span class="tex-math">f</span>（原文如此）绝对连续。</p>
+<p>证明：上式取等号当且仅当 <span class="tex-math">f</span><span class="exam-errata">（勘误：应为 <span class="tex-math">F</span>）</span> 绝对连续。</p>
 </dd>
 </dl>
 </dd>
@@ -65,7 +65,7 @@ title: "2016 年春季学期实分析（H）期末试卷"
 <p><span class="tex-math">\forall t \in [0, 1]</span>，<span class="tex-math">\int_{(0,1)} \partial_t f(x, t)\,\mathrm{d}x \le 0</span>。</p>
 </dd>
 </dl>
-<p>请严格证明：<span class="tex-math">\forall t \in (0, 1]</span>，<span class="tex-math">\int_{(0,1]} f(x, t)\,\mathrm{d}x \le 0</span>（原文如此）。</p>
+<p>请严格证明：<span class="tex-math">\forall t \in (0, 1]</span>，<span class="tex-math">\int_{(0,1]} f(x, t)\,\mathrm{d}x \le 0</span><span class="exam-errata">（勘误：积分域应为 <span class="tex-math">(0,1)</span>）</span>。</p>
 </dd>
 <dt><span>6.</span></dt>
 <dd>

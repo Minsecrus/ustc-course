@@ -6,12 +6,12 @@ title: "2020 年秋季学期计算机网络期末试卷（信息学院，回忆�
 
 <div class="exam-links">
 
-[下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-info/2020-fall-final-info.tex)
+[下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2020-fall-final-info.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2020-fall-final-info/2020-fall-final-info.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<p>（注：此试卷适用于信息学院自底向上的课程；填空题的题干有删减，但保留了关键信息；选择题因为选项太长，有些只有题干没有选项，请当成填空题）</p>
+<p><span class="exam-note">（注：此试卷适用于信息学院自底向上的课程；填空题的题干有删减，但保留了关键信息；选择题因为选项太长，有些只有题干没有选项，请当成填空题）</span></p>
 </div>
 
 ## 一、填空题（每空 1 分，一共 20 分）
@@ -193,7 +193,7 @@ title: "2020 年秋季学期计算机网络期末试卷（信息学院，回忆�
 <tbody>
 <tr>
 <td style="text-align: left;">A、IPSec 是传输层协议</td>
-<td style="text-align: left;">B、IPSes（原文如此）是网络层协议</td>
+<td style="text-align: left;">B、IPSec 是网络层协议</td>
 </tr>
 <tr>
 <td style="text-align: left;">C、3DES 是对称加密算法</td>
@@ -325,7 +325,7 @@ title: "2020 年秋季学期计算机网络期末试卷（信息学院，回忆�
 <p>（10 分）如下图的网络，H 是主机，N 是域名服务器，W 是 WWW 服务器，地址为 www.ustc.edu.cn。R1 和 R2 是路由器。</p>
 <p>（1）配置 R1 和 R2 的 e0 及其 N 的 IP 地址；</p>
 <p>（2）根据（1）配置 H 的路由表；</p>
-<p>（3）在 H 的浏览器中输入 http://www.utstc.edu.cn（原文如此）后，为了让数据包能够到达 H 的下一跳，H 除了要配置路由表外，还要配置什么（写出具体的参数）？H 要执行什么操作？</p>
+<p>（3）在 H 的浏览器中输入 http://www.utstc.edu.cn<span class="exam-errata">（勘误：疑为 http://www.ustc.edu.cn）</span>后，为了让数据包能够到达 H 的下一跳，H 除了要配置路由表外，还要配置什么（写出具体的参数）？H 要执行什么操作？</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/computer-networks/2020-fall-final-info-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 </div>

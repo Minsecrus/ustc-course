@@ -6,7 +6,7 @@ title: "第 3 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-03-final-nonmath) / [答案](/math/cmc/cmc-03-final-nonmath-answers) / **试题+答案** · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-nonmath/cmc-03-final-nonmath.tex)
+[试题](/math/cmc/cmc-03-final-nonmath) / [答案](/math/cmc/cmc-03-final-nonmath-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-03-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-03-final-nonmath/cmc-03-final-nonmath.tex)
 
 </div>
 
@@ -84,7 +84,7 @@ S&amp;=\iint\limits_{x^2+y^2\le a^2}\left(\sqrt{1+\frac{4x^2}{a^2}+\frac{4y^2}{a
 ## 四、（本题共 16 分，第 1 小题 6 分，第 2 小题 10 分）
 
 <div class="exam-body" v-pre>
-<p>设 <span class="tex-math">D</span> 为椭圆 <span class="tex-math">\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le a\ (a&gt;b&gt;0)</span>（原文如此），面密度为 <span class="tex-math">\rho</span> 的均质薄板；<span class="tex-math">l</span> 为通过椭圆焦点 <span class="tex-math">(-c,0)</span>（其中 <span class="tex-math">c^2=a^2-b^2</span>）垂直于薄板的旋转轴.</p>
+<p>设 <span class="tex-math">D</span> 为椭圆 <span class="tex-math">\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le a\ (a&gt;b&gt;0)</span><span class="exam-errata">（勘误：不等式右端应为 <span class="tex-math">1</span>）</span>，面密度为 <span class="tex-math">\rho</span> 的均质薄板；<span class="tex-math">l</span> 为通过椭圆焦点 <span class="tex-math">(-c,0)</span>（其中 <span class="tex-math">c^2=a^2-b^2</span>）垂直于薄板的旋转轴.</p>
 <p>（1）求薄板 <span class="tex-math">D</span> 绕 <span class="tex-math">l</span> 旋转的转动惯量 <span class="tex-math">J</span>；</p>
 <p><strong>【解答】</strong> （1） <span class="tex-math tex-display">\begin{aligned}
 J&amp;=\iint\limits_D\left((c+x)^2+y^2\right)\rho\,\mathrm{d}x\,\mathrm{d}y\\

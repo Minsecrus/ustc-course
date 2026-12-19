@@ -32,7 +32,7 @@ title: "电子电路期末试卷（回忆版，年份不详）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>运用外事（原文如此）电源法和开路电压、短路电流法求戴维南等效电路的电阻时，对原网络内部电源的处理是否相同？为什么？</p>
+<p>运用外施电源法和开路电压、短路电流法求戴维南等效电路的电阻时，对原网络内部电源的处理是否相同？为什么？</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -130,7 +130,7 @@ title: "电子电路期末试卷（回忆版，年份不详）"
 <dl class="exam-list">
 <dt><span>（1）</span></dt>
 <dd>
-<p>当 <span class="tex-math">c_1</span> <span class="tex-math">c_2</span> 之间接入负载电阻 <span class="tex-math">R_L = 5.6\,k\Omega</span>，且 <span class="tex-math">v_{i1} = 0.01\,V</span>，<span class="tex-math">v_{i2} = -0.01\,V</span> 时，求输出电阻（原文如此）<span class="tex-math">v_o</span> 的值。</p>
+<p>当 <span class="tex-math">c_1</span> <span class="tex-math">c_2</span> 之间接入负载电阻 <span class="tex-math">R_L = 5.6\,k\Omega</span>，且 <span class="tex-math">v_{i1} = 0.01\,V</span>，<span class="tex-math">v_{i2} = -0.01\,V</span> 时，求输出电阻<span class="exam-errata">（勘误：应为“输出电压”）</span><span class="tex-math">v_o</span> 的值。</p>
 </dd>
 <dt><span>（2）</span></dt>
 <dd>

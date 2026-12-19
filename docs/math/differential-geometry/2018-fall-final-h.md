@@ -6,7 +6,7 @@ title: "2018 年秋季学期微分几何（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2018-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2018-fall-final-h/2018-fall-final-h.tex)
+[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/differential-geometry/pdf/2018-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/differential-geometry/latex/2018-fall-final-h/2018-fall-final-h.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2018 年秋季学期微分几何（H）期末试卷"
 </dd>
 <dt><span>3、</span></dt>
 <dd>
-<p>（14 分）曲面 <span class="tex-math">\Sigma</span> 有第一基本形式 <span class="tex-math">\mathrm{I} = dx^2 + G(x, y)\,dy^2</span>，且 <span class="tex-math">G(O, y) = 1</span>（原文如此），<span class="tex-math">\partial_x G(0, y) = 0</span> 对任意 <span class="tex-math">y</span> 恒成立。若该曲面的 Gauss 曲率是正常数，求证：<span class="tex-math">\Sigma</span> 上每一条 <span class="tex-math">y</span>-线（即 <span class="tex-math">x</span> 为常数）具有常测地曲率。</p>
+<p>（14 分）曲面 <span class="tex-math">\Sigma</span> 有第一基本形式 <span class="tex-math">\mathrm{I} = dx^2 + G(x, y)\,dy^2</span>，且 <span class="tex-math">G(0, y) = 1</span>，<span class="tex-math">\partial_x G(0, y) = 0</span> 对任意 <span class="tex-math">y</span> 恒成立。若该曲面的 Gauss 曲率是正常数，求证：<span class="tex-math">\Sigma</span> 上每一条 <span class="tex-math">y</span>-线（即 <span class="tex-math">x</span> 为常数）具有常测地曲率。</p>
 </dd>
 <dt><span>4、</span></dt>
 <dd>

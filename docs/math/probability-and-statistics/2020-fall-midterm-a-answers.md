@@ -6,7 +6,7 @@ title: "2020 年秋季学期概率论与数理统计（A）期中试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2020-fall-midterm-a) / **答案** / [试题+答案](/math/probability-and-statistics/2020-fall-midterm-a-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-fall-midterm-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-fall-midterm-a/2020-fall-midterm-a.tex)
+[试题](/math/probability-and-statistics/2020-fall-midterm-a) / **答案** / [试题+答案](/math/probability-and-statistics/2020-fall-midterm-a-with-answers) · [下载 PDF（86 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2020-fall-midterm-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2020-fall-midterm-a/2020-fall-midterm-a.tex)
 
 </div>
 
@@ -53,9 +53,9 @@ P(A\cup B) &amp;= P(A)+P(B)-P(AB) = P(A)+P(B)-P(B\mid A)P(A)\\
 <dd>
 <p>记 <span class="tex-math">A_i=</span>“第 <span class="tex-math">i</span> 个零件合格”，则 <span class="tex-math tex-display">\begin{align*}
 P(X=2) &amp;= P(\bar A_1A_2A_3)+P(A_1\bar A_2A_3)+P(A_1A_2\bar A_3)\\
-&amp;= (1-p_1)p_2p_3+p_1(1-p_2)p_3+p_1p_2(1-p_3)\text{（原文如此）}\\
+&amp;= (1-p_1)p_2p_3+p_1(1-p_2)p_3+p_1p_2(1-p_3)\\
 &amp;= \frac12\cdot\frac23\cdot\frac34+\frac12\cdot\frac13\cdot\frac34+\frac12\cdot\frac23\cdot\frac14 = \frac{11}{24}.
-\end{align*}</span> 答案：<span class="tex-math">\frac{11}{24}</span>.</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第二行 <span class="tex-math">p_i</span> 与 <span class="tex-math">1-p_i</span> 写反，应为 <span class="tex-math">p_1(1-p_2)(1-p_3)+(1-p_1)p_2(1-p_3)+(1-p_1)(1-p_2)p_3</span>）</span> 答案：<span class="tex-math">\frac{11}{24}</span>.</p>
 </dd>
 <dt><span>8.</span></dt>
 <dd>
@@ -115,11 +115,11 @@ F_{XZ}(x,z) &amp;= P(X\le x,X+Y\le z) = \iint\limits_{\substack{u\le x\\ u+v\le 
 0, &amp; \text{else}
 \end{cases}\\
 &amp;= \begin{cases}
-1-\mathrm{e}^{-3z}+3\mathrm{e}^{-4z}-3\mathrm{e}^{-5z}\text{（原文如此）}, &amp; 0&lt;z\le x\\
+1-\mathrm{e}^{-3z}+3\mathrm{e}^{-4z}-3\mathrm{e}^{-5z}, &amp; 0&lt;z\le x\\
 1-\mathrm{e}^{-3x}+3\mathrm{e}^{-4z}-3\mathrm{e}^{x-4z}, &amp; 0&lt;x&lt;z\\
 0, &amp; \text{else}
 \end{cases}
-\end{align*}</span> 则给定 <span class="tex-math">Z=X+Y=1</span> 的条件下，<span class="tex-math">X</span> 的条件密度为 <span class="tex-math tex-display">f_{X\mid Z=1}(x\mid z=1)=\frac{f_{XZ}(x,1)}{f_Z(1)}=\frac{\mathrm{e}^x}{\mathrm{e}-1}I(0&lt;x&lt;1).</span> 从而 <span class="tex-math">E(X\mid X+Y=1)=\frac{1}{\mathrm{e}-1}</span>，<span class="tex-math">E(X^2\mid X+Y=1)=\frac{\mathrm{e}-2}{\mathrm{e}-1}</span>，故 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：<span class="tex-math">0&lt;z\le x</span> 分支应为 <span class="tex-math">1-4\mathrm{e}^{-3z}+3\mathrm{e}^{-4z}</span>）</span> 则给定 <span class="tex-math">Z=X+Y=1</span> 的条件下，<span class="tex-math">X</span> 的条件密度为 <span class="tex-math tex-display">f_{X\mid Z=1}(x\mid z=1)=\frac{f_{XZ}(x,1)}{f_Z(1)}=\frac{\mathrm{e}^x}{\mathrm{e}-1}I(0&lt;x&lt;1).</span> 从而 <span class="tex-math">E(X\mid X+Y=1)=\frac{1}{\mathrm{e}-1}</span>，<span class="tex-math">E(X^2\mid X+Y=1)=\frac{\mathrm{e}-2}{\mathrm{e}-1}</span>，故 <span class="tex-math tex-display">\begin{align*}
 \mathrm{Var}(X\mid X+Y=1) &amp;= E(X^2\mid X+Y=1)-\bigl(E(X\mid X+Y=1)\bigr)^2\\
 &amp;= \frac{\mathrm{e}^2-3\mathrm{e}+1}{(\mathrm{e}-1)^2}.
 \end{align*}</span></p>

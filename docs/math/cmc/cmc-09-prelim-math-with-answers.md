@@ -6,7 +6,7 @@ title: "第 9 届全国大学生数学竞赛初赛（数学类）试卷及参考
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-09-prelim-math) / [答案](/math/cmc/cmc-09-prelim-math-answers) / **试题+答案** · [下载 PDF（97 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-prelim-math-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-prelim-math/cmc-09-prelim-math.tex)
+[试题](/math/cmc/cmc-09-prelim-math) / [答案](/math/cmc/cmc-09-prelim-math-answers) / **试题+答案** · [下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-09-prelim-math-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-09-prelim-math/cmc-09-prelim-math.tex)
 
 </div>
 
@@ -58,9 +58,9 @@ A&amp;=\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right)=\int_0^1f(x)\,
 &amp;=x\arctan x\Big|_0^1-\int_0^1\frac{x}{1+x^2}\,\mathrm{d}x=\frac\pi4-\frac{\ln2}2
 \end{align*}</span> 对于 <span class="tex-math">x\in\left(\dfrac{k-1}n,\dfrac kn\right)</span>，<span class="tex-math">(1\le k\le n)</span>，由中值定理，存在 <span class="tex-math">\xi_{n,k}\in\left(\dfrac{k-1}n,\dfrac kn\right)</span> 使得 <span class="tex-math tex-display">f(x)=f\left(\frac kn\right)+f'\left(\frac kn\right)\left(x-\frac kn\right)+\frac{f''(\xi_{n,k})}2\left(x-\frac kn\right)^2</span> 于是 <span class="tex-math tex-display">\begin{align*}
 &amp;\left|\sum_{k=1}^nf\left(\frac kn\right)-nA+\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}f'\left(\frac kn\right)\left(x-\frac kn\right)\,\mathrm{d}x\right|\\
-={}&amp;\left|\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}\left[f\left(\frac kn\right)+f\left(\frac kn\right)\left(x-\frac kn\right)-f(x)\right]\,\mathrm{d}x\right|\quad\text{（原文如此）}\\
+={}&amp;\left|\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}\left[f\left(\frac kn\right)+f\left(\frac kn\right)\left(x-\frac kn\right)-f(x)\right]\,\mathrm{d}x\right|\\
 \leqslant{}&amp;M\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}\left(x-\frac kn\right)^2\,\mathrm{d}x=\frac M{3n}
-\end{align*}</span> 其中 <span class="tex-math">M=\dfrac12\max_{x\in[0,1]}|f''(x)|</span>. 因此， <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：第二行被积函数中第二项 <span class="tex-math">f\!\left(\frac{k}{n}\right)</span> 应为 <span class="tex-math">f'\!\left(\frac{k}{n}\right)</span>）</span> 其中 <span class="tex-math">M=\dfrac12\max_{x\in[0,1]}|f''(x)|</span>. 因此， <span class="tex-math tex-display">\begin{align*}
 \lim_{n\to\infty}\left(\sum_{k=1}^nf\left(\frac kn\right)-An\right)&amp;=-\lim_{n\to\infty}\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}f'\left(\frac kn\right)\left(x-\frac kn\right)\,\mathrm{d}x\\
 &amp;=\lim_{n\to\infty}\frac1{2n}\sum_{k=1}^nf'\left(\frac kn\right)=\frac12\int_0^1f'(x)\,\mathrm{d}x=\frac\pi8
 \end{align*}</span></p>
@@ -80,10 +80,10 @@ A&amp;=\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right)=\int_0^1f(x)\,
 A&amp;=\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right)=\int_0^1f(x)\,\mathrm{d}x\\
 &amp;=x\arctan x\Big|_0^1-\int_0^1\frac{x}{1+x^2}\,\mathrm{d}x=\frac\pi4-\frac{\ln2}2
 \end{align*}</span> 对于 <span class="tex-math">x\in\left(\dfrac{k-1/2}n,\dfrac{k+1/2}n\right)</span>，<span class="tex-math">(1\le k\le n)</span>，由中值定理，存在 <span class="tex-math tex-display">\xi_{n,k}\in\left(\frac{k-1/2}n,\frac{k+1/2}n\right)</span> 使得 <span class="tex-math">f(x)=f\left(\dfrac kn\right)+f'\left(\dfrac kn\right)\left(x-\dfrac kn\right)+\dfrac{f''(\xi_{n,k})}2\left(x-\dfrac kn\right)^2</span>. 于是 <span class="tex-math tex-display">\begin{align*}
-&amp;\left|\sum_{k=1}^nf\left(\frac kn\right)-nA-n\int_1^{1+\frac1{2n}}f(x)\,\mathrm{d}x+n\int_0^{\frac1{2m}}f(x)\,\mathrm{d}x\right|\quad\text{（原文如此）}\\
+&amp;\left|\sum_{k=1}^nf\left(\frac kn\right)-nA-n\int_1^{1+\frac1{2n}}f(x)\,\mathrm{d}x+n\int_0^{\frac1{2m}}f(x)\,\mathrm{d}x\right|\\
 ={}&amp;\left|\sum_{k=1}^nn\int_{\frac{k-\frac12}n}^{\frac{k+\frac12}n}\left[f\left(\frac kn\right)-f(x)+f'\left(\frac kn\right)\left(\frac kn-x\right)\right]\,\mathrm{d}x\right|\\
 \le{}&amp;M\sum_{k=1}^nn\int_{\frac{k-1}n}^{\frac kn}\left(\frac kn-x\right)^2\,\mathrm{d}x=\frac M{3n}
-\end{align*}</span> 其中 <span class="tex-math">M=\dfrac12\max_{x\in[0,1]}|f''(x)|</span>. 因此 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：第一行末尾积分上限 <span class="tex-math">\frac{1}{2m}</span> 应为 <span class="tex-math">\frac{1}{2n}</span>）</span> 其中 <span class="tex-math">M=\dfrac12\max_{x\in[0,1]}|f''(x)|</span>. 因此 <span class="tex-math tex-display">\begin{align*}
 \lim_{n\to\infty}\left(\sum_{k=1}^nf\left(\frac kn\right)-An\right)&amp;=\lim_{n\to\infty}n\int_1^{1+\frac1{2n}}f(x)\,\mathrm{d}x-\lim_{n\to\infty}n\int_0^{\frac1{2n}}f(x)\,\mathrm{d}x\\
 &amp;=\frac{f(1)}2-\frac{f(0)}2=\frac\pi8.
 \end{align*}</span></p>
@@ -99,8 +99,8 @@ A&amp;=\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right)=\int_0^1f(x)\,
 &amp;=\frac{\int_0^\delta\left(1-x(1-x)^2\right)^n\,\mathrm{d}x}{\int_0^\delta\left(1-x^2(1-x)\right)^n\,\mathrm{d}x}+\frac{\int_\delta^{1-\delta}f^n(x)\,\mathrm{d}x}{\int_0^\delta f^n(x)\,\mathrm{d}x}\\
 &amp;\le\frac{\int_0^\delta\left(1-\frac x4\right)^n\,\mathrm{d}x}{\int_0^\delta\left(1-x^2\right)^n\,\mathrm{d}x}+\frac{\int_\delta^{1-\delta}f^n(x)\,\mathrm{d}x}{\int_0^\eta f^n(x)\,\mathrm{d}x}\\
 &amp;\le\frac{\int_0^\delta\left(1-\frac x4\right)^n\,\mathrm{d}x}{\int_0^{\frac1{\sqrt n}}\left(1-\frac x{\sqrt n}\right)^n\,\mathrm{d}x}+\frac{(1-2\delta)M_\delta^n}{\eta m_\eta^n}\\
-&amp;=\frac{\dfrac4{n+1}\left(1-\left(1-\dfrac\delta4\right)^{n+1}\right)}{\dfrac{\sqrt n}{n+1}\left(1-\left(1-\dfrac1n\right)^{n+1}\right)}+\frac{(1-\delta)}{\eta}\left(\frac{M_\delta}{m_\eta^n}\right)^n\quad\text{（原文如此）}
-\end{align*}</span> 从而 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{\int_\delta^1f^n(x)\,\mathrm{d}x}{\int_0^\delta f^n(x)\,\mathrm{d}x}=0</span>.</p>
+&amp;=\frac{\dfrac4{n+1}\left(1-\left(1-\dfrac\delta4\right)^{n+1}\right)}{\dfrac{\sqrt n}{n+1}\left(1-\left(1-\dfrac1n\right)^{n+1}\right)}+\frac{(1-\delta)}{\eta}\left(\frac{M_\delta}{m_\eta^n}\right)^n
+\end{align*}</span> <span class="exam-errata">（勘误：末行第二项应为 <span class="tex-math">\frac{1-2\delta}{\eta}\left(\frac{M_\delta}{m_\eta}\right)^n</span>）</span> 从而 <span class="tex-math">\displaystyle\lim_{n\to\infty}\frac{\int_\delta^1f^n(x)\,\mathrm{d}x}{\int_0^\delta f^n(x)\,\mathrm{d}x}=0</span>.</p>
 <p>对于 <span class="tex-math">\varepsilon\in\left(0,\ln\dfrac54\right)</span>，取 <span class="tex-math">\delta=2\left(e^\varepsilon-1\right)</span>，则 <span class="tex-math">\delta\in\left(0,\dfrac12\right)</span>，<span class="tex-math">\ln\dfrac{2+\delta}2=\varepsilon</span>.</p>
 <p>另一方面，由前述结论，存在 <span class="tex-math">N\ge1</span> 使得当 <span class="tex-math">n\ge N</span> 时，有 <span class="tex-math">\dfrac{\int_\delta^1f^n(x)\,\mathrm{d}x}{\int_0^\delta f^n(x)\,\mathrm{d}x}\le\varepsilon</span>.</p>
 <p>从而又有 <span class="tex-math tex-display">\begin{align*}

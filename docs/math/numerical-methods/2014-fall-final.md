@@ -6,7 +6,7 @@ title: "2014 年秋季学期计算方法（B）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/numerical-methods/2014-fall-final-answers) / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [下载 PDF（67 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
+**试题** / [答案](/math/numerical-methods/2014-fall-final-answers) / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
 
 </div>
 
@@ -92,7 +92,7 @@ x^3, &amp; 0\le x\le 1,\\[2pt]
 </tbody>
 </table>
 </div>
-<p>（表中 0.675 原文如此。）</p>
+<p><span class="exam-errata">（勘误：表中 <span class="tex-math">0.675</span> 应为 <span class="tex-math">0.625</span>）</span></p>
 </div>
 
 ## 四、（本题 10 分）

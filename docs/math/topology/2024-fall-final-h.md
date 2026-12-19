@@ -6,7 +6,7 @@ title: "2024 年秋季学期拓扑学（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2024-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2024-fall-final-h/2024-fall-final-h.tex)
+[下载 PDF（92 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/topology/pdf/2024-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/topology/latex/2024-fall-final-h/2024-fall-final-h.tex)
 
 </div>
 
@@ -293,7 +293,7 @@ X_\infty&amp;=X\bigcup\{(x,y,z)\colon x^2+y^2\leqslant 1,\ z=0,1,\cdots\}.
 X_1&amp;=\Big\{\Big(x,\sin\frac{2\pi}{x}\colon 0&lt;x\leqslant 1\Big)\Big\},\\
 X_2&amp;=\{(0,y)\colon -1\leqslant y\leqslant 1\},\\
 X_3&amp;=\Big\{(x,y)\colon \Big(x-\frac12\Big)^2+\Big(y+\frac{15}{16}\Big)^2=(\ )^2,\ y\leqslant 0\Big\}.
-\end{align*}</span> （<span class="tex-math">X_3</span> 中半径处原文为空括号，原文如此。）</p>
+\end{align*}</span> <span class="exam-note">（注：<span class="tex-math">X_3</span> 中半径处原卷为空括号）</span></p>
 <p>The set <span class="tex-math">X:=X_1\cup X_2</span> is known as “topologist’s sine curve”, and the set <span class="tex-math">Y=X_1\cup X_2\cup X_3</span> is konwn as “Warsaw circle”.</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>

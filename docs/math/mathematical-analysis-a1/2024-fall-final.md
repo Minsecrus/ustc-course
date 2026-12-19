@@ -6,7 +6,7 @@ title: "2024 年秋季学期数学分析 A1 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-a1/2024-fall-final-answers) / [试题+答案](/math/mathematical-analysis-a1/2024-fall-final-with-answers) · [下载 PDF（51 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2024-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2024-fall-final/2024-fall-final.tex)
+**试题** / [答案](/math/mathematical-analysis-a1/2024-fall-final-answers) / [试题+答案](/math/mathematical-analysis-a1/2024-fall-final-with-answers) · [下载 PDF（59 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-a1/pdf/2024-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-a1/latex/2024-fall-final/2024-fall-final.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2024 年秋季学期数学分析 A1 期末试卷"
 </dd>
 <dt><span>问题 7.</span></dt>
 <dd>
-<p>已知 <span class="tex-math">f(x)\in C^3(-\infty,+\infty)</span>，且 <span class="tex-math">|f(x)|</span>，<span class="tex-math">|f'''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上均有界。证明：<span class="tex-math">|f'(x)|</span>，<span class="tex-math">|f''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上有界。记 <span class="tex-math">M_i=\sup\limits_{x\in\mathbb R}f^{(i)}(x)</span>（<span class="tex-math">i=0,1,2,3</span>）（原文如此）。证明： <span class="tex-math tex-display">M_1\le\frac12(9M_0^2M_3)^{\frac13}.</span></p>
+<p>已知 <span class="tex-math">f(x)\in C^3(-\infty,+\infty)</span>，且 <span class="tex-math">|f(x)|</span>，<span class="tex-math">|f'''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上均有界。证明：<span class="tex-math">|f'(x)|</span>，<span class="tex-math">|f''(x)|</span> 在 <span class="tex-math">\mathbb R</span> 上有界。记 <span class="tex-math">M_i=\sup\limits_{x\in\mathbb R}f^{(i)}(x)</span>（<span class="tex-math">i=0,1,2,3</span>）<span class="exam-errata">（勘误：应为 <span class="tex-math">M_i=\sup_{x\in\mathbb R}|f^{(i)}(x)|</span>）</span>。证明： <span class="tex-math tex-display">M_1\le\frac12(9M_0^2M_3)^{\frac13}.</span></p>
 </dd>
 </dl>
 </div>

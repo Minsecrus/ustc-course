@@ -6,7 +6,7 @@ title: "2016 年新生入学考试（数学）试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/entrance/math-entrance/2016-entrance) / **答案** / [试题+答案](/entrance/math-entrance/2016-entrance-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2016-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2016-entrance/2016-entrance.tex)
+[试题](/entrance/math-entrance/2016-entrance) / **答案** / [试题+答案](/entrance/math-entrance/2016-entrance-with-answers) · [下载 PDF（88 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/entrance/math-entrance/pdf/2016-entrance-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/entrance/math-entrance/latex/2016-entrance/2016-entrance.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "2016 年新生入学考试（数学）试卷参考解答"
 <dt><span>1.</span></dt>
 <dd>
 <p><span class="tex-math">\pm 1,\; \pm\dfrac{1}{2}</span>。</p>
-<p>（注：由题意推测应该有 <span class="tex-math">\omega \neq 0</span> 的条件，否则 <span class="tex-math">f(0)</span> 的取值为 <span class="tex-math">[-1, 1]</span> 上的任意值。）</p>
+<p><span class="exam-note">（注：由题意推测应该有 <span class="tex-math">\omega \neq 0</span> 的条件，否则 <span class="tex-math">f(0)</span> 的取值为 <span class="tex-math">[-1, 1]</span> 上的任意值）</span></p>
 <p>根据题意，<span class="tex-math">3</span> 是半周期的整数倍，于是 <span class="tex-math">\omega = \dfrac{k\pi}{3}</span>（<span class="tex-math">k \in \mathbb{Z}</span>，<span class="tex-math">k \neq 0</span>），因此 <span class="tex-math tex-display">f(0) = \sin\varphi = \sin(-\omega + \varphi + \omega) = \sin(-\omega + \varphi)\cos\omega + \cos(-\omega + \varphi)\sin\omega = \pm\cos\omega,</span> 于是 <span class="tex-math">f(0)</span> 的所有可能取值是 <span class="tex-math">\pm 1,\; \pm\dfrac{1}{2}</span>。</p>
 </dd>
 <dt><span>2.</span></dt>

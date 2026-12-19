@@ -6,7 +6,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2019-fall-final-answers) / [试题+答案](/math/linear-algebra-b1/2019-fall-final-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-final/2019-fall-final.tex)
+**试题** / [答案](/math/linear-algebra-b1/2019-fall-final-answers) / [试题+答案](/math/linear-algebra-b1/2019-fall-final-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2019-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2019-fall-final/2019-fall-final.tex)
 
 </div>
 
@@ -96,7 +96,7 @@ title: "2019 年秋季学期线性代数 B1 期末试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（8 分）设 <span class="tex-math">3</span> 阶实对称正交矩阵 <span class="tex-math">A</span> 非负定（原文如此），<span class="tex-math">|A| = -1</span>，且 <span class="tex-math">(1, 1, 1)^T</span> 为对应于特征值 <span class="tex-math">-1</span> 的特征向量，求 <span class="tex-math">A</span>。</p>
+<p>（8 分）设 <span class="tex-math">3</span> 阶实对称正交矩阵 <span class="tex-math">A</span> 非负定<span class="exam-errata">（勘误：“非负定”与特征值 <span class="tex-math">-1</span> 及 <span class="tex-math">|A| = -1</span> 矛盾）</span>，<span class="tex-math">|A| = -1</span>，且 <span class="tex-math">(1, 1, 1)^T</span> 为对应于特征值 <span class="tex-math">-1</span> 的特征向量，求 <span class="tex-math">A</span>。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/basic-algebra/2021-fall-mock) / **答案** / [试题+答案](/math/basic-algebra/2021-fall-mock-with-answers) · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
+[试题](/math/basic-algebra/2021-fall-mock) / **答案** / [试题+答案](/math/basic-algebra/2021-fall-mock-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2021-fall-mock-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2021-fall-mock/2021-fall-mock.tex)
 
 </div>
 
@@ -21,12 +21,12 @@ title: "2021 年秋季学期代数学基础期中模拟试卷参考解答"
 <dt><span>2.</span></dt>
 <dd>
 <p>虚根成对，若实根有奇次零点，则在两侧取值异号 <span class="tex-math">\implies</span> 实根成对。 <span class="tex-math tex-display">f(x) = \prod_{i=1}^{m} (x - \alpha_i)^2 \prod_{j=1}^{n} (x^2 - a_j x + b_j)
-\qquad (a_i^2 - 4b_j &lt; 0,\ \alpha_i, a_j, b_j \in \mathbb{Q})\;\text{（原文如此）。}</span> 取 <span class="tex-math tex-display">p(x) = \prod_{i=1}^{m} (x - \alpha_i) \prod_{j=1}^{n} \left(x - \frac{a_j + \sqrt{4b_j - a_j^2}\,\mathrm{i}}{2}\right),</span> 则 <span class="tex-math">f(x) = p(x)\overline{p(x)}</span>。</p>
+\qquad (a_i^2 - 4b_j &lt; 0,\ \alpha_i, a_j, b_j \in \mathbb{Q}).</span> <span class="exam-errata">（勘误：上式判别式中 <span class="tex-math">a_i^2</span> 应为 <span class="tex-math">a_j^2</span>）</span> 取 <span class="tex-math tex-display">p(x) = \prod_{i=1}^{m} (x - \alpha_i) \prod_{j=1}^{n} \left(x - \frac{a_j + \sqrt{4b_j - a_j^2}\,\mathrm{i}}{2}\right),</span> 则 <span class="tex-math">f(x) = p(x)\overline{p(x)}</span>。</p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>
 <p><span class="tex-math">f(x) = 0</span>，则 <span class="tex-math">(x+1)^n = (x-1)^n</span>。<span class="tex-math">\varepsilon= \mathrm{e}^{2\pi\mathrm{i}/n}</span>， <span class="tex-math tex-display">x + 1 = \varepsilon^k (x - 1) \quad (k = 1, 2, \cdots, n - 1)
-\implies x = \frac{\varepsilon^k + 1}{\varepsilon^k - 1},</span> <span class="tex-math tex-display">f(x) = 2\pi \prod_{k=1}^{n-1} \left(x - \frac{\varepsilon^k + 1}{\varepsilon^k - 1}\right)\;\text{（原文如此）。}</span></p>
+\implies x = \frac{\varepsilon^k + 1}{\varepsilon^k - 1},</span> <span class="tex-math tex-display">f(x) = 2\pi \prod_{k=1}^{n-1} \left(x - \frac{\varepsilon^k + 1}{\varepsilon^k - 1}\right).</span> <span class="exam-errata">（勘误：上式首项系数 <span class="tex-math">2\pi</span> 应为 <span class="tex-math">2n</span>）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -34,7 +34,7 @@ title: "2021 年秋季学期代数学基础期中模拟试卷参考解答"
 f(x) &amp;\equiv f(a_1) \pmod{x - a_1}, \\
 &amp;\;\;\vdots \\
 f(x) &amp;\equiv f(a_n) \pmod{x - a_n},
-\end{aligned}</span> 则 <span class="tex-math tex-display">f(x) = \sum_{j=1}^{n} \prod_{k \ne j} \frac{(x - a_k)}{(a_j - a_k)} \cdot f(a_j) + (x - a_1)\cdots(x - a_n)\cdot h(x).</span> 令 <span class="tex-math">Q(x) = (x + 1)P(x) - x</span>，则 <span class="tex-math">Q(x) = x(x - 1)\cdots(x - n + 1)(x - t)</span>（原文如此）。</p>
+\end{aligned}</span> 则 <span class="tex-math tex-display">f(x) = \sum_{j=1}^{n} \prod_{k \ne j} \frac{(x - a_k)}{(a_j - a_k)} \cdot f(a_j) + (x - a_1)\cdots(x - a_n)\cdot h(x).</span> 令 <span class="tex-math">Q(x) = (x + 1)P(x) - x</span>，则 <span class="tex-math">Q(x) = x(x - 1)\cdots(x - n + 1)(x - t)</span><span class="exam-errata">（勘误：少首项系数，条件不足以唯一确定 <span class="tex-math">Q(x)</span>）</span>。</p>
 <p><span class="tex-math">x = -1</span> 代入 <span class="tex-math">\implies t = \dfrac{(-1)^{n+1}}{n!} - 1</span>， <span class="tex-math tex-display">P(n) = n! + \frac{n + (-1)^n}{(n + 1)}.</span></p>
 </dd>
 <dt><span>5.</span></dt>
@@ -55,7 +55,7 @@ f(x) &amp;\equiv f(a_n) \pmod{x - a_n},
 </dd>
 <dt><span>iii)</span></dt>
 <dd>
-<p><span class="tex-math">P = \mathrm{const}</span>。<span class="tex-math">P(x) = \dfrac{1 \pm \sqrt{3}\,\mathrm{i}}{2}</span>（原文如此）。</p>
+<p><span class="tex-math">P = \mathrm{const}</span>。<span class="tex-math">P(x) = \dfrac{1 \pm \sqrt{3}\,\mathrm{i}}{2}</span><span class="exam-errata">（勘误：题设要求实系数多项式，此二常数解为非实复数）</span>。</p>
 </dd>
 </dl>
 </dd>
@@ -118,7 +118,7 @@ a \equiv -2020 \pmod{p_{2021}^{2021}},
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p><span class="tex-math">1 \le f(x) \le 9 \cdot \lceil \log_{10} x \rceil</span>（每一位估成 <span class="tex-math">9</span>，<span class="tex-math">\lceil \log_{10} x \rceil = \text{位数}</span>）。 <span class="tex-math tex-display">f(3333^{3333}) \le 9 \cdot \lceil \log_{10} 3333^{3333} \rceil &lt; 9 \cdot \log_{10} 10000^{1000} = 36000\;\text{（原文如此）。}</span> 故 <span class="tex-math">f(3333^{3333})</span> 至多为 <span class="tex-math">5</span> 位数。 <span class="tex-math tex-display">f(f(3333^{3333})) \le 5 \cdot 9 = 45.</span> 注意到 <span class="tex-math">x \equiv f(x) \pmod{9}</span>，且 <span class="tex-math">9 \mid 3333^{3333}</span>。只能 <span class="tex-math">f(f(f(3333^{3333}))) = 9</span>。</p>
+<p><span class="tex-math">1 \le f(x) \le 9 \cdot \lceil \log_{10} x \rceil</span>（每一位估成 <span class="tex-math">9</span>，<span class="tex-math">\lceil \log_{10} x \rceil = \text{位数}</span>）。 <span class="tex-math tex-display">f(3333^{3333}) \le 9 \cdot \lceil \log_{10} 3333^{3333} \rceil &lt; 9 \cdot \log_{10} 10000^{1000} = 36000.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">10000^{1000}</span> 应为 <span class="tex-math">10000^{3333}</span>，右端应为 <span class="tex-math">119988</span>）</span> 故 <span class="tex-math">f(3333^{3333})</span> 至多为 <span class="tex-math">5</span> 位数。 <span class="tex-math tex-display">f(f(3333^{3333})) \le 5 \cdot 9 = 45.</span> 注意到 <span class="tex-math">x \equiv f(x) \pmod{9}</span>，且 <span class="tex-math">9 \mid 3333^{3333}</span>。只能 <span class="tex-math">f(f(f(3333^{3333}))) = 9</span>。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

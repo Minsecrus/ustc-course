@@ -6,7 +6,7 @@ title: "2020 年春季学期调和分析期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2020-spring-final/2020-spring-final.tex)
+[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/harmonic-analysis/pdf/2020-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/harmonic-analysis/latex/2020-spring-final/2020-spring-final.tex)
 
 </div>
 
@@ -68,7 +68,7 @@ title: "2020 年春季学期调和分析期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>Recall that for <span class="tex-math">j \in \{1, 2, \dots, n\}</span>, the Riesz transform is defined by <span class="tex-math tex-display">R_j f(x) = c_n \,\mathrm{p.v.} \int_{\mathbb{R}^n} \frac{y_j}{|y|^{n+1}} f(x-y) \,\mathrm{d}y \tag{5}</span> for some positive constant <span class="tex-math">c_n &gt; 0</span>. Using Caderon-Zygmund theorem（原文如此）, indicate (do not need to prove) that <span class="tex-math">R_j</span> is a bounded operator acting on <span class="tex-math">L^p(\mathbb{R}^n), 1 &lt; p &lt; \infty</span>.</p>
+<p>Recall that for <span class="tex-math">j \in \{1, 2, \dots, n\}</span>, the Riesz transform is defined by <span class="tex-math tex-display">R_j f(x) = c_n \,\mathrm{p.v.} \int_{\mathbb{R}^n} \frac{y_j}{|y|^{n+1}} f(x-y) \,\mathrm{d}y \tag{5}</span> for some positive constant <span class="tex-math">c_n &gt; 0</span>. Using Calderón-Zygmund theorem, indicate (do not need to prove) that <span class="tex-math">R_j</span> is a bounded operator acting on <span class="tex-math">L^p(\mathbb{R}^n), 1 &lt; p &lt; \infty</span>.</p>
 </dd>
 </dl>
 </div>

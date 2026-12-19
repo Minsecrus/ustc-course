@@ -6,7 +6,7 @@ title: "2016 年春季学期复分析（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2016-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2016-spring-midterm-h/2016-spring-midterm-h.tex)
+[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-analysis/pdf/2016-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-analysis/latex/2016-spring-midterm-h/2016-spring-midterm-h.tex)
 
 </div>
 
@@ -62,7 +62,7 @@ title: "2016 年春季学期复分析（H）期中试卷"
 </dd>
 <dt><span>4、</span></dt>
 <dd>
-<p>（12 分）设幂级数 <span class="tex-math">\sum_{n=0}^{+\infty}</span>（原文如此）的收敛半径为 <span class="tex-math">R</span>，证明：当 <span class="tex-math">0 &lt; r &lt; R</span> 时， <span class="tex-math tex-display">\frac{1}{2\pi}\int_{0}^{2\pi} |f(r\mathrm{e}^{\mathrm{i}\theta})|^2\,\mathrm{d}\theta = \sum_{n=0}^{+\infty} |a_n|^2 r^{2n}.</span></p>
+<p>（12 分）设幂级数 <span class="tex-math">\sum_{n=0}^{+\infty}</span><span class="exam-errata">（勘误：原卷漏印通项，应为 <span class="tex-math">f(z)=\sum_{n=0}^{+\infty} a_n z^n</span>）</span>的收敛半径为 <span class="tex-math">R</span>，证明：当 <span class="tex-math">0 &lt; r &lt; R</span> 时， <span class="tex-math tex-display">\frac{1}{2\pi}\int_{0}^{2\pi} |f(r\mathrm{e}^{\mathrm{i}\theta})|^2\,\mathrm{d}\theta = \sum_{n=0}^{+\infty} |a_n|^2 r^{2n}.</span></p>
 </dd>
 <dt><span>5、</span></dt>
 <dd>

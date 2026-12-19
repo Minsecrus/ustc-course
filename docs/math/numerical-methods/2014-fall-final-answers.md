@@ -6,7 +6,7 @@ title: "2014 年秋季学期计算方法（B）期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2014-fall-final) / **答案** / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
+[试题](/math/numerical-methods/2014-fall-final) / **答案** / [试题+答案](/math/numerical-methods/2014-fall-final-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2014-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2014-fall-final/2014-fall-final.tex)
 
 </div>
 
@@ -93,7 +93,7 @@ x_{n+1}=x_n-\frac{x_n^3-x_n^2-1}{3x_n^2-2x_n}.</span> <span class="tex-math">x_1
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>（原卷手写）<span class="tex-math">\varphi(x)=1+\dfrac{1}{x^2}</span>，<span class="tex-math">\varphi'(x)=-\dfrac{2}{x^3}</span>，<span class="tex-math">\varphi(1.5)=0.5925</span>（原文如此）， 在 <span class="tex-math">[1.4,2]</span> 内 <span class="tex-math">|\varphi(x)|&lt;0.73</span>（原文如此）。</p>
+<p>（原卷手写）<span class="tex-math">\varphi(x)=1+\dfrac{1}{x^2}</span>，<span class="tex-math">\varphi'(x)=-\dfrac{2}{x^3}</span>，<span class="tex-math">\varphi(1.5)=0.5925</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">\varphi(1.5)</span>，应为 <span class="tex-math">|\varphi'(1.5)|\approx 0.5926</span>）</span>， 在 <span class="tex-math">[1.4,2]</span> 内 <span class="tex-math">|\varphi(x)|&lt;0.73</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">|\varphi(x)|</span>，应为 <span class="tex-math">|\varphi'(x)|</span>）</span>。</p>
 </dd>
 </dl>
 </div>

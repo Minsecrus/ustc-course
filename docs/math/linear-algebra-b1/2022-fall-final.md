@@ -16,7 +16,7 @@ title: "2022 年秋季学期线性代数 B1 期末试卷"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p>若 <span class="tex-math">\operatorname{rank}(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_4)=4</span>，<span class="tex-math">\operatorname{rank}(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_5)=3</span>，则 <span class="tex-math">\operatorname{rank}=(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_4+\bm{a}_5)=\underline{\hspace{2cm}}</span>。（原文如此）</p>
+<p>若 <span class="tex-math">\operatorname{rank}(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_4)=4</span>，<span class="tex-math">\operatorname{rank}(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_5)=3</span>，则 <span class="tex-math">\operatorname{rank}(\bm{a}_1,\bm{a}_2,\bm{a}_3,\bm{a}_4+\bm{a}_5)=\underline{\hspace{2cm}}</span>。</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2004 年春季学期热学期末试卷（物理系 1、2 班及材料系
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/2004-spring-final) / [答案](/physics/thermal-physics/2004-spring-final-answers) / **试题+答案** · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-final/2004-spring-final.tex)
+[试题](/physics/thermal-physics/2004-spring-final) / [答案](/physics/thermal-physics/2004-spring-final-answers) / **试题+答案** · [下载 PDF（100 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2004-spring-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2004-spring-final/2004-spring-final.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2004 年春季学期热学期末试卷（物理系 1、2 班及材料系
 <dt><span>（一）</span></dt>
 <dd>
 <p>（1）有人说，准静态绝热膨胀与向真空自由膨胀及焦耳—汤姆孙膨胀即节流膨胀都是绝热的．同样是绝热膨胀，怎么会出现三种截然不同的过程？每一种过程的初态和末态之间分别有什么物理量相等？ 本小题总共 10 分</p>
-<p><strong>【解答】</strong> 答：对于体积可以变化的单元系，它的独立变量是两个．仅仅附加上一个条件“绝热膨胀”并不能确定它的末态，必须再加上另一个条件．例如准静态的绝热膨胀、的（自由）膨胀（原文如此）、（节流）膨胀（即焦耳-汤姆孙效应）． 4 分</p>
+<p><strong>【解答】</strong> 答：对于体积可以变化的单元系，它的独立变量是两个．仅仅附加上一个条件“绝热膨胀”并不能确定它的末态，必须再加上另一个条件．例如准静态的绝热膨胀、（自由）膨胀、（节流）膨胀（即焦耳-汤姆孙效应）． 4 分</p>
 <table>
 <tbody>
 <tr>
@@ -29,7 +29,7 @@ title: "2004 年春季学期热学期末试卷（物理系 1、2 班及材料系
 <td style="text-align: left;">2 分</td>
 </tr>
 <tr>
-<td style="text-align: left;">自由）膨胀（原文如此）</td>
+<td style="text-align: left;">（自由）膨胀</td>
 <td style="text-align: left;">等内能</td>
 <td style="text-align: left;">2 分</td>
 </tr>
@@ -94,10 +94,10 @@ p_{\mathrm{A}}V_{\mathrm{A}}=\nu_1RT,\qquad p_{\mathrm{B}}V_{\mathrm{B}}=\nu_2RT
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/thermal-physics/2004-spring-final-with-answers-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
 </div>
 </div>
-<p><strong>【解答】</strong> 解：（1） <span class="tex-math tex-display">L(T_0,p)=T_0[S_{\mathrm{g}}(T_C,p)-S_{\mathrm{l}}(T_0,p)]\text{（原文如此）} \tag*{3 分}</span> （2） <span class="tex-math tex-display">\begin{align*}
+<p><strong>【解答】</strong> 解：（1） <span class="tex-math tex-display">L(T_0,p)=T_0[S_{\mathrm{g}}(T_C,p)-S_{\mathrm{l}}(T_0,p)] \tag*{3 分}</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">S_{\mathrm{g}}(T_C,p)</span> 应为 <span class="tex-math">S_{\mathrm{g}}(T_0,p)</span>）</span> （2） <span class="tex-math tex-display">\begin{align*}
 S_{\mathrm{l}}(T_1,p)-S_{\mathrm{g}}(T_1,p)&amp;=[S_{\mathrm{l}}(T_1,p)-S_{\mathrm{l}}(T_0,p)]\\
 &amp;\quad+[S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)]+[S_{\mathrm{g}}(T_0,p)-S_{\mathrm{g}}(T_1,p)] \tag*{3 分}
-\end{align*}</span> 由于在等压过程中吸收的热量 <span class="tex-math">C_p\,\mathrm{d}T=(\mathrm{d}Q)_{\text{可逆}}=T\,\mathrm{d}S</span>，所以 <span class="tex-math tex-display">\mathrm{d}S=C_p\,\mathrm{d}T/T</span> <span class="tex-math tex-display">S_{\mathrm{l}}(T_1,p)-S_{\mathrm{l}}(T_0,p)=\int_{T_0}^{T_1}C_{p,\mathrm{l}}\cdot\mathrm{d}T/T=-C_{p,\mathrm{l}}\cdot\ln(T_0/T_1) \tag*{3 分}</span> 而 <span class="tex-math tex-display">T_0[S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)]=-L(T_0,p)</span> 其中 <span class="tex-math">L(T_0,p)</span> 是正常沸点时的相变潜热．由于已假设它大于零，而从液体变为气体是放热的（原文如此），所以加上一个负号．则 <span class="tex-math tex-display">S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)=-L(T_0,p)/T_0 \tag*{3 分}</span> 又 <span class="tex-math tex-display">S_{\mathrm{g}}(T_0,p)-S_{\mathrm{g}}(T_1,p)=\int_{T_1}^{T_0}C_{p,\mathrm{g}}\cdot\mathrm{d}T/T=C_{p,\mathrm{g}}\cdot\ln(T_0/T_1)</span> 即可求得整个过程中熵的改变 <span class="tex-math tex-display">S_{\mathrm{l}}(T_1,p)-S_{\mathrm{g}}(T_1,p)=C_{p,\mathrm{l}}\cdot\ln\frac{T_1}{T_0}-\frac{L(T_0,p)}{T_0}+C_{p,\mathrm{g}}\ln\frac{T_0}{T_1}\ \text{\textcolor{#c00}{[据上下文补]}} \tag*{3 分}</span></p>
+\end{align*}</span> 由于在等压过程中吸收的热量 <span class="tex-math">C_p\,\mathrm{d}T=(\mathrm{d}Q)_{\text{可逆}}=T\,\mathrm{d}S</span>，所以 <span class="tex-math tex-display">\mathrm{d}S=C_p\,\mathrm{d}T/T</span> <span class="tex-math tex-display">S_{\mathrm{l}}(T_1,p)-S_{\mathrm{l}}(T_0,p)=\int_{T_0}^{T_1}C_{p,\mathrm{l}}\cdot\mathrm{d}T/T=-C_{p,\mathrm{l}}\cdot\ln(T_0/T_1) \tag*{3 分}</span> 而 <span class="tex-math tex-display">T_0[S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)]=-L(T_0,p)</span> 其中 <span class="tex-math">L(T_0,p)</span> 是正常沸点时的相变潜热．由于已假设它大于零，而从液体变为气体是放热的<span class="exam-errata">（勘误：液体变为气体是吸热的，气体变为液体才是放热的）</span>，所以加上一个负号．则 <span class="tex-math tex-display">S_{\mathrm{l}}(T_0,p)-S_{\mathrm{g}}(T_0,p)=-L(T_0,p)/T_0 \tag*{3 分}</span> 又 <span class="tex-math tex-display">S_{\mathrm{g}}(T_0,p)-S_{\mathrm{g}}(T_1,p)=\int_{T_1}^{T_0}C_{p,\mathrm{g}}\cdot\mathrm{d}T/T=C_{p,\mathrm{g}}\cdot\ln(T_0/T_1)</span> 即可求得整个过程中熵的改变 <span class="tex-math tex-display">S_{\mathrm{l}}(T_1,p)-S_{\mathrm{g}}(T_1,p)=C_{p,\mathrm{l}}\cdot\ln\frac{T_1}{T_0}-\frac{L(T_0,p)}{T_0}+C_{p,\mathrm{g}}\ln\frac{T_0}{T_1}\ \text{\textcolor{#c00}{[据上下文补]}} \tag*{3 分}</span></p>
 </dd>
 </dl>
 </div>

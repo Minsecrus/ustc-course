@@ -6,7 +6,7 @@ title: "第 8 届全国大学生数学竞赛决赛（非数学类）试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/cmc/cmc-08-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-08-final-nonmath-with-answers) · [下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-nonmath/cmc-08-final-nonmath.tex)
+**试题** / [答案](/math/cmc/cmc-08-final-nonmath-answers) / [试题+答案](/math/cmc/cmc-08-final-nonmath-with-answers) · [下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-08-final-nonmath.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-08-final-nonmath/cmc-08-final-nonmath.tex)
 
 </div>
 
@@ -52,7 +52,7 @@ title: "第 8 届全国大学生数学竞赛决赛（非数学类）试卷"
 ## 第四题
 
 <div class="exam-body" v-pre>
-<p>设函数 <span class="tex-math">f(x,y,z)</span> 在区域 <span class="tex-math">\Omega=\left\{(x,y,z)\mid x^2+y^2+z^2\le 1\right\}</span> 上具有连续的二阶偏导数，且满足 <span class="tex-math">\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}+\dfrac{\partial^2f}{\partial z^2}=\sqrt{x^2+y^2+z^2}</span>，计算 <span class="tex-math tex-display">I=\iiint\limits_{W}\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}+z\frac{\partial f}{\partial z}\right)\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.\quad\text{（原文如此）}</span></p>
+<p>设函数 <span class="tex-math">f(x,y,z)</span> 在区域 <span class="tex-math">\Omega=\left\{(x,y,z)\mid x^2+y^2+z^2\le 1\right\}</span> 上具有连续的二阶偏导数，且满足 <span class="tex-math">\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}+\dfrac{\partial^2f}{\partial z^2}=\sqrt{x^2+y^2+z^2}</span>，计算 <span class="tex-math tex-display">I=\iiint\limits_{W}\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}+z\frac{\partial f}{\partial z}\right)\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.</span> <span class="exam-errata">（勘误：积分区域应为 <span class="tex-math">\Omega</span>）</span></p>
 </div>
 
 ## 第五题

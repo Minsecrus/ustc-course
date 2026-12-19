@@ -6,7 +6,7 @@ title: "2021 年秋季学期数学分析 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2021-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2021-fall-final-with-answers) · [下载 PDF（69 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2021-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2021-fall-final/2021-fall-final.tex)
+[试题](/math/mathematical-analysis-b1/2021-fall-final) / **答案** / [试题+答案](/math/mathematical-analysis-b1/2021-fall-final-with-answers) · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2021-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2021-fall-final/2021-fall-final.tex)
 
 </div>
 
@@ -57,7 +57,7 @@ title: "2021 年秋季学期数学分析 B1 期末试卷参考解答"
 &amp;=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{\cos n\left(1-\cos\frac1n\right)}n-\frac{\sin n\sin\frac1n}n\right)\\
 &amp;=\sum_{n=1}^\infty\left(\frac{\cos n}n-\frac{2\cos n\sin^2\frac2n}n-\frac{\sin n\sin\frac1n}n\right)
 \end{aligned}</span> 因为 <span class="tex-math tex-display">\left|\frac{2\cos n\sin^2\frac2n}n\right|\leqslant\frac8{n^3},\qquad\left|\frac{\sin n\sin\frac1n}n\right|\leqslant\frac1{n^2},</span> 所以 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\left(\frac{2\cos n\sin^2\frac2n}n+\frac{\sin n\sin\frac1n}n\right)</span> 绝对收敛。由书上例题可知 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\cos n}n</span> 条件收敛。故，<span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{\cos\left(n+\frac1n\right)}n</span> 是条件收敛的。</p>
-<p>（式中 <span class="tex-math">\sin^2\frac2n</span> 原文如此；由 <span class="tex-math">1-\cos\frac1n=2\sin^2\frac1{2n}</span>，应为 <span class="tex-math">\sin^2\frac1{2n}</span>。）</p>
+<p><span class="exam-errata">（勘误：式中 <span class="tex-math">\sin^2\frac2n</span> 由 <span class="tex-math">1-\cos\frac1n=2\sin^2\frac1{2n}</span> 知应为 <span class="tex-math">\sin^2\frac1{2n}</span>）</span></p>
 <p>注意，仅得出收敛给 6 分，再得出条件收敛给 10 分。若不加证明直接指出收敛给 2 分，直接指出条件收敛给 3 分。</p>
 </dd>
 <dt><span>六、</span></dt>
@@ -77,7 +77,7 @@ a_n=\int_0^1f(x)\varphi(nx)\,\mathrm{d}x&amp;=f(x)\cdot\frac1nG(nx)\Big|_0^1-\fr
 </dd>
 <dt><span>八、</span></dt>
 <dd>
-<p><strong>证明</strong>(1) 由条件可设 <span class="tex-math">\displaystyle\int_{a_1}^{+\infty}\frac1{xf(x)}\,\mathrm{d}x&lt;M</span>。因此 <span class="tex-math tex-display">\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}=\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{a_{n+1}f(a_{n+1})}\,\mathrm{d}x\leqslant\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x=\int_{a_1}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x&lt;M.</span> （末项积分上限原文如此，应为 <span class="tex-math">a_{m+1}</span>。）因此级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}</span> 收敛。（5 分）</p>
+<p><strong>证明</strong>(1) 由条件可设 <span class="tex-math">\displaystyle\int_{a_1}^{+\infty}\frac1{xf(x)}\,\mathrm{d}x&lt;M</span>。因此 <span class="tex-math tex-display">\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}=\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{a_{n+1}f(a_{n+1})}\,\mathrm{d}x\leqslant\sum_{n=1}^m\int_{a_n}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x=\int_{a_1}^{a_{n+1}}\frac1{xf(x)}\,\mathrm{d}x&lt;M.</span> <span class="exam-errata">（勘误：末项积分上限应为 <span class="tex-math">a_{m+1}</span>）</span>因此级数 <span class="tex-math">\displaystyle\sum_{n=1}^\infty\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}</span> 收敛。（5 分）</p>
 <p>(2) 由于 <span class="tex-math tex-display">\begin{aligned}
 \sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_n)}&amp;=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}}\left(\frac1{f(a_{n+1})}+\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\
 &amp;=\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}f(a_{n+1})}+\sum_{n=1}^m\frac{a_{n+1}-a_n}{a_{n+1}}\left(\frac1{f(a_n)}-\frac1{f(a_{n+1})}\right)\\

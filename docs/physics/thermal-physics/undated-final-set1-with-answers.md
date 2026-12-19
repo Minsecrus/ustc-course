@@ -6,7 +6,7 @@ title: "热学期末试卷（第一套）及参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/undated-final-set1) / [答案](/physics/thermal-physics/undated-final-set1-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
+[试题](/physics/thermal-physics/undated-final-set1) / [答案](/physics/thermal-physics/undated-final-set1-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
 
 </div>
 
@@ -14,14 +14,14 @@ title: "热学期末试卷（第一套）及参考解答"
 <dl class="exam-list">
 <dt><span>（一）</span></dt>
 <dd>
-<p>将质量 <span class="tex-math">1.00\,\mathrm{kg}</span>、压强为 1 个大气压、温度为 <span class="tex-math">100\,{}^\circ\mathrm{C}</span> 的水蒸汽准静态地冷凝成水，再降温到 <span class="tex-math">20\,{}^\circ\mathrm{C}</span> 时，其熵变是多少？认为水的热容与温度无关，在 1 个大气压下水的热容为 <span class="tex-math">4,18\,\mathrm{kJ/kg}</span>（原文如此）。汽化热为 <span class="tex-math">2250\,\mathrm{kJ/kg}</span>。（10 分）</p>
+<p>将质量 <span class="tex-math">1.00\,\mathrm{kg}</span>、压强为 1 个大气压、温度为 <span class="tex-math">100\,{}^\circ\mathrm{C}</span> 的水蒸汽准静态地冷凝成水，再降温到 <span class="tex-math">20\,{}^\circ\mathrm{C}</span> 时，其熵变是多少？认为水的热容与温度无关，在 1 个大气压下水的热容为 <span class="tex-math">4.18\,\mathrm{kJ/kg}</span><span class="exam-errata">（勘误：比热容单位漏写 <span class="tex-math">\mathrm{K^{-1}}</span>，应为 <span class="tex-math">\mathrm{kJ/(kg\cdot K)}</span>）</span>。汽化热为 <span class="tex-math">2250\,\mathrm{kJ/kg}</span>。（10 分）</p>
 <p><strong>【解答】</strong> <span class="tex-math tex-display">\begin{gather*}
 \Delta S=\Delta S_1+\Delta S_2\\
 \Delta S_1=\frac{ml_v}{T_1}=-\frac{1.00\times2.25\times10^6}{373}=-6.0\times10^3\,\mathrm{J\cdot K^{-1}}\\
-\Delta S_2=\int_{T_1}^{T_2}\frac{mc_p}{T}\mathrm{d}T=mc_p\ln\frac{T_1}{T_2}\text{（原文如此）}=1.0\times4.18\times10^3\ln\frac{293}{373}=-1.0\times10^3\,\mathrm{J\cdot K^{-1}}
-\end{gather*}</span> 所以 <span class="tex-math tex-display">\begin{equation*}
-\Delta S=-7.0\times10^3\,\mathrm{J\cdot K}\text{（原文如此）}
-\end{equation*}</span></p>
+\Delta S_2=\int_{T_1}^{T_2}\frac{mc_p}{T}\mathrm{d}T=mc_p\ln\frac{T_1}{T_2}=1.0\times4.18\times10^3\ln\frac{293}{373}=-1.0\times10^3\,\mathrm{J\cdot K^{-1}}
+\end{gather*}</span> <span class="exam-errata">（勘误：第三行 <span class="tex-math">\ln\frac{T_1}{T_2}</span> 应为 <span class="tex-math">\ln\frac{T_2}{T_1}</span>）</span> 所以 <span class="tex-math tex-display">\begin{equation*}
+\Delta S=-7.0\times10^3\,\mathrm{J\cdot K}
+\end{equation*}</span> <span class="exam-errata">（勘误：单位应为 <span class="tex-math">\mathrm{J\cdot K^{-1}}</span>）</span></p>
 </dd>
 <dt><span>（二）</span></dt>
 <dd>
@@ -60,7 +60,7 @@ H=U+pV \qquad\text{(5)}
 </dd>
 <dt><span>（七）</span></dt>
 <dd>
-<p>1 mol 双原子理想气体（<span class="tex-math">C_{V,m}=5R/2</span>）经历了 a—b—c—d（原文如此）的准静态过程，其中 a—b 为绝热过程，b—c 为等容过程，其体积为 <span class="tex-math">2V_0</span>。c—a 为多方指数为 2 的多方过程。已知 a 点的压强、体积分别为 <span class="tex-math">p_0</span> 和 <span class="tex-math">V_0</span>，试问：(1) b 点与 c 点的温度分别是多少（以 <span class="tex-math">p_0</span>、<span class="tex-math">V_0</span>、<span class="tex-math">R</span> 表示），并判断那点温度高。(2) 在 <span class="tex-math">p</span>-<span class="tex-math">V</span> 图上画出这一循环，并判断这是热机还是制冷机。(3) c—a 是吸热还是放热？吸（放）热量是多少？(4) 求出热机效率（或制冷机的制冷系数）。（16 分）</p>
+<p>1 mol 双原子理想气体（<span class="tex-math">C_{V,m}=5R/2</span>）经历了 a—b—c—d<span class="exam-errata">（勘误：应为循环 a—b—c—a）</span>的准静态过程，其中 a—b 为绝热过程，b—c 为等容过程，其体积为 <span class="tex-math">2V_0</span>。c—a 为多方指数为 2 的多方过程。已知 a 点的压强、体积分别为 <span class="tex-math">p_0</span> 和 <span class="tex-math">V_0</span>，试问：(1) b 点与 c 点的温度分别是多少（以 <span class="tex-math">p_0</span>、<span class="tex-math">V_0</span>、<span class="tex-math">R</span> 表示），并判断那点温度高。(2) 在 <span class="tex-math">p</span>-<span class="tex-math">V</span> 图上画出这一循环，并判断这是热机还是制冷机。(3) c—a 是吸热还是放热？吸（放）热量是多少？(4) 求出热机效率（或制冷机的制冷系数）。（16 分）</p>
 </dd>
 <dt><span>（八）</span></dt>
 <dd>

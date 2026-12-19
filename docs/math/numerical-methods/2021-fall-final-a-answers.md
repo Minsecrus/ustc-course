@@ -6,7 +6,7 @@ title: "2021 年秋季学期计算方法（B）期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2021-fall-final-a) / **答案** / [试题+答案](/math/numerical-methods/2021-fall-final-a-with-answers) · [下载 PDF（42 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2021-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2021-fall-final-a/2021-fall-final-a.tex)
+[试题](/math/numerical-methods/2021-fall-final-a) / **答案** / [试题+答案](/math/numerical-methods/2021-fall-final-a-with-answers) · [下载 PDF（44 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2021-fall-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2021-fall-final-a/2021-fall-final-a.tex)
 
 </div>
 
@@ -48,7 +48,7 @@ title: "2021 年秋季学期计算方法（B）期末试卷（A 卷）参考解�
 </dd>
 <dt><span>8、</span></dt>
 <dd>
-<p>（1）<span class="tex-math">X^{(k+!)}=X^{(k)}-J^{-1}\big(X^{(k)}\big)F\big(X^{(k)}\big)</span>（原文如此，<span class="tex-math">X^{(k+!)}</span> 应为 <span class="tex-math">X^{(k+1)}</span>）；</p>
+<p>（1）<span class="tex-math">X^{(k+!)}=X^{(k)}-J^{-1}\big(X^{(k)}\big)F\big(X^{(k)}\big)</span><span class="exam-errata">（勘误：<span class="tex-math">X^{(k+!)}</span> 应为 <span class="tex-math">X^{(k+1)}</span>）</span>；</p>
 <p>（2） <span class="tex-math tex-display">J(X)=\begin{pmatrix}
 2x_1 &amp; e^{x_2} &amp; \dfrac{\pi}{2}\sin\Big(\dfrac{\pi}{2}x_3\Big)\\[8pt]
 3x_1^2 &amp; 3x_2^2 &amp; -1\\[4pt]

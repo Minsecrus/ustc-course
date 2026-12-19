@@ -6,7 +6,7 @@ title: "2025 年秋季学期高等实分析期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2025-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2025-fall-midterm/2025-fall-midterm.tex)
+[下载 PDF（54 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2025-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2025-fall-midterm/2025-fall-midterm.tex)
 
 </div>
 
@@ -27,7 +27,7 @@ title: "2025 年秋季学期高等实分析期中试卷（回忆版）"
 </dd>
 <dt><span>四、</span></dt>
 <dd>
-<p>设 <span class="tex-math">E \subseteq \mathbb{R}^n</span> 是 <span class="tex-math">\mathcal{H}^s</span>-可测的，且 <span class="tex-math">\mathcal{H}^s(E) &lt; \infty</span>。证明：<span class="tex-math">\lim_{r \to 0} \dfrac{\mathcal{H}^s(E \cap B(x,r))}{\alpha(s) r^s} = 0</span>。（原文如此）</p>
+<p>设 <span class="tex-math">E \subseteq \mathbb{R}^n</span> 是 <span class="tex-math">\mathcal{H}^s</span>-可测的，且 <span class="tex-math">\mathcal{H}^s(E) &lt; \infty</span>。证明：<span class="tex-math">\lim_{r \to 0} \dfrac{\mathcal{H}^s(E \cap B(x,r))}{\alpha(s) r^s} = 0</span>。<span class="exam-errata">（勘误：漏写条件：应为对 <span class="tex-math">\mathcal{H}^s</span>-a.e. <span class="tex-math">x \in \mathbb{R}^n \setminus E</span>）</span></p>
 </dd>
 <dt><span>五、</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2023 年春季学期实分析（H）期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/real-analysis/2023-spring-final-h-answers) / [试题+答案](/math/real-analysis/2023-spring-final-h-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2023-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2023-spring-final-h/2023-spring-final-h.tex)
+**试题** / [答案](/math/real-analysis/2023-spring-final-h-answers) / [试题+答案](/math/real-analysis/2023-spring-final-h-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2023-spring-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2023-spring-final-h/2023-spring-final-h.tex)
 
 </div>
 
@@ -18,7 +18,7 @@ title: "2023 年春季学期实分析（H）期末试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>（10 分）已知有两列非负可积函数 <span class="tex-math">\{f_j\}</span>，<span class="tex-math">\{g_j\}</span> 分别几乎处处收敛到 <span class="tex-math">f</span>，<span class="tex-math">g</span>，且 <span class="tex-math">|f_j(x)| \leqslant g(x)</span>（原文如此），若 <span class="tex-math">\{g_j\}</span> 依 <span class="tex-math">L^1</span> 范数收敛，试证明：<span class="tex-math">\{f_j\}</span> 也依 <span class="tex-math">L^1</span> 范数收敛。</p>
+<p>（10 分）已知有两列非负可积函数 <span class="tex-math">\{f_j\}</span>，<span class="tex-math">\{g_j\}</span> 分别几乎处处收敛到 <span class="tex-math">f</span>，<span class="tex-math">g</span>，且 <span class="tex-math">|f_j(x)| \leqslant g(x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">|f_j(x)| \leqslant g_j(x)</span>）</span>，若 <span class="tex-math">\{g_j\}</span> 依 <span class="tex-math">L^1</span> 范数收敛，试证明：<span class="tex-math">\{f_j\}</span> 也依 <span class="tex-math">L^1</span> 范数收敛。</p>
 <p><span>本题出自第 15 次课 ppt 第 26、27 页。</span></p>
 </dd>
 <dt><span>3.</span></dt>

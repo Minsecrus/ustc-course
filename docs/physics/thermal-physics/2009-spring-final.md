@@ -6,7 +6,7 @@ title: "2009 年春季学期热学期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2009-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2009-spring-final/2009-spring-final.tex)
+[下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2009-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2009-spring-final/2009-spring-final.tex)
 
 </div>
 
@@ -48,9 +48,9 @@ title: "2009 年春季学期热学期末试卷"
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>在何种条件下，气体的定压摩尔热容量与定压摩尔热容量（原文如此）之差等于 R 或 8.314 焦耳/摩尔<span class="tex-math">\cdot</span>开（）</p>
+<p>在何种条件下，气体的定压摩尔热容量与定压摩尔热容量<span class="exam-errata">（勘误：第二个“定压”应为“定容”）</span>之差等于 R 或 8.314 焦耳/摩尔<span class="tex-math">\cdot</span>开（）</p>
 <p>A 气体的质量为 1 千克时；B 分子间距离很大，使引力可忽略时；<br />
-C 气体的压强比起大气压强大得多，使分子变得紧凑时；D 所包含得气体得体积（原文如此）非常小，使温度迅速上升时。</p>
+C 气体的压强比起大气压强大得多，使分子变得紧凑时；D 所包含的气体的体积非常小，使温度迅速上升时。</p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -95,7 +95,7 @@ D. 表示方均根速率。</p>
 ## 二、计算与回答（共 60 分）
 
 <div class="exam-body" v-pre>
-<p>可能要用的常数和热力学关系：几个常数：<span class="tex-math">R=8.31\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}</span>；<span class="tex-math">k=1.38\times10^{-23}\ \mathrm{J\cdot K^{-1}}</span>；<span class="tex-math">N_A=6{:}02\times10^{23}\ \mathrm{mol^{-1}}</span>（原文如此）。</p>
+<p>可能要用的常数和热力学关系：几个常数：<span class="tex-math">R=8.31\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}</span>；<span class="tex-math">k=1.38\times10^{-23}\ \mathrm{J\cdot K^{-1}}</span>；<span class="tex-math">N_A=6.02\times10^{23}\ \mathrm{mol^{-1}}</span>。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
@@ -113,7 +113,7 @@ D. 表示方均根速率。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
-<p>麦克斯韦速率分布律为，<span class="tex-math">f(v)=4\pi\left(\dfrac{m}{2\pi kT}\right)^{3/2}e^{\frac{1}{2}mv^2/kT}\,v^2</span>（原文如此，指数中缺负号）。</p>
+<p>麦克斯韦速率分布律为，<span class="tex-math">f(v)=4\pi\left(\dfrac{m}{2\pi kT}\right)^{3/2}e^{\frac{1}{2}mv^2/kT}\,v^2</span><span class="exam-errata">（勘误：指数中缺负号，应为 <span class="tex-math">e^{-\frac{1}{2}mv^2/kT}</span>）</span>。</p>
 <p>（1）说明 <span class="tex-math">f(v)</span> 的物理意义；</p>
 <p>（2）由麦克斯韦速率分布律，推出理想气体在平衡态下分子热运动动能 <span class="tex-math">\varepsilon_k=\dfrac{1}{2}mv^2</span> 的分布律 <span class="tex-math">f(\varepsilon_k)</span>；</p>
 <p>（3）由动能分布律求出分子的最可几（即出现概率最大）的动能 <span class="tex-math">\varepsilon_{kp}</span>。</p>

@@ -51,7 +51,7 @@ title: "2018 年秋季学期泛函分析期末试卷"
 </dd>
 <dt><span>10、</span></dt>
 <dd>
-<p>设 <span class="tex-math">X</span> 是 Banach 空间，<span class="tex-math">f</span> 是 <span class="tex-math">X</span> 上的一个线性泛函，<span class="tex-math">N(f) := \{x \in X \mid f(x) = 0\}</span>。证明：<span class="tex-math">N(f)</span> 要么是 <span class="tex-math">X</span> 的闭子空间，要么是 <span class="tex-math">X</span> 是（原文如此）稠密真子空间。</p>
+<p>设 <span class="tex-math">X</span> 是 Banach 空间，<span class="tex-math">f</span> 是 <span class="tex-math">X</span> 上的一个线性泛函，<span class="tex-math">N(f) := \{x \in X \mid f(x) = 0\}</span>。证明：<span class="tex-math">N(f)</span> 要么是 <span class="tex-math">X</span> 的闭子空间，要么是 <span class="tex-math">X</span> 的稠密真子空间。</p>
 </dd>
 </dl>
 </div>

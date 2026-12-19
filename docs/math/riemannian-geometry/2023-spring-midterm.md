@@ -6,7 +6,7 @@ title: "2023 年春季学期黎曼几何期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（46 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemannian-geometry/pdf/2023-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemannian-geometry/latex/2023-spring-midterm/2023-spring-midterm.tex)
+[下载 PDF（41 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/riemannian-geometry/pdf/2023-spring-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/riemannian-geometry/latex/2023-spring-midterm/2023-spring-midterm.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "2023 年春季学期黎曼几何期中试卷"
 </dd>
 <dt><span>(ii)</span></dt>
 <dd>
-<p>Let <span class="tex-math">V(t)</span> be a piecewise smooth vector filed（原文如此） along the curve <span class="tex-math">c</span>. Show that there exists a piecewise smooth variation <span class="tex-math">F:[0,a]\times(-\epsilon,\epsilon)\to M</span> such that <span class="tex-math">V(t)</span> is the variational field of <span class="tex-math">F</span>; in addition, If <span class="tex-math">V(0)=V(a)=0</span>, it is possible to choose <span class="tex-math">F</span> as a <em>proper</em> variation, i.e., <span class="tex-math">F(0,s)=c(0)</span>, <span class="tex-math">F(a,s)=c(a)</span> for all <span class="tex-math">s\in(-\epsilon,\epsilon)</span>.</p>
+<p>Let <span class="tex-math">V(t)</span> be a piecewise smooth vector field along the curve <span class="tex-math">c</span>. Show that there exists a piecewise smooth variation <span class="tex-math">F:[0,a]\times(-\epsilon,\epsilon)\to M</span> such that <span class="tex-math">V(t)</span> is the variational field of <span class="tex-math">F</span>; in addition, If <span class="tex-math">V(0)=V(a)=0</span>, it is possible to choose <span class="tex-math">F</span> as a <em>proper</em> variation, i.e., <span class="tex-math">F(0,s)=c(0)</span>, <span class="tex-math">F(a,s)=c(a)</span> for all <span class="tex-math">s\in(-\epsilon,\epsilon)</span>.</p>
 </dd>
 <dt><span>(iii)</span></dt>
 <dd>
@@ -68,7 +68,7 @@ title: "2023 年春季学期黎曼几何期中试卷"
 <dl class="exam-list">
 <dt><span>(i)</span></dt>
 <dd>
-<p>Find a function <span class="tex-math">t\mapsto y(t)</span>, <span class="tex-math">t\in(0,+\infty)</span> such that the curve <span class="tex-math tex-display">\gamma:(0,+\infty)\to M,\ t\mapsto(x_0,y(t)),\ \text{where }x_0\in\mathbb{R},</span> is a geodesics（原文如此） parametrized by arclength.</p>
+<p>Find a function <span class="tex-math">t\mapsto y(t)</span>, <span class="tex-math">t\in(0,+\infty)</span> such that the curve <span class="tex-math tex-display">\gamma:(0,+\infty)\to M,\ t\mapsto(x_0,y(t)),\ \text{where }x_0\in\mathbb{R},</span> is a geodesic parametrized by arclength.</p>
 </dd>
 <dt><span>(ii)</span></dt>
 <dd>
@@ -78,7 +78,7 @@ title: "2023 年春季学期黎曼几何期中试卷"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>(30 marks) Let <span class="tex-math">(M^n,g)</span> be a compact orientable Riemaniann（原文如此） manifold <span class="tex-math">(M,g)</span> with dimension <span class="tex-math">n</span>, where <span class="tex-math">n</span> is odd. Suppose that there exists an isometry <span class="tex-math">f:M\to M</span> which reverses the orientation of <span class="tex-math">M</span>, and there exists <span class="tex-math">p\in M</span> such that <span class="tex-math tex-display">d(p,f(p))=\inf_{q\in M}d(q,f(q)),\ \text{and }d(p,f(p))\neq0.</span> Let <span class="tex-math">\gamma:[0,\ell]\to M</span> be a normal minimizing geodesic from <span class="tex-math">\gamma(0)=p</span> to <span class="tex-math">\gamma(\ell)=f(p)</span>.</p>
+<p>(30 marks) Let <span class="tex-math">(M^n,g)</span> be a compact orientable Riemannian manifold <span class="tex-math">(M,g)</span> with dimension <span class="tex-math">n</span>, where <span class="tex-math">n</span> is odd. Suppose that there exists an isometry <span class="tex-math">f:M\to M</span> which reverses the orientation of <span class="tex-math">M</span>, and there exists <span class="tex-math">p\in M</span> such that <span class="tex-math tex-display">d(p,f(p))=\inf_{q\in M}d(q,f(q)),\ \text{and }d(p,f(p))\neq0.</span> Let <span class="tex-math">\gamma:[0,\ell]\to M</span> be a normal minimizing geodesic from <span class="tex-math">\gamma(0)=p</span> to <span class="tex-math">\gamma(\ell)=f(p)</span>.</p>
 <dl class="exam-list">
 <dt><span>(i)</span></dt>
 <dd>

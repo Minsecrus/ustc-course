@@ -6,7 +6,7 @@ title: "2026 年秋季学期线性代数 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2026-fall-midterm) / [答案](/math/linear-algebra-b1/2026-fall-midterm-answers) / **试题+答案** · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2026-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2026-fall-midterm/2026-fall-midterm.tex)
+[试题](/math/linear-algebra-b1/2026-fall-midterm) / [答案](/math/linear-algebra-b1/2026-fall-midterm-answers) / **试题+答案** · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2026-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2026-fall-midterm/2026-fall-midterm.tex)
 
 </div>
 
@@ -178,13 +178,13 @@ title: "2026 年秋季学期线性代数 B1 期中试卷及参考解答"
 <p><strong>【解答】</strong> 记 <span class="tex-math">\alpha_i, \beta_i</span> 为列的矩阵 <span class="tex-math tex-display">A = (\alpha_1, \alpha_2, \alpha_3) = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; 0 \end{pmatrix},
   \qquad
   B = (\beta_1, \beta_2, \beta_3) = \begin{pmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 1 \end{pmatrix}.</span></p>
-<p>(1) 设 <span class="tex-math">\eta</span> 在 <span class="tex-math">\Gamma_2</span> 下的坐标为 <span class="tex-math">(y_1, y_2, y_3)^T</span>, 则 <span class="tex-math">\eta = 2\alpha_1 + 5\alpha_2 + 3\alpha_3 = y_1\beta_1 + y_2\beta_2 + y_3\beta_3</span>. 两边转置得（原文如此） <span class="tex-math tex-display">\eta = A\begin{pmatrix} 2 \\ 5 \\ 3 \end{pmatrix} = B\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}
+<p>(1) 设 <span class="tex-math">\eta</span> 在 <span class="tex-math">\Gamma_2</span> 下的坐标为 <span class="tex-math">(y_1, y_2, y_3)^T</span>, 则 <span class="tex-math">\eta = 2\alpha_1 + 5\alpha_2 + 3\alpha_3 = y_1\beta_1 + y_2\beta_2 + y_3\beta_3</span>. 两边转置得<span class="exam-errata">（勘误：此处并非转置，实为写成矩阵形式）</span> <span class="tex-math tex-display">\eta = A\begin{pmatrix} 2 \\ 5 \\ 3 \end{pmatrix} = B\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}
   \implies
   \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix} = B^{-1}A\begin{pmatrix} 2 \\ 5 \\ 3 \end{pmatrix}.</span> 其中 <span class="tex-math">|B| = 2</span>, <span class="tex-math">B^{-1} = \dfrac{1}{2}\begin{pmatrix} -1 &amp; -1 &amp; 3 \\ 1 &amp; -1 &amp; 1 \\ 1 &amp; 1 &amp; -1 \end{pmatrix}</span>, <span class="tex-math">A\begin{pmatrix} 2 \\ 5 \\ 3 \end{pmatrix} = \begin{pmatrix} 15 \\ 8 \\ 3 \end{pmatrix}</span>, 所以 <span class="tex-math tex-display">\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}
   = B^{-1}A\begin{pmatrix} 2 \\ 5 \\ 3 \end{pmatrix}
   = \frac{1}{2}\begin{pmatrix} -1 &amp; -1 &amp; 3 \\ 1 &amp; -1 &amp; 1 \\ 1 &amp; 1 &amp; -1 \end{pmatrix}\begin{pmatrix} 15 \\ 8 \\ 3 \end{pmatrix}
   = \begin{pmatrix} -7 \\ 5 \\ 10 \end{pmatrix}.</span> 即 <span class="tex-math">\eta</span> 在 <span class="tex-math">\Gamma_2</span> 下的坐标为 <span class="tex-math">(-7, 5, 10)^T</span>.</p>
-<p>(2) 设 <span class="tex-math">\xi</span> 在两组基下的坐标均为 <span class="tex-math">X = (x_1, x_2, x_3)^T</span>. 则 <span class="tex-math">\xi = x_1\alpha_1 + x_2\alpha_2 + x_3\alpha_3 = x_1\beta_1 + x_2\beta_2 + x_3\beta_3</span>, 两边转置得（原文如此） <span class="tex-math tex-display">\xi = AX = BX \implies (A - B)X = 0.</span> <span class="tex-math tex-display">A - B = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ -2 &amp; 1 &amp; -1 \end{pmatrix}
+<p>(2) 设 <span class="tex-math">\xi</span> 在两组基下的坐标均为 <span class="tex-math">X = (x_1, x_2, x_3)^T</span>. 则 <span class="tex-math">\xi = x_1\alpha_1 + x_2\alpha_2 + x_3\alpha_3 = x_1\beta_1 + x_2\beta_2 + x_3\beta_3</span>, 两边转置得<span class="exam-errata">（勘误：同上，此处实为写成矩阵形式）</span> <span class="tex-math tex-display">\xi = AX = BX \implies (A - B)X = 0.</span> <span class="tex-math tex-display">A - B = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ -2 &amp; 1 &amp; -1 \end{pmatrix}
   \xrightarrow[r_3 + 2r_1]{r_2 + r_1}
   \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 3 &amp; -1 \\ 0 &amp; 3 &amp; -1 \end{pmatrix}
   \xrightarrow{r_3 - r_2}
@@ -240,7 +240,7 @@ title: "2026 年秋季学期线性代数 B1 期中试卷及参考解答"
   \end{array}\right).
 \end{align*}</span> 秩为 <span class="tex-math">3</span> 当且仅当 <span class="tex-math">c - 5 = 0</span>, <span class="tex-math">d + 6 = 0</span>. 所以 <span class="tex-math">c = 5</span>, <span class="tex-math">d = -6</span>.</p>
 <p>(2) 记 <span class="tex-math">N(A)</span> 为 <span class="tex-math">AX = 0</span> 的解空间, 则 <span class="tex-math">\dim N(A) = 3</span>, 可知 <span class="tex-math">\operatorname{rank}(A) = 5 - \dim N(A) = 5 - 3 = 2</span>.</p>
-<p>则可取 <span class="tex-math">A</span> 为 <span class="tex-math">2 \times 5</span> 矩阵. 设 <span class="tex-math">A = \begin{pmatrix} u_1 \\ u_2 \end{pmatrix}</span>, 并记 <span class="tex-math tex-display">M = \begin{pmatrix} \alpha_1^T \\ \alpha_2^T \\ \alpha_3^T \end{pmatrix}.</span> 则 <span class="tex-math">A\alpha_i = 0</span>（<span class="tex-math">i = 1, 2, 3</span>）等价于 <span class="tex-math">u_1^T, u_2^T</span> 是 <span class="tex-math">My = 0</span> 的解（原文如此）. 取 <span class="tex-math">u_1^T, u_2^T</span> 为 <span class="tex-math">My = 0</span> 的基础解系即可. <span class="tex-math tex-display">\begin{align*}
+<p>则可取 <span class="tex-math">A</span> 为 <span class="tex-math">2 \times 5</span> 矩阵. 设 <span class="tex-math">A = \begin{pmatrix} u_1 \\ u_2 \end{pmatrix}</span>, 并记 <span class="tex-math tex-display">M = \begin{pmatrix} \alpha_1^T \\ \alpha_2^T \\ \alpha_3^T \end{pmatrix}.</span> 则 <span class="tex-math">A\alpha_i = 0</span>（<span class="tex-math">i = 1, 2, 3</span>）等价于 <span class="tex-math">u_1^T, u_2^T</span> 是 <span class="tex-math">My = 0</span> 的解<span class="exam-errata">（勘误：尚需 <span class="tex-math">u_1^T, u_2^T</span> 线性无关以保证 <span class="tex-math">\operatorname{rank}(A)=2</span>，即下句取基础解系）</span>. 取 <span class="tex-math">u_1^T, u_2^T</span> 为 <span class="tex-math">My = 0</span> 的基础解系即可. <span class="tex-math tex-display">\begin{align*}
   M &amp;= \begin{pmatrix}
     1 &amp; 1 &amp; 2 &amp; 0 &amp; 3 \\
     1 &amp; 2 &amp; 1 &amp; 3 &amp; 2 \\

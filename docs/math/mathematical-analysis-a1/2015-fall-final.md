@@ -16,11 +16,11 @@ title: "2015 年秋季学期数学分析 A1 期末试卷（回忆版）"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\lim_{n\to+\infty}\left(\sqrt{n+1}-\sqrt{n-b}\right)</span>。<span style="color: red">[原卷字迹不清：第二个根号内常数暂读为 <span class="tex-math">b</span>]</span></p>
+<p><span class="tex-math">\displaystyle\lim_{n\to+\infty}\left(\sqrt{n+1}-\sqrt{n-b}\right)</span>。<span class="exam-illegible">[原卷字迹不清：第二个根号内常数暂读为 <span class="tex-math">b</span>]</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\lim_{x\to0}\left[\sin\left(\frac\pi2-x\right)\right]^{1/x^2}</span>。<span style="color: red">[原卷字迹不清：指数暂读为 <span class="tex-math">1/x^2</span>]</span></p>
+<p><span class="tex-math">\displaystyle\lim_{x\to0}\left[\sin\left(\frac\pi2-x\right)\right]^{1/x^2}</span>。<span class="exam-illegible">[原卷字迹不清：指数暂读为 <span class="tex-math">1/x^2</span>]</span></p>
 </dd>
 </dl>
 </div>
@@ -31,7 +31,7 @@ title: "2015 年秋季学期数学分析 A1 期末试卷（回忆版）"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">f(x)=x^3e^{2x}</span>，求 <span class="tex-math">f^{(n)}(x)</span>。<span style="color: red">[原卷字迹不清：<span class="tex-math">e</span> 的指数系数（2 或 3）与求导阶数暂读]</span></p>
+<p><span class="tex-math">f(x)=x^3e^{2x}</span>，求 <span class="tex-math">f^{(n)}(x)</span>。<span class="exam-illegible">[原卷字迹不清：<span class="tex-math">e</span> 的指数系数（2 或 3）与求导阶数暂读]</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -46,7 +46,7 @@ title: "2015 年秋季学期数学分析 A1 期末试卷（回忆版）"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">\displaystyle\int\frac{\mathrm dx}{1+x^3}</span>；<span style="color: red">[原卷字迹不清：分母中 <span class="tex-math">x</span> 的指数暂读为 3，亦可能为 4]</span></p>
+<p><span class="tex-math">\displaystyle\int\frac{\mathrm dx}{1+x^3}</span>；<span class="exam-illegible">[原卷字迹不清：分母中 <span class="tex-math">x</span> 的指数暂读为 3，亦可能为 4]</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
@@ -93,7 +93,7 @@ title: "2015 年秋季学期数学分析 A1 期末试卷（回忆版）"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>设 <span class="tex-math">x_0\in(a,b)</span>，<span class="tex-math">f(x_0)&gt;0</span>，<span class="tex-math">\displaystyle x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}</span>，则有 <span class="tex-math">\lim\limits_{n\to\infty}x_n=c</span>。<span style="color: red">[原卷字迹不清：初值下标暂读为 0，亦可能为 1]</span></p>
+<p>设 <span class="tex-math">x_0\in(a,b)</span>，<span class="tex-math">f(x_0)&gt;0</span>，<span class="tex-math">\displaystyle x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}</span>，则有 <span class="tex-math">\lim\limits_{n\to\infty}x_n=c</span>。<span class="exam-illegible">[原卷字迹不清：初值下标暂读为 0，亦可能为 1]</span></p>
 </dd>
 </dl>
 </div>

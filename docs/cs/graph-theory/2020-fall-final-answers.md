@@ -6,7 +6,7 @@ title: "2020 年秋季学期图论期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/cs/graph-theory/2020-fall-final) / **答案** / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [下载 PDF（99 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
+[试题](/cs/graph-theory/2020-fall-final) / **答案** / [试题+答案](/cs/graph-theory/2020-fall-final-with-answers) · [下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/graph-theory/pdf/2020-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/graph-theory/latex/2020-fall-final/2020-fall-final.tex)
 
 </div>
 
@@ -46,9 +46,9 @@ title: "2020 年秋季学期图论期末试卷参考解答"
 </tr>
 <tr>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;">50（原文如此）</td>
+<td style="text-align: center;">50</td>
 <td style="text-align: center;"><span class="tex-math">\infty</span></td>
-<td style="text-align: center;">50（原文如此）</td>
+<td style="text-align: center;">50</td>
 <td style="text-align: center;">25</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: left;"><span class="tex-math">v_1,v_6</span></td>
@@ -92,7 +92,7 @@ title: "2020 年秋季学期图论期末试卷参考解答"
 </tbody>
 </table>
 </div>
-<p>路径的答案不止一种：</p>
+<p><span class="exam-errata">（勘误：表中第 <span class="tex-math">1</span> 行 <span class="tex-math">l(v_2),\,l(v_4)</span> 原文均作 <span class="tex-math">50</span>，经 <span class="tex-math">v_6</span> 松弛后应均为 <span class="tex-math">35</span>）</span> 路径的答案不止一种：</p>
 <dl class="exam-list">
 <dt><span>•</span></dt>
 <dd>
@@ -158,7 +158,7 @@ title: "2020 年秋季学期图论期末试卷参考解答"
 <p>2. 证明：<span class="tex-math">G</span> 是欧拉图，则 <span class="tex-math">G</span> 可以表示成若干个无公共边的圈之并。</p>
 <p>（1）若 <span class="tex-math">G</span> 没有度数大于等于 <span class="tex-math">4</span> 的点，则 <span class="tex-math">G</span> 是一个圈，且是偶圈。由第一问的着色方法，可以证明。</p>
 <p>（2）若 <span class="tex-math">G</span> 有度数大于等于 <span class="tex-math">4</span> 的点 <span class="tex-math">v_i</span>。则从该顶点开始，选择一个该顶点所在的圈 <span class="tex-math">C_i</span>，使用两种颜色，交替边着色。若 <span class="tex-math">C_i</span> 是偶圈，则 <span class="tex-math">C_i</span> 上的顶点已满足条件。若 <span class="tex-math">C_i</span> 是奇圈，则 <span class="tex-math">C_i</span> 中只有 <span class="tex-math">v_i</span> 目前只有一种颜色。</p>
-<p>（3）对剩余的圈，从圈上一个度数大于 <span class="tex-math">4</span> 的顶点开始交替着色。若该顶点未被着色，起始色任选；若该顶点已满足条件，起始色任选；若该顶点临边只有一种颜色，则其实色（原文如此）使用另一种颜色。</p>
+<p>（3）对剩余的圈，从圈上一个度数大于 <span class="tex-math">4</span> 的顶点开始交替着色。若该顶点未被着色，起始色任选；若该顶点已满足条件，起始色任选；若该顶点临边只有一种颜色，则其起始色使用另一种颜色。</p>
 </dd>
 <dt><span><strong>五、</strong></span></dt>
 <dd>

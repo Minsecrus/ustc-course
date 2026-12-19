@@ -6,7 +6,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/cs/signals-and-systems/2004-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
+**试题** / [答案](/cs/signals-and-systems/2004-grad-entrance-answers) / [试题+答案](/cs/signals-and-systems/2004-grad-entrance-with-answers) · [下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/signals-and-systems/pdf/2004-grad-entrance.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/signals-and-systems/latex/2004-grad-entrance/2004-grad-entrance.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>用<strong>递推算法</strong>求如下差分方程表示的离散时间因果 LTI 系统的单位冲激响应 <span class="tex-math">h[n]</span>，<strong>至少计算前 4 个序列值</strong>。（10 分） <span class="tex-math tex-display">y[n]+\frac{1}{2}y[n-1]-\frac{1}{2}y[n-1]=\sum_{k=0}^{\infty}x[n-k]\quad\text{（原文如此）}</span></p>
+<p>用<strong>递推算法</strong>求如下差分方程表示的离散时间因果 LTI 系统的单位冲激响应 <span class="tex-math">h[n]</span>，<strong>至少计算前 4 个序列值</strong>。（10 分） <span class="tex-math tex-display">y[n]+\frac{1}{2}y[n-1]-\frac{1}{2}y[n-1]=\sum_{k=0}^{\infty}x[n-k]</span> <span class="exam-errata">（勘误：左侧第三项原文作 <span class="tex-math">-\frac{1}{2}y[n-1]</span>，据解答应为 <span class="tex-math">-\frac{1}{2}y[n-2]</span>）</span></p>
 </dd>
 </dl>
 </div>
@@ -55,7 +55,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷"
 </dd>
 <dt><span>2.</span></dt>
 <dd>
-<p>当系统的输入为 <span class="tex-math">x(t)=\dfrac{\sin(\pi t/2T)}{\pi t}\sin\Big(\dfrac{2\pi t}{T}\Big)+\displaystyle\sum_{k=0}^{\infty}2^{-k}\cos\Big[k\Big(\frac{\pi}{2T}t+\frac{\pi}{4}\Big)\Big]</span> 时，试求统（原文如此）的输出 <span class="tex-math">y(t)</span>。（10 分）</p>
+<p>当系统的输入为 <span class="tex-math">x(t)=\dfrac{\sin(\pi t/2T)}{\pi t}\sin\Big(\dfrac{2\pi t}{T}\Big)+\displaystyle\sum_{k=0}^{\infty}2^{-k}\cos\Big[k\Big(\frac{\pi}{2T}t+\frac{\pi}{4}\Big)\Big]</span> 时，试求系统的输出 <span class="tex-math">y(t)</span>。（10 分）</p>
 </dd>
 </dl>
 </div>
@@ -103,7 +103,7 @@ title: "2004 年硕士研究生入学考试信号与系统试卷"
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/signals-and-systems/2004-grad-entrance-fig-01.svg" alt="图 1" loading="lazy" /></span></div>
 </div>
-<p>又已知反射延时 <span class="tex-math">T_0</span> 满足 <span class="tex-math">\pi/\omega_M&lt;T_0&lt;\pi/2\omega_M</span>（原文如此），若取抽样间隔 <span class="tex-math">T=T_0/2</span>，会产生混叠吗？。并试求在 <span class="tex-math">T=T_0/2</span> 时，上图中数字滤波器的单位冲激响应 <span class="tex-math">h_d[n]</span>，写出其差分方程表示，画出它用三种离散时间基本单元构成的系统方框图（或信号流图）。（12 分）</p>
+<p>又已知反射延时 <span class="tex-math">T_0</span> 满足 <span class="tex-math">\pi/\omega_M&lt;T_0&lt;\pi/2\omega_M</span><span class="exam-errata">（勘误：上限原文作 <span class="tex-math">\pi/2\omega_M</span>，据解答应为 <span class="tex-math">2\pi/\omega_M</span>）</span>，若取抽样间隔 <span class="tex-math">T=T_0/2</span>，会产生混叠吗？。并试求在 <span class="tex-math">T=T_0/2</span> 时，上图中数字滤波器的单位冲激响应 <span class="tex-math">h_d[n]</span>，写出其差分方程表示，画出它用三种离散时间基本单元构成的系统方框图（或信号流图）。（12 分）</p>
 </dd>
 </dl>
 </div>

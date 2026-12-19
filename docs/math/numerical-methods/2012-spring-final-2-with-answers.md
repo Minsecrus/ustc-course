@@ -6,7 +6,7 @@ title: "2012 年春季学期计算方法（B）期末试卷（第二套）及参
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2012-spring-final-2) / [答案](/math/numerical-methods/2012-spring-final-2-answers) / **试题+答案** · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2012-spring-final-2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2012-spring-final-2/2012-spring-final-2.tex)
+[试题](/math/numerical-methods/2012-spring-final-2) / [答案](/math/numerical-methods/2012-spring-final-2-answers) / **试题+答案** · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2012-spring-final-2-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2012-spring-final-2/2012-spring-final-2.tex)
 
 </div>
 
@@ -225,7 +225,7 @@ x_3^{(k+1)}=-\dfrac{1}{4}x_1^{(k+1)}-\dfrac{1}{2}x_2^{(k+1)}+\dfrac{15}{2}
 \end{cases}
 \qquad\text{（3 分）}</span> (2) <span class="tex-math tex-display">D=\begin{bmatrix}5 &amp; 0 &amp; 0\\ 0 &amp; 6 &amp; 0\\ 0 &amp; 0 &amp; 4\end{bmatrix},\quad
 L=\begin{bmatrix}0 &amp; 0 &amp; 0\\ -1 &amp; 0 &amp; 0\\ 1 &amp; 2 &amp; 0\end{bmatrix},\quad
-U=\begin{bmatrix}0 &amp; -1 &amp; -3\\ 0 &amp; 0 &amp; -2\\ 0 &amp; 0 &amp; 0\end{bmatrix}</span> 迭代矩阵 <span class="tex-math tex-display">G=-(D+L)^{-1}U=\begin{bmatrix}0 &amp; 1/5 &amp; 3/5\\ 0 &amp; 1/30 &amp; \frac{13}{30}\\ 0 &amp; -1/15 &amp; -\frac{11}{30}\end{bmatrix}</span> ，由 <span class="tex-math">\rho(G)\le\|G\|_1&lt;1</span> 知 Gauss-Seidel 迭代收敛（原文如此）.（5 分）</p>
+U=\begin{bmatrix}0 &amp; -1 &amp; -3\\ 0 &amp; 0 &amp; -2\\ 0 &amp; 0 &amp; 0\end{bmatrix}</span> 迭代矩阵 <span class="tex-math tex-display">G=-(D+L)^{-1}U=\begin{bmatrix}0 &amp; 1/5 &amp; 3/5\\ 0 &amp; 1/30 &amp; \frac{13}{30}\\ 0 &amp; -1/15 &amp; -\frac{11}{30}\end{bmatrix}</span> ，由 <span class="tex-math">\rho(G)\le\|G\|_1&lt;1</span> 知 Gauss-Seidel 迭代收敛<span class="exam-errata">（勘误：实算 <span class="tex-math">\|G\|_1 = 7/5 &gt; 1</span>，应改用 <span class="tex-math">\|G\|_\infty = 4/5 &lt; 1</span>）</span>.（5 分）</p>
 <p>(3) 将 <span class="tex-math">A=\begin{pmatrix}5 &amp; -1 &amp; -3\\ -1 &amp; 6 &amp; -2\\ 1 &amp; 2 &amp; 4\end{pmatrix}</span> 拆成 <span class="tex-math">A=N-P</span>，则 <span class="tex-math">Ax=b\iff x=N^{-1}Px+N^{-1}b</span>. 取定 <span class="tex-math">N</span> 后迭代矩阵为 <span class="tex-math">N^{-1}P</span>.（5 分）</p>
 </dd>
 <dt><span>七、</span></dt>

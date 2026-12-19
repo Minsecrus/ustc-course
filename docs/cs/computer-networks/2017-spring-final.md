@@ -6,7 +6,7 @@ title: "2017 年春季学期计算机网络期末试卷（A 卷）"
 
 <div class="exam-links">
 
-[下载 PDF（101 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2017-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2017-spring-final/2017-spring-final.tex)
+[下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2017-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2017-spring-final/2017-spring-final.tex)
 
 </div>
 
@@ -127,7 +127,7 @@ title: "2017 年春季学期计算机网络期末试卷（A 卷）"
 </dd>
 <dt><span>8.</span></dt>
 <dd>
-<p>一个网络的子网掩码为 255.255.225.224（原文如此），该网络最多能有多少台主机？</p>
+<p>一个网络的子网掩码为 255.255.225.224<span class="exam-errata">（勘误：非合法连续掩码，疑为 255.255.255.224）</span>，该网络最多能有多少台主机？</p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

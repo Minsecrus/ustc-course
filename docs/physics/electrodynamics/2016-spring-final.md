@@ -6,7 +6,7 @@ title: "2016 年春季学期电动力学期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/physics/electrodynamics/2016-spring-final-answers) / [试题+答案](/physics/electrodynamics/2016-spring-final-with-answers) · [下载 PDF（84 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2016-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2016-spring-final/2016-spring-final.tex)
+**试题** / [答案](/physics/electrodynamics/2016-spring-final-answers) / [试题+答案](/physics/electrodynamics/2016-spring-final-with-answers) · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electrodynamics/pdf/2016-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electrodynamics/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -40,7 +40,7 @@ title: "2016 年春季学期电动力学期末试卷"
 
 <div class="exam-body" v-pre>
 <div class="minipage">
-<p>相距为 <span class="tex-math">2a</span> 的两个点电荷 <span class="tex-math">+e</span> 和 <span class="tex-math">-e</span> 绕着二者连线中心在 <span class="tex-math">xy</span> 平面内作匀速圆周运动，角速度为 <span class="tex-math">\omega</span>（设 <span class="tex-math">d\ll c/\omega</span>）（原文如此）。</p>
+<p>相距为 <span class="tex-math">2a</span> 的两个点电荷 <span class="tex-math">+e</span> 和 <span class="tex-math">-e</span> 绕着二者连线中心在 <span class="tex-math">xy</span> 平面内作匀速圆周运动，角速度为 <span class="tex-math">\omega</span>（设 <span class="tex-math">d\ll c/\omega</span>）<span class="exam-errata">（勘误：前文间距记为 <span class="tex-math">2a</span>，此处 <span class="tex-math">d</span> 应指间距 <span class="tex-math">2a</span>（或半径 <span class="tex-math">a</span>））</span>。</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2023 年秋季学期数学分析 B3 期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b3/2023-fall-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b3/2023-fall-midterm-with-answers) · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-midterm/2023-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b3/2023-fall-midterm) / **答案** / [试题+答案](/math/mathematical-analysis-b3/2023-fall-midterm-with-answers) · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2023-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2023-fall-midterm/2023-fall-midterm.tex)
 
 </div>
 
@@ -63,7 +63,7 @@ title: "2023 年秋季学期数学分析 B3 期中试卷参考解答"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>这题从课本定理 15.36 的证明改编而来，以下叙述证明概要。 任给 <span class="tex-math">x\in D</span>，任给 <span class="tex-math">D\ni x_n\to x</span>（2 分）。任给 <span class="tex-math">\{f_n\}</span> 的子列 <span class="tex-math">\{f_{n_k}\}</span>，成立 <span class="tex-math">f_{n_k}(x_n)\to f(x)</span>（原文如此，应为 <span class="tex-math">f_{n_k}(x_k)\to f(x)</span>）（4 分）。选正整数列 <span class="tex-math">k_1&lt;k_2&lt;\cdots\nearrow+\infty</span>，对于任意 <span class="tex-math">n</span>，成立 <span class="tex-math tex-display">|f_{k_n}(x_n)-f(x_n)|&lt;\frac1n\quad\text{（3 point）}.</span> 最后，<span class="tex-math">|f(x_n)-f(x)|\le|f(x_n)-f_{n_k}(x_n)|+|f_{k_n}(x_n)-f(x)|\to0</span>（原文如此，第一项应为 <span class="tex-math">|f(x_n)-f_{k_n}(x_n)|</span>）（3 分）。</p>
+<p>这题从课本定理 15.36 的证明改编而来，以下叙述证明概要。 任给 <span class="tex-math">x\in D</span>，任给 <span class="tex-math">D\ni x_n\to x</span>（2 分）。任给 <span class="tex-math">\{f_n\}</span> 的子列 <span class="tex-math">\{f_{n_k}\}</span>，成立 <span class="tex-math">f_{n_k}(x_n)\to f(x)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">f_{n_k}(x_k)\to f(x)</span>）</span>（4 分）。选正整数列 <span class="tex-math">k_1&lt;k_2&lt;\cdots\nearrow+\infty</span>，对于任意 <span class="tex-math">n</span>，成立 <span class="tex-math tex-display">|f_{k_n}(x_n)-f(x_n)|&lt;\frac1n\quad\text{（3 point）}.</span> 最后，<span class="tex-math">|f(x_n)-f(x)|\le|f(x_n)-f_{n_k}(x_n)|+|f_{k_n}(x_n)-f(x)|\to0</span><span class="exam-errata">（勘误：第一项应为 <span class="tex-math">|f(x_n)-f_{k_n}(x_n)|</span>）</span>（3 分）。</p>
 </dd>
 <dt><span>7.</span></dt>
 <dd>

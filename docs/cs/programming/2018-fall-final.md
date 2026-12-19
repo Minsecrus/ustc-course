@@ -6,7 +6,7 @@ title: "2018 年秋季学期计算机程序设计期末试卷（A 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/cs/programming/2018-fall-final-answers) / [试题+答案](/cs/programming/2018-fall-final-with-answers) · [下载 PDF（109 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/programming/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/programming/latex/2018-fall-final/2018-fall-final.tex)
+**试题** / [答案](/cs/programming/2018-fall-final-answers) / [试题+答案](/cs/programming/2018-fall-final-with-answers) · [下载 PDF（116 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/programming/pdf/2018-fall-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/programming/latex/2018-fall-final/2018-fall-final.tex)
 
 </div>
 
@@ -59,7 +59,7 @@ title: "2018 年秋季学期计算机程序设计期末试卷（A 卷）"
 <dd>
 <p>定义 <code>char a=127, b;</code> 计算 <code>b=a++;</code> 后，<code>a</code>、<code>b</code> 的值分别为（）</p>
 <p>A) <code>a=127; b=127;</code>B) <code>a=128; b=128;</code></p>
-<p>C) <code>a=-127; b=128;</code>D) <code>int b[2][2]={{4},5,6};</code>（原文如此）</p>
+<p>C) <code>a=-127; b=128;</code>D) <code>int b[2][2]={{4},5,6};</code><span class="exam-errata">（勘误：选项内容明显串题）</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>
@@ -147,7 +147,7 @@ do{
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>定义 <code>char a='B';</code> 语句 <code>printf{" c", a-'A'+'a');</code>（原文如此）的执行结果是<span class="blank"></span>。</p>
+<p>定义 <code>char a='B';</code> 语句 <code>printf{" c", a-'A'+'a');</code><span class="exam-errata">（勘误：疑为 <code>printf("%c", a-’A’+’a’);</code>）</span>的执行结果是<span class="blank"></span>。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -175,7 +175,7 @@ main(){
     if(i!=-1) printf(&quot;a[%d]=%d\n&quot;, i, a[i])
     else printf(&quot;not found! \n&quot;);
 }</code></pre>
-<p>（<code>if(i!=-1) printf(...)</code> 一行末尾缺分号，原文如此。）</p>
+<p><span class="exam-errata">（勘误：<code>if(i!=-1) printf(...)</code> 一行末尾缺分号）</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -197,7 +197,7 @@ int main() {
     puts(s);
     return O;
 }</code></pre>
-<p>（<code>Int</code>、<code>str{len-1-j] = c;</code>、<code>return O;</code> 均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>Int</code>、<code>str{len-1-j] = c;</code>、<code>return O;</code> 均按原卷照录）</span></p>
 </dd>
 <dt><span>5.</span></dt>
 <dd>
@@ -218,7 +218,7 @@ void printfstar(int a) {
     for (i=0; ______________i++) printf(&quot;*&quot;);
     printf(&quot;\n&quot;);
 }</code></pre>
-<p>（题干中函数名为 <code>printstar</code>，程序中为 <code>printfstar</code>；<code>Int</code> 均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：题干函数名为 <code>printstar</code>，程序中为 <code>printfstar</code>；<code>Int</code> 亦按原卷照录）</span></p>
 </dd>
 </dl>
 <h2 class="unnumbered" id="三据上下文补阅读程序写出程序运行结果共-25-分每题-5-分">三<span style="color: red">[据上下文补]</span>、阅读程序，写出程序运行结果（共 25 分，每题 5 分）</h2>
@@ -238,7 +238,7 @@ Int main(){
     y *=PLUS(x, y+1);
     printf(&quot;%d\n&quot;, y~~
 }</code></pre>
-<p>（<code>Int</code> 及末行 <code>printf("%d\n", y~~</code> 均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>Int</code> 及末行 <code>printf("%d\n", y~~</code> 均按原卷照录）</span></p>
 </dd>
 <dt><span>第 2 题</span></dt>
 <dd>
@@ -255,7 +255,7 @@ int main() {
         }
     }
 }</code></pre>
-<p>（<code>If</code>、<code>n! =3</code> 及最后一个 <code>printf</code> 中格式串缺右引号均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>If</code>、<code>n! =3</code> 及末行 <code>printf</code> 格式串缺右引号均按原卷照录）</span></p>
 </dd>
 <dt><span>第 3 题</span></dt>
 <dd>
@@ -271,7 +271,7 @@ char s[10]=&quot;abcde&quot;, i;
         }
     }
 }</code></pre>
-<p>（<code>for(i=0:; ...)</code> 按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>for(i=0:; ...)</code> 按原卷照录）</span></p>
 </dd>
 <dt><span>第 4 题</span></dt>
 <dd>
@@ -285,7 +285,7 @@ main() {
     Int b[15]={0, 1, 2,3,4,5};
     recurse(b, 1);
 }</code></pre>
-<p>（<code>recurse{int *a, int k)</code>、<code>if(a[k] ==)</code>、<code>Int</code> 均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>recurse{int *a, int k)</code>、<code>if(a[k] ==)</code>、<code>Int</code> 均按原卷照录）</span></p>
 </dd>
 <dt><span>第 5 题</span></dt>
 <dd>
@@ -307,7 +307,7 @@ main() {
     swap3(pa, &amp;pb);
     printf(&quot;%d, %d, %d, %d\n&quot;, a, b, *pa, *pb);
 }</code></pre>
-<p>（<code>swap1{&amp;a,&amp;b};</code>、<code>swap2</code> 中的 <code>a=*b;</code> 均按原卷照录；原卷未给出 <code>swap3</code> 的定义，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>swap1{&amp;a,&amp;b};</code>、<code>swap2</code> 中的 <code>a=*b;</code> 均按原卷照录；原卷未给出 <code>swap3</code> 定义）</span></p>
 </dd>
 </dl>
 <h2 class="unnumbered" id="四据上下文补编程应用题共-35-分空间不够可写在答题纸背面并注明">四<span style="color: red">[据上下文补]</span>、编程应用题（共 35 分，空间不够可写在答题纸背面并注明）</h2>
@@ -354,7 +354,7 @@ main( ) {//无需抄写 main( )以上的=语句
     struct student s, *ps=NULL, *head  =NULL;
     FILE *fp
     Scanf(&quot;%s&quot;, s.num);    }</code></pre>
-<p>（<code>Int</code>、<code>Scanf</code>、<code>FILE *fp</code> 后缺分号及注释中的“=”均按原卷照录，原文如此。）</p>
+<p><span class="exam-errata">（勘误：代码中 <code>Int</code>、<code>Scanf</code>、<code>FILE *fp</code> 后缺分号及注释中的“=”均按原卷照录）</span></p>
 </dd>
 </dl>
 </div>

@@ -6,7 +6,7 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）参考解�
 
 <div class="exam-links">
 
-[试题](/math/time-series-analysis/2021-spring-final-a) / **答案** / [试题+答案](/math/time-series-analysis/2021-spring-final-a-with-answers) · [下载 PDF（90 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2021-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2021-spring-final-a/2021-spring-final-a.tex)
+[试题](/math/time-series-analysis/2021-spring-final-a) / **答案** / [试题+答案](/math/time-series-analysis/2021-spring-final-a-with-answers) · [下载 PDF（105 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/time-series-analysis/pdf/2021-spring-final-a-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/time-series-analysis/latex/2021-spring-final-a/2021-spring-final-a.tex)
 
 </div>
 
@@ -72,7 +72,7 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）参考解�
              (-1)^n a^j, &amp; j = 3n + 1, \\
              0, &amp; i = 3n + 2.
            \end{cases}
-\end{align*}</span> （注：原解答此处下标 <span class="tex-math">t-1, t-2</span> 及条件 <span class="tex-math">i = 3n + 2</span> 均为原文如此，意指 <span class="tex-math">j-1, j-2</span> 与 <span class="tex-math">j = 3n + 2</span>。）从而 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：下标 <span class="tex-math">t-1, t-2</span> 及条件 <span class="tex-math">i = 3n + 2</span> 应为 <span class="tex-math">j-1, j-2</span> 与 <span class="tex-math">j = 3n + 2</span>）</span>从而 <span class="tex-math tex-display">\begin{align*}
   X_t &amp;= \sum_{n=0}^{\infty} (-1)^n a^{3n} e_{t-3n} + \sum_{n=0}^{\infty} (-1)^n a^{3n+1} e_{t-3n-1} \\
       &amp;= \sum_{n=0}^{\infty} (-1)^n a^{3n}(\varepsilon_{t-3n} - 0.4\varepsilon_{t-3n-1}) + \sum_{n=0}^{\infty} (-1)^n a^{3n+1}(\varepsilon_{t-3n-1} - 0.4\varepsilon_{t-3n-2}) \\
       &amp;= \sum_{n=0}^{\infty} (-1)^n 0.8^{3n}\varepsilon_{t-3n} + 0.4\sum_{n=0}^{\infty} (-1)^n 0.8^{3n}\varepsilon_{t-3n-1} - 0.4\sum_{n=0}^{\infty} (-1)^n 0.8^{3n+1}\varepsilon_{t-3n-2}.
@@ -80,23 +80,23 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）参考解�
     (-1)^n 0.8^j, &amp; j = 3n, \\
     0.4(-1)^n 0.8^j, &amp; j = 3n + 1, \\
     0.4(-1)^n 0.8^{j+1}, &amp; j = 3n + 2.
-  \end{cases}</span> （原文如此；按上式展开结果，<span class="tex-math">j = 3n + 1</span> 项系数为 <span class="tex-math">0.4(-1)^n 0.8^{j-1}</span>，<span class="tex-math">j = 3n + 2</span> 项系数为 <span class="tex-math">-0.4(-1)^n 0.8^{j-1}</span>。）</p>
+  \end{cases}</span> <span class="exam-errata">（勘误：按上式展开结果，<span class="tex-math">j = 3n + 1</span> 项系数为 <span class="tex-math">0.4(-1)^n 0.8^{j-1}</span>，<span class="tex-math">j = 3n + 2</span> 项系数为 <span class="tex-math">-0.4(-1)^n 0.8^{j-1}</span>）</span></p>
 <p><strong>另解：</strong>由前文中 Wold 系数的递推式，考虑对应线性差分方程的特征多项式 <span class="tex-math tex-display">\lambda^2 - 0.8\lambda + 0.64 = 0.</span> 其根为 <span class="tex-math tex-display">\lambda_1 = 0.4 - 0.4\sqrt{3}\mathrm{i}, \quad \lambda_2 = 0.4 + 0.4\sqrt{3}\mathrm{i}.</span> 则该差分方程的通解为 <span class="tex-math">\psi_j = c_1\lambda_1^j + c_2\lambda_2^j</span>。由 <span class="tex-math">\psi_0 = 1</span>，<span class="tex-math">\psi_1 = 0.4</span>，解得 <span class="tex-math">c_1 = c_2 = 0.5</span>，故 <span class="tex-math">\psi_j = \dfrac{0.4^j}{2}\bigl[(1 - \sqrt{3}\mathrm{i})^j + (1 + \sqrt{3}\mathrm{i})^j\bigr]</span>。</p>
-<p>（2）由于 <span class="tex-math">\varepsilon_t = \dfrac{A(L)}{B(L)}X_t = X_t - 0.4X_{t-1} + 0.48\sum_{j=2}^{\infty} 0.4^j X_{t-j}</span>（原文如此；应为 <span class="tex-math">0.48\sum_{j=0}^{\infty} 0.4^j X_{t-2-j}</span>），则 <span class="tex-math">X_{t+l}</span> 的最佳线性预测为： <span class="tex-math tex-display">\begin{align*}
+<p>（2）由于 <span class="tex-math">\varepsilon_t = \dfrac{A(L)}{B(L)}X_t = X_t - 0.4X_{t-1} + 0.48\sum_{j=2}^{\infty} 0.4^j X_{t-j}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">0.48\sum_{j=0}^{\infty} 0.4^j X_{t-2-j}</span>）</span>，则 <span class="tex-math">X_{t+l}</span> 的最佳线性预测为： <span class="tex-math tex-display">\begin{align*}
   L(X_{t+l} \mid X_t, \dots)
   &amp;= \sum_{j=0}^{l} \psi_j \hat{\varepsilon}_{t+l-j} \\
   &amp;= \sum_{j=0}^{l} \psi_j\left(X_{t-j} - 0.4X_{t-1-j} + 3\sum_{k=2}^{\infty} 0.4^k X_{t-j-k}\right)
-\end{align*}</span> 从而 <span class="tex-math">X_{t+l} - L(X_{t+l} \mid X_t, \dots) = \sum_{j=0}^{l} \psi_j \varepsilon_{t+l-j}</span>。故 <span class="tex-math">X_{t+l}</span> 的 <span class="tex-math">95\%</span> 置信区间为 <span class="tex-math tex-display">\left[L(X_{t+l} \mid X_t, \dots) - 1.96\sigma\sqrt{\sum_{j=0}^{l} \psi_j^2},\; L(X_{t+l} \mid X_t, \dots) + 1.96\sigma\sqrt{\sum_{j=0}^{l} \psi_j^2}\right].</span> （注：原解答此处上标均写作 <span class="tex-math">l</span>，原文如此；预测未来项应为 <span class="tex-math">\sum_{j=0}^{l-1}\psi_j\varepsilon_{t+l-j}</span> 及 <span class="tex-math">\sum_{j=0}^{l-1}\psi_j^2</span>。）</p>
+\end{align*}</span> 从而 <span class="tex-math">X_{t+l} - L(X_{t+l} \mid X_t, \dots) = \sum_{j=0}^{l} \psi_j \varepsilon_{t+l-j}</span>。故 <span class="tex-math">X_{t+l}</span> 的 <span class="tex-math">95\%</span> 置信区间为 <span class="tex-math tex-display">\left[L(X_{t+l} \mid X_t, \dots) - 1.96\sigma\sqrt{\sum_{j=0}^{l} \psi_j^2},\; L(X_{t+l} \mid X_t, \dots) + 1.96\sigma\sqrt{\sum_{j=0}^{l} \psi_j^2}\right].</span> <span class="exam-errata">（勘误：求和上标 <span class="tex-math">l</span> 应为 <span class="tex-math">l-1</span>，预测未来项应为 <span class="tex-math">\sum_{j=0}^{l-1}\psi_j\varepsilon_{t+l-j}</span> 及 <span class="tex-math">\sum_{j=0}^{l-1}\psi_j^2</span>）</span></p>
 <p>（3）<span class="tex-math">X_t</span> 的谱密度为 <span class="tex-math tex-display">\begin{align*}
   f(\lambda) &amp;= \frac{\sigma^2}{2\pi}\frac{|1 - 0.4\mathrm{e}^{-\mathrm{i}\lambda}|^2}{|1 - 0.8\mathrm{e}^{-\mathrm{i}\lambda} + 0.64\mathrm{e}^{-2\mathrm{i}\lambda}|^2} \\
              &amp;= \frac{\sigma^2}{2\pi}\frac{1.16 - 0.8\cos\lambda}{3.0496 + 1.28\cos 2\lambda + 0.512\cos\lambda}.
-\end{align*}</span> （注：分母化简常数与一次余弦系数均为原文如此。）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：分母化简应为 <span class="tex-math">2.0496 + 1.28\cos 2\lambda - 2.624\cos\lambda</span>）</span></p>
 </div>
 
 ## 三、（18 分）
 
 <div class="exam-body" v-pre>
-<p>（1）移项后有 <span class="tex-math">\hat{X}_t(l) = a\hat{X}_t(l) - \dfrac{a^2}{4}\hat{X}_t(l-1)</span>（原文如此，意指 <span class="tex-math">\hat{X}_t(l) = a\hat{X}_t(l-1) - \dfrac{a^2}{4}\hat{X}_t(l-2)</span>）。易知 <span class="tex-math">\hat{X}_t(l) - \dfrac{a}{2}\hat{X}_t(l-1)</span> 是一个公比 <span class="tex-math">q = \dfrac{a}{2}</span> 的等比数列。计算整理后可得 <span class="tex-math tex-display">\hat{X}_t(l) = \left(\frac{a}{2}\right)^l\left((l + 1)X_t - \frac{la}{2}X_{t-1}\right).</span></p>
+<p>（1）移项后有 <span class="tex-math">\hat{X}_t(l) = a\hat{X}_t(l) - \dfrac{a^2}{4}\hat{X}_t(l-1)</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\hat{X}_t(l) = a\hat{X}_t(l-1) - \dfrac{a^2}{4}\hat{X}_t(l-2)</span>）</span>。易知 <span class="tex-math">\hat{X}_t(l) - \dfrac{a}{2}\hat{X}_t(l-1)</span> 是一个公比 <span class="tex-math">q = \dfrac{a}{2}</span> 的等比数列。计算整理后可得 <span class="tex-math tex-display">\hat{X}_t(l) = \left(\frac{a}{2}\right)^l\left((l + 1)X_t - \frac{la}{2}X_{t-1}\right).</span></p>
 <p>（2） <span class="tex-math tex-display">\begin{align*}
   E[e_t(l)^2] &amp;= E\bigl(X_{t+l} - \hat{X}_t(l)\bigr)^2 \\
               &amp;= E\left(X_{t+l} - (l+1)\left(\frac{a}{2}\right)^l X_t + l\left(\frac{a}{2}\right)^{l+1} X_{t-1}\right)^2 \\
@@ -109,14 +109,14 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）参考解�
 ## 四、（15 分）
 
 <div class="exam-body" v-pre>
-<p>（1）证明是线性平序列（原文如此）。</p>
+<p>（1）证明是线性平稳序列。</p>
 <p>不妨先假设 <span class="tex-math">m &gt; n</span>，当 <span class="tex-math">m, n \to \infty</span> 时则有 <span class="tex-math tex-display">\begin{align*}
   \|Y_m - Y_n\|_2^2
   &amp;= \left\|\sum_{n &lt; j \le m} h_j X_{t-j}\right\|_2^2
    = \sum_{n &lt; i, j \le m} h_i h_j \langle X_{t-i}, X_{t-j}\rangle \\
   &amp;= \sum_{n &lt; i, j \le m} h_i h_j \gamma(i - j)
    \le \gamma(0)\sum_{n &lt; i \le m} |h_i|^2 \to 0.
-\end{align*}</span> （注：原解答最后一步放缩为原文如此，严格应由 Cauchy–Schwarz/三角不等式得 <span class="tex-math">\|Y_m - Y_n\|_2 \le \sqrt{\gamma(0)}\sum_{n&lt;i\le m}|h_i| \to 0</span>。） <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> <span class="exam-errata">（勘误：最后一步放缩有误，严格应由 Cauchy–Schwarz/三角不等式得 <span class="tex-math">\|Y_m - Y_n\|_2 \le \sqrt{\gamma(0)}\sum_{n&lt;i\le m}|h_i| \to 0</span>）</span> <span class="tex-math tex-display">\begin{align*}
   EY_t &amp;= \lim_{n \to \infty} EY_n = \lim_{n \to \infty} E\sum_{j=0}^{n} h_j X_{t-j} \\
        &amp;= \lim_{n \to \infty} \sum_{j=0}^{n} h_j EX_{t-j} \\
        &amp;= \sum_{j=0}^{+\infty} h_j EX_{t-j} = EX_t \sum_{j=0}^{+\infty} h_j = 0, \\
@@ -127,21 +127,21 @@ title: "2021 年春季学期时间序列分析期末试卷（A 卷）参考解�
 \end{align*}</span> 因为 <span class="tex-math">X_t</span> 是平稳的，故而 <span class="tex-math">E(Y_t Y_{t+h})</span> 只依赖于 <span class="tex-math">h</span>，因此 <span class="tex-math">Y_t</span> 是平稳的。</p>
 <p>（2）计算谱密度。</p>
 <p>直接使用书本上 (7.11) 公式，可以得到绝对可和的保时线性滤波器的谱密度为： <span class="tex-math tex-display">f_Y(\lambda) = |H(\mathrm{e}^{-\mathrm{i}\lambda})|^2 f_X(\lambda).</span> 其中 <span class="tex-math">H(z) = \sum_{j=0}^{\infty} h_j z^j</span>，<span class="tex-math">|z| \le 1</span>。</p>
-<p>由于 <span class="tex-math">|\phi| &lt; 1</span>（原文如此，指 <span class="tex-math">\phi_1</span>），<span class="tex-math">\{X_t\}</span> 是平稳的，因此 <span class="tex-math tex-display">EX_t = 0, \qquad \gamma(0) = \phi^2 \gamma(0) + \sigma^2,</span> 因此得到 <span class="tex-math">\gamma(0) = \dfrac{\sigma^2}{1 - \phi^2}</span>。 <span class="tex-math tex-display">\begin{align*}
+<p>由于 <span class="tex-math">|\phi| &lt; 1</span><span class="exam-errata">（勘误：此处 <span class="tex-math">\phi</span> 实指 <span class="tex-math">\phi_1</span>）</span>，<span class="tex-math">\{X_t\}</span> 是平稳的，因此 <span class="tex-math tex-display">EX_t = 0, \qquad \gamma(0) = \phi^2 \gamma(0) + \sigma^2,</span> 因此得到 <span class="tex-math">\gamma(0) = \dfrac{\sigma^2}{1 - \phi^2}</span>。 <span class="tex-math tex-display">\begin{align*}
   \gamma(h) &amp;= E(X_{t+h} X_t) \\
             &amp;= E\bigl[(\varepsilon_{t+h} + \phi\varepsilon_{t+h-1} + \cdots + \phi^h\varepsilon_t + \cdots)(\varepsilon_t + \phi\varepsilon_{t-1} + \cdots)\bigr] \\
             &amp;= \phi^h (1 + \phi^2 + \phi^4 + \cdots)\sigma^2 \\
             &amp;= \frac{\phi^h}{1 - \phi^2}\sigma^2.
-\end{align*}</span> 因此，自相关系数为 <span class="tex-math">\rho(h) = \phi^h</span>，则 <span class="tex-math tex-display">f_X(\lambda) = \sum_{h=-\infty}^{\infty} \gamma(h)\mathrm{e}^{-\mathrm{i}h\lambda} = \frac{\sigma^2}{2\pi}(1 - 2\phi\cos\lambda + \phi^2)^{-1}</span> （注：中间求和前原解答漏写系数 <span class="tex-math">\frac{1}{2\pi}</span>，原文如此。）或者直接套用书本上的推论 3.2，可以直接得出 <span class="tex-math tex-display">f_X(\lambda) = \frac{1}{2\pi}\sum_{k=-\infty}^{\infty} \gamma_k \mathrm{e}^{-\mathrm{i}k\lambda} = \frac{\sigma^2}{2\pi|1 - \phi_1(\mathrm{e}^{\mathrm{i}\lambda})|^2} = \frac{\sigma^2}{2\pi}(1 - 2\phi\cos\lambda + \phi^2)^{-1}.</span> （注：原解答中 <span class="tex-math">1 - \phi_1(\mathrm{e}^{\mathrm{i}\lambda})</span> 为原文如此。）</p>
+\end{align*}</span> 因此，自相关系数为 <span class="tex-math">\rho(h) = \phi^h</span>，则 <span class="tex-math tex-display">f_X(\lambda) = \sum_{h=-\infty}^{\infty} \gamma(h)\mathrm{e}^{-\mathrm{i}h\lambda} = \frac{\sigma^2}{2\pi}(1 - 2\phi\cos\lambda + \phi^2)^{-1}</span> <span class="exam-errata">（勘误：中间求和前漏写系数 <span class="tex-math">\frac{1}{2\pi}</span>）</span>或者直接套用书本上的推论 3.2，可以直接得出 <span class="tex-math tex-display">f_X(\lambda) = \frac{1}{2\pi}\sum_{k=-\infty}^{\infty} \gamma_k \mathrm{e}^{-\mathrm{i}k\lambda} = \frac{\sigma^2}{2\pi|1 - \phi_1(\mathrm{e}^{\mathrm{i}\lambda})|^2} = \frac{\sigma^2}{2\pi}(1 - 2\phi\cos\lambda + \phi^2)^{-1}.</span> <span class="exam-errata">（勘误：<span class="tex-math">1 - \phi_1(\mathrm{e}^{\mathrm{i}\lambda})</span> 应为 <span class="tex-math">1 - \phi_1\mathrm{e}^{\mathrm{i}\lambda}</span>）</span></p>
 </div>
 
 ## 五、（15 分）
 
 <div class="exam-body" v-pre>
 <p>（1）计算谱密度函数。<span class="tex-math">\mathrm{AR}(p)</span> 模型的谱密度函数为： <span class="tex-math tex-display">f_X(\omega) = \frac{1}{2\pi}\sum_{k=-\infty}^{\infty} \gamma_k \mathrm{e}^{-\mathrm{i}k\omega}.</span> 按照上面思路求出来自相关函数就可以。此外，书本上 p67 有推论 3.2，<span class="tex-math">\mathrm{AR}(p)</span> 有谱密度： <span class="tex-math tex-display">f_X(\omega) = \frac{1}{2\pi}\sum_{k=-\infty}^{\infty} \gamma_k \mathrm{e}^{-\mathrm{i}k\omega} = \frac{\sigma^2}{2\pi |A(\mathrm{e}^{\mathrm{i}\omega})|^2}.</span> 在这道题目中，<span class="tex-math">A(z) = 1 - a_1 z - \cdots - a_p z^p</span>。</p>
-<p>（2）验证是 <span class="tex-math">\mathrm{MA}(p)</span> 序列。首先，知道 <span class="tex-math">Y</span> 的谱密度函数为 <span class="tex-math tex-display">f_Y(\omega) = \frac{1}{4\pi^2 f_Y(\omega)} = \frac{|A(\mathrm{e}^{\mathrm{i}\omega})|^2}{2\pi \sigma^2}.</span> （注：分母中 <span class="tex-math">f_Y(\omega)</span> 为原文如此，应为 <span class="tex-math">f_X(\omega)</span>。）利用 p90 的定理 1.1 可以得到这个就是 <span class="tex-math">\mathrm{MA}(p)</span> 序列的谱密度函数形式，因此得到 <span class="tex-math">Y_t</span> 是一个 <span class="tex-math">\mathrm{MA}(p)</span> 序列。</p>
+<p>（2）验证是 <span class="tex-math">\mathrm{MA}(p)</span> 序列。首先，知道 <span class="tex-math">Y</span> 的谱密度函数为 <span class="tex-math tex-display">f_Y(\omega) = \frac{1}{4\pi^2 f_Y(\omega)} = \frac{|A(\mathrm{e}^{\mathrm{i}\omega})|^2}{2\pi \sigma^2}.</span> <span class="exam-errata">（勘误：分母中 <span class="tex-math">f_Y(\omega)</span> 应为 <span class="tex-math">f_X(\omega)</span>）</span>利用 p90 的定理 1.1 可以得到这个就是 <span class="tex-math">\mathrm{MA}(p)</span> 序列的谱密度函数形式，因此得到 <span class="tex-math">Y_t</span> 是一个 <span class="tex-math">\mathrm{MA}(p)</span> 序列。</p>
 <p>（3）注意是计算相关函数，不是自协方差函数。由前面验证的谱密度函数可以直接得出来 <span class="tex-math tex-display">Y_t = A(B)\epsilon_t = \epsilon_t - a_1\epsilon_{t-1} - \cdots - a_p\epsilon_{t-p}.</span> 计算相关系数就可以。计算得出： <span class="tex-math tex-display">\begin{align*}
   \gamma_k &amp;= 0, \quad |k| &gt; p, \\
   \gamma_k &amp;= \sigma^2\sum_{j=0}^{p-k} a_j a_{j+k} \quad (\text{where } a_0 = 1), \quad 0 \le k \le p,
-\end{align*}</span> 就可以的计算出来自相关函数（注意上面，当 <span class="tex-math">-p \le k &lt; 0</span> 时，需要把上面的表达式 <span class="tex-math">k</span> 换成 <span class="tex-math">-k</span>）。或者利用谱密度函数的定义： <span class="tex-math tex-display">\gamma_k = \int_{-\pi}^{\pi} f_Y(\lambda)\mathrm{e}^{\mathrm{i}k\lambda}\,\mathrm{d}\lambda</span> 来计算自协方差函数。（注：原解答未再将 <span class="tex-math">\gamma_k</span> 除以 <span class="tex-math">\gamma_0</span>，且对 <span class="tex-math">j \ge 1</span> 未写出 <span class="tex-math">-a_j</span> 的符号细节，均保持原文如此。）</p>
+\end{align*}</span> 就可以的计算出来自相关函数（注意上面，当 <span class="tex-math">-p \le k &lt; 0</span> 时，需要把上面的表达式 <span class="tex-math">k</span> 换成 <span class="tex-math">-k</span>）。或者利用谱密度函数的定义： <span class="tex-math tex-display">\gamma_k = \int_{-\pi}^{\pi} f_Y(\lambda)\mathrm{e}^{\mathrm{i}k\lambda}\,\mathrm{d}\lambda</span> 来计算自协方差函数。<span class="exam-errata">（勘误：未再将 <span class="tex-math">\gamma_k</span> 除以 <span class="tex-math">\gamma_0</span>，且对 <span class="tex-math">j \ge 1</span> 未写出 <span class="tex-math">-a_j</span> 的符号细节）</span></p>
 </div>

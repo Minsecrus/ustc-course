@@ -35,7 +35,7 @@ title: "2021 年秋季学期微分几何（H）期中试卷"
 <dd>
 <p>设 <span class="tex-math">C</span> 是 <span class="tex-math">E^3</span> 中的正则曲线，曲率为 <span class="tex-math">k\neq 0</span>，挠率为 <span class="tex-math">\tau</span>。</p>
 <p>（1）若 <span class="tex-math">C</span> 的法平面过定点，证明 <span class="tex-math">C</span> 是球面曲线；</p>
-<p>（2）若 <span class="tex-math">C</span> 使（原文如此）某曲面的曲率线，且其法向是此曲面法向，证明 <span class="tex-math">C</span> 是平面曲线；</p>
+<p>（2）若 <span class="tex-math">C</span> 是某曲面的曲率线，且其法向是此曲面法向，证明 <span class="tex-math">C</span> 是平面曲线；</p>
 <p>（3）若 <span class="tex-math">C</span> 可以与 <span class="tex-math">E^3</span> 中另一曲线建立一一对应，且在对应点处它们有公共的主法线，<span class="tex-math">\tau\neq 0</span>，证明存在常数 <span class="tex-math">a,b</span>，使 <span class="tex-math">ak+b\tau=1</span>。（20分）</p>
 <p><span>（整理者提示：最后一问不会的可以搜一搜 Bertrand 伴侣线。）</span></p>
 </dd>

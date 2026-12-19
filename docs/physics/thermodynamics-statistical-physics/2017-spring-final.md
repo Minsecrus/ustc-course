@@ -50,7 +50,7 @@ title: "2017 年春季学期热力学与统计物理（A）期末试卷"
 </dd>
 <dt><span>二、</span></dt>
 <dd>
-<p>体积为 <span class="tex-math">V</span> 的容器里有 <span class="tex-math">N</span> 个相互作用很弱的原子。外磁场为 <span class="tex-math">H</span> 时，单个原子的能量近似为 <span class="tex-math">\sigma\mu H+\mathbf{p}^2/(2m)</span>，其中 <span class="tex-math">\mathbf{p}</span>，<span class="tex-math">m</span> 和 <span class="tex-math">\mu</span> 分别是是（原文如此）原子的动量，质量和磁矩；<span class="tex-math">\sigma=\pm1</span> 是自旋量子数。</p>
+<p>体积为 <span class="tex-math">V</span> 的容器里有 <span class="tex-math">N</span> 个相互作用很弱的原子。外磁场为 <span class="tex-math">H</span> 时，单个原子的能量近似为 <span class="tex-math">\sigma\mu H+\mathbf{p}^2/(2m)</span>，其中 <span class="tex-math">\mathbf{p}</span>，<span class="tex-math">m</span> 和 <span class="tex-math">\mu</span> 分别是原子的动量，质量和磁矩；<span class="tex-math">\sigma=\pm1</span> 是自旋量子数。</p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>

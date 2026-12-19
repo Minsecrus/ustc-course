@@ -6,7 +6,7 @@ title: "2021 年秋季学期数学分析 B1 期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/mathematical-analysis-b1/2021-fall-midterm) / [答案](/math/mathematical-analysis-b1/2021-fall-midterm-answers) / **试题+答案** · [下载 PDF（70 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2021-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2021-fall-midterm/2021-fall-midterm.tex)
+[试题](/math/mathematical-analysis-b1/2021-fall-midterm) / [答案](/math/mathematical-analysis-b1/2021-fall-midterm-answers) / **试题+答案** · [下载 PDF（74 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b1/pdf/2021-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b1/latex/2021-fall-midterm/2021-fall-midterm.tex)
 
 </div>
 
@@ -60,7 +60,7 @@ title: "2021 年秋季学期数学分析 B1 期中试卷及参考解答"
 y^{(n)}(x)&amp;=\sum_{k=0}^n\binom{k}{n}(x^2)^{(k)}(e^{-x})^{(n-k)}\\
 &amp;=(-1)^nx^2e^{-x}+(-1)^{n-1}2nxe^{-x}+(-1)^{n-2}n(n-1)e^{-x}\\
 &amp;=(-1)^ne^{-x}\bigl(x^2-2nx+n(n-1)\bigr).
-\end{aligned}\tag*{（……8 分）}</span> （第一行组合数原文如此，应为 <span class="tex-math">\binom nk</span>。）</p>
+\end{aligned}\tag*{（……8 分）}</span> <span class="exam-errata">（勘误：第一行组合数应为 <span class="tex-math">\binom nk</span>）</span></p>
 <p>因此 <span class="tex-math tex-display">\begin{aligned}
 f(x)&amp;=xy^{(n+1)}(x)+(n+x-2)y^{(n)}(x)+ny^{(n-1)}(x)\\
 &amp;=x\Bigl((-1)^{n+1}e^{-x}\bigl(x^2-2(n+1)x+n(n+1)\bigr)\Bigr)\\
@@ -78,7 +78,7 @@ f(x)&amp;=xy^{(n+1)}(x)+(n+x-2)y^{(n)}(x)+ny^{(n-1)}(x)\\
 <dt><span>六、</span></dt>
 <dd>
 <p>（10 分）设函数 <span class="tex-math">y=y(x)</span> 是由方程 <span class="tex-math">y=1+xe^y</span> 确定的隐函数。求该函数曲线上点 <span class="tex-math">(0,1)</span> 处的切线方程。</p>
-<p><strong>【解答】</strong> <strong>解</strong>该隐函数就是函数 <span class="tex-math">f(x)=e^{-x}(x-1)</span> 的反函数。显然 <span class="tex-math">f(x)</span> 可导，且 <span class="tex-math">f'(1)=e^{-1}&lt;0</span>（原文如此，应为 <span class="tex-math">&gt;0</span>）。故，<span class="tex-math">y(x)</span> 在 <span class="tex-math">f(1)=0</span> 附近可导，且 <span class="tex-math">y'(0)=e</span>。于是，在点 <span class="tex-math">(0,1)</span> 处，函数 <span class="tex-math">y(x)</span> 的切线方程为 <span class="tex-math tex-display">y=ex+1.</span></p>
+<p><strong>【解答】</strong> <strong>解</strong>该隐函数就是函数 <span class="tex-math">f(x)=e^{-x}(x-1)</span> 的反函数。显然 <span class="tex-math">f(x)</span> 可导，且 <span class="tex-math">f'(1)=e^{-1}&lt;0</span><span class="exam-errata">（勘误：应为 <span class="tex-math">&gt;0</span>）</span>。故，<span class="tex-math">y(x)</span> 在 <span class="tex-math">f(1)=0</span> 附近可导，且 <span class="tex-math">y'(0)=e</span>。于是，在点 <span class="tex-math">(0,1)</span> 处，函数 <span class="tex-math">y(x)</span> 的切线方程为 <span class="tex-math tex-display">y=ex+1.</span></p>
 </dd>
 <dt><span>七、</span></dt>
 <dd>
@@ -104,7 +104,7 @@ h(x)&amp;=\frac{h^{(n)}(\theta_2x)}{n!}x^n=\frac{f^{(n)}(\theta_2x-k)}{n!}x^n.
 \end{aligned}</span> 因此 <span class="tex-math tex-display">\begin{aligned}
 |g(x)|&amp;\leqslant|\theta_1x+k|\cdot|x|^n,\\
 |h(x)|&amp;\leqslant|\theta_2x+k|\cdot|x|^n.
-\end{aligned}</span> （第二式原文如此，应为 <span class="tex-math">|\theta_2x-k|</span>。）</p>
+\end{aligned}</span> <span class="exam-errata">（勘误：第二式应为 <span class="tex-math">|\theta_2x-k|</span>）</span></p>
 <p>令 <span class="tex-math">n\to\infty</span> 得 <span class="tex-math">g(x)=0</span>，<span class="tex-math">h(x)=0</span>，<span class="tex-math">x\in(-1,1)</span>。于是 <span class="tex-math">f(x)=0</span>，<span class="tex-math">x\in[-k-1,k+1]</span>。根据归纳原理可知 <span class="tex-math">f(x)=0</span>，<span class="tex-math">x\in\mathbb R</span>。 （7 分）</p>
 </dd>
 </dl>

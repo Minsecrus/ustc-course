@@ -6,7 +6,7 @@ title: "2007 年秋季学期计算方法期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/numerical-methods/2007-fall-final) / [答案](/math/numerical-methods/2007-fall-final-answers) / **试题+答案** · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2007-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2007-fall-final/2007-fall-final.tex)
+[试题](/math/numerical-methods/2007-fall-final) / [答案](/math/numerical-methods/2007-fall-final-answers) / **试题+答案** · [下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/numerical-methods/pdf/2007-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/numerical-methods/latex/2007-fall-final/2007-fall-final.tex)
 
 </div>
 
@@ -53,7 +53,7 @@ title: "2007 年秋季学期计算方法期末试卷及参考解答"
 <dd>
 <p>（6 分）写出以 <span class="tex-math">(-\alpha,f(-\alpha),f'(-\alpha))</span>，<span class="tex-math">(0,f(0),f'(0))</span>，<span class="tex-math">(\alpha,f(\alpha),f'(\alpha))</span> 为插值点构造的插值多项式的截断误差：</p>
 <p><span class="blank"></span>。</p>
-<p><strong>【解答】</strong> <span class="tex-math">\dfrac{f^{(6)}(\xi)}{6!}(x-\alpha)^2(x)^2(x-\alpha)^2,\ \xi\in[a,c]</span>（原文如此）（4 分）</p>
+<p><strong>【解答】</strong> <span class="tex-math">\dfrac{f^{(6)}(\xi)}{6!}(x-\alpha)^2(x)^2(x-\alpha)^2,\ \xi\in[a,c]</span><span class="exam-errata">（勘误：首因子应为 <span class="tex-math">(x+\alpha)^2</span>，且区间 <span class="tex-math">[a,c]</span> 未定义（应含 <span class="tex-math">x,-\alpha,\alpha</span>））</span>（4 分）</p>
 </dd>
 </dl>
 </div>
@@ -73,7 +73,7 @@ f(x_i) &amp; 0 &amp; 3 &amp; 2
 =\begin{pmatrix} \sum y_i\\ \sum x_i^2 y_i\end{pmatrix}</span> <span class="tex-math tex-display">\begin{pmatrix} 3 &amp; 6\\ 6 &amp; 18\end{pmatrix}
 \begin{pmatrix} a\\ b\end{pmatrix}
 =\begin{pmatrix} 5\\ 11\end{pmatrix}\quad\text{（6 分）}</span> <span class="tex-math tex-display">\begin{pmatrix} a\\ b\end{pmatrix}
-=\begin{pmatrix} 9\\ 10\end{pmatrix}\quad\text{（原文如此）（4 分）}</span></p>
+=\begin{pmatrix} 9\\ 10\end{pmatrix}\quad\text{（4 分）}</span> <span class="exam-errata">（勘误：由上一式解得 <span class="tex-math">(a,b)^T=(\frac{4}{3},\frac{1}{6})^T</span>）</span></p>
 </dd>
 <dt><span>9.</span></dt>
 <dd>

@@ -38,7 +38,7 @@ title: "2020 年春季学期数学分析 A2 期末试卷及参考解答"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>且（原文如此，疑为“求”）<span class="tex-math">x^2+2y^2+3z^2=21</span> 上与 <span class="tex-math">x+4y+6z=0</span> 平行的切平面。</p>
+<p>且<span class="exam-errata">（勘误：原文作“且”，疑为“求”）</span><span class="tex-math">x^2+2y^2+3z^2=21</span> 上与 <span class="tex-math">x+4y+6z=0</span> 平行的切平面。</p>
 <p><strong>【解答】</strong> 切点 <span class="tex-math">(x_0,y_0,z_0)</span> 满足 <span class="tex-math tex-display">(2x_0,4y_0,6z_0)=\lambda(1,4,6),</span> 故 <span class="tex-math">(x_0,y_0,z_0)=(\lambda/2,\lambda,\lambda)</span>。代入椭球方程得 <span class="tex-math">(21/4)\lambda^2=21</span>，即 <span class="tex-math">\lambda=\pm2</span>。两个切点为 <span class="tex-math">(1,2,2)</span>、<span class="tex-math">(-1,-2,-2)</span>，相应切平面为 <span class="tex-math tex-display">\boxed{x+4y+6z=21},\qquad \boxed{x+4y+6z=-21}.</span></p>
 </dd>
 <dt><span>6.</span></dt>

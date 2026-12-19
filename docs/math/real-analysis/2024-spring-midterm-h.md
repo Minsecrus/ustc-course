@@ -6,7 +6,7 @@ title: "2024 年春季学期实分析（H）期中试卷"
 
 <div class="exam-links">
 
-[下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2024-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2024-spring-midterm-h/2024-spring-midterm-h.tex)
+[下载 PDF（65 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2024-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2024-spring-midterm-h/2024-spring-midterm-h.tex)
 
 </div>
 
@@ -15,7 +15,7 @@ title: "2024 年春季学期实分析（H）期中试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>（10分）叙述 <span class="tex-math">[a,b]</span> 中 Lebeguec（原文如此）可测函数的定义. 并解释为何在 Lebesgue 积分论中必须引入可测函数的概念。</p>
+<p>（10分）叙述 <span class="tex-math">[a,b]</span> 中 Lebesgue 可测函数的定义. 并解释为何在 Lebesgue 积分论中必须引入可测函数的概念。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -24,7 +24,7 @@ title: "2024 年春季学期实分析（H）期中试卷"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>（10分）假设 <span class="tex-math">k\in\mathbb{N}</span>，<span class="tex-math">a_1^k,\cdots,a_n^k,b_k\in\mathbb{R}</span> 而且 <span class="tex-math tex-display">(a_1^k)^2+\cdots(a_n^k)^2=1.\quad\text{（原文如此）}</span> 我们定义 <span class="tex-math tex-display">E_k=\bigl\{x=(x_1,\cdots,x_n)\in\mathbb{R}^n : a_1^k x_1+\cdots+a_n^k x_n=b_k\bigr\}.</span> 证明 <span class="tex-math tex-display">\bigcup_{k=1}^{\infty}E_k\neq\mathbb{R}^n.</span></p>
+<p>（10分）假设 <span class="tex-math">k\in\mathbb{N}</span>，<span class="tex-math">a_1^k,\cdots,a_n^k,b_k\in\mathbb{R}</span> 而且 <span class="tex-math tex-display">(a_1^k)^2+\cdots(a_n^k)^2=1.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">\cdots</span> 后漏写加号“<span class="tex-math">+</span>”）</span> 我们定义 <span class="tex-math tex-display">E_k=\bigl\{x=(x_1,\cdots,x_n)\in\mathbb{R}^n : a_1^k x_1+\cdots+a_n^k x_n=b_k\bigr\}.</span> 证明 <span class="tex-math tex-display">\bigcup_{k=1}^{\infty}E_k\neq\mathbb{R}^n.</span></p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>

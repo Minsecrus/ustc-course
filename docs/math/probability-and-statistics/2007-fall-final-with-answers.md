@@ -6,7 +6,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2007-fall-final) / [答案](/math/probability-and-statistics/2007-fall-final-answers) / **试题+答案** · [下载 PDF（79 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2007-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2007-fall-final/2007-fall-final.tex)
+[试题](/math/probability-and-statistics/2007-fall-final) / [答案](/math/probability-and-statistics/2007-fall-final-answers) / **试题+答案** · [下载 PDF（87 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2007-fall-final-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2007-fall-final/2007-fall-final.tex)
 
 </div>
 
@@ -20,7 +20,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷及参考解答"
 <p>（15 分）一串 <span class="tex-math">0,1</span> 数字（独立同分布）组成的序列中 <span class="tex-math">1</span> 的概率 <span class="tex-math">p</span> 代表了某种有用的信息，由于某种原因需要对其保密。现对该串数字进行随机加密，对序列中的每一个数字抛一枚硬币（每次正面出现的概率为 <span class="tex-math">\pi</span>），若抛出的为正面，则原序列的数字不变，若抛出的为反面，则原序列中相应的数字由 <span class="tex-math">x</span> 变成 <span class="tex-math">1-x</span>（即 <span class="tex-math">0</span> 变成 <span class="tex-math">1</span>，<span class="tex-math">1</span> 变成 <span class="tex-math">0</span>）。加密后的序列可以公布，其中 <span class="tex-math">1</span> 的概率 <span class="tex-math">p^*</span> 可以估计出来。若知道 <span class="tex-math">\pi</span> 的值，就可以从加密后的序列中的 <span class="tex-math">1</span> 的频率为 <span class="tex-math">p^*</span> 计算出原序列的 <span class="tex-math">p</span>，所以 <span class="tex-math">\pi</span> 称为“密钥”。</p>
 <p>（1）现已知 <span class="tex-math">p^*=0.7</span>，如果“密钥” <span class="tex-math">\pi=0.4</span>，试求 <span class="tex-math">p</span>；</p>
 <p>（2）试说明为什么均匀硬币（<span class="tex-math">\pi=0.5</span>）不适合用来加密。</p>
-<p><strong>【解答】</strong> （1）<span class="tex-math">p^*=p\pi+(1-p)(1-\pi)</span>，<span class="tex-math">p=(p^*-1+\pi)\big/(2\pi-1)</span>，当 <span class="tex-math">p^*=0.55</span>（原文如此）, <span class="tex-math">\pi=0.4</span> 时，<span class="tex-math">p=0.25</span>；</p>
+<p><strong>【解答】</strong> （1）<span class="tex-math">p^*=p\pi+(1-p)(1-\pi)</span>，<span class="tex-math">p=(p^*-1+\pi)\big/(2\pi-1)</span>，当 <span class="tex-math">p^*=0.55</span><span class="exam-errata">（勘误：题干给的是 <span class="tex-math">p^*=0.7</span>）</span>, <span class="tex-math">\pi=0.4</span> 时，<span class="tex-math">p=0.25</span>；</p>
 <p>（2）当 <span class="tex-math">\pi=0.5</span> 时，<span class="tex-math">p^*\equiv 0.5</span>，由此无法解出 <span class="tex-math">p</span>。</p>
 </dd>
 <dt><span>二、</span></dt>
@@ -37,7 +37,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷及参考解答"
 <p>（3）试求 <span class="tex-math">Z=X+Y</span> 的密度函数 <span class="tex-math">f_Z(z)</span>；</p>
 <p>（4）试求 <span class="tex-math">Var\left(X\mid X+Y=1\right)</span>。</p>
 <p><strong>【解答】</strong> （1）<span class="tex-math">A=12</span>；（2）独立；（3）<span class="tex-math">f_Z(z)=12(\mathrm{e}^{-3z}-\mathrm{e}^{-4z}),\ (z&gt;0)</span>；</p>
-<p>（4）<span class="tex-math">f_{X|Z}(x\mid Z=1)=\dfrac{\mathrm{e}^x}{\mathrm{e}-1},\ (0&lt;x&lt;1)</span>；<span class="tex-math">E(X\mid Z=1)=\dfrac{1}{\mathrm{e}-1}</span>（原文如此）。</p>
+<p>（4）<span class="tex-math">f_{X|Z}(x\mid Z=1)=\dfrac{\mathrm{e}^x}{\mathrm{e}-1},\ (0&lt;x&lt;1)</span>；<span class="tex-math">E(X\mid Z=1)=\dfrac{1}{\mathrm{e}-1}</span><span class="exam-note">（注：原解答仅求出 <span class="tex-math">E(X\mid Z=1)</span>，未继续求 <span class="tex-math">\mathrm{Var}(X\mid Z=1)</span>）</span>。</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>

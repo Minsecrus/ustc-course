@@ -125,7 +125,7 @@ title: "2019 年秋季学期理论力学期中试卷参考解答"
   &amp;2(E - \alpha u)uu'' + \alpha uu^{\prime 2} + 2Eu^2 - \alpha u^3 = 0 \\
   &amp;2(E - \alpha u)u'' + \alpha(u^{\prime 2} + u^2) + 2(E - \alpha u)u = 0 \\
   &amp;2(E - \alpha u)u'' + \alpha u^{\prime 2} + 2Eu - \alpha u^2 = 0 \tag*{（原卷黑笔手写等价形式）}
-\end{align*}</span></span> <span>（注：原卷第四式第三项系数印刷为 <span class="tex-math">\frac{\sqrt{E - \alpha u}}{u^2}</span>，通分约去公因子 <span class="tex-math">u</span> 后实应为 <span class="tex-math">\frac{\sqrt{E - \alpha u}}{u}</span>，第五式去分母后结果已恢复正确。）</span></p>
+\end{align*}</span></span> <span class="exam-errata">（勘误：原卷第四式第三项系数印为 <span class="tex-math">\frac{\sqrt{E - \alpha u}}{u^2}</span>，通分约去公因子 <span class="tex-math">u</span> 后应为 <span class="tex-math">\frac{\sqrt{E - \alpha u}}{u}</span>，第五式去分母后结果已恢复正确）</span></p>
 <p>注：如果把广义能量积分 <span class="tex-math tex-display">\begin{gather*}
   J = \sqrt{2m(E - \alpha u)}\frac{1}{\sqrt{u^{\prime 2} + u^2}} \quad \textcolor{#c00}{(= C)}, \qquad
   \frac{u^{\prime 2} + u^2}{2(E - \alpha u)} = \frac{m}{J^2}
@@ -175,7 +175,7 @@ title: "2019 年秋季学期理论力学期中试卷参考解答"
     &amp;= \frac{1}{2}\rho\dot{q}_1^2 \cdot \frac{16a^5}{15} + \rho\dot{q}_1\dot{q}_2 \cdot 0 + \frac{1}{2}\rho\dot{q}_2^2 \cdot \frac{16a^7}{105} - \frac{1}{2}Yq_1^2 \cdot \frac{8a^3}{3} - Yq_1 q_2 \cdot 0 - \frac{1}{2}Yq_2^2 \cdot \frac{8a^5}{5} \\
     &amp;= \frac{8\rho a^5}{105}(7\dot{q}_1^2 + a^2\dot{q}_2^2) - \frac{4Ya^3}{15}(5q_1^2 + 3a^2 q_2^2) \\
     &amp;\textcolor{#c00}{= \frac{8}{15}\rho a^5 \dot{q}_1^2 + \frac{8}{105}\rho a^7 \dot{q}_2^2 - \frac{4}{3}Ya^3 q_1^2 - \frac{4}{5}a^5 q_2^2}
-\end{align*}</span> <span><span style="color: red!75!black">（注：此处红笔手写展开式末项漏写系数 <span class="tex-math">Y</span>，实应为 <span class="tex-math">-\frac{4}{5}Ya^5 q_2^2</span>。）</span></span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：此处红笔手写展开式末项漏写系数 <span class="tex-math">Y</span>，实应为 <span class="tex-math">-\frac{4}{5}Ya^5 q_2^2</span>）</span></p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

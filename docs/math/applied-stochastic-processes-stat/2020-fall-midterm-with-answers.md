@@ -6,7 +6,7 @@ title: "2020 年秋季学期实用随机过程期中试卷及参考解答"
 
 <div class="exam-links">
 
-[试题](/math/applied-stochastic-processes-stat/2020-fall-midterm) / [答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-answers) / **试题+答案** · [下载 PDF（91 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2020-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2020-fall-midterm/2020-fall-midterm.tex)
+[试题](/math/applied-stochastic-processes-stat/2020-fall-midterm) / [答案](/math/applied-stochastic-processes-stat/2020-fall-midterm-answers) / **试题+答案** · [下载 PDF（93 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/applied-stochastic-processes-stat/pdf/2020-fall-midterm-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/applied-stochastic-processes-stat/latex/2020-fall-midterm/2020-fall-midterm.tex)
 
 </div>
 
@@ -90,7 +90,7 @@ title: "2020 年秋季学期实用随机过程期中试卷及参考解答"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>（20 分，每小题 10 分）（原文如此）设 <span class="tex-math">\{N(t), t \ge 0\}</span> 是强度为 <span class="tex-math">1</span> 的齐次 Poisson 过程，事件发生时刻序列记为 <span class="tex-math">\{S_n, n \ge 1\}</span>，求 <span class="tex-math">\mathsf{E}\!\left[\sum_{k=1}^{N(t)} \log S_k\right]</span>.</p>
+<p>（20 分，每小题 10 分）<span class="exam-errata">（勘误：原卷标注“每小题 10 分”，但此处仅见一问）</span>设 <span class="tex-math">\{N(t), t \ge 0\}</span> 是强度为 <span class="tex-math">1</span> 的齐次 Poisson 过程，事件发生时刻序列记为 <span class="tex-math">\{S_n, n \ge 1\}</span>，求 <span class="tex-math">\mathsf{E}\!\left[\sum_{k=1}^{N(t)} \log S_k\right]</span>.</p>
 <p><strong>【解答】</strong> 设 <span class="tex-math">U_1, \dots, U_n \overset{\text{i.i.d.}}{\sim} U(0, t)</span>，<span class="tex-math">(U_{(1)}, \dots, U_{(n)})</span> 为其次序统计量，则对 <span class="tex-math">N(t) = n</span> 取条件有 <span class="tex-math tex-display">\mathsf{E}\!\left[\sum_{k=1}^{N(t)} \log S_k \;\middle|\; N(t) = n\right]
   = \mathsf{E}\!\left[\sum_{k=1}^{n} \log U_{(k)}\right].</span> 注意有限求和号内可以任意换序，就有 <span class="tex-math tex-display">\sum_{k=1}^{n} \log U_{(k)} = \sum_{k=1}^{n} \log U_k,</span> 则 <span class="tex-math tex-display">\mathsf{E}\!\left[\sum_{k=1}^{n} \log U_{(k)}\right]
   = \mathsf{E}\!\left[\sum_{k=1}^{n} \log U_k\right]

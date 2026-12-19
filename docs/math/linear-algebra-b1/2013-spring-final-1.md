@@ -6,7 +6,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 
 <div class="exam-links">
 
-[下载 PDF（62 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2013-spring-final-1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2013-spring-final-1/2013-spring-final-1.tex)
+[下载 PDF（72 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2013-spring-final-1.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2013-spring-final-1/2013-spring-final-1.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p><span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的行列式为 <span class="tex-math">2</span>，且有特征值 <span class="tex-math">\lambda</span>，则 <span class="tex-math">A^* + A^{-1} + A^2 + 2I^n</span>（原文如此）有特征值 <span class="blank"></span>。</p>
+<p><span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的行列式为 <span class="tex-math">2</span>，且有特征值 <span class="tex-math">\lambda</span>，则 <span class="tex-math">A^* + A^{-1} + A^2 + 2I^n</span><span class="exam-errata">（勘误：末项应为 <span class="tex-math">2I_n</span>（或 <span class="tex-math">2I</span>））</span>有特征值 <span class="blank"></span>。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -52,7 +52,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的不同特征值（原文如此），<span class="tex-math">X_1, X_2</span> 分别为属于 <span class="tex-math">\lambda_1, \lambda_2</span> 的特征向量，则 <span class="tex-math">X_1 + X_2</span> 一定不是 <span class="tex-math">A</span> 的特征向量。</p>
+<p>设 <span class="tex-math">A</span> 为 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的不同特征值<span class="exam-errata">（勘误：原句疑似漏字，疑为“设 <span class="tex-math">\lambda_1, \lambda_2</span> 为 <span class="tex-math">n</span> 阶方阵 <span class="tex-math">A</span> 的不同特征值”）</span>，<span class="tex-math">X_1, X_2</span> 分别为属于 <span class="tex-math">\lambda_1, \lambda_2</span> 的特征向量，则 <span class="tex-math">X_1 + X_2</span> 一定不是 <span class="tex-math">A</span> 的特征向量。</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
@@ -78,7 +78,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>如果 <span class="tex-math">n \times n</span> 矩阵 <span class="tex-math">A</span> 是正定的，那么存在一个正定矩阵 <span class="tex-math">B</span>，是的（原文如此）<span class="tex-math">A = B^T B</span>。</p>
+<p>如果 <span class="tex-math">n \times n</span> 矩阵 <span class="tex-math">A</span> 是正定的，那么存在一个正定矩阵 <span class="tex-math">B</span>，使得 <span class="tex-math">A = B^T B</span>。</p>
 </dd>
 <dt><span>4.</span></dt>
 <dd>
@@ -102,7 +102,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 </dd>
 <dt><span>5.</span></dt>
 <dd>
-<p>设 <span class="tex-math">V = \{(a_2 x^2 + a_1 x + a_0 \mathrm{e}^x : a_2, a_1, a_0 \in \mathbb{R})\}</span>（原文如此），<span class="tex-math">V</span> 中元素按函数通常的数乘与加法构成的线性空间。对任意 <span class="tex-math">f(x) \in V</span>，定义 <span class="tex-math">V</span> 上的变换：<span class="tex-math">\mathscr{A} : p(x) \to \frac{\mathrm{d}}{\mathrm{d}x} p(x)</span>，对任意 <span class="tex-math">p(x) \in V</span>。</p>
+<p>设 <span class="tex-math">V = \{(a_2 x^2 + a_1 x + a_0 \mathrm{e}^x : a_2, a_1, a_0 \in \mathbb{R})\}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">\{(a_2 x^2 + a_1 x + a_0)\mathrm{e}^x : a_2, a_1, a_0 \in \mathbb{R}\}</span>）</span>，<span class="tex-math">V</span> 中元素按函数通常的数乘与加法构成的线性空间。对任意 <span class="tex-math">f(x) \in V</span>，定义 <span class="tex-math">V</span> 上的变换：<span class="tex-math">\mathscr{A} : p(x) \to \frac{\mathrm{d}}{\mathrm{d}x} p(x)</span>，对任意 <span class="tex-math">p(x) \in V</span>。</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
@@ -120,7 +120,7 @@ title: "2013 年春季学期线性代数 B1 期末试卷（一）"
 </dd>
 <dt><span>6.</span></dt>
 <dd>
-<p>设 <span class="tex-math">\alpha</span> 是 <span class="tex-math">n</span> 维欧氏空间 <span class="tex-math">V</span> 中的非零向量，定义 <span class="tex-math">V</span> 上的线性变换 <span class="tex-math">\mathscr{A}_\alpha : \mathscr{A}_\alpha(\beta) = \beta - \dfrac{2(\alpha, \beta)}{(\alpha, \beta)}\alpha</span>（原文如此）。证明：</p>
+<p>设 <span class="tex-math">\alpha</span> 是 <span class="tex-math">n</span> 维欧氏空间 <span class="tex-math">V</span> 中的非零向量，定义 <span class="tex-math">V</span> 上的线性变换 <span class="tex-math">\mathscr{A}_\alpha : \mathscr{A}_\alpha(\beta) = \beta - \dfrac{2(\alpha, \beta)}{(\alpha, \beta)}\alpha</span><span class="exam-errata">（勘误：分母应为 <span class="tex-math">(\alpha, \alpha)</span>）</span>。证明：</p>
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>

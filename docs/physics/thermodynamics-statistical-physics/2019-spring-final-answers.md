@@ -6,7 +6,7 @@ title: "2019 年春季学期热力学与统计物理（A）期末试卷参考解
 
 <div class="exam-links">
 
-[试题](/physics/thermodynamics-statistical-physics/2019-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2019-spring-final-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2019-spring-final/2019-spring-final.tex)
+[试题](/physics/thermodynamics-statistical-physics/2019-spring-final) / **答案** / [试题+答案](/physics/thermodynamics-statistical-physics/2019-spring-final-with-answers) · [下载 PDF（89 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermodynamics-statistical-physics/pdf/2019-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermodynamics-statistical-physics/latex/2019-spring-final/2019-spring-final.tex)
 
 </div>
 
@@ -161,10 +161,10 @@ U&amp;=\int_0^{\varepsilon_F}\varepsilon g(\varepsilon)d\varepsilon\\
 &amp;=\frac27C\varepsilon_F^{\frac72}-\int_{mgL}^{\varepsilon_F}C(\varepsilon-mgL)^{\frac32}(\varepsilon-mgL)d(\varepsilon-mgL)-\int_{mgL}^{\varepsilon_F}CmgL(\varepsilon-mgL)^{\frac32}d\varepsilon\\
 &amp;=\frac27C\varepsilon_F^{\frac72}-\frac27C(\varepsilon_F-mgL)^{\frac72}-\frac25CmgL(\varepsilon_F-mgL)^{\frac52}\\
 &amp;=\frac27C\Big(\varepsilon_F^0+\frac12mgL\Big)^{\frac72}-\frac27C\Big(\varepsilon_F^0-\frac12mgL\Big)^{\frac72}-\frac25CmgL\Big(\varepsilon_F^0-\frac12mgL\Big)^{\frac52}\\
-&amp;=\frac27C(\varepsilon_F^0)^{\frac72}\bigg[1+\frac74\frac{mgL}{\varepsilon_F^0}+\frac{35}{32}\Big(\frac{mgL}{\varepsilon_F^0}\Big)^2\bigg]-\frac27C(\varepsilon_F^0)^{\frac72}\bigg[1+\frac74\frac{mgL}{\varepsilon_F^0}+\frac{35}{32}\Big(\frac{mgL}{\varepsilon_F^0}\Big)^2\bigg]\text{（原文如此）}\\
-&amp;\qquad-\frac25CmgL(\varepsilon_F^0)^{\frac52}\Big(1-\frac45\frac{mgL}{\varepsilon_F^0}\Big)\text{（原文如此）}\\
+&amp;=\frac27C(\varepsilon_F^0)^{\frac72}\bigg[1+\frac74\frac{mgL}{\varepsilon_F^0}+\frac{35}{32}\Big(\frac{mgL}{\varepsilon_F^0}\Big)^2\bigg]-\frac27C(\varepsilon_F^0)^{\frac72}\bigg[1+\frac74\frac{mgL}{\varepsilon_F^0}+\frac{35}{32}\Big(\frac{mgL}{\varepsilon_F^0}\Big)^2\bigg]\\
+&amp;\qquad-\frac25CmgL(\varepsilon_F^0)^{\frac52}\Big(1-\frac45\frac{mgL}{\varepsilon_F^0}\Big)\\
 &amp;=\frac35CmgL(\varepsilon_F^0)^{\frac52}+\frac12CmgL(\varepsilon_F^0)^{\frac52}\cdot\frac{mgL}{\varepsilon_F^0}
-\end{align*}</span> 由 (2) 式，<span class="tex-math">N=CmgL(\varepsilon_F^0)^{\frac32}</span>，因此： <span class="tex-math tex-display">U=\frac35N\varepsilon_F^0+\frac12NmgL</span> 第三问不能用态密度做． <span class="tex-math tex-display">n=\textcolor{#c00}{2}\int_{D_p}\frac{d\boldsymbol{p}}{h^3}</span> 积分限： <span class="tex-math tex-display">D_p:\ 0\le\frac{p^2}{2m}\le\varepsilon_F-mgz</span></p>
+\end{align*}</span> <span class="exam-errata">（勘误：倒数第 3 行第二项方括号内 <span class="tex-math">+\frac{7}{4}</span> 应为 <span class="tex-math">-\frac{7}{4}</span>；倒数第 2 行括号内 <span class="tex-math">\frac{4}{5}</span> 应为 <span class="tex-math">\frac{5}{4}</span>）</span> 由 (2) 式，<span class="tex-math">N=CmgL(\varepsilon_F^0)^{\frac32}</span>，因此： <span class="tex-math tex-display">U=\frac35N\varepsilon_F^0+\frac12NmgL</span> 第三问不能用态密度做． <span class="tex-math tex-display">n=\textcolor{#c00}{2}\int_{D_p}\frac{d\boldsymbol{p}}{h^3}</span> 积分限： <span class="tex-math tex-display">D_p:\ 0\le\frac{p^2}{2m}\le\varepsilon_F-mgz</span></p>
 </dd>
 <dt><span>五、</span></dt>
 <dd>

@@ -6,12 +6,13 @@ title: "2016 年秋季学期线性代数 B1 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-b1/2016-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-fall-final-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-final/2016-fall-final.tex)
+[试题](/math/linear-algebra-b1/2016-fall-final) / **答案** / [试题+答案](/math/linear-algebra-b1/2016-fall-final-with-answers) · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-final/2016-fall-final.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<h2 class="unnumbered" id="一填空题5-分-times-5-20-分原文如此">一、填空题（5 分 <span class="tex-math">\times</span> 5 = 20 分）（原文如此）</h2>
+<h2 class="unnumbered" id="一填空题5-分-times-5-20-分">一、填空题（5 分 <span class="tex-math">\times</span> 5 = 20 分）</h2>
+<p><span class="exam-errata">（勘误：本大题共 5 小题，“5 分 <span class="tex-math">\times</span> 5 = 20 分”算术不一致）</span></p>
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
@@ -42,7 +43,7 @@ title: "2016 年秋季学期线性代数 B1 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>对（原文如此）．</p>
+<p>对<span class="exam-errata">（勘误：该命题一般不成立，例如非零幂零矩阵；应为“错”）</span>．</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>
@@ -89,7 +90,7 @@ title: "2016 年秋季学期线性代数 B1 期末试卷参考解答"
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p><span class="tex-math">\left\{1,\, \dfrac{x - 3}{\sqrt{14}},\, \dfrac{7x^2 + 3x - 44}{\sqrt{44^2 + 34^2 + 10^2}}\right\}</span>（原文如此）．</p>
+<p><span class="tex-math">\left\{1,\, \dfrac{x - 3}{\sqrt{14}},\, \dfrac{7x^2 + 3x - 44}{\sqrt{44^2 + 34^2 + 10^2}}\right\}</span><span class="exam-errata">（勘误：题干仅要求对 <span class="tex-math">\{1,x\}</span> 正交化，且所给向量未正确归一化（应为 <span class="tex-math">\{1/\sqrt{3},\,(x-1)/\sqrt{2}\}</span>））</span>．</p>
 </dd>
 </dl>
 </div>
@@ -100,7 +101,7 @@ title: "2016 年秋季学期线性代数 B1 期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>(1)</span></dt>
 <dd>
-<p><span class="tex-math">M^2 = \begin{pmatrix} 2I &amp; 2A \\ 2A &amp; 2I \end{pmatrix} = 2M</span>，故 <span class="tex-math">M(M - 2I) = 0</span>．设 <span class="tex-math">\operatorname{rank}M = r</span>，则 <span class="tex-math">\operatorname{rank}(M - 2I) \geqslant n - r</span>（原文如此），<span class="tex-math">\dim V_0 = 2n - r,\, \dim V_2 = r</span>．又 <span class="tex-math">\det M = 0</span> 且 <span class="tex-math">M \neq 0</span>，故 <span class="tex-math">0 &lt; r &lt; 2n</span>，从而 <span class="tex-math">\lambda = 0, 2</span>．</p>
+<p><span class="tex-math">M^2 = \begin{pmatrix} 2I &amp; 2A \\ 2A &amp; 2I \end{pmatrix} = 2M</span>，故 <span class="tex-math">M(M - 2I) = 0</span>．设 <span class="tex-math">\operatorname{rank}M = r</span>，则 <span class="tex-math">\operatorname{rank}(M - 2I) \geqslant n - r</span><span class="exam-errata">（勘误：因 <span class="tex-math">M</span> 为 <span class="tex-math">2n</span> 阶矩阵，应为 <span class="tex-math">\operatorname{rank}(M - 2I) \geqslant 2n - r</span>）</span>，<span class="tex-math">\dim V_0 = 2n - r,\, \dim V_2 = r</span>．又 <span class="tex-math">\det M = 0</span> 且 <span class="tex-math">M \neq 0</span>，故 <span class="tex-math">0 &lt; r &lt; 2n</span>，从而 <span class="tex-math">\lambda = 0, 2</span>．</p>
 </dd>
 <dt><span>(2)</span></dt>
 <dd>

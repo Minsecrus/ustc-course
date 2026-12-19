@@ -6,7 +6,7 @@ title: "第 7 届全国大学生数学竞赛决赛（数学类高年级组）试
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-07-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-07-final-math-upper-with-answers) · [下载 PDF（103 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-math-upper-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-math-upper/cmc-07-final-math-upper.tex)
+[试题](/math/cmc/cmc-07-final-math-upper) / **答案** / [试题+答案](/math/cmc/cmc-07-final-math-upper-with-answers) · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-07-final-math-upper-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-07-final-math-upper/cmc-07-final-math-upper.tex)
 
 </div>
 
@@ -73,7 +73,7 @@ T=\left\{g_1g_2\mid g_1\in G_1,\ g_2\in G_2\right\},\quad H=\left\{g_3g_4\mid g_
 <p>其次，分别计算 <span class="tex-math">u_1v_1,\ u_2v_2</span> 的阶.</p>
 <p>若 <span class="tex-math">(u_1v_1)^x=e</span>，则 <span class="tex-math">u_1^xv_1^x=e</span>，由 <span class="tex-math">T=G_1G_2</span> 为内直积分解，得 <span class="tex-math">u_1^x=e,\ v_1^x=e</span>，从而 <span class="tex-math">8\mid x,\ 13\mid x</span>，故 <span class="tex-math">o(u_1v_1)=8\times13</span>，即有 <span class="tex-math">T=(u_1v_1)</span>. 同理知，<span class="tex-math">o(u_2v_2)=8\times13</span>，即有 <span class="tex-math">H=(u_2v_2)</span>. 注意到 <span class="tex-math">u_1v_1=u_2v_2</span>，故 <span class="tex-math">T=H</span>.</p>
 <p>第三，<span class="tex-math">u_2\in G_3\subseteq H=T</span>，故 <span class="tex-math">u_2</span> 可表示为 <span class="tex-math">u_2=g_1g_2,\ g_1\in G_1,\ g_2\in G_2</span>. 结果 <span class="tex-math">u_2^8=g_1^8g_2^8</span>，即 <span class="tex-math">g_2^8=e</span>.</p>
-<p>令 <span class="tex-math">g_2=v_1^t</span>，于是 <span class="tex-math">v_1^{8t}=e</span>，得 <span class="tex-math">13\mid 8t</span>，故 <span class="tex-math">g_2=3</span>（原文如此），由此得 <span class="tex-math">u_2\in G_1</span>；同理可知 <span class="tex-math">v_2\in G_2</span>.</p>
+<p>令 <span class="tex-math">g_2=v_1^t</span>，于是 <span class="tex-math">v_1^{8t}=e</span>，得 <span class="tex-math">13\mid 8t</span>，故 <span class="tex-math">g_2=3</span><span class="exam-errata">（勘误：疑为 <span class="tex-math">g_2=e</span>）</span>，由此得 <span class="tex-math">u_2\in G_1</span>；同理可知 <span class="tex-math">v_2\in G_2</span>.</p>
 <p>第四，在此考虑 <span class="tex-math">u_1v_1=u_2v_2</span> 以及 <span class="tex-math">T=G_1G_2</span> 为内直积分解，因此有 <span class="tex-math">u_1=u_2,\ v_1=v_2</span>.</p>
 <p>最后，直接计算可知，<span class="tex-math">u_1u_2</span> 的阶为 4，<span class="tex-math">v_1v_2</span> 的阶为 13.</p>
 </div>
@@ -83,7 +83,7 @@ T=\left\{g_1g_2\mid g_1\in G_1,\ g_2\in G_2\right\},\quad H=\left\{g_3g_4\mid g_
 <div class="exam-body" v-pre>
 <p>令 <span class="tex-math">E_1=E-Q</span>，其中 <span class="tex-math">Q</span> 是有理数集，则 <span class="tex-math">E_1</span> 无内点且 <span class="tex-math">m(E_1)=m(E)</span>.</p>
 <p>1) 存在闭集 <span class="tex-math">E_2\subset E_1</span>，使得 <span class="tex-math">a&lt;m(E_2)&lt;m(E_1)=m(E)</span>.</p>
-<p>对 <span class="tex-math">m(E_1)&gt;a+q&gt;a</span> 的正实数 <span class="tex-math">q</span>，由测度的连续性知，<span class="tex-math">\exists A\subset E_1</span>，使得 <span class="tex-math">m(A)=a+q</span>. 由可测集的定义，对 <span class="tex-math">\dfrac{q}{2}</span>，<span class="tex-math">\exists</span> 闭集 <span class="tex-math">E_2\subset A</span>，使得 <span class="tex-math">m(A-E_2)&lt;\dfrac{q}{2}</span>，于是 <span class="tex-math tex-display">m(E_1)=m(A)-m(A-E_2)&gt;a+q-\frac{q}{2}&gt;a+\frac{q}{2}&gt;a. \quad\text{（原文如此）}</span> 又 <span class="tex-math">m(E_2)\le m(A)=a+q&lt;m(E_1)</span>，即 <span class="tex-math tex-display">a&lt;m(E_2)&lt;m(E_1)=m(E).</span></p>
+<p>对 <span class="tex-math">m(E_1)&gt;a+q&gt;a</span> 的正实数 <span class="tex-math">q</span>，由测度的连续性知，<span class="tex-math">\exists A\subset E_1</span>，使得 <span class="tex-math">m(A)=a+q</span>. 由可测集的定义，对 <span class="tex-math">\dfrac{q}{2}</span>，<span class="tex-math">\exists</span> 闭集 <span class="tex-math">E_2\subset A</span>，使得 <span class="tex-math">m(A-E_2)&lt;\dfrac{q}{2}</span>，于是 <span class="tex-math tex-display">m(E_1)=m(A)-m(A-E_2)&gt;a+q-\frac{q}{2}&gt;a+\frac{q}{2}&gt;a.</span> <span class="exam-errata">（勘误：左端应为 <span class="tex-math">m(E_2)</span>，第二个 <span class="tex-math">&gt;</span> 应为 <span class="tex-math">=</span>）</span> 又 <span class="tex-math">m(E_2)\le m(A)=a+q&lt;m(E_1)</span>，即 <span class="tex-math tex-display">a&lt;m(E_2)&lt;m(E_1)=m(E).</span></p>
 <p>2) 令 <span class="tex-math">f(x)=m\left(E_2\cap[-x,x]\right),\ x\in\mathbb{R}</span>，可证 <span class="tex-math">f(x)</span> 是连续单增函数且 <span class="tex-math tex-display">f(0)=0,\quad \lim_{x\to+\infty}f(x)=m(E_2)&gt;a.</span> 由连续函数的介值性定理知：<span class="tex-math">\exists r&gt;0</span>，使得 <span class="tex-math tex-display">f(r)=m\left(E_2\cap[-r,r]\right)=a.</span> 令 <span class="tex-math">F=E_2\cap[-r,r]</span>，则 <span class="tex-math">F</span> 为无内点的有界闭集且 <span class="tex-math">F\subset E,\ m(F)=a</span>.</p>
 </div>
 

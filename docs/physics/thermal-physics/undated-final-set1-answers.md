@@ -6,7 +6,7 @@ title: "热学期末试卷（第一套）参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/thermal-physics/undated-final-set1) / **答案** / [试题+答案](/physics/thermal-physics/undated-final-set1-with-answers) · [下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
+[试题](/physics/thermal-physics/undated-final-set1) / **答案** / [试题+答案](/physics/thermal-physics/undated-final-set1-with-answers) · [下载 PDF（66 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/undated-final-set1-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/undated-final-set1/undated-final-set1.tex)
 
 </div>
 
@@ -17,10 +17,10 @@ title: "热学期末试卷（第一套）参考解答"
 <p><span class="tex-math tex-display">\begin{gather*}
 \Delta S=\Delta S_1+\Delta S_2\\
 \Delta S_1=\frac{ml_v}{T_1}=-\frac{1.00\times2.25\times10^6}{373}=-6.0\times10^3\,\mathrm{J\cdot K^{-1}}\\
-\Delta S_2=\int_{T_1}^{T_2}\frac{mc_p}{T}\mathrm{d}T=mc_p\ln\frac{T_1}{T_2}\text{（原文如此）}=1.0\times4.18\times10^3\ln\frac{293}{373}=-1.0\times10^3\,\mathrm{J\cdot K^{-1}}
-\end{gather*}</span> 所以 <span class="tex-math tex-display">\begin{equation*}
-\Delta S=-7.0\times10^3\,\mathrm{J\cdot K}\text{（原文如此）}
-\end{equation*}</span></p>
+\Delta S_2=\int_{T_1}^{T_2}\frac{mc_p}{T}\mathrm{d}T=mc_p\ln\frac{T_1}{T_2}=1.0\times4.18\times10^3\ln\frac{293}{373}=-1.0\times10^3\,\mathrm{J\cdot K^{-1}}
+\end{gather*}</span> <span class="exam-errata">（勘误：第三行 <span class="tex-math">\ln\frac{T_1}{T_2}</span> 应为 <span class="tex-math">\ln\frac{T_2}{T_1}</span>）</span> 所以 <span class="tex-math tex-display">\begin{equation*}
+\Delta S=-7.0\times10^3\,\mathrm{J\cdot K}
+\end{equation*}</span> <span class="exam-errata">（勘误：单位应为 <span class="tex-math">\mathrm{J\cdot K^{-1}}</span>）</span></p>
 </dd>
 <dt><span>（二）</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2023 年秋季学期线性代数 A2 期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a2/2023-fall-final) / **答案** / [试题+答案](/math/linear-algebra-a2/2023-fall-final-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2023-fall-final/2023-fall-final.tex)
+[试题](/math/linear-algebra-a2/2023-fall-final) / **答案** / [试题+答案](/math/linear-algebra-a2/2023-fall-final-with-answers) · [下载 PDF（68 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2023-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2023-fall-final/2023-fall-final.tex)
 
 </div>
 
@@ -26,7 +26,7 @@ title: "2023 年秋季学期线性代数 A2 期末试卷参考解答"
 <dd>
 <p><span class="tex-math">A</span> 的特征值 <span class="tex-math">\lambda_1 = 2</span>，<span class="tex-math">\lambda_2 = \lambda_3 = -1</span>。（3分）</p>
 <p>对应的特征向量 <span class="tex-math">\alpha_1 = (1, 1, 1)^T</span>，<span class="tex-math">\alpha_2 = (-1, 1, 0)^T</span>，<span class="tex-math">\alpha_3 = (-1, 0, 1)^T</span>。</p>
-<p>标准正交化为 <span class="tex-math">\beta_1 = \dfrac{1}{\sqrt{3}}(1, 1, 1)^T</span>，<span class="tex-math">\beta_2 = \dfrac{1}{\sqrt{2}}(-1, 1, 0)^T</span>，<span class="tex-math">\beta_3 = \dfrac{1}{\sqrt{6}}(-2, 1, 1)^T</span>（原文如此）。（6分）</p>
+<p>标准正交化为 <span class="tex-math">\beta_1 = \dfrac{1}{\sqrt{3}}(1, 1, 1)^T</span>，<span class="tex-math">\beta_2 = \dfrac{1}{\sqrt{2}}(-1, 1, 0)^T</span>，<span class="tex-math">\beta_3 = \dfrac{1}{\sqrt{6}}(-2, 1, 1)^T</span><span class="exam-errata">（勘误：<span class="tex-math">\beta_3</span> 与 <span class="tex-math">\beta_2</span> 不正交，应为 <span class="tex-math">\frac{1}{\sqrt{6}}(-1,-1,2)^T</span>）</span>。（6分）</p>
 <p><span class="tex-math">O = (\beta_1\ \beta_2\ \beta_3)</span> 使得 <span class="tex-math">O^T A O = \operatorname{diag}(2, -1, -1)</span>。（1分）</p>
 </dd>
 <dt><span>4.</span></dt>
@@ -44,7 +44,7 @@ A = \begin{pmatrix} \beta_1 &amp; \beta_2 &amp; \mathbf{0} \\ 0 &amp; 0 &amp; 1 
 <p><span class="tex-math">\mathscr{A}^*</span> 的矩阵表示 <span class="tex-math">B = G^{-1} A^T G = \begin{pmatrix} -2 &amp; -1 &amp; 0 \\ 3 &amp; 1 &amp; -2 \\ -\frac{1}{2} &amp; 0 &amp; 1 \end{pmatrix}</span>。（3分）</p>
 <p><span class="tex-math">\mathscr{A}^* : 1 \mapsto -\frac{1}{2}x^2 + 3x - 2</span>，<span class="tex-math">x \mapsto x - 1</span>，<span class="tex-math">x^2 \mapsto x^2 - 2x</span>。（1分）</p>
 <p><strong>解法 2：</strong>取 <span class="tex-math">V</span> 的基 <span class="tex-math">1, x, x^2</span>。度量矩阵 <span class="tex-math">G = \begin{pmatrix} 1 &amp; 1 &amp; 2 \\ 1 &amp; 2 &amp; 6 \\ 2 &amp; 6 &amp; 24 \end{pmatrix}</span>。（3分）</p>
-<p>作相合变换，得标准正交基 <span class="tex-math">\alpha_1 = 1</span>，<span class="tex-math">\alpha_2 = x - 1</span>，<span class="tex-math">\alpha_1 = \frac{1}{2}x^2 - 2x + 1</span>（原文如此）。（3分）</p>
+<p>作相合变换，得标准正交基 <span class="tex-math">\alpha_1 = 1</span>，<span class="tex-math">\alpha_2 = x - 1</span>，<span class="tex-math">\alpha_1 = \frac{1}{2}x^2 - 2x + 1</span><span class="exam-errata">（勘误：末项 <span class="tex-math">\alpha_1</span> 应为 <span class="tex-math">\alpha_3</span>）</span>。（3分）</p>
 <p><span class="tex-math">\mathscr{A}</span> 在 <span class="tex-math">\alpha_1, \alpha_2, \alpha_3</span> 下矩阵表示 <span class="tex-math">A = \begin{pmatrix} 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}</span>。（3分）</p>
 <p><span class="tex-math">\mathscr{A}^* : \alpha_1 \mapsto \alpha_2 - \alpha_3</span>，<span class="tex-math">\alpha_2 \mapsto \alpha_3</span>，<span class="tex-math">\alpha_3 \mapsto 0</span>。（1分）</p>
 </dd>
@@ -63,8 +63,8 @@ A = \begin{pmatrix} \beta_1 &amp; \beta_2 &amp; \mathbf{0} \\ 0 &amp; 0 &amp; 1 
 <dd>
 <p><strong>解法 1：</strong>(1) 断言 <span class="tex-math">\det(A) \neq 0</span>。否则 <span class="tex-math">A\mathbf{x} = \mathbf{0}</span> 有解 <span class="tex-math">\mathbf{x} \neq \mathbf{0}</span>。设 <span class="tex-math">|x_i| = \max_{1 \leqslant j \leqslant n} |x_j|</span>，则 <span class="tex-math">|a_{ii} x_i| = \left|\sum_{j \neq i} a_{ij} x_j\right| \leqslant \sum_{j \neq i} |a_{ij}||x_i|</span>，与题设矛盾。（4分）</p>
 <p>(2) 断言 <span class="tex-math">\det(A) &gt; 0</span>。否则 <span class="tex-math">A</span> 有特征值 <span class="tex-math">\lambda \leqslant 0</span>。由 (1)，<span class="tex-math">\det(A - \lambda I) \neq 0</span>，矛盾。（3分）</p>
-<p>(3) 由 (1)（原文如此），<span class="tex-math">A</span> 的顺序主子式都 <span class="tex-math">&gt; 0</span>，再结合 <span class="tex-math">A^T = A</span>，得 <span class="tex-math">A</span> 是正定的。（3分）</p>
-<p><strong>解法 2：</strong>设 <span class="tex-math">\mathbf{0} \neq \mathbf{x} \in \mathbb{R}^{n \times 1}</span>，则 <span class="tex-math tex-display">\mathbf{x}^T A \mathbf{x} = \sum_i a_{ij} x_i x_j \geqslant \sum_i a_{ii} x_i^2 - \sum_{i \neq j} |a_{ij}| \frac{x_i^2 + x_j^2}{2} = \sum_i a_{ii} x_i^2 - \sum_{i \neq j} |a_{ij}| x_i^2 &gt; 0</span> （原文如此，首项求和下标应为 <span class="tex-math">i,j</span>）。由定义，<span class="tex-math">A</span> 是正定的。（10分）</p>
+<p>(3) 由 (1)<span class="exam-errata">（勘误：应为“由 (2)”）</span>，<span class="tex-math">A</span> 的顺序主子式都 <span class="tex-math">&gt; 0</span>，再结合 <span class="tex-math">A^T = A</span>，得 <span class="tex-math">A</span> 是正定的。（3分）</p>
+<p><strong>解法 2：</strong>设 <span class="tex-math">\mathbf{0} \neq \mathbf{x} \in \mathbb{R}^{n \times 1}</span>，则 <span class="tex-math tex-display">\mathbf{x}^T A \mathbf{x} = \sum_i a_{ij} x_i x_j \geqslant \sum_i a_{ii} x_i^2 - \sum_{i \neq j} |a_{ij}| \frac{x_i^2 + x_j^2}{2} = \sum_i a_{ii} x_i^2 - \sum_{i \neq j} |a_{ij}| x_i^2 &gt; 0</span> <span class="exam-errata">（勘误：首项求和下标应为 <span class="tex-math">i,j</span>）</span>。由定义，<span class="tex-math">A</span> 是正定的。（10分）</p>
 </dd>
 </dl>
 </div>

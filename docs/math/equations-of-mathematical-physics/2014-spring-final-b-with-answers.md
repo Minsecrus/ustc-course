@@ -6,7 +6,7 @@ title: "2014 年春季学期数学物理方程（B）期末试卷（回忆版）
 
 <div class="exam-links">
 
-[试题](/math/equations-of-mathematical-physics/2014-spring-final-b) / [答案](/math/equations-of-mathematical-physics/2014-spring-final-b-answers) / **试题+答案** · [下载 PDF（94 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2014-spring-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2014-spring-final-b/2014-spring-final-b.tex)
+[试题](/math/equations-of-mathematical-physics/2014-spring-final-b) / [答案](/math/equations-of-mathematical-physics/2014-spring-final-b-answers) / **试题+答案** · [下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2014-spring-final-b-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2014-spring-final-b/2014-spring-final-b.tex)
 
 </div>
 
@@ -25,7 +25,7 @@ title: "2014 年春季学期数学物理方程（B）期末试卷（回忆版）
 </dd>
 </dl>
 <p><strong>【解答】</strong> 1. 先对 <span class="tex-math">x</span> 进行积分得 <span class="tex-math tex-display">\frac{\partial u}{\partial y} = \frac{1}{3}x^3 y + f(y),</span> 再对 <span class="tex-math">y</span> 进行积分得 <span class="tex-math tex-display">u = \frac{1}{6}x^3 y^2 + \int f(y)\,\mathrm{d}y + G(x),</span> 整理得 <span class="tex-math tex-display">u = \frac{1}{6}x^3 y^2 + F(y) + G(x),</span> 其中 <span class="tex-math">G(x)</span>，<span class="tex-math">F(y)</span> 分别为关于 <span class="tex-math">x</span>，<span class="tex-math">y</span> 的任意函数。</p>
-<p>2. 先令 <span class="tex-math">v(x, y) = \dfrac{\partial u}{\partial x}</span>，则原式化为 <span class="tex-math tex-display">y\frac{\partial v}{\partial y} + v = xy.</span> 这是一个非齐次方程，可以先解出齐次方程的通解，再找出非齐次方程的特解，最后叠加得到最终解。其中齐次方程为 <span class="tex-math tex-display">y\frac{\partial v}{\partial y} + v = 0,</span> 解得 <span class="tex-math tex-display">v(x, y) = \frac{f(x)}{y},</span> 其中 <span class="tex-math">f(x)</span> 为关于 <span class="tex-math">x</span> 的任意函数。非齐次方程 <span class="tex-math">y\frac{\partial v}{\partial y} + v = xy</span> 的一个特解为 <span class="tex-math tex-display">g = \frac{1}{2}xy.</span> 叠加得到 <span class="tex-math tex-display">v(x, y) = \frac{f(x)}{y} + \frac{1}{2}xy.</span> 再解出 <span class="tex-math">u(x, y)</span>： <span class="tex-math tex-display">u(x, y) = \frac{F(x)}{y} + \frac{1}{4}x^2 y + G(x)\text{（原文如此）},</span> 其中 <span class="tex-math">F(x)</span>，<span class="tex-math">G(x)</span> 为任意函数。</p>
+<p>2. 先令 <span class="tex-math">v(x, y) = \dfrac{\partial u}{\partial x}</span>，则原式化为 <span class="tex-math tex-display">y\frac{\partial v}{\partial y} + v = xy.</span> 这是一个非齐次方程，可以先解出齐次方程的通解，再找出非齐次方程的特解，最后叠加得到最终解。其中齐次方程为 <span class="tex-math tex-display">y\frac{\partial v}{\partial y} + v = 0,</span> 解得 <span class="tex-math tex-display">v(x, y) = \frac{f(x)}{y},</span> 其中 <span class="tex-math">f(x)</span> 为关于 <span class="tex-math">x</span> 的任意函数。非齐次方程 <span class="tex-math">y\frac{\partial v}{\partial y} + v = xy</span> 的一个特解为 <span class="tex-math tex-display">g = \frac{1}{2}xy.</span> 叠加得到 <span class="tex-math tex-display">v(x, y) = \frac{f(x)}{y} + \frac{1}{2}xy.</span> 再解出 <span class="tex-math">u(x, y)</span>： <span class="tex-math tex-display">u(x, y) = \frac{F(x)}{y} + \frac{1}{4}x^2 y + G(x),</span> <span class="exam-errata">（勘误：此处及下句的 <span class="tex-math">G(x)</span> 应为 <span class="tex-math">G(y)</span>）</span> 其中 <span class="tex-math">F(x)</span>，<span class="tex-math">G(x)</span> 为任意函数。</p>
 </div>
 
 ## 二（10 分）
@@ -72,7 +72,7 @@ u &amp;= \varphi(x) * F^{-1}\bigl[\mathrm{e}^{(1 - \lambda^2 a^2)t}\bigr]
 \Delta_2 u = 0, \quad (r &lt; 2),\\
 u|_{r=2} = \sin\theta + 2\sin 5\theta - 7\cos 4\theta.
 \end{cases}</span></p>
-<p><strong>【解答】</strong> 极坐标系下 <span class="tex-math tex-display">\Delta_2 u = \frac{1}{r}\frac{\partial}{\partial}\Bigl(r\frac{\partial u}{\partial r}\Bigr)\text{（原文如此）} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2}.</span> 令 <span class="tex-math">u(r, \theta) = R(r)\Theta(\theta)</span>，分离变量得到固有值问题 <span class="tex-math tex-display">\begin{cases}
+<p><strong>【解答】</strong> 极坐标系下 <span class="tex-math tex-display">\Delta_2 u = \frac{1}{r}\frac{\partial}{\partial}\Bigl(r\frac{\partial u}{\partial r}\Bigr) + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2}.</span> <span class="exam-errata">（勘误：第一项分母漏写 <span class="tex-math">r</span>，应为 <span class="tex-math">\frac{\partial}{\partial r}</span>）</span> 令 <span class="tex-math">u(r, \theta) = R(r)\Theta(\theta)</span>，分离变量得到固有值问题 <span class="tex-math tex-display">\begin{cases}
 \Theta'' + \lambda\Theta = 0,\\
 \Theta(\theta + 2\pi) = \Theta(\theta),
 \end{cases}</span> 以及常微分方程 <span class="tex-math tex-display">r^2 R'' + r R' - n^2 R = 0.</span> 解固有值问题得 <span class="tex-math tex-display">\begin{cases}
@@ -138,8 +138,8 @@ u(0, x) = 2\cos x,\ u_t(0, x) = 2x.
 \end{cases}</span> 提示：先对泛定方程进行变换成为一个较为简单的泛定方程，再根据初始条件进行求解.</p>
 <p><strong>【解答】</strong> 此题涉及单变量微积分中的二阶常微分方程部分，建议大家稍微回忆一下这部分内容。</p>
 <p>先进行变换 <span class="tex-math tex-display">v(t, x) = \mathrm{e}^t u(t, x),\ \text{即 } u(t, x) = \mathrm{e}^{-t}v(t, x),</span> 则有 <span class="tex-math tex-display">u_t = \mathrm{e}^{-t}(v_t - v),\quad
-u_{tt} = \mathrm{e}^{-t}(v_{vv}\text{（原文如此）} - 2v_t + v),\quad
-u_{xx} = \mathrm{e}^{-t}v_{xx}.</span> 边界条件为 <span class="tex-math tex-display">v(0, x) = u(0, x) = 2\cos x,\qquad
+u_{tt} = \mathrm{e}^{-t}(v_{vv} - 2v_t + v),\quad
+u_{xx} = \mathrm{e}^{-t}v_{xx}.</span> <span class="exam-errata">（勘误：上式 <span class="tex-math">v_{vv}</span> 应为 <span class="tex-math">v_{tt}</span>）</span> 边界条件为 <span class="tex-math tex-display">v(0, x) = u(0, x) = 2\cos x,\qquad
 v_t(0, x) = u_t(0, x) + v(0, x) = 2x + 2\cos x.</span> 定解问题化为 <span class="tex-math tex-display">\begin{cases}
 v_{tt} = 4v_{xx},\ -\infty &lt; x &lt; +\infty,\ t &gt; 0,\\
 v(0, x) = 2\cos x,\ v_t(0, x) = 2x + 2\cos x.

@@ -6,7 +6,7 @@ title: "第 1 届全国大学生数学竞赛决赛（数学类）试卷参考解
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-01-final-math) / **答案** / [试题+答案](/math/cmc/cmc-01-final-math-with-answers) · [下载 PDF（102 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-math/cmc-01-final-math.tex)
+[试题](/math/cmc/cmc-01-final-math) / **答案** / [试题+答案](/math/cmc/cmc-01-final-math-with-answers) · [下载 PDF（107 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-math-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-math/cmc-01-final-math.tex)
 
 </div>
 
@@ -69,7 +69,7 @@ title: "第 1 届全国大学生数学竞赛决赛（数学类）试卷参考解
 <p>下面证明 <span class="tex-math">I=\dfrac{\pi^2}{6}</span>. 在给定的变换下， <span class="tex-math tex-display">x=u-v,\quad y=u+v,</span> 那么 <span class="tex-math">\dfrac{1}{1-xy}=\dfrac{1}{1-u^2+v^2}</span>，变换的雅可比行列式， <span class="tex-math tex-display">J=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=2.</span> 假定正方形 <span class="tex-math">R</span> 在给定变换下的像为 <span class="tex-math">\widetilde{R}</span>，那么根据 <span class="tex-math">\widetilde{R}</span> 的图象以及被积函数的特征，我们有 <span class="tex-math tex-display">\begin{aligned}
 I&amp;=2\iint_{\widetilde{R}}\frac{1}{1-u^2+v^2}\,\mathrm{d}u\,\mathrm{d}v\\
 &amp;=4\int_0^{\frac12}\left(\int_0^{u}\frac{\,\mathrm{d}v}{1-u^2+v^2}\right)\,\mathrm{d}u+4\int_{\frac12}^{1}\left(\int_0^{1-u}\frac{\,\mathrm{d}v}{1-u^2+v^2}\right)\,\mathrm{d}u
-\end{aligned}</span> 利用 <span class="tex-math">\displaystyle\int\frac{\,\mathrm{d}x}{a^2+x^2}=\frac1a\arctan\frac{x}{a}+C\ (a&gt;0)</span>，又得 <span class="tex-math tex-display">I=4\int_0^{\frac12}\frac{\arctan\left(\dfrac{u}{\sqrt{1-u^2}}\right)}{\sqrt{1-u^2}}\,\mathrm{d}u+4\int_{\frac12}^{1}\frac{\arctan\left(\dfrac{1-u}{\sqrt{1-u^2}}\right)}{\sqrt{1-u^2}}\,\mathrm{d}u.</span> 令 <span class="tex-math">g(u)=\arctan\dfrac{u}{\sqrt{1-u^2}}</span>； <span class="tex-math tex-display">h(u)=\arctan\frac{1-u}{\sqrt{1-u^2}}=\arctan\sqrt{\frac{1-u}{1+u}},</span> 那么 <span class="tex-math">g'(u)=\dfrac{1}{\sqrt{1-u^2}}</span>；<span class="tex-math">h'(u)=-\dfrac{2}{\sqrt{1-u^2}}</span>（原文如此）. 最后，得到 <span class="tex-math tex-display">\begin{aligned}
+\end{aligned}</span> 利用 <span class="tex-math">\displaystyle\int\frac{\,\mathrm{d}x}{a^2+x^2}=\frac1a\arctan\frac{x}{a}+C\ (a&gt;0)</span>，又得 <span class="tex-math tex-display">I=4\int_0^{\frac12}\frac{\arctan\left(\dfrac{u}{\sqrt{1-u^2}}\right)}{\sqrt{1-u^2}}\,\mathrm{d}u+4\int_{\frac12}^{1}\frac{\arctan\left(\dfrac{1-u}{\sqrt{1-u^2}}\right)}{\sqrt{1-u^2}}\,\mathrm{d}u.</span> 令 <span class="tex-math">g(u)=\arctan\dfrac{u}{\sqrt{1-u^2}}</span>； <span class="tex-math tex-display">h(u)=\arctan\frac{1-u}{\sqrt{1-u^2}}=\arctan\sqrt{\frac{1-u}{1+u}},</span> 那么 <span class="tex-math">g'(u)=\dfrac{1}{\sqrt{1-u^2}}</span>；<span class="tex-math">h'(u)=-\dfrac{2}{\sqrt{1-u^2}}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">h'(u)=-\dfrac{1}{2\sqrt{1-u^2}}</span>）</span>. 最后，得到 <span class="tex-math tex-display">\begin{aligned}
 I&amp;=4\int_0^{\frac12}g'(u)g(u)\,\mathrm{d}u-8\int_{\frac12}^{1}h'(u)h(u)\,\mathrm{d}u\\
 &amp;=2[g(u)]^2\Big|_0^{\frac12}-4[h(u)]^2\Big|_{\frac12}^{1}\\
 &amp;=2\left(\frac{\pi}{6}\right)^2-0-0+4\left(\frac{\pi}{6}\right)^2=\frac{\pi^2}{6}

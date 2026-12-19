@@ -6,12 +6,12 @@ title: "2026 年春季学期实分析期末试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/real-analysis/2026-spring-final-answers) / [试题+答案](/math/real-analysis/2026-spring-final-with-answers) · [下载 PDF（53 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2026-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2026-spring-final/2026-spring-final.tex)
+**试题** / [答案](/math/real-analysis/2026-spring-final-answers) / [试题+答案](/math/real-analysis/2026-spring-final-with-answers) · [下载 PDF（52 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2026-spring-final.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<p><strong>说明：</strong>1. 证明过程要求严密详细。除重要定理和性质外，不得直接使用例题或者作业题。2. 除非特别说明，可测均为欧式空间（原文如此）中的 Lebesgue 可测，可积均为 Lebesgue 可积。</p>
+<p><strong>说明：</strong>1. 证明过程要求严密详细。除重要定理和性质外，不得直接使用例题或者作业题。2. 除非特别说明，可测均为欧氏空间中的 Lebesgue 可测，可积均为 Lebesgue 可积。</p>
 </div>
 
 ## 一、（20 分）
@@ -24,7 +24,7 @@ title: "2026 年春季学期实分析期末试卷"
 </dd>
 <dt><span>(2).</span></dt>
 <dd>
-<p>利用上述定义证明欧式空间（原文如此）中的闭集是 <span class="tex-math">G_\delta</span> 集；</p>
+<p>利用上述定义证明欧氏空间中的闭集是 <span class="tex-math">G_\delta</span> 集；</p>
 </dd>
 <dt><span>(3).</span></dt>
 <dd>

@@ -6,7 +6,7 @@ title: "2025 年春季学期实分析（H）期中试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（50 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-midterm-h/2025-spring-midterm-h.tex)
+[下载 PDF（55 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2025-spring-midterm-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2025-spring-midterm-h/2025-spring-midterm-h.tex)
 
 </div>
 
@@ -22,7 +22,7 @@ title: "2025 年春季学期实分析（H）期中试卷（回忆版）"
 </dd>
 <dt><span>三、</span></dt>
 <dd>
-<p>（10 分）计算集合族 <span class="tex-math">\Gamma := \{A\in\mathbb{R}: m(A)=0\}</span>（原文如此）的势。</p>
+<p>（10 分）计算集合族 <span class="tex-math">\Gamma := \{A\in\mathbb{R}: m(A)=0\}</span><span class="exam-errata">（勘误：原文作 <span class="tex-math">A\in\mathbb{R}</span>，应为 <span class="tex-math">A\subseteq\mathbb{R}</span>）</span>的势。</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>
@@ -41,7 +41,7 @@ title: "2025 年春季学期实分析（H）期中试卷（回忆版）"
 </dd>
 <dt><span>七、</span></dt>
 <dd>
-<p>（10 分）设 <span class="tex-math">f_n</span> 是 <span class="tex-math">[0,1]</span> 区间上的单调增加的非负可测函数，且 <span class="tex-math">\lim_{n\to\infty} f_n(x) = f(x)</span> a.e. <span class="tex-math">x\in\mathbb{R}</span>（原文如此）。证明：存在 <span class="tex-math">[0,1]</span> 区间上的单调增加的非负简单可测函数 <span class="tex-math">g_n</span>，使得 <span class="tex-math">g_n(x)\le f_n(x)</span> 对任意 <span class="tex-math">x\in\mathbb{R}</span> 成立，且满足 <span class="tex-math">g_n(x)\to f(x)</span> 对 a.e. <span class="tex-math">x\in\mathbb{R}</span> 成立。</p>
+<p>（10 分）设 <span class="tex-math">f_n</span> 是 <span class="tex-math">[0,1]</span> 区间上的单调增加的非负可测函数，且 <span class="tex-math">\lim_{n\to\infty} f_n(x) = f(x)</span> a.e. <span class="tex-math">x\in\mathbb{R}</span><span class="exam-errata">（勘误：前文定义域为 <span class="tex-math">[0,1]</span>，此处及后文作 <span class="tex-math">x\in\mathbb{R}</span>，疑为笔误）</span>。证明：存在 <span class="tex-math">[0,1]</span> 区间上的单调增加的非负简单可测函数 <span class="tex-math">g_n</span>，使得 <span class="tex-math">g_n(x)\le f_n(x)</span> 对任意 <span class="tex-math">x\in\mathbb{R}</span> 成立，且满足 <span class="tex-math">g_n(x)\to f(x)</span> 对 a.e. <span class="tex-math">x\in\mathbb{R}</span> 成立。</p>
 </dd>
 <dt><span>八、</span></dt>
 <dd>

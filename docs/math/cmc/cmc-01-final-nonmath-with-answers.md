@@ -6,7 +6,7 @@ title: "第 1 届全国大学生数学竞赛决赛（非数学类）试卷及参
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-01-final-nonmath) / [答案](/math/cmc/cmc-01-final-nonmath-answers) / **试题+答案** · [下载 PDF（106 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-nonmath/cmc-01-final-nonmath.tex)
+[试题](/math/cmc/cmc-01-final-nonmath) / [答案](/math/cmc/cmc-01-final-nonmath-answers) / **试题+答案** · [下载 PDF（108 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-01-final-nonmath-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-01-final-nonmath/cmc-01-final-nonmath.tex)
 
 </div>
 
@@ -45,7 +45,7 @@ I&amp;=-\sqrt2\int\frac{\,\mathrm{d}u}{\cos u\,(1+2\sin^2u)}\\
 &amp;\xlongequal{\text{令 }t=\sin u}-\sqrt2\int\frac{\,\mathrm{d}t}{(1-t^2)(1+1t^2)}=-\frac{\sqrt2}{3}\left[\int\frac{\,\mathrm{d}t}{1-t^2}+\int\frac{2\,\mathrm{d}t}{1+2t^2}\right]\\
 &amp;=-\frac{\sqrt2}{3}\left[\frac12\ln\left|\frac{1+t}{1-t}\right|+\sqrt2\arctan\sqrt2t\right]+C\\
 &amp;=-\frac{\sqrt2}{6}\ln\left|\frac{1+\sin\bigl(\frac{\pi}{4}-x\bigr)}{1-\sin\bigl(\frac{\pi}{4}-x\bigr)}\right|-\frac23\arctan\Bigl(\sqrt2\sin\Bigl(\frac{\pi}{4}-x\Bigr)\Bigr)+C.
-\end{align*}</span> （第三行中的 <span class="tex-math">(1+1t^2)</span> 原文如此，应为 <span class="tex-math">(1+2t^2)</span>.）</p>
+\end{align*}</span> <span class="exam-errata">（勘误：第三行中的 <span class="tex-math">(1+1t^2)</span> 应为 <span class="tex-math">(1+2t^2)</span>）</span></p>
 </dd>
 </dl>
 </div>

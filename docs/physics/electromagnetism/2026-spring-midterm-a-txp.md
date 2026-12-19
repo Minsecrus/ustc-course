@@ -6,7 +6,7 @@ title: "2026 年春季学期电磁学（A）期中试卷（陶小平班）（回
 
 <div class="exam-links">
 
-[下载 PDF（73 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electromagnetism/pdf/2026-spring-midterm-a-txp.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electromagnetism/latex/2026-spring-midterm-a-txp/2026-spring-midterm-a-txp.tex)
+[下载 PDF（75 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electromagnetism/pdf/2026-spring-midterm-a-txp.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electromagnetism/latex/2026-spring-midterm-a-txp/2026-spring-midterm-a-txp.tex)
 
 </div>
 
@@ -57,7 +57,7 @@ title: "2026 年春季学期电磁学（A）期中试卷（陶小平班）（回
 </dd>
 <dt><span>3.</span></dt>
 <dd>
-<p>一个均匀带正电（总电量 <span class="tex-math">+Q</span>）的细圆环，半径为 <span class="tex-math">R</span>，圆环平面与 <span class="tex-math">x</span> 轴垂直，圆心位于原点 <span class="tex-math">x=0</span>。一个质量为 <span class="tex-math">m</span>、电量为 <span class="tex-math">-q</span> 的小球（视为点电荷），穿在一个与 <span class="tex-math">x</span> 轴重合的光滑细杆上，在 <span class="tex-math">x=A</span> 处从静止释放，且 <span class="tex-math">A\ll R</span>（如图 2）。分析小球的运动情况（注：原题表述如此，但改卷时的要求是写出小球的 <span class="tex-math">x(t)</span> 方程）。</p>
+<p>一个均匀带正电（总电量 <span class="tex-math">+Q</span>）的细圆环，半径为 <span class="tex-math">R</span>，圆环平面与 <span class="tex-math">x</span> 轴垂直，圆心位于原点 <span class="tex-math">x=0</span>。一个质量为 <span class="tex-math">m</span>、电量为 <span class="tex-math">-q</span> 的小球（视为点电荷），穿在一个与 <span class="tex-math">x</span> 轴重合的光滑细杆上，在 <span class="tex-math">x=A</span> 处从静止释放，且 <span class="tex-math">A\ll R</span>（如图 2）。分析小球的运动情况<span class="exam-note">（注：原题表述如此，但改卷时的要求是写出小球的 <span class="tex-math">x(t)</span> 方程）</span>。</p>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/electromagnetism/2026-spring-midterm-a-txp-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
 <p>图 2：带电圆环与小球初始位置（圆环平面垂直于纸面）</p>
@@ -77,7 +77,7 @@ title: "2026 年春季学期电磁学（A）期中试卷（陶小平班）（回
 </dd>
 <dt><span>（3）</span></dt>
 <dd>
-<p>球壳内表面 <span class="tex-math">A</span>、<span class="tex-math">B</span> 两处的静电压强（注：陶老师课堂上多次介绍过静电压强的概念）。</p>
+<p>球壳内表面 <span class="tex-math">A</span>、<span class="tex-math">B</span> 两处的静电压强<span class="exam-note">（注：陶老师课堂上多次介绍过静电压强的概念）</span>。</p>
 </dd>
 </dl>
 </dd>

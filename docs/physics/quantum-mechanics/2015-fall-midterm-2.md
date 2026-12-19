@@ -6,7 +6,7 @@ title: "2015 年秋季学期量子力学（A）期中试卷（石名俊班）（
 
 <div class="exam-links">
 
-[下载 PDF（96 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2015-fall-midterm-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2015-fall-midterm-2/2015-fall-midterm-2.tex)
+[下载 PDF（98 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/quantum-mechanics/pdf/2015-fall-midterm-2.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/quantum-mechanics/latex/2015-fall-midterm-2/2015-fall-midterm-2.tex)
 
 </div>
 
@@ -19,7 +19,7 @@ title: "2015 年秋季学期量子力学（A）期中试卷（石名俊班）（
 </dd>
 <dt><span>问题 2</span></dt>
 <dd>
-<p>两个自旋为 <span class="tex-math">1/2</span> 的粒子 A 和 B 组成两体量子系统. 空间 <span class="tex-math">\mathbb{C}^2\otimes\mathbb{C}^2</span> 的基向量选择为 <span class="tex-math tex-display">\lvert 00\rangle,\quad \lvert 01\rangle,\quad \lvert 10\rangle,\quad \lvert 1\rangle\ \text{（原文如此）}</span> 这里略去了直积符号, 例如, <span class="tex-math">\lvert 00\rangle=\lvert 0\rangle\otimes\lvert 0\rangle</span>. 而 <span class="tex-math">\lvert 0\rangle</span> 和 <span class="tex-math">\lvert 1\rangle</span> 分别对应于 <span class="tex-math">\sigma_z</span> 的本征值 <span class="tex-math">+1</span> 和 <span class="tex-math">-1</span>. 两体系统的初态是 <span class="tex-math tex-display">\lvert \Psi(0)\rangle=\frac{1}{2}\lvert 00\rangle+\frac{1}{2}\lvert 10\rangle+\frac{1}{\sqrt{2}}\lvert 11\rangle</span></p>
+<p>两个自旋为 <span class="tex-math">1/2</span> 的粒子 A 和 B 组成两体量子系统. 空间 <span class="tex-math">\mathbb{C}^2\otimes\mathbb{C}^2</span> 的基向量选择为 <span class="tex-math tex-display">\lvert 00\rangle,\quad \lvert 01\rangle,\quad \lvert 10\rangle,\quad \lvert 1\rangle</span> <span class="exam-errata">（勘误：末项应为 <span class="tex-math">\lvert 11\rangle</span>）</span> 这里略去了直积符号, 例如, <span class="tex-math">\lvert 00\rangle=\lvert 0\rangle\otimes\lvert 0\rangle</span>. 而 <span class="tex-math">\lvert 0\rangle</span> 和 <span class="tex-math">\lvert 1\rangle</span> 分别对应于 <span class="tex-math">\sigma_z</span> 的本征值 <span class="tex-math">+1</span> 和 <span class="tex-math">-1</span>. 两体系统的初态是 <span class="tex-math tex-display">\lvert \Psi(0)\rangle=\frac{1}{2}\lvert 00\rangle+\frac{1}{2}\lvert 10\rangle+\frac{1}{\sqrt{2}}\lvert 11\rangle</span></p>
 <dl class="exam-list">
 <dt><span>•</span></dt>
 <dd>

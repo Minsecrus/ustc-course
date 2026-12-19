@@ -6,7 +6,7 @@ title: "2024 年秋季学期泛函分析（H）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（46 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2024-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2024-fall-final-h/2024-fall-final-h.tex)
+[下载 PDF（48 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/functional-analysis/pdf/2024-fall-final-h.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/functional-analysis/latex/2024-fall-final-h/2024-fall-final-h.tex)
 
 </div>
 
@@ -14,7 +14,7 @@ title: "2024 年秋季学期泛函分析（H）期末试卷"
 <dl class="exam-list">
 <dt><span>1.</span></dt>
 <dd>
-<p>对积分方程（10分） <span class="tex-math tex-display">x(t) - \int_0^t x(t - s)\mathrm{e}^{-s^2}\,\mathrm{d}x = y(t),\quad \forall t \in [0, 1].</span> （注：积分微元原文写作 <span class="tex-math">\mathrm{d}x</span>，原文如此。）其中 <span class="tex-math">y(t) \in C[0, 1]</span> 为一给定函数。试证明：存在唯一解 <span class="tex-math">x(t) \in C[0, 1]</span>。</p>
+<p>对积分方程（10分） <span class="tex-math tex-display">x(t) - \int_0^t x(t - s)\mathrm{e}^{-s^2}\,\mathrm{d}x = y(t),\quad \forall t \in [0, 1].</span> <span class="exam-errata">（勘误：上式积分微元 <span class="tex-math">\mathrm{d}x</span> 应为 <span class="tex-math">\mathrm{d}s</span>）</span>其中 <span class="tex-math">y(t) \in C[0, 1]</span> 为一给定函数。试证明：存在唯一解 <span class="tex-math">x(t) \in C[0, 1]</span>。</p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

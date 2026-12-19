@@ -6,7 +6,7 @@ title: "多元统计分析期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/multivariate-statistical-analysis/undated-final) / **答案** / [试题+答案](/math/multivariate-statistical-analysis/undated-final-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/multivariate-statistical-analysis/pdf/undated-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/multivariate-statistical-analysis/latex/undated-final/undated-final.tex)
+[试题](/math/multivariate-statistical-analysis/undated-final) / **答案** / [试题+答案](/math/multivariate-statistical-analysis/undated-final-with-answers) · [下载 PDF（77 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/multivariate-statistical-analysis/pdf/undated-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/multivariate-statistical-analysis/latex/undated-final/undated-final.tex)
 
 </div>
 
@@ -60,7 +60,7 @@ title: "多元统计分析期末试卷参考解答"
         &amp;= 3 - (1, 2)\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}^{-1}
            \begin{pmatrix} 1 \\ 2 \end{pmatrix}
          = 1.
-    \end{aligned}</span> <span>（原件第一式此处印作 <span class="tex-math">(0, 0)</span>，按后文计算实为 <span class="tex-math">(1, 2)</span>。）</span></p>
+    \end{aligned}</span> <span class="exam-errata">（勘误：原件第一式此处印作 <span class="tex-math">(0, 0)</span>，按后文计算实为 <span class="tex-math">(1, 2)</span>）</span></p>
 <p>所以我们有 <span class="tex-math">(X_2 \mid X_1 = 2.5,\ X_3 = 1.5) \sim N(-2.5, 1)</span>。#</p>
 </dd>
 </dl>
@@ -138,11 +138,11 @@ title: "多元统计分析期末试卷参考解答"
       0.202 &amp; 0 &amp; 0 \\
       0 &amp; 0.147 &amp; 0 \\
       0 &amp; 0 &amp; 0.013
-    \end{pmatrix}.</span> 把估计值代入因子模型为<span>（原件此处漏印 <span class="tex-math">+</span> 号）</span> <span class="tex-math tex-display">\begin{cases}
+    \end{pmatrix}.</span> 把估计值代入因子模型为<span class="exam-errata">（勘误：原件此处各方程末项前漏印 <span class="tex-math">+</span> 号）</span> <span class="tex-math tex-display">\begin{cases}
       Z_1 = 0.875 F_1 - 0.181 F_2 \epsilon_1 \\
       Z_2 = 0.830 F_1 - 0.405 F_2 \epsilon_2 \\
       Z_3 = 0.710 F_1 + 0.695 F_2 \epsilon_3
-    \end{cases}</span> 且满足<span>（原件此处印作 <span class="tex-math">0.108</span>）</span> <span class="tex-math tex-display">\left\{
+    \end{cases}</span> 且满足<span class="exam-errata">（勘误：原件此处印作 <span class="tex-math">0.108</span>，按上文 <span class="tex-math">\Psi</span> 对角元应为 <span class="tex-math">0.202</span>）</span> <span class="tex-math tex-display">\left\{
     \begin{aligned}
       &amp;E(F) = 0,\quad \operatorname{cov}(F_1) = 1 \\
       &amp;E(\varepsilon) = (0, 0, 0)',\quad \operatorname{cov}(\varepsilon) = \Psi = \operatorname{diag}(0.108, 0.147, 0.013) \\
@@ -282,8 +282,8 @@ title: "多元统计分析期末试卷参考解答"
 </tbody>
 </table>
 </div>
-<p><span>（原件表头末列印作 <span class="tex-math">G_9\{G_3, G_8\}</span>，末行印作 <span class="tex-math">G_8</span>，实为 <span class="tex-math">G_9</span>。）</span></p>
-<p>将上述并类过程画成系统聚类图如下：<span>（原件此处未附系统聚类图）</span></p>
+<p><span class="exam-errata">（勘误：原件表头末列印作 <span class="tex-math">G_9\{G_3, G_8\}</span>（漏“<span class="tex-math">=</span>”），末行印作 <span class="tex-math">G_8</span>，实为 <span class="tex-math">G_9</span>）</span></p>
+<p>将上述并类过程画成系统聚类图如下：<span class="exam-note">（注：原件此处未附系统聚类图）</span></p>
 <p>这样若取阈值 <span class="tex-math">T = 3.5</span>，则分成三类 <span class="tex-math">\{1, 4\}, \{2, 5\}, \{3\}</span>。但若取阈值 <span class="tex-math">T = 4.2</span>，则分成两类 <span class="tex-math">\{1, 4, 2, 5\}, \{3\}</span>。</p>
 </dd>
 <dt><span>5.</span></dt>

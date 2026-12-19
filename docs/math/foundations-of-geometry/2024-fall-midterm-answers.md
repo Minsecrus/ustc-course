@@ -6,7 +6,7 @@ title: "2024 年秋季学期几何学基础期中试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/foundations-of-geometry/2024-fall-midterm) / **答案** / [试题+答案](/math/foundations-of-geometry/2024-fall-midterm-with-answers) · [下载 PDF（76 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2024-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2024-fall-midterm/2024-fall-midterm.tex)
+[试题](/math/foundations-of-geometry/2024-fall-midterm) / **答案** / [试题+答案](/math/foundations-of-geometry/2024-fall-midterm-with-answers) · [下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/foundations-of-geometry/pdf/2024-fall-midterm-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/foundations-of-geometry/latex/2024-fall-midterm/2024-fall-midterm.tex)
 
 </div>
 
@@ -60,8 +60,8 @@ title: "2024 年秋季学期几何学基础期中试卷参考解答"
 <p><strong>存在性</strong>：设将原点平移到 <span class="tex-math">x_1</span> 的映射为 <span class="tex-math">T_{x_1}</span>，将原点平移到 <span class="tex-math">y_1</span> 的映射为 <span class="tex-math">T_{y_1}</span>．由于平移是刚体变换，自然为仿射变换，于是我们可以先考虑 <span class="tex-math">x_1,y_1</span> 都为原点的情形．</p>
 <p>记 <span class="tex-math">a_{i-1}=x_i-x_1,\ b_{i-1}=y_i-y_1,\ i=2,3,4</span>．由于 <span class="tex-math">x_1,x_2,x_3,x_4</span> 不共面，故 <span class="tex-math">a_1,a_2,a_3</span> 三个向量不共面，因此对 <span class="tex-math">\forall x\in\mathbb{R}^3</span>，存在唯一一组实数 <span class="tex-math">u,v,w</span> 使得 <span class="tex-math">x=ua_1+va_2+wa_3</span>．定义映射 <span class="tex-math tex-display">\begin{gather*}
 \tilde T\colon\mathbb{R}^3\to\mathbb{R}^3\\
-ua_1+va_2+wa_3\mapsto ua_1+va_2+wa_3,\ \text{（原文如此）}
-\end{gather*}</span> 则 <span class="tex-math">\tilde T</span> 将 <span class="tex-math">a_1,a_2,a_3</span> 分别映到 <span class="tex-math">b_1,b_2,b_3</span>，且 <span class="tex-math">T_1</span> 为线性变换．于是 <span class="tex-math">T=T_{y_1}\circ\tilde T\circ T_{-x_1}</span> 就是所求的满足要求的仿射变换．</p>
+ua_1+va_2+wa_3\mapsto ua_1+va_2+wa_3,
+\end{gather*}</span> <span class="exam-errata">（勘误：映射右端原文作 <span class="tex-math">ua_1+va_2+wa_3</span>，应为 <span class="tex-math">ub_1+vb_2+wb_3</span>）</span> 则 <span class="tex-math">\tilde T</span> 将 <span class="tex-math">a_1,a_2,a_3</span> 分别映到 <span class="tex-math">b_1,b_2,b_3</span>，且 <span class="tex-math">T_1</span> 为线性变换．于是 <span class="tex-math">T=T_{y_1}\circ\tilde T\circ T_{-x_1}</span> 就是所求的满足要求的仿射变换．</p>
 <p><strong>唯一性</strong>（沿用“存在性”证明里的记号）：假设存在两个满足要求的仿射变换 <span class="tex-math">T_1,T_2</span>，我们考虑 <span class="tex-math">\tilde T_i=T_{-y_1}\circ T_i\circ T_{x_1},\ i=1,2</span>．由 <span class="tex-math">T_i</span> 的定义知 <span class="tex-math">\tilde T_i</span> 为线性变换，且 <span class="tex-math">\tilde T_i(a_j)=b_j,\ i=1,2,\ j=1,2,3</span>．则对任意 <span class="tex-math">x\in\mathbb{R}^3</span>， <span class="tex-math tex-display">\tilde T_i(x)=\tilde T_i(ua_1+va_2+wa_3)=u\tilde T_i(a_1)+v\tilde T_i(a_2)+w\tilde T_i(a_3)=ub_1+vb_2+wb_3.</span> 因此对 <span class="tex-math">\forall x\in\mathbb{R}^3</span>，<span class="tex-math">\tilde T_1(x)=\tilde T_2(x)</span>．故 <span class="tex-math">\tilde T_1=\tilde T_2</span>，从而有 <span class="tex-math">T_1=T_2</span>． <span class="tex-math">\blacksquare</span></p>
 </dd>
 </dl>

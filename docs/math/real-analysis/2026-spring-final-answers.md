@@ -6,12 +6,12 @@ title: "2026 年春季学期实分析期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/real-analysis/2026-spring-final) / **答案** / [试题+答案](/math/real-analysis/2026-spring-final-with-answers) · [下载 PDF（132 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2026-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2026-spring-final/2026-spring-final.tex)
+[试题](/math/real-analysis/2026-spring-final) / **答案** / [试题+答案](/math/real-analysis/2026-spring-final-with-answers) · [下载 PDF（134 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/real-analysis/pdf/2026-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/real-analysis/latex/2026-spring-final/2026-spring-final.tex)
 
 </div>
 
 <div class="exam-body" v-pre>
-<p><strong>说明：</strong>1. 证明过程要求严密详细。除重要定理和性质外，不得直接使用例题或者作业题。2. 除非特别说明，可测均为欧式空间（原文如此）中的 Lebesgue 可测，可积均为 Lebesgue 可积。</p>
+<p><strong>说明：</strong>1. 证明过程要求严密详细。除重要定理和性质外，不得直接使用例题或者作业题。2. 除非特别说明，可测均为欧氏空间中的 Lebesgue 可测，可积均为 Lebesgue 可积。</p>
 </div>
 
 ## 一、（20 分）
@@ -54,7 +54,7 @@ title: "2026 年春季学期实分析期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>•</span></dt>
 <dd>
-<p><strong>几乎处处收敛 (converge a.e.)</strong>：若使得 <span class="tex-math">\lim_{n \to \infty} f_n(x) \ne f(x)</span> 不成立的点集是零测集（原文如此），即 <span class="tex-math tex-display">m\bigl(\{x \in E : \lim_{n \to \infty} f_n(x) \ne f(x)\}\bigr) = 0</span> 则称 <span class="tex-math">\{f_n\}</span> 在 <span class="tex-math">E</span> 上几乎处处收敛于 <span class="tex-math">f</span>。</p>
+<p><strong>几乎处处收敛 (converge a.e.)</strong>：若使得 <span class="tex-math">\lim_{n \to \infty} f_n(x) \ne f(x)</span> 不成立的点集是零测集<span class="exam-errata">（勘误：按定义与下式，“不成立”应为“成立”）</span>，即 <span class="tex-math tex-display">m\bigl(\{x \in E : \lim_{n \to \infty} f_n(x) \ne f(x)\}\bigr) = 0</span> 则称 <span class="tex-math">\{f_n\}</span> 在 <span class="tex-math">E</span> 上几乎处处收敛于 <span class="tex-math">f</span>。</p>
 </dd>
 <dt><span>•</span></dt>
 <dd>
@@ -111,7 +111,7 @@ title: "2026 年春季学期实分析期末试卷参考解答"
 ## 五、（10 分）
 
 <div class="exam-body" v-pre>
-<p>证明：任取两个实数 <span class="tex-math">a, b \in \mathbb{R}</span>（设 <span class="tex-math">a &lt; b</span>），构造如下积分： <span class="tex-math tex-display">I_h = \int_a^b \frac{f(x+h) - f(x)}{h}\,\mathrm{d}x</span> 由于 <span class="tex-math">f \in L^1(\mathbb{R})</span>，利用积分的线性性质及变量代换，可以将上述积分项进行平移拆分： <span class="tex-math tex-display">I_h = \frac{1}{h}\int_a^b f(x+h)\,\mathrm{d}x - \frac{1}{h}\int_a^b f(x)\,\mathrm{d}x = \frac{1}{h}\int_b^{b+h} f(x)\,\mathrm{d}x - \frac{1}{h}\int_a^{a+h} f(x)\,\mathrm{d}x</span> 根据 Lebesgue 微分定理，可积函数在几乎所有点的导数（原文如此）等于其本身。因此，除去一个零测集 <span class="tex-math">Z</span> 之外，若选取 <span class="tex-math">a, b \notin Z</span>，当 <span class="tex-math">h \to 0</span> 时，上式右端的两个平均积分值分别收敛于函数在 <span class="tex-math">b</span> 和 <span class="tex-math">a</span> 处的取值： <span class="tex-math tex-display">\lim_{h \to 0} I_h = f(b) - f(a)</span> 另一方面，我们对 <span class="tex-math">I_h</span> 放大积分区域到整个实轴 <span class="tex-math">\mathbb{R}</span>，并套入绝对连续放大（原文如此）： <span class="tex-math tex-display">|I_h| \le \int_a^b \left|\frac{f(x+h) - f(x)}{h}\right|\,\mathrm{d}x \le \int_{\mathbb{R}} \left|\frac{f(x+h) - f(x)}{h}\right|\,\mathrm{d}x</span> 根据题目给出的已知条件，当 <span class="tex-math">h \to 0</span> 时，最右边项的上极限为 <span class="tex-math">0</span>。由夹逼准则可知： <span class="tex-math tex-display">\lim_{h \to 0} I_h = 0</span> 两相触通（原文如此），对于任意满足 <span class="tex-math">a, b \notin Z</span> 的点（几乎处处），都有： <span class="tex-math tex-display">f(b) - f(a) = 0 \implies f(b) = f(a) = C \quad \text{（$C$ 为常数）}</span> 这说明函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">\mathbb{R}</span> 上几乎处处等于一个常数 <span class="tex-math">C</span>。然而已知 <span class="tex-math">f \in L^1(\mathbb{R})</span> 保证了 <span class="tex-math">\int_{\mathbb{R}} |f(x)|\,\mathrm{d}x &lt; \infty</span>。若常数 <span class="tex-math">C \ne 0</span>，则 <span class="tex-math">\int_{\mathbb{R}} |C|\,\mathrm{d}x = \infty</span> 必发散矛盾。因此必然有 <span class="tex-math">C = 0</span>，即 <span class="tex-math">f(x) = 0,\, a.e.</span> 证明完毕。 <span class="tex-math">\square</span></p>
+<p>证明：任取两个实数 <span class="tex-math">a, b \in \mathbb{R}</span>（设 <span class="tex-math">a &lt; b</span>），构造如下积分： <span class="tex-math tex-display">I_h = \int_a^b \frac{f(x+h) - f(x)}{h}\,\mathrm{d}x</span> 由于 <span class="tex-math">f \in L^1(\mathbb{R})</span>，利用积分的线性性质及变量代换，可以将上述积分项进行平移拆分： <span class="tex-math tex-display">I_h = \frac{1}{h}\int_a^b f(x+h)\,\mathrm{d}x - \frac{1}{h}\int_a^b f(x)\,\mathrm{d}x = \frac{1}{h}\int_b^{b+h} f(x)\,\mathrm{d}x - \frac{1}{h}\int_a^{a+h} f(x)\,\mathrm{d}x</span> 根据 Lebesgue 微分定理，可积函数在几乎所有点的导数<span class="exam-errata">（勘误：表述有误，应指积分平均的极限（或不定积分的导数）几乎处处等于该函数本身）</span>等于其本身。因此，除去一个零测集 <span class="tex-math">Z</span> 之外，若选取 <span class="tex-math">a, b \notin Z</span>，当 <span class="tex-math">h \to 0</span> 时，上式右端的两个平均积分值分别收敛于函数在 <span class="tex-math">b</span> 和 <span class="tex-math">a</span> 处的取值： <span class="tex-math tex-display">\lim_{h \to 0} I_h = f(b) - f(a)</span> 另一方面，我们对 <span class="tex-math">I_h</span> 放大积分区域到整个实轴 <span class="tex-math">\mathbb{R}</span>，并套入绝对连续放大<span class="exam-errata">（勘误：原文用语如此，此处实为积分三角不等式与扩大积分区间）</span>： <span class="tex-math tex-display">|I_h| \le \int_a^b \left|\frac{f(x+h) - f(x)}{h}\right|\,\mathrm{d}x \le \int_{\mathbb{R}} \left|\frac{f(x+h) - f(x)}{h}\right|\,\mathrm{d}x</span> 根据题目给出的已知条件，当 <span class="tex-math">h \to 0</span> 时，最右边项的上极限为 <span class="tex-math">0</span>。由夹逼准则可知： <span class="tex-math tex-display">\lim_{h \to 0} I_h = 0</span> 两相触通<span class="exam-errata">（勘误：疑为“两相结合”）</span>，对于任意满足 <span class="tex-math">a, b \notin Z</span> 的点（几乎处处），都有： <span class="tex-math tex-display">f(b) - f(a) = 0 \implies f(b) = f(a) = C \quad \text{（$C$ 为常数）}</span> 这说明函数 <span class="tex-math">f(x)</span> 在 <span class="tex-math">\mathbb{R}</span> 上几乎处处等于一个常数 <span class="tex-math">C</span>。然而已知 <span class="tex-math">f \in L^1(\mathbb{R})</span> 保证了 <span class="tex-math">\int_{\mathbb{R}} |f(x)|\,\mathrm{d}x &lt; \infty</span>。若常数 <span class="tex-math">C \ne 0</span>，则 <span class="tex-math">\int_{\mathbb{R}} |C|\,\mathrm{d}x = \infty</span> 必发散矛盾。因此必然有 <span class="tex-math">C = 0</span>，即 <span class="tex-math">f(x) = 0,\, a.e.</span> 证明完毕。 <span class="tex-math">\square</span></p>
 </div>
 
 ## 六、（15 分）

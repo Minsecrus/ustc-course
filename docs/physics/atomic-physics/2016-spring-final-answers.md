@@ -6,7 +6,7 @@ title: "2016 年春季学期原子物理学（A）期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/physics/atomic-physics/2016-spring-final) / **答案** / [试题+答案](/physics/atomic-physics/2016-spring-final-with-answers) · [下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final/2016-spring-final.tex)
+[试题](/physics/atomic-physics/2016-spring-final) / **答案** / [试题+答案](/physics/atomic-physics/2016-spring-final-with-answers) · [下载 PDF（85 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2016-spring-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2016-spring-final/2016-spring-final.tex)
 
 </div>
 
@@ -229,7 +229,7 @@ title: "2016 年春季学期原子物理学（A）期末试卷参考解答"
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/physics/atomic-physics/2016-spring-final-answers-fig-02.svg" alt="图 2" loading="lazy" /></span></div>
 </div>
-<p>（注：图中左下 <span class="tex-math">g_2 = 4/5</span> 为原件所印，意为 <span class="tex-math">g_1 = 4/5</span>。）</p>
+<p><span class="exam-errata">（勘误：图中左下 <span class="tex-math">g_2 = 4/5</span> 为原件所印，意为 <span class="tex-math">g_1 = 4/5</span>）</span></p>
 <p>共分裂为 <span class="tex-math">12</span> 条，移动的波数分别为 <span class="tex-math tex-display">\begin{align*}
   &amp;\frac{33}{35}L,\ \frac{31}{35}L,\ \frac{29}{35}L,\ \frac{27}{35}L,\ \frac{3}{35}L,\ \frac{1}{35}L, \\
   &amp;{-\frac{1}{35}}L,\ -\frac{3}{35}L,\ -\frac{27}{35}L,\ -\frac{29}{35}L,\ -\frac{31}{35}L,\ -\frac{33}{35}L \\

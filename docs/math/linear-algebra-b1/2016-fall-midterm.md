@@ -6,7 +6,7 @@ title: "2016 年秋季学期线性代数 B1 期中试卷"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/linear-algebra-b1/2016-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2016-fall-midterm-with-answers) · [下载 PDF（56 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-midterm/2016-fall-midterm.tex)
+**试题** / [答案](/math/linear-algebra-b1/2016-fall-midterm-answers) / [试题+答案](/math/linear-algebra-b1/2016-fall-midterm-with-answers) · [下载 PDF（60 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2016-fall-midterm.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2016-fall-midterm/2016-fall-midterm.tex)
 
 </div>
 
@@ -37,7 +37,7 @@ title: "2016 年秋季学期线性代数 B1 期中试卷"
 1 &amp; x &amp; 3 &amp; -1 \\
 1 &amp; 1 &amp; x &amp; 2 \\
 x &amp; 1 &amp; 2 &amp; x
-\end{pmatrix}</span>，<span class="tex-math">f(X) = \det A</span>（原文如此），则 <span class="tex-math">f(x)</span> 中 <span class="tex-math">x^3</span> 的系数为 <span class="tex-math">\underline{\hspace{2cm}}</span>．</p>
+\end{pmatrix}</span>，<span class="tex-math">f(X) = \det A</span><span class="exam-errata">（勘误：应为 <span class="tex-math">f(x) = \det A</span>）</span>，则 <span class="tex-math">f(x)</span> 中 <span class="tex-math">x^3</span> 的系数为 <span class="tex-math">\underline{\hspace{2cm}}</span>．</p>
 </dd>
 </dl>
 </div>
@@ -131,7 +131,7 @@ B_4 = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix}.</span> 求基 <span 
 </dd>
 <dt><span>(2)</span></dt>
 <dd>
-<p>设 <span class="tex-math">W_1 = \{x \in F^n \mid Ax = x\}</span>，<span class="tex-math">W_2 = \{x \in F^n \mid Ax = -x\}</span>．证明：<span class="tex-math">W_1</span> 及 <span class="tex-math">W_2</span> 为 <span class="tex-math">F^n</span> 的子空间，并且 <span class="tex-math">W_1</span> 的一组基和 <span class="tex-math">W_2</span> 的一组基合并起来构（原文如此）<span class="tex-math">F^n</span> 的一组基．</p>
+<p>设 <span class="tex-math">W_1 = \{x \in F^n \mid Ax = x\}</span>，<span class="tex-math">W_2 = \{x \in F^n \mid Ax = -x\}</span>．证明：<span class="tex-math">W_1</span> 及 <span class="tex-math">W_2</span> 为 <span class="tex-math">F^n</span> 的子空间，并且 <span class="tex-math">W_1</span> 的一组基和 <span class="tex-math">W_2</span> 的一组基合并起来构成 <span class="tex-math">F^n</span> 的一组基．</p>
 </dd>
 </dl>
 </dd>

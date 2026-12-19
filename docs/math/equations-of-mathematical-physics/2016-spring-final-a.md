@@ -6,7 +6,7 @@ title: "2016 年春季学期数学物理方程（A）期末试卷"
 
 <div class="exam-links">
 
-[下载 PDF（58 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2016-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2016-spring-final-a/2016-spring-final-a.tex)
+[下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2016-spring-final-a.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2016-spring-final-a/2016-spring-final-a.tex)
 
 </div>
 
@@ -109,7 +109,7 @@ u|_{t=0} = \varphi(x, y).
 </dd>
 <dt><span>3)</span></dt>
 <dd>
-<p>Bessel 方程 <span class="tex-math">x^2 y'' + x y' + (\lambda x^2 - \nu^2) y = 0</span>，<span class="tex-math">\nu \ge 0</span> 通解为 <span class="tex-math">y = A J_\nu(x) + B N_\nu(x)</span>（原文如此），</p>
+<p>Bessel 方程 <span class="tex-math">x^2 y'' + x y' + (\lambda x^2 - \nu^2) y = 0</span>，<span class="tex-math">\nu \ge 0</span> 通解为 <span class="tex-math">y = A J_\nu(x) + B N_\nu(x)</span><span class="exam-errata">（勘误：当 <span class="tex-math">\lambda&gt;0</span> 时通解应为 <span class="tex-math">y = A J_\nu(\sqrt{\lambda}x) + B N_\nu(\sqrt{\lambda}x)</span>）</span>，</p>
 <p><span class="tex-math">N_\nu(x)</span> 在 <span class="tex-math">x = 0</span> 无界，若 <span class="tex-math">\omega</span> 是 <span class="tex-math">J_\nu(\omega a) = 0</span> 的一个正根，则有模平方 <span class="tex-math">N_{\nu 1}^2 = \|J_\nu(\omega x)\|_1^2 = \dfrac{a^2}{2} J_{\nu+1}^2(\omega a)</span>。</p>
 <p>若 <span class="tex-math">\omega</span> 是 <span class="tex-math">J'_\nu(\omega a) = 0</span> 的一个非负根，则有模平方 <span class="tex-math">N_{\nu 2}^2 = \|J_\nu(\omega x)\|_2^2 = \dfrac{1}{2}\!\left[a^2 - \dfrac{\nu^2}{\omega^2}\right] J_\nu^2(\omega a)</span>。</p>
 </dd>

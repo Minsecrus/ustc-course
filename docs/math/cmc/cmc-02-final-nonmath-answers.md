@@ -6,7 +6,7 @@ title: "第 2 届全国大学生数学竞赛决赛（非数学类）试卷参考
 
 <div class="exam-links">
 
-[试题](/math/cmc/cmc-02-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-02-final-nonmath-with-answers) · [下载 PDF（95 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-nonmath/cmc-02-final-nonmath.tex)
+[试题](/math/cmc/cmc-02-final-nonmath) / **答案** / [试题+答案](/math/cmc/cmc-02-final-nonmath-with-answers) · [下载 PDF（104 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-02-final-nonmath-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-02-final-nonmath/cmc-02-final-nonmath.tex)
 
 </div>
 
@@ -28,14 +28,14 @@ title: "第 2 届全国大学生数学竞赛决赛（非数学类）试卷参考
 <dt><span>(2)</span></dt>
 <dd>
 <p>因为 <span class="tex-math">\dfrac{1}{n+1}+\dfrac{1}{n+2}+\cdots+\dfrac{1}{n+n}</span> <span class="tex-math tex-display">=\left(\frac{1}{1+\frac{1}{n}}+\frac{1}{1+\frac{1}{n+1}}+\cdots+\frac{1}{1+\frac{n}{n}}\right)\cdot\frac{1}{n}
-=\sum_{i=1}^{n}\frac{1}{1+\frac{i}{n}}\cdot\frac{1}{n}</span> （第二项分母中的 <span class="tex-math">\frac{1}{n+1}</span> 原文如此）. 所以原式 <span class="tex-math">=\displaystyle\int_0^1\frac{1}{1+x}\,\mathrm{d}x=\ln 2</span>.</p>
+=\sum_{i=1}^{n}\frac{1}{1+\frac{i}{n}}\cdot\frac{1}{n}</span> <span class="exam-errata">（勘误：上式第二项分母中的 <span class="tex-math">\frac{1}{n+1}</span> 应为 <span class="tex-math">\frac{2}{n}</span>）</span> 所以原式 <span class="tex-math">=\displaystyle\int_0^1\frac{1}{1+x}\,\mathrm{d}x=\ln 2</span>.</p>
 </dd>
 <dt><span>(3)</span></dt>
 <dd>
 <p>因为 <span class="tex-math tex-display">\frac{\mathrm{d}x}{\mathrm{d}t}=\frac{2e^{2t}}{1+e^{2t}},\qquad
 \frac{\mathrm{d}y}{\mathrm{d}t}=1-\frac{e^{t}}{1+e^{2t}}=\frac{e^{2t}-e^{t}+1}{1+e^{2t}},</span> 于是 <span class="tex-math">\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{e^{2t}-e^{t}+1}{2e^{2t}}</span>，<span class="tex-math">\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)=\dfrac{e^{t}-2}{2e^{2t}}</span>，所以 <span class="tex-math tex-display">\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)\Big/\frac{\mathrm{d}x}{\mathrm{d}t}
 =\frac{e^{t}-2}{2e^{2t}}\Big/\frac{e^{2t}+1}{2e^{2t}}
-=(e^{t}-2)(e^{2t}+1).</span> （最后两步原文如此.）</p>
+=(e^{t}-2)(e^{2t}+1).</span> <span class="exam-errata">（勘误：上式最后两步有误：<span class="tex-math">\frac{\mathrm{d}x}{\mathrm{d}t}=\frac{2e^{2t}}{1+e^{2t}}</span> 误写为倒数，且除误作乘，正确结果为 <span class="tex-math">\frac{(e^{t}-2)(1+e^{2t})}{4e^{4t}}</span>）</span></p>
 </dd>
 </dl>
 </div>
@@ -44,7 +44,7 @@ title: "第 2 届全国大学生数学竞赛决赛（非数学类）试卷参考
 
 <div class="exam-body" v-pre>
 <p>解 <span class="tex-math">\begin{cases} 2x+y-4=0\\ x+y-1=0 \end{cases}</span>，得 <span class="tex-math">x_0=3</span>，<span class="tex-math">y_0=-2</span>.</p>
-<p>作变换 <span class="tex-math">x=t+3</span>，<span class="tex-math">y=u-2</span>. 代入方程得 <span class="tex-math tex-display">(2t+u)\,\mathrm{d}t+(t+u)\,\mathrm{d}u=0,</span> 即 <span class="tex-math">\dfrac{\mathrm{d}u}{\mathrm{d}t}=-\dfrac{2t+u}{t+u}=-\dfrac{2+\frac{u}{t}}{1+\frac{u}{t}}</span>. 令 <span class="tex-math">v=-\dfrac{u}{t}</span>（原文如此），则 <span class="tex-math tex-display">u=vt,\quad \frac{\mathrm{d}u}{\mathrm{d}t}=v+t\frac{\mathrm{d}v}{\mathrm{d}t}.</span> 代入上面方程，整理并分离变量可得 <span class="tex-math tex-display">\frac{v+1}{v^2+2v+2}\,\mathrm{d}v=-\frac{\mathrm{d}t}{t}.</span> 积分得 <span class="tex-math">\dfrac{1}{2}\ln(v^2+2v+2)=-\ln|t|+C_1</span>. 化简得 <span class="tex-math tex-display">v^2+2v+2=\frac{C_2}{t^2},\quad\text{其中 } C_2=e^{2C_1}.</span> 代回 <span class="tex-math">v=\dfrac{u}{t}</span> 得 <span class="tex-math">u^2+2ut+2t^2=C_2</span>.</p>
+<p>作变换 <span class="tex-math">x=t+3</span>，<span class="tex-math">y=u-2</span>. 代入方程得 <span class="tex-math tex-display">(2t+u)\,\mathrm{d}t+(t+u)\,\mathrm{d}u=0,</span> 即 <span class="tex-math">\dfrac{\mathrm{d}u}{\mathrm{d}t}=-\dfrac{2t+u}{t+u}=-\dfrac{2+\frac{u}{t}}{1+\frac{u}{t}}</span>. 令 <span class="tex-math">v=-\dfrac{u}{t}</span><span class="exam-errata">（勘误：应为 <span class="tex-math">v=\dfrac{u}{t}</span>）</span>，则 <span class="tex-math tex-display">u=vt,\quad \frac{\mathrm{d}u}{\mathrm{d}t}=v+t\frac{\mathrm{d}v}{\mathrm{d}t}.</span> 代入上面方程，整理并分离变量可得 <span class="tex-math tex-display">\frac{v+1}{v^2+2v+2}\,\mathrm{d}v=-\frac{\mathrm{d}t}{t}.</span> 积分得 <span class="tex-math">\dfrac{1}{2}\ln(v^2+2v+2)=-\ln|t|+C_1</span>. 化简得 <span class="tex-math tex-display">v^2+2v+2=\frac{C_2}{t^2},\quad\text{其中 } C_2=e^{2C_1}.</span> 代回 <span class="tex-math">v=\dfrac{u}{t}</span> 得 <span class="tex-math">u^2+2ut+2t^2=C_2</span>.</p>
 <p>再代回 <span class="tex-math">u=y+2</span>，<span class="tex-math">t=x-3</span> 得到原方程通解 <span class="tex-math tex-display">2x^2+2xy+y^2-8x-2y=C,\quad\text{其中 } C=C_2-10.</span></p>
 </div>
 
@@ -108,8 +108,8 @@ u_2-u_1&amp;=\frac{a^4+c^4}{a^2c^2(a^2+c^2)}-\frac{b^4+c^4}{b^2c^2(b^2+c^2)}\\
 <p>(2) 补充 <span class="tex-math">xOy</span> 面上椭圆围成的部分坐标面 <span class="tex-math">S_1</span> 与 <span class="tex-math">S</span> 构成闭合曲面记为 <span class="tex-math">S_0</span>，由于 <span class="tex-math">S_1</span>：<span class="tex-math">z=0</span>，从而 <span class="tex-math tex-display">\iint_{S_1}z(\lambda x+3\mu y+\nu z)\,\mathrm{d}S=0.</span> 故 <span class="tex-math tex-display">\begin{align*}
 \iint_S z(\lambda x+3\mu y+\nu z)\,\mathrm{d}S
 &amp;=\oiint_{S_0}z(\lambda x+3\mu y+\nu z)\,\mathrm{d}S=6\iiint_V z\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z,
-\end{align*}</span> 其中 <span class="tex-math">V:x^2+3y^3+z^2\le 1,\ z\ge 0</span>（原文如此）.</p>
-<p>令 <span class="tex-math">x=r\sin\varphi\cos\theta</span>，<span class="tex-math">y=\dfrac{\sqrt{3}}{3}r\sin\varphi\sin\theta</span>，<span class="tex-math">z=\cos\varphi</span>（原文如此），得 <span class="tex-math tex-display">\begin{align*}
+\end{align*}</span> 其中 <span class="tex-math">V:x^2+3y^3+z^2\le 1,\ z\ge 0</span><span class="exam-errata">（勘误：应为 <span class="tex-math">3y^2</span>）</span>.</p>
+<p>令 <span class="tex-math">x=r\sin\varphi\cos\theta</span>，<span class="tex-math">y=\dfrac{\sqrt{3}}{3}r\sin\varphi\sin\theta</span>，<span class="tex-math">z=\cos\varphi</span><span class="exam-errata">（勘误：应为 <span class="tex-math">z=r\cos\varphi</span>）</span>，得 <span class="tex-math tex-display">\begin{align*}
 \iint_S z(\lambda x+3\mu y+\nu z)\,\mathrm{d}S
 &amp;=2\sqrt{3}\int_0^{2\pi}\,\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\cos\varphi\,\mathrm{d}\varphi\int_0^1r^3\,\mathrm{d}r=\frac{\sqrt{3}}{2}\pi.
 \end{align*}</span></p>

@@ -6,7 +6,7 @@ title: "2018 年秋季学期数学分析 B3 期末试卷（B 卷）"
 
 <div class="exam-links">
 
-**试题** / [答案](/math/mathematical-analysis-b3/2018-fall-final-b-answers) / [试题+答案](/math/mathematical-analysis-b3/2018-fall-final-b-with-answers) · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2018-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2018-fall-final-b/2018-fall-final-b.tex)
+**试题** / [答案](/math/mathematical-analysis-b3/2018-fall-final-b-answers) / [试题+答案](/math/mathematical-analysis-b3/2018-fall-final-b-with-answers) · [下载 PDF（64 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/mathematical-analysis-b3/pdf/2018-fall-final-b.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/mathematical-analysis-b3/latex/2018-fall-final-b/2018-fall-final-b.tex)
 
 </div>
 
@@ -56,7 +56,7 @@ title: "2018 年秋季学期数学分析 B3 期末试卷（B 卷）"
 <dt><span>问题七</span></dt>
 <dd>
 <p>（14分）设<span class="tex-math">E=\left\{(x,y,z)\in\mathbb R^3\,\middle|\,\varphi(x,y,z):=\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{b^2}=1\right\}</span>，其中<span class="tex-math">a&gt;b&gt;0</span>为常数。</p>
-<p><strong>7A</strong> 证明<span class="tex-math">T</span>（原文如此，应为<span class="tex-math">E</span>）为<span class="tex-math">\mathbb R^3</span>中的<span class="tex-math">C^1</span>曲面。</p>
+<p><strong>7A</strong> 证明<span class="tex-math">T</span><span class="exam-errata">（勘误：应为 <span class="tex-math">E</span>）</span>为<span class="tex-math">\mathbb R^3</span>中的<span class="tex-math">C^1</span>曲面。</p>
 <p><strong>7B</strong> 证明定义在<span class="tex-math">E</span>上的函数<span class="tex-math">f(x,y,z)=x^2+y^2+z^2</span>能取到最大值，并求出该值。</p>
 </dd>
 <dt><span>问题八</span></dt>

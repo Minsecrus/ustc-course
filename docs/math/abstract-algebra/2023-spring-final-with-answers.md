@@ -105,7 +105,7 @@ title: "2023 年春季学期近世代数期末试卷（B 卷）及参考解答"
 </dd>
 <dt><span>(6)</span></dt>
 <dd>
-<p>设<span class="tex-math">K</span>是域，<span class="tex-math">x</span>是一个未定元，视<span class="tex-math">K(x^2+x+1)</span>为<span class="tex-math">K(x)</span>的子域. 请问<span class="tex-math">K(x)/K(x^2+x+1)</span>是否是代数扩张？如果是，请问扩张次数次数为多少.（原文如此）</p>
+<p>设<span class="tex-math">K</span>是域，<span class="tex-math">x</span>是一个未定元，视<span class="tex-math">K(x^2+x+1)</span>为<span class="tex-math">K(x)</span>的子域. 请问<span class="tex-math">K(x)/K(x^2+x+1)</span>是否是代数扩张？如果是，请问扩张次数为多少.</p>
 <p><strong>【解答】</strong> 注意到 <span class="tex-math">x</span> 满足方程 <span class="tex-math">T^2 + T - (x^2+x) = 0</span>. <span style="color: redpen">（红笔于方程旁注：需证不可约）</span><br />
 而后者在 <span class="tex-math">K(x^2+x+1)</span> 上无根进而不可约（计算次数即可），故 <span class="tex-math">K(x)/K(x^2+x+1)</span> 是 <span class="tex-math">2</span> 次代数扩张.</p>
 <p><em>（原件向下引出补充证明）</em>：设 <span class="tex-math">\dfrac{P(x^2+x+1)}{Q(x^2+x+1)}</span> 满足方程，<span class="tex-math">P, Q \in K[T]</span> 互素. 则 <span class="tex-math">\dfrac{P(Y)}{Q(Y)}</span> 满足 <span class="tex-math">T^2 + T - (Y-1) = 0</span>. <span class="tex-math tex-display">\Rightarrow Q(Y) \mid 1,\quad P(Y) \mid Y - 1

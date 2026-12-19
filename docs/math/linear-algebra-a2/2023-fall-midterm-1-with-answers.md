@@ -6,7 +6,7 @@ title: "2023 年秋季学期线性代数 A2 期中试卷（一）及参考解答
 
 <div class="exam-links">
 
-[试题](/math/linear-algebra-a2/2023-fall-midterm-1) / [答案](/math/linear-algebra-a2/2023-fall-midterm-1-answers) / **试题+答案** · [下载 PDF（61 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2023-fall-midterm-1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2023-fall-midterm-1/2023-fall-midterm-1.tex)
+[试题](/math/linear-algebra-a2/2023-fall-midterm-1) / [答案](/math/linear-algebra-a2/2023-fall-midterm-1-answers) / **试题+答案** · [下载 PDF（63 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-a2/pdf/2023-fall-midterm-1-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-a2/latex/2023-fall-midterm-1/2023-fall-midterm-1.tex)
 
 </div>
 
@@ -133,7 +133,7 @@ V_2 = \left\{ \sum_{k=0}^{2} a_k \cos^k x \;\middle|\; a_0, a_1, a_2 \in \mathbb
 <dt><span>6.</span></dt>
 <dd>
 <p>设实线性空间 <span class="tex-math">V = \{f \in \mathbb{R}[x] \mid f(1) = f(2) = 0\}</span>。分别求 <span class="tex-math">V</span> 和 <span class="tex-math">\mathbb{R}[x]/V</span> 的一个基。（15分）</p>
-<p><strong>【解答】</strong> <span class="tex-math">V = \{(x - 1)(x - 2)q(x) \mid p \in \mathbb{R}[x]\}</span>（原文如此）。<span class="tex-math">V</span> 有基 <span class="tex-math">\{(x - 1)(x - 2)x^k \mid k \in \mathbb{N}\}</span>。（6分）</p>
+<p><strong>【解答】</strong> <span class="tex-math">V = \{(x - 1)(x - 2)q(x) \mid p \in \mathbb{R}[x]\}</span><span class="exam-errata">（勘误：条件中 <span class="tex-math">p</span> 应为 <span class="tex-math">q</span>）</span>。<span class="tex-math">V</span> 有基 <span class="tex-math">\{(x - 1)(x - 2)x^k \mid k \in \mathbb{N}\}</span>。（6分）</p>
 <p>对于任意 <span class="tex-math">f \in \mathbb{R}[x]</span>，存在 <span class="tex-math">q, r \in \mathbb{R}[x]</span>，使得 <span class="tex-math">f(x) = (x - 1)(x - 2)q(x) + r(x)</span> 并且 <span class="tex-math">\deg r(x) \leqslant 1</span>。即 <span class="tex-math">[f] = [r] = r_0[1] + r_1[x]</span>。故 <span class="tex-math">\mathbb{R}[x]/V</span> 有基 <span class="tex-math">[1], [x]</span>。（9分）</p>
 </dd>
 </dl>

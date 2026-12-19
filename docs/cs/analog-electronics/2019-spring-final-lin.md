@@ -6,7 +6,7 @@ title: "2019 年春季学期线性电子线路期末试卷（回忆版）"
 
 <div class="exam-links">
 
-[下载 PDF（80 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2019-spring-final-lin.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2019-spring-final-lin/2019-spring-final-lin.tex)
+[下载 PDF（83 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/2019-spring-final-lin.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/2019-spring-final-lin/2019-spring-final-lin.tex)
 
 </div>
 
@@ -73,7 +73,7 @@ title: "2019 年春季学期线性电子线路期末试卷（回忆版）"
 </dl>
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/2019-spring-final-lin-fig-03.svg" alt="图 3" loading="lazy" /></span></div>
-<p><span>（图中右下方晶体管原卷标为 <span class="tex-math">T_1</span>，原文如此。）</span></p>
+<p><span class="exam-errata">（勘误：图中右下方晶体管原卷标为 <span class="tex-math">T_1</span>，与左上方重复，疑为 <span class="tex-math">T_4</span>）</span></p>
 </div>
 </dd>
 <dt><span>五、</span></dt>

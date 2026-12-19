@@ -6,7 +6,7 @@ title: "模拟电子技术基础（1）期末试卷（A 卷）（年份不详）
 
 <div class="exam-links">
 
-[试题](/cs/analog-electronics/undated-final-mndj-a) / [答案](/cs/analog-electronics/undated-final-mndj-a-answers) / **试题+答案** · [下载 PDF（136 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-mndj-a/undated-final-mndj-a.tex)
+[试题](/cs/analog-electronics/undated-final-mndj-a) / [答案](/cs/analog-electronics/undated-final-mndj-a-answers) / **试题+答案** · [下载 PDF（138 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/analog-electronics/pdf/undated-final-mndj-a-with-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/analog-electronics/latex/undated-final-mndj-a/undated-final-mndj-a.tex)
 
 </div>
 
@@ -115,7 +115,7 @@ title: "模拟电子技术基础（1）期末试卷（A 卷）（年份不详）
 <dt><span>3.</span></dt>
 <dd>
 <p>简述直流电源的主要组成部分及各部分功能。</p>
-<p><strong>【解答】</strong> 直流电源主要由整流电路、滤波滤波（原文如此）、稳压电路组成，其中整流电路的作用是将交流电压转换为直流电压，滤波电路的作用是减小电压的脉动，稳压电路的作用是使输出直流电压基本不受电网电压波动和负载电阻变化的影响，从而获得足够高的稳定性。（组成部分 3 分，功能 2 分）</p>
+<p><strong>【解答】</strong> 直流电源主要由整流电路、滤波电路、稳压电路组成，其中整流电路的作用是将交流电压转换为直流电压，滤波电路的作用是减小电压的脉动，稳压电路的作用是使输出直流电压基本不受电网电压波动和负载电阻变化的影响，从而获得足够高的稳定性。（组成部分 3 分，功能 2 分）</p>
 </dd>
 </dl>
 </div>
@@ -153,7 +153,7 @@ title: "模拟电子技术基础（1）期末试卷（A 卷）（年份不详）
 <div class="center">
 <div class="tikz-fig-block"><span class="tikz-fig"><img src="/assets/cs/analog-electronics/undated-final-mndj-a-with-answers-fig-07.svg" alt="图 7" loading="lazy" /></span></div>
 </div>
-<p>（注：原答案图（b）纵轴标为 <span class="tex-math">v_i/\mathrm{V}</span>（原文如此），所画实为 <span class="tex-math">v_o</span> 波形。）</p>
+<p><span class="exam-errata">（勘误：原答案图（b）纵轴标为 <span class="tex-math">v_i/\mathrm{V}</span>，所画实为 <span class="tex-math">v_o</span> 波形）</span></p>
 </dd>
 <dt><span>2.</span></dt>
 <dd>

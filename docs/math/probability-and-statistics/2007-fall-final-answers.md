@@ -6,7 +6,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷参考解答"
 
 <div class="exam-links">
 
-[试题](/math/probability-and-statistics/2007-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2007-fall-final-with-answers) · [下载 PDF（40 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2007-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2007-fall-final/2007-fall-final.tex)
+[试题](/math/probability-and-statistics/2007-fall-final) / **答案** / [试题+答案](/math/probability-and-statistics/2007-fall-final-with-answers) · [下载 PDF（49 KB）](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/probability-and-statistics/pdf/2007-fall-final-answers.pdf) · [LaTeX 源码](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/probability-and-statistics/latex/2007-fall-final/2007-fall-final.tex)
 
 </div>
 
@@ -17,7 +17,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷参考解答"
 <dl class="exam-list">
 <dt><span>一、</span></dt>
 <dd>
-<p>（1）<span class="tex-math">p^*=p\pi+(1-p)(1-\pi)</span>，<span class="tex-math">p=(p^*-1+\pi)\big/(2\pi-1)</span>，当 <span class="tex-math">p^*=0.55</span>（原文如此）, <span class="tex-math">\pi=0.4</span> 时，<span class="tex-math">p=0.25</span>；</p>
+<p>（1）<span class="tex-math">p^*=p\pi+(1-p)(1-\pi)</span>，<span class="tex-math">p=(p^*-1+\pi)\big/(2\pi-1)</span>，当 <span class="tex-math">p^*=0.55</span><span class="exam-errata">（勘误：题干给的是 <span class="tex-math">p^*=0.7</span>）</span>, <span class="tex-math">\pi=0.4</span> 时，<span class="tex-math">p=0.25</span>；</p>
 <p>（2）当 <span class="tex-math">\pi=0.5</span> 时，<span class="tex-math">p^*\equiv 0.5</span>，由此无法解出 <span class="tex-math">p</span>。</p>
 </dd>
 <dt><span>二、</span></dt>
@@ -27,7 +27,7 @@ title: "2007 年秋季学期概率论与数理统计期末试卷参考解答"
 <dt><span>三、</span></dt>
 <dd>
 <p>（1）<span class="tex-math">A=12</span>；（2）独立；（3）<span class="tex-math">f_Z(z)=12(\mathrm{e}^{-3z}-\mathrm{e}^{-4z}),\ (z&gt;0)</span>；</p>
-<p>（4）<span class="tex-math">f_{X|Z}(x\mid Z=1)=\dfrac{\mathrm{e}^x}{\mathrm{e}-1},\ (0&lt;x&lt;1)</span>；<span class="tex-math">E(X\mid Z=1)=\dfrac{1}{\mathrm{e}-1}</span>（原文如此）。</p>
+<p>（4）<span class="tex-math">f_{X|Z}(x\mid Z=1)=\dfrac{\mathrm{e}^x}{\mathrm{e}-1},\ (0&lt;x&lt;1)</span>；<span class="tex-math">E(X\mid Z=1)=\dfrac{1}{\mathrm{e}-1}</span><span class="exam-note">（注：原解答仅求出 <span class="tex-math">E(X\mid Z=1)</span>，未继续求 <span class="tex-math">\mathrm{Var}(X\mid Z=1)</span>）</span>。</p>
 </dd>
 <dt><span>四、</span></dt>
 <dd>
