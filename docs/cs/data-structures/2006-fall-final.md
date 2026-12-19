@@ -159,12 +159,12 @@ title: "2006 年秋季学期数据结构及其算法期末试卷"
 0&amp;7&amp;0&amp;0&amp;0&amp;2&amp;0
 \end{pmatrix}
 \qquad
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\begin{array}{|c|c|c|c|c|c|c|c|}
 \hline
-col &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7\\ \hline
-num[col] &amp; &amp; &amp; &amp; &amp; &amp; &amp; \\ \hline
-rpos[col] &amp; 1 &amp; &amp; &amp; &amp; &amp; &amp; \\ \hline
-\end{tabular}</span></p>
+\text{col} &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7\\ \hline
+\text{num[col]} &amp; &amp; &amp; &amp; &amp; &amp; &amp; \\ \hline
+\text{rpos[col]} &amp; 1 &amp; &amp; &amp; &amp; &amp; &amp; \\ \hline
+\end{array}</span></p>
 </dd>
 <dt><span>3.</span></dt>
 <dd>

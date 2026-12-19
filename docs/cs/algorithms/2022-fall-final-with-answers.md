@@ -116,7 +116,7 @@ title: "2022 年秋季学期算法基础期末试卷（A 卷）及参考解答"
 </tr>
 <tr>
 <td style="text-align: right;">5.</td>
-<td style="text-align: left;"><span class="tex-math">u=\textsc{Extract-Min}(Q)</span></td>
+<td style="text-align: left;"><span class="tex-math">u={}</span><span class="smallcaps">Extract-Min</span><span class="tex-math">(Q)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">6.</td>

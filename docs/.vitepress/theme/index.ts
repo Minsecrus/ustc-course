@@ -33,6 +33,7 @@ const macros = {
   '\\xLongleftarrow': '\\xLeftarrow',
   '\\xLongleftrightarrow': '\\xLeftrightarrow',
   '\\dbar': '\\text{đ}',
+  '\\dj': 'đ',
   '\\RP': '\\mathbb{RP}',
   '\\CP': '\\mathbb{CP}',
   '\\fint': '\\rlap{\\text{--}}\\int',
