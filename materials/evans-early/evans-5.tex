@@ -1,0 +1,347 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 5 章笔记　Sobolev 空间}
+
+据章俊彦手写草稿整理，保留主要例题、证明思路和第 5.10 节补充内容，长证明有节略。页码按原稿手写编号。设 $U\subset\mathbb R^n$ 开，$V\Subset U$ 表示 $\overline V$ 是 $U$ 的紧子集。常数 $C$ 可逐行改变。
+
+\section*{5.1　弱导数（第 1 页）}
+
+给定 $u,v\in L^1_{\mathrm{loc}}(U)$。若对每个 $\varphi\in C_c^\infty(U)$ 都有
+\[
+ \int_U uD^\alpha\varphi\,dx=(-1)^{|\alpha|}\int_U v\varphi\,dx,
+\]
+就称 $v$ 为 $u$ 的 $\alpha$ 阶弱导数，记 $D^\alpha u=v$。负号来自把导数逐次移到检验函数上。由于检验函数的支集远离边界，分部积分没有边界项。
+
+\textbf{为何唯一？} 若两弱导数之差为 $w$，则对固定的 $x\in U$ 和充分小的 $\varepsilon>0$，取 $\varphi(y)=\eta_\varepsilon(x-y)$ 得 $(\eta_\varepsilon*w)(x)=0$。这里 $\eta_\varepsilon(z)=\varepsilon^{-n}\eta(z/\varepsilon)$，$\eta$ 光滑非负、支集在单位球内且积分为一。在 $w$ 的 Lebesgue 点令 $\varepsilon\to0$，得 $w(x)=0$。因此唯一性只需在几乎处处的意义下理解。
+
+\section*{5.2　空间、例子与完备性（第 2 至 5 页）}
+
+当 $k$ 为非负整数，$1\le p\le\infty$ 时，定义
+\[
+ W^{k,p}(U)=\{u\in L^p(U)\mid D^\alpha u\in L^p(U),\ |\alpha|\le k\},
+ \qquad H^k(U)=W^{k,2}(U).
+\]
+可用范数 $\sum_{|\alpha|\le k}\|D^\alpha u\|_{L^p(U)}$。把每个 $V\Subset U$ 上的范数都纳入考虑，就得到局部收敛。记 $C_c^\infty(U)$ 在上述范数下的闭包为 $W_0^{k,p}(U)$。
+
+\subsection*{例　原点处的奇性}
+
+在 $U=B_1(0)$ 取 $u(x)=|x|^{-a}$，其中 $a>0$。去掉小球 $B_\delta$ 后，
+\[
+ u_{x_i}=-a x_i|x|^{-a-2},\qquad |Du|=a|x|^{-a-1}.
+\]
+验证弱导数时，小球面上的积分绝对值至多为 $C\|\varphi\|_\infty\delta^{n-1-a}$。若 $(a+1)p<n$，此量趋于零，同时
+\[
+ \int_{B_1}|Du|^p\,dx=C\int_0^1 r^{n-1-(a+1)p}\,dr<\infty .
+\]
+反过来，弱导数在每个去心环带上必须等于经典导数，故上式的可积条件也是必要的。临界等号处恰好出现对数发散。这一例子说明一阶弱导数可积仍允许函数无界。
+
+\textbf{运算法则。} 弱导数可交换次序并满足线性法则。若 $\zeta\in C_c^\infty(U)$，把 $\zeta\varphi$ 代入定义并归纳，得
+\[
+ D^\alpha(\zeta u)=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+ D^\beta\zeta\,D^{\alpha-\beta}u.
+\]
+对一般两个 Sobolev 函数的乘积还要检查可积性。例如 $u\in W^{1,p}$，$v\in W^{1,q}$，$1/p+1/q=1$ 时，由局部光滑逼近和 Hölder 不等式可得 $D(uv)=uDv+vDu\in L^1$。
+
+\textbf{完备性。} 若 $u_j$ 在 $W^{k,p}$ 中是 Cauchy 列，则每个 $D^\alpha u_j$ 在 $L^p$ 中都有极限 $v_\alpha$。固定检验函数后在弱导数的定义式中取极限，就有 $D^\alpha v_0=v_\alpha$。于是 $v_0$ 是原序列在 $W^{k,p}$ 中的极限。
+
+\section*{5.3　光滑逼近与复合（第 6 至 12 页）}
+
+下述强逼近取 $1\le p<\infty$。应当区分光滑性要达到的区域。
+
+\textbf{内部。} 在 $U_\varepsilon=\{x\in U\mid \operatorname{dist}(x,\partial U)>\varepsilon\}$ 上取 $u^\varepsilon=\eta_\varepsilon*u$。逐次把核对 $x$ 的导数换成对 $y$ 的导数，再使用弱导数定义，两个符号相消，得到
+\[
+ D^\alpha u^\varepsilon(x)=\int_U\eta_\varepsilon(x-y)D^\alpha u(y)\,dy .
+\]
+对每个 $V\Subset U$，利用 $L^p$ 中平移的连续性，得到 $u^\varepsilon\to u$ 于 $W^{k,p}(V)$。
+
+\textbf{整个开集。} 取相对紧的开集耗尽 $U$，再用相邻层组成局部有限开覆盖，配以光滑单位分解 $\{\zeta_j\}$。先截断再卷积，对每一层单独选 $\varepsilon_j$，使卷积后仍在稍宽的对应层中，且
+\[
+ \|\eta_{\varepsilon_j}*(\zeta_j u)-\zeta_j u\|_{W^{k,p}(U)}
+       <2^{-j}\delta,\qquad j\ge1.
+\]
+局部有限和 $v=\sum_j\eta_{\varepsilon_j}*(\zeta_j u)$ 在 $U$ 内光滑，总误差小于 $\delta$。这里得到 $C^\infty(U)\cap W^{k,p}(U)$ 的稠密性。和的支集可能一直逼近边界。
+
+\textbf{直至边界。} 对有界 $C^1$ 区域，在边界图形 $x_n>\gamma(x')$ 附近，先向内平移再光滑化。选 $A>1+\|D\gamma\|_\infty$，在缩小的坐标片上有 $B_\varepsilon(x+A\varepsilon e_n)\subset U$。于是可取
+\[
+ v^\varepsilon(x)=\int_{B_1}\eta(z)u(x+A\varepsilon e_n-\varepsilon z)\,dz .
+\]
+逐阶估计导数的平移误差，再对有限个坐标片作单位分解，就得到 $C^\infty(\overline U)$ 中的逼近。
+
+\subsection*{链式法则与正负部}
+
+设 $F\in C^1(\mathbb R)$，$F'$ 有界，$F(0)=0$。则 $u\in W^{1,p}(U)$ 蕴涵 $F(u)\in W^{1,p}(U)$，且 $D(F(u))=F'(u)Du$。取光滑逼近 $u_j$，再取几乎处处收敛的子列。将导数之差拆为
+\[
+ F'(u_j)(Du_j-Du)+(F'(u_j)-F'(u))Du .
+\]
+第一项用 $F'$ 有界，第二项用控制收敛。取 $F_\varepsilon(t)=\sqrt{t^2+\varepsilon^2}-\varepsilon$（$t>0$），在 $t\le0$ 令其为零，令 $\varepsilon\downarrow0$，便有
+\[
+ D u^+=\mathbf 1_{\{u>0\}}Du,\qquad
+ D u^-=-\mathbf 1_{\{u<0\}}Du,\qquad u^-=\max(-u,0).
+\]
+再由 $u=u^+-u^-$ 可知 $Du=0$ 在 $\{u=0\}$ 上几乎处处成立。
+
+\section*{5.4　迹与零边值（第 12 至 16 页）}
+
+在有界 Lipschitz 区域上，$1\le p<\infty$，存在有界线性算子
+\[
+ T:W^{1,p}(U)\longrightarrow L^p(\partial U),\qquad
+ \|Tu\|_{L^p(\partial U)}\le C\|u\|_{W^{1,p}(U)}.
+\]
+它对连续到边界的函数给出通常的限制。直接在一个几乎处处等价类上读取边界点值没有意义，关键是对光滑函数先证明上界。
+
+在平直边界片取非负截断函数 $\zeta$，内侧为 $x_n>0$。对支集在片内的乘积沿法向积分，
+\[
+ \int_{\mathbb R^{n-1}}\zeta |u|^p(x',0)\,dx'
+ =-\int_{\mathbb R^n_+}\partial_n(\zeta|u|^p)\,dx
+ \le C\int_{\mathbb R^n_+}(|u|^p+|u|^{p-1}|Du|)\,dx .
+\]
+用 Young 不等式、局部坐标与有限覆盖即得上界。$p=1$ 时可先光滑化绝对值。由稠密性延拓，并对光滑 $\varphi$ 取极限，得到
+\[
+ \int_U u\,\partial_i\varphi\,dx
+ =-\int_U \partial_i u\,\varphi\,dx+\int_{\partial U}Tu\,\varphi\,\nu_i\,dS .
+\]
+
+\textbf{零迹判别。} 在有界 $C^1$ 区域，$u\in W_0^{1,p}(U)$ 当且仅当 $Tu=0$。必要性由连续性得到。反向在半空间利用上式将 $u$ 作零延拓，边界项消失，所以延拓的导数就是原导数的零延拓。再将支集向内平移并卷积，可得内部紧支撑逼近。原稿也用边界层截断，导数造成的 $1/\delta$ 由下式抵消，
+\[
+ \int_{0<x_n<\delta}|u|^p\,dx
+ \le \delta^p\int_{0<x_n<\delta}|\partial_nu|^p\,dx .
+\]
+这是对沿法向的积分使用 Hölder 不等式后交换积分次序的结果。
+
+\section*{5.5　延拓（第 17 至 18 页）}
+
+设 $U$ 有界且边界为 $C^1$，$U\Subset V$。存在有界线性延拓 $E:W^{1,p}(U)\to W^{1,p}(\mathbb R^n)$，使 $Eu=u$ 于 $U$ 且 $\operatorname{supp} Eu\subset V$。对平直边界，原稿给出在负半空间的公式
+\[
+ Eu(x',t)=-3u(x',-t)+4u(x',-t/2),\qquad t<0 .
+\]
+函数值拼接时系数之和为 $1$，法向导数拼接时得到 $3-2=1$，故对 $C^1$ 函数连一阶导数也能接上。改变积分变量就能估计 $W^{1,p}$ 范数。一般情形先拉直边界，局部延拓后拉回，与内部部分拼合，最后乘以在 $\overline U$ 上为一的截断函数。任意边值都能如此延拓，而作零延拓需要额外检查迹。
+
+\section*{5.6　嵌入定理（第 19 至 27 页）}
+
+\subsection*{次临界情形}
+
+取 $1\le p<n$。若要 $\|u\|_{L^q(\mathbb R^n)}\le C\|Du\|_{L^p(\mathbb R^n)}$ 对所有紧支撑光滑函数成立，代入 $u_\lambda(x)=u(\lambda x)$，两边分别带因子 $\lambda^{-n/q}$ 与 $\lambda^{1-n/p}$。这迫使
+\[
+ \frac1{p^*}=\frac1p-\frac1n,\qquad q=p^*=\frac{np}{n-p}.
+\]
+证明从 $p=1$ 开始。对每个坐标方向，沿直线积分可得 $|u(x)|\le g_i(\widehat x_i)$，其中 $g_i=\int_{\mathbb R}|\partial_i u|\,dx_i$，$\widehat x_i$ 表示略去第 $i$ 个坐标。各式相乘，再逐坐标使用 Hölder 不等式，得
+\[
+ \int_{\mathbb R^n}|u|^{n/(n-1)}\,dx
+ \le\int_{\mathbb R^n}\prod_{i=1}^ng_i^{1/(n-1)}\,dx
+ \le\prod_{i=1}^n\|\partial_i u\|_1^{1/(n-1)} .
+\]
+对 $1<p<n$，把此结论用于 $|u|^\gamma$，令 $\gamma=p(n-1)/(n-p)$，则 $\gamma n/(n-1)=(\gamma-1)p'=p^*$。所以
+\[
+ \|u\|_{p^*}^{\gamma}\le C\gamma \|u\|_{p^*}^{\gamma-1}\|Du\|_p .
+\]
+这就是 Gagliardo--Nirenberg--Sobolev 不等式。对有界 $C^1$ 区域，先延拓得 $\|u\|_{p^*}\le C\|u\|_{W^{1,p}(U)}$。若 $u\in W_0^{1,p}(U)$，则可直接作零延拓，右端只需梯度。反复作用于低阶导数，当 $kp<n$ 时得到 $W^{k,p}(U)\subset L^q(U)$，$1/q=1/p-k/n$。
+
+\textbf{临界处。} $p=n>1$ 时，在有界光滑域可先降低 $p$，得到每个有限 $q$ 的嵌入。不能把 $q$ 直接换成无穷。例取 $B_1$ 上的 $\log\log(e/|x|)$，其梯度的 $n$ 次方径向积分为 $\int_0^1 dr/(r\log^n(e/r))<\infty$，而函数无界。
+
+\subsection*{Morrey 估计}
+
+当 $n<p<\infty$ 时，记 $u_B=|B|^{-1}\int_Bu$。由沿射线积分并交换径向积分次序，
+\[
+ \frac1{|B_r|}\int_{B_r(x)}|u(x)-u(z)|\,dz
+ \le C\int_{B_r(x)}\frac{|Du(z)|}{|x-z|^{n-1}}\,dz
+ \le Cr^{1-n/p}\|Du\|_{L^p(B_r(x))}.
+\]
+最后一步可行恰因 $(n-1)p'<n$。令 $r=|x-y|$，对两个半径 $2r$ 的球的交集取平均，分别估计到 $x,y$ 的差，得 $|u(x)-u(y)|\le Cr^{1-n/p}\|Du\|_p$。固定半径再估计平均值控制 $\|u\|_\infty$。由延拓与逼近，每个 $W^{1,p}(U)$ 元素都有 $C^{0,1-n/p}(\overline U)$ 代表。高阶情形可逐次嵌入，若 $k-n/p=m+\alpha$，$m\ge0$ 为整数，$0<\alpha<1$，在有界光滑域上得到 $C^{m,\alpha}$ 正则性。
+
+\section*{5.7　紧嵌入（第 27 至 28 页）}
+
+\textbf{Rellich--Kondrachov 定理。} 对有界 $C^1$ 区域，若 $1\le p<n$、$1\le q<p^*$，则 $W^{1,p}(U)$ 的有界列在 $L^q(U)$ 中有收敛子列。
+
+把有界列延拓为支集在同一大球内的 $u_j$。沿线段积分给出
+\[
+ \|\eta_\varepsilon*u_j-u_j\|_1\le C\varepsilon\|Du_j\|_1.
+\]
+由 $L^{p^*}$ 一致有界及插值，卷积误差在 $L^q$ 中也一致趋零。固定 $\varepsilon$ 时，卷积列及其梯度一致有界，由 Arzelà--Ascoli 定理可抽出一致收敛子列。让 $\varepsilon$ 依次趋零，用对角线法得到原列的 $L^q$ Cauchy 子列。严格不等号 $q<p^*$ 保证插值中 $L^1$ 误差的指数为正。
+
+\section*{5.8　Poincaré 不等式（第 28 至 29 页）}
+
+设 $U$ 另为连通，$1\le p<\infty$。则
+\[
+ \|u-u_U\|_{L^p(U)}\le C\|Du\|_{L^p(U)} .
+\]
+若不成立，平移并归一化得到均值为零、$L^p$ 范数为一而梯度趋零的 $v_j$。紧嵌入给出 $L^p$ 极限 $v$（$p\ge n>1$ 时先适当降低导数的可积指数，一维情形可直接沿区间积分）。在弱导数定义中取极限得到 $Dv=0$。在内部小球上光滑化可见 $v$ 局部为常数，由连通性在全域为同一常数。均值迫使它为零，与范数为一矛盾。缩放到 $B_r$ 后右边常数变为 $Cr$。
+
+\section*{5.9　可微性与差商（第 29 至 32 页）}
+
+局部 Lipschitz 函数属于 $W^{1,\infty}_{\mathrm{loc}}$，可在紧子域内由差商有界得到弱导数。反过来，$W^{1,\infty}$ 函数在球内可取 Lipschitz 代表，在一般区域上先得到局部结论。原稿第 30 页提示可参看 2017 年期中考试第 3 题的解答。若 $n<p<\infty$，在 $Du$ 的 $L^p$ Lebesgue 点 $x$，对 $v(y)=u(y)-u(x)-Du(x)\cdot(y-x)$ 用 Morrey 估计，
+\[
+ \sup_{y\in B_r(x)}|v(y)|
+ \le Cr\left(\frac1{|B_{2r}|}\int_{B_{2r}(x)}|Du(z)-Du(x)|^p\,dz\right)^{1/p}
+ =o(r).
+\]
+因此几乎处处经典可微，特别得到局部 Lipschitz 函数的 Rademacher 定理。
+
+令 $D_i^hu(x)=(u(x+he_i)-u(x))/h$。若 $V\Subset U$，$0<|h|<\operatorname{dist}(V,\partial U)$，则
+\[
+ \|D_i^hu\|_{L^p(V)}\le\|\partial_i u\|_{L^p(U)} .
+\]
+对光滑函数把差商写成线段平均再积分，一般情形由逼近得到。反向若 $1<p<\infty$ 且各方向差商在 $L^p(V)$ 中一致有界，取 $h\to0$ 的弱收敛子列，用
+$\int D_i^hu\,\varphi=-\int uD_i^{-h}\varphi$
+识别弱极限为 $\partial_i u$。这一反向论证依赖弱紧性，不能照搬到 $p=1$。下一章用它从能量估计获得二阶导数。
+
+\section*{5.10　补充笔记　Fourier 刻画（第 33 至 50 页）}
+
+\subsection*{Fourier 变换与分布}
+
+原稿把这节列作选读。以下空间维数记为 $d$。令 $\mathcal S$ 为所有 $x^\alpha D^\beta f$ 均有界的光滑函数组成的 Schwartz 空间。采用约定
+\[
+ \widehat f(\xi)=\int_{\mathbb R^d}e^{-2\pi i x\cdot\xi}f(x)\,dx,\qquad
+ \widehat{\partial_j f}(\xi)=2\pi i\xi_j\widehat f(\xi).
+\]
+对 $\mathcal S$ 中的函数，求导与乘坐标可在频域互换，因而变换保持 $\mathcal S$。高斯 $e^{-\pi |x|^2}$ 的变换仍是自身。在一维可对变换求导并分部积分，得到 $g'(\xi)=-2\pi\xi g(\xi)$，再用 $g(0)=1$。在反演积分中先插入 $e^{-\pi\varepsilon^2|\xi|^2}$，交换积分后即得高斯卷积，令 $\varepsilon\to0$ 可证反演式。于是
+\[
+ \int f\overline g\,dx=\int\widehat f\,\overline{\widehat g}\,d\xi,
+ \qquad \|\widehat f\|_2=\|f\|_2 .
+\]
+由稠密性把变换延拓成 $L^2$ 上的酉算子。再用 $L^1\to L^\infty$ 估计与插值，得 $1\le p\le2$ 时 $\|\widehat f\|_{p'}\le\|f\|_p$。
+
+分布对紧支撑光滑检验函数连续线性作用，导数按 $\langle\partial_j T,\varphi\rangle=-\langle T,\partial_j\varphi\rangle$ 定义。局部可积函数和 Dirac 质量都是例子。为使 Fourier 变换有定义，将检验空间换成 $\mathcal S$，对缓增分布 $T\in\mathcal S'$ 规定 $\langle\widehat T,\varphi\rangle=\langle T,\widehat\varphi\rangle$。这保留了上面的微分公式。
+
+\subsection*{非齐次空间与齐次半范数}
+
+写 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$。对实数 $s$ 定义
+\[
+ H^s(\mathbb R^d)=\{u\in\mathcal S'\mid \langle\xi\rangle^s\widehat u\in L^2\},
+ \qquad \|u\|_{H^s}=\|\langle\xi\rangle^s\widehat u\|_2 .
+\]
+由加权 $L^2$ 表示可知这是 Hilbert 空间，$\mathcal S$ 在其中稠密。在 $L^2$ 配对下其对偶可识别为 $H^{-s}$。当 $s=k$ 为非负整数时，$\sum_{|\alpha|\le k}|(2\pi\xi)^\alpha|^2$ 与 $\langle\xi\rangle^{2k}$ 互相控制，由 Plancherel 等式恢复 $W^{k,2}$ 范数。把权换成 $|\xi|^s$ 就得到齐次表达式，使用时须另管低频和多项式歧义。
+
+\subsection*{势估计与临界指数}
+
+记 $Mf(x)=\sup_{r>0}|B_r|^{-1}\int_{B_r(x)}|f|$。覆盖引理给出 $|\{Mf>\lambda\}|\le C\|f\|_1/\lambda$。把 $f$ 拆为 $|f|\le\lambda/2$ 与其余两部分，对其余部分用弱型估计，再对 $\lambda$ 积分，就得到 $1<p<\infty$ 时 $\|Mf\|_p\le C_p\|f\|_p$。
+
+对 $0<s<d$，$1<p<d/s$，将势核积分在半径 $R$ 处分开。近处划成二进环带，远处用 Hölder 不等式，
+\[
+ \int\frac{|f(y)|}{|x-y|^{d-s}}\,dy
+ \le C\left(R^s Mf(x)+R^{s-d/p}\|f\|_p\right).
+\]
+平衡两项得 $C(Mf(x))^{1-sp/d}\|f\|_p^{sp/d}$。取 $1/q=1/p-s/d$ 并积分，即得 Hardy--Littlewood--Sobolev 估计。令 $p=2$，把 $u$ 写成 Fourier 乘子 $|\xi|^s\widehat u$ 的逆变换的 $s$ 阶势，得到 $0<s<d/2$ 时 $H^s\subset L^{2d/(d-2s)}$。
+
+若 $s>d/2$，则 $\langle\xi\rangle^{-s}\in L^2$，故 $\widehat u\in L^1$，反演得到连续有界代表。对 $0<s-d/2<1$，将反演式之差按 $|\xi|=|x-y|^{-1}$ 分开，低频用 $|e^{it}-1|\le |t|$，高频用常数 $2$，得到 Hölder 指数 $s-d/2$。临界 $s=d/2$ 的 $L^2$ 权积分发散。原稿此处转向 Moser--Trudinger 型指数可积性及有界平均振荡，
+\[
+ \|u\|_{\mathrm{BMO}}=\sup_B\frac1{|B|}\int_B|u-u_B|\,dx
+ \le C\|u\|_{H^{d/2}}.
+\]
+后一估计可在每个半径 $r$ 的球上按频率 $1/r$ 分解。低频振荡用 $Cr\|Du_{\mathrm{low}}\|_\infty$，高频用 $Cr^{-d/2}\|u_{\mathrm{high}}\|_2$，两者均由齐次半范数控制。
+
+\subsection*{局部紧性与平面上的迹}
+
+在全空间中，平移能破坏紧性。乘以固定 $\chi\in\mathcal S$ 后，$u\mapsto\chi u$ 从 $H^s$ 到 $H^t$ 在 $t<s$ 时是紧的。若 $u_j$ 有界且弱收敛到零，高频 $|\xi|>R$ 的 $H^t$ 范数由 $C\langle R\rangle^{t-s}$ 控制。低频用 $\widehat{\chi u_j}=\widehat\chi*\widehat u_j$，每个固定频率处由弱收敛趋零，再由有界频带上的控制收敛得到结论。
+
+最后令 $Tu(x')=u(x',0)$。对 $s>1/2$，在法向频率上使用 Cauchy--Schwarz 不等式，
+\[
+ |\widehat{Tu}(\xi')|^2
+ \le \left(\int_{\mathbb R}\langle\xi',\tau\rangle^{-2s}\,d\tau\right)
+ \int_{\mathbb R}\langle\xi',\tau\rangle^{2s}|\widehat u(\xi',\tau)|^2\,d\tau .
+\]
+第一因子经 $\tau=\langle\xi'\rangle z$ 代换等于 $C_s\langle\xi'\rangle^{1-2s}$，故 $T:H^s(\mathbb R^d)\to H^{s-1/2}(\mathbb R^{d-1})$ 有界。取 $\chi$ 光滑紧支撑且积分为一，令
+\[
+ \widehat{Rg}(\xi',\tau)=\langle\xi'\rangle^{-1}
+ \chi\left(\frac{\tau}{\langle\xi'\rangle}\right)\widehat g(\xi').
+\]
+同一代换给出 $\|Rg\|_{H^s}\le C\|g\|_{H^{s-1/2}}$，而 $TRg=g$。这解释了平面取迹精确损失半阶导数的含义。
+
+\end{document}

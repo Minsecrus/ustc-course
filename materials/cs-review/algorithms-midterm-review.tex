@@ -1,0 +1,187 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{算法基础期中复习（陈雪班）}
+
+按陈雪班期中复习材料的主题重新编写。下文的对数底数在渐近记号内可以省略。涉及具体树高、分组位数时写出底数。
+
+\section*{一、先辨别增长率，再拆递推式}
+
+若 $f,g$ 最终非负且 $g$ 最终为正，$f=O(g)$ 表示能找到常数 $C>0$，使充分大的 $n$ 都满足 $f(n)\le Cg(n)$。反向的下界记作 $\Omega$，上下界同阶记作 $\Theta$。把上界的“存在常数”改成“对任意正常数”并用严格不等式，就得到 $f=o(g)$。下界对应 $\omega$。例如 $n\log n=o(n^{1.1})$，而 $3n^2+7n=\Theta(n^2)$。
+
+\subsection*{主定理的三个常用情形}
+
+考虑 $T(n)=aT(n/b)+f(n)$，其中 $a\ge 1,b>1$ 为常数，$T(1)=\Theta(1)$，$f$ 最终非负。记 $p=\log_b a$，先估算叶子数 $n^p$。
+\begin{itemize}
+\item 对某个 $\varepsilon>0$，若 $f(n)=O(n^{p-\varepsilon})$，则叶子占主要开销，$T(n)=\Theta(n^p)$。
+\item 若 $f(n)=\Theta(n^p)$，每层代价同阶，共有 $\Theta(\log n)$ 层，故 $T(n)=\Theta(n^p\log n)$。
+\item 对某个 $\varepsilon>0$，若 $f(n)=\Omega(n^{p+\varepsilon})$ 且充分大的 $n$ 上有 $af(n/b)\le cf(n)$，其中 $0<c<1$，则 $T(n)=\Theta(f(n))$。
+\end{itemize}
+
+\textbf{例。} 令 $T(n)=2T(n/2)+n\log_2 n$，$n=2^k$。额外的对数因子不足以满足第三种情形的多项式差距。直接求和，第 $i$ 层的合并开销为 $n(k-i)$，前 $k$ 层共 $nk(k+1)/2$，再加叶子得到 $\Theta(n\log^2 n)$。
+
+\section*{二、排序的代价取决于键的表示}
+
+\textbf{希尔排序。} 一次步长为 $h$ 的操作把下标按模 $h$ 分组，对各组做插入排序。按递减步长处理，最后一步取 $1$。例如对 $(8,5,3,1,4,2)$ 先取 $h=3$，三对分别排好得到 $(1,4,2,8,5,3)$，再做普通插入排序。步长取小于 $n$ 的 $2^k-1$ 并降序使用时，最坏时间上界为 $O(n^{3/2})$，换步长后需要重新分析。
+
+\textbf{低位优先基数排序。} 每一趟对一位作稳定排序。同一高位内的相对次序得以保留，因此做完 $j$ 趟后，低 $j$ 位组成的整数已经有序。对 $b$ 位无符号整数每趟取 $r$ 位，用计数排序的代价为
+\[
+ \Theta\!\left(\left\lceil b/r\right\rceil(n+2^r)\right).
+\]
+例如 $n=2^{16}$，$b=32$ 时取 $r=16$ 需要两趟和 $2^{16}$ 个桶。若只做一趟，桶数会增到 $2^{32}$。比较排序的决策树下界不直接适用于这种能按位寻址的方法。
+
+\section*{三、散列表的两种装载因子约束}
+
+设表有 $m$ 个槽，存入 $n$ 个键，$\alpha=n/m$。拉链法允许 $\alpha>1$，在简单均匀散列假设下，查找的期望时间为 $O(1+\alpha)$。开放寻址把键存在槽内，下面假设 $\alpha<1$，探查序列为均匀随机排列，且只有插入没有删除。
+
+一次失败查找至少探查 $i+1$ 次的概率至多为 $\alpha^i$。按尾概率求和得期望至多 $1/(1-\alpha)$。若已存各键被查询的概率相等，成功查找重走该键插入时的探查序列，故对 $0<\alpha<1$ 有
+\[
+ \mathbb E[X]\le \frac{1}{n}\sum_{i=0}^{n-1}\frac{m}{m-i}
+ \le \frac{1}{\alpha}\ln\frac{1}{1-\alpha}.
+\]
+装满四分之三时，两种上界依次为 $4$ 和 $\frac{4}{3}\ln 4\approx1.85$。实际采用线性探查时会出现聚集，不能直接套用均匀探查的概率假设。
+
+\section*{四、红黑树与 B 树}
+
+\subsection*{沿插入路径检查红黑树}
+
+把空子树视为黑色哨兵。每个结点非红即黑，根为黑色，红结点的孩子必须为黑色。从任一结点到后代哨兵的每条路径含相同数量的黑结点。黑高 $b(x)$ 不计 $x$ 本身，计入终点哨兵。归纳可得以 $x$ 为根的子树至少有 $2^{b(x)}-1$ 个内部结点。最长路径上至多隔一个结点就有一个黑结点，故 $h\le 2\log_2(n+1)$。
+
+按二叉搜索树规则插入红结点 $z$。若父为黑，已经完成。若父为红且为祖父的左孩子，分三步检查，另一侧对称。
+\begin{enumerate}
+\item 叔叔为红时，父与叔变黑，祖父变红，令 $z$ 指向祖父继续检查。
+\item 叔叔为黑且 $z$ 为右孩子时，先左旋父结点，把折线化为直线。此时把旧父当作新的 $z$。
+\item 叔叔为黑且 $z$ 为左孩子时，父变黑，祖父变红，右旋祖父。最后保证根为黑。
+\end{enumerate}
+
+\textbf{例。} 依次插入 $10,5,8$。先在 $5$ 处左旋，再将 $8$ 染黑、$10$ 染红并在 $10$ 处右旋。结果根为 $8$，左右孩子分别为红色 $5,10$。左旋时将右孩子的左子树交给旧根作右子树，这一步保持中序次序。
+
+\subsection*{按最小度数估计 B 树高度}
+
+最小度数 $t\ge2$。非根结点有 $t-1$ 至 $2t-1$ 个键，内部结点的孩子数比键数多一。非空树的根至少一个键，所有叶子等深。令高度 $h$ 按根到叶的边数计，则
+\[
+ n\ge 1+2(t-1)\sum_{j=0}^{h-1}t^j=2t^h-1,
+ \qquad h\le\log_t\frac{n+1}{2}.
+\]
+自顶向下插入时，在进入满孩子前先把其中位键提到父结点，两侧各留 $t-1$ 个键。若根已满，先分裂根并产生新根。
+
+\section*{五、用 FFT 做线性卷积}
+
+取 $\omega_N=\exp(2\pi i/N)$，$A(x)=\sum_{j=0}^{N-1}a_jx^j$。离散傅里叶变换给出 $y_k=A(\omega_N^k)$。逆变换使用负指数并除以 $N$。将偶次和奇次系数分别组成 $E,O$，则 $A(x)=E(x^2)+xO(x^2)$。对二的幂 $N$，每对输出共享两个递归结果，
+\[
+ y_k=E(\omega_{N/2}^k)+\omega_N^k O(\omega_{N/2}^k),\qquad
+ y_{k+N/2}=E(\omega_{N/2}^k)-\omega_N^k O(\omega_{N/2}^k)
+\]
+其中 $0\le k<N/2$。递推式为 $T(N)=2T(N/2)+\Theta(N)$，所以总时间为 $\Theta(N\log N)$。
+
+长度分别为 $u,v$ 的序列做线性卷积，先补零到不小于 $u+v-1$ 的二次幂。将两组变换结果逐点相乘，再作逆变换。例如 $(1,2,3)$ 与 $(2,1)$ 对应 $(1+2x+3x^2)(2+x)=2+5x+8x^2+3x^3$，应得 $(2,5,8,3)$。长度不足时，高次系数会循环叠回低次项。
+
+\section*{六、贪心证明中的交换步骤}
+
+给定一组左闭右开的正长度活动区间，求最多能安排多少个互不重叠的活动。按结束时间排序，每次选与已选活动相容且结束最早的活动 $g$。
+\begin{enumerate}
+\item 设某个最优安排按时间的第一个活动为 $a$。由于 $g$ 结束不晚于 $a$，把 $a$ 换成 $g$ 后，其余活动仍能安排，数量不变。
+\item 从 $g$ 的结束时刻起，仅保留开始时间不早于它的区间。若最优安排的剩余部分可以改进，则原安排也可以改进，矛盾。
+\item 对剩余活动数归纳即可。排序耗时 $O(n\log n)$，之后只扫描一次。
+\end{enumerate}
+
+\textbf{自检。} 若改为最大化总收益，两个短活动 $[0,1),[1,2)$ 各值 $1$，长活动 $[0,2)$ 值 $3$。最早结束策略只得到 $2$。第一步交换能保证活动数量，却无法保证总收益。
+
+\end{document}

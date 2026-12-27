@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{量子力学学习笔记导读与习题索引}
+
+原笔记由阿笠博士署名，封面日期为 2025 年 5 月 6 日，全书 337 页。本篇按原笔记的印刷页码提供阅读路线、独立推算的例子和练习定位。正文选读到第 16 章的基础概念，末尾另列第 18 章的习题索引。原书的插图和逐题长解未收录。
+
+\textbf{查页规则}\quad 正文第 1 章是薛定谔方程，但答案区“第一章”从几何光学开始。下文用“练习三 11”指第 18.3 节的第 11 题。章节交接常在同一页中部，索引给出题目开始的位置。
+
+\section*{一、按目标选择阅读路线}
+\begin{enumerate}
+\item \textbf{第一次学习量子力学}\quad 先从第 9 页认识概率幅和演化方程，回到第 20 页练习位置与动量的变换，再读第 24、26、31、40 页的算子、伴随、特征态与期望值。用练习三 4、5、11、12 检查是否会归一化、换表象和作定态展开。
+\item \textbf{从氢谱到精细结构}\quad 从练习二 1 至 6 确定能量尺度，读第 48、62、70、76 页的角动量、自旋、张量和耦合，再到第 203 至 222 页学习微扰与光谱。练习四 5、12 和练习五 8、9、11 可用来区分能量差、选择定则与磁场分裂。
+\item \textbf{从单粒子到复合体系}\quad 温习第 70 至 92 页的张量积与耦合基，随后读第 223、226、229 页的全同粒子、统计与纠缠。练习五 12、13 连接两种基，练习六 1、2 检验内积与密度算符，练习七 2 检验双粒子关联。
+\item \textbf{想理解几何和相对论部分}\quad 第 6 至 8 页为绪言及光滑函数。第 93 至 146 页依次引入向量场、微分形式和哈密顿系统。若已熟悉梯度、散度、旋度及泊松括号，可先读第 147 页矩阵指数、第 150 页李代数，再从第 162 页的狄拉克方程追溯所需的数学概念。
+\end{enumerate}
+
+\section*{二、波函数、算子与时间演化（正文第 1 至 3 章）}
+\subsection*{从概率幅到可观测量}
+对归一化波函数 $\psi$，区域 $\Omega$ 内的概率是 $\int_\Omega|\psi|^2\dd^3r$。若 $\psi$ 尚未归一化，应再除以全空间积分。无自旋粒子在实标势中满足
+\[
+\ii\hbar\,\partial_t\psi=\hat H\psi,\qquad
+\hat H=-\frac{\hbar^2}{2m}\nabla^2+V,\qquad
+\bm j=\frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi).
+\]
+方程乘 $\psi^*$，减去其复共轭，得 $\partial_t|\psi|^2+\nabla\cdot\bm j=0$。若边界没有净概率流，归一化随时间保持。
+
+第 26 页的伴随由 $\langle f|Ag\rangle=\langle A^\dagger f|g\rangle$ 确定。对微分算子要同时说明定义域和边界条件。例如对 $-{\ii}\hbar\partial_x$ 作分部积分会产生 $-\ii\hbar[f^*g]_{a}^{b}$。只看微分表达式不能判断算子是否自伴。
+
+\subsection*{傅里叶变换中的尺度}
+第 20 页采用对称归一化的数学傅里叶变换。改用物理动量 $p=\hbar k$ 作自变量时，一维情形为
+\[
+\phi(p)=\frac1{\sqrt{2\pi\hbar}}\int_{\mathbb R}\psi(x)\e^{-\ii px/\hbar}\dd x,\qquad
+\int|\phi(p)|^2\dd p=\int|\psi(x)|^2\dd x.
+\]
+例如练习三 4 给出 $\psi(x)=\e^{-|x|}$。以长度单位为 1，$2\int_0^\infty\e^{-2x}\dd x=1$。拆成两个半轴积分得
+\[
+\phi(p)=\frac{2}{\sqrt{2\pi\hbar}\,[1+(p/\hbar)^2]}.
+\]
+这里实偶波函数变成实偶函数，动量期望为零。对练习三 6 的矩形波函数，动量幅仅按 $1/p$ 振荡衰减，故 $\langle p^2\rangle$ 发散，使用不确定关系前需检查二阶矩是否存在。
+
+\subsection*{测量与定态展开}
+在归一正交的离散能量基下，若哈密顿量不显含时间，
+\[
+|\psi(t)\rangle=\sum_n c_n\e^{-\ii E_nt/\hbar}|n\rangle,\qquad
+c_n=\langle n|\psi(0)\rangle,\qquad
+\langle A\rangle_t=\sum_{m,n}c_m^*c_n\e^{\ii(E_m-E_n)t/\hbar} A_{mn}.
+\]
+能量简并时把该能量子空间中各基矢的概率相加。非对角项说明，能量概率不随时间改变时，位置期望仍可振荡。一般有
+\[
+(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2,\qquad
+\Delta A\Delta B\ge \tfrac12|\langle[A,B]\rangle| .
+\]
+$\Delta A$ 表示标准差。由 $[x,p_x]=\ii\hbar$ 得 $\Delta x\Delta p_x\ge\hbar/2$。
+
+\textbf{例}\quad 在 $0<x<a$ 的无限深势阱内，$\psi_n=\sqrt{2/a}\sin(n\pi x/a)$，$E_n=n^2\pi^2\hbar^2/(2ma^2)$。若起始态为 $(\psi_1+\psi_2)/\sqrt2$，则
+\[
+|\psi(x,t)|^2=\tfrac12(\psi_1^2+\psi_2^2)+
+\psi_1\psi_2\cos[(E_2-E_1)t/\hbar].
+\]
+交叉项在全阱积分为零。在半阱 $0<x<a/2$ 内该积分为 $4/(3\pi)$ 乘以余弦因子，故粒子在左半阱的概率随时间振荡。
+
+\section*{三、角动量、自旋与张量积（正文第 4 至 7 章）}
+第 48 页从 $\bm L=\bm r\times\bm p$ 开始。角动量分量满足 $[J_x,J_y]=\ii\hbar J_z$ 及循环关系，而 $[J^2,J_z]=0$。于是可取共同本征态 $|j,m\rangle$，用
+\[
+J_z|j,m\rangle=\hbar m|j,m\rangle,\qquad
+J_\pm|j,m\rangle=\hbar\sqrt{j(j+1)-m(m\pm1)}\,|j,m\pm1\rangle
+\]
+在 $m=-j,\ldots,j$ 之间移动。轨道量子数 $l$ 取非负整数，电子自旋则为 $s=1/2$。
+
+第 62、67 页把自旋同磁性联系起来。在 $S_z$ 基中，$S_i=\hbar\sigma_i/2$，
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+若粒子处于 $|\uparrow_z\rangle$，测量 $S_x$ 的结果为 $\pm\hbar/2$，概率各半。电子磁矩与自旋方向相反，能量用 $-\bm\mu\cdot\bm B$ 计算。
+
+第 70 页引入张量，第 76 页用张量积表示复合体系。分别作用于两个因子的算子 $A\otimes I$ 和 $I\otimes B$ 彼此对易。耦合角动量时
+\[
+\bm J=\bm L+\bm S,\qquad |l-s|\le j\le l+s,\qquad
+\bm L\cdot\bm S=\tfrac12(J^2-L^2-S^2).
+\]
+$j$ 每次增加 1。练习五 8 取 $l=2,s=1$，$j=1,2,3$ 分别对应点积 $-3\hbar^2,-\hbar^2,2\hbar^2$。检查维数 $3+5+7=5\times3$ 可防止漏项。
+
+\textbf{核对练习五 15}\quad 第 333 页题面写的是氦的 $2s,3p$，随后解答按 $3d$ 计算。若按题面，$l_1=0,l_2=1$，只能有 $L=1$，允许的能级为 $^1P_1$ 与 $^3P_{0,1,2}$。若改成 $2s,3d$，才会得到 $^1D_2$ 与 $^3D_{1,2,3}$。
+
+\section*{四、数学拓展与相对论（正文第 8 至 12 章）}
+\begin{itemize}
+\item \textbf{第 93、98 页}\quad 向量场和张量场描述随位置变化的对象。可先用速度场 $\bm v$ 作例子，计算沿流线的导数 $\mathrm df/\mathrm dt=\partial_tf+\bm v\cdot\nabla f$。
+\item \textbf{第 100、109、115、127 页}\quad 依次为微分形式、流形、积分和闭形式与恰当形式。斯托克斯公式 $\int_M\mathrm d\omega=\int_{\partial M}\omega$ 把局部导数与边界积分相连。由 $\mathrm d^2=0$ 知恰当形式必闭，反向判断还要看定义域。
+\item \textbf{第 130、134、137 页}\quad 哈密顿力学、哈密顿系统和诺特定理。由 $\dot q_i=\partial H/\partial p_i$、$\dot p_i=-\partial H/\partial q_i$，若 $H$ 不显含 $q_i$，则 $p_i$ 守恒。量子情形可对照 $\mathrm d\langle A\rangle/\mathrm dt=\langle\partial_t A\rangle+\ii\langle[H,A]\rangle/\hbar$。
+\item \textbf{第 147、150 页}\quad 矩阵指数与李代数。自伴生成元的指数 $\exp(-\ii\theta J_z/\hbar)$ 给出旋转，$\exp(-\ii tH/\hbar)$ 给出定常哈密顿量的时间演化。拆分指数之前先查两个生成元是否对易。
+\item \textbf{第 162 至 202 页}\quad 从狄拉克方程进入相对论波动方程。第 164、167、173 页讨论约定、洛伦兹变换与对称性，第 179、187 页转入电磁学和场中的电子，第 194、196 页讨论电荷共轭和欧拉--拉格朗日方程。可先验证自由粒子哈密顿量
+\[
+H=c\sum_i\alpha_i p_i+\beta mc^2
+\]
+在 $\{\alpha_i,\alpha_j\}=2\delta_{ij}I$、$\{\alpha_i,\beta\}=0$、$\beta^2=I$ 下满足 $H^2=(c^2\bm p^2+m^2c^4)I$。这一步说明为什么引入矩阵可以将动量的二次关系改写为一阶方程。
+\end{itemize}
+
+\section*{五、微扰、全同粒子和纠缠（正文第 13 至 16 章选读）}
+\subsection*{第 203 至 222 页　能量修正和跃迁}
+写 $H=H_0+\lambda V$。若未扰动能级非简并且与邻近能级充分分离，一阶结果为
+\[
+E_n=E_n^{(0)}+\lambda V_{nn}+O(\lambda^2),\qquad
+|n\rangle=|n^{(0)}\rangle+
+\lambda\sum_{m\ne n}\frac{V_{mn}}{E_n^{(0)}-E_m^{(0)}}|m^{(0)}\rangle+O(\lambda^2).
+\]
+存在简并时，应先将 $V$ 限制在简并子空间内对角化。第 205、206 页分别讨论相对论修正和自旋轨道修正。后者依赖 $\bm L\cdot\bm S$，故耦合基比直积基方便。第 213 页讨论塞曼效应。弱磁场、良好 $LS$ 耦合下，一阶能移为 $g_J\mu_{\rm B}Bm_J$。
+
+第 216 页的含时微扰可以用一个积分记住。初态 $i$ 到 $f\ne i$ 的一阶振幅为
+\[
+c_f^{(1)}(t)=-\frac{\ii}{\hbar}
+\int_0^t\langle f|V(t')|i\rangle
+\e^{\ii(E_f-E_i)t'/\hbar}\dd t'.
+\]
+第 220 页的原子光谱要同时看频率和矩阵元。两能级相差 $h\nu$ 只给出可能的频率。以练习四 12 的氢原子 $3s$ 为例，若忽略自旋并限定单光子电偶极跃迁，$\Delta l=\pm1$，应保留 $3s\to2p$ 三个磁子能级的分支。$3s\to2s$ 和 $3s\to1s$ 虽有能量差，电偶极矩阵元为零。
+
+\subsection*{第 223 至 236 页　交换与纠缠}
+两个全同粒子在交换全部自由度后满足 $P_{12}|\psi\rangle=\pm|\psi\rangle$，玻色子取正，费米子取负。两个电子若占据同一空间轨道，自旋部分须反对称，为
+\[
+|S=0,m=0\rangle
+=\frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}{\sqrt2}.
+\]
+第 226 页讨论量子统计。理想气体热平衡时，单粒子能级的平均占据数为
+$\bar n=[\exp((E-\mu)/(k_{\rm B}T))\pm1]^{-1}$，这里费米子取加号、玻色子取减号，$\mu$ 为化学势。
+
+第 229 页转入纠缠。检验纯态能否分解成两个单粒子态，可以对第二个子系统求偏迹。练习七 2 的态
+\[
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}
+\]
+具有约化密度矩阵 $\rho_1=I/2$，所以单独测任一粒子沿三个坐标轴的自旋均值都为零。两体关联却有
+$\langle\sigma_x\otimes\sigma_x\rangle=1$、
+$\langle\sigma_y\otimes\sigma_y\rangle=-1$、
+$\langle\sigma_z\otimes\sigma_z\rangle=1$。
+第二式的负号来自 $\sigma_y|0\rangle=\ii|1\rangle$。
+
+\subsection*{第 237 至 250 页　量子态的基本操作}
+从第 237 页的量子比特与复合系统读起。第 246 页的不可克隆定理可从内积保持理解。若同一个酉操作能精确复制任意两个给定态，则它们的内积 $z$ 满足 $z=z^2$，故不可能普遍复制互不正交的未知态。第 247 页的隐形传态还需要共享纠缠和经典通信，接收端的操作取决于测量结果。本导读的第 16 章选读到此为止。
+
+\section*{六、课后习题答案索引（正文第 18 章）}
+以下按第 18 章自己的七组题号排列。括号内数字是原笔记页码，连写的题号依次对应列出的页码。全章共出现 79 个题号，部分仅有编号或转引。此处列出检索位置，未逐题核定原答案。
+
+\subsection*{练习一　光学与辐射（第 260 至 293 页）}
+\begin{itemize}
+\item 第 1 至 3 题（260、262、265）分别为折射率梯度、共轴薄透镜与玻璃球。第 4 题（266）仅见编号。
+\item 第 5、6 题（均 266）为平面波与反射。第 7 至 9 题（267、268、269）涉及相干性、双缝加薄片和三声源叠加。
+\item 第 10 至 13 题（270、271、272、273）依次为劈尖、牛顿环、薄膜和单缝衍射。第 14 题（274）仅见编号。
+\item 第 15 至 19 题（274、277、279、279、281）分别为双星分辨、光栅、氢氘双线、偏振片组和布儒斯特角。
+\item 第 20 至 23 题（287、289、289、289）处理黑体谱、积分辐射、维恩位移及空腔光子数。第 24、25 题（291、292）为光电效应与康普顿散射。
+\end{itemize}
+
+\subsection*{练习二　类氢原子及反冲（第 293 至 298 页）}
+第 1、2 题（293、294）由核电荷数求跃迁能量、由线系反查参数。第 3、4 题（295、296）涉及碰撞激发与莱曼系。第 5 题（296）为含 $\mu^-$ 的束缚体系，需用约化质量。第 6 题（298）需同时满足能量与动量守恒，比较计入反冲前后的光子波长。
+
+\subsection*{练习三　波函数和一维势（第 298 至 316 页）}
+\begin{itemize}
+\item 第 1、2 题（均 298）为德布罗意波长与显微镜分辨率。第 3 至 6 题（299、299、299、301）依次为概率密度、指数函数、高斯波包及矩形波函数。
+\item 第 7 至 9 题（302、302、303）为受限粒子的尺度估计、归一化保持和实势下的实虚部分解。第 10 题（303）只转引正文定理 1.12。
+\item 第 11、12 题（303、307）取中心在原点的无限深势阱。第 13、14 题（308、311）改取 $(0,a)$ 区间。比较两组题时先平移坐标，再检查初态和演化。
+\item 第 15 至 17 题（313、314、315）分别为阶梯势、半谐振子和二维各向异性振子的简并度。第 17 题的两方向频率比为 $2:1$，将能量条件化为非负整数方程来计数。
+\end{itemize}
+
+\subsection*{练习四　氢原子与角动量（第 316 至 323 页）}
+第 1 至 4 题（316、316、317、317）为氢原子量子数、基态分布、不确定度和经典禁区概率。第 5、6 题（均 318）为自发跃迁、叠加态演化。第 7 至 11 题（319、320、321、321、321）涉及角动量本征态、对易关系、任意方向投影、投影取值及动能算符。第 12 题（322）为外磁场中的能级与跃迁。
+
+\subsection*{练习五　自旋和耦合（第 323 至 334 页）}
+\begin{itemize}
+\item 第 1 至 5 题（323、324、324、325、326）为对易和反对易、投影、泡利矩阵、$\mathrm{SU}(2)$ 与矩阵指数。
+\item 第 6 至 11 题（327、328、328、329、329、330）涉及自旋态、角动量点积、朗德因子、轨道磁场和精细结构。
+\item 第 12、13 题（均 331）为两个自旋的耦合测量及交换算符。第 14 题（333）原作者明确略过。第 15 题（333）为氦原子的角动量耦合，题解与题面所用轨道不同，见上文第三节。
+\end{itemize}
+
+\subsection*{练习六、七　密度算符与双粒子关联（第 334 至 337 页）}
+练习六第 1、2 题（均 334）分别求纯态保真度 $|\langle\psi|\phi\rangle|^2$ 并证明 $\ii\hbar\dot\rho=[H,\rho]$。练习七第 1 题（335）将双量子比特线路写成矩阵，第 2 题（336）求纠缠态的三个泡利关联量，计算延续到第 337 页。
+
+\end{document}

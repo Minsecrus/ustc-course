@@ -1,0 +1,355 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{复变函数 B · 期末复习讲义}
+\ExamNote{据舒文炫 2022 年 11 月 10 日《复变函数 B》复习讲义第二版节编，略去当年考情预测。}
+
+\textbf{编排说明}\quad 原讲义面向 2022 年班内复习，作者按课件与课本梳理重点，并在第二版修订错误、增补例子。下面保留六节提要、例 1 至例 10 和文末 9 道练习，补写若干推导与适用条件。当年对往年卷的分析只作历史背景，不作为当前考试范围。
+
+\section*{一、复数与平面点集}
+\subsection*{共轭、模与运算}
+令 $z=x+\ii y$，$x,y\in\R$，$\ii^2=-1$。$\C$ 是域，不能赋予与域运算相容的全序。共轭 $\bar z=x-\ii y$，模 $|z|=\sqrt{x^2+y^2}$。计算时常可保留复数形式，
+\[
+\operatorname{Re}z=\frac{z+\bar z}{2},\quad\operatorname{Im}z=\frac{z-\bar z}{2\ii},\quad
+z\bar z=|z|^2,\quad \overline{zw}=\bar z\bar w,\quad \overline{z+w}=\bar z+\bar w.
+\]
+$|z/w|=|z|/|w|$（$w\ne0$），$\big||z|-|w|\big|\le |z\pm w|\le|z|+|w|$。
+
+\textbf{例 1}\quad 若 $|z_1|=\lambda|z_2|$，$\lambda\ge0$，证明 $|z_1-\lambda^2z_2|=\lambda|z_1-z_2|$。
+
+将两边平方后相减，交叉项抵消，差为 $(1-\lambda^2)(|z_1|^2-\lambda^2|z_2|^2)=0$。两边非负，即得结论。
+\subsection*{辐角与几何解释}
+对 $z\ne0$，以 $-\pi<\arg z\le\pi$ 表示辐角主值，全部辐角为 $\arg z+2k\pi,\ k\in\Z$。写 $z=r\e^{\ii\theta}=r(\cos\theta+\ii\sin\theta)$，则复数相乘对应模相乘、辐角相加。乘 $\ii$ 使向量逆时针旋转 $\pi/2$，$z/w$ 的辐角给出从 $w$ 到 $z$ 的有向角。开 $n$ 次方时先补上 $2k\pi$，再将辐角除以 $n$。
+
+\textbf{例 2}\quad 对 $n\ge2$，证明
+$\displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}n=\frac{n}{2^{n-1}}$。
+
+多项式 $((1+z)^n-1)/z$ 首一，常数项为 $n$，根为 $z_k=\e^{2\pi\ii k/n}-1,\ 1\le k<n$。比较常数项的模，再用 $|z_k|=2\sin(k\pi/n)$ 即得。
+
+\textbf{例 3}\quad 若 $z_1,\ldots,z_n$ 严格位于某条过原点直线的同一侧，证明 $\sum z_j\ne0$ 且 $\sum 1/z_j\ne0$。
+
+取单位法向量 $\nu$ 使 $\operatorname{Re}(\bar\nu z_j)>0$，则和向量在此方向上的投影为正。再用 $1/z_j=\bar z_j/|z_j|^2$，可知倒数在共轭方向 $\bar\nu$ 上的投影均为正。
+\subsection*{点集与曲线}
+$z_n\to z_0$ 指任给 $\eps>0$，当 $n$ 充分大时 $|z_n-z_0|<\eps$。这等价于实部、虚部分别收敛到相应分量。复数列同样满足 Cauchy 收敛准则。
+
+点的某邻域包含在集合内，则为内点；包含在补集内，则为外点；每个邻域都同时碰到集合与补集，则为边界点。区域是非空的连通开集。连续曲线写为 $z(t)=x(t)+\ii y(t)$，$a\le t\le b$。除两个端点可重合外无自交的曲线是简单曲线。Jordan 定理说明简单闭曲线把平面分成有界的内部与无界的外部。区域内每条简单闭曲线的内部仍包含在该区域中时，称其单连通。把无穷远点并入复平面得到扩充复平面，可用 Riemann 球面表示。
+
+\section*{二、复变函数}
+\subsection*{映射、连续与复可微}
+分式线性变换 $T(z)=(az+b)/(cz+d)$ 要求 $ad-bc\ne0$。它在扩充复平面上将广义圆（圆或补上无穷远点的直线）变成广义圆。非恒等的此类变换至多有两个不动点。例子 $T(z)=(z-a)/(1-\bar a z)$ 在 $|a|<1$ 时将单位圆盘映到自身。
+
+$f=u+\ii v$ 连续等价于 $u,v$ 分别连续。沿两条路径趋向同一点得到不同极限足以否定极限存在；只检查若干条直线不能证明极限存在。复导数为
+\[
+f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}{h}.
+\]
+复可微等价于 $u,v$ 在相应点实可微，且满足 Cauchy--Riemann 方程
+$u_x=v_y,\ u_y=-v_x$。于是 $f'=u_x+\ii v_x=v_y-\ii u_y$。在开集内处处复可微称为全纯或解析。若 $f'(z_0)\ne0$，局部伸缩率为 $|f'(z_0)|$，切向量转角为 $\arg f'(z_0)$，故保持相交曲线的有向角。
+\subsection*{调和函数与共轭调和函数}
+\[
+\partial_z=\tfrac12(\partial_x-\ii\partial_y),\qquad
+\partial_{\bar z}=\tfrac12(\partial_x+\ii\partial_y),\qquad
+\Delta=\partial_x^2+\partial_y^2=4\partial_z\partial_{\bar z}.
+\]
+实可微时，复可微等价于 $\partial_{\bar z}f=0$，且 $f'=\partial_zf$。全纯函数的实部、虚部均调和。由已知实部 $u$ 求 $v$，先验 $\Delta u=0$，再积分 $\dd v=-u_y\dd x+u_x\dd y$。在单连通区域上可得全局共轭调和函数，相差一个实常数。多连通域还需检查绕孔积分是否为零。
+
+例如 $u=x^2-y^2$，有 $v_x=2y,\ v_y=2x$，得 $v=2xy+C$，故 $f=z^2+\ii C$。若沿实轴先写出表达式再把实变量换为 $z$，要确认所得式解析，且实轴上相等的点在区域内有聚点。
+\subsection*{初等函数与分支}
+$\e^z=\e^x(\cos y+\ii\sin y)$，$\cos z=(\e^{\ii z}+\e^{-\ii z})/2$，$\sin z=(\e^{\ii z}-\e^{-\ii z})/(2\ii)$。复正弦、余弦并不有界，例如 $\sin(\ii y)=\ii\sinh y$。对数的全部值为 $\ln|z|+\ii(\arg z+2k\pi)$，一般幂写作 $\exp(\alpha\log z)$。使用涉及对数、根式的积分公式时先选解析分支，并确认所用区域避开支点和割线。
+
+\textbf{练习}\quad $h>0$ 时，将从上半平面中去掉线段 $\{a+\ii y\mid0<y\le h\}$ 的区域映到上半平面。可先平移，再考察 $\sqrt{(z-a)^2+h^2}$ 的适当分支。
+
+\section*{三、解析函数的积分表示}
+\subsection*{参数化、估计和路径无关}
+对分段光滑曲线 $C:z=z(t),\ a\le t\le b$，若 $f=u+\ii v$ 在曲线上连续，则
+\[
+\int_C f(z)\dd z=\int_a^b f(z(t))z'(t)\dd t
+=\int_C(u\dd x-v\dd y)+\ii\int_C(v\dd x+u\dd y).
+\]
+圆周宜用 $z=a+R\e^{\ii\theta}$ 参数化。以弧长估计得
+$\left|\int_C f\dd z\right|\le\int_C |f|\dd s\le\max_C|f|\cdot L(C)$。估计大圆弧或小圆弧时，分别算清函数大小和弧长的数量级。
+
+若 $f$ 在简单闭曲线及其内部解析，Cauchy 积分定理给出 $\oint_C f\dd z=0$。多连通域中，若外边界与各孔边界都取逆时针方向，则 $\oint_{C_0}f\dd z=\sum_j\oint_{C_j}f\dd z$。若按区域的正向边界定向，内圈改为顺时针，全部边界积分之和为零。
+
+连续函数在域内沿每条闭路积分为零时，$F(z)=\int_{z_0}^z f(\zeta)\dd\zeta$ 与路径无关，且 $F'=f$。单连通域上的全纯函数具备这一性质。反例是 $\C\setminus\{0\}$ 上的 $1/z$，其沿单位圆正向积分等于 $2\pi\ii$。
+\subsection*{Cauchy 公式及推论}
+若 $f$ 在正向简单闭曲线 $\gamma$ 及其内部解析，$z$ 为内部点，挖去以 $z$ 为中心的小圆并取极限可得
+\[
+ f^{(n)}(z)=\frac{n!}{2\pi\ii}\oint_\gamma\frac{f(\zeta)}{(\zeta-z)^{n+1}}\dd\zeta,\quad n=0,1,\ldots.
+\]
+特别地，若 $M_R=\max_{|\zeta-a|=R}|f(\zeta)|$，则 $|f^{(n)}(a)|\le n!M_R/R^n$。取 $n=0$ 并用圆周参数，有平均值公式
+\[
+f(a)=\frac{1}{2\pi}\int_0^{2\pi}f(a+R\e^{\ii\theta})\dd\theta
+=\frac{1}{2\pi R}\oint_{|z-a|=R}f(z)\dd s.
+\]
+\begin{itemize}
+\item 有界整函数为常数。若全局有界于 $M$，则 $|f'(a)|\le M/R$，令 $R\to\infty$ 即知 $f'=0$。这就是 Liouville 定理。
+\item 非常数复多项式 $P$ 在 $\C$ 中有零点。否则 $1/P$ 是整函数，在无穷远处趋于零，因而有界，与上一条矛盾。
+\item 最大模原理指出非常数全纯函数不能在域内取到模的局部最大值。若 $f$ 在有界域的闭包上连续，则模的最大值在边界上取得。
+\end{itemize}
+\textbf{例 4}\quad 若 $f$ 在有界域 $D$ 内解析、非常数、无零点，在闭包上连续，令 $m=\inf_{\partial D}|f|,\ M=\sup_{\partial D}|f|$。证明对 $z\in D$ 有 $m<|f(z)|<M$。
+
+上界直接用最大模原理。若 $m>0$，对 $1/f$ 用同一原理即得下界。若 $m=0$，下界来自域内无零点。
+
+\section*{四、解析函数的级数表示}
+\subsection*{收敛与 Taylor 展开}
+复级数收敛等价于实部与虚部级数分别收敛。$\sum|z_n|<\infty$ 蕴含绝对收敛。全纯函数项的级数若在域内每个紧集上一致收敛，则和函数全纯，可逐项求导并沿域内分段光滑曲线逐项积分。
+
+幂级数 $\sum_{n\ge0}a_n(z-a)^n$ 的收敛半径满足 $1/R=\limsup_{n\to\infty}\sqrt[n]{|a_n|}$，圆内绝对收敛，圆外发散，圆周逐点判断。若 $f$ 在 $|z-a|<R$ 全纯，则其中唯一展开为
+\[
+f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(z-a)^n.
+\]
+展开时先标明区域，再选择几何级数、指数、三角函数等已知展开。例如 $1/(1-z)$ 在 $|z|<1$ 展开为 $\sum_{k\ge0}z^k$，在 $|z|>1$ 则是 $-\sum_{k\ge1}z^{-k}$。
+
+若 $f(a)=\cdots=f^{(m-1)}(a)=0$ 而 $f^{(m)}(a)\ne0$，称 $a$ 为 $m$ 阶零点。等价地，邻域内 $f(z)=(z-a)^mg(z)$，其中 $g$ 全纯且 $g(a)\ne0$。不恒为零的全纯函数在区域内零点孤立，因此两全纯函数若在有域内聚点的点集上相同，则在全域相同。
+\subsection*{Laurent 展开与孤立奇点}
+若 $f$ 在圆环 $r<|z-a|<R$ 内全纯，则有唯一展开
+\[
+ f(z)=\sum_{n=-\infty}^{\infty}a_n(z-a)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\dd\zeta,\quad r<\rho<R.
+\]
+负幂项构成主要部分。对孤立奇点 $a$，在去心圆盘内展开后可按下列情形判定。
+\begin{itemize}
+\item 无负幂项，当且仅当邻近有界，等价于极限有限，此时可去。
+\item 最低非零幂为 $-m$，即 $a$ 为 $m$ 阶极点，亦即 $1/f$ 延拓后在 $a$ 有 $m$ 阶零点。
+\item 负幂项有无限多项时为本性奇点。在其任意去心邻域内，函数值在复平面稠密；Picard 大定理还说明至多例外一个复值，其余复值均取到无限多次。
+\end{itemize}
+只有在某个 $|z|>R$ 上解析时才把无穷远点作为孤立点来讨论。令 $w=1/z$，在 $w=0$ 检查 $f(1/w)$ 即可。例如 $\e^z$ 在无穷远点为本性奇点，而 $1/\sin z$ 有无穷多个极点趋向无穷远点，不能这样分类。
+
+\textbf{例 5}\quad 原题设解析函数 $f$ 在含 0 的区域 $D$ 内不为零且 $|f(z)/z|\ge1$，欲证 $f(z)=c/z$，$|c|\ge1$。
+
+\ExamErrata{原条件与结论不符，$D=\{|z|<1\}$、$f=1$ 即为反例。原稿证明使用的是 $|1/f(z)|\le|z|$，并需要在任意大圆上估计。}
+
+按原证明所需条件，设 $f$ 在 $\C\setminus\{0\}$ 全纯且无零点，$|zf(z)|\ge1$。则 $1/(zf(z))$ 有界，补上 0 后为有界整函数，故是非零常数 $1/c$，得到 $f=c/z$，$|c|\ge1$。
+
+\textbf{例 6}\quad 设 $f$ 在 $\C\setminus\{2\}$ 解析，2 为二阶极点，$|z|>2015$ 时 $|f(z)|<M$，且 $f(0)=1,\ f(1)=2,\ f(3)=0$。求 $f$。
+
+减去主要部分，剩下的整函数在大圆外有界，故为常数。设 $f=A/(z-2)^2+B/(z-2)+C$，由三点数据得到 $A=2/3,\ B=-1,\ C=1/3$。
+
+\section*{五、留数及其应用}
+\subsection*{从系数到围道积分}
+$\operatorname{Res}(f,a)$ 是 $f$ 在 $a$ 处 Laurent 展开的 $-1$ 次幂项系数。若 $f$ 在正向简单闭路 $C$ 及其内部除有限个孤立奇点 $a_k$ 外解析，且奇点均在曲线内部，则
+\[
+ \oint_C f(z)\dd z=2\pi\ii\sum_k\operatorname{Res}(f,a_k).
+\]
+直接展开取系数最通用。若 $a$ 是 $m$ 阶极点，可用
+\[
+\operatorname{Res}(f,a)=
+\frac1{(m-1)!}\lim_{z\to a}\frac{\mathrm d^{m-1}}{\mathrm dz^{m-1}}\big[(z-a)^mf(z)\big].
+\]
+若 $P,Q$ 在 $a$ 解析，$Q(a)=0,\ Q'(a)\ne0$，则 $\operatorname{Res}(P/Q,a)=P(a)/Q'(a)$。无穷远点留数为外环展开中 $z^{-1}$ 的系数取负，即
+\[
+\operatorname{Res}(f,\infty)=-\frac1{2\pi\ii}\oint_{|z|=R}f(z)\dd z
+=-\operatorname{Res}\left(\frac{f(1/w)}{w^2},0\right).
+\]
+此处 $R$ 足够大。扩充平面上只有有限个孤立奇点时，包括无穷远点在内的全部留数之和为零。
+
+\textbf{例 7}\quad 求 $\displaystyle\oint_{|z|=3}\frac{z^{2021}}{z^{2022}-1}\dd z$。在 $|z|>1$ 展开为 $z^{-1}(1-z^{-2022})^{-1}$，$z^{-1}$ 的系数为 1，故积分为 $2\pi\ii$。
+
+\textbf{例 8}\quad 求 $\displaystyle\oint_{|z|=2}\frac{\dd z}{z^3(z^{10}-2)}$。所有有限极点均在圆内，外环上被积函数为 $z^{-13}(1-2z^{-10})^{-1}$，没有 $z^{-1}$ 项，故积分为 0。
+
+\subsection*{单位圆代换与高阶极点}
+遇到三角函数的周期积分，可令 $z=\e^{\ii\theta}$，用 $\cos\theta=(z+z^{-1})/2$、$\sin\theta=(z-z^{-1})/(2\ii)$、$\dd\theta=\dd z/(\ii z)$。在 $|z|=R$ 上，$\bar z=R^2/z$，沿逆时针方向有 $|\dd z|=R\dd\theta$。计算实轴广义积分时，先交代如何封闭围道，再逐段估计附加弧段。
+
+\textbf{例 9（1）}\quad 求 $\displaystyle\oint_{|z|=2}\frac{\e^{\bar z}|\dd z|}{4z-\bar z+15}$。
+令 $w=\bar z/2$，则 $z=2/w$。原圆取逆时针方向时 $w$ 顺时针绕行，换回正向得
+\[
+ \frac2\ii\oint_{|w|=1}\frac{\e^{2w}}{8+15w-2w^2}\dd w
+ =\frac{4\pi\e^{-1}}{17}.
+\]
+分母的两个根为 $-1/2,8$，只有前者在单位圆内。
+
+\textbf{例 9（2）}\quad 求 $\displaystyle\oint_{|z|=1}\frac{z^{2020}}{(\sin z)^{2023}}\dd z$。
+圆内只有 $0$ 一个三阶极点。由 $\sin z=z(1-z^2/6+O(z^4))$，被积函数为
+$z^{-3}(1+2023z^2/6+O(z^4))$，故积分为 $2\pi\ii\cdot2023/6$。
+
+\subsection*{辐角原理与 Rouché 定理}
+若 $f$ 在正向简单闭路 $C$ 及其内部亚纯，在 $C$ 上没有零点和极点，则
+\[
+\frac1{2\pi\ii}\oint_C\frac{f'(z)}{f(z)}\dd z=N-P,
+\]
+其中 $N,P$ 分别为内部零点和极点个数，均计重数。左侧是像曲线绕原点的圈数。若 $f,g$ 在 $C$ 及其内部全纯，且 $C$ 上 $|g|<|f|$，则 $f+g$ 与 $f$ 在内部的零点数相同，因为 $1+g/f$ 在边界上的像不绕原点。
+
+\textbf{例 10}\quad 设 $\lambda>1$。证明 $\lambda-z-\e^{-z}=0$ 在右半平面恰有一个根，且为实根。
+
+取半径 $R>\lambda+1$ 的右半圆及其直径。在圆弧上 $|\lambda-z|\ge R-\lambda>1\ge|\e^{-z}|$，在虚轴上 $|\lambda-\ii y|\ge\lambda>1$。由 Rouché 定理，右半圆内零点数与 $\lambda-z$ 相同，均为 1。可令 $R$ 任意大。实函数 $\lambda-x-\e^{-x}$ 在 $0$ 处为正，在 $\lambda$ 处为负，故唯一的根在 $(0,\lambda)$。
+
+\section*{六、拉普拉斯变换}
+\subsection*{定义与常用变换对}
+令 $h(t)$ 为单位阶跃函数，$t>0$ 时为 1，$t<0$ 时为 0。以下讨论单边变换，原函数在负半轴上按零延拓。记 $p=\sigma+\ii s$，
+\[
+ F(p)=\mathcal L[f](p)=\int_0^\infty f(t)\e^{-pt}\dd t.
+\]
+若 $f$ 在每个有限区间上分段光滑，且 $t\ge0$ 时 $|f(t)|\le K\e^{ct}$，则 $F$ 在 $\operatorname{Re}p>c$ 上存在并解析。在适用的反演条件下，取 $\sigma>c$，于 $t>0$ 的连续点有
+\[
+f(t)=\frac1{2\pi\ii}\int_{\sigma-\ii\infty}^{\sigma+\ii\infty}F(p)\e^{pt}\dd p .
+\]
+在各自的收敛半平面内，下列对应式从左往右读是正变换，从右往左读是逆变换。
+\begin{align*}
+1&\longleftrightarrow\frac1p,&
+\e^{at}&\longleftrightarrow\frac1{p-a},\\
+\sin\omega t&\longleftrightarrow\frac{\omega}{p^2+\omega^2},&
+\cos\omega t&\longleftrightarrow\frac{p}{p^2+\omega^2},\\
+\sinh\omega t&\longleftrightarrow\frac{\omega}{p^2-\omega^2},&
+\cosh\omega t&\longleftrightarrow\frac{p}{p^2-\omega^2}.
+\end{align*}
+\subsection*{计算规则与初值问题}
+设 $\mathcal L[f]=F,\ \mathcal L[g]=G$。在变换及相应导数、积分存在的范围内，
+\begin{align*}
+\mathcal L[af+bg]&=aF+bG,&
+\mathcal L[f(\alpha t)]&=\alpha^{-1}F(p/\alpha)\quad(\alpha>0),\\
+\mathcal L[\e^{\lambda t}f(t)]&=F(p-\lambda),&
+\mathcal L[(-t)^nf(t)]&=F^{(n)}(p),\\
+\mathcal L[f']&=pF(p)-f(0+),&
+\mathcal L\left[\int_0^t f(s)\dd s\right]&=F(p)/p,\\
+\mathcal L[f(t-\tau)h(t-\tau)]&=\e^{-p\tau}F(p)\quad(\tau>0),&
+\mathcal L[f*g]&=FG.
+\end{align*}
+其中 $(f*g)(t)=\int_0^t f(s)g(t-s)\dd s$。若 $F$ 为严格真有理函数，反演直线在全部极点 $p_k$ 右侧，则 $t>0$ 时可用 $\sum_k\operatorname{Res}(F(p)\e^{pt},p_k)$ 求逆变换。
+
+求解常微分方程初值问题时，先对方程两边作变换并代入初值，解出 $Y(p)$，再分解、查变换对或用留数反演。最后检查原方程和初值。例如 $y''+4y=0,\ y(0)=1,\ y'(0)=2$ 给出 $(p^2+4)Y=p+2$，故 $y(t)=\cos 2t+\sin 2t$。
+
+\section*{附录　原讲义综合练习}
+原稿将以下练习附在往年卷分析之后。题号沿用原稿，有些命题需要补充条件，已在相应位置标明。
+\begin{enumerate}
+\item $f$ 是区域 $D$ 上的非常数全纯函数且无零点。证明 $\log|f|$ 在 $D$ 上调和，而 $p>0$ 时 $|f|^p$ 不调和，并证明
+$\Delta|f|^p=p^2|f|^{p-2}|f'|^2$。
+
+\textbf{提示}\quad 用 $|f|^2=f\bar f$ 和 $\Delta=4\partial_z\partial_{\bar z}$。
+\item 设 $|a_k|<1,\ k=1,\ldots,n$，令
+\[
+ f(z)=\prod_{k=1}^n\frac{a_k-z}{1-\overline{a_k}z}.
+\]
+证明 $|b|<1$ 时 $f(z)=b$ 在 $|z|<1$ 内恰有 $n$ 个根；$|b|>1$ 时在单位圆外恰有 $n$ 个根。
+
+\textbf{提示}\quad 在单位圆上逐因子取模，使用 Rouché 定理。外部情形再用 $z\mapsto1/\bar z$。
+
+\ExamNote{计重数，第二问需把无穷远点计入外域。如 $n=1,\ a_1=1/2,\ b=2$，唯一原像在无穷远点。}
+\item 设 $f$ 在闭圆盘 $|z|\le R$ 的邻域内全纯，边界没有零点，内部零点数为 $N$（计重数）。证明
+$\displaystyle\max_{|z|=R}\operatorname{Re}\left(z\frac{f'(z)}{f(z)}\right)\ge N$。
+
+\textbf{提示}\quad 辐角原理中令 $z=R\e^{\ii\theta}$，对实部取平均值。
+\item 给定 $0<r<1$。证明 $n$ 充分大时，多项式
+$1+2z+3z^2+\cdots+nz^{n-1}$ 在 $|z|<r$ 内没有根。
+
+\ExamErrata{原稿第三项误排为 $3z$。在 $|z|\le r$ 上级数一致收敛至 $(1-z)^{-2}$，可用 Rouché 定理。}
+\item 设 $f$ 在 $|z|>R$ 上全纯。若无穷远点可去，证明 $\operatorname{Res}(f,\infty)=\lim_{z\to\infty}z^2 f'(z)$。若无穷远点为 $m$ 阶极点，证明
+\[
+ \operatorname{Res}(f,\infty)=\frac{(-1)^m}{(m+1)!}\lim_{z\to\infty}z^{m+2}f^{(m+1)}(z).
+\]
+\textbf{提示}\quad 对外环上的 Laurent 展开逐项求导，辨认 $z^{-1}$ 项的贡献。
+\item 已知 $n<R^3<n+1,\ n\in\N$。计算
+\[
+ \oint_{|z|=R}\frac{z^2}{\e^{2\pi\ii z^3}-1}\dd z .
+\]
+\ExamErrata{原提示给出 $n+1$。实际令 $w=z^3$，像圆被绕三次，与微分中的 $1/3$ 抵消。$|w|<R^3$ 内有 $-n,\ldots,n$ 共 $2n+1$ 个极点，各留数为 $1/(2\pi\ii)$，故积分为 $2n+1$。}
+\item 若 $f$ 在 $D=\{|z|<1\}$ 上全纯，证明 $2|f'(0)|\le\sup_{z,w\in D}|f(z)-f(w)|$，并证明等号成立当且仅当 $f(z)=a_0+a_1z$。
+
+\textbf{提示}\quad 用 Cauchy 公式，并注意对 $0<r<1$ 有
+\[
+\int_0^{2\pi}\e^{-\ii\theta}f(r\e^{\ii\theta})\dd\theta
+=-\int_0^{2\pi}\e^{-\ii\theta}f(-r\e^{\ii\theta})\dd\theta.
+\]
+\item $f$ 在扩充复平面上除极点 $1,2,\infty$ 外全纯，三处 Laurent 展开的主要部分分别为
+$\displaystyle \frac1{z-1},\ \frac1{z-2}+\frac1{(z-2)^2},\ z+z^2$。若 $f(0)=0$，求 $f(z)$。
+
+\textbf{提示}\quad 减去全部主要部分后，余下函数在扩充复平面上全纯，因而为常数。
+\item 设 $0<a_0<a_1<\cdots<a_n$，证明三角多项式 $a_0+a_1\cos\theta+\cdots+a_n\cos n\theta$ 在 $(0,2\pi)$ 中有 $2n$ 个不同的零点。
+\end{enumerate}
+\end{document}

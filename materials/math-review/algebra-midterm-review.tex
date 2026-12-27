@@ -1,0 +1,198 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{代数学基础 · 期中复习提纲}
+\ExamNote{据原神 2023 年 11 月 23 日个人提纲整理，保留当时课程范围，补充条件与例题。}
+
+\textbf{怎样用这份提纲}\quad 原稿是作者为期中复习整理的个人笔记，略去大量证明、例子和部分课程内容。本篇按原有四章重编，附少量自测例题。建议读到结论时先遮住后文，写出证明或例子，再检查假设。课程范围以所在学期的讲义和课本为准。
+
+\section*{一、群、环、域的定义与判定}
+\subsection*{从运算检查公理}
+首先检查运算的封闭性。非空集合上的运算满足结合律，就得到半群；再有双边幺元，得到含幺半群；每个元素又有双边逆元，得到群。满足交换律的群称为阿贝尔群。群中幺元和逆元唯一，左右消去律都成立，且 $(ab)^{-1}=b^{-1}a^{-1}$。
+
+环 $R$ 的加法构成阿贝尔群，乘法构成含幺半群，二者满足左右分配律。这里约定环有幺元，子环与原环共用幺元。由 $a(0+0)=a0+a0$ 得 $a0=0$，同理 $0a=0$。因此 $1=0$ 当且仅当 $R$ 是零环。两边的分配律反复使用给出
+\[
+\left(\sum_{i=1}^m a_i\right)\left(\sum_{j=1}^n b_j\right)=
+\sum_{i=1}^m\sum_{j=1}^n a_ib_j.
+\]
+\begin{itemize}
+\item 乘法交换的环称为交换环。非零交换环中，若 $ab=0$ 必推出 $a=0$ 或 $b=0$，称为整环。
+\item 环中所有乘法可逆元构成单位群 $R^\times$。非零交换环中每个非零元均为单位，就得到域 $K$，此时 $K^\times=K\setminus\{0\}$。
+\item 对非空 $H\subseteq G$，$H$ 为子群当且仅当 $a,b\in H$ 推出 $ab^{-1}\in H$。依次取 $a=b$、$a=1$，再用所得的逆元检验乘法封闭。
+\item 子环判定只需检查含 1、减法封闭、乘法封闭。域的子环若还对所有非零元的求逆封闭，就是子域。例如 $\Z\subseteq\Q$ 是子环，但 $2^{-1}\notin\Z$。
+\end{itemize}
+\subsection*{理想与整环}
+环 $R$ 的双边理想 $I$ 是加法子群，且 $a\in I,r\in R$ 时 $ar,ra\in I$。任意两个理想的和、交、积仍是理想。注意积要允许有限项相加，即
+\[
+I+J=\{a+b\mid a\in I,b\in J\},\qquad
+IJ=\left\{\sum_{k=1}^n a_kb_k\ \middle|\ a_k\in I,b_k\in J,\ n\ge1\right\}.
+\]
+含 $a_1,\ldots,a_n$ 的最小理想记作 $(a_1,\ldots,a_n)$。在交换环里它等于 $a_1R+\cdots+a_nR$。由一个元素生成的叫主理想。$aR=(0)$ 当且仅当 $a=0$，$aR=R$ 当且仅当 $a$ 是单位。
+
+整环中，若非零非单位 $p$ 的每个分解 $p=ab$ 都有一个因子为单位，则 $p$ 不可约。以下三条定义从分解、理想、除法三个角度描述整环。
+\begin{enumerate}
+\item 唯一分解整环（UFD）中每个非零非单位都是不可约元之积，分解除次序和相伴关系外唯一。相伴指相差一个单位因子。
+\item 主理想整环（PID）的每个理想均为主理想。
+\item 欧几里得整环（ED）带有函数 $\delta:R\setminus\{0\}\to\Z_{>0}$，对 $a,b\in R,\ b\ne0$ 可写 $a=qb+r$，其中 $r=0$ 或 $\delta(r)<\delta(b)$。
+\end{enumerate}
+\subsection*{同态、核与像}
+群同态满足 $f(ab)=f(a)f(b)$，从而 $f(1)=1$，$f(a^{-1})=f(a)^{-1}$。核 $\ker f=f^{-1}(\{1\})$ 和像 $\operatorname{im}f=f(G)$ 分别是定义域和值域的子群。$f$ 单射等价于 $\ker f=\{1\}$，因为 $f(a)=f(b)$ 等价于 $ab^{-1}\in\ker f$。
+
+环同态保持加法、乘法和 1，故保持 0、负元及可逆元的逆，且在单位群上诱导群同态。其像为子环，核 $f^{-1}(\{0\})$ 是理想；目标环非零时核不含 1。环同态单射等价于核为零理想。双射同态称为同构，其逆亦为同构。$G$ 到自身的同构在复合下构成 $\operatorname{Aut}(G)$。
+
+\section*{二、群论基础}
+本节按原提纲复习循环群和陪集，未展开正规子群和商群。
+\subsection*{生成元与阶}
+$\langle S\rangle$ 是包含 $S$ 的最小子群。若 $G=\langle S\rangle$ 且 $S$ 有限，称为有限生成群。单个元素 $g$ 生成 $\langle g\rangle=\{g^j\mid j\in\Z\}$，称为循环群。使 $g^k=1$ 的最小正整数 $k$ 是 $g$ 的阶；若不存在，则阶为无穷。
+\begin{itemize}
+\item 若 $\operatorname{ord}(g)=k<\infty$，则 $g^n=1\iff k\mid n$，$g^i=g^j\iff i\equiv j\pmod k$。故 $\langle g\rangle=\{1,g,\ldots,g^{k-1}\}\cong\Z/k\Z$。
+\item 若阶无穷，则各整数次幂互异，$\langle g\rangle\cong\Z$。两种情形都有 $\operatorname{ord}(g)=|\langle g\rangle|$。
+\item 对有限循环群，$g^i$ 为生成元当且仅当 $(i,k)=1$，故 $\operatorname{Aut}(\langle g\rangle)\cong(\Z/k\Z)^\times$。无穷循环群只有 $g,g^{-1}$ 两个生成元，自同构群同构于 $\Z/2\Z$。
+\end{itemize}
+$\Z$ 的子群恰为 $d\Z$，$d\ge0$。$\Z/m\Z$ 的子群恰为 $\langle\bar d\rangle$，$d>0,d\mid m$，阶为 $m/d$。求多个元素生成的子群时有
+\[
+\langle a_1,\ldots,a_s\rangle=\gcd(a_1,\ldots,a_s)\Z,\quad
+\langle\bar a_1,\ldots,\bar a_s\rangle=\langle\overline{\gcd(a_1,\ldots,a_s,m)}\rangle .
+\]
+\textbf{例}\quad 在 $\Z/18\Z$ 中，$\bar6,\bar{15}$ 生成 $\langle\bar3\rangle$，阶为 $18/3=6$。在循环群中将元素写成生成元的幂，可把乘法转为指数加法。指数比较时模数用生成元的阶。
+\subsection*{陪集与 Lagrange 定理}
+$H\le G$ 时，$aH=\{ah\mid h\in H\}$ 和 $Ha$ 分别为左、右陪集。两左陪集相等当且仅当 $b^{-1}a\in H$（比较 $aH,bH$），否则不交。每个左陪集取一个代表构成代表系 $S$，则 $G=\bigsqcup_{s\in S}sH$。右陪集同理，取逆给出两类陪集间的双射，其数目为指数 $[G:H]$。
+
+有限群满足 $|G|=|H|[G:H]$。取 $H=\langle x\rangle$，得 $\operatorname{ord}(x)\mid |G|$，故 $x^{|G|}=1$。素数 $p$ 阶的群必同构于 $\Z/p\Z$ 的加法群，$p$ 阶的域必同构于 $\mathbb F_p$。
+
+\section*{三、整数整除}
+\subsection*{整除与带余除法}
+$b\ne0$ 时，$b\mid a$ 指 $a=bc$ 对某整数 $c$ 成立，等价于 $a\Z\subseteq b\Z$。两整数生成同一个主理想当且仅当它们相差一个符号。整除具有传递性，$c\ne0$ 时可同时乘或约去 $c$。$d\mid a,d\mid b$ 推出 $d\mid ax+by$。另有 $b\mid a,\ a\ne0$ 推出 $|b|\le |a|$。
+
+带余除法给出唯一的 $q,r$ 使 $a=bq+r$，$0\le r<|b|$。若 $a,b$ 不全为零，记其正最大公因数为 $d$。Bézout 定理给出
+\[
+d=ax+by,\qquad d\Z=a\Z+b\Z,\qquad \gcd(a,b)=\gcd(b,a-bq).
+\]
+反过来，若正公因数能写成上述线性组合，它就是最大公因数。改变参数符号、交换参数或给一方加上另一方的整数倍都不改变 $d$。另有 $\gcd(a,0)=|a|$（$a\ne0$），$\gcd(ma,mb)=|m|d$（$m\ne0$），$\gcd(a/d,b/d)=1$。
+
+\textbf{扩展欧几里得算法示例}\quad $252=2\cdot105+42$，$105=2\cdot42+21$，$42=2\cdot21$。从最后的非零余数回代得 $21=105-2(252-2\cdot105)=5\cdot105-2\cdot252$。
+
+\subsection*{素因子与最小公倍数}
+若 $c\mid ab$ 且 $\gcd(c,b)=1$，将 $cx+by=1$ 乘以 $a$，可得 $c\mid a$。特别地，素数 $p\mid ab$ 推出 $p\mid a$ 或 $p\mid b$。每个大于 1 的整数有素因子；若素数只有有限个，则它们的积加一没有其中任何一个作因子，矛盾。
+
+每个非零整数唯一写作 $\sgn(n)\prod_p p^{v_p(n)}$，只有有限多个指数非零。比较指数即可检验整除。对非零 $a,b$，逐素数取指数的最小值、最大值分别得到 $\gcd(a,b)$ 和最小正公倍数 $L$。故
+\[
+L\Z=a\Z\cap b\Z,\qquad L\gcd(a,b)=|ab|,\qquad
+\operatorname{lcm}(ma,mb)=|m|L\quad(m\ne0).
+\]
+
+\newpage
+\section*{四、整数同余}
+\subsection*{等价类与一次方程}
+对正整数 $m$，$a\equiv b\pmod m$ 指 $m\mid a-b$。这是等价关系，类 $[a]=a+m\Z$。同余式可逐项加、减、乘，代入整系数多项式仍同余。可把模数换成它的正因子；多个模数下同时同余等价于模它们的最小公倍数同余。对 $c\ne0$，
+\[
+a\equiv b\pmod m\iff ca\equiv cb\pmod{|c|m},\quad
+ca\equiv cb\pmod m\iff a\equiv b\pmod{m/\gcd(c,m)}.
+\]
+解 $ax\equiv b\pmod m$ 时先算 $d=\gcd(a,m)$。若 $d\nmid b$ 则无解；否则将 $a,b,m$ 同除以 $d$，求 $a/d$ 模 $m/d$ 的逆，得一个模 $m/d$ 的解类，即模 $m$ 的 $d$ 个解类。对加法群同态 $[x]\mapsto[ax]$，核为 $(m/d)\Z/m\Z$，像为 $d\Z/m\Z$。
+
+\textbf{例}\quad $12x\equiv18\pmod{30}$ 化为 $2x\equiv3\pmod5$，即 $x\equiv4\pmod5$。模 30 下有 $4,9,14,19,24,29$ 六个代表。
+\subsection*{中国剩余定理与 Euler 函数}
+若 $m_i$ 两两互素，$M=\prod_i m_i$，则自然映射 $\Z/M\Z\to\prod_i\Z/m_i\Z$ 是环同构。对 $x\equiv a_i\pmod{m_i}$，取 $M_i=M/m_i$，求 $u_iM_i\equiv1\pmod{m_i}$，则
+\[
+x\equiv\sum_i a_i u_i M_i\pmod M.
+\]
+$\varphi(m)=|(\Z/m\Z)^\times|$ 计算模 $m$ 的互素剩余类数。由上述同构知 $(a,b)=1$ 时 $\varphi(ab)=\varphi(a)\varphi(b)$。素数幂满足 $\varphi(p^k)=p^{k-1}(p-1)$。在单位群中用 Lagrange 定理即得 $(a,m)=1$ 时 $a^{\varphi(m)}\equiv1\pmod m$。令 $m=p$ 为素数并另验 $p\mid a$ 的情形，得到 $a^p\equiv a\pmod p$。
+\end{document}

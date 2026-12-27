@@ -1,5 +1,13 @@
 # 近世代数（含 H）
 
+<details class="course-materials">
+<summary>课程资料（2 篇）</summary>
+
+- [群的自同构群](/materials/automorphism-groups)
+- [小阶群的分类](/materials/small-group-classification)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期近世代数期中试卷 | [试题](/math/abstract-algebra/2026-spring-midterm) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/abstract-algebra/pdf/2026-spring-midterm.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/abstract-algebra/latex/2026-spring-midterm/2026-spring-midterm.tex) |

@@ -1,0 +1,540 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{高等实分析课堂笔记　测度与函数的精细性质}
+
+2016 年秋季，殷浩授课。据课堂手稿节编，沿用讲课次序，长证明保留关键步骤。手稿主要参考 Evans 与 Gariepy 的《测度论与函数的精细性质》。本文用 $\mathcal L^n$ 表示 Lebesgue 测度，$|A|$ 表示相应的体积，$B(x,r)$ 表示球。涉及闭球覆盖时约定取闭球。
+
+% 第 1–3 页
+\section*{第一章　一般测度论}
+\subsection*{1.1　可测性与生成类}
+本课先在 $X$ 的所有子集上定义测度。因此这里的起点是外测度，即 $\mu(\varnothing)=0$，且
+$A\subset\bigcup_j A_j$ 时 $\mu(A)\le\sum_j\mu(A_j)$。若对每个 $B\subset X$ 都有
+\[
+ \mu(B)=\mu(B\cap A)+\mu(B\setminus A),
+\]
+则称 $A$ 为 $\mu$ 可测集。若 Borel 集均可测，称 $\mu$ 为 Borel 测度。限制测度记为 $(\mu\lfloor C)(A)=\mu(C\cap A)$。
+
+\textbf{如何从矩形推广到 Borel 集？}
+非空集合族 $\mathcal P$ 对有限交封闭称为 $\pi$ 系。集合族 $\mathcal D$ 若含 $X$，对有包含关系的两集合之差及递增可数并封闭，称为 $\lambda$ 系。若 $\mathcal P\subset\mathcal D$，则 $\sigma(\mathcal P)\subset\mathcal D$。
+
+证明时取包含 $\mathcal P$ 的最小 $\lambda$ 系 $\mathcal S$。固定 $A\in\mathcal P$，集合族
+$\{B\in\mathcal S:A\cap B\in\mathcal S\}$ 是包含 $\mathcal P$ 的 $\lambda$ 系，因而等于 $\mathcal S$。再固定 $B\in\mathcal S$，对 $A$ 重复同一论证，知 $\mathcal S$ 对交封闭。兼有两种封闭性即为 $\sigma$ 代数。
+
+例如两个有限 Borel 测度在所有闭矩形上相等，则通过递增矩形穷竭全空间先得总质量相等。两测度取值相等的 Borel 集构成 $\lambda$ 系，故两测度在所有 Borel 集上相等。局部有限时先限制在大闭矩形内，以免在取差时出现 $\infty-\infty$。
+
+% 第 4–9 页
+\subsection*{1.2　正则性和 Radon 测度}
+若每个 $A$ 都有可测外包 $B\supset A$，使 $\mu(A)=\mu(B)$，称 $\mu$ 正则。若 $\mu$ 是 Borel 测度且可取 $B$ 为 Borel 集，称 Borel 正则。$\R^n$ 上在紧集上有限的 Borel 正则测度称为 Radon 测度。例有点质量 $\delta_a$ 以及 $f\mathcal L^n$，其中 $f\ge0$ 且局部可积。
+
+\textbf{正则性带来的递增连续性。}
+设 $A_k\uparrow A$，即使 $A_k$ 未必可测，也能对每个 $A_k$ 取等测的可测外包 $C_k$。令 $B_k=\bigcap_{j\ge k}C_j$，则
+$A_k\subset B_k\subset C_k$ 且 $B_k$ 递增。于是
+$\mu(A)\le\mu(\bigcup_k B_k)=\lim_k\mu(A_k)\le\mu(A)$。
+
+若 $\mu$ 为 Borel 正则测度，$A$ 可测且 $\mu(A)<\infty$，则 $\mu\lfloor A$ 是 Radon 测度。事实上，可用与 $A$ 相差零测集的 Borel 集 $B$ 代替 $A$。对任意 $C$ 取 $C\cap B$ 的等测 Borel 外包 $D$，则 $D\cup B^c$ 是 $C$ 在限制测度下的等测 Borel 外包。
+
+\textbf{开集外逼近和紧集内逼近。}
+若 $\mu$ 为 Radon 测度，则
+\[
+ \mu(A)=\inf_{\substack{U\supset A\\U\text{ 开}}}\mu(U),\qquad
+ \mu(E)=\sup_{\substack{K\subset E\\K\text{ 紧}}}\mu(K)
+ \quad(E\text{ 可测}).
+\]
+先在有限 Borel 测度下考虑可从内部用闭集逼近、从外部用开集逼近的集合族。开集是递增闭集之并。取补集交换内外逼近。对可数并，外逼近将误差分为 $\eps 2^{-j}$，内逼近先取有限并，再取有限个闭集之并。故所有 Borel 集都有此性质。局部有限时分球处理，任意集的外逼近用 Borel 正则性，可测集的内逼近再与大闭球相交。
+
+\textbf{Carathéodory 判据。} 若外测度对任意满足 $\operatorname{dist}(A,B)>0$ 的集合都有 $\mu(A\cup B)=\mu(A)+\mu(B)$，则它是 Borel 测度。后面用此判据处理 Hausdorff 测度。
+
+% 第 9–11 页
+\subsection*{1.3–1.4　可测函数的连续逼近}
+非负可测函数可写成非负简单函数的递增极限。若 $\mu$ 为 Borel 正则测度，$A$ 可测且 $\mu(A)<\infty$，$f:A\to\R^m$ 可测，则给定 $\eps>0$，存在紧集 $K\subset A$，使 $\mu(A\setminus K)<\eps$ 且 $f|_K$ 连续。这是 Lusin 定理。
+
+对每个 $i$，将值域分成直径不超过 $2^{-i}$ 的可数个 Borel 集，在各原像上选代表值，得一致逼近 $f$ 的可数值函数 $f_i$。在原像中选有限个互不相交的紧集，使其并 $K_i$ 遗漏的测度小于 $\eps 2^{-i}$。在 $K_i$ 上 $f_i$ 连续。取 $K=\bigcap_iK_i$ 即可。若需要全空间连续函数，可再按分量使用 Tietze 延拓定理。
+
+% 第 11–15 页
+\subsection*{1.5　Vitali 覆盖与五倍球}
+记 $\widehat B=B(x,5r)$。若闭球族 $\mathcal F$ 的直径有统一上界 $D$，半径都为正，则可选出可数个两两不交的球组成 $\mathcal G$，使
+$\bigcup_{B\in\mathcal F}B\subset\bigcup_{B\in\mathcal G}\widehat B$。
+
+将球按 $2^{-j}D<\operatorname{diam}B\le2^{1-j}D$ 分层。从大到小，在每层与已选球不相交的球中取极大不交族。每个未选球 $B$ 都与某个已选球 $B'$ 相交，且 $r(B')\ge r(B)/2$，故 $B\subset\widehat B'$。所选的球内部互不相交，每个内部都含有有理点，因而可数。
+
+若每个 $x\in A$ 都能落在任意小的候选球中，称为细覆盖。从所选族中删去有限个球后，$A$ 中未被这有限个闭球覆盖的点仍被余下球的五倍球覆盖。因为该点到有限个闭球的距离为正，可先选一个小到避开它们的候选球。
+
+\textbf{用不交闭球填充开集。}
+设 $|U|<\infty$，取 $U$ 内直径小于 $\delta$ 的闭球。五倍球覆盖给出
+$|U|\le5^n\sum_{B\in\mathcal G}|B|$。故可先选有限个不交闭球，使遗漏体积至多为 $\theta |U|$，其中 $1-5^{-n}<\theta<1$。余集仍开，重复此步，遗漏体积趋于零。这里用到了 $|\widehat B|=5^n|B|$。一般 Radon 测度没有这样的等式。
+
+% 第 15–23 页
+\subsection*{Besicovitch 覆盖定理}
+设 $\mathcal F$ 为半径有界的非退化闭球族，$A$ 是球心集合。存在只依赖于 $n$ 的 $N$ 和 $N$ 组可数子族，组内两两不交，所有这些球覆盖 $A$。这里覆盖的是球心。
+
+\textbf{选球。} 先设 $A$ 有界。每步选取球心尚未被覆盖、半径大于剩余半径上确界的 $3/4$ 的球 $B_j=B(a_j,r_j)$。若 $i<j$，则
+$r_j\le4r_i/3$ 且 $|a_i-a_j|>r_i$。于是缩小到三分之一的球两两不交。若取球无穷次，体积估计给出 $r_j\to0$，不可能始终漏掉某个有候选球的球心。
+
+\textbf{分组。} 对固定 $B_k$，考察与它相交并且比它先选出的球。对其中半径不超过 $100r_k$ 的球，将半径缩小到原来的三分之一后，半径仍至少为 $r_k/4$，且都在一个半径为常数倍 $r_k$ 的球内，故个数一致有界。对余下的球，球心到 $a_k$ 的距离在 $r_i$ 与 $r_i+r_k$ 之间。由上述分离条件和余弦定理，从 $a_k$ 指向这些球心的方向有统一的正角度间隔。单位球面上这样的方向数有上界。按顺序将每个球放入与其不相交的第一组即可。无界情形可先将球心按固定大小的立方体分块，再把相距足够远的块归为一类。
+
+\textbf{推论。}
+若 $\mu(A)<\infty$，$A$ 为 Borel 集，每个点均有以它为中心的任意小候选闭球，则可从任意包含 $A$ 的开集内选出可数个两两不交的候选球，覆盖 $\mu$ 几乎所有的 $A$。每轮至少有一组覆盖当前剩余质量的 $1/N$，截成有限组后仍能覆盖 $1/(2N)$。删去有限个已选闭球，继续迭代。
+
+% 第 21–29 页
+\subsection*{1.6　测度微分与 Lebesgue 分解}
+给定 Radon 测度 $\mu,\nu$，在 $\supp\mu$ 上定义
+\[
+ \underline D_\mu\nu(x)=\liminf_{r\downarrow0}\frac{\nu(B(x,r))}{\mu(B(x,r))},
+ \qquad
+ \overline D_\mu\nu(x)=\limsup_{r\downarrow0}\frac{\nu(B(x,r))}{\mu(B(x,r))}.
+\]
+若上下极限相同且有限，记其值为 $D_\mu\nu(x)$。固定半径时闭球测度关于球心上半连续。再由闭球测度对从大到小趋近的半径连续，可将上述极限限制在有理半径上，因而相应函数可测。
+
+\textbf{比较引理。} 对 Borel 集 $E\subset\supp\mu$，若其上 $\underline D_\mu\nu\le a$，则 $\nu(E)\le a\mu(E)$。若其上 $\overline D_\mu\nu\ge b$，则 $\nu(E)\ge b\mu(E)$。例如第一条，先限于有界集，取开集 $U\supset E$。对每个 $x\in E$ 可选任意小的闭球 $B\subset U$，满足 $\nu(B)\le(a+\eps)\mu(B)$。用上面的推论针对 $\nu$ 选不交球，得 $\nu(E)\le(a+\eps)\mu(U)$。用外正则性并令 $\eps\downarrow0$。第二条改为针对 $\mu$ 选球。
+
+在 $\{\underline D_\mu\nu<a<b<\overline D_\mu\nu\}$ 上同时应用两条不等式，得该集 $\mu$ 零测。取可数个有理数对，知上下导数几乎处处相等。由第二条令 $b\to\infty$，又知导数几乎处处有限。
+
+若 $\nu\ll\mu$，则按导数落在 $[t^j,t^{j+1})$ 中分层，$t>1$，在每层使用比较引理，求和后令 $t\downarrow1$，得到
+$\nu(E)=\int_E D_\mu\nu\dd\mu$。一般地，
+\[
+ \nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}},\qquad
+ \nu_{\mathrm{ac}}=(D_\mu\nu)\mu,\qquad \nu_{\mathrm{s}}\perp\mu .
+\]
+在有限测度情形，取使 $\nu$ 质量达到上确界的 $\mu$ 零测集，可由逼近上确界的可数列取并得到。把 $\nu$ 限制在该集上得奇异部分，余下部分必绝对连续。奇异部分在支撑它的零测集之外的导数几乎处处为零，仍由比较引理得到。
+
+% 第 27–30 页
+\subsection*{1.7　Lebesgue 点与近似连续性}
+记 $f_{x,r}=\mu(B(x,r))^{-1}\int_{B(x,r)} f\dd\mu$。对 $f\in L^1_{\mathrm{loc}}(\mu)$，分别微分 $f^+\mu$ 和 $f^-\mu$，得 $f_{x,r}\to f(x)$ 几乎处处。若 $f\in L^p_{\mathrm{loc}}(\mu)$，$1\le p<\infty$，还有
+\[
+ \lim_{r\downarrow0}\frac1{\mu(B(x,r))}
+ \int_{B(x,r)} |f(y)-f(x)|^p\dd\mu(y)=0
+ \quad\text{在 }\mu\text{ 几乎处处成立}.
+\]
+先对所有有理数 $q$ 同时微分 $|f-q|^p$，再固定 $x$，取 $q\to f(x)$，用三角不等式即可。若极限存在，球平均的极限称为精确代表 $f^*(x)$。
+
+在 Lebesgue 测度下，$f$ 在 $x$ 的近似极限为 $a$ 指对每个 $\eps>0$，
+$|B(x,r)\cap\{|f-a|>\eps\}|/|B(x,r)|\to0$。近似极限等于 $f(x)$ 时称近似连续。可测有限值函数几乎处处近似连续。由 Lusin 定理取可数个紧集，覆盖几乎全空间，且函数在各紧集上连续。在这些紧集的密度点，例外部分所占比例趋于零。
+
+% 第 30–34 页
+\subsection*{1.8　Riesz 表示定理}
+设 $L:C_c(\R^n)\to\R$ 线性，且 $f\ge0$ 时 $Lf\ge0$。存在唯一 Radon 测度 $\mu$ 使 $Lf=\int f\dd\mu$。构造从开集开始。对开集 $U$ 记 $f\prec U$ 表示 $0\le f\le1$，$f$ 连续且有紧支撑包含在 $U$ 内。定义
+\[
+ \mu(U)=\sup_{f\prec U}Lf,\qquad
+ \mu(E)=\inf_{U\supset E,\ U\text{ 开}}\mu(U).
+\]
+若 $U=\bigcup_j U_j$，每个 $f\prec U$ 的支撑有有限子覆盖。在支撑附近取从属于子覆盖的单位分解 $\{\psi_j\}$，则 $Lf=\sum_jL(f\psi_j)\le\sum_j\mu(U_j)$。取上确界及开集外包便得可数次可加性。距离为正的两个集合可以取互不相交的开邻域，两个支撑函数相加仍不超过 $1$，故可用 Carathéodory 判据。对紧集 $K$，选取在其邻域等于 $1$ 的非负紧支撑函数 $\phi$，得 $\mu(K)\le L\phi<\infty$。
+
+最后取非负 $f\in C_c$，令 $K_0=\supp f$，$K_j=\{f\ge j/N\}$，将 $f$ 分层为 $f_j=\min(1/N,(f-(j-1)/N)^+)$ 之和。因
+$\mathbf{1}_{K_j}/N\le f_j\le\mathbf{1}_{K_{j-1}}/N$，每个积分都夹在相应的上下和之间。对 $Lf_j$ 也有同样的估计。上界取 $K_{j-1}$ 的任意开邻域，下界用开集 $\{Nf_j>1-\eps\}\supset K_j$。两和之差至多为 $\mu(K_0)/N$，令 $N\to\infty$ 即得表示。
+
+% 第 34–38 页
+\subsection*{向量泛函与全变差}
+对一般线性泛函，假定在每个固定紧集支撑、上确界范数不超过 $1$ 的函数族上一致有界。标量情形先对 $f\ge0$ 取
+$L^+f=\sup_{0\le g\le f}Lg$。若 $0\le g\le f_1+f_2$，令 $g_1=\min(g,f_1)$，$g_2=g-g_1$，得到 $L^+(f_1+f_2)\le L^+f_1+L^+f_2$。反向由分别逼近上确界得到。将 $L^+$ 线性延拓，并令 $L^-=L^+-L$，就得到两个正泛函之差。
+
+对 $C_c(\R^n;\R^m)$ 上的泛函逐分量表示。开集上定义全变差
+\[
+ \mu(U)=\sup\{L\phi:\phi\in C_c(U;\R^m),\ |\phi|\le1\}.
+\]
+各分量测度对 $\mu$ 绝对连续。取 Radon–Nikodym 导数得到
+$L\phi=\int\phi\cdot\sigma\dd\mu$。由全变差定义可知 $|\sigma|=1$ 几乎处处。关键是对有界开集用 Lusin 定理和连续延拓，将 $\sigma/|\sigma|$ 在 $|\sigma|>0$ 处用模不超过 $1$ 的紧支撑连续函数作积分逼近，故 $\mu(U)=\int_U|\sigma|\dd\mu$。这一表示将在 BV 函数中再次使用。
+
+% 第 39–46 页
+\subsection*{1.9　测度与函数的弱收敛}
+本节以所有 $f\in C_c(\R^n)$ 检验 Radon 测度，即
+$\mu_j\rightharpoonup\mu$ 表示 $\int f\dd\mu_j\to\int f\dd\mu$。例如 $\delta_{1/j}\rightharpoonup\delta_0$，但在 $(0,1)$ 上质量不收敛到极限测度的质量。对正测度有等价条件
+\[
+ \limsup_j\mu_j(K)\le\mu(K)\quad(K\text{ 紧}),\qquad
+ \liminf_j\mu_j(U)\ge\mu(U)\quad(U\text{ 开}).
+\]
+前向用连续截断函数逼近。反向先看有界 Borel 集 $B$ 且 $\mu(\partial B)=0$，用内部和闭包夹逼得 $\mu_j(B)\to\mu(B)$。再对非负紧支撑连续函数分层，选分割使各正水平集的等值面为零测集。此种选取可行，因为正测度的等值面至多可数。
+
+若每个紧集 $K$ 上均有 $\sup_j\mu_j(K)<\infty$，则存在弱收敛子列。在每个固定闭球内取可数个一致稠密的紧支撑测试函数，作对角线抽取。局部质量界使极限可延拓为 $C_c$ 上的正线性泛函，Riesz 表示定理再给出极限测度。
+
+\textbf{由测度紧性到函数紧性。}
+若 $1<p<\infty$ 且 $\|f_j\|_p\le M$，先对非负 $f_j$ 取 $\mu_j=f_j\mathcal L^n$。由 Hölder 不等式，$\mu_j(K)\le M|K|^{1-1/p}$，故可取弱收敛子列。对开集使用下极限不等式，知 $\mu(U)\le M|U|^{1-1/p}$，于是 $\mu\ll\mathcal L^n$。由
+$|\int\phi\dd\mu|\le M\|\phi\|_{p/(p-1)}$ 知密度 $f\in L^p$，再由稠密性可将测试函数推广到所有 $L^{p/(p-1)}$ 函数。一般情形对正负部分分别取子列。
+
+当 $p=1$ 时，$f_j=j\mathbf{1}_{(0,1/j)}$ 在 $L^1$ 中有界，对应测度却集中到 $\delta_0$。在有界开集 $U$ 上若另有一致可积性
+$\lim_{M\to\infty}\sup_j\int_{\{|f_j|>M\}}|f_j|\dd x=0$，就可以取 $L^1$ 弱收敛子列。将函数以零延拓到全空间，利用
+$\int_E|f_j|\dd x\le M|E|+\int_{\{|f_j|>M\}}|f_j|\dd x$
+排除集中。对有界可测测试函数，在小测度集外以连续函数一致逼近，小测度集上的误差由一致可积性控制。
+
+% 第 47–50 页
+\section*{第二章　Hausdorff 测度}
+\subsection*{2.1　尺度与维数}
+设 $\alpha(s)=\pi^{s/2}/\Gamma(1+s/2)$。对 $s>0$ 定义
+\[
+ \mathcal H^s_\delta(A)=\inf\left\{
+   \sum_j\alpha(s)\left(\frac{\operatorname{diam}C_j}{2}\right)^s:
+   A\subset\bigcup_j C_j,\ \operatorname{diam}C_j\le\delta
+ \right\},\qquad
+ \mathcal H^s(A)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(A).
+\]
+$s=0$ 时每个非空覆盖集计 $1$，于是 $\mathcal H^0$ 是计数测度。当 $\delta$ 小于两集合的距离时，没有覆盖集能同时碰到它们。由此得 Borel 可测性。覆盖集换成闭包不改变直径，在尺度 $1/k$ 选取总费用距离下确界小于 $1/k$ 的闭集覆盖，再对各次覆盖的并取交，即得等测 Borel 外包。
+
+$\mathcal H^s$ 在等距变换下不变，$\mathcal H^s(\lambda A)=\lambda^s\mathcal H^s(A)$，$\lambda>0$。若 $t>s$，则
+\[
+ \mathcal H_\delta^t(A)\le
+ \frac{\alpha(t)}{\alpha(s)}(\delta/2)^{t-s}\mathcal H_\delta^s(A).
+\]
+故 $\mathcal H^s(A)<\infty$ 推出 $\mathcal H^t(A)=0$。定义
+$\dim_H A=\inf\{t\ge0:\mathcal H^t(A)=0\}$。例如三分 Cantor 集每次长度缩为三分之一而段数加倍，相应的临界指数满足 $2\cdot3^{-s}=1$，即 $s=\log 2/\log 3$。覆盖立方体的小网格还说明 $s>n$ 时 $\mathcal H^s(\R^n)=0$。
+
+% 第 51–53 页
+\subsection*{2.2　等直径不等式}
+在 $\R^n$ 中，$\mathcal L^n(A)\le\alpha(n)(\operatorname{diam}A/2)^n$。证明可先取有界集的闭包，再沿各坐标轴依次作 Steiner 对称化。固定垂直于坐标轴的超平面上的点，将过该点且平行于该轴的截面换为以该点为中心、长度相同的区间。Fubini 定理保证总体积不变。
+
+比较两条平行截线上的部分。若其长度为 $a,b$，则原来两个截面中点对之间轴向距离的上确界至少为 $(a+b)/2$，因为两个极端方向的距离之和至少为 $a+b$。对称化后上确界恰为 $(a+b)/2$，故直径不增。依次作 $n$ 次对称化后保留了先前的坐标对称性，得到中心对称集，包含在以原点为中心、半径为原直径一半的球中。
+
+将此不等式用于任意覆盖得 $\mathcal L^n(A)\le\mathcal H^n(A)$。反过来，在开集内用任意小的不交闭球填充到 Lebesgue 零测余集。余集可用总体积任意小的小立方体覆盖，立方体的直径费用至多为其体积的固定倍数。再用开集外逼近，得 $\mathcal H^n=\mathcal L^n$。
+
+% 第 54–58 页
+\subsection*{2.3　密度与 Lipschitz 映射}
+设 $0<s<n$，$E$ 为 $\mathcal H^s$ 可测集且 $\mathcal H^s(E)<\infty$。记
+\[
+ \Theta^*(E,x)=\limsup_{r\downarrow0}
+ \frac{\mathcal H^s(E\cap B(x,r))}{\alpha(s)r^s}.
+\]
+则在 $E$ 外 $\mathcal H^s$ 几乎处处上密度为零，在 $E$ 内几乎处处有 $2^{-s}\le\Theta^*(E,x)\le1$。这里取上极限，一般不能直接写成极限。
+
+例如对 $E$ 外上密度大于 $t>0$ 的集合，取紧集 $K\subset E$，使 $\mathcal H^s(E\setminus K)<\eps$。每个相关点有任意小的球避开 $K$，且球内 $E$ 的测度超过 $t\alpha(s)r^s$。选不交球使五倍球覆盖，可知此集合的 $\mathcal H^s$ 测度至多 $5^s\eps/t$。对 $E$ 内的上界，则以 $\mathcal H^s\lfloor E$ 选不交球覆盖到零测余集，免去五倍因子。下界中的 $2^{-s}$ 来自将直径为 $d$ 的覆盖集放进以其某一点为心、半径 $d$ 的球。
+
+若 $f$ 为 Lipschitz 映射，则
+$\mathcal H^s(f(A))\le(\operatorname{Lip}f)^s\mathcal H^s(A)$，因为覆盖集直径至多放大 $\operatorname{Lip}f$ 倍。若 $f:A\subset\R^n\to\R^m$ 为 Lipschitz 函数，其图像与 $A$ 双 Lipschitz 等价，维数相同，逆映射即坐标投影。
+
+\textbf{积分密度的例外集。} 若 $h\in L^1_{\mathrm{loc}}(\R^n)$，$0<s<n$，则
+\[
+ \mathcal H^s\left(\left\{x:\limsup_{r\downarrow0}
+             r^{-s}\int_{B(x,r)}|h|\dd y>0\right\}\right)=0.
+\]
+由 Lebesgue 微分定理，此例外集先是体积零集。局部化后把它装进 $\int_U|h|$ 任意小的开集，固定上极限下界 $t>0$，选取满足 $\int_B|h|>tr^s$ 的任意小的球。五倍球覆盖给出总费用至多为 $C_s t^{-1}\int_U|h|$，即得结论。
+
+% 第 59–62 页
+\section*{第三章　面积与余面积公式}
+\subsection*{3.1　Lipschitz 延拓和 Rademacher 定理}
+若 $f:A\subset\R^n\to\R$ 为 $L$-Lipschitz 函数，$A\ne\varnothing$，定义
+$\bar f(x)=\inf_{a\in A}(f(a)+L|x-a|)$。在 $A$ 上取 $a=x$ 给出一个方向的不等式，另一个方向由 Lipschitz 性得到。每项关于 $x$ 的 Lipschitz 常数都是 $L$，故下确界也有此性质。对 $\R^m$ 值映射逐分量做，得到常数至多为 $\sqrt mL$ 的延拓。
+
+\textbf{Rademacher 定理。} 局部 Lipschitz 映射几乎处处可微。按分量只需证标量情形。对任意固定单位向量 $v$，函数在平行于 $v$ 的直线上局部绝对连续，由 Fubini 定理得方向导数 $D_v f$ 几乎处处存在。对 $\phi\in C_c^\infty$ 将差商从 $f$ 移到 $\phi$，得
+\[
+ \int D_vf\,\phi\dd x=-\int f\, D_v\phi\dd x
+                    =\int (Df\cdot v)\phi\dd x .
+\]
+这里 $Df$ 先指坐标方向的偏导数组。故 $D_v f=Df\cdot v$ 几乎处处。但是每个方向的例外集可能不同。
+
+在单位球面取可数稠密方向，删去这些方向的例外集。对剩下的点 $x$ 考察
+$Q(v,t)=(f(x+tv)-f(x))/t-Df(x)\cdot v$。则
+$|Q(v,t)-Q(w,t)|\le(L+|Df(x)|)|v-w|$，常数与 $t$ 无关。因此先取球面的有限细网，再令 $t\to0$，得到 $Q(v,t)$ 关于单位方向一致趋于零。这正是全微分的要求。
+
+\textbf{零水平集。} 若 $Z=\{f=0\}$，则 $Df=0$ 在 $Z$ 上几乎处处成立。否则在 $Z$ 的一个可微且为密度点的点 $x$，可找一锥形方向使线性主项严格大于常数乘 $|y-x|$，于是一个具有固定体积比例的锥段避开 $Z$，与密度为一矛盾。
+
+% 第 63–69 页
+\subsection*{3.2　矩形矩阵的 Jacobian}
+对线性映射 $T:\R^n\to\R^m$，记
+\[
+ J(T)=\begin{cases}
+  \sqrt{\det(T^TT)},&n\le m,\\
+  \sqrt{\det(TT^T)},&n\ge m.
+ \end{cases}
+\]
+它是 $\min(n,m)$ 个奇异值之积。方阵时就是 $|\det T|$。对 Lipschitz 映射定义 $Jf(x)=J(Df(x))$，不可微点的取值不影响积分。若 $n\le m$，对线性 $T$ 有 $\mathcal H^n(T(A))=J(T)|A|$。秩不足时像在低维子空间内。满秩时作极分解 $T=OS$，等距嵌入 $O$ 不改变 $\mathcal H^n$，而正定矩阵 $S$ 使体积乘以 $\det S$。
+
+\subsection*{3.3　面积公式}
+设 $f:\R^n\to\R^m$ 为 Lipschitz 映射，$n\le m$。对 Lebesgue 可测集 $A$，
+\[
+ \int_A Jf(x)\dd x=\int_{\R^m}\mathcal H^0(A\cap f^{-1}(y))\dd\mathcal H^n(y).
+\]
+右端按原像点数计重。例如同一条曲线走两次，左边参数积分也算两次。
+
+\textbf{可测性与初步上界。} 可测集可分解为可数个紧集和一个零测余集，紧集的像紧，而余集的像 $\mathcal H^n$ 零测。将 $\R^n$ 分成半开二进方块 $Q$。网格加细时，
+$\sum_Q\mathbf{1}_{f(A\cap Q)}(y)$ 单调增加到原像点数，因为有限多个不同点最终分属不同小块。积分并应用 Lipschitz 估计，右边至多为 $(\operatorname{Lip}f)^n|A|$。这也处理了不可微点。
+
+% 第 67–72 页
+\textbf{满秩部分的局部比较。}
+固定 $t>1$。在可微且 $Jf>0$ 的部分按导数近似值及线性近似成立的半径做可数分块。每块 $E$ 有正定矩阵 $S$，使
+\[
+ t^{-1}|S(x-y)|\le |f(x)-f(y)|\le t|S(x-y)|,\qquad
+ t^{-n}\det S\le Jf(x)\le t^n\det S .
+\]
+具体地，对 $(Df^TDf)^{1/2}$ 选可数稠密的正定近似矩阵，误差相对于最小奇异值充分小。再限制微分余项在半径 $1/j$ 内受控，将各组切成直径小于 $1/j$ 的小块，最后逐次去掉重叠部分。
+
+每块上 $f$ 单射，且 $f\circ S^{-1}$ 与逆映射的 Lipschitz 常数都至多为 $t$。因此 $\mathcal H^n(f(E))$ 与 $\int_EJf$ 都介于 $t^{-n}(\det S)|E|$ 和 $t^n(\det S)|E|$ 之间，任一量至多为另一量的 $t^{2n}$ 倍。
+
+\textbf{手稿订正。} 每块 $E$ 随 $t$ 变化。在单块上直接令 $t\downarrow1$ 并不能证明等式。应先对不交分块求和，右侧利用原像点数的可加性。这样两边才都对应同一个固定集合，最后令 $t\downarrow1$。
+
+\textbf{秩不足的部分。} 先设 $A$ 有界且其上 $Jf=0$。令
+$g_\eps(x)=(f(x),\eps x)$，则 $g_\eps$ 单射，且
+\[
+ Jg_\eps=\sqrt{\det(Df^TDf+\eps^2 I_n)} .
+\]
+至少有一个原奇异值为零，故 $0<Jg_\eps\le C\eps$。依满秩部分和坐标投影的 Lipschitz 性，
+$\mathcal H^n(f(A))\le\mathcal H^n(g_\eps(A))=\int_A Jg_\eps\dd x\le C\eps |A|$。
+令 $\eps\downarrow0$，便知原像计数函数只可能在零测集上非零。无界情形分球处理。
+
+\textbf{应用。} 若 $g$ 为单射的曲面参数化，记 $G_{ij}=\partial_i g\cdot\partial_j g$，则 $\mathcal H^n(g(A))=\int_A\sqrt{\det G}\dd x$。对标量函数图像 $g(x)=(x,h(x))$，面积元化为 $\sqrt{1+|Dh|^2}\dd x$。
+
+% 第 73–83 页
+\subsection*{3.4　余面积公式}
+设 $n\ge m$，$f:\R^n\to\R^m$ Lipschitz。对可测集 $A$，
+\[
+ \int_A Jf(x)\dd x=
+ \int_{\R^m}\mathcal H^{n-m}(A\cap f^{-1}(y))\dd y .
+\]
+面积公式计算同一像点的原像个数，这里计算各纤维的 $n-m$ 维测度。当 $f$ 是坐标投影时，该公式就是 Fubini 定理。一般满秩线性映射经正交变换可化为投影与可逆线性变换的复合，因子恰为 $Jf$。
+
+\textbf{切片测度的可测性。}
+先设 $A$ 紧。固定有限个开集，若其并覆盖 $A\cap f^{-1}(y)$，则也覆盖附近各点的相应切片。否则取反例序列，由紧性抽取收敛子列，就有切片中一点落在开覆盖之外。因此可用直径和总费用受限的有限开覆盖，写出切片测度的可测子水平集。一般可测集由紧集逼近。零测余集用以下覆盖估计处理。
+
+\textbf{初步估计。}
+用小球 $B_j$ 覆盖 $A$，则对固定 $y$，仅需保留 $y\in f(B_j)$ 的球。积分时 $B_j$ 的贡献至多为
+$C(\operatorname{diam}B_j)^{n-m}|f(B_j)|\le C(\operatorname{Lip}f)^m(\operatorname{diam}B_j)^n$。
+让覆盖直径趋于零并用 Fatou 引理，得
+\[
+ \int_{\R^m}\mathcal H^{n-m}(A\cap f^{-1}(y))\dd y
+ \le C_{n,m}(\operatorname{Lip}f)^m |A|.
+\]
+
+\textbf{满秩时补足坐标。}
+在 $Df$ 的某个 $m$ 阶子式非零的部分，重排变量并令
+$h(x)=(f(x),x_{m+1},\ldots,x_n)$，则 $Dh$ 可逆，且 $f=P\circ h$，其中 $P$ 是前 $m$ 个坐标的投影。沿用面积公式中的可数分块，将每块上 $h$ 与一个可逆线性变换 $S$ 相比较。变换 $S^{-1}\circ h$ 及其逆映射在该块上均可取 Lipschitz 常数至多为 $t>1$。为此在线性近似时直接逼近 $Dh$，并以 $S^{-1}$ 的范数控制误差。
+
+把每个切片用此变换送至线性映射 $PS$ 的切片，$n-m$ 维测度的变化在 $t^{\pm(n-m)}$ 之间。对 $PS$ 使用线性公式，再比较 $Jf=J(PDh)$ 和 $J(PS)$。最后对各块求和并令 $t\downarrow1$。
+
+\textbf{秩不足时增加变量。}
+在有界的退化集 $A$ 上，令 $Q=(0,1)^m$，$g(x,z)=f(x)+\eps z$。此映射满秩，
+$Jg=\sqrt{\det(DfDf^T+\eps^2 I_m)}\le C\eps$。
+将满秩公式用于 $A\times Q$，所得纤维为 $n$ 维。再按 $z$ 投影切片，覆盖估计给出
+\[
+ \begin{aligned}
+ &\int_Q\int_{\R^m}\mathcal H^{n-m}(A\cap f^{-1}(y-\eps z))\dd y\dd z\\
+ &\qquad\le C\int_{\R^m}\mathcal H^n((A\times Q)\cap g^{-1}(y))\dd y
+ \le C'\eps |A|.
+ \end{aligned}
+\]
+这里对 $n$ 维纤维的投影估计直接用小直径集合覆盖，右端费用按 $\mathcal H^n$ 计算。左端由平移不变性与 $|Q|=1$，恰为原切片积分，令 $\eps\downarrow0$ 即得零。
+
+% 第 84–85 页
+\subsection*{换元、极坐标与水平集}
+从示性函数到非负简单函数，再用单调收敛得带权公式
+\[
+ \int_{\R^n}gJf\dd x
+  =\int_{\R^m}\left(\int_{f^{-1}(y)}g\dd\mathcal H^{n-m}\right)\dd y .
+\]
+对 $f(x)=|x|$，有 $|Df|=1$ 几乎处处，因而
+$\int g\dd x=\int_0^\infty\int_{\partial B(0,r)}g\dd\mathcal H^{n-1}\dd r$。
+对一般标量 $f$，若 $|Df|>0$ 几乎处处、$g\in L^1$，以 $g/|Df|$ 作权重，有
+\[
+ \int_{\{f>t\}}g\dd x=\int_t^\infty
+     \left(\int_{\{f=s\}}\frac{g}{|Df|}\dd\mathcal H^{n-1}\right)\dd s .
+\]
+故左端对 $t$ 的导数几乎处处等于相应水平集积分的负值。若 $f(x)=\operatorname{dist}(x,K)$，$K$ 非空紧，则在 $K$ 外几乎处处 $|Df|=1$，可用此式计算距离层的体积。
+
+% 第 86–89 页
+\section*{第四章　Sobolev 函数的逐点性质}
+\subsection*{4.7　容量}
+对 $1\le p<n$，令 $p^*=np/(n-p)$。按手稿记
+\[
+ K^p=\{f\in L^{p^*}(\R^n):Df\in L^p(\R^n;\R^n)\},\qquad
+ \operatorname{Cap}_p(A)=
+ \inf_f\int_{\R^n}|Df|^p\dd x .
+\]
+下确界取遍 $K^p$ 中在 $A$ 的某个开邻域上几乎处处至少为 $1$ 的函数。可以截断使 $0\le f\le1$。对紧集，也可用在紧集上至少为 $1$ 的光滑紧支撑函数作试验。$p=2$ 时可把导体想成保持单位电势的集合，外部电势趋于零，静电能对应梯度平方的积分。
+
+\textbf{截断逼近。}
+取 $\zeta_R$ 在 $B_R$ 上为 $1$、在 $B_{2R}$ 外为零，且 $|D\zeta_R|\le C/R$。则 $\zeta_R f\to f$ 于 $L^{p^*}$，而
+\[
+ \int |D(\zeta_R f)-Df|^p\dd x
+ \le C\int_{\R^n\setminus B_R}|Df|^p\dd x+
+ C\left(\int_{B_{2R}\setminus B_R}|f|^{p^*}\dd x\right)^{p/p^*}\longrightarrow0.
+\]
+第二项用 Hölder 不等式，环域体积贡献的 $R^p$ 正好抵消梯度因子。再磨光即得光滑逼近，同时得到 $\|f\|_{p^*}\le C\|Df\|_p$。
+
+% 第 88–92 页
+\subsection*{最大值运算与容量的性质}
+若 $f,g\in K^p$，则 $\max(f,g)$ 和 $\min(f,g)$ 也在 $K^p$ 中。最大值的梯度在 $\{f>g\}$ 上为 $Df$，在 $\{f\le g\}$ 上为 $Dg$，相等集上两梯度几乎处处相同。故两者的梯度能量之和恰为原来两者能量之和。
+
+若 $0\le f_j\le1$ 且 $\sum_j\int |Df_j|^p\dd x<\infty$，对有限个函数的最大值使用上述法则，再取递增极限，得
+$\int |D(\sup_j f_j)|^p\dd x\le\sum_j\int |Df_j|^p\dd x$。
+这里可用局部积分分部验证极限的弱梯度，由 $(\sum_j|Df_j|^p)^{1/p}$ 控制。故容量满足可数次可加性，但一般不具有 Borel 测度的可加性。还有
+\[
+ \begin{aligned}
+ \operatorname{Cap}_p(A\cup B)+\operatorname{Cap}_p(A\cap B)
+ &\le\operatorname{Cap}_p(A)+\operatorname{Cap}_p(B),\\
+ \operatorname{Cap}_p(\lambda A)&=\lambda^{n-p}\operatorname{Cap}_p(A)
+ \quad(\lambda>0).
+ \end{aligned}
+\]
+第一条对近极小试验函数取最大值与最小值。第二条将试验函数换为 $f(x/\lambda)$，再反向缩放。由球覆盖与 Sobolev 不等式分别得
+\[
+ \operatorname{Cap}_p(A)\le C\mathcal H^{n-p}(A),\qquad
+ |A|^{(n-p)/n}\le C\operatorname{Cap}_p(A).
+\]
+因此容量零集为体积零集。
+
+\textbf{单调极限。}
+设 $1<p<n$。若 $A_j\uparrow A$，则 $\operatorname{Cap}_p(A_j)\uparrow\operatorname{Cap}_p(A)$。当右边待估时，设左边极限有限，取 $f_j$ 的能量至多为 $\operatorname{Cap}_p(A_j)+\eps 2^{-j}$。令 $h_j=\max_{k\le j}f_k$。因 $\min(h_{j-1},f_j)$ 是 $A_{j-1}$ 的试验函数，得
+\[
+ \int |Dh_j|^p\dd x\le\int |Dh_{j-1}|^p\dd x+
+ \operatorname{Cap}_p(A_j)-\operatorname{Cap}_p(A_{j-1})+\eps 2^{-j}.
+\]
+求和后梯度能量一致有界。对 $p>1$ 用弱紧性及下半连续性取极限，即得结论。递减紧集的情形则由开邻域最终包含某一项直接得到。
+
+% 第 93–96 页
+\subsection*{容量和 Hausdorff 测度}
+若 $1<p<n$ 且 $\mathcal H^{n-p}(A)<\infty$，则 $\operatorname{Cap}_p(A)=0$。先看紧集。给定开邻域 $V$，用足够小的球覆盖 $A$，使二倍球包含在 $V$ 内，且半径的 $n-p$ 次幂之和有统一上界。对每个球作截断函数，在原球为 $1$，二倍球外为 $0$，中间线性过渡。取有限子覆盖及截断的最大值，得到 $f$，其梯度能量至多为 $C(\mathcal H^{n-p}(A)+1)$。
+
+在 $f=1$ 的开邻域内重复构造，得一列梯度支撑互不相交的 $f_j$。平均值 $g_N=N^{-1}\sum_{j\le N}f_j$ 仍可容许，而
+$\int|Dg_N|^p\dd x\le CN^{1-p}\to0$。一般情形先作等测 Borel 外包，再利用有限限制测度的紧集内逼近，剩下的 $\mathcal H^{n-p}$ 零测部分也有零容量。
+
+反过来，若 $\operatorname{Cap}_p(A)=0$，则对每个 $s>n-p$ 有 $\mathcal H^s(A)=0$。取非负可容许函数 $f_j$，使 $\|Df_j\|_p\le2^{-j}$。由 Sobolev 不等式 $g=\sum_jf_j\in K^p$。若 $x\in A$，任取有限多个 $f_j$，在 $x$ 的某邻域内它们都至少为 $1$，故球平均 $g_{x,r}\to\infty$。
+
+若对充分小的 $r$ 有 $\int_{B(x,r)}|Dg|^p\dd y\le Mr^s$，则 Poincaré 不等式给出
+\[
+ |g_{x,r/2}-g_{x,r}|\le C M^{1/p}r^{(s+p-n)/p}.
+\]
+沿二进半径求和，右端收敛，与球平均趋于无穷矛盾。对 $n-p<s<n$ 用第二章的积分密度结论，得到 $\mathcal H^s(A)=0$。更大的指数随即得到。
+
+% 第 97–100 页
+\subsection*{4.8　精确代表与拟连续性}
+对 $f\in K^p$，用 $f_{x,r}$ 表示 Lebesgue 球平均。手稿中的关键估计是
+\[
+ \operatorname{Cap}_p\big(\{x: |f|_{x,r}>a\text{ 对某个 }r>0\}\big)
+ \le \frac C{a^p}\int |Df|^p\dd x ,
+\]
+其中 $|f|_{x,r}$ 表示 $|f|$ 的平均。先缩放使 $a=1$。以满足条件的球为候选，用 Besicovitch 定理选有限组组内不交的球。在每个球上用 $(|f|_{x,r}-|f|)^+$ 补足到平均值。由 Poincaré 不等式及球上的 Sobolev 延拓估计，补足函数可延拓到全空间，梯度能量受该球上原能量的常数倍控制。取所有补足函数的上确界并加回 $|f|$。有限重叠性使总能量满足所需估计。这里可以先限制候选半径的上界，再取极限。
+
+称 $f$ 为 $p$ 拟连续的，若对每个 $\eps>0$ 都有开集 $V$ 满足 $\operatorname{Cap}_p(V)<\eps$，且 $f$ 在 $V^c$ 上连续。若 $f\in W^{1,p}(\R^n)$，则有一个容量为零的 Borel 集 $E$，在其外
+\[
+ f^*(x)=\lim_{r\downarrow0} f_{x,r},\qquad
+ \lim_{r\downarrow0}\frac1{|B(x,r)|}\int_{B(x,r)}
+       |f(y)-f^*(x)|^p\dd y=0 ,
+\]
+并且 $f^*$ 拟连续。
+
+证明要点是取光滑逼近 $f_j$，使 $\|D(f_j-f)\|_p^p\le 2^{-j(p+1)}$。由容量估计，存在某个半径使 $|f_j-f|$ 的球平均超过 $2^{-j}$ 的点集 $B_j$ 为开集，且容量至多 $C2^{-j}$。在 $\bigcup_{j\ge k}B_j$ 的补集上，$f_j(x)$ 一致 Cauchy，极限连续，且由球平均比较即知其等于 $f^*(x)$。再由 Poincaré 不等式，
+\[
+ \frac1{|B(x,r)|}\int_{B(x,r)}|f-f_{x,r}|^p\dd y
+ \le Cr^{p-n}\int_{B(x,r)}|Df|^p\dd y .
+\]
+右边上极限为正的集合是 $\mathcal H^{n-p}$ 零测集，因而容量为零，得到第二个极限。
+
+% 第 101–106 页
+\subsection*{沿直线的绝对连续性}
+在一维，$f\in W^{1,p}_{\mathrm{loc}}(\R)$ 当且仅当它几乎处处等于一个局部绝对连续函数 $g$，且 $g'\in L^p_{\mathrm{loc}}$。从弱导数出发，固定 $x_0$，令 $G(x)=\int_{x_0}^x f'(t)\dd t$。差 $f-G$ 的分布导数为零，故几乎处处等于常数。加回常数即为精确代表。反向由一维分部积分得到。
+
+在 $\R^n$ 中写 $x=(t,x')$。若 $f\in W^{1,p}_{\mathrm{loc}}$，则对几乎所有 $x'$，$t\mapsto f^*(t,x')$ 局部绝对连续，且其通常导数几乎处处等于弱偏导 $\partial_1 f(t,x')$。各坐标方向均如此。反过来，若某个代表在几乎所有平行坐标轴的直线上局部绝对连续，且函数及这些偏导数都局部 $p$ 次可积，则逐线分部积分再用 Fubini 定理，便得相应弱导数。
+
+\textbf{为什么能固定同一个精确代表？} 当 $1<p<n$ 时，上节容量零的例外集具有零 $\mathcal H^{n-1}$ 测度，其正交投影仍为零测集。故几乎所有平行线都避开该例外集。在这些线上，用径向磨光核逼近，卷积在每一点都收敛到精确代表。再由 Fubini 定理抽取子列，使函数及一阶偏导在几乎所有这些线的紧区间上分别按 $L^p$ 收敛。一维微积分基本定理遂给出结论。
+
+% 第 107–108 页
+\section*{结尾　有界变差函数与有限周长集}
+设 $U$ 开，$f\in L^1(U)$。若
+\[
+ [f]_{BV(U)}=
+ \sup\left\{\int_U f\operatorname{div}\phi\dd x:
+       \phi\in C_c^1(U;\R^n),\ |\phi|\le1\right\}<\infty ,
+\]
+则 $f\in BV(U)$。与 $W^{1,1}$ 的区别在于分布导数现在可以是向量值 Radon 测度。具体地，泛函 $\phi\mapsto-\int_U f\operatorname{div}\phi\dd x$ 在各紧支撑上按上确界范数有界。用第一章的向量 Riesz 表示定理，存在正测度 $|Df|$ 和 $|Df|$ 几乎处处的单位向量 $\sigma$，使
+\[
+ \int_U f\operatorname{div}\phi\dd x
+     =-\int_U\phi\cdot\sigma\dd|Df|,\qquad
+ Df=\sigma|Df|,\qquad [f]_{BV(U)}=|Df|(U).
+\]
+若 $f=\mathbf{1}_E$，称 $E$ 在 $U$ 内有有限周长，周长为 $|D\mathbf{1}_E|(U)$。令 $\nu_E=-\sigma$，则
+$\int_{E\cap U}\operatorname{div}\phi\dd x=\int_U\phi\cdot\nu_E\dd|D\mathbf{1}_E|$。
+以球为例，通常的散度定理给出 $|D\mathbf{1}_B|=\mathcal H^{n-1}\lfloor\partial B$，$\nu_B$ 即球面外法向。负号来自分布导数的分部积分约定。
+\end{document}

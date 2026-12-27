@@ -1,0 +1,1783 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 2 讲　Fourier 变换与振荡积分}
+
+\setcounter{section}{1}
+\section{\texorpdfstring{$\R^d$}{Rd} 中的 Fourier 变换}
+
+\subsection{Schwartz 空间}
+
+设 $\mu$ 是 $\R^d$ 上的复 Borel 测度，则我们定义
+\[
+  \hat{\mu}(\xi) = \int_{\R^d} \e^{-2\pi\ii x\cdot\xi}\,\mu(\dd x), \qquad \forall \xi \in \R^d
+\]
+为测度 $\mu$ 的 Fourier 变换。显见 $\|\hat{\mu}\|_\infty \le \|\mu\|$（全变差）。
+
+若 $\mu(\dd x) = f(x)\dd x$（$f \in L^1(\R^d)$），则上式变为
+\[
+  \hat{f}(\xi) = \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} f(x)\dd x,
+\]
+这就给出了 $L^1$ 函数的 Fourier 变换。易见 $\mathcal{F} : L^1(\R^d) \to C(\R^d)$。实际上，我们将会证明 Riemann--Lebesgue 引理，得到 $\mathcal{F} : L^1(\R^d) \to C_0(\R^d)$。
+
+% 原笔记编号：Lemma 2.1.1
+\begin{lemma}\label{lem:ha02-fourier-basic}
+设 $\mu$ 如上，定义 $\tau_y \mu(E) := \mu(E - y)$。则：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\widehat{\tau_y \mu}(\xi) = \e^{-2\pi\ii \xi\cdot y} \hat{\mu}(\xi)$，$\forall \xi \in \R^d$。
+  \item 令 $e_\eta(x) = \e^{2\pi\ii x\cdot\eta}$，则 $\widehat{e_\eta \mu}(\xi) = \hat{\mu}(\xi - \eta)$。
+  \item 若 $f, g \in L^1(\R^d)$，则 $f * g$ 对 $\mathrm{a.e.}\, x$ 绝对收敛，$f * g \in L^1(\R^d)$，且 $\widehat{f * g} = \hat{f} \cdot \hat{g}$。\footnote{原手稿陈述中误将 $\hat{f} \cdot \hat{g}$ 笔误写作 $\hat{f} * \hat{g}$，下文证明中已写为 $\hat{f} \cdot \hat{g}$。}
+  \item 若 $f \in L^p$（$1 \le p \le \infty$），$g \in L^1$，则 $f * g \in L^p$，且 $\|f * g\|_p \le \|f\|_p \|g\|_1$。
+  \item 设 $A$ 为 $d \times d$ 实方阵，$\det A \neq 0$，则 $\widehat{f \circ A} = \dfrac{1}{|\det A|} \hat{f} \circ (A^{-1})^{\mathsf{T}}$。特别地，令 $f_\lambda(x) = f(\lambda x)$（$\lambda > 0$），则 $\widehat{f_\lambda}(\xi) = \lambda^{-d} \hat{f}(\xi / \lambda)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item 直接换元得
+  \begin{align*}
+    \widehat{\tau_y \mu}(\xi)
+    &= \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} \dd\mu(x - y)
+     = \int_{\R^d} \e^{-2\pi\ii (x + y)\cdot\xi} \dd\mu(x) \\
+    &= \e^{-2\pi\ii y\cdot\xi} \hat{\mu}(\xi).
+  \end{align*}
+
+  \item 直接计算得
+  \[
+    \widehat{e_\eta \mu}(\xi)
+    = \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} \e^{2\pi\ii x\cdot\eta} \dd\mu(x)
+    = \int_{\R^d} \e^{-2\pi\ii x\cdot(\xi - \eta)} \dd\mu(x)
+    = \hat{\mu}(\xi - \eta).
+  \]
+
+  \item 只需证 $f * g \in L^1$（由此即得 $|(f * g)(x)| < \infty\;\mathrm{a.e.}$）且 $\widehat{f * g} = \hat{f} \cdot \hat{g}$。首先，
+  \begin{align*}
+    \int_{\R^d} |f * g(x)| \dd x
+    &= \int_{\R^d} \left| \int_{\R^d} f(x - y) g(y) \dd y \right| \dd x
+     \le \int_{\R^d} \int_{\R^d} |f(x - y)| \, |g(y)| \dd y \dd x \\
+    &\xlongequal{\text{Tonelli}} \int_{\R^d} |g(y)| \dd y \left( \int_{\R^d} |f(x - y)| \dd x \right)
+     = \|g\|_1 \|f\|_1 < \infty,
+  \end{align*}
+  从而 $|f * g(x)| < \infty\;\mathrm{a.e.}$。进一步，由 Fubini 定理得
+  \begin{align*}
+    \widehat{f * g}(\xi)
+    &= \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} \int_{\R^d} f(x - y) g(y) \dd y \dd x \\
+    &= \int_{\R^d} \int_{\R^d} \e^{-2\pi\ii (x - y)\cdot\xi} f(x - y) \cdot \e^{-2\pi\ii y\cdot\xi} g(y) \dd y \dd x \\
+    &= \int_{\R^d} g(y) \e^{-2\pi\ii y\cdot\xi} \dd y \int_{\R^d} f(x - y) \e^{-2\pi\ii (x - y)\cdot\xi} \dd x \\
+    &= \hat{g}(\xi) \hat{f}(\xi).
+  \end{align*}
+
+  \item 由广义 Minkowski 不等式，
+  \begin{align*}
+    \|f * g\|_p
+    &\le \left\| \int_{\R^d} |f(x - y)| \, |g(y)| \dd y \right\|_{L^p_x} \\
+    &= \left\| \, \|f(x - y) g(y)\|_{L^1_y} \, \right\|_{L^p_x} \\
+    &\overset{\text{广义 Minkowski}}{\le} \left\| \, \|f(x - y) g(y)\|_{L^p_x} \, \right\|_{L^1_y}
+     = \|f\|_p \|g\|_1.
+  \end{align*}
+
+  \item 作变量替换 $y = Ax$（即 $x = A^{-1} y$，$\dd x = \dfrac{\dd y}{|A|}$，其中 $|A| := |\det A|$），得
+  \begin{align*}
+    \widehat{f \circ A}(\xi)
+    &= \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} f(Ax) \dd x
+     \xlongequal{\substack{y = Ax,\; x = A^{-1}y \\ \dd x = \dd y / |A|}}
+     \int_{\R^d} \e^{-2\pi\ii (A^{-1}y)\cdot\xi} f(y) \frac{\dd y}{|A|} \\
+    &= \int_{\R^d} \e^{-2\pi\ii y\cdot (A^{-1})^{\mathsf{T}}\xi} f(y) \frac{\dd y}{|A|}
+     = \frac{1}{|A|} \hat{f}\bigl((A^{-1})^{\mathsf{T}} \xi\bigr). \qedhere
+  \end{align*}
+\end{enumerate}
+\end{proof}
+
+下面我们希望证明 $\|\hat{f}\|_{L^2(\R^d)} = \|f\|_{L^2(\R^d)}$，这与 Parseval 等式的本质是一样的。但上式只对 $f \in L^1 \cap L^2$ 有定义，否则积分会不收敛。为了证明此，我们引入一个“好的”函数空间，让 Fourier 变换在此空间上可以无障碍进行，这就是 Schwartz 空间。
+
+\textbf{记号：}对任意多重指标 $\alpha = (\alpha_1, \dots, \alpha_d)$，记 $|\alpha| := \alpha_1 + \dots + \alpha_d$；对任意 $x = (x_1, \dots, x_d) \in \R^d$，记
+\[
+  x^\alpha = x_1^{\alpha_1} \cdots x_d^{\alpha_d}, \qquad
+  \partial^\alpha = \partial_{x_1}^{\alpha_1} \cdots \partial_{x_d}^{\alpha_d}.
+\]
+
+\begin{definition}\label{def:ha02-schwartz}
+定义 Schwartz 空间为
+\[
+  \mathcal{S}(\R^d) = \left\{ f \in C^\infty(\R^d) \;\middle|\; \forall \text{ 多重指标 } \alpha, \beta,\; x^\alpha \partial^\beta f(x) \in L^\infty(\R^d) \right\}.
+\]
+\end{definition}
+
+从而，Schwartz 函数即为那些自身和各阶导数速降的函数（衰减比任何阶多项式都快）。
+
+称 $f_n \to g$ in $\mathcal{S}(\R^d)$，若 $\|x^\alpha \partial^\beta (f_n - g)\|_{L^\infty} \to 0$（$n \to \infty$），$\forall \alpha, \beta$。令 $p_{\alpha,\beta}(f) = \|x^\alpha \partial^\beta f\|_{L^\infty}$（$p_{\alpha,\beta}(\cdot)$ 为 $\mathcal{S}(\R^d)$ 上的半范数），则 $(\mathcal{S}(\R^d), p_{\alpha,\beta})$ 是 Fr\'echet 空间，而 Fr\'echet 空间可度量化，从而如此 Schwartz 半范数完全刻画了 $\mathcal{S}(\R^d)$ 的拓扑。
+
+由于 $C_c^\infty(\R^d) \subseteq \mathcal{S}(\R^d)$，故对任意 $1 \le p < \infty$，有 $\mathcal{S}(\R^d) \overset{\text{dense}}{\subseteq} L^p(\R^d)$。显见 $f \mapsto x^\alpha \partial^\beta f$ 是 $\mathcal{S}(\R^d)$ 到自身的连续线性算子。但不仅如此，Fourier 变换也有类似的性质。
+
+% 原笔记编号：Prop 2.1.2
+\begin{proposition}\label{prop:ha02-schwartz-cont}
+Fourier 变换是 Schwartz 空间 $\mathcal{S}(\R^d)$ 到自身的连续线性算子。
+\end{proposition}
+
+\begin{proof}
+易见：
+\begin{align*}
+  \widehat{\partial^\alpha f}(\xi) &= (2\pi\ii)^{|\alpha|} \xi^\alpha \hat{f}(\xi) && \text{（分部积分可得），} \\
+  \partial^\beta \hat{f}(\xi) &= (-2\pi\ii)^{|\beta|} \widehat{x^\beta f}(\xi) && \text{（积分号下求导）。}
+\end{align*}
+对任意 $f \in \mathcal{S}(\R^d)$，我们有 $\hat{f} \in C^\infty(\R^d)$，且 $\xi^\alpha \partial_\xi^\beta \hat{f} \in L^\infty(\R^d)$，从而 $\hat{f} \in \mathcal{S}(\R^d)$。
+
+\textbf{连续性：}设 $f_n \to 0$ in $\mathcal{S}(\R^d)$，则
+\[
+  \|\xi^\alpha \partial_\xi^\beta \hat{f}_n\|_{L^\infty}
+  \lesssim_{\alpha,\beta} \|\partial_x^\alpha (x^\beta f_n)\|_{L^1}
+  \xrightarrow{\text{DCT}} 0 \qquad (n \to \infty). \qedhere
+\]
+\end{proof}
+
+\subsection{Fourier 逆变换公式}
+
+至此，我们自然会问：Fourier 变换是否是 $\mathcal{S}(\R^d)$ 到自身的“满射”？答案是肯定的。
+
+% 原笔记编号：Prop 1.2.1（应为 2.2.1）
+\begin{proposition}[Fourier 逆变换公式]\label{prop:ha02-inversion}
+Fourier 变换是 $\mathcal{S}(\R^d)$ 到自身的满射，且对任意 $f \in \mathcal{S}(\R^d)$，有
+\[
+  f(x) = \int_{\R^d} \e^{2\pi\ii x\cdot\xi} \hat{f}(\xi) \dd\xi.
+\]
+\end{proposition}
+
+\begin{proof}
+我们希望将 $\hat{f}(\xi) = \int_{\R^d} \e^{-2\pi\ii x\cdot\xi} f(x) \dd x$ 代入上式得到 $f(x)$。但代回去之后，若换序就会有
+\[
+  \int_{\R^d} f(y) \left( \int_{\R^d} \e^{2\pi\ii (x - y)\cdot\xi} \dd\xi \right) \dd y
+\]
+这样的项；而 $\int_{\R^d} \e^{2\pi\ii (x - y)\cdot\xi} \dd\xi = \delta(x - y)$，这在目前并不良定。那么我们插入一族逼近恒等来规避这个问题。
+
+\begin{exercise}
+证明 $\widehat{\e^{-\pi |x|^2}}(\xi) = \e^{-\pi |\xi|^2}$。
+
+\textit{Hint：}设 $\varphi(x) = \e^{-\pi x^2}$（不妨先取 $d = 1$），则 $\varphi'(x) = -2\pi x \varphi(x)$。作 Fourier 变换后有 $(\hat{\varphi})'(\xi) = -2\pi\xi \hat{\varphi}(\xi)$。解这个 ODE，并注意 $\hat{\varphi}(0) = \int_{\R} \e^{-\pi x^2}\dd x = 1$。高维情形拆成乘积（用 Fubini 定理）化成重积分即可。
+\end{exercise}
+
+于是由缩放性质得
+\[
+  \widehat{\e^{-\pi \eps^2 |x|^2}}(\xi) = \eps^{-d} \e^{-\pi |\xi|^2 / \eps^2}, \qquad \forall \eps > 0.
+\]
+现在固定 $f \in \mathcal{S}(\R^d)$。由 $\hat{f}(\xi) \in L^1(\R^d)$ 用 DCT 可得（令 $\eps \to 0$）：
+\[
+  \int_{\R^d} \e^{2\pi\ii x\cdot\xi} \e^{-\pi \eps^2 |\xi|^2} \hat{f}(\xi) \dd\xi
+  \longrightarrow \int_{\R^d} \e^{2\pi\ii x\cdot\xi} \hat{f}(\xi) \dd\xi.
+\]
+而左边
+\begin{align*}
+  &= \int_{\R^d} \int_{\R^d} \e^{2\pi\ii (x - y)\cdot\xi} \e^{-\pi \eps^2 |\xi|^2} \dd\xi \, f(y) \dd y \\
+  &= \int_{\R^d} \eps^{-d} \e^{-\pi |x - y|^2 / \eps^2} f(y) \dd y.
+\end{align*}
+令\footnote{原手稿此处上式及 $\phi_\eps(x)$ 的指数误写为 $-\pi \eps^2 |x - y|^2$，由前式缩放公式应为 $-\pi |x - y|^2 / \eps^2$（相应地 $\phi_\eps(x) = \eps^{-d}\e^{-\pi |x|^2 / \eps^2}$）。} $\phi_\eps(x) = \eps^{-d} \e^{-\pi |x|^2 / \eps^2}$，则 $\{\phi_\eps\}_{\eps > 0}$ 是一族逼近恒等（因 $\phi_1 \in L^1(\R^d)$ 且 $\int_{\R^d} \phi_1 = 1$）。令 $\eps \to 0$ 知上式 $\to f(x)$。
+\end{proof}
+
+% 原笔记编号：Corollary 2.2.1
+\begin{corollary}\label{cor:ha02-plancherel}
+对任意 $f \in \mathcal{S}(\R^d)$，有 $\|\hat{f}\|_2 = \|f\|_2$。从而由 B.L.T. 定理知，对任意 $f \in L^2(\R^d)$，均有 $\|\hat{f}\|_2 = \|f\|_2$。
+\end{corollary}
+
+\begin{proof}
+对任意 $f, g \in \mathcal{S}(\R^d)$，由 Fubini 定理即得
+\[
+  \int_{\R^d} f(\xi) \hat{g}(\xi) \dd\xi = \int_{\R^d} \hat{f}(x) g(x) \dd x.
+\]
+由此推得
+\[
+  \int_{\R^d} \hat{f}(\xi) \overline{\hat{g}(\xi)} \dd\xi
+  = \int_{\R^d} f(x) \widehat{\overline{\hat{g}}}(x) \dd x.
+\]
+但 $\widehat{\overline{\hat{g}}} = \overline{\check{\hat{g}}} = \overline{g}$，故
+\[
+  \langle \hat{f}, \hat{g} \rangle_{L^2} = \langle f, g \rangle_{L^2}
+  \implies \|f\|_2 = \|\hat{f}\|_2. \qedhere
+\]
+\end{proof}
+
+% 原笔记编号：Cor 2.2.2
+\begin{corollary}\label{cor:ha02-uniqueness}
+设 $f \in L^1(\R^d)$，若 $\hat{f} = 0\;\mathrm{a.e.}$，则 $f = 0$。\footnote{原手稿此处漏写 $\hat{f}$ 上的尖号。}
+\end{corollary}
+
+% 原笔记编号：Cor 2.2.3
+\begin{corollary}\label{cor:ha02-paley-wiener}
+设 $\mu$ 是紧支于 $\R^d$ 的测度，则 $\hat{\mu}$ 可以延拓为 $\C^d$ 上的整函数。从而 $\hat{\mu}$ 不可能在 $\R^d$ 中的任一开集中为 $0$（当 $\mu \neq 0$ 时）。
+\end{corollary}
+
+\begin{proof}
+$\hat{\mu}$ 可以延拓为
+\[
+  F(\xi) = \int_{\R^d} \e^{-2\pi\ii z\cdot\xi} f(z) \dd z,
+\]
+再由 Liouville 定理即可。\footnote{原手稿此处以密度函数 $f(z)\dd z$ 示意（一般情形为 $\dd\mu(z)$），且由全纯函数在开集上为 $0$ 推出恒为 $0$ 实际应依据解析函数的唯一性定理，而非 Liouville 定理。}
+\end{proof}
+
+\subsection{\texorpdfstring{$L^p$}{Lp} 函数的 Fourier 变换}
+
+现在我们已有了
+\begin{align*}
+  \mathcal{F} &: L^1(\R^d) \to C_0(\R^d) \subseteq L^\infty(\R^d), && \|\mathcal{F}\|_{L^1 \to L^\infty} \le 1, \\
+  \mathcal{F} &: L^2(\R^d) \to L^2(\R^d), && \|\mathcal{F}\|_{L^2 \to L^2} = 1.
+\end{align*}
+（\textbf{Exercise：}证明 Riemann--Lebesgue 引理，即 $\mathcal{F} : L^1(\R^d) \to C_0(\R^d)$。）
+
+那么，我们是否可以对一般的 $L^p$ 函数定义 Fourier 变换呢？下面本节将证明：若 $1 < p < 2$，$f \in L^p(\R^d)$，则 $\hat{f} \in L^{p'}(\R^d)$。这个结论称作 Hausdorff--Young 不等式。
+
+% 原笔记编号：Thm 2.3.1
+\begin{theorem}[Hausdorff--Young 不等式]\label{thm:ha02-hausdorff-young}
+若 $1 \le p \le 2$，则 $\|\hat{f}\|_{p'} \le \|f\|_p$。
+\end{theorem}
+
+我们观察到，$\mathcal{F}$ 在 $(1, \infty)$、$(2, 2)$ 两处有界。对一般的 $(p, p')$（$1 < p < 2$），它介于两个已知的端点之间。实际上，我们考虑 $x + y = 1$，则上述关系如图所示（Hausdorff--Young 不等式的结果本质是一个“插值”结果）：
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2, >=Stealth]
+  % Axes
+  \draw[->, thick] (-0.15, 0) -- (1.45, 0) node[right] {$x$};
+  \draw[->, thick] (0, -0.22) -- (0, 1.45) node[above] {$y$};
+  % Dashed projections for (1/2, 1/2)
+  \draw[dashed, gray] (0.5, 0) -- (0.5, 0.5) -- (0, 0.5);
+  % Segment from (0,1) to (1/2, 1/2) on x + y = 1
+  \draw[very thick] (0, 1) -- (0.5, 0.5);
+  % Endpoints
+  \fill (0, 1) circle (1.2pt);
+  \node[left=3pt] at (0, 1) {$\left(\dfrac{1}{\infty}, 1\right)$};
+  \fill (0.5, 0.5) circle (1.2pt);
+  \node[right=4pt] at (0.5, 0.5) {$\left(\dfrac{1}{2}, \dfrac{1}{2}\right)$};
+  % Arrows to 已知
+  \draw[->, thick] (0.06, 1.03) -- (0.55, 1.25) node[right] {已知};
+  \draw[->, thick] (0.54, 0.44) -- (0.82, -0.16) node[right] {已知};
+  % Curly brace along the segment (0,1)--(0.5,0.5) with cusp at (0.35, 0.85)
+  \draw[thick] (0.06, 0.99) .. controls (0.14, 1.05) and (0.25, 0.82) .. (0.35, 0.85)
+               .. controls (0.32, 0.75) and (0.55, 0.64) .. (0.49, 0.56);
+  \draw[->, thick] (0.37, 0.85) -- (1.15, 0.85) node[right] {未知};
+\end{tikzpicture}
+\end{center}
+
+若我们用 Marcinkiewicz 插值，那样只能得到 $L^p \to L^{p'}$ 有界，但 $\|\mathcal{F}\|_{p \to p'} \le 1$ 并不能得出。所以，我们需要一个条件、结论更强的插值定理，即 Riesz--Thorin 插值。
+
+% 原笔记编号：Thm 2.3.2
+\begin{theorem}[Riesz--Thorin 插值定理]\label{thm:ha02-riesz-thorin}
+设有测度空间 $(X, \mu)$、$(Y, \nu)$，线性算子 $T : L^{p_0}(X, \mu) \to L^{q_0}(Y, \nu)$ 及 $L^{p_1}(X, \mu) \to L^{q_1}(Y, \nu)$ 有界，且 $\|T\|_{p_i \to q_i} = M_i$（$i = 0, 1$）。则 $T : L^p(X, \mu) \to L^q(Y, \nu)$ 有界，且
+\[
+  \|T\|_{p \to q} \le M_0^{1 - \theta} M_1^\theta,
+\]
+其中 $p, q, \theta$（$0 \le \theta \le 1$）满足
+\[
+  \frac{1}{p} = \frac{1 - \theta}{p_0} + \frac{\theta}{p_1}, \qquad
+  \frac{1}{q} = \frac{1 - \theta}{q_0} + \frac{\theta}{q_1}.
+\]
+\end{theorem}
+
+\begin{remark}
+需要指出的是，Riesz--Thorin 插值定理对复值函数仍成立，其证明是复分析方法。我们从复平面上的条状区域 $0 \le \operatorname{Re}(z) \le 1$ 出发，上述算子 $T$ 会给出一个全纯函数 $\Phi$，从而 $\|Tf\|_{q_i} \le M_i \|f\|_{p_i}$（$i = 0, 1$）可以转化为 $\Phi$ 在 $\operatorname{Re} z = 0$、$\operatorname{Re} z = 1$ 上的有界性，结论则是 $\Phi$ 在 $(\theta, 0)$ 处的有界性。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm, y=1.5cm, >=Stealth]
+  % Hatched strip 0 <= Re z <= 1
+  \fill[pattern=north east lines, pattern color=gray!60] (0, -0.9) rectangle (1, 1.0);
+  % Axes
+  \draw[->, thick] (-0.35, 0) -- (1.55, 0);
+  \draw[->, thick] (0, -1.0) -- (0, 1.25) node[above] {$\operatorname{Re} z = 0$};
+  % Line Re z = 1
+  \draw[thick] (1, -1.0) -- (1, 1.15) node[above] {$\operatorname{Re} z = 1$};
+  % Line Re z = theta
+  \draw[thick] (0.42, -1.0) -- (0.42, 1.05);
+  \fill (0.42, 0) circle (1.2pt);
+  \node[below right=1pt] at (0.42, 0) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+我们的关键步骤如下：
+
+% 原笔记编号：Lemma 2.3.1
+\begin{lemma}[Hadamard 三线引理]\label{lem:ha02-hadamard}
+设 $\Phi(z)$ 是如上带状区域（不含边界）$S = \{z \in \C : 0 < \operatorname{Re} z < 1\}$ 中的全纯函数，且在 $\overline{S}$ 上连续有界。若
+\[
+  M_0 = \sup_{y \in \R} |\Phi(\ii y)|, \qquad
+  M_1 = \sup_{y \in \R} |\Phi(1 + \ii y)|,
+\]
+则
+\[
+  \sup_{y \in \R} |\Phi(\theta + \ii y)| \le M_0^{1 - \theta} M_1^\theta, \qquad \forall\, 0 \le \theta \le 1.
+\]
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1：}先假设 $M_0 = M_1 = 1$ 且 $\sup_{0 \le x \le 1} |\Phi(x + \ii y)| \to 0$（$|y| \to \infty$）。
+
+如此作出假设是有原因的，尤其是对 $\Phi$ 的衰减性假设。该假设使得 $\Phi$ 的极大模必在一个有界集中达到，从而我们可以使用极大值原理（极大值原理在无界区域上不成立）。
+
+设 $M = \sup_{z \in \overline{S}} |\Phi(z)| > 0$，设 $\{z_n\}$ 是 $S$ 中的一列点，使得 $|\Phi(z_n)| \to M$。由于我们假设了 $\Phi$ 的衰减性，故 $\{z_n\}$ 不可能趋于 $\infty$，从而 $\{z_n\}$ 是有界点列，从而有收敛子列 $z_{n_j} \to z_0 \in \overline{S}$。
+
+据极大值原理（在 $D$ 中使用，且 $D \supseteq \{z_n\}$，$D$ 是个大矩形，如下图所示），知 $z_0 \in \partial S \implies M = |\Phi(z_0)| \le M_1 = 1$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  % Strip boundaries
+  \draw[thick] (0, -0.9) -- (0, 1.1);
+  \draw[thick] (0.9, -0.9) -- (0.9, 1.1);
+  \node[above] at (0.45, 1.1) {$S$};
+  % Large rectangle D inside strip
+  \draw[thick, fill=gray!15] (0, -0.45) rectangle (0.9, 0.55);
+  \node at (0.45, 0.05) {$D$};
+\end{tikzpicture}
+\end{center}
+
+那么在加上 $M_0 = M_1 = 1$ 及 $\sup_{0 \le x \le 1} |\Phi(x + \ii y)| \to 0$（$|y| \to \infty$）的条件下，结论成立。
+
+\textbf{Step 2：}若只假设 $M_0 = M_1 = 1$，去掉 Step 1 中对 $\Phi$ 附加的衰减性条件。
+
+我们令 $\Phi_\eps(z) = \Phi(z) \e^{\eps(z^2 - 1)}$（$\forall \eps > 0$）。由于
+\[
+  \e^{\eps(z^2 - 1)} = \e^{\eps((x + \ii y)^2 - 1)} = \e^{\eps((x^2 - 1 - y^2) + 2\ii xy)},
+\]
+故 $x = 0, 1$ 时 $|\Phi_\eps(z)| \le 1$ 都成立，且
+\[
+  \sup_{0 \le x \le 1} |\Phi_\eps(x + \ii y)| \to 0 \qquad (|y| \to \infty)
+\]
+（因 $x^2 - 1 - y^2 < 0$，且 $\Phi_\eps$ 有界）。故由 Step 1 知，
+\[
+  \sup_{0 \le \theta \le 1} |\Phi_\eps(\theta + \ii y)| \le 1.
+\]
+令 $\eps \to 0$ 即得结论。
+
+\textbf{Step 3：}去掉 $M_0 = M_1 = 1$ 的条件。
+
+令 $\widetilde{\Phi}(z) = M_0^{z - 1} M_1^{-z} \Phi(z)$，则 $\widetilde{\Phi}$ 满足 Step 2 的条件，故可得\footnote{原手稿此处简记为 $|\Phi| \le M_0^{1 - z} M_1^z$，取模时指数应取实部 $\operatorname{Re} z$。}
+\[
+  |\widetilde{\Phi}(z)| \le 1 \quad (z \in S)
+  \implies |\Phi(z)| \le M_0^{1 - \operatorname{Re} z} M_1^{\operatorname{Re} z}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ha02-riesz-thorin}（Riesz--Thorin 插值定理）的证明]
+现在我们可以严格证明 Riesz--Thorin 插值定理了。
+
+由 $L^p$ 范数的对偶表示知：
+\[
+  \|Tf\|_q \le M \|f\|_p \iff
+  \left| \int (Tf) g \dd\nu \right| \le M \|f\|_p \|g\|_{q'}, \qquad \text{对任意满足 } \|g\|_{q'} = 1 \text{ 的 } g.
+\]
+下面我们不妨设 $p < \infty$，$q > 1$（其它情况方法类似，比这容易）。先设 $f \in L^p$（$\|f\|_p = 1$）且是简单函数，$g$ 也是简单函数（且 $\|g\|_{q'} = 1$）。令\footnote{原手稿下方两式漏写 $|f|, |g|$ 的绝对值符号，后文简单函数展开中已正确写为 $|a_k|^{\gamma(z)}, |b_j|^{\delta(z)}$。}
+\begin{align*}
+  f_z &= |f|^{\gamma(z)} \frac{f}{|f|}, & \gamma(z) &= p \left( \frac{1 - z}{p_0} + \frac{z}{p_1} \right), \\
+  g_z &= |g|^{\delta(z)} \frac{g}{|g|}, & \delta(z) &= q' \left( \frac{1 - z}{q_0'} + \frac{z}{q_1'} \right).
+\end{align*}
+则：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\forall \theta \in (0, 1)$（实数），$f_\theta \equiv f$（Recall 插值指标的条件；同理 $g_\theta \equiv g$）。
+  \item[]
+  \hspace*{-\labelwidth}\hspace*{-\labelsep}$\left.\begin{aligned}
+    \text{(2)}\quad &\begin{cases}
+      \|f_z\|_{p_0} = 1, & \text{if } \operatorname{Re} z = 0, \\
+      \|f_z\|_{p_1} = 1, & \text{if } \operatorname{Re} z = 1,
+    \end{cases} \\[4pt]
+    \text{(3)}\quad &\begin{cases}
+      \|g_z\|_{q_0'} = 1, & \text{if } \operatorname{Re} z = 0, \\
+      \|g_z\|_{q_1'} = 1, & \text{if } \operatorname{Re} z = 1,
+    \end{cases}
+  \end{aligned}\right\}\quad\text{（直接算）。}$
+\end{enumerate}
+
+现在令 $\Phi(z) = \int (T f_z) g_z \dd\nu$，设 $f = \sum_k a_k \chi_{E_k}$，$g = \sum_j b_j \chi_{F_j}$（均是有限和）。则
+\[
+  f_z = \sum_k |a_k|^{\gamma(z)} \frac{a_k}{|a_k|} \chi_{E_k}, \qquad
+  g_z = \sum_j |b_j|^{\delta(z)} \frac{b_j}{|b_j|} \chi_{F_j},
+\]
+从而
+\[
+  \Phi(z) = \sum_{j, k} |a_k|^{\gamma(z)} |b_j|^{\delta(z)} \frac{a_k}{|a_k|} \frac{b_j}{|b_j|}
+  \left( \int T(\chi_{E_k}) \chi_{F_j} \dd\nu \right).
+\]
+可以证明：$\Phi(z) \in H(S) \cap C(\overline{S})$（且在 $\overline{S}$ 上有界）。由 H\"older 不等式知：
+\begin{align*}
+  \operatorname{Re} z = 0 \text{ 时，}\quad |\Phi(z)| &\le \|T f_z\|_{q_0} \|g_z\|_{q_0'} \le M_0, \\
+  \operatorname{Re} z = 1 \text{ 时，}\quad |\Phi(z)| &\le \|T f_z\|_{q_1} \|g_z\|_{q_1'} \le M_1.
+\end{align*}
+由三线引理（引理~\ref{lem:ha02-hadamard}）便有 $|\Phi(z)| \le M_0^{1 - \theta} M_1^\theta$ on $\operatorname{Re} z = \theta$。特别地，取 $z = \theta$，
+\[
+  |\Phi(\theta)| = \left| \int (Tf) g \dd\nu \right| \le M_0^{1 - \theta} M_1^\theta,
+\]
+这恰好是我们要找的。
+
+对一般的 $f \in L^p(\R^d)$，由于现设 $p < \infty$，故简单函数在 $L^p$ 中稠密，则由 B.L.T. 定理即可对 $T$ 作保范延拓。$p = \infty$ 时，直接用 H\"older 不等式即可。其余情况略去。证毕。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ha02-hausdorff-young}（Hausdorff--Young 不等式）的证明]
+从而取 $T = \mathcal{F}$（Fourier 变换），则 Hausdorff--Young 不等式成立。
+\end{proof}
+
+利用 Riesz--Thorin 插值，我们可以证明卷积 Young 不等式，这是个极有用的结论。
+
+% 原笔记编号：Prop 2.3.1
+\begin{proposition}[Young 不等式]\label{prop:ha02-young}
+设 $1 \le p, q, r \le \infty$ 且 $1 + \dfrac{1}{q} = \dfrac{1}{p} + \dfrac{1}{r}$，则\footnote{原手稿此处误写为 $1 \le p \le q \le r \le \infty$；实际上由 $1 + \frac{1}{q} = \frac{1}{p} + \frac{1}{r}$ 及 $p, r \ge 1$ 必有 $q \ge \max\{p, r\}$。}
+\[
+  \|f * g\|_q \le \|f\|_p \|g\|_r.
+\]
+\end{proposition}
+
+\begin{proof}
+对固定的 $g \in L^r$，令 $T(f) = f * g$，记 $M = \|g\|_{L^r}$。易证/已知：
+\begin{align*}
+  \|Tf\|_{L^\infty} &\le M \|f\|_{L^{r'}} && \text{（H\"older 不等式），} \\
+  \|Tf\|_{L^r} &\le M \|f\|_{L^1} && \text{（引理~\ref{lem:ha02-fourier-basic}~(4)）。}
+\end{align*}
+设一般的 $q$，有
+\[
+  \frac{1}{q} = \frac{\theta}{r} + \frac{1 - \theta}{\infty} \implies \theta = \frac{r}{q}.
+\]
+则对应的
+\begin{align*}
+  \frac{1}{p}
+  &= \frac{\theta}{1} + \frac{1 - \theta}{r'}
+   = \frac{r}{q} + \frac{1 - \frac{r}{q}}{r'}
+   = \frac{r}{q} + 1 - \frac{1}{r} - \frac{r}{q} \cdot \frac{1}{r'} \\
+  &= \left(1 - \frac{1}{r}\right) + \frac{r}{q} \cdot \frac{1}{r} \\
+  &\implies 1 + \frac{1}{q} = \frac{1}{p} + \frac{1}{r} \qquad \text{符合！}
+\end{align*}
+即应用 Riesz--Thorin 插值即可。
+\end{proof}
+
+\begin{remark}
+Riesz--Thorin 插值看似简单，实际有着较深刻的背景，它已经具有抽象插值方法的雏形。在证明 Tomas--Stein 限制性估计时，我们会用到解析算子族的 Stein 复插值定理（相关定义稍后给出），叙述如下。
+\end{remark}
+
+\begin{theorem}[Thm 2.3.3, Stein 复插值]\label{thm:ha02-2.3.3}
+设 $(X,\mu)$，$(Y,\nu)$ 是 $\sigma$-有限测度空间，$1 \le p_0, p_1, q_0, q_1 \le \infty$。$S$ 是三线引理中的区域。设 $T(\cdot)$ 是定义在 $\bar{S}$ 上、取值于 $\mathcal{L}\bigl(L^{p_0}(X,\mu) + L^{p_1}(X,\mu) \to L^{q_0}(Y,\nu) + L^{q_1}(Y,\nu)\bigr)$ 上的一致有界的连续函数，且在 $S$ 中解析。$T$ 满足：
+\begin{enumerate}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] $T(z) : L^{p_0} \cap L^{p_1} \to L^{q_0} \cap L^{q_1}$，$\forall z \in \bar{S}$；
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] $\forall y \in \R$，
+  \begin{align*}
+  T(\ii y) &\in \mathcal{L}\bigl(L^{p_0}(X,\mu) \to L^{q_0}(Y,\nu)\bigr) &&\text{且} & M_0 &= \sup_{y \in \R} \|T(\ii y)\|_{p_0 \to q_0} < \infty, \\
+  T(1+\ii y) &\in \mathcal{L}(L^{p_1} \to L^{q_1}) &&\text{且} & M_1 &= \sup_{y \in \R} \|T(1+\ii y)\|_{p_1 \to q_1} < \infty.
+  \end{align*}
+\end{enumerate}
+则 $\forall 0 < \theta < 1$，$T(\theta) : L^{p_\theta}(X,\mu) \to L^{q_\theta}(Y,\nu)$，且
+\[
+\|T(\theta)\|_{p_\theta \to q_\theta} \le M_0^{1-\theta} M_1^{\theta}, \qquad \frac{1}{p_\theta} = \frac{1-\theta}{p_0} + \frac{\theta}{p_1}, \qquad \frac{1}{q_\theta} = \frac{1-\theta}{q_0} + \frac{\theta}{q_1}.
+\]
+\end{theorem}
+
+Banach 空间的抽象插值理论主要由 Gagliardo、Lions、Calder\'on、Peetre 等人证明，其中以 Calder\'on--Lions 抽象插值最为实用。在叙述定理之前，我们先介绍基本框架。
+
+现设 $V$ 是拓扑线性空间，$A^0, A^1$ 是两个 Banach 空间（分别赋予范数 $\|\cdot\|^{(0)},\|\cdot\|^{(1)}$），$A^0, A^1$ 可连续嵌入 $V$。定义
+\[
+\|a\|_{A^0 \cap A^1} = \max\bigl\{\|a\|^{(0)},\ \|a\|^{(1)}\bigr\},
+\]
+则 $(A^0 \cap A^1, \|\cdot\|_{A^0 \cap A^1})$ 是 Banach 空间。定义
+\[
+\|a\|_{A^0 + A^1} = \inf\bigl\{\|a_0\|^{(0)} + \|a_1\|^{(1)} \;\big|\; a = a_0 + a_1,\ a_0 \in A_0,\ a_1 \in A_1\bigr\},
+\]
+则 $(A^0 + A^1, \|\cdot\|_{A^0 + A^1})$ 是 Banach 空间。
+
+例如 $A^0 = L^{p_0}$，$A^1 = L^{p_1}$，$1 \le p_0 < p_1 \le \infty$，则 $L^{p_\theta}$ 为 $L^{p_0}, L^{p_1}$ 的“中间”空间。
+
+\begin{definition}
+设 $T : A^0 + A^1 \to A^0 + A^1$ 是线性算子，且满足：\footnote{准确含义为：设 $A^0 \cap A^1 \subset A \subset A^0 + A^1$ 为 Banach 空间，若对任意满足 (1) 的线性算子 $T : A^0 + A^1 \to A^0 + A^1$ 均满足 (2)，则称 $A$ 为 $A^0$ 与 $A^1$ 的线性插值空间。}
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+  \item $T$ 在每个 $A^j$ 上的限制是 $A^j$ 到自身的有界线性算子；
+  \item $T|_A : A \to A$ 有界线性，
+\end{enumerate}
+则称 $A$ 为 $A^0$ 与 $A^1$ 的线性插值空间。
+\end{definition}
+
+那么 Riesz--Thorin 插值表明 $L^{p_\theta}$ 是 $L^{p_0}$ 与 $L^{p_1}$ 的线性插值空间。
+
+插值空间理论包含如下问题：
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+  \item 给定两个 Banach 空间 $A^0, A^1$，如何表示 $A^0, A^1$ 之间所有的线性插值空间？
+  \item 给定两个 Banach 空间 $A^0, A^1$，如何构造插值空间？
+  \item 设 $T : A^0 + A^1 \to B^0 + B^1$ 且 $T|_{A_j} : A_j \to B_j$ 有界线性。若 $A$ 为 $A^0, A^1$ 的插值空间，那么是否 $\exists B$，$B$ 是 $B^0, B^1$ 的插值空间，且 $T|_A : A \to B$ 有界线性？
+  \item 设 $A$ 是 $A^0, A^1$ 按某种方式构造的插值空间，$B$ 是 $B^0, B^1$ 按同种方式构造的插值空间，是否每个线性算子 $T : A^0 + A^1 \to B^0 + B^1$（$T|_{A_j} : A_j \to B_j$ 连续）也把 $A$ 映到 $B$？
+\end{enumerate}
+
+\begin{itemize}
+  \item (1) 由 Gagliardo 给出；
+  \item (1), (3) 由 Gagliardo、Lions、Calder\'on 给出（复插值法）；
+  \item (2), (4)：Lions--Peetre--Calder\'on 插值。
+\end{itemize}
+
+下面介绍 Calder\'on 复插值法：
+
+\begin{definition}
+设 $B$ 是 Banach 空间，区域 $D \subseteq \C$，$T : D \to B$（$z \mapsto b(z)$）称作解析算子是指 $\forall l \in B^*$，$z \mapsto l(b(z))$ 是 $D$ 上的全纯函数。
+\end{definition}
+
+\begin{definition}
+$\mathcal{F}(X_0, X_1)$ 表示全体满足以下条件的 $f : \bar{S} \to X_0 + X_1$：
+\begin{enumerate}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] $f \in H(S) \cap C(\bar{S})$；
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] $\|f\|_{X_0 + X_1}$ 有界；
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 3}}] $\forall t \in \R$，$f(\ii t) \in X_0$，$t \mapsto f(\ii t)$ 是 $\R \to X_0$ 的连续函数且 $\|f(\ii t)\|_{X_0}$ 有界；$\forall t \in \R$，$f(1+\ii t) \in X_1$，$t \mapsto f(1+\ii t)$ 是 $\R \to X_1$ 的连续函数且 $\|f(1+\ii t)\|_{X_1}$ 有界。
+\end{enumerate}
+\end{definition}
+
+令
+\[
+\lvert\!\lvert\!\lvert f \rvert\!\rvert\!\rvert = \|f\|_{\mathcal{F}(X_0, X_1)} = \max\left\{\sup_{t} \|f(\ii t)\|_{X_0},\ \sup_{t} \|f(1+\ii t)\|_{X_1}\right\},
+\]
+则 $(\mathcal{F}(X_0, X_1), \lvert\!\lvert\!\lvert \cdot \rvert\!\rvert\!\rvert)$ 是 Banach 空间。
+
+$\forall 0 \le t \le 1$，记 $N_t = \{f \mid f \in \mathcal{F},\ f(t) = 0\}$，$X_t = \mathcal{F}(X_0, X_1) / N_t$。令
+\[
+\|a\|_{X_t} = \inf\bigl\{\|f\|_{\mathcal{F}(X_0, X_1)} \;\big|\; f \in \mathcal{F}(X_0, X_1),\ f(t) = a\bigr\},
+\]
+则 $(X_t, \|\cdot\|_{X_t})$ 是 Banach 空间，且是 $X_0, X_1$ 的插值空间。
+
+同时我们有：
+
+\begin{theorem}[Thm 2.3.4, Calder\'on]\label{thm:ha02-2.3.4}
+设 $Y_0, Y_1$ 是 Banach 空间，$T : X_0 + X_1 \to Y_0 + Y_1$ 线性，且 $T|_{X_j} : X_j \to Y_j$ 有界（界为 $M_j$），则 $T : X_t \to Y_t$，且
+\[
+\|T\|_{X_t \to Y_t} \le M_0^{1-t} M_1^{t}.
+\]
+\end{theorem}
+
+引入 Calder\'on--Lions 插值定理之前，我们先来说明些基本概念。
+
+\begin{definition}
+设 $X$ 是复线性空间，称 $X$ 上两个范数 $\|\cdot\|^{(0)}, \|\cdot\|^{(1)}$ 是一致范数，若 $\lim_{n \to \infty} \|x_n\|^{(i)} = 0$ 且 $\{x_n\}$ 是 $\|\cdot\|^{(j)}$ 下的柯西列可推出 $\|x_n\|^{(j)} \to 0$（$i, j = 0, 1,\ i \ne j$）。
+\end{definition}
+
+若 $\|\cdot\|^{(0)}, \|\cdot\|^{(1)}$ 一致，则定义
+\[
+\|x\|_+ = \inf\bigl\{\|y\|^{(0)} + \|z\|^{(1)} \;\big|\; x = y + z\bigr\}.
+\]
+这里 $X_0, X_1$ 分别是复线性空间 $X$ 在 $\|\cdot\|^{(0)}, \|\cdot\|^{(1)}$ 下的完备化空间。
+
+则我们可以证明：$\|\cdot\|_+$ 是范数。设 $X_0, X_1, X_+$ 是 $X$ 在 $\|\cdot\|^{(0)}, \|\cdot\|^{(1)}, \|\cdot\|_+$ 下的完备化空间，那么 $X$ 的恒等映射可以延拓为 $X_0 \to X_+,\ X_1 \to X_+$ 上的连续嵌入单射。
+
+令 $\mathcal{F}(X) = \mathcal{F}(X_0, X_1)$，则 $(\mathcal{F}(X), \lvert\!\lvert\!\lvert \cdot \rvert\!\rvert\!\rvert)$ 是 Banach 空间，且 $\forall t \in [0, 1]$，$N_t = \ker f$ 在 $\lvert\!\lvert\!\lvert \cdot \rvert\!\rvert\!\rvert$ 下是闭空间。\footnote{原注记为 $N_t = \ker f$，即求值映射 $f \mapsto f(t)$ 的核 $\{f \in \mathcal{F}(X) \mid f(t) = 0\}$。}
+
+现在可以叙述：
+
+\begin{theorem}[Thm 2.3.5, Calder\'on--Lions 插值]\label{thm:ha02-2.3.5}
+设 $\|\cdot\|_X^{(0)}, \|\cdot\|_X^{(1)}$ 是复线性空间 $X$ 的一致范数，$X_0, X_1$ 是对应的完备化空间；类似定义 $Y_0, Y_1$。
+
+设 $T : \bar{S} \to \mathcal{L}(X_+, Y_+)$ 是一致有界、连续、全纯的算子，且满足：
+\begin{enumerate}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] $T(t) : X \to Y$，$\forall 0 < t < 1$；
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] $\forall y \in \R$，
+  \begin{align*}
+  T(\ii y) &\in \mathcal{L}(X_0, Y_0) &&\text{且} & M_0 &= \sup_{y \in \R} \|T(\ii y)\|_{\mathcal{L}(X_0, Y_0)} < \infty, \\
+  T(1+\ii y) &\in \mathcal{L}(X_1, Y_1) &&\text{且} & M_1 &= \sup_{y \in \R} \|T(1+\ii y)\|_{\mathcal{L}(X_1, Y_1)} < \infty.
+  \end{align*}
+\end{enumerate}
+则 $\forall 0 < t < 1$，有 $T(t) : X_t \to Y_t$，且
+\[
+\|T(t)\|_{\mathcal{L}(X_t, Y_t)} \le M_0^{1-t} M_1^{t}.
+\]
+\end{theorem}
+
+特别地，令 $X_t = L^{p_t}$，$Y_t = L^{q_t}$ 便得到 Stein 复插值定理。
+
+本节这些定理的证明均可参见苗长兴教授所著的《调和分析及其在偏微分方程中的应用》一书 \S 4.5。
+
+\subsection{缓增分布与 Sobolev 空间}
+
+\begin{definition}
+$\mathcal{S}' = \mathcal{S}$ 上的全体连续线性泛函，称作缓增分布。$u_n \to u$ in $\mathcal{S}'$ 定义为 $\forall \phi \in \mathcal{S}$，$\langle u_n, \phi \rangle \to \langle u, \phi \rangle$ as $n \to \infty$。$\mathcal{S}'$ 赋予弱-$*$ 拓扑。
+\end{definition}
+
+显然 $L^p(\R^d) \hookrightarrow \mathcal{S}'(\R^d)$，
+\[
+\langle f, \phi \rangle := \int_{\R^d} f(x)\phi(x)\dd x.
+\]
+
+显然，由定义
+\[
+u \in \mathcal{S}' \iff |\langle u, \phi \rangle| \le C \sum_{|\alpha|, |\beta| \le N} \|x^\alpha \partial^\beta \phi\|_{L^\infty}, \qquad \forall \phi \in \mathcal{S}.
+\]
+
+显然：若 $u \in \mathcal{S}'$，则 $\partial^\alpha u \in \mathcal{S}'$（这里 $\partial^\alpha u$ 是分布导数，其定义为 $\langle \partial^\alpha u, \phi \rangle = (-1)^{|\alpha|} \langle u, \partial^\alpha \phi \rangle$）；$\psi u \in \mathcal{S}'$，其中 $\psi$ 是慢增函数（多项式增长）。
+
+显然，任何全变差有限的 Borel 测度 $\in \mathcal{S}'$，从而 $\delta \in \mathcal{S}'$。实际上，$\widehat{\delta} = 1$，$\widehat{1} = \delta$。
+\begin{align*}
+\text{Check：}\quad \langle \widehat{\delta}, \varphi \rangle &= \langle \delta, \widehat{\varphi} \rangle = \widehat{\varphi}(0) = \int_{\R^d} 1 \cdot \varphi(x)\dd x = \langle 1, \varphi \rangle.
+\end{align*}
+
+至此，任何 $L^p$ 函数的 Fourier 变换都有定义，它至少是个缓增分布。
+
+\begin{exercise}
+$u \in \mathcal{S}'(\R^d)$，若 $x^\alpha \partial^\beta u \in L^2(\R^d)$，$\forall \alpha, \beta$，则 $u \in \mathcal{S}(\R^d)$。（只需证 $x^\alpha \partial^\beta u \in L^1(\R^d)$ 即可，乘以 $\langle x \rangle^{-\frac{d+1}{2}}$ 再乘以 $\langle x \rangle^{\frac{d+1}{2}}$，用 Cauchy--Schwarz 不等式。）
+\end{exercise}
+
+下面的引理表明，支于原点的缓增分布是 $\delta$ 及其各阶导数的有限线性组合。这里，一个分布 $F$ 的支集是 $\supp F =$ 使 $F = 0$ 的最大开集的补集。
+
+\begin{proposition}[Prop 2.4.1]\label{prop:ha02-2.4.1}
+设 $u, v \in \mathcal{S}'$，$\langle u, \widehat{\varphi} \rangle = \langle v, \widehat{\varphi} \rangle$ 对 $\forall \varphi \in \mathcal{S}$ 且 $\supp \widehat{\varphi} \subset \R^d \setminus \{0\}$ 成立\footnote{注：按证明思路，此处条件应为 $\supp \varphi \subset \R^d \setminus \{0\}$，从而 $F := \widehat{u} - \widehat{v}$ 支于原点，进而其逆 Fourier 变换 $u - v$ 为多项式。}，则 $u - v =$ 某个多项式 $P$。
+\end{proposition}
+
+\textbf{证：}换言之，我们需要证明：设 $F$ 为支于原点的分布（由于是紧分布，故一定是缓增分布），则
+\[
+F = \sum_{|\alpha| \le N} a_\alpha \partial_x^\alpha \delta,
+\]
+i.e.
+\[
+\langle F, \varphi \rangle = \sum_{|\alpha| \le N} (-1)^{|\alpha|} a_\alpha (\partial_x^\alpha \varphi)(0), \qquad \forall \varphi \in \mathcal{S}\ (\text{换成 } C_c^\infty \text{ 也行}).
+\]
+
+\begin{lemma}[Lemma 2.4.1]\label{lem:ha02-2.4.1}
+设 $F_1$ 是支于原点的分布，且存在正整数 $N$，s.t.
+\begin{enumerate}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] $|\langle F_1, \varphi \rangle| \le C \|\varphi\|_N = C \sup_{|\alpha| + |\beta| \le N} |x^\alpha \partial^\beta \varphi|$，$\forall \varphi \in C_c^\infty$；
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] $F_1(x^\alpha) = 0$，$\forall |\alpha| \le N$。
+\end{enumerate}
+则 $F_1 = 0$。
+\end{lemma}
+
+\begin{proof}[引理~\ref{lem:ha02-2.4.1} 的证明]
+设 $\eta \in C_c^\infty(\R^d)$，
+\[
+\eta(x) =
+\begin{cases}
+1, & |x| \le \frac{1}{2}, \\
+0, & |x| \ge 1,
+\end{cases}
+\qquad \eta_\eps(x) = \eta\left(\frac{x}{\eps}\right).
+\]
+由于 $F_1$ 支于原点，故 $\langle F_1, \eta_\eps \varphi \rangle = \langle F_1, \varphi \rangle$。同样，
+\[
+\langle F_1, \eta_\eps x^\alpha \rangle = \langle F_1, x^\alpha \rangle \equiv 0, \qquad \forall |\alpha| \le N.
+\]
+从而
+\[
+\langle F_1, \varphi \rangle = \biggl\langle F_1,\ \eta_\eps \underbrace{\left(\varphi(x) - \sum_{|\alpha| \le N} \frac{\varphi^{(\alpha)}(0)}{\alpha!} x^\alpha\right)}_{\text{记作 } R(x)} \biggr\rangle,
+\]
+其中
+\[
+|R(x)| \lesssim |x|^{N+1}, \qquad |\partial_x^\beta R(x)| \lesssim_\beta |x|^{N+1-|\beta|}, \qquad |\beta| \le N.
+\]
+而
+\[
+|\partial_x^\beta \eta_\eps(x)|
+\begin{cases}
+\lesssim_\beta \eps^{-|\beta|}, \\
+= 0, & \forall |x| \ge \eps.
+\end{cases}
+\]
+$\therefore$ 由 Leibniz Rule，$\|\eta_\eps R\|_N \lesssim \eps$。由条件~\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}~知，$|\langle F_1, \varphi \rangle| \lesssim \eps \to 0$。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:ha02-2.4.1} 的证明]
+令
+\[
+F_1 = F - \sum_{|\alpha| \le N} a_\alpha \partial_x^\alpha \delta, \qquad a_\alpha = \frac{(-1)^{|\alpha|}}{\alpha!} F(x^\alpha).
+\]
+这个 $N$ 是如下结论中的 $N$：
+
+“设 $F \in \mathcal{S}'(\R^d)$，则 $\exists N \in \Z_+$，$C$ s.t. $\forall \varphi \in \mathcal{S}$，$|\langle F, \varphi \rangle| \lesssim \|\varphi\|_N$。”
+
+由于
+\[
+\langle \partial_x^\alpha \delta, x^\beta \rangle =
+\begin{cases}
+(-1)^{|\alpha|} \alpha!, & \alpha = \beta, \\
+0, & \text{否则},
+\end{cases}
+\]
+$\therefore$ 对 $F_1$ 用引理~\ref{lem:ha02-2.4.1} 即有 $F_1 = 0 \implies F = \sum_{|\alpha| \le N} a_\alpha \partial^\alpha \delta$。
+\end{proof}
+
+\begin{proposition}[Prop 2.4.2]\label{prop:ha02-2.4.2a}
+$u \in \mathcal{S}'(\R^d)$ 是度 $\sigma$ 齐次的（i.e. $F_a = a^\sigma F$，其中 $\langle F_a, \varphi \rangle := \langle F, \varphi^a \rangle$，$\varphi^a(x) = a^{-d}\varphi\left(\frac{x}{a}\right)$；注：$\langle F^a, \varphi \rangle = \langle F, \varphi_a \rangle$，$\varphi_a(x) = \varphi(ax)$），则 $\widehat{u}$ 是度 $-d - \sigma$ 齐次的。
+\end{proposition}
+
+\begin{proof}
+计算可得
+\begin{align*}
+\langle (\widehat{u})_a, \varphi \rangle &= \langle \widehat{u}, \varphi^a \rangle = \langle u, (\varphi^a)^\wedge \rangle \\
+&= \langle u, (\varphi^\wedge)_a \rangle \\
+&= \langle u^a, \varphi^\wedge \rangle = a^{-d} \langle u_{a^{-1}}, \widehat{\varphi} \rangle \\
+&= a^{-d-\sigma} \langle u, \widehat{\varphi} \rangle = a^{-d-\sigma} \langle \widehat{u}, \varphi \rangle.
+\end{align*}
+$\therefore \widehat{u}$ 是度 $-d - \sigma$ 齐次的。
+\end{proof}
+
+\begin{corollary}[Cor 2.4.1]\label{cor:ha02-2.4.1}
+$|x|^\alpha$ 的 Fourier 变换为 $C(\alpha, d) |x|^{-\alpha-d}$。
+\end{corollary}
+
+上面提到，任一 Borel 测度也可以作 Fourier 变换，实际上：
+
+\begin{lemma}[Lem 2.4.2]\label{lem:ha02-2.4.2}
+若 $\mu$ 为 $\mathbb{T}^d = \R^d / \Z^d$ 上的 Borel 测度，且 $\int_{\mathbb{T}^d} \e^{-\ii x \cdot k}\dd\mu(x) = 0$，$\forall k \in \Z^d$，则 $\mu = 0$。\footnote{注：在 $\mathbb{T}^d = \R^d / \Z^d$ 上，积分中的指数因子应为 $\e^{-2\pi \ii x \cdot k}$（如下文定理~\ref{thm:ha02-2.4.1} 中所用）。}
+\end{lemma}
+
+\begin{proof}
+由 Stone--Weierstrass 引理知，三角多项式在 $C(\mathbb{T}^d)$ 中稠密，从而我们的假设表明，$\forall$ 三角多项式 $P$，
+\[
+\int_{\mathbb{T}^d} P(x)\dd\mu(x) \equiv 0 \implies \int_{\mathbb{T}^d} f(x)\dd\mu(x) = 0, \qquad \forall f \in C(\mathbb{T}^d).
+\]
+由 Riesz 表示定理，便有 $\mu \equiv 0$。（$C_0(X)$，$X$ 紧度量空间，的对偶是符号 Radon 测度！）
+\end{proof}
+
+据此，我们可以证明 Poisson 求和公式。
+
+\begin{theorem}[Thm 2.4.1]\label{thm:ha02-2.4.1}
+$\phi \in \mathcal{S}(\R^d)$，则
+\[
+\sum_{m \in \Z^d} \phi(x + m) = \sum_{m \in \Z^d} \widehat{\phi}(m) \e^{2\pi \ii x \cdot m}.
+\]
+特别地，有
+\[
+\sum_{m \in \Z^d} \phi(m) = \sum_{m \in \Z^d} \widehat{\phi}(m).
+\]
+\end{theorem}
+
+\begin{proof}
+令 $Q = [0, 1]^d$，则 $g(x) := \sum_{m \in \Z^d} \phi(x + m)$ 在 $L^1(Q)$ 中一致收敛。$\therefore \forall k \in \Z^d$，其 Fourier 系数
+\begin{align*}
+g_k &= \int_Q \e^{-2\pi \ii x \cdot k} g(x)\dd x = \sum_{m \in \Z^d} \int_Q \phi(x + m)\e^{-2\pi \ii x \cdot k}\dd x \\
+&= \sum_{m \in \Z^d} \int_{[0, 1]^d + m} \phi(x)\e^{-2\pi \ii x \cdot k}\dd x = \int_{\R^d} \phi(x)\e^{-2\pi \ii x \cdot k}\dd x = \widehat{\phi}(k).
+\end{align*}
+由 $g, \phi$ Fourier 系数相同\footnote{注：此处 $\phi$ 实指等式右端级数 $\sum_{m \in \Z^d} \widehat{\phi}(m)\e^{2\pi \ii x \cdot m}$。}，由引理~\ref{lem:ha02-2.4.2} 即得结论。
+\end{proof}
+
+下面，我们借助 Fourier 变换，对 $\mathcal{S}'$ 中元素的可微性进行刻画。
+
+\begin{definition}
+设 $s \in \R$，令 $\Lambda_s f = (\langle \xi \rangle^s \widehat{f})^\vee$，其中 $\langle \xi \rangle = (1 + |\xi|^2)^{\frac{1}{2}}$。
+\end{definition}
+
+\begin{definition}
+$H^s(\R^d) = \{f \in \mathcal{S}'(\R^d) \mid \Lambda_s f \in L^2(\R^d)\}$ 为（非齐次）Sobolev 空间。
+\end{definition}
+
+\begin{enumerate}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] $\xi \mapsto \langle \xi \rangle^s$ 是 $C^\infty$、慢增的映射，则 $\Lambda_s : \mathcal{S}' \to \mathcal{S}'$ 是连续线性算子。又 $\Lambda_s^{-1} = \Lambda_{-s}$，故 $\Lambda_s : \mathcal{S}' \to \mathcal{S}'$ 是同构，$f \mapsto \Lambda_s f$。
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] $H^s(\R^d)$ 是 Hilbert 空间，以
+  \[
+  \langle f, g \rangle_{(s)} := \int \Lambda_s f \overline{\Lambda_s g} = \int \langle \xi \rangle^{2s} \widehat{f}(\xi) \overline{\widehat{g}(\xi)}\dd\xi
+  \]
+  为内积，且
+  \[
+  \|f\|_{H^s} = \|\Lambda_s f\|_2 \overset{\textnormal{Plancherel}}{=} \|\langle \xi \rangle^s \widehat{f}\|_2.
+  \]
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 3}}] $(H^s(\R^d))' = H^{-s}(\R^d)$。证明见 Folland《实分析》Prop 9.16。
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 4}}] $t < s$，则 $H^s \overset{\textnormal{dense}}{\hookrightarrow} H^t$（依 $H^t$ norm），$\|\cdot\|_{H^t} \lesssim \|\cdot\|_{H^s}$。
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 5}}] $\mathcal{S}(\R^d) \overset{\textnormal{dense}}{\hookrightarrow} H^s(\R^d)$。
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 6}}] $\Lambda_t : H^s \to H^{s-t}$ 是酉等距。
+\end{enumerate}
+
+\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}--\textcircled{\raisebox{-0.8pt}{\scriptsize 6}} 自行验证。
+
+\begin{remark}
+$\widehat{\Lambda_s f} = \langle \xi \rangle^s \widehat{f}$，这相当于是“$f$ 的前 $s$ 阶导数求 Fourier 变换”（Recall $\widehat{\partial^\alpha f} \approx \xi^\alpha \widehat{f}$）。实际上，可以证明，$\forall k \in \Z$，$\sum_{|\alpha| \le k} \|\partial^\alpha f\|_{L^2}$ 与 $\|\Lambda_k f\|_2$ 是等价范数。\footnote{注：此处 $k$ 应为非负整数 $k \in \Z_{\ge 0}$。}
+\end{remark}
+
+下面我们着重讨论 Sobolev 空间与常见函数空间的嵌入关系，并在最后证明迹定理。先看一个简单且实用的结论：
+
+\begin{proposition}[Prop 2.4.2]\label{prop:ha02-2.4.2b}
+设 $s > \frac{d}{2}$，$2 \le p \le \infty$，则 $\forall f \in H^s(\R^d)$，
+\[
+\|f\|_p \lesssim_{s,d} \|f\|_{H^s}.
+\]
+事实上，此时 $H^s(\R^d) \hookrightarrow C_0(\R^d) \cap L^p(\R^d)$。\footnote{原注此处编号与前文齐次分布命题重复，均记为 Prop 2.4.2。}
+\end{proposition}
+
+\begin{proof}
+$p = 2$ 是显然的。
+
+$p = \infty$：设 $f \in \mathcal{S}(\R^d)$，
+\[
+\|f\|_{L^\infty} \le \|\widehat{f}\|_{L^1} \le \|\langle \xi \rangle^{-s}\|_2 \|\langle \xi \rangle^s \widehat{f}\|_2 \lesssim_{s,d} \|f\|_{H^s}
+\]
+（因 $s > \frac{d}{2} \implies \langle \xi \rangle^{-s} \in L^2$）。\footnote{原注在 $\|\langle \xi \rangle^s \widehat{f}\|_2$ 一项处漏写了 $\widehat{f}$ 上的 Fourier 变换记号。}再由 Riesz--Thorin 插值即可。
+
+$H^s(\R^d) \hookrightarrow C_0(\R^d)$ 利用 Fourier 逆转公式、Riemann--Lebesgue 引理即可，自证。
+\end{proof}
+
+\medskip
+\noindent\textbf{推论 2.4.2}\quad 由对偶：$s < -\dfrac{d}{2}$ 时，
+\[
+  \|f\|_{H^s(\R^d)} \lesssim_{d,s} \|f\|_{L^1(\R^d)}.
+\]
+
+\medskip
+\noindent\textbf{注意（Warning）}\quad $s = \dfrac{d}{2}$ 时，$H^{\frac{d}{2}}(\R^d) \mathrel{\cancel{\hookrightarrow}} L^\infty(\R^d)$！
+
+\noindent\textbf{反例}\quad 这里给出 $d = 2$ 时的一个反例：设 $\chi(x) \in C_0^\infty(\R^2)$ 支于 $B(0, 1)$，且在 $0$ 附近 $= 1$。令
+\[
+  u(x) = \chi(x)\log(-\log |x|).
+\]
+可以证明：
+\[
+  |\partial_j u(x)| \lesssim \frac{1}{|x|\,|\log |x||}
+  \Longrightarrow u \in H^1(\R^2),
+\]
+但 $u \notin L^\infty(\R^2)$。我们后面会证明：$H^{d/2}$ 的嵌入与 $\mathrm{BMO}$ 空间有关。\hfill$\square$
+
+\medskip
+\noindent\textbf{命题 2.4.3}\quad $s > \dfrac{d}{2}$ 时，$\forall f, g \in H^s(\R^d)$，
+\[
+  \|fg\|_{H^s} \lesssim_{s,d} \|f\|_{H^s}\|g\|_{H^s}.
+\]
+说明 $s > \dfrac{d}{2}$ 时，Sobolev 空间是代数。
+
+\begin{proof}[证明]
+只用证 $f, g \in \mathcal{S}(\R^d)$ 的情况。有\footnote{原笔记首行误留平方 $\|fg\|_{H^s}^2$（其后积分已划去），下文逐行实为 $\|fg\|_{H^s}$ 的估计。}
+\begin{align*}
+  \|fg\|_{H^s}
+  &= \bigl\|\widehat{(fg)}\langle\xi\rangle^s\bigr\|_2
+   = \bigl\|(\hat{f} * \hat{g})\cdot\langle\xi\rangle^s\bigr\|_2 \\
+  &= \left\|\int \hat{f}(\xi - \eta)\hat{g}(\eta)\langle\xi\rangle^s \dd\eta\right\|_{L^2_\xi}.
+\end{align*}
+由于 $|\xi| \le |\xi - \eta| + |\eta|$，故 $\langle\xi\rangle^s \lesssim_s \langle\xi - \eta\rangle^s + \langle\eta\rangle^s$（可以分 $\dfrac{|\xi|}{|\eta|} \in \left[\dfrac{1}{2}, 2\right]$ or not 分别求）。代入上式\footnote{严格而言，代入不等式 $\langle\xi\rangle^s \lesssim_s \langle\xi - \eta\rangle^s + \langle\eta\rangle^s$ 时需先对被积函数取绝对值 $|\hat{f}(\xi - \eta)|\,|\hat{g}(\eta)|$，下文卷积及 Young 不等式相应对 $|\hat{f}|, |\hat{g}|$ 施行（原笔记此处略去绝对值记号）。}：
+\begin{align*}
+  \|fg\|_{H^s}
+  &\lesssim_s \left\|\int |\hat{f}(\xi - \eta)|\,|\hat{g}(\eta)|\langle\xi - \eta\rangle^s \dd\eta\right\|_{L^2_\xi}
+   + \left\|\int |\hat{f}(\xi - \eta)|\,|\hat{g}(\eta)|\langle\eta\rangle^s \dd\eta\right\|_{L^2_\xi} \\
+  &= \bigl\|(|\hat{f}|\langle\cdot\rangle^s) * |\hat{g}|\bigr\|_2
+   + \bigl\||\hat{f}| * (\langle\cdot\rangle^s |\hat{g}|)\bigr\|_2 \\
+  &\le \bigl\|\hat{f}\langle\xi\rangle^s\bigr\|_2 \cdot \|\hat{g}\|_1
+   + \|\hat{f}\|_1 \cdot \bigl\|\langle\xi\rangle^s \hat{g}\bigr\|_2 \\
+  &= \|f\|_{H^s}\bigl\|(\hat{g}\langle\xi\rangle^s)\langle\xi\rangle^{-s}\bigr\|_{L^1}
+   + \bigl\|(\hat{f}\langle\xi\rangle^s)\langle\xi\rangle^{-s}\bigr\|_{L^1}\|g\|_{H^s} \\
+  &\lesssim_{s,d} \|f\|_{H^s}\|g\|_{H^s} \qquad\text{（用 Cauchy--Schwarz）}. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{注（Rmk）}\quad 对一般的 $s \ge 0$，$f, g \in H^s \cap L^\infty$，成立 Moser 不等式：
+\[
+  \|fg\|_{H^s} \lesssim_{s,d} \|f\|_{H^s}\|g\|_\infty + \|f\|_\infty\|g\|_{H^s}.
+\]
+$s > \dfrac{d}{2}$ 时，由命题 2.4.2 也可推出命题 2.4.3。但 Moser 不等式要用 Littlewood--Paley 证明，此处暂时不讲。
+
+\medskip
+\noindent\textbf{推论 2.4.3}\quad 若 $s > k + \dfrac{d}{2}$，则 $H^s \hookrightarrow C_0^k$。从而若 $f \in \bigcap_{s \in \R} H^s$，则 $f \in C^\infty$。
+
+\begin{proof}[证明]
+$H^s \hookrightarrow C_0^k$ 同命题 2.4.2。后一半：显见。
+\end{proof}
+
+至此，我们只知道了 $s$ 很大（$s > \dfrac{d}{2}$）时的 Sobolev 嵌入。对一般的 $s \in \R$，$H^s$ 能否嵌入某些常见函数空间呢？（例如 $L^p$）。此时，我们需要借助齐次 Sobolev 空间来回答此问题：
+
+\medskip
+\noindent\textbf{定义}\quad
+\[
+  \dot{H}^s(\R^d) = \bigl\{f \in \mathcal{S}_h'(\R^d) \bigm| |\xi|^s \hat{f} \in L^2(\R^d)\bigr\},
+\]
+其中
+\[
+  \mathcal{S}_h'(\R^d)
+  = \bigl\{f \in \mathcal{S}'(\R^d) \bigm| \forall\text{ 多项式 } P,\ (P(\partial)\hat{f})(0) = 0\bigr\}
+  \cong \mathcal{S}' / \mathcal{P}
+\]
+（$\mathcal{P}$ 为全体多项式；相当于抹去了支于原点处的一堆 $\delta$）。
+
+\medskip
+\noindent\textbf{注（Rmk）}
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $f \in \mathcal{S}'(\R^d)$，且 $\hat{f}(\xi)$ 在 $0$ 附近可积，则 $f \in \mathcal{S}_h'(\R^d)$。所以，按这一条理解 $\mathcal{S}_h'$ 也行——因为 $f \in \mathcal{S}'$ 是否在 $\mathcal{S}_h'$ 中，取决于低频（$\xi \approx 0$）部分的行为。
+  \item 非零常数 $\notin \mathcal{S}_h'(\R^d)$。
+  \item $\dot{H}^s$ 刻画的是“第 $s$ 阶导数 $\in L^2$”。
+\end{enumerate}
+
+更多的细节，请移步 Bahouri 等人所著的 \emph{Fourier Analysis and Nonlinear PDE} 一书。我们下面讨论 $\dot{H}^s$ 的 Sobolev 嵌入，在这前，我们有几点要尤其注意！
+
+\medskip
+\noindent\textbf{注意（Warning!）}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dot{H}^s$ 是 Hilbert 空间 $\Longleftrightarrow s < \dfrac{d}{2}$。$s \ge \dfrac{d}{2}$ 的反例见上面那书 26 页。
+
+  不过：$s > \dfrac{d}{2}$ 的情况，我们已经对 $H^s$ 做出来了，所以不是很害怕！对一般的 $s$，
+  \[
+    |\mkern-1.5mu|\mkern-1.5mu| u |\mkern-1.5mu|\mkern-1.5mu|_{\dot{H}^s}
+    := \|\hat{u}\|_{L^1(B(0, 1))} + \|u\|_{\dot{H}^s}
+  \]
+  可使 $(\dot{H}^s, |\mkern-1.5mu|\mkern-1.5mu|\cdot|\mkern-1.5mu|\mkern-1.5mu|)$ 成为 Banach 空间，但并不再是 Hilbert 空间，与 $\|\cdot\|_{\dot{H}^s}$ 范数也不等价。
+  \item $\mathcal{S}_h'(\R^d)$ 依弱 $*$ 拓扑\textbf{不是} $\mathcal{S}'(\R^d)$ 的闭子空间。
+\end{enumerate}
+
+下面证明：
+
+\medskip
+\noindent\textbf{定理 2.4.2（Hardy--Littlewood--Sobolev 不等式）}\quad
+设 $f \in L^p(\R^d)$，$0 < \nu < d$，$1 < p < q < \infty$，$1 + \dfrac{1}{q} = \dfrac{1}{p} + \dfrac{\nu}{d}$，则
+\[
+  \bigl\||\cdot|^{-\nu} * f\bigr\|_{L^q(\R^d)} \lesssim_{p,q,d} \|f\|_{L^p(\R^d)}.
+\]
+
+若在 H-L-S 不等式中令 $s = d - \nu$，$p = 2$，则
+\[
+  \frac{1}{q} + 1 = \frac{1}{2} + \frac{\nu}{d} = \frac{3}{2} - \frac{s}{d}
+  \Longrightarrow \frac{1}{q} = \frac{1}{2} - \frac{s}{d} = \frac{d - 2s}{2d}
+  \Longrightarrow q = \frac{2d}{d - 2s},
+\]
+记此指标为 $2^*$。代回 H-L-S 不等式为：
+\[
+  \bigl\||\cdot|^{s-d} * f\bigr\|_{2^*} \lesssim_{s,d} \|f\|_{L^2}.
+\]
+Recall：$|\cdot|^{-\alpha}$ 的 Fourier 变换为 $|\cdot|^{\alpha - d}$。由此
+\[
+  \bigl\|(|\xi|^{-s}\hat{f})^\vee\bigr\|_{2^*} \lesssim_{s,d} \|\hat{f}\|_{L^2}.
+\]
+令 $f = \partial^s \phi$\footnote{此处 $\partial^s \phi$ 表示齐次分数阶导数 $(|\xi|^s \hat{\phi})^\vee$，即 $\hat{f}(\xi) = |\xi|^s \hat{\phi}(\xi)$。}，则
+\[
+  \|\phi\|_{2^*} \lesssim_{s,d} \bigl\||\xi|^s \hat{\phi}\bigr\|_2 = \|\phi\|_{\dot{H}^s}.
+\]
+所以，作为推论：
+
+\medskip
+\noindent\textbf{定理 2.4.3（Gagliardo--Nirenberg--Sobolev）}\quad
+\[
+  \dot{H}^s(\R^d) \hookrightarrow L^{2^*}(\R^d)
+  \qquad\text{with}\quad \|\phi\|_{2^*} \lesssim_{s,d} \|\phi\|_{\dot{H}^s}.
+\]
+
+\medskip
+\noindent\textbf{推论 2.4.4}\quad 由对偶知：当 $1 < p < 2$ 时，
+\[
+  L^p(\R^d) \hookrightarrow \dot{H}^s(\R^d), \qquad s = \left(\frac{1}{2} - \frac{1}{p}\right)d < 0.
+\]
+\hfill$\square$
+
+于是现在只用证明 HLS 不等式，该不等式有多种证法，在此我们采用极大函数法。
+
+\begin{proof}[定理 2.4.2（HLS 不等式）的证明]
+\[
+  (|\cdot|^{-\nu} * f)(x)
+  = \int f(x - y)\frac{1}{|y|^\nu}\dd y
+  = \underbrace{\int_{|y| > R} f(x - y)\frac{1}{|y|^\nu}\dd y}_{I_1}
+  + \underbrace{\int_{|y| \le R} f(x - y)\frac{1}{|y|^\nu}\dd y}_{I_2}.
+\]
+$R$ 目前待定，$R$ 可以与 $x$ 有关（注意上面只是对 $y$ 积分而已）。
+
+对 $I_1$\footnote{不妨设 $f \ge 0$（或对 $I_1, I_2$ 左端加绝对值）；此外原笔记在第 2 行漏写 $L^{p'}$ 范数的外层 $1/p'$ 次幂，下一行所得 $R^{-d/q}$ 系取 $1/p'$ 次幂后的正确结果。}：
+\begin{align*}
+  |I_1|
+  &\le \|f(x - y)\|_{L^p_y} \cdot \bigl\||y|^{-\nu}\chi_{\{|y| > R\}}\bigr\|_{L^{p'}_y} \\
+  &= \|f\|_p \left(\int_{|y| > R} \frac{1}{|y|^{p'\nu}}\dd y\right)^{\frac{1}{p'}}.
+\end{align*}
+而 $\dfrac{1}{p'} = \dfrac{\nu}{d} - \dfrac{1}{q} \Longrightarrow p'\nu = d\left(1 + \dfrac{p'}{q}\right) > d$，故
+\[
+  \text{上式} \lesssim_{p,q,d} R^{-\frac{d}{q}}\|f\|_p.
+\]
+
+对 $I_2$：关键是消灭 $y \approx 0$ 时的奇异性，我们对积分区间作二进分解，该技巧我们在证逼近恒等的逐点收敛时也用过：
+\begin{align*}
+  |I_2|
+  &\le \sum_{j=0}^\infty \int_{2^{-(j+1)}R \le |y| \le 2^{-j}R} |f(x - y)|\frac{\dd y}{|y|^\nu} \\
+  &\le \sum_{j=0}^\infty \bigl(2^{-(j+1)}R\bigr)^{-\nu} \int_{2^{-(j+1)}R \le |y| \le 2^{-j}R} |f(x - y)|\dd y \\
+  &\le \sum_{j=0}^\infty 2^{(j+1)\nu} R^{-\nu} \int_{|y| \le 2^{-j}R} \frac{|f(x - y)|}{(2^{-j}R)^d}\dd y \cdot (2^{-j}R)^d
+   \qquad\text{（这步强行构造极大函数）} \\
+  &\le \sum_{j=0}^\infty 2^{\nu - jd + j\nu} R^{d - \nu} Mf(x)
+   \overset{\nu < d}{=} C_{p,q,d} R^{d - \nu} Mf(x).
+\end{align*}
+于是
+\[
+  |I_1| + |I_2| \lesssim \|f\|_p R^{-\frac{d}{q}} + R^{d - \nu} Mf(x).
+\]
+取 $R = \|f\|_p^{p/d} / Mf(x)^{p/d}$（使两项相等），则上式 $\lesssim_p \|f\|_p^{1 - \frac{p}{q}}(Mf)^{\frac{p}{q}}$。现在，
+\begin{align*}
+  \bigl\||\cdot|^{-\nu} * f\bigr\|_q
+  &\lesssim_p \|f\|_p^{1 - \frac{p}{q}} \bigl\|(Mf)^{\frac{p}{q}}\bigr\|_q \\
+  &= \|f\|_p^{1 - \frac{p}{q}}\|Mf\|_p^{p/q}
+   \overset{\text{极大函数 } L^p \text{ 有界性}}{\lesssim} \|f\|_p^{1 - \frac{p}{q}}\|f\|_p^{p/q} \\
+  &= \|f\|_p. \qedhere
+\end{align*}
+\end{proof}
+
+而 $\|u\|_{\dot{H}^s} \le \|u\|_{H^s}$，所以 $\|u\|_{L^{2^*}} \lesssim \|u\|_{H^s}$ 也对\footnote{原笔记此处简记为 $\le$，意指 $\lesssim_{s,d}$。}（补到前面去）。
+
+\noindent\textbf{旁注}\quad 再提一句：$H^{\frac{d}{2}} \hookrightarrow \mathrm{Orlicz}$（Moser--Trudinger 不等式）。
+
+\medskip
+若你学过 Evans 的 PDE，那么你应该了解紧嵌入，即 $W^{k,p}(U) \hookrightarrow\!\!\hookrightarrow L^q(U)$，$1 \le q < \dfrac{dp}{d - kp}$\footnote{原笔记此处笔误写作 $\dfrac{dpk}{d - kp}$，按量纲计算应为 $\dfrac{dp}{d - kp}$。}。但那要求 $U$ 有界。现在我们的 $U = \R^d$，这样的紧嵌入不再成立，因为我们可以通过平移到无穷远破坏掉紧性：
+
+设 $f \in H^s(\R^d)$，$f_n(x) := f(x + n e_1)$，则 $f_n \rightharpoonup 0 \text{ in } H^s$。若 $H^s \hookrightarrow\!\!\hookrightarrow L^q$，则 $\|f_n\|_{L^q} \to 0$，这不可能，因 $\|f_n\|_q = \|f\|_q$。
+
+$H^s(\R^d)$ 的紧嵌入可由乘一个 Schwartz 函数完成。
+
+\medskip
+\noindent\textbf{定理 2.4.4（Rellich）}\quad 设 $t < s$，乘一个 Schwartz 函数是 $H^s \to H^t$ 的紧算子。
+
+\begin{proof}[证明]
+设 $\varphi \in \mathcal{S}$，要证的是：$\forall$ 满足 $\sup_n \|u_n\|_{H^s} \le 1$ 的 $H^s$ 函数列 $\{u_n\}$，存在子列 $\{u_{n_k}\}$ s.t.\ $\{\varphi u_{n_k}\}$ 在 $H^t(\R^d)$ 中收敛。
+
+由 $H^s$ 自反知，$\exists$ 子列（仍记作 $u_n$），$u_n \rightharpoonup u \text{ in } H^s(\R^d)$，$\|u\|_{H^s} \le \liminf_{n\to\infty}\|u_n\|_{H^s} \le 1$。令 $v_n = u_n - u$，我们证明 $\sup_n \|\varphi v_n\|_{H^s} \le C$，这依赖于如下断言：
+
+\medskip
+\noindent\textbf{引理 2.4.3}\quad 乘一个 Schwartz 函数是 $H^s$ 到自己的连续映射。
+\medskip
+
+暂时承认引理 2.4.3，从而 $\sup_n \|\varphi v_n\|_{H^s} \le C$，下面要证 $\|\varphi v_n\|_{H^t} \to 0$。
+
+直接计算：$\forall R > 0$ 有\footnote{原笔记在下面最后一步不等号上方标作 Cauchy--Schwarz，实为直接利用 $|\xi| > R$ 且 $t - s < 0$ 时 $(1 + |\xi|^2)^{t - s} \le (1 + R^2)^{t - s}$ 将因子提出积分号外。}
+\begin{align*}
+  \int \langle\xi\rangle^{2t} |\widehat{\varphi v_n}(\xi)|^2 \dd\xi
+  &\le \int_{|\xi| \le R} (1 + |\xi|^2)^t |\widehat{\varphi v_n}(\xi)|^2 \dd\xi \\
+  &\quad + \int_{|\xi| > R} (1 + |\xi|^2)^{t - s}\underbrace{(1 + |\xi|^2)^s |\widehat{\varphi v_n}(\xi)|^2 \dd\xi}_{H^s\text{ norm}} \\
+  &\le \int_{|\xi| \le R} (1 + |\xi|^2)^t |\widehat{\varphi v_n}(\xi)|^2 \dd\xi
+   + \frac{\|\varphi v_n\|_{H^s}^2}{(1 + R^2)^{s - t}}.
+\end{align*}
+由 $\{\|\varphi v_n\|_{H^s}\}$ 一致有界，$\therefore \forall \eps > 0$，$\exists R > 0$，s.t.
+\[
+  \frac{1}{(1 + R^2)^{s - t}}\|\varphi v_n\|_{H^s}^2 < \eps.
+\]
+
+下面对 $\displaystyle\int_{|\xi| \le R}$ 估计，关键是拆掉 $\widehat{\varphi v_n}(\xi)$：
+\[
+  \widehat{\varphi v_n}(\xi)
+  = \int \hat{\varphi}(\xi - \eta)\hat{v}_n(\eta)\dd\eta
+  = \int \langle\eta\rangle^{2s}\langle\eta\rangle^{-2s}\hat{\varphi}(\xi - \eta)\hat{v}_n(\eta)\dd\eta.
+\]
+令 $\psi_\xi(\eta) = \bigl(\langle\eta\rangle^{-2s}\hat{\varphi}(\xi - \eta)\bigr)^\vee$，则上式
+\[
+  = \int \langle\eta\rangle^{2s}\widehat{\psi_\xi}(\eta)\hat{v}_n(\eta)\dd\eta
+  = \langle\psi_\xi, v_n\rangle_{H^s}.
+\]
+由 $v_n \rightharpoonup 0 \text{ in } H^s(\R^d)$，$\therefore \forall \xi \in \R^d$，上式 $\to 0$，i.e.\ $\widehat{\varphi v_n}(\xi) \to 0$，$\forall \xi \in \R^d$ as $n \to \infty$。
+
+下面断言：
+\[
+  \sup_{\substack{|\xi| \le R \\ n \in \Z_+}} |\widehat{\varphi v_n}(\xi)| \le M < \infty.
+\]
+若断言成立，则对 $\displaystyle\lim_{n\to\infty}\int_{|\xi| \le R}$ 用控制收敛定理即可。
+
+断言证明如下：
+\[
+  |\widehat{\varphi v_n}(\xi)|
+  \le \|v_n\|_{H^s}\left(\int \langle\eta\rangle^{-2s}|\hat{\varphi}(\xi - \eta)|^2 \dd\eta\right)^{\frac{1}{2}}.
+\]
+由 $\hat{\varphi} \in \mathcal{S}$ 知，$|\hat{\varphi}(\xi - \eta)| \lesssim \dfrac{1}{(1 + |\xi - \eta|^2)^{\frac{d}{2} + |s| + 1}}$。代回去\footnote{原笔记此处略去了左端的平方（即右端开方）以及一致有界因子 $\|v_n\|_{H^s}^2 \le 4$；此外下页第二行将 $(1 + |\eta|^2)^{-\frac{d}{2} - 1} = \langle\eta\rangle^{-d - 2}$ 笔误写作 $\langle\eta\rangle^{-\frac{d}{2} - 1}$。}：
+\begin{align*}
+  |\widehat{\varphi v_n}(\xi)|^2
+  &\lesssim \int_{|\eta| \le 2R} \langle\eta\rangle^{-2s}|\hat{\varphi}(\xi - \eta)|^2 \dd\eta
+   + \int_{|\eta| > 2R} \langle\eta\rangle^{-2s}|\hat{\varphi}(\xi - \eta)|^2 \dd\eta \\
+  &\lesssim \int_{|\eta| \le 2R} \langle\eta\rangle^{2|s|}\dd\eta
+   + \int_{|\eta| \ge 2R} \langle\eta\rangle^{2|s|}(1 + |\xi - \eta|^2)^{-\frac{d}{2} - |s| - 1}\dd\eta.
+\end{align*}
+这时注意，
+\[
+  \left.\begin{array}{l}
+    |\xi| \le R, \\
+    |\eta| \ge 2R
+  \end{array}\right\}
+  \Longrightarrow |\xi - \eta| \ge \frac{|\eta|}{2}.
+\]
+$\therefore$ 上式
+\[
+  \lesssim (1 + R^2)^{|s| + \frac{d}{2}} + \int \langle\eta\rangle^{-d - 2}\dd\eta.
+\]
+取 $R = 1$，上式 $\lesssim 1 \Longrightarrow$ 断言成立，定理证毕！\footnote{实际上对前文依 $\eps$ 固定下来的任意 $R > 0$，上式右端均给出与 $n$ 及 $|\xi| \le R$ 无关的有限上界 $M(R) < \infty$，从而断言成立（不必取 $R = 1$）。}
+\end{proof}
+
+余下还差引理 2.4.3 的证明：
+
+\begin{proof}[引理 2.4.3 的证明]
+$\widehat{\varphi u} = \hat{\varphi} * \hat{u}$。令
+\[
+  U_s(\xi) = \langle\xi\rangle^s \int_{\R^d} |\hat{\varphi}(\xi - \eta)|\cdot|\hat{u}(\eta)|\dd\eta.
+\]
+由于\footnote{此处推导对应 $s \ge 0$；对 $s < 0$，由 Peetre 不等式 $\langle\xi\rangle^s \le 2^{|s|/2}\langle\xi - \eta\rangle^{|s|}\langle\eta\rangle^s$，将下文中 $\hat{\varphi}$ 所乘权重改为 $\langle\cdot\rangle^{|s|}$ 即可（因 $\varphi \in \mathcal{S}$，仍有 $\|\langle\cdot\rangle^{|s|}\hat{\varphi}\|_{L^1} < \infty$）。}
+\[
+  \langle\xi\rangle^s
+  \le \bigl(1 + 2(|\xi - \eta|^2 + |\eta|^2)\bigr)^{s/2}
+  \le 2^{s/2}\langle\xi - \eta\rangle^s\langle\eta\rangle^s,
+\]
+故
+\begin{align*}
+  |U_s(\xi)|
+  &\le 2^{\frac{|s|}{2}}\int_{\R^d} \langle\xi - \eta\rangle^s |\hat{\varphi}(\xi - \eta)|\langle\eta\rangle^s |\hat{u}(\eta)|\dd\eta \\
+  &= 2^{\frac{|s|}{2}}\bigl(\langle\cdot\rangle^s |\hat{\varphi}|\bigr) * \bigl(\langle\cdot\rangle^s |\hat{u}|\bigr).
+\end{align*}
+由 Young 不等式，
+\begin{align*}
+  \|U_s(\xi)\|_{L^2}
+  &\lesssim 2^{\frac{|s|}{2}}\bigl\|\langle\cdot\rangle^s |\hat{u}|\bigr\|_{L^2}\cdot \bigl\|\langle\cdot\rangle^s |\hat{\varphi}|\bigr\|_{L^1} \\
+  &\le 2^{|s|/2}\|u\|_{H^s}\underbrace{\bigl\|\langle\cdot\rangle^s \hat{\varphi}\bigr\|_{L^1}}_{\lesssim 1\text{，因 }\varphi \in \mathcal{S}}. \qedhere
+\end{align*}
+\end{proof}
+
+最后我们证明 Sobolev 迹定理。考虑 $\R^d$ 中的 $d - 1$ 维超平面 $\{x_1 = 0\}$。由于它是 $L^d$-零测的，我们无法对一个 $L^p$ 函数 $u(x_1, x')$（$x' = (x_2, \dots, x_d)$，下同）定义它在该超平面上的取值，i.e.\ $\gamma u(x') := u(0, x')$ 并不良定。但迹定理告诉我们，我们可以先定义 $\gamma : \mathcal{S}(\R^d) \to \mathcal{S}(\R^{d-1})$，$\phi \mapsto \phi(0, x')$，再设法连续延拓，延拓的最终结果是 $H^s(\R^d) \to H^{s - \frac{1}{2}}(\R^{d-1})$，即丢半阶导数。
+
+\begin{center}
+注意这个 $s$ 是必须加以限制！
+\end{center}
+
+\medskip
+\noindent\textbf{定理 2.4.5（Trace lemma）}\quad $\boxed{s > \tfrac{1}{2}}$，则
+\[
+  \gamma : \begin{cases}
+    \mathcal{S}(\R^d) \longrightarrow \mathcal{S}(\R^{d-1}), \\
+    \phi \longmapsto \gamma\phi := \phi(0, x')
+  \end{cases}
+\]
+可以连续延拓到 $H^s(\R^d) \to H^{s - \frac{1}{2}}(\R^{d-1})$，\underline{\underline{并成为满射}}。
+
+\begin{proof}[证明]
+先证 $\operatorname{Im}\gamma \subseteq H^{s - \frac{1}{2}}(\R^{d-1})$。由 $\mathcal{S} \overset{\text{dense}}{\hookrightarrow} H^s$，故我们要证：$\exists C > 0$，s.t.\ $\forall \phi \in \mathcal{S}$，$\|\gamma(\phi)\|_{H^{s - \frac{1}{2}}} \le C\|\phi\|_{H^s}$。
+
+注意到
+\begin{align*}
+  \phi(0, x')
+  &= \int_{\R^d} \e^{2\pi\ii x'\cdot\xi'}\hat{\phi}(\xi_1, \xi')\dd\xi_1\dd\xi'
+   \qquad\text{（$x_1 = 0$ 所以 $\e^{\ii x_1\xi_1}$ 没了）} \\
+  &= \int_{\R^{d-1}} \e^{2\pi\ii x'\cdot\xi'}\left(\int_{\R} \hat{\phi}(\xi_1, \xi')\dd\xi_1\right)\dd\xi' \\
+  \Longrightarrow \widehat{\gamma\phi}(\xi')
+  &= \int_{\R} \hat{\phi}(\xi_1, \xi')\dd\xi_1 \\
+  \Longrightarrow |\widehat{\gamma\phi}(\xi')|^2
+  &\le \int_{\R} (1 + \xi_1^2 + |\xi'|^2)^{-s}\dd\xi_1 \cdot \int_{\R} |\hat{\phi}(\xi)|^2(1 + |\xi|^2)^s \dd\xi_1.
+\end{align*}
+$*$ $s > \dfrac{1}{2}$ 保证了第一个积分有限，直接计算有
+\[
+  \int (1 + \xi_1^2 + |\xi'|^2)^{-s}\dd\xi_1 = C_s(1 + |\xi'|^2)^{-s + \frac{1}{2}},
+  \qquad C_s = \int (1 + \lambda^2)^{-s}\dd\lambda.
+\]
+$\Longrightarrow \|\gamma(\phi)\|_{H^{s - \frac{1}{2}}}^2 \lesssim_s \|\phi\|_{H^s}^2$。
+
+再证满射，我们希望找到 $\gamma$ 的“逆”，i.e.\ $R : H^{s - \frac{1}{2}}(\R^{d-1}) \to H^s(\R^d)$，s.t.
+\[
+  \gamma R v = v, \quad \forall v \in \mathcal{S}(\R^{d-1}),
+  \qquad \|R v\|_{H^s(\R^d)} \lesssim \|v\|_{H^{s - \frac{1}{2}}(\R^{d-1})}.
+\]
+设 $\rho \in C_0^\infty(\R)$，$\rho(0) = 1$。定义
+\[
+  Rv(x) := \int_{\R^{d-1}} \e^{2\pi\ii x'\cdot\xi'}\rho(x_1\langle\xi'\rangle)\hat{v}(\xi')\dd\xi'.
+\]
+则\footnote{原笔记该行积分内误多抄了因子 $\e^{2\pi\ii x'\cdot\xi'}$；对 $x'$ 作 Fourier 变换后该因子即已消去，仅余对 $x_1 = t$ 的一维 Fourier 变换。}
+\[
+  \widehat{Rv}(\xi)
+  = \int \e^{-2\pi\ii t\xi_1}\rho(t\langle\xi'\rangle)\hat{v}(\xi')\dd t
+  = \langle\xi'\rangle^{-1}\hat{\rho}\!\left(\frac{\xi_1}{\langle\xi'\rangle}\right)\hat{v}(\xi').
+\]
+于是\footnote{原笔记在该推导的第 1、3、4 行中漏写了 $|\hat{\rho}(\xi_1/\langle\xi'\rangle)|^2$ 的平方（第 2 行已正确写出）。}
+\begin{align*}
+  \|Rv\|_{H^s}^2
+  &= \int_{\R^d} (1 + |\xi_1|^2 + |\xi'|^2)^s \langle\xi'\rangle^{-2}
+     \left|\hat{\rho}\!\left(\frac{\xi_1}{\langle\xi'\rangle}\right)\right|^2 |\hat{v}(\xi')|^2 \dd\xi \\
+  &\lesssim \int_{\R^d} \left(1 + \left(\frac{|\xi_1|}{\langle\xi'\rangle}\right)^2\right)^s
+     \langle\xi'\rangle^{2s - 2}
+     \left|\hat{\rho}\!\left(\frac{\xi_1}{\langle\xi'\rangle}\right)\right|^2 |\hat{v}(\xi')|^2 \dd\xi \\
+  &= \int_{\R^{d-1}} \left(\int_{\R} \left(1 + \left(\frac{|\xi_1|}{\langle\xi'\rangle}\right)^2\right)^s
+     \left|\hat{\rho}\!\left(\frac{\xi_1}{\langle\xi'\rangle}\right)\right|^2 \langle\xi'\rangle^{-1}\dd\xi_1\right)
+     \langle\xi'\rangle^{2s - 1}|\hat{v}(\xi')|^2 \dd\xi'.
+\end{align*}
+由 $\hat{\rho} \in \mathcal{S}$ 知，
+\[
+  \left(1 + \left(\frac{|\xi_1|}{\langle\xi'\rangle}\right)^2\right)^s
+  \left|\hat{\rho}\!\left(\frac{\xi_1}{\langle\xi'\rangle}\right)\right|^2
+  \lesssim_N \left(1 + \left(\frac{|\xi_1|}{\langle\xi'\rangle}\right)^2\right)^{s - N}
+  \qquad\text{（$N$ 充分大）}.
+\]
+代入上式 $\lesssim_N \|v\|_{H^{s - \frac{1}{2}}}^2$，且 $\gamma R v = v$ 显见。证毕。
+\end{proof}
+
+\subsection{第一型震荡积分（支撑曲面上的 Fourier 变换）}
+
+下面我们对“震荡积分”这一调和分析中最重要、最困难、也至今仍在发展的分支作一个入门介绍。震荡积分在色散方程，流体方程，以及数论的格点估计问题中十分重要，同时，至今仍未完全解决的调和分析四大猜想（限制性估计，Bochner--Riesz，局部光滑性，Kakeya 猜想）也都围绕震荡积分展开。
+
+首先看一个例子，考虑 $\R^d$ 上的 Schr\"odinger 方程，
+\[
+\begin{cases}
+  \ii\partial_t \psi + \Delta\psi = 0, \\
+  \psi(0) = \psi_0 \in \mathcal{S}(\R^d).
+\end{cases}
+\]
+由 Fourier 变换可得：$\widehat{\psi}(\xi, t) = \e^{-4\ii t\pi^2 |\xi|^2}\widehat{\psi}_0(\xi)$，
+\[
+\implies \psi(x, t) = \int_{\R^d} \e^{2\pi\ii x \cdot \xi} \e^{-4\ii t\pi^2 |\xi|^2} \widehat{\psi}_0(\xi)\dd\xi.
+\]
+现在，对上式右边的积分式，我们按如下方式看待：
+
+令 $P = \{(\xi, -2\pi|\xi|^2) \mid \xi \in \R^d\} \subseteq \R^{d+1}$，定义 $P$ 上的测度 $\mu(\dd\xi, \dd\tau) = \widehat{\psi}_0(\xi)\dd\xi$。由于对任何连续函数 $F$ 均有
+\[
+\int_{\R^{d+1}} F(\xi, \tau)\,\mu(\dd\xi, \dd\tau) = \int_{\R^d} F(\xi, -2\pi|\xi|^2)\,\widehat{\psi}_0(\xi)\dd\xi,
+\]
+所以解可以写作
+\[
+\psi(x, t) = \int_{\R^{d+1}} \e^{2\pi\ii(x \cdot \xi + t\tau)}\,\mu(\dd\xi, \dd\tau).
+\]
+换句话说，我们现在将 Schr\"odinger 方程的解写成了一个支撑在曲面 $P$ 上的测度 $\mu$ 的反 Fourier 变换。因此（本质上），要了解方程解的基本性质，就化为了研究支撑曲面上的测度的 Fourier 变换的性质，尤其是衰减性。
+
+\begin{exercise}
+证明：上述 Schr\"odinger 方程解有衰减估计
+\[
+\|\psi(t)\|_{L^\infty} \lesssim_d t^{-\frac{d}{2}} \|\psi_0\|_{L^1}.
+\]
+\end{exercise}
+
+现在我们设 $S \subset \R^d$ 是超曲面（i.e.\ $\dim S = d - 1$），$S$ 的 Gauss 曲率（主曲率之积）非零，$\dd\sigma$ 是 $S$ 上的 Lebesgue 测度。设 $\beta(x) \in C_c^\infty(\R^d)$，$\dd\mu(x) := \beta(x)\dd\sigma(x)$，
+\[
+\implies \widehat{\mathrm{d}\mu}(\xi) = \int_S \e^{-2\pi\ii x \cdot \xi}\dd\mu(x).
+\]
+我们最终目的是证明：
+\[
+\left|\widehat{\mathrm{d}\mu}(\xi)\right| \lesssim \langle\xi\rangle^{-\frac{d-1}{2}}.
+\]
+
+\begin{itemize}
+  \item \textbf{Gauss 曲率非零有什么用？}
+
+  考虑 $S$ 是 $\R^d$ 中的超平面，此时不妨 $S = \{x_d = 0\}$，$x' = (x_1, \dots, x_{d-1})$。则 $\forall\phi \in \mathcal{S}(\R^{d-1})$，
+  \[
+  \widehat{\phi\dd\sigma}(\xi) = \int_{\R^{d-1}} \e^{-2\pi\ii x' \cdot \xi'} \phi(x')\dd x'.
+  \]
+  这是一个 Schwartz 函数，但并不依赖于 $\xi_d$，从而沿 $\xi_d$ 方向无任何衰减。i.e.\ 在超平面一点处，$\widehat{\mathrm{d}\mu}$ 在该点（关于平面的）法向无衰减 $\implies$ 做不出衰减估计。
+\end{itemize}
+
+局部来看，我们可将超曲面 $S$ 参数化。我们不妨设 $S$ 过原点，且 $S$ 在原点处的切超平面为 $\{x_d = 0\}$。则在原点附近 $S$ 可以表示成 $x_d = \phi(x_1, \dots, x_{d-1})$，$\phi \in C_c^\infty(\R^{d-1})$，满足
+\[
+\phi(0) = \nabla\phi(0) = 0.
+\]
+对 $(d-1)\times(d-1)$ 方阵 $\left(\dfrac{\partial^2\phi}{\partial x_j \partial x_k}\right)(x_0)$，其特征值 $\lambda_1, \dots, \lambda_{d-1}$\footnote{原注此处将第 $d-1$ 个特征值笔误写作 $\lambda_d$；因方阵为 $(d-1)\times(d-1)$ 阶，应为 $\lambda_{d-1}$。此外仅当 $S$ 在 $x_0$ 处的切超平面水平（如 $x_0 = 0$ 处 $\nabla\phi(0)=0$）时，该 Hessian 矩阵的特征值与行列式才直接等于主曲率与 Gauss 曲率。}称作 $S$ 在 $x_0$ 处的主曲率，其乘积（Gaussian curvature）为
+\[
+K = \det\left(\frac{\partial^2\phi}{\partial x_j \partial x_k}\right)(x_0).
+\]
+
+所以，我们要研究的积分化作（此处 $2\pi$ 扔了无所谓）
+\[
+\widehat{\mathrm{d}\mu}(\xi) = \int_{\R^{d-1}} \e^{\ii\lambda\Phi(x', \eta)} a(x')\dd x' \qquad \textnormal{for some real-valued } a(x') \in C_0^\infty(\R^{d-1}),
+\]
+其中 $\lambda = |\xi| > 0$，$\xi = \lambda\eta$，$\eta$ 为 $\R^d$ 中的单位向量，相函数为\footnote{原注此处写作 $\Phi(x', \eta) = x' \cdot \eta = x_1\eta_1 + \dots + x_{d-1}\eta_{d-1} + \phi(x_1, \dots, x_{d-1})\eta_d$，意即 $(x', \phi(x')) \cdot \eta$（并可将常数 $-2\pi$ 吸收进参数或符号中）。}
+\[
+\Phi(x', \eta) = x_1\eta_1 + \dots + x_{d-1}\eta_{d-1} + \phi(x_1, \dots, x_{d-1})\eta_d,
+\]
+且满足
+\[
+\phi(0) = \nabla\phi(0) = 0, \qquad \det\left(\frac{\partial^2\phi}{\partial x_j \partial x_k}\right)(0) \neq 0.
+\]
+
+该积分的估计分作两部分：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\eta$ 充分接近 $\eta_N = (0, \dots, 0, 1)$，or $\eta_S = (0, \dots, 0, -1)$；
+  \item $\eta$ 不在 $\eta_N, \eta_S$ 的小邻域内。
+\end{enumerate}
+
+在 (1) 中：$\left.\nabla_{x'}\Phi(x', \eta_N)\right|_{x'=0} \equiv 0$（因 $\eta_N$ 前 $d-1$ 分量全是 $0$），且
+\[
+\det\left[\frac{\partial^2\Phi}{\partial x_j \partial x_k}\right](0, \eta_N) \neq 0 \qquad \left(\text{相当于是 } \begin{pmatrix} \left(\dfrac{\partial^2\phi}{\partial x_j \partial x_k}\right) & 0 \\ 0 & \partial_{dd}\Phi \end{pmatrix}\right),
+\]
+这来自于 Gauss 曲率 $\neq 0$ 的假设\footnote{原注括号内示意性写成了分块矩阵；严格而言 $\Phi(x', \eta_N) = \phi(x')$ 仅依赖于 $x' \in \R^{d-1}$，其关于 $x'$ 的 Hessian 矩阵直接就是 $(d-1)\times(d-1)$ 方阵 $\left(\frac{\partial^2\phi}{\partial x_j \partial x_k}\right)(0)$，由原点处 Gauss 曲率非零即知其行列式非零。}。从而对 $\eta_N$ 的一个小邻域，必有
+\[
+\det\left[\frac{\partial^2\Phi}{\partial x_j \partial x_k}\right](x'(\eta), \eta) \neq 0.
+\]
+这种情形是：相函数有临界点，且此临界点非退化（二阶导方阵非奇异）。
+
+在 (2) 中：
+\[
+\nabla_{x'}\Phi(x', \eta) = (\eta_1, \dots, \eta_{d-1}) + \eta_d\nabla\phi(x').
+\]
+而 $(\eta_1^2 + \dots + \eta_{d-1}^2)^{\frac{1}{2}} \ge C > 0$，$\nabla\phi(x') = O(x')$ as $x' \to 0$，
+\[
+\therefore\quad |\nabla_{x'}\Phi(x', \eta)| \ge C' > 0.
+\]
+这属于：相函数没有临界点的情况。
+
+现在我们的研究对象可以抽象成
+\[
+I(\lambda) = \int_{\R^d} \e^{\ii\lambda\Phi(y)} a(\lambda, y)\dd y,
+\]
+其中 $\Phi(0) = 0$，$\nabla\Phi(0) = 0$，且若 $y_0$ 为 $\Phi$ 的临界点，则 $\det\left(\dfrac{\partial^2\Phi}{\partial y_j \partial y_k}\right)(y_0) \neq 0$。区分两种情形：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Phi$ 无临界点，i.e.\ $|\nabla\Phi| \ge C > 0$；
+  \item $\Phi$ 有非退化临界点。
+\end{enumerate}
+下面我们证明：
+\begin{itemize}
+  \item (1) 情况：$|I(\lambda)| \lesssim \lambda^{-N}$，$\forall N \in \Z_+$；
+  \item (2) 情况：$|I(\lambda)| \lesssim \lambda^{-d/2}$。
+\end{itemize}
+若 (1)、(2) 对，那么支撑曲面上的测度的 Fourier 变换有 $|\xi|^{-\frac{d-1}{2}}$ 衰减就得证了。
+
+$\Phi$ 没有临界点的情况极其简单，只需不断地分部积分造出 $\lambda$ 的衰减即可。
+
+\begin{theorem}[Thm 2.5.1, Nonstationary phase]\label{thm:ha02-2.5.1}
+令 $I(\lambda) = \int_{\R^d} \e^{\ii\lambda\Phi(\xi)} a(\xi)\dd\xi$，且 $\nabla\Phi \neq 0$，则
+\[
+|I(\lambda)| \lesssim \lambda^{-N}, \qquad \forall N \in \N^+ \quad \textnormal{as } \lambda \to \infty.
+\]
+\end{theorem}
+
+\begin{proof}
+只用注意到，
+\[
+\frac{1}{\ii\lambda}\frac{\nabla\Phi}{|\nabla\Phi|^2} \cdot \nabla\bigl(\e^{\ii\lambda\Phi(\xi)}\bigr) = \e^{\ii\lambda\Phi(\xi)}
+\]
+（想象一维的情况：$\e^{\ii\lambda\Phi(\xi)} = \dfrac{1}{\ii\lambda\Phi'(\xi)}\bigl(\e^{\ii\lambda\Phi(\xi)}\bigr)'$）。
+
+令 $L = \dfrac{1}{\ii\lambda}\dfrac{\nabla\Phi \cdot \nabla}{|\nabla\Phi|^2}$，则可以算出 $L^* = \dfrac{\ii}{\lambda}\nabla\left(\dfrac{\nabla\Phi}{|\nabla\Phi|^2}\right)$\footnote{此处 $L^*$ 表示形式转置微分算子，作用于光滑紧支撑函数 $g$ 时即 $L^* g = \dfrac{\ii}{\lambda}\nabla \cdot \left(\dfrac{\nabla\Phi}{|\nabla\Phi|^2} g\right)$。}。因此 $\forall N \in \Z_+$，
+\begin{align*}
+|I(\lambda)| = \left|\int_{\R^d} \e^{\ii\lambda\Phi(\xi)} a(\xi)\dd\xi\right|
+&= \left|\int_{\R^d} L^N\bigl(\e^{\ii\lambda\Phi(\xi)}\bigr) a(\xi)\dd\xi\right| \\
+&= \left|\int_{\R^d} \e^{\ii\lambda\Phi(\xi)} (L^*)^N a(\xi)\dd\xi\right| \\
+&\le \int_{\R^d} \left|(L^*)^N a(\xi)\right|\dd\xi \lesssim \lambda^{-N}. \qedhere
+\end{align*}
+\end{proof}
+
+下面来看有临界点的情况，这种情况下做不到任意多阶衰减是因为分部积分时，在临界点处 $\nabla\Phi = 0$（分母会出现 $0$），造成积分没意义。换句话说，我们不能直接对 $I(\lambda)$ 作分部积分，但我们可以把临界点的一个小邻域抠掉，在剩下部分进行分部积分，之后单独处理临界点附近的部分。
+
+我们先看一维震荡积分\footnote{原注此处初记作 $I_0(\lambda)$ 且相函数变量暂写作 $\Phi(y)$，下文均统一记为 $I(\lambda)$ 与 $\Phi(\xi)$。}
+\[
+I(\lambda) = \int_0^\infty \e^{\ii\lambda\Phi(\xi)} a(\lambda, \xi)\dd\xi,
+\]
+满足 $\Phi(0) = \Phi'(0) = 0$，$\Phi'(\xi) \neq 0$ on $\operatorname{Spt}_\xi a(\lambda, \cdot)\setminus\{0\}$，$\Phi''(0) \neq 0$，再假设
+\[
+|\partial_\xi^\gamma \partial_\lambda^\alpha a(\lambda, \xi)| \lesssim (1 + \lambda)^{-\alpha}.
+\]
+
+\begin{theorem}[Thm 2.5.2, 1d Stationary Phase]\label{thm:ha02-2.5.2}
+此时，$\forall\alpha$，
+\[
+|\partial_\lambda^\alpha I(\lambda)| \lesssim_\alpha (1 + \lambda)^{-\frac{1}{2} - \alpha}.
+\]
+\end{theorem}
+
+\begin{proof}
+在进入关键步骤之前，我们首先对 $I(\lambda)$ 进行约化：
+\[
+\partial_\lambda^\alpha I(\lambda) = \sum_{j + k = \alpha} \frac{\alpha!}{j!\,k!} \int_0^\infty \e^{\ii\lambda\Phi(\xi)} (\ii\Phi(\xi))^j \partial_\lambda^k a(\lambda, \xi)\dd\xi.
+\]
+
+$\Phi$ 只有临界点（非退化）$\xi = 0$，故在 $0$ 处 Taylor 展开 $\Phi$ 有
+\[
+\Phi(\xi) = \xi^2 \eta(\xi) \qquad \textnormal{on } \operatorname{Spt}_\xi a,
+\]
+其中 $\eta$ 是一个 $C^\infty$ 函数，从而 $\Phi^\alpha = \xi^{2\alpha}\eta(\xi)^\alpha$。因此，Thm~2.5.2 可由如下引理直接得出（相当于把 $\Phi(\xi)$ 化成了幂函数）。
+\end{proof}
+
+\begin{lemma}[Lemma 2.5.1, Van der Corput 引理]\label{lem:ha02-2.5.1}
+设 $\Phi$ 如上所述，则 $\forall k \in \N$，
+\[
+\left|\int_0^\infty \e^{\ii\lambda\Phi(\xi)} \xi^k a(\lambda, \xi)\dd\xi\right| \lesssim_k \lambda^{-\frac{1+k}{2}}.
+\]
+\end{lemma}
+
+\begin{proof}
+现在开始抠临界点，要注意，不能直接将积分区域拆成 $\int_0^\eps + \int_\eps^\infty$，因为那样的话 $a(\lambda, \xi)\chi_{\xi \in (0, \eps)}$ or $\chi_{\xi \in (\eps, \infty)}$ 的光滑性丢失，所以，我们引进一个 $0$ 附近的光滑截断：
+\[
+\begin{cases}
+  \text{(1) 是为了保证振幅函数 } a \text{ 的光滑性}, \\
+  \text{(2) 是为了频率局部化，将 } \xi \text{ 选取到我们想要的值}.
+\end{cases}
+\]
+(2) 是有目的的，因为在临界点附近，我们并没有太多处理手段，所能做的都只是硬算 or 提出 $L^\infty$ norm。所以 $\xi$ 的局部化显得极其重要，下面的证明细节能看出这一点。
+
+现取 $\rho \in C_c^\infty(\R_{\ge 0})$，满足
+\[
+\rho(y) =
+\begin{cases}
+  1, & 0 \le y \le 1, \\
+  0 \le \rho \le 1 \textnormal{ smooth}, & 1 < y < 2, \\
+  0, & y \ge 2.
+\end{cases}
+\]
+取一个 $\delta > 0$（待定），将 $I_k = \int_0^\infty \e^{\ii\lambda\Phi(\xi)} \xi^k a(\lambda, \xi)\dd\xi$ 拆成两部分：
+\begin{align*}
+I_k &= \int_0^\infty \e^{\ii\lambda\Phi(\xi)} \xi^k a(\lambda, \xi) \underbrace{\rho\left(\frac{\xi}{\delta}\right)}_{\text{相当于限制了 } \xi \lesssim \delta}\dd\xi + \int_0^\infty \e^{\ii\lambda\Phi(\xi)} \xi^k a(\lambda, \xi)\left(1 - \rho\left(\frac{\xi}{\delta}\right)\right)\dd\xi \\
+&=: \mathrm{I} + \mathrm{II}.
+\end{align*}
+对第一部分\footnote{原注此处笔误写作 $\lesssim \xi^{k+1}$，按定积分上界应为 $\delta^{k+1}$（见下页合并估计）。}，
+\[
+|\mathrm{I}| \lesssim \int_0^{2\delta} \xi^k \dd\xi \lesssim \delta^{k+1} \qquad (\text{所以我们对临界点附近的积分真的没什么可做的}).
+\]
+
+在 $\mathrm{II}$ 中，先令 $L = \dfrac{1}{\ii\lambda\Phi'}\dfrac{\dd}{\dd\xi}$，则 $L^* = \dfrac{\partial}{\partial\xi}\dfrac{1}{\ii\lambda\Phi'}$\footnote{严格而言，分部积分所得形式转置算子带有负号，即 $L^* g = -\dfrac{\partial}{\partial\xi}\left(\dfrac{g}{\ii\lambda\Phi'}\right)$；此处省略负号不影响绝对值估计。}。于是
+\begin{align*}
+|\mathrm{II}| &\overset{\text{分部积分}}{=} \left|\int \e^{\ii\lambda\Phi} (L^*)^N \left(\xi^k a(\lambda, \xi)\left(1 - \rho\left(\frac{\xi}{\delta}\right)\right)\right)\dd\xi\right| \\
+&\le \int_{\xi > \delta} \left|(L^*)^N \left(\xi^k a(\lambda, \xi)\left(1 - \rho\left(\frac{\xi}{\delta}\right)\right)\right)\right|\dd\xi.
+\end{align*}
+$L^*$ 中有 $\dfrac{1}{\Phi'}$。由于 $\Phi(\xi) = \xi^2\eta(\xi) \approx \xi^2$ 知，$(\Phi'(\xi))^{-1} \lesssim \dfrac{1}{\xi}$。所以上式右边（被积函数）满足
+\[
+\left|(L^*)^N \left(\xi^k a(\lambda, \xi)\left(1 - \rho\left(\frac{\xi}{\delta}\right)\right)\right)\right| \lesssim \lambda^{-N} \max\left\{\xi^{k - 2N},\; \xi^{k - N}\delta^{-N}\right\}.
+\]
+\begin{itemize}
+  \item $\lambda^{-N}$ 的出现是因为 $(L^*)^N$ 带了 $\lambda^{-N}$ 的 decay，这很容易看出。
+  \item $\xi^{k - 2N}$ 是 $N$ 阶导全落在 $\xi^k$ 头上，$L^*(\xi^k) = \dfrac{1}{\ii\lambda\Phi'}\dfrac{\dd}{\dd\xi}(\xi^k) \sim \lambda^{-1}\xi^{k-2}$\footnote{注：按形式转置严格计算 $L^*(\xi^k) = -\dfrac{\dd}{\dd\xi}\left(\dfrac{\xi^k}{\ii\lambda\Phi'}\right)$，由 $(\Phi')^{-1} \sim \xi^{-1}$ 量级同样为 $\lambda^{-1}\xi^{k-2}$。}。即 $L^*$ 作用一次，$\xi$ 的幂次降低 $2$，作用 $N$ 次自然降低 $2N$。
+  \item $\xi^{k - N}\delta^{-N}$ 是 $N$ 阶导全落在 $1 - \rho\left(\dfrac{\xi}{\delta}\right)$ 头上，这个很容易看出。
+  \item $L^*$ 落在 $a$ 头上无所谓（回看 $a$ 的假设，$a$ 对 $\xi$ 求导，有界性不变）。
+\end{itemize}
+设 $\operatorname{Spt} a \subseteq (-c, c)$，则取 $N \ge k + 2$，有
+\[
+|\mathrm{II}| \lesssim \lambda^{-N} \int_\delta^c \left(\xi^{k - 2N} + \xi^{k - N}\delta^{-N}\right)\dd\xi \lesssim C\lambda^{-N}\delta^{1 + k - 2N}.
+\]
+从而
+\[
+|I_k(\lambda)| \le |\mathrm{I}| + |\mathrm{II}| \lesssim \delta^{1 + k} + \lambda^{-N}\delta^{1 + k - 2N}.
+\]
+让右边两项相等，取 $\delta = \dfrac{1}{\sqrt{\lambda}}$ 即有 $|I_k(\lambda)| \lesssim \lambda^{-\frac{k+1}{2}}$。
+\end{proof}
+
+很多时候，我们要用到变系数的 Thm~2.5.2。具体来说，设 $\Phi(x, y) \in C^\infty$ 实值，$\partial_y\Phi(0, 0) = 0$，$\partial_y^2\Phi(0, 0) \neq 0$。那么对 $\partial_y\Phi$ 用隐函数定理，有 $\exists!$ 光滑函数 $y = y(x)$ s.t.\ $\partial_y\Phi(x, y(x)) = 0$。对 $x$ 求导：
+\[
+\partial_{xy}\Phi(x, y(x)) + y'(x)\partial_y^2\Phi(x, y(x)) = 0 \implies y'(x) = -\frac{\partial_{xy}\Phi(x, y(x))}{\partial_y^2\Phi(x, y(x))}.
+\]
+此时我们考虑的是
+\[
+I(x, \lambda) = \int_{-\infty}^{\infty} \e^{\ii\lambda\Phi(x, y)} a(\lambda, x, y)\dd y,
+\]
+其中 $a \in C^\infty$，$\operatorname{Spt}_y a$ 很小，s.t.\ $y(x)$ 是 $\partial_y\Phi(x, y(x)) = 0$ 的唯一解（由隐函数定理可以保证做到），且
+\[
+|\partial_\lambda^\alpha \partial_x^{\beta_1} \partial_y^{\beta_2} a(\lambda, x, y)| \lesssim (1 + \lambda)^{-\alpha}.
+\]
+
+\begin{corollary}[Corollary 2.5.1]\label{cor:ha02-2.5.1}
+设 $a, \Phi$ 如上，则 $\forall\alpha, \beta \ge 0$，
+\[
+\left|\partial_\lambda^\alpha \partial_x^\beta \left(\e^{-\ii\lambda\Phi(x, y(x))} I(x, \lambda)\right)\right| \le C_{\alpha\beta}(1 + \lambda)^{-\frac{1}{2} - \alpha}, \qquad x \text{ 充分小}.
+\]
+\end{corollary}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+我们希望通过化简将问题归结到 Van der Corput 引理上，所以先算相函数。令
+\[
+\widetilde{\Phi}(x, y) = \Phi(x, y) - \Phi(x, y(x)),
+\]
+则 $\widetilde{\Phi}(x, y(x)) = 0$。
+
+当 $\beta = 0$ 时\footnote{严格而言，下列推导应保留归一化光滑振幅 $b_k(\lambda, x, y) := (1 + \lambda)^k \partial_\lambda^k a(\lambda, x, y)$ 在积分号内并对 $j + k = \alpha$ 各项取绝对值求和：由 $|\partial_y^\gamma \partial_\lambda^m b_k| \lesssim (1 + \lambda)^{-m}$，对 $\int \e^{\ii\lambda\widetilde{\Phi}(x, y)} b_k(\lambda, x, y)\dd y$ 应用 Thm~2.5.2 即得每项受 $(1 + \lambda)^{-\frac{1}{2} - j} \cdot (1 + \lambda)^{-k} = (1 + \lambda)^{-\frac{1}{2} - \alpha}$ 控制。}，
+\begin{align*}
+\partial_\lambda^\alpha \left(\e^{-\ii\lambda\Phi(x, y(x))} I(x, \lambda)\right)
+&= \sum_{j + k = \alpha} \frac{\alpha!}{j!\,k!} \int \partial_\lambda^j\left(\e^{\ii\lambda\widetilde{\Phi}(x, y)}\right) \cdot \underbrace{\partial_\lambda^k a(\lambda, x, y)}_{\lesssim (1 + \lambda)^{-k}} \dd y \\
+&\lesssim \int \partial_\lambda^j\left(\e^{\ii\lambda\widetilde{\Phi}(x, y)}\right) (1 + \lambda)^{-k}\dd y \\
+&\lesssim \partial_\lambda^j \int \e^{\ii\lambda\widetilde{\Phi}(x, y)} \cdot (1 + \lambda)^{-k}\dd y
+\underset{\text{Thm 2.5.2}}{\lesssim} (1 + \lambda)^{-\frac{1}{2} - j - k} = (1 + \lambda)^{-\frac{1}{2} - \alpha}.
+\end{align*}
+% 注：原件第 28 页下半部分关于 \beta \neq 0 的初稿已整体画叉作废，完整推导续见第 29 页（Part 5）。
+\end{proof}
+
+\begin{proof}[续证（$\beta \neq 0$ 情形）]
+当 $\beta \neq 0$ 时，我们展开相函数，注意到 $y(x)$ 为二阶点：
+\begin{align*}
+\widetilde{\Phi}(x, y) &= \Phi(x, y) - \Phi(x, y(x)) \\
+&= \frac{1}{2}(y - y(x))^2 \psi(x, y) \qquad \bigl(\text{因 } \partial_y\Phi(x, y(x)) = 0\text{，for some smooth } \psi\bigr).
+\end{align*}
+于是\footnote{严格按链式法则应为 $\partial_x\bigl(\e^{\ii\lambda\widetilde{\Phi}(x, y)}\bigr) = \ii\lambda\bigl(-(y - y(x))y'(x)\psi(x, y) + \frac{1}{2}(y - y(x))^2\partial_x\psi(x, y)\bigr)\e^{\ii\lambda\widetilde{\Phi}(x, y)}$；原注此处略去了因子 $\e^{\ii\lambda\widetilde{\Phi}(x, y)}$ 及常数系数 $-1, \frac{1}{2}$。}：
+\[
+\partial_x\left(\e^{\ii\lambda\widetilde{\Phi}(x, y)}\right) = \ii\lambda\left((y - y(x))y'(x)\psi(x, y) + (y - y(x))^2\partial_x\psi(x, y)\right).
+\]
+我们要证的是求一次 $\partial_x$，不改变 $\lambda$ 的幂次。因此，要设法消灭掉上面的 $\lambda$。
+
+回顾 Van der Corput 引理，当被积项出现 $y^k$ 时，$\lambda$ 衰减次数会增加 $\lambda^{-\frac{k}{2}}$ 次。而 $y(x) \approx 0$（因为本来就在 $0$ 附近用的隐函数定理），所以要设法造出 $(y - y(x))^2$，这样代入 Van der Corput 引理便能制造出额外的 $\lambda^{-1}$ 与上面的 $\lambda$ 抵消。
+
+因此，唯一的困难在于怎么对付 $y'(x)$。由隐函数定理，
+\[
+y'(x) = -\frac{\Phi_{xy}(x, y(x))}{\Phi_{yy}(x, y(x))}.
+\]
+现在，在 $y = y(x)$ 处展开 $\Phi_y(x, y)$，有：
+\[
+\Phi_y(x, y) = \underbrace{\Phi_y(x, y(x))}_{=\,0} + \Phi_{yy}(x, y(x))(y - y(x)).
+\]
+代入上式便有\footnote{原注此处写为 $y'(x) = -\bigl(\frac{\Phi_{xy}}{\Phi_y}(x, y)\bigr)(y - y(x))$ 并标示括号内非零；严格而言 $\Phi_y(x, y)$ 在 $y = y(x)$ 处为零，因此 $\Phi_{xy}/\Phi_y$ 在 $y = y(x)$ 处奇异而非光滑有界。标准的严格处理是利用 $\partial_x\widetilde{\Phi}(x, y) = \Phi_x(x, y) - \Phi_x(x, y(x)) = (y - y(x))g(x, y)$ 与 $\partial_y\widetilde{\Phi}(x, y) = \Phi_y(x, y) = (y - y(x))h(x, y)$（其中 $h(x, y) \neq 0$），写出 $\partial_x\bigl(\e^{\ii\lambda\widetilde{\Phi}}\bigr) = \frac{g(x, y)}{h(x, y)}\partial_y\bigl(\e^{\ii\lambda\widetilde{\Phi}}\bigr)$，再对 $y$ 作一次分部积分即可消去 $\lambda$，直接化归为 $\beta = 0$ 的情形。}
+\[
+y'(x) = -\underbrace{\left(\frac{\Phi_{xy}}{\Phi_y}(x, y)\right)}_{\neq\,0} \cdot (y - y(x)).
+\]
+这样\footnote{原注此处两处指数中漏写了因子 $\lambda$，现予补齐。}
+\begin{align*}
+\partial_x\left(\int \e^{\ii\lambda\widetilde{\Phi}(x, y)} a(\lambda, x, y)\dd y\right)
+&\lesssim \lambda^1 \int \e^{\ii\lambda\frac{(y - y(x))^2}{2}\psi} \cdot \underbrace{(y - y(x))^2}_{\approx\,y^2\text{，因 } y(x) \approx 0} \cdot \widetilde{a}(\lambda, x, y)\dd y \\
+&\overset{\text{Van der Corput}}{\lesssim} \lambda^1 \cdot \lambda^{-1 - \frac{1}{2}} = \lambda^{-\frac{1}{2}}.
+\end{align*}
+说明 $\partial_x$ 作用上来，不改变 $\lambda$ 幂次，于是化为 $\beta = 0$ 的情况。证毕！
+\end{proof}
+
+\begin{remark}
+类似于 Van der Corput 引理，我们可以证明：若 $\Phi^{(j)}(0) = 0$（$0 \le j \le k - 1$），且 $\Phi^{(k)}(0) \neq 0$，则
+\[
+|I(\lambda)| \lesssim \lambda^{-\frac{1}{k}}.
+\]
+具体证明见 Stein《调和分析》8.1 节。
+\end{remark}
+
+下面讨论高维震荡积分：
+\[
+I(\lambda) = \int_{\R^d} \e^{\ii\lambda\Phi(\xi)} a(\lambda, \xi)\dd\xi, \qquad \lambda > 0.
+\]
+设 $\Phi$ 实值 $C^\infty$，$\operatorname{Spt} a$ 紧，
+\[
+\nabla\Phi(\xi_0) = 0, \qquad \det\left(\frac{\partial^2\Phi}{\partial\xi_j \partial\xi_k}\right)(\xi_0) \neq 0,
+\]
+i.e.\ $\xi_0$ 为 $\Phi$ 的唯一非退化临界点。设
+\[
+|\partial_\lambda^\alpha \partial_\xi^\gamma a(\lambda, \xi)| \lesssim (1 + \lambda)^{-\alpha}.
+\]
+
+本节结果如下：
+
+\begin{theorem}[Thm 2.5.3, $\R^d$ stationary phase]\label{thm:ha02-2.5.3}
+设 $0$ 是如上所述 $\Phi$ 的一个非退化临界点，则若 $\nabla\Phi(\xi) \neq 0$ on $\operatorname{Spt}_\xi a(\lambda, \cdot)\setminus\{0\}$，便有
+\[
+|\partial_\lambda^\alpha I(\lambda)| \lesssim (1 + \lambda)^{-\frac{d}{2} - \alpha}.
+\]
+\end{theorem}
+
+\begin{proof}
+我们希望将 $d$ 维振荡积分化成一维的，再套用一维的结论，正好契合。但现在问题是：
+\begin{enumerate}[label=(\arabic*)]
+  \item 即使 $\Phi(\xi) \approx \xi^T \cdot H(0) \cdot \xi$ 是个 $d$ 重二次型，$\Phi$ 也未必有变量分离的形式（除非 $\operatorname{Hess}(0)$ 对角）；
+  \item Van der Corput 引理有无 $\R^d$ 版本。
+\end{enumerate}
+要知道 Van der Corput 引理是我们证明 Type I 震荡积分的核心工具，若 (1)(2) 有一个做不到，那么就寸步难行了。但幸运的是，(1)(2) 均可做到，这样 Thm~2.5.3 便由如下引理得出。
+\end{proof}
+
+首先，
+\begin{lemma}[Lemma 2.5.2]\label{lem:ha02-2.5.2}
+若 $Q(\xi) = \dfrac{1}{2}\left(\xi_1^2 + \dots + \xi_j^2 - \xi_{j+1}^2 - \dots - \xi_d^2\right)$，则
+\[
+\left|\partial_\lambda^\alpha \int_{\R^d} \e^{\ii\lambda Q(\xi)} a(\lambda, \xi)\dd\xi\right| \lesssim \lambda^{-\frac{d}{2} - |\alpha|}.
+\]
+\end{lemma}
+结论显然，特么都分离变量了。
+
+\begin{lemma}[Lemma 2.5.3, Van der Corput]\label{lem:ha02-2.5.3}
+令 $\xi^\alpha = \xi_1^{\alpha_1} \cdots \xi_d^{\alpha_d}$，则
+\[
+\left|\int_{\R^d} \e^{\ii\lambda Q(\xi)} a(\lambda, \xi)\xi^\alpha \dd\xi\right| \lesssim_\alpha (1 + \lambda)^{-\frac{d + |\alpha|}{2}}.
+\]
+且若 $|\alpha|$ 奇，右边可以改进为 $(1 + \lambda)^{-\frac{d + 1 + |\alpha|}{2}}$。
+\end{lemma}
+
+\begin{proof}
+对 $d$ 归纳。$d = 1$ 即为一维 Van der Corput 引理。设对 $d - 1$ 成立，$d$ 时，用 Fubini 定理，
+记 $Q(\xi') := Q(\xi) - \dfrac{\xi_1^2}{2}$，则
+\[
+\int_{\R^d} \e^{\ii\lambda Q(\xi)} a(\lambda, \xi)\xi^\alpha \dd\xi
+= \int_{\R^{d-1}} \e^{\ii\lambda Q(\xi')} \underbrace{\left(\int_{\R} \e^{\ii\lambda\frac{\xi_1^2}{2}} a(\lambda, \xi_1, \xi') \xi_1^{\alpha_1}\dd\xi_1\right)}_{=\,\widetilde{a}(\lambda, \xi') \in C_c^\infty(\R^{d-1})} (\xi')^{\alpha'} \dd\xi',
+\]
+且
+\[
+|\partial_\lambda^j \partial_{\xi'}^{\gamma'} \widetilde{a}| \lesssim (1 + \lambda)^{-\frac{1 + \alpha_1}{2} - j}.
+\]
+再用归纳假设便有\footnote{将 $\widetilde{a}(\lambda, \xi')$ 归一化为 $(1 + \lambda)^{\frac{1 + \alpha_1}{2}}\widetilde{a}(\lambda, \xi')$ 即可套用 $d - 1$ 维归纳假设；两端同除以 $(1 + \lambda)^{\frac{1 + \alpha_1}{2}}$ 即得最终估计 $(1 + \lambda)^{-\frac{1 + \alpha_1}{2} - \frac{(d - 1) + |\alpha'|}{2}} = (1 + \lambda)^{-\frac{d + |\alpha|}{2}}$。}
+\[
+\left|\lambda^{\frac{1 + \alpha_1}{2}} \int_{\R^{d-1}} \e^{\ii\lambda Q(\xi')} \widetilde{a}(\lambda, \xi') (\xi')^{\alpha'} \dd\xi'\right| \lesssim (1 + \lambda)^{-\frac{(d - 1) + |\alpha'|}{2}},
+\]
+从而
+\[
+\left|\int_{\R^d} \e^{\ii\lambda Q(\xi)} a(\lambda, \xi)\xi^\alpha \dd\xi\right| \lesssim (1 + \lambda)^{-\frac{d + |\alpha|}{2}}.
+\]
+
+若 $|\alpha|$ 奇，不妨 $\alpha_1$ 奇，则 $\alpha_1 \ge 1$（说明可以承受一次分部积分带来的 $\xi_1^{-1}$）。于是\footnote{原注分部积分结果中略去了负号与求导系数 $(\alpha_1 - 1)$，不影响量级估计。此外当 $\alpha_1 \ge 3$ 时第二项仍出现，此时剩余总次数 $|\alpha| - 2$ 仍为奇数，对 $|\alpha|$ 归纳同样可得衰减 $\lambda^{-1}\cdot\lambda^{-\frac{d + 1 + (|\alpha| - 2)}{2}} = \lambda^{-\frac{d + 1 + |\alpha|}{2}}$。}
+\begin{align*}
+\int_{-\infty}^{+\infty} \e^{\ii\lambda\xi_1^2/2} a(\lambda, \xi_1, \xi') \xi_1^{\alpha_1}\dd\xi_1
+&= \int_{-\infty}^{+\infty} \frac{1}{\ii\lambda}\frac{\dd}{\dd\xi_1}\left(\e^{\ii\lambda\frac{\xi_1^2}{2}}\right) a(\lambda, \xi_1, \xi') \xi_1^{\alpha_1 - 1}\dd\xi_1 \\
+&\overset{\text{分部积分}}{=} -\frac{1}{\ii\lambda}\int_{-\infty}^{+\infty} \e^{\ii\lambda\frac{\xi_1^2}{2}} \partial_{\xi_1} a(\lambda, \xi_1, \xi') \xi_1^{\alpha_1 - 1}\dd\xi_1 \\
+&\quad - \frac{\alpha_1 - 1}{\ii\lambda}\int_{-\infty}^{+\infty} \e^{\ii\lambda\frac{\xi_1^2}{2}} a(\lambda, \xi_1, \xi') \xi_1^{\alpha_1 - 2}\dd\xi_1,
+\end{align*}
+其中第二项若 $\alpha_1 = 1$ 则没有这项（因 $1$ 求导为 $0$）。从而这一层积分至少给出了 $\lambda^{-1}$ 的衰减。之后，还剩 $d$ 维常规积分（即化为上面的一般情况），按归纳假设 decay 应为 $\lambda^{-\frac{d}{2} - \frac{|\alpha| - 1}{2}}$。
+\[
+\therefore\quad \text{合起来} \lesssim \lambda^{-\frac{d + 1}{2} - \frac{|\alpha|}{2}}. \qedhere
+\]
+\end{proof}
+
+现在还差 (2)\footnote{此处指前文问题 (1)，即如何通过局部坐标变换将一般相函数化为标准二次型 $Q(\xi)$。}，即任何一个满足条件的相函数，可否在 $\xi = 0$ 附近找到合适的坐标卡，使之成为 $Q(\xi)$ 的形式呢？那么 Morse 引理给出肯定的答案。
+
+\begin{lemma}[Lemma 2.5.4, Morse]\label{lem:ha02-2.5.4}
+设 $\Phi$ 在 $\xi = 0$ 处有非退化临界点，$\Phi(0) = 0$，则在 $\xi = 0$ 附近存在光滑坐标卡（smooth chart）$\xi \mapsto \widetilde{\xi}$，s.t.
+\[
+\Phi(\widetilde{\xi}) = \frac{1}{2}\left(\widetilde{\xi}_1^2 + \dots + \widetilde{\xi}_j^2 - \widetilde{\xi}_{j+1}^2 - \dots - \widetilde{\xi}_d^2\right).
+\]
+\end{lemma}
+
+\begin{proof}
+由于 $\operatorname{Hess}\Phi(0)$ 非退化，$\therefore$ 可通过换基，使得
+\[
+\operatorname{Hess}\Phi(0) = \frac{\partial^2\Phi}{\partial\xi_j \partial\xi_k}(0) =
+\begin{pmatrix}
+  1 & & & & & \\
+  & \ddots & & & & \\
+  & & 1 & & & \\
+  & & & -1 & & \\
+  & & & & \ddots & \\
+  & & & & & -1
+\end{pmatrix}.
+\]
+$\therefore\ \partial_{\xi_1}\Phi = 0$，$\partial_{\xi_1}^2\Phi \neq 0$ at $\xi = 0$。由隐函数定理，$\exists$ 光滑函数 $\overline{\xi}_1 = \overline{\xi}_1(\xi')$，s.t.\ $\partial_{\xi_1}\Phi(\overline{\xi}_1, \xi') = 0$。作变量代换：$\xi \mapsto (\xi_1 - \overline{\xi}_1, \xi')$，不妨 $\overline{\xi}_1 = 0 \implies \partial_{\xi_1}\Phi(0, \xi') = 0$。
+
+Taylor 展开：
+\[
+\Phi(\xi) = \Phi(0, \xi') + c(\xi)\frac{1}{2}\xi_1^2, \qquad c(\xi) \in C^\infty\text{，且在 } 0 \text{ 附近} > 0.
+\]
+$\therefore$ 令 $\widetilde{\xi}_1(\xi) = \sqrt{c(\xi)}\,\xi_1$，便有 $\Phi(\xi) = \dfrac{1}{2}\widetilde{\xi}_1^2 + \widetilde{\Phi}(\xi')$。逐层归纳即得。
+\end{proof}
+
+\begin{remark}
+需要注意，Morse 引理仅是 locally 的结果，但我们已假设 $\xi \neq 0$ 时 $\nabla\Phi \neq 0$，从而不妨可设 $\operatorname{Spt}_\xi a$ 充分小，化为 local 的情形。
+\end{remark}
+
+$\R^d$ 版也有变系数的情况，证明如法炮制，我们只给出结果。
+
+设 $\Phi(x, y) \in C^\infty$，$\nabla_y\Phi(0, 0) = 0$\footnote{原注此处笔误写作 $\nabla_x\Phi(0, 0) = 0$，由下一行隐函数定理条件知应为 $\nabla_y\Phi(0, 0) = 0$。}，$\det\left(\dfrac{\partial^2\Phi}{\partial y_j \partial y_k}\right) \neq 0$ at $(0, 0)$。则据隐函数定理，$\nabla_y\Phi(x, y(x)) = 0$ 在 $x$ 小时有唯一解 $y = y(x)$，$y(x)$ 称作 $\Phi$ 的驻相点（Stationary phase point）。对
+\[
+I(x, \lambda) = \int_{\R^d} \e^{\ii\lambda\Phi(x, y)} a(\lambda, x, y)\dd y, \qquad \operatorname{Spt}_y a \text{ 充分小},
+\]
+且 $|\partial_\lambda^\alpha \partial_x^{\beta_1} \partial_y^{\beta_2} a(\lambda, x, y)| \lesssim (1 + \lambda)^{-\alpha}$，则\footnote{类比 Corollary~2.5.1，一般情形下对 $x$ 求导时需先提取驻相因子 $\e^{-\ii\lambda\Phi(x, y(x))}$，即 $\left|\partial_\lambda^\alpha \partial_x^\gamma\left(\e^{-\ii\lambda\Phi(x, y(x))} I(x, \lambda)\right)\right| \lesssim_{\alpha, \gamma} (1 + \lambda)^{-\frac{d}{2} - \alpha}$。}
+\[
+|\partial_\lambda^\alpha \partial_x^\gamma I(x, \lambda)| \lesssim_{\alpha, \gamma} (1 + \lambda)^{-\frac{d}{2} - \alpha}.
+\]
+
+最后，我们用震荡积分法来估计 $B(0, \lambda) \subseteq \R^d$ 中格点个数。
+
+\begin{theorem}[Thm 2.5.5, Hlawka Thm]\label{thm:ha02-2.5.5}
+设 $N(\lambda) = \#\{j \in \Z^d \mid |j| \le \lambda\}$，$B = B(0, 1) \subseteq \R^d$，则
+\[
+N(\lambda) = \operatorname{Vol}(B) \cdot \lambda^d + O\left(\lambda^{d - 2 + \frac{2}{d + 1}}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1：光滑化。}
+
+Fix a $\beta \in C_c^\infty\left(B\left(0, \frac{1}{2}\right)\right)$，$\int \beta = 1$，$\beta \ge 0$。设 $\chi_\lambda = \chi_{B(0, \lambda)}$，则对 $\eps > 0$，定义光滑化：令
+\[
+\widetilde{\chi}_\lambda(\eps, x) := \left(\eps^{-d}\beta\left(\frac{\cdot}{\eps}\right) * \chi_\lambda\right)(x),
+\]
+\[
+\widetilde{N}(\eps, \lambda) = \sum_{j \in \Z^d} \widetilde{\chi}_\lambda(\eps, j),
+\]
+而 $N(\lambda) = \sum_{j \in \Z^d} \chi_\lambda(j)$。
+
+\textbf{Step 2：比较 $\widetilde{N}$ 与 $N$。}
+
+由 $\beta$ 支集于 $B\left(0, \frac{1}{2}\right)$ 中，所以 $\widetilde{\chi}_\lambda$ 与 $\chi_\lambda$ 支集至多差 $\eps$，i.e.\ $\chi_\lambda(x) = \widetilde{\chi}_\lambda(\eps, x)$ if $|x| \notin [\lambda - \eps, \lambda + \eps]$。
+\[
+\implies \widetilde{N}(\eps, \lambda - \eps) \le N(\lambda) \le \widetilde{N}(\eps, \lambda + \eps),
+\]
+于是只用估计 $\widetilde{N}$。
+
+\textbf{Step 3：}Poisson 求和公式（Thm~2.4.1）表明：
+\[
+\sum_{j \in \Z^d} f(j) = \sum_{j \in \Z^d} \widehat{f}(j).
+\]
+令 $f = \widetilde{\chi}_\lambda(\eps, x)$，则 $\widehat{f} = \widehat{\chi}_\lambda(\xi)\widehat{\beta}(\eps\xi)$。代入 Poisson 求和公式有：
+\begin{align*}
+\widetilde{N}(\eps, \lambda) &= \sum_{j \in \Z^d} \widehat{\chi}_\lambda(j)\widehat{\beta}(\eps j) \\
+&= \lambda^d \sum_{j \in \Z^d} \widehat{\chi}_1(\lambda j)\widehat{\beta}(\eps j).
+\end{align*}
+Recall：$\widehat{f}(0) = \int f\e^{-2\pi\ii \cdot 0 \cdot x}\dd x = \int f$。所以，单独拿出 $j = 0 \in \Z^d$ 那项，得：
+\[
+\widetilde{N}(\eps, \lambda) = \operatorname{Vol}(B)\lambda^d + \lambda^d \sum_{j \in \Z^d \setminus \{0\}} \widehat{\chi}_1(\lambda j)\widehat{\beta}(\eps j).
+\]
+由
+\[
+\begin{cases}
+  \text{Cor~2.5.3：} \left|\widehat{\chi}_1(\xi)\right| \lesssim (1 + |\xi|)^{-\frac{d + 1}{2}}, \\
+  \beta \in C_0^\infty \implies |\widehat{\beta}(\xi)| \lesssim (1 + |\xi|)^{-N}, \quad \forall N,
+\end{cases}
+\]
+故\footnote{原注此处写作 $\widetilde{N}(\eps, \lambda) \lesssim \operatorname{Vol}(B) + \lambda^d \sum_{j \in \Z^d \setminus \{0\}} (1 + |\lambda j|)^{-\frac{d+1}{2}}(1 + |\eps j|)^{-N}$，漏写了主项因子 $\lambda^d$，且后续实际估计的是余项 $\widetilde{N}(\eps, \lambda) - \operatorname{Vol}(B)\lambda^d$。}
+\[
+\left|\widetilde{N}(\eps, \lambda) - \operatorname{Vol}(B)\lambda^d\right| \lesssim \lambda^d \cdot \sum_{j \in \Z^d \setminus \{0\}} (1 + |\lambda j|)^{-\frac{d + 1}{2}} (1 + |\eps j|)^{-N}.
+\]
+对求和项用黎曼积分近似：
+\begin{align*}
+\sum_{j \in \Z^d \setminus \{0\}} (1 + |\lambda j|)^{-\frac{d + 1}{2}} (1 + |\eps j|)^{-N}
+&\approx \int_{|\xi| \ge 1} (1 + \lambda|\xi|)^{-\frac{d + 1}{2}} (1 + |\eps\xi|)^{-N}\dd\xi \\
+&= \underbrace{\int_{1 \le |\xi| \le \frac{1}{\eps}}}_{\substack{\text{此时 } \eps\xi \text{ 小，} \\ \text{只看本项}}} + \underbrace{\int_{|\xi| > \frac{1}{\eps}}}_{\substack{\text{此时 } |\xi| \approx \frac{1}{\eps} \\ \text{直接代入}}} \\
+&\lesssim \lambda^{-\frac{d + 1}{2}} \eps^{-\frac{d - 1}{2}} + \left(\frac{\lambda}{\eps}\right)^{-\frac{d + 1}{2}} \eps^{-d} \\
+&\lesssim \lambda^{-\frac{d + 1}{2}} \eps^{-\frac{d - 1}{2}}.
+\end{align*}
+\[
+\therefore\quad \widetilde{N}(\eps, \lambda) = \operatorname{Vol}(B)\lambda^d + O\left(\lambda^{\frac{d - 1}{2}} \eps^{-\frac{d - 1}{2}}\right).
+\]
+$\lambda$ 换成 $\lambda \pm \eps$，而 $(\lambda \pm \eps)^d = \lambda^d + O(\eps\lambda^{d - 1})$，
+\[
+\therefore\quad N(\lambda) = \operatorname{Vol}(B)\lambda^d + O\left(\eps\lambda^{d - 1} + \lambda^{\frac{d - 1}{2}} \eps^{-\frac{d - 1}{2}}\right).
+\]
+取 $\eps = \lambda^{-\frac{d - 1}{d + 1}}$ 使上述两项相等，便有余项 $= O\left(\lambda^{d - 2 + \frac{2}{d + 1}}\right)$。
+\end{proof}
+
+\end{document}

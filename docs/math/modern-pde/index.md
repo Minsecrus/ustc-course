@@ -1,5 +1,22 @@
 # 微分方程 2（现代偏微分方程）
 
+<details class="course-materials">
+<summary>课程资料（11 篇）</summary>
+
+- [Evans 第 5 章笔记　Sobolev 空间](/materials/evans-5)
+- [Evans 第 5 章习题解答　Sobolev 空间](/materials/evans-5-exercises)
+- [Evans 第 6 章笔记　二阶线性椭圆方程](/materials/evans-6)
+- [Evans 第 6 章习题解答　二阶线性椭圆方程](/materials/evans-6-exercises)
+- [Evans 第 7 章笔记　线性演化方程与扩展专题](/materials/evans-7)
+- [Evans 第 7 章习题解答　线性演化方程](/materials/evans-7-exercises)
+- [Evans 第 8 章笔记　变分法](/materials/evans-8)
+- [Evans 第 8 章习题解答　变分法](/materials/evans-8-exercises)
+- [Evans 第 9 章笔记　非变分技巧](/materials/evans-9)
+- [Evans 第 12 章笔记　非线性波方程](/materials/evans-12)
+- [Evans 第 12 章习题解答　非线性波方程](/materials/evans-12-exercises)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期现代偏微分方程期中试卷 | [试题](/math/modern-pde/2026-spring-midterm)<br>[答案](/math/modern-pde/2026-spring-midterm-answers)<br>[试题+答案](/math/modern-pde/2026-spring-midterm-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2026-spring-midterm.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2026-spring-midterm-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/modern-pde/pdf/2026-spring-midterm-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/modern-pde/latex/2026-spring-midterm/2026-spring-midterm.tex) |

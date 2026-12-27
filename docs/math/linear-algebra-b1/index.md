@@ -1,5 +1,12 @@
 # 线性代数 B1
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [全国大学生数学竞赛 · 解析几何与线性代数](/materials/cmc-geometry-linear-algebra)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期线性代数 B1 期中试卷 | [试题](/math/linear-algebra-b1/2026-spring-midterm)<br>[答案](/math/linear-algebra-b1/2026-spring-midterm-answers)<br>[试题+答案](/math/linear-algebra-b1/2026-spring-midterm-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2026-spring-midterm.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2026-spring-midterm-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/linear-algebra-b1/pdf/2026-spring-midterm-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/linear-algebra-b1/latex/2026-spring-midterm/2026-spring-midterm.tex) |

@@ -1,0 +1,191 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{算法基础期末复习（陈雪班）}
+
+按陈雪班期末复习材料选题重写。图中有 $n$ 个顶点、$m$ 条边。复杂度默认用邻接表存图，单次权值运算耗时为常数。
+
+\section*{一、最短路先看负边与可达性}
+
+\textbf{单源，非负边。} Dijkstra 每次取出暂定距离最小的未定点 $u$，用 $d(u)+w(u,v)$ 松弛邻点。证明时，在一条到 $u$ 的最短路上取第一个未定点 $x$。其前驱已完成松弛，且从 $x$ 到 $u$ 的后缀非负，所以 $u$ 此时可以定值。可降键二叉堆耗时 $O((n+m)\log n)$，斐波那契堆的摊还总时间为 $O(m+n\log n)$。若允许同一点反复入堆，取出时要跳过旧距离，堆大小可达 $O(m)$。
+
+\textbf{单源，允许负边。} Bellman--Ford 初始化 $d(s)=0$，其余为无穷。扫描所有边 $i$ 轮后，至多经过 $i$ 条边的路径都已得到考虑。无可达负环时，最短路可以取为简单路径，因此 $n-1$ 轮足够。若下一轮仍能从有限距离出发松弛，就存在从 $s$ 可达的负环。时间为 $O(nm+n)$。队列优化只把距离变小的点加入待处理集合，最坏时间仍需按原量级估计。
+
+\textbf{反例。} 若 $s$ 只连向 $a$，另有孤立分量 $b\to c\to b$，两边权分别为 $1,-2$，从 $s$ 出发无法发现该负环。要检验全图，可以新增一个源点，向每个顶点连权为零的边。
+
+\subsection*{全源问题的两种处理}
+
+Floyd--Warshall 适合稠密图。令 $D^{(k)}_{ij}$ 表示中间点限于前 $k$ 个顶点的最短距离，初值取直接边的最小权值，对角线还要考虑空路径。无负环时有
+\[
+ D^{(k)}_{ij}=\min\{D^{(k-1)}_{ij},D^{(k-1)}_{ik}+D^{(k-1)}_{kj}\}.
+\]
+原地更新时 $k$ 放在最外层。总时间 $O(n^3)$，空间 $O(n^2)$。若最后 $D_{kk}<0$，则任意能到 $k$ 且可从 $k$ 到达终点的点对，都可借绕行把路径权降到任意小。
+
+Johnson 先加零权超级源，用 Bellman--Ford 得到势函数 $h(v)$。若发现负环就停止。否则由三角不等式，
+\[
+ w'(u,v)=w(u,v)+h(u)-h(v)\ge0,\qquad
+ d(s,t)=d'(s,t)-h(s)+h(t).
+\]
+沿一条路径求和，中间点的势抵消，同一对端点间的路径次序不变。去掉超级源，对每个点做一次二叉堆 Dijkstra，总时间为 $O(n(n+m)\log n)$。
+
+\section*{二、生成树与一条边的替换}
+
+考虑无向连通带权图。Kruskal 从小到大扫描边，用并查集跳过会成环的边，排序主导时间 $O(m\log m)$。Prim 从一个点出发，每步选跨出已建树的最轻边，二叉堆实现耗时 $O(m\log n)$。两者都可用割性质证明。若最优树缺少所选轻边，加入后形成的环上必有另一条跨割边，交换不会增重。
+
+设已求出最小生成树 $T$，总权为 $W$。加入非树边 $(u,v)$，权为 $w$，再从树上 $u,v$ 路径删去权为 $x$ 的边，新树的权为 $W+w-x$。记路径最大权为 $a$、严格次大权为 $b$。
+\begin{itemize}
+\item 允许同权的另一棵树时取 $x=a$。若要求树权严格增加，$w>a$ 时也取 $a$。
+\item 若 $w=a$ 且要求严格增加，取 $x=b$。路径上没有较小权值时跳过这条非树边。全部候选为空时，对应的另一棵树不存在。
+\end{itemize}
+
+例如三角形三条边权为 $2,4,4$，一棵最小树权为 $6$。加剩下的 $4$，删 $4$ 得另一棵权为 $6$ 的树，删 $2$ 得严格次小权 $8$。大图可用倍增预处理每个点向上 $2^j$ 条边的祖先及沿途最大的两个不同权值，每次查路径耗时 $O(\log n)$。
+
+\section*{三、网络流与匹配}
+
+\subsection*{由剩余网络给出最优性证据}
+
+容量 $c$、流量 $f$ 的一条弧贡献正向剩余容量 $c-f$ 和反向剩余容量 $f$。反向弧允许撤销先前选择。每次沿源到汇的剩余路径增广该路径上的最小剩余容量。找不到路径时，令 $S$ 为从源仍能到达的点集。原图中从 $S$ 指向外面的弧已满，反向跨入 $S$ 的弧流量为零，故流值等于割容量，达到了上界。
+
+Edmonds--Karp 用广度优先搜索选边数最少的增广路，耗时 $O(nm^2)$。Dinic 按剩余距离分层，只沿层数加一的弧增广，直到本轮分层图中所有源汇路径均被阻断，再重建分层。它求的是阻塞流，单次路径选择无需使增广量最大。普通容量网络的时间上界为 $O(n^2m)$。
+
+\subsection*{把二分匹配写成单位容量流}
+
+Berge 引理指出，匹配 $M$ 最大当且仅当不存在两端未匹配且交替经过非匹配边、匹配边的增广路。将二分图每条边从左侧指向右侧，另设源连所有左点、所有右点连汇，各边容量均为一。整数最大流中取流量为一的左右边，得到最大匹配。
+
+\textbf{例。} 左点 $a,b$，右点 $1,2$，边为 $a1,a2,b1$。先选 $a1$ 后，从 $b$ 走 $b,1,a,2$，翻转沿途匹配状态，得到 $b1,a2$。在流网络中 $1\to a$ 正是反向剩余弧。
+
+二分图中最小点覆盖大小等于最大匹配大小。由未匹配左点出发，沿非匹配边向右、匹配边向左可达的点集记为 $Z$。最大匹配对应的一个最小点覆盖是 $(L\setminus Z)\cup(R\cap Z)$。其补集给出最大独立集。若问题改为两侧各 $k$ 点的最大权完美匹配，可用 $O(k^3)$ 的匈牙利算法处理指派问题。
+
+\section*{四、用对偶变量验证线性规划解}
+
+约定原问题为最大化 $c^Tx$，约束 $Ax\le b,\ x\ge0$。最小化目标可先取负，方向相反的不等式两侧同乘 $-1$，等式可以拆成两条不等式，自由变量可以写成两个非负变量之差。松弛变量 $s=b-Ax\ge0$ 把约束改写成 $Ax+s=b$。
+
+对偶为最小化 $b^Ty$，约束 $A^Ty\ge c,\ y\ge0$。任意一对可行解满足弱对偶性
+\[
+ c^Tx\le y^TAx\le b^Ty.
+\]
+若两端相等就同时最优。若原问题目标向上无界，对偶必不可行。仅知原问题不可行，则无法确定对偶是不可行还是无界。
+
+\textbf{例。} 最大化 $3x_1+2x_2$，要求 $x_1+x_2\le4,\ x_1\le2,\ x_1,x_2\ge0$。把第一条约束乘 $2$ 再加第二条，得到目标至多为 $10$。这给出对偶可行解 $y=(2,1)$，而 $x=(2,2)$ 正好取得 $10$。
+
+\section*{五、整数同余与字符串匹配}
+
+\textbf{线性同余。} 设 $n>0,\ d=\gcd(a,n)$。由 $ax-ny=b$ 可知，$ax\equiv b\pmod n$ 有解当且仅当 $d$ 整除 $b$。若 $au+nv=d$，可取 $x_0=u(b/d)$，模 $n$ 的不同解为 $x_0+j(n/d)$，其中 $0\le j<d$。例如 $6x\equiv9\pmod {15}$ 化为 $2x\equiv3\pmod5$，得到 $x\equiv4,9,14\pmod{15}$。
+
+模数两两互素时，中国剩余定理保证一组余数在模数乘积下唯一确定一个剩余类。如 $x\equiv2\pmod3$、$x\equiv3\pmod5$ 共同给出 $x\equiv8\pmod{15}$。欧拉定理 $a^{\varphi(n)}\equiv1\pmod n$ 要求 $n>1$ 且 $\gcd(a,n)=1$。模数为素数 $p$ 时，$\varphi(p)=p-1$。
+
+\textbf{Rabin--Karp。} 设文本长 $N$，模式长 $M\le N$。用基数 $B$ 对窗口编码，取模 $q$。从第 $i$ 个窗口移到下一个时，
+\[
+ H_{i+1}=\bigl((H_i-t_i B^{M-1})B+t_{i+M}\bigr)\bmod q.
+\]
+滚动更新前先算好 $B^{M-1}\bmod q$。指纹相等时逐字符核验，才能排除碰撞。若有 $z$ 个候选窗口，总代价至多 $O(N+M+zM)$，大量重复的文本会达到二次量级。
+
+\section*{六、判定问题与多项式归约}
+
+证明问题 $B$ 为 NP 完全，先交代如何在多项式时间验证一个肯定证书，再从已知 NP 完全问题 $A$ 构造 $A\le_p B$。需要证明两个方向都保持肯定回答。时间按输入编码长度计算，例如整数 $N$ 的二进制长度为 $\Theta(\log N)$，素性判定属于 P。
+
+\begin{itemize}
+\item \textbf{从三元合取范式的可满足性到团。} 有 $k$ 个子句时，每个文字的每次出现各建一点。来自不同子句且互不矛盾的两点连边。满足赋值允许每句选一个真文字，形成 $k$ 点团。反向看，团每句至多取一点，所以恰好每句取一点，且选中的文字可同时取真。
+\item \textbf{从团到点覆盖。} 图中至少 $k$ 个点的团对应补图中至少 $k$ 个点的独立集，再取顶点集的补，得到补图中大小至多 $n-k$ 的点覆盖。两次对应均可逆。
+\item \textbf{从哈密顿回路到旅行商判定。} 在同一顶点集上建完全图，原图有边处费用为 $0$，其余为 $1$。总费用至多 $0$ 的巡回必只走原有边，反之亦然。
+\item \textbf{子集和。} 可提交被选元素的下标集作证书。正整数情形按目标值 $T$ 制表的 $O(nT)$ 算法属于伪多项式时间，因为 $T$ 可能对其二进制长度呈指数增长。
+\end{itemize}
+
+\end{document}

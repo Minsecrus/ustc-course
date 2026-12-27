@@ -1,0 +1,237 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{数理逻辑思考题补充}
+
+根据课程思考题和助教讨论改写。保留第零章至第三章的 24 个题号，题目下附独立整理的提示或论证。开放题给出一种分析办法。形式题采用经典逻辑，涉及开放公式时专门说明语义约定。
+
+\section*{第零章　证明、计算与经验}
+
+\textbf{0.1　怎样辨认一个证明？}
+
+先写出前提、允许的推理规则和结论。形式证明是一列有限公式，每行来自公理、前提或从较早的行按规则推出。讨论“是否已经证明”时，还要明确允许引用哪些既有定理。无前提的推导给出该系统的定理。
+
+\textbf{0.2　怎样描述一次计算？}
+
+给出输入的编码、初始状态、允许的状态变化和输出条件。例如求非负整数 $a,b$ 的最大公因数时，在 $b>0$ 的情况下把 $(a,b)$ 更新为 $(b,a\bmod b)$。第二分量严格下降，故最终停止。当初始两数不全为零时，终止状态的第一分量即所求。
+
+\textbf{0.3　一次计算能充当证明吗？}
+
+验证一个候选解时，逐步算出的等式可成为证据。要从单个输入推广到所有输入，还要证明算法的不变式与终止性。上题的关键等式是 $\gcd(a,b)=\gcd(b,a\bmod b)$。反过来，若给定形式系统的公理和规则均可有效识别，检查一段证明本身就是一个计算任务。
+
+\textbf{0.4　天文观测能判定经典力学和狭义相对论的真假吗？}
+
+把题设的两套预测抽象为 $C\cup A\vdash\neg p$ 和 $R\cup A\vdash p$，$A$ 表示初值、仪器和实验条件等辅助假设。接受观测 $p$ 后，第一组前提不能同时为真。第二组预测与这次观测相符，但由 $R\cup A$ 推出 $p$ 再从 $p$ 反推整套理论为真，会犯肯定后件的错误。
+
+\textbf{0.5　若还有一个经观测为真的命题 $q$，结论怎样改变？}
+
+题干中关于 $q$ 的两项推导条件不完整。可先分情况讨论。若两套理论连同辅助假设都推出 $\neg q$，两组前提都与观测冲突。若都推出 $q$，这次观测就无法区分二者。若预测相反，仍需说明哪一组与观察冲突及其适用范围。
+
+\textbf{0.6　物理理论中说的“证明”和“真”各指什么？}
+
+从方程与初始条件推出预测，可以核查演绎过程。判断预测是否符合现实，还需给出测量精度与误差容限。例如一个近似公式可能在某个速度区间满足误差要求。要把“符合实验”改写成可检验的说法，应给出这个区间与容许误差。
+
+\textbf{0.7　如何比较穷举与训练得到的方法？}
+
+先固定输入范围、任务目标和资源预算。有限空间中的完整穷举配合正确判据可保证找到所有合格解。训练方法还应报告未参与训练的数据上的错误率、所用时间以及罕见情形的表现。若必须保证每个返回结果正确，可以让训练方法提候选，再用独立判据验证，并单独考虑遗漏的代价。
+
+\textbf{0.8　机器能使用常识吗？}
+
+试把“鸟通常会飞”写成 $\forall x(B(x)\to F(x))$，再加入一只不会飞的企鹅，观察是否产生矛盾。绝对规则与允许例外、可被新信息撤回的默认判断需要不同处理。讨论机器能否运用常识时，可以分别考查知识表示、推理与修正三件事。
+
+\section*{第一章　命题演算}
+
+这里 $L$ 采用三条公理模式，$A,B,C$ 可用任意公式一致替换，
+\[
+\begin{aligned}
+ L1&\quad A\to(B\to A),\\
+ L2&\quad (A\to(B\to C))\to((A\to B)\to(A\to C)),\\
+ L3&\quad (\neg A\to\neg B)\to(B\to A).
+\end{aligned}
+\]
+分离规则 MP 从 $A$ 与 $A\to B$ 得到 $B$。
+
+\textbf{1.1　如何把“如果 $p$，那么 $q$”写成复合命题？}
+
+若只表达排除“$p$ 真而 $q$ 假”这一种组合，可写成 $p\to q$，与 $\neg p\lor q$ 等值。自然语言中的因果、先后或反事实含义需另行说明。
+
+\textbf{1.2　同一律 $p\to p$ 的证明必须用到 $L1$ 吗？}
+
+在上述系统中必须用到。为考察删去 $L1$ 后哪些公式仍可推导，构造一个取值为 $0,1,2$ 的辅助解释，只把 $2$ 作为指定值。否定取 $2-a$，蕴涵取
+\[
+ F(a,b)=
+ \begin{cases}
+ 2,&a=0\text{ 或 }b=2,\\
+ 0,&\text{其余情形}.
+ \end{cases}
+\]
+若 $a=2$ 且 $F(a,b)=2$，则 $b=2$，所以 MP 保持指定值。检验 $L2$ 时，若右侧 $(A\to B)\to(A\to C)$ 取 $0$，必有 $a\ne0,c\ne2$ 且 $b=2$，从而左侧 $A\to(B\to C)$ 取 $0$，整式取 $2$。右侧取 $2$ 时整式也取 $2$。同理，若 $B\to A$ 取 $0$，则 $b\ne0,a\ne2$，故 $\neg A\to\neg B$ 取 $0$，所以 $L3$ 总取 $2$。然而 $p$ 取 $1$ 时 $F(1,1)=0$，因此只用 $L2,L3$ 和 MP 无法导出同一律。
+
+\textbf{1.3　熟悉的严格证明与形式证明有什么区别？}
+
+自然语言证明可以省略读者能恢复的步骤。形式推导要求每一步均可依据明确的规则检查。把证明写成有限对象后，才容易精确讨论证明长度、公理独立性和可判定性。
+
+\textbf{1.4　演绎定理允许怎样改写目标？}
+
+在命题演算中，$\Gamma\cup\{A\}\vdash B$ 当且仅当 $\Gamma\vdash A\to B$。例如从 $p\to q,q\to r,p$ 连用两次 MP 可得 $r$，解除最后一个假设便得 $\{p\to q,q\to r\}\vdash p\to r$。这里的等价连接了前提集的改变与公式内部的蕴涵。
+
+\textbf{1.5　直接证明 $(\neg p\to p)\to p$ 需要多少步？}
+
+把一条公理实例或一次 MP 各计一行。下面给出一个能展开为 19 行的构造，说明所需行数至多为 19。要断言最少，还需排除所有更短的推导。
+
+令 $H=(\neg p\to p)$，$B=(p\to H)$，$C=(\neg\neg B\to\neg p)$。先记一个五行写法。若 $Y\to Z$ 本身是公理实例，先写它，用 $L1$ 和 MP 得 $X\to(Y\to Z)$，再用 $L2$ 和 MP 得 $(X\to Y)\to(X\to Z)$。
+\begin{enumerate}
+\item 第 1 至 5 行对 $L3$ 实例 $C\to(p\to\neg B)$ 使用五行写法，取 $X=\neg p$，得到 $(\neg p\to C)\to(\neg p\to(p\to\neg B))$。
+\item 第 6 至 9 行写出 $L1$ 实例 $\neg p\to C$，用 MP 得 $\neg p\to(p\to\neg B)$。再写 $L2$ 实例并用 MP 得 $H\to(\neg p\to\neg B)$。
+\item 第 10 至 14 行对 $L3$ 实例 $(\neg p\to\neg B)\to(B\to p)$ 使用五行写法，取 $X=H$，得到 $(H\to(\neg p\to\neg B))\to(H\to(B\to p))$。
+\item 第 15 至 19 行用 MP 得 $H\to(B\to p)$，再用 $L2$ 和 MP 得 $(H\to B)\to(H\to p)$。最后写 $L1$ 实例 $H\to B$ 并用 MP 得 $H\to p$。
+\end{enumerate}
+
+\textbf{1.6　怎样实现一个形式推导检查程序？}
+
+先将公式解析为语法树。对每行依次检查三种来源。前提行检查成员资格，公理行用模式匹配并保证同一模式变量的所有出现对应相同子树，MP 行检查两条引用行都早于当前行，且恰有 $A,A\to B$ 的形状，当前行等于 $B$。最后一行还须等于目标。可用仅含 $p,p\to q,q$ 的合法推导做正例，再把最后一行改成 $r$ 作反例。
+
+\textbf{1.7　语义后承能归结为重言式吗？}
+
+有限前提 $\Gamma=\{p_1,\ldots,p_n\}$ 时，$\Gamma\models p$ 等价于 $\models p_1\to(\cdots\to(p_n\to p))$。空前提直接检验 $p$。无限前提时，由紧致性，后承成立当且仅当存在一个有限子集已经推出 $p$。因此成立时可用该子集构造重言式，若不成立，$p$ 本身便不是重言式。这里得到的是存在性，未提供对任意无限前提都能终止的选取算法。
+
+\textbf{1.8　能同时有 $\Gamma\vdash p$ 和 $\Gamma\vdash\neg p$ 吗？}
+
+取 $\Gamma=\{p,\neg p\}$ 即可。这样的前提集不一致，在经典逻辑中可推出任意公式。若另外要求前提集有模型，可靠性就排除了这种情况。
+
+\textbf{1.9　判定 $\Gamma\vdash p$ 的程序总会结束吗？}
+
+对有限命题前提，枚举前提和目标中共 $n$ 个原子的 $2^n$ 种指派，寻找使前提全真且目标为假的反例即可。对可有效枚举的无限前提，可依次对已经枚举出的有限前提做检查。若可证，某个有限阶段会确认。若不可证，该程序可能一直运行。任意无限集合还需先说明怎样把它提供给程序。
+
+\section*{第二章　一阶逻辑}
+
+\textbf{2.1　为什么 $K4,K5$ 中的变量条件不能删？}
+
+$K4$ 为 $\forall x\,A\to A[t/x]$，要求代入项 $t$ 中的变元不会被捕获。整数上 $\forall x\exists y\,(x<y)$ 为真，若直接用 $y$ 代入 $x$ 得到 $\exists y\,(y<y)$ 就错了。先把受约束的 $y$ 改名为 $z$，即可合法得到 $\exists z\,(y<z)$。
+
+$K5$ 为 $\forall x(A\to B)\to(A\to\forall x B)$，要求 $x$ 不在 $A$ 中自由出现。令 $A=B=P(x)$，在论域 $\{0,1\}$ 中只有 $0$ 满足 $P$。取 $x=0$ 时，前件为真，后件为假，说明不能任意移出 $A$。
+
+\textbf{2.2　若 $\Gamma\models p$，任一使前提全真的解释都使 $p$ 真吗？}
+
+先辨清“解释”是结构还是结构连同一次指派。若按课程约定把 $\Gamma\models p$ 解释成每个使前提在所有指派下都真的结构，也使 $p$ 在所有指派下都真，则题述对单次指派未必成立。例如 $\{P(x)\}\models\forall xP(x)$ 在此约定下成立，但上题中取 $x=0$ 时，$P(x)$ 真且全称句假。若改用逐指派定义的局部后承，题述恰好就是定义。对闭句两种约定一致。
+
+\textbf{2.3　一阶逻辑中的真有几个层次？}
+
+固定结构 $M$，存在指派使公式真，称在 $M$ 中可满足。对任意指派都真，写作 $M\models A$。若每个结构都满足它，则 $\models A$，称逻辑有效。对于不含自由变元的句子，固定结构后改变指派不影响真值。
+
+\section*{第三章　算术、解释和递归}
+
+\textbf{3.1　把 Peano 条件写成一阶公理就能唯一确定自然数吗？}
+
+若等号仅作为普通二元谓词，还需明确它的解释与替换规则。即使采用标准等号语义和完整的一阶归纳模式，也仍有非标准模型。给算术语言加一个常元 $c$ 和所有句子 $c>\overline n$。任意有限部分都能在自然数中把 $c$ 解释得足够大。由紧致性，整个集合有模型，其中 $c$ 大于每个标准数码所指的元素。
+
+\textbf{3.2　$L$ 是否决定了蕴涵的真值表？}
+
+限于二值、真值函数式解释，要求所有公理实例恒真且 MP 保真。记蕴涵运算为 $F$。MP 排除 $F(1,0)=1$。在 $L1$ 中令 $A$ 真，再用 MP，得到对任意 $b$ 有 $F(b,1)=1$。若 $F(0,0)=0$，令 $L2$ 中三个变元都假，则每层蕴涵都假，矛盾。故 $F(0,0)=1$，四项正是实质蕴涵。这个论证依赖二值和保真要求。
+
+\textbf{3.3　Frege 组合原则怎样体现在一阶语义中？}
+
+在整数结构中把 $f$ 解释为加一，把 $P$ 解释为偶数集合。给 $x$ 指派 $3$，先求项 $f(x)$ 的值 $4$，再判断 $4$ 是否属于偶数集合，得 $P(f(x))$ 真。若加上全称量词，就需让 $x$ 依次取遍论域来判断子公式。复合式的意义由子式及其组合方式决定。
+
+\textbf{3.4　递归函数与程序设计有哪些对应？}
+
+初始函数类似常量、后继和参数读取，复合对应把一个调用的结果交给另一个调用。原始递归 $f(0)=1,\ f(n+1)=(n+1)f(n)$ 可用从 $1$ 到 $n$ 的有界循环求阶乘。无界极小化则像不断增加候选值直到条件满足的循环。若找不到见证，计算可能永不停止，因而得到部分函数。
+
+\end{document}

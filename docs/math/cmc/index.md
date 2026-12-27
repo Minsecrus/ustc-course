@@ -1,5 +1,12 @@
 # 全国大学生数学竞赛
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [全国大学生数学竞赛 · 解析几何与线性代数](/materials/cmc-geometry-linear-algebra)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 第 17 届全国大学生数学竞赛决赛（非数学 A 类）试卷 | [试题](/math/cmc/cmc-17-final-nonmath-a) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/cmc/pdf/cmc-17-final-nonmath-a.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/cmc/latex/cmc-17-final-nonmath-a/cmc-17-final-nonmath-a.tex) |

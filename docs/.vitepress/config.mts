@@ -22,9 +22,10 @@ const base = process.env.DOCS_BASE ?? `/${String(repoInfo.repo).split('/')[1] ??
 
 export default defineConfig({
   base,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'book.svg' }]],
   lang: 'zh-CN',
   title: 'USTC 历年试卷库',
-  description: '中国科学技术大学历年试卷：统一 LaTeX/TikZ 源码、文字版 PDF 与在线阅读',
+  description: '中国科学技术大学历年试卷、课程笔记、专题练习和复习导读，提供在线阅读、文字版 PDF 与 LaTeX 源码。',
   cleanUrls: true,
   ignoreDeadLinks: true,
   vite: {
@@ -59,12 +60,14 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: 'USTC 历年试卷库',
+    sidebarMenuLabel: '课程目录',
+    returnToTopLabel: '回到顶部',
     sidebar,
     search: {
       provider: 'local',
       options: {
         translations: {
-          button: { buttonText: '搜索课程与试卷', buttonAriaLabel: '搜索课程与试卷' },
+          button: { buttonText: '搜索全站', buttonAriaLabel: '搜索课程、试卷与笔记' },
           modal: {
             noResultsText: '未找到相关资料',
             resetButtonTitle: '清除搜索条件',

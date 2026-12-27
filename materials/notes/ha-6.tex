@@ -1,0 +1,1147 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 6 讲　T1 定理及其应用}
+
+\section*{\S 6\quad $T1$ 定理及其应用}
+
+\subsection*{\S 6.1\quad 卡尔松测度（Carleson）}
+
+\medskip
+\noindent\textbf{定义}\quad $\R_+^{d+1}$ 上的正测度 $\nu$ 称作 \textbf{Carleson 测度}，若 $\forall$ 方体 $Q \subseteq \R^d$，
+\[
+  \nu\bigl(Q \times (0, \ell(Q))\bigr) \le C |Q|,
+\]
+最佳常数 $C$ 记作 $\|\nu\|$，称作 $\nu$ 的 Carleson 常数。
+
+例如，$\R_+^2$ 上的 $\dd r \dd\theta$ 为 Carleson 测度。
+
+实际上，Carleson 测度定义中所涉及的不等式，对一般的可测集也有类似结果。具体，我们有：
+
+\medskip
+\noindent\textbf{命题 6.1.1}\quad 设 $\nu$ 为 $\R_+^{1+d}$ 中的 Carleson 测度，$E \subset \R^d$ 为开集，定义
+\[
+  \widehat{E} = \bigl\{(x, t) \in \R_+^{d+1} \;\big|\; B(x, t) \subseteq E\bigr\},
+\]
+则 $\nu(\widehat{E}) \le C \|\nu\| \mathcal{L}^d(E)$。
+
+\begin{proof}[证明]
+对 $\chi_E$ 作水平为 $1/2$ 的 Calder\'on--Zygmund 分解，则得到一列不交的二进方体 $\{Q_j\}$，s.t.\ $E \subseteq \bigcup_j Q_j$，
+\[
+  \mathcal{L}^d(E) \le \sum_j |Q_j| \le 2 \mathcal{L}^d(E).
+\]
+设 $(x, t) \in \widehat{E}$，则 $\exists\, j$，$x \in Q_j$。记 $\widetilde{Q}_j = 2 Q_j$，则 $\widetilde{Q}_j \cap E^c \neq \emptyset$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % 外方体 \widetilde{Q}_j = 2Q_j
+  \draw[thick] (-1.2, -1.2) rectangle (1.2, 1.2);
+  \node[above right] at (1.2, 1.2) {$\widetilde{Q}_j = 2Q_j$};
+
+  % 开集 E（边界与 \widetilde{Q}_j 相交，使 \widetilde{Q}_j \cap E^c \neq \emptyset）
+  \draw[thick, blue!70!black, fill=blue!6, fill opacity=0.55]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-1.05, 0.80) (0.05, 1.02) (0.98, 0.72)
+      (1.06, -0.45) (0.25, -1.02) (-0.88, -0.90) (-1.32, -0.10)
+    };
+  \draw[->, blue!70!black] (0.05, 1.55) node[above] {$E$} -- (0.05, 1.05);
+
+  % 二进方体 Q_j
+  \draw[thick] (-0.6, -0.6) rectangle (0.6, 0.6);
+  \node[left] at (-1.58, -0.35) {$Q_j$};
+  \draw[->, shorten >=2pt] (-1.58, -0.35) -- (-0.60, -0.35);
+
+  % 球 B(x, t) \subseteq E
+  \coordinate (x) at (0.14, 0.08);
+  \draw[thick, red!70!black, dashed] (x) circle (0.52);
+  \fill (x) circle (1.5pt) node[below left, inner sep=2pt] {$x$};
+  \draw[->, red!70!black] (x) -- ++(32:0.52) node[midway, above left, inner sep=1pt] {$t$};
+  \node[right, red!70!black] at (1.48, 0.05) {$B(x,t) \subseteq E$};
+  \draw[->, red!70!black, shorten >=2pt] (1.48, 0.05) -- (0.66, 0.08);
+\end{tikzpicture}
+\end{center}
+
+因此，由 $B(x, t) \subseteq E$ 知，
+\[
+  t < \sqrt{d}\,\ell(\widetilde{Q}_j) = 2\sqrt{d}\,\ell(Q_j),
+\]
+\[
+  \Longrightarrow\quad \widehat{E} \subseteq \bigcup_j Q_j \times \bigl(0, 2\sqrt{d}\,\ell(Q_j)\bigr).
+\]
+从而
+\begin{align*}
+  \nu(\widehat{E})
+  &\le \sum_j \nu\Bigl(Q_j \times \bigl(0, 2\sqrt{d}\,\ell(Q_j)\bigr)\Bigr) \\
+  &\le \|\nu\| (2\sqrt{d})^d \sum_j \mathcal{L}^d(Q_j) \\
+  &\le \|\nu\| \cdot 2(2\sqrt{d})^d \mathcal{L}^d(E). \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{注}\quad 该命题的逆也是对的。
+
+\medskip
+下面给出 Carleson 测度的两种刻画：
+
+\medskip
+\noindent\textbf{1.}\quad $\nu$ 为 $\R_+^{1+d}$ 的 Carleson 测度 $\Longleftrightarrow$ Poisson 积分算子为 $L^p(\R^d, \mathcal{L}^d) \to L^p(\R_+^{d+1}, \nu)$ 的有界算子。
+
+\medskip
+\noindent\textbf{命题 6.1.2}\quad 设 $\phi$ 有界、可积、正值、径向递减，对 $t > 0$ 令 $\phi_t(x) = t^{-d}\phi\!\left(\dfrac{x}{t}\right)$。则 $\nu$ 为 Carleson 测度 $\Longleftrightarrow$ $\forall\, 1 < p < \infty$，
+\[
+  \int_{\R_+^{1+d}} |\phi_t * f(x)|^p \dd\nu(x, t) \le C \int_{\R^d} |f(x)|^p \dd x, \qquad C \approx \|\nu\|.
+\]
+
+\begin{proof}[证明]
+$\Longrightarrow)$：若 $\nu$ 为 Carleson 测度，令
+\[
+  M_\phi f(x) = \sup\bigl\{|\phi_t * f(y)| : |x - y| < t\bigr\}.
+\]
+由 $\phi$ 的条件知，$M_\phi f(x) \le C M f(x)$。从而
+\[
+  \int_{\R_+^{1+d}} |\phi_t * f(x)|^p \dd\nu(x, t)
+  = p \int_0^\infty \lambda^{p-1} \nu\bigl\{(x, t) \;\big|\; |\phi_t * f(x)| > \lambda\bigr\} \dd\lambda.
+\]
+令 $E_\lambda = \bigl\{x \in \R^d \;\big|\; M_\phi f(x) > \lambda\bigr\}$，则 $\bigl\{(x, t) \;\big|\; |\phi_t * f(x)| > \lambda\bigr\} \subseteq \widehat{E}_\lambda$。故由命题 6.1.1，
+\begin{align*}
+  \text{上式}
+  &\le p \int_0^\infty \lambda^{p-1} \cdot C \|\nu\| \mathcal{L}^d(E_\lambda) \dd\lambda \\
+  &= C \|\nu\| \int_{\R^d} M_\phi f(x)^p \dd x \\
+  &\le C \|\nu\| \int_{\R^d} |f(x)|^p \dd x.
+\end{align*}
+
+$\Longleftarrow)$：设 $B \subseteq \R^d$ 是中心 $x_0$、半径 $r$ 的球。设 $(x, t) \in \widehat{B}$（i.e.\ $B(x, t) \subseteq B$）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % 外球 B = B(x_0, r)
+  \coordinate (x0) at (0, 0);
+  \draw[thick] (x0) circle (1.4);
+  \fill (x0) circle (1.5pt) node[below, inner sep=3pt] {$x_0$};
+  \draw[->] (x0) -- (1.4, 0) node[midway, above] {$r$};
+  \node[below right] at (1.05, -1.0) {$B$};
+
+  % 内球 B(x, t) \subseteq B
+  \coordinate (x) at (-0.52, 0.48);
+  \draw[thick, blue!70!black, fill=blue!6, fill opacity=0.5] (x) circle (0.48);
+  \fill[blue!70!black] (x) circle (1.4pt) node[below left, inner sep=2pt] {$x$};
+  \draw[->, blue!70!black] (x) -- ++(40:0.48) node[midway, above left, inner sep=1pt] {$t$};
+  \node[left, blue!70!black] at (-1.62, 0.56) {$B(x,t)$};
+  \draw[->, blue!70!black, shorten >=2pt] (-1.62, 0.56) -- (-1.00, 0.52);
+\end{tikzpicture}
+\end{center}
+
+则
+\[
+  |\phi_t * \chi_B(x)|
+  = \int_{B(x_0, r)} \phi_t(x - y) \dd y
+  \ge \int_{B(0, t)} \phi_t(y) \dd y
+  = \int_{B(0, 1)} \phi(y) \dd y = A.
+\]
+于是
+\[
+  \nu(\widehat{B})
+  \le \frac{1}{A^p} \int_{\R_+^{d+1}} |\phi_t * \chi_B(x)|^p \dd\nu(x, t)
+  \lesssim C \mathcal{L}^d(B).
+\]
+由命题 6.1.1 的注知，结论成立。
+\end{proof}
+
+\medskip
+\noindent\textbf{2.\quad Carleson 测度的 $\mathrm{BMO}$ 刻画}
+
+\medskip
+\noindent\textbf{命题 6.1.3}\quad 设 $b \in \mathrm{BMO}$，$\psi \in \mathcal{S}$，$\displaystyle\int \psi = 0$。则
+\[
+  \dd\nu := |b * \psi_t(x)|^2 \frac{\dd x \dd t}{t}
+\]
+是 Carleson 测度，且 $\|\nu\| \lesssim \|b\|_{\mathrm{BMO}}^2$。
+
+\medskip
+\noindent\textbf{推论 6.1.1}\quad 设 $\phi, \psi$ 如上，$b \in \mathrm{BMO}$，则
+\[
+  \int_{\R^d} \int_0^\infty |\phi_t * f(x)|^p |\psi_t * b(x)|^2 \frac{\dd x \dd t}{t}
+  \lesssim \|b\|_{\mathrm{BMO}}^2 \int_{\R^d} |f(x)|^p \dd x.
+\]
+
+\medskip
+下面证明命题 6.1.3。
+
+\begin{proof}[证明]
+任固定一个 $\R^d$ 中的方体 $Q$，不妨设 $Q$ 中心在原点（因 $\mathrm{BMO}$ 函数平移之后仍为 $\mathrm{BMO}$ 函数）。令 $Q^* = 2\sqrt{d}\, Q$，$b_{Q^*} = \fint_{Q^*} b$。则\footnote{原件第一行外层积分限笔误写作 $\int_0^\infty$，结合定义及下一行拆分，应为 $\int_Q$。}
+\begin{align*}
+  \nu\bigl(Q \times (0, \ell(Q))\bigr)
+  &= \int_Q \int_0^{\ell(Q)} |b * \psi_t(x)|^2 \frac{\dd x \dd t}{t} \\
+  &\le 2 \int_Q \int_0^{\ell(Q)} \bigl|(b - b_{Q^*})\chi_{Q^*} * \psi_t(x)\bigr|^2 \frac{\dd x \dd t}{t} \\
+  &\quad + 2 \int_Q \int_0^{\ell(Q)} \bigl|(b - b_{Q^*})\chi_{(Q^*)^c} * \psi_t(x)\bigr|^2 \frac{\dd x \dd t}{t} \\
+  &= I_1 + I_2.
+\end{align*}
+对 $I_1$，有
+\[
+  I_1 \le 2 \int_{\R^d} \int_0^\infty \bigl|\bigl((b - b_{Q^*})\chi_{Q^*}\bigr)^{\wedge}(\xi)\bigr|^2 |\hat{\psi}(t\xi)|^2 \frac{\dd\xi \dd t}{t}.
+\]
+由于 $\hat{\psi}(0) = \int \psi = 0$，有 $|\hat{\psi}(t\xi)| \le C \min\bigl\{|t\xi|,\, |t\xi|^{-1}\bigr\}$，故
+\[
+  \int_0^\infty |\hat{\psi}(t\xi)|^2 \frac{\dd t}{t}
+  \lesssim \int_0^{1/|\xi|} |t\xi|^2 \frac{\dd t}{t}
+  + \int_{1/|\xi|}^\infty |t\xi|^{-2} \frac{\dd t}{t}
+  \lesssim 1.
+\]
+因此
+\[
+  I_1 \lesssim \int_{Q^*} |b - b_{Q^*}|^2 \lesssim |Q| \cdot \|b\|_{\mathrm{BMO}}^2.
+\]
+
+设 $Q_k^* = 2^k Q^*$ 是中心在原点的方体（相当于把方体外一圈一圈地分层），则
+\[
+  I_2 \le 2 \int_Q \int_0^{\ell(Q)} \left| \sum_{k=0}^\infty \int_{Q_{k+1}^* \setminus Q_k^*} \bigl(b(y) - b_{Q^*}\bigr) \psi_t(x - y) \dd y \right|^2 \frac{\dd x \dd t}{t}.
+\]
+因 $x \in Q$，若 $y \notin Q_k^*$，则 $|x - y| \ge 2^{k-1}\ell(Q)$。因为 $\psi \in \mathcal{S}$，故
+\[
+  |\psi_t(x - y)| \lesssim t^{-d} \bigl(t^{-1} 2^k \ell(Q)\bigr)^{-d-1}.
+\]
+代入 $I_2$ 有\footnote{严格估计中由 $|b_{Q_{k+1}^*} - b_{Q^*}| \lesssim (k+1)\|b\|_{\mathrm{BMO}}$ 会在求和项中出现 $(k+1)$ 因子，因 $\sum_{k=0}^\infty (k+1)2^{-k} < \infty$，结论不变。}
+\begin{align*}
+  I_2
+  &\lesssim \int_Q \int_0^{\ell(Q)} \left( \sum_{k=0}^\infty \frac{t}{2^k \ell(Q)} \|b\|_{\mathrm{BMO}} \right)^2 \frac{\dd x \dd t}{t} \\
+  &\lesssim |Q| \cdot \|b\|_{\mathrm{BMO}}^2. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{注}\quad 命题 6.1.3 的逆也对，即：$\psi, \nu$ 如上，若 $\nu$ 为 Carleson 测度，则 $b \in \mathrm{BMO}$。证明见 Stein《调和分析》Ch.\,4。
+
+\medskip
+接下来可以叙述 $T1$ 定理。
+
+\subsection*{\S 6.2\quad $T1$ 定理及其应用}
+
+$T1$ 定理实际上讲的是非卷积型奇异积分算子的 $L^2$ 有界性（进而容易得到 $L^p$ 有界）。具体地，设函数 $K \colon \R^d \times \R^d \setminus \Delta \to \C$（$\Delta$ 为 $\R^d \times \R^d$ 的对角线）满足：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $|K(x, y)| \lesssim \dfrac{1}{|x - y|^d}$；
+
+  \noindent $\exists\, \delta > 0$ s.t.
+  \item $|K(x, y) - K(x, z)| \lesssim \dfrac{|y - z|^\delta}{|x - y|^{d + \delta}}$，if $|x - y| > 2|y - z|$；
+  \item $|K(x, y) - K(w, y)| \lesssim \dfrac{|x - w|^\delta}{|x - y|^{d + \delta}}$，if $|x - y| > 2|x - w|$。
+\end{enumerate}
+称这样的 $K$ 为\textbf{标准核}（standard kernel）。
+
+由 \textcircled{\scriptsize 1}--\textcircled{\scriptsize 3} 知，$K$ 满足：
+\begin{align*}
+  \text{\textcircled{\scriptsize 2}}':\qquad &\int_{|x - y| > 2|y - z|} |K(x, y) - K(x, z)| \dd x \lesssim 1, \\
+  \text{\textcircled{\scriptsize 3}}':\qquad &\int_{|x - y| > 2|x - w|} |K(x, y) - K(w, y)| \dd y \lesssim 1.
+\end{align*}
+
+类似于 C--Z 奇异积分 $L^p$ 有界性的证明，我们有如下结论：
+
+\medskip
+\noindent\textbf{定理 6.2.1}\quad 设 $T \colon L^2 \to L^2$ 有界，$K \colon \R^d \times \R^d \setminus \Delta \to \C$ 满足：$\forall$ 紧支 $L^2$ 函数 $f$，
+\[
+  Tf(x) = \int_{\R^d} K(x, y) f(y) \dd y, \qquad x \notin \operatorname{spt} f.
+\]
+若 $T$ 满足 \textcircled{\scriptsize 2}$'$、\textcircled{\scriptsize 3}$'$，则 $T$ 弱 $(1, 1)$，强 $(p, p)$，$1 < p < \infty$。\hfill$\square$
+
+\medskip
+现定义关于 $K$ 的奇异积分核算子 $T$：$\forall\, f, g \in \mathcal{S}(\R^d)$ 且 $\operatorname{spt} f, \operatorname{spt} g$ 紧且不交，有\footnote{原件此处笔误写作 $f(x)g(y)$；结合前文 $Tf(x)=\int_{\R^d} K(x,y)f(y)\dd y$ 及后文对 $(*)$ 式的应用，应为 $f(y)g(x)$。}
+\begin{equation}
+  \langle Tf, g \rangle = \int_{\R^d} \int_{\R^d} K(x, y) f(y) g(x) \dd x \dd y. \tag{$*$}
+\end{equation}
+则 $T^*$ 对应的积分核 $\widetilde{K}(x, y) = K(y, x)$。
+
+注意到，若 $T \colon L^2 \to L^2$ 有界，则对 $f \in L^\infty$，我们可以定义 $Tf \in \mathrm{BMO}$。但现在问题是，我们事先并不知 $T$ 是 $L^2$ 有界的。作为替代，我们可以对 $f \in C_b^\infty$ 函数先定义 $Tf$，$Tf \in C_c^\infty$ 且积分平均为 $0$\footnote{此处为课堂笔记简写，意指先将 $Tf$ 定义为测试函数空间 $C_{c,0}^\infty$（即 $C_c^\infty$ 中积分为 $0$ 的函数）上的线性泛函，见下文。}。
+
+现固定 $g \in C_{c,0}^\infty$，$\operatorname{spt} g \subseteq B(0, R)$，$f \in L^\infty \cap C^\infty$。固定 $\psi_1, \psi_2 \in C^\infty(\R^d)$，$\operatorname{spt} \psi_1 \subseteq B(0, 3R)$，$\psi_1 = 1$ in $B(0, 2R)$，$\psi_1 + \psi_2 = 1$。则 $f\psi_1 \in \mathcal{S}(\R^d)$，$\langle T(f\psi_1), g \rangle$ 是可以定义的。
+
+若 $f$ 紧支，则由 $(*)$ 知
+\[
+  \langle T(f\psi_2), g \rangle = \int_{\R^d} \int_{\R^d} K(x, y) f(y) \psi_2(y) g(x) \dd x \dd y.
+\]
+但对一般的 $f$，并不一定紧支，此时我们定义 $\langle T(f\psi_2), g \rangle$ 为
+\[
+  \int_{\R^d} \int_{\R^d} \bigl(K(x, y) - K(0, y)\bigr) f(y) \psi_2(y) g(x) \dd x \dd y
+\]
+（由于 $\int g = 0$ 知，当 $f$ 紧支时，以上两式契合）。
+
+上面这个积分对 $f \in C_b^\infty$ 也是有意义的，因为 $\psi_2$ 的支集远离原点，从而
+\[
+  |K(x, y) - K(0, y)| \lesssim \frac{|x|^\delta}{|y|^{d + \delta}},
+\]
+可积。
+
+所以，现在我们可以定义 $Tf$ 如下：
+\begin{equation}
+  \langle Tf, g \rangle = \langle T(f\psi_1), g \rangle + \langle T(f\psi_2), g \rangle. \tag{$\#$}
+\end{equation}
+由于 $\int g = 0$，所以上式与 $\psi_1, \psi_2$ 选取无关。
+
+下面我们利用 $(\#)$ 式定义 $T1$ 和 $T^* 1$。
+
+\begin{itemize}
+  \item 给定 $f \in C^\infty \cap L^\infty$，我们称 $Tf \in \mathrm{BMO}$ 是指 $\exists\, b \in \mathrm{BMO}$ s.t.\ $\forall\, g \in C_{c,0}^\infty$，$\langle Tf, g \rangle = \langle b, g \rangle$。又由 $C_{c,0}^\infty$ 在 $H^1$ 中稠密，以及 $H^1$--$\mathrm{BMO}$ duality，我们知，这等价于 $|\langle Tf, g \rangle| \le C \|g\|_{H^1}$。
+\end{itemize}
+
+为了陈述 $T1$ 定理，我们还需要引入一个定义。
+
+\medskip
+\noindent\textbf{定义}\quad 称算子 $T$ 具有“弱有界”（$\mathrm{WBP}$），若对 $C_c^\infty(\R^d)$ 中的任一有界集 $B$，$\exists\, C_B > 0$，s.t.\ $\forall\, \phi_1, \phi_2 \in B$，$x \in \R^d$，$R > 0$，有
+\[
+  \bigl|\langle T \phi_1^{x, R},\, \phi_2^{x, R} \rangle\bigr| \le C_B R^d,
+\]
+其中 $\phi_i^{x, R}(y) := \phi_i\!\left(\dfrac{y - x}{R}\right)$。
+
+即：若算子 $T$ 是 $L^p$ 有界，则 $T \in \mathrm{WBP}$。
+
+现给定一个斜对称标准核 $K$（i.e.\ $K(x, y) = -K(y, x)$），则我们可以定义
+\begin{equation}
+\begin{aligned}
+  \langle Tf, g \rangle
+  &= \lim_{\eps \to 0} \int_{|x - y| \ge \eps} K(x, y) f(y) g(x) \dd y \dd x \\[4pt]
+  &\xlongequal{K\text{ 斜对称}} \frac{1}{2} \int_{\R^d} \int_{\R^d} K(x, y) \bigl(f(y) g(x) - f(x) g(y)\bigr) \dd y \dd x.
+\end{aligned} \tag{$**$}
+\end{equation}
+易证，该积分绝对收敛（插项 $f(y)g(y)$，中值定理）。
+
+$(**)$ 是 $\mathrm{WBP}$ 的。实际上，只用注意
+\[
+  \langle T \phi_1^{z, R},\, \phi_2^{z, R} \rangle = R^d \langle T_{z, R}\phi_1,\, \phi_2 \rangle,
+\]
+其中 $T_{z, R}$ 是 $(**)$ 中的 $T$ 将积分核换成 $R^d K(Rx + z,\, Ry + z)$ 所对应的算子，它也是标准核。
+
+现在可以叙述 $T1$ 定理：
+
+\medskip
+\noindent\textbf{定理 6.2.2}\quad 设 $T \colon \mathcal{S}(\R^d) \to \mathcal{S}'(\R^d)$ 是对应标准核 $K$ 的奇异积分算子，它能延拓为 $L^2 \to L^2$ 的有界算子 $\Longleftrightarrow$
+\begin{enumerate}[label=(\arabic*)]
+  \item $T1 \in \mathrm{BMO}$；
+  \item $T^* 1 \in \mathrm{BMO}$；
+  \item $T \in \mathrm{WBP}$。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{注}\quad (1)、(2) 是必要的，这由奇异积分 $L^\infty \to \mathrm{BMO}$ 有界性即可得出。
+
+(3) 的必要性：考虑 $d = 1$ 的微分算子 $\partial \colon \mathcal{S}(\R) \to \mathcal{S}'(\R)$，与 kernel $0$ 对应，但 $\partial$ 不可能为 $L^2 \to L^2$ 有界算子，这是因为 $\partial$ 不满足 $\mathrm{WBP}$。
+
+\medskip
+\noindent\textbf{推论 6.2.1}\quad 设 $K$ 为标准核（standard kernel）且斜对称，$T$ 如 $(**)$ 所述，则 $T$ 是 $L^2$ 有界的 $\Longleftrightarrow T1 \in \mathrm{BMO}$。\hfill$\square$
+
+现在证明 $T1$ 定理：
+
+\noindent\textbf{Proof：}\quad \textbf{Step 1：}若 $T1 = T^* 1 = 0$，$T\ \mathrm{WBP}$。
+
+我们要设法构造一列算子 $R_N$，每个 $R_N$ 均是有限和的形式。
+
+要求：
+\begin{itemize}
+  \item $R_N \to T$ in some sense；
+  \item 能对 $\{R_N\}$ 用 Cotlar 引理（取 $\mathcal{H} = L^2$）。
+\end{itemize}
+
+\medskip
+\noindent (1) 构造 Cotlar 引理条件。
+
+现固定一个径向函数 $\phi \in \mathcal{S}(\R^d)$：$\operatorname{Spt}\phi \subseteq B(0,1)$，$\int \phi = 1$，$\phi_j(x) = 2^{-jd}\phi\!\left(\frac{x}{2^j}\right)$。
+\[
+  S_j f := \phi_j * f, \qquad \Delta_j = S_j - S_{j-1}.
+\]
+则我们形式上有 $T = \sum_{j=-\infty}^{+\infty} (S_j T \Delta_j + \Delta_j T S_j - \Delta_j T \Delta_j)$。具体而言，是：
+
+\medskip
+\noindent\textbf{Lemma 6.2.1}\quad 令 $R_N = \sum_{j=-N}^{N} (S_j T \Delta_j + \Delta_j T S_j - \Delta_j T \Delta_j)$，则 $\forall\, f, g \in C_c^\infty(\R^d)$，$\langle R_N f, g \rangle \to \langle Tf, g \rangle$。\footnote{按此处记号 $\phi_j(x) = 2^{-jd}\phi(x/2^j)$ 与 $\Delta_j = S_j - S_{j-1}$，裂项后得 $R_N = S_N T S_N - S_{-N-1} T S_{-N-1}$，故当 $N \to \infty$ 时实际上有 $\langle R_N f, g \rangle \to -\langle Tf, g \rangle$（与 $\langle Tf, g \rangle$ 仅差一负号，不影响后文 $L^2$ 有界性论证；若取 $\Delta_j = S_{j-1} - S_j$ 或 $\phi_j(x) = 2^{jd}\phi(2^j x)$ 则无负号）。}
+
+\medskip
+Lemma 6.2.1 表明，证明 $T\colon L^2 \to L^2$ 有界，只用证 $\{R_N\}$ 是 $L^2 \to L^2$ 一致有界的。这样的话，对 $\{R_N\}$ 用 Cotlar 引理即可。$R_N$ 的每个求和项中有三项，我们只对 $T_j = S_j T \Delta_j$ 作估计，余下两项的估计是类似的。
+
+\begin{proof}[Lemma 6.2.1 的证明]
+将 $\Delta_j = S_j - S_{j-1}$ 代入，知
+\begin{align*}
+  R_N
+  &= \sum_{j=-N}^{N} \Big( S_j T (S_j - S_{j-1}) + (S_j - S_{j-1}) T S_j - (S_j - S_{j-1}) T (S_j - S_{j-1}) \Big) \\
+  &= S_N T S_N - \cancel{S_N T S_{N-1}} + \cancel{S_N T S_N} - \cancel{S_{N-1} T S_N} \\
+  &\quad - \cancel{S_N T S_N} + \cancel{S_N T S_{N-1}} + \cancel{S_{N-1} T S_N} - \cancel{S_{N-1} T S_{N-1}} + \cdots \\
+  &= S_N T S_N - S_{-N-1} T S_{-N-1},
+\end{align*}
+（原件于 $-\cancel{S_{N-1} T S_{N-1}}$ 旁注【原件此处模糊】，表示该项与后续项裂项相消）。
+
+由于 $S_{-N-1} f \to f$ in $\mathcal{S}(\R^d)$，以及 $T\colon \mathcal{S} \to \mathcal{S}'$ 连续，知
+\[
+  \langle S_{-N-1} T S_{-N-1} f, g \rangle \to \langle Tf, g \rangle \quad \text{as } N \to \infty.
+\]
+故只用证 $\langle S_N T S_N f, g \rangle \to 0$ as $N \to +\infty$\footnote{原件此处漏写 $f$，写作 $\langle S_N T S_N, g \rangle \to 0$。}，这会用到 $T$ 是 $\mathrm{WBP}$ 的。
+
+对 $N \ge 1$，定义函数 $f_N(x) = 2^{dN}\big(\phi * f(2^N \cdot)\big)(x)$。则 $\{f_N\}$ 是 $C_c^\infty(\R^d)$ 中的有界集（$\|\partial^\alpha f_N\|_{L^\infty} \lesssim \|f\|_{L^1}\|\partial^\alpha \phi\|_{L^\infty}$ 有一致上界，且 $\{f_N\}$ 支于一个固定紧集中）。
+
+类似对 $g$ 定义 $g_N$，则由 $\mathrm{WBP}$ 性质：
+\[
+  \big|\langle T f_N(2^{-N}\cdot),\, g_N(2^{-N}\cdot) \rangle\big| \lesssim 2^{dN}.
+\]
+而\footnote{原件第一行末尾笔误作 $(x)$，实为 $(2^{-N}x)$。}
+\begin{align*}
+  f_N(2^{-N} x) &= 2^{dN}\big(\phi * f(2^N \cdot)\big)(2^{-N} x) = 2^{dN} S_N f(x), \\
+  g_N(2^{-N} x) &= 2^{dN} S_N g(x),
+\end{align*}
+所以 $|\langle T S_N f, S_N g \rangle| \lesssim 2^{-dN}$，令 $N \to \infty$ 即可。
+\end{proof}
+
+\medskip
+\noindent (2) 对 $T_j = S_j T \Delta_j$ 的积分核进行估计。
+
+令 $\psi = \phi - \phi_1$，\footnote{原件如此；严格而言，$\Delta_j = S_j - S_{j-1}$ 对应 $\psi = \phi - \phi_{-1}$（$\operatorname{Spt}\psi \subseteq B(0,1)$），而 $\psi = \phi - \phi_1$ 对应 $\Delta_j = S_j - S_{j+1}$（$\operatorname{Spt}\psi \subseteq B(0,2)$，与后文第 11 页一致）。}
+\[
+  \phi_j^x(u) = 2^{-jd}\phi\!\left(\frac{x - u}{2^j}\right), \qquad \psi_j^y(u) = 2^{-jd}\psi\!\left(\frac{u - y}{2^j}\right).
+\]
+则 $\forall\, f, g \in C_c^\infty(\R^d)$，
+\[
+  \langle T_j f, g \rangle = \langle T \Delta_j f, S_j g \rangle = \int_{\R^d}\int_{\R^d} \langle T \psi_j^y, \phi_j^x \rangle\, f(y) g(x) \dd y \dd x.
+\]
+故积分核为：$K_j(x, y) = \langle T \psi_j^y, \phi_j^x \rangle$。
+
+现在开始估计 $K_j$。
+
+\medskip
+\noindent\textbf{Lemma 6.2.2}\quad 设 $p(x) = \langle x \rangle^{-d-\delta}$，$\delta > 0$ 是标准核定义中出现的常数，$p_j(x) = 2^{-jd} p(2^{-j} x)$，则
+
+\begin{enumerate}[label=(\arabic*)]
+  \item $|K_j(x, y)| \lesssim p_j(x - y)$；
+  \item $|K_j(x, y) - K_j(w, y)| \lesssim \min\big\{1,\, 2^{-j}|x - w|\big\}\big(p_j(x - y) + p_j(w - y)\big)$，对 $y$ 变量也有类似结论；
+  \item $\forall\, x, y$，$\displaystyle\int_{\R^d} K_j(x, y) \dd y = \int_{\R^d} K_j(x, y) \dd x = 0$。
+\end{enumerate}
+
+\begin{proof}
+\textbf{(1)} \textcircled{\scriptsize 1} 当 $|x - y| \le 10 \cdot 2^j$ 时，令 $\widetilde{\phi}(u) = \phi\big(u - 2^{-j}(x - y)\big)$，则 $\widetilde{\phi}$ 跑遍了 $C_c^\infty(\R^d)$ 中的一个有界集，又 $\phi_j^x = \widetilde{\phi}_j^y$。故由 $\mathrm{WBP}$ 性质：
+\[
+  |K_j(x, y)| = \big|\langle T \psi_j^y, \widetilde{\phi}_j^y \rangle\big| \le C \cdot 2^{-jd} \le C \cdot p_j(x - y).
+\]
+
+\textcircled{\scriptsize 2} 当 $|x - y| \ge 10 \cdot 2^j$ 时，$\phi_j^x, \psi_j^y$ 支集不交，从而
+\begin{align*}
+  K_j(x, y)
+  &= \int_{\R^d}\int_{\R^d} \phi_j(x - u) K(u, v) \psi_j(v - y) \dd u \dd v \\
+  &\xlongequal{\int \psi = 0} \int_{\R^d}\int_{\R^d} \phi_j(x - u)\big(K(u, v) - K(u, y)\big)\psi_j(v - y) \dd u \dd v.
+\end{align*}
+由于 $|x - u|,\ |v - y| \le 2^j$，$|u - y| \approx |x - y|$，故上式满足
+\begin{align*}
+  |K_j(x, y)|
+  &\lesssim \int_{\R^d}\int_{\R^d} |\phi_j(x - u)\psi_j(v - y)| \cdot \frac{\overbrace{|v - y|^\delta}^{\le 2^{j\delta}}}{|u - y|^{d+\delta}} \dd u \dd v \\
+  &\lesssim \frac{2^{j\delta}}{|x - y|^{d+\delta}} \lesssim p_j(x - y).
+\end{align*}
+(1) 至此得证。
+
+\medskip
+\noindent\textbf{(2)} 若 $|w - x| \ge 2^j$，则由 (1) 即得。所以设 $|w - x| < 2^j$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (X) at (0,0);
+  \coordinate (U) at (1.1,0.36);
+  \coordinate (W) at (2.8,0.92);
+  \draw[thick] (X) -- (W);
+  \fill (X) circle (1.5pt) node[below] {$x$};
+  \fill (U) circle (1.5pt) node[below] {$u$};
+  \fill (W) circle (1.5pt) node[below] {$w$};
+\end{tikzpicture}
+\end{center}
+
+若 $u$ 在线段 $\overline{wx}$ 上，则 $p_j(u - y) \le C\big(p_j(x - y) + p_j(w - y)\big)$，故只用证
+\[
+  |\nabla_x K_j(x, y)| \lesssim 2^{-j} p_j(x - y).
+\]
+
+这是显然的，因为\footnote{原件此处笔误作 $2^j$，由 $\phi_j^x(u) = 2^{-jd}\phi((x-u)/2^j)$ 对 $x$ 求梯度应得因子 $2^{-j}$。}
+\[
+  \nabla_x K_j(x, y) = \langle T \psi_j^y, \nabla_x \phi_j^x \rangle = 2^{-j}\langle T \psi_j^y, (\nabla \phi)_j^x \rangle.
+\]
+
+\medskip
+\noindent\textbf{(3)} 实际上，
+\begin{align*}
+  \int K_j(x, y) \dd y = 0 &\Longleftrightarrow T(1) = 0, \\
+  \int K_j(x, y) \dd x = 0 &\Longleftrightarrow T^* 1 = 0.
+\end{align*}
+考虑
+\[
+  \int_{|y| \le R} K_j(x, y) \dd y = \langle T h, \phi_j^x \rangle, \qquad h(u) = 2^{-jd}\int_{|y| \le R} \psi\!\left(\frac{u - y}{2^j}\right) \dd y.
+\]
+若 $|u| > R + 2^{j+1}$，则由 $\operatorname{Spt}\psi \subseteq B(0,2)$ 知，$|u - y| > 2^{j+1}$ 时 $\psi = 0$，\footnote{原件此处不等号方向笔误作 $|u - y| \le 2^{j+1}$。}所以此时 $h = 0$。又因 $\int \psi = 0$ 且 $\psi$ 紧支，所以 $|u| \le R - 2^{j+1}$ 时，$h$ 也是 $0$。让 $R$ 充分大，这样 $h, \phi_j^x$ 支集不交，进而我们可用 $(*)$ 来估计\footnote{原件末行系数笔误作 $2^{-j}$（壳层体积为 $O(2^j R^{d-1})$，而 $\int 2^{-jd}|\phi((v-x)/2^j)|\dd v = \|\phi\|_{L^1}$，因 $j$ 固定故不影响 $R \to \infty$ 的极限）。}：
+\begin{align*}
+  |\langle T h, \phi_j^x \rangle|
+  &\lesssim \int_{\big||u| - R\big| < 2^{j+1}} \int_{\R^d} \frac{2^{-jd}}{|u - v|^d} \left|\phi\!\left(\frac{v - x}{2^j}\right)\right| \dd v \dd u \\
+  &\lesssim 2^{-j} R^{d-1} R^{-d} \to 0 \quad \text{as } R \to \infty.
+\end{align*}
+
+对 $\int K_j(x, y) \dd x = 0$：若 $R > 2^j$，则\footnote{原件首行积分变量笔误作 $\dd y$，次行已改正为 $\dd x$。}
+\begin{align*}
+  \int_{|x| \le R} K_j(x, y) \dd x
+  &= \int_{|x| \le R} K_j(x, y) \dd x - \underbrace{\langle T \psi_j^y, 1 \rangle}_{T^* 1 = 0} \\
+  &= \langle \psi_j^y, T^* h \rangle, \qquad \text{其中}\ h(u) = 2^{-jd}\int_{|x| \le R} \phi\!\left(\frac{u - x}{2^j}\right) \dd x - 1.
+\end{align*}
+由于 $\int \phi = 1$，$\operatorname{Spt}\phi \subseteq B(0,1)$，故 $|u| \le R - 2^j$ 时，$h(u) = 0$。对 $R$ 充分大，$\psi_j^y, h$ 支集不交\footnote{原件此处笔误作 $\psi_j^x$。}，故由 $(*)$，
+\[
+  \langle \psi_j^y, T^* h \rangle
+  = \int_{|v - y| \le 2^{j+1}} \int_{|u| > R - 2^j} \big(K(u, v) - K(u, y)\big) h(u)\, 2^{-jd}\psi\!\left(\frac{v - y}{2^j}\right) \dd u \dd v.
+\]
+故由 $K$ 的标准估计，知
+\begin{align*}
+  |\text{上式}|
+  &\lesssim 2^{-jd} \int_{|v - y| \le 2^{j+1}} \int_{|u| > R - 2^j} \frac{|v - y|^\delta}{|u - y|^{d+\delta}} \dd u \dd v \\
+  &\lesssim 2^{j\delta} \int_{|u| > R/2} \frac{\dd u}{|u|^{d+\delta}} \to 0 \quad \text{as } R \to \infty. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent (3) 验证 Cotlar 引理条件。
+
+目前只差对 $\|T_j T_k^*\|_{L^2 \to L^2}$ 的估计。易得 $T_j T_k^*$ 对应的积分核是
+\[
+  A_{j,k}(x, y) = \int_{\R^d} K_j(x, z) K_k(y, z) \dd z,
+\]
+它实际上满足如下估计：
+
+\medskip
+\noindent\textbf{Lemma 6.2.3}\quad $\forall\, x, y$，
+\begin{align*}
+  \int_{\R^d} |A_{j,k}(x, y)| \dd y &\lesssim 2^{-\delta |j - k|}, \\
+  \int_{\R^d} |A_{j,k}(x, y)| \dd x &\lesssim 2^{-\delta |j - k|}.
+\end{align*}
+
+\begin{proof}
+（不妨设 $j \le k$；当 $k < j$ 时由对称性 $A_{j,k}(x, y) = A_{k,j}(y, x)$ 同理可得。）
+\begin{align*}
+  |A_{j,k}(x, y)|
+  &= \left| \int_{\R^d} K_j(x, z)\big(K_k(y, z) - K_k(y, x)\big) \dd z \right| \\
+  &\overset{\mathclap{\text{6.2.2}}}{\lesssim} \int_{\R^d} p_j(x - z)\min\big\{1,\, 2^{-k}|x - z|\big\}\big(p_k(z - y) + p_k(x - y)\big) \dd z.
+\end{align*}
+易见：
+\[
+  \int_{\R^d} p_k(z - y) \dd y \lesssim 1, \qquad \int_{\R^d} p_j(x - z)\min\big\{1,\, 2^{-k}|x - z|\big\} \dd z \lesssim 2^{-\delta |k - j|}.
+\]
+那么，
+\begin{align*}
+  \int_{\R^d} |A_{j,k}(x, y)| \dd y
+  &\lesssim \int_{\R^d} p_j(x - z)\min\big\{1,\, 2^{-k}|x - z|\big\} \left(\int_{\R^d} \big(p_k(z - y) + p_k(x - y)\big) \dd y\right) \dd z \\
+  &\lesssim 2^{-\delta |k - j|}.
+\end{align*}
+对第二式，
+\begin{align*}
+  \int_{\R^d} |A_{j,k}(x, y)| \dd x
+  &\lesssim \int_{\R^d} p_k(z - y) \left(\int_{\R^d} p_j(x - z)\min\big\{1,\, 2^{-k}|x - z|\big\} \dd x\right) \dd z + \text{（$x$ 与 $z$ 换个位置）} \\
+  &\lesssim 2^{-\delta |k - j|}. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent (4) 套用 Cotlar 引理：
+
+现在只用证 $\|T_j T_k^*\|_{2 \to 2} \lesssim 2^{-\delta |j - k|}$。实际上，$\forall\, f \in \mathcal{S}(\R^d)$，
+\begin{align*}
+  \|T_j T_k^* f\|_2^2
+  &= \int_{\R^d} \left| \int_{\R^d} A_{j,k}(x, y) f(y) \dd y \right|^2 \dd x \\
+  &\le \int_{\R^d} \left(\int_{\R^d} |A_{j,k}(x, y)| \dd y\right) \left(\int_{\R^d} |A_{j,k}(x, y)|\, |f(y)|^2 \dd y\right) \dd x \\
+  &\lesssim 2^{-2\delta |j - k|} \|f\|_2^2.
+\end{align*}
+对 $T_j^* T_k$ 也是一样\footnote{原件此处笔误重复写作 $T_j T_k^*$。}，不再重复证明。这样对 $R_N$ 使用 Cotlar 引理，便完成了证明。
+
+\bigskip
+\noindent\textbf{Step 2：}$T1, T^* 1$ 未必为 $0$。
+
+此时我们希望从 $T$ 出发，构造一个 $\widetilde{T}$，使 $\widetilde{T} 1 = \widetilde{T}^* 1 = 0$，从而先对 $\widetilde{T}$ 证明 $L^2$ 有界性，再对 $T$ 证。这得益于如下引理：
+
+\medskip
+\noindent\textbf{Lemma 6.2.4}\quad 任给定 $b \in \mathrm{BMO}$，都存在一个 C--Z 算子 $L$，s.t.\ $L1 = b$，$L^* 1 = 0$。
+
+\medskip
+若该引理正确，则设 $T1 = b_1$，$T^* 1 = b_2$。由 6.2.4 知，$\exists\, L_1, L_2$ s.t.
+\begin{align*}
+  L_1 1 &= b_1, & L_1^* 1 &= 0, \\
+  L_2 1 &= b_2, & L_2^* 1 &= 0.
+\end{align*}
+令 $\widetilde{T} = T - L_1 - L_2^*$，便有 $\widetilde{T} 1 = \widetilde{T}^* 1 = 0$。由 Step 1 $\Longrightarrow \widetilde{T}$ $L^2$ 有界，\footnote{原件此处将“由 Step 1 $\Rightarrow$”简记作“旧 $\Rightarrow$”，指代前文 Step 1 的结论。}又 $L_1, L_2$ 为 C--Z 核\footnote{原件此处写作“C--Z 核”，即 C--Z 算子。}也 $L^2$ 有界，故 $T$ $L^2$ 有界。至此，$T1$ 定理得证。\hfill$\square$
+
+\medskip
+余下只用证 Lemma 6.2.4。实际上，$L$ 被称作“仿积算子”。
+
+\medskip
+\noindent\textbf{Pf：}要证的有：
+\begin{itemize}
+  \item[\textcircled{\scriptsize 1}] $L$ 满足 $T$ 的类似估计；
+  \item[\textcircled{\scriptsize 2}] $L^2$ 有界性；
+  \item[\textcircled{\scriptsize 3}] $L1 = b$，$L^* 1 = 0$。
+\end{itemize}
+
+\medskip
+\noindent\textcircled{\scriptsize 1} $L$ 的积分核是
+\begin{align*}
+  K(x, y)
+  &= c \int_0^\infty \underbrace{\int_{\R^d} \psi_t(x - z)\cdot (\psi_t * b)(z)\,\phi_t(z - y) \dd z}_{=: K_t(x, y)} \frac{\dd t}{t} \\
+  &=: c \int_0^\infty K_t(x, y) \frac{\dd t}{t}.
+\end{align*}
+Fix $z \in \R^d$，设 $Q$ 为以 $z$ 为中心、边长 $2t$ 的方体，$b_Q = \fint_Q b$，则由 $\int \psi = 0$ 知，
+\begin{align*}
+  |(\psi_t * b)(z)|
+  &= \left| \int_Q \psi_t(z - y) b(y) \dd y \right| \\
+  &= \left| \int_Q \psi_t(z - y)\big(b(y) - b_Q\big) \dd y \right| \\
+  &\le 2^d \|b\|_{\mathrm{BMO}} \|\psi\|_{L^\infty}.
+\end{align*}
+因此\footnote{原件第一行将绝对值符号误置于积分号外，写作 $\left|\int_{\R^d}\psi_t(x-z)\cdot\phi_t(z-y)\dd z\right|$。}
+\begin{align*}
+  |K_t(x, y)|
+  &\le 2^d \int_{\R^d} |\psi_t(x - z)\cdot \phi_t(z - y)| \dd z \cdot \|b\|_{\mathrm{BMO}} \|\psi\|_{L^\infty} \\
+  &\lesssim 2^d \|\psi\|_{L^\infty} \|\psi_t\|_{L^\infty} \|b\|_{\mathrm{BMO}} \|\phi_t\|_{L^1} \\
+  &\lesssim \frac{1}{t^d} \|b\|_{\mathrm{BMO}}.
+\end{align*}
+而在 $|x - y| \gg 2t$ 时，$K_t(x, y) = 0$。故实际上，我们证明了
+\[
+  |K_t(x, y)| \lesssim \|b\|_{\mathrm{BMO}}\, t^{-d}\left(1 + \frac{|x - y|}{t}\right)^{-d-2}
+  \Longrightarrow |K(x, y)| \lesssim \frac{\|b\|_{\mathrm{BMO}}}{|x - y|^d}.
+\]
+
+类似地，我们可以证明：
+\[
+|\nabla_x K(x, y)| + |\nabla_y K(x, y)| \lesssim \frac{\|b\|_*}{|x - y|^{d+1}}.
+\]
+令 $\delta = 1$ 知，积分核 $K$ 是 Standard Kernel。
+
+\medskip
+\noindent\tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {2};}\ $L^2$ 有界性：令 $g \in \mathcal{S}(\R^d)$，$\|g\|_{L^2} \le 1$。则
+\begin{align*}
+\langle Lf, g \rangle
+&= c \int_{\R^d} \int_0^\infty (\psi_t * b)(x)(\phi_t * f)(x)(\psi_t * g)(x) \frac{\dd t \dd x}{t} \\
+&\lesssim \left( \int_{\R^d} \int_0^\infty |\psi_t * b(x)|^2 |\phi_t * f(x)|^2 \frac{\dd t \dd x}{t} \right)^{1/2}
+\left( \int_{\R^d} \int_0^\infty |\psi_t * g(x)|^2 \frac{\dd x \dd t}{t} \right)^{1/2}.
+\end{align*}
+由 Cor 6.1.1 知：第 1 项 $\lesssim \|b\|_{\mathrm{BMO}} \|f\|_{L^2}$。
+
+第 2 项：
+\begin{align*}
+\int_{\R^d} \int_0^\infty |\psi_t * g(x)|^2 \frac{\dd x \dd t}{t}
+&= \int_0^\infty \int_{\R^d} |\hat{\psi}_t \hat{g}|^2 \dd \xi \cdot \frac{\dd t}{t} \\
+&= \int_0^\infty \int_{\R^d} |\hat{g}(\xi)|^2 |\hat{\psi}(t\xi)|^2 \dd \xi \frac{\dd t}{t} \\
+&\lesssim \|g\|_2^2.
+\end{align*}
+$\therefore |\langle Lf, g \rangle| \lesssim \|b\|_{\mathrm{BMO}} \|f\|_2 \|g\|_2$，$\therefore$ $L^2$ 有界。
+
+\medskip
+\noindent\tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {3};}\ $L1 = b$，$L^* 1 = 0$。
+
+$\forall t > 0$，我们有：
+\[
+\bigl(\psi_t * ((\psi_t * b)(\phi_t * \cdot))\bigr)^* = \phi_t * \bigl((\psi_t * b)(\psi_t * \cdot)\bigr).
+\]
+由 $\int \psi = 0$ 知，$\psi * 1 = 0$，$\therefore L^* 1 = 0$。
+
+下求 $L1$。$\forall g \in C_{c,0}^\infty$，由于 $\forall x$，$(\phi_t * 1)(x) = 1$，故：
+\begin{align*}
+\langle L1, g \rangle
+&= c \int_0^\infty \int_{\R^d} (\psi_t * b)(x) \underbrace{(\phi_t * 1)(x)}_{= 1} (\psi_t * g)(x) \frac{\dd x \dd t}{t} \\
+&= c \int_0^\infty \int_{\R^d} b(x) (\psi_t * \psi_t * g)(x) \frac{\dd x \dd t}{t}.
+\end{align*}
+欲使上式 $= \langle b, g \rangle$，我们要求：
+\[
+c \int_0^\infty \psi_t * \psi_t * g \frac{\dd t}{t} = g \quad \text{in } H^1.
+\]
+作 Fourier 变换知，这等价于 $\forall \xi \neq 0$，
+\[
+c \int_0^\infty |\hat{\psi}(t\xi)|^2 \frac{\dd t}{t} = 1.
+\]
+由 $\psi$ 径向知，该积分不依赖于 $\xi$，故 $c$ 的值得以确定。\hfill$\square$
+
+\medskip
+至此，$T1$ 定理证明结束。
+
+接下来看 $T1$ 定理的应用。首先要看，什么样的积分核满足 Standard Kernel 的条件。在此，我们着重介绍 Lipschitz 曲线上的 Cauchy 积分：
+
+设 $A$ 为 $\R$ 上的 Lipschitz 函数，$\Gamma = (t, A(t))$ 为复平面上的曲线。任给 $f \in \mathcal{S}(\R)$，令
+\[
+C_\Gamma f(z) = \frac{1}{2\pi \ii} \int_{-\infty}^{+\infty} \frac{f(t)(1 + \ii a(t))}{t + \ii A(t) - z} \dd t.
+\]
+
+$C_\Gamma f(z)$ 定义了开集 $\Omega_+ = \{ z = x + \ii y \in \C \mid y > A(x) \}$ 上的全纯函数。它在 $\Gamma$ 上的边值由 $\lim_{\varepsilon \to 0} C_\Gamma f(x + \ii(A(x) + \varepsilon))$ 给出，
+\[
+\text{i.e.}\quad \frac{1}{2} f(x) + \frac{\ii}{2\pi} \lim_{\varepsilon \to 0} \int_{|x-t| > \varepsilon} \frac{f(t)(1 + \ii a(t))}{x - t + \ii(A(x) - A(t))} \dd t.
+\]
+于是，我们考虑
+\[
+T f(x) = \lim_{\varepsilon \to 0} \int_{|x-y| > \varepsilon} \frac{f(y)}{x - y + \ii(A(x) - A(y))} \dd y.
+\]
+其积分核为
+\[
+K(x, y) = \frac{1}{x - y + \ii(A(x) - A(y))}, \quad \text{满足}\,\delta = 1\,\text{的估计。}
+\]
+进一步，我们可以展开 $K$ 的分母级数（$\|A'\|_{L^\infty} < 1$ 时）：
+% 注：原文此处略去几何级数展开中的负号
+\[
+K(x, y) = \frac{1}{x - y} \sum_{k=0}^\infty \left( \ii \frac{A(x) - A(y)}{x - y} \right)^k.
+\]
+$\forall k \ge 0$，令
+\[
+T_k f(x) = \lim_{\varepsilon \to 0} \int_{|x-y| > \varepsilon} \left( \frac{A(x) - A(y)}{x - y} \right)^k \frac{f(y)}{x - y} \dd y.
+\]
+对应的核为
+\[
+K_k(x, y) = \left( \frac{A(x) - A(y)}{x - y} \right)^k \frac{1}{x - y}, \quad \text{满足}\,\delta = 1\,\text{的估计。}
+\]
+$T_k$ 被称作 Calder\'on 交换子。
+
+\medskip
+\noindent\textbf{Corollary 6.2.2}
+\begin{enumerate}[label=(\arabic*)]
+\item $T_k$：$L^2$ 有界，且 $\exists C > 0$，$\|T_k\|_{2 \to 2} \lesssim C^k \|A'\|_\infty^k$。
+\item $\exists \varepsilon > 0$，若 $\|A'\|_\infty \le \varepsilon$，则 $K$ 为 C-Z 算子。
+\end{enumerate}
+
+\begin{proof}[Pf]
+(2) 由 (1) 显见，只用证 (1)。
+
+由 $T1$ 定理证明知，$T$ 的算子 norm 线性依赖于假设中的常数。在 Cor 6.2.1 中，$\|T\|_{L^2 \to L^2}$ 依赖于 $\|T_k 1\|_{\mathrm{BMO}}$ 和 $K$ 的常数。由于 $K_k$ 是 Standard kernel，$|K_k| \le C_1 (k+1) \|A'\|_\infty^k$。
+
+故只用证 $\exists C > 0$，$\forall k$，
+\[
+\|T_k 1\|_* \le C^{k+1} \|A'\|_{L^\infty}^k. \tag{$*$}
+\]
+若证得 $(*)$，则设 $C \ge C_1$，
+\begin{align*}
+\implies \|T_k\| &\le C_2 \bigl(C_1(k+1) + C^{k+1}\bigr) \|A'\|_{L^\infty}^k \\
+&\le 2 C_2 C^{k+1} \|A'\|_{L^\infty}^k.
+\end{align*}
+
+我们对 $k$ 归纳来证明 $(*)$。
+
+\noindent\tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {1};}\ $k = 0$ 时，$T_0$ 是 Hilbert 变换，$\implies T_0 1 = 0$。
+
+设对 $k$ 成立，对 $k+1$：
+\[
+T_{k+1} 1 = T_k A' \quad \text{（细节自证）}
+\]
+\begin{align*}
+\implies \|T_{k+1} 1\|_{\mathrm{BMO}} &= \|T_k A'\|_{\mathrm{BMO}} \le \|T_k\|_{L^\infty \to \mathrm{BMO}} \|A'\|_{L^\infty} \\
+&\le C_3 \left( C_1(k+1) \|A'\|_{L^\infty}^k + \|T_k\|_{L^2 \to L^2} \right) \|A'\|_{L^\infty} \\
+&\le C^{k+2} \cdot \|A'\|_{L^\infty}^{k+1}. \qedhere
+\end{align*}
+\end{proof}
+
+\section*{\S\,6.3\quad Lipschitz 曲线上的柯西积分与 $Tb$ 定理}
+
+设 $\Gamma = \{ (x, A(x)) \mid x \in \R \}$ 是 $\C$ 上一条 Lipschitz 曲线。沿 $\Gamma$ 的柯西积分为
+\[
+C_\Gamma(f)(z) := \lim_{\varepsilon \to 0^+} \frac{1}{\pi \ii} \int_{\substack{\zeta \in \Gamma \\ |\operatorname{Re}\zeta - \operatorname{Re} z| > \varepsilon}} \frac{f(\zeta)}{\zeta - z} \dd \zeta. \tag{$*$}
+\]
+其定义的合理性由如下命题保证，证明见 GTM 250。
+
+\medskip
+\noindent\textbf{Prop 6.3.1}\quad 设 $f \in C^\infty(\Gamma)$ 且 $|\zeta| \to \infty$ 时，$f(\zeta) \to 0$。则对 a.e.\ $z \in \Gamma$，$C_\Gamma(f)(z)$ 可按上式 $(*)$ 定义。进一步地，对 a.e.\ $z \in \Gamma$，
+\begin{align*}
+\lim_{\delta \downarrow 0} F(z + \ii\delta) &= \frac{1}{2} C_\Gamma(f)(z) - \frac{1}{2} f(z), \\
+\lim_{\delta \downarrow 0} F(z - \ii\delta) &= \frac{1}{2} C_\Gamma(f)(z) + \frac{1}{2} f(z). \tag*{$\square$}
+\end{align*}
+
+这一节我们希望证明的是 $C_\Gamma$ 的 $L^2$ 有界性。
+
+\medskip
+\noindent\textbf{Thm 6.3.1}\quad $C_\Gamma$ maps $L^2(\R)$ to itself.
+
+\medskip
+为证明这个定理，我们要作出大量的铺垫工作。
+
+\subsection*{1. Cauchy 积分的预解式}
+
+设 $H$ 是 $\Gamma$ 上的函数，令
+\[
+C_\Gamma(H)(x + \ii A(x)) = \lim_{\varepsilon \to 0} \frac{1}{\pi \ii} \int_{|x-y| > \varepsilon} \frac{H(y + \ii A(y))(1 + \ii A'(y))}{y + \ii A(y) - x - \ii A(x)} \dd y.
+\]
+令 $h(y) = H(y + \ii A(y))$，则
+\begin{align*}
+\int_\Gamma |H(y)|^2 \dd y &= \int_\R |h(y)|^2 \bigl(1 + |A'(y)|^2\bigr)^{1/2} \dd y \\
+&\approx \int_\R |h(y)|^2 \dd y.
+\end{align*}
+故等价于考虑
+\[
+C_\Gamma h(x) = \lim_{\varepsilon \to 0} \frac{1}{\pi \ii} \int_{|x-y| > \varepsilon} \frac{h(y)(1 + \ii A'(y))}{y - x + \ii(A(y) - A(x))} \dd y. \tag{$\#$}
+\]
+
+\noindent\underline{Recall}：$\dfrac{1}{y - x + \ii(A(y) - A(x))}$ 是 $\R \times \R \setminus \Delta$ 上的标准核。
+
+\smallskip
+\noindent\textbf{Note}：$\dfrac{1 + \ii A'(y)}{y - x + \ii(A(y) - A(x))}$ 不是，因 $1 + \ii A'(y)$ 没有光滑性。
+
+\smallskip
+但 $C_\Gamma$ 的 $L^p$ 有界性仍等价于
+\[
+\widetilde{C}_\Gamma(h)(x) = \lim_{\varepsilon \to 0} \frac{1}{\pi \ii} \int_{|x-y| > \varepsilon} \frac{h(y)}{y - x + \ii(A(y) - A(x))} \dd y.
+\]
+
+这是因为 $1 + \ii A'$ 上、下有界且可被 $h$ 吸收。
+
+尽管 $\widetilde{C}_\Gamma$ 看上去形式简单，但较为实用的是 $(\#)$ 式，$1 + \ii A'(y)$ 的出现是非常关键的。
+
+在 $T1$ 定理证明中，我们曾用到了形如 $\int_0^\infty P_t T_t Q_t \frac{\dd t}{t}$ 的“预解式”，$P_t, Q_t$ 为恒等逼近算子。在此，我们也希望能照搬此法，构造 $C_\Gamma$ 相关的“预解式”。
+
+$\forall s > 0$，令
+\[
+C_\Gamma(h)(x; s) = \frac{1}{\ii \pi} \int_\R \frac{h(y)(1 + \ii A'(y))}{y - x + \ii(A(y) - A(x)) + \ii s} \dd y. \tag{$\# 1$}
+\]
+则：\textbf{Fact}：
+\begin{itemize}[label={}]
+\item \tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {1};}\ $C_\Gamma(h)(x; s) \to 0$ as $s \to \infty$；
+% 注：原文此处写作 =，按极限语境记为 \to
+\item \tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {2};}\ $C_\Gamma(h)(x; s) \to C_\Gamma(h)(x) + h(x)$ as $s \to 0$。
+\end{itemize}
+验证略去，细节见 GTM 250。
+
+\subsection*{2. $L^2$ 估计的约化}
+
+在\,\tikz[baseline=(c.base)]{\node[circle,draw,inner sep=0.8pt,font=\scriptsize] (c) {2};}\,的验证中，我们实际上可以证明
+\begin{align*}
+C_\Gamma h(x) + h(x)
+&= \int_0^\infty s^2 \frac{\dd^2}{\dd s^2} C_\Gamma(h)(x; s) \frac{\dd s}{s} \\
+% 注：此处 \frac{d^2}{ds^2} 指对第二变元求二阶导后再代 2s
+&= 4 \int_0^\infty s^2 \frac{\dd^2}{\dd s^2} C_\Gamma(h)(x; 2s) \frac{\dd s}{s} \\
+% 注：原文此处笔误略去 i，按 (#1) 与下行换元补全 1 + i A'(y)
+&= -\frac{8}{\pi \ii} \int_0^\infty \int_\R \frac{s^2 h(y)(1 + \ii A'(y))}{(y - x + \ii(A(y) - A(x)) + 2\ii s)^3} \dd y \frac{\dd s}{s} \\
+&\xlongequal[H(z) = h(x)]{z = x + \ii A(x)} -\frac{8}{\pi \ii} \int_0^\infty \int_\Gamma \frac{s^2 H(\zeta)}{(\zeta - z + 2\ii s)^3} \dd \zeta \frac{\dd s}{s}.
+\end{align*}
+
+\noindent\textbf{Fact}：
+\[
+\frac{1}{(\zeta - z + 2\ii s)^3} = -\frac{1}{4\pi \ii} \int_\Gamma \frac{1}{(\zeta - w + \ii s)^2} \frac{1}{(w - z + \ii s)^2} \dd w.
+\]
+代入知
+\[
+C_\Gamma(h)(x) + h(x) = -\frac{2}{\pi^2} \int_0^\infty \left( \int_\Gamma \frac{s}{(w - z + \ii s)^2} \left( \int_\Gamma \frac{s H(\zeta)}{(\zeta - w + \ii s)^2} \dd \zeta \right) \dd w \right) \frac{\dd s}{s}.
+\]
+将 $z = x + \ii A(x)$ 代入，并记：
+\begin{align*}
+\theta_s(x, y) &= \frac{s}{(y - x + \ii(A(y) - A(x)) + \ii s)^2}, \\
+\Theta_s(h)(x) &= \int_\R \theta_s(x, y) h(y) \dd y,
+\end{align*}
+则我们有：
+\[
+C_\Gamma h(x) + h(x) = -\frac{2}{\pi^2} \int_0^\infty \Theta_s\bigl((1 + \ii A') \Theta_s((1 + \ii A') h)\bigr)(x) \frac{\dd s}{s}.
+\]
+令 $M_b(h) = b \cdot h$，则
+% 注：原文笔误写作 -\frac{2}{\pi}，与上式一致应为 -\frac{2}{\pi^2}
+\[
+C_\Gamma(h) + h = -\frac{2}{\pi^2} \int_0^\infty \Theta_s M_{1 + \ii A'} \Theta_s M_{1 + \ii A'}(h) \frac{\dd s}{s}. \tag{$**$}
+\]
+
+下面用 $L^2$ norm 对偶表示来估计：
+\begin{align*}
+\left\langle \int_0^\infty \Theta_s M_{1 + \ii A'} \Theta_s M_{1 + \ii A'}(h) \frac{\dd s}{s},\, g \right\rangle
+&= \int_0^\infty \left\langle M_{1 + \ii A'} \Theta_s M_{1 + \ii A'}(h),\, \Theta_s^*(g) \right\rangle \frac{\dd s}{s} \\
+&\lesssim \left( \int_0^\infty \|\Theta_s M_{1 + \ii A'}(h)\|_2^2 \frac{\dd s}{s} \right)^{1/2}
+\left( \int_0^\infty \|\Theta_s(g)\|_2^2 \frac{\dd s}{s} \right)^{1/2}.
+\end{align*}
+因此，我们要证明的是：
+\[
+\left( \int_0^\infty \|\Theta_s(h)\|_{L^2}^2 \frac{\dd s}{s} \right)^{1/2} \lesssim \|h\|_{L^2}.
+\]
+
+\subsubsection*{3. 一种特殊情况}
+
+至此，我们已将原问题化成了一个“$T_1$-type”问题。本节的讨论将在 $\R^d$ 中进行：
+
+设 $\forall\, s > 0$，$\exists$ 一列函数 $\{\theta_s\}$ on $\R^d \times \R^d$ s.t.
+\begin{align*}
+\text{\textcircled{\footnotesize 1}}' : \quad
+&|\theta_s(x, y)| \lesssim \frac{1}{s^d} \frac{1}{\left(1 + \dfrac{|x - y|}{s}\right)^{d + \delta}}, \\
+\text{\textcircled{\footnotesize 2}}' : \quad
+&|\theta_s(x, y) - \theta_s(x, y')| \lesssim \frac{1}{s^d} \frac{|y - y'|^\gamma}{s^\gamma},
+\qquad 0 < \gamma, \delta < \infty,
+\end{align*}
+\begin{equation*}
+\Theta_s(h)(x) = \int_{\R^d} \theta_s(x, y)\, h(y)\dd y, \tag{$\#\#$}
+\end{equation*}
+这对任何 $h \in L^p$（$\forall\, 1 \le p \le \infty$）都对。
+
+\begin{lemma}[Lemma 6.3.1]
+$s > 0$，$\theta_s, \Theta_s$ 如上，设 $\forall\, s > 0$，$\Theta_s(1) = 0$。则 $\forall\, f \in L^2$，
+\[
+\left(\int_0^\infty \|\Theta_s f\|_{L^2}^2 \frac{\dd s}{s}\right)^{1/2} \lesssim_{d, \delta} \|f\|_{L^2}.
+\]
+\end{lemma}
+
+\begin{remark}
+$\Theta_s 1 = 0$ 并不是一个容易成立的条件（至少对 Cauchy 积分而【原件此处模糊】不对的），但是加上此条件，我们的证明可以得到简化，最后再设法去掉这条假设。这条假设给出了一个思路：应该寻找 $\Theta_s$ 在某个特定函数上的作用。
+\end{remark}
+
+\begin{proof}[证明]
+设 $\psi$ 是支于 $\left\{\frac{1}{2} \le |\xi| \le 2\right\}$ 的 bump\footnote{原手稿此处实指 $\widehat{\psi}$ 支于 $\left\{\frac{1}{2} \le |\xi| \le 2\right\}$，从而 $\psi \in \mathcal{S}(\R^d)$ 且 $\int \psi = 0$。}，$\psi_s = s^{-d}\psi\left(\dfrac{\cdot}{s}\right)$。记 $Q_s$ 为对应 $\psi_s$ 的 Littlewood--Paley 投影，且：
+\[
+\int_0^\infty Q_s^2 \frac{\dd s}{s}
+= \lim_{\substack{\eps \to 0 \\ N \to \infty}} \int_\eps^N Q_s^2 \frac{\dd s}{s}
+= \mathrm{Id}, \qquad \text{in } \mathcal{S}'/\mathcal{P}.
+\]
+\[
+\implies \Theta_t = \Theta_t \int_0^\infty Q_s^2 \frac{\dd s}{s} = \int_0^\infty \Theta_t Q_s^2 \frac{\dd s}{s}.
+\]
+
+证明该引理的关键一步是\footnote{原手稿下式 $\lesssim$ 下标将维数 $d$ 写作 $n$（记作 $\lesssim_{n,\psi}$）。}
+\begin{equation*}
+\|\Theta_t Q_s\|_{L^2 \to L^2} \lesssim_{d, \psi} \min\left\{\frac{s}{t}, \frac{t}{s}\right\}^\eps. \tag{$*1$}
+\end{equation*}
+
+若 $(*1)$ 成立，则引理的证明是容易的：选取 $G(x, t)$ s.t.
+\[
+\int_0^\infty \int_{\R^d} |G(x, t)|^2 \dd x \frac{\dd t}{t} \le 1.
+\]
+我们利用对偶表示来完成证明：
+\begin{align*}
+&\int_0^\infty \int_{\R^d} G(x, t)\,\Theta_t(f)(x)\dd x \frac{\dd t}{t} \\
+&\quad = \int_0^\infty \int_{\R^d} G(x, t) \int_0^\infty \Theta_t Q_s^2(f)(x) \frac{\dd s}{s} \dd x \frac{\dd t}{t} \\
+&\quad \lesssim \left(\int_0^\infty \int_0^\infty \int_{\R^d} |G(x, t)|^2 \dd x \cdot \min\left\{\frac{s}{t}, \frac{t}{s}\right\}^\eps \frac{\dd t}{t} \frac{\dd s}{s}\right)^{1/2} \\
+&\qquad \cdot \left(\int_0^\infty \int_0^\infty \int_{\R^d} \bigl|\Theta_t Q_s(Q_s(f))(x)\bigr|^2 \dd x \min\left\{\frac{s}{t}, \frac{t}{s}\right\}^{-\eps} \frac{\dd t}{t} \frac{\dd s}{s}\right)^{1/2}.
+\end{align*}
+注意到 $\displaystyle \sup_{t > 0} \int_0^\infty \min\left\{\frac{t}{s}, \frac{s}{t}\right\}^\eps \frac{\dd s}{s} \lesssim_\eps 1$。则
+\begin{align*}
+\text{上式}
+&\lesssim \left(\int_0^\infty \int_0^\infty \int_{\R^d} \bigl|\Theta_t Q_s(Q_s(f))(x)\bigr|^2 \dd x \min\left\{\frac{s}{t}, \frac{t}{s}\right\}^{-\eps} \frac{\dd t}{t} \frac{\dd s}{s}\right)^{1/2} \\
+&\lesssim \left(\int_0^\infty \int_0^\infty \int_{\R^d} |Q_s(f)|^2 \dd x \min\left\{\frac{s}{t}, \frac{t}{s}\right\}^{2\eps - \eps} \frac{\dd t}{t} \frac{\dd s}{s}\right)^{1/2} \\
+&\lesssim \left(\int_0^\infty \int_{\R^d} |Q_s(f)(x)|^2 \dd x \frac{\dd s}{s}\right)^{1/2} \\
+&\lesssim \|f\|_{L^2}.
+\end{align*}
+对 $G(x, t)$ 取 $\sup$ 即得。
+
+于是只用证 $(*1)$ 式。首先，需要寻找积分核，并验证 Standard Kernel 的估计：
+
+证明的关键是用到了 $\Theta_t(1) = 0$，$Q_s(1) = 0$。
+
+积分核为
+\[
+L_{t,s}(x, y) = \int_{\R^d} \theta_t(x, z)\,\psi_s(z - y)\dd z.
+\]
+由于 $(y, z) \mapsto \psi_s(z - y)$ 满足 \textcircled{\footnotesize 1}' 和 \textcircled{\footnotesize 2}' 中 $\delta = 1$ 的情况，则只用证：
+\begin{align*}
+\sup_{x \in \R^d} \int_{\R^d} |L_{t,s}(x, y)|\dd y &\lesssim \min\left\{\frac{t}{s}, \frac{s}{t}\right\}^c, \tag{\textcircled{\footnotesize 3}} \\
+\sup_{y \in \R^d} \int_{\R^d} |L_{t,s}(x, y)|\dd x &\lesssim \min\left\{\frac{t}{s}, \frac{s}{t}\right\}^c, \tag{\textcircled{\footnotesize 4}}
+\end{align*}
+其中 $c = \dfrac{1}{4}\dfrac{\min(\delta, 1)}{d + \min(\delta, 1)}\min(\gamma, \delta, 1)$，就可用 Schur's test 导出结果。
+
+首先，我们观察到\footnote{原手稿第二式（$t \le s$ 时）分子右上方多写了一个指数 $\gamma$（因 $\psi_s$ 光滑故正则性指数为 $1$，与右端 $\frac{1}{2}\min\{\delta, 1\}$ 吻合），且分母中 $|u|$ 笔迹略似 $|w|$。}，
+\begin{align*}
+s \le t \text{ 时，}\quad
+&\int_{\R^d} \frac{s^{-d}\min\left\{2, (t^{-1}|u|)^\gamma\right\}}{\left(1 + \dfrac{|u|}{s}\right)^{d + 1}} \dd u
+\lesssim_d \left(\frac{s}{t}\right)^{\frac{1}{2}\min\{\gamma, 1\}}, \\
+t \le s \text{ 时，}\quad
+&\int_{\R^d} \frac{t^{-d}\min\left\{2, s^{-1}|u|\right\}}{\left(1 + \dfrac{|u|}{t}\right)^{d + \delta}} \dd u
+\lesssim_d \left(\frac{t}{s}\right)^{\frac{1}{2}\min\{\delta, 1\}}.
+\end{align*}
+
+现在，若 $s \le t$，我们用 $Q_s(1) = 0$（$\forall\, s > 0$）可得，
+\begin{align*}
+|L_{t,s}(x, y)|
+&= \left|\int_{\R^d} \bigl(\theta_t(x, z) - \theta_t(x, y)\bigr)\psi_s(z - y)\dd z\right| \\
+&\lesssim \int_{\R^d} \frac{\min\left\{2, \left(\dfrac{|z - y|}{t}\right)^\gamma\right\}}{t^d} \cdot \frac{s^{-d}}{\left(1 + \dfrac{|z - y|}{s}\right)^{d + 1}} \dd z \\
+&\lesssim_d \frac{1}{t^d}\left(\frac{s}{t}\right)^{\frac{1}{2}\min\{\gamma, 1\}} \\
+&\lesssim_d \min\left\{\frac{1}{t}, \frac{1}{s}\right\}^d \min\left\{\frac{t}{s}, \frac{s}{t}\right\}^{\frac{1}{2}\min\{\gamma, \delta, 1\}}.
+\end{align*}
+
+类似，利用 $\Theta_t(1) = 0$ 可在 $0 < t \le s$ 时有
+\[
+|L_{t,s}(x, y)| \lesssim \min\left\{\frac{1}{t}, \frac{1}{s}\right\}^d \min\left\{\frac{t}{s}, \frac{s}{t}\right\}^{\frac{1}{2}\min\{\gamma, \delta, 1\}}.
+\]
+
+又\footnote{原手稿以下两式分子中将维数 $d$ 写作 $n$；且第二式中将 $\min\left\{\frac{s}{t}, \frac{t}{s}\right\}$ 笔误写为 $\min\left\{\frac{s}{t}, \frac{s}{t}\right\}$，并将分母略写作 $(\quad)^\beta$，此处均已据上下文补全修正。}：
+\begin{align*}
+|L_{t,s}(x, y)|
+&\le \int_{\R^d} |\theta_t(x, z)|\,|\psi_s(z - y)|\dd z \\
+&\lesssim \frac{\min\left\{\dfrac{1}{t}, \dfrac{1}{s}\right\}^d}{\left(1 + \min\left\{\dfrac{1}{t}, \dfrac{1}{s}\right\}|x - y|\right)^{d + \min\{\delta, 1\}}}.
+\end{align*}
+因此，对 $\forall\, 0 < \beta < 1$，
+\[
+|L_{t,s}(x, y)|
+\lesssim \frac{\min\left\{\dfrac{s}{t}, \dfrac{t}{s}\right\}^{\frac{1}{2}\min\{\gamma, \delta, 1\}(1 - \beta)} \min\left\{\dfrac{1}{t}, \dfrac{1}{s}\right\}^d}{\left(1 + \min\left\{\dfrac{1}{t}, \dfrac{1}{s}\right\}|x - y|\right)^{(d + \min\{\delta, 1\})\beta}}.
+\]
+取 $\beta = \dfrac{d + \frac{1}{2}\min(\delta, 1)}{d + \min(\delta, 1)}$，对 $x$ or $y$ 积分即得。
+\end{proof}
+
+\subsubsection*{4. $T(b)$ 定理}
+
+现在将 $\Theta_s(1) = 0$ 去掉，这需要引入如下定义：
+
+\begin{definition}
+$b : \R^d \to \C$ 有界，若还 $\exists\, C_0 > 0$ s.t. $\operatorname{Re} b(x) \ge C_0$ 对 $\textnormal{a.e.}\ x \in \R^d$ 成立，则称 $b$ 为堆积函数（accretive function）。
+\end{definition}
+
+Thm 6.3.1 的证明将由下一引理完成。
+
+\begin{lemma}[Lemma 6.3.2]
+设 $\theta_s$ 如 6.3.1 所述，$\Theta_s$ 为核为 $\theta_s$ 的奇异积分算子。若存在堆积函数 $b$ s.t. $\Theta_s(b) = 0$ 对任何 $s > 0$ 成立，则
+\[
+\left(\int_0^\infty \|\Theta_s f\|_{L^2}^2 \frac{\dd s}{s}\right)^{1/2} \lesssim_{b, d} \|f\|_{L^2},
+\qquad \forall\, f \in L^2(\R^d).
+\]
+\end{lemma}
+
+若 Lemma 6.3.2 成立，则我们取 $b = 1 + \ii A'$，并验证：
+\begin{align*}
+\Theta_s(1 + \ii A')(x)
+&= \int_{\R} \frac{s\bigl(1 + \ii A'(y)\bigr)}{\bigl(y - x + \ii(A(y) - A(x)) + \ii s\bigr)^2} \dd y \\
+&= \left.\frac{-s}{y - x + \ii(A(y) - A(x)) + \ii s}\right|_{-\infty}^{+\infty} \\
+&= 0 - 0 = 0.
+\end{align*}
+
+完全胜利！
+
+至此我们也能看见，在约化原积分时不丢掉 $1 + \ii A'$ 这项是有原因的。否则 $\Theta_s(1) \ne 0$，我们用不了 $T1$ or $Tb$ 定理。
+
+下面来证明 Lem 6.3.2：
+
+\begin{proof}[证明]
+设 $\Phi \ge 0$ 是 Schwartz 函数，$\Phi_s(x) = s^{-d}\Phi(s^{-1}x)$，$\int \Phi = 1$。
+
+$P_s(f)(x) = \displaystyle\int_{\R^d} \Phi_s(x - y)f(y)\dd y$ 是恒等逼近\footnote{原手稿此处略写作“恒逼近”。}，$P_s(1) = 1$。
+
+则：
+\[
+\Theta_s = \bigl(\Theta_s - M_{\Theta_s(1)} P_s\bigr) + M_{\Theta_s(1)} P_s.
+\]
+这样，我们强行构造了 $\Theta_s - M_{\Theta_s(1)} P_s$ 这个满足 $\widetilde{\Theta}_s(1) = 0$ 的算子，因为
+\[
+\bigl(\Theta_s - M_{\Theta_s(1)} P_s\bigr)(1) = \Theta_s(1) - \Theta_s(1) P_s(1) = 0.
+\]
+于是，只用对 $M_{\Theta_s(1)} P_s$ 进行估计。
+
+而这只用证
+\begin{equation*}
+|\Theta_s(1)(x)|^2 \frac{\dd x\dd s}{s} \quad \text{是 Carleson 测度}. \tag{$*$}
+\end{equation*}
+此时我们会用到 $\Theta_s(b) = 0$。
+\[
+P_s(b)\Theta_s(1) = P_s(b)\Theta_s(1) - \Theta_s P_s(b) + \bigl(\Theta_s P_s(b) - \Theta_s b\bigr).
+\]
+这样只用证
+\begin{align*}
+\bigl|\Theta_s(b)(x) - \Theta_s P_s(b)(x)\bigr|^2 \frac{\dd x\dd s}{s}, \tag{\textcircled{\footnotesize 1}} \\
+\bigl|\Theta_s P_s(b)(x) - P_s(b)(x)\Theta_s(1)(x)\bigr|^2 \frac{\dd x\dd s}{s} \tag{\textcircled{\footnotesize 2}}
+\end{align*}
+为 Carleson 测度即可。
+
+若 \textcircled{\footnotesize 1}、\textcircled{\footnotesize 2} 成立 $\implies \bigl|P_s(b)(x)\Theta_s(1)(x)\bigr|^2 \dfrac{\dd x\dd s}{s}$ 也是 Carleson 测度。再利用 $b$ 是堆积函数：
+\begin{align*}
+|P_s(b)| \ge \operatorname{Re} P_s(b) &= P_s(\operatorname{Re} b) \\
+&\ge P_s(C_0) = C_0,
+\end{align*}
+\begin{align*}
+&\implies |\Theta_s(1)(x)|^2 \le \frac{1}{C_0^2}\bigl|P_s(b)(x)\Theta_s(1)(x)\bigr|^2 \\
+&\implies (*)\text{ 是 Carleson 测度}. \qquad \checkmark
+\end{align*}
+
+先证 \textcircled{\footnotesize 1}：
+
+$\Theta_s P_s$ 的积分核为
+\[
+L_s(x, y) = \int_{\R^d} \theta_s(x, z)\,\Phi_s(z - y)\dd z
+\]
+满足 $\times\times$、$\times\times$\footnote{原手稿此处及下页以占位符“$\times\times$、$\times\times$”代指前文（第 22 页）核函数条件\textcircled{\footnotesize 1}' 与\textcircled{\footnotesize 2}'。}。
+
+从而 $R_s = \Theta_s - \Theta_s P_s$ 也满足。又 $R_s(1) = 0$，故 $R_s$ 满足 Lem 6.3.1 的要求 $\implies$ \textcircled{\footnotesize 1} Carleson。
+
+对 \textcircled{\footnotesize 2}，令 $T_s(f)(x) = \Theta_s P_s(f)(x) - P_s(f)(x)\Theta_s(1)(x)$\footnote{原手稿等式右端第一项略写作 $\Theta_s P_s(f)$。}，其积分核 $L_s(x, y) - \Theta_s(1)(x)\Phi_s(x - y)$ 也满足 $\times\times$、$\times\times$，且 $T_s(1) = 0$，再用 Lem 6.3.1 即可。
+\end{proof}
+
+\begin{remark}
+若将 $\Theta_s$ 换成 $\widetilde{\Theta}_s = \Theta_s M_{1 + \ii A'}$，$\widetilde{\Theta}_s(1) = 0$ 成立，但 $\operatorname{Ker}\widetilde{\Theta}_s$ 不满足 $\times\times$\footnote{指不满足前文核函数在 $y$ 变元上的 H\"older 光滑性条件\textcircled{\footnotesize 2}'（因 $A' \in L^\infty$ 未必 H\"older 连续）。}。
+\end{remark}
+
+$T(b)$ 定理证毕。\hfill$\square$
+
+\medskip
+关于 Calder\'on 交换子估计、Cauchy 积分 $L^p$ 有界性（Coifman--McIntosh--Meyer Thm），会用到仿积方法，它也是多线性调和分析的开端。Ref: Muscalu \& Schlag Vol 2 Ch 4，此处不作过多介绍！
+
+\end{document}

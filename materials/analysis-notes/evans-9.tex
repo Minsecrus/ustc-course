@@ -1,0 +1,346 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 9 章笔记　非变分技巧}
+
+据章俊彦手写笔记节编。各节依次讨论单调性、不动点、上下解、爆破与不存在性、解的几何性质和梯度流。下文 $U$ 通常为光滑有界区域，$H_0^1(U)$ 取梯度范数，$\|\cdot\|_p$ 为 $L^p$ 范数。
+
+% 第 1–6 页
+\section*{9.1　单调性方法}
+考察零边值方程 $-\operatorname{div}a(Du)=f$，其中 $f\in L^2(U)$，连续映射 $a:\R^n\to\R^n$ 满足
+\[
+ |a(p)|\le C(1+|p|),\qquad a(p)\cdot p\ge\alpha |p|^2-\beta,\qquad
+ (a(p)-a(q))\cdot(p-q)\ge0
+\]
+且 $\alpha>0$。若 $a=DF$，$F$ 凸，则最后一个条件由支撑平面不等式得到。以下论证只用单调性，无需构造原函数。
+
+\subsection*{Galerkin 逼近}
+先记一个有限维引理。若连续映射 $V:\overline B_r(0)\subset\R^m\to\R^m$ 在球面上满足 $V(d)\cdot d>0$，则球内有零点。否则 $d\mapsto-rV(d)/|V(d)|$ 连续地将闭球映到自身。Brouwer 不动点定理给出球面上的不动点，此处内积为负，矛盾。
+
+取 $H_0^1(U)$ 的标准正交基 $\{w_k\}$，记 $u_m=\sum_{j=1}^m d_jw_j$。设
+\[
+ V_k(d)=\int_U(a(Du_m)\cdot Dw_k-fw_k)\dd x,\qquad 1\le k\le m .
+\]
+由强制性和 Poincaré 不等式，
+$V(d)\cdot d\ge\alpha |d|^2-\beta|U|-C\|f\|_2|d|$。
+因此可找到 $V(d)=0$ 的解，且 $\|Du_m\|_2\le C(1+\|f\|_2)$，与 $m$ 无关。
+
+\subsection*{识别非线性项}
+抽取子列，使 $u_m\rightharpoonup u$ 于 $H_0^1$，$u_m\to u$ 于 $L^2$，而 $a(Du_m)\rightharpoonup\xi$ 于 $L^2(U;\R^n)$。固定基向量后取极限，再用稠密性，有
+$\int_U\xi\cdot Dv\dd x=\int_U fv\dd x$ 对所有 $v\in H_0^1$ 成立。关键是弱收敛本身不能保证 $a(Du_m)$ 的极限就是 $a(Du)$。
+
+任取 $w\in H_0^1$，将单调性不等式积分，展开得
+\[
+ 0\le\int_U\big(fu_m-a(Du_m)\cdot Dw-a(Dw)\cdot(Du_m-Dw)\big)\dd x.
+\]
+第一项用了有限维方程以 $u_m$ 自身作试验。令 $m\to\infty$，将 $\int_Ufu\dd x$ 换为 $\int_U\xi\cdot Du\dd x$，即得
+\[
+ \int_U(\xi-a(Dw))\cdot(Du-Dw)\dd x\ge0 .
+\]
+令 $w=u-tv$，$t>0$，除以 $t$ 并令 $t\downarrow0$。由增长条件可用控制收敛定理。再以 $-v$ 代 $v$，得到
+$\int_U a(Du)\cdot Dv\dd x=\int_U fv\dd x$。这已足以证明 $u$ 是弱解。
+
+若单调性右端加强为 $\theta|p-q|^2$，$\theta>0$，将两解的方程相减并以解之差试验，得到唯一性。若 $a$ 还可微且 $Da$ 有界，在强单调性中取 $p=q+h\zeta$，除以 $h^2$ 并取极限，则 $\zeta^TDa(q)\zeta\ge\theta|\zeta|^2$。于是上一章的差商估计同样适用。
+
+% 第 6–10 页
+\section*{9.2　紧映射与不动点}
+\subsection*{Schauder 不动点定理}
+设 $K$ 为 Banach 空间中非空紧凸集，$A:K\to K$ 连续。用有限个半径 $\eps$ 的球覆盖 $K$，球心为 $x_1,\ldots,x_m\in K$。取
+\[
+ \rho_i(x)=\max(0,\eps-\|x-x_i\|),\qquad
+ P_\eps x=\frac{\sum_i\rho_i(x)x_i}{\sum_i\rho_i(x)} .
+\]
+分母为正，$\|P_\eps x-x\|\le\eps$，且 $P_\eps$ 的值在球心生成的有限维凸包中。在凸包上对 $P_\eps A$ 使用 Brouwer 定理得 $x_\eps$，满足 $\|Ax_\eps-x_\eps\|\le\eps$。由紧性取收敛子列即得不动点。
+
+\subsection*{Schaefer 不动点定理}
+若 $A:X\to X$ 连续且把有界集映为相对紧集，并且
+$\{u:u=\lambda Au,\ 0\le\lambda\le1\}$ 有界，则 $A$ 有不动点。取 $M$ 严格大于此集合中各点的范数，在闭球 $\overline B_M$ 上令
+\[
+ \tilde A u=
+ \begin{cases}
+ Au,&\|Au\|\le M,\\
+ MAu/\|Au\|,&\|Au\|>M .
+ \end{cases}
+\]
+其像的闭凸包是紧凸集，故存在 $\tilde Au=u$。第二种情况会产生一个范数为 $M$ 的 $u=\lambda Au$，与 $M$ 的选取矛盾。
+
+\subsection*{应用于含一阶非线性项的方程}
+设 $b:\R^n\to\R$ 全局 Lipschitz。求解 $-\Delta u+b(Du)+\mu u=0$，零边值。对 $u\in H_0^1(U)$ 定义 $Au=w$，其中 $-\Delta w+\mu w=-b(Du)$，$w|_{\partial U}=0$。椭圆正则性给出
+$\|w\|_{H^2}\le C_\mu(1+\|Du\|_2)$。对两个输入之差作同样估计可知连续性，由 $H^2\Subset H^1$ 得紧性。
+
+当 $u=\lambda Au$ 时，以 $u$ 作试验，得
+\[
+ \|Du\|_2^2+\mu\|u\|_2^2
+ \le C\int_U |u|(1+|Du|)\dd x
+ \le\tfrac12\|Du\|_2^2+C_1\|u\|_2^2+C_2 .
+\]
+只要 $\mu>C_1$ 即有与 $\lambda$ 无关的先验界，因而存在 $H^2\cap H_0^1$ 解。
+
+% 第 10–13 页
+\section*{9.3　上下解与单调迭代}
+考虑 $-\Delta u=f(u)$，零边值。设 $|f'|\le C$，给定 $\underline u,\overline u\in H_0^1$，$\underline u\le\overline u$ 几乎处处。若对每个非负 $\phi\in H_0^1$，
+\[
+ \int_U D\underline u\cdot D\phi\dd x\le\int_U f(\underline u)\phi\dd x,
+ \qquad
+ \int_U D\overline u\cdot D\phi\dd x\ge\int_U f(\overline u)\phi\dd x ,
+\]
+则称之为下解和上解。取 $\lambda>C$ 使 $G(s)=f(s)+\lambda s$ 单调递增，令 $u_0=\underline u$，迭代解
+\[
+ -\Delta u_{k+1}+\lambda u_{k+1}=G(u_k),\qquad u_{k+1}|_{\partial U}=0 .
+\]
+将下解不等式减去第一步方程，用 $(u_0-u_1)^+$ 试验，得
+$\|D(u_0-u_1)^+\|_2^2+\lambda\|(u_0-u_1)^+\|_2^2\le0$，故 $u_0\le u_1$。若 $u_{k-1}\le u_k\le\overline u$，则 $G(u_{k-1})\le G(u_k)\le G(\overline u)$，同样比较可得
+$u_k\le u_{k+1}\le\overline u$。
+
+因此 $u_k$ 单调收敛，且由上下解控制，在 $L^2$ 中强收敛。以 $u_{k+1}$ 试验方程得一致的 $H_0^1$ 界。对弱收敛子列利用 $G$ 的 Lipschitz 性通过极限，得 $\underline u\le u\le\overline u$ 的弱解。若从上解开始，则迭代序列单调下降。
+
+% 第 13–17 页
+\section*{9.4　解的爆破与 Pohozaev 恒等式}
+\subsection*{第一特征函数给出大初值爆破}
+考虑 $u_t-\Delta u=u^2$，边界为零，初值 $g\ge0$。取 $-\Delta$ 的第一 Dirichlet 特征函数 $w_1>0$，对应特征值 $\lambda_1$，归一化使 $\int_Uw_1\dd x=1$。设 $\eta(t)=\int_U uw_1\dd x$，分部积分并用 Cauchy–Schwarz 不等式得
+\[
+ \eta'=-\lambda_1\eta+\int_Uu^2w_1\dd x\ge-\lambda_1\eta+\eta^2 .
+\]
+若 $\eta(0)>\lambda_1$，置 $\zeta=\e^{\lambda_1t}\eta$，则
+$\zeta'\ge\e^{-\lambda_1t}\zeta^2$，故
+\[
+ \frac1{\zeta(t)}\le\frac1{\eta(0)}-\frac{1-\e^{-\lambda_1t}}{\lambda_1}.
+\]
+右边在 $T_*=\lambda_1^{-1}\log(\eta(0)/(\eta(0)-\lambda_1))$ 处为零。经典解的存在时间至多为 $T_*$，不能由此断言恰在 $T_*$ 爆破。
+
+\subsection*{全空间的小初值情形}
+在 $\R^n$ 上令 $u_t-\Delta u=u^p$，$g\ge0$ 为非零光滑紧支初值，$1<p<1+2/n$。固定 $s>0$，取归一化热核
+$\Phi_s=(4\pi s)^{-n/2}\exp(-|x|^2/(4s))$。令 $\eta(t)=\int_{\R^n}u(x,t)\Phi_s(x)\dd x$。在可分部积分的非负有界经典解类中，由
+$\Delta\Phi_s=(-n/(2s)+|x|^2/(4s^2))\Phi_s$ 及 Jensen 不等式，
+\[
+ \eta'\ge-\lambda\eta+\eta^p,\qquad \lambda=\frac n{2s}.
+\]
+一旦 $\eta(0)>\lambda^{1/(p-1)}$，上式即迫使有限时间爆破。事实上将 $\zeta=\e^{\lambda t}\eta$ 代入，有
+$(\zeta^{1-p})'\le-(p-1)\e^{-(p-1)\lambda t}$。
+而 $s^{n/2}\eta(0)\to(4\pi)^{-n/2}\int g\dd x>0$，$1/(p-1)>n/2$，故总能取足够大的 $s$ 使条件成立。临界指数处此比较不能直接给出结论。
+
+% 第 17–19 页
+\subsection*{星形区域上的不存在性}
+设 $n>2$，$U$ 关于原点星形，边界光滑，因而 $x\cdot\nu\ge0$。设 $u$ 是
+$-\Delta u=|u|^{p-1}u$ 的光滑零边值解。以 $x\cdot Du$ 乘方程并积分。左边利用
+$Du\cdot D(x\cdot Du)=|Du|^2+x\cdot D(|Du|^2/2)$，且边界上 $Du=(\partial_\nu u)\nu$。右边是 $x\cdot D(|u|^{p+1}/(p+1))$ 的积分。整理得
+\[
+ \frac{n-2}2\int_U |Du|^2\dd x
+ +\frac12\int_{\partial U}(x\cdot\nu)|\partial_\nu u|^2\dd S
+ =\frac n{p+1}\int_U |u|^{p+1}\dd x .
+\]
+以 $u$ 再试验一次，得两项体积分相等。若 $p>(n+2)/(n-2)$，则 $(n-2)/2>n/(p+1)$，故解只能为零。
+
+对光滑 $p$ 调和函数，上一章的尺度守恒律在球上积分也给出
+\[
+ \frac{\dd}{\dd r}\left(r^{p-n}\int_{B_r}|Du|^p\dd x\right)
+ =p r^{p-n}\int_{\partial B_r}|Du|^{p-2}|\partial_\nu u|^2\dd S\ge0 .
+\]
+这里球心固定，球闭包须包含在定义域内。
+
+% 第 20–21 页
+\section*{9.5　解的几何性质}
+\subsection*{星形环域中的等势面}
+设 $W,V$ 为关于原点严格星形的光滑有界域，$\overline V\subset W$，$U=W\setminus\overline V$。令 $\Delta u=0$，外边界上 $u=0$，内边界上 $u=1$。由强最大值原理 $0<u<1$。设 $v=x\cdot Du$，则
+$\Delta v=2\Delta u+x\cdot D\Delta u=0$。
+在外边界，$x\cdot\nu>0$ 且 $\partial_\nu u<0$。在内边界，两因子符号同时颠倒，因为法向取 $U$ 的外法向。两处均有 $v<0$，故整个环域内 $x\cdot Du<0$。
+
+每条从原点出发的射线上 $u$ 严格递减，且 $Du\ne0$。因此每个 $0<\lambda<1$ 的等势面 $\{u=\lambda\}$ 都沿各射线恰交一次。隐函数定理给出光滑径向参数，其所围区域严格星形。
+
+% 第 22–25 页
+\subsection*{球内正解的移动平面法}
+设 $U=B_1(0)$，$-\Delta u=f(u)$，$u>0$ 于球内，边界值为零，$f$ 为 Lipschitz 函数。下面说明光滑解径向对称且随半径严格递减。
+
+\textbf{边界附近。} 设北半球上的边界点为 $x^0$。若 $f(0)\ge0$，则 $-\Delta u+Cu\ge0$，由 Hopf 引理 $\partial_\nu u(x^0)<0$，故 $\partial_n u(x^0)<0$。若 $f(0)<0$，还可能有 $Du(x^0)=0$。此时沿边界对 $u=0$ 求两次切向导数，得切向二阶导数为零。因法向导数在此取最大值零，混合切向与法向导数也为零。于是
+$D^2u(x^0)=-f(0)\nu\otimes\nu$，特别是 $u_{nn}(x^0)>0$。沿竖直线从边界向内积分，仍得邻近球内点上 $\partial_n u<0$。
+
+\textbf{反射。} 令 $E_\lambda=\{x\in U:x_n>\lambda\}$，$x^\lambda=(x',2\lambda-x_n)$，$w_\lambda(x)=u(x^\lambda)-u(x)$。当 $\lambda$ 充分接近 $1$ 时，上面的导数估计给出 $w_\lambda>0$。在球冠内
+\[
+ -\Delta w_\lambda=c_\lambda w_\lambda,\qquad
+ |c_\lambda|\le\operatorname{Lip}(f).
+\]
+这里 $c_\lambda$ 是 $f$ 的差商，两值相等时定义为零。平面上 $w_\lambda=0$，球面部分 $w_\lambda\ge0$。
+
+\textbf{继续向下移动。} 若保持正性的临界位置 $\lambda_0>0$，连续性给出 $w_{\lambda_0}\ge0$，球面内部反射点处严格为正，强最大值原理给出球冠内严格为正。取紧子集 $K\subset E_{\lambda_0}$，余下部分测度任意小。将平面略向下移后，$K$ 上仍为正。以负部试验差方程得
+$\|Dw_\lambda^-\|_2^2\le C\|w_\lambda^-\|_2^2$。因负部只支撑在小测度集上，Sobolev 嵌入及 Hölder 不等式使右边可被左边吸收，故负部为零。这与临界位置矛盾。
+
+于是可移到 $\lambda=0$。换相反方向再做一次，得关于中心平面的对称性。旋转坐标后结论对每个方向成立。再对 $\lambda>0$ 的平面用 Hopf 引理，得正半轴上的径向导数严格为负。
+
+% 第 26–30 页
+\section*{9.6　梯度流与次微分}
+\subsection*{从凸泛函到单调算子}
+在实 Hilbert 空间 $H$ 上，设 $I:H\to(-\infty,+\infty]$ 为正常、凸、下半连续泛函，即至少有一处取有限值，且满足凸性和下半连续性。记 $D(I)=\{u:I[u]<\infty\}$。对 $u\in D(I)$ 定义
+\[
+ \partial I[u]=\{v\in H:I[w]\ge I[u]+(v,w-u)\text{ 对所有 }w\in H\}.
+\]
+令 $A=\partial I$，$D(A)=\{u:Au\ne\varnothing\}$。例如 $I(s)=|s|$ 在原点的次微分是区间 $[-1,1]$。从定义可见 $0\in Au$ 等价于 $u$ 使 $I$ 达到最小值。将两条支撑不等式相加得
+$(v-\tilde v,u-\tilde u)\ge0$，其中 $v\in Au$，$\tilde v\in A\tilde u$。
+
+给定 $w\in H$ 和 $\lambda>0$，极小化
+\[
+ J[z]=\tfrac12\|z-w\|^2+\lambda I[z].
+\]
+凸下半连续泛函弱下半连续，且有连续仿射下界，故 $J$ 强制。直接法与严格凸性给出唯一极小元 $u$。将 $z=u+t(y-u)$ 代入 $J[u]\le J[z]$，用凸性估计 $I[z]$，除以 $t$，令 $t\downarrow0$，得
+$I[y]-I[u]\ge((w-u)/\lambda,y-u)$。反向推导也成立，故
+$w\in u+\lambda Au$ 恰有一解。
+
+% 第 30–32 页
+\subsection*{预解算子与 Yosida 逼近}
+写 $J_\lambda w=u$，$A_\lambda w=(w-J_\lambda w)/\lambda$。于是 $A_\lambda w\in A(J_\lambda w)$。若 $w_i=u_i+\lambda v_i$，$v_i\in Au_i$，则
+\[
+ \|w_1-w_2\|^2=\|u_1-u_2\|^2+2\lambda(u_1-u_2,v_1-v_2)
+             +\lambda^2\|v_1-v_2\|^2 .
+\]
+中项非负，所以 $J_\lambda$ 是压缩常数至多为 $1$ 的映射，$A_\lambda$ 为 $1/\lambda$-Lipschitz。又
+$(w_1-w_2,v_1-v_2)\ge\lambda\|v_1-v_2\|^2$，故 $A_\lambda$ 单调。
+
+若 $w\in D(A)$，将 $(J_\lambda w,A_\lambda w)$ 与 $(w,z)$ 代入单调性，$z\in Aw$，得 $\|A_\lambda w\|^2\le(A_\lambda w,z)$。故
+\[
+ \|A_\lambda w\|\le \inf_{z\in Aw}\|z\|,\qquad
+ \|J_\lambda w-w\|\le\lambda\inf_{z\in Aw}\|z\|.
+\]
+对 $\overline{D(A)}$ 中的点用逼近和 $J_\lambda$ 的非扩张性，同样可得 $J_\lambda w\to w$。
+
+% 第 33–38 页
+\subsection*{从常微分方程构造梯度流}
+给定 $g\in D(A)$，目标是 $u(0)=g$，$-u'(t)\in Au(t)$ 几乎处处成立。先解
+$u_\lambda'+A_\lambda u_\lambda=0$，$u_\lambda(0)=g$。右端全局 Lipschitz，故有全局解。比较任意两解，两解距离平方的导数非正。将一条解与其时间平移比较，除以步长并令步长趋于零，得到
+\[
+ \|u_\lambda'(t)\|\le \|u_\lambda'(0)\|
+ \le M,\qquad M=\inf_{z\in Ag}\|z\|.
+\]
+置 $a_\lambda=A_\lambda u_\lambda$。对 $J_\lambda u_\lambda$ 和 $J_\mu u_\mu$ 用 $A$ 的单调性，
+\[
+ \begin{aligned}
+ \tfrac12\frac{\dd}{\dd t}\|u_\lambda-u_\mu\|^2
+ & =-(a_\lambda-a_\mu,u_\lambda-u_\mu)\\
+ &\le -(a_\lambda-a_\mu,\lambda a_\lambda-\mu a_\mu)
+ \le (\lambda+\mu)M^2 .
+ \end{aligned}
+\]
+因此 $u_\lambda$ 在每个 $[0,T]$ 上一致收敛于 $u$，$J_\lambda u_\lambda=u_\lambda-\lambda a_\lambda$ 也一致收敛于 $u$，而 $u_\lambda'$ 在 $L^2(0,T;H)$ 中弱收敛于 $u'$。
+
+\textbf{通过极限。} 对任意 $w\in D(I)$，有
+$I[w]\ge I[J_\lambda u_\lambda]+(-u_\lambda',w-J_\lambda u_\lambda)$。在 $[s,t]$ 上积分，第一项利用仿射下界和 Fatou 引理，第二项利用强弱收敛配对，得到
+\[
+ (t-s)I[w]\ge\int_s^t\big(I[u(r)]-(u'(r),w-u(r))\big)\dd r .
+\]
+取 $u'$ 和 $I[u(\cdot)]$ 的公共 Lebesgue 点，并利用 $u$ 连续，得到 $-u'(s)\in Au(s)$。这里公共点的选取与 $w$ 无关。由速度一致有界，对任意其他时刻取邻近的好点，次梯度有弱收敛子列，支撑不等式取极限即知 $u(t)\in D(A)$。
+
+若 $u,v$ 为两条解，单调性直接给出
+$\frac12(\|u-v\|^2)'\le0$，从而解唯一。记 $S(t)g=u(t)$，则 $S(0)$ 为恒等映射，$S(t+s)=S(t)S(s)$，$\|S(t)g-S(t)h\|\le\|g-h\|$。以稠密性延拓至 $\overline{D(A)}$ 得连续的非线性压缩半群。
+
+% 第 39–40 页
+\subsection*{回到非线性抛物方程}
+取 $H=L^2(U)$，设 $\theta I_n\le D^2L\le CI_n$，$\theta>0$。令
+\[
+ I[u]=
+ \begin{cases}
+ \displaystyle\int_U L(Du)\dd x,&u\in H_0^1(U),\\
+ +\infty,&\text{其他情形}.
+ \end{cases}
+\]
+若 $u_j\to u$ 于 $L^2$ 且能量有界，强制性给出 $H_0^1$ 有界性。取弱收敛子列，利用第 8 章的下半连续性即得 $I$ 在 $L^2$ 上下半连续。若 $u\in H^2\cap H_0^1$，对 $L$ 用支撑平面不等式再分部积分，得 $-\operatorname{div}DL(Du)\in\partial I[u]$。反之，若 $h\in\partial I[u]$，沿正负两个方向变分得弱方程 $-\operatorname{div}DL(Du)=h$。由二阶正则性得
+\[
+ D(\partial I)=H^2(U)\cap H_0^1(U),\qquad
+ \partial I[u]=\{-\operatorname{div}DL(Du)\}.
+\]
+故对 $g\in H^2\cap H_0^1$，上述梯度流给出 $u_t-\operatorname{div}DL(Du)=0$ 的零边值解，满足 $u(0)=g$，且几乎处处有 $\|u_t(t)\|_2\le\|\operatorname{div}DL(Dg)\|_2$。
+\end{document}

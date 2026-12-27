@@ -1,5 +1,12 @@
 # 复变函数（A/B）
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [复变函数 B · 期末复习讲义](/materials/complex-analysis-b-review)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2025 年秋季学期复变函数（B）期末试卷 | [试题](/math/complex-functions/2025-fall-final-b) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/complex-functions/pdf/2025-fall-final-b.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/complex-functions/latex/2025-fall-final-b/2025-fall-final-b.tex) |

@@ -1,5 +1,12 @@
 # 高等实分析
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [高等实分析课堂笔记　测度与函数的精细性质](/materials/advanced-real-analysis)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2025 年秋季学期高等实分析期中试卷（回忆版） | [试题](/math/advanced-real-analysis/2025-fall-midterm) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/advanced-real-analysis/pdf/2025-fall-midterm.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/advanced-real-analysis/latex/2025-fall-midterm/2025-fall-midterm.tex) |

@@ -1,0 +1,146 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{电磁学 C 期中复习导读}
+
+为什么有的空腔里电场处处相同，有的空腔却要先算内壁电荷？打开 \href{https://minsecrus.github.io/ustc-course/physics/electromagnetism/2021-fall-midterm-c}{\textcolor{blue!65!black}{2021 年秋季电磁学 C 期中卷}}，对照第二、四题，先圈出题干中的「均匀带电球体」和「导体」。材料决定了第一步怎么做。
+
+\section*{先看对称性，再选高斯面}
+
+\textbf{第六题先练球对称。} 电荷密度 $\rho=Ar$ 只随半径变化，球心相同的球面上场强大小相等，电场沿径向。取半径为 $r$ 的高斯球面，在球内有
+
+\[
+4\pi r^2 E_r
+=\frac{1}{\varepsilon_0}\int_0^r As\cdot 4\pi s^2\,\mathrm{d}s
+=\frac{\pi A r^4}{\varepsilon_0}.
+\]
+
+到球外后，积分上限改为带电球半径 $R$，左边的 $r$ 仍是观察点到球心的距离。检查两侧的结果在球面上能否接起来。
+
+\textbf{第二题再看偏心空腔。} 挖去小球后，整体的球对称性消失了。把空腔看成在完整大球上叠加一个密度为 $-\rho$ 的小球。记 $\mathbf a$ 从大球球心指向空腔中心，$\mathbf r$ 从大球球心指向腔内任一点。两个均匀带电球的内部场相加，得到
+
+\[
+\mathbf E
+=\frac{\rho}{3\varepsilon_0}\left[\mathbf r-(\mathbf r-\mathbf a)\right]
+=\frac{\rho\mathbf a}{3\varepsilon_0}.
+\]
+
+结果与观察点无关。让两球同心，场强也应随之降为零。
+
+\section*{导体有空腔，先算每面带多少电}
+
+\textbf{第四题的关键是把高斯面画在金属内部。} 静电平衡时，金属内部场强为零。分别包围两个空腔，内壁总电荷就分别是 $-q_1$、$-q_2$。导体整体中性，外表面共带 $q_1+q_2$。求远处电荷对导体的作用力时，再用题设的远距离条件做近似。
+
+容易混淆的是零场区域。腔内有点电荷，金属内部的零场条件不能直接套到腔内。
+
+\section*{电容器加介质，先看开关}
+
+卷中两道题都标作「五」。忽略边缘效应，设 $\varepsilon$ 为介质的绝对介电常数。
+
+\begin{itemize}
+\item \textbf{第一道「五」给定极板自由电荷面密度。} 均匀线性各向同性介质充满板间时，先由 $D=\sigma$ 求出 $E=\sigma/\varepsilon$，再由 $P=D-\varepsilon_0 E$ 求极化强度。靠近正极板的介质表面带负极化电荷。
+\item \textbf{第二道「五」只填左半边。} 左右两区跨接同一对极板，按并联处理。极板总面积为 $S$、间距为 $d$ 时，$C=(\varepsilon+\varepsilon_0)S/(2d)$。接通理想电源时电压 $V$ 固定，断开后极板总电荷量 $Q$ 固定。分别用 $CV^2/2$ 和 $Q^2/(2C)$ 算储能。
+\end{itemize}
+
+\textbf{做完自查。} 断开开关后插入介质，电容增大。两区的场强都等于当时的板间电压除以 $d$，都会变小。极板上的自由电荷仍可在左右两区间重新分布。
+
+想再练一道带参考解答的题，可以做 \href{https://minsecrus.github.io/ustc-course/physics/electromagnetism/2023-fall-midterm}{\textcolor{blue!65!black}{2023 年秋季期中卷第二题}}。这份卷未注明班型。先画出同心导体球与球壳相连前后有电场的区域，再用 \href{https://minsecrus.github.io/ustc-course/physics/electromagnetism/2023-fall-midterm-with-answers}{\textcolor{blue!65!black}{逐题解答}} 核对储能的变化。
+
+\end{document}

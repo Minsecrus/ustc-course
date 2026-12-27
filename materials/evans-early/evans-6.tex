@@ -1,0 +1,273 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 6 章笔记　二阶线性椭圆方程}
+
+据手写笔记第 1 至 44 页整理节选。沿用原稿的负号约定，重复上下文中的空间指标按 $1,\ldots,n$ 求和。设 $U\subset\mathbb R^n$ 有界，$V=H_0^1(U)$，$V'=H^{-1}(U)$，$(\cdot,\cdot)$ 表示实 $L^2(U)$ 内积。
+
+\section*{6.1　从 Dirichlet 问题到弱解（第 1 至 2 页）}
+
+考虑散度型算子
+\[
+ Lu=-\partial_i(a^{ij}u_{x_j})+b^iu_{x_i}+cu,\qquad
+ Lu=f\ \text{于 }U,\quad u=0\ \text{于 }\partial U .
+\]
+设系数有界可测，主部对称且一致椭圆，即存在 $\theta>0$，对几乎处处的 $x$ 及所有 $\xi\in\mathbb R^n$，
+$a^{ij}(x)\xi_i\xi_j\ge\theta|\xi|^2$。若 $a^{ij}$ 可微，展开主部后得到非散度型算子，漂移系数要相应减去 $\partial_i a^{ij}$。当 $a^{ij}=\delta_{ij}$ 且低阶项消失时，$L=-\Delta$。
+
+令
+\[
+ B[u,v]=\int_U(a^{ij}u_{x_j}v_{x_i}+b^i u_{x_i}v+cuv)\,dx .
+\]
+称 $u\in V$ 为弱解，若对一切 $v\in V$ 有 $B[u,v]=\langle f,v\rangle$。这一定义包括 $f=f^0-\partial_i f^i$，其中各 $f^i\in L^2$，配对为 $\int_U(f^0v+f^i v_{x_i})\,dx$。因此右端也允许以分布出现。光滑解经分部积分必满足弱形式，反向若弱解足够光滑，则用紧支撑检验函数恢复方程，用零迹恢复边值。
+
+\section*{6.2　Lax--Milgram 定理与能量估计（第 2 至 5 页）}
+
+\textbf{定理。} 实 Hilbert 空间 $H$ 上的双线性型若满足
+\[
+ |B[u,v]|\le M\|u\|\|v\|,\qquad B[u,u]\ge\beta\|u\|^2,\qquad \beta>0 ,
+\]
+则每个 $f\in H'$ 都唯一确定 $u\in H$ 使 $B[u,v]=\langle f,v\rangle$，且 $\|u\|\le\beta^{-1}\|f\|_{H'}$。这里不要求 $B$ 对称。
+
+\textbf{证明。} 由 Riesz 表示写成 $B[u,v]=(Au,v)_H$，$A$ 线性有界。由 $\beta\|u\|\le\|Au\|$ 得单射，且 $Au_j$ 收敛时 $u_j$ 必为 Cauchy 列，因此值域闭。若 $w$ 垂直于值域，则 $B[w,w]=0$，从而 $w=0$。闭且稠密的值域等于全空间。取 $v=u$ 即得估计。
+
+\subsection*{为何先加一个常数}
+
+在 $V$ 上，用有界系数与 Cauchy--Schwarz 不等式便得连续性。一阶项的符号未知，用 Young 不等式吸收，
+\[
+ B[u,u]\ge\theta\|Du\|_2^2-C\|Du\|_2\|u\|_2-C\|u\|_2^2
+ \ge\frac{\theta}{2}\|Du\|_2^2-C_0\|u\|_2^2 .
+\]
+所以取充分大的 $\mu>0$，$B_\mu[u,v]=B[u,v]+\mu(u,v)$ 即满足强制性。对任何 $f\in V'$，$(L+\mu)u=f$ 有唯一零边值弱解，记为 $Sf$。若 $b=0,c\ge0$，由 Poincaré 不等式可直接对 $B$ 用定理。
+
+\section*{6.3　紧算子与 Fredholm 择一（第 6 至 12 页）}
+
+\subsection*{算子形式}
+
+紧线性算子把有界列送到具有收敛子列的列。它把弱收敛列送到强收敛列，因为任一范数收敛子列都只能收敛到弱极限的像。与有界算子复合保持紧性，在 Hilbert 空间中其伴随也紧。
+
+设 $K:H\to H$ 紧，$A=I-K$。原稿将择一定理拆为以下结论，
+\[
+ \dim\ker A=\dim\ker A^*<\infty,\qquad
+ \operatorname{Ran}A=(\ker A^*)^\perp,\qquad
+ A\text{ 单射}\ \Longleftrightarrow\ A\text{ 满射}.
+\]
+证明的几个关键点如下。
+
+\begin{enumerate}
+\item 在 $\ker A$ 上 $K=I$，若核无限维，取标准正交列立即与紧性矛盾。
+\item 设 $N=\ker A$。在 $N^\perp$ 上必有 $\|Au\|\ge c\|u\|$。否则取单位向量 $u_j\perp N$ 且 $Au_j\to0$，由 $u_j=Au_j+Ku_j$ 得一子列强收敛到 $N\cap N^\perp$ 中的单位向量。由此下界知值域闭，故正交关系成立。
+\item 若 $A$ 单射但不满，则 $H_j=A^jH$ 是严格递减的闭子空间。选单位向量 $e_j\in H_j\cap H_{j+1}^\perp$。对 $k>j$，$Ke_j-Ke_k$ 在 $e_j$ 上的投影长度为一，违反紧性。对伴随使用相同论证得到逆向。
+\item 若 $\dim N<\dim\ker A^*$，可用有限秩算子 $F$ 把 $N$ 等距送入 $\ker A^*$，并在 $N^\perp$ 上置零。$A+F$ 单射却不满，且仍为恒等减紧算子，矛盾。互换伴随便得维数相同。
+\end{enumerate}
+
+\subsection*{回到椭圆方程}
+
+限制 $S=(L+\mu)^{-1}$ 到 $L^2$，再用 $V\hookrightarrow L^2$ 的紧性。于是
+\[
+ Lu=f\ \Longleftrightarrow\ (I-\mu S)u=Sf .
+\]
+右式的 $L^2$ 解自动属于 $V$。伴随问题按 $B^*[v,u]=B[u,v]$ 定义，光滑时
+$L^*v=-\partial_j(a^{ij}v_{x_i})-\partial_i(b^iv)+cv$。检验两个移位方程可知 $S^*=(L^*+\mu)^{-1}$。对 $v\in\ker L^*$ 有 $S^*v=v/\mu$，故 $(Sf,v)=(f,v)/\mu$。
+
+因此要么对任意 $f\in L^2$ 有唯一解，要么齐次问题与伴随齐次问题都有相同的正有限维数的解空间。后一情形恰在 $(f,v)=0$ 对每个伴随齐次解都成立时可解，任意两解之差属于 $\ker L$。
+
+\section*{6.4　例外参数与解的估计（第 13 至 15 页）}
+
+考察 $(L-\lambda)u=f$，移位后为 $[I-(\lambda+\mu)S]u=Sf$。若 $\lambda=-\mu$ 已知可逆。其余参数中，恰在 $(\lambda+\mu)^{-1}$ 是 $S$ 的非零特征值时失去唯一性。紧算子的非零谱点都是特征值，重数有限，唯一可能的聚点是零。故每个有界实区间内只可能有有限个例外参数。
+
+\textbf{先验估计。} 在非例外参数处存在 $C_\lambda$ 使 $\|u\|_2\le C_\lambda\|f\|_2$。若否，归一化使 $\|u_j\|_2=1$，而 $f_j\to0$。能量估计给出 $V$ 有界性，抽子列在 $V$ 弱收敛，在 $L^2$ 强收敛。极限是范数为一的齐次解，矛盾。将 $L^2$ 估计再代回能量不等式，也能控制 $\|u\|_{H^1}$。常数可随 $\lambda$ 接近特征值而增大。
+
+\section*{6.5　正则性（第 16 至 26 页）}
+
+\subsection*{内部二阶估计}
+
+设主系数有界且一阶导数有界，$b,c$ 有界，$f\in L^2(U)$，$u\in H^1(U)$ 在内部满足弱方程。对每个 $V_1\Subset U$，
+\[
+ \|u\|_{H^2(V_1)}\le C\big(\|f\|_{L^2(U)}+\|u\|_{L^2(U)}\big).
+\]
+先取 $V_1\Subset W\Subset U$，选光滑截断 $\zeta$ 支撑在 $W$ 内，在 $V_1$ 上为一。固定坐标 $k$，记 $\delta_h u=(u(x+he_k)-u(x))/h$。取
+\[
+ v=-\delta_{-h}(\zeta^2\delta_hu),\qquad
+ F=f-b^iu_{x_i}-cu .
+\]
+$h$ 充分小时 $v\in H_0^1(U)$。用差商分部积分得到
+\[
+ \int_U\delta_h(a^{ij}u_{x_j})\,\partial_i(\zeta^2\delta_hu)\,dx=\int_U Fv\,dx .
+\]
+左边第一因子等于 $a^{ij}(x+he_k)\delta_hu_{x_j}+(\delta_ha^{ij})u_{x_j}$。第二因子等于 $\zeta^2\delta_hu_{x_i}+2\zeta\zeta_{x_i}\delta_hu$。两个首项相乘给出下界 $\theta\|\zeta D\delta_hu\|_2^2$。含系数差商或截断导数的各项，由 $\|\delta_h a^{ij}\|_\infty\le C$ 及第 5 章的差商估计控制。右边用
+\[
+ \|v\|_2\le\|D(\zeta^2\delta_hu)\|_2
+ \le C(\|\zeta D\delta_hu\|_2+\|Du\|_2).
+\]
+用 Young 不等式把含最高阶导数的小量移回左边，得到与 $h$ 无关的界
+\[
+ \|\zeta D\delta_hu\|_2^2\le C(\|f\|_2^2+\|u\|_{H^1(U)}^2).
+\]
+令 $h\to0$，反向差商判别给出二阶弱导数。为将右端的一阶范数去掉，在比 $W$ 稍大的区域取 $\eta=1$ 于 $W$，用 $\eta^2u$ 作检验函数可得局部能量估计 $\|Du\|_{L^2(W)}\le C(\|f\|_2+\|u\|_2)$。将它用于前面的局部计算即得所需结论。
+
+\subsection*{边界附近为何先做切向差商}
+
+在平坦半球，零迹对切向平移保持，因此上面的检验函数仍可用。先得到所有至少含一次切向微分的二阶导数。剩下的一项由展开后的方程给出，
+\[
+ -a^{nn}u_{x_nx_n}
+ = f+\sum_{(i,j)\ne(n,n)}a^{ij}u_{x_ix_j}
+   +(\partial_i a^{ij})u_{x_j}-b^i u_{x_i}-cu .
+\]
+右端已在 $L^2$，而 $a^{nn}\ge\theta$。对曲边界用 $y' =x'$，$y_n=x_n-\gamma(x')$ 拉直。该变换的 Jacobian 行列式为一，若 $J=Dy/Dx$，新主系数矩阵为 $JAJ^{\mathsf T}$。在较小坐标片中 $J^{-1}$ 有界，因而椭圆性仍在。对有界 $C^2$ 区域，用有限覆盖得到零边值解的全局 $H^2$ 估计。
+
+\textbf{高阶递推。} 主系数和低阶系数足够光滑时，对方程作弱微分，把导数落在系数上的各项归入右端，再对缩小的内部子域重复二阶估计。若 $f\in H^m$，系数为 $C^{m+1}(\overline U)$，边界为 $C^{m+2}$ 且为齐次 Dirichlet 条件，则
+\[
+ \|u\|_{H^{m+2}(U)}\le C(\|f\|_{H^m(U)}+\|u\|_{L^2(U)}).
+\]
+数据和边界光滑时，逐阶应用再用 Sobolev 嵌入得光滑性。原稿对高阶边界情形只列结论。
+
+\section*{6.6　极值原理、Hopf 引理与 Harnack 不等式（第 27 至 35 页）}
+
+这一节改用非散度形式 $Lu=-a^{ij}u_{x_ix_j}+b^i u_{x_i}+cu$，假设主部一致椭圆，系数有界，$u\in C^2(U)\cap C(\overline U)$。
+
+\textbf{弱极值原理。} 若 $c=0$ 且 $Lu\le0$，则 $\max_{\overline U}u=\max_{\partial U}u$。严格不等号时，内部极大点处 $Du=0$，$D^2u$ 半负定，故 $Lu\ge0$，矛盾。一般情形令 $u_\varepsilon=u+\varepsilon e^{\alpha x_1}$，取 $\alpha$ 足够大，使
+$L(e^{\alpha x_1})=(-\alpha^2 a^{11}+\alpha b^1)e^{\alpha x_1}<0$，再令 $\varepsilon\downarrow0$。若 $c\ge0$，对 $\{u>0\}$ 用前述结论可得 $\sup_U u\le\max_{\partial U}u^+$。对 $-u$ 即得极小值版本。
+
+\textbf{Hopf 边界点引理。} 设 $c\ge0$，$Lu\le0$，$x_0$ 有内切球 $B_r(y)$，$u(x_0)\ge0$ 且严格大于球内各点值。在外法向导数存在时，$\partial_\nu u(x_0)>0$。在 $r/2<|x-y|<r$ 取
+\[
+ v(x)=e^{-\alpha|x-y|^2}-e^{-\alpha r^2}.
+\]
+主部产生的 $-4\alpha^2a^{ij}(x_i-y_i)(x_j-y_j)$ 压倒一阶的 $\alpha$ 项，故大 $\alpha$ 时 $Lv\le0$。内球面取足够小的 $\varepsilon>0$，外球面有 $v=0$，比较得 $u+\varepsilon v\le u(x_0)$。从内侧趋近切点便得 $\partial_\nu u(x_0)\ge2\varepsilon\alpha r e^{-\alpha r^2}>0$。
+
+\textbf{强极值原理。} 若 $U$ 连通，$Lu\le0$ 且 $c=0$，内部达到最大值迫使 $u$ 为常数。否则在严格小于最大值的开集中可找到一个球，球面在域内接触最大值集。Hopf 引理与接触点处梯度为零相矛盾。$c\ge0$ 时要求所达最大值非负。
+
+\subsection*{正解的对数梯度}
+
+在连通域内取连通 $V_1\Subset U$。原稿对光滑系数、$c=0$ 的非负解证明 $\sup_{V_1}u\le C\inf_{V_1}u$。先加正常数使 $u>0$，令 $v=\log u$，$w=|Dv|^2$，则
+\[
+ -a^{ij}v_{x_ix_j}+b^iv_{x_i}=a^{ij}v_{x_i}v_{x_j},\qquad
+ \theta w\le C(|D^2v|+|Dv|).
+\]
+微分一次，乘以对应的 $2v_{x_k}$ 后求和。$Lw$ 中出现负项 $-2a^{ij}v_{x_kx_i}v_{x_kx_j}$，可吸收系数求导产生的混合项，得到
+\[
+ Lw-2a^{ij}v_{x_j}w_{x_i}\le-\theta |D^2v|^2+C(w+w^{3/2}).
+\]
+将 $|D^2v|^2$ 的下界代入，右边可压为 $-c_0 w^2+Cw$。令 $\zeta$ 为内部截断，在 $\zeta^2 w$ 的正最大点用 $D(\zeta^2 w)=0$ 与 $L(\zeta^2 w)\ge0$，再以 Young 不等式吸收截断项，得 $\zeta^2w\le C$。在固定的内部球上沿线段积分 $D\log u$，再以有限球链连接，即得正解之比的上界。最后让所加常数趋零。
+
+\section*{补充　紧自伴算子的谱（第 36 至 40 页）}
+
+设 $A$ 为 Hilbert 空间上的紧自伴算子。其谱为实数，不同特征值的特征向量正交，且 $\|A\|=\sup_{\|x\|=1}|(Ax,x)|$。取趋近此上确界的单位向量列，抽取弱收敛子列。紧性使 $Ax_j$ 强收敛，故 $A\ne0$ 时极值由某个单位向量达到。对 Rayleigh 商沿任意方向求导，得到 $Ax=\lambda x$，$|\lambda|=\|A\|$。
+
+在已取特征向量的正交补上重复。若剩余正交补上的算子非零，仍可找到新特征向量，故加上核的正交基即为完备基。对正紧自伴算子，按 $\mu_1\ge\mu_2\ge\cdots>0$ 排序，若 $E_{k-1}$ 由前 $k-1$ 个特征向量张成，则 $\mu_k=\sup_{0\ne x\perp E_{k-1}}(Ax,x)/\|x\|^2$。这也可直接按特征基展开验证。
+
+\section*{6.7　椭圆算子的特征值（第 41 至 44 页）}
+
+对称散度主部、$b=c=0$，取齐次 Dirichlet 条件。记 $S=L^{-1}$。若 $u=Sf,v=Sg$，则 $(f,Sg)=B[u,v]=B[v,u]=(Sf,g)$。且 $(Sf,f)=B[u,u]>0$ 对 $f\ne0$ 成立。于是 $S$ 在 $L^2$ 上紧、正、自伴且单射。由上节有 $L^2$ 标准正交基 $\{w_k\}$，
+\[
+ Lw_k=\lambda_k w_k,\qquad
+ 0<\lambda_1\le\lambda_2\le\cdots,\qquad
+ \lambda_k=\mu_k^{-1}\longrightarrow\infty .
+\]
+各 $w_k$ 在 $B$ 内积下也正交。若 $B[u,w_k]=0$ 对所有 $k$ 成立，则 $\lambda_k(u,w_k)=0$，故 $u=0$。因此 $w_k/\sqrt{\lambda_k}$ 构成 $V$ 的能量标准正交基，
+\[
+ B[u,u]=\sum_k\lambda_k|(u,w_k)|^2,\qquad
+ \lambda_1=\min_{0\ne u\in V}\frac{B[u,u]}{\|u\|_2^2}.
+\]
+若 $U$ 连通且系数光滑，以 $|u|$ 代替第一特征函数不改变商。由极小性求一阶变分，$|u|$ 仍是弱特征函数。正则性与强极小值原理给出 $|u|>0$ 于内部。若有两个线性无关的第一特征函数，则可构造非零线性组合使其在某内点消失，矛盾。故第一特征值单重。
+
+原稿末尾另述非对称情形。在光滑有界连通域、系数光滑且 $c\ge0$ 的假设下，主特征值为正且单重，有严格正的特征函数，其他特征值的实部严格大于它。此时上面的正交基论证依赖的自伴性已失去，原稿略去证明。
+
+\end{document}

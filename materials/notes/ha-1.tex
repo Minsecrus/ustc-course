@@ -1,0 +1,1135 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 1 讲　Hardy–Littlewood 极大函数}
+
+\section{Hardy--Littlewood 极大函数}
+\subsection{逼近恒等的点态收敛}
+
+\begin{definition}
+设 $\phi \in L^1(\R^d)$，$\int \phi = 1$，$\forall \eps > 0$ 令 $\phi_\eps(x) = \frac{1}{\eps^d}\phi\left(\frac{x}{\eps}\right)$，则称 $\{\phi_\eps\}_{\eps > 0}$ 是一族“逼近恒等”。
+\end{definition}
+
+之所以称 $\{\phi_\eps\}$ 为“逼近恒等”，是因为用 $\phi$ 与若干 $L^p$ 函数 $f$ 卷积后，$\eps \to 0$ 时，$\phi_\eps * f$ 会以某种方式趋近于 $f$。在 PDE 中，我们常取
+\[
+\phi(x) = C \exp\left(\frac{1}{|x|^2 - 1}\right)\chi_{\{|x| \le 1\}},
+\]
+$\phi_\eps * f$（$f$ 为若干 $L^p$ 或 Sobolev 函数）会是光滑函数（卷积的性质，因为 $\phi \in C_c^\infty(\R^d)$），且
+\[
+\phi_\eps * f \longrightarrow f \quad
+\begin{cases}
+\textnormal{in } L^p, \\
+\textnormal{a.e.},
+\end{cases}
+\]
+从而达到用与粗糙函数相近的“光滑函数”逼近“粗糙函数”本身。
+
+上面的 mollifier 例子中，$\phi_\eps * f \to f\ \textnormal{a.e.}$ 是用到了 $\phi$ 本身的光滑性，但对一般的 $\phi \in L^1(\R^d)$，并不一定有 $\textnormal{a.e.}$ 收敛，只有 $L^p$ 收敛。
+
+\begin{theorem}[Thm 1.1.1]\label{thm:ha01-1.1.1}
+设 $\{\phi_\eps\}_{\eps > 0}$ 是一族逼近恒等，则对任意 $f \in L^p(\R^d)$（$1 \le p < \infty$），有
+\[
+\|\phi_\eps * f - f\|_{L^p} \longrightarrow 0 \quad \textnormal{as } \eps \to 0^+.
+\]
+\end{theorem}
+
+\begin{proof}
+首先计算：
+\begin{align*}
+(\phi_\eps * f)(x) - f(x) &= \int_{\R^d} f(x-y)\phi_\eps(y)\dd y - \int_{\R^d} f(x)\phi(y)\dd y \\
+&= \frac{1}{\eps^d}\int_{\R^d} f(x-y)\phi\left(\frac{y}{\eps}\right)\dd y - \int_{\R^d} f(x)\phi(y)\dd y \\
+&\overset{z = y/\eps}{=} \int_{\R^d} f(x - \eps z)\phi(z)\dd z - \int_{\R^d} f(x)\phi(y)\dd y \\
+&= \int_{\R^d} \phi(z)\bigl(f(x - \eps z) - f(x)\bigr)\dd z.
+\end{align*}
+由 $L^p$（$1 \le p < \infty$）范数的平移连续性得\footnote{注：对一般不必非负的 $\phi \in L^1(\R^d)$，此处应取 $\frac{\eps}{2\|\phi\|_{L^1}}$；另外下文原注临时将逼近恒等参数改记为 $t$ 以区分误差 $\eps$，但最后一步左侧仍沿写作 $\phi_\eps$ 与 $f(\cdot + \eps z)$（实应为 $\phi_t$ 与 $f(\cdot - t z)$）。}：$\forall \eps > 0$，$\exists \delta > 0$，s.t. $\forall |h| < \delta$，
+\[
+\|f(\cdot + h) - f(\cdot)\|_p < \frac{\eps}{2}.
+\]
+又由于 $\int \phi = 1$，$\phi \in L^1$ 知，对固定的 $\delta > 0$，$\exists t$ 充分小，使得
+\[
+\int_{|z| \ge \frac{\delta}{t}} |\phi(z)|\dd z \le \frac{\eps}{4\|f\|_p}.
+\]
+因此，
+\begin{align*}
+\|\phi_\eps * f - f\|_{L^p} &\le \int_{|z| < \frac{\delta}{t}} |\phi(z)| \cdot \|f(\cdot + \eps z) - f(\cdot)\|_{L^p}\dd z + 2\|f\|_p \int_{|y| \ge \frac{\delta}{t}} |\phi(y)|\dd y \\
+&\le \frac{\eps}{2} + \frac{\eps}{2} = \eps. \qedhere
+\end{align*}
+\end{proof}
+
+从而 $\exists$ 子列 $\eps_k \to 0^+$，s.t. $\phi_{\eps_k} * f \to f\ \text{a.e.}$ 但何时能使全序列收敛？这需要对 $\phi_\eps * f$ 的上界有一个一致的（与 $\eps$ 无关的）控制，而这个控制可以用 Hardy--Littlewood 极大函数完成。
+
+\begin{definition}
+设 $f \in L^1_{\mathrm{loc}}(\R^d)$，定义其 Hardy--Littlewood 极大函数为\footnote{原注此处将空间维数 $d$ 临时写作 $n$，$v_n$ 表示 $\R^n$ 中单位球的体积。}
+\[
+Mf(x) = \sup_{r > 0} \frac{1}{\mathcal{L}^n(B(x,r))} \int_{B(x,r)} |f(y)|\dd y = \sup_{r > 0} \frac{1}{v_n r^n} \int_{|y| < r} |f(x-y)|\dd y.
+\]
+\end{definition}
+
+此时，我们观察到 $K(x) = \frac{1}{v_n}\chi_{B(0,1)}(x) \in L^1(\R^d)$ 且 $\int K(x) = 1$，于是 $K_\eps(x) = \eps^{-d} K\left(\frac{x}{\eps}\right)$ 也是一族逼近恒等，从而
+\[
+Mf(x) = \sup_{\eps > 0} (|f| * K_\eps)(x).
+\]
+此时，我们猜测，若卷积核 $\phi$ 是径向且递减的 $L^1$ 函数，H--L 极大函数 $Mf$ 也可以一致地控制住 $(f * \phi_\eps)(x)$。
+
+\begin{theorem}[Thm 1.1.2]\label{thm:ha01-1.1.2}
+设 $\phi(x) \in L^1(\R^d)$，径向、非负、递减，则
+\[
+\sup_{\eps > 0} |\phi_\eps * f(x)| \le \|\phi\|_{L^1} Mf(x).
+\]
+\end{theorem}
+
+\begin{proof}
+只证 $\phi(x)$ 是简单函数的情形。对一般满足如上条件的 $\phi$，我们可以找一列简单函数 $\phi^n \uparrow \phi\ \text{a.e.}$，从而可用 $\phi^n$ 的结论逼近 $\phi$ 的结论，具体细节略去。
+
+设 $\phi(x) = \sum_j a_j \chi_{B_{r_j}}(x)$，$a_j > 0$，则
+\begin{align*}
+(\phi * f)(x) &= \sum_j a_j (\chi_{B_{r_j}} * f)(x) = \sum_j a_j |B_{r_j}| \cdot \left(\frac{1}{|B_{r_j}|}\chi_{B_{r_j}} * f\right)(x) \\
+&\le \left(\sum_j a_j |B_{r_j}|\right) \cdot Mf(x) = \|\phi\|_{L^1} Mf(x). \qedhere
+\end{align*}
+\end{proof}
+
+由此定理，再结合下面将要证明的 H--L 极大函数 $L^p$ 有界性定理即得结论。
+
+下面引进一个概念（强 $L^p \to L^q$ / 弱 $L^p \to L^q$ 有界）：
+
+\begin{definition}
+设 $(X,\mu)$，$(Y,\nu)$ 是测度空间，$T : L^p(X,\mu) \longrightarrow \{f : Y \to \C \mid f \text{ 是 } \nu\text{-可测函数}\}$。
+\begin{itemize}
+  \item 称 $T$ 是弱 $(p,q)$ 有界的（$q < \infty$），若
+  \[
+  \nu\{y \in Y \mid |Tf(y)| > \alpha\} \le \left(\frac{C\|f\|_p}{\alpha}\right)^q.
+  \]
+  \item 称 $T$ 是强 $(p,q)$ 有界的，若
+  \[
+  \|Tf\|_q \le C\|f\|_p.
+  \]
+  \item 弱 $(p,\infty)$ 有界的定义与强 $(p,\infty)$ 一样。
+\end{itemize}
+\end{definition}
+
+\begin{exercise}
+证明：强 $(p,q) \implies$ 弱 $(p,q)$。
+\end{exercise}
+
+借此概念，我们可以引入如下定理：
+
+\begin{theorem}[Thm 1.1.3]\label{thm:ha01-1.1.3}
+设 $\{T_\eps\}_{\eps > 0}$ 是 $L^p(X,\mu)$ 上的一族线性算子，令 $T^* f(x) = \sup_{\eps > 0} |T_\eps f(x)|$。若 $T^*$ 是弱 $(p,q)$ 的，则（对某个 $\eps_0$）
+\[
+\mathcal{F} = \left\{f \in L^p(X,\mu) \;\middle|\; \lim_{\eps \to \eps_0} T_\eps f(x) = f(x)\ \textnormal{a.e.}\right\}
+\]
+是 $L^p(X,\mu)$ 中的闭集。
+\end{theorem}
+
+先假设定理~\ref{thm:ha01-1.1.3} 正确，此时取 $(X,\mu) = (\R^d,\mathcal{L}^d)$，$T_\eps f(x) = (\phi_\eps * f)(x)$，易知 $\forall f \in C_c^\infty(\R^d)$，$T_\eps f \to f\ \textnormal{a.e.}$ as $\eps \to 0^+$，而 $C_c^\infty \overset{\textnormal{dense}}{\longrightarrow} L^p$（$1 \le p < \infty$）。故我们只需证 H--L 极大函数是弱 $(p,q)$ 的，若 $\phi$ 满足定理~\ref{thm:ha01-1.1.2} 的条件，由定理~\ref{thm:ha01-1.1.2} 得 $T^*$ 是弱 $(p,q)$ 的，再由定理~\ref{thm:ha01-1.1.3} 知
+\[
+C_c^\infty \subseteq \mathcal{F} \subseteq L^p \overset{\mathcal{F}\textnormal{ 闭}}{\Longrightarrow} \overline{\mathcal{F}} = \mathcal{F} = L^p \implies \forall f \in L^p,\ \phi_\eps * f \to f\ \textnormal{a.e. as } \eps \to 0^+.
+\]
+于是我们现在的任务只有：
+\begin{enumerate}
+  \item 证明定理~\ref{thm:ha01-1.1.3}；
+  \item 证明 H--L 极大算子弱 $(p,q)$。
+\end{enumerate}
+
+\begin{proof}[定理~\ref{thm:ha01-1.1.3} 的证明]
+设 $f_n \in \mathcal{F}$，$f_n \to f$ in $L^p(X,\mu)$，则 $T_\eps f_n(x) \to f_n(x)\ \text{a.e.}$（$\eps \to \eps_0$）。于是对任意 $\alpha > 0$，由 $T_\eps f_n \to f_n\ \text{a.e.}$ 有
+\begin{align*}
+&\mu\left\{x \in X \;\middle|\; \limsup_{\eps \to \eps_0} |T_\eps f(x) - f(x)| > \alpha\right\} \\
+&\qquad \le \mu\left\{x \in X \;\middle|\; \limsup_{\eps \to \eps_0} |T_\eps(f - f_n)(x) - (f - f_n)(x)| > \alpha\right\} \\
+&\qquad \le \mu\left\{x \in X \;\middle|\; T^*(f - f_n)(x) > \frac{\alpha}{2}\right\} + \mu\left\{x \in X \;\middle|\; |(f - f_n)(x)| > \frac{\alpha}{2}\right\} \\
+&\qquad \le \underbrace{\left(\frac{2C}{\alpha}\|f - f_n\|_p\right)^q}_{T^*\text{ 弱 }(p,q)} + \underbrace{\left(\frac{2}{\alpha}\|f_n - f\|_p\right)^p}_{\text{Chebyshev 不等式}} \longrightarrow 0 \quad \text{as } n \to \infty.
+\end{align*}
+因此，
+\begin{align*}
+&\mu\left\{x \in X \;\middle|\; \limsup_{\eps \to \eps_0} |T_\eps f(x) - f(x)| > 0\right\} \\
+&\qquad \le \sum_{k=1}^\infty \mu\left\{x \in X \;\middle|\; \limsup_{\eps \to \eps_0} |T_\eps f(x) - f(x)| > \frac{1}{k}\right\} = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Marcinkiewicz 插值定理}
+
+现在我们只需证明 Hardy--Littlewood 极大函数是弱 $(1,1)$、强 $(p,p)$ 的（$1 < p \le \infty$）。若证得以上结论，则我们可以得出：
+
+\begin{corollary}[Cor 1.2.1]\label{cor:ha01-1.2.1}
+设 $\phi \in L^1(\R^d)$，$\phi$ 有径向、非负、递减的 $L^1$ 控制函数 $\psi$，$f \in L^p$（$1 \le p < \infty$），则
+\[
+(\phi_\eps * f)(x) \longrightarrow f(x) \cdot \int \phi \quad \textnormal{a.e. as } \eps \to 0^+.
+\]
+\end{corollary}
+
+\begin{theorem}[Thm 1.2.1]\label{thm:ha01-1.2.1}
+$Mf$ 是弱 $(1,1)$、强 $(p,p)$ 的（$1 < p \le \infty$）。
+\end{theorem}
+
+先证弱 $(1,1)$，这需要用到 Vitali 覆盖引理：
+
+\begin{lemma}[Vitali 覆盖引理, Lemma 1.2.1]\label{lem:ha01-1.2.1}
+设 $\{B_1, \dots, B_k\}$ 是 $\R^d$ 中有限个开球，则存在子集 $\{B_{j_1}, \dots, B_{j_\ell}\}$，其中任两球不交，且
+\[
+\sum_{r=1}^\ell |B_{j_r}| \ge \frac{1}{3^d}\left|\bigcup_{i=1}^k B_i\right|.
+\]
+\end{lemma}
+
+\begin{proof}
+不妨设 $|B_1| \ge \dots \ge |B_k|$。下面归纳构造 $\{B_{j_1}, \dots, B_{j_\ell}\}$：$j_1 = 1$ 已构造，设 $j_1, j_2, \dots, j_{\ell-1}$ 已经选取好了，现取
+\[
+j_\ell = \inf\left\{s > j_{\ell-1} \;\middle|\; B_s \cap \bigcup_{m=1}^{\ell-1} B_{j_m} = \emptyset\right\}.
+\]
+由于总共只有有限个球，所以如上操作必然在有限步内停止。现在注意到，若 $m \notin \{j_1, \dots, j_\ell\}$，则 $B_m$ 必与某比它大的 $B_{j_r}$ 相交（$j_r < m$），这样 $3B_{j_r} \supset B_m$。于是，
+\[
+\left|\bigcup_{i=1}^k B_i\right| \le \left|\bigcup_{r=1}^\ell 3B_{j_r}\right| \le 3^d \sum_{r=1}^\ell |B_{j_r}|. \qedhere
+\]
+\end{proof}
+
+在证明弱 $(1,1)$ 时，为了计算上的方便，我们令
+\[
+\widetilde{M}f(x) = \sup_{B \ni x} \frac{1}{|B|} \int_B |f(y)|\dd y.
+\]
+
+\begin{exercise}
+$\widetilde{M}$ 弱 $(1,1)$、强 $(p,p)$ 均与 $M$ 等价。
+\end{exercise}
+
+\textbf{Claim.} $|\{\widetilde{M}f > \alpha\}| \le \frac{3^d}{\alpha} \int_{\{\widetilde{M}f > \alpha\}} |f(y)|\dd y \le \frac{3^d}{\alpha}\|f\|_{L^1}$。
+
+\begin{proof}[Claim 的证明]
+首先，$E_\alpha = \{x \in \R^d \mid \widetilde{M}f(x) > \alpha\}$ 是开集。事实上，$\forall x \in E_\alpha$，$\exists B_x \ni x$，s.t. $\fint_{B_x} |f| > \alpha$，从而 $B_x$ 中任一点处 $\widetilde{M}f > \alpha \implies B_x \subseteq E_\alpha \implies E_\alpha$ 开。
+
+设 $K$ 是 $E_\alpha$ 的紧子集，$\forall x \in K$，$\exists B_x \ni x$，使得 $\frac{1}{|B_x|}\int_{B_x} |f(y)|\dd y > \alpha$。由 $K$ 紧知，$K$ 可由 $\{B_x\}_{x \in K}$ 有限覆盖，设 $K \subset \bigcup_{i=1}^k B_{x_i}$。由 Vitali 覆盖引理知，存在两两不交的子族 $\{B_{x_{j_1}}, \dots, B_{x_{j_\ell}}\}$，使得
+\[
+|K| \le \left|\bigcup_{i=1}^k B_{x_i}\right| \le 3^d \sum_{i=1}^\ell |B_{x_{j_i}}| \le \frac{3^d}{\alpha} \sum_{i=1}^\ell \int_{B_{x_{j_i}}} |f(y)|\dd y \le \frac{3^d}{\alpha} \int_{E_\alpha} |f(y)|\dd y.
+\]
+对全体紧子集 $K \subset E_\alpha$ 取 $\sup$ 即得（因 Lebesgue 测度内正则），从而弱 $(1,1)$ 证毕。
+\end{proof}
+
+显然，$Mf$ 是 $(\infty,\infty)$ 型的，于是由下面的 Marcinkiewicz 插值定理即可证明 $M$ 强 $(p,p)$（$1 < p < \infty$）。
+
+\begin{theorem}[Marcinkiewicz 插值, Thm 1.2.2]\label{thm:ha01-1.2.2}
+设 $(X,\mu)$，$(Y,\nu)$ 是两个测度空间，$1 \le p_0 < p_1 \le \infty$，设
+\[
+T : L^{p_0}(X,\mu) + L^{p_1}(X,\mu) \longrightarrow \{f : Y \to \C \mid f \text{ 为 } \nu\text{-可测函数}\}
+\]
+是弱 $(p_0,p_0)$、弱 $(p_1,p_1)$ 的次线性算子\footnotemark，则 $\forall p_0 < p < p_1$，$T$ 是强 $(p,p)$ 的。
+\end{theorem}
+\footnotetext{原注左侧旁记“Def 次线性”，即满足 $|T(f_0 + f_1)(x)| \le |Tf_0(x)| + |Tf_1(x)|$。}%
+
+\begin{proof}
+给定 $f \in L^p$，$\forall \alpha > 0$，$f$ 可作分拆 $f = f_0 + f_1$，其中
+\[
+f_0 = f\chi_{\{|f(x)| > c\alpha\}}, \qquad f_1 = f\chi_{\{|f(x)| \le c\alpha\}},
+\]
+$c$ 是待定的正常数。则 $f_0 \in L^{p_0}(\mu)$，$f_1 \in L^{p_1}(\mu)$，且 $|Tf(x)| \le |Tf_0(x)| + |Tf_1(x)|$。从而\footnote{原注证明中简记 $(Y,\nu)$ 上的测度与变量为 $\mu, x$，并记 $T$ 的弱 $(p_0,p_0)$、弱 $(p_1,p_1)$ 常数分别为 $A_0, A_1$。}
+\[
+\mu\{x : |Tf(x)| > \alpha\} \le \mu\left\{x : |Tf_0(x)| > \frac{\alpha}{2}\right\} + \mu\left\{x : |Tf_1(x)| > \frac{\alpha}{2}\right\}.
+\]
+
+(1) 若 $p_1 = \infty$，则设 $\|Tf\|_{L^\infty} \le A_1 \|f\|_{L^\infty}$（$\forall f \in L^\infty$）。此时，取 $c = \frac{1}{2A_1}$，则
+\[
+\mu\left\{x : |Tf_1(x)| > \frac{\alpha}{2}\right\} = 0 \qquad \left(\text{因为 } |Tf_1(x)| \le A_1\|f_1\|_{L^\infty} \le A_1 \cdot \frac{\alpha}{2A_1} = \frac{\alpha}{2}\right),
+\]
+而 $\mu\left\{x : |Tf_0(x)| > \frac{\alpha}{2}\right\} \le \left(\frac{2A_0}{\alpha}\|f_0\|_{p_0}\right)^{p_0}$。因此，
+\begin{align*}
+\|Tf\|_p^p &= \int_0^\infty p \alpha^{p-1} \mu\{x : |Tf(x)| > \alpha\}\dd\alpha \\
+&\le \int_0^\infty p \alpha^{p-1} \frac{2^{p_0} A_0^{p_0}}{\alpha^{p_0}} \|f_0\|_{p_0}^{p_0}\dd\alpha \\
+&= \int_0^\infty p \alpha^{p-1-p_0} \cdot (2A_0)^{p_0} \int_{\{|f(x)| > c\alpha\}} |f(x)|^{p_0}\dd\mu\dd\alpha \\
+&\overset{\textnormal{Tonelli}}{=} p(2A_0)^{p_0} \int_X |f(x)|^{p_0} \int_0^{|f(x)|/c} \alpha^{p-1-p_0}\dd\alpha\dd\mu \\
+&= \frac{p}{p - p_0} (2A_0)^{p_0} \cdot (2A_1)^{p - p_0} \|f\|_p^p.
+\end{align*}
+
+(2) 若 $p_1 < \infty$，则 $\mu\left\{x : |Tf_i(x)| > \frac{\alpha}{2}\right\} \le \left(\frac{2A_i}{\alpha}\|f_i\|_{p_i}\right)^{p_i}$（$i = 0,1$），于是\footnote{原注此处第二项内层积分区域笔误作 $\{x : |f(x)| > c\alpha\}$，末行分母笔误作 $p - p_1$，现据 $f_1$ 定义与 $p_0 < p < p_1$ 修正为 $\{x : |f(x)| \le c\alpha\}$ 与 $p_1 - p$。}
+\begin{align*}
+\|Tf\|_p^p &\le \int_0^\infty p \alpha^{p-1-p_0} (2A_0)^{p_0} \int_{\{x : |f(x)| > c\alpha\}} |f(x)|^{p_0}\dd\mu\dd\alpha \\
+&\quad + \int_0^\infty p \alpha^{p-1-p_1} (2A_1)^{p_1} \int_{\{x : |f(x)| \le c\alpha\}} |f(x)|^{p_1}\dd\mu\dd\alpha \\
+&= \left(\frac{p}{p - p_0} \cdot \frac{(2A_0)^{p_0}}{c^{p - p_0}} + \frac{p}{p_1 - p} \cdot \frac{(2A_1)^{p_1}}{c^{p - p_1}}\right) \|f\|_p^p. \qedhere
+\end{align*}
+\end{proof}
+
+于是我们证明了 Hardy--Littlewood 极大算子是强 $(p,p)$（$1 < p \le \infty$）、弱 $(1,1)$ 的次线性算子。
+
+\begin{remark}[原注页边补充提纲]
+\begin{enumerate}
+  \item 逼近恒等与 Lebesgue 微分定理；
+  \item 不强 $L^1$ 有界的反例；
+  \item $L \log L$ 有界。
+\end{enumerate}
+\end{remark}
+
+\subsection{极大函数与 $A_p$ 权}
+
+设 $\mu$ 为 $\R^d$ 上的正值 Borel 测度，我们可以类似定义\footnote{原注此处积分微元笔误作 $\dd y$，实应为 $\dd\mu(y)$。}
+\[
+(M_\mu f)(x) = \sup_{B \ni x} \frac{1}{\mu(B)} \int_B |f(y)|\dd\mu(y), \qquad \forall f \in L^1_{\mathrm{loc}}(\mu).
+\]
+
+问：为什么要把 Lebesgue 测度换成一般的 Borel 测度讨论？
+
+这是因为我们接下来要讨论含权的极大函数，设权函数 $w(x) \ge 0$，则 $\dd\mu = w(x)\dd x$ 也即定义了一个 $\R^d$ 上的正值 Borel 测度。在实际应用中 $w(x)$ 常取作 $|x|^a$，以得到奇异积分或 Sobolev 估计。
+
+接下来，我们希望加权极大函数仍有 $L^p$ 有界性。从之前的证明，我们知道这依赖于弱 $(1,1)$，而要成立弱 $(1,1)$，我们必须对测度 $\mu$ 作出如下要求：
+\[
+\mu(2B) \le A\,\mu(B), \qquad \forall\text{ 球 } B \subseteq \R^d.
+\]
+在此条件下：
+
+\begin{proposition}[Prop 1.3.1]\label{prop:ha01-1.3.1}
+设 $\mu$ 满足如上条件，则
+\begin{align*}
+\mu\{x \in \R^d \mid (M_\mu f)(x) > \alpha\} &\le C_A \frac{1}{\alpha}\|f\|_{L^1(\mu)}, && \forall \alpha > 0, \\
+\|M_\mu f\|_{L^p(\mu)} &\le C_{p,A}\|f\|_{L^p(\mu)}, && 1 < p \le \infty.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+设 $w \ge 0$ 是 $\R^d$ 上的可测函数，我们希望：$\forall 1 < p < \infty$，$\forall f \in L^p(w)$，
+\[
+\int_{\R^d} (Mf)^p w(x)\dd x \lesssim_p \int_{\R^d} |f|^p w(x)\dd x.
+\]
+即使无法做到强 $L^p$，那么也要求弱 $L^p$：
+\[
+w\{Mf > \alpha\} \lesssim_p \frac{1}{\alpha^p} \int |f|^p w(x)\dd x,
+\]
+其中 $w(E) = \int_E w(x)\dd x$。
+
+现假设含权弱 $L^p$ 对 $1 \le p < \infty$ 成立，设 $B$ 为任一球，$f \ge 0$，且 $f(B) := \int_B f(y)\dd y > 0$。令 $\alpha \in \left(0, \frac{f(B)}{|B|}\right)$，则 $B \subseteq \{x \mid M(f\chi_B)(x) > \alpha\}$，从而
+\begin{align*}
+w(B) &\le w\{x \mid M(f\chi_B)(x) > \alpha\} \\
+&\le C_p \cdot \frac{1}{\alpha^p} \int_B |f(y)|^p w(y)\dd y,
+\end{align*}
+进而得
+\[
+w(B)\left(\frac{f(B)}{|B|}\right)^p \le C_p \int_B |f(y)|^p w(y)\dd y.
+\]
+令 $f = \chi_E$，$\forall E$ 为 $B$ 的可测子集，则
+\[
+w(B)\left(\frac{|E|}{|B|}\right)^p \le C_p\, w(E).
+\]
+
+\begin{exercise}
+从上式证明：
+\begin{enumerate}
+  \item 要么 $w > 0\ \textnormal{a.e.}$，要么 $w = 0\ \textnormal{a.e.}$；
+  \item 要么 $w \in L^1_{\mathrm{loc}}(\R^d)$，要么 $w = \infty\ \textnormal{a.e.}$
+\end{enumerate}
+\end{exercise}
+
+\begin{proof}
+(1) 令 $E = \{x \in \R^d \mid w(x) = 0\}$，则 $w(E) = \int_E w(y)\dd y \equiv 0$。因此上式左边必 $= 0$：
+\begin{itemize}
+  \item 要么 $\forall$ 球 $B$，$w(B) = 0 \implies w = 0\ \text{a.e.}$；
+  \item 要么 $|E| = 0 \implies w > 0\ \text{a.e.}$
+\end{itemize}
+
+(2) 若 $\forall B$，$w(B) < \infty$，则 $w \in L^1_{\mathrm{loc}}(\R^d)$。否则 $\exists B$，$w(B) = \infty$，从而对包含 $B$ 的更大球成立。于是，$\forall$ 正测集 $S$（至少是小集），$\exists$ 包含 $B$ 与 $S$ 的大球 $B'$ 满足 $S \subseteq B'$，从而\footnote{原注左侧旁记 $E = \{w(x) < \infty\}$，意即对任意有界正测子集 $S$ 均有 $w(S) = \infty$，从而 $|E| = 0$，即 $w = \infty\ \text{a.e.}$。}
+\[
+w(S) = \infty \implies w = \infty\ \text{a.e.} \qedhere
+\]
+\end{proof}
+
+为了使含权极大函数做强/弱 $L^p$ 有界，我们需要对 $w$ 加上限制条件，这些条件称作 $A_p$ 条件，它是由
+\[
+  w(B)\left(\frac{f(B)}{|B|}\right)^p \le C(p) \int_B |f(y)|^p w(y)\dd y
+\]
+得到，而且我们将会看到，这个条件 $\Longleftrightarrow$ $Mf$ 含权弱 $L^p$ 有界。
+
+\medskip
+\noindent\textbf{命题 1.3.2}\quad 若
+\[
+  w\{Mf > \lambda\} \le C(p)\lambda^{-p} \int |f(x)|^p w(x)\dd x
+\]
+对 $p = 1$ 成立\footnote{原笔记此处及下文定理 1.3.1 陈述中漏写积分内的权函数 $w(x)$，依上下文及后文定理 1.3.1 证明补全。}，则 $Mw \le C(1) w$ a.e.；若上式对 $1 < p < \infty$ 成立，则
+\[
+  \fint_B w \left(\fint_B w^{1-p'}\right)^{p-1} \le C(p), \qquad \forall\text{ 球 } B \subseteq \R^d.
+\]
+
+\medskip
+\noindent\textbf{注}\quad $Mw \le C(1) w$ a.e.\ 称作 $A_1$ 条件；$\displaystyle\fint_B w \left(\fint_B w^{1-p'}\right)^{p-1} \le C(p)$ 称作 $A_p$ 条件。
+
+\medskip
+\noindent\textbf{定理 1.3.1}\quad 反之：若 $w \in A_p$（$1 \le p < \infty$），则
+\[
+  w\{Mf > \lambda\} \le C(p)\lambda^{-p} \int |f(x)|^p w(x)\dd x, \qquad 1 \le p < \infty.
+\]
+从而 $w \in A_p$ 与 $Mf$ 含权 $w$ 弱 $L^p$ 有界等价。
+
+\begin{proof}[命题 1.3.2 的证明]
+由于 $w\dd x$ 是 doubling measure，那么仍有 Lebesgue 微分定理成立。设 $x$ 为 $w\dd x$ 的一个 Lebesgue 点。在
+\[
+  w(B)\left(\frac{|E|}{|B|}\right)^p \le C(p) w(E)
+\]
+中取 $p = 1$，$E \subseteq B$，便有
+\[
+  \frac{w(B)}{|B|} \le C(1)\frac{w(E)}{|E|}.
+\]
+取 $E = B(x, r)$，$r \to 0$，由 Lebesgue 微分定理，
+\[
+  \frac{w(B)}{|B|} \le C(1) w(x), \qquad \forall\, B \ni x,\ \text{a.e. } x \in B.
+\]
+这与 $Mw(x) \le C(1) w(x)$ a.e.\ 等价。
+
+首先，$Mw(x) \le C(1) w(x) \Longrightarrow \dfrac{w(B)}{|B|} \le C(1) w(x)$ 是显见的。
+
+反之，若 $Mw(x) > C w(x)$（存在 $x$ 属于正测度集），那么 $\exists$ 一个包含 $x$ 的小球 $B$，使得 $\dfrac{w(B)}{|B|} > C w(x)$（$x$ 含于 $B$ 的一个开球，把 $B$ 换成一个包含 $B$ 的“有理球”也可），而后者为 $\R^d$ 的可数拓扑基，所以使 $\dfrac{w(B)}{|B|} > C w(x)$ 的 $x$ 零测。
+
+若 $1 < p < \infty$，则由 $w(B)\left(\dfrac{f(B)}{|B|}\right)^p \le C(p)\displaystyle\int_B |f(y)|^p w(y)\dd y$，令 $f = w^{1-p'} \chi_B$，便有
+\begin{align*}
+  w(B)\left(\frac{1}{|B|}\int_B w^{1-p'}\right)^p &\le C(p)\int_B w^{1-p'} \\
+  \Longrightarrow \quad \fint_B w \left(\fint_B w^{1-p'}\right)^{p-1} &\le C(p), \qquad \forall\, B \subseteq \R^d. \qedhere
+\end{align*}
+\end{proof}
+
+% 原页眉手写涂鸦注记：迫真[模糊]2
+
+\medskip
+\noindent\textbf{命题 1.3.3}
+\begin{enumerate}[label=(\arabic*)]
+  \item $A_p \subset A_q$，若 $1 \le p < q$；
+  \item $w \in A_p \Longleftrightarrow w^{1-p'} \in A_{p'}$；
+  \item $w_0, w_1 \in A_1 \Longrightarrow w_0 w_1^{1-p} \in A_p$。
+\end{enumerate}
+
+\begin{proof}[证明]
+(1) 若 $p = 1$，要证 $\displaystyle\fint_B w \left(\fint_B w^{1-q'}\right)^{q-1} \le C(q)$。现有 $Mw \le C(1) w$，从而 $\forall\, B \ni x$，$\displaystyle\fint_B w \le C(1) w(x)$ a.e.。注意到 $q' = \dfrac{q}{q-1}$，$1 - q' = \dfrac{-1}{q-1}$，于是
+\begin{align*}
+  \left(\frac{1}{|B|}\int_B w^{1-q'}\right)^{q-1}
+  &\le \sup_{x \in B} w^{(1-q')(q-1)} = \sup_{x \in B} w^{-1} \\
+  &= \left(\inf_{x \in B} w(x)\right)^{-1}
+   \le C(1)\frac{|B|}{w(B)}.
+\end{align*}
+因此
+\[
+  \fint_B w \left(\frac{1}{|B|}\int_B w^{1-q'}\right)^{q-1}
+  \le C(1)\cdot \frac{|B|}{w(B)} \cdot \frac{1}{|B|}\int_B w\dd x
+  \le C(1).
+\]
+
+若 $p > 1$，注意到 $1 - p' = \dfrac{-1}{p-1}$，利用 H\"older 不等式，有
+\begin{align*}
+  \left(\fint_B w^{1-q'}\right)^{q-1}
+  &= \left(\frac{1}{|B|}\int_B w^{-\frac{1}{q-1}}\dd x\right)^{q-1} \\
+  &= |B|^{1-q}\left(\int_B (w^{-1})^{\frac{1}{q-1}}\dd x\right)^{q-1} \\
+  &\overset{\text{H\"older}}{\le} |B|^{1-q}
+     \left(\left(\int_B w^{-\frac{1}{q-1}\cdot\frac{q-1}{p-1}}\right)^{\frac{p-1}{q-1}}\right)^{q-1}
+     \cdot \left(\int_B 1^{\frac{q-1}{q-p}}\right)^{\frac{q-p}{q-1}\cdot(q-1)} \\
+  &= |B|^{1-q} |B|^{q-p} \left(\int_B w^{-\frac{1}{p-1}}\right)^{p-1} \\
+  &= \left(\frac{1}{|B|}\int_B w^{1-p'}\right)^{p-1}.
+\end{align*}
+从而 $w \in A_q$。
+
+(2) $w^{1-p'}$ 的 $A_{p'}$ 条件为
+\[
+  \left(\frac{1}{|B|}\int_B w^{1-p'}\right)\left(\frac{1}{|B|}\int_B w\right)^{p'-1} \le C.
+\]
+两边 $p - 1$ 次方即知。
+
+(3) 要证
+\[
+  \left(\frac{1}{|B|}\int_B w_0 w_1^{1-p}\right)\left(\frac{1}{|B|}\int_B w_0^{1-p'} w_1\right)^{p-1} \le C.
+\]
+由 $A_1$ 条件，$\forall\, x \in B$，$i = 0, 1$，
+\[
+  \frac{1}{w_i(x)} \le \sup_{x \in B}\frac{1}{w_i(x)}
+  = \bigl(\inf_{x \in B} w_i(x)\bigr)^{-1}
+  \le C\left(\frac{w_i(B)}{|B|}\right)^{-1}
+  = C\frac{|B|}{w_i(B)}.
+\]
+代入上式，注意到 $p' - 1 = \dfrac{1}{p - 1}$，有
+\begin{align*}
+  \text{左}
+  &\le \left(\frac{1}{|B|}\int_B C^{p-1} w_0 \frac{|B|^{p-1}}{w_1(B)^{p-1}}\right)
+       \left(\frac{1}{|B|}\int_B C^{p'-1} \frac{|B|^{p'-1}}{w_0(B)^{p'-1}} w_1\dd x\right)^{p-1} \\
+  &\lesssim \frac{1}{|B|} w_0(B) \cdot \frac{|B|^{p-1}}{w_1(B)^{p-1}}
+            \cdot \left(\frac{w_1(B)}{|B|}\right)^{p-1}
+            \cdot \left(\frac{|B|}{w_0(B)}\right)
+   \lesssim 1. \qedhere
+\end{align*}
+\end{proof}
+
+特别，$p = 2$，$A_2$ 条件为
+\[
+  \fint_B w \fint_B \frac{1}{w} \le C, \qquad \forall\, B \subseteq \R^d.
+\]
+
+\medskip
+为了证明定理 1.3.1，我们需要引入如下技巧：Calder\'on--Zygmund 分解，其思想与概率论中的“停时”类似。
+
+\medskip
+\noindent\textbf{引理 1.3.1（Calder\'on--Zygmund 分解）}\quad 设 $f \in L^1(\R^d)$，$\lambda > 0$，则 $f$ 可以分解为 $f = g + b$，满足：
+\begin{enumerate}[label=(\arabic*)]
+  \item $|g(x)| \le \lambda$（a.e.）；
+  \item $\displaystyle b = \sum_{Q \in \mathcal{B}} \chi_Q f$；
+  \item $\mathcal{B} = \{Q\}$ 是不交的方体，且 $\displaystyle \lambda < \frac{1}{|Q|}\int_Q |f| \le 2^d \lambda$；
+  \item $\displaystyle \left|\bigcup_{Q \in \mathcal{B}} Q\right| < \frac{1}{\lambda}\|f\|_{L^1}$。
+\end{enumerate}
+
+\begin{proof}[证明]
+$\forall\, l \in \Z$，令 $\mathcal{D}_l$ 是如下二进方体的集合：
+\[
+  \mathcal{D}_l = \left\{ \prod_{i=1}^d \bigl[2^l m_i,\, 2^l(m_i + 1)\bigr) \;\middle|\; m_1, \dots, m_d \in \Z \right\}.
+\]
+于是：若 $Q \in \mathcal{D}_l$，$Q' \in \mathcal{D}_{l'}$，则 $Q \cap Q' = \varnothing$ 或 $Q \subset Q'$ 或 $Q' \subset Q$。也就是说：任 $2$ 个二进方体要么不交，要么有包含关系。
+
+设 $l_0$ 充分大，使得 $\displaystyle \frac{1}{|Q|}\int_Q |f|\dd x \le \lambda$，$\forall\, Q \in \mathcal{D}_{l_0}$。对每个 $Q \in \mathcal{D}_{l_0}$，考虑其子方体，即由 $Q$ 分割出来的边长为 $2^{l_0 - 1}$ 的方体（共 $2^d$ 个），任取其中一个 $Q'$，必有
+\[
+  \frac{1}{|Q'|}\int_{Q'} |f(x)|\dd x \le \lambda
+  \qquad \text{或} \qquad
+  \frac{1}{|Q'|}\int_{Q'} |f(x)|\dd x > \lambda.
+\]
+若 $>$，则把 $Q'$ 归入 $\mathcal{B}$ 中，结束 $\mathcal{B}$ 的选取，否则接着割 $Q'$。此时
+\[
+  \frac{1}{|Q'|}\int_{Q'} |f|\dd x \le \frac{2^d}{|Q|}\int_Q |f|\dd x \le 2^d \lambda,
+\]
+故 (3) 成立。若 $\le$，接着割 $Q'$，不断重复此过程。这样得到的 $\mathcal{B}$ 满足 (3)。
+
+且
+\[
+  \left|\bigcup_{Q \in \mathcal{B}} Q\right|
+  \le \sum_{Q \in \mathcal{B}} |Q|
+  < \sum_{Q \in \mathcal{B}} \frac{1}{\lambda}\int_Q |f(x)|\dd x
+  \le \frac{1}{\lambda}\int_{\R^d} |f(x)|\dd x
+  = \frac{\|f\|_1}{\lambda}.
+\]
+设 $x_0 \in F := \R^d \setminus \bigcup_{Q \in \mathcal{B}} \overline{Q}$，则 $\exists\, Q_j \ni x_0$，$Q_j \downarrow x_0$，使得 $\displaystyle \frac{1}{|Q_j|}\int_{Q_j} |f(x)|\dd x \le \lambda$。由 Lebesgue 微分定理，$|f(x_0)| \le \lambda$ a.e.\ $x_0 \in F$。令
+\[
+  g = f - \sum_{Q \in \mathcal{B}} \chi_{\overline{Q}} f,
+\]
+即有 $|g| \le \lambda$ a.e.。
+\end{proof}
+
+$\lambda$ 称作 C--Z 分解的“高度”，从 (3) 可以看出，C--Z 分解与 H--L 极大函数有着密切的关系。显见，我们有
+\[
+  \{Mf > C(d)\lambda\} \supset \bigcup_{Q \in \mathcal{B}} Q.
+\]
+下面我们证明：把方体扩成边长为之前的 $2$ 倍，便有反向的包含关系。
+
+\medskip
+\noindent\textbf{引理 1.3.2}\quad
+\[
+  \bigl\{ x \in \R^d : Mf(x) > C(d)\lambda \bigr\} \subseteq \bigcup_{Q \in \mathcal{B}} 2Q.
+\]
+
+\begin{proof}[证明]
+我们令
+\[
+  M'f(x) = \sup_{r > 0} \frac{1}{|Q_r|}\int_{Q_r} |f(x - y)|\dd y, \qquad \text{其中}\; Q_r = [-r, r]^d.
+\]
+易证 $M, M'$ 相互控制，下面只用证 $\displaystyle \bigl\{ x \in \R^d \;\big|\; M'f(x) > 4^d \lambda \bigr\} \subseteq \bigcup_{Q \in \mathcal{B}} 2Q$。
+
+固定 $x \notin \bigcup_{Q \in \mathcal{B}} 2Q$，并设 $\widetilde{Q}$ 是任一以 $x$ 为中心的方体，其边长记为 $l(\widetilde{Q})$。选取 $k \in \Z$，使得 $2^{k-1} \le l(\widetilde{Q}) < 2^k$，于是 $\widetilde{Q}$ 与 $m \le 2^d$ 个 $\mathcal{D}_k$ 中的方体相交，记它们为 $R_1, \dots, R_m$。任一 $R_i$ 不会包含于任一 $Q \in \mathcal{B}$ 中，否则 $x \in \bigcup_{Q \in \mathcal{B}} 2Q$（二维情形几何示意如下图所示）。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Left diagram: 4 dyadic cubes of side 2^k intersected by \widetilde{Q}
+  \begin{scope}[xshift=0cm]
+    \draw[thick, fill=blue!5] (0,0) rectangle (3.6,3.6);
+    \draw[thick] (1.8,0) -- (1.8,3.6);
+    \draw[thick] (0,1.8) -- (3.6,1.8);
+    \node[text=blue!60!black] at (0.55,3.15) {$R_1$};
+    \node[text=blue!60!black] at (3.05,3.15) {$R_2$};
+    \node[text=blue!60!black] at (0.55,0.45) {$R_3$};
+    \node[text=blue!60!black] at (3.05,0.45) {$R_4$};
+
+    % Cube \widetilde{Q} of side < 2^k intersecting all 4
+    \draw[thick, red!75!black, fill=red!12, fill opacity=0.7] (1.15,1.05) rectangle (2.65,2.55);
+    \fill[red!75!black] (1.9,1.8) circle (1.8pt);
+    \node[red!75!black, right=2pt] at (1.9,1.95) {$x$};
+    \node[red!75!black] at (1.48,2.28) {$\widetilde{Q}$};
+
+    % Side length annotations (cleanly outside the grid)
+    \draw[<->] (1.8,3.9) -- (3.6,3.9) node[midway, above] {$2^k$};
+    \draw[densely dotted, red!75!black] (1.15,1.05) -- (-0.32,1.05);
+    \draw[densely dotted, red!75!black] (1.15,2.55) -- (-0.32,2.55);
+    \draw[<->, red!75!black] (-0.32,1.05) -- (-0.32,2.55) node[midway, left] {$l(\widetilde{Q}) < 2^k$};
+    \node[below] at (1.8,-0.35) {(a) $d=2$ 时最多与 $2^2 = 4$ 个 $\mathcal{D}_k$ 方体相交};
+  \end{scope}
+
+  % Right diagram: Q, 2Q, R_i \subset Q, and \widetilde{Q} intersecting R_i => x \in 2Q
+  \begin{scope}[xshift=7.4cm]
+    % 2Q outer dashed box: side length 4.0, centered at (2.0, 1.8)
+    \draw[thick, dashed, teal!75!black, fill=teal!6] (0,-0.2) rectangle (4.0,3.8);
+    \node[teal!75!black, below left] at (3.92,3.72) {$2Q$};
+
+    % Q inner box: side length 2.0, centered at (2.0, 1.8)
+    \draw[thick, blue!70!black, fill=blue!10] (1.0,0.8) rectangle (3.0,2.8);
+    \node[blue!70!black] at (2.55,2.45) {$Q$};
+
+    % R_i \subset Q of side 2^k = 1.0 (bottom-left quadrant of Q)
+    \draw[thick, blue!85!black, fill=blue!22] (1.0,0.8) rectangle (2.0,1.8);
+    \node[blue!85!black] at (1.62,1.22) {$R_i$};
+    \draw[<->, blue!85!black] (1.0,0.52) -- (2.0,0.52) node[midway, below] {$2^k$};
+
+    % \widetilde{Q} centered at x touching R_i: side length 0.85 < 1.0
+    \draw[thick, red!75!black, fill=red!14, fill opacity=0.75] (0.35,1.25) rectangle (1.20,2.10);
+    \fill[red!75!black] (0.775,1.675) circle (1.8pt);
+    \node[red!75!black, left=2pt] at (0.775,1.675) {$x$};
+    \node[red!75!black, above] at (0.775,2.10) {$\widetilde{Q}$};
+
+    \node[below] at (2.0,-0.35) {(b) 若 $R_i \subseteq Q$ 且 $\widetilde{Q} \cap R_i \neq \varnothing$，必有 $x \in 2Q$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+因此 $\displaystyle \fint_{R_i} |f| \le \lambda$。于是
+\begin{align*}
+  \frac{1}{|\widetilde{Q}|}\int_{\widetilde{Q}} |f|
+  &= \frac{1}{|\widetilde{Q}|}\sum_{i=1}^m \int_{\widetilde{Q} \cap R_i} |f| \\
+  &\le \sum_{i=1}^m \frac{2^{kd}}{|\widetilde{Q}|} \cdot \frac{1}{|R_i|}\int_{R_i} |f|
+   \le \frac{2^{kd}}{2^{(k-1)d}} m\lambda
+   \le 4^d \lambda. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{引理 1.3.3}\quad $\forall$ 可测函数 $w \ge 0$，$1 \le p < \infty$，$\exists\, C_p$（仅与 $p, d$ 有关），使得
+\[
+  \int_{\{Mf > \lambda\}} w(x)\dd x \le \frac{C}{\lambda}\int_{\R^d} |f(x)| (Mw)(x)\dd x,
+\]
+\[
+  \int_{\R^d} (Mf)^p(x) w(x)\dd x \le C_p \int_{\R^d} |f(x)|^p (Mw)(x)\dd x, \qquad 1 < p < \infty.
+\]
+
+\begin{proof}[证明]
+若第一个成立，只用再证 $\|Mf\|_{L^\infty(w(x))} \lesssim \|f\|_{L^\infty(Mw)}$，便可由 Marcinkiewicz 插值定理得到 $1 < p < \infty$ 的估计式。
+
+先证 $L^\infty$ 估计。若 $Mw(x) = 0$，$\forall\, x$，则 $w = 0$ a.e.，结论显然成立。于是不妨设 $\forall\, x$，$Mw(x) > 0$。若 $a > \|f\|_{L^\infty(Mw)}$，则
+\[
+  \int_{\{x : |f(x)| > a\}} Mw(x)\dd x = Mw\{x : |f(x)| > a\} = 0
+\]
+\begin{align*}
+  \Longrightarrow \quad |f(x)| \le a \quad \text{a.e. } (\mathcal{L}^d)
+  &\Longrightarrow Mf(x) \le a \quad \text{a.e.} \\
+  &\Longrightarrow \|Mf\|_{L^\infty(w)} \le a.
+\end{align*}
+令 $a \downarrow \|f\|_{L^\infty(Mw)}$ 即可。
+
+再证弱 $(1, 1)$ 估计。不妨设 $f \in L^1(\R^d)$ 且非负（若 $f \in L^1(Mw)$，则 $f_n = f \chi_{B(0, n)} \in L^1 \uparrow f$）。
+
+固定 $\lambda > 0$，设 $\mathcal{B} = \{Q\}$ 是 $f$ 在高度 $\lambda$ 的 Calder\'on--Zygmund 分解。由上一引理，有
+\[
+  \bigl\{ x \in \R^d \;\big|\; Mf(x) > C(d)\lambda \bigr\} \subset \bigcup_{Q \in \mathcal{B}} 2Q.
+\]
+于是
+\begin{align*}
+  \int_{\{Mf > C_d \lambda\}} w(x)\dd x
+  &\le \sum_{Q \in \mathcal{B}} 2^d |Q| \fint_{2Q} w(x)\dd x
+    && \text{（由引理 1.3.2）} \\
+  &\le \frac{2^d}{\lambda}\sum_{Q \in \mathcal{B}} \int_Q |f(y)| \left(\fint_{Q^*} w(x)\dd x\right)\dd y
+    && \text{（由 C--Z 分解）} \\
+  &\le \frac{2^d}{\lambda}\int_{\R^d} |f(y)|\, Mw(y)\dd y.
+    && \text{（由 $Mw$ 定义以及方体不交）} \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+下面可以证明定理 1.3.1：若 $w \in A_p$，则
+\[
+  w\{Mf > \lambda\} \le C(p)\frac{1}{\lambda^p}\int |f(x)|^p w(x)\dd x.
+\]
+
+\begin{proof}[定理 1.3.1 的证明]
+$p = 1$ 时，由引理 1.3.3 $+$ $A_1$ 条件 $Mw \le C(1) w$ a.e.\ 即得。
+
+下设 $1 < p < \infty$。先从 $A_p$ 条件推出
+\[
+  w(B)\left(\frac{f(B)}{|B|}\right)^p \le C(p)\int_B |f(y)|^p w(y)\dd y.
+\]
+实际上，
+\begin{align*}
+  \left(\frac{1}{|B|}\int_B |f|\right)^p
+  &= \left(\frac{1}{|B|}\int_B |f| w^{\frac{1}{p}} w^{-\frac{1}{p}}\right)^p \\
+  &\overset{\text{H\"older}}{\le}
+     \left(\frac{1}{|B|}\int_B |f|^p w\right)\left(\frac{1}{|B|}\int_B w^{1-p'}\right)^{p-1} \\
+  &\le C\left(\frac{1}{|B|}\int_B |f(x)|^p w(x)\dd x\right)\frac{|B|}{w(B)} \\
+  \Longrightarrow \quad
+  w(B)\left(\frac{1}{|B|}\int_B |f|\right)^p
+  &\le C\int_B |f(x)|^p w(x)\dd x.
+\end{align*}
+再令 $f = \chi_E$，$E \subseteq B$，便有
+\[
+  w(B)\left(\frac{|E|}{|B|}\right)^p \le C(p) w(E).
+\]
+
+下面固定 $f \in L^p(w(x))$，不妨设 $f \ge 0$，$f \in L^1(\R^d)$。对 $f$ 作高度为 $c(d)\lambda$ 的 Calder\'on--Zygmund 分解，$c(d)$ 是一个很小的常数，则
+\[
+  \{Mf > \lambda\} \subset \bigcup_{Q \in \mathcal{B}} 2Q.
+\]
+于是（记 $Q^* = 2Q$）
+\begin{align*}
+  w\{Mf > \lambda\}
+  &\le \sum_{Q \in \mathcal{B}} w(Q^*)
+   \le C\sum_{Q \in \mathcal{B}} w(Q)
+   \overset{\text{刚刚证得}}{\le} C\sum_{Q \in \mathcal{B}} \left(\frac{|Q|}{f(Q)}\right)^p \int_Q |f|^p w \\
+  &\le C\lambda^{-p} \int_{\R^d} |f|^p w. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{定理 1.3.2}\quad 下面我们证明：$1 < p < \infty$ 时，$w \in A_p \Longleftrightarrow M : L^p(w) \to L^p(w)$ 强有界，即
+\[
+  \int_{\R^d} (Mf)^p(x) w(x)\dd x \le C(p)\int_{\R^d} |f(x)|^p w(x)\dd x.
+\]
+
+这个证明会采用两种方法，一是根据 Calder\'on--Zygmund 分解引进“二进极大函数” $M_d$，另一是对 $w \in A_p$ 引入倒向 H\"older 不等式。我们先用二进极大函数法证明强 $L^p$ 有界。
+
+\medskip
+\noindent\textbf{定义}\quad
+\[
+  (M_d f)(x) := \sup_{\substack{Q \ni x \\ Q\text{ 为二进方体}}} \fint_Q |f(y)|\dd y.
+\]
+
+\medskip
+\noindent\textbf{习题}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\displaystyle \{M_d f > \lambda\} = \bigcup_{Q \in \mathcal{B}} Q$；
+  \item $M_d$ 弱 $(1, 1)$；
+  \item $\forall$ doubling measure $\mu$，$\mu\{Mf > C(d)\lambda\} \le C(d)\mu\{M_d f > \lambda\}$。
+\end{enumerate}
+
+\noindent\textbf{提示（Hint）}
+\begin{itemize}
+  \item[(2)] 将 $M_d f$ 写成 $(M_d f)(x) = \sup_k |E_k f(x)|$，其中 $\displaystyle E_k f = \sum_{Q \in \mathcal{D}_k} \left(\frac{1}{|Q|}\int_Q f\right)\chi_Q(x)$。令
+  \[
+    \Omega_k = \bigl\{ x \in \R^d \;\big|\; E_k f(x) > \lambda \text{ 且 } \forall\, j < k,\; E_j f(x) \le \lambda \bigr\},
+  \]
+  于是 $\displaystyle \mathcal{B} = \bigsqcup_k \Omega_k$。之后，利用 (1) 即可。
+  \item[(3)] 结合引理 1.3.2。
+\end{itemize}
+
+\medskip
+\noindent\textit{定理 1.3.2 的证明.}\quad 由习题知，只用证：
+\[
+  \int_{\R^d} (M_d f)^p(x) w(x)\dd x \le C\int_{\R^d} |f(x)|^p w(x)\dd x.
+\]
+$\forall\, k \in \Z$，对 $f$ 作高度为 $C_0^k$（$C_0 := C_0(d)$ 是一个常数）的 Calder\'on--Zygmund 分解，每次 C--Z 分解会得到“坏方体”，记作 $\mathcal{B}_k$，$\displaystyle \mathcal{B} := \bigcup_{k \in \Z} \mathcal{B}_k$。
+
+$\forall\, Q \in \mathcal{B}$，令
+\[
+  E(Q) := Q \setminus \bigcup_{\substack{Q' \in \mathcal{B} \\ Q' \subsetneq Q}} Q',
+\]
+即 $Q$ 挖去 $Q$ 中所有坏的真子块。
+
+于是
+\begin{align*}
+\int_{\mathbb{R}^d} (M_d f)^p(x) w(x)\dd x
+&= \int_0^\infty p\lambda^{p-1} \left(\int_{\{x \in \mathbb{R}^d \mid M_d f(x) > \lambda\}} w(x)\dd x\right)\dd\lambda \\
+&= \int_0^\infty p\lambda^{p-1} \left(\int_{\bigcup_{Q \in \mathcal{B}} \{x \in Q \mid \fint_Q f > \lambda\}} w(x)\dd x\right)\dd\lambda
+&&\text{（Exercise）} \\
+&\overset{(*)}{=} \int_0^\infty p\lambda^{p-1} \left(\sum_{Q \in \mathcal{B}} \int_{\{x \in \mathbb{R}^d \mid \fint_Q f > \lambda\}} \chi_{E(Q)}(x) w(x)\dd x\right)\dd\lambda \\
+&\overset{\text{Tonelli}}{\le} \sum_{Q \in \mathcal{B}} \int_{\mathbb{R}^d} \chi_{E(Q)}(x) w(x) \left(\int_0^{\fint_Q f} p\lambda^{p-1}\dd\lambda\right)\dd x \\
+&= \sum_{Q \in \mathcal{B}} w(E(Q)) \cdot \left(\fint_Q |f|\right)^p. \tag{$*$}
+\end{align*}
+
+\medskip
+\noindent\textbf{旁注（关于上式 $(*)$ 处乘以 $\chi_{E(Q)}$）：}乘以 $E(Q)$ 是为了去掉 $\mathcal{B}$ 中各 $Q$ 的重合部分。易知：若 $Q$ 是高度为 $C_0^k$ 的 Calder\'on--Zygmund 分解中的一个方体，则 $Q$ 可能有子方体 $Q'$ 成为 $C_0^{k'}$（$k' \gg k$）的 Calder\'on--Zygmund 分解中的坏方体（$Q' \subsetneq Q$ 表明 $Q'$ 比 $Q$ 坏得多）。Recall 坏方体定义。
+
+\medskip
+由构造，只要 $C_0$ 充分大，我们可以使
+\[
+|E(Q)| > \frac{|Q|}{2}, \qquad \forall Q \in \mathcal{B}.
+\]
+（旁注：这样，一个方体变得更坏，它要缩小很多。因 $C_0^k$ 的坏方体满足 $C_0^k < \fint_Q |f| < 2^d C_0^k$；若更高坏，那么 $k'$ 应有 $2^d C_0^k < C_0^{k'} < \fint_{Q'} |f| < \cdots$。当 $C_0$ 大时，$C_0^{k'}$ 越来越接近 $\infty$，$f$ 在方体 $Q'$ 上积分平均值 $> C_0^{k'}$ 的点更少。）
+
+因此，若我们令 $\sigma = w^{1-p'}$，则 $\sigma \in A_{p'}$，可得 $\sigma(E(Q)) > c_0 \sigma(Q)$（for some $c_0$）。验证如下：
+\[
+\sigma(E(Q)) = \int_{E(Q)} \sigma(x)\dd x,
+\]
+由 $\sigma \in A_{p'}$ 条件
+\[
+\left(\fint_B \sigma\right)\left(\fint_B \sigma^{1-p}\right)^{p'-1} \le C(p')
+\implies \sigma(B)\left(\frac{|E|}{|B|}\right)^{p'} \le C(p')\sigma(E),
+\]
+将 $E$ 取成 $E(Q)$，$B$ 取成 $Q$ 的外接球即可。
+
+由此对 $(*)$ 式右端估计如下：
+\begin{align*}
+(*)\ \text{RHS}
+&= \sum_{Q \in \mathcal{B}}
+   \underbrace{\left(\frac{1}{\sigma(Q)}\int_Q |f|\sigma^{-1}\cdot \sigma\dd x\right)^p \sigma(E(Q))}_{\text{为的是强行凑出它}}
+   \cdot \left(\frac{w(E(Q))}{\sigma(E(Q))}\right)\left(\frac{\sigma(Q)}{|Q|}\right)^p \\
+&\lesssim \sum_{Q \in \mathcal{B}}
+   \left(\frac{1}{\sigma(Q)}\int_Q |f|\sigma^{-1}\cdot \sigma\dd x\right)^p \sigma(E(Q))
+   \cdot \underbrace{\left(\frac{w(Q)}{|Q|}\right)\left(\frac{\sigma(Q)}{|Q|}\right)^{p-1}}_{\substack{\lesssim C(p) \\ \text{（用 } A_p \text{ 条件及 } \sigma(E(Q)) \sim \sigma(Q)\text{）}}} \\
+&\lesssim C \int_{\mathbb{R}^d} \bigl(M_\sigma(f\sigma^{-1})\bigr)^p \sigma \\
+&\lesssim \int_{\mathbb{R}^d} |f|^p \sigma^{1-p} = \int_{\mathbb{R}^d} |f|^p w.
+\qquad\text{（由\,} M_\mu \text{\,极大函数\,} L^p \text{\,有界）} \tag*{$\square$}
+\end{align*}
+
+\medskip
+下面再介绍利用倒向 H\"older 不等式法。
+
+为了方便，下面我们提到的 $A_p$ 条件均是把“球”换成了“包含 $x$ 的方体 $Q$”。
+
+首先 $\|Mf\|_{L^\infty(w)} \le \|f\|_{L^\infty(w)}$ 是显然的，因 $w(E) = 0 \iff \mathcal{L}^d(E) = 0$。又若 $w \in A_q$，则 $M : L^q(w) \to L^q(w)$ 弱有界，再由 Marcinkiewicz 插值便有 $M$ 强 $(p,p)$，$\forall p > q$。而我们要证的结论表明 $p = q$ 也对。
+
+\begin{proof}[定理 1.3.1 的证明]
+设 $w \in A_p$。
+
+\textbf{注！}若 $\exists q \in (1,p)$，使得 $w \in A_q$，则由上述结论表明，$\forall p > q$，$M$ 强 $(p,p)$ 有界，再用 $M$ 弱 $(1,1)$ 和强 $(p,p)$ 把 $(1,q]$ 间的强有界性插值出来即可，那么我们只用证明这个 $q$ 的存在性，而它由倒向 H\"older 不等式给出。
+\end{proof}
+
+\medskip
+\noindent\textbf{定理 1.3.3（倒向 H\"older 不等式）.}\quad 设 $w \in A_p$（对某个 $1 \le p < \infty$），则 $\exists C > 0, \varepsilon > 0$（仅与 $p$ 和 $C(p)$ 有关），使得对任意方体 $Q$，
+\[
+\left(\frac{1}{|Q|}\int_Q w^{1+\varepsilon}\right)^{\frac{1}{1+\varepsilon}} \le \frac{C}{|Q|}\int_Q w.
+\]
+
+先假设定理 1.3.3 成立，那么我们有如下推论。
+
+\medskip
+\noindent\textbf{推论 1.3.1.}\quad
+\begin{enumerate}[label=(\arabic*)]
+  \item $A_p = \bigcup_{q < p} A_q$（$1 < p < \infty$）。
+  \item 若 $w \in A_p$（$1 \le p < \infty$），则 $\exists \varepsilon > 0$，使 $w^{1+\varepsilon} \in A_p$。
+  \item 若 $w \in A_p$（$1 \le p < \infty$），则 $\exists \delta > 0$，使得给定方体 $Q$ 和它的一个可测子集 $S$，成立
+  \[
+  \frac{w(S)}{w(Q)} \le C\left(\frac{|S|}{|Q|}\right)^\delta.
+  \]
+  该式称作 $A_\infty$ 条件，记作 $w \in A_\infty$。
+\end{enumerate}
+
+\begin{proof}[推论 1.3.1 的证明]
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $w \in A_p$，则 $w^{1-p'} \in A_{p'}$，因此 $\exists \varepsilon > 0$，由倒向 H\"older 不等式：
+  \[
+  \left(\frac{1}{|Q|}\int_Q w^{(1-p')(1+\varepsilon)}\right)^{\frac{1}{1+\varepsilon}}
+  \le \frac{C}{|Q|}\int_Q w^{1-p'}.
+  \]
+  取指标 $q$ 使得 $q' - 1 = (p' - 1)(1 + \varepsilon)$，则 $q < p$，且在上式两边乘以 $\fint_Q w$（取 $p-1$ 次幂后）即得 $w \in A_q$，从而 $A_p = \bigcup_{q < p} A_q$（这样定理 1.3.2 中 $q$ 的存在性即得证）。
+
+  \item 若 $p > 1$，则我们选取 $\varepsilon > 0$ 充分小，使 $w$、$w^{1-p'}$ 均满足指数为 $1 + \varepsilon$ 的倒向 H\"older 不等式。
+
+  若 $p = 1$，则对任意方体 $Q$ 及 a.e. $x \in Q$，
+  \[
+  \frac{1}{|Q|}\int_Q w^{1+\varepsilon}
+  \overset{\text{Reverse H\"older}}{\le} C\left(\fint_Q w\right)^{1+\varepsilon}
+  \le C w(x)^{1+\varepsilon}.
+  \]
+
+  \item 固定 $S \subseteq Q$，
+  \[
+  w(S) = \int_Q \chi_S w
+  \le \left(\int_Q w^{1+\varepsilon}\right)^{\frac{1}{1+\varepsilon}} |S|^{\frac{\varepsilon}{1+\varepsilon}}
+  \le C w(Q)\left(\frac{|S|}{|Q|}\right)^{\frac{\varepsilon}{1+\varepsilon}},
+  \]
+  取 $\delta = \frac{\varepsilon}{1+\varepsilon}$ 即可。\qedhere
+\end{enumerate}
+\end{proof}
+
+\medskip
+下面只证倒向 H\"older 不等式。
+
+证明需要一个引理：
+
+\medskip
+\noindent\textbf{引理 1.3.4.}\quad 设 $w \in A_p$（$1 \le p < \infty$），则 $\forall \alpha \in (0,1)$，$\exists \beta \in (0,1)$，使得给定方体 $Q$ 和可测子集 $S$，若 $|S| \le \alpha |Q|$，则 $w(S) \le \beta w(Q)$。
+
+\begin{proof}
+证明是显然的，留作习题（在 $w(Q)\left(\frac{|S|}{|Q|}\right)^p \le C_p w(S)$ 中将 $S$ 换成 $Q \setminus S$）。
+\end{proof}
+
+\begin{proof}[定理 1.3.3（倒向 H\"older 不等式）的证明]
+固定方体 $Q$，记 $\frac{w(Q)}{|Q|} = \lambda_0$，并选取待定常数
+\[
+\lambda_0 < \lambda_1 < \cdots < \lambda_k < \cdots.
+\]
+对 $w$ 作高度为 $\lambda_0 < \lambda_1 < \cdots < \lambda_k$ 的关于方体 $Q$ 的 Calder\'on--Zygmund 分解。对任意 $\lambda_k$，我们得到一列方体 $\mathcal{B}_k = \{Q_{k,j}\}_{j \in \mathbb{Z}}$，使得
+\[
+w(x) \le \lambda_k, \qquad \forall x \notin \Omega_k = \bigcup_j Q_{k,j},
+\]
+\[
+\lambda_k < \frac{1}{|Q_{k,j}|}\int_{Q_{k,j}} w \le 2^d \lambda_k.
+\]
+则 $\Omega_{k+1} \subset \Omega_k$。
+
+固定某个高度为 $\lambda_k$ 的方体 $Q_{k,j_0}$，则 $Q_{k,j_0} \cap \Omega_{k+1} = \bigcup_{\text{某些 } i} Q_{k+1,i}$，从而
+\begin{align*}
+|Q_{k,j_0} \cap \Omega_{k+1}| &= \sum_i |Q_{k+1,i}| \\
+&\le \frac{1}{\lambda_{k+1}}\sum_i \int_{Q_{k+1,i}} w
+\le \frac{1}{\lambda_{k+1}}\int_{Q_{k,j_0}} w
+\le \frac{2^d \lambda_k}{\lambda_{k+1}}|Q_{k,j_0}|.
+\end{align*}
+固定 $\alpha < 1$，选取 $\lambda_k$ 使得 $\lambda_k / \lambda_{k+1} = \alpha \cdot 2^{-d}$，从而 $\lambda_k = \left(\frac{2^d}{\alpha}\right)^k \frac{w(Q)}{|Q|}$，由此得
+\[
+|Q_{k,j_0} \cap \Omega_{k+1}| \le \alpha |Q_{k,j_0}|.
+\]
+则由引理 1.3.4，$\exists \beta < 1$，使得 $w(Q_{k,j_0} \cap \Omega_{k+1}) \le \beta w(Q_{k,j_0})$，进而
+\[
+w(\Omega_{k+1}) \le \beta w(\Omega_k) \implies w(\Omega_k) \le \beta^k w(\Omega_0).
+\]
+同理 $|\Omega_k| \le \alpha^k |\Omega_0|$，因此 $\left|\bigcap_k \Omega_k\right| = 0$。于是
+\begin{align*}
+\frac{1}{|Q|}\int_Q w^{1+\varepsilon}
+&= \frac{1}{|Q|}\int_{Q \setminus \Omega_0} w^{1+\varepsilon}
+   + \frac{1}{|Q|}\sum_{k=0}^\infty \int_{\Omega_k \setminus \Omega_{k+1}} w^{1+\varepsilon} \\
+&\le \lambda_0^\varepsilon \frac{w(Q)}{|Q|}
+   + \frac{1}{|Q|}\sum_{k=0}^\infty \lambda_{k+1}^\varepsilon w(\Omega_k) \\
+&\le \lambda_0^\varepsilon \frac{w(Q)}{|Q|}
+   + \frac{1}{|Q|}\sum_{k=0}^\infty \left(\frac{2^d}{\alpha}\right)^{\varepsilon(k+1)} \lambda_0^\varepsilon \beta^k w(\Omega_0).
+\end{align*}
+再固定 $\varepsilon > 0$，使得 $\left(\frac{2^d}{\alpha}\right)^\varepsilon \beta < \frac{1}{2}$ 即可。
+\end{proof}
+
+\subsection*{\S 1.4\quad $A_p$ 权的极大函数刻画与外插不等式}
+
+本节我们利用 H--L 极大函数来刻画 $A_p$ 权条件，并具体构造出权数。最后证明，若一个算子 $L^r(w)$ 有界，且 $w \in A_r$，则 $\forall p$，$w \in A_p$，且该算子 $L^p(w)$ 有界，这个结果称作外插定理。
+
+\medskip
+\noindent\textbf{$A_1$ 权的极大函数刻画}
+
+\medskip
+\noindent\textbf{定理 1.4.1.}\quad
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$，满足 $Mf(x) < \infty$ a.e.。若 $0 \le \delta < 1$，则 $w(x) = Mf(x)^\delta \in A_1$，其 $A_1$ 常数仅依赖于 $\delta$。
+  \item 反之，若 $w \in A_1$，则 $\exists f \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$，$\exists \delta < 1$，$\exists$ 正函数 $K(x)$，满足 $K(x), K^{-1}(x) \in L^\infty(\mathbb{R}^d)$，使得
+  \[
+  w(x) = K(x) Mf(x)^\delta.
+  \]
+\end{enumerate}
+
+\begin{proof}[定理 1.4.1 的证明]
+\textbf{(1)} 只用证：$\forall f \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$（满足 $Mf < \infty$ a.e.），$\forall$ 方体 $Q$，成立下式：
+\[
+\frac{1}{|Q|}\int_Q (Mf)^\delta \le C Mf(x)^\delta, \qquad \text{a.e. } x \in Q.
+\]
+固定 $Q$。将 $f$ 分解为 $f_1 = f\chi_{2Q}$ 与 $f_2 = f\chi_{(2Q)^c}$，则 $Mf \le Mf_1 + Mf_2$（$\forall x$），从而 $\forall 0 \le \delta < 1$，
+\[
+(Mf(x))^\delta \le Mf_1(x)^\delta + Mf_2(x)^\delta.
+\]
+由 $M$ 弱 $(1,1)$，我们有：$\forall 0 < \nu < 1$，$E$ 为有限测度集，$\exists C(\nu) > 0$，使得
+\[
+\int_E |Mf(x)|^\nu \dd x \le C(\nu)|E|^{1-\nu}\|f\|_{L^1}^\nu.
+\]
+事实上，
+\begin{align*}
+\int_E |Mf(x)|^\nu \dd x
+&= \int_0^\infty \nu\lambda^{\nu-1}\bigl|\{x \in E \mid |Mf(x)| > \lambda\}\bigr|\dd\lambda \\
+&\le \int_0^\infty \nu\lambda^{\nu-1}\min\left\{|E|,\;\frac{C}{\lambda}\|f\|_{L^1}\right\}\dd\lambda \\
+&= \nu\int_0^{C\|f\|_1/|E|} \lambda^{\nu-1}|E|\dd\lambda
+   + \nu\int_{C\|f\|_1/|E|}^\infty C\lambda^{\nu-2}\|f\|_1 \dd\lambda \\
+&\lesssim_\nu |E|^{1-\nu}\|f\|_1^\nu.
+\end{align*}
+现在，
+\begin{align*}
+\frac{1}{|Q|}\int_Q |Mf_1(x)|^\delta \dd x
+&\le \frac{C_\delta}{|Q|}|Q|^{1-\delta}\|f_1\|_{L^1}^\delta
+\le C_\delta\left(\frac{1}{|Q|}\int_{2Q}|f|\right)^\delta \\
+&\le 2^{d\delta} C_\delta Mf(x)^\delta.
+\end{align*}
+
+再估计 $Mf_2$。注意到，若 $y \in Q$，$R$ 是方体且 $y \in R$，$\int_R |f_2| > 0$，则必有 $\ell(R) > \frac{1}{2}\ell(Q)$（画个图看即可，如下图所示）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  % Outer cube 2Q
+  \draw[thick] (-2,-2) rectangle (2,2);
+  \node at (1.6,-1.65) {$2Q$};
+
+  % Inner cube Q
+  \draw[thick] (-1,-1) rectangle (1,1);
+  \node at (0.68,-0.68) {$Q$};
+
+  % Invalid small cube R (contained inside 2Q)
+  \draw[pattern=north east lines, pattern color=red!45, draw=red!75!black, thick]
+    (-0.25,0.22) rectangle (0.65,1.12);
+
+  % Valid larger cube R (intersecting (2Q)^c)
+  \draw[blue!75!black, thick] (-0.65,0.08) rectangle (1.55,2.28);
+
+  % Point y inside Q
+  \fill (0.18,0.62) circle (1.8pt);
+  \node[fill=white, inner sep=1pt, below left=1.5pt] at (0.18,0.62) {$y$};
+
+  % Labels for valid and invalid R
+  \draw[->, red!75!black, thick] (0.65,0.82) -- (2.45,0.82)
+    node[right, text=black] {$R\ \times$};
+  \draw[->, blue!75!black, thick] (1.55,2.08) -- (2.45,2.08)
+    node[right, text=black] {$R\ \checkmark$};
+\end{tikzpicture}
+\end{center}
+
+于是，$\exists$ 常数 $c_d$（仅依赖于 $d$），使得只要 $x \in Q$，就有 $x \in c_d R$。从而
+\[
+\frac{1}{|R|}\int_R |f_2| \le \frac{c_d^d}{|c_d R|}\int_{c_d R} |f_2| \le c_d^d Mf(x)
+\implies Mf_2(y) \le c_d^d Mf(x), \qquad \forall y \in Q,
+\]
+\[
+\implies \frac{1}{|Q|}\int_Q Mf_2(y)^\delta \dd y \le c_d^{d\delta} Mf(x)^\delta.
+\]
+
+\medskip
+\noindent\textbf{(2)} 反之，现设 $w \in A_1$，那么由倒向 H\"older 不等式知，$\exists \varepsilon > 0$，使得
+\[
+\left(\frac{1}{|Q|}\int_Q w^{1+\varepsilon}\right)^{\frac{1}{1+\varepsilon}} \le \frac{C}{|Q|}\int_Q w.
+\]
+再由 $A_1$ 条件 $Mw(x) \le C(1)w(x)$ a.e. 知，
+\[
+\bigl(M(w^{1+\varepsilon})(x)\bigr)^{\frac{1}{1+\varepsilon}} \le C Mw(x) \le C C(1) w(x), \qquad \text{a.e. } x \in \mathbb{R}^d.
+\]
+但由 Lebesgue 微分定理知，
+\[
+w(x) \le \bigl(M(w^{1+\varepsilon})(x)\bigr)^{\frac{1}{1+\varepsilon}}.
+\]
+因此令 $\delta = \frac{1}{1+\varepsilon}$，$f = w^{1+\varepsilon}$，就有 $w(x) \le Mf(x)^\delta \le C w(x)$。令 $K(x) = \frac{w(x)}{Mf(x)^\delta}$ 即得 (2)。
+\end{proof}
+
+\medskip
+\noindent\textbf{注.}\quad 定理 1.4.1 (1) 中 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$ 可以换成任一 doubling Borel 测度 $\mu$（需满足 $M\mu(x) < \infty$ a.e.），这是因为弱 $(1,1)$ 条件仍成立。特别地，$M\delta(x) = C|x|^{-d}$，则 $|x|^a \in A_1 \iff -d < a \le 0$。再由 $w_0, w_1 \in A_1 \implies w_0 w_1^{1-p} \in A_p$ 知，$|x|^a \in A_p \iff -d < a < d(p-1)$，且此范围 sharp。
+
+\medskip
+下面证明 $A_p$ 权的外插定理。
+
+\medskip
+\noindent\textbf{定理 1.4.2.}\quad 固定 $r$（$1 < r < \infty$）。若对任意 $w \in A_r$，有 $T : L^r(w) \to L^r(w)$ 有界，且 $\|T\|_{r \to r}$ 仅与 $w$ 的 $A_r$ 常数有关，则对任意 $1 < p < \infty$ 及任意 $w \in A_p$，有 $T : L^p(w) \to L^p(w)$ 有界。
+
+\begin{proof}[定理 1.4.2 的证明]
+外插定理的证明分两步：
+\begin{itemize}
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}] 先证：若 $1 < q < r$，$w \in A_1$，则 $T$ 是 $L^q(w)$ 有界的。
+  \item[\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}] 再证：任给 $1 < p < \infty$，$1 < q < \min(p,r)$，若 $w \in A_{p/q}$，则 $T$ 是 $L^p(w)$ 有界的。
+\end{itemize}
+若\,\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}\,、\,\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}\,得证，那么任给 $w \in A_p$，我们由推论 1.3.1 知，$\exists q > 1$ 使得 $w \in A_{p/q}$，再由\,\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}\,即得结论。下面依次证明\,\textcircled{\raisebox{-0.8pt}{\scriptsize 1}}\,、\,\textcircled{\raisebox{-0.8pt}{\scriptsize 2}}。
+
+\medskip
+\noindent\textbf{\textcircled{\raisebox{-0.8pt}{\scriptsize 1}} 的证明：}由定理 1.4.1 知，因为 $r - q < r - 1$，所以 $(Mf)^{\frac{r-q}{r-1}} \in A_1$，由 Exercise 结论可得 $w(Mf)^{q-r} \in A_r$。因此，利用 H\"older 不等式（$\frac{r-q}{r} + \frac{q}{r} = 1$），
+\begin{align*}
+\int_{\mathbb{R}^d} |Tf|^q w
+&= \int_{\mathbb{R}^d} |Tf|^q (Mf)^{-\frac{(r-q)q}{r}} w^{\frac{q}{r}}
+   \underbrace{(Mf)^{\frac{(r-q)q}{r}} w^{\frac{r-q}{r}}}_{\text{强行构造}} \\
+&\overset{\text{H\"older}}{\le}
+   \left(\int_{\mathbb{R}^d} |Tf|^r w (Mf)^{q-r}\right)^{q/r}
+   \left(\int_{\mathbb{R}^d} |Mf|^q w\right)^{(r-q)/r} \\
+&\le C\left(\int_{\mathbb{R}^d} |f|^r w (Mf)^{q-r}\right)^{q/r}
+   \left(\int_{\mathbb{R}^d} |f|^q w\right)^{(r-q)/r} \\
+&\le C\int_{\mathbb{R}^d} |f|^q w.
+\end{align*}
+其中倒数第二步利用了 $T$ 在 $L^r(\tilde{w})$ 上的有界性（$\tilde{w} = w(Mf)^{q-r} \in A_r$）以及由 Exercise 所得的 $w \in A_q$（故 $M$ 在 $L^q(w)$ 上有界）；最后一步利用了 $|f(x)| \le Mf(x)$ a.e. 且 $q - r < 0$。故 \textcircled{\raisebox{-0.8pt}{\scriptsize 1}} 得证。
+
+\medskip
+\noindent\textbf{\textcircled{\raisebox{-0.8pt}{\scriptsize 2}} 的证明：}固定 $w \in A_{p/q}$，则
+\[
+\bigl\||Tf|^q\bigr\|_{L^{p/q}(w)} = \left(\int_{\mathbb{R}^d} |Tf|^p w\dd x\right)^{q/p}.
+\]
+由对偶表示知，$\exists u \in L^{(p/q)'}(w)$，$\|u\|_{L^{(p/q)'}(w)} = 1$，使得
+\[
+\text{上式} = \int_{\mathbb{R}^d} |Tf|^q \cdot u \cdot w(x)\dd x.
+\]
+对任意 $s > 1$，有 $wu \le \bigl(M((wu)^s)\bigr)^{1/s} \in A_1$。又由于 $w \in A_{p/q}$，所以 $w^{1-(p/q)'} \in A_{(p/q)'}$，从而对充分接近于 $1$ 的 $s > 1$，有 $w^{1-(p/q)'} \in A_{(p/q)'/s}$。故由 \textcircled{\raisebox{-0.8pt}{\scriptsize 1}} 与 H\"older 不等式可得
+\begin{align*}
+\int_{\mathbb{R}^d} |Tf|^q wu
+&\le \int_{\mathbb{R}^d} |Tf|^q \bigl(M((wu)^s)\bigr)^{1/s} \\
+&\le C\int_{\mathbb{R}^d} |f|^q \bigl(M((wu)^s)\bigr)^{1/s} \\
+&= C\int_{\mathbb{R}^d} |f|^q w^{q/p} \bigl(M((wu)^s)\bigr)^{1/s} w^{-q/p} \\
+&\le C\left(\int_{\mathbb{R}^d} |f|^p w\right)^{q/p}
+   \left(\int_{\mathbb{R}^d} \bigl(M((wu)^s)\bigr)^{\frac{(p/q)'}{s}} w^{1-(p/q)'}\dd x\right)^{\frac{1}{(p/q)'}} \\
+&\le C\left(\int_{\mathbb{R}^d} |f|^p w\right)^{q/p}
+   \left(\int_{\mathbb{R}^d} (wu)^{(p/q)'} w^{1-(p/q)'}\dd x\right)^{\frac{1}{(p/q)'}} \\
+&= C\|f\|_{L^p(w)}^q
+   \left(\underbrace{\int_{\mathbb{R}^d} u^{(p/q)'} w(x)\dd x}_{= 1}\right)^{\frac{1}{(p/q)'}}
+= C\|f\|_{L^p(w)}^q.
+\end{align*}
+两边开 $q$ 次方即可。
+\end{proof}
+
+\medskip
+\noindent\textbf{注.}\quad 外插定理也可以按以下方式叙述：给定 $s \ge 1$，若对任意 $w \in A_{r/s}$，$T$ 是 $L^r(w) \to L^r(w)$ 的有界线性算子，则对任意 $p > s$ 及任意 $w \in A_{p/s}$，$T : L^p(w) \to L^p(w)$ 有界。
+
+\end{document}

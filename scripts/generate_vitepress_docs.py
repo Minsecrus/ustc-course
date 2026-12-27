@@ -1,11 +1,12 @@
-"""Generate the VitePress site from courses/*/*/meta.json.
+"""Generate the VitePress site from course and material manifests.
 
 Usage: python scripts/generate_vitepress_docs.py [--repo Minsecrus/ustc-course] [--branch main] [--jobs 12] [--only <slug>]
 
 Outputs (all under docs/, never PDFs):
   docs/<disc>/index.md                         discipline index
   docs/<disc>/<course>/index.md                course page (table of exams)
-  docs/<disc>/<course>/<name>.md               per-exam reading page (MathJax + TikZ SVG)
+  docs/<disc>/<course>/<name>.md               per-exam reading page (KaTeX + TikZ SVG)
+  docs/materials/<slug>.md                     separate non-exam reading pages
   docs/public/assets/<disc>/<course>/*.svg     TikZ figures (and copied raster figures)
   docs/.vitepress/sidebar.generated.json, repo.json, stats.json
 """
@@ -20,6 +21,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from course_map import DISCIPLINES  # noqa: E402
+from build_materials import load_materials  # noqa: E402
+from material_pages import generate_materials, group_materials  # noqa: E402
 
 COURSES_DIR = ROOT / 'courses'
 DOCS = ROOT / 'docs'
@@ -114,7 +117,7 @@ def main():
     ap.add_argument('--branch', default='main')
     ap.add_argument('--jobs', type=int, default=12)
     ap.add_argument('--only', default=None)
-    ap.add_argument('--skip-pages', action='store_true')
+    ap.add_argument('--skip-pages', action='store_true', help='Refresh materials and indexes, preserve all exam pages')
     a = ap.parse_args()
     repo, branch = a.repo, a.branch
     VP.mkdir(parents=True, exist_ok=True)
@@ -123,17 +126,25 @@ def main():
     metas = []
     for mf in sorted(COURSES_DIR.glob('*/*/meta.json')):
         metas.append(json.loads(mf.read_text(encoding='utf-8')))
+    titles = {m['slug']: m['title'] for m in sorted(metas, key=lambda m: DISCIPLINES[m['discipline']][1])}
+    materials = load_materials(titles)
+    by_course = group_materials(materials)
+
+    def downloads(row):
+        pdf, tex = (row[k].relative_to(ROOT).as_posix() for k in ('pdf', 'tex'))
+        return [f"[下载 PDF（{fmt_size(row['pdf'].stat().st_size)}）]({gh_raw(repo, branch, pdf)})",
+                f'[LaTeX 源码]({gh_blob(repo, branch, tex)})']
+
+    material_sidebar, material_figures = generate_materials(materials, titles, downloads, a.jobs)
+    metas_pages = metas
     if a.only:
         metas_pages = [m for m in metas if m['slug'] == a.only]
-    else:
-        metas_pages = metas
+    elif not a.skip_pages:
         # clean previously generated discipline dirs
         for disc in DISCIPLINES:
-            d = DOCS / disc
-            if d.exists():
-                shutil.rmtree(d)
-        if ASSETS.exists():
-            shutil.rmtree(ASSETS)
+            for d in (DOCS / disc, ASSETS / disc):
+                if d.exists():
+                    shutil.rmtree(d)
 
     jobs = []
     for m in metas_pages:
@@ -152,6 +163,14 @@ def main():
                     failed_pages.append(f'{job[2]}/{job[3]}/{job[4]["name"]}')
                 if res.get('error'):
                     errors.append(f'{job[2]}/{job[3]}/{job[4]["name"]}: {res["error"]}')
+
+    # A partial pass cannot supply totals for the whole exam collection.
+    if a.only or a.skip_pages:
+        stats_path = VP / 'stats.json'
+        if stats_path.is_file():
+            previous = json.loads(stats_path.read_text(encoding='utf-8'))
+            stats = {key: previous.get(key, 0) for key in stats}
+    stats.update(materials=len(materials), material_courses=len(by_course), material_figures=material_figures)
 
     # course pages, discipline indexes, sidebar
     sidebar = {}
@@ -179,7 +198,7 @@ def main():
                 yr = f'{years[0]}–{years[-1]}' if years else '—'
                 idx.append(f'| [{m["title"]}](/{disc}/{cslug}/) | {len(m["units"])} | {yr} |')
                 items.append({'text': f'{m["title"]}（{len(m["units"])}）', 'link': f'/{disc}/{cslug}/'})
-                write_course_page(repo, branch, m)
+                write_course_page(repo, branch, m, by_course.get(m['slug'], []))
                 total_units += len(m['units'])
             idx.append('')
             sb.append({'text': gname, 'collapsed': False, 'items': items})
@@ -187,6 +206,7 @@ def main():
         (DOCS / disc / 'index.md').write_text('\n'.join(idx) + '\n', encoding='utf-8')
         sidebar[f'/{disc}/'] = sb
         disc_cards.append({'disc': disc, 'title': dtitle, 'courses': len(ms), 'units': sum(len(m['units']) for m in ms)})
+    sidebar['/materials/'] = [{'text': '全部课程资料', 'link': '/materials/'}] + material_sidebar
     (VP / 'sidebar.generated.json').write_text(json.dumps(sidebar, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (VP / 'stats.json').write_text(json.dumps({'disciplines': disc_cards, 'units': total_units,
                                                'courses': len(metas), **stats}, ensure_ascii=False, indent=1) + '\n',
@@ -196,12 +216,16 @@ def main():
                       'page_errors': errors[:50], 'pdfs_in_docs': len(pdfs_in_docs)}, ensure_ascii=False, indent=1))
 
 
-def write_course_page(repo, branch, m):
+def write_course_page(repo, branch, m, materials):
     disc, cslug = m['slug'].split('/')
     d = DOCS / disc / cslug
     d.mkdir(parents=True, exist_ok=True)
-    lines = [f'# {m["title"]}', '',
-             '| 试卷 | 在线阅读 | PDF | LaTeX |', '| :--- | :--- | :--- | :---: |']
+    lines = [f'# {m["title"]}', '']
+    if materials:
+        lines += ['<details class="course-materials">', f'<summary>课程资料（{len(materials)} 篇）</summary>', '']
+        lines += [f"- [{row['title']}](/materials/{row['slug']})" for row in materials]
+        lines += ['', '</details>', '']
+    lines += ['| 试卷 | 在线阅读 | PDF | LaTeX |', '| :--- | :--- | :--- | :---: |']
     for u in m['units']:
         base = f'/{disc}/{cslug}/{u["name"]}'
         if u.get('has_answers'):

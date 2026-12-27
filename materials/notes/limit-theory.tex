@@ -1,0 +1,3373 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{概率极限理论笔记（2016 年春）}
+
+{\centering\Large\bfseries 极限理论\par}\medskip
+
+\section{大数定律}
+
+\subsection{弱大数律}
+
+\begin{theorem}[弱大数律]
+设 $X_1, \dots, X_n$ $\mathrm{i.i.d.}$，且 $\mathbb{E}|X_1| < \infty$，记 $S_n = \sum_{k=1}^n X_k$，则
+\[
+\frac{S_n}{n} \xrightarrow{\mathbb{P}} \mathbb{E}X.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{情形 1：}若二阶矩存在，则由 Chebyshev 不等式，
+\[
+\mathbb{P}\left(\left|\frac{S_n}{n} - \mathbb{E}X\right| > \varepsilon\right) \le \frac{\operatorname{Var}(S_n/n)}{\varepsilon^2} = \frac{\operatorname{Var} X}{n\varepsilon^2} \to 0.
+\]
+
+\textbf{情形 2：}若仅一阶矩存在，须用截断法。对任意 $N > 0$，作分解
+\[
+X = X\mathbf{1}_{\{|X| \le N\}} + X\mathbf{1}_{\{|X| > N\}},
+\]
+令
+\[
+S_n' = \sum_{i=1}^n X_i' = \sum_{i=1}^n X_i\mathbf{1}_{\{|X_i| \le N\}}, \qquad
+S_n'' = \sum_{i=1}^n X_i'' = \sum_{i=1}^n X_i\mathbf{1}_{\{|X_i| > N\}}.
+\]
+于是
+\[
+\mathbb{P}\left(\left|\frac{S_n}{n} - \mathbb{E}X\right| > \varepsilon\right)
+\le \underbrace{\mathbb{P}\left(\left|\frac{S_n'}{n} - \mathbb{E}X'\right| > \frac{\varepsilon}{2}\right)}_{\text{\textcircled{\scriptsize 1}}}
++ \underbrace{\mathbb{P}\left(\left|\frac{S_n''}{n} - \mathbb{E}X''\right| > \frac{\varepsilon}{2}\right)}_{\text{\textcircled{\scriptsize 2}}}.
+\]
+对 \textcircled{\scriptsize 1}，
+\[
+\text{\textcircled{\scriptsize 1}} \le \frac{\operatorname{Var}(S_n'/n)}{\varepsilon^2/4}
+= \frac{4\mathbb{E}[X^2\mathbf{1}_{\{|X| \le N\}}]}{n\varepsilon^2},
+\qquad n \to \infty \text{ 时 } \text{\textcircled{\scriptsize 1}} \to 0.
+\]
+对 \textcircled{\scriptsize 2}，由控制收敛定理（$\mathrm{DCT}$），当 $N \to \infty$ 时 $\mathbb{E}|X''| \to 0$（从而对充分大的 $N$ 有 $|\mathbb{E}X''| \le \frac{\varepsilon}{4}$），故
+\[
+\text{\textcircled{\scriptsize 2}} \le \mathbb{P}\left(\left|\frac{S_n''}{n}\right| > \frac{\varepsilon}{4}\right)
+\le 4\,\frac{\mathbb{E}|S_n''/n|}{\varepsilon} = \frac{4\mathbb{E}|S_n''|}{n\varepsilon}.
+\]
+又 $|S_n''| \le \sum_{i=1}^n |X_i''|$，故
+\[
+\text{\textcircled{\scriptsize 2}} \le \frac{4\mathbb{E}[|X|\mathbf{1}_{\{|X| > N\}}]}{\varepsilon}.
+\]
+先令 $n \to \infty$，再令 $N \to \infty$，即有 $\mathbb{P}\left(\left|\frac{S_n}{n} - \mathbb{E}X\right| > \varepsilon\right) \to 0$。
+
+\textbf{方法二（逐项截断）：}令 $Y_k = X_k\mathbf{1}_{\{|X_k| \le k\}}$，$T_n = \sum_{k=1}^n Y_k$，则
+\[
+\sum_{k=1}^\infty \mathbb{P}(X_k \neq Y_k)
+= \sum_{k=1}^\infty \mathbb{P}(|X_k| > k)
+= \sum_{k=1}^\infty \mathbb{P}(|X| > k) \le \mathbb{E}|X| < \infty.
+\]
+由 Borel--Cantelli 引理，$\mathbb{P}(X_k \neq Y_k\ \mathrm{i.o.}) = 0$，从而
+\[
+\frac{S_n - T_n}{n} \xrightarrow{\mathrm{a.s.}} 0.
+\]
+（注：若是二阶矩存在，则可用 $\tilde{Y}_k = X_k\mathbf{1}_{\{|X_k| \le \sqrt{k}\}}$ 截断。）
+
+以下只欠证 $\frac{T_n}{n} \xrightarrow{\mathbb{P}} \mathbb{E}X$。由 Chebyshev 不等式，
+\[
+\mathbb{P}\left(\left|\frac{T_n}{n} - \frac{\mathbb{E}T_n}{n}\right| > \varepsilon\right)
+\le \frac{\operatorname{Var}(T_n/n)}{\varepsilon^2}
+= \frac{\sum_{k=1}^n \operatorname{Var}(Y_k)}{n^2\varepsilon^2}
+\le \frac{\sum_{k=1}^n \mathbb{E}Y_k^2}{n^2\varepsilon^2}.
+\]
+因此欠证 $\frac{1}{n^2\varepsilon^2}\sum_{k=1}^n \mathbb{E}Y_k^2 \to 0$。对任意正整数 $N < n$，有
+\[
+\frac{1}{n^2\varepsilon^2}\sum_{k=1}^n \mathbb{E}[X^2\mathbf{1}_{\{|X| \le k\}}]
+\le \frac{1}{\varepsilon^2}\Biggl(
+\underbrace{\frac{1}{n^2}\sum_{k=1}^n \mathbb{E}[X^2\mathbf{1}_{\{|X| \le N\}}]}_{\to 0\ \text{as } n \to \infty}
++ \underbrace{\frac{1}{n^2}\sum_{k=N+1}^n \mathbb{E}[X^2\mathbf{1}_{\{N < |X| \le k\}}]}_{\text{\textcircled{\scriptsize 2}}}
+\Biggr),
+\]
+其中
+\begin{align*}
+\text{\textcircled{\scriptsize 2}}
+&\le \frac{1}{n^2}\sum_{k=N+1}^n \mathbb{E}\bigl[|X|\cdot k\cdot \mathbf{1}_{\{N < |X| \le k\}}\bigr] \\
+&\le \frac{1}{n^2}\sum_{k=N+1}^n \mathbb{E}\bigl[|X|\cdot n\cdot \mathbf{1}_{\{N < |X|\}}\bigr]
+\le \mathbb{E}\bigl[|X|\mathbf{1}_{\{N < |X|\}}\bigr].
+\end{align*}
+先令 $n \to \infty$，再令 $N \to \infty$，有 $\text{\textcircled{\scriptsize 2}} \to 0$。因此 $\mathbb{E}|X| < \infty \implies \frac{S_n}{n} \xrightarrow{\mathbb{P}} \mathbb{E}X$。
+\end{proof}
+
+\begin{theorem}[弱大数律的充要条件]
+进一步地，设 $X, X_1, \dots, X_n$ $\mathrm{i.i.d.}$，则
+\[
+\exists\, b_n,\ \frac{S_n}{n} - b_n \xrightarrow{\mathbb{P}} 0 \iff n\mathbb{P}(|X| > n) \to 0,
+\]
+此时可取 $b_n = \mathbb{E}\bigl[X\mathbf{1}_{\{|X| \le n\}}\bigr] + o(1)$。
+\end{theorem}
+
+\par\noindent\textbf{证明（充分性 $\Leftarrow$）：}令 $X_{nk} = X_k\mathbf{1}_{\{|X_k| \le n\}}$，$T_n = \sum_{k=1}^n X_{nk}$，$\mu_n = \mathbb{E}X_{nk}$。因此欠证 $\frac{S_n}{n} - \mu_n \xrightarrow{\mathbb{P}} 0$。
+\begin{align*}
+\mathbb{P}\left(\left|\frac{S_n}{n} - \mu_n\right| > \varepsilon\right)
+&\le \mathbb{P}\left(\left|\frac{T_n}{n} - \mu_n\right| > \varepsilon\right) + \mathbb{P}(S_n \neq T_n) \\
+&\le \mathbb{P}\left(\bigcup_{k=1}^n \{X_{nk} \neq X_k\}\right) + \mathbb{P}\left(\left|\frac{T_n}{n} - \mu_n\right| > \varepsilon\right) \\
+&\le \sum_{k=1}^n \mathbb{P}(|X_k| > n) + \frac{\operatorname{Var}(T_n/n)}{\varepsilon^2} \\
+&\overset{\mathrm{i.i.d.}}{\le} n\mathbb{P}(|X| > n) + \frac{\mathbb{E}X_{n1}^2}{n\varepsilon^2} \to 0 \qquad (n \to \infty).
+\end{align*}
+
+\par\noindent\textbf{必要性（$\Rightarrow$）：}须考虑对称化方法。先证以下对称化不等式。
+
+\begin{lemma}[对称化不等式]
+设 $X, X'$ $\mathrm{i.i.d.}$，$mX$ 为 $X$ 的中位数，则 $\forall x, a \in \mathbb{R}$，有
+\[
+\frac{1}{2}\mathbb{P}(X - mX \ge x) \le \mathbb{P}(X - X' \ge x),
+\]
+\[
+\frac{1}{2}\mathbb{P}(|X - mX| \ge x) \le \mathbb{P}(|X - X'| \ge x) \le 2\mathbb{P}\left(|X - a| \ge \frac{x}{2}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+由独立性与中位数的定义，
+\begin{align*}
+\mathbb{P}(X - X' \ge x)
+&\ge \mathbb{P}(X - mX \ge x,\ X' \le mX) \\
+&= \mathbb{P}(X - mX \ge x)\mathbb{P}(X' \le mX) \\
+&\ge \frac{1}{2}\mathbb{P}(X - mX \ge x).
+\end{align*}
+反向地，有
+\[
+\frac{1}{2}\mathbb{P}(X - mX \le -x) \le \mathbb{P}(X - X' \le -x),
+\]
+两式相加即得
+\begin{align*}
+\frac{1}{2}\mathbb{P}(|X - mX| \ge x)
+&\le \mathbb{P}(|X - X'| \ge x) \\
+&\le \mathbb{P}\left(|X - a| \ge \frac{x}{2}\right) + \mathbb{P}\left(|X' - a| \ge \frac{x}{2}\right) \\
+&\overset{X,X'\ \mathrm{i.i.d.}}{=} 2\mathbb{P}\left(|X - a| \ge \frac{x}{2}\right). \qedhere
+\end{align*}
+\end{proof}
+
+回到定理：
+
+先对对称的随机变量证明如下引理：
+
+\begin{lemma}
+设 $X_1, \dots, X_n$ 为独立、对称的随机变量，则 $S_n$ 对称，且
+\[
+\mathbb{P}(|S_n| > t) \ge \frac{1}{2}\mathbb{P}\left(\max_{1 \le j \le n} |X_j| > t\right).
+\]
+若 $X_i$ 还同分布，则
+\[
+\mathbb{P}(|S_n| > t) \ge \frac{1}{2}\bigl(1 - \exp\{-n\mathbb{P}(|X_1| > t)\}\bigr).
+\]
+\end{lemma}
+
+先设上述引理正确，继续完成弱大数律必要性的证明。设 $X', X_1', \dots, X_n'$ 为 $X, X_1, \dots, X_n$ 的独立复制，记
+\[
+{}^{\circ}S_n := \sum_{i=1}^n (X_i - X_i').
+\]
+由对称化不等式与上述引理，
+\begin{align*}
+2\mathbb{P}\left(\left|\frac{S_n}{n} - b_n\right| > \varepsilon\right)
+&= 2\mathbb{P}(|S_n - nb_n| > n\varepsilon) \\
+&\ge \mathbb{P}(|{}^{\circ}S_n| > 2n\varepsilon) \\
+&\ge \frac{1}{2}\bigl(1 - \exp\{-n\mathbb{P}(|X - X'| > 2n\varepsilon)\}\bigr) \\
+&\ge \frac{1}{2}\left(1 - \exp\left\{-\frac{1}{2}n\mathbb{P}(|X| > 2n\varepsilon + |mX|)\right\}\right).
+\end{align*}
+因左边 $\mathrm{LHS} \to 0$，故
+\[
+n\mathbb{P}(|X| > 2n\varepsilon + |mX|) \to 0 \iff n\mathbb{P}(|X| > n) \to 0.
+\]
+
+余下只用再证上述引理：
+\begin{proof}[引理的证明]
+令
+\[
+L = \inf\left\{i : |X_i| = \max_{1 \le j \le n} |X_j|\right\}, \qquad
+M = X_L, \qquad T = S_n - X_L.
+\]
+由独立性与对称性可知 $(M, T)$ 对称（具体地，$(M, T) \overset{d}{=} (M, -T)$ 且 $(M, T) \overset{d}{=} (-M, -T)$），于是
+\begin{align*}
+\mathbb{P}(M > t)
+&\le \mathbb{P}(M > t,\ T \ge 0) + \mathbb{P}(M > t,\ T \le 0) \\
+&= 2\mathbb{P}(M > t,\ T \ge 0) \\
+&\le 2\mathbb{P}(M + T > t) \\
+&= 2\mathbb{P}(S_n > t) = \mathbb{P}(|S_n| > t).
+\end{align*}
+（注意到 $\mathbb{P}(|M| > t) = 2\mathbb{P}(M > t)$，即得 $\mathbb{P}(|S_n| > t) \ge \frac{1}{2}\mathbb{P}\bigl(\max_{1 \le j \le n} |X_j| > t\bigr)$。）
+
+若还有同分布，则
+\begin{align*}
+\mathbb{P}\left(\max_{1 \le j \le n} |X_j| > t\right)
+&= 1 - \mathbb{P}\left(\max_{1 \le j \le n} |X_j| \le t\right) \\
+&= 1 - \mathbb{P}(|X_j| \le t,\ 1 \le j \le n) \\
+&= 1 - \mathbb{P}(|X_1| \le t)^n \\
+&= 1 - \bigl(1 - \mathbb{P}(|X_1| > t)\bigr)^n
+\ge 1 - \exp\{-n\mathbb{P}(|X_1| > t)\}. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{对称化的例题（先对称化，再条件概率！）：}
+
+\begin{example}
+设 $e_1, \dots, e_n$ $\mathrm{i.i.d.}$，$\mathbb{E}e_i = 0$，$h_1, \dots, h_n \in \mathbb{R}$，则
+\[
+\mathbb{E}\left|\sum_{i=1}^n h_i e_i\right| \le 2\mathbb{E}\left|\sum_{i=1}^n |h_i| e_i\right|.
+\]
+\end{example}
+
+\begin{proof}
+若 $e_i$ 对称，则 $e_i h_i \overset{d}{=} e_i |h_i|$，从而对对称随机变量 $e_i$ 结论直接成立。
+
+一般情形下，取 $e_i'$ $\mathrm{i.i.d.}$ 且与 $e_i$ 独立，则 $e_i' - e_i \overset{d}{=} e_i - e_i'$（对称）。利用 $\mathbb{E}[e_i' \mid e_1, \dots, e_n] = 0$ 及条件 Jensen 不等式，有\footnote{注：原笔记此处笔误将 $\mathbb{E}\bigl|\sum_{i=1}^n \cdots\bigr|$ 写作 $\bigl|\mathbb{E}\sum_{i=1}^n \cdots\bigr|$，此处按条件 Jensen 不等式修正。}
+\begin{align*}
+\mathbb{E}\left|\sum_{i=1}^n h_i e_i\right|
+&= \mathbb{E}\left|\sum_{i=1}^n h_i\bigl(e_i - \mathbb{E}[e_i' \mid e_1, \dots, e_n]\bigr)\right| \\
+&= \mathbb{E}\left|\mathbb{E}\left[\sum_{i=1}^n h_i(e_i - e_i') \,\middle|\, e_1, \dots, e_n\right]\right| \\
+&\le \mathbb{E}\left|\sum_{i=1}^n h_i(e_i - e_i')\right| \\
+&= \mathbb{E}\left|\sum_{i=1}^n |h_i|(e_i - e_i')\right| \\
+&\le 2\mathbb{E}\left|\sum_{i=1}^n |h_i| e_i\right|. \qedhere
+\end{align*}
+\end{proof}
+
+又进一步有：
+
+\begin{theorem}[Feller]
+设 $X_n$ 独立，$b_n \uparrow \infty$，若
+\begin{enumerate}[label=(\arabic*)]
+    \item $\sum_{i=1}^n \mathbb{P}(|X_i| > b_n) \to 0$；
+    \item $\frac{1}{b_n^2}\sum_{i=1}^n \mathbb{E}\bigl[X_i^2\mathbf{1}_{\{|X_i| \le b_n\}}\bigr] \to 0$，
+\end{enumerate}
+记 $a_n = \sum_{i=1}^n \mathbb{E}\bigl[X_i\mathbf{1}_{\{|X_i| \le b_n\}}\bigr]$，则有
+\[
+\frac{S_n - a_n}{b_n} \xrightarrow{\mathbb{P}} 0.
+\]
+（注：必要性也对。）
+\end{theorem}
+
+\begin{proof}
+令 $X_{ni} = X_i\mathbf{1}_{\{|X_i| \le b_n\}}$，$T_n = \sum_{i=1}^n X_{ni}$，则
+\begin{align*}
+\mathbb{P}\left(\left|\frac{S_n - a_n}{b_n}\right| > \varepsilon\right)
+&\le \underbrace{\mathbb{P}(S_n \neq T_n)}_{\to 0} + \mathbb{P}\left(\left|\frac{T_n - a_n}{b_n}\right| > \varepsilon\right) \\
+&\le \mathbb{P}(S_n \neq T_n) + \frac{\operatorname{Var}(T_n)}{\varepsilon^2 b_n^2} \\
+&\le \mathbb{P}(S_n \neq T_n) + \frac{1}{\varepsilon^2}\,\frac{1}{b_n^2}\sum_{i=1}^n \mathbb{E}\bigl[X_i^2\mathbf{1}_{\{|X_i| \le b_n\}}\bigr] \to 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}[三角阵列情形]
+对三角阵列
+\[
+\begin{matrix}
+X_{11}, & \dots, & X_{1,k_1} \\
+\vdots & & \vdots \\
+X_{n1}, & \dots, & X_{n,k_n}
+\end{matrix}
+\qquad \text{（各行独立），}
+\]
+若
+\begin{enumerate}[label=(\arabic*)]
+    \item $\sum_{k=1}^{k_n} \mathbb{P}(|X_{nk}| > b_n) \to 0$；
+    \item $\frac{1}{b_n^2}\sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{nk}^2\mathbf{1}_{\{|X_{nk}| \le b_n\}}\bigr] \to 0$，
+\end{enumerate}
+则
+\[
+\frac{\sum_{k=1}^{k_n} X_{nk} - \sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{nk}\mathbf{1}_{\{|X_{nk}| \le b_n\}}\bigr]}{b_n} \xrightarrow{\mathbb{P}} 0.
+\]
+\end{corollary}
+
+\subsection{强大数定律}
+
+\begin{proposition}
+设 $X_1, X_2, \dots$ $\mathrm{i.i.d.}$，若 $\mathbb{E}|X_1| = \infty$，则 $\mathbb{P}(|X_n| \ge n\ \mathrm{i.o.}) = 1$；记 $S_n = X_1 + \dots + X_n$，则
+\[
+\mathbb{P}\left(\lim_{n\to\infty}\frac{S_n}{n} \text{ 存在且} \in (-\infty, \infty)\right) = 0.
+\]
+\end{proposition}
+
+\begin{proof}
+由于
+\[
+\infty = \mathbb{E}|X_1| = \int_0^\infty \mathbb{P}(|X_1| > x)\dd x \le \sum_{n=0}^\infty \mathbb{P}(|X_1| > n),
+\]
+由第二 Borel--Cantelli 引理，有 $\mathbb{P}(|X_n| \ge n\ \mathrm{i.o.}) = 1$。注意到
+\[
+\frac{S_n}{n} - \frac{S_{n+1}}{n+1} = \frac{S_n}{(n+1)n} - \frac{X_{n+1}}{n+1}.
+\]
+令 $C = \left\{\omega : \lim_{n\to\infty}\frac{S_n}{n} \text{ 存在且} \in (-\infty, \infty)\right\}$。在 $C$ 上，$\frac{S_n}{n(n+1)} \to 0$，因此在 $C \cap \{|X_n| \ge n\ \mathrm{i.o.}\}$ 上有
+\[
+\left|\frac{S_n}{n} - \frac{S_{n+1}}{n+1}\right| > \frac{2}{3} \quad \mathrm{i.o.},
+\]
+这与 $\omega \in C$ 矛盾。因此该交集为空集，从而 $\mathbb{P}(C) = 0$。
+\end{proof}
+
+以上也表明，若 $\frac{S_n}{n}$ $\mathrm{a.s.}$ 收敛（有限极限存在），必须有一阶矩收敛。
+
+\begin{lemma}[推广的 Borel--Cantelli 引理]
+设 $A_1, A_2, \dots$ 两两独立，$\sum_{n=1}^\infty \mathbb{P}(A_n) = \infty$，则当 $n \to \infty$ 时，
+\[
+\frac{\sum_{k=1}^n \mathbf{1}_{A_k}}{\sum_{k=1}^n \mathbb{P}(A_k)} \xrightarrow{\mathrm{a.s.}} 1.
+\]
+从而第二 Borel--Cantelli 引理只须两两独立。
+\end{lemma}
+
+\begin{proof}
+记 $S_n = \sum_{k=1}^n \mathbf{1}_{A_k}$，$\mathbb{E}S_n = \sum_{k=1}^n \mathbb{P}(A_k)$。尝试子列方法：令 $n_k = \inf\{n : \mathbb{E}S_n \ge k^2\}$，则 $k^2 \le \mathbb{E}S_{n_k} \le k^2 + 1$。由两两独立性知 $\operatorname{Var}(S_{n_k}) \le \mathbb{E}S_{n_k}$，故
+\[
+\sum_{k=1}^\infty \mathbb{P}\left(\left|\frac{S_{n_k} - \mathbb{E}S_{n_k}}{\mathbb{E}S_{n_k}}\right| > \varepsilon\right)
+\le \sum_{k=1}^\infty \frac{1}{\varepsilon^2\mathbb{E}S_{n_k}}
+\le \sum_{k=1}^\infty \frac{1}{\varepsilon^2 k^2} < \infty.
+\]
+由 Borel--Cantelli 引理，$\frac{S_{n_k}}{\mathbb{E}S_{n_k}} \to 1\ \mathrm{a.s.}$。对任意 $n_k \le n < n_{k+1}$，有
+\[
+\underbrace{\frac{\mathbb{E}S_{n_k}}{\mathbb{E}S_{n_{k+1}}}}_{\to 1}\cdot\frac{S_{n_k}}{\mathbb{E}S_{n_k}}
+\le \frac{S_n}{\mathbb{E}S_n}
+\le \frac{S_{n_{k+1}}}{\mathbb{E}S_{n_k}}
+= \frac{S_{n_{k+1}}}{\mathbb{E}S_{n_{k+1}}}\cdot\underbrace{\frac{\mathbb{E}S_{n_{k+1}}}{\mathbb{E}S_{n_k}}}_{\to 1}.
+\]
+因此 $\frac{S_n}{\mathbb{E}S_n} \xrightarrow{\mathrm{a.s.}} 1$。
+\end{proof}
+
+一般地，可能须要截断，使二阶矩存在。下面证明强大数律：
+
+\begin{theorem}[强大数律]
+设 $X, X_1, \dots, X_n, \dots$ $\mathrm{i.i.d.}$，若 $\mathbb{E}|X| < \infty$，则
+\[
+\frac{S_n}{n} \xrightarrow{\mathrm{a.s.}} \mathbb{E}X.
+\]
+\end{theorem}
+
+\begin{proof}
+只用证 $X_n$ 非负的情形（否则拆成正、负部）。令 $Y_k = X_k\mathbf{1}_{\{|X_k| \le k\}}$，则
+\[
+\mathbb{P}(X_k \neq Y_k) = \mathbb{P}(|X_k| > k) = \mathbb{P}(|X| > k)
+\implies \sum_{k=1}^\infty \mathbb{P}(X_k \neq Y_k) = \sum_{k=1}^\infty \mathbb{P}(|X| > k) \le \mathbb{E}|X| < \infty.
+\]
+由第一 Borel--Cantelli 引理知 $\mathbb{P}(X_k \neq Y_k\ \mathrm{i.o.}) = 0$。令 $T_n = \sum_{k=1}^n Y_k$，从而 $\frac{S_n - T_n}{n} \xrightarrow{\mathrm{a.s.}} 0$。余下欠证
+\[
+\frac{T_n - \mathbb{E}T_n}{n} \to 0 \quad \mathrm{a.s.}
+\]
+
+采用子列方法（为了凑出二阶矩）：对固定的 $\alpha > 1$，令 $n_k = [\alpha^k]$。对任意 $\varepsilon > 0$，
+\begin{align*}
+\sum_{k=1}^\infty \mathbb{P}\left(\left|\frac{T_{n_k} - \mathbb{E}T_{n_k}}{n_k}\right| > \varepsilon\right)
+&\le \sum_{k=1}^\infty \frac{\operatorname{Var}(T_{n_k})}{\varepsilon^2 n_k^2}
+= \sum_{k=1}^\infty \sum_{i=1}^{n_k} \frac{\operatorname{Var}(X_i\mathbf{1}_{\{|X_i| \le i\}})}{\varepsilon^2 n_k^2} \\
+&\le \sum_{k=1}^\infty \sum_{i=1}^{n_k} \frac{\mathbb{E}[X^2\mathbf{1}_{\{|X| \le i\}}]}{n_k^2\varepsilon^2} \\
+&\overset{\text{Tonelli 引理}}{=} \frac{1}{\varepsilon^2}\sum_{i=1}^\infty \mathbb{E}[X^2\mathbf{1}_{\{|X| \le i\}}]\sum_{\{k : n_k \ge i\}} \frac{1}{n_k^2}.
+\end{align*}
+记 $k_0 := \inf\{k : n_k \ge i\}$，则
+\[
+\sum_{\{k : n_k \ge i\}} \frac{1}{[\alpha^k]^2}
+= \sum_{k=k_0}^\infty \frac{1}{[\alpha^k]^2}
+\le \sum_{k=k_0}^\infty \frac{1}{(\alpha^k/2)^2}
+\lesssim \alpha^{-2k_0} \lesssim \frac{1}{i^2}.
+\]
+因此（原笔记中此处以 $\{|X| < i\}$ 记截断，与 $\{|X| \le i\}$ 仅差至多一项 $\mathbb{P}(|X| \in \mathbb{N}_+) \le 1$，不影响敛散性），
+\begin{align*}
+\text{原式}
+&\lesssim \sum_{i=1}^\infty \mathbb{E}\bigl[X^2\mathbf{1}_{\{|X| < i\}}\bigr]\frac{1}{i^2} \\
+&= \mathbb{E}\left[X^2\sum_{i=1}^\infty \frac{1}{i^2}\mathbf{1}_{\{|X| < i\}}\right] \\
+&= \mathbb{E}\left[X^2\sum_{i=[|X|]+1}^\infty \frac{1}{i^2}\right] \\
+&\lesssim \mathbb{E}\left[X^2\cdot\frac{1}{|X|}\right] = \mathbb{E}|X| < \infty.
+\end{align*}
+由 Borel--Cantelli 引理，
+\[
+\frac{T_{n_k} - \mathbb{E}T_{n_k}}{n_k} \xrightarrow{\mathrm{a.s.}} 0
+\implies \frac{T_{n_k}}{n_k} \xrightarrow{\mathrm{a.s.}} \mathbb{E}X.
+\]
+对任意 $n$，$\exists!\, k$ 使得 $n_k \le n < n_{k+1}$，利用 $T_n$ 的单调性有
+\[
+\underbrace{\frac{T_{n_k}}{n_k}\cdot\frac{n_k}{n_{k+1}}}_{\to\ \frac{1}{\alpha}\mathbb{E}X}
+\le \frac{T_n}{n}
+\le \frac{T_{n_{k+1}}}{n_k}
+= \underbrace{\frac{T_{n_{k+1}}}{n_{k+1}}\cdot\frac{n_{k+1}}{n_k}}_{\to\ \alpha\mathbb{E}X}.
+\]
+令 $\alpha \to 1^+$，有
+\[
+\mathbb{E}X \le \liminf_{n\to\infty}\frac{T_n}{n} \le \limsup_{n\to\infty}\frac{T_n}{n} \le \mathbb{E}X \quad \mathrm{a.s.}
+\]
+于是 $\frac{T_n}{n} \xrightarrow{\mathrm{a.s.}} \mathbb{E}X$，进而 $\frac{S_n}{n} \xrightarrow{\mathrm{a.s.}} \mathbb{E}X$。
+\end{proof}
+
+\begin{remark}
+一阶矩存在时，一般作如上截尾；若二阶矩存在，则可作 $Z_k = X_k\mathbf{1}_{\{|X_k| \le \sqrt{k}\}}$；更弱的条件，只能用各种极大值不等式。
+\end{remark}
+
+\begin{corollary}
+设 $X, X_1, \dots, X_n, \dots$ $\mathrm{i.i.d.}$，则：
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $\underbrace{\mathbb{E}X_1^+ = \infty > \mathbb{E}X_1^-}_{\text{拟可积}}$，则 $\frac{S_n}{n} \xrightarrow{\mathrm{a.s.}} \infty$；
+    \item 若 $\mathbb{E}|X| = \infty$，则 $\limsup_{n\to\infty}\frac{|S_n|}{n} = +\infty\ \mathrm{a.s.}$
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 作截断：固定 $M > 0$，令 $X_i^M := X_i \wedge M$，则 $X_i^M$ $\mathrm{i.i.d.}$ 且 $\mathbb{E}|X_i^M| < \infty$。由强大数律，
+\[
+\frac{S_n^M}{n} \xrightarrow{\mathrm{a.s.}} \mathbb{E}X_1^M.
+\]
+由 $X_i \ge X_i^M$，故 $\mathbb{E}X_1^M \le \liminf_{n\to\infty}\frac{S_n}{n}$。由单调收敛定理，$\mathbb{E}X_1^{M+} \nearrow \mathbb{E}X_1^+ = \infty$，故
+\[
+\mathbb{E}X_1^M = \mathbb{E}X_1^{M+} - \mathbb{E}X_1^{M-} \nearrow \infty.
+\]
+因此 $\liminf_{n\to\infty}\frac{S_n}{n} \ge \infty$，证毕。
+
+(2) 先证明：$\forall A > 0$，$\mathbb{P}(|X_n| > An\ \mathrm{i.o.}) = 1$。这是因为
+\begin{align*}
+\mathbb{E}|X| = \infty
+&\implies \mathbb{E}\left|\frac{X}{A}\right| = \infty \\
+&\implies \sum_{n=1}^\infty \mathbb{P}\left(\left|\frac{X}{A}\right| > n\right) = \infty \\
+&\implies \sum_{n=1}^\infty \mathbb{P}(|X_n| > An) = \infty \\
+&\overset{\text{第二 B--C 引理}}{\Longrightarrow} \mathbb{P}(|X_n| > An\ \mathrm{i.o.}) = 1, \qquad \forall A > 0.
+\end{align*}
+而 $|X_n| > An \iff |S_n - S_{n-1}| > An \implies |S_n| > \frac{An}{2} \text{ 或 } |S_{n-1}| > \frac{An}{2} > \frac{A(n-1)}{2}$，从而
+\[
+\{|X_n| > An\ \mathrm{i.o.}\} \subseteq \left\{|S_n| > \frac{An}{2}\ \mathrm{i.o.}\right\}
+\implies \mathbb{P}\left(|S_n| > \frac{An}{2}\ \mathrm{i.o.}\right) = 1.
+\]
+因此 $\forall A > 0$，$\limsup_{n\to\infty}\frac{|S_n|}{n} \ge \frac{A}{2}\ \mathrm{a.s.}$，故 $\limsup_{n\to\infty}\frac{|S_n|}{n} = \infty\ \mathrm{a.s.}$
+\end{proof}
+
+\begin{theorem}[Glivenko--Cantelli 引理]
+设 $X_1, \dots, X_n$ $\mathrm{i.i.d.} \sim F$，经验分布函数 $F_n(x) = \frac{1}{n}\sum_{k=1}^n \mathbf{1}_{\{X_k \le x\}}$，则
+\[
+\sup_x |F_n(x) - F(x)| \xrightarrow{\mathrm{a.s.}} 0.
+\]
+\end{theorem}
+
+\begin{proof}
+思路：希望找一列点，先对这列点证明，再由 $F$ 的单调性证出“$\sup$”（一致性）。
+
+对任意 $\varepsilon > 0$，取一列分点 $x_0, x_1, \dots, x_{m+1}$，满足
+\[
+-\infty := x_0 < x_1 < \dots < x_m < x_{m+1} := +\infty,
+\qquad \text{s.t. } |F(x_{i+1}) - F(x_i)| < \varepsilon
+\]
+（注：若 $F$ 存在跳跃点，则取左极限 $F(x_{i+1}-) - F(x_i) < \varepsilon$ 同理）。由强大数律，$\exists\, \Omega_0$ 满足 $\mathbb{P}(\Omega_0) = 1$，使得当 $\omega \in \Omega_0$ 时，$\forall i$ 都有 $F_n(x_i)(\omega) \to F(x_i)$。因此 $\exists\, n_0 = n_0(\omega)$，使得当 $n \ge n_0$ 时，对所有 $i$ 有 $|F_n(x_i)(\omega) - F(x_i)| < \varepsilon$。
+
+对任意 $x \in \mathbb{R}$，$\exists!\, i_0$ 使 $x \in [x_{i_0}, x_{i_0+1})$，则
+\begin{align*}
+F_n(x)(\omega) - F(x)
+&\le F_n(x_{i_0+1})(\omega) - F(x_{i_0}) \\
+&= F_n(x_{i_0+1})(\omega) - F(x_{i_0+1}) + F(x_{i_0+1}) - F(x_{i_0}) \\
+&< \varepsilon + \varepsilon = 2\varepsilon.
+\end{align*}
+同样地，
+\[
+F_n(x)(\omega) - F(x) \ge F_n(x_{i_0})(\omega) - F(x_{i_0+1}) > -2\varepsilon.
+\]
+因此 $\sup_x |F_n(x)(\omega) - F(x)| \le 2\varepsilon$。令 $\varepsilon \to 0^+$，即了。
+\end{proof}
+
+\subsection{三级数定理}
+
+\begin{definition}
+称级数 $\sum_{k=1}^\infty X_k$ $\mathrm{a.s.}$ 收敛，是指
+\[
+\exists\, \Omega_0,\ \mathbb{P}(\Omega_0) = 1,\ \text{s.t. } \forall \omega \in \Omega_0,\ \sum_{k=1}^\infty X_k(\omega)\text{ 收敛}
+\iff \exists\, S,\ \text{s.t. } S_n = \sum_{k=1}^n X_k \to S \quad \mathrm{a.s.}
+\]
+\end{definition}
+
+\begin{theorem}[Kolmogorov 0--1 律]
+设 $X_1, \dots, X_n, \dots$ 独立，记 $\mathcal{G}_n := \sigma\{X_m : m \ge n\}$，$\mathcal{G} := \bigcap_{n=1}^\infty \mathcal{G}_n$ 为尾 $\sigma$-代数，则 $\forall A \in \mathcal{G}$，有 $\mathbb{P}(A) = 0$ 或 $1$。
+\end{theorem}
+
+\begin{proof}
+对任意 $n$，$X_1, \dots, X_n$ 与 $\mathcal{G}_{n+1}$ 独立，从而与 $\mathcal{G}$ 独立。于是 $\sigma(X_1, X_2, \dots)$ 与 $\mathcal{G}$ 独立，进而 $\mathcal{G}$ 与 $\mathcal{G}$ 独立，故任意 $A \in \mathcal{G}$ 与 $A$ 自身独立，即 $\mathbb{P}(A) = \mathbb{P}(A)^2$，从而 $\mathbb{P}(A) = 0$ 或 $1$。
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\arabic*)]
+    \item $\left\{\sum_{k=1}^\infty X_k \text{ converges}\right\}$ 为尾事件，故 $\mathbb{P}\left(\sum_{k=1}^\infty X_k \text{ converges}\right) = 0$ 或 $1$。因此级数要么 $\mathrm{a.s.}$ 收敛，要么 $\mathrm{a.s.}$ 发散。
+    \item $\left\{\limsup_{n\to\infty}\frac{S_n}{n} = c\right\}$ 为尾事件。
+    \item $\left\{\limsup_{n\to\infty} S_n = c\right\}$ 不是尾事件。
+\end{enumerate}
+\end{remark}
+
+\begin{theorem}[Kolmogorov 极大不等式]
+设 $X_1, \dots, X_n$ 独立，$\mathbb{E}X_i = 0$，$\operatorname{Var} X_i < \infty$，则
+\[
+\mathbb{P}\left(\max_{1 \le k \le n} |S_k| \ge \varepsilon\right)
+\le \frac{1}{\varepsilon^2}\operatorname{Var}(S_n)
+= \frac{1}{\varepsilon^2}\sum_{k=1}^n \mathbb{E}X_k^2.
+\]
+进一步地，若 $|X_k| \le c < \infty$，则有下界
+\[
+\mathbb{P}\left(\max_{1 \le k \le n} |S_k| \ge \varepsilon\right)
+\ge 1 - \frac{(\varepsilon + c)^2}{\sum_{k=1}^n \mathbb{E}X_k^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+令停时 $T = \inf\{m : |S_m| \ge \varepsilon\}$，则
+\begin{align*}
+\mathbb{P}\left(\max_{1 \le k \le n} |S_k| \ge \varepsilon\right)
+&= \mathbb{P}(T \le n) = \sum_{k=1}^n \mathbb{P}(T = k) \\
+&\le \sum_{k=1}^n \mathbb{E}\left[\frac{S_k^2\mathbf{1}_{\{T = k\}}}{\varepsilon^2}\right] \\
+&\overset{\text{欠证}}{\le} \frac{1}{\varepsilon^2}\sum_{k=1}^n \mathbb{E}\bigl[S_n^2\mathbf{1}_{\{T = k\}}\bigr]
+= \frac{\mathbb{E}[S_n^2\mathbf{1}_{\{T \le n\}}]}{\varepsilon^2}
+\le \frac{\mathbb{E}S_n^2}{\varepsilon^2}.
+\end{align*}
+
+检验上述欠证的一步（check）：
+\begin{align*}
+\mathbb{E}\bigl[S_n^2\mathbf{1}_{\{T = k\}}\bigr]
+&= \mathbb{E}\bigl[(S_k + (S_n - S_k))^2\mathbf{1}_{\{T = k\}}\bigr] \\
+&= \mathbb{E}\bigl[S_k^2\mathbf{1}_{\{T = k\}}\bigr]
++ \mathbb{E}\bigl[(S_n - S_k)^2\mathbf{1}_{\{T = k\}}\bigr]
++ 2\mathbb{E}\bigl[\underbrace{S_k\mathbf{1}_{\{T = k\}}\cdot(S_n - S_k)}_{\text{二者独立},\ \mathbb{E}(S_n - S_k) = 0}\bigr] \\
+&\ge \mathbb{E}\bigl[S_k^2\mathbf{1}_{\{T = k\}}\bigr].
+\end{align*}
+因此上界得证。
+
+对下界，将上述等式对 $k = 1, \dots, n$ 求和（在 $\{T = k\}$ 上有 $|S_k| = |S_{k-1} + X_k| \le \varepsilon + c$，且 $(S_n - S_k)^2$ 与 $\{T = k\}$ 独立）：
+\begin{align*}
+\mathbb{E}\bigl[S_n^2\mathbf{1}_{\{T \le n\}}\bigr]
+&= \sum_{k=1}^n \mathbb{E}\bigl[S_k^2\mathbf{1}_{\{T = k\}}\bigr]
++ \sum_{k=1}^n \mathbb{E}\bigl[(S_n - S_k)^2\mathbf{1}_{\{T = k\}}\bigr] \\
+&\le (\varepsilon + c)^2\mathbb{P}(T \le n) + \sum_{k=1}^n \mathbb{E}\bigl[(S_n - S_k)^2\bigr]\mathbb{P}(T = k) \\
+&\le \bigl((\varepsilon + c)^2 + \mathbb{E}S_n^2\bigr)\mathbb{P}(T \le n).
+\end{align*}
+另一方面，
+\begin{align*}
+\mathbb{E}\bigl[S_n^2\mathbf{1}_{\{T \le n\}}\bigr]
+&= \mathbb{E}S_n^2 - \mathbb{E}\bigl[S_n^2\mathbf{1}_{\{T > n\}}\bigr] \\
+&\ge \mathbb{E}S_n^2 - \varepsilon^2\mathbb{P}(T > n) \\
+&= \mathbb{E}S_n^2 - \varepsilon^2 + \varepsilon^2\mathbb{P}(T \le n).
+\end{align*}
+联立两式即得
+\[
+\mathbb{P}(T \le n)
+\ge \frac{\mathbb{E}S_n^2 - \varepsilon^2}{(\varepsilon + c)^2 + \mathbb{E}S_n^2 - \varepsilon^2}
+= 1 - \frac{(\varepsilon + c)^2}{(\varepsilon + c)^2 + \mathbb{E}S_n^2 - \varepsilon^2}
+\ge 1 - \frac{(\varepsilon + c)^2}{\mathbb{E}S_n^2}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+用停时做，极大不等式较精细。
+\end{remark}
+
+\begin{theorem}
+设 $X_1, X_2, \dots, X_n, \dots$ 独立，$\mathbb{E}X_k = 0$，且 $\sum_{k=1}^\infty \mathbb{E}X_k^2 < \infty$，则 $\sum_{n=1}^\infty X_n(\omega)$ $\mathrm{a.s.}$ 收敛。
+\end{theorem}
+
+\begin{proof}
+只用证 $\max_{k \ge n} |S_k - S_n| \xrightarrow{\mathbb{P}} 0$（由单调性即得 $\mathrm{a.s.}$ 收敛到 $0$）。对任意 $m \in \mathbb{Z}_+$，由 Kolmogorov 极大不等式，
+\[
+\mathbb{P}\left(\max_{n \le k \le m} |S_k - S_n| \ge \varepsilon\right)
+\le \frac{\sum_{k=n+1}^m \mathbb{E}X_k^2}{\varepsilon^2}.
+\]
+令 $m \to \infty$，由单调收敛定理，
+\[
+\mathbb{P}\left(\max_{k \ge n} |S_k - S_n| \ge \varepsilon\right)
+\le \frac{1}{\varepsilon^2}\sum_{k=n+1}^\infty \mathbb{E}X_k^2.
+\]
+令 $n \to \infty$，右边 $\to 0$，因此 $\max_{k \ge n} |S_k - S_n| \xrightarrow{\mathrm{a.s.}} 0$，故 $\{S_n\}$ $\mathrm{a.s.}$ 为柯西列，级数 $\mathrm{a.s.}$ 收敛。
+\end{proof}
+
+\begin{theorem}[弱化的三级数定理]
+设 $\{X_n\}$ 独立，$\exists\, c > 0$ 使 $|X_n| \le c\ \mathrm{a.s.}$
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $\mathbb{E}X_n = 0$ 且 $\sum_{n=1}^\infty \operatorname{Var}(X_n) = \infty$，则 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 发散。
+    \item 若 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，则 $\sum_{n=1}^\infty \mathbb{E}X_n$ 与 $\sum_{n=1}^\infty \operatorname{Var} X_n$ 均收敛。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由 Kolmogorov 极大不等式的下界，
+\[
+\mathbb{P}\left(\sup_{1 \le k \le m} |S_{n+k} - S_n| \ge \varepsilon\right)
+\ge 1 - \frac{(\varepsilon + c)^2}{\mathbb{E}(S_{n+m} - S_n)^2} \xrightarrow{m \to \infty} 1.
+\]
+因此 $\{S_n\}$ 不是柯西列 $\mathrm{a.s.}$，故 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 发散。
+
+(2) 若 $\mathbb{E}X_n = 0$，则 $\sum_{n=1}^\infty \mathbb{E}X_n = 0$，且必有 $\sum_{n=1}^\infty \operatorname{Var} X_n < \infty$（否则由 (1) 知 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 发散）。
+
+若 $\mathbb{E}X_n \neq 0$，取 $X_n$ 的独立复制 $X_n'$，作对称化 $\tilde{X}_n = X_n - X_n'$，则 $|\tilde{X}_n| \le 2c$，$\mathbb{E}\tilde{X}_n = 0$，且 $\sum_{n=1}^\infty \tilde{X}_n$ $\mathrm{a.s.}$ 收敛。由前述情形可得
+\[
+\sum_{n=1}^\infty \operatorname{Var}\tilde{X}_n = 2\sum_{n=1}^\infty \operatorname{Var}(X_n) < \infty.
+\]
+从而 $\sum_{n=1}^\infty (X_n - \mathbb{E}X_n)$ $\mathrm{a.s.}$ 收敛；又 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，相减即得 $\sum_{n=1}^\infty \mathbb{E}X_n$ 收敛。
+\end{proof}
+
+\begin{theorem}[Kolmogorov 三级数定理]
+设 $\{X_n\}$ 独立，则 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，当且仅当 $\forall c > 0$（或 $\exists\, c > 0$）以下三条件成立：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\sum_{n=1}^\infty \mathbb{P}(|X_n| > c) < \infty$；
+    \item $\sum_{n=1}^\infty \mathbb{E}\bigl[X_n\mathbf{1}_{\{|X_n| \le c\}}\bigr]$ 收敛；
+    \item $\sum_{n=1}^\infty \operatorname{Var}\bigl[X_n\mathbf{1}_{\{|X_n| \le c\}}\bigr] < \infty$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\Rightarrow$：若 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，则 $X_n \to 0\ \mathrm{a.s.}$，因此 $\forall c > 0$，由第二 Borel--Cantelli 引理有 $\sum_{n=1}^\infty \mathbb{P}(|X_n| > c) < \infty$。令 $Y_n = X_n\mathbf{1}_{\{|X_n| \le c\}}$，则
+\[
+\sum_{n=1}^\infty \mathbb{P}(X_n \neq Y_n) = \sum_{n=1}^\infty \mathbb{P}(|X_n| > c) < \infty,
+\]
+故 $\mathbb{P}(X_n \neq Y_n\ \mathrm{i.o.}) = 0$，从而 $\sum_{n=1}^\infty Y_n$ $\mathrm{a.s.}$ 收敛。由弱化的三级数定理知 (2)、(3) 收敛。
+
+$\Leftarrow$：若 (1)--(3) 收敛，仍记 $Y_n = X_n\mathbf{1}_{\{|X_n| \le c\}}$。由 $\sum_{n=1}^\infty \operatorname{Var}(Y_n) < \infty$ 知 $\sum_{n=1}^\infty (Y_n - \mathbb{E}Y_n)$ $\mathrm{a.s.}$ 收敛。又 $\sum_{n=1}^\infty \mathbb{E}Y_n$ 收敛，故 $\sum_{n=1}^\infty Y_n$ $\mathrm{a.s.}$ 收敛。再由
+\[
+\sum_{n=1}^\infty \mathbb{P}(|X_n| > c) = \sum_{n=1}^\infty \mathbb{P}(X_n \neq Y_n) < \infty,
+\]
+可知 $\mathbb{P}(X_n \neq Y_n\ \mathrm{i.o.}) = 0$，因此 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛。
+\end{proof}
+
+\begin{remark}
+为证 $\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛：
+\begin{enumerate}[label=(\arabic*)]
+    \item （一级数定理）若 $\mathbb{E}X_n = 0$，$\sum_{n=1}^\infty \operatorname{Var} X_n < \infty \implies \sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛；
+    \item （二级数定理）若 $\mathbb{E}X_n \neq 0$，且 $\begin{cases} \sum_{n=1}^\infty \operatorname{Var} X_n < \infty, \\ \sum_{n=1}^\infty \mathbb{E}X_n \text{ 收敛}, \end{cases} \implies \sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛；
+    \item （三级数定理）否则使用三级数定理。
+\end{enumerate}
+\end{remark}
+
+下面希望用三级数定理导出强大数律，为此我们先证明一个引理：
+
+\begin{lemma}[Kronecker]
+设 $b_n \uparrow \infty$，$\sum_{n=1}^\infty \frac{x_n}{b_n}$ 收敛，则
+\[
+\frac{1}{b_n}\sum_{k=1}^n x_k \to 0 \qquad (n \to \infty).
+\]
+\end{lemma}
+
+\begin{proof}
+令 $a_n = \sum_{k=1}^n \frac{x_k}{b_k}$（并记 $a_0 = 0$），则 $\exists\, a \in \mathbb{R}$ 使 $a_n \to a$。因 $\frac{x_k}{b_k} = a_k - a_{k-1}$，由 Abel 求和得
+\begin{align*}
+\frac{1}{b_n}\sum_{k=1}^n x_k
+&= \frac{1}{b_n}\sum_{k=1}^n b_k(a_k - a_{k-1}) \\
+&= a_n - \frac{1}{b_n}\sum_{k=2}^n (b_k - b_{k-1})a_{k-1} \\
+&\to a - a = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}
+常考虑 $\frac{S_n - a_n}{b_n} = \frac{1}{b_n}\sum_{i=1}^n \left(X_i - \frac{a_n}{n}\right) \xrightarrow{\mathrm{a.s.}} 0$。由 Kronecker 引理，只欠证 $\sum_{i=1}^\infty \frac{X_i}{b_i}$ $\mathrm{a.s.}$ 收敛（中心化后），这可由三级数定理得出。但即使强大数律成立，$\sum \frac{X_i}{b_i}$ 也可能 $\mathrm{a.s.}$ 发散；此时【原件此处模糊】，可以使用截断。
+\end{remark}
+
+\begin{theorem}[强大数定律]
+设 $X, X_1, X_2, \dots$ $\mathrm{i.i.d.}$，则
+\[
+\frac{S_n}{n} \xrightarrow{\mathrm{a.s.}} 0 \iff \mathbb{E}X = 0,\quad \mathbb{E}|X| < \infty.
+\]
+\end{theorem}
+
+\par\noindent\textbf{证明：}$\Rightarrow$：
+\[
+\frac{X_n}{n} = \frac{S_n - S_{n-1}}{n} = \frac{S_n}{n} - \frac{S_{n-1}}{n-1}\cdot\frac{n-1}{n} \to 0 \quad \mathrm{a.s.}
+\]
+因此对任意 $\varepsilon > 0$，由第二 Borel--Cantelli 引理有 $\sum_{n=1}^\infty \mathbb{P}\left(\left|\frac{X_n}{n}\right| > \varepsilon\right) < \infty$，从而
+\[
+\mathbb{E}|X| \asymp \sum_{n=1}^\infty \mathbb{P}\left(\left|\frac{X_n}{n}\right| > \varepsilon\right) < \infty,
+\]
+进而由强大数律知 $\mathbb{E}X = 0$。
+
+$\Leftarrow$：由 Kronecker 引理，只用证 $\sum_{n=1}^\infty \frac{X_n}{n}$ $\mathrm{a.s.}$ 收敛。于是由 Kolmogorov 三级数定理（取 $c = 1$），只欠证：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+    \item $\sum_{k=1}^\infty \mathbb{P}(|X_k| > k) < \infty$；
+    \item $\sum_{k=1}^\infty \mathbb{E}\left[\frac{X_k}{k}\mathbf{1}_{\{|X_k| \le k\}}\right]$ 收敛；
+    \item $\sum_{k=1}^\infty \operatorname{Var}\left[\frac{X_k}{k}\mathbf{1}_{\{|X_k| \le k\}}\right] < \infty$。
+\end{enumerate}
+
+检验（Check）：
+
+对 \textcircled{\scriptsize 1}：
+\[
+\sum_{k=1}^\infty \mathbb{P}(|X_k| > k) = \sum_{k=1}^\infty \mathbb{P}(|X| > k) \le \mathbb{E}|X| < \infty.
+\]
+
+对 \textcircled{\scriptsize 3}：
+\begin{align*}
+\sum_{k=1}^\infty \operatorname{Var}\left[\frac{X_k}{k}\mathbf{1}_{\{|X_k| \le k\}}\right]
+&\le \sum_{k=1}^\infty \mathbb{E}\left[\frac{X^2}{k^2}\mathbf{1}_{\{|X| \le k\}}\right] \\
+&\overset{\text{Tonelli}}{=} \mathbb{E}\left[\sum_{k=1}^\infty \frac{X^2}{k^2}\mathbf{1}_{\{|X| \le k\}}\right] \\
+&\approx \mathbb{E}\left[\sum_{k=[|X|]+1}^\infty \frac{X^2}{k^2}\right] \lesssim \mathbb{E}|X| < \infty.
+\end{align*}
+
+对 \textcircled{\scriptsize 2}：$\sum_{k=1}^\infty \mathbb{E}\left[\frac{X_k}{k}\mathbf{1}_{\{|X_k| \le k\}}\right]$ 不是绝对收敛，不能直接换顺序。于是考虑截断：令 $Y_k = X_k\mathbf{1}_{\{|X_k| \le k\}}$，
+% （本证明接原件第 8 页）
+
+由\textcircled{\scriptsize 3}知 $\sum_{k=1}^{\infty} \operatorname{Var}\!\left(\frac{Y_k}{k}\right) < \infty$，而 $\mathbb{E}(Y_k - \mathbb{E}Y_k) = 0$。由一级数定理，
+\[
+  \sum_{k=1}^{\infty} \frac{Y_k - \mathbb{E}Y_k}{k} \quad \text{a.s. 收敛。}
+\]
+由 Kronecker 引理，
+\[
+  \sum_{k=1}^{n} \frac{Y_k - \mathbb{E}Y_k}{n} \to 0 \quad \text{a.s.} \quad (n \to \infty).
+\]
+又 $\sum_{k=1}^{n} \frac{\mathbb{E}Y_k}{n} \to 0 \implies \sum_{k=1}^{n} \frac{Y_k}{n} \to 0\ \text{a.s.}$。
+而
+\[
+  \sum_{k=1}^{\infty} \mathbb{P}(X_k \neq Y_k) = \sum_{k=1}^{\infty} \mathbb{P}(|X_k| > k) \le \mathbb{E}|X| < \infty.
+\]
+由第一 Borel--Cantelli 引理知 $\sum_{k=1}^{n} \frac{X_k}{n} \to 0\ \text{a.s.}$ \hfill$\square$
+
+\begin{remark}
+可以计算的往往选\textcircled{\scriptsize 2}，常用截断法。
+\end{remark}
+
+\begin{theorem}[Marcinkiewicz--Zygmund 强大数律]
+设 $X, X_1, X_2, \dots$ i.i.d.，则
+\[
+  \exists a \in \mathbb{R},\quad \frac{S_n - a n}{n^{1/r}} \to 0 \quad \text{a.s.}
+  \iff \mathbb{E}|X|^r < \infty,
+\]
+其中
+\[
+  a = \begin{cases}
+    \mathbb{E}X, & 1 \le r < 2, \\
+    \text{任一实数}, & 0 < r < 1.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) 由条件得
+\[
+  \frac{X_n}{n^{1/r}} = \frac{S_n - a n}{n^{1/r}} - \frac{S_{n-1} - (n-1)a}{n^{1/r}} + \frac{a}{n^{1/r}} \to 0 \quad \text{a.s.}
+\]
+因此由 Borel--Cantelli 引理知
+\[
+  \sum_{n=1}^{\infty} \mathbb{P}\!\left(|X_n|^r > n\right) < \infty \implies \mathbb{E}|X|^r < \infty.
+\]
+
+($\Leftarrow$) 考虑 $r \neq 1$。当 $1 < r < 2$ 时，不妨设 $\mathbb{E}X = 0$，只需证 $\frac{S_n}{n^{1/r}} \to 0\ \text{a.s.}$。由三级数定理（结合 Kronecker 引理），只须证：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $\displaystyle\sum_{n=1}^{\infty} \mathbb{P}\!\left(|X_n| > n^{1/r}\right) < \infty$；
+  \item $\displaystyle\sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right]$ 收敛；
+  \item $\displaystyle\sum_{n=1}^{\infty} \operatorname{Var}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right] < \infty$。
+\end{enumerate}
+
+先证\textcircled{\scriptsize 1}、\textcircled{\scriptsize 3}：
+
+对\textcircled{\scriptsize 1}：
+\[
+  \sum_{n} \mathbb{P}\!\left(|X_n| > n^{1/r}\right) = \sum_{n} \mathbb{P}\!\left(|X|^r > n\right) \le \mathbb{E}|X|^r < \infty.
+\]
+
+对\textcircled{\scriptsize 3}：
+% 原文此处笔误标作 ②，实为证明 ③
+\begin{align*}
+  \text{LHS} &\le \sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{X_n^2}{n^{2/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right]
+  = \mathbb{E}\!\left[\sum_{n=1}^{\infty} \frac{X^2}{n^{2/r}} \mathbf{1}_{\{|X| \le n^{1/r}\}}\right] \\
+  &= \mathbb{E}\!\left[\sum_{n \ge |X|^r} \frac{X^2}{n^{2/r}}\right]
+  \lesssim \mathbb{E}\!\left[X^2 \cdot \frac{1}{|X|^{(2/r - 1)r}}\right]
+  = \mathbb{E}\!\left[|X|^r\right] < \infty.
+\end{align*}
+
+对\textcircled{\scriptsize 2}：
+\begin{itemize}
+  \item 当 $0 < r < 1$ 时，
+  \begin{align*}
+    \sum_{n} \left|\mathbb{E}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right]\right|
+    &\le \sum_{n} \mathbb{E}\!\left[\frac{|X|}{n^{1/r}} \mathbf{1}_{\{|X| \le n^{1/r}\}}\right] \\
+    &= \mathbb{E}\!\left[|X| \sum_{n \ge |X|^r} n^{-\frac{1}{r}}\right] \\
+    &\lesssim \mathbb{E}\!\left[|X| \cdot |X|^{r\left(1 - \frac{1}{r}\right)}\right]
+    = \mathbb{E}|X|^r < \infty.
+  \end{align*}
+  \item 当 $1 < r < 2$ 时，不妨设 $\mathbb{E}X_n = 0$。因 $\mathbb{E}X_n = 0$，有
+  \[
+    \left|\mathbb{E}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right]\right|
+    = \left|\mathbb{E}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| > n^{1/r}\}}\right]\right|,
+  \]
+  从而
+  \begin{align*}
+    \sum_{n=1}^{\infty} \left|\mathbb{E}\!\left[\frac{X_n}{n^{1/r}} \mathbf{1}_{\{|X_n| \le n^{1/r}\}}\right]\right|
+    &\le \sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{|X_n|}{n^{1/r}} \mathbf{1}_{\{|X_n| > n^{1/r}\}}\right] \\
+    &= \mathbb{E}\!\left[|X| \sum_{n=1}^{\infty} n^{-\frac{1}{r}} \mathbf{1}_{\{|X| > n^{1/r}\}}\right] \\
+    &\lesssim \mathbb{E}\!\left[|X| \cdot |X|^{r\left(1 - \frac{1}{r}\right)}\right]
+    = \mathbb{E}|X|^r < \infty. \qedhere
+  \end{align*}
+\end{itemize}
+\end{proof}
+
+\medskip
+\noindent\rule{\linewidth}{0.4pt}
+\medskip
+
+进一步，我们考虑收敛速率。设 $\mathbb{E}X = 0$，$X, X_1, \dots, X_n, \dots$ i.i.d.：
+\begin{itemize}
+  \item $\mathbb{E}|X| < \infty \implies S_n = o(n)\ \text{a.s.}$；
+  \item $\mathbb{E}|X|^r < \infty,\ 1 < r < 2 \implies S_n = o(n^{1/r})\ \text{a.s.}$；
+  \item $\mathbb{E}X^2 < \infty \implies S_n \overset{d}{=} O(\sqrt{n})$（CLT）。
+\end{itemize}
+
+(1) 当 $\mathbb{E}X^2 < \infty$ 时，对任意 $\varepsilon > 0$，有如下推导链：
+\[
+\begin{gathered}
+  \frac{S_n}{\sqrt{n(\log n)^{1+\varepsilon}}} \xrightarrow{\text{a.s.}} 0 \\
+  \Big\Uparrow\ \text{\small Kronecker 引理} \\
+  \sum_{n} \frac{X_n}{\sqrt{n(\log n)^{1+\varepsilon}}} \quad \text{a.s. 收敛} \\
+  \Big\Uparrow \\
+  \sum_{n} \frac{\mathbb{E}X_n^2}{n(\log n)^{1+\varepsilon}} < \infty.
+\end{gathered}
+\]
+
+(2) \textbf{Hartman--Wintner 重对数律}：设 $\mathbb{E}X = 0$，$\mathbb{E}X^2 = \sigma^2 < \infty$，则
+% 原笔记手写此处漏写根号内的系数 2，按标准定理补全并注明
+\[
+  \limsup_{n \to \infty} \frac{S_n}{\sqrt{2 n \log\log n}} = \sigma \quad \text{a.s.}
+\]
+（注：原笔记此处漏写根号内系数 $2$；证明见林正炎的书。）
+
+从而
+\[
+  \limsup_{n \to \infty} \frac{S_n}{\sqrt{n}} = \infty \quad \text{a.s.}, \qquad
+  \liminf_{n \to \infty} \frac{S_n}{\sqrt{n}} = -\infty \quad \text{a.s.}, \qquad
+  \liminf_{n \to \infty} \left|\frac{S_n}{\sqrt{n}}\right| = 0 \quad \text{a.s.}
+\]
+（后一式因 $\left|\frac{S_{n+1}}{\sqrt{n+1}} - \frac{S_n}{\sqrt{n}}\right| \le \frac{|S_n|}{n^{3/2}} + \frac{|X_{n+1}|}{\sqrt{n+1}} \to 0\ \text{a.s.}$，用下极限定义即得。）\hfill$\square$
+
+\begin{theorem}
+设 $\{X_n\}$ 独立，$\{g_n(x)\}$ 为正值偶函数序列，在 $x > 0$ 时不减，且满足以下条件之一：
+\begin{enumerate}[label=(\arabic*)]
+  \item $x > 0$ 时，$\dfrac{g_n(x)}{x}$ 不增；
+  \item $x > 0$ 时，$\dfrac{x}{g_n(x)}$，$\dfrac{g_n(x)}{x^2}$ 不增。
+\end{enumerate}
+若存在 $a_n \uparrow \infty$，s.t.
+\[
+  \sum_{n} \frac{\mathbb{E}[g_n(X_n)]}{g_n(a_n)} < \infty,
+\]
+且在 $g_n(x)$ 满足 (2) 时有 $\mathbb{E}X_n = 0$，则 $\dfrac{S_n}{a_n} \to 0\ \text{a.s.}$。
+\end{theorem}
+
+\begin{proof}
+只须证 $\sum_{n} \frac{X_n}{a_n}$ a.s. 收敛，由三级数定理这等价于：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $\displaystyle\sum_{n=1}^{\infty} \mathbb{P}(|X_n| > a_n) < \infty$；
+  \item $\displaystyle\sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{X_n}{a_n} \mathbf{1}_{\{|X_n| \le a_n\}}\right]$ 收敛；
+  \item $\displaystyle\sum_{n=1}^{\infty} \operatorname{Var}\!\left[\frac{X_n}{a_n} \mathbf{1}_{\{|X_n| \le a_n\}}\right] < \infty$。
+\end{enumerate}
+
+对\textcircled{\scriptsize 1}：
+% 原文笔误在示性函数中写作 |X_n| \le a_n，实为 |X_n| > a_n
+\[
+  \text{左} \le \sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{g_n(X_n)}{g_n(a_n)} \mathbf{1}_{\{|X_n| > a_n\}}\right] < \infty.
+\]
+
+对\textcircled{\scriptsize 3}：$|x| \le a_n$ 时，有 $\dfrac{x^2}{a_n^2} \le \dfrac{g_n(x)}{g_n(a_n)}$，故
+\[
+  \text{LHS} \le \sum_{n=1}^{\infty} \mathbb{E}\!\left[\frac{X_n^2}{a_n^2} \mathbf{1}_{\{|X_n| \le a_n\}}\right]
+  \le \sum_{n} \mathbb{E}\!\left[\frac{g_n(X_n)}{g_n(a_n)}\right] < \infty.
+\]
+
+对\textcircled{\scriptsize 2}：
+\begin{itemize}
+  \item Case (1)：
+  \[
+    \sum_{n} \left|\mathbb{E}\!\left[\frac{X_n}{a_n} \mathbf{1}_{\{|X_n| \le a_n\}}\right]\right|
+    \le \sum_{n} \mathbb{E}\!\left[\frac{|X_n|}{a_n} \mathbf{1}_{\{|X_n| \le a_n\}}\right]
+    \le \sum_{n} \mathbb{E}\!\left[\frac{g_n(X_n)}{g_n(a_n)}\right] < \infty.
+  \]
+  \item Case (2)：因 $\mathbb{E}X_n = 0$，有
+  \begin{align*}
+    \sum_{n} \left|\mathbb{E}\!\left[\frac{X_n}{a_n} \mathbf{1}_{\{|X_n| \le a_n\}}\right]\right|
+    &= \sum_{n} \left|\mathbb{E}\!\left[\frac{X_n}{a_n} \mathbf{1}_{\{|X_n| > a_n\}}\right]\right| \\
+    &\le \sum_{n} \mathbb{E}\!\left[\frac{|X_n|}{a_n} \mathbf{1}_{\{|X_n| > a_n\}}\right]
+    \le \sum_{n} \mathbb{E}\!\left[\frac{g_n(X_n)}{g_n(a_n)}\right] < \infty. \qedhere
+  \end{align*}
+\end{itemize}
+\end{proof}
+
+% §1.4
+\subsection{L\'evy 不等式，Hoeffding 不等式}
+
+\paragraph{1. L\'evy 不等式}
+设 $\{X_k\}$ 独立，则 $\forall x > 0$，有
+\[
+  \mathbb{P}\!\left(\max_{1 \le k \le n} \bigl(S_k + \underbrace{m(S_n - S_k)}_{\text{中位数}}\bigr) > x\right) \le 2 \mathbb{P}(S_n > x),
+\]
+% 原文第二式右端笔误作 < x，实为 > x
+\[
+  \mathbb{P}\!\left(\max_{1 \le k \le n} \left|S_k + m(S_n - S_k)\right| > x\right) \le 2 \mathbb{P}(|S_n| > x).
+\]
+
+\begin{proof}
+令 $T = \inf\{k : S_k + m(S_n - S_k) > x\}$，则
+\begin{align*}
+  \text{LHS} = \mathbb{P}(T \le n) &= \sum_{k=1}^{n} \mathbb{P}(T = k) \\
+  &\le \sum_{k=1}^{n} \mathbb{P}(T = k) \cdot 2 \mathbb{P}\bigl(S_n - S_k \ge m(S_n - S_k)\bigr) \\
+  &= 2 \sum_{k=1}^{n} \mathbb{P}\bigl(T = k,\ S_n - S_k \ge m(S_n - S_k)\bigr) \\
+  &\le 2 \sum_{k=1}^{n} \mathbb{P}(T = k,\ S_n > x) \le 2 \mathbb{P}(S_n > x) = \text{RHS}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+当 $\mathbb{E}X_k^2 < \infty$，$\mathbb{E}X_k = 0$ 时，有
+\[
+  \mathbb{P}\!\left(\max_{1 \le k \le n} S_k \ge x\right)
+  \le 2 \mathbb{P}\!\left(S_n > x - \sqrt{2 \sum_{k=1}^{n} \mathbb{E}X_k^2}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+只须证 $|m(S_n - S_k)| \le \sqrt{2 \sum_{j=1}^{n} \mathbb{E}X_j^2}$。这等价于
+\[
+  \mathbb{P}\!\left(|S_n - S_k| \ge \sqrt{2 \sum_{j=1}^{n} \mathbb{E}X_j^2}\right) \le \frac{1}{2},
+\]
+而这由 Chebyshev 不等式可得。
+\end{proof}
+
+\paragraph{应用}
+设 $\{X_n\}$ 独立，则 $S_n \xrightarrow{\mathbb{P}} S \iff S_n \xrightarrow{\text{a.s.}} S$。
+
+\begin{proof}
+($\Rightarrow$) 由 $S_n \xrightarrow{\mathbb{P}} S$，存在子列 $\{n_k\}$ 使得
+\[
+  \mathbb{P}\!\left(|S_n - S_{n_k}| > 2^{-k}\right) < 2^{-k}, \qquad \forall n > n_k.
+\]
+由 Borel--Cantelli 引理，$\mathbb{P}\!\left(|S_{n_{k+1}} - S_{n_k}| > 2^{-k}\ \text{i.o.}\right) = 0 \implies S_{n_k} \to S\ \text{a.s.}$。又
+\[
+  \sum_{k} \mathbb{P}\!\left(\max_{n_k \le n < n_{k+1}} \left|S_n - S_{n_k} + m(S_{n_{k+1}} - S_n)\right| > 2^{-k}\right)
+  \overset{\text{L\'evy 不等式}}{\le} 2 \sum_{k} \mathbb{P}\!\left(|S_{n_{k+1}} - S_{n_k}| > 2^{-k}\right) < \infty.
+\]
+由 Borel--Cantelli 引理，
+\[
+  \max_{n_k \le n < n_{k+1}} \left|S_n - S_{n_k} + m(S_{n_{k+1}} - S_n)\right| \to 0 \quad \text{a.s.}
+\]
+若有 $m(S_{n_{k+1}} - S_n) \to 0$，即有 $S_n \xrightarrow{\text{a.s.}} S$。而由 $S_n \xrightarrow{\mathbb{P}} S$，
+\[
+  \forall \varepsilon > 0,\qquad \max_{n_k \le n < n_{k+1}} \mathbb{P}\!\left(|S_{n_{k+1}} - S_n| > \varepsilon\right) \to 0 \quad (k \to \infty).
+\]
+因此 $\exists k_0$，当 $k > k_0$ 时，$\mathbb{P}\!\left(|S_{n_{k+1}} - S_n| > \varepsilon\right) < \frac{1}{2} \implies |m(S_{n_{k+1}} - S_n)| < \varepsilon$，$\forall \varepsilon > 0$。故极限只有为 $0$。
+\end{proof}
+
+\begin{proposition}
+设 $\{X_n\}$ 独立，则
+\[
+  \frac{S_n}{n} \xrightarrow{\text{a.s.}} 0 \iff
+  \begin{cases}
+    \dfrac{S_{2^n}}{2^n} \to 0 \quad \text{a.s.}, \\[8pt]
+    \dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+由 L\'evy 不等式，
+\[
+  \sum_{k} \mathbb{P}\!\left(\max_{2^k \le n < 2^{k+1}} \left|(S_n - S_{2^k}) + m(S_{2^{k+1}} - S_n)\right| \ge 2^k \varepsilon\right)
+  \le 2 \sum_{k} \mathbb{P}\!\left(|S_{2^{k+1}} - S_{2^k}| \ge 2^k \varepsilon\right) < \infty.
+\]
+由 Borel--Cantelli 引理，
+\[
+  \frac{\max_{2^k \le n < 2^{k+1}} \left|S_n - S_{2^k} + m(S_{2^{k+1}} - S_n)\right|}{2^k} \xrightarrow{\text{a.s.}} 0.
+\]
+故只需证：$\dfrac{m(S_{2^{k+1}} - S_n)}{2^k} \to 0$（对 $2^k \le n < 2^{k+1}$ 一致成立）。
+
+而
+\[
+  \mathbb{P}\!\left(|S_{2^{k+1}} - S_n| > 2^k \varepsilon\right)
+  \le \mathbb{P}\!\left(|S_{2^{k+1}}| > 2^k \cdot \frac{\varepsilon}{2}\right)
+  + \mathbb{P}\!\left(|S_n| > 2^k \cdot \frac{\varepsilon}{2}\right)
+  < \frac{1}{2}
+\]
+（因 $\frac{S_k}{k} \xrightarrow{\mathbb{P}} 0$，充分大时有 $\mathbb{P}\!\left(|S_k| > \frac{k\varepsilon}{4}\right) < \frac{1}{4}$），证毕。
+\end{proof}
+
+\begin{theorem}[Hoeffding 不等式]
+设 $\{X_i\}$ 独立，$\mathbb{P}(X_i \in [a_i, b_i]) = 1$，$\forall x > 0$，有
+\[
+  \mathbb{P}(S_n - \mathbb{E}S_n \ge x n) \le \exp\left\{-\frac{2 n^2 x^2}{\sum_{i=1}^{n} (b_i - a_i)^2}\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+不妨设 $\mathbb{E}S_n = 0$（$\mathbb{E}X_i = 0$）。$\forall t > 0$，
+\[
+  \mathbb{P}(S_n \ge x n)
+  = \mathbb{P}\!\left(\e^{t S_n} \ge \e^{t n x}\right)
+  \le \e^{-t n x} \mathbb{E}\!\left[\e^{t S_n}\right]
+  = \e^{-t n x} \prod_{i=1}^{n} \mathbb{E}\!\left[\e^{t X_i}\right].
+\]
+对任意 $x \in [a_i, b_i]$，记 $x = \gamma b_i + (1 - \gamma)a_i$（其中 $\gamma = \frac{x - a_i}{b_i - a_i}$），由指数函数的凸性得
+\begin{align*}
+  \e^{t x} &= \e^{t(\gamma b_i + (1-\gamma)a_i)} \\
+  &\le \gamma \e^{t b_i} + (1 - \gamma) \e^{t a_i} \\
+  &= \frac{x - a_i}{b_i - a_i} \e^{t b_i} + \frac{b_i - x}{b_i - a_i} \e^{t a_i}.
+\end{align*}
+取期望并利用 $\mathbb{E}X_i = 0$，记 $\theta = -\dfrac{a_i}{b_i - a_i}$，得
+\begin{align*}
+  \mathbb{E}\e^{t X_i}
+  &\le \frac{-a_i}{b_i - a_i} \e^{t b_i} + \frac{b_i}{b_i - a_i} \e^{t a_i} \\
+  &= \left(1 - \theta + \theta \e^{t(b_i - a_i)}\right) \e^{-\theta t (b_i - a_i)}.
+\end{align*}
+令 $g(u) = \log\!\left((1 - \theta + \theta \e^u)\e^{-\theta u}\right)$，则 $g(0) = g'(0) = 0$，$g''(u) \le \frac{1}{4}$，故 $g(u) \le \frac{u^2}{8}$。因此
+\[
+  \mathbb{E}\e^{t X_i} \le \exp\left\{\frac{t^2}{8}(b_i - a_i)^2\right\},
+\]
+从而
+\[
+  \mathbb{P}(S_n \ge n x) \le \exp\left\{-t n x + \frac{t^2}{8} \sum_{i=1}^{n} (b_i - a_i)^2\right\}.
+\]
+取 $t = \dfrac{4 n x}{\sum_{i=1}^{n} (b_i - a_i)^2}$，即得
+\[
+  \mathbb{P}(S_n \ge n x) \le \exp\left\{-\frac{2 n^2 x^2}{\sum_{i=1}^{n} (b_i - a_i)^2}\right\}. \qedhere
+\]
+\end{proof}
+
+% §2
+\section{中心极限定理}
+
+% §2.1
+\subsection{回顾}
+
+\paragraph{Recall}
+\begin{enumerate}
+  \item $X_n \xrightarrow{d} X \iff F_n \xrightarrow{d} F \iff \forall x \in C(F),\ F_n(x) \to F(x)$。
+  \item \textbf{Skorohod 嵌入}：$F_n \Rightarrow F_\infty$，则存在 $(\tilde{\Omega}, \tilde{\mathcal{F}}, \tilde{\mathbb{P}})$ 上的随机变量 $Y_n$，s.t. $Y_n \xrightarrow{\text{a.s.}} Y_\infty$，且 $Y_n \sim F_n$。
+  \begin{remark}
+  不考虑 r.v. 之间的关系时，a.s. 与依分布收敛几乎一样。
+  \end{remark}
+  \item $X_n \xrightarrow{d} X_\infty \iff \forall f \in C_b(\mathbb{R}),\ \mathbb{E}[f(X_n)] \to \mathbb{E}[f(X_\infty)] \iff \forall f \in C_b(\mathbb{R}),\ \int f(x) \dd F_n \to \int f(x) \dd F_\infty$。
+  \item $X_n \xrightarrow{\mathbb{P}} X \implies X_n \xrightarrow{d} X$；$X_n \xrightarrow{d} c \iff X_n \xrightarrow{\mathbb{P}} c$。从而可以用 ch.f. 证 WLLN。
+  \item \textbf{Slutsky 定理}：若 $X_n \xrightarrow{d} X$，$Y_n \xrightarrow{\mathbb{P}} b$，$Z_n \xrightarrow{\mathbb{P}} c$，则 $X_n Y_n + Z_n \xrightarrow{d} b X + c$。
+\end{enumerate}
+
+\begin{example}
+设 $X, X_1, X_2, \dots$ i.i.d.，$\mathbb{E}X = 0$，$\operatorname{Var}X < \infty$，则
+\[
+  \frac{X_1 + \cdots + X_n}{\sqrt{X_1^2 + \cdots + X_n^2}} \xrightarrow{d} N(0, 1).
+\]
+\end{example}
+
+\begin{proof}
+\[
+  \frac{X_1 + \cdots + X_n}{\sqrt{X_1^2 + \cdots + X_n^2}}
+  = \underset{\substack{\downarrow\, d \\[1pt] N(0,1)}}{\frac{X_1 + \cdots + X_n}{\sqrt{n \operatorname{Var}X}}}
+  \cdot \underset{\substack{\downarrow \\[1pt] 1}}{\frac{\sqrt{n \operatorname{Var}X}}{\sqrt{X_1^2 + \cdots + X_n^2}}}
+  \xrightarrow[d]{\text{Slutsky}} N(0, 1). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Helly Selection Thm]
+设 $\{F_n\}$ 为 d.f.，则存在子列 $\{F_{n_k}\}$ 及单调函数 $F$，s.t. $F_{n_k}(x) \to F(x)$，$\forall x \in C(F)$（又称 $F_{n_k}$ 淡收敛于 $F$）。
+\end{theorem}
+
+\begin{remark}
+\begin{enumerate}[label=(\arabic*)]
+  \item $F$ 是 d.f. $\iff \{F_n\}$ 一致胎紧 $\iff \sup_n \mathbb{P}(|X_n| > u) \to 0$ as $u \to \infty$。
+  \item $F_n \xrightarrow{d} F \iff \begin{cases} \text{任一收敛子列的极限相同，} \\ \{F_n\}\ \text{一致胎紧。} \end{cases}$
+\end{enumerate}
+\end{remark}
+
+\begin{theorem}[矩方法]
+设 $F$ 的任意阶矩都存在，且 $F$ 可由矩唯一确定。设 $X_n$ 为 r.v.，满足 $\mathbb{E}X_n^m \to \int x^m \dd F$，$\forall m \in \mathbb{N}$，则 $X_n \xrightarrow{d} F$。
+\end{theorem}
+
+\begin{proof}
+由 Helly 选择定理，$\forall$ 子列 $\{n_k\}$，$\exists \{n_{k_l}\} \subset \{n_k\}$ 以及不减函数 $G$（右连），s.t. $X_{n_{k_l}} \xrightarrow{v} G$。
+
+\textcircled{\scriptsize 1} $G$ 为 d.f.。因
+\[
+  \sup_{n} \mathbb{P}(|X_n| \ge M) \le \frac{1}{M^2} \sup_{n} \mathbb{E}X_n^2 \to 0 \quad (M \to \infty),
+\]
+故 $\{X_n\}$ 一致胎紧（$G$ 为 d.f.），因此 $X_{n_{k_l}} \xrightarrow{d} G$。
+
+\textcircled{\scriptsize 2} $G = F$。因
+\[
+  \left.
+  \begin{array}{l}
+    X_{n_{k_l}} \xrightarrow{d} G, \\
+    \{X_{n_{k_l}}^m\}\ \text{一致可积}
+  \end{array}
+  \right\}
+  \implies \mathbb{E}X_{n_{k_l}}^m \to \int x^m \dd G.
+\]
+从而 $\int x^m \dd G = \int x^m \dd F$，$\forall m$，故 $F = G$。
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\arabic*)]
+  \item $N(0, 1)$ 可由矩唯一确定；
+  \item 有些分布不能。
+\end{enumerate}
+\end{remark}
+
+\begin{example}
+设 $X_p$ 表示参数为 $p$ 的 Bernoulli 试验中首次成功所需次数，则 $p X_p \xrightarrow{d} \mathrm{Exp}(1)$ as $p \to 0$。
+\end{example}
+
+\begin{proof}
+由几何分布，$\mathbb{P}(X_p > n) = \mathbb{P}(\text{前 } n \text{ 次都不成功}) = (1 - p)^n$。于是对 $x > 0$，
+\[
+  \mathbb{P}(p X_p \le x) = \mathbb{P}\!\left(X_p \le \left\lfloor \frac{x}{p} \right\rfloor\right)
+  = 1 - (1 - p)^{\lfloor x/p \rfloor} \to 1 - \e^{-x} \quad (p \to 0). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Scheff\'e 定理]
+设 $X_n$ 有密度 $p_n$（$1 \le n \le \infty$），若 $\forall x \in \mathbb{R}$，$p_n(x) \to p_\infty(x)$，则 $X_n \xrightarrow{d} X_\infty$。
+\end{theorem}
+
+\begin{proof}
+$\forall x \in \mathbb{R}$，
+\begin{align*}
+  |F_n(x) - F_\infty(x)|
+  &= \left|\int_{-\infty}^{x} \bigl(p_n(y) - p_\infty(y)\bigr) \dd y\right| \\
+  &\le \int_{-\infty}^{x} |p_n(y) - p_\infty(y)| \dd y \\
+  &\le \int_{-\infty}^{\infty} |p_n(y) - p_\infty(y)| \dd y \\
+  &\overset{|X|=2X^+-X}{=} 2 \int_{-\infty}^{\infty} \bigl(p_\infty(y) - p_n(y)\bigr)^+ \dd y
+  \xrightarrow{\text{DCT}} 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{example}
+设 $X_1, X_2, \dots, X_{2n+1}$ i.i.d. $\sim U(0, 1)$，$V_{n+1}$ 为第 $n+1$ 个次序统计量，则
+\[
+  Y_n = (2 V_{n+1} - 1)\sqrt{2n} \xrightarrow{d} N(0, 1).
+\]
+\end{example}
+
+\begin{proof}
+由于
+\[
+  \mathbb{P}\!\left(V_{n+1} \in (x, x + \dd x)\right) = (2n+1)\binom{2n}{n} x^n (1 - x)^n \dd x,
+\]
+故 $Y_n$ 的密度函数为
+\begin{align*}
+  p_{Y_n}(x)
+  &= p_{V_{n+1}}\!\left(\frac{1}{2} + \frac{x}{2\sqrt{2n}}\right) \cdot \frac{1}{2\sqrt{2n}} \\
+  &= (2n+1)\binom{2n}{n} 4^{-n} \left(1 - \frac{x^2}{2n}\right)^n \cdot \frac{1}{2\sqrt{2n}} \\
+  &\xrightarrow{\;\binom{2n}{n} \sim \frac{4^n}{\sqrt{n\pi}}\;} \frac{1}{\sqrt{2\pi}} \e^{-\frac{x^2}{2}}.
+\end{align*}
+由 Scheff\'e 定理即得结论。
+\end{proof}
+
+\begin{theorem}[Portmanteau 定理]
+设 $X_\infty, X_n$ 为 r.v.，则以下命题等价：
+\begin{enumerate}[label=(\arabic*)]
+  \item $X_n \xrightarrow{d} X_\infty$；
+  \item $\forall$ 开集 $G$，$\liminf_{n \to \infty} \mathbb{P}(X_n \in G) \ge \mathbb{P}(X_\infty \in G)$；
+  \item $\forall$ 闭集 $F$，$\limsup_{n \to \infty} \mathbb{P}(X_n \in F) \le \mathbb{P}(X_\infty \in F)$；
+  \item $\forall$ Borel 集 $E$，若 $\mathbb{P}(X_\infty \in \partial E) = 0$，则 $\lim_{n \to \infty} \mathbb{P}(X_n \in E)$ 存在且等于 $\mathbb{P}(X_\infty \in E)$。
+\end{enumerate}
+\end{theorem}
+
+% §2.2
+\subsection{特征函数与中心极限定理}
+
+特征函数一般仅对 r.v. 有用。
+
+\begin{proposition}
+设 $\varphi(t) = \mathbb{E}[\e^{\ii t X}]$，则：
+\begin{enumerate}[label=(\arabic*)]
+  \item $|\varphi(t)| \le 1 = \varphi(0)$，$\varphi(-t) = \overline{\varphi(t)}$；
+  \item $\varphi$ 一致连续；
+  \item 非负定：$\forall (t_1, \dots, t_n) \in \mathbb{R}^n$，$\lambda_1, \dots, \lambda_n \in \mathbb{C}$，有
+  \[
+    \sum_{k=1}^{n} \sum_{j=1}^{n} \varphi(t_k - t_j) \lambda_k \overline{\lambda_j} \ge 0;
+  \]
+  \item $\varphi_{a X + b}(t) = \e^{\ii t b} \varphi_X(a t)$；
+  \item 若 $X, Y$ 独立，则 $\varphi_{X+Y}(t) = \varphi_X(t) \varphi_Y(t)$；
+  \item 若 $f, g$ 为 ch.f.，则 $f g$ 也是 ch.f.；从而 $f$ 为 ch.f. $\implies |f|^2$ 为 ch.f.（若 $X, X'$ i.i.d.，则 $X - X'$ 的 ch.f. 为 $|f|^2$）；
+  \item 若 $\{f_i\}_{i=1}^n$ 为 ch.f.，$\{c_i\}_{i=1}^n \subset \mathbb{R}^+$ 且 $\sum_{i=1}^{n} c_i = 1$，则 $\sum_{i=1}^{n} c_i f_i$ 为 ch.f.，对应于 $\sum_{i=1}^{n} c_i F_i(x)$（d.f.），可推广；
+  \item 设 $X$ 的 ch.f. 为 $\varphi$，则 $\varphi$ 为实函数 $\iff X$ 对称。
+\end{enumerate}
+\end{proposition}
+
+\paragraph{举例} 常见分布的密度函数（pdf）与特征函数（ch.f.）：
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lll}
+  \toprule
+  分布 & pdf & ch.f. \\
+  \midrule
+  $U(-a, a)$ & $\dfrac{1}{2a}$ & $\dfrac{\sin(a t)}{a t}$ \\
+  三角形分布 & $\dfrac{a - |x|}{a^2}$ & $a = 1$ 时，$\dfrac{2(1 - \cos t)}{t^2}$ \\
+  正态分布 & $\dfrac{1}{\sqrt{2\pi}\sigma} \e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ & （原件留空） \\
+  Cauchy 分布 & $p(x) = \dfrac{a}{\pi\bigl(a^2 + (x - b)^2\bigr)}$ & （原件留空） \\
+  P\'olya 分布 & $p(x) = \dfrac{1 - \cos x}{\pi x^2}$ & $(1 - |t|)^+$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Parseval 等式]
+设 $X \sim F_X$（特征函数 $f_X$），$Y \sim F_Y$（特征函数 $f_Y$），则
+\[
+  \int f_X \dd F_Y = \int f_Y \dd F_X.
+\]
+\end{theorem}
+
+\begin{proof}
+不妨设 $X, Y$ 独立，则
+\[
+  \mathbb{E}[\e^{\ii X Y}]
+  = \mathbb{E}\!\left[\mathbb{E}\!\left[\e^{\ii X Y} \mid X\right]\right]
+  = \mathbb{E}[f_Y(X)]
+  = \int f_Y(x) \dd F_X(x)
+  = \int f_X(y) \dd F_Y(y). \qedhere
+\]
+\end{proof}
+
+若 $Y \sim N(0, \sigma^2)$，由 Parseval 等式即有
+\[
+  \int f_X(t) \frac{1}{\sqrt{2\pi\sigma^2}} \e^{-\frac{t^2}{2\sigma^2}} \dd t
+  = \int \e^{-\frac{\sigma^2 x^2}{2}} \dd F_X(x).
+\]
+若 $X \sim F$（d.f.），$Y \sim p$（pdf）且独立，则 $X + Y$ 有密度函数 $p * \dd F$。
+
+设 $Z \sim N(0, 1)$ 与 $X$ 独立，则
+\[
+  p_{X + \frac{Z}{\sigma}}(0)
+  = \int \frac{\e^{-\frac{\sigma^2 x^2}{2}}}{\sqrt{2\pi}/\sigma} \dd F_X(x)
+  = \frac{1}{2\pi} \int f_X(t) \e^{-\frac{t^2}{2\sigma^2}} \dd t.
+\]
+
+\paragraph{ch.f. 唯一性}
+由上式即得
+\[
+  p_{X + \frac{Z}{\sigma}}(x) = p_{X - x + \frac{Z}{\sigma}}(0)
+  = \frac{1}{2\pi} \int f_X(t) \e^{-\ii t x} \e^{-\frac{t^2}{2\sigma^2}} \dd t.
+\]
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $f_X(t) = f_Y(t) \implies X \overset{d}{=} Y$。\hfill$\square$
+  \item $\forall g \in C_b(\mathbb{R})$，$\mathbb{E}g(X) = \lim_{\sigma \to \infty} \mathbb{E}g\!\left(X + \frac{Z}{\sigma}\right)$。\hfill$\square$
+\end{enumerate}
+
+设 $\int |f_X(t)| \dd t < \infty$，则
+\[
+  \frac{1}{2\pi} \int f_X(t) \e^{-\ii t x} \e^{-\frac{t^2}{2\sigma^2}} \dd t
+  \xrightarrow{\text{DCT}} \frac{1}{2\pi} \int f_X(t) \e^{-\ii t x} \dd t =: p(x).
+\]
+$\forall$ 有界区间 $I$，
+\[
+  \mathbb{P}(X \in I) = \lim_{\sigma \to \infty} \mathbb{P}\!\left(X + \frac{Z}{\sigma} \in I\right)
+  \overset{\text{DCT}}{=} \int_I p(x) \dd x.
+\]
+因此，若 $\int |f_X(t)| \dd t < \infty$，则 $X$ 有密度函数 $p(x) = \dfrac{1}{2\pi} \int f_X(t) \e^{-\ii t x} \dd t$。
+
+即 $\text{ch.f.} \in L^1 \implies \text{pdf exists}$。\hfill$\square$
+
+\paragraph{L\'evy 反演公式}
+$\forall x_1 < x_2$，
+\[
+  P_X\bigl((x_1, x_2)\bigr) + \frac{1}{2} \mathbb{P}(\{x_1\}) + \frac{1}{2} \mathbb{P}(\{x_2\})
+  = \lim_{T \to \infty} \frac{1}{2\pi} \int_{-T}^{T} \frac{\e^{-\ii t x_1} - \e^{-\ii t x_2}}{\ii t} f_X(t) \dd t. \qquad \square
+\]
+
+\paragraph{特征函数与矩}
+$\varphi(t)$ 不一定可微。
+
+若 $\mathbb{E}|X|^k < \infty$，则
+\[
+  f(t) = \mathbb{E}\e^{\ii t X} = \sum_{j=0}^{k} \frac{\ii^j}{j!} t^j \mathbb{E}X^j + o(|t|^k).
+\]
+
+\begin{proof}
+利用不等式 $\left|\e^{\ii x} - \sum_{m=0}^{n} \frac{(\ii x)^m}{m!}\right| \le \min\left\{\frac{|x|^{n+1}}{(n+1)!},\ \frac{2 |x|^n}{n!}\right\}$，有
+\begin{align*}
+  \left|f(t) - \sum_{j=0}^{k} \frac{\ii^j}{j!} t^j \mathbb{E}X^j\right|
+  &\le \mathbb{E}\left|\e^{\ii t X} - \sum_{m=0}^{k} \frac{(\ii t X)^m}{m!}\right| \\
+  &\le \mathbb{E}\min\left\{\frac{|t X|^{k+1}}{(k+1)!},\ \frac{2 |t X|^k}{k!}\right\} \\
+  &= \frac{|t|^k}{(k+1)!} \mathbb{E}\!\left[|X|^k \min\bigl\{|t X|,\ 2(k+1)\bigr\}\right] \\
+  &= o(|t|^k) \quad (t \to 0). \qedhere
+\end{align*}
+\end{proof}
+
+特别地（$k = 2$），
+\[
+  f(t) = 1 + \mathbb{E}[\ii t X] - \frac{t^2}{2} \mathbb{E}[X^2] + o(t^2).
+\]
+\begin{itemize}
+  \item 若 $\mathbb{E}|X|^k < \infty$，则 $f(t)$ $k$ 阶可导，且 $f^{(k)}(t) = \int (\ii x)^k \e^{\ii t x} \dd F(x)$。
+  \item 但：$f(t)$ $2k$ 阶可导 $\implies \mathbb{E}|X|^{2k} < \infty$；$2k+1$ 阶可导 $\implies \mathbb{E}|X|^{2k} < \infty$。
+\end{itemize}
+
+\begin{theorem}[中心极限定理，i.i.d.]
+设 $X_1, \dots, X_n$ i.i.d. $\sim X$，$\mathbb{E}X = 0$，$\mathbb{E}X^2 = 1$，则
+\[
+  \frac{S_n}{\sqrt{n}} \xrightarrow{d} N(0, 1).
+\]
+\end{theorem}
+
+\begin{proof}
+计算特征函数：
+\[
+  f_X(t) = 1 + \mathbb{E}[\ii t X] + \frac{(\ii t)^2}{2} \mathbb{E}X^2 + o(t^2) = 1 - \frac{t^2}{2} + o(t^2).
+\]
+于是
+\[
+  \mathbb{E}\e^{\ii t \frac{S_n}{\sqrt{n}}}
+  = \left(\mathbb{E}\exp\!\left\{\ii t \frac{X}{\sqrt{n}}\right\}\right)^n
+  = \left(1 - \frac{1}{2} \frac{t^2}{n} + o\!\left(\frac{t^2}{n}\right)\right)^n
+  \longrightarrow \e^{-\frac{t^2}{2}} \sim N(0, 1).
+\]
+（因 $c_n \to c \in \mathbb{C} \implies \left(1 + \frac{c_n}{n}\right)^n \to \e^c$，注：check。）
+\end{proof}
+
+\paragraph{特征函数法}
+\begin{theorem}[连续性定理]
+设 $X_n \sim f_n$（$1 \le n \le \infty$）。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $X_n \xrightarrow{d} X_\infty$，则 $f_n(t) \to f_\infty(t)$；
+  \item 若存在函数 $f$ s.t. $f_n(t) \to f(t)$，$\forall t \in \mathbb{R}$，且 $f$ 在 $0$ 连续，则存在 r.v. $X$，使得 $X_n \xrightarrow{d} X$，且 $X$ 的 ch.f. 为 $f$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 显然。
+
+(2) 由 Helly 定理，$\forall \{n'\} \subset \{n\}$，$\exists \{n''\} \subset \{n'\}$ s.t. $X_{n''} \xrightarrow{v} F$。
+
+\textcircled{\scriptsize 1} 先证 $\{X_n\}$ 一致胎紧，从而 $F$ 是 d.f.。由截断不等式
+\[
+  \mathbb{P}\!\left(|X_n| \ge \frac{2}{u}\right) \le \frac{1}{u} \int_{-u}^{u} \bigl(1 - f_{X_n}(t)\bigr) \dd t,
+\]
+取 $u = 2/r$ 得
+\[
+  \limsup_{n \to \infty} \mathbb{P}(|X_n| > r)
+  \le \frac{r}{2} \limsup_{n \to \infty} \int_{-\frac{2}{r}}^{\frac{2}{r}} \bigl(1 - f_n(t)\bigr) \dd t
+  \overset{\text{DCT}}{=} \frac{r}{2} \int_{-\frac{2}{r}}^{\frac{2}{r}} \bigl(1 - f(t)\bigr) \dd t.
+\]
+因 $f(0) = 1$ 且 $f$ 在 $0$ 处连续，故当 $r \to \infty$ 时右端 $\to 0$，从而 $\{X_n\}$ 一致胎紧。
+
+\textcircled{\scriptsize 2} 再证 $F$ 与子列无关。由 $X_{n''} \xrightarrow{d} F$ 及 (1) 知 $f_{n''} \to f_\infty$（即 $f$），故 $F \sim f_\infty$ 与 $n''$ 无关。因此 $\{X_n\}$ 任一子列均有弱收敛子列且极限唯一，从而 $X_n \xrightarrow{d} X$。
+\end{proof}
+
+\begin{itemize}
+  \item $f(t)$ $2k+1$ 阶可微 $\nRightarrow \mathbb{E}|X|^{2k+1} < \infty$。
+
+  \textbf{反例}：$\mathbb{P}(X = \pm j) = \dfrac{c}{2 j^2 \log j}$（$j \ge 2$），则 $\mathbb{E}|X| = \infty$，但 $f(t)$ 有导数，即 $f'(t)$ 存在。\hfill$\square$
+  \item $f$ $2k$ 阶（原文写作 $2k+1$ 阶）可微 $\implies \mathbb{E}|X|^{2k} < \infty$。
+\end{itemize}
+
+\begin{proof}
+先证二阶情形（$n = 2$，原文记作 $k = 2$）：$f''(0)$ 存在且有限，二阶差分存在，故
+\begin{align*}
+  f''(0)
+  &= \lim_{h \to 0} \frac{f(h) - 2 f(0) + f(-h)}{h^2} \\
+  &= \lim_{h \to 0} \int_{\mathbb{R}} \frac{\e^{\ii t h} - 2 + \e^{-\ii t h}}{h^2} \dd F(t) \\
+  &= \lim_{h \to 0} \int_{\mathbb{R}} \frac{2 \cos(t h) - 2}{h^2} \dd F(t).
+\end{align*}
+由 Fatou 引理，
+\[
+  -f''(0) = \lim_{h \to 0} 2 \int_{\mathbb{R}} \frac{1 - \cos(t h)}{h^2} \dd F(t)
+  \ge \int_{\mathbb{R}} t^2 \dd F(t) = \mathbb{E}X^2.
+\]
+
+一般情形 $n = 2k$，用归纳法。设对 $n = 2k - 2$ 成立，则对 $n = 2k$ 有 $\mathbb{E}X^{2k-2} < \infty$。令
+\[
+  G(x) = \frac{1}{\mathbb{E}X^{2k-2}} \int_{-\infty}^{x} y^{2k-2} \dd F(y)
+\]
+为 d.f.，其 ch.f. 为
+% 原文笔误作 (-1)^{2k-1}，由 i^{2k-2} = (-1)^{k-1} 应为 (-1)^{k-1}
+\[
+  \psi(t) = \int \e^{\ii t x} \dd G(x)
+  = \frac{\int \e^{\ii t x} x^{2k-2} \dd F(x)}{\mathbb{E}X^{2k-2}}
+  = \frac{1}{\mathbb{E}X^{2k-2}} (-1)^{k-1} f^{(2k-2)}(t).
+\]
+因 $\psi''(0)$ 存在且有限，由二阶情形的结论知 $G(x)$ 的二阶矩存在，即
+\[
+  \int x^2 \dd G(x) = \frac{1}{\mathbb{E}X^{2k-2}} \int x^{2k} \dd F(x) < \infty \implies \mathbb{E}X^{2k} < \infty. \qedhere
+\]
+\end{proof}
+
+一定条件下，若 $f(t) = \sum_{m=0}^{\infty} \frac{(\ii t)^m}{m!} \mathbb{E}X^m$ 成立，则说明矩方法可以决定特征函数。
+
+\begin{theorem}
+若 $\limsup_{n \to \infty} \dfrac{(\mathbb{E}|X|^n)^{1/n}}{n} = r < \infty$，则当 $|t| < \dfrac{1}{\e r}$ 时，$\forall \theta \in \mathbb{R}$，有
+\[
+  f(t + \theta) = \sum_{n=0}^{\infty} \frac{t^n}{n!} f^{(n)}(\theta).
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{align*}
+  \left|f(t + \theta) - \sum_{n=0}^{k-1} \frac{t^n}{n!} f^{(n)}(\theta)\right|
+  &= \left|\mathbb{E}\e^{\ii(t+\theta)X} - \sum_{n=0}^{k-1} \frac{t^n}{n!} \mathbb{E}\!\left[\e^{\ii \theta X} (\ii X)^n\right]\right| \\
+  &= \left|\mathbb{E}\!\left[\e^{\ii \theta X}\left(\e^{\ii t X} - \sum_{n=0}^{k-1} \frac{(\ii t X)^n}{n!}\right)\right]\right| \\
+  &\le \mathbb{E}\frac{|t X|^k}{k!} = |t|^k \frac{\mathbb{E}|X|^k}{k!}.
+\end{align*}
+当 $k$ 充分大时，$(\mathbb{E}|X|^k)^{1/k} \le k(r + \varepsilon)$，故上式
+\[
+  \le |t|^k \frac{\bigl(k(r + \varepsilon)\bigr)^k}{k!} \le \bigl(\e |t| (r + \varepsilon)\bigr)^k.
+\]
+当 $|t| < \frac{1}{\e r}$ 时，取 $\varepsilon$ 充分小并令 $k \to \infty$ 即得。
+\end{proof}
+
+\begin{theorem}
+若 $\limsup_{n \to \infty} \dfrac{\bigl(\mathbb{E}(X^{2n})\bigr)^{\frac{1}{2n}}}{2n} = r < \infty$，则至多存在一个 d.f. $F$ 满足 $\mu_n = \int x^n \dd F(x)$。
+\end{theorem}
+
+\begin{proof}
+由 Cauchy--Schwarz 不等式，$\bigl(\mathbb{E}|X|^{2k+1}\bigr)^2 \le \mathbb{E}|X|^{2k} \cdot \mathbb{E}|X|^{2k+2}$，故
+\[
+  \limsup_{n \to \infty} \frac{(\mathbb{E}|X|^n)^{\frac{1}{n}}}{n} = r < \infty.
+\]
+当 $|t| < \frac{1}{\e r}$ 时，$f(t) = \sum_{n=0}^{\infty} \frac{(\ii t)^n}{n!} \mathbb{E}X^n$。因此若 $\mathbb{E}X^n = \mathbb{E}Y^n$（$\forall n$），则 $f_X(t) = f_Y(t)$ 在 $|t| < \frac{1}{\e r} = \text{const}$ 时成立。对 $t \in \mathbb{R}$，利用上一定理一次次展开即得 $f_X(t) = f_Y(t)$ 对全体 $t \in \mathbb{R}$ 成立。
+\end{proof}
+
+\begin{itemize}
+  \item 何种分布由矩决定？
+
+  正态分布：$\mathbb{E}X^{2k} = (2k - 1)!!$，故
+  \[
+    \limsup_{n \to \infty} \frac{(\mathbb{E}X^{2n})^{\frac{1}{2n}}}{2n}
+    = \lim_{n \to \infty} \frac{1}{2\sqrt{2}\, n} \left(\frac{(2n)!}{n!}\right)^{\frac{1}{2n}} = 0.
+  \]
+  因此，$X \sim N(0, 1)$ 且 $\mathbb{E}X^n = \mathbb{E}Y^n$（$\forall n$）$\implies Y \sim N(0, 1)$。
+  \item 由矩方法：$\mathbb{E}X_n^k \to \mathbb{E}X^k$（$\forall k$，其中 $X \sim N(0, 1)$）$\implies X_n \xrightarrow{d} N(0, 1)$。
+  \item 设 $X, X_n$ i.i.d.，$\mathbb{E}X = 0$，$\mathbb{E}X^2 = 1$，$X$ 的任何阶矩存在，则 $\dfrac{S_n}{\sqrt{n}} \xrightarrow{d} N(0, 1)$。\hfill$\square$
+\end{itemize}
+
+\medskip
+\noindent\rule{\linewidth}{0.4pt}
+\medskip
+
+由大数定律与中心极限定理知：设 $X_n$ i.i.d.，$\mathbb{E}X_n = 0$，$\operatorname{Var}X_n = 1$，则
+\[
+  \frac{S_n}{n} \xrightarrow{\text{a.s.}} 0, \qquad \frac{S_n}{\sqrt{n}} \xrightarrow{d} N(0, 1).
+\]
+问：一般地，$\dfrac{S_n - a_n}{b_n} \xrightarrow{d}$ 能否依分布收敛于别的分布？
+
+\begin{theorem}[Type and Law / 律与型定理]
+设 $\{a_n\}$，$\{b_n\}$ 为常值序列，$a_n > 0$，$\{F_n\}$ 弱收敛于非退化分布 $F(x)$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $F_n(a_n x + b_n) \xrightarrow{d} G(x)$，$G$ 非退化，则 $G(x) = F(ax + b)$ 且 $a_n \to a$，$b_n \to b$。
+  \item 若 $a_n \to a$，$b_n \to b$，则 $F_n(a_n x + b_n) \xrightarrow{d} F(ax + b)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Lindeberg--Feller CLT]
+对三角阵列 $\{X_{n,j}\}_{\substack{1 \le j \le k_n \\ n \ge 1}}$ 而言，若满足：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\forall n$：$X_{n,1}, \dots, X_{n,k_n}$ 独立；
+  \item $\mathbb{E} X_{n,k} = 0$，$\forall n, k \in \Z_+$；
+  \item $\sum_{j=1}^{k_n} \mathbb{E} X_{n,j}^2 = 1$；
+  \item[(4)$^*$] $\forall \eps > 0$，$\sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| \ge \eps\}}\bigr] \to 0$，
+\end{enumerate}
+则
+\[
+  \sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(0,1).
+\]
+\end{theorem}
+
+\begin{theorem}[Lindeberg--Feller]
+在满足独立性、零均值及方差和为 $1$ 的条件下，以下命题等价：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(0,1)$，且 $\max_{1 \le k \le k_n} \mathbb{E} X_{n,k}^2 \to 0$；
+  \item $\forall \eps > 0$，$\sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| \ge \eps\}}\bigr] \to 0$。
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Lyapunov]
+若存在 $\delta > 0$ 使得 $\sum_{k=1}^{k_n} \mathbb{E} |X_{n,k}|^{2+\delta} \to 0$，则 $\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(0,1)$。
+\end{corollary}
+
+\begin{theorem}[无穷小 CLT]
+若三角阵列 $\{X_{n,k}\}$ 满足
+\[
+  \forall \eps > 0, \qquad \lim_{n \to \infty} \max_{k} \mathbb{P}(|X_{n,k}| > \eps) = 0
+\]
+（由 Feller 条件包含），称作无穷小条件。则 $\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(b, c)$（$b \in \R$，$c > 0$ 为常数）的充要条件为：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $\forall \eps > 0$，$\sum_{k} \mathbb{P}(|X_{n,k}| > \eps) \to 0$；
+  \item $\sum_{k} \mathbb{E}\bigl[X_{n,k} \mathbf{1}_{\{|X_{n,k}| \le 1\}}\bigr] \to b$；
+  \item $\sum_{k} \operatorname{Var}\bigl(X_{n,k} \mathbf{1}_{\{|X_{n,k}| \le 1\}}\bigr) \to c$。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Feller]
+设 $X, X_1, X_2, \dots$ 为 i.i.d.\ 序列，以 $F$ 分布。以下等价：
+\begin{enumerate}[label=(\arabic*)]
+  \item 存在常数列 $\{a_n\}$，$\{m_k\}$ 使
+  \[
+    \frac{\sum_{k=1}^{n} (X_k - m_k)}{a_n} \xrightarrow{d} N(0,1)
+  \]
+  （原件旁注：$a_n^2$，$m_k = \mathbb{E}\bigl[X \mathbf{1}_{\{|X| < \cdots\}}\bigr]$）；
+  \item $L(x) = \mathbb{E}\bigl[X^2 \mathbf{1}_{\{|X| \le x\}}\bigr]$ 在 $+\infty$ 处缓变（即 $L$ 为 $(0,\infty)$ 上可测正函数，且 $\forall c > 0$，当 $x \to \infty$ 时 $\dfrac{L(cx)}{L(x)} \to 1$）；
+  \item $\displaystyle\lim_{x \to \infty} \frac{x^2 \mathbb{P}(|X| > x)}{\mathbb{E}\bigl[X^2 \mathbf{1}_{\{|X| \le x\}}\bigr]} = 0$。
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Karamata 引理]
+设 $X$ 非退化，$L(x) = \mathbb{E}\bigl[X^2 \mathbf{1}_{\{|X| \le x\}}\bigr]$ 缓变，则 $\forall m \in \R$，
+\[
+  L_m(x) = \mathbb{E}\bigl[(X - m)^2 \mathbf{1}_{\{|X - m| \le x\}}\bigr]
+\]
+也缓变，且 $\forall p \in [0, 2)$，
+\[
+  \lim_{x \to \infty} \frac{x^{2-p} \mathbb{E}\bigl[|X|^p \mathbf{1}_{\{|X| > x\}}\bigr]}{L(x)} = 0.
+\]
+\end{lemma}
+
+下面给出 Lindeberg--Feller CLT 的 $2$ 个证法。
+
+\begin{proof}[证法一（特征函数法）]
+即证：
+\[
+  \mathbb{E}\,\e^{\ii t \sum_{k=1}^{k_n} X_{n,k}} \longrightarrow \e^{-\frac{t^2}{2}}.
+\]
+希望写成乘积减去乘积，再用新引理拆开。
+
+设 $\sigma_{n,k}^2 = \mathbb{E} X_{n,k}^2$，$X_{n,k}$ 的特征函数（ch.f.）为 $f_{n,k}$。设 $G_{n,1}, \dots, G_{n,k_n}$ 为独立随机变量（r.v.），且满足
+\[
+  G_{n,k} \sim N(0, \sigma_{n,k}^2) \Longrightarrow G_{n,k} \text{ 的 ch.f. 为 } \e^{-\frac{t^2 \sigma_{n,k}^2}{2}}.
+\]
+于是（对固定的 $t \in \R$），
+\begin{align*}
+  \left|\mathbb{E}\,\e^{\ii t \sum_{k=1}^{k_n} X_{n,k}} - \e^{-\frac{t^2}{2}}\right|
+  &= \left|\prod_{k=1}^{k_n} \mathbb{E}\,\e^{\ii t X_{n,k}} - \prod_{k=1}^{k_n} \mathbb{E}\,\e^{\ii t G_{n,k}}\right| \\
+  &\le \sum_{k=1}^{k_n} \left|\mathbb{E}\,\e^{\ii t X_{n,k}} - \mathbb{E}\,\e^{\ii t G_{n,k}}\right| \\
+  &= \sum_{k=1}^{k_n} \left|\left(\mathbb{E}\,\e^{\ii t X_{n,k}} - 1 + \frac{t^2}{2}\sigma_{n,k}^2\right) - \left(\mathbb{E}\,\e^{\ii t G_{n,k}} - 1 + \frac{t^2}{2}\sigma_{n,k}^2\right)\right| \\
+  &\le \sum_{k=1}^{k_n} \left|\mathbb{E}\,\e^{\ii t X_{n,k}} - 1 + \frac{t^2}{2}\sigma_{n,k}^2\right|
+     + \sum_{k=1}^{k_n} \left|\mathbb{E}\,\e^{\ii t G_{n,k}} - 1 + \frac{t^2}{2}\sigma_{n,k}^2\right| \\
+  &\lesssim \sum_{k=1}^{k_n} \mathbb{E}\bigl[|X_{n,k}|^2 \wedge |X_{n,k}|^3\bigr]
+     + \sum_{k=1}^{k_n} \mathbb{E}\bigl[|G_{n,k}|^2 \wedge |G_{n,k}|^3\bigr].
+\end{align*}
+将第一项按 $\mathbf{1}_{\{|X_{n,k}| \le \eps\}}$ 与 $\mathbf{1}_{\{|X_{n,k}| > \eps\}}$ 拆开，得上式
+\[
+  \le \eps + \sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| > \eps\}}\bigr]
+     + \sum_{k=1}^{k_n} \mathbb{E}|G_{n,k}|^3.
+\]
+对高斯项，$\sum_{k=1}^{k_n} \mathbb{E}|G_{n,k}|^3 \lesssim \max_{k} \sigma_{n,k}$（原件此处记作 $\lesssim \max_k \sigma_{n,k}^2$），而
+\begin{align*}
+  \max_{k} \sigma_{n,k}^2
+  = \max_{k} \mathbb{E} X_{n,k}^2
+  &\le \max_{k} \Bigl(\mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| < \eps\}}\bigr]
+     + \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| \ge \eps\}}\bigr]\Bigr) \\
+  &\le \eps^2 + \sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| \ge \eps\}}\bigr]
+  \longrightarrow \eps^2 \longrightarrow 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[证法二（Lindeberg 替换法）]
+设 $X_{n,k}$，$G_{n,k}$ 相互独立，令
+\[
+  Z_{n,k} = G_{n,1} + \dots + G_{n,k-1} + X_{n,k+1} + \dots + X_{n,k_n}, \qquad 1 \le k \le k_n.
+\]
+设 $f$ 为具有 $2, 3$ 阶有界导数的函数，$G \sim N(0,1)$。则
+\[
+  \mathbb{E} f(X_{n,1} + \dots + X_{n,k_n}) - \mathbb{E} f(G)
+  = \sum_{k=1}^{k_n} \Bigl(\mathbb{E} f(Z_{n,k} + X_{n,k}) - \mathbb{E} f(Z_{n,k} + G_{n,k})\Bigr).
+\]
+由
+\[
+  \left|f(x+y) - \left(f(x) + f'(x)y + \frac{1}{2}f''(x)y^2\right)\right| \le M (y^2 \wedge |y|^3),
+  \qquad M = \left(\frac{1}{6}\sup_{x}|f^{(3)}(x)|\right) \vee \sup_{x}|f''(x)|,
+\]
+故
+\begin{align*}
+  \left|\mathbb{E}\left[f(Z_{n,k} + X_{n,k}) - f(Z_{n,k}) - \frac{\sigma_{n,k}^2}{2} f''(Z_{n,k})\right]\right|
+  &\le M\,\mathbb{E}\bigl[X_{n,k}^2 \wedge |X_{n,k}|^3\bigr], \\
+  \left|\mathbb{E}\left[f(Z_{n,k} + G_{n,k}) - f(Z_{n,k}) - \frac{\sigma_{n,k}^2}{2} f''(Z_{n,k})\right]\right|
+  &\le M\,\mathbb{E}\bigl[G_{n,k}^2 \wedge |G_{n,k}|^3\bigr].
+\end{align*}
+从而 $\mathbb{E}\bigl[f(X_{n,1} + \dots + X_{n,k_n})\bigr] \to \mathbb{E} f(G)$。由 Portmanteau 定理知 CLT 成立。
+\end{proof}
+
+\subsection*{\S 2.3\quad Stein 方法与正态逼近}
+
+记 $Nf := \mathbb{E}[f(X)]$，其中 $X \sim N(0,1)$。
+
+\begin{theorem}[Stein Criteria]
+$X \sim N(0,1) \Longleftrightarrow \forall f \in C_c^\infty$，$\mathbb{E} f'(X) = \mathbb{E}[X f(X)]$。
+\end{theorem}
+
+\begin{proof}[证明（$\Longrightarrow$ 部分）]
+设 $X \sim N(0,1)$，$N|f'| < \infty$，标准正态密度为 $\varphi(x)$，则
+\begin{align*}
+  \mathbb{E} f'(X)
+  &= \int_{-\infty}^{\infty} f'(x) \varphi(x) \dd x \\
+  &= \int_{-\infty}^{0} f'(x) \dd x \int_{-\infty}^{x} \varphi'(z) \dd z
+     - \int_{0}^{\infty} f'(x) \dd x \int_{x}^{\infty} \varphi'(z) \dd z \\
+  &= \int_{-\infty}^{0} \varphi'(z) \dd z \int_{z}^{0} f'(x) \dd x
+     - \int_{0}^{\infty} \varphi'(z) \dd z \int_{0}^{z} f'(x) \dd x \\
+  &= \int_{-\infty}^{0} \varphi'(z) \bigl(f(0) - f(z)\bigr) \dd z
+     - \int_{0}^{\infty} \varphi'(z) \bigl(f(z) - f(0)\bigr) \dd z \\
+  &= \int_{-\infty}^{\infty} \varphi'(z) \bigl(f(0) - f(z)\bigr) \dd z
+   = \int_{-\infty}^{\infty} z \varphi(z) f(z) \dd z
+   = \mathbb{E}[X f(X)]. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Berry--Esseen]
+设 $X, X_1, \dots, X_n$ 为 i.i.d.\ 随机变量，满足 $\mathbb{E} X = 0$，$\mathbb{E} X^2 = \sigma^2 > 0$，$\mathbb{E}|X|^3 < \infty$，则
+\[
+  \sup_{x \in \R} \left|\mathbb{P}\!\left(\frac{S_n}{\sqrt{n}\sigma} \le x\right) - \Phi(x)\right|
+  \lesssim \frac{\mathbb{E}|X|^3}{\sqrt{n}\sigma^3}.
+\]
+\end{theorem}
+
+\subsection*{\S 2.4\quad Poisson 收敛}
+
+设 $X, X_1, \dots, X_n$ i.i.d.\ $\sim B(1,p)$，$S_n \sim B(n,p)$，$\mathbb{E} S_n = np$。由 CLT，
+\[
+  \frac{S_n - np}{\sqrt{np(1-p)}} \xrightarrow{d} N(0,1).
+\]
+若设 $X_{n1}, \dots, X_{nn}$ i.i.d.，$X_{ni} \sim B(1, p_n)$，$p = p_n$ 满足 $n p_n \to \lambda \in (0,\infty)$，则 $S_n = \sum_{i=1}^{n} X_{ni} \xrightarrow{d} P(\lambda)$：
+\[
+  \mathbb{P}(S_n = k) = \binom{n}{k} p_n^k (1 - p_n)^{n-k}
+  \sim \frac{n^k}{k!} p_n^k (1 - p_n)^{n-k}
+  \longrightarrow \frac{\lambda^k}{k!}\,\e^{-\lambda}.
+\]
+
+\begin{theorem}
+设 $\{X_{n,k}\}$ 为独立阵列，$\mathbb{P}(X_{n,k} = 1) = p_{n,k} = 1 - \mathbb{P}(X_{n,k} = 0)$。若有：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\sum_{k=1}^{k_n} p_{n,k} \to \lambda \in (0,\infty)$；
+  \item $\max_{1 \le k \le k_n} p_{n,k} \to 0$，
+\end{enumerate}
+则 $S_n = X_{n,1} + \dots + X_{n,k_n} \xrightarrow{d} P(\lambda)$。
+\end{theorem}
+
+\begin{proof}[证明]
+$X_{n,k}$ 的特征函数为 $f_{n,k}(t) = (1 - p_{n,k}) + \e^{\ii t} p_{n,k}$，从而
+\[
+  \mathbb{E}\,\e^{\ii t S_n} = \prod_{k=1}^{k_n} \bigl(1 + p_{n,k}(\e^{\ii t} - 1)\bigr).
+\]
+而 $P(\lambda)$ 的 ch.f.\ 为 $\e^{\lambda(\e^{\ii t} - 1)}$。考虑：
+\begin{align*}
+  \left|\prod_{k=1}^{k_n} \bigl(1 + p_{n,k}(\e^{\ii t} - 1)\bigr)
+      - \prod_{k=1}^{k_n} \e^{p_{n,k}(\e^{\ii t} - 1)}\right|
+  &\le \sum_{k=1}^{k_n} \left|\exp\bigl(p_{n,k}(\e^{\ii t} - 1)\bigr) - \bigl(1 + p_{n,k}(\e^{\ii t} - 1)\bigr)\right| \\
+  &\le \sum_{k=1}^{k_n} p_{n,k}^2 |\e^{\ii t} - 1|^2 \qquad \bigl(\text{利用 } |\e^b - 1 - b| \le |b|^2,\ \operatorname{Re} b \le 0\bigr) \\
+  &\le 4 \sum_{k=1}^{k_n} p_{n,k}^2
+   \le 4 \sup_{k} p_{n,k} \sum_{k=1}^{k_n} p_{n,k} \longrightarrow 0. \qedhere
+\end{align*}
+\end{proof}
+
+\textbf{全变差距离}：定义
+\[
+  \|\mu - \nu\|_{\mathrm{Var}} = \sup_{A \in \mathcal{F}} |\mu(A) - \nu(A)|.
+\]
+因此 $\|P_n - P\| \to 0 \Longrightarrow P_n \xrightarrow{d} P$。对离散 r.v.，有
+\[
+  \|\mu - \nu\| = \frac{1}{2}\sum_{i} |\mu_i - \nu_i|.
+\]
+
+\begin{lemma}
+$\|\mu_1 * \mu_2 - \nu_1 * \nu_2\| \le \|\mu_1 - \nu_1\| + \|\mu_2 - \nu_2\|$。
+\end{lemma}
+
+\begin{proof}[证明]
+\begin{align*}
+  \mathrm{LHS}
+  &= \frac{1}{2}\sum_{x} |\mu_1 * \mu_2(x) - \nu_1 * \nu_2(x)| \\
+  &\le \frac{1}{2}\sum_{x}\sum_{y} |\mu_1(x-y)\mu_2(y) - \nu_1(x-y)\nu_2(y)| \\
+  &\le \|\mu_1 - \nu_1\| + \|\mu_2 - \nu_2\| \qquad (\text{插项}). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}
+设 $\mu(1) = p = 1 - \mu(0)$，$\nu \sim \mathrm{Poi}(p)$，则 $\|\mu - \nu\| \le p^2$。
+\end{lemma}
+
+\begin{proof}[证明]
+\begin{align*}
+  2\|\mu - \nu\|
+  &= \sum_{i} |\mu_i - \nu_i|
+   = |\mu_0 - \nu_0| + |\mu_1 - \nu_1| + \sum_{i \ge 2} |\mu_i - \nu_i| \\
+  &= |1 - p - \e^{-p}| + |p - p\e^{-p}| + 1 - \e^{-p}(1 + p) \\
+  &= 2p(1 - \e^{-p}) \le 2p^2. \qedhere
+\end{align*}
+\end{proof}
+
+下面用全变差距离证明 Poisson 收敛：$S_n = X_{n1} + \dots + X_{n k_n} \xrightarrow{d} P(\lambda)$。
+
+\begin{proof}[证明]
+设 $X_{n,k} \sim \mu_{n,k}$，$S_n \sim \mu_n$；设 $\nu_{n,k}$，$\nu_n$ 分别为参数为 $p_{n,k}$ 与 $\lambda_n = \sum_{k=1}^{k_n} p_{n,k}$ 的 Poisson 分布。则
+\[
+  \mu_n = \mu_{n1} * \dots * \mu_{n k_n}, \qquad \nu_n = \nu_{n1} * \dots * \nu_{n k_n},
+\]
+从而
+\[
+  \|\mu_n - \nu_n\| \le \sum_{k=1}^{k_n} \|\mu_{n,k} - \nu_{n,k}\| \le \sum_{k=1}^{k_n} p_{n,k}^2 \longrightarrow 0.
+\]
+又由 $\nu_n \xrightarrow{d} \nu$（其中 $\nu \sim P(\lambda)$），可得 $\mu_n \xrightarrow{d} \nu$。
+\end{proof}
+
+\begin{theorem}[Poisson 收敛定理]
+设非负整数值的 r.v.\ 阵列 $\{X_{n,k}\}_{1 \le k \le k_n}$ 满足无穷小条件，则
+\[
+  \sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} P(\lambda)
+\]
+当且仅当：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $\sum_{k} \mathbb{P}(X_{n,k} > 1) \to 0$；
+  \item $\sum_{k} \mathbb{P}(X_{n,k} = 1) \to \lambda$。
+\end{enumerate}
+（注：作 $X'_{n,k} = X_{n,k}\mathbf{1}_{\{X_{n,k} = 1\}}$，用 BC 引理。）
+\end{theorem}
+
+\subsection*{\S 2.5\quad Stable Laws}
+
+\textbf{Recall}：设 $X_n$ i.i.d.，则 $\mathbb{E}\bigl[X^2 \mathbf{1}_{\{|X| \le x\}}\bigr]$ 缓变 $\Longleftrightarrow \dfrac{S_n - a_n}{b_n} \xrightarrow{d} N(0,1)$。若条件不满足，则会收敛于其它分布。
+
+\begin{definition}
+称分布 $F$ 或其特征函数（ch.f.）$f$ 稳定，若 $\forall k \in \Z_+$，$\exists c_k > 0$ 以及 $\nu_k \in \R$ 使得
+\[
+  (f(t))^k = \e^{\ii \nu_k t} \cdot f(c_k t).
+\]
+对 i.i.d.\ 序列 $\{X_n\}$ 稳定，则 $S_k \stackrel{d}{=} c_k X + \nu_k$。
+\end{definition}
+
+\begin{example}
+设 $X_n$ i.i.d.\ $\sim \mathrm{Cauchy}(a)$，密度 $p(x) = \dfrac{a}{\pi(x^2 + a^2)}$，则 $\dfrac{S_n}{n} \stackrel{d}{=} X$，从而柯西分布为稳定分布。
+\end{example}
+
+\begin{proof}[证明]
+特征函数为
+\[
+  \int_{-\infty}^{\infty} \frac{a}{\pi(x^2 + a^2)}\,\e^{\ii t x} \dd x = \e^{-a|t|}.
+\]
+于是
+\[
+  f_{\frac{S_n}{n}}(t) = \mathbb{E}\,\e^{\ii t \frac{S_n}{n}} = \prod_{i=1}^{n} \mathbb{E}\,\e^{\ii t \frac{X_i}{n}} = \e^{-a|t|}. \qedhere
+\]
+\end{proof}
+
+\begin{example}[幂律分布]
+设 $\mathbb{P}(|X| > x) = x^{-\alpha}$（$x \ge 1$），且 $X$ 对称，$0 < \alpha < 2$（注：$x^{-\alpha} L(x)$ 称作正则变化）。则存在随机变量 $Y$ 使得
+\[
+  \frac{S_n}{n^{1/\alpha}} \xrightarrow{d} Y.
+\]
+\end{example}
+
+\begin{proof}[计算]
+特征函数满足（对 $t > 0$，当 $t \to 0^+$ 时）：
+\begin{align*}
+  1 - f_X(t)
+  &= \int_{|x| \ge 1} (1 - \e^{\ii t x}) \frac{\alpha}{2|x|^{\alpha+1}} \dd x
+   = \alpha \int_{x \ge 1} \frac{1 - \cos(tx)}{x^{\alpha+1}} \dd x \\
+  &\xlongequal{u = tx} \alpha t^{\alpha} \int_{t}^{\infty} \frac{1 - \cos u}{u^{\alpha+1}} \dd u
+   \sim \alpha t^{\alpha} \int_{0}^{\infty} \frac{1 - \cos u}{u^{\alpha+1}} \dd u
+   = c t^{\alpha}.
+\end{align*}
+由此可得 $\mathbb{E}\,\e^{\ii t \frac{S_n}{n^{1/\alpha}}} \longrightarrow \e^{-c|t|^{\alpha}}$。
+\end{proof}
+
+\begin{theorem}
+存在 i.i.d.\ 随机变量 $X_1, \dots, X_n, \dots$ 以及常数列 $a_n > 0$，$b_n$ 使
+\[
+  \frac{S_n - b_n}{a_n} \xrightarrow{d} F
+\]
+的充要条件为 $F$ 是稳定分布。
+\end{theorem}
+
+这说明 i.i.d.\ r.v.\ 作正规化、中心化后至多能收敛于稳定分布。
+
+\begin{proof}[证明]
+$(\Longleftarrow)$：若 $F$ 稳定，则特征函数满足 $(f(t))^n = \e^{\ii \nu_n t} \cdot f(c_n t)$（$\exists c_n > 0,\ \nu_n$），故
+\[
+  \frac{S_n - \nu_n}{c_n} \stackrel{d}{=} F,
+\]
+因为其 ch.f.\ 为 $f\!\left(\dfrac{t}{c_n}\right)^n \e^{-\ii t \frac{\nu_n}{c_n}} = f(t)$。
+
+$(\Longrightarrow)$：设 $Z_n = \dfrac{S_n - b_n}{a_n}$，则
+\[
+  Z_{kn} a_{kn} = S_{kn} - b_{kn} = \bigl(S_n + (S_{2n} - S_n) + \dots + (S_{kn} - S_{(k-1)n})\bigr) - b_{kn}.
+\]
+令 $S_n^i = S_{in} - S_{(i-1)n}$，$S_0 = 0$，则 $S_n^1, S_n^2, \dots, S_n^k$ 相互独立。因此
+\[
+  Z_{kn} a_{kn} = (S_n^1 - b_n) + \dots + (S_n^k - b_n) - b_{kn} + k b_n,
+\]
+从而
+\[
+  \frac{a_{kn} Z_{kn} + b_{kn} - k b_n}{a_n} = \sum_{i=1}^{k} \frac{S_n^i - b_n}{a_n} \xrightarrow{d} \underbrace{F * \dots * F}_{k\text{ 次}}.
+\]
+而 $Z_{kn} \xrightarrow{d} F$。若 $F$ 非退化，由律与型（Type and Law）定理，存在 $\widetilde{a}_k, \widetilde{b}_k$ 使得
+\[
+  (F * \dots * F)(x) = F(\widetilde{a}_k x + \widetilde{b}_k),
+\]
+故 $F$ 稳定（stable）。
+\end{proof}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item Stable Law 的 ch.f.\ 为
+  \[
+    f(t) = \exp\Bigl\{\ii t c - b |t|^{\alpha}\bigl(1 + \ii \kappa \sgn(t)\omega_{\alpha}(t)\bigr)\Bigr\},
+  \]
+  其中 $-1 \le \kappa \le 1$，$\alpha \in (0, 2]$（原件笔作 $\alpha \in [0, 2]$），
+  \[
+    \omega_{\alpha}(t) = \begin{cases}
+      \tan\!\left(\dfrac{\pi\alpha}{2}\right), & \alpha \ne 1, \\[8pt]
+      \dfrac{2}{\pi}\ln |t|, & \alpha = 1.
+    \end{cases}
+  \]
+  当 $\alpha = 2$ 时为正态分布。
+  \item 密度
+  \[
+    p(x) = \frac{1}{\sqrt{2\pi x^3}} \exp\!\left\{-\frac{1}{2x}\right\}, \qquad x > 0
+  \]
+  为 stable law（是 B.M.\ 首中时）。
+\end{enumerate}
+\end{remark}
+
+\begin{definition}[吸引场]
+设 $X, X_1, \dots, X_n$ 为 i.i.d.\ 随机变量，若存在 $a_n, b_n$ 使 $\dfrac{S_n - a_n}{b_n} \xrightarrow{d} F$，则称 $X$ 属于 $F$ 的吸引场。
+\end{definition}
+
+\begin{theorem}
+$X$ 属于某个具有指数 $\alpha \in (0, 2)$ 的稳定分布的吸引场，当且仅当：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathbb{P}(|X| > x) = x^{-\alpha} L(x)$，$L(x)$ 缓变；
+  \item $\displaystyle\lim_{x \to \infty} \frac{\mathbb{P}(X > x)}{\mathbb{P}(|X| > x)} = \theta \in [0, 1]$。
+\end{enumerate}
+若 (1)、(2) 成立，取
+\[
+  a_n = \inf\left\{x : \mathbb{P}(|X| > x) \le \frac{1}{n}\right\},
+  \qquad b_n = n\,\mathbb{E}\bigl[X \mathbf{1}_{\{|X| \le a_n\}}\bigr],
+\]
+则 $\dfrac{S_n - b_n}{a_n} \xrightarrow{d} F$，且在 $F$ 的 ch.f.\ 中 $\kappa = 2\theta - 1$。
+\end{theorem}
+
+\subsection*{\S 2.5\quad 无穷可分分布}
+
+\begin{definition}
+称特征函数 $f(t)$ 为无穷可分分布（i.d.），若 $\forall n \in \N_+$，$\exists f_n(t)$ 使得 $f(t) = (f_n(t))^n$。
+
+等价地，分布 $F$ 为 i.d.\ 当且仅当 $\forall n \in \N_+$，存在 i.i.d.\ 随机变量 $Y_{n1}, \dots, Y_{nn}$ 使得 $Y_{n1} + \dots + Y_{nn} \stackrel{d}{=} F$。
+\end{definition}
+
+\noindent $\bullet$ 任一无穷可分分布对应一个 L\'evy 过程。
+
+\begin{theorem}
+设 r.v.\ 阵列 $\{X_{n,k} : 1 \le k \le n\}$ 满足：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\forall n$，$X_{n,1}, \dots, X_{n,n}$ i.i.d.；
+  \item $X_{n,1} + \dots + X_{n,n} \xrightarrow{d} F$，
+\end{enumerate}
+则 $F$ 为上述阵列的极限分布 $\Longleftrightarrow F$ 为 i.d.（注：稳定分布一定无穷可分。）
+\end{theorem}
+
+\begin{proof}[证明]
+$(\Longleftarrow)$：显然。
+
+$(\Longrightarrow)$：先考虑二等分（原件记作 $n = 2$）。令
+\[
+  S_{2n} = \sum_{i=1}^{2n} X_{2n,i} = \underbrace{\sum_{i=1}^{n} X_{2n,i}}_{Y_n} + \underbrace{\sum_{i=n+1}^{2n} X_{2n,i}}_{Y'_n},
+\]
+则 $Y_n, Y'_n$ i.i.d.。下证 $\{Y_n\}$ 一致胎紧：由
+\begin{align*}
+  \mathbb{P}(Y_n > x)^2 &= \mathbb{P}(Y_n > x,\ Y'_n > x) \le \mathbb{P}(S_{2n} > 2x), \\
+  \mathbb{P}(Y_n < -x)^2 &\le \mathbb{P}(S_{2n} < -2x),
+\end{align*}
+可得 $\{Y_n\}$ 一致胎紧。
+
+由 Helly 定理，存在子列 $\{n_k\}$ 使得
+\[
+  \left.\begin{aligned}
+    Y_{n_k} &\xrightarrow{d} Y, \\
+    Y'_{n_k} &\xrightarrow{d} Y', \\
+    Y &\stackrel{d}{=} Y', \quad Y, Y' \text{ 独立}
+  \end{aligned}\right\}
+  \Longrightarrow S_{2n_k} = Y_{n_k} + Y'_{n_k} \xrightarrow{d} Y + Y'.
+\]
+因此 $F \stackrel{d}{=} Y + Y'$，从而 $f_F(t) = (f_Y(t))^2$。类似地，对任意 $k \in \N_+$ 存在 $Z$ 使 $f_F(t) = (f_Z(t))^k$，故 $F$ 无穷可分。
+\end{proof}
+
+\begin{theorem}
+设独立阵列 $\{X_{n,k}\}$ 满足无穷小条件，则其行和的极限分布族与无穷可分分布族重合。
+\end{theorem}
+
+\noindent $\bullet$ 若 $f(t)$ 为 i.d.，则 $\forall t \in \R$，$f(t) \ne 0$。
+
+\begin{theorem}[L\'evy--Khinchin 定理]
+$f(t)$ 为 i.d.\ 当且仅当其特征函数具有如下表示：
+\[
+  f(t) = \exp\left\{\ii c t - \frac{\sigma^2 t^2}{2} + \int \left(\e^{\ii t x} - 1 - \frac{\ii t x}{1 + x^2}\right) \nu(\dd x)\right\},
+\]
+其中 $\nu$ 为 L\'evy 测度，满足 $\nu(\{0\}) = 0$ 及 $\displaystyle\int (1 \wedge x^2)\,\nu(\dd x) < \infty$。
+\end{theorem}
+
+\section*{\S 3\quad 离散鞅论}
+
+\subsection*{\S 3.1\quad 停时}
+
+\begin{definition}
+称 $T : \Omega \to J_+ \cup \{\infty\}$ 为\textbf{停时}，若 $\forall t \in J_+$，$\{T \le t\} \in \mathcal{F}_t$；称为\textbf{宽停时}，若 $\forall t \in J_+$，$\{T < t\} \in \mathcal{F}_t$。
+\end{definition}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item 停时是宽停时。
+  \item 若 $T$ 为 $\{\mathcal{F}_t\}$ 宽停时，则 $T$ 为 $\{\mathcal{F}_{t+}\}$ 停时，其中 $\mathcal{F}_{t+} = \bigcap_{s > t} \mathcal{F}_s$（当 $s < t$ 时有 $\mathcal{F}_{s+} \subseteq \mathcal{F}_{t+}$）。事实上，要证 $\{T \le t\} \in \mathcal{F}_{t+}$，只需注意
+  \[
+    \{T \le t\} = \bigcap_{n=1}^{\infty} \left\{T < t + \frac{1}{n}\right\} \in \bigcap_{n=1}^{\infty} \mathcal{F}_{t + \frac{1}{n}} = \mathcal{F}_{t+}.
+  \]
+  \item 当 $J = \Z$ 时，$T$ 为 $\{\mathcal{F}_n\}$ 宽停时 $\Longleftrightarrow T + 1$ 为 $\{\mathcal{F}_n\}$ 停时。
+\end{enumerate}
+\end{remark}
+
+\begin{example}
+设 $X = \{X_t : t \in J_+\}$ 满足 $X_t \in \mathcal{F}_t$，$A \subset \R$ 可测，定义
+\[
+  D_A = \inf\{t \ge 0 : X_t \in A\}, \qquad \tau_A = \inf\{t > 0 : X_t \in A\},
+\]
+并约定 $\inf \varnothing = +\infty$（原件笔误作 $-\infty$）。
+\begin{itemize}
+  \item 当 $J = \Z$ 时，$D_A, \tau_A$ 均为停时。事实上：
+  \[
+    \{D_A \le n\} = \bigcup_{k=0}^{n} \{X_k \in A\} \in \mathcal{F}_n,
+    \qquad
+    \{\tau_A \le n\} = \bigcup_{k=1}^{n} \{X_k \in A\} \in \mathcal{F}_n.
+  \]
+  \item 当 $J = \R$ 时，设 $\{X_t\}$ 右连续（即当 $t \to s^+$ 时 $X_t \xrightarrow{\text{a.s.}} X_s$）。若 $A$ 为开集且 $X$ 右连，则 $D_A = \tau_A$，且
+  \[
+    \{D_A < t\} = \bigcup_{\substack{s < t \\ s \in \Q_+}} \{X_s \in A\} \in \mathcal{F}_t,
+  \]
+  故 $D_A, \tau_A$ 为宽停时，从而是 $\{\mathcal{F}_{t+}\}$ 停时。
+  \item 若 $A$ 为闭集且 $X$ 连续，则 $D_A$ 为停时：
+  \[
+    \{D_A \le t\} = \left\{\inf_{\substack{s \in \Q_+ \\ s \le t}} d(X_s, A) = 0\right\} \in \mathcal{F}_t.
+  \]
+\end{itemize}
+\end{example}
+
+\begin{proposition}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item 当 $J = \Z$ 时，$T$ 为停时 $\Longleftrightarrow \forall n,\ \{T = n\} \in \mathcal{F}_n$。
+  \item 若 $S, T$ 为停时，则 $S \vee T$，$S \wedge T$，$S + T$ 为停时。
+  \item 若 $\{T_n\}$ 为 $\{\mathcal{F}_t\}$ 停时，则 $\bigvee_n T_n$ 为 $\{\mathcal{F}_t\}$ 停时。
+  \item 当 $J = \R$ 时，若 $T_n$ 为 $\{\mathcal{F}_t\}$ 停时且 $T_n \downarrow$，则 $\bigwedge_n T_n$ 为 $\{\mathcal{F}_{t+}\}$ 停时。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[验证 (2) 中 $S + T$ 为停时]
+对任意 $t > 0$，
+\begin{align*}
+  \{T + S > t\}
+  &= \{T = 0,\ S > t\} \cup \{S = 0,\ T > t\} \cup \{T \ge t,\ S > 0\} \cup \{0 < T < t,\ T + S > t\},
+\end{align*}
+其中最后一项可表为
+\[
+  \{0 < T < t,\ T + S > t\} = \bigcup_{\substack{r \in \Q \\ 0 < r < t}} \{r < T < t,\ r + S > t\} \in \mathcal{F}_t,
+\]
+故 $\{T + S > t\} \in \mathcal{F}_t$，从而 $\{T + S \le t\} \in \mathcal{F}_t$。
+\end{proof}
+
+\noindent $\bullet$ 定义停时 $\sigma$-代数：
+\[
+  \mathcal{F}_T = \{A \in \mathcal{F}_{\infty} : A \cap \{T \le t\} \in \mathcal{F}_t,\ \forall t \ge 0\}.
+\]
+则有以下性质：
+\begin{enumerate}[label=(\arabic*)]
+  \item $T \in \mathcal{F}_T$；
+  \item $S \le T \Longrightarrow \mathcal{F}_S \subseteq \mathcal{F}_T$；
+  \item $\mathcal{F}_S \cap \mathcal{F}_T = \mathcal{F}_{S \wedge T}$；
+  \item $\mathcal{F}_S \vee \mathcal{F}_T = \mathcal{F}_{S \vee T} = \{A \cup B : A \in \mathcal{F}_S,\ B \in \mathcal{F}_T,\ A \cap B = \varnothing\}$；
+  \item $\{S \le T\},\ \{S < T\},\ \{S = T\} \in \mathcal{F}_{S \wedge T}$。
+\end{enumerate}
+此外还有如下迹 $\sigma$-代数恒等式：
+\begin{align*}
+  \mathcal{F}_{S \vee T} \cap \{S \le T\} &= \mathcal{F}_T \cap \{S \le T\}, \\
+  \mathcal{F}_{S \wedge T} \cap \{S \le T\} &= \mathcal{F}_S \cap \{S \le T\}, \\
+  \mathcal{F}_{S \vee T} \cap \{S < T\} &= \mathcal{F}_T \cap \{S < T\}, \\
+  \mathcal{F}_{S \wedge T} \cap \{S < T\} &= \mathcal{F}_S \cap \{S < T\}, \\
+  \mathcal{F}_{S \vee T} \cap \{S = T\} &= \mathcal{F}_{S \wedge T} \cap \{S = T\} = \mathcal{F}_S \cap \{S = T\}.
+\end{align*}
+
+\begin{proof}[(4) 的证明]
+只需证 $\mathcal{F}_{S \vee T} \subseteq \{A \cup B : A \in \mathcal{F}_S,\ B \in \mathcal{F}_T,\ A \cap B = \varnothing\}$。设 $C \in \mathcal{F}_{S \vee T}$，将其分解为
+\[
+  C = \bigl(C \cap \{S \le T\}\bigr) \cup \bigl(C \cap \{S > T\}\bigr),
+\]
+其中
+\[
+  C \cap \{S \le T\} \in \mathcal{F}_{S \vee T} \cap \{S \le T\} = \mathcal{F}_T \cap \{S \le T\} \subseteq \mathcal{F}_T,
+\]
+同理 $C \cap \{S > T\} \in \mathcal{F}_S$，且两项互不相交。
+\end{proof}
+
+\subsection*{\S 3.2\quad 条件期望与【原件此处模糊】鞅}
+
+\begin{proposition}
+设 $X \in L^1$，$X_n := \mathbb{E}[X \mid \mathcal{F}_n]$。则对任意有限（离散）停时 $T$，有
+\[
+  X_T = \mathbb{E}[X \mid \mathcal{F}_T].
+\]
+\end{proposition}
+
+\begin{proof}[证明]
+\textbf{Step 1}：证明 $X_T \in \mathcal{F}_T$，即证 $\forall n \in \N$ 及任意可测集 $A$，$\{X_T \in A\} \cap \{T \le n\} \in \mathcal{F}_n$。事实上，
+\[
+  \{X_T \in A\} \cap \{T \le n\}
+  = \bigcup_{m=0}^{n} \bigl(\{X_m \in A\} \cap \{T = m\}\bigr)
+  \in \bigvee_{m=0}^{n} \mathcal{F}_m \subseteq \mathcal{F}_n.
+\]
+
+\textbf{Step 2}：证明 $\forall A \in \mathcal{F}_T$，有 $\displaystyle\int_A X_T = \int_A \mathbb{E}(X \mid \mathcal{F}_T)$。对任意 $n$，因 $A \cap \{T = n\} \in \mathcal{F}_n$，有
+\[
+  \int_{A \cap \{T = n\}} X_T = \int_{A \cap \{T = n\}} X_n = \int_{A \cap \{T = n\}} X.
+\]
+对 $n$ 求和，即得 $\displaystyle\int_A X_T = \int_A X$，$\forall A \in \mathcal{F}_T$。
+\end{proof}
+
+\begin{lemma}
+设 $\mathcal{G}, \mathcal{H}$ 为两个 $\sigma$-代数，$\xi, \eta$ 可积，$A \in \mathcal{G} \cap \mathcal{H}$。若 $\mathcal{G} \cap A = \mathcal{H} \cap A$ 且在 $A$ 上 $\xi = \eta$ a.s.，则在 $A$ 上
+\[
+  \mathbb{E}[\xi \mid \mathcal{G}] = \mathbb{E}[\eta \mid \mathcal{H}] \quad \text{a.s.}
+\]
+\end{lemma}
+
+\begin{proof}[证明]
+令 $B = A \cap \bigl\{\mathbb{E}[\xi \mid \mathcal{G}] > \mathbb{E}[\eta \mid \mathcal{H}]\bigr\}$，只需证 $\mathbb{P}(B) = 0$。
+
+先证 $B \in \mathcal{G} \cap \mathcal{H}$。注意
+\[
+  B = \bigl\{\mathbf{1}_A \mathbb{E}[\xi \mid \mathcal{G}] > \mathbf{1}_A \mathbb{E}[\eta \mid \mathcal{H}]\bigr\}.
+\]
+显然 $\mathbf{1}_A \mathbb{E}[\xi \mid \mathcal{G}] \in \mathcal{G}$。为证 $\mathbf{1}_A \mathbb{E}[\xi \mid \mathcal{G}] \in \mathcal{H}$，只需证 $\forall x \in \R$，$\bigl\{\mathbf{1}_A \mathbb{E}[\xi \mid \mathcal{G}] \le x\bigr\} \in \mathcal{H}$：
+\[
+\begin{cases}
+  x < 0: & \mathrm{LHS} = A \cap \bigl\{\mathbb{E}[\xi \mid \mathcal{G}] \le x\bigr\} \in A \cap \mathcal{G} = \mathcal{H} \cap A \subseteq \mathcal{H}, \\
+  x \ge 0: & \mathrm{LHS} = A^c \cup \Bigl(A \cap \bigl\{\mathbb{E}[\xi \mid \mathcal{G}] \le x\bigr\}\Bigr) \in \mathcal{H}.
+\end{cases}
+\]
+类似地，$\mathbf{1}_A \mathbb{E}[\eta \mid \mathcal{H}] \in \mathcal{G} \cap \mathcal{H}$，故 $B \in \mathcal{G} \cap \mathcal{H}$。
+
+再考虑 $\mathbb{E}\Bigl[\mathbf{1}_B \bigl(\mathbb{E}[\xi \mid \mathcal{G}] - \mathbb{E}[\eta \mid \mathcal{H}]\bigr)\Bigr]$。由于 $B \subseteq A$ 且在 $A$ 上 $\xi = \eta$ a.s.，有
+\[
+  \mathbb{E}\bigl[\mathbb{E}[\xi \mid \mathcal{G}]\mathbf{1}_B\bigr]
+  = \mathbb{E}[\xi \mathbf{1}_B]
+  = \mathbb{E}[\eta \mathbf{1}_B]
+  = \mathbb{E}\bigl[\mathbb{E}[\eta \mid \mathcal{H}]\mathbf{1}_B\bigr].
+\]
+因此
+\[
+  \mathbb{E}\Bigl[\mathbf{1}_B \bigl(\mathbb{E}[\xi \mid \mathcal{G}] - \mathbb{E}[\eta \mid \mathcal{H}]\bigr)\Bigr] = 0
+  \Longrightarrow \mathbb{P}(B) = 0
+\]
+（因若 $\mathbb{E}\bigl[X \mathbf{1}_{\{X > 0\} \cap B}\bigr] = 0$，则对 $\forall \eps > 0$，$0 = \mathbb{E}\bigl[X \mathbf{1}_{\{X > 0\} \cap B}\bigr] \ge \mathbb{E}\bigl[X \mathbf{1}_{B \cap \{X > \eps\}}\bigr] \ge \eps\,\mathbb{P}(B \cap \{X > \eps\})$）。
+
+从而在 $A$ 上 $\mathbb{E}[\xi \mid \mathcal{G}] \le \mathbb{E}[\eta \mid \mathcal{H}]$ a.s.。由对称性即得 $\mathbb{E}[\xi \mid \mathcal{G}] = \mathbb{E}[\eta \mid \mathcal{H}]$ on $A$ a.s.。
+\end{proof}
+
+\begin{proof}[$X_T = \mathbb{E}{[}X \mid \mathcal{F}_T{]}$ 的另证]
+令 $A = \{T = n\} \in \mathcal{F}_T \cap \mathcal{F}_n$，则 $\mathcal{F}_T \cap \{T = n\} = \mathcal{F}_n \cap \{T = n\}$。由上述引理，在 $A$ 上有
+\[
+  \mathbb{E}[X \mid \mathcal{F}_T] = \mathbb{E}[X \mid \mathcal{F}_n] = X_n = X_T \quad \text{a.s.} \qedhere
+\]
+\end{proof}
+
+\begin{proposition}
+设 $S, T$ 为停时，$X \in \mathcal{F}_T$ 可积，则
+\[
+  \mathbb{E}[X \mid \mathcal{F}_S] = \mathbb{E}[X \mid \mathcal{F}_{S \wedge T}] \quad \text{a.s.}
+\]
+\end{proposition}
+
+\begin{proof}[证明]
+在 $\{S \le T\}$ 上，$\mathcal{F}_S \cap \{S \le T\} = \mathcal{F}_{S \wedge T} \cap \{S \le T\}$，故由引理得
+\[
+  \mathbb{E}[X \mid \mathcal{F}_S] = \mathbb{E}[X \mid \mathcal{F}_{S \wedge T}] \quad \text{a.s.}
+\]
+在 $\{S > T\}$ 上，由 $\mathcal{F}_{S \wedge T} \cap \{S > T\} = \mathcal{F}_T \cap \{S > T\}$ 与 $\mathcal{F}_S \cap \{S > T\} = \mathcal{F}_{S \vee T} \cap \{S > T\}$ 及 $X \in \mathcal{F}_T \subseteq \mathcal{F}_{S \vee T}$，得
+\begin{align*}
+  \mathbb{E}[X \mid \mathcal{F}_{S \wedge T}] &= \mathbb{E}[X \mid \mathcal{F}_T] = X \quad \text{a.s.}, \\
+  \mathbb{E}[X \mid \mathcal{F}_S] &= \mathbb{E}[X \mid \mathcal{F}_{S \vee T}] = X \quad \text{a.s.}
+\end{align*}
+综上结论成立。
+\end{proof}
+
+特别地，取 $X = \mathbb{E}[Y \mid \mathcal{F}_T]$，则有
+\[
+  \mathbb{E}\bigl[\mathbb{E}[Y \mid \mathcal{F}_T] \mid \mathcal{F}_S\bigr]
+  = \mathbb{E}\bigl[\mathbb{E}[Y \mid \mathcal{F}_T] \mid \mathcal{F}_{S \wedge T}\bigr]
+  = \mathbb{E}[Y \mid \mathcal{F}_{S \wedge T}]
+  = \mathbb{E}\bigl[\mathbb{E}[Y \mid \mathcal{F}_S] \mid \mathcal{F}_T\bigr].
+\]
+
+\begin{definition}[鞅]
+设 $\{X_n\}$ 为实值随机过程（s.p.），$\{\mathcal{F}_n\}$ 为滤子。若 $\forall n \ge 0$ 有：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathbb{E}|X_n| < \infty$；
+  \item $X_n \in \mathcal{F}_n$；
+  \item $\mathbb{E}(X_{n+1} \mid \mathcal{F}_n) = X_n$ a.s.，
+\end{enumerate}
+则称 $\{(X_n, \mathcal{F}_n)\}$ 为\textbf{鞅}；若 (3) 中“$=$”改为“$\ge$”则称为\textbf{下鞅}，改为“$\le$”则称为\textbf{上鞅}。
+\end{definition}
+
+一般【原件此处模糊】自然过滤 $\mathcal{F}_n^X = \sigma(X_1, \dots, X_n)$。若 $(X_n, \mathcal{F}_n)$ 为鞅，则 $\{X_n, \mathcal{F}_n^X\}$ 也为鞅（【原件此处模糊】）。
+
+\begin{proposition}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+    \item $X_n$ 为 $\mathbb{F}$-上鞅 $\iff -X_n$ 为 $\mathbb{F}$-下鞅．
+    \item $\mathbb{E}(X_{n+1} \mid \mathcal{F}_n) \stackrel{\mathrm{a.s.}}{=} X_n \iff \forall m > n,\ \mathbb{E}(X_m \mid \mathcal{F}_n) = X_n\ \mathrm{a.s.}$
+    \item 若 $X_n$ 为下鞅，则 $\mathbb{E}X_n \uparrow$；进一步，下鞅为鞅 $\iff \mathbb{E}X_n = \mathrm{const}$．
+\end{enumerate}
+\end{proposition}
+
+\begin{example}
+设 $X_1, X_2, \dots$ 独立，$\mathbb{E}X_i = 0$，$S_n = X_1 + \cdots + X_n$．则
+\[
+\mathbb{E}(S_{n+1} \mid \mathcal{F}_n)
+= S_n + \mathbb{E}(X_{n+1} \mid \mathcal{F}_n)
+\stackrel{\text{独立}}{=} S_n + \mathbb{E}X_{n+1}
+= S_n.
+\]
+因此 $\{S_n\}$ 为 $\mathbb{F}^X$-鞅．
+\end{example}
+
+\begin{example}
+承上例，若 $\mathbb{E}X_i^2 = \sigma^2 < \infty$，则 $(S_n^2 - n\sigma^2, \mathcal{F}_n^X)$ 为鞅．事实上，
+\begin{align*}
+\mathbb{E}(S_{n+1}^2 \mid \mathcal{F}_n)
+&= \mathbb{E}\bigl((S_n + X_{n+1})^2 \mid \mathcal{F}_n\bigr) \\
+&= S_n^2 + \mathbb{E}X_{n+1}^2 + \cancelto{0}{2\mathbb{E}(S_n X_{n+1} \mid \mathcal{F}_n)},
+\end{align*}
+从而
+\begin{align*}
+\mathbb{E}\bigl(S_{n+1}^2 - (n+1)\sigma^2 \mid \mathcal{F}_n\bigr)
+&= S_n^2 - n\sigma^2 + \mathbb{E}X_{n+1}^2 - \sigma^2 \\
+&= S_n^2 - n\sigma^2.
+\end{align*}
+\end{example}
+
+\begin{example}[乘积鞅]
+设 $X_1, X_2, \dots$ 为独立正值随机变量，$\mathbb{E}X_i = 1$，$M_n = \prod_{i=1}^n X_i$，则 $\{M_n, \mathcal{F}_n^X\}$ 为鞅．
+由独立性及 $\mathbb{E}X_i = 1$，有
+\begin{align*}
+\mathbb{E}(M_{n+1} \mid \mathcal{F}_n)
+&= \mathbb{E}(M_n X_{n+1} \mid \mathcal{F}_n) \\
+&= M_n\,\mathbb{E}(X_{n+1} \mid \mathcal{F}_n) \\
+&= M_n\,\mathbb{E}X_{n+1} = M_n.
+\end{align*}
+\end{example}
+
+\begin{example}[Wald 鞅]
+设 $X_1, X_2, \dots$ 独立且 $0 < \mathbb{E}\e^{\lambda X_i} < \infty$，则
+\[
+\prod_{i=1}^n \frac{\e^{\lambda X_i}}{\mathbb{E}\e^{\lambda X_i}}
+= \frac{\e^{\lambda S_n}}{\prod_{i=1}^n \mathbb{E}\e^{\lambda X_i}}
+\]
+构成鞅，称为 Wald 鞅．
+\end{example}
+
+\begin{example}[马氏链与调和函数]
+设 $Y_0, Y_1, \dots$ 为马氏链，具有转移概率矩阵 $P$，$P_{ij} = \mathbb{P}(Y_{n+1} = j \mid Y_n = i)$．
+设 $f$ 满足 $f(i) = \sum_j P_{ij} f(j)$，则 $(f(Y_n), \mathcal{F}_n^Y)$ 为鞅：
+\begin{align*}
+\mathbb{E}\bigl[f(Y_{n+1}) \mid \mathcal{F}_n^Y\bigr]
+&= \mathbb{E}\bigl[f(Y_{n+1}) \mid Y_0, \dots, Y_n\bigr] \\
+&= \mathbb{E}\bigl[f(Y_{n+1}) \mid Y_n\bigr] \\
+&= \sum_j f(j)\,\mathbb{P}(Y_{n+1} = j \mid Y_n = i) \\
+&= \sum_j P_{ij} f(j) = f(i) = f(Y_n) \qquad (\text{在 } \{Y_n = i\} \text{ 上}).
+\end{align*}
+更一般地，若 $Pv = \lambda v$，令 $v = \begin{pmatrix} f(1) \\ f(2) \\ \vdots \end{pmatrix}$，即 $\sum_j P_{ij} f(j) = \lambda f(i)$（$\forall i$），则 $(\lambda^{-n} f(Y_n), \mathcal{F}_n^Y)$ 为鞅．
+\end{example}
+
+\begin{example}[P\'olya 罐子模型]
+$0$ 时刻罐中有一红一绿两个球，每个时刻抽一个球，记下颜色之后放回，再放入一个同色的球．
+设 $X_n$ 为 $n$ 时刻红球所占比例，$Y_n$ 为 $n$ 时刻红球个数，则 $Y_n = (n+2)X_n$，且 $X_n$ 为鞅．
+\begin{proof}
+考虑 $\mathbb{E}[Y_{n+1} \mid Y_n]$．对 $1 \le k \le n+1$（此时罐中有 $k$ 红、$n+2-k$ 绿），
+\[
+\mathbb{E}[Y_{n+1} \mid Y_n = k]
+= \frac{k(n+2-k)}{n+2} + \frac{(k+1)k}{n+2}
+= k\,\frac{n+3}{n+2}.
+\]
+因此 $\mathbb{E}[Y_{n+1} \mid Y_n] = Y_n \cdot \dfrac{n+3}{n+2}$．又因为 $X_{n+1} = \dfrac{Y_{n+1}}{n+3}$，故
+\[
+\mathbb{E}[X_{n+1} \mid Y_n] = X_n \implies \mathbb{E}[X_{n+1} \mid X_n] = X_n.
+\]
+又因 $X_n$ 为马氏过程，故 $\mathbb{E}(X_{n+1} \mid \mathcal{F}_n^X) = X_n$．
+\end{proof}
+\end{example}
+
+\begin{example}[似然比鞅]
+设随机变量 $Y_0, Y_1, \dots$ i.i.d.，$f_0, f_1$ 为概率密度函数（p.d.f.），令
+\[
+X_n = \frac{f_1(Y_0)\cdots f_1(Y_n)}{f_0(Y_0)f_0(Y_1)\cdots f_0(Y_n)}.
+\]
+若 $Y_0 \sim f_0$，则 $(X_n, \mathcal{F}_n^Y)$ 为鞅：
+\begin{align*}
+\mathbb{E}[X_{n+1} \mid \mathcal{F}_n^Y]
+&= X_n\,\mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})} \,\middle|\, \mathcal{F}_n^Y\right] \\
+&= X_n\,\mathbb{E}\!\left[\frac{f_1(Y_{n+1})}{f_0(Y_{n+1})}\right] \\
+&= X_n \int \frac{f_1(y)}{f_0(y)}\,f_0(y)\dd y = X_n.
+\end{align*}
+\end{example}
+
+\begin{example}[鞅差序列]
+设 $Y_n$ 为 $\mathcal{F}_n$-适应随机过程（s.p.），令
+\[
+X_n = \sum_{i=1}^n \bigl(Y_i - \mathbb{E}[Y_i \mid \mathcal{F}_{i-1}]\bigr),
+\]
+则 $\mathbb{E}[X_{n+1} \mid \mathcal{F}_n] = X_n$（为鞅），其鞅差满足 $\mathbb{E}[X_{n+1} - X_n \mid \mathcal{F}_n] = 0$．
+特别地，$\mathbb{E}[Y_{n+1} \mid \mathcal{F}_n] = 0 \implies \sum_{i=1}^n Y_i$ 为鞅．
+更一般地，
+\[
+X_n = \sum_{i=1}^n \bigl(Y_i - \mathbb{E}[Y_i \mid \mathcal{F}_{i-1}]\bigr)\,g_i(Y_1, \dots, Y_{i-1}),
+\]
+若可积，则为 $\mathcal{F}_n$-鞅．
+\end{example}
+
+\begin{example}[Doob 鞅与条件期望族的一致可积性]
+$\forall Y \in L^1$，$\forall \{\mathcal{F}_n\}$，令 $X_n = \mathbb{E}[Y \mid \mathcal{F}_n]$，则 $X_n$ 为鞅．
+当 $\mathcal{F}_n \uparrow \mathcal{F}_\infty \ni Y$ 时，$X_\infty = Y$；当 $\mathcal{F}_0 = \{\varnothing, \Omega\}$ 时，$X_0 = \mathbb{E}[Y \mid \mathcal{F}_0] = \mathbb{E}Y$．
+
+\begin{itemize}
+    \item 序列 $\{X_n\}$ 为一致可积鞅，且任一一致可积鞅均可写作如上形式．
+    \item 族 $\bigl\{\mathbb{E}[Y \mid \mathcal{G}] \;\big|\; \mathcal{G} \subseteq \mathcal{F}\bigr\}$ 一致可积．
+\end{itemize}
+\begin{proof}
+回忆 $\{X_n\}$ 一致可积是指
+\[
+\sup_n \mathbb{E}\bigl[|X_n|\mathbf{1}_{\{|X_n| \ge M\}}\bigr] \to 0 \qquad (M \to \infty).
+\]
+因此要证：$\forall \varepsilon > 0$，$\exists M$，使得 $\forall \mathcal{G}$，
+\[
+\mathbb{E}\Bigl[\bigl|\mathbb{E}[Y \mid \mathcal{G}]\bigr|\mathbf{1}_{\{|\mathbb{E}[Y \mid \mathcal{G}]| > M\}}\Bigr] < \varepsilon.
+\]
+记左端为 $\mathrm{LHS}$，则由条件 Jensen 不等式与条件期望的定义，
+\begin{align*}
+\mathrm{LHS}
+&\le \mathbb{E}\Bigl[\mathbb{E}[|Y| \mid \mathcal{G}]\,\mathbf{1}_{\{\mathbb{E}[|Y| \mid \mathcal{G}] > M\}}\Bigr] \\
+&= \mathbb{E}\Bigl[|Y|\,\mathbf{1}_{\{\mathbb{E}[|Y| \mid \mathcal{G}] > M\}}\Bigr].
+\end{align*}
+又由 Markov 不等式，
+\[
+\mathbb{P}\bigl(\mathbb{E}[|Y| \mid \mathcal{G}] > M\bigr)
+\le \frac{\mathbb{E}\bigl[\mathbb{E}[|Y| \mid \mathcal{G}]\bigr]}{M}
+= \frac{\mathbb{E}|Y|}{M} \to 0 \qquad (M \to \infty),
+\]
+且该收敛对 $\mathcal{G}$ 一致．由积分的绝对连续性即得结论．
+\end{proof}
+\end{example}
+
+\begin{proposition}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $X_n$ 为鞅，$\varphi$ 为凸函数且 $\mathbb{E}|\varphi(X_n)| < \infty$，则 $\{\varphi(X_n)\}$ 为下鞅．
+    \item 若 $X_n$ 为下鞅，$\varphi$ 为递增凸函数且 $\mathbb{E}|\varphi(X_n)| < \infty$，则 $\{\varphi(X_n)\}$ 为下鞅．
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[平方可积鞅]
+若 $X_n$ 为平方可积鞅，则
+\[
+\mathbb{E}X_n^2 = \mathbb{E}X_0^2 + \sum_{k=1}^n \mathbb{E}(X_k - X_{k-1})^2.
+\]
+记 $S_n = \sum_{i=0}^n Y_i$（其中 $Y_i$ 为鞅差，$\mathbb{E}Y_i = 0$），对 $k < m$ 有
+\[
+\mathbb{E}(Y_k Y_m)
+= \mathbb{E}\bigl(\mathbb{E}(Y_k Y_m \mid \mathcal{F}_k)\bigr)
+= \mathbb{E}\bigl(Y_k\,\mathbb{E}(Y_m \mid \mathcal{F}_k)\bigr) = 0,
+\]
+从而 $\mathbb{E}S_n^2 = \sum_{i=0}^n \mathrm{Var}\,Y_i = \sum_{i=0}^n \mathbb{E}Y_i^2$．
+\end{remark}
+
+\subsection*{\S 3.2\ 鞅收敛定理}
+
+\begin{definition}[鞅变换]
+设 $X \in \mathbb{F}$，$H = (H_n)$ 为可料过程，定义
+\[
+(H \cdot X)_n := \sum_{k=1}^n H_k (X_k - X_{k-1}).
+\]
+若 $X$ 为鞅，则称 $H \cdot X$ 为鞅变换．
+\end{definition}
+
+鞅变换具有如下性质（在适当有界或可积条件下）：
+\begin{itemize}
+    \item $X$ 为鞅 $\implies H \cdot X$ 为鞅．
+    \item $X$ 为非负上/下鞅 $\implies H \cdot X$ 为非负上/下鞅（注：标准情形为可料过程 $H \ge 0$，若 $X$ 为上/下鞅则 $H \cdot X$ 为上/下鞅）．
+    \item $X$ 为 $\mathbb{F}$-（下）鞅，$N$ 为停时 $\implies X^N = \{X_{n \wedge N}\}$ 为 $\mathbb{F}$-（下）鞅．
+\end{itemize}
+
+\begin{proof}[停时保持（下）鞅性的证明]
+\begin{align*}
+\mathbb{E}[X_{N \wedge (n+1)} \mid \mathcal{F}_n]
+&= \mathbb{E}\bigl[X_{N \wedge (n+1)}\mathbf{1}_{\{N \le n\}} \mid \mathcal{F}_n\bigr]
+ + \mathbb{E}\bigl[X_{N \wedge (n+1)}\mathbf{1}_{\{N > n\}} \mid \mathcal{F}_n\bigr] \\
+&= X_{n \wedge N} + \mathbf{1}_{\{N > n\}}\,\mathbb{E}[X_{n+1} - X_n \mid \mathcal{F}_n] \\
+&= X_{n \wedge N} \qquad (\text{下鞅情形为 } \ge X_{n \wedge N}).
+\end{align*}
+也可由鞅变换得到：取 $H_n = \mathbf{1}_{\{N \ge n\}} \in \mathcal{F}_{n-1}$，则 $(H \cdot X)_n = X_{n \wedge N} - X_0$（原稿记作 $X_{n \wedge N}$，当 $X_0 = 0$ 时一致）．
+\end{proof}
+
+\begin{theorem}[Doob 分解]
+对任意 $\mathcal{F}_n$-适应可积随机过程 $X_n$，存在唯一的分解
+\[
+X_n = M_n + A_n,
+\]
+其中 $(M_n, \mathcal{F}_n)$ 为鞅，$A_n$ 为可料过程（且 $A_0 = 0$）．特别地，$X_n$ 为下鞅 $\iff A_n$ 不减．
+\end{theorem}
+
+\begin{proof}
+先证唯一性：
+\[
+\mathbb{E}(X_{n+1} \mid \mathcal{F}_n)
+= \mathbb{E}(M_{n+1} \mid \mathcal{F}_n) + \mathbb{E}(A_{n+1} \mid \mathcal{F}_n)
+= M_n + A_{n+1},
+\]
+从而
+\[
+\mathbb{E}(X_{n+1} - X_n \mid \mathcal{F}_n) = A_{n+1} - A_n.
+\]
+于是
+\[
+A_n = \sum_{k=1}^n \bigl(\mathbb{E}[X_k \mid \mathcal{F}_{k-1}] - X_{k-1}\bigr) + A_0
+    = \sum_{k=1}^n \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] \qquad (A_0 = 0),
+\]
+且
+\begin{align*}
+M_n = X_n - A_n
+&= X_n - \sum_{k=1}^n \bigl(\mathbb{E}[X_k \mid \mathcal{F}_{k-1}] - X_{k-1}\bigr) \\
+&= X_n - \mathbb{E}[X_n \mid \mathcal{F}_{n-1}] + X_{n-1} - \mathbb{E}[X_{n-1} \mid \mathcal{F}_{n-2}] + \cdots \\
+&= \sum_{k=1}^n \bigl(X_k - \mathbb{E}(X_k \mid \mathcal{F}_{k-1})\bigr) + X_0.
+\end{align*}
+存在性：按上述显式公式定义 $A_n$ 与 $M_n$ 直接验证即得．
+\end{proof}
+
+\begin{proposition}
+在以上 Doob 分解中，若 $X_n$ 为一致 $L^1$ 有界（或一致可积）下鞅，则 $M_n, A_n$ 均为一致 $L^1$ 有界（或一致可积）．
+\end{proposition}
+
+\begin{proof}
+设 $\sup_n \mathbb{E}|X_n| < \infty$．由 $X_n = M_n + A_n$ 及 $M_n$ 为鞅，有
+\[
+\mathbb{E}A_n = \mathbb{E}[-M_n + X_n] \le \mathbb{E}|X_n| - \mathbb{E}M_1.
+\]
+因 $A_n \ge 0$，故 $\{A_n\}$ 一致 $L^1$ 有界，从而 $\{M_n\}$ 亦一致 $L^1$ 有界．
+\end{proof}
+
+\begin{example}
+设 $X_n = \sum_{i=1}^n \mathbf{1}_{B_i}$，其中 $B_i \in \mathcal{F}_i$．则
+\[
+\mathbb{E}(X_{n+1} \mid \mathcal{F}_n) - X_n
+= \sum_{i=1}^n \mathbf{1}_{B_i} + \mathbb{E}[\mathbf{1}_{B_{n+1}} \mid \mathcal{F}_n] - \sum_{i=1}^n \mathbf{1}_{B_i}
+= A_{n+1} - A_n,
+\]
+故
+\[
+A_{n+1} - A_n = \mathbb{P}(B_{n+1} \mid \mathcal{F}_n), \qquad
+A_n = \sum_{i=1}^n \mathbb{P}(B_i \mid \mathcal{F}_{i-1}), \qquad
+M_n = X_n - A_n.
+\]
+由此（后续见广义第二 Borel--Cantelli 引理）有
+\[
+\{B_i\ \mathrm{i.o.}\}
+= \left\{\sum_{i=1}^\infty \mathbf{1}_{B_i} = \infty\right\}
+\stackrel{\mathrm{a.s.}}{=}
+\left\{\sum_{i=1}^\infty \mathbb{P}(B_i \mid \mathcal{F}_{i-1}) = \infty\right\},
+\]
+因此
+\[
+\mathbb{P}(B_i\ \mathrm{i.o.})
+= \mathbb{P}\!\left(\sum_{i=1}^\infty \mathbb{P}(B_i \mid \mathcal{F}_{i-1}) = \infty\right).
+\]
+\end{example}
+
+\begin{theorem}[Doob 下鞅上穿不等式]
+设 $X_n$ 为下鞅，$U_n$ 为前 $n$ 步对区间 $[a, b]$（$a < b$）的上穿次数，则
+\[
+(b - a)\,\mathbb{E}U_n \le \mathbb{E}(X_n - a)^+ - \mathbb{E}(X_0 - a)^+.
+\]
+\end{theorem}
+
+\begin{theorem}[下鞅收敛定理]
+设 $X_n$ 为下鞅，若
+\[
+\sup_n \mathbb{E}X_n^+ < \infty \quad \bigl(\iff \sup_n \mathbb{E}|X_n| < \infty\bigr),
+\]
+则存在随机变量 $X$ 使得 $X_n \xrightarrow{\mathrm{a.s.}} X$，且 $\mathbb{E}|X| < \infty$．
+\end{theorem}
+
+\begin{proof}
+对任意 $a < b$，由 Doob 上穿不等式，
+\[
+(b - a)\,\mathbb{E}U_n
+\le \mathbb{E}(X_n - a)^+ - \mathbb{E}(X_0 - a)^+
+\le \mathbb{E}X_n^+ + |a|
+\le \sup_n \mathbb{E}X_n^+ + |a| =: M.
+\]
+由单调收敛定理（MCT），令 $n \to \infty$，得 $(b - a)\,\mathbb{E}U < \infty \implies U < \infty\ \mathrm{a.s.}$
+从而对任意有理数 $a < b$，
+\[
+\mathbb{P}\Bigl(\liminf_{n\to\infty} X_n < a < b < \limsup_{n\to\infty} X_n\Bigr) = 0
+\implies \mathbb{P}\Bigl(\liminf_{n\to\infty} X_n \neq \limsup_{n\to\infty} X_n\Bigr) = 0,
+\]
+即 $X_n$ a.s. 收敛于某极限 $X$．最后由 Fatou 引理，
+\[
+\mathbb{E}|X|
+= \mathbb{E}\lim_{n\to\infty}|X_n|
+\le \liminf_{n\to\infty}\mathbb{E}|X_n|
+\le \sup_n \mathbb{E}|X_n| < \infty. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+非负上鞅必 a.s. 收敛，且 $\mathbb{E}X_\infty \le \mathbb{E}X_0$．
+\end{corollary}
+
+\begin{corollary}
+设 $X_n$ 独立，$\mathbb{E}X_n = 0$，$\sum_{n=1}^\infty \mathbb{E}X_n^2 < \infty$，则 $\sum_{n=1}^\infty X_n$ a.s. 收敛．
+\end{corollary}
+
+\begin{proof}
+令 $Y_n = \sum_{i=1}^n X_i$，则 $Y_n$ 为鞅，且
+\[
+\mathbb{E}|Y_n| \le \sqrt{\mathbb{E}Y_n^2} = \sqrt{\sum_{i=1}^n \mathbb{E}X_i^2} \le \sqrt{\sum_{i=1}^\infty \mathbb{E}X_i^2} < \infty,
+\]
+即 $\sup_n \mathbb{E}|Y_n| < \infty$，由鞅收敛定理即得 $\sum X_n$ a.s. 收敛．
+\end{proof}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+    \item $\sup_n \mathbb{E}X_n^+ < \infty \nRightarrow X_n \xrightarrow{L^1} X$．
+    \item Vitali 收敛定理（若 $X_n \xrightarrow{\mathbb{P}} X$ 或 $X_n \xrightarrow{\mathrm{a.s.}} X$）：
+    \[
+    X_n \xrightarrow{L^1} X \iff \{X_n\}\ \mathrm{U.I.} \quad \bigl(\iff \mathbb{E}|X_n| \to \mathbb{E}|X|\bigr).
+    \]
+\end{enumerate}
+\end{remark}
+
+\begin{example}
+设 $X_1, X_2, \dots$ i.i.d.，满足 $\mathbb{P}(X_i = 0) = \mathbb{P}(X_i = 2) = \frac{1}{2}$，令 $Y_n = \prod_{i=1}^n X_i$．则
+\[
+\mathbb{P}(Y_n \neq 0) = \mathbb{P}(X_i \neq 0,\ 1 \le i \le n) = \left(\frac{1}{2}\right)^n \to 0,
+\]
+故 $Y_n \to 0\ \mathrm{a.s.}$，但 $\mathbb{E}Y_n = 1$，因此 $Y_n \mathrel{\overset{L^1}{\cancel{\longrightarrow}}} 0$．
+\end{example}
+
+\begin{remark}
+\leavevmode
+\begin{itemize}
+    \item 存在鞅 $X_n$，使得 $X_n \xrightarrow{\mathrm{a.s.}} 0$（但不 $L^1$ 收敛）．
+    \item 存在鞅 $X_n$，不能 a.s. 收敛：取简单对称随机游走（常返）．
+\end{itemize}
+\end{remark}
+
+\begin{example}
+设 $\{\xi_n\}$ 独立，满足
+\[
+\mathbb{P}(\xi_n = 1) = 1 - \frac{1}{n^2}, \qquad \mathbb{P}(\xi_n = 1 - n^2) = \frac{1}{n^2}.
+\]
+则 $Y_n = \sum_{k=1}^n \xi_k$ 为鞅．因为 $\sum_{n=1}^\infty \mathbb{P}(\xi_n = 1 - n^2) < \infty$，故 $\mathbb{P}(\xi_n = 1 - n^2\ \mathrm{i.o.}) = 0$，从而 a.s. 对充分大的 $n$ 有 $\xi_n = 1$，进而 $Y_n \to \infty\ \mathrm{a.s.}$
+\end{example}
+
+\begin{example}
+存在鞅 $X_n$，满足 $\mathbb{E}|X_n| \to \infty$，但收敛到一个有限极限．
+
+构造如下：设 $X_n$ 为取整数值的马氏链，转移概率为
+\begin{align*}
+\mathbb{P}(X_1 = n+1 \mid X_0 = n)
+&= 1 - \mathbb{P}\bigl(X_1 = -(n+1) \mid X_0 = n\bigr)
+= \frac{2n+1}{2n+2} \qquad (n = 0, 1, 2, \dots), \\
+\mathbb{P}(X_1 = -k \mid X_0 = -k) &= 1 \qquad (k = 1, 2, \dots).
+\end{align*}
+设 $X_0 = 0$，可以证明 $X_n$ 为鞅．而且
+\[
+\mathbb{P}(X_n\ \text{converges})
+= 1 - \mathbb{P}(X_n = n,\ \forall n)
+= 1 - \prod_{n=0}^\infty \frac{2n+1}{2n+2}
+= 1.
+\]
+对 $1 \le k \le n$，
+\begin{align*}
+\mathbb{P}(X_n = -k)
+&= \mathbb{P}(X_0 = 0, \dots, X_{k-1} = k-1,\ X_k = -k) \\
+&= \frac{1}{2k}\prod_{j=0}^{k-2} \frac{2j+1}{2j+2}
+\ge \frac{1}{2k}\cdot\frac{1}{2k+2},
+\end{align*}
+从而 $\mathbb{E}|X_n| \ge \sum_{k=1}^n k\,\mathbb{P}(X_n = -k) \to \infty$．
+\end{example}
+
+\begin{example}
+存在鞅 $X_n$，满足 $X_n \xrightarrow{\mathbb{P}} 0$，但 $X_n \mathrel{\overset{\mathrm{a.s.}}{\cancel{\longrightarrow}}} 0$．
+
+构造非齐次马氏链：令 $X_0 = 0$，转移概率为
+\begin{align*}
+\mathbb{P}(X_n = \pm 1 \mid X_{n-1} = 0) &= \frac{1}{2n}, \qquad
+\mathbb{P}(X_n = 0 \mid X_{n-1} = 0) = 1 - \frac{1}{n}, \\
+\mathbb{P}(X_n = n X_{n-1} \mid X_{n-1} \neq 0) &= \frac{1}{n}
+= 1 - \mathbb{P}(X_n = 0 \mid X_{n-1} \neq 0).
+\end{align*}
+此时 $\mathbb{P}(X_n = 0) = 1 - \dfrac{1}{n} \to 1$，故 $X_n \xrightarrow{\mathbb{P}} 0$．
+但
+\[
+\mathbb{P}(X_n \neq 0\ \mathrm{i.o.})
+= \mathbb{P}\!\Biggl(\sum_{n=1}^\infty \underbrace{\mathbb{P}(X_n \neq 0 \mid X_1, \dots, X_{n-1})}_{= \frac{1}{n}} = \infty\Biggr)
+= 1,
+\]
+因此 $X_n \mathrel{\overset{\mathrm{a.s.}}{\cancel{\longrightarrow}}} 0$．
+\end{example}
+
+\paragraph{Recall：鞅收敛定理}
+\[
+\left.\begin{array}{c}
+\sup_n \mathbb{E}X_n^+ < \infty \\[2pt]
+\text{下鞅}
+\end{array}\right\} \implies X_n \xrightarrow{\mathrm{a.s.}} X.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=0.45cm]
+    \node (ae) {a.e.\ 收敛 $+$ };
+    \node[right=-0.1cm of ae] (ui) {$\mathrm{U.I.}$};
+    \node[right=0.6cm of ui] (l1) {$L^1$ 收敛};
+    \node[below=0.55cm of ui] (sup) {$\sup_n \mathbb{E}X_n^+ < \infty \implies \mathrm{a.s.}$ 收敛};
+    \draw[->, thick] (ui) -- (l1);
+    \draw[-Implies, double distance=2pt] (ui) -- (sup);
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+设 $X_n$ 为下鞅，则以下条件等价（t.f.a.e.）：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\{X_n\}$ 一致可积；
+    \item $X_n$ a.s. 且 $L^1$ 收敛；
+    \item $X_n$ $L^1$ 收敛．
+\end{enumerate}
+若 $X_n$ 为鞅，则上述条件还等价于：
+\begin{enumerate}[label=(\arabic*), start=4]
+    \item $\exists$ 可积随机变量 $X$，使得 $X_n = \mathbb{E}[X \mid \mathcal{F}_n]$．
+\end{enumerate}
+对于一致可积下鞅，则有：
+\begin{enumerate}[label=(4)$^*$]
+    \item 若 $X_n$ 为一致可积下鞅，则 $X_n \le \mathbb{E}(X_\infty \mid \mathcal{F}_n)\ \mathrm{a.s.}$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leavevmode
+\begin{itemize}
+    \item $(1) \implies (2)$：$\{X_n\}$ 一致可积 $\implies \sup_n \mathbb{E}X_n^+ < \infty$，由鞅收敛定理，$X_n$ a.s. 收敛；再由 Vitali 收敛定理，$X_n \xrightarrow{L^1} X$．
+    \item $(2) \implies (3)$：Trivial．
+    \item $(3) \implies (1)$：注意到
+    \[
+    \sup_A \bigl|\mathbb{E}|X_n|\mathbf{1}_A - \mathbb{E}|X|\mathbf{1}_A\bigr|
+    \le \mathbb{E}|X_n - X| \to 0.
+    \]
+    因此对任意 $\varepsilon > 0$，$\exists n_0$，使 $\forall n \ge n_0$ 有
+    \[
+    \mathbb{E}|X_n|\mathbf{1}_A \le \mathbb{E}|X|\mathbf{1}_A + \frac{\varepsilon}{2}.
+    \]
+    选择 $\delta > 0$ 使当 $\mathbb{P}(A) < \delta$ 时 $\mathbb{E}|X|\mathbf{1}_A < \dfrac{\varepsilon}{2}$，于是
+    \[
+    \sup_{n \ge n_0} \mathbb{E}|X_n|\mathbf{1}_A < \varepsilon.
+    \]
+    结合有限项 $n < n_0$ 的可积性与 $\sup_n \mathbb{E}|X_n| < \infty$，即得 $\{X_n\}$ 一致可积．
+    \item $(4) \implies (1)$：直接利用 $\{\mathbb{E}[X \mid \mathcal{G}]\}$ 一致可积．
+    \item $(1) \implies (4)$（鞅情形）：由 $(1)$，$\exists X \in L^1$ 使得 $X_n \xrightarrow{L^1} X$．要证 $X_n = \mathbb{E}(X \mid \mathcal{F}_n)\ \mathrm{a.s.}$，即证 $\forall A \in \mathcal{F}_n$，$\mathbb{E}[X_n\mathbf{1}_A] = \mathbb{E}[X\mathbf{1}_A]$．
+    而 $\forall m > n$，$\mathbb{E}[X_m\mathbf{1}_A] = \mathbb{E}[X_n\mathbf{1}_A]$，令 $m \to \infty$ 即得．
+    \item 证 $(4)^*$：欲证 $X_n \le \mathbb{E}(X_\infty \mid \mathcal{F}_n)\ \mathrm{a.s.}$，先由下鞅性质及 $L^1$ 收敛易得 $\forall A \in \mathcal{F}_n$，$\mathbb{E}[X_n\mathbf{1}_A] \le \mathbb{E}[X_\infty\mathbf{1}_A]$，即
+    \[
+    \forall A \in \mathcal{F}_n, \qquad
+    \mathbb{E}\Bigl[\bigl(X_n - \mathbb{E}[X_\infty \mid \mathcal{F}_n]\bigr)\mathbf{1}_A\Bigr] \le 0.
+    \]
+    对任意 $\varepsilon > 0$，令
+    \[
+    A_\varepsilon = \bigl\{X_n - \mathbb{E}[X_\infty \mid \mathcal{F}_n] \ge \varepsilon\bigr\} \in \mathcal{F}_n,
+    \]
+    则 $0 \ge \varepsilon\,\mathbb{P}(A_\varepsilon)$，故 $\mathbb{P}(A_\varepsilon) = 0$．令 $\varepsilon \downarrow 0$ 即得 $X_n \le \mathbb{E}(X_\infty \mid \mathcal{F}_n)\ \mathrm{a.s.}$
+\end{itemize}
+\end{proof}
+
+\begin{theorem}
+设 $X \in L^1$，$\{\mathcal{F}_n\}$ 为单调递增流（$\mathcal{F}_n \uparrow \mathcal{F}_\infty := \sigma(\bigcup_n \mathcal{F}_n)$），则
+\[
+\mathbb{E}[X \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} \mathbb{E}[X \mid \mathcal{F}_\infty].
+\]
+\end{theorem}
+
+\begin{proof}
+$M_n = \mathbb{E}[X \mid \mathcal{F}_n]$ 为一致可积鞅，因此 $\exists \eta \in L^1$ 使得 $\mathbb{E}[X \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} \eta$，且因每项 $\mathbb{E}[X \mid \mathcal{F}_n] \in \mathcal{F}_\infty$，可取 $\eta$ 为 $\mathcal{F}_\infty$-可测．
+欲证（T.S.）$\eta \stackrel{\mathrm{a.s.}}{=} \mathbb{E}[X \mid \mathcal{F}_\infty]$，即 $\forall A \in \mathcal{F}_\infty$，$\mathbb{E}[\eta\mathbf{1}_A] = \mathbb{E}[X\mathbf{1}_A]$．
+
+对任意固定的 $m$ 及 $\forall A \in \mathcal{F}_m$，当 $n \ge m$ 时 $A \in \mathcal{F}_n$，故
+\[
+\mathbb{E}[\eta\mathbf{1}_A]
+= \lim_{n\to\infty} \mathbb{E}\bigl[\mathbb{E}[X \mid \mathcal{F}_n]\mathbf{1}_A\bigr]
+= \mathbb{E}[X\mathbf{1}_A].
+\]
+此式对 $\forall m$ 均成立，对 $\mathcal{F}_m$ 取并，再利用 $\pi$-$\lambda$ 定理即得
+\[
+\mathbb{E}[\eta\mathbf{1}_A] = \mathbb{E}[X\mathbf{1}_A], \qquad \forall A \in \mathcal{F}_\infty. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[L\'evy 0-1 律]
+若 $\mathcal{F}_n \uparrow \mathcal{F}_\infty$，则 $\forall A \in \mathcal{F}_\infty$，
+\[
+\mathbb{P}(A \mid \mathcal{F}_n) \to \mathbf{1}_A \qquad \mathrm{a.s.}
+\]
+\end{corollary}
+
+下面用 L\'evy 0-1 律证明 Kolmogorov 0-1 律：
+设 $X_1, X_2, \dots$ 独立，$\mathcal{T} = \bigcap_{n=1}^\infty \sigma(X_n, X_{n+1}, \dots)$ 为尾 $\sigma$-代数（尾事件族）．若 $A \in \mathcal{T}$，则 $\mathbb{P}(A) = 0$ 或 $1$．
+\begin{proof}
+令 $\mathcal{F}_n = \sigma(X_1, \dots, X_n) \uparrow \mathcal{F}_\infty = \sigma(X_1, X_2, \dots)$，则 $A \in \mathcal{T} \subseteq \mathcal{F}_\infty$．由 L\'evy 0-1 律，
+\[
+\mathbb{P}(A \mid \mathcal{F}_n) \to \mathbf{1}_A \qquad \mathrm{a.s.}
+\]
+又因 $A$ 与 $\mathcal{F}_n$ 独立，故 $\mathbb{P}(A \mid \mathcal{F}_n) = \mathbb{P}(A)$（$\forall n$）．因此 $\mathbb{P}(A) = \mathbf{1}_A\ \mathrm{a.s.}$，故 $\mathbb{P}(A)$ 仅取 $0$ 或 $1$．
+\end{proof}
+
+\begin{corollary}
+设 $Y_n$ 为随机变量，$\exists Y, Z \in L^1$ 使得 $Y_n \to Y\ \mathrm{a.s.}$ 且 $|Y_n| \le Z\ \mathrm{a.s.}$，则
+\[
+\mathbb{E}[Y_n \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} \mathbb{E}[Y \mid \mathcal{F}_\infty].
+\]
+\end{corollary}
+
+\begin{proof}
+已知 $\mathbb{E}[Y \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} \mathbb{E}[Y \mid \mathcal{F}_\infty]$．先证 $L^1$ 收敛：因为
+\[
+\mathbb{E}\bigl|\mathbb{E}[Y_n \mid \mathcal{F}_n] - \mathbb{E}[Y \mid \mathcal{F}_n]\bigr|
+\le \mathbb{E}|Y_n - Y|,
+\]
+所以由三角不等式及控制收敛定理，
+\begin{align*}
+\mathbb{E}\bigl|\mathbb{E}[Y_n \mid \mathcal{F}_n] - \mathbb{E}[Y \mid \mathcal{F}_\infty]\bigr|
+&\le \mathbb{E}\bigl|\mathbb{E}[Y_n \mid \mathcal{F}_n] - \mathbb{E}[Y \mid \mathcal{F}_n]\bigr|
+ + \mathbb{E}\bigl|\mathbb{E}[Y \mid \mathcal{F}_n] - \mathbb{E}[Y \mid \mathcal{F}_\infty]\bigr| \\
+&\to 0 \qquad (n \to \infty).
+\end{align*}
+故 $L^1$ 收敛成立（$\checkmark$）．
+
+再证 a.s. 收敛：对 $\forall n \ge m$，有
+\[
+\mathbb{E}\!\left[\inf_{k \ge m} Y_k \,\middle|\, \mathcal{F}_n\right]
+\le \mathbb{E}[Y_n \mid \mathcal{F}_n]
+\le \mathbb{E}\!\left[\sup_{k \ge m} Y_k \,\middle|\, \mathcal{F}_n\right].
+\]
+固定 $m$，令 $n \to \infty$，得
+\begin{align*}
+\mathbb{E}\!\left[\inf_{k \ge m} Y_k \,\middle|\, \mathcal{F}_\infty\right]
+&\le \liminf_{n\to\infty} \mathbb{E}[Y_n \mid \mathcal{F}_n] \\
+&\le \limsup_{n\to\infty} \mathbb{E}[Y_n \mid \mathcal{F}_n]
+\le \mathbb{E}\!\left[\sup_{k \ge m} Y_k \,\middle|\, \mathcal{F}_\infty\right].
+\end{align*}
+再令 $m \to \infty$（由条件控制收敛定理），即得 $\mathbb{E}[Y_n \mid \mathcal{F}_n] \to \mathbb{E}[Y \mid \mathcal{F}_\infty]\ \mathrm{a.s.}$
+\end{proof}
+
+\paragraph{$L^p$ 收敛}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \node (lp) at (0,0) {$X_n \xrightarrow{L^p} X$};
+    \node (l1) at (3.2,0) {$X_n \xrightarrow{L^1} X$};
+    \node (pr) at (6.4,0) {$X_n \xrightarrow{\mathbb{P}} X$};
+    \draw[-Implies, double distance=1.8pt] (lp) -- (l1);
+    \draw[-Implies, double distance=1.8pt] (l1) -- (pr);
+    \draw[-Implies, double distance=1.8pt] (pr.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt] {\small 一致 $L^p$ 可积} (lp.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+若 $X_n$ 为鞅或非负下鞅，且 $\sup_n \mathbb{E}|X_n|^p < \infty$（$p > 1$），则
+\[
+X_n \xrightarrow[L^p]{\mathrm{a.s.}} X.
+\]
+\end{theorem}
+
+\begin{proof}
+首先，$\sup_n \mathbb{E}|X_n|^p < \infty \implies \{X_n\}$ 一致可积：
+\begin{align*}
+\sup_n \mathbb{E}\bigl[|X_n|\mathbf{1}_{\{|X_n| \ge M\}}\bigr]
+&\le \sup_n \mathbb{E}\!\left[|X_n|\,\frac{|X_n|^{p-1}}{M^{p-1}}\,\mathbf{1}_{\{|X_n| \ge M\}}\right] \\
+&\le \sup_n \frac{\mathbb{E}|X_n|^p}{M^{p-1}} \to 0 \qquad (M \to \infty).
+\end{align*}
+因此 $X_n \xrightarrow[L^1]{\mathrm{a.s.}} X$（且由 Fatou 引理 $\mathbb{E}|X|^p \le \liminf_{n\to\infty}\mathbb{E}|X_n|^p < \infty$）．
+
+\begin{itemize}
+    \item 若 $X_n$ 为鞅：则 $X_n = \mathbb{E}[X \mid \mathcal{F}_n]$，由条件 Jensen 不等式，
+    \[
+    |X_n|^p \le \mathbb{E}[|X|^p \mid \mathcal{F}_n].
+    \]
+    因右侧一致可积，故 $\{|X_n|^p\}$ 一致可积，从而 $X_n \xrightarrow{L^p} X$．
+    \item 若 $X_n$ 为非负下鞅：则 $0 \le X_n \le \mathbb{E}[X \mid \mathcal{F}_n]$，故
+    \[
+    |X_n|^p \le \bigl(\mathbb{E}[X \mid \mathcal{F}_n]\bigr)^p \le \mathbb{E}[|X|^p \mid \mathcal{F}_n],
+    \]
+    同理可得 $\{|X_n|^p\}$ 一致可积，从而 $X_n \xrightarrow{L^p} X$．
+\end{itemize}
+\end{proof}
+
+\subsection*{\S 3.3\ 倒向鞅}
+
+若按正指标记，设 $\mathcal{F}_n \downarrow$，称 $\{\dots, X_n, X_{n-1}, \dots, X_1\}$ 为倒向鞅，若满足 $\mathbb{E}[X_n \mid \mathcal{F}_{n+1}] = X_{n+1}$．
+通常改用非正整数指标记作 $\{X_n, \mathcal{F}_n : n \le 0\}$ 为（倒向）鞅：此时 $\mathcal{F}_n$ 随 $n$ 增大而增（即 $\mathcal{F}_n \downarrow$ as $n \to -\infty$），且
+\[
+\mathbb{E}[X_n \mid \mathcal{F}_{n-1}] = X_{n-1}, \qquad \forall n \in \mathbb{Z}_{\le 0}.
+\]
+
+\begin{theorem}[倒向鞅收敛定理]
+设 $\{X_n, \mathcal{F}_n\}_{n \le 0}$ 为倒向下鞅，则存在 $X_{-\infty}$ 使得
+\[
+X_n \to X_{-\infty} \qquad \mathrm{a.s.}
+\]
+进一步，若 $\inf_n \mathbb{E}X_n > -\infty$，则 $\{X_n\}$ 一致可积，$X_{-\infty}$ 可积，且
+\[
+X_n \xrightarrow{L^1} X_{-\infty} \qquad (n \downarrow -\infty).
+\]
+此时，对 $\forall n \in \mathbb{Z}_{\le 0}$，有 $\mathbb{E}[X_n \mid \mathcal{F}_{-\infty}] \ge X_{-\infty}$ a.s.（其中 $\mathcal{F}_{-\infty} = \bigcap_{n \le 0} \mathcal{F}_n$）．
+\end{theorem}
+
+特别地，若 $X_n$ 为倒向鞅，则 $X_n = \mathbb{E}(X_0 \mid \mathcal{F}_n)$（$n \le 0$）．
+设 $X \in L^1$，则
+\[
+\mathbb{E}[X \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} X_{-\infty} := \mathbb{E}[X \mid \mathcal{F}_{-\infty}] \qquad (n \to -\infty).
+\]
+若按正指标记 $\mathcal{F}_n \downarrow \mathcal{F}_{-\infty}$（或记为 $\mathcal{F}_\infty = \bigcap_n \mathcal{F}_n$），同样有 $\mathbb{E}(X \mid \mathcal{F}_n) \xrightarrow[L^1]{\mathrm{a.s.}} \mathbb{E}(X \mid \mathcal{F}_{-\infty})$．
+
+\begin{example}[利用倒向鞅证明强大数律]
+设 $X_1, X_2, \dots$ i.i.d.（$\in L^1$），$S_n = X_1 + \cdots + X_n$，$\mathcal{F}_n = \sigma(S_n, S_{n+1}, \dots) \downarrow \mathcal{F}_\infty$．则
+\[
+\mathbb{E}[X_1 \mid \mathcal{F}_n] \to \mathbb{E}[X_1 \mid \mathcal{F}_\infty].
+\]
+另一方面，由于 $(X_1, S_n)$ 与 $(X_{n+1}, X_{n+2}, \dots)$ 独立，有
+\[
+\mathbb{E}[X_1 \mid S_n, S_{n+1}, \dots] = \mathbb{E}[X_1 \mid S_n].
+\]
+由对称性，对 $\forall 1 \le i \le n$，
+\[
+\mathbb{E}[X_i \mid S_n] \stackrel{\mathrm{a.s.}}{=} \mathbb{E}[X_1 \mid S_n]
+= \sum_{i=1}^n \frac{1}{n}\,\mathbb{E}[X_i \mid \mathcal{F}_n]
+= \frac{S_n}{n}.
+\]
+因此
+\[
+\mathbb{E}[X_1 \mid \mathcal{F}_n] = \frac{S_n}{n} \xrightarrow{\mathrm{a.s.}} \mathbb{E}[X_1 \mid \mathcal{F}_\infty].
+\]
+因为 $\mathbb{E}[X_1 \mid \mathcal{F}_\infty] = \lim_{n\to\infty} \dfrac{S_n}{n}$ 为尾 $\sigma$-代数 $\mathcal{T}$ 可测，由 Kolmogorov 0-1 律，
+\[
+\mathbb{E}[X_1 \mid \mathcal{F}_\infty] = \mathrm{const}\ \mathrm{a.s.}
+= \mathbb{E}\bigl[\mathbb{E}[X_1 \mid \mathcal{F}_\infty]\bigr] = \mathbb{E}X_1.
+\]
+（亦可直接验证其为倒向鞅：令 $Y_{-n} = \dfrac{S_n}{n}$（$n > 0$），$\mathcal{F}_{-n} = \sigma(S_n, S_{n+1}, \dots)$，则
+\[
+\mathbb{E}[Y_{-n} \mid \mathcal{F}_{-n-1}]
+= \mathbb{E}\!\left[\frac{S_n}{n} \,\middle|\, S_{n+1}, S_{n+2}, \dots\right]
+= \mathbb{E}[X_1 \mid S_{n+1}, S_{n+2}, \dots]
+= \frac{S_{n+1}}{n+1} = Y_{-n-1}.
+\]）
+\end{example}
+
+\begin{proof}[倒向鞅收敛定理的证明]
+对 $\forall N \in \mathbb{Z}_+$，$\{X_{-N}, X_{-N+1}, \dots, X_0\}$ 为下鞅．由 Doob 上穿不等式，对 $a < b$ 有
+\[
+\mathbb{E}U([a, b]; N)
+\le \frac{\mathbb{E}(X_0 - a)^+ - \mathbb{E}(X_{-N} - a)^+}{b - a}
+\le \frac{1}{b - a}\,\mathbb{E}(X_0 - a)^+ < \infty.
+\]
+令 $N \to \infty$，由 Fatou 引理知 $\mathbb{E}U[a, b] < \infty$，从而 $U[a, b] < \infty\ \mathrm{a.s.}$
+于是
+\[
+\mathbb{P}\Bigl(\liminf_{n\to -\infty} X_n < a < b < \limsup_{n\to -\infty} X_n\Bigr) = 0,
+\]
+故 $\lim_{n\to -\infty} X_n$ a.s. 存在．
+
+再证后半部分：为证 $L^1$ 收敛，只须证 $\{X_n\}$ 一致可积．
+若 $X_n$ 为鞅，则 $X_n = \mathbb{E}[X_0 \mid \mathcal{F}_n]$（$n \le 0$）$\implies \{X_n\}$ 一致可积，结论显然．
+对一般倒向下鞅，回忆正向情形的 Doob 分解：$X_n = M_n + A_n$，$\mathbb{E}(X_{n+1} \mid \mathcal{F}_n) = M_n + A_{n+1}$，$A_{n+1} - A_n = \mathbb{E}(X_{n+1} - X_n \mid \mathcal{F}_n)$，$A_n = \sum_{k=1}^n \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}]$．
+在倒向下鞅情形，令 $\alpha_n = \mathbb{E}[X_n - X_{n-1} \mid \mathcal{F}_{n-1}] \ge 0$（$n \le 0$），则
+\begin{align*}
+\mathbb{E}\sum_{n=-\infty}^0 \alpha_n
+&= \sum_{n=-\infty}^0 \mathbb{E}\alpha_n
+= \sum_{n=-\infty}^0 (\mathbb{E}X_n - \mathbb{E}X_{n-1}) \\
+&= \mathbb{E}X_0 - \lim_{n\to -\infty} \mathbb{E}X_n < \infty,
+\end{align*}
+从而 $\sum_{n=-\infty}^0 \alpha_n < \infty\ \mathrm{a.s.}$
+令 $A_n = \sum_{k=-\infty}^n \alpha_k$（可料），$M_n = X_n - A_n$（为倒向鞅）．
+由于 $M_n$ 一致可积，且 $0 \le A_n \le \sum_{k=-\infty}^0 \alpha_k \in L^1 \implies \{A_n\}$ 一致可积，从而 $\{X_n\}$ 一致可积，进而 $X_n \xrightarrow{L^1} X_{-\infty}$．
+
+再证 $X_{-\infty}$ 可积：
+\[
+\mathbb{E}|X_{-\infty}| \le \liminf_{n\to -\infty} \mathbb{E}|X_n| < \infty.
+\]
+最后欲证 $(X_{-\infty}, X_n : n \le 0)$ 为下鞅，即证
+\[
+\mathbb{E}[X_n \mid \mathcal{F}_{-\infty}] \ge X_{-\infty}\ \mathrm{a.s.}
+\iff \forall A \in \mathcal{F}_{-\infty},\ \mathbb{E}[X_n\mathbf{1}_A] \ge \mathbb{E}[X_{-\infty}\mathbf{1}_A].
+\]
+其中“$\Rightarrow$”显然；下证“$\Leftarrow$”：
+条件即 $\forall A \in \mathcal{F}_{-\infty}$，$\mathbb{E}\bigl[(\mathbb{E}[X_n \mid \mathcal{F}_{-\infty}] - X_{-\infty})\mathbf{1}_A\bigr] \ge 0$．
+对任意 $\varepsilon > 0$，令
+\[
+A = \bigl\{\mathbb{E}[X_n \mid \mathcal{F}_{-\infty}] - X_{-\infty} < -\varepsilon\bigr\} \in \mathcal{F}_{-\infty},
+\]
+则 $-\varepsilon\,\mathbb{P}(A) \ge 0 \implies \mathbb{P}(A) = 0$．令 $\varepsilon \downarrow 0$（原稿注：＋$\pi$-$\lambda$ 定理），即得 $\mathbb{E}[X_n \mid \mathcal{F}_{-\infty}] \ge X_{-\infty}\ \mathrm{a.s.}$
+而对 $\forall m \le n$ 及 $\forall A \in \mathcal{F}_{-\infty} \subseteq \mathcal{F}_m$，由下鞅性质与 $L^1$ 收敛有
+\[
+\mathbb{E}[X_n\mathbf{1}_A] \ge \mathbb{E}[X_m\mathbf{1}_A] \xrightarrow{m \to -\infty} \mathbb{E}[X_{-\infty}\mathbf{1}_A].
+\]
+证毕．
+\end{proof}
+
+综上，若 $(X_n, \mathcal{F}_n)$ 为倒向鞅，则
+\[
+X_n \xrightarrow[\mathrm{a.s.}]{L^1} X_{-\infty} \stackrel{\mathrm{a.s.}}{=} \mathbb{E}[X_n \mid \mathcal{F}_{-\infty}].
+\]
+特别地，$X_n = \mathbb{E}[X \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} X_{-\infty} = \mathbb{E}[X \mid \mathcal{F}_{-\infty}]$；又若 $\mathcal{F}_n \uparrow \mathcal{F}_\infty$，则 $\mathbb{E}[X \mid \mathcal{F}_n] \to \mathbb{E}[X \mid \mathcal{F}_\infty]$．
+从而，若 $X \in L^1$，且 $\mathcal{F}_n \downarrow \mathcal{F}_\infty$ 或 $\mathcal{F}_n \uparrow \mathcal{F}_\infty$，则均有
+\[
+\mathbb{E}[X \mid \mathcal{F}_n] \xrightarrow[L^1]{\mathrm{a.s.}} \mathbb{E}[X \mid \mathcal{F}_\infty].
+\]
+
+\subsection*{\S 3.4\ 例子}
+
+\paragraph{1. 鞅差有界}
+设 $M_n$ 为鞅，存在常数 $c < \infty$ 使得 $|\Delta M_n| = |M_n - M_{n-1}| \le c\ \mathrm{a.s.}$
+令
+\[
+C = \Bigl\{\lim_{n\to\infty} M_n\ \text{存在有限}\Bigr\}, \qquad
+D = \Bigl\{\limsup_{n\to\infty} M_n = +\infty,\ \liminf_{n\to\infty} M_n = -\infty\Bigr\},
+\]
+则 $\mathbb{P}(C \cup D) = 1$．
+
+\begin{proof}
+即证在 $D^c$ 上 $\lim_{n\to\infty} M_n$ a.s. 存在．
+对任意 $m \in \mathbb{N}$，令停时 $\tau_m = \inf\{n : M_n > m\}$，则 $M_{\tau_m \wedge n}$ 为鞅，且 $M_{\tau_m \wedge n} \le m + c$：
+\[
+\begin{cases}
+n \ge \tau_m: & M_{\tau_m \wedge n} = M_{\tau_m} \le M_{\tau_m - 1} + \Delta M_{\tau_m} \le m + c, \\
+n < \tau_m:   & M_{\tau_m \wedge n} = M_n \le m.
+\end{cases}
+\]
+从而 $\sup_n \mathbb{E}M_{\tau_m \wedge n}^+ < \infty$．由鞅收敛定理，$M_{\tau_m \wedge n}$ a.s. 收敛．
+在事件 $\{\sup_k M_k \le m\}$（对应 $\tau_m = \infty$）上，有 $M_n = M_{\tau_m \wedge n}$，故 $M_n$ a.s. 收敛．
+因此，在 $\bigcup_{m=1}^\infty \{\sup_k M_k \le m\} = \{\limsup_{n\to\infty} M_n < +\infty\}$ 上，$M_n$ a.s. 收敛．
+同理对 $-M_n$ 应用上述结论，在 $\{\liminf_{n\to\infty} M_n > -\infty\}$ 上 $M_n$ 亦 a.s. 收敛．
+综上，在 $D^c = \{\liminf_{n\to\infty} M_n > -\infty\} \cup \{\limsup_{n\to\infty} M_n < +\infty\}$ 上，$M_n$ a.s. 收敛．
+\end{proof}
+
+\paragraph{2. 第二 Borel--Cantelli 引理}
+对任意过滤 $\{\mathcal{F}_n\}$ 及事件列 $A_n \in \mathcal{F}_n$，有
+\[
+\{A_n\ \mathrm{i.o.}\}
+\stackrel{\mathrm{a.s.}}{=}
+\left\{\sum_{n=1}^\infty \mathbb{P}(A_n \mid \mathcal{F}_{n-1}) = +\infty\right\}.
+\]
+
+\begin{proof}
+注意到 $\{A_n\ \mathrm{i.o.}\} = \bigl\{\sum_{n=1}^\infty \mathbf{1}_{A_n} = \infty\bigr\}$．构造鞅
+\[
+M_n = \sum_{k=1}^n \bigl(\mathbf{1}_{A_k} - \mathbb{P}(A_k \mid \mathcal{F}_{k-1})\bigr),
+\]
+则 $M_n$ 为鞅，且 $|\Delta M_n| \le 1$．取事件 $C, D$ 如上例：
+\begin{itemize}
+    \item 在 $C$ 上，$\bigl\{\sum_{n=1}^\infty \mathbf{1}_{A_n} = \infty\bigr\} = \bigl\{\sum_{n=1}^\infty \mathbb{P}(A_n \mid \mathcal{F}_{n-1}) = \infty\bigr\}$；
+    \item 在 $D$ 上，同时有 $\sum_{n=1}^\infty \mathbf{1}_{A_n} = \infty$ 且 $\sum_{n=1}^\infty \mathbb{P}(A_n \mid \mathcal{F}_{n-1}) = \infty$．
+\end{itemize}
+而 $\mathbb{P}(C \cup D) = 1$，因此
+\[
+\{A_n\ \mathrm{i.o.}\}
+\stackrel{\mathrm{a.s.}}{=}
+\left\{\sum_{n=1}^\infty \mathbb{P}(A_n \mid \mathcal{F}_{n-1}) = \infty\right\}. \qedhere
+\]
+\end{proof}
+
+从而，若 $\{A_n\}$ 独立且 $\sum_{n=1}^\infty \mathbb{P}(A_n) = \infty$，令 $\mathcal{F}_n = \sigma(A_1, \dots, A_n)$，则
+\[
+\sum_{n=1}^\infty \mathbb{P}(A_n \mid \mathcal{F}_{n-1}) = \sum_{n=1}^\infty \mathbb{P}(A_n) = \infty
+\implies \mathbb{P}(A_n\ \mathrm{i.o.}) = 1.
+\]
+
+\paragraph{3. 可交换序列：条件独立同分布}
+称有限随机变量序列 $\{X_1, \dots, X_N\}$ 可交换，若对 $\{1, 2, \dots, N\}$ 的任一置换 $\pi$ 均成立
+\[
+(X_1, \dots, X_N) \stackrel{d}{=} (X_{\pi(1)}, \dots, X_{\pi(N)}).
+\]
+称无限序列 $(X_1, X_2, \dots)$ 可交换，若 $\forall n$，$(X_1, \dots, X_n)$ 可交换．
+
+\begin{example}
+设 $X_1, \dots, X_n$ i.i.d.，则
+\[
+\frac{X_1}{\sqrt{\sum_{i=1}^n X_i^2}}, \dots, \frac{X_n}{\sqrt{\sum_{i=1}^n X_i^2}}
+\]
+不独立，但可交换．
+\end{example}
+
+\begin{example}
+设 $X_1, \dots, X_n$ 为从集合 $A$ 中不放回地抽取出来的随机变量，则 $\{X_1, \dots, X_n\}$ 可交换．
+\end{example}
+
+定义 $\mathcal{E}_n \subset \sigma(X_1, X_2, \dots)$（原稿记作 $\sigma(X_1, \dots, X_n)$）由满足以下条件的事件 $A$ 组成：存在 $B \in \mathcal{B}(\mathbb{R}^\infty)$，使得
+\[
+A = \bigl\{(X_1, \dots, X_n, X_{n+1}, \dots) \in B\bigr\},
+\]
+且对 $\{1, 2, \dots, n\}$ 的任一置换 $\pi$，均有
+\[
+A = \bigl\{(X_{\pi(1)}, \dots, X_{\pi(n)}, X_{n+1}, \dots) \in B\bigr\}.
+\]
+令 $\mathcal{E} = \bigcap_{n=1}^\infty \mathcal{E}_n$，称为可交换 $\sigma$-代数．
+
+\begin{theorem}[De Finetti]
+设 $X_1, X_2, \dots$ 可交换，则在可交换 $\sigma$-代数 $\mathcal{E}$ 条件下，$X_1, X_2, \dots$ 条件独立同分布（i.i.d.），即对任意 $n \ge 1$ 及有界可测函数 $f, f_1, \dots, f_n$，有
+\[
+\mathbb{E}\!\left(\prod_{i=1}^n f_i(X_i) \,\middle|\, \mathcal{E}\right)
+= \prod_{i=1}^n \mathbb{E}\big(f_i(X_i) \mid \mathcal{E}\big),
+\qquad
+\mathbb{E}\big(f(X_i) \mid \mathcal{E}\big)
+= \mathbb{E}\big(f(X_j) \mid \mathcal{E}\big).
+\]
+\end{theorem}
+
+\begin{theorem}[Hewitt--Savage 0--1 律]
+设 $X_1, X_2, \dots$ i.i.d.，$A \in \mathcal{E}$，则 $\mathbb{P}(A) = 0$ 或 $1$。
+\end{theorem}
+
+\begin{proof}
+对任意可测函数 $\varphi : \mathbb{R}^n \to \mathbb{R}$（有界或可积），有
+\[
+\begin{aligned}
+\mathbb{E}\big[\varphi(X_1, \dots, X_n) \mid \mathcal{E}\big]
+&= \mathbb{E}\big[\varphi(X_1, \dots, X_n) \mid \mathcal{T}\big] \\
+&= \mathbb{E}\big[\underbrace{\varphi(X_1, \dots, X_n)}_{\text{与 }\mathcal{E}\text{ 独立}}\big]
+\end{aligned}
+\]
+（其中 $\mathcal{T}$ 为尾 $\sigma$-代数；因 $\varphi(X_1, \dots, X_n)$ 与 $\mathcal{T}$ 独立故第二等号成立，由此得 $\varphi(X_1, \dots, X_n)$ 与 $\mathcal{E}$ 独立）。从而
+\begin{align*}
+&\implies \sigma(X_1, \dots, X_n) \text{ 与 } \mathcal{E} \text{ 独立} \\
+&\implies \sigma(X_1, X_2, \dots) \text{ 与 } \mathcal{E} \text{ 独立}.
+\end{align*}
+又 $\mathcal{E} \subseteq \sigma(X_1, X_2, \dots)$（原件笔误作 $\sigma(X_1, \dots, X_n)$），故
+\[
+\mathcal{E} \text{ 与 } \mathcal{E} \text{ 独立},
+\]
+即对任意 $A \in \mathcal{E}$，$\mathbb{P}(A) = \mathbb{P}(A)^2$，从而 $\mathbb{P}(A) = 0$ 或 $1$。
+\end{proof}
+
+\section*{\S 3.5\quad Doob（宽）停时定理}
+
+设 $T$ 是停时，$X$ 为鞅，问是否有
+\[
+\mathbb{E}X_T \overset{?}{=} \mathbb{E}X_0.
+\]
+
+\begin{itemize}
+\item \textbf{不成立的情形（反例）}：设 $Y_1, \dots, Y_n, \dots$ i.i.d.，$\mathbb{P}(Y_i = \pm 1) = \dfrac{1}{2}$，$X_n = \sum_{i=1}^n Y_i$，取 $T = \inf\{n : X_n = 1\} < \infty$ a.s.，则
+\[
+\mathbb{E}X_T = 1 \neq 0 = \mathbb{E}X_0.
+\]
+但改为有界停时，结论正确。
+\end{itemize}
+
+\textbf{鞅的情形}（a.s. 意义下），考虑以下三条性质：
+\begin{enumerate}[label=(\arabic*)]
+\item $S \le T$ 时，$\mathbb{E}X_S = \mathbb{E}X_T$；
+\item $S \le T$ 时，$\mathbb{E}(X_T \mid \mathcal{F}_S) = X_S$；
+\item $\mathbb{E}(X_T \mid \mathcal{F}_S) = X_{S \wedge T}$。
+\end{enumerate}
+它们满足 $(3) \Rightarrow (2) \Rightarrow (1) \Rightarrow (3)$。更一般地，对（下）鞅有如下等价定理。
+
+\begin{theorem}
+设 $X_n$ 为（下）鞅，则以下等价（括号中不等号对应下鞅情形）：
+\begin{enumerate}[label=(\arabic*)]
+\item 对任意停时 $S \le T$，$\mathbb{E}X_T \overset{(\ge)}{=} \mathbb{E}X_S$；
+\item 对任意停时 $S \le T$，$\mathbb{E}(X_T \mid \mathcal{F}_S) \overset{(\ge)}{=} X_S$；
+\item 对任意停时 $S, T$，$\mathbb{E}[X_T \mid \mathcal{F}_S] \overset{(\ge)}{=} X_{S \wedge T}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+下以鞅情形为例写出证明（下鞅情形将相应等号改为不等号即可）。
+
+$(3) \Rightarrow (1)$：易见（当 $S \le T$ 时对 (3) 两边取期望即得）。
+
+$(1) \Rightarrow (2)$：对任意 $A \in \mathcal{F}_S$，要证 $\mathbb{E}X_S \mathbf{1}_A = \mathbb{E}X_T \mathbf{1}_A$。令
+\[
+M = S\mathbf{1}_A + T\mathbf{1}_{A^c}.
+\]
+由于
+\[
+\{M = n\} = (\{S = n\} \cap A) + (\{T = n\} \cap A^c) \in \mathcal{F}_n,
+\]
+故 $M$ 为停时，且 $M \le T$。由 (1) 知 $\mathbb{E}X_M = \mathbb{E}X_T$，而
+\[
+\mathbb{E}X_M = \mathbb{E}X_S \mathbf{1}_A + \mathbb{E}X_T \mathbf{1}_{A^c},
+\]
+比较两式即得 $\mathbb{E}X_S \mathbf{1}_A = \mathbb{E}X_T \mathbf{1}_A$。
+
+$(2) \Rightarrow (3)$：注意到 $\{S \le T\} \in \mathcal{F}_{S \wedge T} \subseteq \mathcal{F}_S$，且
+\[
+\mathcal{F}_S \cap \{S \le T\} = \mathcal{F}_{S \wedge T} \cap \{S \le T\}.
+\]
+\begin{itemize}
+\item 在 $\{S \le T\}$ 上：
+\[
+\mathbb{E}(X_T \mid \mathcal{F}_S)
+= \mathbb{E}(X_T \mid \mathcal{F}_{S \wedge T})
+= X_{S \wedge T} = X_S
+\]
+（原件此处笔误作 $X_T = X_{S \wedge T}$）。
+\item 在 $\{S > T\}$ 上：
+\[
+\mathbb{E}(X_T \mid \mathcal{F}_S)
+= \mathbb{E}(X_T \mid \mathcal{F}_{S \vee T})
+= X_T = X_{S \wedge T}.
+\]
+\end{itemize}
+综上即得 $\mathbb{E}[X_T \mid \mathcal{F}_S] = X_{S \wedge T}$ a.s.。
+\end{proof}
+
+\begin{remark}
+停时定理一般在以下 $2$ 种情况成立：
+\begin{enumerate}[label=(\arabic*)]
+\item 停时有界；
+\item 一致可积。
+\end{enumerate}
+\end{remark}
+
+\begin{theorem}[有界停时定理]
+设 $X$ 是（下）鞅，若 $S, T$ 为有界停时，则
+\[
+\mathbb{E}(X_T \mid \mathcal{F}_S) \overset{(\ge)}{=} X_{S \wedge T} \quad \text{a.s.}
+\]
+\end{theorem}
+
+\begin{proof}
+由前述等价定理，只需证：对任意有界停时 $S \le T$，有 $\mathbb{E}X_T \overset{(\ge)}{=} \mathbb{E}X_S$。
+
+\textbf{鞅的情形}：作鞅 $\{X_{T \wedge n}\}$。因 $T$ 有界，存在常数 $M$ 使 $T \le M$，取 $n = M$。由于
+\[
+\mathbb{E}X_{T \wedge n} = \mathbb{E}X_0,
+\]
+则 $\mathbb{E}X_T = \mathbb{E}X_{T \wedge n} = \mathbb{E}X_0$。同理 $\mathbb{E}X_S = \mathbb{E}X_0$，故对任意有界停时 $S \le T$，有 $\mathbb{E}X_T = \mathbb{E}X_S$。
+
+\textbf{下鞅的情形}：令 $K_k = \mathbf{1}_{\{S < k \le T\}}$。因为
+\[
+\{S < k \le T\} = \{S \le k - 1\} \cap \{T \le k - 1\}^c \in \mathcal{F}_{k-1},
+\]
+所以 $K_k$ 可料。考虑鞅变换 $(K \cdot X)_n$：
+\begin{align*}
+(K \cdot X)_n
+&= \sum_{k=1}^n K_k (X_k - X_{k-1}) \\
+&= \sum_{k=1}^n \mathbf{1}_{\{S < k \le T\}} (X_k - X_{k-1}) \\
+&= \sum_{k = S \wedge n + 1}^{T \wedge n} (X_k - X_{k-1}) \\
+&= X_{T \wedge n} - X_{S \wedge n}.
+\end{align*}
+因为 $(K \cdot X)_n$ 为下鞅，故 $\mathbb{E}(K \cdot X)_n \ge \mathbb{E}(K \cdot X)_0 = 0$，从而
+\[
+\mathbb{E}X_{T \wedge n} \ge \mathbb{E}X_{S \wedge n}.
+\]
+因 $S \le T \le M$，令 $n = M$，即有 $\mathbb{E}X_T \ge \mathbb{E}X_S$。
+\end{proof}
+
+\begin{itemize}
+\item 对一般的停时 $T$，一般先用有界停时 $T \wedge n$ 代替，再令 $n \to \infty$，由单（调）收敛定理等极限工具过渡。
+\end{itemize}
+
+\begin{proposition}
+设 $X$ 为非负上鞅，$S \le T$ 为停时，则有
+\[
+\mathbb{E}(X_T \mid \mathcal{F}_S) \le X_S \quad \text{a.s.}
+\]
+\end{proposition}
+
+\begin{proof}
+由有界停时定理，对任意 $n \in \mathbb{Z}_+$ 有
+\[
+\mathbb{E}(X_{T \wedge n} \mid \mathcal{F}_S) \le X_{S \wedge n}.
+\]
+令 $n \to \infty$，由于非负上鞅必 a.s. 收敛，故右端 $\mathrm{RHS} \to X_S$。而由条件 Fatou 引理，
+\begin{align*}
+\mathbb{E}(X_T \mid \mathcal{F}_S)
+&= \mathbb{E}\!\left(\lim_{n \to \infty} X_{T \wedge n} \,\middle|\, \mathcal{F}_S\right) \\
+&\le \liminf_{n \to \infty} \mathbb{E}[X_{T \wedge n} \mid \mathcal{F}_S] \\
+&\le \liminf_{n \to \infty} X_{S \wedge n} = X_S
+\end{align*}
+（原件末行右端笔误多写一 $\mathbb{E}$）。
+\end{proof}
+
+\begin{theorem}
+设 $S, T$ 为两个停时，若 $\{X_{T \wedge n}\}$ 为一致可积（下）鞅，则
+\[
+\mathbb{E}(X_T \mid \mathcal{F}_S) \overset{(\ge)}{=} X_{S \wedge T} \quad \text{a.s.}
+\]
+\end{theorem}
+
+\begin{lemma}
+设 $X_n$ 为一致可积下鞅，则对任意停时 $N$，$\{X_{n \wedge N}\}$ 一致可积。
+\end{lemma}
+
+以上定理与引理结合：若 $X$ 一致可积，则对任意停时 $T$ 有 $\{X_{T \wedge n}\}$ 一致可积，从而停时定理成立。
+
+特别地，若 $X$ 为鞅且 $\{X_n\}$ 一致可积（U.I.），则 $X_n \xrightarrow[L^1]{\text{a.s.}} X_\infty$，且
+\[
+X_n = \mathbb{E}[X_\infty \mid \mathcal{F}_n]
+\implies X_T = \mathbb{E}[X_\infty \mid \mathcal{F}_T]
+\implies \{X_T : \forall T\} \text{ U.I.}
+\]
+
+\begin{proof}[引理的证明（$X$ 为下鞅情形）]
+对任意 $k > 0$，有
+\begin{align*}
+\mathbb{E}\big[|X_{n \wedge N}| \mathbf{1}_{\{|X_{n \wedge N}| > k\}}\big]
+&= \mathbb{E}\big[|X_{n \wedge N}| \mathbf{1}_{\{|X_{n \wedge N}| > k,\, N \ge n\}}\big]
+   + \mathbb{E}\big[|X_{n \wedge N}| \mathbf{1}_{\{|X_{n \wedge N}| > k,\, N < n\}}\big] \\
+&\le \underbrace{\mathbb{E}\big[|X_n| \mathbf{1}_{\{|X_n| > k\}}\big]}_{\to\, 0 \text{（关于 } n \text{ 一致）}}
+   + \underbrace{\mathbb{E}\big[|X_N| \mathbf{1}_{\{|X_N| > k\}}\big]}_{\text{验证 } \{X_N\} \text{ U.I.}} .
+\end{align*}
+因 $X_n^+$ 为下鞅（原件笔误作 $X_N^+$），由有界停时定理得 $\mathbb{E}X_{n \wedge N}^+ \le \mathbb{E}X_n^+$，从而
+\[
+\sup_n \mathbb{E}X_{n \wedge N}^+
+\le \sup_n \mathbb{E}X_n^+
+\le \sup_n \mathbb{E}|X_n| < \infty.
+\]
+对下鞅 $\{X_{n \wedge N}\}$，由鞅收敛定理知
+\[
+X_N = \lim_{n \to \infty} X_{n \wedge N} \in L^1,
+\]
+故单个可积随机变量 $\{X_N\}$ 一致可积。结合 $\{X_n\}$ 一致可积即得
+\[
+\lim_{k \to \infty} \sup_n \mathbb{E}\big[|X_{n \wedge N}| \mathbf{1}_{\{|X_{n \wedge N}| > k\}}\big] = 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[前述一致可积停时定理的证明]
+由有界停时定理，
+\[
+\mathbb{E}(X_{T \wedge n} \mid \mathcal{F}_S) \overset{(\ge)}{=} X_{S \wedge T \wedge n} \quad \text{a.s.},
+\]
+这等价于：对任意 $A \in \mathcal{F}_S$，
+\[
+\mathbb{E}X_{T \wedge n} \mathbf{1}_A \overset{(\ge)}{=} \mathbb{E}X_{S \wedge T \wedge n} \mathbf{1}_A.
+\]
+要证 $\mathbb{E}X_{T \wedge n} \mathbf{1}_A \to \mathbb{E}X_T \mathbf{1}_A$，只需证 $X_{T \wedge n} \xrightarrow{L^1} X_T$。事实上，一方面 $X_{T \wedge n} \xrightarrow{\text{a.s.}} X_T$；另一方面 $\{X_{T \wedge n}\}$ 一致可积，故由鞅收敛定理存在 $X \in L^1$ 使 $X_{T \wedge n} \xrightarrow[L^1]{\text{a.s.}} X$，从而 $X = X_T$ a.s.，即 $X_{T \wedge n} \xrightarrow{L^1} X_T$，于是
+\[
+\mathbb{E}X_{T \wedge n} \mathbf{1}_A \to \mathbb{E}X_T \mathbf{1}_A.
+\]
+又因 $\{X_{T \wedge n}\}$ 为一致可积下鞅，由上述引理可知 $\{X_{T \wedge S \wedge n}\}$ 亦为一致可积下鞅，同理可得
+\[
+\mathbb{E}X_{T \wedge S \wedge n} \mathbf{1}_A \to \mathbb{E}X_{T \wedge S} \mathbf{1}_A.
+\]
+令 $n \to \infty$ 即得 $\mathbb{E}X_T \mathbf{1}_A \overset{(\ge)}{=} \mathbb{E}X_{S \wedge T} \mathbf{1}_A$，从而 $\mathbb{E}(X_T \mid \mathcal{F}_S) \overset{(\ge)}{=} X_{S \wedge T}$ a.s.。
+\end{proof}
+
+\begin{corollary}
+设 $X_n$ 为（下）鞅，$S, T$ 为停时，若以下条件之一成立：
+\begin{enumerate}[label=(\arabic*)]
+\item $\{X_n\}$ U.I.，$T$ 任意；
+\item $\mathbb{E}|X_T| < \infty$，且 $\liminf\limits_{n \to \infty} \mathbb{E}\big[|X_n| \mathbf{1}_{\{T > n\}}\big] = 0$；
+\item $\mathbb{E}|X_T| < \infty$，且 $\{X_n \mathbf{1}_{\{T > n\}}\}$ U.I.；
+\item $\mathbb{E}T < \infty$，且 a.s. 有 $\mathbb{E}\big[|X_{n+1} - X_n| \mid \mathcal{F}_n\big] \le B$；
+\item $T < \infty$ a.s.，且 $\mathbb{E}\!\left[\sum_{n=1}^T \mathbb{E}\big[|X_n - X_{n-1}| \mid \mathcal{F}_{n-1}\big]\right] < \infty$（原件内层条件期望下标笔误作 $\mathcal{F}_n$）；
+\end{enumerate}
+则
+\[
+\mathbb{E}[X_T \mid \mathcal{F}_S] \overset{(\ge)}{=} X_{S \wedge T} \quad \text{a.s.}
+\]
+\end{corollary}
+
+\begin{example}[Wald 等式]
+设 $X, X_1, \dots, X_n, \dots$ i.i.d. $\in L^1$，$S_n = \sum_{k=1}^n X_k$（$S_0 = 0$），$T$ 为停时。若 $\mathbb{E}T < \infty$，则
+\[
+\mathbb{E}S_T = \mathbb{E}X_1 \cdot \mathbb{E}T.
+\]
+\end{example}
+
+\begin{proof}
+$S_n - n\mathbb{E}X_1$ 为鞅。由前述推论条件 (4)，有
+\[
+\mathbb{E}(S_T - T\mathbb{E}X_1) = \mathbb{E}(S_0 - 0) = 0,
+\]
+即 $\mathbb{E}S_T = \mathbb{E}X_1 \cdot \mathbb{E}T$。（注：类似地，可利用 $S_n^2 - n$ 为鞅推导二阶 Wald 等式。）
+\end{proof}
+
+\begin{remark}[常用的停时定理条件]
+实际应用中常见的停时定理适用条件为：
+\begin{enumerate}[label=(\arabic*)]
+\item $T$ 有界；
+\item $\{X_n\}$ 一致可积，$T$ 任意；
+\item $\mathbb{E}T < \infty$，且 $\mathbb{E}\big[|X_{n+1} - X_n| \mid \mathcal{F}_n\big] \le B$ a.s.（原件下标笔误作 $\mathcal{F}_S$）。
+\end{enumerate}
+\end{remark}
+
+\begin{example}
+设 $Y \in L^1$，$S, T$ 为停时，则
+\[
+\mathbb{E}\big[\mathbb{E}[Y \mid \mathcal{F}_S] \mid \mathcal{F}_T\big]
+= \mathbb{E}[Y \mid \mathcal{F}_{S \wedge T}]
+= \mathbb{E}\big[\mathbb{E}[Y \mid \mathcal{F}_T] \mid \mathcal{F}_S\big].
+\]
+\end{example}
+
+\begin{proof}
+令 $X_n = \mathbb{E}[Y \mid \mathcal{F}_n]$（一致可积鞅），由停时定理得
+\[
+\mathbb{E}[X_T \mid \mathcal{F}_S] = X_{S \wedge T},
+\]
+再代入 $X_T = \mathbb{E}[Y \mid \mathcal{F}_T]$ 与 $X_{S \wedge T} = \mathbb{E}[Y \mid \mathcal{F}_{S \wedge T}]$ 及 $S, T$ 的对称性即得结论。
+\end{proof}
+
+\begin{example}
+设 $X$ 为非负上鞅，则对任意 $n$，
+\[
+\mathbb{P}\!\left(X_n > 0,\, \inf_{0 \le k \le n} X_k = 0\right) = 0.
+\]
+若有 $\mathbb{P}\!\left(\inf_{0 \le k \le n} X_k = 0\right) > 0$，则
+\[
+\mathbb{P}\!\left(X_n > 0 \,\middle|\, \inf_{0 \le k \le n} X_k = 0\right) = 0
+\qquad \text{（$0$ 相当于吸收壁）}.
+\]
+\end{example}
+
+\begin{proof}
+令 $\sigma = \inf\{n : X_n = 0\}$，$\tau = \inf\{n > \sigma : X_n > a\}$，其中 $a > 0$ 为常数。要证对任意 $a > 0$ 有 $\tau = \infty$ a.s.。
+
+首先验证 $\tau$ 是停时：
+\[
+\{\tau = n\} = \bigcup_{m=0}^n \{\tau = n,\, \sigma = m\} \in \mathcal{F}_n.
+\]
+由（有界）停时定理，对任意 $n$ 有 $\mathbb{E}X_{\tau \wedge n} \le \mathbb{E}X_{\sigma \wedge n}$，于是
+\begin{align*}
+0 \ge \mathbb{E}X_{\tau \wedge n} - \mathbb{E}X_{\sigma \wedge n}
+&= \underbrace{\mathbb{E}\big[(X_\tau - X_\sigma)\mathbf{1}_{\{\tau \le n\}}\big]}_{\ge\, a\,\mathbb{P}(\tau \le n)}
+ + \underbrace{\mathbb{E}\big[(X_n - X_n)\mathbf{1}_{\{\sigma \ge n\}}\big]}_{=\, 0} \\
+&\quad + \underbrace{\mathbb{E}\big[(X_n - X_\sigma)\mathbf{1}_{\{\sigma < n < \tau\}}\big]}_{\ge\, 0}.
+\end{align*}
+由此得 $a\,\mathbb{P}(\tau \le n) \le 0$，故 $\mathbb{P}(\tau \le n) = 0$（$\forall n$），从而 $\tau = \infty$ a.s.。
+\end{proof}
+
+\section*{\S 3.6\quad 最大不等式}
+
+\begin{theorem}[Doob 最大不等式]
+设 $X_n$ 为下鞅，则对任意 $\lambda > 0$，有
+\begin{align*}
+\lambda\,\mathbb{P}\!\left(\max_{1 \le k \le n} X_k \ge \lambda\right)
+&\le \mathbb{E}\big[X_n \mathbf{1}_{\{\max_{1 \le k \le n} X_k \ge \lambda\}}\big]
+ \le \mathbb{E}X_n^+, \\
+\lambda\,\mathbb{P}\!\left(\max_{1 \le k \le n} |X_k| > \lambda\right)
+&\le 2\mathbb{E}X_n^+ - \mathbb{E}X_0
+ \quad \left(\le 3 \max_{0 \le k \le n} \mathbb{E}|X_k|\right).
+\end{align*}
+特别地：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $X_n$ 为鞅，则
+\[
+\lambda\,\mathbb{P}\!\left(\max_{0 \le k \le n} |X_k| \ge \lambda\right)
+\le \mathbb{E}\big[|X_n| \mathbf{1}_{\{\max_{0 \le k \le n} |X_k| \ge \lambda\}}\big]
+\le \mathbb{E}|X_n|,
+\]
+进一步由此可得（或对下鞅 $|X_k|^2$ 应用上式）：
+\[
+\mathbb{P}\!\left(\max_{0 \le k \le n} |X_k| \ge \lambda\right)
+\le \frac{\mathbb{E}|X_n|^2}{\lambda^2}.
+\]
+\item 若 $X_n$ 为下鞅，$h$ 非负、单调递增且为凸函数，则对任意 $t > 0$ 及任意 $x \in \mathbb{R}$（$h(tx) > 0$），有
+\[
+\mathbb{P}\!\left(\max_{1 \le j \le n} X_j \ge x\right)
+\le \frac{\mathbb{E}h(t X_n)}{h(t x)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$L^p$ 不等式]
+设 $X_n$ 为下鞅，
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $p > 1$ 时，
+\[
+\mathbb{E}\!\left(\max_k X_k^+\right)^p
+\le \left(\frac{p}{p-1}\right)^p \mathbb{E}(X_n^+)^p.
+\]
+\item 当 $p = 1$ 时，记 $\log^+ x = \log x \vee 0$，则
+\[
+\mathbb{E}\!\left[\max_k X_k^+\right]
+\le \frac{\mathrm{e}}{\mathrm{e} - 1}\Big(1 + \mathbb{E}\big[X_n^+ \log^+ X_n^+\big]\Big).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+估计 $\mathbb{E}S_n^p$ 常用恒等式：
+\[
+\int |f|^p = \int_0^\infty p \alpha^{p-1} \mathbb{P}(|f| > \alpha)\,\mathrm{d}\alpha.
+\]
+\end{remark}
+
+\end{document}

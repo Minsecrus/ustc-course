@@ -1,0 +1,656 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Hatcher 代数拓扑部分习题解答}
+
+据匿名同学英文笔记整理，题号沿用原笔记所用的 Allen Hatcher《Algebraic Topology》。这是配合教材阅读的选解。图形与记号以相应习题为准，原稿只给图、提示或参考线索的地方另行说明。整理时补入了一些计算和纠错。除特别说明外，同调取整数系数，$F_r$ 表示秩为 $r$ 的自由群。
+
+\section*{第 0 章　空间与同伦}
+\textbf{原稿略去} 1--3、9--12、14--15、17、19--22、24--29。
+
+\subsection*{4--5　形变收缩的必要条件}
+\textbf{4.} 记包含为 $i:A\hookrightarrow X$，同伦终点映射视为 $r:X\to A$。原同伦给出 $ir\simeq1_X$，限制到 $A$ 给出 $ri\simeq1_A$，故 $r$ 是同伦逆。
+
+\textbf{5.} 设 $F$ 把 $X$ 形变收缩到 $x_0$，并在全过程固定 $x_0$。对 $x_0$ 的任意开邻域 $U$，$F^{-1}(U)$ 包含 $\{x_0\}\times I$。由 $I$ 的紧性，可取 $x_0$ 的开邻域 $V\subset U$ 满足 $V\times I\subset F^{-1}(U)$。限制 $F$ 即得包含 $V\to U$ 到常值映射的同伦。
+\ExamErrata{原稿取了中间映射 $f_{t_0}$ 的逆。一般的形变收缩中它未必可逆。}
+
+\subsection*{6--8　几个反例与构造}
+\textbf{6.} 原图中的 $X$ 可以先沿竖线压到 $[0,1]\times\{0\}$，再在底边上缩到一点。若候选点的每个小邻域都遇到不同的局部道路分支，第 5 题排除了固定该点的收缩。对图中的 $Y$，原稿提示逐段把齿形部分移向中间折线，允许折线上的点在同伦中移动。中间折线同胚于 $\R$，故得可缩性。若有固定折线的形变收缩，再把折线缩到一点便与局部障碍矛盾。
+
+\textbf{7.} 原稿给出的构造思路是把底线 $[0,1)$ 分为
+$I_n=[1-2^{-n},1-2^{-n-1}]$，$n\ge0$，在各段接上逐渐变小的 Cantor 集的锥。把 $I_{n+1}$ 上的点移向 $I_n$，把首段移向 $0$，各锥配合同伦移到底线。对 $X\times\R$ 作一点紧化时，底线乘 $\R$ 对应圆盘，再沿边缘附上一个锥。边界随锥转动可得到向圆盘的弱收缩，局部障碍仍由第 5 题判断。原稿没有展开紧化点处的连续性验证。
+
+\textbf{8.} 原稿仅给三室房屋示意图。沿高度分出三间房，通道从顶或底进入各层，通道旁另接竖壁。增加层数时重复这项构造。下图只标出各通道与层的关系。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.72cm]
+\foreach \y in {0,1.4,2.8,4.2}{
+  \draw (-2,\y) arc (180:360:2 and .32);
+  \draw[dashed] (2,\y) arc (0:180:2 and .32);
+}
+\draw (-2,0)--(-2,4.2) (2,0)--(2,4.2);
+\foreach \x/\a/\b in {-1.15/2.8/4.2,0/1.4/4.2,1.15/0/2.8}{
+ \draw (\x,\a) ellipse (.24 and .10) (\x,\b) ellipse (.24 and .10);
+ \draw (\x-.24,\a)--(\x-.24,\b) (\x+.24,\a)--(\x+.24,\b);
+}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{13、16、18、23　同伦的显式写法}
+\textbf{13.} 两个到 $A$ 的形变收缩 $r_t^0,r_t^1$ 可通过下列两参数族相连。
+\[
+r_t^s=\begin{cases}
+r_t^0\circ r^1_{2st},&0\le s\le1/2,\\
+r^0_{2(1-s)t}\circ r_t^1,&1/2\le s\le1.
+\end{cases}
+\]
+两式在 $s=1/2$ 处吻合。$t=1$ 时至少有一个因子已把全空间映入 $A$，两个因子都逐点固定 $A$。
+
+\textbf{16.} 把 $S^\infty$ 看成只有有限个非零坐标的单位向量，令 $T(x)=(0,x_1,x_2,\ldots)$。线段 $(1-t)x+tTx$ 不过原点，可检查 $x$ 的首个非零坐标。把它归一化就得恒等映射到 $T$ 的同伦。$Tx$ 与 $e_1$ 正交，再把 $(1-t)Tx+te_1$ 归一化就得收缩。每个有限维球面上的公式连续且彼此相容。
+
+\textbf{18.} 从接合参数的中点切开，得到
+\[
+S^m*S^n\cong(S^m\times D^{n+1})\cup_{S^m\times S^n}(D^{m+1}\times S^n)
+=\partial(D^{m+1}\times D^{n+1})\cong S^{m+n+1}.
+\]
+也可用 $[x,y,t]\mapsto(\sqrt{1-t}\,x,\sqrt t\,y)$ 直接给出同胚。
+
+\textbf{23.} 设 $A=X\cap Y$，题设各空间可缩，且相应包含具有同伦延拓性质。压缩可缩子空间 $A$ 给出同伦等价，故 $X\cup Y\simeq(X/A)\vee(Y/A)$。两边商空间均可缩，楔点有同伦延拓性质，于是楔和可缩。
+
+\section*{第 1.1 节　基本群}
+\textbf{原稿略去} 1、4、6--8、10--15、17--20。
+
+\textbf{2--3.} 对同端点道路 $h_1,h_2:x_0\to x_1$，按先左后右拼接记
+$\beta_h([f])=[h f\bar h]$。相对端点同伦的道路给出同一变基点同构。比较两个同构，差别是由环路 $h_1\bar h_2$ 诱导的内自同构。所以变基点同构与道路选择无关，当且仅当基点处基本群交换。反向只需比较任意环路与常值道路。
+\ExamErrata{第 2 题原稿只写了一个双向断言。两个变基点同构相等仅能推出差环路属于中心，例如圆周上的不同绕数可给出相同的同构。}
+
+\textbf{5.} $f:X\to Y$ 零伦等价于它能延拓到 $CX$。同伦在 $X\times\{1\}$ 取常值，故能通过商映射 $X\times I\to CX$ 分解。反之把延拓与商映射复合即可。取 $X=S^1$，利用 $CS^1\cong D^2$，即得环路零伦和向圆盘延拓的等价性。
+
+\textbf{9.} 对单位法向 $u\in S^2$，沿 $u$ 移动平面，找平分第一份体积的截距 $t(u)$，再把同一侧另外两份的体积组成连续映射 $S^2\to\R^2$。由 Borsuk--Ulam 定理，某对对径点的两个值相同，故三份都平分。若中位截距不唯一，可先给第一份体积加上 $\epsilon$ 倍的正高斯密度，使中位截距唯一并连续。令 $\epsilon\downarrow0$ 取收敛子列，有限正体积保证截距有界，平面的三维测度为零保证极限仍平分。
+
+\textbf{16.} 若 $r$ 是收缩，则 $r_*i_*=1$。原稿只列了两项。第 (c) 项中 $i_*$ 把非零群映成零。第 (f) 项中 $i_*:\Z\to\Z$ 是乘二，任何左逆都需把 $2$ 送到 $1$，不可能。
+
+\section*{第 1.2 节　van Kampen 定理}
+\textbf{原稿略去} 1、7、16--17、19、22。
+
+\subsection*{2--6　凸集、图与补空间}
+\textbf{2.} 非空凸集沿线段可缩，有限交仍凸。将题设覆盖分步并起来，每步检查交集道路连通，再应用 van Kampen 定理。
+
+\textbf{3、6.} $n\ge3$ 时，$\R^n$ 去掉 $k$ 个点同伦等价于 $\bigvee_k S^{n-1}$，基本群平凡。对于闭离散点集，可取局部有限、两两不交的小球，把穿孔球径向压到边界。再填回所有 $n$ 胞腔不会改变基本群。若未假设点集闭，可补作如下论证。离散点集 $A\subset\R^n$ 至多可数。对补空间中的环路，先在 $\R^n$ 中延拓到闭圆盘。把圆盘内部逐圈剖分成可数个三角形，靠近边界时网格直径趋零。依次微扰每个顶点的像，使它与任意一个或两个已选顶点张成的仿射空间都避开 $A$，并使各顶点自身也避开 $A$。这是可行的，因为每步只须避开可数个维数至多为二的真仿射子空间。扰动量取小于顶点到边界的距离。三角形上仿射延拓就避开了 $A$，在边界上取原环路。由原延拓的一致连续性，新映射连续，故环路零伦。
+
+\textbf{4.} $n$ 条过原点的不同直线在单位球面上截出 $2n$ 点。径向投影把补空间形变收缩到去掉这些点的 $S^2$，立体投影后是去掉 $2n-1$ 点的平面，故基本群为 $F_{2n-1}$。
+
+\textbf{5.} 在连通图中取极大树 $T$ 并压成一点，余下每条边给出一个圆和一个自由生成元。平面图也可以沿树接到各条非树边，再沿树返回，具体写出这些环路。
+
+\subsection*{8--11　粘合与收缩}
+\textbf{8.} 两个环面各取一对生成元，沿公共圆粘合给出
+\[
+\pi_1(X)=\langle a,b,c,d\mid [a,b]=[c,d]=1,\ a=c\rangle
+\cong\Z\times F_2 .
+\]
+
+\textbf{9.} 带一个边界的定向曲面中，边界环路为 $\prod_i[a_i,b_i]$，交换化后为零。若有到边界的收缩，交换化后仍应满足 $r_*i_*=1$，矛盾。对闭曲面的分离圆，限制到一侧即可应用此论证。题图中的非分离圆则可保留第一对生成元，把其余把手压去，再将环面投影到第一因子。
+\ExamErrata{一般单射交换化后未必单射，这里使用的是带左逆的单射。}
+
+\textbf{10.} 原图中的两弧拉直后，补空间可缩至删去两点的圆盘。边界绕两个缺点各一次，在交换化 $\Z^2$ 中已非零，所以不零伦。
+
+\textbf{11.} 在映射环面中令 $t$ 为基点沿高度方向形成的环路，选其方向使
+\[
+\pi_1(T_f)=\langle \pi_1(X),t\mid t\alpha t^{-1}=f_*(\alpha),\ \alpha\in\pi_1(X)\rangle .
+\]
+把一条环路沿柱体移到另一端，竖直的两个边恰给出 $t,t^{-1}$。由 van Kampen 定理得到上述表示。当 $f_*$ 是自同构时结果为 $\pi_1(X)\rtimes_{f_*}\Z$。
+\ExamErrata{一般自映射的映射环面未必是纤维丛，原稿的半直积结论需附加条件。}
+
+\subsection*{12--15　从附着词读出群}
+\textbf{12.} $X\simeq S^1\vee S^1\vee S^2$，所以 $\pi_1(X)=F_2$。另一空间 $Y$ 的两条附着关系为 $cbc^{-1}d=1$ 和 $[a,b]d^{-1}=1$，消去 $d$ 得
+$\langle a,b,c\mid [a,b]cbc^{-1}=1\rangle$。把 $c$ 换成 $ad$，在关系两端共轭并取逆，改用 $a^{-1},b,d$ 为生成元，可把最后一个 $b$ 换成 $b^{-1}$。题图中的补空间可形变收缩到 $Y$。
+
+\textbf{13.} 用 $+$ 表示顺时针，$-$ 表示逆时针，四种附着词均写作 $aba^{-1}b^u cb^v c^{-1}$。
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+定向 & $u$ & $v$ & 交换化 \\
+\midrule
+$(-,-,+)$ & $1$ & $1$ & $\Z^2\oplus\Z/3$ \\
+$(+,-,+)$ & $1$ & $-1$ & $\Z^2$ \\
+$(-,-,-)$ & $-1$ & $1$ & $\Z^2$ \\
+$(+,-,-)$ & $-1$ & $-1$ & $\Z^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+后三个群同构。第三、四行用上题的换元，第二行取关系的逆并作循环置换后交换 $a,c$ 即到第四行。第一行由 $b$ 的总指数为三与它们区分。
+
+\textbf{14.} 一维骨架有两个顶点、四条边。取 $\alpha=ad,\ \beta=b^{-1}d,\ \gamma=cd$，三个二维面给出
+\[
+\alpha\beta^{-1}\gamma=\alpha\gamma^{-1}\beta^{-1}
+=\alpha\beta\gamma^{-1}=1 .
+\]
+消去 $\gamma$，得 $\alpha\beta\alpha=\beta,\ \alpha=\beta\alpha\beta$，即两生成元各自共轭另一个到其逆。由此 $\alpha^2=\beta^2$ 且 $\alpha^4=1$。每个词可化为 $\alpha^i\beta^j$，$0\le i<4,\ 0\le j<2$。取 $\alpha=i,\beta=j$ 映满 $Q_8$，故群恰是 $Q_8$。三胞腔不改变基本群。
+
+\textbf{15.} 原稿提示把 $L(X)$ 中各三角形视作原二胞腔的细分。沿新增边消去辅助生成元后，只剩原附着词。
+
+\subsection*{18、20--21　无限楔和与接合}
+\textbf{18.} 对 $X=\{0,1,1/2,\ldots\}$ 的悬挂，压去不同基点的竖线会给出不同的商空间。令 $q:SX\to\Sigma X$ 压去极限点 $0$ 的竖线。商空间中圆圈逐渐缩小，可以在长度趋零的时间段里依次绕第 $i$ 个圆任意整数次，给出满同态 $\psi:\pi_1(\Sigma X)\to\prod_i\Z$。原悬挂中的环路若要完整经过某条孤立竖线，就要跨越固定的高度。由一致连续性只能有有限次这样的穿越。因此 $\psi q_*$ 的像包含于 $\bigoplus_i\Z$。对映射锥用 van Kampen 定理，
+\[
+\pi_1(C_q)=\pi_1(\Sigma X)/\langle\!\langle\operatorname{im}q_*\rangle\!\rangle
+\twoheadrightarrow \left(\prod_i\Z\right)\big/\left(\bigoplus_i\Z\right).
+\]
+右端非零，故映射锥不单连通。
+
+\textbf{20.} 可数个圆的 CW 楔和在楔点没有可数邻域基。若 $B_i$ 是候选基，在第 $i$ 个圆中选严格小于 $B_i$ 在该圆上截痕的开弧 $V_i$，均含楔点。各 $V_i$ 的并是一个不包含任何 $B_i$ 的开邻域。故该楔和不能嵌入平面。
+\ExamErrata{原稿按角坐标逐圈对应得到互逆双射，却没有验证逆映射连续。}
+
+若各圈离开公共点后彼此局部隔离，且半径有正下界，可补作如下同伦等价构造。每圈取与公共点相对的半圆为闭弧，将其两侧通向公共点的弧都压到楔点，中间闭弧绕目标圆一次。此映射在公共点附近为常值，故连续。与逐圈包含复合，两边均可沿圆周参数线性插值回恒等。选择压缩区间时应使端点附近的点只向公共点移动。
+
+\textbf{21.} 当 $X,Y$ 都道路连通时，从 $X*Y$ 分别删掉两端得到两个开集，分别同伦等价于 $X,Y$，交同伦等价于 $X\times Y$。两个诱导同态是投影，van Kampen 定理令所有 $(a,1)$ 和 $(1,b)$ 对应的生成元都平凡。若只假设 $X$ 道路连通且 $Y$ 非空，令 $U$ 为删去 $Y$ 端所得开集，$V$ 为删去 $X$ 端所得开集。以 $X$ 中一点为基点，将环路有限细分为交替落在 $U,V$ 的弧段。对每条 $V$ 中的弧，其端点在 $U\cap V$ 中。沿弧投影到 $Y$，在 $X$ 中另选道路连接两端的 $X$ 坐标，配上在 $(0,1)$ 内连接端点高度的函数，得到 $U\cap V$ 中的替代弧。两弧投影到 $Y$ 后相同，因 $V\simeq Y$，它们相对端点同伦。这样整条环路可移入 $U$ 再移到 $X$，最后沿通向 $Y$ 中某一点的锥收缩。
+
+\section*{第 1.3 节　覆盖空间}
+\textbf{原稿略去} 1--3、5、16、22、28、33。以下用 $p:\widetilde X\to X$ 表示覆盖，覆盖变换群记为 $\operatorname{Deck}(p)$。
+
+\subsection*{4、6--9　覆盖与提升}
+\textbf{4.} 原稿只给了两幅图。把圆方向展开成直线、把环面方向展开成平面网格，在对应的各个提升位置都保留一份球面。下图用小圆代表球面，省略两端的无限重复。
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\draw (-.5,0)--(5,0);
+\foreach \x in {0,1.5,3,4.5}{
+ \draw[fill=white] (\x,0) circle(.39);
+ \draw (\x,0) ellipse(.39 and .14);
+}
+\foreach \x in {7,8.6,10.2,11.8}{\draw (\x,-1.65)--(\x,1.65);}
+\foreach \y in {-1.2,0,1.2}{
+ \draw (6.5,\y)--(12.3,\y);
+ \foreach \x in {7,8.6,10.2,11.8}{
+  \draw[fill=white] (\x,\y) circle(.31);
+  \draw (\x,\y) ellipse(.31 and .10);
+ }
+}
+\end{tikzpicture}
+\end{center}
+
+\textbf{6.} 在缩小圆圈的公共点 $x_0$ 处，每个邻域都包含所有充分小的圆。原图先把一个圆展开，再在展开线的各格构造二层覆盖，使越来越小的圆也在某格联通两层。于是对任意 $U\ni x_0$，复合映射下 $U$ 的某个原像分支包含两个 $x_0$ 的原像，故没有均匀覆盖邻域。
+
+\textbf{7.} 记准圆中的竖线为 $L=\{0\}\times[-1,1]$，商映射 $f:Y\to Y/L\cong S^1$ 把 $L$ 送到 $1$。若 $f$ 能沿 $t\mapsto e^{2\pi\ii t}$ 提升，连通的 $Y-L$ 的像就在某个 $(k,k+1)$ 内，且由满射性填满它。紧性迫使两个端点都在 $L$ 的像中，与 $L$ 连通、整数集离散矛盾。因此 $f$ 非零伦，$Y$ 不可缩。另一方面，任何道路都不能沿振荡曲线连续地走到极限竖线。取 $L$ 的一个小邻域，该邻域的竖线分支与振荡分支道路不通。环路参数中映入竖线的紧集有一个开邻域映入前一分支，其余参数构成紧集，像避开充分靠近 $0$ 的振荡段。故每条环路落在一个可缩的截短子空间中，$\pi_1(Y)=0$。
+
+\textbf{8.} 令 $f:X\rightleftarrows Y:g$ 为同伦等价。把 $fp$ 与 $gq$ 分别提升到两个万有覆盖，得到 $F,G$。提升 $gf\simeq1_X$ 和 $fg\simeq1_Y$ 后，$GF$ 与 $FG$ 各同伦于一个覆盖变换，因而都是同伦等价。用这两个同伦逆可分别构造 $F$ 的左、右同伦逆，两者同伦，所以 $F$ 是同伦等价。
+
+\textbf{9.} 若 $f_*:\pi_1(X)\to\Z$ 平凡，在提升判据的条件下 $f:X\to S^1$ 可提升到 $\R$。把提升在 $\R$ 中收缩后再投影，得 $f$ 零伦。
+
+\subsection*{10--14　由置换或子群画覆盖图}
+\textbf{10.} 原图列了双圆楔和的二层与三层连通覆盖。给每层编号，两个生成元对应一对置换 $(\sigma,\tau)$，它们须生成传递作用。重新编号等于同时共轭。下表可恢复原图，从每个点 $i$ 分别画边至 $\sigma(i),\tau(i)$ 即可。
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+层数 & 置换对代表，记 $s=(1\,2),t=(2\,3),c=(1\,2\,3)$ \\
+\midrule
+2 & $(1,s),(s,1),(s,s)$ \\
+3 & $(1,c),(c,1),(c,c),(c,c^{-1}),(s,c),(c,s),(s,t)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{11.} 两个顶点三条边的 $\theta$ 图和两边各挂一个圈的哑铃图均有 Euler 示性数 $-1$，故不能是其他有限图的非平凡有限层覆盖。两者有共同的二层覆盖，可取四边形并把一对对边各加一条平行边。对哑铃图把两组重边各投影为一个圈，对 $\theta$ 图则用三种颜色使每个顶点恰好各遇一条边，按颜色投影。
+
+\textbf{12.} 商群 $\langle a,b\mid a^2=b^2=(ab)^4=1\rangle$ 是 $D_4$。以八个群元素作顶点，沿右乘 $a,b$ 各画一条有向边，得到交替的八边形，每条无向边上有两个反向提升。基点处闭合词恰是三个关系的正规闭包，覆盖正规。
+
+\textbf{13.} 所有立方生成的子群 $N$ 在共轭下不变。原稿引用二生成元、指数三的自由 Burnside 群 $F_2/N=B(2,3)$ 阶为 $27$ 的结论，因此相应正规覆盖为二十七层。
+
+\textbf{14.} $\pi_1(\mathbb{RP}^2\vee\mathbb{RP}^2)=\langle a,b\mid a^2=b^2=1\rangle$。记 $r=ab$。万有覆盖是两种球面交替粘合的双向无限链，在每一球面上作标准二层覆盖。通过下列子群取商可恢复原稿的链图。
+\begin{itemize}
+\item 平凡子群给出整条无限链。$\langle r^n\rangle$ 对应由 $2n$ 个球面首尾相接的项链。
+\item $\langle r^m a\rangle$ 对应一端接射影平面的单向无限链，端点属于哪种射影平面取决于奇偶性。
+\item $\langle r^n,r^m a\rangle$，$n\ge1$，对应两端各接射影平面的有限链。用 $r$ 的幂作平移、$r^ma$ 作反射，取基本区间即可画图。
+\end{itemize}
+这些情形穷尽所有子群，因为先与无限循环子群 $\langle r\rangle$ 求交，若还含反射，其余反射均落在同一个陪集中。
+
+\subsection*{15、17--21　正规覆盖与例子}
+\textbf{15.} 对 $i:A\hookrightarrow X$，在万有覆盖中取 $p^{-1}(A)$ 的一个道路分支 $\widetilde A$。$A$ 中的环路提升为该分支中的环路，当且仅当它在 $X$ 中零伦，故 $(p|_{\widetilde A})_*\pi_1(\widetilde A)=\ker i_*$。
+
+\textbf{17.} 用 $G$ 的生成元和关系造二维表示复形 $X$。取对应 $N\trianglelefteq G$ 的连通覆盖，则 $\pi_1(\widetilde X)\cong N$，$\operatorname{Deck}(p)\cong G/N$。
+
+\textbf{18.} $G=\pi_1(X)$ 的换位子群 $G'$ 对应万有阿贝尔覆盖。若另一个正规覆盖的变换群 $G/N$ 交换，则 $G'\subset N$，由提升判据，前一个覆盖经后者分解。对 $d$ 个圆的楔和，模型为 $\R^d$ 的整数格点及连接相邻格点的边。
+\ExamErrata{在三维中，原稿写成至少一个坐标为整数，那会包含整张平面。格子的边要求至少两个坐标为整数。}
+
+\textbf{19.} 定向闭曲面 $M_g$ 的关系 $\prod_i[a_i,b_i]=1$ 交换化后消失，故万有阿贝尔覆盖的变换群为 $\Z^{2g}$。满射 $\Z^{2g}\to\Z^n$ 的核给出相应中间覆盖，可能的 $n$ 满足 $0\le n\le2g$。原稿对 $n=3$ 还给了几何思路。在三维环面中取三条坐标圆之并的正则邻域，其边界为亏格三的曲面，基本群向 $\Z^3$ 满射。增加局部把手可增大亏格。将该曲面沿 $\R^3\to T^3$ 拉回，得到嵌入 $\R^3$ 的连通周期覆盖。
+
+\textbf{20.} Klein 瓶群为 $\langle x,y\mid yxy^{-1}=x^{-1}\rangle$。子群 $\langle x^3,y\rangle$ 仍为 Klein 瓶群，$xyx^{-1}=x^2y$ 不在其中。子群 $\langle x^3,xy^2\rangle\cong\Z^2$ 对应环面覆盖，$y(xy^2)y^{-1}=x^{-1}y^2$ 不在其中。故两者都不正规。
+
+\textbf{21.} 把 Möbius 带的边界沿环面上的一个生成圈粘合，得
+$\pi_1(X)=\langle a,b,c\mid [a,b]=1,\ a=c^2\rangle$。万有覆盖可画作三价树 $T$ 乘 $\R$。把树中每个顶点的两条边接成直线，乘 $\R$ 后得到环面的提升平面，余边乘 $\R$ 给出连接平面的带。$b$ 沿树中的直线平移，$c$ 翻过一条连接边并在 $\R$ 方向平移一个单位，故 $c^2$ 与 $b$ 交换。
+
+若改粘到射影平面的生成圈，则群为 $\langle x,y\mid x^2=1,\ y^2=x\rangle\cong C_4$。取圆柱 $S^1\times[-1,1]$，上下边界各附两张圆盘。生成元在圆柱上作 $(z,t)\mapsto(\ii z,-t)$，四张圆盘按上下交替循环，同时旋转四分之一圈。该空间单连通，取商后圆柱给出 Möbius 带，圆盘给出射影平面的二胞腔。
+
+\subsection*{23--27　群作用与纤维}
+\textbf{23.} 设作用自由，$U$ 与自身的平移相交只涉及有限多个 $g$，组成集合 $H$。在 Hausdorff 空间中给各 $gx$ 选两两不交的邻域 $V_g$。令 $V=U\cap\bigcap_{g\in H}g^{-1}V_g$，则 $g\ne1$ 时 $gV\cap V=\varnothing$。
+
+\textbf{24.} 对中间覆盖 $X\xrightarrow{\pi}Y\to X/G$，令 $H=\{g\in G:\pi g=\pi\}$。提升唯一性说明 $\pi$ 的每个纤维恰是一条 $H$ 轨道，故 $Y\cong X/H$。若 $H_2=gH_1g^{-1}$，映射 $H_1x\mapsto H_2gx$ 给出覆盖同构。反过来，同构覆盖对应的基本群子群共轭，经满射 $\pi_1(X/G)\to G$ 取像即得 $H_1,H_2$ 共轭。同理，中间覆盖 $X/H\to X/G$ 正规等价于 $H\trianglelefteq G$。
+
+\textbf{25.} 对穿孔平面上的伸缩 $T(x,y)=(2x,y/2)$，点 $(2^{-n},1)$ 趋于 $(0,1)$，而同轨的 $T^n(2^{-n},1)=(1,2^{-n})$ 趋于 $(1,0)$。两个极限分属不同轨道，却不能在商空间里分离。覆盖正合列的商为 $\Z$，取生成元的提升即可分裂。$T$ 在穿孔平面上同伦于恒等，故诱导作用平凡，商空间基本群为 $\Z^2$。
+
+\textbf{26.} 环路提升给出的纤维作用，其轨道恰为各道路分支和纤维的交。两点同属一个道路分支时，连接它们的道路投影成基点环路，反向由提升立即可见。$\tilde x$ 的稳定子正是 $p_*\pi_1(\widetilde X,\tilde x)$。
+
+\textbf{27.} 选万有覆盖中纤维的一点，把纤维标为 $G=\pi_1(X)$。覆盖变换给出左乘 $h\mapsto gh$。若按以给定点为终点的提升来定义左作用，环路作用为 $h\mapsto hg^{-1}$。后者与前者交换。二者逐点相同时，取 $h=1$ 即得每个 $g$ 都满足 $g^2=1$，反之这种群必交换，两作用相同。原稿只列了 $C_2$ 这个例子。
+
+\subsection*{29--32　商空间、Cayley 图与骨架}
+\textbf{29.} 设 $Y$ 是共同的万有覆盖。商空间的同胚提升成 $Y$ 的自同胚 $h$，由覆盖变换的定义有 $hG_1h^{-1}=G_2$。反过来，若有这样的 $h$，则 $G_1y\mapsto G_2h(y)$ 是所求同胚。
+
+\textbf{30.} 原稿给出 $\langle a,b\mid b^2=1\rangle$ 的局部 Cayley 图。每个顶点 $w$ 有沿 $a$ 的前后邻点 $wa,wa^{-1}$，另有一对方向相反的 $b$ 边连接 $w,wb$。从单位元重复此规则，按约化词合并顶点即得全图。
+
+\textbf{31.} $n$ 个圆的楔和的连通正规覆盖对应 $N\trianglelefteq F_n$。选定一个提升顶点，沿词 $w$ 提升到顶点 $v_w$。两词终点相同当且仅当它们代表 $F_n/N$ 中同一元素。第 $i$ 种边把 $v_w$ 连到 $v_{wx_i}$，正是商群按生成元像作出的 Cayley 图。
+
+\textbf{32.} 覆盖同构限制到一维骨架仍是覆盖同构。反向按维数归纳，每个高维特征圆盘的提升由边界上一点的像唯一决定。故骨架上的同构可沿各圆盘唯一延拓，逆映射也如此。取同一覆盖的自同构可知两层次的覆盖变换群相同。沿圆盘内道路把纤维移到低维骨架，即知变换群在纤维上的传递性也相同，故正规性等价。
+
+\section*{第 1.A 节　图与自由群}
+\textbf{原稿略去} 6、11--13。其中 11、12 仅提及题意或参考线索，第 10 题只引用结论。
+
+\textbf{1.} 把每条边取为单位区间并赋予连通图路径度量。有限价顶点的弱开邻域在每条邻边上都含一小段，取有限个长度的最小值即得度量球。边内部的拓扑显然相同，故局部有限图的弱拓扑由此度量给出。
+
+\textbf{2.} 对连通子图 $Y\subset X$，固定 $Y$，将其余顶点送到 $Y$ 中选定的一点。对每条额外的边，在 $Y$ 中选一条连接两个端点像的道路作为该边上的映射。由弱拓扑所得映射连续，且是收缩。
+
+\textbf{3--4.} 有限树每添一个顶点同时添一条边，所以 $\chi(T)=1$。连通有限图取极大树后，余边数为 $1-\chi(X)$，即自由群的秩。若给定嵌入圆 $Y$，删掉一条开边后余下的树可扩成极大树，于是这条边给出的自由生成元正对应 $Y$。
+
+\textbf{5.} 原稿只给映射关系。单圈包含 $g:S^1\to S^1\vee S^1$ 和压去另一圈的 $f$ 满足 $fg=1$，从而在基本群上得到一个有左逆的嵌入。
+
+\textbf{7.} $F_n$ 的非平凡有限生成正规子群 $N$ 对应一张正规覆盖图。若 $N$ 有限生成，极大树外只有有限条边。若指数无限，可取一点远离这些边，距离大于某个非平凡约化词 $w\in N$ 的长度。正规性使 $w$ 在每一点都提升成环路，但此次提升全落在树中，故投影零伦，矛盾。
+
+\textbf{8--9.} 固定生成元数与指数 $d$，在 $d$ 个陪集上的作用只需给每个生成元指定一个 $S_d$ 中的置换，故有限生成群只有有限多个指数 $d$ 的子群。对任意指数 $d$ 的子群 $H$，其共轭个数为 $[G:N_G(H)]\le d$。陪集作用的核为
+$\bigcap_g gHg^{-1}\subset H$，是指数至多 $d!$ 的正规子群。
+\ExamErrata{指数等于置换像的阶，只有在像为整个 $S_d$ 时才等于 $d!$。}
+
+\textbf{10--11.} 原稿提及 Marshall Hall 定理和自由群的剩余有限性。补充一个图论构造。有限标号图浸入玫瑰图时，每个标号在每个顶点至多有一条入边和一条出边。对每个标号，缺少入边和出边的顶点数相等，把它们配对补边即可成为有限覆盖。对一个非空约化词，把读这个词的路径先画成端点不同的线段，再补成覆盖。词在纤维上的置换移动起点，故被某个有限商检测到。
+
+\textbf{14.} 原稿注明论证据 \emph{Infinite combinatorics: from finite to infinite} 的生成树一节。由选择公理可用 Zorn 引理，树的递增链之并仍是树，极大者由连通性包含所有顶点。反过来，给非空集合族 $(A_i)$，先给元素加下标使各集合不交。取新顶点 $x,y_i,z_i$，连接 $xy_i$，并对每个 $a\in A_i$ 连接 $y_i a$ 和 $az_i$。任一生成树中恰有一条完整的 $y_i$ 到 $z_i$ 的二步路，否则不连通或有环。取这条路的中点便同时选出各 $A_i$ 的一个元素。
+
+\section*{第 2.1 节　单纯同调与奇异同调}
+\textbf{原稿略去} 10--11、13、15、21--25、28、30。第 21 题另有一句提示。记 $\Delta_k$ 为由各个 $k$ 单形生成的自由阿贝尔群。
+
+\subsection*{1--5　粘合与低维同调}
+\textbf{1.} 原稿只给结论，所得空间为 Möbius 带。
+
+\textbf{2.} 在四面体 $[0123]$ 中取 $S=[012]\cup[123]$，可将四面体形变收缩到 $S$。下列粘合只涉及 $S$ 中的边，因而收缩下降到商空间。读出四边形 $0,1,3,2$ 的边界词即得下表。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+第一对 & 第二对 & 收缩所得空间 \\
+\midrule
+$[01]\sim[13]$ & $[02]\sim[23]$ & Klein 瓶 \\
+$[01]\sim[23]$ & $[02]\sim[13]$ & 环面 \\
+$[01]\sim[02]$ & $[13]\sim[23]$ & 球面 \\
+$[01]\sim-[23]$ & $[02]\sim-[13]$ & 实射影平面 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{3.} 原图用坐标轴构造射影空间的 $\Delta$ 复形。在 $S^1$ 上取坐标轴与圆的四个交点，按对径识别，得到两个顶点和两条边。在 $S^2$ 上用正八面体边界，按对径识别得到三个顶点、六条边、四个面。一般取顶点 $\pm e_i$ 的交叉多胞体边界，每个面中不同时出现一对相反顶点，最后把相反面配对。
+
+\textbf{4--5.} 原稿第 4 题只列 $H_0=\Z,\ H_1=\Z^2$，其余为零。第 5 题的 Klein 瓶可用一个顶点、两条边和一个面计算。边界词 $xyxy^{-1}$ 的指数和给出 $d_2(1)=(2,0)$，$d_1=0$，故 $H_0=\Z,\ H_1=\Z\oplus\Z/2$，高维同调为零。
+
+\subsection*{6--9　从边界矩阵计算}
+\textbf{6.} 所有边首尾重合，故 $\partial_1=0$。二维边界为 $\partial X_0=e_0,\ \partial X_i=2e_i-e_{i-1}$。依次消去 $e_0,\ldots,e_{n-1}$，只剩生成元 $e_n$ 与关系 $2^ne_n=0$。边界矩阵行列式为 $2^n\ne0$，故 $H_2=0$，$H_1=\Z/2^n$，$H_0=\Z$。
+
+\textbf{7.} 四面体中配对 $[123]\sim[023]$ 和 $[013]\sim[012]$。将 $[0123]$ 看成边 $[01]$ 和 $[23]$ 的接合，配对恰将两条边各自的两个端点识别。所得为 $S^1*S^1\cong S^3$。按接合参数切成两半，就是沿共同环面相接的两个实心环面 $S^1\times D^2$ 与 $D^2\times S^1$。
+
+\textbf{8.} 下标模 $n$，顶点为 $x,y$，一维边为 $s_1,\ldots,s_n,h,v$，二维面为 $W_i,R_i$，三维单形为 $T_i$。由题图定向，
+\[
+\begin{aligned}
+\partial s_i&=y-x,\quad \partial h=\partial v=0,\\
+\partial R_i&=s_i-s_{i-1}+h,\quad
+\partial W_i=v-s_i+s_{i+1},\\
+\partial T_i&=W_i-W_{i-1}+R_i-R_{i+1}.
+\end{aligned}
+\]
+令 $D_i=W_i-R_{i+1}$，则 $\partial D_i=v-h$，$\partial T_i=D_i-D_{i-1}$。各 $\partial R_i$ 线性无关，因为系数比较迫使一个线性关系的所有系数相等，再看 $h$ 坐标即全为零。因此 $\ker\partial_2$ 由 $D_i-D_{i-1}$ 生成。三维核由 $\sum_iT_i$ 生成。一维关系给出 $v=h$ 和 $s_i-s_{i-1}=-h$，绕一圈即 $nh=0$，故
+\[
+H_0=\Z,\quad H_1=\Z/n,\quad H_2=0,\quad H_3=\Z .
+\]
+
+\textbf{9.} 每维只有一个单形 $a_k$，故 $k>0$ 时
+$\partial a_k=\sum_{i=0}^k(-1)^ia_{k-1}$。正偶数维的边界是恒等，奇数维是零。因此除 $H_0=\Z$ 外，只在最高维 $n$ 为奇数时还有 $H_n=\Z$。
+
+\subsection*{12、14　链同伦与短正合列}
+\textbf{12.} 对链同伦 $\partial P+P\partial=g_\#-f_\#$，若 $\partial z=0$，则 $g_\#z-f_\#z=\partial Pz$，所以 $f_*=g_*$。
+
+\textbf{14.} 以下均在阿贝尔群中计算。设 $p$ 是素数，考虑
+$0\to\Z/p^m\xrightarrow{f}A\xrightarrow{\pi}\Z/p^n\to0$。
+取 $x=f(1)$ 和满足 $\pi(y)=1$ 的 $y$，则 $p^ny=rx$。该群由 $x,y$ 生成，关系矩阵为
+\[
+\begin{pmatrix}p^m&-r\\0&p^n\end{pmatrix}.
+\]
+矩阵的余核阶为 $p^{m+n}$，正好等于 $|A|$，故没有其他独立关系。由 Smith 标准形，记 $p^k=\gcd(p^m,p^n,r)$，有
+\[
+A\cong\Z/p^k\oplus\Z/p^{m+n-k},\qquad 0\le k\le\min(m,n).
+\]
+反向把 $1\in\Z/p^m$ 送到 $(1,p^{n-k})$，此元素的阶为 $p^m$，商由第二因子生成且阶为 $p^n$。原稿的拉回构造就是把 $y$ 的系数先放到 $\Z$ 中，再模去上述关系。
+\[
+\begin{tikzcd}[column sep=small]
+0\arrow[r]&\Z/p^m\arrow[r]\arrow[d,equal]&\Z/p^m\oplus\Z\arrow[r]\arrow[d,"{(a,b)\mapsto ax+by}"]&\Z\arrow[r]\arrow[d]&0\\
+0\arrow[r]&\Z/p^m\arrow[r,"f"]&A\arrow[r,"\pi"]&\Z/p^n\arrow[r]&0
+\end{tikzcd}
+\]
+若将核换成 $\Z$，商换成 $\Z/n$，只剩一个关系 $ny=rx$，所以 $A\cong\Z\oplus\Z/d$，其中 $d=\gcd(r,n)$。任意 $d\mid n$ 均可由嵌入 $1\mapsto(n/d,1)$ 实现。
+
+\subsection*{16--21　相对群和悬挂}
+\textbf{16.} 由长正合列，$H_0(X,A)=0$ 等价于 $A$ 与 $X$ 的每个道路分支相交。$H_1(X,A)=0$ 等价于 $H_1(A)\to H_1(X)$ 满射且 $H_0(A)\to H_0(X)$ 单射，后一条件表示 $X$ 的每个道路分支至多包含 $A$ 的一个道路分支。
+
+\textbf{17.} 若 $A$ 是道路连通空间 $X$ 中的 $k$ 个不同点，$k\ge1$，则 $\ker(H_0(A)\to H_0(X))\cong\Z^{k-1}$。长正合列中相应短列因商自由而分裂，故 $H_1(X,A)\cong H_1(X)\oplus\Z^{k-1}$，更高维保持不变。于是对球面与环面分别得到
+\[
+\begin{array}{c|cc}
+ & H_1(X,A)&H_2(X,A)\\\hline
+S^2 &\Z^{k-1}&\Z\\
+T^2 &\Z^{k+1}&\Z
+\end{array}
+\]
+第 (b) 项两个商分别同伦等价于 $T^2\vee T^2$ 和 $T^2\vee S^1$，故对应的 $(H_1,H_2)$ 为 $(\Z^4,\Z^2)$ 和 $(\Z^3,\Z)$。
+
+\textbf{18.} $H_1(\R,\Q)\cong\widetilde H_0(\Q)$。有理数集的每个道路分支都是单点。增广映射的核以 $[q]-[0]$，$q\in\Q-\{0\}$，为自由基。
+
+\textbf{19.} 原稿只记录结果，$H_0=\Z$，$H_1=\bigoplus_{i=1}^\infty\Z$，其余为零。
+
+\textbf{20--21.} 由锥的可缩性和对 $(CX,X)$ 的长正合列，
+$\widetilde H_{j+1}(SX)\cong H_{j+1}(CX,X)\cong\widetilde H_j(X)$。把 $k$ 个锥沿共同底面粘合，压去其中一个锥便得到 $k-1$ 个悬挂的楔和，故结果为 $k-1$ 份 $\widetilde H_j(X)$ 的直和。第 21 题原稿只提示写出显式同构。对约化循环 $z$，用南北两顶点作锥，取 $N*z-S*z$，两份底面边界抵消，连接同态将它送回 $[z]$。
+
+\subsection*{26--27、29、31　何时不能由商或同调反推}
+\textbf{26.} 原题的相对一维群由增广核算出，是可数份 $\Z$ 的直和。压去积聚点列形成的商空间为夏威夷耳环。按第 1.2 节第 18 题逐圈绕行给出到 $\prod_i\Z$ 的满同态，它通过交换化分解。因此商空间的 $H_1$ 不可数，两者不同。
+
+\textbf{27.} 若 $f:X\to Y$ 和限制 $f|_A:A\to B$ 都是同伦等价，用自然性和五引理可知中间竖箭头也是同构。
+\[
+\begin{tikzcd}[column sep=small]
+H_n(A)\arrow[r]\arrow[d]&H_n(X)\arrow[r]\arrow[d]&H_n(X,A)\arrow[r]\arrow[d]&H_{n-1}(A)\arrow[r]\arrow[d]&H_{n-1}(X)\arrow[d]\\
+H_n(B)\arrow[r]&H_n(Y)\arrow[r]&H_n(Y,B)\arrow[r]&H_{n-1}(B)\arrow[r]&H_{n-1}(Y)
+\end{tikzcd}
+\]
+但任一对映射 $(D^n,D^n-\{0\})\to(D^n,S^{n-1})$ 由连续性必把整个圆盘都送进闭集 $S^{n-1}$，故相对同调上为零。它不能成为反向包含的对同伦逆。
+
+\textbf{29.} 环面与 $S^1\vee S^1\vee S^2$ 的 $H_0,H_1,H_2$ 均依次为 $\Z,\Z^2,\Z$，其余为零。前者万有覆盖为可缩的 $\R^2$，后者是树的每个顶点接一个 $S^2$，压去树后有非零的 $H_2$。这区分了两个万有覆盖的同伦型。
+
+\textbf{31.} 原稿给出如下反例图。两行中非零群之间的水平箭头取恒等。两行都正合，中央竖箭头 $\gamma$ 可任意选取，所有方块仍交换。
+\[
+\begin{tikzcd}
+0\arrow[r]\arrow[d]&0\arrow[r]\arrow[d]&\Z\arrow[r,equal]\arrow[d,"\gamma"]&\Z\arrow[r]\arrow[d]&0\arrow[d]\\
+0\arrow[r]&\Z\arrow[r,equal]&\Z\arrow[r]&0\arrow[r]&0
+\end{tikzcd}
+\]
+
+\section*{第 2.2 节　映射度、胞腔同调与 Mayer--Vietoris 正合列}
+\textbf{原稿略去} 7、15--16、22、37。原稿另标第 34 题已由教材作者删去，故本选解不列该题。
+
+\subsection*{1--6、8　映射度的运用}
+\textbf{1.} 把球面折到下半球，再在下半球上施行给定的 $f:D^n\to D^n$。复合的像不满球面，度为零。若它无不动点，就同伦于对径映射，其度为 $(-1)^{n+1}$，矛盾。不动点只能在下半球，因而给出 $f$ 的不动点。
+
+\textbf{2.} 偶维球面上若 $f$ 和 $-f$ 都没有不动点，它们的度应都是 $-1$，但后者的度是前者的相反数。故总有 $f(x)=\pm x$。将 $\mathbb{RP}^{2n}$ 的自映射与球面投影复合并提升至 $S^{2n}$，即得射影空间的不动点。奇维时，线性变换 $T(x_1,\ldots,x_{2n})=(-x_{2n},x_1,\ldots,x_{2n-1})$ 满足 $T^{2n}=-I$，没有实特征向量，诱导的射影变换无不动点。
+
+\textbf{3.} 零度映射 $f:S^n\to S^n$ 和 $-f$ 各有不动点。在圆盘上给定无零点向量场 $F$，则 $F/\|F\|$ 在边界上的限制经圆盘分解，度为零。代入前一句可知有边界点处向量沿外法向，也有边界点处沿内法向。
+
+\textbf{4.} 投影 $S^n\to D^n$ 忽略最后一个坐标，再复合 $D^n\to D^n/\partial D^n\cong S^n$。复合满射且经可缩空间分解，故度为零。
+
+\textbf{5.} 单位法向 $v$ 决定反射 $r_v(x)=x-2\langle x,v\rangle v$。在球面上取连接两个法向的道路 $\gamma$，$r_{\gamma(t)}(x)$ 即给出同伦。
+
+\textbf{6.} 对 $n\ge1$，将 $z\mapsto z^k$ 作 $n-1$ 次悬挂得到度 $k$ 的球面自映射且保留不动点 $1$。由度分类，每个球面自映射都同伦于有不动点的映射。另一办法是无不动点时先同伦到对径映射。奇维时再逐对旋转到恒等，偶维时把前 $n$ 个坐标逐对旋转，只保留最后一个坐标反号，便得到固定赤道的反射。
+
+\textbf{8.} 对非常值多项式 $P$，在根 $z_i$ 附近写成 $(z-z_i)^{m_i}h_i(z)$，其中 $h_i$ 不为零。小圆上的绕数为 $m_i$，即局部度。无穷远点不映到零，所以扩张到球面后的度为 $\sum_i m_i=\deg P$。
+
+\subsection*{9--14　胞腔边界与商映射}
+\textbf{9.} 四个空间均连通，三维及以上同调为零。对一个顶点的表示复形，$d_2$ 的各坐标就是附着词中各字母的指数和。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+空间或附着词 & $H_1$ & $H_2$ \\
+\midrule
+$S^2/(N\sim S)\simeq S^1\vee S^2$ & $\Z$ & $\Z$\\
+$S^1\times(S^1\vee S^1)$ & $\Z^3$ & $\Z^2$\\
+$ca^{-1}c^{-1}ba^{-1}b^{-1}a$ & $\Z^2$ & $0$\\
+$a^nb^ma^{-n}b^{-m}$ & $\Z^2$ & $\Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+前两行的胞腔微分均为零。第三行有 $d_2(1)=-a$，最后一行各指数和为零。
+
+\textbf{10.} 在赤道作对径识别后，两半球各贡献一个顶维胞腔，附着度为 $1+\deg\alpha_{n-1}=1+(-1)^n$。二维时 $d_2=(2,2)$，得到 $H_1=\Z/2,\ H_2=\Z$。三维时 $d_3=0,d_2=2$，得到 $H_1=\Z/2,\ H_2=0,\ H_3=\Z^2$。
+
+\textbf{11.} 第 1.2 节第 14 题中的空间取 $\alpha=a+d,\ \beta=-b+d,\ \gamma=c+d$ 为一维循环基。按面选取定向后，二维边界分别为
+$\alpha-\beta-\gamma,\ \alpha-\beta+\gamma,\ \alpha+\beta-\gamma$。后两列各减第一列得 $2\gamma,2\beta$。$d_2$ 单射，三维面成对抵消给 $d_3=0$。所以 $(H_0,H_1,H_2,H_3)=(\Z,(\Z/2)^2,0,\Z)$。一维群也与 $Q_8$ 的交换化一致。
+
+\textbf{12.} $T^2$ 的一维骨架 $A=S^1\vee S^1$ 在 $H_1$ 上诱导同构，且 $H_2(A)=0$，故 $H_2(T^2)\to H_2(T^2,A)\cong\Z$ 是同构。但任一 $S^2\to T^2$ 提升到可缩的 $\R^2$，必零伦，因此不能用球面映射实现该同构的逆。
+
+\textbf{13.} 圆上按度二、三各附一张圆盘，记为 $e,f$。$d_2=(2,3)$，故 $H_1(X)=0$，$H_2(X)=\Z\langle 3e-2f\rangle$。附上 $e$ 后基本群为 $\Z/2$，度三的附着圈与度一同伦。于是可先按度一填成圆盘，再将另一张圆盘沿零伦映射附上，故 $X\simeq S^2$。
+
+只压顶点时商映射是同伦等价。压掉整个圆得到 $S^2\vee S^2$，二阶同调的秩发生变化。若只留下一个二胞腔，商空间虽为 $S^2$，但 $3e-2f$ 映成 $3e$ 或 $-2f$，在 $H_2$ 上都不是同构。若压掉全空间则商为一点。两个只附一张圆盘的子复形分别有 $H_1=\Z/2,\Z/3$，高维同调为零。
+
+\textbf{14.} 偶映射 $f(-x)=f(x)$ 满足 $\deg f=(-1)^{n+1}\deg f$。偶数维时只能是零。奇数维时 $f$ 通过可定向的 $\mathbb{RP}^n$ 分解，二层投影 $\pi$ 的度为二，故 $\deg f$ 为偶数。将 $\mathbb{RP}^{n-1}$ 压成一点的商映射 $q$ 在顶维同调上给出同构，取定向使 $\deg(q\pi)=2$。再复合任意度 $k$ 的球面自映射即可实现 $2k$。
+
+\subsection*{17--21、23--25　自然性与 Euler 示性数}
+\textbf{17.} 对胞腔映射 $f:X\to Y$，有 $d_n=j_{n-1}\partial_n$，其中 $\partial_n$ 是空间对的连接同态，$j_{n-1}$ 由绝对到相对的映射诱导。自然性给出
+\[
+\begin{tikzcd}[column sep=small]
+H_n(X^n,X^{n-1})\arrow[r,"\partial_n"]\arrow[d,"f_*"]&H_{n-1}(X^{n-1})\arrow[r,"j_{n-1}"]\arrow[d,"f_*"]&H_{n-1}(X^{n-1},X^{n-2})\arrow[d,"f_*"]\\
+H_n(Y^n,Y^{n-1})\arrow[r,"\partial_n"]&H_{n-1}(Y^{n-1})\arrow[r,"j_{n-1}"]&H_{n-1}(Y^{n-1},Y^{n-2}).
+\end{tikzcd}
+\]
+故诱导的胞腔映射与微分可交换。$j_n$ 把 $H_n(X^n)$ 同构到 $\ker d_n$，把 $\operatorname{im}\partial_{n+1}$ 送到 $\operatorname{im}d_{n+1}$。对这两个子群取商，便得到奇异同调与胞腔同调的自然同构。
+
+\textbf{18.} 对 CW 对 $(X,A)$，按 $X^n\cup A$ 过滤。相邻两层的商是 $X$ 中不属于 $A$ 的所有 $n$ 胞腔各自压掉边界所得球面的楔和。因此相对链群是 $C_n^{\rm CW}(X)/C_n^{\rm CW}(A)$。由第 17 题的自然性，边界由原链复形的边界取商给出。
+
+\textbf{19.} 设 $0\le m<n$。$\mathbb{RP}^n/\mathbb{RP}^m$ 除基点外在 $m+1,\ldots,n$ 维各有一个胞腔。最底层 $d_{m+1}=0$，其上偶数维微分为乘二，奇数维为零。因而正维同调恰为
+\[
+H_i=\begin{cases}
+\Z,&i=n\text{ 为奇数，或 }i=m+1\text{ 为偶数},\\
+\Z/2,&m+1\le i<n,\ i\text{ 为奇数},\\
+0,&\text{其他}.
+\end{cases}
+\]
+
+\textbf{20--21.} 记 $c_i$ 为各维胞腔个数。有限 CW 复形的积中 $c_k(X\times Y)=\sum_{i+j=k}c_i(X)c_j(Y)$，交错求和得 $\chi(X\times Y)=\chi(X)\chi(Y)$。若 $X=A\cup B$ 为子复形的并，按胞腔容斥即得 $\chi(X)=\chi(A)+\chi(B)-\chi(A\cap B)$。
+\ExamErrata{原稿把这里计数用的胞腔数称为 Betti 数。逐维的 Betti 数通常不满足并集容斥。}
+
+\textbf{23.} 若定向闭曲面 $M_g\to M_h$ 是 $d$ 层覆盖，提升胞腔得 $2-2g=d(2-2h)$，故 $g=1+d(h-1)$。
+
+\textbf{24.} 若 $K_5$ 在球面上给出胞腔分解，则有 $2-5+10=7$ 个面。每面至少三条边，故 $21\le2E=20$，矛盾。$K_{3,3}$ 类似，有五个面，二分图没有三角形，每面至少四条边，得到 $20\le18$，矛盾。
+
+\textbf{25.} 按题设的商空间可加性有 $\varphi(A\vee B)=\varphi(A)+\varphi(B)$。用 $S^k/S^{k-1}\cong S^k\vee S^k$ 得 $\varphi(S^k)=-\varphi(S^{k-1})$。令 $a=\varphi(S^0)$，从零维骨架开始逐层取商，每个 $k$ 胞腔贡献 $a(-1)^k$，故 $\varphi(X)=a(\chi(X)-1)$。此式反过来满足所需性质。
+
+\subsection*{26--30　映射锥、粘合与映射环面}
+\textbf{26.} 若有收缩 $r:X\cup CA\to X$，则 $r([a,t])$ 给出包含 $A\to X$ 的零伦。反过来用此零伦定义锥上的收缩，$X$ 上取恒等。存在收缩时同调正合列分裂，而 $(X\cup CA)/X=SA$，故
+\[
+H_n(X,A)\cong\widetilde H_n(X)\oplus\widetilde H_{n-1}(A)
+\]
+在正维成立，此处用到映射锥对相对同调的计算。
+
+\textbf{27.} 将奇异单形按像是否全部落入 $A$ 分成两类，每一维分别有直和分解。但一个像不全在 $A$ 的单形可能有某个面完全在 $A$ 中，故第二类生成的子群未必在取边界下封闭。逐维分裂不足以推出链复形或同调上的分裂。例子是区间及其两个端点，连接同态把区间的相对基本类送到端点之差。
+
+\textbf{28.} 对第 1.3 节第 21 题的两个空间，沿交圈使用 Mayer--Vietoris 正合列。取定向使第一例中 $\Z\to\Z^2\oplus\Z$ 将 $1$ 送到 $(1,0,2)$。这是单射，余核为 $\Z^2$，所以 $H_1(X)=\Z^2$，环面的 $H_2=\Z$ 保留。第二例中 $\Z\to\Z/2\oplus\Z$ 将 $1$ 送到 $(\bar 1,2)$，也是单射，余核为 $\Z/4$，故 $H_1(X)=\Z/4,\ H_2(X)=0$。两例均连通，三维及以上同调为零。
+
+\textbf{29.} 令 $R$ 为亏格 $g$ 的实心把手体，$\partial R=M_g$，$R\simeq\bigvee_g S^1$。沿边界恒等粘合两份 $R$ 得 $X$。在 Mayer--Vietoris 列中 $H_3(X)\cong H_2(M_g)=\Z$。选 $a_i$ 沿把手、$b_i$ 为子午圈，则
+\[
+0\to H_2(X)\to\Z^{2g}\xrightarrow{\phi}\Z^g\oplus\Z^g\to H_1(X)\to0,\qquad
+\phi(a_i)=(e_i,-e_i),\quad\phi(b_i)=0.
+\]
+核与余核均为 $\Z^g$。再看 $(R,M_g)$ 的长正合列，$H_1(M_g)\to H_1(R)$ 满射且核为 $\Z^g$，故相对群在三维为 $\Z$，二维为 $\Z^g$，其余为零。
+
+\textbf{30.} 对映射环面，记 $u_i=1-f_*:H_i(X)\to H_i(X)$。由正合性可抽出
+\[
+0\to\operatorname{coker}u_i\to H_i(T_f)\to\ker u_{i-1}\to0.
+\]
+下表中右端均自由，所以短正合列分裂。对环面，由矩阵 $A$ 给出的映射在 $H_1$ 上为 $A$，在 $H_2$ 上为乘 $\det A$。各例均有 $H_0=\Z$。
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+映射 & $H_1(T_f)$ & $H_2(T_f)$ & $H_3(T_f)$\\
+\midrule
+$S^2$ 上的反射 & $\Z$ & $\Z/2$ & $0$ \\
+$S^2$ 上度二映射 & $\Z$ & $0$ & $0$ \\
+$T^2$ 上 $\diag(1,-1)$ & $\Z^2\oplus\Z/2$ & $\Z\oplus\Z/2$ & $0$ \\
+$T^2$ 上 $-I$ & $\Z\oplus(\Z/2)^2$ & $\Z$ & $\Z$ \\
+$T^2$ 上 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ & $\Z\oplus\Z/2$ & $\Z$ & $\Z$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一行中 $I-A$ 的行列式为二，所有元素的最大公因数为一，故余核正好是 $\Z/2$。
+
+\subsection*{31--33、35--36　Mayer--Vietoris 的应用}
+\textbf{31.} 楔点分别有可形变收缩到它的邻域 $U,V$。在楔和中取 $A=X\cup V$，$B=Y\cup U$。交集 $U\vee V$ 可缩，约化正合列给出
+$\widetilde H_i(X\vee Y)\cong\widetilde H_i(X)\oplus\widetilde H_i(Y)$。
+
+\textbf{32.} 将悬挂沿赤道分成两锥并各略微加厚。二者可缩，交集同伦等价于 $X$，故连接同态 $\widetilde H_i(SX)\to\widetilde H_{i-1}(X)$ 是同构。
+
+\textbf{33.} 设 $n$ 个开集的每个非空有限交都具有零约化同调。归纳证明其并在 $i\ge n-1$ 时有 $\widetilde H_i=0$。$n=1$ 由假设成立。令 $U$ 为前 $n-1$ 个之并，$V$ 为最后一个，则 $U\cap V$ 是至多 $n-1$ 个仍满足条件的开集之并。对 $i\ge n-1$，$\widetilde H_i(U),\widetilde H_i(V),\widetilde H_{i-1}(U\cap V)$ 全为零，正合性即给出结论。取 $(n-1)$ 单形边界，用各个面的适当开加厚覆盖，则并是 $S^{n-2}$，说明界限不能再降。
+
+\textbf{35.} 假设题设嵌入存在，$X$ 的邻域 $N$ 是由闭曲面 $M_g\to X$ 所得的映射柱型邻域。以 $\R^3-X$ 和邻域内部覆盖 $\R^3$，交集同伦等价于 $M_g$，邻域同伦等价于 $X$。于是
+$\Z^{2g}\cong H_1(M_g)\cong H_1(\R^3-X)\oplus H_1(X)$。若 $H_1(X)$ 有非零挠元，就得到矛盾。
+
+\textbf{36.} 乘积投影给出收缩，故 $H_i(X\times S^n)$ 分解为 $H_i(X)$ 和 $H_i(X\times S^n,X\times\{x_0\})$。用两个半球与 $X$ 的积，取 $x_0$ 在赤道上。每个半球对的相对同调为零，故相对 Mayer--Vietoris 列将第二项归到 $H_{i-1}(X\times S^{n-1},X\times\{x_0\})$。归纳至 $S^0$ 即得
+\[
+H_i(X\times S^n)\cong H_i(X)\oplus H_{i-n}(X),
+\]
+其中负维群取零。
+
+\subsection*{38--39　由两行正合列拼接}
+\textbf{38.} 将原稿的交换图写成
+\[
+\begin{tikzcd}[column sep=small]
+C_{n+1}\arrow[r]\arrow[d]&A_n\arrow[r,"f_1"]\arrow[d,equal]&B_n\arrow[r,"f_2"]\arrow[d,"g_1"]&C_n\arrow[r]\arrow[d,"g_2"]&A_{n-1}\arrow[r,"f_3"]\arrow[d,equal]&B_{n-1}\arrow[d]\\
+E_{n+1}\arrow[r,"h_1"]&A_n\arrow[r]&D_n\arrow[r,"h_2"]&E_n\arrow[r,"h_3"]&A_{n-1}\arrow[r]&D_{n-1}.
+\end{tikzcd}
+\]
+两行正合时可拼为
+\[
+\cdots\to E_{n+1}\xrightarrow{f_1h_1}B_n
+\xrightarrow{(f_2,g_1)}C_n\oplus D_n
+\xrightarrow{g_2-h_2}E_n\xrightarrow{f_3h_3}B_{n-1}\to\cdots .
+\]
+例如若 $g_2(c)=h_2(d)$，则 $c$ 到 $A_{n-1}$ 的像为零，故 $c=f_2(b)$。此时 $d-g_1(b)$ 属于 $\ker h_2$，可从 $A_n$ 提升，再用其在 $B_n$ 的像修正 $b$。在 $B_n$ 处，$f_2(b)=g_1(b)=0$ 推出 $b=f_1(a)$ 且 $a$ 来自 $E_{n+1}$。在 $E_n$ 处，若 $f_3h_3(e)=0$，先从 $C_n$ 提升 $h_3(e)$，再用 $D_n$ 的像修正差值。
+
+\textbf{39.} 令 $(X,Y)=(A\cup B,C\cup D)$。当 $A=B$ 时，比较三元组 $(A,C,C\cap D)$ 和 $(A,C\cup D,D)$，用切除同构 $H_i(C,C\cap D)\cong H_i(C\cup D,D)$。当 $C=D$ 时比较 $(A,A\cap B,C)$ 与 $(A\cup B,B,C)$，用 $H_i(A,A\cap B)\cong H_i(A\cup B,B)$。应用上一题，两种情形都给出相对正合列的相应特例
+\[
+\cdots\to H_i(A\cap B,C\cap D)\to H_i(A,C)\oplus H_i(B,D)
+\to H_i(X,Y)\to H_{i-1}(A\cap B,C\cap D)\to\cdots .
+\]
+
+\subsection*{40--43　系数、群作用与链复形分解}
+\textbf{40.} 由自由整数链群上的短正合列 $0\to C_*\xrightarrow{m}C_*\to C_*(X;\Z/m)\to0$，得到
+\[
+0\to H_i(X)/mH_i(X)\to H_i(X;\Z/m)
+\to\{a\in H_{i-1}(X):ma=0\}\to0 .
+\]
+对约化同调也成立。所有模素数的约化同调均消失，当且仅当每个素数的乘法在各整数约化同调群上为同构。由素因数分解，任意正整数的乘法均可逆，定义 $(a/b)x$ 为 $by=ax$ 的唯一解，便得到有理向量空间结构。反向立即成立。
+
+\textbf{41.} 对有限 CW 复形，取任意域 $K$，令 $c_i$ 为胞腔数。有限维链复形中边界的维数在相邻两项出现两次且符号相反，所以
+\[
+\chi(X)=\sum_i(-1)^ic_i=\sum_i(-1)^i\dim_KH_i(X;K).
+\]
+若只假定整数同调有限生成且只有有限多个非零项，特征零时只有自由秩有贡献。特征 $p$ 时，记 $u_i$ 为整数 $H_i$ 中 $p$ 幂阶循环直因子的个数，由泛系数定理相应维数为 $b_i+u_i+u_{i-1}$。交错求和时各 $u_i$ 仍成对抵消。
+\ExamErrata{原稿第一行求和漏写了交错符号。}
+
+\textbf{42.} 原稿先讨论 $n>1$ 个圆的楔和。若有限阶自同胚在 $H_1$ 上恒等，则它固定唯一分支点，保持每个圆及其定向。切开圆后得到区间上的递增同胚。若某点严格向右或向左移动，反复迭代便严格单调，与有限阶矛盾。因此每个圆上都是恒等。模 $m>2$ 时仍能区分两个方向，模二时反射已给出反例。
+原稿对一般有限图只作简述。下面补出连通、无一价顶点、秩 $n>1$ 情形的论证。略去二价顶点后，自同胚置换有限个顶点与开边。若有一条边被反向映回自身，在唯一不动点处细分它。此时被保持的边都保向，有限阶又使它们逐点固定。设不动子图为 $F$。在有理胞腔链群上取交错迹，利用边界部分的迹成对抵消，得到
+\[
+\chi(F)=\operatorname{Tr}(g_*|H_0)-\operatorname{Tr}(g_*|H_1)=1-n=\chi(X).
+\]
+因 $n>1$，$F$ 非空。若遗漏了 $v>0$ 个顶点、$e$ 条边，则遗漏顶点的总度数至少为 $2v$，还有至少一条遗漏边接到 $F$。故 $2e\ge2v+1$，与 $v=e$ 矛盾。若没有遗漏顶点，自然也不能遗漏边。因此 $g$ 恒等。模 $m>2$ 时，任一简单圈的定向边系数只可能是 $0,\pm1$，模 $m$ 相等已推出整数系数相等。简单圈生成一维同调，故仍可用上述证明。若允许悬挂树枝，交换两条树枝就可能不改变一维同调。
+
+\textbf{43.} 设 $C_*$ 是自由阿贝尔群的链复形。记 $K_n=\ker d_n,\ L_n=\operatorname{im}d_n$。$L_n$ 是自由阿贝尔群的子群，故自由。每个短正合列 $0\to K_n\to C_n\to L_n\to0$ 都分裂。选定分裂后，整个链复形分为一组两项复形 $L_{n+1}\hookrightarrow K_n$ 的直和。
+
+若各维有限生成，对这一包含作整数 Smith 标准形，便进一步分成单项 $\Z$ 与两项 $\Z\xrightarrow{m}\Z$。将系数换成阿贝尔群 $G$ 后，两项复形在低维贡献 $G/mG$，在高维贡献 $\ker(m:G\to G)$。与整数同调中的循环因子逐项对照，得到
+\[
+H_n(C_*;G)\cong
+(H_n(C_*;\Z)\otimes G)\oplus
+\operatorname{Tor}_1^{\Z}(H_{n-1}(C_*;\Z),G).
+\]
+直和分解依赖于所选分裂，泛系数短正合列本身具有自然性。
+
+\end{document}

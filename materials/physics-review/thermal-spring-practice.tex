@@ -1,0 +1,281 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{2023 年春季热学参考题（wxf 班）}
+
+课程练习，共 14 题，未附参考解答。
+
+\section*{可能用到的公式}
+
+\textbf{范德瓦尔斯气体的状态方程}
+
+\[
+\left(p+\frac{v^2a^2}{V^2}\right)(V-vb)=vRT.
+\]
+
+\ExamErrata{上式照录。若 $v$ 表示物质的量，且 $a$ 与第 7 题采用相同的定义，分子中的 $v^2a^2$ 疑应为 $v^2a$。}
+
+\textbf{一般 $p$–$V$ 系统内能与体积的关系}
+
+\[
+\left(\frac{\partial U}{\partial V}\right)_T
+=T\left(\frac{\partial p}{\partial T}\right)_V-p.
+\]
+
+\section*{一、选择题}
+
+\subsection*{第 1 题}
+
+以下物理量都是广延量的选项是
+
+\begin{enumerate}[label=\Alph*.]
+\item 焓、压强、比热
+\item 熵、质量、温度
+\item 热容量、体积、物质的量
+\item 粒子数、内能、密度
+\end{enumerate}
+
+\subsection*{第 2 题}
+
+以下说法正确的是
+
+\begin{enumerate}[label=\Alph*.]
+\item 一体系经历某过程之后熵值减少不违背熵增加原理。
+\item 根据自己告诉我们一切宏观状态的发生的概率都相等。
+\item 绝热过程的热温比之和等于零。
+\item 焦耳定律指出气体体系的内能只能是温度的函数。
+\end{enumerate}
+
+\ExamNote{B 项开头「根据自己告诉我们」语意不明，暂按原文保留。}
+
+\subsection*{第 3 题}
+
+以下过程初末态熵值不变的有
+
+\begin{enumerate}[label=\Alph*.]
+\item 理想气体在刚性绝热容器中的自由膨胀过程
+\item 焦耳–汤姆逊实验中的绝热节流膨胀过程
+\item 理想气体的准静态绝热膨胀过程
+\item 范德瓦尔斯气体为工作物质的热机循环一周
+\end{enumerate}
+
+\subsection*{第 4 题}
+
+关于热力学第二定律，以下说法正确的是
+
+\begin{enumerate}[label=\Alph*.]
+\item 热量不可以从低温物体传播到高温物体。
+\item 不可以从单一热源吸热，使之完全变为有用功。
+\item 不可逆机循环工作一周之后，工作物质的内能不变。
+\item 理想气体自由膨胀之后，不能恢复原来的体积。
+\end{enumerate}
+
+\subsection*{第 5 题}
+
+关于相变的说法，正确的是
+
+\begin{enumerate}[label=\Alph*.]
+\item 在三相点附近，气体液化可以绕过三相点，不经历相变而连续液化。
+\item 在三相点处的相变是二级相变。
+\item 二级相变过程中必然存在物质的摩尔体积和摩尔熵的变化。
+\item 结晶过程初末态化学势不变。
+\end{enumerate}
+
+\subsection*{第 6 题}
+
+以下说法错误的是
+
+\begin{enumerate}[label=\Alph*.]
+\item 一开放系统与外界进行物质、能量交换之后，宏观性质保持不均匀，是因为这个系统的熵增加了。
+\item 液体相变为固体之后，固相更为有序。
+\item 临界点附近，气体液化过程中温度可以一直变化。
+\item 凸液面的饱和蒸气压大于平液面的饱和蒸气压。
+\end{enumerate}
+
+\section*{二、计算、证明与问答题}
+
+\subsection*{第 7 题　摩尔热容量}
+
+设有 $1\,\mathrm{mol}$ 的范德瓦尔斯气体。
+
+（1）证明
+
+\[
+\left(\frac{\partial C_{V,m}}{\partial V}\right)_T=0.
+\]
+
+（2）气体的摩尔内能由 $u=cT-a/V$ 给出，式中 $a,c$ 为常数。求摩尔热容量 $C_{V,m}$ 和 $C_{p,m}$。
+
+\subsection*{第 8 题　制冷机与热机}
+
+两个完全相同的物体，热容量都为 $C$，初始温度都为 $T_i$。如果有一个制冷机工作在这两个物体之间，使物体 1 的温度降低到 $T_2$，另一个物体 2 的温度升高。
+
+（1）至少要对制冷机做多少功？
+
+（2）如果第（1）问中的功由 $v\,\mathrm{mol}$ 理想气体的准静态绝热膨胀过程提供，已知摩尔热容 $C_{V,m}$，且该过程气体对外所做的功完全提供给制冷机，当气体由 $V_i$ 膨胀至 $V_f$，求该过程中理想气体的末态温度是多少？
+
+（3）在第（1）问的过程需要的功由一个理想卡诺热机提供，且卡诺热机所做的功全部提供给制冷机。在该过程中向低温热源释放 $Q_c$ 的热量，求该卡诺循环热机的高低温热源温度之比为多少？
+
+\subsection*{第 9 题　焦耳实验}
+
+在焦耳测定气体内能的实验装置中，当开关未打开前，一边容器内盛有 $n_A$ 摩尔的范德瓦尔斯气体，另一边容器内盛有 $n_B$ 摩尔的同一种范德瓦尔斯气体。容器两边体积均为 $V$，初态温度均为 $T_1$。
+
+当开关打开后，设气体经历一绝热过程，最后这 $n_A+n_B$ 摩尔的气体充满整个容器，达到新的平衡态。求在这过程中气体温度的变化。设气体的 $C_{V,m}$ 为常量。
+
+\subsection*{第 10 题　卡诺定理}
+
+写出卡诺定理，并用热力学第二定律证明该定理。
+
+\newpage
+\subsection*{第 11 题　奥托循环}
+
+汽车发动机常用奥托循环来实现（如图所示），该循环包括两个等容和两个绝热过程。发动机的进气冲程压缩比为 $k=V_1/V_2$。假设空气为理想气体，其比热比为 $\gamma$。
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=0.84cm,>=Stealth]
+  \draw[->] (0,0) -- (3.15,0) node[right] {$V$};
+  \draw[->] (0,0) -- (0,6.45) node[above] {$p$};
+  \draw[densely dashed,gray] (1,0) node[below,black] {$V_2$} -- (1,2.6);
+  \draw[densely dashed,gray] (2.5,0) node[below,black] {$V_1$} -- (2.5,{2.6/2.5^1.4});
+  \draw[thick,blue!55!black] plot[domain=1:2.5,samples=50] (\x,{2.6/\x^1.4});
+  \draw[thick,blue!55!black] plot[domain=1:2.5,samples=50] (\x,{5.9/\x^1.4});
+  \draw[thick,blue!55!black,->] (1.80,{2.6/1.8^1.4}) -- (1.65,{2.6/1.65^1.4});
+  \draw[thick,blue!55!black,->] (1.65,{5.9/1.65^1.4}) -- (1.8,{5.9/1.8^1.4});
+  \draw[thick] (1,2.6) -- (1,5.9);
+  \draw[thick,->] (1,2.6) -- (1,4.35);
+  \draw[thick] (2.5,{5.9/2.5^1.4}) -- (2.5,{2.6/2.5^1.4});
+  \draw[thick,->] (2.5,{5.9/2.5^1.4}) -- (2.5,1.06);
+  \fill (2.5,{2.6/2.5^1.4}) circle (1.5pt) node[right] {$1$};
+  \fill (1,2.6) circle (1.5pt) node[left] {$2$};
+  \fill (1,5.9) circle (1.5pt) node[left] {$3$};
+  \fill (2.5,{5.9/2.5^1.4}) circle (1.5pt) node[right] {$4$};
+\end{tikzpicture}
+\end{center}
+
+（1）求该循环的效率。
+
+（2）在温熵图中画出奥托循环相应示意图。
+
+\subsection*{第 12 题　漏风的房间}
+
+一个漏风的房间，初室内温度与室外平衡为 $T_0$，生炉子后三小时达到 $T_1$。假设室内空气是理想气体，等容摩尔热容量 $C_{V,m}$ 可近似看作常数。房间体积为 $V$，大气压强为 $P_0$，空气的摩尔质量为 $\mu$。
+
+（1）试比较室内气体内能在这两个温度下的大小。
+
+（2）根据第（1）问的计算，「生炉子是为了增加室内空气的能量」这种说法对吗？
+
+\subsection*{第 13 题　相变中的摩尔内能}
+
+证明在相变中，物质的摩尔内能的变化为
+
+\[
+\Delta u=L\left(1-\frac{\mathrm{d}\ln T}{\mathrm{d}\ln p}\right).
+\]
+
+\subsection*{第 14 题　绝热容器中的自由膨胀}
+
+一块隔板将体积为 $V$ 的绝热容器分成体积相等的两部分。容器的左半部分装有温度为 $T$ 的 $1\,\mathrm{mol}$ 范德瓦耳斯气体，它的定容比热容 $C_V$ 为常数，右半部分为真空。当抽去隔板后，体积膨胀，并充满整个容器，达到新的平衡态。
+
+（1）求气体内能的改变量 $\Delta U$。
+
+（2）求气体温度的改变量 $\Delta T$。
+
+（3）求气体熵的改变量 $\Delta S$。
+
+\end{document}

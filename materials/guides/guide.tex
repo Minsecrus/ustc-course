@@ -1,0 +1,139 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{代数学基础专题练习导读}
+
+想先找出自己卡在哪一步，可以从 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final}{\textcolor{blue!65!black}{2025 年秋季期末 A 卷}} 选做第一题、第二题第 2 问、第四题第 2 和第 3 问。它们分别考查整数解、原根、多项式约化和有限域。做完再看\href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final-answers}{\textcolor{blue!65!black}{参考解答}}，选下面相应的专题补练。
+
+这份导读沿用 2025 年秋季《代数学基础》往年题精选（纯试题版）的四个专题。那一版按调整后的 2 学分课程选题，略去了循环群和对称群。下列练习由本站从历年试卷中另行选取，复习范围请以当学期课程要求为准。
+
+\section*{一、初等数论}
+
+\textbf{从找到一组解到写出全部解。} 先做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2021-fall-final}{\textcolor{blue!65!black}{2021 年秋季期末回忆版第 1 题第 1 问}}，用辗转相除法求最大公因子，再逐行回代。接着做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2024-fall-midterm-1}{\textcolor{blue!65!black}{2024 年秋季期中第一套第 1 题}}，练习如何从一组整数解得到所有正整数解。
+
+\textbf{自测}　把你写出的通解代回方程，含参数的两项能否抵消？再取任意两组解作差，试着说明为什么参数每次增加 1 就能走到下一组解。最后用两个正数条件分别限制参数，核对端点是否应该取到。
+
+\href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2024-fall-midterm-1-answers}{\textcolor{blue!65!black}{核对 2024 年期中解答}}
+
+\section*{二、原根与二次剩余}
+
+\textbf{先看模数，再选判据。} \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2024-fall-final}{\textcolor{blue!65!black}{2024 年秋季期末第 7 题第 1、2 问}} 把勒让德符号和原根放在了一起。做完计算后，把 $257-1$ 分解成素数幂，再解释为什么在这里判断二次非剩余就能判断原根。
+
+\textbf{自测}　把模数换成 7。列出模 7 的非零平方，再逐个检查剩下的数的乘法阶。你能找到一个二次非剩余，它的阶却小于 6 吗？回到上一题，指出证明在哪一步用到了 $256=2^8$。
+
+想继续比较素数与合数模数，可以做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final}{\textcolor{blue!65!black}{2025 年秋季期末 A 卷第 7 题前 3 问}}。尝试解释两个勒让德符号的乘积为什么会丢失信息，再\href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final-answers}{\textcolor{blue!65!black}{核对解答}}。
+
+\section*{三、多项式理论}
+
+\textbf{先问系数在哪个域里。} 并排做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2022-fall-final}{\textcolor{blue!65!black}{2022 年秋季期末第 5 题 (c)}} 与 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final}{\textcolor{blue!65!black}{2025 年秋季期末 A 卷第 4 题第 2 问}}。前一道把三次多项式模 2 约化，后一道把四次多项式模 3 约化。两道题都可以从代入域中所有元素开始。
+
+\textbf{自测}　代入后都找不到根，哪一题已经可以收笔？另一题还要排除哪种次数搭配的因子？试着在 $\mathbb{F}_3[x]$ 中写出一个没有根却可约的四次多项式，再回头检查你的论证。
+
+继续做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2021-fall-final}{\textcolor{blue!65!black}{2021 年秋季期末回忆版第 6 题}}，比较同一个多项式在整数环和各个素域上的分解情况。
+
+\section*{四、环与域}
+
+\textbf{把不可约性用在构造上。} 接着做 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2022-fall-final}{\textcolor{blue!65!black}{2022 年秋季期末第 5 题 (d)}} 与 \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final}{\textcolor{blue!65!black}{2025 年秋季期末 A 卷第 4 题第 3 问}}。利用上一步得到的不可约多项式构造商环，分别尝试得到 8 个和 81 个元素。
+
+\textbf{自测}　设 $g$ 是 $\mathbb{F}_p[x]$ 中的 $d$ 次不可约多项式。先用带余除法说明商环里每个元素都有唯一的次数小于 $d$ 的代表元（包括零多项式），再数出代表元的个数。最后任选一个非零剩余类，用第一节的回代方法求逆。哪一步需要 $g$ 不可约？
+
+\href{https://minsecrus.github.io/ustc-course/math/basic-algebra/2025-fall-final-answers}{\textcolor{blue!65!black}{核对 2025 年第 4 题解答}} · \href{https://minsecrus.github.io/ustc-course/math/basic-algebra/}{\textcolor{blue!65!black}{查看代数学基础全部试卷}}
+
+\end{document}

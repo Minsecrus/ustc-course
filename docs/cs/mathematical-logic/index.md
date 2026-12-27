@@ -1,5 +1,13 @@
 # 数理逻辑
 
+<details class="course-materials">
+<summary>课程资料（2 篇）</summary>
+
+- [数理逻辑复习整理](/materials/mathematical-logic-review)
+- [数理逻辑思考题补充](/materials/mathematical-logic-discussions)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2023 年春季学期数理逻辑期末试卷（回忆版） | [试题](/cs/mathematical-logic/2023-spring-final)<br>[答案](/cs/mathematical-logic/2023-spring-final-answers)<br>[试题+答案](/cs/mathematical-logic/2023-spring-final-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2023-spring-final.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2023-spring-final-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/mathematical-logic/pdf/2023-spring-final-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/mathematical-logic/latex/2023-spring-final/2023-spring-final.tex) |

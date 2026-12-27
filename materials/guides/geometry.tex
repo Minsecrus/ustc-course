@@ -1,0 +1,178 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{微分几何（H）第九次作业}
+
+\ExamNote{这组作业附在\href{https://minsecrus.github.io/ustc-course/math/differential-geometry/2024-fall-final-h}{\textcolor{blue!65!black}{2024 年秋季期末回忆版}}之后。第二题中测地挠率的定义与第（i）问矩阵中的符号有出入，请留意法向量导数的符号。}
+
+\begin{enumerate}[label=\arabic*.]
+    \item 回忆悬链面有如下的参数表示
+    \[
+        r(u, v) = (\cosh u \cos v, \cosh u \sin v, u), \quad u \in \R, \quad v \in (0, 2\pi).
+    \]
+    \begin{enumerate}[label=(\roman*)]
+        \item 求悬链面上经线（即 $u$-线）和纬线（即 $v$-线）的测地曲率；经线和纬线是否为测地线？
+        \item 设曲线 $C \colon r(s) = r(u(s), v(s))$ 为悬链面上一条测地线，与经线的夹角为 $\theta(s)$（定向为从 $r_u$ 到 $r'(s)$，即若有 $(r_u, r'(s), \mathbf{n}) > 0$，则 $\theta(s) > 0$）。试判断 $\cosh u(s) \sin \theta(s)$ 沿着曲线 $C$ 是否为常数，并说明理由。
+        \item 给定一般的旋转面
+        \[
+            r(u, v) = (f(u)\cos v, f(u)\sin v, g(u)), \quad f > 0, \quad u \in \R, \quad v \in (0, 2\pi).
+        \]
+        考虑其上一条测地线 $C \colon r(s) = r(u(s), v(s))$，与经线的夹角为 $\theta(s)$。试判断 $f(u(s)) \sin \theta(s)$ 沿着曲线 $C$ 是否为常数，并说明理由。
+    \end{enumerate}
+
+    \item 设 $M$ 为 $\mathbb{E}^3$ 中正则曲面，$\alpha(s) = r(u(s), v(s))$ 为 $M$ 上一条正则曲线，$s$ 为弧长参数。记 $\mathbf{t}(s) = \alpha'(s)$ 为曲线的切向量，$\mathbf{h}(s) \in T_{\alpha(s)}M$ 为曲面在 $\alpha(s)$ 点处与 $\mathbf{t}(s)$ 正交的单位切向量，且 $\{\mathbf{t}(s), \mathbf{h}(s)\}$ 与曲面的定向相同，即 $\mathbf{t}(s) \wedge \mathbf{h}(s) = \mathbf{n}(s)$，其中 $\mathbf{n}(s)$ 为曲面 $M$ 在 $\alpha(s)$ 处的单位法向量。定义曲线 $\alpha(s) \subset M$ 在 $\alpha(s)$ 处的测地挠率为
+    \[
+        \tau_g(s) = \left\langle \frac{\mathrm{d}\mathbf{n}}{\mathrm{d}s}, \mathbf{h}(s) \right\rangle.
+    \]
+    \begin{enumerate}[label=(\roman*)]
+        \item 证明
+        \[
+            \frac{\mathrm{d}}{\mathrm{d}s}
+            \begin{pmatrix}
+                \mathbf{t} \\ \mathbf{h} \\ \mathbf{n}
+            \end{pmatrix}
+            =
+            \begin{pmatrix}
+                0 & k_g & k_n \\
+                -k_g & 0 & \tau_g \\
+                -k_n & -\tau_g & 0
+            \end{pmatrix}
+            \begin{pmatrix}
+                \mathbf{t} \\ \mathbf{h} \\ \mathbf{n}
+            \end{pmatrix}.
+        \]
+        \item 记 $\mathcal{W}_s \colon T_{\alpha(s)}M \to T_{\alpha(s)}M$ 为曲面在 $\alpha(s)$ 点处 Weingarten 变换，说明
+        \[
+            \frac{\mathrm{d}\mathbf{n}}{\mathrm{d}s} = -\mathcal{W}_s\left(\frac{\mathrm{d}\alpha}{\mathrm{d}s}\right).
+        \]
+        \item 设 $\kappa_1(s), \kappa_2(s)$ 为曲面在 $\alpha(s)$ 点处的主曲率，$e_1(s), e_2(s)$ 为对应的单位正交主方向，且 $\{e_1, e_2, \mathbf{n}\}$ 为正定向（即 $\mathbf{n} = e_1 \wedge e_2$）。若 $e_1$ 与 $\mathbf{t}$ 的夹角为 $\varphi$（定向为从 $e_1$ 到 $\mathbf{t}$，即若有 $(e_1, \mathbf{t}, \mathbf{n}) > 0$，则 $\varphi > 0$），证明
+        \[
+            \tau_g = (\kappa_1 - \kappa_2)\cos\varphi\sin\varphi.
+        \]
+        \item 证明曲线 $\alpha(s)$ 为曲面 $M$ 上的曲率线当且仅当其测地挠率 $\tau_g$ 恒为零。
+        \item 设 $e_1(s), \mathbf{t}(s)$ 为沿着曲线 $\alpha(s)$ 的光滑切向量场，定义如 (iii)。证明
+        \[
+            \left\langle \frac{D\mathbf{t}}{\mathrm{d}s}, \mathbf{n} \wedge \mathbf{t} \right\rangle - \left\langle \frac{De_1}{\mathrm{d}s}, \mathbf{n} \wedge e_1 \right\rangle = \frac{\mathrm{d}\varphi}{\mathrm{d}s}.
+        \]
+    \end{enumerate}
+
+    \item 设 $r = r(\rho, \theta)$ 为正则曲面 $M$ 在 $p \in M$ 点附近的测地极坐标系，其中 $\rho < \eps_0$，$\eps_0$ 充分小。对 $t \in (0, \eps_0)$，记 $S_t(p)$ 为以 $p$ 点为心、半径为 $t$ 的测地圆；其包围的区域 $B_t(p)$ 称为半径为 $t$ 的测地圆盘。设 $L_t, A_t$ 分别为 $S_t(p)$ 的周长和 $B_t(p)$ 的面积。
+
+    \begin{enumerate}[label=(\roman*)]
+        \item 证明当 $t$ 很小时，有下式成立
+        \begin{align*}
+            L_t &= 2\pi t - \frac{\pi}{3} t^3 K(p) + o(t^4), \\
+            A_t &= \pi t^2 - \frac{\pi}{12} t^4 K(p) + o(t^4),
+        \end{align*}
+        以及
+        \[
+            4\pi A_t - L_t^2 = \pi^2 t^4 K(p) + o(t^4),
+        \]
+        其中 $K(p)$ 为曲面在 $p$ 点处的高斯曲率，$o(t^4)$ 为无穷小量，即 $\lim_{t \to 0} o(t^4)/t^4 = 0$。
+        （提示：考虑 $\sqrt{G}$ 的泰勒展开。）
+        \item 若曲面 $M$ 具有常高斯曲率 $K \equiv 0, 1,\text{ or }-1$，请分别计算如下函数
+        \[
+            f(t) := 4\pi A_t - L_t^2 - K A_t^2
+        \]
+        的取值。
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

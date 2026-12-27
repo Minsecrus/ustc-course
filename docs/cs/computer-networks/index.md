@@ -1,5 +1,13 @@
 # 计算机网络
 
+<details class="course-materials">
+<summary>课程资料（2 篇）</summary>
+
+- [计算机网络期中复习](/materials/computer-networks-midterm-review)
+- [计算机网络期末复习](/materials/computer-networks-final-review)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2021 年秋季学期计算机网络期末试卷（A 卷） | [试题](/cs/computer-networks/2021-fall-final) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/computer-networks/pdf/2021-fall-final.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/computer-networks/latex/2021-fall-final/2021-fall-final.tex) |

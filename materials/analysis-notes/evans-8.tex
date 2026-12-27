@@ -1,0 +1,378 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 8 章笔记　变分法}
+
+据章俊彦手写笔记节编。保留变分计算、直接法的紧性论证和应用，合并重复估计，按推导顺序重排约束一节。下文 $U\subset\R^n$ 为有界光滑区域，边值在 Sobolev 空间内按迹理解。
+
+% 第 1–5 页
+\section*{8.1　由极小值导出方程}
+\subsection*{一阶与二阶变分}
+写 $p\in\R^n$，$z\in\R$，设 $L=L(p,z,x)$ 光滑。在给定边值 $g$ 的函数中极小化
+\[
+ I[w]=\int_U L(Dw,w,x)\dd x.
+\]
+若 $u$ 是光滑极小元，对任意 $v\in C_c^\infty(U)$，函数 $i(t)=I[u+tv]$ 在 $0$ 处取极小值。将各偏导数取在 $(Du,u,x)$，得到
+\[
+ 0=i'(0)=\int_U (D_pL\cdot Dv+L_zv)\dd x,
+ \qquad -\operatorname{div}(D_pL)+L_z=0.
+\]
+后式由分部积分得到，称为 Euler–Lagrange 方程。写散度时，$D_pL$ 对 $x$ 的依赖包括 $Du,u$ 两项。
+
+\begin{itemize}
+\item $L=|p|^2/2$ 给出 $\Delta u=0$。若 $A(x)$ 对称，$L=p\cdot A(x)p/2-f(x)z$ 给出 $-\operatorname{div}(A Du)=f$。
+\item 取 $L=|p|^2/2-F(z)$，$F'=f$，则 $-\Delta u=f(u)$。
+\item 取图像面积元 $L=\sqrt{1+|p|^2}$，所得极小曲面方程是 $\operatorname{div}(Du/\sqrt{1+|Du|^2})=0$。
+\end{itemize}
+
+再求一次导数，得
+\[
+ 0\le i''(0)=\int_U\left(\sum_{i,j}L_{p_i p_j}v_{x_i}v_{x_j}
+      +2vD_pL_z\cdot Dv+L_{zz}v^2\right)\dd x.
+\]
+怎样从积分不等式取出最高阶项？令 $\rho$ 为周期 $1$ 的连续锯齿函数，在 $[0,1]$ 上等于 $\min(s,1-s)$。取
+$v=\eps\rho(x\cdot\xi/\eps)\zeta(x)$，其中 $\zeta\in C_c^\infty(U)$，$\xi\ne0$。由逼近可用这一 Lipschitz 试验函数。由于 $|\rho'|=1$ 几乎处处，$Dv=\rho'\zeta\xi+O(\eps)$，令 $\eps\to0$ 得
+$\int_U \zeta^2\,\xi^TD^2_{pp}L\,\xi\dd x\ge0$。随意选取 $\zeta$ 即得沿极小元的必要条件 $D^2_{pp}L\ge0$。
+
+\subsection*{方程组与零拉格朗日量}
+若 $u$ 取值于 $\R^m$，记 $p_i^k=\partial_i u^k$。逐分量变动可得
+\[
+ -\sum_{i=1}^n\partial_i L_{p_i^k}+L_{z^k}=0,\qquad 1\le k\le m.
+\]
+若任意光滑映射都满足此方程组，称 $L$ 为零拉格朗日量。此时同边值的 $u,\tilde u$ 满足 $I[u]=I[\tilde u]$。事实上沿 $u+t(\tilde u-u)$ 求导，各分量分部积分的边界项和内部项均为零。
+
+例取 $m=n$，$L(P)=\det P$。行列式的导数是余子式矩阵 $\operatorname{cof}P$，并且
+\[
+ \sum_i\partial_i(\operatorname{cof}Du)_{ki}=0 .
+\]
+将余子式按排列展开，一次求导产生的混合偏导项按交换两列配对，符号相反。二维时第一行就是 $(u^2_{x_2},-u^2_{x_1})$。这个恒等式下文还将用到。
+
+% 第 6–12 页
+\section*{8.2　极小元的存在性}
+\subsection*{强制性与弱下半连续性}
+固定 $1<q<\infty$，取 $\mathcal A=g+W^{1,q}_0(U)$，其中 $g\in W^{1,q}(U)$。假定 $L$ 光滑，满足
+\[
+ L(p,z,x)\ge\alpha |p|^q-\beta,\qquad \alpha>0,\quad \beta\ge0,
+\]
+且对 $p$ 凸，$\mathcal A$ 中至少有一个有限能量的函数。令 $m=\inf_{\mathcal A}I$，选 $I[u_k]\to m$。由下界知 $\|Du_k\|_q$ 有界，对 $u_k-g$ 用 Poincaré 不等式知 $\|u_k\|_{W^{1,q}}$ 也有界。因此抽取子列后
+\[
+ u_k\rightharpoonup u\ \text{于 }W^{1,q}(U),\qquad
+ u_k\to u\ \text{于 }L^q(U)\ \text{且几乎处处}.
+\]
+零迹子空间弱闭，故 $u\in\mathcal A$。但一般无法从中抽出梯度几乎处处收敛的子列。这里需要的是
+$I[u]\le\liminf_k I[u_k]$。
+
+\textbf{证明下半连续性。}
+先取实现下极限的子列，给 $L$ 加常数使其非负。由 Egorov 定理和截断，对每个 $\delta>0$ 可取可测集 $G\subset U$，使 $|U\setminus G|<\delta$，在 $G$ 上 $u_k\to u$ 一致且 $|u|+|Du|$ 有界。由凸函数的支撑平面不等式，
+\[
+ I[u_k]\ge\int_G L(Du,u_k,x)\dd x
+  +\int_G D_pL(Du,u_k,x)\cdot(Du_k-Du)\dd x.
+\]
+第一项收敛至 $\int_G L(Du,u,x)\dd x$。第二项系数在 $G$ 上一致收敛，因而在 $L^{q/(q-1)}(G)$ 中强收敛，配合梯度弱收敛知该项趋于零。最后令 $\delta\downarrow0$，对非负被积函数用截断即得结论。所以 $m\le I[u]\le m$。
+
+\textbf{唯一性。} 若 $L=L(p,x)$ 且 $D^2_{pp}L\ge\theta I_n$，$\theta>0$，对两个极小元在梯度中点处各作一次二阶估计，再平均，得
+\[
+ \frac{I[u]+I[\tilde u]}2\ge I[(u+\tilde u)/2]
+       +\frac{\theta}{8}\int_U |Du-D\tilde u|^2\dd x.
+\]
+中点也可容许，因此两梯度相同。零边值差又推出两函数相等。
+
+\subsection*{弱方程与充分条件}
+若另有增长条件
+\[
+ |L|\le C(1+|p|^q+|z|^q),\qquad
+ |D_pL|+|L_z|\le C(1+|p|^{q-1}+|z|^{q-1}),
+\]
+则 $u$ 对所有 $v\in W^{1,q}_0(U)$ 满足
+$\int_U(D_pL\cdot Dv+L_zv)\dd x=0$。
+为说明可以交换微分与积分，沿 $s\mapsto (Du+sDv,u+sv)$ 用微积分基本定理写出差商。当 $|t|\le1$，差商绝对值由
+$C(1+|Du|^q+|u|^q+|Dv|^q+|v|^q)$ 控制，故可用控制收敛定理。反过来，若 $L$ 对 $(p,z)$ 联合凸，代入支撑平面不等式，以 $w-u$ 试验弱方程，即得 $I[w]\ge I[u]$。
+
+% 第 13–18 页
+\subsection*{多凸性与行列式的弱连续性}
+向量情形的直接法同上，梯度变量为矩阵。考虑 $m=n$，$q>n$。对 $u_k\rightharpoonup u$ 于 $W^{1,q}(U;\R^n)$ 有
+\[
+ \det Du_k\rightharpoonup \det Du\quad\text{于 }L^{q/n}(U).
+\]
+为看清其中的抵消，固定任一行 $a$，由余子式恒等式有
+\[
+ \int_U\phi\det Du\dd x
+   =-\sum_i\int_U\phi_{x_i}u^a(\operatorname{cof}Du)_{ai}\dd x
+ \qquad (\phi\in C_c^\infty(U)).
+\]
+光滑情形由按行展开、分部积分得到，一般情形用强逼近。右边每个余子式都是低一阶的子式。对子式阶数归纳，结合 $u_k$ 的一致收敛与低阶子式的弱收敛，得到分布收敛。再用 $|\det Du_k|\le C|Du_k|^n$ 和 $q/n>1$ 即得所述弱收敛。
+
+若 $L(P,z,x)=F(P,\det P,z,x)$，其中 $F$ 对前两个变量联合凸，可将 $P,\det P$ 作为一对独立变量使用支撑平面估计。截断集上把 $D_PF$ 与 $Du_k-Du$ 配对，把 $F_r$ 与 $\det Du_k-\det Du$ 配对，两项都趋于零。在原强制性条件下仍得极小元。这是多凸性的一个特例，一般还允许引入各阶子式。
+
+\subsection*{由一族解判定局部极小}
+设 $L$ 对 $p$ 凸，$u(x,\lambda)$ 为一族光滑的标量方程解，$u(x,0)=u(x)$。对同边值比较函数 $w(x)=u(x,\theta(x))$，设 $\theta$ 光滑且边界为零。定义
+\[
+ b(x)=\int_0^{\theta(x)}
+ u_\lambda(x,s)D_pL(D_xu(x,s),u(x,s),x)\dd s .
+\]
+微分变上限积分。由方程 $\operatorname{div}_x D_pL=L_z$，积分内的散度恰为 $\partial_s L$，故
+\[
+ \operatorname{div}b
+ =u_\lambda(x,\theta)D_pL(D_xu(x,\theta),w,x)\cdot D\theta
+  +L(D_xu(x,\theta),w,x)-L(Du,u,x).
+\]
+由于 $Dw=D_xu+u_\lambda D\theta$，凸性给出 $L(Dw,w,x)\ge L(Du,u,x)+\operatorname{div}b$。积分并用 $b|_{\partial U}=0$ 得 $I[w]\ge I[u]$。若 $u_\lambda>0$，靠近原图像的比较函数可由隐函数定理这样表示。
+
+% 第 19–21 页
+\section*{8.3　极小元的正则性}
+考察 $I[w]=\int_U(L(Dw)-fw)\dd x$，$f\in L^2(U)$。假设
+$\theta |\xi|^2\le \xi^TD^2L(p)\xi\le C|\xi|^2$，$\theta>0$。弱方程为
+$\int_U DL(Du)\cdot Dv\dd x=\int_U fv\dd x$。
+
+\subsection*{用差商得到二阶导数}
+取 $V\Subset W\Subset U$ 和 $\zeta\in C_c^\infty(W)$，在 $V$ 上等于 $1$。固定方向 $e_k$，记 $D^h u(x)=(u(x+he_k)-u(x))/h$。以
+$v=-D^{-h}(\zeta^2 D^h u)$ 试验，左侧移差商后出现
+\[
+ D^h(DL(Du))=A_h D^hDu,\qquad
+ A_h=\int_0^1 D^2 L\big((1-s)Du(x)+sDu(x+he_k)\big)\dd s .
+\]
+$A_h$ 一致椭圆。展开 $D(\zeta^2D^hu)$，主项至少为 $\theta\|\zeta D^hDu\|_2^2$，交叉项不超过 $C\|D^hu\|_{L^2(W)}\|\zeta D^hDu\|_2$。右侧由差商估计控制为
+\[
+ \left|\int_U fv\dd x\right|
+ \le C\|f\|_2\big(\|\zeta D^hDu\|_2+\|Du\|_2\big).
+\]
+用 Young 不等式吸收含最高阶差商的项，得到与 $h$ 无关的界
+$\|D^hDu\|_{L^2(V)}^2\le C(\|Du\|_2^2+\|f\|_2^2)$，故 $u\in H^2_{\mathrm{loc}}(U)$。齐次边界下，用 $u$ 试验并减去常向量 $DL(0)$ 的贡献，可由强单调性与 Poincaré 不等式再得 $\|Du\|_2\le C\|f\|_2$。
+
+\subsection*{为什么不能立即反复求导}
+令 $w=u_{x_k}$。若 $f$ 光滑，则 $w$ 满足
+$-\operatorname{div}(D^2L(Du)Dw)=f_{x_k}$。此时系数虽一致椭圆，却只知有界可测。在标量情形先用 De Giorgi–Nash–Moser 理论得 $Du$ 局部 Hölder 连续，再用 Schauder 估计逐次提高阶数。若 $L,f$ 光滑，即得内部光滑性。
+
+% 第 22–24 页，按约束、存在性、乘子推导的次序整理
+\section*{8.4　约束}
+\subsection*{积分约束和非线性特征值}
+在 $H_0^1(U)$ 内极小化 $I[w]=\frac12\int_U|Dw|^2\dd x$，条件为
+$J[w]=\int_U G(w)\dd x=1$。设 $G(0)=0$，$g=G'$ 连续，$|g(s)|\le C(1+|s|)$。若可容许集非空，则极小序列弱收敛子列的极限仍满足条件，因为 $u_k\to u$ 于 $L^2$，且
+\[
+ |J[u_k]-J[u]|\le C\int_U |u_k-u|(1+|u_k|+|u|)\dd x\longrightarrow0.
+\]
+由弱下半连续性可取到极小元 $u$。若 $g(u)=0$ 几乎处处，则 $DG(u)=g(u)Du=0$，由零迹推出 $G(u)=0$，与约束矛盾。故可选 $w\in H_0^1$ 使 $\int_U g(u)w\dd x\ne0$。
+
+对任一 $v\in H_0^1$，由隐函数定理解 $J[u+tv+\phi(t)w]=1$，其中 $\phi(0)=0$。求导得
+\[
+ \phi'(0)=-\frac{\int_U g(u)v\dd x}{\int_U g(u)w\dd x},\qquad
+ \int_U Du\cdot Dv\dd x=\lambda\int_U g(u)v\dd x,\qquad
+ \lambda=\frac{\int_U Du\cdot Dw\dd x}{\int_U g(u)w\dd x}.
+\]
+常数 $\lambda$ 与 $v$ 无关，因此 $-\Delta u=\lambda g(u)$。
+
+% 第 25–28 页
+\subsection*{障碍问题与调和映射}
+取 $\mathcal A=\{w\in H_0^1(U):w\ge h\text{ 几乎处处}\}$，设其非空。能量
+$I[w]=\int_U(|Dw|^2/2-fw)\dd x$ 在此闭凸集上有唯一极小元。存在性由强制性和直接法得到，唯一性由中点估计得到。沿 $u+t(w-u)$ 只能保证 $0\le t\le1$ 时仍在集合中，故用右导数得
+\[
+ \int_U Du\cdot D(w-u)\dd x\ge\int_U f(w-u)\dd x\qquad(w\in\mathcal A).
+\]
+取 $w=u+\phi$，$\phi\ge0$，得 $-\Delta u\ge f$。若 $u,h$ 连续，在开集 $\{u>h\}$ 中可用正负两种紧支扰动，因此 $-\Delta u=f$。接触集的内部边界即自由边界。
+
+球面约束 $|u|=1$ 下，极小化同边值映射的 Dirichlet 能量。给定紧支光滑向量场 $v$，取 $V(t)=(u+tv)/|u+tv|$，得 $V'(0)=v-(u\cdot v)u$。因 $u\cdot\partial_j u=0$，
+\[
+ 0=\int_U Du:DV'(0)\dd x
+   =\int_U\big(Du:Dv-|Du|^2(u\cdot v)\big)\dd x .
+\]
+这里 $A:B=\sum_{i,j}A_{ij}B_{ij}$。点态约束的乘子依赖于 $x$，所得方程为 $-\Delta u=|Du|^2u$。
+
+% 第 29–32 页
+\subsection*{不可压缩性与压力}
+在三维取 $u\in H_0^1(U;\R^3)$，$\operatorname{div}u=0$，极小化
+$\int_U(|Du|^2/2-f\cdot u)\dd x$。对无散试验场 $v$ 有 $\int_U Du:Dv\dd x=\int_U f\cdot v\dd x$。怎样把方程推广到任意 $v$？
+
+在球 $B\Subset U$ 上将 $h=\Delta u+f$ 磨光。取 $v$ 为紧支场的旋度，知 $\nabla\times h^\eps=0$，于是 $h^\eps=\nabla p^\eps$。令 $\int_B p^\eps\dd x=0$，用散度方程的估计取 $v^\eps\in H_0^1(B;\R^3)$ 满足 $\operatorname{div}v^\eps=p^\eps$，$\|Dv^\eps\|_2\le C\|p^\eps\|_2$。于是
+\[
+ \|p^\eps\|_2^2
+ =-\int_B h^\eps\cdot v^\eps\dd x
+ \le C(\|Du\|_{L^2(U)}+\|f\|_{L^2(U)})\|p^\eps\|_2.
+\]
+取弱极限得局部压力。在一般区域，可直接对零均值散度数据取有界右逆。泛函 $v\mapsto\int_U(Du:Dv-f\cdot v)\dd x$ 在无散场上为零，故只依赖于 $\operatorname{div}v$，由 $L^2$ 表示定理即得
+$-\Delta u+\nabla p=f$，压力相差常数。
+
+另一种约束是弹性形变保持体积，即 $\det Du=1$。当 $q>3$ 时，该约束由行列式弱连续性保持。两种条件由流联系起来。若 $\partial_t X=b(X,t)$，$X(x,0)=x$，则
+$\partial_t\det D_xX=(\operatorname{div}b)(X,t)\det D_xX$，故无散速度场生成保体积的流。
+
+% 第 33–36 页
+\section*{8.5　临界点与翻山定理}
+设 $H$ 为实 Hilbert 空间，$I\in C^1(H;\R)$，用 Riesz 表示把导数视为 $H$ 中的梯度。假定 $I'$ 局部 Lipschitz。若任一满足 $I[u_j]$ 有界、$I'[u_j]\to0$ 的序列都有强收敛子列，称 $I$ 满足 Palais–Smale 条件。
+
+\subsection*{形变引理}
+记 $A_c=\{I\le c\}$。若能级 $c$ 上无临界点，则存在 $\eps,\sigma>0$，使 $|I[u]-c|\le\eps$ 时 $\|I'[u]\|\ge\sigma$。否则选取能量趋于 $c$、梯度趋于零的序列，紧性会给出临界点。
+
+取 $0<\delta<\min(\eps,\sigma^2/2,1/2)$，取截断 $g$ 在 $|I-c|\le\delta$ 上为 $1$，在 $|I-c|\ge\eps$ 上为 $0$，中间线性过渡。沿有界向量场
+\[
+ \dot\eta=-g(\eta)\frac{I'[\eta]}{\max(1,\|I'[\eta]\|)},\qquad \eta(0)=u
+\]
+流动。能量单调不增，在内层带的下降速率至少为 $\min(\sigma^2,\sigma)$。因此时刻 $1$ 的连续映射把 $A_{c+\delta}$ 送入 $A_{c-\delta}$，同时固定外层带以外的点。
+
+\subsection*{路径的极小极大值}
+设 $I[0]=0$，$\|u\|=r$ 时 $I[u]\ge a>0$，另有 $\|v\|>r$ 且 $I[v]<0$。设 $\Gamma$ 为连接 $0$ 和 $v$ 的连续路径全体，令
+\[
+ c=\inf_{\gamma\in\Gamma}\max_{0\le t\le1}I[\gamma(t)] .
+\]
+路径必穿过半径 $r$ 的球面，故 $c\ge a$。若 $c$ 非临界值，取 $\eps<a$，将最高能量小于 $c+\delta$ 的路径按形变引理下降。端点不动，新路径最高能量至多为 $c-\delta$，矛盾。
+
+% 第 37–40 页
+\subsection*{应用于半线性椭圆方程}
+设 $n\ge3$，$1<p<(n+2)/(n-2)$，考虑 $-\Delta u=|u|^{p-1}u$，零边值。记 $H=H_0^1(U)$，$\|u\|=\|Du\|_2$，令
+\[
+ I[u]=\tfrac12\|u\|^2-\tfrac1{p+1}\int_U |u|^{p+1}\dd x.
+\]
+以 $K:H^{-1}\to H$ 表示零边值 Poisson 方程解算子，则
+$I'[u]=u-K(|u|^{p-1}u)$。由
+$||s|^{p-1}s-|t|^{p-1}t|\le C(|s|^{p-1}+|t|^{p-1})|s-t|$
+与 Hölder 不等式，非线性项从 $L^{p+1}$ 到 $L^{(p+1)/p}$ 在有界集上 Lipschitz，故梯度亦然。
+
+对 Palais–Smale 序列使用消去积分项的组合
+\[
+ \left(\tfrac12-\tfrac1{p+1}\right)\|u_j\|^2
+   =I[u_j]-\tfrac1{p+1}(I'[u_j],u_j)_H\le C+o(1)\|u_j\|.
+\]
+序列有界。因 $p+1<2n/(n-2)$，可抽取 $L^{p+1}$ 强收敛子列。相应的 $K(|u_j|^{p-1}u_j)$ 在 $H$ 中强收敛，再用 $I'[u_j]\to0$ 即得 $u_j$ 强收敛。最后 $I[u]\ge\|u\|^2/2-C\|u\|^{p+1}$ 在小球面上为正，而固定 $w\ne0$ 时 $I[tw]\to-\infty$。翻山定理给出正能量临界点，即非零弱解。
+
+% 第 40–42 页
+\section*{8.6　Noether 定理与守恒律}
+设区域变换 $X(x,\tau)$ 和函数变换 $w(x,\tau)$ 在 $\tau=0$ 时分别为 $x$ 和 $u(x)$，记其速度为 $v,m$。若对每个子区域 $V$ 均有
+\[
+ \int_V L(Dw,w,x)\dd x=\int_{X(V,\tau)} L(Du,u,x)\dd x,
+\]
+则在 $\tau=0$ 处求导，左边得 $\int_V(D_pL\cdot Dm+L_zm)\dd x$，右边得 $\int_{\partial V}Lv\cdot\nu\dd S$。移项得
+\[
+ \operatorname{div}(mD_pL-Lv)=m(\operatorname{div}D_pL-L_z).
+\]
+对方程解，右端消失。若 $L$ 不显含 $x$，沿 $e_k$ 平移得
+$\operatorname{div}(u_{x_k}D_pL-Le_k)=0$。对 $L=|Du|^p/p$，取
+$w(x,\tau)=\e^{(n-p)\tau/p}u(\e^\tau x)$，得 $v=x$，$m=(n-p)u/p+x\cdot Du$，代入即得尺度变换的守恒律。
+
+% 第 43–48 页
+\subsection*{波方程的三个乘子}
+取 $L=(u_t^2-|Du|^2)/2-F(u)$，其中 $D$ 表示空间梯度。方程为 $u_{tt}-\Delta u+F'(u)=0$。时间平移对应 $m=u_t$，于是
+\[
+ \partial_t\big((u_t^2+|Du|^2)/2+F(u)\big)
+     -\operatorname{div}(u_tDu)=0.
+\]
+当空间无穷远通量消失时，总能量守恒。对自由波 $F=0$，同时伸缩时间和空间，得乘子 $m=(n-1)u/2+tu_t+x\cdot Du$，对应密度和通量分别为 $mu_t-tL$ 与 $mDu+xL$。
+
+再看共形变换。令 $r=|x|$，在 $r^2\ne t^2$ 处先作反演 $(x,t)\mapsto(x,t)/(r^2-t^2)$，再平移时间并反演回来。所得变换在参数零处的速度为 $(2tx,r^2+t^2)$。计入函数的伸缩因子，取
+\[
+ M=(r^2+t^2)u_t+2t\,x\cdot Du+(n-1)tu .
+\]
+将 $M(u_{tt}-\Delta u)$ 按乘积法则展开。手稿订正处特别要保留系数求导产生的项，例如
+\[
+ \begin{aligned}
+ (r^2+t^2)u_tu_{tt}
+ &=\partial_t\big((r^2+t^2)u_t^2/2\big)-tu_t^2,\\
+ -(r^2+t^2)u_t\Delta u
+ &=-\operatorname{div}((r^2+t^2)u_tDu)+2u_t x\cdot Du\\
+ &\quad+\partial_t\big((r^2+t^2)|Du|^2/2\big)-t|Du|^2 .
+ \end{aligned}
+\]
+整理得 $\partial_t E-\operatorname{div}P=0$，其中
+\[
+ \begin{aligned}
+ E&=\tfrac12(r^2+t^2)(u_t^2+|Du|^2)
+      +2t(x\cdot Du)u_t+(n-1)tuu_t-\tfrac{n-1}2u^2,\\
+ P&=M Du+t(u_t^2-|Du|^2)x .
+ \end{aligned}
+\]
+这个守恒量可用于估计固定球内的能量衰减。
+\end{document}

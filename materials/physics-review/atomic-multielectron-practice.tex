@@ -1,0 +1,328 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{多电子原子的组态、谱项与跃迁练习}
+
+据《第五章 多电子原子》整理。每题四项依次为 A、B、C、D。按 $LS$ 耦合、电偶极辐射近似讨论谱线，除另有说明外假定精细结构可分辨，忽略外场、超精细结构和偶然重合。手写勾选有相互矛盾处，文末另列部分推算供自检。
+
+\section*{一、选择题}
+\begin{enumerate}[label=\arabic*.]
+\item 关于氦原子光谱，哪一说法错误？
+\begin{enumerate}[label=\Alph*.]
+\item 第一激发态不能自发跃迁到基态。
+\item $1s2p\,{}^3P_{2,1,0}$ 能级按正常次序排列。
+\item 基态和第一激发态的能量相差很大。
+\item 三重态和单重态之间没有跃迁。
+\end{enumerate}
+\ExamNote{本题的“不能”与“没有”须区分电偶极近似和实际原子中的弱跃迁。氦的精细结构也不能简单套用同科电子的次序。}
+
+\item 氦原子从 $1s2p\,{}^3P_{2,1,0}$ 跃迁到 $1s2s\,{}^3S_1$ 可产生几条谱线？
+
+A. $0$\qquad B. $2$\qquad C. $3$\qquad D. $1$
+
+\item 氦原子从 $1s3d\,{}^3D_{3,2,1}$ 向 $1s2p\,{}^3P_{2,1,0}$ 跃迁可产生几条谱线？
+
+A. $3$\qquad B. $4$\qquad C. $6$\qquad D. $5$
+
+\item 氦原子有单重态和三重态两套能级，产生的光谱有何特点？
+\begin{enumerate}[label=\Alph*.]
+\item 单重态各线系均为单线，三重态各线系均为三线。
+\item 单重态各线系均为双线，三重态各线系均为三线。
+\item 单重态各线系均为单线，三重态各线系均为双线。
+\item 单重态各线系均为单线，三重态各线系较复杂，未必为三线。
+\end{enumerate}
+
+\item 下列哪个是氦原子的基态？
+
+A. $^1P_1$\qquad B. $^3P_1$\qquad C. $^3S_1$\qquad D. $^1S_0$
+
+\item 氦原子的电子组态为 $n_1p\,n_2s$，可能的原子态有哪些？
+\begin{enumerate}[label=\Alph*.]
+\item 因 $n$ 不确定而不能确定 $J$，也就不能确定原子态。
+\item $^3D_{2,1,0}$ 和 $^1D_1$。
+\item 受泡利原理限制，只有单重态，没有三重态。
+\item $^3P_{2,1,0}$ 和 $^1P_1$。
+\end{enumerate}
+
+\item $\mathrm{C}^{2+}$ 离子从 $2s3p\,{}^3P_{2,1,0}$ 向 $2s3s\,{}^3S_1$ 跃迁可产生几条光谱线？
+
+A. $6$\qquad B. $3$\qquad C. $2$\qquad D. $1$
+
+\item 氦原子有单重态和三重态，为什么 $1s1s\,{}^3S_1$ 不存在？
+\begin{enumerate}[label=\Alph*.]
+\item 因自旋为 $1/2$，$l_1=l_2=0$，故 $J=1/2$。
+\item 泡利不相容原理排除了这个态。
+\item 因为三重态能量最低的是 $1s2s\,{}^3S_1$。
+\item 因为 $1s1s\,{}^3S_1$ 和 $1s2s\,{}^3S_1$ 简并。
+\end{enumerate}
+
+\item 泡利不相容原理对全同粒子作何限制？
+\begin{enumerate}[label=\Alph*.]
+\item 整数自旋粒子不能处于同一量子态。
+\item 整数自旋粒子能处于同一量子态。
+\item 半整数自旋粒子能处于同一量子态。
+\item 半整数自旋粒子不能占据同一单粒子量子态。
+\end{enumerate}
+
+\item 两个价电子处于 $2s2p$ 组态时，按 $LS$ 耦合可得几个不同的 $J$ 能级（区分不同谱项）？
+
+A. $1$\qquad B. $3$\qquad C. $4$\qquad D. $6$
+
+\item 原题中能辨认出 $D_{3/2}$ 态及以下选项。
+
+A. $-3\hbar^2$\qquad B. $3\hbar^2$\qquad C. $-2\hbar^2$\qquad D. $2\hbar^2$
+
+\ExamNote{谱项的左上标和所求物理量不清，无法唯一作答。}
+
+\item 一个 $p$ 电子和一个 $s$ 电子在 $LS$ 耦合下可能有哪些原子态？
+
+A. $^3P_{0,1,2},{}^3S_1$\quad B. $^3P_{0,1,2},{}^1S_0$\quad C. $^1P_1,{}^3P_{0,1,2}$\quad D. $^3S_1,{}^1P_1$
+
+\item 两个价电子分别处于 $p$、$d$ 态，按 $LS$ 耦合有多少个不同的精细结构能级？
+
+A. $4$\qquad B. $9$\qquad C. $12$\qquad D. $15$
+
+\item $2p4d$ 可形成哪些谱项？
+\begin{enumerate}[label=\Alph*.]
+\item $^1P,{}^3P,{}^1F,{}^3F$
+\item $^1P,{}^1D,{}^1F,{}^3P,{}^3D,{}^3F$
+\item $^3F,{}^1F$
+\item $^1S,{}^1P,{}^1D,{}^3S,{}^3P,{}^3D$
+\end{enumerate}
+
+\item 硼（$Z=5$）的 $\mathrm{B}^{+}$ 离子处于第一激发态时，价电子组态是什么？
+
+A. $2s2p$\qquad B. $2s2s$\qquad C. $1s2s$\qquad D. $2p3s$
+
+\item 铍原子处于第一激发态时，价电子组态是什么？
+
+A. $2s2s$\qquad B. $2s3p$\qquad C. $1s2p$\qquad D. $2s2p$
+
+\item 镁原子处于基态时，价电子组态是什么？
+
+A. $2s2s$\qquad B. $2s2p$\qquad C. $3s3s$\qquad D. $3s3p$
+
+\item 考虑 $1s2p,1s1p,2d3p,3p3s$，哪一组的组态均可存在？
+
+A. $1s2p,1s1p$\quad B. $1s2p,2d3p$\quad C. $2d3p,3p3s$\quad D. $1s2p,3p3s$
+
+\item $1s2p$ 可形成哪些原子态？
+\begin{enumerate}[label=\Alph*.]
+\item $^1P_1,{}^3P_{2,1,0}$
+\item $^1S_0,{}^3S_1$
+\item $^1S_0,{}^1P_1,{}^3S_1,{}^3P_{2,1,0}$
+\item $^1S_0,{}^1P_1$
+\end{enumerate}
+
+\item 哪个谱项符号不可能成立？
+
+A. $^3F_2$\qquad B. $^4P_{5/2}$\qquad C. $^2F_{7/2}$\qquad D. $^3D_{1/2}$
+
+\item 将四个原子态依次记为
+\[
+a=1s1s\,{}^3S_1,\quad b=1s2p\,{}^3P_2,\quad
+c=1s2p\,{}^1D_1,\quad d=2s2p\,{}^3P_2.
+\]
+哪一组的状态均可存在？
+
+A. $a,b,d$\qquad B. $b,c$\qquad C. $b,d$\qquad D. $a,d,c$
+
+\item 铍原子中，若 $^3D_{1,2,3}$ 三个能级可以分辨，从 $2s3d\,{}^3D_{1,2,3}$ 向 $2s2p\,{}^3P_{2,1,0}$ 跃迁可产生几条谱线？
+
+A. $6$\qquad B. $3$\qquad C. $2$\qquad D. $9$
+
+\item 考虑 $2p3d\,{}^3P\to 2s3p\,{}^3P$ 跃迁，哪一说法正确？
+
+A. 可产生 9 条谱线\quad B. 可产生 7 条谱线\quad C. 可产生 6 条谱线\quad D. 不能发生
+
+\item 氯原子（$Z=17$）的电子组态为 $1s^22s^22p^63p^5$，其基态符号是什么？
+
+A. $^2P_{1/2}$\qquad B. $^4P_{1/2}$\qquad C. $^2P_{3/2}$\qquad D. $^4P_{3/2}$
+
+\ExamErrata{原式只计入 15 个电子。按中性氯基态，应在 $3p^5$ 前补上闭合的 $3s^2$。}
+
+\item 已知多重性为 5，$J$ 能级的磁简并度为 7，求可能的最大轨道角动量大小。
+
+A. $\sqrt{6}\hbar$\qquad B. $\sqrt{12}\hbar$\qquad C. $\sqrt{15}\hbar$\qquad D. $\sqrt{30}\hbar$
+
+\item $D_{3/2}$ 的多重性可取哪些值？
+
+A. $1,3,5,7$\qquad B. $2,4,6,8$\qquad C. $3,5,7$\qquad D. $2,4,6$
+
+\item 三个电子分别处于 $s,p,d$ 态，系统可有多少个光谱项？
+
+A. $7$\qquad B. $17$\qquad C. $8$\qquad D. $18$
+
+\ExamNote{区分谱项、能级、重数三种计数。见文末的核对。}
+
+\item 钙原子能级的多重性有哪些？
+
+A. 双重\qquad B. 单重和三重\qquad C. 双重和四重\qquad D. 单重
+\end{enumerate}
+
+\section*{二、问答题}
+\begin{enumerate}[label=\arabic*.]
+\item 解释泡利不相容原理、洪特定则和朗德间隔定则。
+\item 在 $LS$ 耦合下，某原子的激发组态为 $2p3p$，能形成哪些原子态？若能级次序符合一般规律，如何排列？画出从 $2p3p$ 到 $2p3s$ 的可能跃迁。
+\item 写出两个同科 $p$ 电子形成的原子态，指出最低能级。
+\item 写出两个同科 $d$ 电子形成的原子态，指出最低能级。
+\item 写出五个同科 $p$ 电子形成的原子态，指出最低能级。
+\item 写出四个同科 $p$ 电子形成的原子态，指出最低能级。
+\item 汞原子有两个价电子，基态价电子组态为 $6s6s$。若其中一个电子被激发到 $7s$ 态，中间有 $6p$ 态，该激发组态向低能级跃迁时有多少种可能的光谱跃迁？画出能级跃迁图。
+\item 某系统由一个 $d$ 电子和一个 $^2P_{3/2}$ 原子构成，求可能的光谱项。
+\item 写出由 $spd$ 三个电子构成的系统的光谱项。
+\item 碳原子的一个价电子被激发到 $3d$ 态。写出此受激原子的电子组态及 $LS$ 耦合下形成的原子态。画出相应的能级图，说明这些能级之间能否发生电偶极跃迁及其原因。
+\item 什么是电子组态？为什么电子组态确定后仍可能有多个原子态？
+\item 什么是 $LS$ 耦合和 $jj$ 耦合？它们反映的原子内部相互作用各有什么特点？
+\item 什么是能级的多重性？为什么在 $LS$ 耦合中用 $2S+1$ 表示？谱线的多重性又由什么决定？
+\item 什么是电子的量子态、同科电子和亚稳态？
+\item 对氦原子，判断所给状态中哪些不存在，说明理由，将存在的状态按能量从低到高排列并指出基态。
+
+\ExamNote{原页没有列出待判断的状态。可先用 $1s^2$ 检查基态，并解释为何没有 $1s^2\,{}^3S_1$。}
+\item 氦和周期表第二族元素原子的光谱有哪些规律？
+\item 叙述洪特定则和朗德间隔定则，说明各自的适用条件。
+\item 多电子原子光谱有哪些一般规律？
+\end{enumerate}
+
+\section*{三、计算题}
+\begin{enumerate}[label=\arabic*.]
+\item 计算 $\mathrm{He}^{+}$ 的 $2p\to1s$ 双线两成分之间的波长差。
+\item 画出 $4s3d$ 组态的 $LS$ 耦合能级分裂图。用朗德间隔定则预言各多重态精细结构的分裂比例，标出谱项符号。
+\item 镁原子（$Z=12$）有两个价电子，符合 $LS$ 耦合。从 $3p4p$ 组态直接跃迁至 $3s3p$ 有多少种辐射跃迁？用原子态符号表示它们并画出跃迁图。
+\item 某原子处于 $F$ 态，与此态对应的同一多重态有五个不同的 $J$ 值。确定 $S,L,J$，写出五个能级的符号，并求最大可能总角动量。
+\item 氦原子中的两个电子分别被激发到 $2p$ 和 $3d$ 态。求总轨道角动量量子数 $L$ 的可能值，以及各情况下两个轨道角动量之间的夹角，用角动量矢量图表示。
+\item 对 $S=1/2,\ L=2$，计算 $\bm L\cdot\bm S$ 的可能值。
+\item 按 $LS$ 耦合，列出 $2p3s$、$2p3p$、$3s4d$ 各组态可能形成的原子态。
+\end{enumerate}
+
+\section*{四、选题自检与作图方法（整理补充）}
+\subsection*{先查宇称，再数分支}
+选择第 2、7 题的三个上能级 $J=0,1,2$ 都可到达 $J'=1$。第 3、22 题中，$^3D\to {}^3P$ 的分支可画成下图。每一条连线表示一对允许的初末能级，横向位置只表示 $J$。
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1cm,>=Stealth]
+\node[left] at (-.65,2) {$^3D$};
+\node[left] at (-.65,0) {$^3P$};
+\foreach \x/\j in {0/1,1/2,2/3} {
+\draw[thick] (\x-.32,2)--(\x+.32,2) node[midway,above] {$J=\j$};
+\draw[thick] (\x-.32,0)--(\x+.32,0) node[midway,below] {$J'=\x$};
+}
+\foreach \a/\b in {0/0,0/1,0/2,1/1,1/2,2/2} {
+\draw[->,blue!55!black] (\a,1.97)--(\b,.03);
+}
+\end{tikzpicture}
+\end{center}
+三行分支数为 $3,2,1$，合计 6。第 23 题若只用 $\Delta J$ 规则会误计。两组态的宇称同为奇，因而电偶极跃迁被禁止。
+
+\subsection*{查清“几个态”的含义}
+选择第 6、10、12、19 题都是一个 $s$ 和一个 $p$ 电子，只有 $L=1$，而 $S=0,1$。两谱项 $^1P,{}^3P$ 展开成四个精细结构能级，磁子态总数是 $3+1+3+5=12$。第 13、14 题改为 $p,d$ 电子后，$L=1,2,3$，给出六个谱项、十二个精细结构能级。
+
+第 27 题中，三个自旋 $1/2$ 的耦合产生两份 $S=1/2$ 和一份 $S=3/2$。对 $L=1,2,3$ 分别都有两份双重态和一份四重态。将同名符号合并得到 6 种谱项、$6+(3+4+4)=17$ 种带 $J$ 的符号。保留独立重复项则有 9 个谱项、$12+11=23$ 个能级。可用磁子态总数 $2\cdot6\cdot10=120$ 检查重数。
+
+问答第 3 至 6 题中，$p^2$ 与 $p^4$ 的谱项均为 $^1S,{}^1D,{}^3P$，最低能级分别为 $^3P_0,{}^3P_2$。$d^2$ 有 $^1S,{}^1D,{}^1G,{}^3P,{}^3F$，最低为 $^3F_2$。$p^5$ 只给出 $^2P$，最低为 $^2P_{3/2}$。
+
+\subsection*{点积与夹角}
+若 $\bm C=\bm A+\bm B$，平方后代入角动量本征值得
+\[
+\bm A\cdot\bm B=\frac{\hbar^2}{2}
+[c(c+1)-a(a+1)-b(b+1)].
+\]
+计算第 5 题取 $a=1,b=2,c=L$，矢量模型下
+$\cos\theta=[L(L+1)-8]/(2\sqrt{12})$，依次代入 $L=1,2,3$。第 6 题取 $a=2,b=1/2,c=J$，则 $J=3/2,5/2$ 给出的点积依次为 $-3\hbar^2/2,\hbar^2$。
+
+\end{document}

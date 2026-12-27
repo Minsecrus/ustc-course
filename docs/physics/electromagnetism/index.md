@@ -1,5 +1,14 @@
 # 电磁学（A/B/C/H）
 
+<details class="course-materials">
+<summary>课程资料（3 篇）</summary>
+
+- [电磁学 C 期中复习导读](/materials/electromagnetism)
+- [电磁学 C 期中复习提纲](/materials/electromagnetism-c-midterm)
+- [电磁学 C 期末复习提纲](/materials/electromagnetism-c-final)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期电磁学（H）期中试卷 | [试题](/physics/electromagnetism/2026-spring-midterm-h) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/electromagnetism/pdf/2026-spring-midterm-h.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/electromagnetism/latex/2026-spring-midterm-h/2026-spring-midterm-h.tex) |

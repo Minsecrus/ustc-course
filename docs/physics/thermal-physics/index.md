@@ -1,5 +1,12 @@
 # 热学
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [2023 年春季热学参考题（wxf 班）](/materials/thermal-spring-practice)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期热学（A）期末考试预考试卷（朱弘班）（回忆版） | [试题](/physics/thermal-physics/2026-spring-mock-final-a-zh) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/thermal-physics/pdf/2026-spring-mock-final-a-zh.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/thermal-physics/latex/2026-spring-mock-final-a-zh/2026-spring-mock-final-a-zh.tex) |

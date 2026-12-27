@@ -1,0 +1,607 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 4 讲　Hardy 空间 H¹ 与 BMO}
+
+\section*{\S 4\quad $H^1$ 与 $\mathrm{BMO}$ 空间}
+
+\S 3 中，我们证明了奇异积分是 $L^p \to L^p$ 有界（$1 < p < \infty$）的，但在 $p = 1, \infty$ 端点处，我们能找到许多反例。那么，我们是否可以找到 $L^1, L^\infty$ 的替代品，使奇异积分算子在 $L^1$ 或 $L^\infty$ 与这些空间之间成为有界算子呢？差不多。
+
+本章引入 Hardy 空间 $H^1$，以及 $\mathrm{BMO}$ 空间，分别替代 $L^1, L^\infty$，并证明 C--Z 奇异积分算子 $H^1 \to L^1$、$L^\infty \to \mathrm{BMO}$ 有界。
+
+\subsection*{\S 4.1\quad $H^1$ 与 $\mathrm{BMO}$ 空间的定义}
+
+首先要定义什么是“原子”（atom）。
+
+\medskip
+\noindent\textbf{定义}\quad 函数 $a: \R^d \to \C$ 称作\textbf{原子}，若满足：
+\begin{itemize}
+  \item $a$ 支于一个方体 $Q$；
+  \item $\displaystyle\int_Q a(x)\dd x = 0$；
+  \item $\|a\|_{L^\infty} \le \dfrac{1}{|Q|}$。
+\end{itemize}
+
+\medskip
+\noindent\textbf{定理 4.1.1}\quad 设 $T$ 为 Calder\'on--Zygmund 算子，则 $\exists\, C > 0$，使得 $\forall$ 原子 $a$，
+\[
+  \|Ta\|_{L^1} \le C.
+\]
+
+\begin{proof}[证明]
+显见 $a \in L^2$，从而 $Ta$ 良定。设 $Q^* = 2\sqrt{d}\, Q$，中心为 $c_Q$。由于 $T$ 是 $L^2$ 有界的，故
+\begin{align*}
+  \int_{Q^*} |Ta(x)|\dd x
+  &\le |Q^*|^{1/2} \left( \int_{Q^*} |Ta(x)|^2 \dd x \right)^{1/2} \\
+  &\overset{T\,L^2\text{有界}}{\le} C |Q|^{1/2} \left( \int_Q |a(x)|^2 \dd x \right)^{1/2} \\
+  &\le C.
+\end{align*}
+又因 $\int a = 0$，则
+\begin{align*}
+  \int_{\R^d \setminus Q^*} |Ta(x)|\dd x
+  &= \int_{\R^d \setminus Q^*} \left| \int_Q K(x - y) a(y)\dd y \right| \dd x \\
+  &= \int_{\R^d \setminus Q^*} \left| \int_Q \bigl(K(x - y) - K(x - c_Q)\bigr) a(y)\dd y \right| \dd x \\
+  &\le \int_Q \int_{\R^d \setminus Q^*} |K(x - y) - K(x - c_Q)|\dd x \, |a(y)|\dd y \le C. \qedhere
+\end{align*}
+\end{proof}
+
+下面我们用两种方式定义 Hardy 空间 $H^1(\R^d)$：
+
+\medskip
+\noindent\textbf{定义}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{原子 $H^1$ 空间}：
+  \[
+    H_{\mathrm{at}}^1(\R^d) = \left\{ \sum_j \lambda_j a_j \;\middle|\; a_j \text{ 为原子},\; \lambda_j \in \C \text{ 且 } \sum_j |\lambda_j| < \infty \right\},
+  \]
+  \[
+    \|f\|_{H_{\mathrm{at}}^1} := \inf \left\{ \sum_j |\lambda_j| : f = \sum_j \lambda_j a_j \right\}.
+  \]
+  $\bigl(H_{\mathrm{at}}^1(\R^d), \|\cdot\|_{H_{\mathrm{at}}^1}\bigr)$ 为 Banach 空间，$H_{\mathrm{at}}^1 \subseteq L^1$。
+
+  \item \textbf{用 Riesz 变换定义}：
+  \[
+    H^1(\R^d) = \bigl\{ f \in L^1(\R^d) \;\big|\; R_j f \in L^1(\R^d),\; 1 \le j \le d \bigr\},
+  \]
+  \[
+    \|f\|_{H^1} = \|f\|_{L^1} + \sum_{j=1}^d \|R_j f\|_{L^1}.
+  \]
+\end{enumerate}
+
+则有：
+
+\medskip
+\noindent\textbf{推论 4.1.1}\quad Calder\'on--Zygmund 算子 $T: H_{\mathrm{at}}^1(\R^d) \to L^1(\R^d)$ 有界。\hfill$\square$
+
+\medskip
+\noindent\textbf{定理 4.1.2}\quad $H^1(\R^d) = H_{\mathrm{at}}^1(\R^d)$。
+
+此定理的证明参见 Stein《调和分析》前 3 章。\hfill$\square$
+
+\medskip
+下面再定义 $\mathrm{BMO}$ 空间：
+
+\medskip
+\noindent\textbf{回顾（Recall）}\quad 对给定 $f \in L_{\mathrm{loc}}^1(\R^d)$ 和方体 $Q$，令
+\[
+  f_Q = \frac{1}{|Q|} \int_Q f,
+\]
+sharp 极大函数定义为：
+\[
+  M^\# f(x) = \sup_{Q \ni x} \frac{1}{|Q|} \int_Q |f - f_Q|.
+\]
+$\dfrac{1}{|Q|} \int_Q |f - f_Q|$ 表示的是 $f$ 在方体 $Q$ 上的“平均振荡”。若 $M^\# f$ 有界，则我们称 $f$ 是\textbf{有界平均振荡}的。记
+\[
+  \mathrm{BMO} = \bigl\{ f \in L_{\mathrm{loc}}^1 : M^\# f \in L^\infty(\R^d) \bigr\},
+  \qquad \|f\|_* = \|M^\# f\|_{L^\infty}.
+\]
+
+则 $(\mathrm{BMO} / \R,\; \|\cdot\|_*)$ 为 Banach 空间（因 $\|\mathrm{const}\|_* = 0$）。
+
+可以看见，$\dfrac{1}{|Q|} \int_Q |f - f_Q|$ 很像 C--Z 分解中的坏函数 $b$，或者说这就是 $\dfrac{1}{|Q_j|} \int_{Q_j} |b|$（$\forall j$）。实际上，C--Z 分解中的思想就是“局部常值化”：$f = g + b$，$g$ 定义为 $f$ 在 $Q_j$ 上的积分平均，$b$ 是“误差部分”，而 $\lambda < \dfrac{1}{|Q_j|} \int_{Q_j} |f| \le 2^d \lambda$ 是为了限制其与 $\lambda$（目标值）的大小。如果太大，那么就不断地分割方体，直到 $\dfrac{1}{|Q_j|} \int_{Q_j} |f| \approx \lambda$ 为止。
+
+下面我们来看几条 $\mathrm{BMO}$ 空间的简单性质：
+
+\medskip
+\noindent\textbf{命题 4.1.1}
+\begin{enumerate}[label=(\arabic*)]
+  \item $M^\# f(x) \le C_d M f(x)$，此为显见。
+  \item $\displaystyle\frac{1}{2} \|f\|_* \le \sup_Q \inf_{a \in \C} \frac{1}{|Q|} \int_Q |f(x) - a|\dd x \le \|f\|_*$。
+  \item $M^\#(|f|)(x) \le 2 M^\# f(x)$。
+\end{enumerate}
+证明是显见的，留作习题。\hfill$\square$
+
+\medskip
+\noindent\textbf{注}
+\begin{enumerate}[label=(\arabic*)]
+  \item 命题 4.1.1 中不等式 (2) 表明中间定义了一个与 $\|\cdot\|_*$ 等价的范数。这为我们证明某个函数 $\in \mathrm{BMO}$ 提供了一个想法：即只用寻找一个 $a \in \C$（$a$ 依赖于 $Q$），使 $\dfrac{1}{|Q|} \int_Q |f(x) - a|\dd x \le C$，便有 $f \in \mathrm{BMO}$。
+  \item 不等式 (3) 表明，$f \in \mathrm{BMO} \Rightarrow |f| \in \mathrm{BMO}$，但反之是不对的。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{例}\quad $f(x) = \sgn(x) \cdot \log\!\left(\dfrac{1}{|x|}\right) \chi_{\{|x| < 1\}}$。可以证明 $|f(x)| \in \mathrm{BMO}$，但 $f \notin \mathrm{BMO}$。\hfill$\square$
+
+下面证明奇异积分的 $L^\infty \to \mathrm{BMO}$ 有界性。
+
+\medskip
+\noindent\textbf{定理 4.1.3}\quad $T$ 为 Calder\'on--Zygmund 奇异积分算子，则 $\forall$ 有界、紧支函数 $f$，$Tf \in \mathrm{BMO}$，且
+\[
+  \|Tf\|_* \le C \|f\|_{L^\infty}.
+\]
+
+\begin{proof}[证明]
+固定一个方体 $Q$，设中心为 $c_Q$，$Q^* := 2\sqrt{d}\, Q$。令 $f_1 = f \chi_{Q^*}$，$f_2 = f - f_1$，$a = Tf_2(c_Q)$。要估计的是：
+\begin{align*}
+  \frac{1}{|Q|} \int_Q |Tf(x) - a|\dd x
+  &\le \frac{1}{|Q|} \int_Q |Tf_1(x)|\dd x + \frac{1}{|Q|} \int_Q |Tf_2(x) - Tf_2(c_Q)|\dd x \\
+  &\le \left( \frac{1}{|Q|} \int_Q |Tf_1(x)|^2 \dd x \right)^{1/2} \\
+  &\quad + \frac{1}{|Q|} \int_Q \left| \int_{\R^d \setminus Q^*} \bigl(K(x - y) - K(c_Q - y)\bigr) f(y)\dd y \right| \dd x \\
+  &\overset{T:\, L^2 \to L^2\text{有界}}{\le}
+     C \left( \frac{1}{|Q|} \int_{Q^*} |f(x)|^2 \dd x \right)^{1/2} \\
+  &\quad + \frac{1}{|Q|} \int_Q \int_{\R^d \setminus Q^*} |K(x - y) - K(c_Q - y)|\dd y\dd x \cdot \|f\|_\infty \\
+  &\le C \|f\|_{L^\infty}. \qedhere
+\end{align*}
+\end{proof}
+
+\medskip
+\noindent\textbf{注}\quad 定理 4.1.3 对“有界函数在 C--Z 算子下的像”这一问题给出了一部分结果。然而，紧支、有界函数在 $L^\infty$ 中并不稠密，我们不能使用连续性方法将其延拓到 $L^\infty$ 上，所以需要另辟蹊径。
+
+设 $f$ 有界，$Q$ 为 $\R^d$ 中以 $0$ 为中心的一个方体，$Q^* = 2\sqrt{d}\, Q$。$f = f_1 + f_2$ 如上，则 $f_1 \in L^\infty$ 且紧支，$Tf_1$ 良定且属于 $L^2$，$\therefore$ a.e.\ 有限。$\forall x \in Q$，令
+\[
+  Tf(x) = Tf_1(x) + \int_{\R^d} \bigl(K(x - y) - K(-y)\bigr) f_2(y)\dd y.
+\]
+$Tf(x)$ 收敛是因为上式 $\lesssim \|f\|_\infty \displaystyle\int_{\R^d \setminus Q^*} |K(x - y) - K(-y)|\dd y$。
+
+现设 $\bar{Q}$ 为另一中心在 $0$ 且包含 $Q$ 的方体，则 $\forall x \in Q$，$Tf(x)$ 有两个定义，一是直接定义，二是按上面的方法。令 $\bar{f}_1 = f \chi_{\bar{Q}^*}$，$\bar{f}_2 = f - \bar{f}_1$，则用 $Q, \bar{Q}$ 定义出的 $Tf$ 之差为
+\begin{align*}
+  &T(f_1 - \bar{f}_1)(x)
+   + \int_{\R^d \setminus Q^*} \bigl(K(x - y) - K(0 - y)\bigr) f(y)\dd y \\
+  &\quad - \int_{\R^d \setminus \bar{Q}^*} \bigl(K(x - y) - K(0 - y)\bigr) f(y)\dd y \\
+  &= -\int_{\bar{Q}^* \setminus Q^*} K(0 - y) f(y)\dd y,
+\end{align*}
+它与 $x$ 无关。$\therefore$ 二者只差一个 $\mathrm{const}$，进而可以视作 $\mathrm{BMO}$ 空间中同一个元素。$\therefore$ 对 $f \in L^\infty$，
+\[
+  Tf(x) = Tf_1(x) + \int_{\R^d} \bigl(K(x - y) - K(0 - y)\bigr) f_2(y)\dd y
+\]
+可以作为 $Tf$ 的定义，且 $Tf \in \mathrm{BMO}$。
+
+借此，我们可以证明 $\log|x| \in \mathrm{BMO}(\R)$。令 $K(x) = \dfrac{1}{\pi x}$，对 $|x| < a/2$，
+\begin{align*}
+  \pi H f(x)
+  &= \mathrm{P.V.}\int_{-a}^{a} \frac{\sgn(y)}{x - y}\dd y
+   + \lim_{A \to \infty} \left( \int_{-A}^{-a} + \int_{a}^{A} \right) \left( \frac{1}{x - y} + \frac{1}{y} \right) \sgn(y)\dd y \\
+  &= 2\log|x| - 2\log(a)
+\end{align*}
+\[
+  \Rightarrow H\bigl(\sgn(x)\bigr) = \frac{2}{\pi} \log|x| + C.
+\]
+而 $\sgn(x) \in L^\infty(\R)$，所以 $\log|x| \in \mathrm{BMO}(\R)$。
+
+这个结果与我们定义 Hilbert 变换的动机一致：因为，的确存在上半平面的全纯函数，其实部在趋于实轴的极限为 $\sgn(x)$，虚部在趋于实轴的极限为 $-\dfrac{2}{\pi}\log|x|$。例如：
+\[
+  F(z) = \ii \log(\ii z) = \ii \log(x^2 + y^2)^{1/2} + \operatorname{arctg}(x/y),
+\]
+令 $y \to 0$，上式 $\to \dfrac{\pi}{2}\sgn(x) + \ii \log|x|$。
+
+\subsection*{\S 4.2\quad $\mathrm{BMO}$ 插值与 John--Nirenberg 不等式}
+
+在使用插值定理时，我们往往会先证 $L^\infty \to L^\infty$ 有界性。下面的插值定理表明，$L^\infty \to L^\infty$ 有界可以削弱为 $L^\infty \to \mathrm{BMO}$ 有界。
+
+\medskip
+\noindent\textbf{定理 4.2.1}\quad 设 $T$ 为线性算子，$L^{p_0}(\R^d) \to L^{p_0}(\R^d)$ 有界，$L^\infty(\R^d) \to \mathrm{BMO}(\R^d)$ 有界，则 $\forall p \in (p_0, \infty)$，$T$ 为 $L^p \to L^p$ 有界。
+
+\medskip
+证明该插值定理需要先证如下引理：
+
+\medskip
+\noindent\textbf{引理 4.2.1}\quad $1 \le p_0 < p < \infty$ 时，$f \in L^{p_0}$，则
+\[
+  \int_{\R^d} M_d f(x)^p \dd x \le C \int_{\R^d} M^\# f(x)^p \dd x.
+\]
+
+\begin{proof}[定理 4.2.1 的证明]
+如果引理 4.2.1 成立，我们便可用 $M_d(Tf)^p$ 来控制 $(Tf)^p$，用 $(M^\# Tf)^p$ 来控制 $M_d(Tf)^p$，再用 $M^\#$ 的 $L^p$ 有界性即可。
+
+具体地，$M^\# \circ T$ 次线性，$M^\# \circ T : L^{p_0} \to L^{p_0}$ 有界。又
+\[
+  \|M^\#(Tf)\|_{L^\infty} = \|Tf\|_* \le C \|f\|_{L^\infty},
+\]
+$\therefore M^\# \circ T : L^\infty \to L^\infty$ 有界。利用 Marcinkiewicz 插值知道
+\[
+  M^\# \circ T : L^p \to L^p \text{ 有界},\qquad p_0 < p < \infty.
+\]
+设 $f \in L^p$ 紧支，则 $f \in L^{p_0} \Rightarrow Tf \in L^{p_0}$。对 $Tf$ 用引理 4.2.1，再结合 $|Tf(x)| \le M_d(Tf)(x)$ a.e.\ 即可。
+\end{proof}
+
+以下只欠证引理 4.2.1。
+
+证明引理 4.2.1 需要一个小技巧，称作“好-$\lambda$ 不等式”，这在我们讲二进极大函数时用过。
+
+\medskip
+\noindent\textbf{断言（Claim）}\quad 设 $f \in L^{p_0}(\R^d)$（对某个 $p_0 \in [1, \infty)$），则 $\forall \gamma > 0,\; \lambda > 0$，
+\[
+  \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > 2\lambda,\; M^\# f(x) \le \gamma\lambda \bigr\}
+  \le 2^d \gamma\, \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > \lambda \bigr\}.
+\]
+
+若 Claim 成立，我们用 $L^p$ 范数的分布函数表示：$\forall N > 0$，令
+\[
+  I_N = \int_0^N p \lambda^{p-1} \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > \lambda \bigr\} \dd\lambda,
+\]
+则
+\begin{align*}
+  I_N &\le \frac{p}{p_0} N^{p - p_0} \int_0^N p_0 \lambda^{p_0 - 1} \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > \lambda \bigr\} \dd\lambda \\
+      &\le \frac{p}{p_0} N^{p - p_0} \|M_d f(x)\|_{p_0}^{p_0} \lesssim \|f\|_{p_0}^{p_0} < \infty.
+\end{align*}
+$\therefore I_N < \infty$。
+
+现：
+\begin{align*}
+  I_N &= 2^p \int_0^{N/2} p \lambda^{p-1} \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > 2\lambda \bigr\} \dd\lambda \\
+      &\le 2^p \int_0^{N/2} p \lambda^{p-1} \Bigl(
+             \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M_d f(x) > 2\lambda,\; M^\# f(x) \le \gamma\lambda \bigr\} \\
+      &\qquad\qquad\qquad\qquad
+           + \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M^\# f(x) > \gamma\lambda \bigr\}
+           \Bigr)\dd\lambda \\
+      &\overset{\text{Claim}}{\le}
+         2^{p+d} \gamma I_N
+       + \frac{2^p}{\gamma^p} \int_0^{\gamma N/2} p \lambda^{p-1} \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M^\# f(x) > \lambda \bigr\} \dd\lambda.
+\end{align*}
+取 $\gamma = 2^{-p-d-1}$，便有
+\[
+  I_N \le \frac{2^{p+1}}{\gamma^p} \int_0^{\gamma N/2} p \lambda^{p-1} \mathcal{L}^d\bigl\{ x \in \R^d \;\big|\; M^\# f(x) > \lambda \bigr\} \dd\lambda.
+\]
+$N \to \infty$ 便得原式。
+
+现在还差 Claim 的证明。
+
+\begin{proof}[Claim 的证明]
+不妨设 $f \ge 0$。固定 $\lambda, \gamma > 0$。对 $f$ 作水平为 $\lambda$ 的 C--Z 分解，则 $\{x \in \R^d \mid M_d f(x) > \lambda\}$ 可以写成一族极大的二进方体的并。设 $Q$ 为其中一个，则只用证：
+\[
+  \mathcal{L}^d\{x \in Q \mid M_d f(x) > 2\lambda,\ M^\# f(x) \le \gamma \lambda\} \le 2^d \gamma |Q|.
+\]
+设 $\widetilde{Q}$ 为包含 $Q$ 且边长为 $Q$ 的两倍的二进方体。由极大性，有
+\[
+  f_{\widetilde{Q}} \le \lambda.
+\]
+进一步，若 $x \in Q$ 且 $M_d f(x) > 2\lambda$，则 $M_d(f \chi_Q)(x) > 2\lambda$。对如上 $x$，由 $M_d$ 的次线性，有
+\[
+  M_d\big((f - f_{\widetilde{Q}})\chi_Q\big)(x) \overset{M_d\text{ 次线性}}{\ge} M_d(f\chi_Q)(x) - f_{\widetilde{Q}} > \lambda.
+\]
+由 $M_d$ 弱型 $(1,1)$ 知：
+\begin{align*}
+  \mathcal{L}^d\big\{x \in Q \mid M_d\big((f - f_{\widetilde{Q}})\chi_Q\big)(x) > \lambda\big\}
+  &\le \frac{1}{\lambda} \int_Q |f(x) - f_{\widetilde{Q}}| \dd x \\
+  &\le \frac{2^d |Q|}{\lambda} \frac{1}{|\widetilde{Q}|} \int_{\widetilde{Q}} |f(x) - f_{\widetilde{Q}}| \dd x \\
+  &\le \frac{2^d |Q|}{\lambda} \inf_{x \in Q} M^\# f(x).
+\end{align*}
+若 $\{x \in Q \mid M_d f(x) > 2\lambda,\ M^\# f(x) \le \gamma \lambda\} = \emptyset$，结论显然成立；若非空，则 $\exists\, x \in Q$ 使得 $M^\# f(x) \le \gamma \lambda$，从而 $\inf_{x \in Q} M^\# f(x) \le \gamma \lambda$，结论亦成立。
+\end{proof}
+
+\medskip
+\noindent\textbf{注（Rmk）：}实际上，我们还有另一插值定理。
+
+\medskip
+\noindent\textbf{定理 4.2.2}\quad 设 $T$ 为次线性算子，$T: H^1 \to L^1$ 有界，且 $\exists\, 1 < p_1 \le \infty$ 使 $T$ 弱 $(p_1, p_1)$ 有界，则 $\forall\, p \in (1, p_1)$，$T: L^p \to L^p$ 有界。
+
+\noindent\textit{证明略。}\hfill$\square$
+
+\medskip
+某种程度上来看，定理 4.2.2 充当了定理 4.2.1 的对偶。而 $H^1$、$\mathrm{BMO}$ 之间的确存在对偶关系。1971 年，Fefferman 和 Stein 证明了：
+
+\medskip
+\noindent\textbf{定理 4.2.3}\quad $H^1(\R^d)$ 的对偶是 $\mathrm{BMO}(\R^d)$。
+
+\noindent\textit{证明见 Stein《调和分析》ch 3。}\hfill$\square$
+
+\medskip
+下面我们讨论 $\mathrm{BMO}$ 函数的增长速度。
+
+$L^\infty \subseteq \mathrm{BMO}$，但 $\mathrm{BMO}$ 不一定有界，比如 $\log\left(\frac{1}{|x|}\right)$。在 $I = (-a, a)$ 上，其积分平均为 $1 - \log a$。对 $\forall\, \lambda > 1$，有\footnote{原件此处集合写作 $\{x \in \R \mid \cdots\}$，按前句上下文应限于 $I = (-a, a)$ 上。}
+\[
+  \mathcal{L}^1\left\{x \in I \;\middle|\; \left|\log\left(\frac{1}{|x|}\right) - (1 - \log a)\right| > \lambda\right\} = 2a \e^{-\lambda - 1}.
+\]
+下面证明，某种程度上 $\log$ 阶的增长已是 $\mathrm{BMO}$ 函数可能拥有的最快增长阶数。
+
+\medskip
+\noindent\textbf{定理 4.2.4（John--Nirenberg 不等式）}\quad 设 $f \in \mathrm{BMO}$，则 $\exists\, C_1, C_2 > 0$（仅与 $d$ 有关），使得对 $\R^d$ 中任给定的方体 $Q$ 及 $\forall\, \lambda > 0$，有
+\[
+  \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\} \le C_1 \e^{-C_2 \lambda / \|f\|_*} \mathcal{L}^d(Q).
+\]
+
+\medskip
+借助 John--Nirenberg 不等式，我们可以证得：
+
+\medskip
+\noindent\textbf{推论 4.2.2}\textnormal{（原件此处编号误记为 4.1.2）}\quad $\forall\, p$（$1 < p < \infty$），
+\[
+  \|f\|_{*,p} := \sup_Q \left( \frac{1}{|Q|} \int_Q |f(x) - f_Q|^p \dd x \right)^{\frac{1}{p}}
+\]
+是 $\mathrm{BMO}$ 空间上与 $\|\cdot\|_*$ 等价的范数。
+
+\begin{proof}
+只用证 $\|f\|_{*,p} \le C_p \|f\|_*$，反向是显然的。利用 John--Nirenberg 不等式，有\footnote{原件此行简记为 $\int_Q |f(x) - f_Q|^p \dd x = \int_0^\infty p \lambda^{p-1} \e^{-C_2 \lambda / \|f\|_*} \dd\lambda$，略去分布函数表示与常数 $C_1 |Q|$。}
+\[
+  \int_Q |f(x) - f_Q|^p \dd x
+  = \int_0^\infty p \lambda^{p-1} \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\} \dd\lambda
+  \le C_1 |Q| \int_0^\infty p \lambda^{p-1} \e^{-C_2 \lambda / \|f\|_*} \dd\lambda.
+\]
+令 $s = C_2 \lambda / \|f\|_*$，则
+\begin{align*}
+  \frac{1}{|Q|} \int_Q |f(x) - f_Q|^p \dd x
+  &\le C_1 p \left(\frac{\|f\|_*}{C_2}\right)^p \int_0^\infty s^{p-1} \e^{-s} \dd s \\
+  &= C_1 p \cdot C_2^{-p} \cdot \Gamma(p) \|f\|_*^p. \qedhere
+\end{align*}
+\end{proof}
+
+于是，利用 $\e^x$ 的 Taylor 展开，有：
+
+\medskip
+\noindent\textbf{推论 4.2.3}\quad 给定 $f \in \mathrm{BMO}$，则 $\exists\, \lambda > 0$，使得 $\forall$ 方体 $Q$，
+\[
+  \frac{1}{|Q|} \int_Q \e^{\lambda |f(x) - f_Q|} \dd x < \infty.
+\]
+
+\medskip
+推论 4.2.2 还能给出一个判别准则。
+
+\medskip
+\noindent\textbf{推论 4.2.4}\quad 给定函数 $f$，设 $\exists\, C_1, C_2, K$，使得 $\forall$ 方体 $Q$，$\forall\, \lambda > 0$，
+\[
+  \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\} \le C_1 \e^{-C_2 \lambda / K} \mathcal{L}^d(Q),
+\]
+则 $f \in \mathrm{BMO}$。
+
+\begin{proof}
+只用证 $\forall$ 方体 $Q$，
+\[
+  \frac{1}{|Q|} \int_Q |f - f_Q| \dd x < \infty
+\]
+（且上界与 $Q$ 无关）。而 $\|\cdot\|_*$ 与 $\|\cdot\|_{*,p}$ 等价，所以只用证 $\forall$ 方体 $Q$，
+\[
+  \frac{1}{|Q|} \int_Q |f(x) - f_Q|^p \dd x < \infty,
+\]
+即\footnote{原件此处集合笔误写作 $\{x \in \R^d \mid |f(x) - f_Q| > \lambda\}$。}
+\begin{align*}
+  &\frac{1}{|Q|} \int_0^\infty p \lambda^{p-1} \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\} \dd\lambda \\*
+  &\qquad \le \frac{1}{\cancel{|Q|}} \int_0^\infty C_1 p \lambda^{p-1} \e^{-C_2 \lambda / K} \cancel{\mathcal{L}^d(Q)} \dd\lambda < \infty. \qedhere
+\end{align*}
+\end{proof}
+
+下面来证明 John--Nirenberg 不等式，其方法是不断地对“坏区域”作 Calder\'{o}n--Zygmund 分解，不断地“局部常值化”，来估计 $|f(x) - f_Q|$ 的大小。
+
+\begin{proof}[定理 4.2.4 的证明]
+不妨设 $\|f\|_* = 1$，则
+\[
+  \frac{1}{|Q|} \int_Q |f(x) - f_Q| \dd x \le 1
+\]
+对 $\forall$ 方体 $Q$ 成立。
+
+对 $f - f_Q$ 作水平为 $2$ 的 C--Z 分解。注意，与 $L^1$ 函数的 C--Z 分解略有不同的是：分割区域仅是对方体 $Q$ 进行二进分割，以 $\frac{1}{|Q|} \int_Q |f - f_Q| \dd x \le 1$ 替代了 $f \in L^1$。
+
+此时，我们可以得到一列二进方体 $\{Q_{1,j}\}$，使得
+\[
+  \begin{cases}
+    2 < \dfrac{1}{|Q_{1,j}|} \displaystyle\int_{Q_{1,j}} |f(x) - f_Q| \dd x \le 2^{d+1}, \\[10pt]
+    |f(x) - f_Q| \le 2, \qquad x \notin \bigcup\limits_j Q_{1,j}.
+  \end{cases}
+\]
+特别地，
+\[
+  \begin{cases}
+    \displaystyle\sum_j |Q_{1,j}| \le \frac{1}{2} \int_Q |f(x) - f_Q| \dd x \le \frac{1}{2} \mathcal{L}^d(Q), \\[10pt]
+    |f_{Q_{1,j}} - f_Q| = \left|\dfrac{1}{|Q_{1,j}|} \displaystyle\int_{Q_{1,j}} \big(f(x) - f_Q\big) \dd x\right| \le 2^{d+1}.
+  \end{cases}
+\]
+在每个 $Q_{1,j}$ 上，再对 $f - f_{Q_{1,j}}$ 作水平为 $2$ 的 C--Z 分解，$\Rightarrow$ 得到一列方体 $\{Q_{1;j,k}\}$ 满足：
+\[
+  \begin{cases}
+    |f_{Q_{1;j,k}} - f_{Q_{1,j}}| \le 2^{d+1}, \\[4pt]
+    |f(x) - f_{Q_{1,j}}| \le 2, \qquad \text{若 } x \in Q_{1,j} \setminus \bigcup\limits_k Q_{1;j,k}, \\[6pt]
+    \displaystyle\sum_k |Q_{1;j,k}| \le \frac{1}{2} |Q_{1,j}|.
+  \end{cases}
+\]
+
+把对应于 $Q_{1,j}$ 的方体 $Q_{1;j,k}$ 重新编号为 $Q_{2,j}$，则有
+\[
+  \sum_j |Q_{2,j}| \le \frac{1}{4} |Q|.
+\]
+对 $\forall\, x \notin \bigcup_j Q_{2,j}$（若 $x \in Q_{1,j} \setminus \bigcup_k Q_{1;j,k}$），有
+\begin{align*}
+  |f(x) - f_Q|
+  &\le |f(x) - f_{Q_{1,j}}| + |f_{Q_{1,j}} - f_Q| \\
+  &\le 2 + 2^{d+1} \le 2^{d+2}.
+\end{align*}
+不断地重复以上过程，对 $\forall\, N$，可得一列不交方体 $\{Q_{N,j}\}$，使得
+\[
+  \begin{cases}
+    |f(x) - f_Q| \le N \cdot 2^{d+1}, \qquad \text{若 } x \notin \bigcup\limits_j Q_{N,j}, \\[6pt]
+    \displaystyle\sum_j |Q_{N,j}| \le \frac{|Q|}{2^N}.
+  \end{cases}
+\]
+下面固定 $\lambda > 0$。设 $\lambda \ge 2^{d+1}$，取正整数 $N$ 满足 $N \cdot 2^{d+1} \le \lambda < (N+1) \cdot 2^{d+1}$，则
+\begin{align*}
+  \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\}
+  &\le \sum_j |Q_{N,j}| \\*
+  &\le \frac{|Q|}{2^N} = \e^{-N \log 2} |Q| \\*
+  &\le \e^{-C_2 \lambda} |Q|,
+\end{align*}
+其中 $C_2 = \dfrac{\log 2}{2^{d+2}}$。
+
+若 $\lambda < 2^{d+1}$，则 $C_2 \lambda < \log \sqrt{2}$，从而
+\begin{align*}
+  \mathcal{L}^d\{x \in Q \mid |f(x) - f_Q| > \lambda\}
+  &\le |Q| \\
+  &\le \e^{\log\sqrt{2} - C_2 \lambda} |Q| \\
+  &= \sqrt{2}\, \e^{-C_2 \lambda} |Q|.
+\end{align*}
+$\therefore$ 取 $C_1 = \sqrt{2}$ 即可。
+\end{proof}
+
+\section*{\S 4.3\quad BMO 空间的交换子刻画}
+
+设 $T$ 为 C--Z 奇异积分算子，对一个 $b \in L^1_{\mathrm{loc}}(\R^d)$，设 $M_b f(x) = b(x) f(x)$，令 $[b, T] = M_b T - T M_b$。若 $Tf = K * f$，则 $\forall\, f \in C_c^\infty$，
+\[
+  [b, T]f(x) = \int_{\R^d} \big(b(x) - b(y)\big) K(x - y) f(y) \dd y, \qquad \forall\, x \notin \operatorname{Spt}(f).
+\]
+显见，若 $b \in L^\infty$，则 $[b, T]: L^p \to L^p$ 有界（$1 < p < \infty$）。此时，$M_b T$、$T M_b$ 也有界，所以我们可以猜测 $[b, T]$ 也 $L^p \to L^p$ 有界。但由于 $T$ 有 cancellation 条件，我们对 $b$ 的要求可以放宽。
+
+1976 年 Coifman、Rochberg、Weiss 证明了如下结果，并于 1978 年由 S. Janson 完善：
+
+\medskip
+\noindent\textbf{定理 4.3.1}\quad $[b, T]: L^p \to L^p$ 有界（$1 < p < \infty$）$\Longleftrightarrow b \in \mathrm{BMO}$。
+
+\medskip
+我们只证 $\Longleftarrow$。
+
+\begin{proof}
+不妨设 $\|b\|_* \le 1$，$A = 1$。固定 $f \in \mathcal{S}(\R^d)$。要证：$\forall\, 1 < r < \infty$，
+\begin{equation*}
+  M^\#\big([T, b]f\big) \le C_{r,d}\big(M_r(Tf) + M_r(f)\big), \tag{$*$}
+\end{equation*}
+其中
+\[
+  M_r(f)(x) = \sup_{Q \ni x} \left(\fint_Q |f|^r \dd y\right)^{\frac{1}{r}},
+\]
+且 $M_r: L^p \to L^p$ 有界（$1 < r < p < \infty$）。
+
+$\therefore$ 若 $(*)$ 成立，则 $\|M^\#([T, b]f)\|_p \lesssim_{d,p} \|f\|_p$。再由 $\|M_d f\|_p \lesssim_{p,d} \|M^\# f\|_p$，便有 $\forall\, f \in \mathcal{S}(\R^d)$，
+\[
+  \|[T, b]f\|_p \lesssim \|f\|_p.
+\]
+
+为证 $(*)$，我们任固定一个方体 $Q$，并不妨设 $Q$ 的中心为 $0$。记
+\[
+  Q^* := 2\sqrt{d}\,Q,
+\]
+则
+\begin{align*}
+  [T, b]f &= T\big((b - b_{Q^*}) f_1\big) + T\big((b - b_{Q^*}) f_2\big) - (b - b_{Q^*}) Tf \\*
+          &=: g_1 + g_2 + g_3,
+\end{align*}
+其中 $f_1 = \chi_{Q^*} f$，$f_2 = f - f_1$。
+
+那么\footnote{原件在下列三项的局部推导中将 $b_{Q^*}$ 简记为 $b_Q$，并隐含按伸缩不变性归一化 $|Q| = 1$（从而第 3 项由核的光滑性直接得到 $2^{-\ell(d+\delta)}$）；第 3 项末行 $(\ell + 1)$ 在原件中简记为 $\ell$。}：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item $\begin{aligned}[t]
+    \fint_Q |g_3(x)| \dd x
+    &\le \left(\fint_Q |b - b_{Q^*}|^{r'} \dd x\right)^{\frac{1}{r'}} \left(\fint_Q |Tf|^r \dd x\right)^{\frac{1}{r}} \\
+    &\le C \inf_Q M_r(Tf).
+  \end{aligned}$
+
+  \item $\forall\, 1 < s < r$，由 $T: L^s \to L^s$ 有界，
+  \begin{align*}
+    \fint_Q |g_1(x)| \dd x
+    &\le \left(\fint_Q |g_1(x)|^s \dd x\right)^{\frac{1}{s}} \\
+    &\le C \left(\fint_{Q^*} |b - b_{Q^*}|^s |f(x)|^s \dd x\right)^{\frac{1}{s}} \\
+    &\le C \inf_Q M_r f.
+  \end{align*}
+
+  \item 令 $a_Q = T\big((b - b_{Q^*}) f_2\big)(0)$，则
+  \begin{align*}
+    \fint_Q |g_2(x) - a_Q| \dd x
+    &\le C \fint_Q \int_{(Q^*)^c} |K(x - y) - K(0 - y)|\, |b(y) - b_{Q^*}|\, |f(y)| \dd y \dd x \\
+    &\le C \sum_{\ell \ge 0} \int_{2^{\ell+1} Q^* \setminus 2^\ell Q^*} 2^{-\ell(d+\delta)} |b(y) - b_{Q^*}|\, |f(y)| \dd y \\
+    &\le C \sum_{\ell \ge 0} 2^{-\ell \delta} \left(\fint_{2^{\ell+1} Q^*} |b(y) - b_{Q^*}|^{r'} \dd y\right)^{\frac{1}{r'}} \left(\fint_{2^{\ell+1} Q^*} |f(y)|^r \dd y\right)^{\frac{1}{r}} \\
+    &\le C \sum_{\ell \ge 0} (\ell + 1) \cdot 2^{-\ell \delta} \inf_Q M_r f \le C \inf_Q M_r f. \qedhere
+  \end{align*}
+\end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,1420 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 5 讲　Littlewood–Paley 理论与几乎正交性}
+
+\setcounter{section}{4}
+\section{Littlewood--Paley 理论与几乎正交性}
+\subsection{Mikhlin--H\"ormander 乘子定理}
+
+在 \S 3 中，我们研究了卷积型奇异积分 $Tf = K * f$ 的 $L^p$ 有界性。而利用“Fourier 变换将卷积变成乘积”这个性质，我们又可以将 $Tf$ 视作 $Tf = (m\hat{f})^\vee$，其中 $\check{m} = K$。从而我们研究的对象变成了
+\[
+  T_m f(x) = \int_{\R^d} \e^{2\pi\ii x\cdot\xi} m(\xi)\hat{f}(\xi)\dd\xi
+\]
+这样的算子。
+
+设 $m : \R^d \to \C$ 有界，则由 Plancherel 知 $\|T_m\|_{2\to 2} \le \|m\|_\infty$。设 $K = \check{m} \in \mathcal{S}'$，则 $T_m : L^1$ 有界 $\iff K \in L^1$，$\|T_m\|_{1\to 1} \le \|K\|_1$。当然，很多时候，积分核未必 $L^1$（例如 Hilbert 变换）；因此，我们需要给出对乘子 $m$ 更弱的要求，使尽可能多的乘子 $m$ 满足 $T_m$ $L^p$ 有界，$1 < p < \infty$。
+
+在此之前，我们先要引入 Littlewood--Paley 分解，这是用于“频率局部化”。
+
+\begin{lemma}[Lem 5.1.1]\label{lem:ha05-5.1.1}
+$\exists\,\psi \in C_c^\infty(\R^d)$，\textnormal{s.t.}
+\[
+  \begin{cases}
+    \operatorname{Spt}(\psi) \subseteq \R^d \setminus \{0\}, \\[6pt]
+    \displaystyle\sum_{j=-\infty}^{+\infty} \psi\!\left(\frac{x}{2^j}\right) = 1, \qquad \forall x \neq 0,
+  \end{cases}
+\]
+且 $\forall x \neq 0$，至多只有 $2$ 个 $j \in \Z$ 使 $\psi\!\left(\frac{x}{2^j}\right) \neq 0$。进一步地，$\psi$ 可以是径向、非负函数。
+\end{lemma}
+
+\begin{proof}
+令 $\chi \in C_c^\infty(\R^d)$，
+\[
+  \chi(x) =
+  \begin{cases}
+    1, & \forall |x| \le 1, \\
+    0, & |x| \ge 2.
+  \end{cases}
+\]
+令 $\psi(x) = \chi(x) - \chi(2x)$，则 $\forall N$，
+\[
+  \sum_{j=-N}^{N} \psi(2^{-j} x) = \chi(2^{-N} x) - \chi(2^{N+1} x).
+\]
+对 $x \neq 0$，取 $N$ 充分大，使 $\chi(2^{-N} x) = 1$，$\chi(2^{N+1} x) = 0$。
+\end{proof}
+
+我们可以画个图来了解：
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 坐标轴
+  \draw[->] (-3.1, 0) -- (7.1, 0) node[right] {$x$};
+  \draw[->] (0, -0.25) -- (0, 2.75);
+
+  % 刻度与标签
+  \node[below left] at (0, 0) {$0$};
+  \draw (-0.08, 1.7) -- (0.08, 1.7);
+  \node[above left, inner sep=2pt] at (0, 1.7) {$1$};
+
+  \foreach \x/\lbl in {0.65/{\tfrac{1}{2}}, 1.3/{1}, 2.6/{2}, 4.3/{4}, 6.3/{8}} {
+    \draw (\x, -0.07) -- (\x, 0.07);
+    \node[below] at (\x, -0.08) {$\lbl$};
+  }
+  \foreach \x in {-0.65, -1.3, -2.4} {
+    \draw (\x, -0.06) -- (\x, 0.06);
+  }
+
+  % \chi(2x): 支于 [-1,1]，在 [-1/2, 1/2] 上为 1
+  \draw[teal!75!black, thick]
+    (-1.3, 0) .. controls (-1.01, 0) and (-0.94, 1.7) .. (-0.65, 1.7)
+    -- (0.65, 1.7)
+    .. controls (0.94, 1.7) and (1.01, 0) .. (1.3, 0);
+
+  % \chi(x): 支于 [-2,2]，在 [-1, 1] 上为 1
+  \draw[black!75, densely dashed, thick]
+    (-2.4, 0) .. controls (-1.90, 0) and (-1.80, 1.7) .. (-1.3, 1.7)
+    -- (1.3, 1.7)
+    .. controls (1.88, 1.7) and (2.02, 0) .. (2.6, 0);
+
+  % \psi(x) = \chi(x) - \chi(2x): 支于 [1/2, 2]，在 1 处取 1
+  \draw[blue!75!black, very thick]
+    (0.65, 0) .. controls (0.94, 0) and (1.01, 1.7) .. (1.3, 1.7)
+    .. controls (1.88, 1.7) and (2.02, 0) .. (2.6, 0);
+
+  % \psi(x/2): 支于 [1, 4]，在 2 处取 1
+  \draw[red!75!black, thick]
+    (1.3, 0) .. controls (1.88, 0) and (2.02, 1.7) .. (2.6, 1.7)
+    .. controls (3.36, 1.7) and (3.54, 0) .. (4.3, 0);
+
+  % \psi(x/4): 支于 [2, 8]，在 4 处取 1
+  \draw[violet!75!black, thick]
+    (2.6, 0) .. controls (3.36, 0) and (3.54, 1.7) .. (4.3, 1.7)
+    .. controls (5.20, 1.7) and (5.40, 0) .. (6.3, 0);
+
+  % 曲线标注与引导箭头
+  \node[black!85] (labChi) at (0.85, 2.50) {$\chi(x)$};
+  \draw[->, black!75] (labChi.south) -- (0.95, 1.75);
+
+  \node[teal!75!black] (labChi2) at (1.02, -1.00) {$\chi(2x)$};
+  \draw[->, teal!75!black] (labChi2.north) -- (1.10, 0.36);
+
+  \node[blue!75!black] (labPsi1) at (2.35, 2.55) {$\psi(x)$};
+  \draw[->, blue!75!black] (labPsi1.south west) -- (1.62, 1.48);
+
+  \node[red!75!black] (labPsi2) at (4.15, 2.55) {$\psi\!\left(\tfrac{x}{2}\right)$};
+  \draw[->, red!75!black] (labPsi2.south west) -- (3.12, 1.48);
+
+  \node[violet!75!black] (labPsi4) at (6.10, 2.40) {$\psi\!\left(\tfrac{x}{4}\right)$};
+  \draw[->, violet!75!black] (labPsi4.south west) -- (5.12, 1.18);
+\end{tikzpicture}
+\end{center}
+
+$\psi(2^{-j} x)$ 相当于把 $x$ 限制在 $2^j$ 附近（支于 $2^{j-1} \le |x| \le 2^{j+1}$）。在实际应用中，$x$ 往往取成频率变量 $\xi$，
+\[
+  P_j f := \left(\psi\!\left(\frac{\xi}{2^j}\right)\hat{f}(\xi)\right)^\vee
+\]
+即为对 $f$ 的“频率局部化”。
+
+下面我们将叙述并证明 Mikhlin 乘子定理。
+
+\begin{theorem}[Thm 5.1.1，Mikhlin]\label{thm:ha05-5.1.1}
+设 $m : \R^d \setminus \{0\} \to \C$ 满足：对任何长度 $\le d+2$ 的多重指标 $\gamma$，
+\[
+  |\partial^\gamma m(\xi)| \le B |\xi|^{-|\gamma|}, \qquad \forall \xi \neq 0,
+\]
+则 $\forall\, 1 < p < \infty$，$\exists\, C = C(d,p) > 0$，\textnormal{s.t.}
+\[
+  \|(m\hat{f})^\vee\|_p \le C B \|f\|_p, \qquad \forall f \in \mathcal{S}.
+\]
+\end{theorem}
+
+\begin{proof}
+设 $\psi$ 如引理~\ref{lem:ha05-5.1.1}（Lem 5.1.1）中所述。令
+\[
+  m_j(\xi) := \psi\!\left(\frac{\xi}{2^j}\right) m(\xi), \qquad K_j(x) = \check{m}_j(x),
+\]
+再令 $K(x) = \sum_{j=-N}^{N} K_j(x)$。
+
+\noindent\textbf{Claim：}
+\[
+  |K(x)| \le \frac{CB}{|x|^d}, \qquad |\nabla K(x)| \le \frac{CB}{|x|^{d+1}}.
+\]
+若 Claim 成立，则 $K$ 是 Calder\'on--Zygmund 核。由 $C, B$ 与 $N$ 无关，令 $N \to \infty$；又 $\|m\|_\infty \le B$，故 $\|(m\hat{f})^\vee\|_2 \le B \|f\|_2$，从而\footnote{此处 $\lesssim_{p,d}$ 中的隐含常数亦线性依赖于 $B$，即 $\|(m\hat{f})^\vee\|_p \lesssim_{p,d} B\|f\|_p$。}
+\[
+  \|(m\hat{f})^\vee\|_p \lesssim_{p,d} \|f\|_p, \qquad \forall f \in \mathcal{S},\ 1 < p < \infty.
+\]
+
+\noindent\textbf{Claim 的证明：}只证第一条。由于 $|\partial^\gamma m(\xi)| \le B |\xi|^{-|\gamma|}$，知
+\begin{align*}
+  |\partial^\gamma m_j(\xi)| &\le C B \cdot 2^{-j|\gamma|} \\
+  \implies \|\partial^\gamma m_j\|_1 &\lesssim C B \cdot 2^{-j|\gamma|} \cdot \underbrace{2^{jd}}_{\substack{\text{半径 } 2^j \text{ 的} \\ \text{annulus 的测度}}}, \qquad \forall |\gamma| \le d+2.
+\end{align*}
+
+所以，$\|x^\gamma \check{m}_j(x)\|_\infty \le C B \cdot 2^{j(d-|\gamma|)}$。而 $|x|^k \lesssim_{k,d} \sum_{|\gamma|=k} |x^\gamma|$，故
+\[
+  |\check{m}_j(x)| \le C B \cdot 2^{j(d-k)} |x|^{-k}, \qquad \forall\, 0 \le k \le d+2,\ \forall j \in \Z,\ \forall x \in \R^d \setminus \{0\}.
+\]
+从而
+\begin{align*}
+  |K(x)| &\le \sum_j |\check{m}_j(x)| \\
+  &= \sum_{2^j \le |x|^{-1}} |\check{m}_j(x)| + \sum_{2^j > |x|^{-1}} |\check{m}_j(x)| \\
+  &\le \underbrace{C B \sum_{2^j \le |x|^{-1}} 2^{jd}}_{\text{取 } k=0} + \underbrace{C B \sum_{2^j > |x|^{-1}} 2^{jd} (2^j |x|)^{-d-2}}_{\text{取 } k=d+2} \\
+  &\le C B |x|^{-d}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}
+Mikhlin 乘子定理对 $m$ 导数的要求可以减弱为：
+\[
+  \sup_{R > 0} R^{2|\alpha|} \fint_{R < |\xi| < 2R} |\partial_\xi^\alpha m(\xi)|^2 \dd\xi \le A^2 < \infty, \qquad \forall |\alpha| \le k,
+\]
+其中 $k = \left\lceil \frac{d}{2} \right\rceil$，该条件称作 H\"ormander 条件\footnote{严格来说，H\"ormander 条件要求 $k = \lfloor d/2 \rfloor + 1$（即严格大于 $d/2$ 的最小整数；当 $d$ 为偶数时需取 $d/2 + 1$）。}。
+\end{remark}
+
+\noindent\textbf{Recall（Riesz 变换）：}
+\[
+  \widehat{\frac{\partial^2 u}{\partial x_i \partial x_j}}(\xi) = \frac{\xi_i \xi_j}{|\xi|^2}\widehat{\Delta u}(\xi).
+\]
+乘子 $\dfrac{\xi_i \xi_j}{|\xi|^2}$ 满足定理~\ref{thm:ha05-5.1.1}（Thm 5.1.1）条件，从而
+\[
+  \sup_{i,j} \|\partial_i \partial_j u\|_p \lesssim_{p,d} \|\Delta u\|_p
+\]
+可直接由 Mikhlin 乘子定理导出。同时，此例也说明：Mikhlin 乘子定理在 $p = 1$ 和 $\infty$ 都不对。
+
+\begin{remark}
+Mikhlin 乘子定理要求 $f \in \mathcal{S}(\R^d)$，此时必有 $m\hat{f} \in \mathcal{S}'$，从而 $(m\hat{f})^\vee \in \mathcal{S}'$。现在想问：$(m\hat{f})^\vee$ 是否对 $f \in L^p(\R^d)$ 有意义（至少是缓增分布）？
+\begin{itemize}
+  \item 若 $1 \le p \le 2$，则 $\hat{f} \in L^{p'}$（Hausdorff--Young）$\implies m\hat{f} \in \mathcal{S}' \implies (m\hat{f})^\vee \in \mathcal{S}'$。
+  \item 若 $p > 2$，$(m\hat{f})^\vee$ 一般不是缓增分布。
+\end{itemize}
+\end{remark}
+
+\subsection{Littlewood--Paley 平方函数}
+
+本节来给出 Mikhlin 乘子定理的一个重要应用。设 $\psi$ 如引理~\ref{lem:ha05-5.1.1}（Lem 5.1.1），令
+\[
+  P_j f = (\psi_j \hat{f})^\vee, \qquad \psi_j(\xi) = \psi(2^{-j}\xi).
+\]
+则由 Plancherel 定理知：
+\[
+  c^{-1}\|f\|_2^2 \le \sum_{j \in \Z} \|P_j f\|_2^2 \le \|f\|_2^2, \qquad \forall f \in L^2(\R^d).
+\]
+令 $Sf = \left(\sum_j |P_j f|^2\right)^{1/2}$ 为 $f$ 的 Littlewood--Paley 平方函数。那么上式表明 $\|Sf\|_2 \approx \|f\|_2$。那么对一般的 $p$，是否也有 $\|Sf\|_p \approx_{p,d} \|f\|_p$ 的结论呢？对 $1 < p < \infty$，$f \in \mathcal{S}$，答案是肯定的。
+
+\begin{theorem}[Thm 5.2.1，平方函数定理]\label{thm:ha05-5.2.1}
+对 $1 < p < \infty$，有
+\[
+  \|Sf\|_p \sim_{p,d} \|f\|_p, \qquad \forall f \in \mathcal{S}.
+\]
+\end{theorem}
+
+在证明之前，我们需要证明 Khinchine 不等式，并借此说明为什么能预测到平方函数定理的结论。
+
+\begin{lemma}[Lemma 5.2.1，Khinchine 不等式]\label{lem:ha05-5.2.1}
+对 $1 \le p < \infty$，$\exists\, C = C(p)$，\textnormal{s.t.}
+\[
+  C^{-1}\left(\sum_{j=1}^N |a_j|^2\right)^{p/2} \le \mathbb{E}\left|\sum_{j=1}^N r_j a_j\right|^p \le C\left(\sum_{j=1}^N |a_j|^2\right)^{p/2}
+\]
+对 $\forall N$，$\{a_j\}_1^N \subseteq \C$ 成立。其中 $\{r_j\}$ 为 Rademacher 函数，$r_j(t) = \sgn(\sin(2\pi \cdot 2^j t))$，$0 < t < 1$。
+\end{lemma}
+
+\begin{remark}
+若令 $\Omega = [0,1]$，$\mathbb{P}$ 为 $[0,1]$ 上的 Lebesgue 测度，则 $(\Omega, \mathcal{B}_{[0,1]}, \mathbb{P})$ 为概率空间，$\{r_j(t)\}$ 是一列独立的随机变量，这是因为
+\[
+  \mathbb{P}\{r_{j_1} = \eps_1, \dots, r_{j_n} = \eps_n\} = 2^{-n}, \qquad \eps_i = \pm 1.
+\]
+直观上来看也是能理解的，我们只需注意到，在知道某一个（有限个）$r_j$ 的取值的情况下，不能判断其它任何一个 $r_{j'}$ 的取值。
+\end{remark}
+
+Khinchine 不等式的证明，可参见……
+
+下面来证明 Littlewood--Paley 平方函数定理：
+
+\begin{proof}[定理~\ref{thm:ha05-5.2.1} 的证明]
+设 $\{r_j\}$ 为 Rademacher 函数。令 $m(\xi) = \sum_{j=-N}^N r_j \cdot \psi_j(\xi)$，则
+\begin{align*}
+  |\partial^\gamma m(\xi)| &\le \sum_{j=-N}^N |\partial^\gamma \psi_j(\xi)| \\
+  &= \sum_{j=-N}^N 2^{-j|\gamma|} \left|(\partial^\gamma \psi)\!\left(\frac{\xi}{2^j}\right)\right| \\
+  &\sim \sum_{j=-N}^N |\xi|^{-|\gamma|} \underbrace{\left|(\partial^\gamma \psi)\!\left(\frac{\xi}{2^j}\right)\right|}_{\substack{\text{对每个 fix 的 } \xi\text{，} \\ \text{只有二项不是 } 0}} \\
+  &\lesssim |\xi|^{-|\gamma|}, \qquad \forall \xi \neq 0.
+\end{align*}
+故 $m$ 为 Mikhlin 乘子。从而
+\begin{align*}
+  \int_{\R^d} |Sf(x)|^p \dd x &\lesssim \limsup_{N \to \infty} \mathbb{E} \int_{\R^d} \left|\sum_{j=-N}^N r_j (P_j f)(x)\right|^p \dd x \\
+  &\mathrel{\underset{\mathclap{\text{Mikhlin}}}{\lesssim}} \|f\|_p^p.
+\end{align*}
+
+不等式另一边的证明较为简单：任取 bump 函数 $\tilde{\psi} \in C_c^\infty(\R^d)$，s.t. $\tilde{\psi} = 1$ on $\operatorname{Spt}\psi$，$\operatorname{Spt}\tilde{\psi} \subseteq \R^d \setminus \{0\}$。设 $\tilde{P}_j$ 为 $\tilde{\psi}$ 对应的 Littlewood--Paley 投影，则 $\tilde{P}_j P_j = P_j$。
+
+现在，
+\[
+  \|f\|_p = \sup_{\|g\|_{p'} \le 1} |\langle f, g \rangle|,
+\]
+而 $\forall f, g \in \mathcal{S}$，$1 < p < \infty$，有\footnote{原注笔误将“用上一部分 $\lesssim$”标在倒数第二行的等号处，此处已顺正至最后一步。}
+\begin{align*}
+  |\langle f, g \rangle| &= \left|\sum_j \langle P_j f, \tilde{P}_j g \rangle\right| \\
+  &\le \int_{\R^d} \|P_j f\|_{\ell^2} \cdot \|\tilde{P}_j g\|_{\ell^2} \dd x \\
+  &\le \bigl\|\|P_j f\|_{\ell^2}\bigr\|_{L^p} \bigl\|\|\tilde{P}_j g\|_{\ell^2}\bigr\|_{L^{p'}} \\
+  &= \|Sf\|_p \|\tilde{S}g\|_{p'} \\[6pt]
+  &\mathrel{\overset{\mathclap{\text{用上一部分}}}{\lesssim}} \|Sf\|_p \|g\|_{p'}. \qedhere
+\end{align*}
+\end{proof}
+
+那么显然我们想把定理的结论推广到一般的 $L^p$ 函数上，结论如下：
+
+\begin{corollary}[Cor 5.2.1]\label{cor:ha05-5.2.1}
+\begin{enumerate}[label=(\arabic*)]
+  \item $1 < p < \infty$，则 $\forall f \in L^p(\R^d)$，$Sf \in L^p$，且 $\|Sf\|_p \sim_{p,d} \|f\|_p$。
+  \item 设 $f \in \mathcal{S}'$，且 $Sf \in L^p(\R^d)$ \textnormal{for some} $1 < p < \infty$，则 $f = g + P$，其中 $g \in L^p(\R^d)$，$P$ 为多项式。进一步：$Sf = Sg$，
+  \[
+    \|Sf\|_p \sim_{p,d} \|g\|_p.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 设 $f \in L^p(\R^d)$，则 $\exists\,\{f_n\} \subseteq \mathcal{S}(\R^d)$，$f_n \to f$ in $L^p$。只用证：$Sf_k \to Sf$ in $L^p$。若有此，则在 $\|Sf_k\|_p \sim \|f_k\|_p$ 中令 $k \to \infty$ 即可。事实上，
+\begin{align*}
+  |Sf_k(x) - Sf(x)| &= \Bigl|\|P_j f_k\|_{\ell_j^2} - \|P_j f\|_{\ell_j^2}\Bigr| \\
+  &\le \|P_j(f_k - f)\|_{\ell_j^2} \\
+  &\le S(f_k - f)(x) \\
+  &\le \liminf_{m \to \infty} S(f_k - f_m)(x),
+\end{align*}
+从而
+\begin{align*}
+  \|Sf_k - Sf\|_p &\le \liminf_{m \to \infty} \|S(f_k - f_m)\|_p \\
+  &\le C_{p,d} \liminf_{m \to \infty} \|f_k - f_m\|_p \longrightarrow 0 \quad \text{as } k \to \infty.
+\end{align*}
+
+(2) 只用证：$\forall h \in \mathcal{S}(\R^d)$ with $\operatorname{Spt}(\hat{h}) \subseteq \R^d \setminus \{0\}$，$\langle f, h \rangle = \langle g, h \rangle$ 即可（说明二者差一个支原点分布）。
+
+设 $f \in \mathcal{S}'$，$h$ 如上，则
+\begin{align*}
+  |\langle f, h \rangle| &\le C_p \|Sf\|_p \|\tilde{S}h\|_{p'} \\
+  &\le C_p \|Sf\|_p \|h\|_{p'}.
+\end{align*}
+由 Hahn--Banach 定理，$\exists\, g \in L^p$：$\|g\|_p \lesssim_p \|Sf\|_p$，且
+\[
+  \langle f, \bar{h} \rangle = \langle g, h \rangle, \qquad \forall h \text{ 如上。}
+\]
+从而 $f = g + P$，$Sf = Sg$（$S(P) = 0$，因
+\[
+  \widehat{P_j(P)} = \psi_j(\xi)\underbrace{\sum c_\alpha \partial^\alpha \delta}_{\text{支原点}},
+\]
+与 $\psi_j$ 支【原件此处模糊】\footnote{此处原件因折痕阴影略模糊，按上下文意为“与 $\psi_j$ 支集无交/不相交”，故 $\widehat{P_j(P)} = 0$，从而 $S(P) = 0$。}），进而
+\[
+  \|Sf\|_p = \|Sg\|_p \sim \|g\|_p. \qedhere
+\]
+\end{proof}
+
+\noindent\textbf{注}\quad 在概率论中，我们有如下结论：
+
+\medskip
+\noindent\textbf{命题 5.2.1}\quad 设 $\{X_j\}$ 为可积 r.v.\ 且独立，$\mathbb{E} X_j = 0$，则对 $1 \le p < \infty$，
+\[
+  \left\| \sum_{j=1}^n X_j \right\|_p \sim_p \left\| \left( \sum_{j=1}^n |X_j|^2 \right)^{1/2} \right\|_p.
+\]
+
+在此，我们将 $X_j$ 取作 $P_j f$，$n \to \infty$。那么 $|k - j| > 10$ 时，$P_k f$【原件此处模糊】$P_j f$ 也可视作随机变量。从而，若我们站在命题 5.2.1 的高度来看，在证明中引入概率论是比较自然的。
+
+\medskip
+\noindent\textbf{注}\quad 平方函数定理对 $p = 1$ 和 $\infty$ 都不对，验证留作习题：
+\begin{enumerate}[label=(\arabic*)]
+  \item $p = 1$ 时，不严格地看取 $f = \delta_0$，则 $Sf(x) \approx |x|^{-d} \notin L^1(\R^d)$。但实际操作时应取一族 $L^1$-normalised 的逼近恒等。
+  \item $p = \infty$ 时，用 $p = 1$ 的结果与对偶即可。\hfill$\square$
+\end{enumerate}
+
+\medskip
+\noindent\textbf{注}\quad 设 $1 \le q \le \infty$，$1 \le p \le \infty$。若我们有 $\forall\, f \in \mathcal{S}(\R^d)$，成立不等式：
+\[
+  \bigl\| \|P_j f\|_{\ell^q(\Z)} \bigr\|_{L^p(\R^d)} \approx \|f\|_p,
+\]
+则 $q$ 必为 $2$，这相当于是平方函数定理的逆。
+
+\begin{proof}[证明]
+若 $q < 2$，令 $f_j(x) = \e^{2\pi\ii \cdot \frac{3}{2} \cdot 2^j x} \varphi(x)$，其中 $\varphi \in \mathcal{S}(\R^d)$，$\widehat{\varphi}$ 支于 $\dfrac{11}{8} \le |\xi| \le \dfrac{13}{8}$。取 $f = \displaystyle\sum_{j=3}^N f_j$（$N \ge 3$），则
+\[
+  \widehat{f}_j(\xi) = \widehat{\varphi}\!\left(\xi - \frac{12}{8} \cdot 2^j\right),
+  \quad \text{支于 } \left[\frac{11}{8} + \frac{12}{8} \cdot 2^j,\; \frac{13}{8} + \frac{12}{8} \cdot 2^j\right]
+  \subseteq \left[\frac{9}{8} \cdot 2^j,\; \frac{15}{8} \cdot 2^j\right],\quad \forall\, j \ge 3.
+\]
+故 $\widehat{\psi}\!\left(\dfrac{\xi}{2^j}\right)$ 在 $\operatorname{spt} \widehat{f}_j$ 上 $\equiv 1$（这里 $\psi \in C^\infty$，$\widehat{\psi}$ 支于 $\left[\dfrac{7}{8},\, \dfrac{17}{8}\right]$）。从而 $P_j f_j = f_j$（$\forall\, j \ge 3$），于是
+\begin{align*}
+  \left\| \sum_{j=3}^N f_j \right\|_p
+  &= \left\| \sum_{j=3}^N P_j f_j \right\|_p
+  \lesssim_p \left\| \left( \sum_{j=3}^N |f_j|^2 \right)^{1/2} \right\|_p \\
+  &\lesssim_p \|\varphi\|_p \cdot (N - 2)^{1/2}.
+\end{align*}
+
+但左边同样可算得 $= \|\varphi\|_{L^p} (N - 2)^{1/q}$。\footnote{原件此处笔误写作 $\|\varphi\|_{L^q}$。}因 $q < 2$，令 $N \to \infty$ 会有矛盾！
+
+若 $2 < q < \infty$，我们证明 $\|g\|_{L^p} \lesssim_{p,q} \bigl\| \|P_j g\|_{\ell^q} \bigr\|_{L^p}$ 不成立。反证：若成立，则考虑对偶范数\footnote{下式第四行原件笔误写作 $P_j P_{j+\ell}(h_j)$，由上行展开 $\sum_{k \in \Z} P_k h_k$ 仅 $k = j + \ell$（$\ell \in \{-1, 0, 1\}$）项与 $P_j$ 支集相交，应为 $P_j P_{j+\ell}(h_{j+\ell})$。}：
+\begin{align*}
+  \bigl\| \|P_j g\|_{\ell^{q'}} \bigr\|_{L^{p'}}
+  &= \sup_{\|\|h_j\|_{\ell^q}\|_{L^p} \le 1} \left| \int_{\R^d} \sum_{j \in \Z} P_j g \, \overline{h_j} \dd x \right| \\
+  &\le \|g\|_{L^{p'}} \sup_{\|\|h_j\|_{\ell^q}\|_{L^p} \le 1} \left\| \sum_{j \in \Z} \overline{P_j h_j} \right\|_{L^p} \\
+  &\lesssim_{p,q} \|g\|_{L^{p'}} \sup_{\|\|h_j\|_{\ell^q}\|_{L^p} \le 1} \left\| \left( \sum_{j \in \Z} \left| P_j \left( \sum_{k \in \Z} P_k h_k \right) \right|^q \right)^{1/q} \right\|_{L^p} \\
+  &\lesssim \|g\|_{L^{p'}} \sup_{\|\|h_j\|_{\ell^q}\|_{L^p} \le 1} \sum_{\ell = -1}^{1} \left\| \left( \sum_{j \in \Z} \bigl| P_j P_{j+\ell}(h_{j+\ell}) \bigr|^q \right)^{1/q} \right\|_p \\
+  &\lesssim \|g\|_{p'} \sup_{\|\|h_j\|_{\ell^q}\|_{L^p} \le 1} \left\| \left( \sum_{j \in \Z} |h_j|^q \right)^{1/q} \right\|_p \\
+  &\lesssim \|g\|_{p'}.
+\end{align*}
+但 $q' < 2$，矛盾！\footnote{原件此处笔误写作 $p' < 2$，由 $2 < q < \infty$ 应为 $q' < 2$，与前文 $q < 2$ 情形的结论矛盾。}
+\end{proof}
+
+\medskip
+\noindent\textbf{注}\quad \textbf{回顾（Recall）：}熟知结论，若 $\{f_j\}$ 是一列 Fourier 支集不交的函数，则
+\[
+  \left\| \sum_j f_j \right\|_2^2 = \sum_j \|f_j\|_2^2,
+\]
+但 $p \neq 2$ 时，$\left\| \sum_j f_j \right\|_p \sim \sum_j \|f_j\|_p$ 未必成立，这便说明 $L^p$ 空间缺乏正交性，而平方函数作出了弥补。
+
+\medskip
+\noindent\textbf{习题}\quad $\left\| \sum_j f_j \right\|_p^p \sim_p \sum_j \|f_j\|_p^p$ 不成立。
+
+\medskip
+\noindent\textbf{参考（Ref）：}Grafakos。\hfill$\square$
+
+\subsection*{\S 5.3\quad 函数空间的 Littlewood--Paley 刻画}
+
+\subsubsection*{1.\quad H\"older 空间}
+
+在 \S 3 中，我们曾经证明过强 Calder\'on--Zygmund 奇异积分的 $C^\alpha$ 有界性，现在，我们可以借用 $C^\alpha$ 的 Littlewood--Paley 刻画来去掉 $|\nabla K(x)| \lesssim |x|^{-d-1}$ 这样的条件。
+
+\medskip
+\noindent\textbf{引理 5.3.1}\quad 设 $|f| \le 1$，$0 < \alpha < 1$，则
+\[
+  f \in C^\alpha(\R^d) \iff \sup_{j \in \Z} 2^{j\alpha} \|P_j f\|_{L^\infty} \le A,
+\]
+并且，使上式成立的最小的 $A \sim [f]_{C^\alpha}$。
+
+\begin{proof}[证明]
+令 $\varphi_j(x) = \check{\psi}_j(x) = 2^{jd} \check{\psi}(2^j x)$，则 $\|\varphi_j\|_1 = \|\check{\psi}\|_1$（$\forall\, j$）。又因 $\psi$ 是径向、偶函数，故 $\forall$ 多重指标 $\gamma$，$\displaystyle\int_{\R^d} \varphi_j(x) x^\gamma \dd x = 0$。
+
+\noindent($\Rightarrow$) 若 $f \in C^\alpha(\R^d)$，则
+\begin{align*}
+  |P_j f(x)|
+  &\le \int_{\R^d} |f(x - y) - f(x)| \, |\varphi_j(y)| \dd y \\
+  &\le \int_{\R^d} [f]_{C^\alpha} \cdot |y|^\alpha \cdot |\varphi_j(y)| \dd y \\
+  &= \int_{\R^d} [f]_{C^\alpha} |y|^\alpha \cdot 2^{jd} |\check{\psi}(2^j y)| \dd y \\
+  &\overset{\eta = 2^j y}{=} [f]_{C^\alpha} \cdot \int_{\R^d} 2^{-j\alpha} |\eta|^\alpha |\check{\psi}(\eta)| \dd\eta.
+\end{align*}
+从而\footnote{原件下式积分微元笔误写作 $\dd y$，应为 $\dd\eta$。}
+\[
+  2^{j\alpha} |P_j f(x)|
+  \lesssim [f]_{C^\alpha} \cdot \int_{\R^d} |\eta|^\alpha |\check{\psi}(\eta)| \dd\eta
+  \lesssim [f]_{C^\alpha}.
+\]
+
+\noindent($\Leftarrow$) 反之，令 $g_\ell(x) = \displaystyle\sum_{-\ell \le j \le \ell} (P_j f)(x)$，$\forall\, \ell \ge 0$。
+
+\noindent\textbf{Claim：}$\displaystyle\sup_\ell |g_\ell(x - y) - g_\ell(x)| \lesssim_\alpha A |y|^\alpha$。
+
+若 Claim 成立，则 $\{g_\ell(x) - g_\ell(0)\}$ 在任意 $C^\alpha(K)$ 中是一致有界集，其中 $K \subset\subset \R^d$。又由 Claim 可知其等度连续。由 Ascoli--Arzel\`a 引理知：存在子列使得 $g_\ell - g_\ell(0) \rightrightarrows g$ 在任何紧集上成立，for some $g \in C^\alpha$ with $[g]_{C^\alpha} \le C A$。
+
+现在还要证 $f$ 有同样的性质。由于 $g_\ell - g_\ell(0) \to g$ in $\mathcal{S}'$，作 Fourier 变换：
+\[
+  \widehat{g}_\ell - \delta_0 g_\ell(0) \to \widehat{g} \quad \text{in } \mathcal{S}' \qquad (\text{因}\ \widehat{1} = \delta),
+\]
+\[
+  \implies \sum_{-\ell \le j \le \ell} \psi(2^{-j}\xi) \widehat{f}(\xi) - \delta_0 g_\ell(0) \to \widehat{g} \quad \text{in } \mathcal{S}'.
+\]
+所以，若 $h \in \mathcal{S}$，$\operatorname{spt} h \subseteq \R^d \setminus \{0\}$，则 $\langle \widehat{f} - \widehat{g},\, h \rangle = 0$。从而
+\begin{align*}
+  \widehat{f} &= \widehat{g} + \sum_{|\alpha| \le M} a_\alpha \partial^\alpha \delta_0, \\
+  f &= g + \sum_{|\alpha| \le M} \widetilde{a}_\alpha x^\alpha.
+\end{align*}
+由于 $g(0) = 0$，
+\[
+  |(f - g)(x)| \le \|f\|_\infty + |g(x) - g(0)| \le 1 + C A |x|^\alpha.
+\]
+因为 $\alpha < 1$，故 $f - g$ 只能为 $\mathrm{const}$。
+
+此时，我们还剩下 Claim 没证\footnote{下式第一行第二项求和上限原件笔误写作 $2^{-\ell}$，由 $g_\ell = \sum_{-\ell \le j \le \ell} P_j f$ 应为 $2^\ell$。}：固定 $y \neq 0$，
+\begin{align*}
+  |g_\ell(x - y) - g_\ell(x)|
+  &\le \sum_{2^{-\ell} \le 2^j \le |y|^{-1}} |P_j f(x - y) - P_j f(x)|
+     + \sum_{|y|^{-1} < 2^j \le 2^\ell} 2 \|P_j f\|_{L^\infty} \\
+  &\le \sum_{2^{-\ell} \le 2^j \le |y|^{-1}} \underbrace{\|\nabla P_j f\|_{L^\infty}}_{\lesssim 2^j \|P_j f\|_{L^\infty}} |y|
+     + \sum_{|y|^{-1} < 2^j} 2 \cdot A \cdot 2^{-j\alpha} \\
+  &\lesssim \sum_{2^j \le |y|^{-1}} \|P_j f\|_{L^\infty} 2^j \cdot |y|
+     + \sum_{|y|^{-1} < 2^j} 2 A \cdot 2^{-j\alpha} \\
+  &\lesssim C A |y|^\alpha \qquad (\text{uniformly in } \ell \ge 1). \qedhere
+\end{align*}
+\end{proof}
+
+接下来我们介绍关键性的引理：
+
+\medskip
+\noindent\textbf{引理 5.3.2}\quad 设 $K$ 为 C--Z kernel，$\forall\, \eta \in \mathcal{S}(\R^d)$ 且 $\displaystyle\int \eta(x) \dd x = 0$，必有 $\|T\eta\|_1 \le C B$，$C$ 依赖于 $\eta$。
+
+先承认上述引理，此时我们可以证明 C--Z 在 $C^\alpha$ 中的有界性。
+
+\medskip
+\noindent\textbf{定理 5.3.1}\quad 设 $K$ 是 Calder\'on--Zygmund 核，$0 < \alpha < 1$。则 $\forall\, f \in L^2 \cap C^\alpha(\R^d)$，$Tf \in C^\alpha(\R^d)$，且
+\[
+  [Tf]_{C^\alpha} \le C_\alpha B [f]_\alpha, \qquad \text{with } C_\alpha = C(\alpha, d).
+\]
+
+\begin{proof}[证明]
+\noindent\textbf{Claim：}$\|Tf\|_{L^\infty} \le C B \bigl([f]_{C^\alpha} + \|f\|_{L^2}\bigr)$。
+
+承认 Claim 成立，那么我们只用证：
+\[
+  \sup_j 2^{j\alpha} \|P_j Tf\|_{L^\infty} \le C B [f]_{C^\alpha},
+\]
+因为这给出的是 $[Tf]_{C^\alpha}$ 的估计。
+
+设 $\widetilde{\psi} \in C_c^\infty(\R^d \setminus \{0\})$，$\widetilde{\psi} = 1$ on $\operatorname{spt} \psi$。设 $\widetilde{P}_j$ 为 $\widetilde{\psi}$ 对应的第 $j$ 个 Littlewood--Paley 投影，则 $\widetilde{\psi}_j \psi_j = \psi_j$，$\widetilde{P}_j P_j = P_j$。
+
+因此：
+\begin{align*}
+  \|P_j Tf\|_{L^\infty}
+  &= \|\widetilde{P}_j P_j Tf\|_{L^\infty}
+   = \|\widetilde{P}_j T(P_j f)\|_{L^\infty} \\
+  &\le \|\widetilde{P}_j T\|_{L^\infty \to L^\infty} \|P_j f\|_{L^\infty} \\
+  &\le \|\widetilde{P}_j T\|_{L^\infty \to L^\infty} \cdot 2^{-j\alpha} C [f]_\alpha.
+\end{align*}
+下证：$\displaystyle\sup_j \|\widetilde{P}_j T\|_{L^\infty \to L^\infty} \le C B$。
+
+$\widetilde{P}_j T$ 对应的积分核应为
+\[
+  \left( \widetilde{\psi}\!\left(\frac{\xi}{2^j}\right) \widehat{K}(\xi) \right)^{\!\vee}
+  = 2^{jd} \check{\widetilde{\psi}}(2^j \cdot) * K.
+\]
+故由 Young 不等式知，
+\begin{align*}
+  \|\widetilde{P}_j T\|_{L^\infty \to L^\infty}
+  &\le \bigl\| 2^{jd} \check{\widetilde{\psi}}(2^j \cdot) * K \bigr\|_{L^1} \\
+  &= \bigl\| \check{\widetilde{\psi}} * 2^{-jd} K(2^{-j} \cdot) \bigr\|_{L^1}.
+\end{align*}
+令 $\eta = \check{\widetilde{\psi}}$，则 $\eta \in \mathcal{S}(\R^d)$，且
+\[
+  \int \eta(x) \dd x
+  = \langle 1,\, \check{\widetilde{\psi}} \rangle
+  = \langle \check{1},\, \widetilde{\psi} \rangle
+  = \langle \delta,\, \widetilde{\psi} \rangle
+  = \widetilde{\psi}(0) = 0.
+\]
+故由引理 5.3.2 知，上式 $= \|T\eta\|_{L^1} \le C B$。而且，该上界对 $j$ 一致成立。从而
+\[
+  \sup_j 2^{j\alpha} \|P_j Tf\|_{L^\infty} \le C B [f]_{C^\alpha}
+  \implies [Tf]_{C^\alpha} \le C B [f]_{C^\alpha}.
+\]
+
+于是现在只欠证明 Claim\footnote{以下两个估计中，原件均将绝对值写在积分号外且略去核常数 $B$，现按 $|K(x-y)| \le B|x-y|^{-d}$ 将绝对值移入积分号内并补出常数 $B$。}：设 $0 < \eps \ll 1$，
+\begin{align*}
+  \left| \int_{\eps < |x - y| < 1} K(x - y) f(y) \dd y \right|
+  &\xlongequal{\text{利用 cancellation}} \left| \int_{\eps < |x - y| < 1} K(x - y) \bigl(f(y) - f(x)\bigr) \dd y \right| \\
+  &\le \int_{\eps < |x - y| < 1} \frac{B}{|x - y|^{d - \alpha}} \cdot \frac{|f(y) - f(x)|}{|x - y|^\alpha} \dd y \\
+  &\lesssim_{d, \alpha} B [f]_{C^\alpha}.
+\end{align*}
+注意：这对 $\eps$ 一致成立。取 $\eps \to 0$ 即有 $\displaystyle\int_{|x - y| < 1}$ 的估计。另一方面，
+\begin{align*}
+  \left| \int_{|x - y| > 1} K(x - y) f(y) \dd y \right|
+  &\lesssim B \int_{|x - y| > 1} \frac{|f(y)|}{|x - y|^d} \dd y \\
+  &\le B \left( \int_{|x - y| > 1} \frac{1}{|x - y|^{2d}} \dd y \right)^{1/2} \|f\|_2
+   \lesssim_d B \|f\|_2. \qedhere
+\end{align*}
+\end{proof}
+
+现在我们来证明引理 5.3.2，其方法是对函数进行“原子分解”，将一个函数拆成可列个紧支的原子之和，再分别对每个的作估计。
+
+\medskip
+\noindent\textbf{引理 5.3.3}\quad 设 $f \in L^\infty(\R^d)$，$\displaystyle\int f(x) \dd x = 0$，$\operatorname{spt}(f) \subseteq B(0, R)$，且 $\|f\|_{L^\infty} \lesssim R^{-d}$，则 $\|Tf\|_{L^1} \le C B$。
+
+\begin{proof}[证明]
+\begin{align*}
+  \int_{\R^d} |Tf(x)| \dd x
+  &= \int_{|x| \le 2R} |Tf(x)| \dd x + \int_{|x| > 2R} |Tf(x)| \dd x \\
+  &\overset{\text{H\"older}}{\lesssim} \|Tf\|_2 \, R^{d/2} + \int_{\R^d} \int_{|x| > 2|y|} |K(x - y) - K(x)| \dd x \, |f(y)| \dd y \\
+  &\lesssim C B \|f\|_2 R^{d/2} + B \|f\|_1 \\
+  &\overset{f\text{ 紧支}}{\lesssim} C B \, R^{-d} R^{d/2} R^{d/2} + C B \\
+  &\lesssim C B. \qedhere
+\end{align*}
+\end{proof}
+
+于是，单个“原子”的情况已得到证明。下面再对 $\eta$ 进行原子分解。
+
+\medskip
+\noindent\textbf{引理 5.3.4}\quad 设 $\eta \in \mathcal{S}(\R^d)$，$\displaystyle\int_{\R^d} \eta(x) \dd x = 0$，则有分解 $\eta = \displaystyle\sum_{\ell = 1}^\infty c_\ell a_\ell$，其中 $\displaystyle\int a_\ell = 0$，$\|a_\ell\|_{L^\infty} \le \ell^{-d}$，$\operatorname{spt} a_\ell \subseteq B(0, \ell)$（$\forall\, \ell \ge 1$），且 $\displaystyle\sum_{\ell = 1}^\infty |c_\ell| \le C$，$C$ 依赖于 $\eta$。
+
+\medskip
+\noindent\textbf{证明：}\quad 记号：设 $S \subseteq \R^d$，$\mathcal{L}^d(S) < \infty$，$g \in L^1$。
+\begin{itemize}
+  \item 令 $\langle g \rangle_S := \dfrac{1}{|S|} \displaystyle\int_S g(x) \dd x$；
+  \item $B_\ell = B(0, \ell)$，$\chi_\ell = \chi_{B_\ell}$。
+\end{itemize}
+
+先在 $B_1$ 上构造：
+\begin{align*}
+  f_1 &= (\eta - \langle \eta \rangle_{B_1}) \chi_1, \\
+  \eta_1 &= \eta - f_1.
+\end{align*}
+之后，设 $f_\ell, \eta_\ell$ 已经构造好了，归纳地构造
+\[
+  \begin{cases}
+    f_{\ell+1} = (\eta_\ell - \langle \eta_\ell \rangle_{B_{\ell+1}}) \chi_{\ell+1}, \\
+    \eta_{\ell+1} = \eta_\ell - f_{\ell+1},
+  \end{cases}
+  \qquad \ell \ge 1.
+\]
+\begin{align*}
+  \implies \eta
+  &= \eta_1 + f_1 \\
+  &= \eta_2 + f_2 + f_1 \\
+  &= \cdots = \sum_{\ell=1}^M f_\ell + \eta_M.
+\end{align*}
+现在要验证的有：\footnote{上式末项及下方条件中的 $\eta_M$，原件均笔误写作 $\eta_{M+1}$，由归纳关系 $\eta = \eta_1 + f_1 = \eta_2 + f_2 + f_1$ 应为 $\eta_M$。}
+\begin{enumerate}[label=(\arabic*)]
+  \item $M \to \infty$ 时，$\eta$ 定义合理；
+  \item $a_\ell := f_\ell \dfrac{\ell^{-d}}{\|f_\ell\|_{L^\infty}}$ 满足条件。
+\end{enumerate}
+\[
+  \begin{aligned}
+    &\int a_\ell = 0, \\
+    &\operatorname{spt} a_\ell \subseteq B_\ell, \\
+    &\|a_\ell\|_{L^\infty} \le \ell^{-d}
+  \end{aligned}
+  \qquad \text{是显然的。}
+\]
+现在，令 $c_\ell = \ell^d \|f_\ell\|_{L^\infty}$，还要 check
+\[
+  \begin{cases}
+    \displaystyle\sum c_\ell < \infty, \\
+    \|\eta_M\|_\infty \to 0.
+  \end{cases}
+\]
+\[
+  \eta_1 =
+  \begin{cases}
+    \langle \eta \rangle_{B_1}, & \text{on } B_1, \\
+    \eta, & \text{on } \R^d \setminus B_1
+  \end{cases}
+  \implies
+  \eta_2 =
+  \begin{cases}
+    \langle \eta_1 \rangle_{B_2}, & \text{in } B_2, \\
+    \eta, & \text{in } \R^d \setminus B_2.
+  \end{cases}
+\]
+归纳地有：
+\[
+  \eta_{\ell+1} =
+  \begin{cases}
+    \langle \eta_\ell \rangle_{B_{\ell+1}}, & \text{on } B_{\ell+1}, \\
+    \eta, & \text{on } B_{\ell+1}^c
+  \end{cases}
+  \implies \int_{\R^d} \eta_\ell = 0.
+\]
+
+又：
+\begin{align*}
+  \bigl|\langle \eta_\ell \rangle_{B_{\ell+1}}\bigr|
+  &\le \frac{1}{|B_{\ell+1}|} \int_{\R^d \setminus B_{\ell+1}} |\eta_\ell(x)| \dd x \\
+  &= \frac{1}{|B_{\ell+1}|} \int_{\R^d \setminus B_{\ell+1}} |\eta(x)| \dd x \\
+  &\lesssim \ell^{-20d}.
+\end{align*}
+\begin{align*}
+  \implies \|\eta_{\ell+1}\|_\infty &\lesssim \ell^{-20d}, \\
+  \|f_{\ell+1}\|_\infty &\lesssim \ell^{-20d}.
+\end{align*}
+而 $\eta = \sum f_\ell = \sum c_\ell a_\ell$，
+\[
+  \therefore \sum |c_\ell| = \sum \ell^d \|f_\ell\|_\infty \lesssim \sum \ell^{-19d} < \infty.
+  \tag*{$\square$}
+\]
+
+至此，我们完成了 Calder\'on--Zygmund 奇异积分算子的 $C^\alpha$ 有界性证明，顺带给出了 $C^\alpha$ 的 Littlewood--Paley 刻画。
+
+作为推论，我们可以得到一个简单的 Schauder 估计。
+
+\medskip
+\noindent\textbf{推论 5.3.1}\quad $f \in C_0^{2,\alpha}(\R^d)$，则
+\[
+  \sup_{i,j} [\partial_i \partial_j f]_\alpha \lesssim_{\alpha,d} [\Delta f]_\alpha, \qquad \forall\, 0 < \alpha < 1.
+\]
+
+\begin{proof}[证明]
+注意：$\partial_i \partial_j f = R_{ij}(\Delta f)$，因为\footnote{原件此处略去了 $f$ 上的 Fourier 变换记号 $\widehat{\,\cdot\,}$。}
+\[
+  \widehat{\partial_i \partial_j f}
+  = -\xi_i \xi_j \widehat{f}
+  = \frac{\xi_i \xi_j}{|\xi|^2} \bigl(-|\xi|^2 \widehat{f}\bigr)
+  = \widehat{R_{ij}(\Delta f)}.
+\]
+再由 $R_{ij}$ 的 $C^\alpha$ 有界性即得。
+\end{proof}
+
+\subsubsection*{2.\quad Sobolev 空间 $H^s(\R^d)$}
+
+Sobolev 空间是 PDE 研究中最为常见的空间之一。在 \S 2 中我们给出了其 Fourier 刻画。但 Fourier 刻画的缺点是：无法对频率变量作局部化。因此，我们需考虑 Littlewood--Paley 刻画。
+
+\medskip
+\noindent\textbf{记号：}\quad 设 $\varphi_0 \in C_c^\infty(B(0, 2))$，$\varphi_0|_{B(0, 1)} = 1$，$\psi(x) = \varphi_0(x) - \varphi_0(2x)$。\footnote{原件此处写作 $\psi(x) = \varphi_0(2x) - \varphi_0(x)$，但要使下文 $\sum \psi_k = 1$（$x \neq 0$）且 $\varphi_0 + \sum_{k > 0} \psi_k = 1$，应取 $\psi(x) = \varphi_0(x) - \varphi_0(2x)$（相应地，下文非齐次分解中的求和指标应为 $k > 0$，原件此处写作 $k \ge 0$，而定理 5.3.2 中写作 $k > 0$）。}令 $\psi_k(x) = \psi\!\left(\dfrac{x}{2^k}\right)$，$\varphi_k(x) = \varphi_0\!\left(\dfrac{x}{2^k}\right)$，则
+\begin{itemize}
+  \item $\operatorname{spt} \psi_k \subseteq \{2^{k-1} \le |\xi| \le 2^{k+1}\}$；
+  \item $\operatorname{spt} \varphi_k \subseteq \{|\xi| \le 2^{k+1}\}$；
+  \item $\displaystyle\sum_{k \in \Z} \psi_k = 1$（$\forall\, x \neq 0$），$\displaystyle\sum_{k > 0} \psi_k + \varphi_0 = 1$（$\forall\, x \in \R^d$）。
+\end{itemize}
+由于 $\psi_i \psi_j = 0$ if $|i - j| \ge 2$，\footnote{原件此处笔误写作 $\psi_i \psi_j \neq 0$，由支集位置知应为 $\psi_i \psi_j = 0$。}所以
+\begin{align*}
+  \frac{1}{3} &\le \sum_k \psi_k^2(x) \le 1, \\
+  \frac{1}{3} &\le \varphi_0^2 + \sum_{k > 0} \psi_k^2 \le 1.
+\end{align*}
+
+\medskip
+\noindent\textbf{定理 5.3.2}\quad
+\begin{align*}
+  \|f\|_{\dot{H}^s} &\sim \bigl\| 2^{ks} \|P_k f\|_{L^2} \bigr\|_{\ell^2}, \\
+  \|f\|_{H^s} &\sim \left( \|P_{\le 0} f\|_{L^2}^2 + \sum_{k > 0} 2^{2ks} \|P_k f\|_{L^2}^2 \right)^{1/2}.
+\end{align*}
+
+\begin{proof}[证明]
+只证第一条\footnote{原件下式第二项略去了 $f(\xi)$ 上的 Fourier 变换记号 $\widehat{\,\cdot\,}$。}：
+\begin{align*}
+  \|f\|_{\dot{H}^s}^2
+  &= \bigl\| |\xi|^s \widehat{f}(\xi) \bigr\|_{L^2}^2
+   \sim \sum_{k \in \Z} \bigl\| |\xi|^s \widehat{f}(\xi) \psi_k(\xi) \bigr\|_2^2 \\
+  &\overset{|\xi| \le 2^{k+1}}{\lesssim} \sum_k 2^{2ks} \|\psi_k \widehat{f}\|_2^2
+   \overset{\text{Plancherel}}{=} \sum_k 2^{2ks} \|P_k f\|_2^2,
+\end{align*}
+且反向同样有
+\[
+  \sum_{k \in \Z} \bigl\| |\xi|^s \widehat{f}(\xi) \psi_k(\xi) \bigr\|_2^2
+  \overset{|\xi| \ge 2^{k-1}}{\gtrsim} \sum_k 2^{2ks} \|\psi_k \widehat{f}\|_2^2
+  = \sum_k 2^{2ks} \|P_k f\|_2^2. \qedhere
+\]
+\end{proof}
+
+类似地，$\|f\|_{\dot{W}^{s,p}} \approx \bigl\| 2^{js} \|P_j f\|_{L^p} \bigr\|_{\ell^2}$。\footnote{注：对一般 $1 < p < \infty$，$\dot{W}^{s,p}$ 的 Littlewood--Paley 刻画应将 $\ell^2$ 范数置于 $L^p$ 内部，即 $\bigl\| \|2^{js} P_j f\|_{\ell^2} \bigr\|_{L^p}$；此处 $L^p$ 在内、$\ell^2$ 在外对应的实际上是齐次 Besov 空间 $\dot{B}^s_{p,2}$ 范数。}
+
+在使用 Sobolev 空间的 Littlewood--Paley 刻画时，我们经常会用到如下 Bernstein 不等式：
+
+\medskip
+\noindent\textbf{定理 5.3.3（Bernstein 不等式）}\quad 设 $\mathcal{C} \subseteq \R^d$ 是圆环状区域，$B \subseteq \R^d$ 为球（中心均为原点）。
+\begin{enumerate}[label=(\arabic*)]
+  \item $\forall$ 非负整数 $k$，$\forall\, 1 \le p \le q \le \infty$，$\forall\, u \in L^p$，有
+  \begin{align*}
+    \operatorname{spt} \widehat{u} \subseteq \lambda B &\implies \|\partial^k u\|_{L^q} \lesssim \lambda^{k + d\left(\frac{1}{p} - \frac{1}{q}\right)} \|u\|_{L^p}, \\
+    \operatorname{spt} \widehat{u} \subseteq \lambda \mathcal{C} &\implies \|\partial^k u\|_{L^p} \sim \lambda^k \|u\|_{L^p}.
+  \end{align*}
+  \item 设 $m \in \R$，$k = 2\bigl[1 + \frac{d}{2}\bigr]$，$\sigma \in C^k(\R^d \setminus \{0\})$ 满足：$\forall$ 多重指标 $|\alpha| \le k$，$\forall\, \xi \in \R^d$，$|\partial^\alpha \sigma(\xi)| \lesssim_\alpha |\xi|^{m - |\alpha|}$。则 $\forall\, 1 \le p \le \infty$，$\forall\, \lambda > 0$，$\forall$ Fourier 变换支于 $\lambda \mathcal{C}$ 中的 $L^p$ 函数 $u$，均有
+  \[
+    \|\sigma(D) u\|_{L^p} \lesssim \lambda^m \|u\|_{L^p}, \qquad \text{其中 } \sigma(D)u := (\sigma \widehat{u})^\vee.
+  \]
+\end{enumerate}
+
+\medskip
+\noindent\textbf{推论 5.3.2（实用的 Bernstein 不等式）}\footnote{下述第三式左端角标原件笔误写作 $P_K$，应为 $P_N$。}
+\begin{itemize}
+  \item $\|P_{\ge N} f\|_{L^p(\R^d)} \lesssim_{p,s,d} 2^{-Ns} \bigl\| |\nabla|^s P_{\ge N} f \bigr\|_{L^p(\R^d)}$；
+  \item $\bigl\| P_{\le N} |\nabla|^s f \bigr\|_{L^p(\R^d)} \lesssim_{p,s,d} 2^{Ns} \|P_{\le N} f\|_{L^p(\R^d)}$；
+  \item $\bigl\| P_N |\nabla|^{\pm s} f \bigr\|_{L^p(\R^d)} \lesssim_{p,s,d} 2^{\pm Ns} \|P_N f\|_{L^p(\R^d)}$；
+  \item $\|P_{\le N} f\|_{L^q(\R^d)} \lesssim_{p,q,d} 2^{Nd\left(\frac{1}{p} - \frac{1}{q}\right)} \|P_{\le N} f\|_{L^p(\R^d)}$；
+  \item $\|P_N f\|_{L^q(\R^d)} \lesssim_{p,q,d} 2^{Nd\left(\frac{1}{p} - \frac{1}{q}\right)} \|P_N f\|_{L^p(\R^d)}$。\hfill$\square$
+\end{itemize}
+
+\begin{proof}[定理 5.3.3 的证明]
+\begin{enumerate}[label=(\arabic*)]
+  \item 不妨 $\lambda = 1$。设 $\phi \in C_c^\infty(\R^d)$，且 $\phi = 1$ near $B$。则 $\widehat{u}(\xi) = \phi(\xi) \widehat{u}(\xi) \implies \partial^\alpha u = \partial^\alpha \check{\phi} * u$，从而
+  \[
+    \|\partial^\alpha u\|_{L^q} \le \|\partial^\alpha \check{\phi}\|_{L^r} \|u\|_{L^p}, \qquad \text{其中 } 1 + \frac{1}{q} = \frac{1}{r} + \frac{1}{p}.
+  \]
+  由 $\check{\phi} \in \mathcal{S}(\R^d)$ 知 $\|\partial^\alpha \check{\phi}\|_{L^r} \lesssim 1$。
+
+  注意：这里可以“不妨令”$\lambda = 1$ 是伸缩的结果。一般情况下\footnote{原件下式第一、二行中多重指标幂写作 $|x|^\alpha$，由 Fourier 变换性质 $\widehat{\partial^\alpha u}(\xi) = (\ii\xi)^\alpha \widehat{u}(\xi)$ 应为 $(\ii\xi)^\alpha$（记作 $(\cdot)^\alpha$，取模后与 $\ii^{|\alpha|}$ 无关）；此处记 $\psi_\lambda(\xi) = \psi(\xi/\lambda)$。}：
+  \begin{align*}
+    \|\partial^\alpha u\|_{L^q}
+    &\le \bigl\| \bigl((\cdot)^\alpha \psi_\lambda\bigr)^\vee \bigr\|_{L^r} \|u\|_{L^p} \\
+    &= \lambda^{d + |\alpha|} \bigl\| \bigl((\cdot)^\alpha \psi\bigr)^\vee(\lambda x) \bigr\|_{L_x^r} \|u\|_{L^p} \\
+    &\overset{y = \lambda x}{=} \lambda^{d + |\alpha| - \frac{d}{r}} \bigl\| \bigl((\cdot)^\alpha \psi\bigr)^\vee \bigr\|_{L^r} \|u\|_{L^p} \\
+    &\underset{1 - \frac{1}{r} = \frac{1}{p} - \frac{1}{q}}{\lesssim} \lambda^{|\alpha| + d\left(\frac{1}{p} - \frac{1}{q}\right)} \|u\|_{L^p}.
+  \end{align*}
+
+  对 $\operatorname{spt} \widehat{u} \subseteq \lambda \mathcal{C}$ 的情况：考虑 $\widetilde{\phi} \in C_c^\infty(\R^d \setminus \{0\})$，$\widetilde{\phi} = 1$ in a nbhd of $\mathcal{C}$，则 $\widehat{u} = \widetilde{\phi} \widehat{u}$。又由 $\dot{H}^{-k}$ 的刻画定理知，$\exists\, \{A_\alpha\}$，使得
+  \[
+    u = \sum_{|\alpha| = k} g_\alpha * \partial^\alpha u, \qquad \text{其中 } g_\alpha = A_\alpha \cdot \bigl((-\ii\xi)^\alpha |\xi|^{-2k} \widetilde{\phi}(\xi)\bigr)^\vee.
+  \]
+  余下的证明是一样的。
+
+  \item 考虑支于 annulus 的 $\widetilde{\varphi}$，$\widetilde{\varphi} = 1$ on $\mathcal{C}$。因此
+  \[
+    \sigma(D)u = \lambda^d K_\lambda(\lambda \cdot) * u, \qquad \text{其中 } K_\lambda(x) := (2\pi)^{-d} \int_{\R^d} \e^{\ii x \cdot \xi} \widetilde{\varphi}(\xi) \sigma(\lambda\xi) \dd\xi.
+  \]
+  令 $M = \bigl[1 + \frac{d}{2}\bigr]$，则\footnote{下式略去了常数因子 $(2\pi)^{-d}$。}
+  \begin{align*}
+    \langle x \rangle^{2M} K_\lambda(x)
+    &= \int (\mathrm{Id} - \Delta_\xi)^M \e^{\ii x \cdot \xi} \, \widetilde{\varphi}(\xi) \sigma(\lambda\xi) \dd\xi \\
+    &= \int \e^{\ii x \cdot \xi} (\mathrm{Id} - \Delta_\xi)^M \bigl(\widetilde{\varphi}(\xi) \cdot \sigma(\lambda\xi)\bigr) \dd\xi \\
+    &= \sum_{|\alpha| + |\beta| \le 2M} C_{\alpha\beta} \, \lambda^{|\beta|} \int_{\operatorname{spt}\widetilde{\varphi}} \e^{\ii x \cdot \xi} \, \partial^\alpha \widetilde{\varphi}(\xi) \, (\partial^\beta \sigma)(\lambda\xi) \dd\xi.
+  \end{align*}
+  在 $\operatorname{spt} \widetilde{\varphi}$ 上，$|\partial^\beta \sigma(\lambda\xi)| \lesssim_\beta \lambda^{m - |\beta|}$，从而 $\langle x \rangle^{2M} |K_\lambda(x)| \lesssim_M \lambda^m$。由于 $2M > d$，所以 $\|K_\lambda\|_{L^1} \lesssim \lambda^m$。用 Young 不等式即可。\qedhere
+\end{enumerate}
+\end{proof}
+
+借此，我们可以证明一些常用的不等式：
+
+\medskip
+\noindent\textbf{定理 5.3.4（Hardy 不等式）}\quad $0 \le s < d/2$ 时，
+\[
+  \bigl\| |x|^{-s} f \bigr\|_{L^2} \lesssim_{s,d} \|f\|_{\dot{H}^s}.
+\]
+
+\begin{proof}[证明]
+不妨 $s > 0$。只用证：
+\[
+  \int \frac{|f(x)|^2}{|x|^{2s}} \dd x \lesssim_{s,d} \sum_k 2^{2ks} \|P_k f\|_{L^2}^2.
+\]
+\begin{align*}
+  \text{左边}
+  &= \int \frac{|f(x)|^2}{|x|^{2s}} \dd x
+   = \sum_k \int_{2^{k-1} \le |x| \le 2^{k+1}} \frac{|f(x)|^2}{|x|^{2s}} \dd x \\
+  &\lesssim \sum_k 2^{-2ks} \int_{|x| \le 2^{k+1}} |f(x)|^2 \dd x \\
+  &\overset{\text{L--P 分解}}{\lesssim} \sum_k 2^{-2ks} \left( \sum_j \left( \int_{|x| \le 2^{k+1}} |P_j f|^2 \dd x \right)^{1/2} \right)^2.
+\end{align*}
+此时\footnote{此处记 $R = 2^{k+1}$，下文末式对 $k$ 取 $\ell^2$ 范数时由离散 Young 卷积不等式（$\ell^1 * \ell^2 \to \ell^2$）即得。}，
+\[
+  \left( \int_{|x| \le R} |P_j f(x)|^2 \dd x \right)^{1/2} \le \|P_j f\|_{L^2}.
+\]
+另一方面，由 Bernstein 不等式，
+\begin{align*}
+  \left( \int_{|x| \le R} |P_j f(x)|^2 \dd x \right)^{1/2}
+  &\lesssim_d R^{d/2} \|P_j f\|_{L^\infty} \\
+  &\lesssim_d (2^j R)^{d/2} \|P_j f\|_{L^2}.
+\end{align*}
+所以，只需证
+\[
+  \sum_k 2^{-2ks} \left( \sum_j \min\bigl\{1,\, (2^j R)^{d/2}\bigr\} \|P_j f\|_{L^2} \right)^2
+  \lesssim_{s,d} \sum_j 2^{2js} \|P_j f\|_{L^2}^2,
+\]
+i.e.,
+\[
+  \left\| \sum_j \underbrace{\min\bigl\{ (2^j R)^{-s},\, (2^j R)^{\frac{d}{2} - s} \bigr\}}_{\text{绝对收敛}} \cdot 2^{js} \|P_j f\|_{L^2} \right\|_{\ell^2}
+  \lesssim_{s,d} \bigl\| 2^{js} \|P_j f\|_{L^2} \bigr\|_{\ell^2}.
+\]
+$\therefore$ 证毕！
+\end{proof}
+
+\medskip
+\noindent\textbf{定理 5.3.5（Gagliardo--Nirenberg--Sobolev）}\quad 设 $1 < p < q \le \infty$，$s > 0$，$\dfrac{1}{q} = \dfrac{1}{p} - \dfrac{\theta s}{d}$ for some $0 \le \theta \le 1$。则 $\forall\, u \in W_x^{s,p}(\R^d)$，
+\[
+  \|u\|_{L_x^q(\R^d)} \lesssim_{d,p,q,s} \|u\|_{L_x^p}^{1-\theta} \|u\|_{\dot{W}_x^{s,p}(\R^d)}^\theta.
+\]
+若 $q = \infty$，则 $u \in C_x^0(\R^d)$。
+
+\begin{proof}[证明]
+首先可以证明，在 scaling $u(x) \mapsto \lambda u(x)$，$u(x) \mapsto u(x/\lambda)$ 之下，不等式保持不变。所以我们不妨设 $\|u\|_{L^p} = \|u\|_{\dot{W}^{s,p}} = 1$。
+
+下面对 $u$ 作 Littlewood--Paley 分解：$u = \sum_k P_k u$，则
+\begin{align*}
+  \|u\|_{L^q}
+  &\le \sum_k \|P_k u\|_{L^q} \\
+  &\overset{\text{Bernstein}}{\lesssim} \sum_k 2^{kd\left(\frac{1}{p} - \frac{1}{q}\right)} \|P_k u\|_{L^p} \\
+  &\overset{\text{条件}}{=} \sum_k 2^{k\theta s} \|P_k u\|_{L^p}.
+\end{align*}
+又：
+\begin{align*}
+  \|P_k u\|_{L^p} &\lesssim_{d,p} \|u\|_{L^p} = 1, \\
+  \|P_k u\|_{L^p} &\lesssim_{d,p,s} 2^{-ks} \bigl\| |\nabla|^s u \bigr\|_{L^p} = 2^{-ks}.
+\end{align*}
+故\footnote{原件此处笔误写作 $\min\{1, N^{-s}\}$（沿用了二进频率记号 $N = 2^k$），应为 $\min\{1, 2^{-ks}\}$。此外，该级数收敛要求 $0 < \theta < 1$；端点 $\theta = 1$（且 $q < \infty$）为临界 Sobolev 嵌入，需另作论证。}
+\[
+  \|u\|_{L^q}
+  \lesssim_{d,p,s} \sum_k 2^{k\theta s} \min\{1,\, 2^{-ks}\}
+  \lesssim_{\theta,s} 1. \qedhere
+\]
+\end{proof}
+
+\medskip
+\noindent\textbf{推论 5.3.3}\quad 设 $1 < p < q < \infty$，$s > 0$。
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dfrac{1}{p} = \dfrac{1}{q} + \dfrac{s}{d}$ 时，$\|f\|_{L^q} \lesssim \|f\|_{\dot{W}^{s,p}(\R^d)}$；\footnote{原件此处手写紧凑，略去了 $W$ 上方的齐次记号点，由定理 5.3.5 取 $\theta = 1$ 及下文注记知此处应为齐次空间 $\dot{W}^{s,p}(\R^d)$。}
+  \item $\dfrac{1}{p} \le \dfrac{1}{q} + \dfrac{s}{d}$ 时，$\|f\|_{L_x^q} \lesssim_{p,q,s,d} \|f\|_{W_x^{s,p}(\R^d)}$。\hfill$\square$
+\end{enumerate}
+
+\medskip
+\noindent\textbf{注}\quad Sobolev 嵌入定理 5.3.5 是 sharp 的。实际上我们取个伸缩后的 bump 函数，例如 $f = 2^{k\alpha} \psi(2^k x)$，$\psi \in \mathcal{S}(\R^d)$，$k > 0$，$\alpha \in \R$，则\footnote{下式第二行原件分母笔误写作 $q$，由 $L^p$ 伸缩性质应为 $p$。}
+\begin{align*}
+  \|f\|_{L^q} &\sim 2^{-\frac{d}{q}k} 2^{k\alpha} = 2^{k\left(\alpha - \frac{d}{q}\right)}, \\
+  \|f\|_{\dot{W}^{s,p}} &\sim 2^{k\left(s + \alpha - \frac{d}{p}\right)},
+\end{align*}
+所以这正好对上了 $\dfrac{1}{p} = \dfrac{1}{q} + \dfrac{s}{d}$（临界 Sobolev 嵌入指标）。
+
+凭经验来说，bump 函数几乎是唯一一种构造 Sobolev 嵌入达到最佳估计时的例子。
+
+\medskip
+\noindent\textbf{习题}\quad 设 $1 < p < q < \infty$，$s > 0$，$0 < \eta \le 1$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $\dfrac{1}{p} = \dfrac{1}{q} + \dfrac{s}{d}$，$\|f\|_{\dot{W}_x^{s,p}} \lesssim 1$，$\|f\|_{L_x^q} \gtrsim \eta$，则 $\exists\, k$，$\exists\, x_0 \in \R^d$，s.t.
+  \[
+    |P_k f(x_0)| \sim 2^{k \cdot \frac{d}{q}},
+    \qquad
+    \left( \int_{|x - x_0| \le \frac{c}{2^k}} |P_k f(x)|^r \dd x \right)^{1/r} \sim N^{d\left(\frac{1}{q} - \frac{1}{r}\right)},
+  \]
+  对任何 $1 \le r \le \infty$ 和某个大常数 $c(p, q, d, \eta) > 0$ 成立。\footnote{此处记号 $N := 2^k$。}
+
+  \item 若 $\dfrac{1}{p} < \dfrac{1}{q} + \dfrac{s}{d}$，$\|f\|_{W_x^{s,p}(\R^d)} \lesssim 1$，$\|f\|_{L_x^q(\R^d)} \gtrsim \eta$，则 $\exists\, k$，s.t.\ $2^k \sim_{p,q,s,d,\eta} 1$，$\exists\, x_0 \in \R^d$，s.t.
+  \[
+    |P_k f(x_0)| \sim 1,
+    \qquad
+    \left( \int_{|x - x_0| \le c} |P_k f(x)|^r \dd x \right)^{1/r} \sim 1.
+  \]
+\end{enumerate}
+
+\noindent\textbf{Hint (For (2))：}先设法证明存在 $k \sim 1$，s.t.\ $\|P_k f\|_{L^q} \gtrsim 1$，再证 $\|P_k f\|_{L^\infty} \gtrsim 1$，从而 $\exists\, x_0 \in \R^d$，$|P_k f(x_0)| \gtrsim 1$。之后，注意到 $P_k f = P_{k-2 < \cdot < k+2} P_k f$，从而我们可将 $P_k f(x_0)$ 写成 $P_k f$ 与一个在 $x_0$ 取 $1$ 的速降函数的乘积。\footnote{准确地说，$P_k f(x_0)$ 可表为 $P_k f$ 与该速降函数乘积的积分（即卷积在 $x_0$ 处的取值）。}
+
+\medskip
+\noindent\textbf{注}\quad 不严格地说，为了使 Sobolev 嵌入 $\dot{W}^{s,p} \hookrightarrow L^q$ 尽可能 sharp，$f$ 必定包含一个在 $x_0$ 处经过很大 scaling 的 bump 函数，并且 $\hat{f}$ 至少在某一频率 $2^k$ 附近聚集。对 $W^{s,p} \hookrightarrow L^q$ 也是一样，只是 $k \approx 1$。
+
+至此，我们用 Littlewood--Paley 分解和 Bernstein 不等式证明了一些分数阶导数的估计。除此之外，我们将会看到，Littlewood--Paley 方法在处理非线性项（例如 $(f, g) \mapsto fg$，$u \mapsto F(u)$）时，也十分有用。但在具体介绍之前，我们有必要总结一下 Littlewood--Paley 是如何刻画导数的。
+
+\medskip
+\noindent\textbf{不确定性原理：}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{低频部分：}若 $\hat{f}(\xi)$ 支于 $\{|\xi| \le 2^k\}$（例如 $f = P_{\le k} g$），则存在一个小的常数 $c > 0$，$f$ 在半径为 $c / 2^k$ 的球内差不多为 $\mathrm{const}$（不严格地说）。$\nabla^s f$ 应被 $2^{ks} f$ 控制住，从而在频率 $N \approx 2^k$ 处作局部化，会带来空间变量大约 $1/N$ 的不确定度，这也是 Heisenberg 不确定性原理的机制。
+
+  \item \textbf{高频部分：}若 $\hat{f}$ 支于 $\{|\xi| \ge 2^k\}$，e.g.\ $f = P_{\ge k} g$，则 $\exists$ 一个大的常数 $C > 0$，$f$ 在半径为 $C / N$ 的球内的均值为 $0$。$\nabla^{-s} f$ 被 $N^{-s} f$ 控制（$N \approx 2^k$）。从而，排除一个 $N \approx 2^k$ 的频率，会带来空间变量大约 $1/N$ 的振荡。
+
+  \item \textbf{中频：}$|\xi| \sim 2^k = N$，则 $\nabla^s f \sim N^s f$。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % --- Row 1: P_{<k} f ---
+  \begin{scope}[yshift=3.8cm]
+    \node[anchor=east] at (-0.35, 0.35) {$P_{<k} f$};
+    \draw[black!70] (0, 0) -- (6.8, 0);
+    \draw[blue!75!black, thick] plot[smooth, tension=0.65] coordinates {
+      (0.1, 0.22) (0.7, 0.68) (1.35, 0.62) (1.95, 0.78) (2.55, 0.56)
+      (3.35, -0.05) (4.0, 0.48) (4.95, 1.38) (5.85, 1.24) (6.7, 1.28)
+    };
+    % 1/N interval & annotation
+    \draw[black!80] (1.68, 0.72) -- (1.68, 1.48);
+    \draw[black!80] (2.28, 0.72) -- (2.28, 1.48);
+    \draw[<->, black!80] (1.68, 1.15) -- (2.28, 1.15);
+    \node[above, inner sep=2pt] at (1.98, 1.44) {$1/N$};
+    \node[right, inner sep=3pt] at (2.35, 1.25) {\small 大约 $\mathrm{const}$};
+  \end{scope}
+
+  % --- Row 2: P_k f ---
+  \begin{scope}[yshift=1.9cm]
+    \node[anchor=east] at (-0.35, 0.15) {$P_k f$};
+    \draw[black!70] (0, 0) -- (6.8, 0);
+    \draw[teal!75!black, thick] plot[smooth, tension=0.6] coordinates {
+      (0.2, 0.18) (0.6, 0.45) (0.95, -0.22) (1.45, 0.25) (2.0, 0.68)
+      (2.35, -0.68) (2.7, -0.08) (3.2, -0.05) (3.75, 0.12) (4.25, -0.15)
+      (4.75, 0.42) (5.2, -0.12) (5.65, -0.64) (6.05, 0.35) (6.55, 0.05)
+    };
+  \end{scope}
+
+  % --- Row 3: P_{>k} f ---
+  \begin{scope}[yshift=0cm]
+    \node[anchor=east] at (-0.35, 0.15) {$P_{>k} f$};
+    \draw[black!70] (0, 0) -- (6.8, 0);
+    \draw[red!75!black, thick] plot[smooth, tension=0.55] coordinates {
+      (0.2, 0.05) (0.42, -0.15) (0.62, 0.28) (0.8, -0.35) (0.98, 0.92)
+      (1.16, -0.78) (1.34, 0.32) (1.52, -0.22) (1.7, 0.16) (1.88, -0.26)
+      (2.06, 0.18) (2.24, -0.45) (2.42, 0.36) (2.6, -0.25) (2.78, 0.18)
+      (2.96, -0.18) (3.14, 0.72) (3.32, 1.05) (3.5, -0.82) (3.68, -0.95)
+      (3.86, 0.25) (4.04, -0.12) (4.22, 0.28) (4.4, -0.34) (4.58, 0.22)
+      (4.76, -0.26) (4.94, 0.55) (5.12, -0.32) (5.3, -0.36) (5.48, -0.22)
+      (5.66, 0.38) (5.84, 0.85)
+    };
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+下面，我们简要介绍一下 Bony 仿积分解的方法，它可被用于给出“分数阶 Leibniz rule”和“链式法则”。
+
+\medskip
+\noindent(1)\quad Leibniz rule 希望做到的事情是，
+\[
+  \partial^\alpha(fg) \approx f\,\partial^\alpha g + \partial^\alpha f \cdot g,
+\]
+其中中间的低阶导数项会被高阶项控制，从而成为上式的样子。其具体机制如下：设 $|\alpha| > 0$，为多重指标。
+
+将 $fg$ 分解为如下形式：
+\[
+  fg = \sum_{k, j} P_k f \, P_j g
+  = \left( \sum_{k \ge j + 3} + \sum_{k \le j - 3} + \sum_{|k - j| \le 2} \right) P_k f \, P_j g,
+\]
+\[
+  T_g f := \sum_{k \ge j + 3} P_k f \, P_j g,
+  \qquad
+  T_f g = \sum_{j \ge k + 3} P_k f \, P_j g,
+  \qquad
+  R(f, g) = \sum_{|k - j| \le 2} P_k f \, P_j g,
+\]
+分别称作 high-low、low-high、equi-frequency interaction。第 $3$ 项又称作仿积余项，该分解被称作 Bony 仿积分解。
+
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item \textbf{High-low interaction：}$f$ 的频率远高于 $g$，or $f$ 比 $g$“粗糙”得多（例如 $f = P_N F$，$g = P_{< N/10} f$；例如 $f = \nabla u$，$g = u$）。则 $fg$ 的频率大致与 $f$ 一样，且有：
+  \[
+    P_N(f \cdot g) \approx P_N f \cdot g,
+    \qquad
+    \partial^\alpha(fg) \approx \partial^\alpha f \cdot g.
+  \]
+
+  \item \textbf{Low-high interaction：}$f, g$ 调换一下。
+
+  \item \textbf{equi-frequency：}则 $fg$ 的频率 $\le f$ 与 $g$ 的频率，且
+  \[
+    \partial^\alpha(fg) \approx (\partial^\alpha f) g \approx f \cdot (\partial^\alpha g).
+  \]
+\end{enumerate}
+
+具体地，分数阶 Leibniz rule 由如下 Moser 不等式刻画。
+
+\medskip
+\noindent\textbf{定理 5.3.6（Moser 不等式）}\quad 设 $s \ge 0$，则
+\[
+  \|fg\|_{H^s} \lesssim_{s,d} \|f\|_{H^s} \|g\|_{L^\infty} + \|f\|_{L^\infty} \|g\|_{H^s},
+\]
+$\forall\, f, g \in H^s \cap L^\infty(\R^d)$ 成立。从而 $s > d/2$ 时，$\|fg\|_{H^s} \lesssim_{s,d} \|f\|_{H^s} \|g\|_{H^s}$。
+
+从而这表明，在 $L^2$ 意义下，$\langle \nabla \rangle^s (fg) \approx (\langle \nabla \rangle^s f) g + f (\langle \nabla \rangle^s g)$。
+
+\begin{proof}[证明]
+不妨 $s > 0$。
+\begin{equation}\tag{$*$}
+  \|fg\|_{H^s} \lesssim \|P_{\le 0}(fg)\|_{L^2} + \left( \sum_{k > 0} 2^{2ks} \|P_k(fg)\|_{L^2}^2 \right)^{1/2}.
+\end{equation}
+将 $P_k(fg)$ 分解：
+\[
+  \|P_k(fg)\|_{L^2} \lesssim \bigl\|P_k\bigl((P_{< k - 3} f) g\bigr)\bigr\|_{L^2}
+  + \sum_{j \ge k - 3} \bigl\|P_k\bigl((P_j f) g\bigr)\bigr\|_{L^2}.
+\]
+
+\noindent\textbf{第一项（High-Low estimate）：}
+\begin{align*}
+  \bigl\|P_k\bigl((P_{\le k - 3} f) g\bigr)\bigr\|_{L^2}
+  &\lesssim \|P_{\le k - 3} f \cdot P_{k - 2 \sim k + 2} g\|_{L^2} \\
+  &\lesssim \|f\|_{L^\infty} \sum_{|j - k| \le 2} \|P_j g\|_{L^2}.
+\end{align*}
+乘以 $2^{ks}$ 再代入 $(*)$，此项在 $(*)$ 贡献为 $\|f\|_{L^\infty} \|g\|_{H^s}$。
+
+\noindent\textbf{第 $2$ 项：}\footnote{下式原件在第二、三步漏写了与 $2^{-js}$ 配对的权重 $2^{js}$（及平方后的 $2^{2js}$）：严格写法为 $2^{ks}\sum_{j \ge k-3}\|(P_j f)g\|_{L^2} \le \|g\|_{L^\infty}\sum_{j \ge k-3} 2^{(k-j)s}(2^{js}\|P_j f\|_{L^2})$，由 Cauchy--Schwarz 得其平方 $\lesssim_{s,d} \|g\|_{L^\infty}^2 \sum_{j \ge k-3} 2^{(k-j)s} \cdot 2^{2js}\|P_j f\|_{L^2}^2$，再对 $k$ 求和并开方即得 $\lesssim_{s,d} \|f\|_{H^s}\|g\|_{L^\infty}$。}
+\begin{align*}
+  \sum_{j \ge k - 3} \bigl\|P_k\bigl((P_j f) g\bigr)\bigr\|_{L^2}
+  &\lesssim_d \sum_{j \ge k - 3} \|(P_j f) g\|_{L^2} \\
+  &\lesssim_d \|g\|_{L^\infty} \sum_{j \gtrsim k} 2^{-js} \|P_j f\|_{L^2}.
+\end{align*}
+从而，
+\[
+  \left( 2^{ks} \sum_{j \ge k - 3} \bigl\|P_k\bigl((P_j f) g\bigr)\bigr\|_{L^2} \right)^2
+  \lesssim_d \|g\|_{L^\infty}^2 \sum_{j \gtrsim k} 2^{(k - j)s} \|P_j f\|_{L^2}^2.
+\]
+对 $k$ 求和（并开方）：$\approx \|f\|_{H^s} \|g\|_{L^\infty}$。
+\end{proof}
+
+以下定理是 Bony 仿积分解的实用结论，自证：
+
+\medskip
+\noindent\textbf{定理 5.3.7（Bony）}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\forall\, s \in \R$，$\|T_f g\|_{H^s} \lesssim \|f\|_{L^\infty} \|g\|_{H^s}$。
+  \item $\forall\, s, t \in \R$，$s + t > 0$，$\|R(f, g)\|_{H^{s + t - d/2}} \lesssim \|f\|_{H^s} \|g\|_{H^t}$。
+\end{enumerate}
+
+证明见骁哥笔记。
+
+\medskip
+\noindent(2)\quad \textbf{分数阶 chain rule。}
+
+$F : \R \to \R$ 是一个（非线性），具有一定光滑性的函数，例如 $F(x) = |x|^{p - 1} x$。则我们希望有：
+\begin{align*}
+  \partial^\alpha F(u) &\approx F'(u)\,\partial^\alpha u, \qquad \alpha > 0, \\
+  P_{< N}(F(u)) &\approx F(P_{< N} u), \\
+  P_N(F(u)) &\approx F'(P_{< N} u) P_N u.
+\end{align*}
+
+\medskip
+\noindent\textbf{定理 5.3.8（Schauder 估计）}\quad $V$ 为有限维 $B^*$ 空间，$s \ge 0$，$f \in H^s(\R^d \to V) \cap L^\infty(\R^d \to V)$，$k = \lceil s \rceil$，$F \in C_{\mathrm{loc}}^k(V \to V)$，$F(0) = 0$。则 $F(f) \in H^s(\R^d \to V)$，且
+\[
+  \|F(f)\|_{H^s} \lesssim \|f\|_{H^s}.
+\]
+
+\begin{proof}[证明]
+$|F(f)| \lesssim |f|$（因 $F \in C_{\mathrm{loc}}^k$，$f \in L^\infty$），$\therefore s = 0\ \checkmark$。
+
+只用证：$\forall\, s > 0$，
+\[
+  \left( \sum_{k \ge 0} 2^{2ks} \|P_k F(f)\|_{L^2}^2 \right)^{1/2}
+  \lesssim_{F, \|f\|_{L^\infty}, V, s} \|f\|_{H^s(\R^d)}.
+\]
+
+首先，我们要设法抛掉 $P_N(F(f))$ 中，$F(f)$ 的“粗糙部分”（即将 $F(f)$ 拆开为 $\text{smooth main term} + \text{rough erratum}$）：
+\[
+  f = P_{< k} f + P_{\ge k} f.
+\]
+由于 $f, P_{< k} f$ 由 $\|f\|_{L^\infty}$ 控制，且 $F \in C_{\mathrm{loc}}^k$（故 $F$ 在 $B(0, C\|f\|_\infty)$ 上 Lipschitz），则
+\[
+  F(f) = F(P_{< k} f) + O_{F, \|f\|_\infty, V, d}\bigl(|P_{\ge k} f|\bigr),
+\]
+\[
+  \|P_k F(f)\|_{L^2} \lesssim \|P_k F(P_{< k} f)\|_{L^2} + \|P_{\ge k} f\|_{L^2}.
+\]
+
+\begin{itemize}
+  \item \textbf{第 $2$ 项：}\footnote{下式中 $(k')^s k^s$ 为 $2^{k's} 2^{ks}$ 之笔误（来自二进记号 $N = 2^k, M = 2^{k'}$ 下的 $M^s N^s$）：由 Cauchy--Schwarz 有 $2^{2ks}\bigl(\sum_{k' \ge k} \|P_{k'} f\|_{L^2}\bigr)^2 \lesssim_s 2^{ks}\sum_{k' \ge k} 2^{k's}\|P_{k'} f\|_{L^2}^2$，再对 $k$ 求和并开方即得 $\lesssim_s \|f\|_{H^s}$。}
+  \[
+    2^{2ks} \|P_{\ge k} f\|_{L^2}^2 \lesssim \sum_{k' \ge k} (k')^s k^s \|P_{k'} f\|_{L^2}^2.
+  \]
+  对 $k$ 求和即有 $\lesssim \|f\|_{H^s}$。
+
+  \item \textbf{第一项：}要证
+  \[
+    \left( \sum_{k \ge 0} 2^{2ks} \|P_k F(P_{< k} f)\|_{L^2}^2 \right)^{1/2}
+    \lesssim_{F, \|f\|_\infty, V, s} \|f\|_{H^s}.
+  \]
+  记导数阶数为 $\ell$（原定理叙述中记为 $k = \lceil s \rceil$），有\footnote{由 Bernstein 不等式，此处频率衰减因子应为 $2^{-k\ell}$（见下页末式），原件本页三处均笔误写作 $2^{-2k\ell}$。}
+  \begin{align*}
+    \|P_k F(P_{< k} f)\|_{L^2}
+    &\lesssim_{d, k} 2^{-2k\ell} \|\nabla^\ell F(P_{< k} f)\|_{L^2} \\
+    &\underset{\substack{\text{不断用} \\ \text{chain rule}}}{\lesssim}
+      2^{-2k\ell} \left\| \sup_{\substack{\ell_1 + \dots + \ell_r = \ell \\ 1 \le r \le \ell}}
+      |\nabla^{\ell_1} (P_{< k} f)| \cdots |\nabla^{\ell_r} (P_{< k} f)| \right\|_{L^2}.
+  \end{align*}
+  令 $\widetilde{P}_0 = P_{\le 0}$，$\widetilde{P}_k = P_k$（$k > 0$），则上式 $\lesssim 2^{-2k\ell} \|\sup \cdots\|_{L^2}$。
+
+  而由 Bernstein 不等式，
+  \[
+    \|\nabla^{\ell_i}(\widetilde{P}_{k_i} f)\|_{L^\infty} \lesssim_{d, \ell} 2^{k_i \ell_i} \|f\|_{L^\infty},
+  \]
+  当 $1 \le i \le \ell - 1$ 时，$\lesssim 2^{k_i \ell_i}$；当 $i = \ell$ 时，$\lesssim 2^{k_i \ell_i} \|\widetilde{P}_{k_r} f\|_{L^2}$。\footnote{此处原件将乘积项数 $r$ 与总导数阶数 $\ell$ 混写：应对前 $r - 1$ 个因子（$1 \le i \le r - 1$）取 $L^\infty$ 估计 $\lesssim 2^{k_i \ell_i}\|f\|_{L^\infty}$，对第 $r$ 个因子（$i = r$）取 $L^2$ 估计 $\lesssim 2^{k_r \ell_r}\|\widetilde{P}_{k_r} f\|_{L^2}$。下两行指标范围严格应为 $0 \le k_1 \le \dots \le k_r < k$（并对 $k_1, \dots, k_r$ 求和），且 $\|\widetilde{P}_{k_r} f\|_{L^2}$ 上方的平方系笔误，应为一次方；最终两边同乘 $2^{ks}$ 并利用 $\ell > s$ 的 Schur 检验即得 $\|f\|_{H^s}$ 界。}
+  \begin{align*}
+    \therefore\quad \|\nabla^\ell F(P_{< k} f)\|_{L^2}
+    &\lesssim \sup_{\substack{\ell_1 + \dots + \ell_r = \ell \\ k_1 \le \dots \le k_r < k}}
+      2^{k_1 \ell_1} \cdots 2^{k_r \ell_r} \|\widetilde{P}_{k_r} f\|_{L^2} \\
+    &= \sum_{1 \le k_r < k} 2^{k_r \ell} \|\widetilde{P}_{k_r} f\|_{L^2}^2, \\
+    \therefore\quad \|P_k F(P_{< k} f)\|_{L^2}
+    &\lesssim \sum_{1 \le k_r < k} 2^{k_r \ell} \cdot 2^{-k\ell} \|\widetilde{P}_{k_r} f\|_{L^2}^2.
+  \end{align*}
+  对 $k$ 求和，即得所求。\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection*{\S 5.4\quad 几乎正交性：Cotlar 引理}
+
+回顾 \S 3 中 C--Z 奇异积分 $L^2$ 有界性的证明，我们用到了 Fourier 变换化卷积为乘子，这要求 C--Z 核是平移不变的。下面我们介绍一种方法，避开了上面这种局限性，其方法是 Cotlar 引理。该引理也是调和分析中不可或缺的工具，尤其是在 $T1$ 定理（非卷积型奇异积分 $L^p$ 有界性）的证明中，更是统领性的 idea。
+
+\subsubsection*{1.\quad 几乎正交性}
+
+先从“正交性”一步步说起：
+
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+  \item 考虑 $T : \ell^2(\Z) \to \ell^2(\Z)$，
+  \[
+    \{\xi_j\}_{j \in \Z} \longmapsto \{\lambda_j \xi_j\}_{j \in \Z},
+  \]
+  $\{\lambda_j\}_{j \in \Z}$ 是一列固定的复数列。则 $\|T\|_{\ell^2 \to \ell^2} = \sup_j |\lambda_j|$。
+
+  \item 一般地，对一个 Hilbert 空间 $\mathcal{H}$，它可以写作 $\mathcal{H} = \bigoplus_{j \in \Z} \mathcal{H}_j$，任一 $f \in \mathcal{H}$ 可分解作 $f = \sum_j f_j$，$f_j \in \mathcal{H}_j$。现设 $T_j$ 为 $\mathcal{H}$ 上的算子且 $T_j \mathcal{H}_k = 0$ if $k \neq j$，并进一步假设 $T_j$ 的值域在 $\mathcal{H}_j$ 中。则
+  \begin{align*}
+    \|Tf\|_{\mathcal{H}}^2
+    &= \sum_{j, k} \langle T_j f_j, T_k f_k \rangle
+     = \sum_j \|T_j f_j\|_{\mathcal{H}_j}^2 \\
+    &\le \sup_j \|T_j\|_{\mathcal{H}_j \to \mathcal{H}_j}^2 \sum_j \|f_j\|_{\mathcal{H}_j}^2 \\
+    &\le M^2 \|f\|_{\mathcal{H}}^2.
+  \end{align*}
+
+  \item 若 $T = \sum_j T_j$，仅是
+  \[
+    \begin{cases}
+      \operatorname{Im}(T_j) \perp \operatorname{Im}(T_k), \\
+      \operatorname{Im}(T_j^*) \perp \operatorname{Im}(T_k^*),
+    \end{cases}
+    \qquad \text{i.e.\ } T_k^* T_j = T_k T_j^* = 0, \quad \forall\, j \neq k.
+  \]
+  注意到 $\overline{\operatorname{Im}(T_j^*)} = (\operatorname{Ker} T_j)^\perp$。设 $P_j : \mathcal{H} \to \overline{\operatorname{Im}(T_j^*)}$ 为投影，则 $\forall\, f \in \mathcal{H}$，$Tf = \sum_j T_j P_j f = \sum_j T_j f_j$，$f_j := P_j f$，从而\footnote{一般情形由各子空间 $\overline{\operatorname{Im}(T_j^*)}$ 两两正交及 Bessel 不等式有 $\sum_j \|f_j\|_{\mathcal{H}}^2 \le \|f\|_{\mathcal{H}}^2$，故最后一步一般为 $\le M^2 \|f\|_{\mathcal{H}}^2$。}
+  \begin{align*}
+    \|Tf\|_{\mathcal{H}}^2
+    &= \sum_j \|T_j f_j\|_{\mathcal{H}}^2
+     \le \sup_j \|T_j\|^2 \sum_j \|f_j\|_{\mathcal{H}}^2 \\
+    &= M^2 \|f\|_{\mathcal{H}}^2.
+  \end{align*}
+\end{enumerate}
+
+从 \textcircled{\scriptsize 1} $\to$ \textcircled{\scriptsize 3}，我们逐步放宽了对正交性的要求至 $T_j T_k^* = T_j^* T_k = 0$（$\forall\, j \neq k$），但仍然对“正交性”要求过高。例如，我们考虑 $T_j = P_j$ 为 Littlewood--Paley 投影，$P_j$ 不满足 \textcircled{\scriptsize 1}--\textcircled{\scriptsize 3} 中任一条。但是我们发现，$\|T_j^* T_k\|$ 随着 $|j - k|$ 增大会衰减（到 $0$），这也是所谓的“几乎正交”。那么是否有类似的定理来刻画 $\sum P_j$ 的算子范数呢？下面的 Cotlar 引理给出了答案。
+
+\begin{lemma}[Lemma 5.4.1，Cotlar]\label{lem:ha05-5.4.1}
+设 $\mathcal{H}$ 为 Hilbert 空间，$\{T_j\}_{j=1}^N$ 是有限多个 $\mathcal{H}$ 上的算子，$\gamma : \Z \to \R^+$ 满足：
+\begin{align*}
+  \|T_j^* T_k\| &\le \gamma^2(j - k), \\
+  \|T_j T_k^*\| &\le \gamma^2(j - k), \qquad \forall\, 1 \le k, j \le N, \\
+  \sum_{\ell \in \Z} \gamma(\ell) &=: A < \infty.
+\end{align*}
+则
+\[
+  \left\| \sum_{j=1}^N T_j \right\| \le A.
+\]
+\end{lemma}
+
+\begin{proof}[证明]
+令 $T = \displaystyle\sum_{j=1}^N T_j$。为证 $\|T\| \le A$，只用证 $\|T^* T\| \le A^2$。注意到
+\[
+  (T^* T)^n = \sum_{\substack{j_1, \dots, j_n = 1 \\ k_1, \dots, k_n = 1}}^N T_{j_1}^* T_{k_1} \cdots T_{j_n}^* T_{k_n}.
+\]
+而
+\begin{align*}
+  \|T_{j_1}^* T_{k_1} \cdots T_{j_n}^* T_{k_n}\|
+  &\le \|T_{j_1}\| \cdot \|T_{k_1} T_{j_2}^*\| \cdots \|T_{k_{n-1}} T_{j_n}^*\| \cdot \|T_{k_n}\|, \\
+  \|T_{j_1}^* T_{k_1} \cdots T_{j_n}^* T_{k_n}\|
+  &\le \|T_{j_1}^* T_{k_1}\| \cdots \|T_{j_n}^* T_{k_n}\|,
+\end{align*}
+从而
+\[
+  \|T_{j_1}^* T_{k_1} \cdots T_{j_n}^* T_{k_n}\|
+  \le \bigl(\|T_{j_1}\| \cdot \|T_{k_n}\|\bigr)^{1/2}
+      \cdot \prod_{i=1}^{n-1} \|T_{k_i} T_{j_{i+1}}^*\|^{1/2}
+      \cdot \prod_{i=1}^{n} \|T_{j_i}^* T_{k_i}\|^{1/2}.
+\]
+令 $B = \displaystyle\sup_{1 \le j \le N} \|T_j\| \le A$，有
+\begin{align*}
+  \|(T^* T)^n\|
+  &\le \sum_{\substack{j_1, \dots, j_n = 1 \\ k_1, \dots, k_n = 1}}^N
+       \|T_{j_1}\|^{1/2} \cdot
+       \bigl(\|T_{j_1}^* T_{k_1}\|^{1/2} \|T_{k_1} T_{j_2}^*\|^{1/2}\bigr) \cdots \\
+  &\qquad\qquad\qquad\qquad \cdot
+       \bigl(\|T_{k_{n-1}} T_{j_n}^*\|^{1/2} \|T_{j_n}^* T_{k_n}\|^{1/2}\bigr)
+       \|T_{k_n}\|^{1/2} \\
+  &\le \sum_{\substack{j_1, \dots, j_n = 1 \\ k_1, \dots, k_n = 1}}^N
+       \sqrt{B} \cdot \gamma(j_1 - k_1) \gamma(k_1 - j_2) \cdots
+       \gamma(k_{n-1} - j_n) \gamma(j_n - k_n) \sqrt{B} \\
+  &\le N B A^{2n-1}.
+\end{align*}
+开 $n$ 次方，令 $n \to \infty$ 即可。
+\end{proof}
+
+下面来看 Cotlar 引理几个应用，首先是 C--Z 奇异积分的 $L^2$ 有界性。
+
+\begin{corollary}[Corollary 5.4.1]\label{cor:ha05-5.4.1}
+设 $K$ 为 Calder\'on--Zygmund 核，$|\nabla K(x)| \le \dfrac{B}{|x|^{d+1}}$，则 $\|T\|_{2 \to 2} \le C B$。
+\end{corollary}
+
+\begin{proof}[证明]
+不妨 $B = 1$。下面开始“凑” Cotlar 引理的条件。
+
+取 $\psi$ 为 Littlewood--Paley bump 函数，$K_j(x) := K(x)\psi\!\left(\dfrac{x}{2^j}\right)$。则 $\forall\, j$：
+\begin{enumerate}[label=(\roman*)]
+  \item $\displaystyle\int K_j(x) \dd x = 0$；
+  \item $\|\nabla K_j\|_{L^\infty} \lesssim 2^{-j(d+1)}$；
+  \item $\displaystyle\int |K_j(x)| \dd x \lesssim 1$；
+  \item $\displaystyle\int |x| \cdot |K_j(x)| \dd x \lesssim 2^j$。
+\end{enumerate}
+
+令 $T_j f(x) = \displaystyle\int_{\R^d} K_j(x - y) f(y) \dd y$，$\forall\, f \in L^1_{\mathrm{loc}}(\R^d)$。
+
+下面对 $T_j$ 验证 Cotlar 引理的条件。注意到 $\widetilde{K}_j(x) = \overline{K_j}(-x)$，则
+\begin{align*}
+  (T_j^* T_k f)(x) &:= \int_{\R^d} (\widetilde{K}_j * K_k)(y) f(x - y) \dd y, \\
+  (T_j T_k^* f)(x) &:= \int_{\R^d} (K_j * \widetilde{K}_k)(y) f(x - y) \dd y.
+\end{align*}
+由 Young 不等式：
+\begin{align*}
+  \|T_j^* T_k\|_{2 \to 2} &\le \|\widetilde{K}_j * K_k\|_{L^1}, \\
+  \text{也} &\le \|K_j * \widetilde{K}_k\|_{L^1}.
+\end{align*}
+不妨 $j \ge k$。由于 $\displaystyle\int K_k(y) \dd y = 0$，我们有\footnote{下式第二行原件笔误写作 $\overline{K_j}(x)$，为与前项 $\overline{K_j}(y - x)$ 应用中值定理，应为 $\overline{K_j}(-x)$。}
+\begin{align*}
+  |(\widetilde{K}_j * K_k)(x)|
+  &= \left| \int_{\R^d} \overline{K_j}(y - x) K_k(y) \dd y \right| \\
+  &= \left| \int_{\R^d} \bigl(\overline{K_j}(y - x) - \overline{K_j}(-x)\bigr) K_k(y) \dd y \right| \\
+  &\le \int_{\R^d} \|\nabla K_j\|_{L^\infty} \, |y| \, |K_k(y)| \dd y \\
+  &\lesssim 2^{-j(d+1)} \cdot 2^k = 2^{-j(d+1) + k}.
+\end{align*}
+由于 $\operatorname{Spt}(\widetilde{K}_j * K_k) \subseteq \operatorname{Spt}(\widetilde{K}_j) + \operatorname{Spt}(K_k) \subseteq B(0, C \cdot 2^j)$ 知，
+\[
+  \|\widetilde{K}_j * K_k\|_{L^1} \lesssim 2^{-|j - k|}.
+\]
+
+取 $\gamma^2(\ell) = C \cdot 2^{-|\ell|}$，由 Cotlar 引理即有：
+\[
+  \left\| \sum_{j=-N}^N T_j \right\|_{2 \to 2} \le C, \qquad \forall\, N \ge 1.
+\]
+而对 $f \in \mathcal{S}(\R^d)$，$\displaystyle\sum_{j=-N}^N T_j f(x) \to Tf(x)$（$\forall\, x \in \R^d$），则\footnote{原件此处由 Fatou 引理所得右端漏写积分号 $\int$。}
+\[
+  \int |Tf|^2 \dd x
+  \le \liminf_{N \to \infty} \int \left| \sum_{j=-N}^N T_j f(x) \right|^2 \dd x
+  \le C^2 \|f\|_2^2.
+\]
+由 BLT 定理即得 $\|T\|_{2 \to 2} \le C$。
+\end{proof}
+
+\subsubsection*{2.\quad Calder\'on--Vaillancourt 定理}
+
+设 $a(x, \xi) \in C^\infty(\R^d \times \R^d)$，满足
+\[
+  \sup_{x, \xi} \bigl(|\partial_x^\alpha a(x, \xi)| + |\partial_\xi^\alpha a(x, \xi)|\bigr) \le B,
+  \qquad \forall\, |\alpha| \le 1 + 2d,
+\]
+\[
+  Tf(x) = \int_{\R^d} \e^{\ii x \cdot \xi} a(x, \xi) \hat{f}(\xi) \dd\xi,
+  \qquad \forall\, f \in \mathcal{S}(\R^d).
+\]
+对此类拟微分算子 $T$，我们可利用 Cotlar 引理巧证。
+
+\begin{theorem}[Thm 5.4.1]\label{thm:ha05-5.4.1}
+在如上条件下，$T : L^2 \to L^2$ 有界。
+\end{theorem}
+
+\begin{proof}[证明]
+不妨 $B = 1$。设 $\chi \in C_c^\infty(\R^d)$，\textnormal{s.t.}\ $\displaystyle\sum_{k \in \Z^d} \chi(\xi - k) = 1$（$\forall\, \xi \in \R^d$），\textnormal{i.e.}\ $\{\chi(\cdot - k)\}$ 是 $\R^d$ 的一组 \textnormal{pou}。
+
+$\chi$ 的存在性可直接构造：设 $\eta \ge 0$ 是 $C_c^\infty(\R^d)$ 的，满足 $\psi(x) = \displaystyle\sum_{k \in \Z^d} \eta(x - k) > 0$。由于 $\psi$ 一致正下界，则 $\chi = \eta / \psi$ 良定。
+
+令
+\begin{align*}
+  \chi_{k\ell}(x, \xi) &= \chi(x - k)\chi(\xi - \ell), \\
+  a_{k\ell}(x, \xi) &= a(x, \xi)\chi_{k\ell}(x, \xi), \\
+  (T_{k,\ell} f)(x) &= \int_{\R^d} \e^{\ii x \cdot \xi} a_{k\ell}(x, \xi) f(\xi) \dd\xi,
+  \qquad \forall\, f \in \mathcal{S}(\R^d).\footnotemark
+\end{align*}
+\footnotetext{由 Plancherel 定理，将原算子定义中的 $\hat{f}(\xi)$ 替换为 $f(\xi)$ 不改变其 $L^2 \to L^2$ 有界性。}
+
+下面的引理保证了 $\displaystyle\sup_{k,\ell} \|T_{k,\ell}\|_{2 \to 2} \le C$。
+
+\begin{lemma}[Lemma 5.4.2，Schur's Test]\label{lem:ha05-5.4.2}
+在 $(X \times Y,\, \mu \otimes \nu)$ 上定义
+\[
+  Tf(x) = \int_Y K(x, y) f(y) \nu(\mathrm{d}y),
+\]
+$K$ 可测，则：
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+  \item $\|T\|_{1 \to 1} \le \displaystyle\sup_{y \in Y} \int_X |K(x, y)| \mu(\mathrm{d}x) =: A$；
+  \item $\|T\|_{\infty \to \infty} \le \displaystyle\sup_{x \in X} \int_Y |K(x, y)| \nu(\mathrm{d}y) =: B$；
+  \item $\|T\|_{p \to p} \le A^{1/p} B^{1/p'}$，$1 \le p \le \infty$；\footnote{原件此处笔误写作 $\|T\|_{p \to p'}$，由 (i)、(ii) 经 Riesz--Thorin 插值应为 $\|T\|_{p \to p} \le A^{1/p} B^{1/p'}$。}
+  \item $\|T\|_{1 \to \infty} \le \|K\|_{L^\infty(X \times Y)}$。
+\end{enumerate}
+\end{lemma}
+
+下面 \textbf{Claim}：
+\begin{align*}
+  \|T_{k',\ell'}^* T_{k,\ell}\|_{2 \to 2} &\lesssim \langle k' - k \rangle^{-2d-1} \langle \ell' - \ell \rangle^{-2d-1}, \\
+  \|T_{k',\ell'} T_{k,\ell}^*\|_{2 \to 2} &\lesssim \langle k' - k \rangle^{-2d-1} \langle \ell' - \ell \rangle^{-2d-1},
+  \qquad \forall\, k, k', \ell, \ell' \in \Z^d.
+\end{align*}
+若 Claim 成立，则对 $k, \ell$ 求和后 $< \infty$。\footnote{即对 Claim 右端开方后满足 Cotlar 引理的绝对可和条件：$\sum_{k,\ell \in \Z^d} \langle k \rangle^{-d-1/2} \langle \ell \rangle^{-d-1/2} < \infty$。}由 Cotlar 引理即有：
+\[
+  \left\| \sum_{|k| < N} \sum_{|\ell| < N} T_{k,\ell} f \right\|_2 \le C \|f\|_{L^2},
+  \qquad \forall\, f \in \mathcal{S}(\R^d).
+\]
+令 $N \to \infty$ 即可完成证明。
+
+\textbf{证明 Claim：}注意到
+\[
+  T_{k,\ell}^* g(\xi) = \int_{\R^d} \e^{-\ii x \cdot \xi} \overline{a_{k\ell}(x, \xi)} g(x) \dd x,
+\]
+则 $T_{k,\ell}^* T_{k',\ell'} \neq 0 \implies |k - k'| \le C$。同样，$T_{k,\ell} T_{k',\ell'}^* \neq 0 \implies |\ell - \ell'| \le C$。
+
+$T_{k,\ell}^* T_{k',\ell'}$ 的积分核为
+\[
+  K_{k,\ell,k',\ell'}(\xi, \eta)
+  = \int_{\R^d} \e^{-\ii x \cdot (\xi - \eta)} \overline{a_{k\ell}(x, \xi)} a_{k'\ell'}(x, \eta) \dd x.
+\]
+此时由于相函数没有临界点（将 $\ell, \ell'$ 取成使得在 $\overline{a_{k,\ell}(x, \xi)} a_{k',\ell'}(x, \eta)$ 支集上 $|\xi - \eta| \ge 1$），由震荡积分估计，分部积分 $2d + 1$ 次，
+\[
+  |K_{k,\ell,k',\ell'}(\xi, \eta)| \lesssim |\ell - \ell'|^{-2d-1}.
+\]
+而积分核关于 $\xi, \eta$ 的支集有界，由 Schur test，$\|T_{k,\ell}^* T_{k',\ell'}\| \lesssim \langle \ell' - \ell \rangle^{-2d-1}$。对 $k$ 也是同理。
+\end{proof}
+
+\end{document}

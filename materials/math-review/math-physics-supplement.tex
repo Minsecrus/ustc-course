@@ -1,0 +1,186 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{数理方程 · 补充题合集}
+\ExamNote{节选自杨光灿烂整理的《数理方程历年真题汇总》2020 年版第 37–38 页，完整重排 10 题。}
+
+\section*{一、模型与方程分类}
+\begin{enumerate}
+\item 若电报方程
+\[
+u_{xx}=CLu_{tt}+(CR+LG)u_t+GRu,\qquad C,L,R,G\ \text{为常数},
+\]
+有形如 $u(x,t)=A(t)f(x-at)$ 的解（称为阻尼波），其中 $f$ 是任意函数，试求此时 $C,L,R,G$ 之间应满足的关系。
+\item 半径为 $a$ 的半圆形平板表面绝热，圆周边界保持常温 $u_0$，直径边界保持常温 $u_1$。求平板处于稳恒状态（即与时间无关的状态）时的温度分布。
+\item 考虑方程 $x^2u_{xx}-y^2u_{yy}=0$。
+\begin{enumerate}[label=(\alph*)]
+\item 讨论该方程在实平面 $\R^2$ 上所属的类型。
+\item 在右半平面 $\{(x,y)\mid x>0,\ -\infty<y<+\infty\}$ 上将方程化为标准形式。
+\item 在区域 $M=\{(x,y)\mid 1<x<\e,\ -\infty<y<+\infty\}$ 上给定边界条件 $u(1,y)=u(\e,y)=0$，写出由此构成的定解问题。考虑应用分离变量法所得的 Sturm--Liouville 问题，找出所有固有值及固有函数。
+\end{enumerate}
+\ExamNote{在 $y=0$ 处方程退化，换元时需单独考虑。}
+\end{enumerate}
+\section*{二、初边值问题}
+\begin{enumerate}[start=4]
+\item 分别在 (a)~$f(t,x)=0$，(b)~$f(t,x)=1$，(c)~$f(t,x)=t^2x$ 时，求解
+\[
+\begin{cases}
+u_t-4u_x+f(t,x)u=0,&t>0,\ -\infty<x<+\infty,\\
+u|_{t=0}=x^2+\ln x.
+\end{cases}
+\]
+\ExamNote{初值中的实对数只在 $x>0$ 有定义。沿特征线回溯需满足 $x+4t>0$。}
+\item 求解圆柱内的定解问题
+\[
+\begin{cases}
+\Delta_3u=0,& r<1,\ 0<z<1,\\
+u|_{r=0}\ \text{有界},\quad u_r|_{r=1}=0,\\
+u|_{z=0}=0,\quad u|_{z=1}=3J_0(ar)+5J_0(br).
+\end{cases}
+\]
+其中 $r=\sqrt{x^2+y^2}$，$0<a<b$，且 $J_0'(a)=J_0'(b)$。
+\ExamNote{原题仅给出两导数相等。若要直接将这两项各自作为满足侧壁条件的本征函数，还须两导数均为零。}
+\end{enumerate}
+\newpage
+\section*{三、热方程与格林函数}
+\begin{enumerate}[start=6]
+\item 求解定解问题
+\[
+\begin{cases}
+u_t=u_{xx}+3u+a^2u_{yy},\\
+u|_{t=0}=\varphi(x,y),
+\end{cases}
+\]
+并求出 $a=0$，$\varphi(x,y)=\delta(x)$ 时的解。
+\item 已知区域 $V=\{(x,y,z)\mid x>0,\ x^2+y^2+z^2<1\}$，求其 Green 函数。
+\item 求解定解问题
+\[
+\begin{cases}
+\Delta_2u=0,\\
+u|_{r=1}=0,\quad u|_{r=\e}=0,\\
+u|_{\theta=0}=0,\quad u|_{\theta=\pi/3}=r.
+\end{cases}
+\]
+\end{enumerate}
+\section*{四、波动方程}
+\begin{enumerate}[start=9]
+\item 求解定解问题
+\[
+\begin{cases}
+u_{tt}=u_{xx}+2u_x+\delta(t-1,x-2),&0<x<3,\ t>0,\\
+u(t,0)=0,\quad u(t,3)=0,\\
+u(0,x)=1,\quad u_t(0,x)=0.
+\end{cases}
+\]
+\ExamNote{第 8、9 题的边界数据或初边值在角点处不相容。使用级数解时注意区分区间内部与端点。}
+\item 考察定解问题
+\[
+\begin{cases}
+u_{tt}=4u_{xx}+f(t,x),&0<x<\pi,\ t>0,\\
+u|_{x=0}=0,\quad u|_{x=\pi}=0,&t>0,\\
+u|_{t=0}=\phi(x),\quad u_t|_{t=0}=\psi(x),&0<x<\pi.
+\end{cases}
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 当 $f(t,x)=0$ 时，求此定解问题的解 $u_1$。
+\item 当 $f(t,x)=\sin 2x\sin\omega t$（其中 $\omega\ne4$），$\phi(x)=0$，$\psi(x)=0$ 时，求此定解问题的解 $u_2$。
+\end{enumerate}
+\end{enumerate}
+\end{document}

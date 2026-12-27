@@ -1,0 +1,223 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{代数学基础 · 期末复习提纲}
+\ExamNote{据原神 2024 年 1 月 1 日个人提纲整理，保留当时课程范围，补充条件与例题。}
+
+\textbf{适用范围}\quad 这是 2023 年秋季课程的个人复习提纲。原作者说明正文压缩较多，可能有错误和遗漏，建议配合课本、课堂讲义与习题复习。本篇依原稿的四章重组定义、定理和计算方法，补入示例。2025 年秋季的两学分版本已调整循环群、对称群等内容。
+
+\section*{一、群、环、域的初步认识}
+\subsection*{从结构到判定}
+非空集合上有结合运算得到半群，加上幺元得到含幺半群，再要求每个元素可逆得到群。若交换则称阿贝尔群。群的幺元、元素的逆元唯一，左右消去律成立。非空 $H\subseteq G$ 是子群的判据是对任意 $a,b\in H$ 都有 $ab^{-1}\in H$。若对每个 $g\in G$ 都有 $gHg^{-1}=H$，则 $H$ 为正规子群，陪集相乘 $(aH)(bH)=abH$ 定义商群 $G/H$。
+
+环的加法为阿贝尔群，乘法为含幺半群，两者满足左右分配律。零元、幺元和每个元素的负元唯一，$a0=0a=0$，$1=0$ 当且仅当环为零环。展开有限和时要保持因子的先后顺序。环中可逆元构成单位群 $R^\times$。非零交换环若无零因子，称整环；若每个非零元均可逆，称域。
+\begin{itemize}
+\item 子环含原环的 1，对减法、乘法封闭。域的子环还对非零元取逆封闭便是子域。
+\item 双边理想对减法和任意环元的左右乘法封闭，且非空。$I+J,I\cap J,IJ$ 都是理想，$IJ$ 取有限个 $a_ib_i$ 之和，其中 $a_i\in I,\ b_i\in J$。
+\item 交换环中 $(a_1,\ldots,a_n)=\sum_i a_iR$ 是包含这些元素的最小理想。$aR=(0)$ 等价于 $a=0$，$aR=R$ 等价于 $a$ 可逆。
+\item 整环中，非零非单位 $p$ 若只能分解为一个单位乘以一个与 $p$ 相伴的元素，称 $p$ 不可约。每个非零非单位都可分解为不可约元之积且除次序、单位因子外唯一，称唯一分解整环。每个理想均为主理想，称主理想整环。若有取非负整数值的欧几里得函数，使带余除法所得非零余数的函数值严格小于除数的，称欧几里得整环。
+\end{itemize}
+\subsection*{同态的核与像}
+群同态 $f$ 保乘法、幺元与逆元，核为 $\{g\mid f(g)=1\}$，像为目标群的子群。环同态保持加法、乘法与 1，因而保持零、负元与单位的逆元，在单位群上诱导群同态。核为 $\{a\mid f(a)=0\}$，是理想，目标环非零时核不含 1；像为子环。两类同态都是核平凡当且仅当单射。双射同态为同构，逆也是同构。所有自同构在复合下构成自同构群。
+
+\section*{二、群论基础}
+\subsection*{循环群与 Lagrange 定理}
+$\langle S\rangle$ 表示包含 $S$ 的最小子群。$G=\langle g\rangle$ 时 $G$ 为循环群，元素 $g$ 的阶等于 $|\langle g\rangle|$。若该阶为有限数 $k$，则
+\[
+g^i=g^j\iff k\mid i-j,\qquad
+\operatorname{ord}(g^i)=\frac{k}{\gcd(i,k)},\qquad
+G\cong\Z/k\Z.
+\]
+此时 $g^i$ 为生成元恰当 $(i,k)=1$，故自同构群同构于 $(\Z/k\Z)^\times$。若阶无穷，各幂互异，$G\cong\Z$，生成元只有 $g,g^{-1}$，自同构群同构于 $\Z/2\Z$。在指定生成元后，乘法关系可改写为关于指数的同余式，模数是生成元的阶。
+
+$\Z$ 的子群为 $d\Z$（$d\ge0$），$\Z/m\Z$ 的子群为 $\langle\bar d\rangle$（$d>0,\ d\mid m$），后者的阶是 $m/d$。多个整数生成的子群由其最大公因数生成，在模 $m$ 的群中求最大公因数时要把 $m$ 也算进去。
+
+对 $H\le G$，左陪集 $aH$ 构成对 $G$ 的划分，每类取一个代表得到左陪集代表系。右陪集 $Ha$ 同理。左右陪集数相等，记作 $[G:H]$。有限群有 $|G|=|H|[G:H]$，从而 $g^{|G|}=1$。每个素数 $p$ 阶群均同构于 $\Z/p\Z$ 的加法群，每个 $p$ 阶域均同构于 $\mathbb F_p$。
+\subsection*{原根与素数幂}
+对 $m\ge2$，单位群 $(\Z/m\Z)^\times$ 是循环群当且仅当
+\[
+m=2,\ 4,\ p^\alpha,\ 2p^\alpha\qquad(p\text{ 为奇素数},\ \alpha\ge1).
+\]
+它的生成元称为原根。检验 $g$ 时先验证 $(g,m)=1$，再对 $\varphi(m)$ 的每个不同素因子 $q$ 检查 $g^{\varphi(m)/q}\not\equiv1\pmod m$。例如模 13 时，$2^6\equiv-1,\ 2^4\equiv3$，故 2 的阶为 12。
+
+记 $p^\alpha\parallel n$ 表示 $p^\alpha\mid n$ 而 $p^{\alpha+1}\nmid n$。若 $p\nmid ab$，$p^\alpha\parallel a-b$，$\alpha\ge1$，且 $p$ 为奇素数或 $\alpha\ge2$，则对 $k\ge0$ 有 $p^{\alpha+k}\parallel a^{p^k}-b^{p^k}$。
+对于 $2$ 的幂，模 2 的单位群平凡，模 4 的单位群由 $-1$ 生成。$\alpha\ge3$ 时
+\[
+(\Z/2^\alpha\Z)^\times=\langle-1,5\rangle\cong\Z/2\Z\times\Z/2^{\alpha-2}\Z.
+\]
+\subsection*{二次剩余}
+以下 $p$ 为奇素数。对 $p\nmid a$，$x^2=a$ 在 $\mathbb F_p$ 中有解，等价于 $x^2-a$ 可约，也等价于 Legendre 符号 $\left(\frac ap\right)=1$。无解时符号为 $-1$，$p\mid a$ 时规定为 0。解的个数是 $1+\left(\frac ap\right)$。符号在 $\mathbb F_p^\times$ 上为乘法同态。
+\begin{align*}
+\left(\frac ap\right)&\equiv a^{(p-1)/2}\pmod p,
+&
+\left(\frac{-1}p\right)&=(-1)^{(p-1)/2},\\
+\left(\frac2p\right)&=(-1)^{(p^2-1)/8},
+&
+\left(\frac pq\right)\left(\frac qp\right)&=(-1)^{(p-1)(q-1)/4}\quad(p\ne q).
+\end{align*}
+最后一式中 $q$ 也是奇素数。仅当两者都模 4 余 3 时，互换分子分母才变号。另有 Gauss 引理，令 $\mu$ 为 $a,2a,\ldots,((p-1)/2)a$ 的最小非负余数中大于 $p/2$ 的个数，则 $p\nmid a$ 时 $\left(\frac ap\right)=(-1)^\mu$。
+\subsection*{对称群与交错群}
+同样大小的有限集合具有同构的对称群。$S_n$ 的元素可唯一分解成不相交轮换之积，忽略 1 轮换及书写次序。不相交轮换可交换，一般的置换不可随意交换。以下从右向左复合。
+\[
+(i_1\,\cdots\,i_k)^{-1}=(i_k\,\cdots\,i_1),\quad
+(i_1\,\cdots\,i_k)=(i_1\,i_k)(i_1\,i_{k-1})\cdots(i_1\,i_2).
+\]
+\begin{itemize}
+\item 轮换型 $1^{\lambda_1}\cdots n^{\lambda_n}$ 记录各长度的轮换数，含不动点。两置换共轭当且仅当轮换型相同，共轭类数等于 $n$ 的分拆数。
+\item 当 $1<i<j$ 时 $(i\,j)=(1\,i)(1\,j)(1\,i)$。当 $i<j$ 时，先依次写 $(i\,i+1),\ldots,(j-1\,j)$，再从 $(j-2\,j-1)$ 倒写至 $(i\,i+1)$，所得乘积是 $(i\,j)$。因此所有 $(1\,j)$ 或所有相邻对换均能生成 $S_n$。
+\item 对换个数的奇偶性与分解无关。记 $N(\sigma)$ 为逆序数，则 $\sigma$ 可用 $N(\sigma)$ 个相邻对换写出，且
+\[
+\sgn(\sigma)=(-1)^{N(\sigma)}=(-1)^{\sum_i(i-1)\lambda_i}.
+\]
+对 $n\ge2$，这是 $S_n$ 到 $\{1,-1\}$ 的唯一非平凡同态。其核 $A_n$ 是正规子群，阶为 $n!/2$。
+\item $K_4=\{1,(12)(34),(13)(24),(14)(23)\}$ 在 $S_4$ 和 $A_4$ 中都正规。只含平凡正规子群和自身作为正规子群的非平凡群叫单群。$n\ge5$ 时 $A_n$ 为单群，$A_5$ 是阶最小的非交换单群。
+\end{itemize}
+\textbf{例}\quad $(1\,4\,2)(3\,5)\in S_5$ 的型为 $2^13^1$，故符号为 $(-1)^{1+2}=-1$。两轮换不相交，阶为 $\operatorname{lcm}(3,2)=6$。
+
+\newpage
+\section*{三、整除理论与同余理论}
+\subsection*{整数与域上多项式的对应}
+取 $D=\Z$ 或 $F[x]$，其中 $F$ 是域。$a\mid b$ 当且仅当 $b\in(a)$。对 $b\ne0$，带余除法 $a=bq+r$ 有唯一的商与余数。在整数中要求 $0\le r<|b|$，在多项式中要求 $r=0$ 或 $\deg r<\deg b$。两种环均为主理想整环，非零理想中取最小正整数或次数最小的首一多项式，再作带余除法即可证明。
+
+对不同时为零的 $a,b$，将最大公因数 $d$ 规范为正整数或首一多项式。扩展欧几里得算法反复用 $\gcd(a,b)=\gcd(b,a-qb)$，再回代得
+\[
+(d)=(a)+(b),\qquad d=ua+vb,\qquad \gcd(a/d,b/d)=1.
+\]
+交换顺序、乘以单位、将一方加上另一方的倍数都不改变 $d$。共同乘非零因子 $h$ 时，新最大公因数为 $hd$ 的规范化形式。若 $(c,b)=1$ 且 $c\mid ab$，则 $c\mid a$，由此还有 $(c,ab)=(c,a)$。素数或不可约多项式整除乘积时必整除某一因子。非零整数可唯一写成符号乘素数幂之积，非零多项式可唯一写成首项系数乘首一不可约多项式之积，均不计顺序。
+
+\subsection*{同余、商环与可逆元}
+$a\equiv b\pmod m$ 表示 $m\mid a-b$。同余关系与加、减、乘兼容，因而可代入多项式。模数可换成任一因子，若有多个模数则同时同余等价于模最小公倍数同余。消去因子 $c$ 时要调整模数，
+\[
+ac\equiv bc\pmod m\iff a\equiv b\pmod{m/\gcd(c,m)}.
+\]
+取整数 $m\ge2$ 或次数至少为 1 的多项式 $m$。$D/(m)$ 中每个类有唯一的带余除法余数代表。$[a]$ 可逆等价于 $(a,m)=1$，逆可从 Bézout 等式读出。商环为整环等价于它为域，也等价于 $m$ 是素数或不可约多项式。
+
+若 $m_i$ 两两互素，$M=\prod_i m_i$，则 $D/(M)\cong\prod_iD/(m_i)$。解 $x\equiv a_i\pmod{m_i}$ 时令 $M_i=M/m_i$，求 $M_i u_i\equiv1\pmod{m_i}$，解为 $x\equiv\sum_i a_iM_i u_i\pmod M$。例如在 $\Q[x]$ 中，求 $f(1)=2,\ f(-1)=4$ 且次数小于 2 的多项式，解 $f\equiv2\pmod{x-1},\ f\equiv4\pmod{x+1}$ 得 $f=3-x$。
+
+\subsection*{整数情形的计数}
+设 $d=\gcd(a,m)$，$ax\equiv b\pmod m$ 有解当且仅当 $d\mid b$，有解时恰有 $d$ 个模 $m$ 的解类。它们合起来是模 $m/d$ 的一个解类。乘 $a$ 的加法群同态的核为 $(m/d)\Z/m\Z$，像为 $d\Z/m\Z$。
+$\varphi(m)$ 为单位群的阶，由中国剩余定理知它是积性函数，$\varphi(p^k)=p^{k-1}(p-1)$。若 $(a,m)=1$，则 $a^{\varphi(m)}\equiv1\pmod m$。若 $p$ 为素数，则对任意整数 $a$ 有 $a^p\equiv a\pmod p$。
+
+\newpage
+\section*{四、多项式}
+\subsection*{零点、重数与系数}
+对 $a\in F$，$f(x)=(x-a)q(x)+f(a)$，故 $f(a)=0$ 当且仅当 $(x-a)\mid f$。非零 $n$ 次多项式至多有 $n$ 个不同根。唯一写成 $f=(x-a)^m g,\ g(a)\ne0$ 时，$m$ 是 $a$ 的重数，允许为 0。若 $m\ge1$，则 $(x-a)^{m-1}\mid f'$。因此
+\[
+a\text{ 是重根}\iff f(a)=f'(a)=0\iff \gcd(f,f')(a)=0.
+\]
+单根满足 $f(a)=0$ 且 $f'(a)\ne0$。若 $\gcd(f,f')=1$ 则无重根。正特征下形式导数可能恒为零，如 $\mathbb F_p[x]$ 中 $(x^p-1)'=0$。
+
+若 $f=\sum_{j=0}^n a_jx^j=a_n\prod_{i=1}^n(x-x_i)$，$a_n\ne0$，计重数列根。Vieta 定理给出
+\[
+e_k(x_1,\ldots,x_n)=\sum_{1\le i_1<\cdots<i_k\le n}x_{i_1}\cdots x_{i_k}
+=(-1)^k\frac{a_{n-k}}{a_n}.
+\]
+任意对称多项式都能唯一写成初等对称多项式 $e_1,\ldots,e_n$ 的多项式，后者代数独立。例如 $\sum_i x_i^2=e_1^2-2e_2$。判别式 $a_n^{2n-2}\prod_{i<j}(x_i-x_j)^2$ 在有重根时且仅在此时为零。
+\subsection*{不可约性}
+\begin{itemize}
+\item 次数最小的非常数因子必不可约。二、三次多项式不可约等价于没有域内零点；四次起可能没有根却有两个二次因子。
+\item 代数学基本定理说明每个非常数复多项式都有根，因而按重数计有与次数相同个根。复数域上不可约多项式只有一次的，实数域上还有判别式小于零的二次多项式。
+\item 在 $\Z[x]$ 中除数首一时带余除法可行。系数的正最大公因数为 1 的多项式称本原多项式。每个非零有理系数多项式可唯一写成 $c f_0$，其中 $c\in\Q^\times$，$f_0$ 为首项系数为正的本原整系数多项式。
+\item Gauss 引理说明非零整系数多项式的乘积本原当且仅当各因子均本原。本原非常数多项式在 $\Z[x]$ 与 $\Q[x]$ 中的不可约性相同。若 $R$ 是唯一分解整环，则 $R[x]$ 也是。$\Z[x]$ 的单位只有 $\pm1$。
+\item 若整系数 $f$ 有既约有理根 $p/q$ 且 $p\ne0$，则 $p\mid a_0,\ q\mid a_n$。常数项为零时先提出 $x$。
+\item Eisenstein 判别法要求有素数 $p$ 满足 $p\nmid a_n$，$p\mid a_i\ (0\le i<n)$，而 $p^2\nmid a_0$，则 $f$ 在 $\Q[x]$ 中不可约。整平移 $f(x)\mapsto f(x+h)$ 保持不可约性。
+\end{itemize}
+\textbf{例}\quad 对 $f=x^4+1$，平移得 $f(x+1)=x^4+4x^3+6x^2+4x+2$。以 $p=2$ 应用 Eisenstein 判别法，再用平移和本原性，知 $f$ 在 $\Z[x]$ 中不可约。
+\end{document}

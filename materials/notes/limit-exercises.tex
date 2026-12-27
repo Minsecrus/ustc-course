@@ -1,0 +1,872 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{概率极限理论补充习题与解答（2016 年春）}
+
+\section*{第 1 节补充习题}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item 对任意 $\mathrm{r.v.}$ 序列 $X_n$，证明：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0 \Rightarrow \dfrac{X_n}{n} \xrightarrow{\mathbb{P}} 0$；
+  \item $X_n \xrightarrow{\mathrm{a.s.}} 0 \Rightarrow \dfrac{S_n}{n} \xrightarrow{\mathrm{a.s.}} 0$；
+  \item $X_n \xrightarrow{L^p} 0 \Rightarrow \dfrac{S_n}{n} \xrightarrow{L^p} 0$，$p \ge 1$；
+  \item 举反例，独立 $X_n \xrightarrow{\mathbb{P}} 0 \not\Rightarrow \dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0$。
+\end{enumerate}
+
+\begin{proof}[\bfseries 证明]
+(2) 由 Stolz 定理可得。
+
+(1) $\forall \eps > 0$，$\dfrac{X_n}{n} = \dfrac{S_n - S_{n-1}}{n}$，
+\begin{align*}
+\mathbb{P}\left(\left|\frac{X_n}{n}\right| > \eps\right)
+&= \mathbb{P}\left(\left|\frac{S_n - S_{n-1}}{n}\right| > \eps\right) \\
+&\le \mathbb{P}\left(\left|\frac{S_n}{n}\right| > \frac{\eps}{2}\right)
+  + \mathbb{P}\left(\left|\frac{S_{n-1}}{n-1}\right| > \frac{\eps}{2}\cdot\frac{n}{n-1}\right)
+  \to 0 \quad \text{as } n \to \infty.
+\end{align*}
+
+(3)
+\[
+\mathbb{E}\left|\frac{S_n}{n}\right|^p
+\le \frac{\sum_{i=1}^n \mathbb{E}|X_i|^p}{n}
+\xlongequal{\text{Stolz}} \frac{\mathbb{E}|X_n|^p}{1} \to 0.
+\]
+
+(4) 反例：
+\[
+X_n = \begin{cases}
+  2^n, & \text{with Prob. } \dfrac{1}{n}, \\[6pt]
+  0, & \text{with Prob. } 1 - \dfrac{1}{n}.
+\end{cases}
+\]
+$n\mathbb{P}(|X_n| > n) = 1 \not\to 0$。
+\end{proof}
+
+\item 若 $\mathbb{E}|X| < \infty$，证明：$\forall \eps > 0$，$\displaystyle\sum_{n=1}^\infty 2^n \mathbb{P}(|X| \ge 2^n\eps) < \infty$。
+
+\begin{proof}[\bfseries 证]
+$\forall \eps > 0$，
+\begin{align*}
+\sum_{n=1}^\infty 2^n \mathbb{P}(|X| \ge 2^n \eps)
+&= \sum_{n=1}^\infty 2^n \sum_{k=n}^\infty \mathbb{P}(2^k \eps \le |X| < 2^{k+1}\eps) \\
+&= \sum_{n=1}^\infty 2^n \sum_{k=n}^\infty \mathbb{E} 1_{\{2^k\eps \le |X| < 2^{k+1}\eps\}} \\
+&\le \sum_{n=1}^\infty 2^n \cdot \sum_{k=n}^\infty \mathbb{E}\left[\frac{|X|}{2^k\eps} 1_{\{2^k\eps \le |X| < 2^{k+1}\eps\}}\right] \\
+&= \sum_{n=1}^\infty \sum_{k=n}^\infty \mathbb{E}\left[\frac{|X|}{2^{k-n}\eps} 1_{\{2^k\eps \le |X| < 2^{k+1}\eps\}}\right] \\
+&= \sum_{k=1}^\infty \sum_{n=1}^k \mathbb{E}\left[\frac{|X|}{2^{k-n}\eps} 1_{\{2^k\eps \le |X| < 2^{k+1}\eps\}}\right] \\
+&\le \sum_{k=1}^\infty 2\mathbb{E}\left[\frac{|X|}{\eps} 1_{\{2^k\eps \le |X| < 2^{k+1}\eps\}}\right] \\
+&= 2\frac{\mathbb{E}|X|}{\eps} < \infty. \qedhere
+\end{align*}
+\end{proof}
+
+\item $X, X'$ $\mathrm{i.i.d.}$，证明：$\forall p > 0$，$\mathbb{E}|X|^p < \infty \Leftrightarrow \mathbb{E}|X - X'|^p < \infty$。
+
+\begin{proof}[\bfseries 证]
+$\Rightarrow$：
+\[
+\mathbb{E}|X - X'|^p \le 2^{p+1}\mathbb{E}|X|^p < \infty.
+\]
+
+$\Leftarrow$：由对称化不等式，$\forall x > 0$，
+\[
+\mathbb{P}(|X - X'| > x) \ge \frac{1}{2}\mathbb{P}(|X - mX| \ge x).
+\]
+\begin{align*}
+\Rightarrow \int_0^\infty p x^{p-1} \mathbb{P}(|X - X'| \ge x)\dd x
+&\ge \frac{1}{2}\int_0^\infty p x^{p-1} \mathbb{P}(|X - X'| \ge x)\dd x \\
+\Rightarrow \infty > \mathbb{E}|X - X'|^p &\ge \frac{1}{2}\mathbb{E}|X - mX|^p \\
+\Rightarrow \frac{1}{2^p}\|X - mX\|_p &\le \|X - X'\|_p < \infty.
+\end{align*}
+$X - mX \in L^p \Rightarrow X \in L^p$。
+\end{proof}
+
+\item 举例说明：$X_n$ $\mathrm{i.i.d.}$，$\dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0 \not\Rightarrow \dfrac{S_n}{n} \xrightarrow{\mathrm{a.s.}} 0$。
+
+\begin{proof}[\bfseries 证明]
+设 $X_n$ $\mathrm{i.i.d.}$，
+\[
+\mathbb{P}(X_1 = \pm n) = \frac{c}{n^2 \log n}, \quad n \ge 3, \qquad
+c = \frac{1}{2\sum_{n=3}^\infty \frac{1}{n^2\log n}}.
+\]
+先证 $X_n \xrightarrow{\mathbb{P}} 0$（应为 $\dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0$）：
+\begin{align*}
+n\mathbb{E}\bigl[X_1 1_{\{|X_1| > n\}}\bigr]
+&= n\sum_{k > n} \frac{ck}{k^2 \log k}
+\lesssim n \cdot \frac{1}{n\log n} \to 0, \\
+\frac{1}{n^2}\cdot n\mathbb{E}\bigl[X_1^2 1_{\{|X_1| \le n\}}\bigr]
+&= \frac{1}{n}\sum_{k=3}^n \frac{ck^2}{k^2 \log k}
+\lesssim \frac{1}{\log n} \to 0.
+\end{align*}
+$\therefore$ 由 Feller's Thm $\Rightarrow \dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 0$。
+
+下证并不 $\mathrm{a.s.}$ 趋于 $0$：
+\[
+\mathbb{P}(|X_1| > n) = O\left(\frac{1}{n\log n}\right)
+\Rightarrow \sum_{n=1}^\infty \mathbb{P}(|X_n| > n) = \infty.
+\]
+由第二 Borel--Cantelli 引理，$\mathbb{P}(|X_n| > n \text{ i.o.}) = 1$。又 $|X_n| = |S_n - S_{n-1}|$，
+\[
+\Rightarrow \mathbb{P}\left(|S_n| > \frac{n}{2} \text{ i.o.}\right) = 1
+\Rightarrow \frac{S_n}{n} \mathrel{\cancel{\xrightarrow{\mathrm{a.s.}}}} 0. \qedhere
+\]
+\end{proof}
+
+\setcounter{enumi}{2}
+\item
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明：$\forall T > 0, t > 0$，
+  \[
+  \lim_{n\to\infty} \e^{-nt}\sum_{k \le nT} \frac{(nt)^k}{k!}
+  = \begin{cases}
+    1, & T > t, \\
+    0, & T < t.
+  \end{cases}
+  \]
+  \item $F$ 是一非负 $\mathrm{r.v.}$ 的 $\mathrm{d.f.}$，$\phi(\lambda) = \displaystyle\int_0^\infty \e^{-\lambda t}\dd F(t)$，$\lambda > 0$。证明：$\forall T > 0$，
+  \[
+  \sum_{k \le nT} \frac{(-n)^k}{k!}\phi^{(k)}(n) \to F(T).
+  \]
+\end{enumerate}
+
+\begin{proof}[\bfseries 证明]
+(1) $X_n \sim \mathrm{Poi}(1)$，$\mathbb{E}X_n = 1$，$S_n = X_1 + \cdots + X_n \sim \mathrm{Poi}(n)$。由弱大数律 $\dfrac{S_n - n}{n} \xrightarrow{\mathbb{P}} 0 \Rightarrow \dfrac{S_n}{n} \xrightarrow{\mathbb{P}} 1$。
+
+$T < t$ 时，$\exists \eps > 0$，$\dfrac{T}{t} < 1 - \eps$，
+\[
+\e^{-nt}\sum_{k \le nT} \frac{(nt)^k}{k!}
+= \mathbb{P}(t S_n \le Tn)
+\le \mathbb{P}\left(\frac{S_n}{n} \le 1 - \eps\right) \to 0 \quad \text{as } n \to \infty.
+\]
+
+$T > t$ 时，$\exists \eps > 0$，$1 + \dfrac{\eps}{2} < \dfrac{T}{t} < \eps + 1$，
+\[
+\therefore \mathbb{P}\left(\frac{S_n}{n} \le 1 + \frac{\eps}{2}\right)
+< \mathbb{P}\left(\frac{S_n}{n} \le \frac{T}{t}\right)
+\le \mathbb{P}\left(\frac{S_n}{n} \le 1 + \eps\right).
+\]
+$n \to \infty$，有 $\mathbb{P}\left(\dfrac{S_n}{n} \le \dfrac{T}{t}\right) \to 1$。
+
+(2)
+\begin{align*}
+T_n &= \sum_{k \le nT} \frac{(-n)^k}{k!}\phi^{(k)}(n)
+= \int_0^\infty \sum_{k \le nT} \e^{-nt}\frac{(nt)^k}{k!}\dd F(t) \\
+&= \int_0^T \sum_{k \le nT} \e^{-nt}\frac{(nt)^k}{k!}\dd F(t)
+  + \int_T^\infty \sum_{k \le nT} \e^{-nt}\frac{(nt)^k}{k!}\dd F(t), \\
+T_n - F(T) &= \int_0^T \left(\sum_{k \le nT} \e^{-nt}\frac{(nt)^k}{k!} - 1\right)\dd F(t)
+  + \int_T^\infty \sum_{k \le nT} \e^{-nt}\frac{(nt)^k}{k!}\dd F(t) \\
+&\Rightarrow 1 - 1 + 0 = 0 \quad \text{as } n \to \infty. \qedhere
+\end{align*}
+\end{proof}
+
+\item $X, X_1, X_2, \dots$ $\mathrm{i.i.d.}$ 非负。若极限
+\[
+\lim_{s\to\infty} \frac{\mathbb{E}\bigl[X 1_{\{X \le s\}}\bigr]}{s\mathbb{P}(X > s)} = \infty,
+\]
+证明：存在常数列 $\{a_n\}$ $\mathrm{s.t.}$ $\dfrac{S_n}{a_n} \xrightarrow{\mathbb{P}} 1$。
+
+\begin{proof}[\bfseries 证明]
+令 $\mu(s) = \mathbb{E}\bigl[X 1_{\{X \le s\}}\bigr]$，
+\[
+\nu(s) = \frac{\mu(s)}{s\mathbb{P}(X > s)} \to \infty.
+\]
+则 $\dfrac{\mu(s)}{s} = \displaystyle\int_0^\infty \frac{x}{s}\dd F(x) \xrightarrow{\mathrm{DCT}} 0$。
+
+$\therefore \forall n$，$\exists s_n$，$s_n \to \infty$，$\dfrac{\mu(s_n)}{s_n} = \dfrac{1}{n}$。于是
+\begin{align*}
+n\mathbb{P}(|X_n| > s_n)
+&= \frac{s_n(1 - F(s_n))}{\mu(s_n)}
+= \frac{1}{\nu(s_n)} \to 0, \\
+\frac{1}{s_n^2} n \mathbb{E}\bigl[X_n^2 1_{\{X_n \le s_n\}}\bigr]
+&= \frac{\int_0^{s_n} 2x \mathbb{P}(X > x)\dd x}{\int_0^{s_n} \mu(x)\dd x} \to 0.
+\end{align*}
+$\therefore \dfrac{S_n}{s_n} \xrightarrow{\mathbb{P}} 1$。
+\end{proof}
+
+\item $\{X, X_n\}$ $\mathrm{i.i.d.}$，$\forall x > 0$，$\mathbb{P}(|X| > x) > 0$。证明：$\forall n \in \N$，
+\[
+\lim_{x\to\infty} \frac{\mathbb{P}\bigl(\max_{1 \le k \le n}|X_k| > x\bigr)}{n\mathbb{P}(|X| > x)} = 1.
+\]
+
+\begin{proof}[\bfseries 证]
+\begin{align*}
+\mathbb{P}\left(\max_{1 \le k \le n}|X_k| > x\right)
+&= 1 - \mathbb{P}(|X_1| \le x, \dots, |X_n| \le x) \\
+&= 1 - \mathbb{P}(|X| \le x)^n \\
+&= \mathbb{P}(|X| > x)\bigl(1 + \mathbb{P}(|X| \le x) + \cdots + \mathbb{P}^{n-1}(|X| \le x)\bigr),
+\end{align*}
+$\Rightarrow \text{原式} \to \dfrac{n}{n} = 1$。
+\end{proof}
+
+\item $X_n \xrightarrow{\mathbb{P}} 0$。证明：$\liminf_{n\to\infty} |X_n| = 0$ $\mathrm{a.s.}$
+
+\begin{proof}[\bfseries 证明]
+$X_n \xrightarrow{\mathbb{P}} 0$，$\exists$ 子列 $X_{n_k} \xrightarrow{\mathrm{a.s.}} 0$。不妨 $n_1 = 1$，则 $\forall n$，$\exists k$，$n_k \le n < n_{k+1}$。
+\[
+0 \le \liminf_{n\to\infty} |X_n|
+= \lim_{n\to\infty} \inf_{k \ge n} |X_k|
+\le \lim_{n\to\infty} \inf_{j \ge n} |X_{n_j}|
+= \liminf_{j\to\infty} |X_{n_j}|
+= 0 \quad \mathrm{a.s.} \qedhere
+\]
+\end{proof}
+
+\setcounter{enumi}{5}
+\item 考虑 $\Z^d$ 上随机游走，$\{X_n\}$ $\mathrm{i.i.d.}$ 且服从 $\{(a_1, \dots, a_d) : a_i = \pm 1\}$ 上均匀分布，$S_n = \sum_{i=1}^n X_i$。证明：$d \ge 3$ 时，$\mathbb{P}(S_n = 0 \text{ i.o.}) = 0$。
+
+\begin{proof}[\bfseries 证]
+$S_n = 0 \Leftrightarrow$ 每个分量为 $0 \Rightarrow n = 2m$，$m \in \Z_+$。
+\[
+\sum_{m=1}^\infty \mathbb{P}(S_{2m} = 0)
+= \sum_{m=1}^\infty \left(\binom{2m}{m}\cdot 2 \cdot \frac{1}{2^{2m}}\right)^d
+= \sum_{m=1}^\infty \left(\frac{(2m)!}{m!\,m!}\cdot\frac{1}{2^{2m-1}}\right)^d.
+\]
+由 Stirling 公式 $n! \sim \sqrt{2\pi n}\cdot\left(\dfrac{n}{\e}\right)^n$，$\therefore$ 上式同敛散于
+\[
+\sum_{m=1}^\infty \left(\frac{\sqrt{4\pi m}\cdot\dfrac{(2m)^{2m}}{\e^{2m}}}{\dfrac{m^m}{\e^m}\cdot\dfrac{m^m}{\e^m}\cdot 2\pi m}\cdot\frac{1}{2^{2m-1}}\right)^d
+\lesssim \sum_{m=1}^\infty \frac{1}{m^{d/2}} < \infty \quad (d \ge 3).
+\]
+$\therefore \displaystyle\sum_{m=1}^\infty \mathbb{P}(S_{2m} = 0) < \infty \Rightarrow \mathbb{P}(S_{2m} = 0 \text{ i.o.}) = 0$。又 $\mathbb{P}(S_{2m-1} = 0) = 0$，
+\[
+\therefore \mathbb{P}(S_n = 0 \text{ i.o.}) = 0. \qedhere
+\]
+\end{proof}
+
+\item $X, X_1, \dots, X_n$ $\mathrm{i.i.d.}$ 非负。
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明：
+  \[
+  \limsup_{n\to\infty} \frac{X_n}{n}
+  = \begin{cases}
+    0 \ \mathrm{a.s.}, & \mathbb{E}X < \infty, \\
+    \infty, & \mathbb{E}X = \infty.
+  \end{cases}
+  \]
+  \item 证明：当 $\mathbb{E}X < \infty$ 时，对任意 $0 < c < 1$，都有 $\displaystyle\sum_n \e^{X_n} c^n < \infty$ $\mathrm{a.s.}$；当 $\mathbb{E}X = \infty$ 时，对任意 $0 < c < 1$，都有 $\displaystyle\sum_n \e^{X_n} c^n = \infty$ $\mathrm{a.s.}$
+\end{enumerate}
+
+\begin{proof}[\bfseries 证]
+(1) $\mathbb{E}X = \infty$，则 $\forall A > 0$，
+\begin{align*}
+\mathbb{E}\left(\frac{X}{A}\right) = \infty
+&\Rightarrow \sum_{n=1}^\infty \mathbb{P}(X_n > An) = \infty \\
+&\Rightarrow \mathbb{P}(X_n > An \text{ i.o.}) = 1 \\
+&\Rightarrow \limsup_{n\to\infty} \frac{X_n}{n} = \infty.
+\end{align*}
+$\mathbb{E}X < \infty$，则 $\forall A > 0$，
+\[
+\mathbb{E}\left[\frac{X}{A}\right] < \infty
+\Rightarrow \mathbb{P}(X_n > An \text{ i.o.}) = 0
+\Rightarrow \limsup_{n\to\infty} \frac{X_n}{n} = 0.
+\]
+
+(2) $\e^{X_n} c^n = \left(c\,\e^{\frac{X_n}{n}}\right)^n$。
+
+若 $\mathbb{E}X < \infty$，则 $\limsup_{n\to\infty} \dfrac{X_n}{n} = 0 \le \liminf_{n\to\infty} \dfrac{X_n}{n} \Rightarrow \dfrac{X_n}{n} \to 0$ $\mathrm{a.s.}$
+$\therefore \forall \eps \in \left(0, \log\dfrac{c+1}{2c}\right)$，$\exists N$ $\mathrm{s.t.}$ $\forall n \ge N$，$\dfrac{X_n}{n} < \eps$，
+\[
+\Rightarrow \sum_n \left(\e^{\frac{X_n}{n}} c\right)^n
+\le \sum_{n=1}^N \left(\e^{\frac{X_n}{n}} c\right)^n + \sum_{n=N+1}^\infty \left(\e^{\frac{X_n}{n}} c\right)^n
+\le M + \frac{2}{1 - c} < \infty.
+\]
+
+$\mathbb{E}X = \infty$ 时，$\limsup_{n\to\infty} \dfrac{X_n}{n} = \infty$。$\exists \Omega$，$\mathbb{P}(\Omega) = 1$，$\mathrm{s.t.}$ $\forall \omega \in \Omega$，$\exists n_k(\omega)$，$\dfrac{X_{n_k}(\omega)}{n_k(\omega)} > A$，
+\[
+\Rightarrow \sum_{k=1}^\infty \e^{X_{n_k}(\omega)} c^{n_k}
+\ge \sum_{k=1}^\infty (\e^A c)^{n_k} = \infty \quad \mathrm{a.s.} \qedhere
+\]
+\end{proof}
+
+\item $X_n$ 独立 $\sim \mathrm{Poi}(\lambda_n)$。证明：若 $\sum \lambda_n = \infty$，则 $\dfrac{S_n}{\mathbb{E}S_n} \to 1$ $\mathrm{a.s.}$
+
+\begin{proof}[\bfseries 证]
+不妨设 $\lambda_n < 1$。由 Chebyshev 不等式，
+\[
+\mathbb{P}(|S_n - \mathbb{E}S_n| > \delta \mathbb{E}S_n)
+\le \frac{\operatorname{Var}(S_n - \mathbb{E}S_n)}{\delta^2 \mathbb{E}^2 S_n}
+\le \frac{1}{\delta^2 \mathbb{E}S_n} \to 0 \quad \text{as } n \to \infty.
+\]
+$\therefore \dfrac{S_n}{\mathbb{E}S_n} \xrightarrow{\mathbb{P}} 1$。
+
+取子列 $n_k = \inf\{n : \mathbb{E}S_n \ge k^2\}$，因 $\mathbb{E}X_m \le 1$，有 $k^2 \le \mathbb{E}T_k \le k^2 + 1$（其中 $T_k = S_{n_k}$）。
+\[
+\therefore \mathbb{P}(|T_k - \mathbb{E}T_k| > \delta \mathbb{E}T_k) \le \frac{1}{\delta^2 k^2},
+\]
+求和 $< \infty$，由第一 Borel--Cantelli 引理，$\dfrac{T_k}{\mathbb{E}T_k} \xrightarrow{\mathrm{a.s.}} 1$。
+
+当 $n_k \le n < n_{k+1}$ 时，
+\[
+\frac{\mathbb{E}T_k}{\mathbb{E}T_{k+1}} \cdot \frac{T_k}{\mathbb{E}T_k}
+= \frac{T_k}{\mathbb{E}T_{k+1}}
+\le \frac{S_n}{\mathbb{E}S_n}
+\le \frac{T_{k+1}}{\mathbb{E}T_k}
+= \frac{T_{k+1}}{\mathbb{E}T_{k+1}} \cdot \frac{\mathbb{E}T_{k+1}}{\mathbb{E}T_k}.
+\]
+令 $k \to \infty$，即得 $\dfrac{S_n}{\mathbb{E}S_n} \to 1$ $\mathrm{a.s.}$
+\end{proof}
+
+\item $f, g : \R \to \R$ 单调增，则 $\forall \mathrm{r.v.}$ $X$，
+\[
+\mathbb{E}f(X)g(X) \ge \mathbb{E}f(X)\mathbb{E}g(X)
+\;\Longleftrightarrow\;
+\operatorname{Cov}(f, g) \ge 0.
+\]
+
+\begin{proof}[\bfseries 证]
+由 $f \nearrow$（及 $g \nearrow$），$\therefore (f(X) - f(X'))(g(X) - g(X')) \ge 0$。取期望即有（在乘积空间上）
+\[
+2\operatorname{Cov}(f(X), g(X)) \ge 0. \qedhere
+\]
+\end{proof}
+
+\item 独立抛同一枚硬币，正面出现的概率为 $p$。
+\[
+A_k = \{\text{第 } 2^k \to 2^{k+1} \text{ 次中间存在连续 } k \text{ 次正面}\},
+\]
+证明：
+\[
+\mathbb{P}(A_k \text{ i.o.}) = \begin{cases}
+  0, & p < \dfrac{1}{2}, \\[6pt]
+  1, & p > \dfrac{1}{2}.
+\end{cases}
+\]
+
+\begin{proof}[\bfseries 证]
+$(1^\circ)$ $p < \dfrac{1}{2}$：令 $E_i = \{\text{从 } 2^k + i - 1 \text{ 次开始连续 } k \text{ 次正面}\}$，则 $A_k = \bigcup_{i=1}^{2^k - k} E_i$。
+\[
+\mathbb{P}(A_k) \le \sum_{i=1}^{2^k - k} \mathbb{P}(E_i) = p^k(2^k - k), \qquad
+\sum_{k=1}^\infty (2^k - k) p^k \le \sum_k (2p)^k < \infty.
+\]
+
+$(2^\circ)$ $p > \dfrac{1}{2}$：令 $l = \left[\dfrac{2^{k+1} - k}{k}\right]$，
+\begin{align*}
+\mathbb{P}(A_k)
+&= \mathbb{P}\bigl(\underbrace{E_1 \cup E_{k+1} \cup \cdots \cup E_{lk+1}}_{\text{这些独立}}\bigr) \\
+&= 1 - \mathbb{P}(E_1^c \cap \cdots \cap E_{lk+1}^c) \\
+&= 1 - \mathbb{P}(E_1^c)^{l+1}
+= 1 - (1 - p^k)^{l+1}
+\ge 1 - \left(1 - \left(\frac{1}{2}\right)^k\right)^{l+1} \\
+&\ge 1 - \exp\left(-\frac{1}{k}\right) \sim \frac{1}{k}.
+\end{align*}
+求和 $= \infty$。
+\end{proof}
+
+\item 考虑 $\Z^2$，每条边以概率 $p$ 开，$1 - p$ 关，独立。把关的边去掉，证：存在一个通往 $\infty$ 的通路的概率为 $0$ or $1$。
+
+\begin{proof}[\bfseries 证]
+因为这是尾事件。
+\end{proof}
+
+\item $\{X_n\}$ $\mathrm{i.i.d.}$，分布函数 $F(x)$ 连续，$Y_n = F^{\frac{1}{n}}(X_n)$。证明：
+\begin{enumerate}[label=(\arabic*)]
+  \item $Y_n \to 1$ $\mathrm{a.s.}$；
+  \item $\displaystyle\sum_{n=1}^\infty (1 - Y_n)$ $\mathrm{a.s.}$ 发散。
+\end{enumerate}
+
+\begin{proof}[\bfseries 证明]
+(1) $Y_n = \mathbb{P}^{\frac{1}{n}}(X \le X_n)$，$0 \le Y_n \le 1$。$\forall \eps > 0$，
+\begin{align*}
+\mathbb{P}(|Y_n - 1| \ge \eps)
+&= \mathbb{P}(Y_n \le 1 - \eps)
+= \mathbb{P}\bigl(F(X_n) \le (1 - \eps)^n\bigr) \\
+&= \mathbb{P}\bigl(X_n \le F^{-1}((1 - \eps)^n)\bigr)
+= (1 - \eps)^n.
+\end{align*}
+$\therefore \displaystyle\sum_{n=1}^\infty \mathbb{P}(|Y_n - 1| \ge \eps) = \sum_{n=1}^\infty (1 - \eps)^n < \infty$。$\therefore$ 由第一 Borel--Cantelli 引理，
+\[
+\mathbb{P}(|1 - Y_n| \ge \eps \text{ i.o.}) = 0, \quad \forall \eps > 0
+\quad \therefore Y_n \xrightarrow{\mathrm{a.s.}} 1.
+\]
+
+(2) $1 - Y_n = 1 - \mathbb{E}Y_n + \mathbb{E}Y_n - Y_n$。
+\[
+\mathbb{E}Y_n = \mathbb{E}\bigl[F^{\frac{1}{n}}(X_n)\bigr]
+= \int F^{\frac{1}{n}}(x_n)\dd F(x_n) = \frac{n}{n + 1},
+\]
+$\therefore \displaystyle\sum_{n=1}^\infty (1 - \mathbb{E}Y_n) \ge \sum_{n=2}^\infty \frac{1}{n} = \infty$。
+
+对 $\mathbb{E}Y_n - Y_n$，$\mathbb{E}[\mathbb{E}Y_n - Y_n] = 0$。又
+\[
+\mathbb{E}Y_n^2 = \int_{-\infty}^\infty F^{\frac{2}{n}}(x_n)\dd F(x_n)
+= \left.\frac{n}{n + 2} F^{\frac{2}{n}+1}(x)\right|_{-\infty}^{+\infty} = \frac{n}{n + 2},
+\]
+\[
+\therefore \operatorname{Var}(\mathbb{E}Y_n - Y_n)
+= \mathbb{E}Y_n^2 - \mathbb{E}^2 Y_n
+= \frac{n}{n + 2} - \frac{n^2}{(n + 1)^2}
+= \frac{n}{(n + 2)(n + 1)^2} < \frac{1}{n^2}.
+\]
+求和 $< \infty$，由一级数定理，$\displaystyle\sum_{n=1}^\infty (\mathbb{E}Y_n - Y_n)$ 收敛。$\therefore$ 原级数发散。
+\end{proof}
+
+\item 设 $\{X_n\}$ 独立，证明：
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $\displaystyle\sum_{n=1}^\infty X_n^2 < \infty$ $\mathrm{a.s.}$，则 $\displaystyle\sum_{n=1}^\infty X_n$ 收敛 $\mathrm{a.s.}$ $\Leftrightarrow$ $\displaystyle\sum_{n=1}^\infty \mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]$ 收敛；
+  \item 若 $\displaystyle\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，则 $\displaystyle\sum_{n=1}^\infty X_n^2 < \infty$ $\mathrm{a.s.}$ $\Leftrightarrow$ $\displaystyle\sum_{n=1}^\infty \bigl(\mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]\bigr)^2 < \infty$。
+\end{enumerate}
+
+\begin{proof}[\bfseries 证]
+(1) $\Rightarrow$：若 $\sum_{n=1}^\infty X_n^2 < \infty$ $\mathrm{a.s.}$，$\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，则由三级数定理，$\sum_{n=1}^\infty \mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]$ 收敛。
+
+$\Leftarrow$：$\sum_{n=1}^\infty \mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]$ 收敛，$\sum_{n=1}^\infty X_n^2 < \infty$ $\mathrm{a.s.}$。由三级数定理，
+\[
+\sum_{n=1}^\infty \mathbb{P}(|X_n|^2 > 1) < \infty.
+\]
+而 $|X_n|^2 > 1 \Leftrightarrow |X_n| > 1$，$\therefore \sum_{n=1}^\infty \mathbb{P}(|X_n| > 1) < \infty$。再者，
+\begin{align*}
+&\sum_{n=1}^\infty \mathbb{E}\bigl[|X_n|^2 1_{\{|X_n|^2 \le 1\}}\bigr] \text{ 收敛} \\
+\Longrightarrow\;& \sum_{n=1}^\infty \mathbb{E}\bigl[|X_n|^2 1_{\{|X_n| \le 1\}}\bigr] \text{ 收敛} \\
+\Longrightarrow\;& \sum_{n=1}^\infty \operatorname{Var}\bigl(X_n 1_{\{|X_n| \le 1\}}\bigr) \text{ 收敛}.
+\end{align*}
+由三级数定理即有结论。
+
+(2) $\Leftarrow$：$\sum_{n=1}^\infty X_n$ $\mathrm{a.s.}$ 收敛，由三级数定理：
+\begin{itemize}
+  \item $\displaystyle\sum_{n=1}^\infty \mathbb{P}(|X_n| > 1) < \infty$；
+  \item $\displaystyle\sum_{n=1}^\infty \mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]$ 收敛；
+  \item $\displaystyle\sum_{n=1}^\infty \operatorname{Var}\bigl(X_n 1_{\{|X_n| \le 1\}}\bigr) < \infty$。
+\end{itemize}
+因 $\forall \omega \in \Omega$，$|X_n(\omega)| > 1 \Leftrightarrow |X_n(\omega)|^2 > 1$，$\therefore \sum_{n=1}^\infty \mathbb{P}(|X_n|^2 > 1) < \infty$。又
+\[
+\mathbb{E}\bigl[X_n^2 1_{\{|X_n| \le 1\}}\bigr]
+= \mathbb{E}\bigl[\bigl(X_n 1_{\{|X_n| \le 1\}}\bigr)^2\bigr]
+= \operatorname{Var}\bigl(X_n 1_{\{|X_n| \le 1\}}\bigr) + \bigl(\mathbb{E}\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr]\bigr)^2,
+\]
+求和 $< \infty$。又
+\[
+\operatorname{Var}\bigl(X_n^2 1_{\{|X_n|^2 \le 1\}}\bigr)
+\le \mathbb{E}\bigl[X_n^4 1_{\{|X_n| \le 1\}}\bigr]
+\le \mathbb{E}\bigl[X_n^2 1_{\{|X_n| \le 1\}}\bigr],
+\]
+求和 $< \infty$。由 Kolmogorov 三级数定理知，结论成立。
+
+$\Rightarrow$：$\displaystyle\sum_{n=1}^\infty \mathbb{E}\bigl[X_n^2 1_{\{|X_n| \le 1\}}\bigr] < \infty \Rightarrow \sum \mathbb{E}^2\bigl[X_n 1_{\{|X_n| \le 1\}}\bigr] = \sum \mathbb{E}\bigl[X_n^2 1_{\{|X_n| \le 1\}}\bigr] - \sum \operatorname{Var} < \infty$。
+\end{proof}
+
+\item $\{X_n;\, n \ge 1\}$ 同分布，对某个 $p > 0$，$\mathbb{E}|X_1|^p < \infty$，$\{a_n\} \subset \Z_+$，证：$\dfrac{X_{a_n}}{n^{1/p}} \xrightarrow{\mathrm{a.s.}} 0$。
+
+\begin{proof}[\bfseries 证明]
+$\forall \eps > 0$，有
+\[
+\mathbb{P}\left(\left|\frac{X_{a_n}}{n^{1/p}}\right| \ge \eps\right)
+= \mathbb{P}\bigl(|X_1| \ge \eps n^{1/p}\bigr)
+= \mathbb{P}\bigl(|X|^p \ge \eps^p n\bigr).
+\]
+求和，上式 $< \infty$，因 $\mathbb{E}|X|^p < \infty$。再由第一 B--C 引理即得。
+\end{proof}
+
+\item $\{X, X_n;\, n \in \Z_+\}$ $\mathrm{i.i.d.}$，$\mathbb{P}(X = \pm 1) = \dfrac{1}{2}$，$U_n = \displaystyle\sum_{k=1}^n \frac{X_k}{2^k}$，$n \ge 1$。证明：$U_n \to U$ $\mathrm{a.s.}$，其中 $U \sim U[-1, 1]$。
+
+\begin{proof}[\bfseries 证明]
+$U_n$ 绝对收敛，$\forall \omega \in \Omega$，$U_n \xrightarrow{\mathrm{a.s.}} U$。下证 $U \sim U[-1, 1]$：
+\begin{align*}
+\varphi_U(t) &= \mathbb{E}[\e^{\ii t U}]
+\xlongequal{\mathrm{DCT}} \lim_{n\to\infty} \mathbb{E}[\e^{\ii t U_n}]
+= \lim_{n\to\infty} \mathbb{E}\left[\e^{\ii \sum_{k=1}^n \frac{X_k}{2^k} t}\right] \\
+&= \lim_{n\to\infty} \prod_{k=1}^n \mathbb{E}\left[\e^{\ii \frac{X_k}{2^k} t}\right]
+= \lim_{n\to\infty} \prod_{k=1}^n \frac{\e^{\ii\frac{t}{2^k}} + \e^{-\ii\frac{t}{2^k}}}{2} \\
+&= \lim_{n\to\infty} \prod_{k=1}^n \cos\frac{t}{2^k}
+= \frac{\sin t}{t}. \qedhere
+\end{align*}
+\end{proof}
+
+\item $\{X, X_n;\, n \ge 1\}$ $\mathrm{i.i.d.}$。证明：
+\[
+\frac{\log n}{n}\sum_{k=1}^n \frac{X_k}{\log k} \xrightarrow{\mathrm{a.s.}} 0
+\;\Longleftrightarrow\;
+\mathbb{E}|X| < \infty, \ \mathbb{E}X = 0.
+\]
+
+\begin{proof}[\bfseries 证明]
+$\Leftarrow$：令 $Y_k = \dfrac{X_k}{\log k}$，$a_n = \dfrac{n}{\log n}$，需证：
+\begin{itemize}
+  \item[\textcircled{\scriptsize 1}] $\displaystyle\sum_{n=1}^\infty \mathbb{P}(|Y_n| > a_n) < \infty$；
+  \item[\textcircled{\scriptsize 2}] $\displaystyle\sum_{n=1}^\infty \mathbb{E}\left[\frac{Y_n}{a_n} 1_{\{|Y_n| \le a_n\}}\right]$ 收敛；
+  \item[\textcircled{\scriptsize 3}] $\displaystyle\sum_{n=1}^\infty \operatorname{Var}\left[\frac{Y_n}{a_n} 1_{\{|Y_n| \le a_n\}}\right] < \infty$。
+\end{itemize}
+
+（接）\textcircled{\scriptsize 1}：
+\[
+\mathbb{P}(|Y_n| > a_n)
+= \mathbb{P}\left(\left|\frac{X_n}{\log n}\right| > \frac{n}{\log n}\right)
+= \mathbb{P}(|X_n| > n),
+\]
+\[
+\sum_{n=1}^\infty \mathbb{P}(|Y_n| > a_n)
+= \sum_{n=1}^\infty \mathbb{P}(|X_n| > n)
+\le \mathbb{E}|X| < \infty.
+\]
+
+\textcircled{\scriptsize 3}：
+\[
+\operatorname{Var}\left[\frac{Y_n}{a_n} 1_{\{|Y_n| \le a_n\}}\right]
+\le \mathbb{E}\left(\frac{Y_n^2}{a_n^2} 1_{\{|Y_n| \le a_n\}}\right)
+= \mathbb{E}\left[\frac{X_n^2}{n^2} 1_{\{|X_n| \le n\}}\right]
+= \mathbb{E}\left[\frac{X^2}{n^2} 1_{\{|X| \le n\}}\right],
+\]
+$\therefore$ 求和 $= \mathbb{E}\left[\displaystyle\sum_{n \ge |X|}^\infty \frac{X^2}{n^2}\right] \lesssim \mathbb{E}|X| < \infty$。
+
+余下不用 \textcircled{\scriptsize 2}，即 $\mathbb{E}\left[\dfrac{Y_n}{a_n} 1_{\{|Y_n| \le a_n\}}\right]$ 收敛。令 $Z_n = Y_n 1_{\{|Y_n| \le a_n\}}$，由 \textcircled{\scriptsize 3} 有 $\displaystyle\sum_{n=1}^\infty \operatorname{Var}\left(\frac{Z_n}{a_n}\right) < \infty$（原稿记作 $\sum_{n=1}^\infty \operatorname{Var} Z_n^2 < \infty$），又因 $\mathbb{E}[Z_n - \mathbb{E}Z_n] = 0$，$\therefore$ 由一级数定理，$\displaystyle\sum_n \frac{Z_n - \mathbb{E}Z_n}{a_n}$ $\mathrm{a.s.}$ 收敛（原稿分母记作 $n$）。由 Kronecker 引理，
+\[
+\sum_{k=1}^n \frac{Z_k - \mathbb{E}Z_k}{a_n} \xrightarrow{\mathrm{a.s.}} 0,
+\qquad
+\Rightarrow \sum_{k=1}^n \frac{\mathbb{E}Z_k}{a_n} \to 0 \quad \mathrm{a.s.}
+\]
+而 $\displaystyle\sum_{n=1}^\infty \mathbb{P}(Y_n \ne Z_n) = \sum_{n=1}^\infty \mathbb{P}(|Y_n| > a_n) \overset{\text{\textcircled{\tiny 1}}}{<} \infty$，$\therefore \dfrac{\sum_{k=1}^n Y_k}{a_n} \xrightarrow{\mathrm{a.s.}} 0$。
+
+$\Rightarrow$：若 $\dfrac{\log n}{n}\displaystyle\sum_{k=1}^n \frac{X_k}{\log k} \to 0$ $\mathrm{a.s.}$（记 $Y_k = \dfrac{X_k}{\log k}$），
+\begin{align*}
+&\Rightarrow \mathbb{P}\left(\left|\frac{Y_n}{n/\log n}\right| > \eps \text{ i.o.}\right) = 0, \quad \forall \eps > 0 \\
+&\therefore \sum_{n=1}^\infty \mathbb{P}\left(\left|\frac{Y_n}{n/\log n}\right| > \eps\right) < \infty
+\;\Longleftrightarrow\; \infty > \mathbb{E}|Y_n \log n| = \mathbb{E}|X_n|.
+\end{align*}
+欲证 $\mathbb{E}X = 0$，由 $\Leftarrow$，因 $\mathbb{E}[X_k - \mathbb{E}X_k] = 0$，$\mathbb{E}|X_k - \mathbb{E}X_k| < \infty$，
+\[
+\Rightarrow \frac{\log n}{n}\sum_{k=1}^n \frac{X_k - \mathbb{E}X_k}{\log k} \xrightarrow{\mathrm{a.s.}} 0
+\;\therefore\; \frac{\log n}{n}\sum_{k=1}^n \frac{X_k}{\log k} \overset{\mathrm{a.s.}}{\sim} \frac{\log n}{n}\sum_{k=1}^n \frac{\mathbb{E}X_k}{\log k}.
+\]
+若 $\mathbb{E}X \ne 0$，则 $\mathrm{RHS} \not\to 0$，矛盾！
+\end{proof}
+
+\setcounter{enumi}{15}
+\item $\{X, X_n;\, n \in \N\}$ $\mathrm{i.i.d.}$，$\mathbb{E}X = 0$，$\mathbb{E}\bigl[|X|\log^r|X|\bigr] < \infty$，其中 $\log t = \ln\{t \vee \e\}$。证明：
+\[
+\frac{\log^r n}{n}\sum_{k=1}^n X_k \xrightarrow{\mathrm{a.s.}} 0.
+\]
+
+\begin{proof}[\bfseries 证]
+令 $\varphi(x) = |x|\log^r|x|$，$\varphi(x)$ 为 $\R$ 上偶函数，非负，且关于 $|x|$ 递增。设 $Y_n = X_n 1_{\{|X_n| \le a_n\}}$，$a_n = \dfrac{n}{\log^r n}$。
+\begin{align*}
+\sum_{n=1}^\infty \mathbb{P}(Y_n \ne X_n)
+&= \sum_{n=1}^\infty \mathbb{P}(|X_n| > a_n)
+= \sum_{n=1}^\infty \mathbb{P}\left(|X_n| > \frac{n}{\log^r n}\right) \\
+&= \sum_{n=1}^\infty \mathbb{P}\left(\varphi(|X_n|) > \varphi\left(\frac{n}{\log^r n}\right)\right) \\
+&= \sum_{n=1}^\infty \mathbb{P}\Biggl(|X|\log^r|X| > \underbrace{n - n\frac{\log^r\log^r n}{\log^r n}}_{n - o(n)}\Biggr) \\
+&\lesssim \sum_{n=1}^\infty \mathbb{P}\left(|X|\log^r|X| > \frac{n}{2}\right) \\
+&\le 2\mathbb{E}|X|\log^r|X| < \infty.
+\end{align*}
+$\therefore$ 只需证 $\dfrac{1}{a_n}\displaystyle\sum_{k=1}^n Y_k \xrightarrow{\mathrm{a.s.}} 0$。由 Kronecker 引理，只需证 $\displaystyle\sum_{n=1}^\infty \frac{Y_n}{a_n}$ 收敛（原稿记作 $< \infty$）。为此证：
+
+\textcircled{\scriptsize 1} $\displaystyle\sum_{n=1}^\infty \mathbb{P}(|Y_n| > a_n) = 0$；
+
+\textcircled{\scriptsize 2} $\displaystyle\sum_{n=1}^\infty \operatorname{Var}\left(\frac{Y_n}{a_n}\right) \le \sum_{n=1}^\infty \mathbb{E}\frac{Y_n^2}{a_n^2} \xlongequal{|Y_n| \le a_n} \sum_{n=1}^\infty \mathbb{E}\frac{Y_n}{a_n} < \infty$（原稿此处注：欠证）；
+
+\textcircled{\scriptsize 3}
+\begin{align*}
+\sum_{n=1}^\infty \left|\mathbb{E}\left[\frac{Y_n}{a_n}\right]\right|
+&= \sum_{n=1}^\infty \left|\frac{1}{a_n}\mathbb{E}\bigl[X 1_{\{|X| \le a_n\}}\bigr]\right|
+\xlongequal{\mathbb{E}X = 0} \sum_{n=1}^\infty \left|\frac{1}{a_n}\mathbb{E}\bigl[X 1_{\{|X| > a_n\}}\bigr]\right| \\
+&\le \sum_{n=1}^\infty \frac{1}{a_n}\mathbb{E}\bigl[|X| 1_{\{|X| > a_n\}}\bigr]
+\le \mathbb{E}\left[\sum_{n < \varphi(|X|)} \frac{|X|}{a_n}\right] \\
+&\lesssim \mathbb{E}\frac{|X|}{|X|\log^r|X|}
+= \mathbb{E}\bigl[|X|\log^r(|X|\log^r|X|)\bigr] \\
+&\lesssim \mathbb{E}\bigl[\log(|X|\log^r|X|)\bigr] < \infty.
+\end{align*}
+由三级数定理即得。
+\end{proof}
+
+\end{enumerate}
+
+\section*{第 2 节补充习题}
+
+\begin{enumerate}[label=\arabic*.]
+
+\item 证明 Lindeberg--Feller 定理。$\mathrm{t.f.a.e.}$
+\begin{enumerate}[label=(\arabic*)]
+  \item $\displaystyle\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(0, 1)$，且 $\displaystyle\max_{1 \le k \le k_n} \mathbb{E}[X_{n,k}^2] \to 0$；
+  \item $\forall \eps > 0$，$\displaystyle\sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 1_{\{|X_{n,k}| \ge \eps\}}\bigr] \to 0$。
+\end{enumerate}
+
+\textbf{注：引用引理：} $\{X_{n,k}\}$ 为独立阵列，$Z \sim N(b, c)$，且 $\sup_k \mathbb{P}(|X_{n,k}| > \eps) \to 0$，$\forall \eps > 0$，则 $\displaystyle\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} Z$ 当且仅当（$\Leftrightarrow$）：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\displaystyle\sum_{k=1}^{k_n} \mathbb{P}(|X_{n,k}| > \eps) \to 0$，$\forall \eps > 0$；
+  \item $\displaystyle\sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k} 1_{\{|X_{n,k}| \le 1\}}\bigr] \to b$；
+  \item $\displaystyle\sum_{k=1}^{k_n} \operatorname{Var}\bigl[X_{n,k} 1_{\{|X_{n,k}| \le 1\}}\bigr] \to c$。\hfill$\square$
+\end{enumerate}
+
+\item $X, X_1, \dots, X_n$ $\mathrm{i.i.d.}$，$X$ 对称，$\mathbb{P}(|X| > x) = \dfrac{1}{x^2}$，$x \ge 1$。证明：$\dfrac{S_n}{\sqrt{n\log n}} \xrightarrow{d} N(0, 1)$。
+
+\begin{proof}[\bfseries 证]
+令 $X_{n,k} = \dfrac{X_k}{a_n} = \dfrac{X_k}{\sqrt{n\log n}}$，要证 $\displaystyle\sum_{k=1}^{k_n} X_{n,k} \xrightarrow{d} N(0, 1)$（$k_n = n$）。
+
+\textcircled{\scriptsize 0} 无穷小条件：
+\[
+\mathbb{P}(|X_{n,k}| > \eps) = \mathbb{P}\bigl(|X_k| > \eps\sqrt{n\log n}\bigr) = \frac{1}{\eps^2 n\log n} \to 0,
+\]
+as $n \to \infty$ 对 $k$ 一致成立。
+
+\textcircled{\scriptsize 1} $\forall \eps > 0$，
+\[
+\sum_{k=1}^{k_n} \mathbb{P}(|X_{n,k}| > \eps)
+= n\cdot\mathbb{P}\bigl(|X_n| > \eps\sqrt{n\log n}\bigr)
+= \frac{1}{\eps^2 \log n} \to 0.
+\]
+
+\textcircled{\scriptsize 2}
+\[
+\sum_{k=1}^n \mathbb{E}\bigl[X_{n,k} 1_{\{|X_{n,k}| \le 1\}}\bigr]
+= \frac{n\mathbb{E}\bigl[X 1_{\{|X| \le \sqrt{n\log n}\}}\bigr]}{\sqrt{n\log n}} = 0, \quad \text{因 } \, X \, \text{ 对称}.
+\]
+
+\textcircled{\scriptsize 3}
+\begin{align*}
+\sum_{k=1}^n \mathbb{E}\bigl[X_{n,k}^2 1_{\{|X_{n,k}| \le 1\}}\bigr]
+&= \frac{n}{n\log n}\mathbb{E}\bigl[X^2 1_{\{|X| \le \sqrt{n\log n}\}}\bigr] \\
+&= \frac{1}{\log n}\int_1^{\sqrt{n\log n}} x^2 \frac{\dd}{\dd x}\left(1 - \frac{1}{x^2}\right)\dd x
+= \frac{\log(n\log n)}{\log n} \to 1. \qedhere
+\end{align*}
+\end{proof}
+
+\item 证明 Karamata 定理。$X, X_1, \dots, X_n$ $\mathrm{i.i.d.}$，
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dfrac{\sum_{k \le n} (X_k - m_k)}{a_n} \xrightarrow{d} N(0, 1)$；
+  \item $L(x) = \mathbb{E}\bigl[X^2 1_{\{|X| \le x\}}\bigr]$ 在 $\infty$ 处缓变；
+  \item $\displaystyle\lim_{x\to\infty} \frac{x^2 \mathbb{P}(|X| > x)}{\mathbb{E}\bigl[|X|^2 1_{\{|X| < x\}}\bigr]} = 0$。
+\end{enumerate}
+（$(2) + (3) \Rightarrow (1)$？）
+
+\begin{proof}[\bfseries 证]
+$(2) \Rightarrow (3)$：$\forall r > 1$（但 $r$ 很接近 $1$），选取 $x_0 > 0$ 充分大，使 $L(2x) \le r L(x)$，$\forall x \ge x_0$。对此 $x$，
+\begin{align*}
+x^2 \mathbb{P}(|X| > x)
+&= x^2 \sum_{n \ge 0} \mathbb{P}\left(\frac{|X|}{x} \in (2^n, 2^{n+1}]\right) \\
+&= x^2 \cdot \sum_{n \ge 0} \mathbb{E}\bigl[1_{\{2^n x < |X| \le 2^{n+1} x\}}\bigr] \\
+&\le \sum_{n \ge 0} \frac{1}{4^n} \mathbb{E}\bigl[|X|^2 1_{\{2^n x < |X| \le 2^{n+1} x\}}\bigr] \\
+&\quad \Bigl(\text{由 } x^2 \le \frac{|X|^2}{4^n},\; 1_{\{2^n x < |X| \le 2^{n+1} x\}} = 1_{\{|X| \le 2^{n+1} x\}} - 1_{\{|X| \le 2^n x\}}\Bigr) \\
+&\le \sum_{n \ge 0} \frac{1}{4^n} (r - 1) r^n L(x)
+= \frac{r - 1}{1 - \frac{r}{4}} L(x).
+\end{align*}
+$\therefore \dfrac{x^2 \mathbb{P}(|X| > x)}{L(x)} \le \dfrac{r - 1}{1 - \frac{r}{4}} \to 0$ as $r \to 1^+$。
+
+$(2) \Rightarrow (1)$：设 $L$ 在 $\infty$ 缓变，
+\begin{align*}
+L_m(x) &:= \mathbb{E}\bigl[(X - m)^2 1_{\{|X - m| \le x\}}\bigr] \\
+&= \mathbb{E}\bigl[X^2 1_{\{|X - m| \le x\}}\bigr] + m\mathbb{E}\bigl[(m - 2X) 1_{\{|X - m| \le x\}}\bigr]
+\simeq L(x).
+\end{align*}
+$\therefore L_m(x)$ 在 $\infty$ 缓变。不妨 $\mathbb{E}X = 0$。令 $a_n = 1 \vee \sup\{x > 0 : n L(x) \ge x^2\}$，$n \in \N$，则 $a_n \nearrow \infty$，$n L(a_n) \sim a_n^2$。下面验证四条：
+
+\textcircled{\scriptsize 0} 无穷小条件：
+\[
+\mathbb{P}\left(\left|\frac{X}{a_n}\right| > \eps\right)
+\sim \frac{a_n^2 \mathbb{P}(|X| > a_n \eps)}{n L(a_n)}
+\;\overset{L\text{ 缓变}}{\sim}\; \frac{a_n^2 \mathbb{P}(|X| > a_n \eps)}{n \cdot L(a_n \eps)} \to 0.
+\]
+
+同样，\textcircled{\scriptsize 1} $n\mathbb{P}\left(\left|\dfrac{X}{a_n}\right| > \eps\right) \to 0$。
+
+\textcircled{\scriptsize 2} $\mathbb{E}X = 0$，$\therefore$
+\[
+n\left|\mathbb{E}\left[\frac{X}{a_n} 1_{\{|\frac{X}{a_n}| \le 1\}}\right]\right|
+\le \frac{n}{a_n}\mathbb{E}\bigl[|X| 1_{\{|X| \ge a_n\}}\bigr]
+\sim \frac{C_n}{a_n}\mathbb{E}\bigl[|X| 1_{\{|X| > a_n\}}\bigr] \to 0.
+\]
+
+\textcircled{\scriptsize 3}
+\[
+n\operatorname{Var}\left[\frac{X}{a_n} 1_{\{|\frac{X}{a_n}| \le 1\}}\right]
+= \frac{n}{a_n^2} L(a_n) - n\mathbb{E}^2\left[\frac{X}{a_n} 1_{\{|X| \le a_n\}}\right] \to 1.
+\]
+$\therefore$ 由 L--F 条件即得结论。
+\end{proof}
+
+\setcounter{enumi}{2}
+\item 设 $\{X_n;\, n \in \N\}$ 独立，且 $\mathbb{P}(X_n = \pm 2^n) = \dfrac{1}{2^{n+1}}$，$\mathbb{P}(X_n = \pm 1) = \dfrac{1}{2}\left(1 - \dfrac{1}{2^n}\right)$，$n \ge 1$。证明：$X_n$ 不符合 Lindeberg 条件，但服从中心极限定理。
+
+\begin{proof}[\bfseries 证]
+\textcircled{\scriptsize 1} 不合 Lindeberg 条件：
+\[
+\sum_{k=1}^n \mathbb{E}\bigl[X_k^2 1_{\{|X_k| > 1\}}\bigr]
+= \sum_{k=1}^n \mathbb{E}\left[2^{2k} \cdot \frac{1}{2^k}\right] \to \infty \quad \text{as } n \to \infty.
+\]
+
+\textcircled{\scriptsize 2} 服从 CLT：令
+\[
+Y_n = \sgn(X_n) = \begin{cases}
+  1, \\
+  -1,
+\end{cases}
+\quad \text{with prob. } \frac{1}{2} \text{ each, }\mathrm{i.i.d.}
+\]
+$\mathbb{P}(Y_n \ne X_n) = \dfrac{1}{2^n}$，$\therefore \displaystyle\sum_{n=1}^\infty \mathbb{P}(Y_n \ne X_n) < \infty \xRightarrow{\text{B--C 引理}} \mathbb{P}(Y_n \ne X_n \text{ i.o.}) = 0$。
+
+$\mathbb{E}Y_n = 0$，$\mathbb{E}Y_n^2 = \operatorname{Var} Y_n = 1$（原稿误写为 $\operatorname{Var} Y_n^2 = 1$）。由 CLT 及 Slutsky 定理，
+\[
+\frac{\sum_{k=1}^n X_k}{\sqrt{n}} \xrightarrow{d} N(0, 1) \quad \text{as } n \to \infty. \qedhere
+\]
+\end{proof}
+
+\item $X_n$ 独立，$B_n^2 = \displaystyle\sum_{k=1}^n \operatorname{Var}(X_k) \to \infty$，$|X_n| \le c_n = o(B_n)$。证明：$\dfrac{S_n - \mathbb{E}S_n}{B_n} \xrightarrow{d} N(0, 1)$。
+
+\begin{proof}[\bfseries 证明]
+令 $Y_k = \dfrac{X_k - \mathbb{E}X_k}{B_n}$，则 $\mathbb{E}Y_k = 0$，$\displaystyle\sum_{k=1}^n \operatorname{Var} Y_k = \frac{\sum_{k=1}^n \operatorname{Var} X_k}{B_n^2} = 1$。
+
+$\forall \eps > 0$，
+\[
+\sum_{k=1}^n \mathbb{E}\bigl[Y_k^2 1_{\{|Y_k| \ge \eps\}}\bigr]
+= \underbrace{\sum_{k=1}^n \left[\frac{1}{B_n^2}\mathbb{E}\bigl[|X_k - \mathbb{E}X_k|^2 1_{\{|X_k - \mathbb{E}X_k| \ge \eps B_n\}}\bigr]\right]}_{\text{\textcircled{\scriptsize 1}}}.
+\]
+$n$ 充分大时，$|X_k - \mathbb{E}X_k| \le 2c_k = o(B_n)$ as $n \to \infty$，$\therefore n$ 充分大时（$\exists N, \forall n \ge N$），$|X_k - \mathbb{E}X_k| < B_n \eps$。
+\[
+\therefore \text{\textcircled{\scriptsize 1}}
+= \sum_{k=1}^N \mathbb{E}\left[\frac{1}{B_n^2}(X_k - \mathbb{E}X_k)^2\right] \to 0 \quad \text{as } n \to \infty.
+\]
+$\therefore Y_n$ 满足 L--F 条件，由 CLT 即得。
+\end{proof}
+
+\item $X, X_1, \dots, X_n$ $\mathrm{i.i.d.}$，$\mathbb{E}X = 0$，$\mathbb{E}X^2 = 1$，$\{b_n\} \ge 0$，$b_n = o(B_n)$ as $n \to \infty$，$B_n^2 = \displaystyle\sum_{k=1}^n b_k^2$。证明：$\dfrac{1}{B_n}\displaystyle\sum_{k=1}^n b_k X_k \xrightarrow{d} N(0, 1)$。
+
+\begin{proof}[\bfseries 证]
+令 $Y_k = \dfrac{b_k X_k}{B_n}$，$1 \le k \le n$，$\mathbb{E}Y_k = 0$，
+\[
+\sum_{k=1}^n \mathbb{E}Y_k^2
+= \frac{1}{B_n^2}\sum_{k=1}^n b_k^2 \mathbb{E}X_k^2
+= \frac{\sum_{k=1}^n b_k^2}{B_n^2} = 1,
+\]
+\[
+\sum_{k=1}^n \mathbb{E}\bigl[Y_k^2 1_{\{|Y_k| \ge \eps\}}\bigr]
+= \frac{1}{B_n^2}\sum_{k=1}^n \mathbb{E}\left[b_k^2 X^2 1_{\{|X| \ge \frac{B_n}{b_k}\eps\}}\right].
+\]
+对固定 $n$，$\forall \eps > 0$，$\exists N$ $\mathrm{s.t.}$ $\forall k > N$，$|X_k| < \dfrac{B_n}{b_k}\eps$。$\therefore \displaystyle\sum_{k=1}^n \mathbb{E}\left[b_k^2 X_k^2 1_{\{|X_k| \ge \frac{B_n}{b_k}\eps\}}\right]$ 只有有限项，从而 $\cdots \to 0$。
+\end{proof}
+
+\item $\{X, X_n\}$ $\mathrm{i.i.d.}$，$\mathbb{E}X = 0$，$\mathbb{E}X^2 = 1$，$\nu_n$ 是独立 $\mathrm{r.v.}$，$\nu_n \in \Z_+$，$\nu_n \xrightarrow{\mathrm{a.s.}} \infty$。证明：
+\[
+\frac{\sum_{k=1}^{\nu_n} X_k}{\sqrt{\nu_n}} \xrightarrow{d} N(0, 1).
+\]
+
+\begin{proof}[\bfseries 证明]
+\begin{align*}
+\left|\mathbb{P}\left(\frac{\sum_{k=1}^{\nu_n} X_k}{\sqrt{\nu_n}} \le x\right) - \Phi(x)\right|
+&= \left|\sum_{m=1}^\infty \mathbb{P}\left(\frac{\sum_{k=1}^{\nu_n} X_k}{\sqrt{\nu_n}} \le x \,\middle|\, \nu_n = m\right)\mathbb{P}(\nu_n = m) - \Phi(x)\right| \\
+&= \left|\sum_{m=1}^\infty \left(\mathbb{P}\left(\frac{\sum_{k=1}^m X_k}{\sqrt{m}} \le x \,\middle|\, \nu_n = m\right) - \Phi(x)\right)\mathbb{P}(\nu_n = m)\right|.
+\end{align*}
+由 $\forall \eps > 0$，$\exists N$，$\forall n > N$，$\left|\mathbb{P}\left(\dfrac{\sum_{k=1}^n X_k}{\sqrt{n}} \le x\right) - \Phi(x)\right| < \eps$，上式
+\[
+\le \underbrace{\sum_{m=N+1}^\infty}_{< \eps} + \underbrace{\sum_{m=1}^N}_{\le \mathbb{P}(\nu_n \le N)}.
+\]
+令 $n \to \infty$，有
+\[
+\limsup_{n\to\infty} \left|\mathbb{P}\left(\frac{\sum_{k=1}^{\nu_n} X_k}{\sqrt{\nu_n}} \le x\right) - \Phi(x)\right| \le \eps.
+\]
+令 $\eps \to 0^+$ 即得。
+\end{proof}
+
+\end{enumerate}
+
+\section*{第 3 节补充习题}
+
+$T$ 为 $\Omega$ 上非负函数，$A \subset \Omega$。令 $T_A = T 1_A + (+\infty) 1_{A^c}$。若 $T$ 为停时，$A \in \mathcal{F}_\infty$，则 $T_A$ 为停时 $\Leftrightarrow A \in \mathcal{F}_T$。
+
+\begin{proof}[\bfseries 证明]
+$\Leftarrow$：$\{T_A \le t\} = \{T \le t\} \cap A \in \mathcal{F}_t$。
+
+$\Rightarrow$：
+\begin{align*}
+A \cap \{T < \infty\}
+&= \{T_A < \infty\} \in \mathcal{F}_{T_A}, \\
+A \cap \{T < \infty\} &= A \cap \{T < \infty\} \cap \{T_A = T\} \\
+&\in \mathcal{F}_{T_A} \cap \{T_A = T\} = \mathcal{F}_T \cap \{T_A = T\} \\
+&\in \mathcal{F}_T,
+\end{align*}
+$\Rightarrow A \cap \{T = \infty\} \in \mathcal{F}_T$。
+\end{proof}
+
+\end{document}

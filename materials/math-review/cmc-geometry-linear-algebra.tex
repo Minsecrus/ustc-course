@@ -1,0 +1,416 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{全国大学生数学竞赛 · 解析几何与线性代数}
+\ExamNote{据《全国大学生数学竞赛辅导讲座》相关专题重排，未见署名与讲座日期。}
+
+讲座先列十组线性代数结论，再给出解析几何 27 题、线性代数 58 题。以下按原顺序保留题号和提示，统一符号与矩阵写法。提示不等于完整解答。部分原题未写明届次。
+
+\section*{一、常用知识点}
+\subsection*{1　行列式与逆矩阵}
+设 $A[I,J]$ 表示取行集 $I$、列集 $J$ 得到的子矩阵，各指标递增，冒号表示取全体。记 $\tau(\sigma)$ 为逆序数。
+\begin{itemize}
+\item 完全展开式为 $\det A=\sum_{\sigma\in S_n}(-1)^{\tau(\sigma)}\prod_i a_{i,\sigma(i)}$。
+\item Binet--Cauchy 公式。$A,B$ 依次为 $m\times n,n\times m$ 矩阵时，
+$\det(AB)=\sum_{|J|=m}\det A[:,J]\det B[J,:]$。
+\item Laplace 展开。固定 $k$ 个行指标 $I$，则
+\[
+\det A=\sum_{|J|=k}(-1)^{\sum_{i\in I}i+\sum_{j\in J}j}\det A[I,J]\det A[I^c,J^c].
+\]
+\item Schur 补。若 $A$ 可逆，有
+\[
+\begin{pmatrix}A&B\\ C&D\end{pmatrix}
+=\begin{pmatrix}I&0\\ CA^{-1}&I\end{pmatrix}
+\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}
+\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}.
+\]
+\ExamErrata{原稿左因子左下角写成 $A^{-1}C$，按分块乘法应为 $CA^{-1}$。}
+\end{itemize}
+\subsection*{2　相抵与合同标准形}
+域 $\mathbb F$ 上秩为 $r$ 的矩阵经可逆行列变换化为仅左上角有 $I_r$ 的矩阵。对称矩阵合同于 $\diag(Q,0)$，其中 $Q$ 可逆。零对角的反对称矩阵合同于 $\begin{pmatrix}0&I\\-I&0\end{pmatrix}\oplus0$。多项式矩阵可经幺模行列变换化为 Smith 标准形，非零对角元满足 $d_i\mid d_{i+1}$。
+\subsection*{3　矩阵秩不等式}
+\begin{align*}
+\rank(AB)&\le\min\{\rank A,\rank B\},\\
+\rank A&\le\rank(A\ B)\le\rank A+\rank B,\\
+\rank\diag(A,B)&=\rank A+\rank B\le\rank\begin{pmatrix}A&C\\0&B\end{pmatrix},\\
+\rank(AB)+\rank(BC)&\le\rank B+\rank(ABC).
+\end{align*}
+\textbf{思考}\quad 各不等式取等的充要条件是什么？
+\subsection*{4　线性方程组与广义逆}
+$Ax=b$ 有解当且仅当 $\rank(A\ b)=\rank A$。若 $ABA=A,\ BAB=B$，则 $B$ 是这里采用的自反广义逆，此时有解当且仅当 $ABb=b$。复数域上若还满足 $(AB)^H=AB,\ (BA)^H=BA$，则 $B$ 为 Moore--Penrose 逆，$Bb$ 是最小范数的最小二乘解。$H$ 表示共轭转置。
+\subsection*{5　相似标准形}
+记 $\varphi_A,d_A$ 分别为特征多项式和最小多项式。
+\begin{itemize}
+\item 当 $\varphi_A$ 在基域上分裂时，$A$ 可三角化。可对角化等价于有 $n$ 个线性无关特征向量，等价于每个特征值的几何重数等于代数重数，也等价于 $d_A$ 无重根。$f(A)$ 的特征值为 $f(\lambda_i)$。Cayley--Hamilton 定理给出 $\varphi_A(A)=0$。
+\item 方程 $AX-XB=C$ 有唯一解当且仅当 $\gcd(\varphi_A,\varphi_B)=1$。
+\item 在分裂域中，$\varphi_A=\prod_i(x-\lambda_i)^{n_i}$，其中 $\lambda_i$ 各异。Jordan 形由 $\rank(A-\lambda_i I)^j$（$1\le j\le n_i$）唯一确定。特征零时，若 $\lambda\ne0,\ m\ge1$，则 $J_n(\lambda)^m$ 相似于 $J_n(\lambda^m)$。
+\item 若 $\varphi_A=\prod_i p_i^{n_i}$，$p_i$ 为互异首一不可约多项式，则可分解成特征多项式分别为 $p_i^{n_i}$ 的对角块。$A$ 相似于单个友矩阵当且仅当 $d_A=\varphi_A$。$A,B$ 相似当且仅当 $xI-A,xI-B$ 幺模相抵。$xI-A$ 的最后一个不变因子是 $d_A$。
+\end{itemize}
+\subsection*{6　可交换矩阵}
+与所有矩阵交换的只能是纯量矩阵。记 $Z(A)=\{B\mid AB=BA\}$，则
+\[
+\dim Z(A)=n^2-\rank(I\otimes A-A^T\otimes I).
+\]
+\textbf{思考}\quad 如何借助 Jordan 分块计算右边的秩？当 $d_A=\varphi_A$ 时 $Z(A)=\mathbb F[A]$。一般地，若 $B$ 与 $Z(A)$ 中每个元素都交换，则 $B\in\mathbb F[A]$。
+
+两两可交换的复方阵有公共特征向量，可同时三角化。在一般域上可考虑公共不变子空间与分块上三角形。两两可交换的正规复方阵可同时酉对角化，实正规情形可同时正交化为准对角形。若矩阵子空间 $V$ 中任意两元交换，则 $\dim V\le n^2/4+1$。
+\subsection*{7　正规矩阵与分解}
+酉矩阵的特征值模为 1，Hermite 矩阵的特征值为实数。任意复方阵 $A$ 的特征值的实部落在 $(A+A^H)/2$ 的最小、最大特征值之间，虚部则对应 $(A-A^H)/(2\ii)$。实、复矩阵均有 QR 分解与奇异值分解 $A=U\Sigma V^H$，$\Sigma$ 的非零奇异值按降序排列。
+
+复方阵正规当且仅当 $A^H$ 是 $A$ 的多项式，等价于可酉对角化。实正规矩阵的转置是它的实系数多项式，可正交相似成实标量块与 $\begin{pmatrix}a&b\\-b&a\end{pmatrix}$（$b\ne0$）的直和。正规矩阵可写成 $A=PS=SP$，其中 $P$ 酉，$S$ 为半正定 Hermite 矩阵；实情形分别为正交矩阵和实对称半正定矩阵。
+\subsection*{8　正定与半正定}
+Hermite 矩阵 $A$ 正定等价于特征值全正、所有主子式全正、各阶主子式之和均正、顺序主子式全正，或 $A=P^HP$ 且 $P$ 列满秩。半正定对应非负特征值、所有主子式非负、各阶主子式之和非负，或 $A=P^HP$。仅检验顺序主子式非负不够。
+
+若 $A,B$ 均为 Hermite 矩阵，其中一个半正定，则 $AB$ 特征值均实；两者均半正定则乘积的特征值非负且二者可同时合同对角化；两者均正定则乘积的特征值全正。
+\subsection*{9　线性空间与线性变换}
+子空间之和为直和当且仅当表示唯一，即 $U_i\cap\sum_{j\ne i}U_j=\{0\}$ 对每个 $i$ 成立。有限维、有限个子空间时还等价于和空间维数是各维数之和。$U$ 在 $V$ 中的补空间同构于 $V/U$，有限维时 $V^*\cong V$。对线性映射 $A:U\to V$ 有 $\operatorname{im}A\cong U/\ker A$。
+
+对变换 $A:V\to V$，$\ker f(A),\operatorname{im}f(A)$ 均为 $A$ 不变子空间，不变子空间的交与和也不变。记 $F_i=f_i(A)$，$g=\gcd(f_1,f_2)$，$h=\operatorname{lcm}(f_1,f_2)$，则
+\begin{align*}
+\ker F_1\cap\ker F_2&=\ker g(A),&\operatorname{im}F_1+\operatorname{im}F_2&=\operatorname{im}g(A),\\
+\ker F_1+\ker F_2&=\ker h(A),&\operatorname{im}F_1\cap\operatorname{im}F_2&=\operatorname{im}h(A).
+\end{align*}
+若 $d_A=\prod_i f_i$ 且各因子两两互素，则 $V=\bigoplus_i\ker f_i(A)$。向量 $\alpha$ 的首一最小零化多项式 $d_{A,\alpha}=\prod_i f_i$ 有同类分解时，可写 $\alpha=\sum_i\alpha_i$，使 $d_{A,\alpha_i}=f_i$ 且 $\mathbb F[A]\alpha=\bigoplus_i\mathbb F[A]\alpha_i$。有限维空间可分解成循环子空间的直和。
+\subsection*{10　实、复内积空间}
+有限维内积空间有标准正交基，线性变换有伴随 $A^*$。有限维子空间 $U$ 满足 $V=U\oplus U^\perp$。对标准正交向量组有 $\|\alpha\|^2\ge\sum_i|(\alpha,e_i)|^2$，若为标准正交基，则 $(\alpha,\beta)=\sum_i(\alpha,e_i)(e_i,\beta)$。若 $U$ 对 $A$ 不变，$U^\perp$ 对 $A^*$ 不变。另有
+\[
+\ker A^*A=\ker A=(\operatorname{im}A^*)^\perp=(\operatorname{im}A^*A)^\perp.
+\]
+交换 $A,A^*$ 仍成立。正规性等价于对所有 $\alpha$ 有 $\|A\alpha\|=\|A^*\alpha\|$，也等价于对任意 $\alpha,\beta$ 有 $(A\alpha,A\beta)=(A^*\alpha,A^*\beta)$。
+
+\section*{二、解析几何往年题}
+\begin{enumerate}
+\item 求经过三条平行直线 $L_1:x=y=z$，$L_2:x-1=y=z+1$，$L_3:x=y+1=z-1$ 的圆柱面方程。
+
+\textbf{提示}\quad 可先求对称轴上一点和半径，或作坐标变换。
+\item 已知 $L:x=y=z$，$L':x=y/a=z-b$。
+\begin{enumerate}[label=(\arabic*)]
+\item 参数 $a,b$ 满足什么条件时，两直线异面？
+\item 两直线不重合时，求 $L'$ 绕 $L$ 旋转所得曲面 $\pi$ 的方程并指出类型。
+\end{enumerate}
+\item 非退化二次曲面 $\Sigma$ 过以下九点。问它是哪一类曲面？
+\[
+\begin{array}{lll}
+ A(1,0,0),& B(1,1,2),& C(1,-1,-2),\\
+ D(3,0,0),& E(3,1,2),& F(3,-2,-4),\\
+ G(0,1,4),& H(3,-1,-2),& I(5,2\sqrt2,8).
+\end{array}
+\]
+\textbf{原提示}\quad $A,B,C$ 共线，$D,E,F$ 共线。考虑单叶双曲面或柱面，原稿注明有无穷多个解。
+\item 求过原点且与椭球面 $4x^2+5y^2+6z^2=1$ 的交线为圆周的所有平面。
+
+\textbf{提示}\quad 交线上各点满足 $x^2+y^2+z^2=r^2$。
+\item 求过 $(1,2,7),(4,3,3),(5,-1,6),(\sqrt7,\sqrt7,0)$ 的球面方程。
+\item 已知 $A(1,0,1),B(1,1,2),C(1,-1,-2),D(3,1,0),E(3,1,2)$。求与平面 $ABC$ 平行、与直线 $AD$ 垂直且过 $E$ 的直线方程。
+\item 从原点作椭圆抛物面 $\Gamma:z=3x^2+4y^2+1$ 的切锥面，求其方程。
+
+\textbf{提示}\quad 切平面过原点。
+\item $\Gamma$ 是抛物线，$P$ 是与焦点位于抛物线同侧的一点。过 $P$ 的直线 $L$ 与 $\Gamma$ 围成的有界区域面积记为 $A(L)$。证明 $A(L)$ 取最小值当且仅当 $P$ 恰为 $L$ 被 $\Gamma$ 所截线段的中点。
+
+\textbf{提示}\quad 取 $P$ 横坐标 $x_0$、两交点横坐标 $x_1,x_2$ 和直线斜率 $k$，考察 $\displaystyle\frac{\dd A}{\dd k}=\int_{x_1}^{x_2}(x-x_0)\dd x$。
+\item 设 $A$ 为正常数，直线 $l$ 与双曲线 $\Gamma:x^2-y^2=2\ (x>0)$ 围成的有限部分面积为 $A$。证明各弦中点的轨迹为双曲线，且 $l$ 总是该轨迹的切线。
+
+\textbf{提示}\quad 换坐标使 $\Gamma$ 满足 $xy=1$，注意取相应分支。
+\item 平面上半径均为 $r$ 的两圆 $C_1,C_2$ 外切于 $P$。$C_2$ 沿 $C_1$ 圆周无滑动滚动一周，原切点 $P$ 随 $C_2$ 运动的轨迹为 $\Gamma$。映射 $\gamma$ 将 $Q$ 映至射线 $PQ$ 上的 $Q'$，满足 $\overrightarrow{PQ}\cdot\overrightarrow{PQ'}=R^2$（正常数），并在扩充平面上交换 $P$ 与无穷远点。证明 $\gamma(\Gamma)$ 在有限平面内为抛物线。
+
+\textbf{提示}\quad 用复数表示平面，令 $P=0$，两圆初始圆心分别为 $-r,r$。
+\item 抛物面 $S:z=\frac12(x^2+y^2)$ 外有定点 $P=(a,b,c)$，$a^2+b^2>2c$。过 $P$ 作 $S$ 的所有切线，证明这些切线的切点共面。
+\item 已知两条直线
+\[
+l_1:\frac{x-4}{1}=\frac{y-4}{-2}=\frac{z-8}{1},\qquad
+l_2:\frac{x+1}{7}=\frac{y+1}{-6}=\frac{z+1}{1}.
+\]
+证明两直线异面；求公垂线的标准方程；求连接两线上任意两点（各取一点）的线段中点轨迹的一般方程。
+\item 定点 $P$ 到定直线 $l$ 的距离为 $p$。一族球面均过 $P$，且截 $l$ 所得弦长都是定值 $a$。求球心的轨迹。
+\item 异面直线 $L_1,L_2$ 分别过位置向量为 $a,b$ 的点，单位方向向量分别为 $v,w$。证明存在唯一点对 $P\in L_1,Q\in L_2$，使 $PQ$ 同时垂直于两条直线。用 $a,b,v,w$ 表示 $P,Q$ 的坐标。
+\item 椭圆柱面 $S:x^2+2y^2=1$ 与平面 $\sigma$ 的交集为圆。求所有这样的平面 $\sigma$ 的法向量。
+\item 方向为常向量 $v$ 的平行光照射椭球面 $S$，相切的光线在 $S$ 上的切点形成曲线 $\Gamma$。证明 $\Gamma$ 在一个过椭球中心的平面上。
+\item 平面 $P$ 交旋转抛物面 $\Gamma:z=\frac12(x^2+y^2)$ 于曲线 $C$。判断 $C$ 的类型并证明。
+\item 平面 $P$ 交单叶双曲面 $\Gamma:x^2+y^2-z^2=1$ 于抛物线 $C$。求 $P$ 的法线与 $z$ 轴的夹角。
+\item 椭球面 $S:x^2/a^2+y^2/b^2+z^2/c^2=1$（$a,b,c>0$）外有点 $A(x_0,y_0,z_0)$。过 $A$ 且与 $S$ 相切的所有直线构成锥面 $\Sigma$。证明存在平面 $\Pi$，使 $S\cap\Sigma=S\cap\Pi$，并求 $\Pi$ 的方程。
+\item 给定马鞍面 $S:x^2-y^2=2z$ 和平面 $\sigma:z=\alpha x+\beta y+\gamma$。求 $S$ 上的点 $P$，使过 $P$ 且落在 $S$ 上的直线都平行于 $\sigma$。
+
+\textbf{提示}\quad 回忆马鞍面和单叶双曲面上的直线族方程。
+\item $l_1$ 为 $z$ 轴，$l_2$ 过 $(-1,0,0)$ 和 $(0,1,1)$。动直线 $l$ 分别与 $l_1,l_2$ 共面，且与平面 $z=0$ 平行。求动直线全体构成的曲面 $S$ 的方程，并确定曲面类型。
+\item 球面 $B_2$ 在球面 $B_1$ 所围球体的内部，两球面之间的闭区域为 $D$。圆球 $B$ 含在 $D$ 内且与 $B_1,B_2$ 均相切。球 $B$ 的球心轨迹所成曲面 $S$ 是何种曲面？$B_1,B_2$ 的球心是 $S$ 的何种点？证明你的判断。
+\item 设 $L_1,L_2$ 是两条不垂直的异面直线，$B$ 是其公垂线段中点。点 $A_i$ 在 $L_i$ 上滑动（$i=1,2$），满足 $A_1B\perp A_2B$。证明直线 $A_1A_2$ 的轨迹是单叶双曲面。
+\item 判断二次曲面 $2x^2+y^2+z^2+2xy-2xz=1$ 的类型。
+\item 考虑单叶双曲面 $S:x^2-y^2+z^2=1$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $S$ 上同一族中任意两条不同的直母线都是异面直线。
+\item 同一族中两条不同的直母线分别过 $M_1(1,1,1),M_2(2,2,1)$。求它们的公垂线方程和两线间距离。
+\end{enumerate}
+\item 设 $N(0,0,1)$ 为单位球面 $S$ 的北极，$A(a_1,a_2,0),B(b_1,b_2,0),C(c_1,c_2,0)$ 为 $xOy$ 平面上不同的三点。直线 $NA,NB,NC$ 与 $S$ 的另一交点依次为 $A_1,B_1,C_1$。求直线 $NA$ 的方程及 $A_1,B_1,C_1$ 的坐标。当 $A(1,-1,0),B(-1,1,0),C(1,1,0)$ 时，求四面体 $NA_1B_1C_1$ 的体积。
+\item $yOz$ 平面上的圆 $C$ 由 $y=\sqrt3+\cos\theta,\ z=1+\sin\theta,\ 0\le\theta\le2\pi$ 给出。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $C$ 绕 $z$ 轴旋转所得环面 $S$ 的隐式方程。
+\item 设 $z_0\ge0$，以 $M(0,0,z_0)$ 为顶点的两锥面 $S_1,S_2$ 的半顶角之差为 $\pi/3$，且都与环面 $S$ 相切（每条母线均与环面相切）。求 $z_0$ 和 $S_1,S_2$ 的隐式方程。
+\end{enumerate}
+\end{enumerate}
+
+\section*{三、线性代数往年题}
+以下 $I$ 表示单位矩阵或恒等变换，$O$ 表示零矩阵，$E_{ij}$ 为矩阵单位。题中 $A^*$ 若称为伴随矩阵，则指代数余子式矩阵的转置。
+\begin{enumerate}
+\item 设 $F\in\C^{n\times n}$ 的前 $n-1$ 列依次为标准列向量 $e_2,\ldots,e_n$，末列为 $(f_1,\ldots,f_n)^T$。设 $A=(a_{ij})\in\C^{n\times n}$ 满足 $AF=FA$，证明 $A=\sum_{i=1}^n a_{i1}F^{i-1}$。求子空间 $\{X\in\C^{n\times n}\mid FX=XF\}$ 的维数。
+
+\textbf{提示}\quad $d_F=\varphi_F$。
+\item 设 $V$ 是 $n>0$ 维复线性空间，线性变换 $f,g$ 满足 $fg-gf=f$。证明 $f$ 的特征值都是 0，且 $f,g$ 有公共特征向量。
+
+\textbf{提示}\quad $\ker f$ 对 $g$ 不变，考察 $f^mg$。\ExamErrata{原提示为 $f^mg=(I+mg)f^m$，由给定关系归纳应为 $f^mg=(g+mI)f^m$。}
+\item $A,B$ 是 $n$ 阶半正定实对称矩阵，且 $n-1\le\rank A\le n$。证明存在可逆实矩阵 $C$ 使 $C^TAC,C^TBC$ 均为对角矩阵。
+\item $V$ 为 $n$ 维复线性空间，非零线性函数 $f_1,f_2:V\to\C$ 线性无关。证明任意 $\alpha\in V$ 可写为 $\alpha=\alpha_1+\alpha_2$，使 $f_1(\alpha)=f_1(\alpha_2)$，$f_2(\alpha)=f_2(\alpha_1)$。
+
+\textbf{提示}\quad $V=\ker f_1+\ker f_2$。
+\item 设 $B=\begin{pmatrix}0&10&30\\0&0&210\\0&0&0\end{pmatrix}$。证明 $X^2=B$ 无解 $X\in\C^{3\times3}$。
+\item 设 $A$ 是 $n$ 阶实矩阵，未必对称。对任意实向量 $\alpha$ 有 $\alpha^TA\alpha\ge0$，存在 $\beta$ 使 $\beta^TA\beta=0$。对任意实向量 $x,y$，若 $x^TAy\ne0$ 则 $x^TAy+y^TAx\ne0$。证明对任意实向量 $v$ 有 $v^TA\beta=0$。
+
+\textbf{提示}\quad 考虑 $(v+\lambda\beta)^TA(v+\lambda\beta)$，$\lambda\in\R$。
+\item 在 $\C^{n\times n}$ 上定义 $\sigma_A(X)=AX-XA$。证明若 $A$ 可相似对角化，则 $\sigma_A$ 也可相似对角化。
+\item 非零线性映射 $\varphi:\R^{n\times n}\to\R$ 对任意 $X,Y$ 满足 $\varphi(XY)=\varphi(YX)$。定义双线性型 $(X,Y)=\varphi(XY)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明若对任意 $Y$ 都有 $(X,Y)=0$，则 $X=O$。
+\item 设 $A_1,\ldots,A_{n^2}$ 是矩阵空间的一组基，$B_1,\ldots,B_{n^2}$ 是相应的对偶基，即 $(A_i,B_j)=\delta_{ij}$。证明 $\sum_i A_iB_i$ 为数量矩阵。
+\end{enumerate}
+\textbf{提示}\quad $\varphi(E_{ij})=\lambda\delta_{ij}$，$\lambda$ 为常数。设 $E_{ij}^*$ 为相应对偶基，考察 $\sum_iA_iB_i=\sum_{i,j}E_{ij}E_{ij}^*=(n/\lambda)I$。
+\item 数域 $\mathbb F$ 上的列空间 $\mathbb F^n$ 上有线性变换 $\sigma$，对任意 $A\in\mathbb F^{n\times n}$ 和 $\alpha\in\mathbb F^n$ 满足 $\sigma(A\alpha)=A\sigma(\alpha)$。证明 $\sigma=\lambda I$，其中 $\lambda\in\mathbb F$。
+\item 设 $A$ 为数域 $\mathbb F$ 上的 $n$ 阶方阵。证明 $A$ 相似于 $\diag(B,C)$，其中 $B$ 可逆，$C$ 幂零。
+
+\textbf{提示}\quad 若 $\varphi_A(x)=x^mf(x)$ 且 $f(0)\ne0$，则 $\mathbb F^n=\ker A^m\oplus\ker f(A)$。
+\item $A,B$ 分别为 $3\times2,2\times3$ 实矩阵，若 $AB=\begin{pmatrix}8&0&-4\\-1.5&9&-6\\-2&0&1\end{pmatrix}$，求 $BA$。
+\item 两个矩阵族 $\{A_i\}_{i\in I},\{B_i\}_{i\in I}$ 在数域 $\mathbb F$ 上相似，是指存在与 $i$ 无关的可逆矩阵 $P$，使 $P^{-1}A_iP=B_i$ 对所有 $i$ 成立。证明若两个有理矩阵族在 $\R$ 上相似，则它们在 $\Q$ 上也相似。
+\item $A,B,C$ 均为 $n$ 阶正定矩阵，$\lambda$ 是 $f(t)=\det(At^2+Bt+C)$ 的根。证明 $\operatorname{Re}\lambda<0$。
+\item 已知实矩阵 $A=\begin{pmatrix}2&2\\2&a\end{pmatrix}$，$B=\begin{pmatrix}4&b\\3&1\end{pmatrix}$。证明下列三个充要条件。
+\begin{enumerate}[label=(\arabic*)]
+\item $AX=B$ 有解但 $BY=A$ 无解，当且仅当 $a\ne2,\ b=4/3$。
+\item $A$ 与 $B$ 相似，当且仅当 $a=3,\ b=2/3$。
+\item $A$ 与 $B$ 合同，当且仅当 $a<2,\ b=3$。
+\end{enumerate}
+\item $n\ge3$ 阶实方阵 $A$ 的每个元素绝对值均为 2。证明 $|\det A|\le\frac13 2^{n+1}n!$。
+
+\textbf{提示}\quad 记 $\Delta_n$ 为行列式绝对值的最大值，则 $\Delta_{n+1}\le(2n+2)\Delta_n$，$\Delta_3\le32$。
+\item 设三阶实对称矩阵 $A=(a_{ij})$ 满足 $\det A=-12$，$\Tr A=1$，$(A^*-4I)(1,0,-2)^T=0$，其中 $A^*$ 为伴随矩阵。给出正交变换 $x=Qy$，将下列二次型化为标准形。
+\[
+ f(x_1,x_2,x_3,x_4)=
+ \begin{vmatrix}x_1^2&x_2&x_3&x_4\\-x_2&a_{11}&a_{12}&a_{13}\\-x_3&a_{21}&a_{22}&a_{23}\\-x_4&a_{31}&a_{32}&a_{33}\end{vmatrix}.
+\]
+\textbf{提示}\quad $f(x)=-12x^T\diag(1,A^{-1})x$。
+\item $A(t)\in\R[t]^{n\times n},\ b(t)\in\R[t]^{n\times1}$。记 $d(t)=\det A(t)$，$d_j(t)$ 为将 $A(t)$ 第 $j$ 列换成 $b(t)$ 后的行列式。若 $d(t)$ 有实根 $t_0$ 使 $A(t_0)X=b(t_0)$ 有解，证明 $d,d_1,\ldots,d_n$ 有次数至少为 1 的公因式。
+
+\textbf{提示}\quad $(d_1,\ldots,d_n)^T=A^*(t)b(t)$，其中 $A^*$ 为伴随矩阵。
+\item 记 $\Gamma_r$ 为秩 $r$ 的 $n$ 阶实方阵全体。映射 $\phi:\R^{n\times n}\to\R^{n\times n}$ 对所有 $A,B$ 满足 $\phi(AB)=\phi(A)\phi(B)$。证明以下两点。
+\begin{enumerate}[label=(\arabic*)]
+\item 对 $A,B\in\Gamma_r$，有 $\rank\phi(A)=\rank\phi(B)$。
+\item 若 $\phi(O)=O$ 且存在 $W\in\Gamma_1$ 使 $\phi(W)\ne O$，则存在可逆方阵 $P$ 使 $\phi(E_{ij})=PE_{ij}P^{-1}$ 对所有 $1\le i,j\le n$ 成立。
+\end{enumerate}
+\item 设实二次型 $f(x)=x^TAx$，$x=(x_1,x_2,x_3,x_4)^T$，其中
+\[
+ A=\begin{pmatrix}2&a_0&2&-2\\a&0&b&c\\d&e&0&f\\g&h&k&4\end{pmatrix}.
+\]
+已知 $\lambda_1=2$ 是 $A$ 的一个几何重数为 3 的特征值。$A$ 能否相似于对角矩阵？若能，给出证明；若不能，举例说明。当 $a_0=2$ 时，求 $f(x)$ 在正交变换下的标准形。
+\item $n$ 阶实矩阵 $A$ 满足 $A_{ij}=0\ (j>i+1)$，$A_{ii}=a_i$，$A_{i,i+1}=b_i\ne0$，主对角线下方任意。已知 $A$ 有 $n$ 个线性无关特征向量。证明 $W=\{X\in\R^{n\times n}\mid XA=AX\}$ 是实向量空间，且 $I,A,\ldots,A^{n-1}$ 是其一组基。
+
+\textbf{提示}\quad $d_A=\varphi_A$。
+\item 设 $V$ 为闭区间 $[0,1]$ 上全体实函数构成的实向量空间，$f_1,\ldots,f_n\in V$。证明这些函数线性无关当且仅当存在 $a_1,\ldots,a_n\in[0,1]$ 使 $\det(f_i(a_j))\ne0$。
+
+\textbf{提示}\quad 考虑 $g(a_1,\ldots,a_n)=\rank(f_i(a_j))$。
+\item 给定正整数 $m$。证明对任意正整数 $n,\ell$，存在 $m$ 阶方阵 $X$ 使
+\[
+ X^n+X^\ell=I+\begin{pmatrix}
+1&0&\cdots&0\\2&1&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\m&\cdots&2&1
+\end{pmatrix}.
+\]
+\textbf{提示}\quad 取 $X=PJ_m(1)P^{-1}$。
+\item 求实二次型 $2x_1x_2-x_1x_3+5x_2x_3$ 的规范形。
+\item 设 $A=(a_{ij})$ 是 $n>1$ 阶实对称矩阵，每行元素之和为 0。若 $2,3,\ldots,n$ 为 $A$ 的全部非零特征值，求 $a_{11}$ 对应的代数余子式 $A_{11}$。
+\item 设 $\Gamma=\left\{\begin{pmatrix}z_1&z_2\\-\overline z_2&\overline z_1\end{pmatrix}\ \middle|\ z_1,z_2\in\C\right\}$。证明对任意 $A\in\Gamma$，其 Jordan 标准形 $J_A\in\Gamma$。进一步，证明存在可逆矩阵 $P\in\Gamma$ 使 $P^{-1}AP=J_A$。
+\item 考虑求解 $A\bm x=\bm b$ 的迭代格式
+\[
+ (\alpha D-C)\bm x^{(k+1)}=((\alpha-1)D+C^T)\bm x^{(k)}+\bm b.
+\]
+其中 $D$ 实对称正定，实矩阵 $C$ 满足 $C+C^T=D-A$，$\alpha\in\R$。证明若 $A$ 实对称正定，$\alpha D-C$ 可逆，$\alpha>1/2$，则对任意初始向量 $\bm x^{(0)}$ 迭代收敛。
+\item 四阶复矩阵 $A$ 满足 $\Tr(A^i)=i,\ i=1,2,3,4$。求 $\det A$。
+\item $n$ 阶实方阵 $A$ 的 $n$ 个特征值均为偶数。证明矩阵方程 $X+AX-XA^2=O$ 只有零解。
+
+\textbf{提示}\quad $I+A$ 与 $A^2$ 无公共特征值。
+\item $\Gamma$ 为 2016 阶置换矩阵全体，求 $\sum_{A\in\Gamma}\det A$。
+\item 求满足 $A^{2016}=I_2$ 的所有上三角实矩阵 $A$。
+\item $A,B$ 为 $n$ 阶实对称矩阵。证明 $\Tr((AB)^2)\le\Tr(A^2B^2)$。
+
+\ExamNote{原式左侧排作 $\Tr(AB)^2$，这里按乘积平方再取迹理解。若先取迹再平方，取 $A=B=I_2$ 即不成立。}
+\item 设 $n$ 为奇数，$A,B$ 为 $n$ 阶实方阵，$AB=O$。记 $A+J_A,B+J_B$ 的特征值集合分别为 $S_1,S_2$，其中 $J_A,J_B$ 为相应 Jordan 标准形。证明 $0\in S_1\cup S_2$。
+
+\textbf{提示}\quad $\rank A+\rank B\le n$。
+\item 设 $A_1,\ldots,A_{2017}$ 是 2016 阶实方阵。证明 $\det(x_1A_1+\cdots+x_{2017}A_{2017})=0$ 至少有一组非零实数解。
+\item 设 $x^4+3x^2+2x+1=0$ 的四根为 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$。求
+\[
+\begin{vmatrix}
+\alpha_1&\alpha_2&\alpha_3&\alpha_4\\
+\alpha_2&\alpha_3&\alpha_4&\alpha_1\\
+\alpha_3&\alpha_4&\alpha_1&\alpha_2\\
+\alpha_4&\alpha_1&\alpha_2&\alpha_3
+\end{vmatrix}.
+\]
+\textbf{提示}\quad $\alpha_1+\alpha_2+\alpha_3+\alpha_4=0$。
+\item 记特征值为 1、2 的二阶实对称矩阵全体为 $\Gamma$。求集合 $\{a_{21}\mid(a_{ij})\in\Gamma\}$ 的最小元。
+\item $n$ 阶方阵 $A,B$ 满足 $\rank(ABA)=\rank B$。证明 $AB$ 与 $BA$ 相似。
+\item 设 $\Gamma=\{W_1,\ldots,W_r\}$ 由 $r$ 个互不相同的可逆 $n$ 阶复方阵组成，且关于矩阵乘法封闭。证明 $\sum_{i=1}^r W_i=O$ 当且仅当 $\sum_{i=1}^r\Tr(W_i)=0$。
+
+\textbf{提示}\quad 令 $S=\sum_i W_i$，则 $S^2=rS$。
+\item 给定非零实数 $a$ 和 $n$ 阶反对称实矩阵 $A$，记
+\[
+ T=\{(X,Y)\mid X,Y\in\R^{n\times n},\ XY=aI+A\}.
+\]
+证明对 $T$ 中任意两元 $(X,Y),(M,N)$，必有 $XN+Y^TM^T\ne O$。
+\item 定义实矩阵 $H_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，$H_{n+1}=\begin{pmatrix}H_n&I\\I&H_n\end{pmatrix}\ (n\ge1)$。求 $\rank H_4$。
+\item 设二次型 $f(x)=x^TAx$ 的矩阵 $A$ 是 $n\ge1$ 阶实矩阵，对角元全为 1，其余元素均为 $a\in\R$。求 $f$ 在正交变换下的标准形。
+\item $n$ 阶复方阵 $A,B,C$ 满足 $AB-BA=C,\ AC=CA,\ BC=CB$。证明 $C$ 幂零，且 $A,B,C$ 可同时相似于上三角矩阵。若 $C\ne O$，求 $n$ 的最小值。
+
+\textbf{提示}\quad $C$ 的特征子空间对 $A,B$ 均不变。
+\item 实矩阵 $A=(a_{ij})_{n\times n}$ 的对角元均为 $a>0$，且对所有 $i$ 有 $\sum_{j=1}^n(|a_{ij}|+|a_{ji}|)<4a$。求 $f(x)=x^TAx$ 的规范形。
+
+\textbf{提示}\quad $A+A^T$ 严格对角占优且对角元为正，因而正定。
+\item 元素均为整数的矩阵称为整矩阵。令 $A,B$ 为 $n$ 阶整矩阵。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $A$ 可逆且 $A^{-1}$ 仍为整矩阵，当且仅当 $|\det A|=1$。
+\item 若 $A-2kB\ (k=0,1,\ldots,2n)$ 均可逆，且其逆矩阵都为整矩阵，证明 $A+B$ 可逆。
+\end{enumerate}
+\item 设 $A$ 为实对称矩阵，$(1,0,1)$ 和 $(1,2,0)$ 构成其行向量的一个极大线性无关组，求 $A$。
+
+\ExamNote{原题未指定两个向量分别在第几行，需考虑所有与对称性相容的排法。}
+\item $U$ 为八阶实正交矩阵，元素全为 $1/(2\sqrt2)$ 的 $3\times3$ 子矩阵的个数记为 $t$。求 $t$ 的最大值。
+\item 证明任意 $n$ 阶实方阵 $A$ 可以分解为 $A=A_0+A_1+A_2$，其中 $A_0=aI_n$，$a\in\R$，$A_1,A_2$ 都是幂零方阵。
+\item $A$ 是 $n$ 阶复矩阵，$p(x)$ 为 $I-\overline A A$ 的特征多项式。证明 $p(x)$ 是实系数多项式。
+\item 已知 $f_1$ 为 $n$ 元正定实二次型。令
+\[
+ V=\{n\text{ 元实二次型 } f\mid \text{对任意实数 }k,\ kf+f_1\text{ 是恒号二次型}\}.
+\]
+这里恒号二次型是零二次型、正定二次型及负定二次型的总称。证明 $V$ 按通常的二次型加法和数乘构成实向量空间，并求其维数。
+\item 设 $\epsilon_1,\ldots,\epsilon_n$ 为 $n$ 维实线性空间 $V$ 的一组基，令 $\epsilon_1+\cdots+\epsilon_n+\epsilon_{n+1}=0$。证明以下命题。
+\begin{enumerate}[label=(\arabic*)]
+\item 对 $i=1,\ldots,n+1$，从这 $n+1$ 个向量中去掉 $\epsilon_i$，其余向量构成 $V$ 的基。
+\item 对任意 $\alpha\in V$，在上述 $n+1$ 组基中有一组使 $\alpha$ 的坐标分量都非负。
+\item 若 $\alpha=\sum_{i=1}^n a_i\epsilon_i$，且 $|a_1|,\ldots,|a_n|$ 互不相同，则上述基中满足非负坐标表示的基唯一。
+\end{enumerate}
+\ExamErrata{第 3 问按原条件可能不唯一。如 $n=2,\ \alpha=\epsilon_2$，两个系数为 $0,1$，删去 $\epsilon_1$ 或 $\epsilon_3$ 都可。若再要求所有 $a_i\ne0$，则 $a_1,\ldots,a_n,0$ 的最小值只出现一次。}
+\item 数域 $\mathbb F$ 上 $n$ 阶方阵 $A$ 若满足 $A^2=I$，称为对合矩阵。证明以下结论。
+\begin{enumerate}[label=(\arabic*)]
+\item $\rank(I+A)+\rank(I-A)=n$。
+\item $A$ 可以相似对角化为 $\diag(I_r,-I_{n-r})$，其中 $r=\rank(I+A)$。
+\item 若 $A,B$ 均为对合矩阵且 $AB=BA$，则存在可逆矩阵 $P$ 使 $P^{-1}AP,P^{-1}BP$ 同时为对角矩阵。
+\end{enumerate}
+\item 在矩阵 $A=\begin{pmatrix}1&-2&0\\1&0&1\\0&2&1\end{pmatrix}$ 的奇异值分解 $A=U\Lambda V$ 中，求 $\Lambda$。
+\item 设 $V$ 为有限维欧氏空间，$V_1,V_2$ 是非平凡子空间，$V=V_1\oplus V_2$。$p_1,p_2$ 分别是 $V$ 到 $V_1,V_2$ 的正交投影，令 $\varphi=p_1+p_2$。证明 $0<\det\varphi\le1$，且 $\det\varphi=1$ 当且仅当 $V_1$ 与 $V_2$ 正交。
+\item 设 $A$ 为具有正对角元的非奇异实对称矩阵。证明若求解 $Ax=b$ 的 Gauss--Seidel 迭代法对任意初始值都收敛，则 $A$ 为正定矩阵。
+\item $A,B$ 均为 2020 阶正交矩阵，齐次线性方程组 $Ax=Bx$ 的解空间维数为 3。$A,B$ 是否可能相似？证明结论。
+\item 称非常值一元 $n$ 次多项式的 $n-1$ 次项为第二项。求所有 2020 次复系数首一多项式 $f(x)$，满足对 $f$ 的每个复根 $x_k$ 都存在非常值复系数首一多项式 $g_k(x),h_k(x)$，使 $f(x)=(x-x_k)g_k(x)h_k(x)$，且 $g_k,h_k$ 的第二项系数相等。
+\item 求下列矩阵的 Jordan 标准形。
+\[
+\begin{pmatrix}
+1&0&1&0&0\\0&1&0&1&0\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&1
+\end{pmatrix}
+\]
+\item 设 $A$ 为 2021 阶对称矩阵，$A$ 的每一行都是 $1,2,\ldots,2021$ 的一个排列。求 $\Tr A$。
+\item 设 $n$ 阶复方阵 $A_1,\ldots,A_{2n}$ 均相似于对角矩阵。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $\C^n=\ker A_k\oplus\operatorname{im}A_k,\ k=1,\ldots,2n$。
+\item 若对所有 $1\le k<j\le2n$ 均有 $A_kA_j=O$，证明 $A_1,\ldots,A_{2n}$ 中至少有 $n$ 个零矩阵。
+\end{enumerate}
+\end{enumerate}
+\end{document}

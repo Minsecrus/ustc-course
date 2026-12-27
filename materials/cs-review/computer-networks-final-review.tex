@@ -1,0 +1,190 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{计算机网络期末复习}
+
+综合期末复习简稿与详稿，按分组经过的设备和协议分层重写。两份提纲对平面分工的表述有出入，这里统一采用数据平面执行转发、控制平面决定路径的定义。
+
+\section*{一、一个数据报如何走出子网}
+
+\textbf{先看下一跳。} 主机查本机转发表，选择与目的 IP 匹配的最长前缀。若目的地就在直连子网，下一跳是目的主机。若目的地在远端，下一跳通常是某台路由器。IPv4 以太网主机用 ARP 查询下一跳的 MAC 地址，构造本跳链路帧。
+
+\textbf{例。} 主机地址为 $192.0.2.70/26$，子网掩码为 $255.255.255.192$。最后一个字节以 $64$ 为块长，本子网从 $64$ 到 $127$，网络地址为 $192.0.2.64$，广播地址为 $192.0.2.127$。若网关为 $192.0.2.65$，且无其他路由，访问 $192.0.2.95$ 时查对方 MAC，访问 $192.0.2.130$ 时查网关 MAC。后一帧携带的 IP 数据报目的地址仍为 $192.0.2.130$。
+
+\textbf{再看转发表。} 假定三条表项 $192.0.2.0/24$、$192.0.2.128/25$ 与 $0.0.0.0/0$ 分别指向出口 $A,B,C$。地址 $192.0.2.130$ 命中三项，比较前缀长度后选择 $B$。聚合路由允许用短前缀覆盖连续地址块，更具体的前缀可保留例外路径。
+
+\subsection*{路由器内部与控制平面}
+
+输入端口去除入站链路帧外壳并查表。交换结构把分组送到输出端口，后者负责排队、调度和发送。多路流量争用同一输出链路会导致输出排队。采用单个先进先出输入队列时，即使后方分组所需出口空闲，也可能被队首分组挡住，这称为队首阻塞。
+
+数据平面依据本地表项对单个分组执行操作。控制平面根据拓扑与策略决定路径并维护这些表项。传统路由器可分布式交换路由信息，软件定义网络也可由逻辑集中的控制器计算并下发流表。虚电路网络在传输前建立沿路状态，转发表可用入接口和虚电路号索引。IP 数据报独立转发，基础服务为尽力交付。
+
+\subsection*{IPv4 分片的单位检查}
+
+设 IPv4 数据报总长 $4000$ 字节，首部 $20$ 字节且无选项。下一跳 MTU 为 $1500$ 字节，允许分片。片偏移以八字节为单位，除最后一片外，每片数据长度须是八的倍数。每个满片可承载
+\[
+ 8\left\lfloor\frac{1500-20}{8}\right\rfloor=1480
+\]
+字节。总数据长 $3980$ 字节，分为 $1480,1480,1020$ 字节。
+\begin{itemize}
+\item 三片总长度分别为 $1500,1500,1040$，因为每片各有首部。
+\item 偏移为 $0,185,370$，根据此前数据字节数计算，不能把分片首部算进去。
+\item 三片标识相同，更多分片标志 MF 为 $1,1,0$。目的主机负责重组。
+\end{itemize}
+
+IPv4 路由器逐跳递减 TTL 并更新首部校验和。TTL 耗尽时丢弃数据报，通常通过 ICMP 报告超时。IPv6 基本首部长 $40$ 字节，不含首部校验和，路径中的路由器不分片，必要时由源端处理分片。
+
+\subsection*{主机怎样取得配置}
+
+DHCP 的典型初次租约过程为发现、提供、请求、确认。主机可获得地址、子网掩码、默认网关和 DNS 服务器等信息。跨网段时可用中继转交请求。端口地址转换会在出口维护内外地址与端口映射，回包据表还原内部目的端点。它和普通逐跳更换 MAC 地址是两个不同操作。
+
+\section*{二、路径信息从哪里来}
+
+\textbf{链路状态。} 路由器测量邻接代价并在相应范围内洪泛链路状态，获得拓扑后独立运行 Dijkstra。OSPF 按区域组织信息，区域边界路由器连接区域与主干。边权变化会触发通告和路径重算。
+
+\textbf{距离矢量。} 记结点 $x$ 的邻居集合为 $N(x)$。它只从邻居 $v$ 获取距离估计。直连代价为 $c(x,v)$，则到目的地 $y$ 的更新为
+\[
+ D_x(y)=\min_{v\in N(x)}\{c(x,v)+D_v(y)\}.
+\]
+例如到邻居 $a,b$ 分别花 $2,5$，它们报告到 $y$ 的距离为 $6,1$，则应经 $b$，总代价 $6$。若 $b$ 报告该路不可达，改经 $a$，代价 $8$。失效信息传播慢时可能产生计数到无穷问题。毒性逆转有助于处理两点互指，不能消除全部多点环路。RIP 以跳数计，$16$ 表示不可达。
+
+\textbf{自治系统之间。} BGP 通告可达前缀和路径属性。eBGP 负责跨自治系统交换，iBGP 在系统内部传播信息。路径选择须考虑本地策略，不能仅比较地理距离。若其他优先条件相同，尽早交给邻网的策略会选内部代价较小的出口。
+
+\textbf{从单播到广播和多播。} 在生成树上广播可以避免沿环重复发送。反向路径转发依据分组是否来自通往源的预期接口决定是否继续转发。多播还需知道哪里有接收者。主机通过 IGMP 报告 IPv4 组成员关系，路由器可按源建树，也可为一组发送者维护共享树。
+
+\section*{三、链路检错、接入和交换}
+
+\subsection*{从一个 CRC 例子看冗余位}
+
+循环冗余校验把比特串视为二元多项式。选次数为 $r$ 的生成多项式 $G$，将数据 $D$ 左移 $r$ 位后除以 $G$。每次减法按位异或，余数 $R$ 附在数据后。完整码字 $Dx^r+R$ 能被 $G$ 整除。
+例如数据为 $1101$，生成串为 $1011$，将 $1101000$ 依次与对齐的 $1011000,0101100,0010110,0001011$ 异或，得三位余数 $001$。发送串为 $1101001$。接收余数非零可知有错，余数为零仍可能有漏检。
+
+\subsection*{竞争式接入的效率}
+
+时分、频分给各站划定资源，轮询和令牌让站点轮流发送。随机接入允许站点在有数据时竞争。若 $N$ 个站点在一个时隙内各自独立地以概率 $p$ 发送，时隙 ALOHA 恰有一个成功发送的概率为
+\[
+ S=Np(1-p)^{N-1}.
+\]
+取 $p=1/N$ 时达到最大值，$N$ 增大时趋于 $1/e$。纯 ALOHA 没有时隙边界，在泊松尝试模型下，长度为一帧时间的发送要避开前后各一帧时间的重叠，吞吐率为 $Ge^{-2G}$，最大值为 $1/(2e)$，其中 $G$ 是每帧时间内的平均尝试次数。
+
+共享式半双工以太网使用载波侦听和碰撞检测。最远站点之间单向传播时延若为 $\tau$，为使发送方在发完整帧前仍能发现最迟返回的碰撞，简化模型要求 $L_{\min}/R\ge2\tau$。碰撞后按二进制指数退避随机等待。交换式全双工点到点链路没有这种共享冲突。
+
+\subsection*{交换机如何学习}
+
+学习交换机收到一帧，先记录源 MAC 与入端口。目的地址表项存在时，仅在目标端口不同于入端口时转发。未知单播一般在同一广播域内向其余端口泛洪。表项会老化。
+
+\textbf{例。} 空表交换机的 $1,2,3$ 号端口分别接 $A,B,C$。$A$ 首次给 $B$ 发帧，交换机学到 $A$ 在 $1$ 口，向 $2,3$ 口发出。$B$ 回帧后，交换机学到 $B$ 在 $2$ 口，且只向 $1$ 口发出。此后 $A$ 再给 $B$ 发帧便可只选 $2$ 口。
+
+\section*{四、无线链路和移动性}
+
+无线链路有路径损耗、干扰和多径传播。两台主机若都能联系接入点却互相听不到，会同时判定信道空闲，在接入点发生碰撞，这就是隐藏终端问题。802.11 采用碰撞避免。站点侦听信道，在退避阶段只有空闲时隙才减少计数，接收方对成功收到的单播数据帧作链路确认。可选的 RTS/CTS 交换能让听到 CTS 的邻站推迟发送，但控制帧本身也占用时间。
+
+无线描述接入介质，移动性涉及主机改变接入位置后如何保持可达。经典移动 IP 中，固定归属地址标识移动结点，转交地址反映当前位置。间接选路时，归属代理把发往归属地址的数据报封装后送到转交地址，可能形成三角路径。切换造成的延迟或无线差错也可能引起 TCP 重传，单凭丢包很难判断原因。
+
+\section*{五、按保护范围辨认安全机制}
+
+\begin{itemize}
+\item 保密性限制谁能读到内容。报文完整性与来源鉴别则回答内容是否被改动、消息是否来自预期发送者。共享密钥的消息认证码可供持钥双方检查，数字签名可由持有相应可信公钥的验证者核验。
+\item 证书把身份与公钥关联。浏览器建立 TLS 连接时需要核验信任链、有效期和目标名称。经认证的握手建立会话密钥，记录层保护连接内的应用数据。仅有一段可读的证书文本不足以证明对端持有对应私钥。
+\item 无线链路保护覆盖无线这一跳。IPsec 隧道可保护两个网关之间的 IP 通信。应用若还需要从客户端到服务端的端点保护，要检查实际建立安全会话的双方。
+\item 包过滤防火墙依据地址、端口与协议实施访问控制，状态检测还能结合连接状态。入侵检测系统可依据已知特征或异常行为告警。告警需要核实，未出现告警也无法单独证明通信安全。
+\end{itemize}
+
+\end{document}

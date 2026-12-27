@@ -1,5 +1,14 @@
 # 算法基础
 
+<details class="course-materials">
+<summary>课程资料（3 篇）</summary>
+
+- [算法基础期中真题导读](/materials/algorithms)
+- [算法基础期中复习（陈雪班）](/materials/algorithms-midterm-review)
+- [算法基础期末复习（陈雪班）](/materials/algorithms-final-review)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2024 年秋季学期算法基础期末试卷 | [试题](/cs/algorithms/2024-fall-final)<br>[答案](/cs/algorithms/2024-fall-final-answers)<br>[试题+答案](/cs/algorithms/2024-fall-final-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algorithms/pdf/2024-fall-final.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algorithms/pdf/2024-fall-final-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/cs/algorithms/pdf/2024-fall-final-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/cs/algorithms/latex/2024-fall-final/2024-fall-final.tex) |

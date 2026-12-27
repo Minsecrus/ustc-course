@@ -1,5 +1,13 @@
 # 原子物理
 
+<details class="course-materials">
+<summary>课程资料（2 篇）</summary>
+
+- [原子物理学（乙型）复习提纲](/materials/atomic-physics-outline)
+- [多电子原子的组态、谱项与跃迁练习](/materials/atomic-multielectron-practice)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期原子物理（A）期中试卷 | [试题](/physics/atomic-physics/2026-spring-midterm-a-wel) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/physics/atomic-physics/pdf/2026-spring-midterm-a-wel.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/physics/atomic-physics/latex/2026-spring-midterm-a-wel/2026-spring-midterm-a-wel.tex) |

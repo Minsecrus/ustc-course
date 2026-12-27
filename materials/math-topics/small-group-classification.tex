@@ -1,0 +1,292 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{小阶群的分类}
+
+据匿名同学英文笔记整理。保留原笔记讨论的各个阶数，把相同的论证并在一起，并补充半直积的存在性和若干区分同构类的细节。下表仅列原笔记逐阶讨论的部分，通用结论另列于正文。
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+阶数 & 8 & 12 & 18 & 20 & 24 & 28 & 30 & 40 & 42 & 44 & 45 & 50 \\
+同构类数 & 5 & 5 & 5 & 5 & 15 & 4 & 4 & 14 & 6 & 4 & 2 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{分类的基本工具}
+记 $C_n$ 为 $n$ 阶循环群，$V=C_2^2$ 为 Klein 四元群，$D_n$ 为 $2n$ 阶二面体群。记 $n_p$ 为 Sylow $p$ 子群个数。先用
+\[
+n_p\mid [G:P],\qquad n_p\equiv1\pmod p
+\]
+判断 Sylow $p$ 子群 $P$ 是否正规。若 $N\trianglelefteq G$，$H\le G$，$N\cap H=1$ 且 $|N||H|=|G|$，则 $G=N\rtimes_\varphi H$，其中 $\varphi(h)(x)=hxh^{-1}$。反过来，每个同态 $\varphi:H\to\operatorname{Aut}(N)$ 都给出实际的群，乘法为
+\[
+(x,h)(y,k)=(x\varphi(h)(y),hk).
+\]
+更换 $H$ 的生成元或把作用经 $N$ 的自同构共轭，得到同构的群。下文 $C_m\rtimes_r C_n$ 表示生成元 $x,y$ 满足 $yxy^{-1}=x^r$，即 $r^n\equiv1\pmod m$。平凡作用给出直积。
+
+\section*{素数阶、素数平方阶与两个不同素数之积}
+\subsection*{阶为 $p$ 或 $p^2$}
+$p$ 为任意素数。$p$ 阶群中任一非单位元都生成全群。$p^2$ 阶群有非平凡中心，若商去中心得到循环群，取商群的一个生成元的提升，连同中心即可生成全群，故全群交换。因此只有 $C_{p^2}$ 与 $C_p^2$ 两类。这也涵盖 $4,9,25,49$ 阶的情形。
+
+\subsection*{阶为 $pq$，其中 $p<q$ 为素数}
+$n_q=1$，于是 $G=C_q\rtimes C_p$。因 $\operatorname{Aut}(C_q)\cong C_{q-1}$，平凡作用给出 $C_{pq}$。当且仅当 $p\mid q-1$ 时还有一个非交换群
+\[
+\langle a,b\mid a^q=b^p=1,\ bab^{-1}=a^r\rangle,\qquad
+\operatorname{ord}_{q}(r)=p .
+\]
+模 $q$ 单位群中只有一个 $p$ 阶子群，改选 $b$ 的生成元可把各个 $r$ 互相换到。按关系把词写成 $a^i b^j$ 可知所表示的群至多有 $pq$ 个元素，前述半直积实现了这个上界。
+
+\begin{itemize}
+\item $p=2$ 时，非平凡的作用是取逆，故 $2q$ 阶群为 $C_{2q}$ 或 $D_q$。这涵盖 $6,10,14,22,26,34,38,46$ 阶。
+\item $15,33,35$ 阶只有循环群。$21,39$ 阶各有两个群，非交换群分别可取 $C_7\rtimes_2 C_3$ 和 $C_{13}\rtimes_3 C_3$。
+\end{itemize}
+
+\section*{8 阶群与奇素数的立方阶群}
+\subsection*{8 阶}
+交换群为 $C_8,C_4\times C_2,C_2^3$。非交换群必有四阶元 $a$，否则若无八阶元，所有元素均满足 $x^2=1$，会推出 $xy=(xy)^{-1}=yx$。于是 $\langle a\rangle$ 的指数为二。取 $b\notin\langle a\rangle$，有 $bab^{-1}=a^{-1}$，且 $b^2\in\langle a\rangle$ 被取逆固定，故 $b^2=1$ 或 $a^2$。分别得到 $D_4$ 和 $Q_8$。
+\[
+Q_8=\langle a,b\mid a^4=1,\ b^2=a^2,\ bab^{-1}=a^{-1}\rangle .
+\]
+\ExamErrata{原笔记有一处只写了 $b^4=1$。为确定四元数群，还须写出 $b^2=a^2$。}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+元素 & $1$ & $a$ & $a^2$ & $a^3$ & $b$ & $ab$ & $a^2b$ & $a^3b$\\
+\midrule
+在 $D_4$ 中的阶 & 1 & 4 & 2 & 4 & 2 & 2 & 2 & 2\\
+在 $Q_8$ 中的阶 & 1 & 4 & 2 & 4 & 4 & 4 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+具体地，取 $a=\diag(\ii,-\ii)$ 和 $b=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 即得 $Q_8$ 的矩阵模型。
+
+\subsection*{阶为 $p^3$，其中 $p$ 为奇素数}
+交换群有 $C_{p^3},C_{p^2}\times C_p,C_p^3$ 三类。若 $G$ 非交换，则 $|Z(G)|=p$ 且 $G/Z(G)\cong C_p^2$。下面两个情形各给出一个群。
+
+\textbf{无 $p^2$ 阶元。} 取商群一组基的提升 $a,b$，令 $c=a^{-1}b^{-1}ab$。若 $c=1$ 则 $G$ 交换，故 $c$ 生成中心。有
+\[
+a^p=b^p=c^p=1,\qquad ac=ca,\quad bc=cb,\quad ab=bac .
+\]
+每个词都能化为 $a^i b^j c^k$。在 $\mathbb F_p$ 上取三阶上三角幺幂矩阵群，用 $I+E_{12},I+E_{23},I+E_{13}$ 依次实现 $a,b,c$。此群有 $p^3$ 个元素，由 $(I+N)^p=I+N^p=I$ 知每个非单位元的阶均为 $p$。
+
+\textbf{有 $p^2$ 阶元。} 取 $|a|=p^2$，则 $\langle a\rangle$ 正规。取 $b$ 的像生成商群，写 $b^{-1}ab=a^r$，则 $r^p\equiv1\pmod {p^2}$ 且 $r\not\equiv1\pmod{p^2}$。先模 $p$ 得 $r\equiv1$，再写 $r=1+tp$，把 $b$ 换成 $b^j$，其中 $jt\equiv1\pmod p$，可设 $r=1+p$。由 $b^p=a^{pu}$ 和
+\[
+\sum_{k=0}^{p-1}(1+p)^k\equiv p+p\binom p2\equiv p\pmod {p^2}
+\]
+可知 $d=ba^{-u}$ 满足 $d^p=1$。故群为
+$\langle a,d\mid a^{p^2}=d^p=1,\ d^{-1}ad=a^{1+p}\rangle$，由半直积实现。
+\ExamErrata{原笔记本节开头把“有”和“无”两个条件写反了，以上按后面的证明整理。}
+取 $p=3$ 即得全部五个 $27$ 阶群。
+
+\section*{12、20、28、44 阶群}
+先看 $4q$ 阶且 $q=3,5,7,11$。若 $n_q=1$，写成 $C_q\rtimes H$，$|H|=4$。
+\begin{itemize}
+\item $H=C_4$ 时，可取平凡作用、取逆作用。若 $4\mid q-1$，还可取像为四阶群的作用，此时 $q=5$，取 $r=2$。
+\item $H=V$ 时，非平凡像只能是二阶群，改选基可令一个基向量取逆，另一个恒等。结果为 $D_q\times C_2\cong D_{2q}$。
+\end{itemize}
+这四种共同的结果为 $C_{4q},C_q\rtimes_{-1}C_4,C_2\times C_{2q},D_{2q}$。$20$ 阶再加 $C_5\rtimes_2 C_4$。两个非平凡的 $C_4$ 作用可用作用核的大小区分。
+
+仅 $q=3$ 时还可能有 $n_3=4$。取三阶子群 $P$，$G$ 在四个左陪集 $G/P$ 上的作用核为各共轭子群之交，因 $P$ 不正规而平凡。于是 $G$ 同构于 $S_4$ 的指数二子群 $A_4$。也可看成 $V\rtimes C_3$，其中三阶元轮换 $V$ 的三个非单位元。
+\ExamErrata{原笔记开头的 Sylow 计数漏列了 $n_2=n_3=1$，直积情形也要计入。}
+
+\section*{18、45、50 阶群}
+\subsection*{18 与 50 阶}
+设 $|G|=2p^2$，$p=3$ 或 $5$。$n_p=1$，故 $G=P\rtimes C_2$。当 $P=C_{p^2}$ 时，$r^2\equiv1\pmod{p^2}$ 只有 $\pm1$ 两解，给出 $C_{2p^2},D_{p^2}$。当 $P=C_p^2$ 时，作用矩阵 $T$ 满足 $T^2=I$。由于 $p$ 为奇数，$t^2-1$ 分解成互异的一次因子，$T$ 可对角化。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+作用矩阵 & 所得群 & 二阶元个数 \\
+\midrule
+$I$ & $C_p\times C_{2p}$ & $1$ \\
+$\diag(1,-1)$ & $C_p\times D_p$ & $p$ \\
+$-I$ & $C_p^2\rtimes_{-I}C_2$ & $p^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+表中计数来自 $(v,1)^2=(v+Tv,0)$，其中第二坐标用加法记。两个阶数各得五类。
+
+\subsection*{45 阶}
+$n_3\mid5$ 且 $n_3\equiv1\pmod3$，同样 $n_5\mid9$ 且 $n_5\equiv1\pmod5$。两者均为一。两个正规子群的交换子属于交，故它们逐元交换，只得 $C_{45},C_3\times C_{15}$。
+
+\section*{24 阶群}
+按 Sylow 子群的正规性分为三种互不重叠的情形。
+
+\subsection*{第一种，$n_2=1$}
+写 $G=N\rtimes C_3$。五个八阶群各给出一个直积 $N\times C_3$。对于 $C_8,C_2\times C_4,D_4$，自同构群的阶分别为 $4,8,8$，没有非平凡三阶作用。另有以下两类。
+\begin{itemize}
+\item $N=C_2^3$。因 $t^3-1=(t-1)(t^2+t+1)$，非平凡三阶变换分解为一维恒等块和一个二维不可约块。于是 $G\cong C_2\times A_4$。
+\item $N=Q_8$。$\operatorname{Aut}(Q_8)\cong S_4$ 中三阶子群共轭。取 $i\mapsto j\mapsto k\mapsto i$ 得唯一非平凡半直积，同构于 $\operatorname{SL}_2(\mathbb F_3)$。
+\end{itemize}
+后一同构可直接验证。在 $\mathbb F_3$ 上令
+\[
+A=\begin{pmatrix}0&1\\2&0\end{pmatrix},\quad
+B=\begin{pmatrix}2&2\\2&1\end{pmatrix},\quad
+U=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+有 $A^2=B^2=-I,\ AB=-BA$。$U$ 的阶为三，共轭保持 $\{\pm I,\pm A,\pm B,\pm AB\}$ 且作用非平凡。生成的群有 $24$ 个元素，而 $\operatorname{SL}_2(\mathbb F_3)$ 的阶为 $(9-1)(9-3)/2=24$。
+
+\subsection*{第二种，$n_3=1$ 且 $n_2>1$}
+写 $G=C_3\rtimes H$。$H$ 对 $C_3$ 的作用满射到 $C_2$，由指数二的核 $K$ 决定。下表每行代表一个群。表中 $D_4=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$，$C_2\times C_4$ 的生成元依次为 $u,v$。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$H$ & $K$ & 描述 \\
+\midrule
+$C_8$ & $C_4$ & $C_3\rtimes_{-1}C_8$ \\
+$C_2\times C_4$ & $\langle v\rangle$ & $S_3\times C_4$ \\
+$C_2\times C_4$ & $\langle u,v^2\rangle$ & $(C_3\rtimes_{-1}C_4)\times C_2$ \\
+$D_4$ & $\langle r\rangle$ & $D_{12}$ \\
+$D_4$ & $\langle r^2,s\rangle$ & $r$ 取逆，$s$ 恒等 \\
+$C_2^3$ & $V$ & $S_3\times V$ \\
+$Q_8$ & $\langle i\rangle$ & $i$ 恒等，$j$ 取逆 \\
+\bottomrule
+\end{tabular}
+\end{center}
+对于 $C_2\times C_4$，两个循环核可由 $v\mapsto uv$ 互换。对于 $D_4$，两个非循环核由 $s\mapsto rs$ 互换。$Q_8$ 的三个循环核在自同构下等价。不同列法可由 Sylow 子群的类型和 $K=C_H(C_3)$ 的类型区别。最后一行也可写成
+\[
+\langle w,z\mid w^{12}=1,\ z^2=w^6,\ zwz^{-1}=w^{-1}\rangle .
+\]
+
+\subsection*{第三种，$n_2=3$ 且 $n_3=4$}
+共轭置换四个 Sylow $3$ 子群得到 $\varphi:G\to S_4$，核包含在六阶正规化子中。核的阶若被三整除，则其中的三阶子群在核中唯一，从而在 $G$ 中正规，矛盾。若核为二阶，像为 $A_4$，其中正规四元子群的原像是正规八阶子群，也矛盾。故 $\varphi$ 单射，$G\cong S_4$。三个情形共 $7+7+1=15$ 类。
+
+\section*{40 阶群}
+$n_5=1$，故 $G=C_5\rtimes H$，$|H|=8$。作用像为 $\operatorname{Aut}(C_5)\cong C_4$ 的子群。沿用上节的 $H$ 和生成元，下表列出各个像对应的核。每个核给出一类，横线表示不存在。
+
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+$H$ & 平凡像 & 二阶像 & 四阶像 & 类数\\
+\midrule
+$C_8$ & $H$ & $C_4$ & $C_2$ & 3\\
+$C_2\times C_4$ & $H$ & $\langle v\rangle,\ \langle u,v^2\rangle$ & $\langle u\rangle$ & 4\\
+$C_2^3$ & $H$ & $V$ & --- & 2\\
+$D_4$ & $H$ & $\langle r\rangle,\ \langle r^2,s\rangle$ & --- & 3\\
+$Q_8$ & $H$ & $\langle i\rangle$ & --- & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+平凡像列全是直积。二阶像列令核外各元对 $C_5$ 取逆，论证与 $24$ 阶的第二种相同。四阶像列令 $C_8$ 的生成元或 $v$ 作用为 $x\mapsto x^2$，另一种生成方式由生成元取逆得到。若 $u$ 也作用为取逆，可换成 $uv^2$ 使其作用平凡。其他三个 $H$ 的交换化的指数为二，无法满射到 $C_4$。共 $5+7+2=14$ 类。
+\ExamErrata{原笔记把八阶补群误写为 Sylow $5$ 子群，应为 Sylow $2$ 子群。}
+
+\section*{30 与 42 阶群}
+\subsection*{30 阶}
+若 $n_3=10,n_5=6$ 同时成立，三阶元和五阶元已有 $20+24$ 个，不可能。至少一个 Sylow 子群正规，故可与另一个生成十五阶子群。这是指数二的正规循环群。$C_2$ 对两个特征因子 $C_3,C_5$ 分别可作恒等或取逆，得到
+\[
+C_{30},\qquad S_3\times C_5,\qquad D_5\times C_3,\qquad D_{15}.
+\]
+
+\subsection*{42 阶}
+$n_7=1$，$n_3=1$ 或 $7$。前者有正规 $C_{21}$，如上得到
+\[
+C_{42},\qquad S_3\times C_7,\qquad D_7\times C_3,\qquad D_{21}.
+\]
+后者取三阶子群 $P$，则 $H=N_G(P)$ 的阶为六，$G=C_7\rtimes H$。$P$ 对 $C_7$ 的作用非平凡，否则 $C_7$ 也正规化 $P$。作用的目标群为循环群 $C_6$，而 $S_3$ 的交换化只有二阶，故 $H=C_6$。作用像可为三阶或六阶，得到
+\[
+C_7\rtimes_2 C_6\cong(C_7\rtimes_2 C_3)\times C_2,\qquad
+C_7\rtimes_3 C_6 .
+\]
+\ExamErrata{原笔记称后一群有六个二阶元。设 $x,y$ 的阶分别是七、六，任一二阶元在商群中的像必为 $y^3$ 的像。后一群的 $y^3$ 对 $x$ 取逆，故七个 $x^iy^3$ 都是二阶元。前一群只有一个二阶元。}
+
+\end{document}

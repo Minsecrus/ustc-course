@@ -1,0 +1,888 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 8 章习题解答　变分法}
+
+\section*{习题与解答}
+
+\noindent\textbf{说明：}本节假设 $U \subseteq \mathbb{R}^n$ 有界开集，$\partial U \in C^\infty$，任何函数均为 $C^\infty$（除特殊说明）。
+
+\subsection*{习题 8.1}
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：$u_k(x) = \sin(kx) \rightharpoonup 0 \quad \text{in } L^2(0,1)$。
+  \item 固定 $a, b \in \mathbb{R}$，$0 < \lambda < 1$，定义
+  \[
+    u_k(x) := \begin{cases}
+      a, & \text{若 } \dfrac{j}{k} \le x < \dfrac{j+\lambda}{k}, \\[8pt]
+      b, & \text{若 } \dfrac{j+\lambda}{k} \le x < \dfrac{j+1}{k},
+    \end{cases}
+    \qquad j = 0, 1, \dots, k-1.
+  \]
+  求证：$u_k \rightharpoonup \lambda a + (1-\lambda)b \quad \text{in } L^2(0,1)$。
+\end{enumerate}
+
+\begin{proof}[Proof]
+\begin{enumerate}[label=(\arabic*)]
+  \item 任取 $\varphi \in L^2(0,1)$，则 $\varphi \in L^1(0,1)$。于是
+  \[
+    \langle u_k, \varphi \rangle = \int_0^1 \varphi(x)\sin kx \dd x.
+  \]
+  由 Riemann--Lebesgue 引理知，$\langle u_k, \varphi \rangle \to 0 \text{ as } k \to \infty$。
+
+  \item 回顾一个结果：设 $1 \le p \le \infty$，$f \in L_{\mathrm{loc}}^p(\mathbb{R})$，且周期为 $T$。令
+  \[
+    u_k(x) = f(kx)\chi_{[0,1]}(x),
+  \]
+  则
+  \[
+    u_k \rightharpoonup \frac{1}{T}\int_0^T f(x)\dd x \qquad \text{as } k \to \infty \quad \text{in } L^p(0,1)
+  \]
+  （见 Brezis Exercise 4.18）。
+
+  借此，令
+  \[
+    f(x) = \begin{cases}
+      a, & \text{in } [j, j+\lambda), \\
+      b, & \text{in } [j+\lambda, j+1),
+    \end{cases}
+    \qquad \forall j \in \mathbb{Z},
+  \]
+  则
+  \[
+    u_k(x) = \begin{cases}
+      a, & \text{in } \left[\dfrac{j}{k}, \dfrac{j+\lambda}{k}\right), \\[8pt]
+      b, & \text{in } \left[\dfrac{j+\lambda}{k}, \dfrac{j+1}{k}\right).
+    \end{cases}
+  \]
+  则 $u_k$ 在 $L^2$ 中的弱极限为
+  \[
+    \int_0^1 f(x)\dd x = \lambda a + (1-\lambda)b. \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+\subsection*{习题 8.2}
+试找出 $L = L(p, z, x)$，使得
+\[
+  -\Delta u + \nabla \phi \cdot \nabla u = f \qquad \text{in } U
+\]
+是对应于能量泛函 $I[w] := \int_U L(\nabla w, w, x)\dd x$ 的 Euler--Lagrange 方程（提示：含有指数项）。
+
+\begin{proof}[解]
+$-\Delta u$ 项显然是由能量泛函中的 $|\nabla u|^2$ 得来，$f$ 项是来自于 $f(x)\cdot z$ 对 $z$ 求导。出现 $\nabla\phi \cdot \nabla u$，但 $\Delta u$ 前无 $\phi$，且两项异号，可以判断是有类似于 $\mathrm{e}^{-\phi(x)}$ 的因子乘在前面。
+
+验证：取
+\[
+  L(p, z, x) = \mathrm{e}^{-\phi(x)}\left(\frac{1}{2}|p|^2 - f(x)z\right).
+\]
+则 $I[w] = \int_U L(\nabla w, w, x)\dd x$ 对应的 Euler--Lagrange 方程为
+\begin{align*}
+  -\sum_{i=1}^n \bigl(\partial_{p_i} L(\nabla u, u, x)\bigr)_{x_i} + \partial_z L(\nabla u, u, x) &= 0 \\
+  \implies \bigl(-\Delta u + \nabla\phi \cdot \nabla u - f(x)\bigr)\mathrm{e}^{-\phi(x)} &= 0 \\
+  \implies -\Delta u + \nabla\phi \cdot \nabla u &= f \qquad \text{in } U. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 8.3}
+定义热方程的“椭圆正则化”为如下方程：
+\begin{equation*}
+  u_t - \Delta u - \varepsilon u_{tt} = 0 \qquad \text{in } U_T, \tag{$*$}
+\end{equation*}
+其中 $\varepsilon > 0$，$U_T = U \times (0, T]$。求证：$(*)$ 是某个能量泛函
+\[
+  I_\varepsilon[w] := \iint_{U_T} L_\varepsilon(\nabla w, w_t, w, x, t)\dd x\dd t
+\]
+对应的 Euler--Lagrange 方程。
+
+\begin{proof}[证明]
+此处 $t$ 应视作第 $n+1$ 个变量，即与 $x$ 地位相等。但 $L(p, z, x)$ 中的 $p_{n+1}$ 项应带有系数（与 $\varepsilon$ 有关）。
+
+若直接构造
+\[
+  L(p, z, x) = \frac{1}{2}\bigl(p_1^2 + \dots + p_n^2 + \varepsilon p_{n+1}^2\bigr)\cdot \mathrm{e}^{-t},
+\]
+则在 $\partial_{p_{n+1}} L(\nabla u, u_t, u, x, t)$ 中，$u_t$ 与 $u_{tt}$ 的系数均是 $\varepsilon$，与原方程不符。所以，在产生 $u_t$ 项时，应同时产生一个 $\frac{1}{\varepsilon}$ 的因子（因为是形如 $\mathrm{e}^{-t}\cdot u_t$ 的项对 $t$ 求导而来）。
+
+考虑把指数项换成 $\mathrm{e}^{-\frac{t}{\varepsilon}}$，这样：
+\begin{align*}
+  \partial_t \bigl(L_{p_{n+1}}(\nabla u, u_t, u, x, t)\bigr)
+  &= \partial_t\bigl(\varepsilon \mathrm{e}^{-\frac{t}{\varepsilon}} u_t\bigr)
+   = \varepsilon \mathrm{e}^{-\frac{t}{\varepsilon}}\left(u_{tt} - \frac{1}{\varepsilon} u_t\right) \\
+  &= \mathrm{e}^{-\frac{t}{\varepsilon}}(\varepsilon u_{tt} - u_t).
+\end{align*}
+故
+\[
+  L(p, z, x) = \frac{1}{2}\mathrm{e}^{-\frac{t}{\varepsilon}}\bigl(p_1^2 + \dots + p_n^2 + \varepsilon p_{n+1}^2\bigr)
+\]
+符合要求，即
+\[
+  I_\varepsilon[w] := \frac{1}{2}\iint_{U_T} \mathrm{e}^{-\frac{t}{\varepsilon}}\bigl(|\nabla_x w|^2 + \varepsilon |w_t|^2\bigr)\dd x\dd t. \qedhere
+\]
+\end{proof}
+
+\subsection*{习题 8.4}
+设 $\eta : \mathbb{R}^n \to \mathbb{R}$ 是 $C^1$ 函数。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：$L(P, z, x) = \eta(z)\det P$（$P \in \mathbb{M}^{n\times n}$，$z \in \mathbb{R}^n$）是 null Lagrangian。
+  \item 求证：若 $u : \mathbb{R}^n \to \mathbb{R}^n$ 是 $C^2$ 的，则 $\int_U \eta(u)\det \nabla u \dd x$ 仅依赖于 $u|_{\partial U}$ 的取值。
+\end{enumerate}
+
+\begin{proof}[证明]
+\begin{enumerate}[label=(\arabic*)]
+  \item 直接验证定义：对 $1 \le k \le n$，有（记 $P^*$ 为 $P$ 的伴随方阵）
+  \begin{align*}
+    &-\sum_{j=1}^n \bigl(L_{p_j^k}(P, z, x)\bigr)_{x_j} + L_{z^k}(P, z, x) \\
+    &= -\sum_{j=1}^n \bigl(\eta \cdot (P^*)_j^k\bigr)_{x_j} + \frac{\partial \eta}{\partial z^k}\cdot \det P \\
+    &= -\sum_{j=1}^n \left[\sum_{l=1}^n \frac{\partial \eta}{\partial z^l}\cdot \frac{\partial z^l}{\partial x^j}(P^*)_j^k + \eta \cdot \partial_{x_j}(P^*)_j^k\right] + \frac{\partial \eta}{\partial z^k}\det P.
+  \end{align*}
+  $\forall u \in C^\infty(U \to \mathbb{R}^n)$，取 $z = u$，$P = [\nabla u] = \left[\dfrac{\partial u^i}{\partial x_j}\right]_{i,j}$，则上式化为
+  \begin{align*}
+    &-\sum_{j=1}^n \sum_{l=1}^n \frac{\partial \eta}{\partial u^l}\frac{\partial u^l}{\partial x^j}[\nabla u^*]_j^k
+    - \eta \sum_{j=1}^n \partial_{x_j}\bigl([\nabla u^*]_j^k\bigr)
+    + \frac{\partial \eta}{\partial u^k}\det[\nabla u] \\
+    &= -\sum_{l=1}^n \frac{\partial \eta}{\partial u^l} \underbrace{\sum_{j=1}^n \frac{\partial u^l}{\partial x_j}[\nabla u^*]_j^k}_{\text{利用 } AA^* = |A|I}
+    + 0 + \frac{\partial \eta}{\partial u^k}\det[\nabla u] \\
+    &= -\underbrace{\sum_{l=1}^n \frac{\partial \eta}{\partial u^l}\delta_k^l}_{= \frac{\partial \eta}{\partial u^k}} \det[\nabla u]
+    + \frac{\partial \eta}{\partial u^k}\det[\nabla u] \\
+    &= 0.
+  \end{align*}
+
+  \item 是 Thm 8.1.1 的直接推论。\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection*{习题 8.5}
+固定 $x_0 \notin \vec{u}(\partial U)$，并选取一个函数 $\eta$ 满足：
+\[
+  \begin{cases}
+    \displaystyle \int_{\mathbb{R}^n} \eta \dd z = 1, \\[8pt]
+    \operatorname{spt} \eta \subseteq B(x_0, r),
+  \end{cases}
+  \qquad \text{（$r$ 充分小：$B(x_0, r) \cap \vec{u}(\partial U) = \varnothing$）}.
+\]
+令
+\[
+  \deg(\vec{u}, x_0) = \int_U \eta(\vec{u})\det[\nabla \vec{u}]\dd x
+\]
+为 $u$ 关于 $x_0$ 的度。求证：$\deg(\vec{u}, x_0)$ 是整数。
+
+\begin{proof}[证明]
+\begin{enumerate}[label=\textcircled{\arabic*}]
+  \item 先考虑 $[\nabla u(x)]$ 对所有 $x \in u^{-1}\{x_0\}$ 都非奇异的情况。此时，只要 $r$ 充分小，$u^{-1}(B(x_0, r))$ 彼此不交。从而作变量替换 $y = u(x)$，得
+  \[
+    \int_U \eta(\vec{u})\det[\nabla \vec{u}]\dd x
+    = \underbrace{\#\bigl(u^{-1}\{x_0\}\bigr)}_{\text{可以为 } 0} \underbrace{\left(\int_{\mathbb{R}^n} \eta(y)\dd y\right)}_{= 1}
+    \in \mathbb{Z}.
+  \]
+
+  \item Locality：由 $\det[\nabla \vec{u}]$ 连续，所以要么 $\det[\nabla \vec{u}] \equiv 0$，要么 $\det[\nabla \vec{u}]$ 的零点不稠密。从而：
+  \begin{itemize}
+    \item 若 $x_0$ 是 $u$ 的 regular value，则 $\exists r$ 充分小，使在 $B(x_0, r)$ 中没有 $u$ 的 critical value，情况变回 \textcircled{1}。
+    \item 若 $x_0$ 是 $u$ 的 critical value，则 $\forall \varepsilon > 0$，$\exists$ 充分小的 $r$，使
+    \[
+      \bigl|\det[\nabla u]\bigr| < \varepsilon \qquad \text{in } u^{-1}(B(x_0, r)),
+    \]
+    从而 $\deg(\vec{u}, x_0) = 0$。
+  \end{itemize}
+\end{enumerate}
+所以，$\deg$ 必是整数。
+\end{proof}
+
+\subsection*{习题 8.6}
+设 $\Sigma \subset \mathbb{R}^3$ 是 $u : U \to \mathbb{R}$ 的图像，其中 $U \subseteq \mathbb{R}^2$，$u \in C^\infty$。则
+\[
+  \int_U \frac{\det D^2 u}{\bigl(\sqrt{1+|\nabla u|^2}\bigr)^3}\dd x
+\]
+是 $\Sigma$ 的 Gauss 曲率的积分。求证：该表达式仅与 $Du|_{\partial U}$ 有关。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, thick]
+  % Domain U in R^2
+  \draw[fill=blue!5] plot[smooth cycle, tension=0.8]
+    coordinates {(0,0.4) (0.7,0.75) (1.35,0.45) (1.25,-0.35) (0.6,-0.7) (-0.05,-0.3)};
+  \node at (0.65, 1.15) {$U$};
+
+  % Mapping arrow
+  \draw[->] (1.8, 0.05) -- (3.1, 0.05) node[midway, above=3pt] {$\vec{u}$};
+
+  % Curved surface Sigma in R^3
+  \draw[fill=orange!8]
+    (3.6, 0.25) .. controls (4.15, 0.55) and (4.75, 0.55) .. (5.3, 0.35)
+    .. controls (5.55, 0.05) and (5.75, -0.15) .. (5.9, -0.4)
+    .. controls (5.35, -0.15) and (4.75, -0.2) .. (4.2, -0.5)
+    .. controls (3.95, -0.2) and (3.8, 0.0) .. (3.6, 0.25) -- cycle;
+  \node at (4.75, 1.15) {$\Sigma \subseteq \mathbb{R}^3$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[证明]
+令 $\vec{v} = Du$，则如上积分化为
+\[
+  \int_U \frac{\det D\vec{v}}{(1 + |\vec{v}|^2)^{3/2}}\dd x.
+\]
+令 $\eta(z) = \dfrac{1}{(1 + |z|^2)^{3/2}}$（$z \in \mathbb{R}^2$），则上式为
+\[
+  \int_U \eta(\vec{v})\det D\vec{v}\dd x.
+\]
+只需验证 $L(P, z, x) = \eta(z)\det P$ 是 null-Lagrangian，便由 [8.4](2) 可得结论。而这只要求 $\eta(z)$ 是 $C^1$ 的即可（see [8.4](1)），但这是显然的。
+\end{proof}
+
+\subsection*{习题 8.7}
+设 $P \in \mathbb{M}^{n\times n}$，求证：$L(P) = \Tr(P^2) - (\Tr P)^2$ 是 null-Lagrangian。
+
+\begin{proof}[证明]
+写成分量：
+\[
+  L(P) = \sum_{i=1}^n \sum_{k=1}^n \bigl(P_{ik} P_{ki} - P_{ii} P_{kk}\bigr).
+\]
+因此，$\forall 1 \le l \le n$，
+\[
+  \sum_{j=1}^n \bigl(L_{p_j^l}(P)\bigr)_{x_j}
+  = 2\sum_{j=1}^n \partial_{x_j}(P_{jl}) - 2\sum_{i=1}^n \partial_{x_l}(P_{ii}).
+\]
+$\forall u \in C^\infty(U \to \mathbb{R}^n)$，令 $P_{jl} = \partial_{x_l}(u^j)$，i.e. $P$ 为 $u$ 的 Jacobi 矩阵，则上式为
+\[
+  2\sum_{j=1}^n \partial_{x_j}\bigl(\partial_{x_l}(u^j)\bigr)
+  - 2\sum_{i=1}^n \partial_{x_l}\bigl(\partial_{x_i}(u^i)\bigr)
+  = 0,
+\]
+符合 null-Lagrangian 的定义。
+\end{proof}
+
+\subsection*{习题 8.8}
+解释：为何 \S 8.2 中的方法不适用于证明能量泛函
+\[
+  I[w] := \int_U \sqrt{1 + |\nabla w|^2}\dd x
+\]
+在 $\mathcal{A} = \{w \in W^{1,q}(U) \mid w = g \text{ on } \partial U\}$（$\forall 1 \le q < \infty$）上极小化子的存在性。
+
+\begin{proof}[证明]
+注意到 \S 8.2 中的证明需要“强制性估计”（coercive estimate）
+\[
+  I[w] \ge \delta \|Dw\|_{L^q}^q - \gamma.
+\]
+而此处，我们能得到的只有
+\[
+  I[w] \ge \|Dw\|_{L^1} + C.
+\]
+但 $L^1$（or $W^{1,1}$）不自反，极小化子序列的 $W^{1,1}$ 有界性 $\nRightarrow$ 有弱极限（子列）。
+\end{proof}
+
+\subsection*{习题 8.9（方程组的第 2 变分）}
+设 $\vec{u} : U \to \mathbb{R}^m$ 是 $I[w] = \int_U L(\nabla w, w, x)\dd x$ 的一个 $C^\infty$ 极小化子。
+\begin{enumerate}[label=(\arabic*)]
+  \item 求证：
+  \[
+    \sum_{i,j=1}^n \sum_{k,l=1}^m \frac{\partial^2 L}{\partial p_i^k \partial p_j^l}(\nabla u, u, x)\, \eta_k \eta_l \xi_i \xi_j \ge 0,
+    \qquad \forall x \in U,\ \eta \in \mathbb{R}^m,\ \xi \in \mathbb{R}^n.
+  \]
+  \item 举例：$L : \mathbb{M}^{m\times n} \to \mathbb{R}$ \emph{非凸}，且
+  \[
+    \sum_{i,j} \sum_{k,l} \frac{\partial^2 L(P)}{\partial p_i^k \partial p_j^l}\, \eta_k \eta_l \xi_i \xi_j \ge 0,
+    \qquad \forall P \in \mathbb{M}^{m\times n},\ \eta \in \mathbb{R}^m,\ \xi \in \mathbb{R}^n.
+  \]
+\end{enumerate}
+
+\noindent\textbf{证明：}(1) 由 $u$ 是极小化子知，$\forall v \in C_c^\infty(U \to \mathbb{R}^m)$，
+\[
+  \left.\frac{\mathrm{d}^2}{\mathrm{d}t^2}\right|_{t=0} I[u + tv] \ge 0
+  \implies \int_U \bigl(L_{p_i^k p_j^l} D_i v^k D_j v^l + 2 L_{p_i^k u^l} v^l D_i v^k + L_{z^k z^l} v^k v^l\bigr)\dd x \ge 0.
+\]
+特别地（仿照课本），令
+\[
+  v(x) = \varepsilon \rho\!\left(\frac{x \cdot \xi}{\varepsilon}\right) \eta \cdot \zeta(x),
+  \qquad \xi \in \mathbb{R}^n,\ \eta \in \mathbb{R}^m,\ \zeta \in C_c^\infty(U; \mathbb{R}),
+\]
+其中 $\zeta \in C_c^\infty(U)$，$\rho$ 为 \S 8.1.3 中的 zig-zag 函数，$|\rho'| = 1$ a.e.。于是
+\[
+  D_i v^k = \rho'\!\left(\frac{x \cdot \xi}{\varepsilon}\right) \xi_i \cdot \eta^k \zeta + O(\varepsilon)
+  \qquad \text{as } \varepsilon \to 0^+.
+\]
+% Proof of [8.9] continues on Original Page 8 (Part 2)
+
+代入便有：
+\[
+  0 \le \int_U L_{p_i^k p_j^l} \xi_i \eta^k \xi_j \eta^l \zeta^2 \dd x, \qquad \forall \zeta \in C_c^\infty(U).
+\]
+\[
+  \therefore L_{p_i^k p_j^l} \xi_i \xi_j \eta^k \eta^l \ge 0.
+\]
+
+(2) $L(P) = \det P = P_{11} P_{22} - P_{12} P_{21}$（$n = 2$ 时）即可，验证略。
+
+实际上只需凸性条件对 $2$ 个秩相差 $\le 1$ 的方阵成立即可，这称作 Legendre--Hadamard 条件。\hfill$\square$
+
+\subsection*{习题 8.10}
+用 \S 8.4.1 中的方法去证明
+\[
+  \begin{cases}
+    -\Delta u = |u|^{q-1} u & \text{in } U, \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+\]
+在 $1 < q < \dfrac{n+2}{n-2}$，$n > 2$ 时，非零弱解 $u \in H_0^1(U)$ 的存在性。
+
+\begin{proof}[证明]
+考虑能量泛函
+\[
+  I[w] = \frac{1}{2}\int_U |\nabla w|^2 \dd x - \frac{1}{q+1}\int_U |w|^{q+1} \dd x
+\]
+在 $\mathscr{A} = \{ w \in H_0^1(U) \mid \|w\|_{L^{q+1}} = 1 \}$ 上的极小化子。
+
+\begin{itemize}
+  \item Coercivity：
+  \[
+    \left. I[w] \right|_{\mathscr{A}} = \frac{1}{2}\int_U |\nabla w|^2 \dd x - \frac{1}{q+1} \cdot 1,
+  \]
+  直接满足强制性条件。
+\end{itemize}
+
+假设 $\{u_m\}$ 是一个极小化序列，则 $\|u_m\|_{H_0^1(\Omega)}$ 一致有界。由 Rellich--Kondrachov 定理，取子序列（不妨子列即是）：
+\begin{gather*}
+  u_m \rightharpoonup u \quad \text{in } H_0^1(\Omega) \\
+  \Big\Downarrow\rlap{$\scriptstyle\; H_0^1 \hookrightarrow\hookrightarrow L^{q+1}$} \\
+  u_m \to u \quad \text{in } L^{q+1}(\Omega).
+\end{gather*}
+$\therefore \|u\|_{L^{q+1}} = 1 \implies u \in \mathscr{A}$。从而
+\[
+  \inf_{w \in \mathscr{A}} I[w] = \lim_{m \to \infty} I[u_m] = \liminf_{m \to \infty} I[u_m] \ge I[u] \ge \inf_{w \in \mathscr{A}} I[w],
+\]
+$\therefore u$ 也是极小化子。
+
+显见（自己证明），该极小化子即为
+\[
+  \begin{cases}
+    -\Delta u = \lambda |u|^{q-1} u & \text{in } U, \\
+    u = 0 & \text{on } \partial U
+  \end{cases}
+  \qquad (\text{for some } \lambda \in \R)
+\]
+的弱解。
+
+$\lambda \neq 0$：否则由极大值原理知 $u \equiv 0$，但这与 $\|u\|_{L^{q+1}} = 1$ 矛盾。
+
+$\therefore \tilde{u} = \lambda^{\frac{1}{q-1}} u$ 即为原方程的 $H_0^1$ 弱解。
+\end{proof}
+
+\subsection*{习题 8.11}
+设 $\beta : \R \to \R$ 光滑，且 $0 < a \le \beta'(z) \le b$（$z \in \R$），$f \in L^2(U)$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 请定义
+  \[
+    \begin{cases}
+      -\Delta u = f & \text{in } U, \\
+      \dfrac{\partial u}{\partial \vec{n}} + \beta(u) = 0 & \text{on } \partial U
+    \end{cases}
+  \]
+  的 $H^1$ 弱解。
+  \item 求证弱解存在唯一性。
+\end{enumerate}
+
+\begin{proof}[证明]
+(1) $\forall v \in H^1(U)$，
+\[
+  \int_U \nabla u \cdot \nabla v \dd x + \int_{\partial U} Tv \cdot \beta(Tu) \dd S = \int_U f v \dd x,
+\]
+$T : H^1(U) \to L^2(\partial U)$ 是 Sobolev 迹算子。
+
+为何？取 $v \in C^\infty(\overline{U})$，方程两边乘以 $v$：
+\[
+  \int_U (-\Delta u) \cdot v \dd x = \int_U f v \dd x.
+\]
+左边分部积分
+\[
+  = \int_U \nabla u \cdot \nabla v \dd x - \int_{\partial U} \frac{\partial u}{\partial n} v \dd S
+  = \int_U \nabla u \cdot \nabla v \dd x + \int_{\partial U} \beta(u) v \dd S.
+\]
+$\beta$：Lipschitz，所以按如上定义 $H^1$ 弱解合理。
+
+\medskip
+\textbf{[8.11] (2) 更正：}存在性可由能量泛函 $I[w] = \frac{1}{2}\int_U |\nabla w|^2 - \int_U fw + \int_{\partial U} \beta(w) w^2$ 的临界点给出。
+
+唯一性：设 $u_1, u_2$ 均为方程的解，$u = u_1 - u_2$，则 $\Delta u = 0$ in $U$，$\partial_n u + \beta(u_1) - \beta(u_2) = 0$ on $\partial U$。
+
+考虑 $\int_U |\nabla u|^2 = -\int_U u\Delta u + \int_{\partial U} u \partial_n u \dd S = -\int_{\partial U} (u_1 - u_2)(\beta(u_1) - \beta(u_2)) \dd S$。注意到 $\beta$ 单调递增，则利用拉格朗日中值定理得出上式必 $\lesssim -\int_{\partial U} |u_1 - u_2|^2 \le 0$，这迫使等号成立，因此 $u_1 = u_2$。
+\end{proof}
+
+\subsection*{习题 8.12}
+设 $u$ 是面积积分 $I[w] := \int_U \sqrt{1 + |\nabla w|^2} \dd x$ 在
+\[
+  \mathscr{A} = \left\{ w \,\middle|\, w = g \text{ on } \partial U,\; J[w] = \int_U w \dd x = 1 \right\}
+\]
+上的极小化子。求证：$u$ 的图像具有常平均曲率。
+
+\begin{proof}[证明]
+不妨 $g = 0$，否则考虑 $v = w - g$。令
+\begin{align*}
+  L[w] &= I[w] + \lambda J[w] \\
+       &= \int_U \sqrt{1 + |\nabla w|^2} + \lambda w \dd x.
+\end{align*}
+对应的 Euler--Lagrange 方程为：
+\[
+  -\operatorname{div}\!\left(\frac{\nabla w}{\sqrt{1 + |\nabla w|^2}}\right) + \lambda = 0
+  \implies \operatorname{div}\!\left(\frac{\nabla w}{\sqrt{1 + |\nabla w|^2}}\right) = \text{const},
+\]
+$\therefore$ 具有常平均曲率。
+\end{proof}
+
+\subsection*{习题 8.13（对偶变分原理）}
+设 $f \in L^2(U)$，求证：
+\[
+  \min_{w \in H_0^1(U)} \int_U \frac{1}{2}|\nabla w|^2 - f w \dd x
+  = \max_{\substack{\xi \in L^2(U \to \R^n) \\ \operatorname{div}\xi = f}} \left(-\frac{1}{2}\int_U |\xi|^2 \dd x\right).
+\]
+
+\begin{proof}[证明]
+$\forall \xi \in L^2(U \to \R^n)$ with $\operatorname{div}\xi = f$，$\forall w \in H_0^1(U)$，有
+\begin{align*}
+  \int_U f w \dd x &= \int_U (\operatorname{div}\xi) \cdot w \dd x
+    \xlongequal{\text{分部积分}} -\int_U \xi \cdot \nabla w \dd x \\
+  &\le \int_U \frac{1}{2}\left(|\nabla w|^2 + |\xi|^2\right) \dd x,
+\end{align*}
+$\therefore \text{左} \ge \text{右}$。
+
+$\int_U \frac{1}{2}|\nabla w|^2 - fw \dd x$ 的极小值在某个 $w \in H_0^1(U)$ 处达到，这是因为该泛函显见是
+\[
+  \begin{cases}
+    \text{convex}, \\
+    \text{coercive}.
+  \end{cases}
+\]
+而其对应的 Euler--Lagrange 方程即为 $-\Delta w = f$。$\therefore$ 令 $\xi = -\nabla w$，便有 $\operatorname{div}\xi = f$，且上面的不等号取等。
+\end{proof}
+
+\subsection*{习题 8.14（多值 PDE）}
+\S 8.4.2 的 $(26)$ 式：$\mathscr{A} = \{ w \in H_0^1(U) \mid w \ge h \text{ a.e. in } U \}$，$u \in \mathscr{A}$ 是 $I[u] = \min_{w \in \mathscr{A}} I[w]$ 的唯一解，则有 $(26)$：
+\[
+  \int_U Du \cdot D(w - u) \dd x \ge \int_U f(w - u) \dd x, \qquad \forall w \in \mathscr{A}.
+\]
+求证：$(26)$ 式可以改写作 $f \in -\Delta u + \beta(u - h)$，其中
+\[
+  \beta(z) =
+  \begin{cases}
+    0, & \text{若 } z > 0, \\
+    (-\infty, 0], & \text{若 } z = 0, \\
+    \varnothing, & \text{若 } z < 0.
+  \end{cases}
+\]
+
+\begin{proof}[证明]
+$(26)$ 左边分部积分，得
+\[
+  \int_U (-\Delta u) \cdot (w - u) \dd x \ge \int_U f(w - u) \dd x.
+\]
+若 $u = h$，则上式化为：$\forall \tilde{w} \in H_0^1(U)$，$\tilde{w} \ge 0$ a.e.，
+\[
+  \int_U (-\Delta u) \cdot \underbrace{\tilde{w}}_{\text{正}} \dd x \ge \int_U f \tilde{w} \dd x,
+\]
+\[
+  \implies -\Delta u = f + \text{一项正的} \quad \text{a.e.}
+  \implies -\Delta u + \beta(u - h) \ni f.
+\]
+
+若 $u > h$ a.e.，则取 $w = h$ 有
+\[
+  \int_U (-\Delta u) \cdot (h - u) \dd x \ge \int_U f(h - u) \dd x.
+\]
+取 $w = 2u - h$，则
+\[
+  \int_U (-\Delta u)(u - h) \dd x \ge \int_U f(u - h) \dd x.
+\]
+$\implies$ 等号成立，于是 $-\Delta u = f$ a.e.，对应 $\beta = 0$。
+
+若 $u < h$ a.e.，这不可能（与 $\mathscr{A}$ 定义矛盾！）。
+\end{proof}
+
+\subsection*{习题 8.15 (Pointwise Gradient Constraint)}
+\begin{enumerate}[label=(\arabic*)]
+  \item 设 $\mathscr{A} = \{ w \in H_0^1(U) \mid |\nabla w| \le 1 \text{ a.e.} \}$，$f \in L^2(U)$。求证：$I[w] = \int_U \frac{1}{2}|\nabla w|^2 - f w \dd x$ 的极小化子存在且唯一，记作 $u$。
+  \item 求证：
+  \[
+    \int_U \nabla u \cdot \nabla(w - u) \dd x \ge \int_U f(w - u) \dd x, \qquad \forall w \in \mathscr{A}.
+  \]
+\end{enumerate}
+
+\begin{proof}[证明]
+由课本 P492--493 对 Thm 8.4.3, 8.4.4 的证明知，我们只用证明 $\mathscr{A} = \{ w \in H_0^1(U) \mid |\nabla w| \le 1 \text{ a.e.} \}$ 是 $H_0^1(U)$ 中的弱闭集，其它步骤\underline{完全一致}。
+
+首先，$\mathscr{A}$ 凸显见：$\forall w_1, w_2 \in \mathscr{A}$，$0 \le \lambda \le 1$，
+\[
+  |\nabla(\lambda w_1 + (1 - \lambda)w_2)| \le \lambda |\nabla w_1| + (1 - \lambda)|\nabla w_2| \le 1 \quad \text{a.e.},
+\]
+且 $\lambda w_1 + (1 - \lambda)w_2 \in H_0^1(U)$。
+
+由 Mazur 引理，只用证 $\mathscr{A}$ 闭，即等价于 $\mathscr{A}$ 弱闭。这是显见的。设 $\{u_n\}$ 是 $\mathscr{A}$ 中的一个序列，且 $u_n \to u$ in $H_0^1(U)$，则 $u_n \to u$ in $L^2(U)$。$\therefore$ 存在子列 $u_{n_k} \to u$ a.e.，差商
+\[
+  D^h u_{n_k} \to D^h u \quad \text{a.e. \& in } L^2(U)
+  \implies \nabla u \text{ 存在且 } \nabla u_n \to \nabla u \text{ in } L^2.
+\]
+这说明 $u \in H_0^1(U) \implies \mathscr{A}$ 闭，从而弱闭。
+\end{proof}
+
+\subsection*{习题 8.16}
+设 $n \ge 3$，$U$ 是有界开集且包含原点。证明：$u := \dfrac{x}{|x|} \in H^1(U \to \R^n)$，且是到 $S^{n-1}$ 的调和映射，i.e.\ $u$ 为
+\[
+  \begin{cases}
+    -\Delta u = |\nabla u|^2 u, \\
+    |u| = 1
+  \end{cases}
+  \qquad \text{in } U
+\]
+的弱解。
+
+\begin{proof}[证明]
+先证 $u \in H^1(U \to \R^n)$。对任何 $x \neq 0$ 有：
+\begin{align*}
+  u_j = \frac{x_j}{|x|}
+  &\implies \partial_i u_j = \frac{\delta_{ij}|x| - x_j \dfrac{x_i}{|x|}}{|x|^2} = \frac{\delta_{ij}}{|x|} - \frac{x_i x_j}{|x|^3}, \\
+  |\partial_i u_j|^2 &= \frac{\delta_{ij}}{|x|^2} - \frac{2\delta_{ij} x_i x_j}{|x|^4} + \frac{x_i^2 x_j^2}{|x|^6} \\
+  &\implies |\nabla u|^2 = \sum_{i,j=1}^n |\partial_i u_j|^2 = \frac{n}{|x|^2} - \frac{2|x|^2}{|x|^4} + \frac{|x|^4}{|x|^6} = \frac{n-1}{|x|^2}.
+\end{align*}
+因 $U$ 包含 $0$ 点且有界开，故
+\[
+  \int_U |\nabla u|^2 \dd x = \int_U \frac{n-1}{|x|^2} \dd x < \infty \qquad (\text{因 } n \ge 3).
+\]
+故 $\nabla u \in L^2$，而 $u \in L^2$ 显见，$\therefore u \in H^1(U \to \R^n)$。
+
+再证明 $u$ 是弱解，即验证
+\[
+  \int_U \nabla u : \nabla \varphi \dd x = \int_U |\nabla u|^2 u \cdot \varphi \dd x,
+  \qquad \forall \varphi \in H_0^1(U \to \R^n) \cap L^\infty(U \to \R^n).
+\]
+\begin{align*}
+  \text{右边} &= \int_U \frac{n-1}{|x|^2} \cdot \sum_{i=1}^n u_i \cdot \varphi_i \dd x
+    = (n-1)\int_U \sum_{i=1}^n \frac{u_i \varphi_i}{|x|^2} \dd x \\
+  &= (n-1)\int_U \sum_{i=1}^n \frac{x_i \varphi_i}{|x|^3} \dd x.
+\end{align*}
+\begin{align*}
+  \text{左边} &= \int_U \sum_i \sum_j \partial_j u_i \cdot \partial_j \varphi_i \dd x \\
+  &= \sum_i \sum_j \int_U \left(\frac{\delta_{ij}}{|x|} - \frac{x_i x_j}{|x|^3}\right) \cdot \partial_j \varphi_i \dd x \\
+  &= \underbrace{\sum_i \sum_j \int_U \frac{\delta_{ij}}{|x|} \partial_j \varphi_i \dd x}_{\text{\textcircled{\scriptsize 1}}}
+    \underbrace{- \sum_i \sum_j \int_U \frac{x_i x_j}{|x|^3} \partial_j \varphi_i \dd x}_{\text{\textcircled{\scriptsize 2}}}.
+\end{align*}
+
+\begin{align*}
+  \text{\textcircled{\scriptsize 1}} &= \sum_i \int_U \frac{\partial_i \varphi_i}{|x|} \dd x \\
+  &\xlongequal{\text{分部积分}} -\sum_i \int_U \varphi_i \left(-\frac{x_i}{|x|^3}\right) \dd x
+    = \sum_i \int_U \varphi_i \frac{x_i}{|x|^3} \dd x.
+\end{align*}
+\begin{align*}
+  \text{\textcircled{\scriptsize 2}} &= -\sum_i \sum_j \int_U \frac{x_i x_j}{|x|^3} \partial_j \varphi_i \dd x \\
+  &\xlongequal{\text{分部积分}} \sum_i \sum_j \int_U \partial_j\!\left(\frac{x_i x_j}{|x|^3}\right) \cdot \varphi_i \dd x \\
+  &= \sum_i \sum_j \int_U \varphi_i \cdot \frac{(x_i + \delta_{ij} x_j)|x|^3 - x_i x_j \cdot 3|x|^2 \dfrac{x_j}{|x|}}{|x|^6} \dd x \\
+  &= \sum_i \sum_j \int_U \frac{x_i \varphi_i}{|x|^3} \dd x
+    + \sum_i \sum_j \int_U \frac{\delta_{ij} x_j \varphi_i}{|x|^3} \dd x
+    - \sum_i \sum_j \int_U \frac{3 x_i x_j^2 \varphi_i}{|x|^5} \dd x \\
+  &= n \cdot \sum_i \int_U \frac{x_i \varphi_i}{|x|^3} \dd x
+    + \sum_i \int_U \frac{x_i \varphi_i}{|x|^3} \dd x
+    - 3 \sum_i \int_U \frac{x_i}{|x|^3} \varphi_i \dd x \\
+  &= (n - 2)\int_U \sum_{i=1}^n \frac{x_i \varphi_i}{|x|^3} \dd x.
+\end{align*}
+\[
+  \implies \text{\textcircled{\scriptsize 1}} + \text{\textcircled{\scriptsize 2}}
+  = (n - 1)\int_U \sum_{i=1}^n \frac{x_i \varphi_i}{|x|^3} \dd x.
+\]
+故 $\vec{u}(\vec{x}) = \dfrac{\vec{x}}{|x|}$ 是弱调和映射。
+\end{proof}
+
+\subsection*{习题 8.17}
+
+设 $u, \hat{u}$ 是如下能量泛函的 $2$ 个正的极小化子：
+\[
+I[w] = \int_U |\nabla w|^2\,\mathrm{d}x,
+\]
+$u, \hat{u} > 0$ in $U$，求证：$u \equiv \hat{u}$ in $U$。
+
+\begin{proof}
+令
+\[
+w = \left(\frac{u^2 + \hat{u}^2}{2}\right)^{\frac{1}{2}}, \qquad
+s = \frac{u^2}{u^2 + \hat{u}^2}, \qquad
+\eta = \frac{u^2 + \hat{u}^2}{2}.
+\]
+则
+\[
+\partial_i w = \frac{1}{2}\left(\frac{u^2 + \hat{u}^2}{2}\right)^{-\frac{1}{2}} \cdot (u \cdot \partial_i u + \hat{u}\,\partial_i \hat{u}),
+\]
+于是
+\begin{align*}
+(\partial_i w)^2
+&= \frac{1}{4}\cdot\frac{2}{u^2 + \hat{u}^2}\Bigl(u^2 (\partial_i u)^2 + \hat{u}^2 (\partial_i \hat{u})^2 + 2 u \hat{u}\,\partial_i u\,\partial_i \hat{u}\Bigr) \\
+&= \frac{u^2 + \hat{u}^2}{2}\cdot\left(\frac{u^2 (\partial_i u)^2}{(u^2 + \hat{u}^2)^2} + \frac{2 u \hat{u}\,\partial_i u\,\partial_i \hat{u}}{(u^2 + \hat{u}^2)^2} + \frac{\hat{u}^2 (\partial_i \hat{u})^2}{(u^2 + \hat{u}^2)^2}\right) \\
+&= \eta \left|s \cdot \frac{\partial_i u}{u} + (1 - s)\frac{\partial_i \hat{u}}{\hat{u}}\right|^2.
+\end{align*}
+\begin{align*}
+\therefore\; |\nabla w|^2
+&= \eta \left|s \frac{\nabla u}{u} + (1 - s)\frac{\nabla \hat{u}}{\hat{u}}\right|^2 \\
+&\le \eta \left(s \left|\frac{\nabla u}{u}\right|^2 + (1 - s)\left|\frac{\nabla \hat{u}}{\hat{u}}\right|^2\right)
+&& \text{（Jensen 不等式，$x^2$ 凸）} \\
+&= \frac{1}{2}|\nabla u|^2 + \frac{1}{2}|\nabla \hat{u}|^2.
+\end{align*}
+积分：
+\[
+\int_U |\nabla w|^2 \le \frac{1}{2}\int_U |\nabla u|^2 + \frac{1}{2}\int_U |\nabla \hat{u}|^2 \;\overset{u,\,\hat{u}\text{ 是极小化子}}{\le}\; \int_U |\nabla w|^2.
+\]
+$\therefore$ 这表明等号成立。由 Jensen 不等式取等条件有
+\[
+\frac{\nabla u}{u} = \frac{\nabla \hat{u}}{\hat{u}} \quad \text{a.e.}
+\]
+那么
+\begin{align*}
+\partial_i\left(\frac{u}{\hat{u}}\right)
+&= \frac{\partial_i u \cdot \hat{u} - \partial_i \hat{u} \cdot u}{\hat{u}^2}
+= \frac{\partial_i u}{u}\cdot\frac{u}{\hat{u}} - \frac{\partial_i \hat{u}}{\hat{u}}\cdot\frac{u}{\hat{u}} \\
+&= 0 \quad \text{a.e.}
+\end{align*}
+$\implies \dfrac{u}{\hat{u}} = \mathrm{const}$。
+
+而 $\displaystyle\int |\nabla \hat{u}|^2 = \int |\nabla u|^2$，$\therefore\; \dfrac{\hat{u}}{u} = 1$ a.e.，即 $\hat{u} = u$ a.e.
+\end{proof}
+
+\subsection*{习题 8.18}
+
+设 $a_1, a_2$ 是 $\overline{U}$ 上的正值光滑函数，且 $a_1 \le a_2$。设 $u_1, u_2$ 分别为如下方程的光滑解：
+\[
+\begin{aligned}
+\operatorname{div}(a_1 \nabla u_1) &= 0, \\
+\operatorname{div}(a_2 \nabla u_2) &= 0
+\end{aligned}
+\quad \text{in } U,
+\]
+且 $\nabla u_2 \ne 0$ a.e. 再假设：
+\[
+\begin{cases}
+u_1 = u_2, \\[2pt]
+\dfrac{\partial u_1}{\partial n} = \dfrac{\partial u_2}{\partial n}, \\[6pt]
+a_1 = a_2
+\end{cases}
+\quad \text{on } \partial U.
+\]
+求证：$a_1 \equiv a_2$，$u_1 \equiv u_2$ in $U$。
+
+\begin{proof}
+$u_1, u_2$ 分别是能量泛函
+\[
+I_1[w] = \int_U a_1 |\nabla w|^2\,\mathrm{d}x, \qquad
+I_2[w] = \int_U a_2 |\nabla w|^2\,\mathrm{d}x
+\]
+的\textbf{唯一}的极小化子。而
+\begin{align*}
+\int_U a_1 |\nabla u_1|^2\,\mathrm{d}x
+&= \int_U a_1 \nabla u_1 \cdot \nabla u_1\,\mathrm{d}x \\
+&= \int_{\partial U} a_1 \cdot u_1 \cdot \frac{\partial u_1}{\partial n}\,\mathrm{d}S - \int_U \underbrace{\operatorname{div}(a_1 \nabla u_1)}_{=\,0} \cdot u_1\,\mathrm{d}x
+&& \text{（分部积分）} \\
+&= \int_{\partial U} a_2 \cdot u_2 \cdot \frac{\partial u_2}{\partial n}\,\mathrm{d}S - \int_U \underbrace{\operatorname{div}(a_2 \nabla u_2)}_{=\,0} u_2\,\mathrm{d}x
+&& \text{（条件）} \\
+&= \int_U a_2 |\nabla u_2|^2\,\mathrm{d}x
+&& \text{（仿照以上）} \\
+&\ge \int_U a_1 |\nabla u_2|^2\,\mathrm{d}x.
+&& \text{（$a_2 \ge a_1$）}
+\end{align*}
+但由极小化子的唯一性知 $u_1 \equiv u_2$ in $U$，从而 $a_1 \equiv a_2$ in $U$。
+\end{proof}
+
+\subsection*{习题 8.19（波方程的动量守恒）}
+
+设 $u$ 为非线性波方程 $\partial_{tt} u - \Delta u + f(u) = 0$ 的解。考虑
+\[
+\vec{x}(x, t, \tau) = (x + \tau e_k, t), \qquad w(x, t, \tau) = u(x + \tau e_k, t),
+\]
+试用诺特定理找出动量密度 $P_k$、动量流 $j_k$，s.t.\ $\partial_t P_k - \operatorname{div} j_k = 0$，$1 \le k \le n$。
+
+\begin{proof}
+设 $F$ 是 $f$ 的原函数，则波方程的 Lagrangian 为
+\[
+L(\nabla w, w_t; w; x, t) = \frac{1}{2} w_t^2 - \left(\frac{1}{2}|\nabla w|^2 + F(w)\right),
+\]
+即
+\[
+L(p, z, x) = \frac{1}{2} p_{n+1}^2 - \frac{1}{2}(p_1^2 + \dots + p_n^2) - F(z).
+\]
+\begin{align*}
+\vec{x}(x, t, \tau) &= (x + \tau e_k, t), & \therefore\;& \vec{v} = e_k, \\
+w(x, t, \tau) &= u(x + \tau e_k, t), & \therefore\;& m = \partial_{x_k} u.
+\end{align*}
+那么，由诺特定理：
+\begin{align*}
+&\sum_{i=1}^n \Bigl(m \underbrace{\partial_{p_i} L(\nabla u, u_t; u; x, t)}_{=\,-p_i} - L(\nabla u, u_t; u; x, t)\overbrace{v^i}^{\delta_{ik}}\Bigr)_{x_i} \\
+&\qquad + \partial_t \Bigl(m \underbrace{\partial_{p_{n+1}} L(\nabla u, u_t; u; x, t)}_{=\,p_{n+1}} - L(\nabla u, u_t; u; x, t)\underbrace{v^{n+1}}_{=\,0}\Bigr) = 0 \\
+&\implies \sum_{i=1}^n \Bigl(\partial_k u \cdot (-\partial_i u) - \delta_{ik}\Bigl(\frac{1}{2} u_t^2 - \frac{1}{2}|\nabla u|^2 - F(u)\Bigr)\Bigr)_{x_i} \\
+&\qquad\quad + \partial_t(\partial_k u \cdot u_t) = 0.
+\end{align*}
+\begin{align*}
+\therefore\; P_k &= \partial_k u \cdot u_t, \\
+j_k &= \partial_k u \cdot \nabla u + e_k\left(\frac{1}{2} u_t^2 - \frac{1}{2}|\nabla u|^2 - F(u)\right)
+\end{align*}
+满足 $\partial_t P_k - \operatorname{div} j_k = 0$，$1 \le k \le n$。
+\end{proof}
+
+\subsection*{习题 8.20}
+
+设 $U \subseteq \mathbb{R}^n$ 是区域，$B(0, R) \subseteq U$，$u$ 在 $U$ 中是调和函数，$u(0) = 0$ 但 $u$ 不恒为 $0$。对 $0 < r < R$，定义：
+\[
+a(r) = \frac{1}{r^{n-1}} \int_{\partial B(0, r)} u^2\,\mathrm{d}S, \qquad
+b(r) = \frac{1}{r^{n-2}} \int_{B(0, r)} |\nabla u|^2\,\mathrm{d}x.
+\]
+在 \S 8.6.2 中，我们已有单调性公式
+\[
+\dot{b} = \frac{2}{r^{n-2}} \int_{\partial B(0, r)} u_r^2\,\mathrm{d}S.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求证：$\dot{a} = \dfrac{2}{r^{n-1}} \displaystyle\int_{\partial B(0, r)} u \cdot u_r\,\mathrm{d}S = \dfrac{2}{r} b$。
+\item 求证：$b^2 \le \dfrac{r}{2} a \dot{b}$。
+\item 令 $f = \dfrac{b}{a}$，求证：$\dot{f} \ge 0$，这称作 Almgren 单调性。
+\item 若令 $\beta = \dfrac{2 b(R)}{a(R)}$，$\gamma = \dfrac{a(R)}{R^\beta}$，求证：$\dfrac{\dot{a}}{a} \le \dfrac{\beta}{r}$（$0 < r < R$），从而 $a(r) \ge \gamma r^\beta$。
+\end{enumerate}
+
+\begin{proof}
+(1) 令 $x = r\omega$，则 $\omega \in \partial B(0, 1)$，$\mathrm{d}S(x) = r^{n-1}\,\mathrm{d}S_\omega$，有
+\begin{align*}
+a(r) &= \frac{1}{r^{n-1}} \int_{\partial B(0, r)} u^2(x)\,\mathrm{d}S(x)
+= \int_{\partial B(0, 1)} u^2(r\omega)\,\mathrm{d}S_\omega \\
+\implies a'(r) &= \int_{\partial B(0, 1)} 2 u(r\omega) \cdot \partial_r u(r\omega)\,\mathrm{d}S_\omega \\
+&= \frac{2}{r^{n-1}} \int_{\partial B(0, r)} u \cdot \partial_r u\,\mathrm{d}S
+&& \text{（$x = r\omega$）} \\
+&= \frac{2}{r^{n-1}} \int_{\partial B(0, r)} u \cdot \frac{\partial u}{\partial n}\,\mathrm{d}S
+&& \text{（$\partial_r$ 在边界即为法向导数）} \\
+&= \frac{2}{r^{n-1}} \int_{B(0, r)} |\nabla u|^2\,\mathrm{d}x
+&& \text{（散度定理）} \\
+&= \frac{2}{r}\cdot b.
+\end{align*}
+
+(2) 由上一问的计算过程，
+\[
+b = \frac{1}{r^{n-2}} \int_{\partial B(0, r)} u \cdot \partial_r u\,\mathrm{d}S.
+\]
+由 Cauchy--Schwarz 不等式即得结论。
+
+(3) 由 (1) 知 $b = \dfrac{r}{2}\dot{a}$，从而
+\[
+b^2 \le \frac{r}{2} a \dot{b}
+\implies \frac{r}{2}\dot{a} b \le \frac{r}{2} a \dot{b}
+\implies \dot{b} a - \dot{a} b \ge 0
+\implies \dot{f} = \frac{\dot{b} a - \dot{a} b}{a^2} \ge 0.
+\]
+
+(4) 由 (3) 知 $f(r)$ 关于 $r$ 递增，
+\begin{align*}
+\therefore\; f(r) \le f(R)
+&\implies \frac{b(r)}{a(r)} \le \frac{b(R)}{a(R)} \\
+&\implies \frac{r}{2}\frac{\dot{a}(r)}{a(r)} \le \frac{b(R)}{a(R)}
+&& \text{（$\dot{a} = \frac{2}{r} b$）} \\
+&\implies \frac{\dot{a}(r)}{a(r)} \le \frac{\beta}{r},
+&& \text{（代入 $\beta$ 的定义）}
+\end{align*}
+即
+\[
+\frac{\mathrm{d}}{\mathrm{d}r}\bigl(\ln a(r)\bigr) \le \frac{\beta}{r}.
+\]
+而
+\begin{align*}
+\ln a(r) &= \ln a(R) - \int_r^R \frac{\mathrm{d}}{\mathrm{d}\rho}\bigl(\ln a(\rho)\bigr)\,\mathrm{d}\rho \\
+&\ge \ln a(R) - \int_r^R \frac{\beta}{\rho}\,\mathrm{d}\rho \\
+&= \ln a(R) - \beta \ln R + \beta \ln r,
+\end{align*}
+\begin{align*}
+\implies a(r) &\ge a(R)\cdot R^{-\beta}\cdot r^\beta \\
+&= \gamma \cdot r^\beta, \qquad \forall\, 0 < r < R. \qedhere
+\end{align*}
+\end{proof}
+
+\end{document}

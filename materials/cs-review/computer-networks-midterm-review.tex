@@ -1,0 +1,197 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{计算机网络期中复习}
+
+综合计算机网络前三章的三份课堂复习资料，按一次 Web 访问经过的环节重新组织。计算沿用教材中的简化模型。先确认速率单位和是否已建立连接，再画时间线。
+
+\section*{一、分组从主机到路由器}
+
+端系统经接入网连接边缘路由器。接入链路可以是双绞线、同轴电缆、光纤或无线信道。互联网服务提供商之间可购买转接服务或通过对等互联交换流量。电路交换为连接预留时隙或频带，空闲时预留资源可能闲置。分组交换让突发流量按需共享链路，多个分组同时争用输出端口时就需要排队。
+
+从发送方向下看，应用报文交给运输层，添加 TCP 或 UDP 首部，再由网络层封装为 IP 数据报，链路层封装为帧，物理层传递比特。每跨一跳可以更换链路层帧。IP 提供主机间的尽力交付，运输层借助端口把数据交给相应进程。
+
+\subsection*{时延、吞吐率与分组流水线}
+
+设分组长 $L$ 比特，链路速率 $R$ 比特每秒，链路长 $d$，传播速度 $v$。分组最后一位到达下一结点前的时延为
+\[
+ d_{\mathrm{node}}=d_{\mathrm{proc}}+d_{\mathrm{queue}}+\frac{L}{R}+\frac{d}{v}.
+\]
+$L/R$ 是把全部比特送入链路的时间，$d/v$ 是一个比特通过整条链路的时间。若平均每秒到达 $a$ 个等长分组，流量强度为 $\rho=aL/R$。当 $\rho$ 接近 $1$ 时，突发到达可能造成长队。仅凭平均强度无法确定每个分组的排队时延。
+
+\textbf{例。} 在 $10\,\mathrm{Mb/s}$ 链路上发送 $1500$ 字节的分组，传输耗时 $1500\times8/10^7=1.2\,\mathrm{ms}$。若链路长 $1000\,\mathrm{km}$，传播速度为 $2\times10^8\,\mathrm{m/s}$，传播还要 $5\,\mathrm{ms}$。把速率翻倍只会使前一项减半。
+
+沿 $k$ 条同速、单跳传播时延为 $\tau$ 的链路，连续发送 $P$ 个等长分组。按存储转发且忽略处理、排队时延，首包经过 $k$ 次传输与传播到达，此后每隔 $L/R$ 到达一包，总耗时
+\[
+ (P+k-1)L/R+k\tau.
+\]
+若有效载荷为 $p$ 比特、每包首部为 $h$ 比特，代入 $L=p+h$。减小分组会缩短首包到达时间，也会增加首部开销。各跳速率不同时，长流独占路径的稳态吞吐率受最慢链路限制。
+
+\section*{二、从域名到网页}
+
+\subsection*{解析、连接与缓存}
+
+\textbf{DNS。} 主机通常向本地递归解析器请求最终结果。缓存未命中时，解析器可逐级向根、顶级域和权威服务器作迭代查询。A、AAAA 给出主机对应的 IPv4、IPv6 地址，CNAME 给出规范名，NS 指向权威服务器，MX 指向邮件交换服务器。记录可按 TTL 缓存。经典 DNS 服务使用端口 53，查询可使用 UDP 或 TCP。
+
+\textbf{HTTP。} 考虑明文 HTTP/1.x、一个服务器、无并行连接。令每次往返耗时为 $T$，域名解析总耗时为 $D$。连接尚未建立，忽略对象传输、处理时间，基础页面引用 $m$ 个小对象，且读完基础页面才知道这些对象的地址。
+\begin{itemize}
+\item 串行非持续连接共需 $D+2(m+1)T$。每个对象各花一轮建立 TCP 连接、一轮请求与响应。
+\item 持续连接且串行请求共需 $D+(2+m)T$，后续对象复用已有连接。
+\item 若 $m>0$ 且可将后续请求一次流水化发出，理想情况共需 $D+3T$。
+\end{itemize}
+
+例如 $D=20\,\mathrm{ms}$，$T=40\,\mathrm{ms}$，$m=4$，三种结果依次为 $420,260,140\,\mathrm{ms}$。题目若计入握手以外的安全协商、较大的响应体或并行下载，应按时间线重新计算。
+
+Cookie 让服务器把请求与已保存的会话状态关联。代理缓存可就近返回仍新鲜的响应。副本需验证时可发带有 If-Modified-Since 的条件请求，服务器若返回 304，客户复用原有响应体。这仍需一次请求往返。
+
+\subsection*{另外三种应用场景}
+
+\begin{itemize}
+\item 经典 FTP 用一条 TCP 控制连接交换命令，控制端口为 21。传输文件另建数据连接。连续取 $m$ 个文件通常共用一条控制连接并分别建立 $m$ 条数据连接。
+\item 邮件服务器间用 SMTP 转交邮件，MIME 可描述不同类型的内容。用户端可用 POP3 取件、用 IMAP 同步服务器上的文件夹，也可在浏览器中访问邮箱。
+\item 大小为 $F$ 比特的文件要分发给 $N$ 个用户。服务器上传速率为 $u_s$，用户上传速率为 $u_i$，最慢下载速率为 $d_{\min}$。集中分发时服务器需上传 $NF$ 比特，故耗时至少为 $\max\{NF/u_s,F/d_{\min}\}$。允许对等方转发时，服务器至少上传一份，所有上传者合计至少上传 $NF$ 比特，耗时下界为
+\[
+ \max\left\{\frac F{u_s},\frac F{d_{\min}},\frac{NF}{u_s+\sum_{i=1}^N u_i}\right\}.
+\]
+\end{itemize}
+
+\section*{三、可靠传输从哪里来}
+
+未连接的 UDP 套接字通常按本地地址和目的端口接收不同来源的数据报。UDP 首部共八字节，含源端口、目的端口、长度、校验和。校验和用于检错，重传与排序须由需要这些服务的上层负责。已建立的 TCP 连接由两端地址和端口组成的四元组区分，同一监听端口可以服务多个客户。
+
+停等协议发送一帧后等待确认。序号用于识别重传的副本，定时器处理数据或确认丢失。设往返传播时间为 $T$，帧发送时间为 $t=L/R$，确认帧与处理耗时忽略。在无损信道上，窗口含 $W$ 帧时的理想利用率为
+\[
+ U=\min\left\{1,\frac{Wt}{T+t}\right\}.
+\]
+例如卫星链路速率 $256\,\mathrm{kb/s}$，帧长 $512$ 字节，$T=512\,\mathrm{ms}$，则 $t=16\,\mathrm{ms}$，需要 $33$ 帧窗口才能填满链路。窗口为 $15$ 帧时吞吐率为 $256\times15/33\approx116.36\,\mathrm{kb/s}$。
+
+\textbf{比较丢失一帧后的行为。} 连续发送编号 $0,1,2,3$ 的四帧，只有 $1$ 丢失。回退 N 步协议（GBN）接收方丢弃失序帧并重复累计确认 $0$。最早未确认帧超时后，发送方重发 $1,2,3$。选择重传协议（SR）分别确认并缓存 $2,3$，只需补发 $1$，随后即可按序交付。序号用 $k$ 位表示时，经典 GBN 的发送窗口至多为 $2^k-1$，等宽收发窗口的 SR 至多取 $2^{k-1}$，以免新旧窗口重叠。
+
+\section*{四、读 TCP 报文时按字节编号}
+
+\textbf{连接管理。} 客户以序号 $x$ 发送 SYN，服务器用序号 $y$ 回 SYN 和确认号 $x+1$，客户再以序号 $x+1$ 确认 $y+1$。SYN、FIN 各占一个序号，纯 ACK 不占序号。两个方向可分别关闭，主动关闭方在通常流程中等待两倍最长报文段生存时间，以便必要时再次确认对方的 FIN。
+
+\textbf{例。} 客户初始序号 $215$，握手后单向发送 $100$ 字节，首字节为 $216$，末字节为 $315$。对方连续收到这些数据后确认 $316$。客户接着发送的 FIN 序号为 $316$，对方确认 $317$。若中间有缺口，累计确认号停在第一个缺失字节，即使后面已有数据到达。
+
+\subsection*{超时估计和流量控制}
+
+按教材平滑模型，记样本为 $S$，估计往返时间为 $E$，偏差为 $V$。本例明确用更新前的 $E$ 求偏差，
+\[
+ V'=(1-\beta)V+\beta|S-E|,\quad
+ E'=(1-\alpha)E+\alpha S,\quad
+ \mathrm{RTO}=E'+4V'.
+\]
+若 $\alpha=1/8,\ \beta=1/4$，旧值 $E=100,V=10$，样本 $S=140$，单位均为毫秒，则 $V'=17.5,E'=105$，未计最小值限制的估计超时为 $175$ 毫秒。无法区分确认对应首次发送还是重传时，不用该样本估计 RTT。超时后通常采用指数退避。
+
+接收窗口 $\mathrm{rwnd}$ 反映接收端可用缓存，拥塞窗口 $\mathrm{cwnd}$ 反映发送端对网络承载能力的估计。若在途未确认数据为 $B$ 字节，此刻新发数据最多为
+\[
+ \max\{0,\min(\mathrm{rwnd},\mathrm{cwnd})-B\}.
+\]
+零接收窗口时，窗口探测可避免一次窗口更新丢失后双方无限等待。
+
+\subsection*{慢启动、拥塞避免和快速恢复}
+
+按课堂 Reno 模型，以 MSS 为窗口单位，假设每段及时确认、发送方始终有数据可发。慢启动时每个确认新数据的 ACK 使窗口增加约一个 MSS，每轮约翻倍。到达阈值后进入拥塞避免，每个 RTT 增加约一个 MSS。
+
+\textbf{例。} 初始窗口为 $1$，阈值为 $16$，前四轮可分别发送 $1,2,4,8$ 段。若前三轮均确认，第四轮发满且无确认，此时发出 $15$ 段、确认 $7$ 段、在途 $8$ 段。若发生超时，按在途量折半得到阈值 $4$，窗口回到 $1$，接下来各轮起始窗口约为 $1,2,4,5,6$。
+
+若同样有 $8$ 段在途，先收到三个重复 ACK，则经典 Reno 快速重传缺失段，进入快速恢复时窗口暂设为 $4+3=7$，收到覆盖恢复点的新确认后回到阈值 $4$。Tahoe 在快速重传后回到慢启动。计算平均吞吐率时，只有在窗口近似从 $W/2$ 线性增加到 $W$、RTT 固定且无超时的模型下，才可用 $3W/(4\,\mathrm{RTT})$，其中 $W$ 以字节计。
+
+\end{document}

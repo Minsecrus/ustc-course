@@ -1,0 +1,1251 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 12 章笔记　非线性波方程}
+
+\section*{Ch 12\quad 非线性波方程}
+
+\subsection*{\S 12.1\quad 能量守恒与有限传播速度}
+
+本章考虑如下形式的波方程：
+\begin{equation}
+\partial_{tt} u - \Delta u + f(u) = 0 \qquad \text{in } \R^d \times (0, \infty).
+\tag{$*$}
+\end{equation}
+$f$ may be $f(u)$ or $f(Du, u_t, u)$.
+
+令 $F(x) = \displaystyle\int_0^x f(\xi) \dd\xi$，$x \in \R$，则 $F(0) = 0$，$F'(x) = f(x)$。
+
+\medskip\noindent\textbf{Thm 12.1.1（能量守恒）}\quad
+设 $u$ 为 $(*)$ 的光滑解，且 $u(\cdot, t)$ 支集是紧的，则
+\[
+E(t) := \int \left(\frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + F(u)\right) \dd x
+\]
+是常数（即与 $t$ 无关）。
+
+\begin{proof}[\bfseries 证明]
+由方程 $\partial_t^2 u - \Delta u + f(u) = 0$，两边乘 $u_t$，并对 $x$ 积分有：
+\[
+\int u_t\bigl(u_{tt} - \Delta u + f(u)\bigr) \dd x = 0.
+\]
+对第 $2$ 项分部积分，得
+\begin{align*}
+&\Rightarrow \frac{1}{2}\frac{\dd}{\dd t}\int u_t^2 \dd x + \int \nabla u_t \cdot \nabla u \dd x + \frac{\dd}{\dd t}\int F(u) \dd x = 0 \\
+&\Rightarrow \frac{\dd}{\dd t}\left(\int \left(\frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + F(u)\right) \dd x\right) = 0.
+\end{align*}
+证毕！
+\end{proof}
+
+\medskip\noindent\textbf{Thm 12.1.2（有限传播速度）}\quad
+固定 $x_0 \in \R^d$，$t_0 > 0$，定义 $(x_0, t_0)$ 处的
+\begin{align*}
+\text{倒向光锥}\quad K(x_0, t_0) &:= \{(x, t) \mid 0 \le t \le t_0,\ |x - x_0| \le t_0 - t\}, \\
+\text{边界}\quad \Gamma(x_0, t_0) &:= \{(x, t) \mid 0 \le t \le t_0,\ |x - x_0| = t_0 - t\}.
+\end{align*}
+设 $u$ 为 $(*)$ 的光滑解，则
+\begin{enumerate}[label=(\arabic*)]
+\item $\forall (x_0, t_0) \in \R^d \times (0, \infty)$，有
+\[
+\frac{1}{\sqrt{2}} \int_{\Gamma(x_0, t_0)} \left(\frac{1}{2}|\partial_t u \cdot \vec{n} - Du|^2 + F(u)\right) \dd S = e(0),
+\]
+其中 $\vec{n} := \dfrac{x - x_0}{|x - x_0|}$，
+\[
+e(t) := \int_{B(x_0, t_0 - t)} \left(\frac{1}{2}\bigl((\partial_t u)^2 + |Du|^2\bigr) + F(u)\right) \dd x, \qquad 0 \le t \le t_0.
+\]
+\item 若 $F \ge 0$ 且在 $B(x_0, t_0)$ 中，$u(\cdot, 0) = u_t(\cdot, 0) = 0$，则 $u \equiv 0 \text{ in } K(x_0, t_0)$。
+\end{enumerate}
+其中 (1) 中的左边称作通过边界 $\Gamma(x_0, t_0)$ 的能量流（Energy Flux）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Base disk (hatched)
+  \fill[gray!12] (0,0) ellipse (1.6 and 0.44);
+  \fill[pattern=north east lines, pattern color=gray!55] (0,0) ellipse (1.6 and 0.44);
+  % Back arc dashed, front arc solid
+  \draw[dashed, thick] (1.576, 0.076) arc[start angle=10, end angle=170, x radius=1.6, y radius=0.44];
+  \draw[thick] (-1.576, 0.076) arc[start angle=170, end angle=370, x radius=1.6, y radius=0.44];
+  % Cone lateral surface (subtle tint + sides tangent to ellipse)
+  \fill[blue!6, opacity=0.45] (-1.576, 0.076) -- (0, 2.55) -- (1.576, 0.076)
+    arc[start angle=10, end angle=-190, x radius=1.6, y radius=0.44] -- cycle;
+  \draw[thick] (-1.576, 0.076) -- (0, 2.55) -- (1.576, 0.076);
+  % Apex dot
+  \fill (0, 2.55) circle (1.5pt);
+  \node[above right] at (0.04, 2.50) {$(x_0, t_0)$};
+  % Labels with pointers
+  \node (Klbl) at (-1.45, 2.45) {$K(x_0, t_0)$};
+  \draw[->, thin] (Klbl.south east) to[bend right=15] (-0.25, 1.45);
+  \node (Glbl) at (2.15, 1.35) {$\Gamma(x_0, t_0)$};
+  \draw[->, thin] (Glbl.west) -- (0.86, 1.25);
+  \node (Blbl) at (1.55, -0.82) {$B(x_0, t_0)$};
+  \draw[->, thin] (Blbl.north west) to[bend left=12] (0.55, -0.15);
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[\bfseries 证明]
+(1) 由
+\[
+e(t) = \int_{B(x_0, t_0 - t)} \left(\frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + F(u)\right) \dd x,
+\]
+求导得
+\begin{align*}
+e'(t) &= \int_{B(x_0, t_0 - t)} \bigl(\partial_t u \cdot \partial_t^2 u + \nabla u \cdot \nabla u_t + f(u)\partial_t u\bigr) \dd x \\
+&\quad - \int_{\partial B(x_0, t_0 - t)} \left(\frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + F(u)\right) \dd S.
+\end{align*}
+其中第一个积分 $= 0$（对第 $2$ 项分部积分再代入方程）$+$ 一个边界项，因此
+\begin{align*}
+e'(t) &= \int_{\partial B(x_0, t_0 - t)} \biggl(\underbrace{\frac{\partial u}{\partial \vec{n}}}_{=\,\nabla u \cdot \vec{n}} \cdot u_t - \frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) - F(u)\biggr) \dd S \\
+&= -\int_{\partial B(x_0, t_0 - t)} \left(\frac{1}{2}|u_t \vec{n} - \nabla u|^2 + F(u)\right) \dd S.
+\end{align*}
+从 $0$ 到 $t_0$ 积分：
+\[
+\Rightarrow \underbrace{e(t_0)}_{\mathclap{=\,0\text{（因积分区域是一个点）}}} - e(0) = -\boxed{\frac{1}{\sqrt{2}}} \int_{\Gamma(x_0, t_0)} \left(\frac{1}{2}|u_t \vec{n} - \nabla u|^2 + F(u)\right) \dd S
+\]
+（其中 $\dfrac{1}{\sqrt{2}}$ 在将 $\displaystyle\int_0^{t_0}\int_{\partial B(x_0, t_0 - t)}$ 换成 $\displaystyle\int_{\Gamma(x_0, t_0)}$ 时出现），从而
+\[
+\Rightarrow e(0) = \frac{1}{\sqrt{2}} \int_{\Gamma(x_0, t_0)} \left(\frac{1}{2}|u_t \vec{n} - \nabla u|^2 + F(u)\right) \dd S.
+\]
+
+(2) 若 $u(0) = \partial_t u(0) = 0 \text{ on } B(x_0, t_0)$，则 $F(0) = 0 \Rightarrow e(0) = 0$。
+又 $F \ge 0$，$\therefore e'(t) \le 0 \Rightarrow e(t) \equiv 0 \Rightarrow \nabla u = 0,\ u_t = 0 \Rightarrow u = 0 \text{ in } K(x_0, t_0)$。
+\end{proof}
+
+上述讨论表明，对非线性项形如 $f(u)$ 时，波方程有能量守恒，但对一般的拟线性波方程
+\begin{equation}
+\partial_t^2 u - \Delta u + f(\nabla u, u_t, u) = 0
+\tag{$\#$}
+\end{equation}
+而言，能量守恒不再成立，但仍具有有限传播速度。
+
+\medskip\noindent\textbf{Thm 12.1.3}\quad
+若
+\[
+\begin{cases}
+f(0, 0, 0) = 0 \text{ 且 } u \text{ 为 } (\#) \text{ 的 } C^\infty \text{ 解，} \\
+u(\cdot, 0) = 0 = \partial_t u(\cdot, 0) \quad \text{in } B(x_0, t_0),
+\end{cases}
+\]
+则 $u$ 在 $K(x_0, t_0)$ 中恒为 $0$。
+
+\begin{proof}[\bfseries 证明]
+令
+\[
+E(t) = \frac{1}{2}\int_{B(x_0, t_0 - t)} \bigl(u_t^2 + |\nabla u|^2 + u^2\bigr) \dd x, \qquad 0 \le t \le t_0.
+\]
+求导得
+\begin{align*}
+\Rightarrow E'(t) &= \int_{B(x_0, t_0 - t)} \bigl(u_t u_{tt} + \nabla u \cdot \nabla u_t + u \cdot u_t\bigr) \dd x \\
+&\quad - \frac{1}{2}\int_{\partial B(x_0, t_0 - t)} \bigl(u_t^2 + |\nabla u|^2 + u^2\bigr) \dd S.
+\end{align*}
+对第一个积分的第 $2$ 项分部积分，得
+\begin{align*}
+E'(t) &= \int_{B(x_0, t_0 - t)} u_t (u_{tt} - \Delta u + u) \dd x \\
+&\quad + \int_{\partial B(x_0, t_0 - t)} \frac{\partial u}{\partial \vec{n}} u_t \dd S - \frac{1}{2}\int_{\partial B(x_0, t_0 - t)} \bigl(u_t^2 + |\nabla u|^2 + u^2\bigr) \dd S.
+\end{align*}
+因为 $\displaystyle\int_{\partial B(x_0, t_0 - t)} \frac{\partial u}{\partial \vec{n}} u_t \dd S \le \frac{1}{2}\int_{\partial B(x_0, t_0 - t)} \bigl(|\nabla u|^2 + u_t^2\bigr) \dd S$，故上式后两项加起来 $\le 0$，于是
+\[
+E'(t) \le \int_{B(x_0, t_0 - t)} u_t\bigl(u - f(\nabla u, u_t, u)\bigr) \dd x.
+\]
+由 $f(0, 0, 0) = 0$，$u \in C^\infty$，有 $|f(\nabla u, u_t, u)| \le C\bigl(|\nabla u| + |u_t| + |u|\bigr)$，从而
+\[
+\Rightarrow E'(t) \le C \int_{B(x_0, t_0 - t)} \bigl(u_t^2 + |\nabla u|^2 + u^2\bigr) \dd x = C E(t).
+\]
+又 $E(0) = 0$，由 Gronwall 不等式 $\Rightarrow E(t) = 0 \Rightarrow u = 0 \text{ in } K(x_0, t_0)$。
+\end{proof}
+
+\subsection*{\S 12.2\quad 拟线性方程解在 Sobolev 空间中的存在性}
+
+考虑初值问题
+\begin{equation}
+\begin{cases}
+u_{tt} - \Delta u + f(\nabla u, u_t, u) = 0 & \text{in } \R^d \times (0, T], \\
+u(0) = g,\quad u_t(0) = h & \text{on } \R^d \times \{t = 0\}.
+\end{cases}
+\tag{$\#$}
+\end{equation}
+
+\medskip\noindent\textbf{Thm 12.2.1}\quad
+$f(0, 0, 0) = 0$，$f : \R^d \times \R \times \R \to \R$ 是 Lipschitz 连续的。设初值 $g \in H_{\mathrm{loc}}^1(\R^d)$，$h \in L_{\mathrm{loc}}^2(\R^d)$。则 $\forall T > 0$，$\exists!$ 解 $u \in L^\infty(0, T; H^1(\R^d))$ with $u_t \in L^\infty(0, T; L^2(\R^d))$ 满足 IVP $(\#)$。
+
+\begin{proof}[\bfseries 证明]
+设齐次波方程（$\Box := \partial_t^2 - \Delta$）
+\[
+\begin{cases}
+\Box u = 0, \\
+u(0) = g,\quad u_t(0) = h
+\end{cases}
+\]
+的解为 $S(t)(g, h)$，则
+\[
+S(t)(g, h) = \cos(t\sqrt{-\Delta})g + \frac{\sin(t\sqrt{-\Delta})}{\sqrt{-\Delta}}h,
+\]
+i.e.
+\[
+\hat{u}(\xi) = \cos(t|\xi|)\hat{g}(\xi) + \frac{\sin(t|\xi|)}{|\xi|}\hat{h}(\xi).
+\]
+再由 Duhamel 原理，知原方程 $(\#)$ 的解为
+\[
+u(x, t) = S(t)(g, h) - \int_0^t S(t - \tau)\bigl(0,\, f(u_t, \nabla u, u)\bigr) \dd\tau.
+\]
+设 $\chi \in C_0^\infty(\R^d)$，
+\[
+\chi \begin{cases}
+\equiv 1 & \text{in } B(0, R), \\
+\equiv 0 & \text{in } B(0, 2R)^c,
+\end{cases}
+\qquad 0 \le \chi \le 1,
+\]
+则 $\chi g \in H^1(\R^d)$，$\chi h \in L^2(\R^d)$。
+
+下面用压缩映像原理证明方程解存在唯一。令
+\begin{align*}
+X_T &= \left\{ u : \sup_{0 \le t \le T} \bigl(\|u\|_{H^1}^2 + \|u_t\|_{L^2}^2\bigr) \le 2\|g\|_{H^1}^2 + 2\|h\|_{L^2}^2 \right\}, \\
+\Phi &: u \mapsto S(t)(g, h) - \int_0^t S(t - \tau)\bigl(0,\, f(u_t, \nabla u, u)\bigr) \dd\tau.
+\end{align*}
+
+\textcircled{\scriptsize 1}\; $\Phi(X_T) \subseteq X_T$。
+
+先估计齐次项 $S(t)(g, h)$：
+\begin{align*}
+\|S(t)(g, h)\|_{\dot{H}^1 \times L^2}^2
+&\xlongequal{\text{Plancherel}} \bigl\|\cos(t|\xi|)\,|\xi|\hat{g}(\xi)\bigr\|_{L^2}^2 + \biggl\|\overbrace{\left(\frac{\sin(t|\xi|)}{|\xi|}\right)}^{\text{有界乘子}}\hat{h}(\xi)\biggr\|_{L^2}^2 \\
+&\le \|g\|_{\dot{H}^1}^2 + \|h\|_{L^2}^2.
+\end{align*}
+又因 $\|\cos(t\sqrt{-\Delta})\hat{g}\|_{L^2} \le \|g\|_{L^2}$，所以有：
+\[
+\|S(t)(g, h)\|_{H^1 \times L^2} \le \|g\|_{H^1} + \|h\|_{L^2}.
+\]
+
+下面估计非齐次项：
+\begin{align*}
+\sup_{0 \le t \le T} \left\|\int_0^t S(t - \tau)\bigl(0,\, f(u_t, \nabla u, u)\bigr) \dd\tau\right\|_{H^1}
+&\overset{\text{广义 Minkowski}}{\le} \int_0^T \left\|S(t - \tau)\bigl(0,\, f(u_t, \nabla u, u)\bigr)\right\|_{H^1 \times L^2} \dd\tau \\
+&\overset{\text{同上面齐次项估计}}{\le} \int_0^T \bigl(\|0\|_{H^1} + \|f\|_{L^2}\bigr) \dd\tau \\
+&= \int_0^T \|f(u_t, \nabla u, u)\|_{L^2} \dd\tau \\
+&\underset{f(0,0,0)=0}{\overset{f\text{ Lipschitz}}{\le}} \int_0^T \bigl\||u_t| + |\nabla u| + |u|\bigr\|_{L^2} \dd\tau \\
+&\le CT \sup_{0 \le t \le T} \bigl(\|u_t\|_{L^2} + \|\nabla u\|_{L^2} + \|u\|_{L^2}\bigr) \\
+&\le CT\bigl(\|g\|_{H^1} + \|h\|_{L^2}\bigr).
+\end{align*}
+$\therefore$ 取 $CT < 1$ 即有 $\Phi(X_T) \subset X_T$。
+
+\medskip
+\textcircled{\scriptsize 2}\; $\Phi : X_T \to X_T$ 是压缩映像。
+
+设 $u, v \in X_T$，则
+\[
+\Phi(u) - \Phi(v) = \int_0^t S(t - \tau)\bigl(0,\, f(\nabla u, u_t, u) - f(\nabla v, v_t, v)\bigr) \dd\tau,
+\]
+\begin{align*}
+\|\Phi(u) - \Phi(v)\|_{H^1 \times L^2}
+&\underset{\text{同 \textcircled{\tiny 1} 证明}}{\le} \int_0^T \|f(\nabla u, u_t, u) - f(\nabla v, v_t, v)\|_{L^2} \dd\tau \\
+&\le \int_0^T \bigl(\|\nabla u - \nabla v\|_{L^2} + \|u_t - v_t\|_{L^2} + \|u - v\|_{L^2}\bigr) \dd\tau \\
+&\le CT \left(\sup_{0 \le t \le T} \bigl(\|u - v\|_{H^1} + \|u_t - v_t\|_{L^2}\bigr)\right).
+\end{align*}
+取 $CT < \dfrac{1}{2}$ 即知：
+\[
+\|\Phi(u) - \Phi(v)\|_{H^1 \times L^2} \le \frac{1}{2}\|u - v\|_{H^1 \times L^2}.
+\]
+$\Phi : X_T \to X_T$ 是压缩映像。由压缩映像原理知，$\exists!$ 不动点 $u$，$\Phi(u) = u \Rightarrow$ 当 $T < \dfrac{1}{2C}$ 时，方程存在唯一解 $u$。
+
+\medskip
+\textcircled{\scriptsize 3}\; 最后我们要证对一般的 $T > 0$ 也有对应的唯一解。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Outer base disk B(0, R)
+  \draw[dashed, thick] (2.4, 0) arc[start angle=0, end angle=180, x radius=2.4, y radius=0.72];
+  \draw[thick] (-2.4, 0) arc[start angle=180, end angle=360, x radius=2.4, y radius=0.72];
+  % Inner base disk B(0, s+T)
+  \fill[gray!12] (0, 0) ellipse (1.42 and 0.42);
+  \draw[dashed, thick] (1.42, 0) arc[start angle=0, end angle=180, x radius=1.42, y radius=0.42];
+  \draw[thick] (-1.42, 0) arc[start angle=180, end angle=360, x radius=1.42, y radius=0.42];
+  % Smooth cutoff profile schematic over the base
+  \draw[thick, blue!65!black] (-2.28, -0.18) to[out=25, in=180] (-1.35, 0.48)
+    -- (1.35, 0.48) to[out=0, in=155] (2.28, -0.18);
+  % Frustum lateral edges
+  \draw[thick] (-1.42, 0.04) -- (-0.82, 1.65);
+  \draw[thick] (1.42, 0.04) -- (0.82, 1.65);
+  % Top disk B(0, s)
+  \fill[white] (0, 1.65) ellipse (0.82 and 0.25);
+  \draw[thick] (0, 1.65) ellipse (0.82 and 0.25);
+  % Center dots and non-overlapping radii labels
+  \fill (0, 1.65) circle (1.3pt);
+  \draw[thin] (0, 1.65) -- (0.82, 1.65);
+  \node[above] at (0.42, 1.88) {\small $s$};
+  \draw[->, very thin, gray!70!black] (0.42, 1.88) -- (0.42, 1.68);
+  \fill (0, 0) circle (1.3pt);
+  \draw[thin] (0, 0) -- (1.42, 0) node[midway, below, yshift=1pt, fill=gray!12, inner sep=1pt] {\scriptsize $s+T$};
+  \draw[->, thick] (0, 0) -- (-0.98, -0.64) node[below left, xshift=2pt, yshift=2pt] {\small $R$};
+\end{tikzpicture}
+\end{center}
+
+$\forall \tilde{R} > R$，我们仍可以构造 $B(0, \tilde{R})$ 上的解 $\tilde{u}$，使 $\tilde{u} = u \text{ on } B(0, R)$。这里由于波方程的有限传播速度这一性质，由此性质就有，$B(0, R) \times [0, T]$ 内的解，完全依赖于 $B(0, \tilde{R})$ 中的初值。
+
+于是，$\forall \R^d$ 的紧子集 $K$，都存在 $K$ 上的短时间解 $u$。
+
+下面再通过将 $[0, T]$（这个 $T < \frac{1}{2C}$）上的解延拓到任一 $[0, T]$ 中，这只要以 $T$ 为初值（因 $\|u\|_{H^1 \times L^2} \le \|g\|_{H^1} + \|h\|_{L^2}$），再将方程往后演化 $T$ 时间，得 $[T, 2T]$ 上的解，此后不断重复即可。可行性由 $T$ 时刻 $\|u\|_{H^1 \times L^2} \le \|g\|_{H^1} + \|h\|_{L^2}$ 保证。
+\end{proof}
+
+将 $f$ 的 Lipschitz 条件去掉，我们证明短时间的局部解存在。
+
+\medskip\noindent\textbf{Thm 12.2.2}\quad
+设 $f : \R^d \times \R \times \R \to \R$ 光滑，$f(0, 0, 0) = 0$。设 $g \in H^k(\R^d)$，$h \in H^{k-1}(\R^d)$，$k > \dfrac{d}{2} + 1$。则 $\exists T > 0$ s.t. IVP
+\begin{equation}
+\begin{cases}
+\Box u + f(\nabla u, u_t, u) = 0 & \text{in } \R^d \times (0, T], \\
+u(0) = g,\quad u_t(0) = h & \text{on } \R^d \times \{0\}
+\end{cases}
+\tag{$\#$}
+\end{equation}
+存在唯一解 $u \in L^\infty(0, T; H^k(\R^d))$，$u' \in L^\infty(0, T; H^{k-1}(\R^d))$。
+
+\medskip\noindent\textbf{证明.}\quad
+方程的解为：
+\[
+u(t, x) = S(t)(g, h) - \int_0^t S(t - \tau)\bigl(0,\, f(\nabla u, u_t, u)\bigr) \dd\tau,
+\]
+其中 $S(t)(g, h) = \cos(t\sqrt{-\Delta})g + \dfrac{\sin(t\sqrt{-\Delta})}{\sqrt{-\Delta}}h$。
+
+令
+\begin{align*}
+X_T &= \left\{ u : \operatorname*{ess\,sup}_{0 \le t \le T} \|u_t\|_{H^{k-1}} + \operatorname*{ess\,sup}_{0 \le t \le T} \|u\|_{H^k} \le 2\|g\|_{H^k} + 2\|h\|_{H^{k-1}} \right\}, \\
+\Phi &: u \mapsto S(t)(g, h) - \int_0^t S(t - \tau)\bigl(0,\, f(\nabla u, u_t, u)\bigr) \dd\tau.
+\end{align*}
+
+与 12.2.1 一样，我们证明 $\Phi : X_T \to X_T$ 是压缩映像。
+
+\textcircled{\scriptsize 1}\; $\Phi(X_T) \subseteq X_T$。
+
+$\forall u \in X_T$，
+\[
+\Phi(u) = S(t)(g, h) + \int_0^t S(t - \tau)(0, f) \dd\tau.
+\]
+\begin{align*}
+\|S(t)(g, h)\|_{H^k \times H^{k-1}}
+&= \|\cos(t\sqrt{-\Delta})g\|_{H^k} + \left\|\frac{\sin(t\sqrt{-\Delta})}{\sqrt{-\Delta}}h\right\|_{H^{k-1}} \\
+&= \bigl\|\cos(t|\xi|)\hat{g} \cdot \langle\xi\rangle^k\bigr\|_{L^2} + \biggl\|\underbrace{\left(\frac{\sin(t|\xi|)}{|\xi|}\right)}_{\text{此乘子的界与 } t \text{ 有关}}\hat{h}\langle\xi\rangle^{k-1}\biggr\|_{L^2}.
+\end{align*}
+所以考虑：
+\begin{itemize}
+\item $|\xi| \ge 1$ 时，上式 $\le \|\langle\xi\rangle^k \hat{g}\|_{L^2} + \|1 \cdot \langle\xi\rangle^{k-1}\hat{h}\|_{L^2} = \|g\|_{H^k} + \|h\|_{H^{k-1}}$。
+\item $|\xi| < 1$ 时，由于 $\dfrac{\sin(t|\xi|)}{|\xi|} \le t$，$\langle\xi\rangle^{k-1} \le 1$，故上式 $\le t\bigl(\|g\|_{H^1} + \|h\|_{L^2}\bigr)$。
+\end{itemize}
+于是：
+\begin{align*}
+\|S(t)(g, h)\|_{H^k \times H^{k-1}}
+&\le \|g\|_{H^k} + \|h\|_{H^{k-1}} + t\bigl(\|g\|_{H^1} + \|h\|_{L^2}\bigr) \\
+&\le C_T\bigl(\|g\|_{H^k} + \|h\|_{H^{k-1}}\bigr).
+\end{align*}
+
+下面估计 $\displaystyle\left\|\int_0^t S(t - \tau)(0, f) \dd\tau\right\|_{H^{k-1}}$。
+
+我们只考虑最高阶导数的情况，即 $\dot{H}^{k-1}$ 范数，低阶是同理的。
+\begin{align*}
+\left\|\int_0^t S(t - \tau)\bigl(0,\, f(u_t, \nabla u, u)\bigr) \dd\tau\right\|_{\dot{H}^{k-1}}
+&\le \int_0^T \|f(u_t, \nabla u, u)\|_{\dot{H}^{k-1}} \dd\tau \\
+&= \int_0^T \|\nabla^{k-1} f(u_t, \nabla u, u)\|_{L^2} \dd\tau.
+\end{align*}
+而
+\begin{align*}
+\nabla^{k-1} f(u_t, \nabla u, u)
+&= \nabla^{k-2}\bigl(\nabla f(u_t, \nabla u, u)\bigr) \\
+&= \nabla^{k-2}\bigl(f'(u_t, \nabla u, u) \cdot (\nabla u_t, \nabla^2 u, \nabla u)\bigr) \\
+&= \cdots,
+\end{align*}
+写开来是一些形如 $C_\alpha f^{(\alpha)} \partial^{\beta_1} u_t\,\partial^{\beta_2} u$ 的项求和。
+% (Thm 12.2.2 证明未完，接原件第 8 页)
+
+\providecommand{\cirnum}[1]{\raisebox{0.5pt}{\textcircled{\raisebox{-0.9pt}{\scriptsize #1}}}}
+
+（不是很严格地）每个 $\|C_\alpha f^{(\alpha)} \partial^{\beta_1} u_t \, \partial^{\beta_2} u\|_{L^2}$ 满足：
+\begin{align*}
+\|C_\alpha f^{(\alpha)} \partial^{\beta_1} u_t \, \partial^{\beta_2} u\|_{L^2}
+&\le C\bigl(\alpha, \|f^{(\alpha)}\|_{L^\infty}\bigr) \cdot \|\partial^{\beta_1} u_t \, \partial^{\beta_2} u\|_{L^2} \qquad (\beta_1 + \beta_2 \le k-1) \\
+&= \underbrace{C\bigl(\alpha, \|f^{(\alpha)}\|_{L^\infty}\bigr)}_{=:\,\widetilde{C}} \cdot \bigl\| (|\xi|^{\beta_1} \widehat{u_t}) * (|\xi|^{\beta_2} \widehat{u}) \bigr\|_{L^2} \\
+&= \widetilde{C} \left\| \int_{\R^d} \underbrace{|\eta|^{\beta_1} |\xi - \eta|^{\beta_2}}_{\lesssim\, |\xi|^{k-1}} \widehat{u_t}(\eta)\,\widehat{u}(\xi - \eta) \dd\eta \right\|_{L_\xi^2} \\
+&\lesssim_{k,\alpha,\|f^{(\alpha)}\|_{L^\infty}} \left\| \int_{\R^d} |\xi|^{k-1} \widehat{u_t}(\eta)\,\widehat{u}(\xi - \eta) \dd\eta \right\|_{L_\xi^2} \\
+&\lesssim \bigl\| |\xi|^{k-1} (\widehat{u_t} * \widehat{\nabla u})(\xi) \bigr\|_{L^2} \\
+&\lesssim \bigl\| |\xi|^{k-1} \widehat{u_t \cdot \nabla u} \bigr\|_{L^2} \\
+&= \|u_t \cdot \nabla u\|_{\dot{H}^{k-1}} \\
+&\overset{k > \frac{d}{2} + 1}{\underset{H^k\text{ 是代数}}{\lesssim}} \|u_t\|_{\dot{H}^{k-1}} \|u\|_{\dot{H}^k}
+\lesssim \|u_t\|_{H^{k-1}}^2 + \|u\|_{H^k}^2
+\le \|g\|_{H^k}^2 + \|h\|_{H^{k-1}}^2.
+\end{align*}
+于是：
+\[
+\left\| \int_0^t S(t - \tau)(u_t, \nabla u, u) \dd\tau \right\|_{H^{k-1}}
+\le C_1 T \left( \|g\|_{H^k}^2 + \|h\|_{H^{k-1}}^2 \right)
+\]
+\[
+\implies \|\Phi(u)\|_{X_T} \le C' T \left( \|g\|_{H^k}^2 + \|h\|_{H^{k-1}}^2 \right).
+\]
+取 $T \le \frac{1}{2}$ 即可。
+
+\cirnum{2}\ $\Phi$ 是压缩映像，这与 \cirnum{1} 是同理的。
+
+从而 $\Phi$ 存在唯一（$\exists!$）不动点 $u \in L_t^\infty H_x^k$，with $u_t \in L_t^\infty H_x^{k-1}$，成为方程的解。\hfill$\square$
+
+\section*{\S 12.3\quad 3D 非线性波方程（散焦、次临界）}
+
+考虑：
+\[
+(*) \quad
+\begin{cases}
+\Box u + |u|^{p-1} u = 0, & \text{in } \R^3 \times (0,\infty), \\[4pt]
+\begin{aligned} u &= g, \\ u_t &= h, \end{aligned} & \text{on } \R^3 \times \{0\},
+\end{cases}
+\]
+其中 $1 \le p < 5$，$g, h \in C_c^\infty(\R^3)$。定义其能量为
+\[
+E(t) = \int_{\R^3} \left( \frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + \frac{|u|^{p+1}}{p+1} \right) \dd y.
+\]
+
+\medskip
+\noindent\textbf{定理 12.3.1}\quad $1 < p < 5$ 时，$(*)$ 有整体光滑解。
+\medskip
+
+在证明该定理之前，我们先证明一个短时间存在性的判定方法。
+
+\medskip
+\noindent\textbf{引理 12.3.2}\quad 对方程 $(\#)$：
+\[
+\begin{cases}
+u_{tt} - \Delta u + f(u) = 0, & \text{in } \R^3 \times (0,\infty), \quad f\colon \R \to \R\text{ 光滑}, \\
+u(0) = g,\quad u_t(0) = h, & g, h \in C_c^\infty(\R^3),
+\end{cases}
+\]
+有：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\exists T > 0$ 及唯一解 $u$，在 $\R^3 \times (0, T)$ 上存在。
+  \item 若极大存在时间 $T^* < +\infty$，则 $\displaystyle \lim_{t \uparrow T^*} \|u(\cdot, t)\|_{L^\infty(\R^3)} = +\infty$。
+\end{enumerate}
+
+\begin{proof}
+(1) 由上一节 $H^k$ 存在性即得。
+
+(2) 反证：设 $\exists M > 0$ s.t. $\displaystyle \sup_{0 \le t < T^*} \|u(\cdot, t)\|_{L^\infty(\R^3)} \le M < +\infty$，则该解 $u$ 可以延拓到 $(0, T^* + \eps)$ 上。
+
+令 $f_1(x) = f(x)\,\chi_{\{|x| < \frac{3M}{2}\}}$。由 $\|u\|_{L^\infty(\R^3)} \le M$ 知，$(\#)$ 的解正好是
+\[
+\begin{cases}
+\Box v + f_1(v) = 0, & \text{in } \R^3 \times (0,\infty), \\
+v(0) = g,\quad v_t(0) = h, & g, h \in C_c^\infty(\R^3)
+\end{cases}
+\]
+的解。但 $f_1$ 是 Lipschitz 连续的，所以有
+\[
+u \in L^\infty\bigl((0, T_*); H^2\bigr), \qquad u_t \in L^\infty\bigl((0, T_*); H^1\bigr).
+\]
+考虑：
+\[
+0 = \bigl\langle (u - v)_t,\, u_{tt} - \Delta u + f_1(u) - v_{tt} + \Delta v - f(v) \bigr\rangle
+\]
+\begin{align*}
+\implies \frac{1}{2}\frac{\dd}{\dd t}\Bigl(\|(u - v)_t\|_{L^2}^2 + \|\nabla u - \nabla v\|_{L^2}^2\Bigr)
+&= -\bigl\langle (u - v)_t,\, f_1(u) - f(v) \bigr\rangle \\
+&\le C\Bigl(\|(u - v)_t\|_{L^2}^2 + \|u - v\|_{L^2}^2\Bigr) \qquad (\text{$f$ 局部 Lip，$|u| \le M$}).
+\end{align*}
+
+由 Gronwall 不等式知，在 $t = T^*$ 时，
+\[
+\|u - v\|_{L^2}^2 + \|\nabla u - \nabla v\|_{L^2}^2 = 0 \qquad (\text{因二方程初值相同}).
+\]
+所以 $u$ 可以像 $v$ 一样向前续。
+\end{proof}
+
+下面证明 $1 < p < 5$ 时的光滑整体解存在性。
+
+\begin{proof}
+由引理知，$\exists T > 0$，使得 $(*)$ 的解 $u$ 在 $\R^3 \times (0, T)$ 中存在。我们要证：
+\[
+\|u\|_{L^\infty(\R^3 \times (0, T))} \le C(T) \qquad (\text{某与 $T$ 有关的常数}).
+\]
+由
+\[
+u(t, x) = S(t)(g, h) - \int_0^t S(t - \tau)\bigl(0, |u|^{p-1} u\bigr) \dd\tau,
+\]
+第一项是齐次方程的解，由 $g, h \in C_c^\infty(\R^3)$ 及有限传播速度知，$S(t)(g, h)$ 是 $\R^3 \times [0, T]$ 上的有界光滑函数，所以只用估计第 $2$ 项：
+\begin{align*}
+\int_0^t S(t - \tau)\bigl(0, |u|^{p-1} u\bigr) \dd\tau
+&\overset{\text{Evans Ch2 Kirchhoff 公式}}{=} \int_0^t \int_{S^2} (|u|^{p-1} u)\bigl(\tau,\, x - (t - \tau)\sigma\bigr) \dd\sigma\,(t - \tau) \dd\tau \\
+&= \int_{B(x, t)} \frac{1}{|x - y|} (|u|^{p-1} u)\bigl(y,\, t - |x - y|\bigr) \dd y.
+\end{align*}
+令 $u^*(y) = u\bigl(y,\, t - |y - x|\bigr)$，则
+\begin{align*}
+\text{上式}
+&= \int_{B(x, t)} \frac{(u^*)^{p-1} |u^*|}{|x - y|} \bigl(y,\, t - |x - y|\bigr) \dd y \\
+&\overset{\text{H\"older}}{\le} \left( \int_{B(x, t)} \frac{|u^*|^2}{|x - y|^2} \dd y \right)^{\frac{1}{2}} \left( \int_{B(x, t)} |u^*|^{2p-2} \dd y \right)^{\frac{1}{2}}. \tag*{$(**)$}
+\end{align*}
+第一个积分，我们考虑使用 Hardy 不等式：
+\begin{equation*}
+\int_{B(x, t)} \frac{|u^*|^2}{|y - x|^2} \dd y
+\le C \int_{B(x, t)} \left( |\nabla u^*|^2 + \frac{(u^*)^2}{t^2} \right) \dd y. \tag*{\cirnum{1}}
+\end{equation*}
+由 $u^*(y) = u\bigl(y,\, t - |y - x|\bigr)$ 知，$\nabla u^* = \nabla u - \nu \cdot u_t$，其中 $\nu = \dfrac{y - x}{|y - x|}$。由定理 12.1.2 知
+\begin{align*}
+\int_{B(x, t)} |\nabla u^*|^2 \dd y
+&= \int_{B(x, t)} |\nabla u - \nu \cdot u_t|^2 \dd y \\
+&= \frac{1}{\sqrt{2}} \int_{\Gamma(x, t)} |\nabla u - u_t \nu|^2 \dd S \le E(0). \tag*{\cirnum{2}}
+\end{align*}
+
+又由 Poincar\'e 不等式（$\|u - \langle u \rangle_{B(x, r)}\|_{L^p(B(x, r))} \lesssim r \cdot \|\nabla u\|_{L^p(B(x, r))}$）知，
+\[
+\int_{B(x, t)} \bigl|u^* - \langle u^* \rangle_{x, t}\bigr|^2 \dd y \lesssim t^2 \int_{B(x, t)} |\nabla u^*|^2 \dd y.
+\]
+左边拆括号，移项有
+\begin{align*}
+\int_{B(x, t)} (u^*)^2 \dd y
+&\le C t^2 \int_{B(x, t)} |\nabla u^*|^2 \dd y + 2 \int_{B(x, t)} u^* \langle u^* \rangle_{x, t} \dd y - \int_{B(x, t)} \langle u^* \rangle_{x, t}^2 \dd y \\
+&\le C t^2 \int_{B(x, t)} |\nabla u^*|^2 \dd y + \eps \int_{B(x, t)} (u^*)^2 \dd y \\
+&\qquad + \frac{1}{2\eps} \int_{B(x, t)} \underbrace{\langle u^* \rangle_{x, t}^2}_{\text{与 } y \text{ 无关}} \dd y - \int_{B(x, t)} \underbrace{\langle u^* \rangle_{x, t}^2}_{\text{与 } y \text{ 无关}} \dd y \qquad (\text{带 }\eps\text{ Young 不等式}).
+\end{align*}
+取 $\eps = \frac{1}{4}$，有
+\begin{equation*}
+\implies \frac{1}{t^2} \int_{B(x, t)} (u^*)^2 \dd y
+\le C \left( \int_{B(x, t)} |\nabla u^*|^2 \dd y + t \bigl|\langle u^* \rangle_{x, t}\bigr|^2 \right). \tag*{\cirnum{3}}
+\end{equation*}
+
+\noindent
+\begin{minipage}[c]{0.24\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0, 2.0);
+  \coordinate (L) at (-1.15, 0);
+  \coordinate (R) at (1.15, 0);
+  \coordinate (O) at (0, 0);
+  \draw[thick] (L) -- (A) -- (R);
+  \draw[thick] (L) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.42];
+  \draw[dashed] (L) arc[start angle=180, end angle=0, x radius=1.15, y radius=0.42];
+  \fill (O) circle[radius=1.3pt];
+  \node[below=1pt, font=\scriptsize] at (O) {$x_0$};
+  \node[above right, font=\small] at (A) {$(x_0, t_0)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.74\linewidth}
+下面估计 $\bigl|\langle u^* \rangle_{x, t}\bigr|$：
+\begin{align*}
+\bigl|\langle u^* \rangle_{x, t}\bigr|
+&= \left| \frac{1}{|B(x, t)|} \int_{B(x, t)} u \dd x \right|
+\lesssim \frac{1}{t^3} \int_{\Gamma(x, t)} |u| \dd S \\
+&\lesssim \frac{1}{t^3} \left( \int_{K(x, t)} |u_t| \dd y \dd s + \int_{B(x, t)} |g| \dd y \right) \\
+&\lesssim \frac{1}{t^3} \left( \int_{K(x, t)} |u_t|^2 \dd y \dd s \right)^{\frac{1}{2}} |K(x, t)|^{\frac{1}{2}} + C \|g\|_{L^\infty} \\
+&\lesssim \frac{E(0)^{\frac{1}{2}}}{t^{\frac{1}{2}}} + \|g\|_{L^\infty}. \tag*{\cirnum{4}}
+\end{align*}
+\end{minipage}
+
+\medskip
+由 \cirnum{1}～\cirnum{4} 知：
+\[
+|I(x, t)| \lesssim \left( \int_{B(x, t)} |u^*|^{2(p-1)} \dd y \right)^{\frac{1}{2}}.
+\]
+\begin{enumerate}[label=($\arabic*^\circ$)]
+  \item $1 < p \le 4$ 时，$2(p - 1) \le 6 = 2^*$。由 Sobolev 嵌入定理，
+  \[
+  \|(u^*)^{p-1}\|_{L^2(B(x, t))} \lesssim \|u^*\|_{H^1(B(x, t))}^{p-1} \le C
+  \implies |u(x, t)| \le C.
+  \]
+
+  \item $4 < p < 5$ 时，$2(p - 1) = 2(p - 4) + 2^*$。
+  \begin{align*}
+  \implies |I(x, t)|
+  &\le C \left( \int_{B(0, t)} |u^*|^{2(p-1)} \dd y \right)^{\frac{1}{2}} \\
+  &= C \left( \int_{B(0, t)} |u^*|^{2(p-4)} |u^*|^{2^*} \dd y \right)^{\frac{1}{2}} \\
+  &\le C \|u^*\|_{L^\infty}^{p-4} \left( \int_{B(0, t)} |u^*|^{2^*} \dd y \right)^{\frac{1}{2}} \\
+  &\le C \|u^*\|_{L^\infty}^{p-4} \|u^*\|_{H^1} \\
+  &\lesssim \|u^*\|_{L^\infty}^{p-4}.
+  \end{align*}
+  \[
+  \therefore\quad |u(x, t)| \lesssim 1 + \|u^*\|_{L^\infty}^{p-4} \lesssim \|u^*\|_{L^\infty}.
+  \]
+\end{enumerate}
+\end{proof}
+
+\section*{\S 12.4\quad 能量临界 3D NLW}
+
+考虑初值问题
+\[
+(*) \quad
+\begin{cases}
+\Box u + u^5 = 0, & \text{in } \R^3 \times (0,\infty), \\
+u = g,\quad u_t = h, & \text{on } \R^3 \times \{t = 0\},\qquad g, h \in C_c^\infty(\R^3).
+\end{cases}
+\]
+能量为
+\[
+E(t) = \int_{\R^3} \left( \frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + \frac{u^6}{6} \right) \dd y.
+\]
+
+首先是方程的线性估计：
+
+\medskip
+\noindent\textbf{定理 12.4.1}\quad 设 $v$ 是初值问题
+\[
+\begin{cases}
+\Box v = f, & \text{in } \R^3 \times (0,\infty), \\
+v(0) = g,\quad \partial_t v(0) = h, & \text{on } \R^3 \times \{t = 0\}
+\end{cases}
+\]
+的解，则 $\forall T > 0$，
+\[
+\|v\|_{L_t^\infty L_x^6([0, T] \times \R^3)} + \|v\|_{L_t^4 L_x^{12}}
+\lesssim_T \|g\|_{\dot{H}^1} + \|h\|_{L^2} + \|f\|_{L_t^1 L_x^2}.
+\]
+\noindent\textbf{证明见：} Christopher D. Sogge, Hans Lindblad: \emph{On Existence and Scattering with Minimal Regularity for Semilinear Wave Equations}, Journal of Functional Analysis, 1995.（定理 3.2）\hfill$\square$
+
+下面对非线性项 $u^6$ 进行估计。
+
+给定 $(x_0, T) \in \R^3 \times (0,\infty)$，$0 < s < T$，定义函数
+\[
+\phi(s) = \phi(s, x_0, T) := \frac{1}{\sqrt{2}} \int_{\Gamma(x_0, t_0) \cap \{s \le t < T\}} \left( \frac{1}{2}|u_t \nu - \nabla u|^2 + \frac{u^6}{6} \right) \dd S,
+\]
+为时间 $s \to T$ 内，流过 $\Gamma(x_0, t_0)$ 的能量。
+
+\medskip
+\noindent\textbf{定理 12.4.2}\quad 设 $u$ 为 $\Box u + u^5 = 0$ 在 $\R^3 \times [0, T)$ 的光滑解，则
+\[
+\int_{B(x_0, T - s)} u^6 \dd x \le C \phi(s)^{\frac{1}{3}}, \qquad \forall x_0 \in \R^3,\; \forall s \in [0, T).
+\]
+
+\noindent\textbf{注（Rmk）：} 这表明，能量密度 $\frac{1}{2}\bigl(u_t^2 + |\nabla u|^2\bigr) + \frac{u^6}{6}$ 不可能在 $(x_0, T)$ 附近凝聚。
+
+\medskip
+\noindent\textbf{证明：}\quad 不妨 $x_0 = 0$，$s = 0$。对 $\Box u + u^5 = 0$，由 Noether 定理结论知，方程两边乘以
+\[
+m := (t - T) u_t + (x \cdot \nabla u) + u,
+\]
+可得
+\begin{equation*}
+\partial_t p - \operatorname{div} \vec{q} = -\frac{u^6}{3}, \tag*{\cirnum{1}}
+\end{equation*}
+其中
+\begin{align*}
+p &:= (t - T)\left( \frac{u_t^2 + |\nabla u|^2}{2} + \frac{u^6}{6} \right) + (x \cdot \nabla u) u_t + u u_t, \\
+\vec{q} &:= \bigl((t - T) u_t + (x \cdot \nabla u) + u\bigr) \nabla u + \left( \frac{u_t^2 - |\nabla u|^2}{2} - \frac{u^6}{6} \right) x.
+\end{align*}
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.30\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0, 2.6);
+  \coordinate (BL) at (-1.35, 0);
+  \coordinate (BR) at (1.35, 0);
+  \coordinate (TL) at (-0.727, 1.2);
+  \coordinate (TR) at (0.727, 1.2);
+  % Fill and hatch frustum region clearly
+  \fill[gray!12]
+    (TL) -- (BL) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36]
+    -- (TR) arc[start angle=0, end angle=-180, x radius=0.727, y radius=0.20] -- cycle;
+  \path[pattern=north east lines, pattern color=gray!60]
+    (TL) -- (BL) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36]
+    -- (TR) arc[start angle=0, end angle=-180, x radius=0.727, y radius=0.20] -- cycle;
+  % Cone outline
+  \draw[thick] (BL) -- (A) -- (BR);
+  % Bottom ellipse
+  \draw[thick] (BL) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36];
+  \draw[dashed] (BL) arc[start angle=180, end angle=0, x radius=1.35, y radius=0.36];
+  % Middle ellipse (height tau)
+  \draw[thick] (TL) arc[start angle=180, end angle=360, x radius=0.727, y radius=0.20];
+  \draw[dashed] (TL) arc[start angle=180, end angle=0, x radius=0.727, y radius=0.20];
+  % Labels
+  \node[above right, font=\small] at (A) {$T$};
+  \node[right, font=\small] at ($(TR)+(0.12,0)$) {$\tau$};
+  \draw[->, >=Stealth] (-0.3, -0.45) -- (-0.3, -1.0);
+\end{tikzpicture}
+
+\raggedright\footnotesize
+这个圆台有 $3$ 个部分边界：
+\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
+  \item $B(0, T - \tau)$（顶，原边注作 $B(0, \tau)$）
+  \item $B(0, T)$（底）
+  \item $\Gamma(0, T) \cap \{0 \le t \le \tau\}$（边上一圈）
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.68\linewidth}
+\cirnum{1} 两边在 $K(0, T) \cap \{0 \le t \le \tau\}$ 积分：
+\begin{align*}
+&\int_{K(0, T) \cap \{0 \le t \le \tau\}} \left( -\frac{u^6}{3} \right) \dd x \dd t \\
+&\qquad = \int_{K(0, T) \cap \{0 \le t \le \tau\}} \bigl(\partial_t p - \nabla_x \cdot \vec{q}\bigr) \underbrace{\dd x \dd t}_{\text{看成乘积测度}}. \tag*{\cirnum{2}}
+\end{align*}
+由分部积分与 Gauss--Green 公式，上式等于
+\begin{align*}
+&\underbrace{\int_{B(0, T - \tau)} p(\tau, \cdot) \dd x}_{\text{圆台的顶（时刻 }\tau\text{）}}
+- \underbrace{\int_{B(0, T)} p(0, \cdot) \dd x}_{\text{底（时刻 }0\text{）}} \\
+&\qquad + \underbrace{\frac{1}{\sqrt{2}}}_{\substack{\text{换元换出来的} \\ \text{（倾角是 }45^\circ\text{）}}}
+\int_{\Gamma(0, T) \cap \{0 \le t \le \tau\}} (p - \vec{q} \cdot \vec{n}) \underbrace{\dd S}_{\substack{\text{斜面的 }\dd S\text{，} \\ \text{所以会多 }\sqrt{2}}},
+\end{align*}
+其中 $\vec{n} = \dfrac{x}{|x|}$。
+\end{minipage}
+
+\medskip
+令 $\tau \to T$，圆台顶端那项 $\to 0$。从而
+\begin{equation*}
+0 \ge -\int_{K(0, T)} \frac{u^6}{3} \dd x \dd t
+= \underbrace{\frac{1}{\sqrt{2}} \int_{\Gamma(0, T)} (p - \vec{q} \cdot \vec{n}) \dd S}_{=:\, I_1}
+- \underbrace{\int_{B(0, T)} p(\cdot, 0) \dd x}_{=:\, I_2}. \tag*{\cirnum{1}$'$}
+\end{equation*}
+
+\medskip
+\noindent\fbox{\textbf{Claim：}}\quad
+\[
+I_1 = \frac{1}{\sqrt{2}} \int_{\Gamma(0, T)} (t - T) \left| u_r - u_t + \frac{u}{|x|} \right|^2 \dd S
++ \frac{1}{2} \int_{\partial B(0, T)} u^2(\cdot, 0) \dd S,
+\]
+其中 $u_r = \dfrac{\nabla u \cdot x}{|x|}$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Left diagram: Gamma(0,T) (shell) and B(0,T)
+  \begin{scope}[xshift=-3.6cm]
+    \coordinate (A) at (0, 2.0);
+    \coordinate (L) at (-1.15, 0);
+    \coordinate (R) at (1.15, 0);
+    \coordinate (O) at (0, 0);
+    % Shaded base
+    \fill[pattern=north east lines, pattern color=gray!45]
+      (O) ellipse[x radius=1.15, y radius=0.34];
+    \draw[thick] (L) -- (A) -- (R);
+    \draw[thick] (L) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.34];
+    \draw[dashed] (L) arc[start angle=180, end angle=0, x radius=1.15, y radius=0.34];
+    \draw[dashed] (A) -- (O);
+    \node[above left, font=\small] at (-0.35, 1.55) {$\Gamma(0, T)$（壳）};
+    \draw[->, >=Stealth] (0.55, -0.25) -- (0.95, -0.75) node[right, font=\small] {$B(0, T)$};
+  \end{scope}
+  % Right diagram: cone with vertical axis and horizontal radius
+  \begin{scope}[xshift=3.6cm]
+    \coordinate (A2) at (0, 2.0);
+    \coordinate (L2) at (-1.15, 0);
+    \coordinate (R2) at (1.15, 0);
+    \coordinate (O2) at (0, 0);
+    \draw[thick] (L2) -- (A2) -- (R2);
+    \draw[thick] (L2) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.34];
+    \draw[dashed] (L2) arc[start angle=180, end angle=0, x radius=1.15, y radius=0.34];
+    \draw[dashed] (A2) -- (O2);
+    \draw[dashed] (L2) -- (R2);
+    \fill (O2) circle[radius=1.2pt];
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+先算 $p - \vec{q} \cdot \vec{\nu}$：
+\begin{align*}
+p - \vec{q} \cdot \vec{\nu}
+&= (t - T)\left( \frac{u_t^2 + |\nabla u|^2}{2} + \frac{u^6}{6} \right) + (x \cdot \nabla u) u_t + u u_t \\
+&\quad - \bigl((t - T) u_t + (x \cdot \nabla u) + u\bigr) \frac{\nabla u \cdot x}{|x|}
+- \left( \frac{u_t^2 - |\nabla u|^2}{2} - \frac{u^6}{6} \right) \frac{\vec{x} \cdot \vec{x}}{|x|} \\
+&= -\left( \frac{u_t^2 + \cancel{|\nabla u|^2}}{2} + \cancel{\frac{u^6}{6}} \right) |x| + (x \cdot \nabla u) u_t + u u_t \\
+&\quad + u_t (\nabla u \cdot x) - \frac{(\nabla u \cdot x)^2}{|x|} - \frac{u}{|x|}(\nabla u \cdot x)
+- \frac{u_t^2 - \cancel{|\nabla u|^2}}{2} |x| + \cancel{\frac{u^6}{6}} |x|
+\qquad \bigl(|x| = T - t\text{ on }\Gamma(0, T)\bigr) \\
+&= -|x| \left( u_t^2 - 2\frac{\nabla u \cdot x}{|x|} u_t + \left(\frac{\nabla u \cdot x}{|x|}\right)^2 \right) + u \left( u_t - \frac{\nabla u \cdot x}{|x|} \right) \\
+&= -|x|(u_t - u_r)^2 + u(u_t - u_r) \qquad \text{on } \Gamma(0, T).
+\end{align*}
+\begin{equation*}
+\implies I_1 = \frac{1}{\sqrt{2}} \int_{\Gamma(0, T)} \Bigl( -|x|(u_t - u_r)^2 + u(u_t - u_r) \Bigr) \dd S. \tag*{\cirnum{3}}
+\end{equation*}
+
+令 $u^*(y) = u\bigl(y,\, T - |y|\bigr)$，则
+\begin{align*}
+u_r^*(y) := \nabla u^* \cdot \frac{y}{|y|}
+&= \nabla u \cdot \frac{y}{|y|} - \partial_t u \cdot \Biggl( \underbrace{\frac{y}{|y|}}_{\text{从 }\partial_y |y|\text{ 而来}} \cdot \frac{y}{|y|} \Biggr) \\
+&= u_r - u_t.
+\end{align*}
+所以
+\begin{align*}
+\text{\cirnum{3}}
+&= -\int_{B(0, T)} \Bigl( |y| (u_r^*)^2 + u^* u_r^* \Bigr) \dd y \\
+&= -\int_{B(0, T)} |y| \left( (u_r^*)^2 + 2\frac{u^* u_r^*}{|y|} + \frac{(u^*)^2}{|y|^2} \right) \dd y
++ \int_{B(0, T)} \left( \frac{(u^*)^2}{|y|} + u^* u_r^* \right) \dd y \\
+&= -\int_{B(0, T)} |y| \left( u_r^* + \frac{u^*}{|y|} \right)^2 \dd y
++ \int_{B(0, T)} \left( \frac{(u^*)^2}{|y|} + u^* u_r^* \right) \dd y \\
+&= -\int_{B(0, T)} |y| \left( u_r^* + \frac{u^*}{|y|} \right)^2 \dd y
++ \frac{1}{2} \int_{\partial B(0, T)} (u^*)^2 \dd S
+- \int_{B(0, T)} u^* u_r^* \dd y + \int_{B(0, T)} u^* u_r^* \dd y,
+\end{align*}
+其中最后一步对第 $2$ 个积分中的第 $1$ 项利用 $\operatorname{div}\!\left(\dfrac{y}{|y|}\right) = \dfrac{2}{|y|}$（in $\R^3$）进行了分部积分。
+
+\begin{align*}
+&= -\int_{B(0,T)} |y| \left( u_r^* + \frac{u^*}{|y|} \right)^2 \dd y + \frac{1}{2} \underbrace{\int_{\partial B(0,T)} (u^*)^2 \dd S}_{\partial B(0,T)\text{ 为底面的边}} \\
+&\overset{\substack{\text{换回}\\[1.5pt] x\text{ 坐标}}}{=} \frac{1}{\sqrt{2}} \int_{\Gamma(0,T)} (t - T) \left| u_r - u_t + \frac{u}{|x|} \right|^2 \dd S + \frac{1}{2} \int_{\partial B(0,T)} u^2(\cdot, 0) \dd S.
+\end{align*}
+Claim 1 获证。\hfill$\square$
+
+\medskip
+\noindent\fbox{\textbf{Claim 2:}}
+\[
+I_2 = \int_{B(0,T)} p(\cdot, 0) \dd x \le -T \int_{B(0,T)} \frac{u^6}{6} \dd x + \frac{1}{2} \int_{\partial B(0,T)} u^2(\cdot, 0) \dd S.
+\]
+
+直接计算：
+\[
+I_2 = \int_{B(0,T)} p(\cdot, 0) \dd x = \int_{B(0,T)} \left[ (-T) \left( \frac{u_t^2 + |\nabla u|^2}{2} + \frac{u^6}{6} \right) + (x \cdot \nabla u + u) u_t \right] \dd x.
+\]
+
+当 $|x| \le T$，有
+\begin{align*}
+|(x \cdot \nabla u + u) u_t| &\le \frac{T u_t^2}{2} + \frac{1}{2T} (\nabla u \cdot x + u)^2 \\
+&= \frac{T u_t^2}{2} + \frac{|x|^2}{2T} \left( \frac{\nabla u \cdot x}{|x|} + \frac{u}{|x|} \right)^2 \\
+&\overset{|x| \le T}{\le} \frac{T u_t^2}{2} + \frac{T}{2} \left( \frac{(\nabla u \cdot x)^2}{|x|^2} + \frac{u^2}{|x|^2} + \frac{2 (\nabla u \cdot x) u}{|x|^2} \right) \\
+&\overset{\text{只动第 1 项}}{\le} \frac{T u_t^2}{2} + \frac{T}{2} \left( \nabla u \cdot \nabla u + \left( \frac{x}{|x|^2} \cdot \frac{x}{|x|^2} \right) u^2 + 2 \left( \nabla u \cdot \frac{x}{|x|^2} \right) u \right) \\
+&\overset{\text{配方}}{=} \frac{T u_t^2}{2} + \frac{T}{2} \left| \nabla u + \frac{x}{|x|^2} u \right|^2.
+\end{align*}
+
+从而
+\begin{align*}
+I_2 &\le -T \int_{B(0,T)} \frac{u^6}{6} \dd x + \frac{T}{2} \int_{B(0,T)} \left[ \left| \nabla u + \frac{x}{|x|^2} u \right|^2 + u_t^2 - (u_t^2 + |\nabla u|^2) \right] \dd x \\
+&= -T \int_{B(0,T)} \frac{u^6}{6} \dd x + \frac{T}{2} \int_{B(0,T)} \left( \left| \nabla u + \frac{x}{|x|^2} u \right|^2 - |\nabla u|^2 \right) \dd x \\
+&\overset{\substack{\text{拆掉平方项，}\\[1.5pt] |\nabla u|^2\text{ 没了}}}{=} -T \int_{B(0,T)} \frac{u^6}{6} \dd x + \frac{T}{2} \int_{B(0,T)} \left( \frac{u^2}{|x|^2} + \frac{2}{|x|} u u_r \right) \dd x.
+\end{align*}
+
+这又变成了上面的计算：由于 $\operatorname{div}\!\left(\dfrac{x}{|x|^2}\right) = \dfrac{1}{|x|^2}$ in $\R^3$，我们又可以化成上面的计算。
+
+类似，可得
+\[
+I_2 \le -T \int_{B(0,T)} \frac{u^6}{6} \dd x + \frac{1}{2} \int_{\partial B(0,T)} u^2(\cdot, 0) \dd S. \qquad \text{Claim 2 获证。}
+\]
+
+由这 2 个 Claim 知\footnote{原文此处写作 $I_1 - I_2 = \cdots$，由 Claim 2 的不等号方向应为左端 $\le I_1 - I_2$。}：
+\begin{align*}
+\frac{1}{\sqrt{2}} \int_{\Gamma(0,T)} (t - T) \left| u_r - u_t + \frac{u}{|x|} \right|^2 \dd S + T \int_{B(0,T)} \frac{u^6}{6} \dd x &\le I_1 - I_2 \\*
+&\overset{\text{\textcircled{\scriptsize 2} 式}}{=} -\int_{K(0,T)} \frac{u^6}{3} \dd x \le 0
+\end{align*}
+\begin{align*}
+\implies T \int_{B(0,T)} \frac{u^6}{6} \dd x &\le \frac{1}{\sqrt{2}} \int_{\Gamma(0,T)} (T - t) \left| u_r - u_t + \frac{u}{|x|} \right|^2 \dd S \\
+&\le \sqrt{2} \int_{\Gamma(0,T)} (T - t) \left( |u_r - u_t|^2 + \frac{u^2}{|x|^2} \right) \dd S \\
+&\le C \underbrace{T}_{\substack{\text{由 } T-t \\[1.5pt] \text{放缩而来}}} \phi(0) + C \underbrace{\int_{\Gamma(0,T)} \frac{u^2}{|x|} \dd S}_{\text{因 } T-t=|x|\text{，放掉一个 } x}
+\intertext{其中 $\displaystyle \phi(0) = \frac{1}{\sqrt{2}} \int_{\Gamma(0,T)} \biggl( \frac{1}{2} |u_t \nu - \nabla u|^2 + \underbrace{\frac{u^6}{6}}_{\substack{\ge 0\text{，所以这项}\\[1.5pt]\text{是硬加上去的}}} \biggr) \dd S$。再由 H\"older 不等式，上式}
+&\overset{\text{H\"older}}{\le} C T \phi(0) + C \Biggl( \underbrace{\int_{\Gamma(0,T)} u^6 \dd S}_{\lesssim\, \phi(0)} \Biggr)^{\!\frac{1}{3}} \Biggl( \underbrace{\int_{\Gamma(0,T)} |x|^{-\frac{3}{2}} \dd S}_{=\, C T^{3/2}} \Biggr)^{\!\frac{2}{3}} \\
+\implies \int_{B(0,T)} u^6 \dd x &\lesssim C \phi(0)^{\frac{1}{3}}.
+\end{align*}
+
+从而 $s = 0$ 得证，$s \ne 0$ 类似，omit。\hfill$\square$
+
+\medskip
+下面可以证明 3D 能量临界 NLW 的解的存在性。
+
+\medskip
+\noindent\textbf{Thm 12.4.3}\quad 考虑方程 $(*)$：
+\[
+(*) \quad \begin{cases}
+\Box u + u^5 = 0 & \text{in } \R^3 \times (0, \infty), \\
+u(0) = g, \quad \partial_t u(0) = h & \text{on } \R^3 \times \{0\}.
+\end{cases}
+\]
+设 $g, h \in C_c^\infty(\R^3)$，则 $(*)$ 存在唯一整体光滑解。
+
+\noindent\textbf{证明：} 设 $0 < T < \infty$，则 $(*)$ 在 $\R^3 \times [0, T)$ 上存在紧支光滑解 $u$。我们若能证明 $u \in L^\infty(\R^3; [0, T))$，就可以由 Lem 12.3.2 得出 $u$ 在时间 $T$ 之后的光滑延拓。
+
+\medskip
+\noindent\fbox{\textbf{Claim:}} $u \in L^4(0, T; L^{12}(\R^3))$。
+
+若 Claim 成立，我们证明 $u \in L^\infty_t L^\infty_x(\R^3 \times [0, T))$。由 $\Box u + u^5 = 0$ 知，$\Box(\nabla u) + 5 u^4 (\nabla u) = 0$。从而由 Thm 12.4.1 知：$\forall \tau \in [0, T]$，
+\begin{align*}
+\|\nabla u\|_{L^\infty_t L^6_x([0, \tau] \times \R^3)} &\le C + C \int_0^\tau \|u^4 \nabla u\|_{L^2} \dd t \\
+&\overset{\text{H\"older}}{\le} C + C \int_0^\tau \|u\|_{L^{12}}^4 \|\nabla u\|_{L^6} \dd t \qquad \left( \frac{1}{12} + \frac{1}{12} + \frac{1}{12} + \frac{1}{12} + \frac{1}{6} = \frac{1}{2} \right) \\
+&\le C + C \|\nabla u\|_{L^\infty_t L^6_x} \int_0^\tau \|u\|_{L^{12}}^4 \dd t \\
+&\le C + \frac{1}{2} \sup_{0 \le t \le \tau} \|\nabla u\|_{L^6}.
+\end{align*}
+（最后一步是让 $\tau > 0$ 充分小，使 $\displaystyle \int_0^\tau \|u\|_{L^{12}}^4 \dd t \le \delta := \frac{1}{2C}$，由积分绝对连续性。）
+
+由 $u \in L^4_t L^{12}_x$ 知，$\exists \tau = \dfrac{T}{m} > 0$（for some $m \in \Z_+$）s.t.
+\[
+\int_{k\tau}^{(k+1)\tau} \|u\|_{L^{12}}^4 \dd t \le \delta, \qquad 1 \le k \le m - 1.
+\]
+从而在 $[0, \tau], [\tau, 2\tau], \dots, [(m-1)\tau, T]$ 上不断重复，有
+\[
+\|\nabla u\|_{L^\infty_t L^6_x([0, T) \times \R^3)} \le C.
+\]
+由 $u$ 紧支，知 $\|u\|_{L^\infty_t L^\infty_x([0, T) \times \R^3)} \le C$。
+
+\medskip
+下面证明 $u \in L^4_t L^{12}_x([0, T] \times \R^3)$。证明的思路是：
+\begin{enumerate}[label=\textcircled{\scriptsize \arabic*}]
+\item $u \in L^4_t L^{12}_x\bigl([0, T), B(x_0, T - t)\bigr)$；
+\item $u \in L^4_t L^{12}_x\bigl([0, T), B(x_0, T - t + \delta)\bigr)$，$\forall x_0 \in \R^3,\; \exists \delta_{x_0}$。
+\end{enumerate}
+
+若 \textcircled{\scriptsize 1} \textcircled{\scriptsize 2} 成立，则说明：$\forall x_0$，$\exists \delta = \delta(x_0) > 0$ s.t. $u \in L^4_t L^{12}_x\bigl([0, T) \times B(x_0, T - t + \delta)\bigr)$。由于 $u$ 紧支，故 $\exists$ 有限个 $\{x_k\}_{k=1}^N$ s.t. $\operatorname{spt} u(\cdot, T) \subset \bigcup_{k=1}^N B\bigl(x_k, \delta(x_k)\bigr)$
+\[
+\implies u \in L^4_t L^{12}_x([0, T) \times \R^3) \implies \text{Claim 成立。}
+\]
+再由之前的论证即得结论。
+
+\medskip
+下面证明 \textcircled{\scriptsize 1}，\textcircled{\scriptsize 2}。
+
+\noindent\textcircled{\scriptsize 1}：\fbox{\textbf{Claim 1:}} $\forall x_0 \in \R^3$，$\displaystyle \lim_{s \to T} \int_{B(x_0, T - s)} u^6 \dd x = 0$。
+
+\noindent\textbf{Pf:} 由 Thm 12.4.2 知
+\[
+\int_{B(x_0, T - s)} u^6 \dd x \le C \phi(s)^{\frac{1}{3}},
+\]
+其中
+\[
+\phi(s) = \frac{1}{\sqrt{2}} \int_{\Gamma(x_0, T) \cap \{s \le t < T\}} \left( \frac{1}{2} |\partial_t u \cdot \vec{\nu} - \nabla u|^2 + \frac{u^6}{6} \right) \dd S.
+\]
+令
+\[
+e(t) := \int_{B(x_0, T - t)} \left( \frac{1}{2} (u_t^2 + |\nabla u|^2) + \frac{u^6}{6} \right) \dd x.
+\]
+由 Thm 12.1.2 知，$\phi(s) = e(s) - \displaystyle \lim_{r \to T^-} e(r)$\footnote{原文此处笔误写作 $\lim_{r \to 0} e(r)$，由能量通量恒等式应为 $\lim_{r \to T^-} e(r)$。}。由于 $t \mapsto e(t)$ 不增，知
+\[
+\lim_{s \to T} \phi(s) = 0 \implies \lim_{s \to T} \int_{B(x_0, T - s)} u^6 \dd x = 0.
+\]
+Claim 1 证毕。
+
+\medskip
+\noindent\textcircled{\scriptsize 1} 要计算的是 $\|u\|_{L^4(s, \tau; L^{12}(B(x_0, T - t)))}$。由 Thm 12.4.1 知
+\[
+\|u\|_{L^4(s, \tau; L^{12}(B(x_0, T - t)))} \le C + C \int_s^\tau \|u^5\|_{L^2(B(x_0, T - t))} \dd t, \qquad \forall s \le \tau < T.
+\]
+又：$\|u^5\|_{L^2} = \|u\|_{L^{10}}^5 \le \|u\|_{L^6} \|u\|_{L^{12}}^4$。从而：上式
+\begin{align*}
+&\le C + C \int_s^\tau \|u\|_{L^6(B(x_0, T - t))} \|u\|_{L^{12}(B(x_0, T - t))}^4 \dd t \\
+&\le C + C \sup_{s \le t \le T} \|u\|_{L^6(B(x_0, T - t))} \int_s^\tau \|u\|_{L^{12}(B(x_0, T - t))}^4 \dd t.
+\end{align*}
+
+$\therefore\; \forall \eps > 0$，$\exists s \in (0, T)$ s.t.
+\[
+\|u\|_{L^4(s, \tau; L^{12}(B(x_0, T - t)))} \le C + \eps \|u\|_{L^4(s, \tau; L^{12}(B(x_0, T - t)))}^4.
+\]
+\[
+\begin{cases}
+\tilde{\phi}(\tau) \le C_1 + \eps \tilde{\phi}(\tau)^4, \\
+\tilde{\phi}(s) = 0,
+\end{cases}
+\qquad s \le \tau < T \qquad \Bigl( \tilde{\phi}(\tau) = \|u\|_{L^4(s, \tau; L^{12}(B(x_0, T - t)))} \Bigr).
+\]
+$\eps$ 充分小，有 $\tilde{\phi}(\tau) \le 2 C_1$，$s \le \tau < T$。从而 $u \in L^4_t L^{12}_x\bigl([0, T) \times B(x_0, T - t)\bigr)$，\textcircled{\scriptsize 1} 成立。
+
+\medskip
+\textcircled{\scriptsize 1} 成立了之后，同之前一样，我们可以证明：
+\[
+\sup_{0 < t < T} \|\nabla u\|_{L^6(B(x_0, T - t))} \le C \quad \text{（或 } \|\partial_t u\| \text{）}
+\]
+\[
+\xRightarrow{\text{类似 Claim 1}} \lim_{s \to T} \int_{B(x_0, T - s)} \left( |\nabla u|^2 + |u_t|^2 \right) \dd x = 0.
+\]
+
+\medskip
+下面再证 \textcircled{\scriptsize 2} 即可结束证明：
+
+由上面证明知 $\displaystyle \lim_{s \to T} \int_{B(x_0, T - s)} \left( u_t^2 + |\nabla u|^2 + u^6 \right) \dd x = 0$。$\forall \eps > 0$，$\exists s \in (0, T)$，
+\begin{align*}
+&\implies \int_{B(x_0, T - s)} \left( u_t^2 + |\nabla u|^2 + u^6 \right) \dd x \le \eps \\
+&\implies \exists \delta > 0 \text{（由积分绝对连续性），} \int_{B(x_0, T - s + \delta)} \left( u_t^2 + |\nabla u|^2 + u^6 \right) \dd x \le 2\eps\footnotemark \\
+&\implies \sup_{s \le t < T} \int_{B(x_0, T - t + \delta)} u^6 \dd x \le C \eps.
+\end{align*}
+\footnotetext{原文此行积分区域漏写 $+\delta$，结合积分绝对连续性及下一行应为 $B(x_0, T - s + \delta)$。}
+再同 \textcircled{\scriptsize 1} 的方法可得 $u \in L^4_t L^{12}_x\bigl([0, T) \times B(x_0, T - t + \delta)\bigr)$。定理证毕。\hfill$\square$
+
+\medskip
+从而我们证明了，$\R^3$ 中初值紧支光滑的能量临界波方程，存在光滑的整体解。下面我们将证明一些解不存在的情况。
+
+\section*{\S 12.5\quad 解的不存在性}
+
+\subsection*{1. 初值能量为负}
+
+考虑
+\[
+(*) \quad \begin{cases}
+\Box u + f(u) = 0 & \text{in } \R^d \times (0, \infty), \\
+u(0) = g, \quad \partial_t u(0) = h & \text{on } \R^d \times \{0\}, \quad g, h \in C_c^\infty(\R^d).
+\end{cases}
+\]
+
+\medskip
+\noindent\textbf{Thm 12.5.1（初值负能量时，解不存在）。}\quad 设 $\lambda > 2$ 是常数，且有 $z f(z) \le \lambda F(z)$，$z \in \R$。再设
+\[
+E(0) = \int_{\R^d} \left( \frac{1}{2} (|\nabla g|^2 + h^2) + F(g) \right) \dd x < 0,
+\]
+则 $(*)$ 不可能存在整体光滑解。
+
+\noindent\textbf{证明：} 假设整体光滑解存在，令 $I(t) = \dfrac{1}{2} \displaystyle \int_{\R^d} u^2 \dd x$，
+\begin{align*}
+\implies I''(t) &= \int_{\R^d} \bigl( u_t^2 + u u_{tt} \bigr) \dd x \\
+&= \int_{\R^d} \bigl( u_t^2 + u (\Delta u - f(u)) \bigr) \dd x \\
+&\overset{\substack{\text{分部积分，}\\[1.5pt] u\text{ 紧支}}}{=} \int_{\R^d} \bigl( u_t^2 - |\nabla u|^2 - u f(u) \bigr) \dd x.
+\end{align*}
+
+注意到，能量守恒表明：
+\[
+E(t) = \int_{\R^d} \left( \frac{1}{2} (u_t^2 + |\nabla u|^2) + F(u) \right) \dd x \overset{\forall t > 0}{=} E(0).
+\]
+
+从而：
+\begin{align*}
+I''(t) &= \int_{\R^d} \left[ u_t^2 - |\nabla u|^2 - u f(u) + (2 + 4\alpha) \left( \frac{1}{2} (u_t^2 + |\nabla u|^2) + F(u) \right) \right] \dd x \\
+&\quad - (2 + 4\alpha) E(0) \\
+&= (2 + 2\alpha) \int_{\R^d} u_t^2 \dd x + 2\alpha \int_{\R^d} |\nabla u|^2 \dd x + \int_{\R^d} \bigl( (2 + 4\alpha) F(u) - u f(u) \bigr) \dd x \\
+&\quad - (2 + 4\alpha) E(0).
+\end{align*}
+
+选取 $\alpha > 0$ s.t. $2 + 4\alpha = \lambda > 2$，从而第 3 个积分 $\ge 0$。
+\begin{align*}
+\implies I''(t) &\ge (2 + 2\alpha) \int_{\R^d} u_t^2 \dd x + 2\alpha \int_{\R^d} |\nabla u|^2 \dd x - \lambda E(0) \\
+&\ge (2 + 2\alpha) \int_{\R^d} u_t^2 \dd x - \lambda E(0).
+\end{align*}
+
+又注意到：$I'(t) = \displaystyle \int_{\R^d} u \cdot u_t \dd x$，
+\begin{align*}
+\implies (1 + \alpha) (I'(t))^2 &\overset{\text{H\"older}}{\le} (1 + \alpha) \left( \int_{\R^d} u^2 \dd x \right) \left( \int_{\R^d} u_t^2 \dd x \right) \\
+&\le I(t) \cdot \bigl( I''(t) + \lambda E(0) \bigr) \\
+&\overset{\beta = -\lambda E(0) > 0}{=} I(t) \bigl( I''(t) - \beta \bigr).
+\end{align*}
+
+令 $J = I^{-\alpha}$。
+\begin{align*}
+\implies J'' &= \alpha(\alpha + 1) I^{-(\alpha + 2)} (I')^2 - \alpha I^{-(\alpha + 1)} I'' \\
+&\le \alpha I^{-(\alpha + 2)} I (I'' - \beta) - \alpha I^{-(\alpha + 1)} I'' \\
+&= \alpha I^{-(\alpha + 2)} (I I'' - \beta I - I I'') \\
+&= -\alpha \beta I^{-(\alpha + 1)} \\
+&= -\alpha \beta J^{1 + \frac{1}{\alpha}} \le 0 \implies J \text{ 关于 } t \text{ 是凹函数。}
+\end{align*}
+
+设 $J'(t_0) < 0$，则 $J(t) \le J(t_0) + (t - t_0) J'(t_0)$，$t \ge 0$，
+\[
+\implies J(t) \le 0 \quad \text{as } t \to \infty, \quad \text{矛盾！}
+\]
+$\therefore\; J' \ge 0\;\; \forall t$。但 $J'' \le -\alpha \beta J^{1 + \frac{1}{\alpha}}(0) =: -\gamma < 0$，
+\[
+\implies J'(t) \le J'(0) - \gamma t < 0 \quad \text{as } t \to \infty, \quad \text{又矛盾。}
+\]
+所以 $(*)$ 没有整体光滑解。\hfill$\square$
+
+\subsection*{2. 小初值光滑整体解的不存在性}
+
+考虑
+\[
+(*) \quad \begin{cases}
+\Box u - |u|^p = 0 & \text{in } \R^3 \times (0, \infty), \\
+u(0) = g, \quad u_t(0) = h & \text{on } \R^3 \times \{t = 0\},
+\end{cases}
+\]
+\[
+g, h \in C_c^\infty(\R^3), \qquad \int_{\R^3} g \dd x > 0, \qquad \int_{\R^3} h \dd x > 0,
+\]
+\[
+\operatorname{spt} g \subset B(0, R), \qquad \operatorname{spt} h \subset B(0, R).
+\]
+
+\providecommand{\pdecircled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.7pt,font=\scriptsize] (char) {#1};}}
+
+\begin{theorem}[Thm 12.5.2]
+$1 < p < 1 + \sqrt{2}$，$g, h$ 如上，则 $(*)$ 没有光滑整体解。
+\end{theorem}
+
+\begin{proof}[证明]
+假设光滑整体解存在。由有限传播速度的结论，$\operatorname{Spt}\bigl(u(\cdot, t)\bigr) \subseteq B(0, R+t)$。令
+\[
+  I(t) = \int_{\R^3} u \dd x
+  \implies I'' = \int_{\R^3} u_{tt} \dd x = \int_{\R^3} |u|^p \dd x.
+\]
+又
+\begin{align*}
+  I(t)
+  &= \int_{B(0,\,R+t)} u \dd x
+   \le \left(\int_{\R^3} |u|^p \dd x\right)^{\frac{1}{p}}
+       \left(\int_{B(0,\,R+t)} 1 \dd x\right)^{1-\frac{1}{p}} \\
+  &= \left(\int_{\R^3} |u|^p \dd x\right)^{\frac{1}{p}} \cdot
+     \underbrace{|B(0,\,R+t)|^{1-\frac{1}{p}}}_{\sim\,(R+t)^{3\left(1-\frac{1}{p}\right)}},
+\end{align*}
+从而
+\begin{equation*}
+  I'' \ge c\, I^p (1+t)^{-3(p-1)}. \tag*{\pdecircled{1}}
+\end{equation*}
+
+设
+\[
+  v = S(t)(g, h)
+    = \cos\bigl(t\sqrt{-\Delta}\bigr) g
+      + \frac{\sin\bigl(t\sqrt{-\Delta}\bigr)}{\sqrt{-\Delta}} h.
+\]
+从而
+\begin{align*}
+  u(x, t)
+  &= v(x, t) + \int_0^t S(t-\tau) |u(\tau)|^p \dd\tau \\
+  &\xlongequal{\text{Kirchhoff 公式}}
+     v(x, t) + \frac{1}{4\pi} \int_{B(x,\,t)} \frac{|u|^p\bigl(y,\, t - |y-x|\bigr)}{|y-x|} \dd y \\
+  &\ge v(x, t).
+\end{align*}
+
+又：
+\[
+  \partial_t^2 \int_{\R^3} v \dd x
+  = \int_{\R^3} \partial_t^2 v \dd x
+  = \int_{\R^3} \Delta v \dd x = 0
+  \implies \int_{\R^3} v \dd x = C_1 + C_2 t.
+\]
+由于 $d = 3$，所以由 Huygens 原理，
+\[
+  \operatorname{Spt} v \subseteq \underbrace{B(0,\, t+R) \setminus \mathring{B}(0,\, t-R)}_{=\,A},
+  \qquad \mathcal{L}^3(A) \le C(1+t)^2.
+\]
+因此
+\[
+  C_1 + C_2 t
+  = \int_A v \dd x
+  \le \int_A u \dd x
+  \overset{\text{H\"older}}{\le}
+    C \left(\int_{\R^3} |u|^p \dd x\right)^{\frac{1}{p}} \cdot (1+t)^{2 \cdot \frac{1}{p'}}.
+\]
+从而\footnote{原笔记此处误将 $I''$ 写为 $\bigl(\int_{\R^3} |u|^p \dd x\bigr)^{\frac{1}{p}}$；实际系由上式结合 $C_1 + C_2 t \gtrsim 1+t$ 得 $\bigl(\int_{\R^3} |u|^p \dd x\bigr)^{\frac{1}{p}} \gtrsim (1+t)^{\frac{2}{p}-1}$，两端取 $p$ 次幂即得 $I'' = \int_{\R^3} |u|^p \dd x \ge c(1+t)^{2-p}$。}
+\[
+  I'' = \int_{\R^3} |u|^p \dd x \ge c(1+t)^{2-p}, \qquad \text{for some } c > 0.
+\]
+又 $I(0),\, I'(0) > 0$，故连续积分 $2$ 次有
+\begin{equation*}
+  I \gtrsim (1+t)^{4-p}. \tag*{\pdecircled{2}}
+\end{equation*}
+
+但又由\,\pdecircled{1}：
+\begin{align*}
+  I''
+  &\ge c\, I^p (1+t)^{-3(p-1)} \\
+  &\ge C\, I^{1+\eps} (1+t)^{(4-p)(p-1-\eps)} (1+t)^{-3(p-1)} \\
+  &= C\, I^{1+\eps} (1+t)^{-\mu}, \qquad \mu = (p-1)^2 + \eps(4-p).
+\end{align*}
+由 $1 < p < 1+\sqrt{2}$ 知，我们让 $\eps$ 充分小，满足 $0 < \mu < 2$ 即可。这么做是因为 $\mu = 2$ 恰是一个导出矛盾的“临界值”。
+
+$I' > 0$，故
+\[
+  \underbrace{I'' I'}_{=\,\frac{1}{2}\bigl((I')^2\bigr)'}
+  \ge C\, I' I^{1+\eps} (1+t)^{-\mu}.
+\]
+其中
+\begin{align*}
+  I' I^{1+\eps} (1+t)^{-\mu}
+  &= \bigl(I \cdot I^{1+\eps} (1+t)^{-\mu}\bigr)'
+     - (1+\eps) I^{1+\eps} I' (1+t)^{-\mu}
+     - I^{2+\eps}(-\mu)(1+t)^{-\mu-1} \\
+  \implies I' I^{1+\eps} (1+t)^{-\mu}
+  &\gtrsim \bigl(I^{2+\eps}(1+t)^{-\mu}\bigr)'
+     + \underbrace{I^{2+\eps}(1+t)^{-\mu-1}\cdot \mu}_{\text{这项又}\,\ge\, 0}.
+\end{align*}
+从而
+\begin{align*}
+  \bigl((I')^2\bigr)' &\gtrsim \bigl(I^{2+\eps}(1+t)^{-\mu}\bigr)' \\
+  \implies (I')^2(t) &\ge (I')^2(0) + c\bigl(I^{2+\eps}(1+t)^{-\mu} - I^{2+\eps}(0)\bigr).
+\end{align*}
+但\,\pdecircled{2}\,表明，当 $t$ 充分大时（由 $I \gtrsim (1+t)^{4-p}$），上式又满足\footnote{由 $I(t) \gtrsim (1+t)^{4-p}$ 及 $(2+\eps)(4-p)-\mu = 2(4-p)-(p-1)^2 > 0$ 知，存在 $t_0$ 使 $\forall\, t \ge t_0$ 有 $I^{2+\eps}(t)(1+t)^{-\mu} \ge 2 I^{2+\eps}(0)$，故一方面有 $(I')^2(t) \ge \bigl(I'(0)\bigr)^2 + c\bigl(2 I^{2+\eps}(0) - I^{2+\eps}(0)\bigr)$，另一方面由 $I^{2+\eps}(t)(1+t)^{-\mu} - I^{2+\eps}(0) \ge \frac{1}{2} I^{2+\eps}(t)(1+t)^{-\mu}$ 适当缩小常数 $c > 0$ 即得下式。}
+\[
+  (I')^2(t) \ge \bigl(I'(0)\bigr)^2 + c\bigl(2 I^{2+\eps}(0) - I^{2+\eps}(0)\bigr),
+\]
+进而有
+\[
+  (I')^2(t) \ge c\, I^{2+\eps}(1+t)^{-\mu}, \qquad \forall\, t \ge t_0,\ \text{for some } t_0.
+\]
+于是
+\begin{align*}
+  \bigl(I^{-\frac{\eps}{2}}\bigr)'
+  &= -\frac{\eps}{2} I^{-\frac{\eps}{2}-1} I' \\
+  &\le -\frac{\eps c}{2} (1+t)^{-\frac{\mu}{2}},
+\end{align*}
+从而
+\[
+  0 \le I^{-\frac{\eps}{2}}(t)
+  \le I^{-\frac{\eps}{2}}(t_0)
+      - \frac{c\eps}{2} \int_{t_0}^{t} \frac{\dd s}{(1+s)^{\mu/2}}
+  \xrightarrow[\text{（因}\,\mu < 2\text{）}]{} -\infty, \qquad \text{as } t \to \infty.
+\]
+这不可能，于是方程解不存在。
+\end{proof}
+
+\end{document}

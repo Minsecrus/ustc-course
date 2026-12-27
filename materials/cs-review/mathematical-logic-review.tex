@@ -1,0 +1,216 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{数理逻辑复习整理}
+
+据童世炜《数理逻辑整理》（2015 年 6 月 18 日）节选改写。保留命题演算、一阶逻辑、形式算术与递归函数三条主线，补充演算例子及定理条件。读公式时先分清讨论的是语法推导 $\vdash$，还是语义后承 $\models$。
+
+\section*{一、从命题公理到推导}
+
+取否定与蕴涵为基本联结词。设 $A,B,C$ 为任意公式。命题系统 $L$ 采用公理模式
+\[
+\begin{aligned}
+ L1&\quad A\to(B\to A),\\
+ L2&\quad (A\to(B\to C))\to((A\to B)\to(A\to C)),\\
+ L3&\quad (\neg A\to\neg B)\to(B\to A).
+\end{aligned}
+\]
+MP 规则允许由 $A$ 和 $A\to B$ 推出 $B$。模式中字母的一次替换必须在整条公式中保持一致。
+
+\subsection*{例一　五行推出同一律}
+
+\begin{enumerate}
+\item $p\to((p\to p)\to p)$，由 $L1$ 取 $A=p,B=(p\to p)$。
+\item $(p\to((p\to p)\to p))\to((p\to(p\to p))\to(p\to p))$，由 $L2$。
+\item $(p\to(p\to p))\to(p\to p)$，对第 1、2 行用 MP。
+\item $p\to(p\to p)$，由 $L1$。
+\item $p\to p$，对第 4、3 行用 MP。
+\end{enumerate}
+
+写直接证明时，要能指出每一行的依据。若允许使用演绎定理，则从假设 $p$ 立即得到 $p$，再解除假设便可得到同一律。两种书写对“步数”的计数规则不同。
+
+\subsection*{例二　用演绎定理证明假言三段论}
+
+演绎定理给出 $\Gamma\cup\{A\}\vdash B$ 当且仅当 $\Gamma\vdash A\to B$。临时加入 $p\to q,q\to r,p$。用 MP 先得 $q$ 再得 $r$，按相反顺序解除三个假设，得到
+\[
+ \vdash(p\to q)\to((q\to r)\to(p\to r)).
+\]
+若要用反证法证 $\Gamma\vdash p$，可在 $\Gamma\cup\{\neg p\}$ 下推出某个 $q$ 和 $\neg q$，再用经典逻辑的反证律。若在 $\Gamma\cup\{p\}$ 下推出矛盾，得到的是 $\Gamma\vdash\neg p$。
+
+\subsection*{从证明的形状读出三个性质}
+
+\begin{itemize}
+\item \textbf{单调性。} 若 $\Gamma\vdash A$ 且 $\Gamma\subseteq\Delta$，同一推导也是从 $\Delta$ 出发的推导。
+\item \textbf{有限性。} 每个证明只有有限多行。即使 $\Gamma$ 无限，若 $\Gamma\vdash A$，仍存在有限 $\Gamma_0\subseteq\Gamma$ 使 $\Gamma_0\vdash A$。
+\item \textbf{不一致的后果。} 若 $\Gamma$ 同时推出 $B$ 与 $\neg B$，由经典重言式 $B\to(\neg B\to A)$ 和两次 MP 可推出任意 $A$。
+\end{itemize}
+
+\subsection*{判定后承时找什么}
+
+可靠性指 $\Gamma\vdash A$ 蕴含 $\Gamma\models A$。完全性指反向蕴含。由这两条和证明的有限性可得语义紧致性。若 $\Gamma\models A$，某个有限子集已经语义蕴含 $A$。等价地，若每个有限子集均可满足，则整个集合可满足。
+
+对有限命题前提，可检验 $\Gamma\cup\{\neg A\}$ 是否有满足指派。若有，它便反驳后承。若没有，后承成立。例如 $p\to q,q$ 无法推出 $p$，反例是 $p$ 假、$q$ 真。双重否定律则给出 $\neg\neg p$ 和 $p$ 在每个指派下等值，但它们的语法树不同，形式推导中消去双重否定仍需给出依据。
+
+\section*{二、一阶逻辑中的变元与量词}
+
+\subsection*{结构、指派和量词的作用}
+
+结构 $M$ 给出非空论域 $D$，把常元解释为域中元素，把 $n$ 元函数符号解释为从 $D^n$ 到 $D$ 的函数，把 $n$ 元关系符号解释为 $D^n$ 的子集。指派 $s$ 给每个个体变元指定一个域中元素。项求值得到元素，原子公式判断关系是否成立。
+
+写 $s[x\mapsto d]$ 表示只把 $x$ 的值改成 $d$。全称量词要求对每个 $d\in D$ 都有 $M,s[x\mapsto d]\models A$，存在量词则只要求至少有一个这样的 $d$。例如在自然数通常次序中，$\forall x\exists y\,(x<y)$ 为真，因为可按 $x$ 选 $y=x+1$。交换量词得到 $\exists y\forall x\,(x<y)$，取 $x=y$ 即见其假。
+
+若所有指派都满足 $A$，记 $M\models A$。将 $A$ 的自由变元全部用全称量词封闭得到 $\widehat A$，则 $M\models A$ 当且仅当 $M\models\widehat A$。讨论带前提的一阶逻辑时，本节沿用课程的全局后承约定，要求每个满足全部前提的结构也满足结论。
+
+\subsection*{检查两条量词公理和全称推广}
+
+命题公理模式在一阶系统 $K$ 中仍然适用，另有
+\[
+ K4\quad \forall x\,A\to A[t/x],\qquad
+ K5\quad \forall x(A\to B)\to(A\to\forall x\,B).
+\]
+$K4$ 要求 $t$ 对 $A$ 中的 $x$ 可自由代入。$K5$ 要求 $x$ 在 $A$ 中不自由出现。例如将 $y$ 代入 $\exists y\,R(x,y)$ 中的 $x$ 前，先将约束变元改为未出现过的 $z$，再代入得到 $\exists z\,R(y,z)$。
+
+全称推广规则从 $A$ 得 $\forall x\,A$。按全局后承理解，若固定结构使 $A$ 对所有指派真，推广后仍对所有指派真。若把一个临时假设 $H$ 移到蕴涵前件，则要检查推导中推广的变元是否在 $H$ 中自由出现。一个常用的充分条件是所有推广变元均不在 $H$ 中自由出现。特别地，若 $H$ 是句子，该条件自动成立。
+
+\textbf{为什么需要条件？} 从假设 $P(x)$ 作全称推广可以得到 $\forall xP(x)$。若不加限制地解除该假设，就会断言 $\vdash P(x)\to\forall xP(x)$。取论域 $\{0,1\}$ 且 $P$ 只在 $0$ 处成立，指派 $x=0$ 就推翻了这个断言。
+
+\subsection*{量词变换与可判定性}
+
+经典逻辑中 $\neg\forall x\,A$ 等值于 $\exists x\,\neg A$，$\neg\exists x\,A$ 等值于 $\forall x\,\neg A$。改名必须避免捕获其他自由变元。若已知 $\forall x(P(x)\to Q(x))$ 与 $\exists xP(x)$，在任意模型里选出满足 $P$ 的一个见证。由全称条件，该见证也满足 $Q$，因此 $\exists xQ(x)$ 为真。整个论证没有指定该见证必须是某个预先给出的常元。
+
+一阶逻辑的可靠性、完全性仍连接推导和语义。对给定的有限形式证明，可逐行检查公理与规则。对一般一阶公式，是否逻辑有效却不可判定。在通常有效给出的语言中可以枚举证明，若公式有效，最终能找到证明。公式无效时，这样的搜索可能永不停止。
+
+\section*{三、等词、形式算术与归纳}
+
+在带标准等号的一阶逻辑中，相等的对象代入同一函数得到相等的结果，代入同一关系的对应位置保持真值。若从普通二元谓词出发形式化等词，需要写出自反性及函数、关系的替换条件。公式中涉及约束变元的替换仍要避免捕获。
+
+用 $0$ 和后继 $S$ 表示数码，$\overline n=S^n(0)$。算术公理要求 $Sx\ne0$，且 $Sx=Sy$ 蕴含 $x=y$。加法与乘法按第二个参数递归，
+\[
+\begin{aligned}
+ x+0&=x,&x+S(y)&=S(x+y),\\
+ x\cdot0&=0,&x\cdot S(y)&=x\cdot y+x.
+\end{aligned}
+\]
+每个允许的公式 $A(x)$ 都给出一个归纳实例
+\[
+ \bigl(A(0)\land\forall x(A(x)\to A(Sx))\bigr)\to\forall xA(x).
+\]
+如果 $A$ 还含其他自由参数，可将该实例对这些参数全称封闭。
+
+\textbf{例。} $x+0=x$ 已由定义给出。证明另一个方向 $0+x=x$ 时，取 $A(x)$ 为此等式。基步 $0+0=0$，归纳步由 $0+x=x$ 得 $0+S(x)=S(0+x)=S(x)$。由归纳模式得到 $\forall x(0+x=x)$。这个例子说明递归方程对两个参数的处理并不对称。
+
+\section*{四、递归函数与不完全性}
+
+常零函数、后继函数和投影函数经有限次复合与原始递归生成原始递归函数。一种递归形式是
+\[
+ f(\mathbf x,0)=g(\mathbf x),\qquad
+ f(\mathbf x,n+1)=h(\mathbf x,n,f(\mathbf x,n)).
+\]
+如果给定的 $g,h$ 都是全函数，此处只需做有限轮更新。再允许无界极小化，寻找首个使条件成立的数，若搜索永不结束，就得到未定义的输入。
+
+\textbf{可表示性。} 对一个数论关系 $R$，可考察是否存在公式 $\rho$，使每组具体数码代入后，关系成立时理论能证明 $\rho$，关系不成立时能证明 $\neg\rho$。对函数还需表达给定输入的输出存在且唯一。例如后继函数可用 $y=S(x)$ 表示。逐个标准数码可证与一个统一的全称断言可证是两种要求。
+
+\textbf{第一不完全性定理。} 按常用的 Rosser 加强形式，一致、可有效公理化且包含足够初等算术的理论存在一个句子 $G$，使理论既不能证明 $G$，也不能证明 $\neg G$。直观上，数码可以编码有限公式与推导，算术因而能够表达关于证明的某些陈述。精确证明还需要对角化等步骤。
+
+\textbf{第二不完全性定理。} 对满足通常可导性条件的足够强的一致算术理论 $T$，用标准方式在 $T$ 中表达“$T$ 没有矛盾证明”得到的句子 $\mathrm{Con}(T)$，不能由 $T$ 自身证明。
+
+\textbf{自检。} 为什么这与一阶逻辑完全性相容？逻辑完全性说，所有模型中都成立的后承可以形式推出。理论完备性问的是对每个句子，理论能否决定它或它的否定。若 $G$ 独立于 $T$，由一阶逻辑完全性，$T$ 有使 $G$ 真的模型，也有使它假的模型。因此两条定理可以同时成立。
+
+\end{document}

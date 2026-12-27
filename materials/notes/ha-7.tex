@@ -1,0 +1,564 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{调和分析第 7 讲　Tomas–Stein 限制性估计}
+
+\section*{\S 7\quad Tomas--Stein 限制性估计}
+
+\subsection*{\S 7.1\quad 问题的由来与简化}
+
+问：$1 \le p \le 2$ 时，能否将一个 $L^p(\R^d)$ 中的函数 $f$ 的 Fourier 变换 $\hat{f}$ 限制在 $S^{d-1}$ 上，使之成为一个 $L^q(S^{d-1})$（$1 \le q \le \infty$）函数？
+
+由共鸣定理知，这和
+\begin{equation}
+\|\hat{f}|_{S^{d-1}}\|_{L^q(S^{d-1})} \lesssim \|f\|_{L^p(\R^d)} \tag*{\textcircled{\scriptsize 1}}
+\end{equation}
+是一样的。
+
+$p = 1$，$q = \infty$，这是显然的。但 $p = 2$，不可能。
+
+$1 < p < 2$ 时，1960s Stein 给出了一部分答案。
+
+在 \S 2 的 Sobolev 空间章节中，由 trace lemma【原件此处模糊】知：
+\begin{equation}
+\|\hat{f}|_{S^{d-1}}\|_2 \lesssim \|\langle x \rangle^\sigma f\|_2, \qquad \sigma > 1/2. \tag*{\textcircled{\scriptsize 2}}
+\end{equation}
+但\textcircled{\scriptsize 1}式是平移不变的，\textcircled{\scriptsize 2}不是。\textcircled{\scriptsize 1}在非线性 PDE 中会更加有用。
+
+在本章的证明中，我们会看到\textcircled{\scriptsize 1}的关键是曲率的存在，而 Trace lemma 并不区分平坦/弯曲。
+
+$q = 2$ 时，答案由 Tomas--Stein 限制性定理给出。
+
+\par\medskip\noindent\textbf{定理 7.1.1（Tomas--Stein）}\quad $d \ge 2$ 时，$\exists\, C_d > 0$ s.t. $\forall f \in L^p(\R^d)$，
+\[
+\|\hat{f}|_{S^{d-1}}\|_{L^2(S^{d-1})} \lesssim_d \|f\|_{L^p(\R^d)}, \qquad p \le p_d := \frac{2d+2}{d+3}.
+\]
+$p > p_d$ 必定不对。\hfill$\square$
+
+在证明之前，我们要指出：$S^{d-1}$ 可以换成任何 $\R^d$ 中的高斯曲率非 $0$ 的超曲面 $S$ 的紧子集 $S_0$。
+
+例如：$S_0 := \{(\xi', |\xi'|^2) \mid \xi' \in \R^{d-1},\, |\xi'| \le 1\}$ 是 Schr\"odinger 方程的特征曲面，它的 Gauss 曲率 $\ne 0$（是截了一部分抛物面）。
+
+$\tilde{S}_0 := \{(\xi', |\xi'|) \mid \xi' \in \R^{d-1},\, 1 \le |\xi'| \le 2\}$，有一个方向曲率为 $0$ $\Rightarrow$ Tomas--Stein 估计在 $\tilde{S}_0$ 上不成立。
+
+下面我们尝试做一些简化。
+
+$p = 1$ 时，
+\begin{align*}
+\|\hat{f}|_{S^{d-1}}\|_{L^2(S^{d-1})} &\le \|\hat{f}|_{S^{d-1}}\|_{L^\infty} |S^{d-1}|^{1/2} \\
+&\le \|f\|_{L^1(\R^d)} |S^{d-1}|^{1/2}.
+\end{align*}
+所以，只用证 $p = p_d$ 的情况，便可用 Riesz--Thorin 插值得到结论。但 $p = p_d$ 是最难证的情况，我们后面会介绍非端点 case 的简单证明。
+
+由于我们考虑的是 $L^2$ 估计，所以可以考虑利用对偶。
+
+首先，由乘法公式，我们可以得到如下结果：对 $\forall f, g \in \mathcal{S}(\R^d)$，$\forall \mu$：有限测度，成立：
+\[
+\int_{\R^d} \hat{f}(\xi) \overline{\hat{g}(\xi)} \dd\mu(\xi) = \int_{\R^d} f(x)(\overline{g} * \hat{\mu})(x) \dd x.
+\]
+
+之后，我们有如下引理：
+
+\par\medskip\noindent\textbf{引理 7.1.1}\quad 设 $\mu$ 为 $\R^d$ 上的有限测度，$d \ge 2$，则 TFAE：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\|\widehat{f\mu}\|_{L^q(\R^d)} \lesssim \|f\|_{L^2(\mu)}$，$\forall f \in \mathcal{S}(\R^d)$；
+    \item $\|\hat{g}\|_{L^2(\mu)} \lesssim \|g\|_{L^{q'}(\R^d)}$，$\forall g \in \mathcal{S}(\R^d)$；
+    \item $\|\hat{\mu} * f\|_{L^q(\R^d)} \lesssim \|f\|_{L^{q'}(\R^d)}$，$\forall f \in \mathcal{S}(\R^d)$。
+\end{enumerate}
+
+\begin{proof}[证明]
+$(1) \Rightarrow (2)$：$\forall g \in \mathcal{S}(\R^d)$，
+\begin{align*}
+\|\hat{g}\|_{L^2(\mu)} &= \sup_{\substack{f \in \mathcal{S} \\ \|f\|_{L^2(\mu)} = 1}} \left| \int_{\R^d} \hat{g}(\xi) f(\xi) \, \mu(\dd\xi) \right| \\
+&= \sup_f \left| \int_{\R^d} g(x) \widehat{f\mu}(x) \dd x \right| \\
+&\le \sup_f \|g\|_{L^{q'}} \|\widehat{f\mu}\|_{L^q} \\
+&\lesssim \sup_f \|f\|_2 \|g\|_{q'} \lesssim \|g\|_{q'}.
+\end{align*}
+$(2) \Rightarrow (1)$ 也是一样的。
+
+从而
+\begin{align*}
+\|\widehat{\hat{g}\mu}\|_{L^q(\R^d)} &\lesssim \|\hat{g}\|_{L^2(\mu)} \\
+&\lesssim \|g\|_{L^{q'}(\R^d)}, \qquad \forall g \in \mathcal{S}(\R^d).
+\end{align*}
+而由 $\widehat{\hat{g}\mu} = g * \hat{\mu}$ 知：
+\begin{align*}
+\|\hat{\mu} * f\|_{L^q(\R^d)} &= \|\widehat{\hat{f}\mu}\|_{L^q(\R^d)} \\
+&\lesssim \|\hat{f}\|_{L^2(\mu)} \lesssim \|f\|_{L^{q'}(\R^d)}.
+\end{align*}
+$(1),(2) \Rightarrow (3)$ 得证。
+
+$(3) \Rightarrow (2)$：只需注意：
+\begin{align*}
+\int g(x)(\hat{\mu} * f)(x) \dd x &= \int g(x)(\mu \check{f})^{\wedge}(x) \dd x \\
+&= \int \hat{g}(\xi)\check{f}(\xi) \, \mu(\dd\xi).
+\end{align*}
+且 $|\mathrm{RHS}| \lesssim \|g\|_{L^{q'}} \|f\|_{q'}$。
+
+令 $f(x) = g(-x)$，就有 $\|\hat{g}\|_{L^2(\mu)} \lesssim \|g\|_{L^{q'}(\R^d)}^2$\footnote{原件此处写作 $f(x)=g(-x)$ 且左侧未写平方；严格而言取 $f(x)=\overline{g(-x)}$ 可得 $\|\hat{g}\|_{L^2(\mu)}^2 \lesssim \|g\|_{L^{q'}(\R^d)}^2$。}。
+\end{proof}
+
+取 $\mu = \sigma_{S^{d-1}}$，就有
+
+\par\medskip\noindent\textbf{推论 7.1.1}\quad TFAE：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\|\hat{f}|_{S^{d-1}}\|_{L^2(\sigma)} \lesssim \|f\|_{L^{q'}(\R^d)}$，for $q' = \dfrac{2d+2}{d+3}$，$\forall f \in \mathcal{S}(\R^d)$；
+    \item $\|\widehat{g\sigma_{S^{d-1}}}\|_{L^q(\R^d)} \lesssim \|g\|_{L^2(\sigma)}$，for $q = \dfrac{2d+2}{d-1}$，$g \in \mathcal{S}(\R^d)$；
+    \item 由 $(1),(2)$：$f \in \mathcal{S}(\R^d)$，$q = \dfrac{2d+2}{d-1}$
+    \[
+    \Rightarrow \|f * \widehat{\sigma_{S^{d-1}}}\|_{L^q(\R^d)} \lesssim \|f\|_{L^{q'}(\R^d)}.
+    \]
+\end{enumerate}
+
+\par\medskip\noindent\textbf{注：}\quad 实际上：
+\begin{align*}
+&\|\hat{f}|_{S^{d-1}}\|_{L^p(\sigma)} \lesssim \|f\|_{L^{q'}(\R^d)}, \qquad \forall f \in \mathcal{S} \\
+\Longleftrightarrow\quad &\forall g \in \mathcal{S}, \quad \|\widehat{g\sigma_{S^{d-1}}}\|_{L^q(\R^d)} \lesssim \|g\|_{L^{p'}(\sigma)}.
+\end{align*}
+\hfill$\square$
+
+\subsection*{\S 7.2\quad Tomas--Stein 非端点情形}
+
+本节证明 $p < p_d = \dfrac{2d+2}{d+3}$ 时的情况。
+
+设 $\psi$ 为 Littlewood--Paley bump，支于 $\left\{\dfrac{1}{2} \le |\xi| \le 2\right\}$，则 $\forall x \ne 0$，$\sum_j \psi\!\left(\dfrac{x}{2^j}\right) = 1$。
+\[
+\varphi(x) := 1 - \sum_{j \ge 0} \psi\!\left(\frac{x}{2^j}\right) \in C_0^\infty(\R^d).
+\]
+
+由推论 7.1.1 知，只用证
+\[
+\|f * \widehat{\sigma_{S^{d-1}}}\|_{L^{p'}} \lesssim \|f\|_{L^p(\R^d)}, \qquad \forall f \in \mathcal{S}(\R^d).
+\]
+由 Young 不等式：
+\[
+\|f * (\varphi \widehat{\sigma_{S^{d-1}}})\|_{L^{p'}(\R^d)} \le \|f\|_{L^p(\R^d)} \|\varphi \widehat{\sigma_{S^{d-1}}}\|_{L^r},
+\]
+其中 $1 + \dfrac{1}{p'} = \dfrac{1}{r} + \dfrac{1}{p} \Rightarrow \dfrac{2}{p'} = \dfrac{1}{r}$。
+
+所以，只用求 $\psi_j$ 对应积分核 $K_j(x) = \psi\!\left(\dfrac{x}{2^j}\right)\widehat{\sigma_{S^{d-1}}}(x)$ 的估计。
+
+具体而言，我们要证：
+\[
+\|f * K_j\|_{L^{p'}(\R^d)} \lesssim 2^{-j\eps} \|f\|_{L^p(\R^d)}, \qquad \forall f \in \mathcal{S}(\R^d),\; \forall j \ge 0,\; \text{for some small } \eps > 0.
+\]
+之后，对 $j$ 求和即可。
+
+为此，我们只用证 $L^2 \to L^2$，$L^1 \to L^\infty$ 估计，之后插值即可。
+
+\begin{itemize}
+    \item $L^2 \to L^2$ 估计\footnote{原件第一行写作等号，严格而言由 Plancherel 定理应为 $\|f * K_j\|_{L^2} = \|\hat{f}\widehat{K_j}\|_{L^2} \le \|\hat{f}\|_{L^2}\|\widehat{K_j}\|_{L^\infty}$。}：
+    \begin{align*}
+    \|f * K_j\|_{L^2} &= \|\hat{f}\|_{L^2} \|\widehat{K_j}\|_{L^\infty} \\
+    &= \|f\|_{L^2} \|2^{jd} \hat{\psi}(2^j \cdot) * \sigma_{S^{d-1}}\|_{L^\infty} \\
+    &\lesssim \|f\|_{L^2} \, 2^{jd} 2^{-j(d-1)} \\
+    &= 2^j \|f\|_{L^2}.
+    \end{align*}
+\end{itemize}
+
+又：
+\begin{align*}
+\|f * K_j\|_{L^\infty} &\le \|f\|_{L^1} \|K_j\|_{L^\infty} \\
+&\lesssim 2^{-j\frac{d-1}{2}} \|f\|_1.
+\end{align*}
+
+故插值得：
+\[
+\|f * K_j\|_{p'} \lesssim 2^{-j\theta \frac{d-1}{2} + j(1-\theta)} \|f\|_p,
+\]
+\[
+\frac{1}{p'} = \frac{\theta}{\infty} + \frac{1-\theta}{2} = \frac{1-\theta}{2}.
+\]
+\begin{align*}
+\Longleftrightarrow\quad &\frac{d-1}{2}\theta - (1-\theta) = \frac{d+1}{2}\theta - 1 > 0 \\
+\Longleftrightarrow\quad &(d+1) \cdot \left(\frac{1}{2} - \frac{1}{p'}\right) - 1 > 0 \\
+\Longleftrightarrow\quad &p' > \frac{2d+2}{d-1} \\
+\Longleftrightarrow\quad &p < \frac{2d+2}{d+3} = p_d.\footnotemark
+\end{align*}
+\footnotetext{原件末行笔误写作 $p_d < \frac{2d+2}{d+3} = p_d$，此处已修正为 $p < \frac{2d+2}{d+3} = p_d$。}
+\hfill$\square$
+
+\subsection*{\S 7.3\quad 端点估计与 Knapp 反例}
+
+在 \S 7.2 非端点估计证明中，若将 $p$ 设为 $p_d$，则求和会发散。那么，我们可以考虑“先求和，后插值”。
+
+具体而言：\underline{Recall}：Riesz--Thorin 插值定理的证明基于三线引理，其核心 idea 搬到现在是对 $T_j : f \mapsto f * K_j$，以某种权重求和：i.e. $T_z := \sum_{j \ge 0} w_j(z) T_j$。$T_z$ 在 $0 \le \operatorname{Re} z \le 1$ 中收敛到一个算子值的解析函数，且：
+\begin{align*}
+&T_z : L^1 \to L^\infty \qquad \text{for } \operatorname{Re} z = 1, \\
+&T_z : L^2 \to L^2 \qquad \text{for } \operatorname{Re} z = 0, \\
+\Rightarrow\quad &T_\theta : L^p \to L^{p'} \qquad \text{for } \frac{1}{p'} = \frac{1-\theta}{2},\quad 0 \le \theta \le 1.
+\end{align*}
+
+所以，$w_j(z)$ 的选择一定要慎重，使得 $T_\theta$ 在某个 $\theta$ 处，正好是“与 $\widehat{\sigma_{S^{d-1}}}$ 卷积”。
+
+\par\medskip\noindent\textbf{复插值证明法：}
+
+考虑超曲面 $\xi_d = h(\xi')$，非零曲率，$\xi' \in \R^{d-1}$。
+
+定义：
+\[
+M_z(\xi) = \frac{1}{\Gamma(z)} (\xi_d - h(\xi'))_+^{z-1} \chi_1(\xi') \chi_2(\xi_d - h(\xi')),
+\]
+其中 $\chi_1 \in C_0^\infty(\R^{d-1})$，$\chi_2 \in C_0^\infty(\R)$ 是光滑的截断函数，$\operatorname{Re} z > 0$。
+
+我们证明，$(*)$：$T_z f := (M_z \hat{f})^{\vee}$ 可以由向 $\operatorname{Re} z \le 0$ 作全纯开拓的方式定义。
+
+主要的估计是：
+\begin{align}
+\|T_z\|_{2 \to 2} &\le B(z) \qquad \text{for } \operatorname{Re} z = 1, \tag*{\textcircled{\scriptsize 1}} \\*
+\|T_z\|_{1 \to \infty} &\le A(z) \qquad \text{for } \operatorname{Re} z = -\frac{d-1}{2}. \tag*{\textcircled{\scriptsize 2}}
+\end{align}
+$A(z), B(z)$ 在 $|\operatorname{Im} z| \to \infty$ 时增长比 $\e^{c|z|^2}$ 快\footnote{原件此处写作“快”，实为笔误，Stein 复插值定理要求允许增长条件（不比 $\e^{c|z|^2}$ 快，即慢于双指数增长），下文亦给出了上界 $|M_z(\xi)| \le C\e^{cy^2}$。}。
+
+我们将会看见，$(\xi_d - h(\xi'))_+^{z-1}$ 在 $z = 0$ 处的奇性会与 $\dfrac{1}{\Gamma(z)}$ 的 $z = 0$ 处零点抵消，
+\begin{equation}
+\Rightarrow M_0(\xi) = \chi_1(\xi') \delta_0(\xi_d - h(\xi')) \qquad \text{（后面会证）} \tag*{\textcircled{\scriptsize 3}}
+\end{equation}
+这说明 $M_0(\xi) \approx$ 曲面测度。
+
+再用 Stein 复插值，知：$f \mapsto \widehat{M_0} * f$ 是 $L^p \to L^{p'}$ 有界的。由之前一节计算知，$\dfrac{1}{p'} = \dfrac{d-1}{2d+2} \Rightarrow p = p_d$。
+
+因此，现在待证的只有 \textcircled{\scriptsize 1}、\textcircled{\scriptsize 2}、\textcircled{\scriptsize 3}。
+
+首先：\underline{Recall}：$\Gamma(z)^{-1}$ 是整函数，有一阶零点 $z = 0, -1, -2, \dots$
+\[
+\frac{1}{\Gamma(z)} = z \e^{\gamma z} \prod_{\nu=1}^{\infty} \left(1 + \frac{z}{\nu}\right) \e^{-z/\nu}, \qquad \forall z = x + \ii y,\quad \frac{1}{\Gamma(z)} \text{ converge.}
+\]
+\begin{align*}
+\therefore \left|\frac{1}{\Gamma(z)}\right|^2 &\le |z|^2 \e^{2\gamma x} \prod_{\nu=1}^{\infty} \left(\left(1 + \frac{x}{\nu}\right)^2 + \left(\frac{y}{\nu}\right)^2\right) \e^{-2x/\nu} \\
+&\le |z|^2 \e^{2\gamma x} \prod_{\nu=1}^{\infty} \left(\e^{\frac{|z|^2}{\nu^2} + \frac{2x}{\nu} - \frac{2x}{\nu}}\right) \\
+&= |z|^2 \e^{2\gamma x} \e^{\pi^2 |z|^2 / 6}.
+\end{align*}
+
+特别，$\operatorname{Re} z = 1$ 时，$\forall \xi \in \R^d$，
+\begin{align*}
+|M_z(\xi)| &\le (1 + y^2) \e^{2\gamma} \e^{\frac{\pi^2}{6}(1 + y^2)} \chi_1(\xi') \chi_2(\xi_d - h(\xi')) \\
+&\le C \e^{c y^2}.
+\end{align*}
+
+从而\textcircled{\footnotesize 1}得证。实际上 optimal 的界是 $|y|^{1/2}\e^{\pi |y|/2}$ as $|y| \to \infty$。
+
+再证\textcircled{\footnotesize 3}。设 $\varphi \in \mathcal{S}(\R^d)$，则 $\forall \operatorname{Re} z > 0$，
+\begin{align}
+\int_{\R^d} M_z(\xi)\varphi(\xi)\dd\xi
+&\overset{t=\xi_d - h(\xi')}{=}
+\frac{1}{\Gamma(z)} \int_{\R^{d-1}} \int_0^\infty \chi_2(t)\varphi\bigl(\xi', t + h(\xi')\bigr) t^{z-1}\dd t\,\chi_1(\xi')\dd\xi' \nonumber\\
+&\underset{\text{分部积分}}{\overset{t^{z-1}=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{t^z}{z}\right)}{=}}
+-\frac{1}{z\Gamma(z)} \int_{\R^{d-1}} \int_0^\infty \partial_t\Bigl(\chi_2(t)\varphi\bigl(\xi', t + h(\xi')\bigr)\Bigr) t^z\dd t\,\chi_1(\xi')\dd\xi'. \tag{$\#$}
+\end{align}
+右边在 $\operatorname{Re} z > -1$ 时良定。
+
+在 $z = 0$ 时，由于 $z\Gamma(z) = 1$ at $z = 0$，
+\[
+\implies \int_{\R^d} M_0(\xi)\varphi(\xi)\dd\xi
+= \int_{\R^{d-1}} \chi_2(0)\varphi\bigl(\xi', h(\xi')\bigr)\chi_1(\xi')\dd\xi'.
+\]
+$\implies M_z$ 在 $z = 0$ 处的全纯开拓取值的确如\textcircled{\footnotesize 3}所示。
+
+易见 $M_0 \approx \sigma_S$，$S = \{(\xi', h(\xi')) \mid \xi' \in \R^{d-1}\}$。这正是我们想要的 $(\widehat{\sigma_S} * f)$。
+
+注意到，$(\#)$ 是对 $\operatorname{Re} z > -1$ 的全纯开拓。不断地分部积分，有（$M_z$ 全纯）：
+\begin{align*}
+\int_{\R^d} M_z(\xi)\varphi(\xi)\dd\xi
+&= \frac{(-1)^k}{z(z+1)\cdots(z+k-1)\Gamma(z)} \int_{\R^{d-1}} \chi_1(\xi') \\
+&\qquad \cdot \int_0^\infty t^{z+k-1} \partial_t^k\Bigl(\chi_2(t)\varphi\bigl(\xi', t + h(\xi')\bigr)\Bigr)\dd t\dd\xi', \qquad \operatorname{Re} z > -k.
+\end{align*}
+
+最后还差\textcircled{\footnotesize 2}的证明，i.e. $\operatorname{Re} z = -\dfrac{d-1}{2}$ 时，
+\[
+\|T_z\|_{1 \to \infty} \le A(z).
+\]
+记：$T_z f = \check{M}_z * f$（注意 $+$、$-$ 号！）。
+\begin{align*}
+\|T_z f\|_{L^\infty} &= \|\check{M}_z * f\|_{L^\infty} \\
+&\le \|\check{M}_z\|_{L^\infty} \|f\|_{L^1} \\
+&= \|\widehat{M}_z\|_{L^\infty} \|f\|_{L^1}.
+\end{align*}
+因此，需估计的是 $\|\widehat{M}_z\|_{L^\infty}$。
+
+\textbf{Claim：}设 $N \in \Z_+$，$N > \operatorname{Re} z + 1 > 0$，则
+\[
+\left| \int_0^\infty \e^{-2\pi\ii t\tau} t^z \chi_2(t)\dd t \right|
+\lesssim_N \frac{(1 + |z|)^N}{1 + \operatorname{Re} z}(1 + |\tau|)^{-\operatorname{Re} z - 1}.
+\]
+
+先假设 Claim 成立，下面来计算 $\widehat{M}_z(x)$。
+
+设 $k \in \Z^+$，$\operatorname{Re} z > -k$，则
+\begin{align*}
+\widehat{M}_z(x)
+&= \int \e^{-2\pi\ii x\cdot\xi} \frac{1}{\Gamma(z)}
+\underbrace{\bigl(\xi_d - h(\xi')\bigr)_+^{z-1}}_{\text{令 } t = \xi_d - h(\xi')}
+\chi_1(\xi')\chi_2\bigl(\xi_d - h(\xi')\bigr)\dd\xi'\dd\xi_d \\
+&= \frac{1}{\Gamma(z)} \int_0^\infty \e^{-2\pi\ii x_d t} t^{z-1}\chi_2(t)\dd t
+\int_{\R^{d-1}} \e^{-2\pi\ii(x'\cdot\xi' + x_d h(\xi'))}\chi_1(\xi')\dd\xi' \\
+&\underset{\text{分部 } k \text{ 次}}{\overset{\text{第 1 个积分}}{=}}
+\frac{(-1)^k}{\Gamma(z)\,z(z+1)\cdots(z+k-1)}
+\int_0^\infty \bigl(\e^{-2\pi\ii x_d t}\chi_2(t)\bigr)^{(k)} t^{z+k-1}\dd t \\
+&\qquad \cdot \int_{\R^{d-1}} \e^{-2\pi\ii(x'\cdot\xi' + x_d h(\xi'))}\chi_1(\xi')\dd\xi',
+\qquad \forall \operatorname{Re} z > -k.
+\end{align*}
+
+现设 $\operatorname{Re} z = -\dfrac{d-1}{2}$，取 $k$ s.t. $1 - k \le \operatorname{Re} z < 2 - k$。这样在 Claim 中，用 $z + k - 1$ 替换 $z$，令 $N = 2$，对 $\widehat{M}_z(x)$ 中第一项积分有估计：
+\[
+\left| \int_0^\infty \bigl(\e^{-2\pi\ii x_d t}\chi_2(t)\bigr)^{(k)} t^{z+k-1}\dd t \right|
+\lesssim_k \frac{(1 + |z|)^2}{k + \operatorname{Re} z}(1 + |x_d|)^{-\operatorname{Re} z}.
+\]
+
+第 2 项，用震荡积分固相法知，
+\[
+\left| \int_{\R^{d-1}} \e^{-2\pi\ii(x'\cdot\xi' + h(\xi')x_d)} \chi_1(\xi')\dd\xi' \right|
+\lesssim (1 + |x_d|)^{-\frac{d-1}{2}}.
+\]
+要注意，以上二式中，$|x_d|$ 的增长被抵消。
+
+$\therefore \operatorname{Re}(z) = -\dfrac{d-1}{2}$ 时\footnote{原手稿下式分母笔误写为 $\Gamma(z)(z-1)\cdots(z-k+1)$，据上页分部积分结果应为 $\Gamma(z)\,z(z+1)\cdots(z+k-1)$。}，
+\begin{align*}
+\|\widehat{M}_z\|_\infty
+&\lesssim_d \left| \frac{1}{\Gamma(z)\,z(z+1)\cdots(z+k-1)} \right| (1 + |z|)^2 \\
+&\lesssim |z|\langle z \rangle^2 \e^{\gamma\operatorname{Re} z} \e^{\frac{\pi^2 |z|^2}{12}} \\
+&=: A(z).\tag*{\ensuremath{\square}}
+\end{align*}
+
+所以现在只差验证 Claim。这需要分两段：$t\tau \gg 1$ or $\lesssim 1$。
+\begin{itemize}
+\item \underline{$t\tau$ 小}：设 $\varphi \in C_0^\infty(\R)$，满足
+\[
+\varphi(t) = \begin{cases}
+1, & |t| \le 1, \\
+0, & |t| \ge 2.
+\end{cases}
+\]
+$0 \le \chi_2 \le 1$，有：
+\begin{align*}
+\left| \int_0^\infty \e^{-2\pi\ii t\tau} t^z \varphi(t\tau)\chi_2(t)\dd t \right|
+&\le \int_0^\infty t^{\operatorname{Re} z} \varphi(t|\tau|)\dd t \\
+&\le |\tau|^{-\operatorname{Re} z - 1} \int_0^2 t^{\operatorname{Re} z}\dd t \\
+&\lesssim \frac{(1 + |\tau|)^{-\operatorname{Re} z - 1}}{\operatorname{Re} z + 1}.
+\end{align*}
+
+\item $t\tau$ 大：
+\begin{align*}
+\left| \int_0^\infty \e^{-2\pi\ii t\tau} t^z \bigl(1 - \varphi(t\tau)\bigr)\chi_2(t)\dd t \right|
+&\lesssim |\tau|^{-N} \int_0^\infty \left| \partial_t^N\Bigl(t^z\bigl(1 - \varphi(t\tau)\bigr)\chi_2(t)\Bigr) \right|\dd t \\
+&\lesssim_N |\tau|^{-N}|z(z-1)\cdots(z-N+1)| \int_{\frac{1}{|\tau|}}^\infty t^{\operatorname{Re} z - N}\dd t \\
+&\quad + |\tau|^{-N}|\tau|^N |\tau|^{-\operatorname{Re} z - 1} \\
+&\quad + |\tau|^{-N} \int_0^1 t^{\operatorname{Re} z}|\chi_2^{(N)}(t)|\dd t \\
+&\lesssim_N \bigl(|z(z-1)\cdots(z-N+1)| + 1\bigr)|\tau|^{-\operatorname{Re} z - 1} + |\tau|^{-N}.
+\end{align*}
+\end{itemize}
+由于 $\operatorname{Re} z < N - 1$，知 Claim $\checkmark$。\hfill$\square$
+
+\medskip
+后面我们会用 HLS 不等式大大简化这个利用复插值的证明。
+
+现在来看 Knapp 构造的一个例子，表明 $p_d = \dfrac{2d+2}{d+3}$ 是 optimal 的\footnote{原手稿此处将 $p_d$ 笔误写为 $\frac{2d+3}{d+1}$。}。利用 Cor 7.1.1 (2) 知这等价于证明\footnote{原手稿下式右端略似 $\|g\|_{L^1(\sigma)}$，结合上下文及后文 $\|g\|_{L^2}$ 估计应为 $\|g\|_{L^2(\sigma)}$。}
+\[
+\|\widehat{g\sigma_{S^{d-1}}}\|_{L^q(\R^d)} \lesssim \|g\|_{L^2(\sigma)},
+\qquad q = \frac{2d+2}{d-1}\text{ 是 optimal 的}.
+\]
+
+Fix $\delta > 0$，设 $g \in \mathcal{S}$，$g = 1$ on $B\bigl(e_d = (0,\dots,0,1), \sqrt{\delta}\bigr)$，$g \ge 0$，$\operatorname{spt} g \subset B(e_d, 2\sqrt{\delta})$。则
+\begin{align*}
+|\widehat{g\sigma}(\xi)|
+&= \left| \int \e^{-2\pi\ii\left(x'\cdot\xi' + \xi_d(\sqrt{1-|x'|^2} - 1)\right)}
+\frac{g\bigl(x', \sqrt{1-|x'|^2}\bigr)}{\sqrt{1-|x'|^2}}\dd x' \right| \\
+&\ge \left| \int \cos\Bigl(2\pi\bigl(x'\cdot\xi' + \xi_d(\sqrt{1-|x'|^2} - 1)\bigr)\Bigr)
+\underbrace{g\bigl(x', \sqrt{1-|x'|^2}\bigr)\frac{\dd x'}{\sqrt{1-|x'|^2}}}_{\ge 0\text{（正）}} \right|.
+\end{align*}
+要注意，此时 $x'$ 很小（$|x'| \le 2\sqrt{\delta}$）。设 $|\xi'| \le \dfrac{(\sqrt{\delta})^{-1}}{100}$，$|\xi_d| \le \dfrac{1}{100\delta}$，则
+\[
+\bigl|x'\cdot\xi' + \xi_d(\sqrt{1-|x'|^2} - 1)\bigr|
+\le \sqrt{\delta}\cdot\frac{1}{100\sqrt{\delta}} + \frac{\delta^{-1}}{100}(\sqrt{\delta})^2
+\le \frac{1}{50}.
+\]
+$\therefore \text{上式} \ge \cos\dfrac{\pi}{4}\int g\dd\sigma \gtrsim \delta^{\frac{d-1}{2}}$。
+
+$\widehat{g\sigma}(\xi)$ 的支集大约是一个 $\delta^{-\frac{1}{2}} \times \cdots \times \delta^{-\frac{1}{2}} \times \delta^{-1}$ 的长方体。所以
+\begin{align*}
+\|\widehat{g\sigma_{S^{d-1}}}\|_{L^q}
+&\gtrsim \delta^{\frac{d-1}{2}} \bigl(\delta^{-\frac{d-1}{2}}\delta^{-1}\bigr)^{\frac{1}{q}} \\
+&= \delta^{\frac{d-1}{2} - \frac{d+1}{2q}}.
+\end{align*}
+又 $\|g\|_{L^2} \lesssim \delta^{\frac{d-1}{4}}$，所以
+\[
+\frac{d-1}{4} \le \frac{d-1}{2} - \frac{d+1}{2q}
+\implies q \ge \frac{2d+2}{d-1}.\tag*{\ensuremath{\square}}
+\]
+
+\medskip
+\noindent\textbf{Rmk：}我们在此对上述证明步骤解释一下（尤其关于 Fourier 支集）。可以这么想象：
+\[
+\bigl(f(\lambda\,\cdot)\bigr)^\wedge(\xi) = \lambda^{-d}\hat{f}\Bigl(\frac{\xi}{\lambda}\Bigr).
+\]
+从而若 $f$ 支集在 $|x| \lesssim \dfrac{1}{\lambda}$，则 $\hat{f}$ 支集在 $|\xi| \lesssim \lambda$。
+
+\begin{center}
+\makebox[\linewidth][c]{%
+\hfill
+\begin{tikzpicture}[>=Stealth, thick, baseline={(0,-1.78)}]
+  % Left side: spherical cap & thin horizontal box (width sqrt(delta), height delta)
+  \draw[smooth, domain=-2.0:2.0, samples=60] plot (\x, {-0.22*\x*\x});
+  \draw (-1.35, -0.40) rectangle (1.35, 0.04);
+  % Width label sqrt(delta)
+  \draw[thin, <->] (-1.35, 0.24) -- (1.35, 0.24) node[midway, above] {$\sqrt{\delta}$};
+  % Height label delta
+  \draw[thin, <->] (-1.60, -0.40) -- (-1.60, 0.04) node[midway, left] {$\delta$};
+  % Label spt g
+  \draw[thin, ->] (0, -0.95) node[below] {$\operatorname{spt} g$} -- (0, -0.18);
+
+  % Middle Fourier transform arrow
+  \draw[->] (2.35, -0.18) -- (3.85, -0.18) node[midway, above=3pt] {$\wedge$};
+
+  % Right side: dual vertical tube (width 1/sqrt(delta), height 1/delta)
+  \draw (5.40, -1.55) rectangle (5.95, 1.25);
+  % Height label 1/delta
+  \draw[thin, <->] (6.20, -1.55) -- (6.20, 1.25) node[midway, right] {$\dfrac{1}{\delta}$};
+  % Width label 1/sqrt(delta)
+  \draw[thin, <->] (5.40, -1.78) -- (5.95, -1.78) node[midway, below=2pt] {$\dfrac{1}{\sqrt{\delta}}$};
+  % Label spt \hat{g}
+  \draw[thin, ->] (4.85, -0.80) node[left] {$\operatorname{spt}\hat{g}$} -- (5.60, -0.80);
+\end{tikzpicture}%
+\hfill$\square$%
+}
+\end{center}
+
+% 原手稿此处划掉了“§7.4 TT^* 方法与 Strichartz 估计”及一行引入句。
+\medskip
+下面来看 HLS 不等式的巧证。我们要证的是
+\[
+\|f * \hat{\mu}\|_{L^{p'}(\R^d)} \lesssim_d \|f\|_{L^p(\R^d)}, \qquad \forall f \in \mathcal{S}(\R^d),
+\]
+其中，$p = p_d = \dfrac{2d+2}{d+3}$，$\mu = \psi\sigma_S$，$\psi \in C_c^\infty$，支集很小。
+
+不妨，局部曲面 $S$ 可写作 $x_d = \phi(x')$（在 $x' = 0 \in \R^{d-1}$ 附近），$\phi(0) = 0$，$\nabla\phi(0) = 0$，$\left.\operatorname{Hess}\phi(x')\right|_{x'=0} \neq 0$。
+
+令 $x = (x', t)$，则
+\[
+(f * \hat{\mu})(x) = \int_{\R^d} K(x' - y', t - s) f(y', s)\dd y'\dd s.
+\]
+$K = \hat{\mu}$。由震荡积分固相法可得
+\[
+|K(x' - y', t - s)| \lesssim \langle t - s \rangle^{-\frac{d-1}{2}}, \qquad \forall x', y' \in \R^{d-1}.
+\]
+
+因此，令 $U(t)g(x') := \int_{\R^{d-1}} K(x' - y', t) g(y')\dd y'$，$g \in \mathcal{S}(\R^{d-1})$。
+\begin{align*}
+\|U(t)g\|_{L^\infty} &\lesssim \langle t \rangle^{-\frac{d-1}{2}} \|g\|_1, \\
+\|U(t)g\|_{L^2} &\lesssim \|g\|_{L^2}, \qquad \forall t \in \R \quad \bigl(K(\hat{\cdot}, t) \in L^\infty(\R^{d-1})\text{ uniformly in } t\bigr).
+\end{align*}
+插值即有\footnote{原手稿下面第二式积分下限笔误写为 $0$，结合上页定义应对 $s \in \R$ 积分。}：
+\[
+\|U(t)g\|_{p'} \lesssim \langle t \rangle^{-\frac{d-1}{2}\left(\frac{1}{p} - \frac{1}{p'}\right)} \|g\|_p,
+\]
+\[
+\|f * \hat{\mu}\|_{L^{p'}(\R^d)}
+\lesssim \left\| \int_{-\infty}^\infty \langle t - s \rangle^{-\frac{d-1}{2}\left(\frac{1}{p} - \frac{1}{p'}\right)} \|f(s)\|_{L^p(\R^{d-1})}\dd s \right\|_{L_t^{p'}}.
+\]
+
+由 Hardy--Littlewood--Sobolev 不等式便有
+\[
+\text{上式} \lesssim \|f\|_{L^p(\R^d)}
+\]
+\[
+\left(p = p_d \implies \frac{d-1}{2}\left(\frac{1}{p} - \frac{1}{p'}\right) = \frac{d-1}{d+1}\right).\tag*{\ensuremath{\square}}
+\]
+
+\end{document}

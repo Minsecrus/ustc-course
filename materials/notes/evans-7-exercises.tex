@@ -1,0 +1,905 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 7 章习题解答　线性演化方程}
+
+\noindent{\small\textit{原作者注：这个文档比较模糊，清晰版可以在我的知乎主页上找到（知乎搜索用户名 yx3x）。我的原稿放在家里没带在身边。}}
+
+\section*{习题与解答}
+
+\subsection*{习题 7.1}
+\begin{equation*}
+\begin{cases}
+u_t - \Delta u = f & \text{in } U_T, \\[2pt]
+\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U \times [0, T], \\[6pt]
+u = g & \text{on } U \times \{t = 0\}.
+\end{cases}
+\qquad \text{至多一个光滑解。}
+\end{equation*}
+
+\begin{proof}
+设 $u_1, u_2$ 为原方程 $2$ 个光滑解，$v = u_1 - u_2$，要证 $v = 0$。
+
+$v$ 满足
+\begin{equation*}
+\begin{cases}
+v_t - \Delta v = 0 & \text{in } U_T, \\[2pt]
+\dfrac{\partial v}{\partial \nu} = 0 & \text{on } \partial U \times [0, T], \\[6pt]
+v = 0 & \text{on } U \times \{t = 0\}.
+\end{cases}
+\end{equation*}
+两边乘以 $v$，积分得
+\begin{equation*}
+\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|v(t)\|_{L^2}^2 - \int_U v \Delta v = 0.
+\end{equation*}
+\begin{equation*}
+\xRightarrow{\text{分部积分}} \frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|v(t)\|_{L^2}^2 = -\int_U |\nabla v|^2\,\mathrm{d}x \le 0.
+\end{equation*}
+又 $\|v(0)\|_{L^2}^2 = 0$，故 $\forall\, t \in (0, T]$，$\|v(t)\|_{L^2}^2 \le 0$，
+\begin{equation*}
+\implies \|v(t)\|_{L^2} = 0 \xRightarrow[\,v \in C^\infty\,]{} v = 0 \quad \text{in } [0, T]. \qedhere
+\end{equation*}
+\end{proof}
+
+\subsection*{习题 7.2}
+设 $u$ 是如下方程的光滑解：
+\begin{equation*}
+\begin{cases}
+u_t - \Delta u = 0 & \text{in } U \times (0, \infty), \\
+u = 0 & \text{on } \partial U \times [0, \infty), \\
+u = g & \text{on } U \times \{t = 0\}.
+\end{cases}
+\end{equation*}
+证明：$\|u(\cdot, t)\|_{L^2(U)} \le e^{-\lambda_1 t}\|g\|_{L^2(U)}$，其中 $\lambda_1 > 0$ 是 $-\Delta$ 的主特征值。
+
+\begin{proof}
+方程两边乘以 $u$，积分得
+\begin{equation*}
+\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|_{L^2}^2 = -\int_U |\nabla u|^2\,\mathrm{d}x.
+\end{equation*}
+又
+\begin{equation*}
+\lambda_1 = \inf_{\substack{u \in H_0^1(U) \\ u \neq 0}} \frac{\|\nabla u\|_{L^2}^2}{\|u\|_{L^2}^2},
+\end{equation*}
+故
+\begin{equation*}
+\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|u(t)\|_{L^2}^2 \le -\lambda_1 \|u(t)\|_{L^2}^2.
+\end{equation*}
+由 Gronwall 不等式，
+\begin{align*}
+\|u(t)\|_{L^2}^2 &\le e^{-2\lambda_1 t}\|u(0)\|_{L^2}^2 \\
+&= e^{-2\lambda_1 t}\|g\|_2^2. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 7.3}
+设 $u$ 为
+\begin{equation*}
+\begin{cases}
+\partial_t u + L u = 0 & \text{in } U_T, \\
+u = 0 & \text{on } \partial U \times [0, T], \\
+u = g & \text{on } U \times \{t = 0\}
+\end{cases}
+\end{equation*}
+的光滑解，其中 $L$ 为二阶椭圆算子；$v$ 为
+\begin{equation*}
+\begin{cases}
+\partial_t v - L^* v = 0 & \text{in } U_T, \\
+v = 0 & \text{on } \partial U \times [0, T], \\
+v = h & \text{on } U \times \{t = T\}
+\end{cases}
+\end{equation*}
+的光滑解。
+
+求证：$\displaystyle\int_U g(x) v(x, 0)\,\mathrm{d}x = \int_U u(x, T) h(x)\,\mathrm{d}x$.
+
+\begin{proof}
+\begin{equation*}
+\int_U \bigl(u(x, T) h(x) - g(x) v(x, 0)\bigr)\,\mathrm{d}x = \int_U \bigl(u(x, T) v(x, T) - u(x, 0) v(x, 0)\bigr)\,\mathrm{d}x.
+\end{equation*}
+显然，这是关于 $t$ 分部积分出来的边界项。
+\begin{align*}
+\text{上式} &= \int_0^T \int_U \bigl((\partial_t u)\cdot v + (\partial_t v)\cdot u\bigr)\,\mathrm{d}x\,\mathrm{d}t \\
+&\stackrel{\langle Lu, v \rangle = \langle u, L^* v \rangle}{=} \int_0^T \int_U \bigl((\partial_t u)\cdot v + Lu\cdot v - u L^* v + \partial_t v\cdot u\bigr)\,\mathrm{d}x\,\mathrm{d}t \\
+&= \int_0^T \int_U \Bigl(\underbrace{(\partial_t u + Lu)}_{=0} v + u\cdot \underbrace{(\partial_t v - L^* v)}_{=0}\Bigr)\,\mathrm{d}x\,\mathrm{d}t = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 7.4 (Galerkin Method for Poisson)}
+设 $f \in L^2(U)$，$u_m = \sum_{k=1}^m d_m^k w_k$ solves
+\begin{equation*}
+\int_U D u_m \cdot D w_k\,\mathrm{d}x = \int_U f\cdot w_k\,\mathrm{d}x, \qquad 1 \le k \le m.
+\end{equation*}
+证明：$\{u_m\}$ 存在子列，在 $H_0^1(U)$ 中弱收敛于
+\begin{equation*}
+\begin{cases}
+-\Delta u = f & \text{in } U, \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\end{equation*}
+的弱解。
+
+\begin{proof}
+\textbf{Step 1：}$\{u_m\}$ 在 $H_0^1$ 中一致有界。
+
+将 $\displaystyle\int_U D u_m \cdot D w_k\,\mathrm{d}x = \int_U f\cdot w_k\,\mathrm{d}x$ 两边乘以 $d_m^k$，对 $k$ 求和有
+\begin{equation*}
+C\|u_m\|_{H_0^1}^2 \le \|D u_m\|_{L^2}^2 = \int_U f u_m\,\mathrm{d}x \le \|f\|_2 \|u_m\|_{H_0^1} \le \varepsilon \|u_m\|_{H_0^1}^2 + C(\varepsilon)\|f\|_{L^2}^2.
+\end{equation*}
+取 $\varepsilon$ 充分小 $\implies \|u_m\|_{H_0^1} \le C\|f\|_{L^2}$。
+
+\medskip
+\textbf{Step 2：}存在子列 $u_{m_k} \rightharpoonup u$ in $H_0^1(U)$，$D u_{m_k} \rightharpoonup v$ in $L^2(U)$。
+
+问：$v \stackrel{\text{a.e.}}{=} D u$？对 $\forall\, \varphi \in C_c^\infty$：
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (A) at (0, 0) {$\displaystyle\int D u_{m_k} \cdot D\varphi$};
+  \node[anchor=west] (B) at (1.9, 1.15) {$\displaystyle\int v \cdot D\varphi$};
+  \node[anchor=west] (C) at (1.45, 0) {$= \displaystyle\int f\varphi$};
+  \node (D) at (0, -1.65) {$-\displaystyle\int u_{m_k} \cdot D^2\varphi$};
+  \node (E) at (0, -3.45) {$-\displaystyle\int u \cdot D^2\varphi$};
+  \node[anchor=west] (F) at (1.35, -3.45) {$= \displaystyle\int D u \cdot D\varphi$};
+  \draw[->] (A.north east) -- (B.west);
+  \node[rotate=90] at (0, -0.82) {$=$};
+  \draw[-{Implies}, double, double distance=1.8pt] (D.south) -- node[right=4pt] {$k \to \infty$} (E.north);
+\end{tikzpicture}
+\end{center}
+由此可得 $v = D u$ a.e.，且 $u$ 为原方程的弱解。
+\end{proof}
+
+\subsection*{习题 7.5}
+设
+\begin{equation*}
+\begin{cases}
+\mathbf{u}_k \rightharpoonup \mathbf{u} & \text{in } L^2(0, T; H_0^1(U)), \\
+\mathbf{u}_k' \rightharpoonup \mathbf{v} & \text{in } L^2(0, T; H^{-1}(U)).
+\end{cases}
+\end{equation*}
+证明：$\mathbf{u}' = \mathbf{v}$ in $L^2(0, T; H^{-1}(U))$.
+
+\begin{proof}
+我们断言：
+
+\textbf{Claim：}对任意 $\phi \in C_c^\infty(0, T)$，$w \in H_0^1(U)$，成立：
+\begin{equation*}
+\left\langle \int_0^T \phi'(t)\mathbf{u}(t)\,\mathrm{d}t, w \right\rangle = \left\langle -\int_0^T \mathbf{v}(t)\phi(t)\,\mathrm{d}t, w \right\rangle,
+\end{equation*}
+其中 $\langle \cdot, \cdot \rangle$ 代表 $H^{-1}(U), H_0^1(U)$ 中元素之间的作用（pairing）。
+
+若 Claim 获证，那么在 $H^{-1}(U)$ 中（即作为 $H_0^1(U)$ 上的连续线性泛函）成立：
+\begin{equation*}
+\int_0^T \phi'(t)\mathbf{u}(t)\,\mathrm{d}t = -\int_0^T \mathbf{v}(t)\phi(t)\,\mathrm{d}t.
+\end{equation*}
+再由时间弱导数定义知
+\begin{equation*}
+\int_0^T \phi'(t)\mathbf{u}(t)\,\mathrm{d}t = -\int_0^T \mathbf{u}'(t)\phi(t)\,\mathrm{d}t.
+\end{equation*}
+这样就有 $\mathbf{u}' = \mathbf{v}$ in $L^2(0, T; H^{-1}(U))$.
+
+Claim 的证明仍然由直接计算可得：注意到 $t \mapsto \pi(t)w \in L^2(0, T; H_0^1)$（注：原稿印作 $\pi(t)$，意为 $\phi(t)$ 或 $\phi'(t)$），那么：
+\begin{align*}
+\left\langle \int_0^T \phi'(t)\mathbf{u}(t)\,\mathrm{d}t, w \right\rangle
+&= \int_0^T \langle \phi'(t)\mathbf{u}(t), w \rangle\,\mathrm{d}t \\
+&= \int_0^T \langle \mathbf{u}(t), \phi'(t)w \rangle\,\mathrm{d}t \\
+\bigl(\mathbf{u}_k \rightharpoonup \mathbf{u} \text{ in } L^2(0, T; H_0^1(U))\bigr) \quad
+&= \lim_{k\to\infty} \int_0^T \langle \mathbf{u}_k(t), \phi'(t)w \rangle\,\mathrm{d}t \\
+&= \lim_{k\to\infty} \int_0^T \langle \mathbf{u}_k(t)\phi'(t), w \rangle\,\mathrm{d}t \\
+&= \lim_{k\to\infty} \left\langle \int_0^T \mathbf{u}_k(t)\phi'(t)\,\mathrm{d}t, w \right\rangle \\
+&= -\lim_{k\to\infty} \left\langle \int_0^T \mathbf{u}_k'(t)\phi(t)\,\mathrm{d}t, w \right\rangle \\
+&= -\lim_{k\to\infty} \int_0^T \langle \mathbf{u}_k'(t)\phi(t), w \rangle\,\mathrm{d}t \\
+\bigl(\mathbf{u}_k' \rightharpoonup \mathbf{v} \text{ in } L^2(0, T; H^{-1}(U))\bigr) \quad
+&= -\int_0^T \langle \mathbf{v}(t), \phi(t)w \rangle\,\mathrm{d}t \\
+&= \left\langle -\int_0^T \mathbf{v}(t)\phi(t)\,\mathrm{d}t, w \right\rangle. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 7.6}
+设 $H$ 是 Hilbert 空间，$u_k \rightharpoonup u$ in $L^2(0, T; H)$，$\operatorname*{ess\,sup}_{0\le t\le T} \|u_k(t)\| \le C$，$\forall\, k \in \mathbb{Z}_+$。
+
+证明：$\displaystyle\operatorname*{ess\,sup}_{0\le t\le T} \|u(t)\| \le C$。
+
+\medskip
+\noindent\textbf{【原稿前半部分：错误尝试与作者红笔批注】}
+
+先证：$\forall\, 0 \le a \le b \le T$，$v \in H$，有
+\begin{equation*}
+\text{(hint)} \qquad \int_a^b (v, u_k(t))\,\mathrm{d}t \le C\|v\|\cdot |b - a|. \quad \text{（显然）}
+\end{equation*}
+若 hint 成立，则
+\begin{equation*}
+\frac{1}{b - a}\int_a^b (v, u_k(t))\,\mathrm{d}t \le C\|v\|.
+\end{equation*}
+这样，由 Lebesgue 微分定理，对 a.e.\ $t \in [0, T]$（$t$ 是 $[a, b]$ 中点）成立：
+\begin{equation*}
+|\langle u_k(t), v \rangle| \le C\|v\|.
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[draw=red!80!black, very thick, rounded corners=8pt, fill=red!3, inner sep=8pt, text width=0.82\linewidth] (err) {
+    $k \to \infty$，由弱收敛知，$|\langle u, v \rangle| \le C\|v\|$，a.e.\ $t \in [0, T]$
+    \begin{equation*}
+    \implies \operatorname*{ess\,sup}_{0\le t\le T}\|u(t)\| \le C.
+    \end{equation*}
+    \vspace{-4pt}
+    {\small\color{red!80!black}\textbf{作者红笔标注 $\times$（由题设 $L^2(0, T; H)$ 处引红色箭头指向此框）：}此处推理有误，$L^2(0, T; H)$ 中的弱收敛不能推出几乎处处逐点弱收敛。}
+  };
+  \node[red!80!black, font=\Large\bfseries, anchor=south east] at ($(err.north east)+(-4pt, 2pt)$) {$\times$};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\noindent\rule{\linewidth}{0.6pt}
+\medskip
+
+\noindent\textbf{【原稿后半部分：正确证明】}
+
+$H$ 为 Hilbert 空间，$u_k \rightharpoonup u$ in $L^2(0, T; H)$，且 $\operatorname*{ess\,sup}_{0\le t\le T}\|u_k(t)\| \le C$，$\forall\, k \in \mathbb{Z}_+$。
+
+求证：$\displaystyle\operatorname*{ess\,sup}_{0\le t\le T}\|u(t)\| \le C$。
+
+\begin{proof}
+设 $f_{a,b}(v) = \displaystyle\int_a^b (v, u(t))\,\mathrm{d}t$。显然，$f_{a,b} \in L^2(0, T; H)$。
+
+故
+\begin{equation*}
+\lim_{k\to\infty} f_{a,b}(u_k) = f_{a,b}(u) = \int_a^b (u(t), u(t))\,\mathrm{d}t.
+\end{equation*}
+而
+\begin{align*}
+f_{a,b}(u_k) &= \int_a^b (u_k(t), u(t))\,\mathrm{d}t \\
+&\le C\int_a^b \|u(t)\|_H\,\mathrm{d}t \\
+&\le C\sqrt{b - a}\,\bigl\|\|u(t)\|_H\bigr\|_{L^2_t(a, b)}.
+\end{align*}
+于是
+\begin{align*}
+\xRightarrow{k\to\infty} \quad & \int_a^b \|u(t)\|_H^2\,\mathrm{d}t \le C^2(b - a), \qquad \forall\, a, b \in [0, T] \\
+\xRightarrow[\substack{\text{除以 } b-a\text{，令 } b\to a\\ \text{用 Lebesgue 微分定理即可}}]{} \quad & \|u(t)\|_H \le C \qquad \text{a.e. } t \in [0, T]. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 7.7}
+设 $u$ 是光滑解：
+\begin{equation*}
+\begin{cases}
+u_t - \Delta u + c u = 0 & \text{in } U \times (0, \infty), \\
+u = 0 & \text{on } \partial U \times [0, \infty), \\
+u = g & \text{on } U \times \{t = 0\},
+\end{cases}
+\end{equation*}
+且函数 $c$ 满足 $c \ge \gamma > 0$。证明：$|u(x, t)| \le C e^{-\gamma t}$。
+
+\begin{proof}
+设 $v = e^{\gamma t} u$，则
+\begin{align*}
+\partial_t v - \Delta v + c v &= \gamma e^{\gamma t} u + e^{\gamma t} u_t - e^{\gamma t}\Delta u + c e^{\gamma t} u \\
+&= \gamma v + \bigl(\underbrace{(\partial_t - \Delta + c)u}_{=0}\bigr) e^{\gamma t} \\
+&= \gamma v.
+\end{align*}
+故
+\begin{equation*}
+\begin{cases}
+\partial_t v - \Delta v + \underbrace{(c - \gamma)}_{\ge 0} v = 0 & \text{in } U \times (0, \infty), \\
+v = 0 & \text{on } \partial U \times [0, \infty), \\
+v = g & \text{on } U \times \{t = 0\}.
+\end{cases}
+\end{equation*}
+由弱极大值原理，对 $\forall\, (x, t) \in U_T$，
+\begin{align*}
+|v(x, t)| = e^{\gamma t}|u(x, t)| &\le \sup_{\Gamma_T} |v(x, t)| \\
+&= \sup_{x \in U} |g(x)|.
+\end{align*}
+从而 $|u(x, t)| \le e^{-\gamma t}\|g\|_{L^\infty}$。
+\end{proof}
+
+\subsection*{习题 7.8}
+若 $u$ 是 7 中方程的光滑解，$g \ge 0$，$c$ 有界但不一定非负，证明 $u \ge 0$。
+
+\begin{proof}
+令 $v = e^{-(\|c\|_{L^\infty} + 1)t} u$。同 7 可得
+\begin{equation*}
+\begin{cases}
+\partial_t v - \Delta v + \bigl(c + \|c\|_{L^\infty} + 1\bigr) v = 0 & \text{in } U \times (0, \infty), \\
+v = 0 & \text{on } \partial U \times [0, \infty), \\
+v = g & \text{on } U \times \{t = 0\}.
+\end{cases}
+\end{equation*}
+由弱极大值原理，
+\begin{equation*}
+\min_{\overline{U}_T} v \ge -\max_{\Gamma_T} u^- = -\max_U g^-.
+\end{equation*}
+由 $g \ge 0 \implies g^- \equiv 0 \implies \displaystyle\min_{\overline{U}_T} v \ge 0 \implies \min_{\overline{U}_T} u \ge 0$。
+\end{proof}
+
+\subsection*{习题 7.9}
+证明 7.1.3 中的 (54)，7.2.3 中的 (59)。
+
+\medskip
+\noindent\textbf{Proof：}
+
+(54) 是什么？$\forall\, u \in H^2(U) \cap H_0^1(U)$，成立：
+\begin{equation*}
+\beta \|u\|_{H^2}^2 \le (L u, -\Delta u) + \gamma \|u\|_{L^2(U)}^2 \qquad (\exists\, \beta > 0,\, \gamma > 0).
+\end{equation*}
+实际用上的只是对 Galerkin 逼近序列用此不等式。
+
+在此，为了方便，我们设 $L u = -\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u)$，且
+\begin{equation*}
+u \in C^\infty, \qquad u|_{\partial U} = 0, \qquad \underline{\Delta u|_{\partial U} = 0}\quad \text{（在实际构造中 $\Delta u_m = 0$ on $\partial U$）}.
+\end{equation*}
+要证：
+\begin{equation*}
+-\int_U \sum_{i,j} a^{ij}\partial_i u\,\partial_j(\Delta u)\,\mathrm{d}x \ge \frac{\theta}{2}\int_U |D^2 u|^2\,\mathrm{d}x - C\int_U |u|^2\,\mathrm{d}x.
+\end{equation*}
+
+\textbf{\textcircled{\scriptsize 1} \underline{出现三阶导}，希望分部积分。}
+
+分部积分可得：
+\begin{align*}
+-\sum_{i,j}\int_U a^{ij}\partial_i u\,\partial_j(\Delta u)
+&= -\sum_{i,j}\int_U a^{ij}\partial_i u\,\nabla\cdot(\nabla \partial_j u)\,\mathrm{d}x \\
+&= \sum_{i,j}\int_U \nabla(a^{ij}\partial_i u)\cdot (\partial_j \nabla u)\,\mathrm{d}x - \sum_{i,j}\int_{\partial U} a^{ij}\partial_i u\cdot (\partial_j \nabla u)\cdot \vec{n}\,\mathrm{d}S \\
+&= \sum_{i,j,k}\left(\int_U a^{ij}\partial_{ik}u\,\partial_{jk}u\,\mathrm{d}x + \int_U \partial_k a^{ij}\,\partial_i u\,\partial_{jk}u\,\mathrm{d}x\right) - I,
+\end{align*}
+其中
+\begin{equation*}
+I := \sum_{i,j,k}\int_{\partial U} a^{ij}\partial_i u\,\underbrace{\partial_{jk}u\cdot \cos(\vec{n}, e_k)}_{=\,\dfrac{\partial(\partial_j u)}{\partial \vec{n}}}\,\mathrm{d}S.
+\end{equation*}
+
+\medskip
+\noindent\textbf{希望对 $I$ 有何控制？}
+
+问题：
+\begin{itemize}
+  \item 计算出 $u$ 的所有二阶导数（along $\partial U$）。
+  \item 如何处理 $\dfrac{\partial u}{\partial x_n}$（边界上的法向导数）？
+\end{itemize}
+
+手段：边界拉直（or 带边流形定义），写成局部坐标。
+\begin{itemize}
+  \item 直接计算，先求 $\partial_{nn} u$，再求 $\partial_\alpha \partial_n u$，再求 $\partial_\alpha \partial_\beta u$。
+\end{itemize}
+
+希望的结果：
+\begin{align*}
+|I| &\lesssim \varepsilon \int_U |D^2 u|^2 + C_\varepsilon \int_U |u|^2\,\mathrm{d}x \\
+&\xLongleftarrow[\text{Young}]{\text{分部}} |I| \lesssim \int_U |\nabla u|^2\,\mathrm{d}x \\
+&\xLongleftarrow{\text{迹定理}} |I| \lesssim \int_{\partial U} \left|\frac{\partial u}{\partial n}\right|^2\,\mathrm{d}S \qquad \text{（因 $I$ 本身是 $\partial U$ 的积分，转化为 $U$ 中的积分只有靠“迹定理”）} \\
+&\xLongleftarrow{\text{局部坐标下，法向为 } e_n} |I| \lesssim \int_{\Sigma} (\partial_{x_n} u)^2\,\mathrm{d}\mathcal{H}^{n-1} \qquad \leftarrow \text{于是这成为了我们的目标。}
+\end{align*}
+即：设法用 $\partial_{x_n} u$、$\partial_{x_\alpha}\partial_{x_n} u$ 等，来给出 $I$ 中各个导数（尤其是二阶导）的估计。
+
+于是，我们现在要做的是，将 $\partial U$ 上的各阶导数全用 $\partial_{x_n} u$、$\partial_\alpha \partial_{x_n} u$ 表示出来。
+
+\medskip
+\textbf{Step 1：}由单位分解（因 $\partial U$ 紧），可以假设 $a^{ij}$ 的支集包含于某一点 $x_0 \in \partial U$ 的邻域 $V$ 内。
+
+\begin{minipage}[t]{0.52\linewidth}
+\vspace{0pt}
+不妨设：
+\begin{itemize}
+  \item $x^0$ 是原点，$\partial U$ 在 $x^0$ 处的法向是 $x_n$ 轴（$\vec{e}_n$）；
+  \item $\Sigma = V \cap \partial U$ 在 $x_n$ 轴【原件此处模糊】的投影；
+  \item 记 $x_n = w(x')$，$x' = (x_1, \dots, x_{n-1}) \in \Sigma$，$w \in C^2(\Sigma)$。
+\end{itemize}
+
+这一段文字其实可以用\underline{带边流形的定义}（局部微分同胚于上半平面）来理解。
+
+如图，即存在微分同胚 $f$，\underline{$w$ 即是“该微分同胚之逆”}（坐标映射之逆）。
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.80, >=Stealth]
+  % Top: curved boundary \partial U and neighborhood V
+  \draw[thick] (-2.0, 0.25) .. controls (-1.1, 0.55) and (-0.45, 0.25) .. (0, 0)
+               .. controls (0.55, -0.30) and (1.15, -0.68) .. (2.15, -0.32)
+               node[above right=-1pt, font=\small] {$\partial U$};
+  % Highlighted V \cap \partial U arc
+  \draw[line width=2pt, blue!70!black] (-0.98, 0.37) .. controls (-0.55, 0.28) and (-0.25, 0.13) .. (0, 0)
+               .. controls (0.35, -0.19) and (0.65, -0.37) .. (0.94, -0.47);
+  % Neighborhood circle V
+  \draw (0, 0) circle (1.05);
+  \node[font=\small] at (0, -1.28) {$V$};
+  % Point x^0
+  \fill (0, 0) circle (1.8pt) node[below left, font=\small] {$x^0$};
+  % Local axes at x^0
+  \draw[->] (0, 0) -- (0.62, 1.12) node[above right=-1pt, font=\small] {$x_n$};
+  \draw[->] (0, 0) -- (1.35, -0.78) node[below right=-1pt, font=\footnotesize] {$x_1, \dots, x_{n-1}$};
+  % Leader label for V \cap \partial U
+  \draw[->, thin] (-1.55, 1.18) node[above, font=\small] {$V \cap \partial U$} .. controls (-1.2, 0.78) .. (-0.65, 0.34);
+
+  % Vertical mapping arrows f and w = f^{-1}
+  \draw[->] (0.05, -1.60) -- node[right, font=\small] {$f$} (0.05, -3.00);
+  \draw[->] (1.35, -3.00) -- node[right, font=\small] {$w = f^{-1}$} (1.35, -1.60);
+
+  % Bottom: flattened upper half-space
+  \begin{scope}[yshift=-4.55cm]
+    % Wavy image region in upper half-space
+    \path[fill=blue!6, draw=black, smooth cycle, tension=0.65]
+      plot coordinates {(-1.12, 0.02) (-1.22, 0.45) (-0.92, 0.92) (-0.35, 1.05)
+                        (0.35, 0.95) (0.92, 0.88) (1.20, 0.42) (1.10, 0.02)};
+    % Horizontal axis R^{n-1}
+    \draw[->] (-1.95, 0) -- (2.15, 0) node[right, font=\small] {$\mathbb{R}^{n-1}$};
+    % Thickened segment \Sigma
+    \draw[line width=2pt, blue!70!black] (-1.12, 0) -- (1.10, 0);
+    \node[below=3pt, font=\small] at (0, 0) {$\Sigma$};
+    % Vertical axis x_n
+    \draw[->] (0, 0) -- (0, 1.35) node[left, font=\small] {$x_n$};
+    % Notation (\partial_\alpha = \partial / \partial x_\alpha)
+    \node[below, font=\footnotesize] at (-1.45, -0.52) {$\left(\partial_\alpha = \dfrac{\partial}{\partial x_\alpha}\right)$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\textbf{Step 2：}计算 $\partial_\alpha \partial_\beta u$（$\partial_\alpha = \dfrac{\partial}{\partial x_\alpha}$）。
+
+$(1^\circ)$ 令 $v(x') = \partial_n u\bigl(x', w(x')\bigr)$（即 $V \cap \partial U$ 上任一点用局部坐标可写成 $(x', w(x'))$）。
+
+对上式求导（$\alpha = 1, 2, \dots, n-1$），有：
+\begin{equation*}
+\partial_\alpha v = \partial_\alpha \partial_n u + \partial_n^2 u \cdot \partial_\alpha w. \tag*{\textcircled{\scriptsize 1}}
+\end{equation*}
+
+又 $u|_{\partial U} = 0$，故 $u\bigl(x', w(x')\bigr) = 0$，$\forall\, x' \in \Sigma$。
+
+对 $x_\alpha$ 求导：
+\begin{equation*}
+\partial_\alpha u + \partial_n u\,\partial_\alpha w = \underline{\partial_\alpha u + v\cdot \partial_\alpha w} = 0 \qquad \text{on } V \cap \partial U.
+\end{equation*}
+
+对 $x_\beta$ 求导（$1 \le \alpha, \beta \le n-1$）：
+\begin{equation*}
+\partial_\alpha \partial_\beta u + \partial_\alpha \partial_n u\,\partial_\beta w + \partial_\beta v\,\partial_\alpha w + v\cdot \partial_\alpha \partial_\beta w = 0. \tag*{\textcircled{\scriptsize 2}}
+\end{equation*}
+
+取 $\alpha = \beta$ 有：
+\begin{equation*}
+\partial_\alpha^2 u + \partial_\alpha \partial_n u\,\partial_\alpha w + \partial_\alpha v\,\partial_\alpha w + v\cdot \partial_\alpha^2 w = 0. \tag*{\textcircled{\scriptsize 3}}
+\end{equation*}
+
+\providecommand{\circnum}[1]{\tikz[baseline=(c.base)]{\node[draw,circle,inner sep=0.7pt,font=\scriptsize] (c) {#1};}}
+
+对 $\alpha$ 从 $1 \sim n-1$ 求和：
+
+注意到 $\Delta u\big|_{\partial U} = 0 \implies -\partial_n^2 u = \sum_{1 \le \alpha \le n-1} \partial_\alpha^2 u$，有：
+\begin{equation*}
+-\partial_n^2 u + \partial_\alpha \partial_n u \cdot \partial_\alpha w + \partial_\alpha v \, \partial_\alpha w + v \partial_\alpha^2 w = 0. \tag*{\circnum{4}}
+\end{equation*}
+
+\circnum{1} 代入 \circnum{4}，有：（希腊字母指标代表求和）
+\begin{align*}
+&-\partial_n^2 u + \left(\partial_\alpha v - \partial_n^2 u \, \partial_\alpha w\right)\partial_\alpha w + \partial_\alpha v \, \partial_\alpha w + v \partial_\alpha^2 w = 0 \\
+&\implies \partial_n^2 u \left(1 + \sum_\alpha (\partial_\alpha w)^2\right) = v \Delta_{n-1} w + 2 \partial_\alpha v \, \partial_\alpha w \\
+&\implies \partial_n^2 u = \frac{2 \partial_\alpha w}{\sqrt{1 + |\nabla_{n-1} w|^2}} \, \partial_\alpha v + \frac{\Delta w}{\sqrt{1 + |\nabla_{n-1} w|^2}} \, v.\footnotemark
+\end{align*}
+\footnotetext{按：由上式移项相除，分母应为 $1 + |\nabla_{n-1} w|^2$（原稿此处及下文 $\sigma_{nn}^\alpha, \tau_{nn}$ 误加了根号），且 $\Delta w$ 指 $\Delta_{n-1} w$；该笔误不影响后续 $\sigma_{nn}^\alpha \in C^1(\Sigma)$、$\tau_{nn} \in C(\Sigma)$ 及估计结论。}%
+
+这样，对 $\partial_n^2 u$，我们达到了目的，即用 $\partial_\alpha v$、$v$（i.e.\ $\partial_\alpha \partial_n u$、$\partial_n u$）表示。
+
+方便起见，令
+\[
+\sigma_{nn}^\alpha = \frac{2 \partial_\alpha w}{\sqrt{1 + |\nabla_{n-1} w|^2}} \in C^1(\Sigma), \qquad
+\tau_{nn} = \frac{\Delta w}{\sqrt{1 + |\nabla_{n-1} w|^2}} \in C(\Sigma),
+\]
+\begin{equation*}
+\implies \partial_n^2 u = \sigma_{nn}^\alpha \partial_\alpha v + \tau_{nn} v. \qquad \text{\fbox{上下指标表示求和}} \tag*{\circnum{5}}
+\end{equation*}
+
+$(2^\circ)$ 求 $\partial_\alpha \partial_n u$。
+
+\circnum{5} 代入 \circnum{1}，即有：
+\[
+\partial_\alpha v = \partial_\alpha \partial_n u + \partial_\alpha w \left(\sigma_{nn}^\beta \partial_\beta v + \tau_{nn} v\right) \qquad \text{（$\alpha$ 换成 $\beta$，回避与 \circnum{1} 中 $\alpha$ 重复）}.
+\]
+\begin{align*}
+\implies \partial_\alpha \partial_n u &= \partial_\alpha v - \partial_\alpha w \left(\sigma_{nn}^\beta \partial_\beta v + \tau_{nn} v\right) \\
+&= \partial_\beta v \left(\delta_\alpha^\beta - \sigma_{nn}^\beta \partial_\alpha w\right) - \tau_{nn} \partial_\alpha w \cdot v.
+\end{align*}
+令 $\tau_{\alpha n} = \tau_{nn} \partial_\alpha w \in C(\Sigma)$，$\sigma_{\alpha n}^\beta = \delta_\alpha^\beta - \sigma_{nn}^\beta \partial_\alpha w \in C^1(\Sigma)$，有：
+\begin{equation*}
+\partial_\alpha \partial_n u = \sigma_{\alpha n}^\beta \partial_\beta v - \tau_{\alpha n} v. \tag*{\circnum{6}}
+\end{equation*}
+
+$(3^\circ)$ 求 $\partial_\beta \partial_\alpha u$。
+
+\circnum{6} 代入 \circnum{2}，有：\footnote{按：由上页式 \circnum{6}，$\partial_\alpha \partial_n u$ 中 $\tau_{\alpha n} v$ 项前为负号，原稿此处代换写作 $+\tau_{\alpha n} v$（若取 $\tau_{\alpha n} = -\tau_{nn} \partial_\alpha w$ 则两式完全一致），不影响后续 $\tau_{\alpha\beta} \in C(\Sigma)$ 及估计结论。}
+\begin{align*}
+&\partial_{\alpha\beta} u + \left(\sigma_{\alpha n}^\gamma \partial_\gamma v + \tau_{\alpha n} v\right)\partial_\beta w + \partial_\beta v \, \partial_\alpha w + v \partial_\alpha \partial_\beta w = 0 \\
+&\implies \partial_{\alpha\beta} u = -\left(\sigma_{\alpha n}^\gamma \partial_\gamma v + \tau_{\alpha n} v\right)\partial_\beta w - \partial_\beta v \, \partial_\alpha w - \partial_{\alpha\beta} w \cdot v \\
+&\phantom{\implies \partial_{\alpha\beta} u} = \partial_\gamma v \left(-\sigma_{\alpha n}^\gamma \partial_\beta w - \delta_\beta^\gamma \partial_\alpha w\right) + v \left(-\partial_{\alpha\beta} w - \tau_{\alpha n} \partial_\beta w\right).
+\end{align*}
+令
+\[
+\sigma_{\alpha\beta}^\gamma = -\sigma_{\alpha n}^\gamma \partial_\beta w - \delta_\beta^\gamma \partial_\alpha w \in C^1(\Sigma), \qquad
+\tau_{\alpha\beta} = -\partial_{\alpha\beta} w - \tau_{\alpha n} \partial_\beta w \in C(\Sigma),
+\]
+则
+\[
+\implies \partial_{\alpha\beta} u = \sigma_{\alpha\beta}^\gamma \partial_\gamma v + \tau_{\alpha\beta} v.
+\]
+
+\textbf{Step 3：完成估计：}
+
+如今，可以用一些 $C^1(\Sigma)$ 函数 $g^\alpha$ 与 $C^0(\Sigma)$ 函数 $h$，表示 $I$ 如下：
+\[
+I = \int_\Sigma v \left(g^\alpha \partial_\alpha v + h v\right) \dd \mathcal{H}^{n-1} \cdot \underbrace{|\det w|}_{= 1}.
+\]
+\begin{align*}
+|I| &= \left| \int_\Sigma \left(\frac{1}{2} g^\alpha \partial_\alpha (v^2) + h v^2\right) \dd \mathcal{H}^{n-1} \right| \\
+&\xlongequal{\text{分部积分}} \left| \int_\Sigma \left(h - \frac{1}{2} \partial_\alpha g^\alpha\right) v^2 \dd \mathcal{H}^{n-1} \right| \\
+&\lesssim \int_\Sigma v^2 \dd \mathcal{H}^{n-1} \lesssim \int_{\partial U} \left|\frac{\partial u}{\partial n}\right|^2 \dd S \overset{\text{迹定理}}{\lesssim} \int_U |\nabla u|^2 \dd x.\footnotemark
+\end{align*}
+\footnotetext{按：由迹定理的插值形式应有 $\int_{\partial U} \left|\frac{\partial u}{\partial n}\right|^2 \dd S \lesssim \eps \|D^2 u\|_{L^2}^2 + C(\eps)\|\nabla u\|_{L^2}^2$，结合 Ch5.\ T9 仍可得相同的最终界 $\eps \|D^2 u\|_{L^2}^2 + C(\eps)\|u\|_{L^2}^2$。}%
+再由 Ch5.\ T9 有：
+\[
+\int_U |\nabla u|^2 \dd x \lesssim \|u\|_{L^2} \|D^2 u\|_{L^2} \lesssim \eps \|D^2 u\|_{L^2}^2 + C(\eps) \|u\|_{L^2}^2. \tag*{$\square$}
+\]
+
+\subsection*{习题 7.10}
+
+求证：如下方程至多一个光滑解：
+\[
+\begin{cases}
+u_{tt} + d u_t - u_{xx} = f & \text{in } (0,1) \times (0,T), \\
+u = 0 & \text{on } (\{0\} \times [0,T]) \cup (\{1\} \times [0,T]), \\
+u(0) = g,\quad u_t(0) = h. &
+\end{cases}
+\]
+
+\begin{proof}[证明]
+若有 $2$ 个光滑解 $u_1, u_2$，令 $v = u_1 - u_2$，则 $v$ 满足
+\[
+\begin{cases}
+v_{tt} + d v_t - v_{xx} = 0 & \text{in } (0,1) \times (0,T), \\
+v = 0 & \text{on } (\{0\} \times [0,T]) \cup (\{1\} \times [0,T]), \\
+v(0) = g,\quad v_t(0) = h.\footnotemark &
+\end{cases}
+\]
+\footnotetext{按：因 $v = u_1 - u_2$，齐次初值应为 $v(0) = 0$、$v_t(0) = 0$，原稿此处笔误抄作 $g, h$，下文已按 $E(0) = 0$ 与 $v(0) = 0$ 使用。}%
+令 $E(t) = \dfrac{1}{2} \|v_t\|_{L^2}^2 + \dfrac{1}{2} \|v_x\|_2^2$，则
+\begin{align*}
+E'(t) &= \int_0^1 \left(v_t v_{tt} + v_x v_{xt}\right) \dd x \\
+&\xlongequal{\text{第2项分部积分}} \int_0^1 \left(v_t v_{tt} - v_{xx} v_t\right) \dd x \\
+&= \int_0^1 (-d v_t) v_t \dd x \\
+&= -d \int_0^1 v_t^2 \dd x \le 0 \qquad \textcolor{red}{\leftarrow d \ge 0}.
+\end{align*}
+又 $E(0) = 0$，$\therefore E(t) \equiv 0 \implies v(t) = \mathrm{const.}$
+又 $v(0) = 0$，$\therefore v \equiv 0$.
+\end{proof}
+
+\begin{remark}[原件补充注记]
+$d < 0$ 也是可以做的。（原稿题旁曾注“$d > 0 \leftarrow$ 书上应该漏条件了”，后以红笔划去并作本补充。）当 $d < 0$ 时，上面不等式最后一步可以被 $-d \int_0^1 \big((v_t)^2 + (v_x)^2\big) \dd x$ 控制。也就是说我们有 $E'(t) \le -2d E(t)$，也就是 $\dfrac{\dd}{\dd t}\big(\e^{2dt} E(t)\big) \le 0$。而 $E(0) = 0$，那么必有 $E(t) = 0$。
+\end{remark}
+
+\subsection*{习题 7.11}
+
+证明如下方程存在至多一个光滑解：
+\[
+\begin{cases}
+\partial_t^2 u + \partial_x^4 u = 0 & \text{in } (0,1) \times (0,T), \\
+u = \partial_x u = 0 & \text{on } (\{0\} \times [0,T]) \cup (\{1\} \times [0,T]), \\
+u = g,\quad u_t = h & \text{on } [0,1] \times \{t = 0\}.
+\end{cases}
+\]
+
+\begin{proof}[Proof]
+设 $v = u_1 - u_2$，则
+\[
+\partial_t^2 v + \partial_x^4 v = 0.
+\]
+乘以 $v_t$，得
+\[
+\partial_t v \, \partial_t^2 v + \partial_t v \, \partial_x^4 v = 0.
+\]
+而
+\begin{align*}
+\partial_t (\partial_t v)^2 &= 2 \partial_t^2 v \, \partial_t v, \\
+\partial_t (\partial_x^2 v)^2 &= 2 \left(\partial_x^2 v \cdot \partial_t \partial_x^2 v\right).\footnotemark
+\end{align*}
+\footnotetext{按：原稿第二式左端漏写平方，写作 $\partial_t (\partial_x^2 v)$，据右端及下文能量式补全为 $\partial_t (\partial_x^2 v)^2$。}%
+所以上式积分（分部 $2$ 次，对 $x$）得：
+\[
+\frac{1}{2} \partial_t \left(\|v_t\|_{L^2}^2 + \|v_{xx}\|_{L^2}^2\right) = 0
+\implies \|v_t\|^2 + \|v_{xx}\|^2 = \mathrm{const.} = (t = 0 \text{ 时的值}) = 0
+\implies v = 0. \qedhere
+\]
+\end{proof}
+
+\subsection*{习题 7.12}
+
+设 $A$ 为实 Banach 空间 $X$ 上的闭算子，定义域为 $D(A)$，若 $\lambda, \nu \in \rho(A)$，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item $R_\lambda - R_\nu = (\nu - \lambda) R_\lambda R_\nu$；
+\item $R_\lambda R_\nu = R_\nu R_\lambda$。
+\end{enumerate}
+
+\begin{proof}[证明]
+(1) 不妨设 $\lambda \neq \nu$：
+\begin{align*}
+R_\lambda - R_\nu &= R_\lambda \cdot \underbrace{(\nu I - A) R_\nu}_{\mathrm{Id}} - \underbrace{(\lambda I - A) R_\lambda}_{\mathrm{Id}} R_\nu \\
+&= (\nu - \lambda) R_\lambda R_\nu.
+\end{align*}
+
+(2) 调换 $\lambda, \nu$，有
+\begin{align*}
+R_\nu R_\lambda (\lambda - \nu) &= R_\nu - R_\lambda \\
+&= -(R_\lambda - R_\nu) \\
+&= -(\nu - \lambda) R_\lambda R_\nu.
+\end{align*}
+约掉 $\lambda - \nu$，得
+\[
+R_\lambda R_\nu = R_\nu R_\lambda. \qedhere
+\]
+\end{proof}
+
+\subsection*{习题 7.13}
+
+Justify the equality
+\[
+A \int_0^\infty \e^{-\lambda t} S(t) u \dd t = \int_0^\infty \e^{-\lambda t} A S(t) u \dd t
+\]
+used in (16) of \S 7.4.1. (Hint: Approximate the integral by a Riemann sum and recall $A$ is a closed operator.)
+
+\begin{proof}[证明]
+先证明：对 $\int_0^M$，$A$ 可与之换序。
+
+$\forall M \in \R_+$，将 $[0,M]$ 作分割：
+\[
+[0, M] = \bigcup_{j=0}^{2^k - 1} \left[\frac{j}{2^k} M,\; \frac{j+1}{2^k} M\right].
+\]
+由
+\[
+I_k(t) := \underbrace{\sum_{j=1}^{k} \e^{-\lambda t_j} S(t_j) u \cdot \chi_{t \in [t_{j-1}, t_j)}}_{\text{simple functions}} \rightrightarrows \e^{-\lambda t} S(t) u \qquad \text{as } k \to \infty,\footnotemark
+\]
+\footnotetext{按：依上行 $[0,M]$ 的 $2^k$ 等分，此处求和上限应为 $2^k$（原稿简记作 $k$），分点为 $t_j = \frac{j}{2^k} M$。}%
+及 $A$ 闭，知：
+\begin{align*}
+A \int_0^M \e^{-\lambda t} S(t) u \dd t &= A \left(\lim_{k \to \infty} \int_0^M I_k(t) \dd t\right) \\
+&\xlongequal{A \text{ 闭}} \lim_{k \to \infty} A \int_0^M I_k(t) \dd t \\
+&\xlongequal{I_k \text{ simple}} \lim_{k \to \infty} \int_0^M A I_k(t) \dd t \\
+&\xlongequal[\text{MCT}]{A \text{ 闭}} \int_0^M \lim_{k \to \infty} A I_k(t) \dd t \footnotemark \\
+&= \int_0^M A \e^{-\lambda t} S(t) u \dd t \xlongequal{A \text{ linear}} \int_0^M \e^{-\lambda t} A S(t) u \dd t.
+\end{align*}
+\footnotetext{按：此处交换极限与积分严格而言由一致收敛或控制收敛定理（DCT）保证（原稿记作 MCT）。}%
+
+又：
+\[
+\left.\begin{array}{l}
+\e^{-\lambda t} \text{ rapidly decays}, \\
+\|S(t)\| \le 1, \\
+A \text{ 闭},
+\end{array}\right\}
+\implies \int_0^M \e^{-\lambda t} S(t) u \dd t \xrightarrow[\exists]{M \to \infty} \int_0^{+\infty} \e^{-\lambda t} S(t) u \dd t.
+\]
+于是可得如下关系图：
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=1.35cm and 2.4cm]
+  \node (a1) {$\displaystyle A \left(\int_0^M \e^{-\lambda t} S(t) u \dd t\right)$};
+  \node (b1) [right=of a1] {$\displaystyle A \left(\int_0^\infty \e^{-\lambda t} S(t) u \dd t\right)$};
+  \node (a2) [below=of a1] {$\displaystyle \int_0^M \e^{-\lambda t} A S(t) u \dd t$};
+  \node (b2) [below=of b1] {$\displaystyle \int_0^\infty \e^{-\lambda t} A S(t) u \dd t$};
+  \node (a3) [below=of a2] {$\displaystyle \int_0^M \e^{-\lambda t} S(t) A u \dd t$};
+  \node (b3) [below=of b2] {$\displaystyle \int_0^\infty \e^{-\lambda t} S(t) A u \dd t$};
+
+  % Black horizontal limit arrows (strictly horizontal via |- / -|)
+  \draw[->, thick] (a1.east) -- node[above] {\small $M \to \infty$} (a1.east -| b1.west);
+  \draw[->, thick] (a2.east) -- node[above] {\small $M \to \infty$} (a2.east -| b2.west);
+  \draw[->, thick] (a3.east) -- node[above] {\small $M \to \infty$} (a3.east -| b3.west);
+
+  % Black vertical equality double lines
+  \draw[double, double distance=2pt] (a1.south) -- node[right=4pt] {\small 刚刚已证} (a2.north);
+  \draw[double, double distance=2pt] (a2.south) -- (a3.north);
+  \draw[double, double distance=2pt] (b2.south) -- (b3.north);
+
+  % Red vertical equality & conclusion
+  \draw[red, double, double distance=2pt] (b1.south) -- node[left=4pt] {\small\color{red} therefore} node[right=4pt] {\small\color{red} holds.} (b2.north);
+
+  % Red logical flow arrows matching original red pen
+  \draw[red, thick] ([xshift=-10pt]a1.south) -- ([xshift=-10pt]a2.north);
+  \draw[->, red, thick] ([xshift=-10pt]a2.south) -- ([xshift=-10pt]a3.north);
+  \draw[->, red, thick] ([yshift=-5pt]a1.east) -- ([yshift=-5pt]a1.east -| b1.west);
+  \draw[->, red, thick] ([yshift=-5pt]a3.east) -- ([yshift=-5pt]a3.east -| b3.west);
+  \draw[->, red, thick] ([xshift=-10pt]b3.north) -- ([xshift=-10pt]b2.south);
+\end{tikzpicture}
+\end{center}
+由 $A$ 闭性即证得等式成立。
+\end{proof}
+
+\subsection*{习题 7.14}
+
+设 $\Phi$ 是热方程的基本解，即 $\Phi(x,t) = \dfrac{1}{(4\pi t)^{n/2}} \e^{-\frac{|x|^2}{4t}}$。$\forall t > 0$，令
+\[
+[S(t) g](x) = \int_{\R^n} \Phi(x - y, t) g(y) \dd y, \qquad x \in \R^n,
+\]
+其中 $g : \R^n \to \R$，$S(0) g = g$。证明：$\{S(t)\}_{t \ge 0}$ 是 $L^2(\R^n)$ 上的压缩半群，但不是 $L^\infty(\R^n)$ 上的压缩半群。
+
+\begin{proof}[证明]
+\textbf{一、$S(t)$ 是 $L^2$ 上的压缩半群。}
+
+\begin{itemize}
+\item 压缩性：
+\[
+\|S(t) g\|_{L^2} = \|\Phi * g\|_{L^2} \le \|\Phi\|_{L^1} \|g\|_{L^2} = \|g\|_{L^2} \implies \|S(t)\| \le 1.
+\]
+
+\item 半群性：
+\begin{align*}
+\widehat{S(t+s) g} &= \widehat{\Phi}(\xi, t+s) \widehat{g}(\xi) \\
+&= \widehat{\Phi}(\xi, t) \widehat{\Phi}(\xi, s) \widehat{g}(\xi) = \widehat{S(t) S(s) g}.
+\end{align*}
+
+\item $t \mapsto S(t) g$ 连续性：
+\begin{align*}
+\|S(t+h) g - S(t) g\|_{L^2} &\le \|S(h) g - g\|_{L^2} \\
+&= \left\| \int_{\R^n} \Phi(x - y, h) g(y) \dd y - g(x) \right\|_{L_x^2} \\
+&= \left\| \int_{\R^n} \Phi(x - y, h) \big(g(y) - g(x)\big) \dd y \right\|_{L_x^2} \\
+&= \left\| \int_{\R^n} \Phi(y, h) \big(g(x - y) - g(x)\big) \dd y \right\|_{L_x^2} \\
+&\le \int_{\R^n} \Phi(y, h) \cdot \underbrace{\|g(x - y) - g(x)\|_{L_x^2}}_{\to\, 0\;\text{（平移连续性）}} \dd y \\
+&\xrightarrow{\text{DCT}} 0.
+\end{align*}
+\end{itemize}
+
+\textbf{二、$S(t)$ 不是 $L^\infty$ 上的压缩半群，因在 $t = 0$ 处不连续。}
+
+取 $n = 1$，令 $g(x) = \chi_{\{x > 0\}}$，$g(0) = 0$，则
+\[
+(S(t) g)(x) = \int_{-\infty}^x \frac{\e^{-\frac{y^2}{4t}}}{\sqrt{4\pi t}} \dd y, \qquad (S(t) g)(0) = \frac{1}{2}, \quad \forall t > 0,
+\]
+\[
+\implies \|S(t) g - g\|_{L^\infty} \ge \frac{1}{2}. \qedhere
+\]
+\end{proof}
+
+\subsection*{习题 7.15}
+
+设 $X$ 上有以 $A$ 为无穷小生成元的压缩半群 $\{S(t)\}_{t \ge 0}$，归纳定义
+\[
+D(A^k) := \left\{u \in D(A^{k-1}) \;\middle|\; A^{k-1} u \in D(A)\right\} \qquad (k \ge 2).
+\]
+证明：若 $\exists k$，$u \in D(A^k)$，则 $\forall t \ge 0$，$S(t) u \in D(A^k)$。
+
+\begin{proof}[Pf]
+$\forall j \in \{1, 2, \dots, k-1\}$，要证：$A^j S(t) u \in D(A)$，i.e.\ $\displaystyle \lim_{s \to 0^+} \frac{S(s) A^j S(t) u - A^j S(t) u}{s}$ 存在。
+
+计算差商：
+\begin{align*}
+\frac{S(s) A^j S(t) u - A^j S(t) u}{s}
+&= \frac{S(s) S(t) A^j u - S(t) A^j u}{s} \\
+&= \frac{S(t+s)(A^j u) - S(t)(A^j u)}{s} \\
+&\xlongequal{\substack{\text{归纳假设} \\ A^j u \in D(A)}} \text{exists} \qquad (\text{以及 } S(0) = \mathrm{Id}). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 7.16}
+
+用 T15 证明：若 $u$ 是
+\[
+\begin{cases}
+u_t - \Delta u = 0 & \text{in } U_T, \\
+u = 0 & \text{on } \partial U \times [0,T], \\
+u = g & \text{on } U \times \{t = 0\}
+\end{cases}
+\]
+在 $X = L^2(U)$ 中的半群解，且 $g \in C_c^\infty(U)$，则 $u(\cdot, t) \in C^\infty(U)$，$0 \le t \le T$。
+
+\begin{proof}[Pf]
+先证 $\{S(t)\}_{t \ge 0}$ 压缩，此为显然：因在方程两边同乘 $u$，分部积分有
+\begin{align*}
+\frac{1}{2} \frac{\dd}{\dd t} \left(\|u\|_{L^2}^2\right) + \|\nabla u\|^2 = 0
+&\implies \frac{\dd}{\dd t} \|u\|_{L^2}^2 \le 0 \\
+&\implies \|u(t)\|_{L^2}^2 \le \|u(0)\|_{L^2}^2
+\implies \|S(t) g\|_{L^2} \le \|g\|_{L^2}, \quad \forall g \in L^2.
+\end{align*}
+$\therefore \{S(t)\}$ 压缩。
+
+而 $g \in C_c^\infty(U) \subset H^{2k}(U) \cap H_0^{2k-1}(U) = D(\Delta^k)$（$k = 1$ 是显然的，下用归纳即可）。\footnote{按：严格而言，当 $k \ge 2$ 时 $D(\Delta^k) = \{v \in H^{2k}(U) \mid \Delta^j v \in H_0^1(U),\; j = 0, \dots, k-1\}$，满足 $C_c^\infty(U) \subset H^{2k}(U) \cap H_0^{2k-1}(U) \subset D(\Delta^k) \subset H^{2k}(U)$，从而由 T15 仍有 $u(\cdot, t) = S(t) g \in D(\Delta^k) \subset H^{2k}(U)$（$\forall k \in \Z_+$），由 Sobolev 嵌入即得 $u(\cdot, t) \in C^\infty(U)$。}
+
+由 T15 知，$\forall t \ge 0$，
+\[
+u(\cdot, t) = S(t) g \in H^{2k}(U) \cap H_0^{2k-1}(U), \qquad \forall k \in \Z_+.
+\]
+由 Sobolev 嵌入知 $u(\cdot, t) \in C^\infty(U)$。
+\end{proof}
+
+\end{document}

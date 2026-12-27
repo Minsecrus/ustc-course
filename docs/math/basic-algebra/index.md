@@ -1,5 +1,15 @@
 # 代数学基础
 
+<details class="course-materials">
+<summary>课程资料（4 篇）</summary>
+
+- [代数学基础专题练习导读](/materials/guide)
+- [代数学基础 · 期中复习提纲](/materials/algebra-midterm-review)
+- [代数学基础 · 期末复习提纲](/materials/algebra-final-review)
+- [代数学基础 · 往年题专题练习](/materials/algebra-topic-practice)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2025 年秋季学期代数学基础期末试卷（A 卷） | [试题](/math/basic-algebra/2025-fall-final)<br>[答案](/math/basic-algebra/2025-fall-final-answers)<br>[试题+答案](/math/basic-algebra/2025-fall-final-with-answers) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final.pdf)<br>[答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final-answers.pdf)<br>[试题+答案](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/basic-algebra/pdf/2025-fall-final-with-answers.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/basic-algebra/latex/2025-fall-final/2025-fall-final.tex) |

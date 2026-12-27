@@ -1,5 +1,12 @@
 # 数学物理方程（A/B）
 
+<details class="course-materials">
+<summary>课程资料（1 篇）</summary>
+
+- [数理方程 · 补充题合集](/materials/math-physics-supplement)
+
+</details>
+
 | 试卷 | 在线阅读 | PDF | LaTeX |
 | :--- | :--- | :--- | :---: |
 | 2026 年春季学期数学物理方程（A）期末试卷 | [试题](/math/equations-of-mathematical-physics/2026-spring-final-a) | [试题](https://raw.githubusercontent.com/Minsecrus/ustc-course/main/courses/math/equations-of-mathematical-physics/pdf/2026-spring-final-a.pdf) | [`.tex`](https://github.com/Minsecrus/ustc-course/blob/main/courses/math/equations-of-mathematical-physics/latex/2026-spring-final-a/2026-spring-final-a.tex) |

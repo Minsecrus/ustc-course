@@ -1,0 +1,770 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{Evans 第 6 章习题解答　二阶线性椭圆方程}
+
+\section*{习题与解答}
+
+本节假设 $L$ 一致椭圆，$U \subset \R^n$ 为有界开集，$\partial U \in C^\infty$。
+
+\subsection*{习题 6.1}
+
+考虑带位势 $c$ 的 Laplace 方程
+\begin{equation}
+  -\Delta u + c u = 0 \tag{$*$}
+\end{equation}
+和散度形式的方程
+\begin{equation}
+  -\operatorname{div}(a Dv) = 0, \qquad a \geqslant 0. \tag{$**$}
+\end{equation}
+\begin{enumerate}[label=(\arabic*)]
+  \item 证明：若 $u$ 为 $(*)$ 的解，$w > 0$ 也是 $(*)$ 的解，则 $v = \dfrac{u}{w}$ 是 $(**)$ 的解（$a = w^2$）。
+  \item 反之，若 $v$ 是 $(**)$ 的解，则 $u = v a^{\frac{1}{2}}$ 是 $(*)$ 的解（对某个位势 $c$）。
+\end{enumerate}
+
+\begin{proof}[证明]
+  \begin{enumerate}[label=(\arabic*)]
+    \item 由已知，$-\Delta u + c u = 0$，$-\Delta w + c w = 0$。令 $v = \dfrac{u}{w}$，则
+    \[
+      \partial_i v = \frac{\partial_i u \cdot w - u \cdot \partial_i w}{w^2}.
+    \]
+    取 $a = w^2$，则 $a \partial_i v = \partial_i u \cdot w - \partial_i w \cdot u$。于是
+    \begin{align*}
+      \operatorname{div}(a Dv)
+      &= \sum_{i=1}^n \partial_i (\partial_i u \cdot w - \partial_i w \cdot u) \\
+      &= \sum_{i=1}^n (\partial_i \partial_i u \cdot w + \partial_i u \, \partial_i w - \partial_i w \, \partial_i u - \partial_i \partial_i w \cdot u) \\
+      &= \Delta u \cdot w - \Delta w \cdot u \\
+      &= c u w - c u w = 0.
+    \end{align*}
+
+    \item 若 $-\operatorname{div}(a Dv) = 0$，则
+    \[
+      \sum_{i=1}^n \partial_i (a \partial_i v) = 0 \implies \sum_{i=1}^n \partial_i a \cdot \partial_i v + a \sum_{i=1}^n \partial_i \partial_i v = 0.
+    \]
+    由此计算得
+    \begin{align*}
+      -\Delta u + c u
+      &\underset{u = a^{\frac{1}{2}} v}{=} -\sum_{i=1}^n \partial_i \bigl(\partial_i (v a^{\frac{1}{2}})\bigr) + c v a^{\frac{1}{2}} \\
+      &= c v a^{\frac{1}{2}} - \sum_{i=1}^n \partial_i \Bigl(\partial_i v \cdot a^{\frac{1}{2}} + \frac{1}{2} a^{-\frac{1}{2}} \partial_i a \cdot v\Bigr) \\
+      &= c v a^{\frac{1}{2}} - \sum_{i=1}^n \Bigl(\partial_i \partial_i v \cdot a^{\frac{1}{2}} + \partial_i v \cdot \frac{1}{2} a^{-\frac{1}{2}} \partial_i a + \frac{1}{2} a^{-\frac{1}{2}} \partial_i a \, \partial_i v \\
+      &\qquad\qquad\qquad\quad + \bigl(\partial_i \partial_i (a^{\frac{1}{2}})\bigr) v\Bigr) \\
+      &= c v a^{\frac{1}{2}} - a^{-\frac{1}{2}} \cdot \underbrace{\sum_{i=1}^n (\partial_i a \, \partial_i v + a \, \partial_i \partial_i v)}_{=\,0} - \sum_{i=1}^n \bigl(\partial_i \partial_i a^{\frac{1}{2}}\bigr) v \\
+      &= v \bigl(c a^{\frac{1}{2}} - \Delta \sqrt{a}\bigr).
+    \end{align*}
+    取 $c = \dfrac{\Delta \sqrt{a}}{\sqrt{a}}$ 即可。\qedhere
+  \end{enumerate}
+\end{proof}
+
+\subsection*{习题 6.2}
+
+设 $Lu = -\displaystyle\sum_{i,j=1}^n \partial_j (a^{ij} \partial_i u) + c u$。证明：存在常数 $\mu > 0$，s.t. 在 $c(x) \geqslant -\mu$（$x \in U$）的条件下，$B[\cdot, \cdot]$ 满足 Lax--Milgram 定理条件。
+
+\begin{proof}[证明]
+  对任意 $u, v \in H_0^1(U)$，双线性型为
+  \[
+    B[u, v] = \int_U \biggl(\sum_{i,j=1}^n a^{ij} \partial_i u \, \partial_j v + c u v\biggr) \dd x.
+  \]
+  \begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+    \item 有界性：
+    \begin{align*}
+      |B[u, v]|
+      &\leqslant \sum_{i,j=1}^n \|a^{ij}\|_{L^\infty} \int_U |\partial_i u| \, |\partial_j v| \dd x + \|c\|_{L^\infty} \int_U |u| \cdot |v| \dd x \\
+      &\overset{\text{H\"older}}{\leqslant} C \bigl(\|Du\|_{L^2} \|Dv\|_{L^2} + \|u\|_{L^2} \|v\|_{L^2}\bigr) \\
+      &\leqslant C \|u\|_{H_0^1} \|v\|_{H_0^1}.
+    \end{align*}
+
+    \item 强制性：
+    \begin{align*}
+      B[u, u]
+      &= \int_U \biggl(\sum_{i,j=1}^n a^{ij} \partial_i u \, \partial_j u + c u^2\biggr) \dd x \\
+      &\overset{L\text{ 一致椭圆}}{\geqslant} \theta \|Du\|_{L^2}^2 + \int_U c u^2 \dd x \\
+      &= \theta \|Du\|_{L^2}^2 + \int_U (c + \mu + \eps) u^2 \dd x - (\mu + \eps) \int_U u^2 \dd x.
+    \end{align*}
+    由 Poincar\'e 不等式：$\forall u \in H_0^1(U)$，$\exists C' > 0$，使得 $\|u\|_{L^2} \leqslant C' \|Du\|_{L^2}$，故
+    \[
+      B[u, u] \geqslant \theta \|Du\|_{L^2}^2 + \int_U (c + \mu + \eps) u^2 \dd x - (\mu + \eps)(C')^2 \|Du\|_{L^2}^2.
+    \]
+    取 $(\mu + \eps)(C')^2 = \dfrac{\theta}{2}$（$\eps$ 充分小），于是
+    \begin{align*}
+      \text{上式}
+      &\geqslant \frac{\theta}{2} \|Du\|_{L^2}^2 = \frac{\theta}{4} \|Du\|_{L^2}^2 + \frac{\theta}{4} \|Du\|_{L^2}^2 \\
+      &\overset{\text{Poincar\'e}}{\geqslant} \frac{\theta}{4} \|Du\|_{L^2}^2 + \frac{\theta}{4} \frac{1}{(C')^2} \|u\|_{L^2}^2 \\
+      &\geqslant \min\left\{\frac{\theta}{4},\, \frac{\theta}{4(C')^2}\right\} \|u\|_{H_0^1}^2. \qedhere
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\subsection*{习题 6.3}
+
+$u \in H_0^2(U)$ 是如下边值问题
+\[
+  \begin{cases}
+    \Delta^2 u = f & \text{in } U, \\[4pt]
+    u = \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U
+  \end{cases}
+\]
+的弱解，若
+\[
+  \int_U \Delta u \, \Delta v \dd x = \int_U f v \dd x, \qquad \forall v \in H_0^2(U).
+\]
+今给定 $f \in L^2(U)$，证明该方程存在唯一弱解。
+
+\begin{proof}[证明]
+  令 $B[u, v] = \displaystyle\int_U \Delta u \, \Delta v \dd x$。
+  \begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+    \item 有界性：
+    \begin{align*}
+      |B[u, v]|
+      &\leqslant \int_U |\Delta u| \cdot |\Delta v| \dd x \\
+      &\overset{\text{H\"older}}{\leqslant} C \|D^2 u\|_{L^2} \|D^2 v\|_{L^2} \\
+      &\leqslant C' \|u\|_{H_0^2} \|v\|_{H_0^2}.
+    \end{align*}
+    （对 $u, v \in H_0^2(U)$，由 Poincar\'e 不等式知，$\|u\|_{L^2}, \|Du\|_{L^2}$ 由 $\|D^2 u\|_{L^2}$ 控制。）
+
+    \item 强制性：先设 $u \in C_c^\infty(U)$，则
+    \begin{align*}
+      B[u, u]
+      &= \int_U \Delta u \, \Delta u \dd x \\
+      &= \sum_{j,k=1}^n \int_U \partial_j^2 u \, \partial_k^2 u \dd x \\
+      &\overset{\text{分部积分}}{=} -\sum_{j,k=1}^n \int_U \partial_j u \cdot \partial_j \partial_k^2 u \dd x \\
+      &\underset{\partial_j \partial_k^2 = \partial_k(\partial_j \partial_k)}{\overset{\text{再分部积分}}{=}} \sum_{j,k=1}^n \int_U (\partial_j \partial_k u)^2 \dd x = \|D^2 u\|_{L^2}^2 \\
+      &\underset{\text{Poincar\'e}}{\geqslant} C \bigl(\|D^2 u\|_{L^2}^2 + \|u\|_{L^2}^2 + \|Du\|_{L^2}^2\bigr) \\
+      &= C \|u\|_{H_0^2(U)}^2.
+    \end{align*}
+    对一般的 $u \in H_0^2(U)$，$\exists \{u_n\} \subset C_c^\infty(U)$ s.t. $\|u_n - u\|_{H_0^2(U)} \to 0$，故 $\|u_n\|_{H_0^2} \to \|u\|_{H_0^2}$。又
+    \[
+      \bigl|\|\Delta u_n\|_{L^2} - \|\Delta u\|_{L^2}\bigr| \leqslant \|\Delta(u_n - u)\|_{L^2} \leqslant C \|D^2(u_n - u)\|_{L^2} \to 0,
+    \]
+    故 $\|\Delta u_n\|_{L^2}^2 \to \|\Delta u\|_{L^2}^2$。因此
+    \[
+      B[u, u] \geqslant C \|u\|_{H_0^2(U)}^2 \qquad \text{对 } u \in H_0^2(U) \text{ 成立。}
+    \]
+  \end{enumerate}
+  那么由 \textcircled{\scriptsize 1}\textcircled{\scriptsize 2}，据 Lax--Milgram 定理知，给定 $f \in L^2(U)$，$\exists!\, u \in H_0^2(U)$，s.t. $\forall v \in H_0^2(U)$，$B[u, v] = (f, v)_{L^2}$。
+\end{proof}
+
+\subsection*{习题 6.4}
+
+设 $U$ 连通，称 $u \in H^1(U)$ 是 Neumann 边值问题
+\[
+  \begin{cases}
+    -\Delta u = f & \text{in } U, \\[4pt]
+    \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U
+  \end{cases}
+\]
+的弱解，是指：$\forall v \in H^1(U)$，成立
+\[
+  \int_U \nabla u \cdot \nabla v \dd x = \int_U f v \dd x.
+\]
+现设 $f \in L^2(U)$，证明：上述方程弱解存在 $\iff \displaystyle\int_U f \dd x = 0$。
+
+\begin{proof}[证明]
+  ($\implies$) 令 $v = 1$ 即可得 $\displaystyle\int_U f \dd x = 0$。
+
+  ($\Longleftarrow$) 令 $B[u, v] = \displaystyle\int_U \nabla u \cdot \nabla v \dd x$，定义
+  \[
+    H_\sigma^1(U) = \left\{ u \in H^1(U) \;\middle|\; \int_U u \dd x = 0 \right\}.
+  \]
+
+  \textbf{Step 1}：$H_\sigma^1(U)$ 为 Hilbert 空间，内积为 $B[\cdot, \cdot]$。
+
+  实际上，$\ell : H^1(U) \to \R$，$u \mapsto \displaystyle\int_U u \dd x$ 作为 $H^1(U)$ 上的连续线性泛函，满足 $H_\sigma^1(U) = \ell^{-1}(0)$。而 $\{0\} \subseteq \R$ 闭，$\therefore \ell^{-1}(\{0\})$ 闭 $\implies H_\sigma^1(U)$ 为 $H^1(U)$ 的闭子空间，从而是 Hilbert 空间。
+
+  检验 $B[\cdot, \cdot]$ 为内积：双线性易见。只需证 $B[u, u] = 0 \iff u = 0$ in $H_\sigma^1$。实际上，由 $U$ 连通，据 Poincar\'e 不等式：
+  \[
+    \|u - \langle u \rangle_U\|_{L^2} \leqslant C \|\nabla u\|_{L^2} = C \sqrt{B[u, u]} = 0 \overset{\langle u \rangle_U = 0}{\Longrightarrow} u = 0 \quad \text{a.e.} \qquad \checkmark
+  \]
+
+  \textbf{Step 2}：由 Riesz 表示定理，$\forall f \in L^2(U)$ 且 $\displaystyle\int_U f \dd x = 0$，$\exists!\, u_f \in H_\sigma^1(U)$，s.t. $\forall v \in H_\sigma^1(U)$，
+  \[
+    \int_U \nabla u_f \cdot \nabla v \dd x = B[u_f, v] = (f, v).
+  \]
+
+  \textbf{Step 3}：$\forall v \in H^1(U)$，$v - \langle v \rangle_U \in H_\sigma^1(U)$。故由 Step 2 知，给定 $f \in L^2$，$\exists!\, u_f \in H_\sigma^1 \subset H^1$，s.t.
+  \[
+    (f, v - \langle v \rangle_U) = \int_U \nabla u_f \cdot \nabla(v - \langle v \rangle_U) \dd x = \int_U \nabla u_f \cdot \nabla v \dd x.
+  \]
+  而 $\displaystyle\int_U f \dd x = 0$，$\therefore \displaystyle\int_U f v \dd x = \int_U \nabla u_f \cdot \nabla v \dd x$。证毕！
+\end{proof}
+
+\subsection*{习题 6.5}
+
+设
+\[
+  \begin{cases}
+    -\Delta u = f & \text{in } U, \\[4pt]
+    u + \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U,
+  \end{cases}
+\]
+如何定义该方程的 $H^1(U)$ 弱解？若给定 $f \in L^2(U)$，如何证明解的存在唯一性？
+
+\begin{proof}[证明]
+  令
+  \[
+    B[u, v] = \int_U \nabla u \cdot \nabla v \dd x + \int_{\partial U} \Tr u \cdot \Tr v \dd \mathcal{H}^{n-1}, \qquad \forall u, v \in H^1(U).
+  \]
+  （称 $u \in H^1(U)$ 为该方程的弱解，是指对所有 $v \in H^1(U)$，有 $B[u, v] = \displaystyle\int_U f v \dd x$。）
+
+  $*$ 为何如此定义？若 $u, v \in C^\infty(U)$，则
+  \begin{align*}
+    \int_U (-\Delta u) \cdot v \dd x
+    &\overset{\text{分部积分}}{=} \int_U \nabla u \cdot \nabla v \dd x - \int_{\partial U} v \cdot \nabla u \cdot \vec{\nu} \dd \mathcal{H}^{n-1} \\
+    &= \int_U \nabla u \cdot \nabla v \dd x - \int_{\partial U} v \cdot \frac{\partial u}{\partial \nu} \dd \mathcal{H}^{n-1} \\
+    &\overset{-\frac{\partial u}{\partial \nu} = u \text{ on } \partial U}{=} \int_U \nabla u \cdot \nabla v \dd x + \int_{\partial U} u \cdot v \dd \mathcal{H}^{n-1},
+  \end{align*}
+  符合我们的定义。
+
+  下面检验 Lax--Milgram 定理的条件即可。
+  \begin{enumerate}[label=\textcircled{\scriptsize\arabic*}]
+    \item $|B[u, v]| \leqslant C \|u\|_{H^1} \|v\|_{H^1}$ 显见（$\int_{\partial U}$ 项用迹定理即可）。
+
+    \item 下证：$\exists \beta > 0$，使得
+    \[
+      B[u, u] = \int_U \nabla u \cdot \nabla u \dd x + \int_{\partial U} (\Tr u)^2 \dd \mathcal{H}^{n-1} \geqslant \beta \|u\|_{H^1(U)}^2.
+    \]
+    若不然，则 $\forall n \in \Z_+$，$\exists u_n \in H^1(U)$ with $\|u_n\|_{H^1(U)} = 1$，s.t.
+    \[
+      n \cdot B[u_n, u_n] < \|u_n\|_{H^1(U)}^2 = 1 \implies B[u_n, u_n] < \frac{1}{n}.
+    \]
+    由于 $\{u_n\} \subset H^1(U)$ 一致有界，由 Banach--Alaoglu 定理，$\exists$ 子列 $u_{n_k} \rightharpoonup u \in H^1(U)$ in $H^1(U)$（注：$u \in H^1(U)$ 由 $H^1(U)$ 自反保证；此处弱收敛是指 $u_{n_k} \rightharpoonup u$ in $L^2$，$\nabla u_{n_k} \rightharpoonup \nabla u$ in $L^2$）。
+
+    而 $H^1(U) \hookrightarrow\hookrightarrow L^2(U)$，故 $u_{n_k} \to u$ in $L^2(U)$。但
+    \[
+      \|\nabla u_{n_k}\|_{L^2}^2 \leqslant B[u_{n_k}, u_{n_k}] \leqslant \frac{1}{n_k} \to 0 \qquad \text{as } k \to \infty,
+    \]
+    \[
+      \|\nabla u\|_{L^2}^2 \leqslant \liminf_{k \to \infty} \|\nabla u_{n_k}\|_{L^2}^2 = 0 \implies \nabla u = 0 \quad \text{a.e.}
+    \]
+    故现在有 $u_{n_k} \to u$ in $H^1$ $\implies \|u\|_{H^1} = 1$。而 $\nabla u = 0$ 表明 $u$ 在 $U$ 的每个连通分支中为常数。但由迹定理，
+    \begin{align*}
+      \|\Tr u\|_{L^2(\partial U)}
+      &\leqslant \|\Tr(u - u_{n_k})\|_{L^2(\partial U)} + \|\Tr u_{n_k}\|_{L^2(\partial U)} \\
+      &\leqslant \|\Tr\| \cdot \|u - u_{n_k}\|_{H^1} + \sqrt{\frac{1}{n_k}} \to 0 \qquad \text{as } k \to \infty,
+    \end{align*}
+    $\implies u = 0$ on $\partial U$ $\implies u = 0$ in $U$（这是因为 $\Tr u = 0$ on $\partial U$，用零迹定理知 $u \in H_0^1(U)$，再用 Poincar\'e 不等式 $\|u\|_{L^2} \leqslant C \|Du\|_{L^2} = 0$），与 $\|u\|_{H^1} = 1$ 矛盾！
+  \end{enumerate}
+  \textcircled{\scriptsize 1}\textcircled{\scriptsize 2} 证完后，由 Lax--Milgram 定理即可得结论。
+\end{proof}
+
+\subsection*{习题 6.6}
+
+设 $U$ 连通，$\partial U = \Gamma_1 \sqcup \Gamma_2$，$\Gamma_i$ 为不交闭集。请定义如下问题
+\[
+  \begin{cases}
+    -\Delta u = f & \text{in } U, \\[2pt]
+    u = 0 & \text{on } \Gamma_1, \\[2pt]
+    \dfrac{\partial u}{\partial \nu} = 0 & \text{on } \Gamma_2
+  \end{cases}
+\]
+的弱解，并讨论 $\exists!$ 性。
+
+\begin{proof}[证明]
+  猜其形式：先设 $u, v \in C^\infty(U)$，
+  \[
+    -\Delta u = f \implies \int_U (-\Delta u) \cdot v \dd x = \int_U f v \dd x.
+  \]
+  左边分部积分可得：
+  \begin{align*}
+    \int_U f v \dd x
+    &= -\int_{\partial U} \nabla u \cdot \vec{\nu} \, v \dd x + \int_U \nabla u \cdot \nabla v \dd x \\
+    &= \int_U \nabla u \cdot \nabla v \dd x - \int_{\partial U} \frac{\partial u}{\partial \nu} v \dd x.
+  \end{align*}
+  $\partial U = \Gamma_1 \cup \Gamma_2$：
+  \begin{itemize}
+    \item $\Gamma_1$ 上：$u = 0$，故分部积分时边界项消失；
+    \item $\Gamma_2$ 上：$\dfrac{\partial u}{\partial \nu} = 0$。
+  \end{itemize}
+  $\therefore$ 应定义为 $\displaystyle\int_U \nabla u \cdot \nabla v \dd x = \int_U f v \dd x$，$\forall u, v \in H^1(U)$。$\exists!$ 性与 $[6.5]$ 类似，略。
+\end{proof}
+
+\noindent\textbf{注（原件批注）：}此题解法有小问题，应将函数限制为 $H^1(U)$ 中全体在 $\Gamma_1$ 上的迹为 $0$ 的函数，即 $H := \{u \in H^1(U) : \Tr u|_{\Gamma_1} = 0\}$。可以证明 $H$ 空间上的 Poincar\'e 不等式，即对任意 $u \in H$，有 $\|u\|_{L^2} \leqslant C \|Du\|_{L^2}$。
+
+\subsection*{习题 6.7}
+
+$u \in H^1(\R^n)$ 紧支，且是 $-\Delta u + c(u) = f$ in $\R^n$ 的弱解，$f \in L^2(\R^n)$，$c(u) \in L^2(\R^n)$，$c : \R \to \R$ 光滑，$c(0) = 0$，$c'(x) \geqslant 0$。证明：$\|D^2 u\|_{L^2} \leqslant C \|f\|_{L^2}$。
+
+\begin{proof}[证明]
+  $u$ 为 $-\Delta u + c(u) = f$ 的弱解 $\implies \forall v \in H^1(\R^n)$，
+  \[
+    \int_U \bigl(\nabla u \cdot \nabla v + c(u) \cdot v\bigr) \dd x = \int_U f v \dd x.
+  \]
+  令 $v = -D_k^{-h} D_k^h u$，$0 < |h| \ll 1$，则 $v \in H^1(\R^n)$ 且紧支。代入有：
+  \[
+    \int_U Du \cdot (-D D_k^{-h} D_k^h u) \dd x - \int_U c(u) D_k^{-h} D_k^h u \dd x = -\int f D_k^{-h} D_k^h u \dd x.
+  \]
+  由“$D$ 与 $D_k^h$ 可交换”与“差商形式分部积分”得
+  \[
+    \int_U \Bigl(\underbrace{|D D_k^h u|^2}_{\text{\textcircled{\tiny 1}}} + \underbrace{D_k^h c(u) \cdot D_k^h u}_{\text{\textcircled{\tiny 2}}}\Bigr) \dd x = -\int f D_k^{-h} D_k^h u \dd x.
+  \]
+  对于 \textcircled{\scriptsize 2}：
+  \begin{align*}
+    \text{\textcircled{\scriptsize 2}}
+    &= \frac{c(u(x + h e_k)) - c(u(x))}{h} D_k^h (u(x)) \\
+    &\underset{\exists \xi \in \R}{\overset{\text{中值}}{=}} c'(\xi) \left(\frac{u(x + h e_k) - u(x)}{h}\right)^2 = c'(\xi) |D_k^h u|^2 \geqslant 0.
+  \end{align*}
+  因此
+  \begin{align*}
+    \int_U |D_k^h Du|^2 \dd x
+    &\leqslant -\int f D_k^{-h} D_k^h u \dd x \\
+    &\leqslant \left|\int f D_k^{-h} D_k^h u \dd x\right| \\
+    &\leqslant C \|f\|_{L^2}^2 + \eps \|D_k^{-h} D_k^h u\|_{L^2}^2 \\
+    &\leqslant C \|f\|_{L^2}^2 + \eps C \|D_k^h Du\|_{L^2}^2.
+  \end{align*}
+  取 $\eps < \dfrac{1}{2}$ 即有
+  \[
+    \int_U |D_k^h Du|^2 \dd x \lesssim \|f\|_{L^2}^2 \implies D^2 u \in L^2, \qquad \|D^2 u\|_{L^2} \lesssim \|f\|_{L^2}. \qedhere
+  \]
+\end{proof}
+
+\subsection*{习题 6.8}
+
+设 $u \in C^\infty(U)$ 为 $Lu = -\displaystyle\sum_{i,j} a^{ij}(x) u_{x_i x_j} = 0$ 的解，$a^{ij}$ 导数均有界。求证：
+\[
+  \|\nabla u\|_{L^\infty(U)} \leqslant C \bigl(\|\nabla u\|_{L^\infty(\partial U)} + \|u\|_{L^\infty(\partial U)}\bigr).
+\]
+
+\begin{proof}[证明]
+  令 $v = |\nabla u|^2 + \lambda u^2$。若能将 $\lambda > 0$ 选取合适，使 $Lv \leqslant 0$，那么对 $v$ 用弱极大值原理即得。
+
+  直接计算：
+  \begin{itemize}
+    \item $\partial_{x_i x_j}(u^2) = \partial_{x_i}(2 u u_{x_j}) = 2 u_{x_i} u_{x_j} + 2 u u_{x_i x_j}$；
+    \item $|\nabla u|^2 = \displaystyle\sum_k (u_{x_k})^2$；
+    \item $\partial_{x_j} |\nabla u|^2 = \displaystyle\sum_k 2 u_{x_k} u_{x_k x_j}$；
+    \item $\partial_{x_i} \partial_{x_j} |\nabla u|^2 = 2 \displaystyle\sum_k (u_{x_k x_i} u_{x_k x_j} + u_{x_k} u_{x_k x_j x_i})$。
+  \end{itemize}
+  下面上下指标表示 Einstein 求和，则
+  \begin{align*}
+    Lv
+    &= -a^{ij} (|\nabla u|^2)_{x_i x_j} - \lambda a^{ij} (u^2)_{x_i x_j} \\
+    &= \sum_k \bigl(-2 u_{x_k} a^{ij} (u_{x_k})_{x_i x_j} - 2 a^{ij} u_{x_k x_i} u_{x_k x_j}\bigr) \\
+    &\quad - 2\lambda a^{ij} u_{x_i} u_{x_j} - 2\lambda u \cdot \underbrace{a^{ij} u_{x_i x_j}}_{=\,0} \\
+    &= -2 \sum_{i,j} a^{ij} \biggl(\sum_k u_{x_k x_i} u_{x_k x_j} + \lambda u_{x_i} u_{x_j}\biggr) - 2 \sum_{k=1}^n u_{x_k} \sum_{i,j=1}^n a^{ij} u_{x_k x_i x_j} \\
+    &= -2 \sum_{i,j} a^{ij} (\nabla u)_{x_i} \cdot (\nabla u)_{x_j} - 2\lambda \sum_{i,j} a^{ij} u_{x_i} u_{x_j} \\
+    &\quad - 2 \sum_{k=1}^n u_{x_k} \cdot \left(\biggl(\underbrace{\sum_{i,j=1}^n a^{ij} u_{x_i x_j}}_{=\,0}\biggr)_{x_k} - \sum_{i,j=1}^n a^{ij}_{x_k} u_{x_i x_j}\right) \\
+    &\overset{L\text{ 一致椭圆}}{\leqslant} -2\theta \sum_{k=1}^n |\nabla u_{x_k}|^2 - 2\lambda\theta |\nabla u|^2 + 2 \sum_k \sum_{i,j} u_{x_k} a^{ij}_{x_k} u_{x_i x_j} \\
+    &\leqslant -2\theta \sum_k |\nabla u_{x_k}|^2 - 2\lambda\theta |\nabla u|^2 + C \sum_{i,j,k} |u_{x_i x_j} u_{x_k}| \\
+    &\leqslant -2\theta \sum_k |\nabla u_{x_k}|^2 - 2\lambda\theta |\nabla u|^2 + \frac{C}{2\eps} |\nabla^2 u|^2 + \frac{C\eps}{2} |\nabla u|^2.
+  \end{align*}
+  取 $\eps = \dfrac{C}{4\theta}$，上式即得
+  \[
+    Lv \leqslant \left(-2\lambda\theta + \frac{C^2}{8\theta}\right) |\nabla u|^2 \leqslant 0 \qquad (\lambda \text{ 充分大即可}). \qedhere
+  \]
+\end{proof}
+
+\subsection*{习题 6.9}
+
+设 $u$ 是
+\[
+\begin{cases}
+Lu = -\displaystyle\sum_{i,j=1}^n a^{ij} \partial_{ij} u = f & \text{in } U, \\
+u = 0 & \text{on } \partial U
+\end{cases}
+\]
+的光滑解，$f$ 有界。
+
+固定 $x^0 \in \partial U$，定义 $w \in C^2$ 为 $x^0$ 处的闸函数（barrier），是指
+\[
+\begin{cases}
+Lw \ge 1 & \text{in } U, \\
+w(x^0) = 0, \\
+w \ge 0 & \text{on } \partial U.
+\end{cases}
+\]
+证明：$|\nabla u(x^0)| \le C \left|\dfrac{\partial w}{\partial n}(x^0)\right|$。
+
+\begin{proof}[证明]
+先对 $w$ 用弱极大值原理，得 $\min_{\overline{U}} w = \min_{\partial U} w = w(x^0)$。
+
+令
+\[
+\begin{aligned}
+v_1 &= u + w \|f\|_{L^\infty}, \qquad L v_1 \ge 0, \\
+v_2 &= u - w \|f\|_{L^\infty}, \qquad L v_2 \le 0.
+\end{aligned}
+\]
+再用弱极大值原理知
+\[
+\min_{\overline{U}} v_1 = \min_{\partial U} v_1 = \|f\|_{L^\infty} w(x^0) = v_1(x^0), \qquad
+\max_{\overline{U}} v_2 = v_2(x^0).
+\]
+据 Hopf 引理：
+\[
+\begin{aligned}
+0 &\ge \frac{\partial v_1}{\partial \nu}(x^0) = \frac{\partial u}{\partial \nu}(x^0) + \|f\|_{L^\infty} \frac{\partial w}{\partial \nu}(x^0), \\
+0 &\le \frac{\partial v_2}{\partial \nu}(x^0) = \frac{\partial u}{\partial \nu}(x^0) - \|f\|_{L^\infty} \frac{\partial w}{\partial \nu}(x^0).
+\end{aligned}
+\]
+而 $u = 0 \text{ on } \partial U$，所以 $\nabla u \parallel \vec{\nu}$，从而
+\[
+|\nabla u(x^0)| = \left|\frac{\partial u}{\partial \nu}(x^0)\right| \le \|f\|_{L^\infty} \left|\frac{\partial w}{\partial \nu}(x^0)\right|. \qedhere
+\]
+\end{proof}
+
+\subsection*{习题 6.10}
+
+$U$ 连通，分别用能量法、极大值原理证明：
+\[
+\begin{cases}
+-\Delta u = 0 & \text{in } U, \\
+\dfrac{\partial u}{\partial \nu} = 0 & \text{on } \partial U
+\end{cases}
+\]
+的唯一光滑解为 $u = \text{const}$。
+
+\begin{proof}[证明]
+(1) 能量法：找能量泛函 $I[w] = \dfrac{1}{2}\displaystyle\int_U |\nabla w|^2 \dd x$ 的极小化子。而 $u = \text{const}$ 恰好使 $I$ 极小（$I = 0$ 了都），
+\[
+I = 0 \implies \nabla w = 0 \xRightarrow{U\text{ 连通}} w = \text{const},
+\]
+故只有常值解。
+
+(2) 极大值原理法：若 $u$ 在 $U$ 内部达极大值，由 $U$ 连通，据强极大值原理即可。
+
+若 $x^0 \in \partial U$ 使得 $u(x^0) = \sup_{\overline{U}} u(x)$，且 $\forall x \in U$，$u(x^0) > u(x)$，则由 Hopf 引理 $\implies \dfrac{\partial u}{\partial \nu}(x^0) > 0$，矛盾！
+\end{proof}
+
+\subsection*{习题 6.11}
+
+设 $u \in H^1(U)$ 为 $-\displaystyle\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u) = 0 \text{ in } U$ 的有界弱解，$\phi : \R \to \R$ 凸，$C^\infty$，$w = \phi(u)$。
+
+求证：$\forall v \in H_0^1(U)$ 且 $v \ge 0$，都有 $B[w, v] \le 0$。
+
+\begin{proof}[证明]
+\[
+B[u, v] = \int_U \sum_{i,j} a^{ij} \partial_i u \partial_j v \dd x, \qquad u \in H^1(U),\; v \in H_0^1(U).
+\]
+由习题 5.17 知 $\phi(u) \in H^1(U)$。为了避免 Sobolev 函数不能分部积分的尴尬，我们先设 $v \ge 0$，$v \in C_c^\infty(U)$。
+\[
+\begin{aligned}
+B[\phi(u), v]
+&= \int_U \sum_{i,j} a^{ij} \partial_i(\phi(u)) \partial_j v \dd x \\
+&= \int_U \sum_{i,j} a^{ij} \phi'(u) \cdot \partial_i u \partial_j v \dd x.
+\end{aligned}
+\]
+注意到：
+\[
+\phi'(u)\partial_j v = \partial_j(\phi'(u) v) - \phi''(u)\partial_j u \cdot v
+\]
+（当一个函数为 Sobolev 函数，另一个为 $C_c^\infty$ 时，Leibniz Rule 成立）。于是
+\begin{align*}
+B[\phi(u), v]
+&= \underbrace{\int_U \sum_{i,j} a^{ij} \partial_i u \, \partial_j \bigl(\underbrace{\phi'(u) v}_{\in H_0^1(U)}\bigr) \dd x}_{=\,0\text{（注意原方程弱解定义）}}
+   - \int_U \sum_{i,j} a^{ij} \phi''(u) \partial_i u \partial_j u \cdot v \dd x \\[6pt]
+&\stackrel{\mathclap{L\text{ 一致椭圆}}}{\le}\quad -\underbrace{\theta}_{\ge 0} \int_U \underbrace{\phi''(u)}_{\ge 0\text{（因 }\phi\text{ 凸）}} |\nabla u|^2 \cdot \underbrace{v}_{\ge 0} \dd x \\
+&\le 0. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{习题 6.12}
+
+$Lu = -\displaystyle\sum_{i,j=1}^n a^{ij}\partial_{ij} u + \sum_{i=1}^n b^i \partial_i u + cu$。
+
+设 $\exists v \in C^2(U) \cap C(\overline{U})$ 使
+\[
+\begin{cases}
+Lv \ge 0 & \text{in } U, \\
+v > 0 & \text{on } \partial U
+\end{cases}
+\]
+（校注：原题条件应为 $v > 0 \text{ on } \overline{U}$）。
+
+求证：$\forall u \in C^2(U) \cap C(\overline{U})$，只要
+\[
+\begin{cases}
+Lu \le 0 & \text{in } U, \\
+u \le 0 & \text{on } \partial U,
+\end{cases}
+\]
+就有 $u \le 0 \text{ in } U$。
+
+\begin{proof}[证明]
+设 $u \in C^2(U) \cap C(\overline{U})$，$Lu \le 0 \text{ in } U$，$u \le 0 \text{ on } \partial U$。令 $w = \dfrac{u}{v} \in C^2(U) \cap C(\overline{U})$。
+
+如今，我们希望构造一个椭圆算子 $M$，s.t. $Mw \le 0 \text{ on } \{x \in \overline{U} \mid u > 0\} \subseteq U$。若能证此，则进一步假设 $A = \{x \in \overline{U} \mid u > 0\} \neq \emptyset$。由弱极大值原理，
+\[
+0 < \sup_{\overline{A}} w = \sup_{\partial A} w = \frac{0}{v} = 0.
+\]
+这不可能，所以 $A = \emptyset \implies u \le 0 \text{ in } U$。
+
+先求 $-a^{ij}\partial_{ij} w$，以方便确定 $M$：
+\[
+\begin{aligned}
+-a^{ij}\partial_{ij}\left(\frac{u}{v}\right)
+&= -a^{ij}\partial_i\left(\frac{\partial_j u \cdot v - \partial_j v \cdot u}{v^2}\right)
+ = -a^{ij}\left(\partial_i\left(\frac{\partial_j u}{v}\right) - \partial_i\left(\frac{\partial_j v \cdot u}{v^2}\right)\right) \\
+&= -a^{ij}\left(\frac{\partial_i\partial_j u \cdot v - \partial_j u \partial_i v}{v^2}
+   - \frac{-2uv\partial_i v \partial_j v + v^2 \partial_i\partial_j v \cdot u + v^2 \partial_j v \cdot \partial_i u}{v^4}\right) \\
+&= \frac{-a^{ij}\partial_{ij} u \cdot v + a^{ij}\partial_{ij} v \cdot u}{v^2}
+   + \frac{a^{ij}\partial_i v \cdot \partial_j u - a^{ij}\partial_i u \cdot \partial_j v}{v^2} \\
+&\quad + a^{ij}\cdot\frac{2}{v}\cdot \underbrace{\left(\frac{v\partial_i u - u\partial_i v}{v^2}\right)}_{=\,\partial_i w} \cdot \partial_j v.
+\end{aligned}
+\]
+对 $i,j$ 求和，上式第 2 项消失（以下约定上、下指标代表求和）：
+\[
+\begin{aligned}
+-\sum_{i,j} a^{ij}\partial_{ij}\left(\frac{u}{v}\right)
+&\xlongequal{a^{ij}=a^{ji}} \frac{(Lu - b^i\partial_i u - cu)v + (-Lv + b^i\partial_i v + cv)u}{v^2} + a^{ij}\cdot\frac{2}{v}\partial_j v \partial_i w \\
+&= \frac{Lu}{v} - \frac{uLv}{v^2} - b^i\partial_i w + \frac{2}{v}a^{ij}\partial_j v \partial_i w.
+\end{aligned}
+\]
+因此令
+\[
+\begin{aligned}
+Mw &= -\sum_{i,j} a^{ij}\partial_{ij} w + \partial_i w\left(b^i - a^{ij}\cdot\partial_j v \cdot \frac{2}{v}\right) \\
+&= \frac{Lu}{v} - \frac{uLv}{v^2} \le 0 \qquad \text{on } \{x \in \overline{U} \mid u > 0\} \subset U
+\end{aligned}
+\]
+（此时 $Lu \le 0$，$v > 0$，$u > 0$，$Lv \ge 0$）。而 $M$ 显然是一致椭圆的。
+\end{proof}
+
+\subsection*{习题 6.13（柯朗极大极小原理）}
+
+设 $Lu = -\displaystyle\sum_{i,j=1}^n \partial_j(a^{ij}\partial_i u)$，$a^{ij} = a^{ji}$。对零边值问题，设 $L$ 有特征值 $0 < \lambda_1 < \lambda_2 \le \cdots$。
+
+求证：
+\[
+\lambda_k = \sup_{S \in \Sigma_{k-1}} \inf_{\substack{u \in S^\perp \\ \|u\|_{L^2}=1}} B[u, u], \qquad k \in \Z_+,
+\]
+其中，$\Sigma_{k-1}$ 是 $H_0^1(U)$ 全体 $(k-1)$ 维子空间。
+
+\begin{proof}[证明]
+先证
+\[
+\lambda_k = \sup_{S \in \underbrace{E_{k-1}}_{\substack{L^2(U)\text{ 全体}\\(k-1)\text{ 维子空间}}}} \inf_{\substack{u \in S^\perp \\ \|u\|_{L^2}=1}} B[u, u].
+\]
+作 $A = \underbrace{L^{-1}}_{\text{形式上如此}} : L^2(U) \to H_0^1(U) \hookrightarrow L^2(U)$（$f \longmapsto u \longmapsto u$），则 $A$ 为 $L^2(U) \to L^2(U)$ 紧算子。
+
+设 $\lambda_k$ 对应特征函数为 $w_k$，$\|w_k\|_{L^2} = 1$，$\langle w_i, w_j \rangle_{L^2} = \delta_{ij}$。则 $Lw_k = \lambda_k w_k \implies Aw_k = \dfrac{1}{\lambda_k} w_k$，故 $A$ 的特征值为 $\lambda_1^{-1} > \lambda_2^{-1} \ge \cdots > 0$。
+
+由 Hilbert--Schmidt 定理，$A$ 关于 $\lambda_k^{-1}$ 有特征向量 $e_k$，$\|e_k\|_{L^2(U)} = 1$，$\{e_k\}_{k \in \Z_+}$ 为 $L^2(U)$ 的标准正交基。则 $\forall f \in L^2(U)$，$f = \displaystyle\sum_i (f, e_i) e_i$，从而对 $\forall u \in L^2$，$\|u\|_{L^2} = 1$，有
+\[
+B[u, u] = \langle Lu, u \rangle = \sum_{i=1}^\infty \lambda_i (u, e_i)^2.
+\]
+
+\textcircled{\scriptsize 1} $\forall S \in E_{k-1}$，$\exists u_k \in \operatorname{Span}\{e_1, \dots, e_k\}$ s.t. $u_k \perp S$（by Hilbert--Schmidt thm），且取 $\|u_k\|_{L^2} = 1$，
+\[
+\implies \inf_{\substack{\|u\|_{L^2}=1 \\ u \in S^\perp}} B[u, u] \le B[u_k, u_k] = \sum_{i=1}^k \lambda_i (u_k, e_i)^2 \le \lambda_k.
+\]
+
+\textcircled{\scriptsize 2} 取 $S = \operatorname{Span}\{e_1, \dots, e_{k-1}\}$，则 $\forall u \in S^\perp$，
+\[
+\lambda_k = B[e_k, e_k] \le \sum_{j \ge k} \lambda_j (u, e_j)^2 = B[u, u].
+\]
+
+由 \textcircled{\scriptsize 1}\textcircled{\scriptsize 2} 推知
+\[
+\lambda_k = \sup_{S \in E_{k-1}} \inf_{\substack{\|u\|_{L^2}=1 \\ u \in S^\perp}} B[u, u].
+\]
+由 $H_0^1(U) \subseteq L^2(U)$ 知，
+\[
+\lambda_k \ge \sup_{S \in \Sigma_{k-1}} \inf_{\substack{\|u\|_{L^2}=1 \\ u \in S^\perp}} B[u, u].
+\]
+为证 $\le$，取 $S = \operatorname{Span}\left\{\dfrac{e_1}{\sqrt{\lambda_1}}, \dots, \dfrac{e_{k-1}}{\sqrt{\lambda_{k-1}}}\right\}$（原稿此处误写作 $\dfrac{e_k}{\sqrt{\lambda_k}}$；由课本 6.5 节知，$\left\{\dfrac{e_j}{\sqrt{\lambda_j}}\right\}_{j \in \Z_+}$ 为 $H_0^1(U)$ 标正基，内积为 $B[\cdot, \cdot]$）。从而 $\forall u \in S^\perp$ 且 $\|u\|_{L^2} = 1$，设 $u = \displaystyle\sum_{j \ge k} (a_j \sqrt{\lambda_j}) \frac{e_j}{\sqrt{\lambda_j}}$，
+\[
+\implies B[u, u] = \sum_{j \ge k} a_j^2 \lambda_j \ge \lambda_k.
+\]
+证毕！
+\end{proof}
+
+\subsection*{习题 6.14}
+
+$\lambda_1$ 是如下椭圆算子主特征值：
+\[
+Lu = -\sum_{i,j} a^{ij}\partial_{ij} u + \sum_i b^i \partial_i u + cu.
+\]
+则
+\[
+\lambda_1 = \sup_{\substack{u \in C^\infty(\overline{U}), \\ u > 0 \text{ in } U, \\ u = 0 \text{ on } \partial U}} \inf_{x \in U} \frac{Lu(x)}{u(x)}.
+\]
+
+\begin{proof}[证明]
+\textcircled{\scriptsize 1}（14 题前半部分修正）：令 $X = \{u \in C^\infty(\overline{U}) : u > 0 \text{ in } U,\; u|_{\partial U} = 0\}$。则由 6.5 节定理 3，存在 $w_1 \in X$ 作为 $L$ 关于 $\lambda_1$ 的特征向量。注意，这个特征函数不仅仅是 $H_0^1(U)$ 函数。事实上，由于 Evans 第六章习题假设了椭圆算子 $L$ 的系数均为光滑函数，且区域 $U$ 有界且具有光滑边界，所以可以不断使用椭圆正则性定理，直接证得 $w_1 \in C^\infty(\overline{U})$。从而 $Lw_1 = \lambda_1 w_1$ 在 $U$ 中逐点成立。这样，就得到想要的不等式：
+\[
+\inf_{x \in U} \frac{Lw_1}{w_1} = \lambda_1 \le \sup_{u \in X} \inf_{x \in U} \frac{Lu}{u}.
+\]
+$\lambda_1 \ge \displaystyle\sup_{u \in X} \inf_{x \in U} \frac{Lu}{u}$ 的证明仍然同之前的答案。
+
+\textcircled{\scriptsize 2} $\forall u \in X$，
+\[
+\inf_{x \in U} \frac{Lu}{u} \le \lambda_1 \iff \inf_{x \in U} (Lu - \lambda_1 u) \le 0.
+\]
+Consider $L^* w_1^* = \lambda_1 w_1^*$（$w_1^* > 0$ 为 $L^*$ 关于 $\lambda_1$ 的特征向量）：
+\[
+\begin{aligned}
+&\iff (L^* w_1^*, u) = (\lambda_1 w_1^*, u) \\
+&\iff \langle Lu, w_1^* \rangle = \langle \lambda_1 u, w_1^* \rangle \\
+&\iff \langle Lu - \lambda_1 u, w_1^* \rangle = 0 \\
+&\implies \inf_{x} (Lu - \lambda_1 u) \le 0.
+\end{aligned}
+\]
+
+Check：$\lambda_1$ 为 $L^*$ 主特征值（设为 $\lambda_1^*$）。由
+\[
+\begin{aligned}
+\lambda_1^* (w_1^*, w_1)_{L^2}
+&= \langle L^* w_1^*, w_1 \rangle_{L^2} \\
+&= \langle w_1^*, Lw_1 \rangle_{L^2} \\
+&= \lambda_1 \langle w_1^*, w_1 \rangle_{L^2}
+\end{aligned}
+\]
+$\implies \lambda_1^* = \lambda_1$。
+\end{proof}
+
+\subsection*{习题 6.15}
+
+$U(\tau) \subseteq \R^n$（关于 $\tau$ 为 $C^\infty$），$\partial U(\tau)$ 速度为 $\vec{v}$。$\forall \tau$，考虑特征值问题
+\[
+\begin{cases}
+-\Delta w = \lambda w & \text{in } U(\tau), \\
+w = 0 & \text{on } \partial U(\tau),
+\end{cases}
+\]
+其中 $\|w\|_{L^2(U(\tau))} = 1$，$\lambda = \lambda(\tau) \in C^\infty$，$w = w(x, \tau) \in C^\infty_{\tau, x}$。
+
+利用
+\[
+\frac{\mathrm{d}}{\mathrm{d}\tau} \int_{U(\tau)} f \dd x = \int_{\partial U(\tau)} f \cdot (\vec{v} \cdot \nu) \dd S + \int_{U(\tau)} \partial_\tau f \dd x
+\]
+去证明 Hadamard 变分公式
+\[
+\dot{\lambda} = -\int_{\partial U(\tau)} \left|\frac{\partial w}{\partial \nu}\right|^2 (\vec{v} \cdot \nu) \dd S.
+\]
+
+\begin{proof}[证明]
+由 $-\Delta w = \lambda w$ 得
+\[
+-\int_{U(\tau)} w \cdot \Delta w \dd x = \lambda \int_{U(\tau)} w^2 \dd x = \lambda.
+\]
+对左端分部积分：
+\[
+-\int_{U(\tau)} w \cdot \Delta w \dd x = \int_{U(\tau)} |\nabla w|^2 \dd x - \int_{\partial U(\tau)} \underbrace{w}_{=\,0} \cdot \frac{\partial w}{\partial \nu} \dd S = \int_{U(\tau)} |\nabla w|^2 \dd x,
+\]
+故 $\lambda = \displaystyle\int_{U(\tau)} |\nabla w|^2 \dd x$。对 $\tau$ 求导，有
+\[
+\dot{\lambda} = \int_{\partial U(\tau)} |\nabla w|^2 (\vec{v} \cdot \nu) \dd S + \int_{U(\tau)} \partial_\tau |\nabla w|^2 \dd x.
+\]
+由 $w = 0 \text{ on } \partial U(\tau)$ 知 $|\nabla w| = \left|\dfrac{\partial w}{\partial \nu}\right|$，故
+\begin{equation*}
+\dot{\lambda} = \int_{\partial U(\tau)} \left|\frac{\partial w}{\partial \nu}\right|^2 (\vec{v} \cdot \nu) \dd S + \int_{U(\tau)} \partial_\tau |\nabla w|^2 \dd x. \tag*{\textcircled{\scriptsize 1}}
+\end{equation*}
+
+对于 \textcircled{\scriptsize 1} 第 2 项：
+\[
+\begin{aligned}
+\int_{U(\tau)} \partial_\tau |\nabla w|^2 \dd x
+&= \int_{U(\tau)} 2\nabla w \cdot \nabla(\partial_\tau w) \dd x \\
+&\xlongequal[\,w|_{\partial U(\tau)}=0\,]{\text{分部积分}} \int_{U(\tau)} 2w (-\Delta \partial_\tau w) \dd x \\
+&\xlongequal{-\Delta w = \lambda w} \int_{U(\tau)} 2w \cdot \partial_\tau(\lambda w) \dd x \\
+&= \int_{U(\tau)} 2\lambda w \cdot \partial_\tau w \dd x + \underbrace{2\dot{\lambda} \int_{U(\tau)} w^2 \dd x}_{=\,2\dot{\lambda}} \\
+&= 2\dot{\lambda} + \lambda \int_{U(\tau)} \partial_\tau(w^2) \dd x \\
+&= 2\dot{\lambda} + \lambda\left(\frac{\mathrm{d}}{\mathrm{d}\tau} \underbrace{\int_{U(\tau)} w^2 \dd x}_{=\,1\text{，求导 }=0} - \int_{\partial U(\tau)} \underbrace{w^2}_{=\,0} (\vec{v} \cdot \nu) \dd S\right) \\
+&= 2\dot{\lambda}
+\end{aligned}
+\]
+（注：原稿倒数第二、三行将 $2\lambda w\cdot\partial_\tau w$ 误写作 $2\lambda\partial_\tau w^2$，因该积分恒为 $0$ 故不影响结果）。
+
+于是 \textcircled{\scriptsize 1} $\implies$
+\[
+\dot{\lambda} = -\int_{\partial U(\tau)} \left|\frac{\partial w}{\partial \nu}\right|^2 (\vec{v} \cdot \nu) \dd S. \qedhere
+\]
+\end{proof}
+
+\end{document}

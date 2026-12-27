@@ -1,0 +1,218 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{原子物理学（乙型）复习提纲}
+
+根据《原子物理学总结（乙型）》的三个页面重整。以下取电子电荷为 $-e$（$e>0$），$\tilde\nu=1/\lambda$ 表示真空波数，频率为 $\nu=c\tilde\nu$。能量差的三种写法是 $\Delta E=h\nu=hc\tilde\nu=\hbar\omega$。
+
+\section*{一、从观测信号辨认实验}
+\begin{itemize}
+\item 卢瑟福散射中极少数 $\alpha$ 粒子发生大角偏转，表明正电荷集中在很小的原子核内。
+\item 弗兰克--赫兹实验中，电子加速电压增加时收集电流周期性下降。相邻谷的电压差乘 $e$ 给出特定激发能，比较间隔可消去固定接触电势差。
+\item 戴维孙--革末实验用晶体衍射检验电子的波动性。康普顿散射则用光子与电子的能量和动量守恒解释散射光波长随角度的变化。
+\item 施特恩--盖拉赫实验需要非均匀磁场。若磁场主要沿 $z$ 方向，近似有 $F_z=\mu_z\,\partial B_z/\partial z$，束斑分裂反映磁矩投影量子化。
+\item 塞曼效应从光谱线的移动测量磁场中的能级分裂。电子顺磁共振与核磁共振则用交变场驱动磁子能级之间的跃迁，二者的磁矩尺度不同。
+\end{itemize}
+
+\subsection*{卢瑟福散射的计数检验}
+在重靶核、单次弹性散射且忽略电子屏蔽时，入射能量 $E$、电荷 $ze$、靶核电荷 $Ze$ 满足
+\[
+b=\frac{Zze^2}{8\pi\varepsilon_0 E}\cot\frac{\theta}{2},\qquad
+\frac{\mathrm d\sigma}{\mathrm d\Omega}
+=\frac{b}{\sin\theta}\left|\frac{\mathrm db}{\mathrm d\theta}\right|
+=\left(\frac{Zze^2}{16\pi\varepsilon_0 E}\right)^2
+\frac{1}{\sin^4(\theta/2)}.
+\]
+其中 $b$ 为瞄准距离。面积环 $2\pi b|\mathrm db|$ 对应立体角环 $2\pi\sin\theta|\mathrm d\theta|$。薄靶中单个入射粒子落入 $\mathrm d\Omega$ 的概率约为靶核面密度乘 $\mathrm d\sigma$。在入射通量和靶厚固定、探测效率已校正时，单位立体角计数乘 $\sin^4(\theta/2)$ 应近似恒定。小角区域受电子屏蔽、多次散射及直射束背景影响。
+
+\section*{二、从氢谱反求能级}
+玻尔模型假定定态轨道不辐射、跃迁满足频率条件、圆轨道角动量满足 $m_evr=n\hbar$。将库仑力作为向心力，在重核近似下有
+\[
+a_0=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}\simeq 0.529\,\text{\AA},
+\qquad r_n=a_0\frac{n^2}{Z},\qquad E_n\simeq-13.6\,\frac{Z^2}{n^2}\,\mathrm{eV}.
+\]
+原子核质量为 $M$ 时，用约化质量 $\mu=m_eM/(m_e+M)$ 替换 $m_e$，对应里德伯常数 $R_M=R_\infty/(1+m_e/M)$。从 $n$ 降至 $m<n$，
+\[
+T(n)=R_M Z^2/n^2,\qquad \tilde\nu=T(m)-T(n).
+\]
+氢的 $m=1,2,3$ 分别对应莱曼、巴耳末、帕邢系。固定 $m$，令 $n\to\infty$ 得线系极限。激发电势为 $(E_n-E_m)/e$，从 $m$ 态电离所需电势为 $-E_m/e$。
+
+\textbf{例}\quad 对 $\mathrm{He}^{+}$ 的 $n\to4$ 谱线，$\tilde\nu=R_{\mathrm{He}}[1/2^2-1/(n/2)^2]$。奇数 $n$ 给出形式上的半整数项，偶数 $n$ 可与氢巴耳末系配对。氦核较重，$R_{\mathrm{He}}>R_{\mathrm H}$，故对应谱线略向短波方向移动。
+
+\section*{三、物质波和量子态}
+以初始静止的自由电子为散射体，康普顿位移为
+\[
+\Delta\lambda=\lambda_{\mathrm C}(1-\cos\theta),\qquad
+\lambda_{\mathrm C}=\frac{h}{m_ec}\simeq 0.02426\,\text{\AA}.
+\]
+后向散射时位移最大，为 $2\lambda_{\mathrm C}$。德布罗意关系 $\lambda=h/p$ 中的 $p$ 是粒子动量。宽度为 $a$ 的一维无限深势阱要求 $a=n\lambda/2$，所以 $E_n=n^2h^2/(8ma^2)$。空间局域化还受到 $\Delta x\Delta p_x\ge\hbar/2$ 的限制。
+
+\[
+\ii\hbar\partial_t\psi=\hat H\psi,\qquad
+\hat H=-\frac{\hbar^2}{2m}\nabla^2+V,\qquad
+\langle A\rangle=\int\psi^*\hat A\psi\dd^3r.
+\]
+定态满足 $\hat H\phi=E\phi$，时间因子为 $\e^{-\ii Et/\hbar}$。氢原子空间态由主量子数 $n$、轨道量子数 $l=0,\ldots,n-1$ 和磁量子数 $m_l=-l,\ldots,l$ 标记，$L^2=l(l+1)\hbar^2$，$L_z=m_l\hbar$。玻尔轨道的 $n\hbar$ 不能代替此处的角动量本征值。
+
+\section*{四、单价电子与精细结构}
+碱金属最外层有一个价电子。芯层屏蔽和轨道贯穿使同一 $n$ 的不同 $l$ 能量不再相等，常用 $E_{nl}\simeq-hcR_M/(n-\delta_l)^2$ 描述高激发线系。$\delta_l$ 为量子亏损。
+
+电子的 $s=1/2$，$|\bm S|=\sqrt{3}\hbar/2$，$S_z=\pm\hbar/2$。总角动量 $\bm J=\bm L+\bm S$，取 $j=|l-s|,\ldots,l+s$。谱项写成 $n\,{}^{2s+1}L_j$，轨道字母 $S,P,D,F$ 依次表示 $l=0,1,2,3$。例如 $p$ 态分成 $^2P_{1/2}$、$^2P_{3/2}$，$s$ 态只有 $^2S_{1/2}$。自旋与轨道的相互作用与
+\[
+\bm L\cdot\bm S=\frac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]
+\]
+有关。精细结构常数 $\alpha=e^2/(4\pi\varepsilon_0\hbar c)\simeq 1/137$ 是电磁相互作用的无量纲常数。单电子电偶极跃迁要求 $\Delta l=\pm1$、$\Delta j=0,\pm1$，排除 $0\leftrightarrow0$。
+
+\section*{五、多电子组态、谱项和多重性}
+\subsection*{先从全同粒子限制出发}
+同科电子有相同的 $n,l$。电子总波函数交换两个电子时变号，故不能有两个电子的 $n,l,m_l,m_s$ 全部相同。一个次壳层至多容纳 $2(2l+1)$ 个电子，第 $n$ 壳层的容量为 $2n^2$。闭合次壳层给出 $L=S=0$。氦的 $1s^2$ 空间部分对称，自旋部分必须反对称，只有 $^1S_0$。$1s2s$ 则可有单重和三重两套态。
+
+\subsection*{再耦合角动量}
+静电相互作用主导时先将各 $\bm l_i$ 合成 $\bm L$，各 $\bm s_i$ 合成 $\bm S$，再得 $\bm J$。若单电子自旋轨道耦合占主导，则先合成各 $\bm j_i$，再耦合为 $\bm J$。在 $LS$ 耦合下，
+\[
+{}^{2S+1}L_J,\qquad J=|L-S|,\ldots,L+S,\qquad
+\sum_J(2J+1)=(2L+1)(2S+1).
+\]
+谱项多重性为 $2S+1$，不同 $J$ 的个数为 $2\min(L,S)+1$。电子总数为偶数时 $S$ 为整数，谱项多重性为奇数，电子总数为奇数时则相反。失去一个电子的离子与具有相同电子数的中性原子常有相似谱型，这给出了光谱位移律的理解方式。
+
+\subsection*{确定基态并检查分裂}
+对于同一组态的低能谱项，洪特规则先取允许的最大 $S$，再取该 $S$ 下最大的 $L$。单一开壳层少于半满时最低能级取最小 $J$，超过半满时取最大 $J$。例如 $p^2,p^4$ 的最低谱项均为 $^3P$，但各自最低能级为 $^3P_0,{}^3P_2$。
+
+若同一多重态可用常数 $A$ 写成
+\[
+E_J=E_{\rm c}+\frac A2[J(J+1)-L(L+1)-S(S+1)],
+\quad E_J-E_{J-1}=AJ,
+\]
+就有朗德间隔定则。$^3D_{1,2,3}$ 的相邻间隔绝对值之比为 $2:3$。组态混合或其他精细作用显著时，这种比例会偏离。多电子电偶极跃迁还须变宇称，在纯 $LS$ 耦合中要求 $\Delta S=0$、$\Delta L,\Delta J=0,\pm1$，分别排除 $L=0\leftrightarrow0$、$J=0\leftrightarrow0$。
+
+\section*{六、磁矩和弱场塞曼效应}
+玻尔磁子 $\mu_{\mathrm B}=e\hbar/(2m_e)$。电子的轨道和自旋磁矩为
+\[
+\bm\mu_l=-\mu_{\mathrm B}\bm L/\hbar,\qquad
+\bm\mu_s=-g_s\mu_{\mathrm B}\bm S/\hbar,\qquad g_s\simeq2.
+\]
+外场相对精细结构足够弱时，取总磁矩沿 $\bm J$ 的有效分量。对 $J>0$，
+\[
+g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)},\qquad
+\Delta E=g_J\mu_{\mathrm B}BM,\quad M=-J,\ldots,J .
+\]
+单电子只需代入 $l,s,j$。$J=0$ 时一阶能移为零。相邻磁子能级的共振条件为 $h\nu=|g_J|\mu_{\mathrm B}B$。
+
+\textbf{画线步骤}\quad 在上下能级旁分别列出 $gM$，按 $\Delta M=0,\pm1$ 连线。$\Delta J=0$ 时去掉 $M=0\leftrightarrow0$。用上、下能级之差计算
+\[
+\Delta\tilde\nu=(g_u M_u-g_l M_l)\frac{\mu_{\mathrm B} B}{hc}.
+\]
+后一个因子是洛伦兹单位。将同一波数的分量合并。例如 $^2P_{1/2}\to{}^2S_{1/2}$ 有 $g_u=2/3,\ g_l=2$，四条连线给出 $\pm2/3,\pm4/3$ 个洛伦兹单位的移动。
+
+\section*{七、X 射线}
+电子经电压 $U$ 加速，轫致辐射的连续谱满足
+\[
+\lambda_{\min}=\frac{hc}{eU},\qquad
+\lambda_{\min}[\mathrm{nm}]\simeq\frac{1.240}{U[\mathrm{kV}]} .
+\]
+例如 $20\,\mathrm{kV}$ 给出 $0.062\,\mathrm{nm}$。特征线由内层空穴被填补产生，$n=1,2,3,4,5$ 依次称为 $K,L,M,N,O$ 壳层。$K_\alpha$ 对应 $L\to K$，$K_\beta$ 对应 $M\to K$，用空穴能级图时应同时标出初、末空穴所在层。
+
+莫塞莱定律把同一线系的 $\sqrt{\tilde\nu}$ 近似写成 $Z$ 的线性函数。简单屏蔽模型给出
+\[
+\tilde\nu_{K_\alpha}\simeq R(Z-1)^2(1-1/4),\qquad
+\tilde\nu_{M\to L}\simeq R(Z-7.4)^2(1/4-1/9).
+\]
+第二式仅粗估壳层间的能差。区分同一线系的精细成分时应指定空穴的 $l,j$ 并检查电偶极选择定则，单凭主量子数差无法区分各支。
+
+\end{document}

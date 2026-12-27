@@ -1,0 +1,357 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+\begin{document}
+\ExamTitle{电磁学 C 期末复习提纲}
+
+据阿笠博士的电磁学 C 期末复习材料重整，保留原来的 18 个主题。习题编号均指原材料所用的《电磁学与电动力学（上册）》。习题号供定位，具体课程进度以授课安排为准。
+
+\section*{一、常用电流分布的磁场}
+以下各式先按真空求解，方向由右手定则确定。
+\begin{itemize}
+\item \textbf{直导线（5.2）}\quad 场点到直线的垂距为 $r_0$。沿电流从端点 1 到端点 2，记各端点到场点的矢量与电流方向的夹角为 $\theta_1,\theta_2$。则
+\[
+B=\frac{\mu_0 I}{4\pi r_0}(\cos\theta_1-\cos\theta_2).
+\]
+无限长时取 $0,\pi$，得到 $B=\mu_0I/(2\pi r_0)$。
+\item \textbf{圆环（5.5）}\quad 半径 $R$ 的单匝圆环在轴上 $z$ 处有
+$B_z=\mu_0IR^2/[2(R^2+z^2)^{3/2}]$，轴正向按电流定向。中心场为 $\mu_0I/(2R)$，远处场按 $|z|^{-3}$ 衰减。
+\item \textbf{长螺线管（5.7）}\quad 无限长密绕线圈每单位长度 $n$ 匝，等效面电流密度 $K=nI$，内部 $B=\mu_0 nI=\mu_0K$，外部为零。有限长线圈在端部会偏离这一近似。
+\item \textbf{磁偶极子（5.6）}\quad 小线圈的磁矩 $\bm m=NI A\bm n$。当 $r$ 远大于线圈尺度时，
+\[
+\bm B(\bm r)\simeq\frac{\mu_0}{4\pi r^3}
+[3(\bm m\cdot\hat{\bm r})\hat{\bm r}-\bm m].
+\]
+同一距离处，轴线上场强是赤道面上场强的两倍，方向相反。
+\end{itemize}
+
+\section*{二、通量和环量（5.12）}
+真空稳恒电流产生的磁场满足
+\[
+\oiint_{\partial\Omega}\bm B\cdot\mathrm d\bm A=0,\qquad
+\oint_{\partial S}\bm B\cdot\mathrm d\bm l=\mu_0 I_{\rm enc}.
+\]
+第一式对应 $\nabla\cdot\bm B=0$，第二式对应 $\nabla\times\bm B=\mu_0\bm J$。选择与对称性匹配的环路，使 $\bm B$ 在各段上与切向平行且等大小，或垂直而不贡献环量。
+
+\textbf{例}\quad 半径 $a$ 的无限长实心圆导线中电流均匀分布。$r<a$ 时穿过环路的电流为 $Ir^2/a^2$，故 $B_\phi=\mu_0Ir/(2\pi a^2)$。$r>a$ 时 $B_\phi=\mu_0I/(2\pi r)$。两式在 $a$ 处连续。
+
+\section*{三、毕奥--萨伐尔定律}
+对电流元处的位置 $\bm r'$ 和观察点 $\bm r$，令 $\bm R=\bm r-\bm r'$，
+\[
+\bm B(\bm r)=\frac{\mu_0I}{4\pi}
+\int_C\frac{\mathrm d\bm l'\times\bm R}{R^3}.
+\]
+半径 $a$、圆心角 $\alpha$ 的圆弧对圆心的贡献为 $\mu_0I\alpha/(4\pi a)$，$\alpha$ 以弧度计。过圆心的径向引线贡献为零。对有多个弧段的图形，为各段先定正负方向再求和。
+
+\section*{四、磁化、磁化电流与磁矩（6.10、6.11）}
+\[
+\bm B=\mu_0(\bm H+\bm M),\qquad
+\nabla\times\bm H=\bm J_{\rm f}\quad\text{（稳恒时）}.
+\]
+线性各向同性介质中 $\bm M=\chi_m\bm H$，$\mu_r=1+\chi_m$，$\mu=\mu_0\mu_r$，故 $\bm B=\mu\bm H$。体磁化电流密度为 $\bm J_{\rm b}=\nabla\times\bm M$。设 $\bm n$ 从介质 1 指向 2，界面磁化电流密度为
+\[
+\bm K_{\rm b}=(\bm M_1-\bm M_2)\times\bm n .
+\]
+均匀磁化的有限柱体内部 $\bm J_{\rm b}=0$，侧壁仍可有环流。对区域 $\Omega$，总磁矩 $\bm m=\int_\Omega\bm M\dd^3r$。固定磁矩的小磁体在缓变外场中有
+\[
+U=-\bm m\cdot\bm B_{\rm ext},\quad
+\bm F=\nabla(\bm m\cdot\bm B_{\rm ext}),\quad
+\bm\tau=\bm m\times\bm B_{\rm ext}.
+\]
+均匀外场中合力为零，力矩仍可使磁体转动。
+
+\section*{五、磁场边界条件}
+沿用从 1 指向 2 的法向。跨界取扁圆柱和窄矩形，分别用磁通量和 $\bm H$ 的环量得到
+\[
+\bm n\cdot(\bm B_2-\bm B_1)=0,\qquad
+\bm n\times(\bm H_2-\bm H_1)=\bm K_{\rm f}.
+\]
+没有自由面电流时 $H_t$ 连续。已用 $\bm H$ 吸收磁化效应，右侧只计自由面电流。
+
+\section*{六、分区磁介质中的场}
+无限长直电流 $I$ 垂直纸面向外，周围空间由过轴的半平面等分为三块，磁导率分别为 $\mu_1,\mu_2,\mu_3$。各扇区取环向场，在径向界面上环向场恰沿法向，所以 $B$ 连续，各段的 $H_i=B/\mu_i$ 可不同。
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\foreach \a/\b/\colour in {30/150/blue!10,150/270/gray!12,270/390/teal!12}{
+\fill[\colour] (0,0)--(\a:1.78) arc (\a:\b:1.78)--cycle;
+\draw (0,0)--(\a:1.85);
+}
+\draw[dashed] (0,0) circle (1.12);
+\draw[->,blue!60!black,thick] (53:1.12) arc (53:114:1.12);
+\draw[->,blue!60!black,thick] (173:1.12) arc (173:234:1.12);
+\draw[->,blue!60!black,thick] (293:1.12) arc (293:354:1.12);
+\node at (90:1.45) {$\mu_1$};
+\node at (210:1.45) {$\mu_2$};
+\node at (330:1.45) {$\mu_3$};
+\node[fill=white,inner sep=1pt] at (0,0) {$\odot$};
+\node at (.34,.03) {$I$};
+\end{tikzpicture}
+\end{center}
+半径 $r$ 的圆周上有
+\[
+\frac{2\pi r}3\sum_{i=1}^3H_i=I,\qquad
+B=\frac{3I}{2\pi r\,(1/\mu_1+1/\mu_2+1/\mu_3)} .
+\]
+若第 $i$ 块张角为 $\alpha_i$，把每段弧长换为 $r\alpha_i$，可得 $B=I/(r\sum_i\alpha_i/\mu_i)$。当三块材料相同时应还原均匀介质结果。
+
+\section*{七、磁路（6.19）}
+忽略漏磁和边缘效应，长度 $l$、截面积 $A$ 的均匀一段磁路有磁阻 $\mathcal R=l/(\mu A)$。线圈提供磁动势 $NI$，各段串联时磁通 $\Phi=NI/\sum_i\mathcal R_i$，$B_i=\Phi/A_i$。并联支路共享磁势差，总磁通为支路磁通之和。
+
+例如等截面铁芯长 $l$，相对磁导率 $\mu_r$，另有气隙 $d$，则 $B=\mu_0NI/(d+l/\mu_r)$。即使气隙很窄，当 $d\gg l/\mu_r$ 时也会主导总磁阻。
+
+\section*{八、磁能（8.2）}
+线性、无磁滞介质有 $u_m=\bm B\cdot\bm H/2$，各向同性时等于 $B^2/(2\mu)$。磁能 $W_m=\int_\Omega u_m\dd^3r$。真空取 $\mu_0$。例如同轴电缆两导体间 $a<r<b$ 的磁场为 $B_\phi=\mu I/(2\pi r)$，介质区每单位长度储能
+\[
+W'_m=\int_a^b\frac{B^2}{2\mu}2\pi r\dd r
+=\frac{\mu I^2}{4\pi}\ln\frac ba .
+\]
+与 $L'I^2/2$ 比较得到这部分的单位长度电感 $L'=\mu\ln(b/a)/(2\pi)$。
+
+\section*{九、粒子、导线与界面受力（6.3）}
+点电荷受磁力 $\bm F=q\bm v\times\bm B$，该力与速度垂直。导线受力为
+$\bm F=I\int_A^B\mathrm d\bm l\times\bm B$。匀强场中可化为 $I(\bm r_B-\bm r_A)\times\bm B$，闭合回路的合力为零。
+
+对真空中的带电薄层或面电流，可取两侧场的平均值计算面力，避免把薄层自身的奇异场重复算入。
+\begin{itemize}
+\item 半径 $R$ 的均匀带电球壳，外侧法向场 $E_+=Q/(4\pi\varepsilon_0R^2)$，内侧为零。向外的压强为
+$p_e=[Q/(4\pi R^2)]E_+/2=Q^2/(32\pi^2\varepsilon_0R^4)$。
+\item 半径 $R$ 的无限长薄圆柱壳沿轴向均匀通电，$K=I/(2\pi R)$，外侧环向场 $B_+=\mu_0K$，内侧为零。由 $\bm K\times\bm B_{\rm avg}$ 得向内的压强 $p_m=\mu_0I^2/(8\pi^2R^2)$。
+\end{itemize}
+两个例子分别是纯法向电场和纯切向磁场。一般界面要分别考虑法向和切向分量，不能只比较能量密度的大小。
+
+\section*{十、动生与感生电动势（7.2、7.7）}
+对于速度为 $\bm v$ 的一段导线，沿 $A\to B$ 的动生电动势为 $\int_A^B(\bm v\times\bm B)\cdot\mathrm d\bm l$。对随导线运动的闭合回路，沿右手定向有
+\[
+\mathcal E=\oint_{\partial S(t)}(\bm v\times\bm B)\cdot\mathrm d\bm l
+-\int_{S(t)}\frac{\partial\bm B}{\partial t}\cdot\mathrm d\bm A
+=-\frac{\mathrm d}{\mathrm dt}\int_{S(t)}\bm B\cdot\mathrm d\bm A .
+\]
+\newpage
+\textbf{例}\quad 规定纸面向外为正法向，逆时针为回路正向。环半径 $r=r_0+vt$，外场 $B=B_0+\lambda t$ 沿正法向。
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) circle (1.05);
+\foreach \a in {0,45,...,315} {\draw[->] (\a:1.08)--(\a:1.5);}
+\draw[->,blue!60!black,thick] (56:.78) arc (56:148:.78);
+\node at (0,0) {$\odot\,B$};
+\node at (1.78,0) {$v$};
+\node at (0,1.82) {回路扩张};
+\end{tikzpicture}
+\end{center}
+环元的 $\bm v\times\bm B$ 沿负切向，故 $\mathcal E_{\rm mot}=-2\pi rvB$，感生部分 $\mathcal E_{\rm ind}=-\pi r^2\lambda$。两项相加恰为 $-\mathrm d(\pi r^2B)/\mathrm dt$。若已经对总磁通求导，就无需再加动生部分。
+
+\section*{十一、涡旋电场（7.6）}
+固定回路满足 $\oint\bm E\cdot\mathrm d\bm l=-\int_S\partial_t\bm B\cdot\mathrm d\bm A$。例如轴向磁场仅存在于半径 $a$ 内，内部均匀且随时间改变。取圆环正向与轴向成右手关系，由环量求得感应场
+\[
+E_\phi(r)=
+\begin{cases}
+-r\dot B/2,&r\le a,\\
+-a^2\dot B/(2r),&r>a.
+\end{cases}
+\]
+外部即使局部 $\partial_t\bm B=0$，环路围住的磁通仍在变化。两式在 $r=a$ 连续。
+
+\section*{十二、自感与互感（8.4、7.8）}
+多匝线圈用磁链 $\Psi=\sum_k\Phi_k$，各匝磁通相同才可写成 $N\Phi$。固定几何、线性互易介质中，选定两绕组的正方向后，取带符号的互感 $M$，
+\[
+\Psi_1=L_1I_1+MI_2,\qquad \Psi_2=MI_1+L_2I_2,\qquad
+\mathcal E_i=-\frac{\mathrm d\Psi_i}{\mathrm dt}.
+\]
+只给线圈 1 通电时 $\mathcal E_2=-M\dot I_1$。若两线圈相对移动，还要保留 $-I_1\dot M$ 一项。反转一个线圈的参考方向会改变 $M$ 的符号。
+
+\section*{十三、线圈储能（8.1、8.3）}
+\[
+W=\tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2 .
+\]
+这里 $M$ 已带方向约定。磁通相助时交叉项为正，相消时为负。能量非负要求 $M^2\le L_1L_2$。两线圈串联时令 $I_1=I_2=I$，得 $L_{\rm eq}=L_1+L_2+2M$，反接其中一个则将 $M$ 换为 $-M$。
+
+\section*{十四、暂态电路}
+电容电压和电感电流在没有冲激电流、冲激电压时连续。先求 $0^-$，再将连续的量带入 $0^+$ 的回路方程。下面以恒定电压 $\mathcal E_0$ 在 $t=0$ 接通、初始电荷和电流均为零为例。
+
+\textbf{串联 $RC$}\quad $R\dot Q+Q/C=\mathcal E_0$，时间常数 $\tau=RC$。
+\[
+Q=C\mathcal E_0(1-\e^{-t/\tau}),\qquad
+I=\frac{\mathcal E_0}R\e^{-t/\tau}.
+\]
+初始电流由 $R$ 限制，最终电容电压为 $\mathcal E_0$。
+
+\textbf{串联 $RL$}\quad $L\dot I+RI=\mathcal E_0$，时间常数 $\tau=L/R$。
+\[
+I=\frac{\mathcal E_0}R(1-\e^{-t/\tau}),\qquad
+U_L=\mathcal E_0\e^{-t/\tau}.
+\]
+若起初已有储能，单一时间常数的电路可写为
+$x(t)=x(\infty)+[x(0^+)-x(\infty)]\e^{-t/\tau}$，$x$ 取电容电压或电感电流。
+
+\textbf{理想串联 $LC$}\quad $L\ddot Q+Q/C=\mathcal E_0$，固有角频率为 $\omega_0=1/\sqrt{LC}$。把 $Q-C\mathcal E_0$ 当作振子坐标，得到
+\[
+Q=C\mathcal E_0(1-\cos\omega_0t),\qquad
+I=\frac{\mathcal E_0}{\omega_0L}\sin\omega_0t .
+\]
+无电阻时振荡持续。检验 $I(0)=0$ 且 $\dot I(0)=\mathcal E_0/L$。
+
+\section*{十五、麦克斯韦方程组}
+宏观介质中，下标 $\rm f$ 表示自由源，
+\[
+\begin{aligned}
+\nabla\cdot\bm D&=\rho_{\rm f},&
+\nabla\times\bm E&=-\partial_t\bm B,\\
+\nabla\cdot\bm B&=0,&
+\nabla\times\bm H&=\bm J_{\rm f}+\partial_t\bm D .
+\end{aligned}
+\]
+对固定曲面及其定向边界写成积分形式，
+\[
+\begin{aligned}
+\oiint_{\partial\Omega}\bm D\cdot\mathrm d\bm A &= Q_{{\rm f},{\rm in}},&
+\oint_{\partial S}\bm E\cdot\mathrm d\bm l
+&=-\frac{\mathrm d}{\mathrm dt}\int_S\bm B\cdot\mathrm d\bm A,\\
+\oiint_{\partial\Omega}\bm B\cdot\mathrm d\bm A&=0,&
+\oint_{\partial S}\bm H\cdot\mathrm d\bm l
+&=I_{\rm f}+\frac{\mathrm d}{\mathrm dt}\int_S\bm D\cdot\mathrm d\bm A .
+\end{aligned}
+\]
+真空取 $\bm D=\varepsilon_0\bm E,\ \bm H=\bm B/\mu_0$。若题目还说明无源，才令 $\rho_{\rm f}=0,\bm J_{\rm f}=0$。
+
+\section*{十六、位移电流与电荷守恒（10.1 至 10.3）}
+$\bm J_D=\partial_t\bm D$ 的量纲为电流密度。对安培--麦克斯韦方程取散度，
+\[
+0=\nabla\cdot(\nabla\times\bm H)
+=\nabla\cdot\bm J_{\rm f}+\partial_t(\nabla\cdot\bm D)
+=\nabla\cdot\bm J_{\rm f}+\partial_t\rho_{\rm f}.
+\]
+给平行板电容器充电时，同一环路的一张曲面截断导线，另一张曲面穿过板间隙。忽略边缘时，板间 $D=Q/A$，所以位移电流为 $A\dot D=\dot Q=I$。选哪一张面都给出相同环量。
+
+\section*{十七、场的能量、动量和角动量}
+对静止、线性且无色散的简单介质，
+\[
+u=\tfrac12(\bm D\cdot\bm E+\bm B\cdot\bm H),\qquad
+\bm S=\bm E\times\bm H .
+\]
+坡印廷矢量穿过曲面的通量为有向功率（10.7）。固定区域 $\Omega$ 的能量平衡为
+\[
+-\frac{\mathrm d}{\mathrm dt}\int_\Omega u\dd^3r
+=\oiint_{\partial\Omega}\bm S\cdot\mathrm d\bm A+
+\int_\Omega\bm J_{\rm f}\cdot\bm E\dd^3r .
+\]
+若区域内有欧姆损耗，场能的减少还要计入焦耳热。稳恒通电的圆柱电阻中，轴向电场与环向磁场给出向内的能流，输入功率为 $UI$。
+
+真空中 $\bm g=\bm S/c^2$。介质中沿用原资料的闵可夫斯基动量密度 $\bm g=\bm D\times\bm B$（10.9），线性各向同性时等于 $\varepsilon_r\mu_r\bm S/c^2$。讨论物质所受冲量需说明场和介质的动量如何划分。相对参考点 $\bm r_0$，
+\[
+\bm p=\int_\Omega\bm g\dd^3r,\qquad
+\bm L=\int_\Omega(\bm r-\bm r_0)\times\bm g\dd^3r
+\quad\text{（10.10）}.
+\]
+
+\section*{十八、真空平面电磁波（10.5、10.6、10.8）}
+取线偏振单色平面波，令 $\phi=\bm k\cdot\bm r-\omega t$，$\hat{\bm k}=\bm k/|\bm k|$。无源真空中的场满足
+\[
+\bm E=\bm E_0\cos\phi,\qquad
+\bm k\cdot\bm E_0=0,\qquad
+\bm B=\frac{\hat{\bm k}\times\bm E}{c},\qquad
+c=\frac{\omega}{k}=\frac1{\sqrt{\mu_0\varepsilon_0}}.
+\]
+$k=2\pi/\lambda$、$f=\omega/(2\pi)$、$c=\lambda f$。电场和磁场同相，电能与磁能瞬时相等，因此
+\[
+u=\varepsilon_0 E_0^2\cos^2\phi,\qquad
+\bm S=cu\hat{\bm k},\qquad
+\bm g=\frac uc\hat{\bm k}.
+\]
+对一个周期平均，$\langle\cos^2\phi\rangle=1/2$。若 $E_0$ 为峰值，平均强度 $I=c\varepsilon_0 E_0^2/2$，平均能量密度 $I/c$，平均动量密度大小 $I/c^2$。若给的是有效值 $E_{\rm rms}$，则直接用 $I=c\varepsilon_0E_{\rm rms}^2$。
+
+\end{document}

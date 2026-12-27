@@ -1,0 +1,247 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{代数学基础 · 往年题专题练习}
+\ExamNote{据 2025 年秋季《代数学基础往年题精选》纯试题版重排，原资料未署名。}
+
+\textbf{选题范围}\quad 2025 年秋季这门课从 3 学分调整为 2 学分，删去了循环群、对称群等内容。原选集按调整后的范围取题，并略去了与作业重复的题目。建议先做作业，再独立完成以下 19 组练习。原选集未附答案。
+
+\section*{一、初等数论}
+\subsection*{第 1 组　扩展 Euclid 算法}
+\begin{enumerate}
+\item 设 $d=(1859,1573)$，求 $d$ 及一组整数 $x,y$ 使得 $1859x+1573y=d$。
+\item 在 $\mathbb F_3[x]$ 中，设 $f=x^7-x^5+x^4+x^2+1$，$g=x^6-x^3-x^2+1$。求 $\gcd(f,g)$，并找一组多项式 $u,v\in\mathbb F_3[x]$ 使得 $fu+gv=\gcd(f,g)$。
+\end{enumerate}
+\subsection*{第 2 组　解同余方程与方程组}
+\begin{enumerate}
+\item 解 $3^{2022}x\equiv6\pmod{23}$。
+\item 解同余方程组
+\[
+25x\equiv15\pmod{35},\qquad x\equiv4\pmod{11},\qquad x\equiv16\pmod{17}.
+\]
+\end{enumerate}
+\subsection*{第 3 组　完全数与约数和}
+记 $\sigma(n)=\sum_{0<d\mid n}d$ 为正整数 $n$ 的正约数之和。若 $\sigma(n)=2n$，称 $n$ 为完全数。
+\begin{enumerate}
+\item 若 $n=\prod_{i=1}^m p_i^{k_i}$，其中 $p_i$ 为不同素数，$k_i$ 为正整数，证明
+$\displaystyle \sigma(n)=\prod_{i=1}^m\frac{p_i^{k_i+1}-1}{p_i-1}$。
+\item 证明 $\sigma$ 是积性函数，即对互素的正整数 $m,n$ 有 $\sigma(mn)=\sigma(m)\sigma(n)$。
+\item 证明偶完全数的形式为 $n=2^{p-1}(2^p-1)$，其中 $p$ 和 $2^p-1$ 均为素数。
+\item 找出 100 以内的所有完全数。
+\end{enumerate}
+\ExamNote{大于 100 的前几个完全数为 $496,8128,33550336$。}
+\subsection*{第 4 组　Euler 定理与 Euler 函数}
+\begin{enumerate}
+\item 求 $2021^{2021}$ 的末三位数字。
+\item 求 $2021^{82}$ 的末两位数字。
+\item 对任意正整数 $n$，证明 $n\mid\varphi(2^n-1)$。
+\end{enumerate}
+\subsection*{第 5 组　阶乘与多项式系数}
+\begin{enumerate}
+\item 对任意素数 $p$，证明 $p$ 在 $n!$ 的素因子分解中出现的次数为 $\displaystyle\sum_{k=1}^\infty\left\lfloor\frac n{p^k}\right\rfloor$。
+\item 对任意非负整数 $m_1,\ldots,m_k$，令 $n=m_1+\cdots+m_k$，证明
+$\displaystyle\binom{n}{m_1,\ldots,m_k}=\frac{n!}{m_1!\cdots m_k!}$ 为整数。
+\end{enumerate}
+\ExamNote{多项式系数可解释为将 $n$ 个不同元素分到 $k$ 个有标号的子集、第 $i$ 个子集含 $m_i$ 个元素的分法数。}
+
+\section*{二、原根与二次剩余}
+\subsection*{第 6 组　Legendre 符号}
+\begin{enumerate}
+\item 求所有满足 $\displaystyle\left(\frac{-2}{p}\right)=1$ 的奇素数 $p$。
+\item 计算 $\displaystyle\left(\frac{-654}{1823}\right)$ 和 $\displaystyle\left(\frac{-598}{257}\right)$。
+\end{enumerate}
+\subsection*{第 7 组　二次剩余}
+\begin{enumerate}
+\item 求所有素数 $p$，使得 $x^2+2x+11$ 在 $\mathbb F_p$ 上不可约。
+\item 求所有使 $x^2\equiv10\pmod p$ 有解的素数 $p$。
+\item 设素数 $p\equiv7\pmod{40}$，证明不存在整数 $x,y$ 使得 $p=x^2-10y^2$。
+\item 不定方程 $x^2+2y^2=2023$ 是否有整数解？
+\end{enumerate}
+\subsection*{第 8 组　寻找原根}
+\begin{enumerate}
+\item 对 2021 的每一个素因子，找一个它的原根。
+\item 分别求模 $23,23^2,2\times23^2$ 的一个原根。
+\item 求模 121 意义下有多少个两两互不同余的原根。
+\item 证明 $a$ 是模 257 的原根当且仅当 $a$ 是模 257 的二次非剩余。
+\item 设 $n$ 为正整数，$p=2^{4n}+1$ 是素数，证明 7 是模 $p$ 的原根。
+\end{enumerate}
+
+\newpage
+\section*{三、多项式理论}
+\subsection*{第 9 组　判断与证明}
+下列说法若正确，给出证明；若错误，给出反例。
+\begin{enumerate}
+\item 对素数 $p$，分圆多项式 $\Phi_p(x)=(x^p-1)/(x-1)$ 在 $\Z[x]$ 上不可约。
+\item 设 $R$ 为交换环，$f\in R[x]$，$\deg f=n>0$，则 $f$ 在 $R$ 中至多有 $n$ 个根。
+\item 若 $f\in\Q[x]$，则 $\gcd(f,f')\ne1$ 当且仅当存在不可约多项式 $q\in\Q[x]$ 满足 $q^2\mid f$。
+\end{enumerate}
+\subsection*{第 10 组　因式与根}
+设 $f(x)=x^4-x^3-x^2+2x+1$。
+\begin{enumerate}
+\item 求 $f$ 在 $\Z[x]$ 上的因式分解。
+\item 设 $\alpha_1,\ldots,\alpha_4\in\C$ 为其 4 个根，求 $\sum_{i=1}^4\alpha_i^2$ 及 $\sum_{i=1}^4\alpha_i^{-1}$。
+\end{enumerate}
+\subsection*{第 11 组　单位根}
+设 $n\ge1$ 为正整数，$\zeta_n=\e^{2\pi\ii/n}$。
+\begin{enumerate}
+\item 对整数 $0\le k\le n$，计算 $\displaystyle\prod_{\substack{0\le j\le n-1\\j\ne k}}(\zeta_n^k-\zeta_n^j)$。
+\item 利用上题的结论，求 $\sin1^\circ\sin2^\circ\cdots\sin90^\circ$ 的值。
+\end{enumerate}
+\ExamNote{原题允许 $k=n$，此时乘积中含 $j=0$ 对应的零因子。}
+\subsection*{第 12 组　构造有限域}
+设 $f(x)=x^3+x^2-2x-1$，其一个复根为 $\alpha$。
+\begin{enumerate}
+\item 证明 $f$ 在 $\Z[x]$ 上不可约，且无重根。
+\item 证明 $\alpha^2-2$ 也是 $f$ 的根，并求出所有根。
+\item 考虑 $f$ 在 $\mathbb F_2[x]$ 上的约化多项式 $g$，证明 $g$ 不可约。
+\item 是否存在八元有限域？若存在，给出构造；若不存在，给出理由。
+\end{enumerate}
+\subsection*{第 13 组　有理系数因式}
+若 $f\in\Z[x]$，$g\in\Q[x]$，且 $g\mid f$ 在 $\Q[x]$ 中成立，证明 $g\in\Z[x]$。
+
+\ExamErrata{原命题缺条件。如 $f=x,\ g=x/2$ 即为反例。若要求 $f,g$ 均为首一多项式，可由 Gauss 引理证明。}
+\subsection*{第 14 组　用约化多项式判断不可约性的反例}
+设 $f(x)=x^4+1$。
+\begin{enumerate}
+\item 证明 $f$ 在 $\Z[x]$ 中不可约。
+\item 令 $\varphi_p:\Z[x]\to\mathbb F_p[x]$ 将系数模素数 $p$ 约化。证明对任意素数 $p$，$\varphi_p(f)$ 在 $\mathbb F_p[x]$ 中可约。
+\end{enumerate}
+\subsection*{第 15 组　提升同余方程的解}
+设 $f(x)=\sum_{i=0}^n a_ix^i\in\Z[x]$，$f'(x)=\sum_{i=1}^n ia_ix^{i-1}$。设 $p$ 为素数，$\ell>1$ 为整数。
+\begin{enumerate}
+\item 证明对任意整数 $x,y$ 有
+\[
+f(x+p^{\ell-1}y)\equiv f(x)+p^{\ell-1}yf'(x)\pmod{p^\ell}.
+\]
+\item 设 $f(x)\equiv0\pmod p$ 与 $f'(x)\equiv0\pmod p$ 无公共解。证明若 $x_1$ 为前式的解，则存在 $f(x)\equiv0\pmod{p^\ell}$ 的解 $x_\ell$ 使得 $x_\ell\equiv x_1\pmod p$。
+\item 在第 2 问假设下，证明 $f(x)\equiv0\pmod p$ 与 $f(x)\equiv0\pmod{p^\ell}$ 的解数相同。特别地，$x^p\equiv x\pmod{p^\ell}$ 有 $p$ 个解。
+\end{enumerate}
+
+\newpage
+\section*{四、环与域}
+\subsection*{第 16 组　赋值同态}
+对任意 $\alpha\in\C$，定义 $\varphi_\alpha:\Q[x]\to\C,\ f\mapsto f(\alpha)$，记 $\operatorname{im}\varphi_\alpha=\Q[\alpha]$。判断 $\Q[\pi]$ 是否为 $\C$ 的子环、子域。
+\subsection*{第 17 组　有限整环}
+设 $R$ 为有限交换环（$1\ne0$）。若对任意 $a,b,c\in R$，从 $ab=ac$ 且 $a\ne0$ 能推出 $b=c$，称 $R$ 满足消去律。证明 $R$ 为整环的充要条件是 $R$ 为域。
+\subsection*{第 18 组　素元和不可约元}
+在通常的复数加法和乘法下，$\Z[\sqrt{-5}]=\{a+b\sqrt{-5}\mid a,b\in\Z\}$ 是交换环。对非零非单位元 $p$，若 $p=ab$ 必有 $a,b$ 之一是单位，称 $p$ 为不可约元；若 $p\mid ab$ 必有 $p\mid a$ 或 $p\mid b$，称 $p$ 为素元。
+\begin{enumerate}
+\item 说明 $\Z[\sqrt{-5}]$ 是整环，并求其单位。
+\item 分别判断 2 是否为 $\Z[\sqrt{-5}]$ 的素元、不可约元。
+\end{enumerate}
+\ExamErrata{原题给出的不可约元定义缺少分解条件，此处已补全。}
+\subsection*{第 19 组　数论函数与 Dirichlet 卷积}
+令 $A=\{f\mid f:\Z_{+}\to\Q\}$，$\varepsilon(1)=1$，$\varepsilon(n)=0\ (n\ge2)$。定义
+\[
+(f+g)(n)=f(n)+g(n),\qquad (fg)(n)=f(n)g(n),\qquad
+(f*g)(n)=\sum_{0<d\mid n}f(d)g(n/d).
+\]
+\begin{enumerate}
+\item 证明 $(A,+,*)$ 是含幺交换环，幺元是 $\varepsilon$。
+\item 证明对任意 $f,g,h\in A$ 有 $f(g*h)=(fg)*h+g*(fh)$。
+
+\ExamErrata{原式对任意 $f$ 不成立，取 $f=g=h=\varepsilon$ 即知。可改为要求 $f(mn)=f(m)+f(n)$ 对所有正整数 $m,n$ 成立。}
+\item 证明 $f$ 对卷积 $*$ 可逆当且仅当 $f(1)\ne0$，记其逆为 $f^{-1}$。
+\item 证明 $\mu*1=\varepsilon$，其中 $1$ 是常值函数，而 Möbius 函数满足 $\mu(1)=1$，当 $n$ 是 $s$ 个互异素数的乘积时 $\mu(n)=(-1)^s$，其余情形 $\mu(n)=0$。
+\item 证明全体非零积性函数对 $*$ 构成群。这里积性指 $(m,n)=1$ 时 $f(mn)=f(m)f(n)$。
+\item 设 $f\in A$ 是非零积性函数，求 $f^{-1}$。
+\item 找出 $(A,*)$ 中的有限阶元。
+\end{enumerate}
+\end{document}

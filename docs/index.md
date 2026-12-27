@@ -22,4 +22,7 @@ hero:
     - theme: alt
       text: 其他课程
       link: /other/
+    - theme: alt
+      text: 笔记与练习
+      link: /materials/
 ---

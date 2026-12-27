@@ -1,0 +1,293 @@
+% ============================================================================
+% USTC 历年真题与课程笔记 — 统一 LaTeX 源码模板（对齐 Download 现行版内核 + 数理/TikZ 超集）
+% ============================================================================
+\documentclass[UTF8,11pt]{ctexart}
+
+% === 页面与版式（对齐 Download 现行版：a4paper, margin=20mm） ===
+\usepackage[a4paper,margin=20mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+% === 基础与数理/表格/矢量作图宏包（100% 兼容 Download 现行版正文） ===
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,esint}
+\usepackage{enumitem,booktabs,multirow,longtable,array}
+\usepackage{graphicx,xcolor,siunitx,mhchem,cancel,cases,extarrows,diagbox}
+\usepackage{tikz,circuitikz,pgfplots,tikz-cd}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+
+% === 常用数学与试卷宏定义（与 Download 现行版完全一致） ===
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\score}[1]{\hfill\mbox{\textnormal{（#1分）}}}
+
+% === 定理与证明环境（专业课与长篇笔记扩展） ===
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{习题}
+
+% === 单一源三输出：试题 / 纯答案 / 试题+逐题答案 ===
+% 结构：\ExamTitle{基础标题}，每道题的题干放 examq 环境，其答案紧随其后放 examans 环境：
+%   \item
+%   \begin{examq}
+%   题干……
+%   \end{examq}
+%   \begin{examans}
+%   解答……
+%   \end{examans}
+% 环境之外只放题号（\item）、大题标题等结构性内容——它们在三种输出中都会出现。
+% 有答案的卷须在导言区（本模板之后）声明 \ExamHasAnswerstrue；无答案的卷不使用 examans。
+% \begin{examq}/\end{examq}/\begin{examans}/\end{examans} 必须各自独占一行（comment 宏包要求）。
+% 编译模式 \ExamMode ∈ {questions, answers, full}（默认 full）：
+%   xelatex -jobname=<name>-solutions "\def\ExamMode{answers}\input{<name>.tex}"
+\usepackage{comment}
+\def\CommentCutFile{\jobname.cut}
+\newif\ifExamHasAnswers
+\ifdefined\ExamMode\else\def\ExamMode{full}\fi
+\def\ExamModeQuestions{questions}
+\def\ExamModeAnswers{answers}
+\ifx\ExamMode\ExamModeQuestions
+  \newenvironment{examq}{}{}
+  \excludecomment{examans}
+\else\ifx\ExamMode\ExamModeAnswers
+  \excludecomment{examq}
+  \newenvironment{examans}{\ignorespaces}{\par}
+\else
+  \newenvironment{examq}{}{}
+  \newenvironment{examans}%
+    {\par\smallskip\noindent{\bfseries\color{blue!55!black}【解答】}\quad\ignorespaces}%
+    {\par\medskip}
+\fi\fi
+\newcommand{\ExamTitle}[1]{%
+  \begin{center}{\Large\bfseries #1%
+    \ifx\ExamMode\ExamModeAnswers 参考解答%
+    \else\ifx\ExamMode\ExamModeQuestions\else\ifExamHasAnswers 及参考解答\fi\fi\fi}%
+  \end{center}\vspace{4pt}}
+
+% === 勘误与标注宏（纯错别字直接修；数学错误保留原文并加勘误注） ===
+\providecommand{\ExamErrata}[1]{{\footnotesize\color{black!60}（勘误：#1）}}
+\providecommand{\ExamNote}[1]{{\footnotesize\color{black!60}（注：#1）}}
+\providecommand{\ExamRecallNote}[1]{{\footnotesize\color{black!60}（回忆版注：#1）}}
+\providecommand{\ExamIllegible}[1][]{\textcolor{red}{[原卷字迹不清\if\relax\detokenize{#1}\relax\else：#1\fi]}}
+\providecommand{\ExamNoAns}{{\color{black!55}（暂无对应参考解答。）}}
+
+\begin{document}
+\ExamTitle{群的自同构群}
+
+据匿名同学英文笔记整理。记 $C_n$ 为 $n$ 阶循环群，$D_n$ 为 $2n$ 阶二面体群。复合从右向左读。重要的两个同态是共轭作用 $g\mapsto c_g$ 和自同构在特征子群上的限制。前者的核为中心，故
+\[
+\operatorname{Inn}(G)\cong G/Z(G),\qquad
+\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G).
+\]
+
+\section*{一、从生成元的像计算小群}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$G$ & $\operatorname{Aut}(G)$ & 计算依据 \\
+\midrule
+$C_n$ & $(\Z/n\Z)^\times$ & 生成元须映到生成元 \\
+$C_p^d$，$p$ 素 & $\operatorname{GL}_d(\mathbb F_p)$ & 加法同态自动线性 \\
+$C_2^2$ & $S_3$ & 任选不同的两个非零向量作基 \\
+$C_8$ & $C_2^2$ & 模八的单位由 $3,5$ 生成 \\
+$C_9$ & $C_6$ & $2$ 在模九下的阶为六 \\
+$C_2\times C_4$ & $D_4$ & 见下表 \\
+$D_n$，$n\ge3$ & $C_n\rtimes(\Z/n\Z)^\times$ & 旋转与反射分别处理 \\
+$Q_8$ & $S_4$ & 立方体的四条体对角线 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\ExamErrata{原笔记的素数阶特例漏了乘法群符号。$\operatorname{Aut}(C_p)\cong\mathbb F_p^\times$，阶为 $p-1$。}
+
+\subsection*{直积与分块写法}
+对有限阿贝尔群的直和 $\bigoplus_j G_j$，取第 $j$ 个分量的嵌入和第 $i$ 个分量的投影，就把自同态写成矩阵 $(f_{ij})$，其中 $f_{ij}\in\operatorname{Hom}(G_j,G_i)$。可逆矩阵给出全体自同构。若两个分量阶互素，则交叉项必为零。
+
+原笔记还列出有限群直积的分块公式。设 $G,H$ 没有同构的非平凡直因子，则自同构可写成
+\[
+(g,h)\longmapsto\bigl(\alpha(g)\beta(h),\gamma(g)\delta(h)\bigr),
+\]
+其中 $\alpha,\delta$ 分别是 $G,H$ 的自同构，$\beta:H\to Z(G)$、$\gamma:G\to Z(H)$ 为同态。这里直因子条件很重要，例如 $G=H$ 时，交换两分量的自同构对角项均平凡。以下具体计算可以直接从生成元完成。
+
+\subsection*{例子 $C_2\times C_4$}
+取加法生成元 $a,b$，阶分别是二和四。$2b$ 是所有四阶元的二倍，故自同构固定 $2b$。$a$ 的像只能为 $a$ 或 $a+2b$，$b$ 的像可取任一四阶元。每种搭配都生成全群，恰有八种。
+\begin{center}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$a$ 的像 & $a$ & $a$ & $a$ & $a$ & $a+2b$ & $a+2b$ & $a+2b$ & $a+2b$\\
+$b$ 的像 & $b$ & $a+b$ & $a+3b$ & $3b$ & $b$ & $a+b$ & $a+3b$ & $3b$\\
+自同构的阶 & 1 & 2 & 2 & 2 & 2 & 4 & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+取 $\rho(a)=a+2b,\ \rho(b)=a+b$，$\psi(a)=a,\ \psi(b)=a+b$。直接计算得 $\rho^2(a)=a,\ \rho^2(b)=3b$，且 $\psi^2=1,\ \psi\rho\psi=\rho^{-1}$。因 $\psi\notin\langle\rho\rangle$，两者生成八阶群，故为 $D_4$。
+
+\section*{二、有限和无限二面体群}
+当 $n\ge3$ 时，$D_n=\langle a,b\mid a^n=b^2=1,\ bab=a^{-1}\rangle$。旋转子群外全是二阶元，故 $a$ 必须映到 $a^r$，其中 $\gcd(r,n)=1$。为生成全群，$b$ 的像必须形如 $a^s b$。反之这些选取保持所有关系，且生成全群，所以都给出自同构 $\psi_{r,s}$。复合律为
+\[
+\psi_{r,s}\psi_{u,v}=\psi_{ru,s+rv}.
+\]
+这正是仿射映射 $t\mapsto rt+s$ 的复合律，故
+\[
+\operatorname{Aut}(D_n)\cong C_n\rtimes(\Z/n\Z)^\times .
+\]
+$n=3,4,6$ 时单位群只有 $\pm1$，于是自同构群就是 $D_n$。$D_2\cong C_2^2$ 需单列，其自同构群为 $S_3$。
+
+无限二面体群 $D_\infty=C_2*C_2=\langle u,v\mid u^2=v^2=1\rangle$ 中令 $a=uv,b=v$，则 $bab=a^{-1}$。除单位元外，$\langle a\rangle$ 中所有元素均为无限阶，外面全为二阶，故 $\langle a\rangle$ 是特征子群。上面的公式仍然适用，此时 $s\in\Z,\ r=\pm1$，所以
+$\operatorname{Aut}(D_\infty)\cong\Z\rtimes C_2\cong D_\infty$。
+
+\section*{三、四元数群与立方体}
+在 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 中有 $i^2=j^2=k^2=ijk=-1$。自同构固定 $1,-1$，可以把 $i$ 映到六个四阶元之一，再把 $j$ 映到与 $i$ 的像不在同一循环子群中的四个元素之一，$k$ 的像随之确定。每种选择都保持关系。故自同构群阶为 $6\cdot4=24$。
+
+\subsection*{几何解释}
+将六个面心对应于三维空间中沿坐标轴的六个单位向量，分别标作 $\pm i,\pm j,\pm k$，并用 $ij=k$ 选定定向。选 $i,j$ 的像就是选一对有序的垂直面法向，第三个方向由右手法则确定。由此恰得立方体的全部保向旋转。
+
+旋转置换四条体对角线。若一个旋转把每条对角线都映到自身，它在各对角线方向上的特征值是 $\pm1$。不同对角线不垂直，保持内积迫使符号相同。旋转的行列式为正，故只能是恒等。这给出到 $S_4$ 的单射，两边同为二十四阶，所以同构。
+
+\subsection*{代数解释}
+自同构置换 $\langle i\rangle,\langle j\rangle,\langle k\rangle$ 三个子群，得满同态到 $S_3$，核是四种符号变化
+\[
+i\mapsto\epsilon i,\quad j\mapsto\delta j,\quad
+k\mapsto\epsilon\delta k,\qquad \epsilon,\delta\in\{1,-1\}.
+\]
+核同构于 $V=C_2^2$。对每个三轴置换 $\pi$，令 $e_1=i,e_2=j,e_3=k$，取提升 $e_l\mapsto\sgn(\pi)e_{\pi(l)}$。这样保持乘法，且提升与复合相容，得到补群 $S_3$。它忠实地轮换核的三个非单位元。这与 $S_4$ 中一个点的稳定子对三个双对换的共轭作用相同，故
+$\operatorname{Aut}(Q_8)\cong V\rtimes S_3\cong S_4$。
+\ExamErrata{原笔记把映满 $S_3$ 的补群写成三阶群。上面的带符号置换给出六阶补群。}
+
+\section*{四、对称群的自同构}
+\subsection*{保持对换的自同构都是内自同构}
+设 $n\ge3$。$(1\,i)$，$2\le i\le n$，生成 $S_n$。若它们的像仍为对换，由于其中任意两个的乘积阶为三，相应的两条边必有公共端点。两两相交的边族若没有公共端点，只能组成一个三角形。三角形的三个对换只能生成三个字母上的对称群，不能作为 $n\ge4$ 时全群的生成元。$n=3$ 时两条边本就有公共端点。于是这些像可以统一写成 $(a_1\,a_i)$。取 $\sigma(i)=a_i$，在生成元上比较便知该自同构等于 $c_\sigma$。
+
+\subsection*{何时必须保持对换}
+$k$ 个互不相交的对换的乘积组成一个共轭类，大小为
+\[
+\frac{n!}{2^k k!(n-2k)!}.
+\]
+自同构保持元素的阶和共轭类大小，故对换若映到这种乘积，则
+\[
+\frac{(n-2)!}{(n-2k)!}=2^{k-1}k! .
+\]
+对 $k\ge2$，左端随 $n$ 严格增加。$k=2$ 时要求 $(n-2)(n-3)=4$，无整数解。$k=3$ 时恰有 $n=6$。$k\ge4$ 时，取最小的 $n=2k$ 已有 $(2k-2)!>2^{k-1}k!$，可从 $k=4$ 起归纳。故 $n\ge3,\ n\ne6$ 时
+$\operatorname{Aut}(S_n)=\operatorname{Inn}(S_n)\cong S_n$。$S_1,S_2$ 的自同构群均平凡。
+
+\section*{五、交错群的自同构}
+\subsection*{保持三轮换的自同构}
+设 $n\ge4$。$u_i=(1\,2\,i)$，$3\le i\le n$，生成 $A_n$。事实上共轭这些生成元可得含 $1$ 或 $2$ 的其他三轮换，再用 $(1\,a\,b)(1\,b\,c)=(a\,b\,c)$ 即可。设 $v_i$ 为它们的像，且均为三轮换。对 $i\ne j$，$u_i u_j=(1\,i)(2\,j)$ 的阶为二，故 $v_i,v_j$ 的支集恰好交于两点，并在公共边上给出相同的方向。
+
+写 $v_3=(a\,b\,c)$，$v_4=(a\,b\,d)$。若另一个 $v_i$ 不含 $a$，则它必须包含 $b,c,d$，而在两条公共边上都要从 $b$ 出发，这是不可能的。不含 $b$ 时同理。故所有 $v_i$ 都有形式 $(a\,b\,a_i)$。令 $\sigma(1)=a,\ \sigma(2)=b,\ \sigma(i)=a_i$，原自同构就是 $c_\sigma$ 在 $A_n$ 上的限制。置换若与所有三轮换交换，便保持每个三元子集，从而固定各点。因此这个 $\sigma$ 唯一。
+
+\subsection*{三轮换共轭类的大小}
+$k$ 个互不相交的三轮换的乘积在 $S_n$ 中的共轭类大小为
+\[
+\frac{n!}{3^k k!(n-3k)!}.
+\]
+若中心化子含奇置换，则这一共轭类在 $A_n$ 中仍是一个类。$k=1,n\ge5$ 时，可交换两个不动点。$k\ge2$ 时，轮换 $(a\,b\,c),(d\,e\,f)$ 可由奇置换 $(a\,d)(b\,e)(c\,f)$ 互换且保持乘积。
+
+比较上述大小与单个三轮换的类大小，得到
+$(n-3)!/(n-3k)!=3^{k-1}k!$。当 $k=2$ 时只有 $n=6$，$k\ge3$ 时最小左端 $(3k-3)!$ 已超过右端。$n=4$ 时所有三阶元本来都是三轮换。于是
+\[
+\operatorname{Aut}(A_n)\cong S_n\quad(n\ge4,\ n\ne6).
+\]
+另有 $\operatorname{Aut}(A_1)=\operatorname{Aut}(A_2)=1$，$\operatorname{Aut}(A_3)\cong C_2$。
+
+\section*{六、六个字母的例外}
+\subsection*{构造外自同构}
+先在 $S_6$ 中找一个六点上传递的 $120$ 阶子群 $H$。原笔记给出两个办法。
+
+\begin{enumerate}
+\item $S_5$ 的二十四个五轮换分属六个 Sylow $5$ 子群。共轭作用传递，核是 $S_5$ 的正规子群。若核非平凡，则包含 $A_5$，像阶至多二，不可能传递。因此得到所求的 $H\cong S_5$。这六点中每点的稳定子阶为 $120/6=20$。
+\item 射影直线 $\mathbb P^1(\mathbb F_5)=\mathbb F_5\cup\{\infty\}$ 有六点。可逆矩阵按分式线性变换 $z\mapsto(az+b)/(cz+d)$ 作用其上，核为标量矩阵。所得群 $\operatorname{PGL}_2(\mathbb F_5)$ 作用传递，阶为 $(25-1)(25-5)/4=120$。
+\end{enumerate}
+
+$S_6$ 作用于六个左陪集 $S_6/H$。核是包含在 $H$ 内的正规子群，只能平凡。给陪集编号就得到一个自同构 $\theta$。$\theta(H)$ 是一个点的稳定子，原来的 $H$ 却传递，二者不共轭，故 $\theta$ 是外自同构。
+\ExamErrata{原笔记一处把 $H$ 写成正规子群。这里 $H$ 是指数六的子群，所有共轭的交平凡。}
+
+\subsection*{外自同构怎样置换共轭类}
+由第四节，外自同构必须把对换和三个互不相交对换的乘积互换。两种外自同构之差保持对换，所以外自同构仅有一个陪集。用第一种构造，$H$ 的三阶元不可能固定原六点中的任一点，因为点稳定子阶为二十。因此 $H$ 不含单个三轮换，单个三轮换在陪集上无不动点。再看六阶元的立方，就能区分两个六阶类。$A_6$ 是导群，因而自同构保持奇偶性。
+
+\begin{center}
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+代表元 & 阶 & 类大小 & 符号 & 外自同构作用后的类型 \\
+\midrule
+$(1\,2\,3\,4\,5\,6)$ & 6 & 120 & $-$ & $(1\,2\,3)(4\,5)$ \\
+$(1\,2\,3)(4\,5)$ & 6 & 120 & $-$ & $(1\,2\,3\,4\,5\,6)$ \\
+$(1\,2\,3\,4\,5)$ & 5 & 144 & $+$ & 保持 \\
+$(1\,2\,3\,4)$ & 4 & 90 & $-$ & 保持 \\
+$(1\,2\,3\,4)(5\,6)$ & 4 & 90 & $+$ & 保持 \\
+$(1\,2\,3)$ & 3 & 40 & $+$ & $(1\,2\,3)(4\,5\,6)$ \\
+$(1\,2\,3)(4\,5\,6)$ & 3 & 40 & $+$ & $(1\,2\,3)$ \\
+$(1\,2)$ & 2 & 15 & $-$ & $(1\,2)(3\,4)(5\,6)$ \\
+$(1\,2)(3\,4)(5\,6)$ & 2 & 15 & $-$ & $(1\,2)$ \\
+$(1\,2)(3\,4)$ & 2 & 45 & $+$ & 保持 \\
+$1$ & 1 & 1 & $+$ & 保持 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{一个二阶的外自同构}
+原笔记给出的具体选取为
+\[
+\begin{aligned}
+\psi(1\,2)&=(1\,5)(2\,3)(4\,6),&
+\psi(1\,3)&=(1\,4)(2\,6)(3\,5),\\
+\psi(1\,4)&=(1\,3)(2\,4)(5\,6),&
+\psi(1\,5)&=(1\,2)(3\,6)(4\,5),\\
+\psi(1\,6)&=(1\,6)(2\,5)(3\,4).
+\end{aligned}
+\]
+验证时可先用 $(i\,j)=(1\,i)(1\,j)(1\,i)$ 求相邻对换的像。依次得到
+\[
+\begin{aligned}
+t_1&=(1\,5)(2\,3)(4\,6),&
+t_2&=(1\,2)(3\,4)(5\,6),\\
+t_3&=(1\,6)(2\,3)(4\,5),&
+t_4&=(1\,5)(2\,6)(3\,4),\\
+t_5&=(1\,4)(2\,3)(5\,6).
+\end{aligned}
+\]
+直接相乘可验 $t_i^2=1$，$(t_it_{i+1})^3=1$，$|i-j|\ge2$ 时 $t_it_j=t_jt_i$，所以由相邻对换的表示确实给出同态。将上面五个三重对换再代入，依次回到 $(1\,i)$，故 $\psi^2=1$。从而
+\[
+\operatorname{Aut}(S_6)\cong S_6\rtimes C_2,\qquad
+\operatorname{Out}(S_6)\cong C_2 .
+\]
+若一个自同构 $\alpha$ 与所有内自同构交换，则 $c_{\alpha(g)}=\alpha c_g\alpha^{-1}=c_g$。$S_6$ 中心平凡，故 $\alpha=1$。于是自同构群中心平凡，排除了直积 $S_6\times C_2$。
+
+\subsection*{限制到 $A_6$ 与两个不同的扩张}
+限制同态 $\operatorname{Aut}(S_6)\to\operatorname{Aut}(A_6)$ 是单射。事实上，若 $\alpha$ 在 $A_6$ 上恒等，则对任意 $g\in S_6$ 和 $a\in A_6$，
+$\alpha(g)a\alpha(g)^{-1}=gag^{-1}$。故 $g^{-1}\alpha(g)$ 中心化 $A_6$，只能是单位元。第五节说明保持单个三轮换的自同构至多有 $720$ 个，另一个可能的三阶类也只有一个，故 $\operatorname{Aut}(A_6)$ 阶至多 $1440$。单射两端阶相等，因而是同构。
+
+商去 $\operatorname{Inn}(A_6)$ 后，奇置换的共轭和 $\psi$ 的限制给出两个不同的二阶元。商群阶为四，故
+$\operatorname{Out}(A_6)\cong C_2\times C_2$。但下面的正合列不分裂。
+\[
+1\longrightarrow A_6\longrightarrow\operatorname{Aut}(A_6)
+\longrightarrow C_2\times C_2\longrightarrow1 .
+\]
+否则存在四元补群。经上述同构把补群看成 $\operatorname{Aut}(S_6)$ 的子群，它包含一个由奇置换 $\gamma$ 诱导的二阶元 $c_\gamma$，还包含一个与之交换的外自同构 $\rho$。中心平凡给出 $\gamma^2=1$ 和 $\rho(\gamma)=\gamma$。奇的二阶置换只能是对换或三重对换，而 $\rho$ 互换这两个共轭类，矛盾。
+
+\end{document}
