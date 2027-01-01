@@ -18,7 +18,7 @@
 | [数理逻辑](/cs/mathematical-logic/) | 6 | 2017–2023 |
 | [计算机原理与嵌入式系统](/cs/microcomputer-embedded/) | 4 | 2018–2024 |
 | [操作系统原理与设计](/cs/operating-systems/) | 4 | 2017–2021 |
-| [计算机程序设计](/cs/programming/) | 9 | 2018–2021 |
+| [计算机程序设计](/cs/programming/) | 10 | 2018–2025 |
 
 ## 电子电路
 
